@@ -1,0 +1,21 @@
+name: Unknown edition / Edição desconhecida
+description: Report a fingerprint without uploading game data / Informe a identidade sem enviar dados do jogo
+body:
+  - type: textarea
+    id: identity
+    attributes:
+      label: Inspect output / Saída do inspect
+      description: Remove personal paths; include BOOT2 and ISO/ELF hashes only / Remova caminhos pessoais; inclua BOOT2 e hashes
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS and CPU / SO e CPU
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Observed status / Estado observado
+      description: Build, boot, menu and gameplay are distinct; do not attach game files / Diferencie os estados; não anexe arquivos do jogo

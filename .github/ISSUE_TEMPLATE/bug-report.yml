@@ -1,0 +1,32 @@
+name: Bug / Falha
+description: Report observed behavior with sanitized logs / Relate uma falha com logs sem dados pessoais
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and steps / Problema e passos
+      description: Expected and actual behavior / Comportamento esperado e observado
+    validations:
+      required: true
+  - type: checkboxes
+    id: worked
+    attributes:
+      label: What worked / O que funcionou
+      options:
+        - label: Build
+        - label: Boot
+        - label: Menu
+        - label: Gameplay
+        - label: Save and load / Salvar e carregar
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and revision / Ambiente e revisão
+      description: OS, CPU, commit, game serial and SHA-256 if relevant / SO, CPU, commit, serial e hash quando relevante
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs / Logs sem dados pessoais
+      description: Include the terminal stop reason; no ISO, BIOS, game files, saves or credentials / Inclua o motivo final de parada; não envie dados de jogo ou credenciais
