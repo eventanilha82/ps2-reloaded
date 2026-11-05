@@ -159,3 +159,27 @@ em outras threads do processo e não foram declarados resolvidos.
 Estado: validação local restrita à primeira arena; escuta e campanha pendentes.
 Relatório e limites: `native-cadence.md`. Nada publicado.
 
+## C12 — Commit completo e confirmação de erros do memory card
+
+Alvos: `runtime/src/iop/sio2.{cpp,hpp}` e `runtime/src/system.cpp`.
+O flush anterior limpava `dirty` antes da escrita, truncava o destino e não
+forçava dados pendentes no encerramento. Seis regressões reais foram
+reproduzidas: retry perdido, card truncado por escrita parcial, alteração de
+hard link, perda dentro do debounce, shutdown com sucesso apesar da falha e
+aceitação de arquivo truncado. Persistência e reabertura comuns já passavam.
+
+Helper estreito segue o contrato de troca de arquivo completo do SDK: criar
+temporário exclusivo ao lado, conferir escrita/flush/sync/close e renomear.
+Falha preserva o destino e mantém dados pendentes. O encerramento força o
+commit; erro retorna não zero e motivo final `memory card write failed`.
+Carregamento exige o formato raw de 8.650.752 bytes, sem conversão automática.
+Os comandos SIO2 e dados do jogo são mantidos. Sem alteração de layout de
+snapshot ou código do jogo. Upstream permanece limpo e os dois patches
+possuem preimages exatos.
+
+Oito casos SIO2/filesystem e a integração sintética Metal passaram, incluindo
+refresh e VU incremental. O ciclo real de save point continua separado e
+pendente. Não cobre Windows, outros formatos, queda de energia ou kill no
+meio da gravação. Relatório: [memory-cards.md](memory-cards.md).
+Estado: rascunho local, nada enviado ao upstream.
+

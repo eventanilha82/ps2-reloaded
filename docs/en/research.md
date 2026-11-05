@@ -13,7 +13,7 @@ Their CPU models, generated interfaces, overrides and runtimes are not interchan
 | PS2 Web Recomp | Reuse for GoW II | Existing eerecomp, vurecomp, native SDL/wgpu host and discovery pipeline |
 | PS2Recomp/KIexster | Separate future GoW I adapter | KIexster pins a specific base and patch order; not a substitute for the GoW II ABI |
 | Graphics and audio | Existing runtime | GS/raster/WGSL, IOP/SPU2 and SDL; general missing functionality fixed locally |
-| Input and saves | Reuse/adapt | Existing SDL/SIO2 and memory-card support; persistent paths outside staging |
+| Input and saves | Reuse/adapt | Existing SDL/SIO2, persistent paths outside staging and SDK-style whole-file card commit; eight storage cases, actual game saving pending |
 | Rust bridge | Implement glue only | Identity, manifests, supervised process execution, integrity and receipts |
 | PCSX2 | Reference only | Independent synthetic AA1 oracle; full state replay still pending |
 | REA/Ghidra | Analysis tools | Use for a concrete reverse-engineering problem; no global installation or MCP changes |
@@ -74,7 +74,8 @@ Fresh-inode copies, local ad hoc signatures and backups are reproduced in the
 workspace. This is not distribution signing or a system security change.
 
 General AA1, SPU2 overflow, callback transport, queue wakeups and native cadence
-have separate evidence and limits. Contributions C1–C11 remain drafts.
+have separate evidence and limits. Contributions C1–C12 remain drafts.
 See [AA1/audio](aa1-audio-research.md), [native cadence](native-cadence.md) and
-[compatibility](compatibility.md). Preserve simple integration and raise quality
+[memory cards](memory-cards.md), with current [compatibility](compatibility.md).
+Preserve simple integration and raise quality
 through measured, general fixes rather than game-specific conditions.

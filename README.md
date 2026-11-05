@@ -160,6 +160,9 @@ fatos sintéticos; não há linkagem de código PCSX2 no produto.
 O teste integrado também cobre estatísticas ordenadas no GS, passagem
 concorrente de resize/progresso, objetos temporários macOS e, com `--gpu`,
 quinze casos de recuperação de superfície com trabalho Metal real.
+Oito casos adicionais exercitam persistência do card pelo SIO2 real, incluindo
+escrita parcial, retry e fechamento. Método e limites em
+[memory cards](docs/memory-cards.md); o ciclo de save point real é separado.
 
 ## Limitações e evidências
 

@@ -36,3 +36,17 @@ Resultados: `evidence/native-smoke.json` e `evidence/native-cadence.json`.
 ## God of War I
 
 Adaptador pendente. Resultados de GoW II não certificam o outro ABI/runtime.
+
+## Atualização de persistência C12
+
+Runner atual:
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`.
+Atualização reaproveitou os 157 pares fonte/objeto EE/VU com tamanho/mtime
+preservados e backup do runner. Oito casos SIO2/filesystem e a integração
+Metal passaram; seis falhas foram reproduzidas na base. O diretório de saves
+persistentes continuava vazio; os probes de jogo usam outro card privado.
+Uma rodada de combate de 1.800 frames nesse runner consumiu todos os
+1.440.000 frames estéreo, com zero faltas de PCM. Escuta/sincronismo e o
+ciclo real de save point continuam pendentes. Não atribuir ao novo hash
+os demais resultados de janela/filme da tabela anterior.
+Detalhes: [memory-cards.md](memory-cards.md).

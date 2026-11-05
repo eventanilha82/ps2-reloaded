@@ -15,7 +15,7 @@ Rust 1.99.1. Build, boot, menu, gameplay and campaign are distinct states.
 | Correct graphics | Independent AA1 geometry and CPU/Metal matrices | Arena observed; general AA1 implemented; full differential replay pending | Unverified |
 | Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; latest short combat/movie tests without PCM shortage; listening/sync pending | Unverified |
 | Functional input | 16 keyboard/gamepad cases through SIO2 | Attacks/responses observed; physical controller pending | Unverified |
-| Functional saves | Persistent directory and marker preserved | Runtime snapshots work; actual game save-point cycle pending | Unverified |
+| Functional saves | Eight SIO2/filesystem persistence, reopening, failure and shutdown cases | Runtime snapshots work; actual game save-point cycle pending | Unverified |
 | Preserved timing | No intentional clock change; independent reference pending | Unverified | Unverified |
 | Complete campaign | Not applicable | Unverified | Unverified |
 
@@ -50,7 +50,7 @@ The SPU2 master multiplication overflow was reproduced and fixed with int64
 intermediates. Stable PCM is unchanged by SDL transport; short ramps apply at
 transitions. Neither fix alone proved the cause of the reported cinematic pops.
 
-Latest runner:
+Cadence-validation runner:
 `08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`.
 GS/Metal runs separately from UI on macOS; Timeout/Occluded preserves the
 surface. Two short minimize/restore comparisons recorded two PCM shortages
@@ -63,6 +63,12 @@ The 512×448 tutorial frame remained byte-identical. A private SDL probe
 resized twice and stopped normally on `window closed`; the physical close
 button was not clicked. Runtime refresh preserved size/mtime of 157 game
 sources and 157 objects. No real persistent card existed for content comparison.
+
+Storage update C12 changes the current runner to
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`.
+Eight storage cases passed; a fresh 1,800-frame combat clip consumed all
+1,440,000 stereo frames without a PCM shortage. Save-point validation
+remains pending; [storage evidence and limits](memory-cards.md).
 
 Full text/effect fidelity, long audio listening and sync, physical input,
 real save/load, campaign and internal 4K remain pending. Default is 1×;

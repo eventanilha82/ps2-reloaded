@@ -26,21 +26,25 @@ the linked Portuguese page retains the full dated investigation history.
 - GS queue address-based wakeups, keyboard right stick/L3/R3 and SIO2 tests.
 - Independent GS/Metal consumer on macOS, coalesced atomic resize/progress,
   ordered stats, scoped Objective-C pools and transient surface recovery.
+- Complete-file card commit with retry, validated raw input and forced shutdown
+  commit/error reporting. Six reproduced base regressions, eight real-SIO2
+  cases; [details and limits](memory-cards.md).
 
-Normal checks passed: formatting, eight Rust tests, Clippy and six CLI tests.
+Normal checks passed: formatting, ten Rust tests, Clippy and thirteen Python tests.
 Native synthetic integration with Metal also passed, including preservation
 of generated sources/objects and a save marker, tamper refusal and VU updates.
 
 Latest runner:
-`08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`.
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`.
 Runtime refresh retained size/mtime for 157 game C++ sources and 157 objects,
 with a previous-runner backup. There was no real persistent card to compare.
 A full content-hash inventory blocked reading one source and was interrupted;
 the synthetic integration separately verifies source contents. The host I/O
 cause has not been established.
 
-Final combat: 900 frames, 720,000 stereo PCM frames consumed, no shortage.
-Final cinematic: frames 6,000→7,800, 1,440,032 stereo frames consumed, no shortage.
+Previous runner `08a9bc7b…` combat: 900 frames, 720,000 stereo PCM frames
+consumed, no shortage. Cinematic: frames 6,000→7,800, 1,440,032 stereo frames
+consumed, no shortage.
 Both had a 59.9/s median GS counter. Short runs do not certify full audio,
 unique image FPS, timing or campaign. Tutorial frame 9,902 stayed identical
 at 512×448. A private resize/SDL_QUIT probe exited normally and drained audio.

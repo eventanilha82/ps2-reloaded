@@ -5,10 +5,10 @@
   "iso_unchanged": true,
   "host": "macos",
   "arch": "aarch64",
-  "runner": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793905087382135000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1793905087745414000/build/native-smoke/ps2run",
-  "runner_sha256": "840186aac012df12a0411a3946667d28d58c899747ee3dfc51381118b8982192",
-  "build_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793905087382135000/project/.work/ps2recomp/vu-builds/smoke-1793905123635831000/compile.log",
-  "run_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793905087382135000/project/.work/ps2recomp/logs/smoke-1793905120125548000.log",
+  "runner": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793910377354540000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1793910377605269000/build/native-smoke/ps2run",
+  "runner_sha256": "ea215b6cd884cecc30214f7dcea7bae9c8b504f8f0edb1099ded1f9fd8d1e32e",
+  "build_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793910377354540000/project/.work/ps2recomp/vu-builds/smoke-1793910573451086000/compile.log",
+  "run_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793910377354540000/project/.work/ps2recomp/logs/smoke-1793910570132615000.log",
   "checks": [
     "taken branch delay slot",
     "branch-likely annulment",
@@ -36,6 +36,16 @@
     "stats ordered after queued render work",
     "200000 concurrent frame publications and coalesced resize pairs",
     "scoped Objective-C destruction before thread exit on macOS"
+  ],
+  "card_checks": [
+    "SIO2 write/read and debounce",
+    "fresh process reopening",
+    "retry after missing directory",
+    "partial write preserves complete old card",
+    "hard-link original preserved",
+    "shutdown flush",
+    "shutdown persistence error is a failed run",
+    "truncated card refused without changes"
   ],
   "synthetic_gpu_required": true,
   "gameplay_validated": false

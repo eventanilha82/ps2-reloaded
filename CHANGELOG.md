@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Memory cards com troca de arquivo completo, retry após falha, recusa de arquivo truncado e commit no encerramento; oito casos SIO2/filesystem, seis regressões reproduzidas na base. Ciclo de save point real segue em validação.
 - Histórico inicial por tema, documentação PT/EN, snapshots da CLI e checks de repositório/CI.
 
 - Nome oficial PS2 Reloaded; pacote e CLI passam a se chamar `ps2-reloaded`.

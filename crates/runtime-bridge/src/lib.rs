@@ -299,6 +299,10 @@ fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
             link_directory(&entry.path(), &destination)?;
         }
     }
+    source_patch::stage_runtime(
+        &ctx.upstream().join("runtime/src"),
+        &stage.join("runtime/src"),
+    )?;
     fsx::write_atomic(
         &stage.join("CMakeLists.txt"),
         portable_cmake(&fs::read_to_string(ctx.upstream().join("CMakeLists.txt"))?)?,
@@ -692,6 +696,10 @@ fn relink_native(
     }
     let mut command = Command::new("cmake");
     source_patch::stage_host(&ctx.upstream().join("host"), &stage.join("host"))?;
+    source_patch::stage_runtime(
+        &ctx.upstream().join("runtime/src"),
+        &stage.join("runtime/src"),
+    )?;
     source_patch::stage_iop(
         &ctx.upstream().join("runtime/src/iop"),
         &stage.join("runtime/src/iop"),
@@ -943,6 +951,7 @@ mod tests {
         assert!(check_run_log("[ee] halted: missing code at 0x100000\n").is_err());
         assert!(check_run_log("[ee] halted: deadlock: every thread waits\n").is_err());
         assert!(check_run_log("[ee] halted: frame limit reached\n").is_ok());
+        assert!(check_run_log("[ee] halted: window closed\n[ee] stopped after 1 frames, 1 cycles: memory card write failed\n").is_err());
         assert!(check_run_log("[ee] halted: Exit\n").is_ok());
         assert!(check_run_log("[ee] halted: Exit\n[ee] stopped after 0 frames, 1 cycles: missing code at 0x100000\n").is_err());
     }

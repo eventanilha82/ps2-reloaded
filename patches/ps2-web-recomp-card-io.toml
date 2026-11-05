@@ -1,0 +1,168 @@
+# C12: pending card data survives I/O failure; exact preimages on pinned runtime (MIT).
+
+[[files]]
+path = "sio2.cpp"
+before_sha256 = "ed5787d0b0b208fd7a94093d2637ffdfde7ac63546a380a05108a14720a048f6"
+after_sha256 = "3f304568bce2be996bb6ac03fe9d071f7808a66ed3579f7d777de75521886e07"
+
+[[files.edits]]
+before = '''
+#include "sio2.hpp"
+
+#include "hw.hpp"
+#include "iop.hpp"
+#include "ps2/system.hpp"
+'''
+after = '''
+#include "sio2.hpp"
+#include "card_storage.hpp"
+
+#include "hw.hpp"
+#include "iop.hpp"
+#include "ps2/system.hpp"
+'''
+
+[[files.edits]]
+before = '''
+#include <cstdlib>
+#include <cstring>
+#include <deque>
+#include <fstream>
+#include <vector>
+
+namespace ps2::iop::sio2 {
+
+'''
+after = '''
+#include <cstdlib>
+#include <cstring>
+#include <deque>
+#include <fstream>
+#include <filesystem>
+#include <vector>
+
+namespace ps2::iop::sio2 {
+
+'''
+
+[[files.edits]]
+before = '''
+}
+
+void load_card() {
+    if (g_card.present || g_options.memcard_path.empty()) return;
+    g_card.data.assign(kCardBytes, 0xFF);
+    std::ifstream in(g_options.memcard_path, std::ios::binary);
+    if (in) in.read(reinterpret_cast<char *>(g_card.data.data()), static_cast<std::streamsize>(kCardBytes));
+    g_card.present = true;
+    std::fprintf(stderr, "[mc] card in slot 1: %s%s\n", g_options.memcard_path.c_str(), in ? "" : " (new, unformatted)");
+}
+
+void memory_card(std::size_t at, std::uint32_t out_size) {
+    Card &c = g_card;
+'''
+after = '''
+}
+
+void load_card() {
+    if (g_card.present || g_options.memcard_path.empty()) return;
+    std::error_code error;
+    const bool exists = std::filesystem::exists(g_options.memcard_path, error);
+    if (error) {
+        std::fprintf(stderr, "[mc] cannot inspect card: %s\n", error.message().c_str());
+        return;
+    }
+    std::vector<std::uint8_t> fresh(kCardBytes, 0xFF);
+    if (exists) {
+        std::ifstream in(g_options.memcard_path, std::ios::binary | std::ios::ate);
+        if (!in || in.tellg() != static_cast<std::streamoff>(kCardBytes)) {
+            std::fprintf(stderr, "[mc] cannot load card: expected %zu bytes in raw 528-byte-page format\n", kCardBytes);
+            return;
+        }
+        in.seekg(0);
+        in.read(reinterpret_cast<char *>(fresh.data()), static_cast<std::streamsize>(fresh.size()));
+        if (!in) {
+            std::fprintf(stderr, "[mc] cannot read complete card; original file preserved\n");
+            return;
+        }
+    }
+    g_card.data = std::move(fresh);
+    g_card.present = true;
+    std::fprintf(stderr, "[mc] card in slot 1: %s%s\n", g_options.memcard_path.c_str(), exists ? "" : " (new, unformatted)");
+}
+
+void memory_card(std::size_t at, std::uint32_t out_size) {
+    Card &c = g_card;
+'''
+
+[[files.edits]]
+before = '''
+    g_dma[0] = g_dma[1] = Dma{};
+    load_card();
+}
+
+void flush_cards() {
+    Card &c = g_card;
+    if (!c.dirty || ++c.quiet < 50) return;
+    c.dirty = false;
+    std::ofstream out(g_options.memcard_path, std::ios::binary | std::ios::trunc);
+    if (out) out.write(reinterpret_cast<const char *>(c.data.data()), static_cast<std::streamsize>(c.data.size()));
+    if (!out) {
+        std::fprintf(stderr, "[mc] cannot write %s\n", g_options.memcard_path.c_str());
+        return;
+    }
+    out.close();
+    if (g_options.on_memcard_saved) g_options.on_memcard_saved();
+}
+
+std::uint32_t read(std::uint32_t a) {
+    if (a >= 0x1F808200u && a < 0x1F808240u) return g_send3[(a - 0x1F808200u) / 4];
+'''
+after = '''
+    g_dma[0] = g_dma[1] = Dma{};
+    load_card();
+}
+
+bool flush_cards(bool force) {
+    Card &c = g_card;
+    if (!c.dirty) return true;
+    if (!force && ++c.quiet < 50) return true;
+    c.quiet = 0;
+    if (!card_storage::commit(g_options.memcard_path, c.data.data(), c.data.size())) {
+        std::fprintf(stderr, "[mc] cannot commit card: %s\n", std::strerror(errno));
+        return false;
+    }
+    c.dirty = false;
+    std::fprintf(stderr, "[mc] saved %zu bytes\n", c.data.size());
+    if (g_options.on_memcard_saved) g_options.on_memcard_saved();
+    return true;
+}
+
+std::uint32_t read(std::uint32_t a) {
+    if (a >= 0x1F808200u && a < 0x1F808240u) return g_send3[(a - 0x1F808200u) / 4];
+'''
+
+[[files]]
+path = "sio2.hpp"
+before_sha256 = "4c5a18781e000cdeab832052811c57fce1a61f09581a9ac8a4d41ed11e4b657a"
+after_sha256 = "5920448b0d54c127a6b277727e8ec743e0969164516c438f8c3e65405ba8b91e"
+
+[[files.edits]]
+before = '''
+void set_axis(int pad, int axis, std::uint8_t value);
+void set_pressure(int pad, int button, std::uint8_t value);
+void set_connected(int pad, bool connected);
+std::uint16_t rumble(int pad);
+void flush_cards();
+
+}
+'''
+after = '''
+void set_axis(int pad, int axis, std::uint8_t value);
+void set_pressure(int pad, int button, std::uint8_t value);
+void set_connected(int pad, bool connected);
+std::uint16_t rumble(int pad);
+bool flush_cards(bool force = false);
+
+}
+'''

@@ -11,6 +11,7 @@ PS2 Reloaded é um projeto experimental de recompilação nativa. Comece pelo
 | Compatibilidade | [Critérios observados](compatibility.md) | [Observed criteria](en/compatibility.md) |
 | Plano e progresso | [Registro completo](progress.md) | [Current milestones](en/progress.md) |
 | Controles | [Teclado e controle](input.md) | [Keyboard and controller](en/input.md) |
+| Memory cards | [Persistência e testes](memory-cards.md) | [Persistence and tests](en/memory-cards.md) |
 | Auditoria e decisões | [Pesquisa](research.md) | [Research](en/research.md) |
 | Referências | [Inventário](upstreams.md) | [Inventory](en/upstreams.md) |
 | Seis fontes suplementares | [Decisões](additional-upstreams.md) | [Decisions](en/additional-upstreams.md) |
@@ -20,7 +21,7 @@ PS2 Reloaded é um projeto experimental de recompilação nativa. Comece pelo
 | Cadência da janela | [UI/GS/Metal](native-cadence.md) | [UI/GS/Metal](en/native-cadence.md) |
 | Comparação diferencial | [Método](differential-testing.md) | [Method](en/differential-testing.md) |
 | Execução por caminho | [Notas](RUNTIME_NOTES.md) | [Notes](en/RUNTIME_NOTES.md) |
-| Contribuições upstream | [Rascunhos C1–C11](CONTRIBUTIONS.md) | [Drafts C1–C11](en/CONTRIBUTIONS.md) |
+| Contribuições upstream | [Rascunhos C1–C12](CONTRIBUTIONS.md) | [Drafts C1–C12](en/CONTRIBUTIONS.md) |
 
 As páginas inglesas apresentam contratos, decisões, resultados e limites
 atuais. O diário cronológico detalhado permanece em português; as evidências

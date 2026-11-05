@@ -1,0 +1,54 @@
+# C12: force the existing card commit at runtime shutdown and report failure.
+
+[[files]]
+path = "system.cpp"
+before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
+after_sha256 = "dbab659fb6662f59bb1ddb8cd09e5bbc7cb7e0080a53c648bb083c72105773b5"
+
+[[files.edits]]
+before = '''
+        }
+        if (c.budget <= 0) refill(c);
+        dispatch(c, 0, 0);
+    }
+    kernel::dump();
+    iop::dump();
+    sif::dump();
+    if (const char *peek = std::getenv("PS2_PEEK")) {
+'''
+after = '''
+        }
+        if (c.budget <= 0) refill(c);
+        dispatch(c, 0, 0);
+    }
+    const bool card_saved = iop::sio2::flush_cards(true);
+    if (!card_saved) halt("memory card write failed");
+    kernel::dump();
+    iop::dump();
+    sif::dump();
+    if (const char *peek = std::getenv("PS2_PEEK")) {
+'''
+
+[[files.edits]]
+before = '''
+    gif::stats();
+    vif::stats();
+    std::fprintf(stderr, "[ee] stopped after %llu frames, %llu cycles: %s\n",
+                 static_cast<unsigned long long>(g_frames), static_cast<unsigned long long>(now()), g_halt_reason.c_str());
+    return 0;
+}
+
+bool display_frame(std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) { return gs::display(rgba, width, height); }
+bool attach_window(const WindowTarget &t) { return gs::attach_window(static_cast<int>(t.kind), t.display, t.window, t.surface, t.selector, t.width, t.height); }
+'''
+after = '''
+    gif::stats();
+    vif::stats();
+    std::fprintf(stderr, "[ee] stopped after %llu frames, %llu cycles: %s\n",
+                 static_cast<unsigned long long>(g_frames), static_cast<unsigned long long>(now()), g_halt_reason.c_str());
+    return card_saved ? 0 : 1;
+}
+
+bool display_frame(std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) { return gs::display(rgba, width, height); }
+bool attach_window(const WindowTarget &t) { return gs::attach_window(static_cast<int>(t.kind), t.display, t.window, t.surface, t.selector, t.width, t.height); }
+'''

@@ -158,8 +158,24 @@ fn write_helper(path: &Path, text: &str) -> Result<()> {
 
 #[cfg(unix)]
 pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
+    let mut patches = Vec::new();
+    for text in [
+        include_str!("../../../patches/ps2-web-recomp-spu2-wide.toml"),
+        include_str!("../../../patches/ps2-web-recomp-card-io.toml"),
+    ] {
+        patches.extend(toml::from_str::<Patches>(text)?.files);
+    }
+    stage_files(upstream, destination, &patches, false)?;
+    write_helper(
+        &destination.join("card_storage.hpp"),
+        include_str!("../../../native/card_storage.hpp"),
+    )
+}
+
+#[cfg(unix)]
+pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
     let patches: Patches = toml::from_str(include_str!(
-        "../../../patches/ps2-web-recomp-spu2-wide.toml"
+        "../../../patches/ps2-web-recomp-card-shutdown.toml"
     ))?;
     stage_files(upstream, destination, &patches.files, false)
 }
@@ -179,6 +195,11 @@ pub(crate) fn stage_iop(_upstream: &Path, _destination: &Path) -> Result<()> {
     anyhow::bail!("Native IOP staging requires the pending Windows adapter")
 }
 
+#[cfg(not(unix))]
+pub(crate) fn stage_runtime(_upstream: &Path, _destination: &Path) -> Result<()> {
+    anyhow::bail!("Native runtime staging requires the pending Windows adapter")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -187,22 +208,106 @@ mod tests {
     #[test]
     fn pinned_sources_are_required_and_patched_exactly() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-        for patch in patches().unwrap() {
-            let source = fs::read_to_string(
-                root.join("third_party/ps2-web-recomp/runtime/src/gs")
-                    .join(&patch.path),
+        let mut sources = vec![("gs", patches().unwrap())];
+        for (directory, spec) in [
+            (
+                "iop",
+                include_str!("../../../patches/ps2-web-recomp-card-io.toml"),
+            ),
+            (
+                "",
+                include_str!("../../../patches/ps2-web-recomp-card-shutdown.toml"),
+            ),
+        ] {
+            sources.push((directory, toml::from_str::<Patches>(spec).unwrap().files));
+        }
+        for (directory, patches) in sources {
+            for patch in patches {
+                let source = fs::read_to_string(
+                    root.join("third_party/ps2-web-recomp/runtime/src")
+                        .join(directory)
+                        .join(&patch.path),
+                )
+                .unwrap();
+                let result = apply(&source, &patch).unwrap();
+                assert!(
+                    apply(&result, &patch).is_err(),
+                    "Already-patched source must not be patched again"
+                );
+                assert!(
+                    apply(&(source + "\n"), &patch).is_err(),
+                    "Unknown source must be refused"
+                );
+            }
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn card_staging_preserves_substages_and_refuses_unknown_sources() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let work = root.join(".work").join(format!("card-staging-{stamp}"));
+        let source = work.join("source");
+        let destination = work.join("staged");
+        fs::create_dir_all(source.join("iop")).unwrap();
+        fs::create_dir_all(&destination).unwrap();
+        for file in ["system.cpp", "iop/spu2.cpp", "iop/sio2.cpp", "iop/sio2.hpp"] {
+            fs::copy(
+                root.join("third_party/ps2-web-recomp/runtime/src")
+                    .join(file),
+                source.join(file),
             )
             .unwrap();
-            let result = apply(&source, &patch).unwrap();
-            assert!(
-                apply(&result, &patch).is_err(),
-                "Already-patched source must not be patched again"
-            );
-            assert!(
-                apply(&(source + "\n"), &patch).is_err(),
-                "Unknown source must be refused"
-            );
         }
+        fs::write(source.join("kernel.cpp"), "synthetic upstream sentinel").unwrap();
+        fs::write(
+            destination.join("kernel.cpp"),
+            "keep the earlier private adaptation",
+        )
+        .unwrap();
+        stage_iop(&source.join("iop"), &destination.join("iop")).unwrap();
+        let card = fs::read_to_string(destination.join("iop/sio2.cpp")).unwrap();
+        stage_runtime(&source, &destination).unwrap();
+        let system = fs::read_to_string(destination.join("system.cpp")).unwrap();
+        assert_eq!(
+            fs::read_to_string(destination.join("iop/sio2.cpp")).unwrap(),
+            card
+        );
+        assert_eq!(
+            fs::read_to_string(destination.join("kernel.cpp")).unwrap(),
+            "keep the earlier private adaptation"
+        );
+        assert_eq!(
+            fs::read_to_string(destination.join("iop/card_storage.hpp")).unwrap(),
+            include_str!("../../../native/card_storage.hpp")
+        );
+        assert!(
+            !fs::symlink_metadata(destination.join("system.cpp"))
+                .unwrap()
+                .is_symlink()
+        );
+        stage_iop(&source.join("iop"), &destination.join("iop")).unwrap();
+        stage_runtime(&source, &destination).unwrap();
+        for file in ["system.cpp", "iop/sio2.cpp"] {
+            let path = source.join(file);
+            let original = fs::read_to_string(&path).unwrap();
+            fs::write(&path, original + "\n").unwrap();
+        }
+        assert!(stage_iop(&source.join("iop"), &destination.join("iop")).is_err());
+        assert!(stage_runtime(&source, &destination).is_err());
+        assert_eq!(
+            fs::read_to_string(destination.join("iop/sio2.cpp")).unwrap(),
+            card
+        );
+        assert_eq!(
+            fs::read_to_string(destination.join("system.cpp")).unwrap(),
+            system
+        );
+        fs::remove_dir_all(work).unwrap();
     }
 
     #[cfg(unix)]

@@ -140,6 +140,10 @@ and render ownership. The optional PCSX2 oracle runs separately on synthetic
 inputs; no PCSX2 code is linked into the product. Full differential replay
 against PCSX2/PS2 hardware remains pending.
 
+Eight additional real-SIO2/filesystem cases cover card persistence, reopening,
+partial writes, retry and shutdown. See [memory cards](docs/en/memory-cards.md);
+the actual game save-point cycle is a separate validation.
+
 Use focused Conventional Commits, branches named `codex/...` and pull requests
 into `main`. The workflow and checks are described in [CONTRIBUTING](CONTRIBUTING.md).
 Hosted CI checks Rust/CLI, documentation and repository hygiene; it does not

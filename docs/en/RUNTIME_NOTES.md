@@ -35,3 +35,16 @@ See [native cadence](native-cadence.md) and shared
 ## God of War I
 
 Adapter pending. GoW II results do not certify its different ABI/runtime.
+
+## Persistence update C12
+
+Current runner:
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`.
+The 157 EE/VU source/object pairs retained size/mtime, with a runner backup.
+Eight real-SIO2/filesystem cases and integrated Metal checks passed; six
+failures were reproduced on the base. Persistent saves were still empty;
+game probes use another private card. A 1,800-frame combat clip on this
+runner consumed all 1,440,000 stereo frames with zero PCM shortages.
+Listening/sync and actual game saving remain pending. The preceding table's
+other window/movie results belong to its previous runner hash.
+See [memory cards](memory-cards.md).

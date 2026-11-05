@@ -345,3 +345,29 @@ Reloaded como indício de DRM na primeira linha de AGENTS. Isso não identifica
 um binário modificado: é um falso positivo de texto. Nenhum waiver foi criado;
 a validação nativa permanece nos checks e evidências específicos do projeto.
 O primeiro scan gitleaks 8.30.1 de arquivos publicáveis não encontrou segredos.
+
+### Persistência de cards e teste de controles — 5/11
+
+Iniciada a primeira etapa do plano, usando apenas card privado e inputs
+normais no jogo. A inspeção de SIO2 encontrou falhas de armazenamento reais:
+dirty era limpo antes do I/O e o destino era truncado diretamente, sem flush
+forçado no encerramento. Seis regressões foram reproduzidas na base fixada.
+Oito casos próprios exercitam o protocolo SIO2 e arquivos reais, incluindo
+reabertura em processo novo, recuperação de diretório, escrita parcial,
+hard link, encerramento, falha no encerramento e recusa de arquivo truncado.
+
+C12 segue o contrato de swap do fsx do SDK com helper C++ estreito: temporário
+exclusivo, escrita/flush/sync/close conferidos e rename depois de completo.
+Falhas mantêm o destino e dirty para retry. Shutdown força o commit e reporta
+erro como motivo final e código não zero. Leitura exige raw 528 bytes/página
+com 8.650.752 bytes. Não muda comandos do card, dados ou lógica do jogo.
+Patches exatos no staging, checkouts upstream originais e snapshots compatíveis.
+Método/limites: [memory-cards.md](memory-cards.md).
+
+Check normal passou com dez testes Rust e treze Python, fmt e Clippy.
+Integração sintética completa com Metal passou, incluindo os oito casos e
+refresh/VU incremental. Runner local atualizado para
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`;
+157 fontes e 157 objetos EE/VU mantiveram tamanho/mtime e backup foi guardado.
+O diretório persistente real continuava vazio. Campanha e ciclo real de save
+point continuam pendentes; regressão de armazenamento não os substitui.

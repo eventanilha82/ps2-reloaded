@@ -80,6 +80,20 @@ def main():
                 cwd=work, env=environment, log=work / "queue-sign.log", timeout=15)
     bounded([str(queue_test)], cwd=work, env=environment, log=work / "queue-run.log", timeout=10)
     print((work / "queue-run.log").read_text(), end="")
+    card_test = work / "memory-card-test"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
+               f"-I{upstream / 'runtime/src'}", str(ROOT / "tests/memory_card.cpp"),
+               "-o", str(card_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "card-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(card_test)],
+                cwd=work, env=environment, log=work / "card-sign.log", timeout=15)
+    for mode in ["persist", "reopen", "retry", "partial", "hardlink", "shutdown", "shutdown-failure", "truncated"]:
+        directory = work / "cards" / ("persist" if mode == "reopen" else mode)
+        log = work / f"card-{mode}.log"
+        bounded([str(card_test), mode, str(directory)], cwd=work, env=environment, log=log, timeout=15)
+        print(next(line for line in reversed(log.read_text().splitlines()) if line.startswith("[memory-card]")))
     input_test = work / "window-input-test"
     command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                f"-I{stage / 'host'}", f"-I{upstream / 'runtime/include'}",

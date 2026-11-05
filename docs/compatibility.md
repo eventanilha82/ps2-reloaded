@@ -14,7 +14,7 @@ Sessões de 2026-11-04/05, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
 | 6. Renderização correta | 1.600 geometrias independentes; 28.800 desenhos CPU e Metal | Arena observada; AA1 geral implementado; replay completo referencial pendente | Não validada |
 | 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; runner final sem faltas de PCM nos trechos de combate/cinematic; confirmação auditiva e sincronismo pendentes | Não validado |
 | 8. Input funcional | Dezesseis casos teclado/gamepad até bytes SIO2; sem dispositivo físico | Ataques e respostas observados; teclado com analógico direito e L3/R3 implementado; controle físico pendente | Não validado |
-| 9. Saves funcionais | Diretório persistente testado; não equivale a save do jogo | Snapshot do runtime salvo/carregado; save point/memory card do jogo pendente | Não validado |
+| 9. Saves funcionais | Oito casos SIO2/filesystem: persistência, reabertura, falhas e encerramento | Snapshot do runtime salvo/carregado; save point/memory card do jogo pendente | Não validado |
 | 10. Timing preservado | Sem alteração intencional; falta referência diferencial | Não validado | Não validado |
 | 11. Campanha completa | Não se aplica | Não validada | Não validada |
 
@@ -124,7 +124,7 @@ zero em ambas. A mediana do contador GS ficou próxima de 60/s nos dois
 caminhos, mas os mínimos melhoraram. Esse contador inclui comandos de
 apresentação consumidos com janela oculta, não imagens únicas do jogo.
 
-No runner padrão `08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`,
+No runner de validação de cadência `08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`,
 os trechos finais de combate (900 frames) e cinematic (1.800 frames) tiveram
 zero faltas de PCM, sem profiler/captura. A imagem interna 1× do tutorial
 permaneceu byte a byte igual à anterior. Probe SDL privado validou dois
@@ -134,4 +134,13 @@ O refresh preservou tamanho/mtime das 157 fontes e 157 objetos do jogo,
 reutilizando AOT; não havia memory card real para conferir conteúdo.
 Método, diagnósticos ainda pendentes e testes sintéticos:
 [native-cadence.md](native-cadence.md), `evidence/native-cadence.json`.
+
+## Persistência de cards C12
+
+Runner atual:
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`.
+Oito casos SIO2/filesystem passaram, com seis regressões reproduzidas na base.
+Uma nova rodada de combate de 1.800 frames consumiu todos os 1.440.000 frames
+estéreo sem falta de PCM. O save point real continua pendente; dados e limites
+em [memory-cards.md](memory-cards.md).
 

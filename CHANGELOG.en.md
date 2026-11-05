@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Whole-file memory-card commit, failure retry, truncated-input refusal and forced shutdown commit; eight real SIO2/filesystem cases, six reproduced base regressions. Actual game save-point validation remains pending.
 - Official name PS2 Reloaded; package and CLI `ps2-reloaded`.
 - Native Rust CLI over pinned REA SDK: inspect/build/run/verify/doctor,
   incremental compile-vu and runtime-only refresh.

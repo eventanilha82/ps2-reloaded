@@ -20,6 +20,7 @@ or pull requests in upstream repositories.
 | C9 | SDL host: bounded callback/SPSC PCM transport, backpressure, prefill, short transition ramps and bounded drain | Exact steady PCM, 200,000 concurrent frames, ThreadSanitizer and real dummy callback drain passed |
 | C10 | GPU surface: submit pending work and skip Timeout/Occluded without reconfiguring a still-valid surface | Old code failed; 15 real-Metal driver-boundary cases passed; one window pair reduced 478→1 configurations |
 | C11 | macOS host/GS: separate existing consumer from SDL UI, publish resize/progress atomically and serialize stats through existing FIFO | Stats regression fails on base; handoff/TSan passed; two clean minimize/restore pairs: UI two shortages each, worker zero |
+| C12 | SIO2/host storage: complete-file commit, retain pending data after failure, validate raw input and force commit at shutdown with authoritative error | Six base regressions fail and pass with fix; ordinary persistence/reopening pass on both; eight cases and integrated Metal pipeline passed; actual game save-point cycle pending |
 
 C4 is a local development adaptation. C5 concerns this adapter rather than a
 replacement runtime. All others retain audited preimages and reproducible
@@ -32,6 +33,8 @@ persist in other process threads, so no full leak-resolution claim is made.
 Detailed descriptions, reproductions and qualification limits are in the
 Portuguese drafts, [AA1/audio](aa1-audio-research.md),
 [queue](gs-queue.md) and [native cadence](native-cadence.md).
+Card storage details and platform/durability limits are in
+[memory cards](memory-cards.md).
 Before upstream submission, verify the exact target revision, reproduce the
 failure/fix and review the patch independently. Only submit a draft the owner
 has explicitly approved for that upstream destination.

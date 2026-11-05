@@ -39,7 +39,7 @@ consultadas e decisões de reuso. Não substituem a validação local do runtime
 | Gráficos | Runtime existente | REUSE | GS, rasterizador e WGSL existentes; SDL_Metal_CreateView no host Apple. |
 | Áudio | Runtime existente | REUSE | IOP/SPU2 e callback SDL existentes, sem novo mixer. |
 | Input | Runtime existente | REUSE | Parser de input para testes e backend SDL no runner. |
-| Saves | Runtime + SDK | REUSE/ADAPT | `--memcard` no runner; caminhos persistentes por jogo/revisão no adaptador. Não sobrescrever saves em rebuilds. |
+| Saves | Runtime + SDK | REUSE/ADAPT | `--memcard` e caminhos persistentes por jogo/revisão; C12 segue o contrato fsx do SDK para commit completo, retry e shutdown. Oito casos sintéticos, save point real pendente. Ver [memory-cards.md](memory-cards.md). |
 | Testes referenciais | PCSX2 | REFERENCE | Comparação futura de estados; não é dependência do executável final. |
 | Análise | morluto/rea + Ghidra | REUSE como ferramenta | CLI/MCP com integração Codex e bridge Ghidra/MIPS; sem alterar MCP global nem instalar tudo antes de existir um problema concreto. |
 | Identidade da ISO e bridge de processo | Adaptador Rust | IMPLEMENT | Cola necessária entre SDK, manifest TOML e comandos existentes. |
