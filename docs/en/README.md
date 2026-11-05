@@ -1,0 +1,30 @@
+# Documentation
+
+[Português (Brasil)](../README.md) · **English**
+
+PS2 Reloaded is an experimental native recompilation project. Start with the
+[README](../../README.en.md). Observed compatibility is separate from future goals.
+
+| Topic | English | Português |
+|---|---|---|
+| Architecture and AOT | [Architecture](architecture.md) | [Arquitetura](../architecture.md) |
+| Compatibility | [Observed criteria](compatibility.md) | [Critérios observados](../compatibility.md) |
+| Roadmap and progress | [Current milestones](progress.md) | [Full dated log](../progress.md) |
+| Controls | [Keyboard and controller](input.md) | [Teclado e controle](../input.md) |
+| Audit and decisions | [Research](research.md) | [Pesquisa](../research.md) |
+| References | [Inventory](upstreams.md) | [Inventário](../upstreams.md) |
+| Additional sources | [Decisions](additional-upstreams.md) | [Decisões](../additional-upstreams.md) |
+| AA1 and audio | [Research and validation](aa1-audio-research.md) | [Pesquisa e validação](../aa1-audio-research.md) |
+| AA1 behavior | [Implementation and limits](gs-aa1.md) | [Implementação e limites](../gs-aa1.md) |
+| GS queue | [macOS wakeups](gs-queue.md) | [Notificação no macOS](../gs-queue.md) |
+| Window cadence | [UI/GS/Metal](native-cadence.md) | [UI/GS/Metal](../native-cadence.md) |
+| Differential testing | [Method](differential-testing.md) | [Método](../differential-testing.md) |
+| Runtime lifecycle | [Notes](RUNTIME_NOTES.md) | [Notas](../RUNTIME_NOTES.md) |
+| Upstream contributions | [Drafts C1–C11](CONTRIBUTIONS.md) | [Rascunhos C1–C11](../CONTRIBUTIONS.md) |
+
+English pages cover current contracts, decisions, results and limitations.
+The detailed chronological investigation log remains in Portuguese. Numerical
+evidence is shared under `../evidence/`, rather than duplicated per language.
+
+Development: [CONTRIBUTING](../../CONTRIBUTING.md).
+Licenses: [THIRD_PARTY](../../THIRD_PARTY.en.md). History: [CHANGELOG](../../CHANGELOG.en.md).

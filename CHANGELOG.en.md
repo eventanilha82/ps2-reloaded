@@ -1,0 +1,29 @@
+# Changelog
+
+[Português (Brasil)](CHANGELOG.md) · **English**
+
+## Unreleased
+
+- Official name PS2 Reloaded; package and CLI `ps2-reloaded`.
+- Native Rust CLI over pinned REA SDK: inspect/build/run/verify/doctor,
+  incremental compile-vu and runtime-only refresh.
+- Experimental GoW II manifest; separate GoW I adapter explicitly pending.
+- Reused native PS2 Web pipeline, private staging, receipts, logs, locks and saves.
+- Bash 3.2, CMake shader quoting and Exit-unwind adaptations with synthetic regressions.
+- Fresh signed development copies of tools/runners, preserving previous artifacts.
+- GoW II menus/introduction/short combat on M4; user reported 20→60 FPS after
+  VU coverage expansion. 590 native VU entries; sampled interpreter checks recorded.
+- General GS AA1 for textured/Gouraud/fog lines/triangles; independent synthetic
+  geometry and CPU/Metal validation, with full GS fidelity still pending.
+- Matching address-based GS queue wait/wake on macOS; keyboard right stick and
+  L3/R3, with sixteen real-SIO2 protocol cases.
+- Wide SPU2 mix/master intermediates after reproducing signed overflow.
+- Bounded SPSC/SDL callback audio, 64 ms prefill, short transient ramps,
+  backpressure, bounded drain, exact steady PCM and concurrency tests.
+- Surface Timeout/Occluded preserves a valid surface; fifteen real-GPU regression cases.
+- macOS GS/Metal consumer separated from SDL UI; atomic resize/progress,
+  ordered stats and scoped temporary objects. Short minimize/restore pairs
+  improved PCM continuity; full listening/campaign remain pending.
+- Audited 28 references and recorded revisions/licenses; current SDK pin retained.
+- Initial focused Git history, source-only publication, PT/EN documentation,
+  contribution templates and automated repository/Rust/CLI checks.

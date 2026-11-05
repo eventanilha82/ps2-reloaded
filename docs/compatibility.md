@@ -1,0 +1,137 @@
+# Compatibilidade observada
+
+**Português (Brasil)** · [English](en/compatibility.md)
+
+Sessões de 2026-11-04/05, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
+
+| Critério | Fixture própria | God of War II | God of War I |
+|---|---|---|---|
+| 1. Build concluído | Testado | Compilado com SCUS_974.81 | Adaptador pendente |
+| 2. Executável ARM64 | Cabeçalho Mach-O conferido | Mach-O ARM64 conferido | Pendente |
+| 3. Processo inicializado | Executado e encerrado | Executado com SDL2/wgpu/Metal no Apple M4 | Pendente |
+| 4. Menu funcional | Não se aplica | Seleção e início da introdução executados | Não validado |
+| 5. Gameplay funcional | Não se aplica | Combate curto na primeira arena; confirmação visual do usuário | Não validado |
+| 6. Renderização correta | 1.600 geometrias independentes; 28.800 desenhos CPU e Metal | Arena observada; AA1 geral implementado; replay completo referencial pendente | Não validada |
+| 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; runner final sem faltas de PCM nos trechos de combate/cinematic; confirmação auditiva e sincronismo pendentes | Não validado |
+| 8. Input funcional | Dezesseis casos teclado/gamepad até bytes SIO2; sem dispositivo físico | Ataques e respostas observados; teclado com analógico direito e L3/R3 implementado; controle físico pendente | Não validado |
+| 9. Saves funcionais | Diretório persistente testado; não equivale a save do jogo | Snapshot do runtime salvo/carregado; save point/memory card do jogo pendente | Não validado |
+| 10. Timing preservado | Sem alteração intencional; falta referência diferencial | Não validado | Não validado |
+| 11. Campanha completa | Não se aplica | Não validada | Não validada |
+
+O teste sintético confere stores em RAM para delay slot, anulação de
+branch-likely, 64 bits, FPU, LQ/SQ de 128 bits e não retorno de Exit. Os testes
+VU upstream passam em código ARM64 nativo e Wasm. Isso não comprova todas as
+instruções R5900, exceções, NaNs/denormals, alinhamento ou comportamento VU
+completo. Não ocorreu replay completo no PCSX2. A referência AA1 agora executa
+funções SW PCSX2 inalteradas num processo separado, com entradas sintéticas.
+
+O runner com SDL2 e wgpu-native executou a introdução e a primeira arena
+com Metal (`[gpu] Apple M4 ()`). Capturas privadas mostram ataques, contador
+de hits, sangue e orbes. O usuário também confirmou gameplay na janela.
+Isso não demonstra fidelidade de todos os efeitos ou de outras cenas.
+
+Performance inicial: o usuário observou 15 FPS com captura de frames (o
+upstream desativa workers nesse modo), depois 20 FPS sem captura e com
+workers. Um trecho de 1.800 frames levou 89,34 s de parede, incluindo
+inicialização e amostragem de CPU. O perfil apontou o worker VU no
+interpretador; foram capturados 424 programas VU ausentes da cobertura
+inicial. Após compilação incremental, o usuário informou 60 FPS e áudio
+aparentemente bom. O mesmo trecho levou 32,49 s (média de 55,40 frames/s
+incluindo inicialização e carga de snapshot, sem amostragem de CPU). Não
+houve novos misses VU registrados nesses 1.800 frames. O teste anterior
+tinha amostragem de CPU; trata-se de uma comparação de duas execuções,
+não de um benchmark estatístico nem de tempo GPU medido.
+O FPS informado pelo usuário vem do mostrador de apresentação da janela;
+um contador independente dos quadros internos do jogo ainda está pendente.
+Nenhum clock, física ou lógica de combate foi alterado.
+
+Evidências: `evidence/gow2-source.json`, `evidence/gow2-audio-signal.json`
+e `evidence/gow2-performance-{before,after}.json`. Em teste separado de
+300 frames, `PS2_VU_CHECK` comparou pelo menos 152.100 chamadas amostradas
+com o interpretador upstream, com zero divergências reportadas. Essa
+referência compartilha o runtime e não equivale a comparação com hardware
+PS2 ou PCSX2. Resultado em `evidence/gow2-vu-check.json`; resumo funcional
+em `evidence/gow2-functional.json`. Capturas, áudio, snapshots e código
+derivado permanecem em `.work/`.
+
+Reconhecimento por BOOT2: GoW II possui IDs candidatos no manifest; GoW I
+reconhece `SCUS_973.99` da configuração KIexster. A lista de hashes de revisões
+validadas está vazia. `inspect` informa `fingerprinted-unverified`; build/run
+continuam experimentais. Não foram importados hashes ou benchmarks de terceiros.
+
+## Avaliação posterior de imagem e áudio
+
+O usuário confirmou dificuldade de leitura do tutorial. A recaptura interna
+mostra o Quadrado com contorno fraco/incompleto; o atlas decodificado da fonte
+tem glifos definidos, e o símbolo usa geometria separada. Em captura equivalente,
+2× melhora ambos. O teste 2× de combate teve queda de desempenho, fila SDL
+a 0 ms e distorção ouvida pelo usuário; a escala padrão permanece em 1×.
+A causa exata do resultado em 1× ainda exige referência PS2/PCSX2 alinhada.
+
+O áudio da arena foi considerado aparentemente bom no teste anterior em 1×;
+nas cinematics o usuário relata estalos. O produto do volume master não
+estourou em 7.917.248 frames PCM da introdução. Sete programas VU adicionais
+foram capturados e validados, sem incorporação ao build. Isso não identifica
+a causa completa dos estalos. Metadados: `evidence/gow2-quality-review.json`.
+
+4K é alvo solicitado para GoW I/II. A renderização interna 4K em tempo real
+ainda não foi implementada/validada; o backend atual limita a escala a 3×.
+
+## Histórico do protótipo do tutorial em 1×
+
+O build padrão recebeu a adaptação AA1 documentada em [gs-aa1.md](gs-aa1.md).
+O Quadrado e o Triângulo têm contorno completo no mesmo frame de 512×448,
+sem mudança da fonte texturizada. Quinze casos sintéticos passaram em CPU
+e Metal. Na primeira comparação de 600 frames sem instrumentação, ambos
+executaram aproximadamente 60 frames/s. Rodadas posteriores oscilaram
+também no anterior imutável; não demonstram 60 FPS sustentados em todas as
+condições. Esse protótipo conservava o shader comum original. Foi substituído
+pelo AA1 geral; os dois shaders agora recebem correções de interpolação/fog.
+
+A cinematic continua com quedas breves e filas SDL vazias no trecho medido;
+a causa dos estalos permanece em investigação. O áudio do jogo, o timing e
+a fidelidade visual completa ainda não estão certificados. Dados em
+`evidence/gow2-gs-aa1.json`.
+
+A falha de notificação da fila GS no macOS foi reproduzida e corrigida;
+dezoito casos de wake/timeout passaram. Isso não comprova o fim dos estalos.
+Analógico direito e L3/R3 do teclado passaram em dezesseis casos com leitura
+SIO2 real; o uso interativo durante a campanha permanece pendente.
+Ver [gs-queue.md](gs-queue.md) e [input.md](input.md).
+
+## AA1 geral e transporte de áudio
+
+A pesquisa das 28 referências e a validação independente estão em
+[aa1-audio-research.md](aa1-audio-research.md). Alpha, Z e RGB plano exatos
+na matriz; RGB Gouraud admite um nível. Amostras da grade nativa passaram
+também em 1.800 desenhos por escala 2× e 3×. Isso não certifica todas as
+amostras ampliadas, texturas, efeitos ou desempenho em jogo.
+O mixer usa intermediários largos e o callback aplica rampas apenas em
+transições, preservando PCM estável. Resultados atuais:
+`evidence/aa1-audio-validation.json`. Um trecho confirmado de cinematic,
+frames 6.000→7.800, completou 30 segundos sem falta de PCM e com mediana
+de apresentação 59,9/s. Todos os 1.440.032 frames estéreo foram consumidos.
+No combate ainda foram observadas faltas de PCM e oscilações. Sem prova de
+campanha, escuta de todo o filme ou áudio perfeito.
+
+## Cadência nativa após separar UI e GS
+
+O runner atual usa GS/Metal num consumidor independente da UI no macOS e
+conserva a superfície após Timeout/Occluded. Em duas comparações curtas
+de minimizar/restaurar, mesmo executável/cena/900 frames e ordem inversa,
+o caminho com GS na UI registrou duas faltas de PCM em cada rodada; o worker,
+zero em ambas. A mediana do contador GS ficou próxima de 60/s nos dois
+caminhos, mas os mínimos melhoraram. Esse contador inclui comandos de
+apresentação consumidos com janela oculta, não imagens únicas do jogo.
+
+No runner padrão `08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`,
+os trechos finais de combate (900 frames) e cinematic (1.800 frames) tiveram
+zero faltas de PCM, sem profiler/captura. A imagem interna 1× do tutorial
+permaneceu byte a byte igual à anterior. Probe SDL privado validou dois
+redimensionamentos e saída por `window closed`; botão físico e fullscreen
+permanecem sem teste. Não certifica áudio perfeito, sincronismo ou campanha.
+O refresh preservou tamanho/mtime das 157 fontes e 157 objetos do jogo,
+reutilizando AOT; não havia memory card real para conferir conteúdo.
+Método, diagnósticos ainda pendentes e testes sintéticos:
+[native-cadence.md](native-cadence.md), `evidence/native-cadence.json`.
+

@@ -1,0 +1,80 @@
+# Technical audit and decisions
+
+[Português: detailed audit](../research.md) · [Documentation](README.md)
+
+Audit dates: November 4–5, 2026. The shortest verified path for GoW II on
+Apple Silicon reuses **PS2 Web Recomp** and the portable **REA Launcher SDK**
+core through a Rust CLI. GoW I requires a separate PS2Recomp/KIexster adapter.
+Their CPU models, generated interfaces, overrides and runtimes are not interchangeable.
+
+| Component | Decision | Rationale |
+|---|---|---|
+| REA Launcher SDK | Reuse/adapt | Portable hashing, atomic writes, paths, locks and logs; no Win32/egui dependency in the CLI |
+| PS2 Web Recomp | Reuse for GoW II | Existing eerecomp, vurecomp, native SDL/wgpu host and discovery pipeline |
+| PS2Recomp/KIexster | Separate future GoW I adapter | KIexster pins a specific base and patch order; not a substitute for the GoW II ABI |
+| Graphics and audio | Existing runtime | GS/raster/WGSL, IOP/SPU2 and SDL; general missing functionality fixed locally |
+| Input and saves | Reuse/adapt | Existing SDL/SIO2 and memory-card support; persistent paths outside staging |
+| Rust bridge | Implement glue only | Identity, manifests, supervised process execution, integrity and receipts |
+| PCSX2 | Reference only | Independent synthetic AA1 oracle; full state replay still pending |
+| REA/Ghidra | Analysis tools | Use for a concrete reverse-engineering problem; no global installation or MCP changes |
+| New MIPS/LLVM compiler or Metal renderer | Discard | Would duplicate available components without evidence of need |
+
+## Platform and game evidence
+
+The native build produced ARM64 recompiler tools/runtime with Apple Clang 21.
+The owner's GoW II SCUS_974.81 ran menus, introduction and short combat on M4.
+That local execution is distinct from upstream's Chrome demonstrations.
+GoW I build/runtime execution is not established by ARM64 branches elsewhere.
+
+The initial ELF generated 118 EE translation units; unit counts are not
+function counts or compatibility scores. Missing VU programs were later
+captured and compiled incrementally. Full indirect-entry/scene coverage,
+campaign, timing and real memory-card save/load remain unverified.
+
+The manifest's BOOT2 candidates come from inspected references, including
+PCSX2's pinned GameIndex. Serial recognition identifies a title, not a verified
+revision. Unknown revisions remain explicitly experimental; hashes alone do
+not establish compatibility.
+
+## Research scope and licenses
+
+The original inventory covers 22 requested repositories; six additional
+sources were audited separately. Revisions, source hashes, branch/tag refs,
+selected issues/PRs and releases are recorded in
+[upstreams.json](../evidence/upstreams.json) and
+[additional-upstreams.json](../evidence/additional-upstreams.json).
+AA1/audio research selected 347 files/documents across 28 references;
+this is not a review of all code or proof of universal superiority.
+Build inputs are defined by `third_party/pins.toml`, not reference HEADs.
+
+The current adapter/runtime base is MIT, with separate SDK/SDL/wgpu licenses.
+PS2Recomp, KIexster and PCSX2 carry GPL obligations; no GPL runtime is merged
+into the MIT GoW II product. The optional PCSX2 tool runs privately/separately
+on original synthetic inputs. Shipwright had no verified root license in
+the audited revision and contributes no code. See
+[third-party notices](../../THIRD_PARTY.en.md).
+
+Native adaptations address SDL2 Metal attachment, C++20, pinned wgpu-native,
+Bash 3.2 portability, CMake quoting and development signing. Python/Bash build
+tools are retained to reuse discovery instead of implementing a second compiler.
+The game logic stays original; a visually plausible rewritten game would not
+establish behavioral equivalence.
+
+## Reproduced issues and remaining uncertainty
+
+Full SDL/source reads and some Git status operations blocked during local
+investigation. Bounded reads succeeded; the filesystem cause was not proven.
+Normal bootstrap checks revisions/artifact hashes. Optional
+`python3 scripts/fetch_upstreams.py --verify-sources` audits every source blob;
+the bridge still refuses tracked runtime modifications before building.
+Owned stuck diagnostics were terminated without resetting Git or global settings.
+
+Taskgated rejected some local executables despite on-disk signature checks.
+Fresh-inode copies, local ad hoc signatures and backups are reproduced in the
+workspace. This is not distribution signing or a system security change.
+
+General AA1, SPU2 overflow, callback transport, queue wakeups and native cadence
+have separate evidence and limits. Contributions C1–C11 remain drafts.
+See [AA1/audio](aa1-audio-research.md), [native cadence](native-cadence.md) and
+[compatibility](compatibility.md). Preserve simple integration and raise quality
+through measured, general fixes rather than game-specific conditions.

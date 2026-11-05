@@ -1,0 +1,38 @@
+# Verificação nativa — macOS ARM64
+
+**Português (Brasil)** · [English](en/RUNTIME_NOTES.md)
+
+PS2 Reloaded está na fase CLI. Testes Wine/Win32 ou a GUI do template não
+validam esta plataforma. Sessão: Apple M4, macOS 27.0, 5/11/2026.
+
+## God of War II SCUS_974.81
+
+Runner: `08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`.
+Escala interna 1×, áudio estéreo 48 kHz, ISO somente leitura, cards privados.
+
+| Caminho | Resultado observado |
+|---|---|
+| Limite de frames | Combate: 900; filme: 1.800; motivo final `frame limit reached`, processo aguardado |
+| Áudio nesses trechos | 720.000 e 1.440.032 frames estéreo consumidos; zero faltas de PCM |
+| Minimizar/restaurar | Dois pares privados: worker sem faltas; GS na UI com duas em cada controle |
+| Resize | Probe do host final mudou 800×600 → 960×720 com janela real |
+| Fechamento SDL | SDL_QUIT injetado no poller real; motivo `window closed`, 148.000 frames estéreo drenados, processo aguardado |
+| Botão do sistema | Clique físico não realizado; teste acima cobre evento SDL e shutdown |
+| Refresh | `verify gow2` passou; 157 fontes/157 objetos mantiveram tamanho/mtime; backup anterior preservado |
+| Tutorial | Frame 9.902 interno, 512×448, byte a byte igual ao anterior |
+| Processos | Dezesseis PIDs registrados nos probes não existiam na conferência final |
+
+Escuta, sincronismo prolongado, saída pelo menu do jogo, fullscreen, controle
+físico, ciclo salvar→fechar→reabrir→carregar, suspend/resume, múltiplos
+monitores e campanha permanecem pendentes. Não havia memory card persistente
+real para comparar. A assinatura ad hoc é de desenvolvimento local;
+distribuição e notarização não foram validadas.
+
+O pipeline sintético nativo com Metal passou sem dados comerciais, incluindo
+Exit, preservação de fontes/saves, adulteração, VU incremental e regressões
+de GS, áudio e concorrência. Método e limites: [native-cadence.md](native-cadence.md).
+Resultados: `evidence/native-smoke.json` e `evidence/native-cadence.json`.
+
+## God of War I
+
+Adaptador pendente. Resultados de GoW II não certificam o outro ABI/runtime.

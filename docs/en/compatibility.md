@@ -1,0 +1,75 @@
+# Observed compatibility
+
+[Português (Brasil)](../compatibility.md) · [Documentation](README.md)
+
+Sessions: November 4–5, 2026; macOS 27 ARM64, Apple M4, Clang 21,
+Rust 1.99.1. Build, boot, menu, gameplay and campaign are distinct states.
+
+| Criterion | Original synthetic fixture | God of War II | God of War I |
+|---|---|---|---|
+| Build completed | Tested | SCUS_974.81 compiled | Adapter pending |
+| Native ARM64 executable | Header checked | Mach-O checked | Pending |
+| Process initialized | Ran and exited | SDL2/wgpu/Metal on Apple M4 | Pending |
+| Functional menu | Not applicable | Menu and introduction reached | Unverified |
+| Functional gameplay | Not applicable | Short first-arena combat, visually confirmed by user | Unverified |
+| Correct graphics | Independent AA1 geometry and CPU/Metal matrices | Arena observed; general AA1 implemented; full differential replay pending | Unverified |
+| Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; latest short combat/movie tests without PCM shortage; listening/sync pending | Unverified |
+| Functional input | 16 keyboard/gamepad cases through SIO2 | Attacks/responses observed; physical controller pending | Unverified |
+| Functional saves | Persistent directory and marker preserved | Runtime snapshots work; actual game save-point cycle pending | Unverified |
+| Preserved timing | No intentional clock change; independent reference pending | Unverified | Unverified |
+| Complete campaign | Not applicable | Unverified | Unverified |
+
+The synthetic EE fixture checks delay slots, branch-likely annulment, 64-bit
+stores, FPU addition, 128-bit LQ/SQ and nonreturning Exit. Upstream VU tests
+compare native/Wasm results. This does not certify all R5900 instructions,
+exceptions, alignment, NaNs, denormals or VU hardware behavior.
+
+## Performance and VU coverage
+
+The user first observed 15 FPS with frame capture, which disables upstream
+workers, then 20 FPS without capture. Profiling found interpreted VU work.
+424 missing programs were captured and coverage reached 590 AOT entries.
+The user then reported 60 FPS and apparently good audio. One 1,800-frame run
+changed from 89.34 s to 32.49 s including startup; the former also sampled CPU.
+These are separate runs with different overhead, not a statistical benchmark.
+
+At least 152,100 sampled calls in a 300-frame AOT/interpreter comparison
+reported no difference. The reference shares the runtime and may share bugs;
+it is not a PS2/PCSX2 hardware comparison. No game clocks or combat logic changed.
+
+## Graphics, audio and lifecycle
+
+Tutorial text and symbols are distinct: glyphs are textures; the faint Square
+outline exposed missing AA1 geometry. General AA1 replaced the narrow prototype.
+Reference fixtures cover 1,600 geometries and 53,869 edge fragments; 28,800 CPU
+and Metal draws were validated in the broader matrix. Flat RGB/alpha/depth are
+exact; Gouraud RGB permits one level. Native samples at 2×/3× were checked,
+which does not certify every fractional sample or GS feature.
+
+The SPU2 master multiplication overflow was reproduced and fixed with int64
+intermediates. Stable PCM is unchanged by SDL transport; short ramps apply at
+transitions. Neither fix alone proved the cause of the reported cinematic pops.
+
+Latest runner:
+`08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`.
+GS/Metal runs separately from UI on macOS; Timeout/Occluded preserves the
+surface. Two short minimize/restore comparisons recorded two PCM shortages
+per UI-path run and zero per worker run. Final normal combat (900 frames) and
+movie (1,800 frames) also recorded zero, with a 59.9/s median GS counter.
+The counter includes consumed present commands while occluded and does not
+measure unique images. GPU percentage is an extrapolated runtime estimate.
+
+The 512×448 tutorial frame remained byte-identical. A private SDL probe
+resized twice and stopped normally on `window closed`; the physical close
+button was not clicked. Runtime refresh preserved size/mtime of 157 game
+sources and 157 objects. No real persistent card existed for content comparison.
+
+Full text/effect fidelity, long audio listening and sync, physical input,
+real save/load, campaign and internal 4K remain pending. Default is 1×;
+the backend currently limits scale to 3×. GoW I has no working adapter here.
+
+Serial recognition is not certification: commercial revisions remain
+`fingerprinted-unverified`. Evidence is shared under `../evidence/`, especially
+[native cadence](../evidence/native-cadence.json),
+[AA1/audio](../evidence/aa1-audio-validation.json) and
+[VU check](../evidence/gow2-vu-check.json).

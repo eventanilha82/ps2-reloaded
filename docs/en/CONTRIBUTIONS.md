@@ -1,0 +1,37 @@
+# Local upstream contribution drafts
+
+[Português: full drafts](../CONTRIBUTIONS.md) · [Documentation](README.md)
+
+None has been posted. Runtime drafts target PS2 Web Recomp
+`e026b971324068773eed88bf502437de9e581b6b`. No draft patches commercial game code.
+Publishing this private project repository does not authorize posting issues
+or pull requests in upstream repositories.
+
+| ID | Target and proposed change | Evidence/status |
+|---|---|---|
+| C1 | `scripts/port.sh`: portable lowercase conversion and empty-array behavior for macOS Bash 3.2, retaining discovery logic | Synthetic hostile paths and GoW II build/exploration validated |
+| C2 | CMake shader generation: add VERBATIM so spaces/apostrophes reach the compiler correctly | Original quoting failure reproduced; ARM64 build passed |
+| C3 | `kernel.cpp` Exit syscall: set internal unwind after halt so generated code returns to host | Synthetic forbidden store after Exit remains untouched; commercial effect not established |
+| C4 | Local development signing: fresh-inode, signed tool/runner copies and atomic replacement | Taskgated rejection reproduced; subsequent local runs passed; not distribution signing |
+| C5 | Adapter: expose existing VU capture/compiler through incremental `compile-vu`, with transactional receipt/runner preservation | 424 missing programs found; 590 AOT entries; 152,100 sampled interpreter comparisons without reported differences |
+| C6 | GS raster/WGSL: general line/triangle AA1, constant-preserving interpolation and correct fog weights | 1,600 independent geometries, 53,869 fragments, CPU/Metal matrices; full GS/hardware fidelity pending |
+| C7 | macOS queue: public address-based wait/wake on the same counter and timeout mechanism | Old idle-wakeup regression reproduced; 18 cases passed |
+| C8 | SPU2: wide mix/master multiplication before saturation | Old 24-voice case produced −144 instead of 32767; six sanitized cases passed |
+| C9 | SDL host: bounded callback/SPSC PCM transport, backpressure, prefill, short transition ramps and bounded drain | Exact steady PCM, 200,000 concurrent frames, ThreadSanitizer and real dummy callback drain passed |
+| C10 | GPU surface: submit pending work and skip Timeout/Occluded without reconfiguring a still-valid surface | Old code failed; 15 real-Metal driver-boundary cases passed; one window pair reduced 478→1 configurations |
+| C11 | macOS host/GS: separate existing consumer from SDL UI, publish resize/progress atomically and serialize stats through existing FIFO | Stats regression fails on base; handoff/TSan passed; two clean minimize/restore pairs: UI two shortages each, worker zero |
+
+C4 is a local development adaptation. C5 concerns this adapter rather than a
+replacement runtime. All others retain audited preimages and reproducible
+staging patches. Preserve existing FIFO message IDs, fallback paths and shutdown order.
+
+The C11 pool helper uses public ObjC calls; synthetic objects are destroyed
+before thread exit with the pool, unlike the control. Missing-pool warnings
+persist in other process threads, so no full leak-resolution claim is made.
+
+Detailed descriptions, reproductions and qualification limits are in the
+Portuguese drafts, [AA1/audio](aa1-audio-research.md),
+[queue](gs-queue.md) and [native cadence](native-cadence.md).
+Before upstream submission, verify the exact target revision, reproduce the
+failure/fix and review the patch independently. Only submit a draft the owner
+has explicitly approved for that upstream destination.

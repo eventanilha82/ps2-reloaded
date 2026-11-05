@@ -1,0 +1,30 @@
+# Changelog
+
+**Português (Brasil)** · [English](CHANGELOG.en.md)
+
+## Unreleased
+
+- Histórico inicial por tema, documentação PT/EN, snapshots da CLI e checks de repositório/CI.
+
+- Nome oficial PS2 Reloaded; pacote e CLI passam a se chamar `ps2-reloaded`.
+- CLI nativa Rust sobre REA Launcher SDK fixado, com inspect/build/run/verify/doctor.
+- Manifests GoW II experimental e GoW I explicitamente pendente.
+- Pipeline PS2 Web Recomp nativo, staging privado, receipts, logs e saves separados.
+- Adaptações locais de Bash 3.2, CMake shader quoting e syscall Exit.
+- Regressões upstream, CLI e teste integrado ARM64 sem dados comerciais.
+- Auditoria com commits/licenças, evidências e critérios de compatibilidade separados.
+- GoW II SCUS_974.81 executado no Apple M4 até combate; usuário confirmou 60 FPS e áudio aparentemente bom após ampliar a cobertura VU.
+- Comando compile-vu para capturas upstream, relinkagem e atualização transacional do receipt; GoW II usa 12.000 frames de exploração por padrão.
+- Cópias novas assinadas para ferramentas e lançamentos macOS; artefatos e saves preservados.
+- Auditoria dos seis links suplementares; 152.100 amostras VU sem divergência frente ao interpretador no trecho testado.
+- AA1 geral no GS para linhas/triângulos, incluindo textura/Gouraud/fog, substituindo o protótipo restrito do tutorial. Referência independente: 1.600 geometrias, 53.869 fragmentos e 28.800 desenhos CPU/Metal; fontes e fidelidade GS completa continuam em avaliação.
+- Comando refresh-runtime para relinkar atualizações do host reaproveitando EE/VU, com verificação de integridade, backup e preservação dos saves.
+- Pipeline AA1 separado; ambos os shaders recebem conservação de atributos constantes e pesos corretos de fog.
+- Correção da notificação da fila no macOS usando APIs públicas de espera/despertar por endereço, com dezoito casos sintéticos; estalos das cinematics ainda sob avaliação.
+- Teclado completo com analógico direito em I/J/K/L e L3/R3 em U/O, com dezesseis casos de teclado/gamepad conferidos nos bytes SIO2.
+- SPU2 com intermediários int64 antes da saturação, após reproduzir inversão de sinal no mix de 24 vozes; seis casos com sanitizer.
+- Transporte SDL com ring SPSC, prefill de 64 ms, backpressure, rampas transitórias de 2,67 ms e drenagem/estatísticas; PCM estável preservado. Testes concorrentes, ThreadSanitizer e callback SDL dummy.
+- Pesquisa atualizada das 28 referências registradas, incluindo comparação do SDK Akita v0.4.3; pin do build preservado.
+- Aquisição Timeout/Occluded mantém a superfície válida; regressão com quinze casos e trabalho Metal real pendente.
+- Consumidor GS/Metal separado da UI SDL no macOS, resize/progresso atômicos, estatísticas ordenadas na fila existente e pools locais de objetos temporários. Duas comparações de minimizar/restaurar: zero faltas de áudio no worker, duas em cada controle com GS na UI.
+

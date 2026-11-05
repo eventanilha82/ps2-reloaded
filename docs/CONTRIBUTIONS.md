@@ -1,0 +1,161 @@
+# Rascunhos locais para upstream
+
+**Português (Brasil)** · [English](en/CONTRIBUTIONS.md)
+
+Nenhum foi publicado. Todos se aplicam ao PS2 Web Recomp
+`e026b971324068773eed88bf502437de9e581b6b`, sem patch de jogo.
+
+## C1 — Shell portátil no macOS
+
+Alvo: `scripts/port.sh`.
+
+Trocar `${source_path,,}` por `$(printf '%s' "$source_path" | tr '[:upper:]'
+'[:lower:]')`; evitar `set -u` nesse script com arrays vazios no Bash 3.2.
+Manter `set -eo pipefail`. A alternativa seria exigir outro Bash, que não é
+necessário para o pipeline. O teste integrado usa Bash do macOS e caminhos
+com espaço, apóstrofo, acento e extensão ISO maiúscula.
+
+Estado: validado com fixture sintética e build/exploração de GoW II SCUS_974.81.
+
+## C2 — Embutir shaders com VERBATIM
+
+Alvo: os dois `add_custom_command` de shaders em `CMakeLists.txt`.
+
+Acrescentar `VERBATIM`. Sem a opção, Ninja gera argumentos `-DSRC` e `-DOUT`
+com espaços parcialmente escapados, mas um apóstrofo no path abre uma quote
+de shell: `unexpected EOF while looking for matching`. A falha foi reproduzida
+no primeiro teste integrado; após o ajuste o mesmo caminho compila.
+
+Estado: validado em build real ARM64 com SDL2/wgpu-native; sem alteração gráfica.
+
+## C3 — Exit deve retornar ao host
+
+Alvo: `runtime/src/kernel.cpp`, `case 0x04` da syscall.
+
+Após `halt("Exit")`, marcar `c.pc |= kUnwind`. O código gerado retorna da
+syscall apenas quando o PC muda. Sem unwind, o teste executa bytes após Exit
+e pode terminar como missing code, apesar do primeiro diagnóstico dizer Exit.
+O fixture inclui um store proibido após a syscall e verifica que ele não
+acontece. Valores anteriores de RAM permanecem iguais. A análise do log agora
+prioriza o motivo final de parada e não transforma um primeiro Exit em sucesso.
+
+Estado: regressão reproduzida e corrigida no runner nativo; impacto em jogo
+comercial ainda não verificado. Não altera lógica, física, IA ou clock do jogo.
+
+As adaptações são aplicadas por funções com preimages exatos em
+`crates/runtime-bridge/src/lib.rs`. O checkout upstream fica limpo. Os diffs
+reproduzíveis estão em `patches/`; rever antes de atualizar o commit fixado.
+
+## C4 — Assinatura local de executáveis no macOS
+
+Taskgated encerrou CMake, Ninja e eerecomp com rejeição de assinatura nesta
+máquina. O bootstrap normaliza assinaturas ad hoc das cópias locais; o port.sh
+adaptado copia e assina o runner antes das explorações. Novos inodes evitam
+alterar executáveis mapeados ou hard links de caches. É uma correção de
+desenvolvimento local; distribuição/notarização continua pendente. Não há
+alteração de lógica do jogo, entitlement inventado ou ferramenta global.
+
+Uma nova rejeição do CMake ocorreu mesmo com assinatura ad hoc válida em
+disco. O adaptador agora prepara ferramentas em novos inodes a cada build,
+assinando o temporário antes da troca atômica. Cada execução do runner
+também recebe uma cópia assinada, sem modificar o artefato cujo hash está
+no receipt. A repetição de snapshots comerciais funcionou com cópias novas;
+o teste sintético inclui execução depois de restaurar um artefato alterado.
+O teste integrado reproduziu novamente a rejeição do eerecomp; a preparação
+por build agora cobre CMake, Ninja, eerecomp e vurecomp.
+
+## C5 — Cobertura VU no adaptador de GoW II
+
+Alvo: integração PS2 Reloaded; referência para documentação do port.sh.
+
+Um scan de 3.600 frames compilava principalmente a introdução. O perfil
+na primeira arena mostrou o worker VU no interpretador; a captura upstream
+encontrou 424 programas ausentes. Reutilizar `vurecomp` e relinkar produziu
+590 entradas AOT (86 destinos de salto). O adaptador oferece `compile-vu`,
+preserva o runner anterior em caso de erro e atualiza o receipt após sucesso.
+GoW II explora 12.000 frames por padrão. Capturas de imagens são separadas
+das medições de janela porque o upstream desativa workers nesse modo.
+
+Estado: SCUS_974.81, Apple M4. Usuário reportou 20 → 60 FPS e áudio
+aparentemente bom. Duas execuções do mesmo trecho de 1.800 frames levaram
+89,34 e 32,49 s, incluindo startup (a primeira também tinha amostragem de
+CPU). Sem novos misses VU no segundo trecho; pelo menos 152.100 amostras
+de um teste separado não divergiram do interpretador upstream. Sem alteração
+de relógio, física, lógica de combate ou algoritmo VU. Não é prova de campanha.
+
+## C6 — AA1 geral no GS e precisão de atributos constantes
+
+Alvo: raster.cpp, gpu.cpp e shaders GS. Linhas e triângulos precisam de
+cobertura de borda, alpha de sete bits, interpolação e teste de Z sem escrita
+nas bordas. Implementação própria em `patches/ps2-web-recomp-aa1.toml` e
+`native/aa1_geometry.hpp`, sem condições por jogo. Inclui conservação de
+atributos constantes e peso de fog 256−f. Validação: 1.600 geometrias e
+53.869 fragmentos contra funções SW PCSX2 inalteradas em processo separado;
+28.800 desenhos CPU e 28.800 Metal. Alpha/Z/RGB plano exatos; Gouraud admite
+um nível. Não certifica todo GS ou hardware. Proveniência em `gs-aa1.md`.
+Rascunho destinado ao PS2 Web; nada enviado ao PCSX2 ou outro upstream.
+
+## C7 — Fila GS no macOS ARM64
+
+Alvo: queue.cpp. APIs públicas de espera/despertar por endereço do macOS,
+mantendo predicates, timeout e fallback. Dezoito casos exercitam wake,
+timeout e cancelamento. Medições variaram também na base; não afirmar ganho
+estável sem comparação do mesmo trecho e condições. Detalhes: `gs-queue.md`.
+
+## C8 — Overflow antes da saturação do SPU2
+
+Alvo: iop/spu2.cpp. Com 24 vozes positivas, mix × master em 32 bits inverte
+sinal antes de clamp16: teste reproduziu −144 em vez de 32767. Produto e
+diagnósticos passam a int64. Seis casos do mixer real passam com sanitizer
+de overflow assinado. Preimages em `patches/ps2-web-recomp-spu2-wide.toml`.
+Não foi provado que o limite fosse atingido na cinematic relatada.
+
+## C9 — Transporte SDL sem descarte de blocos
+
+Alvo: host/window.cpp. Ring SPSC e callback sem locks/alocação/espera/logs,
+substituindo milhares de chamadas pequenas a SDL_QueueAudio. Backpressure,
+prefill 64 ms, rampas transitórias 2,67 ms, drenagem limitada e estatísticas
+fora do callback. PCM em regime estável preservado. Arquivos:
+`native/audio_output.hpp` e `patches/ps2-web-recomp-host.toml`, conservando
+o mapeamento de teclado. Testes: 200.000 frames concorrentes, ThreadSanitizer
+e SDL dummy com 4.800 frames drenados sem perda/underrun. Latência,
+sincronismo e escuta de sessões longas ainda precisam de avaliação.
+
+## C10 — Não reconfigurar uma superfície válida após aquisição transitória
+
+Alvo: `runtime/src/gs/gpu/gpu.cpp`. O C API fixado do wgpu-native informa
+que `Occluded` conserva a validade da superfície; `Timeout` também pede
+tentar novamente. Submeter trabalho já produzido e pular a apresentação,
+sem `configure_surface()` nesses dois casos. Outdated/Lost/Error conservam
+a recuperação anterior. Não alterar relógio, áudio ou shaders.
+
+Regressão: `tests/gs_surface.cpp` usa Metal real e substitui apenas a
+aquisição/configuração na fronteira do driver. Quinze casos verificam
+tentativas repetidas, configurações e color/Z pendente. O código anterior
+falha em Timeout/Occluded; o novo passa. Um par de 900 frames em GoW II
+com minimizar/restaurar passou de 478 configurações/13 faltas de áudio
+para uma configuração/duas faltas. Um par não é benchmark geral.
+Estado: validado localmente; rascunho para PS2 Web Recomp, não publicado.
+
+## C11 — Manter GS/Metal independente de eventos AppKit
+
+Alvos: `host/window.cpp`, `runtime/src/gs/{gs.cpp,queue.hpp}`.
+No caminho Metal do macOS com workers, manter SDL/AppKit no main e mover
+o consumidor GS já existente para um único worker. Resize coalescido e
+progresso passam por atômicos; não criar outra fila gráfica. Solicitar
+estatísticas pelo FIFO existente e esperar sua conclusão evita acesso ao
+GS pelo emulador durante o consumo. Encerrar e juntar o consumidor antes
+de fechar áudio e janela. Fallback SDL e captura em uma thread conservados.
+
+Regressões: `gs_stats.cpp` falha na base (`early=1 presents=0`) e passa
+com o fence; `render_handoff.cpp` testa 200.000 publicações e resize
+concorrente, também com ThreadSanitizer. Duas comparações limpas e em
+ordem inversa, mesmo executável/cena/900 frames, registraram duas faltas
+em cada controle com GS na UI e zero em ambos os testes do worker.
+Pool RAII via API pública ObjC a cada iteração; teste sintético observa
+destruição antes do fim da thread e falha no controle sem pool. Diagnóstico
+real não reportou pool ausente nas três threads do host; avisos persistem
+em outras threads do processo e não foram declarados resolvidos.
+Estado: validação local restrita à primeira arena; escuta e campanha pendentes.
+Relatório e limites: `native-cadence.md`. Nada publicado.
+

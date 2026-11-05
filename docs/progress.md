@@ -1,0 +1,347 @@
+# Progresso
+
+**Português (Brasil)** · [English](en/progress.md)
+
+Atualizado em 2026-11-05 (America/Sao_Paulo).
+
+- M0: auditoria e decisões em `research.md`; inventário dos 22 URLs solicitados em `evidence/upstreams.json` e revisões em `upstreams.md`.
+- M1: eerecomp, vurecomp, ps2runtime, SDL2 e runner nativo compilados em ARM64. Fixture sintética executada; jogo comercial também executado com Metal no Apple M4.
+- M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Oito testes Rust e seis da CLI passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
+- M3: GoW II SCUS_974.81/DVD9 compilou, passou pelos menus e introdução e chegou ao combate da primeira arena. Ataques, hits, orbes e resposta dos inimigos observados. Após ampliar a cobertura VU, usuário confirmou 60 FPS e áudio aparentemente bom (antes: 15 FPS com capturas, 20 FPS com workers e som picotado). Primeiro milestone funcional alcançado; validações de campanha, timing e save points permanecem pendentes.
+- M4: ISO de GoW I identificada como SCUS_973.99. KIexster/Waffle565 auditados; adaptador GoW I ainda não implementado.
+- M5–M7: não concluídos.
+
+Os onze critérios estão separados em `compatibility.md`. Snapshot do runtime
+salvou/carregou cenas em frames 9.000 e 12.000. Isso não valida save points
+do jogo ou persistência real da memory card. Timing e campanha estão pendentes.
+
+## Execuções e correções observadas
+
+- Fixture própria: branch delay slot, branch-likely, 64 bits, FPU, LQ/SQ,
+  não retorno de Exit, hashes e persistência do diretório de saves testados.
+- Bash 3.2: adaptação local do port.sh; CMake VERBATIM para paths com apóstrofo.
+- Kernel upstream: Exit precisa marcar unwind para não continuar código guest.
+- macOS: Taskgated rejeitou assinaturas de CMake, Ninja e eerecomp em algumas
+  execuções. As ferramentas locais recebem cópia em novo inode, assinatura
+  ad hoc e verificação; o runner recebe o mesmo tratamento no pipeline.
+  A assinatura válida em disco não impediu uma nova rejeição no CMake:
+  cada build agora prepara novos inodes antes de assinar as ferramentas locais.
+  Cada lançamento também usa uma cópia privada assinada do runner.
+  Ferramentas globais e arquivos originais não foram modificados.
+- Algumas leituras completas de arquivos ficaram bloqueadas na sessão; a
+  auditoria completa de blobs foi separada do bootstrap normal. As revisões
+  fixadas e o SHA-256 do wgpu continuam conferidos.
+
+Os builds, ELF e C++ derivados dos jogos ficam somente em `.work/`, ignorados
+pelo Git. Nenhuma ISO, BIOS ou asset foi copiado para os arquivos versionáveis.
+
+## Cobertura e desempenho em investigação
+
+O scan inicial de 3.600 frames alcançou principalmente menus/introdução:
+118 unidades EE e 114 entradas VU nativas. No combate, 424 programas VU
+adicionais foram registrados. O comando `compile-vu` reutiliza o compilador
+upstream, preserva o binário anterior em caso de erro e atualiza o receipt
+somente após relinkagem e conferência. A tradução ampliada produziu 590
+entradas VU, incluindo 86 destinos de salto, compiladas e relinkadas. O manifest GoW II passa a usar
+12.000 frames de exploração por padrão; cenas posteriores podem exigir
+nova cobertura. Não houve alteração de clock ou reconstrução de gameplay.
+
+A mesma cena de 1.800 frames passou de 89,34 s para 32,49 s de parede
+(incluindo startup), com zero novos misses VU. Usuário relatou 60 FPS e
+som aparentemente bom. Um teste separado de 300 frames comparou pelo
+menos 152.100 amostras VU contra o interpretador upstream sem divergências.
+Condições e escopo em `evidence/gow2-performance-after.json` e
+`evidence/gow2-vu-check.json`; isso não certifica temporização de hardware.
+
+Durante a relinkagem, `ar` ficou bloqueado em `read` de um objeto anterior.
+Amostragem identificou a leitura; uma cópia limitada e seu arquivamento
+completaram. Os 118 objetos EE foram renovados com bytes/hash conferidos,
+originais mantidos em backup privado; a relinkagem então concluiu. A causa
+da E/S do host não foi determinada. Nenhum fonte ou instrução guest mudou.
+
+Os seis links suplementares enviados pelo usuário foram auditados por
+revisão, licença e fonte. Decisões em `additional-upstreams.md`, inventário
+em `evidence/additional-upstreams.json`. Nenhum runtime adicional foi
+incorporado ou executável de terceiros instalado.
+
+## Fechamento do primeiro milestone funcional
+
+- `scripts/check.sh`: passou (formatação, cinco testes Rust, Clippy sem
+  warnings e seis testes da CLI).
+- `scripts/native_smoke.py`: passou, incluindo build ARM64 em caminho com
+  espaços/apóstrofo/acentos, expectativas EE, recusa de artefato alterado,
+  relançamento após restauração, VU sintética incremental e captura inválida.
+- `scripts/bootstrap.sh`: repetição completa passou; SDL2 e ferramentas
+  nativas recompilaram no prefixo local, sem instalações globais.
+- `verify gow2`: hashes e arquitetura conferidos após a cobertura ampliada.
+- CLI release executou o build atualizado de GoW II sem janela por 60
+  frames e encerrou pelo limite solicitado. O teste de combate/janela foi
+  separado, confirmado pelo usuário a 60 FPS com áudio aparentemente bom.
+
+Logs: `evidence/check.log`, `evidence/native-smoke.log`,
+`evidence/bootstrap.log`, `evidence/gow2-verify.log` e
+`evidence/gow2-cli-run.log`. Campanha completa, saves do próprio jogo,
+equivalência de timing e adaptador GoW I continuam pendentes. O status
+`fingerprinted-unverified` é mantido para a revisão, sem certificação ampla.
+
+## Avaliação do tutorial, áudio e alvo 4K
+
+O usuário apontou baixa legibilidade no tutorial, especialmente o ícone do
+Quadrado, e estalos nas cinematics. O trecho foi reexecutado e capturado pelo
+próprio runner. A revisão automática recusou o helper de captura de desktop
+que poderia solicitar permissão persistente de Screen Recording.
+
+- O frame de 512×448 já mostra o contorno fraco/incompleto do Quadrado.
+  O atlas da fonte, decodificado sem filtro da VRAM de um snapshot privado,
+  tem 256×256 e glifos definidos. O trace mostra que o Quadrado usa doze
+  primitivas sem textura, em um desenho separado das letras.
+- A comparação parte do mesmo snapshot no frame 9.900 e avança até 9.902.
+  Em 2×, o framebuffer é 1024×896, o Quadrado fica completo e o texto melhora.
+  A causa exata do resultado em 1× ainda exige referência PS2/PCSX2 e análise
+  de cobertura, alinhamento e amostragem.
+- No teste 2×, 900 frames de combate levaram 29,39 s incluindo startup.
+  As últimas amostras ficaram aproximadamente em 39–43 FPS de apresentação;
+  a fila SDL chegou a 0 ms e o usuário ouviu áudio distorcido. Esse modo não
+  foi adotado como padrão. Fila vazia indica risco de starvation, sem medir
+  exatamente os underruns no hardware de áudio.
+- A auditoria headless da introdução contou 7.917.248 frames PCM, sem estouro
+  no produto do volume master e sem diferenças para o cálculo sombra em
+  64 bits. Isso afasta essa hipótese nesse trecho, sem explicar todos os estalos.
+  Sete capturas VU adicionais geraram 17 entradas válidas (dez destinos de
+  salto) em teste privado; ainda não foram incorporadas ao build funcional.
+- O build funcional mantém 590 entradas VU e padrão 1×. Observadores, atlas,
+  capturas, WAV e snapshots permanecem em `.work/`. Metadados públicos em
+  `evidence/gow2-quality-review.json`.
+
+### Próximos passos no plano
+
+1. Validar os controles no jogo e o ciclo real salvar → fechar → reabrir →
+   carregar. Teclado completo implementado e conferido no protocolo SIO2;
+   controle físico e save points continuam pendentes.
+2. Ampliar os testes e a escuta das cinematics e do combate. Os trechos
+   finais desta sessão passaram sem falta de PCM; ainda faltam sessões
+   longas, sincronismo e cobertura de outras cenas. Distinguir falta de
+   amostras de clipping antes de mudar mixer, volume ou buffering.
+3. Comparar fontes e efeitos com uma referência independente e testar
+   rotas/timing; os símbolos AA1 já foram corrigidos em 1×.
+4. Avançar no adaptador separado de GoW I (M4), mantendo os ABIs separados.
+5. Medir e otimizar GS/GPU no backend existente para sustentar resoluções
+   maiores com a cadência original e áudio estável, incluindo o alvo 4K.
+
+### Correção dos ícones em 1× e atualização do runtime
+
+O contorno incompleto do Quadrado foi reproduzido na GPU e no software.
+O GS ignorava AA1 nos triângulos sem textura usados pelo ícone. A adaptação
+de cobertura recuperou os contornos em 512×448, com mudança restrita a 212
+pixels na região dos símbolos no frame comparado. O executável padrão já
+recebeu a correção; as letras texturizadas permanecem em avaliação. Escopo,
+limites e reprodução em [gs-aa1.md](gs-aa1.md).
+
+Oito testes Rust, seis da CLI e quinze casos GS sintéticos passaram. A
+comparação na Metal verificou cobertura e profundidade exatas e diferença
+máxima de um nível por canal. O teste integrado também passou com o novo
+`refresh-runtime`, verificando a preservação das fontes/objetos EE/VU e dos
+saves. O comando permite atualizar somente o host de um build existente.
+
+Uma primeira coleta detalhada de áudio coincidiu com desempenho menor. Na comparação
+direta dos executáveis sem instrumentação, 600 frames do mesmo combate
+levaram 10,11 s no anterior e 10,10 s no corrigido após carregar o snapshot.
+Uma coleta leve, com relatórios guardados em memória até o fim da execução,
+teve mediana de apresentação de 60,6 FPS no combate.
+
+Rodadas posteriores oscilaram também com o executável anterior imutável:
+900 frames levaram 22,69 s após carregar o snapshot no anterior e 22,91 s
+com o pipeline AA1 separado. Uma cópia materializada em diretório temporário
+também não recuperou a taxa anterior. Essas rodadas não sustentam uma
+conclusão de 60 FPS estáveis ou de regressão causada pelo patch. A cena comum
+nesse protótipo usava o shader original; somente lotes elegíveis usavam AA1.
+Esse escopo foi substituído pela implementação geral descrita abaixo.
+
+O início do trecho de cinematic testado ainda teve amostras de 51–55 FPS
+e repetidas filas SDL vazias, coerentes com os estalos relatados. Essa
+contagem não equivale a underruns medidos no hardware. Nenhum ganho de áudio,
+clock ou mixer foi alterado. A investigação de produção/esperas continua.
+Evidência: `evidence/gow2-gs-aa1.json`.
+
+### Continuação do M3: fila macOS e teclado completo
+
+Foi reproduzida uma falha de notificação da fila GS: o produtor notificava
+um atômico enquanto o consumidor esperava uma condition variable no macOS.
+A adaptação usa a mesma espera/despertar por endereço, com APIs públicas
+do macOS 14.4+. Dezoito casos sintéticos passaram. O áudio das cinematics
+continua pendente de escuta e estabilização; as coletas posteriores ainda
+registraram filas SDL vazias. Detalhes em [gs-queue.md](gs-queue.md).
+
+O teclado recebeu analógico direito em I/J/K/L e L3/R3 em U/O, preservando
+as teclas anteriores. Dezesseis casos percorreram o poller real do host e
+conferiram respostas SIO2: direções, diagonal, soltura, opostos, cliques,
+coexistência com gamepad e isolamento da porta 2. Não houve validação com
+controle físico. Mapeamento em [input.md](input.md).
+
+O teste integrado completo passou novamente com Metal real: fixture EE,
+quinze casos AA1, dezoito de fila, dezesseis de input, refresh sem mudar
+fontes/objetos EE/VU ou saves, integridade e VU incremental. Logs em
+`evidence/native-smoke.log`; dados comerciais permanecem privados.
+
+O usuário explicitou **até 4K** como alvo para GoW I e GoW II. O plano passa
+a exigir dimensões internas e de saída medidas separadamente, proporção
+correta, UI legível e cadência original (meta de gameplay NTSC de 60 FPS;
+filmes GoW II NTSC a 30 FPS). Renderização 4K em tempo real no M4 ainda não
+foi demonstrada. O runtime atual limita `PS2_SCALE` a 1–3; ir além exige
+adaptar e validar recursos, limites e desempenho do backend, além de expor
+configurações em Rust. Uma saída 4K sozinha não comprova renderização interna 4K.
+
+Para esse alvo, reaproveitar a separação existente: Rust/REA SDK seleciona
+e persiste configurações; GS/wgpu/Metal desenha em resolução maior. O SDK
+fixado já contém tipos de resolução e opções de UI para tamanhos comuns,
+incluindo 4K; essa UI ainda não foi integrada aqui. A referência PCSX2 é o
+modelo de escala interna e a medição de FPS/VPS/velocidade e custos do GS.
+Escolher a escala no runtime não exige recompilar o código original do jogo.
+
+### AA1 geral, mixer e transporte SDL — 5/11
+
+Revisadas as 28 referências registradas, com 347 fontes/documentos e consulta
+aos HEADs atuais. A comparação do SDK Akita v0.4.3 não revelou implementação
+GS/SPU2: as mudanças são de Windows/PE/recursos/antivírus. Mantido o pin atual.
+Relatório e tabela por projeto em [aa1-audio-research.md](aa1-audio-research.md).
+
+O protótipo restrito foi substituído por linhas/triângulos AA1 gerais,
+incluindo textura, Gouraud, fog, ABE desligado, outros alphas e PABE.
+Interpolação conserva atributos constantes e fog usa 256−f. Os dois shaders
+recebem essas correções gerais. Sem condição por jogo, frame ou coordenada.
+
+Uma ferramenta privada compila funções SW PCSX2 inalteradas separadamente,
+produzindo fatos de entradas sintéticas próprias. 1.600 geometrias e 53.869
+fragmentos exatos; matriz CPU e Metal com 28.800 desenhos cada, sem diferenças
+nos critérios. Alpha/Z/RGB plano exatos; Gouraud admite um nível. Mais 1.800
+desenhos por escala 2× e 3× preservam as amostras nativas. Não equivale a
+replay completo no PCSX2 nem certifica toda textura/precisão GS ou hardware.
+
+O mixer SPU2 tinha overflow real no produto mix × master. Com 24 vozes
+positivas, reproduziu −144 em vez da saturação 32767. Produto e diagnósticos
+passam a int64; seis casos com sanitizer passaram. O trecho de cinematic
+auditado antes não atingia esse limite, portanto não prova sua causa.
+
+O host agora usa ring SPSC e callback SDL, prefill 64 ms, backpressure sem
+descarte, rampas transitórias 2,67 ms e drenagem limitada no fechamento.
+PCM estável preservado. Testes: 200.000 frames concorrentes, ThreadSanitizer,
+SDL dummy com todos os 4.800 frames drenados e sem underrun. Um compile de
+input atingiu o prazo sem diagnóstico; repetição completa passou.
+
+Runtime padrão atualizado para `74c946af85257e996a3a694129bdef4f3a488d9a35adad2372582f34d17cbe48`,
+com backup do anterior. Tamanho/mtime dos 157 C++ e 157 objetos do jogo foram
+preservados; nenhum save real existia para comparar. O fixture sintético
+também valida conteúdo de EE/VU e preserva um marcador de save.
+Recaptura interna Metal do frame 9.902 mantém 512×448 e símbolos completos.
+
+O teste de combate detectou 23 faltas de PCM em 600 frames; outra rodada
+detectou 32 em 900. Todos os frames produzidos foram consumidos, sem
+descarte pelo ring. Comparação de 900 frames após carregar o snapshot:
+16,76 s no anterior e 17,57 s no novo, com condições de host não controladas.
+Não prova áudio resolvido ou 60 FPS estáveis. Rampas não corrigem produção
+persistentemente lenta. O snapshot 9.000 atravessa o combate em poucos segundos,
+então suas faltas não foram atribuídas só à cinematic. Um novo checkpoint,
+confirmado visualmente no filme, permitiu medir frames 6.000→7.800: 30 s,
+1.440.032 frames estéreo produzidos/consumidos, zero faltas de PCM, mediana
+de apresentação 59,9/s. Isso não certifica escuta, filme inteiro ou imagens
+únicas do vídeo a 60 FPS. PCSX2 usa SoundTouch adaptativo; a alternativa foi
+estudada e registrada, ainda sem ativá-la. Resultados em
+`evidence/aa1-audio-validation.json`.
+
+Referências: [observações GoW I no PCSX2](https://github.com/PCSX2/pcsx2/issues/4485),
+[Tim Moss sobre resolução de GoW II](https://timmoss.blogspot.com/) e
+[Tim Moss sobre NTSC/PAL e filmes](https://timmoss.blogspot.com/2007/02/last-week-of-school.html).
+
+
+Validação integrada final passou com Metal real, incluindo as matrizes CPU/GPU,
+relinkagem preservando EE/VU e marcador de save, recusa de artefato adulterado,
+VU incremental e gravação VU inválida. Uma tentativa anterior restaurou o
+runner após encontrar Ninja local ausente; ele foi recuperado do backup do
+projeto e a repetição completa passou. A causa do desaparecimento não foi
+estabelecida. `verify gow2` passou e os dois checkouts upstream ficaram limpos.
+Logs públicos sintéticos em `evidence/native-smoke.log`; capturas e snapshots
+do jogo permanecem privados. Oito testes Rust, seis CLI, fmt e Clippy passaram.
+
+### PS2 Reloaded e cadência da janela — 5/11
+
+Nome oficial aprovado: **PS2 Reloaded**, pacote/CLI **ps2-reloaded**. O RE
+também remete a engenharia reversa. O nome anterior dos diretórios privados
+e `PS2RECOMP_PROJECT` foram preservados para não deslocar estado ou saves.
+A régua aceita é igualar/superar as referências por capacidade demonstrada,
+com correções gerais, comparação reproduzível e sem reconstruir o gameplay.
+
+O perfil apontou esperas de drawable no main que também atendia a UI.
+O runtime reconfigurava a superfície até em Timeout/Occluded, contrariando
+a validade transitória documentada pelo wgpu-native fixado. Quinze casos
+com Metal real reproduziram a falha anterior e passaram com a correção.
+Um par de 900 frames com minimizar/restaurar registrou 478→1 configurações
+e 13→2 faltas de áudio; não é benchmark geral.
+
+O consumidor GS/Metal existente agora usa um worker no macOS; SDL/AppKit
+fica no main. Resize/progresso são atômicos. Estatísticas seguem o FIFO
+existente e aguardam o consumidor; teste falhou na base e passou no fix.
+200.000 publicações/resize concorrentes passaram, inclusive ThreadSanitizer.
+Pools locais têm teste de destruição real Objective-C. Diagnóstico não
+mostrou falta de pool nas três threads do host; 2.533 avisos em onze outras
+threads permanecem sem causa conclusiva. Não declarar esse problema resolvido.
+
+Duas comparações limpas, em ordem inversa e com o mesmo binário/cena,
+registraram duas faltas em cada controle com GS na UI e zero no worker.
+Mínimo do contador GS subiu de 29,8/30,0 para 59,0/58,9 por segundo;
+mediana permaneceu próxima de 60. O contador inclui comandos consumidos
+com janela oculta; não são imagens únicas do jogo. Percentual GPU upstream
+é estimativa extrapolada, não utilização real. Relatório:
+[native-cadence.md](native-cadence.md); rascunhos C10/C11, nada publicado.
+
+O pipeline sintético integrado com Metal passou: AA1, superfície, fila,
+input, stats, handoff, pools, mixer, callback, relinkagem com preservação
+de EE/VU e marcador de save, adulteração e VU incremental. Check normal e
+build release da CLI passaram. Checkouts upstream permaneceram limpos.
+
+Runner padrão atualizado para
+`08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`.
+Backup do anterior mantido. Tamanho/mtime dos 157 C++ e 157 objetos EE/VU
+não mudaram; não havia save real para comparar. Uma tentativa de hash de
+todo o conteúdo ficou bloqueada em `unit_003E.cpp` e foi interrompida;
+não atribuir causa ao sistema de arquivos sem evidência. O fixture integrado
+também confere conteúdo das fontes. Saves não foram criados ou alterados
+no diretório persistente pelos testes reais; todos usaram cards privados.
+
+No runner final, combate de 900 frames consumiu todos os 720.000 frames
+estéreo e cinematic 6.000→7.800 consumiu 1.440.032, ambos com zero faltas
+de PCM e mediana do contador GS 59,9/s. Recaptura interna Metal do tutorial,
+frame 9.902 em 512×448, manteve exatamente o SHA do frame anterior.
+Probe privado redimensionou a janela duas vezes e enviou SDL_QUIT: parou
+por `window closed`, drenou 148.000 frames estéreo e encerrou normalmente.
+O clique físico no botão de fechar não foi testado. Dezesseis PIDs registrados
+nos testes já não existiam na conferência; o inventário interrompido também
+foi encerrado. Escuta, sincronismo, campanha e save point continuam pendentes.
+Dados: `evidence/native-cadence.json`.
+
+Limpeza do SDK executada com preview e lista explícita de 39 binários/objetos
+duplicados desta investigação: cerca de 799,4 MiB liberados. Runner padrão,
+backup anterior, Cargo, ferramentas, código EE/VU aquecido e evidências
+preservados; nenhum save entrou na lista.
+
+### Organização Git e documentação bilíngue — 5/11
+
+Preparado o primeiro histórico por tema: base e pins, integração nativa,
+regressões/evidências, documentação e CI. Guias PT/EN têm índice e navegação
+por idioma. Caminhos pessoais de dezesseis arquivos de evidência foram
+substituídos por placeholders; originais permanecem privados em `.work/`.
+Fixtures contêm somente entradas sintéticas/fatos numéricos; seu hash é
+conferido no check de publicação. Aviso MIT do upstream preservado.
+
+O contrato da CLI agora tem nove snapshots com helper do SDK e versão
+mascarada. Um teste Rust adicional e sete regressões de higiene passaram,
+além dos checks existentes. CI verifica Rust/CLI e higiene no Linux, sem
+alegar execução nativa de jogo nessa plataforma. Actions e fontes têm pins;
+permissão padrão somente leitura. Templates de issue/PR e CODEOWNERS preparados.
+Não há publicação automática de release ou mensagem a upstream.
+
+A auditoria genérica do template SDK foi executada numa cópia só de fontes.
+Ela exige layout Win32/GUI/release diferente desta fase e marcou até o nome
+Reloaded como indício de DRM na primeira linha de AGENTS. Isso não identifica
+um binário modificado: é um falso positivo de texto. Nenhum waiver foi criado;
+a validação nativa permanece nos checks e evidências específicos do projeto.
+O primeiro scan gitleaks 8.30.1 de arquivos publicáveis não encontrou segredos.

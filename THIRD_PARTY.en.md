@@ -1,0 +1,52 @@
+# Components and licenses
+
+[Português (Brasil)](THIRD_PARTY.md) · **English**
+
+Local checkouts in `third_party/*/` are ignored and fetched at revisions from
+`third_party/pins.toml`. No commercial code, recompiled game code, BIOS or
+assets are included. The root MIT license covers our adapter; component
+licenses remain separate. The upstream MIT notice for code quoted in runtime
+patches is preserved in `licenses/ps2-web-recomp-MIT.txt`.
+
+| Used component | Declared license | Role |
+|---|---|---|
+| REA Launcher SDK, Akita | MIT OR Apache-2.0 | Commit-pinned portable Cargo dependency |
+| PS2 Web Recomp, Samir Nuri | MIT | Existing local compiler/runtime/scripts |
+| SDL2 2.32.10 | zlib | Local static build |
+| wgpu-native v29.0.1.1 | MIT OR Apache-2.0 | SHA-256-verified ARM64 artifact; Metal backend |
+| CMake 4.1.3 | BSD-3-Clause and notices | Local build tool |
+| Ninja 1.13.0 | Apache-2.0 | Local build tool |
+| anyhow, serde, serde_json, toml, clap, ctrlc, libc | MIT OR Apache-2.0 as declared per package | Cargo.lock-pinned Rust dependencies |
+
+Sources: [SDK](https://github.com/akitaonrails/rea-launcher-sdk),
+[PS2 Web](https://github.com/snuri00/ps2-web-recomp),
+[SDL2](https://github.com/libsdl-org/SDL/tree/release-2.32.10),
+[wgpu-native](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1),
+[CMake](https://cmake.org/licensing/), [Ninja](https://github.com/ninja-build/ninja).
+
+Cargo.lock records transitive dependencies. A future distribution package must
+collect applicable licenses/notices, static-library notices, corresponding source
+where required and platform signing/notarization. No such game package has been published.
+
+Reference-only projects include PS2Recomp/KIexster (GPL-3.0), PCSX2 (GPL and
+per-file notices), Play! (declared BSD), N64Recomp (MIT), OpenCMR2 (GPL),
+Ghidra (Apache-2.0), LLVM (Apache-2.0 with LLVM exceptions), morluto/rea (MIT)
+and Akita projects under their declared licenses. Shipwright's root license
+was not established at the audited revision; no code was adopted. The second
+requested REA URL returned 404, with no verifiable license.
+
+Additional reference sources Tobiichi-Port, CodeAbhi826/God-Of-War-Recomp,
+Vnnc1/gow-native-pc and cxldsakeb/GoW2-nativo-PS2 declare GPL-3.0;
+console-skill declares MIT. Waffle565's derived runtime provenance/license
+requires verification before the separate GoW I integration, which is pending.
+No code from those additional runtime checkouts is incorporated here.
+
+Optional `scripts/aa1_reference.py` fetches PCSX2 revision
+`1ccd6a8dc3574771c138849039d71951a3a1c175`, verifies the archive and compiles
+unmodified SW functions with GSVector into a private separate test tool.
+That tool follows PCSX2 GPL/notices, stays under `.work/` and is neither linked
+into nor distributed with this product. Public fixtures are original synthetic
+inputs and numerical facts; provenance is in `tests/fixtures/aa1-reference.json`.
+The product renderer is our implementation over the PS2 Web MIT base.
+
+No official art, game fonts, textures, music or footage is included.
