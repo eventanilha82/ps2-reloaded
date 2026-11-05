@@ -1,0 +1,10 @@
+{
+  "artifact": "${PROJECT}/.tools/python/lib/python3.13/site-packages/cmake/data/bin/cmake",
+  "crash_report": "cmake-2026-11-04-201355.ips",
+  "failure": "Taskgated Invalid Signature",
+  "before_sha256": "a0d5f3244e7f0b58642a3c61ed84e0539aaa055166e5fbf75407b420e8737dc9",
+  "after_sha256": "c2b3b31718cd465e2799a3b6def17ad233af5934a8440693c0dfbd3f543dbac6",
+  "repair": "local ad hoc signature",
+  "backup": "${PROJECT}/.work/tool-signing/cmake.original",
+  "verified": true
+}

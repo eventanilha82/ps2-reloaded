@@ -1,0 +1,8 @@
+Show the host, native tools and pinned runtime availability
+
+Usage: ps2-reloaded doctor [OPTIONS]
+
+Options:
+      --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
+      --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
+  -h, --help                   Print help

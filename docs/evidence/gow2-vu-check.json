@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 12.464053583998975,
+  "checkpoint_frame": 12000,
+  "frames": 300,
+  "reference": "upstream VU interpreter, every 64th compiled call",
+  "hardware_equivalence_proven": false,
+  "at_least_sampled_calls": 152100,
+  "mismatches": 0,
+  "last_frame": 12300,
+  "sampling_stride": 64,
+  "scope": "same 300-frame first-arena segment; comparison with pinned runtime interpreter, not PCSX2 or PS2 hardware"
+}

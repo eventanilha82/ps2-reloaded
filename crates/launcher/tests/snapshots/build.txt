@@ -1,0 +1,13 @@
+Recompile an identified title, discover indirect entry points and build its native runner
+
+Usage: ps2-reloaded build [OPTIONS] <ISO>
+
+Arguments:
+  <ISO>  
+
+Options:
+      --frames <FRAMES>        Exploration frame limit per round. Does not change game timing
+      --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
+      --rounds <ROUNDS>        [default: 8]
+      --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
+  -h, --help                   Print help

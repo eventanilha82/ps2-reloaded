@@ -1,0 +1,40 @@
+{
+  "revision": "1ccd6a8dc3574771c138849039d71951a3a1c175",
+  "upstream_file_sha256": "a83f3c54c7754b4c384472bf8d284a03ccee9fdd70b2eefaa0ad67ff317f39ac",
+  "unmodified_function_spans": [
+    {
+      "begin": "static void __fi AddScanlineInfo",
+      "sha256": "18525e2586f4d0a25c7cd68268dba548c314f9fde15166032f034c52742256c0"
+    },
+    {
+      "begin": "// Note: this should only be used for the edge drawing functions.",
+      "sha256": "a270190beb22a146f1181d89e945dc1bf8b41d1fb8ac67d09480b1f55b10dc62"
+    },
+    {
+      "begin": "static const u8 s_ysort",
+      "sha256": "f6beb3342b4d4ef1eae654b34fba306a0b25db9d0543e95deedacc47e7682bb6"
+    },
+    {
+      "begin": "void GSRasterizer::DrawTriangle",
+      "sha256": "e95d7f98b5e829982ae7597225346340d5e7cbce7297928239b35bf3ad218024"
+    },
+    {
+      "begin": "void GSRasterizer::AddScanline",
+      "sha256": "6ccd19faf532fa3c0275dd25da0e8026d14f2e9e20735c3b019ef10016a1b05d"
+    },
+    {
+      "begin": "dispatch tables",
+      "sha256": "c76b409d4821e45ab79cc348125fe8633b14a3d2291f2c8d23b77975b07d559d"
+    }
+  ],
+  "harness": "Captures upstream rasterizer fragments before pixel shading; no console BIOS or game inputs",
+  "fixture_sha256": "df646f84e4c693017b3756e495285c7a90b99960b3b0240465cfec8f2c7e1523",
+  "fixture": "aa1-reference.txt",
+  "cases": 1600,
+  "edge_fragments": 53869,
+  "inputs": "original synthetic coordinates, seeded at 0xAA1; no game data",
+  "scope": "Geometry fragments before pixel shading; PCSX2 SW is a reference implementation, not a hardware certification",
+  "fragments_sha256": "51d9a7226ef4a76112dbb1faa5bc8f3cdf828eb19c2c6faa8d82297701cee66d",
+  "fragments_fixture": "aa1-fragments.json.gz",
+  "pixel_validation": "Reference geometry plus documented GS alpha/blend/depth rules, not full PCSX2 pixel shader execution"
+}

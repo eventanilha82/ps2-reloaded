@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-05",
+  "game": "God of War II SCUS_974.81",
+  "runner_sha256": "9aaf3511c1907c626e21465af5509dd10fcd8f2cdc54b97ff527523dcebacb7a",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "generated_cpp_units": 157,
+  "native_vu_entries": 590,
+  "default_scale": 1,
+  "keyboard": {
+    "right_stick": {
+      "up": "I",
+      "left": "J",
+      "down": "K",
+      "right": "L"
+    },
+    "L3": "U",
+    "R3": "O",
+    "protocol_cases": 16,
+    "physical_gamepad_tested": false,
+    "interactive_gameplay_with_new_keys_tested": false
+  },
+  "gs_aa1_cases": 15,
+  "queue_cases": 18,
+  "gpu": "Apple M4 / Metal",
+  "native_smoke": "passed with real GPU required",
+  "runner_integrity": "verified",
+  "tutorial_1x_capture": "matched tested reference bytes",
+  "save_directory_persistent": true,
+  "real_game_save_cycle_validated": false,
+  "cinematic_audio_resolved": false,
+  "stable_60_fps_reconfirmed_in_latest_rounds": false,
+  "native_4k_validated": false,
+  "commercial_test_data_private": true,
+  "final_cli_launch": {
+    "frames": 60,
+    "gpu": "Apple M4 / Metal",
+    "stop": "frame limit reached",
+    "log": ".work/ps2recomp/logs/gow2-1793851975577462000.log",
+    "scope": "early boot, no display submits; actual tutorial capture verified separately",
+    "observed_iop_stub": "missing cdvdman #50 logged during boot"
+  }
+}

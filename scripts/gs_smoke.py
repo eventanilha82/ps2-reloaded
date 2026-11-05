@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Test the staged GS with original synthetic geometry; no ISO or game archive."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shlex
+import signal
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def bounded(command, *, cwd, env, log, timeout):
+    with log.open("wb") as output:
+        child = subprocess.Popen(command, cwd=cwd, env=env, stdout=output,
+                                 stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            code = child.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            os.killpg(child.pid, signal.SIGTERM)
+            try:
+                child.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGKILL)
+                child.wait()
+            raise RuntimeError(f"Timed out; log: {log}") from None
+    if code:
+        raise RuntimeError(f"Exit {code}; log: {log}\n{log.read_text()[-3000:]}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build-dir", type=Path, required=True)
+    parser.add_argument("--gpu", action="store_true", help="Require a real wgpu adapter; fail if unavailable")
+    args = parser.parse_args()
+    native = args.build_dir.resolve()
+    stage = native.parent.parent
+    ninja = (native / "build.ninja").read_text()
+    line = next(s for s in ninja.splitlines() if s.startswith("  LINK_LIBRARIES =") and "libps2game.a" in s)
+    libraries = shlex.split(line.split("=", 1)[1])
+    libraries.remove("libps2game.a")
+    work = ROOT / ".work/gs-smoke" / str(time.time_ns())
+    work.mkdir(parents=True)
+    executable = work / "gs-aa1-test"
+    environment = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C",
+                   "TMPDIR": str(work), "PS2_GS": "off", "PS2_SCALE": "1"}
+    upstream = ROOT / "third_party/ps2-web-recomp"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{upstream / 'runtime/include'}", f"-I{upstream / 'runtime/src'}",
+               str(ROOT / "tests/gs_aa1.cpp"), "-o", str(executable), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(executable)],
+                cwd=work, env=environment, log=work / "sign.log", timeout=15)
+    command = [str(executable)] + (["--gpu"] if args.gpu else [])
+    bounded(command, cwd=work, env=environment, log=work / "run.log", timeout=40)
+    print((work / "run.log").read_text(), end="")
+    if args.gpu:
+        surface_test = work / "gs-surface-test"
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+                   f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
+                   f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/wgpu-native/include'}",
+                   str(ROOT / "tests/gs_surface.cpp"), "-o", str(surface_test), *libraries]
+        bounded(command, cwd=native, env=environment, log=work / "surface-compile.log", timeout=60)
+        if sys.platform == "darwin":
+            bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(surface_test)],
+                    cwd=work, env=environment, log=work / "surface-sign.log", timeout=15)
+        bounded([str(surface_test)], cwd=work, env=environment, log=work / "surface-run.log", timeout=30)
+        print((work / "surface-run.log").read_text(), end="")
+    queue_test = work / "gs-queue-test"
+    command = ["clang++", "-std=c++20", "-O2", f"-I{upstream / 'runtime/include'}",
+               f"-I{upstream / 'runtime/src'}", str(ROOT / "tests/gs_queue.cpp"),
+               "-o", str(queue_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "queue-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(queue_test)],
+                cwd=work, env=environment, log=work / "queue-sign.log", timeout=15)
+    bounded([str(queue_test)], cwd=work, env=environment, log=work / "queue-run.log", timeout=10)
+    print((work / "queue-run.log").read_text(), end="")
+    input_test = work / "window-input-test"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{stage / 'host'}", f"-I{upstream / 'runtime/include'}",
+               f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/native/include/SDL2'}",
+               str(ROOT / "tests/window_input.cpp"), "-o", str(input_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "input-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(input_test)],
+                cwd=work, env=environment, log=work / "input-sign.log", timeout=15)
+    bounded([str(input_test)], cwd=work, env=environment, log=work / "input-run.log", timeout=10)
+    print((work / "input-run.log").read_text(), end="")
+    # Numerical facts from a separately built PCSX2 SW rasterizer, checked
+    # offline. No PCSX2 code is linked into the runtime or these fixtures.
+    for name, source, extra, arguments in [
+        ("gs-stats", "tests/gs_stats.cpp", ["-pthread"], []),
+        ("render-handoff", "tests/render_handoff.cpp", ["-pthread"], []),
+        ("aa1-reference", "tests/aa1_geometry.cpp", [], [str(ROOT / "tests/fixtures/aa1-reference.txt")]),
+        ("audio-output", "tests/audio_output.cpp", ["-pthread"], []),
+        ("spu2-mix", "tests/spu2_mix.cpp", [f"-I{stage / 'runtime/src'}", "-fsanitize=signed-integer-overflow", "-fno-sanitize-recover=all"], []),
+        ("audio-sdl", "tests/audio_sdl.cpp", [f"-I{stage / 'host'}", f"-I{ROOT / '.tools/native/include/SDL2'}"], []),
+    ]:
+        target = work / name
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", f"-I{ROOT}", *extra,
+                   f"-I{upstream / 'runtime/include'}", f"-I{upstream / 'runtime/src'}",
+                   str(ROOT / source), "-o", str(target), *libraries]
+        bounded(command, cwd=native, env=environment, log=work / f"{name}-compile.log", timeout=60)
+        if sys.platform == "darwin":
+            bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(target)],
+                    cwd=work, env=environment, log=work / f"{name}-sign.log", timeout=15)
+        bounded([str(target), *arguments], cwd=work, env={**environment, "SDL_AUDIODRIVER": "dummy"},
+                log=work / f"{name}-run.log", timeout=15)
+        print((work / f"{name}-run.log").read_text(), end="")
+    if sys.platform == "darwin":
+        target = work / "macos-pool"
+        command = ["clang++", "-std=c++20", "-O2", "-pthread", f"-I{ROOT}",
+                   str(ROOT / "tests/macos_autorelease.cpp"), "-o", str(target),
+                   "-framework", "Foundation"]
+        bounded(command, cwd=native, env=environment, log=work / "pool-compile.log", timeout=60)
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(target)],
+                cwd=work, env=environment, log=work / "pool-sign.log", timeout=15)
+        for label, arguments in [("scoped", []), ("control", ["--no-pool"])]:
+            log = work / f"pool-{label}.log"
+            bounded([str(target), *arguments], cwd=work,
+                    env={**environment, "OBJC_DEBUG_MISSING_POOLS": "YES"}, log=log, timeout=10)
+            diagnostic = log.read_text()
+            if ("MISSING POOLS" in diagnostic) != (label == "control"):
+                raise RuntimeError(f"Unexpected autorelease lifetime result; log: {log}")
+        print((work / "pool-scoped.log").read_text(), end="")
+    print(json.dumps({"work": str(work), "game_code_linked": False,
+                      "gpu_required": args.gpu, "result": "passed"}))
+
+
+if __name__ == "__main__":
+    main()

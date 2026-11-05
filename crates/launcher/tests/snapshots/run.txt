@@ -1,0 +1,14 @@
+Verify the build then run the existing native executable
+
+Usage: ps2-reloaded run [OPTIONS] <GAME>
+
+Arguments:
+  <GAME>  
+
+Options:
+      --headless               
+      --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
+      --frames <FRAMES>        
+      --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
+      --timeout <TIMEOUT>      
+  -h, --help                   Print help

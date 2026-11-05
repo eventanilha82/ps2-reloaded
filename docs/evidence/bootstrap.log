@@ -1,0 +1,687 @@
+${PROJECT}/.tools/python/lib/python3.13/site-packages/cmake/data/bin/.cmake.signing-f8z2m9mq: replacing existing signature
+Verified local development signature for cmake
+${PROJECT}/.tools/python/bin/.ninja.signing-2l5wlkhm: replacing existing signature
+Verified local development signature for ninja
+Pinned rea-launcher-sdk at ff00ab96b04789c6b92a2a54c75ad58315da1f2c
+Pinned ps2-web-recomp at e026b971324068773eed88bf502437de9e581b6b
+Pinned SDL2 at 5d249570393f7a37e037abf22cd6012a4cc56a71
+Verified wgpu-native-macos-aarch64 a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e
+CMake Deprecation Warning at CMakeLists.txt:3300 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- 
+-- SDL2 was configured with the following options:
+-- 
+-- Platform: Darwin-27.0.0
+-- 64-bit:   TRUE
+-- Compiler: /usr/bin/cc
+-- Revision: SDL-release-2.32.10-0-g5d24957
+-- 
+-- Subsystems:
+--   Atomic:	ON
+--   Audio:	ON
+--   Video:	ON
+--   Render:	ON
+--   Events:	ON
+--   Joystick:	ON
+--   Haptic:	ON
+--   Hidapi:	ON
+--   Power:	ON
+--   Threads:	ON
+--   Timers:	ON
+--   File:	ON
+--   Loadso:	ON
+--   CPUinfo:	ON
+--   Filesystem:	ON
+--   Sensor:	ON
+--   Locale:	ON
+--   Misc:	ON
+-- 
+-- Options:
+--   SDL2_DISABLE_INSTALL        (Wanted: OFF): OFF
+--   SDL2_DISABLE_SDL2MAIN       (Wanted: OFF): OFF
+--   SDL2_DISABLE_UNINSTALL      (Wanted: OFF): OFF
+--   SDL_3DNOW                   (Wanted: OFF): OFF
+--   SDL_ALSA                    (Wanted: OFF): OFF
+--   SDL_ALSA_SHARED             (Wanted: OFF): OFF
+--   SDL_ALTIVEC                 (Wanted: ON): OFF
+--   SDL_ARMNEON                 (Wanted: OFF): OFF
+--   SDL_ARMSIMD                 (Wanted: OFF): OFF
+--   SDL_ARTS                    (Wanted: OFF): OFF
+--   SDL_ARTS_SHARED             (Wanted: OFF): OFF
+--   SDL_ASAN                    (Wanted: OFF): OFF
+--   SDL_ASSEMBLY                (Wanted: ON): ON
+--   SDL_ASSERTIONS              (Wanted: auto): auto
+--   SDL_BACKGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_CCACHE                  (Wanted: ON): OFF
+--   SDL_CLOCK_GETTIME           (Wanted: OFF): OFF
+--   SDL_COCOA                   (Wanted: ON): ON
+--   SDL_DBUS                    (Wanted: OFF): OFF
+--   SDL_DIRECTFB                (Wanted: OFF): OFF
+--   SDL_DIRECTFB_SHARED         (Wanted: OFF): OFF
+--   SDL_DIRECTX                 (Wanted: OFF): OFF
+--   SDL_DISKAUDIO               (Wanted: ON): ON
+--   SDL_DUMMYAUDIO              (Wanted: ON): ON
+--   SDL_DUMMYVIDEO              (Wanted: ON): ON
+--   SDL_ESD                     (Wanted: OFF): OFF
+--   SDL_ESD_SHARED              (Wanted: OFF): OFF
+--   SDL_FOREGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_FUSIONSOUND             (Wanted: OFF): OFF
+--   SDL_FUSIONSOUND_SHARED      (Wanted: OFF): OFF
+--   SDL_GCC_ATOMICS             (Wanted: ON): ON
+--   SDL_HIDAPI                  (Wanted: ON): ON
+--   SDL_HIDAPI_JOYSTICK         (Wanted: ON): ON
+--   SDL_HIDAPI_LIBUSB           (Wanted: OFF): OFF
+--   SDL_IBUS                    (Wanted: OFF): OFF
+--   SDL_INSTALL_TESTS           (Wanted: OFF): OFF
+--   SDL_JACK                    (Wanted: OFF): OFF
+--   SDL_JACK_SHARED             (Wanted: OFF): OFF
+--   SDL_KMSDRM                  (Wanted: OFF): OFF
+--   SDL_KMSDRM_SHARED           (Wanted: OFF): OFF
+--   SDL_LASX                    (Wanted: OFF): OFF
+--   SDL_LIBC                    (Wanted: ON): ON
+--   SDL_LIBICONV                (Wanted: OFF): OFF
+--   SDL_LIBSAMPLERATE           (Wanted: OFF): OFF
+--   SDL_LIBSAMPLERATE_SHARED    (Wanted: OFF): OFF
+--   SDL_LIBUDEV                 (Wanted: ON): OFF
+--   SDL_LSX                     (Wanted: OFF): OFF
+--   SDL_METAL                   (Wanted: ON): ON
+--   SDL_MMX                     (Wanted: OFF): OFF
+--   SDL_NAS                     (Wanted: OFF): OFF
+--   SDL_NAS_SHARED              (Wanted: OFF): OFF
+--   SDL_OFFSCREEN               (Wanted: ON): ON
+--   SDL_OPENGL                  (Wanted: ON): ON
+--   SDL_OPENGLES                (Wanted: ON): ON
+--   SDL_OSS                     (Wanted: OFF): OFF
+--   SDL_PIPEWIRE                (Wanted: OFF): OFF
+--   SDL_PIPEWIRE_SHARED         (Wanted: OFF): OFF
+--   SDL_PTHREADS                (Wanted: ON): ON
+--   SDL_PTHREADS_SEM            (Wanted: ON): ON
+--   SDL_PULSEAUDIO              (Wanted: OFF): OFF
+--   SDL_PULSEAUDIO_SHARED       (Wanted: OFF): OFF
+--   SDL_RENDER_D3D              (Wanted: OFF): OFF
+--   SDL_RENDER_METAL            (Wanted: ON): ON
+--   SDL_RPATH                   (Wanted: OFF): OFF
+--   SDL_RPI                     (Wanted: OFF): OFF
+--   SDL_SNDIO                   (Wanted: OFF): OFF
+--   SDL_SNDIO_SHARED            (Wanted: OFF): OFF
+--   SDL_SSE                     (Wanted: OFF): OFF
+--   SDL_SSE2                    (Wanted: OFF): OFF
+--   SDL_SSE3                    (Wanted: OFF): OFF
+--   SDL_SSEMATH                 (Wanted: OFF): OFF
+--   SDL_STATIC_PIC              (Wanted: OFF): OFF
+--   SDL_SYSTEM_ICONV            (Wanted: OFF): OFF
+--   SDL_TESTS                   (Wanted: OFF): OFF
+--   SDL_VENDOR_INFO             (Wanted: ): OFF
+--   SDL_VIRTUAL_JOYSTICK        (Wanted: ON): ON
+--   SDL_VIVANTE                 (Wanted: OFF): OFF
+--   SDL_VULKAN                  (Wanted: ON): ON
+--   SDL_WASAPI                  (Wanted: OFF): OFF
+--   SDL_WAYLAND                 (Wanted: OFF): OFF
+--   SDL_WAYLAND_LIBDECOR        (Wanted: OFF): OFF
+--   SDL_WAYLAND_LIBDECOR_SHARED (Wanted: OFF): OFF
+--   SDL_WAYLAND_QT_TOUCH        (Wanted: OFF): OFF
+--   SDL_WAYLAND_SHARED          (Wanted: OFF): OFF
+--   SDL_X11                     (Wanted: OFF): OFF
+--   SDL_X11_SHARED              (Wanted: OFF): OFF
+--   SDL_X11_XCURSOR             (Wanted: OFF): OFF
+--   SDL_X11_XDBE                (Wanted: OFF): OFF
+--   SDL_X11_XFIXES              (Wanted: OFF): OFF
+--   SDL_X11_XINPUT              (Wanted: OFF): OFF
+--   SDL_X11_XRANDR              (Wanted: OFF): OFF
+--   SDL_X11_XSCRNSAVER          (Wanted: OFF): OFF
+--   SDL_X11_XSHAPE              (Wanted: OFF): OFF
+--   SDL_XINPUT                  (Wanted: OFF): OFF
+-- 
+--  CFLAGS:         -idirafter "${PROJECT}/third_party/SDL2/src/video/khronos"
+--  EXTRA_CFLAGS:   -Wall -Wundef -fno-strict-aliasing -Wdocumentation -Wdocumentation-unknown-command -fcomment-block-commands=threadsafety -fcomment-block-commands=deprecated -Wdeclaration-after-statement -fvisibility=hidden -Wshadow -Wno-unused-local-typedefs -D_THREAD_SAFE
+--  EXTRA_LDFLAGS:  -Wl,-compatibility_version,3201.0.0;-Wl,-current_version,3201.10.0
+--  EXTRA_LIBS:    m
+-- 
+--  Build Shared Library: OFF
+--  Build Static Library: ON
+--  Build Static Library with Position Independent Code: OFF
+-- 
+-- If something was not detected, although the libraries
+-- were installed, then make sure you have set the
+-- CFLAGS and LDFLAGS environment variables correctly.
+-- 
+-- Configuring done (119.3s)
+-- Generating done (6.7s)
+-- Build files have been written to: ${PROJECT}/.work/sdl2
+[1/188] Building C object CMakeFiles/SDL2main.dir/src/main/dummy/SDL_dummy_main.c.o
+[2/188] Building C object CMakeFiles/SDL2-static.dir/src/SDL_error.c.o
+[3/188] Building C object CMakeFiles/SDL2-static.dir/src/SDL_guid.c.o
+[4/188] Building C object CMakeFiles/SDL2-static.dir/src/SDL_hints.c.o
+[5/188] Building C object CMakeFiles/SDL2-static.dir/src/SDL_list.c.o
+[6/188] Building C object CMakeFiles/SDL2-static.dir/src/SDL_dataqueue.c.o
+[7/188] Building C object CMakeFiles/SDL2-static.dir/src/SDL_log.c.o
+[8/188] Building C object CMakeFiles/SDL2-static.dir/src/atomic/SDL_atomic.c.o
+[9/188] Building C object CMakeFiles/SDL2-static.dir/src/SDL_utils.c.o
+[10/188] Building C object CMakeFiles/SDL2-static.dir/src/atomic/SDL_spinlock.c.o
+[11/188] Building C object CMakeFiles/SDL2-static.dir/src/audio/SDL_audiocvt.c.o
+[12/188] Building C object CMakeFiles/SDL2-static.dir/src/audio/SDL_audiodev.c.o
+[13/188] Building C object CMakeFiles/SDL2-static.dir/src/audio/SDL_audio.c.o
+[14/188] Building C object CMakeFiles/SDL2-static.dir/src/audio/SDL_audiotypecvt.c.o
+[15/188] Building C object CMakeFiles/SDL2-static.dir/src/audio/SDL_mixer.c.o
+[16/188] Building C object CMakeFiles/SDL2-static.dir/src/cpuinfo/SDL_cpuinfo.c.o
+[17/188] Building C object CMakeFiles/SDL2-static.dir/src/audio/SDL_wave.c.o
+[18/188] Building C object CMakeFiles/SDL2-static.dir/src/SDL_assert.c.o
+[19/188] Building C object CMakeFiles/SDL2-static.dir/src/dynapi/SDL_dynapi.c.o
+[20/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_clipboardevents.c.o
+[21/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_displayevents.c.o
+[22/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_dropevents.c.o
+[23/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_gesture.c.o
+[24/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_keyboard.c.o
+[25/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_events.c.o
+[26/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_keysym_to_scancode.c.o
+[27/188] Building C object CMakeFiles/SDL2-static.dir/src/SDL.c.o
+[28/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_scancode_tables.c.o
+[29/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_quit.c.o
+[30/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_mouse.c.o
+[31/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_touch.c.o
+[32/188] Building C object CMakeFiles/SDL2-static.dir/src/events/imKStoUCS.c.o
+[33/188] Building C object CMakeFiles/SDL2-static.dir/src/events/SDL_windowevents.c.o
+[34/188] Building C object CMakeFiles/SDL2-static.dir/src/file/SDL_rwops.c.o
+[35/188] Building C object CMakeFiles/SDL2-static.dir/src/haptic/SDL_haptic.c.o
+[36/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o
+[37/188] Building C object CMakeFiles/SDL2-static.dir/src/hidapi/SDL_hidapi.c.o
+[38/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/SDL_joystick.c.o
+[39/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/controller_type.c.o
+[40/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/SDL_gamecontroller.c.o
+[41/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/e_atan2.c.o
+[42/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/e_exp.c.o
+[43/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/e_log.c.o
+[44/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/e_fmod.c.o
+[45/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/e_log10.c.o
+[46/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/e_rem_pio2.c.o
+[47/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/e_pow.c.o
+[48/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/e_sqrt.c.o
+[49/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/k_cos.c.o
+[50/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/k_tan.c.o
+[51/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/k_rem_pio2.c.o
+[52/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/k_sin.c.o
+[53/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/s_atan.c.o
+[54/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/s_copysign.c.o
+[55/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/s_cos.c.o
+[56/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/s_fabs.c.o
+[57/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/s_floor.c.o
+[58/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/s_scalbn.c.o
+[59/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/s_sin.c.o
+[60/188] Building C object CMakeFiles/SDL2-static.dir/src/libm/s_tan.c.o
+[61/188] Building C object CMakeFiles/SDL2-static.dir/src/render/SDL_d3dmath.c.o
+[62/188] Building C object CMakeFiles/SDL2-static.dir/src/locale/SDL_locale.c.o
+[63/188] Building C object CMakeFiles/SDL2-static.dir/src/misc/SDL_url.c.o
+[64/188] Building C object CMakeFiles/SDL2-static.dir/src/power/SDL_power.c.o
+[65/188] Building C object CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o
+[66/188] Building C object CMakeFiles/SDL2-static.dir/src/render/direct3d/SDL_render_d3d.c.o
+[67/188] Building C object CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o
+[68/188] Building C object CMakeFiles/SDL2-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o
+[69/188] Building C object CMakeFiles/SDL2-static.dir/src/render/SDL_yuv_sw.c.o
+[70/188] Building C object CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o
+[71/188] Building C object CMakeFiles/SDL2-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o
+[72/188] Building C object CMakeFiles/SDL2-static.dir/src/render/SDL_render.c.o
+[73/188] Building C object CMakeFiles/SDL2-static.dir/src/render/opengles/SDL_render_gles.c.o
+[74/188] Building C object CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_shaders_gl.c.o
+[75/188] Building C object CMakeFiles/SDL2-static.dir/src/render/ps2/SDL_render_ps2.c.o
+[76/188] Building C object CMakeFiles/SDL2-static.dir/src/render/opengl/SDL_render_gl.c.o
+[77/188] Building C object CMakeFiles/SDL2-static.dir/src/render/psp/SDL_render_psp.c.o
+[78/188] Building C object CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o
+[79/188] Building C object CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendfillrect.c.o
+[80/188] Building C object CMakeFiles/SDL2-static.dir/src/render/opengles2/SDL_render_gles2.c.o
+[81/188] Building C object CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendpoint.c.o
+[82/188] Building C object CMakeFiles/SDL2-static.dir/src/render/software/SDL_blendline.c.o
+[83/188] Building C object CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawpoint.c.o
+[84/188] Building C object CMakeFiles/SDL2-static.dir/src/render/software/SDL_drawline.c.o
+[85/188] Building C object CMakeFiles/SDL2-static.dir/src/render/software/SDL_rotate.c.o
+[86/188] Building C object CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o
+[87/188] Building C object CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o
+[88/188] Building C object CMakeFiles/SDL2-static.dir/src/render/software/SDL_render_sw.c.o
+[89/188] Building C object CMakeFiles/SDL2-static.dir/src/render/software/SDL_triangle.c.o
+[90/188] Building C object CMakeFiles/SDL2-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o
+[91/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_getenv.c.o
+[92/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc32.c.o
+[93/188] Building C object CMakeFiles/SDL2-static.dir/src/sensor/SDL_sensor.c.o
+[94/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_crc16.c.o
+[95/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_iconv.c.o
+[96/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_mslibc.c.o
+[97/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_malloc.c.o
+[98/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_qsort.c.o
+[99/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_strtokr.c.o
+[100/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_stdlib.c.o
+[101/188] Building C object CMakeFiles/SDL2-static.dir/src/stdlib/SDL_string.c.o
+[102/188] Building C object CMakeFiles/SDL2-static.dir/src/thread/SDL_thread.c.o
+[103/188] Building C object CMakeFiles/SDL2-static.dir/src/timer/SDL_timer.c.o
+[104/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_blit_0.c.o
+[105/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_RLEaccel.c.o
+[106/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_blit_1.c.o
+[107/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_blit_A.c.o
+[108/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_blit_auto.c.o
+[109/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_blit_copy.c.o
+[110/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_blit_N.c.o
+[111/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_blit.c.o
+[112/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_clipboard.c.o
+[113/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_blit_slow.c.o
+[114/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_bmp.c.o
+[115/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_fillrect.c.o
+[116/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_pixels.c.o
+[117/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_stretch.c.o
+[118/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_shape.c.o
+[119/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_rect.c.o
+[120/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_surface.c.o
+[121/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_vulkan_utils.c.o
+[122/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_video.c.o
+[123/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_egl.c.o
+[124/188] Building C object CMakeFiles/SDL2-static.dir/src/video/SDL_yuv.c.o
+[125/188] Building C object CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o
+[126/188] Building C object CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o
+[127/188] Building C object CMakeFiles/SDL2-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o
+[128/188] Building C object CMakeFiles/SDL2-static.dir/src/audio/dummy/SDL_dummyaudio.c.o
+[129/188] Building C object CMakeFiles/SDL2-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o
+[130/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o
+[131/188] Building C object CMakeFiles/SDL2-static.dir/src/audio/disk/SDL_diskaudio.c.o
+[132/188] Building C object CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullframebuffer.c.o
+[133/188] Building C object CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullevents.c.o
+[134/188] Building C object CMakeFiles/SDL2-static.dir/src/video/dummy/SDL_nullvideo.c.o
+[135/188] Building C object CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenevents.c.o
+[136/188] Building C object CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o
+[137/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/file/cocoa/SDL_rwopsbundlesupport.m.o
+[138/188] Building C object CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o
+[139/188] Building C object CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o
+[140/188] Building C object CMakeFiles/SDL2-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o
+[141/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/misc/macosx/SDL_sysurl.m.o
+[142/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o
+[143/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o
+[144/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/audio/coreaudio/SDL_coreaudio.m.o
+[145/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o
+[146/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o
+[147/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o
+[148/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o
+[149/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o
+[150/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o
+[151/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o
+[152/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o
+[153/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o
+[154/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o
+[155/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o
+[156/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o
+[157/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o
+[158/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o
+[159/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o
+[160/188] Building C object CMakeFiles/SDL2-static.dir/src/power/macosx/SDL_syspower.c.o
+[161/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/locale/macosx/SDL_syslocale.m.o
+[162/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/joystick/iphoneos/SDL_mfijoystick.m.o
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:498:27: warning: 'gamepad' is deprecated: first deprecated in macOS 10.12 [-Wdeprecated-declarations]
+  498 |     } else if (controller.gamepad) {
+      |                           ^~~~~~~
+      |                           extendedGamepad
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCController.h:229:62: note: 'gamepad' has been explicitly marked deprecated here
+  229 | @property (nonatomic, strong, readonly, nullable) GCGamepad *gamepad API_DEPRECATED_WITH_REPLACEMENT("extendedGamepad", macos(10.9, 10.12), ios(7.0, 10.0), tvos(7.0, 10.0));
+      |                                                              ^
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:628:27: warning: 'gamepad' is deprecated: first deprecated in macOS 10.12 [-Wdeprecated-declarations]
+  628 |     } else if (controller.gamepad) {
+      |                           ^~~~~~~
+      |                           extendedGamepad
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCController.h:229:62: note: 'gamepad' has been explicitly marked deprecated here
+  229 | @property (nonatomic, strong, readonly, nullable) GCGamepad *gamepad API_DEPRECATED_WITH_REPLACEMENT("extendedGamepad", macos(10.9, 10.12), ios(7.0, 10.0), tvos(7.0, 10.0));
+      |                                                              ^
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:794:24: warning: 'controllerPausedHandler' is deprecated: first deprecated in macOS 10.15 - Use the Menu button found on the controller's input profile, if it exists. [-Wdeprecated-declarations]
+  794 |             controller.controllerPausedHandler = nil;
+      |                        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCController.h:158:46: note: 'controllerPausedHandler' has been explicitly marked deprecated here
+  158 | @property (nonatomic, copy, nullable) void (^controllerPausedHandler)(GCController *controller) API_DEPRECATED("Use the Menu button found on the controller's input profile, if it exists.", macos(10.9, 10.15), ios(7.0, 13.0), tvos(9.0, 13.0));
+      |                                              ^
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:1013:28: warning: 'controllerPausedHandler' is deprecated: first deprecated in macOS 10.15 - Use the Menu button found on the controller's input profile, if it exists. [-Wdeprecated-declarations]
+ 1013 |                 controller.controllerPausedHandler = ^(GCController *c) {
+      |                            ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCController.h:158:46: note: 'controllerPausedHandler' has been explicitly marked deprecated here
+  158 | @property (nonatomic, copy, nullable) void (^controllerPausedHandler)(GCController *controller) API_DEPRECATED("Use the Menu button found on the controller's input profile, if it exists.", macos(10.9, 10.15), ios(7.0, 13.0), tvos(9.0, 13.0));
+      |                                              ^
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:1255:31: warning: 'gamepad' is deprecated: first deprecated in macOS 10.12 [-Wdeprecated-declarations]
+ 1255 |         } else if (controller.gamepad) {
+      |                               ^~~~~~~
+      |                               extendedGamepad
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCController.h:229:62: note: 'gamepad' has been explicitly marked deprecated here
+  229 | @property (nonatomic, strong, readonly, nullable) GCGamepad *gamepad API_DEPRECATED_WITH_REPLACEMENT("extendedGamepad", macos(10.9, 10.12), ios(7.0, 10.0), tvos(7.0, 10.0));
+      |                                                              ^
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:1257:13: warning: 'GCGamepad' is deprecated: first deprecated in macOS 10.12 [-Wdeprecated-declarations]
+ 1257 |             GCGamepad *gamepad = controller.gamepad;
+      |             ^~~~~~~~~
+      |             GCExtendedGamepad
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCGamepad.h:27:12: note: 'GCGamepad' has been explicitly marked deprecated here
+   27 | @interface GCGamepad : GCPhysicalInputProfile
+      |            ^
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:1257:45: warning: 'gamepad' is deprecated: first deprecated in macOS 10.12 [-Wdeprecated-declarations]
+ 1257 |             GCGamepad *gamepad = controller.gamepad;
+      |                                             ^~~~~~~
+      |                                             extendedGamepad
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCController.h:229:62: note: 'gamepad' has been explicitly marked deprecated here
+  229 | @property (nonatomic, strong, readonly, nullable) GCGamepad *gamepad API_DEPRECATED_WITH_REPLACEMENT("extendedGamepad", macos(10.9, 10.12), ios(7.0, 10.0), tvos(7.0, 10.0));
+      |                                                              ^
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:1797:24: warning: 'controllerPausedHandler' is deprecated: first deprecated in macOS 10.15 - Use the Menu button found on the controller's input profile, if it exists. [-Wdeprecated-declarations]
+ 1797 |             controller.controllerPausedHandler = nil;
+      |                        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCController.h:158:46: note: 'controllerPausedHandler' has been explicitly marked deprecated here
+  158 | @property (nonatomic, copy, nullable) void (^controllerPausedHandler)(GCController *controller) API_DEPRECATED("Use the Menu button found on the controller's input profile, if it exists.", macos(10.9, 10.15), ios(7.0, 13.0), tvos(9.0, 13.0));
+      |                                              ^
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:2029:20: warning: 'gamepad' is deprecated: first deprecated in macOS 10.12 [-Wdeprecated-declarations]
+ 2029 |     if (controller.gamepad) {
+      |                    ^~~~~~~
+      |                    extendedGamepad
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCController.h:229:62: note: 'gamepad' has been explicitly marked deprecated here
+  229 | @property (nonatomic, strong, readonly, nullable) GCGamepad *gamepad API_DEPRECATED_WITH_REPLACEMENT("extendedGamepad", macos(10.9, 10.12), ios(7.0, 10.0), tvos(7.0, 10.0));
+      |                                                              ^
+${PROJECT}/third_party/SDL2/src/joystick/iphoneos/SDL_mfijoystick.m:2030:27: warning: 'gamepad' is deprecated: first deprecated in macOS 10.12 [-Wdeprecated-declarations]
+ 2030 |         return controller.gamepad.dpad;
+      |                           ^~~~~~~
+      |                           extendedGamepad
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/GameController.framework/Headers/GCController.h:229:62: note: 'gamepad' has been explicitly marked deprecated here
+  229 | @property (nonatomic, strong, readonly, nullable) GCGamepad *gamepad API_DEPRECATED_WITH_REPLACEMENT("extendedGamepad", macos(10.9, 10.12), ios(7.0, 10.0), tvos(7.0, 10.0));
+      |                                                              ^
+10 warnings generated.
+[163/188] Building C object CMakeFiles/SDL2-static.dir/src/joystick/darwin/SDL_iokitjoystick.c.o
+[164/188] Building C object CMakeFiles/SDL2-static.dir/src/haptic/darwin/SDL_syshaptic.c.o
+[165/188] Building C object CMakeFiles/SDL2-static.dir/src/timer/unix/SDL_systimer.c.o
+[166/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/filesystem/cocoa/SDL_sysfilesystem.m.o
+[167/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoaclipboard.m.o
+[168/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoamessagebox.m.o
+[169/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoaevents.m.o
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoaevents.m:305:36: warning: 'NSApplicationActivateIgnoringOtherApps' is deprecated: first deprecated in macOS 14.0 - ignoringOtherApps is deprecated in macOS 14 and will have no effect. [-Wdeprecated-declarations]
+  305 |             [i activateWithOptions:NSApplicationActivateIgnoringOtherApps];
+      |                                    ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSRunningApplication.h:27:5: note: 'NSApplicationActivateIgnoringOtherApps' has been explicitly marked deprecated here
+   27 |     NSApplicationActivateIgnoringOtherApps API_DEPRECATED("ignoringOtherApps is deprecated in macOS 14 and will have no effect.", macos(10.6, 14.0)) = 1 << 1
+      |     ^
+1 warning generated.
+[170/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoakeyboard.m.o
+[171/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoamouse.m.o
+[172/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoamodes.m.o
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoamodes.m:93:23: warning: 'CVDisplayLinkGetNominalOutputVideoRefreshPeriod' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+   93 |         CVTime time = CVDisplayLinkGetNominalOutputVideoRefreshPeriod(link);
+      |                       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:182:18: note: 'CVDisplayLinkGetNominalOutputVideoRefreshPeriod' has been explicitly marked deprecated here
+  182 | CV_EXPORT CVTime CVDisplayLinkGetNominalOutputVideoRefreshPeriod( CVDisplayLinkRef CV_NONNULL displayLink );
+      |                  ^
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoamodes.m:122:23: warning: 'CGDisplayModeCopyPixelEncoding' is deprecated: first deprecated in macOS 10.11 - No longer supported [-Wdeprecated-declarations]
+  122 |     CFStringRef fmt = CGDisplayModeCopyPixelEncoding(vidmode);
+      |                       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreGraphics.framework/Headers/CGDirectDisplay.h:177:34: note: 'CGDisplayModeCopyPixelEncoding' has been explicitly marked deprecated here
+  177 | CG_EXTERN CFStringRef __nullable CGDisplayModeCopyPixelEncoding(
+      |                                  ^
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoamodes.m:284:32: warning: 'CGDisplayIOServicePort' is deprecated: first deprecated in macOS 10.9 - No longer supported [-Wdeprecated-declarations]
+  284 |     io_service_t servicePort = CGDisplayIOServicePort(displayID);
+      |                                ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreGraphics.framework/Headers/CGDisplayConfiguration.h:372:24: note: 'CGDisplayIOServicePort' has been explicitly marked deprecated here
+  372 | CG_EXTERN io_service_t CGDisplayIOServicePort(CGDirectDisplayID display)
+      |                        ^
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoamodes.m:354:13: warning: 'CVDisplayLinkCreateWithCGDisplay' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  354 |             CVDisplayLinkCreateWithCGDisplay(displays[i], &link);
+      |             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:89:20: note: 'CVDisplayLinkCreateWithCGDisplay' has been explicitly marked deprecated here
+   89 | CV_EXPORT CVReturn CVDisplayLinkCreateWithCGDisplay(
+      |                    ^
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoamodes.m:360:17: warning: 'CVDisplayLinkRelease' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  360 |                 CVDisplayLinkRelease(link);
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:249:16: note: 'CVDisplayLinkRelease' has been explicitly marked deprecated here
+  249 | CV_EXPORT void CVDisplayLinkRelease( CV_RELEASES_ARGUMENT CVDisplayLinkRef CV_NULLABLE displayLink );
+      |                ^
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoamodes.m:367:13: warning: 'CVDisplayLinkRelease' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  367 |             CVDisplayLinkRelease(link);
+      |             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:249:16: note: 'CVDisplayLinkRelease' has been explicitly marked deprecated here
+  249 | CV_EXPORT void CVDisplayLinkRelease( CV_RELEASES_ARGUMENT CVDisplayLinkRef CV_NULLABLE displayLink );
+      |                ^
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoamodes.m:512:5: warning: 'CVDisplayLinkCreateWithCGDisplay' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  512 |     CVDisplayLinkCreateWithCGDisplay(data->display, &link);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:89:20: note: 'CVDisplayLinkCreateWithCGDisplay' has been explicitly marked deprecated here
+   89 | CV_EXPORT CVReturn CVDisplayLinkCreateWithCGDisplay(
+      |                    ^
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoamodes.m:580:5: warning: 'CVDisplayLinkRelease' is deprecated: first deprecated in macOS 15.0 - use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:)  [-Wdeprecated-declarations]
+  580 |     CVDisplayLinkRelease(link);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CVDisplayLink.h:249:16: note: 'CVDisplayLinkRelease' has been explicitly marked deprecated here
+  249 | CV_EXPORT void CVDisplayLinkRelease( CV_RELEASES_ARGUMENT CVDisplayLinkRef CV_NULLABLE displayLink );
+      |                ^
+8 warnings generated.
+[173/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoametalview.m.o
+[174/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoaopengles.m.o
+[175/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoaopengl.m.o
+[176/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoashape.m.o
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoashape.m:67:38: warning: 'graphicsContext' is deprecated: first deprecated in macOS 10.14 - Add instances of NSView to display content in a window. [-Wdeprecated-declarations]
+   67 |     data.context = [windata.nswindow graphicsContext];
+      |                                      ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:1021:59: note: property 'graphicsContext' is declared deprecated here
+ 1021 | @property (nullable, readonly, strong) NSGraphicsContext *graphicsContext API_DEPRECATED("Add instances of NSView to display content in a window.", macos(10.0,10.14));
+      |                                                           ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:1021:59: note: 'graphicsContext' has been explicitly marked deprecated here
+1 warning generated.
+[177/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoavulkan.m.o
+[178/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoawindow.m.o
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:164:47: warning: 'NSFilenamesPboardType' is deprecated: first deprecated in macOS 10.14 - Create multiple pasteboard items with NSPasteboardTypeFileURL or kUTTypeFileURL instead [-Wdeprecated-declarations]
+  164 |     NSArray *types = [NSArray arrayWithObject:NSFilenamesPboardType];
+      |                                               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSPasteboard.h:505:32: note: 'NSFilenamesPboardType' has been explicitly marked deprecated here
+  505 | APPKIT_EXTERN NSPasteboardType NSFilenamesPboardType API_DEPRECATED("Create multiple pasteboard items with NSPasteboardTypeFileURL or kUTTypeFileURL instead", macos(10.0,10.14));
+      |                                ^
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:182:45: warning: 'NSFilenamesPboardType' is deprecated: first deprecated in macOS 10.14 - Create multiple pasteboard items with NSPasteboardTypeFileURL or kUTTypeFileURL instead [-Wdeprecated-declarations]
+  182 |     SDL_assert([desiredType isEqualToString:NSFilenamesPboardType]);
+      |                                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSPasteboard.h:505:32: note: 'NSFilenamesPboardType' has been explicitly marked deprecated here
+  505 | APPKIT_EXTERN NSPasteboardType NSFilenamesPboardType API_DEPRECATED("Create multiple pasteboard items with NSPasteboardTypeFileURL or kUTTypeFileURL instead", macos(10.0,10.14));
+      |                                ^
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:534:11: warning: 'setAcceptsTouchEvents:' is deprecated: first deprecated in macOS 10.12.2 - Use allowedTouchTypes instead [-Wdeprecated-declarations]
+  534 |     [view setAcceptsTouchEvents:YES];
+      |           ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:231:16: note: property 'acceptsTouchEvents' is declared deprecated here
+  231 | @property BOOL acceptsTouchEvents API_DEPRECATED("Use allowedTouchTypes instead", macos(10.6,10.12.2));
+      |                ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:231:16: note: 'setAcceptsTouchEvents:' has been explicitly marked deprecated here
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:1758:15: warning: 'setOneShot:' is deprecated: first deprecated in macOS 10.14 - This property does not do anything and should not be used [-Wdeprecated-declarations]
+ 1758 |     [nswindow setOneShot:NO];
+      |               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:1023:35: note: property 'oneShot' is declared deprecated here
+ 1023 | @property (getter=isOneShot) BOOL oneShot API_DEPRECATED("This property does not do anything and should not be used", macos(10.0,10.14));
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:1023:35: note: 'setOneShot:' has been explicitly marked deprecated here
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:2242:27: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 2242 |     CGGammaValue redTable[tableSize];
+      |                           ^~~~~~~~~
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:2243:29: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 2243 |     CGGammaValue greenTable[tableSize];
+      |                             ^~~~~~~~~
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:2244:28: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 2244 |     CGGammaValue blueTable[tableSize];
+      |                            ^~~~~~~~~
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:2341:27: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 2341 |     CGGammaValue redTable[tableSize];
+      |                           ^~~~~~~~~
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:2342:29: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 2342 |     CGGammaValue greenTable[tableSize];
+      |                             ^~~~~~~~~
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:2343:28: warning: variable length array folded to constant array as an extension [-Wgnu-folding-constant]
+ 2343 |     CGGammaValue blueTable[tableSize];
+      |                            ^~~~~~~~~
+${PROJECT}/third_party/SDL2/src/video/cocoa/SDL_cocoawindow.m:2503:85: warning: 'kUTTypeFileURL' is deprecated: first deprecated in macOS 12.0 - Use UTTypeFileURL or UTType.fileURL (swift) instead. [-Wdeprecated-declarations]
+ 2503 |         [data.nswindow registerForDraggedTypes:[NSArray arrayWithObject:(NSString *)kUTTypeFileURL]];
+      |                                                                                     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Headers/UTCoreTypes.h:211:26: note: 'kUTTypeFileURL' has been explicitly marked deprecated here
+  211 | extern const CFStringRef kUTTypeFileURL                              API_DEPRECATED("Use UTTypeFileURL or UTType.fileURL (swift) instead.", ios(3.0, 15.0), macos(10.4, 12.0), tvos(9.0, 15.0), watchos(1.0, 8.0));
+      |                          ^
+11 warnings generated.
+[179/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/video/cocoa/SDL_cocoavideo.m.o
+[180/188] Building C object CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_sysmutex.c.o
+[181/188] Building C object CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systhread.c.o
+[182/188] Building OBJC object CMakeFiles/SDL2-static.dir/src/render/metal/SDL_render_metal.m.o
+${PROJECT}/third_party/SDL2/src/render/metal/SDL_render_metal.m:1425:45: warning: 'MTLStorageModeManaged' is deprecated: first deprecated in macOS 27.0 - Managed storage has no effect on Apple Silicon, use Shared storage instead [-Wdeprecated-declarations]
+ 1425 |     if (METAL_GetStorageMode(mtltexture) == MTLStorageModeManaged) {
+      |                                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Metal.framework/Headers/MTLResource.h:85:5: note: 'MTLStorageModeManaged' has been explicitly marked deprecated here
+   85 |     MTLStorageModeManaged API_DEPRECATED("Managed storage has no effect on Apple Silicon, use Shared storage instead", macos(10.11, 27.0), macCatalyst(13.0, 27.0)) API_UNAVAILABLE(ios) = 1,
+      |     ^
+${PROJECT}/third_party/SDL2/src/render/metal/SDL_render_metal.m:1427:15: warning: 'synchronizeResource:' is deprecated: first deprecated in macOS 27.0 - Managed storage has no effect on Apple Silicon, use Shared storage instead [-Wdeprecated-declarations]
+ 1427 |         [blit synchronizeResource:mtltexture];
+      |               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Metal.framework/Headers/MTLBlitCommandEncoder.h:50:1: note: 'synchronizeResource:' has been explicitly marked deprecated here
+   50 | - (void)synchronizeResource:(id<MTLResource>)resource API_DEPRECATED("Managed storage has no effect on Apple Silicon, use Shared storage instead", macos(10.11, 27.0), macCatalyst(13.0, 27.0)) API_UNAVAILABLE(ios);
+      | ^
+2 warnings generated.
+[183/188] Building C object CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_systls.c.o
+[184/188] Linking C static library libSDL2main.a
+[185/188] Building C object CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syscond.c.o
+[186/188] Building C object CMakeFiles/SDL2-static.dir/src/sensor/dummy/SDL_dummysensor.c.o
+[187/188] Building C object CMakeFiles/SDL2-static.dir/src/thread/pthread/SDL_syssem.c.o
+[188/188] Linking C static library libSDL2.a
+-- Install configuration: "Release"
+-- Installing: ${PROJECT}/.tools/native/lib/libSDL2main.a
+-- Installing: ${PROJECT}/.tools/native/lib/libSDL2.a
+-- Up-to-date: ${PROJECT}/.tools/native/lib/cmake/SDL2/SDL2mainTargets.cmake
+-- Up-to-date: ${PROJECT}/.tools/native/lib/cmake/SDL2/SDL2mainTargets-release.cmake
+-- Up-to-date: ${PROJECT}/.tools/native/lib/cmake/SDL2/SDL2staticTargets.cmake
+-- Up-to-date: ${PROJECT}/.tools/native/lib/cmake/SDL2/SDL2staticTargets-release.cmake
+-- Up-to-date: ${PROJECT}/.tools/native/lib/cmake/SDL2/SDL2Config.cmake
+-- Up-to-date: ${PROJECT}/.tools/native/lib/cmake/SDL2/SDL2ConfigVersion.cmake
+-- Up-to-date: ${PROJECT}/.tools/native/lib/cmake/SDL2/sdlfind.cmake
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_assert.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_atomic.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_audio.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_bits.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_blendmode.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_clipboard.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_copying.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_cpuinfo.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_egl.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_endian.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_error.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_events.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_filesystem.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_gamecontroller.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_gesture.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_guid.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_haptic.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_hidapi.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_hints.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_joystick.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_keyboard.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_keycode.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_loadso.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_locale.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_log.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_main.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_messagebox.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_metal.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_misc.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_mouse.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_mutex.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_name.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_opengl.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_opengl_glext.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_opengles.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_opengles2.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_opengles2_gl2.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_opengles2_gl2ext.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_opengles2_gl2platform.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_opengles2_khrplatform.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_pixels.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_platform.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_power.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_quit.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_rect.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_render.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_rwops.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_scancode.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_sensor.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_shape.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_stdinc.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_surface.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_system.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_syswm.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_assert.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_common.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_compare.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_crc32.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_font.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_fuzzer.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_harness.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_images.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_log.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_md5.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_memory.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_test_random.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_thread.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_timer.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_touch.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_types.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_version.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_video.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_vulkan.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/begin_code.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/close_code.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_revision.h
+-- Up-to-date: ${PROJECT}/.tools/native/include/SDL2/SDL_config.h
+-- Up-to-date: ${PROJECT}/.tools/native/share/licenses/SDL2/LICENSE.txt
+-- Up-to-date: ${PROJECT}/.tools/native/lib/pkgconfig/sdl2.pc
+-- Up-to-date: ${PROJECT}/.tools/native/bin/sdl2-config
+-- Up-to-date: ${PROJECT}/.tools/native/share/aclocal/sdl2.m4
+-- Configuring done (3.0s)
+-- Generating done (1.4s)
+-- Build files have been written to: ${PROJECT}/.work/native-tools
+[1/37] Building CXX object CMakeFiles/eerecomp.dir/recomp/r5900.cpp.o
+[2/37] Building CXX object CMakeFiles/eerecomp.dir/recomp/elf.cpp.o
+[3/37] Building CXX object CMakeFiles/eerecomp.dir/recomp/analysis.cpp.o
+[4/37] Building CXX object CMakeFiles/vurecomp.dir/recomp/vurecomp.cpp.o
+[5/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/memory.cpp.o
+[6/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/dispatch.cpp.o
+[7/37] Building CXX object CMakeFiles/eerecomp.dir/recomp/snr2.cpp.o
+[8/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/system.cpp.o
+[9/37] Building CXX object CMakeFiles/eerecomp.dir/recomp/main.cpp.o
+[10/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/kernel.cpp.o
+[11/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/cop.cpp.o
+[12/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/hw.cpp.o
+[13/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/disc.cpp.o
+[14/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/dmac.cpp.o
+[15/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/vif.cpp.o
+[16/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/vu_jit_web.cpp.o
+[17/37] Building CXX object CMakeFiles/eerecomp.dir/recomp/codegen.cpp.o
+[18/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/ipu/ipu.cpp.o
+[19/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/vu_micro.cpp.o
+[20/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/gs/gif.cpp.o
+[21/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/gs/queue.cpp.o
+[22/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/gs/gs.cpp.o
+${PROJECT}/third_party/ps2-web-recomp/runtime/src/gs/gs.cpp:1081:33: warning: unused parameter 'r' [-Wunused-parameter]
+ 1081 | bool present(const DisplayRegs &r) {
+      |                                 ^
+${PROJECT}/third_party/ps2-web-recomp/runtime/src/gs/gs.cpp:47:16: warning: unused function 'gpu_on' [-Wunused-function]
+   47 | constexpr bool gpu_on() { return false; }
+      |                ^~~~~~
+2 warnings generated.
+[23/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/gs/raster.cpp.o
+[24/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/cpu.cpp.o
+[25/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/vu_jit.cpp.o
+[26/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/hw.cpp.o
+[27/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/kernel.cpp.o
+[28/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/spu2.cpp.o
+[29/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/sio2.cpp.o
+[30/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/io.cpp.o
+[31/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/cdvd.cpp.o
+[32/37] Linking CXX executable eerecomp
+[33/37] Linking CXX executable vurecomp
+[34/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/cdvdfsv.cpp.o
+[35/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/sif.cpp.o
+[36/37] Building CXX object CMakeFiles/ps2runtime.dir/runtime/src/iop/libs.cpp.o
+[37/37] Linking CXX static library libps2runtime.a
+${PROJECT}/.work/native-tools/.eerecomp.signing-oixvjgu6: replacing existing signature
+Verified local development signature for eerecomp
+${PROJECT}/.work/native-tools/.vurecomp.signing-iufiwzh0: replacing existing signature
+Verified local development signature for vurecomp
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+Local native dependencies and Rust CLI are ready.

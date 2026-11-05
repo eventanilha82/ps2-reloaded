@@ -1,0 +1,10 @@
+{
+  "channels": 2,
+  "rate_hz": 48000,
+  "frames": 9597248,
+  "duration_seconds": 199.94266666666667,
+  "nonzero_samples": 18727281,
+  "samples": 19194496,
+  "peak": 32768,
+  "auditory_validation": false
+}

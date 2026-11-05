@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 32.49282170799961,
+  "checkpoint_frame": 12000,
+  "frames": 1800,
+  "parallel_workers": true,
+  "frame_capture": false,
+  "resolution_scale": 1,
+  "cpu_sample": false,
+  "vu_recording": true,
+  "new_vu_recordings": 0,
+  "artifact_sha256": "be280b4a9eac01d6f0128e994fb2237b9b6fa5a3891c6175c0eb2f4bf3cd0b39",
+  "last_frame": 13800,
+  "presented_fps_reported_by_user": 60,
+  "audio_reported_by_user": "seems good",
+  "average_guest_frames_per_second": 55.396850916054696,
+  "wall_time_includes": "startup, checkpoint load and frame pacing",
+  "native_vu_entries": 590,
+  "native_vu_jump_targets": 86,
+  "gpu_timestamp_data_available": false
+}

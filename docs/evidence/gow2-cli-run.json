@@ -1,0 +1,12 @@
+{
+  "status": "executed",
+  "game": "gow2",
+  "frames": 60,
+  "headless": true,
+  "runner_arch": "aarch64",
+  "artifact_sha256": "be280b4a9eac01d6f0128e994fb2237b9b6fa5a3891c6175c0eb2f4bf3cd0b39",
+  "halt": "frame limit reached",
+  "bootstrap": "passed",
+  "checks": "format, 5 Rust tests, clippy -D warnings, 6 CLI tests, native synthetic smoke including incremental VU",
+  "combat_test": "separate first-arena window test, user reported 60 FPS and apparently good audio"
+}

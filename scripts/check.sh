@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+if [ $# -gt 1 ] || { [ $# -eq 1 ] && [ "$1" != --native ]; }; then
+  echo 'usage: scripts/check.sh [--native]' >&2
+  exit 2
+fi
+scripts/cargo.sh fmt --all --check
+scripts/cargo.sh test --workspace --locked
+scripts/cargo.sh clippy --workspace --all-targets --locked -- -D warnings
+scripts/cargo.sh build --locked -p ps2-reloaded
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+if [ "${1:-}" = --native ]; then
+  for test in analysis_tailcall elf_bss codegen_fallthrough; do
+    python3 "third_party/ps2-web-recomp/tests/$test.py" --recompiler .work/native-tools/eerecomp
+  done
+  python3 third_party/ps2-web-recomp/scripts/test_vu_codegen.py clang++
+  python3 scripts/native_smoke.py
+fi

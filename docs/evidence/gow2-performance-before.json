@@ -1,0 +1,22 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 89.34021570899858,
+  "frames": 1800,
+  "parallel_workers": true,
+  "frame_capture": false,
+  "resolution_scale": 1,
+  "cpu_sample": true,
+  "vu_recording": true,
+  "gpu_timestamp_profile_frames": [
+    12120,
+    12150
+  ],
+  "checkpoint_frame": 12000,
+  "last_frame": 13800,
+  "presented_fps_reported_by_user": 20,
+  "audio_reported_by_user": "choppy",
+  "average_guest_frames_per_second": 20.14770152182092,
+  "new_uncompiled_vu_recordings": 424,
+  "cpu_observation": "VU worker: 2139 of 2209 sampled stacks in run_entry, predominantly run_fast interpreter; main render thread mostly waited for work",
+  "gpu_timestamp_data_available": false
+}

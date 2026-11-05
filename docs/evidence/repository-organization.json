@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-05",
+  "repository": "https://github.com/eventanilha82/ps2-reloaded",
+  "visibility_at_creation": "private",
+  "history": "initial import grouped by topic, not reconstructed historical dates",
+  "normal_checks": {
+    "rust_tests": 9,
+    "python_tests": 13,
+    "cli_snapshots": 9,
+    "fmt": "passed",
+    "clippy": "passed",
+    "repository_hygiene": "passed"
+  },
+  "publication": {
+    "commercial_inputs_and_generated_game_code": false,
+    "vendored_checkouts_or_build_outputs": false,
+    "personal_paths_sanitized_in_files": 16,
+    "original_evidence": "retained only in ignored workspace state",
+    "upstream_mit_notice": "licenses/ps2-web-recomp-MIT.txt"
+  },
+  "secret_scan": {
+    "version": "8.30.1",
+    "initial_source_tree": "passed",
+    "full_history_before_push": "required via pinned SDK prepush-scan"
+  },
+  "native_runtime": {
+    "runner_sha256": "08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a",
+    "unchanged_by_repository_organization": true,
+    "new_gameplay_tests": "not needed: no runtime/game changes in this task"
+  },
+  "ci": {
+    "scope": "Rust, CLI contracts, synthetic CLI inputs, publication hygiene and secret scanning on Ubuntu",
+    "native_game_validation": false,
+    "automatic_release": false,
+    "actions_pinned": true,
+    "default_permissions": "contents: read"
+  },
+  "sdk_template_audit": {
+    "phase": "native CLI, not the Win32/GUI/release template",
+    "waivers_added": false,
+    "full_scan_interrupted": "included ignored local checkouts/caches; repeated on publication-only tree",
+    "name_match": "Reloaded on AGENTS line 1 is a text false positive, not a modified game binary"
+  }
+}

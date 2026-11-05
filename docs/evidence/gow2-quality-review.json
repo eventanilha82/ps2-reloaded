@@ -1,0 +1,210 @@
+{
+  "date": "2026-11-04",
+  "game": "gow2",
+  "revision_status": "fingerprinted-unverified",
+  "default_scale_changed": false,
+  "capture_method": "runner framebuffer, no desktop capture or privacy setting changes",
+  "tutorial": {
+    "same_checkpoint_frame": 9900,
+    "matched_comparison_frame": 9902,
+    "native_dimensions": [
+      512,
+      448
+    ],
+    "scale2_dimensions": [
+      1024,
+      896
+    ],
+    "font_atlas_dimensions": [
+      256,
+      256
+    ],
+    "font_atlas_psm": 20,
+    "source_asset_observation": "decoded VRAM font glyphs have well defined contours",
+    "native_frame_observation": "weak and incomplete Square outline, irregular small text edges",
+    "scale2_observation": "Square outline complete and text more legible",
+    "square_draw": "12 untextured primitives, separate from text atlas",
+    "scale2_is_static_capture_validation_only": false,
+    "original_PS2_or_PCSX2_image_comparison": false
+  },
+  "scale2_performance": {
+    "exit_code": 0,
+    "wall_seconds": 29.386591457998293,
+    "start_frame": 12000,
+    "requested_frames": 900,
+    "resolution_scale": 2,
+    "frame_capture": false,
+    "fps_reporter_only": true,
+    "scope": "short first-arena combat, presentation FPS, not internal game-frame counter",
+    "presentation_samples": [
+      {
+        "frame": 12044,
+        "fps": 41.6,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12086,
+        "fps": 41.7,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12130,
+        "fps": 43.5,
+        "audio_queue_ms": 0
+      },
+      {
+        "frame": 12175,
+        "fps": 44.0,
+        "audio_queue_ms": 13
+      },
+      {
+        "frame": 12217,
+        "fps": 41.2,
+        "audio_queue_ms": 12
+      },
+      {
+        "frame": 12260,
+        "fps": 41.7,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12305,
+        "fps": 44.5,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12350,
+        "fps": 44.5,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12391,
+        "fps": 41.0,
+        "audio_queue_ms": 13
+      },
+      {
+        "frame": 12433,
+        "fps": 41.2,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12478,
+        "fps": 44.4,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12522,
+        "fps": 43.6,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12567,
+        "fps": 44.0,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12607,
+        "fps": 39.1,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12647,
+        "fps": 40.0,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12690,
+        "fps": 42.9,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12734,
+        "fps": 43.1,
+        "audio_queue_ms": 7
+      },
+      {
+        "frame": 12777,
+        "fps": 42.4,
+        "audio_queue_ms": 0
+      },
+      {
+        "frame": 12818,
+        "fps": 40.6,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12857,
+        "fps": 38.9,
+        "audio_queue_ms": 17
+      },
+      {
+        "frame": 12896,
+        "fps": 38.6,
+        "audio_queue_ms": 17
+      }
+    ],
+    "minimum_observed_audio_queue_ms": 0,
+    "user_audio_report": "distorted/crackling on this last window test",
+    "accepted_as_default": false,
+    "reason": "visual improvement costs real-time presentation throughput and audio stability in this test"
+  },
+  "cinematic_audio": {
+    "exit_code": 0,
+    "wall_seconds": 46.24097245800294,
+    "requested_frames": 9900,
+    "window": false,
+    "missing_vu_recordings": 7,
+    "diagnostic_observers": true,
+    "performance_measurement": false,
+    "pcm_frames_audited": 7917248,
+    "master_product_overflows": 0,
+    "pcm_samples_changed_by_widening_shadow_calculation": 0,
+    "maximum_core_sum": 26645,
+    "new_recorded_vu_programs": 7,
+    "vurecomp_validation_exit_code": 0,
+    "vurecomp_validation_summary": "17 VU1 programs, 10 of them jump targets",
+    "host_queue_audit_complete": false,
+    "scope": "intro headless PCM audit; not proof of the cause of the reported cinematic pops"
+  },
+  "working_build": "unchanged, native AOT 590 entries, scale 1 default",
+  "next_steps": [
+    "Investigate 1x UI rasterization/sampling using captured GS draws and unfiltered font atlas, compare with original reference",
+    "Measure cinematic producer gaps and host audio queue, validate missing VU coverage before compiling it into the working build",
+    "Complete keyboard right-stick and L3/R3 mappings, test in-game save/load across relaunch",
+    "Validate timing and representative route before GoW I adapter and further graphics enhancements"
+  ],
+  "four_k_target": {
+    "requested_by_user": true,
+    "games": [
+      "gow1",
+      "gow2"
+    ],
+    "current_runtime_max_internal_scale": 3,
+    "runtime_max_scale_source": "runtime/src/gs/gpu/gpu.cpp:1243 at pinned runtime revision",
+    "native_4k_realtime_validated": false,
+    "preserve_original_timing": true,
+    "audio_stability_required": true,
+    "scope": "high-resolution rendering and correct output composition; exact internal/output dimensions must be reported"
+  },
+  "sources": {
+    "gow1_resolution_observations": "https://github.com/PCSX2/pcsx2/issues/4485",
+    "gow2_resolution_developer": "https://timmoss.blogspot.com/",
+    "gow2_cadence_developer": "https://timmoss.blogspot.com/2007/02/last-week-of-school.html",
+    "original_variable_fps_sony": "https://www.sony.com.co/corporate/dms/CO/ps-specs/PS3/JUEGOS/GOWCOLLECTION_PS3_SPA.pdf"
+  },
+  "approved_executable_unchanged": true,
+  "resolution_architecture": {
+    "sdk_revision": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+    "sdk_reusable": [
+      "cfg::parse_resolution",
+      "cfg::spec::Kind::Size",
+      "display helpers",
+      "optional UI resolution sizes including 4K"
+    ],
+    "current_rust_role": "process orchestration and validated configuration; no per-frame Rust-C++ FFI",
+    "current_renderer_role": "existing C++ GS with wgpu-native/Metal",
+    "scale_selection_requires_game_cpp_rebuild": false,
+    "pcsx2_reference": "https://pcsx2.net/docs/troubleshooting/performance/",
+    "sdk_ui_integrated_here": false
+  }
+}

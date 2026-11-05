@@ -1,0 +1,2 @@
+clean: kept (--keep): target
+nothing to clean in ${PROJECT}

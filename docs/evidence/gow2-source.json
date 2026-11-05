@@ -1,0 +1,11 @@
+{
+  "game": "gow2",
+  "boot_id": "SCUS_974.81",
+  "iso_size": 8533671936,
+  "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+  "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+  "elf_entry": 1048584,
+  "layers": 2,
+  "status": "fingerprinted-unverified",
+  "gameplay_validated": false
+}

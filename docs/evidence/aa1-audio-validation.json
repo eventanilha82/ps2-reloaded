@@ -1,0 +1,338 @@
+{
+  "checked_on": "2026-11-05",
+  "status": "runtime updated; 30 seconds of verified cinematic with zero PCM shortages; gameplay shortages remain",
+  "gs": [
+    {
+      "cases": 28800,
+      "gpu": false,
+      "scale": 1,
+      "bad_pixels": 0,
+      "examples": [],
+      "readback_sha256": "fa89d6ca1e677a2c32722d57d1c9028c0da9070ba5b6accd01b4b39f83fba1a4",
+      "fixture_sha256": "51d9a7226ef4a76112dbb1faa5bc8f3cdf828eb19c2c6faa8d82297701cee66d",
+      "geometry_reference": "unmodified pinned PCSX2 SW fragments",
+      "pixel_reference": "GS alpha/blend/test/mask rules applied to those fragments",
+      "alpha_depth_and_flat_rgb": "exact",
+      "gouraud_rgb_tolerance": 1,
+      "hardware_ps2_tested": false
+    },
+    {
+      "cases": 28800,
+      "gpu": true,
+      "scale": 1,
+      "bad_pixels": 0,
+      "examples": [],
+      "readback_sha256": "633fe9bb249de5a58410ecfccf69b11a883fd8a334f466affa55ab6cfc846a76",
+      "fixture_sha256": "51d9a7226ef4a76112dbb1faa5bc8f3cdf828eb19c2c6faa8d82297701cee66d",
+      "geometry_reference": "unmodified pinned PCSX2 SW fragments",
+      "pixel_reference": "GS alpha/blend/test/mask rules applied to those fragments",
+      "alpha_depth_and_flat_rgb": "exact",
+      "gouraud_rgb_tolerance": 1,
+      "hardware_ps2_tested": false
+    },
+    {
+      "cases": 1800,
+      "gpu": true,
+      "scale": 3,
+      "bad_pixels": 0,
+      "examples": [],
+      "readback_sha256": "be70013412af8722c91d98822b3cdaed20e74e0a474cd202a1ec40f219e50aca",
+      "fixture_sha256": "51d9a7226ef4a76112dbb1faa5bc8f3cdf828eb19c2c6faa8d82297701cee66d",
+      "geometry_reference": "unmodified pinned PCSX2 SW fragments",
+      "pixel_reference": "GS alpha/blend/test/mask rules applied to those fragments",
+      "alpha_depth_and_flat_rgb": "exact",
+      "gouraud_rgb_tolerance": 1,
+      "hardware_ps2_tested": false
+    },
+    {
+      "cases": 1800,
+      "gpu": true,
+      "scale": 2,
+      "bad_pixels": 0,
+      "examples": [],
+      "readback_sha256": "be70013412af8722c91d98822b3cdaed20e74e0a474cd202a1ec40f219e50aca",
+      "fixture_sha256": "51d9a7226ef4a76112dbb1faa5bc8f3cdf828eb19c2c6faa8d82297701cee66d",
+      "geometry_reference": "unmodified pinned PCSX2 SW fragments",
+      "pixel_reference": "GS alpha/blend/test/mask rules applied to those fragments",
+      "alpha_depth_and_flat_rgb": "exact",
+      "gouraud_rgb_tolerance": 1,
+      "hardware_ps2_tested": false
+    }
+  ],
+  "coverage": {
+    "cases": 1600,
+    "edge_fragments": 53869,
+    "reference": "unmodified pinned PCSX2 SW functions in separate private ARM64 tool",
+    "exact_coordinates_and_coverage": true
+  },
+  "audio": {
+    "concurrent_frames": 200000,
+    "thread_sanitizer": "passed",
+    "real_spu2_cases": 6,
+    "signed_overflow_sanitizer": "passed",
+    "sdl_dummy_frames_written_and_consumed": 4800,
+    "sdl_dummy_underruns": 0
+  },
+  "limitations": [
+    "pixel model applies GS rules to independent fragments, not full PCSX2 pixel shader",
+    "scale 2/3 comparison covers native-grid samples",
+    "no PS2 hardware or complete PCSX2 GS replay",
+    "cinematic audio not yet proved fixed"
+  ],
+  "game_runtime": {
+    "runner_sha256": "74c946af85257e996a3a694129bdef4f3a488d9a35adad2372582f34d17cbe48",
+    "previous_sha256": "9aaf3511c1907c626e21465af5509dd10fcd8f2cdc54b97ff527523dcebacb7a",
+    "ee_vu_cpp_size_mtime_preserved": 157,
+    "ee_vu_objects_size_mtime_preserved": 157,
+    "real_save_files_present": 0,
+    "default_scale": 1,
+    "iso_and_assets_modified": false
+  },
+  "game_runs": [
+    {
+      "case": "tutorial",
+      "baseline": false,
+      "runner_sha256": "74c946af85257e996a3a694129bdef4f3a488d9a35adad2372582f34d17cbe48",
+      "scale": 1,
+      "frames_requested": 2,
+      "wall_seconds_including_startup_and_state": 5.261720333000994,
+      "exit": 0,
+      "metal": true,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 9902 frames, 48673870923 cycles: frame limit reached"
+      ],
+      "shots": {
+        "frame_09902.ppm": "f2eaf5dded78956b235d609883f1938e5cfb2fabddb739c8a2e55dbd3d80d212"
+      },
+      "label": "tutorial",
+      "audio_output": []
+    },
+    {
+      "case": "combat",
+      "baseline": false,
+      "runner_sha256": "74c946af85257e996a3a694129bdef4f3a488d9a35adad2372582f34d17cbe48",
+      "scale": 1,
+      "frames_requested": 600,
+      "wall_seconds_including_startup_and_state": 17.001360207999824,
+      "exit": 0,
+      "metal": true,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12600 frames, 61935091152 cycles: frame limit reached"
+      ],
+      "shots": {},
+      "label": "combat600",
+      "audio_output": [
+        {
+          "written": 480000,
+          "consumed": 480000,
+          "callbacks": 542,
+          "underruns": 23,
+          "concealed_frames": 73984,
+          "refill_callbacks": 69,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "presentation_fps": {
+        "min": 43.9,
+        "median": 51.3,
+        "max": 60.7,
+        "count": 11,
+        "focus_observed": 0
+      }
+    },
+    {
+      "case": "combat",
+      "baseline": false,
+      "runner_sha256": "74c946af85257e996a3a694129bdef4f3a488d9a35adad2372582f34d17cbe48",
+      "scale": 1,
+      "frames_requested": 900,
+      "wall_seconds_including_startup_and_state": 18.14264570800151,
+      "seconds_after_state": 17.56583304200467,
+      "exit": 0,
+      "metal": true,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "shots": {},
+      "label": "combat900",
+      "audio_output": [
+        {
+          "written": 720000,
+          "consumed": 720000,
+          "callbacks": 815,
+          "underruns": 32,
+          "concealed_frames": 113664,
+          "refill_callbacks": 105,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "presentation_fps": {
+        "min": 42.9,
+        "median": 51.9,
+        "max": 62.2,
+        "count": 17,
+        "focus_observed": 0
+      }
+    },
+    {
+      "case": "combat",
+      "baseline": true,
+      "runner_sha256": "9aaf3511c1907c626e21465af5509dd10fcd8f2cdc54b97ff527523dcebacb7a",
+      "scale": 1,
+      "frames_requested": 900,
+      "wall_seconds_including_startup_and_state": 17.36788312500721,
+      "seconds_after_state": 16.757179957996414,
+      "exit": 0,
+      "metal": true,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "shots": {},
+      "label": "previous_combat900",
+      "audio_output": []
+    },
+    {
+      "case": "movie",
+      "baseline": false,
+      "runner_sha256": "74c946af85257e996a3a694129bdef4f3a488d9a35adad2372582f34d17cbe48",
+      "scale": 1,
+      "frames_requested": 1800,
+      "wall_seconds_including_startup_and_state": 39.1071639590009,
+      "seconds_after_state": 33.379528624995146,
+      "exit": 0,
+      "metal": true,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 10800 frames, 53087724156 cycles: frame limit reached"
+      ],
+      "shots": {},
+      "label": "transition9000_10800",
+      "audio_output": [
+        {
+          "written": 1440000,
+          "consumed": 1440000,
+          "callbacks": 1556,
+          "underruns": 47,
+          "concealed_frames": 152992,
+          "refill_callbacks": 140,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "presentation_fps": {
+        "min": 45.1,
+        "median": 55.55,
+        "max": 63.1,
+        "count": 32,
+        "focus_observed": 0
+      }
+    },
+    {
+      "case": "movie",
+      "baseline": false,
+      "runner_sha256": "74c946af85257e996a3a694129bdef4f3a488d9a35adad2372582f34d17cbe48",
+      "scale": 1,
+      "frames_requested": 600,
+      "wall_seconds_including_startup_and_state": 11.588649249999435,
+      "seconds_after_state": 10.922075834001589,
+      "exit": 0,
+      "metal": true,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 9600 frames, 47189479277 cycles: frame limit reached"
+      ],
+      "shots": {},
+      "label": "transition9000_9600",
+      "audio_output": [
+        {
+          "written": 480000,
+          "consumed": 480000,
+          "callbacks": 505,
+          "underruns": 11,
+          "concealed_frames": 36352,
+          "refill_callbacks": 34,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "presentation_fps": {
+        "min": 42.8,
+        "median": 59.75,
+        "max": 63.5,
+        "count": 10,
+        "focus_observed": 0
+      }
+    },
+    {
+      "case": "movie",
+      "baseline": false,
+      "runner_sha256": "74c946af85257e996a3a694129bdef4f3a488d9a35adad2372582f34d17cbe48",
+      "scale": 1,
+      "frames_requested": 1800,
+      "wall_seconds_including_startup_and_state": 38.67536954200477,
+      "seconds_after_state": 30.149776916005067,
+      "exit": 0,
+      "metal": true,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 7800 frames, 38342001552 cycles: frame limit reached"
+      ],
+      "shots": {},
+      "label": "cinematic6000_7800_verified_inside_film",
+      "audio_output": [
+        {
+          "written": 1440032,
+          "consumed": 1440032,
+          "callbacks": 1407,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "presentation_fps": {
+        "min": 59.6,
+        "median": 59.9,
+        "max": 63.9,
+        "count": 29,
+        "focus_observed": 0,
+        "first_counter_sample_includes_warmup": true
+      }
+    }
+  ],
+  "integration_final_attempt": {
+    "result": "passed after restoring missing project-local Ninja from existing backup",
+    "command": "python3 scripts/native_smoke.py --gpu --cli target/release/ps2recomp-rs",
+    "cpu_reference_cases": 28800,
+    "metal_reference_cases": 1800,
+    "refresh_preserves_ee_vu_and_save_marker": true,
+    "tamper_refusal_and_restore": true,
+    "incremental_vu_and_malformed_recording_refusal": true,
+    "earlier_failure": "project-local Ninja missing; old executable restored automatically; cause unknown",
+    "log": "docs/evidence/native-smoke.log"
+  },
+  "normal_checks": {
+    "command": "scripts/check.sh",
+    "result": "passed",
+    "rust_tests": 8,
+    "cli_tests": 6,
+    "fmt_and_clippy_warnings_denied": true
+  },
+  "game_integrity": {
+    "verify_gow2": "passed",
+    "ps2_web_checkout": "clean",
+    "rea_sdk_checkout": "clean"
+  }
+}

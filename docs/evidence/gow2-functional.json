@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-04",
+  "host_os": "macOS 27.0",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "game": "gow2",
+  "boot_id": "SCUS_974.81",
+  "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "build": "completed",
+  "native_executable": "Mach-O ARM64",
+  "menus": "selection and intro entered",
+  "gameplay": "short first-arena combat observed in captures and confirmed by user",
+  "input": "scripted Square/Triangle/Circle/Cross inputs; hits, reactions and orbs observed",
+  "rendering": "arena, HUD, characters and effects observed; reference comparison pending",
+  "audio": "stereo 48kHz output; user reports seems good after expanded native VU coverage",
+  "snapshot": "runtime snapshots saved at frames 9000/12000 and reloaded",
+  "memory_card_game_save": "not validated",
+  "timing_hardware_equivalence": "not validated",
+  "campaign": "not validated",
+  "external_runtime_processes": [
+    "native ps2run; no PCSX2 or Wine"
+  ],
+  "proprietary_evidence": "kept only in ignored private .work directory"
+}

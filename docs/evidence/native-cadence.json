@@ -1,0 +1,394 @@
+{
+  "date": "2026-11-05",
+  "host": "macOS 27 ARM64 / Apple M4",
+  "official_name": "PS2 Reloaded",
+  "cli": "ps2-reloaded",
+  "game": "GoW II SCUS_974.81",
+  "internal_scale": 1,
+  "game_data_included": false,
+  "references": {
+    "wgpu_native_header": "https://github.com/gfx-rs/wgpu-native/blob/v29.0.1.1/ffi/wgpu.h",
+    "wgpu_surface": "https://docs.rs/wgpu/29.0.1/wgpu/struct.Surface.html",
+    "apple_render_loop": "https://github.com/apple/game-porting-toolkit/blob/main/game-porting-skills/skills/presenting-metal-drawables/references/render-loop-detail.md"
+  },
+  "comparisons": [
+    {
+      "tag": "lifecycle-old",
+      "case": "combat",
+      "frames": 900,
+      "runner_sha256": "3128532c17abdd5b5f4ba6c4c0ce306b8b8cbb5c0fffdc7e86db3892fcba1dde",
+      "seconds_after_state_to_halt": 16.86515612500034,
+      "fps": {
+        "min": 16.8,
+        "median": 59.8,
+        "max": 63.1
+      },
+      "audio_output": [
+        {
+          "written": 720000,
+          "consumed": 720000,
+          "callbacks": 793,
+          "underruns": 13,
+          "concealed_frames": 90976,
+          "refill_callbacks": 85,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "metal": true,
+      "surface_probe": [
+        "[surface-probe] mode=immediate configurations=478 optimal=423 suboptimal=0 timeout=0 outdated=0 lost=0 error=0 occluded=477 other=0 acquire_us=2472857 max_acquire_us=16145"
+      ],
+      "ui_probe": null
+    },
+    {
+      "tag": "lifecycle-fixed",
+      "case": "combat",
+      "frames": 900,
+      "runner_sha256": "73986f541fb9c5d6eee877372cbeced4c8259b7a309a57c3a19d596dc0a61496",
+      "seconds_after_state_to_halt": 15.829955416999837,
+      "fps": {
+        "min": 30.9,
+        "median": 59.9,
+        "max": 64.7
+      },
+      "audio_output": [
+        {
+          "written": 720000,
+          "consumed": 720000,
+          "callbacks": 746,
+          "underruns": 2,
+          "concealed_frames": 43616,
+          "refill_callbacks": 42,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "metal": true,
+      "surface_probe": [
+        "[surface-probe] mode=immediate configurations=1 optimal=561 suboptimal=0 timeout=0 outdated=0 lost=0 error=0 occluded=338 other=0 acquire_us=120203 max_acquire_us=11554"
+      ],
+      "ui_probe": null
+    },
+    {
+      "tag": "serial-clean-a",
+      "case": "combat",
+      "frames": 900,
+      "runner_sha256": "e5f465c594d005aab6d585bba31198a09745f18080b110896e0345ceafa4453a",
+      "seconds_after_state_to_halt": 15.84702633300003,
+      "fps": {
+        "min": 29.8,
+        "median": 59.9,
+        "max": 64.0
+      },
+      "audio_output": [
+        {
+          "written": 720000,
+          "consumed": 720000,
+          "callbacks": 746,
+          "underruns": 2,
+          "concealed_frames": 43040,
+          "refill_callbacks": 41,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "metal": true,
+      "surface_probe": [
+        "[surface-probe] mode=immediate configurations=1 optimal=162 suboptimal=0 timeout=0 outdated=0 lost=0 error=0 occluded=738 other=0 acquire_us=805104 max_acquire_us=28030"
+      ],
+      "ui_probe": [
+        "[ui-probe] minimize_ms=0.062 restore_ms=0.005"
+      ]
+    },
+    {
+      "tag": "worker-clean-a",
+      "case": "combat",
+      "frames": 900,
+      "runner_sha256": "e5f465c594d005aab6d585bba31198a09745f18080b110896e0345ceafa4453a",
+      "seconds_after_state_to_halt": 14.961154708000322,
+      "fps": {
+        "min": 59.0,
+        "median": 59.9,
+        "max": 62.8
+      },
+      "audio_output": [
+        {
+          "written": 720000,
+          "consumed": 720000,
+          "callbacks": 704,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "metal": true,
+      "surface_probe": [
+        "[surface-probe] mode=immediate configurations=1 optimal=569 suboptimal=0 timeout=0 outdated=0 lost=0 error=0 occluded=331 other=0 acquire_us=835708 max_acquire_us=25389"
+      ],
+      "ui_probe": [
+        "[ui-probe] minimize_ms=0.059 restore_ms=0.017"
+      ]
+    },
+    {
+      "tag": "worker-clean-b",
+      "case": "combat",
+      "frames": 900,
+      "runner_sha256": "e5f465c594d005aab6d585bba31198a09745f18080b110896e0345ceafa4453a",
+      "seconds_after_state_to_halt": 14.961935042000732,
+      "fps": {
+        "min": 58.9,
+        "median": 59.95,
+        "max": 61.9
+      },
+      "audio_output": [
+        {
+          "written": 720000,
+          "consumed": 720000,
+          "callbacks": 704,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "metal": true,
+      "surface_probe": [
+        "[surface-probe] mode=immediate configurations=1 optimal=475 suboptimal=0 timeout=0 outdated=0 lost=0 error=0 occluded=425 other=0 acquire_us=287655 max_acquire_us=21386"
+      ],
+      "ui_probe": [
+        "[ui-probe] minimize_ms=0.069 restore_ms=0.014"
+      ]
+    },
+    {
+      "tag": "serial-clean-b",
+      "case": "combat",
+      "frames": 900,
+      "runner_sha256": "e5f465c594d005aab6d585bba31198a09745f18080b110896e0345ceafa4453a",
+      "seconds_after_state_to_halt": 15.865868208999927,
+      "fps": {
+        "min": 30.0,
+        "median": 60.0,
+        "max": 62.5
+      },
+      "audio_output": [
+        {
+          "written": 720000,
+          "consumed": 720000,
+          "callbacks": 745,
+          "underruns": 2,
+          "concealed_frames": 42016,
+          "refill_callbacks": 40,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "metal": true,
+      "surface_probe": [
+        "[surface-probe] mode=immediate configurations=1 optimal=686 suboptimal=0 timeout=0 outdated=0 lost=0 error=0 occluded=214 other=0 acquire_us=6922811 max_acquire_us=38221"
+      ],
+      "ui_probe": [
+        "[ui-probe] minimize_ms=0.076 restore_ms=0.005"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "own_thread_warning_counts": {
+      "main": 0,
+      "emulation": 0,
+      "renderer": 0
+    },
+    "other_threads": 11,
+    "other_warnings": 2533,
+    "not_a_clean_performance_run": true
+  },
+  "regression_checks": {
+    "surface_old_failed": true,
+    "surface_fixed_cases": 15,
+    "stats_old_failed": true,
+    "stats_fixed_passed": true,
+    "handoff_frames": 200000,
+    "handoff_tsan": "passed",
+    "pool_control_destroyed_before_exit": 0,
+    "pool_scoped_destroyed_before_exit": 2,
+    "normal_rust_cli_check": "passed",
+    "native_synthetic_gpu_pipeline": "passed"
+  },
+  "limits": [
+    "Two clean pairs, short initial arena only; not a statistical benchmark",
+    "FPS measures consumed GS present commands, including occluded frames; not unique visible game frames",
+    "GPU percentage is an extrapolated estimate, not actual hardware utilization",
+    "Audio callback shortage counts do not certify listening quality, sync or every driver glitch",
+    "Other-process-thread missing-pool diagnostics remain unresolved; no diagnostics enabled in clean comparisons",
+    "No full campaign, game save-point cycle, GoW I adapter or internal 4K validation"
+  ],
+  "previous_runner_sha256": "74c946af85257e996a3a694129bdef4f3a488d9a35adad2372582f34d17cbe48",
+  "runner_sha256": "08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a",
+  "refresh_preservation": {
+    "sources": 157,
+    "objects": 157,
+    "checked": "size/mtime_ns",
+    "save_file_count": 0,
+    "saves_identical": true,
+    "content_hash_inventory_interrupted": true
+  },
+  "final_runs": [
+    {
+      "tag": "default-combat",
+      "runner_sha256": "08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a",
+      "frames": 900,
+      "seconds_after_state_to_halt": 14.973662041000352,
+      "fps": {
+        "min": 59.7,
+        "median": 59.9,
+        "max": 61.9
+      },
+      "audio_output": [
+        {
+          "written": 720000,
+          "consumed": 720000,
+          "callbacks": 704,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "metal": true
+    },
+    {
+      "tag": "default-movie",
+      "runner_sha256": "08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a",
+      "frames": 1800,
+      "seconds_after_state_to_halt": 29.984978124999543,
+      "fps": {
+        "min": 58.9,
+        "median": 59.9,
+        "max": 61.9
+      },
+      "audio_output": [
+        {
+          "written": 1440032,
+          "consumed": 1440032,
+          "callbacks": 1407,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        }
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 7800 frames, 38342001552 cycles: frame limit reached"
+      ],
+      "metal": true
+    }
+  ],
+  "window_event_probe": {
+    "injected_through_sdl_queue": true,
+    "os_close_button_clicked": false,
+    "events": [
+      "[lifecycle-probe] resize=800x600",
+      "[lifecycle-probe] resize=960x720",
+      "[lifecycle-probe] queued SDL_QUIT"
+    ],
+    "exit": 0,
+    "stop": [
+      "[ee] halted: window closed",
+      "[ee] stopped after 12185 frames, 59895435286 cycles: window closed"
+    ],
+    "audio_output": [
+      {
+        "written": 148000,
+        "consumed": 148000,
+        "callbacks": 145,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    ],
+    "seconds_state_to_exit": 3.251951457999894
+  },
+  "tutorial_recapture": {
+    "runner_sha256": "08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a",
+    "exit": 0,
+    "metal": true,
+    "shots": {
+      "frame_09902.ppm": "f2eaf5dded78956b235d609883f1938e5cfb2fabddb739c8a2e55dbd3d80d212"
+    },
+    "stop": [
+      "[ee] halted: frame limit reached",
+      "[ee] stopped after 9902 frames, 48673870923 cycles: frame limit reached"
+    ],
+    "matches_previous_1x_frame": true,
+    "dimensions": [
+      512,
+      448
+    ],
+    "performance_run": false
+  },
+  "upstream_worktrees_clean": true,
+  "cleanup": {
+    "tool": "third_party/rea-launcher-sdk/scripts/clean",
+    "dry_run_reviewed": true,
+    "files_removed": 39,
+    "bytes_in_explicit_list": 838207176,
+    "reported_mib": 799.4,
+    "kept": [
+      "canonical runner",
+      "previous runner backup",
+      "EE/VU source/object warm build",
+      "Cargo cache",
+      "tools",
+      "logs, snapshots and research sources",
+      "persistent saves"
+    ],
+    "verified_removed": true,
+    "manifest_removed_by_sdk": true
+  },
+  "runtime_refreshed": true
+}

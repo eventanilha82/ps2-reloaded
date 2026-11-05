@@ -1,0 +1,19 @@
+Build native PS2 code with existing runtimes. Game compatibility is experimental.
+
+Usage: ps2-reloaded [OPTIONS] <COMMAND>
+
+Commands:
+  inspect          Read an ISO and print its boot ELF identity and SHA-256. Does not extract files
+  build            Recompile an identified title, discover indirect entry points and build its native runner
+  run              Verify the build then run the existing native executable
+  verify           Check source, ELF and executable hashes and native architecture; does not certify gameplay
+  compile-vu       Compile VU programs recorded during gameplay into an existing native build
+  refresh-runtime  Update the native runtime while reusing the already translated EE/VU code
+  doctor           Show the host, native tools and pinned runtime availability
+  help             Print this message or the help of the given subcommand(s)
+
+Options:
+      --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
+      --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
+  -h, --help                   Print help
+  -V, --version                Print version

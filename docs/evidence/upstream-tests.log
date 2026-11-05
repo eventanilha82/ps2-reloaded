@@ -1,0 +1,5 @@
+External tail-call discovery regression passed
+Executable BSS regression passed
+Untranslated fallthrough regression passed
+10 native VU regressions passed
+10 Wasm VU regressions passed

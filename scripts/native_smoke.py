@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Exercise inspect -> recompile -> native ARM64 -> verify -> run, no ISO needed."""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cli", type=Path, default=ROOT / "target/debug/ps2-reloaded")
+    parser.add_argument("--gpu", action="store_true", help="Require GPU comparison for synthetic GS tests")
+    args = parser.parse_args()
+    spec = importlib.util.spec_from_file_location("synthetic", ROOT / "tests/synthetic.py")
+    fixture = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fixture)
+    work = ROOT / ".work" / f"smoke d'Ação {time.time_ns()}"
+    project = work / "project"
+    (project / "games").mkdir(parents=True)
+    (project / "third_party").mkdir()
+    (project / ".work").mkdir()
+    for source, target in [
+        (ROOT / "scripts", project / "scripts"), (ROOT / ".tools", project / ".tools"),
+        (ROOT / "third_party/ps2-web-recomp", project / "third_party/ps2-web-recomp"),
+        (ROOT / ".work/native-tools", project / ".work/native-tools"),
+    ]:
+        target.symlink_to(source, target_is_directory=True)
+    manifest = (ROOT / "games/gow2.toml").read_text().replace('id = "gow2"', 'id = "smoke"').replace('name = "God of War II"', 'name = "Synthetic EE fixture"')
+    begin = manifest.index("boot_ids = ")
+    end = manifest.index("\n", begin)
+    manifest = manifest[:begin] + 'boot_ids = ["SMOK_000.00"]' + manifest[end:]
+    (project / "games/smoke.toml").write_text(manifest)
+    iso = fixture.make_iso(work / "Jogos d'Ação" / "Fixture.ISO")
+    before = hashlib.sha256(iso.read_bytes()).hexdigest()
+    cli = [str(args.cli.resolve()), "--project", str(project)]
+    environment = dict(os.environ, PS2_PEEK="102000,40")
+
+    def run(*options):
+        result = subprocess.run([*cli, *options], env=environment, capture_output=True, text=True, timeout=600)
+        print(result.stderr, end="")
+        if result.returncode:
+            raise RuntimeError(result.stdout + result.stderr)
+        return result.stdout
+
+    inspected = json.loads(run("inspect", str(iso)))
+    assert inspected["game_id"] == "smoke" and inspected["sha256"] == before
+    assert inspected["revision_status"] == "fingerprinted-unverified"
+    receipt = json.loads(run("build", str(iso), "--frames", "2", "--rounds", "2"))
+    subprocess.run([sys.executable, str(ROOT / "scripts/gs_smoke.py"),
+                    "--build-dir", str(Path(receipt["runner"]).parent),
+                    *(["--gpu"] if args.gpu else [])], check=True, timeout=150)
+    for gpu in ([False, True] if args.gpu else [False]):
+        subprocess.run([sys.executable, str(ROOT / "scripts/gs_reference_smoke.py"),
+                        "--build-dir", str(Path(receipt["runner"]).parent),
+                        *(["--gpu"] if gpu else [])], check=True, timeout=150)
+    print(run("verify", "smoke"), end="")
+    print(run("run", "smoke", "--headless", "--frames", "2", "--timeout", "30"), end="")
+    logs = sorted((project / ".work/ps2recomp/logs").glob("smoke-*.log"))
+    text = logs[-1].read_text()
+    for expected in [
+        "[ee] halted: Exit",
+        "[peek] 00102000: 0000000C 00000000 00000000 FFFFFFFF",
+        "[peek] 00102010: 40400000 00000000 00000000 00000000",
+        "[peek] 00102030: 01234567 89ABCDEF 13579BDF 2468ACE0",
+    ]:
+        if expected not in text:
+            raise AssertionError(f"Missing {expected!r}\n{text}")
+    # Rebuilds never target the persistent memory card directory. Verification
+    # and process execution also preserve an existing player-owned marker.
+    marker = Path(receipt["save_dir"]) / "player-save-marker"
+    marker.write_text("preserve me")
+    native = Path(receipt["runner"]).parent
+    generated = native.parent.parent / "generated/smoke"
+    translated = {p.name: (hashlib.sha256(p.read_bytes()).hexdigest(), p.stat().st_mtime_ns)
+                  for p in generated.glob("*.cpp")}
+    objects = {str(p): p.stat().st_mtime_ns for p in (native / "CMakeFiles/ps2game.dir").rglob("*.o")}
+    refreshed = json.loads(run("refresh-runtime", "smoke"))
+    assert refreshed["elf_sha256"] == receipt["elf_sha256"]
+    assert refreshed["generated_units"] == receipt["generated_units"]
+    assert refreshed["save_dir"] == receipt["save_dir"]
+    assert marker.read_text() == "preserve me"
+    assert translated == {p.name: (hashlib.sha256(p.read_bytes()).hexdigest(), p.stat().st_mtime_ns)
+                          for p in generated.glob("*.cpp")}
+    assert objects == {str(p): p.stat().st_mtime_ns for p in (native / "CMakeFiles/ps2game.dir").rglob("*.o")}
+    run("run", "smoke", "--headless", "--frames", "2", "--timeout", "30")
+    assert marker.read_text() == "preserve me"
+    assert hashlib.sha256(iso.read_bytes()).hexdigest() == before
+    # Identity checks must refuse a corrupted executable, then accept the
+    # restored original. No copyrighted or user-supplied data involved.
+    runner = Path(receipt["runner"])
+    original = runner.read_bytes()
+    runner.write_bytes(original + b"tampered")
+    rejected = subprocess.run([*cli, "verify", "smoke"], capture_output=True, text=True)
+    runner.write_bytes(original)
+    assert rejected.returncode != 0 and "Runner SHA-256 differs" in rejected.stderr
+    run("verify", "smoke")
+    # A launch must also work after a byte-for-byte restored artifact; on
+    # macOS the earlier vnode may have been marked invalid by Taskgated.
+    run("run", "smoke", "--headless", "--frames", "2", "--timeout", "30")
+    # Exercise the incremental VU command with an original two-pair program.
+    # Derive its key with the pinned runtime helper, never with game bytes.
+    recordings = work / "synthetic-vu"
+    recordings.mkdir()
+    maker_source = work / "make_vu.cpp"
+    maker_source.write_text(r'''
+#include "ps2/vu_ops.hpp"
+#include <cstdio>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+int main(int argc, char **argv) {
+    std::uint8_t code[16384]{};
+    const std::uint32_t pairs[]{0x8000033C, 0x400002FF, 0x8000033C, 0x000002FF};
+    std::memcpy(code, pairs, sizeof pairs);
+    const auto key = ps2::vu::program_key(code, ps2::vu::reachable(code, 16383u, 0u), 0u);
+    char name[64]; std::snprintf(name, sizeof name, "%016llX_0000.bin", static_cast<unsigned long long>(key));
+    std::ofstream out(std::filesystem::path(argv[1]) / name, std::ios::binary);
+    out.write(reinterpret_cast<const char *>(code), sizeof code);
+    return out ? 0 : 1;
+}
+''')
+    maker = work / "make_vu"
+    subprocess.run(["clang++", "-std=c++20", "-O1", "-I", str(ROOT / "third_party/ps2-web-recomp/runtime/include"),
+                    str(maker_source), "-o", str(maker)], check=True, timeout=60)
+    subprocess.run([str(maker), str(recordings)], check=True, timeout=10)
+    receipt = json.loads(run("compile-vu", "smoke", str(recordings)))
+    assert "1 VU1 programs" in Path(receipt["build_log"]).read_text()
+    run("verify", "smoke")
+    run("run", "smoke", "--headless", "--frames", "2", "--timeout", "30")
+    assert marker.read_text() == "preserve me"
+    bad_recordings = work / "bad-vu"
+    bad_recordings.mkdir()
+    (bad_recordings / "0000000000000001_0000.bin").write_bytes(b"invalid length")
+    rejected = subprocess.run([*cli, "compile-vu", "smoke", str(bad_recordings)], capture_output=True, text=True, timeout=30)
+    assert rejected.returncode != 0 and "Invalid VU recording" in rejected.stderr
+    run("verify", "smoke")
+    evidence = {"status": "executed", "fixture": "original synthetic MIPS ELF in ISO9660", "game_data": False,
+                "iso_unchanged": True, "host": receipt["host_os"], "arch": receipt["host_arch"],
+                "runner": receipt["runner"], "runner_sha256": receipt["executable_sha256"],
+                "build_log": receipt["build_log"], "run_log": str(logs[-1]),
+                "checks": ["taken branch delay slot", "branch-likely annulment", "64-bit register/store", "FPU 1+2=3", "128-bit LQ/SQ", "persistent save directory", "tamper refusal", "hostile paths", "incremental synthetic VU build", "malformed VU recording refusal", "runtime refresh preserves EE/VU sources and objects", "15 synthetic GS AA1 cases", "15 surface acquisition cases with real GPU work when --gpu", "18 GS queue wake/timeout cases", "16 keyboard/gamepad to SIO2 cases", "1600 independent AA1 geometries", "28800 CPU reference draws", "1800 Metal reference draws when --gpu", "SPSC audio exact PCM and concurrent transport", "6 real SPU2 mixer cases with overflow sanitizer", "SDL callback drains all 4800 frames"],
+                "render_lifecycle_checks": ["stats ordered after queued render work", "200000 concurrent frame publications and coalesced resize pairs", "scoped Objective-C destruction before thread exit on macOS"],
+                "synthetic_gpu_required": args.gpu,
+                "gameplay_validated": False}
+    (ROOT / "docs/evidence/native-smoke.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    print("PASS: synthetic MIPS -> existing recompiler -> native runtime; architectural outputs match explicit expectations.")
+
+
+if __name__ == "__main__":
+    main()

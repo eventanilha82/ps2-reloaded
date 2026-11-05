@@ -1,0 +1,95 @@
+"""Player-facing CLI checks; all inputs are synthetic and remain local."""
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import tempfile
+import unittest
+
+from synthetic import make_iso
+
+ROOT = Path(__file__).resolve().parents[1]
+CLI = ROOT / "target/debug/ps2-reloaded"
+
+
+class CliTests(unittest.TestCase):
+    def setUp(self):
+        (ROOT / ".work/tests").mkdir(parents=True, exist_ok=True)
+        self.scratch = tempfile.TemporaryDirectory(prefix="CLI d'Ação ", dir=ROOT / ".work/tests")
+        self.work = Path(self.scratch.name)
+
+    def tearDown(self):
+        self.scratch.cleanup()
+
+    def run_cli(self, *args):
+        return subprocess.run([str(CLI), "--project", str(ROOT), *map(str, args)], capture_output=True, text=True, timeout=15)
+
+    def test_help_and_bad_arguments(self):
+        result = self.run_cli("--help")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for command in ["inspect", "build", "run", "verify", "compile-vu", "refresh-runtime", "doctor"]:
+            self.assertIn(command, result.stdout)
+        self.assertEqual(self.run_cli("--unknown").returncode, 2)
+        self.assertEqual(self.run_cli("run", "gow2", "--frames", "no").returncode, 2)
+        self.assertEqual(self.run_cli("inspect").returncode, 2)
+
+    def test_inspect_fingerprints_but_does_not_claim_compatibility(self):
+        iso = make_iso(self.work / "My Image.ISO", boot="SCUS_974.81")
+        digest = hashlib.sha256(iso.read_bytes()).hexdigest()
+        iso.chmod(0o444)
+        result = self.run_cli("inspect", iso)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        inspected = json.loads(result.stdout)
+        self.assertEqual(inspected["sha256"], digest)
+        self.assertEqual(inspected["game_id"], "gow2")
+        self.assertEqual(inspected["revision_status"], "fingerprinted-unverified")
+        self.assertEqual(inspected["disc"]["elf_entry"], 0x100000)
+        self.assertEqual(hashlib.sha256(iso.read_bytes()).hexdigest(), digest)
+        self.assertEqual(list(self.work.iterdir()), [iso])
+
+    def test_unknown_title_is_reported_with_digest(self):
+        iso = make_iso(self.work / "unknown.iso")
+        result = self.run_cli("build", iso)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unknown boot id SMOK_000.00", result.stderr)
+        self.assertIn(hashlib.sha256(iso.read_bytes()).hexdigest(), result.stderr)
+
+    def test_gow1_refuses_an_unimplemented_adapter(self):
+        iso = make_iso(self.work / "gow1-fixture.iso", boot="SCUS_973.99")
+        result = self.run_cli("build", iso)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("adapter is not implemented", result.stderr)
+
+    def test_missing_build_and_unsafe_id(self):
+        self.assertIn("No build", self.run_cli("verify", "missing-fixture").stderr)
+        self.assertIn("Invalid game id", self.run_cli("verify", "../escape").stderr)
+        self.assertIn("No build", self.run_cli("refresh-runtime", "missing-fixture").stderr)
+        self.assertIn("Invalid game id", self.run_cli("refresh-runtime", "../escape").stderr)
+
+    def test_malformed_iso_inputs_are_bounded_and_fail_with_a_reason(self):
+        iso = make_iso(self.work / "broken.iso")
+        good = iso.read_bytes()
+        corruptions = [b"short", good[:20000], good[:16 * 2048] + bytes(2048) + good[17 * 2048:]]
+        cyclic = bytearray(good)
+        # Add a recursive directory entry instead of SYSTEM.CNF.
+        cyclic[20 * 2048 + 68 + 25] = 2
+        struct.pack_into("<I", cyclic, 20 * 2048 + 68 + 2, 20)
+        struct.pack_into("<I", cyclic, 20 * 2048 + 68 + 10, 2048)
+        corruptions.append(cyclic)
+        invalid_elf = bytearray(good)
+        invalid_elf[22 * 2048:22 * 2048 + 4] = b"NOPE"
+        corruptions.append(invalid_elf)
+        for data in corruptions:
+            iso.write_bytes(data)
+            result = self.run_cli("inspect", iso)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Cannot inspect ISO", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
