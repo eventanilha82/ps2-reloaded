@@ -1,0 +1,26 @@
+# Source and binary identities used for local builds. Reference-only upstream
+# revisions are recorded in docs/evidence/upstreams.json instead.
+[[repository]]
+name = "rea-launcher-sdk"
+url = "https://github.com/akitaonrails/rea-launcher-sdk.git"
+commit = "ff00ab96b04789c6b92a2a54c75ad58315da1f2c"
+license = "MIT OR Apache-2.0"
+
+[[repository]]
+name = "ps2-web-recomp"
+url = "https://github.com/snuri00/ps2-web-recomp.git"
+commit = "e026b971324068773eed88bf502437de9e581b6b"
+license = "MIT"
+
+[[repository]]
+name = "SDL2"
+url = "https://github.com/libsdl-org/SDL.git"
+commit = "5d249570393f7a37e037abf22cd6012a4cc56a71"
+license = "Zlib"
+
+[[artifact]]
+name = "wgpu-native-macos-aarch64"
+version = "v29.0.1.1"
+url = "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-macos-aarch64-release.zip"
+sha256 = "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e"
+license = "MIT OR Apache-2.0"

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.gz binary
+
+# Preserve raw diagnostic formatting in retained evidence.
+docs/evidence/*.log -whitespace
