@@ -1,0 +1,38 @@
+# Historical keyboard-only patch. Current staging uses ps2-web-recomp-host.toml,
+# which includes this mapping and the audio transport adaptation.
+# Complete keyboard access to both sticks using the existing SDL/pad backend.
+# Source baseline: ps2-web-recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+
+[[files]]
+path = "window.cpp"
+before_sha256 = "4f2f2cb403f0c7180520c5c56edcd2ee0ef64275d262f596454d0a5da344cdce"
+after_sha256 = "01d04d2f6379e066f95bff06c1a00ea4400e56ecb89add4b32d284dfb0b0df47"
+
+[[files.edits]]
+before = '''
+    {SDL_SCANCODE_RETURN, kStart},  {SDL_SCANCODE_BACKSPACE, kSelect},
+'''
+after = '''
+    {SDL_SCANCODE_RETURN, kStart},  {SDL_SCANCODE_BACKSPACE, kSelect},
+    {SDL_SCANCODE_U, kL3},         {SDL_SCANCODE_O, kR3},
+'''
+
+[[files.edits]]
+before = '''
+        if (keys[SDL_SCANCODE_DOWN]) ly = 0xFF;
+'''
+after = '''
+        if (keys[SDL_SCANCODE_DOWN]) ly = 0xFF;
+        if (keys[SDL_SCANCODE_J] != keys[SDL_SCANCODE_L]) rx = keys[SDL_SCANCODE_J] ? 0x00 : 0xFF;
+        if (keys[SDL_SCANCODE_I] != keys[SDL_SCANCODE_K]) ry = keys[SDL_SCANCODE_I] ? 0x00 : 0xFF;
+'''
+
+[[files.edits]]
+before = '''
+        rx = axis(pad, SDL_CONTROLLER_AXIS_RIGHTX);
+        ry = axis(pad, SDL_CONTROLLER_AXIS_RIGHTY);
+'''
+after = '''
+        if (rx == 0x80) rx = axis(pad, SDL_CONTROLLER_AXIS_RIGHTX);
+        if (ry == 0x80) ry = axis(pad, SDL_CONTROLLER_AXIS_RIGHTY);
+'''

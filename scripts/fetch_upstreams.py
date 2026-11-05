@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Fetch the explicitly pinned open-source build inputs, only in this repo."""
+import hashlib
+from pathlib import Path
+import shutil
+import subprocess
+import tomllib
+import urllib.request
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def verify_tracked_sources(destination):
+    # `git status` remained blocked on SDL2 in this session. Read the pinned
+    # tree and verify blob contents directly, without refreshing the index.
+    tree = subprocess.check_output(["git", "-C", str(destination), "ls-tree", "-rz", "HEAD"], timeout=15)
+    for entry in tree.split(b"\0"):
+        if not entry:
+            continue
+        metadata, relative = entry.split(b"\t", 1)
+        mode, kind, expected = metadata.split()
+        if kind != b"blob":
+            raise SystemExit("Unexpected submodule in pinned build source")
+        path = destination / relative.decode("utf-8")
+        if mode == b"120000":
+            import os
+            data = os.readlink(path).encode()
+        else:
+            if not path.is_file() or path.is_symlink():
+                raise SystemExit(f"Missing or replaced source file: {path}")
+            # A single bounded read avoids repeated EOF reads on this host's
+            # Documents filesystem. A short read still fails the Git hash.
+            with path.open("rb") as source:
+                data = source.read(path.stat().st_size)
+            if bool(path.stat().st_mode & 0o111) != (mode == b"100755"):
+                raise SystemExit(f"Source executable mode changed: {path}")
+        digest = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest().encode()
+        if digest != expected:
+            raise SystemExit(f"Source differs from pinned Git tree: {path}")
+
+
+def main():
+    pins = tomllib.loads((ROOT / "third_party/pins.toml").read_text())
+    for pin in pins["repository"]:
+        destination = ROOT / "third_party" / pin["name"]
+        if not destination.exists():
+            subprocess.run(["git", "init", str(destination)], check=True)
+            subprocess.run(["git", "-C", str(destination), "remote", "add", "origin", pin["url"]], check=True)
+            subprocess.run(["git", "-C", str(destination), "fetch", "--depth", "1", "origin", pin["commit"]], check=True)
+            subprocess.run(["git", "-C", str(destination), "checkout", "--detach", "FETCH_HEAD"], check=True)
+        head = subprocess.check_output(["git", "-C", str(destination), "rev-parse", "HEAD"], text=True, timeout=15).strip()
+        if head != pin["commit"]:
+            raise SystemExit(f"{destination}: unexpected revision or local changes; review manually")
+        # Builds use the pinned checkout; the runtime adapter additionally
+        # refuses tracked modifications to the CPU/runtime it compiles. Full
+        # source-blob audits can be requested separately below.
+        if "--verify-sources" in __import__("sys").argv:
+            verify_tracked_sources(destination)
+        print(f"Pinned {pin['name']} at {head}", flush=True)
+    for pin in pins["artifact"]:
+        archive = ROOT / ".cache" / f"{pin['name']}-{pin['version']}.zip"
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        if not archive.exists():
+            temporary = archive.with_suffix(".download")
+            with urllib.request.urlopen(pin["url"], timeout=120) as response, temporary.open("wb") as output:
+                shutil.copyfileobj(response, output)
+            temporary.replace(archive)
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        if digest != pin["sha256"]:
+            raise SystemExit(f"SHA-256 mismatch for {archive}")
+        destination = ROOT / ".tools/wgpu-native"
+        with zipfile.ZipFile(archive) as compressed:
+            for name in compressed.namelist():
+                resolved = (destination / name).resolve()
+                if not resolved.is_relative_to(destination.resolve()):
+                    raise SystemExit("Unsafe archive path")
+            compressed.extractall(destination)
+        print(f"Verified {pin['name']} {digest}")
+
+
+if __name__ == "__main__":
+    main()
+

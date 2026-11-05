@@ -1,0 +1,31 @@
+--- a/scripts/port.sh
++++ b/scripts/port.sh
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env bash
+-set -euo pipefail
++set -eo pipefail
++# PS2Recomp-RS: Bash 3.2 treats empty arrays as unset under nounset.
+ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ here="$ROOT/scripts"
+ 
+@@ -66,7 +67,7 @@
+ if [ -e "$iso" ]; then
+   echo "already in place"
+ else
+-  case "${source_path,,}" in
++  case "$(printf '%s' "$source_path" | tr '[:upper:]' '[:lower:]')" in
+     *.zip|*.bin|*.cue|*.img) python3 -I "$here/disc.py" iso "$source_path" "$iso" ;;
+     *.7z) 7z e -so -r "$source_path" '*.iso' > "$iso" ;;
+     *) ln -s "$(realpath "$source_path")" "$iso" ;;
+@@ -121,6 +122,11 @@
+     cmake -S "$ROOT" -B "$native" -G Ninja -DCMAKE_BUILD_TYPE=Release "${cxx_flags[@]}" -DPS2_GENERATED="$generated" > /dev/null
+   fi
+   ninja -C "$native" ps2run > "$native/ninja.log" 2>&1 || { tail -30 "$native/ninja.log"; exit 1; }
++    if [ "$(uname -s)" = Darwin ]; then
++      cp "$native/ps2run" "$native/ps2run.signing"
++      codesign --force --sign - "$native/ps2run.signing"
++      mv "$native/ps2run.signing" "$native/ps2run"
++    fi
+ }
+ 
+ echo "== [4/6] exploring"

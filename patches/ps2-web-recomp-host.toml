@@ -1,0 +1,578 @@
+# Exact-preimage host adaptation: PS2 Reloaded, input, audio and Metal render ownership.
+# Baseline ps2-web-recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+
+[[files]]
+path = "window.cpp"
+before_sha256 = "4f2f2cb403f0c7180520c5c56edcd2ee0ef64275d262f596454d0a5da344cdce"
+after_sha256 = "afdf36b11054e5cf150f6f050f7f1f1eafa0e30a5074aa0019c91d3236bb339a"
+
+[[files.edits]]
+before = '''
+#include "window.hpp"
+
+#include "ps2/system.hpp"
+
+#include <SDL.h>
+'''
+after = '''
+#include "window.hpp"
+#include "audio_output.hpp"
+#include "render_handoff.hpp"
+#include "macos_autorelease.hpp"
+
+#include "ps2/system.hpp"
+
+#include <SDL.h>
+'''
+
+[[files.edits]]
+before = '''
+    {SDL_SCANCODE_RIGHT, kRight},   {SDL_SCANCODE_Z, kCross},       {SDL_SCANCODE_X, kCircle},
+    {SDL_SCANCODE_A, kSquare},      {SDL_SCANCODE_S, kTriangle},    {SDL_SCANCODE_Q, kL1},
+    {SDL_SCANCODE_W, kR1},          {SDL_SCANCODE_1, kL2},          {SDL_SCANCODE_2, kR2},
+    {SDL_SCANCODE_RETURN, kStart},  {SDL_SCANCODE_BACKSPACE, kSelect},
+};
+
+struct PadBinding {
+    SDL_GameControllerButton button;
+'''
+after = '''
+    {SDL_SCANCODE_RIGHT, kRight},   {SDL_SCANCODE_Z, kCross},       {SDL_SCANCODE_X, kCircle},
+    {SDL_SCANCODE_A, kSquare},      {SDL_SCANCODE_S, kTriangle},    {SDL_SCANCODE_Q, kL1},
+    {SDL_SCANCODE_W, kR1},          {SDL_SCANCODE_1, kL2},          {SDL_SCANCODE_2, kR2},
+    {SDL_SCANCODE_RETURN, kStart},  {SDL_SCANCODE_BACKSPACE, kSelect},
+    {SDL_SCANCODE_U, kL3},         {SDL_SCANCODE_O, kR3},
+};
+
+struct PadBinding {
+    SDL_GameControllerButton button;
+'''
+
+[[files.edits]]
+before = '''
+    {SDL_CONTROLLER_BUTTON_DPAD_LEFT, kLeft},   {SDL_CONTROLLER_BUTTON_DPAD_RIGHT, kRight},
+};
+
+SDL_Window *g_window = nullptr;
+SDL_Renderer *g_renderer = nullptr;
+SDL_Texture *g_texture = nullptr;
+SDL_AudioDeviceID g_audio = 0;
+// the keyboard drives the first controller port along with the first game controller, a second one is player 2
+SDL_GameController *g_pads[2] = {};
+std::uint32_t g_tex_w = 0, g_tex_h = 0;
+std::uint64_t g_last = 0;
+std::vector<std::uint32_t> g_pixels;
+bool g_gpu_present = false;
+
+bool create_renderer() {
+    g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_ACCELERATED);
+    if (!g_renderer) g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_SOFTWARE);
+'''
+after = '''
+    {SDL_CONTROLLER_BUTTON_DPAD_LEFT, kLeft},   {SDL_CONTROLLER_BUTTON_DPAD_RIGHT, kRight},
+};
+
+SDL_Window *g_window = nullptr;
+char g_host_trace[180][320]{};
+unsigned g_host_trace_count = 0;
+SDL_Renderer *g_renderer = nullptr;
+SDL_Texture *g_texture = nullptr;
+SDL_AudioDeviceID g_audio = 0;
+ps2::host::AudioOutput g_audio_output;
+bool g_audio_started = false;
+// the keyboard drives the first controller port along with the first game controller, a second one is player 2
+SDL_GameController *g_pads[2] = {};
+std::uint32_t g_tex_w = 0, g_tex_h = 0;
+std::uint64_t g_last = 0;
+std::vector<std::uint32_t> g_pixels;
+bool g_gpu_present = false;
+bool g_render_worker = false;
+ps2::host::RenderHandoff g_render_progress;
+
+bool create_renderer() {
+    g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_ACCELERATED);
+    if (!g_renderer) g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_SOFTWARE);
+'''
+
+[[files.edits]]
+before = '''
+        if (keys[SDL_SCANCODE_LEFT]) lx = 0x00;
+        if (keys[SDL_SCANCODE_RIGHT]) lx = 0xFF;
+        if (keys[SDL_SCANCODE_UP]) ly = 0x00;
+        if (keys[SDL_SCANCODE_DOWN]) ly = 0xFF;
+    }
+    if (pad) {
+        for (const PadBinding &b : kPadButtons)
+            if (SDL_GameControllerGetButton(pad, b.button)) pressed |= b.mask;
+'''
+after = '''
+        if (keys[SDL_SCANCODE_LEFT]) lx = 0x00;
+        if (keys[SDL_SCANCODE_RIGHT]) lx = 0xFF;
+        if (keys[SDL_SCANCODE_UP]) ly = 0x00;
+        if (keys[SDL_SCANCODE_DOWN]) ly = 0xFF;
+        if (keys[SDL_SCANCODE_J] != keys[SDL_SCANCODE_L]) rx = keys[SDL_SCANCODE_J] ? 0x00 : 0xFF;
+        if (keys[SDL_SCANCODE_I] != keys[SDL_SCANCODE_K]) ry = keys[SDL_SCANCODE_I] ? 0x00 : 0xFF;
+    }
+    if (pad) {
+        for (const PadBinding &b : kPadButtons)
+            if (SDL_GameControllerGetButton(pad, b.button)) pressed |= b.mask;
+'''
+
+[[files.edits]]
+before = '''
+        trigger(SDL_CONTROLLER_AXIS_TRIGGERLEFT, kL2, l2);
+        trigger(SDL_CONTROLLER_AXIS_TRIGGERRIGHT, kR2, r2);
+        if (lx == 0x80) lx = axis(pad, SDL_CONTROLLER_AXIS_LEFTX);
+        if (ly == 0x80) ly = axis(pad, SDL_CONTROLLER_AXIS_LEFTY);
+        rx = axis(pad, SDL_CONTROLLER_AXIS_RIGHTX);
+        ry = axis(pad, SDL_CONTROLLER_AXIS_RIGHTY);
+    }
+    rumble(port);
+    static std::uint64_t last[2] = {~0ull, ~0ull};
+    const std::uint64_t state = pressed | (static_cast<std::uint64_t>(rx) << 16) | (static_cast<std::uint64_t>(ry) << 24) | (static_cast<std::uint64_t>(lx) << 32) |
+'''
+after = '''
+        trigger(SDL_CONTROLLER_AXIS_TRIGGERLEFT, kL2, l2);
+        trigger(SDL_CONTROLLER_AXIS_TRIGGERRIGHT, kR2, r2);
+        if (lx == 0x80) lx = axis(pad, SDL_CONTROLLER_AXIS_LEFTX);
+        if (ly == 0x80) ly = axis(pad, SDL_CONTROLLER_AXIS_LEFTY);
+        if (rx == 0x80) rx = axis(pad, SDL_CONTROLLER_AXIS_RIGHTX);
+        if (ry == 0x80) ry = axis(pad, SDL_CONTROLLER_AXIS_RIGHTY);
+    }
+    rumble(port);
+    static std::uint64_t last[2] = {~0ull, ~0ull};
+    const std::uint64_t state = pressed | (static_cast<std::uint64_t>(rx) << 16) | (static_cast<std::uint64_t>(ry) << 24) | (static_cast<std::uint64_t>(lx) << 32) |
+'''
+
+[[files.edits]]
+before = '''
+            SDL_Metal_GetDrawableSize(g_window, &w, &h);
+#else
+            SDL_GetWindowSizeInPixels(g_window, &w, &h);
+#endif
+            ps2::resize_window(static_cast<std::uint32_t>(w), static_cast<std::uint32_t>(h));
+        }
+        if (e.type == SDL_CONTROLLERDEVICEADDED) open_pad(e.cdevice.which);
+        if (e.type == SDL_CONTROLLERDEVICEREMOVED)
+            for (SDL_GameController *&pad : g_pads)
+'''
+after = '''
+            SDL_Metal_GetDrawableSize(g_window, &w, &h);
+#else
+            SDL_GetWindowSizeInPixels(g_window, &w, &h);
+#endif
+            if (g_render_worker) g_render_progress.resize(static_cast<std::uint32_t>(std::max(w, 0)), static_cast<std::uint32_t>(std::max(h, 0)));
+            else ps2::resize_window(static_cast<std::uint32_t>(w), static_cast<std::uint32_t>(h));
+        }
+        if (e.type == SDL_CONTROLLERDEVICEADDED) open_pad(e.cdevice.which);
+        if (e.type == SDL_CONTROLLERDEVICEREMOVED)
+            for (SDL_GameController *&pad : g_pads)
+'''
+
+[[files.edits]]
+before = '''
+    std::uint32_t w = 0, h = 0;
+    if (ps2::display_frame(g_pixels, w, h)) show_pixels(g_pixels.data(), w, h);
+}
+
+constexpr Uint32 kAudioBytesPerMs = 48 * 4;
+
+std::atomic<double> g_paced_ms{0.0};
+
+struct PaceTimer {
+'''
+after = '''
+    std::uint32_t w = 0, h = 0;
+    if (ps2::display_frame(g_pixels, w, h)) show_pixels(g_pixels.data(), w, h);
+}
+
+// SPU2 produces stereo PCM at 48 kHz; device format is requested exactly.
+
+std::atomic<double> g_paced_ms{0.0};
+
+struct PaceTimer {
+'''
+
+[[files.edits]]
+before = '''
+void pace() {
+    const PaceTimer timer;
+    if (g_audio) {
+        // The audio device clock paces emulation: wait while more than ~80 ms of sound is queued.
+        while (SDL_GetQueuedAudioSize(g_audio) > 80 * kAudioBytesPerMs) SDL_Delay(1);
+        return;
+    }
+    const std::uint64_t frequency = SDL_GetPerformanceFrequency();
+    const std::uint64_t period = frequency / (ps2::g_options.pal ? 50 : 60);
+'''
+after = '''
+void pace() {
+    const PaceTimer timer;
+    if (g_audio) {
+        // The audio device clock paces emulation: wait while more than ~80 ms of sound is queued.
+        while (g_audio_output.queued() > 80 * 48) SDL_Delay(1);
+        return;
+    }
+    const std::uint64_t frequency = SDL_GetPerformanceFrequency();
+    const std::uint64_t period = frequency / (ps2::g_options.pal ? 50 : 60);
+'''
+
+[[files.edits]]
+before = '''
+    return static_cast<double>(resident) * static_cast<double>(sysconf(_SC_PAGESIZE)) / (1024.0 * 1024.0);
+}
+
+void show_speed() {
+    static std::uint64_t start = 0, frames = 0;
+    static double cpu_start = 0.0, gpu_start = 0.0, emu_start = 0.0, vu_start = 0.0, gs_start = 0.0;
+    static std::uint64_t interpreted_start = 0;
+    const auto emu_idle = [] { return ps2::thread_waited_ms(0) + g_paced_ms.load(); };
+    const std::uint64_t now = SDL_GetPerformanceCounter();
+    if (!start) {
+        start = now;
+        cpu_start = process_cpu_seconds();
+        gpu_start = ps2::gpu_busy_ms();
+        emu_start = emu_idle();
+        vu_start = ps2::vu_thread_idle_ms();
+        gs_start = ps2::thread_waited_ms(2);
+        interpreted_start = ps2::vu1_interpreted_calls();
+    }
+    ++frames;
+    const double seconds = static_cast<double>(now - start) / static_cast<double>(SDL_GetPerformanceFrequency());
+    if (seconds < 1.0) return;
+    const double cpu = process_cpu_seconds(), gpu = ps2::gpu_busy_ms(), emu = emu_idle(), vu = ps2::vu_thread_idle_ms(), gs = ps2::thread_waited_ms(2);
+    const std::uint64_t interpreted = ps2::vu1_interpreted_calls();
+    char title[256];
+    const double queued = g_audio ? SDL_GetQueuedAudioSize(g_audio) / static_cast<double>(kAudioBytesPerMs) : 0.0;
+    std::snprintf(title, sizeof title, "ps2-web-recomp  %.1f fps  CPU %.0f%%  GPU %.0f%%  idle emu %.0f%% vu %.0f%% gs %.0f%%  RAM %.0f MB  audio %.0f ms",
+                  static_cast<double>(frames) / seconds, (cpu - cpu_start) / seconds * 100.0, (gpu - gpu_start) / (seconds * 10.0),
+                  (emu - emu_start) / (seconds * 10.0), (vu - vu_start) / (seconds * 10.0), (gs - gs_start) / (seconds * 10.0), resident_mb(), queued);
+    if (interpreted > interpreted_start) {
+        const std::size_t used = std::strlen(title);
+        std::snprintf(title + used, sizeof title - used, "  vu1 interpreted %.0f/s", static_cast<double>(interpreted - interpreted_start) / seconds);
+    }
+    SDL_SetWindowTitle(g_window, title);
+    start = now;
+    frames = 0;
+    emu_start = emu;
+    vu_start = vu;
+    gs_start = gs;
+    interpreted_start = interpreted;
+'''
+after = '''
+    return static_cast<double>(resident) * static_cast<double>(sysconf(_SC_PAGESIZE)) / (1024.0 * 1024.0);
+}
+
+void show_speed() {
+    static std::uint64_t start = 0, frame_start = 0;
+    const auto progress = g_render_progress.progress();
+    if (!progress.frames) return;
+    static double cpu_start = 0.0, gpu_start = 0.0, emu_start = 0.0, vu_start = 0.0, gs_start = 0.0;
+    static std::uint64_t interpreted_start = 0;
+    const auto emu_idle = [] { return ps2::thread_waited_ms(0) + g_paced_ms.load(); };
+    const std::uint64_t now = SDL_GetPerformanceCounter();
+    if (!start) {
+        start = now;
+        frame_start = progress.frames;
+        cpu_start = process_cpu_seconds();
+        gpu_start = progress.gpu_ms;
+        emu_start = emu_idle();
+        vu_start = ps2::vu_thread_idle_ms();
+        gs_start = ps2::thread_waited_ms(2);
+        interpreted_start = ps2::vu1_interpreted_calls();
+    }
+    const double seconds = static_cast<double>(now - start) / static_cast<double>(SDL_GetPerformanceFrequency());
+    if (seconds < 1.0) return;
+    const double cpu = process_cpu_seconds(), gpu = progress.gpu_ms, emu = emu_idle(), vu = ps2::vu_thread_idle_ms(), gs = ps2::thread_waited_ms(2);
+    const std::uint64_t interpreted = ps2::vu1_interpreted_calls();
+    char title[256];
+    const double queued = g_audio ? g_audio_output.queued() / 48.0 : 0.0;
+    std::snprintf(title, sizeof title, "PS2 Reloaded  %.1f fps  CPU %.0f%%  GPU %.0f%%  idle emu %.0f%% vu %.0f%% gs %.0f%%  RAM %.0f MB  audio %.0f ms",
+                  static_cast<double>(progress.frames - frame_start) / seconds, (cpu - cpu_start) / seconds * 100.0, (gpu - gpu_start) / (seconds * 10.0),
+                  (emu - emu_start) / (seconds * 10.0), (vu - vu_start) / (seconds * 10.0), (gs - gs_start) / (seconds * 10.0), resident_mb(), queued);
+    if (interpreted > interpreted_start) {
+        const std::size_t used = std::strlen(title);
+        std::snprintf(title + used, sizeof title - used, "  vu1 interpreted %.0f/s", static_cast<double>(interpreted - interpreted_start) / seconds);
+    }
+    SDL_SetWindowTitle(g_window, title);
+    if (std::getenv("PS2_HOST_TRACE") && g_host_trace_count < 180) {
+        std::snprintf(g_host_trace[g_host_trace_count++], 320, "%s focus=%u", title, (SDL_GetWindowFlags(g_window) & SDL_WINDOW_INPUT_FOCUS) ? 1u : 0u);
+    }
+    start = now;
+    frame_start = progress.frames;
+    emu_start = emu;
+    vu_start = vu;
+    gs_start = gs;
+    interpreted_start = interpreted;
+'''
+
+[[files.edits]]
+before = '''
+    gpu_start = gpu;
+}
+
+void on_vblank() {
+    show_speed();
+    poll();
+    present();
+    pace();
+}
+
+void queue_audio(const std::int16_t *samples, std::size_t frames) {
+    if (SDL_GetQueuedAudioSize(g_audio) > 500 * kAudioBytesPerMs) return;
+    SDL_QueueAudio(g_audio, samples, static_cast<Uint32>(frames * 4));
+}
+
+}
+
+bool open_window(bool fullscreen) {
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0) {
+        std::fprintf(stderr, "SDL: %s\n", SDL_GetError());
+        return false;
+    }
+'''
+after = '''
+    gpu_start = gpu;
+}
+
+void on_vblank() {
+#ifdef __APPLE__
+    const ps2::host::AutoreleasePool pool;
+#endif
+    g_render_progress.presented(ps2::gpu_busy_ms());
+    show_speed();
+    poll();
+    present();
+    pace();
+}
+
+void audio_callback(void *userdata, Uint8 *stream, int bytes) {
+    auto &output = *static_cast<ps2::host::AudioOutput *>(userdata);
+    output.pull(reinterpret_cast<std::int16_t *>(stream), static_cast<std::uint32_t>(bytes / 4));
+    if (bytes % 4) std::memset(stream + bytes - bytes % 4, 0, bytes % 4);
+}
+
+void close_audio() {
+    if (!g_audio) return;
+    g_audio_output.finish();
+    if (!g_audio_started && g_audio_output.queued()) { SDL_PauseAudioDevice(g_audio, 0); g_audio_started = true; }
+    const Uint32 deadline = SDL_GetTicks() + 250;
+    while (g_audio_started && !g_audio_output.drained() && static_cast<Sint32>(SDL_GetTicks() - deadline) < 0) SDL_Delay(1);
+    SDL_PauseAudioDevice(g_audio, 1);
+    SDL_CloseAudioDevice(g_audio);
+    g_audio = 0;
+    for (unsigned i = 0; i < g_host_trace_count; ++i) std::fprintf(stderr, "[host-trace] %s\n", g_host_trace[i]);
+    const auto s = g_audio_output.statistics();
+    std::fprintf(stderr, "[audio-output] written=%llu consumed=%llu callbacks=%llu underruns=%llu concealed_frames=%llu refill_callbacks=%llu write_stalls=%llu peak_frames=%u queued_frames=%u\n",
+        static_cast<unsigned long long>(s.written), static_cast<unsigned long long>(s.consumed),
+        static_cast<unsigned long long>(s.callbacks), static_cast<unsigned long long>(s.underruns),
+        static_cast<unsigned long long>(s.concealed_frames), static_cast<unsigned long long>(s.refill_callbacks),
+        static_cast<unsigned long long>(s.write_stalls), s.peak_queued, g_audio_output.queued());
+}
+
+void queue_audio(const std::int16_t *samples, std::size_t frames) {
+    while (frames) {
+        const auto count = g_audio_output.push(samples, static_cast<std::uint32_t>(std::min<std::size_t>(frames, ps2::host::AudioOutput::capacity)));
+        samples += count * 2;
+        frames -= count;
+        if (!g_audio_started && g_audio_output.ready()) {
+            SDL_PauseAudioDevice(g_audio, 0);
+            g_audio_started = true;
+        }
+        if (!count) {
+            if (ps2::halted()) return;
+            SDL_Delay(1);
+        }
+    }
+}
+
+}
+
+bool open_window(bool fullscreen) {
+#ifdef __APPLE__
+    const ps2::host::AutoreleasePool pool;
+#endif
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0) {
+        std::fprintf(stderr, "SDL: %s\n", SDL_GetError());
+        return false;
+    }
+'''
+
+[[files.edits]]
+before = '''
+#else
+    const Uint32 metal = 0u;
+#endif
+    const Uint32 flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI | metal | (fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0u);
+    g_window = SDL_CreateWindow("ps2-web-recomp", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, ps2::g_options.widescreen ? 1280 : 960, 720, flags);
+    if (!g_window) {
+        std::fprintf(stderr, "SDL: %s\n", SDL_GetError());
+        return false;
+    }
+'''
+after = '''
+#else
+    const Uint32 metal = 0u;
+#endif
+    const Uint32 flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI | metal | (fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0u);
+    g_window = SDL_CreateWindow("PS2 Reloaded", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, ps2::g_options.widescreen ? 1280 : 960, 720, flags);
+    if (!g_window) {
+        std::fprintf(stderr, "SDL: %s\n", SDL_GetError());
+        return false;
+    }
+'''
+
+[[files.edits]]
+before = '''
+    want.freq = 48000;
+    want.format = AUDIO_S16SYS;
+    want.channels = 2;
+    want.samples = 1024;
+    g_audio = SDL_OpenAudioDevice(nullptr, 0, &want, &have, 0);
+    if (g_audio) {
+        SDL_PauseAudioDevice(g_audio, 0);
+        ps2::set_audio_sink(queue_audio);
+    }
+    for (int i = 0; i < SDL_NumJoysticks(); ++i)
+        if (SDL_IsGameController(i)) open_pad(i);
+'''
+after = '''
+    want.freq = 48000;
+    want.format = AUDIO_S16SYS;
+    want.channels = 2;
+    want.samples = 1024;
+    want.callback = audio_callback;
+    want.userdata = &g_audio_output;
+    g_audio = SDL_OpenAudioDevice(nullptr, 0, &want, &have, 0);
+    if (g_audio) {
+        // Start only after 64 ms of source PCM is buffered.
+        ps2::set_audio_sink(queue_audio);
+    }
+    for (int i = 0; i < SDL_NumJoysticks(); ++i)
+        if (SDL_IsGameController(i)) open_pad(i);
+'''
+
+[[files.edits]]
+before = '''
+    return true;
+}
+
+int run_window(const std::function<int()> &emulate) {
+    ps2::init_graphics();
+    g_gpu_present = attach_gpu();
+    std::fprintf(stderr, "[window] %s\n", g_gpu_present ? "presenting through WebGPU" : "presenting through SDL");
+    if (!g_gpu_present && !create_renderer()) return 1;
+    const bool threads = !std::getenv("PS2_ONE_THREAD") && !std::getenv("PS2_TIME") && ps2::g_options.frames_dir.empty();
+    if (!threads) {
+        ps2::g_options.on_vblank = on_vblank;
+        return emulate();
+    }
+    ps2::g_options.on_vblank = [] {
+        ps2::post_present();
+        pace();
+'''
+after = '''
+    return true;
+}
+
+int run_window(const std::function<int()> &emulate) {
+    {
+#ifdef __APPLE__
+        const ps2::host::AutoreleasePool pool;
+#endif
+        ps2::init_graphics();
+        g_gpu_present = attach_gpu();
+        std::fprintf(stderr, "[window] %s\n", g_gpu_present ? "presenting through WebGPU" : "presenting through SDL");
+        if (!g_gpu_present && !create_renderer()) return 1;
+    }
+    const bool threads = !std::getenv("PS2_ONE_THREAD") && !std::getenv("PS2_TIME") && ps2::g_options.frames_dir.empty();
+    if (!threads) {
+        ps2::g_options.on_vblank = on_vblank;
+        const int result = emulate();
+        {
+#ifdef __APPLE__
+            const ps2::host::AutoreleasePool pool;
+#endif
+            close_audio();
+            SDL_Quit();
+        }
+        return result;
+    }
+    ps2::g_options.on_vblank = [] {
+        ps2::post_present();
+        pace();
+'''
+
+[[files.edits]]
+before = '''
+    }
+    std::atomic<bool> done{false};
+    int result = 0;
+    std::thread emulation([&] {
+        result = emulate();
+        done.store(true);
+        ps2::wake_render_thread();
+    });
+    const std::function<void(const std::uint32_t *, std::uint32_t, std::uint32_t)> copy = show_pixels, none;
+    while (!done.load()) {
+        poll();
+        if (ps2::render_pending(g_gpu_present, g_gpu_present ? none : copy, show_speed, 8.0) == ps2::Rendered::idle) ps2::wait_render_work(4);
+    }
+    emulation.join();
+    SDL_Quit();
+    std::fflush(nullptr);
+    std::_Exit(result);
+}
+'''
+after = '''
+    }
+    std::atomic<bool> done{false};
+    int result = 0;
+    std::thread emulation([&] {
+#ifdef __APPLE__
+        const ps2::host::AutoreleasePool pool;
+#endif
+        result = emulate();
+        done.store(true);
+        ps2::wake_render_thread();
+    });
+    const std::function<void(const std::uint32_t *, std::uint32_t, std::uint32_t)> copy = show_pixels, none;
+    const auto record_present = [] { g_render_progress.presented(ps2::gpu_busy_ms()); };
+    std::thread renderer;
+#ifdef __APPLE__
+    // SDL/AppKit stays on the main thread. A single worker owns GS and wgpu,
+    // so window animations cannot stall the producer of the audio stream.
+    g_render_worker = g_gpu_present;
+    if (g_render_worker) renderer = std::thread([&] {
+        while (!done.load()) {
+            const ps2::host::AutoreleasePool pool;
+            std::uint32_t width = 0, height = 0;
+            if (g_render_progress.take_size(width, height)) ps2::resize_window(width, height);
+            if (ps2::render_pending(true, none, record_present, 8.0) == ps2::Rendered::idle) ps2::wait_render_work(4);
+        }
+    });
+#endif
+    const auto present_on_main = [&] { record_present(); show_speed(); };
+    while (!done.load()) {
+#ifdef __APPLE__
+        const ps2::host::AutoreleasePool pool;
+#endif
+        poll();
+        if (g_render_worker) {
+            show_speed();
+            SDL_Delay(4);
+        } else if (ps2::render_pending(g_gpu_present, g_gpu_present ? none : copy, present_on_main, 8.0) == ps2::Rendered::idle) ps2::wait_render_work(4);
+    }
+    emulation.join();
+    if (renderer.joinable()) { ps2::wake_render_thread(); renderer.join(); }
+    {
+#ifdef __APPLE__
+        const ps2::host::AutoreleasePool pool;
+#endif
+        close_audio();
+        SDL_Quit();
+    }
+    std::fflush(nullptr);
+    std::_Exit(result);
+}
+'''

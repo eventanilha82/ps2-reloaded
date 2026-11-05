@@ -1,0 +1,25 @@
+[game]
+id = "gow2"
+name = "God of War II"
+platform = "ps2"
+
+[source]
+type = "iso"
+# Disc identifiers recognize a candidate title, never prove a tested revision.
+# SCAJ_974.81 is also recorded in upstream ps2-web-recomp issue #39.
+boot_ids = ["SCUS_974.81", "SCAJ_974.81", "SCES_542.06"]
+verified_sha256 = []
+
+[runtime]
+engine = "ps2-web-recomp-native"
+status = "experimental"
+# The intro precedes combat; short scans leave combat VU programs interpreted.
+exploration_frames = 12000
+
+[graphics]
+resolution_scale = 1
+widescreen = false
+
+[compatibility]
+preserve_timing = true
+

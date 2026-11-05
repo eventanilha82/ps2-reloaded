@@ -1,0 +1,317 @@
+//! Exact-preimage runtime/host adaptations; never write into the checkout.
+use anyhow::{Context, Result, ensure};
+use rea_launcher::{fsx, identify};
+use serde::Deserialize;
+use std::{collections::BTreeSet, fs, path::Path};
+
+#[derive(Deserialize)]
+struct Patches {
+    files: Vec<SourcePatch>,
+}
+
+#[derive(Deserialize)]
+struct SourcePatch {
+    path: String,
+    #[serde(default)]
+    output: Option<String>,
+    before_sha256: String,
+    after_sha256: String,
+    edits: Vec<Edit>,
+}
+
+#[derive(Deserialize)]
+struct Edit {
+    before: String,
+    after: String,
+}
+
+fn patches() -> Result<Vec<SourcePatch>> {
+    let mut files = Vec::new();
+    for text in [
+        include_str!("../../../patches/ps2-web-recomp-aa1.toml"),
+        include_str!("../../../patches/ps2-web-recomp-macos-queue.toml"),
+        include_str!("../../../patches/ps2-web-recomp-render-owner.toml"),
+    ] {
+        files.extend(toml::from_str::<Patches>(text)?.files);
+    }
+    Ok(files)
+}
+
+fn apply(source: &str, patch: &SourcePatch) -> Result<String> {
+    ensure!(
+        identify::hex(&identify::sha256(source.as_bytes())) == patch.before_sha256,
+        "Runtime source {} differs from its audited preimage; re-audit upstream",
+        patch.path
+    );
+    let mut output = source.to_owned();
+    for edit in &patch.edits {
+        ensure!(
+            output.matches(&edit.before).count() == 1,
+            "Runtime patch preimage is not unique"
+        );
+        output = output.replacen(&edit.before, &edit.after, 1);
+    }
+    ensure!(
+        identify::hex(&identify::sha256(output.as_bytes())) == patch.after_sha256,
+        "Runtime patch result differs from the audited source"
+    );
+    Ok(output)
+}
+
+#[cfg(unix)]
+fn private_directory(source: &Path, destination: &Path) -> Result<()> {
+    if let Ok(meta) = fs::symlink_metadata(destination) {
+        if meta.is_symlink() {
+            ensure!(
+                destination.canonicalize()? == source.canonicalize()?,
+                "Unexpected GS staging symlink"
+            );
+            fs::remove_file(destination)?;
+        } else {
+            ensure!(meta.is_dir(), "GS staging path must be a directory");
+        }
+    }
+    fs::create_dir_all(destination)?;
+    for entry in fs::read_dir(source)? {
+        let entry = entry?;
+        let target = destination.join(entry.file_name());
+        if fs::symlink_metadata(&target).is_err() {
+            std::os::unix::fs::symlink(entry.path(), target)?;
+        }
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+fn stage_files(
+    upstream: &Path,
+    destination: &Path,
+    patches: &[SourcePatch],
+    gpu: bool,
+) -> Result<()> {
+    // Validate every preimage before changing the private staging tree.
+    let mut changed = Vec::new();
+    let explicit_outputs: BTreeSet<&str> = patches
+        .iter()
+        .map(|p| p.output.as_deref().unwrap_or(&p.path))
+        .collect();
+    for patch in patches {
+        let source = fs::read_to_string(upstream.join(&patch.path))
+            .with_context(|| format!("Reading GS patch source {}", patch.path))?;
+        let result = apply(&source, patch)?;
+        let output = patch.output.as_deref().unwrap_or(&patch.path);
+        if output != patch.path && !explicit_outputs.contains(patch.path.as_str()) {
+            // A dedicated AA1 shader keeps ordinary scene shading identical
+            // to upstream; also restores stages made by the first prototype.
+            changed.push((destination.join(&patch.path), source));
+        }
+        changed.push((destination.join(output), result));
+    }
+    private_directory(upstream, destination)?;
+    if gpu {
+        private_directory(&upstream.join("gpu"), &destination.join("gpu"))?;
+    }
+    for (path, text) in changed {
+        if fs::read_to_string(&path).ok().as_deref() != Some(&text) {
+            // Atomic rename replaces the staging symlink itself.
+            fsx::write_atomic(&path, text)?;
+        }
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+pub(crate) fn stage(upstream: &Path, destination: &Path) -> Result<()> {
+    stage_files(upstream, destination, &patches()?, true)?;
+    write_helper(
+        &destination.join("aa1_geometry.hpp"),
+        include_str!("../../../native/aa1_geometry.hpp"),
+    )
+}
+
+#[cfg(unix)]
+pub(crate) fn stage_host(upstream: &Path, destination: &Path) -> Result<()> {
+    let patches: Patches =
+        toml::from_str(include_str!("../../../patches/ps2-web-recomp-host.toml"))?;
+    stage_files(upstream, destination, &patches.files, false)?;
+    write_helper(
+        &destination.join("audio_output.hpp"),
+        include_str!("../../../native/audio_output.hpp"),
+    )?;
+    write_helper(
+        &destination.join("render_handoff.hpp"),
+        include_str!("../../../native/render_handoff.hpp"),
+    )?;
+    write_helper(
+        &destination.join("macos_autorelease.hpp"),
+        include_str!("../../../native/macos_autorelease.hpp"),
+    )
+}
+
+#[cfg(unix)]
+fn write_helper(path: &Path, text: &str) -> Result<()> {
+    if fs::read_to_string(path).ok().as_deref() != Some(text) {
+        fsx::write_atomic(path, text)?;
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
+    let patches: Patches = toml::from_str(include_str!(
+        "../../../patches/ps2-web-recomp-spu2-wide.toml"
+    ))?;
+    stage_files(upstream, destination, &patches.files, false)
+}
+
+#[cfg(not(unix))]
+pub(crate) fn stage(_upstream: &Path, _destination: &Path) -> Result<()> {
+    anyhow::bail!("Native GS staging requires the pending Windows adapter")
+}
+
+#[cfg(not(unix))]
+pub(crate) fn stage_host(_upstream: &Path, _destination: &Path) -> Result<()> {
+    anyhow::bail!("Native host staging requires the pending Windows adapter")
+}
+
+#[cfg(not(unix))]
+pub(crate) fn stage_iop(_upstream: &Path, _destination: &Path) -> Result<()> {
+    anyhow::bail!("Native IOP staging requires the pending Windows adapter")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn pinned_sources_are_required_and_patched_exactly() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        for patch in patches().unwrap() {
+            let source = fs::read_to_string(
+                root.join("third_party/ps2-web-recomp/runtime/src/gs")
+                    .join(&patch.path),
+            )
+            .unwrap();
+            let result = apply(&source, &patch).unwrap();
+            assert!(
+                apply(&result, &patch).is_err(),
+                "Already-patched source must not be patched again"
+            );
+            assert!(
+                apply(&(source + "\n"), &patch).is_err(),
+                "Unknown source must be refused"
+            );
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn staging_detaches_links_and_leaves_sources_unchanged() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let work = root.join(".work").join(format!("gs-staging-{stamp}"));
+        let source = work.join("source");
+        let destination = work.join("staged");
+        fs::create_dir_all(source.join("gpu")).unwrap();
+        let patches = patches().unwrap();
+        for patch in &patches {
+            fs::copy(
+                root.join("third_party/ps2-web-recomp/runtime/src/gs")
+                    .join(&patch.path),
+                source.join(&patch.path),
+            )
+            .unwrap();
+        }
+        fs::write(source.join("sentinel.hpp"), b"unchanged original\n").unwrap();
+        std::os::unix::fs::symlink(&source, &destination).unwrap();
+        stage(&source, &destination).unwrap();
+        let first_modified = fs::metadata(destination.join("raster.cpp"))
+            .unwrap()
+            .modified()
+            .unwrap();
+        stage(&source, &destination).unwrap();
+        assert_eq!(
+            first_modified,
+            fs::metadata(destination.join("raster.cpp"))
+                .unwrap()
+                .modified()
+                .unwrap()
+        );
+        assert!(
+            fs::symlink_metadata(destination.join("sentinel.hpp"))
+                .unwrap()
+                .is_symlink()
+        );
+        for patch in &patches {
+            let original = fs::read_to_string(source.join(&patch.path)).unwrap();
+            let output = patch.output.as_deref().unwrap_or(&patch.path);
+            assert!(
+                !fs::symlink_metadata(destination.join(output))
+                    .unwrap()
+                    .is_symlink()
+            );
+            assert_eq!(
+                fs::read_to_string(destination.join(output)).unwrap(),
+                apply(&original, patch).unwrap()
+            );
+            if output != patch.path {
+                let expected = patches
+                    .iter()
+                    .find(|p| p.output.as_deref().unwrap_or(&p.path) == patch.path)
+                    .map(|p| apply(&original, p).unwrap())
+                    .unwrap_or_else(|| original.clone());
+                assert_eq!(
+                    fs::read_to_string(destination.join(&patch.path)).unwrap(),
+                    expected
+                );
+            }
+        }
+        fs::remove_dir_all(work).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn host_staging_detaches_and_requires_original_source() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let work = root.join(".work").join(format!("host-staging-{stamp}"));
+        let source = work.join("source");
+        let destination = work.join("staged");
+        fs::create_dir_all(&source).unwrap();
+        let original =
+            fs::read_to_string(root.join("third_party/ps2-web-recomp/host/window.cpp")).unwrap();
+        fs::write(source.join("window.cpp"), &original).unwrap();
+        std::os::unix::fs::symlink(&source, &destination).unwrap();
+        stage_host(&source, &destination).unwrap();
+        let first = fs::read_to_string(destination.join("window.cpp")).unwrap();
+        assert_ne!(first, original);
+        stage_host(&source, &destination).unwrap();
+        assert_eq!(
+            fs::read_to_string(destination.join("window.cpp")).unwrap(),
+            first
+        );
+        assert_eq!(
+            fs::read_to_string(source.join("window.cpp")).unwrap(),
+            original
+        );
+        assert!(
+            !fs::symlink_metadata(destination.join("window.cpp"))
+                .unwrap()
+                .is_symlink()
+        );
+        fs::write(source.join("window.cpp"), format!("{original}\n")).unwrap();
+        assert!(stage_host(&source, &destination).is_err());
+        assert_eq!(
+            fs::read_to_string(destination.join("window.cpp")).unwrap(),
+            first
+        );
+        fs::remove_dir_all(work).unwrap();
+    }
+}

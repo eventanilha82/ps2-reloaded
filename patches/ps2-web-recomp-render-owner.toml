@@ -1,0 +1,114 @@
+# Ordered diagnostics on the existing GS consumer; preserve all prior FIFO message IDs.
+# Baseline ps2-web-recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+
+[[files]]
+path = "gs.cpp"
+before_sha256 = "6c6a657899284c8d6f131137b954e6d960805920299e90f6bc1ca65c1e7e8f7a"
+after_sha256 = "b6bd947e82fc73e7fdf64f0d96dad3f3231b136bf1f2e812ef778988c613899b"
+
+[[files.edits]]
+before = '''
+    return true;
+}
+
+std::atomic<std::uint32_t> g_presented{0};
+std::uint32_t g_posted_presents = 0;
+
+void flush_and_wait() {
+#ifdef PS2_GPU
+'''
+after = '''
+    return true;
+}
+
+std::atomic<std::uint32_t> g_presented{0};
+std::atomic<std::uint32_t> g_stats_done{0};
+std::uint32_t g_posted_presents = 0;
+
+void flush_and_wait() {
+#ifdef PS2_GPU
+'''
+
+[[files.edits]]
+before = '''
+            presented = true;
+            break;
+        }
+        case queue::kState: serve_state(payload); break;
+        case queue::kDownload: {
+            std::uintptr_t target;
+            std::memcpy(&target, payload, sizeof target);
+            exact_download();
+'''
+after = '''
+            presented = true;
+            break;
+        }
+        case queue::kState: serve_state(payload); break;
+        case queue::kStats:
+            stats();
+            g_stats_done.fetch_add(1, std::memory_order_release);
+            queue::notify(g_stats_done);
+            break;
+        case queue::kDownload: {
+            std::uintptr_t target;
+            std::memcpy(&target, payload, sizeof target);
+            exact_download();
+'''
+
+[[files.edits]]
+before = '''
+    std::fclose(f);
+}
+
+void stats() {
+    if (const char *spec = std::getenv("PS2_DUMP_VRAM")) dump_region(spec);
+#ifdef PS2_GPU
+    gpu::stats();
+#endif
+'''
+after = '''
+    std::fclose(f);
+}
+
+void stats() {
+    if (queue::active() && queue::role() != queue::Role::Render) {
+        const auto seen = g_stats_done.load(std::memory_order_acquire);
+        queue::post(queue::kStats, 0, 0, nullptr, 0);
+        while (g_stats_done.load(std::memory_order_acquire) == seen) queue::wait(g_stats_done, seen);
+        return;
+    }
+    if (const char *spec = std::getenv("PS2_DUMP_VRAM")) dump_region(spec);
+#ifdef PS2_GPU
+    gpu::stats();
+#endif
+'''
+
+[[files]]
+path = "queue.hpp"
+before_sha256 = "04cb009d963d2328d2b3519658975a3acdabd6f1dc5825cca9741880b3502a2d"
+after_sha256 = "656d1c8e522288fd70ff1231bd10f6309d0869de025a198338d6ab897e4555be"
+
+[[files.edits]]
+before = '''
+#include <memory>
+
+namespace ps2::gs::queue {
+
+enum Type : std::uint32_t { kWrap, kGif, kGifReset, kReset, kSoftReset, kVblank, kPresent, kDownload, kVif1, kVif1Write, kVuReset, kState, kVuFence, kDownloadAsync, kPath3Idle };
+
+enum class Role { Emulation, Vu, Render };
+
+struct Header {
+'''
+after = '''
+#include <memory>
+
+namespace ps2::gs::queue {
+
+enum Type : std::uint32_t { kWrap, kGif, kGifReset, kReset, kSoftReset, kVblank, kPresent, kDownload, kVif1, kVif1Write, kVuReset, kState, kVuFence, kDownloadAsync, kPath3Idle, kStats };
+
+enum class Role { Emulation, Vu, Render };
+
+struct Header {
+'''

@@ -1,0 +1,18 @@
+[package]
+name = "ps2-reloaded"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap = { version = "4", features = ["derive", "env"] }
+ctrlc = "3"
+serde_json.workspace = true
+game-manifest.workspace = true
+runtime-bridge.workspace = true
+
+[dev-dependencies]
+rea-launcher.workspace = true
+

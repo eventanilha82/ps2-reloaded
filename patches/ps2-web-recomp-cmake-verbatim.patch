@@ -1,0 +1,18 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -64,11 +64,13 @@
+     set(PS2_GS_WGSL "${CMAKE_BINARY_DIR}/gs_wgsl.cpp")
+     add_custom_command(OUTPUT "${PS2_GS_WGSL}"
+         COMMAND ${CMAKE_COMMAND} -DSRC=${CMAKE_SOURCE_DIR}/runtime/src/gs/gpu/gs.wgsl -DOUT=${PS2_GS_WGSL} -DNAME=kGsShader -P ${CMAKE_SOURCE_DIR}/cmake/embed.cmake
+-        DEPENDS runtime/src/gs/gpu/gs.wgsl cmake/embed.cmake)
++        DEPENDS runtime/src/gs/gpu/gs.wgsl cmake/embed.cmake
++        VERBATIM)
+     set(PS2_BLIT_WGSL "${CMAKE_BINARY_DIR}/blit_wgsl.cpp")
+     add_custom_command(OUTPUT "${PS2_BLIT_WGSL}"
+         COMMAND ${CMAKE_COMMAND} -DSRC=${CMAKE_SOURCE_DIR}/runtime/src/gs/gpu/blit.wgsl -DOUT=${PS2_BLIT_WGSL} -DNAME=kBlitShader -P ${CMAKE_SOURCE_DIR}/cmake/embed.cmake
+-        DEPENDS runtime/src/gs/gpu/blit.wgsl cmake/embed.cmake)
++        DEPENDS runtime/src/gs/gpu/blit.wgsl cmake/embed.cmake
++        VERBATIM)
+     target_sources(ps2runtime PRIVATE runtime/src/gs/gpu/gpu.cpp "${PS2_GS_WGSL}" "${PS2_BLIT_WGSL}")
+     target_compile_definitions(ps2runtime PUBLIC PS2_GPU)
+     if(EMSCRIPTEN)

@@ -1,0 +1,22 @@
+[game]
+id = "gow1"
+name = "God of War"
+platform = "ps2"
+
+[source]
+type = "iso"
+# KIexster config/recomp.template.toml targets this identifier.
+boot_ids = ["SCUS_973.99"]
+verified_sha256 = []
+
+[runtime]
+engine = "kiexster-ps2recomp"
+status = "not-implemented"
+
+[graphics]
+resolution_scale = 1
+widescreen = false
+
+[compatibility]
+preserve_timing = true
+

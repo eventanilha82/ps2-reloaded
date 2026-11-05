@@ -1,0 +1,1006 @@
+//! Process adapter to the pinned native runtime. No new CPU or renderer.
+mod source_patch;
+use anyhow::{Context, Result, bail, ensure};
+use game_manifest::{Manifest, valid_id};
+use rea_launcher::{fsx, identify, instance, log::Log, paths};
+use serde::{Deserialize, Serialize};
+use std::fs::{self, File, OpenOptions};
+use std::path::{Path, PathBuf};
+use std::process::{Command, ExitStatus, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+pub const SDK_REV: &str = "ff00ab96b04789c6b92a2a54c75ad58315da1f2c";
+pub const RUNTIME_REV: &str = "e026b971324068773eed88bf502437de9e581b6b";
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Disc {
+    pub volume: String,
+    pub boot: String,
+    pub boot_id: String,
+    pub elf_sha256: String,
+    pub elf_entry: u32,
+    pub layers: usize,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+pub struct Inspection {
+    pub source: PathBuf,
+    pub size: u64,
+    pub sha256: String,
+    pub disc: Disc,
+    pub game_id: Option<String>,
+    pub revision_status: String,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Receipt {
+    pub format: u32,
+    pub game_id: String,
+    pub source: PathBuf,
+    pub iso_sha256: String,
+    pub elf_sha256: String,
+    pub executable_sha256: String,
+    pub runtime_rev: String,
+    pub sdk_rev: String,
+    pub host_os: String,
+    pub host_arch: String,
+    pub runner: PathBuf,
+    pub elf: PathBuf,
+    pub save_dir: PathBuf,
+    pub build_log: PathBuf,
+    pub generated_units: usize,
+    pub revision_status: String,
+    pub exploration_halt: Option<String>,
+}
+
+pub struct ContextPaths {
+    pub project: PathBuf,
+    pub state: PathBuf,
+}
+
+impl ContextPaths {
+    pub fn new(project: &Path, state: Option<&Path>) -> Result<Self> {
+        let project = project
+            .canonicalize()
+            .context("Project folder does not exist")?;
+        ensure!(
+            project.join("games").is_dir(),
+            "Project has no games/ directory; use --project"
+        );
+        let state = paths::resolve(state.unwrap_or(Path::new(".work/ps2recomp")), &project)
+            .map_err(anyhow::Error::msg)?;
+        Ok(Self { project, state })
+    }
+
+    pub fn upstream(&self) -> PathBuf {
+        self.project.join("third_party/ps2-web-recomp")
+    }
+
+    fn receipt_path(&self, id: &str) -> Result<PathBuf> {
+        ensure!(valid_id(id), "Invalid game id");
+        Ok(self.state.join("games").join(id).join("build.json"))
+    }
+
+    pub fn read_receipt(&self, id: &str) -> Result<Receipt> {
+        let file = self.receipt_path(id)?;
+        let receipt: Receipt = serde_json::from_slice(
+            &fs::read(&file).with_context(|| format!("No build for {id}. Build your ISO first"))?,
+        )?;
+        ensure!(
+            receipt.format == 1 && receipt.game_id == id,
+            "Unsupported or mismatched build receipt"
+        );
+        Ok(receipt)
+    }
+
+    fn lock(&self, id: &str) -> Result<instance::Guard> {
+        ensure!(valid_id(id), "Invalid game id");
+        let guard = instance::single_at(&self.state.join("locks").join(format!("{id}.lock")))?;
+        ensure!(
+            guard.is_held(),
+            "Cannot lock the runtime folder; refusing a concurrent build or run"
+        );
+        Ok(guard)
+    }
+}
+
+pub fn sha256(path: &Path) -> Result<String> {
+    Ok(identify::hex(&identify::sha256_file(path).with_context(
+        || format!("Cannot hash {}", path.display()),
+    )?))
+}
+
+pub fn inspect(ctx: &ContextPaths, source: &Path, manifests: &[Manifest]) -> Result<Inspection> {
+    let source = source.canonicalize().context("ISO file does not exist")?;
+    ensure!(source.is_file(), "Expected an ISO file");
+    let output = Command::new("python3")
+        .arg("-I")
+        .arg(ctx.project.join("scripts/disc_bridge.py"))
+        .arg("--upstream")
+        .arg(ctx.upstream())
+        .arg(&source)
+        .output()
+        .context("Python 3 is required for the upstream ISO reader")?;
+    ensure!(
+        output.status.success(),
+        "Cannot inspect ISO: {}",
+        String::from_utf8_lossy(&output.stderr).trim()
+    );
+    let disc: Disc =
+        serde_json::from_slice(&output.stdout).context("Invalid ISO reader response")?;
+    let digest = sha256(&source)?;
+    let game = manifests.iter().find(|m| {
+        m.source
+            .boot_ids
+            .iter()
+            .any(|b| b.eq_ignore_ascii_case(&disc.boot_id))
+    });
+    let revision_status = if game.is_some_and(|m| {
+        m.source
+            .verified_sha256
+            .iter()
+            .any(|s| s.eq_ignore_ascii_case(&digest))
+    }) {
+        "validated-revision"
+    } else {
+        "fingerprinted-unverified"
+    };
+    Ok(Inspection {
+        size: fs::metadata(&source)?.len(),
+        source,
+        sha256: digest,
+        disc,
+        game_id: game.map(|m| m.game.id.clone()),
+        revision_status: revision_status.into(),
+    })
+}
+
+pub fn check_runtime_revision(ctx: &ContextPaths) -> Result<()> {
+    let directory = ctx.upstream();
+    let output = Command::new("git")
+        .arg("-C")
+        .arg(&directory)
+        .args(["rev-parse", "HEAD"])
+        .output()
+        .context("Git is required to check the runtime revision")?;
+    ensure!(
+        output.status.success() && String::from_utf8_lossy(&output.stdout).trim() == RUNTIME_REV,
+        "Runtime checkout is missing or not pinned at {RUNTIME_REV}; run scripts/bootstrap.sh"
+    );
+    let dirty = Command::new("git")
+        .arg("-C")
+        .arg(directory)
+        .args(["status", "--porcelain", "--untracked-files=no"])
+        .output()?;
+    ensure!(
+        dirty.status.success() && dirty.stdout.is_empty(),
+        "Runtime source has local changes; review them before building"
+    );
+    Ok(())
+}
+
+/// The two substitutions are shell portability fixes only. Their preimages
+/// are checked so an upstream bump cannot silently change the build pipeline.
+pub fn portable_port_script(original: &str) -> Result<String> {
+    ensure!(
+        original.matches("set -euo pipefail").count() == 1,
+        "port.sh shell options changed; re-audit upstream"
+    );
+    ensure!(
+        original.matches("${source_path,,}").count() == 1,
+        "port.sh lowercase expression changed; re-audit upstream"
+    );
+    let patched = original.replace("set -euo pipefail", "set -eo pipefail\n# PS2Recomp-RS: Bash 3.2 treats empty arrays as unset under nounset.")
+        .replace("${source_path,,}", "$(printf '%s' \"$source_path\" | tr '[:upper:]' '[:lower:]')");
+    let before = "  ninja -C \"$native\" ps2run > \"$native/ninja.log\" 2>&1 || { tail -30 \"$native/ninja.log\"; exit 1; }";
+    ensure!(
+        patched.matches(before).count() == 1,
+        "Native build command changed; re-audit upstream"
+    );
+    Ok(patched.replace(before, &format!("{before}\n    if [ \"$(uname -s)\" = Darwin ]; then\n      cp \"$native/ps2run\" \"$native/ps2run.signing\"\n      codesign --force --sign - \"$native/ps2run.signing\"\n      mv \"$native/ps2run.signing\" \"$native/ps2run\"\n    fi")))
+}
+
+pub fn portable_cmake(original: &str) -> Result<String> {
+    let mut patched = original.to_owned();
+    for shader in ["gs", "blit"] {
+        let before = format!("DEPENDS runtime/src/gs/gpu/{shader}.wgsl cmake/embed.cmake)");
+        ensure!(
+            patched.matches(&before).count() == 1,
+            "Shader embedding command changed; re-audit upstream"
+        );
+        let after = format!(
+            "DEPENDS runtime/src/gs/gpu/{shader}.wgsl cmake/embed.cmake\n        VERBATIM)"
+        );
+        patched = patched.replace(&before, &after);
+    }
+    let before = "target_sources(ps2runtime PRIVATE runtime/src/gs/gpu/gpu.cpp \"${PS2_GS_WGSL}\" \"${PS2_BLIT_WGSL}\")";
+    ensure!(
+        patched.matches(before).count() == 1,
+        "GS target sources changed; re-audit upstream"
+    );
+    let after = r#"set(PS2_GS_AA1_WGSL "${CMAKE_BINARY_DIR}/gs_aa1_wgsl.cpp")
+    add_custom_command(OUTPUT "${PS2_GS_AA1_WGSL}"
+        COMMAND ${CMAKE_COMMAND} -DSRC=${CMAKE_SOURCE_DIR}/runtime/src/gs/gpu/gs_aa1.wgsl -DOUT=${PS2_GS_AA1_WGSL} -DNAME=kGsAA1Shader -P ${CMAKE_SOURCE_DIR}/cmake/embed.cmake
+        DEPENDS runtime/src/gs/gpu/gs_aa1.wgsl cmake/embed.cmake
+        VERBATIM)
+    target_sources(ps2runtime PRIVATE runtime/src/gs/gpu/gpu.cpp "${PS2_GS_WGSL}" "${PS2_BLIT_WGSL}" "${PS2_GS_AA1_WGSL}")"#;
+    Ok(patched.replace(before, after))
+}
+
+pub fn exit_unwind_kernel(original: &str) -> Result<String> {
+    let before = "case 0x04: halt(\"Exit\"); break;";
+    ensure!(
+        original.matches(before).count() == 1,
+        "Exit handler changed; re-audit upstream"
+    );
+    Ok(original.replace(before, "case 0x04: halt(\"Exit\"); c.pc |= kUnwind; break; // PS2Recomp-RS: Exit never returns to guest code."))
+}
+
+#[cfg(unix)]
+fn link_directory(source: &Path, destination: &Path) -> Result<()> {
+    std::os::unix::fs::symlink(source, destination)?;
+    Ok(())
+}
+
+#[cfg(not(unix))]
+fn link_directory(_source: &Path, _destination: &Path) -> Result<()> {
+    bail!(
+        "Native build staging is currently implemented for Unix hosts; Windows adapter is pending"
+    )
+}
+
+fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
+    check_runtime_revision(ctx)?;
+    let tools = ctx.project.join(".work/native-tools");
+    ensure!(
+        tools.join("eerecomp").is_file() && tools.join("vurecomp").is_file(),
+        "Native tools are not built. Run scripts/bootstrap.sh"
+    );
+    ensure!(
+        ctx.project
+            .join(".tools/wgpu-native/lib/libwgpu_native.a")
+            .is_file(),
+        "wgpu-native is missing. Run scripts/bootstrap.sh"
+    );
+    ensure!(
+        ctx.project
+            .join(".tools/native/lib/cmake/SDL2/SDL2Config.cmake")
+            .is_file(),
+        "SDL2 is missing. Run scripts/bootstrap.sh"
+    );
+    fs::create_dir_all(stage.join("scripts"))?;
+    fs::create_dir_all(stage.join("build"))?;
+    fs::create_dir_all(stage.join("third_party"))?;
+    for part in ["cmake", "recomp"] {
+        link_directory(&ctx.upstream().join(part), &stage.join(part))?;
+    }
+    source_patch::stage_host(&ctx.upstream().join("host"), &stage.join("host"))?;
+    fs::create_dir_all(stage.join("runtime/src"))?;
+    link_directory(
+        &ctx.upstream().join("runtime/include"),
+        &stage.join("runtime/include"),
+    )?;
+    for entry in fs::read_dir(ctx.upstream().join("runtime/src"))? {
+        let entry = entry?;
+        let destination = stage.join("runtime/src").join(entry.file_name());
+        if entry.file_name() == "kernel.cpp" {
+            fsx::write_atomic(
+                &destination,
+                exit_unwind_kernel(&fs::read_to_string(entry.path())?)?,
+            )?;
+        } else if entry.file_name() == "gs" {
+            source_patch::stage(&entry.path(), &destination)?;
+        } else if entry.file_name() == "iop" {
+            source_patch::stage_iop(&entry.path(), &destination)?;
+        } else {
+            link_directory(&entry.path(), &destination)?;
+        }
+    }
+    fsx::write_atomic(
+        &stage.join("CMakeLists.txt"),
+        portable_cmake(&fs::read_to_string(ctx.upstream().join("CMakeLists.txt"))?)?,
+    )?;
+    for entry in fs::read_dir(ctx.upstream().join("scripts"))? {
+        let entry = entry?;
+        if entry.file_name() == "port.sh" {
+            let text = portable_port_script(&fs::read_to_string(entry.path())?)?;
+            fsx::write_atomic(&stage.join("scripts/port.sh"), text)?;
+        } else if entry.file_type()?.is_file() {
+            link_directory(
+                &entry.path(),
+                &stage.join("scripts").join(entry.file_name()),
+            )?;
+        }
+    }
+    link_directory(&tools, &stage.join("build/tools"))?;
+    link_directory(
+        &ctx.project.join(".tools/wgpu-native"),
+        &stage.join("third_party/wgpu-native"),
+    )?;
+    Ok(())
+}
+
+/// Always reap the direct runner, including on Ctrl+C and deadline expiry.
+pub fn run_logged(
+    command: &mut Command,
+    log: &Path,
+    timeout: Option<Duration>,
+    cancel: &AtomicBool,
+) -> Result<ExitStatus> {
+    if let Some(parent) = log.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let file = OpenOptions::new().create(true).append(true).open(log)?;
+    command
+        .stdin(Stdio::null())
+        .stdout(file.try_clone()?)
+        .stderr(file);
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        command.process_group(0);
+    }
+    let mut child = command
+        .spawn()
+        .with_context(|| format!("Cannot start {:?}", command.get_program()))?;
+    let start = Instant::now();
+    loop {
+        match child.try_wait() {
+            Ok(Some(status)) => return Ok(status),
+            Ok(None) => {}
+            Err(error) => {
+                stop_child(&mut child);
+                return Err(error.into());
+            }
+        }
+        if cancel.load(Ordering::Relaxed) || timeout.is_some_and(|limit| start.elapsed() >= limit) {
+            stop_child(&mut child);
+            bail!(
+                "Process stopped (interrupted or time limit reached). Log: {}",
+                log.display()
+            );
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+}
+
+fn stop_child(child: &mut std::process::Child) {
+    #[cfg(unix)]
+    {
+        // SAFETY: run_logged creates a new process group led by this child.
+        // Only that task-owned group is signalled; no process-name matching.
+        let group = -(child.id() as libc::pid_t);
+        unsafe {
+            libc::kill(group, libc::SIGTERM);
+        }
+        let until = Instant::now() + Duration::from_millis(500);
+        while Instant::now() < until {
+            std::thread::sleep(Duration::from_millis(25));
+        }
+        unsafe {
+            libc::kill(group, libc::SIGKILL);
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = child.kill();
+    let _ = child.wait();
+}
+
+pub fn native_arch(path: &Path) -> Result<&'static str> {
+    use std::io::Read;
+    let mut bytes = [0u8; 64];
+    File::open(path)?
+        .read_exact(&mut bytes)
+        .context("Truncated native executable")?;
+    if bytes[..4] == [0xcf, 0xfa, 0xed, 0xfe] {
+        return match u32::from_le_bytes(bytes[4..8].try_into()?) {
+            0x0100000c => Ok("aarch64"),
+            0x01000007 => Ok("x86_64"),
+            _ => bail!("Unsupported Mach-O CPU"),
+        };
+    }
+    if &bytes[..4] == b"\x7fELF" && bytes[4] == 2 && bytes[5] == 1 {
+        return match u16::from_le_bytes(bytes[18..20].try_into()?) {
+            183 => Ok("aarch64"),
+            62 => Ok("x86_64"),
+            _ => bail!("Unsupported ELF CPU"),
+        };
+    }
+    bail!("Unsupported executable format")
+}
+
+fn prepare_build_tools(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Result<()> {
+    if cfg!(target_os = "macos") {
+        for runtime_tools in [false, true] {
+            let mut command = Command::new("python3");
+            command.arg(ctx.project.join("scripts/sign_local_tools.py"));
+            if runtime_tools {
+                command.arg("--runtime-tools");
+            }
+            ensure!(
+                run_logged(&mut command, log, None, cancel)?.success(),
+                "Cannot prepare local build tool signatures; see {}",
+                log.display()
+            );
+        }
+    }
+    Ok(())
+}
+
+pub fn build(
+    ctx: &ContextPaths,
+    manifest: &Manifest,
+    inspected: &Inspection,
+    frames: u32,
+    rounds: u32,
+    cancel: &AtomicBool,
+) -> Result<Receipt> {
+    manifest.require_buildable()?;
+    ensure!(
+        inspected.game_id.as_deref() == Some(manifest.game.id.as_str()),
+        "This ISO is not recognized as {} (boot id {}). No patches were applied",
+        manifest.game.name,
+        inspected.disc.boot_id
+    );
+    ensure!(
+        frames > 0 && rounds > 0 && rounds <= 32,
+        "Exploration needs positive frames and 1–32 rounds"
+    );
+    paths::check_separate(&inspected.source, &ctx.state).map_err(anyhow::Error::msg)?;
+    let _guard = ctx.lock(&manifest.game.id)?;
+    let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+    let stage = ctx.state.join("builds").join(format!(
+        "{}-{}-{stamp}",
+        manifest.game.id,
+        &inspected.sha256[..16]
+    ));
+    prepare_stage(ctx, &stage)?;
+    let log = stage.join("build.log");
+    prepare_build_tools(ctx, &log, cancel)?;
+    let sdk_log = Log::new(ctx.state.join("launcher.log"));
+    sdk_log.info(&format!(
+        "build {} ISO {} ELF {} runtime {}",
+        manifest.game.id, inspected.sha256, inspected.disc.elf_sha256, RUNTIME_REV
+    ));
+    let mut command = Command::new("bash");
+    command
+        .arg(stage.join("scripts/port.sh"))
+        .arg(&manifest.game.id)
+        .arg(&inspected.source)
+        .args([
+            "--native-only",
+            "--frames",
+            &frames.to_string(),
+            "--rounds",
+            &rounds.to_string(),
+        ])
+        .current_dir(&stage)
+        .env("PATH", tool_path(ctx)?)
+        .env("CXX", "clang++")
+        .env("CMAKE_PREFIX_PATH", ctx.project.join(".tools/native"));
+    eprintln!("Building {}. Log: {}", manifest.game.name, log.display());
+    let status = run_logged(&mut command, &log, None, cancel)?;
+    ensure!(
+        status.success(),
+        "Native build failed. Log: {}",
+        log.display()
+    );
+    ensure!(
+        !cancel.load(Ordering::Relaxed),
+        "Build interrupted; outputs were retained in {}",
+        stage.display()
+    );
+    ensure!(
+        sha256(&inspected.source)? == inspected.sha256,
+        "Source ISO changed during build"
+    );
+    let runner = stage.join(format!("build/native-{}/ps2run", manifest.game.id));
+    ensure!(
+        native_arch(&runner)? == std::env::consts::ARCH,
+        "Runner CPU does not match host"
+    );
+    let elf = stage
+        .join("games")
+        .join(&manifest.game.id)
+        .join("disc")
+        .join(&inspected.disc.boot_id);
+    ensure!(
+        sha256(&elf)? == inspected.disc.elf_sha256,
+        "Extracted ELF differs from the inspected boot executable"
+    );
+    let generated_units = fs::read_dir(stage.join("generated").join(&manifest.game.id))?
+        .filter_map(Result::ok)
+        .filter(|e| e.path().extension().is_some_and(|x| x == "cpp"))
+        .count();
+    ensure!(generated_units > 0, "No C++ units were generated");
+    let exploration = stage
+        .join("games")
+        .join(&manifest.game.id)
+        .join("explore.log");
+    let exploration_halt = fs::read_to_string(exploration)
+        .ok()
+        .and_then(|s| halt_reason(&s));
+    let save_dir = ctx
+        .state
+        .join("saves")
+        .join(&manifest.game.id)
+        .join(&inspected.disc.elf_sha256);
+    let receipt = Receipt {
+        format: 1,
+        game_id: manifest.game.id.clone(),
+        source: inspected.source.clone(),
+        iso_sha256: inspected.sha256.clone(),
+        elf_sha256: inspected.disc.elf_sha256.clone(),
+        executable_sha256: sha256(&runner)?,
+        runtime_rev: RUNTIME_REV.into(),
+        sdk_rev: SDK_REV.into(),
+        host_os: std::env::consts::OS.into(),
+        host_arch: std::env::consts::ARCH.into(),
+        runner,
+        elf,
+        save_dir,
+        build_log: log,
+        generated_units,
+        revision_status: inspected.revision_status.clone(),
+        exploration_halt,
+    };
+    fsx::write_atomic(
+        &ctx.receipt_path(&manifest.game.id)?,
+        serde_json::to_vec_pretty(&receipt)?,
+    )?;
+    sdk_log.info(&format!(
+        "compiled {} (not gameplay-validated)",
+        receipt.runner.display()
+    ));
+    Ok(receipt)
+}
+
+pub fn tool_path(ctx: &ContextPaths) -> Result<std::ffi::OsString> {
+    let mut entries = vec![
+        ctx.project.join(".tools/python/bin"),
+        ctx.project.join(".tools/native/bin"),
+    ];
+    if let Some(path) = std::env::var_os("PATH") {
+        entries.extend(std::env::split_paths(&path));
+    }
+    Ok(std::env::join_paths(entries)?)
+}
+
+pub fn verify(receipt: &Receipt) -> Result<()> {
+    ensure!(
+        receipt.format == 1 && receipt.runtime_rev == RUNTIME_REV && receipt.sdk_rev == SDK_REV,
+        "Build uses a different adapter/runtime revision; rebuild"
+    );
+    ensure!(
+        receipt.host_os == std::env::consts::OS && receipt.host_arch == std::env::consts::ARCH,
+        "Build belongs to another OS or architecture; rebuild on this host"
+    );
+    ensure!(
+        sha256(&receipt.source)? == receipt.iso_sha256,
+        "ISO SHA-256 differs from the build receipt"
+    );
+    ensure!(
+        sha256(&receipt.elf)? == receipt.elf_sha256,
+        "Boot ELF SHA-256 differs from the build receipt"
+    );
+    ensure!(
+        sha256(&receipt.runner)? == receipt.executable_sha256,
+        "Runner SHA-256 differs from the build receipt"
+    );
+    ensure!(
+        native_arch(&receipt.runner)? == receipt.host_arch,
+        "Runner architecture differs from its receipt"
+    );
+    Ok(())
+}
+
+pub fn halt_reason(text: &str) -> Option<String> {
+    // A later halt can replace the runtime's first diagnostic. The terminal
+    // summary is authoritative when present; the first halt is fallback only.
+    if let Some(reason) = text
+        .lines()
+        .filter_map(|line| {
+            line.strip_prefix("[ee] stopped after ")?
+                .split_once(" cycles: ")
+                .map(|(_, reason)| reason.to_owned())
+        })
+        .next_back()
+    {
+        return Some(reason);
+    }
+    text.lines()
+        .find_map(|line| line.strip_prefix("[ee] halted: ").map(str::to_owned))
+}
+
+pub fn check_run_log(text: &str) -> Result<()> {
+    if let Some(reason) = halt_reason(text) {
+        ensure!(
+            reason == "Exit" || reason == "frame limit reached" || reason == "window closed",
+            "Runtime stopped: {reason}"
+        );
+    }
+    ensure!(
+        !text.contains("[ee] no translated code"),
+        "Runtime reached untranslated code"
+    );
+    Ok(())
+}
+
+fn launch_binary(ctx: &ContextPaths, receipt: &Receipt, stamp: u128) -> Result<PathBuf> {
+    if !cfg!(target_os = "macos") {
+        return Ok(receipt.runner.clone());
+    }
+    // Taskgated intermittently rejected reused executable vnodes on the
+    // tested Mac, even with a valid on-disk signature. Keep the build
+    // artifact immutable; every launch gets its own signed development copy.
+    let directory = ctx
+        .state
+        .join("runs")
+        .join(&receipt.game_id)
+        .join(stamp.to_string());
+    fs::create_dir_all(&directory)?;
+    let executable = directory.join("ps2run");
+    fsx::put_in_place(&executable, |temporary| {
+        fs::copy(&receipt.runner, temporary).map(|_| ())
+    })?;
+    let signed = Command::new("/usr/bin/codesign")
+        .args(["--force", "--sign", "-"])
+        .arg(&executable)
+        .output()?;
+    ensure!(
+        signed.status.success(),
+        "Cannot prepare local macOS launch signature: {}",
+        String::from_utf8_lossy(&signed.stderr)
+    );
+    ensure!(
+        native_arch(&executable)? == receipt.host_arch,
+        "Launch copy has the wrong architecture"
+    );
+    let origin = serde_json::json!({"artifact_sha256": receipt.executable_sha256, "launch_sha256": sha256(&executable)?, "runtime_rev": receipt.runtime_rev, "game_id": receipt.game_id, "development_signature": true});
+    fsx::write_atomic(
+        &directory.join("origin.json"),
+        serde_json::to_vec_pretty(&origin)?,
+    )?;
+    Ok(executable)
+}
+
+fn relink_native(
+    ctx: &ContextPaths,
+    receipt: &Receipt,
+    work: &Path,
+    log: &Path,
+    cancel: &AtomicBool,
+) -> Result<String> {
+    let native = receipt
+        .runner
+        .parent()
+        .context("Runner has no build directory")?;
+    let stage = native
+        .parent()
+        .and_then(Path::parent)
+        .context("Unexpected build layout")?;
+    ensure!(
+        stage.starts_with(ctx.state.join("builds")),
+        "Build is outside the private staging directory"
+    );
+    let backup = work.join("ps2run.previous");
+    if !backup.exists() {
+        fs::copy(&receipt.runner, &backup)?;
+    }
+    let mut command = Command::new("cmake");
+    source_patch::stage_host(&ctx.upstream().join("host"), &stage.join("host"))?;
+    source_patch::stage_iop(
+        &ctx.upstream().join("runtime/src/iop"),
+        &stage.join("runtime/src/iop"),
+    )?;
+    source_patch::stage(
+        &ctx.upstream().join("runtime/src/gs"),
+        &stage.join("runtime/src/gs"),
+    )?;
+    fsx::write_atomic(
+        &stage.join("CMakeLists.txt"),
+        portable_cmake(&fs::read_to_string(ctx.upstream().join("CMakeLists.txt"))?)?,
+    )?;
+    command
+        .arg("--build")
+        .arg(native)
+        .args(["--target", "ps2run", "--parallel", "4"])
+        .env("PATH", tool_path(ctx)?)
+        .env("CMAKE_PREFIX_PATH", ctx.project.join(".tools/native"));
+    let result = (|| -> Result<()> {
+        ensure!(
+            run_logged(&mut command, log, None, cancel)?.success(),
+            "Native runtime relink failed"
+        );
+        if cfg!(target_os = "macos") {
+            let signed = work.join("ps2run.signed");
+            fs::copy(&receipt.runner, &signed)?;
+            ensure!(
+                Command::new("/usr/bin/codesign")
+                    .args(["--force", "--sign", "-"])
+                    .arg(&signed)
+                    .status()?
+                    .success(),
+                "Cannot sign the updated runner"
+            );
+            fsx::put_in_place(&receipt.runner, |temporary| {
+                fs::copy(&signed, temporary).map(|_| ())
+            })?;
+        }
+        ensure!(
+            native_arch(&receipt.runner)? == receipt.host_arch,
+            "Updated runner has the wrong architecture"
+        );
+        Ok(())
+    })();
+    if let Err(error) = result {
+        fsx::put_in_place(&receipt.runner, |temporary| {
+            fs::copy(&backup, temporary).map(|_| ())
+        })?;
+        return Err(error)
+            .with_context(|| format!("Previous executable restored. Log: {}", log.display()));
+    }
+    sha256(&receipt.runner)
+}
+
+/// Reuse translated EE/VU units when only the host runtime changes.
+pub fn refresh_runtime(ctx: &ContextPaths, id: &str, cancel: &AtomicBool) -> Result<Receipt> {
+    let _guard = ctx.lock(id)?;
+    let mut receipt = ctx.read_receipt(id)?;
+    verify(&receipt)?;
+    check_runtime_revision(ctx)?;
+    let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+    let work = ctx
+        .state
+        .join("runtime-builds")
+        .join(format!("{id}-{stamp}"));
+    fs::create_dir_all(&work)?;
+    let log = work.join("refresh.log");
+    prepare_build_tools(ctx, &log, cancel)?;
+    eprintln!(
+        "Refreshing native runtime for {id}; reusing EE/VU code. Log: {}",
+        log.display()
+    );
+    receipt.executable_sha256 = relink_native(ctx, &receipt, &work, &log, cancel)?;
+    receipt.build_log = log;
+    fsx::write_atomic(&ctx.receipt_path(id)?, serde_json::to_vec_pretty(&receipt)?)?;
+    Ok(receipt)
+}
+
+pub fn compile_vu(
+    ctx: &ContextPaths,
+    id: &str,
+    recordings: &Path,
+    cancel: &AtomicBool,
+) -> Result<Receipt> {
+    let _guard = ctx.lock(id)?;
+    let mut receipt = ctx.read_receipt(id)?;
+    verify(&receipt)?;
+    check_runtime_revision(ctx)?;
+    let native = receipt
+        .runner
+        .parent()
+        .context("Runner has no build directory")?;
+    let stage = native
+        .parent()
+        .and_then(Path::parent)
+        .context("Unexpected build layout")?;
+    ensure!(
+        stage.starts_with(ctx.state.join("builds")),
+        "Build is outside the private staging directory"
+    );
+    let recordings = recordings
+        .canonicalize()
+        .context("VU recording folder does not exist")?;
+    let mut inputs = Vec::new();
+    for entry in fs::read_dir(&recordings)? {
+        let entry = entry?;
+        if !entry.file_type()?.is_file() || entry.path().extension().is_none_or(|e| e != "bin") {
+            continue;
+        }
+        let name = entry
+            .file_name()
+            .into_string()
+            .map_err(|_| anyhow::anyhow!("Invalid VU filename"))?;
+        let stem = name.strip_suffix(".bin").context("Invalid VU extension")?;
+        let (key, pc) = stem
+            .split_once('_')
+            .context("Expected HASH_PC.bin VU recording")?;
+        ensure!(
+            key.len() == 16
+                && pc.len() == 4
+                && key.bytes().chain(pc.bytes()).all(|b| b.is_ascii_hexdigit()),
+            "Invalid VU recording name {name}"
+        );
+        let pc = u32::from_str_radix(pc, 16)?;
+        ensure!(
+            pc < 16384 && pc % 8 == 0 && entry.metadata()?.len() == 16384,
+            "Invalid VU recording {name}"
+        );
+        inputs.push((name, entry.path()));
+    }
+    ensure!(!inputs.is_empty(), "No 16 KiB VU recordings were found");
+    let vu = stage.join("games").join(id).join("vu1");
+    fs::create_dir_all(&vu)?;
+    for (name, source) in &inputs {
+        let target = vu.join(name);
+        if !target.exists() {
+            fsx::put_in_place(&target, |temporary| fs::copy(source, temporary).map(|_| ()))?;
+        }
+    }
+    let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+    let work = ctx.state.join("vu-builds").join(format!("{id}-{stamp}"));
+    fs::create_dir_all(&work)?;
+    let log = work.join("compile.log");
+    prepare_build_tools(ctx, &log, cancel)?;
+    let backup = work.join("ps2run.previous");
+    fs::copy(&receipt.runner, &backup)?;
+    let compiler = work.join("vurecomp");
+    fs::copy(ctx.project.join(".work/native-tools/vurecomp"), &compiler)?;
+    if cfg!(target_os = "macos") {
+        let status = Command::new("/usr/bin/codesign")
+            .args(["--force", "--sign", "-"])
+            .arg(&compiler)
+            .status()?;
+        ensure!(status.success(), "Cannot sign the local VU compiler copy");
+    }
+    eprintln!(
+        "Compiling {} recorded VU programs. Log: {}",
+        inputs.len(),
+        log.display()
+    );
+    let generated = stage.join("generated").join(id);
+    let mut translate = Command::new(&compiler);
+    translate.arg(&vu).arg(&generated);
+    ensure!(
+        run_logged(&mut translate, &log, None, cancel)?.success(),
+        "VU compilation failed; see {}",
+        log.display()
+    );
+    receipt.executable_sha256 = relink_native(ctx, &receipt, &work, &log, cancel)?;
+    receipt.generated_units = fs::read_dir(&generated)?
+        .filter_map(Result::ok)
+        .filter(|e| e.path().extension().is_some_and(|x| x == "cpp"))
+        .count();
+    receipt.build_log = log;
+    fsx::write_atomic(&ctx.receipt_path(id)?, serde_json::to_vec_pretty(&receipt)?)?;
+    Ok(receipt)
+}
+
+pub fn run_game(
+    ctx: &ContextPaths,
+    id: &str,
+    headless: bool,
+    frames: Option<u32>,
+    seconds: Option<u64>,
+    cancel: &AtomicBool,
+) -> Result<PathBuf> {
+    let _guard = ctx.lock(id)?;
+    let receipt = ctx.read_receipt(id)?;
+    verify(&receipt)?;
+    ensure!(
+        !headless || frames.is_some(),
+        "Headless runs need --frames to keep the probe bounded"
+    );
+    ensure!(
+        frames.is_none_or(|n| n > 0) && seconds.is_none_or(|n| n > 0),
+        "Frame and time limits must be positive"
+    );
+    fs::create_dir_all(&receipt.save_dir)?;
+    let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+    let log = ctx.state.join("logs").join(format!("{id}-{stamp}.log"));
+    let executable = launch_binary(ctx, &receipt, stamp)?;
+    let mut command = Command::new(&executable);
+    command
+        .arg(&receipt.elf)
+        .arg("--disc")
+        .arg(&receipt.source)
+        .arg("--memcard")
+        .arg(receipt.save_dir.join("card.ps2"))
+        .current_dir(receipt.runner.parent().context("Runner has no parent")?);
+    if !headless {
+        command.arg("--window");
+    }
+    if let Some(n) = frames {
+        command.arg("--frames").arg(n.to_string());
+    }
+    eprintln!("Running {id}. Log: {}", log.display());
+    let status = run_logged(&mut command, &log, seconds.map(Duration::from_secs), cancel)?;
+    ensure!(
+        status.success(),
+        "Runner exited with {status}. Log: {}",
+        log.display()
+    );
+    check_run_log(&fs::read_to_string(&log)?).with_context(|| format!("See {}", log.display()))?;
+    Log::new(ctx.state.join("launcher.log")).info(&format!(
+        "process exited for {id}; log {} (no gameplay certification)",
+        log.display()
+    ));
+    Ok(log)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn state_is_private_and_resolves_relative_to_the_selected_project() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .canonicalize()
+            .unwrap();
+        let ctx = ContextPaths::new(&root, None).unwrap();
+        assert_eq!(ctx.state, root.join(".work/ps2recomp"));
+        let ctx = ContextPaths::new(&root, Some(Path::new("alternate"))).unwrap();
+        assert_eq!(ctx.state, root.join("alternate"));
+    }
+
+    #[test]
+    fn zero_exit_does_not_hide_missing_code() {
+        assert!(check_run_log("[ee] halted: missing code at 0x100000\n").is_err());
+        assert!(check_run_log("[ee] halted: deadlock: every thread waits\n").is_err());
+        assert!(check_run_log("[ee] halted: frame limit reached\n").is_ok());
+        assert!(check_run_log("[ee] halted: Exit\n").is_ok());
+        assert!(check_run_log("[ee] halted: Exit\n[ee] stopped after 0 frames, 1 cycles: missing code at 0x100000\n").is_err());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_timeout_stops_and_reaps_the_owned_process_group() {
+        let work = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../.work/tests")
+            .join(format!(
+                "process-{}-{}",
+                std::process::id(),
+                SystemTime::now()
+                    .duration_since(UNIX_EPOCH)
+                    .unwrap()
+                    .as_nanos()
+            ));
+        fs::create_dir_all(&work).unwrap();
+        let log = work.join("process.log");
+        let heartbeat = work.join("heartbeat");
+        let mut command = Command::new("/bin/sh");
+        command
+            .args([
+                "-c",
+                "(while :; do printf x >> \"$1\"; sleep 0.03; done) & wait",
+                "probe",
+            ])
+            .arg(&heartbeat);
+        let error = run_logged(
+            &mut command,
+            &log,
+            Some(Duration::from_millis(150)),
+            &AtomicBool::new(false),
+        );
+        assert!(error.is_err());
+        let length = fs::metadata(&heartbeat).unwrap().len();
+        assert!(length > 0, "The child must be active before the timeout");
+        std::thread::sleep(Duration::from_millis(200));
+        assert_eq!(
+            fs::metadata(&heartbeat).unwrap().len(),
+            length,
+            "A descendant was left running after the timeout"
+        );
+        fs::remove_dir_all(work).unwrap();
+    }
+
+    #[test]
+    fn upstream_shell_patch_requires_its_exact_preimage() {
+        let ctx =
+            ContextPaths::new(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."), None).unwrap();
+        let original = fs::read_to_string(ctx.upstream().join("scripts/port.sh")).unwrap();
+        let patched = portable_port_script(&original).unwrap();
+        assert!(!patched.contains("${source_path,,}"));
+        assert!(portable_port_script(&patched).is_err());
+        // On Apple's Bash 3.2 the upstream expression fails, while the
+        // adapter handles spaces, apostrophes and accented characters.
+        let output = Command::new("/bin/bash").args(["-c", "set -eo pipefail; source_path=\"/tmp/Jogos d'Ação.ISO\"; case \"$(printf '%s' \"$source_path\" | tr '[:upper:]' '[:lower:]')\" in *.iso) printf ok;; esac"]).output().unwrap();
+        assert!(output.status.success());
+        assert_eq!(output.stdout, b"ok");
+    }
+}

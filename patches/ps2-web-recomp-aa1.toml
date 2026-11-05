@@ -1,0 +1,941 @@
+# General GS adaptations: AA1 geometry/attributes and transient surface acquisition.
+# Audited ps2-web-recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+
+[[files]]
+path = "raster.cpp"
+before_sha256 = "1bdac14a69b786dc7a28510bb6baef177b344244bb8ae02afd25e4e49dee0d83"
+after_sha256 = "a28b6a973acca737b689375f2b29268f04903dd47901639610c436cef2a0801c"
+
+[[files.edits]]
+before = '''
+#include "raster.hpp"
+
+#include <algorithm>
+#include <cmath>
+'''
+after = '''
+#include "raster.hpp"
+#include "aa1_geometry.hpp"
+
+#include <algorithm>
+#include <cmath>
+'''
+
+[[files.edits]]
+before = '''
+namespace {
+
+struct Setup {
+    bool iip, tme, fge, abe, fst;
+    std::uint32_t fbp, fbw, fpsm, fbmsk;
+    std::uint32_t zbp, zpsm;
+    bool zmsk;
+'''
+after = '''
+namespace {
+
+struct Setup {
+    bool iip, tme, fge, abe, fst, aa1;
+    std::uint32_t fbp, fbw, fpsm, fbmsk;
+    std::uint32_t zbp, zpsm;
+    bool zmsk;
+'''
+
+[[files.edits]]
+before = '''
+    }
+}
+
+void plot(const Setup &s, int x, int y, const Attr &at) {
+    if (x < s.scax0 || x > s.scax1 || y < s.scay0 || y > s.scay1) return;
+    if (s.scanmsk == 2 && !(y & 1)) return;
+    if (s.scanmsk == 3 && (y & 1)) return;
+'''
+after = '''
+    }
+}
+
+void plot(const Setup &s, int x, int y, const Attr &at, int coverage = -1) {
+    if (x < s.scax0 || x > s.scax1 || y < s.scay0 || y > s.scay1) return;
+    if (s.scanmsk == 2 && !(y & 1)) return;
+    if (s.scanmsk == 3 && (y & 1)) return;
+'''
+
+[[files.edits]]
+before = '''
+    if (s.fge) {
+        const int f = static_cast<int>(at.f);
+        const int fr = static_cast<int>(s.fogcol & 0xFFu), fg = static_cast<int>((s.fogcol >> 8) & 0xFFu), fb = static_cast<int>((s.fogcol >> 16) & 0xFFu);
+        r = (f * r + (255 - f) * fr) >> 8;
+        g = (f * g + (255 - f) * fg) >> 8;
+        b = (f * b + (255 - f) * fb) >> 8;
+    }
+
+    bool write_fb = true, write_z = !s.zmsk, write_alpha = true;
+    if (s.ate) {
+        bool pass;
+        const std::uint32_t av = static_cast<std::uint32_t>(a);
+'''
+after = '''
+    if (s.fge) {
+        const int f = static_cast<int>(at.f);
+        const int fr = static_cast<int>(s.fogcol & 0xFFu), fg = static_cast<int>((s.fogcol >> 8) & 0xFFu), fb = static_cast<int>((s.fogcol >> 16) & 0xFFu);
+        r = (f * r + (256 - f) * fr) >> 8;
+        g = (f * g + (256 - f) * fg) >> 8;
+        b = (f * b + (256 - f) * fb) >> 8;
+    }
+
+    if (s.aa1 && (!s.abe || a == 128)) a = coverage < 0 ? 128 : coverage;
+    bool write_fb = true, write_z = !s.zmsk && coverage < 0, write_alpha = true;
+    if (s.ate) {
+        bool pass;
+        const std::uint32_t av = static_cast<std::uint32_t>(a);
+'''
+
+[[files.edits]]
+before = '''
+    }
+
+    if (write_fb) {
+        if (s.abe && (!s.pabe || (a & 0x80))) {
+            if (!have_dst) dst = read_frame(s, x, y);
+            const int cd[3] = {static_cast<int>(dst & 0xFFu), static_cast<int>((dst >> 8) & 0xFFu), static_cast<int>((dst >> 16) & 0xFFu)};
+            const int cs[3] = {r, g, b};
+'''
+after = '''
+    }
+
+    if (write_fb) {
+        if ((s.abe || s.aa1) && (!s.pabe || (a & 0x80))) {
+            if (!have_dst) dst = read_frame(s, x, y);
+            const int cd[3] = {static_cast<int>(dst & 0xFFu), static_cast<int>((dst >> 8) & 0xFFu), static_cast<int>((dst >> 16) & 0xFFu)};
+            const int cs[3] = {r, g, b};
+'''
+
+[[files.edits]]
+before = '''
+    s.fge = attr & 0x20u;
+    s.abe = attr & 0x40u;
+    s.fst = attr & 0x100u;
+    const Context &c = st.ctx[(attr >> 9) & 1u];
+    s.fbp = (static_cast<std::uint32_t>(c.frame) & 0x1FFu) * 32u;
+    s.fbw = static_cast<std::uint32_t>(c.frame >> 16) & 0x3Fu;
+'''
+after = '''
+    s.fge = attr & 0x20u;
+    s.abe = attr & 0x40u;
+    s.fst = attr & 0x100u;
+    const unsigned kind = static_cast<unsigned>(st.prim) & 7u;
+    s.aa1 = (attr & 0x80u) && kind >= 1 && kind <= 5;
+    const Context &c = st.ctx[(attr >> 9) & 1u];
+    s.fbp = (static_cast<std::uint32_t>(c.frame) & 0x1FFu) * 32u;
+    s.fbw = static_cast<std::uint32_t>(c.frame >> 16) & 0x3Fu;
+'''
+
+[[files.edits]]
+before = '''
+    return a;
+}
+
+Attr lerp3(const Attr &a, const Attr &b, const Attr &c, float wa, float wb, float wc) {
+    Attr r;
+    r.r = a.r * wa + b.r * wb + c.r * wc;
+    r.g = a.g * wa + b.g * wb + c.g * wc;
+    r.b = a.b * wa + b.b * wb + c.b * wc;
+    r.a = a.a * wa + b.a * wb + c.a * wc;
+    r.s = a.s * wa + b.s * wb + c.s * wc;
+    r.t = a.t * wa + b.t * wb + c.t * wc;
+    r.q = a.q * wa + b.q * wb + c.q * wc;
+    r.f = a.f * wa + b.f * wb + c.f * wc;
+    r.z = a.z * wa + b.z * wb + c.z * wc;
+    return r;
+}
+
+void triangle(const Setup &s, const Vertex *v) {
+'''
+after = '''
+    return a;
+}
+
+Attr lerp3(const Attr &a, const Attr &b, const Attr &c, float, float wb, float wc) {
+    Attr r;
+    r.r = a.r + (b.r - a.r) * wb + (c.r - a.r) * wc;
+    r.g = a.g + (b.g - a.g) * wb + (c.g - a.g) * wc;
+    r.b = a.b + (b.b - a.b) * wb + (c.b - a.b) * wc;
+    r.a = a.a + (b.a - a.a) * wb + (c.a - a.a) * wc;
+    r.s = a.s + (b.s - a.s) * wb + (c.s - a.s) * wc;
+    r.t = a.t + (b.t - a.t) * wb + (c.t - a.t) * wc;
+    r.q = a.q + (b.q - a.q) * wb + (c.q - a.q) * wc;
+    r.f = a.f + (b.f - a.f) * wb + (c.f - a.f) * wc;
+    r.z = a.z + (b.z - a.z) * wb + (c.z - a.z) * wc;
+    return r;
+}
+
+Attr aa1_attr(const Attr &a, const Attr &b, float t) {
+    Attr p;
+    p.r = std::clamp(a.r + (b.r - a.r) * t, 0.0f, 255.0f);
+    p.g = std::clamp(a.g + (b.g - a.g) * t, 0.0f, 255.0f);
+    p.b = std::clamp(a.b + (b.b - a.b) * t, 0.0f, 255.0f);
+    p.a = std::clamp(a.a + (b.a - a.a) * t, 0.0f, 255.0f);
+    p.s = a.s + (b.s - a.s) * t;
+    p.t = a.t + (b.t - a.t) * t;
+    p.q = a.q + (b.q - a.q) * t;
+    p.f = std::clamp(a.f + (b.f - a.f) * t, 0.0f, 255.0f);
+    p.z = a.z + (b.z - a.z) * t;
+    return p;
+}
+
+void triangle(const Setup &s, const Vertex *v) {
+'''
+
+[[files.edits]]
+before = '''
+    const int maxx = std::min(s.scax1, static_cast<int>(std::ceil(std::max({x0, x1, x2}))) - 1);
+    const int miny = std::max(s.scay0, static_cast<int>(std::ceil(std::min({y0, y1, y2}))));
+    const int maxy = std::min(s.scay1, static_cast<int>(std::ceil(std::max({y0, y1, y2}))) - 1);
+    if (minx > maxx || miny > maxy) return;
+    const float inv = 1.0f / area;
+    const float sg = area > 0.0f ? 1.0f : -1.0f;
+    const auto edge_in = [](float e, float gx, float gy) { return e > 0.0f || (e == 0.0f && (gx > 0.0f || (gx == 0.0f && gy > 0.0f))); };
+'''
+after = '''
+    const int maxx = std::min(s.scax1, static_cast<int>(std::ceil(std::max({x0, x1, x2}))) - 1);
+    const int miny = std::max(s.scay0, static_cast<int>(std::ceil(std::min({y0, y1, y2}))));
+    const int maxy = std::min(s.scay1, static_cast<int>(std::ceil(std::max({y0, y1, y2}))) - 1);
+    if ((minx > maxx || miny > maxy) && !s.aa1) return;
+    const float inv = 1.0f / area;
+    const float sg = area > 0.0f ? 1.0f : -1.0f;
+    const auto edge_in = [](float e, float gx, float gy) { return e > 0.0f || (e == 0.0f && (gx > 0.0f || (gx == 0.0f && gy > 0.0f))); };
+'''
+
+[[files.edits]]
+before = '''
+            const float w0 = e0 * inv;
+            const float w1 = e1 * inv;
+            const float w2 = 1.0f - w0 - w1;
+            plot(s, x, y, lerp3(a0, a1, a2, w0, w1, w2));
+        }
+    }
+}
+
+'''
+after = '''
+            const float w0 = e0 * inv;
+            const float w1 = e1 * inv;
+            const float w2 = 1.0f - w0 - w1;
+            Attr pixel = lerp3(a0, a1, a2, w0, w1, w2);
+            if (s.aa1) {
+                if (!s.iip) { pixel.r = a2.r; pixel.g = a2.g; pixel.b = a2.b; pixel.a = a2.a; }
+                pixel.z = a0.z + (a1.z - a0.z) * w1 + (a2.z - a0.z) * w2;
+            }
+            plot(s, x, y, pixel);
+        }
+    }
+    if (s.aa1) {
+        const aa1::Point points[3]{{x0, y0}, {x1, y1}, {x2, y2}};
+        const Attr attributes[3]{a0, a1, a2};
+        unsigned order[3]{0, 1, 2};
+        std::stable_sort(order, order + 3, [&](auto a, auto b) { return points[a].y < points[b].y; });
+        const aa1::Clip clip{s.scax0, s.scay0, s.scax1, s.scay1};
+        const auto edge = [&](unsigned i, unsigned j, unsigned k) {
+            const auto a = points[i], b = points[j], c = points[k];
+            const float area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
+            aa1::triangle_edge(a, b, c, area > 0 ? 1 : -1, clip, [&](aa1::Fragment f) {
+                plot(s, f.x, f.y, aa1_attr(attributes[i], attributes[j], f.t), static_cast<int>(f.coverage));
+            });
+        };
+        edge(order[0], order[1], order[2]);
+        edge(order[0], order[2], order[1]);
+        edge(order[1], order[2], order[0]);
+    }
+}
+
+'''
+
+[[files.edits]]
+before = '''
+    const float x1 = (static_cast<float>(v[1].x) - static_cast<float>(s.ofx)) / 16.0f, y1 = (static_cast<float>(v[1].y) - static_cast<float>(s.ofy)) / 16.0f;
+    Attr a = attr_of(s, v[0]), b = attr_of(s, v[1]);
+    if (!s.iip) a = Attr{b.r, b.g, b.b, b.a, a.s, a.t, a.q, a.f, a.z};
+    const int steps = static_cast<int>(std::max(std::fabs(x1 - x0), std::fabs(y1 - y0)));
+    for (int i = 0; i < std::max(steps, 1); ++i) {
+        const float t = steps ? static_cast<float>(i) / static_cast<float>(steps) : 0.0f;
+'''
+after = '''
+    const float x1 = (static_cast<float>(v[1].x) - static_cast<float>(s.ofx)) / 16.0f, y1 = (static_cast<float>(v[1].y) - static_cast<float>(s.ofy)) / 16.0f;
+    Attr a = attr_of(s, v[0]), b = attr_of(s, v[1]);
+    if (!s.iip) a = Attr{b.r, b.g, b.b, b.a, a.s, a.t, a.q, a.f, a.z};
+    if (s.aa1) {
+        aa1::line({x0, y0}, {x1, y1}, {s.scax0, s.scay0, s.scax1, s.scay1}, [&](aa1::Fragment f) {
+            plot(s, f.x, f.y, aa1_attr(a, b, f.t), static_cast<int>(f.coverage));
+        });
+        return;
+    }
+    const int steps = static_cast<int>(std::max(std::fabs(x1 - x0), std::fabs(y1 - y0)));
+    for (int i = 0; i < std::max(steps, 1); ++i) {
+        const float t = steps ? static_cast<float>(i) / static_cast<float>(steps) : 0.0f;
+'''
+
+[[files]]
+path = "gpu/gpu.cpp"
+before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
+after_sha256 = "68a063d653c37deeea86a7658dced0b3489dc8e5f4bb2ce64bf9b914a9582c81"
+
+[[files.edits]]
+before = '''
+#include <unordered_map>
+
+extern const char kGsShader[];
+extern const char kBlitShader[];
+
+namespace ps2::gs {
+'''
+after = '''
+#include <unordered_map>
+
+extern const char kGsShader[];
+extern const char kGsAA1Shader[];
+extern const char kBlitShader[];
+
+namespace ps2::gs {
+'''
+
+[[files.edits]]
+before = '''
+
+namespace {
+
+enum Pipeline { kUpload, kCopyRead, kCopyWrite, kLoadClut, kDisplay, kRaster, kResolve, kSnapshot, kDecode, kPipelines };
+const char *const kEntryPoints[kPipelines] = {"upload", "copy_read", "copy_write", "load_clut", "display", "raster", "resolve", "snapshot", "decode"};
+
+constexpr std::uint32_t kParamStride = 256;
+constexpr std::uint32_t kClutSlots = 2048;
+'''
+after = '''
+
+namespace {
+
+enum Pipeline { kUpload, kCopyRead, kCopyWrite, kLoadClut, kDisplay, kRaster, kRasterAA1, kResolve, kSnapshot, kDecode, kPipelines };
+const char *const kEntryPoints[kPipelines] = {"upload", "copy_read", "copy_write", "load_clut", "display", "raster", "raster", "resolve", "snapshot", "decode"};
+
+constexpr std::uint32_t kParamStride = 256;
+constexpr std::uint32_t kClutSlots = 2048;
+'''
+
+[[files.edits]]
+before = '''
+    std::uint64_t key = ~0ull;
+    int minx = 1 << 30, miny = 1 << 30, maxx = -1, maxy = -1;
+    std::uint32_t fbp = 0, fbw = 0, fpsm = 0, zbp = 0, zpsm = 0;
+    bool zte = false, zwrite = false;
+    std::uint32_t texflushes = 0;
+    int rx0 = 0, ry0 = 0, rx1 = -2, ry1 = -2;
+    Range fb_range, z_range;
+'''
+after = '''
+    std::uint64_t key = ~0ull;
+    int minx = 1 << 30, miny = 1 << 30, maxx = -1, maxy = -1;
+    std::uint32_t fbp = 0, fbw = 0, fpsm = 0, zbp = 0, zpsm = 0;
+    bool zte = false, zwrite = false, aa1 = false;
+    std::uint32_t texflushes = 0;
+    int rx0 = 0, ry0 = 0, rx1 = -2, ry1 = -2;
+    Range fb_range, z_range;
+'''
+
+[[files.edits]]
+before = '''
+    const std::uint32_t snapshot = snapshot_batch(prims, snapshot_lo, snapshot_hi, snapshot_stride, snapshot_run);
+    const std::uint32_t param = push_params({tile_offset, prim_offset, setup_offset, tiles, list_offset, snapshot_lo, snapshot_hi, snapshot_stride, snapshot_run});
+    note_raster(prims, tiles, total, snapshot);
+    g_commands.push_back({kRaster, std::min(tiles, 1024u), (tiles + 1023) / 1024, param});
+    mark_rendered(pages(b.fbp, b.fbw, b.fpsm, b.minx, b.miny, b.maxx, b.maxy));
+    if (b.zwrite) mark_rendered(pages(b.zbp, b.fbw, b.zpsm, b.minx, b.miny, b.maxx, b.maxy));
+    b.prims.clear();
+'''
+after = '''
+    const std::uint32_t snapshot = snapshot_batch(prims, snapshot_lo, snapshot_hi, snapshot_stride, snapshot_run);
+    const std::uint32_t param = push_params({tile_offset, prim_offset, setup_offset, tiles, list_offset, snapshot_lo, snapshot_hi, snapshot_stride, snapshot_run});
+    note_raster(prims, tiles, total, snapshot);
+    g_commands.push_back({b.aa1 ? kRasterAA1 : kRaster, std::min(tiles, 1024u), (tiles + 1023) / 1024, param});
+    mark_rendered(pages(b.fbp, b.fbw, b.fpsm, b.minx, b.miny, b.maxx, b.maxy));
+    if (b.zwrite) mark_rendered(pages(b.zbp, b.fbw, b.zpsm, b.minx, b.miny, b.maxx, b.maxy));
+    b.prims.clear();
+'''
+
+[[files.edits]]
+before = '''
+std::uint32_t make_setup(const State &st, std::uint64_t attr, std::uint32_t *w) {
+    const Context &c = st.ctx[(attr >> 9) & 1u];
+    std::uint32_t flags = 0;
+    if (attr & 0x8u) flags |= 1u;
+    if (attr & 0x10u) flags |= 2u;
+    if (attr & 0x20u) flags |= 4u;
+'''
+after = '''
+std::uint32_t make_setup(const State &st, std::uint64_t attr, std::uint32_t *w) {
+    const Context &c = st.ctx[(attr >> 9) & 1u];
+    std::uint32_t flags = 0;
+    if ((attr & 0x80u) && (attr & 7u) >= 1u && (attr & 7u) <= 5u) flags |= 65536u;
+    if (attr & 0x8u) flags |= 1u;
+    if (attr & 0x10u) flags |= 2u;
+    if (attr & 0x20u) flags |= 4u;
+'''
+
+[[files.edits]]
+before = '''
+    WGPUShaderModuleDescriptor md = WGPU_SHADER_MODULE_DESCRIPTOR_INIT;
+    md.nextInChain = &source.chain;
+    WGPUShaderModule module = wgpuDeviceCreateShaderModule(g_device, &md);
+    for (int i = 0; i < kPipelines; ++i) {
+        WGPUComputePipelineDescriptor cd = WGPU_COMPUTE_PIPELINE_DESCRIPTOR_INIT;
+        cd.layout = g_pipeline_layout;
+        cd.compute.module = module;
+        cd.compute.entryPoint = view(kEntryPoints[i]);
+        WGPUConstantEntry constant = WGPU_CONSTANT_ENTRY_INIT;
+        constant.key = view("SCALE");
+'''
+after = '''
+    WGPUShaderModuleDescriptor md = WGPU_SHADER_MODULE_DESCRIPTOR_INIT;
+    md.nextInChain = &source.chain;
+    WGPUShaderModule module = wgpuDeviceCreateShaderModule(g_device, &md);
+    source.code = view(kGsAA1Shader);
+    WGPUShaderModule aa1_module = wgpuDeviceCreateShaderModule(g_device, &md);
+    for (int i = 0; i < kPipelines; ++i) {
+        WGPUComputePipelineDescriptor cd = WGPU_COMPUTE_PIPELINE_DESCRIPTOR_INIT;
+        cd.layout = g_pipeline_layout;
+        cd.compute.module = i == kRasterAA1 ? aa1_module : module;
+        cd.compute.entryPoint = view(kEntryPoints[i]);
+        WGPUConstantEntry constant = WGPU_CONSTANT_ENTRY_INIT;
+        constant.key = view("SCALE");
+'''
+
+[[files.edits]]
+before = '''
+        if (!g_pipelines[i]) return false;
+    }
+    wgpuShaderModuleRelease(module);
+    ensure_capacity();
+    g_mode = m;
+    return true;
+'''
+after = '''
+        if (!g_pipelines[i]) return false;
+    }
+    wgpuShaderModuleRelease(module);
+    wgpuShaderModuleRelease(aa1_module);
+    ensure_capacity();
+    g_mode = m;
+    return true;
+'''
+
+[[files.edits]]
+before = '''
+        const float x0 = sx(v[0]), y0 = sy(v[0]), x1 = sx(v[1]), y1 = sy(v[1]), x2 = sx(v[2]), y2 = sy(v[2]);
+        const float area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+        if (area == 0.0f) return;
+        minx = std::max(scax0, first(std::min({x0, x1, x2})));
+        maxx = std::min(scax1, static_cast<int>(std::ceil(std::max({x0, x1, x2}))) - 1);
+        miny = std::max(scay0, first(std::min({y0, y1, y2})));
+        maxy = std::min(scay1, static_cast<int>(std::ceil(std::max({y0, y1, y2}))) - 1);
+        rec[1] = 0;
+        const float xy[6] = {x0, y0, x1, y1, x2, y2};
+        for (int i = 0; i < 6; ++i) rec[4 + i] = f2u(xy[i]);
+'''
+after = '''
+        const float x0 = sx(v[0]), y0 = sy(v[0]), x1 = sx(v[1]), y1 = sy(v[1]), x2 = sx(v[2]), y2 = sy(v[2]);
+        const float area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+        if (area == 0.0f) return;
+        // AA1 fringe is a GS pixel wide, independent of the internal scale.
+        const bool aa1 = (attr & 0x80u) != 0;
+        const float fringe = aa1 ? 1.0f : 0.0f;
+        minx = std::max(scax0, aa1 ? static_cast<int>(std::floor(std::min({x0, x1, x2}) - fringe)) : first(std::min({x0, x1, x2})));
+        maxx = std::min(scax1, aa1 ? static_cast<int>(std::floor(std::max({x0, x1, x2}) + fringe)) : static_cast<int>(std::ceil(std::max({x0, x1, x2}))) - 1);
+        miny = std::max(scay0, aa1 ? static_cast<int>(std::floor(std::min({y0, y1, y2}) - fringe)) : first(std::min({y0, y1, y2})));
+        maxy = std::min(scay1, aa1 ? static_cast<int>(std::floor(std::max({y0, y1, y2}) + fringe)) : static_cast<int>(std::ceil(std::max({y0, y1, y2}))) - 1);
+        rec[1] = 0;
+        const float xy[6] = {x0, y0, x1, y1, x2, y2};
+        for (int i = 0; i < 6; ++i) rec[4 + i] = f2u(xy[i]);
+'''
+
+[[files.edits]]
+before = '''
+            return gx > 0.0f || (gx == 0.0f && gy > 0.0f);
+        };
+        rec[27] = (inclusive(x1, y1, x2, y2) ? 1u : 0u) | (inclusive(x2, y2, x0, y0) ? 2u : 0u) | (inclusive(x0, y0, x1, y1) ? 4u : 0u);
+        for (int i = 0; i < 3; ++i) attrs(rec, i, v[i], fst, iip ? nullptr : &v[2]);
+        rec[24] = v[0].z;
+        rec[25] = f2u(static_cast<float>(static_cast<std::int64_t>(v[1].z) - static_cast<std::int64_t>(v[0].z)));
+'''
+after = '''
+            return gx > 0.0f || (gx == 0.0f && gy > 0.0f);
+        };
+        rec[27] = (inclusive(x1, y1, x2, y2) ? 1u : 0u) | (inclusive(x2, y2, x0, y0) ? 2u : 0u) | (inclusive(x0, y0, x1, y1) ? 4u : 0u);
+        if (aa1) rec[27] |= 8u;
+        for (int i = 0; i < 3; ++i) attrs(rec, i, v[i], fst, iip ? nullptr : &v[2]);
+        rec[24] = v[0].z;
+        rec[25] = f2u(static_cast<float>(static_cast<std::int64_t>(v[1].z) - static_cast<std::int64_t>(v[0].z)));
+'''
+
+[[files.edits]]
+before = '''
+        miny = std::max(scay0, static_cast<int>(std::floor(std::min(y0, y1))) - 1);
+        maxy = std::min(scay1, static_cast<int>(std::ceil(std::max(y0, y1))) + 1);
+        rec[1] = 2;
+        rec[4] = f2u(x0);
+        rec[5] = f2u(y0);
+        rec[6] = f2u(x1);
+'''
+after = '''
+        miny = std::max(scay0, static_cast<int>(std::floor(std::min(y0, y1))) - 1);
+        maxy = std::min(scay1, static_cast<int>(std::ceil(std::max(y0, y1))) + 1);
+        rec[1] = 2;
+        if (attr & 0x80u) rec[27] |= 8u;
+        rec[4] = f2u(x0);
+        rec[5] = f2u(y0);
+        rec[6] = f2u(x1);
+'''
+
+[[files.edits]]
+before = '''
+    if (minx > maxx || miny > maxy) return;
+
+    Batch &b = g_batch;
+    const bool zte = flags & 512u;
+    const std::uint64_t key = cache.key;
+    if (b.key != ~0ull && b.key != key) emit_all();
+'''
+after = '''
+    if (minx > maxx || miny > maxy) return;
+
+    Batch &b = g_batch;
+    const bool aa1 = (rec[27] & 8u) != 0;
+    if (!b.prims.empty() && b.aa1 != aa1) emit_all();
+    const bool zte = flags & 512u;
+    const std::uint64_t key = cache.key;
+    if (b.key != ~0ull && b.key != key) emit_all();
+'''
+
+[[files.edits]]
+before = '''
+        }
+    }
+    if (b.prims.empty()) {
+        b.texflushes = g_texflushes;
+        b.key = key;
+        b.fbp = setup[1];
+'''
+after = '''
+        }
+    }
+    if (b.prims.empty()) {
+        b.aa1 = aa1;
+        b.texflushes = g_texflushes;
+        b.key = key;
+        b.fbp = setup[1];
+'''
+
+[[files.edits]]
+before = '''
+    if (st.status != WGPUSurfaceGetCurrentTextureStatus_SuccessOptimal && st.status != WGPUSurfaceGetCurrentTextureStatus_SuccessSuboptimal) {
+        if (st.texture) wgpuTextureRelease(st.texture);
+        submit();
+        configure_surface();
+        return true;
+    }
+'''
+after = '''
+    if (st.status != WGPUSurfaceGetCurrentTextureStatus_SuccessOptimal && st.status != WGPUSurfaceGetCurrentTextureStatus_SuccessSuboptimal) {
+        if (st.texture) wgpuTextureRelease(st.texture);
+        submit();
+        // A transient acquisition failure does not invalidate the surface.
+        if (st.status == WGPUSurfaceGetCurrentTextureStatus_Timeout) return true;
+#ifndef __EMSCRIPTEN__
+        if (static_cast<std::uint32_t>(st.status) == static_cast<std::uint32_t>(WGPUSurfaceGetCurrentTextureStatus_Occluded)) return true;
+#endif
+        configure_surface();
+        return true;
+    }
+'''
+
+[[files]]
+path = "gpu/gs.wgsl"
+before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
+after_sha256 = "ce654ff9c1c3668a004fa1b147b05c1e2384c011a68d50c6dc6d4b2d5acf34a9"
+
+[[files.edits]]
+before = '''
+        let fr = i32(s.fogcol & 0xFFu);
+        let fg = i32((s.fogcol >> 8u) & 0xFFu);
+        let fb = i32((s.fogcol >> 16u) & 0xFFu);
+        r = (f * r + (255 - f) * fr) >> 8u;
+        g = (f * g + (255 - f) * fg) >> 8u;
+        b = (f * b + (255 - f) * fb) >> 8u;
+    }
+
+    var write_fb = true;
+'''
+after = '''
+        let fr = i32(s.fogcol & 0xFFu);
+        let fg = i32((s.fogcol >> 8u) & 0xFFu);
+        let fb = i32((s.fogcol >> 16u) & 0xFFu);
+        r = (f * r + (256 - f) * fr) >> 8u;
+        g = (f * g + (256 - f) * fg) >> 8u;
+        b = (f * b + (256 - f) * fb) >> 8u;
+    }
+
+    var write_fb = true;
+'''
+
+[[files.edits]]
+before = '''
+                return;
+            }
+            let w2 = 1.0 - w0 - w1;
+            let c = vertex_attr(p, 0u) * w0 + vertex_attr(p, 1u) * w1 + vertex_attr(p, 2u) * w2;
+            let t = vertex_tex(p, 0u) * w0 + vertex_tex(p, 1u) * w1 + vertex_tex(p, 2u) * w2;
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, z_at(p, fat(p + 25u) * w1 + fat(p + 26u) * w2));
+        }
+        case 1u {
+'''
+after = '''
+                return;
+            }
+            let w2 = 1.0 - w0 - w1;
+            let c = vertex_attr(p, 0u) + (vertex_attr(p, 1u) - vertex_attr(p, 0u)) * w1 + (vertex_attr(p, 2u) - vertex_attr(p, 0u)) * w2;
+            let t = vertex_tex(p, 0u) + (vertex_tex(p, 1u) - vertex_tex(p, 0u)) * w1 + (vertex_tex(p, 2u) - vertex_tex(p, 0u)) * w2;
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, z_at(p, fat(p + 25u) * w1 + fat(p + 26u) * w2));
+        }
+        case 1u {
+'''
+
+[[files]]
+path = "gpu/gs.wgsl"
+output = "gpu/gs_aa1.wgsl"
+before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
+after_sha256 = "ff54eaf06baf316583b7d07a60b1159051dfd68cfd19d9fb60bd4b8e2123f5b8"
+
+[[files.edits]]
+before = '''
+    z: u32,
+}
+
+fn plot(s: Setup, x: i32, y: i32, k: u32, at: Attr) {
+    if (x < s.scax0 || x > s.scax1 || y < s.scay0 || y > s.scay1) {
+        return;
+    }
+'''
+after = '''
+    z: u32,
+}
+
+fn plot(s: Setup, x: i32, y: i32, k: u32, at: Attr, coverage: i32) {
+    if (x < s.scax0 || x > s.scax1 || y < s.scay0 || y > s.scay1) {
+        return;
+    }
+'''
+
+[[files.edits]]
+before = '''
+        let fr = i32(s.fogcol & 0xFFu);
+        let fg = i32((s.fogcol >> 8u) & 0xFFu);
+        let fb = i32((s.fogcol >> 16u) & 0xFFu);
+        r = (f * r + (255 - f) * fr) >> 8u;
+        g = (f * g + (255 - f) * fg) >> 8u;
+        b = (f * b + (255 - f) * fb) >> 8u;
+    }
+
+    var write_fb = true;
+    var write_z = !has(s, F_ZMSK);
+    var write_alpha = true;
+    if (has(s, F_ATE)) {
+        let av = u32(a);
+'''
+after = '''
+        let fr = i32(s.fogcol & 0xFFu);
+        let fg = i32((s.fogcol >> 8u) & 0xFFu);
+        let fb = i32((s.fogcol >> 16u) & 0xFFu);
+        r = (f * r + (256 - f) * fr) >> 8u;
+        g = (f * g + (256 - f) * fg) >> 8u;
+        b = (f * b + (256 - f) * fb) >> 8u;
+    }
+
+    if (has(s, F_AA1) && (!has(s, F_ABE) || a == 128)) { a = select(coverage, 128, coverage < 0); }
+    var write_fb = true;
+    var write_z = !has(s, F_ZMSK) && coverage < 0;
+    var write_alpha = true;
+    if (has(s, F_ATE)) {
+        let av = u32(a);
+'''
+
+[[files.edits]]
+before = '''
+
+    if (write_fb) {
+        let colclamp = has(s, F_COLCLAMP);
+        if (has(s, F_ABE) && (!has(s, F_PABE) || (a & 0x80) != 0)) {
+            if (!have_dst) {
+                dst = read_frame(s, fl, k);
+            }
+'''
+after = '''
+
+    if (write_fb) {
+        let colclamp = has(s, F_COLCLAMP);
+        if ((has(s, F_ABE) || has(s, F_AA1)) && (!has(s, F_PABE) || (a & 0x80) != 0)) {
+            if (!have_dst) {
+                dst = read_frame(s, fl, k);
+            }
+'''
+
+[[files.edits]]
+before = '''
+    return w > 0.0 || (w == 0.0 && inclusive != 0u);
+}
+
+fn shade_at(p: u32, s: Setup, x: i32, y: i32, k: u32, px: f32, py: f32) {
+    let kind = data[p + 1u];
+    var at: Attr;
+    switch kind {
+'''
+after = '''
+    return w > 0.0 || (w == 0.0 && inclusive != 0u);
+}
+
+const F_AA1: u32 = 65536u;
+
+struct AA1Fragment { valid: bool, coverage: i32, t: f32 };
+
+fn aa1_fixed(p: vec2<f32>) -> vec2<i32> { return vec2<i32>(round(p * 16.0)); }
+fn aa1_in(a: vec2<f32>, b: vec2<f32>, orientation: i32, p: vec2<i32>) -> bool {
+    let av = aa1_fixed(a);
+    let d = aa1_fixed(b) - av;
+    let v = p * 16 - av;
+    let e = (d.x * v.y - d.y * v.x) * orientation;
+    let inclusive = -d.y * orientation > 0 || (d.y == 0 && d.x * orientation > 0);
+    return e > 0 || (e == 0 && inclusive);
+}
+fn aa1_project(a: vec2<f32>, b: vec2<f32>, horizontal: bool, driver: i32) -> vec3<f32> {
+    let av = aa1_fixed(a);
+    let bv = aa1_fixed(b);
+    let start = select(av.y, av.x, horizontal);
+    let delta = select(bv.y - av.y, bv.x - av.x, horizontal);
+    let value = select(av.x, av.y, horizontal);
+    let dv = select(bv.x - av.x, bv.y - av.y, horizontal);
+    let direction = select(-1, 1, delta > 0);
+    let denominator = abs(delta) * 16;
+    let numerator = value * abs(delta) + dv * (driver * 16 - start) * direction;
+    var low = numerator / denominator;
+    if (numerator % denominator < 0) { low -= 1; }
+    let near = low + select(0, 1, 2 * (numerator - low * denominator) >= denominator);
+    return vec3<f32>(f32(near), f32(numerator - near * denominator) / f32(denominator), f32(driver * 16 - start) / f32(delta));
+}
+fn aa1_triangle_fragment(a: vec2<f32>, b: vec2<f32>, c: vec2<f32>, p: vec2<i32>) -> AA1Fragment {
+    let delta = b - a;
+    if (all(delta == vec2<f32>(0.0))) { return AA1Fragment(false, 0, 0.0); }
+    let area = delta.x * (c.y - a.y) - delta.y * (c.x - a.x);
+    let orientation = select(-1, 1, area > 0.0);
+    let horizontal = abs(delta.x) >= abs(delta.y);
+    let av = aa1_fixed(a);
+    let dv = aa1_fixed(b) - av;
+    let relative = p * 16 - av;
+    let signed_edge = (dv.x * relative.y - dv.y * relative.x) * orientation;
+    let lo = vec2<i32>(i32(floor(min(a.x, b.x))), i32(ceil(min(a.y, b.y) - 1.0)));
+    let hi = vec2<i32>(i32(ceil(max(a.x, b.x))), i32(floor(max(a.y, b.y) + 1.0)));
+    if (signed_edge > 0 || signed_edge < -max(abs(dv.x), abs(dv.y)) * 16 || any(p < lo) || any(p > hi) ||
+        !aa1_in(b, c, orientation, p) || !aa1_in(c, a, orientation, p)) { return AA1Fragment(false, 0, 0.0); }
+    let driver = select(p.y, p.x, horizontal);
+    let projected = aa1_project(a, b, horizontal, driver);
+    let near = i32(projected.x);
+    let d = projected.y;
+    let top_left = -delta.y * f32(orientation) > 0.0 || (delta.y == 0.0 && delta.x * f32(orientation) > 0.0);
+    let negative = select(delta.y * f32(orientation) < 0.0, delta.x * f32(orientation) > 0.0, horizontal);
+    var dependent: i32;
+    var cov: f32;
+    if (d > 0.0) { dependent = near + select(1, 0, negative); cov = select(d, 1.0 - d, negative); }
+    else if (d < 0.0) { dependent = near - select(0, 1, negative); cov = select(1.0 + d, -d, negative); }
+    else { dependent = near + select(0, select(1, -1, negative), top_left); cov = select(1.0, 0.0, top_left); }
+    let hit = dependent == select(p.x, p.y, horizontal);
+    // Coverage is a 16-bit fraction converted to the GS's seven-bit edge alpha.
+    return AA1Fragment(hit, clamp(i32(cov * 65535.0), 0, 65535) >> 9, projected.z);
+}
+fn aa1_diamond_exit(p: vec2<f32>, horizontal: bool, direction: i32) -> bool {
+    let f = p - floor(p + vec2<f32>(0.5));
+    let distance = abs(f.x) + abs(f.y);
+    let main = select(f.y, f.x, horizontal);
+    let secondary = select(f.x, f.y, horizontal);
+    return main * f32(direction) > 0.0 && (distance > 0.5 || (distance == 0.5 && secondary >= 0.0));
+}
+fn aa1_line_fragment(a: vec2<f32>, b: vec2<f32>, p: vec2<i32>) -> AA1Fragment {
+    let delta = b - a;
+    if (all(delta == vec2<f32>(0.0))) { return AA1Fragment(false, 0, 0.0); }
+    let horizontal = abs(delta.x) >= abs(delta.y);
+    let direction = select(-1, 1, select(delta.y, delta.x, horizontal) >= 0.0);
+    let first = i32(floor(select(a.y, a.x, horizontal) + 0.5)) + select(0, direction, aa1_diamond_exit(a, horizontal, direction));
+    let last = i32(floor(select(b.y, b.x, horizontal) + 0.5)) - select(direction, 0, aa1_diamond_exit(b, horizontal, direction));
+    let driver = select(p.y, p.x, horizontal);
+    if ((driver - first) * direction < 0 || (driver - last) * direction > 0) { return AA1Fragment(false, 0, 0.0); }
+    let projected = aa1_project(a, b, horizontal, driver);
+    let dependent = select(p.x, p.y, horizontal);
+    let near = i32(projected.x);
+    let adjacent = near + select(-1, 1, projected.y >= 0.0);
+    let fraction = clamp(i32(65535.0 * abs(projected.y)), 0, 65535);
+    let cov = select(65535 - fraction, fraction, dependent == adjacent) >> 9;
+    return AA1Fragment(dependent == near || dependent == adjacent, cov, projected.z);
+}
+fn aa1_z_delta(p: u32, index: u32) -> f32 {
+    if (index == 0u) { return 0.0; }
+    return fat(p + 24u + index);
+}
+fn aa1_edge_attr(p: u32, i: u32, j: u32, t: f32) -> Attr {
+    let a = vertex_attr(p, i);
+    let b = vertex_attr(p, j);
+    let color = clamp(a + (b - a) * t, vec4<f32>(0.0), vec4<f32>(255.0));
+    let ta = vertex_tex(p, i);
+    let tb = vertex_tex(p, j);
+    let tex = ta + (tb - ta) * t;
+    let z0 = aa1_z_delta(p, i);
+    let z1 = aa1_z_delta(p, j);
+    return Attr(color.x, color.y, color.z, color.w, tex.x, tex.y, tex.z, clamp(tex.w, 0.0, 255.0), z_at(p, z0 + (z1 - z0) * t));
+}
+// Upscaling is an enhancement: keep every native-grid sample exact and
+// evaluate a one-GS-pixel edge band between those samples.
+fn aa1_in_fractional(a: vec2<f32>, b: vec2<f32>, orientation: f32, p: vec2<f32>) -> bool {
+    let d = b - a;
+    let v = p - a;
+    let e = (d.x * v.y - d.y * v.x) * orientation;
+    let inclusive = -d.y * orientation > 0.0 || (d.y == 0.0 && d.x * orientation > 0.0);
+    return e > 0.0 || (e == 0.0 && inclusive);
+}
+fn aa1_triangle_fractional(a: vec2<f32>, b: vec2<f32>, c: vec2<f32>, p: vec2<f32>) -> AA1Fragment {
+    let d = b - a;
+    let major = max(abs(d.x), abs(d.y));
+    if (major == 0.0) { return AA1Fragment(false, 0, 0.0); }
+    let area = d.x * (c.y - a.y) - d.y * (c.x - a.x);
+    let orientation = select(-1.0, 1.0, area > 0.0);
+    let v = p - a;
+    let edge = (d.x * v.y - d.y * v.x) * orientation;
+    let inclusive = -d.y * orientation > 0.0 || (d.y == 0.0 && d.x * orientation > 0.0);
+    if (edge > 0.0 || (edge == 0.0 && inclusive) || edge < -major ||
+        !aa1_in_fractional(b, c, orientation, p) || !aa1_in_fractional(c, a, orientation, p)) {
+        return AA1Fragment(false, 0, 0.0);
+    }
+    let horizontal = abs(d.x) >= abs(d.y);
+    let t = select(v.y / select(1.0, d.y, d.y != 0.0), v.x / select(1.0, d.x, d.x != 0.0), horizontal);
+    return AA1Fragment(true, clamp(i32((1.0 + edge / major) * 65535.0), 0, 65535) >> 9, t);
+}
+fn aa1_line_fractional(a: vec2<f32>, b: vec2<f32>, p: vec2<f32>) -> AA1Fragment {
+    let d = b - a;
+    if (all(d == vec2<f32>(0.0))) { return AA1Fragment(false, 0, 0.0); }
+    let horizontal = abs(d.x) >= abs(d.y);
+    let direction = select(-1, 1, select(d.y, d.x, horizontal) >= 0.0);
+    let first = i32(floor(select(a.y, a.x, horizontal) + 0.5)) + select(0, direction, aa1_diamond_exit(a, horizontal, direction));
+    let last = i32(floor(select(b.y, b.x, horizontal) + 0.5)) - select(direction, 0, aa1_diamond_exit(b, horizontal, direction));
+    let driver = select(p.y, p.x, horizontal);
+    if (first * direction > last * direction || driver < f32(min(first, last)) - 0.5 || driver >= f32(max(first, last)) + 0.5) {
+        return AA1Fragment(false, 0, 0.0);
+    }
+    let start = select(a.y, a.x, horizontal);
+    let delta = select(d.y, d.x, horizontal);
+    let t = (driver - start) / delta;
+    let dependent = select(a.x + d.x * t, a.y + d.y * t, horizontal);
+    let distance = abs(select(p.x, p.y, horizontal) - dependent);
+    return AA1Fragment(distance <= 1.0, clamp(i32((1.0 - distance) * 65535.0), 0, 65535) >> 9, t);
+}
+
+fn shade_aa1(p: u32, s: Setup, x: i32, y: i32, k: u32, px: f32, py: f32) {
+    let kind = data[p + 1u];
+    let pos = vec2<i32>(x, y);
+    let position = vec2<f32>(px, py);
+    let native_sample = all(position == vec2<f32>(f32(x), f32(y)));
+    let a = vec2<f32>(fat(p + 4u), fat(p + 5u));
+    let b = vec2<f32>(fat(p + 6u), fat(p + 7u));
+    if (kind == 2u) {
+        var f: AA1Fragment;
+        if (native_sample) { f = aa1_line_fragment(a, b, pos); } else { f = aa1_line_fractional(a, b, position); }
+        if (f.valid) { plot(s, x, y, k, aa1_edge_attr(p, 0u, 1u, f.t), f.coverage); }
+        return;
+    }
+    let c = vec2<f32>(fat(p + 8u), fat(p + 9u));
+    let at = position;
+    let inv = fat(p + 10u);
+    let w0 = ((b.x - at.x) * (c.y - at.y) - (c.x - at.x) * (b.y - at.y)) * inv;
+    let w1 = ((c.x - at.x) * (a.y - at.y) - (a.x - at.x) * (c.y - at.y)) * inv;
+    let e2 = ((a.x - at.x) * (b.y - at.y) - (b.x - at.x) * (a.y - at.y)) * inv;
+    let bits = data[p + 27u];
+    if (edge_in(w0, bits & 1u) && edge_in(w1, bits & 2u) && edge_in(e2, bits & 4u)) {
+        let w2 = 1.0 - w0 - w1;
+        var color = vertex_attr(p, 0u) + (vertex_attr(p, 1u) - vertex_attr(p, 0u)) * w1 + (vertex_attr(p, 2u) - vertex_attr(p, 0u)) * w2;
+        if (!has(s, F_IIP)) { color = vertex_attr(p, 2u); }
+        let tex = vertex_tex(p, 0u) + (vertex_tex(p, 1u) - vertex_tex(p, 0u)) * w1 + (vertex_tex(p, 2u) - vertex_tex(p, 0u)) * w2;
+        let value = Attr(color.x, color.y, color.z, color.w, tex.x, tex.y, tex.z, tex.w, z_at(p, fat(p + 25u) * w1 + fat(p + 26u) * w2));
+        plot(s, x, y, k, value, -1);
+        return; // An AA1 edge is outside the covered interior.
+    }
+    let vertices = array<vec2<f32>, 3>(a, b, c);
+    var order = array<u32, 3>(0u, 1u, 2u);
+    for (var sorting_step = 0u; sorting_step < 2u; sorting_step += 1u) {
+        for (var j = 0u; j < 2u - sorting_step; j += 1u) {
+            if (vertices[order[j]].y > vertices[order[j + 1u]].y) {
+                let swap = order[j]; order[j] = order[j + 1u]; order[j + 1u] = swap;
+            }
+        }
+    }
+    for (var edge = 0u; edge < 3u; edge += 1u) {
+        var i = order[0]; var j = order[1]; var q = order[2];
+        if (edge == 1u) { j = order[2]; q = order[1]; }
+        if (edge == 2u) { i = order[1]; j = order[2]; q = order[0]; }
+        var f: AA1Fragment;
+        if (native_sample) { f = aa1_triangle_fragment(vertices[i], vertices[j], vertices[q], pos); }
+        else { f = aa1_triangle_fractional(vertices[i], vertices[j], vertices[q], position); }
+        if (f.valid) { plot(s, x, y, k, aa1_edge_attr(p, i, j, f.t), f.coverage); }
+    }
+}
+
+fn shade_at(p: u32, s: Setup, x: i32, y: i32, k: u32, px: f32, py: f32) {
+    if (has(s, F_AA1)) { shade_aa1(p, s, x, y, k, px, py); return; }
+    let kind = data[p + 1u];
+    var at: Attr;
+    switch kind {
+'''
+
+[[files.edits]]
+before = '''
+                return;
+            }
+            let w2 = 1.0 - w0 - w1;
+            let c = vertex_attr(p, 0u) * w0 + vertex_attr(p, 1u) * w1 + vertex_attr(p, 2u) * w2;
+            let t = vertex_tex(p, 0u) * w0 + vertex_tex(p, 1u) * w1 + vertex_tex(p, 2u) * w2;
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, z_at(p, fat(p + 25u) * w1 + fat(p + 26u) * w2));
+        }
+        case 1u {
+'''
+after = '''
+                return;
+            }
+            let w2 = 1.0 - w0 - w1;
+            let c = vertex_attr(p, 0u) + (vertex_attr(p, 1u) - vertex_attr(p, 0u)) * w1 + (vertex_attr(p, 2u) - vertex_attr(p, 0u)) * w2;
+            let t = vertex_tex(p, 0u) + (vertex_tex(p, 1u) - vertex_tex(p, 0u)) * w1 + (vertex_tex(p, 2u) - vertex_tex(p, 0u)) * w2;
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, z_at(p, fat(p + 25u) * w1 + fat(p + 26u) * w2));
+        }
+        case 1u {
+'''
+
+[[files.edits]]
+before = '''
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, data[p + 24u]);
+        }
+    }
+    plot(s, x, y, k, at);
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, data[p + 24u]);
+        }
+    }
+    plot(s, x, y, k, at, -1);
+}
+
+@compute @workgroup_size(64)
+'''
