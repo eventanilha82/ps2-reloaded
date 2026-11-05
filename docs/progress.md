@@ -371,3 +371,43 @@ refresh/VU incremental. Runner local atualizado para
 157 fontes e 157 objetos EE/VU mantiveram tamanho/mtime e backup foi guardado.
 O diretório persistente real continuava vazio. Campanha e ciclo real de save
 point continuam pendentes; regressão de armazenamento não os substitui.
+
+### Fontes das orientações e apresentação HiDPI — 5/11
+
+Usuário confirmou áudio limpo nos dois trechos curtos de combate e som
+aparentemente correto na sessão livre. A observação visual foi delimitada:
+qualidade/suavização das letras de mensagens e tutoriais, sem relação com
+ausência dos símbolos X/O.
+
+Quatro campos da mesma cena GS foram reproduzidos no PCSX2 oficial v2.8.2,
+software em 1×. O recorder privado foi corrigido para preservar Q e usar
+32 bits em UV/FOG do GSVertex. A hipótese de diferença no layout de VRAM
+não se confirmou: importação direta corrigida e transferência lógica
+PSMCT32 convergiram. Teste próprio de textura/sprite calibrou o replay.
+Imagens anteriores inválidas foram excluídas dos resultados. No campo
+equivalente, erro médio da região das letras: 1,58 nível por canal em 255.
+Não é boot independente nem prova de fidelidade total ou hardware PS2.
+
+O monitor usa backing 2×; a janela 960×720 apresenta em 1.920×1.440.
+O filtro upstream conserva interiores de pixels ampliados, realçando degraus.
+O padrão PCSX2 BilinearSmooth usa reconstrução suave. C13 altera somente
+essa amostragem no blit existente. Raster interno 512×448 e SHA do frame
+9.902 são preservados, sem máscara de fonte ou alteração do jogo/atlas.
+
+Sete casos Metal comparam o shader com um sampler linear do hardware:
+identidade exata, escalas inteiras/fracionárias, redução, proporções e clamp.
+Base passa identidade e falha em 2×; fix passa todos. Um buffer de teste sem
+COPY_DST foi corrigido antes da comparação registrada. No mesmo tutorial
+ampliado, 95.418 pixels da área de orientações excediam tolerância de um nível
+com o filtro anterior; zero com o novo. Relatório:
+[font-presentation.md](font-presentation.md), `evidence/font-presentation.json`.
+
+Check normal e integração sintética completa com Metal passaram, incluindo
+AA1, áudio, cards, refresh e VU incremental. Runner atualizado para
+`1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1`.
+Backup mantido; 157 fontes e 157 objetos EE/VU preservaram tamanho/mtime.
+Diretório persistente real continuava vazio. A sessão livre anterior permanece
+em outra cópia do executável; o ciclo de save point segue pendente.
+
+C12 foi publicado no branch privado e [PR 1](https://github.com/eventanilha82/ps2-reloaded/pull/1),
+com CI aprovado. C13 fica num branch separado sobre C12 para revisão própria.

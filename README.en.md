@@ -143,6 +143,8 @@ against PCSX2/PS2 hardware remains pending.
 Eight additional real-SIO2/filesystem cases cover card persistence, reopening,
 partial writes, retry and shutdown. See [memory cards](docs/en/memory-cards.md);
 the actual game save-point cycle is a separate validation.
+With `--gpu`, seven cases compare smooth presentation against fixed-function
+linear sampling. See the [native-scale tutorial comparison](docs/en/font-presentation.md).
 
 Use focused Conventional Commits, branches named `codex/...` and pull requests
 into `main`. The workflow and checks are described in [CONTRIBUTING](CONTRIBUTING.md).

@@ -70,6 +70,14 @@ Eight storage cases passed; a fresh 1,800-frame combat clip consumed all
 1,440,000 stereo frames without a PCM shortage. Save-point validation
 remains pending; [storage evidence and limits](memory-cards.md).
 
+Current C13 runner:
+`1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1`.
+Smooth HiDPI presentation preserves the 1× raster. Seven hardware-sampler
+cases and four-field PCSX2 SW replay completed; full GS fidelity remains
+unverified. User listening confirmed the earlier two short combat clips
+clean and current free-session sound apparently okay.
+[Method and limits](font-presentation.md).
+
 Full text/effect fidelity, long audio listening and sync, physical input,
 real save/load, campaign and internal 4K remain pending. Default is 1×;
 the backend currently limits scale to 3×. GoW I has no working adapter here.

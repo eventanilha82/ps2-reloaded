@@ -5,10 +5,10 @@
   "iso_unchanged": true,
   "host": "macos",
   "arch": "aarch64",
-  "runner": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793910377354540000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1793910377605269000/build/native-smoke/ps2run",
-  "runner_sha256": "ea215b6cd884cecc30214f7dcea7bae9c8b504f8f0edb1099ded1f9fd8d1e32e",
-  "build_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793910377354540000/project/.work/ps2recomp/vu-builds/smoke-1793910573451086000/compile.log",
-  "run_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793910377354540000/project/.work/ps2recomp/logs/smoke-1793910570132615000.log",
+  "runner": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793914541253027000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1793914541338013000/build/native-smoke/ps2run",
+  "runner_sha256": "9875db259dd6065560e7394dab22c1025ede6a7fe08a6126abf2da5e4b45f87f",
+  "build_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793914541253027000/project/.work/ps2recomp/vu-builds/smoke-1793914886230785000/compile.log",
+  "run_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793914541253027000/project/.work/ps2recomp/logs/smoke-1793914882952446000.log",
   "checks": [
     "taken branch delay slot",
     "branch-likely annulment",
@@ -48,5 +48,10 @@
     "truncated card refused without changes"
   ],
   "synthetic_gpu_required": true,
-  "gameplay_validated": false
+  "gameplay_validated": false,
+  "presentation_checks": [
+    "7 actual blit cases vs fixed-function linear sampler with --gpu",
+    "exact native pixel-center identity",
+    "integer/fractional scaling, downscale and clamp"
+  ]
 }

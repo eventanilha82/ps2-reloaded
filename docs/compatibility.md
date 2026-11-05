@@ -144,3 +144,13 @@ Uma nova rodada de combate de 1.800 frames consumiu todos os 1.440.000 frames
 estéreo sem falta de PCM. O save point real continua pendente; dados e limites
 em [memory-cards.md](memory-cards.md).
 
+## Fontes e apresentação C13
+
+Runner atual:
+`1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1`.
+Apresentação bilinear suave em HiDPI, com raster 1× preservado. Sete casos
+contra sampler do hardware e replay de quatro campos no PCSX2 SW concluídos;
+não equivalem a fidelidade completa do GS. O usuário confirmou áudio limpo
+nos dois trechos de combate anteriores e som aparentemente correto na sessão
+livre. [Método, números e limites](font-presentation.md).
+

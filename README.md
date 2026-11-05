@@ -163,6 +163,8 @@ quinze casos de recuperação de superfície com trabalho Metal real.
 Oito casos adicionais exercitam persistência do card pelo SIO2 real, incluindo
 escrita parcial, retry e fechamento. Método e limites em
 [memory cards](docs/memory-cards.md); o ciclo de save point real é separado.
+Sete casos com `--gpu` validam a apresentação bilinear suave contra um sampler
+do hardware. Comparação do tutorial em 1×: [fontes e apresentação](docs/font-presentation.md).
 
 ## Limitações e evidências
 

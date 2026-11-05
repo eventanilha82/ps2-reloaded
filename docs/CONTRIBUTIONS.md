@@ -183,3 +183,18 @@ pendente. Não cobre Windows, outros formatos, queda de energia ou kill no
 meio da gravação. Relatório: [memory-cards.md](memory-cards.md).
 Estado: rascunho local, nada enviado ao upstream.
 
+## C13 — Apresentação bilinear suave em escala interna nativa
+
+Alvo: `runtime/src/gs/gpu/blit.wgsl`. O blit endurecia o interior dos pixels
+ampliados; a janela HiDPI desta máquina apresenta 512×448 em 1.920×1.440.
+Aplicar reconstrução bilinear suave, conservando centros e clamp, como o
+padrão BilinearSmooth do PCSX2. É uma escolha geral de apresentação, sem
+detecção de fontes ou alteração dos dados/raster do jogo.
+
+Sete casos com Metal real comparam o shader com um sampler linear do hardware.
+O anterior passa na identidade e falha em 2×; o candidato passa em todos,
+tolerância de um nível. Replay independente de quatro campos no PCSX2 SW
+e comparação HiDPI do mesmo framebuffer estão em
+[font-presentation.md](font-presentation.md). Não certifica hardware PS2,
+todos os efeitos ou detalhe HD na fonte original. Rascunho não publicado.
+

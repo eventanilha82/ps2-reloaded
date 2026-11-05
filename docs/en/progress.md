@@ -35,12 +35,21 @@ Native synthetic integration with Metal also passed, including preservation
 of generated sources/objects and a save marker, tamper refusal and VU updates.
 
 Latest runner:
-`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`.
+`1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1`.
 Runtime refresh retained size/mtime for 157 game C++ sources and 157 objects,
 with a previous-runner backup. There was no real persistent card to compare.
 A full content-hash inventory blocked reading one source and was interrupted;
 the synthetic integration separately verifies source contents. The host I/O
 cause has not been established.
+
+The C13 update uses smooth bilinear presentation at native internal scale,
+matching the reference default on the observed 2× HiDPI display. Seven
+real-GPU cases pass against fixed-function linear sampling; same-scene PCSX2
+SW replay and actual HiDPI readback are documented in
+[font presentation](font-presentation.md). The internal tutorial hash stays
+unchanged. The user confirmed clean audio in the earlier two short combat
+clips and okay sound in the free session. Full synthetic Metal integration
+passed after C13; the free session still uses its separate previous-runner copy.
 
 Previous runner `08a9bc7b…` combat: 900 frames, 720,000 stereo PCM frames
 consumed, no shortage. Cinematic: frames 6,000→7,800, 1,440,032 stereo frames

@@ -19,9 +19,10 @@ PS2 Reloaded is an experimental native recompilation project. Start with the
 | AA1 behavior | [Implementation and limits](gs-aa1.md) | [Implementação e limites](../gs-aa1.md) |
 | GS queue | [macOS wakeups](gs-queue.md) | [Notificação no macOS](../gs-queue.md) |
 | Window cadence | [UI/GS/Metal](native-cadence.md) | [UI/GS/Metal](../native-cadence.md) |
+| Fonts and enlargement | [Native-scale comparison](font-presentation.md) | [Comparação em 1×](../font-presentation.md) |
 | Differential testing | [Method](differential-testing.md) | [Método](../differential-testing.md) |
 | Runtime lifecycle | [Notes](RUNTIME_NOTES.md) | [Notas](../RUNTIME_NOTES.md) |
-| Upstream contributions | [Drafts C1–C12](CONTRIBUTIONS.md) | [Rascunhos C1–C12](../CONTRIBUTIONS.md) |
+| Upstream contributions | [Drafts C1–C13](CONTRIBUTIONS.md) | [Rascunhos C1–C13](../CONTRIBUTIONS.md) |
 
 English pages cover current contracts, decisions, results and limitations.
 The detailed chronological investigation log remains in Portuguese. Numerical
