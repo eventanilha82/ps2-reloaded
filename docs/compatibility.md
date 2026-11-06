@@ -144,13 +144,30 @@ Uma nova rodada de combate de 1.800 frames consumiu todos os 1.440.000 frames
 estéreo sem falta de PCM. O save point real continua pendente; dados e limites
 em [memory-cards.md](memory-cards.md).
 
-## Fontes e apresentação C13
+## Experimento de fontes e apresentação C13
 
-Runner atual:
+Runner experimental, retirado do uso após a avaliação do usuário:
 `1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1`.
 Apresentação bilinear suave em HiDPI, com raster 1× preservado. Sete casos
 contra sampler do hardware e replay de quatro campos no PCSX2 SW concluídos;
 não equivalem a fidelidade completa do GS. O usuário confirmou áudio limpo
 nos dois trechos de combate anteriores e som aparentemente correto na sessão
 livre. [Método, números e limites](font-presentation.md).
+
+O executável em uso voltou ao C12 acima. Retirar a aplicação C13 no fonte
+e restaurar stages anteriores antes de outro refresh ainda está pendente.
+
+## Diagnóstico posterior do controle físico
+
+O DualShock 4 segue parcialmente funcional. A captura IOKit independente
+recebeu 11.699 relatórios Bluetooth e, em outro teste, 37.969 relatórios USB
+de 64 bytes. Entradas de referência responderam; os quatro botões frontais
+permaneceram em zero nos dois transportes nesses testes iniciais. USB de dados
+confirmado no host. Posteriormente, o usuário relatou os quatro frontais
+funcionando com pontes individuais orientadas entre 9 (GND) e 11/12/13/14.
+O painel confirmou os quatro em SDL e SIO2. Isso valida essas entradas sob
+ponte e aponta para película/contato, retorno comum ou assentamento, sem
+identificar a peça defeituosa. Input físico normal completo, comparação em
+outro aparelho e reparo continuam pendentes. Dados:
+`evidence/controller-input-diagnostic.json`.
 

@@ -22,6 +22,7 @@ or pull requests in upstream repositories.
 | C11 | macOS host/GS: separate existing consumer from SDL UI, publish resize/progress atomically and serialize stats through existing FIFO | Stats regression fails on base; handoff/TSan passed; two clean minimize/restore pairs: UI two shortages each, worker zero |
 | C12 | SIO2/host storage: complete-file commit, retain pending data after failure, validate raw input and force commit at shutdown with authoritative error | Six base regressions fail and pass with fix; ordinary persistence/reopening pass on both; eight cases and integrated Metal pipeline passed; actual game save-point cycle pending |
 | C13 | Existing blit: smooth bilinear presentation at 1× internal scale, preserving centers and edge clamp | Seven cases against fixed-function GPU sampling; native identity exact, old 2× case fails, new path passes; same-scene PCSX2 SW replay and HiDPI comparison recorded |
+| C14 | Existing host poller: connected port-1 gamepad owns gameplay input; keyboard is restored on disconnection | Base fails right-stick ownership; 18 SIO2 cases and normal check pass. Full physical replacement-controller test remains pending; no remap for missing HID buttons |
 
 C4 is a local development adaptation. C5 concerns this adapter rather than a
 replacement runtime. All others retain audited preimages and reproducible

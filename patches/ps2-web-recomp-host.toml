@@ -4,7 +4,7 @@
 [[files]]
 path = "window.cpp"
 before_sha256 = "4f2f2cb403f0c7180520c5c56edcd2ee0ef64275d262f596454d0a5da344cdce"
-after_sha256 = "afdf36b11054e5cf150f6f050f7f1f1eafa0e30a5074aa0019c91d3236bb339a"
+after_sha256 = "671a250b50b3345de5b3e6aa79f61da6d8d4852f2f14ae16e29d7cae2e9cfadd"
 
 [[files.edits]]
 before = '''
@@ -575,4 +575,15 @@ after = '''
     std::fflush(nullptr);
     std::_Exit(result);
 }
+'''
+
+# C14: a connected controller owns gameplay input; keyboard is the disconnected fallback.
+[[files.edits]]
+before = '''
+    if (port == 0) {
+        const Uint8 *keys = SDL_GetKeyboardState(nullptr);
+'''
+after = '''
+    if (port == 0 && !pad) {
+        const Uint8 *keys = SDL_GetKeyboardState(nullptr);
 '''

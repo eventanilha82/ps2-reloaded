@@ -70,13 +70,28 @@ Eight storage cases passed; a fresh 1,800-frame combat clip consumed all
 1,440,000 stereo frames without a PCM shortage. Save-point validation
 remains pending; [storage evidence and limits](memory-cards.md).
 
-Current C13 runner:
+Experimental C13 runner, withdrawn from use after owner evaluation:
 `1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1`.
 Smooth HiDPI presentation preserves the 1× raster. Seven hardware-sampler
 cases and four-field PCSX2 SW replay completed; full GS fidelity remains
 unverified. User listening confirmed the earlier two short combat clips
 clean and current free-session sound apparently okay.
 [Method and limits](font-presentation.md).
+
+The executable in use was restored to C12 above. Removing C13's source
+application and restoring old staging trees before another refresh is pending.
+
+Physical controller diagnosis remains partial. Independent IOKit capture
+received 11,699 Bluetooth reports and, in a later test, 37,969 USB reports
+of 64 bytes. Reference inputs responded; all four face-button bits stayed
+zero in both transports during those initial tests. USB data enumeration was
+confirmed. The owner later reported all four face buttons working after
+instructions for individual bridges from 9 (GND) to 11/12/13/14. The panel
+confirmed all four in SDL and SIO2. This validates those inputs under bridge
+and points to film, mating contacts, common return or seating, without
+identifying a faulty part. Full normal physical input, another host and any
+repair remain unverified. Metadata:
+`../evidence/controller-input-diagnostic.json`.
 
 Full text/effect fidelity, long audio listening and sync, physical input,
 real save/load, campaign and internal 4K remain pending. Default is 1×;

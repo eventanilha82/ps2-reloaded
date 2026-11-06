@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 2026-11-05 (America/Sao_Paulo).
+Atualizado em 2026-11-06 (America/Sao_Paulo).
 
 - M0: auditoria e decisões em `research.md`; inventário dos 22 URLs solicitados em `evidence/upstreams.json` e revisões em `upstreams.md`.
 - M1: eerecomp, vurecomp, ps2runtime, SDL2 e runner nativo compilados em ARM64. Fixture sintética executada; jogo comercial também executado com Metal no Apple M4.
@@ -411,3 +411,102 @@ em outra cópia do executável; o ciclo de save point segue pendente.
 
 C12 foi publicado no branch privado e [PR 1](https://github.com/eventanilha82/ps2-reloaded/pull/1),
 com CI aprovado. C13 fica num branch separado sobre C12 para revisão própria.
+
+### Retirada do experimento visual e diagnóstico do DualShock 4 — 5/11
+
+O usuário recusou suavização de apresentação como solução para fidelidade GS.
+O runner e seu receipt foram restaurados ao C12
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`,
+com bytes conferidos. C13 continua como experimento no histórico/branch;
+retirar sua aplicação no fonte e restaurar também stages antigos antes do
+próximo refresh continua pendente. Não tratar bilinear como correção do PS2.
+
+O controle Sony Bluetooth foi identificado, mas a entrada física é parcial.
+Um painel privado próprio mostra todos os botões, ambos os analógicos e os
+gatilhos, grava JSONL e captura somente seu próprio framebuffer SDL. Reutiliza
+o poller host e o SIO2 reais. Os dois analógicos, D-pad, ombros, gatilhos,
+L3/R3, SHARE, OPTIONS, PS e clique do touchpad produziram entradas no SDL;
+os quatro botões frontais não produziram eventos nessa sessão.
+
+A leitura independente via GameController da Apple encontrou perfil estendido
+sem remapeamento e entradas de referência ativas, mantendo os quatro frontais
+em zero. Uma captura IOKit somente de leitura recebeu 11.699 relatórios HID.
+Na sequência confirmada pelo usuário L1 → quatro frontais → L1, os dois pulsos
+L1 apareceram e nenhum bit frontal apareceu. Isso localiza a ausência antes
+do SDL/SIO2 nessa captura, sem provar defeito físico: o macOS expõe um
+dispositivo HID intermediário. Reconectar não resolveu segundo o usuário.
+Após inspeção/remontagem, o teste posterior confirmou USB de dados no IOKit e
+no IOUSBHostDevice. A captura independente recebeu 37.969 relatórios USB de
+64 bytes: D-pad, L1/R1 e gatilhos responderam, mas nenhum bit dos quatro
+frontais apareceu; o usuário confirmou a falha pelo cabo. A evidência USB é
+do coletor IOKit, separado da seleção de portas do painel SDL após hotplug.
+O sintoma persiste fora do Bluetooth e antes de SDL/SIO2. Falha do conjunto
+de contatos do controle é hipótese, sem identificação de peça ou reparo.
+Comparação em outro aparelho continua pendente.
+
+O painel foi relançado com seleção do controle ativo após transição BT/USB
+corrigida somente no diagnóstico privado. Depois, o usuário relatou L2 ao
+pressionar Quadrado muito forte. No teste apoiado pelas empunhaduras, com
+gatilhos livres, informou que só ocorre sob força excessiva. O prefixo
+preservado do coletor USB registrou Quadrado em zero e pulsos de L2 até
+18/255. Isso é compatível com carga mecânica/contato intermitente, mas não
+identifica a peça nem comprova um curto. Reencaixe/inspeção e outro aparelho
+continuam pendentes; não foi alterado mapeamento do runner.
+
+O usuário identificou a placa como JDM-011 e relatou ponte na própria placa.
+A imagem enviada mostra a fileira de contatos da película, mas não quais
+dois pads foram unidos nem um GND confirmado. Mapas de PCB/vias de RDC
+(Acidmods) foram consultados para essa revisão; não foi identificado esquema
+completo verificado da JDM-011. O mapa documenta os quatro frontais como
+ativos em nível baixo, acionados por sinal ao GND. Esse teste inicial não
+permitia descartar a película/retorno ou concluir defeito no processador.
+
+No acompanhamento de 05/11, foi localizado o pinout dos 18 contatos no guia
+de Gummo (Shoryuken/SuperCombo), que inclui explicitamente a JDM-011. Após
+orientação de ponte entre 9 (GND) e 14 (Quadrado), o usuário relatou sucesso.
+O painel confirmou sete registros ativos do Quadrado em SDL e sete respostas
+correspondentes no SIO2 (máscara `0x7fff`); não são sete acionamentos físicos
+independentes comprovados. O prefixo de eventos foi preservado em `.work/` e
+seu hash está nos metadados públicos. O caminho da placa até o SIO2 funciona
+para esse botão sob ponte. Película, interface de contato e assentamento
+passam a ser as hipóteses principais, sem identificação da peça defeituosa.
+Nessa primeira etapa, os outros três frontais, o retorno ao acionamento físico
+normal e eventual reparo ainda estavam pendentes. Não houve medição elétrica
+do GND ou confirmação fotográfica dos pontos realmente usados.
+
+Na sequência, o usuário confirmou os quatro frontais funcionando com fios.
+O painel registrou Cruz, Círculo, Triângulo e Quadrado no SDL e no SIO2 com
+os bits correspondentes, conforme novo prefixo preservado e hash nos
+metadados. As quatro entradas da placa funcionam sob ponte; a investigação
+se concentra na película, interface de contato, retorno comum e assentamento.
+Não foi identificada uma peça específica defeituosa nem validado o acionamento
+físico normal após reparo. Próximo passo: inspeção/reencaixe do conjunto com
+alimentação desconectada e novo teste sem as pontes.
+
+O usuário também relatou tentar outra borracha dos frontais sem restaurar a
+resposta. Condição/compatibilidade dessa borracha não foram verificadas
+independentemente. Isso reduz a suspeita da borracha original, sem comprovar
+uma ruptura específica: retorno comum ou contato da película seguem como
+hipóteses. A identificação de um ponto de retorno na película depende de foto
+da própria peça antes de orientar uma ponte localizada de GND.
+
+Uma mudança candidata de prioridade do controle sobre o teclado passou em
+18 casos sintéticos até SIO2; check normal passou. Ela não foi instalada no
+runner nem explica botões ausentes nos relatórios HID. Dados sanitizados:
+`evidence/controller-input-diagnostic.json`. Controle físico completo, ciclo
+real de save point e campanha permanecem pendentes.
+
+### Retomada do desenvolvimento — 6/11
+
+O usuário encerrou o diagnóstico do controle anterior e decidiu comprar
+outro. Evidências privadas e metadados foram preservados, sem diagnosticar
+uma peça específica ou declarar o controle reparado. A validação física
+completa será retomada com o substituto; a investigação de hardware deixa
+de bloquear a fidelidade gráfica do projeto.
+
+C14 foi reproduzido novamente em staging próprio a partir dos preimages:
+a base falha em prioridade do analógico direito, o candidato passa nos
+dezoito casos SIO2. Check normal passou. O runner C12 ainda não recebeu
+essa mudança; a aplicação virá junto do refresh após retirar C13 do fonte.
+Primeiro trabalho gráfico: impedir a reativação da apresentação suave em
+stages antigos e depois validar a composição PCRTC do runtime existente.

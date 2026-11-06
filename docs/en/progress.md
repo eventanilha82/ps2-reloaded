@@ -2,7 +2,7 @@
 
 [Português: full chronological log](../progress.md) · [Documentation](README.md)
 
-Updated November 5, 2026. This English page summarizes the current milestones;
+Updated November 6, 2026. This English page summarizes the current milestones;
 the linked Portuguese page retains the full dated investigation history.
 
 | Milestone | Observed status |
@@ -92,3 +92,89 @@ scanning; they do not certify Linux game execution or a packaged release.
 The generic SDK Win32/GUI/release template audit is not this native CLI's
 platform validation; no waivers were added. Its Reloaded-name DRM match is a
 text false positive, not identification of a modified executable.
+
+## Latest session: presentation rollback and physical controller diagnosis
+
+The owner rejected presentation smoothing as a GS fidelity fix. The runner
+and receipt were restored byte-for-byte to C12
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`.
+C13 remains an experiment in branch history; removing its source application
+and restoring previously staged shaders before another refresh is pending.
+
+A private diagnostic panel reuses the real SDL host poller and SIO2, displays
+all buttons, sticks and triggers, and records JSONL plus its own SDL framebuffer.
+The four face buttons were absent; the other DS4 buttons and both sticks and
+triggers produced input. Independent Apple GameController polling found an
+extended profile without remapped elements, positive reference inputs and
+zero face-button values. Read-only IOKit capture received 11,699 HID reports.
+In the user-confirmed L1 → four face buttons → L1 sequence, both L1 pulses
+were received while all face bits remained zero.
+
+This establishes absence before SDL/SIO2 in that capture, not a confirmed
+physical failure: macOS exposes an intermediate HID device. Reconnection did
+not restore face buttons according to the owner. After inspection/reassembly,
+USB data transport was confirmed by IOKit and IOUSBHostDevice. Independent
+capture received 37,969 USB reports of 64 bytes: D-pad, shoulders and triggers
+responded while all four face bits remained zero. The owner confirmed the
+face-button failure over the cable. USB conclusions use the independent IOKit
+collector, not the SDL panel's port selection after hotplug. The symptom
+persists outside Bluetooth and before SDL/SIO2; an internal contact fault is
+a hypothesis. Another host, the specific component and a repair remain unverified.
+
+The private panel was relaunched with active-controller selection across
+BT/USB transitions corrected in the diagnostic only. The owner then reported
+L2 activation when pressing Square very hard. With grips supported and
+triggers free, the owner reported this only under excessive force. A preserved
+USB capture prefix kept the Square bit at zero and recorded L2 pulses up to
+18/255. Mechanical loading or intermittent contact are hypotheses; no short
+or specific faulty component is confirmed. Seating/inspection and another
+host remain pending. Production runner mappings were not changed.
+
+The owner identified JDM-011 and reported a PCB bridge test. The supplied
+image shows the film mating-contact strip, not the two exact bridged pads
+or a verified ground. RDC's revision-specific PCB/via maps (Acidmods) were
+reviewed; a verified complete JDM-011 schematic was not identified. The map
+documents active-low face-button signals to GND. That initial test did not
+rule out the film/return or establish a failed processor.
+
+In the November 5 follow-up, Gummo's Shoryuken/SuperCombo guide supplied the
+18-contact pinout and explicitly included JDM-011. After instructions to
+bridge 9 (GND) to 14 (Square), the owner reported success. The panel confirmed
+seven active Square state records in SDL and seven corresponding SIO2
+responses (`0x7fff` mask); these are not seven independently established
+physical presses. The event prefix was preserved in `.work/`, with its hash
+in public metadata. The PCB-to-SIO2 path works for this button under bridge.
+Film, mating contacts and seating are now the leading hypotheses, without a
+specific faulty part established. At that first stage, the other three face
+buttons, restored normal physical operation and any repair were still pending.
+No electrical GND measurement or photograph of the actual bridged endpoints
+was obtained.
+
+The owner then confirmed all four face buttons working with wire bridges.
+The panel recorded Cross, Circle, Triangle and Square in SDL and SIO2 with
+the expected bits, in a newly preserved event prefix with its hash in public
+metadata. All four PCB inputs work under bridge; investigation now focuses
+on film, mating contacts, common return and seating. No specific failed part
+or normal physical operation after repair is established. Next: inspect/reseat
+the assembly with power disconnected, then test without bridges.
+
+The owner also reported trying another face-button rubber pad without
+restoring response. Its condition and compatibility were not independently
+verified. This reduces suspicion of the original rubber pad without proving
+a particular break: common return or film mating contact remain hypotheses.
+A photo of the actual film is needed to identify its return contact before
+instructing a targeted GND bypass there.
+
+On November 6 the owner ended the old-controller investigation and decided
+to buy a replacement. Evidence is preserved; no specific faulty part or
+completed repair is claimed. Full physical validation awaits the replacement
+while project work resumes on graphics. C14 was reproduced again from exact
+preimages: base fails right-stick ownership, candidate passes 18 SIO2 cases,
+and the normal check passes. The local C12 runner awaits refresh after C13
+source withdrawal. Graphics work first prevents stale staging from reviving
+the smooth policy, then validates existing-runtime PCRTC composition.
+
+A controller-priority candidate passed 18 synthetic SIO2 cases and the normal
+check, but has not been deployed and does not fix missing HID inputs.
+Sanitized metadata: `../evidence/controller-input-diagnostic.json`.
+Full physical controls, real save points and campaign remain unverified.

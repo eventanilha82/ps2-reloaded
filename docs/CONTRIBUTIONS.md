@@ -198,3 +198,18 @@ e comparação HiDPI do mesmo framebuffer estão em
 [font-presentation.md](font-presentation.md). Não certifica hardware PS2,
 todos os efeitos ou detalhe HD na fonte original. Rascunho não publicado.
 
+## C14 — Prioridade do gamepad conectado
+
+Alvo: `host/window.cpp`, poller existente da primeira porta. Enquanto houver
+gamepad conectado nessa porta, ignorar input de gameplay do teclado. Sem
+gamepad, manter todas as teclas e restaurá-las após desconexão. Mapeamento
+SDL/PS2 e porta 2 permanecem existentes, sem remapear botões ausentes.
+
+A base combinava os estados e uma tecla podia sobrescrever um eixo do
+gamepad. O caso de prioridade do analógico direito falha na base; os dezoito
+casos até os bytes SIO2 passam no candidato. Check normal passou. Teste
+físico completo com controle substituto e campanha continuam pendentes.
+O diagnóstico do DS4 anterior foi encerrado pelo usuário após os quatro
+frontais responderem por ponte; nenhuma peça específica foi diagnosticada.
+Estado: rascunho local, nada enviado ao upstream.
+
