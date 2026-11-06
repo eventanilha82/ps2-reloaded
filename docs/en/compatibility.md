@@ -106,3 +106,15 @@ Serial recognition is not certification: commercial revisions remain
 [native cadence](../evidence/native-cadence.json),
 [AA1/audio](../evidence/aa1-audio-validation.json) and
 [VU check](../evidence/gow2-vu-check.json).
+
+## PCRTC update C15 — November 6
+
+The refresh retry passed, and `verify gow2` confirmed runner
+`59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60`.
+It deploys C14 and two-circuit PCRTC composition C15, with the original blit.
+All 157 EE/VU source/object pairs retained size/mtime; saves stayed empty.
+The same 512×448 tutorial was recaptured with the game's requested merge.
+31 CPU and 547 CPU/Metal cases at each of 1×/2×/3× passed. One no-capture
+combat pair retained the same median presentation counter and zero PCM
+shortages with dummy audio. Final scene reference, physical listening/sync,
+save points and campaign remain pending. [Method](gs-pcrtc.md).

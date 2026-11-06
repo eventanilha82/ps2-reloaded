@@ -175,3 +175,14 @@ identificar a peça defeituosa. Input físico normal completo, comparação em
 outro aparelho e reparo continuam pendentes. Dados:
 `evidence/controller-input-diagnostic.json`.
 
+## Atualização PCRTC C15 — 6/11
+
+O retry de refresh passou e `verify gow2` conferiu o runner
+`59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60`.
+C14 e composição dos dois circuitos C15 estão aplicados, com blit original.
+Os 157 pares EE/VU mantiveram tamanho/mtime; saves continuavam vazios.
+O mesmo tutorial foi recapturado em 512×448, agora com a mistura solicitada
+pelo jogo. 31 casos CPU e 547 CPU/Metal em cada escala 1×/2×/3× passaram.
+Um par de combate sem captura manteve a mesma mediana do contador e zero
+faltas de PCM com áudio dummy. Referência final da cena, escuta/sincronismo,
+save points e campanha continuam pendentes. [Método](gs-pcrtc.md).

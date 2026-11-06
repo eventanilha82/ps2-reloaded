@@ -48,3 +48,14 @@ runner consumed all 1,440,000 stereo frames with zero PCM shortages.
 Listening/sync and actual game saving remain pending. The preceding table's
 other window/movie results belong to its previous runner hash.
 See [memory cards](memory-cards.md).
+
+## PCRTC update C15 — November 6, 2026
+
+Runner `59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60`.
+Refresh/verify passed; 157 EE/VU pairs kept size/mtime and saves stayed empty.
+C14/C15 deployed, original blit preserved. Internal tutorial: 512×448,
+frame 9,902; both builds stopped at 9,906 with equal cycles. Combat: 900
+frames, Metal window, no capture, SDL dummy; all 720,000 PCM frames consumed,
+zero shortages, stop at 12,900 confirmed and process reaped. Median counter
+56.9/s on both; neither unique-image FPS nor physical listening.
+[Evidence and limits](gs-pcrtc.md).

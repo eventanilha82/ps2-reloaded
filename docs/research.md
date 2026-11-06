@@ -36,7 +36,7 @@ consultadas e decisões de reuso. Não substituem a validação local do runtime
 | Recompiler GoW I | PS2Recomp | ADAPT, posterior | `ps2xRecomp/src/lib`, modelo SSE e runtime próprios; não substitui diretamente o compilador do outro projeto. |
 | Native runtime GoW II | PS2 Web Recomp | REUSE/ADAPT | `CMakeLists.txt`, `host/main.cpp`, `host/window.cpp`: executável nativo, SDL2, wgpu-native estático, frameworks Metal no Apple. |
 | GoW I | KIexster/Waffle565 | ADAPT, posterior | KIexster fixa PS2Recomp em `c5a9d02573410a2085a4b4b831b0b68ba3515440` e aplica patches em ordem; não usar HEAD como substituto. |
-| Gráficos | Runtime existente | REUSE | GS, rasterizador e WGSL existentes; SDL_Metal_CreateView no host Apple. |
+| Gráficos | Runtime existente | REUSE/ADAPT | GS, rasterizador e WGSL existentes; AA1 geral e composição dos dois circuitos PCRTC no pass de scanout existente. Ver [gs-pcrtc.md](gs-pcrtc.md). |
 | Áudio | Runtime existente | REUSE | IOP/SPU2 e callback SDL existentes, sem novo mixer. |
 | Input | Runtime existente | REUSE | Parser de input para testes e backend SDL no runner. |
 | Saves | Runtime + SDK | REUSE/ADAPT | `--memcard` e caminhos persistentes por jogo/revisão; C12 segue o contrato fsx do SDK para commit completo, retry e shutdown. Oito casos sintéticos, save point real pendente. Ver [memory-cards.md](memory-cards.md). |

@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "date": "2026-11-06",
+  "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "change": "C15: compose existing PCRTC read circuits; C14 input priority also deployed",
+  "base_regression": {
+    "pmode": "0x8023",
+    "expected_rgba_word": "FF7F0080",
+    "old_actual_rgba_word": "FFFF0000",
+    "synthetic_only": true,
+    "same_tracked_test": true,
+    "cpu": "expected color mismatch reproduced",
+    "metal": "expected color mismatch reproduced",
+    "harness_note": "Initial isolated negative GPU invocation used PS2_GS=gpu and duplicated adapter initialization; aborted, rejected as evidence. Correct PS2_GS=off plus --gpu reproduced the expected color mismatch."
+  },
+  "synthetic": {
+    "cpu_explicit_cases": 31,
+    "cpu_metal_cases_per_execution": 547,
+    "scales": [
+      1,
+      2,
+      3
+    ],
+    "independent_blend_reference": "real GPU fixed-function SrcAlpha/OneMinusSrcAlpha; no RGB blend equation in reference shader",
+    "fixed_alp_values": 256,
+    "pixel_alpha_values": 256,
+    "reference_rgb_tolerance": 1,
+    "game_archive_linked": false,
+    "full_native_pipeline": "passed with Metal",
+    "stale_blit_restoration": "passed through real refresh; upstream and EE/VU preserved"
+  },
+  "refresh": {
+    "exit": 0,
+    "wall_seconds": 106.3495774999974,
+    "before_sha256": "0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4",
+    "after_sha256": "59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60",
+    "sources": 157,
+    "objects": 157,
+    "size_mtime_and_save_contents_preserved": true,
+    "save_dir_preserved": true,
+    "persistent_save_files": 0,
+    "receipt_matches_executable": true,
+    "rollback_receipt_unchanged_on_failure": null
+  },
+  "capture": {
+    "before": {
+      "runner_sha256": "0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4",
+      "ppm_sha256": "f2eaf5dded78956b235d609883f1938e5cfb2fabddb739c8a2e55dbd3d80d212",
+      "dimensions": [
+        512,
+        448
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 9906 frames, 48693531739 cycles: frame limit reached"
+      ],
+      "metal": true,
+      "private_card_exists": false
+    },
+    "after": {
+      "runner_sha256": "59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60",
+      "ppm_sha256": "859ae9f92c669c6d0e1bfb22687daca9ed7a5277a1f71c024b96f7084d8fc668",
+      "dimensions": [
+        512,
+        448
+      ],
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 9906 frames, 48693531739 cycles: frame limit reached"
+      ],
+      "metal": true,
+      "private_card_exists": false
+    },
+    "difference": {
+      "all": {
+        "pixels": 229376,
+        "changed": 209656,
+        "different_over_2": 65941,
+        "max_channel_difference": 128,
+        "mean_abs_channel_difference": 3.095732189360119
+      },
+      "tutorial": {
+        "pixels": 23220,
+        "changed": 20973,
+        "different_over_2": 7611,
+        "max_channel_difference": 85,
+        "mean_abs_channel_difference": 4.881424059718634
+      },
+      "font": {
+        "pixels": 19344,
+        "changed": 17358,
+        "different_over_2": 7093,
+        "max_channel_difference": 85,
+        "mean_abs_channel_difference": 5.577422801213124
+      }
+    }
+  },
+  "commercial_scene": {
+    "title": "God of War II",
+    "serial": "SCUS_974.81",
+    "internal_scale": 1,
+    "capture_frame": 9902,
+    "start_frame": 9900,
+    "end_frame": 9906,
+    "engine_internal_capture": true,
+    "os_screen_capture": false,
+    "tutorial_read_circuits": "both enabled, fixed alpha 128/255, shared buffer with one-line DBY difference",
+    "comparison_is": "before/after output difference, not independent post-merge accuracy proof"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/ninjadynamics/PS2Docs/3a6e97416b0e23c4e94288515adef521cf077682/GS_Users_Manual.pdf",
+      "bytes": 1265948,
+      "sha256": "daf72c776f6e27721149f28dc46ad47443e560b22a04f3d8ff4bcf74f254bf12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/bin/resources/shaders/opengl/merge.glsl",
+      "bytes": 579,
+      "sha256": "6cd2bc21890426b5430d44b28a89289bcc6fc9ecd632bb3a8eafb6c8b818499c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2/GS/Renderers/Common/GSRenderer.cpp",
+      "bytes": 40289,
+      "sha256": "5774e19a40b68e0f5c661852ce76ce53181bdb6474fd33a579254e95c1cd0251"
+    }
+  ],
+  "limitations": [
+    "independent post-merge scene reference pending",
+    "AMOD feedback alpha not implemented/certified",
+    "existing field expansion/temporal blending preserved, not a complete deinterlace oracle",
+    "no real save-point cycle or campaign validation",
+    "synthetic scales do not prove game performance or 4K"
+  ],
+  "cadence": {
+    "before": {
+      "frames": 900,
+      "start_frame": 12000,
+      "end_frame": 12900,
+      "runner_sha256": "0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4",
+      "window": true,
+      "metal": true,
+      "frame_capture": false,
+      "audio_driver": "SDL dummy",
+      "wall_seconds_including_startup": 22.910291000000143,
+      "presentation_counter_samples": [
+        60.9,
+        56.8,
+        56.9,
+        57.0,
+        57.9,
+        56.8,
+        56.9,
+        56.8,
+        57.0,
+        57.0,
+        56.8,
+        56.8,
+        55.9,
+        57.8,
+        55.0
+      ],
+      "presentation_counter_median": 56.9,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "audio": {
+        "written": 720000,
+        "consumed": 720000,
+        "callbacks": 704,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "private_card_exists": false
+    },
+    "after": {
+      "frames": 900,
+      "start_frame": 12000,
+      "end_frame": 12900,
+      "runner_sha256": "59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60",
+      "window": true,
+      "metal": true,
+      "frame_capture": false,
+      "audio_driver": "SDL dummy",
+      "wall_seconds_including_startup": 16.722937459002424,
+      "presentation_counter_samples": [
+        60.8,
+        56.8,
+        57.0,
+        57.0,
+        55.8,
+        58.0,
+        55.9,
+        57.8,
+        55.8,
+        57.9,
+        54.9,
+        57.9,
+        56.0,
+        55.9,
+        56.9
+      ],
+      "presentation_counter_median": 56.9,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "audio": {
+        "written": 720000,
+        "consumed": 720000,
+        "callbacks": 704,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "private_card_exists": false
+    },
+    "limits": [
+      "one sequential before/after pair, not a statistical benchmark",
+      "startup/cache conditions differ",
+      "presentation counter does not measure unique game images",
+      "dummy audio does not establish physical listening or long-term sync"
+    ]
+  },
+  "verify": "gow2 hashes and native architecture verified; fingerprinted-unverified",
+  "required_check_native": {
+    "status": "passed",
+    "upstream_ee_cases": 3,
+    "native_vu_cases": 10,
+    "wasm_vu_cases": 10,
+    "normal_check_included": true,
+    "synthetic_native_pipeline_included": true
+  }
+}

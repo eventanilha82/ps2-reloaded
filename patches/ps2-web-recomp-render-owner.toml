@@ -4,7 +4,7 @@
 [[files]]
 path = "gs.cpp"
 before_sha256 = "6c6a657899284c8d6f131137b954e6d960805920299e90f6bc1ca65c1e7e8f7a"
-after_sha256 = "b6bd947e82fc73e7fdf64f0d96dad3f3231b136bf1f2e812ef778988c613899b"
+after_sha256 = "408c5274445a8d724722254a097891104f013e427813344b24d85b10b62fe9e4"
 
 [[files.edits]]
 before = '''
@@ -82,6 +82,289 @@ void stats() {
 #ifdef PS2_GPU
     gpu::stats();
 #endif
+'''
+
+
+# C15: compose PCRTC read circuits in the existing scanout pass.
+[[files.edits]]
+before = '''
+#ifdef PS2_GPU
+#include "gpu/gpu.hpp"
+#endif'''
+after = '''
+#include "gpu/gpu.hpp"'''
+
+[[files.edits]]
+before = '''
+DisplayRegs display_regs() { return DisplayRegs{g_pmode, g_smode2, {g_dispfb[0], g_dispfb[1]}, {g_display[0], g_display[1]}}; }
+
+bool present() { return present(display_regs()); }
+
+bool present(const DisplayRegs &r) {
+#ifdef PS2_GPU
+    if (!gpu::has_surface()) return false;
+    const int circuit = (r.pmode & 2u) ? 1 : (r.pmode & 1u) ? 0 : -1;
+    if (circuit < 0) return true;
+    const std::uint64_t fb = r.dispfb[circuit], disp = r.display[circuit];
+    const std::uint32_t magh = (static_cast<std::uint32_t>(disp >> 23) & 0xFu) + 1, magv = (static_cast<std::uint32_t>(disp >> 27) & 3u) + 1;
+    const std::uint32_t width = ((static_cast<std::uint32_t>(disp >> 32) & 0xFFFu) + 1) / magh, height = shown_lines((static_cast<std::uint32_t>(disp >> 44) & 0x7FFu) + 1, static_cast<std::uint32_t>(disp >> 12) & 0x7FFu, r.smode2) / magv;
+    if (!width || !height || width > 2048 || height > 2048) return true;
+    const gpu::DisplaySource src{(static_cast<std::uint32_t>(fb) & 0x1FFu) * 32, static_cast<std::uint32_t>(fb >> 9) & 0x3Fu, static_cast<std::uint32_t>(fb >> 15) & 0x1Fu,
+                                 static_cast<std::uint32_t>(fb >> 32) & 0x7FFu, static_cast<std::uint32_t>(fb >> 43) & 0x7FFu, width, height, (r.smode2 & 3u) == 3u};
+    return gpu::present(src);
+#else
+    return false;
+#endif
+}
+
+bool display(std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) { return display(display_regs(), rgba, width, height); }
+
+bool display(const DisplayRegs &r, std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) {
+    const int circuit = (r.pmode & 2u) ? 1 : (r.pmode & 1u) ? 0 : -1;
+    if (circuit < 0) return false;
+    const std::uint64_t fb = r.dispfb[circuit], disp = r.display[circuit];
+    const std::uint32_t fbp = static_cast<std::uint32_t>(fb) & 0x1FFu, fbw = static_cast<std::uint32_t>(fb >> 9) & 0x3Fu;
+    const std::uint32_t psm = static_cast<std::uint32_t>(fb >> 15) & 0x1Fu;
+    const std::uint32_t dbx = static_cast<std::uint32_t>(fb >> 32) & 0x7FFu, dby = static_cast<std::uint32_t>(fb >> 43) & 0x7FFu;
+    const std::uint32_t magh = (static_cast<std::uint32_t>(disp >> 23) & 0xFu) + 1, magv = (static_cast<std::uint32_t>(disp >> 27) & 3u) + 1;
+    const std::uint32_t dw = (static_cast<std::uint32_t>(disp >> 32) & 0xFFFu) + 1, dh = shown_lines((static_cast<std::uint32_t>(disp >> 44) & 0x7FFu) + 1, static_cast<std::uint32_t>(disp >> 12) & 0x7FFu, r.smode2);
+    width = dw / magh;
+    height = dh / magv;
+    if (!width || !height || width > 2048 || height > 2048) return false;
+    const bool halved = (r.smode2 & 3u) == 3u;
+#ifdef PS2_GPU
+    if (gpu_on()) {
+        const gpu::DisplaySource src{fbp * 32, fbw, psm, dbx, dby, width, height, halved};
+        if (!cpu_raster()) return gpu::display(src, rgba, width, height);
+        static const bool compare = std::getenv("PS2_GS_COMPARE") != nullptr;
+        std::uint32_t gw = 0, gh = 0;
+        if (compare) g_gpu_frame.clear(), gpu::display(src, g_gpu_frame, gw, gh);
+    }
+#endif
+    rgba.resize(static_cast<std::size_t>(width) * height);
+    for (std::uint32_t y = 0; y < height; ++y)
+        for (std::uint32_t x = 0; x < width; ++x) {
+            std::uint32_t c = read_pixel(psm, fbp * 32, fbw, dbx + x, dby + (halved ? y / 2 : y));
+            if (psm == PSMCT16 || psm == PSMCT16S)
+                c = ((c & 0x1Fu) << 3) | ((c & 0x3E0u) << 6) | ((c & 0x7C00u) << 9) | 0xFF000000u;
+            rgba[static_cast<std::size_t>(y) * width + x] = c | 0xFF000000u;
+        }
+#ifdef PS2_GPU
+    if (!g_gpu_frame.empty() && g_gpu_frame.size() == rgba.size()) {
+        std::size_t differ = 0;
+        int worst = 0;
+        for (std::size_t i = 0; i < rgba.size(); ++i) {
+            int delta = 0;
+            for (int ch = 0; ch < 24; ch += 8)
+                delta = std::max(delta, std::abs(static_cast<int>((rgba[i] >> ch) & 0xFFu) - static_cast<int>((g_gpu_frame[i] >> ch) & 0xFFu)));
+            if (delta > 2) ++differ;
+            worst = std::max(worst, delta);
+        }
+        std::fprintf(stderr, "[gs] gpu differs in %zu of %zu pixels (max %d)\n", differ, rgba.size(), worst);
+        if (std::strcmp(std::getenv("PS2_GS_COMPARE"), "show") == 0) rgba.swap(g_gpu_frame);
+    }
+#endif
+    return true;
+}
+
+bool copy_frame(std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) { return copy_frame(display_regs(), rgba, width, height); }
+
+bool copy_frame(const DisplayRegs &r, std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) {
+    static std::vector<std::uint32_t> previous;
+    bool got = false;
+#ifdef PS2_GPU
+    if (gpu_on() && !cpu_raster()) {
+        const int circuit = (r.pmode & 2u) ? 1 : (r.pmode & 1u) ? 0 : -1;
+        if (circuit < 0) return false;
+        const std::uint64_t fb = r.dispfb[circuit], disp = r.display[circuit];
+        const std::uint32_t magh = (static_cast<std::uint32_t>(disp >> 23) & 0xFu) + 1, magv = (static_cast<std::uint32_t>(disp >> 27) & 3u) + 1;
+        const std::uint32_t w = ((static_cast<std::uint32_t>(disp >> 32) & 0xFFFu) + 1) / magh, h = ((static_cast<std::uint32_t>(disp >> 44) & 0x7FFu) + 1) / magv;
+        if (!w || !h || w > 2048 || h > 2048) return false;
+        const gpu::DisplaySource src{(static_cast<std::uint32_t>(fb) & 0x1FFu) * 32, static_cast<std::uint32_t>(fb >> 9) & 0x3Fu, static_cast<std::uint32_t>(fb >> 15) & 0x1Fu,
+                                     static_cast<std::uint32_t>(fb >> 32) & 0x7FFu, static_cast<std::uint32_t>(fb >> 43) & 0x7FFu, w, h, (r.smode2 & 3u) == 3u};
+        got = gpu::display_async(src, rgba, width, height);
+    } else
+#endif
+        got = display(r, rgba, width, height);
+    if (!got) return false;
+    if (previous.size() != rgba.size()) {
+        previous = rgba;
+        return true;
+    }
+    static const bool weave_off = std::getenv("PS2_NO_DEINTERLACE") != nullptr;
+    const bool blend = (r.smode2 & 3u) == 3u && !weave_off;
+    for (std::size_t i = 0; i < rgba.size(); ++i) {
+        const std::uint32_t c = rgba[i];
+        if (blend) rgba[i] = (c & previous[i]) + (((c ^ previous[i]) & 0xFEFEFEFEu) >> 1);
+        previous[i] = c;
+    }
+    return true;
+}
+
+'''
+after = '''
+DisplayRegs display_regs() { return DisplayRegs{g_pmode, g_smode2, {g_dispfb[0], g_dispfb[1]}, {g_display[0], g_display[1]}, g_bgcolor}; }
+
+gpu::DisplaySource display_source(const DisplayRegs &r) {
+    gpu::DisplaySource src;
+    src.pmode = static_cast<std::uint32_t>(r.pmode);
+    src.bgcolor = static_cast<std::uint32_t>(r.bgcolor) & 0xFFFFFFu;
+    src.halved = (r.smode2 & 3u) == 3u;
+    std::uint32_t left = ~0u, top = ~0u, right = 0, bottom = 0;
+    src.magh = 16;
+    src.magv = 4;
+    for (unsigned i = 0; i < 2; ++i) {
+        if (!(r.pmode & (1u << i))) continue;
+        const std::uint64_t fb = r.dispfb[i], disp = r.display[i];
+        auto &c = src.circuits[i];
+        c.fbp = (static_cast<std::uint32_t>(fb) & 0x1FFu) * 32;
+        c.fbw = static_cast<std::uint32_t>(fb >> 9) & 0x3Fu;
+        c.psm = static_cast<std::uint32_t>(fb >> 15) & 0x1Fu;
+        c.dbx = static_cast<std::uint32_t>(fb >> 32) & 0x7FFu;
+        c.dby = static_cast<std::uint32_t>(fb >> 43) & 0x7FFu;
+        c.x = static_cast<std::uint32_t>(disp) & 0xFFFu;
+        c.y = static_cast<std::uint32_t>(disp >> 12) & 0x7FFu;
+        c.magh = (static_cast<std::uint32_t>(disp >> 23) & 0xFu) + 1;
+        c.magv = (static_cast<std::uint32_t>(disp >> 27) & 3u) + 1;
+        c.width = (static_cast<std::uint32_t>(disp >> 32) & 0xFFFu) + 1;
+        c.height = shown_lines((static_cast<std::uint32_t>(disp >> 44) & 0x7FFu) + 1, c.y, r.smode2);
+        if (!c.fbw || !c.height) { c.width = c.height = 0; continue; }
+        left = std::min(left, c.x);
+        top = std::min(top, c.y);
+        right = std::max(right, c.x + c.width);
+        bottom = std::max(bottom, c.y + c.height);
+        src.magh = std::min(src.magh, c.magh);
+        src.magv = std::min(src.magv, c.magv);
+    }
+    if (left == ~0u) return src;
+    src.width = (right - left + src.magh - 1) / src.magh;
+    src.height = (bottom - top + src.magv - 1) / src.magv;
+    // The existing GPU scratch has two fields of 512*1024 native pixels.
+    // Refuse larger canvases instead of dispatching outside those fields.
+    if (src.width > 2048 || src.height > 2048 ||
+        static_cast<std::uint64_t>(src.width) * src.height > (1u << 19)) {
+        src.width = src.height = 0;
+        return src;
+    }
+    for (auto &c : src.circuits) {
+        if (c.width && c.height) { c.x -= left; c.y -= top; }
+    }
+    return src;
+}
+
+bool scanout_pixel(const gpu::DisplayCircuit &c, std::uint32_t x, std::uint32_t y,
+                   bool halved, std::uint32_t &color) {
+    if (x < c.x || y < c.y || x - c.x >= c.width || y - c.y >= c.height) return false;
+    const std::uint32_t sx = (x - c.x) / c.magh;
+    std::uint32_t sy = (y - c.y) / c.magv;
+    if (halved) sy /= 2;
+    color = read_pixel(c.psm, c.fbp, c.fbw, (c.dbx + sx) & 0x7FFu, (c.dby + sy) & 0x7FFu);
+    if (c.psm == PSMCT16 || c.psm == PSMCT16S)
+        color = ((color & 0x1Fu) << 3) | ((color & 0x3E0u) << 6) |
+                ((color & 0x7C00u) << 9) | ((color & 0x8000u) ? 0x80000000u : 0u);
+    else if (c.psm == PSMCT24)
+        color = (color & 0xFFFFFFu) | 0x80000000u;
+    return true;
+}
+
+std::uint32_t merge_scanout(std::uint32_t front, std::uint32_t back, std::uint32_t alpha) {
+    std::uint32_t color = 0xFF000000u;
+    for (unsigned shift = 0; shift < 24; shift += 8) {
+        const std::uint32_t s = (front >> shift) & 255u, d = (back >> shift) & 255u;
+        color |= ((s * alpha + d * (255u - alpha) + 127u) / 255u) << shift;
+    }
+    return color;
+}
+
+bool present() { return present(display_regs()); }
+
+bool present(const DisplayRegs &r) {
+#ifdef PS2_GPU
+    if (!gpu::has_surface()) return false;
+    const auto src = display_source(r);
+    if (!src.width || !src.height) return true;
+    return gpu::present(src);
+#else
+    (void)r;
+    return false;
+#endif
+}
+
+bool display(std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) { return display(display_regs(), rgba, width, height); }
+
+bool display(const DisplayRegs &r, std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) {
+    const auto src = display_source(r);
+    width = src.width;
+    height = src.height;
+    if (!width || !height) return false;
+#ifdef PS2_GPU
+    if (gpu_on()) {
+        if (!cpu_raster()) return gpu::display(src, rgba, width, height);
+        static const bool compare = std::getenv("PS2_GS_COMPARE") != nullptr;
+        std::uint32_t gw = 0, gh = 0;
+        if (compare) g_gpu_frame.clear(), gpu::display(src, g_gpu_frame, gw, gh);
+    }
+#endif
+    rgba.resize(static_cast<std::size_t>(width) * height);
+    for (std::uint32_t y = 0; y < height; ++y) {
+        for (std::uint32_t x = 0; x < width; ++x) {
+            const std::uint32_t cx = x * src.magh, cy = y * src.magv;
+            std::uint32_t front = 0, back = src.bgcolor;
+            if ((src.pmode & 2u) && !(src.pmode & 0x80u))
+                scanout_pixel(src.circuits[1], cx, cy, src.halved, back);
+            if ((src.pmode & 1u) && scanout_pixel(src.circuits[0], cx, cy, src.halved, front)) {
+                const auto alpha = (src.pmode & 0x20u) ? (src.pmode >> 8) & 255u : std::min((front >> 24) * 2u, 255u);
+                back = merge_scanout(front, back, alpha);
+            }
+            rgba[static_cast<std::size_t>(y) * width + x] = back | 0xFF000000u;
+        }
+    }
+#ifdef PS2_GPU
+    if (!g_gpu_frame.empty() && g_gpu_frame.size() == rgba.size()) {
+        std::size_t differ = 0;
+        int worst = 0;
+        for (std::size_t i = 0; i < rgba.size(); ++i) {
+            int delta = 0;
+            for (int ch = 0; ch < 24; ch += 8)
+                delta = std::max(delta, std::abs(static_cast<int>((rgba[i] >> ch) & 0xFFu) - static_cast<int>((g_gpu_frame[i] >> ch) & 0xFFu)));
+            if (delta > 2) ++differ;
+            worst = std::max(worst, delta);
+        }
+        std::fprintf(stderr, "[gs] gpu differs in %zu of %zu pixels (max %d)\n", differ, rgba.size(), worst);
+        if (std::strcmp(std::getenv("PS2_GS_COMPARE"), "show") == 0) rgba.swap(g_gpu_frame);
+    }
+#endif
+    return true;
+}
+
+bool copy_frame(std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) { return copy_frame(display_regs(), rgba, width, height); }
+
+bool copy_frame(const DisplayRegs &r, std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) {
+    static std::vector<std::uint32_t> previous;
+    bool got = false;
+#ifdef PS2_GPU
+    if (gpu_on() && !cpu_raster()) {
+        const auto src = display_source(r);
+        if (!src.width || !src.height) return false;
+        got = gpu::display_async(src, rgba, width, height);
+    } else
+#endif
+        got = display(r, rgba, width, height);
+    if (!got) return false;
+    if (previous.size() != rgba.size()) {
+        previous = rgba;
+        return true;
+    }
+    static const bool weave_off = std::getenv("PS2_NO_DEINTERLACE") != nullptr;
+    const bool blend = (r.smode2 & 3u) == 3u && !weave_off;
+    for (std::size_t i = 0; i < rgba.size(); ++i) {
+        const std::uint32_t c = rgba[i];
+        if (blend) rgba[i] = (c & previous[i]) + (((c ^ previous[i]) & 0xFEFEFEFEu) >> 1);
+        previous[i] = c;
+    }
+    return true;
+}
+
 '''
 
 [[files]]

@@ -143,8 +143,11 @@ against PCSX2/PS2 hardware remains pending.
 Eight additional real-SIO2/filesystem cases cover card persistence, reopening,
 partial writes, retry and shutdown. See [memory cards](docs/en/memory-cards.md);
 the actual game save-point cycle is a separate validation.
-With `--gpu`, seven cases compare smooth presentation against fixed-function
-linear sampling. See the [native-scale tutorial comparison](docs/en/font-presentation.md).
+The smooth-presentation experiment was withdrawn; refresh restores the
+original blit over older staging too. Two-circuit PCRTC composition has 31
+explicit CPU cases and 547 CPU/Metal cases at each of 1×/2×/3×, including
+fixed-function hardware blending references. See [GS composition](docs/en/gs-pcrtc.md)
+and the [native-scale tutorial comparison](docs/en/font-presentation.md).
 
 Use focused Conventional Commits, branches named `codex/...` and pull requests
 into `main`. The workflow and checks are described in [CONTRIBUTING](CONTRIBUTING.md).

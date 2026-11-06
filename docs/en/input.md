@@ -22,8 +22,8 @@ Right-stick keys send axis extremes 0/255; release returns to center 128.
 Opposite directions cancel. Builds from C14 give a connected gamepad priority
 over all port-1 gameplay input; disconnecting restores keyboard input.
 Keyboard does not drive port 2. Gamepad mappings retain upstream behavior.
-The older local C12 runner still combines keyboard/gamepad until refreshed;
-source validation does not validate that older executable.
+The November 6 refresh deployed C14 with C15 to the local runner. Full
+physical validation still awaits the replacement controller.
 
 `tests/window_input.cpp` substitutes only SDL input with synthetic states,
 runs the real staged host poller and reads the real SIO2 response. Eighteen

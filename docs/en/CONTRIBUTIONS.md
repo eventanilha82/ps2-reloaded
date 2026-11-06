@@ -23,6 +23,7 @@ or pull requests in upstream repositories.
 | C12 | SIO2/host storage: complete-file commit, retain pending data after failure, validate raw input and force commit at shutdown with authoritative error | Six base regressions fail and pass with fix; ordinary persistence/reopening pass on both; eight cases and integrated Metal pipeline passed; actual game save-point cycle pending |
 | C13 | Withdrawn presentation-smoothing experiment; current staging restores the pinned original blit | Historical seven-case sampler/replay evidence retained; owner rejected it as a GS fidelity solution. Restaging regression and full synthetic Metal suite pass after restoration |
 | C14 | Existing host poller: connected port-1 gamepad owns gameplay input; keyboard is restored on disconnection | Base fails right-stick ownership; 18 SIO2 cases and normal check pass. Full physical replacement-controller test remains pending; no remap for missing HID buttons |
+| C15 | Existing CPU/Metal PCRTC scanout composes both read circuits using PMODE, independent DISPFB/DISPLAY and captured BGCOLOR | Circuit-2-only bug reproduced; 31 explicit CPU cases and 547 CPU/Metal cases at each of 1×/2×/3×, including all ALP/pixel-alpha values against hardware blending. Full post-merge scene fidelity remains pending; [method](gs-pcrtc.md) |
 
 C4 is a local development adaptation. C5 concerns this adapter rather than a
 replacement runtime. All others retain audited preimages and reproducible

@@ -279,7 +279,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "68a063d653c37deeea86a7658dced0b3489dc8e5f4bb2ce64bf9b914a9582c81"
+after_sha256 = "d7d86802a2e213dee18e518b0ae790518ff82092e5b0d61ee62cbff2e6c842a9"
 
 [[files.edits]]
 before = '''
@@ -557,10 +557,46 @@ after = '''
     }
 '''
 
+
+# C15: compose PCRTC read circuits in the existing scanout pass.
+[[files.edits]]
+before = '''
+bool present(const DisplaySource &src) {'''
+after = '''
+std::uint32_t display_params(const DisplaySource &src, std::uint32_t destination = 0) {
+    const auto &a = src.circuits[0], &b = src.circuits[1];
+    return push_params({src.width, src.height, src.halved ? 1u : 0u, destination,
+                        src.pmode, src.bgcolor, src.magh, src.magv,
+                        a.fbp, a.fbw, a.psm, a.dbx, a.dby, a.x, a.y, a.width, a.height, a.magh, a.magv,
+                        b.fbp, b.fbw, b.psm, b.dbx, b.dby, b.x, b.y, b.width, b.height, b.magh, b.magv});
+}
+
+bool present(const DisplaySource &src) {'''
+
+[[files.edits]]
+before = '''
+push_params({src.fbp, src.fbw, src.psm, src.dbx, src.dby, src.width, src.height, src.halved ? 1u : 0u, current})'''
+after = '''
+display_params(src, current)'''
+
+[[files.edits]]
+before = '''
+        const std::uint32_t param = push_params({src.fbp, src.fbw, src.psm, src.dbx, src.dby, src.width, src.height, src.halved ? 1u : 0u});'''
+after = '''
+        const std::uint32_t param = display_params(src);'''
+
+[[files.edits]]
+before = '''
+
+    const std::uint32_t param = push_params({src.fbp, src.fbw, src.psm, src.dbx, src.dby, src.width, src.height, src.halved ? 1u : 0u});'''
+after = '''
+
+    const std::uint32_t param = display_params(src);'''
+
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "ce654ff9c1c3668a004fa1b147b05c1e2384c011a68d50c6dc6d4b2d5acf34a9"
+after_sha256 = "9243a0a92989ba663ec9e38fe848b9d77ed88a2f14acae24fbce245bd6417b13"
 
 [[files.edits]]
 before = '''
@@ -608,11 +644,95 @@ after = '''
         case 1u {
 '''
 
+
+# C15: compose PCRTC read circuits in the existing scanout pass.
+[[files.edits]]
+before = '''
+@compute @workgroup_size(8, 8)
+fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let w = prm(5u) * SCALE;
+    let h = prm(6u) * SCALE;
+    if (gid.x >= w || gid.y >= h) {
+        return;
+    }
+    let psm = prm(2u);
+    var sy = gid.y;
+    if (prm(7u) != 0u) {
+        sy = gid.y / 2u;
+    }
+    var c = read_sample(psm, prm(0u), prm(1u), prm(3u) + gid.x / SCALE, prm(4u) + sy / SCALE, (sy % SCALE) * SCALE + gid.x % SCALE);
+    if (psm == PSMCT16 || psm == PSMCT16S) {
+        c = ((c & 0x1Fu) << 3u) | ((c & 0x3E0u) << 6u) | ((c & 0x7C00u) << 9u);
+    }
+    scratch[prm(8u) + gid.y * w + gid.x] = c | 0xFF000000u;
+}
+
+'''
+after = '''
+struct Scanout {
+    color: u32,
+    valid: bool,
+}
+
+fn scanout(circuit: u32, pixel: vec2<u32>) -> Scanout {
+    let base = 8u + circuit * 11u;
+    let clock = pixel * vec2<u32>(prm(6u), prm(7u));
+    let start = vec2<u32>(prm(base + 5u), prm(base + 6u)) * SCALE;
+    let extent = vec2<u32>(prm(base + 7u), prm(base + 8u)) * SCALE;
+    if (any(clock < start) || any(clock - start >= extent)) {
+        return Scanout(0u, false);
+    }
+    let local = (clock - start) / vec2<u32>(prm(base + 9u), prm(base + 10u));
+    let sx = local.x;
+    var sy = local.y;
+    if (prm(2u) != 0u) { sy /= 2u; }
+    let psm = prm(base + 2u);
+    var c = read_sample(psm, prm(base), prm(base + 1u),
+                        (prm(base + 3u) + sx / SCALE) & 0x7FFu,
+                        (prm(base + 4u) + sy / SCALE) & 0x7FFu,
+                        (sy % SCALE) * SCALE + sx % SCALE);
+    if (psm == PSMCT16 || psm == PSMCT16S) {
+        c = ((c & 0x1Fu) << 3u) | ((c & 0x3E0u) << 6u) |
+            ((c & 0x7C00u) << 9u) | select(0u, 0x80000000u, (c & 0x8000u) != 0u);
+    } else if (psm == PSMCT24) {
+        c = (c & 0xFFFFFFu) | 0x80000000u;
+    }
+    return Scanout(c, true);
+}
+
+@compute @workgroup_size(8, 8)
+fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let w = prm(0u) * SCALE;
+    let h = prm(1u) * SCALE;
+    if (gid.x >= w || gid.y >= h) { return; }
+    let pmode = prm(4u);
+    var back = prm(5u) & 0xFFFFFFu;
+    if ((pmode & 2u) != 0u && (pmode & 0x80u) == 0u) {
+        let second = scanout(1u, gid.xy);
+        if (second.valid) { back = second.color; }
+    }
+    if ((pmode & 1u) != 0u) {
+        let first = scanout(0u, gid.xy);
+        if (first.valid) {
+            var alpha = min((first.color >> 24u) * 2u, 255u);
+            if ((pmode & 0x20u) != 0u) { alpha = (pmode >> 8u) & 255u; }
+            let shifts = vec3<u32>(0u, 8u, 16u);
+            let s = (vec3<u32>(first.color) >> shifts) & vec3<u32>(255u);
+            let d = (vec3<u32>(back) >> shifts) & vec3<u32>(255u);
+            let c = (s * alpha + d * (255u - alpha) + vec3<u32>(127u)) / 255u;
+            back = c.r | (c.g << 8u) | (c.b << 16u);
+        }
+    }
+    scratch[prm(3u) + gid.y * w + gid.x] = back | 0xFF000000u;
+}
+
+'''
+
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "ff54eaf06baf316583b7d07a60b1159051dfd68cfd19d9fb60bd4b8e2123f5b8"
+after_sha256 = "e4b2d1e3e80411582720ee813f83a0716998094c863b5ec806a0bafe91675b08"
 
 [[files.edits]]
 before = '''
@@ -938,4 +1058,87 @@ after = '''
 }
 
 @compute @workgroup_size(64)
+'''
+
+# C15: compose PCRTC read circuits in the existing scanout pass.
+[[files.edits]]
+before = '''
+@compute @workgroup_size(8, 8)
+fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let w = prm(5u) * SCALE;
+    let h = prm(6u) * SCALE;
+    if (gid.x >= w || gid.y >= h) {
+        return;
+    }
+    let psm = prm(2u);
+    var sy = gid.y;
+    if (prm(7u) != 0u) {
+        sy = gid.y / 2u;
+    }
+    var c = read_sample(psm, prm(0u), prm(1u), prm(3u) + gid.x / SCALE, prm(4u) + sy / SCALE, (sy % SCALE) * SCALE + gid.x % SCALE);
+    if (psm == PSMCT16 || psm == PSMCT16S) {
+        c = ((c & 0x1Fu) << 3u) | ((c & 0x3E0u) << 6u) | ((c & 0x7C00u) << 9u);
+    }
+    scratch[prm(8u) + gid.y * w + gid.x] = c | 0xFF000000u;
+}
+
+'''
+after = '''
+struct Scanout {
+    color: u32,
+    valid: bool,
+}
+
+fn scanout(circuit: u32, pixel: vec2<u32>) -> Scanout {
+    let base = 8u + circuit * 11u;
+    let clock = pixel * vec2<u32>(prm(6u), prm(7u));
+    let start = vec2<u32>(prm(base + 5u), prm(base + 6u)) * SCALE;
+    let extent = vec2<u32>(prm(base + 7u), prm(base + 8u)) * SCALE;
+    if (any(clock < start) || any(clock - start >= extent)) {
+        return Scanout(0u, false);
+    }
+    let local = (clock - start) / vec2<u32>(prm(base + 9u), prm(base + 10u));
+    let sx = local.x;
+    var sy = local.y;
+    if (prm(2u) != 0u) { sy /= 2u; }
+    let psm = prm(base + 2u);
+    var c = read_sample(psm, prm(base), prm(base + 1u),
+                        (prm(base + 3u) + sx / SCALE) & 0x7FFu,
+                        (prm(base + 4u) + sy / SCALE) & 0x7FFu,
+                        (sy % SCALE) * SCALE + sx % SCALE);
+    if (psm == PSMCT16 || psm == PSMCT16S) {
+        c = ((c & 0x1Fu) << 3u) | ((c & 0x3E0u) << 6u) |
+            ((c & 0x7C00u) << 9u) | select(0u, 0x80000000u, (c & 0x8000u) != 0u);
+    } else if (psm == PSMCT24) {
+        c = (c & 0xFFFFFFu) | 0x80000000u;
+    }
+    return Scanout(c, true);
+}
+
+@compute @workgroup_size(8, 8)
+fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let w = prm(0u) * SCALE;
+    let h = prm(1u) * SCALE;
+    if (gid.x >= w || gid.y >= h) { return; }
+    let pmode = prm(4u);
+    var back = prm(5u) & 0xFFFFFFu;
+    if ((pmode & 2u) != 0u && (pmode & 0x80u) == 0u) {
+        let second = scanout(1u, gid.xy);
+        if (second.valid) { back = second.color; }
+    }
+    if ((pmode & 1u) != 0u) {
+        let first = scanout(0u, gid.xy);
+        if (first.valid) {
+            var alpha = min((first.color >> 24u) * 2u, 255u);
+            if ((pmode & 0x20u) != 0u) { alpha = (pmode >> 8u) & 255u; }
+            let shifts = vec3<u32>(0u, 8u, 16u);
+            let s = (vec3<u32>(first.color) >> shifts) & vec3<u32>(255u);
+            let d = (vec3<u32>(back) >> shifts) & vec3<u32>(255u);
+            let c = (s * alpha + d * (255u - alpha) + vec3<u32>(127u)) / 255u;
+            back = c.r | (c.g << 8u) | (c.b << 16u);
+        }
+    }
+    scratch[prm(3u) + gid.y * w + gid.x] = back | 0xFF000000u;
+}
+
 '''

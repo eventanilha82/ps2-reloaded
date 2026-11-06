@@ -7,7 +7,8 @@ como solução para fidelidade GS. Este documento conserva a investigação
 histórica. Em 6/11, o staging passou a restaurar o blit original fixado,
 inclusive sobre um shader antigo materializado. A regressão falha com C13
 e passa com a restauração; a suíte sintética completa com Metal passou.
-Composição PCRTC e deinterlace seguem como investigação de hardware.
+A composição PCRTC agora tem [correção geral e testes próprios](gs-pcrtc.md);
+a referência final da cena e deinterlace seguem em validação.
 
 O usuário confirmou áudio limpo nos dois trechos curtos de combate e voltou
 a apontar baixa qualidade/suavização nas letras das orientações. O problema

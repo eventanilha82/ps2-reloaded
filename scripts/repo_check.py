@@ -17,7 +17,7 @@ BINARY_HEADERS = (b"\x7fELF", b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"MZ")
 TOPICS = (
     "architecture", "compatibility", "progress", "input", "research", "upstreams",
     "additional-upstreams", "aa1-audio-research", "gs-aa1", "gs-queue",
-    "native-cadence", "memory-cards", "font-presentation", "differential-testing", "RUNTIME_NOTES", "CONTRIBUTIONS",
+    "native-cadence", "memory-cards", "font-presentation", "gs-pcrtc", "differential-testing", "RUNTIME_NOTES", "CONTRIBUTIONS",
 )
 
 

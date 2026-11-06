@@ -50,3 +50,14 @@ Uma rodada de combate de 1.800 frames nesse runner consumiu todos os
 ciclo real de save point continuam pendentes. Não atribuir ao novo hash
 os demais resultados de janela/filme da tabela anterior.
 Detalhes: [memory-cards.md](memory-cards.md).
+
+## Atualização PCRTC C15 — 6/11/2026
+
+Runner `59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60`.
+Refresh/verify passaram; 157 pares EE/VU mantiveram tamanho/mtime e saves
+permaneceram vazios. C14 e C15 aplicados, blit original preservado.
+Tutorial interno: 512×448, frame 9.902; limite 9.906 e ciclos iguais na base
+e no novo. Combate: 900 frames, janela Metal, sem captura, SDL dummy;
+720.000 frames PCM consumidos, zero faltas, limite 12.900 confirmado e
+processo aguardado. Mediana do contador 56,9/s em ambos os builds; não é
+medida de imagens únicas ou escuta física. [Evidência e limites](gs-pcrtc.md).

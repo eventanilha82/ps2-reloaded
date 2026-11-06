@@ -81,7 +81,17 @@ def main():
     translated = {p.name: (hashlib.sha256(p.read_bytes()).hexdigest(), p.stat().st_mtime_ns)
                   for p in generated.glob("*.cpp")}
     objects = {str(p): p.stat().st_mtime_ns for p in (native / "CMakeFiles/ps2game.dir").rglob("*.o")}
+    upstream_blit = ROOT / "third_party/ps2-web-recomp/runtime/src/gs/gpu/blit.wgsl"
+    original_blit = upstream_blit.read_bytes()
+    staged_blit = native.parent.parent / "runtime/src/gs/gpu/blit.wgsl"
+    obsolete_blit = staged_blit.with_name("blit.wgsl.obsolete")
+    # Replace the staging symlink itself; never write through it into upstream.
+    obsolete_blit.write_bytes(original_blit + b"\n// synthetic obsolete presentation policy\n")
+    obsolete_blit.replace(staged_blit)
+    assert upstream_blit.read_bytes() == original_blit
     refreshed = json.loads(run("refresh-runtime", "smoke"))
+    assert staged_blit.read_bytes() == original_blit
+    assert upstream_blit.read_bytes() == original_blit
     assert refreshed["elf_sha256"] == receipt["elf_sha256"]
     assert refreshed["generated_units"] == receipt["generated_units"]
     assert refreshed["save_dir"] == receipt["save_dir"]
@@ -148,7 +158,8 @@ int main(int argc, char **argv) {
                 "checks": ["taken branch delay slot", "branch-likely annulment", "64-bit register/store", "FPU 1+2=3", "128-bit LQ/SQ", "persistent save directory", "tamper refusal", "hostile paths", "incremental synthetic VU build", "malformed VU recording refusal", "runtime refresh preserves EE/VU sources and objects", "15 synthetic GS AA1 cases", "15 surface acquisition cases with real GPU work when --gpu", "18 GS queue wake/timeout cases", "18 keyboard/gamepad to SIO2 cases", "1600 independent AA1 geometries", "28800 CPU reference draws", "1800 Metal reference draws when --gpu", "SPSC audio exact PCM and concurrent transport", "6 real SPU2 mixer cases with overflow sanitizer", "SDL callback drains all 4800 frames"],
                 "render_lifecycle_checks": ["stats ordered after queued render work", "200000 concurrent frame publications and coalesced resize pairs", "scoped Objective-C destruction before thread exit on macOS"],
                 "card_checks": ["SIO2 write/read and debounce", "fresh process reopening", "retry after missing directory", "partial write preserves complete old card", "hard-link original preserved", "shutdown flush", "shutdown persistence error is a failed run", "truncated card refused without changes"],
-                "presentation_checks": ["staging restores the pinned original blit; C13 smooth policy withdrawn"],
+                "presentation_checks": ["runtime refresh restores a stale staged blit without changing upstream or EE/VU objects; C13 smooth policy withdrawn"],
+                "scanout_checks": ["31 explicit CPU PCRTC cases", "547 CPU/Metal cases at each of 1x, 2x and 3x when --gpu", "256 ALP weights and 256 pixel-alpha values against fixed-function hardware blending", "PMODE, BGCOLOR, 16/16S/24/32-bit colors, rectangles, offsets and magnification", "asynchronous capture and present use the composed scanout"],
                 "synthetic_gpu_required": args.gpu,
                 "gameplay_validated": False}
     (ROOT / "docs/evidence/native-smoke.json").write_text(json.dumps(evidence, indent=2) + "\n")

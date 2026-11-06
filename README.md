@@ -150,7 +150,7 @@ O teste nativo verifica branch delay slot, branch-likely, valores de 64 bits,
 FPU, LQ/SQ de 128 bits, não retorno de `Exit`, integridade da ISO, recusa de
 binário alterado e preservação do caminho de saves. Também verifica quinze
 casos de cobertura AA1, 1.600 geometrias independentes, 28.800 desenhos CPU,
-dezoito de fila, dezesseis de teclado/gamepad até SIO2 e mixer/transporte de
+dezoito de fila, dezoito de teclado/gamepad até SIO2 e mixer/transporte de
 áudio. Para exigir também 1.800 desenhos na GPU, execute
 `python3 scripts/native_smoke.py --gpu`. Os dez testes VU upstream
 também comparam saídas nativas e Wasm. A estratégia PCSX2 está em
@@ -163,8 +163,11 @@ quinze casos de recuperação de superfície com trabalho Metal real.
 Oito casos adicionais exercitam persistência do card pelo SIO2 real, incluindo
 escrita parcial, retry e fechamento. Método e limites em
 [memory cards](docs/memory-cards.md); o ciclo de save point real é separado.
-Sete casos com `--gpu` validam a apresentação bilinear suave contra um sampler
-do hardware. Comparação do tutorial em 1×: [fontes e apresentação](docs/font-presentation.md).
+O experimento de apresentação suave foi retirado; o refresh restaura o blit
+original também em stages antigos. A composição dos dois circuitos PCRTC
+tem 31 casos explícitos em CPU e 547 CPU/Metal em cada escala 1×/2×/3×,
+incluindo referência do blender fixo da GPU. Método e limites:
+[composição GS](docs/gs-pcrtc.md) e [fontes em 1×](docs/font-presentation.md).
 
 ## Limitações e evidências
 

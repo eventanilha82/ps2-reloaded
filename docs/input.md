@@ -24,8 +24,8 @@ retorna ao centro (128). Direções opostas simultâneas se anulam. Nos builds
 a partir de C14, um gamepad conectado tem prioridade sobre todo o input de
 gameplay da porta 1; desconectar restaura o teclado. O teclado não controla
 a porta 2. Os botões e eixos do gamepad mantêm o mapeamento upstream.
-O runner local C12 anterior ainda usa combinação de teclado/gamepad até o
-próximo refresh; não confundir a validação do fonte com esse binário.
+O refresh de 6/11 aplicou C14 ao runner local junto de C15. A validação
+física completa continua pendente do controle substituto.
 
 `tests/window_input.cpp` substitui somente a entrada SDL por teclas e eixos
 sintéticos, executa o poller do host preparado e lê os bytes produzidos pelo

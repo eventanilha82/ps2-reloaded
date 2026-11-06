@@ -217,3 +217,18 @@ O diagnóstico do DS4 anterior foi encerrado pelo usuário após os quatro
 frontais responderem por ponte; nenhuma peça específica foi diagnosticada.
 Estado: rascunho local, nada enviado ao upstream.
 
+## C15 — Compor os dois circuitos de leitura do PCRTC
+
+Alvos: GS.cpp/GPU.cpp, descritores e o compute pass `display` existente.
+O runtime descartava o circuito 1 quando EN2 estava ativo. Caso próprio com
+PMODE `0x8023` falha na base: azul em vez da mistura vermelho/azul.
+Preservar buffers, formatos, retângulos, magnificação, MMOD/ALP/SLBG e
+BGCOLOR capturado; os caminhos de CPU, captura e apresentação compartilham
+o descritor. Sem filtro de fonte, mudança no jogo ou novo renderer.
+
+Trinta e um casos explícitos em CPU e 547 CPU/Metal em cada escala 1×/2×/3×
+passaram, incluindo todos os valores ALP e alphas de pixel contra o blender
+fixo da GPU. Referências: manual GS Sony e PCSX2 separado. Alpha de feedback,
+timing/entrelaçamento completo e referência final da cena continuam pendentes.
+Método e limites: [gs-pcrtc.md](gs-pcrtc.md). Estado: rascunho local, nada
+enviado ao upstream.

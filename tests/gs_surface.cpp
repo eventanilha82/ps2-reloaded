@@ -50,7 +50,9 @@ int main() {
         {"error", WGPUSurfaceGetCurrentTextureStatus_Error, 3},
     };
     gpu::DisplaySource display{};
-    display.fbw = 1;
+    display.pmode = 0xff21;
+    display.circuits[0].fbw = 1;
+    display.circuits[0].width = display.circuits[0].height = 64;
     display.width = display.height = 64;
     std::vector<std::uint32_t> clear(gs::kMemorySize / 4);
     bool passed = true;

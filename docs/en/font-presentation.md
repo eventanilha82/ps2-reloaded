@@ -7,7 +7,8 @@ a GS fidelity solution. This page preserves the historical investigation.
 On November 6 staging was changed to restore the pinned original blit over
 older materialized policies as well. The regression fails with C13 and passes
 with restoration; the full synthetic Metal suite passed. PCRTC composition
-and deinterlacing remain hardware-fidelity work.
+now has a [general fix and dedicated tests](gs-pcrtc.md); final scene
+comparison and deinterlacing remain hardware-fidelity work.
 
 The historical `fr...` reference images came from `GSRendererSW::GetOutput`
 before PCRTC merging. Framebuffer agreement does not validate final scanout.

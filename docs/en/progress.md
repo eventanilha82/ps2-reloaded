@@ -194,3 +194,32 @@ A controller-priority candidate passed 18 synthetic SIO2 cases and the normal
 check, but has not been deployed and does not fix missing HID inputs.
 Sanitized metadata: `../evidence/controller-input-diagnostic.json`.
 Full physical controls, real save points and campaign remain unverified.
+
+## C15 deployed: general PCRTC composition
+
+The red/blue PMODE `0x8023` regression fails on the base. Both read circuits
+now compose in the existing CPU/Metal scanout, retaining formats, rectangles,
+magnification and captured background. 31 CPU cases and 547 CPU/Metal cases
+at each of 1×/2×/3× passed, including ALP/pixel alpha against hardware blending.
+Normal check and full synthetic Metal integration passed, including stale-blit
+restoration and EE/VU/save-marker preservation.
+
+After local Ninja recovery, real refresh and `verify gow2` passed. Runner
+`59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60`
+contains C14/C15 and the original blit. All 157 EE/VU sources and objects
+kept size/mtime; receipt matches, and saves stayed empty and preserved.
+The tutorial was internally recaptured at frame 9,902, 512×448. Its circuits
+read the same buffer one line apart with ALP 128/255; scanout now applies
+that blend without changing atlas/game logic. Both probes stopped at 9,906
+with the same guest-cycle total.
+
+A sequential 900-frame combat pair used Metal windows, no capture and SDL
+dummy audio: median presentation counter 56.9/s on both; each consumed all
+720,000 PCM frames without shortage. This is neither unique-image FPS,
+physical listening nor a statistical benchmark; startup/cache differed.
+[Method and limits](gs-pcrtc.md).
+
+Next graphics validation needs an independent post-merge scene reference,
+separating PCRTC from deinterlacing. Real save points and longer audio/sync
+sessions follow; physical controls await replacement. GoW I and higher
+resolutions retain their separate roadmap and criteria.

@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- General two-circuit PCRTC composition on CPU/Metal: PMODE, formats, offsets, magnification and captured BGCOLOR. 31 CPU cases and 547 CPU/Metal cases at each of 1×/2×/3×; runtime refresh and 1× tutorial recapture completed, preserving 157 EE/VU source/object pairs.
 - Connected port-1 gamepad owns gameplay input; disconnecting restores keyboard input. Eighteen SIO2 cases, with base priority failure reproduced; full replacement-controller validation remains pending.
 - C13 smooth-presentation experiment withdrawn at the owner's request. Staging restores the pinned original blit in older builds too; regression and full synthetic Metal suite passed.
 - Whole-file memory-card commit, failure retry, truncated-input refusal and forced shutdown commit; eight real SIO2/filesystem cases, six reproduced base regressions. Actual game save-point validation remains pending.

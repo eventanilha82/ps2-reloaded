@@ -58,6 +58,26 @@ def main():
     command = [str(executable)] + (["--gpu"] if args.gpu else [])
     bounded(command, cwd=work, env=environment, log=work / "run.log", timeout=40)
     print((work / "run.log").read_text(), end="")
+    display_test = work / "gs-display-test"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
+               f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/wgpu-native/include'}",
+               str(ROOT / "tests/gs_display.cpp"), "-o", str(display_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "display-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(display_test)],
+                cwd=work, env=environment, log=work / "display-sign.log", timeout=15)
+    bounded([str(display_test)], cwd=work, env=environment, log=work / "display-cpu.log", timeout=15)
+    print((work / "display-cpu.log").read_text(), end="")
+    if args.gpu:
+        for scale in (1, 2, 3):
+            log = work / f"display-gpu-{scale}.log"
+            bounded([str(display_test), "--gpu"], cwd=work,
+                    env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=30)
+            diagnostic = log.read_text()
+            if f"547 cases passed (CPU/Metal, scale {scale})" not in diagnostic:
+                raise RuntimeError(f"Missing scaled scanout result; log: {log}")
+            print(diagnostic, end="")
     if args.gpu:
         surface_test = work / "gs-surface-test"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",

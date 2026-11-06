@@ -531,3 +531,32 @@ A auditoria de PCRTC também confirmou que as imagens PCSX2 `fr...` anteriores
 são dumps de `GetOutput`, antes da mistura dos circuitos. São referência de
 framebuffer, sem validar o scanout composto final. Um caso sintético próprio
 com dois buffers reproduziu a seleção indevida do circuito 2 no runtime.
+
+### C15 aplicado: composição PCRTC geral
+
+A regressão vermelho/azul com PMODE `0x8023` falha na base. A implementação
+compõe os dois circuitos no scanout CPU/Metal existente, conservando formatos,
+retângulos, magnificação e background capturado. São 31 casos CPU e 547
+CPU/Metal em cada escala 1×/2×/3×, incluindo ALP/alpha contra o blender fixo
+da GPU. Check normal e integração sintética Metal completa passaram, incluindo
+restauração de blit obsoleto, cache EE/VU e marcador de save.
+
+O refresh real passou após recuperar Ninja; `verify gow2` passou. Runner
+`59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60`,
+agora com C14/C15 e blit original. As 157 fontes/157 objetos conservaram
+tamanho/mtime, o receipt confere e saves permaneceram vazios e preservados.
+O tutorial foi recapturado em 512×448 no frame 9.902. Os dois circuitos do
+jogo leem o mesmo buffer com uma linha de diferença e ALP 128/255; o resultado
+agora inclui essa mistura, sem mudar atlas ou lógica guest. Ambos os probes
+pararam no limite 9.906 com o mesmo total de ciclos.
+
+Um par de combate com janela Metal, sem captura e com áudio SDL dummy,
+executou 900 frames por build: mediana do contador de apresentação 56,9/s
+em ambos; cada um consumiu 720.000 frames PCM, sem falta. Não mede imagens
+únicas, escuta física ou desempenho estatístico; startup/cache diferiram.
+Detalhes e evidência sanitizada em [gs-pcrtc.md](gs-pcrtc.md).
+
+Próxima validação gráfica: referência independente da cena após a mistura,
+separando PCRTC e deinterlace. Depois, ciclo real de save point e sessões
+longas de áudio/sincronismo; controle físico aguarda substituto. GoW I e
+resoluções maiores continuam no plano, com seus próprios critérios.

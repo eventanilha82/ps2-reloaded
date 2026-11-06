@@ -31,6 +31,7 @@ fn patches() -> Result<Vec<SourcePatch>> {
         include_str!("../../../patches/ps2-web-recomp-aa1.toml"),
         include_str!("../../../patches/ps2-web-recomp-macos-queue.toml"),
         include_str!("../../../patches/ps2-web-recomp-render-owner.toml"),
+        include_str!("../../../patches/ps2-web-recomp-display.toml"),
         include_str!("../../../patches/ps2-web-recomp-presentation.toml"),
     ] {
         files.extend(toml::from_str::<Patches>(text)?.files);
