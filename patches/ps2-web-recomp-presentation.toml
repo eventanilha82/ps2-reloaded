@@ -1,19 +1,7 @@
-# C13: smooth bilinear presentation at native internal scale; pinned MIT source.
+# C13 withdrawn: restore the pinned original on fresh and older staging trees.
+# An explicit identity entry replaces previously materialized blit shaders.
 [[files]]
 path = "gpu/blit.wgsl"
 before_sha256 = "e7dcd54bdef3b0b4d6133eb8d0a1d86995976caa7b6e672ea00764a146536fbd"
-after_sha256 = "67282af7a6a9b42feffdc3fcb8ab172b318ec6022db062ce1a808a1f83db0cb2"
-
-[[files.edits]]
-before = '''
-    let scale = max(floor(vec2<f32>(f32(blit.out_width), f32(blit.out_height)) / size), vec2<f32>(1.0));
-    let t = uv * size;
-    let d = fract(t) - 0.5;
-    let region = 0.5 - 0.5 / scale;
-    let p = floor(t) + (d - clamp(d, -region, region)) * scale;
-'''
-after = '''
-    // Match smooth bilinear presentation: one native texel center per pixel.
-    // Keep rasterization and the game's texture filtering unchanged.
-    let p = uv * size - vec2<f32>(0.5);
-'''
+after_sha256 = "e7dcd54bdef3b0b4d6133eb8d0a1d86995976caa7b6e672ea00764a146536fbd"
+edits = []

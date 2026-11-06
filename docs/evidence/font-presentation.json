@@ -56,7 +56,8 @@
         }
       }
     },
-    "logical_import_crosscheck": "same result after corrected direct import; no differing-layout claim"
+    "logical_import_crosscheck": "same result after corrected direct import; no differing-layout claim",
+    "scanout_scope": "GetOutput framebuffer dump before PCRTC merge; does not validate the final composed scanout"
   },
   "presentation": {
     "output_dimensions": [
@@ -142,5 +143,11 @@
     "size_mtime_preserved": true,
     "save_path_preserved": true,
     "persistent_save_files": 0
+  },
+  "policy_status": {
+    "status": "withdrawn at owner request",
+    "withdrawal_date": "2026-11-06",
+    "current_source": "pinned original blit, including older staged files",
+    "evidence": "presentation-withdrawal.json"
   }
 }

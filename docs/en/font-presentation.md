@@ -2,6 +2,16 @@
 
 [Português (Brasil)](../font-presentation.md) · [Documentation](README.md)
 
+**C13 experiment withdrawn.** The owner rejected presentation smoothing as
+a GS fidelity solution. This page preserves the historical investigation.
+On November 6 staging was changed to restore the pinned original blit over
+older materialized policies as well. The regression fails with C13 and passes
+with restoration; the full synthetic Metal suite passed. PCRTC composition
+and deinterlacing remain hardware-fidelity work.
+
+The historical `fr...` reference images came from `GSRendererSW::GetOutput`
+before PCRTC merging. Framebuffer agreement does not validate final scanout.
+
 The user confirmed clean audio in two short combat clips and identified poor
 smoothing in command instructions, rather than missing button outlines.
 The internal tutorial frame 9,902 remains **512×448 at 1×**, SHA-256
@@ -25,12 +35,13 @@ resolution remains 512×448. The old blit holds enlarged pixel interiors flat,
 making letter steps more visible. PCSX2 v2.8.2 defaults to
 [BilinearSmooth](https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/Pcsx2Config.cpp#L719).
 
-C13 uses smooth bilinear reconstruction in the existing presentation shader.
+C13 tested smooth bilinear reconstruction in the existing presentation shader.
 There is no font mask, game condition, texture replacement or game-code change.
 Rasterization, AA1, internal resolution, clocks and audio transport are preserved.
 This changes enlargement, not the detail contained in the original font atlas.
 
-`tests/gs_presentation.cpp` compares the actual WGSL against a real GPU linear
+The [historical C13 test](https://github.com/eventanilha82/ps2-reloaded/blob/15de868cd7d4ad290e19e3fd74583c9c3454d693/tests/gs_presentation.cpp)
+compared the actual WGSL against a real GPU linear
 sampler, using original synthetic pixels and offscreen targets. Seven cases
 cover exact 1:1 identity, integer/fractional scaling, reduction, aspect changes
 and edge clamping. The base passes identity and fails 2×; the fix passes all

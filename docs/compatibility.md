@@ -154,8 +154,12 @@ não equivalem a fidelidade completa do GS. O usuário confirmou áudio limpo
 nos dois trechos de combate anteriores e som aparentemente correto na sessão
 livre. [Método, números e limites](font-presentation.md).
 
-O executável em uso voltou ao C12 acima. Retirar a aplicação C13 no fonte
-e restaurar stages anteriores antes de outro refresh ainda está pendente.
+O executável em uso voltou ao C12 acima. Em 6/11, a aplicação C13 foi retirada
+do fonte e o staging passou a restaurar o blit original também sobre versões
+antigas. Regressão e suíte sintética completa Metal passaram. O refresh de
+GoW II encontrou Ninja local ausente e restaurou o executável anterior, sem
+mudar receipt, 157 fontes/objetos EE/VU ou saves. Nova aplicação no runner
+fica pendente; [evidência](evidence/presentation-withdrawal.json).
 
 ## Diagnóstico posterior do controle físico
 

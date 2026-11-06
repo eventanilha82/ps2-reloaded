@@ -5,7 +5,7 @@
 ## Unreleased
 
 - Connected port-1 gamepad owns gameplay input; disconnecting restores keyboard input. Eighteen SIO2 cases, with base priority failure reproduced; full replacement-controller validation remains pending.
-- Smooth bilinear presentation in the existing blit at 1× internal scale, matching PCSX2 defaults; seven Metal sampler comparisons and same-scene tutorial replay, without font or game-code changes.
+- C13 smooth-presentation experiment withdrawn at the owner's request. Staging restores the pinned original blit in older builds too; regression and full synthetic Metal suite passed.
 - Whole-file memory-card commit, failure retry, truncated-input refusal and forced shutdown commit; eight real SIO2/filesystem cases, six reproduced base regressions. Actual game save-point validation remains pending.
 - Official name PS2 Reloaded; package and CLI `ps2-reloaded`.
 - Native Rust CLI over pinned REA SDK: inspect/build/run/verify/doctor,

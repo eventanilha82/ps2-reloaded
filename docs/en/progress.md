@@ -174,6 +174,22 @@ and the normal check passes. The local C12 runner awaits refresh after C13
 source withdrawal. Graphics work first prevents stale staging from reviving
 the smooth policy, then validates existing-runtime PCRTC composition.
 
+C13 source application was withdrawn using a pinned identity entry that
+restores the original blit in fresh/older staging. The regression fails with
+the smooth policy and passes after restoration. The seven policy-specific
+GPU tests were retired; historical evidence remains. Normal check and full
+synthetic Metal suite passed after a restricted no-adapter attempt and an
+input compile timeout. No failed attempt became a success or waiver.
+
+The real refresh encountered a missing project-local Ninja after signature
+verification and restored C12 plus its receipt. All 157 EE/VU sources and
+157 objects kept size/mtime; saves remained empty. Staging now contains the
+original blit. Ninja was recovered from the private backup; the disappearance
+cause is not established and deployment awaits retry. Evidence:
+`../evidence/presentation-withdrawal.json`. Earlier PCSX2 `fr...` images were
+confirmed as `GetOutput` dumps before PCRTC merging, hence framebuffer-only
+references. A new original synthetic case reproduces circuit-2-only output.
+
 A controller-priority candidate passed 18 synthetic SIO2 cases and the normal
 check, but has not been deployed and does not fix missing HID inputs.
 Sanitized metadata: `../evidence/controller-input-diagnostic.json`.

@@ -231,10 +231,14 @@ mod tests {
                 )
                 .unwrap();
                 let result = apply(&source, &patch).unwrap();
-                assert!(
-                    apply(&result, &patch).is_err(),
-                    "Already-patched source must not be patched again"
-                );
+                if patch.before_sha256 != patch.after_sha256 {
+                    assert!(
+                        apply(&result, &patch).is_err(),
+                        "Already-patched source must not be patched again"
+                    );
+                } else {
+                    assert_eq!(result, source, "Identity entries restore pinned originals");
+                }
                 assert!(
                     apply(&(source + "\n"), &patch).is_err(),
                     "Unknown source must be refused"
@@ -339,7 +343,19 @@ mod tests {
             .unwrap()
             .modified()
             .unwrap();
+        // A previously materialized presentation policy must not survive a
+        // refresh after that experiment has been withdrawn.
+        fsx::write_atomic(
+            &destination.join("gpu/blit.wgsl"),
+            "synthetic obsolete presentation policy\n",
+        )
+        .unwrap();
         stage(&source, &destination).unwrap();
+        assert_eq!(
+            fs::read_to_string(destination.join("gpu/blit.wgsl")).unwrap(),
+            fs::read_to_string(source.join("gpu/blit.wgsl")).unwrap(),
+            "Restaging must restore the pinned original presentation"
+        );
         assert_eq!(
             first_modified,
             fs::metadata(destination.join("raster.cpp"))

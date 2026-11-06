@@ -185,6 +185,10 @@ Estado: rascunho local, nada enviado ao upstream.
 
 ## C13 — Apresentação bilinear suave em escala interna nativa
 
+Estado: experimento retirado por decisão do usuário, não proposto para envio.
+O staging atual restaura o shader original, inclusive em stages antigos.
+Os resultados abaixo são históricos e não certificam a saída composta PCRTC.
+
 Alvo: `runtime/src/gs/gpu/blit.wgsl`. O blit endurecia o interior dos pixels
 ampliados; a janela HiDPI desta máquina apresenta 512×448 em 1.920×1.440.
 Aplicar reconstrução bilinear suave, conservando centros e clamp, como o

@@ -2,6 +2,13 @@
 
 **Português (Brasil)** · [English](en/font-presentation.md)
 
+**Experimento C13 retirado.** O usuário rejeitou a suavização de apresentação
+como solução para fidelidade GS. Este documento conserva a investigação
+histórica. Em 6/11, o staging passou a restaurar o blit original fixado,
+inclusive sobre um shader antigo materializado. A regressão falha com C13
+e passa com a restauração; a suíte sintética completa com Metal passou.
+Composição PCRTC e deinterlace seguem como investigação de hardware.
+
 O usuário confirmou áudio limpo nos dois trechos curtos de combate e voltou
 a apontar baixa qualidade/suavização nas letras das orientações. O problema
 relatado era a aparência das letras, diferente da antiga ausência de contorno
@@ -14,6 +21,8 @@ O frame interno 9.902 permanece **512×448, escala 1×**, SHA-256
 Quatro campos de comandos GS da mesma cena foram reproduzidos no renderer
 software do PCSX2 oficial v2.8.2, sem boot independente, BIOS ou card do usuário.
 Não equivale a uma captura de hardware PS2 ou validação do jogo inteiro.
+As imagens `fr...` usadas vieram de `GSRendererSW::GetOutput`, antes da
+mistura PCRTC. A comparação de framebuffer não valida a saída composta final.
 
 O gravador privado conserva os valores decodificados, incluindo Q, e importa
 a VRAM inicial sem alteração. Uma textura quadriculada própria, enviada por
@@ -41,14 +50,15 @@ reduzindo a transição bilinear às bordas. Esse filtro mais duro evidencia
 degraus nas letras. O
 [padrão do PCSX2 v2.8.2 é BilinearSmooth](https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/Pcsx2Config.cpp#L719).
 
-C13 usa bilinear suave no **shader de apresentação existente**. O ajuste é
+C13 testou bilinear suave no **shader de apresentação existente**. O ajuste era
 geral: não detecta fonte, HUD, título ou endereço do jogo. Preserva o raster,
 texturas, AA1, resolução interna, clocks e transporte de áudio. Não cria
 detalhe de fonte HD; muda a reconstrução dos pixels ao ampliar a imagem.
 
 ## Verificação
 
-`tests/gs_presentation.cpp` compara o blit real com um sampler bilinear do
+O [teste histórico de C13](https://github.com/eventanilha82/ps2-reloaded/blob/15de868cd7d4ad290e19e3fd74583c9c3454d693/tests/gs_presentation.cpp)
+comparava o blit real com um sampler bilinear do
 hardware, em texturas offscreen e com pixels sintéticos próprios. Sete casos
 cobrem identidade 1:1, escalas inteiras e fracionárias, redução, proporções
 diferentes e clamp. O anterior passa na identidade e falha em 2×; o novo passa
@@ -64,7 +74,9 @@ ampliação, sem alegar igualdade completa com a saída do console.
 Resultados e limites: [font-presentation.json](evidence/font-presentation.json).
 Uma primeira montagem do teste usou um buffer sem COPY_DST; foi corrigida
 antes de comparar base/candidato. A regressão registrada usa buffers válidos.
-O pipeline integrado executa esses sete casos somente com `--gpu`.
+Esses sete casos foram retirados do check atual junto da política rejeitada.
+O check atual exige que o staging restaure o original byte a byte, inclusive
+sobre uma versão antiga, sem alterar o checkout upstream.
 
 Composição dos dois circuitos PCRTC, deinterlace e fidelidade completa de
 texturas/efeitos continuam sendo problemas distintos para validação geral.

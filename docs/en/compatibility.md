@@ -78,8 +78,12 @@ unverified. User listening confirmed the earlier two short combat clips
 clean and current free-session sound apparently okay.
 [Method and limits](font-presentation.md).
 
-The executable in use was restored to C12 above. Removing C13's source
-application and restoring old staging trees before another refresh is pending.
+The executable in use was restored to C12 above. On November 6, C13 was
+withdrawn from source and staging was changed to restore the pinned original
+blit over older policies too. Regression and full synthetic Metal suite passed.
+The GoW II refresh encountered a missing local Ninja and restored the previous
+executable; receipt, 157 EE/VU source/object pairs and saves were preserved.
+Runner deployment awaits retry; [evidence](../evidence/presentation-withdrawal.json).
 
 Physical controller diagnosis remains partial. Independent IOKit capture
 received 11,699 Bluetooth reports and, in a later test, 37,969 USB reports

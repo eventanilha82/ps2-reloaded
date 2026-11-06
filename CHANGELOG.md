@@ -5,7 +5,7 @@
 ## Unreleased
 
 - Gamepad conectado tem prioridade no gameplay da porta 1; desconectar restaura o teclado. Dezoito casos SIO2, com falha de prioridade reproduzida na base; controle físico substituto ainda pendente.
-- Apresentação bilinear suave no blit existente, em escala interna 1×, alinhada ao padrão do PCSX2. Sete casos Metal contra sampler linear e replay da cena do tutorial; fontes e código do jogo preservados.
+- Experimento de apresentação suave C13 retirado por decisão do usuário. Staging restaura o blit original também em builds antigos; regressão e suíte sintética completa Metal passaram.
 - Memory cards com troca de arquivo completo, retry após falha, recusa de arquivo truncado e commit no encerramento; oito casos SIO2/filesystem, seis regressões reproduzidas na base. Ciclo de save point real segue em validação.
 - Histórico inicial por tema, documentação PT/EN, snapshots da CLI e checks de repositório/CI.
 

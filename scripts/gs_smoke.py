@@ -70,17 +70,6 @@ def main():
                     cwd=work, env=environment, log=work / "surface-sign.log", timeout=15)
         bounded([str(surface_test)], cwd=work, env=environment, log=work / "surface-run.log", timeout=30)
         print((work / "surface-run.log").read_text(), end="")
-        presentation_test = work / "gs-presentation-test"
-        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-                   f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
-                   f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/wgpu-native/include'}",
-                   str(ROOT / "tests/gs_presentation.cpp"), "-o", str(presentation_test), *libraries]
-        bounded(command, cwd=native, env=environment, log=work / "presentation-compile.log", timeout=60)
-        if sys.platform == "darwin":
-            bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(presentation_test)],
-                    cwd=work, env=environment, log=work / "presentation-sign.log", timeout=15)
-        bounded([str(presentation_test)], cwd=work, env=environment, log=work / "presentation-run.log", timeout=30)
-        print((work / "presentation-run.log").read_text(), end="")
     queue_test = work / "gs-queue-test"
     command = ["clang++", "-std=c++20", "-O2", f"-I{upstream / 'runtime/include'}",
                f"-I{upstream / 'runtime/src'}", str(ROOT / "tests/gs_queue.cpp"),

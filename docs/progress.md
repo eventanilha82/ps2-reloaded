@@ -510,3 +510,24 @@ dezoito casos SIO2. Check normal passou. O runner C12 ainda não recebeu
 essa mudança; a aplicação virá junto do refresh após retirar C13 do fonte.
 Primeiro trabalho gráfico: impedir a reativação da apresentação suave em
 stages antigos e depois validar a composição PCRTC do runtime existente.
+
+C13 foi retirado da aplicação no fonte: uma entrada de identidade com hash
+fixado restaura o blit original em stages novos/antigos. A regressão falhou
+na política suave e passou após a restauração. Os sete testes que exigiam
+essa política foram retirados, preservando os resultados históricos.
+Check normal e suíte sintética completa Metal passaram. Uma tentativa sem
+acesso ao adaptador e um timeout de compilação de input precederam a rodada
+completa aprovada; não foram transformados em sucesso ou waiver.
+
+O refresh real foi recusado após Ninja local desaparecer na execução da
+ferramenta de build, apesar de a assinatura ter sido conferida. O mecanismo
+restaurou o runner C12 e preservou o receipt. As 157 fontes/157 objetos EE/VU
+mantiveram tamanho/mtime; o diretório de saves seguia vazio. O staging já
+conserva o blit original. Causa do desaparecimento não estabelecida; Ninja
+foi recuperado do backup privado, sem instalação global. Evidências:
+`evidence/presentation-withdrawal.json`. Nova aplicação no runner pendente.
+
+A auditoria de PCRTC também confirmou que as imagens PCSX2 `fr...` anteriores
+são dumps de `GetOutput`, antes da mistura dos circuitos. São referência de
+framebuffer, sem validar o scanout composto final. Um caso sintético próprio
+com dois buffers reproduziu a seleção indevida do circuito 2 no runtime.
