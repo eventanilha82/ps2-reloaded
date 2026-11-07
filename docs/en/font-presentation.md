@@ -7,8 +7,11 @@ a GS fidelity solution. This page preserves the historical investigation.
 On November 6 staging was changed to restore the pinned original blit over
 older materialized policies as well. The regression fails with C13 and passes
 with restoration; the full synthetic Metal suite passed. PCRTC composition
-now has a [general fix and dedicated tests](gs-pcrtc.md); final scene
-comparison and deinterlacing remain hardware-fidelity work.
+has a [general fix and dedicated tests](gs-pcrtc.md). On November 7, the
+[post-merge comparison](gs-texture-filter.md) confirmed the improvement and
+exposed incorrect sampler precision, corrected internally at 1× by C16.
+The reference uses the already-installed PCSX2; motion and full deinterlacing
+remain unverified.
 
 The historical `fr...` reference images came from `GSRendererSW::GetOutput`
 before PCRTC merging. Framebuffer agreement does not validate final scanout.
@@ -54,6 +57,8 @@ For the same tutorial framebuffer at 1,920×1,440, the old filter differs above
 tolerance in 95,418 of 281,688 instruction-region pixels. The new filter has
 zero errors above one level and mean channel error 0.035 against smooth sampling.
 Shared numerical evidence: [font-presentation.json](../evidence/font-presentation.json).
-Game images/states/dumps remain private; `--gpu` runs the seven synthetic cases.
-Dual PCRTC composition, deinterlacing and full texture/effect fidelity still
-require separate general validation.
+Game images/states/dumps remain private. The historical seven-case test was
+removed with C13; current GPU checks preserve the original blit and validate
+GS behavior. Dual PCRTC composition and the sampler now have a
+[post-merge held-frame comparison](gs-texture-filter.md). Motion/deinterlacing
+and complete texture/effect fidelity still require separate validation.

@@ -2,7 +2,8 @@
 
 **Português (Brasil)** · [English](en/compatibility.md)
 
-Sessões de 2026-11-04/05, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
+Sessões de 2026-11-04 a 07, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
+Registro cronológico; a atualização mais recente é C16 abaixo.
 
 | Critério | Fixture própria | God of War II | God of War I |
 |---|---|---|---|
@@ -11,9 +12,9 @@ Sessões de 2026-11-04/05, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
 | 3. Processo inicializado | Executado e encerrado | Executado com SDL2/wgpu/Metal no Apple M4 | Pendente |
 | 4. Menu funcional | Não se aplica | Seleção e início da introdução executados | Não validado |
 | 5. Gameplay funcional | Não se aplica | Combate curto na primeira arena; confirmação visual do usuário | Não validado |
-| 6. Renderização correta | 1.600 geometrias independentes; 28.800 desenhos CPU e Metal | Arena observada; AA1 geral implementado; replay completo referencial pendente | Não validada |
+| 6. Renderização correta | AA1, composição PCRTC e 4.096 valores RGBA por sampler CPU/Metal | Tutorial 1× comparado após a composição; diferenças residuais e replay completo pendentes | Não validada |
 | 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; runner final sem faltas de PCM nos trechos de combate/cinematic; confirmação auditiva e sincronismo pendentes | Não validado |
-| 8. Input funcional | Dezesseis casos teclado/gamepad até bytes SIO2; sem dispositivo físico | Ataques e respostas observados; teclado com analógico direito e L3/R3 implementado; controle físico pendente | Não validado |
+| 8. Input funcional | Dezoito casos teclado/gamepad até bytes SIO2 | Ataques e respostas observados; prioridade do controle C14 aplicada; controle substituto pendente | Não validado |
 | 9. Saves funcionais | Oito casos SIO2/filesystem: persistência, reabertura, falhas e encerramento | Snapshot do runtime salvo/carregado; save point/memory card do jogo pendente | Não validado |
 | 10. Timing preservado | Sem alteração intencional; falta referência diferencial | Não validado | Não validado |
 | 11. Campanha completa | Não se aplica | Não validada | Não validada |
@@ -186,3 +187,19 @@ pelo jogo. 31 casos CPU e 547 CPU/Metal em cada escala 1×/2×/3× passaram.
 Um par de combate sem captura manteve a mesma mediana do contador e zero
 faltas de PCM com áudio dummy. Referência final da cena, escuta/sincronismo,
 save points e campanha continuam pendentes. [Método](gs-pcrtc.md).
+
+## Precisão de texturas C16 — 7/11
+
+Runner atual: `bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32`.
+Refresh e `verify gow2` passaram; 157 pares EE/VU e saves foram preservados.
+Pesos de quatro bits e truncamento por eixo corrigem os samplers existentes
+CPU/GS/AA1. A referência usa o PCSX2 v2.8.2 já instalado, em processo separado:
+4.096 valores RGBA UV/STQ próprios, exatos em pontos e interiores AA1.
+Metal foi conferido em 1×/2×/3×; o teste do jogo continua em 1×.
+
+No mesmo tutorial pós-composição, o erro médio das letras caiu de 1,536
+para 0,119 nível por canal. A recaptura canônica coincide com o candidato;
+24 dos 19.344 pixels do recorte ainda diferem acima de dois níveis.
+Automático e Off coincidiram nesse quadro estático; movimento, FFMD=1,
+GS completo, escuta prolongada, save point e campanha seguem pendentes.
+[Método e limites](gs-texture-filter.md).

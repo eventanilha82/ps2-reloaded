@@ -560,3 +560,68 @@ Próxima validação gráfica: referência independente da cena após a mistura,
 separando PCRTC e deinterlace. Depois, ciclo real de save point e sessões
 longas de áudio/sincronismo; controle físico aguarda substituto. GoW I e
 resoluções maiores continuam no plano, com seus próprios critérios.
+
+### Referência final e sampler C16 — 7/11
+
+Foi reutilizado o PCSX2 v2.8.2 já existente. Nenhum novo PCSX2 foi instalado
+ou compilado. As capturas válidas saíram do motor pelo comando de quadro
+único, com configuração privada. O primeiro probe tinha a subpasta macOS
+de INI incorreta e encerrou antes do replay; foi descartado. A cópia de
+Downloads deixou de estar nesse caminho; a cópia anterior do projeto tem
+o mesmo hash do executável e foi reutilizada. Causa da indisponibilidade
+não estabelecida. As instâncias de referência foram fechadas e aguardadas.
+
+Um padrão vermelho/azul próprio confirmou RGB 128/0/127 após a composição.
+No mesmo tutorial, 512×448, a referência pós-mistura confirma C15: erro
+médio no recorte das fontes 6,076 → 1,536 níveis por canal. Automático/Off
+produziram PNGs idênticas no quadro mantido; isso não valida entrelaçamento
+em movimento ou FFMD=1. O prefixo original de comandos e a VRAM são
+preservados; o período de captura posterior contém somente campos mantidos.
+
+A diferença residual de cor levou a outro caso geral: sampler bilinear
+float/arredondado em vez de pesos GS de quatro bits e truncamento por eixo.
+Oito texturas 2×2 próprias produziram 4.096 valores RGBA independentes no
+PCSX2, incluindo UV e STQ. O teste válido falha em 3.526 amostras na base
+CPU/Metal; o candidato fica exato. Um driver inicial usava os campos ST
+em vez de UV e foi corrigido antes dessas contagens; essa tentativa não
+é evidência de defeito do runtime. Erro de logging do primeiro build
+isolado também foi descartado.
+
+O candidato privado, alterando só shaders, parou em 9.906 com os mesmos
+48.693.531.739 ciclos do trecho anterior, sem mudar runner/receipt canônicos.
+Erro médio RGB total 4,187 → 0,447; no recorte das fontes 1,536 → 0,119.
+Vinte e quatro de 19.344 pixels do recorte ainda diferem acima de dois níveis.
+Check normal, `check.sh --native` e pipeline completo com Metal passaram.
+A regressão final desenha a referência tanto em pontos quanto em interiores
+AA1, com 4.096 comparações exatas por caminho CPU/Metal; escala efetiva da
+GPU conferida em 1×/2×/3×. [Método e limites](gs-texture-filter.md).
+
+A primeira integração nativa recusou o checkout por índice Git ausente e
+lock antigo sem processo proprietário. Os 110 blobs de trabalho e as 110
+entradas do lock conferiram com a árvore fixada. Lock preservado em backup
+privado, apenas o índice reconstruído; nenhum fonte upstream foi escrito.
+A integração completa passou depois dessa recuperação de metadados.
+
+Refresh aplicado: runner
+`bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32`.
+Backup C15 preservado; os 157 pares EE/VU mantiveram tamanho/mtime, receipt
+válido e saves persistentes preservados, ainda vazios. `verify gow2` passou
+em 66,55 s; uma tentativa com limite de 30 s foi encerrada/aguardada antes
+da captura. A recaptura canônica em 1× reproduziu exatamente a imagem do
+candidato e parou em 9.906 com os mesmos 48.693.531.739 ciclos.
+
+O checker genérico do SDK foi interrompido após 220 s com achados parciais
+de template Win32/GUI/release e varredura de caches ignorados. Essa execução
+não valida a fase CLI nativa definida em AGENTS/CONTRIBUTING; nenhum waiver
+foi adicionado. Os checks nativos do projeto foram concluídos separadamente.
+
+Um par de combate com janela Metal, sem captura e SDL dummy, executou
+900 frames por build: medianas do contador 58,9/s no C15 e 58,8/s no C16.
+Cada execução consumiu todos os 720.000 frames PCM sem falta e parou em
+12.900 com 63.409.652.408 ciclos; processos aguardados. Amostra sequencial
+com startup/cache diferentes; não mede imagens únicas, escuta ou desempenho
+estatístico. Evidências sanitizadas e rascunho C16 atualizados em PT/EN.
+
+Próximo marco: ciclo real de save point, fechar/reabrir e carregar o progresso;
+depois sessões longas de áudio/sincronismo. Controle substituto, GoW I e
+resoluções maiores continuam com critérios próprios, ainda pendentes.

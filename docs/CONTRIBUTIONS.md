@@ -228,7 +228,26 @@ o descritor. Sem filtro de fonte, mudança no jogo ou novo renderer.
 
 Trinta e um casos explícitos em CPU e 547 CPU/Metal em cada escala 1×/2×/3×
 passaram, incluindo todos os valores ALP e alphas de pixel contra o blender
-fixo da GPU. Referências: manual GS Sony e PCSX2 separado. Alpha de feedback,
-timing/entrelaçamento completo e referência final da cena continuam pendentes.
+fixo da GPU. Referências: manual GS Sony e PCSX2 separado. Alpha de feedback
+e timing/entrelaçamento completo continuam pendentes. A referência final do
+quadro estático e a precisão do sampler foram verificadas em C16.
 Método e limites: [gs-pcrtc.md](gs-pcrtc.md). Estado: rascunho local, nada
 enviado ao upstream.
+
+## C16 — Precisão dos pesos no sampler GS
+
+Alvo: `raster.cpp` e os dois shaders GS existentes. Pesos fracionários de
+quatro bits e truncamento após os eixos horizontal/vertical substituem
+interpolação float com arredondamento final. A fórmula inteira preserva
+RGB/alpha constantes, coordenadas e código do jogo. Adaptação própria com
+preimages/resultados em `patches/ps2-web-recomp-aa1.toml`.
+
+A referência é o PCSX2 v2.8.2 já existente, em processo separado: 4.096
+amostras RGBA próprias, UV/STQ, capturadas após a composição. A base falha
+em 3.526; o candidato passa em CPU/Metal. A comparação do mesmo tutorial
+em 1× reduz o erro médio do recorte de 1,536 para 0,119 nível por canal.
+Restam diferenças; movimento, mipmaps e GS completo não são certificados.
+[Método](gs-texture-filter.md). Check normal/nativo, pipeline Metal e ambos
+os samplers passaram; runner aplicado e recaptura canônica idêntica ao
+candidato. 157 pares EE/VU e saves preservados. Estado: rascunho local,
+nada enviado ao upstream.

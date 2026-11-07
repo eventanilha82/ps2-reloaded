@@ -58,3 +58,10 @@ Fixtures públicos contêm entradas sintéticas próprias e fatos numéricos, co
 proveniência em `tests/fixtures/aa1-reference.json`. O renderer do produto é
 uma implementação própria sobre a base PS2 Web MIT.
 
+Referência C16: o aplicativo oficial PCSX2 v2.8.2 já existente foi reutilizado,
+sem instalar ou compilar outra cópia. Capturas do motor geraram 4.096 fatos
+numéricos RGBA de entradas próprias. O gerador e a proveniência estão em
+`tests/fixtures/texture-filter-reference.json`; [método](docs/gs-texture-filter.md).
+Fontes GPL consultadas são apenas referências; não há código PCSX2 linkado
+ao sampler CPU/Metal do produto.
+

@@ -223,3 +223,64 @@ Next graphics validation needs an independent post-merge scene reference,
 separating PCRTC from deinterlacing. Real save points and longer audio/sync
 sessions follow; physical controls await replacement. GoW I and higher
 resolutions retain their separate roadmap and criteria.
+
+## Post-merge reference and C16 sampler — November 7
+
+The existing official PCSX2 v2.8.2 was reused; no new PCSX2 was installed
+or compiled. Engine snapshots and private settings were used. An initial
+macOS INI-subdirectory mistake exited before replay and was discarded.
+The Downloads path later became unavailable; an existing project copy with
+the identical executable hash was reused. Cause is not established. All
+reference instances were closed and reaped.
+
+An original red/blue fixture confirmed post-merge RGB 128/0/127. The matched
+512×448 tutorial confirms C15: font-region mean error 6.076 → 1.536 levels
+per channel. Automatic/Off yielded identical held-frame PNGs; motion and
+FFMD=1 remain unverified. The original command prefix/VRAM are preserved;
+subsequent capture fields hold the image without new draws.
+
+Residual color differences exposed general float/rounded bilinear sampling
+instead of four-bit GS weights and per-axis truncation. Eight original 2×2
+textures yielded 4,096 independent RGBA values, UV/STQ. The valid draw test
+mismatched 3,526 samples on baseline CPU/Metal and passes with the candidate.
+An early driver used ST instead of UV fields; its result and an initial
+build-logging failure were discarded.
+
+A private shader-only game candidate stopped at 9,906 with the same
+48,693,531,739 guest cycles, preserving canonical runner/receipt. Full-image
+mean RGB error fell 4.187 → 0.447; font region 1.536 → 0.119. Twenty-four
+of 19,344 region pixels still differ by more than two levels. Normal checks,
+`check.sh --native` and full Metal integration passed. The final regression
+draws the same reference in points and AA1 interiors, 4,096 exact comparisons
+per CPU/Metal path, with GPU scale verified at 1×/2×/3×.
+[Method and limits](gs-texture-filter.md).
+
+The first native integration refused the checkout because its Git index
+was absent and an ownerless stale lock remained. All 110 worktree blobs and
+110 lock entries matched the pinned tree. The lock was backed up privately;
+only index metadata was reconstructed, with no upstream source writes.
+The complete integration passed after recovery.
+
+Deployed runner:
+`bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32`.
+C15 backup retained; all 157 EE/VU pairs kept size/mtime, the receipt is
+valid and persistent saves remain preserved and empty. `verify gow2` passed
+in 66.55 s; an earlier 30 s attempt timed out and was reaped before capture.
+Canonical 1× recapture exactly matched the candidate, stopping at 9,906
+with the same 48,693,531,739 cycles.
+
+The generic SDK checker was interrupted after 220 s with partial Win32/GUI/
+release-template findings and scans of ignored caches. This is not validation
+for the native CLI phase defined by AGENTS/CONTRIBUTING; no waiver was added.
+Project-native checks were completed separately.
+
+One no-capture combat pair used Metal windows and SDL dummy, 900 frames per
+build: median presentation counters C15 58.9/s, C16 58.8/s. Each consumed all
+720,000 PCM frames without shortage and stopped at 12,900, 63,409,652,408
+cycles; processes reaped. Sequential sample with different startup/cache
+conditions, not unique-image FPS, listening or a statistical benchmark.
+Sanitized evidence and the C16 contribution draft are updated in PT/EN.
+
+Next milestone: a real game save point, close/reopen and load progress;
+then prolonged audio/sync sessions. Replacement controller, GoW I and
+higher resolutions retain their separate pending criteria.

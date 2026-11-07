@@ -73,11 +73,18 @@ Taskgated rejected some local executables despite on-disk signature checks.
 Fresh-inode copies, local ad hoc signatures and backups are reproduced in the
 workspace. This is not distribution signing or a system security change.
 
-General AA1, PCRTC composition, SPU2 overflow, callback transport, queue wakeups
-and native cadence have separate evidence and limits. C1–C15 are recorded;
+General AA1, PCRTC composition, texture-filter precision, SPU2 overflow,
+callback transport, queue wakeups and native cadence have separate evidence
+and limits. C1–C16 are recorded;
 C13 is withdrawn and the others remain local contribution drafts.
 See [AA1/audio](aa1-audio-research.md), [native cadence](native-cadence.md) and
-[memory cards](memory-cards.md), [GS composition](gs-pcrtc.md) and current
+[memory cards](memory-cards.md), [GS composition](gs-pcrtc.md),
+[texture sampling](gs-texture-filter.md) and current
 [compatibility](compatibility.md).
 Preserve simple integration and raise quality
 through measured, general fixes rather than game-specific conditions.
+
+The already-installed official PCSX2 v2.8.2 supplied independent post-merge
+engine screenshots and 4,096 original UV/STQ texture samples. No new PCSX2
+was installed or compiled, and none is linked into the product. Full replay
+and campaign validation remain pending.

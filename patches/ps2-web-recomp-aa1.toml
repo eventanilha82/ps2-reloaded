@@ -4,7 +4,7 @@
 [[files]]
 path = "raster.cpp"
 before_sha256 = "1bdac14a69b786dc7a28510bb6baef177b344244bb8ae02afd25e4e49dee0d83"
-after_sha256 = "a28b6a973acca737b689375f2b29268f04903dd47901639610c436cef2a0801c"
+after_sha256 = "bb1c1052170207acfe2b3e193118e700df5b729e72aa2908b1d82805d3568254"
 
 [[files.edits]]
 before = '''
@@ -276,6 +276,33 @@ after = '''
         const float t = steps ? static_cast<float>(i) / static_cast<float>(steps) : 0.0f;
 '''
 
+
+# C16: GS four-bit texture weights and truncation after each axis.
+[[files.edits]]
+before = '''
+    const float fx = u - static_cast<float>(x0), fy = v - static_cast<float>(y0);
+    const std::uint32_t c00 = fetch(s, x0, y0), c10 = fetch(s, x0 + 1, y0), c01 = fetch(s, x0, y0 + 1), c11 = fetch(s, x0 + 1, y0 + 1);
+    std::uint32_t out = 0;
+    for (int ch = 0; ch < 32; ch += 8) {
+        const float a = static_cast<float>((c00 >> ch) & 0xFFu), b = static_cast<float>((c10 >> ch) & 0xFFu);
+        const float c = static_cast<float>((c01 >> ch) & 0xFFu), d = static_cast<float>((c11 >> ch) & 0xFFu);
+        const float top = a + (b - a) * fx, bottom = c + (d - c) * fx;
+        out |= static_cast<std::uint32_t>(std::clamp(top + (bottom - top) * fy + 0.5f, 0.0f, 255.0f)) << ch;
+    }
+'''
+after = '''
+    const auto fx = std::min(static_cast<std::uint32_t>((u - static_cast<float>(x0)) * 16.0f), 15u);
+    const auto fy = std::min(static_cast<std::uint32_t>((v - static_cast<float>(y0)) * 16.0f), 15u);
+    const std::uint32_t c00 = fetch(s, x0, y0), c10 = fetch(s, x0 + 1, y0), c01 = fetch(s, x0, y0 + 1), c11 = fetch(s, x0 + 1, y0 + 1);
+    std::uint32_t out = 0;
+    for (int ch = 0; ch < 32; ch += 8) {
+        const auto a = (c00 >> ch) & 0xFFu, b = (c10 >> ch) & 0xFFu;
+        const auto c = (c01 >> ch) & 0xFFu, d = (c11 >> ch) & 0xFFu;
+        const auto top = (a * (16u - fx) + b * fx) >> 4;
+        const auto bottom = (c * (16u - fx) + d * fx) >> 4;
+        out |= ((top * (16u - fy) + bottom * fy) >> 4) << ch;
+    }
+'''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
@@ -596,7 +623,7 @@ after = '''
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "9243a0a92989ba663ec9e38fe848b9d77ed88a2f14acae24fbce245bd6417b13"
+after_sha256 = "cffde26ac7df78c607d69c2ba1814a5ea84a7915626301b2e5bb8db015779f69"
 
 [[files.edits]]
 before = '''
@@ -728,11 +755,40 @@ fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
 
 '''
 
+
+# C16: GS four-bit texture weights and truncation after each axis.
+[[files.edits]]
+before = '''
+    var out = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let a = f32((c00 >> ch) & 0xFFu);
+        let b = f32((c10 >> ch) & 0xFFu);
+        let c = f32((c01 >> ch) & 0xFFu);
+        let d = f32((c11 >> ch) & 0xFFu);
+        let top = a + (b - a) * fx;
+        let bottom = c + (d - c) * fx;
+        out = out | (u32(clamp(top + (bottom - top) * fy + 0.5, 0.0, 255.0)) << ch);
+    }
+'''
+after = '''
+    let wx = min(u32(fx * 16.0), 15u);
+    let wy = min(u32(fy * 16.0), 15u);
+    var out = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let a = (c00 >> ch) & 0xFFu;
+        let b = (c10 >> ch) & 0xFFu;
+        let c = (c01 >> ch) & 0xFFu;
+        let d = (c11 >> ch) & 0xFFu;
+        let top = (a * (16u - wx) + b * wx) >> 4u;
+        let bottom = (c * (16u - wx) + d * wx) >> 4u;
+        out = out | (((top * (16u - wy) + bottom * wy) >> 4u) << ch);
+    }
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "e4b2d1e3e80411582720ee813f83a0716998094c863b5ec806a0bafe91675b08"
+after_sha256 = "f3e842fe87d384c442b8f9de202178f764f61e72a81206d88bafc545f4a40b8d"
 
 [[files.edits]]
 before = '''
@@ -1141,4 +1197,33 @@ fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
     scratch[prm(3u) + gid.y * w + gid.x] = back | 0xFF000000u;
 }
 
+'''
+
+# C16: GS four-bit texture weights and truncation after each axis.
+[[files.edits]]
+before = '''
+    var out = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let a = f32((c00 >> ch) & 0xFFu);
+        let b = f32((c10 >> ch) & 0xFFu);
+        let c = f32((c01 >> ch) & 0xFFu);
+        let d = f32((c11 >> ch) & 0xFFu);
+        let top = a + (b - a) * fx;
+        let bottom = c + (d - c) * fx;
+        out = out | (u32(clamp(top + (bottom - top) * fy + 0.5, 0.0, 255.0)) << ch);
+    }
+'''
+after = '''
+    let wx = min(u32(fx * 16.0), 15u);
+    let wy = min(u32(fy * 16.0), 15u);
+    var out = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let a = (c00 >> ch) & 0xFFu;
+        let b = (c10 >> ch) & 0xFFu;
+        let c = (c01 >> ch) & 0xFFu;
+        let d = (c11 >> ch) & 0xFFu;
+        let top = (a * (16u - wx) + b * wx) >> 4u;
+        let bottom = (c * (16u - wx) + d * wx) >> 4u;
+        out = out | (((top * (16u - wy) + bottom * wy) >> 4u) << ch);
+    }
 '''

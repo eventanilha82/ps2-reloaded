@@ -49,4 +49,11 @@ into nor distributed with this product. Public fixtures are original synthetic
 inputs and numerical facts; provenance is in `tests/fixtures/aa1-reference.json`.
 The product renderer is our implementation over the PS2 Web MIT base.
 
+C16 reference: the existing official PCSX2 v2.8.2 application was reused
+without installing or compiling another copy. Engine screenshots produced
+4,096 numerical RGBA facts from original synthetic inputs. Generator and
+provenance: `tests/fixtures/texture-filter-reference.json`;
+[method](docs/en/gs-texture-filter.md). Consulted GPL sources remain references;
+no PCSX2 code is linked into the product's CPU/Metal sampler.
+
 No official art, game fonts, textures, music or footage is included.

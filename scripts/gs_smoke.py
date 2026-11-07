@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Test the staged GS with original synthetic geometry; no ISO or game archive."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -69,6 +70,24 @@ def main():
                 cwd=work, env=environment, log=work / "display-sign.log", timeout=15)
     bounded([str(display_test)], cwd=work, env=environment, log=work / "display-cpu.log", timeout=15)
     print((work / "display-cpu.log").read_text(), end="")
+    texture_fixture = ROOT / "tests/fixtures/texture-filter-reference.txt"
+    texture_metadata = json.loads((texture_fixture.with_suffix(".json")).read_text())
+    if hashlib.sha256(texture_fixture.read_bytes()).hexdigest() != texture_metadata["fixture_sha256"]:
+        raise RuntimeError("Synthetic texture reference digest differs")
+    texture_test = work / "gs-texture-test"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
+               f"-I{upstream / 'runtime/src'}", str(ROOT / "tests/gs_texture.cpp"),
+               "-o", str(texture_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "texture-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(texture_test)],
+                cwd=work, env=environment, log=work / "texture-sign.log", timeout=15)
+    for mode, arguments in [("point", []), ("AA1", ["--aa1"])]:
+        log = work / f"texture-cpu-{mode}.log"
+        bounded([str(texture_test), str(texture_fixture), *arguments], cwd=work,
+                env=environment, log=log, timeout=20)
+        print(log.read_text(), end="")
     if args.gpu:
         for scale in (1, 2, 3):
             log = work / f"display-gpu-{scale}.log"
@@ -78,6 +97,15 @@ def main():
             if f"547 cases passed (CPU/Metal, scale {scale})" not in diagnostic:
                 raise RuntimeError(f"Missing scaled scanout result; log: {log}")
             print(diagnostic, end="")
+            for mode, arguments in [("point", []), ("AA1", ["--aa1"])]:
+                log = work / f"texture-gpu-{mode}-{scale}.log"
+                bounded([str(texture_test), str(texture_fixture), "--gpu", *arguments], cwd=work,
+                        env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=30)
+                diagnostic = log.read_text()
+                expected = f"{mode} passed: 4096 RGBA samples, 16 cases, 0 mismatches (GPU, scale {scale})"
+                if expected not in diagnostic:
+                    raise RuntimeError(f"Missing scaled texture result; log: {log}")
+                print(diagnostic, end="")
     if args.gpu:
         surface_test = work / "gs-surface-test"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",

@@ -4,6 +4,7 @@
 
 Native CLI phase, Apple M4/macOS 27.0, November 5, 2026. Win32/Wine template
 tests do not validate this platform.
+Dated updates below identify the runner used for each result.
 
 ## God of War II SCUS_974.81
 
@@ -59,3 +60,24 @@ frames, Metal window, no capture, SDL dummy; all 720,000 PCM frames consumed,
 zero shortages, stop at 12,900 confirmed and process reaped. Median counter
 56.9/s on both; neither unique-image FPS nor physical listening.
 [Evidence and limits](gs-pcrtc.md).
+
+## Texture precision C16 — November 7, 2026
+
+Runner `bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32`.
+Normal/native checks, full Metal integration and integrated point/AA1 tests
+passed. `verify gow2` checked ISO, ELF and executable; the first attempt
+timed out at 30 s and was reaped, the second passed within a 180 s limit.
+Refresh preserved size/mtime of all 157 EE/VU pairs, updated a valid receipt and preserved
+persistent saves, still empty. The C15 backup stays private.
+
+Internal Metal 1× capture: frame 9,902 at 512×448, byte-identical to the
+candidate. Terminal frame limit: 9,906, 48,693,531,739 cycles, process reaped.
+Compared after composition against the already-installed PCSX2;
+[method and limits](gs-texture-filter.md). Motion, FFMD=1, campaign and the
+actual save→close→reopen→load cycle remain unverified.
+
+No-capture combat pair, Metal window and SDL dummy: 900 frames per build,
+both stopped at 12,900 and 63,409,652,408 cycles, processes reaped.
+Median counters: C15 58.9/s, C16 58.8/s; all 720,000 PCM frames consumed per
+run, zero shortages. Short sample with different startup/cache conditions;
+neither physical listening nor a statistical benchmark.

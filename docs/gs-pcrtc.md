@@ -93,3 +93,11 @@ O atlas e o raster não foram substituídos. A diferença entre capturas não
 
 Evidência sanitizada: [gs-pcrtc.json](evidence/gs-pcrtc.json). Capturas,
 snapshots, executáveis e cards de teste permanecem privados em `.work/`.
+
+## Referência pós-composição — 7/11
+
+Foi capturado o resultado composto no PCSX2 já existente, com um quadro
+mantido e prefixo original de comandos. Essa referência confirmou a melhora
+C15 e isolou C16 no sampler de texturas. Automático/Off produziram a mesma
+PNG desse quadro; movimento, FFMD=1 e todos os modos continuam pendentes.
+[Método e resultados](gs-texture-filter.md).

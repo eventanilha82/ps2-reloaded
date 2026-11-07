@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Sampler GS com pesos de quatro bits e truncamento por eixo em CPU/Metal. Referência independente de 4.096 amostras RGBA, UV/STQ; comparação pós-composição do tutorial em 1×, mantendo atlas e lógica originais.
 - Composição geral dos dois circuitos PCRTC em CPU/Metal, com PMODE, formatos, offsets, magnificação e BGCOLOR capturado. 31 casos CPU e 547 CPU/Metal em cada escala 1×/2×/3×; refresh e recaptura do tutorial em 1× concluídos, preservando os 157 pares EE/VU.
 - Gamepad conectado tem prioridade no gameplay da porta 1; desconectar restaura o teclado. Dezoito casos SIO2, com falha de prioridade reproduzida na base; controle físico substituto ainda pendente.
 - Experimento de apresentação suave C13 retirado por decisão do usuário. Staging restaura o blit original também em builds antigos; regressão e suíte sintética completa Metal passaram.

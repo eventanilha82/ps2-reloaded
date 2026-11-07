@@ -4,6 +4,7 @@
 
 PS2 Reloaded está na fase CLI. Testes Wine/Win32 ou a GUI do template não
 validam esta plataforma. Sessão: Apple M4, macOS 27.0, 5/11/2026.
+As atualizações datadas abaixo identificam o runner de cada resultado.
 
 ## God of War II SCUS_974.81
 
@@ -61,3 +62,25 @@ e no novo. Combate: 900 frames, janela Metal, sem captura, SDL dummy;
 720.000 frames PCM consumidos, zero faltas, limite 12.900 confirmado e
 processo aguardado. Mediana do contador 56,9/s em ambos os builds; não é
 medida de imagens únicas ou escuta física. [Evidência e limites](gs-pcrtc.md).
+
+## Precisão de texturas C16 — 7/11/2026
+
+Runner `bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32`.
+Check normal/nativo, pipeline completo Metal e teste integrado de pontos/AA1
+passaram. `verify gow2` conferiu ISO, ELF e executável; a primeira tentativa
+expirou em 30 s e foi aguardada, a segunda passou com prazo de 180 s.
+O refresh preservou os 157 pares EE/VU em tamanho/mtime, manteve o receipt
+consistente e preservou os saves
+persistentes, ainda vazios. O backup C15 permanece privado.
+
+Captura interna Metal 1×: frame 9.902, 512×448; SHA do candidato reproduzido
+exatamente. Parada no limite 9.906, 48.693.531.739 ciclos, processo aguardado.
+Comparação com o PCSX2 já instalado, após composição; método e limites em
+[precisão de texturas](gs-texture-filter.md). Sem certificação de movimento,
+FFMD=1, campanha ou ciclo real salvar→fechar→reabrir→carregar.
+
+Par de combate sem captura, janela Metal e SDL dummy: 900 frames por build,
+limite 12.900 e 63.409.652.408 ciclos em ambos, processos aguardados.
+Medianas do contador 58,9/s C15 e 58,8/s C16; 720.000 frames PCM consumidos
+por execução, zero faltas. Amostra curta, sem escuta física ou benchmark
+estatístico; startup/cache diferentes.

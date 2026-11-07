@@ -103,8 +103,9 @@ target/debug/ps2-reloaded refresh-runtime gow2
 O comando aplica as adaptações auditadas no staging, recompila as dependências
 alteradas, relinka e atualiza o receipt, com restauração do executável anterior
 em caso de falha. `run` continua carregando o binário pronto. A correção dos
-contornos do tutorial em 1× está descrita em [docs/gs-aa1.md](docs/gs-aa1.md);
-as fontes texturizadas ainda exigem avaliação própria. A adaptação agora cobre
+contornos do tutorial em 1× está descrita em [docs/gs-aa1.md](docs/gs-aa1.md).
+A precisão da amostragem das texturas tem [referência independente em 1×](docs/gs-texture-filter.md).
+A adaptação AA1 cobre
 linhas e triângulos com textura, Gouraud e fog, validada com geometria de
 referência independente. Pesquisa das 28 referências, overflow do mixer e
 transporte SDL com rampas transitórias em
@@ -166,8 +167,13 @@ escrita parcial, retry e fechamento. Método e limites em
 O experimento de apresentação suave foi retirado; o refresh restaura o blit
 original também em stages antigos. A composição dos dois circuitos PCRTC
 tem 31 casos explícitos em CPU e 547 CPU/Metal em cada escala 1×/2×/3×,
-incluindo referência do blender fixo da GPU. Método e limites:
-[composição GS](docs/gs-pcrtc.md) e [fontes em 1×](docs/font-presentation.md).
+incluindo referência do blender fixo da GPU. O sampler compara 4.096 valores
+RGBA UV/STQ com capturas do PCSX2 já instalado, em CPU e, com Metal, nas
+três escalas. Pontos e interiores AA1 exercitam ambos os samplers.
+Não há instalação de outro PCSX2 ou linkagem dele ao produto.
+Método e limites: [composição GS](docs/gs-pcrtc.md),
+[precisão das texturas](docs/gs-texture-filter.md) e
+[histórico de apresentação](docs/font-presentation.md).
 
 ## Limitações e evidências
 

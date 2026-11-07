@@ -1,0 +1,247 @@
+{
+  "format": 1,
+  "date": "2026-11-07",
+  "change": "C16: four-bit bilinear texture weights with truncation after each axis, existing CPU/GS/AA1 samplers",
+  "baseline": {
+    "cpu_samples": 4096,
+    "cpu_mismatches": 3526,
+    "metal_samples": 4096,
+    "metal_mismatches": 3526,
+    "same_valid_input_draw_test": true,
+    "example_actual": "80008080",
+    "example_expected": "7F007F7F"
+  },
+  "candidate": {
+    "cpu_samples": 4096,
+    "cpu_mismatches": 0,
+    "gpu_samples_per_scale": 4096,
+    "gpu_mismatches": 0,
+    "requested_scales": [
+      1,
+      2,
+      3
+    ],
+    "golden_provenance": "tests/fixtures/texture-filter-reference.json",
+    "game_archive_linked_in_synthetic_tests": false,
+    "verified_gpu_scales": [
+      1,
+      2,
+      3
+    ],
+    "draw_paths": [
+      "point sampler",
+      "AA1 triangle interiors with constant texture coordinates and identity blending"
+    ],
+    "samples_per_draw_path": 4096
+  },
+  "regenerated_synthetic_stream_identical": true,
+  "private_game_capture": {
+    "ppm_sha256": "1148620a8cb96543adfecb2e3dcd67800761d11cec4cd2ff7f331ad788364f6f",
+    "dimensions": [
+      512,
+      448
+    ],
+    "start_frame": 9900,
+    "capture_frame": 9902,
+    "stop_frame": 9906,
+    "guest_cycles": 48693531739,
+    "stop_reason": "frame limit reached",
+    "metal": true,
+    "scope": "shader-only private runner prototype before deployment",
+    "comparison": {
+      "all": {
+        "mean_abs_channel_error": 0.44747343517485116,
+        "rms": 0.769002775841695,
+        "different_over_2": 1576,
+        "max": 32,
+        "pixels": 229376
+      },
+      "tutorial": {
+        "mean_abs_channel_error": 0.12460522538041918,
+        "rms": 0.43967074570432146,
+        "different_over_2": 24,
+        "max": 32,
+        "pixels": 23220
+      },
+      "font": {
+        "mean_abs_channel_error": 0.11915839536807278,
+        "rms": 0.44903244325758584,
+        "different_over_2": 24,
+        "max": 32,
+        "pixels": 19344
+      }
+    }
+  },
+  "normal_check": "passed",
+  "native_integration": "passed: normal/check --native, full Metal pipeline and final point+AA1 integrated GS suite",
+  "canonical_deployment": {
+    "status": "applied and verified",
+    "preservation": {
+      "exit": 0,
+      "wall_seconds": 134.87390800000867,
+      "before_sha256": "59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60",
+      "after_sha256": "bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32",
+      "sources": 157,
+      "objects": 157,
+      "size_mtime_and_save_contents_preserved": true,
+      "save_dir_preserved": true,
+      "persistent_save_files": 0,
+      "receipt_matches_executable": true,
+      "rollback_receipt_unchanged_on_failure": null
+    },
+    "verification": {
+      "exit": 0,
+      "wall_seconds": 66.54943287500646,
+      "timeout_seconds": 180,
+      "earlier_30_second_attempt": "timed out and reaped before capture"
+    },
+    "capture": {
+      "exit": 0,
+      "runner_sha256": "bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32",
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 9906 frames, 48693531739 cycles: frame limit reached"
+      ],
+      "metal": true,
+      "ppm_sha256": "1148620a8cb96543adfecb2e3dcd67800761d11cec4cd2ff7f331ad788364f6f",
+      "private_card_exists": false,
+      "process_reaped": true,
+      "runner_unchanged": true
+    },
+    "capture_matches_private_candidate": true,
+    "internal_scale": 1
+  },
+  "rejected_harness_attempts": [
+    "Early CPU driver initialized ST instead of UV fields; its mismatch count was discarded.",
+    "Baseline build logging read an absent cpu.log; only later valid-input CPU/Metal runs are evidence.",
+    "Initial native integration refused an absent Git index in the pinned runtime; all 110 source blobs matched HEAD. The ownerless stale index lock also matched HEAD and was preserved privately; only index metadata was reconstructed, then the complete integration passed."
+  ],
+  "limitations": [
+    "same controlled scene only",
+    "no PS2 hardware validation",
+    "mipmaps and all GS texture formats not covered by this matrix",
+    "synthetic upscale checks do not establish game 4K or performance"
+  ],
+  "upstream_metadata_recovery": {
+    "index_was_absent": true,
+    "stale_lock_had_no_open_owner": true,
+    "stale_lock_matched_pinned_tree": true,
+    "stale_lock_preserved": true,
+    "verified_files": 110,
+    "all_contents_matched_pinned_revision": true,
+    "revision": "e026b971324068773eed88bf502437de9e581b6b",
+    "metadata_restored_only": true,
+    "working_files_written": false,
+    "git_status_clean": true,
+    "index_sha256": "166703ce9009d715e40a3b222ffa514842bf76f4b26a5064f509e881ea9fd0e8"
+  },
+  "combat_pair": {
+    "before": {
+      "frames": 900,
+      "start_frame": 12000,
+      "end_frame": 12900,
+      "runner_sha256": "59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60",
+      "window": true,
+      "metal": true,
+      "frame_capture": false,
+      "audio_driver": "SDL dummy",
+      "wall_seconds_including_startup": 24.430413041001884,
+      "presentation_counter_samples": [
+        61.8,
+        58.9,
+        58.8,
+        57.8,
+        58.9,
+        58.9,
+        57.8,
+        59.0,
+        58.9,
+        58.0,
+        58.9,
+        58.8,
+        58.8,
+        57.9,
+        58.9
+      ],
+      "presentation_counter_median": 58.9,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "audio": {
+        "written": 720000,
+        "consumed": 720000,
+        "callbacks": 704,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "private_card_exists": false,
+      "process_reaped": true
+    },
+    "after": {
+      "frames": 900,
+      "start_frame": 12000,
+      "end_frame": 12900,
+      "runner_sha256": "bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32",
+      "window": true,
+      "metal": true,
+      "frame_capture": false,
+      "audio_driver": "SDL dummy",
+      "wall_seconds_including_startup": 16.331537459001993,
+      "presentation_counter_samples": [
+        61.8,
+        58.8,
+        59.0,
+        58.9,
+        57.8,
+        58.8,
+        58.8,
+        58.8,
+        58.8,
+        57.9,
+        57.8,
+        59.0,
+        58.8,
+        58.9,
+        58.9
+      ],
+      "presentation_counter_median": 58.8,
+      "stop": [
+        "[ee] halted: frame limit reached",
+        "[ee] stopped after 12900 frames, 63409652408 cycles: frame limit reached"
+      ],
+      "audio": {
+        "written": 720000,
+        "consumed": 720000,
+        "callbacks": 704,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "private_card_exists": false,
+      "process_reaped": true
+    },
+    "limits": [
+      "one sequential before/after pair, not a statistical benchmark",
+      "startup/cache conditions differ",
+      "presentation counter does not measure unique game images",
+      "dummy audio does not establish physical listening or long-term sync"
+    ]
+  },
+  "template_check": {
+    "status": "interrupted after partial template findings",
+    "native_checks_passed": true,
+    "waivers_added": false,
+    "elapsed_seconds": 220,
+    "reason": "Template scan traverses ignored dependency/cache directories and applies Win32/GUI/release rules, which do not validate the native CLI phase in AGENTS.md.",
+    "process_exit": 143,
+    "platform_authority": "AGENTS.md and CONTRIBUTING.md: native CLI phase; Win32/Wine/GUI/release template is not native validation"
+  }
+}

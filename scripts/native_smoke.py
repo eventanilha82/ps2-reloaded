@@ -160,6 +160,7 @@ int main(int argc, char **argv) {
                 "card_checks": ["SIO2 write/read and debounce", "fresh process reopening", "retry after missing directory", "partial write preserves complete old card", "hard-link original preserved", "shutdown flush", "shutdown persistence error is a failed run", "truncated card refused without changes"],
                 "presentation_checks": ["runtime refresh restores a stale staged blit without changing upstream or EE/VU objects; C13 smooth policy withdrawn"],
                 "scanout_checks": ["31 explicit CPU PCRTC cases", "547 CPU/Metal cases at each of 1x, 2x and 3x when --gpu", "256 ALP weights and 256 pixel-alpha values against fixed-function hardware blending", "PMODE, BGCOLOR, 16/16S/24/32-bit colors, rectangles, offsets and magnification", "asynchronous capture and present use the composed scanout"],
+                "texture_checks": ["4096 original synthetic RGBA samples from official PCSX2 v2.8.2 engine screenshots", "UV and STQ, four-bit filter weights and truncation after each axis", "point and full-coverage AA1 draws exercise both samplers", "exact CPU draws; exact GPU draws at verified 1x, 2x, 3x when --gpu", "separate process; no PCSX2 code linked to product"],
                 "synthetic_gpu_required": args.gpu,
                 "gameplay_validated": False}
     (ROOT / "docs/evidence/native-smoke.json").write_text(json.dumps(evidence, indent=2) + "\n")

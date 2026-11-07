@@ -2,8 +2,9 @@
 
 [Português (Brasil)](../compatibility.md) · [Documentation](README.md)
 
-Sessions: November 4–5, 2026; macOS 27 ARM64, Apple M4, Clang 21,
+Sessions: November 4–7, 2026; macOS 27 ARM64, Apple M4, Clang 21,
 Rust 1.99.1. Build, boot, menu, gameplay and campaign are distinct states.
+Chronological record; C16 below is the latest update.
 
 | Criterion | Original synthetic fixture | God of War II | God of War I |
 |---|---|---|---|
@@ -12,9 +13,9 @@ Rust 1.99.1. Build, boot, menu, gameplay and campaign are distinct states.
 | Process initialized | Ran and exited | SDL2/wgpu/Metal on Apple M4 | Pending |
 | Functional menu | Not applicable | Menu and introduction reached | Unverified |
 | Functional gameplay | Not applicable | Short first-arena combat, visually confirmed by user | Unverified |
-| Correct graphics | Independent AA1 geometry and CPU/Metal matrices | Arena observed; general AA1 implemented; full differential replay pending | Unverified |
+| Correct graphics | AA1, PCRTC composition and 4,096 RGBA values per CPU/Metal sampler | Native tutorial compared after composition; residual differences and full replay pending | Unverified |
 | Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; latest short combat/movie tests without PCM shortage; listening/sync pending | Unverified |
-| Functional input | 16 keyboard/gamepad cases through SIO2 | Attacks/responses observed; physical controller pending | Unverified |
+| Functional input | 18 keyboard/gamepad cases through SIO2 | Attacks/responses observed; C14 gamepad priority deployed; replacement controller pending | Unverified |
 | Functional saves | Eight SIO2/filesystem persistence, reopening, failure and shutdown cases | Runtime snapshots work; actual game save-point cycle pending | Unverified |
 | Preserved timing | No intentional clock change; independent reference pending | Unverified | Unverified |
 | Complete campaign | Not applicable | Unverified | Unverified |
@@ -118,3 +119,18 @@ The same 512×448 tutorial was recaptured with the game's requested merge.
 combat pair retained the same median presentation counter and zero PCM
 shortages with dummy audio. Final scene reference, physical listening/sync,
 save points and campaign remain pending. [Method](gs-pcrtc.md).
+
+## Texture precision C16 — November 7
+
+Current runner: `bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32`.
+Refresh and `verify gow2` passed; all 157 EE/VU pairs and saves were preserved.
+Four-bit weights and per-axis truncation correct existing CPU/GS/AA1 samplers.
+The already-installed PCSX2 v2.8.2 supplied 4,096 original UV/STQ RGBA values
+in a separate process, exact in points and AA1 interiors. Metal was checked
+at 1×/2×/3×; the game test remains 1×.
+
+Matched post-merge tutorial font error dropped from 1.536 to 0.119 per channel.
+Canonical recapture equals the candidate; 24 of 19,344 font-region pixels
+still differ by more than two levels. Automatic and Off matched on this held
+frame. Motion, FFMD=1, complete GS fidelity, prolonged listening, game saving
+and campaign remain pending. [Method and limits](gs-texture-filter.md).

@@ -5,10 +5,10 @@
   "iso_unchanged": true,
   "host": "macos",
   "arch": "aarch64",
-  "runner": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1793943361409371000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1793943361485599000/build/native-smoke/ps2run",
-  "runner_sha256": "04442dfb05c259373ce96b28363b3169135b274ccf279c44160dcfe31835b58c",
-  "build_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1793943361409371000/project/.work/ps2recomp/vu-builds/smoke-1793943657436013000/compile.log",
-  "run_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1793943361409371000/project/.work/ps2recomp/logs/smoke-1793943653672616000.log",
+  "runner": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794069373518742000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794069373636404000/build/native-smoke/ps2run",
+  "runner_sha256": "c8137a2718daf009009df9b3c95748c87e737f5b5b3a9583adc62553cc9c30e8",
+  "build_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794069373518742000/project/.work/ps2recomp/vu-builds/smoke-1794069405221082000/compile.log",
+  "run_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794069373518742000/project/.work/ps2recomp/logs/smoke-1794069401569998000.log",
   "checks": [
     "taken branch delay slot",
     "branch-likely annulment",
@@ -56,6 +56,13 @@
     "256 ALP weights and 256 pixel-alpha values against fixed-function hardware blending",
     "PMODE, BGCOLOR, 16/16S/24/32-bit colors, rectangles, offsets and magnification",
     "asynchronous capture and present use the composed scanout"
+  ],
+  "texture_checks": [
+    "4096 original synthetic RGBA samples from official PCSX2 v2.8.2 engine screenshots",
+    "UV and STQ, four-bit filter weights and truncation after each axis",
+    "point and full-coverage AA1 draws exercise both samplers",
+    "exact CPU draws; exact GPU draws at verified 1x, 2x, 3x when --gpu",
+    "separate process; no PCSX2 code linked to product"
   ],
   "synthetic_gpu_required": false,
   "gameplay_validated": false

@@ -5,10 +5,10 @@
   "iso_unchanged": true,
   "host": "macos",
   "arch": "aarch64",
-  "runner": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1793942337009702000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1793942337086683000/build/native-smoke/ps2run",
-  "runner_sha256": "75b41cb359ed32e58f8b7288fdc7e8e8326c16d5fd2ed333c2b18ea3316db652",
-  "build_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1793942337009702000/project/.work/ps2recomp/vu-builds/smoke-1793942601709712000/compile.log",
-  "run_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1793942337009702000/project/.work/ps2recomp/logs/smoke-1793942598338468000.log",
+  "runner": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794068942250287000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794068942372460000/build/native-smoke/ps2run",
+  "runner_sha256": "a3afdfe12c24b807899f5035cfc97647f0750ea6e91ccecec2ca8174bf33e3e4",
+  "build_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794068942250287000/project/.work/ps2recomp/vu-builds/smoke-1794069263067874000/compile.log",
+  "run_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794068942250287000/project/.work/ps2recomp/logs/smoke-1794069258787945000.log",
   "checks": [
     "taken branch delay slot",
     "branch-likely annulment",
@@ -57,6 +57,14 @@
     "PMODE, BGCOLOR, 16/16S/24/32-bit colors, rectangles, offsets and magnification",
     "asynchronous capture and present use the composed scanout"
   ],
+  "texture_checks": [
+    "4096 original synthetic RGBA samples from official PCSX2 v2.8.2 engine screenshots",
+    "UV and STQ, four-bit filter weights and truncation after each axis",
+    "point and full-coverage AA1 draws exercise both samplers",
+    "exact CPU draws; exact GPU draws at verified 1x, 2x, 3x when --gpu",
+    "separate process; no PCSX2 code linked to product"
+  ],
   "synthetic_gpu_required": true,
-  "gameplay_validated": false
+  "gameplay_validated": false,
+  "additional_gs_validation": "Integrated GS suite rerun after adding full-coverage AA1 texture cases; both samplers exact at verified 1x/2x/3x; no game data."
 }

@@ -91,3 +91,10 @@ reference-error measurement or campaign proof.
 
 Sanitized evidence: [gs-pcrtc.json](../evidence/gs-pcrtc.json). Captures,
 snapshots, executables and test cards remain private under `.work/`.
+
+## Post-merge reference — November 7
+
+A held-frame post-merge screenshot from the already-existing PCSX2 confirmed
+the C15 improvement and isolated C16 texture sampling. Automatic/Off produced
+identical PNGs for that frame; motion, FFMD=1 and all modes remain unverified.
+[Method and results](gs-texture-filter.md).

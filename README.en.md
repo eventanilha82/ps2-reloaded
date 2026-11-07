@@ -108,6 +108,7 @@ uses wider intermediates; SDL transport uses a bounded SPSC ring and transient
 ramps. On macOS, the existing GS/Metal consumer runs separately from SDL UI;
 Timeout/Occluded acquisition preserves the surface. See
 [AA1/audio](docs/en/aa1-audio-research.md) and [cadence](docs/en/native-cadence.md).
+Texture-sampling precision has a [matched independent 1× reference](docs/en/gs-texture-filter.md).
 
 ## Local files and saves
 
@@ -146,8 +147,13 @@ the actual game save-point cycle is a separate validation.
 The smooth-presentation experiment was withdrawn; refresh restores the
 original blit over older staging too. Two-circuit PCRTC composition has 31
 explicit CPU cases and 547 CPU/Metal cases at each of 1×/2×/3×, including
-fixed-function hardware blending references. See [GS composition](docs/en/gs-pcrtc.md)
-and the [native-scale tutorial comparison](docs/en/font-presentation.md).
+fixed-function hardware blending references. Texture sampling compares 4,096
+RGBA UV/STQ values from engine screenshots of the already-installed PCSX2
+on CPU and, with Metal, at all three scales. Points and full-coverage AA1
+interiors exercise both samplers. No additional PCSX2 is installed or
+linked into the product. See [GS composition](docs/en/gs-pcrtc.md),
+[texture precision](docs/en/gs-texture-filter.md) and the
+[presentation history](docs/en/font-presentation.md).
 
 Use focused Conventional Commits, branches named `codex/...` and pull requests
 into `main`. The workflow and checks are described in [CONTRIBUTING](CONTRIBUTING.md).

@@ -21,9 +21,10 @@ PS2 Reloaded é um projeto experimental de recompilação nativa. Comece pelo
 | Cadência da janela | [UI/GS/Metal](native-cadence.md) | [UI/GS/Metal](en/native-cadence.md) |
 | Fontes e ampliação | [Comparação em 1×](font-presentation.md) | [Native-scale comparison](en/font-presentation.md) |
 | Composição PCRTC | [Circuitos de vídeo](gs-pcrtc.md) | [Display circuits](en/gs-pcrtc.md) |
+| Amostragem GS | [Precisão de texturas](gs-texture-filter.md) | [Texture precision](en/gs-texture-filter.md) |
 | Comparação diferencial | [Método](differential-testing.md) | [Method](en/differential-testing.md) |
 | Execução por caminho | [Notas](RUNTIME_NOTES.md) | [Notes](en/RUNTIME_NOTES.md) |
-| Contribuições upstream | [Registro C1–C15](CONTRIBUTIONS.md) | [C1–C15 record](en/CONTRIBUTIONS.md) |
+| Contribuições upstream | [Registro C1–C16](CONTRIBUTIONS.md) | [C1–C16 record](en/CONTRIBUTIONS.md) |
 
 As páginas inglesas apresentam contratos, decisões, resultados e limites
 atuais. O diário cronológico detalhado permanece em português; as evidências
