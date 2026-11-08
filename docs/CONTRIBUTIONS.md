@@ -251,3 +251,18 @@ Restam diferenças; movimento, mipmaps e GS completo não são certificados.
 os samplers passaram; runner aplicado e recaptura canônica idêntica ao
 candidato. 157 pares EE/VU e saves preservados. Estado: rascunho local,
 nada enviado ao upstream.
+
+## C17 — Compor os analógicos na entrada por scripts
+
+Alvo: `apply_presses` em `system.cpp` no runtime existente. A lista de
+eixos centralizava os quatro canais, apagando as direções de `--press` e
+retendo a entrada depois de terminar. Compor os grupos antes de aplicar os
+eixos, conservar a precedência explícita durante o hold e liberar no limite
+final. Sem alterações em lógica do jogo, clocks ou caminho de input físico.
+
+Vinte verificações próprias usam parser/aplicação originais e pacotes SIO2
+reais; treze divergem na base e zero no candidato. Check normal/nativo
+passou; Metal completo, refresh e verify também passaram. Adaptação exata no
+manifest de `system.cpp`, preservando o shutdown C12.
+[Método](input.md), [evidência](evidence/scripted-input.json). Rascunho local,
+nada enviado ao upstream.

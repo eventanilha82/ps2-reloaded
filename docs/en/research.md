@@ -75,7 +75,7 @@ workspace. This is not distribution signing or a system security change.
 
 General AA1, PCRTC composition, texture-filter precision, SPU2 overflow,
 callback transport, queue wakeups and native cadence have separate evidence
-and limits. C1–C16 are recorded;
+and limits. C1–C17 are recorded;
 C13 is withdrawn and the others remain local contribution drafts.
 See [AA1/audio](aa1-audio-research.md), [native cadence](native-cadence.md) and
 [memory cards](memory-cards.md), [GS composition](gs-pcrtc.md),
@@ -88,3 +88,5 @@ The already-installed official PCSX2 v2.8.2 supplied independent post-merge
 engine screenshots and 4,096 original UV/STQ texture samples. No new PCSX2
 was installed or compiled, and none is linked into the product. Full replay
 and campaign validation remain pending.
+
+C17 corrects composition and release of scripted sticks in the existing input stage. Twenty real-parser/SIO2 checks reproduce thirteen baseline mismatches and pass with the candidate; [method](input.md) and local contribution draft C17.

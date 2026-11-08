@@ -84,3 +84,15 @@ limite 12.900 e 63.409.652.408 ciclos em ambos, processos aguardados.
 Medianas do contador 58,9/s C15 e 58,8/s C16; 720.000 frames PCM consumidos
 por execução, zero faltas. Amostra curta, sem escuta física ou benchmark
 estatístico; startup/cache diferentes.
+
+## Entrada por scripts C17 — 7/11/2026
+
+Runner `faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`.
+Check normal/nativo e integração Metal completa passaram. Vinte verificações
+de parser/aplicação/pacotes SIO2: treze divergências na base, zero no fix.
+Refresh e `verify gow2` passaram; 157 pares EE/VU conservaram tamanho/mtime,
+com backup C16 e saves preservados. O diretório persistente ainda estava vazio.
+O input físico e o formato de snapshots não mudaram. A navegação para o
+save point continua com card privado, sem validação de persistência real
+até concluir a gravação e o carregamento pelo menu em processo novo.
+[Método e limites](input.md).

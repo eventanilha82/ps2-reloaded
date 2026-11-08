@@ -153,9 +153,10 @@ def main():
                 cwd=work, env=environment, log=work / "input-sign.log", timeout=15)
     bounded([str(input_test)], cwd=work, env=environment, log=work / "input-run.log", timeout=10)
     print((work / "input-run.log").read_text(), end="")
-    # Numerical facts from a separately built PCSX2 SW rasterizer, checked
-    # offline. No PCSX2 code is linked into the runtime or these fixtures.
+    # Additional runtime checks. AA1 reference facts come from a separate
+    # PCSX2 SW tool; no PCSX2 code is linked into the product.
     for name, source, extra, arguments in [
+        ("script-input", "tests/script_input.cpp", [f"-I{stage / 'runtime/src'}"], []),
         ("gs-stats", "tests/gs_stats.cpp", ["-pthread"], []),
         ("render-handoff", "tests/render_handoff.cpp", ["-pthread"], []),
         ("aa1-reference", "tests/aa1_geometry.cpp", [], [str(ROOT / "tests/fixtures/aa1-reference.txt")]),

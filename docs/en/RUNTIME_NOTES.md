@@ -81,3 +81,14 @@ both stopped at 12,900 and 63,409,652,408 cycles, processes reaped.
 Median counters: C15 58.9/s, C16 58.8/s; all 720,000 PCM frames consumed per
 run, zero shortages. Short sample with different startup/cache conditions;
 neither physical listening nor a statistical benchmark.
+
+## Scripted input C17 — November 7, 2026
+
+Runner `faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`.
+Normal/native checks and full Metal integration passed. Twenty real-parser/
+input/SIO2 checks: thirteen baseline mismatches, zero with the fix. Refresh
+and `verify gow2` passed; all 157 EE/VU pairs retained size/mtime, with C16
+backup and saves preserved. Persistent saves were still empty. Physical
+input and snapshot format are unchanged. Navigation to a save point uses
+a private card; actual persistence remains pending until saving and menu
+loading in a new process complete. [Method and limits](input.md).

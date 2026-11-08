@@ -46,3 +46,24 @@ durante acionamento normal; os quatro funcionaram por ponte na placa e
 chegaram ao SDL/SIO2. O usuário encerrou essa investigação e usará outro
 controle. Validação completa com o substituto, fullscreen e uso prolongado
 durante a campanha continuam pendentes.
+
+## Entrada por scripts de teste
+
+C17 corrige a aplicação de `--press` e `--axis` no host existente. A lista
+de eixos centralizava os quatro canais a cada frame, apagando as direções
+do analógico esquerdo solicitadas por `--press`; isso ocorria até quando o
+evento do analógico direito ainda não tinha começado. Também sobrescrevia
+a entrada ao vivo depois do último evento.
+
+Os dois grupos agora compõem um estado de eixos. Um eixo explícito tem
+precedência durante seu hold; a fronteira final o solta e a entrada ao vivo
+volta a controlar o pad. Exemplo: `--press 10:lleft:40 --axis 20:rx:0:6`
+mantém o analógico esquerdo à esquerda durante a esquiva do direito.
+
+`tests/script_input.cpp` usa o parser, a aplicação de input do runtime e
+respostas SIO2 reais, com frames controlados. São vinte verificações de
+combinação, soltura, sobreposição, retorno ao input ao vivo e isolamento da
+porta 2. A base diverge em treze; o candidato passa em todas. Não usa jogo
+ou dispositivo físico. Adaptação exata de `system.cpp` no mesmo manifest
+de staging que conserva o shutdown C12: `ps2-web-recomp-card-shutdown.toml`.
+Evidência: [scripted-input.json](evidence/scripted-input.json).

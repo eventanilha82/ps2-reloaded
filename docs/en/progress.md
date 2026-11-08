@@ -284,3 +284,22 @@ Sanitized evidence and the C16 contribution draft are updated in PT/EN.
 Next milestone: a real game save point, close/reopen and load progress;
 then prolonged audio/sync sessions. Replacement controller, GoW I and
 higher resolutions retain their separate pending criteria.
+
+## C17 and resumed save-point cycle — November 7
+
+Private navigation resumed the pre-Colossus balcony snapshot on C16, with
+a separate new card and existing persistent saves preserved. The save point
+has not been reached yet. Loading the ballista required dismissing its
+tutorial; firing without stunning the boss did not finish the fight. These
+are navigation attempts, not demonstrated storage failures.
+
+Inspection found a general scripted-input defect: `--axis` centered all
+four axes, cancelling `--press` stick directions and continuing to overwrite
+live input after its last event. Twenty original checks use the real parser,
+input application and SIO2 packets; baseline mismatches thirteen. The
+candidate composes both sticks, keeps explicit-axis precedence during a hold
+and yields after the final boundary; all twenty pass. Physical input and
+game logic are unchanged. Normal/native/Metal checks passed. Deployed runner
+`faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`;
+refresh/verify passed and all 157 EE/VU pairs and saves were preserved.
+Metadata: `../evidence/scripted-input.json`.

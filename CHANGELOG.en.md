@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Scripted input composes left-stick directions with explicit axes and yields after the final events. Twenty parser/input/SIO2 checks; thirteen baseline mismatches reproduced.
 - GS sampler uses four-bit weights and per-axis truncation on CPU/Metal. Independent 4,096-sample RGBA UV/STQ reference and matched post-merge 1× tutorial comparison preserve original atlas/game logic.
 - General two-circuit PCRTC composition on CPU/Metal: PMODE, formats, offsets, magnification and captured BGCOLOR. 31 CPU cases and 547 CPU/Metal cases at each of 1×/2×/3×; runtime refresh and 1× tutorial recapture completed, preserving 157 EE/VU source/object pairs.
 - Connected port-1 gamepad owns gameplay input; disconnecting restores keyboard input. Eighteen SIO2 cases, with base priority failure reproduced; full replacement-controller validation remains pending.

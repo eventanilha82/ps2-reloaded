@@ -5,10 +5,10 @@
   "iso_unchanged": true,
   "host": "macos",
   "arch": "aarch64",
-  "runner": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794068942250287000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794068942372460000/build/native-smoke/ps2run",
-  "runner_sha256": "a3afdfe12c24b807899f5035cfc97647f0750ea6e91ccecec2ca8174bf33e3e4",
-  "build_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794068942250287000/project/.work/ps2recomp/vu-builds/smoke-1794069263067874000/compile.log",
-  "run_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794068942250287000/project/.work/ps2recomp/logs/smoke-1794069258787945000.log",
+  "runner": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794073637090503000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794073637196625000/build/native-smoke/ps2run",
+  "runner_sha256": "1e7c547b627a3ee0c974a728fa8347f34799781210ee7d2a8827d92bf6e1eea1",
+  "build_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794073637090503000/project/.work/ps2recomp/vu-builds/smoke-1794073682770759000/compile.log",
+  "run_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794073637090503000/project/.work/ps2recomp/logs/smoke-1794073678969667000.log",
   "checks": [
     "taken branch delay slot",
     "branch-likely annulment",
@@ -64,7 +64,12 @@
     "exact CPU draws; exact GPU draws at verified 1x, 2x, 3x when --gpu",
     "separate process; no PCSX2 code linked to product"
   ],
+  "scripted_input_checks": [
+    "20 parsed button/axis scenarios through actual SIO2 packets",
+    "both sticks compose; explicit axes override only during their hold",
+    "release boundaries and overlapping events",
+    "script end yields to live input; port two preserved"
+  ],
   "synthetic_gpu_required": true,
-  "gameplay_validated": false,
-  "additional_gs_validation": "Integrated GS suite rerun after adding full-coverage AA1 texture cases; both samplers exact at verified 1x/2x/3x; no game data."
+  "gameplay_validated": false
 }

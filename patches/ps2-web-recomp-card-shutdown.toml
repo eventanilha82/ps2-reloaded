@@ -1,9 +1,9 @@
-# C12: force the existing card commit at runtime shutdown and report failure.
+# Audited system.cpp adaptations: C12 card shutdown; C17 scripted input composition.
 
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "dbab659fb6662f59bb1ddb8cd09e5bbc7cb7e0080a53c648bb083c72105773b5"
+after_sha256 = "4de3a6e4ae8e8e6dff366580c3808d1753754e8153d285fb3d08ab1d19967d17"
 
 [[files.edits]]
 before = '''
@@ -51,4 +51,64 @@ after = '''
 
 bool display_frame(std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height) { return gs::display(rgba, width, height); }
 bool attach_window(const WindowTarget &t) { return gs::attach_window(static_cast<int>(t.kind), t.display, t.window, t.surface, t.selector, t.width, t.height); }
+'''
+
+# C17: compose both sticks and yield after the final scripted axis event.
+[[files.edits]]
+before = '''
+void apply_presses() {
+    // Once the last press is over the pad is left alone, so the web page's live input works after a scripted start.
+    std::uint64_t last = 0;
+    for (const Press &p : g_options.presses) last = std::max<std::uint64_t>(last, p.frame + p.frames);
+    if (!g_options.presses.empty() && g_frames <= last) {
+        std::uint16_t mask = 0;
+        std::uint8_t stick = 0;
+        for (const Press &p : g_options.presses)
+            if (g_frames >= p.frame && g_frames < p.frame + p.frames) {
+                mask |= p.buttons;
+                stick |= p.stick;
+            }
+        iop::sio2::set_buttons(0, mask);
+        iop::sio2::set_axis(0, 2, (stick & 4u) ? 0x00 : (stick & 8u) ? 0xFF : 0x80);
+        iop::sio2::set_axis(0, 3, (stick & 1u) ? 0x00 : (stick & 2u) ? 0xFF : 0x80);
+    }
+    if (!g_options.axis_presses.empty()) {
+        // Outside a hold the stick rests; within one it takes the given tilt.
+        std::uint8_t axes[4] = {0x80, 0x80, 0x80, 0x80};
+        for (const AxisPress &p : g_options.axis_presses)
+            if (g_frames >= p.frame && g_frames < p.frame + p.frames) axes[p.axis] = p.value;
+        for (int a = 0; a < 4; ++a) iop::sio2::set_axis(0, a, axes[a]);
+    }
+}
+'''
+after = '''
+void apply_presses() {
+    // Once the last press is over the pad is left alone, so the web page's live input works after a scripted start.
+    std::uint64_t last = 0;
+    std::uint8_t axes[4] = {0x80, 0x80, 0x80, 0x80};
+    for (const Press &p : g_options.presses) last = std::max<std::uint64_t>(last, p.frame + p.frames);
+    if (!g_options.presses.empty() && g_frames <= last) {
+        std::uint16_t mask = 0;
+        std::uint8_t stick = 0;
+        for (const Press &p : g_options.presses)
+            if (g_frames >= p.frame && g_frames < p.frame + p.frames) {
+                mask |= p.buttons;
+                stick |= p.stick;
+            }
+        iop::sio2::set_buttons(0, mask);
+        axes[2] = (stick & 4u) ? 0x00 : (stick & 8u) ? 0xFF : 0x80;
+        axes[3] = (stick & 1u) ? 0x00 : (stick & 2u) ? 0xFF : 0x80;
+        iop::sio2::set_axis(0, 2, axes[2]);
+        iop::sio2::set_axis(0, 3, axes[3]);
+    }
+    std::uint64_t last_axis = 0;
+    for (const AxisPress &p : g_options.axis_presses) last_axis = std::max<std::uint64_t>(last_axis, p.frame + p.frames);
+    if (!g_options.axis_presses.empty() && g_frames <= last_axis) {
+        // Explicit axes override digital directions only while held.
+        // The ending frame releases them; later live input stays untouched.
+        for (const AxisPress &p : g_options.axis_presses)
+            if (g_frames >= p.frame && g_frames < p.frame + p.frames) axes[p.axis] = p.value;
+        for (int a = 0; a < 4; ++a) iop::sio2::set_axis(0, a, axes[a]);
+    }
+}
 '''

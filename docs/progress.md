@@ -625,3 +625,23 @@ estatístico. Evidências sanitizadas e rascunho C16 atualizados em PT/EN.
 Próximo marco: ciclo real de save point, fechar/reabrir e carregar o progresso;
 depois sessões longas de áudio/sincronismo. Controle substituto, GoW I e
 resoluções maiores continuam com critérios próprios, ainda pendentes.
+
+### C17 e retomada do ciclo de save point — 7/11
+
+A navegação privada retomou o snapshot do balcão antes do Colosso no runner
+C16, com card novo separado e saves persistentes preservados. O save point
+ainda não foi atingido. Tentativas de carregar a balista precisaram confirmar
+o tutorial; o disparo sem atordoar o chefe não completou a luta. São tentativas
+de navegação, sem falha de armazenamento demonstrada.
+
+A inspeção encontrou um defeito geral na entrada por script: a lista
+`--axis` centralizava os quatro eixos, anulando as direções de analógico
+`--press` e continuando a sobrescrever entrada ao vivo depois do último evento.
+Vinte verificações próprias usam parser, aplicação de input e pacotes SIO2
+reais; a base diverge em treze. O candidato compõe ambos os sticks, conserva
+a precedência do eixo explícito durante o hold e libera a entrada após a
+fronteira final; passou nas vinte. Não muda input físico ou lógica do jogo.
+Check normal/nativo e rodada Metal completa passaram. Runner C17 aplicado,
+`faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`,
+com refresh/verify aprovados e os 157 pares EE/VU e saves preservados. Metadados:
+`evidence/scripted-input.json`.

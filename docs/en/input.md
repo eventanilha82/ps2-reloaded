@@ -43,3 +43,23 @@ failed normal face-button presses; all four worked through PCB bridges and
 reached SDL/SIO2. The owner ended that investigation and will use another
 controller. Full replacement-controller, fullscreen and prolonged campaign
 validation remain pending.
+
+## Scripted test input
+
+C17 fixes application of `--press` and `--axis` in the existing host.
+An axis event list centered all four channels on every frame, erasing
+left-stick directions from `--press`, even before the right-stick event
+started. It also overwrote live input after the last event.
+
+Both groups now compose one axis state. Explicit axes take precedence
+during their hold; the final boundary releases them and live input resumes.
+For example, `--press 10:lleft:40 --axis 20:rx:0:6` keeps leftward movement
+during a right-stick dodge.
+
+`tests/script_input.cpp` uses the real parser, runtime input application
+and SIO2 responses at controlled frames. Twenty checks cover composition,
+release, overlap, return to live input and port-two isolation. Baseline
+mismatches thirteen; the candidate passes all twenty. No game or physical
+device is used. Exact `system.cpp` adaptation shares the staging manifest
+that preserves C12 shutdown: `ps2-web-recomp-card-shutdown.toml`.
+Evidence: [scripted-input.json](../evidence/scripted-input.json).

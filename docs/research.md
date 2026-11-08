@@ -38,7 +38,7 @@ consultadas e decisões de reuso. Não substituem a validação local do runtime
 | GoW I | KIexster/Waffle565 | ADAPT, posterior | KIexster fixa PS2Recomp em `c5a9d02573410a2085a4b4b831b0b68ba3515440` e aplica patches em ordem; não usar HEAD como substituto. |
 | Gráficos | Runtime existente | REUSE/ADAPT | GS, rasterizador e WGSL existentes; AA1 geral C6, composição PCRTC C15 e precisão dos pesos de textura C16. Implementações próprias no runtime existente; rascunhos C6/C15/C16 em [CONTRIBUTIONS](CONTRIBUTIONS.md). Ver [composição](gs-pcrtc.md) e [sampler](gs-texture-filter.md). |
 | Áudio | Runtime existente | REUSE | IOP/SPU2 e callback SDL existentes, sem novo mixer. |
-| Input | Runtime existente | REUSE | Parser de input para testes e backend SDL no runner. |
+| Input | Runtime existente | REUSE/ADAPT | Backend SDL e parser existentes; C14 prioriza o controle conectado, C17 compõe os analógicos nos scripts e libera a entrada ao fim. Rascunhos C14/C17 em [CONTRIBUTIONS](CONTRIBUTIONS.md); [testes](input.md). |
 | Saves | Runtime + SDK | REUSE/ADAPT | `--memcard` e caminhos persistentes por jogo/revisão; C12 segue o contrato fsx do SDK para commit completo, retry e shutdown. Oito casos sintéticos, save point real pendente. Ver [memory-cards.md](memory-cards.md). |
 | Testes referenciais | PCSX2 | REFERENCE | Fixture AA1 independente e capturas pós-composição do v2.8.2 já instalado; 4.096 valores UV/STQ próprios. Sem nova instalação ou dependência do executável final. Replay completo/campanha continuam pendentes. |
 | Análise | morluto/rea + Ghidra | REUSE como ferramenta | CLI/MCP com integração Codex e bridge Ghidra/MIPS; sem alterar MCP global nem instalar tudo antes de existir um problema concreto. |
