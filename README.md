@@ -151,7 +151,7 @@ O teste nativo verifica branch delay slot, branch-likely, valores de 64 bits,
 FPU, LQ/SQ de 128 bits, não retorno de `Exit`, integridade da ISO, recusa de
 binário alterado e preservação do caminho de saves. Também verifica quinze
 casos de cobertura AA1, 1.600 geometrias independentes, 28.800 desenhos CPU,
-dezoito de fila, dezoito de teclado/gamepad até SIO2 e mixer/transporte de
+dezoito de fila, dezoito de teclado/gamepad, vinte de scripts até SIO2 e mixer/transporte de
 áudio. Para exigir também 1.800 desenhos na GPU, execute
 `python3 scripts/native_smoke.py --gpu`. Os dez testes VU upstream
 também comparam saídas nativas e Wasm. A estratégia PCSX2 está em
@@ -176,6 +176,8 @@ Método e limites: [composição GS](docs/gs-pcrtc.md),
 [histórico de apresentação](docs/font-presentation.md).
 
 ## Limitações e evidências
+
+[Checklist do plano mestre](docs/master-plan.md): marcos entregues, parciais e pendentes.
 
 `docs/progress.md` registra o que foi implementado, compilado, testado e
 executado. `docs/compatibility.md` separa os onze critérios de GoW II.

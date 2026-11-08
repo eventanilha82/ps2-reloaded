@@ -137,7 +137,7 @@ spaces, accents and apostrophes in paths. It uses no commercial game inputs.
 
 Tests cover EE outputs, nonreturning Exit, integrity refusal, save preservation,
 incremental VU, AA1/reference geometry, queue wakeups, input, mixer, SDL audio
-and render ownership. The optional PCSX2 oracle runs separately on synthetic
+and render ownership. Twenty scripted-input checks exercise composition and release through SIO2. The optional PCSX2 oracle runs separately on synthetic
 inputs; no PCSX2 code is linked into the product. Full differential replay
 against PCSX2/PS2 hardware remains pending.
 
@@ -161,6 +161,8 @@ Hosted CI checks Rust/CLI, documentation and repository hygiene; it does not
 certify native game execution. There is no automatic release publication.
 
 ## Evidence, limitations and credits
+
+[Master-plan checklist](docs/en/master-plan.md): delivered, partial and pending milestones.
 
 [English documentation](docs/en/README.md) · [Portuguese documentation](docs/README.md)
 · [compatibility](docs/en/compatibility.md) · [progress](docs/en/progress.md).

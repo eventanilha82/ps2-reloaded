@@ -1,0 +1,67 @@
+# Checklist do plano mestre
+
+**Português (Brasil)** · [English](en/master-plan.md)
+
+Estado conferido em **8/11/2026**, conforme os marcos M0–M7 do pedido
+original. Concluído significa que o escopo indicado tem evidência; testes
+sintéticos, gameplay inicial e campanha continuam sendo níveis distintos.
+
+| Marco | Estado | Entregue | Falta para fechar |
+|---|---|---|---|
+| M0 — Pesquisa e auditoria | Concluído na auditoria inicial | Referências, revisões/licenças, matriz REUSE/ADAPT e arquitetura mínima | Reavaliar componentes quando surgir uma necessidade concreta; não é auditoria integral de todo código upstream |
+| M1 — Runtime nativo | Concluído no macOS ARM64 | Runner existente compilado, execução nativa no M4/Metal e testes próprios sem ISO comercial | Outros sistemas ficam em M7; isso não certifica toda a semântica do PS2 |
+| M2 — Launcher Rust | Concluído no escopo CLI inicial | SDK fixado, `inspect/build/run/verify`, manifests, logs, caminhos de saves, refresh de runtime e VU incremental | GUI e pacote para usuário final ficam fora deste marco CLI |
+| M3 — God of War II | Parcial; prioridade atual | Boot, menus, primeira arena e trecho do Colosso executados; avanços em vídeo, áudio e input | Ciclo real salvar/fechar/reabrir/carregar, controle substituto, sessões longas, timing e campanha |
+| M4 — God of War I | Pendente de implementação | Pesquisa KIexster/PS2Recomp e decisão de manter outro adaptador/ABI | Integrar, compilar, executar e validar seu próprio runtime/gameplay |
+| M5 — Testes diferenciais | Parcial | AA1, sampler e scanout com referências independentes; regressões reproduzíveis e comparação do tutorial em 1× | Estados EE/FPU/memória e comportamento de física, colisões, IA, animações, timing e cenas em movimento |
+| M6 — Otimização e melhorias | Parcial | Cobertura VU AOT, diagnóstico de CPU/cadência, GS separado da UI, correções gerais em 1× e testes sintéticos 2×/3× | FPS de imagens únicas, profiling GPU real, desempenho sustentado, 2×/3× em jogo e 4K; widescreen/VSync/HiDPI completos |
+| M7 — Distribuição | Pendente | Build de desenvolvimento macOS e infraestrutura Git/CI privada | Pacotes, assinatura/notarização, validação de usuário final e runtimes Linux x86_64/Windows x86_64 |
+
+## Os onze critérios de GoW II
+
+- [x] Build concluído para a edição local SCUS_974.81.
+- [x] Executável ARM64 gerado e conferido.
+- [x] Processo nativo inicializado com SDL2/wgpu/Metal.
+- [x] Menus e início da introdução executados.
+- [x] Gameplay inicial observado; não equivale à campanha completa.
+- [ ] Renderização correta em todas as cenas. AA1, PCRTC e sampler têm testes;
+  o tutorial alinhado melhorou, mas restam diferenças e validação temporal.
+- [ ] Áudio validado ao longo do jogo. Há confirmação auditiva em trechos
+  curtos e testes sem falta de PCM; escuta/sincronismo prolongados faltam.
+- [ ] Input físico completo validado com o controle substituto. Teclado,
+  poller SDL e composição por scripts possuem regressões SIO2.
+- [ ] Save point real: salvar, encerrar, iniciar processo novo e carregar
+  pelo menu. Os oito testes de armazenamento passaram; o card desta
+  investigação ainda não contém um save de jogo.
+- [ ] Timing preservado demonstrado por comparação independente.
+- [ ] Campanha completa validada.
+
+## Base de engenharia entregue
+
+- [x] Reutilizar SDK, recompiladores e runtimes existentes; manter a lógica do jogo.
+- [x] ISO/ELF de entrada somente leitura e artefatos comerciais ignorados em `.work/`.
+- [x] Dependências fixadas, adaptações de fonte com preimages/resultados auditados.
+- [x] Rebuild/refresh reaproveitam os 157 pares EE/VU do build local e preservam saves.
+- [x] Documentação PT/EN, evidências sanitizadas, commits focados e CI em repositório privado.
+- [x] Execução final de GoW II independente de PCSX2/Wine; PCSX2 usado como referência.
+
+C17 está implementado, testado e aplicado no runner local: vinte verificações
+de entrada por scripts passaram, após treze divergências na base. É uma
+correção do host; não comprova input físico nem persistência de save point.
+
+## Ordem dos próximos fechamentos
+
+1. Finalizar o ciclo real de save point e registrar gravação e carregamento.
+2. Validar o controle substituto e sessões longas de áudio/sincronismo.
+3. Ampliar cobertura de cenas e comparação de comportamento/timing em GoW II.
+4. Implementar e validar o adaptador separado de GoW I.
+5. Consolidar 2×/3× e avançar para 4K com medições reais.
+6. Preparar distribuição e validar cada plataforma anunciada.
+
+M5/M6 já foram antecipados onde necessários para corrigir M3; seus resultados
+parciais não fecham os demais marcos. Não há percentual global de conclusão:
+campanha, outro ABI e distribuição têm escopos diferentes.
+
+Fontes do estado: [compatibilidade](compatibility.md), [progresso](progress.md),
+[input](input.md), [cards](memory-cards.md),
+[precisão das texturas](gs-texture-filter.md) e [notas de execução](RUNTIME_NOTES.md).

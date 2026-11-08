@@ -303,3 +303,14 @@ game logic are unchanged. Normal/native/Metal checks passed. Deployed runner
 `faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`;
 refresh/verify passed and all 157 EE/VU pairs and saves were preserved.
 Metadata: `../evidence/scripted-input.json`.
+
+## Master checklist and continuation point — November 8
+
+M0–M7 were checked against the original request in
+[master-plan.md](master-plan.md), with a PT version. M0–M2 are delivered in
+the initial macOS/CLI scope; M3/M5/M6 are partial; M4/M7 remain pending.
+C17 is deployed and verified locally. Combat can resume from private
+snapshot frame 27,369. No workspace game/tool process was running at the
+inspection, and neither the private card nor persistent directory contained
+a game save. The actual save-point cycle remains open; eight storage tests
+and twenty input checks do not establish it.

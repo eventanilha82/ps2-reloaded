@@ -4,7 +4,8 @@
 
 Sessions: November 4–7, 2026; macOS 27 ARM64, Apple M4, Clang 21,
 Rust 1.99.1. Build, boot, menu, gameplay and campaign are distinct states.
-Chronological record; C16 below is the latest update.
+Status checked November 8; chronological record, with C17 below.
+[Master-plan checklist](master-plan.md).
 
 | Criterion | Original synthetic fixture | God of War II | God of War I |
 |---|---|---|---|
@@ -15,7 +16,7 @@ Chronological record; C16 below is the latest update.
 | Functional gameplay | Not applicable | Short first-arena combat, visually confirmed by user | Unverified |
 | Correct graphics | AA1, PCRTC composition and 4,096 RGBA values per CPU/Metal sampler | Native tutorial compared after composition; residual differences and full replay pending | Unverified |
 | Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; latest short combat/movie tests without PCM shortage; listening/sync pending | Unverified |
-| Functional input | 18 keyboard/gamepad cases through SIO2 | Attacks/responses observed; C14 gamepad priority deployed; replacement controller pending | Unverified |
+| Functional input | 18 keyboard/gamepad and 20 scripted SIO2 checks | Attacks/responses observed; C14/C17 deployed; replacement controller pending | Unverified |
 | Functional saves | Eight SIO2/filesystem persistence, reopening, failure and shutdown cases | Runtime snapshots work; actual game save-point cycle pending | Unverified |
 | Preserved timing | No intentional clock change; independent reference pending | Unverified | Unverified |
 | Complete campaign | Not applicable | Unverified | Unverified |
@@ -134,3 +135,16 @@ Canonical recapture equals the candidate; 24 of 19,344 font-region pixels
 still differ by more than two levels. Automatic and Off matched on this held
 frame. Motion, FFMD=1, complete GS fidelity, prolonged listening, game saving
 and campaign remain pending. [Method and limits](gs-texture-filter.md).
+
+## Input composition C17 — status November 8
+
+Current runner: `faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`.
+Scripts compose left-stick directions with explicit axes and yield to live
+input after the final event. Twenty parser/application/SIO2 checks pass;
+thirteen baseline checks differed. Normal/native checks, full Metal
+integration, refresh and game verification passed on November 7.
+All 157 EE/VU pairs and saves were preserved.
+
+Colossus navigation resumed with a private card, still without a game save.
+The actual save-point cycle and replacement physical controller remain
+pending; C17 does not certify them. [Method](input.md).

@@ -7,6 +7,7 @@ PS2 Reloaded is an experimental native recompilation project. Start with the
 
 | Topic | English | Português |
 |---|---|---|
+| Master plan | [Checklist](master-plan.md) | [Checklist](../master-plan.md) |
 | Architecture and AOT | [Architecture](architecture.md) | [Arquitetura](../architecture.md) |
 | Compatibility | [Observed criteria](compatibility.md) | [Critérios observados](../compatibility.md) |
 | Roadmap and progress | [Current milestones](progress.md) | [Full dated log](../progress.md) |
@@ -24,7 +25,7 @@ PS2 Reloaded is an experimental native recompilation project. Start with the
 | GS sampling | [Texture precision](gs-texture-filter.md) | [Precisão de texturas](../gs-texture-filter.md) |
 | Differential testing | [Method](differential-testing.md) | [Método](../differential-testing.md) |
 | Runtime lifecycle | [Notes](RUNTIME_NOTES.md) | [Notas](../RUNTIME_NOTES.md) |
-| Upstream contributions | [C1–C16 record](CONTRIBUTIONS.md) | [Registro C1–C16](../CONTRIBUTIONS.md) |
+| Upstream contributions | [C1–C17 record](CONTRIBUTIONS.md) | [Registro C1–C17](../CONTRIBUTIONS.md) |
 
 English pages cover current contracts, decisions, results and limitations.
 The detailed chronological investigation log remains in Portuguese. Numerical

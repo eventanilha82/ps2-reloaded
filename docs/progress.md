@@ -645,3 +645,14 @@ Check normal/nativo e rodada Metal completa passaram. Runner C17 aplicado,
 `faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`,
 com refresh/verify aprovados e os 157 pares EE/VU e saves preservados. Metadados:
 `evidence/scripted-input.json`.
+
+### Checklist mestre e ponto de retomada — 8/11
+
+Os marcos M0–M7 foram confrontados com o pedido original em
+[master-plan.md](master-plan.md), com versão EN. M0–M2 estão entregues no
+escopo inicial macOS/CLI; M3/M5/M6 são parciais; M4/M7 seguem pendentes.
+C17 está aplicado e verificado localmente. A retomada do combate mantém o
+snapshot privado do frame 27.369; não há processo do workspace em execução
+na conferência nem save de jogo no card privado ou no diretório persistente.
+O ciclo real de save point permanece aberto e não é inferido dos oito testes
+de armazenamento ou dos vinte de input.

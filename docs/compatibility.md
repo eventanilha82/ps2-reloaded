@@ -3,7 +3,8 @@
 **Português (Brasil)** · [English](en/compatibility.md)
 
 Sessões de 2026-11-04 a 07, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
-Registro cronológico; a atualização mais recente é C16 abaixo.
+Estado conferido em 8/11; registro cronológico, com atualização C17 abaixo.
+[Checklist do plano mestre](master-plan.md).
 
 | Critério | Fixture própria | God of War II | God of War I |
 |---|---|---|---|
@@ -14,7 +15,7 @@ Registro cronológico; a atualização mais recente é C16 abaixo.
 | 5. Gameplay funcional | Não se aplica | Combate curto na primeira arena; confirmação visual do usuário | Não validado |
 | 6. Renderização correta | AA1, composição PCRTC e 4.096 valores RGBA por sampler CPU/Metal | Tutorial 1× comparado após a composição; diferenças residuais e replay completo pendentes | Não validada |
 | 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; runner final sem faltas de PCM nos trechos de combate/cinematic; confirmação auditiva e sincronismo pendentes | Não validado |
-| 8. Input funcional | Dezoito casos teclado/gamepad até bytes SIO2 | Ataques e respostas observados; prioridade do controle C14 aplicada; controle substituto pendente | Não validado |
+| 8. Input funcional | Dezoito casos teclado/gamepad e vinte de scripts até bytes SIO2 | Ataques e respostas observados; C14/C17 aplicados; controle substituto pendente | Não validado |
 | 9. Saves funcionais | Oito casos SIO2/filesystem: persistência, reabertura, falhas e encerramento | Snapshot do runtime salvo/carregado; save point/memory card do jogo pendente | Não validado |
 | 10. Timing preservado | Sem alteração intencional; falta referência diferencial | Não validado | Não validado |
 | 11. Campanha completa | Não se aplica | Não validada | Não validada |
@@ -203,3 +204,16 @@ para 0,119 nível por canal. A recaptura canônica coincide com o candidato;
 Automático e Off coincidiram nesse quadro estático; movimento, FFMD=1,
 GS completo, escuta prolongada, save point e campanha seguem pendentes.
 [Método e limites](gs-texture-filter.md).
+
+## Composição de input C17 — estado em 8/11
+
+Runner atual: `faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`.
+Scripts compõem direções do analógico esquerdo e eixos explícitos; a entrada
+ao vivo é liberada depois do último evento. Vinte verificações de parser,
+aplicação e SIO2 passaram; treze divergiram na base. Check normal/nativo,
+integração Metal completa, refresh e verificação do jogo passaram em 7/11.
+Os 157 pares EE/VU e os saves foram preservados.
+
+A navegação pelo Colosso foi retomada com card privado, ainda sem save
+gravado. O ciclo real de save point e o controle físico substituto continuam
+pendentes; C17 não os certifica. [Método](input.md).

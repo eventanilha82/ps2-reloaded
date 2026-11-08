@@ -1,0 +1,67 @@
+# Master-plan checklist
+
+[Português (Brasil)](../master-plan.md) · **English**
+
+Status checked on **November 8, 2026**, against the original M0–M7 milestones.
+Completion applies to the stated scope. Synthetic tests, initial gameplay
+and a complete campaign remain different evidence levels.
+
+| Milestone | Status | Delivered | Still required |
+|---|---|---|---|
+| M0 — Research and audit | Initial audit complete | References, revisions/licenses, REUSE/ADAPT matrix and minimal architecture | Revisit components for concrete needs; not an exhaustive audit of all upstream code |
+| M1 — Native runtime | Complete on macOS ARM64 | Existing runner built, native M4/Metal execution and original ISO-independent tests | Other platforms belong to M7; not complete PS2 semantic certification |
+| M2 — Rust launcher | Initial CLI scope complete | Pinned SDK, inspect/build/run/verify, manifests, logs, save paths, runtime refresh and incremental VU | GUI and end-user packaging are outside this CLI milestone |
+| M3 — God of War II | Partial; current priority | Boot, menus, first arena and Colossus segment executed; graphics/audio/input progress | Real save/close/reopen/menu-load cycle, replacement controller, long sessions, timing and campaign |
+| M4 — God of War I | Implementation pending | KIexster/PS2Recomp research; separate adapter/ABI decision | Integrate, build, execute and validate its own runtime/gameplay |
+| M5 — Differential testing | Partial | Independent AA1, sampler and scanout references; reproducible regressions and matched 1× tutorial | EE/FPU/memory states, physics, collisions, AI, animation, timing and moving scenes |
+| M6 — Optimization and enhancements | Partial | VU AOT coverage, CPU/cadence investigation, GS/UI separation, general 1× fixes and synthetic 2×/3× checks | Unique-image FPS, real GPU profiling, sustained performance, in-game 2×/3× and 4K; complete widescreen/VSync/HiDPI validation |
+| M7 — Distribution | Pending | macOS development build and private Git/CI infrastructure | Packages, signing/notarization, end-user validation and Linux x86_64/Windows x86_64 runtimes |
+
+## The eleven GoW II criteria
+
+- [x] Build completed for the local SCUS_974.81 edition.
+- [x] ARM64 executable generated and checked.
+- [x] Native process initialized with SDL2/wgpu/Metal.
+- [x] Menus and the beginning of the introduction executed.
+- [x] Initial gameplay observed; this is not a complete campaign.
+- [ ] Correct graphics across all scenes. AA1, PCRTC and sampler tests exist;
+  the matched tutorial improved, but residual/temporal differences remain.
+- [ ] Audio throughout the game. Short listening confirmations and clips
+  without PCM shortage exist; prolonged listening/sync remain pending.
+- [ ] Complete physical input with the replacement controller. Keyboard,
+  SDL polling and scripted composition have SIO2 regressions.
+- [ ] Real save point: save, close, start a new process and load through the
+  game menu. Eight storage tests pass; this investigation's card does not
+  yet contain a game save.
+- [ ] Preserved timing demonstrated by an independent comparison.
+- [ ] Complete campaign validated.
+
+## Delivered engineering foundation
+
+- [x] Reuse existing SDK, recompilers and runtimes; retain game logic.
+- [x] Read-only ISO/ELF inputs; commercial artifacts ignored under `.work/`.
+- [x] Pinned dependencies and exact-preimage/result source adaptations.
+- [x] Rebuild/refresh reuse all 157 local EE/VU pairs and preserve saves.
+- [x] PT/EN documentation, sanitized evidence, focused commits and private CI.
+- [x] GoW II runs independently of PCSX2/Wine; PCSX2 is a reference only.
+
+C17 is implemented, tested and deployed locally: twenty scripted-input
+checks pass, following thirteen baseline mismatches. This host fix does not
+establish physical input or game save-point persistence.
+
+## Next completion order
+
+1. Finish the real save-point cycle and record saving and loading.
+2. Validate the replacement controller and prolonged audio/sync sessions.
+3. Broaden GoW II scene coverage and behavioral/timing comparison.
+4. Implement and validate the separate GoW I adapter.
+5. Consolidate 2×/3× and advance to 4K with real measurements.
+6. Prepare distribution and validate every advertised platform.
+
+M5/M6 started early where needed to fix M3; partial results do not close the
+remaining milestones. No global completion percentage is assigned: campaign,
+another ABI and distribution have different scopes.
+
+Status sources: [compatibility](compatibility.md), [progress](progress.md),
+[input](input.md), [cards](memory-cards.md),
+[texture precision](gs-texture-filter.md) and [runtime notes](RUNTIME_NOTES.md).
