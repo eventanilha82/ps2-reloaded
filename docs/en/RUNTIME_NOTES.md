@@ -92,3 +92,32 @@ backup and saves preserved. Persistent saves were still empty. Physical
 input and snapshot format are unchanged. Navigation to a save point uses
 a private card; actual persistence remains pending until saving and menu
 loading in a new process complete. [Method and limits](input.md).
+
+## Save point and long session — November 9, 2026
+
+The same C17 runner completed the first Colossus and reached Rhodes Bathhouse.
+Original-game saving and fresh-process menu loading without a snapshot passed
+on a test card and at the normal persistent path. The Rust CLI also used the
+persistent card and stopped at 300 frames. No existing save was replaced.
+Post-load progression reached the wall climb after the Colossus foot event;
+the second fight remains pending.
+
+Continuous control from Load: 21,811 frames without restoring a snapshot,
+identical frame 21,600 and the same 107,208,469,263 cycles as the assisted
+route. Frame-limit stop; not independent timing or campaign certification.
+
+On an isolated copy, overwriting slot 1 and fresh-menu loading also passed
+(0:09:59 → 0:10:07); the normal card stayed untouched. Other save points,
+multiple slots and interruption during saving remain unverified.
+
+SDL/Metal without capture: 36,001 frames, 601.06 seconds, 28,800,800 PCM frames
+written and consumed, zero shortages/concealment/write stalls, final queue zero.
+Stationary ambient/guard scene; not listening, sustained combat or AV-sync
+certification. Visibility was not verified: the Mac was locked at the later
+attempt to operate the existing PCSX2 v2.8.2. Its private BIOS/card/settings
+copies reached the supervisor's 600-second deadline, without interoperability
+or visual validation. Original files remain intact.
+
+Runner/card/BIOS hashes rechecked. No additional PCSX2 version installed.
+Replacement controller, SPU2 reverb, timing and campaign remain open.
+[Method, evidence and limits](gow2-m3.md).

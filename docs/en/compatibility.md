@@ -2,9 +2,10 @@
 
 [Português (Brasil)](../compatibility.md) · [Documentation](README.md)
 
-Sessions: November 4–7, 2026; macOS 27 ARM64, Apple M4, Clang 21,
+Sessions: November 4–9, 2026; macOS 27 ARM64, Apple M4, Clang 21,
 Rust 1.99.1. Build, boot, menu, gameplay and campaign are distinct states.
-Status checked November 8; chronological record, with C17 below.
+Status checked November 9; chronological record, with
+[M3 progression and saves](gow2-m3.md).
 [Master-plan checklist](master-plan.md).
 
 | Criterion | Original synthetic fixture | God of War II | God of War I |
@@ -13,11 +14,11 @@ Status checked November 8; chronological record, with C17 below.
 | Native ARM64 executable | Header checked | Mach-O checked | Pending |
 | Process initialized | Ran and exited | SDL2/wgpu/Metal on Apple M4 | Pending |
 | Functional menu | Not applicable | Menu and introduction reached | Unverified |
-| Functional gameplay | Not applicable | Short first-arena combat, visually confirmed by user | Unverified |
+| Functional gameplay | Not applicable | First Colossus completed, Rhodes Bathhouse, grapple traversal and following combat executed | Unverified |
 | Correct graphics | AA1, PCRTC composition and 4,096 RGBA values per CPU/Metal sampler | Native tutorial compared after composition; residual differences and full replay pending | Unverified |
-| Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; latest short combat/movie tests without PCM shortage; listening/sync pending | Unverified |
+| Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; ten Bathhouse minutes consumed all 28,800,800 PCM frames without shortage; sustained combat, listening and full sync pending | Unverified |
 | Functional input | 18 keyboard/gamepad and 20 scripted SIO2 checks | Attacks/responses observed; C14/C17 deployed; replacement controller pending | Unverified |
-| Functional saves | Eight SIO2/filesystem persistence, reopening, failure and shutdown cases | Runtime snapshots work; actual game save-point cycle pending | Unverified |
+| Functional saves | Eight SIO2/filesystem persistence, reopening, failure and shutdown cases | First card formatted/saved by game and menu-loaded in a fresh process, including persistent path; later points pending | Unverified |
 | Preserved timing | No intentional clock change; independent reference pending | Unverified | Unverified |
 | Complete campaign | Not applicable | Unverified | Unverified |
 

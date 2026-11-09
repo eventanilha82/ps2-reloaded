@@ -10,6 +10,7 @@ PS2 Reloaded é um projeto experimental de recompilação nativa. Comece pelo
 | Plano mestre | [Checklist](master-plan.md) | [Checklist](en/master-plan.md) |
 | Arquitetura e AOT | [Arquitetura](architecture.md) | [Architecture](en/architecture.md) |
 | Compatibilidade | [Critérios observados](compatibility.md) | [Observed criteria](en/compatibility.md) |
+| GoW II — M3 | [Progressão e saves](gow2-m3.md) | [Progression and saves](en/gow2-m3.md) |
 | Plano e progresso | [Registro completo](progress.md) | [Current milestones](en/progress.md) |
 | Controles | [Teclado e controle](input.md) | [Keyboard and controller](en/input.md) |
 | Memory cards | [Persistência e testes](memory-cards.md) | [Persistence and tests](en/memory-cards.md) |

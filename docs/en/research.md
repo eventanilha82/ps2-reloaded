@@ -7,13 +7,19 @@ Apple Silicon reuses **PS2 Web Recomp** and the portable **REA Launcher SDK**
 core through a Rust CLI. GoW I requires a separate PS2Recomp/KIexster adapter.
 Their CPU models, generated interfaces, overrides and runtimes are not interchangeable.
 
+November 9 M3 update: the first real game save/fresh-menu-load cycle passed.
+A selected review of the additional MIT reference `exoteric33/ps2-native-recomp`
+found a reverb lead and synthetic overflow requiring separate validation;
+no pin/runtime/code was imported. Its campaign report is not local evidence.
+[M3 results](gow2-m3.md) · [reference scope](additional-upstreams.md).
+
 | Component | Decision | Rationale |
 |---|---|---|
 | REA Launcher SDK | Reuse/adapt | Portable hashing, atomic writes, paths, locks and logs; no Win32/egui dependency in the CLI |
 | PS2 Web Recomp | Reuse for GoW II | Existing eerecomp, vurecomp, native SDL/wgpu host and discovery pipeline |
 | PS2Recomp/KIexster | Separate future GoW I adapter | KIexster pins a specific base and patch order; not a substitute for the GoW II ABI |
 | Graphics and audio | Existing runtime | GS/raster/WGSL, IOP/SPU2 and SDL; general missing functionality fixed locally |
-| Input and saves | Reuse/adapt | Existing SDL/SIO2, persistent paths outside staging and SDK-style whole-file card commit; eight storage cases, actual game saving pending |
+| Input and saves | Reuse/adapt | Existing SDL/SIO2, persistent paths outside staging and SDK-style whole-file card commit; eight storage cases and first real save/fresh-menu-load cycle passed; later points pending |
 | Rust bridge | Implement glue only | Identity, manifests, supervised process execution, integrity and receipts |
 | PCSX2 | Reference only | Independent synthetic AA1 oracle; full state replay still pending |
 | REA/Ghidra | Analysis tools | Use for a concrete reverse-engineering problem; no global installation or MCP changes |

@@ -8,11 +8,13 @@ O “RE” também remete a engenharia reversa, além da referência a Matrix Re
 O primeiro caminho implementado usa **PS2 Web Recomp nativo** e o núcleo do
 **REA Launcher SDK**. Plataforma testada: macOS ARM64, Apple M4.
 
-**Estado atual:** God of War II SCUS_974.81 executou menus, introdução e um
-trecho de combate como código nativo ARM64, com SDL2/wgpu/Metal no Apple M4.
+**Estado atual:** God of War II SCUS_974.81 executou menus, introdução, a
+primeira luta do Colosso e o banho de Rhodes como código nativo ARM64,
+com SDL2/wgpu/Metal no Apple M4. O primeiro ciclo de save real e carregamento
+pelo menu em processo novo passou, incluindo o caminho persistente do launcher.
 Após ampliar a cobertura VU apontada pelo profiler, o usuário confirmou
 60 FPS e áudio aparentemente bom na primeira arena (antes: 20 FPS e som
-picotado). Campanha, timing e saves do próprio jogo continuam sem validação.
+picotado). Campanha, timing e os save points seguintes continuam pendentes.
 GoW I tem adaptador pendente.
 
 O launcher resolve a identificação da ISO/ELF, preparação de builds privados,

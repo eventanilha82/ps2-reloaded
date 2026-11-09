@@ -51,5 +51,12 @@ Updated local runner:
 unchanged during this refresh.
 
 This validates storage on macOS ARM64, not Windows, other formats, power loss,
-forced exit mid-save or complete game-filesystem semantics. The real GoW II
-save → close → reopen → load cycle still requires reaching the save point.
+forced exit mid-save or complete game-filesystem semantics.
+
+On November 9, the original GoW II formatted and saved its first save point
+with runner C17. A new process, without a runtime snapshot, opened Load and
+resumed Rhodes Bathhouse; the card hash remained unchanged. This first real
+cycle passed. Overwriting slot 1 and fresh-menu loading also passed on an
+isolated copy; the normal card was untouched. Later points and multiple slots
+remain unverified.
+[Method and evidence](gow2-m3.md).

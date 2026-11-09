@@ -2,7 +2,7 @@
 
 [Português: full chronological log](../progress.md) · [Documentation](README.md)
 
-Updated November 6, 2026. This English page summarizes the current milestones;
+Updated November 9, 2026. This English page summarizes the current milestones;
 the linked Portuguese page retains the full dated investigation history.
 
 | Milestone | Observed status |
@@ -10,7 +10,7 @@ the linked Portuguese page retains the full dated investigation history.
 | M0 — audit | 22 initial sources, then six additional sources; decisions and revisions recorded |
 | M1 — native toolchain | eerecomp, vurecomp, runtime, SDL2 and runner built for ARM64; synthetic fixture ran with Metal |
 | M2 — Rust adapter | CLI, pinned SDK, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, locks and save paths |
-| M3 — first functional game | GoW II SCUS_974.81 reached menus, introduction and short first-arena combat; user confirmed responses and 60 FPS after VU expansion |
+| M3 — first functional game | GoW II SCUS_974.81 completed the first Colossus, reached Rhodes Bathhouse and following combat; first real save/fresh-menu-load cycle passed; broader validation pending |
 | M4 — GoW I investigation | SCUS_973.99 identified; KIexster/Waffle audited; separate adapter pending |
 | M5–M7 | Not complete |
 
@@ -34,7 +34,7 @@ Normal checks passed: formatting, ten Rust tests, Clippy and thirteen Python tes
 Native synthetic integration with Metal also passed, including preservation
 of generated sources/objects and a save marker, tamper refusal and VU updates.
 
-Latest runner:
+Earlier C12 runner (historical refresh, before the later C15–C17 updates):
 `1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1`.
 Runtime refresh retained size/mtime for 157 game C++ sources and 157 objects,
 with a previous-runner backup. There was no real persistent card to compare.
@@ -69,7 +69,7 @@ evidence and saves were retained.
 
 ## Next steps
 
-1. Validate controls interactively and the real save → close → reopen → load cycle.
+1. Extend progression beyond the first validated real save/load cycle; validate replacement controls interactively.
 2. Extend combat/movie coverage and listening; check long-term audio sync.
 3. Compare text, effects and equivalent gameplay states against an independent reference.
 4. Implement GoW I through its separate ABI/runtime adapter.
@@ -314,3 +314,63 @@ snapshot frame 27,369. No workspace game/tool process was running at the
 inspection, and neither the private card nor persistent directory contained
 a game save. The actual save-point cycle remains open; eight storage tests
 and twenty input checks do not establish it.
+
+## Actual save, cold load and long session — November 9
+
+The first Colossus encounter completed through normal input, without changing
+game instructions/attributes. After Bathhouse swimming and the underwater
+barrier, the original game formatted a card, displayed **Save Complete** and
+committed two complete 8,650,752-byte files. A fresh process without
+`--load-state` booted from ELF/ISO, opened **Load**, listed **Rhodes Bathhouse**
+and resumed gameplay. Loading preserved the card hash.
+
+The same cycle passed at the normal persistent launcher path, previously
+empty, without replacing any save. A Rust CLI run verified inputs/ELF/runner,
+used that card with Metal and stopped at the requested 300-frame boundary;
+that CLI run did not select the save. Runner C17, persistent card and original
+BIOS hashes were rechecked unchanged.
+
+Overwriting slot 1 also passed on an isolated card copy: original confirmation,
+Save Complete, one whole-file commit and a fresh-menu load without a snapshot.
+The game listed its updated time, 0:09:59 → 0:10:07. The copy's hash changed
+on saving and stayed unchanged on loading; the normal persistent card was
+untouched. Multiple slots and other save points remain outside this result.
+
+Post-load traversal covered the grapple, platforms, gate, attacks/magic combat,
+ladder and Colossus foot sequence. The subsequent wall climb started; the
+second fight has not been reached. Scripted route-alignment attempts do not
+establish a physics/collision bug. Private development snapshots assisted
+navigation; this is not a completed continuous campaign run.
+
+A control run repeated Load and that route in one process, without loading
+snapshots: 21,811 frames, frame-limit termination, identical frame 21,600 and
+the same 107,208,469,263 internal cycles as the assisted route. This establishes
+route consistency to the wall climb, not independent timing equivalence.
+
+A 36,001-frame real SDL/Metal window run without capture took 601.06 seconds
+at the Bathhouse, stationary and guarding. All 28,800,800 PCM frames were
+consumed: zero underruns, concealment, refills or write stalls; final queue zero.
+It does not validate listening, sustained combat or campaign-wide AV sync.
+Visibility was not verified: the Mac was locked during the subsequent UI check.
+
+Only the existing PCSX2 v2.8.2 was reused, with private BIOS/settings/card
+copies and unchanged originals. The locked Mac prevented UI operation; the
+supervisor ended the process at 600 seconds. No card interoperability, graphics
+or timing result is claimed. The user still has no replacement controller.
+
+An additional MIT reference, `exoteric33/ps2-native-recomp` at revision
+`830c7c33f8fc82d23825c019716563602fe5afd9`, received a selected license/README/
+FPU/SIO2/SPU2 review. Its upstream campaign report is not local validation.
+The pinned base leaves SPU2 reverb unimplemented; the reference DSP path
+requires routing, arithmetic and state validation before adoption. No pin,
+runtime or code was imported from that reference.
+
+A private harness extracted the exact reference SPU2 `mul15` function and
+used original synthetic sums under UBSan: the 16,384 control passed; 786,408
+with coefficient 32,767 triggered signed overflow. This does not show its
+occurrence in GoW II or full reverb fidelity; arithmetic validation is needed
+before adoption. [Review and inventory](additional-upstreams.md).
+
+Sanitized [evidence](../evidence/gow2-save-cycle.json); raw artifacts remain
+ignored in `.work/`. The first save cycle is complete; M3 remains open under
+the criteria in [gow2-m3.md](gow2-m3.md) and [master-plan.md](master-plan.md).

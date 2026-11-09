@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-09",
+  "platform": "macOS ARM64 / Apple M4 / Metal",
+  "edition": "SCUS_974.81",
+  "runner_sha256": "faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0",
+  "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "game_logic_changes": false,
+  "navigation": {
+    "method": "normal scripted pad input with private development snapshots",
+    "first_colossus_completed": true,
+    "bathhouse_swimming_barrier_and_ladder": true,
+    "grapple_platforms_gate_and_following_combat": true,
+    "factory_ladder_and_colossus_foot_sequence": true,
+    "following_wall_climb_started": true,
+    "second_colossus_encounter_reached": false
+  },
+  "save": {
+    "created_by_original_game": true,
+    "formatted_by_original_game": true,
+    "save_complete_observed": true,
+    "card_bytes": 8650752,
+    "card_sha256": "2e064c6ac5ef3b70fb257053b25813fdccfa9967e9ae634ffea37fa11e7fb871",
+    "complete_file_commits_observed": 2,
+    "terminal_reason": "[ee] stopped after 47970 frames, 235785885562 cycles: frame limit reached",
+    "exit_code": 0
+  },
+  "cold_load": {
+    "new_process": true,
+    "loaded_runtime_snapshot": false,
+    "original_load_menu_observed": true,
+    "save_title": "Rhodes Bathhouse",
+    "gameplay_resumed": true,
+    "terminal_reason": "[ee] stopped after 1801 frames, 8855237013 cycles: frame limit reached",
+    "exit_code": 0,
+    "card_unchanged_by_load": true
+  },
+  "scope": {
+    "first_save_point_only": true,
+    "campaign_complete": false,
+    "independent_game_timing": false,
+    "replacement_controller": false,
+    "persistent_game_card_created": true,
+    "pcsx2_card_interoperability": "unverified; interface blocked by locked Mac; owned process reached supervisor deadline and exited",
+    "long_audio": "ten-minute ambient scene completed; other conditions pending",
+    "audio_visibility": "not verified; Mac was found locked when attempting the subsequent reference UI check",
+    "other_save_points": false,
+    "overwrite_existing_slot_on_isolated_card_copy": true
+  },
+  "raw_artifacts": "Private ignored .work/ only; no game/card/BIOS/snapshot bytes included",
+  "long_audio": {
+    "scene": "Rhodes Bathhouse, stationary guard",
+    "frames": 36001,
+    "wall_seconds": 601.0637543330004,
+    "real_sdl_device": true,
+    "frame_capture": false,
+    "metal": true,
+    "statistics": {
+      "written": 28800800,
+      "consumed": 28800800,
+      "callbacks": 28126,
+      "underruns": 0,
+      "concealed_frames": 0,
+      "refill_callbacks": 0,
+      "write_stalls": 0,
+      "peak_frames": 4640,
+      "queued_frames": 0
+    },
+    "stop": "[ee] stopped after 37801 frames, 185802581148 cycles: frame limit reached",
+    "exit_code": 0,
+    "scope": "ambient scene only; not sustained combat, a full movie, listening or campaign-wide AV sync"
+  },
+  "persistent_path": {
+    "bytes": 8650752,
+    "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+    "existing_card_replaced": false,
+    "created_by_original_game": true,
+    "cold_menu_load_validated": true,
+    "original_save_preserved": true,
+    "prior_directory_was_empty": true,
+    "location": "Rhodes Bathhouse"
+  },
+  "native_cli": {
+    "command": "run gow2 --headless --frames 300 --timeout 120",
+    "integrity_verified_before_launch": true,
+    "normal_persistent_card": true,
+    "card_unchanged_after_run": true,
+    "metal": true,
+    "loaded_runtime_snapshot": false,
+    "selected_saved_game": false,
+    "terminal_reason": "[ee] stopped after 300 frames, 1477514340 cycles: frame limit reached",
+    "exit_code": 0
+  },
+  "overwrite": {
+    "isolated_copy": true,
+    "persistent_original_card_unchanged": true,
+    "slot": 1,
+    "overwrite_confirmation_observed": true,
+    "save_complete_observed": true,
+    "whole_file_commits": 1,
+    "card_before_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+    "card_after_sha256": "6a6de33fd6de18b9adc41757b3c5e8ab426d1be8ce0d7d55ed48345d71f66b3e",
+    "card_bytes": 8650752,
+    "save_terminal_reason": "[ee] stopped after 4501 frames, 22126293725 cycles: frame limit reached",
+    "cold_load_new_process": true,
+    "cold_load_runtime_snapshot": false,
+    "original_load_menu_observed": true,
+    "gameplay_resumed": true,
+    "save_game_time_before": "0:09:59",
+    "save_game_time_after": "0:10:07",
+    "hash_unchanged_by_cold_load": true,
+    "cold_load_terminal_reason": "[ee] stopped after 1801 frames, 8855236816 cycles: frame limit reached",
+    "exit_codes": [
+      0,
+      0
+    ]
+  },
+  "checks": {
+    "normal_check": "passed: formatting, 10 Rust tests, Clippy, 13 Python tests",
+    "repository_check": "passed: 187 source/evidence files, PT/EN links, synthetic digests and CI pins",
+    "runtime_changes_in_this_validation": false
+  },
+  "continuous_post_load_navigation": {
+    "new_process": true,
+    "loaded_runtime_snapshot": false,
+    "frames": 21811,
+    "metal": true,
+    "exit_code": 0,
+    "terminal_reason": "[ee] stopped after 21811 frames, 107208469263 cycles: frame limit reached",
+    "last_matching_capture_frame": 21600,
+    "capture_sha256": "995df7bff7c83d641593e458e6d22660264c5925dac9f0c580fcb2f5f6151be9",
+    "matches_snapshot_assisted_route": true,
+    "same_terminal_cycles_as_snapshot_route": true,
+    "wall_seconds": 178.32629400000042,
+    "performance_benchmark": false,
+    "scope": "One uninterrupted menu-load to Bathhouse/wall route, not complete campaign or independent timing"
+  }
+}

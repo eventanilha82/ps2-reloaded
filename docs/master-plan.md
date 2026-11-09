@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/master-plan.md)
 
-Estado conferido em **8/11/2026**, conforme os marcos M0–M7 do pedido
+Estado conferido em **9/11/2026**, conforme os marcos M0–M7 do pedido
 original. Concluído significa que o escopo indicado tem evidência; testes
 sintéticos, gameplay inicial e campanha continuam sendo níveis distintos.
 
@@ -11,7 +11,7 @@ sintéticos, gameplay inicial e campanha continuam sendo níveis distintos.
 | M0 — Pesquisa e auditoria | Concluído na auditoria inicial | Referências, revisões/licenças, matriz REUSE/ADAPT e arquitetura mínima | Reavaliar componentes quando surgir uma necessidade concreta; não é auditoria integral de todo código upstream |
 | M1 — Runtime nativo | Concluído no macOS ARM64 | Runner existente compilado, execução nativa no M4/Metal e testes próprios sem ISO comercial | Outros sistemas ficam em M7; isso não certifica toda a semântica do PS2 |
 | M2 — Launcher Rust | Concluído no escopo CLI inicial | SDK fixado, `inspect/build/run/verify`, manifests, logs, caminhos de saves, refresh de runtime e VU incremental | GUI e pacote para usuário final ficam fora deste marco CLI |
-| M3 — God of War II | Parcial; prioridade atual | Boot, menus, primeira arena e trecho do Colosso executados; avanços em vídeo, áudio e input | Ciclo real salvar/fechar/reabrir/carregar, controle substituto, sessões longas, timing e campanha |
+| M3 — God of War II | Parcial; prioridade atual | Boot, menus, primeira luta do Colosso, banho de Rhodes e primeiro ciclo real de save/carregamento | Mais cenas e save points, controle substituto, sessões longas, timing e campanha |
 | M4 — God of War I | Pendente de implementação | Pesquisa KIexster/PS2Recomp e decisão de manter outro adaptador/ABI | Integrar, compilar, executar e validar seu próprio runtime/gameplay |
 | M5 — Testes diferenciais | Parcial | AA1, sampler e scanout com referências independentes; regressões reproduzíveis e comparação do tutorial em 1× | Estados EE/FPU/memória e comportamento de física, colisões, IA, animações, timing e cenas em movimento |
 | M6 — Otimização e melhorias | Parcial | Cobertura VU AOT, diagnóstico de CPU/cadência, GS separado da UI, correções gerais em 1× e testes sintéticos 2×/3× | FPS de imagens únicas, profiling GPU real, desempenho sustentado, 2×/3× em jogo e 4K; widescreen/VSync/HiDPI completos |
@@ -30,9 +30,9 @@ sintéticos, gameplay inicial e campanha continuam sendo níveis distintos.
   curtos e testes sem falta de PCM; escuta/sincronismo prolongados faltam.
 - [ ] Input físico completo validado com o controle substituto. Teclado,
   poller SDL e composição por scripts possuem regressões SIO2.
-- [ ] Save point real: salvar, encerrar, iniciar processo novo e carregar
-  pelo menu. Os oito testes de armazenamento passaram; o card desta
-  investigação ainda não contém um save de jogo.
+- [x] Primeiro save point real: jogo formatou e gravou o card; um processo
+  novo, sem snapshot, carregou Rhodes Bathhouse pelo menu. Sobrescrita passou
+  em cópia isolada; mais pontos e múltiplos slots faltam. [Evidência e limites](gow2-m3.md).
 - [ ] Timing preservado demonstrado por comparação independente.
 - [ ] Campanha completa validada.
 
@@ -51,7 +51,7 @@ correção do host; não comprova input físico nem persistência de save point.
 
 ## Ordem dos próximos fechamentos
 
-1. Finalizar o ciclo real de save point e registrar gravação e carregamento.
+1. Ampliar a progressão de GoW II a partir do primeiro save validado e repetir a persistência nos próximos pontos.
 2. Validar o controle substituto e sessões longas de áudio/sincronismo.
 3. Ampliar cobertura de cenas e comparação de comportamento/timing em GoW II.
 4. Implementar e validar o adaptador separado de GoW I.

@@ -63,5 +63,12 @@ Os saves persistentes permaneciam vazios e inalterados nessa atualização.
 
 Isso valida a camada de armazenamento em macOS ARM64. Não certifica outros
 formatos, Windows, perda de energia, encerramento forçado durante um save ou
-integridade semântica do filesystem do jogo. O teste real salvar → fechar →
-reabrir → carregar em GoW II ainda exige completar o save point.
+integridade semântica completa do filesystem do jogo.
+
+Em 9/11, o próprio GoW II formatou e gravou o primeiro save point no runner
+C17. Um processo novo, sem restaurar snapshot, abriu Load e retomou Rhodes
+Bathhouse; o hash do card permaneceu igual. Esse primeiro ciclo real passou.
+Sobrescrita do slot 1 e novo carregamento pelo menu também passaram numa
+cópia isolada; o card normal ficou intacto. Outros pontos e múltiplos slots
+continuam pendentes.
+[Método e evidência](gow2-m3.md).

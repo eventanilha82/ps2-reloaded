@@ -8,12 +8,14 @@ The first implementation uses native **PS2 Web Recomp** and the portable
 The name references Matrix Reloaded; RE also evokes reverse engineering.
 Repository and CLI name: **ps2-reloaded**.
 
-**Current status:** God of War II SCUS_974.81 reached menus, introduction and
-short combat in the first arena as native ARM64 code through SDL2/wgpu/Metal.
+**Current status:** God of War II SCUS_974.81 reached menus, introduction,
+the first Colossus encounter and Rhodes Bathhouse as native ARM64 code through
+SDL2/wgpu/Metal. Its first real save/fresh-menu-load cycle passed, including
+the launcher's normal persistent path.
 After expanding AOT VU coverage, the user reported 60 FPS and apparently good
 audio, up from 20 FPS with broken audio. The latest short combat and cinematic
 tests had no detected PCM underruns. Full campaign, timing, listening quality
-and the game's save-point cycle remain unverified. The GoW I adapter is pending.
+and subsequent save points remain unverified. The GoW I adapter is pending.
 
 Rust coordinates identification, private builds, existing tools, integrity,
 logs and persistent save locations. Gameplay logic is not reconstructed.

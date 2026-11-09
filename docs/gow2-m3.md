@@ -1,0 +1,79 @@
+# Validação de God of War II — M3
+
+**Português (Brasil)** · [English](en/gow2-m3.md)
+
+Estado de **9/11/2026**. M3 permanece aberto. A validação usa a edição local
+SCUS_974.81, o runner ARM64 existente e Metal no Apple M4, em 1×.
+
+## Progresso real e persistência
+
+A primeira luta do Colosso foi concluída com comandos normais: atordoamento,
+disparo da balista, lançamento e sequência do olho. Kratos chegou ao banho
+de Rhodes, atravessou a passagem submersa, quebrou a barreira com dash,
+subiu a escada e acionou o primeiro save point. A navegação usou snapshots
+privados de desenvolvimento; nenhuma instrução, atributo ou lógica do jogo
+foi alterado nesta validação.
+
+Após carregar esse save, foram percorridos o gancho, as plataformas, o
+portão, o combate seguinte, outra escada e a sequência de força contra o
+pé do Colosso. A escalada posterior foi iniciada; sua travessia até a
+segunda luta ainda não foi concluída. Dificuldade de navegação por scripts
+não é, por si só, defeito de colisão ou física.
+
+Uma rodada de controle iniciou em processo novo e repetiu o percurso desde
+o menu Load até a escalada, por 21.811 frames, sem carregar snapshots. O
+frame capturado em 21.600 foi idêntico ao da rota com snapshots, e a parada
+teve os mesmos 107.208.469.263 ciclos internos. Isso verifica consistência
+desse percurso; não é referência independente de timing ou campanha completa.
+
+O próprio jogo formatou o card novo, criou o save e mostrou **Save Complete**.
+O host registrou dois commits completos de 8.650.752 bytes. Depois do
+encerramento, um processo novo iniciou do ELF/ISO, sem `--load-state`, abriu
+o menu **Load**, listou **Rhodes Bathhouse** e retomou o gameplay no ponto.
+O hash do card permaneceu igual após o carregamento. Os processos encerraram
+por `frame limit reached`, conforme solicitado.
+
+O ciclo também passou no caminho persistente normal do launcher. O diretório
+estava vazio; o próprio jogo criou o primeiro card ali, sem substituir um
+save existente. Um novo boot carregou o ponto pelo menu. Uma execução pela
+CLI Rust verificou os inputs/runner e usou esse mesmo card, encerrando no
+limite de 300 frames. Essa rodada da CLI não incluiu seleção do save.
+
+Isso fecha o primeiro ciclo real salvar → fechar → reabrir → carregar,
+além dos oito testes sintéticos de armazenamento. Em uma cópia isolada do
+card, o jogo também confirmou a sobrescrita do slot 1, mostrou Save Complete
+e um processo novo carregou o save atualizado (0:09:59 → 0:10:07). O hash da
+cópia mudou na gravação e permaneceu igual no carregamento; o card persistente
+normal ficou intacto. Outros save points, múltiplos slots,
+encerramento forçado durante gravação e campanha
+continuam fora desse resultado. Cards, imagens, BIOS, ISO e snapshots ficam
+somente em `.work/`, ignorados. Evidência sanitizada:
+[gow2-save-cycle.json](evidence/gow2-save-cycle.json).
+
+## Critérios ainda abertos
+
+- Controle físico completo: o usuário ainda não tem o substituto. Os testes
+  SDL/SIO2 e os comandos por script não substituem essa verificação.
+- Áudio: trechos curtos têm confirmação auditiva; a rodada de dez minutos
+  na cena do banho consumiu todos os 28.800.800 frames PCM, sem falta, e
+  drenou a fila no encerramento. Não houve captura de frames. Ela não cobre
+  combate prolongado, filme inteiro ou sincronismo ao longo da campanha.
+  A visibilidade da janela não foi confirmada: o Mac foi encontrado bloqueado
+  na tentativa posterior de usar a interface da referência. O reverb SPU2
+  também está ausente na base fixada e requer investigação própria.
+- Gráficos: a cobertura agora inclui o primeiro chefe, água e travessia;
+  a equivalência de todas as cenas e o deinterlace em movimento faltam.
+- Timing/comportamento: ausência de alteração intencional de clocks não é
+  prova diferencial de física, colisões, IA ou animação.
+- Campanha completa e os pontos seguintes de progressão ainda não foram
+  validados. O relato de campanha de outro projeto não é validação local.
+
+A próxima etapa é ampliar a progressão a partir deste save, repetir a
+persistência nos próximos pontos e comparar os comportamentos relevantes
+com a referência instalada. [Checklist mestre](master-plan.md).
+
+A comparação do card no PCSX2 v2.8.2 existente foi preparada com cópias
+privadas de BIOS, configuração e card. A interface ficou inacessível com o
+Mac bloqueado; o processo foi encerrado pelo supervisor aos 600 segundos.
+Isso não valida interoperabilidade, imagem ou timing. Nenhuma outra versão
+do PCSX2 foi instalada e os originais não foram modificados.

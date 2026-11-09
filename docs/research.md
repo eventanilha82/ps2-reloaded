@@ -39,7 +39,7 @@ consultadas e decisões de reuso. Não substituem a validação local do runtime
 | Gráficos | Runtime existente | REUSE/ADAPT | GS, rasterizador e WGSL existentes; AA1 geral C6, composição PCRTC C15 e precisão dos pesos de textura C16. Implementações próprias no runtime existente; rascunhos C6/C15/C16 em [CONTRIBUTIONS](CONTRIBUTIONS.md). Ver [composição](gs-pcrtc.md) e [sampler](gs-texture-filter.md). |
 | Áudio | Runtime existente | REUSE | IOP/SPU2 e callback SDL existentes, sem novo mixer. |
 | Input | Runtime existente | REUSE/ADAPT | Backend SDL e parser existentes; C14 prioriza o controle conectado, C17 compõe os analógicos nos scripts e libera a entrada ao fim. Rascunhos C14/C17 em [CONTRIBUTIONS](CONTRIBUTIONS.md); [testes](input.md). |
-| Saves | Runtime + SDK | REUSE/ADAPT | `--memcard` e caminhos persistentes por jogo/revisão; C12 segue o contrato fsx do SDK para commit completo, retry e shutdown. Oito casos sintéticos, save point real pendente. Ver [memory-cards.md](memory-cards.md). |
+| Saves | Runtime + SDK | REUSE/ADAPT | `--memcard` e caminhos persistentes por jogo/revisão; C12 segue o contrato fsx do SDK para commit completo, retry e shutdown. Oito casos sintéticos e primeiro ciclo real GoW II salvar/carregar em processo novo passaram; demais pontos pendentes. Ver [memory-cards.md](memory-cards.md). |
 | Testes referenciais | PCSX2 | REFERENCE | Fixture AA1 independente e capturas pós-composição do v2.8.2 já instalado; 4.096 valores UV/STQ próprios. Sem nova instalação ou dependência do executável final. Replay completo/campanha continuam pendentes. |
 | Análise | morluto/rea + Ghidra | REUSE como ferramenta | CLI/MCP com integração Codex e bridge Ghidra/MIPS; sem alterar MCP global nem instalar tudo antes de existir um problema concreto. |
 | Identidade da ISO e bridge de processo | Adaptador Rust | IMPLEMENT | Cola necessária entre SDK, manifest TOML e comandos existentes. |
@@ -178,3 +178,12 @@ O macOS também encerrou CMake com `Taskgated Invalid Signature` (relatório
 verificação em disco. A cópia local foi desvinculada de eventuais hard links,
 guardada em backup e assinada ad hoc. O bootstrap reproduz essa normalização
 em `.tools`; não usa certificado de distribuição ou muda ferramentas globais.
+
+## Revisão complementar de M3 — 9/11/2026
+
+O primeiro ciclo real de save e a revisão selecionada da referência MIT
+`exoteric33/ps2-native-recomp` estão registrados em [gow2-m3.md](gow2-m3.md)
+e [additional-upstreams.md](additional-upstreams.md). O relato upstream de
+campanha não substitui teste local. Reverb ausente na base fixada e overflow
+sintético no caminho da referência exigem investigação própria; nenhum
+runtime/pin foi trocado ou código importado nesta rodada.

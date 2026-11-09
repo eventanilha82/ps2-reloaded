@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../master-plan.md) · **English**
 
-Status checked on **November 8, 2026**, against the original M0–M7 milestones.
+Status checked on **November 9, 2026**, against the original M0–M7 milestones.
 Completion applies to the stated scope. Synthetic tests, initial gameplay
 and a complete campaign remain different evidence levels.
 
@@ -11,7 +11,7 @@ and a complete campaign remain different evidence levels.
 | M0 — Research and audit | Initial audit complete | References, revisions/licenses, REUSE/ADAPT matrix and minimal architecture | Revisit components for concrete needs; not an exhaustive audit of all upstream code |
 | M1 — Native runtime | Complete on macOS ARM64 | Existing runner built, native M4/Metal execution and original ISO-independent tests | Other platforms belong to M7; not complete PS2 semantic certification |
 | M2 — Rust launcher | Initial CLI scope complete | Pinned SDK, inspect/build/run/verify, manifests, logs, save paths, runtime refresh and incremental VU | GUI and end-user packaging are outside this CLI milestone |
-| M3 — God of War II | Partial; current priority | Boot, menus, first arena and Colossus segment executed; graphics/audio/input progress | Real save/close/reopen/menu-load cycle, replacement controller, long sessions, timing and campaign |
+| M3 — God of War II | Partial; current priority | Boot, menus, first Colossus encounter, Rhodes Bathhouse and first real save/menu-load cycle | More scenes and save points, replacement controller, long sessions, timing and campaign |
 | M4 — God of War I | Implementation pending | KIexster/PS2Recomp research; separate adapter/ABI decision | Integrate, build, execute and validate its own runtime/gameplay |
 | M5 — Differential testing | Partial | Independent AA1, sampler and scanout references; reproducible regressions and matched 1× tutorial | EE/FPU/memory states, physics, collisions, AI, animation, timing and moving scenes |
 | M6 — Optimization and enhancements | Partial | VU AOT coverage, CPU/cadence investigation, GS/UI separation, general 1× fixes and synthetic 2×/3× checks | Unique-image FPS, real GPU profiling, sustained performance, in-game 2×/3× and 4K; complete widescreen/VSync/HiDPI validation |
@@ -30,9 +30,10 @@ and a complete campaign remain different evidence levels.
   without PCM shortage exist; prolonged listening/sync remain pending.
 - [ ] Complete physical input with the replacement controller. Keyboard,
   SDL polling and scripted composition have SIO2 regressions.
-- [ ] Real save point: save, close, start a new process and load through the
-  game menu. Eight storage tests pass; this investigation's card does not
-  yet contain a game save.
+- [x] First real save point: the game formatted/saved its card; a new process
+  without a runtime snapshot loaded Rhodes Bathhouse through the menu.
+  Overwriting passed on an isolated copy; later points and multiple slots
+  remain. [Evidence and scope](gow2-m3.md).
 - [ ] Preserved timing demonstrated by an independent comparison.
 - [ ] Complete campaign validated.
 
@@ -51,7 +52,7 @@ establish physical input or game save-point persistence.
 
 ## Next completion order
 
-1. Finish the real save-point cycle and record saving and loading.
+1. Extend GoW II progression from the first validated save and repeat persistence at later points.
 2. Validate the replacement controller and prolonged audio/sync sessions.
 3. Broaden GoW II scene coverage and behavioral/timing comparison.
 4. Implement and validate the separate GoW I adapter.

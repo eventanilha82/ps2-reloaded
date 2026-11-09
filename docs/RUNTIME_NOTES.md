@@ -96,3 +96,32 @@ O input físico e o formato de snapshots não mudaram. A navegação para o
 save point continua com card privado, sem validação de persistência real
 até concluir a gravação e o carregamento pelo menu em processo novo.
 [Método e limites](input.md).
+
+## Save point e sessão longa — 9/11/2026
+
+O mesmo runner C17 concluiu a primeira luta do Colosso e chegou ao banho de
+Rhodes. Save real pelo jogo e carregamento pelo menu em processo novo,
+sem snapshot, passaram em card de teste e no caminho persistente normal.
+A CLI Rust também usou o card persistente e encerrou pelo limite de 300 frames.
+Nenhum save existente foi substituído. A progressão posterior chegou à
+escalada após o evento do pé do Colosso; a segunda luta continua pendente.
+
+Controle contínuo desde Load: 21.811 frames sem restaurar snapshot, frame
+21.600 idêntico e 107.208.469.263 ciclos iguais à rota assistida. Parada por
+limite, sem certificação independente de timing ou campanha.
+
+Em cópia isolada, sobrescrita do slot 1 e novo carregamento pelo menu também
+passaram (0:09:59 → 0:10:07); o card normal permaneceu intacto. Outros pontos,
+múltiplos slots e interrupção durante gravação não foram validados.
+
+SDL/Metal sem captura: 36.001 frames, 601,06 s, 28.800.800 frames PCM escritos
+e consumidos, zero faltas/concealment/write stalls, fila final zero. Cena
+ambiente parada em defesa; não certifica escuta, combate prolongado ou AV sync.
+Visibilidade não confirmada: o Mac estava bloqueado na tentativa posterior
+de operar o PCSX2 v2.8.2 existente. A referência usou cópias privadas de
+BIOS/card/configuração e chegou ao limite de 600 s do supervisor, sem
+validar interoperabilidade ou comparação visual. Originais intactos.
+
+Runner/card/BIOS reconferidos por hash. Nenhuma versão extra do PCSX2
+instalada. Controle substituto, reverb SPU2, timing e campanha ainda abertos.
+[Método, evidência e limites](gow2-m3.md).

@@ -2,18 +2,18 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 2026-11-06 (America/Sao_Paulo).
+Atualizado em 2026-11-09 (America/Sao_Paulo).
 
 - M0: auditoria e decisões em `research.md`; inventário dos 22 URLs solicitados em `evidence/upstreams.json` e revisões em `upstreams.md`.
 - M1: eerecomp, vurecomp, ps2runtime, SDL2 e runner nativo compilados em ARM64. Fixture sintética executada; jogo comercial também executado com Metal no Apple M4.
 - M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Oito testes Rust e seis da CLI passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
-- M3: GoW II SCUS_974.81/DVD9 compilou, passou pelos menus e introdução e chegou ao combate da primeira arena. Ataques, hits, orbes e resposta dos inimigos observados. Após ampliar a cobertura VU, usuário confirmou 60 FPS e áudio aparentemente bom (antes: 15 FPS com capturas, 20 FPS com workers e som picotado). Primeiro milestone funcional alcançado; validações de campanha, timing e save points permanecem pendentes.
+- M3: GoW II SCUS_974.81/DVD9 compilou, passou pelos menus/introdução, concluiu a primeira luta do Colosso e chegou ao banho de Rhodes. Primeiro ciclo real salvar/fechar/reabrir/carregar pelo menu passou, inclusive no caminho persistente normal. A progressão posterior inclui gancho, portão, combate, escada e sequência do pé do Colosso; escalada seguinte em andamento. Campanha, timing, cenas posteriores e controle físico substituto continuam pendentes. [Evidências e limites atuais](gow2-m3.md).
 - M4: ISO de GoW I identificada como SCUS_973.99. KIexster/Waffle565 auditados; adaptador GoW I ainda não implementado.
 - M5–M7: não concluídos.
 
-Os onze critérios estão separados em `compatibility.md`. Snapshot do runtime
-salvou/carregou cenas em frames 9.000 e 12.000. Isso não valida save points
-do jogo ou persistência real da memory card. Timing e campanha estão pendentes.
+Os onze critérios estão separados em `compatibility.md`. Snapshots de
+desenvolvimento e saves do próprio jogo têm evidências distintas. O primeiro
+ciclo real de memory card passou em 9/11; timing e campanha estão pendentes.
 
 ## Execuções e correções observadas
 
@@ -656,3 +656,68 @@ snapshot privado do frame 27.369; não há processo do workspace em execução
 na conferência nem save de jogo no card privado ou no diretório persistente.
 O ciclo real de save point permanece aberto e não é inferido dos oito testes
 de armazenamento ou dos vinte de input.
+
+### Save real, carregamento a frio e sessão longa — 9/11
+
+A primeira luta do Colosso foi concluída por comandos normais, sem alterar
+instruções ou atributos do jogo. Após nadar pelo banho de Rhodes e quebrar
+a barreira submersa, o próprio jogo formatou o card e mostrou **Save Complete**.
+Dois commits completos de 8.650.752 bytes foram registrados. Um processo
+novo, sem `--load-state`, iniciou do ELF/ISO, abriu **Load**, listou **Rhodes
+Bathhouse** e retomou a cena. O card permaneceu com o mesmo hash.
+
+O mesmo ciclo passou no caminho persistente normal do launcher, previamente
+vazio, sem substituir saves existentes. A CLI Rust também verificou inputs,
+ELF/runner e iniciou com esse card em Metal: 300 frames, encerramento real
+por `frame limit reached`. Esta rodada da CLI não selecionou o save. Os
+hashes do runner C17, card persistente e BIOS originais foram reconferidos.
+
+A sobrescrita do slot 1 também passou em cópia isolada do card: confirmação
+original, Save Complete, um commit completo e novo carregamento pelo menu,
+sem snapshot. O jogo listou o tempo atualizado de 0:09:59 para 0:10:07.
+O hash da cópia mudou na gravação e permaneceu igual no carregamento;
+o card persistente normal não foi alterado. Múltiplos slots e outros pontos
+seguem fora desse resultado.
+
+Após o carregamento pelo menu, passaram o gancho, as plataformas, o portão,
+o combate com ataques/magia, a escada e a sequência do pé do Colosso. A
+escalada seguinte foi iniciada, sem chegar à segunda luta. As tentativas de
+alinhar a rota não demonstram um bug de física/colisão. Snapshots privados
+ajudaram a navegação; não equivalem a uma campanha contínua concluída.
+
+Uma rodada de controle refez o menu Load e esse percurso em um processo único,
+sem carregar snapshots: 21.811 frames, parada por limite, frame 21.600 idêntico
+e os mesmos 107.208.469.263 ciclos da rota assistida. Isso confirma consistência
+do percurso até a escalada, sem servir de comparação independente de timing.
+
+Uma execução de 36.001 frames em janela SDL/Metal, sem captura de frames,
+durou 601,06 s no banho de Rhodes, parado em defesa. Consumiu todos os
+28.800.800 frames PCM: zero underruns, concealment, refill ou write stalls;
+fila final zero. Não valida escuta, combate prolongado ou sincronismo de
+campanha. A visibilidade não foi confirmada: o Mac estava bloqueado na
+tentativa posterior de comparação pela interface.
+
+Foi reutilizado apenas o PCSX2 v2.8.2 já existente. BIOS, configuração e
+card de teste receberam cópias privadas; os originais permaneceram intactos.
+O Mac bloqueado impediu operar a interface, e o supervisor encerrou o
+processo aos 600 s. Isso não prova interoperabilidade do card, imagem ou
+timing. O usuário informou que ainda não tem controle substituto.
+
+Uma referência MIT adicional, `exoteric33/ps2-native-recomp`, foi consultada
+na revisão `830c7c33f8fc82d23825c019716563602fe5afd9`: licença, README e
+fontes selecionados, com atenção a FPU, SIO2 e SPU2. O relato upstream de
+campanha concluída não é validação local. A base fixada ainda deixa o reverb
+SPU2 sem implementação; a referência traz um caminho de DSP que exige
+validação de roteamento, aritmética e estado antes de qualquer adoção.
+Nenhum pin/runtime foi trocado ou código dessa referência incorporado.
+
+Um harness privado extraiu a função `mul15` exata do novo SPU2 e usou somas
+sintéticas próprias com UBSan: controle 16.384 passou; soma 786.408 com
+coeficiente 32.767 acusou overflow assinado. Não demonstra ocorrência em
+GoW II nem fidelidade do reverb; impede adotar esse caminho sem validação
+aritmética. [Revisão e inventário](additional-upstreams.md).
+
+Evidência sanitizada em [gow2-save-cycle.json](evidence/gow2-save-cycle.json).
+Logs, cards, BIOS, capturas e snapshots permanecem ignorados em `.work/`.
+O primeiro ciclo de save está fechado; M3 continua aberto pelos critérios
+restantes de [gow2-m3.md](gow2-m3.md) e [master-plan.md](master-plan.md).

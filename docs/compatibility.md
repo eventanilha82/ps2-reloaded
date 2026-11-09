@@ -2,8 +2,9 @@
 
 **Português (Brasil)** · [English](en/compatibility.md)
 
-Sessões de 2026-11-04 a 07, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
-Estado conferido em 8/11; registro cronológico, com atualização C17 abaixo.
+Sessões de 2026-11-04 a 09, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
+Estado conferido em 9/11; registro cronológico, com a validação M3 em
+[progressão e saves](gow2-m3.md).
 [Checklist do plano mestre](master-plan.md).
 
 | Critério | Fixture própria | God of War II | God of War I |
@@ -12,11 +13,11 @@ Estado conferido em 8/11; registro cronológico, com atualização C17 abaixo.
 | 2. Executável ARM64 | Cabeçalho Mach-O conferido | Mach-O ARM64 conferido | Pendente |
 | 3. Processo inicializado | Executado e encerrado | Executado com SDL2/wgpu/Metal no Apple M4 | Pendente |
 | 4. Menu funcional | Não se aplica | Seleção e início da introdução executados | Não validado |
-| 5. Gameplay funcional | Não se aplica | Combate curto na primeira arena; confirmação visual do usuário | Não validado |
+| 5. Gameplay funcional | Não se aplica | Primeiro Colosso concluído, banho de Rhodes, gancho e combate seguinte executados | Não validado |
 | 6. Renderização correta | AA1, composição PCRTC e 4.096 valores RGBA por sampler CPU/Metal | Tutorial 1× comparado após a composição; diferenças residuais e replay completo pendentes | Não validada |
-| 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; runner final sem faltas de PCM nos trechos de combate/cinematic; confirmação auditiva e sincronismo pendentes | Não validado |
+| 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; dez minutos no banho consumiram 28.800.800 frames PCM sem falta; combate prolongado, escuta e sincronismo completos pendentes | Não validado |
 | 8. Input funcional | Dezoito casos teclado/gamepad e vinte de scripts até bytes SIO2 | Ataques e respostas observados; C14/C17 aplicados; controle substituto pendente | Não validado |
-| 9. Saves funcionais | Oito casos SIO2/filesystem: persistência, reabertura, falhas e encerramento | Snapshot do runtime salvo/carregado; save point/memory card do jogo pendente | Não validado |
+| 9. Saves funcionais | Oito casos SIO2/filesystem: persistência, reabertura, falhas e encerramento | Primeiro save formatado/gravado pelo jogo e carregado pelo menu em processo novo, inclusive no caminho persistente; outros pontos pendentes | Não validado |
 | 10. Timing preservado | Sem alteração intencional; falta referência diferencial | Não validado | Não validado |
 | 11. Campanha completa | Não se aplica | Não validada | Não validada |
 
