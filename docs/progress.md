@@ -721,3 +721,15 @@ Evidência sanitizada em [gow2-save-cycle.json](evidence/gow2-save-cycle.json).
 Logs, cards, BIOS, capturas e snapshots permanecem ignorados em `.work/`.
 O primeiro ciclo de save está fechado; M3 continua aberto pelos critérios
 restantes de [gow2-m3.md](gow2-m3.md) e [master-plan.md](master-plan.md).
+
+### Download do scanner na CI — 9/11
+
+No head `b970065`, a CI de push passou; a de PR passou em Rust/CLI e higiene,
+mas duas tentativas falharam antes da varredura: HTTP 504 repetido ao baixar
+Gitleaks 8.30.1 pelo link de release. O mesmo arquivo pela API oficial
+conferiu com o SHA-256 fixado pelo SDK. A CI agora prepara essa ferramenta
+no diretório temporário do job, exige igualdade com o pin do SDK e roda a
+varredura completa com fetch implícito desativado. Nenhum check foi removido
+ou convertido em sucesso. O bloco de preparação exato passou localmente
+com o Python já usado pelo projeto; o binário Linux não foi executado no Mac.
+Runtime, PCSX2 e instalações globais permanecem inalterados.

@@ -51,6 +51,10 @@ REA_GITLEAKS="$PWD/.tools/gitleaks/8.30.1/gitleaks" \
 
 Esse caminho local pode ser substituído por uma instalação já existente.
 O scanner não deve imprimir credenciais. A CI usa a versão fixada pelo SDK.
+O arquivo Linux de CI também está em `third_party/pins.toml`: download pela
+API oficial, SHA-256 e versão conferidos com o SDK antes de executar. A
+varredura completa permanece obrigatória; falha de download/checksum não é
+convertida em sucesso. Ferramentas globais do host não são alteradas.
 O template genérico Win32/GUI/release do SDK não valida esta fase nativa;
 não acrescente waivers nem declare conformidade de release por causa da CI.
 Nenhum envio a upstream, release ou mudança de visibilidade é automático.
@@ -79,6 +83,10 @@ Never commit commercial inputs, BIOS, generated game code, game assets,
 memory, snapshots or saves. Keep synthetic fixtures, pinned dependencies,
 exact patch preimages, old-code failure evidence and local upstream drafts.
 Run the SDK pre-push scanner with pinned gitleaks; do not print credentials.
+The CI Linux archive is also pinned in `third_party/pins.toml`, fetched through
+the official API and checked against the SDK's version/SHA-256 before running.
+The full scan remains mandatory; download/checksum failure is not success.
+No host-global tools are changed.
 
 The generic Win32/GUI/release template is not validation for this native CLI
 phase. Do not add waivers or claim release conformance. Upstream messages,

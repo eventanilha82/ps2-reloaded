@@ -374,3 +374,14 @@ before adoption. [Review and inventory](additional-upstreams.md).
 Sanitized [evidence](../evidence/gow2-save-cycle.json); raw artifacts remain
 ignored in `.work/`. The first save cycle is complete; M3 remains open under
 the criteria in [gow2-m3.md](gow2-m3.md) and [master-plan.md](master-plan.md).
+
+## CI scanner download — November 9
+
+At head `b970065`, push CI passed; PR Rust/CLI/hygiene passed but two attempts
+failed before scanning: repeated HTTP 504 downloading Gitleaks 8.30.1 through
+the release link. The official API returned the same archive with the SDK's
+pinned SHA-256. CI now prepares it in the job's temporary directory, requires
+agreement with the SDK pin and runs the full scan with implicit fetch disabled.
+No check was removed or turned into success. The exact preparation block
+passed locally using the existing project Python; the Linux binary was not
+executed on Mac. Runtime, PCSX2 and global installations are unchanged.

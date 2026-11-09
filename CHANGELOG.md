@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- CI baixa o mesmo Gitleaks 8.30.1 fixado pelo SDK pela API oficial, com conferência de versão/SHA-256; corrige HTTP 504 repetido no link de release, mantendo a varredura completa obrigatória.
+
 - Entrada por scripts compõe direções do analógico esquerdo e eixos explícitos, liberando o controle ao fim dos eventos. Vinte verificações de parser/input/SIO2; treze divergências reproduzidas na base.
 - Sampler GS com pesos de quatro bits e truncamento por eixo em CPU/Metal. Referência independente de 4.096 amostras RGBA, UV/STQ; comparação pós-composição do tutorial em 1×, mantendo atlas e lógica originais.
 - Composição geral dos dois circuitos PCRTC em CPU/Metal, com PMODE, formatos, offsets, magnificação e BGCOLOR capturado. 31 casos CPU e 547 CPU/Metal em cada escala 1×/2×/3×; refresh e recaptura do tutorial em 1× concluídos, preservando os 157 pares EE/VU.

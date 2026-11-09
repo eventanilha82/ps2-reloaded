@@ -16,6 +16,7 @@ patches is preserved in `licenses/ps2-web-recomp-MIT.txt`.
 | wgpu-native v29.0.1.1 | MIT OR Apache-2.0 | SHA-256-verified ARM64 artifact; Metal backend |
 | CMake 4.1.3 | BSD-3-Clause and notices | Local build tool |
 | Ninja 1.13.0 | Apache-2.0 | Local build tool |
+| Gitleaks 8.30.1 | MIT | SDK CI scanner; SHA-256-pinned Linux archive, not linked to the game |
 | anyhow, serde, serde_json, toml, clap, ctrlc, libc | MIT OR Apache-2.0 as declared per package | Cargo.lock-pinned Rust dependencies |
 
 Sources: [SDK](https://github.com/akitaonrails/rea-launcher-sdk),
