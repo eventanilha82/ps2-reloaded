@@ -44,11 +44,36 @@ além dos oito testes sintéticos de armazenamento. Em uma cópia isolada do
 card, o jogo também confirmou a sobrescrita do slot 1, mostrou Save Complete
 e um processo novo carregou o save atualizado (0:09:59 → 0:10:07). O hash da
 cópia mudou na gravação e permaneceu igual no carregamento; o card persistente
-normal ficou intacto. Outros save points, múltiplos slots,
+normal ficou intacto. Outros save points, mais de dois slots,
 encerramento forçado durante gravação e campanha
 continuam fora desse resultado. Cards, imagens, BIOS, ISO e snapshots ficam
 somente em `.work/`, ignorados. Evidência sanitizada:
 [gow2-save-cycle.json](evidence/gow2-save-cycle.json).
+
+## Escuta e interoperabilidade com a referência
+
+Em uma sessão nova com o mesmo runner C17, sem captura de frames, o usuário
+confirmou som limpo nas cinematics e na tela. A janela encerrou normalmente:
+`window closed`, frame 11.772, 57.865.839.089 ciclos, exit 0. Todos os
+9.414.912 frames PCM foram consumidos, sem underruns, concealment, refills ou
+write stalls; fila final zero. A confirmação cobre os trechos ouvidos, sem
+certificar toda a campanha ou sincronismo prolongado.
+
+Com o Mac desbloqueado, o PCSX2 v2.8.2 já existente reconheceu a cópia do
+card nativo, listou **Rhodes Bathhouse / Normal / 0:09:59** e retomou o
+gameplay. O jogo então gravou um segundo slot vazio nessa cópia e mostrou
+Save Complete. O runtime nativo iniciou em processos novos, sem snapshots,
+carregou o segundo slot (0:14:13) e também recarregou o primeiro (0:09:59).
+O card de teste permaneceu igual após os carregamentos; o card persistente
+normal não foi substituído. Isso valida a ida e volta entre os runtimes e
+dois slots lógicos nesse save point, não todo o filesystem ou outros pontos.
+
+As capturas vieram do próprio renderer da referência, Software 512×448 em 1×.
+Não houve instalação de outro PCSX2. BIOS, configuração, cards e estados de
+teste permaneceram em cópias privadas. O calendário do mesmo primeiro slot
+apareceu com diferença de nove horas entre os ambientes; configurações
+regionais de BIOS/HLE não foram alinhadas e a causa ainda está em análise.
+Isso não é tratado como corrupção de save nem como equivalência de timing.
 
 ## Critérios ainda abertos
 
@@ -58,9 +83,9 @@ somente em `.work/`, ignorados. Evidência sanitizada:
   na cena do banho consumiu todos os 28.800.800 frames PCM, sem falta, e
   drenou a fila no encerramento. Não houve captura de frames. Ela não cobre
   combate prolongado, filme inteiro ou sincronismo ao longo da campanha.
-  A visibilidade da janela não foi confirmada: o Mac foi encontrado bloqueado
-  na tentativa posterior de usar a interface da referência. O reverb SPU2
-  também está ausente na base fixada e requer investigação própria.
+  A visibilidade da rodada de dez minutos não foi confirmada; a escuta posterior
+  nas cinematics/tela foi confirmada pelo usuário. O reverb SPU2 também está
+  ausente na base fixada e requer investigação própria.
 - Gráficos: a cobertura agora inclui o primeiro chefe, água e travessia;
   a equivalência de todas as cenas e o deinterlace em movimento faltam.
 - Timing/comportamento: ausência de alteração intencional de clocks não é
@@ -72,8 +97,9 @@ A próxima etapa é ampliar a progressão a partir deste save, repetir a
 persistência nos próximos pontos e comparar os comportamentos relevantes
 com a referência instalada. [Checklist mestre](master-plan.md).
 
-A comparação do card no PCSX2 v2.8.2 existente foi preparada com cópias
-privadas de BIOS, configuração e card. A interface ficou inacessível com o
-Mac bloqueado; o processo foi encerrado pelo supervisor aos 600 segundos.
-Isso não valida interoperabilidade, imagem ou timing. Nenhuma outra versão
-do PCSX2 foi instalada e os originais não foram modificados.
+A tentativa inicial da referência ficou bloqueada e chegou ao limite de
+600 segundos; esse resultado continua descartado como validação. Os testes
+acima vieram da retomada após o desbloqueio. Um replay de comandos por frame
+foi preparado usando o formato do próprio PCSX2, mas o Mac voltou a bloquear
+antes de abri-lo. Esse replay ainda não foi executado nem contado como
+comparação de física/timing. A lógica do jogo e o runner permanecem iguais.

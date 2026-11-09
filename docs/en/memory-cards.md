@@ -57,6 +57,9 @@ On November 9, the original GoW II formatted and saved its first save point
 with runner C17. A new process, without a runtime snapshot, opened Load and
 resumed Rhodes Bathhouse; the card hash remained unchanged. This first real
 cycle passed. Overwriting slot 1 and fresh-menu loading also passed on an
-isolated copy; the normal card was untouched. Later points and multiple slots
-remain unverified.
+isolated copy; the normal card was untouched. The native copy also loaded in
+the existing PCSX2 v2.8.2. The game wrote slot 2 there; fresh native processes
+loaded it and reloaded slot 1. Two logical slots at the same save point passed
+in both directions without replacing the normal card. Other save points,
+additional slots and full filesystem semantics remain unverified.
 [Method and evidence](gow2-m3.md).

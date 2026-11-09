@@ -125,3 +125,20 @@ validar interoperabilidade ou comparação visual. Originais intactos.
 Runner/card/BIOS reconferidos por hash. Nenhuma versão extra do PCSX2
 instalada. Controle substituto, reverb SPU2, timing e campanha ainda abertos.
 [Método, evidência e limites](gow2-m3.md).
+
+## Retomada da referência e escuta — 9/11/2026
+
+Sessão nativa posterior: usuário confirmou cinematics/tela com som limpo;
+9.414.912 frames PCM escritos/consumidos sem falta, sem captura. Saída normal
+por `window closed`, 11.772 frames, 57.865.839.089 ciclos, exit 0.
+
+Após desbloqueio manual, a cópia do card nativo carregou pelo menu no PCSX2
+v2.8.2 existente. O jogo gravou um segundo slot vazio; processos nativos novos
+carregaram os slots 2 e 1 sem snapshot. Card persistente normal preservado;
+validação restrita a dois slots no primeiro save point. O calendário do mesmo
+slot difere nove horas com configurações regionais ainda não alinhadas.
+
+Replay de travessia preparado, ainda não executado: o Mac voltou a bloquear
+antes de abri-lo. A última sessão da referência encerrou pelo supervisor aos
+1.800 s. Isso não prova timing, imagem, física ou progressão adicional.
+[Registro e limites atuais](gow2-m3.md).

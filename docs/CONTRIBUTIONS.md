@@ -180,9 +180,10 @@ possuem preimages exatos.
 Oito casos SIO2/filesystem e a integração sintética Metal passaram, incluindo
 refresh e VU incremental. Em 9/11, o jogo formatou/gravou o primeiro save
 e um processo novo o carregou pelo menu, sem snapshot. Sobrescrita do slot 1
-e novo carregamento passaram em cópia isolada. Mais pontos/múltiplos slots
-faltam. Não cobre Windows, outros formatos, queda de energia ou kill no
-meio da gravação. Relatório: [memory-cards.md](memory-cards.md).
+e novo carregamento passaram em cópia isolada. O PCSX2 existente carregou o
+slot nativo e gravou um segundo slot; o runtime nativo recarregou ambos em
+processos novos. Mais pontos/slots faltam. Não cobre Windows, outros formatos,
+queda de energia ou kill no meio da gravação. Relatório: [memory-cards.md](memory-cards.md).
 Estado: rascunho local, nada enviado ao upstream.
 
 ## C13 — Apresentação bilinear suave em escala interna nativa

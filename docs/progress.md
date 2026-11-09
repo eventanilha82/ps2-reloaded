@@ -733,3 +733,40 @@ varredura completa com fetch implícito desativado. Nenhum check foi removido
 ou convertido em sucesso. O bloco de preparação exato passou localmente
 com o Python já usado pelo projeto; o binário Linux não foi executado no Mac.
 Runtime, PCSX2 e instalações globais permanecem inalterados.
+
+### Escuta confirmada e saves entre runtimes — 9/11
+
+O usuário confirmou áudio limpo nas cinematics e na tela em uma sessão nova
+do runner C17, sem captura de frames. O processo encerrou por `window closed`
+no frame 11.772, 57.865.839.089 ciclos, exit 0. Foram escritos e consumidos
+9.414.912 frames PCM, sem underruns, concealment, refills ou write stalls,
+com fila final zero. Essa escuta é separada da rodada ambiente de dez minutos;
+não certifica combate prolongado, filme inteiro ou sincronismo da campanha.
+
+Após o desbloqueio manual do Mac, o PCSX2 v2.8.2 instalado carregou a cópia
+do save nativo Rhodes Bathhouse / Normal / 0:09:59 e retomou gameplay.
+O próprio jogo gravou o segundo slot vazio nessa cópia, mostrando Save
+Complete. Em processos nativos novos, sem snapshot, o segundo slot (0:14:13)
+e o primeiro (0:09:59) carregaram e retomaram gameplay. Os hashes não mudaram
+nos carregamentos. O card persistente normal, o runner e a BIOS original
+permaneceram intactos; não houve instalação de outro PCSX2.
+
+Os dois testes nativos pararam no limite solicitado de 1.801 frames, com
+8.855.238.031 e 8.855.237.769 ciclos respectivamente, exit 0. Uma tentativa
+anterior moveu do slot 2 lembrado para o slot 3 vazio: foi descartada como
+seleção incorreta, não falha de armazenamento. No perfil privado da referência,
+teclas diferentes para D-pad e stick eliminaram uma seleção dupla de menu;
+nenhum código do produto ou do jogo mudou.
+
+Capturas internas da referência usaram Software 512×448, 1×. O calendário
+do mesmo slot 1 difere nove horas; as configurações regionais BIOS/HLE ainda
+não foram alinhadas, e a causa não foi estabelecida. A ida e volta valida
+dois slots nesse ponto, sem provar equivalência de timing, renderização ou
+todo o filesystem.
+
+Um replay por frame no formato do próprio PCSX2 foi preparado para comparar
+travessia. O Mac voltou a bloquear antes de abri-lo; não foi executado nem
+contado como validação. A sessão da referência foi encerrada pelo supervisor
+ao atingir 1.800 s; esse prazo não é um resultado de gameplay. Continuação
+da comparação aguarda desbloqueio manual. [Evidência sanitizada](evidence/gow2-save-cycle.json)
+e [critérios M3 restantes](gow2-m3.md).

@@ -42,11 +42,34 @@ in addition to the eight synthetic storage cases. On an isolated card copy,
 the game also confirmed overwriting slot 1, displayed Save Complete and a
 fresh process loaded the updated save (0:09:59 → 0:10:07). The copy's hash
 changed on save and remained unchanged on load; the normal persistent card
-was untouched. Other save points, multiple slots, forced termination during
+was untouched. Other save points, more than two slots, forced termination during
 saving and the campaign are
 outside this result. Cards, images, BIOS, ISO and snapshots remain in ignored
 `.work/` only. Sanitized evidence:
 [gow2-save-cycle.json](../evidence/gow2-save-cycle.json).
+
+## Listening and reference interoperability
+
+In a fresh session using the same C17 runner without frame capture, the user
+confirmed clean sound in cinematics and the screen. The window closed normally:
+`window closed`, frame 11,772, 57,865,839,089 cycles, exit 0. All 9,414,912
+PCM frames were consumed, with zero underruns, concealment, refills or write
+stalls; final queue zero. Listening covers those segments, not the entire
+campaign or prolonged synchronization.
+
+After the Mac was unlocked, the existing PCSX2 v2.8.2 recognized the native
+card copy, listed **Rhodes Bathhouse / Normal / 0:09:59** and resumed gameplay.
+The game then wrote a second empty slot on that copy and displayed Save Complete.
+Fresh native processes without snapshots loaded slot 2 (0:14:13) and reloaded
+slot 1 (0:09:59). Loading preserved the test card hash; the normal persistent
+card was not replaced. This validates both directions and two logical slots
+at this save point, not the full filesystem or other save points.
+
+Images came from the reference renderer, Software 512×448 at 1×. No other PCSX2
+was installed. BIOS/settings/cards/states remained private test copies. The same
+first slot's calendar display differed by nine hours between environments;
+BIOS/HLE regional settings were not aligned and the cause remains under review.
+This is not counted as save corruption or timing equivalence.
 
 ## Remaining criteria
 
@@ -56,9 +79,9 @@ outside this result. Cards, images, BIOS, ISO and snapshots remain in ignored
   run consumed all 28,800,800 PCM frames without shortages and drained its
   queue at shutdown, without frame capture. It does not cover sustained combat,
   the full movie or campaign-wide synchronization.
-  Window visibility was not verified: the Mac was found locked during the
-  subsequent reference UI attempt. SPU2 reverb is also absent from the pinned
-  base and requires its own investigation.
+  Visibility of the ten-minute run was not verified; the later cinematic/screen
+  listening was confirmed by the user. SPU2 reverb is also absent from the
+  pinned base and requires its own investigation.
 - Graphics: coverage now includes the first boss, water and traversal;
   all-scene equivalence and moving-scene deinterlacing remain unverified.
 - Timing/behavior: no intentional clock changes is not differential proof
@@ -70,8 +93,8 @@ Next: extend progression from this save, repeat persistence at later points
 and compare relevant behavior with the installed reference.
 [Master checklist](master-plan.md).
 
-Card comparison in the existing PCSX2 v2.8.2 was prepared with private copies
-of BIOS, settings and the card. Its UI was inaccessible while the Mac was
-locked; the supervisor ended the process at 600 seconds. This does not
-validate interoperability, graphics or timing. No other PCSX2 version was
-installed and the original files were not modified.
+The initial reference attempt was locked out and reached its 600-second
+deadline; it remains excluded as validation. The results above came from the
+unlocked retry. A frame-based input replay was prepared in PCSX2's own format,
+but the Mac locked again before opening it. That replay has not run and is not
+counted as physics/timing comparison. Game logic and the runner remain unchanged.

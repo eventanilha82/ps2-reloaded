@@ -385,3 +385,38 @@ agreement with the SDK pin and runs the full scan with implicit fetch disabled.
 No check was removed or turned into success. The exact preparation block
 passed locally using the existing project Python; the Linux binary was not
 executed on Mac. Runtime, PCSX2 and global installations are unchanged.
+
+## Confirmed listening and cross-runtime saves — November 9
+
+The user confirmed clean cinematics/screen audio in a fresh C17 session
+without frame capture. It stopped on `window closed` at frame 11,772,
+57,865,839,089 cycles, exit 0. All 9,414,912 PCM frames were consumed, with
+zero underruns, concealment, refills or write stalls and final queue zero.
+This listening is separate from the ten-minute ambient run; it does not
+certify sustained combat, a full movie or campaign-wide synchronization.
+
+After manual Mac unlocking, the installed PCSX2 v2.8.2 loaded the native
+Rhodes Bathhouse / Normal / 0:09:59 card copy and resumed gameplay. The
+original game then wrote its empty second slot and showed Save Complete.
+Fresh native processes without runtime snapshots loaded slot 2 (0:14:13)
+and slot 1 (0:09:59), resuming gameplay. Loading did not change card hashes.
+The normal persistent card, runner and original BIOS stayed intact; no
+additional PCSX2 was installed.
+
+Both native tests stopped at the requested 1,801-frame limit, with
+8,855,238,031 and 8,855,237,769 cycles respectively, exit 0. An earlier attempt
+moved from remembered slot 2 to empty slot 3 and was discarded as navigation,
+not a storage failure. Separate D-pad/stick keys in the private reference
+profile removed a duplicate menu selection; no product or game code changed.
+
+Internal reference captures used Software 512×448, 1×. The same slot-1
+calendar differs by nine hours; BIOS/HLE regional settings have not been
+aligned and the cause is not established. This validates two slots at this
+point, not timing/rendering equivalence or the complete filesystem.
+
+A per-frame replay using PCSX2's own format was prepared for traversal
+comparison. The Mac locked again before it could be opened; playback remains
+unexecuted and unvalidated. The supervisor ended the reference session at
+1,800 seconds; this deadline is not a gameplay result. Comparison awaits
+manual unlocking. [Sanitized evidence](../evidence/gow2-save-cycle.json) and
+[remaining M3 criteria](gow2-m3.md).

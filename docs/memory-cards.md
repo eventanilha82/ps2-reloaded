@@ -69,6 +69,9 @@ Em 9/11, o próprio GoW II formatou e gravou o primeiro save point no runner
 C17. Um processo novo, sem restaurar snapshot, abriu Load e retomou Rhodes
 Bathhouse; o hash do card permaneceu igual. Esse primeiro ciclo real passou.
 Sobrescrita do slot 1 e novo carregamento pelo menu também passaram numa
-cópia isolada; o card normal ficou intacto. Outros pontos e múltiplos slots
-continuam pendentes.
+cópia isolada; o card normal ficou intacto. A cópia nativa também carregou
+no PCSX2 v2.8.2 existente. O jogo gravou ali o segundo slot; processos nativos
+novos carregaram esse slot e recarregaram o primeiro. Dois slots lógicos do
+mesmo ponto passaram na ida/volta, sem substituir o card normal. Outros pontos,
+mais slots e a semântica completa do filesystem continuam pendentes.
 [Método e evidência](gow2-m3.md).

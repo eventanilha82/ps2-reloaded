@@ -11,7 +11,7 @@
 - General two-circuit PCRTC composition on CPU/Metal: PMODE, formats, offsets, magnification and captured BGCOLOR. 31 CPU cases and 547 CPU/Metal cases at each of 1×/2×/3×; runtime refresh and 1× tutorial recapture completed, preserving 157 EE/VU source/object pairs.
 - Connected port-1 gamepad owns gameplay input; disconnecting restores keyboard input. Eighteen SIO2 cases, with base priority failure reproduced; full replacement-controller validation remains pending.
 - C13 smooth-presentation experiment withdrawn at the owner's request. Staging restores the pinned original blit in older builds too; regression and full synthetic Metal suite passed.
-- Whole-file memory-card commit, failure retry, truncated-input refusal and forced shutdown commit; eight real SIO2/filesystem cases, six reproduced base regressions. The first original-game save/fresh-menu-load cycle passed at Rhodes Bathhouse, including the normal persistent path; overwrite/loading passed on an isolated copy. Later points and multiple slots remain pending.
+- Whole-file memory-card commit, failure retry, truncated-input refusal and forced shutdown commit; eight real SIO2/filesystem cases, six reproduced base regressions. The first GoW II save/fresh-menu-load cycle, overwrite and two slots with native↔PCSX2 interoperability passed on November 9. Later points/additional slots remain pending.
 - Official name PS2 Reloaded; package and CLI `ps2-reloaded`.
 - Native Rust CLI over pinned REA SDK: inspect/build/run/verify/doctor,
   incremental compile-vu and runtime-only refresh.

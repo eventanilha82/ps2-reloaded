@@ -121,3 +121,20 @@ or visual validation. Original files remain intact.
 Runner/card/BIOS hashes rechecked. No additional PCSX2 version installed.
 Replacement controller, SPU2 reverb, timing and campaign remain open.
 [Method, evidence and limits](gow2-m3.md).
+
+## Reference resumption and listening — November 9, 2026
+
+Later native session: the user confirmed clean cinematics/screen audio;
+all 9,414,912 PCM frames were consumed without shortage, without frame capture.
+Normal `window closed` stop: 11,772 frames, 57,865,839,089 cycles, exit 0.
+
+After manual unlocking, the native card copy loaded through the installed
+PCSX2 v2.8.2 menu. The game wrote an empty second slot; fresh native processes
+loaded slots 2 and 1 without snapshots. The normal persistent card was
+preserved; validation covers two slots at the first save point. The same
+slot's calendar differs by nine hours with unmatched regional settings.
+
+Traversal replay is prepared but unexecuted: the Mac locked again before
+opening it. The supervisor ended the last reference session at 1,800 seconds.
+This does not prove timing, graphics, physics or additional progression.
+[Current record and scope](gow2-m3.md).

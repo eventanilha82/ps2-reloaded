@@ -16,9 +16,9 @@ Status checked November 9; chronological record, with
 | Functional menu | Not applicable | Menu and introduction reached | Unverified |
 | Functional gameplay | Not applicable | First Colossus completed, Rhodes Bathhouse, grapple traversal and following combat executed | Unverified |
 | Correct graphics | AA1, PCRTC composition and 4,096 RGBA values per CPU/Metal sampler | Native tutorial compared after composition; residual differences and full replay pending | Unverified |
-| Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; ten Bathhouse minutes consumed all 28,800,800 PCM frames without shortage; sustained combat, listening and full sync pending | Unverified |
+| Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; ten Bathhouse minutes without PCM shortage; user confirmed clean cinematics/screen in a separate session consuming all 9,414,912 PCM frames without shortage; full coverage and sync pending | Unverified |
 | Functional input | 18 keyboard/gamepad and 20 scripted SIO2 checks | Attacks/responses observed; C14/C17 deployed; replacement controller pending | Unverified |
-| Functional saves | Eight SIO2/filesystem persistence, reopening, failure and shutdown cases | First card formatted/saved by game and menu-loaded in a fresh process, including persistent path; later points pending | Unverified |
+| Functional saves | Eight SIO2/filesystem persistence, reopening, failure and shutdown cases | First real cycle and overwrite passed; bidirectional interoperability with existing PCSX2 and two Bathhouse slots passed; later points pending | Unverified |
 | Preserved timing | No intentional clock change; independent reference pending | Unverified | Unverified |
 | Complete campaign | Not applicable | Unverified | Unverified |
 
@@ -101,7 +101,7 @@ repair remain unverified. Metadata:
 `../evidence/controller-input-diagnostic.json`.
 
 Full text/effect fidelity, long audio listening and sync, physical input,
-real save/load, campaign and internal 4K remain pending. Default is 1×;
+later save points, campaign and internal 4K remain pending. Default is 1×;
 the backend currently limits scale to 3×. GoW I has no working adapter here.
 
 Serial recognition is not certification: commercial revisions remain

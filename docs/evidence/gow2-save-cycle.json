@@ -40,11 +40,12 @@
     "independent_game_timing": false,
     "replacement_controller": false,
     "persistent_game_card_created": true,
-    "pcsx2_card_interoperability": "unverified; interface blocked by locked Mac; owned process reached supervisor deadline and exited",
+    "pcsx2_card_interoperability": "passed for native-created first slot loaded in existing PCSX2, then reference-created second slot loaded natively; same Bathhouse save point only",
     "long_audio": "ten-minute ambient scene completed; other conditions pending",
-    "audio_visibility": "not verified; Mac was found locked when attempting the subsequent reference UI check",
+    "audio_visibility": "Ten-minute run visibility unverified; separate current window confirmed by user listening to cinematics and screen",
     "other_save_points": false,
-    "overwrite_existing_slot_on_isolated_card_copy": true
+    "overwrite_existing_slot_on_isolated_card_copy": true,
+    "multiple_logical_slots": true
   },
   "raw_artifacts": "Private ignored .work/ only; no game/card/BIOS/snapshot bytes included",
   "long_audio": {
@@ -133,5 +134,83 @@
     "wall_seconds": 178.32629400000042,
     "performance_benchmark": false,
     "scope": "One uninterrupted menu-load to Bathhouse/wall route, not complete campaign or independent timing"
+  },
+  "listener_review": {
+    "date": "2026-11-09",
+    "report": "testei cinematics e tela som limpo",
+    "reported_clean_in": [
+      "cinematics",
+      "screen"
+    ],
+    "full_campaign_or_long_term_sync": false,
+    "native_window_stop": [
+      "[ee] halted: window closed",
+      "[ee] stopped after 11772 frames, 57865839089 cycles: window closed"
+    ],
+    "exit_code": 0,
+    "pcm_frames_written": 9414912,
+    "pcm_frames_consumed": 9414912,
+    "underruns": 0,
+    "concealed_frames": 0,
+    "queued_frames_at_stop": 0,
+    "capture_during_listening": false
+  },
+  "reference_interoperability": {
+    "reference_version": "PCSX2 v2.8.2",
+    "executable_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
+    "installed_version_reused": true,
+    "new_emulator_installed": false,
+    "renderer": "Software 512x448 (1x)",
+    "original_load_menu": true,
+    "native_created_slot_loaded_in_reference": 1,
+    "save_title": "Rhodes Bathhouse",
+    "original_game_time": "0:09:59",
+    "gameplay_resumed_in_reference": true,
+    "reference_card_unchanged_after_initial_load": true,
+    "original_game_saved_second_slot": true,
+    "save_complete_observed": true,
+    "native_loaded_reference_slot": 2,
+    "reference_second_slot_game_time": "0:14:13",
+    "native_cold_process": true,
+    "native_runtime_snapshot_loaded": false,
+    "native_gameplay_resumed": true,
+    "card_before_sha256": "2e064c6ac5ef3b70fb257053b25813fdccfa9967e9ae634ffea37fa11e7fb871",
+    "card_after_reference_save_sha256": "587340b60194eb17e6dfc5990dbec4f4c291f2831df42b092bc2bf007a33ae4f",
+    "card_unchanged_by_native_load": true,
+    "normal_persistent_card_unchanged": true,
+    "native_terminal_reason": "[ee] stopped after 1801 frames, 8855238031 cycles: frame limit reached",
+    "native_exit_code": 0,
+    "limits": "Two logical slots at first save point; not other save points, complete filesystem, campaign, rendering or timing equivalence",
+    "discarded_navigation_attempt": "Initial native Right event moved from remembered slot 2 to empty slot 3; corrected test selected remembered slot without Right; no storage failure inferred",
+    "capture_storage": "Private ignored engine screenshots only",
+    "first_slot_reloaded_after_reference_save": {
+      "slot": 1,
+      "original_game_time": "0:09:59",
+      "new_process": true,
+      "snapshot_loaded": false,
+      "gameplay_resumed": true,
+      "terminal_reason": "[ee] stopped after 1801 frames, 8855237769 cycles: frame limit reached",
+      "exit_code": 0
+    },
+    "calendar_display": {
+      "same_slot_1_native": "2026-11-09 13:44:25",
+      "same_slot_1_reference": "2026-11-09 04:44:25",
+      "difference_hours": 9,
+      "configuration_not_aligned": true,
+      "cause": "not established; BIOS/HLE regional settings require checking",
+      "not_a_timing_equivalence_claim": true
+    },
+    "session_shutdown": {
+      "exit_code": 0,
+      "supervisor_reason": "supervisor deadline",
+      "wall_seconds": 1800.330166165997,
+      "gameplay_success_inferred_from_exit": false
+    },
+    "traversal_replay": {
+      "prepared": true,
+      "executed": false,
+      "reason": "Mac locked before opening replay; manual unlock requested",
+      "timing_or_physics_validation": false
+    }
   }
 }

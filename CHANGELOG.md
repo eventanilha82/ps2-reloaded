@@ -11,7 +11,7 @@
 - Composição geral dos dois circuitos PCRTC em CPU/Metal, com PMODE, formatos, offsets, magnificação e BGCOLOR capturado. 31 casos CPU e 547 CPU/Metal em cada escala 1×/2×/3×; refresh e recaptura do tutorial em 1× concluídos, preservando os 157 pares EE/VU.
 - Gamepad conectado tem prioridade no gameplay da porta 1; desconectar restaura o teclado. Dezoito casos SIO2, com falha de prioridade reproduzida na base; controle físico substituto ainda pendente.
 - Experimento de apresentação suave C13 retirado por decisão do usuário. Staging restaura o blit original também em builds antigos; regressão e suíte sintética completa Metal passaram.
-- Memory cards com troca de arquivo completo, retry após falha, recusa de arquivo truncado e commit no encerramento; oito casos SIO2/filesystem, seis regressões reproduzidas na base. Primeiro ciclo real GoW II salvar/fechar/carregar pelo menu passou em 9/11; sobrescrita/carregamento passaram em cópia isolada. Mais pontos e múltiplos slots pendentes.
+- Memory cards com troca de arquivo completo, retry após falha, recusa de arquivo truncado e commit no encerramento; oito casos SIO2/filesystem, seis regressões reproduzidas na base. Primeiro ciclo real GoW II salvar/fechar/carregar pelo menu, sobrescrita e dois slots com interoperabilidade nativa↔PCSX2 passaram em 9/11. Mais pontos/slots pendentes.
 - Histórico inicial por tema, documentação PT/EN, snapshots da CLI e checks de repositório/CI.
 
 - Nome oficial PS2 Reloaded; pacote e CLI passam a se chamar `ps2-reloaded`.
