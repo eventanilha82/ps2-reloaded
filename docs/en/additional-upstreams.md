@@ -27,3 +27,23 @@ cheats or game logic changes are imported.
 
 Reproduce the source inventory with `python3 scripts/audit_upstreams.py --additional`.
 Shared evidence: [additional-upstreams.json](../evidence/additional-upstreams.json).
+
+## Additional reference — November 9, 2026
+
+[exoteric33/ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/830c7c33f8fc82d23825c019716563602fe5afd9),
+revision `830c7c33f8fc82d23825c019716563602fe5afd9`, MIT, belongs to the same
+runtime family. License/README and selected FPU/SIO2/SPU2 functions were read;
+other downloaded files were inventoried only. This is not a full source audit.
+The README credits petarsti with a complete GoW II campaign; not reproduced here.
+
+Decision **REFERENCE**, without changing pins, installing binaries, executing
+remote scripts or importing code. Leads include COP1 semantics, card recovery
+and SPU2 routing/reverb; reverb is absent from our pinned runtime. A private
+probe extracted the exact reference `mul15` function and used original
+synthetic sums: the 16,384 control passed; 786,408 with coefficient 32,767
+triggered signed overflow under UBSan. This checks one arithmetic path, not
+its occurrence in the campaign or full DSP fidelity. Arithmetic, routing and
+state require validation before adoption.
+
+Revision, file hashes/URLs, scope and results:
+[native-recomp-reference.json](../evidence/native-recomp-reference.json).

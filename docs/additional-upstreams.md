@@ -1,6 +1,9 @@
-# Fontes suplementares — 2026-11-04
+# Fontes suplementares
 
 **Português (Brasil)** · [English](en/additional-upstreams.md)
+
+A auditoria inicial abaixo corresponde a 4/11/2026; a revisão complementar
+de 9/11 está registrada ao final.
 
 Os seis links enviados durante o teste foram consultados por revisão fixa,
 fontes, configuração de build, licenças e amostras de atividade. Inventário
@@ -35,3 +38,24 @@ nova execução e com o código SDL/SPU2 antes de qualquer patch de áudio.
 O segundo caminho continua separado: KIexster e seu PS2Recomp fixado são a
 base inicial de GoW I. Os novos forks fornecem referências para revisar essa
 integração, sem importar presets, cheats ou alterações de gameplay.
+
+## Referência complementar — 9/11/2026
+
+[exoteric33/ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/830c7c33f8fc82d23825c019716563602fe5afd9),
+revisão `830c7c33f8fc82d23825c019716563602fe5afd9`, MIT, mesma família do
+runtime GoW II. Licença/README e trechos selecionados de FPU, SIO2 e SPU2
+foram lidos; outros arquivos baixados foram apenas inventariados. Não é
+auditoria integral. O README atribui a petarsti uma campanha de GoW II do
+início ao fim; esse relato não foi reproduzido localmente.
+
+Decisão **REFERENCE**, sem alterar pins, instalar binários, executar scripts
+remotos ou importar código. As pistas são semântica COP1, recuperação de card
+e roteamento/reverb SPU2. O runtime fixado deixa o reverb sem implementação.
+Um probe privado extraiu a função `mul15` exata da referência e usou somas
+sintéticas próprias: o controle de 16.384 passou; 786.408 com coeficiente
+32.767 provocou overflow assinado detectado por UBSan. Isso testa um caminho
+aritmético, não prova que essa condição ocorre na campanha nem valida o DSP.
+Não adotar o caminho sem corrigir/validar aritmética, roteamento e estado.
+
+Revisão, hashes, URLs por arquivo, escopo e resultados:
+[native-recomp-reference.json](evidence/native-recomp-reference.json).

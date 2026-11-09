@@ -1,0 +1,94 @@
+{
+  "checked_on": "2026-11-09",
+  "repository": "https://github.com/exoteric33/ps2-native-recomp",
+  "revision": "830c7c33f8fc82d23825c019716563602fe5afd9",
+  "license": "MIT",
+  "decision": "REFERENCE; no dependency pin change or runtime/code import",
+  "scope": "License and README read; selected FPU/SIO2/SPU2 functions and diffs inspected. Other fetched files inventoried, not fully audited.",
+  "upstream_campaign_report": "README credits petarsti with a start-to-end GoW II run; not locally reproduced",
+  "findings": [
+    "Current pinned runtime does not implement SPU2 reverb",
+    "Reference implements routing and a reverb path requiring separate validation",
+    "Exact reference mul15 overflows signed 32-bit arithmetic for an own synthetic loud wet sum; not imported"
+  ],
+  "source_inventory": [
+    {
+      "path": "LICENSE",
+      "sha256": "e1b41e544ac8e9b4812ef77e558815cb8251129b5b4473fa202cbcad18fe39bb",
+      "bytes": 1097,
+      "url": "https://raw.githubusercontent.com/exoteric33/ps2-native-recomp/830c7c33f8fc82d23825c019716563602fe5afd9/LICENSE"
+    },
+    {
+      "path": "docs/disc-boot.md",
+      "sha256": "f57a500b8ad82eada25ecbdad04edbf450400d9e52ab7d807e07afaae8658e62",
+      "bytes": 4040,
+      "url": "https://raw.githubusercontent.com/exoteric33/ps2-native-recomp/830c7c33f8fc82d23825c019716563602fe5afd9/docs/disc-boot.md"
+    },
+    {
+      "path": "runtime/include/ps2/fpu.hpp",
+      "sha256": "44919f24bb607e424831919710d93ed908b0a3a366d36342b0da0bed6c007103",
+      "bytes": 12776,
+      "url": "https://raw.githubusercontent.com/exoteric33/ps2-native-recomp/830c7c33f8fc82d23825c019716563602fe5afd9/runtime/include/ps2/fpu.hpp"
+    },
+    {
+      "path": "runtime/src/iop/sio2.cpp",
+      "sha256": "2203c1b1a8f1e4d568d57c23e3cd1e8dc41967db865e2c7575fc8b9455bd0dbd",
+      "bytes": 29703,
+      "url": "https://raw.githubusercontent.com/exoteric33/ps2-native-recomp/830c7c33f8fc82d23825c019716563602fe5afd9/runtime/src/iop/sio2.cpp"
+    },
+    {
+      "path": "runtime/src/iop/libs.cpp",
+      "sha256": "96a3ab3e4e3d54cc23555a67395a1ad86ea8f8eb4d2db67cce1941c1b774a3bd",
+      "bytes": 77155,
+      "url": "https://raw.githubusercontent.com/exoteric33/ps2-native-recomp/830c7c33f8fc82d23825c019716563602fe5afd9/runtime/src/iop/libs.cpp"
+    },
+    {
+      "path": "recomp/codegen.cpp",
+      "sha256": "6eb855efbc04760f85cc802fdd25336cbbb2bead19cb1f7436cdfa1cdff60457",
+      "bytes": 60503,
+      "url": "https://raw.githubusercontent.com/exoteric33/ps2-native-recomp/830c7c33f8fc82d23825c019716563602fe5afd9/recomp/codegen.cpp"
+    },
+    {
+      "path": "runtime/src/system.cpp",
+      "sha256": "09b26bee6b04cb6d117997098a1b67b07cf878f2434493672d5c4eefdd3bf9ba",
+      "bytes": 48943,
+      "url": "https://raw.githubusercontent.com/exoteric33/ps2-native-recomp/830c7c33f8fc82d23825c019716563602fe5afd9/runtime/src/system.cpp"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b91dba680d0316a2f235bbc067fe92ea382bc33882f9ac6caeb3b67df0c6cef7",
+      "bytes": 37142,
+      "url": "https://raw.githubusercontent.com/exoteric33/ps2-native-recomp/830c7c33f8fc82d23825c019716563602fe5afd9/README.md"
+    },
+    {
+      "path": "runtime/src/iop/spu2.cpp",
+      "sha256": "7e1ba15053fea3609d9c1238eb7359d1d3e07109d8435eecf4db89630b3878d6",
+      "bytes": 39460,
+      "url": "https://raw.githubusercontent.com/exoteric33/ps2-native-recomp/830c7c33f8fc82d23825c019716563602fe5afd9/runtime/src/iop/spu2.cpp"
+    }
+  ],
+  "arithmetic_probe": {
+    "revision": "830c7c33f8fc82d23825c019716563602fe5afd9",
+    "method": "Exact upstream mul15 function extracted into private UBSan harness; own synthetic sums. This tests arithmetic, not full reverb fidelity.",
+    "upstream_source_sha256": "7e1ba15053fea3609d9c1238eb7359d1d3e07109d8435eecf4db89630b3878d6",
+    "cases": [
+      {
+        "input": 16384,
+        "coefficient": 32767,
+        "expected_wide_result": 16383,
+        "exit_code": 0,
+        "signed_overflow_detected": false
+      },
+      {
+        "input": 786408,
+        "coefficient": 32767,
+        "expected_wide_result": 786384,
+        "exit_code": -6,
+        "signed_overflow_detected": true
+      }
+    ],
+    "adopted": false
+  },
+  "binaries_installed": false,
+  "remote_scripts_executed": false
+}

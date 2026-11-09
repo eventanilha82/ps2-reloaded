@@ -57,3 +57,8 @@ provenance: `tests/fixtures/texture-filter-reference.json`;
 no PCSX2 code is linked into the product's CPU/Metal sampler.
 
 No official art, game fonts, textures, music or footage is included.
+
+Additional November 9 reference: `exoteric33/ps2-native-recomp`, revision
+`830c7c33f8fc82d23825c019716563602fe5afd9`, MIT (Samir Nuri/exoteric33).
+License and selected FPU/card/SPU2 sources reviewed; no code imported or
+dependency added. [Scope and hashes](docs/en/additional-upstreams.md).

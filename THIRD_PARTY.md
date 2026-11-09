@@ -65,3 +65,8 @@ numéricos RGBA de entradas próprias. O gerador e a proveniência estão em
 Fontes GPL consultadas são apenas referências; não há código PCSX2 linkado
 ao sampler CPU/Metal do produto.
 
+Referência adicional de 9/11: `exoteric33/ps2-native-recomp`, revisão
+`830c7c33f8fc82d23825c019716563602fe5afd9`, MIT (Samir Nuri/exoteric33).
+Licença e fontes selecionados consultados para FPU, cards e SPU2; sem código
+incorporado ou dependência adicionada. [Escopo e hashes](docs/additional-upstreams.md).
+
