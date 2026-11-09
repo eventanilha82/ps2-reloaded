@@ -63,3 +63,17 @@ loaded it and reloaded slot 1. Two logical slots at the same save point passed
 in both directions without replacing the normal card. Other save points,
 additional slots and full filesystem semantics remain unverified.
 [Method and evidence](gow2-m3.md).
+
+Record when each hash was measured when comparing reference files. PCSX2
+v2.8.2 stores its 64-bit checksum at `0x210` when closing a PS2 card; see the
+[installed version's source](https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/SIO/Memcard/MemoryCardFile.cpp#L353).
+After shutdowns, only these eight bytes differed from the test copy captured
+during the session; every other byte matched. The raw hash changed and must
+be recorded without masking or rewriting the file to manufacture equality.
+The normal persistent card remains separate.
+
+The complete post-shutdown file, without normalization, also loaded slot 2
+through the menu in a fresh native process. Gameplay resumed and its final
+capture matched the earlier-copy load byte for byte. Native loading preserved
+the raw hash. This covers that slot/point and revision, not arbitrary formats
+or the full campaign.

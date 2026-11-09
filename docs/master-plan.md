@@ -13,7 +13,7 @@ sintéticos, gameplay inicial e campanha continuam sendo níveis distintos.
 | M2 — Launcher Rust | Concluído no escopo CLI inicial | SDK fixado, `inspect/build/run/verify`, manifests, logs, caminhos de saves, refresh de runtime e VU incremental | GUI e pacote para usuário final ficam fora deste marco CLI |
 | M3 — God of War II | Parcial; prioridade atual | Primeiro Colosso concluído, segunda luta alcançada, áudio ouvido limpo e dois slots com interoperabilidade nativa↔PCSX2 | Mais cenas e save points, controle substituto, sessões longas, timing e campanha |
 | M4 — God of War I | Pendente de implementação | Pesquisa KIexster/PS2Recomp e decisão de manter outro adaptador/ABI | Integrar, compilar, executar e validar seu próprio runtime/gameplay |
-| M5 — Testes diferenciais | Parcial | AA1, sampler e scanout com referências independentes; regressões reproduzíveis e comparação do tutorial em 1× | Estados EE/FPU/memória e comportamento de física, colisões, IA, animações, timing e cenas em movimento |
+| M5 — Testes diferenciais | Parcial | AA1, sampler e scanout independentes; tutorial 1× e replay qualitativo de input de 361 frames | Estados EE/FPU/memória e comportamento de física, colisões, IA, animações, timing e cenas em movimento |
 | M6 — Otimização e melhorias | Parcial | Cobertura VU AOT, diagnóstico de CPU/cadência, GS separado da UI, correções gerais em 1× e testes sintéticos 2×/3× | FPS de imagens únicas, profiling GPU real, desempenho sustentado, 2×/3× em jogo e 4K; widescreen/VSync/HiDPI completos |
 | M7 — Distribuição | Pendente | Build de desenvolvimento macOS e infraestrutura Git/CI privada | Pacotes, assinatura/notarização, validação de usuário final e runtimes Linux x86_64/Windows x86_64 |
 

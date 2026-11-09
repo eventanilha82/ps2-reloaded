@@ -209,10 +209,44 @@
       "gameplay_success_inferred_from_exit": false
     },
     "traversal_replay": {
+      "reference": "PCSX2 v2.8.2 existing installed binary",
+      "format_version": 1,
+      "required_extension": ".p2m2",
+      "input_header_frames": 361,
+      "initial_internal_frame": 76014,
+      "reader_accepted": true,
+      "replay_mode_observed": true,
+      "automatic_pause_and_record_mode_at_end": true,
+      "reference_destination": "opposite Bathhouse platform",
+      "native_destination_matches_qualitatively": true,
+      "screenshot_resumed_vsync_after_replay": true,
+      "recorded_header_after_capture": 362,
+      "input_file_restored_from_unchanged_original_after_archiving": true,
+      "input_sha256": "ad6df1cf12f1af758aae0b7df1042d3ea9d036dc3a2f21ec4e525d0b860c127f",
+      "reference_exit_code": 0,
+      "reference_stop": "normal VM shutdown and application quit through UI",
+      "reference_wall_seconds": 448.08340337499976,
+      "numerically_aligned_initial_state": false,
+      "independent_timing_validated": false,
+      "final_visual_fidelity_validated": false,
+      "scope": "Short qualitative input/traversal replay only; private snapshots from the same save point are not numerically aligned; screenshot after resumed VSYNC is not an exact-frame image differential",
       "prepared": true,
-      "executed": false,
-      "reason": "Mac locked before opening replay; manual unlock requested",
+      "executed": true,
       "timing_or_physics_validation": false
+    },
+    "post_shutdown_card": {
+      "raw_sha256": "1f4735ec9e4e3490d0dedcac28737a47fa8912c20ac2937fb645c84f251e5472",
+      "comparison_to_in_session_copy": "Raw hash differs; exactly eight bytes at 0x210..0x217 differ; every other byte identical",
+      "different_bytes": 8,
+      "pcsx2_checksum_source": "https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/SIO/Memcard/MemoryCardFile.cpp#L353",
+      "normalized_or_masked_for_load": false,
+      "native_cold_process_without_snapshot": true,
+      "original_menu_slot_2_observed": true,
+      "gameplay_resumed": true,
+      "raw_hash_unchanged_after_native_load": true,
+      "gameplay_capture_matches_pre_shutdown_card_load": true,
+      "terminal_reason": "[ee] stopped after 1801 frames, 8855238031 cycles: frame limit reached",
+      "exit_code": 0
     }
   },
   "post_wall_progression": {
@@ -229,7 +263,7 @@
     "failed_hook_attempt_with_fall_and_death": true,
     "second_boss_completed": false,
     "later_save_point_reached": false,
-    "uninterrupted_cold_boot_control_for_this_extension": false,
+    "uninterrupted_cold_boot_control_for_this_extension": true,
     "results": [
       {
         "label": "wall-right-then-up",
@@ -294,5 +328,22 @@
       "metal_retry_same_commands_completed": true
     },
     "scope": "Snapshot-assisted navigation and scene coverage only; no independent timing, final graphics fidelity, sustained FPS, listening or campaign proof"
+  },
+  "continuous_second_encounter_control": {
+    "new_process": true,
+    "loaded_runtime_snapshot": false,
+    "original_load_menu": true,
+    "private_card": true,
+    "frames": 25711,
+    "metal": true,
+    "exit_code": 0,
+    "terminal_reason": "[ee] stopped after 25711 frames, 126377764712 cycles: frame limit reached",
+    "last_matching_capture_frame": 25200,
+    "capture_sha256": "b8d7e44ebe8af2fe6f00be68118290429100ee63caffb525d42477a44829d8b1",
+    "matches_snapshot_assisted_route": true,
+    "same_terminal_cycles_as_assisted_route": true,
+    "wall_seconds": 219.47500470799787,
+    "performance_benchmark": false,
+    "scope": "Uninterrupted Load-menu to second-encounter route consistency in the same native runtime; not independent timing, fight completion or campaign validation"
   }
 }

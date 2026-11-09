@@ -88,9 +88,12 @@ sem escuta nem benchmark. O runner C17 e a lógica do jogo não mudaram.
 Uma primeira repetição não encontrou adaptador WebGPU, caiu no renderer
 por software e chegou ao timeout de 50 s; foi descartada como validação.
 A repetição com acesso nativo ao Metal completou os mesmos comandos e
-encerrou no limite de frames. A comparação no PCSX2 ainda depende do
-desbloqueio manual, e o controle contínuo sem snapshots anterior cobre
-somente o percurso até a parede, não esta extensão.
+encerrou no limite de frames. Uma rodada posterior iniciou no menu Load e
+repetiu toda a extensão até a segunda luta, sem restaurar snapshots: 25.711
+frames, 126.377.764.712 ciclos, parada pelo limite, exit 0. O frame 25.200
+coincidiu byte a byte com a rota assistida, e os ciclos finais foram iguais.
+Isso verifica consistência no mesmo runtime, sem provar timing independente
+ou conclusão da luta. O replay curto no PCSX2 abaixo não compara essa luta.
 
 ## Critérios ainda abertos
 
@@ -114,9 +117,15 @@ A próxima etapa é ampliar a progressão a partir deste save, repetir a
 persistência nos próximos pontos e comparar os comportamentos relevantes
 com a referência instalada. [Checklist mestre](master-plan.md).
 
-A tentativa inicial da referência ficou bloqueada e chegou ao limite de
-600 segundos; esse resultado continua descartado como validação. Os testes
-acima vieram da retomada após o desbloqueio. Um replay de comandos por frame
-foi preparado usando o formato do próprio PCSX2, mas o Mac voltou a bloquear
-antes de abri-lo. Esse replay ainda não foi executado nem contado como
-comparação de física/timing. A lógica do jogo e o runner permanecem iguais.
+A tentativa inicial da referência chegou ao limite de 600 s com o Mac
+bloqueado e continua descartada. Após novo desbloqueio manual, o PCSX2
+existente aceitou o replay `.p2m2`, formato 1, com 361 frames declarados.
+A mesma sequência de direção, salto e R1 alcançou a plataforma oposta no
+banho de Rhodes nos dois runtimes. O replay pausou automaticamente ao fim.
+A captura final veio de um VSYNC retomado depois do replay; não é uma
+comparação de imagem do mesmo frame. Estados iniciais e clocks não foram
+alinhados numericamente. Isso valida a travessia curta de forma qualitativa,
+sem certificar timing, física completa ou fidelidade visual. A referência
+encerrou normalmente pela interface, exit 0, após 448,08 s de sessão.
+[Protocolo e limites](differential-testing.md). A lógica do jogo e o runner
+permanecem iguais.

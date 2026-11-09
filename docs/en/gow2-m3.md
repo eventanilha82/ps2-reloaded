@@ -84,9 +84,12 @@ remain unchanged.
 
 An initial retry found no WebGPU adapter, fell back to software and hit its
 50-second timeout; it was excluded as validation. With native Metal access,
-the same commands completed and stopped at the frame limit. PCSX2 comparison
-still requires manual unlocking. The earlier continuous run without snapshots
-covers the route to the wall only, not this extension.
+the same commands completed and stopped at the frame limit. A later process
+started at Load and repeated the full extension to the second fight without
+restoring snapshots: 25,711 frames, 126,377,764,712 cycles, frame-limit stop,
+exit 0. Frame 25,200 matched the assisted route byte for byte, with identical
+terminal cycles. This checks same-runtime consistency, not independent timing
+or fight completion. The short PCSX2 replay below does not compare this fight.
 
 ## Remaining criteria
 
@@ -110,8 +113,14 @@ Next: extend progression from this save, repeat persistence at later points
 and compare relevant behavior with the installed reference.
 [Master checklist](master-plan.md).
 
-The initial reference attempt was locked out and reached its 600-second
-deadline; it remains excluded as validation. The results above came from the
-unlocked retry. A frame-based input replay was prepared in PCSX2's own format,
-but the Mac locked again before opening it. That replay has not run and is not
-counted as physics/timing comparison. Game logic and the runner remain unchanged.
+The initial reference attempt reached its 600-second deadline while the
+Mac was locked and remains excluded. After another manual unlock, the existing
+PCSX2 accepted the format-1 `.p2m2` replay with 361 declared frames. The same
+directional/jump/R1 sequence reached the opposite Bathhouse platform in both
+runtimes. Playback paused automatically at the end. The final capture came
+from a resumed VSYNC after playback; it is not an exact-frame image comparison.
+Initial states and clocks were not numerically aligned. This validates the
+short traversal qualitatively, not timing, full physics or visual fidelity.
+The reference shut down normally through its UI, exit 0, after a 448.08-second
+session. [Protocol and scope](differential-testing.md). Game logic and the
+runner remain unchanged.

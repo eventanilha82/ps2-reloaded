@@ -75,3 +75,17 @@ novos carregaram esse slot e recarregaram o primeiro. Dois slots lógicos do
 mesmo ponto passaram na ida/volta, sem substituir o card normal. Outros pontos,
 mais slots e a semântica completa do filesystem continuam pendentes.
 [Método e evidência](gow2-m3.md).
+
+Ao comparar arquivos com a referência, registrar também quando o hash foi
+medido. O PCSX2 v2.8.2 armazena seu checksum de 64 bits em `0x210` ao fechar
+um card PS2, conforme o [fonte da versão instalada](https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/SIO/Memcard/MemoryCardFile.cpp#L353).
+Na cópia de teste, após os encerramentos, somente esses oito bytes diferiram
+da cópia feita durante a sessão; os demais bytes ficaram iguais. O hash raw
+mudou e isso deve ser registrado, sem mascarar ou reescrever o arquivo para
+obter igualdade. O card persistente normal permanece separado.
+
+O arquivo completo após o encerramento, sem normalização, também carregou
+o slot 2 em um processo nativo novo pelo menu. O gameplay retomou e a captura
+final coincidiu byte a byte com o carregamento da cópia anterior. O hash raw
+permaneceu igual após a leitura nativa. Isso cobre esse slot/ponto e essa
+revisão, não formatos arbitrários ou toda a campanha.

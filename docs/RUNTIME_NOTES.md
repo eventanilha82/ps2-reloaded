@@ -149,3 +149,14 @@ rodadas Metal encerraram pelo limite solicitado; uma tentativa sem adaptador
 WebGPU atingiu timeout no fallback software e foi excluída. Snapshots/capturas
 privados; sem escuta ou benchmark. Conclusão da luta, próximo save point e
 comparação independente continuam pendentes. [Registro](progress.md).
+
+Após novo desbloqueio, o replay `.p2m2` de 361 frames declarados executou
+no PCSX2 instalado e alcançou a mesma plataforma do banho que no nativo.
+Verificação qualitativa, com snapshots não alinhados numericamente; não é
+prova de timing ou imagem do mesmo frame. Encerramento normal da referência,
+exit 0, sessão de 448,08 s. [Método](differential-testing.md).
+
+Controle posterior sem restaurar snapshots: menu Load → segunda luta,
+25.711 frames, 126.377.764.712 ciclos, parada pelo limite, exit 0. Frame
+25.200 idêntico à rota assistida e mesmos ciclos finais. Consistência local,
+sem certificação independente de timing ou conclusão da luta.

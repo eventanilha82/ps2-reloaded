@@ -145,3 +145,14 @@ runs stopped at their requested limits; a no-WebGPU-adapter attempt timed
 out in software fallback and was excluded. Private snapshots/captures;
 no listening or benchmark. Fight completion, the next save point and
 independent comparison remain pending. [Record](progress.md).
+
+After another manual unlock, the `.p2m2` replay with 361 declared frames ran
+in the installed PCSX2 and reached the same Bathhouse platform as the native
+run. Qualitative check with numerically unaligned snapshots; not timing or
+exact-frame image proof. Normal reference shutdown, exit 0, 448.08-second
+session. [Method](differential-testing.md).
+
+Later control without restoring snapshots: Load menu → second fight,
+25,711 frames, 126,377,764,712 cycles, frame-limit stop, exit 0. Frame 25,200
+matched the assisted route, with identical terminal cycles. Local consistency,
+not independent timing certification or fight completion.

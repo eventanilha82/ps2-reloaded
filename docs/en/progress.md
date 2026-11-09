@@ -441,3 +441,35 @@ Fight completion, the next save point and a continuous run without snapshots
 covering this extension remain pending. The earlier continuous run ends at
 the wall. Independent PCSX2 replay is still prepared but unexecuted, awaiting
 manual unlocking. [Evidence and scope](gow2-m3.md).
+
+## Independent replay executed — November 9
+
+After another user-confirmed manual unlock, existing PCSX2 v2.8.2 accepted
+the original format-1 `.p2m2` input file with 361 declared frames. Its reader
+logged version, author, game and initial internal frame 76,014. Playback
+paused automatically at the end. The same left/jump/R1/jump sequence reached
+the opposite Bathhouse platform in both reference and native runs. The picker
+rejected the initial `.p2m` extension; using the installed version's required
+extension resolved selection.
+
+The final capture required a resumed VSYNC after playback; the file extended
+by recording mode was archived and original input restored. Initial states
+and clocks were not numerically aligned, so this is qualitative rather than
+timing or exact-frame image certification. The reference shut down normally
+through its UI, exit 0, after 448.08 seconds. No other PCSX2 was installed
+and no code changed. [Protocol and scope](differential-testing.md).
+
+Post-shutdown verification found eight changed bytes at `0x210..0x217` in
+the private reference card: the installed version writes its checksum there.
+Every other byte matched the in-session copy. The complete raw file, without
+masking bytes, loaded slot 2 in a fresh native process; gameplay and final
+capture matched the earlier load. Stop: 1,801 frames, 8,855,238,031 cycles,
+exit 0. Native loading retained its hash; normal card and original BIOS/MEC/NVM
+stayed unchanged. [Details and primary source](memory-cards.md).
+
+Finally, a fresh process repeated the complete Load-menu to second-fight
+route without restoring snapshots: 25,711 frames, Metal 1×, frame-limit stop,
+126,377,764,712 cycles, exit 0. Frame 25,200 matched the assisted route byte
+for byte, with identical terminal cycles. Wall time was 219.48 seconds with
+captures; not a benchmark or independent timing reference. Fight completion,
+the next save point and campaign remain pending.

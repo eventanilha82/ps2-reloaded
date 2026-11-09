@@ -13,7 +13,7 @@ and a complete campaign remain different evidence levels.
 | M2 — Rust launcher | Initial CLI scope complete | Pinned SDK, inspect/build/run/verify, manifests, logs, save paths, runtime refresh and incremental VU | GUI and end-user packaging are outside this CLI milestone |
 | M3 — God of War II | Partial; current priority | First Colossus completed, second fight reached, clean listening and two slots with native↔PCSX2 interoperability | More scenes and save points, replacement controller, long sessions, timing and campaign |
 | M4 — God of War I | Implementation pending | KIexster/PS2Recomp research; separate adapter/ABI decision | Integrate, build, execute and validate its own runtime/gameplay |
-| M5 — Differential testing | Partial | Independent AA1, sampler and scanout references; reproducible regressions and matched 1× tutorial | EE/FPU/memory states, physics, collisions, AI, animation, timing and moving scenes |
+| M5 — Differential testing | Partial | Independent AA1, sampler and scanout; matched 1× tutorial and qualitative 361-frame input replay | EE/FPU/memory states, physics, collisions, AI, animation, timing and moving scenes |
 | M6 — Optimization and enhancements | Partial | VU AOT coverage, CPU/cadence investigation, GS/UI separation, general 1× fixes and synthetic 2×/3× checks | Unique-image FPS, real GPU profiling, sustained performance, in-game 2×/3× and 4K; complete widescreen/VSync/HiDPI validation |
 | M7 — Distribution | Pending | macOS development build and private Git/CI infrastructure | Packages, signing/notarization, end-user validation and Linux x86_64/Windows x86_64 runtimes |
 

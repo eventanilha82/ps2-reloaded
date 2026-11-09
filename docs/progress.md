@@ -791,3 +791,37 @@ A luta, o próximo save point e o controle contínuo sem snapshots desta
 extensão ainda faltam. A rodada contínua anterior cobre somente o caminho
 até a parede. O replay independente no PCSX2 continua preparado, sem execução,
 aguardando desbloqueio manual. [Evidência e limites](gow2-m3.md).
+
+### Replay independente executado — 9/11
+
+Após novo desbloqueio informado pelo usuário, o PCSX2 v2.8.2 existente aceitou
+o arquivo de input próprio no formato 1, extensão `.p2m2`, com 361 frames
+declarados. O reader registrou versão, autor, jogo e frame interno inicial
+76.014; a reprodução pausou automaticamente ao fim. A mesma sequência
+esquerda/salto/R1/salto chegou à plataforma oposta no banho de Rhodes na
+referência e no nativo. A extensão `.p2m` inicial foi recusada pelo seletor;
+usar a extensão exigida pela versão instalada resolveu a seleção.
+
+A captura final exigiu retomar um VSYNC após o replay; o arquivo estendido
+pelo modo de gravação foi arquivado e a entrada original restaurada. Estados
+iniciais e clocks não foram alinhados numericamente, portanto o resultado é
+qualitativo e não certifica timing ou imagem do mesmo frame. A referência
+encerrou normalmente pela interface, exit 0, após 448,08 s de sessão.
+Nenhum outro PCSX2 foi instalado e nenhum código mudou.
+[Protocolo e limites](differential-testing.md).
+
+A conferência após os encerramentos encontrou oito bytes alterados no card
+privado da referência, em `0x210..0x217`: o fonte da versão instalada grava
+ali seu checksum. Os demais bytes coincidiram com a cópia durante a sessão.
+O arquivo raw completo, sem mascarar bytes, carregou o slot 2 em processo
+nativo novo; gameplay e captura final coincidiram com o carregamento anterior.
+Parada em 1.801 frames, 8.855.238.031 ciclos, exit 0. A leitura nativa manteve
+o hash; card normal e BIOS/MEC/NVM originais ficaram intactos.
+[Detalhes e fonte primária](memory-cards.md).
+
+Por fim, a rota inteira do menu Load até a segunda luta foi repetida em
+processo novo, sem restaurar snapshots: 25.711 frames, Metal 1×, parada pelo
+limite, 126.377.764.712 ciclos, exit 0. O frame 25.200 coincidiu byte a byte
+com a rota assistida, e os ciclos finais foram iguais. Foram 219,48 s de
+parede com captura; não é benchmark nem referência independente de timing.
+A conclusão da luta, o próximo save point e a campanha continuam pendentes.
