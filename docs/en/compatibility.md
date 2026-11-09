@@ -14,7 +14,7 @@ Status checked November 9; chronological record, with
 | Native ARM64 executable | Header checked | Mach-O checked | Pending |
 | Process initialized | Ran and exited | SDL2/wgpu/Metal on Apple M4 | Pending |
 | Functional menu | Not applicable | Menu and introduction reached | Unverified |
-| Functional gameplay | Not applicable | First Colossus completed, Rhodes Bathhouse, grapple traversal and following combat executed | Unverified |
+| Functional gameplay | Not applicable | First Colossus and wall climb completed; second fight, hook and magic executed | Unverified |
 | Correct graphics | AA1, PCRTC composition and 4,096 RGBA values per CPU/Metal sampler | Native tutorial compared after composition; residual differences and full replay pending | Unverified |
 | Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; ten Bathhouse minutes without PCM shortage; user confirmed clean cinematics/screen in a separate session consuming all 9,414,912 PCM frames without shortage; full coverage and sync pending | Unverified |
 | Functional input | 18 keyboard/gamepad and 20 scripted SIO2 checks | Attacks/responses observed; C14/C17 deployed; replacement controller pending | Unverified |

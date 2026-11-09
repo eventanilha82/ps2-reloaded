@@ -13,7 +13,7 @@ Estado conferido em 9/11; registro cronológico, com a validação M3 em
 | 2. Executável ARM64 | Cabeçalho Mach-O conferido | Mach-O ARM64 conferido | Pendente |
 | 3. Processo inicializado | Executado e encerrado | Executado com SDL2/wgpu/Metal no Apple M4 | Pendente |
 | 4. Menu funcional | Não se aplica | Seleção e início da introdução executados | Não validado |
-| 5. Gameplay funcional | Não se aplica | Primeiro Colosso concluído, banho de Rhodes, gancho e combate seguinte executados | Não validado |
+| 5. Gameplay funcional | Não se aplica | Primeiro Colosso e escalada concluídos; segunda luta, gancho e magia executados | Não validado |
 | 6. Renderização correta | AA1, composição PCRTC e 4.096 valores RGBA por sampler CPU/Metal | Tutorial 1× comparado após a composição; diferenças residuais e replay completo pendentes | Não validada |
 | 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; dez minutos no banho sem falta de PCM; usuário confirmou cinematics/tela limpas em sessão separada com 9.414.912 frames PCM consumidos sem falta; cobertura e sincronismo completos pendentes | Não validado |
 | 8. Input funcional | Dezoito casos teclado/gamepad e vinte de scripts até bytes SIO2 | Ataques e respostas observados; C14/C17 aplicados; controle substituto pendente | Não validado |

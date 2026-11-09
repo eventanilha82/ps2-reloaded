@@ -10,7 +10,7 @@ the linked Portuguese page retains the full dated investigation history.
 | M0 — audit | 22 initial sources, then six additional sources; decisions and revisions recorded |
 | M1 — native toolchain | eerecomp, vurecomp, runtime, SDL2 and runner built for ARM64; synthetic fixture ran with Metal |
 | M2 — Rust adapter | CLI, pinned SDK, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, locks and save paths |
-| M3 — first functional game | GoW II SCUS_974.81 completed the first Colossus, reached Rhodes Bathhouse and following combat; first real save/fresh-menu-load cycle passed; broader validation pending |
+| M3 — first functional game | GoW II SCUS_974.81 completed the first Colossus and reached the second fight; first save cycle, overwrite and two-slot native↔PCSX2 interoperability passed; clean cinematics/screen listening confirmed; broader validation pending |
 | M4 — GoW I investigation | SCUS_973.99 identified; KIexster/Waffle audited; separate adapter pending |
 | M5–M7 | Not complete |
 
@@ -420,3 +420,24 @@ unexecuted and unvalidated. The supervisor ended the reference session at
 1,800 seconds; this deadline is not a gameplay result. Comparison awaits
 manual unlocking. [Sanitized evidence](../evidence/gow2-save-cycle.json) and
 [remaining M3 criteria](gow2-m3.md).
+
+## Wall climb completed and second fight reached — November 9
+
+The frame-21,810 control snapshot resumed on the same C17 runner. Normal
+directions/jumps completed the climb and triggered the second Colossus
+introduction and fight. Hook, magic tutorial, Poseidon's Rage and boss attacks
+ran. Adjusting hook-release timing crossed to the other platform. An earlier
+attempt fell and displayed You Are Dead; it was neither counted as success
+nor attributed to a runtime failure.
+
+Nine Metal 1× runs stopped at their requested frame limits, exit 0. They
+used snapshots/internal captures, without listening or benchmarking. A
+retry without a WebGPU adapter fell back to software and hit a 50-second
+timeout; the helper terminated/reaped its group but did not record the
+runner's final code. It was excluded. The same commands completed with
+native Metal access; no code changed.
+
+Fight completion, the next save point and a continuous run without snapshots
+covering this extension remain pending. The earlier continuous run ends at
+the wall. Independent PCSX2 replay is still prepared but unexecuted, awaiting
+manual unlocking. [Evidence and scope](gow2-m3.md).

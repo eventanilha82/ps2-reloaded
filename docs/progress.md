@@ -7,7 +7,7 @@ Atualizado em 2026-11-09 (America/Sao_Paulo).
 - M0: auditoria e decisões em `research.md`; inventário dos 22 URLs solicitados em `evidence/upstreams.json` e revisões em `upstreams.md`.
 - M1: eerecomp, vurecomp, ps2runtime, SDL2 e runner nativo compilados em ARM64. Fixture sintética executada; jogo comercial também executado com Metal no Apple M4.
 - M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Oito testes Rust e seis da CLI passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
-- M3: GoW II SCUS_974.81/DVD9 compilou, passou pelos menus/introdução, concluiu a primeira luta do Colosso e chegou ao banho de Rhodes. Primeiro ciclo real salvar/fechar/reabrir/carregar pelo menu passou, inclusive no caminho persistente normal. A progressão posterior inclui gancho, portão, combate, escada e sequência do pé do Colosso; escalada seguinte em andamento. Campanha, timing, cenas posteriores e controle físico substituto continuam pendentes. [Evidências e limites atuais](gow2-m3.md).
+- M3: GoW II SCUS_974.81/DVD9 compilou, concluiu a primeira luta do Colosso, passou pelo banho de Rhodes e chegou à segunda luta após completar a escalada. Primeiro ciclo real salvar/fechar/reabrir/carregar, sobrescrita e dois slots com interoperabilidade nativa↔PCSX2 passaram. Usuário confirmou cinematics/tela com áudio limpo. Conclusão da segunda luta, próximos save points, campanha, timing e controle físico substituto continuam pendentes. [Evidências e limites atuais](gow2-m3.md).
 - M4: ISO de GoW I identificada como SCUS_973.99. KIexster/Waffle565 auditados; adaptador GoW I ainda não implementado.
 - M5–M7: não concluídos.
 
@@ -770,3 +770,24 @@ contado como validação. A sessão da referência foi encerrada pelo supervisor
 ao atingir 1.800 s; esse prazo não é um resultado de gameplay. Continuação
 da comparação aguarda desbloqueio manual. [Evidência sanitizada](evidence/gow2-save-cycle.json)
 e [critérios M3 restantes](gow2-m3.md).
+
+### Escalada concluída e segunda luta alcançada — 9/11
+
+O snapshot de controle no frame 21.810 foi retomado com o mesmo C17.
+Direção e saltos normais completaram a escalada; o jogo apresentou e iniciou
+a segunda luta do Colosso. Gancho, tutorial de magia, Poseidon's Rage e
+ataques do chefe executaram. Ajustar o momento de soltar o gancho permitiu
+atravessar para a outra plataforma. Uma tentativa anterior terminou em
+queda e You Are Dead; não foi contada como sucesso nem atribuída ao runtime.
+
+Nove rodadas Metal 1× terminaram pelo limite de frames solicitado, exit 0.
+Usaram snapshots e captura interna, sem escuta ou benchmark. Uma tentativa
+sem adaptador WebGPU caiu em software e atingiu timeout de 50 s; o helper
+encerrou/recolheu o grupo, mas não registrou o código final do runner.
+Essa tentativa ficou excluída. A repetição dos mesmos comandos com acesso
+nativo ao Metal concluiu; nenhum código foi alterado.
+
+A luta, o próximo save point e o controle contínuo sem snapshots desta
+extensão ainda faltam. A rodada contínua anterior cobre somente o caminho
+até a parede. O replay independente no PCSX2 continua preparado, sem execução,
+aguardando desbloqueio manual. [Evidência e limites](gow2-m3.md).

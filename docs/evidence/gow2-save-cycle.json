@@ -12,7 +12,9 @@
     "grapple_platforms_gate_and_following_combat": true,
     "factory_ladder_and_colossus_foot_sequence": true,
     "following_wall_climb_started": true,
-    "second_colossus_encounter_reached": false
+    "second_colossus_encounter_reached": true,
+    "following_wall_climb_completed": true,
+    "second_colossus_encounter_completed": false
   },
   "save": {
     "created_by_original_game": true,
@@ -212,5 +214,85 @@
       "reason": "Mac locked before opening replay; manual unlock requested",
       "timing_or_physics_validation": false
     }
+  },
+  "post_wall_progression": {
+    "loaded_private_control_snapshot_frame": 21810,
+    "normal_pad_input_only": true,
+    "private_test_card": true,
+    "captures": true,
+    "real_audio_listening": false,
+    "performance_benchmark": false,
+    "wall_climb_completed": true,
+    "second_encounter_intro_and_gameplay": true,
+    "magic_tutorial_and_poseidon_rage": true,
+    "successful_hook_crossing": true,
+    "failed_hook_attempt_with_fall_and_death": true,
+    "second_boss_completed": false,
+    "later_save_point_reached": false,
+    "uninterrupted_cold_boot_control_for_this_extension": false,
+    "results": [
+      {
+        "label": "wall-right-then-up",
+        "terminal_reason": "[ee] stopped after 23491 frames, 115466011769 cycles: frame limit reached",
+        "exit_code": 0,
+        "metal": true
+      },
+      {
+        "label": "wall-top-traverse",
+        "terminal_reason": "[ee] stopped after 24811 frames, 121954081086 cycles: frame limit reached",
+        "exit_code": 0,
+        "metal": true
+      },
+      {
+        "label": "wall-top-upward-jumps",
+        "terminal_reason": "[ee] stopped after 25711 frames, 126377764712 cycles: frame limit reached",
+        "exit_code": 0,
+        "metal": true
+      },
+      {
+        "label": "second-colossus-grapple",
+        "terminal_reason": "[ee] stopped after 26311 frames, 129326887086 cycles: frame limit reached",
+        "exit_code": 0,
+        "metal": true
+      },
+      {
+        "label": "second-colossus-pressure",
+        "terminal_reason": "[ee] stopped after 26911 frames, 132276009349 cycles: frame limit reached",
+        "exit_code": 0,
+        "metal": true
+      },
+      {
+        "label": "second-colossus-hook-crossing",
+        "terminal_reason": "[ee] stopped after 27391 frames, 134635307251 cycles: frame limit reached",
+        "exit_code": 0,
+        "metal": true
+      },
+      {
+        "label": "second-colossus-hook-edge",
+        "terminal_reason": "[ee] stopped after 27511 frames, 135225131678 cycles: frame limit reached",
+        "exit_code": 0,
+        "metal": true
+      },
+      {
+        "label": "second-colossus-early-release",
+        "terminal_reason": "[ee] stopped after 27311 frames, 134242090960 cycles: frame limit reached",
+        "exit_code": 0,
+        "metal": true
+      },
+      {
+        "label": "second-colossus-arm-magic",
+        "terminal_reason": "[ee] stopped after 27791 frames, 136601388864 cycles: frame limit reached",
+        "exit_code": 0,
+        "metal": true
+      }
+    ],
+    "excluded_retry": {
+      "webgpu_adapter_found": false,
+      "software_fallback": true,
+      "parent_exit_code": 1,
+      "reason": "50-second supervisor timeout; owned group terminated and reaped; runner exit code not recorded",
+      "metal_retry_same_commands_completed": true
+    },
+    "scope": "Snapshot-assisted navigation and scene coverage only; no independent timing, final graphics fidelity, sustained FPS, listening or campaign proof"
   }
 }

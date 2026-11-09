@@ -16,9 +16,9 @@ foi alterado nesta validação.
 
 Após carregar esse save, foram percorridos o gancho, as plataformas, o
 portão, o combate seguinte, outra escada e a sequência de força contra o
-pé do Colosso. A escalada posterior foi iniciada; sua travessia até a
-segunda luta ainda não foi concluída. Dificuldade de navegação por scripts
-não é, por si só, defeito de colisão ou física.
+pé do Colosso. A escalada posterior foi concluída e a segunda luta foi
+alcançada; sua conclusão e o próximo save point ainda faltam. Dificuldade de
+navegação por scripts não é, por si só, defeito de colisão ou física.
 
 Uma rodada de controle iniciou em processo novo e repetiu o percurso desde
 o menu Load até a escalada, por 21.811 frames, sem carregar snapshots. O
@@ -75,6 +75,23 @@ apareceu com diferença de nove horas entre os ambientes; configurações
 regionais de BIOS/HLE não foram alinhadas e a causa ainda está em análise.
 Isso não é tratado como corrupção de save nem como equivalência de timing.
 
+## Continuação até a segunda luta
+
+A partir do snapshot de controle no frame 21.810, comandos normais de
+direção e salto completaram a escalada e acionaram a apresentação da segunda
+luta do Colosso. Gancho, tutorial de magia, Poseidon's Rage e ataques do chefe
+também foram executados. As tentativas de travessia incluem uma queda com
+You Are Dead; são navegação, não prova de falha de física ou do gancho.
+Essa continuação usou snapshots privados e captura interna em Metal 1×,
+sem escuta nem benchmark. O runner C17 e a lógica do jogo não mudaram.
+
+Uma primeira repetição não encontrou adaptador WebGPU, caiu no renderer
+por software e chegou ao timeout de 50 s; foi descartada como validação.
+A repetição com acesso nativo ao Metal completou os mesmos comandos e
+encerrou no limite de frames. A comparação no PCSX2 ainda depende do
+desbloqueio manual, e o controle contínuo sem snapshots anterior cobre
+somente o percurso até a parede, não esta extensão.
+
 ## Critérios ainda abertos
 
 - Controle físico completo: o usuário ainda não tem o substituto. Os testes
@@ -86,7 +103,7 @@ Isso não é tratado como corrupção de save nem como equivalência de timing.
   A visibilidade da rodada de dez minutos não foi confirmada; a escuta posterior
   nas cinematics/tela foi confirmada pelo usuário. O reverb SPU2 também está
   ausente na base fixada e requer investigação própria.
-- Gráficos: a cobertura agora inclui o primeiro chefe, água e travessia;
+- Gráficos: a cobertura inclui o primeiro chefe, água, travessia e a segunda luta;
   a equivalência de todas as cenas e o deinterlace em movimento faltam.
 - Timing/comportamento: ausência de alteração intencional de clocks não é
   prova diferencial de física, colisões, IA ou animação.

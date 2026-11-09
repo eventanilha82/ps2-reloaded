@@ -138,3 +138,10 @@ Traversal replay is prepared but unexecuted: the Mac locked again before
 opening it. The supervisor ended the last reference session at 1,800 seconds.
 This does not prove timing, graphics, physics or additional progression.
 [Current record and scope](gow2-m3.md).
+
+Later progression: wall climb completed and second fight reached through
+normal input on the same C17, including hook traversal and magic. Nine Metal
+runs stopped at their requested limits; a no-WebGPU-adapter attempt timed
+out in software fallback and was excluded. Private snapshots/captures;
+no listening or benchmark. Fight completion, the next save point and
+independent comparison remain pending. [Record](progress.md).

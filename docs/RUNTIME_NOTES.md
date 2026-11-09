@@ -142,3 +142,10 @@ Replay de travessia preparado, ainda não executado: o Mac voltou a bloquear
 antes de abri-lo. A última sessão da referência encerrou pelo supervisor aos
 1.800 s. Isso não prova timing, imagem, física ou progressão adicional.
 [Registro e limites atuais](gow2-m3.md).
+
+Continuação posterior: escalada concluída e segunda luta alcançada por
+input normal no mesmo C17, incluindo travessia pelo gancho e magia. Nove
+rodadas Metal encerraram pelo limite solicitado; uma tentativa sem adaptador
+WebGPU atingiu timeout no fallback software e foi excluída. Snapshots/capturas
+privados; sem escuta ou benchmark. Conclusão da luta, próximo save point e
+comparação independente continuam pendentes. [Registro](progress.md).

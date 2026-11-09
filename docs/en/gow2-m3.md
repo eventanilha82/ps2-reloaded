@@ -15,7 +15,8 @@ snapshots; this validation changed no game instruction, attribute or logic.
 
 After loading that save, traversal covered the grapple, platforms, gate,
 following combat, another ladder and the Colossus foot strength sequence.
-The next wall climb was started; reaching the second fight remains pending.
+The next wall climb completed and the second fight was reached; its completion
+and the next save point remain pending.
 Scripted navigation difficulty alone does not establish a collision/physics bug.
 
 A control run started in a fresh process and repeated the route from Load
@@ -71,6 +72,22 @@ first slot's calendar display differed by nine hours between environments;
 BIOS/HLE regional settings were not aligned and the cause remains under review.
 This is not counted as save corruption or timing equivalence.
 
+## Progression to the second encounter
+
+Starting from the control snapshot at frame 21,810, normal directional/jump
+input completed the climb and triggered the second Colossus introduction.
+The hook, magic tutorial, Poseidon's Rage and boss attacks also ran. Traversal
+attempts include a fall and You Are Dead; this is navigation, not evidence
+of a physics/hook defect. This extension used private snapshots and internal
+Metal 1× captures, without listening or benchmarking. C17 and game logic
+remain unchanged.
+
+An initial retry found no WebGPU adapter, fell back to software and hit its
+50-second timeout; it was excluded as validation. With native Metal access,
+the same commands completed and stopped at the frame limit. PCSX2 comparison
+still requires manual unlocking. The earlier continuous run without snapshots
+covers the route to the wall only, not this extension.
+
 ## Remaining criteria
 
 - Complete physical controller validation: the user does not have a
@@ -82,7 +99,7 @@ This is not counted as save corruption or timing equivalence.
   Visibility of the ten-minute run was not verified; the later cinematic/screen
   listening was confirmed by the user. SPU2 reverb is also absent from the
   pinned base and requires its own investigation.
-- Graphics: coverage now includes the first boss, water and traversal;
+- Graphics: coverage includes the first boss, water, traversal and the second fight;
   all-scene equivalence and moving-scene deinterlacing remain unverified.
 - Timing/behavior: no intentional clock changes is not differential proof
   of physics, collision, AI or animation equivalence.
