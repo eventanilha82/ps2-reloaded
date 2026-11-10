@@ -19,6 +19,12 @@ desconectar restaura o teclado. O teclado não controla a porta 2.
 | Enter / Backspace | Start / Select |
 | F11 | Alternar fullscreen |
 
+No macOS, com o jogo em uma janela normal, use **Control + Command + F
+(⌃⌘F)** ou a opção de tela cheia do menu **Window (Janela)**, fornecidas
+pelo SDL/Cocoa existente. O botão verde também usa o fullscreen nativo.
+F11 depende da configuração do
+teclado/atalhos do sistema e pode ser interceptado pelo macOS.
+
 Eixos do teclado usam extremos 0/255 e centro 128; opostos se anulam.
 Botões/eixos do gamepad mantêm o mapa SDL/PS2 da base. A validação sintética
 cobre poller e bytes SIO2; dispositivo físico substituto e fullscreen
