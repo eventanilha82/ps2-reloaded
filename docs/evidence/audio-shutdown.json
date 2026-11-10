@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-10",
+  "contribution": "C19",
+  "scope": "general native PCM producer/consumer lifecycle in the existing runtime",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "host": "macOS ARM64 / Apple M4",
+  "changes": [
+    "signal EOF immediately after emulate() returns in both host paths, before UI/GS teardown",
+    "consumer acquires EOF before write index so EOF includes every preceding producer publication"
+  ],
+  "patched_host_sha256": "06c7a1a217874ebc2756db99c3d9223609a021df9a1cfecdb246bc5d71753b76",
+  "audio_output_header_sha256": "fa6bcbc59bab0de9408976b726d69e479cdf39a64307d3559b75bc14bac364ed",
+  "pcm_gain_resampling_or_emulated_clock_changes": false,
+  "shutdown_regression": {
+    "source": "tests/audio_shutdown.cpp",
+    "boundary": "actual staged host/run_window, SDL dummy audio, poll boundary delayed 300 ms",
+    "handshake": "producer waits for ui_entered; poll waits for source_done, so teardown delay is always exercised",
+    "baseline_returncode": 1,
+    "fixed_returncode": 0,
+    "expected_written_consumed": 4800,
+    "expected_underruns_concealment_refills_stalls_queue": 0,
+    "statistics_synchronization": "pause audio device after drained before reading counters"
+  },
+  "concurrency": {
+    "existing_exact_transport_frames": 200000,
+    "final_push_eof_stress_iterations": 128,
+    "external_acquire_after_finish_used": false,
+    "invariant": "all 32 pushed frames consumed before drained, empty queue",
+    "deterministic_reproduction_of_old_interleaving_claimed": false,
+    "thread_sanitizer": "passed, halt_on_error=1"
+  },
+  "game_control": {
+    "baseline": {
+      "returncode": 0,
+      "wall_seconds": 152.7571512919967,
+      "final_frame": 9001,
+      "final_cycles": 44244921628,
+      "stop_reason": "frame limit reached",
+      "audio": {
+        "written": 7197184,
+        "consumed": 7197184,
+        "callbacks": 7074,
+        "underruns": 1,
+        "concealed_frames": 46048,
+        "refill_callbacks": 44,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "fixed": {
+      "returncode": 0,
+      "wall_seconds": 150.9054411669931,
+      "final_frame": 9001,
+      "final_cycles": 44244951755,
+      "stop_reason": "frame limit reached",
+      "audio": {
+        "written": 7197184,
+        "consumed": 7197184,
+        "callbacks": 7029,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "window": true,
+    "frame_capture": false,
+    "normal_user_card_used": false,
+    "listening_or_full_av_sync_certified": false,
+    "independent_timing_certified": false
+  },
+  "causal_limit": "The original long-session shortage is not conclusively attributed to late EOF. A concrete teardown defect was reproduced and fixed; warm diagnostic controls were also clean before the fix. The final reviewed runner passed the long control.",
+  "deployment": {
+    "gow1": {
+      "runner_sha256": "84eb4b1c6276219662cc0421d3aaedf394a4dfd871e6a07a879e2f2b4014b061",
+      "staged_host_matches_manifest": true,
+      "staged_header_matches_reviewed_source": true,
+      "cards": {}
+    },
+    "gow2": {
+      "runner_sha256": "be20bca991e1074b335a6cc2bc3692ffa0142ffb97e4d0118420d604781d6df7",
+      "staged_host_matches_manifest": true,
+      "staged_header_matches_reviewed_source": true,
+      "cards": {
+        "card.ps2": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+      }
+    }
+  },
+  "refresh_metadata": {
+    "gow1": {
+      "runner_sha256": "84eb4b1c6276219662cc0421d3aaedf394a4dfd871e6a07a879e2f2b4014b061",
+      "checked_files": 274,
+      "source_mtime_changes": 0,
+      "source_size_changes": 0,
+      "object_mtime_changes": 0,
+      "object_size_changes": 0,
+      "complete_content_hash_comparison": false
+    },
+    "gow2": {
+      "runner_sha256": "be20bca991e1074b335a6cc2bc3692ffa0142ffb97e4d0118420d604781d6df7",
+      "checked_files": 314,
+      "source_mtime_changes": 18,
+      "source_size_changes": 0,
+      "object_mtime_changes": 29,
+      "object_size_changes": 0,
+      "complete_content_hash_comparison": false
+    }
+  },
+  "checks": {
+    "full_normal_native": true,
+    "full_synthetic_metal": true,
+    "final_normal_check_after_review": "passed",
+    "final_focused_audio_regressions": "passed after handshake/counter/order refinements",
+    "final_thread_sanitizer": "passed",
+    "scope": "Full native/Metal suites passed with early EOF. Final memory-order/harness refinements passed focused SDL/SPSC/TSAN checks and the final normal check."
+  },
+  "upstream_submission": false,
+  "game_artifacts_published": false,
+  "gow2_regression": {
+    "advanced_frames": 900,
+    "initial_snapshot_frame": 9000,
+    "final_frame": 9900,
+    "final_cycles": 48664040345,
+    "stop_reason": "frame limit reached",
+    "returncode": 0,
+    "wall_seconds": 20.988102000002982,
+    "audio": {
+      "written": 720000,
+      "consumed": 720000,
+      "callbacks": 704,
+      "underruns": 0,
+      "concealed_frames": 0,
+      "refill_callbacks": 0,
+      "write_stalls": 0,
+      "peak_frames": 4640,
+      "queued_frames": 0
+    },
+    "normal_card_used": false,
+    "scripted_L1_at_frame_12000_executed": false,
+    "scope": "short window/audio regression, not a performance benchmark or full gameplay validation"
+  },
+  "refresh_metadata_limit": "Metadata changes are recorded without attributing cause or claiming complete source/object content equality.",
+  "independent_final_review": "approved: final source, documentation, execution logs and deployment hashes verified read-only"
+}

@@ -1,0 +1,64 @@
+# Créditos e origem do código
+
+**Português (Brasil)** · [English](en/credits.md)
+
+PS2 Reloaded integra e aprimora componentes existentes para executar GoW I
+e GoW II nativamente. **O núcleo de recompilação e o runtime PS2 são do
+PS2 Web Recomp, de Samir Nuri e seus contribuidores.** O launcher reutiliza
+o núcleo portátil do REA Launcher SDK, de AkitaOnRails e contribuidores.
+
+## Componentes usados na execução
+
+| Projeto e autoria | Responsabilidade neste projeto | Versão/revisão usada | Licença |
+|---|---|---|---|
+| [PS2 Web Recomp — Samir Nuri / snuri00](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b) | `eerecomp`, `vurecomp`, pipeline de descoberta e build; runtime EE/VU, DMA, IOP, GS, SPU2 e IPU; host nativo existente | `e026b971324068773eed88bf502437de9e581b6b` | MIT, com o notice BSD das tabelas IPU abaixo |
+| [REA Launcher SDK — AkitaOnRails e contribuidores](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) | Hashes, operações de arquivo, caminhos, locks, logs e helpers de testes Rust | `ff00ab96b04789c6b92a2a54c75ad58315da1f2c` | MIT OR Apache-2.0 |
+| [SDL2 — Sam Lantinga e contribuidores](https://github.com/libsdl-org/SDL/tree/5d249570393f7a37e037abf22cd6012a4cc56a71) | Janela, eventos, teclado/gamepad e saída de áudio; build estático local | 2.32.10, commit `5d249570393f7a37e037abf22cd6012a4cc56a71` | zlib |
+| [wgpu-native — gfx-rs e contribuidores](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1) | API gráfica nativa usada pelo GS; acesso ao Metal no macOS | v29.0.1.1, artefato ARM64 verificado por SHA-256 | MIT OR Apache-2.0 |
+| [Play! — Jean-Philip Desjardins e contribuidores](https://github.com/jpd002/Play-) | Tabelas VLC do decoder MPEG/IPU, já adaptadas e incluídas pelo PS2 Web Recomp | Proveniência do `runtime/src/ipu/NOTICE` na revisão PS2 Web fixada | BSD-2-Clause |
+
+O crédito a Play! acompanha código efetivamente herdado pelo runtime: o
+upstream identifica essa origem em `runtime/src/ipu/tables.hpp` e `NOTICE`.
+O [notice completo](../licenses/ps2-web-recomp-Play-BSD-2-Clause.txt) está
+preservado neste repositório, junto ao
+[MIT de Samir Nuri](../licenses/ps2-web-recomp-MIT.txt).
+
+O fluxo usado é: ferramentas EE/VU do PS2 Web traduzem a lógica original do
+jogo para C++; Clang compila esse código e o runtime existente para ARM64;
+SDL2 e wgpu fornecem os serviços do host. O runtime implementa os serviços
+e dispositivos do PS2. GoW I e II têm código gerado, receipts e saves próprios.
+Rust coordena o processo por meio da CLI e do SDK.
+
+## Contribuições de PS2 Reloaded
+
+- CLI Rust, manifests por jogo, integração e supervisão dos processos,
+  receipts/integridade e caminhos persistentes de saves.
+- Adaptações gerais e auditadas na base PS2 Web: AA1, composição PCRTC,
+  precisão de texturas, fila/cadência no macOS, aritmética e transporte de
+  áudio, input, persistência e apresentação sincronizada.
+- Regressões e fixtures sintéticas próprias, documentação PT/EN e registro
+  dos resultados e limites por título.
+
+As adaptações são versionadas em `patches/` e aplicadas a uma área privada;
+o checkout upstream permanece identificável e limpo. O renderer e os
+recompiladores continuam sendo os componentes PS2 Web reutilizados.
+O [registro C1–C19](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
+o experimento retirado. Essas contribuições ainda não foram enviadas ao upstream.
+
+## Ferramentas de desenvolvimento
+
+Rust/Cargo e LLVM/Clang compilam a CLI e os binários nativos. Python/Bash
+coordenam o pipeline existente; CMake e Ninja organizam o build C++.
+Gitleaks 8.30.1 verifica segredos antes do push e na CI. As dependências
+Rust são creditadas por pacote no inventário do Cargo; Gitleaks e as
+ferramentas de build têm papel de desenvolvimento.
+
+Revisões/artefatos: [pins](../third_party/pins.toml) e [Cargo.lock](../Cargo.lock).
+No GitHub, `third_party/` contém o manifest; o bootstrap obtém os checkouts
+locais. [Mapa do código](development.md) · [Licenças](../THIRD_PARTY.md).
+
+A licença MIT raiz cobre as contribuições próprias. Os avisos e as licenças
+dos componentes preservam sua autoria e continuam aplicáveis. A distribuição
+completa de notices dos binários será conferida no empacotamento M7.
+Os jogos e seus assets permanecem de seus respectivos titulares; não são
+incluídos neste repositório.

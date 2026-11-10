@@ -2,6 +2,11 @@
 
 [Português (Brasil)](../architecture.md) · [Documentation](README.md)
 
+The recompilation/runtime core and native host below come from PS2 Web
+Recomp; portable launcher utilities come from REA Launcher SDK. PS2 Reloaded
+provides Rust integration and general adaptations on that foundation.
+[Authorship, components and responsibilities](credits.md).
+
 ```mermaid
 flowchart TD
   CLI[Rust CLI] --> SDK[REA SDK: hashing, paths, locks, atomic writes, logs]
@@ -55,19 +60,14 @@ State/receipt format changes after a release require tested migration.
 EE/VU objects. `run` loads the ready executable. Startup still includes hashes,
 loading and GPU pipeline creation; it does not translate the game every time.
 
-Rust/REA SDK can select, validate and persist configuration. The existing
-GS/wgpu backend performs rasterization, texture sampling and presentation.
-SDK resolution types/UI helpers exist but that UI is not integrated here.
+Rust coordinates configuration, validation and execution; the existing
+GS/wgpu backend rasterizes, samples and presents. PS2_SCALE 1–3 is selected
+at startup without recompiling game code; normal CLI execution uses 1×.
+Internal scale, window size and HiDPI are distinct settings. 4K requires
+backend expansion/validation and frame-time/image/audio measurements. Rust
+configuration exposes supported and validated options.
 
-The runtime exposes `PS2_SCALE` 1–3 without recompiling the game. Normal CLI
-execution stays at 1×. A private 2× trial improved the tutorial but lost speed
-and audio stability. Internal 4K requires measured backend limits, internal
-dimensions, correct aspect ratio, cadence and audio, plus Rust configuration.
-PCSX2's FPS/VPS/speed and GS cost separation are measurement references.
-
-By the owner's explicit November 10 decision, GoW I uses the same PS2 Web
-Recomp → wgpu → Metal pipeline as GoW II. Recompiled code, receipts, locks
-and cards stay per title; general runtime corrections are shared. The former
-PS2Recomp/KIexster OpenGL probe remains historical evidence without importing
-its ABI, renderer or overrides; [M4](gow1-m4.md). Linux/Windows game execution
-and distribution packaging remain future work.
+GoW I/II share PS2 Web Recomp → wgpu → Metal. Generated code, receipts, locks
+and cards remain per title; general runtime fixes are shared.
+[Compatibility](compatibility.md) · [Rendering](rendering.md) ·
+[Audio/cadence](audio-timing.md).

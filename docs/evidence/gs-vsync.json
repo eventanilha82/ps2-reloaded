@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-10",
+  "contribution": "C18",
+  "scope": "general presentation policy in the existing PS2 Web Recomp GPU runtime",
+  "host": {
+    "os": "macOS 27.2",
+    "arch": "arm64",
+    "gpu": "Apple M4"
+  },
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "wgpu_native": "v29.0.1.1",
+  "patched_gpu_sha256": "089495fdf8f36453bebc5dbb3648ae03ae1084a27adb2a83fbff445e967e14bf",
+  "diagnosis": {
+    "symptom": "horizontal tear during God of War I opening fall",
+    "actual_metal_capabilities": [
+      "FIFO",
+      "Immediate"
+    ],
+    "old_selection": "Immediate",
+    "fixed_policy": "prefer advertised Mailbox, otherwise FIFO",
+    "fixed_selection_on_m4": "FIFO",
+    "game_logic_or_clock_changes": false
+  },
+  "regression": {
+    "boundary": "real attach_surface and GPU shaders/draws, mocked driver surface capabilities/acquisition",
+    "presentation_cases": 6,
+    "baseline_failed_cases": [
+      "metal",
+      "metal-reversed",
+      "relaxed"
+    ],
+    "fixed_presentation_failures": 0,
+    "existing_acquisition_cases": 15,
+    "final_resource_release_revision_passed": true
+  },
+  "internal_image_control": {
+    "start_snapshot_frame": 3300,
+    "advanced_frames": 240,
+    "capture_count": 8,
+    "dimensions": [
+      640,
+      480
+    ],
+    "byte_identical_before_after": true,
+    "capture_sha256": {
+      "frame_03330.ppm": "eb9de8e9825a85149b8907c624a3d3870623c8067997cd39d6846f2e8a313b83",
+      "frame_03360.ppm": "aa88debb4e584389fa2d0c3923f621c161beebc325eaee6be819e7c9c9679a58",
+      "frame_03390.ppm": "a36613a734c4f3e647e5a43c60b9f1ca8f392d3e47a9e76a690ea5241f4e5349",
+      "frame_03420.ppm": "ad509d323516efc62f2966fa714d8f238a9258da9db1cd13ae3a3aac50f2a8e4",
+      "frame_03450.ppm": "1b51f72fd979522975bf3583b63d63b4f2213474463a3e4e89d86d1fa68992c7",
+      "frame_03480.ppm": "6502635f71c44d78ddab4209d33a86e7f1859a975865cf881624d9f167ae4e6c",
+      "frame_03510.ppm": "0eb9b9528beace1df3926aa5cd361f399024c26e28ab692b438930ee472824d1",
+      "frame_03540.ppm": "8f860dccd591da23ddf7ace56fd19e46d14281ee8462fc0edc645b47a1afdd65"
+    },
+    "final_frame": 3540,
+    "final_cycles": 17402911353,
+    "stop_reason": "frame limit reached",
+    "returncodes": [
+      0,
+      0
+    ],
+    "wall_times_are_not_a_performance_benchmark": true
+  },
+  "window_control": {
+    "frames": 1200,
+    "wall_seconds": 20.522582542005694,
+    "final_frame": 4500,
+    "final_cycles": 22121577880,
+    "stop_reason": "frame limit reached",
+    "returncode": 0,
+    "presentation": "fifo (vsync)",
+    "pcm_written": 960032,
+    "pcm_consumed": 960032,
+    "callbacks": 938,
+    "underruns": 0,
+    "concealed_frames": 0,
+    "refill_callbacks": 0,
+    "write_stalls": 0,
+    "queued_frames_at_exit": 0
+  },
+  "user_feedback": {
+    "synchronized_window": "A linha sumiu",
+    "normal_startup_session": "opened without frame limit; stopped by window closed at frame 3990, 19614838886 cycles, returncode 0"
+  },
+  "pcsx2_reference": {
+    "version": "2.8.2",
+    "existing_installation_only": true,
+    "renderer": "Software",
+    "resolution": [
+      640,
+      480
+    ],
+    "scale": 1,
+    "private_gs_dump_fields": 210,
+    "held_field": 198,
+    "capture": "qualitative UI screenshot; F8 did not write an internal PNG",
+    "scope": "independent GS/PCRTC replay of native-produced output, not independent EE/IPU boot or decoder certification"
+  },
+  "deployment": {
+    "gow1": {
+      "files_checked": 274,
+      "generated_source_files": 137,
+      "source_metadata_changes": 0,
+      "object_files": 137,
+      "object_metadata_changes": 0,
+      "object_size_changes": 0,
+      "ee_vu_compile_steps_in_refresh_log": 0,
+      "runner_sha256": "993e7b104e47b8906a5df39d1a03ca9459353df8fe7e493417a7055ddb3c0cde",
+      "complete_object_content_hash_check": false
+    },
+    "gow2": {
+      "files_checked": 314,
+      "generated_source_files": 157,
+      "source_metadata_changes": 0,
+      "object_files": 157,
+      "object_metadata_changes": 74,
+      "object_size_changes": 0,
+      "ee_vu_compile_steps_in_refresh_log": 19,
+      "runner_sha256": "62b9ec8f98213126dd9a477461b30ddbf3c296ceefaea46350ec3b6330d115af",
+      "complete_object_content_hash_check": false
+    }
+  },
+  "refresh_limits": [
+    "Source/object preservation was checked by size/mtime; the complete object-content hash collection was interrupted and is not a passed check.",
+    "GoW II refresh logged 19 EE/VU compilation steps; 74 object mtimes differ from the earlier inventory, with no source metadata or object size changes. The difference is recorded without attributing a cause."
+  ],
+  "checks": {
+    "normal": "passed final scripts/check.sh --native including normal tests",
+    "native_metal_integration": "passed",
+    "final_surface_regression": "passed"
+  },
+  "not_certified": [
+    "all monitor refresh rates",
+    "VRR",
+    "latency",
+    "Windows/Linux",
+    "full rendering fidelity",
+    "complete GoW I audio and real save/load",
+    "campaign"
+  ],
+  "raw_game_artifacts_published": false,
+  "upstream_submission": false,
+  "normal_session_audio": {
+    "pcm_written": 3188384,
+    "pcm_consumed": 3188384,
+    "underruns": 1,
+    "concealed_frames": 44576,
+    "refill_callbacks": 43,
+    "write_stalls": 0,
+    "queued_frames_at_exit": 0,
+    "limitation": "The longer normal session had one starvation event. The earlier 1200-frame controlled window had none; full GoW I audio is still open."
+  }
+}

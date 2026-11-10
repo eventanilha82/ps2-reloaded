@@ -1,0 +1,94 @@
+# Desenvolvimento e organização
+
+**Português (Brasil)** · [English](en/development.md)
+
+O projeto mantém uma CLI Rust pequena sobre o SDK e o runtime PS2 Web
+Recomp fixados. GoW I e II compartilham a integração; código recompilado,
+receipts e saves permanecem separados por jogo. Consulte o
+[plano mestre](master-plan.md) e a [matriz de compatibilidade](compatibility.md)
+antes de ampliar uma alegação de suporte.
+
+## Mapa do código
+
+| Caminho | Responsabilidade |
+|---|---|
+| `crates/launcher/` | Comandos, apresentação de resultados e contratos da CLI |
+| `crates/game-manifest/` | Manifests e validação da configuração de cada jogo |
+| `crates/runtime-bridge/` | Staging, patches auditados, build, execução supervisionada e integridade |
+| `scripts/disc_bridge.py` | Ponte para inspeção/preparação do disco e ferramentas existentes |
+| `games/` | Configurações experimentais dos títulos; reconhecimento não certifica compatibilidade |
+| `patches/` | Adaptações gerais reproduzíveis do runtime, com preimages exatos |
+| `tests/` | Fixtures próprias, regressões e verificações do comportamento real reutilizado |
+| `third_party/pins.toml`, `Cargo.lock` | Revisões e artefatos de dependências fixados |
+| `docs/`, `docs/en/`, `docs/evidence/` | Contratos PT/EN e evidência numérica compartilhada |
+
+A tradução MIPS/VU e a renderização acontecem no runtime reutilizado,
+preparado em `.work/`; Rust coordena esse pipeline. Não se cria outro
+compilador ou renderer neste repositório. Uma correção geral pertence ao
+runtime existente e deve ter regressão que reproduza a falha anterior.
+O manifest `ps2-web-recomp-aa1.toml` agrega também sampler, recuperação de
+superfície e VSync: suas edições de `gpu.cpp` têm uma única preimage auditada.
+
+
+No GitHub, `third_party/` contém apenas `pins.toml`. O bootstrap obtém os
+checkouts de PS2 Web Recomp, SDL2 e SDK; Cargo usa o SDK por revisão Git.
+SDL2 e wgpu-native ficam disponíveis ao build em `.tools/`. Nossas
+adaptações são versionadas em `patches/`, sem vendorizar checkouts.
+
+## Estado privado e cache
+
+| Diretório ignorado | Uso e regra de manutenção |
+|---|---|
+| `third_party/*/` | Checkouts de dependências/referências; não editar para esconder adaptações |
+| `.tools/`, `.cache/`, `target/` | Ferramentas locais e caches; preservar para execução aquecida |
+| `.work/ps2recomp/builds/` | Builds privados, fontes EE/VU e objetos AOT reaproveitáveis |
+| `.work/ps2recomp/games/` | Receipts ativos que identificam o build e seu hash |
+| `.work/ps2recomp/saves/` | Saves persistentes; rebuild e limpeza não removem ou reescrevem cards |
+| Demais áreas de `.work/` | Logs, comparações, snapshots e evidências privadas |
+
+`refresh-runtime` atualiza o runtime sem extrair/regerar a lógica do jogo.
+O build incremental ainda pode recompilar objetos invalidados; registre o
+que foi efetivamente reaproveitado. Não transforme tamanho/mtime em uma
+afirmação de hash de conteúdo. Inputs comerciais continuam somente leitura.
+
+## Ciclo de alteração
+
+1. Leia `AGENTS.md`, pesquisa, progresso, compatibilidade e as instruções do SDK.
+2. Crie `codex/<tema>` a partir da `main` atual. Faça a menor correção geral
+   que resolva o comportamento medido, com teste sintético relevante.
+3. Mantenha preimages, pins, documentação PT/EN e evidência sanitizada juntos.
+   Preserve falhas e motivos de parada; exit 0 sozinho não prova sucesso.
+4. Execute `scripts/check.sh` e `python3 scripts/repo_check.py`. Para código
+   nativo, acrescente `scripts/check.sh --native`; para gráficos, execute
+   `PS2_GS=off python3 scripts/native_smoke.py --gpu` em Metal real.
+5. Faça revisão independente, corrija os apontamentos e execute o scanner
+   fixado descrito em [CONTRIBUTING](../CONTRIBUTING.md). Crie commits focados
+   Conventional Commits e PR privado para `main`; aguarde a CI verde.
+6. Integre por squash, sincronize a `main` local e retire a branch concluída.
+   Não reescreva histórico publicado nem publique código derivado dos jogos.
+
+Para localizar um fix, comece pelo [registro C1–C19](CONTRIBUTIONS.md).
+CI Linux confere a CLI e fontes publicáveis; execução Metal e homologação
+de cada jogo têm evidências próprias. Nenhum desses checks certifica campanha.
+
+## Limpeza recuperável
+
+Confira receipts ativos, processos, worktrees e alterações locais antes de
+retirar algo. Preserve saves, ferramentas instaladas, builds aquecidos e
+originais de evidências. Builds sintéticos antigos e cópias descartadas só
+saem após inventário; use a Lixeira com origem e destino de restauração.
+Mover à Lixeira não libera espaço até ela ser esvaziada pelo usuário.
+
+Antes de retirar branches, preserve suas refs em um bundle privado e
+verifique-o. Guarde os SHAs e o inventário de restauração fora da árvore
+publicável. Exemplo de recuperação:
+
+```sh
+git bundle verify .work/maintenance/retired-branches.bundle
+git fetch .work/maintenance/retired-branches.bundle \
+  refs/heads/codex/tema:refs/heads/codex/tema
+```
+
+Reconfira os SHAs remotos antes de excluir uma branch; squash não preserva
+a ancestralidade da branch original. Feche PRs substituídos após conferir
+que a funcionalidade foi incorporada ou retirada explicitamente.

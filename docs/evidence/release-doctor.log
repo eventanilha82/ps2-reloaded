@@ -1,7 +1,0 @@
-macos / aarch64
-REA SDK: ff00ab96b04789c6b92a2a54c75ad58315da1f2c
-Native runtime: pinned
-eerecomp: true
-vurecomp: true
-SDL2: true
-wgpu-native: true

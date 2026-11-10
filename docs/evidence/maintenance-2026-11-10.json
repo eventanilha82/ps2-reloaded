@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-10",
+  "scope": "functional M4 closure, C18 deployment and recoverable project maintenance",
+  "m4": {
+    "original_requirement": "integrate, reuse runtime, validate gameplay",
+    "owner_selected_runtime": "PS2 Web Recomp -> wgpu -> Metal",
+    "status": "complete for initial functional integration",
+    "observed": [
+      "ARM64 game build",
+      "menu",
+      "opening cinematic",
+      "initial ship gameplay",
+      "9001-frame control to requested limit"
+    ],
+    "full_per_game_acceptance": "still open; see compatibility matrix and M5/M6"
+  },
+  "branch_retirement": {
+    "bundle": ".work/maintenance/2026-11-10/retired-branches.bundle",
+    "bundle_sha256": "4c22905256021662d7277b11bd518c29c2f60f86d22496f99bfc964586657a76",
+    "bundle_verification": "passed; complete history",
+    "retired_refs": [
+      {
+        "branch": "codex/controller-priority",
+        "sha": "01a67188f202a4d8cbadc6f3033b3a3b0a7fece4",
+        "local_deleted": true,
+        "remote_deleted": false,
+        "remote_absent_after_cleanup": true
+      },
+      {
+        "branch": "codex/gow2-font-presentation",
+        "sha": "15de868cd7d4ad290e19e3fd74583c9c3454d693",
+        "local_deleted": true,
+        "remote_deleted": true,
+        "remote_absent_after_cleanup": true
+      },
+      {
+        "branch": "codex/gow2-save-controls",
+        "sha": "c69b8efa15a50e5ee2ba4cc1e8d05a9216f61fc3",
+        "local_deleted": true,
+        "remote_deleted": true,
+        "remote_absent_after_cleanup": true
+      },
+      {
+        "branch": "codex/gs-pcrtc",
+        "sha": "f536b319fe0088fd585079492c354aa2d197e361",
+        "local_deleted": true,
+        "remote_deleted": false,
+        "remote_absent_after_cleanup": true
+      }
+    ],
+    "main_tree_matches_old_pr3_head": true,
+    "old_branches_ancestors_of_pr3_head": true,
+    "superseded_pr": 1,
+    "superseded_pr_status": "closed",
+    "published_history_rewritten": false,
+    "origin_refs_pruned": true
+  },
+  "recoverable_cleanup": {
+    "retired_checkout_count": 4,
+    "checkout_commits": [
+      {
+        "path": "third_party/PS2Recomp",
+        "head": "e5636981a1c9de368f6b71e819c3dc188dfedbf4",
+        "dirty_entries": [],
+        "size_kib": 25408
+      },
+      {
+        "path": "third_party/ps2recomp-gow1",
+        "head": "c5a9d02573410a2085a4b4b831b0b68ba3515440",
+        "dirty_entries": [],
+        "size_kib": 25256
+      },
+      {
+        "path": "third_party/god-of-war-recomp",
+        "head": "2d3c91dc173727058073c267bbfb27b3dab703a1",
+        "dirty_entries": [],
+        "size_kib": 9960
+      },
+      {
+        "path": "third_party/gow-waffle",
+        "head": "514f89186f1926edaf4807696a59557679c7d517",
+        "dirty_entries": [],
+        "size_kib": 3520
+      }
+    ],
+    "old_synthetic_build_count": 31,
+    "failed_inactive_gow1_build_count": 1,
+    "retired_item_count": 36,
+    "allocated_bytes_moved": 1210875904,
+    "action": "moved to Trash; not permanently deleted",
+    "trash_destination_verified": true,
+    "restoration_ledger": ".work/maintenance/2026-11-10/trash.json",
+    "protected": [
+      "normal persistent saves",
+      "current GoW I/II builds and receipts",
+      "latest Metal synthetic fixture and final native check fixture",
+      "raw game comparison evidence",
+      "installed tools, SDK, active runtime, SDL2 and Cargo caches"
+    ],
+    "physical_disk_space_freed_claimed": false,
+    "auxiliary_metadata_copy": "interrupted after slow fcopyfile; partial copy also moved to Trash, complete originals retained in the retired tree"
+  },
+  "organization": {
+    "active_pt_en_page_pairs": 14,
+    "retired_docs_logs_reports": 54,
+    "retired_documents_moved_to_trash": true,
+    "restoration_ledger": ".work/maintenance/2026-11-10/documentation-cleanup.json",
+    "prior_documents_snapshot": ".work/maintenance/2026-11-10/documentation-before",
+    "style": "one technical responsibility per page; design/rationale separate from numerical evidence",
+    "credits": "actual runtime/dependency/tool authors; Play VLC tables inherited through PS2 Web with preserved BSD notice",
+    "source_structure": "existing three Rust crates and existing runtime; no new compiler or renderer"
+  },
+  "checks": {
+    "normal": "passed: 10 Rust tests, 14 Python tests, CLI snapshots, fmt and Clippy",
+    "native": "passed: EE/VU regressions and complete synthetic native integration",
+    "metal": "passed: full synthetic integration plus final 6 presentation/15 acquisition cases",
+    "repository_hygiene": "passed: 153 publication candidates, PT/EN links, synthetic digests and CI pins",
+    "prepush_scan": "required pinned SDK scan before push; hosted CI also scans history"
+  },
+  "review": {
+    "mode": "independent read-only agent",
+    "initial_findings_resolved": [
+      "release per-case blit resources in regression",
+      "include six presentation cases in evidence generator",
+      "sanitize generated evidence paths",
+      "clarify initial gameplay versus full acceptance and current runtime licensing"
+    ],
+    "final_review": "approved, no blocking findings: C18/C19, concurrency/lifecycle regressions, compact PT/EN docs, final logs, deployed runner/header/host hashes and preserved card verified read-only"
+  },
+  "remaining": [
+    "M3 full acceptance and further GoW II progression",
+    "M5 independent states/behavior/timing and real GoW I saves/audio/input",
+    "M6 measured performance and 2x/3x/4K",
+    "M7 macOS packaging/signing/notarization, then Linux/Windows validation"
+  ],
+  "commercial_artifacts_published": false,
+  "repository_visibility": "private",
+  "protected_artifacts": {
+    "gow1": {
+      "runner_sha256": "84eb4b1c6276219662cc0421d3aaedf394a4dfd871e6a07a879e2f2b4014b061",
+      "staged_host_matches_manifest": true,
+      "staged_header_matches_reviewed_source": true,
+      "cards": {}
+    },
+    "gow2": {
+      "runner_sha256": "be20bca991e1074b335a6cc2bc3692ffa0142ffb97e4d0118420d604781d6df7",
+      "staged_host_matches_manifest": true,
+      "staged_header_matches_reviewed_source": true,
+      "cards": {
+        "card.ps2": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+      }
+    }
+  }
+}

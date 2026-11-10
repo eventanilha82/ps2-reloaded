@@ -163,6 +163,7 @@ def main():
         ("audio-output", "tests/audio_output.cpp", ["-pthread"], []),
         ("spu2-mix", "tests/spu2_mix.cpp", [f"-I{stage / 'runtime/src'}", "-fsanitize=signed-integer-overflow", "-fno-sanitize-recover=all"], []),
         ("audio-sdl", "tests/audio_sdl.cpp", [f"-I{stage / 'host'}", f"-I{ROOT / '.tools/native/include/SDL2'}"], []),
+        ("audio-shutdown", "tests/audio_shutdown.cpp", [f"-I{stage / 'host'}", f"-I{ROOT / '.tools/native/include/SDL2'}"], []),
     ]:
         target = work / name
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", f"-I{ROOT}", *extra,

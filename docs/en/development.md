@@ -1,0 +1,92 @@
+# Development and organization
+
+[Português (Brasil)](../development.md) · **English**
+
+The project keeps a small Rust CLI over the pinned SDK and PS2 Web Recomp
+runtime. GoW I and II share the integration; recompiled code, receipts and
+saves remain separate per game. Consult the [master plan](master-plan.md)
+and [compatibility matrix](compatibility.md) before extending support claims.
+
+## Code map
+
+| Path | Responsibility |
+|---|---|
+| `crates/launcher/` | Commands, result presentation and CLI contracts |
+| `crates/game-manifest/` | Game manifests and configuration validation |
+| `crates/runtime-bridge/` | Staging, audited patches, builds, supervised execution and integrity |
+| `scripts/disc_bridge.py` | Bridge to disc inspection/preparation and existing tools |
+| `games/` | Experimental title configuration; recognition does not certify compatibility |
+| `patches/` | Reproducible general runtime adaptations with exact preimages |
+| `tests/` | Original fixtures, regressions and checks of actual reused behavior |
+| `third_party/pins.toml`, `Cargo.lock` | Pinned dependency revisions/artifacts |
+| `docs/`, `docs/en/`, `docs/evidence/` | PT/EN contracts and shared numerical evidence |
+
+MIPS/VU translation and rendering belong to the reused runtime staged under
+`.work/`; Rust coordinates this pipeline. This repository does not create
+another compiler or renderer. General fixes belong to the existing runtime
+and need a regression reproducing the earlier failure. The aggregate
+`ps2-web-recomp-aa1.toml` also covers sampling, surface recovery and VSync:
+its `gpu.cpp` edits have a single audited preimage.
+
+
+On GitHub, `third_party/` contains only `pins.toml`. Bootstrap fetches the
+PS2 Web Recomp, SDL2 and SDK checkouts; Cargo resolves the SDK by Git revision.
+SDL2 and wgpu-native are made available to builds under `.tools/`. Our
+adaptations are versioned in `patches/`, without vendoring checkouts.
+
+## Private state and cache
+
+| Ignored directory | Purpose and maintenance rule |
+|---|---|
+| `third_party/*/` | Dependency/reference checkouts; never edit to hide adaptations |
+| `.tools/`, `.cache/`, `target/` | Local tools and caches; preserve warm execution |
+| `.work/ps2recomp/builds/` | Private builds, generated EE/VU sources and reusable AOT objects |
+| `.work/ps2recomp/games/` | Active receipts identifying builds and hashes |
+| `.work/ps2recomp/saves/` | Persistent saves; rebuilds/cleanup never remove or rewrite cards |
+| Other `.work/` areas | Private logs, comparisons, snapshots and evidence |
+
+`refresh-runtime` updates the runtime without extracting/regenerating game
+logic. Incremental builds may still recompile invalidated objects; record
+actual reuse. Size/mtime checks are not content-hash checks. Commercial
+inputs remain read-only.
+
+## Change lifecycle
+
+1. Read `AGENTS.md`, research, progress, compatibility and SDK instructions.
+2. Start `codex/<topic>` from current `main`. Make the smallest general fix
+   for measured behavior, with a relevant synthetic regression.
+3. Keep preimages, pins, PT/EN docs and sanitized evidence together. Preserve
+   failures and stop reasons; exit 0 alone does not establish success.
+4. Run `scripts/check.sh` and `python3 scripts/repo_check.py`. Native changes
+   also require `scripts/check.sh --native`; graphics require
+   `PS2_GS=off python3 scripts/native_smoke.py --gpu` on real Metal.
+5. Obtain independent review, resolve findings and run the pinned scanner
+   in [CONTRIBUTING](../../CONTRIBUTING.md). Make focused Conventional
+   Commits and a private PR into `main`; wait for green CI.
+6. Squash merge, synchronize local `main` and retire the completed branch.
+   Never rewrite published history or publish game-derived code.
+
+Start with the [C1–C19 record](CONTRIBUTIONS.md) to locate a fix. Linux CI
+checks the CLI and publication candidates; Metal execution and per-game
+acceptance have separate evidence. None of these checks certify a campaign.
+
+## Recoverable cleanup
+
+Check active receipts, processes, worktrees and local changes before retiring
+anything. Preserve saves, installed tools, warm builds and original evidence.
+Inventory old synthetic builds/discarded copies before moving them to Trash;
+record restoration paths. Trash does not free disk space until the user
+empties it.
+
+Preserve retired refs in a private bundle and verify it. Keep exact SHAs
+and restoration inventories outside publication candidates. Recovery example:
+
+```sh
+git bundle verify .work/maintenance/retired-branches.bundle
+git fetch .work/maintenance/retired-branches.bundle \
+  refs/heads/codex/topic:refs/heads/codex/topic
+```
+
+Recheck remote SHAs before deletion: squash does not preserve branch
+ancestry. Close superseded PRs after verifying incorporated or explicitly
+withdrawn functionality.

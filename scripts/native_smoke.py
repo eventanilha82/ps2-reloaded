@@ -153,15 +153,18 @@ int main(int argc, char **argv) {
     run("verify", "smoke")
     evidence = {"status": "executed", "fixture": "original synthetic MIPS ELF in ISO9660", "game_data": False,
                 "iso_unchanged": True, "host": receipt["host_os"], "arch": receipt["host_arch"],
-                "runner": receipt["runner"], "runner_sha256": receipt["executable_sha256"],
-                "build_log": receipt["build_log"], "run_log": str(logs[-1]),
+                "runner": Path(receipt["runner"]).relative_to(ROOT).as_posix(),
+                "runner_sha256": receipt["executable_sha256"],
+                "build_log": Path(receipt["build_log"]).relative_to(ROOT).as_posix(),
+                "run_log": logs[-1].relative_to(ROOT).as_posix(),
                 "checks": ["taken branch delay slot", "branch-likely annulment", "64-bit register/store", "FPU 1+2=3", "128-bit LQ/SQ", "persistent save directory", "tamper refusal", "hostile paths", "incremental synthetic VU build", "malformed VU recording refusal", "runtime refresh preserves EE/VU sources and objects", "15 synthetic GS AA1 cases", "15 surface acquisition cases with real GPU work when --gpu", "18 GS queue wake/timeout cases", "18 keyboard/gamepad to SIO2 cases", "1600 independent AA1 geometries", "28800 CPU reference draws", "1800 Metal reference draws when --gpu", "SPSC audio exact PCM and concurrent transport", "6 real SPU2 mixer cases with overflow sanitizer", "SDL callback drains all 4800 frames"],
                 "render_lifecycle_checks": ["stats ordered after queued render work", "200000 concurrent frame publications and coalesced resize pairs", "scoped Objective-C destruction before thread exit on macOS"],
                 "card_checks": ["SIO2 write/read and debounce", "fresh process reopening", "retry after missing directory", "partial write preserves complete old card", "hard-link original preserved", "shutdown flush", "shutdown persistence error is a failed run", "truncated card refused without changes"],
-                "presentation_checks": ["runtime refresh restores a stale staged blit without changing upstream or EE/VU objects; C13 smooth policy withdrawn"],
+                "presentation_checks": ["runtime refresh restores a stale staged blit without changing upstream or EE/VU objects; C13 smooth policy withdrawn", "6 driver-capability cases select only FIFO or advertised Mailbox; Immediate and FIFO Relaxed are never selected (when --gpu)"],
                 "scanout_checks": ["31 explicit CPU PCRTC cases", "547 CPU/Metal cases at each of 1x, 2x and 3x when --gpu", "256 ALP weights and 256 pixel-alpha values against fixed-function hardware blending", "PMODE, BGCOLOR, 16/16S/24/32-bit colors, rectangles, offsets and magnification", "asynchronous capture and present use the composed scanout"],
                 "texture_checks": ["4096 original synthetic RGBA samples from official PCSX2 v2.8.2 engine screenshots", "UV and STQ, four-bit filter weights and truncation after each axis", "point and full-coverage AA1 draws exercise both samplers", "exact CPU draws; exact GPU draws at verified 1x, 2x, 3x when --gpu", "separate process; no PCSX2 code linked to product"],
                 "scripted_input_checks": ["20 parsed button/axis scenarios through actual SIO2 packets", "both sticks compose; explicit axes override only during their hold", "release boundaries and overlapping events", "script end yields to live input; port two preserved"],
+                "audio_shutdown_checks": ["producer EOF precedes slow UI/renderer teardown; actual SDL dummy callback drains without shortage"],
                 "synthetic_gpu_required": args.gpu,
                 "gameplay_validated": False}
     (ROOT / "docs/evidence/native-smoke.json").write_text(json.dumps(evidence, indent=2) + "\n")

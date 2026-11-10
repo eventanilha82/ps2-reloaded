@@ -1,4 +1,0 @@
-    Checking game-manifest v0.1.0 (${PROJECT}/crates/game-manifest)
-    Checking runtime-bridge v0.1.0 (${PROJECT}/crates/runtime-bridge)
-    Checking ps2recomp-rs v0.1.0 (${PROJECT}/crates/launcher)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.00s

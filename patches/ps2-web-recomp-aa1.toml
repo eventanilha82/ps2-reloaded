@@ -1,4 +1,4 @@
-# General GS adaptations: AA1 geometry/attributes and transient surface acquisition.
+# General GS adaptations: AA1, scanout/sampling, surface recovery and synchronized presentation.
 # Audited ps2-web-recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 
 [[files]]
@@ -306,7 +306,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "d7d86802a2e213dee18e518b0ae790518ff82092e5b0d61ee62cbff2e6c842a9"
+after_sha256 = "089495fdf8f36453bebc5dbb3648ae03ae1084a27adb2a83fbff445e967e14bf"
 
 [[files.edits]]
 before = '''
@@ -619,6 +619,22 @@ before = '''
 after = '''
 
     const std::uint32_t param = display_params(src);'''
+
+[[files.edits]]
+before = '''
+    g_present_mode = WGPUPresentMode_Fifo;
+    for (const WGPUPresentMode wanted : {WGPUPresentMode_Immediate, WGPUPresentMode_Mailbox})
+        for (std::size_t i = 0; i < caps.presentModeCount; ++i)
+            if (caps.presentModes[i] == wanted) g_present_mode = wanted;
+'''
+after = '''
+    // Mailbox and FIFO both present whole frames at vblank. Immediate can tear.
+    g_present_mode = WGPUPresentMode_Fifo;
+    for (std::size_t i = 0; i < caps.presentModeCount; ++i)
+        if (caps.presentModes[i] == WGPUPresentMode_Mailbox) g_present_mode = WGPUPresentMode_Mailbox;
+    std::fprintf(stderr, "[gpu] presentation: %s (vsync)\n",
+                 g_present_mode == WGPUPresentMode_Mailbox ? "mailbox" : "fifo");
+'''
 
 [[files]]
 path = "gpu/gs.wgsl"

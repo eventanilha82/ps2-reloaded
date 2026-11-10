@@ -51,8 +51,9 @@ public:
     void pull(std::int16_t *output, std::uint32_t frames) {
         ++callbacks_;
         const auto read = read_.load(std::memory_order_relaxed);
-        const auto available = write_.load(std::memory_order_acquire) - read;
+        // Observing EOF must also publish every preceding producer write.
         const bool finished = finished_.load(std::memory_order_acquire);
+        const auto available = write_.load(std::memory_order_acquire) - read;
         if (filling_ && available < prefill_ && !finished) {
             ++refill_callbacks_;
             concealed_frames_ += frames;

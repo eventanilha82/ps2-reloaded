@@ -1,0 +1,62 @@
+# Credits and code provenance
+
+[Português (Brasil)](../credits.md) · **English**
+
+PS2 Reloaded integrates and improves existing components to run GoW I and
+GoW II natively. **The recompilation core and PS2 runtime come from PS2 Web
+Recomp, by Samir Nuri and contributors.** The launcher reuses the portable
+REA Launcher SDK core, by AkitaOnRails and contributors.
+
+## Components used at execution
+
+| Project and authorship | Responsibility here | Used version/revision | License |
+|---|---|---|---|
+| [PS2 Web Recomp — Samir Nuri / snuri00](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b) | `eerecomp`, `vurecomp`, discovery/build pipeline; EE/VU, DMA, IOP, GS, SPU2 and IPU runtime; existing native host | `e026b971324068773eed88bf502437de9e581b6b` | MIT, with the IPU table BSD notice below |
+| [REA Launcher SDK — AkitaOnRails and contributors](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) | Hashing, filesystem operations, paths, locks, logs and Rust test helpers | `ff00ab96b04789c6b92a2a54c75ad58315da1f2c` | MIT OR Apache-2.0 |
+| [SDL2 — Sam Lantinga and contributors](https://github.com/libsdl-org/SDL/tree/5d249570393f7a37e037abf22cd6012a4cc56a71) | Window, events, keyboard/gamepad and audio output; local static build | 2.32.10, commit `5d249570393f7a37e037abf22cd6012a4cc56a71` | zlib |
+| [wgpu-native — gfx-rs and contributors](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1) | GS native graphics API, using Metal on macOS | v29.0.1.1, SHA-256-verified ARM64 artifact | MIT OR Apache-2.0 |
+| [Play! — Jean-Philip Desjardins and contributors](https://github.com/jpd002/Play-) | MPEG/IPU VLC tables already adapted and included by PS2 Web Recomp | `runtime/src/ipu/NOTICE` in the pinned PS2 Web revision | BSD-2-Clause |
+
+Play! attribution follows code actually inherited by the runtime: upstream
+identifies this origin in `runtime/src/ipu/tables.hpp` and `NOTICE`. The
+[complete notice](../../licenses/ps2-web-recomp-Play-BSD-2-Clause.txt) is
+preserved here alongside [Samir Nuri's MIT notice](../../licenses/ps2-web-recomp-MIT.txt).
+
+The PS2 Web EE/VU tools translate original game logic into C++; Clang
+compiles that output and the existing runtime for ARM64. SDL2 and wgpu
+provide host services. The runtime implements PS2 services/devices. GoW I
+and II keep separate generated code, receipts and saves. Rust coordinates
+the process through the CLI and SDK.
+
+## PS2 Reloaded contributions
+
+- Rust CLI, game manifests, process integration/supervision, integrity
+  receipts and persistent save locations.
+- Audited general PS2 Web adaptations: AA1, PCRTC composition, texture
+  precision, macOS queue/cadence, audio arithmetic/transport, input,
+  persistence and synchronized presentation.
+- Original synthetic fixtures/regressions, PT/EN documentation and records
+  of per-title results and limits.
+
+Adaptations are versioned under `patches/` and applied to private staging;
+the upstream checkout remains identifiable and clean. The renderer and
+recompilers remain the reused PS2 Web components. The
+[C1–C19 record](CONTRIBUTIONS.md) describes local changes, including the
+withdrawn experiment. These contributions have not been submitted upstream.
+
+## Development tools
+
+Rust/Cargo and LLVM/Clang compile the CLI/native binaries. Python/Bash
+coordinate the existing pipeline; CMake and Ninja manage C++ builds.
+Gitleaks 8.30.1 scans for secrets before push and in CI. Rust packages are
+identified individually in the Cargo inventory; Gitleaks and build tools
+serve development tasks.
+
+Revisions/artifacts: [pins](../../third_party/pins.toml) and [Cargo.lock](../../Cargo.lock).
+On GitHub, `third_party/` contains the manifest; bootstrap obtains local
+checkouts. [Code map](development.md) · [Licenses](../../THIRD_PARTY.en.md).
+
+The root MIT license covers original project contributions. Component
+licenses/notices retain their authorship and remain applicable. Complete
+binary notices will be checked during M7 packaging. Games/assets belong to
+their respective rights holders and are not included in this repository.

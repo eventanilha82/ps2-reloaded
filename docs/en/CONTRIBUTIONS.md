@@ -1,45 +1,35 @@
-# Local upstream contribution drafts
+# General runtime adaptations
 
-[Português: full drafts](../CONTRIBUTIONS.md) · [Documentation](README.md)
+[Português (Brasil)](../CONTRIBUTIONS.md) · **English**
 
-None has been posted. Runtime drafts target PS2 Web Recomp
-`e026b971324068773eed88bf502437de9e581b6b`. No draft patches commercial game code.
-Publishing this private project repository does not authorize posting issues
-or pull requests in upstream repositories.
+Local changes apply to pinned PS2 Web Recomp through exact-preimage staging.
+The upstream checkout stays clean; game code/assets remain original. These
+changes have not been submitted upstream. C13 is withdrawn.
 
-| ID | Target and proposed change | Evidence/status |
-|---|---|---|
-| C1 | `scripts/port.sh`: portable lowercase conversion and empty-array behavior for macOS Bash 3.2, retaining discovery logic | Synthetic hostile paths and GoW II build/exploration validated |
-| C2 | CMake shader generation: add VERBATIM so spaces/apostrophes reach the compiler correctly | Original quoting failure reproduced; ARM64 build passed |
-| C3 | `kernel.cpp` Exit syscall: set internal unwind after halt so generated code returns to host | Synthetic forbidden store after Exit remains untouched; commercial effect not established |
-| C4 | Local development signing: fresh-inode, signed tool/runner copies and atomic replacement | Taskgated rejection reproduced; subsequent local runs passed; not distribution signing |
-| C5 | Adapter: expose existing VU capture/compiler through incremental `compile-vu`, with transactional receipt/runner preservation | 424 missing programs found; 590 AOT entries; 152,100 sampled interpreter comparisons without reported differences |
-| C6 | GS raster/WGSL: general line/triangle AA1, constant-preserving interpolation and correct fog weights | 1,600 independent geometries, 53,869 fragments, CPU/Metal matrices; full GS/hardware fidelity pending |
-| C7 | macOS queue: public address-based wait/wake on the same counter and timeout mechanism | Old idle-wakeup regression reproduced; 18 cases passed |
-| C8 | SPU2: wide mix/master multiplication before saturation | Old 24-voice case produced −144 instead of 32767; six sanitized cases passed |
-| C9 | SDL host: bounded callback/SPSC PCM transport, backpressure, prefill, short transition ramps and bounded drain | Exact steady PCM, 200,000 concurrent frames, ThreadSanitizer and real dummy callback drain passed |
-| C10 | GPU surface: submit pending work and skip Timeout/Occluded without reconfiguring a still-valid surface | Old code failed; 15 real-Metal driver-boundary cases passed; one window pair reduced 478→1 configurations |
-| C11 | macOS host/GS: separate existing consumer from SDL UI, publish resize/progress atomically and serialize stats through existing FIFO | Stats regression fails on base; handoff/TSan passed; two clean minimize/restore pairs: UI two shortages each, worker zero |
-| C12 | SIO2/host storage: complete-file commit, retain pending data after failure, validate raw input and force commit at shutdown with authoritative error | Six base regressions fail and pass with fix; eight cases and integrated Metal pipeline passed; first real save cycle and overwrite/fresh-load passed; two-slot round trip with the existing PCSX2 passed at Rhodes Bathhouse; later points/additional slots pending |
-| C13 | Withdrawn presentation-smoothing experiment; current staging restores the pinned original blit | Historical seven-case sampler/replay evidence retained; owner rejected it as a GS fidelity solution. Restaging regression and full synthetic Metal suite pass after restoration |
-| C14 | Existing host poller: connected port-1 gamepad owns gameplay input; keyboard is restored on disconnection | Base fails right-stick ownership; 18 SIO2 cases and normal check pass. Full physical replacement-controller test remains pending; no remap for missing HID buttons |
-| C15 | Existing CPU/Metal PCRTC scanout composes both read circuits using PMODE, independent DISPFB/DISPLAY and captured BGCOLOR | Circuit-2-only bug reproduced; 31 explicit CPU cases and 547 CPU/Metal cases at each of 1×/2×/3×, including all ALP/pixel-alpha values against hardware blending. C16 adds the held-frame post-merge reference; full motion/interlace fidelity remains pending. [Method](gs-pcrtc.md) |
-| C16 | Existing CPU/GS/AA1 texture samplers: four-bit weights and truncation after each axis | 4,096 original RGBA UV/STQ samples from the existing official PCSX2; baseline CPU/Metal mismatch 3,526, both candidate samplers exact. Normal/native/Metal checks pass, runner deployed, canonical image matches candidate; 157 EE/VU pairs and saves preserved. [Method](gs-texture-filter.md) |
-| C17 | Compose scripted stick directions and explicit axes in the existing runtime input stage; yield after the last axis boundary | 20 parser/input/SIO2 checks: baseline mismatches 13, candidate 0. Normal/native/Metal checks, refresh and verify passed; 157 EE/VU pairs and saves preserved. Game logic/clocks and physical input unchanged. [Method](input.md), [evidence](../evidence/scripted-input.json) |
+| ID | Área / Area | Decisão / Design | Implementação / Implementation |
+|---|---|---|---|
+| C1 | Bash 3.2 | Portable case conversion/empty arrays | [ps2-web-recomp-port-bash32.patch](../../patches/ps2-web-recomp-port-bash32.patch) |
+| C2 | CMake | VERBATIM preserves shader arguments | [ps2-web-recomp-cmake-verbatim.patch](../../patches/ps2-web-recomp-cmake-verbatim.patch) |
+| C3 | Exit | Internal unwind prevents returning to guest code | [ps2-web-recomp-exit-unwind.patch](../../patches/ps2-web-recomp-exit-unwind.patch) |
+| C4 | macOS | Fresh-inode signing and transactional replacement | [sign_local_tools.py](../../scripts/sign_local_tools.py) |
+| C5 | VU AOT | Incremental compile-vu with integrity/rollback | [lib.rs](../../crates/runtime-bridge/src/lib.rs) |
+| C6 | GS AA1 | General coverage, constant attributes and fog | [ps2-web-recomp-aa1.toml](../../patches/ps2-web-recomp-aa1.toml) |
+| C7 | Fila GS / GS queue | Same-counter address wait/wake on macOS | [ps2-web-recomp-macos-queue.toml](../../patches/ps2-web-recomp-macos-queue.toml) |
+| C8 | SPU2 | Wide intermediates before saturation | [ps2-web-recomp-spu2-wide.toml](../../patches/ps2-web-recomp-spu2-wide.toml) |
+| C9 | PCM | SPSC ring, prefill, backpressure and drain | [audio_output.hpp](../../native/audio_output.hpp) |
+| C10 | Superfície / Surface | Timeout/Occluded preserve surface and pending work | [ps2-web-recomp-aa1.toml](../../patches/ps2-web-recomp-aa1.toml) |
+| C11 | UI/GS | Separate consumer and atomic resize/progress handoff | [ps2-web-recomp-host.toml](../../patches/ps2-web-recomp-host.toml) |
+| C12 | Cards | Complete commit, retry and explicit shutdown error | [ps2-web-recomp-card-io.toml](../../patches/ps2-web-recomp-card-io.toml) |
+| C13 | Apresentação / Presentation | Withdrawn: original blit remains active | [ps2-web-recomp-presentation.toml](../../patches/ps2-web-recomp-presentation.toml) |
+| C14 | Gamepad | Port-one priority; keyboard restored on disconnect | [ps2-web-recomp-host.toml](../../patches/ps2-web-recomp-host.toml) |
+| C15 | PCRTC | Two-circuit composition through one descriptor | [ps2-web-recomp-display.toml](../../patches/ps2-web-recomp-display.toml) |
+| C16 | Sampler GS | Four-bit weights and per-axis truncation | [ps2-web-recomp-aa1.toml](../../patches/ps2-web-recomp-aa1.toml) |
+| C17 | Input | Compose both sticks and release scripted input | [ps2-web-recomp-card-shutdown.toml](../../patches/ps2-web-recomp-card-shutdown.toml) |
+| C18 | VSync | Advertised Mailbox, otherwise FIFO | [ps2-web-recomp-aa1.toml](../../patches/ps2-web-recomp-aa1.toml) |
+| C19 | PCM EOF | PCM EOF signaled before UI/GS teardown | [ps2-web-recomp-host.toml](../../patches/ps2-web-recomp-host.toml), [audio_output.hpp](../../native/audio_output.hpp) |
 
-C4 is a local development adaptation. C5 concerns this adapter rather than a
-replacement runtime. All others retain audited preimages and reproducible
-staging patches. Preserve existing FIFO message IDs, fallback paths and shutdown order.
-
-The C11 pool helper uses public ObjC calls; synthetic objects are destroyed
-before thread exit with the pool, unlike the control. Missing-pool warnings
-persist in other process threads, so no full leak-resolution claim is made.
-
-Detailed descriptions, reproductions and qualification limits are in the
-Portuguese drafts, [AA1/audio](aa1-audio-research.md),
-[queue](gs-queue.md) and [native cadence](native-cadence.md).
-Card storage details and platform/durability limits are in
-[memory cards](memory-cards.md).
-Before upstream submission, verify the exact target revision, reproduce the
-failure/fix and review the patch independently. Only submit a draft the owner
-has explicitly approved for that upstream destination.
+[Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
+and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
+in tests/: synthetic architectural outputs, actual SIO2/filesystem, real
+CPU/Metal work and delayed-lifecycle cases. Results/limits are in evidence/.
+New fixes require an old-code failure and a relevant regression.

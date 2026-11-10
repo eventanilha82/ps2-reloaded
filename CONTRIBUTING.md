@@ -91,3 +91,13 @@ No host-global tools are changed.
 The generic Win32/GUI/release template is not validation for this native CLI
 phase. Do not add waivers or claim release conformance. Upstream messages,
 game releases and visibility changes require their own owner authorization.
+
+## Organização / Organization
+
+O [guia de desenvolvimento](docs/development.md) descreve responsabilidades,
+caches privados, revisão e limpeza recuperável. O bundle das branches
+retiradas fica privado, fora do Git publicável.
+
+The [development guide](docs/en/development.md) documents responsibilities,
+private caches, review and recoverable cleanup. Retired-branch bundles stay
+private, outside publication candidates.

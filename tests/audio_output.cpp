@@ -83,5 +83,25 @@ int main() {
     producer.join();
     const auto stats = concurrent.statistics();
     require(stats.written == total && stats.consumed == total && stats.underruns == 0 && concurrent.queued() == 0, "concurrent accounting differs");
-    std::puts("[audio-output] passed: prefill, steady PCM, gap/recovery ramps, saturation bounds, full/wrap, 200000 concurrent frames");
+    // Exercise final push/EOF publication without a separate ready/done acquire
+    // that would hide a stale write-index snapshot in the consumer.
+    for (unsigned repeat = 0; repeat < 128; ++repeat) {
+        AudioOutput eof(1);
+        std::atomic<bool> start{false};
+        std::thread final_push([&] {
+            while (!start.load(std::memory_order_acquire)) std::this_thread::yield();
+            eof.push(input.data(), 32);
+            eof.finish();
+        });
+        start.store(true, std::memory_order_release);
+        while (!eof.drained()) {
+            eof.pull(output.data(), 128);
+            std::this_thread::yield();
+        }
+        final_push.join();
+        const auto final = eof.statistics();
+        require(final.written == 32 && final.consumed == 32 && eof.queued() == 0,
+                "EOF did not publish all preceding PCM");
+    }
+    std::puts("[audio-output] passed: prefill, steady PCM, gap/recovery ramps, full/wrap, 200000 concurrent frames, 128 final-push/EOF races");
 }
