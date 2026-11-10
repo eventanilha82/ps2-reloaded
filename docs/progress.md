@@ -2,18 +2,18 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 2026-11-05 (America/Sao_Paulo).
+Atualizado em 2026-11-10 (America/Sao_Paulo).
 
 - M0: auditoria e decisões em `research.md`; inventário dos 22 URLs solicitados em `evidence/upstreams.json` e revisões em `upstreams.md`.
 - M1: eerecomp, vurecomp, ps2runtime, SDL2 e runner nativo compilados em ARM64. Fixture sintética executada; jogo comercial também executado com Metal no Apple M4.
-- M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Oito testes Rust e seis da CLI passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
-- M3: GoW II SCUS_974.81/DVD9 compilou, passou pelos menus e introdução e chegou ao combate da primeira arena. Ataques, hits, orbes e resposta dos inimigos observados. Após ampliar a cobertura VU, usuário confirmou 60 FPS e áudio aparentemente bom (antes: 15 FPS com capturas, 20 FPS com workers e som picotado). Primeiro milestone funcional alcançado; validações de campanha, timing e save points permanecem pendentes.
-- M4: ISO de GoW I identificada como SCUS_973.99. KIexster/Waffle565 auditados; adaptador GoW I ainda não implementado.
+- M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Dez testes Rust e quatorze Python passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
+- M3: rodada funcional consolidada. GoW II concluiu duas lutas do Colosso e validou saves no banho e no Palácio. Puzzle, elevador, cinematic de Zeus e entrada das vigas de Eastern Ramparts percorridos; controle contínuo de 35.421 frames reproduziu imagem/ciclos. Áudio ouvido limpo nos trechos confirmados. Demais cenas/save points, campanha, timing e controle físico substituto continuam pendentes. [Evidências e limites atuais](gow2-m3.md).
+- M4: mesma base PS2 Web Recomp → wgpu → Metal por correção explícita do usuário em 10/11. GoW I SCUS_973.99 compilou em ARM64: 103 unidades EE, 500 entradas VU e controle de 9.001 frames em Metal até o limite, com menu, cinematic e gameplay inicial no navio. O antigo probe OpenGL foi retirado da CLI e preservado como evidência histórica. [Detalhes e validação por jogo](gow1-m4.md).
 - M5–M7: não concluídos.
 
-Os onze critérios estão separados em `compatibility.md`. Snapshot do runtime
-salvou/carregou cenas em frames 9.000 e 12.000. Isso não valida save points
-do jogo ou persistência real da memory card. Timing e campanha estão pendentes.
+Os onze critérios estão separados em `compatibility.md`. Snapshots de
+desenvolvimento e saves do próprio jogo têm evidências distintas. O primeiro
+ciclo real de memory card passou em 9/11; timing e campanha estão pendentes.
 
 ## Execuções e correções observadas
 
@@ -124,7 +124,7 @@ que poderia solicitar permissão persistente de Screen Recording.
    amostras de clipping antes de mudar mixer, volume ou buffering.
 3. Comparar fontes e efeitos com uma referência independente e testar
    rotas/timing; os símbolos AA1 já foram corrigidos em 1×.
-4. Avançar no adaptador separado de GoW I (M4), mantendo os ABIs separados.
+4. Validar GoW I (M4) na mesma base PS2 Web Recomp de GoW II, com código recompilado e saves próprios (direção corrigida em 10/11).
 5. Medir e otimizar GS/GPU no backend existente para sustentar resoluções
    maiores com a cadência original e áudio estável, incluindo o alvo 4K.
 
@@ -345,3 +345,570 @@ Reloaded como indício de DRM na primeira linha de AGENTS. Isso não identifica
 um binário modificado: é um falso positivo de texto. Nenhum waiver foi criado;
 a validação nativa permanece nos checks e evidências específicos do projeto.
 O primeiro scan gitleaks 8.30.1 de arquivos publicáveis não encontrou segredos.
+
+### Persistência de cards e teste de controles — 5/11
+
+Iniciada a primeira etapa do plano, usando apenas card privado e inputs
+normais no jogo. A inspeção de SIO2 encontrou falhas de armazenamento reais:
+dirty era limpo antes do I/O e o destino era truncado diretamente, sem flush
+forçado no encerramento. Seis regressões foram reproduzidas na base fixada.
+Oito casos próprios exercitam o protocolo SIO2 e arquivos reais, incluindo
+reabertura em processo novo, recuperação de diretório, escrita parcial,
+hard link, encerramento, falha no encerramento e recusa de arquivo truncado.
+
+C12 segue o contrato de swap do fsx do SDK com helper C++ estreito: temporário
+exclusivo, escrita/flush/sync/close conferidos e rename depois de completo.
+Falhas mantêm o destino e dirty para retry. Shutdown força o commit e reporta
+erro como motivo final e código não zero. Leitura exige raw 528 bytes/página
+com 8.650.752 bytes. Não muda comandos do card, dados ou lógica do jogo.
+Patches exatos no staging, checkouts upstream originais e snapshots compatíveis.
+Método/limites: [memory-cards.md](memory-cards.md).
+
+Check normal passou com dez testes Rust e treze Python, fmt e Clippy.
+Integração sintética completa com Metal passou, incluindo os oito casos e
+refresh/VU incremental. Runner local atualizado para
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`;
+157 fontes e 157 objetos EE/VU mantiveram tamanho/mtime e backup foi guardado.
+O diretório persistente real continuava vazio. Campanha e ciclo real de save
+point continuam pendentes; regressão de armazenamento não os substitui.
+
+### Fontes das orientações e apresentação HiDPI — 5/11
+
+Usuário confirmou áudio limpo nos dois trechos curtos de combate e som
+aparentemente correto na sessão livre. A observação visual foi delimitada:
+qualidade/suavização das letras de mensagens e tutoriais, sem relação com
+ausência dos símbolos X/O.
+
+Quatro campos da mesma cena GS foram reproduzidos no PCSX2 oficial v2.8.2,
+software em 1×. O recorder privado foi corrigido para preservar Q e usar
+32 bits em UV/FOG do GSVertex. A hipótese de diferença no layout de VRAM
+não se confirmou: importação direta corrigida e transferência lógica
+PSMCT32 convergiram. Teste próprio de textura/sprite calibrou o replay.
+Imagens anteriores inválidas foram excluídas dos resultados. No campo
+equivalente, erro médio da região das letras: 1,58 nível por canal em 255.
+Não é boot independente nem prova de fidelidade total ou hardware PS2.
+
+O monitor usa backing 2×; a janela 960×720 apresenta em 1.920×1.440.
+O filtro upstream conserva interiores de pixels ampliados, realçando degraus.
+O padrão PCSX2 BilinearSmooth usa reconstrução suave. C13 altera somente
+essa amostragem no blit existente. Raster interno 512×448 e SHA do frame
+9.902 são preservados, sem máscara de fonte ou alteração do jogo/atlas.
+
+Sete casos Metal comparam o shader com um sampler linear do hardware:
+identidade exata, escalas inteiras/fracionárias, redução, proporções e clamp.
+Base passa identidade e falha em 2×; fix passa todos. Um buffer de teste sem
+COPY_DST foi corrigido antes da comparação registrada. No mesmo tutorial
+ampliado, 95.418 pixels da área de orientações excediam tolerância de um nível
+com o filtro anterior; zero com o novo. Relatório:
+[font-presentation.md](font-presentation.md), `evidence/font-presentation.json`.
+
+Check normal e integração sintética completa com Metal passaram, incluindo
+AA1, áudio, cards, refresh e VU incremental. Runner atualizado para
+`1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1`.
+Backup mantido; 157 fontes e 157 objetos EE/VU preservaram tamanho/mtime.
+Diretório persistente real continuava vazio. A sessão livre anterior permanece
+em outra cópia do executável; o ciclo de save point segue pendente.
+
+C12 foi publicado no branch privado e [PR 1](https://github.com/eventanilha82/ps2-reloaded/pull/1),
+com CI aprovado. C13 fica num branch separado sobre C12 para revisão própria.
+
+### Retirada do experimento visual e diagnóstico do DualShock 4 — 5/11
+
+O usuário recusou suavização de apresentação como solução para fidelidade GS.
+O runner e seu receipt foram restaurados ao C12
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`,
+com bytes conferidos. C13 continua como experimento no histórico/branch;
+retirar sua aplicação no fonte e restaurar também stages antigos antes do
+próximo refresh continua pendente. Não tratar bilinear como correção do PS2.
+
+O controle Sony Bluetooth foi identificado, mas a entrada física é parcial.
+Um painel privado próprio mostra todos os botões, ambos os analógicos e os
+gatilhos, grava JSONL e captura somente seu próprio framebuffer SDL. Reutiliza
+o poller host e o SIO2 reais. Os dois analógicos, D-pad, ombros, gatilhos,
+L3/R3, SHARE, OPTIONS, PS e clique do touchpad produziram entradas no SDL;
+os quatro botões frontais não produziram eventos nessa sessão.
+
+A leitura independente via GameController da Apple encontrou perfil estendido
+sem remapeamento e entradas de referência ativas, mantendo os quatro frontais
+em zero. Uma captura IOKit somente de leitura recebeu 11.699 relatórios HID.
+Na sequência confirmada pelo usuário L1 → quatro frontais → L1, os dois pulsos
+L1 apareceram e nenhum bit frontal apareceu. Isso localiza a ausência antes
+do SDL/SIO2 nessa captura, sem provar defeito físico: o macOS expõe um
+dispositivo HID intermediário. Reconectar não resolveu segundo o usuário.
+Após inspeção/remontagem, o teste posterior confirmou USB de dados no IOKit e
+no IOUSBHostDevice. A captura independente recebeu 37.969 relatórios USB de
+64 bytes: D-pad, L1/R1 e gatilhos responderam, mas nenhum bit dos quatro
+frontais apareceu; o usuário confirmou a falha pelo cabo. A evidência USB é
+do coletor IOKit, separado da seleção de portas do painel SDL após hotplug.
+O sintoma persiste fora do Bluetooth e antes de SDL/SIO2. Falha do conjunto
+de contatos do controle é hipótese, sem identificação de peça ou reparo.
+Comparação em outro aparelho continua pendente.
+
+O painel foi relançado com seleção do controle ativo após transição BT/USB
+corrigida somente no diagnóstico privado. Depois, o usuário relatou L2 ao
+pressionar Quadrado muito forte. No teste apoiado pelas empunhaduras, com
+gatilhos livres, informou que só ocorre sob força excessiva. O prefixo
+preservado do coletor USB registrou Quadrado em zero e pulsos de L2 até
+18/255. Isso é compatível com carga mecânica/contato intermitente, mas não
+identifica a peça nem comprova um curto. Reencaixe/inspeção e outro aparelho
+continuam pendentes; não foi alterado mapeamento do runner.
+
+O usuário identificou a placa como JDM-011 e relatou ponte na própria placa.
+A imagem enviada mostra a fileira de contatos da película, mas não quais
+dois pads foram unidos nem um GND confirmado. Mapas de PCB/vias de RDC
+(Acidmods) foram consultados para essa revisão; não foi identificado esquema
+completo verificado da JDM-011. O mapa documenta os quatro frontais como
+ativos em nível baixo, acionados por sinal ao GND. Esse teste inicial não
+permitia descartar a película/retorno ou concluir defeito no processador.
+
+No acompanhamento de 05/11, foi localizado o pinout dos 18 contatos no guia
+de Gummo (Shoryuken/SuperCombo), que inclui explicitamente a JDM-011. Após
+orientação de ponte entre 9 (GND) e 14 (Quadrado), o usuário relatou sucesso.
+O painel confirmou sete registros ativos do Quadrado em SDL e sete respostas
+correspondentes no SIO2 (máscara `0x7fff`); não são sete acionamentos físicos
+independentes comprovados. O prefixo de eventos foi preservado em `.work/` e
+seu hash está nos metadados públicos. O caminho da placa até o SIO2 funciona
+para esse botão sob ponte. Película, interface de contato e assentamento
+passam a ser as hipóteses principais, sem identificação da peça defeituosa.
+Nessa primeira etapa, os outros três frontais, o retorno ao acionamento físico
+normal e eventual reparo ainda estavam pendentes. Não houve medição elétrica
+do GND ou confirmação fotográfica dos pontos realmente usados.
+
+Na sequência, o usuário confirmou os quatro frontais funcionando com fios.
+O painel registrou Cruz, Círculo, Triângulo e Quadrado no SDL e no SIO2 com
+os bits correspondentes, conforme novo prefixo preservado e hash nos
+metadados. As quatro entradas da placa funcionam sob ponte; a investigação
+se concentra na película, interface de contato, retorno comum e assentamento.
+Não foi identificada uma peça específica defeituosa nem validado o acionamento
+físico normal após reparo. Próximo passo: inspeção/reencaixe do conjunto com
+alimentação desconectada e novo teste sem as pontes.
+
+O usuário também relatou tentar outra borracha dos frontais sem restaurar a
+resposta. Condição/compatibilidade dessa borracha não foram verificadas
+independentemente. Isso reduz a suspeita da borracha original, sem comprovar
+uma ruptura específica: retorno comum ou contato da película seguem como
+hipóteses. A identificação de um ponto de retorno na película depende de foto
+da própria peça antes de orientar uma ponte localizada de GND.
+
+Uma mudança candidata de prioridade do controle sobre o teclado passou em
+18 casos sintéticos até SIO2; check normal passou. Ela não foi instalada no
+runner nem explica botões ausentes nos relatórios HID. Dados sanitizados:
+`evidence/controller-input-diagnostic.json`. Controle físico completo, ciclo
+real de save point e campanha permanecem pendentes.
+
+### Retomada do desenvolvimento — 6/11
+
+O usuário encerrou o diagnóstico do controle anterior e decidiu comprar
+outro. Evidências privadas e metadados foram preservados, sem diagnosticar
+uma peça específica ou declarar o controle reparado. A validação física
+completa será retomada com o substituto; a investigação de hardware deixa
+de bloquear a fidelidade gráfica do projeto.
+
+C14 foi reproduzido novamente em staging próprio a partir dos preimages:
+a base falha em prioridade do analógico direito, o candidato passa nos
+dezoito casos SIO2. Check normal passou. O runner C12 ainda não recebeu
+essa mudança; a aplicação virá junto do refresh após retirar C13 do fonte.
+Primeiro trabalho gráfico: impedir a reativação da apresentação suave em
+stages antigos e depois validar a composição PCRTC do runtime existente.
+
+C13 foi retirado da aplicação no fonte: uma entrada de identidade com hash
+fixado restaura o blit original em stages novos/antigos. A regressão falhou
+na política suave e passou após a restauração. Os sete testes que exigiam
+essa política foram retirados, preservando os resultados históricos.
+Check normal e suíte sintética completa Metal passaram. Uma tentativa sem
+acesso ao adaptador e um timeout de compilação de input precederam a rodada
+completa aprovada; não foram transformados em sucesso ou waiver.
+
+O refresh real foi recusado após Ninja local desaparecer na execução da
+ferramenta de build, apesar de a assinatura ter sido conferida. O mecanismo
+restaurou o runner C12 e preservou o receipt. As 157 fontes/157 objetos EE/VU
+mantiveram tamanho/mtime; o diretório de saves seguia vazio. O staging já
+conserva o blit original. Causa do desaparecimento não estabelecida; Ninja
+foi recuperado do backup privado, sem instalação global. Evidências:
+`evidence/presentation-withdrawal.json`. Nova aplicação no runner pendente.
+
+A auditoria de PCRTC também confirmou que as imagens PCSX2 `fr...` anteriores
+são dumps de `GetOutput`, antes da mistura dos circuitos. São referência de
+framebuffer, sem validar o scanout composto final. Um caso sintético próprio
+com dois buffers reproduziu a seleção indevida do circuito 2 no runtime.
+
+### C15 aplicado: composição PCRTC geral
+
+A regressão vermelho/azul com PMODE `0x8023` falha na base. A implementação
+compõe os dois circuitos no scanout CPU/Metal existente, conservando formatos,
+retângulos, magnificação e background capturado. São 31 casos CPU e 547
+CPU/Metal em cada escala 1×/2×/3×, incluindo ALP/alpha contra o blender fixo
+da GPU. Check normal e integração sintética Metal completa passaram, incluindo
+restauração de blit obsoleto, cache EE/VU e marcador de save.
+
+O refresh real passou após recuperar Ninja; `verify gow2` passou. Runner
+`59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60`,
+agora com C14/C15 e blit original. As 157 fontes/157 objetos conservaram
+tamanho/mtime, o receipt confere e saves permaneceram vazios e preservados.
+O tutorial foi recapturado em 512×448 no frame 9.902. Os dois circuitos do
+jogo leem o mesmo buffer com uma linha de diferença e ALP 128/255; o resultado
+agora inclui essa mistura, sem mudar atlas ou lógica guest. Ambos os probes
+pararam no limite 9.906 com o mesmo total de ciclos.
+
+Um par de combate com janela Metal, sem captura e com áudio SDL dummy,
+executou 900 frames por build: mediana do contador de apresentação 56,9/s
+em ambos; cada um consumiu 720.000 frames PCM, sem falta. Não mede imagens
+únicas, escuta física ou desempenho estatístico; startup/cache diferiram.
+Detalhes e evidência sanitizada em [gs-pcrtc.md](gs-pcrtc.md).
+
+Próxima validação gráfica: referência independente da cena após a mistura,
+separando PCRTC e deinterlace. Depois, ciclo real de save point e sessões
+longas de áudio/sincronismo; controle físico aguarda substituto. GoW I e
+resoluções maiores continuam no plano, com seus próprios critérios.
+
+### Referência final e sampler C16 — 7/11
+
+Foi reutilizado o PCSX2 v2.8.2 já existente. Nenhum novo PCSX2 foi instalado
+ou compilado. As capturas válidas saíram do motor pelo comando de quadro
+único, com configuração privada. O primeiro probe tinha a subpasta macOS
+de INI incorreta e encerrou antes do replay; foi descartado. A cópia de
+Downloads deixou de estar nesse caminho; a cópia anterior do projeto tem
+o mesmo hash do executável e foi reutilizada. Causa da indisponibilidade
+não estabelecida. As instâncias de referência foram fechadas e aguardadas.
+
+Um padrão vermelho/azul próprio confirmou RGB 128/0/127 após a composição.
+No mesmo tutorial, 512×448, a referência pós-mistura confirma C15: erro
+médio no recorte das fontes 6,076 → 1,536 níveis por canal. Automático/Off
+produziram PNGs idênticas no quadro mantido; isso não valida entrelaçamento
+em movimento ou FFMD=1. O prefixo original de comandos e a VRAM são
+preservados; o período de captura posterior contém somente campos mantidos.
+
+A diferença residual de cor levou a outro caso geral: sampler bilinear
+float/arredondado em vez de pesos GS de quatro bits e truncamento por eixo.
+Oito texturas 2×2 próprias produziram 4.096 valores RGBA independentes no
+PCSX2, incluindo UV e STQ. O teste válido falha em 3.526 amostras na base
+CPU/Metal; o candidato fica exato. Um driver inicial usava os campos ST
+em vez de UV e foi corrigido antes dessas contagens; essa tentativa não
+é evidência de defeito do runtime. Erro de logging do primeiro build
+isolado também foi descartado.
+
+O candidato privado, alterando só shaders, parou em 9.906 com os mesmos
+48.693.531.739 ciclos do trecho anterior, sem mudar runner/receipt canônicos.
+Erro médio RGB total 4,187 → 0,447; no recorte das fontes 1,536 → 0,119.
+Vinte e quatro de 19.344 pixels do recorte ainda diferem acima de dois níveis.
+Check normal, `check.sh --native` e pipeline completo com Metal passaram.
+A regressão final desenha a referência tanto em pontos quanto em interiores
+AA1, com 4.096 comparações exatas por caminho CPU/Metal; escala efetiva da
+GPU conferida em 1×/2×/3×. [Método e limites](gs-texture-filter.md).
+
+A primeira integração nativa recusou o checkout por índice Git ausente e
+lock antigo sem processo proprietário. Os 110 blobs de trabalho e as 110
+entradas do lock conferiram com a árvore fixada. Lock preservado em backup
+privado, apenas o índice reconstruído; nenhum fonte upstream foi escrito.
+A integração completa passou depois dessa recuperação de metadados.
+
+Refresh aplicado: runner
+`bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32`.
+Backup C15 preservado; os 157 pares EE/VU mantiveram tamanho/mtime, receipt
+válido e saves persistentes preservados, ainda vazios. `verify gow2` passou
+em 66,55 s; uma tentativa com limite de 30 s foi encerrada/aguardada antes
+da captura. A recaptura canônica em 1× reproduziu exatamente a imagem do
+candidato e parou em 9.906 com os mesmos 48.693.531.739 ciclos.
+
+O checker genérico do SDK foi interrompido após 220 s com achados parciais
+de template Win32/GUI/release e varredura de caches ignorados. Essa execução
+não valida a fase CLI nativa definida em AGENTS/CONTRIBUTING; nenhum waiver
+foi adicionado. Os checks nativos do projeto foram concluídos separadamente.
+
+Um par de combate com janela Metal, sem captura e SDL dummy, executou
+900 frames por build: medianas do contador 58,9/s no C15 e 58,8/s no C16.
+Cada execução consumiu todos os 720.000 frames PCM sem falta e parou em
+12.900 com 63.409.652.408 ciclos; processos aguardados. Amostra sequencial
+com startup/cache diferentes; não mede imagens únicas, escuta ou desempenho
+estatístico. Evidências sanitizadas e rascunho C16 atualizados em PT/EN.
+
+Próximo marco: ciclo real de save point, fechar/reabrir e carregar o progresso;
+depois sessões longas de áudio/sincronismo. Controle substituto, GoW I e
+resoluções maiores continuam com critérios próprios, ainda pendentes.
+
+### C17 e retomada do ciclo de save point — 7/11
+
+A navegação privada retomou o snapshot do balcão antes do Colosso no runner
+C16, com card novo separado e saves persistentes preservados. O save point
+ainda não foi atingido. Tentativas de carregar a balista precisaram confirmar
+o tutorial; o disparo sem atordoar o chefe não completou a luta. São tentativas
+de navegação, sem falha de armazenamento demonstrada.
+
+A inspeção encontrou um defeito geral na entrada por script: a lista
+`--axis` centralizava os quatro eixos, anulando as direções de analógico
+`--press` e continuando a sobrescrever entrada ao vivo depois do último evento.
+Vinte verificações próprias usam parser, aplicação de input e pacotes SIO2
+reais; a base diverge em treze. O candidato compõe ambos os sticks, conserva
+a precedência do eixo explícito durante o hold e libera a entrada após a
+fronteira final; passou nas vinte. Não muda input físico ou lógica do jogo.
+Check normal/nativo e rodada Metal completa passaram. Runner C17 aplicado,
+`faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`,
+com refresh/verify aprovados e os 157 pares EE/VU e saves preservados. Metadados:
+`evidence/scripted-input.json`.
+
+### Checklist mestre e ponto de retomada — 8/11
+
+Os marcos M0–M7 foram confrontados com o pedido original em
+[master-plan.md](master-plan.md), com versão EN. M0–M2 estão entregues no
+escopo inicial macOS/CLI; M3/M5/M6 são parciais; M4/M7 seguem pendentes.
+C17 está aplicado e verificado localmente. A retomada do combate mantém o
+snapshot privado do frame 27.369; não há processo do workspace em execução
+na conferência nem save de jogo no card privado ou no diretório persistente.
+O ciclo real de save point permanece aberto e não é inferido dos oito testes
+de armazenamento ou dos vinte de input.
+
+### Save real, carregamento a frio e sessão longa — 9/11
+
+A primeira luta do Colosso foi concluída por comandos normais, sem alterar
+instruções ou atributos do jogo. Após nadar pelo banho de Rhodes e quebrar
+a barreira submersa, o próprio jogo formatou o card e mostrou **Save Complete**.
+Dois commits completos de 8.650.752 bytes foram registrados. Um processo
+novo, sem `--load-state`, iniciou do ELF/ISO, abriu **Load**, listou **Rhodes
+Bathhouse** e retomou a cena. O card permaneceu com o mesmo hash.
+
+O mesmo ciclo passou no caminho persistente normal do launcher, previamente
+vazio, sem substituir saves existentes. A CLI Rust também verificou inputs,
+ELF/runner e iniciou com esse card em Metal: 300 frames, encerramento real
+por `frame limit reached`. Esta rodada da CLI não selecionou o save. Os
+hashes do runner C17, card persistente e BIOS originais foram reconferidos.
+
+A sobrescrita do slot 1 também passou em cópia isolada do card: confirmação
+original, Save Complete, um commit completo e novo carregamento pelo menu,
+sem snapshot. O jogo listou o tempo atualizado de 0:09:59 para 0:10:07.
+O hash da cópia mudou na gravação e permaneceu igual no carregamento;
+o card persistente normal não foi alterado. Múltiplos slots e outros pontos
+seguem fora desse resultado.
+
+Após o carregamento pelo menu, passaram o gancho, as plataformas, o portão,
+o combate com ataques/magia, a escada e a sequência do pé do Colosso. A
+escalada seguinte foi iniciada, sem chegar à segunda luta. As tentativas de
+alinhar a rota não demonstram um bug de física/colisão. Snapshots privados
+ajudaram a navegação; não equivalem a uma campanha contínua concluída.
+
+Uma rodada de controle refez o menu Load e esse percurso em um processo único,
+sem carregar snapshots: 21.811 frames, parada por limite, frame 21.600 idêntico
+e os mesmos 107.208.469.263 ciclos da rota assistida. Isso confirma consistência
+do percurso até a escalada, sem servir de comparação independente de timing.
+
+Uma execução de 36.001 frames em janela SDL/Metal, sem captura de frames,
+durou 601,06 s no banho de Rhodes, parado em defesa. Consumiu todos os
+28.800.800 frames PCM: zero underruns, concealment, refill ou write stalls;
+fila final zero. Não valida escuta, combate prolongado ou sincronismo de
+campanha. A visibilidade não foi confirmada: o Mac estava bloqueado na
+tentativa posterior de comparação pela interface.
+
+Foi reutilizado apenas o PCSX2 v2.8.2 já existente. BIOS, configuração e
+card de teste receberam cópias privadas; os originais permaneceram intactos.
+O Mac bloqueado impediu operar a interface, e o supervisor encerrou o
+processo aos 600 s. Isso não prova interoperabilidade do card, imagem ou
+timing. O usuário informou que ainda não tem controle substituto.
+
+Uma referência MIT adicional, `exoteric33/ps2-native-recomp`, foi consultada
+na revisão `830c7c33f8fc82d23825c019716563602fe5afd9`: licença, README e
+fontes selecionados, com atenção a FPU, SIO2 e SPU2. O relato upstream de
+campanha concluída não é validação local. A base fixada ainda deixa o reverb
+SPU2 sem implementação; a referência traz um caminho de DSP que exige
+validação de roteamento, aritmética e estado antes de qualquer adoção.
+Nenhum pin/runtime foi trocado ou código dessa referência incorporado.
+
+Um harness privado extraiu a função `mul15` exata do novo SPU2 e usou somas
+sintéticas próprias com UBSan: controle 16.384 passou; soma 786.408 com
+coeficiente 32.767 acusou overflow assinado. Não demonstra ocorrência em
+GoW II nem fidelidade do reverb; impede adotar esse caminho sem validação
+aritmética. [Revisão e inventário](additional-upstreams.md).
+
+Evidência sanitizada em [gow2-save-cycle.json](evidence/gow2-save-cycle.json).
+Logs, cards, BIOS, capturas e snapshots permanecem ignorados em `.work/`.
+O primeiro ciclo de save está fechado; M3 continua aberto pelos critérios
+restantes de [gow2-m3.md](gow2-m3.md) e [master-plan.md](master-plan.md).
+
+### Download do scanner na CI — 9/11
+
+No head `b970065`, a CI de push passou; a de PR passou em Rust/CLI e higiene,
+mas duas tentativas falharam antes da varredura: HTTP 504 repetido ao baixar
+Gitleaks 8.30.1 pelo link de release. O mesmo arquivo pela API oficial
+conferiu com o SHA-256 fixado pelo SDK. A CI agora prepara essa ferramenta
+no diretório temporário do job, exige igualdade com o pin do SDK e roda a
+varredura completa com fetch implícito desativado. Nenhum check foi removido
+ou convertido em sucesso. O bloco de preparação exato passou localmente
+com o Python já usado pelo projeto; o binário Linux não foi executado no Mac.
+Runtime, PCSX2 e instalações globais permanecem inalterados.
+
+### Escuta confirmada e saves entre runtimes — 9/11
+
+O usuário confirmou áudio limpo nas cinematics e na tela em uma sessão nova
+do runner C17, sem captura de frames. O processo encerrou por `window closed`
+no frame 11.772, 57.865.839.089 ciclos, exit 0. Foram escritos e consumidos
+9.414.912 frames PCM, sem underruns, concealment, refills ou write stalls,
+com fila final zero. Essa escuta é separada da rodada ambiente de dez minutos;
+não certifica combate prolongado, filme inteiro ou sincronismo da campanha.
+
+Após o desbloqueio manual do Mac, o PCSX2 v2.8.2 instalado carregou a cópia
+do save nativo Rhodes Bathhouse / Normal / 0:09:59 e retomou gameplay.
+O próprio jogo gravou o segundo slot vazio nessa cópia, mostrando Save
+Complete. Em processos nativos novos, sem snapshot, o segundo slot (0:14:13)
+e o primeiro (0:09:59) carregaram e retomaram gameplay. Os hashes não mudaram
+nos carregamentos. O card persistente normal, o runner e a BIOS original
+permaneceram intactos; não houve instalação de outro PCSX2.
+
+Os dois testes nativos pararam no limite solicitado de 1.801 frames, com
+8.855.238.031 e 8.855.237.769 ciclos respectivamente, exit 0. Uma tentativa
+anterior moveu do slot 2 lembrado para o slot 3 vazio: foi descartada como
+seleção incorreta, não falha de armazenamento. No perfil privado da referência,
+teclas diferentes para D-pad e stick eliminaram uma seleção dupla de menu;
+nenhum código do produto ou do jogo mudou.
+
+Capturas internas da referência usaram Software 512×448, 1×. O calendário
+do mesmo slot 1 difere nove horas; as configurações regionais BIOS/HLE ainda
+não foram alinhadas, e a causa não foi estabelecida. A ida e volta valida
+dois slots nesse ponto, sem provar equivalência de timing, renderização ou
+todo o filesystem.
+
+Um replay por frame no formato do próprio PCSX2 foi preparado para comparar
+travessia. O Mac voltou a bloquear antes de abri-lo; não foi executado nem
+contado como validação. A sessão da referência foi encerrada pelo supervisor
+ao atingir 1.800 s; esse prazo não é um resultado de gameplay. Continuação
+da comparação aguarda desbloqueio manual. [Evidência sanitizada](evidence/gow2-save-cycle.json)
+e [critérios M3 restantes](gow2-m3.md).
+
+### Escalada concluída e segunda luta alcançada — 9/11
+
+O snapshot de controle no frame 21.810 foi retomado com o mesmo C17.
+Direção e saltos normais completaram a escalada; o jogo apresentou e iniciou
+a segunda luta do Colosso. Gancho, tutorial de magia, Poseidon's Rage e
+ataques do chefe executaram. Ajustar o momento de soltar o gancho permitiu
+atravessar para a outra plataforma. Uma tentativa anterior terminou em
+queda e You Are Dead; não foi contada como sucesso nem atribuída ao runtime.
+
+Nove rodadas Metal 1× terminaram pelo limite de frames solicitado, exit 0.
+Usaram snapshots e captura interna, sem escuta ou benchmark. Uma tentativa
+sem adaptador WebGPU caiu em software e atingiu timeout de 50 s; o helper
+encerrou/recolheu o grupo, mas não registrou o código final do runner.
+Essa tentativa ficou excluída. A repetição dos mesmos comandos com acesso
+nativo ao Metal concluiu; nenhum código foi alterado.
+
+A luta, o próximo save point e o controle contínuo sem snapshots desta
+extensão ainda faltam. A rodada contínua anterior cobre somente o caminho
+até a parede. O replay independente no PCSX2 continua preparado, sem execução,
+aguardando desbloqueio manual. [Evidência e limites](gow2-m3.md).
+
+### Replay independente executado — 9/11
+
+Após novo desbloqueio informado pelo usuário, o PCSX2 v2.8.2 existente aceitou
+o arquivo de input próprio no formato 1, extensão `.p2m2`, com 361 frames
+declarados. O reader registrou versão, autor, jogo e frame interno inicial
+76.014; a reprodução pausou automaticamente ao fim. A mesma sequência
+esquerda/salto/R1/salto chegou à plataforma oposta no banho de Rhodes na
+referência e no nativo. A extensão `.p2m` inicial foi recusada pelo seletor;
+usar a extensão exigida pela versão instalada resolveu a seleção.
+
+A captura final exigiu retomar um VSYNC após o replay; o arquivo estendido
+pelo modo de gravação foi arquivado e a entrada original restaurada. Estados
+iniciais e clocks não foram alinhados numericamente, portanto o resultado é
+qualitativo e não certifica timing ou imagem do mesmo frame. A referência
+encerrou normalmente pela interface, exit 0, após 448,08 s de sessão.
+Nenhum outro PCSX2 foi instalado e nenhum código mudou.
+[Protocolo e limites](differential-testing.md).
+
+A conferência após os encerramentos encontrou oito bytes alterados no card
+privado da referência, em `0x210..0x217`: o fonte da versão instalada grava
+ali seu checksum. Os demais bytes coincidiram com a cópia durante a sessão.
+O arquivo raw completo, sem mascarar bytes, carregou o slot 2 em processo
+nativo novo; gameplay e captura final coincidiram com o carregamento anterior.
+Parada em 1.801 frames, 8.855.238.031 ciclos, exit 0. A leitura nativa manteve
+o hash; card normal e BIOS/MEC/NVM originais ficaram intactos.
+[Detalhes e fonte primária](memory-cards.md).
+
+Por fim, a rota inteira do menu Load até a segunda luta foi repetida em
+processo novo, sem restaurar snapshots: 25.711 frames, Metal 1×, parada pelo
+limite, 126.377.764.712 ciclos, exit 0. O frame 25.200 coincidiu byte a byte
+com a rota assistida, e os ciclos finais foram iguais. Foram 219,48 s de
+parede com captura; não é benchmark nem referência independente de timing.
+A conclusão da luta, o próximo save point e a campanha continuam pendentes.
+
+### Segunda luta concluída e segundo save point — 9/11
+
+O C17 concluiu as duas finalizações da segunda luta e a fuga com L1/R1,
+executou a cinematic seguinte e carregou Rhodes Palace. Comandos normais
+abriram a porta e alcançaram o altar; a subida exigiu alinhar o salto ao vão
+entre os corrimãos. Tentativas fora desse alinhamento ficaram registradas
+como navegação, sem diagnóstico de falha de física. Nenhum código ou pin mudou.
+
+Um processo novo repetiu Load → segunda luta concluída → entrada do Palácio
+sem snapshots: 42.681 frames, 209.788.868.562 ciclos, Metal 1×, exit 0 e
+parada pelo limite. Os ciclos coincidiram com a rota assistida. Continuações
+de dois frames dos estados finais produziram imagens byte a byte idênticas
+nos frames 42.681/42.682. Os 397,49 s com captura não são benchmark ou
+comparação independente de timing; não houve nova escuta de áudio.
+
+O próprio jogo gravou Rhodes Palace no slot 2 vazio da cópia privada, mostrou
+Save Complete e um boot novo sem quick state carregou o ponto pelo menu:
+Spartan (Normal), 0:23:25. Outro boot novo retomou o slot 1 Rhodes Bathhouse,
+0:09:59. O card manteve seu hash nos dois carregamentos, e o card persistente
+normal continuou intacto. O segundo ciclo salvar → fechar → reabrir → carregar
+passou; não equivale à campanha completa.
+
+Dois diagnósticos SIO2 confirmaram pressão FF em L2 e sticks neutros; centrar
+explicitamente o stick direito não mudou a captura final. Magias antes
+perdidas correspondiam ao momento de recuperação/animação e ao uso de Círculo
+fora da magia, sem necessidade de mudar mapeamento.
+
+O replay maior de 27.451 frames foi preparado para o PCSX2 v2.8.2 instalado,
+mas o Mac bloqueado impediu abri-lo. Não começou; o supervisor encerrou por
+parada solicitada aos 154,70 s, exit 0. Isso não valida gameplay. M3 permanece
+aberto: controle substituto, timing independente, fidelidade em movimento,
+sessões longas, reverb SPU2 e campanha continuam pendentes.
+[Evidência sanitizada](evidence/gow2-save-cycle.json), [escopo M3](gow2-m3.md).
+
+### Consolidação M3 e início de M4 — 10/11
+
+A rota de Rhodes Palace passou pelo puzzle das duas placas de pressão,
+elevador, olho do Colosso, cinematic de Zeus, subida, passarela e janela
+até a entrada das vigas de Eastern Ramparts. Em um boot novo, sem snapshots,
+35.421 frames encerraram em 174.104.558.266 ciclos, Metal 1×, limite de frames,
+exit 0. A captura 35.400 e os ciclos finais coincidiram com a rota assistida;
+o card ficou intacto. As tentativas de equilíbrio/quedas e combate inferior
+foram registradas; terceiro save ainda não alcançado. Não houve patch do jogo.
+
+O PCSX2 v2.8.2 existente processou o replay de 27.451 frames: pausa automática
+final e modo de gravação constam do log. Capturas durante o replay mostraram
+gameplay; não houve captura final ou alinhamento numérico. A sessão encerrou
+aos 900,49 s pelo prazo do supervisor, exit 0. O arquivo ganhou 36 bytes após
+o prefixo original intacto. [Escopo M3](gow2-m3.md).
+
+Por pedido do usuário, M4 começou mantendo a homologação integral de M3 aberta.
+O usuário continua sem controle substituto. A CLI Rust agora reproduz a
+preparação separada de GoW I: base PS2Recomp/KIexster fixada, 40 patches em
+ordem, fonte GS upstream inalterado e probe Mach-O ARM64. O próprio contexto
+falhou com `EGL unavailable (libEGL.so.1)`; o Mac retornou OpenGL 4.1/GLSL 4.10,
+enquanto o backend exige GLSL 4.30. O comando retorna erro e grava relatório,
+sem criar receipt de build do jogo. A ISO SCUS_973.99 foi inspecionada somente
+para leitura; não houve geração de código comercial. [Gate M4](gow1-m4.md).
+
+Checks normais e nativos passaram, incluindo onze testes Rust, quatorze
+Python, regressões EE/VU e a integração sintética com comparação real Metal.
+Os saves e o runner C17 de GoW II não foram alterados.
+
+### GoW I na base comum — direção corrigida em 10/11
+
+O usuário esclareceu que GoW I deve reutilizar PS2 Web Recomp → wgpu → Metal,
+a mesma base de GoW II. O manifest passou a usar o adaptador já existente;
+`probe-runtime`, seu módulo e os pins de build PS2Recomp/KIexster foram
+retirados. A evidência anterior permanece histórica, sem importar ABI,
+renderer, overrides ou código gerado da outra referência.
+
+O primeiro build gerou 103 unidades EE e 316 entradas VU. Após 167 capturas
+adicionais, `compile-vu gow1` ampliou para 500 entradas, com 99 destinos de
+salto. O runner ARM64 final tem 137 unidades C++. Um boot novo de 9.001
+frames encerrou pelo limite em 44.244.916.327 ciclos, exit 0, Metal 1×;
+menu, cinematic e gameplay inicial no navio foram conferidos nas capturas.
+O estado privado de 9.000 retomou por dois frames para inspeção. Não houve
+patch ou reconstrução da lógica do jogo. As falhas iniciais do harness e
+a execução sem GPU foram registradas e excluídas das alegações visuais.
+
+A CLI verificou e iniciou GoW I por dois frames. Dez testes Rust, quatorze
+Python, fmt e Clippy passaram. O executável C17 e o card normal de GoW II
+mantiveram seus hashes. A pedido do usuário, uma janela GoW I foi aberta
+sem captura, com áudio e input ao vivo. Escuta, saves reais, controle físico,
+desempenho sustentado, timing, fidelidade e campanha continuam pendentes.
+[Resultado e limites](gow1-m4.md), [evidência](evidence/gow1-shared-runtime.json).

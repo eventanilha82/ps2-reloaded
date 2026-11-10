@@ -47,3 +47,32 @@ This compares AOT with the same runtime's interpreter, which may share bugs.
 It does not certify other scenes or replace PS2/PCSX2. Results:
 [gow2-vu-check.json](../evidence/gow2-vu-check.json). Memory, snapshots and
 game-derived code stay under ignored `.work/`.
+
+## First real reference input replay — November 9
+
+The existing PCSX2 v2.8.2 accepted an original format-1 `.p2m2` input recording
+with 361 declared frames. Relative commands match the native Bathhouse
+traversal: left for 75 frames, jump, R1 and jump to release the hook. Both
+runtimes reached the opposite platform. Reference playback paused at the end
+and the application later shut down normally through its UI, exit 0.
+
+The game location matches, but each runtime uses its own snapshot and initial
+states were not numerically aligned. The final reference capture required a
+resumed VSYNC after playback; the file had entered recording mode and was
+archived before restoring the original input. Do not treat this image as
+an exact-frame match to the native capture. This checks the short sequence
+and destination qualitatively, not timing, EE/FPU/memory states, full physics
+or visual fidelity. Cards, recordings, snapshots and images remain private.
+[Metadata](../evidence/gow2-save-cycle.json):
+`reference_interoperability.traversal_replay`.
+
+## Longer installed-reference replay — November 10
+
+PCSX2 v2.8.2 processed all 27,451 declared frames. The log confirmed automatic
+final pause and recording mode; captures during playback showed gameplay.
+No final capture or numerical initial-state alignment was obtained. The
+supervisor ended the session at 900.49 seconds, exit 0. The recording gained
+a trailing 36-byte record after its unchanged original header/prefix. This
+exercises the longer replay path without establishing timing, full physics
+or destination equivalence. [Metadata](../evidence/gow2-save-cycle.json),
+`extended_reference_replay`.

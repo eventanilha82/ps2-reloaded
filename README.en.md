@@ -8,12 +8,21 @@ The first implementation uses native **PS2 Web Recomp** and the portable
 The name references Matrix Reloaded; RE also evokes reverse engineering.
 Repository and CLI name: **ps2-reloaded**.
 
-**Current status:** God of War II SCUS_974.81 reached menus, introduction and
-short combat in the first arena as native ARM64 code through SDL2/wgpu/Metal.
+**Current status:** God of War II SCUS_974.81 completed two Colossus encounters
+and reached the Eastern Ramparts beam entrance as native ARM64 code through
+SDL2/wgpu/Metal. Fresh menu boots loaded the Bathhouse and Palace saves; the
+launcher's normal persistent card remains preserved.
 After expanding AOT VU coverage, the user reported 60 FPS and apparently good
 audio, up from 20 FPS with broken audio. The latest short combat and cinematic
 tests had no detected PCM underruns. Full campaign, timing, listening quality
-and the game's save-point cycle remain unverified. The GoW I adapter is pending.
+and later save points remain unverified. GoW I now uses the same
+PS2 Web Recomp → wgpu → Metal base. Its ARM64 build ran the menu, cinematic
+and initial ship gameplay; audio, saves and campaign require title-specific
+validation under [M4](docs/en/gow1-m4.md).
+
+For GoW I, pass its ISO to the same `build` command, then use `verify gow1`
+and `run gow1`. Both titles share the runtime while keeping separate generated
+code and saves. The former OpenGL-reference `probe-runtime` was removed.
 
 Rust coordinates identification, private builds, existing tools, integrity,
 logs and persistent save locations. Gameplay logic is not reconstructed.
@@ -63,7 +72,7 @@ revision is marked certified. Unknown titles can be inspected but are refused
 for building. No commercial hashes or patches are invented.
 
 `build` reuses upstream discovery of indirect calls, modules, overlays and VU
-microprograms. GoW II explores 12,000 frames per round, at most eight rounds;
+microprograms. Both titles explore 12,000 frames per round, at most eight rounds;
 `--frames` changes the exploration limit, not the game clock. Discovery can
 still stop at missing code. A completed build means compiled, not compatible.
 
@@ -108,6 +117,7 @@ uses wider intermediates; SDL transport uses a bounded SPSC ring and transient
 ramps. On macOS, the existing GS/Metal consumer runs separately from SDL UI;
 Timeout/Occluded acquisition preserves the surface. See
 [AA1/audio](docs/en/aa1-audio-research.md) and [cadence](docs/en/native-cadence.md).
+Texture-sampling precision has a [matched independent 1× reference](docs/en/gs-texture-filter.md).
 
 ## Local files and saves
 
@@ -136,9 +146,23 @@ spaces, accents and apostrophes in paths. It uses no commercial game inputs.
 
 Tests cover EE outputs, nonreturning Exit, integrity refusal, save preservation,
 incremental VU, AA1/reference geometry, queue wakeups, input, mixer, SDL audio
-and render ownership. The optional PCSX2 oracle runs separately on synthetic
+and render ownership. Twenty scripted-input checks exercise composition and release through SIO2. The optional PCSX2 oracle runs separately on synthetic
 inputs; no PCSX2 code is linked into the product. Full differential replay
 against PCSX2/PS2 hardware remains pending.
+
+Eight additional real-SIO2/filesystem cases cover card persistence, reopening,
+partial writes, retry and shutdown. See [memory cards](docs/en/memory-cards.md);
+the actual game save-point cycle is a separate validation.
+The smooth-presentation experiment was withdrawn; refresh restores the
+original blit over older staging too. Two-circuit PCRTC composition has 31
+explicit CPU cases and 547 CPU/Metal cases at each of 1×/2×/3×, including
+fixed-function hardware blending references. Texture sampling compares 4,096
+RGBA UV/STQ values from engine screenshots of the already-installed PCSX2
+on CPU and, with Metal, at all three scales. Points and full-coverage AA1
+interiors exercise both samplers. No additional PCSX2 is installed or
+linked into the product. See [GS composition](docs/en/gs-pcrtc.md),
+[texture precision](docs/en/gs-texture-filter.md) and the
+[presentation history](docs/en/font-presentation.md).
 
 Use focused Conventional Commits, branches named `codex/...` and pull requests
 into `main`. The workflow and checks are described in [CONTRIBUTING](CONTRIBUTING.md).
@@ -146,6 +170,8 @@ Hosted CI checks Rust/CLI, documentation and repository hygiene; it does not
 certify native game execution. There is no automatic release publication.
 
 ## Evidence, limitations and credits
+
+[Master-plan checklist](docs/en/master-plan.md): delivered, partial and pending milestones.
 
 [English documentation](docs/en/README.md) · [Portuguese documentation](docs/README.md)
 · [compatibility](docs/en/compatibility.md) · [progress](docs/en/progress.md).

@@ -6,9 +6,11 @@
 
 O menor caminho verificável para GoW II em Apple Silicon é **reutilizar o
 recompilador e o runtime do PS2 Web Recomp**, com o núcleo portátil do REA
-Launcher SDK na CLI Rust. PS2Recomp e KIexster ficam em um adaptador distinto
-para GoW I. Seus modelos de CPU, geração de código, hardware e overrides não
-são intercambiáveis. Não vamos criar um compilador ou renderizador novo.
+Launcher SDK na CLI Rust. Em 10/11 o usuário determinou usar essa mesma base
+para GoW I, com recompilação própria de EE/VU e saves separados. A escolha
+inicial de um adaptador PS2Recomp/KIexster foi substituída: eles permanecem
+referências, sem importar ABI, renderer ou overrides. Não vamos criar um
+compilador ou renderizador novo.
 
 Esta decisão precedeu a implementação do adaptador. O build inicial ARM64
 de `eerecomp`, `vurecomp` e `ps2runtime` com Apple Clang 21 está nos logs
@@ -33,14 +35,14 @@ consultadas e decisões de reuso. Não substituem a validação local do runtime
 |---|---|---|---|
 | Launcher | REA Launcher SDK | REUSE/ADAPT | `crates/rea-launcher` só depende de sha2 por padrão; hashing, escrita atômica, paths, locks e logs portáteis. Usar o núcleo, sem Win32/egui. |
 | Recompiler GoW II | PS2 Web Recomp | REUSE | `recomp/{analysis,codegen,r5900,elf}.cpp`; já alimenta o runtime e seus testes sintéticos. |
-| Recompiler GoW I | PS2Recomp | ADAPT, posterior | `ps2xRecomp/src/lib`, modelo SSE e runtime próprios; não substitui diretamente o compilador do outro projeto. |
+| Recompiler GoW I | PS2 Web Recomp | REUSE | Mesmo `eerecomp` e pipeline de descoberta de GoW II; recompilar o ELF de GoW I no ABI desta base. |
 | Native runtime GoW II | PS2 Web Recomp | REUSE/ADAPT | `CMakeLists.txt`, `host/main.cpp`, `host/window.cpp`: executável nativo, SDL2, wgpu-native estático, frameworks Metal no Apple. |
-| GoW I | KIexster/Waffle565 | ADAPT, posterior | KIexster fixa PS2Recomp em `c5a9d02573410a2085a4b4b831b0b68ba3515440` e aplica patches em ordem; não usar HEAD como substituto. |
-| Gráficos | Runtime existente | REUSE | GS, rasterizador e WGSL existentes; SDL_Metal_CreateView no host Apple. |
+| GoW I | KIexster/Waffle565 | REFERENCE | Fontes e diagnóstico histórico preservados; o usuário escolheu PS2 Web Recomp para a integração. |
+| Gráficos | Runtime existente | REUSE/ADAPT | GS, rasterizador e WGSL existentes; AA1 geral C6, composição PCRTC C15 e precisão dos pesos de textura C16. Implementações próprias no runtime existente; rascunhos C6/C15/C16 em [CONTRIBUTIONS](CONTRIBUTIONS.md). Ver [composição](gs-pcrtc.md) e [sampler](gs-texture-filter.md). |
 | Áudio | Runtime existente | REUSE | IOP/SPU2 e callback SDL existentes, sem novo mixer. |
-| Input | Runtime existente | REUSE | Parser de input para testes e backend SDL no runner. |
-| Saves | Runtime + SDK | REUSE/ADAPT | `--memcard` no runner; caminhos persistentes por jogo/revisão no adaptador. Não sobrescrever saves em rebuilds. |
-| Testes referenciais | PCSX2 | REFERENCE | Comparação futura de estados; não é dependência do executável final. |
+| Input | Runtime existente | REUSE/ADAPT | Backend SDL e parser existentes; C14 prioriza o controle conectado, C17 compõe os analógicos nos scripts e libera a entrada ao fim. Rascunhos C14/C17 em [CONTRIBUTIONS](CONTRIBUTIONS.md); [testes](input.md). |
+| Saves | Runtime + SDK | REUSE/ADAPT | `--memcard` e caminhos persistentes por jogo/revisão; C12 segue o contrato fsx do SDK para commit completo, retry e shutdown. Oito casos sintéticos e primeiro ciclo real GoW II salvar/carregar em processo novo passaram; demais pontos pendentes. Ver [memory-cards.md](memory-cards.md). |
+| Testes referenciais | PCSX2 | REFERENCE | Fixture AA1 independente e capturas pós-composição do v2.8.2 já instalado; 4.096 valores UV/STQ próprios. Sem nova instalação ou dependência do executável final. Replay completo/campanha continuam pendentes. |
 | Análise | morluto/rea + Ghidra | REUSE como ferramenta | CLI/MCP com integração Codex e bridge Ghidra/MIPS; sem alterar MCP global nem instalar tudo antes de existir um problema concreto. |
 | Identidade da ISO e bridge de processo | Adaptador Rust | IMPLEMENT | Cola necessária entre SDK, manifest TOML e comandos existentes. |
 | MIPS→LLVM próprio / Metal próprio | Implementação nova | DISCARD | Duplicariam componentes já encontrados, sem evidência de necessidade. |
@@ -178,3 +180,48 @@ O macOS também encerrou CMake com `Taskgated Invalid Signature` (relatório
 verificação em disco. A cópia local foi desvinculada de eventuais hard links,
 guardada em backup e assinada ad hoc. O bootstrap reproduz essa normalização
 em `.tools`; não usa certificado de distribuição ou muda ferramentas globais.
+
+## Revisão complementar de M3 — 9/11/2026
+
+O primeiro ciclo real de save e a revisão selecionada da referência MIT
+`exoteric33/ps2-native-recomp` estão registrados em [gow2-m3.md](gow2-m3.md)
+e [additional-upstreams.md](additional-upstreams.md). O relato upstream de
+campanha não substitui teste local. Reverb ausente na base fixada e overflow
+sintético no caminho da referência exigem investigação própria; nenhum
+runtime/pin foi trocado ou código importado nesta rodada.
+
+## Início M4 e bloqueio de plataforma — 10/11/2026
+
+Registro histórico da referência descartada como caminho de integração;
+a decisão posterior de usar PS2 Web para os dois jogos está ao fim desta página.
+
+
+A base separada PS2Recomp `c5a9d025...` e KIexster `2d3c91dc...` agora está
+fixada em `third_party/pins.toml`. A CLI Rust prepara a pilha de 40 patches
+sem executar PowerShell e compila apenas o contexto GS upstream inalterado.
+Seu próprio código retornou EGL de Linux indisponível no Mac; CGL retornou
+OpenGL 4.1/GLSL 4.10, abaixo dos shaders 4.30 usados nesse backend. O gate
+registrado em [gow1-m4.md](gow1-m4.md) não constitui runner ou gameplay.
+A preparação da pilha não aprova todos os overrides/ajustes de relógio para
+futura integração; eles permanecem sujeitos à preservação da lógica original.
+
+O fonte GS compilado mantém notice GPL-3.0 e origem LightVelox `ac9efa070638ad3b3accd284de6f898d5ab271d1`.
+O [README atual do Waffle](https://github.com/Waffle565/God-Of-War-Native-Port#credits-and-license)
+explicita que sua branch runtime mantém GPL-3.0. Não foi importado outro
+renderer ou código GPL para o binário GoW II/CLI. [Licenças](../THIRD_PARTY.md).
+
+## Direção corrigida pelo usuário — 10/11/2026
+
+GoW I deve usar **PS2 Web Recomp → wgpu → Metal**, aproveitando a base
+que funcionou com GoW II. O pedido substitui a escolha anterior de
+PS2Recomp/KIexster e a investigação de camadas OpenGL. Não há mistura de
+ABIs: o próprio `eerecomp` escolhido traduz novamente o ELF original de GoW I.
+O `port.sh`, as correções gerais e o renderer são compartilhados; código
+recompilado, receipts e saves ficam por jogo. O probe OpenGL e seus pins
+foram retirados da integração, mantendo a evidência histórica.
+
+O README atual de [exoteric33/ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp)
+relata GoW I entre os títulos que executaram nessa família PS2 Web. É uma
+pista de viabilidade, não validação local nem motivo para trocar o pin.
+A primeira execução local na base fixada já compilou e percorreu 3.600
+frames em Metal, sem importar código da referência. [Resultado M4](gow1-m4.md).

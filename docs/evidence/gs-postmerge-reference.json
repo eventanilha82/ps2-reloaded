@@ -1,0 +1,247 @@
+{
+  "format": 1,
+  "date": "2026-11-07",
+  "reference": "existing official PCSX2 v2.8.2, SW rasterizer and Metal composition, Rosetta x86_64",
+  "existing_application_reused": true,
+  "new_pcsx2_installed_or_compiled": false,
+  "reference_executable_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
+  "capture_method": "Tools > Save Single Frame GS Dump; PNG from SaveSnapshotToMemory after Merge/Interlace, uncorrected internal resolution",
+  "desktop_capture_used": false,
+  "reference_dimensions": [
+    512,
+    448
+  ],
+  "settings": {
+    "Renderer": 13,
+    "upscale_multiplier": 1,
+    "pcrtc_antiblur": false,
+    "pcrtc_offsets": false,
+    "pcrtc_overscan": false,
+    "ScreenshotSize": 2,
+    "ScreenshotFormat": 0
+  },
+  "calibration": {
+    "original_synthetic": true,
+    "pmode": "0x8023",
+    "expected_rgb": [
+      128,
+      0,
+      127
+    ],
+    "actual_rgb": [
+      128,
+      0,
+      127
+    ],
+    "matched_visible_pixels": 285824,
+    "black_margin_pixels": 896,
+    "dimensions": [
+      640,
+      448
+    ],
+    "screen_offsets_enabled": true,
+    "scope": "composition color, not native-viewport equality"
+  },
+  "held_frame": {
+    "source_sha256": "5d5d50af23a305ba06182d4c50798d18659445fddc1895d59d6980b17f8c2708",
+    "field_index": 1,
+    "original_prefix_bytes": 27846146,
+    "original_prefix_sha256": "8699dc1448b069f752f5d50e2097def5b13770829d93704d625059eeb133c199",
+    "original_prefix_unchanged": true,
+    "hold_fields": 3000,
+    "hold_contains_draw_commands": false,
+    "hold_alternates_csr_field": true,
+    "bytes": 52431146
+  },
+  "commercial_scene": {
+    "title": "God of War II",
+    "serial": "SCUS_974.81",
+    "runtime_capture_frame": 9902,
+    "snapshot_frame": 9900,
+    "gs_field_index": 1,
+    "original_four_field_read_registers_constant": true,
+    "both_circuit_dby": [
+      1,
+      0
+    ],
+    "INT": 1,
+    "FFMD": 0,
+    "pcsx2_booted_game": false
+  },
+  "deinterlacing": {
+    "off": 1,
+    "automatic": 0,
+    "off_reference_png_sha256": "4ad650819084355003a4484484a8fd3fcf5e3d5b9d0b9e8b8cf1bdb93807bc43",
+    "automatic_reference_png_sha256": "4ad650819084355003a4484484a8fd3fcf5e3d5b9d0b9e8b8cf1bdb93807bc43",
+    "identical": true,
+    "mean_abs_channel_difference": 0.0,
+    "max": 0,
+    "different_pixels": 0
+  },
+  "stages": {
+    "C12_before_composition": {
+      "all": {
+        "mean_abs_channel_error": 5.763804117838542,
+        "rms": 9.026527103896862,
+        "different_over_2": 185928,
+        "max": 131,
+        "pixels": 229376
+      },
+      "tutorial": {
+        "mean_abs_channel_error": 5.4576370944588,
+        "rms": 10.923766191891051,
+        "different_over_2": 13044,
+        "max": 117,
+        "pixels": 23220
+      },
+      "font": {
+        "mean_abs_channel_error": 6.075613454645713,
+        "rms": 11.83271296967748,
+        "different_over_2": 11082,
+        "max": 117,
+        "pixels": 19344
+      }
+    },
+    "C15_composition": {
+      "all": {
+        "mean_abs_channel_error": 4.186661493210566,
+        "rms": 4.833791877029385,
+        "different_over_2": 170032,
+        "max": 111,
+        "pixels": 229376
+      },
+      "tutorial": {
+        "mean_abs_channel_error": 1.6056991099626758,
+        "rms": 1.9826008896606073,
+        "different_over_2": 6836,
+        "max": 63,
+        "pixels": 23220
+      },
+      "font": {
+        "mean_abs_channel_error": 1.5358250620347396,
+        "rms": 1.9667548100980554,
+        "different_over_2": 5397,
+        "max": 63,
+        "pixels": 19344
+      }
+    },
+    "C16_private_shader_candidate": {
+      "all": {
+        "mean_abs_channel_error": 0.44747343517485116,
+        "rms": 0.769002775841695,
+        "different_over_2": 1576,
+        "max": 32,
+        "pixels": 229376
+      },
+      "tutorial": {
+        "mean_abs_channel_error": 0.12460522538041918,
+        "rms": 0.43967074570432146,
+        "different_over_2": 24,
+        "max": 32,
+        "pixels": 23220
+      },
+      "font": {
+        "mean_abs_channel_error": 0.11915839536807278,
+        "rms": 0.44903244325758584,
+        "different_over_2": 24,
+        "max": 32,
+        "pixels": 19344
+      }
+    },
+    "C16_canonical": {
+      "all": {
+        "mean_abs_channel_error": 0.44747343517485116,
+        "rms": 0.769002775841695,
+        "different_over_2": 1576,
+        "max": 32,
+        "pixels": 229376
+      },
+      "tutorial": {
+        "mean_abs_channel_error": 0.12460522538041918,
+        "rms": 0.43967074570432146,
+        "different_over_2": 24,
+        "max": 32,
+        "pixels": 23220
+      },
+      "font": {
+        "mean_abs_channel_error": 0.11915839536807278,
+        "rms": 0.44903244325758584,
+        "different_over_2": 24,
+        "max": 32,
+        "pixels": 19344
+      }
+    }
+  },
+  "roi": {
+    "tutorial": [
+      128,
+      309,
+      386,
+      399
+    ],
+    "font": [
+      132,
+      311,
+      380,
+      389
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2/Config.h",
+      "bytes": 42648,
+      "sha256": "e2cda66f55be4108b8a26000e5653622da7880642fbc1384f348269dd4521f0b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2/Pcsx2Config.cpp",
+      "bytes": 73738,
+      "sha256": "e5c740c30e3f09fbd3d396b0598dadf0e57ee89386931d00fc82e0c1c6fc6c57"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2/GSDumpReplayer.cpp",
+      "bytes": 10349,
+      "sha256": "0f0b7e6b5093451261eb9dc2ae66f270af3019918fe8acafbab4e0f1c8f2c663"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2/GS/Renderers/Common/GSRenderer.cpp",
+      "bytes": 40289,
+      "sha256": "5774e19a40b68e0f5c661852ce76ce53181bdb6474fd33a579254e95c1cd0251"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2/GS/GSState.cpp",
+      "bytes": 237996,
+      "sha256": "ceb0e05484e7ee3e2dc7130c794019f99a6bb04a8548116a08aa29f8916ed20e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2-qt/QtHost.cpp",
+      "bytes": 75905,
+      "sha256": "d4619812da7f7e2b1bdb8273e8915b9f1c78e913010d9da9658180f2e37bebd8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2-gsrunner/Main.cpp",
+      "bytes": 39667,
+      "sha256": "f8a992ecb68dd5305355ce4f417bf2b1c6a7a0b9287ad1cb4c9981527fe55cf6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2/GS/Renderers/SW/GSDrawScanline.cpp",
+      "bytes": 44040,
+      "sha256": "6cd1d964d53d1ab2bac167ca8964dc938f015caa0af09151b3e776681441bba6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/v2.8.2/pcsx2/GS/GSVector4i.h",
+      "bytes": 65555,
+      "sha256": "f469fab789fd335e9544149eccd00bb20ab4e39566d1ca1df573fa2cdf049992"
+    }
+  ],
+  "limitations": [
+    "one held frame, not moving replay or hardware PS2",
+    "screen offsets disabled to align internal grid; full CRT canvas/timing unverified",
+    "interlacing FFMD=1 and temporal transitions unverified",
+    "remaining raster/color/coverage differences",
+    "not a campaign or save-point check"
+  ],
+  "rejected_probe": "Initial macOS data subdirectory placement caused exit before dump loading; fixed in isolated config, no result inferred from it.",
+  "canonical_runner_sha256": "bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32",
+  "canonical_capture_ppm_sha256": "1148620a8cb96543adfecb2e3dcd67800761d11cec4cd2ff7f331ad788364f6f",
+  "canonical_capture_matches_private_candidate": true
+}

@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-10",
+  "game_id": "gow1",
+  "boot_id": "SCUS_973.99",
+  "host_os": "macos",
+  "host_version": "27.2",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "decision": "Both God of War games use PS2 Web Recomp, wgpu-native and Metal on macOS. PS2Recomp/KIexster is reference-only.",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "runner_sha256": "2a470ab3c652582e027b378fbabb0c0120ec1570fe1a084459eea2d8feba0339",
+  "revision_status": "fingerprinted-unverified",
+  "generated_units": 137,
+  "ee_units": 103,
+  "vu_entries_initial": 316,
+  "vu_entries_current": 500,
+  "vu_jump_targets_current": 99,
+  "new_recordings_compiled": 167,
+  "initial_exploration": {
+    "frames": 3600,
+    "cycles": 17697828787,
+    "halt_reason": "frame limit reached",
+    "gpu": "Apple M4",
+    "new_ee_entry_points": 0
+  },
+  "extended_cold_run": {
+    "frames": 9001,
+    "cycles": 44244916327,
+    "halt_reason": "frame limit reached",
+    "returncode": 0,
+    "supervisor_stop": "runner exit",
+    "wall_seconds": 76.9198051669955,
+    "window": false,
+    "frame_capture_every": 1200,
+    "internal_scale": 1,
+    "audio_listening": false,
+    "is_performance_benchmark": false,
+    "snapshot_saved_at": 9000
+  },
+  "cli_run": {
+    "frames": 2,
+    "cycles": 11796487,
+    "halt_reason": "frame limit reached",
+    "gpu": "Apple M4",
+    "uses_normal_per_title_save_directory": true
+  },
+  "observed": {
+    "menu": "New Game selected; frame 600",
+    "cinematic": "Opening sequence; frame 3600",
+    "gameplay": "Kratos, enemies, combat and HUD on the opening ship; frame 6000",
+    "actual_game_save_load": false,
+    "physical_input": false,
+    "audio_quality": false,
+    "independent_fidelity_timing": false,
+    "campaign": false
+  },
+  "captures_sha256": {
+    "frame_01200.ppm": "b08c976770cc0328ac348130545135db1e5845fd00d709df1772bfa26245b0f6",
+    "frame_02400.ppm": "eff4e20a45adf7e4ef54c908bf2578bd4eec720fa0f37d9a8a024bca55722d61",
+    "frame_03600.ppm": "7edfa6f4d00bd9d49b055efa2572446739d304e0d6c0173391d46da6546148be",
+    "frame_04800.ppm": "bb853134c33e964dae4b7ca96898ea80528e69e0e38ff62a25230e4c99080c10",
+    "frame_06000.ppm": "54a13c9ca9f1094a86f36c08d7b5929d69a670fdd213902e724a13c2ad7e603c",
+    "frame_07200.ppm": "79ce7284e8892efea44680f71ef282e21481e2f5e83bc6e61990f4f12eded717",
+    "frame_08400.ppm": "60f6b6c0ca66de67f62b5d902555298063efd4d750a565cae1ee2d0f1af46e05"
+  },
+  "gow2_preservation": {
+    "gow2_runner_sha256": "faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0",
+    "gow2_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+    "runner_matches_receipt": true,
+    "card_matches_prior_session": true
+  },
+  "excluded_attempts": [
+    "Restricted initial execution had no GPU adapter and was interrupted; excluded from Metal/gameplay claims.",
+    "First snapshot argument was invalid and returned usage.",
+    "9000-frame run completed at its frame limit, but its capture directory was missing and snapshot was requested at the halt boundary; no visual or snapshot claim from that attempt.",
+    "Inspection of the absent snapshot failed; the corrected 9001-frame cold run supplied captures and the snapshot."
+  ],
+  "limits": [
+    "No commercial inputs, generated code, cards, memory states or game images are published.",
+    "Metal gameplay is observed initial coverage, not campaign completion.",
+    "No claim of Windows/Linux game validation, sustained 60 FPS, complete graphics, audio quality, physical input or native game save/load for GoW I."
+  ]
+}

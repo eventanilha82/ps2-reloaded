@@ -37,6 +37,12 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.run_cli("run", "gow2", "--frames", "no").returncode, 2)
         self.assertEqual(self.run_cli("inspect").returncode, 2)
 
+    def test_retired_reference_probe_does_not_open_a_window(self):
+        result = self.run_cli("--state-dir", self.work / "state", "probe-runtime", "gow2")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unrecognized subcommand", result.stderr)
+        self.assertFalse((self.work / "state").exists())
+
     def test_inspect_fingerprints_but_does_not_claim_compatibility(self):
         iso = make_iso(self.work / "My Image.ISO", boot="SCUS_974.81")
         digest = hashlib.sha256(iso.read_bytes()).hexdigest()
@@ -58,11 +64,18 @@ class CliTests(unittest.TestCase):
         self.assertIn("Unknown boot id SMOK_000.00", result.stderr)
         self.assertIn(hashlib.sha256(iso.read_bytes()).hexdigest(), result.stderr)
 
-    def test_gow1_refuses_an_unimplemented_adapter(self):
+    def test_gow1_is_recognized_without_claiming_compatibility(self):
         iso = make_iso(self.work / "gow1-fixture.iso", boot="SCUS_973.99")
-        result = self.run_cli("build", iso)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("adapter is not implemented", result.stderr)
+        digest = hashlib.sha256(iso.read_bytes()).hexdigest()
+        iso.chmod(0o444)
+        result = self.run_cli("inspect", iso)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        inspected = json.loads(result.stdout)
+        self.assertEqual(inspected["game_id"], "gow1")
+        self.assertEqual(inspected["revision_status"], "fingerprinted-unverified")
+        self.assertEqual(inspected["sha256"], digest)
+        self.assertEqual(hashlib.sha256(iso.read_bytes()).hexdigest(), digest)
+        self.assertEqual(list(self.work.iterdir()), [iso])
 
     def test_missing_build_and_unsafe_id(self):
         self.assertIn("No build", self.run_cli("verify", "missing-fixture").stderr)

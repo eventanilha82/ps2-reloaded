@@ -2,7 +2,17 @@
 [gs-aa1] 15 cases passed; GPU comparison: passed (color tolerance 1, exact depth/coverage)
 [gpu] Apple M4 ()
 [gs-surface] 15 cases passed: transient acquisition preserves surface, pending color/Z work completes
+[gpu] Apple M4 ()
+[gs-presentation] 7 cases passed: native identity, integer/fractional scaling, downscale and clamp against hardware linear sampler
 [gs-queue] 18 cases passed: idle wakeups, payloads, timeout, generic wait/notify
+[memory-card] persist passed: original synthetic card and real SIO2/filesystem
+[memory-card] reopen passed: original synthetic card and real SIO2/filesystem
+[memory-card] retry passed: original synthetic card and real SIO2/filesystem
+[memory-card] partial passed: original synthetic card and real SIO2/filesystem
+[memory-card] hardlink passed: original synthetic card and real SIO2/filesystem
+[memory-card] shutdown passed: original synthetic card and real SIO2/filesystem
+[memory-card] shutdown-failure passed: reported failure and preserved old card
+[memory-card] truncated passed: original synthetic card and real SIO2/filesystem
 [window-input] 16 cases passed: keyboard/gamepad -> SIO2 bytes
 [gs] 0 primitives drawn, register writes:
 [gs-stats] passed: request waits for prior render work and completes on the render thread
@@ -13,19 +23,19 @@
 [audio-output] written=4800 consumed=4800 callbacks=20 underruns=0 concealed_frames=0 refill_callbacks=0 write_stalls=0 peak_frames=4800 queued_frames=0
 [audio-sdl] passed: paused prefill, actual callback, all 4800 PCM frames drained, no underrun/drop
 [macos-pool] scoped lifetime passed: destroyed=2 before worker exit
-{"work": "${PROJECT}/.work/gs-smoke/1793905095710877000", "game_code_linked": false, "gpu_required": true, "result": "passed"}
-{"work": "${PROJECT}/.work/gs-reference/1793905106645762000", "cases": 28800, "gpu": false, "scale": 1, "bad_pixels": 0}
-{"work": "${PROJECT}/.work/gs-reference/1793905113663918000", "cases": 1800, "gpu": true, "scale": 1, "bad_pixels": 0}
-Building Synthetic EE fixture. Log: ${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1793905087745414000/build.log
+{"work": "${PROJECT}/.work/gs-smoke/1793914853134356000", "game_code_linked": false, "gpu_required": true, "result": "passed"}
+{"work": "${PROJECT}/.work/gs-reference/1793914869442648000", "cases": 28800, "gpu": false, "scale": 1, "bad_pixels": 0}
+{"work": "${PROJECT}/.work/gs-reference/1793914875735959000", "cases": 1800, "gpu": true, "scale": 1, "bad_pixels": 0}
+Building Synthetic EE fixture. Log: ${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1793914541338013000/build.log
 smoke: hashes and native architecture verified; revision status: fingerprinted-unverified. Gameplay is not certified.
-Running smoke. Log: ${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/logs/smoke-1793905120125548000.log
-Process exited. Log: ${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/logs/smoke-1793905120125548000.log
-Refreshing native runtime for smoke; reusing EE/VU code. Log: ${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/runtime-builds/smoke-1793905120632399000/refresh.log
-${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/runtime-builds/smoke-1793905120632399000/ps2run.signed: replacing existing signature
-Running smoke. Log: ${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/logs/smoke-1793905121781297000.log
-Running smoke. Log: ${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/logs/smoke-1793905122491506000.log
-${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/vu-builds/smoke-1793905123635831000/vurecomp: replacing existing signature
-Compiling 1 recorded VU programs. Log: ${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/vu-builds/smoke-1793905123635831000/compile.log
-${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/vu-builds/smoke-1793905123635831000/ps2run.signed: replacing existing signature
-Running smoke. Log: ${PROJECT}/.work/smoke d'Ação 1793905087382135000/project/.work/ps2recomp/logs/smoke-1793905125520936000.log
+Running smoke. Log: ${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/logs/smoke-1793914882952446000.log
+Process exited. Log: ${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/logs/smoke-1793914882952446000.log
+Refreshing native runtime for smoke; reusing EE/VU code. Log: ${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/runtime-builds/smoke-1793914883392350000/refresh.log
+${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/runtime-builds/smoke-1793914883392350000/ps2run.signed: replacing existing signature
+Running smoke. Log: ${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/logs/smoke-1793914884375505000.log
+Running smoke. Log: ${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/logs/smoke-1793914885078858000.log
+${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/vu-builds/smoke-1793914886230785000/vurecomp: replacing existing signature
+Compiling 1 recorded VU programs. Log: ${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/vu-builds/smoke-1793914886230785000/compile.log
+${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/vu-builds/smoke-1793914886230785000/ps2run.signed: replacing existing signature
+Running smoke. Log: ${PROJECT}/.work/smoke d'Ação 1793914541253027000/project/.work/ps2recomp/logs/smoke-1793914888050727000.log
 PASS: synthetic MIPS -> existing recompiler -> native runtime; architectural outputs match explicit expectations.

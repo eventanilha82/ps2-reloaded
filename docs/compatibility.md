@@ -2,27 +2,35 @@
 
 **Português (Brasil)** · [English](en/compatibility.md)
 
-Sessões de 2026-11-04/05, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
+Sessões de 2026-11-04 a 10, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
+Estado conferido em 10/11; registro cronológico, com a validação M3 em
+[progressão e saves](gow2-m3.md).
+[Checklist do plano mestre](master-plan.md).
 
 | Critério | Fixture própria | God of War II | God of War I |
 |---|---|---|---|
-| 1. Build concluído | Testado | Compilado com SCUS_974.81 | Adaptador pendente |
-| 2. Executável ARM64 | Cabeçalho Mach-O conferido | Mach-O ARM64 conferido | Pendente |
-| 3. Processo inicializado | Executado e encerrado | Executado com SDL2/wgpu/Metal no Apple M4 | Pendente |
-| 4. Menu funcional | Não se aplica | Seleção e início da introdução executados | Não validado |
-| 5. Gameplay funcional | Não se aplica | Combate curto na primeira arena; confirmação visual do usuário | Não validado |
-| 6. Renderização correta | 1.600 geometrias independentes; 28.800 desenhos CPU e Metal | Arena observada; AA1 geral implementado; replay completo referencial pendente | Não validada |
-| 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; runner final sem faltas de PCM nos trechos de combate/cinematic; confirmação auditiva e sincronismo pendentes | Não validado |
-| 8. Input funcional | Dezesseis casos teclado/gamepad até bytes SIO2; sem dispositivo físico | Ataques e respostas observados; teclado com analógico direito e L3/R3 implementado; controle físico pendente | Não validado |
-| 9. Saves funcionais | Diretório persistente testado; não equivale a save do jogo | Snapshot do runtime salvo/carregado; save point/memory card do jogo pendente | Não validado |
+| 1. Build concluído | Testado | Compilado com SCUS_974.81 | Compilado com SCUS_973.99 na base PS2 Web Recomp |
+| 2. Executável ARM64 | Cabeçalho Mach-O conferido | Mach-O ARM64 conferido | Mach-O ARM64 do jogo conferido |
+| 3. Processo inicializado | Executado e encerrado | Executado com SDL2/wgpu/Metal no Apple M4 | 9.001 frames em Metal, parada pelo limite |
+| 4. Menu funcional | Não se aplica | Seleção e início da introdução executados | New Game selecionado e cinematic inicial executada |
+| 5. Gameplay funcional | Não se aplica | Dois encontros concluídos; saves no banho/Palácio; puzzle, elevador e cinematic até a entrada das vigas de Eastern Ramparts | Gameplay inicial no navio, com Kratos, inimigos e HUD |
+| 6. Renderização correta | AA1, composição PCRTC e 4.096 valores RGBA por sampler CPU/Metal | Tutorial 1× comparado após a composição; diferenças residuais e replay completo pendentes | Não validada |
+| 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; dez minutos no banho sem falta de PCM; usuário confirmou cinematics/tela limpas em sessão separada com 9.414.912 frames PCM consumidos sem falta; cobertura e sincronismo completos pendentes | Não validado |
+| 8. Input funcional | Dezoito casos teclado/gamepad e vinte de scripts até bytes SIO2 | Ataques e respostas observados; C14/C17 aplicados; controle substituto pendente | Não validado |
+| 9. Saves funcionais | Oito casos SIO2/filesystem: persistência, reabertura, falhas e encerramento | Ciclos reais no banho e em Rhodes Palace passaram; sobrescrita e interoperabilidade com o PCSX2 existente no banho passaram; demais pontos pendentes | Não validado |
 | 10. Timing preservado | Sem alteração intencional; falta referência diferencial | Não validado | Não validado |
 | 11. Campanha completa | Não se aplica | Não validada | Não validada |
+
+GoW I agora usa PS2 Web Recomp → wgpu → Metal, por decisão do usuário.
+Build/arquitetura e exploração inicial não certificam gameplay ou campanha.
+O diagnóstico EGL/GLSL pertence à outra referência e foi retirado do caminho
+de integração. [M4 e evidência histórica](gow1-m4.md).
 
 O teste sintético confere stores em RAM para delay slot, anulação de
 branch-likely, 64 bits, FPU, LQ/SQ de 128 bits e não retorno de Exit. Os testes
 VU upstream passam em código ARM64 nativo e Wasm. Isso não comprova todas as
 instruções R5900, exceções, NaNs/denormals, alinhamento ou comportamento VU
-completo. Não ocorreu replay completo no PCSX2. A referência AA1 agora executa
+completo. O replay de input maior terminou no PCSX2, sem comparação final ou alinhamento numérico. A referência AA1 executa
 funções SW PCSX2 inalteradas num processo separado, com entradas sintéticas.
 
 O runner com SDL2 e wgpu-native executou a introdução e a primeira arena
@@ -124,7 +132,7 @@ zero em ambas. A mediana do contador GS ficou próxima de 60/s nos dois
 caminhos, mas os mínimos melhoraram. Esse contador inclui comandos de
 apresentação consumidos com janela oculta, não imagens únicas do jogo.
 
-No runner padrão `08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`,
+No runner de validação de cadência `08a9bc7bbe3a96bcc39ad92acda134df8c37cea956fe74f1b0c5d4f37fd4cd7a`,
 os trechos finais de combate (900 frames) e cinematic (1.800 frames) tiveram
 zero faltas de PCM, sem profiler/captura. A imagem interna 1× do tutorial
 permaneceu byte a byte igual à anterior. Probe SDL privado validou dois
@@ -135,3 +143,83 @@ reutilizando AOT; não havia memory card real para conferir conteúdo.
 Método, diagnósticos ainda pendentes e testes sintéticos:
 [native-cadence.md](native-cadence.md), `evidence/native-cadence.json`.
 
+## Persistência de cards C12
+
+Runner atual:
+`0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4`.
+Oito casos SIO2/filesystem passaram, com seis regressões reproduzidas na base.
+Uma nova rodada de combate de 1.800 frames consumiu todos os 1.440.000 frames
+estéreo sem falta de PCM. O save point real continua pendente; dados e limites
+em [memory-cards.md](memory-cards.md).
+
+## Experimento de fontes e apresentação C13
+
+Runner experimental, retirado do uso após a avaliação do usuário:
+`1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1`.
+Apresentação bilinear suave em HiDPI, com raster 1× preservado. Sete casos
+contra sampler do hardware e replay de quatro campos no PCSX2 SW concluídos;
+não equivalem a fidelidade completa do GS. O usuário confirmou áudio limpo
+nos dois trechos de combate anteriores e som aparentemente correto na sessão
+livre. [Método, números e limites](font-presentation.md).
+
+O executável em uso voltou ao C12 acima. Em 6/11, a aplicação C13 foi retirada
+do fonte e o staging passou a restaurar o blit original também sobre versões
+antigas. Regressão e suíte sintética completa Metal passaram. O refresh de
+GoW II encontrou Ninja local ausente e restaurou o executável anterior, sem
+mudar receipt, 157 fontes/objetos EE/VU ou saves. Nova aplicação no runner
+fica pendente; [evidência](evidence/presentation-withdrawal.json).
+
+## Diagnóstico posterior do controle físico
+
+O DualShock 4 segue parcialmente funcional. A captura IOKit independente
+recebeu 11.699 relatórios Bluetooth e, em outro teste, 37.969 relatórios USB
+de 64 bytes. Entradas de referência responderam; os quatro botões frontais
+permaneceram em zero nos dois transportes nesses testes iniciais. USB de dados
+confirmado no host. Posteriormente, o usuário relatou os quatro frontais
+funcionando com pontes individuais orientadas entre 9 (GND) e 11/12/13/14.
+O painel confirmou os quatro em SDL e SIO2. Isso valida essas entradas sob
+ponte e aponta para película/contato, retorno comum ou assentamento, sem
+identificar a peça defeituosa. Input físico normal completo, comparação em
+outro aparelho e reparo continuam pendentes. Dados:
+`evidence/controller-input-diagnostic.json`.
+
+## Atualização PCRTC C15 — 6/11
+
+O retry de refresh passou e `verify gow2` conferiu o runner
+`59414ee8ddfb2e2e1f177db974b0028811d7d3540906dd211caf686c58cb1c60`.
+C14 e composição dos dois circuitos C15 estão aplicados, com blit original.
+Os 157 pares EE/VU mantiveram tamanho/mtime; saves continuavam vazios.
+O mesmo tutorial foi recapturado em 512×448, agora com a mistura solicitada
+pelo jogo. 31 casos CPU e 547 CPU/Metal em cada escala 1×/2×/3× passaram.
+Um par de combate sem captura manteve a mesma mediana do contador e zero
+faltas de PCM com áudio dummy. Referência final da cena, escuta/sincronismo,
+save points e campanha continuam pendentes. [Método](gs-pcrtc.md).
+
+## Precisão de texturas C16 — 7/11
+
+Runner atual: `bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32`.
+Refresh e `verify gow2` passaram; 157 pares EE/VU e saves foram preservados.
+Pesos de quatro bits e truncamento por eixo corrigem os samplers existentes
+CPU/GS/AA1. A referência usa o PCSX2 v2.8.2 já instalado, em processo separado:
+4.096 valores RGBA UV/STQ próprios, exatos em pontos e interiores AA1.
+Metal foi conferido em 1×/2×/3×; o teste do jogo continua em 1×.
+
+No mesmo tutorial pós-composição, o erro médio das letras caiu de 1,536
+para 0,119 nível por canal. A recaptura canônica coincide com o candidato;
+24 dos 19.344 pixels do recorte ainda diferem acima de dois níveis.
+Automático e Off coincidiram nesse quadro estático; movimento, FFMD=1,
+GS completo, escuta prolongada, save point e campanha seguem pendentes.
+[Método e limites](gs-texture-filter.md).
+
+## Composição de input C17 — estado em 8/11
+
+Runner atual: `faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0`.
+Scripts compõem direções do analógico esquerdo e eixos explícitos; a entrada
+ao vivo é liberada depois do último evento. Vinte verificações de parser,
+aplicação e SIO2 passaram; treze divergiram na base. Check normal/nativo,
+integração Metal completa, refresh e verificação do jogo passaram em 7/11.
+Os 157 pares EE/VU e os saves foram preservados.
+
+A navegação pelo Colosso foi retomada com card privado, ainda sem save
+gravado. O ciclo real de save point e o controle físico substituto continuam
+pendentes; C17 não os certifica. [Método](input.md).

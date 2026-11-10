@@ -64,3 +64,33 @@ Resultado e escopo em `evidence/gow2-vu-check.json`. Capturas/memória e código
 derivado ficam em `.work/`. As fontes suplementares fornecem ferramentas
 de replay e comparação, documentadas em `additional-upstreams.md`.
 
+## Primeiro replay real de input na referência — 9/11
+
+O PCSX2 v2.8.2 já instalado aceitou uma gravação própria de input no seu
+formato 1, extensão `.p2m2`, com 361 frames declarados. Os comandos relativos
+equivalem à rodada nativa de travessia do banho de Rhodes: esquerda por
+75 frames, salto, R1 e salto para soltar o gancho. Em ambos os runtimes,
+Kratos alcançou a plataforma oposta. A referência pausou ao fim do replay
+e depois encerrou normalmente pela interface, exit 0.
+
+O ponto de jogo é o mesmo, mas os snapshots são próprios de cada runtime e
+não foram alinhados numericamente. A captura final da referência precisou
+de um VSYNC retomado após o fim do replay; o arquivo de input, que então
+entrou em modo de gravação, foi arquivado antes de restaurar o original.
+Não comparar essa imagem como se fosse o mesmo frame da captura nativa.
+O resultado verifica qualitativamente essa sequência e destino, sem provar
+timing, estados EE/FPU/memória, física completa ou fidelidade visual.
+Cards, gravações, snapshots e imagens permanecem privados. Metadados:
+[gow2-save-cycle.json](evidence/gow2-save-cycle.json), campo
+`reference_interoperability.traversal_replay`.
+
+## Replay maior na referência instalada — 10/11
+
+O PCSX2 v2.8.2 processou os 27.451 frames declarados. O log confirmou pausa
+automática final e troca para gravação; capturas durante a execução mostraram
+gameplay. Faltou captura final e alinhamento numérico dos estados iniciais.
+A sessão terminou pelo prazo de 900,49 s do supervisor, exit 0. O arquivo
+ganhou um registro de 36 bytes após o cabeçalho/prefixo original intacto.
+Isso amplia o exercício do caminho de replay, sem aprovar timing, física
+completa ou igualdade de destino. [Metadados](evidence/gow2-save-cycle.json),
+campo `extended_reference_replay`.

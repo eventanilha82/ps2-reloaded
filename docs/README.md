@@ -7,10 +7,14 @@ PS2 Reloaded é um projeto experimental de recompilação nativa. Comece pelo
 
 | Tema | Português | English |
 |---|---|---|
+| Plano mestre | [Checklist](master-plan.md) | [Checklist](en/master-plan.md) |
 | Arquitetura e AOT | [Arquitetura](architecture.md) | [Architecture](en/architecture.md) |
 | Compatibilidade | [Critérios observados](compatibility.md) | [Observed criteria](en/compatibility.md) |
+| GoW II — M3 | [Progressão e saves](gow2-m3.md) | [Progression and saves](en/gow2-m3.md) |
+| GoW I — M4 | [Runtime comum](gow1-m4.md) | [Shared runtime](en/gow1-m4.md) |
 | Plano e progresso | [Registro completo](progress.md) | [Current milestones](en/progress.md) |
 | Controles | [Teclado e controle](input.md) | [Keyboard and controller](en/input.md) |
+| Memory cards | [Persistência e testes](memory-cards.md) | [Persistence and tests](en/memory-cards.md) |
 | Auditoria e decisões | [Pesquisa](research.md) | [Research](en/research.md) |
 | Referências | [Inventário](upstreams.md) | [Inventory](en/upstreams.md) |
 | Seis fontes suplementares | [Decisões](additional-upstreams.md) | [Decisions](en/additional-upstreams.md) |
@@ -18,9 +22,12 @@ PS2 Reloaded é um projeto experimental de recompilação nativa. Comece pelo
 | Comportamento AA1 | [Implementação e limites](gs-aa1.md) | [Implementation and limits](en/gs-aa1.md) |
 | Fila GS | [Notificação no macOS](gs-queue.md) | [macOS wakeups](en/gs-queue.md) |
 | Cadência da janela | [UI/GS/Metal](native-cadence.md) | [UI/GS/Metal](en/native-cadence.md) |
+| Fontes e ampliação | [Comparação em 1×](font-presentation.md) | [Native-scale comparison](en/font-presentation.md) |
+| Composição PCRTC | [Circuitos de vídeo](gs-pcrtc.md) | [Display circuits](en/gs-pcrtc.md) |
+| Amostragem GS | [Precisão de texturas](gs-texture-filter.md) | [Texture precision](en/gs-texture-filter.md) |
 | Comparação diferencial | [Método](differential-testing.md) | [Method](en/differential-testing.md) |
 | Execução por caminho | [Notas](RUNTIME_NOTES.md) | [Notes](en/RUNTIME_NOTES.md) |
-| Contribuições upstream | [Rascunhos C1–C11](CONTRIBUTIONS.md) | [Drafts C1–C11](en/CONTRIBUTIONS.md) |
+| Contribuições upstream | [Registro C1–C17](CONTRIBUTIONS.md) | [C1–C17 record](en/CONTRIBUTIONS.md) |
 
 As páginas inglesas apresentam contratos, decisões, resultados e limites
 atuais. O diário cronológico detalhado permanece em português; as evidências

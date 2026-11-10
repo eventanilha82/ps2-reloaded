@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-06",
+  "status": "C13 presentation policy withdrawn in source and existing staging; C12 runner preserved",
+  "original_blit_sha256": "e7dcd54bdef3b0b4d6133eb8d0a1d86995976caa7b6e672ea00764a146536fbd",
+  "staged_blit_sha256": "e7dcd54bdef3b0b4d6133eb8d0a1d86995976caa7b6e672ea00764a146536fbd",
+  "normal_check": "passed: 10 Rust tests, 13 Python tests, fmt and Clippy",
+  "staging_regression": {
+    "old": "fails restoration assertion",
+    "current": "passes, including obsolete materialized file and unchanged upstream"
+  },
+  "synthetic_native_metal": "passed: full build/verify/run/refresh, GS/audio/cards, tamper refusal and incremental VU; no game data",
+  "attempts": [
+    "restricted environment returned no adapter",
+    "first Metal run passed AA1/surface/cards but input compiler timed out at 60 seconds without diagnostics",
+    "repeat full Metal suite passed"
+  ],
+  "real_game_refresh": {
+    "result": "failed; previous executable and receipt preserved",
+    "reason": "project-local ninja absent at build-tool execution after signing; disappearance cause unestablished",
+    "runner_sha256": "0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4",
+    "generated_sources_preserved_count": 157,
+    "generated_objects_preserved_count": 157,
+    "evidence_scope": "size and mtime, not full source/object content hash",
+    "save_files_before": 0,
+    "save_point_validated": false
+  },
+  "game_visual_fidelity_fixed": false
+}

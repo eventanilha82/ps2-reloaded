@@ -20,6 +20,12 @@ or pull requests in upstream repositories.
 | C9 | SDL host: bounded callback/SPSC PCM transport, backpressure, prefill, short transition ramps and bounded drain | Exact steady PCM, 200,000 concurrent frames, ThreadSanitizer and real dummy callback drain passed |
 | C10 | GPU surface: submit pending work and skip Timeout/Occluded without reconfiguring a still-valid surface | Old code failed; 15 real-Metal driver-boundary cases passed; one window pair reduced 478→1 configurations |
 | C11 | macOS host/GS: separate existing consumer from SDL UI, publish resize/progress atomically and serialize stats through existing FIFO | Stats regression fails on base; handoff/TSan passed; two clean minimize/restore pairs: UI two shortages each, worker zero |
+| C12 | SIO2/host storage: complete-file commit, retain pending data after failure, validate raw input and force commit at shutdown with authoritative error | Six base regressions fail and pass with fix; eight cases and integrated Metal pipeline passed; first real save cycle and overwrite/fresh-load passed; two-slot round trip with the existing PCSX2 passed at Rhodes Bathhouse; later points/additional slots pending |
+| C13 | Withdrawn presentation-smoothing experiment; current staging restores the pinned original blit | Historical seven-case sampler/replay evidence retained; owner rejected it as a GS fidelity solution. Restaging regression and full synthetic Metal suite pass after restoration |
+| C14 | Existing host poller: connected port-1 gamepad owns gameplay input; keyboard is restored on disconnection | Base fails right-stick ownership; 18 SIO2 cases and normal check pass. Full physical replacement-controller test remains pending; no remap for missing HID buttons |
+| C15 | Existing CPU/Metal PCRTC scanout composes both read circuits using PMODE, independent DISPFB/DISPLAY and captured BGCOLOR | Circuit-2-only bug reproduced; 31 explicit CPU cases and 547 CPU/Metal cases at each of 1×/2×/3×, including all ALP/pixel-alpha values against hardware blending. C16 adds the held-frame post-merge reference; full motion/interlace fidelity remains pending. [Method](gs-pcrtc.md) |
+| C16 | Existing CPU/GS/AA1 texture samplers: four-bit weights and truncation after each axis | 4,096 original RGBA UV/STQ samples from the existing official PCSX2; baseline CPU/Metal mismatch 3,526, both candidate samplers exact. Normal/native/Metal checks pass, runner deployed, canonical image matches candidate; 157 EE/VU pairs and saves preserved. [Method](gs-texture-filter.md) |
+| C17 | Compose scripted stick directions and explicit axes in the existing runtime input stage; yield after the last axis boundary | 20 parser/input/SIO2 checks: baseline mismatches 13, candidate 0. Normal/native/Metal checks, refresh and verify passed; 157 EE/VU pairs and saves preserved. Game logic/clocks and physical input unchanged. [Method](input.md), [evidence](../evidence/scripted-input.json) |
 
 C4 is a local development adaptation. C5 concerns this adapter rather than a
 replacement runtime. All others retain audited preimages and reproducible
@@ -32,6 +38,8 @@ persist in other process threads, so no full leak-resolution claim is made.
 Detailed descriptions, reproductions and qualification limits are in the
 Portuguese drafts, [AA1/audio](aa1-audio-research.md),
 [queue](gs-queue.md) and [native cadence](native-cadence.md).
+Card storage details and platform/durability limits are in
+[memory cards](memory-cards.md).
 Before upstream submission, verify the exact target revision, reproduce the
 failure/fix and review the patch independently. Only submit a draft the owner
 has explicitly approved for that upstream destination.

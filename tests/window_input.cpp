@@ -17,6 +17,7 @@
 namespace {
 Uint8 keys[SDL_NUM_SCANCODES]{};
 Sint16 axes[SDL_CONTROLLER_AXIS_MAX]{};
+Uint8 buttons[SDL_CONTROLLER_BUTTON_MAX]{};
 unsigned checked = 0;
 
 std::array<std::uint8_t, 9> transfer(std::uint8_t command, std::uint8_t value = 0, int port = 0) {
@@ -58,7 +59,7 @@ extern "C" const Uint8 * SDLCALL fixture_keyboard(int *count) {
     return keys;
 }
 extern "C" Sint16 SDLCALL fixture_axis(SDL_GameController *, SDL_GameControllerAxis axis) { return axes[axis]; }
-extern "C" Uint8 SDLCALL fixture_button(SDL_GameController *, SDL_GameControllerButton) { return 0; }
+extern "C" Uint8 SDLCALL fixture_button(SDL_GameController *, SDL_GameControllerButton button) { return buttons[button]; }
 extern "C" int SDLCALL fixture_rumble(SDL_GameController *, Uint16, Uint16, Uint32) { return 0; }
 
 int main() {
@@ -84,13 +85,20 @@ int main() {
     axes[SDL_CONTROLLER_AXIS_RIGHTX] = 16384;
     axes[SDL_CONTROLLER_AXIS_RIGHTY] = -16384;
     press({}); expect("gamepad axes", 0xFFFF, 192, 64, 0, 255);
-    press({SDL_SCANCODE_L}); expect("keyboard takes right X", 0xFFFF, 255, 64, 0, 255);
-    press({}); expect("release returns to gamepad", 0xFFFF, 192, 64, 0, 255);
-    press({SDL_SCANCODE_I}); expect("keyboard takes right Y independently", 0xFFFF, 192, 0, 0, 255);
+    press({SDL_SCANCODE_L}); expect("gamepad owns right X", 0xFFFF, 192, 64, 0, 255);
+    press({}); expect("gamepad unchanged after key release", 0xFFFF, 192, 64, 0, 255);
+    press({SDL_SCANCODE_I}); expect("gamepad owns right Y", 0xFFFF, 192, 64, 0, 255);
+    buttons[SDL_CONTROLLER_BUTTON_A] = 1;
+    press({SDL_SCANCODE_A, SDL_SCANCODE_U, SDL_SCANCODE_RIGHT});
+    expect("controller Cross wins over keyboard buttons and axes", 0xBFFF, 192, 64, 0, 255);
+    buttons[SDL_CONTROLLER_BUTTON_A] = 0;
     g_pads[1] = reinterpret_cast<SDL_GameController *>(2);
     poll_port(1);
     transfer(0x43, 1, 1); transfer(0x44, 1, 1); transfer(0x43, 0, 1);
     press({SDL_SCANCODE_A, SDL_SCANCODE_U, SDL_SCANCODE_I});
     expect("keyboard does not affect player 2", 0xFFFF, 192, 64, 0, 255, 1);
+    g_pads[0] = nullptr;
+    press({SDL_SCANCODE_Z, SDL_SCANCODE_L});
+    expect("disconnect restores keyboard Cross and right stick", 0xBFFF, 255, 128);
     std::printf("[window-input] %u cases passed: keyboard/gamepad -> SIO2 bytes\n", checked);
 }

@@ -4,7 +4,7 @@
 [[files]]
 path = "raster.cpp"
 before_sha256 = "1bdac14a69b786dc7a28510bb6baef177b344244bb8ae02afd25e4e49dee0d83"
-after_sha256 = "a28b6a973acca737b689375f2b29268f04903dd47901639610c436cef2a0801c"
+after_sha256 = "bb1c1052170207acfe2b3e193118e700df5b729e72aa2908b1d82805d3568254"
 
 [[files.edits]]
 before = '''
@@ -276,10 +276,37 @@ after = '''
         const float t = steps ? static_cast<float>(i) / static_cast<float>(steps) : 0.0f;
 '''
 
+
+# C16: GS four-bit texture weights and truncation after each axis.
+[[files.edits]]
+before = '''
+    const float fx = u - static_cast<float>(x0), fy = v - static_cast<float>(y0);
+    const std::uint32_t c00 = fetch(s, x0, y0), c10 = fetch(s, x0 + 1, y0), c01 = fetch(s, x0, y0 + 1), c11 = fetch(s, x0 + 1, y0 + 1);
+    std::uint32_t out = 0;
+    for (int ch = 0; ch < 32; ch += 8) {
+        const float a = static_cast<float>((c00 >> ch) & 0xFFu), b = static_cast<float>((c10 >> ch) & 0xFFu);
+        const float c = static_cast<float>((c01 >> ch) & 0xFFu), d = static_cast<float>((c11 >> ch) & 0xFFu);
+        const float top = a + (b - a) * fx, bottom = c + (d - c) * fx;
+        out |= static_cast<std::uint32_t>(std::clamp(top + (bottom - top) * fy + 0.5f, 0.0f, 255.0f)) << ch;
+    }
+'''
+after = '''
+    const auto fx = std::min(static_cast<std::uint32_t>((u - static_cast<float>(x0)) * 16.0f), 15u);
+    const auto fy = std::min(static_cast<std::uint32_t>((v - static_cast<float>(y0)) * 16.0f), 15u);
+    const std::uint32_t c00 = fetch(s, x0, y0), c10 = fetch(s, x0 + 1, y0), c01 = fetch(s, x0, y0 + 1), c11 = fetch(s, x0 + 1, y0 + 1);
+    std::uint32_t out = 0;
+    for (int ch = 0; ch < 32; ch += 8) {
+        const auto a = (c00 >> ch) & 0xFFu, b = (c10 >> ch) & 0xFFu;
+        const auto c = (c01 >> ch) & 0xFFu, d = (c11 >> ch) & 0xFFu;
+        const auto top = (a * (16u - fx) + b * fx) >> 4;
+        const auto bottom = (c * (16u - fx) + d * fx) >> 4;
+        out |= ((top * (16u - fy) + bottom * fy) >> 4) << ch;
+    }
+'''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "68a063d653c37deeea86a7658dced0b3489dc8e5f4bb2ce64bf9b914a9582c81"
+after_sha256 = "d7d86802a2e213dee18e518b0ae790518ff82092e5b0d61ee62cbff2e6c842a9"
 
 [[files.edits]]
 before = '''
@@ -557,10 +584,46 @@ after = '''
     }
 '''
 
+
+# C15: compose PCRTC read circuits in the existing scanout pass.
+[[files.edits]]
+before = '''
+bool present(const DisplaySource &src) {'''
+after = '''
+std::uint32_t display_params(const DisplaySource &src, std::uint32_t destination = 0) {
+    const auto &a = src.circuits[0], &b = src.circuits[1];
+    return push_params({src.width, src.height, src.halved ? 1u : 0u, destination,
+                        src.pmode, src.bgcolor, src.magh, src.magv,
+                        a.fbp, a.fbw, a.psm, a.dbx, a.dby, a.x, a.y, a.width, a.height, a.magh, a.magv,
+                        b.fbp, b.fbw, b.psm, b.dbx, b.dby, b.x, b.y, b.width, b.height, b.magh, b.magv});
+}
+
+bool present(const DisplaySource &src) {'''
+
+[[files.edits]]
+before = '''
+push_params({src.fbp, src.fbw, src.psm, src.dbx, src.dby, src.width, src.height, src.halved ? 1u : 0u, current})'''
+after = '''
+display_params(src, current)'''
+
+[[files.edits]]
+before = '''
+        const std::uint32_t param = push_params({src.fbp, src.fbw, src.psm, src.dbx, src.dby, src.width, src.height, src.halved ? 1u : 0u});'''
+after = '''
+        const std::uint32_t param = display_params(src);'''
+
+[[files.edits]]
+before = '''
+
+    const std::uint32_t param = push_params({src.fbp, src.fbw, src.psm, src.dbx, src.dby, src.width, src.height, src.halved ? 1u : 0u});'''
+after = '''
+
+    const std::uint32_t param = display_params(src);'''
+
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "ce654ff9c1c3668a004fa1b147b05c1e2384c011a68d50c6dc6d4b2d5acf34a9"
+after_sha256 = "cffde26ac7df78c607d69c2ba1814a5ea84a7915626301b2e5bb8db015779f69"
 
 [[files.edits]]
 before = '''
@@ -608,11 +671,124 @@ after = '''
         case 1u {
 '''
 
+
+# C15: compose PCRTC read circuits in the existing scanout pass.
+[[files.edits]]
+before = '''
+@compute @workgroup_size(8, 8)
+fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let w = prm(5u) * SCALE;
+    let h = prm(6u) * SCALE;
+    if (gid.x >= w || gid.y >= h) {
+        return;
+    }
+    let psm = prm(2u);
+    var sy = gid.y;
+    if (prm(7u) != 0u) {
+        sy = gid.y / 2u;
+    }
+    var c = read_sample(psm, prm(0u), prm(1u), prm(3u) + gid.x / SCALE, prm(4u) + sy / SCALE, (sy % SCALE) * SCALE + gid.x % SCALE);
+    if (psm == PSMCT16 || psm == PSMCT16S) {
+        c = ((c & 0x1Fu) << 3u) | ((c & 0x3E0u) << 6u) | ((c & 0x7C00u) << 9u);
+    }
+    scratch[prm(8u) + gid.y * w + gid.x] = c | 0xFF000000u;
+}
+
+'''
+after = '''
+struct Scanout {
+    color: u32,
+    valid: bool,
+}
+
+fn scanout(circuit: u32, pixel: vec2<u32>) -> Scanout {
+    let base = 8u + circuit * 11u;
+    let clock = pixel * vec2<u32>(prm(6u), prm(7u));
+    let start = vec2<u32>(prm(base + 5u), prm(base + 6u)) * SCALE;
+    let extent = vec2<u32>(prm(base + 7u), prm(base + 8u)) * SCALE;
+    if (any(clock < start) || any(clock - start >= extent)) {
+        return Scanout(0u, false);
+    }
+    let local = (clock - start) / vec2<u32>(prm(base + 9u), prm(base + 10u));
+    let sx = local.x;
+    var sy = local.y;
+    if (prm(2u) != 0u) { sy /= 2u; }
+    let psm = prm(base + 2u);
+    var c = read_sample(psm, prm(base), prm(base + 1u),
+                        (prm(base + 3u) + sx / SCALE) & 0x7FFu,
+                        (prm(base + 4u) + sy / SCALE) & 0x7FFu,
+                        (sy % SCALE) * SCALE + sx % SCALE);
+    if (psm == PSMCT16 || psm == PSMCT16S) {
+        c = ((c & 0x1Fu) << 3u) | ((c & 0x3E0u) << 6u) |
+            ((c & 0x7C00u) << 9u) | select(0u, 0x80000000u, (c & 0x8000u) != 0u);
+    } else if (psm == PSMCT24) {
+        c = (c & 0xFFFFFFu) | 0x80000000u;
+    }
+    return Scanout(c, true);
+}
+
+@compute @workgroup_size(8, 8)
+fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let w = prm(0u) * SCALE;
+    let h = prm(1u) * SCALE;
+    if (gid.x >= w || gid.y >= h) { return; }
+    let pmode = prm(4u);
+    var back = prm(5u) & 0xFFFFFFu;
+    if ((pmode & 2u) != 0u && (pmode & 0x80u) == 0u) {
+        let second = scanout(1u, gid.xy);
+        if (second.valid) { back = second.color; }
+    }
+    if ((pmode & 1u) != 0u) {
+        let first = scanout(0u, gid.xy);
+        if (first.valid) {
+            var alpha = min((first.color >> 24u) * 2u, 255u);
+            if ((pmode & 0x20u) != 0u) { alpha = (pmode >> 8u) & 255u; }
+            let shifts = vec3<u32>(0u, 8u, 16u);
+            let s = (vec3<u32>(first.color) >> shifts) & vec3<u32>(255u);
+            let d = (vec3<u32>(back) >> shifts) & vec3<u32>(255u);
+            let c = (s * alpha + d * (255u - alpha) + vec3<u32>(127u)) / 255u;
+            back = c.r | (c.g << 8u) | (c.b << 16u);
+        }
+    }
+    scratch[prm(3u) + gid.y * w + gid.x] = back | 0xFF000000u;
+}
+
+'''
+
+
+# C16: GS four-bit texture weights and truncation after each axis.
+[[files.edits]]
+before = '''
+    var out = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let a = f32((c00 >> ch) & 0xFFu);
+        let b = f32((c10 >> ch) & 0xFFu);
+        let c = f32((c01 >> ch) & 0xFFu);
+        let d = f32((c11 >> ch) & 0xFFu);
+        let top = a + (b - a) * fx;
+        let bottom = c + (d - c) * fx;
+        out = out | (u32(clamp(top + (bottom - top) * fy + 0.5, 0.0, 255.0)) << ch);
+    }
+'''
+after = '''
+    let wx = min(u32(fx * 16.0), 15u);
+    let wy = min(u32(fy * 16.0), 15u);
+    var out = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let a = (c00 >> ch) & 0xFFu;
+        let b = (c10 >> ch) & 0xFFu;
+        let c = (c01 >> ch) & 0xFFu;
+        let d = (c11 >> ch) & 0xFFu;
+        let top = (a * (16u - wx) + b * wx) >> 4u;
+        let bottom = (c * (16u - wx) + d * wx) >> 4u;
+        out = out | (((top * (16u - wy) + bottom * wy) >> 4u) << ch);
+    }
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "ff54eaf06baf316583b7d07a60b1159051dfd68cfd19d9fb60bd4b8e2123f5b8"
+after_sha256 = "f3e842fe87d384c442b8f9de202178f764f61e72a81206d88bafc545f4a40b8d"
 
 [[files.edits]]
 before = '''
@@ -938,4 +1114,116 @@ after = '''
 }
 
 @compute @workgroup_size(64)
+'''
+
+# C15: compose PCRTC read circuits in the existing scanout pass.
+[[files.edits]]
+before = '''
+@compute @workgroup_size(8, 8)
+fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let w = prm(5u) * SCALE;
+    let h = prm(6u) * SCALE;
+    if (gid.x >= w || gid.y >= h) {
+        return;
+    }
+    let psm = prm(2u);
+    var sy = gid.y;
+    if (prm(7u) != 0u) {
+        sy = gid.y / 2u;
+    }
+    var c = read_sample(psm, prm(0u), prm(1u), prm(3u) + gid.x / SCALE, prm(4u) + sy / SCALE, (sy % SCALE) * SCALE + gid.x % SCALE);
+    if (psm == PSMCT16 || psm == PSMCT16S) {
+        c = ((c & 0x1Fu) << 3u) | ((c & 0x3E0u) << 6u) | ((c & 0x7C00u) << 9u);
+    }
+    scratch[prm(8u) + gid.y * w + gid.x] = c | 0xFF000000u;
+}
+
+'''
+after = '''
+struct Scanout {
+    color: u32,
+    valid: bool,
+}
+
+fn scanout(circuit: u32, pixel: vec2<u32>) -> Scanout {
+    let base = 8u + circuit * 11u;
+    let clock = pixel * vec2<u32>(prm(6u), prm(7u));
+    let start = vec2<u32>(prm(base + 5u), prm(base + 6u)) * SCALE;
+    let extent = vec2<u32>(prm(base + 7u), prm(base + 8u)) * SCALE;
+    if (any(clock < start) || any(clock - start >= extent)) {
+        return Scanout(0u, false);
+    }
+    let local = (clock - start) / vec2<u32>(prm(base + 9u), prm(base + 10u));
+    let sx = local.x;
+    var sy = local.y;
+    if (prm(2u) != 0u) { sy /= 2u; }
+    let psm = prm(base + 2u);
+    var c = read_sample(psm, prm(base), prm(base + 1u),
+                        (prm(base + 3u) + sx / SCALE) & 0x7FFu,
+                        (prm(base + 4u) + sy / SCALE) & 0x7FFu,
+                        (sy % SCALE) * SCALE + sx % SCALE);
+    if (psm == PSMCT16 || psm == PSMCT16S) {
+        c = ((c & 0x1Fu) << 3u) | ((c & 0x3E0u) << 6u) |
+            ((c & 0x7C00u) << 9u) | select(0u, 0x80000000u, (c & 0x8000u) != 0u);
+    } else if (psm == PSMCT24) {
+        c = (c & 0xFFFFFFu) | 0x80000000u;
+    }
+    return Scanout(c, true);
+}
+
+@compute @workgroup_size(8, 8)
+fn display(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let w = prm(0u) * SCALE;
+    let h = prm(1u) * SCALE;
+    if (gid.x >= w || gid.y >= h) { return; }
+    let pmode = prm(4u);
+    var back = prm(5u) & 0xFFFFFFu;
+    if ((pmode & 2u) != 0u && (pmode & 0x80u) == 0u) {
+        let second = scanout(1u, gid.xy);
+        if (second.valid) { back = second.color; }
+    }
+    if ((pmode & 1u) != 0u) {
+        let first = scanout(0u, gid.xy);
+        if (first.valid) {
+            var alpha = min((first.color >> 24u) * 2u, 255u);
+            if ((pmode & 0x20u) != 0u) { alpha = (pmode >> 8u) & 255u; }
+            let shifts = vec3<u32>(0u, 8u, 16u);
+            let s = (vec3<u32>(first.color) >> shifts) & vec3<u32>(255u);
+            let d = (vec3<u32>(back) >> shifts) & vec3<u32>(255u);
+            let c = (s * alpha + d * (255u - alpha) + vec3<u32>(127u)) / 255u;
+            back = c.r | (c.g << 8u) | (c.b << 16u);
+        }
+    }
+    scratch[prm(3u) + gid.y * w + gid.x] = back | 0xFF000000u;
+}
+
+'''
+
+# C16: GS four-bit texture weights and truncation after each axis.
+[[files.edits]]
+before = '''
+    var out = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let a = f32((c00 >> ch) & 0xFFu);
+        let b = f32((c10 >> ch) & 0xFFu);
+        let c = f32((c01 >> ch) & 0xFFu);
+        let d = f32((c11 >> ch) & 0xFFu);
+        let top = a + (b - a) * fx;
+        let bottom = c + (d - c) * fx;
+        out = out | (u32(clamp(top + (bottom - top) * fy + 0.5, 0.0, 255.0)) << ch);
+    }
+'''
+after = '''
+    let wx = min(u32(fx * 16.0), 15u);
+    let wy = min(u32(fy * 16.0), 15u);
+    var out = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let a = (c00 >> ch) & 0xFFu;
+        let b = (c10 >> ch) & 0xFFu;
+        let c = (c01 >> ch) & 0xFFu;
+        let d = (c11 >> ch) & 0xFFu;
+        let top = (a * (16u - wx) + b * wx) >> 4u;
+        let bottom = (c * (16u - wx) + d * wx) >> 4u;
+        out = out | (((top * (16u - wy) + bottom * wy) >> 4u) << ch);
+    }
 '''

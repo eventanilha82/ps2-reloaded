@@ -5,10 +5,10 @@
   "iso_unchanged": true,
   "host": "macos",
   "arch": "aarch64",
-  "runner": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793905087382135000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1793905087745414000/build/native-smoke/ps2run",
-  "runner_sha256": "840186aac012df12a0411a3946667d28d58c899747ee3dfc51381118b8982192",
-  "build_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793905087382135000/project/.work/ps2recomp/vu-builds/smoke-1793905123635831000/compile.log",
-  "run_log": "${PROJECT}/.work/smoke d'A\u00e7\u00e3o 1793905087382135000/project/.work/ps2recomp/logs/smoke-1793905120125548000.log",
+  "runner": "./.work/smoke d'A\u00e7\u00e3o 1794285413328112000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794285413419207000/build/native-smoke/ps2run",
+  "runner_sha256": "081783a34f2a302e79a8c4395f9d297509933ce4c842a1111415778af26fe009",
+  "build_log": "./.work/smoke d'A\u00e7\u00e3o 1794285413328112000/project/.work/ps2recomp/vu-builds/smoke-1794285461768201000/compile.log",
+  "run_log": "./.work/smoke d'A\u00e7\u00e3o 1794285413328112000/project/.work/ps2recomp/logs/smoke-1794285458646567000.log",
   "checks": [
     "taken branch delay slot",
     "branch-likely annulment",
@@ -24,7 +24,7 @@
     "15 synthetic GS AA1 cases",
     "15 surface acquisition cases with real GPU work when --gpu",
     "18 GS queue wake/timeout cases",
-    "16 keyboard/gamepad to SIO2 cases",
+    "18 keyboard/gamepad to SIO2 cases",
     "1600 independent AA1 geometries",
     "28800 CPU reference draws",
     "1800 Metal reference draws when --gpu",
@@ -36,6 +36,39 @@
     "stats ordered after queued render work",
     "200000 concurrent frame publications and coalesced resize pairs",
     "scoped Objective-C destruction before thread exit on macOS"
+  ],
+  "card_checks": [
+    "SIO2 write/read and debounce",
+    "fresh process reopening",
+    "retry after missing directory",
+    "partial write preserves complete old card",
+    "hard-link original preserved",
+    "shutdown flush",
+    "shutdown persistence error is a failed run",
+    "truncated card refused without changes"
+  ],
+  "presentation_checks": [
+    "runtime refresh restores a stale staged blit without changing upstream or EE/VU objects; C13 smooth policy withdrawn"
+  ],
+  "scanout_checks": [
+    "31 explicit CPU PCRTC cases",
+    "547 CPU/Metal cases at each of 1x, 2x and 3x when --gpu",
+    "256 ALP weights and 256 pixel-alpha values against fixed-function hardware blending",
+    "PMODE, BGCOLOR, 16/16S/24/32-bit colors, rectangles, offsets and magnification",
+    "asynchronous capture and present use the composed scanout"
+  ],
+  "texture_checks": [
+    "4096 original synthetic RGBA samples from official PCSX2 v2.8.2 engine screenshots",
+    "UV and STQ, four-bit filter weights and truncation after each axis",
+    "point and full-coverage AA1 draws exercise both samplers",
+    "exact CPU draws; exact GPU draws at verified 1x, 2x, 3x when --gpu",
+    "separate process; no PCSX2 code linked to product"
+  ],
+  "scripted_input_checks": [
+    "20 parsed button/axis scenarios through actual SIO2 packets",
+    "both sticks compose; explicit axes override only during their hold",
+    "release boundaries and overlapping events",
+    "script end yields to live input; port two preserved"
   ],
   "synthetic_gpu_required": true,
   "gameplay_validated": false

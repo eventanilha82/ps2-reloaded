@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-05",
+  "platform": "macOS ARM64",
+  "runtime_base": "snuri00/ps2-web-recomp@e026b971324068773eed88bf502437de9e581b6b",
+  "fix": "C12: complete-file card commit and shutdown error reporting",
+  "raw_card_bytes": 8650752,
+  "old_partial_write_bytes": 4096,
+  "cases": {
+    "persist": {
+      "base_exit": 0,
+      "fixed_exit": 0,
+      "fixed_result": "[memory-card] persist passed: original synthetic card and real SIO2/filesystem"
+    },
+    "reopen": {
+      "base_exit": 0,
+      "fixed_exit": 0,
+      "fixed_result": "[memory-card] reopen passed: original synthetic card and real SIO2/filesystem"
+    },
+    "retry": {
+      "base_exit": 1,
+      "fixed_exit": 0,
+      "fixed_result": "[memory-card] retry passed: original synthetic card and real SIO2/filesystem"
+    },
+    "partial": {
+      "base_exit": 1,
+      "fixed_exit": 0,
+      "fixed_result": "[memory-card] partial passed: original synthetic card and real SIO2/filesystem"
+    },
+    "hardlink": {
+      "base_exit": 1,
+      "fixed_exit": 0,
+      "fixed_result": "[memory-card] hardlink passed: original synthetic card and real SIO2/filesystem"
+    },
+    "shutdown": {
+      "base_exit": 1,
+      "fixed_exit": 0,
+      "fixed_result": "[memory-card] shutdown passed: original synthetic card and real SIO2/filesystem"
+    },
+    "shutdown-failure": {
+      "base_exit": 1,
+      "fixed_exit": 0,
+      "fixed_result": "[memory-card] shutdown-failure passed: reported failure and preserved old card"
+    },
+    "truncated": {
+      "base_exit": 1,
+      "fixed_exit": 0,
+      "fixed_result": "[memory-card] truncated passed: original synthetic card and real SIO2/filesystem"
+    }
+  },
+  "six_regressions_reproduced": true,
+  "ordinary_persist_reopen_pass_on_both": true,
+  "integration": {
+    "normal_check": "passed: 10 Rust and 13 Python tests, fmt and Clippy",
+    "native_smoke_with_metal": "passed",
+    "build_refresh_incremental_vu": "passed"
+  },
+  "runtime_refresh": {
+    "runner_sha256": "0043705b1faacbfa422b9f45fe78e545cb7b3256d93d8a7ea7a9a1f12a785ba4",
+    "sources": 157,
+    "objects": 157,
+    "size_mtime_preserved": true,
+    "persistent_save_files": 0
+  },
+  "game_cycle": {
+    "status": "pending actual save point",
+    "user_save_files_modified": false
+  },
+  "limits": [
+    "raw 16384 pages x 528 bytes only",
+    "macOS ARM64; Windows not validated",
+    "no parent directory fsync or power-loss guarantee",
+    "forced termination during commit not validated",
+    "synthetic storage checks do not prove the game filesystem"
+  ],
+  "commercial_game_data": false,
+  "original_synthetic_data": true
+}

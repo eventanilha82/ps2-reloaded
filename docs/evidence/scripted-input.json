@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "date": "2026-11-07",
+  "change": "C17: compose scripted digital left-stick directions with explicit axes; release script ownership after the final axis boundary",
+  "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "original_system_sha256": "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92",
+  "baseline_system_sha256": "dbab659fb6662f59bb1ddb8cd09e5bbc7cb7e0080a53c648bb083c72105773b5",
+  "candidate_system_sha256": "4de3a6e4ae8e8e6dff366580c3808d1753754e8153d285fb3d08ab1d19967d17",
+  "original_synthetic_test": "tests/script_input.cpp",
+  "game_data": false,
+  "game_archive_linked": false,
+  "baseline": {
+    "checks": 20,
+    "mismatches": 13,
+    "exit": 1
+  },
+  "candidate": {
+    "checks": 20,
+    "mismatches": 0,
+    "exit": 0
+  },
+  "protocol": "actual SIO2 analog-mode response packets; runtime parser and input application function; controlled frame counter",
+  "native_integration": "normal/native checks and full Metal pipeline passed",
+  "canonical_deployment": {
+    "status": "applied and verified",
+    "preservation": {
+      "exit": 0,
+      "wall_seconds": 68.96261779199995,
+      "before_sha256": "bf746e208d1331522c3b0c805e13f9cd8b404593b9302ae1d860ed0cf1ddbf32",
+      "after_sha256": "faebdb848f01e9dcc970c321ea32f65c05c195285157f5996474ab4aa8234be0",
+      "sources": 157,
+      "objects": 157,
+      "size_mtime_and_save_contents_preserved": true,
+      "save_dir_preserved": true,
+      "persistent_save_files": 0,
+      "receipt_matches_executable": true,
+      "rollback_receipt_unchanged_on_failure": null
+    },
+    "verification": {
+      "exit": 0,
+      "wall_seconds": 64.98398041600012
+    }
+  },
+  "limits": [
+    "scripted host input only; not physical-controller validation",
+    "synthetic protocol checks do not prove game save-point persistence"
+  ],
+  "navigation_discovery": "Early save-cycle probes containing both --press stick directions and --axis rolls did not preserve left-stick movement; route attempts are not storage failures."
+}

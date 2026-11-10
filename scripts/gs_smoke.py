@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Test the staged GS with original synthetic geometry; no ISO or game archive."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -58,6 +59,53 @@ def main():
     command = [str(executable)] + (["--gpu"] if args.gpu else [])
     bounded(command, cwd=work, env=environment, log=work / "run.log", timeout=40)
     print((work / "run.log").read_text(), end="")
+    display_test = work / "gs-display-test"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
+               f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/wgpu-native/include'}",
+               str(ROOT / "tests/gs_display.cpp"), "-o", str(display_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "display-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(display_test)],
+                cwd=work, env=environment, log=work / "display-sign.log", timeout=15)
+    bounded([str(display_test)], cwd=work, env=environment, log=work / "display-cpu.log", timeout=15)
+    print((work / "display-cpu.log").read_text(), end="")
+    texture_fixture = ROOT / "tests/fixtures/texture-filter-reference.txt"
+    texture_metadata = json.loads((texture_fixture.with_suffix(".json")).read_text())
+    if hashlib.sha256(texture_fixture.read_bytes()).hexdigest() != texture_metadata["fixture_sha256"]:
+        raise RuntimeError("Synthetic texture reference digest differs")
+    texture_test = work / "gs-texture-test"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
+               f"-I{upstream / 'runtime/src'}", str(ROOT / "tests/gs_texture.cpp"),
+               "-o", str(texture_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "texture-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(texture_test)],
+                cwd=work, env=environment, log=work / "texture-sign.log", timeout=15)
+    for mode, arguments in [("point", []), ("AA1", ["--aa1"])]:
+        log = work / f"texture-cpu-{mode}.log"
+        bounded([str(texture_test), str(texture_fixture), *arguments], cwd=work,
+                env=environment, log=log, timeout=20)
+        print(log.read_text(), end="")
+    if args.gpu:
+        for scale in (1, 2, 3):
+            log = work / f"display-gpu-{scale}.log"
+            bounded([str(display_test), "--gpu"], cwd=work,
+                    env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=30)
+            diagnostic = log.read_text()
+            if f"547 cases passed (CPU/Metal, scale {scale})" not in diagnostic:
+                raise RuntimeError(f"Missing scaled scanout result; log: {log}")
+            print(diagnostic, end="")
+            for mode, arguments in [("point", []), ("AA1", ["--aa1"])]:
+                log = work / f"texture-gpu-{mode}-{scale}.log"
+                bounded([str(texture_test), str(texture_fixture), "--gpu", *arguments], cwd=work,
+                        env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=30)
+                diagnostic = log.read_text()
+                expected = f"{mode} passed: 4096 RGBA samples, 16 cases, 0 mismatches (GPU, scale {scale})"
+                if expected not in diagnostic:
+                    raise RuntimeError(f"Missing scaled texture result; log: {log}")
+                print(diagnostic, end="")
     if args.gpu:
         surface_test = work / "gs-surface-test"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
@@ -80,6 +128,20 @@ def main():
                 cwd=work, env=environment, log=work / "queue-sign.log", timeout=15)
     bounded([str(queue_test)], cwd=work, env=environment, log=work / "queue-run.log", timeout=10)
     print((work / "queue-run.log").read_text(), end="")
+    card_test = work / "memory-card-test"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
+               f"-I{upstream / 'runtime/src'}", str(ROOT / "tests/memory_card.cpp"),
+               "-o", str(card_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "card-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(card_test)],
+                cwd=work, env=environment, log=work / "card-sign.log", timeout=15)
+    for mode in ["persist", "reopen", "retry", "partial", "hardlink", "shutdown", "shutdown-failure", "truncated"]:
+        directory = work / "cards" / ("persist" if mode == "reopen" else mode)
+        log = work / f"card-{mode}.log"
+        bounded([str(card_test), mode, str(directory)], cwd=work, env=environment, log=log, timeout=15)
+        print(next(line for line in reversed(log.read_text().splitlines()) if line.startswith("[memory-card]")))
     input_test = work / "window-input-test"
     command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                f"-I{stage / 'host'}", f"-I{upstream / 'runtime/include'}",
@@ -91,9 +153,10 @@ def main():
                 cwd=work, env=environment, log=work / "input-sign.log", timeout=15)
     bounded([str(input_test)], cwd=work, env=environment, log=work / "input-run.log", timeout=10)
     print((work / "input-run.log").read_text(), end="")
-    # Numerical facts from a separately built PCSX2 SW rasterizer, checked
-    # offline. No PCSX2 code is linked into the runtime or these fixtures.
+    # Additional runtime checks. AA1 reference facts come from a separate
+    # PCSX2 SW tool; no PCSX2 code is linked into the product.
     for name, source, extra, arguments in [
+        ("script-input", "tests/script_input.cpp", [f"-I{stage / 'runtime/src'}"], []),
         ("gs-stats", "tests/gs_stats.cpp", ["-pthread"], []),
         ("render-handoff", "tests/render_handoff.cpp", ["-pthread"], []),
         ("aa1-reference", "tests/aa1_geometry.cpp", [], [str(ROOT / "tests/fixtures/aa1-reference.txt")]),

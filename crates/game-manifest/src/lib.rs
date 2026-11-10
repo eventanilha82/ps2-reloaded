@@ -159,22 +159,11 @@ mod tests {
                 .iter()
                 .all(|m| m.source.verified_sha256.is_empty())
         );
-        assert!(
-            manifests
-                .iter()
-                .find(|m| m.game.id == "gow1")
-                .unwrap()
-                .require_buildable()
-                .is_err()
-        );
-        assert!(
-            manifests
-                .iter()
-                .find(|m| m.game.id == "gow2")
-                .unwrap()
-                .require_buildable()
-                .is_ok()
-        );
+        for id in ["gow1", "gow2"] {
+            let manifest = manifests.iter().find(|m| m.game.id == id).unwrap();
+            assert_eq!(manifest.runtime.engine, "ps2-web-recomp-native");
+            assert!(manifest.require_buildable().is_ok());
+        }
         let text = std::fs::read_to_string(root.join("games/gow2.toml")).unwrap();
         assert!(
             Manifest::parse(&text.replace("preserve_timing = true", "preserve_timing = false"))

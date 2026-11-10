@@ -159,3 +159,113 @@ em outras threads do processo e não foram declarados resolvidos.
 Estado: validação local restrita à primeira arena; escuta e campanha pendentes.
 Relatório e limites: `native-cadence.md`. Nada publicado.
 
+## C12 — Commit completo e confirmação de erros do memory card
+
+Alvos: `runtime/src/iop/sio2.{cpp,hpp}` e `runtime/src/system.cpp`.
+O flush anterior limpava `dirty` antes da escrita, truncava o destino e não
+forçava dados pendentes no encerramento. Seis regressões reais foram
+reproduzidas: retry perdido, card truncado por escrita parcial, alteração de
+hard link, perda dentro do debounce, shutdown com sucesso apesar da falha e
+aceitação de arquivo truncado. Persistência e reabertura comuns já passavam.
+
+Helper estreito segue o contrato de troca de arquivo completo do SDK: criar
+temporário exclusivo ao lado, conferir escrita/flush/sync/close e renomear.
+Falha preserva o destino e mantém dados pendentes. O encerramento força o
+commit; erro retorna não zero e motivo final `memory card write failed`.
+Carregamento exige o formato raw de 8.650.752 bytes, sem conversão automática.
+Os comandos SIO2 e dados do jogo são mantidos. Sem alteração de layout de
+snapshot ou código do jogo. Upstream permanece limpo e os dois patches
+possuem preimages exatos.
+
+Oito casos SIO2/filesystem e a integração sintética Metal passaram, incluindo
+refresh e VU incremental. Em 9/11, o jogo formatou/gravou o primeiro save
+e um processo novo o carregou pelo menu, sem snapshot. Sobrescrita do slot 1
+e novo carregamento passaram em cópia isolada. O PCSX2 existente carregou o
+slot nativo e gravou um segundo slot; o runtime nativo recarregou ambos em
+processos novos. Mais pontos/slots faltam. Não cobre Windows, outros formatos,
+queda de energia ou kill no meio da gravação. Relatório: [memory-cards.md](memory-cards.md).
+Estado: rascunho local, nada enviado ao upstream.
+
+## C13 — Apresentação bilinear suave em escala interna nativa
+
+Estado: experimento retirado por decisão do usuário, não proposto para envio.
+O staging atual restaura o shader original, inclusive em stages antigos.
+Os resultados abaixo são históricos e não certificam a saída composta PCRTC.
+
+Alvo: `runtime/src/gs/gpu/blit.wgsl`. O blit endurecia o interior dos pixels
+ampliados; a janela HiDPI desta máquina apresenta 512×448 em 1.920×1.440.
+Aplicar reconstrução bilinear suave, conservando centros e clamp, como o
+padrão BilinearSmooth do PCSX2. É uma escolha geral de apresentação, sem
+detecção de fontes ou alteração dos dados/raster do jogo.
+
+Sete casos com Metal real comparam o shader com um sampler linear do hardware.
+O anterior passa na identidade e falha em 2×; o candidato passa em todos,
+tolerância de um nível. Replay independente de quatro campos no PCSX2 SW
+e comparação HiDPI do mesmo framebuffer estão em
+[font-presentation.md](font-presentation.md). Não certifica hardware PS2,
+todos os efeitos ou detalhe HD na fonte original. Rascunho não publicado.
+
+## C14 — Prioridade do gamepad conectado
+
+Alvo: `host/window.cpp`, poller existente da primeira porta. Enquanto houver
+gamepad conectado nessa porta, ignorar input de gameplay do teclado. Sem
+gamepad, manter todas as teclas e restaurá-las após desconexão. Mapeamento
+SDL/PS2 e porta 2 permanecem existentes, sem remapear botões ausentes.
+
+A base combinava os estados e uma tecla podia sobrescrever um eixo do
+gamepad. O caso de prioridade do analógico direito falha na base; os dezoito
+casos até os bytes SIO2 passam no candidato. Check normal passou. Teste
+físico completo com controle substituto e campanha continuam pendentes.
+O diagnóstico do DS4 anterior foi encerrado pelo usuário após os quatro
+frontais responderem por ponte; nenhuma peça específica foi diagnosticada.
+Estado: rascunho local, nada enviado ao upstream.
+
+## C15 — Compor os dois circuitos de leitura do PCRTC
+
+Alvos: GS.cpp/GPU.cpp, descritores e o compute pass `display` existente.
+O runtime descartava o circuito 1 quando EN2 estava ativo. Caso próprio com
+PMODE `0x8023` falha na base: azul em vez da mistura vermelho/azul.
+Preservar buffers, formatos, retângulos, magnificação, MMOD/ALP/SLBG e
+BGCOLOR capturado; os caminhos de CPU, captura e apresentação compartilham
+o descritor. Sem filtro de fonte, mudança no jogo ou novo renderer.
+
+Trinta e um casos explícitos em CPU e 547 CPU/Metal em cada escala 1×/2×/3×
+passaram, incluindo todos os valores ALP e alphas de pixel contra o blender
+fixo da GPU. Referências: manual GS Sony e PCSX2 separado. Alpha de feedback
+e timing/entrelaçamento completo continuam pendentes. A referência final do
+quadro estático e a precisão do sampler foram verificadas em C16.
+Método e limites: [gs-pcrtc.md](gs-pcrtc.md). Estado: rascunho local, nada
+enviado ao upstream.
+
+## C16 — Precisão dos pesos no sampler GS
+
+Alvo: `raster.cpp` e os dois shaders GS existentes. Pesos fracionários de
+quatro bits e truncamento após os eixos horizontal/vertical substituem
+interpolação float com arredondamento final. A fórmula inteira preserva
+RGB/alpha constantes, coordenadas e código do jogo. Adaptação própria com
+preimages/resultados em `patches/ps2-web-recomp-aa1.toml`.
+
+A referência é o PCSX2 v2.8.2 já existente, em processo separado: 4.096
+amostras RGBA próprias, UV/STQ, capturadas após a composição. A base falha
+em 3.526; o candidato passa em CPU/Metal. A comparação do mesmo tutorial
+em 1× reduz o erro médio do recorte de 1,536 para 0,119 nível por canal.
+Restam diferenças; movimento, mipmaps e GS completo não são certificados.
+[Método](gs-texture-filter.md). Check normal/nativo, pipeline Metal e ambos
+os samplers passaram; runner aplicado e recaptura canônica idêntica ao
+candidato. 157 pares EE/VU e saves preservados. Estado: rascunho local,
+nada enviado ao upstream.
+
+## C17 — Compor os analógicos na entrada por scripts
+
+Alvo: `apply_presses` em `system.cpp` no runtime existente. A lista de
+eixos centralizava os quatro canais, apagando as direções de `--press` e
+retendo a entrada depois de terminar. Compor os grupos antes de aplicar os
+eixos, conservar a precedência explícita durante o hold e liberar no limite
+final. Sem alterações em lógica do jogo, clocks ou caminho de input físico.
+
+Vinte verificações próprias usam parser/aplicação originais e pacotes SIO2
+reais; treze divergem na base e zero no candidato. Check normal/nativo
+passou; Metal completo, refresh e verify também passaram. Adaptação exata no
+manifest de `system.cpp`, preservando o shutdown C12.
+[Método](input.md), [evidência](evidence/scripted-input.json). Rascunho local,
+nada enviado ao upstream.

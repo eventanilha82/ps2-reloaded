@@ -15,9 +15,9 @@ GAME_SUFFIXES = {".iso", ".cso", ".chd", ".elf", ".irx", ".ps2", ".state", ".bin
 HOME_PATH = re.compile(r"/(?:Users|home)/[^/\s]+/")
 BINARY_HEADERS = (b"\x7fELF", b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"MZ")
 TOPICS = (
-    "architecture", "compatibility", "progress", "input", "research", "upstreams",
+    "architecture", "compatibility", "master-plan", "gow2-m3", "gow1-m4", "progress", "input", "research", "upstreams",
     "additional-upstreams", "aa1-audio-research", "gs-aa1", "gs-queue",
-    "native-cadence", "differential-testing", "RUNTIME_NOTES", "CONTRIBUTIONS",
+    "native-cadence", "memory-cards", "font-presentation", "gs-pcrtc", "gs-texture-filter", "differential-testing", "RUNTIME_NOTES", "CONTRIBUTIONS",
 )
 
 
@@ -88,6 +88,11 @@ def check(root=ROOT):
         if hashlib.sha256(read_bytes(path)).hexdigest() != metadata[hash_key]:
             issues.append(f"{path.relative_to(root)}: synthetic fixture digest mismatch")
     pins = tomllib.loads(read_bytes(root / "third_party/pins.toml").decode())
+    texture = json.loads(read_bytes(root / "tests/fixtures/texture-filter-reference.json"))
+    for path, expected in [(root / "tests/fixtures" / texture["fixture"], texture["fixture_sha256"]),
+                           (root / texture["generator"], texture["generator_sha256"])]:
+        if hashlib.sha256(read_bytes(path)).hexdigest() != expected:
+            issues.append(f"{path.relative_to(root)}: synthetic texture reference digest mismatch")
     workflow = read_bytes(root / ".github/workflows/ci.yml").decode()
     for pin in pins["repository"]:
         if pin["name"] in ["rea-launcher-sdk", "ps2-web-recomp"] and pin["commit"] not in workflow:

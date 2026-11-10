@@ -1,0 +1,198 @@
+{
+  "date": "2026-11-05",
+  "platform": "macOS ARM64",
+  "status": "physical input remains unresolved; no runtime button workaround applied",
+  "controller": {
+    "vendor_hex": "054c",
+    "product_hex": "05c4",
+    "transport": "Bluetooth",
+    "sdl_version": "2.32.10"
+  },
+  "panel": {
+    "all_buttons": true,
+    "both_sticks": true,
+    "both_triggers": true,
+    "automatic_limit": false,
+    "sdl_seen_mask_hex": "00107ff0",
+    "face_button_events": 0,
+    "axis_update_records": 368,
+    "output": "private JSONL, SDL framebuffer capture and helper sources remain ignored"
+  },
+  "native_apple": {
+    "extended_profile_found": true,
+    "remapped_elements": false,
+    "positive_controls_observed": true,
+    "any_face_value_nonzero": false
+  },
+  "raw_hid": {
+    "implementation": "read-only IOKit input reports, independent of SDL and PS2 runtime",
+    "report_id_hex": "11",
+    "report_size_bytes": 78,
+    "total_reports": 11699,
+    "button_state_changes": 5,
+    "face_bits_seen_hex": "0",
+    "calibration": "user confirmed L1, Cross, Circle, Square, Triangle, L1; both L1 pulses were recorded",
+    "neutral_buttons_hex": "08,00,00",
+    "L1_pressed_buttons_hex": "08,01,00"
+  },
+  "reconnect": {
+    "user_report": "four face buttons still do not respond",
+    "panel_device_removed_and_added": true,
+    "raw_capture_followup": "new Bluetooth device and basic report 01 detected; full second calibrated sequence not established by raw collector"
+  },
+  "limits": [
+    "HID reports are exposed by macOS; this is not an over-the-air Bluetooth trace or electrical measurement",
+    "Device was exposed as IOHIDUserDevice; do not infer confirmed physical failure",
+    "Owner reports disassembly and reassembly; no specific faulty part or successful repair confirmed",
+    "USB data transport was subsequently confirmed; another-host comparison remains pending",
+    "No specific failed membrane, contact or PCB trace has been established"
+  ],
+  "source_hashes": {
+    "controller_panel.cpp": "fb8bdf8067668dad9b34de9f5bc97386dcc49e74a11d924f58618d7b7f4d6fe9",
+    "apple_input.mm": "c2c63ce4402d3ffe65cbce977213d3e23dba3a48d09ff605dfb2af083253e5fc",
+    "hid_input.cpp": "2c2ecf16b6dfeb692b0b81621b66412bc9bb01941cb7b897b759e029cd3ae506"
+  },
+  "usb_followup": {
+    "transport": "USB",
+    "usb_host_device_confirmed": true,
+    "hid_device_class": "AppleUserHIDDevice",
+    "vendor_hex": "054c",
+    "product_hex": "05c4",
+    "report_id_hex": "01",
+    "report_size_bytes": 64,
+    "reports_total": 37969,
+    "button_state_changes": 35,
+    "face_bits_seen_hex": "0",
+    "positive_inputs_observed": [
+      "D-pad",
+      "L1",
+      "R1",
+      "L2",
+      "R2"
+    ],
+    "user_report": "four face buttons still fail after connecting USB",
+    "scope": "independent read-only IOKit input report capture; no game or SDL button mapping involved",
+    "remaining": "identify faulty component; compare on another host; no physical repair confirmed",
+    "panel_usb_port_transition": "separate panel selection after hotplug not established; conclusions use independent HID capture"
+  },
+  "square_l2_followup": {
+    "transport": "USB",
+    "report_size_bytes": 64,
+    "source_sha256": "00187fe58fb82436bf754a60384bf4503b86798fc399b6bbd09cb3ec5da87d27",
+    "user_observation": "L2 reacts only when Square is pressed very hard; not with normal pressure",
+    "capture_scope": "prefix through report 12810, isolated from subsequent inputs",
+    "captured_input_state_changes": 27,
+    "square_bit_seen": false,
+    "max_l2_raw": 18,
+    "max_r2_raw": 0,
+    "raw_trigger_range": [
+      0,
+      255
+    ],
+    "interpretation": "small L2 pulses with no Square bit; possible mechanical loading or intermittent contact, not a component diagnosis",
+    "remaining": [
+      "verify seating and mechanical support with battery disconnected",
+      "identify board and film revision before replacement",
+      "another-host comparison still pending"
+    ]
+  },
+  "board_followup": {
+    "revision_reported_by_owner": "JDM-011",
+    "owner_test": "Initial bridge endpoints were unknown; owner subsequently reported Square and then all four face buttons working with instructed individual bridges to pad 9.",
+    "confirmed_test_ground": false,
+    "mapping_reference": "https://acidmods.com/forum/index.php?topic=43542.0",
+    "button_vias_image": "https://www.acidmods.com/RDC/DS4/JDM-011%20Buttons.jpg",
+    "scope": "PCB photographs and mapped button vias; no verified complete JDM-011 schematic identified",
+    "finding": "RDC documents face buttons as active low, signal to confirmed GND; film mating strip contains multiple signal/reference contacts",
+    "next_required": "inspect/reseat button-contact assembly with power disconnected; confirm normal physical-button operation without bridges",
+    "status": "All four face-button bypasses confirmed in SDL and SIO2 panel; normal physical-button operation, specific failed part and completed repair remain unverified.",
+    "ground_confirmation_scope": "Pin 9 identified by published pinout; no independent electrical measurement.",
+    "film_strip_pinout_reference": "https://archive.supercombo.gg/t/dual-shock-4-padhack-thread-aka-you-should-padhack-the-hfc4-pad-instead/166331",
+    "successful_followup": {
+      "date_local": "2026-11-05",
+      "owner_report": "wired bridge worked after instructions for film-strip pads 9 (GND) and 14 (Square)",
+      "test_endpoints_scope": "instruction and owner report; no electrical measurement or live photo confirmation",
+      "panel_source_sha256": "7583d75e2f84f5ad8107eb9b93a26314016529f40861137fdf5622152be870cb",
+      "events_prefix_bytes": 809305,
+      "events_prefix_sha256": "08e99011abb89b189da732a585fd3956d71b6b27172c7d64e036e7eb08a47e55",
+      "faces": {
+        "cross": {
+          "active_state_records": 0,
+          "records_reaching_sio2": 0,
+          "first_time_ms": null,
+          "last_time_ms": null
+        },
+        "circle": {
+          "active_state_records": 0,
+          "records_reaching_sio2": 0,
+          "first_time_ms": null,
+          "last_time_ms": null
+        },
+        "square": {
+          "active_state_records": 7,
+          "records_reaching_sio2": 7,
+          "first_time_ms": 5790947,
+          "last_time_ms": 5795613
+        },
+        "triangle": {
+          "active_state_records": 0,
+          "records_reaching_sio2": 0,
+          "first_time_ms": null,
+          "last_time_ms": null
+        }
+      },
+      "interpretation": "Square is recognized by SDL and SIO2 under bridge; film, contact interface or seating is suspected, no specific failed part established",
+      "remaining": "bridge tests for Cross, Circle and Triangle; normal physical-button operation after repair"
+    },
+    "all_faces_followup": {
+      "date_local": "2026-11-05",
+      "owner_report": "all four face buttons worked with wire bridges after instructions for pad 9 to pads 11, 12, 13 and 14 individually",
+      "test_endpoints_scope": "instructions and owner report; no independent electrical measurement or photo of actual endpoints",
+      "events_prefix_bytes": 811512,
+      "events_prefix_sha256": "609181b2b956031cfad3d3515f5a7d64bffcb02170f235dc8d926de14f5ace04",
+      "panel_source_sha256": "7583d75e2f84f5ad8107eb9b93a26314016529f40861137fdf5622152be870cb",
+      "faces": {
+        "cross": {
+          "active_state_records": 1,
+          "records_reaching_sio2": 1,
+          "first_time_ms": 6145029,
+          "last_time_ms": 6145029
+        },
+        "circle": {
+          "active_state_records": 1,
+          "records_reaching_sio2": 1,
+          "first_time_ms": 6187028,
+          "last_time_ms": 6187028
+        },
+        "square": {
+          "active_state_records": 7,
+          "records_reaching_sio2": 7,
+          "first_time_ms": 5790947,
+          "last_time_ms": 5795613
+        },
+        "triangle": {
+          "active_state_records": 2,
+          "records_reaching_sio2": 2,
+          "first_time_ms": 6156529,
+          "last_time_ms": 6156729
+        }
+      },
+      "interpretation": "All four face inputs are recognized correctly by SDL and SIO2 under bridge. Film, mating contact, common return or seating is suspected. No specific failed part or completed repair established.",
+      "remaining": "inspect/reseat button-contact assembly with power disconnected; confirm normal physical-button operation without bridges"
+    },
+    "rubber_pad_trial": {
+      "owner_report": "another face-button rubber pad was tried without restoring physical-button response",
+      "independent_verification": false,
+      "replacement_condition_and_compatibility_verified": false,
+      "interpretation": "reduces suspicion of the original rubber pad, without proving a specific failed film trace; common return or mating contact remains a hypothesis",
+      "next_test": "inspect/reseat the original film contact and pressure support; identify film common-return pad from an actual photo before a targeted ground bypass"
+    }
+  },
+  "owner_followup": {
+    "date_local": "2026-11-06",
+    "status": "owner ended hardware investigation and plans to buy another controller",
+    "preserved": "prior diagnostic captures and numerical evidence",
+    "physical_replacement_validation": "pending",
+    "specific_failed_component": "not established"
+  }
+}

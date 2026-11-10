@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-05",
+  "title": "GoW II tutorial font fidelity and native presentation C13",
+  "game_revision": "SCUS_974.81, fingerprinted-unverified",
+  "scope": "same decoded GS draw stream; graphics reference only, not an independent game boot or PS2 hardware capture",
+  "native_frame": {
+    "number": 9902,
+    "dimensions": [
+      512,
+      448
+    ],
+    "internal_scale": 1,
+    "sha256": "f2eaf5dded78956b235d609883f1938e5cfb2fabddb739c8a2e55dbd3d80d212"
+  },
+  "reference": {
+    "software": "PCSX2 v2.8.2 official macOS x86_64 build under Rosetta",
+    "renderer": "software, native scale",
+    "artifact_url": "https://github.com/PCSX2/pcsx2/releases/download/v2.8.2/pcsx2-v2.8.2-macos-Qt.tar.xz",
+    "artifact_sha256": "3ed9eb40a33eae67134142c24255a079be444f0616ca29575a04a37981f7d426",
+    "four_fields": true,
+    "initial_state_import": "freeze version 8; correct 32-bit GSVertex UV/FOG; original VRAM unchanged",
+    "q_preserved": true,
+    "synthetic_red_blue_checkerboard_calibration": "passed: explicit host-to-local upload and textured sprite",
+    "images": "engine-internal SaveFrame only",
+    "closest_field": {
+      "file": "00388_f00001_fr-1_01d00_C_24.png",
+      "rgb_sha256": "5fd122ded9e9000140e3810796f546936b465a8af8bcd42250bc6951bff6485d",
+      "regions": {
+        "all": {
+          "pixels": 229376,
+          "different_over_2": 171929,
+          "max": 125,
+          "mean_abs": 4.200003487723214,
+          "rms": 4.917295500387631
+        },
+        "tutorial": {
+          "pixels": 23220,
+          "different_over_2": 7589,
+          "max": 125,
+          "mean_abs": 1.648047660063164,
+          "rms": 2.1791135227535468
+        },
+        "font": {
+          "pixels": 19344,
+          "different_over_2": 6000,
+          "max": 125,
+          "mean_abs": 1.5790942928039702,
+          "rms": 2.1915052052851345
+        },
+        "HUD": {
+          "pixels": 24000,
+          "different_over_2": 15821,
+          "max": 34,
+          "mean_abs": 3.827583333333333,
+          "rms": 4.664297017415022
+        }
+      }
+    },
+    "logical_import_crosscheck": "same result after corrected direct import; no differing-layout claim",
+    "scanout_scope": "GetOutput framebuffer dump before PCRTC merge; does not validate the final composed scanout"
+  },
+  "presentation": {
+    "output_dimensions": [
+      1920,
+      1440
+    ],
+    "internal_dimensions": [
+      512,
+      448
+    ],
+    "internal_scale": 1,
+    "window_logical_dimensions": [
+      960,
+      720
+    ],
+    "backing_scale": 2,
+    "independent_presentation_reference": "real GPU fixed-function linear sampler",
+    "results": {
+      "old": {
+        "all": {
+          "pixels": 2764800,
+          "different_over_1": 735359,
+          "max_channel_error": 109,
+          "mean_abs_channel_error": 1.5209831934799383
+        },
+        "tutorial": {
+          "pixels": 281688,
+          "different_over_1": 95418,
+          "max_channel_error": 74,
+          "mean_abs_channel_error": 2.495923385684398
+        }
+      },
+      "smooth": {
+        "all": {
+          "pixels": 2764800,
+          "different_over_1": 0,
+          "max_channel_error": 1,
+          "mean_abs_channel_error": 0.03372359664351852
+        },
+        "tutorial": {
+          "pixels": 281688,
+          "different_over_1": 0,
+          "max_channel_error": 1,
+          "mean_abs_channel_error": 0.03532040176838677
+        }
+      }
+    }
+  },
+  "regression": {
+    "old": "fails 32x32 against hardware linear sampler after 16x16 identity passes",
+    "fixed": "7 cases passed: identity, integer/fractional scaling, downscale, clamp",
+    "color_tolerance": 1,
+    "cpu_reference_math_used_for_gpu_test": false,
+    "reference": "independent fixed-function GPU texture sampler"
+  },
+  "reference_default": {
+    "url": "https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/Pcsx2Config.cpp#L719",
+    "mode": "BilinearSmooth",
+    "source_sha256": "e5c740c30e3f09fbd3d396b0598dadf0e57ee89386931d00fc82e0c1c6fc6c57"
+  },
+  "implementation": "existing blit.wgsl presentation sampling only, exact-preimage private staging",
+  "game_textures_modified": false,
+  "game_code_modified": false,
+  "font_specific_mask_or_game_condition": false,
+  "user_feedback": {
+    "combat_audio": "clean in two short clips; current session also reported okay",
+    "visual": "poor smoothing/quality in command messages and tutorials, rather than missing button icons",
+    "updated_tutorial": "slightly better; user prefers boss scene for evaluation"
+  },
+  "integration_status": "passed: normal check and full synthetic native pipeline with Metal",
+  "limitations": [
+    "font atlas remains the original low-resolution asset",
+    "not byte-identical GS rendering or hardware PS2 certification",
+    "presentation smoothing is a policy choice matching reference defaults",
+    "dual PCRTC read-circuit composition remains a broader renderer limitation",
+    "no in-game save-point cycle completed yet"
+  ],
+  "runtime_refresh": {
+    "runner_sha256": "1c7d632f388c29f4d5305f741e8f34295cf67f328009d2a6b6b99892b32223a1",
+    "receipt_matches": true,
+    "sources": 157,
+    "objects": 157,
+    "size_mtime_preserved": true,
+    "save_path_preserved": true,
+    "persistent_save_files": 0
+  },
+  "policy_status": {
+    "status": "withdrawn at owner request",
+    "withdrawal_date": "2026-11-06",
+    "current_source": "pinned original blit, including older staged files",
+    "evidence": "presentation-withdrawal.json"
+  }
+}

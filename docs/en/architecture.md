@@ -65,6 +65,9 @@ and audio stability. Internal 4K requires measured backend limits, internal
 dimensions, correct aspect ratio, cadence and audio, plus Rust configuration.
 PCSX2's FPS/VPS/speed and GS cost separation are measurement references.
 
-GoW I uses a different ABI and a pinned PS2Recomp base through KIexster.
-Its adapter remains separate and unimplemented. Linux/Windows game execution
+By the owner's explicit November 10 decision, GoW I uses the same PS2 Web
+Recomp → wgpu → Metal pipeline as GoW II. Recompiled code, receipts, locks
+and cards stay per title; general runtime corrections are shared. The former
+PS2Recomp/KIexster OpenGL probe remains historical evidence without importing
+its ABI, renderer or overrides; [M4](gow1-m4.md). Linux/Windows game execution
 and distribution packaging remain future work.

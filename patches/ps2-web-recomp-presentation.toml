@@ -1,0 +1,7 @@
+# C13 withdrawn: restore the pinned original on fresh and older staging trees.
+# An explicit identity entry replaces previously materialized blit shaders.
+[[files]]
+path = "gpu/blit.wgsl"
+before_sha256 = "e7dcd54bdef3b0b4d6133eb8d0a1d86995976caa7b6e672ea00764a146536fbd"
+after_sha256 = "e7dcd54bdef3b0b4d6133eb8d0a1d86995976caa7b6e672ea00764a146536fbd"
+edits = []
