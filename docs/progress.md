@@ -42,3 +42,6 @@ Evidências: [M4](evidence/gow1-shared-runtime.json),
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).
 
 [C19 e controle final](evidence/audio-shutdown.json).
+
+Fullscreen nativo GoW I no macOS: o usuário confirmou entrada/saída por ⌃⌘F.
+[Evidência e escopo](evidence/macos-fullscreen.json).
