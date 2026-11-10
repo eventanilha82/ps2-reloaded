@@ -11,6 +11,7 @@ fn cli_contract() {
         ("compile-vu.txt", &["compile-vu", "--help"]),
         ("refresh-runtime.txt", &["refresh-runtime", "--help"]),
         ("doctor.txt", &["doctor", "--help"]),
+        ("probe-runtime.txt", &["probe-runtime", "--help"]),
         ("version.txt", &["--version"]),
     ];
     for (name, args) in cases {

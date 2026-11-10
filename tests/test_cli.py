@@ -31,11 +31,17 @@ class CliTests(unittest.TestCase):
     def test_help_and_bad_arguments(self):
         result = self.run_cli("--help")
         self.assertEqual(result.returncode, 0, result.stderr)
-        for command in ["inspect", "build", "run", "verify", "compile-vu", "refresh-runtime", "doctor"]:
+        for command in ["inspect", "build", "run", "verify", "compile-vu", "refresh-runtime", "doctor", "probe-runtime"]:
             self.assertIn(command, result.stdout)
         self.assertEqual(self.run_cli("--unknown").returncode, 2)
         self.assertEqual(self.run_cli("run", "gow2", "--frames", "no").returncode, 2)
         self.assertEqual(self.run_cli("inspect").returncode, 2)
+
+    def test_platform_probe_does_not_select_another_game_or_open_a_window(self):
+        result = self.run_cli("--state-dir", self.work / "state", "probe-runtime", "gow2")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("supports only gow1", result.stderr)
+        self.assertFalse((self.work / "state").exists())
 
     def test_inspect_fingerprints_but_does_not_claim_compatibility(self):
         iso = make_iso(self.work / "My Image.ISO", boot="SCUS_974.81")

@@ -1,0 +1,11 @@
+Compile and run a bounded GoW I platform probe. Does not build the game
+
+Usage: ps2-reloaded probe-runtime [OPTIONS] <GAME>
+
+Arguments:
+  <GAME>  Game to probe: gow1
+
+Options:
+      --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
+      --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
+  -h, --help                   Print help

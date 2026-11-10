@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Rust `probe-runtime gow1`: pinned sources and 40 private staged patches; upstream GS context compiled for ARM64. The Mac gate fails on Linux EGL and the GLSL 4.30 backend; GoW I gameplay remains pending.
+- GoW II progressed through the Palace puzzle, lift and cinematic to the Eastern Ramparts beam entrance. A 35,421-frame continuous control reproduced assisted-route cycles and image with an unchanged card; the installed PCSX2 processed a long replay without numerical timing equivalence.
 - CI fetches the same SDK-pinned Gitleaks 8.30.1 through the official API, checking version/SHA-256 after repeated release-link HTTP 504 failures; the full secret scan remains mandatory.
 
 - Scripted input composes left-stick directions with explicit axes and yields after the final events. Twenty parser/input/SIO2 checks; thirteen baseline mismatches reproduced.

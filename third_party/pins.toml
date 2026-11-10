@@ -18,6 +18,19 @@ url = "https://github.com/libsdl-org/SDL.git"
 commit = "5d249570393f7a37e037abf22cd6012a4cc56a71"
 license = "Zlib"
 
+# Separate GoW I ABI; these sources are never linked into the GoW II runner.
+[[repository]]
+name = "god-of-war-recomp"
+url = "https://github.com/KIexster/god-of-war-recomp.git"
+commit = "2d3c91dc173727058073c267bbfb27b3dab703a1"
+license = "GPL-3.0"
+
+[[repository]]
+name = "ps2recomp-gow1"
+url = "https://github.com/ran-j/PS2Recomp.git"
+commit = "c5a9d02573410a2085a4b4b831b0b68ba3515440"
+license = "GPL-3.0"
+
 [[artifact]]
 name = "wgpu-native-macos-aarch64"
 version = "v29.0.1.1"

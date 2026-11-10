@@ -168,3 +168,21 @@ copy and loaded on fresh boot. Original slot 1 also reloaded; both reads
 preserved the hash. The normal card remained untouched. No new listening,
 benchmark or runtime change occurred. M3 and the campaign remain open.
 [Evidence and scope](gow2-m3.md).
+
+## Consolidated M3 and GoW I gate — November 10, 2026
+
+GoW II: a fresh Palace-save-to-beam-entry boot ran without snapshots for
+35,421 frames / 174,104,558,266 cycles on Metal, stopping at the requested
+limit. Image/cycles matched the assisted route; the card stayed unchanged.
+Installed PCSX2 processed the longer replay; numerical alignment and a final
+frame comparison remain absent. [M3 results and limits](gow2-m3.md).
+
+GoW I: `probe-runtime gow1` privately stages pinned sources and 40 ordered
+patches, then compiles/runs the unchanged ARM64 upstream GS context. The CLI
+writes its report and fails on missing Linux EGL. Mac CGL provides OpenGL
+4.1/GLSL 4.10; upstream shaders use 4.30. No game boot or acceptance follows;
+the manifest still refuses game builds. [M4 gate](gow1-m4.md).
+
+`scripts/check.sh --native` and `PS2_GS=off python3 scripts/native_smoke.py --gpu`
+passed, including synthetic Metal comparisons. Campaign, prolonged listening,
+physical input and complete scene/timing equivalence remain unverified.

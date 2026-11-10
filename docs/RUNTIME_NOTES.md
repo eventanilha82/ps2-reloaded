@@ -172,3 +172,21 @@ da cópia privada e carregado em boot novo. O slot inicial também recarregou;
 ambas as leituras preservaram o hash. O card normal permaneceu intacto.
 Não houve nova escuta, benchmark ou mudança no runtime. M3 e a campanha
 continuam abertos. [Evidência e limites](gow2-m3.md).
+
+## M3 consolidado e gate de GoW I — 10/11/2026
+
+GoW II: um boot novo repetiu o save do Palácio até a entrada das vigas sem
+snapshots: 35.421 frames, 174.104.558.266 ciclos, Metal, parada pelo limite.
+Imagem/ciclos coincidiram com a rota assistida e o card permaneceu intacto.
+O replay maior rodou no PCSX2 instalado; falta alinhamento numérico e captura
+final. [Resultados e pendências M3](gow2-m3.md).
+
+GoW I: `probe-runtime gow1` prepara as fontes fixadas, aplica 40 patches em
+ordem na área privada, compila e executa o contexto GS upstream em ARM64.
+A CLI grava relatório e falha com EGL de Linux indisponível. O Mac oferece
+OpenGL 4.1/GLSL 4.10 e o backend usa GLSL 4.30. Isso não inicia ou valida o
+jogo; o manifest mantém o build recusado. [Gate M4](gow1-m4.md).
+
+`scripts/check.sh --native` e `PS2_GS=off python3 scripts/native_smoke.py --gpu`
+passaram, com a comparação Metal sintética. Isso não fecha campanha, escuta
+prolongada, controle físico ou equivalência completa de cenas/timing.

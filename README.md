@@ -8,14 +8,15 @@ O “RE” também remete a engenharia reversa, além da referência a Matrix Re
 O primeiro caminho implementado usa **PS2 Web Recomp nativo** e o núcleo do
 **REA Launcher SDK**. Plataforma testada: macOS ARM64, Apple M4.
 
-**Estado atual:** God of War II SCUS_974.81 executou menus, introdução, a
-primeira luta do Colosso e o banho de Rhodes como código nativo ARM64,
-com SDL2/wgpu/Metal no Apple M4. O primeiro ciclo de save real e carregamento
-pelo menu em processo novo passou, incluindo o caminho persistente do launcher.
+**Estado atual:** God of War II SCUS_974.81 concluiu dois encontros do Colosso
+e chegou à entrada das vigas de Eastern Ramparts como código nativo ARM64,
+com SDL2/wgpu/Metal no Apple M4. Saves no banho e no Palácio passaram em
+boots novos pelo menu; o card persistente normal permanece preservado.
 Após ampliar a cobertura VU apontada pelo profiler, o usuário confirmou
 60 FPS e áudio aparentemente bom na primeira arena (antes: 20 FPS e som
 picotado). Campanha, timing e os save points seguintes continuam pendentes.
-GoW I tem adaptador pendente.
+GoW I tem um [gate de plataforma reproduzível](docs/gow1-m4.md); seu runner
+ainda depende de adaptar o backend gráfico existente ao macOS.
 
 O launcher resolve a identificação da ISO/ELF, preparação de builds privados,
 invocação do compilador/runtime, verificação de integridade, logs e caminhos
@@ -52,6 +53,9 @@ foram validados.
 ```
 
 Após compilar, os mesmos subcomandos estão em `target/debug/ps2-reloaded`.
+`probe-runtime gow1` prepara e testa o contexto gráfico da base separada de
+GoW I sem dados comerciais. O resultado atual é uma falha de plataforma
+documentada; o comando não compila nem inicia o jogo.
 Execute na raiz do projeto ou informe `--project /caminho/do/projeto`.
 `--state-dir` seleciona outro diretório privado, relativo ao projeto quando
 o caminho não for absoluto. `PS2RECOMP_PROJECT` também seleciona o projeto.

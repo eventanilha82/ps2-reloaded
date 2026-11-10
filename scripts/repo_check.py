@@ -15,7 +15,7 @@ GAME_SUFFIXES = {".iso", ".cso", ".chd", ".elf", ".irx", ".ps2", ".state", ".bin
 HOME_PATH = re.compile(r"/(?:Users|home)/[^/\s]+/")
 BINARY_HEADERS = (b"\x7fELF", b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"MZ")
 TOPICS = (
-    "architecture", "compatibility", "master-plan", "gow2-m3", "progress", "input", "research", "upstreams",
+    "architecture", "compatibility", "master-plan", "gow2-m3", "gow1-m4", "progress", "input", "research", "upstreams",
     "additional-upstreams", "aa1-audio-research", "gs-aa1", "gs-queue",
     "native-cadence", "memory-cards", "font-presentation", "gs-pcrtc", "gs-texture-filter", "differential-testing", "RUNTIME_NOTES", "CONTRIBUTIONS",
 )

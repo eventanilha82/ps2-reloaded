@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../master-plan.md) · **English**
 
-Status checked on **November 9, 2026**, against the original M0–M7 milestones.
+Status checked on **November 10, 2026**, against the original M0–M7 milestones.
 Completion applies to the stated scope. Synthetic tests, initial gameplay
 and a complete campaign remain different evidence levels.
 
@@ -11,8 +11,8 @@ and a complete campaign remain different evidence levels.
 | M0 — Research and audit | Initial audit complete | References, revisions/licenses, REUSE/ADAPT matrix and minimal architecture | Revisit components for concrete needs; not an exhaustive audit of all upstream code |
 | M1 — Native runtime | Complete on macOS ARM64 | Existing runner built, native M4/Metal execution and original ISO-independent tests | Other platforms belong to M7; not complete PS2 semantic certification |
 | M2 — Rust launcher | Initial CLI scope complete | Pinned SDK, inspect/build/run/verify, manifests, logs, save paths, runtime refresh and incremental VU | GUI and end-user packaging are outside this CLI milestone |
-| M3 — God of War II | Partial; current priority | Two Colossus encounters completed, Bathhouse/Palace saves, clean listening and native↔PCSX2 Bathhouse interoperability | Remaining scenes and save points, replacement controller, long sessions, timing and campaign |
-| M4 — God of War I | Implementation pending | KIexster/PS2Recomp research; separate adapter/ABI decision | Integrate, build, execute and validate its own runtime/gameplay |
+| M3 — God of War II | Functional round consolidated; acceptance partial | Two encounters, two save points, puzzle/lift/cinematic up to Eastern Ramparts, clean listening and Bathhouse interoperability | Remaining scenes and save points, replacement controller, long sessions, timing and campaign |
+| M4 — God of War I | Started; macOS graphics blocker reproduced | Rust CLI stages the separate base and 40 patches; ARM64 upstream context probe; [platform gate](gow1-m4.md) | Adapt an existing backend to Mac APIs; build the game, execute and validate its runtime/gameplay |
 | M5 — Differential testing | Partial | Independent AA1, sampler and scanout; matched 1× tutorial and qualitative 361-frame input replay | EE/FPU/memory states, physics, collisions, AI, animation, timing and moving scenes |
 | M6 — Optimization and enhancements | Partial | VU AOT coverage, CPU/cadence investigation, GS/UI separation, general 1× fixes and synthetic 2×/3× checks | Unique-image FPS, real GPU profiling, sustained performance, in-game 2×/3× and 4K; complete widescreen/VSync/HiDPI validation |
 | M7 — Distribution | Pending | macOS development build and private Git/CI infrastructure | Packages, signing/notarization, end-user validation and Linux x86_64/Windows x86_64 runtimes |
@@ -53,10 +53,13 @@ establish physical input or game save-point persistence.
 
 ## Next completion order
 
-1. Extend GoW II progression from the first validated save and repeat persistence at later points.
-2. Validate the replacement controller and prolonged audio/sync sessions.
-3. Broaden GoW II scene coverage and behavioral/timing comparison.
-4. Implement and validate the separate GoW I adapter.
+On November 10 the user requested M3 consolidation and advancement to GoW I.
+GoW II acceptance criteria remain open; no waivers were added.
+
+1. Resolve the separate GoW I graphics blocker and integrate its runner.
+2. Resume GoW II progression from preserved saves and repeat persistence at later points.
+3. Validate the replacement controller and prolonged audio/sync sessions.
+4. Broaden GoW II scene coverage and independent behavioral/timing comparison.
 5. Consolidate 2×/3× and advance to 4K with real measurements.
 6. Prepare distribution and validate every advertised platform.
 

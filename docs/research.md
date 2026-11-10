@@ -187,3 +187,19 @@ e [additional-upstreams.md](additional-upstreams.md). O relato upstream de
 campanha não substitui teste local. Reverb ausente na base fixada e overflow
 sintético no caminho da referência exigem investigação própria; nenhum
 runtime/pin foi trocado ou código importado nesta rodada.
+
+## Início M4 e bloqueio de plataforma — 10/11/2026
+
+A base separada PS2Recomp `c5a9d025...` e KIexster `2d3c91dc...` agora está
+fixada em `third_party/pins.toml`. A CLI Rust prepara a pilha de 40 patches
+sem executar PowerShell e compila apenas o contexto GS upstream inalterado.
+Seu próprio código retornou EGL de Linux indisponível no Mac; CGL retornou
+OpenGL 4.1/GLSL 4.10, abaixo dos shaders 4.30 usados nesse backend. O gate
+registrado em [gow1-m4.md](gow1-m4.md) não constitui runner ou gameplay.
+A preparação da pilha não aprova todos os overrides/ajustes de relógio para
+futura integração; eles permanecem sujeitos à preservação da lógica original.
+
+O fonte GS compilado mantém notice GPL-3.0 e origem LightVelox `ac9efa070638ad3b3accd284de6f898d5ab271d1`.
+O [README atual do Waffle](https://github.com/Waffle565/God-Of-War-Native-Port#credits-and-license)
+explicita que sua branch runtime mantém GPL-3.0. Não foi importado outro
+renderer ou código GPL para o binário GoW II/CLI. [Licenças](../THIRD_PARTY.md).

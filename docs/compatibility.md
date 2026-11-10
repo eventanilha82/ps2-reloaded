@@ -2,8 +2,8 @@
 
 **Português (Brasil)** · [English](en/compatibility.md)
 
-Sessões de 2026-11-04 a 09, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
-Estado conferido em 9/11; registro cronológico, com a validação M3 em
+Sessões de 2026-11-04 a 10, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
+Estado conferido em 10/11; registro cronológico, com a validação M3 em
 [progressão e saves](gow2-m3.md).
 [Checklist do plano mestre](master-plan.md).
 
@@ -13,7 +13,7 @@ Estado conferido em 9/11; registro cronológico, com a validação M3 em
 | 2. Executável ARM64 | Cabeçalho Mach-O conferido | Mach-O ARM64 conferido | Pendente |
 | 3. Processo inicializado | Executado e encerrado | Executado com SDL2/wgpu/Metal no Apple M4 | Pendente |
 | 4. Menu funcional | Não se aplica | Seleção e início da introdução executados | Não validado |
-| 5. Gameplay funcional | Não se aplica | Dois encontros do Colosso concluídos, com gancho, magia e QTEs; Rhodes Palace carregado | Não validado |
+| 5. Gameplay funcional | Não se aplica | Dois encontros concluídos; saves no banho/Palácio; puzzle, elevador e cinematic até a entrada das vigas de Eastern Ramparts | Não validado |
 | 6. Renderização correta | AA1, composição PCRTC e 4.096 valores RGBA por sampler CPU/Metal | Tutorial 1× comparado após a composição; diferenças residuais e replay completo pendentes | Não validada |
 | 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; dez minutos no banho sem falta de PCM; usuário confirmou cinematics/tela limpas em sessão separada com 9.414.912 frames PCM consumidos sem falta; cobertura e sincronismo completos pendentes | Não validado |
 | 8. Input funcional | Dezoito casos teclado/gamepad e vinte de scripts até bytes SIO2 | Ataques e respostas observados; C14/C17 aplicados; controle substituto pendente | Não validado |
@@ -21,11 +21,16 @@ Estado conferido em 9/11; registro cronológico, com a validação M3 em
 | 10. Timing preservado | Sem alteração intencional; falta referência diferencial | Não validado | Não validado |
 | 11. Campanha completa | Não se aplica | Não validada | Não validada |
 
+O executável ARM64 de GoW I é, por enquanto, um diagnóstico de plataforma,
+não o runner do jogo. O contexto GS upstream falha com EGL de Linux; o CGL
+do Mac informa OpenGL 4.1/GLSL 4.10 e o backend usa GLSL 4.30. Nenhuma linha
+de gameplay de GoW I mudou por esse teste. [Gate M4](gow1-m4.md).
+
 O teste sintético confere stores em RAM para delay slot, anulação de
 branch-likely, 64 bits, FPU, LQ/SQ de 128 bits e não retorno de Exit. Os testes
 VU upstream passam em código ARM64 nativo e Wasm. Isso não comprova todas as
 instruções R5900, exceções, NaNs/denormals, alinhamento ou comportamento VU
-completo. Não ocorreu replay completo no PCSX2. A referência AA1 agora executa
+completo. O replay de input maior terminou no PCSX2, sem comparação final ou alinhamento numérico. A referência AA1 executa
 funções SW PCSX2 inalteradas num processo separado, com entradas sintéticas.
 
 O runner com SDL2 e wgpu-native executou a introdução e a primeira arena

@@ -52,10 +52,12 @@ runner. `run` é headless somente com um limite explícito de frames. Nenhum
 worker detached é usado pelo adaptador. Os formatos/caminhos ainda são de
 desenvolvimento; mudanças após uma release exigirão migração testada.
 
-O adaptador KIexster é separado e ainda não foi implementado. Seu runtime
-GPL, sua sequência de patches e a base `c5a9d025...` não são equivalentes ao
-PS2 Web Recomp MIT. O manifest recusa o build em vez de selecionar o runtime
-errado. Linux/Windows e empacotamento são etapas futuras.
+O adaptador de gameplay KIexster permanece separado e pendente. O comando
+`probe-runtime gow1` arquiva suas fontes fixadas, reproduz a pilha de patches
+em área privada e compila somente o contexto GS upstream. O gate reproduziu
+o bloqueio EGL/GLSL no Mac; [M4](gow1-m4.md). Seu runtime GPL e ABI não são
+equivalentes ao PS2 Web MIT. O manifest continua recusando o build do jogo.
+Linux/Windows e empacotamento são etapas futuras.
 
 ## Resolução e responsabilidade de cada camada
 

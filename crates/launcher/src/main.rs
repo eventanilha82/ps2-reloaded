@@ -51,6 +51,11 @@ enum Action {
     RefreshRuntime { game: String },
     /// Show the host, native tools and pinned runtime availability.
     Doctor,
+    /// Compile and run a bounded GoW I platform probe. Does not build the game.
+    ProbeRuntime {
+        /// Game to probe: gow1.
+        game: String,
+    },
 }
 
 fn execute(cli: Cli) -> Result<()> {
@@ -59,6 +64,15 @@ fn execute(cli: Cli) -> Result<()> {
     let on_signal = cancel.clone();
     ctrlc::set_handler(move || on_signal.store(true, std::sync::atomic::Ordering::Relaxed))?;
     match cli.command {
+        Action::ProbeRuntime { game } => {
+            ensure!(game == "gow1", "The platform probe supports only gow1");
+            let report = runtime_bridge::gow1::probe(&ctx, &cancel)?;
+            println!("{}", serde_json::to_string_pretty(&report)?);
+            ensure!(
+                report.context_available,
+                "GoW I graphics context unavailable; see docs/gow1-m4.md and the probe report"
+            );
+        }
         Action::Inspect { iso } => {
             let manifests = game_manifest::load_all(&ctx.project)?;
             let inspection = runtime_bridge::inspect(&ctx, &iso, &manifests)?;

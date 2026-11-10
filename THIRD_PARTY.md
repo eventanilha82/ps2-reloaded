@@ -13,6 +13,7 @@ está preservado em `licenses/ps2-web-recomp-MIT.txt`.
 |---|---|---|
 | REA Launcher SDK, Akita | MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`) | Dependência Cargo `rea-launcher` fixada por commit |
 | PS2 Web Recomp, Samir Nuri | MIT (`LICENSE`) | Compilador/runtime/scripts no build local |
+| PS2Recomp `c5a9d025...` e KIexster `2d3c91dc...` | GPL-3.0 e notices dos fontes GS derivados | Fontes fixadas e contexto GS compilado somente no probe privado de GoW I |
 | SDL2 2.32.10 | zlib (`LICENSE.txt`) | Compilado estaticamente no prefixo local |
 | wgpu-native v29.0.1.1 | MIT OR Apache-2.0 | Artefato ARM64 verificado por SHA-256; backend Metal |
 | CMake 4.1.3 | BSD-3-Clause e notices próprios | Ferramenta local de build |
@@ -31,8 +32,14 @@ deverá reunir as licenças/notices de todas elas, fontes correspondentes quando
 exigidas, licenças das bibliotecas estáticas e assinatura/notarização quando
 aplicável. Esse pacote ainda não foi criado ou publicado.
 
-Referências sem linkagem no binário atual: PS2Recomp e KIexster (GPL-3.0),
-PCSX2 (GPL-3.0 e notices por arquivo), Play! (licença BSD declarada no
+PS2Recomp/KIexster agora alimentam o probe privado de contexto de GoW I;
+não são ligados à CLI Rust ou ao runner GoW II. O fonte `gs_gl.cpp` mantém
+seu notice GPL-3.0 e origem LightVelox `ac9efa070638ad3b3accd284de6f898d5ab271d1`.
+As 40 adaptações upstream são preparadas para esse diagnóstico; isso não
+aprova seus overrides ou alterações de relógio para um futuro runner.
+[Método, pins e barreira de plataforma](docs/gow1-m4.md).
+
+Referências sem linkagem no produto atual: PCSX2 (GPL-3.0 e notices por arquivo), Play! (licença BSD declarada no
 `License.txt`), N64Recomp (MIT), OpenCMR2 (GPL-3.0), Shipwright (nenhuma licença
 raiz localizada nesta revisão; não reutilizar seu código), Ghidra (Apache-2.0),
 LLVM (Apache-2.0 com exceções LLVM), morluto/rea (MIT), projetos do Akita

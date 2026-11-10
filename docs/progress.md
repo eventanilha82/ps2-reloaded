@@ -2,13 +2,13 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 2026-11-09 (America/Sao_Paulo).
+Atualizado em 2026-11-10 (America/Sao_Paulo).
 
 - M0: auditoria e decisões em `research.md`; inventário dos 22 URLs solicitados em `evidence/upstreams.json` e revisões em `upstreams.md`.
 - M1: eerecomp, vurecomp, ps2runtime, SDL2 e runner nativo compilados em ARM64. Fixture sintética executada; jogo comercial também executado com Metal no Apple M4.
-- M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Oito testes Rust e seis da CLI passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
-- M3: GoW II SCUS_974.81/DVD9 compilou, concluiu a primeira luta do Colosso, passou pelo banho de Rhodes e chegou à segunda luta após completar a escalada. Primeiro ciclo real salvar/fechar/reabrir/carregar, sobrescrita e dois slots com interoperabilidade nativa↔PCSX2 passaram. Usuário confirmou cinematics/tela com áudio limpo. Conclusão da segunda luta, próximos save points, campanha, timing e controle físico substituto continuam pendentes. [Evidências e limites atuais](gow2-m3.md).
-- M4: ISO de GoW I identificada como SCUS_973.99. KIexster/Waffle565 auditados; adaptador GoW I ainda não implementado.
+- M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Onze testes Rust e quatorze Python passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
+- M3: rodada funcional consolidada. GoW II concluiu duas lutas do Colosso e validou saves no banho e no Palácio. Puzzle, elevador, cinematic de Zeus e entrada das vigas de Eastern Ramparts percorridos; controle contínuo de 35.421 frames reproduziu imagem/ciclos. Áudio ouvido limpo nos trechos confirmados. Demais cenas/save points, campanha, timing e controle físico substituto continuam pendentes. [Evidências e limites atuais](gow2-m3.md).
+- M4: iniciado por pedido do usuário. ISO SCUS_973.99 inspecionada; `probe-runtime gow1` prepara as fontes fixadas e 40 patches e compila o contexto upstream em ARM64. Gate falha com EGL de Linux; Mac fornece OpenGL 4.1/GLSL 4.10, backend usa GLSL 4.30. [Detalhes](gow1-m4.md). O runner do jogo continua pendente.
 - M5–M7: não concluídos.
 
 Os onze critérios estão separados em `compatibility.md`. Snapshots de
@@ -859,3 +859,32 @@ parada solicitada aos 154,70 s, exit 0. Isso não valida gameplay. M3 permanece
 aberto: controle substituto, timing independente, fidelidade em movimento,
 sessões longas, reverb SPU2 e campanha continuam pendentes.
 [Evidência sanitizada](evidence/gow2-save-cycle.json), [escopo M3](gow2-m3.md).
+
+### Consolidação M3 e início de M4 — 10/11
+
+A rota de Rhodes Palace passou pelo puzzle das duas placas de pressão,
+elevador, olho do Colosso, cinematic de Zeus, subida, passarela e janela
+até a entrada das vigas de Eastern Ramparts. Em um boot novo, sem snapshots,
+35.421 frames encerraram em 174.104.558.266 ciclos, Metal 1×, limite de frames,
+exit 0. A captura 35.400 e os ciclos finais coincidiram com a rota assistida;
+o card ficou intacto. As tentativas de equilíbrio/quedas e combate inferior
+foram registradas; terceiro save ainda não alcançado. Não houve patch do jogo.
+
+O PCSX2 v2.8.2 existente processou o replay de 27.451 frames: pausa automática
+final e modo de gravação constam do log. Capturas durante o replay mostraram
+gameplay; não houve captura final ou alinhamento numérico. A sessão encerrou
+aos 900,49 s pelo prazo do supervisor, exit 0. O arquivo ganhou 36 bytes após
+o prefixo original intacto. [Escopo M3](gow2-m3.md).
+
+Por pedido do usuário, M4 começou mantendo a homologação integral de M3 aberta.
+O usuário continua sem controle substituto. A CLI Rust agora reproduz a
+preparação separada de GoW I: base PS2Recomp/KIexster fixada, 40 patches em
+ordem, fonte GS upstream inalterado e probe Mach-O ARM64. O próprio contexto
+falhou com `EGL unavailable (libEGL.so.1)`; o Mac retornou OpenGL 4.1/GLSL 4.10,
+enquanto o backend exige GLSL 4.30. O comando retorna erro e grava relatório,
+sem criar receipt de build do jogo. A ISO SCUS_973.99 foi inspecionada somente
+para leitura; não houve geração de código comercial. [Gate M4](gow1-m4.md).
+
+Checks normais e nativos passaram, incluindo onze testes Rust, quatorze
+Python, regressões EE/VU e a integração sintética com comparação real Metal.
+Os saves e o runner C17 de GoW II não foram alterados.

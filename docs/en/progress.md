@@ -2,7 +2,7 @@
 
 [Português: full chronological log](../progress.md) · [Documentation](README.md)
 
-Updated November 9, 2026. This English page summarizes the current milestones;
+Updated November 10, 2026. This English page summarizes the current milestones;
 the linked Portuguese page retains the full dated investigation history.
 
 | Milestone | Observed status |
@@ -10,8 +10,8 @@ the linked Portuguese page retains the full dated investigation history.
 | M0 — audit | 22 initial sources, then six additional sources; decisions and revisions recorded |
 | M1 — native toolchain | eerecomp, vurecomp, runtime, SDL2 and runner built for ARM64; synthetic fixture ran with Metal |
 | M2 — Rust adapter | CLI, pinned SDK, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, locks and save paths |
-| M3 — first functional game | GoW II SCUS_974.81 completed the first Colossus and reached the second fight; first save cycle, overwrite and two-slot native↔PCSX2 interoperability passed; clean cinematics/screen listening confirmed; broader validation pending |
-| M4 — GoW I investigation | SCUS_973.99 identified; KIexster/Waffle audited; separate adapter pending |
+| M3 — first functional game | Functional round consolidated: two Colossus encounters, Bathhouse/Palace saves and progression to Eastern Ramparts beam entry; a fresh 35,421-frame route matched image/cycles. Full acceptance remains pending |
+| M4 — GoW I integration | Started: pinned source staging and ARM64 upstream context probe; Mac EGL/GLSL blocker reproduced. [Platform gate](gow1-m4.md); game runner pending |
 | M5–M7 | Not complete |
 
 ## Implemented and checked
@@ -30,7 +30,7 @@ the linked Portuguese page retains the full dated investigation history.
   commit/error reporting. Six reproduced base regressions, eight real-SIO2
   cases; [details and limits](memory-cards.md).
 
-Normal checks passed: formatting, ten Rust tests, Clippy and thirteen Python tests.
+Normal checks passed: formatting, eleven Rust tests, Clippy and fourteen Python tests.
 Native synthetic integration with Metal also passed, including preservation
 of generated sources/objects and a save marker, tamper refusal and VU updates.
 
@@ -507,3 +507,26 @@ ended it on requested stop at 154.70 seconds, exit 0, without gameplay
 validation. M3 remains open: replacement controller, independent timing,
 moving-scene fidelity, long sessions, SPU2 reverb and the campaign are pending.
 [Sanitized evidence](../evidence/gow2-save-cycle.json), [M3 scope](gow2-m3.md).
+
+## November 10: M3 consolidation and M4 start
+
+A fresh 35,421-frame Palace-to-beam-entry run used no snapshots and matched
+the assisted route's 174,104,558,266 cycles and frame 35,400 exactly. The card
+remained unchanged. Both pressure gates, lift, eye, Zeus cinematic and upper
+walkway were exercised; the third save and full campaign remain unverified.
+
+Installed PCSX2 v2.8.2 processed all 27,451 declared replay frames and paused
+automatically. Gameplay was captured during playback, not at the final frame;
+initial states were not numerically aligned. The supervisor ended the session
+at its 900.49-second deadline, exit 0. The original recording prefix remained
+intact with one additional trailing 36-byte record. [M3 scope](gow2-m3.md).
+
+At the user's request GoW I work started while full M3 acceptance remains
+open. The Rust CLI stages pinned sources and all 40 patches, compiles the
+unchanged upstream GS context for ARM64 and records its reproducible Linux-EGL
+failure on Mac. CGL reports OpenGL 4.1/GLSL 4.10; upstream shaders use 4.30.
+No game runner or commercial generated code was produced. [M4 gate](gow1-m4.md).
+
+Normal/native checks passed: eleven Rust tests, fourteen Python tests, EE/VU
+regressions and synthetic integration with actual Metal comparisons. GoW II's
+C17 runner and saves remain unchanged; replacement-controller validation is pending.

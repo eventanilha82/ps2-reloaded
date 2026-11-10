@@ -12,6 +12,7 @@ patches is preserved in `licenses/ps2-web-recomp-MIT.txt`.
 |---|---|---|
 | REA Launcher SDK, Akita | MIT OR Apache-2.0 | Commit-pinned portable Cargo dependency |
 | PS2 Web Recomp, Samir Nuri | MIT | Existing local compiler/runtime/scripts |
+| PS2Recomp `c5a9d025...` and KIexster `2d3c91dc...` | GPL-3.0 and derived GS source notices | Pinned sources and GS context linked only into the private GoW I probe |
 | SDL2 2.32.10 | zlib | Local static build |
 | wgpu-native v29.0.1.1 | MIT OR Apache-2.0 | SHA-256-verified ARM64 artifact; Metal backend |
 | CMake 4.1.3 | BSD-3-Clause and notices | Local build tool |
@@ -29,7 +30,13 @@ Cargo.lock records transitive dependencies. A future distribution package must
 collect applicable licenses/notices, static-library notices, corresponding source
 where required and platform signing/notarization. No such game package has been published.
 
-Reference-only projects include PS2Recomp/KIexster (GPL-3.0), PCSX2 (GPL and
+PS2Recomp/KIexster now supply the private GoW I context probe, not the Rust
+CLI or GoW II runner. `gs_gl.cpp` retains its GPL-3.0 notice and LightVelox
+origin `ac9efa070638ad3b3accd284de6f898d5ab271d1`. Staging the 40 upstream
+adaptations for this probe does not approve their overrides or clock changes
+for a future game runner. [Method, pins and blocker](docs/en/gow1-m4.md).
+
+Reference-only projects include PCSX2 (GPL and
 per-file notices), Play! (declared BSD), N64Recomp (MIT), OpenCMR2 (GPL),
 Ghidra (Apache-2.0), LLVM (Apache-2.0 with LLVM exceptions), morluto/rea (MIT)
 and Akita projects under their declared licenses. Shipwright's root license

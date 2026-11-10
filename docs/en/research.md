@@ -96,3 +96,18 @@ was installed or compiled, and none is linked into the product. Full replay
 and campaign validation remain pending.
 
 C17 corrects composition and release of scripted sticks in the existing input stage. Twenty real-parser/SIO2 checks reproduce thirteen baseline mismatches and pass with the candidate; [method](input.md) and local contribution draft C17.
+
+## M4 platform gate — November 10, 2026
+
+The separate PS2Recomp `c5a9d025...` / KIexster `2d3c91dc...` base is now
+pinned. Rust stages all 40 ordered patches without executing PowerShell and
+compiles only the unchanged upstream GS context. It fails on missing Linux
+EGL; Mac CGL reports OpenGL 4.1/GLSL 4.10 against backend shaders using 4.30.
+The [M4 gate](gow1-m4.md) is not a game runner or gameplay validation. Staging
+does not approve all upstream overrides/clock changes for future integration.
+
+The compiled GS source retains its GPL-3.0 notice and LightVelox origin
+`ac9efa070638ad3b3accd284de6f898d5ab271d1`. The current
+[Waffle README](https://github.com/Waffle565/God-Of-War-Native-Port#credits-and-license)
+states that its runtime branch retains GPL-3.0. No GPL renderer code is
+linked into the GoW II runner or Rust CLI. [Notices](../../THIRD_PARTY.en.md).
