@@ -269,3 +269,20 @@ passou; Metal completo, refresh e verify também passaram. Adaptação exata no
 manifest de `system.cpp`, preservando o shutdown C12.
 [Método](input.md), [evidência](evidence/scripted-input.json). Rascunho local,
 nada enviado ao upstream.
+
+## C18 — Evitar tearing na apresentação
+
+Alvo: seleção de `g_present_mode` no `attach_surface` do GPU existente.
+O Metal do M4 anuncia FIFO e Immediate; a base preferia Immediate, que pode
+cortar a imagem durante a varredura. Preferir Mailbox anunciado, senão FIFO.
+Não alterar o framebuffer interno, a lógica do jogo ou seus clocks.
+
+Seis casos de capacidades exercitam a seleção real: três falham na base,
+todos passam no fix. Os quinze casos de aquisição continuam passando com
+trabalho Metal real. A revisão corrigiu a liberação de recursos entre casos;
+a regressão final passou. Oito imagens de cinematic e ciclos finais ficaram
+idênticos; janela de 1.200 frames consumiu todo o PCM, sem faltas. O usuário
+confirmou que a linha sumiu. PCSX2 instalado forneceu comparação GS
+qualitativa, sem boot/decoder independente. [Método e limites](gs-vsync.md),
+[evidência](evidence/gs-vsync.json). Aplicado aos dois runners locais;
+rascunho próprio não enviado ao upstream.

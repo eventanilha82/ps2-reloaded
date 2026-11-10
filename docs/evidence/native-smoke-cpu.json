@@ -5,10 +5,10 @@
   "iso_unchanged": true,
   "host": "macos",
   "arch": "aarch64",
-  "runner": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794073488041211000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794073488136050000/build/native-smoke/ps2run",
-  "runner_sha256": "fafa806164e1d12e8ff13a174bb5d0cef1926bf123594b72e97839b19dd6cb5c",
-  "build_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794073488041211000/project/.work/ps2recomp/vu-builds/smoke-1794073522543754000/compile.log",
-  "run_log": "<PROJECT>/.work/smoke d'A\u00e7\u00e3o 1794073488041211000/project/.work/ps2recomp/logs/smoke-1794073518058816000.log",
+  "runner": ".work/smoke d'A\u00e7\u00e3o 1794346418048569000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794346418143204000/build/native-smoke/ps2run",
+  "runner_sha256": "6b8af0c72316b04ad5cd485d80a09e00541dbe2ff6cd17bb7b9c5eb542ea2467",
+  "build_log": ".work/smoke d'A\u00e7\u00e3o 1794346418048569000/project/.work/ps2recomp/vu-builds/smoke-1794346449415437000/compile.log",
+  "run_log": ".work/smoke d'A\u00e7\u00e3o 1794346418048569000/project/.work/ps2recomp/logs/smoke-1794346445963681000.log",
   "checks": [
     "taken branch delay slot",
     "branch-likely annulment",
@@ -48,7 +48,8 @@
     "truncated card refused without changes"
   ],
   "presentation_checks": [
-    "runtime refresh restores a stale staged blit without changing upstream or EE/VU objects; C13 smooth policy withdrawn"
+    "runtime refresh restores a stale staged blit without changing upstream or EE/VU objects; C13 smooth policy withdrawn",
+    "6 driver-capability cases select only FIFO or advertised Mailbox; Immediate and FIFO Relaxed are never selected (when --gpu)"
   ],
   "scanout_checks": [
     "31 explicit CPU PCRTC cases",

@@ -8,7 +8,26 @@
 namespace driver {
 WGPUSurfaceGetCurrentTextureStatus status;
 unsigned configured = 0, acquired = 0;
-void configure(WGPUSurface, const WGPUSurfaceConfiguration *) { ++configured; }
+std::vector<WGPUPresentMode> supported_modes;
+WGPUPresentMode selected_mode = WGPUPresentMode_Undefined;
+WGPUSurface create(WGPUInstance, const WGPUSurfaceDescriptor *) {
+    return reinterpret_cast<WGPUSurface>(std::uintptr_t{1});
+}
+WGPUStatus capabilities(WGPUSurface, WGPUAdapter, WGPUSurfaceCapabilities *output) {
+    static const WGPUTextureFormat format = WGPUTextureFormat_BGRA8Unorm;
+    *output = WGPU_SURFACE_CAPABILITIES_INIT;
+    output->formatCount = 1;
+    output->formats = &format;
+    output->presentModeCount = supported_modes.size();
+    output->presentModes = supported_modes.data();
+    return WGPUStatus_Success;
+}
+void free_capabilities(WGPUSurfaceCapabilities) {}
+void release(WGPUSurface) {}
+void configure(WGPUSurface, const WGPUSurfaceConfiguration *config) {
+    ++configured;
+    selected_mode = config->presentMode;
+}
 void acquire(WGPUSurface, WGPUSurfaceTexture *output) {
     WGPUSurfaceTexture result = WGPU_SURFACE_TEXTURE_INIT;
     result.status = status;
@@ -17,14 +36,22 @@ void acquire(WGPUSurface, WGPUSurfaceTexture *output) {
 }
 } // namespace driver
 
-// Replace only the two driver calls under test. Other GPU operations, including
-// pending GS draws and readback, run through the staged runtime and real Metal.
+// Surface capabilities/acquisition are the fake driver boundary. Shaders,
+// pending GS draws and readback still run through the real GPU.
+#define wgpuInstanceCreateSurface driver::create
+#define wgpuSurfaceGetCapabilities driver::capabilities
+#define wgpuSurfaceCapabilitiesFreeMembers driver::free_capabilities
+#define wgpuSurfaceRelease driver::release
 #define wgpuSurfaceConfigure driver::configure
 #define wgpuSurfaceGetCurrentTexture driver::acquire
 #ifndef PS2_GPU_SOURCE
 #define PS2_GPU_SOURCE "gs/gpu/gpu.cpp"
 #endif
 #include PS2_GPU_SOURCE
+#undef wgpuInstanceCreateSurface
+#undef wgpuSurfaceGetCapabilities
+#undef wgpuSurfaceCapabilitiesFreeMembers
+#undef wgpuSurfaceRelease
 #undef wgpuSurfaceConfigure
 #undef wgpuSurfaceGetCurrentTexture
 #include "gs/gs.hpp"
@@ -34,6 +61,38 @@ int main() {
     namespace gpu = ps2::gs::gpu;
     gs::init();
     if (!gpu::init(gpu::Mode::primary)) return 2;
+    bool passed = true;
+    struct Modes {
+        const char *name;
+        std::vector<WGPUPresentMode> available;
+        WGPUPresentMode expected;
+    };
+    const Modes modes[]{
+        {"fifo-only", {WGPUPresentMode_Fifo}, WGPUPresentMode_Fifo},
+        {"metal", {WGPUPresentMode_Fifo, WGPUPresentMode_Immediate}, WGPUPresentMode_Fifo},
+        {"metal-reversed", {WGPUPresentMode_Immediate, WGPUPresentMode_Fifo}, WGPUPresentMode_Fifo},
+        {"mailbox", {WGPUPresentMode_Fifo, WGPUPresentMode_Mailbox}, WGPUPresentMode_Mailbox},
+        {"all", {WGPUPresentMode_Immediate, WGPUPresentMode_Mailbox, WGPUPresentMode_Fifo}, WGPUPresentMode_Mailbox},
+        {"relaxed", {WGPUPresentMode_FifoRelaxed, WGPUPresentMode_Immediate, WGPUPresentMode_Fifo}, WGPUPresentMode_Fifo},
+    };
+    gpu::SurfaceTarget target{};
+    target.kind = gpu::SurfaceTarget::Metal;
+    target.width = target.height = 64;
+    for (const auto &test : modes) {
+        driver::supported_modes = test.available;
+        driver::configured = 0;
+        if (!gpu::attach_surface(target) || driver::configured != 1 || driver::selected_mode != test.expected) {
+            std::fprintf(stderr, "[gs-surface] %s: selected=%u expected=%u\n", test.name,
+                         unsigned(driver::selected_mode), unsigned(test.expected));
+            passed = false;
+        }
+        if (gpu::g_blit_group) wgpuBindGroupRelease(gpu::g_blit_group);
+        if (gpu::g_blit) wgpuRenderPipelineRelease(gpu::g_blit);
+        if (gpu::g_blit_params) wgpuBufferRelease(gpu::g_blit_params);
+        gpu::g_blit_group = nullptr;
+        gpu::g_blit = nullptr;
+        gpu::g_blit_params = nullptr;
+    }
     gpu::g_surface = reinterpret_cast<WGPUSurface>(std::uintptr_t{1});
     gpu::g_blit_params = gpu::make_buffer(32, WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst);
 
@@ -55,7 +114,6 @@ int main() {
     display.circuits[0].width = display.circuits[0].height = 64;
     display.width = display.height = 64;
     std::vector<std::uint32_t> clear(gs::kMemorySize / 4);
-    bool passed = true;
     unsigned draws = 0;
     for (const auto &test : cases) {
         driver::status = test.status;
@@ -99,6 +157,8 @@ int main() {
         }
     }
     gpu::g_surface = nullptr;
-    if (passed) std::fprintf(stderr, "[gs-surface] 15 cases passed: transient acquisition preserves surface, pending color/Z work completes\n");
+    wgpuBufferRelease(gpu::g_blit_params);
+    gpu::g_blit_params = nullptr;
+    if (passed) std::fprintf(stderr, "[gs-surface] 6 presentation and 15 acquisition cases passed: no tearing mode, transient surface preserved, pending color/Z completes\n");
     return passed ? 0 : 1;
 }

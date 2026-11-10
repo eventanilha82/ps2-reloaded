@@ -77,3 +77,6 @@ Referência adicional de 9/11: `exoteric33/ps2-native-recomp`, revisão
 Licença e fontes selecionados consultados para FPU, cards e SPU2; sem código
 incorporado ou dependência adicionada. [Escopo e hashes](docs/additional-upstreams.md).
 
+Referência C18: reutilizado o mesmo PCSX2 v2.8.2 instalado para replay GS
+qualitativo. Não foi incorporado código PCSX2 ao produto. A correção de
+VSync é própria sobre o PS2 Web Recomp MIT fixado; licenças e pins não mudam.

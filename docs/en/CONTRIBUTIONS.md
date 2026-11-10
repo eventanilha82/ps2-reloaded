@@ -43,3 +43,18 @@ Card storage details and platform/durability limits are in
 Before upstream submission, verify the exact target revision, reproduce the
 failure/fix and review the patch independently. Only submit a draft the owner
 has explicitly approved for that upstream destination.
+
+## C18 — Prevent presentation tearing
+
+Select advertised Mailbox, otherwise FIFO, in the existing GPU's
+`attach_surface`. Metal on the M4 offers FIFO and Immediate; the old policy
+selected Immediate. The fix preserves internal framebuffers, game logic
+and clocks. Three of six capability cases fail on the baseline; all pass
+on the fix, together with fifteen acquisition cases and real Metal work.
+Review caught per-case resource cleanup; the final regression passed.
+Eight cinematic images and final cycles remained identical. A 1,200-frame
+window consumed all PCM without starvation, and the user confirmed the
+line disappeared. Installed PCSX2 supplied qualitative GS replay, not an
+independent boot/decoder comparison. [Method and limits](gs-vsync.md),
+[evidence](../evidence/gs-vsync.json). Deployed to both local runners;
+our draft has not been submitted upstream.

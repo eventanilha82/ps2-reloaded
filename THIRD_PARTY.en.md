@@ -70,3 +70,7 @@ Additional November 9 reference: `exoteric33/ps2-native-recomp`, revision
 `830c7c33f8fc82d23825c019716563602fe5afd9`, MIT (Samir Nuri/exoteric33).
 License and selected FPU/card/SPU2 sources reviewed; no code imported or
 dependency added. [Scope and hashes](docs/en/additional-upstreams.md).
+
+C18 reference: the same installed PCSX2 v2.8.2 was reused for qualitative
+GS replay. No PCSX2 code was linked into the product. The VSync fix is our
+own adaptation of pinned MIT PS2 Web Recomp; licenses and pins are unchanged.
