@@ -65,3 +65,14 @@ and destination qualitatively, not timing, EE/FPU/memory states, full physics
 or visual fidelity. Cards, recordings, snapshots and images remain private.
 [Metadata](../evidence/gow2-save-cycle.json):
 `reference_interoperability.traversal_replay`.
+
+## Longer installed-reference replay — November 10
+
+PCSX2 v2.8.2 processed all 27,451 declared frames. The log confirmed automatic
+final pause and recording mode; captures during playback showed gameplay.
+No final capture or numerical initial-state alignment was obtained. The
+supervisor ended the session at 900.49 seconds, exit 0. The recording gained
+a trailing 36-byte record after its unchanged original header/prefix. This
+exercises the longer replay path without establishing timing, full physics
+or destination equivalence. [Metadata](../evidence/gow2-save-cycle.json),
+`extended_reference_replay`.

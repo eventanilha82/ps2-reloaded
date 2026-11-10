@@ -2,7 +2,8 @@
 
 [Português (Brasil)](../gow2-m3.md) · [Documentation](README.md)
 
-Status on **2026-11-09**. M3 remains open. Validation uses the local
+Status on **2026-11-10**. The functional round is consolidated; the acceptance
+criteria below remain open. Validation uses the local
 SCUS_974.81 edition, the existing ARM64 runner and Metal on Apple M4 at 1×.
 
 ## Actual progression and persistence
@@ -128,6 +129,33 @@ locked Mac prevented opening it; playback **never started**. Its supervisor
 received a requested stop after 154.70 seconds, exit 0, without gameplay
 validation. Independent comparison and the replacement physical controller
 remain pending.
+
+## Palace to Eastern Ramparts — November 10
+
+Normal controls completed both pressure gates, the lift, the Colossus eye,
+Zeus cinematic, the upper walkway climb and the broken window up to the beam
+entrance. The climb required jumping toward the overlapping ledge on the
+right; no physics or game-code change was used. Beam attempts included falls
+and lower-room combat. The third save point has not been reached.
+
+A fresh boot repeated Load → Rhodes Palace → beam entrance without snapshots:
+**35,421 frames**, **174,104,558,266 cycles**, Metal 1×, exit 0, frame-limit
+stop. Final cycles and frame 35,400 matched the assisted route exactly.
+The private card remained unchanged. This is same-runtime consistency;
+captured runs with dummy audio are not benchmarks or listening validation.
+
+After unlocking, the installed PCSX2 v2.8.2 accepted and processed all 27,451
+declared replay frames. Its log recorded the automatic final pause and switch
+to recording mode. Captures during playback showed gameplay; no final-frame
+capture was taken. The supervisor ended the session at its 900.49-second
+deadline, exit 0. The file gained one trailing 36-byte record while retaining
+its header and entire original prefix. Initial states were not numerically
+aligned; numerical timing and final-destination equivalence did not pass
+this comparison.
+
+The user still has no replacement controller. On November 10 they requested
+consolidation of M3 and advancement to GoW I. Outstanding acceptance gates
+remain recorded; a complete campaign or full M3 acceptance is not claimed.
 
 ## Remaining criteria
 

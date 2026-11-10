@@ -2,7 +2,8 @@
 
 **Português (Brasil)** · [English](en/gow2-m3.md)
 
-Estado de **9/11/2026**. M3 permanece aberto. A validação usa a edição local
+Estado de **10/11/2026**. A rodada funcional foi consolidada; os critérios
+de homologação abaixo permanecem abertos. A validação usa a edição local
 SCUS_974.81, o runner ARM64 existente e Metal no Apple M4, em 1×.
 
 ## Progresso real e persistência
@@ -132,6 +133,35 @@ O replay maior, de 27.451 frames, foi preparado para o PCSX2 v2.8.2 instalado.
 O Mac bloqueado impediu abri-lo; ele **não começou**. O supervisor recebeu
 parada solicitada após 154,70 s, exit 0, sem validação de gameplay. A comparação
 independente continua pendente, assim como o controle físico substituto.
+
+## Palácio até Eastern Ramparts — 10/11
+
+Comandos normais completaram o puzzle do pedestal e suas duas placas de
+pressão, o elevador, o ataque ao olho do Colosso, a cinematic de Zeus, a
+subida à passarela e a quebra da janela até a entrada das vigas. A subida
+exigiu saltar para a borda sobreposta à direita. Não houve alteração de
+física ou código. Tentativas de equilíbrio terminaram em quedas; a sala
+inferior e agarrões de arqueiros foram exercitados. O terceiro save ainda
+não foi alcançado.
+
+Um boot novo refez Load → Rhodes Palace → entrada das vigas sem snapshots:
+**35.421 frames**, **174.104.558.266 ciclos**, Metal 1×, exit 0, parada pelo
+limite. Os ciclos finais e a captura do frame 35.400 coincidiram com a rota
+assistida. O card privado manteve seu hash. É consistência do mesmo runtime;
+capturas com áudio dummy não são benchmark ou validação auditiva.
+
+Após o desbloqueio, o PCSX2 v2.8.2 instalado aceitou e processou o replay de
+27.451 frames. O log registrou pausa automática ao fim e mudança para modo
+de gravação. Capturas durante a reprodução mostraram gameplay; o quadro
+final não foi capturado. O supervisor encerrou a sessão aos 900,49 s, exit 0,
+por seu prazo. O arquivo terminou com um registro adicional de 36 bytes,
+mantendo o cabeçalho e todo o prefixo original. Os estados iniciais não estavam
+numericamente alinhados; essa rodada não aprova equivalência de timing ou
+destino final.
+
+O usuário confirmou que ainda não possui controle substituto. Em 10/11 pediu
+consolidar M3 e avançar para GoW I. O avanço de prioridade mantém os critérios
+pendentes registrados, sem declarar campanha completa ou homologação integral.
 
 ## Critérios ainda abertos
 

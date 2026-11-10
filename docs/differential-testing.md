@@ -84,3 +84,13 @@ Cards, gravações, snapshots e imagens permanecem privados. Metadados:
 [gow2-save-cycle.json](evidence/gow2-save-cycle.json), campo
 `reference_interoperability.traversal_replay`.
 
+## Replay maior na referência instalada — 10/11
+
+O PCSX2 v2.8.2 processou os 27.451 frames declarados. O log confirmou pausa
+automática final e troca para gravação; capturas durante a execução mostraram
+gameplay. Faltou captura final e alinhamento numérico dos estados iniciais.
+A sessão terminou pelo prazo de 900,49 s do supervisor, exit 0. O arquivo
+ganhou um registro de 36 bytes após o cabeçalho/prefixo original intacto.
+Isso amplia o exercício do caminho de replay, sem aprovar timing, física
+completa ou igualdade de destino. [Metadados](evidence/gow2-save-cycle.json),
+campo `extended_reference_replay`.
