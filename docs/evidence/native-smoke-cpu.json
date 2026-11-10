@@ -5,10 +5,10 @@
   "iso_unchanged": true,
   "host": "macos",
   "arch": "aarch64",
-  "runner": ".work/smoke d'A\u00e7\u00e3o 1794346418048569000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794346418143204000/build/native-smoke/ps2run",
-  "runner_sha256": "6b8af0c72316b04ad5cd485d80a09e00541dbe2ff6cd17bb7b9c5eb542ea2467",
-  "build_log": ".work/smoke d'A\u00e7\u00e3o 1794346418048569000/project/.work/ps2recomp/vu-builds/smoke-1794346449415437000/compile.log",
-  "run_log": ".work/smoke d'A\u00e7\u00e3o 1794346418048569000/project/.work/ps2recomp/logs/smoke-1794346445963681000.log",
+  "runner": ".work/smoke d'A\u00e7\u00e3o 1794348454564266000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794348454674763000/build/native-smoke/ps2run",
+  "runner_sha256": "e308ca2dbc3f2a4a12f51a7491c1b0aa0c4e16f06e0c5c4d5d255bf12db02f37",
+  "build_log": ".work/smoke d'A\u00e7\u00e3o 1794348454564266000/project/.work/ps2recomp/vu-builds/smoke-1794348488459654000/compile.log",
+  "run_log": ".work/smoke d'A\u00e7\u00e3o 1794348454564266000/project/.work/ps2recomp/logs/smoke-1794348484906621000.log",
   "checks": [
     "taken branch delay slot",
     "branch-likely annulment",
@@ -70,6 +70,9 @@
     "both sticks compose; explicit axes override only during their hold",
     "release boundaries and overlapping events",
     "script end yields to live input; port two preserved"
+  ],
+  "audio_shutdown_checks": [
+    "producer EOF precedes slow UI/renderer teardown; actual SDL dummy callback drains without shortage"
   ],
   "synthetic_gpu_required": false,
   "gameplay_validated": false

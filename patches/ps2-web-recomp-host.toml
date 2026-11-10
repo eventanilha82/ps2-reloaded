@@ -4,7 +4,7 @@
 [[files]]
 path = "window.cpp"
 before_sha256 = "4f2f2cb403f0c7180520c5c56edcd2ee0ef64275d262f596454d0a5da344cdce"
-after_sha256 = "671a250b50b3345de5b3e6aa79f61da6d8d4852f2f14ae16e29d7cae2e9cfadd"
+after_sha256 = "06c7a1a217874ebc2756db99c3d9223609a021df9a1cfecdb246bc5d71753b76"
 
 [[files.edits]]
 before = '''
@@ -489,6 +489,7 @@ int run_window(const std::function<int()> &emulate) {
     if (!threads) {
         ps2::g_options.on_vblank = on_vblank;
         const int result = emulate();
+        g_audio_output.finish();
         {
 #ifdef __APPLE__
             const ps2::host::AutoreleasePool pool;
@@ -533,6 +534,8 @@ after = '''
         const ps2::host::AutoreleasePool pool;
 #endif
         result = emulate();
+        // End PCM production before waiting for UI/render teardown.
+        g_audio_output.finish();
         done.store(true);
         ps2::wake_render_thread();
     });
