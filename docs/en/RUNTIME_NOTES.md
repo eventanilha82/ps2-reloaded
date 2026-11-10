@@ -156,3 +156,15 @@ Later control without restoring snapshots: Load menu → second fight,
 25,711 frames, 126,377,764,712 cycles, frame-limit stop, exit 0. Frame 25,200
 matched the assisted route, with identical terminal cycles. Local consistency,
 not independent timing certification or fight completion.
+
+## Second fight and Palace save — November 9, 2026
+
+The same C17 completed the second Colossus encounter, both QTEs and L1/R1
+escape. Load → Rhodes Palace entrance also passed without snapshots:
+42,681 frames, 209,788,868,562 cycles, requested limit, exit 0. Native final
+captures matched; this does not certify independent timing. The next save,
+Rhodes Palace / Normal / 0:23:25, was written to an empty slot of a private
+copy and loaded on fresh boot. Original slot 1 also reloaded; both reads
+preserved the hash. The normal card remained untouched. No new listening,
+benchmark or runtime change occurred. M3 and the campaign remain open.
+[Evidence and scope](gow2-m3.md).

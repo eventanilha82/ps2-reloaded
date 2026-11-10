@@ -473,3 +473,37 @@ route without restoring snapshots: 25,711 frames, Metal 1×, frame-limit stop,
 for byte, with identical terminal cycles. Wall time was 219.48 seconds with
 captures; not a benchmark or independent timing reference. Fight completion,
 the next save point and campaign remain pending.
+
+## Second fight completed and second save point — November 9
+
+C17 completed both second-fight takedowns and the L1/R1 escape, ran the next
+movie and loaded Rhodes Palace. Normal controls opened the door and reached
+the altar; the climb required aligning the jump between railings. Missed
+approaches remain recorded as navigation, not a diagnosed physics fault.
+No code or dependency pin changed.
+
+A fresh process repeated Load → completed second fight → Palace entrance
+without snapshots: 42,681 frames, 209,788,868,562 cycles, Metal 1×, exit 0,
+frame-limit stop. Cycles matched the assisted route. Two-frame continuations
+from the final states yielded byte-identical images at 42,681/42,682. The
+397.49 seconds with captures are not a benchmark or independent timing
+comparison; no new audio listening occurred.
+
+The original game wrote empty slot 2 of the private card copy, showed Save
+Complete and a fresh boot without a quick state loaded Rhodes Palace through
+the menu: Spartan (Normal), 0:23:25. Another fresh boot resumed original
+Rhodes Bathhouse slot 1, 0:09:59. The card retained its hash on both loads;
+the normal persistent card remained untouched. The second real save → close
+→ reopen → load cycle passed, not the full campaign.
+
+Two SIO2 diagnostics confirmed FF L2 pressure and neutral sticks; explicitly
+centering the right stick left the final capture identical. Earlier lost
+spells corresponded to recovery/animation timing and Circle used outside a
+spell, without a mapping change.
+
+The longer 27,451-frame replay was prepared for installed PCSX2 v2.8.2, but
+the locked Mac prevented opening it. Playback never started; the supervisor
+ended it on requested stop at 154.70 seconds, exit 0, without gameplay
+validation. M3 remains open: replacement controller, independent timing,
+moving-scene fidelity, long sessions, SPU2 reverb and the campaign are pending.
+[Sanitized evidence](../evidence/gow2-save-cycle.json), [M3 scope](gow2-m3.md).

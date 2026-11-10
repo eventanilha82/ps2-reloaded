@@ -14,7 +14,8 @@
     "following_wall_climb_started": true,
     "second_colossus_encounter_reached": true,
     "following_wall_climb_completed": true,
-    "second_colossus_encounter_completed": false
+    "second_colossus_encounter_completed": true,
+    "rhodes_palace_entrance_and_save_altar": true
   },
   "save": {
     "created_by_original_game": true,
@@ -37,7 +38,7 @@
     "card_unchanged_by_load": true
   },
   "scope": {
-    "first_save_point_only": true,
+    "first_save_point_only": false,
     "campaign_complete": false,
     "independent_game_timing": false,
     "replacement_controller": false,
@@ -45,9 +46,13 @@
     "pcsx2_card_interoperability": "passed for native-created first slot loaded in existing PCSX2, then reference-created second slot loaded natively; same Bathhouse save point only",
     "long_audio": "ten-minute ambient scene completed; other conditions pending",
     "audio_visibility": "Ten-minute run visibility unverified; separate current window confirmed by user listening to cinematics and screen",
-    "other_save_points": false,
+    "other_save_points": true,
     "overwrite_existing_slot_on_isolated_card_copy": true,
-    "multiple_logical_slots": true
+    "multiple_logical_slots": true,
+    "save_points_validated": [
+      "Rhodes Bathhouse",
+      "Rhodes Palace"
+    ]
   },
   "raw_artifacts": "Private ignored .work/ only; no game/card/BIOS/snapshot bytes included",
   "long_audio": {
@@ -247,6 +252,22 @@
       "gameplay_capture_matches_pre_shutdown_card_load": true,
       "terminal_reason": "[ee] stopped after 1801 frames, 8855238031 cycles: frame limit reached",
       "exit_code": 0
+    },
+    "longer_replay_attempt": {
+      "declared_frames": 27451,
+      "format_version": 1,
+      "encoder_control": "Reproduces the previously accepted 361-frame input byte for byte",
+      "reference_version": "PCSX2 v2.8.2 existing installed binary",
+      "new_emulator_installed": false,
+      "private_profile_only": true,
+      "reader_opened": false,
+      "replay_started": false,
+      "gameplay_validated": false,
+      "blocker": "Computer Use reported locked Mac; manual unlock required",
+      "supervisor_reason": "requested stop",
+      "exit_code": 0,
+      "wall_seconds": 154.69739612500416,
+      "success_inferred_from_exit": false
     }
   },
   "post_wall_progression": {
@@ -327,7 +348,8 @@
       "reason": "50-second supervisor timeout; owned group terminated and reaped; runner exit code not recorded",
       "metal_retry_same_commands_completed": true
     },
-    "scope": "Snapshot-assisted navigation and scene coverage only; no independent timing, final graphics fidelity, sustained FPS, listening or campaign proof"
+    "scope": "Snapshot-assisted navigation and scene coverage only; no independent timing, final graphics fidelity, sustained FPS, listening or campaign proof",
+    "historical_phase": "Climb-to-encounter coverage recorded before the completion below"
   },
   "continuous_second_encounter_control": {
     "new_process": true,
@@ -345,5 +367,89 @@
     "wall_seconds": 219.47500470799787,
     "performance_benchmark": false,
     "scope": "Uninterrupted Load-menu to second-encounter route consistency in the same native runtime; not independent timing, fight completion or campaign validation"
+  },
+  "second_encounter_completion": {
+    "normal_pad_input_only": true,
+    "both_takedown_sequences_completed": true,
+    "alternating_l1_r1_escape_completed": true,
+    "following_movie_executed": true,
+    "rhodes_palace_gameplay_reached": true,
+    "runner_or_game_logic_changed": false,
+    "capture": true,
+    "real_audio_listening": false,
+    "performance_benchmark": false,
+    "navigation_limits": "Combat attempts missed spell windows; jumps required alignment between railings; unsuccessful commands are retained privately and do not demonstrate a runtime physics bug",
+    "continuous_control": {
+      "new_process": true,
+      "loaded_runtime_snapshot": false,
+      "original_load_menu": true,
+      "normal_input_events": 1302,
+      "explicit_axis_events": 4,
+      "frames": 42681,
+      "terminal_cycles": 209788868562,
+      "metal": true,
+      "exit_code": 0,
+      "terminal_reason": "[ee] stopped after 42681 frames, 209788868562 cycles: frame limit reached",
+      "wall_seconds": 397.4922732499981,
+      "same_terminal_cycles_as_assisted_route": true
+    },
+    "post_route_capture_control": {
+      "method": "Two-frame continuation from each final state; same neutral input and separate private cards",
+      "frames": [
+        42681,
+        42682
+      ],
+      "sha256": [
+        "260e4aecfbd681bac265b851b46aaaf96ca002ce2191687a9528504a946208c6",
+        "f2b0d11cb1461125bb4ba53920ada731b758408fc5c367920adae10a52ba2531"
+      ],
+      "byte_identical": true,
+      "terminal_reason": "[ee] stopped after 42682 frames, 209793783764 cycles: frame limit reached",
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    "scope": "Second-encounter completion and native route consistency only; not independent timing, final scene fidelity, audio listening, sustained performance or campaign validation"
+  },
+  "palace_save_cycle": {
+    "save_title": "Rhodes Palace",
+    "slot": 2,
+    "previous_slot_preserved": 1,
+    "game_time": "0:23:25",
+    "created_by_original_game": true,
+    "save_complete_observed": true,
+    "card_bytes": 8650752,
+    "whole_file_commits": 1,
+    "card_before_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+    "card_after_sha256": "3c2ca17a9c87475d4757d7c7e68a9007f928aa224716d23ee54b4825a88ceb3e",
+    "normal_persistent_card_unchanged": true,
+    "save_terminal_reason": "[ee] stopped after 51001 frames, 250683372646 cycles: frame limit reached",
+    "save_exit_code": 0,
+    "cold_load_new_process": true,
+    "cold_load_runtime_snapshot": false,
+    "original_load_menu_observed": true,
+    "gameplay_resumed_at_palace_altar": true,
+    "card_unchanged_by_load": true,
+    "load_terminal_reason": "[ee] stopped after 1801 frames, 8855238511 cycles: frame limit reached",
+    "load_exit_code": 0,
+    "first_slot_reloaded_in_another_fresh_process": true,
+    "first_slot_game_time": "0:09:59",
+    "first_slot_gameplay_resumed_at_bathhouse": true,
+    "card_unchanged_by_first_slot_reload": true,
+    "first_slot_terminal_reason": "[ee] stopped after 1801 frames, 8855237965 cycles: frame limit reached",
+    "first_slot_exit_code": 0,
+    "scope": "Two save points on isolated card copies; not later points, complete filesystem, interrupted writes or campaign"
+  },
+  "magic_input_diagnostic": {
+    "right_stick_explicitly_centered_and_control_runs": 2,
+    "l2_reports_per_run": 80,
+    "neutral_reports_per_run": 41,
+    "l2_pressure": "FF",
+    "same_terminal_cycles": true,
+    "final_capture_identical": true,
+    "capture_sha256": "b7db8fa5cbdfaef0af31872576731f8649f883477b7bb2b4cbef2290a8b0b60d",
+    "mapping_or_game_changed": false,
+    "interpretation": "Fresh L2 edges cast when idle; Circle outside an active spell started a grab animation. Not evidence of a mapping fault."
   }
 }

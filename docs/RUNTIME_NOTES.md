@@ -160,3 +160,15 @@ Controle posterior sem restaurar snapshots: menu Load → segunda luta,
 25.711 frames, 126.377.764.712 ciclos, parada pelo limite, exit 0. Frame
 25.200 idêntico à rota assistida e mesmos ciclos finais. Consistência local,
 sem certificação independente de timing ou conclusão da luta.
+
+## Segunda luta e save do Palácio — 9/11/2026
+
+O mesmo C17 concluiu o segundo encontro do Colosso, incluindo os dois QTEs e
+a fuga L1/R1. Load → entrada de Rhodes Palace também passou sem snapshots:
+42.681 frames, 209.788.868.562 ciclos, limite solicitado, exit 0. A comparação
+nativa das capturas finais foi idêntica; não certifica timing independente.
+O save seguinte, Rhodes Palace / Normal / 0:23:25, foi gravado em slot vazio
+da cópia privada e carregado em boot novo. O slot inicial também recarregou;
+ambas as leituras preservaram o hash. O card normal permaneceu intacto.
+Não houve nova escuta, benchmark ou mudança no runtime. M3 e a campanha
+continuam abertos. [Evidência e limites](gow2-m3.md).

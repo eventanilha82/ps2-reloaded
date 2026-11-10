@@ -77,3 +77,11 @@ through the menu in a fresh native process. Gameplay resumed and its final
 capture matched the earlier-copy load byte for byte. Native loading preserved
 the raw hash. This covers that slot/point and revision, not arbitrary formats
 or the full campaign.
+
+The second save point, Rhodes Palace, also passed on November 9: the game
+wrote empty slot 2 of a private copy and showed Save Complete. A fresh boot
+loaded Palace / Normal / 0:23:25; another resumed original Bathhouse slot 1,
+0:09:59. Both loads retained the copy's hash and the normal card stayed
+intact. PCSX2 interoperability above still covers only the Bathhouse; the
+reference did not load the new Palace save in this run.
+[Results and limits](gow2-m3.md).

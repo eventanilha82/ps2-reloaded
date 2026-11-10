@@ -17,8 +17,9 @@ foi alterado nesta validação.
 Após carregar esse save, foram percorridos o gancho, as plataformas, o
 portão, o combate seguinte, outra escada e a sequência de força contra o
 pé do Colosso. A escalada posterior foi concluída e a segunda luta foi
-alcançada; sua conclusão e o próximo save point ainda faltam. Dificuldade de
-navegação por scripts não é, por si só, defeito de colisão ou física.
+alcançada e concluída. O segundo ciclo real de save passou em **Rhodes
+Palace**, conforme a continuação abaixo. Dificuldade de navegação por scripts
+não é, por si só, defeito de colisão ou física.
 
 Uma rodada de controle iniciou em processo novo e repetiu o percurso desde
 o menu Load até a escalada, por 21.811 frames, sem carregar snapshots. O
@@ -44,7 +45,8 @@ além dos oito testes sintéticos de armazenamento. Em uma cópia isolada do
 card, o jogo também confirmou a sobrescrita do slot 1, mostrou Save Complete
 e um processo novo carregou o save atualizado (0:09:59 → 0:10:07). O hash da
 cópia mudou na gravação e permaneceu igual no carregamento; o card persistente
-normal ficou intacto. Outros save points, mais de dois slots,
+normal ficou intacto. O save seguinte foi validado depois, conforme abaixo.
+Mais de dois slots,
 encerramento forçado durante gravação e campanha
 continuam fora desse resultado. Cards, imagens, BIOS, ISO e snapshots ficam
 somente em `.work/`, ignorados. Evidência sanitizada:
@@ -95,6 +97,42 @@ coincidiu byte a byte com a rota assistida, e os ciclos finais foram iguais.
 Isso verifica consistência no mesmo runtime, sem provar timing independente
 ou conclusão da luta. O replay curto no PCSX2 abaixo não compara essa luta.
 
+## Segunda luta concluída e save no Palácio
+
+A segunda luta terminou com golpes, magia, travessias do gancho nas duas
+direções, as duas sequências de finalização e a fuga alternando L1/R1. O jogo
+exibiu a cinematic seguinte e carregou a entrada de Rhodes Palace. A subida
+posterior exigiu alinhar o salto à abertura entre os corrimãos; os comandos
+anteriores não chegaram à plataforma. Nenhuma correção de física ou patch do
+jogo foi usada para superar essa navegação. O C17 permanece com o mesmo hash.
+
+Um processo novo refez o menu Load, a rota e a segunda luta inteira sem
+restaurar snapshots: **42.681 frames**, **209.788.868.562 ciclos**, Metal 1×,
+exit 0, parada `frame limit reached`. A rota assistida encerrou nos mesmos
+ciclos. Continuações de dois frames, a partir dos estados finais de ambas
+as rotas, produziram capturas idênticas nos frames 42.681 e 42.682. Isso
+verifica consistência no mesmo runtime, sem referência independente de timing.
+Os 397,49 s com captura não são benchmark.
+
+O jogo abriu a porta superior do Palácio, alcançou o altar e gravou o slot 2
+vazio da cópia privada, mostrando **Save Complete**. Em boot novo, sem quick
+state, o menu listou **Rhodes Palace / Spartan (Normal) / 0:23:25** e retomou
+gameplay no altar. Outro boot novo carregou o slot 1 original do banho. O
+card de 8.650.752 bytes ficou inalterado nos dois carregamentos;
+o card persistente normal do launcher continuou intacto. Isso amplia a
+persistência a dois save points, sem validar os demais pontos ou a campanha.
+
+O diagnóstico de input confirmou L2 com pressão `FF` em 80 relatórios SIO2,
+além de 41 neutros, em cada uma de duas rodadas. Forçar o stick direito ao
+centro não mudou a captura final. O problema das tentativas anteriores era
+o momento dos comandos: Círculo fora da magia iniciava uma animação de agarrar.
+Não foi necessário alterar o mapa de botões ou o jogo.
+
+O replay maior, de 27.451 frames, foi preparado para o PCSX2 v2.8.2 instalado.
+O Mac bloqueado impediu abri-lo; ele **não começou**. O supervisor recebeu
+parada solicitada após 154,70 s, exit 0, sem validação de gameplay. A comparação
+independente continua pendente, assim como o controle físico substituto.
+
 ## Critérios ainda abertos
 
 - Controle físico completo: o usuário ainda não tem o substituto. Os testes
@@ -106,7 +144,7 @@ ou conclusão da luta. O replay curto no PCSX2 abaixo não compara essa luta.
   A visibilidade da rodada de dez minutos não foi confirmada; a escuta posterior
   nas cinematics/tela foi confirmada pelo usuário. O reverb SPU2 também está
   ausente na base fixada e requer investigação própria.
-- Gráficos: a cobertura inclui o primeiro chefe, água, travessia e a segunda luta;
+- Gráficos: a cobertura inclui os dois encontros, água, travessia e o Palácio;
   a equivalência de todas as cenas e o deinterlace em movimento faltam.
 - Timing/comportamento: ausência de alteração intencional de clocks não é
   prova diferencial de física, colisões, IA ou animação.

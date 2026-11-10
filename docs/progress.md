@@ -825,3 +825,37 @@ limite, 126.377.764.712 ciclos, exit 0. O frame 25.200 coincidiu byte a byte
 com a rota assistida, e os ciclos finais foram iguais. Foram 219,48 s de
 parede com captura; não é benchmark nem referência independente de timing.
 A conclusão da luta, o próximo save point e a campanha continuam pendentes.
+
+### Segunda luta concluída e segundo save point — 9/11
+
+O C17 concluiu as duas finalizações da segunda luta e a fuga com L1/R1,
+executou a cinematic seguinte e carregou Rhodes Palace. Comandos normais
+abriram a porta e alcançaram o altar; a subida exigiu alinhar o salto ao vão
+entre os corrimãos. Tentativas fora desse alinhamento ficaram registradas
+como navegação, sem diagnóstico de falha de física. Nenhum código ou pin mudou.
+
+Um processo novo repetiu Load → segunda luta concluída → entrada do Palácio
+sem snapshots: 42.681 frames, 209.788.868.562 ciclos, Metal 1×, exit 0 e
+parada pelo limite. Os ciclos coincidiram com a rota assistida. Continuações
+de dois frames dos estados finais produziram imagens byte a byte idênticas
+nos frames 42.681/42.682. Os 397,49 s com captura não são benchmark ou
+comparação independente de timing; não houve nova escuta de áudio.
+
+O próprio jogo gravou Rhodes Palace no slot 2 vazio da cópia privada, mostrou
+Save Complete e um boot novo sem quick state carregou o ponto pelo menu:
+Spartan (Normal), 0:23:25. Outro boot novo retomou o slot 1 Rhodes Bathhouse,
+0:09:59. O card manteve seu hash nos dois carregamentos, e o card persistente
+normal continuou intacto. O segundo ciclo salvar → fechar → reabrir → carregar
+passou; não equivale à campanha completa.
+
+Dois diagnósticos SIO2 confirmaram pressão FF em L2 e sticks neutros; centrar
+explicitamente o stick direito não mudou a captura final. Magias antes
+perdidas correspondiam ao momento de recuperação/animação e ao uso de Círculo
+fora da magia, sem necessidade de mudar mapeamento.
+
+O replay maior de 27.451 frames foi preparado para o PCSX2 v2.8.2 instalado,
+mas o Mac bloqueado impediu abri-lo. Não começou; o supervisor encerrou por
+parada solicitada aos 154,70 s, exit 0. Isso não valida gameplay. M3 permanece
+aberto: controle substituto, timing independente, fidelidade em movimento,
+sessões longas, reverb SPU2 e campanha continuam pendentes.
+[Evidência sanitizada](evidence/gow2-save-cycle.json), [escopo M3](gow2-m3.md).

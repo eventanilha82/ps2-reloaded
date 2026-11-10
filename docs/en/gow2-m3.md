@@ -15,8 +15,8 @@ snapshots; this validation changed no game instruction, attribute or logic.
 
 After loading that save, traversal covered the grapple, platforms, gate,
 following combat, another ladder and the Colossus foot strength sequence.
-The next wall climb completed and the second fight was reached; its completion
-and the next save point remain pending.
+The next wall climb and second fight completed. A second real save cycle
+passed at **Rhodes Palace**, as recorded below.
 Scripted navigation difficulty alone does not establish a collision/physics bug.
 
 A control run started in a fresh process and repeated the route from Load
@@ -43,7 +43,8 @@ in addition to the eight synthetic storage cases. On an isolated card copy,
 the game also confirmed overwriting slot 1, displayed Save Complete and a
 fresh process loaded the updated save (0:09:59 → 0:10:07). The copy's hash
 changed on save and remained unchanged on load; the normal persistent card
-was untouched. Other save points, more than two slots, forced termination during
+was untouched. The next save point was subsequently validated below.
+More than two slots, forced termination during
 saving and the campaign are
 outside this result. Cards, images, BIOS, ISO and snapshots remain in ignored
 `.work/` only. Sanitized evidence:
@@ -91,6 +92,43 @@ exit 0. Frame 25,200 matched the assisted route byte for byte, with identical
 terminal cycles. This checks same-runtime consistency, not independent timing
 or fight completion. The short PCSX2 replay below does not compare this fight.
 
+## Second fight completed and Palace save
+
+The second fight ended through normal attacks, magic, hook crossings in both
+directions, both takedown sequences and the alternating L1/R1 escape. The game
+played the following movie and loaded the Rhodes Palace entrance. The next
+climb required aligning the jump with the opening between railings; earlier
+commands did not reach the platform. No physics correction or game patch was
+used to overcome navigation. C17 retains the same executable hash.
+
+A fresh process repeated Load, traversal and the entire second fight without
+restoring snapshots: **42,681 frames**, **209,788,868,562 cycles**, Metal 1×,
+exit 0, `frame limit reached`. The assisted route ended at the same cycles.
+Two-frame continuations from each route's final state yielded identical
+captures at frames 42,681 and 42,682. This checks consistency within the same
+runtime, not independent timing. The 397.49 seconds with capture are not a
+performance benchmark.
+
+The game opened the upper Palace door, reached the altar and wrote empty
+slot 2 of a private card copy, displaying **Save Complete**. A fresh boot
+without a quick state listed **Rhodes Palace / Spartan (Normal) / 0:23:25**
+and resumed gameplay at the altar. Another fresh boot loaded the original
+Bathhouse slot 1. Both loads left the 8,650,752-byte card unchanged; the
+launcher's normal persistent card remained untouched. This
+extends persistence to two save points, not later points or the campaign.
+
+Input diagnostics confirmed full `FF` L2 pressure in 80 actual SIO2 reports
+plus 41 neutral reports in each of two runs. Explicitly centering the right
+stick left the final capture identical. Earlier attempts had mistimed commands:
+Circle outside the spell started a grab animation. No mapping or game change
+was needed.
+
+A longer 27,451-frame replay was prepared for installed PCSX2 v2.8.2. The
+locked Mac prevented opening it; playback **never started**. Its supervisor
+received a requested stop after 154.70 seconds, exit 0, without gameplay
+validation. Independent comparison and the replacement physical controller
+remain pending.
+
 ## Remaining criteria
 
 - Complete physical controller validation: the user does not have a
@@ -102,7 +140,7 @@ or fight completion. The short PCSX2 replay below does not compare this fight.
   Visibility of the ten-minute run was not verified; the later cinematic/screen
   listening was confirmed by the user. SPU2 reverb is also absent from the
   pinned base and requires its own investigation.
-- Graphics: coverage includes the first boss, water, traversal and the second fight;
+- Graphics: coverage includes both encounters, water, traversal and the Palace;
   all-scene equivalence and moving-scene deinterlacing remain unverified.
 - Timing/behavior: no intentional clock changes is not differential proof
   of physics, collision, AI or animation equivalence.

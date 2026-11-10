@@ -89,3 +89,11 @@ o slot 2 em um processo nativo novo pelo menu. O gameplay retomou e a captura
 final coincidiu byte a byte com o carregamento da cópia anterior. O hash raw
 permaneceu igual após a leitura nativa. Isso cobre esse slot/ponto e essa
 revisão, não formatos arbitrários ou toda a campanha.
+
+O segundo save point, Rhodes Palace, também passou em 9/11: o jogo gravou
+o slot 2 vazio de uma cópia privada e mostrou Save Complete. Um boot novo
+carregou Palace / Normal / 0:23:25; outro retomou o primeiro slot do banho,
+0:09:59. O hash da cópia permaneceu igual nos dois carregamentos e o card
+normal continuou intacto. A interoperabilidade PCSX2 acima ainda cobre apenas
+o banho; a referência não carregou o novo save do Palácio nesta rodada.
+[Resultados e limites](gow2-m3.md).

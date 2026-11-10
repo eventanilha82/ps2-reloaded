@@ -11,7 +11,7 @@ and a complete campaign remain different evidence levels.
 | M0 — Research and audit | Initial audit complete | References, revisions/licenses, REUSE/ADAPT matrix and minimal architecture | Revisit components for concrete needs; not an exhaustive audit of all upstream code |
 | M1 — Native runtime | Complete on macOS ARM64 | Existing runner built, native M4/Metal execution and original ISO-independent tests | Other platforms belong to M7; not complete PS2 semantic certification |
 | M2 — Rust launcher | Initial CLI scope complete | Pinned SDK, inspect/build/run/verify, manifests, logs, save paths, runtime refresh and incremental VU | GUI and end-user packaging are outside this CLI milestone |
-| M3 — God of War II | Partial; current priority | First Colossus completed, second fight reached, clean listening and two slots with native↔PCSX2 interoperability | More scenes and save points, replacement controller, long sessions, timing and campaign |
+| M3 — God of War II | Partial; current priority | Two Colossus encounters completed, Bathhouse/Palace saves, clean listening and native↔PCSX2 Bathhouse interoperability | Remaining scenes and save points, replacement controller, long sessions, timing and campaign |
 | M4 — God of War I | Implementation pending | KIexster/PS2Recomp research; separate adapter/ABI decision | Integrate, build, execute and validate its own runtime/gameplay |
 | M5 — Differential testing | Partial | Independent AA1, sampler and scanout; matched 1× tutorial and qualitative 361-frame input replay | EE/FPU/memory states, physics, collisions, AI, animation, timing and moving scenes |
 | M6 — Optimization and enhancements | Partial | VU AOT coverage, CPU/cadence investigation, GS/UI separation, general 1× fixes and synthetic 2×/3× checks | Unique-image FPS, real GPU profiling, sustained performance, in-game 2×/3× and 4K; complete widescreen/VSync/HiDPI validation |
@@ -30,8 +30,8 @@ and a complete campaign remain different evidence levels.
   clean in a session without PCM shortage; prolonged listening/sync remain pending.
 - [ ] Complete physical input with the replacement controller. Keyboard,
   SDL polling and scripted composition have SIO2 regressions.
-- [x] First real save point: the game formatted/saved its card; a new process
-  without a runtime snapshot loaded Rhodes Bathhouse through the menu.
+- [x] Two real save points: fresh processes without runtime snapshots loaded
+  Rhodes Bathhouse and Rhodes Palace through the menu.
   Overwriting and two slots passed on isolated copies, including bidirectional
   interoperability with the existing PCSX2; later points and additional slots
   remain. [Evidence and scope](gow2-m3.md).
