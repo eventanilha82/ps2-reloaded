@@ -5,13 +5,14 @@ platform = "ps2"
 
 [source]
 type = "iso"
-# KIexster config/recomp.template.toml targets this identifier.
+# Disc identity recognizes the title; it does not certify gameplay.
 boot_ids = ["SCUS_973.99"]
 verified_sha256 = []
 
 [runtime]
-engine = "kiexster-ps2recomp"
-status = "not-implemented"
+engine = "ps2-web-recomp-native"
+status = "experimental"
+exploration_frames = 12000
 
 [graphics]
 resolution_scale = 1

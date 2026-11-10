@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-- Comando Rust `probe-runtime gow1`: fontes fixadas e 40 patches preparados em área privada; contexto GS upstream compilado em ARM64. Gate falha no Mac por EGL de Linux e backend GLSL 4.30; gameplay GoW I continua pendente.
+- GoW I passa a usar PS2 Web Recomp → wgpu → Metal, a mesma base de GoW II. Manifest experimental, build ARM64, menu, cinematic e gameplay inicial Metal; código recompilado e saves próprios. O probe PS2Recomp/KIexster foi retirado da CLI e dos pins de build; evidências históricas preservadas.
 - GoW II avançou pelo puzzle do Palácio, elevador e cinematic até a entrada das vigas de Eastern Ramparts. Controle contínuo de 35.421 frames reproduziu ciclos e imagem da rota assistida, com card intacto; replay longo executado no PCSX2 instalado, sem equivalência numérica de timing.
 - CI baixa o mesmo Gitleaks 8.30.1 fixado pelo SDK pela API oficial, com conferência de versão/SHA-256; corrige HTTP 504 repetido no link de release, mantendo a varredura completa obrigatória.
 
@@ -18,7 +18,7 @@
 
 - Nome oficial PS2 Reloaded; pacote e CLI passam a se chamar `ps2-reloaded`.
 - CLI nativa Rust sobre REA Launcher SDK fixado, com inspect/build/run/verify/doctor.
-- Manifests GoW II experimental e GoW I explicitamente pendente.
+- Manifests experimentais de GoW I/II usam a mesma base, com compatibilidade registrada por jogo.
 - Pipeline PS2 Web Recomp nativo, staging privado, receipts, logs e saves separados.
 - Adaptações locais de Bash 3.2, CMake shader quoting e syscall Exit.
 - Regressões upstream, CLI e teste integrado ARM64 sem dados comerciais.

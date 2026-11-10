@@ -22,8 +22,9 @@ copied into the MIT adapter/runtime.
 
 Wide multiplication in another mixer was a concrete lead, not proof of our
 audio cause. The equivalent local overflow was reproduced separately.
-GoW I stays on its own pinned KIexster/PS2Recomp integration path; no presets,
-cheats or game logic changes are imported.
+On November 10 the owner selected the shared PS2 Web Recomp → wgpu → Metal
+base for GoW I too. KIexster/PS2Recomp remain references; their ABI, renderer,
+overrides, presets or game logic changes are not imported.
 
 Reproduce the source inventory with `python3 scripts/audit_upstreams.py --additional`.
 Shared evidence: [additional-upstreams.json](../evidence/additional-upstreams.json).

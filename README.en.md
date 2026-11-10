@@ -15,13 +15,14 @@ launcher's normal persistent card remains preserved.
 After expanding AOT VU coverage, the user reported 60 FPS and apparently good
 audio, up from 20 FPS with broken audio. The latest short combat and cinematic
 tests had no detected PCM underruns. Full campaign, timing, listening quality
-and later save points remain unverified. GoW I now has a reproducible
-[platform gate](docs/en/gow1-m4.md); its runner still needs an existing
-graphics backend adapted to macOS.
+and later save points remain unverified. GoW I now uses the same
+PS2 Web Recomp → wgpu → Metal base. Its ARM64 build ran the menu, cinematic
+and initial ship gameplay; audio, saves and campaign require title-specific
+validation under [M4](docs/en/gow1-m4.md).
 
-`probe-runtime gow1` prepares and tests the separate GoW I graphics context
-without commercial data. Its current documented result is a failing platform
-gate; the command does not compile or start the game.
+For GoW I, pass its ISO to the same `build` command, then use `verify gow1`
+and `run gow1`. Both titles share the runtime while keeping separate generated
+code and saves. The former OpenGL-reference `probe-runtime` was removed.
 
 Rust coordinates identification, private builds, existing tools, integrity,
 logs and persistent save locations. Gameplay logic is not reconstructed.
@@ -71,7 +72,7 @@ revision is marked certified. Unknown titles can be inspected but are refused
 for building. No commercial hashes or patches are invented.
 
 `build` reuses upstream discovery of indirect calls, modules, overlays and VU
-microprograms. GoW II explores 12,000 frames per round, at most eight rounds;
+microprograms. Both titles explore 12,000 frames per round, at most eight rounds;
 `--frames` changes the exploration limit, not the game clock. Discovery can
 still stop at missing code. A completed build means compiled, not compatible.
 

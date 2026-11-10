@@ -52,11 +52,11 @@ runner. `run` é headless somente com um limite explícito de frames. Nenhum
 worker detached é usado pelo adaptador. Os formatos/caminhos ainda são de
 desenvolvimento; mudanças após uma release exigirão migração testada.
 
-O adaptador de gameplay KIexster permanece separado e pendente. O comando
-`probe-runtime gow1` arquiva suas fontes fixadas, reproduz a pilha de patches
-em área privada e compila somente o contexto GS upstream. O gate reproduziu
-o bloqueio EGL/GLSL no Mac; [M4](gow1-m4.md). Seu runtime GPL e ABI não são
-equivalentes ao PS2 Web MIT. O manifest continua recusando o build do jogo.
+Por decisão explícita do usuário em 10/11, GoW I usa o mesmo pipeline
+PS2 Web Recomp → wgpu → Metal de GoW II. Código recompilado, receipts,
+locks e cards continuam por jogo. As correções gerais do runtime são
+compartilhadas. A referência PS2Recomp/KIexster e seu diagnóstico OpenGL
+ficam no histórico, sem importar ABI, renderer ou overrides; [M4](gow1-m4.md).
 Linux/Windows e empacotamento são etapas futuras.
 
 ## Resolução e responsabilidade de cada camada

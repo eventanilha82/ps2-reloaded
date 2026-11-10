@@ -4,8 +4,10 @@
 
 Audit dates: November 4–5, 2026. The shortest verified path for GoW II on
 Apple Silicon reuses **PS2 Web Recomp** and the portable **REA Launcher SDK**
-core through a Rust CLI. GoW I requires a separate PS2Recomp/KIexster adapter.
-Their CPU models, generated interfaces, overrides and runtimes are not interchangeable.
+core through a Rust CLI. On November 10 the owner selected the same base
+for GoW I, with separately recompiled EE/VU code and saves. This supersedes
+the separate PS2Recomp/KIexster adapter proposal; those remain references
+without importing their ABI, renderer or overrides.
 
 November 9 M3 update: the first real game save/fresh-menu-load cycle passed.
 A selected review of the additional MIT reference `exoteric33/ps2-native-recomp`
@@ -16,8 +18,8 @@ no pin/runtime/code was imported. Its campaign report is not local evidence.
 | Component | Decision | Rationale |
 |---|---|---|
 | REA Launcher SDK | Reuse/adapt | Portable hashing, atomic writes, paths, locks and logs; no Win32/egui dependency in the CLI |
-| PS2 Web Recomp | Reuse for GoW II | Existing eerecomp, vurecomp, native SDL/wgpu host and discovery pipeline |
-| PS2Recomp/KIexster | Separate future GoW I adapter | KIexster pins a specific base and patch order; not a substitute for the GoW II ABI |
+| PS2 Web Recomp | Reuse for GoW I and II | Existing eerecomp, vurecomp, native SDL/wgpu host and discovery pipeline; generated game code and saves stay separate |
+| PS2Recomp/KIexster | Historical reference only | Its separate ABI/OpenGL path is not used for the owner-selected GoW I integration |
 | Graphics and audio | Existing runtime | GS/raster/WGSL, IOP/SPU2 and SDL; general missing functionality fixed locally |
 | Input and saves | Reuse/adapt | Existing SDL/SIO2, persistent paths outside staging and SDK-style whole-file card commit; eight storage cases and first real save/fresh-menu-load cycle passed; later points pending |
 | Rust bridge | Implement glue only | Identity, manifests, supervised process execution, integrity and receipts |
@@ -111,3 +113,18 @@ The compiled GS source retains its GPL-3.0 notice and LightVelox origin
 [Waffle README](https://github.com/Waffle565/God-Of-War-Native-Port#credits-and-license)
 states that its runtime branch retains GPL-3.0. No GPL renderer code is
 linked into the GoW II runner or Rust CLI. [Notices](../../THIRD_PARTY.en.md).
+
+## Owner-corrected direction — November 10, 2026
+
+GoW I must reuse **PS2 Web Recomp → wgpu → Metal**, the base that worked
+with GoW II. This supersedes the earlier PS2Recomp/KIexster selection and
+OpenGL-layer investigation. Its original ELF is recompiled with the chosen
+`eerecomp`; no generated ABI is mixed. The pipeline, general fixes and
+renderer are shared while generated code, receipts and saves remain per title.
+The former probe/build pins were removed; historical evidence stays intact.
+
+The current [exoteric33/ps2-native-recomp README](https://github.com/exoteric33/ps2-native-recomp)
+reports GoW I among tested titles in the PS2 Web family. This is a feasibility
+lead, not local validation or a reason to change the pin. The first local
+shared-base build/exploration reached 3,600 Metal frames without importing
+reference code. [M4 result](gow1-m4.md).

@@ -25,8 +25,9 @@ alterar a integração. O pedido original prioriza GoW II e macOS ARM64.
 - Não inferir sucesso pelo exit code do runner: conferir o motivo de parada.
 - Não instalar ferramentas globais, publicar, enviar mensagens externas ou
   modificar arquivos fora do workspace sem autorização específica.
-- GoW I usa outro ABI e a base PS2Recomp fixada por KIexster; não mescle os
-  runtimes antes de validar cada um. O adaptador GoW I é explicitamente pendente.
+- GoW I e GoW II usam PS2 Web Recomp → wgpu → Metal, por decisão explícita
+  do usuário em 10/11/2026. Valide cada jogo com código gerado e saves próprios.
+  PS2Recomp/KIexster são referências históricas; não importar seu ABI ou renderer.
 - Git: commits focados no formato Conventional Commits; branches `codex/...`
   e pull requests para `main`. Não reescrever histórico publicado. Atualize
   as páginas PT/EN relacionadas e execute `scripts/check.sh` antes de enviar.

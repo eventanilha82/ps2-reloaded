@@ -9,11 +9,11 @@ Estado conferido em 10/11; registro cronológico, com a validação M3 em
 
 | Critério | Fixture própria | God of War II | God of War I |
 |---|---|---|---|
-| 1. Build concluído | Testado | Compilado com SCUS_974.81 | Adaptador pendente |
-| 2. Executável ARM64 | Cabeçalho Mach-O conferido | Mach-O ARM64 conferido | Pendente |
-| 3. Processo inicializado | Executado e encerrado | Executado com SDL2/wgpu/Metal no Apple M4 | Pendente |
-| 4. Menu funcional | Não se aplica | Seleção e início da introdução executados | Não validado |
-| 5. Gameplay funcional | Não se aplica | Dois encontros concluídos; saves no banho/Palácio; puzzle, elevador e cinematic até a entrada das vigas de Eastern Ramparts | Não validado |
+| 1. Build concluído | Testado | Compilado com SCUS_974.81 | Compilado com SCUS_973.99 na base PS2 Web Recomp |
+| 2. Executável ARM64 | Cabeçalho Mach-O conferido | Mach-O ARM64 conferido | Mach-O ARM64 do jogo conferido |
+| 3. Processo inicializado | Executado e encerrado | Executado com SDL2/wgpu/Metal no Apple M4 | 9.001 frames em Metal, parada pelo limite |
+| 4. Menu funcional | Não se aplica | Seleção e início da introdução executados | New Game selecionado e cinematic inicial executada |
+| 5. Gameplay funcional | Não se aplica | Dois encontros concluídos; saves no banho/Palácio; puzzle, elevador e cinematic até a entrada das vigas de Eastern Ramparts | Gameplay inicial no navio, com Kratos, inimigos e HUD |
 | 6. Renderização correta | AA1, composição PCRTC e 4.096 valores RGBA por sampler CPU/Metal | Tutorial 1× comparado após a composição; diferenças residuais e replay completo pendentes | Não validada |
 | 7. Áudio funcional | Mixer com sanitizer; ring concorrente e SDL dummy testados | Stereo 48 kHz; dez minutos no banho sem falta de PCM; usuário confirmou cinematics/tela limpas em sessão separada com 9.414.912 frames PCM consumidos sem falta; cobertura e sincronismo completos pendentes | Não validado |
 | 8. Input funcional | Dezoito casos teclado/gamepad e vinte de scripts até bytes SIO2 | Ataques e respostas observados; C14/C17 aplicados; controle substituto pendente | Não validado |
@@ -21,10 +21,10 @@ Estado conferido em 10/11; registro cronológico, com a validação M3 em
 | 10. Timing preservado | Sem alteração intencional; falta referência diferencial | Não validado | Não validado |
 | 11. Campanha completa | Não se aplica | Não validada | Não validada |
 
-O executável ARM64 de GoW I é, por enquanto, um diagnóstico de plataforma,
-não o runner do jogo. O contexto GS upstream falha com EGL de Linux; o CGL
-do Mac informa OpenGL 4.1/GLSL 4.10 e o backend usa GLSL 4.30. Nenhuma linha
-de gameplay de GoW I mudou por esse teste. [Gate M4](gow1-m4.md).
+GoW I agora usa PS2 Web Recomp → wgpu → Metal, por decisão do usuário.
+Build/arquitetura e exploração inicial não certificam gameplay ou campanha.
+O diagnóstico EGL/GLSL pertence à outra referência e foi retirado do caminho
+de integração. [M4 e evidência histórica](gow1-m4.md).
 
 O teste sintético confere stores em RAM para delay slot, anulação de
 branch-likely, 64 bits, FPU, LQ/SQ de 128 bits e não retorno de Exit. Os testes

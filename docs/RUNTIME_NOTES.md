@@ -36,7 +36,9 @@ Resultados: `evidence/native-smoke.json` e `evidence/native-cadence.json`.
 
 ## God of War I
 
-Adaptador pendente. Resultados de GoW II não certificam o outro ABI/runtime.
+Mesma base PS2 Web Recomp → wgpu → Metal de GoW II. Build ARM64, menu,
+cinematic e primeiro gameplay no navio executaram. Áudio, saves, input físico,
+fidelidade completa, timing e campanha continuam em validação própria; [M4](gow1-m4.md).
 
 ## Atualização de persistência C12
 
@@ -181,11 +183,12 @@ Imagem/ciclos coincidiram com a rota assistida e o card permaneceu intacto.
 O replay maior rodou no PCSX2 instalado; falta alinhamento numérico e captura
 final. [Resultados e pendências M3](gow2-m3.md).
 
-GoW I: `probe-runtime gow1` prepara as fontes fixadas, aplica 40 patches em
-ordem na área privada, compila e executa o contexto GS upstream em ARM64.
-A CLI grava relatório e falha com EGL de Linux indisponível. O Mac oferece
-OpenGL 4.1/GLSL 4.10 e o backend usa GLSL 4.30. Isso não inicia ou valida o
-jogo; o manifest mantém o build recusado. [Gate M4](gow1-m4.md).
+GoW I: o diagnóstico anterior da referência PS2Recomp/KIexster encontrou
+o bloqueio EGL/GLSL. Em seguida, o usuário corrigiu a direção para a mesma
+base PS2 Web Recomp → wgpu → Metal de GoW II. O probe saiu da CLI e dos
+pins ativos; seu resultado permanece histórico. A base comum já compilou
+o runner ARM64 e explorou 3.600 frames em Metal até o limite, com 316
+entradas VU capturadas/compiladas. [Integração M4](gow1-m4.md).
 
 `scripts/check.sh --native` e `PS2_GS=off python3 scripts/native_smoke.py --gpu`
 passaram, com a comparação Metal sintética. Isso não fecha campanha, escuta

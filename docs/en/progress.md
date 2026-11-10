@@ -11,7 +11,7 @@ the linked Portuguese page retains the full dated investigation history.
 | M1 — native toolchain | eerecomp, vurecomp, runtime, SDL2 and runner built for ARM64; synthetic fixture ran with Metal |
 | M2 — Rust adapter | CLI, pinned SDK, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, locks and save paths |
 | M3 — first functional game | Functional round consolidated: two Colossus encounters, Bathhouse/Palace saves and progression to Eastern Ramparts beam entry; a fresh 35,421-frame route matched image/cycles. Full acceptance remains pending |
-| M4 — GoW I integration | Started: pinned source staging and ARM64 upstream context probe; Mac EGL/GLSL blocker reproduced. [Platform gate](gow1-m4.md); game runner pending |
+| M4 — GoW I integration | Shared PS2 Web Recomp → wgpu → Metal base selected by the owner; ARM64 game build, 103 EE units, 500 VU entries and a 9,001-frame Metal control to the limit, with menu, cinematic and initial ship gameplay. Former OpenGL probe retired; [M4 integration](gow1-m4.md) |
 | M5–M7 | Not complete |
 
 ## Implemented and checked
@@ -30,7 +30,8 @@ the linked Portuguese page retains the full dated investigation history.
   commit/error reporting. Six reproduced base regressions, eight real-SIO2
   cases; [details and limits](memory-cards.md).
 
-Normal checks passed: formatting, eleven Rust tests, Clippy and fourteen Python tests.
+Current normal checks passed: formatting, ten Rust tests, Clippy and fourteen Python tests.
+One test of the retired reference-probe parser was removed with that module.
 Native synthetic integration with Metal also passed, including preservation
 of generated sources/objects and a save marker, tamper refusal and VU updates.
 
@@ -72,7 +73,7 @@ evidence and saves were retained.
 1. Extend progression beyond the first validated real save/load cycle; validate replacement controls interactively.
 2. Extend combat/movie coverage and listening; check long-term audio sync.
 3. Compare text, effects and equivalent gameplay states against an independent reference.
-4. Implement GoW I through its separate ABI/runtime adapter.
+4. Validate GoW I through the same PS2 Web Recomp runtime, with separate generated game code and saves (November 10 correction).
 5. Optimize the existing GS/backend and validate higher internal resolutions,
    including the 4K target, with cadence and audio measurements.
 
@@ -530,3 +531,25 @@ No game runner or commercial generated code was produced. [M4 gate](gow1-m4.md).
 Normal/native checks passed: eleven Rust tests, fourteen Python tests, EE/VU
 regressions and synthetic integration with actual Metal comparisons. GoW II's
 C17 runner and saves remain unchanged; replacement-controller validation is pending.
+
+## Shared-base GoW I — owner correction on November 10
+
+The owner clarified that GoW I must reuse GoW II's PS2 Web Recomp → wgpu →
+Metal base. Its manifest now selects the existing adapter. The OpenGL probe,
+module and PS2Recomp/KIexster build pins were retired; historical evidence
+remains without importing that ABI, renderer, overrides or generated code.
+
+The first build produced 103 EE units and 316 VU entries. Compiling 167
+additional recordings expanded coverage to 500 entries, including 99 jump
+targets. The final ARM64 runner has 137 C++ units. A fresh 9,001-frame boot
+stopped at its frame limit after 44,244,916,327 cycles, exit 0, Metal 1×.
+Captures show the menu, cinematic and initial ship gameplay. The private
+9,000-frame state resumed for two inspection frames. No game logic was
+patched or reconstructed; initial harness failures were recorded/excluded.
+
+CLI verify/run passed a two-frame launch. Ten Rust tests, fourteen Python
+tests, fmt and Clippy passed; GoW II's C17 runner and normal-card hashes
+stayed unchanged. A GoW I window was opened without capture at the owner's
+request for live audio/input evaluation. Listening, actual saves, physical
+input, sustained speed, timing, full fidelity and campaign remain pending.
+[M4 results and limits](gow1-m4.md), [evidence](../evidence/gow1-shared-runtime.json).

@@ -10,11 +10,11 @@ Status checked November 10; chronological record, with
 
 | Criterion | Original synthetic fixture | God of War II | God of War I |
 |---|---|---|---|
-| Build completed | Tested | SCUS_974.81 compiled | Adapter pending |
-| Native ARM64 executable | Header checked | Mach-O checked | Pending |
-| Process initialized | Ran and exited | SDL2/wgpu/Metal on Apple M4 | Pending |
-| Functional menu | Not applicable | Menu and introduction reached | Unverified |
-| Functional gameplay | Not applicable | Two encounters completed; Bathhouse/Palace saves; puzzle, lift and cinematic up to Eastern Ramparts beam entry | Unverified |
+| Build completed | Tested | SCUS_974.81 compiled | SCUS_973.99 compiled on the shared PS2 Web Recomp base |
+| Native ARM64 executable | Header checked | Mach-O checked | Game Mach-O ARM64 checked |
+| Process initialized | Ran and exited | SDL2/wgpu/Metal on Apple M4 | 9,001 Metal frames, stopped at the limit |
+| Functional menu | Not applicable | Menu and introduction reached | New Game selected and opening cinematic executed |
+| Functional gameplay | Not applicable | Two encounters completed; Bathhouse/Palace saves; puzzle, lift and cinematic up to Eastern Ramparts beam entry | Initial ship gameplay with Kratos, enemies and HUD |
 | Correct graphics | AA1, PCRTC composition and 4,096 RGBA values per CPU/Metal sampler | Native tutorial compared after composition; residual differences and full replay pending | Unverified |
 | Functional audio | Sanitized mixer, concurrent ring, SDL dummy | 48 kHz stereo; ten Bathhouse minutes without PCM shortage; user confirmed clean cinematics/screen in a separate session consuming all 9,414,912 PCM frames without shortage; full coverage and sync pending | Unverified |
 | Functional input | 18 keyboard/gamepad and 20 scripted SIO2 checks | Attacks/responses observed; C14/C17 deployed; replacement controller pending | Unverified |
@@ -22,10 +22,10 @@ Status checked November 10; chronological record, with
 | Preserved timing | No intentional clock change; independent reference pending | Unverified | Unverified |
 | Complete campaign | Not applicable | Unverified | Unverified |
 
-GoW I's ARM64 executable is currently a platform probe, not a game runner.
-Its unchanged upstream GS context fails on Linux EGL; Mac CGL reports
-OpenGL 4.1/GLSL 4.10 while the backend uses GLSL 4.30. This does not change
-any GoW I gameplay row. [M4 gate](gow1-m4.md).
+GoW I now uses PS2 Web Recomp → wgpu → Metal at the owner's request.
+Build/architecture and initial exploration do not certify gameplay or campaign.
+The EGL/GLSL probe belongs to the other reference and was retired from the
+integration path. [M4 and historical evidence](gow1-m4.md).
 
 The synthetic EE fixture checks delay slots, branch-likely annulment, 64-bit
 stores, FPU addition, 128-bit LQ/SQ and nonreturning Exit. Upstream VU tests
@@ -107,7 +107,8 @@ repair remain unverified. Metadata:
 
 Full text/effect fidelity, long audio listening and sync, physical input,
 later save points, campaign and internal 4K remain pending. Default is 1×;
-the backend currently limits scale to 3×. GoW I has no working adapter here.
+the backend currently limits scale to 3×. GoW I now runs through the shared
+base; its compatibility is recorded separately under [M4](gow1-m4.md).
 
 Serial recognition is not certification: commercial revisions remain
 `fingerprinted-unverified`. Evidence is shared under `../evidence/`, especially

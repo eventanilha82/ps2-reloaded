@@ -35,7 +35,9 @@ See [native cadence](native-cadence.md) and shared
 
 ## God of War I
 
-Adapter pending. GoW II results do not certify its different ABI/runtime.
+Same PS2 Web Recomp → wgpu → Metal base as GoW II. ARM64 build, menu,
+cinematic and first ship gameplay ran. Audio, saves, physical input, full
+fidelity, timing and campaign need title-specific validation; [M4](gow1-m4.md).
 
 ## Persistence update C12
 
@@ -177,11 +179,12 @@ limit. Image/cycles matched the assisted route; the card stayed unchanged.
 Installed PCSX2 processed the longer replay; numerical alignment and a final
 frame comparison remain absent. [M3 results and limits](gow2-m3.md).
 
-GoW I: `probe-runtime gow1` privately stages pinned sources and 40 ordered
-patches, then compiles/runs the unchanged ARM64 upstream GS context. The CLI
-writes its report and fails on missing Linux EGL. Mac CGL provides OpenGL
-4.1/GLSL 4.10; upstream shaders use 4.30. No game boot or acceptance follows;
-the manifest still refuses game builds. [M4 gate](gow1-m4.md).
+GoW I: the previous PS2Recomp/KIexster reference probe found the EGL/GLSL
+blocker. The owner then corrected the direction to GoW II's same PS2 Web
+Recomp → wgpu → Metal base. The probe was removed from the CLI/build pins;
+its result remains historical. The shared base compiled an ARM64 runner and
+explored 3,600 Metal frames to the limit, capturing/compiling 316 VU entries.
+[M4 integration](gow1-m4.md).
 
 `scripts/check.sh --native` and `PS2_GS=off python3 scripts/native_smoke.py --gpu`
 passed, including synthetic Metal comparisons. Campaign, prolonged listening,

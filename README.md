@@ -15,8 +15,9 @@ boots novos pelo menu; o card persistente normal permanece preservado.
 Após ampliar a cobertura VU apontada pelo profiler, o usuário confirmou
 60 FPS e áudio aparentemente bom na primeira arena (antes: 20 FPS e som
 picotado). Campanha, timing e os save points seguintes continuam pendentes.
-GoW I tem um [gate de plataforma reproduzível](docs/gow1-m4.md); seu runner
-ainda depende de adaptar o backend gráfico existente ao macOS.
+GoW I também compilou em ARM64 e executou menu, cinematic e gameplay inicial
+no navio pela mesma base PS2 Web Recomp → wgpu → Metal. Áudio, saves e
+campanha ainda têm validação própria em [M4](docs/gow1-m4.md).
 
 O launcher resolve a identificação da ISO/ELF, preparação de builds privados,
 invocação do compilador/runtime, verificação de integridade, logs e caminhos
@@ -53,9 +54,9 @@ foram validados.
 ```
 
 Após compilar, os mesmos subcomandos estão em `target/debug/ps2-reloaded`.
-`probe-runtime gow1` prepara e testa o contexto gráfico da base separada de
-GoW I sem dados comerciais. O resultado atual é uma falha de plataforma
-documentada; o comando não compila nem inicia o jogo.
+Para GoW I, informe sua ISO no mesmo comando `build` e use `verify gow1`
+e `run gow1`. Os títulos compartilham runtime, mantendo código gerado e saves
+separados. O antigo `probe-runtime` da referência OpenGL foi retirado.
 Execute na raiz do projeto ou informe `--project /caminho/do/projeto`.
 `--state-dir` seleciona outro diretório privado, relativo ao projeto quando
 o caminho não for absoluto. `PS2RECOMP_PROJECT` também seleciona o projeto.
@@ -67,7 +68,7 @@ revisão comercial tem hash marcado como validado. Um título desconhecido
 Não há patches de jogo ou hashes comerciais inventados.
 
 `build` reutiliza a exploração upstream de chamadas indiretas, módulos,
-overlays e microprogramas VU. GoW II usa 12.000 frames por rodada, definidos
+overlays e microprogramas VU. Ambos os títulos usam 12.000 frames por rodada, definidos
 no manifest, e oito rodadas máximas; `--frames` permite outro limite.
 Não são mudanças no relógio do jogo. Uma execução de
 exploração ainda pode parar por código ausente: o receipt registra o motivo,

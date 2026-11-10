@@ -12,7 +12,7 @@ sintéticos, gameplay inicial e campanha continuam sendo níveis distintos.
 | M1 — Runtime nativo | Concluído no macOS ARM64 | Runner existente compilado, execução nativa no M4/Metal e testes próprios sem ISO comercial | Outros sistemas ficam em M7; isso não certifica toda a semântica do PS2 |
 | M2 — Launcher Rust | Concluído no escopo CLI inicial | SDK fixado, `inspect/build/run/verify`, manifests, logs, caminhos de saves, refresh de runtime e VU incremental | GUI e pacote para usuário final ficam fora deste marco CLI |
 | M3 — God of War II | Rodada funcional consolidada; homologação parcial | Dois encontros concluídos, dois save points, puzzle/elevador/cinematic até Eastern Ramparts, áudio ouvido limpo e interoperabilidade no banho | Demais cenas e save points, controle substituto, sessões longas, timing e campanha |
-| M4 — God of War I | Iniciado; bloqueio gráfico reproduzido no macOS | CLI Rust prepara a base separada e 40 patches; contexto upstream compilado em ARM64; [gate da plataforma](gow1-m4.md) | Adaptar backend existente às APIs do Mac; compilar o jogo, executar e validar seu próprio runtime/gameplay |
+| M4 — God of War I | Menu, cinematic e gameplay iniciais em Metal | Base PS2 Web comum; 103 unidades EE, 500 entradas VU, 9.001 frames até o limite e gameplay no navio; [integração M4](gow1-m4.md) | Ampliar cobertura; validar áudio, input físico, saves, desempenho, fidelidade, timing e campanha do próprio GoW I |
 | M5 — Testes diferenciais | Parcial | AA1, sampler e scanout independentes; tutorial 1× e replay qualitativo de input de 361 frames | Estados EE/FPU/memória e comportamento de física, colisões, IA, animações, timing e cenas em movimento |
 | M6 — Otimização e melhorias | Parcial | Cobertura VU AOT, diagnóstico de CPU/cadência, GS separado da UI, correções gerais em 1× e testes sintéticos 2×/3× | FPS de imagens únicas, profiling GPU real, desempenho sustentado, 2×/3× em jogo e 4K; widescreen/VSync/HiDPI completos |
 | M7 — Distribuição | Pendente | Build de desenvolvimento macOS e infraestrutura Git/CI privada | Pacotes, assinatura/notarização, validação de usuário final e runtimes Linux x86_64/Windows x86_64 |
@@ -55,7 +55,7 @@ correção do host; não comprova input físico nem persistência de save point.
 Em 10/11 o usuário pediu consolidar M3 e avançar para GoW I. Essa prioridade
 mantém os critérios de homologação de GoW II abertos, sem waivers.
 
-1. Resolver o bloqueio gráfico da base separada de GoW I e integrar seu runner.
+1. Validar GoW I na mesma base PS2 Web Recomp → wgpu → Metal de GoW II, conforme correção explícita do usuário em 10/11.
 2. Retomar a progressão de GoW II a partir dos saves preservados e repetir a persistência nos próximos pontos.
 3. Validar o controle substituto e sessões longas de áudio/sincronismo.
 4. Ampliar cobertura de cenas e comparação independente de comportamento/timing em GoW II.
@@ -64,7 +64,7 @@ mantém os critérios de homologação de GoW II abertos, sem waivers.
 
 M5/M6 já foram antecipados onde necessários para corrigir M3; seus resultados
 parciais não fecham os demais marcos. Não há percentual global de conclusão:
-campanha, outro ABI e distribuição têm escopos diferentes.
+campanha de cada jogo e distribuição têm escopos diferentes.
 
 Fontes do estado: [compatibilidade](compatibility.md), [progresso](progress.md),
 [input](input.md), [cards](memory-cards.md),

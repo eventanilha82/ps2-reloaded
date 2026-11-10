@@ -12,7 +12,7 @@ and a complete campaign remain different evidence levels.
 | M1 — Native runtime | Complete on macOS ARM64 | Existing runner built, native M4/Metal execution and original ISO-independent tests | Other platforms belong to M7; not complete PS2 semantic certification |
 | M2 — Rust launcher | Initial CLI scope complete | Pinned SDK, inspect/build/run/verify, manifests, logs, save paths, runtime refresh and incremental VU | GUI and end-user packaging are outside this CLI milestone |
 | M3 — God of War II | Functional round consolidated; acceptance partial | Two encounters, two save points, puzzle/lift/cinematic up to Eastern Ramparts, clean listening and Bathhouse interoperability | Remaining scenes and save points, replacement controller, long sessions, timing and campaign |
-| M4 — God of War I | Started; macOS graphics blocker reproduced | Rust CLI stages the separate base and 40 patches; ARM64 upstream context probe; [platform gate](gow1-m4.md) | Adapt an existing backend to Mac APIs; build the game, execute and validate its runtime/gameplay |
+| M4 — God of War I | Initial menu, cinematic and gameplay on Metal | Shared PS2 Web base; 103 EE units, 500 VU entries, 9,001 frames to the limit and ship gameplay; [M4 integration](gow1-m4.md) | Extend coverage; validate GoW I audio, physical input, saves, speed, fidelity, timing and campaign |
 | M5 — Differential testing | Partial | Independent AA1, sampler and scanout; matched 1× tutorial and qualitative 361-frame input replay | EE/FPU/memory states, physics, collisions, AI, animation, timing and moving scenes |
 | M6 — Optimization and enhancements | Partial | VU AOT coverage, CPU/cadence investigation, GS/UI separation, general 1× fixes and synthetic 2×/3× checks | Unique-image FPS, real GPU profiling, sustained performance, in-game 2×/3× and 4K; complete widescreen/VSync/HiDPI validation |
 | M7 — Distribution | Pending | macOS development build and private Git/CI infrastructure | Packages, signing/notarization, end-user validation and Linux x86_64/Windows x86_64 runtimes |
@@ -56,7 +56,7 @@ establish physical input or game save-point persistence.
 On November 10 the user requested M3 consolidation and advancement to GoW I.
 GoW II acceptance criteria remain open; no waivers were added.
 
-1. Resolve the separate GoW I graphics blocker and integrate its runner.
+1. Validate GoW I on the same PS2 Web Recomp → wgpu → Metal base as GoW II, following the owner's explicit November 10 correction.
 2. Resume GoW II progression from preserved saves and repeat persistence at later points.
 3. Validate the replacement controller and prolonged audio/sync sessions.
 4. Broaden GoW II scene coverage and independent behavioral/timing comparison.
@@ -65,7 +65,7 @@ GoW II acceptance criteria remain open; no waivers were added.
 
 M5/M6 started early where needed to fix M3; partial results do not close the
 remaining milestones. No global completion percentage is assigned: campaign,
-another ABI and distribution have different scopes.
+each game and distribution have different scopes.
 
 Status sources: [compatibility](compatibility.md), [progress](progress.md),
 [input](input.md), [cards](memory-cards.md),

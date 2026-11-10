@@ -6,9 +6,9 @@ Atualizado em 2026-11-10 (America/Sao_Paulo).
 
 - M0: auditoria e decisões em `research.md`; inventário dos 22 URLs solicitados em `evidence/upstreams.json` e revisões em `upstreams.md`.
 - M1: eerecomp, vurecomp, ps2runtime, SDL2 e runner nativo compilados em ARM64. Fixture sintética executada; jogo comercial também executado com Metal no Apple M4.
-- M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Onze testes Rust e quatorze Python passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
+- M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Dez testes Rust e quatorze Python passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
 - M3: rodada funcional consolidada. GoW II concluiu duas lutas do Colosso e validou saves no banho e no Palácio. Puzzle, elevador, cinematic de Zeus e entrada das vigas de Eastern Ramparts percorridos; controle contínuo de 35.421 frames reproduziu imagem/ciclos. Áudio ouvido limpo nos trechos confirmados. Demais cenas/save points, campanha, timing e controle físico substituto continuam pendentes. [Evidências e limites atuais](gow2-m3.md).
-- M4: iniciado por pedido do usuário. ISO SCUS_973.99 inspecionada; `probe-runtime gow1` prepara as fontes fixadas e 40 patches e compila o contexto upstream em ARM64. Gate falha com EGL de Linux; Mac fornece OpenGL 4.1/GLSL 4.10, backend usa GLSL 4.30. [Detalhes](gow1-m4.md). O runner do jogo continua pendente.
+- M4: mesma base PS2 Web Recomp → wgpu → Metal por correção explícita do usuário em 10/11. GoW I SCUS_973.99 compilou em ARM64: 103 unidades EE, 500 entradas VU e controle de 9.001 frames em Metal até o limite, com menu, cinematic e gameplay inicial no navio. O antigo probe OpenGL foi retirado da CLI e preservado como evidência histórica. [Detalhes e validação por jogo](gow1-m4.md).
 - M5–M7: não concluídos.
 
 Os onze critérios estão separados em `compatibility.md`. Snapshots de
@@ -124,7 +124,7 @@ que poderia solicitar permissão persistente de Screen Recording.
    amostras de clipping antes de mudar mixer, volume ou buffering.
 3. Comparar fontes e efeitos com uma referência independente e testar
    rotas/timing; os símbolos AA1 já foram corrigidos em 1×.
-4. Avançar no adaptador separado de GoW I (M4), mantendo os ABIs separados.
+4. Validar GoW I (M4) na mesma base PS2 Web Recomp de GoW II, com código recompilado e saves próprios (direção corrigida em 10/11).
 5. Medir e otimizar GS/GPU no backend existente para sustentar resoluções
    maiores com a cadência original e áudio estável, incluindo o alvo 4K.
 
@@ -888,3 +888,27 @@ para leitura; não houve geração de código comercial. [Gate M4](gow1-m4.md).
 Checks normais e nativos passaram, incluindo onze testes Rust, quatorze
 Python, regressões EE/VU e a integração sintética com comparação real Metal.
 Os saves e o runner C17 de GoW II não foram alterados.
+
+### GoW I na base comum — direção corrigida em 10/11
+
+O usuário esclareceu que GoW I deve reutilizar PS2 Web Recomp → wgpu → Metal,
+a mesma base de GoW II. O manifest passou a usar o adaptador já existente;
+`probe-runtime`, seu módulo e os pins de build PS2Recomp/KIexster foram
+retirados. A evidência anterior permanece histórica, sem importar ABI,
+renderer, overrides ou código gerado da outra referência.
+
+O primeiro build gerou 103 unidades EE e 316 entradas VU. Após 167 capturas
+adicionais, `compile-vu gow1` ampliou para 500 entradas, com 99 destinos de
+salto. O runner ARM64 final tem 137 unidades C++. Um boot novo de 9.001
+frames encerrou pelo limite em 44.244.916.327 ciclos, exit 0, Metal 1×;
+menu, cinematic e gameplay inicial no navio foram conferidos nas capturas.
+O estado privado de 9.000 retomou por dois frames para inspeção. Não houve
+patch ou reconstrução da lógica do jogo. As falhas iniciais do harness e
+a execução sem GPU foram registradas e excluídas das alegações visuais.
+
+A CLI verificou e iniciou GoW I por dois frames. Dez testes Rust, quatorze
+Python, fmt e Clippy passaram. O executável C17 e o card normal de GoW II
+mantiveram seus hashes. A pedido do usuário, uma janela GoW I foi aberta
+sem captura, com áudio e input ao vivo. Escuta, saves reais, controle físico,
+desempenho sustentado, timing, fidelidade e campanha continuam pendentes.
+[Resultado e limites](gow1-m4.md), [evidência](evidence/gow1-shared-runtime.json).
