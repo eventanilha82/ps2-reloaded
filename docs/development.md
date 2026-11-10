@@ -67,7 +67,7 @@ afirmação de hash de conteúdo. Inputs comerciais continuam somente leitura.
 6. Integre por squash, sincronize a `main` local e retire a branch concluída.
    Não reescreva histórico publicado nem publique código derivado dos jogos.
 
-Para localizar um fix, comece pelo [registro C1–C18](CONTRIBUTIONS.md).
+Para localizar um fix, comece pelo [registro C1–C19](CONTRIBUTIONS.md).
 CI Linux confere a CLI e fontes publicáveis; execução Metal e homologação
 de cada jogo têm evidências próprias. Nenhum desses checks certifica campanha.
 
@@ -79,16 +79,16 @@ originais de evidências. Builds sintéticos antigos e cópias descartadas só
 saem após inventário; use a Lixeira com origem e destino de restauração.
 Mover à Lixeira não libera espaço até ela ser esvaziada pelo usuário.
 
-Branches retiradas na manutenção de 10/11/2026 ficam recuperáveis no bundle
-privado `.work/maintenance/2026-11-10/retired-branches.bundle`, acompanhado
-de SHAs e verificação em `branches.json`. Para restaurar uma referência:
+Antes de retirar branches, preserve suas refs em um bundle privado e
+verifique-o. Guarde os SHAs e o inventário de restauração fora da árvore
+publicável. Exemplo de recuperação:
 
 ```sh
-git fetch .work/maintenance/2026-11-10/retired-branches.bundle \
-  refs/heads/<branch>:refs/heads/<branch>
+git bundle verify .work/maintenance/retired-branches.bundle
+git fetch .work/maintenance/retired-branches.bundle \
+  refs/heads/codex/tema:refs/heads/codex/tema
 ```
 
 Reconfira os SHAs remotos antes de excluir uma branch; squash não preserva
-a relação de ancestralidade da branch original. Feche PRs substituídos
-somente após conferir que sua funcionalidade foi incorporada ou retirada
-explicitamente. [Registro desta manutenção](evidence/maintenance-2026-11-10.json).
+a ancestralidade da branch original. Feche PRs substituídos após conferir
+que a funcionalidade foi incorporada ou retirada explicitamente.

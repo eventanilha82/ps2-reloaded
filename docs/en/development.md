@@ -66,7 +66,7 @@ inputs remain read-only.
 6. Squash merge, synchronize local `main` and retire the completed branch.
    Never rewrite published history or publish game-derived code.
 
-Start with the [C1–C18 record](CONTRIBUTIONS.md) to locate a fix. Linux CI
+Start with the [C1–C19 record](CONTRIBUTIONS.md) to locate a fix. Linux CI
 checks the CLI and publication candidates; Metal execution and per-game
 acceptance have separate evidence. None of these checks certify a campaign.
 
@@ -78,16 +78,15 @@ Inventory old synthetic builds/discarded copies before moving them to Trash;
 record restoration paths. Trash does not free disk space until the user
 empties it.
 
-Branches retired on November 10, 2026 are recoverable from the private
-`.work/maintenance/2026-11-10/retired-branches.bundle`, with SHAs and verification
-in `branches.json`. Restore a reference with:
+Preserve retired refs in a private bundle and verify it. Keep exact SHAs
+and restoration inventories outside publication candidates. Recovery example:
 
 ```sh
-git fetch .work/maintenance/2026-11-10/retired-branches.bundle \
-  refs/heads/<branch>:refs/heads/<branch>
+git bundle verify .work/maintenance/retired-branches.bundle
+git fetch .work/maintenance/retired-branches.bundle \
+  refs/heads/codex/topic:refs/heads/codex/topic
 ```
 
-Recheck remote SHAs before branch deletion: squash does not preserve branch
-ancestry. Close superseded PRs only after confirming their functionality was
-incorporated or explicitly withdrawn.
-[Maintenance record](../evidence/maintenance-2026-11-10.json).
+Recheck remote SHAs before deletion: squash does not preserve branch
+ancestry. Close superseded PRs after verifying incorporated or explicitly
+withdrawn functionality.

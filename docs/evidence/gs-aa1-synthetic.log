@@ -1,5 +1,0 @@
-[gpu] Apple M4 ()
-[gs-aa1] 15 cases passed; GPU comparison: passed (color tolerance 1, exact depth/coverage)
-[gs-queue] 18 cases passed: idle wakeups, payloads, timeout, generic wait/notify
-[window-input] 16 cases passed: keyboard/gamepad -> SIO2 bytes
-{"work": "${PROJECT}/.work/gs-smoke/1793851887663663000", "game_code_linked": false, "gpu_required": true, "result": "passed"}

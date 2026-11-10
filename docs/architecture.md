@@ -2,6 +2,11 @@
 
 **Português (Brasil)** · [English](en/architecture.md)
 
+O núcleo de recompilação/runtime e o host nativo abaixo pertencem ao PS2 Web
+Recomp; o núcleo portátil de utilitários pertence ao REA Launcher SDK.
+PS2 Reloaded fornece a integração Rust e adaptações gerais sobre essa base.
+[Autoria, componentes e responsabilidades](credits.md).
+
 ```mermaid
 flowchart TD
   CLI[CLI Rust] --> SDK[REA Launcher SDK: hashes, paths, locks, atomic writes, logs]
@@ -28,18 +33,16 @@ adaptador de leitura limitada e resposta JSON. Não existe um segundo parser
 ISO9660. Rust usa `rea_launcher::identify` para o hash completo da ISO e
 `fsx`, `paths`, `instance` e `log` para as responsabilidades já cobertas.
 
-Cada build ganha um staging novo. Fontes do runtime são referenciadas por
-links locais, com três adaptações reproduzíveis: Bash 3.2, VERBATIM na geração
-de shaders e unwind no syscall Exit. `CONTRIBUTIONS.md` registra os preimages,
-motivos e regressões. A revisão upstream permanece limpa e é conferida antes
-de cada build. Não há patches de jogo.
+Cada build usa staging privado com fontes fixadas e adaptações gerais de
+portabilidade, GS, áudio, input e persistência. A ponte valida preimage e
+resultado de cada edição, preserva o checkout upstream e reutiliza a mesma
+preparação em build, VU incremental e refresh. O [mapa de adaptações](CONTRIBUTIONS.md)
+identifica as responsabilidades; lógica/assets do jogo permanecem originais.
 
-O script upstream continua responsável por extração, entradas indiretas,
-módulos SNR2/XFF2, overlays e compilação VU. Copiar essa lógica para Rust
-introduziria duas versões do pipeline. O pedido explícito de reuso prevalece
-sobre a receita genérica do SDK que evita Python no build: por enquanto Python
-3 e Bash são dependências de build/análise, e o jogo recompilado executa como
-processo nativo. Não há Emscripten, PCSX2 ou Wine na execução final.
+O pipeline upstream faz extração, descoberta de entradas indiretas, módulos
+SNR2/XFF2, overlays e compilação VU. Python e Bash são dependências de
+build/análise. O executável final é nativo, com C++/WGSL da base; Rust
+coordena o processo.
 
 O receipt v1 guarda hashes ISO/ELF/runner, revisões SDK/runtime, SO, CPU,
 caminhos e motivo da última exploração. Ele só é instalado atomicamente após
@@ -52,41 +55,21 @@ runner. `run` é headless somente com um limite explícito de frames. Nenhum
 worker detached é usado pelo adaptador. Os formatos/caminhos ainda são de
 desenvolvimento; mudanças após uma release exigirão migração testada.
 
-Por decisão explícita do usuário em 10/11, GoW I usa o mesmo pipeline
-PS2 Web Recomp → wgpu → Metal de GoW II. Código recompilado, receipts,
-locks e cards continuam por jogo. As correções gerais do runtime são
-compartilhadas. A referência PS2Recomp/KIexster e seu diagnóstico OpenGL
-ficam no histórico, sem importar ABI, renderer ou overrides; [M4](gow1-m4.md).
-Linux/Windows e empacotamento são etapas futuras.
+GoW I e II compartilham PS2 Web Recomp → wgpu → Metal. Código recompilado,
+receipts, locks e cards são próprios de cada título; correções gerais do
+runtime são compartilhadas. [Compatibilidade](compatibility.md).
 
 ## Resolução e responsabilidade de cada camada
 
-Rust coordena configuração, validação e execução. O núcleo do SDK possui
-`cfg::parse_resolution`, `cfg::spec::Kind::Size` e helpers de display; a UI
-opcional oferece opções comuns de 1080p/1440p/4K. Isso pode ser adaptado a
-perfis gráficos validados do PS2, com o backend existente responsável por
-rasterizar, amostrar texturas e apresentar a imagem. Essa UI ainda não foi
-integrada ao launcher macOS atual.
-
-PCSX2 é referência para escala interna e para métricas distintas de FPS do
-jogo, VPS e velocidade. Sua documentação separa custos de readback, uploads,
-cópias, passes e draws. Esses conceitos orientarão a medição do GS existente;
-PCSX2 permanece referência, sem adoção como runtime final.
-
-O runtime já implementa escala interna 1–3 por `PS2_SCALE`; a escolha é feita
-ao iniciar e não exige recompilar o C++ do jogo. A CLI normal mantém 1×.
-O teste privado 2× melhorou o tutorial, porém perdeu desempenho e estabilidade
-de áudio, logo não foi promovido a padrão. O alvo 4K exige otimização e
-ampliação validada dos limites do backend, além de seleção e persistência
-dessas opções em Rust.
+Rust coordena configuração, validação e execução. O backend GS/wgpu faz
+rasterização, amostragem e apresentação. A escala interna `PS2_SCALE` 1–3 é
+escolhida ao iniciar e não exige recompilar o jogo; a CLI padrão usa 1×.
+Escala interna, tamanho da janela e HiDPI são configurações distintas.
+4K requer ampliar/validar o backend e medir frame time, imagem e áudio;
+configuração Rust expõe somente opções já suportadas e validadas.
 
 O resultado AOT fica salvo por build/revisão. `run` verifica e carrega esse
-executável; a compilação do jogo ocorre em `build` ou incrementalmente em
-`compile-vu`. O wrapper de desenvolvimento chama Cargo, que reutiliza os
-artefatos Rust sem alterações. Hashes, carregamento e criação de pipelines
-GPU continuam tendo custo de inicialização próprio.
-
-Fontes: [SDK fixado: UI](https://github.com/akitaonrails/rea-launcher-sdk/blob/ff00ab96b04789c6b92a2a54c75ad58315da1f2c/crates/rea-launcher-ui/README.md),
-[SDK fixado: configuração](https://github.com/akitaonrails/rea-launcher-sdk/blob/ff00ab96b04789c6b92a2a54c75ad58315da1f2c/crates/rea-launcher/src/cfg.rs) e
-[métricas oficiais PCSX2](https://pcsx2.net/docs/troubleshooting/performance/).
-
+executável. `build` traduz/compila; `compile-vu` amplia cobertura e
+`refresh-runtime` recompila dependências invalidadas e relinka. Hashes,
+carregamento e criação de pipelines GPU têm custo de inicialização próprio.
+[Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).
