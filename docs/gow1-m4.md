@@ -72,3 +72,16 @@ build foram retirados da CLI. Não é necessário atualizar OpenGL, adicionar
 uma tradução OpenGL ou adaptar aquele renderer para continuar M4. Fontes e
 binário GPL do experimento privado conservam seus notices e permanecem
 separados dos runners PS2 Web MIT. [Licenças](../THIRD_PARTY.md).
+
+## M4 encerrado — integração funcional inicial
+
+O escopo original de M4 é integrar/reutilizar o runtime e validar gameplay.
+A decisão posterior do usuário de usar PS2 Web para ambos os títulos substitui
+KIexster como componente de integração. Esse escopo está entregue: build
+ARM64, menu, cinematic, gameplay no navio, testes, logs e reprodução pela CLI.
+
+O usuário também confirmou o desaparecimento da linha horizontal com C18,
+a [correção geral de VSync](gs-vsync.md). A matriz de onze critérios continua
+separada: saves do jogo, controle físico, escuta/sincronismo prolongados,
+fidelidade/timing independentes e campanha seguem em M5/M6 e não foram
+convertidos em sucesso. [Plano atualizado](master-plan.md).

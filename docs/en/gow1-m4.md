@@ -70,3 +70,16 @@ or chosen runtime. `probe-runtime` and its build dependencies were removed
 from the CLI. M4 does not require an OpenGL upgrade, translation layer or
 port of that renderer. Private GPL probe sources/binary retain their notices
 and stay separate from the PS2 Web MIT runners. [Licenses](../../THIRD_PARTY.en.md).
+
+## M4 closed — initial functional integration
+
+Original M4 covers integration/runtime reuse and gameplay. The owner's later
+shared-PS2-Web decision replaces KIexster as the integration component. That
+scope is delivered: ARM64 build, menu, cinematic, ship gameplay, tests, logs
+and CLI reproduction.
+
+The owner also confirmed the horizontal line disappeared with C18, the
+[general VSync correction](gs-vsync.md). The eleven acceptance criteria stay
+separate: actual saves, physical input, prolonged listening/sync, independent
+fidelity/timing and campaign remain in M5/M6 and are not marked passed.
+[Updated plan](master-plan.md).

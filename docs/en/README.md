@@ -25,9 +25,11 @@ PS2 Reloaded is an experimental native recompilation project. Start with the
 | Fonts and enlargement | [Native-scale comparison](font-presentation.md) | [Comparação em 1×](../font-presentation.md) |
 | PCRTC composition | [Display circuits](gs-pcrtc.md) | [Circuitos de vídeo](../gs-pcrtc.md) |
 | GS sampling | [Texture precision](gs-texture-filter.md) | [Precisão de texturas](../gs-texture-filter.md) |
+| VSync and tearing | [Synchronized presentation](gs-vsync.md) | [Apresentação sincronizada](../gs-vsync.md) |
+| Development | [Code map and maintenance](development.md) | [Mapa e manutenção](../development.md) |
 | Differential testing | [Method](differential-testing.md) | [Método](../differential-testing.md) |
 | Runtime lifecycle | [Notes](RUNTIME_NOTES.md) | [Notas](../RUNTIME_NOTES.md) |
-| Upstream contributions | [C1–C17 record](CONTRIBUTIONS.md) | [Registro C1–C17](../CONTRIBUTIONS.md) |
+| Upstream contributions | [C1–C18 record](CONTRIBUTIONS.md) | [Registro C1–C18](../CONTRIBUTIONS.md) |
 
 English pages cover current contracts, decisions, results and limitations.
 The detailed chronological investigation log remains in Portuguese. Numerical

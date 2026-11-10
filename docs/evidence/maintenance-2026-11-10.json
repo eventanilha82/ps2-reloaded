@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-10",
+  "scope": "functional M4 closure, C18 deployment and recoverable project maintenance",
+  "m4": {
+    "original_requirement": "integrate, reuse runtime, validate gameplay",
+    "owner_selected_runtime": "PS2 Web Recomp -> wgpu -> Metal",
+    "status": "complete for initial functional integration",
+    "observed": [
+      "ARM64 game build",
+      "menu",
+      "opening cinematic",
+      "initial ship gameplay",
+      "9001-frame control to requested limit"
+    ],
+    "full_per_game_acceptance": "still open; see compatibility matrix and M5/M6"
+  },
+  "branch_retirement": {
+    "bundle": ".work/maintenance/2026-11-10/retired-branches.bundle",
+    "bundle_sha256": "4c22905256021662d7277b11bd518c29c2f60f86d22496f99bfc964586657a76",
+    "bundle_verification": "passed; complete history",
+    "retired_refs": [
+      {
+        "branch": "codex/controller-priority",
+        "sha": "01a67188f202a4d8cbadc6f3033b3a3b0a7fece4",
+        "local_deleted": true,
+        "remote_deleted": false,
+        "remote_absent_after_cleanup": true
+      },
+      {
+        "branch": "codex/gow2-font-presentation",
+        "sha": "15de868cd7d4ad290e19e3fd74583c9c3454d693",
+        "local_deleted": true,
+        "remote_deleted": true,
+        "remote_absent_after_cleanup": true
+      },
+      {
+        "branch": "codex/gow2-save-controls",
+        "sha": "c69b8efa15a50e5ee2ba4cc1e8d05a9216f61fc3",
+        "local_deleted": true,
+        "remote_deleted": true,
+        "remote_absent_after_cleanup": true
+      },
+      {
+        "branch": "codex/gs-pcrtc",
+        "sha": "f536b319fe0088fd585079492c354aa2d197e361",
+        "local_deleted": true,
+        "remote_deleted": false,
+        "remote_absent_after_cleanup": true
+      }
+    ],
+    "main_tree_matches_old_pr3_head": true,
+    "old_branches_ancestors_of_pr3_head": true,
+    "superseded_pr": 1,
+    "superseded_pr_status": "closed",
+    "published_history_rewritten": false,
+    "origin_refs_pruned": true
+  },
+  "recoverable_cleanup": {
+    "retired_checkout_count": 4,
+    "checkout_commits": [
+      {
+        "path": "third_party/PS2Recomp",
+        "head": "e5636981a1c9de368f6b71e819c3dc188dfedbf4",
+        "dirty_entries": [],
+        "size_kib": 25408
+      },
+      {
+        "path": "third_party/ps2recomp-gow1",
+        "head": "c5a9d02573410a2085a4b4b831b0b68ba3515440",
+        "dirty_entries": [],
+        "size_kib": 25256
+      },
+      {
+        "path": "third_party/god-of-war-recomp",
+        "head": "2d3c91dc173727058073c267bbfb27b3dab703a1",
+        "dirty_entries": [],
+        "size_kib": 9960
+      },
+      {
+        "path": "third_party/gow-waffle",
+        "head": "514f89186f1926edaf4807696a59557679c7d517",
+        "dirty_entries": [],
+        "size_kib": 3520
+      }
+    ],
+    "old_synthetic_build_count": 31,
+    "failed_inactive_gow1_build_count": 1,
+    "retired_item_count": 36,
+    "allocated_bytes_moved": 1210875904,
+    "action": "moved to Trash; not permanently deleted",
+    "trash_destination_verified": true,
+    "restoration_ledger": ".work/maintenance/2026-11-10/trash.json",
+    "protected": [
+      "normal persistent saves",
+      "current GoW I/II builds and receipts",
+      "latest Metal synthetic fixture and final native check fixture",
+      "raw game comparison evidence",
+      "installed tools, SDK, active runtime, SDL2 and Cargo caches"
+    ],
+    "physical_disk_space_freed_claimed": false,
+    "auxiliary_metadata_copy": "interrupted after slow fcopyfile; partial copy also moved to Trash, complete originals retained in the retired tree"
+  },
+  "organization": {
+    "new_pt_en_guide": "docs/development.md",
+    "paired_pages_enforced": true,
+    "source_structure": "existing three Rust crates and existing runtime; no speculative refactor or new renderer",
+    "publication": "pins and own adaptations tracked; dependency checkouts/generated game code excluded"
+  },
+  "checks": {
+    "normal": "passed: 10 Rust tests, 14 Python tests, CLI snapshots, fmt and Clippy",
+    "native": "passed: EE/VU regressions and complete synthetic native integration",
+    "metal": "passed: full synthetic integration plus final 6 presentation/15 acquisition cases",
+    "repository_hygiene": "passed: 197 source/evidence files, PT/EN links, synthetic digests and CI pins",
+    "prepush_scan": "required pinned SDK scan before push; hosted CI also scans history"
+  },
+  "review": {
+    "mode": "independent read-only agent",
+    "initial_findings_resolved": [
+      "release per-case blit resources in regression",
+      "include six presentation cases in evidence generator",
+      "sanitize generated evidence paths",
+      "clarify initial gameplay versus full acceptance and current runtime licensing"
+    ],
+    "final_review": "approved, no blocking findings; read-only review of code, PT/EN docs, logs, runner hashes, bundle and all 36 Trash paths"
+  },
+  "remaining": [
+    "M3 full acceptance and further GoW II progression",
+    "M5 independent states/behavior/timing and real GoW I saves/audio/input",
+    "M6 measured performance and 2x/3x/4K",
+    "M7 macOS packaging/signing/notarization, then Linux/Windows validation"
+  ],
+  "commercial_artifacts_published": false,
+  "repository_visibility": "private",
+  "protected_artifacts": {
+    "gow1": {
+      "runner_sha256": "993e7b104e47b8906a5df39d1a03ca9459353df8fe7e493417a7055ddb3c0cde",
+      "cards": {},
+      "receipt_exists": true,
+      "runner_exists": true
+    },
+    "gow2": {
+      "runner_sha256": "62b9ec8f98213126dd9a477461b30ddbf3c296ceefaea46350ec3b6330d115af",
+      "cards": {
+        "card.ps2": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+      },
+      "receipt_exists": true,
+      "runner_exists": true
+    }
+  }
+}

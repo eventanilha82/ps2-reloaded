@@ -23,7 +23,7 @@ Status checked November 10; chronological record, with
 | Complete campaign | Not applicable | Unverified | Unverified |
 
 GoW I now uses PS2 Web Recomp → wgpu → Metal at the owner's request.
-Build/architecture and initial exploration do not certify gameplay or campaign.
+Build/architecture and initial gameplay do not certify complete gameplay or campaign.
 The EGL/GLSL probe belongs to the other reference and was retired from the
 integration path. [M4 and historical evidence](gow1-m4.md).
 
@@ -155,3 +155,12 @@ All 157 EE/VU pairs and saves were preserved.
 Colossus navigation resumed with a private card, still without a game save.
 The actual save-point cycle and replacement physical controller remain
 pending; C17 does not certify them. [Method](input.md).
+
+## C18 presentation — November 10, 2026
+
+The user confirmed the horizontal line disappeared in GoW I's opening.
+A 1,200-frame control consumed all PCM without starvation; prolonged
+listening, AV sync and complete GoW I audio remain pending. Eight internal
+images and final cycles matched before/after. This validates this specific
+presentation defect, not all rendering. M4 closes initial functional
+integration only. [C18 and limits](gs-vsync.md).

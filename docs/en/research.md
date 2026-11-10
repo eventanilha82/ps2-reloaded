@@ -32,12 +32,14 @@ no pin/runtime/code was imported. Its campaign report is not local evidence.
 The native build produced ARM64 recompiler tools/runtime with Apple Clang 21.
 The owner's GoW II SCUS_974.81 ran menus, introduction and short combat on M4.
 That local execution is distinct from upstream's Chrome demonstrations.
-GoW I build/runtime execution is not established by ARM64 branches elsewhere.
+GoW I now has a local ARM64 build and observed initial ship gameplay;
+upstream reports remain separate from this evidence.
 
 The initial ELF generated 118 EE translation units; unit counts are not
 function counts or compatibility scores. Missing VU programs were later
 captured and compiled incrementally. Full indirect-entry/scene coverage,
-campaign, timing and real memory-card save/load remain unverified.
+campaign and timing remain unverified. GoW II has real save/menu-load
+cycles at two points; GoW I still needs its own real save/load validation.
 
 The manifest's BOOT2 candidates come from inspected references, including
 PCSX2's pinned GameIndex. Serial recognition identifies a title, not a verified
@@ -83,7 +85,7 @@ workspace. This is not distribution signing or a system security change.
 
 General AA1, PCRTC composition, texture-filter precision, SPU2 overflow,
 callback transport, queue wakeups and native cadence have separate evidence
-and limits. C1–C17 are recorded;
+and limits. C1–C18 are recorded;
 C13 is withdrawn and the others remain local contribution drafts.
 See [AA1/audio](aa1-audio-research.md), [native cadence](native-cadence.md) and
 [memory cards](memory-cards.md), [GS composition](gs-pcrtc.md),
@@ -128,3 +130,14 @@ reports GoW I among tested titles in the PS2 Web family. This is a feasibility
 lead, not local validation or a reason to change the pin. The first local
 shared-base build/exploration reached 3,600 Metal frames without importing
 reference code. [M4 result](gow1-m4.md).
+
+## Functional M4 closure and C18 — November 10, 2026
+
+GoW I's final control reached initial gameplay in 9,001 frames with 500 VU
+entries. This completes the original functional integration scope; full
+per-game acceptance remains in the matrix. [Updated plan](master-plan.md).
+C18 fixes the observed horizontal tear by preferring advertised Mailbox or
+FIFO over Immediate. Six regressions, identical internal images/cycles and
+user confirmation support the fix. Installed PCSX2 supplied qualitative
+native-output GS replay, not decoder certification. [Method](gs-vsync.md).
+No code was imported from the historical alternative runtime.

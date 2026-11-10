@@ -11,7 +11,7 @@ the linked Portuguese page retains the full dated investigation history.
 | M1 — native toolchain | eerecomp, vurecomp, runtime, SDL2 and runner built for ARM64; synthetic fixture ran with Metal |
 | M2 — Rust adapter | CLI, pinned SDK, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, locks and save paths |
 | M3 — first functional game | Functional round consolidated: two Colossus encounters, Bathhouse/Palace saves and progression to Eastern Ramparts beam entry; a fresh 35,421-frame route matched image/cycles. Full acceptance remains pending |
-| M4 — GoW I integration | Shared PS2 Web Recomp → wgpu → Metal base selected by the owner; ARM64 game build, 103 EE units, 500 VU entries and a 9,001-frame Metal control to the limit, with menu, cinematic and initial ship gameplay. Former OpenGL probe retired; [M4 integration](gow1-m4.md) |
+| M4 — GoW I integration | Complete for initial functional integration; shared PS2 Web Recomp → wgpu → Metal base selected by the owner; ARM64 game build, 103 EE units, 500 VU entries and a 9,001-frame Metal control to the limit, with menu, cinematic and initial ship gameplay. Former OpenGL probe retired; [M4 integration](gow1-m4.md) |
 | M5–M7 | Not complete |
 
 ## Implemented and checked
@@ -553,3 +553,60 @@ stayed unchanged. A GoW I window was opened without capture at the owner's
 request for live audio/input evaluation. Listening, actual saves, physical
 input, sustained speed, timing, full fidelity and campaign remain pending.
 [M4 results and limits](gow1-m4.md), [evidence](../evidence/gow1-shared-runtime.json).
+
+## Functional M4 closure, C18 and maintenance — November 10, 2026
+
+M4 completes original initial functional integration: ARM64 GoW I, menu,
+cinematic and ship gameplay on shared PS2 Web Recomp. The owner's later
+choice supersedes the initial KIexster reference. Full per-game criteria
+remain in the matrix; prolonged audio, actual GoW I saves, physical input,
+timing and campaigns are not marked complete. [Next milestones](master-plan.md).
+
+C18 fixes presentation tearing by selecting advertised Mailbox or FIFO.
+Real Metal offers FIFO/Immediate; the baseline chose Immediate. Three
+baseline failures reproduce the defect; six presentation and fifteen
+acquisition cases pass. Independent review caught per-case resource cleanup;
+the final Metal regression passed. Eight 640×480 images remained identical,
+and both controls stopped at 3,540 frames / 17,402,911,353 cycles by the limit.
+A 1,200-frame window took 20.52 s and consumed all PCM without starvation.
+The user confirmed the line disappeared; the later normal session exited 0.
+
+Existing PCSX2 v2.8.2 replayed a 210-field private GS dump with one held field
+in Software/1×. UI capture was qualitative; F8 produced no internal PNG.
+This is not an independent boot or IPU validation. No additional installation.
+[Method](gs-vsync.md), [evidence](../evidence/gs-vsync.json).
+
+Both canonical runners received C18. GoW I retained size/mtime for 137 EE/VU
+source/object pairs. GoW II retained all 157 sources and object sizes, but
+logged 19 recompilations; 74 object mtimes differ from the earlier inventory.
+The cause is not established. Complete object hashing was interrupted with
+exit 143 and is not a passed check. [Runner hashes/limits](RUNTIME_NOTES.md).
+
+Four retired branches were preserved in a verified private bundle. Main's
+post-PR-3 tree equals the old consolidated branch; the other retired branches
+are its ancestors. PR #1 was closed as superseded; C13 remains withdrawn.
+The new PT/EN guide documents responsibilities, caches, review and recoverable
+cleanup without new subsystems. [Guide](development.md),
+[maintenance record](../evidence/maintenance-2026-11-10.json).
+
+Cleanup moved four clean reference checkouts, 31 old synthetic builds and
+one failed/inactive GoW I build to Trash: 36 items, about 1,154.78 MiB
+allocated. The destination was verified; this does not claim freed disk
+space. Saves, active/warm builds, installed tools and game evidence remain
+preserved. A slow auxiliary metadata copy was interrupted (130); complete
+originals remain in the retired tree and the partial copy also went to
+Trash. Final normal/native checks passed: ten Rust tests, fourteen Python
+tests, snapshots, fmt/Clippy, EE/VU regressions and the integrated fixture.
+The final Metal surface regression passed after review.
+
+The final normal GoW I log shows `window closed` at 3,990 frames /
+19,614,838,886 cycles. All 3,188,384 written PCM frames were consumed, but
+one underrun, 44,576 concealed frames and 43 refill callbacks occurred.
+Zero starvation applies to the 1,200-frame short control; the longer normal
+session leaves GoW I audio open for M5/M6.
+
+Final independent review approved without blockers: code, M4 scope, PT/EN,
+logs and hashes checked; all 36 paths verified in Trash. Retired remote refs
+are absent and fetch --prune removed stale tracking. repo_check.py passed
+197 publication candidates. GoW II's normal-card hash still matches the
+earlier value; GoW I has no real card yet.

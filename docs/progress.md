@@ -8,7 +8,7 @@ Atualizado em 2026-11-10 (America/Sao_Paulo).
 - M1: eerecomp, vurecomp, ps2runtime, SDL2 e runner nativo compilados em ARM64. Fixture sintética executada; jogo comercial também executado com Metal no Apple M4.
 - M2: CLI Rust com SDK fixado, manifests, inspect/build/run/verify/compile-vu/refresh-runtime/doctor, receipts, logs, locks e saves persistentes implementados. Dez testes Rust e quatorze Python passaram; três regressões EE e dez casos VU nativos/Wasm também passaram. Teste integrado ARM64 passou após ajustes de assinatura, incluindo VU sintética, recusa de captura inválida e relançamento após restauração de artefato.
 - M3: rodada funcional consolidada. GoW II concluiu duas lutas do Colosso e validou saves no banho e no Palácio. Puzzle, elevador, cinematic de Zeus e entrada das vigas de Eastern Ramparts percorridos; controle contínuo de 35.421 frames reproduziu imagem/ciclos. Áudio ouvido limpo nos trechos confirmados. Demais cenas/save points, campanha, timing e controle físico substituto continuam pendentes. [Evidências e limites atuais](gow2-m3.md).
-- M4: mesma base PS2 Web Recomp → wgpu → Metal por correção explícita do usuário em 10/11. GoW I SCUS_973.99 compilou em ARM64: 103 unidades EE, 500 entradas VU e controle de 9.001 frames em Metal até o limite, com menu, cinematic e gameplay inicial no navio. O antigo probe OpenGL foi retirado da CLI e preservado como evidência histórica. [Detalhes e validação por jogo](gow1-m4.md).
+- M4: concluído no escopo original de integração funcional inicial; mesma base PS2 Web Recomp → wgpu → Metal por decisão explícita do usuário em 10/11. GoW I SCUS_973.99 compilou em ARM64: 103 unidades EE, 500 entradas VU e controle de 9.001 frames em Metal até o limite, com menu, cinematic e gameplay inicial no navio. O antigo probe OpenGL foi retirado da CLI e preservado como evidência histórica. [Detalhes e validação por jogo](gow1-m4.md).
 - M5–M7: não concluídos.
 
 Os onze critérios estão separados em `compatibility.md`. Snapshots de
@@ -912,3 +912,63 @@ mantiveram seus hashes. A pedido do usuário, uma janela GoW I foi aberta
 sem captura, com áudio e input ao vivo. Escuta, saves reais, controle físico,
 desempenho sustentado, timing, fidelidade e campanha continuam pendentes.
 [Resultado e limites](gow1-m4.md), [evidência](evidence/gow1-shared-runtime.json).
+
+### Fechamento funcional M4, C18 e manutenção — 10/11/2026
+
+M4 fecha o escopo original de integração funcional inicial: GoW I ARM64,
+menu, cinematic e gameplay no navio pela base PS2 Web Recomp compartilhada.
+O pedido posterior do usuário substituiu a referência KIexster prevista
+inicialmente. Os onze critérios completos permanecem na matriz por jogo;
+áudio prolongado, saves reais de GoW I, input físico, timing e campanha
+não foram promovidos a concluídos. [Próximos marcos M5–M7](master-plan.md).
+
+A linha horizontal na queda de Kratos era tearing de apresentação. O Metal
+anuncia FIFO e Immediate; a base selecionava Immediate. C18 prefere Mailbox
+anunciado ou FIFO, no renderer existente. Três falhas reproduzidas na base,
+seis seleções corrigidas e quinze aquisições passaram com GPU real. A revisão
+corrigiu liberação de recursos entre casos; o teste final também passou.
+Oito imagens 640×480 permaneceram idênticas e ambos os controles encerraram
+em 3.540 frames / 17.402.911.353 ciclos pelo limite. Janela de 1.200 frames:
+20,52 s, todo o PCM consumido, zero faltas. O usuário confirmou que a linha
+sumiu; a sessão normal posterior encerrou com exit 0.
+
+PCSX2 v2.8.2 já instalado reproduziu 210 campos GS, com um campo mantido,
+em Software/1×. Captura de UI foi qualitativa; F8 não gravou PNG interno.
+Não é boot independente nem validação IPU. Nenhuma instalação adicional.
+[C18 e limites](gs-vsync.md), [evidência](evidence/gs-vsync.json).
+
+Os dois runners canônicos receberam C18. GoW I preservou tamanho/mtime dos
+137 pares EE/VU. GoW II manteve 157 fontes e tamanhos dos objetos, mas o log
+tem 19 recompilações e 74 objetos mudaram de mtime frente ao inventário.
+A causa da diferença não foi estabelecida. A coleta completa de hashes dos
+objetos foi interrompida (exit 143) e não conta como verificação concluída.
+Hashes atuais e limites estão em [notas nativas](RUNTIME_NOTES.md).
+
+As quatro branches antigas foram preservadas em bundle privado verificado.
+A árvore de `main` após PR #3 coincide com a antiga branch consolidada;
+as demais branches são ancestrais dela. O PR #1 foi fechado como substituído;
+C13 continua retirado. O novo guia PT/EN organiza o mapa do código, caches,
+revisão e manutenção recuperável, sem criar novos subsistemas.
+[Guia](development.md), [registro de manutenção](evidence/maintenance-2026-11-10.json).
+
+A limpeza moveu à Lixeira quatro checkouts de referência limpos, 31 builds
+sintéticos antigos e um build GoW I falho/inativo: 36 itens, cerca de
+1.154,78 MiB alocados. Destino verificado; não é espaço liberado no disco.
+Saves, builds ativos/aquecidos, ferramentas e evidências comerciais ficaram
+preservados. Uma cópia auxiliar de metadados lenta foi interrompida (130);
+os originais completos foram mantidos na árvore retirada, e a cópia parcial
+também foi à Lixeira. Check normal/nativo final passou: dez testes Rust,
+quatorze Python, snapshots, fmt/Clippy, regressões EE/VU e fixture integrada.
+A regressão de superfície final Metal passou após a revisão.
+
+Ao conferir o log final da sessão normal GoW I, a parada foi `window closed`
+em 3.990 frames / 19.614.838.886 ciclos. Os 3.188.384 frames PCM escritos
+foram consumidos, mas houve um underrun, 44.576 frames de concealment e
+43 callbacks de refill. O resultado sem faltas pertence ao controle curto
+de 1.200 frames; a sessão normal mantém áudio GoW I como pendência M5/M6.
+
+Revisão independente final aprovada sem bloqueios: código, escopo M4,
+PT/EN, logs e hashes conferidos; os 36 caminhos foram verificados na Lixeira.
+As refs remotas antigas estão ausentes e `fetch --prune` retirou o tracking
+remanescente. `repo_check.py` passou nos 197 arquivos publicáveis. O hash do
+card normal GoW II continua igual ao anterior; GoW I ainda não tem card real.

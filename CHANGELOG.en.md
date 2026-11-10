@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- M4 completed for its original functional integration scope: ARM64 GoW I, menu, cinematic and initial gameplay on the shared base. Full per-game acceptance stays in the matrix; the master plan defines M5–M7.
+- C18 synchronizes presentation in the existing runtime using advertised Mailbox or FIFO. Fixes confirmed tearing during Kratos's fall; six selection cases, fifteen acquisition cases and image/cycle controls passed. The user confirmed the line disappeared.
+- Maintenance archives retired branches in a verified bundle, closes a superseded PR and uses recoverable cleanup. A PT/EN development guide documents code responsibilities, caches, review and the Git lifecycle.
+
 - GoW I now uses the same PS2 Web Recomp → wgpu → Metal base as GoW II. Experimental manifest, ARM64 build, menu, cinematic and initial Metal gameplay; separate recompiled code and saves. PS2Recomp/KIexster probe removed from the CLI/build pins; historical evidence retained.
 - GoW II progressed through the Palace puzzle, lift and cinematic to the Eastern Ramparts beam entrance. A 35,421-frame continuous control reproduced assisted-route cycles and image with an unchanged card; the installed PCSX2 processed a long replay without numerical timing equivalence.
 - CI fetches the same SDK-pinned Gitleaks 8.30.1 through the official API, checking version/SHA-256 after repeated release-link HTTP 504 failures; the full secret scan remains mandatory.

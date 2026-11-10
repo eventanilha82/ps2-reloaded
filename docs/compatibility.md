@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/compatibility.md)
 
-Sessões de 2026-11-04 a 10, macOS 27.0 ARM64, Clang 21, Rust 1.99.1.
+Sessões de 2026-11-04 a 10, macOS 27.0–27.2 ARM64, Clang 21, Rust 1.99.1.
 Estado conferido em 10/11; registro cronológico, com a validação M3 em
 [progressão e saves](gow2-m3.md).
 [Checklist do plano mestre](master-plan.md).
@@ -22,7 +22,7 @@ Estado conferido em 10/11; registro cronológico, com a validação M3 em
 | 11. Campanha completa | Não se aplica | Não validada | Não validada |
 
 GoW I agora usa PS2 Web Recomp → wgpu → Metal, por decisão do usuário.
-Build/arquitetura e exploração inicial não certificam gameplay ou campanha.
+Build/arquitetura e gameplay inicial não certificam gameplay completo ou campanha.
 O diagnóstico EGL/GLSL pertence à outra referência e foi retirado do caminho
 de integração. [M4 e evidência histórica](gow1-m4.md).
 
@@ -223,3 +223,12 @@ Os 157 pares EE/VU e os saves foram preservados.
 A navegação pelo Colosso foi retomada com card privado, ainda sem save
 gravado. O ciclo real de save point e o controle físico substituto continuam
 pendentes; C17 não os certifica. [Método](input.md).
+
+## Apresentação C18 — 10/11/2026
+
+O usuário confirmou que a linha horizontal na abertura de GoW I sumiu após
+sincronizar a apresentação. O controle de 1.200 frames consumiu todo o PCM
+sem faltas; escuta prolongada, sincronismo AV e áudio completo de GoW I
+continuam pendentes. Oito imagens internas e ciclos coincidiram antes/depois.
+Isso valida esse defeito de apresentação, não toda a renderização. M4 fecha
+somente integração funcional inicial. [C18 e limites](gs-vsync.md).

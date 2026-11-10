@@ -189,3 +189,25 @@ explored 3,600 Metal frames to the limit, capturing/compiling 316 VU entries.
 `scripts/check.sh --native` and `PS2_GS=off python3 scripts/native_smoke.py --gpu`
 passed, including synthetic Metal comparisons. Campaign, prolonged listening,
 physical input and complete scene/timing equivalence remain unverified.
+
+## Consolidated C18 and M4 status — November 10, 2026
+
+M4 is complete for initial functional GoW I integration: 137 C++ units,
+500 VU entries, menu/cinematic/gameplay and a 9,001-frame Metal control.
+Full acceptance remains open per game.
+
+C18 is deployed to canonical runners: GoW I
+`993e7b104e47b8906a5df39d1a03ca9459353df8fe7e493417a7055ddb3c0cde`;
+GoW II `62b9ec8f98213126dd9a477461b30ddbf3c296ceefaea46350ec3b6330d115af`.
+GoW I's 137 source/object pairs retained size/mtime. GoW II retained all 157
+sources and object sizes; its log records 19 EE/VU compile steps, while 74
+object mtimes differ from the earlier inventory. That difference has no
+established cause; complete object-content hashing was not completed.
+Runtime refresh did not rewrite persistent saves.
+
+Six presentation and fifteen acquisition cases passed on Metal, including
+final test-resource cleanup. Cinematic controls stopped at the limit with
+matching images/cycles. A 1,200-frame window consumed all 960,032 PCM frames
+without starvation. The user confirmed the tear disappeared; the subsequent
+normal session exited with code 0. [C18](gs-vsync.md),
+[evidence](../evidence/gs-vsync.json), [next milestones](master-plan.md).

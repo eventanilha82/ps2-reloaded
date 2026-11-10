@@ -16,8 +16,8 @@ Após ampliar a cobertura VU apontada pelo profiler, o usuário confirmou
 60 FPS e áudio aparentemente bom na primeira arena (antes: 20 FPS e som
 picotado). Campanha, timing e os save points seguintes continuam pendentes.
 GoW I também compilou em ARM64 e executou menu, cinematic e gameplay inicial
-no navio pela mesma base PS2 Web Recomp → wgpu → Metal. Áudio, saves e
-campanha ainda têm validação própria em [M4](docs/gow1-m4.md).
+no navio pela mesma base PS2 Web Recomp → wgpu → Metal. M4 está fechado
+no escopo de integração funcional inicial. Áudio, saves e campanha seguem na [homologação por jogo](docs/compatibility.md).
 
 O launcher resolve a identificação da ISO/ELF, preparação de builds privados,
 invocação do compilador/runtime, verificação de integridade, logs e caminhos
@@ -218,3 +218,9 @@ Problemas no adaptador/manifests pertencem a este projeto. Bugs do núcleo
 compartilhado do launcher devem ser reportados ao SDK. Os rascunhos das
 correções locais estão em `docs/CONTRIBUTIONS.md`; não foram publicados.
 
+## Desenvolvimento
+
+[Mapa do código e manutenção](docs/development.md) ·
+[Plano mestre e próximos marcos](docs/master-plan.md).
+A apresentação C18 usa Mailbox anunciado ou FIFO; o usuário confirmou o fim
+da linha horizontal na cinematic de GoW I. [Validação e limites](docs/gs-vsync.md).

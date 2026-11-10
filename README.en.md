@@ -17,8 +17,8 @@ audio, up from 20 FPS with broken audio. The latest short combat and cinematic
 tests had no detected PCM underruns. Full campaign, timing, listening quality
 and later save points remain unverified. GoW I now uses the same
 PS2 Web Recomp → wgpu → Metal base. Its ARM64 build ran the menu, cinematic
-and initial ship gameplay; audio, saves and campaign require title-specific
-validation under [M4](docs/en/gow1-m4.md).
+and initial ship gameplay, completing M4's initial functional integration.
+Audio, saves and campaign retain [title-specific acceptance](docs/en/compatibility.md).
 
 For GoW I, pass its ISO to the same `build` command, then use `verify gow1`
 and `run gow1`. Both titles share the runtime while keeping separate generated
@@ -195,3 +195,10 @@ Local upstream contributions remain drafts; none were posted automatically.
 No ISO, BIOS, ELF, IRX, generated commercial game code, memory dump, save or
 game asset is included. Use original files you own. This source publication
 is not a packaged game release.
+
+## Development
+
+[Code map and maintenance](docs/en/development.md) ·
+[Master plan and next milestones](docs/en/master-plan.md).
+C18 selects advertised Mailbox or FIFO; the user confirmed the horizontal
+line disappeared in GoW I's cinematic. [Validation and limits](docs/en/gs-vsync.md).

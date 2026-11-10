@@ -193,3 +193,25 @@ entradas VU capturadas/compiladas. [Integração M4](gow1-m4.md).
 `scripts/check.sh --native` e `PS2_GS=off python3 scripts/native_smoke.py --gpu`
 passaram, com a comparação Metal sintética. Isso não fecha campanha, escuta
 prolongada, controle físico ou equivalência completa de cenas/timing.
+
+## Estado consolidado C18 e M4 — 10/11/2026
+
+M4 fechado como integração funcional inicial de GoW I: 137 unidades C++,
+500 entradas VU, menu/cinematic/gameplay e controle de 9.001 frames Metal.
+A matriz de aceitação completa permanece aberta por jogo.
+
+C18 está aplicado aos runners canônicos: GoW I
+`993e7b104e47b8906a5df39d1a03ca9459353df8fe7e493417a7055ddb3c0cde`;
+GoW II `62b9ec8f98213126dd9a477461b30ddbf3c296ceefaea46350ec3b6330d115af`.
+No refresh GoW I, 137 pares fonte/objeto conservaram tamanho/mtime. GoW II
+manteve as 157 fontes e os tamanhos dos objetos; o log registra 19 compilações
+EE/VU, enquanto 74 objetos diferem em mtime do inventário anterior. A causa
+dessa diferença não foi estabelecida; hash completo dos objetos não foi
+concluído. Saves persistentes não foram reescritos pelo refresh.
+
+Seis casos de apresentação e quinze de aquisição passaram em Metal, incluindo
+a liberação final dos recursos de teste. O controle da cinematic terminou
+pelo limite com ciclos/imagens iguais; janela de 1.200 frames sem captura
+consumiu 960.032 frames PCM sem faltas. Usuário confirmou que a linha sumiu.
+A sessão normal posterior encerrou com exit 0. [C18](gs-vsync.md),
+[evidência](evidence/gs-vsync.json), [próximos marcos](master-plan.md).

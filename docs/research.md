@@ -80,9 +80,9 @@ consultadas e decisões de reuso. Não substituem a validação local do runtime
    script em uma cópia privada com ajuste mínimo de shell.
 9. **Licenças:** SDK MIT OR Apache-2.0; PS2 Web MIT; PS2Recomp e KIexster GPL-3.0;
    REA MIT; SDL zlib; wgpu MIT/Apache. As licenças ficam separadas. Referenciar
-   código GPL não significa incorporá-lo no binário MIT. Qualquer distribuição
-   futura do adaptador GoW I precisa tratar as obrigações GPL e o código
-   derivado do jogo. Shipwright não fornece licença raiz detectável nesta
+   código GPL não significa incorporá-lo no binário MIT. A referência histórica
+   PS2Recomp/KIexster exige GPL se incorporada; a base atual de ambos os jogos
+   é PS2 Web MIT. Código derivado dos jogos permanece privado. Shipwright não fornece licença raiz detectável nesta
    revisão: referência de arquitetura apenas, nenhum código incorporado.
 10. **Caminho para gameplay:** SDK CLI → identificar ISO/ELF → pipeline
     nativo já existente → descobrir entradas/overlays → compilar VU capturada
@@ -225,3 +225,17 @@ relata GoW I entre os títulos que executaram nessa família PS2 Web. É uma
 pista de viabilidade, não validação local nem motivo para trocar o pin.
 A primeira execução local na base fixada já compilou e percorreu 3.600
 frames em Metal, sem importar código da referência. [Resultado M4](gow1-m4.md).
+
+## Fechamento funcional M4 e apresentação C18 — 10/11/2026
+
+O controle final GoW I chegou ao gameplay inicial em 9.001 frames com 500
+entradas VU. Isso fecha a integração funcional original; a matriz mantém
+saves reais, áudio prolongado, input físico, timing/fidelidade e campanha
+como verificações por jogo. [Plano atualizado](master-plan.md).
+
+A linha horizontal da queda foi reproduzida na política de apresentação:
+o Metal anuncia FIFO/Immediate, e a base escolhia Immediate. Nossa correção
+geral prefere Mailbox anunciado ou FIFO; seis regressões, imagens/ciclos
+internos iguais e confirmação do usuário sustentam o resultado. A comparação
+no PCSX2 existente foi qualitativa sobre saída GS nativa; não certifica o
+decoder IPU. [C18](gs-vsync.md). Sem código importado de outras bases.
