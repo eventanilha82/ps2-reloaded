@@ -25,10 +25,14 @@ continua sendo o critério de homologação por jogo. Fixtures sintéticas e
 paradas por limite não demonstram campanha ou semântica PS2 completa.
 
 Escalas 2×/3× têm validação sintética de componentes. 4K interno, desempenho
-sustentado em resolução ampliada, fullscreen/múltiplos monitores e execução
+sustentado em resolução ampliada, múltiplos monitores e execução
 Linux/Windows ainda exigem validação própria.
 
 Evidência selecionada: [GoW I](evidence/gow1-shared-runtime.json),
 [GoW II/saves](evidence/gow2-save-cycle.json), [apresentação](evidence/gs-vsync.json).
 Método: [testes diferenciais](differential-testing.md).
 Próximos fechamentos: [plano](master-plan.md).
+
+GoW I: fullscreen nativo macOS com ⌃⌘F: entrada e saída confirmadas pelo usuário.
+Esse ciclo não certifica uso prolongado, múltiplos monitores ou AV sync.
+[Evidência](evidence/macos-fullscreen.json).

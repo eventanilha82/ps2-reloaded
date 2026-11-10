@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-10",
+  "game": "GoW I SCUS_973.99",
+  "host": "macOS ARM64 / Apple M4",
+  "runner_sha256": "84eb4b1c6276219662cc0421d3aaedf394a4dfd871e6a07a879e2f2b4014b061",
+  "mechanism": "existing SDL2/Cocoa native toggleFullScreen menu action",
+  "shortcut": "Control+Command+F",
+  "sdl_revision": "5d249570393f7a37e037abf22cd6012a4cc56a71",
+  "primary_source": "src/video/cocoa/SDL_cocoaevents.m:462-463",
+  "observation": "user confirmed entering and exiting native fullscreen normally",
+  "f11_observation": "macOS intercepted F11 for another system function",
+  "runtime_patch_added": false,
+  "physical_gamepad_validated": false,
+  "prolonged_av_sync_or_multimonitor_certified": false,
+  "session": "normal unlimited player session, left open"
+}

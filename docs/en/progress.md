@@ -41,3 +41,6 @@ Evidence: [M4](../evidence/gow1-shared-runtime.json),
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).
 
 [C19 and final control](../evidence/audio-shutdown.json).
+
+Native macOS fullscreen in GoW I: the user confirmed entering/exiting with ⌃⌘F.
+[Evidence and scope](../evidence/macos-fullscreen.json).

@@ -25,10 +25,14 @@ full per-game acceptance. Synthetic fixtures and frame-limit stops do not
 certify campaigns or complete PS2 semantics.
 
 Scales 2×/3× have synthetic component validation. Internal 4K, sustained
-upscaled speed, fullscreen/multiple monitors and Linux/Windows execution
+upscaled speed, multiple monitors and Linux/Windows execution
 still require their own validation.
 
 Selected evidence: [GoW I](../evidence/gow1-shared-runtime.json),
 [GoW II/saves](../evidence/gow2-save-cycle.json), [presentation](../evidence/gs-vsync.json).
 Method: [differential testing](differential-testing.md).
 Next gates: [plan](master-plan.md).
+
+GoW I: native macOS fullscreen with ⌃⌘F: entering/exiting confirmed by the user.
+This cycle does not certify prolonged use, multiple monitors or AV sync.
+[Evidence](../evidence/macos-fullscreen.json).
