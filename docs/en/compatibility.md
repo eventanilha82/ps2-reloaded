@@ -14,7 +14,7 @@ input identity, not complete compatibility.
 | Menu | New Game works | New/Load work |
 | Gameplay | Initial ship gameplay | Two Colossus encounters and route to Eastern Ramparts entrance |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
-| Audio | 9,001-frame control without PCM starvation after EOF fix; extended listening/AV sync open | Listening confirmed clean in cinematics/combat; extended coverage/AV sync open |
+| Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
 | Saves | Actual game save/load cycle pending | Fresh-menu Bathhouse/Palace loads; overwrite/two slots in isolated cards |
 | Timing | Independent comparison pending | Independent comparison pending |
@@ -36,3 +36,5 @@ Next gates: [plan](master-plan.md).
 GoW I: native macOS fullscreen with ⌃⌘F: entering/exiting confirmed by the user.
 This cycle does not certify prolonged use, multiple monitors or AV sync.
 [Evidence](../evidence/macos-fullscreen.json).
+
+[C20: AppKit availability, controls and limits](../evidence/presentation-lifecycle.json).

@@ -1,5 +1,4 @@
-# Source and binary identities used for local builds. Reference-only upstream
-# revisions are recorded in docs/evidence/upstreams.json instead.
+# Active build inputs only. Provenance and inherited notices: docs/credits.md.
 [[repository]]
 name = "rea-launcher-sdk"
 url = "https://github.com/akitaonrails/rea-launcher-sdk.git"

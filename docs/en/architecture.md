@@ -43,6 +43,10 @@ The project's explicit reuse requirement therefore keeps Python/Bash as
 build/analysis dependencies. The compiled game runs natively without Wine,
 Emscripten or PCSX2.
 
+The macOS host has a small Objective-C++ bridge for AppKit lifecycle events
+and SDL callback forwarding. It publishes availability to the existing
+renderer; [audio/cadence](audio-timing.md) describes the contract.
+
 The v1 receipt records ISO/ELF/runner hashes, SDK/runtime revisions, host,
 paths and exploration stop reason. It is atomically installed after a
 successful build; failures retain the previous receipt and diagnostics.

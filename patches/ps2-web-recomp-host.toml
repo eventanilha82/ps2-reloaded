@@ -4,7 +4,7 @@
 [[files]]
 path = "window.cpp"
 before_sha256 = "4f2f2cb403f0c7180520c5c56edcd2ee0ef64275d262f596454d0a5da344cdce"
-after_sha256 = "06c7a1a217874ebc2756db99c3d9223609a021df9a1cfecdb246bc5d71753b76"
+after_sha256 = "c7791813022272506d734ba0bbdbc67678b88d2a928ba3fb5aeb5872520160d4"
 
 [[files.edits]]
 before = '''
@@ -589,4 +589,62 @@ before = '''
 after = '''
     if (port == 0 && !pad) {
         const Uint8 *keys = SDL_GetKeyboardState(nullptr);
+'''
+
+# C20: AppKit availability gates acquisition; pending GS work still submits.
+
+[[files.edits]]
+before = '''
+#include "macos_autorelease.hpp"
+'''
+after = '''
+#include "macos_autorelease.hpp"
+#include "macos_window.hpp"
+'''
+
+[[files.edits]]
+before = '''
+    const bool threads = !std::getenv("PS2_ONE_THREAD") && !std::getenv("PS2_TIME") && ps2::g_options.frames_dir.empty();
+'''
+after = '''
+#ifdef __APPLE__
+    ps2::host::watch_window(g_window);
+#endif
+    const bool threads = !std::getenv("PS2_ONE_THREAD") && !std::getenv("PS2_TIME") && ps2::g_options.frames_dir.empty();
+'''
+
+[[files.edits]]
+before = '''
+            close_audio();
+            SDL_Quit();
+'''
+after = '''
+            close_audio();
+#ifdef __APPLE__
+            ps2::host::unwatch_window();
+#endif
+            SDL_Quit();
+'''
+
+[[files.edits]]
+before = '''
+        close_audio();
+        SDL_Quit();
+'''
+after = '''
+        close_audio();
+#ifdef __APPLE__
+        ps2::host::unwatch_window();
+#endif
+        SDL_Quit();
+'''
+
+[[files.edits]]
+before = '''
+    // SDL/AppKit stays on the main thread. A single worker owns GS and wgpu,
+    // so window animations cannot stall the producer of the audio stream.
+'''
+after = '''
+    // SDL/AppKit stays on the main thread. The worker owns GS/wgpu;
+    // presentation also respects AppKit availability before acquisition.
 '''

@@ -40,7 +40,7 @@ metas. [Plano M0–M7](docs/master-plan.md).
 
 ## Preparação
 
-Requer Git, Python 3.11+, Rust 1.95+, Clang C++20 com `std::format` e macOS
+Requer Git, Python 3.11+, Rust 1.95+, Clang C++20 com `std::format`, Objective-C++ e macOS
 14.4+ para as primitivas de fila. Bootstrap prepara CMake, Ninja, SDL2 e
 wgpu dentro do workspace. Use o Cargo wrapper para manter o cache local.
 

@@ -25,8 +25,9 @@ flowchart TD
 Há três crates: `game-manifest` contém conhecimento do jogo, `runtime-bridge`
 prepara e executa ferramentas/processos, `launcher` fornece a CLI. Não há FFI
 para uma ABI de CPU nova: o contrato com o runtime é a interface de processo
-já existente. O único FFI local é o sinal POSIX ao grupo de processos criado
-pelo adaptador, usado para cancelamento. Win32 e egui não entram no build.
+já existente. Na CLI Rust, o FFI local limita-se ao sinal POSIX ao grupo de
+processos criado pelo adaptador, usado para cancelamento. Win32 e egui não
+entram no build.
 
 `inspect` usa a classe `Image` de `scripts/disc.py` do upstream, com um pequeno
 adaptador de leitura limitada e resposta JSON. Não existe um segundo parser
@@ -43,6 +44,10 @@ O pipeline upstream faz extração, descoberta de entradas indiretas, módulos
 SNR2/XFF2, overlays e compilação VU. Python e Bash são dependências de
 build/análise. O executável final é nativo, com C++/WGSL da base; Rust
 coordena o processo.
+
+O host macOS tem uma ponte Objective-C++ pequena para receber o ciclo de
+vida AppKit e preservar os callbacks SDL. Ela publica disponibilidade ao
+renderer existente; [áudio/cadência](audio-timing.md) descreve o contrato.
 
 O receipt v1 guarda hashes ISO/ELF/runner, revisões SDK/runtime, SO, CPU,
 caminhos e motivo da última exploração. Ele só é instalado atomicamente após

@@ -42,7 +42,7 @@ Rust coordena o processo por meio da CLI e do SDK.
 As adaptações são versionadas em `patches/` e aplicadas a uma área privada;
 o checkout upstream permanece identificável e limpo. O renderer e os
 recompiladores continuam sendo os componentes PS2 Web reutilizados.
-O [registro C1–C19](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
+O [registro C1–C20](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
 o experimento retirado. Essas contribuições ainda não foram enviadas ao upstream.
 
 ## Ferramentas de desenvolvimento

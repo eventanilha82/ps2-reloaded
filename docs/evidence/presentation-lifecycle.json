@@ -1,0 +1,318 @@
+{
+  "date": "2026-11-10",
+  "contribution": "C20",
+  "host": "macOS ARM64 / Apple M4",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "wgpu_native": "v29.0.1.1 (wgpu-core/hal 29.0.3)",
+  "scope": "AppKit availability gates new surface acquisitions; GS compute/readback continues",
+  "mechanism": [
+    "main-thread AppKit callbacks/notifications publish atomic availability",
+    "fullscreen Will suspends before SDL; Did resumes after SDL, including nested Expose/Occlusion",
+    "failure callbacks preserve SDL recovery before clearing transition",
+    "GS compute/readback submit without new presentation acquisition while unavailable",
+    "teardown conditionally restores the original SDL delegate"
+  ],
+  "changed_pcm_gain_prefill_or_emulated_clocks": false,
+  "diagnosis": {
+    "focus_loss": {
+      "returncode": 0,
+      "wall_seconds": 92.445815708,
+      "initial_frame": 3300,
+      "advanced_frames": 5400,
+      "final_frame": 8700,
+      "final_cycles": 42765439844,
+      "stop_reason": "frame limit reached",
+      "audio": {
+        "written": 4320032,
+        "consumed": 4320032,
+        "callbacks": 4262,
+        "underruns": 1,
+        "concealed_frames": 43648,
+        "refill_callbacks": 42,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "window_transitions": {
+      "returncode": 0,
+      "wall_seconds": 91.819031458,
+      "initial_frame": 3300,
+      "advanced_frames": 5400,
+      "final_frame": 8700,
+      "final_cycles": 42765439844,
+      "stop_reason": "frame limit reached",
+      "audio": {
+        "written": 4320032,
+        "consumed": 4320032,
+        "callbacks": 4221,
+        "underruns": 1,
+        "concealed_frames": 2016,
+        "refill_callbacks": 1,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "observed_acquire_ns": 1003594667,
+    "observed_producer_gap_ns": 980040375,
+    "scope": "One traced shortage coincided with a one-second acquisition that stalled the GS consumer and PCM producer. This does not attribute every shortage in prior sessions."
+  },
+  "instrumented_visibility_probe": {
+    "returncode": 0,
+    "wall_seconds": 90.775066667,
+    "initial_frame": 3300,
+    "advanced_frames": 5400,
+    "final_frame": 8700,
+    "final_cycles": 42765439844,
+    "stop_reason": "frame limit reached",
+    "audio": {
+      "written": 4320032,
+      "consumed": 4320032,
+      "callbacks": 4219,
+      "underruns": 0,
+      "concealed_frames": 0,
+      "refill_callbacks": 0,
+      "write_stalls": 0,
+      "peak_frames": 4640,
+      "queued_frames": 0
+    },
+    "implementation_stage": "initial notification-based visibility probe, before delegate refinements"
+  },
+  "regressions": {
+    "surface": {
+      "source": "tests/gs_surface.cpp",
+      "real_metal": true,
+      "presentation_modes": 6,
+      "acquisition_lifecycle_cases": 21,
+      "baseline_returncode": 1,
+      "candidate_returncode": 0,
+      "invariant": "Unavailable window performs no acquisition; pending GS color/Z and readback still complete; restored window resumes acquisition"
+    },
+    "appkit": {
+      "source": "tests/window_lifecycle.mm",
+      "window_visible": false,
+      "actual_notification_center": true,
+      "window_and_sdl_boundary": "synthetic",
+      "initial_c20_observer_returncode": 1,
+      "corrected_observer_returncode": 0,
+      "covers": [
+        "failed entry/exit and original-delegate recovery ordering",
+        "BOOL/resize forwarding",
+        "successful fullscreen/minimize/restore/occlusion lifecycle",
+        "observer removal and conditional delegate restoration",
+        "missing original delegate",
+        "SDL Will/Did run while unavailable, including reentrant Expose/Occlusion before callback completion"
+      ],
+      "missing_autorelease_pools": false,
+      "callback_ordering_baseline_returncode": 1,
+      "callback_ordering_fixed_returncode": 0
+    }
+  },
+  "deployment": {
+    "gow1": {
+      "runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+      "receipt_matches_runner": true,
+      "host_sha256": "c7791813022272506d734ba0bbdbc67678b88d2a928ba3fb5aeb5872520160d4",
+      "gpu_sha256": "5d1f65bce11781806c1f8f6f7ce1a9cbebc1912da573cf44bd78a0c108818da0",
+      "host_matches_manifest": true,
+      "gpu_matches_manifest": true,
+      "generated_cpp_files": 137,
+      "generated_content_unchanged": true,
+      "persistent_files_unchanged": true,
+      "cards": {},
+      "helpers": {
+        "macos_window.mm": "9855caa5827959808a3697ced4c9399cf22d13ab1aca07e482f0be8103ed4659",
+        "macos_window.hpp": "e29049bb5af0b0ff376875b0e783f1880093bd9f935c835b18230006fb20f657",
+        "presentation_state.hpp": "c3ca91ffa40d0666900f3fe2eb189be1d08a532a6ad8976b5bde4ab63732a0ec"
+      },
+      "helpers_match_sources": true,
+      "gpu_handoff_header_matches": true
+    },
+    "gow2": {
+      "runner_sha256": "484ce141b620bc817dae1373904cb05a33be593e5d6938270e0f1541f6094104",
+      "receipt_matches_runner": true,
+      "host_sha256": "c7791813022272506d734ba0bbdbc67678b88d2a928ba3fb5aeb5872520160d4",
+      "gpu_sha256": "5d1f65bce11781806c1f8f6f7ce1a9cbebc1912da573cf44bd78a0c108818da0",
+      "host_matches_manifest": true,
+      "gpu_matches_manifest": true,
+      "generated_cpp_files": 157,
+      "generated_content_unchanged": true,
+      "persistent_files_unchanged": true,
+      "cards": {
+        "card.ps2": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+      },
+      "helpers": {
+        "macos_window.mm": "9855caa5827959808a3697ced4c9399cf22d13ab1aca07e482f0be8103ed4659",
+        "macos_window.hpp": "e29049bb5af0b0ff376875b0e783f1880093bd9f935c835b18230006fb20f657",
+        "presentation_state.hpp": "c3ca91ffa40d0666900f3fe2eb189be1d08a532a6ad8976b5bde4ab63732a0ec"
+      },
+      "helpers_match_sources": true,
+      "gpu_handoff_header_matches": true
+    }
+  },
+  "final_controls": {
+    "gow1": {
+      "returncode": 0,
+      "wall_seconds": 30.983293375,
+      "initial_frame": 3300,
+      "advanced_frames": 1800,
+      "final_frame": 5100,
+      "final_cycles": 25070705442,
+      "stop_reason": "frame limit reached",
+      "runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+      "executed_copy_matches_runner": true,
+      "normal_card_used": false,
+      "external_screenshot": "none",
+      "audio": {
+        "written": 1440032,
+        "consumed": 1440032,
+        "callbacks": 1407,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "gow2": {
+      "returncode": 0,
+      "wall_seconds": 30.741529167,
+      "initial_frame": 9000,
+      "advanced_frames": 1800,
+      "final_frame": 10800,
+      "final_cycles": 53087724156,
+      "stop_reason": "frame limit reached",
+      "runner_sha256": "484ce141b620bc817dae1373904cb05a33be593e5d6938270e0f1541f6094104",
+      "executed_copy_matches_runner": true,
+      "normal_card_used": false,
+      "external_screenshot": "none",
+      "audio": {
+        "written": 1440000,
+        "consumed": 1440000,
+        "callbacks": 1407,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "window_actions": [
+      "native fullscreen entry/exit",
+      "minimize/restore"
+    ],
+    "observation": "CUA accessibility; no comprehensive scene-fidelity assessment",
+    "listening_certified": false,
+    "normal_cards_unchanged_after_runs": true,
+    "owned_game_pids_remaining": 0
+  },
+  "limits": [
+    "An in-flight acquisition is not cancelled; check-to-acquire race remains",
+    "SDL fullscreen callback completion is not confirmation that the GS worker has applied the queued resize",
+    "Diagnostic counters do not establish audible defects, campaign AV sync, or all window/display combinations",
+    "No campaign completion or independent PS2 timing certification"
+  ],
+  "upstream_submission": false,
+  "game_artifacts_published": false,
+  "pre_order_controls": {
+    "helper_sha256": "66407ca4def0173297a19592b257af789b20bfa4ef777bb564d88f4fda57bbe1",
+    "gow1": {
+      "returncode": 0,
+      "wall_seconds": 90.884635,
+      "initial_frame": 3300,
+      "advanced_frames": 5400,
+      "final_frame": 8700,
+      "final_cycles": 42765439880,
+      "stop_reason": "frame limit reached",
+      "runner_sha256": "157299e6fbc607eb15112195bb956b489ea534d689f55164964baba01873d21e",
+      "executed_copy_matches_runner": true,
+      "normal_card_used": false,
+      "external_screenshot": "attempt timed out; no image observed",
+      "audio": {
+        "written": 4320032,
+        "consumed": 4320032,
+        "callbacks": 4219,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "gow2": {
+      "returncode": 0,
+      "wall_seconds": 60.730341875,
+      "initial_frame": 9000,
+      "advanced_frames": 3600,
+      "final_frame": 12600,
+      "final_cycles": 61935091153,
+      "stop_reason": "frame limit reached",
+      "runner_sha256": "30c1186372ea48cc52a73ed980fc70fa24e3df89a38838b41db025378e7dc772",
+      "executed_copy_matches_runner": true,
+      "normal_card_used": false,
+      "external_screenshot": "one successful screenshot; fullscreen cycle observed",
+      "audio": {
+        "written": 2880000,
+        "consumed": 2880000,
+        "callbacks": 2815,
+        "underruns": 1,
+        "concealed_frames": 2144,
+        "refill_callbacks": 2,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "gow2_no_capture_trace": {
+      "returncode": 0,
+      "wall_seconds": 60.728209625,
+      "initial_frame": 9000,
+      "advanced_frames": 3600,
+      "final_frame": 12600,
+      "final_cycles": 61935091153,
+      "stop_reason": "frame limit reached",
+      "runner_sha256": "d988a8a54a98098126dabcd9b9270817ebfa6f4e28fbc20726db605e449767f7",
+      "executed_copy_matches_runner": true,
+      "normal_card_used": false,
+      "external_screenshot": "none",
+      "audio": {
+        "written": 2880000,
+        "consumed": 2880000,
+        "callbacks": 2813,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "instrumented": true,
+      "acquire_or_producer_gap_over_50ms": false
+    },
+    "interpretation": "The 2144 concealed-frame shortage in the screenshot session remains unattributed. The no-screenshot trace was clean; this does not establish screenshot causation."
+  },
+  "checks": {
+    "normal_and_native": "passed after final callback ordering refinement",
+    "real_metal_suite": "passed; same final GPU source SHA, host lifecycle suite also passed",
+    "callback_ordering": "baseline fails; corrected bridge passes with -Wall -Wextra -Werror and OBJC_DEBUG_MISSING_POOLS",
+    "independent_code_review": "approved: final mechanism, PT/EN documentation, controls and deployment hashes reviewed read-only"
+  },
+  "wgpu_identity_evidence": {
+    "lockfile": "https://github.com/gfx-rs/wgpu-native/blob/v29.0.1.1/Cargo.lock#L982",
+    "local_archive_package_names": [
+      "wgpu-core-29.0.3",
+      "wgpu-hal-29.0.3"
+    ],
+    "dependency_changed": false
+  },
+  "user_feedback": {
+    "game": "gow1",
+    "report": "Não percebi estalos",
+    "context": "owner report in this chat about the previous interactive fullscreen session, before C20",
+    "certifies_final_automated_controls": false
+  }
+}

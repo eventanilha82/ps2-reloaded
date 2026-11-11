@@ -39,7 +39,7 @@ Scales 2×/3× have synthetic coverage; 4K and Linux/Windows execution are goals
 
 ## Setup
 
-Requires Git, Python 3.11+, Rust 1.95+, Clang C++20 with `std::format`, and
+Requires Git, Python 3.11+, Rust 1.95+, Clang C++20 with `std::format`, Objective-C++, and
 macOS 14.4+ queue primitives. Bootstrap prepares CMake, Ninja, SDL2 and wgpu
 within the workspace. Use the Cargo wrapper to keep its cache local.
 

@@ -14,7 +14,7 @@ identificam a entrada; não certificam compatibilidade completa.
 | Menu | New Game funcional | New/Load funcionais |
 | Gameplay | Inicial no navio | Dois encontros do Colosso e rota até a entrada de Eastern Ramparts |
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais; tutorial comparado em 1×; cenas/efeitos completos abertos |
-| Áudio | Controle de 9.001 frames sem faltas PCM após correção de EOF; escuta/AV sync prolongados abertos | Escuta confirmada limpa em cinematics/combate; cobertura e AV sync prolongados abertos |
+| Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
 | Saves | Ciclo real ainda pendente | Bathhouse/Palace carregados pelo menu em processos novos; sobrescrita e dois slots em cópias isoladas |
 | Timing | Comparação independente pendente | Comparação independente pendente |
@@ -36,3 +36,5 @@ Próximos fechamentos: [plano](master-plan.md).
 GoW I: fullscreen nativo macOS com ⌃⌘F: entrada e saída confirmadas pelo usuário.
 Esse ciclo não certifica uso prolongado, múltiplos monitores ou AV sync.
 [Evidência](evidence/macos-fullscreen.json).
+
+[C20: disponibilidade AppKit, controles e limites](evidence/presentation-lifecycle.json).

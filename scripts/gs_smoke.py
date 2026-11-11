@@ -49,6 +49,14 @@ def main():
     environment = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C",
                    "TMPDIR": str(work), "PS2_GS": "off", "PS2_SCALE": "1"}
     upstream = ROOT / "third_party/ps2-web-recomp"
+    if sys.platform == "darwin":
+        # The real host lifecycle bridge is linked by tests that include window.cpp.
+        monitor = work / "macos-window.o"
+        command = ["clang++", "-std=c++20", "-O2", "-c",
+                   f"-I{ROOT / '.tools/native/include/SDL2'}",
+                   str(stage / "host/macos_window.mm"), "-o", str(monitor)]
+        bounded(command, cwd=native, env=environment, log=work / "monitor-compile.log", timeout=60)
+        libraries.insert(0, str(monitor))
     command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                f"-I{upstream / 'runtime/include'}", f"-I{upstream / 'runtime/src'}",
                str(ROOT / "tests/gs_aa1.cpp"), "-o", str(executable), *libraries]
@@ -109,6 +117,7 @@ def main():
     if args.gpu:
         surface_test = work / "gs-surface-test"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+                   f"-I{ROOT}",
                    f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
                    f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/wgpu-native/include'}",
                    str(ROOT / "tests/gs_surface.cpp"), "-o", str(surface_test), *libraries]
@@ -177,6 +186,18 @@ def main():
                 log=work / f"{name}-run.log", timeout=15)
         print((work / f"{name}-run.log").read_text(), end="")
     if sys.platform == "darwin":
+        target = work / "window-lifecycle"
+        command = ["clang++", "-std=c++20", "-O2", f"-I{stage / 'host'}",
+                   f"-I{ROOT / '.tools/native/include/SDL2'}",
+                   str(ROOT / "tests/window_lifecycle.mm"), "-o", str(target),
+                   "-framework", "Cocoa"]
+        bounded(command, cwd=native, env=environment, log=work / "lifecycle-compile.log", timeout=60)
+        bounded([str(target)], cwd=work, env={**environment, "OBJC_DEBUG_MISSING_POOLS": "YES"},
+                log=work / "lifecycle-run.log", timeout=10)
+        diagnostic = (work / "lifecycle-run.log").read_text()
+        if "MISSING POOLS" in diagnostic:
+            raise RuntimeError(f"Unscoped AppKit temporary; log: {work / 'lifecycle-run.log'}")
+        print(diagnostic, end="")
         target = work / "macos-pool"
         command = ["clang++", "-std=c++20", "-O2", "-pthread", f"-I{ROOT}",
                    str(ROOT / "tests/macos_autorelease.cpp"), "-o", str(target),

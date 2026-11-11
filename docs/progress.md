@@ -2,46 +2,35 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Estado atual: 10/11/2026. Esta página registra o checkpoint vigente;
-implementação e decisões pertencem às páginas técnicas, evidências numéricas
-a `evidence/`, e o histórico detalhado permanece no Git/estado privado.
+Checkpoint: 10/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
 |---|---|
-| M4 | Integração funcional inicial concluída: GoW I ARM64, menu/cinematic e gameplay no navio na base compartilhada |
+| M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
+| M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | GoW II | Dois encontros e saves reais no banho/Palácio; progressão até a entrada de Eastern Ramparts |
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
-| Áudio | GoW II ouvido limpo; controle final GoW I de 9.001 frames sem faltas PCM |
-| Input | Teclado/scripts com regressões SIO2; controle substituto pendente |
-| Próxima etapa | M5: validação por jogo e diferencial; depois M6 resolução/desempenho e M7 distribuição |
+| Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
+| Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
+| Próximo fechamento | Save/load real de GoW I; ampliar progressão e comparação de estados/timing |
 
-## Checkpoint técnico
+## Contratos vigentes
 
-- C18 seleciona Mailbox anunciado ou FIFO; a linha horizontal da cinematic
-  sumiu na avaliação do usuário. Imagens internas e ciclos foram preservados.
-- Check normal/nativo e integração sintética Metal passaram; testes de
-  áudio finais e ThreadSanitizer também. Revisão independente aprovou
-  C18/C19, documentação, resultados e hashes implantados.
-- C19 antecipa EOF ao fim do produtor e publica o último PCM antes de
-  reconhecê-lo. Base falha com UI lenta; candidato drena todos os frames.
-  O controle final GoW I encerrou pelo limite de 9.001 frames, exit 0, em
-  150,91 s; consumiu 7.197.184 frames PCM, sem underrun/concealment/refill.
-  A falta original não tem atribuição causal conclusiva; cobertura longa
-  e sincronismo AV continuam na matriz.
+- GoW I e II compartilham PS2 Web Recomp → wgpu → Metal. Fontes AOT,
+  receipts e saves são próprios de cada título; refresh preserva persistência.
+- C18 mantém apresentação sincronizada. C19 publica EOF ao fim do produtor
+  e torna o último PCM visível antes da drenagem.
+- C20 sinaliza disponibilidade pelo AppKit e evita novas aquisições quando
+  a janela não pode apresentar. GS compute/readback continuam; callbacks
+  de falha preservam a recuperação SDL. Aquisições já iniciadas não são canceladas.
+- Escuta limpa nos trechos observados não certifica AV sync prolongado.
+  Builds, gameplay inicial, saves e campanha mantêm critérios separados.
 
-- Refresh reutiliza fontes AOT e preserva saves. GoW II teve recompilação
-  parcial de objetos; tamanho/mtime não são tratados como hashes de conteúdo.
-- Branches retiradas têm bundle privado verificado; artefatos dispensáveis
-  foram à Lixeira com inventário. Saves, ferramentas e builds ativos preservados.
-- Créditos identificam PS2 Web/SDK/SDL/wgpu e as tabelas IPU Play! herdadas;
-  notices de autoria permanecem preservados.
-
-Evidências: [M4](evidence/gow1-shared-runtime.json),
-[C18](evidence/gs-vsync.json), [manutenção](evidence/maintenance-2026-11-10.json).
-[Compatibilidade](compatibility.md) · [Plano](master-plan.md) ·
+[Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).
 
-[C19 e controle final](evidence/audio-shutdown.json).
-
-Fullscreen nativo GoW I no macOS: o usuário confirmou entrada/saída por ⌃⌘F.
-[Evidência e escopo](evidence/macos-fullscreen.json).
+Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
+[saves GoW II](evidence/gow2-save-cycle.json), [C18](evidence/gs-vsync.json),
+[C19](evidence/audio-shutdown.json), [C20](evidence/presentation-lifecycle.json).
+Fullscreen macOS por ⌃⌘F: [confirmação do usuário e escopo](evidence/macos-fullscreen.json).

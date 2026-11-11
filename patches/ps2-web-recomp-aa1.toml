@@ -306,7 +306,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "089495fdf8f36453bebc5dbb3648ae03ae1084a27adb2a83fbff445e967e14bf"
+after_sha256 = "5d1f65bce11781806c1f8f6f7ce1a9cbebc1912da573cf44bd78a0c108818da0"
 
 [[files.edits]]
 before = '''
@@ -634,6 +634,35 @@ after = '''
         if (caps.presentModes[i] == WGPUPresentMode_Mailbox) g_present_mode = WGPUPresentMode_Mailbox;
     std::fprintf(stderr, "[gpu] presentation: %s (vsync)\n",
                  g_present_mode == WGPUPresentMode_Mailbox ? "mailbox" : "fifo");
+'''
+
+
+# C20: AppKit availability gates acquisition; pending GS work still submits.
+
+[[files.edits]]
+before = '''
+#include "gpu.hpp"
+'''
+after = '''
+#include "gpu.hpp"
+#ifdef __APPLE__
+#include "presentation_state.hpp"
+#endif
+'''
+
+[[files.edits]]
+before = '''
+    WGPUSurfaceTexture st = WGPU_SURFACE_TEXTURE_INIT;
+    wgpuSurfaceGetCurrentTexture(g_surface, &st);
+'''
+after = '''
+#ifdef __APPLE__
+    // AppKit transitions/occlusion can block nextDrawable and the device fence.
+    // Keep all GS compute/readback alive while the window cannot present.
+    if (!ps2::host::presentation_available()) { submit(); return true; }
+#endif
+    WGPUSurfaceTexture st = WGPU_SURFACE_TEXTURE_INIT;
+    wgpuSurfaceGetCurrentTexture(g_surface, &st);
 '''
 
 [[files]]

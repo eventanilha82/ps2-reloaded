@@ -227,6 +227,18 @@ pub fn portable_cmake(original: &str) -> Result<String> {
         DEPENDS runtime/src/gs/gpu/gs_aa1.wgsl cmake/embed.cmake
         VERBATIM)
     target_sources(ps2runtime PRIVATE runtime/src/gs/gpu/gpu.cpp "${PS2_GS_WGSL}" "${PS2_BLIT_WGSL}" "${PS2_GS_AA1_WGSL}")"#;
+    patched = patched.replace(before, after);
+    let before = "target_sources(ps2run PRIVATE host/window.cpp)";
+    ensure!(
+        patched.matches(before).count() == 1,
+        "Native window target changed; re-audit upstream"
+    );
+    let after = r#"target_sources(ps2run PRIVATE host/window.cpp)
+        if(APPLE)
+            enable_language(OBJCXX)
+            target_sources(ps2run PRIVATE host/macos_window.mm)
+            set_target_properties(ps2run PROPERTIES OBJCXX_STANDARD 20 OBJCXX_STANDARD_REQUIRED YES)
+        endif()"#;
     Ok(patched.replace(before, after))
 }
 

@@ -128,6 +128,10 @@ pub(crate) fn stage(upstream: &Path, destination: &Path) -> Result<()> {
     write_helper(
         &destination.join("aa1_geometry.hpp"),
         include_str!("../../../native/aa1_geometry.hpp"),
+    )?;
+    write_helper(
+        &destination.join("gpu/presentation_state.hpp"),
+        include_str!("../../../native/presentation_state.hpp"),
     )
 }
 
@@ -147,6 +151,18 @@ pub(crate) fn stage_host(upstream: &Path, destination: &Path) -> Result<()> {
     write_helper(
         &destination.join("macos_autorelease.hpp"),
         include_str!("../../../native/macos_autorelease.hpp"),
+    )?;
+    write_helper(
+        &destination.join("presentation_state.hpp"),
+        include_str!("../../../native/presentation_state.hpp"),
+    )?;
+    write_helper(
+        &destination.join("macos_window.hpp"),
+        include_str!("../../../native/macos_window.hpp"),
+    )?;
+    write_helper(
+        &destination.join("macos_window.mm"),
+        include_str!("../../../native/macos_window.mm"),
     )
 }
 

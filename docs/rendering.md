@@ -38,10 +38,15 @@ usam a imagem composta, incluindo ambos os circuitos quando ativos.
 ## Superfície e VSync
 
 Timeout/Occluded preservam a superfície e submetem o trabalho pendente.
-Outdated/Lost provocam recuperação; erros permanentes encerram o caminho.
+Outdated/Lost/Error solicitam reconfiguração da superfície.
 A política prefere Mailbox anunciado, senão FIFO. Ambos apresentam quadros
 inteiros sincronizados; FIFO pode acrescentar espera, e Mailbox pode
 descartar apresentações intermediárias. O clock emulado permanece igual.
+
+No macOS, C20 consulta a disponibilidade publicada pelo AppKit antes de
+adquirir a imagem. Durante transições/oclusão, o trabalho GS é submetido sem
+apresentação; retomada e falhas preservam o delegate SDL.
+[Mecanismo e limites de concorrência](audio-timing.md#ui-e-consumidor-gs).
 
 ## Resolução e limites
 

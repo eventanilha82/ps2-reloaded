@@ -39,18 +39,42 @@ notificação, timeout e rechecagem compartilham o protocolo. Essa separação
 reduz a interferência de resize/minimização na produção PCM. Foco, carga do
 host e trabalho GPU ainda afetam uma execução; medições devem identificá-los.
 
+C20 publica a disponibilidade da janela a partir do AppKit. Durante a
+transição de fullscreen, minimização, oclusão ou fechamento, o GS submete
+seu trabalho sem adquirir uma nova imagem de apresentação. Isso evita
+esperas de `nextDrawable` nesse estado; no wgpu fixado, a aquisição mantém
+um lock da fence que também participa da submissão GPU.
+
+Os callbacks de fullscreen suspendem antes de chamar o SDL e retomam após
+seu callback de conclusão, incluindo falhas. Notificações cobrem minimização,
+oclusão e fechamento. Ao sair, o monitor restaura o delegate original.
+Nenhum clock, prefill, ganho ou PCM muda. Uma aquisição já iniciada não é
+cancelada; ainda existe uma corrida entre consultar o estado e adquirir.
+Concluir o callback SDL também não confirma que o worker já aplicou o resize;
+esse handoff continua separado.
+
+Contrato da versão fixada: [aquisição](https://github.com/gfx-rs/wgpu/blob/v29.0.3/wgpu-core/src/present.rs#L154)
+e [submissão](https://github.com/gfx-rs/wgpu/blob/v29.0.3/wgpu-core/src/device/queue.rs#L1121).
+
 ## Estado e limites
 
+Uma sessão GoW II com captura externa registrou uma falta curta; o trace sem
+captura e os ciclos finais foram limpos. A causa dessa falta permanece aberta.
+Contadores não estabelecem percepção auditiva nem sincronismo AV.
+
 GoW II tem confirmação auditiva limpa nos trechos observados. O controle
-final GoW I de 9.001 frames consumiu todo o PCM sem underrun/concealment.
+C19 GoW I de 9.001 frames consumiu todo o PCM sem underrun/concealment.
 A regressão C19 valida EOF antes da limpeza UI/GS e publicação do último
 PCM; a causa da falta original não foi estabelecida de forma conclusiva.
 Escuta/AV sync de campanha, desempenho ampliado e reverb SPU2 permanecem
 abertos. Reverb não está modelado; suavização do transporte não o substitui.
 
 Implementação: `native/audio_output.hpp`, `native/render_handoff.hpp`,
+`native/macos_window.mm`, `native/presentation_state.hpp`,
 `native/macos_autorelease.hpp` e adaptações host/SPU2/fila em `patches/`.
 [Evidência](evidence/aa1-audio-validation.json) ·
 [Cadência](evidence/native-cadence.json) · [Compatibilidade](compatibility.md).
 
 [EOF e controle final](evidence/audio-shutdown.json).
+
+[Disponibilidade de apresentação — C20](evidence/presentation-lifecycle.json).
