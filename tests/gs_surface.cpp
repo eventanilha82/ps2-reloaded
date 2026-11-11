@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstdint>
 #include <vector>
+#include "native/presentation_state.hpp"
 
 namespace driver {
 WGPUSurfaceGetCurrentTextureStatus status;
@@ -100,6 +101,8 @@ int main() {
         const char *name;
         WGPUSurfaceGetCurrentTextureStatus status;
         unsigned reconfigurations;
+        bool available = true;
+        unsigned acquisitions = 3;
     };
     const Case cases[]{
         {"timeout", WGPUSurfaceGetCurrentTextureStatus_Timeout, 0},
@@ -107,6 +110,10 @@ int main() {
         {"outdated", WGPUSurfaceGetCurrentTextureStatus_Outdated, 3},
         {"lost", WGPUSurfaceGetCurrentTextureStatus_Lost, 3},
         {"error", WGPUSurfaceGetCurrentTextureStatus_Error, 3},
+#ifdef __APPLE__
+        {"window-unavailable", WGPUSurfaceGetCurrentTextureStatus_Timeout, 0, false, 0},
+        {"window-restored", WGPUSurfaceGetCurrentTextureStatus_Timeout, 0},
+#endif
     };
     gpu::DisplaySource display{};
     display.pmode = 0xff21;
@@ -116,6 +123,7 @@ int main() {
     std::vector<std::uint32_t> clear(gs::kMemorySize / 4);
     unsigned draws = 0;
     for (const auto &test : cases) {
+        ps2::host::set_presentation_available(test.available);
         driver::status = test.status;
         driver::configured = driver::acquired = 0;
         for (unsigned repetition = 0; repetition < 3; ++repetition) {
@@ -151,14 +159,15 @@ int main() {
             }
             ++draws;
         }
-        if (driver::acquired != 3 || driver::configured != test.reconfigurations) {
+        if (driver::acquired != test.acquisitions || driver::configured != test.reconfigurations) {
             std::fprintf(stderr, "[gs-surface] %s: acquires=%u configure=%u expected=%u\n", test.name, driver::acquired, driver::configured, test.reconfigurations);
             passed = false;
         }
     }
+    ps2::host::set_presentation_available(true);
     gpu::g_surface = nullptr;
     wgpuBufferRelease(gpu::g_blit_params);
     gpu::g_blit_params = nullptr;
-    if (passed) std::fprintf(stderr, "[gs-surface] 6 presentation and 15 acquisition cases passed: no tearing mode, transient surface preserved, pending color/Z completes\n");
+    if (passed) std::fprintf(stderr, "[gs-surface] 6 presentation and %zu acquisition/lifecycle cases passed: no tearing mode, transient surface preserved, pending color/Z completes\n", std::size(cases) * 3);
     return passed ? 0 : 1;
 }

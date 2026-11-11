@@ -9,7 +9,8 @@
 - **Gráficos:** AA1 geral, composição dos dois circuitos PCRTC, sampler com
   precisão GS, recuperação de superfície e apresentação sincronizada.
 - **Áudio e cadência:** mixer com intermediários largos, transporte PCM SPSC,
-  prefill/drenagem e consumidor GS separado da UI no macOS.
+  prefill/drenagem, consumidor GS separado da UI e disponibilidade AppKit
+  controlando novas aquisições de apresentação no macOS.
 - **Input e persistência:** teclado completo, prioridade do gamepad,
   composição de scripts e commit completo de memory cards com retry.
 - **Engenharia:** dependências fixadas, staging auditado, fixtures próprias,

@@ -41,7 +41,7 @@ the process through the CLI and SDK.
 Adaptations are versioned under `patches/` and applied to private staging;
 the upstream checkout remains identifiable and clean. The renderer and
 recompilers remain the reused PS2 Web components. The
-[C1–C19 record](CONTRIBUTIONS.md) describes local changes, including the
+[C1–C20 record](CONTRIBUTIONS.md) describes local changes, including the
 withdrawn experiment. These contributions have not been submitted upstream.
 
 ## Development tools

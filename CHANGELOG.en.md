@@ -9,7 +9,8 @@
 - **Graphics:** general AA1, two-circuit PCRTC composition, GS-precision
   sampling, surface recovery and synchronized presentation.
 - **Audio/cadence:** wide mixer intermediates, SPSC PCM transport,
-  prefill/drain and a GS consumer separate from macOS UI.
+  prefill/drain, a GS consumer separate from UI, and AppKit availability
+  controlling new presentation acquisitions on macOS.
 - **Input/persistence:** full keyboard, gamepad priority, scripted input
   composition and complete memory-card commits with retry.
 - **Engineering:** pinned dependencies, audited staging, original fixtures,

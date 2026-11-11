@@ -14,6 +14,7 @@ contratos explícitos e correções gerais verificáveis.
 | wgpu-native → Metal no Mac | Aproveita o backend nativo da base e evita depender das limitações de OpenGL no macOS. Portabilidade de API não comprova execução em outros sistemas. |
 | Staging e patches com hash | Upstream fixado e limpo; cada adaptação valida preimage e resultado. Um bump exige reauditoria explícita. |
 | Melhorias no mecanismo geral | AA1, PCRTC, sampler, áudio e VSync são comportamentos do runtime; não dependem de identificar jogo, tela, ícone ou coordenadas. |
+| Disponibilidade AppKit | Estado atômico da janela controla novas aquisições Metal; GS/PCM continuam durante transições e o delegate SDL mantém sua recuperação. |
 | AOT incremental | Descoberta e `compile-vu` ampliam cobertura sem refazer todo o pipeline; misses e paradas permanecem observáveis. |
 | Saves fora do build | Persistência não depende da sobrevivência do staging; substituição completa e retry evitam commit parcial. |
 | Precisão antes de ampliação | 1× é a referência; 2×/3× e 4K exigem medições de fidelidade, frame time e áudio. |

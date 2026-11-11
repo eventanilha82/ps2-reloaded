@@ -36,9 +36,30 @@ counter. Notifications, timeouts and rechecks share one protocol. Separating
 UI reduces resize/minimization interference with PCM production. Focus,
 host load and GPU work still affect execution and must be identified in measurements.
 
+C20 publishes window availability from AppKit. During fullscreen transitions,
+minimization, occlusion or closing, GS submits its work without acquiring
+a new presentation image. This avoids `nextDrawable` waits in that state;
+the pinned wgpu holds a device-fence lock during acquisition that also
+participates in GPU submission.
+
+Fullscreen callbacks suspend before calling SDL and resume after its completion
+callback, including failure recovery. Notifications cover minimization, occlusion
+and closing. The monitor restores the original delegate on teardown. Clocks,
+prefill, gain and PCM are unchanged. An acquisition already in progress is not
+cancelled; the check-to-acquire race remains. SDL callback completion also does
+not confirm that the worker has applied the queued resize; that handoff remains
+separate.
+
+Pinned-version contract: [acquisition](https://github.com/gfx-rs/wgpu/blob/v29.0.3/wgpu-core/src/present.rs#L154)
+and [submission](https://github.com/gfx-rs/wgpu/blob/v29.0.3/wgpu-core/src/device/queue.rs#L1121).
+
 ## Status and limits
 
-GoW II has clean listening confirmation for observed segments. The final
+One GoW II session with external capture recorded a short shortage; the
+no-capture trace and final cycles were clean. Its cause remains open. Counters
+do not establish audible defects or AV synchronization.
+
+GoW II has clean listening confirmation for observed segments. The C19
 9,001-frame GoW I control consumed all PCM without underrun/concealment.
 C19 validates EOF before UI/GS teardown and final-PCM publication; the
 original shortage was not conclusively attributed to this defect.
@@ -46,8 +67,11 @@ Campaign listening/AV sync, upscaled performance and SPU2 reverb remain open.
 Reverb is not modeled; transport smoothing does not implement it.
 
 Implementation: `native/audio_output.hpp`, `native/render_handoff.hpp`,
+`native/macos_window.mm`, `native/presentation_state.hpp`,
 `native/macos_autorelease.hpp` and host/SPU2/queue adaptations under `patches/`.
 [Evidence](../evidence/aa1-audio-validation.json) ·
 [Cadence](../evidence/native-cadence.json) · [Compatibility](compatibility.md).
 
 [EOF and final control](../evidence/audio-shutdown.json).
+
+[Presentation availability — C20](../evidence/presentation-lifecycle.json).

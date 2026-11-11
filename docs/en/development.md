@@ -17,6 +17,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `scripts/disc_bridge.py` | Bridge to disc inspection/preparation and existing tools |
 | `games/` | Experimental title configuration; recognition does not certify compatibility |
 | `patches/` | Reproducible general runtime adaptations with exact preimages |
+| `native/` | Runtime/host C++ helpers and Objective-C++ AppKit bridge, copied through staging |
 | `tests/` | Original fixtures, regressions and checks of actual reused behavior |
 | `third_party/pins.toml`, `Cargo.lock` | Pinned dependency revisions/artifacts |
 | `docs/`, `docs/en/`, `docs/evidence/` | PT/EN contracts and shared numerical evidence |
@@ -66,7 +67,7 @@ inputs remain read-only.
 6. Squash merge, synchronize local `main` and retire the completed branch.
    Never rewrite published history or publish game-derived code.
 
-Start with the [C1–C19 record](CONTRIBUTIONS.md) to locate a fix. Linux CI
+Start with the [C1–C20 record](CONTRIBUTIONS.md) to locate a fix. Linux CI
 checks the CLI and publication candidates; Metal execution and per-game
 acceptance have separate evidence. None of these checks certify a campaign.
 

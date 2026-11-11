@@ -27,6 +27,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C17 | Input | Compose both sticks and release scripted input | [ps2-web-recomp-card-shutdown.toml](../../patches/ps2-web-recomp-card-shutdown.toml) |
 | C18 | VSync | Advertised Mailbox, otherwise FIFO | [ps2-web-recomp-aa1.toml](../../patches/ps2-web-recomp-aa1.toml) |
 | C19 | PCM EOF | PCM EOF signaled before UI/GS teardown | [ps2-web-recomp-host.toml](../../patches/ps2-web-recomp-host.toml), [audio_output.hpp](../../native/audio_output.hpp) |
+| C20 | AppKit/Metal | Window availability avoids new acquisitions during transitions; GS continues | [macos_window.mm](../../native/macos_window.mm), [evidence](../evidence/presentation-lifecycle.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live

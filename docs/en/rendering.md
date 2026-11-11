@@ -34,11 +34,16 @@ the composed image, including both enabled circuits.
 
 ## Surface and VSync
 
-Timeout/Occluded retain the surface and submit pending work. Outdated/Lost
-trigger recovery; permanent errors end that path. Presentation prefers
+Timeout/Occluded retain the surface and submit pending work. Outdated/Lost/Error
+request surface reconfiguration. Presentation prefers
 advertised Mailbox, otherwise FIFO. Both synchronize whole frames. FIFO can
 add waiting; Mailbox can discard intermediate presentations. Emulated
 clocks remain unchanged.
+
+On macOS, C20 checks AppKit-published availability before image acquisition.
+During transitions/occlusion, GS work submits without presentation; recovery
+and failures preserve the SDL delegate.
+[Mechanism and concurrency limits](audio-timing.md#ui-and-gs-consumer).
 
 ## Resolution and limits
 

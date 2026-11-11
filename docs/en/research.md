@@ -14,6 +14,7 @@ contracts and verifiable general fixes.
 | wgpu-native → Metal on Mac | Uses the base's native backend and avoids macOS OpenGL limitations. API portability does not validate another platform. |
 | Hashed staging adaptations | Pinned, clean upstream; exact preimage/result checks. Dependency bumps require explicit reaudit. |
 | General mechanism fixes | AA1, PCRTC, sampling, audio and VSync do not identify games, screens, icons or coordinates. |
+| AppKit availability | Atomic window state controls new Metal acquisitions; GS/PCM continue during transitions and the SDL delegate retains its recovery. |
 | Incremental AOT | Discovery/compile-vu expand coverage without rebuilding the entire pipeline; misses and stop reasons remain visible. |
 | Saves outside builds | Persistence survives staging; complete-file replacement and retry avoid partial commits. |
 | Accuracy before upscaling | 1× is the reference. 2×/3×/4K require fidelity, frame-time and audio measurements. |
