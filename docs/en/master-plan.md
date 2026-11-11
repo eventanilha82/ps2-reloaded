@@ -19,7 +19,7 @@ preserves full acceptance in the [per-game matrix](compatibility.md).
 
 ## Next sequence
 
-1. **M5:** validate real GoW I menu-based saves, extend
+1. **M5:** compare hold traversal and validate real GoW I menu-based saves, extend
    scenes/audio/AV sync in both titles and validate a replacement controller
    when available. Compare EE/FPU/memory states, physics, collisions, AI,
    animation and timing independently.

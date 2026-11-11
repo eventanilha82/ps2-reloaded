@@ -1,0 +1,379 @@
+{
+  "date": "2026-11-11",
+  "game_id": "gow1",
+  "boot_id": "SCUS_973.99",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "revision_status": "fingerprinted-unverified",
+  "kind": "same-runtime native state replay consistency",
+  "independent_ps2_reference": false,
+  "difficulty": "Mortal (Easy)",
+  "difficulty_control": {
+    "capture_frame": 900,
+    "capture_sha256": "61dd1683f1c2656f10f2d9c316d7263ab699c81e34c627c8031da32b51d25a65",
+    "same_startup_prefix_until_confirmation": true,
+    "inputs": [
+      "300:start:6",
+      "600:cross:6",
+      "840:up:6"
+    ],
+    "confirmation_omitted_for_visual_control": "900:cross:6"
+  },
+  "input": {
+    "startup": [
+      "300:start:6",
+      "600:cross:6",
+      "840:up:6",
+      "900:cross:6"
+    ],
+    "combat_generator": {
+      "python_range": [
+        4505,
+        13880,
+        90
+      ],
+      "direction": "lup if frame < 7600 or frame >= 10600 else ldown",
+      "events": [
+        "frame:direction+square:4",
+        "frame+27:square:5",
+        "frame+54:triangle:5"
+      ]
+    },
+    "press_count": 319,
+    "resume_rule": "Keep events starting at or after frame 7000; no input crosses that checkpoint."
+  },
+  "runs": [
+    {
+      "private_directory": ".work/m5-gow1-save/cold-mortal-combat-1794400960849868000",
+      "loaded_frame": 0,
+      "saved_frame": 14000,
+      "final_frame": 14001,
+      "final_cycles": 68820971287,
+      "halt_reason": "frame limit reached",
+      "returncode": 0,
+      "supervisor_stop": "runner exit",
+      "metal": true,
+      "window": false,
+      "internal_scale": 1,
+      "audio_listening": false,
+      "is_performance_benchmark": false,
+      "role": "cold_baseline",
+      "process_record_sha256": "ab1a0f870e4b7c6a6b735a2325773453c2fac75d66bcc324fa90445163313084"
+    },
+    {
+      "private_directory": ".work/m5-gow1-save/snapshot-control-cold-1794401191242741000",
+      "loaded_frame": 0,
+      "saved_frame": 7000,
+      "final_frame": 14001,
+      "final_cycles": 68820971287,
+      "halt_reason": "frame limit reached",
+      "returncode": 0,
+      "supervisor_stop": "runner exit",
+      "metal": true,
+      "window": false,
+      "internal_scale": 1,
+      "audio_listening": false,
+      "is_performance_benchmark": false,
+      "role": "cold_with_intermediate_snapshot",
+      "process_record_sha256": "7e40689a32735b57efc2f1644ace8819e4b13cead9c19596803e07686ebe1c55"
+    },
+    {
+      "private_directory": ".work/m5-gow1-save/snapshot-control-resumed-1794401327307910000",
+      "loaded_frame": 7000,
+      "saved_frame": 14000,
+      "final_frame": 14001,
+      "final_cycles": 68820971287,
+      "halt_reason": "frame limit reached",
+      "returncode": 0,
+      "supervisor_stop": "runner exit",
+      "metal": true,
+      "window": false,
+      "internal_scale": 1,
+      "audio_listening": false,
+      "is_performance_benchmark": false,
+      "role": "resumed",
+      "process_record_sha256": "7da480f9b53e04668dbc11aaefc9c869edd1a618d44efebe9502b27c57869a36"
+    }
+  ],
+  "cold_repeat_captures": [
+    {
+      "frame": 1000,
+      "sha256_a": "0bc7b25700a107b253abd261cf49523dc41ac6131e7fc3e877f214c6690ab323",
+      "sha256_b": "0bc7b25700a107b253abd261cf49523dc41ac6131e7fc3e877f214c6690ab323",
+      "equal": true
+    },
+    {
+      "frame": 2000,
+      "sha256_a": "c2eb8dcf069a783c9c70d912e2e7f69380caa80bd32491b7959c38cafa7048c4",
+      "sha256_b": "c2eb8dcf069a783c9c70d912e2e7f69380caa80bd32491b7959c38cafa7048c4",
+      "equal": true
+    },
+    {
+      "frame": 3000,
+      "sha256_a": "aa29425e96bdda2a012be7879c394266db8593d555b1ab85b1c29d09da05b2ed",
+      "sha256_b": "aa29425e96bdda2a012be7879c394266db8593d555b1ab85b1c29d09da05b2ed",
+      "equal": true
+    },
+    {
+      "frame": 4000,
+      "sha256_a": "a9b98b1e29f4bec44e73bf3c047bc231ab3af2a1edc165be53c5a931dea77a70",
+      "sha256_b": "a9b98b1e29f4bec44e73bf3c047bc231ab3af2a1edc165be53c5a931dea77a70",
+      "equal": true
+    },
+    {
+      "frame": 5000,
+      "sha256_a": "0268df21b3e2458aa413f270921cd5b7af39a9c48c05b2f267ee3655e6efbe77",
+      "sha256_b": "0268df21b3e2458aa413f270921cd5b7af39a9c48c05b2f267ee3655e6efbe77",
+      "equal": true
+    },
+    {
+      "frame": 6000,
+      "sha256_a": "d9c2ccec39c5f133e415d4971d3b8c18e29fe19fa95b6b06be24e9d574ad6595",
+      "sha256_b": "d9c2ccec39c5f133e415d4971d3b8c18e29fe19fa95b6b06be24e9d574ad6595",
+      "equal": true
+    },
+    {
+      "frame": 7000,
+      "sha256_a": "b111856e7edf42465fb436372a4c1fd83cea9b0d416dad8f6501d7a15cea7d13",
+      "sha256_b": "b111856e7edf42465fb436372a4c1fd83cea9b0d416dad8f6501d7a15cea7d13",
+      "equal": true
+    },
+    {
+      "frame": 8000,
+      "sha256_a": "ca5eca095e220376cf47de81538d57c8b6d01ee5433120f5c5c0dc582bd0e370",
+      "sha256_b": "ca5eca095e220376cf47de81538d57c8b6d01ee5433120f5c5c0dc582bd0e370",
+      "equal": true
+    },
+    {
+      "frame": 9000,
+      "sha256_a": "b0f40579227bf347286049825a13514e823b5c29945a5ef3976b62b6d67c0a07",
+      "sha256_b": "b0f40579227bf347286049825a13514e823b5c29945a5ef3976b62b6d67c0a07",
+      "equal": true
+    },
+    {
+      "frame": 10000,
+      "sha256_a": "9a1d7308289a1bf2844041678f2be9d82632deb0f7de729e11a16c08048dc312",
+      "sha256_b": "9a1d7308289a1bf2844041678f2be9d82632deb0f7de729e11a16c08048dc312",
+      "equal": true
+    },
+    {
+      "frame": 11000,
+      "sha256_a": "3030c8546201b9b47f27f1bdb1c3d685d952f8e58710bbac41780da85ae80227",
+      "sha256_b": "3030c8546201b9b47f27f1bdb1c3d685d952f8e58710bbac41780da85ae80227",
+      "equal": true
+    },
+    {
+      "frame": 12000,
+      "sha256_a": "9ea9e1507fba9a56e452d88ad4cca9cf0fa16f6248bd8e0f3748ad30ce135273",
+      "sha256_b": "9ea9e1507fba9a56e452d88ad4cca9cf0fa16f6248bd8e0f3748ad30ce135273",
+      "equal": true
+    },
+    {
+      "frame": 13000,
+      "sha256_a": "dec634a8cfcc8d1c44d2efb59eda3f3fee111f827f420fa427719da94f954823",
+      "sha256_b": "dec634a8cfcc8d1c44d2efb59eda3f3fee111f827f420fa427719da94f954823",
+      "equal": true
+    },
+    {
+      "frame": 14000,
+      "sha256_a": "1fdbfe2698358dba3b07ee43219275c37f9c8f495232f0828535039a6acd50c6",
+      "sha256_b": "1fdbfe2698358dba3b07ee43219275c37f9c8f495232f0828535039a6acd50c6",
+      "equal": true
+    }
+  ],
+  "resume_captures": [
+    {
+      "frame": 8000,
+      "baseline_sha256": "ca5eca095e220376cf47de81538d57c8b6d01ee5433120f5c5c0dc582bd0e370",
+      "resumed_sha256": "ca5eca095e220376cf47de81538d57c8b6d01ee5433120f5c5c0dc582bd0e370",
+      "equal": true
+    },
+    {
+      "frame": 9000,
+      "baseline_sha256": "b0f40579227bf347286049825a13514e823b5c29945a5ef3976b62b6d67c0a07",
+      "resumed_sha256": "b0f40579227bf347286049825a13514e823b5c29945a5ef3976b62b6d67c0a07",
+      "equal": true
+    },
+    {
+      "frame": 10000,
+      "baseline_sha256": "9a1d7308289a1bf2844041678f2be9d82632deb0f7de729e11a16c08048dc312",
+      "resumed_sha256": "9a1d7308289a1bf2844041678f2be9d82632deb0f7de729e11a16c08048dc312",
+      "equal": true
+    },
+    {
+      "frame": 11000,
+      "baseline_sha256": "3030c8546201b9b47f27f1bdb1c3d685d952f8e58710bbac41780da85ae80227",
+      "resumed_sha256": "3030c8546201b9b47f27f1bdb1c3d685d952f8e58710bbac41780da85ae80227",
+      "equal": true
+    },
+    {
+      "frame": 12000,
+      "baseline_sha256": "9ea9e1507fba9a56e452d88ad4cca9cf0fa16f6248bd8e0f3748ad30ce135273",
+      "resumed_sha256": "9ea9e1507fba9a56e452d88ad4cca9cf0fa16f6248bd8e0f3748ad30ce135273",
+      "equal": true
+    },
+    {
+      "frame": 13000,
+      "baseline_sha256": "dec634a8cfcc8d1c44d2efb59eda3f3fee111f827f420fa427719da94f954823",
+      "resumed_sha256": "dec634a8cfcc8d1c44d2efb59eda3f3fee111f827f420fa427719da94f954823",
+      "equal": true
+    },
+    {
+      "frame": 14000,
+      "baseline_sha256": "1fdbfe2698358dba3b07ee43219275c37f9c8f495232f0828535039a6acd50c6",
+      "resumed_sha256": "1fdbfe2698358dba3b07ee43219275c37f9c8f495232f0828535039a6acd50c6",
+      "equal": true
+    }
+  ],
+  "state_comparison": {
+    "snapshot_frame": 14000,
+    "version": 6,
+    "source_cpu_abi": {
+      "bytes": 1440,
+      "f_offset": 560,
+      "vu0_offset": 704
+    },
+    "sections": [
+      {
+        "section": "ee_cpu",
+        "offset": 20,
+        "bytes": 1440,
+        "baseline_sha256": "29f0dc0cc97bfb4198dbb3b975bc85cc6681779924ca329930f8b0dd64083161",
+        "resumed_sha256": "29f0dc0cc97bfb4198dbb3b975bc85cc6681779924ca329930f8b0dd64083161",
+        "equal": true,
+        "different_bytes": 0
+      },
+      {
+        "section": "ee_ram",
+        "offset": 1460,
+        "bytes": 33554432,
+        "baseline_sha256": "e2aace59006cef0ddb66f3ca8d7c0f18f32d163a85c4d5a13af2c1b711c0922d",
+        "resumed_sha256": "e2aace59006cef0ddb66f3ca8d7c0f18f32d163a85c4d5a13af2c1b711c0922d",
+        "equal": true,
+        "different_bytes": 0
+      },
+      {
+        "section": "ee_scratchpad",
+        "offset": 33555892,
+        "bytes": 16384,
+        "baseline_sha256": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+        "resumed_sha256": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+        "equal": true,
+        "different_bytes": 0
+      },
+      {
+        "section": "clock_frame_prefix",
+        "offset": 33572276,
+        "bytes": 33,
+        "baseline_sha256": "9f5691bb6d971e9c9bb3cdd5966da1db25ad17dd73f2081f0e6ea78f42fc7b88",
+        "resumed_sha256": "9f5691bb6d971e9c9bb3cdd5966da1db25ad17dd73f2081f0e6ea78f42fc7b88",
+        "equal": true,
+        "different_bytes": 0
+      }
+    ],
+    "raw_snapshots": [
+      {
+        "bytes": 46233162,
+        "sha256": "37020a11b78dada351df1d780943ba213f5f9b1bb9abcfb1088392f13340833e"
+      },
+      {
+        "bytes": 46233162,
+        "sha256": "ec2184c5ea577cdaa920e16482da338095322a942f325aac98e3a808b337e60f"
+      }
+    ],
+    "raw_files_equal": false,
+    "different_bytes": 13,
+    "different_ranges": [
+      {
+        "offset": 33572474,
+        "bytes": 3
+      },
+      {
+        "offset": 33573234,
+        "bytes": 3
+      },
+      {
+        "offset": 33574005,
+        "bytes": 4
+      },
+      {
+        "offset": 33574018,
+        "bytes": 3
+      }
+    ],
+    "difference_classification": "Only C++ alignment padding in three EE kernel Thread records; raw snapshots were not modified or normalized.",
+    "thread_layout": {
+      "bytes": 768,
+      "order_offset": 64,
+      "context_offset": 80,
+      "context_bytes": 688,
+      "padding_ranges": [
+        [
+          60,
+          64
+        ],
+        [
+          72,
+          80
+        ]
+      ],
+      "verified_with_installed_clang": true
+    },
+    "thread_records": [
+      {
+        "thread_id": 1,
+        "payload_offset": 33572401,
+        "different_relative_offsets": [
+          73,
+          74,
+          75
+        ],
+        "only_alignment_padding": true
+      },
+      {
+        "thread_id": 2,
+        "payload_offset": 33573173,
+        "different_relative_offsets": [
+          61,
+          62,
+          63
+        ],
+        "only_alignment_padding": true
+      },
+      {
+        "thread_id": 3,
+        "payload_offset": 33573945,
+        "different_relative_offsets": [
+          60,
+          61,
+          62,
+          63,
+          73,
+          74,
+          75
+        ],
+        "only_alignment_padding": true
+      }
+    ],
+    "layout_source_sha256": {
+      "include/ps2/cpu.hpp": "396bc1878b47e0d059ac4fb86c1f809e17d75eeee6599dbf5369ccfc6b66fe63",
+      "include/ps2/system.hpp": "e7cc698c06d545ab2347cf07d4196f4d274383d4ceecaeaa3ff82d47bb9b76c8",
+      "src/system.cpp": "4de3a6e4ae8e8e6dff366580c3808d1753754e8153d285fb3d08ab1d19967d17",
+      "src/kernel.cpp": "e7435206a31c8d8399aaf46117392ae18418abf29247ca157cb5f69dfeb4394d"
+    },
+    "layout_source_scope": "staged runtime used by the measured runner, including reproducible project adaptations"
+  },
+  "limits": [
+    "One native save/restore at frame 7000 was compared through frame 14000; sampled image equality is not an every-frame fidelity claim.",
+    "The same runtime and generated code supply both sides; this is not an independent EE/FPU, physics or PS2 timing oracle.",
+    "Machine snapshots do not validate the game memory-card save/load cycle.",
+    "Headless captures and dummy audio do not establish sustained interactive speed, listening quality or AV sync.",
+    "Commercial inputs, generated code, raw states, cards and game images remain private."
+  ]
+}

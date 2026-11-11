@@ -20,7 +20,7 @@ Fechar integração preserva os critérios completos de aceitação na
 
 ## Próxima sequência
 
-1. **M5:** validar saves reais de GoW I pelo menu,
+1. **M5:** comparar a travessia do porão e validar saves reais de GoW I pelo menu,
    ampliar cenas e áudio/AV sync nos dois títulos; validar controle físico
    substituto quando disponível. Comparar estados EE/FPU/memória e
    comportamento de física, colisões, IA, animação e timing.
