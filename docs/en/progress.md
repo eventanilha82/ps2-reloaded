@@ -2,13 +2,14 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 10, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 11, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
 |---|---|
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
+| GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
 | GoW II | Two encounters and real Bathhouse/Palace saves; progression to Eastern Ramparts entrance |
 | Graphics | General AA1, PCRTC, sampling and VSync in the existing runtime |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
@@ -31,6 +32,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).
 
 Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
+[GoW I state replay](../evidence/gow1-state-replay.json),
 [GoW II saves](../evidence/gow2-save-cycle.json), [C18](../evidence/gs-vsync.json),
 [C19](../evidence/audio-shutdown.json), [C20](../evidence/presentation-lifecycle.json).
 Native macOS fullscreen via ⌃⌘F: [user confirmation and scope](../evidence/macos-fullscreen.json).

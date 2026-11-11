@@ -13,12 +13,25 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | Fixture MIPS própria | Delay slots, 64/128 bits, FPU e Exit por stores explícitos em RAM | Cobertura finita de instruções |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
+| Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
 | Replay de jogo | Comportamento com input/cena equivalentes | Exige alinhamento de estado e timing |
 | Save real | Persistência e carregamento pelo jogo em novo processo | Snapshot não substitui esse ciclo |
 
 `tests/synthetic.py` contém a fixture própria. O checkpoint EE começa em
 `0x00100000`; `PS2_PEEK=102000,40` lê o resultado antes/depois de Exit.
 Registre GPR/FPR/HI/LO/memória e trate separadamente bits internos de unwind.
+
+## Consistência dos checkpoints
+
+Antes de usar snapshots na comparação, confronte uma execução contínua com
+a retomada do mesmo percurso. GoW I reproduziu CPU EE, RAM, scratchpad e
+sete capturas após retomar no frame 7000. Isso valida esse checkpoint no
+runner medido; não estabelece precisão em relação ao console.
+
+O formato nativo v6 serializa algumas estruturas C++ como blocos. Seus
+bytes de alinhamento podem variar entre processos. Conserve os hashes dos
+arquivos integrais e identifique diferenças por campo; não altere dumps para
+forçar igualdade. [Evidência e limites](evidence/gow1-state-replay.json).
 
 ## Expansão M5
 

@@ -13,12 +13,25 @@ cycles do not directly measure PS2 timing.
 | Original MIPS fixture | Delay slots, 64/128-bit values, FPU and Exit through explicit RAM stores | Finite instruction coverage |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
+| Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
 | Game replay | Behavior with equivalent input/scene | Requires state/timing alignment |
 | Actual save | Persistence/menu-load in a fresh process | Snapshots do not replace this cycle |
 
 `tests/synthetic.py` holds the original fixture. Its EE checkpoint begins at
 `0x00100000`; `PS2_PEEK=102000,40` reads outputs around Exit. Record
 GPR/FPR/HI/LO/memory and separate internal unwind bits.
+
+## Checkpoint consistency
+
+Before using snapshots in a comparison, check a continuous run against a
+resumed replay with identical input. GoW I reproduced the EE CPU, RAM,
+scratchpad and seven captures after resuming at frame 7000. This validates
+that checkpoint in the measured runner, not accuracy against the console.
+
+Native state format v6 writes some C++ structures as raw blocks. Their
+alignment padding can vary between processes. Preserve whole-file hashes
+and classify field differences; do not modify dumps to force equality.
+[Evidence and limits](../evidence/gow1-state-replay.json).
 
 ## M5 expansion
 
