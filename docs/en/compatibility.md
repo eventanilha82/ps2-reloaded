@@ -30,6 +30,7 @@ still require their own validation.
 
 Selected evidence: [GoW I](../evidence/gow1-shared-runtime.json),
 [GoW I progression and current frontier](../evidence/gow1-progression.json),
+[qualitative PCSX2 control](../evidence/gow1-reference-control.json),
 [GoW II/saves](../evidence/gow2-save-cycle.json), [presentation](../evidence/gs-vsync.json).
 Method: [differential testing](differential-testing.md).
 Next gates: [plan](master-plan.md).

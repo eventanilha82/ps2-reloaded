@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-11",
+  "game_id": "gow1",
+  "boot_id": "SCUS_973.99",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "input_identity_source": "gow1-progression.json; ISO not rehashed in this reference batch",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "reference": {
+    "application": "PCSX2",
+    "version": "2.8.2",
+    "existing_installation": true,
+    "executable_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
+    "renderer": "Software",
+    "internal_scale": 1,
+    "capture_dimensions": [
+      512,
+      448
+    ],
+    "difficulty": "Mortal (Easy)",
+    "private_profile": true,
+    "cheats_widescreen_and_no_interlacing_patches_enabled": false
+  },
+  "procedure": {
+    "input": "Manual keyboard; analog directions separate from D-pad in the private reference profile",
+    "emulator_pauses_between_commands": true,
+    "first_process": "New Game through the opening and first Hydra; one ordinary game death/restart, no emulator snapshot loads",
+    "second_process": "One private Hydra-victory snapshot load, followed by beam exploration",
+    "runtime_or_game_code_changes": false,
+    "audio_listening": false,
+    "performance_benchmark": false
+  },
+  "observations": [
+    "Opening waves, hatch, hold/barracks and wooden barrier completed",
+    "First Hydra defeated with four original Triangle prompts",
+    "Beam balancing, falls, ledge hangs and Cross recovery observed"
+  ],
+  "processes": [
+    {
+      "private_directory": ".work/m5-gow1-save/reference-session-_hipqwig",
+      "process_record_sha256": "09d6679dde4b9e4698f20227dc57a14857c0f93142f44d79c16063a08a4df526",
+      "result_record_sha256": "532df5231248963ae5ee06606112bc3dcd508d0477e02e85dbae15977a01b56a",
+      "machine_snapshot_loads": 0,
+      "returncode": 0,
+      "supervisor_stop": "supervisor deadline",
+      "wall_seconds_including_pauses": 1200.4238448750111,
+      "reaped": true
+    },
+    {
+      "private_directory": ".work/m5-gow1-save/reference-continued-nv1fj5ri",
+      "process_record_sha256": "d0b6072336515332c3a442f51c729dc4b915ea053299a653f9d781d9712fdd13",
+      "result_record_sha256": "aa7744e3f18fd9654918c06b3e2ddc72f987e8b36d6b68f464cfbd2b0dce907d",
+      "machine_snapshot_loads": 1,
+      "returncode": 0,
+      "supervisor_stop": "requested stop",
+      "wall_seconds_including_pauses": 314.9241192499758,
+      "reaped": true
+    }
+  ],
+  "captures": [
+    {
+      "private_file": ".work/m5-gow1-save/reference-session-_hipqwig/data/PCSX2/snaps/God of War_SCUS-97399_20261111124824.png",
+      "sha256": "5c05452869e2202e1f9b5433b8e89d5a74d96b33b9f6837f4c89cb963920214e",
+      "dimensions": [
+        512,
+        448
+      ],
+      "observation": "Mortal (Easy) selected"
+    },
+    {
+      "private_file": ".work/m5-gow1-save/reference-session-_hipqwig/data/PCSX2/snaps/God of War_SCUS-97399_20261111130615.png",
+      "sha256": "a46853b6d3231d88c8dc03bb19c1b4bbf30b08915dcbb1639a761d244cb16f44",
+      "dimensions": [
+        512,
+        448
+      ],
+      "observation": "First Hydra absent after its QTE; player health restored"
+    },
+    {
+      "private_file": ".work/m5-gow1-save/reference-session-_hipqwig/data/PCSX2/snaps/God of War_SCUS-97399_20261111131043.png",
+      "sha256": "2568a31846cbd259cec8cb58a9e10ebfee7e3b18e4ebe05293116bbe3820cf9f",
+      "dimensions": [
+        512,
+        448
+      ],
+      "observation": "Ledge hang with Cross recovery tutorial"
+    },
+    {
+      "private_file": ".work/m5-gow1-save/reference-session-_hipqwig/data/PCSX2/snaps/God of War_SCUS-97399_20261111131318.png",
+      "sha256": "d119fc07bb76f0bc5b5919149d8f3a4d3a630fd78639b1b13676dfa5408581f0",
+      "dimensions": [
+        512,
+        448
+      ],
+      "observation": "Standing on the first beam after Cross recovery"
+    }
+  ],
+  "machine_snapshots": [
+    {
+      "private_file": ".work/m5-gow1-save/reference-session-_hipqwig/hydra-cleared.p2s",
+      "bytes": 16614082,
+      "sha256": "37f5b19319e48374ef7a73b19ef6215a0e6d72ebbca140ee3c99502e6b840b97",
+      "milestone": "first Hydra defeated; before beams",
+      "actual_memory_card_save": false
+    },
+    {
+      "private_file": ".work/m5-gow1-save/reference-continued-nv1fj5ri/beam-recovered.p2s",
+      "bytes": 16994518,
+      "sha256": "acdc03eccdd22ee46813e6f1d102fa06bbb52fa16be6e8c8c693e6d3efe6e8f0",
+      "milestone": "recovered onto first beam; crossing not completed",
+      "actual_memory_card_save": false
+    }
+  ],
+  "comparison": {
+    "native_evidence": "gow1-progression.json",
+    "method": "Qualitative behavior observation across different checkpoints and input schedules",
+    "shared_observations": [
+      "First Hydra and four Triangle prompts complete",
+      "Beam balancing, falls, ledge hang and Cross recovery occur"
+    ],
+    "matched_frame_or_state_comparison": false,
+    "complete_beam_crossing": false,
+    "runtime_defect_established": false,
+    "root_cause": "Unassigned: direction/camera alignment and runtime behavior have not been isolated by a matched control"
+  },
+  "persistence": {
+    "actual_gow1_save_load": false,
+    "normal_native_cards_unchanged": true,
+    "gow1_normal_card_exists": false,
+    "gow2_normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+  },
+  "limits": [
+    "Manual observation with emulator pauses does not measure command latency, real-time input timing or continuous interactive speed.",
+    "No independent EE/FPU/memory/timing, pixel-fidelity, audio or AV-sync acceptance follows from this run.",
+    "Beam crossing, real GoW I memory-card saves and complete campaign acceptance remain open.",
+    "Commercial inputs, images, machine snapshots, cards and raw process records remain private."
+  ]
+}
