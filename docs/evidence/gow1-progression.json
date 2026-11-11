@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-11",
+  "game_id": "gow1",
+  "boot_id": "SCUS_973.99",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "internal_scale": 1,
+  "difficulty": "Mortal (Easy)",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "revision_status": "fingerprinted-unverified",
+  "scope": "Opening ship and hold progression; first Hydra encounter and its original button sequence.",
+  "game_logic_changes_in_this_batch": false,
+  "runtime_code_changes_in_this_batch": false,
+  "exploration": {
+    "uses_private_machine_snapshots": true,
+    "controls": "Existing --press and --axis through the runtime pad interface; no game-memory patches.",
+    "observed": [
+      "Opening undead waves cleared",
+      "Hatch opened by R2; hold and barracks reached",
+      "Wooden barrier destroyed by ordinary attacks",
+      "First Hydra damaged and its four Triangle prompts completed",
+      "Hydra leaves the room; boss bar empty and health orbs received"
+    ]
+  },
+  "continuous_qte_control": {
+    "private_directory": ".work/m5-gow1-save/m5-hydra-qte-continuous-1794404605319161000",
+    "process_record_sha256": "c75aafae411ddf22d1ffd65f9a012b06ca7761f9e6e793fa4e70e0aa5c658ef9",
+    "loaded_snapshot_frame": 35240,
+    "snapshot_sha256": "d404f1fcbd942d0b9304b02479f9d1f18e99be23246659d9dbc554a2e54d74ee",
+    "intermediate_snapshot_loads": 0,
+    "additional_frames": 1801,
+    "saved_snapshot_frame": 37040,
+    "final_frame": 37041,
+    "cycles": 182067272182,
+    "halt_reason": "frame limit reached",
+    "returncode": 0,
+    "supervisor_stop": "runner exit",
+    "metal": true,
+    "window": false,
+    "audio_listening": false,
+    "is_performance_benchmark": false,
+    "inputs": [
+      "35270:cross:12",
+      "35390:lleft:25",
+      "35430:lup:25",
+      "35480:circle:20",
+      "35615:triangle:8",
+      "35790:triangle:8",
+      "35962:triangle:8",
+      "36170:triangle:8"
+    ],
+    "captures_sha256": {
+      "frame_35400.ppm": "680fe9f254f212f509574fa8f9e9b0d40df27e5c9f693f44e7c3b9b5afa352ad",
+      "frame_35700.ppm": "6e2971e8db1e0659f270bfdae48be288edfa9825bbffe3aaabd93eb615eec5a5",
+      "frame_36000.ppm": "279ee65825e0f8b29ae20a7a3385786d7b0d4c4629e5110b110a1a1133911ff4",
+      "frame_36300.ppm": "dbf3d15f0cb9b25d07992ffa61bdd5865baa71657320a45f9365a7ca9d89ac45",
+      "frame_36600.ppm": "70d8584b054c9927928d6fce7d3b558880f68ea76e0590bb64d1837a9ea1e399",
+      "frame_36900.ppm": "2261203de074dfea4a89e70c6dc27e54a2cec051f12c63f1b779092f34c4da1a"
+    },
+    "victory_observation": "Frame 36300 shows an empty boss bar and released orbs; frames 36600 and 36900 show the vacated room and restored player health."
+  },
+  "frontier": {
+    "location": "Balance beam in the hold after the first Hydra",
+    "scripted_traversal_complete": false,
+    "observed": "Balancing, falls, ledge grabs and a rapid Cross recovery; no completed crossing in the tested route.",
+    "parameterized_runs": {
+      "short": 3,
+      "long": 8,
+      "positive_horizontal": 5
+    },
+    "root_cause": "Unassigned: scripted direction/camera alignment versus runtime behavior requires an independent comparison.",
+    "reference": {
+      "application": "Already installed PCSX2 v2.8.2",
+      "execution_private_and_bounded": true,
+      "comparison_complete": false,
+      "native_ui_tool_error": "The Mac is locked and automatic unlock could not unlock it. Ask the user to unlock the Mac manually before continuing.",
+      "reference_process_reaped": true
+    }
+  },
+  "persistence": {
+    "actual_game_save_load": false,
+    "test_card_created": false,
+    "gow1_normal_card_exists": false,
+    "gow2_normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+    "normal_cards_unchanged": true
+  },
+  "limits": [
+    "This is checkpoint-assisted exploration; the complete route has not been certified as an uninterrupted cold-boot playthrough.",
+    "The final Hydra command sequence was repeated in one process starting from a private machine snapshot, not from a memory-card load.",
+    "Real GoW I save/load, the following encounter, physical input, independent EE/FPU/timing comparison and campaign acceptance remain open.",
+    "Headless captures with dummy audio do not validate listening quality, AV sync or interactive speed.",
+    "Commercial inputs, generated code, states, cards and images are not published."
+  ],
+  "validation": {
+    "artifact_verification": {
+      "command": "scripts/cargo.sh run --locked -p ps2-reloaded -- verify gow1",
+      "returncode": 0,
+      "outcome": "hashes and native architecture verified",
+      "revision_status": "fingerprinted-unverified",
+      "certifies_gameplay": false
+    },
+    "normal_checks": {
+      "command": "scripts/check.sh",
+      "returncode": 0,
+      "rust_tests_passed": 10,
+      "python_tests_passed": 14,
+      "extended_native_check_run": false
+    }
+  }
+}
