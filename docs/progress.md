@@ -11,6 +11,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
 | Progressão GoW I | Primeira Hydra e quatro comandos do QTE concluídos em um segmento contínuo desde checkpoint; travessia das vigas ainda aberta |
+| Referência GoW I | PCSX2 2.8.2: primeira Hydra/QTE, equilíbrio, queda e recuperação com Cruz observados; comparação qualitativa, sem equivalência de frames/estados |
 | GoW II | Dois encontros e saves reais no banho/Palácio; progressão até a entrada de Eastern Ramparts |
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
@@ -35,6 +36,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [replay de estados GoW I](evidence/gow1-state-replay.json),
 [progressão GoW I](evidence/gow1-progression.json),
+[controle de referência GoW I](evidence/gow1-reference-control.json),
 [saves GoW II](evidence/gow2-save-cycle.json), [C18](evidence/gs-vsync.json),
 [C19](evidence/audio-shutdown.json), [C20](evidence/presentation-lifecycle.json).
 Fullscreen macOS por ⌃⌘F: [confirmação do usuário e escopo](evidence/macos-fullscreen.json).

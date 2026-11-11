@@ -73,12 +73,14 @@
       "long": 8,
       "positive_horizontal": 5
     },
-    "root_cause": "Unassigned: scripted direction/camera alignment versus runtime behavior requires an independent comparison.",
+    "root_cause": "Unassigned: qualitative reference observation also shows falls and recovery; direction/camera alignment versus runtime behavior still requires a matched control.",
     "reference": {
       "application": "Already installed PCSX2 v2.8.2",
       "execution_private_and_bounded": true,
       "comparison_complete": false,
-      "native_ui_tool_error": "The Mac is locked and automatic unlock could not unlock it. Ask the user to unlock the Mac manually before continuing.",
+      "qualitative_observation_complete": true,
+      "evidence": "gow1-reference-control.json",
+      "observed": "First Hydra and four Triangle prompts completed; beam balancing, falls, hangs and Cross recovery observed. Full crossing remains open.",
       "reference_process_reaped": true
     }
   },

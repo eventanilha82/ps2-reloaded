@@ -30,6 +30,7 @@ Linux/Windows ainda exigem validação própria.
 
 Evidência selecionada: [GoW I](evidence/gow1-shared-runtime.json),
 [progressão GoW I e fronteira atual](evidence/gow1-progression.json),
+[controle qualitativo no PCSX2](evidence/gow1-reference-control.json),
 [GoW II/saves](evidence/gow2-save-cycle.json), [apresentação](evidence/gs-vsync.json).
 Método: [testes diferenciais](differential-testing.md).
 Próximos fechamentos: [plano](master-plan.md).
