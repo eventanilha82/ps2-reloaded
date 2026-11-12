@@ -10,14 +10,14 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
-| GoW I progression | First Hydra and four QTE commands completed in one continuous segment from a checkpoint; beam traversal remains open |
-| GoW I beam replay | Initial segment through the transverse turn: 1,010 frames without intermediate loads; entire final snapshot and nine captures match the segmented route |
-| GoW I reference | PCSX2 2.8.2: first Hydra/QTE, balancing, falls and Cross recovery observed; qualitative comparison without frame/state equivalence |
+| GoW I progression | First Hydra/QTE, beam route, portside hold exit and prisoner dialogue completed from checkpoints |
+| GoW I replay | Beams through dialogue: 5,120 frames without intermediate loads; entire final snapshot and 24 captures match the 14 segments |
+| GoW I reference | PCSX2 2.8.2: Hydra/QTE, balancing/recovery and double-jump landing observed; qualitative comparison without frame/state equivalence |
 | GoW II | Two encounters and real Bathhouse/Palace saves; progression to Eastern Ramparts entrance |
 | Graphics | General AA1, PCRTC, sampling and VSync in the existing runtime |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
-| Next closure | Complete the hold exit, compare the route and reach real GoW I save/load; extend state/timing comparison |
+| Next closure | Progress from the exterior walkway to real GoW I save/load; extend independent route, state and timing comparison |
 
 ## Current contracts
 

@@ -12,7 +12,7 @@ identificam a entrada; não certificam compatibilidade completa.
 | Executável ARM64 | Conferido | Conferido |
 | Boot nativo | Executado | Executado |
 | Menu | New Game funcional | New/Load funcionais |
-| Gameplay | Navio/porão; primeira Hydra/QTE e trecho inicial das vigas até a virada transversal em replay de checkpoint (Mortal) | Dois encontros do Colosso e rota até a entrada de Eastern Ramparts |
+| Gameplay | Primeira Hydra/QTE, vigas, saída do porão e diálogo do prisioneiro na passarela externa, em replay de checkpoint (Mortal) | Dois encontros do Colosso e rota até a entrada de Eastern Ramparts |
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais; tutorial comparado em 1×; cenas/efeitos completos abertos |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |

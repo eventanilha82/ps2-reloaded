@@ -14,20 +14,20 @@
   "revision_status": "fingerprinted-unverified",
   "identity_source": "Existing verified receipt and gow1-progression.json; ISO not rehashed in this batch",
   "kind": "same-runtime segmented versus continuous native replay consistency",
-  "scope": "Initial hold beam segment through the turn onto its broken transverse arm after the first Hydra",
+  "scope": "Hold beam approach, double-jump gap, complete beam route, portside exit and prisoner dialogue on the exterior walkway",
   "runtime_or_game_code_changes": false,
   "independent_ps2_reference": false,
   "continuous_run": {
-    "private_directory": ".work/m5-gow1-save/m5-first-beam-continuous-1794517268713637000",
-    "process_record_sha256": "8fd66a3438b9730169d351f488c2a09a097d430f11b1a06a3a232e0d6aba88b2",
+    "private_directory": ".work/m5-gow1-save/m5-hold-continuous-1794524403927259000",
+    "process_record_sha256": "c6e7c0d783398c61d1ed134647a28277e9e30d630313b4bfffb0797987518393",
     "seed_snapshot": ".work/m5-gow1-save/m5-hold-beam-approach-1794403416603001000/end.state",
     "seed_snapshot_sha256": "5d87961b8df0ced428f6ba31cf51fb1e7a7b2e4ba2642868acc3e1d885f5e6d9",
     "loaded_frame": 37100,
-    "saved_frame": 38110,
-    "frame_interval": 1010,
-    "requested_run_frames": 1011,
-    "final_frame": 38111,
-    "final_cycles": 187326540327,
+    "saved_frame": 42220,
+    "frame_interval": 5120,
+    "requested_run_frames": 5121,
+    "final_frame": 42221,
+    "final_cycles": 207528028840,
     "intermediate_snapshot_loads": 0,
     "halt_reason": "frame limit reached",
     "returncode": 0,
@@ -38,20 +38,23 @@
     "is_performance_benchmark": false
   },
   "segmented_control": {
-    "process_count": 11,
-    "intermediate_snapshot_boundaries": 10,
+    "process_count": 14,
+    "intermediate_snapshot_boundaries": 13,
     "saved_frames": [
-      37400,
-      37480,
-      37580,
-      37640,
-      37800,
-      37860,
-      37920,
-      37970,
-      38010,
-      38050,
-      38110
+      38110,
+      38230,
+      38350,
+      38510,
+      38590,
+      38720,
+      38920,
+      39110,
+      39290,
+      39420,
+      39520,
+      39720,
+      41320,
+      42220
     ]
   },
   "input": {
@@ -63,7 +66,24 @@
       "37518:lup:20",
       "37540:lleft:10",
       "37554:lup:20",
-      "37582:lup:50"
+      "37582:lup:50",
+      "38116:cross:12",
+      "38141:cross:12",
+      "39111:lleft:140",
+      "39140:square:8",
+      "39180:square:8",
+      "39220:square:8",
+      "39291:lup:95",
+      "39325:square:8",
+      "39365:square:8",
+      "39521:lright:20",
+      "39550:lup:140",
+      "39721:r2:30",
+      "41321:cross:8",
+      "41501:cross:8",
+      "41681:cross:8",
+      "41861:cross:8",
+      "42041:cross:8"
     ],
     "axes": [
       "37155:lx:108:155",
@@ -79,7 +99,19 @@
       "37922:ly:48:40",
       "37972:ly:48:34",
       "38012:lx:48:32",
-      "38052:lx:48:50"
+      "38052:lx:48:50",
+      "38116:lx:0:57",
+      "38116:ly:100:25",
+      "38141:ly:80:32",
+      "38231:ly:48:100",
+      "38351:lx:116:150",
+      "38351:ly:48:150",
+      "38511:lx:208:70",
+      "38591:lx:208:120",
+      "38721:lx:134:190",
+      "38721:ly:48:190",
+      "38921:lx:134:180",
+      "38921:ly:48:180"
     ]
   },
   "state_comparison": {
@@ -90,16 +122,16 @@
         "section": "ee_cpu",
         "offset": 20,
         "bytes": 1440,
-        "segmented_sha256": "2be63d4f5c0f5fc21a0787ebec99c910c09cf7c4f4ebe970d724b6e0a63a6571",
-        "continuous_sha256": "2be63d4f5c0f5fc21a0787ebec99c910c09cf7c4f4ebe970d724b6e0a63a6571",
+        "segmented_sha256": "9f444e607f2d8153b7f914ff18f2f89ca0e79b60447636722304d91ccbb3273a",
+        "continuous_sha256": "9f444e607f2d8153b7f914ff18f2f89ca0e79b60447636722304d91ccbb3273a",
         "equal": true
       },
       {
         "section": "ee_ram",
         "offset": 1460,
         "bytes": 33554432,
-        "segmented_sha256": "d21c8a5c3111f87e331a56486c4bace2b32a83d1a4e9340952d952978dc61e43",
-        "continuous_sha256": "d21c8a5c3111f87e331a56486c4bace2b32a83d1a4e9340952d952978dc61e43",
+        "segmented_sha256": "f0ba86279b745835edbb814501b1b35fdbc3d23df6fdd07a6b3e62106e6e6198",
+        "continuous_sha256": "f0ba86279b745835edbb814501b1b35fdbc3d23df6fdd07a6b3e62106e6e6198",
         "equal": true
       },
       {
@@ -114,8 +146,8 @@
         "section": "clock_frame_prefix",
         "offset": 33572276,
         "bytes": 33,
-        "segmented_sha256": "d3ed716e80c8717fff8958afd3c7e0e53d59ec78ea5e4113c57f48c635dac611",
-        "continuous_sha256": "d3ed716e80c8717fff8958afd3c7e0e53d59ec78ea5e4113c57f48c635dac611",
+        "segmented_sha256": "bcbe2486063d7b57ad5a2a2179b10a2d2cea043d33a7cc627aea7b8013b396c1",
+        "continuous_sha256": "bcbe2486063d7b57ad5a2a2179b10a2d2cea043d33a7cc627aea7b8013b396c1",
         "equal": true
       }
     ],
@@ -151,6 +183,12 @@
         "equal": true
       },
       {
+        "frame": 37700,
+        "segmented_sha256": "32534c1554a7d3dabf6e545a3d016fc5184f72ac2da8151e0f7f29b70d05078d",
+        "continuous_sha256": "32534c1554a7d3dabf6e545a3d016fc5184f72ac2da8151e0f7f29b70d05078d",
+        "equal": true
+      },
+      {
         "frame": 37800,
         "segmented_sha256": "1f574f55014ce21fadecf28124a053b7797a46592d91f4f7466b019b7626e502",
         "continuous_sha256": "1f574f55014ce21fadecf28124a053b7797a46592d91f4f7466b019b7626e502",
@@ -173,45 +211,107 @@
         "segmented_sha256": "3cc197d2132daa67094fdd3f67f1d2d1594964e02eee0d1566f4012ae8d19253",
         "continuous_sha256": "3cc197d2132daa67094fdd3f67f1d2d1594964e02eee0d1566f4012ae8d19253",
         "equal": true
+      },
+      {
+        "frame": 38200,
+        "segmented_sha256": "cf78c71d4216a4e742193044c0c2006ecd3c86959174f16485850c31c7985dea",
+        "continuous_sha256": "cf78c71d4216a4e742193044c0c2006ecd3c86959174f16485850c31c7985dea",
+        "equal": true
+      },
+      {
+        "frame": 38400,
+        "segmented_sha256": "f66073ebd3ce9e8770562c54695add3f9a41e3def0449041c29dccfa42841f2d",
+        "continuous_sha256": "f66073ebd3ce9e8770562c54695add3f9a41e3def0449041c29dccfa42841f2d",
+        "equal": true
+      },
+      {
+        "frame": 38700,
+        "segmented_sha256": "290688005fb11d2b841ecbb480e4b7126d4783682877c6548fe418830f63c8c9",
+        "continuous_sha256": "290688005fb11d2b841ecbb480e4b7126d4783682877c6548fe418830f63c8c9",
+        "equal": true
+      },
+      {
+        "frame": 38800,
+        "segmented_sha256": "f2135bff0d7af638e8ff45e94842ca08f9cfe7bc54f2750e5bc98db1ce5c650c",
+        "continuous_sha256": "f2135bff0d7af638e8ff45e94842ca08f9cfe7bc54f2750e5bc98db1ce5c650c",
+        "equal": true
+      },
+      {
+        "frame": 39000,
+        "segmented_sha256": "3e8b33d3e20fb72ada0d7ff59323a2bbf76fefc47ecc09133e05ae2cb4f71340",
+        "continuous_sha256": "3e8b33d3e20fb72ada0d7ff59323a2bbf76fefc47ecc09133e05ae2cb4f71340",
+        "equal": true
+      },
+      {
+        "frame": 39300,
+        "segmented_sha256": "a62a8ede7db9478cb739b50381f9386f5d93487d2f3e2a44a4d92f1af4843a2c",
+        "continuous_sha256": "a62a8ede7db9478cb739b50381f9386f5d93487d2f3e2a44a4d92f1af4843a2c",
+        "equal": true
+      },
+      {
+        "frame": 39500,
+        "segmented_sha256": "e9d7d68da02e778f9e97c66447f8401734fcba50759eb9925f1c8b83a8fa51dd",
+        "continuous_sha256": "e9d7d68da02e778f9e97c66447f8401734fcba50759eb9925f1c8b83a8fa51dd",
+        "equal": true
+      },
+      {
+        "frame": 39600,
+        "segmented_sha256": "509b51fe9ede9db4b0639f770090bae0cd9abf4afe30bc561e5b27fddff7a4de",
+        "continuous_sha256": "509b51fe9ede9db4b0639f770090bae0cd9abf4afe30bc561e5b27fddff7a4de",
+        "equal": true
+      },
+      {
+        "frame": 39700,
+        "segmented_sha256": "7cf71d19a1c14794b5884c094e8d6e0445708a09768d7210d045343c73d44c81",
+        "continuous_sha256": "7cf71d19a1c14794b5884c094e8d6e0445708a09768d7210d045343c73d44c81",
+        "equal": true
+      },
+      {
+        "frame": 40000,
+        "segmented_sha256": "81203a8c4c42fe07e708d667bc8b6205827d1d8d744ffbd996f7dc8bad6925e1",
+        "continuous_sha256": "81203a8c4c42fe07e708d667bc8b6205827d1d8d744ffbd996f7dc8bad6925e1",
+        "equal": true
+      },
+      {
+        "frame": 40400,
+        "segmented_sha256": "5b0f7986d504106699a174425e092082f72963027c6f6b47f43ac0819a64f404",
+        "continuous_sha256": "5b0f7986d504106699a174425e092082f72963027c6f6b47f43ac0819a64f404",
+        "equal": true
+      },
+      {
+        "frame": 40800,
+        "segmented_sha256": "6546a867438ea6b1f5f4646d1fe3b7bbd859f753ddfaa3b33255060073802c15",
+        "continuous_sha256": "6546a867438ea6b1f5f4646d1fe3b7bbd859f753ddfaa3b33255060073802c15",
+        "equal": true
+      },
+      {
+        "frame": 41200,
+        "segmented_sha256": "531b47bc8768b49dfe5e664a8fdbb0179ab54563839f0a70299d83f835b0113f",
+        "continuous_sha256": "531b47bc8768b49dfe5e664a8fdbb0179ab54563839f0a70299d83f835b0113f",
+        "equal": true
+      },
+      {
+        "frame": 41400,
+        "segmented_sha256": "ef37d153110162f19202cfa4cfd51161823bc6908ef638f8dfd7081121a26c3a",
+        "continuous_sha256": "ef37d153110162f19202cfa4cfd51161823bc6908ef638f8dfd7081121a26c3a",
+        "equal": true
       }
     ],
     "raw_snapshots": [
       {
-        "private_file": ".work/m5-gow1-save/m5-beam-left-branch-forward-1794516180341260000/end.state",
+        "private_file": ".work/m5-gow1-save/m5-prisoner-dialogue-close-1794524165767176000/end.state",
         "bytes": 46233170,
-        "sha256": "e1f230fb9034108b41fd63e5e6a3e2b467eddd10a61b2b345eb63bd554c5d70a"
+        "sha256": "41123d61ce562d05fc8ba24823956a4af301fa394028626f893635e1b2f9c999"
       },
       {
-        "private_file": ".work/m5-gow1-save/m5-first-beam-continuous-1794517268713637000/end.state",
+        "private_file": ".work/m5-gow1-save/m5-hold-continuous-1794524403927259000/end.state",
         "bytes": 46233170,
-        "sha256": "e1f230fb9034108b41fd63e5e6a3e2b467eddd10a61b2b345eb63bd554c5d70a"
+        "sha256": "41123d61ce562d05fc8ba24823956a4af301fa394028626f893635e1b2f9c999"
       }
     ],
     "raw_files_equal": true,
     "different_bytes": 0,
     "different_offsets_first_64": []
-  },
-  "input_delivery_control": {
-    "private_directory": ".work/m5-gow1-save/m5-center-beam-pad-trace-1794517129603840000",
-    "observed_port0_polls": 81,
-    "mode": "0x79 pressure mode",
-    "cross_press_poll_counts": [
-      8,
-      8
-    ],
-    "neutral_button_polls_between_presses": 20,
-    "held_left_axes": [
-      96,
-      0
-    ],
-    "right_axes": [
-      128,
-      128
-    ],
-    "scope": "Separate stair-jump probe; confirms SIO2 delivery only, not jump accuracy or physical controller acceptance",
-    "process_record_sha256": "32bc8f8e41cdd85b0e4f909a3015c8450e45ab1877831430da0c5f30beaae5cd",
-    "run_log_sha256": "e9f35a116e3b1959a0825ef638f8fd07270d1dde521de8c3c2080ed63e05a4ee",
-    "poll_summary_sha256": "d32ef11983eeb3f9b6c012f84ba4654d7e3e7d93df78bd8a98045b49b25b649e"
   },
   "persistence": {
     "actual_gow1_save_load": false,
@@ -220,17 +320,24 @@
     "gow2_normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
   },
   "frontier": {
-    "location": "Broken transverse beam leading to the next hold gap; next beam not reached",
-    "complete_hold_crossing": false,
-    "next_area_reached": false,
+    "location": "Exterior walkway after completing the prisoner dialogue; stair route and next encounter pending",
+    "complete_hold_crossing": true,
+    "next_area_reached": true,
     "independent_comparison_complete": false,
     "runtime_defect_established": false
   },
   "limits": [
-    "Both sides use the same runtime and generated game code; exact replay equality is not an independent PS2 accuracy result.",
-    "Nine sampled captures and the final snapshot match; intermediate frames were not compared exhaustively.",
-    "The initial beam segment and transverse turn are complete; crossing the remaining hold route and real memory-card save/load remain open.",
+    "Both replay sides use the same runtime and generated game code; exact equality does not establish independent PS2 accuracy.",
+    "The 24 common sampled captures and entire final snapshot match; intermediate frames were not compared exhaustively.",
+    "The beam route, portside exit and prisoner interaction complete from a private machine checkpoint; this is not a cold-boot campaign or real memory-card save/load.",
+    "PCSX2 independently shows the gap jump and landing only; complete route, matched state/frame, timing and pixel comparisons remain open.",
     "Headless capture with dummy audio does not validate listening, AV sync, sustained interactive speed or physical input.",
     "Commercial inputs, generated code, raw snapshots, cards, images and logs remain private."
-  ]
+  ],
+  "reference_control": {
+    "evidence": "gow1-reference-control.json",
+    "shared_observation": "Double jump from the broken transverse arm lands on the left longitudinal beam in native and PCSX2 runs",
+    "matched_guest_frames_or_states": false,
+    "complete_reference_hold_route": false
+  }
 }

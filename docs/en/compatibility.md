@@ -12,7 +12,7 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New Game works | New/Load work |
-| Gameplay | Ship/hold; first Hydra/QTE and initial beam segment through the transverse turn in checkpoint replay (Mortal) | Two Colossus encounters and route to Eastern Ramparts entrance |
+| Gameplay | First Hydra/QTE, beams, hold exit and prisoner dialogue on the exterior walkway in checkpoint replay (Mortal) | Two Colossus encounters and route to Eastern Ramparts entrance |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
