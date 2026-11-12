@@ -1,0 +1,236 @@
+{
+  "date": "2026-11-12",
+  "game_id": "gow1",
+  "boot_id": "SCUS_973.99",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "internal_scale": 1,
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "revision_status": "fingerprinted-unverified",
+  "identity_source": "Existing verified receipt and gow1-progression.json; ISO not rehashed in this batch",
+  "kind": "same-runtime segmented versus continuous native replay consistency",
+  "scope": "Initial hold beam segment through the turn onto its broken transverse arm after the first Hydra",
+  "runtime_or_game_code_changes": false,
+  "independent_ps2_reference": false,
+  "continuous_run": {
+    "private_directory": ".work/m5-gow1-save/m5-first-beam-continuous-1794517268713637000",
+    "process_record_sha256": "8fd66a3438b9730169d351f488c2a09a097d430f11b1a06a3a232e0d6aba88b2",
+    "seed_snapshot": ".work/m5-gow1-save/m5-hold-beam-approach-1794403416603001000/end.state",
+    "seed_snapshot_sha256": "5d87961b8df0ced428f6ba31cf51fb1e7a7b2e4ba2642868acc3e1d885f5e6d9",
+    "loaded_frame": 37100,
+    "saved_frame": 38110,
+    "frame_interval": 1010,
+    "requested_run_frames": 1011,
+    "final_frame": 38111,
+    "final_cycles": 187326540327,
+    "intermediate_snapshot_loads": 0,
+    "halt_reason": "frame limit reached",
+    "returncode": 0,
+    "supervisor_stop": "runner exit",
+    "reaped": true,
+    "window": false,
+    "audio_listening": false,
+    "is_performance_benchmark": false
+  },
+  "segmented_control": {
+    "process_count": 11,
+    "intermediate_snapshot_boundaries": 10,
+    "saved_frames": [
+      37400,
+      37480,
+      37580,
+      37640,
+      37800,
+      37860,
+      37920,
+      37970,
+      38010,
+      38050,
+      38110
+    ]
+  },
+  "input": {
+    "interface": "Existing --press and --axis pad controls",
+    "presses": [
+      "37102:lright:28",
+      "37482:lup:20",
+      "37504:lleft:10",
+      "37518:lup:20",
+      "37540:lleft:10",
+      "37554:lup:20",
+      "37582:lup:50"
+    ],
+    "axes": [
+      "37155:lx:108:155",
+      "37155:ly:55:155",
+      "37402:lx:0:35",
+      "37642:lx:104:150",
+      "37642:ly:48:150",
+      "37802:lx:104:55",
+      "37802:ly:48:55",
+      "37862:lx:104:55",
+      "37862:ly:48:55",
+      "37922:lx:144:40",
+      "37922:ly:48:40",
+      "37972:ly:48:34",
+      "38012:lx:48:32",
+      "38052:lx:48:50"
+    ]
+  },
+  "state_comparison": {
+    "layout_evidence": "gow1-state-replay.json",
+    "layout_sources_verified": true,
+    "sections": [
+      {
+        "section": "ee_cpu",
+        "offset": 20,
+        "bytes": 1440,
+        "segmented_sha256": "2be63d4f5c0f5fc21a0787ebec99c910c09cf7c4f4ebe970d724b6e0a63a6571",
+        "continuous_sha256": "2be63d4f5c0f5fc21a0787ebec99c910c09cf7c4f4ebe970d724b6e0a63a6571",
+        "equal": true
+      },
+      {
+        "section": "ee_ram",
+        "offset": 1460,
+        "bytes": 33554432,
+        "segmented_sha256": "d21c8a5c3111f87e331a56486c4bace2b32a83d1a4e9340952d952978dc61e43",
+        "continuous_sha256": "d21c8a5c3111f87e331a56486c4bace2b32a83d1a4e9340952d952978dc61e43",
+        "equal": true
+      },
+      {
+        "section": "ee_scratchpad",
+        "offset": 33555892,
+        "bytes": 16384,
+        "segmented_sha256": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+        "continuous_sha256": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+        "equal": true
+      },
+      {
+        "section": "clock_frame_prefix",
+        "offset": 33572276,
+        "bytes": 33,
+        "segmented_sha256": "d3ed716e80c8717fff8958afd3c7e0e53d59ec78ea5e4113c57f48c635dac611",
+        "continuous_sha256": "d3ed716e80c8717fff8958afd3c7e0e53d59ec78ea5e4113c57f48c635dac611",
+        "equal": true
+      }
+    ],
+    "captures": [
+      {
+        "frame": 37200,
+        "segmented_sha256": "76d6ba5597233936465ade0147f0341fe1ac7ed5a4877f6d92240c7603fdcfc2",
+        "continuous_sha256": "76d6ba5597233936465ade0147f0341fe1ac7ed5a4877f6d92240c7603fdcfc2",
+        "equal": true
+      },
+      {
+        "frame": 37300,
+        "segmented_sha256": "59e6f827b94cf956f4d517a9b6634b8e6ac8619879f8bc5467c7548b91b5c116",
+        "continuous_sha256": "59e6f827b94cf956f4d517a9b6634b8e6ac8619879f8bc5467c7548b91b5c116",
+        "equal": true
+      },
+      {
+        "frame": 37400,
+        "segmented_sha256": "d11cbbb292a7d99738f614759c157cba1ec0b6f971bc2598b6e78903786dacae",
+        "continuous_sha256": "d11cbbb292a7d99738f614759c157cba1ec0b6f971bc2598b6e78903786dacae",
+        "equal": true
+      },
+      {
+        "frame": 37500,
+        "segmented_sha256": "f1d4dd95369f4ace52de1837bb96bc27da5a1d641e791829c3e8c7f51a62819c",
+        "continuous_sha256": "f1d4dd95369f4ace52de1837bb96bc27da5a1d641e791829c3e8c7f51a62819c",
+        "equal": true
+      },
+      {
+        "frame": 37600,
+        "segmented_sha256": "751fa304a0d8e7e9dc31ca35db823425865cf68c706b4ad4d8d54af64990d657",
+        "continuous_sha256": "751fa304a0d8e7e9dc31ca35db823425865cf68c706b4ad4d8d54af64990d657",
+        "equal": true
+      },
+      {
+        "frame": 37800,
+        "segmented_sha256": "1f574f55014ce21fadecf28124a053b7797a46592d91f4f7466b019b7626e502",
+        "continuous_sha256": "1f574f55014ce21fadecf28124a053b7797a46592d91f4f7466b019b7626e502",
+        "equal": true
+      },
+      {
+        "frame": 37900,
+        "segmented_sha256": "8eda4775919c6a0668d0d16e13b7af15d765ac7f401cdeff290f372b43456c22",
+        "continuous_sha256": "8eda4775919c6a0668d0d16e13b7af15d765ac7f401cdeff290f372b43456c22",
+        "equal": true
+      },
+      {
+        "frame": 38000,
+        "segmented_sha256": "ead6d3db7475e2ea39eb4f3d34ac7cbc7043492846bb704ad056db0221fa92a7",
+        "continuous_sha256": "ead6d3db7475e2ea39eb4f3d34ac7cbc7043492846bb704ad056db0221fa92a7",
+        "equal": true
+      },
+      {
+        "frame": 38100,
+        "segmented_sha256": "3cc197d2132daa67094fdd3f67f1d2d1594964e02eee0d1566f4012ae8d19253",
+        "continuous_sha256": "3cc197d2132daa67094fdd3f67f1d2d1594964e02eee0d1566f4012ae8d19253",
+        "equal": true
+      }
+    ],
+    "raw_snapshots": [
+      {
+        "private_file": ".work/m5-gow1-save/m5-beam-left-branch-forward-1794516180341260000/end.state",
+        "bytes": 46233170,
+        "sha256": "e1f230fb9034108b41fd63e5e6a3e2b467eddd10a61b2b345eb63bd554c5d70a"
+      },
+      {
+        "private_file": ".work/m5-gow1-save/m5-first-beam-continuous-1794517268713637000/end.state",
+        "bytes": 46233170,
+        "sha256": "e1f230fb9034108b41fd63e5e6a3e2b467eddd10a61b2b345eb63bd554c5d70a"
+      }
+    ],
+    "raw_files_equal": true,
+    "different_bytes": 0,
+    "different_offsets_first_64": []
+  },
+  "input_delivery_control": {
+    "private_directory": ".work/m5-gow1-save/m5-center-beam-pad-trace-1794517129603840000",
+    "observed_port0_polls": 81,
+    "mode": "0x79 pressure mode",
+    "cross_press_poll_counts": [
+      8,
+      8
+    ],
+    "neutral_button_polls_between_presses": 20,
+    "held_left_axes": [
+      96,
+      0
+    ],
+    "right_axes": [
+      128,
+      128
+    ],
+    "scope": "Separate stair-jump probe; confirms SIO2 delivery only, not jump accuracy or physical controller acceptance",
+    "process_record_sha256": "32bc8f8e41cdd85b0e4f909a3015c8450e45ab1877831430da0c5f30beaae5cd",
+    "run_log_sha256": "e9f35a116e3b1959a0825ef638f8fd07270d1dde521de8c3c2080ed63e05a4ee",
+    "poll_summary_sha256": "d32ef11983eeb3f9b6c012f84ba4654d7e3e7d93df78bd8a98045b49b25b649e"
+  },
+  "persistence": {
+    "actual_gow1_save_load": false,
+    "normal_native_cards_unchanged": true,
+    "gow1_normal_card_exists": false,
+    "gow2_normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+  },
+  "frontier": {
+    "location": "Broken transverse beam leading to the next hold gap; next beam not reached",
+    "complete_hold_crossing": false,
+    "next_area_reached": false,
+    "independent_comparison_complete": false,
+    "runtime_defect_established": false
+  },
+  "limits": [
+    "Both sides use the same runtime and generated game code; exact replay equality is not an independent PS2 accuracy result.",
+    "Nine sampled captures and the final snapshot match; intermediate frames were not compared exhaustively.",
+    "The initial beam segment and transverse turn are complete; crossing the remaining hold route and real memory-card save/load remain open.",
+    "Headless capture with dummy audio does not validate listening, AV sync, sustained interactive speed or physical input.",
+    "Commercial inputs, generated code, raw snapshots, cards, images and logs remain private."
+  ]
+}

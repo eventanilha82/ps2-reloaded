@@ -65,15 +65,12 @@
     "victory_observation": "Frame 36300 shows an empty boss bar and released orbs; frames 36600 and 36900 show the vacated room and restored player health."
   },
   "frontier": {
-    "location": "Balance beam in the hold after the first Hydra",
+    "updated": "2026-11-12",
+    "location": "Broken transverse beam leading to the next gap in the hold after the first Hydra",
     "scripted_traversal_complete": false,
-    "observed": "Balancing, falls, ledge grabs and a rapid Cross recovery; no completed crossing in the tested route.",
-    "parameterized_runs": {
-      "short": 3,
-      "long": 8,
-      "positive_horizontal": 5
-    },
-    "root_cause": "Unassigned: qualitative reference observation also shows falls and recovery; direction/camera alignment versus runtime behavior still requires a matched control.",
+    "observed": "Initial beam segment and transverse turn reached in a continuous replay; complete hold crossing remains open.",
+    "native_replay_evidence": "gow1-beam-replay.json",
+    "root_cause": "Unassigned: direction/landing alignment on the remaining route versus runtime behavior requires a matched control.",
     "reference": {
       "application": "Already installed PCSX2 v2.8.2",
       "execution_private_and_bounded": true,

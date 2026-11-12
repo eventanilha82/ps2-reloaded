@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 11, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 12, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
@@ -11,12 +11,13 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
 | GoW I progression | First Hydra and four QTE commands completed in one continuous segment from a checkpoint; beam traversal remains open |
+| GoW I beam replay | Initial segment through the transverse turn: 1,010 frames without intermediate loads; entire final snapshot and nine captures match the segmented route |
 | GoW I reference | PCSX2 2.8.2: first Hydra/QTE, balancing, falls and Cross recovery observed; qualitative comparison without frame/state equivalence |
 | GoW II | Two encounters and real Bathhouse/Palace saves; progression to Eastern Ramparts entrance |
 | Graphics | General AA1, PCRTC, sampling and VSync in the existing runtime |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
-| Next closure | Compare hold traversal and reach real GoW I save/load; extend state/timing comparison |
+| Next closure | Complete the hold exit, compare the route and reach real GoW I save/load; extend state/timing comparison |
 
 ## Current contracts
 
@@ -36,6 +37,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
 [GoW I state replay](../evidence/gow1-state-replay.json),
 [GoW I progression](../evidence/gow1-progression.json),
+[GoW I beam replay](../evidence/gow1-beam-replay.json),
 [GoW I reference control](../evidence/gow1-reference-control.json),
 [GoW II saves](../evidence/gow2-save-cycle.json), [C18](../evidence/gs-vsync.json),
 [C19](../evidence/audio-shutdown.json), [C20](../evidence/presentation-lifecycle.json).
