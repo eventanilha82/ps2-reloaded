@@ -12,7 +12,7 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New Game works | New/Load work |
-| Gameplay | Ship/hold; first Hydra and QTE completed in checkpoint replay (Mortal) | Two Colossus encounters and route to Eastern Ramparts entrance |
+| Gameplay | Ship/hold; first Hydra/QTE and initial beam segment through the transverse turn in checkpoint replay (Mortal) | Two Colossus encounters and route to Eastern Ramparts entrance |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
@@ -30,6 +30,7 @@ still require their own validation.
 
 Selected evidence: [GoW I](../evidence/gow1-shared-runtime.json),
 [GoW I progression and current frontier](../evidence/gow1-progression.json),
+[native beam replay](../evidence/gow1-beam-replay.json),
 [qualitative PCSX2 control](../evidence/gow1-reference-control.json),
 [GoW II/saves](../evidence/gow2-save-cycle.json), [presentation](../evidence/gs-vsync.json).
 Method: [differential testing](differential-testing.md).
