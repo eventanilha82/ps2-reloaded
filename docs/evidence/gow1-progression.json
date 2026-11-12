@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-11",
+  "date": "2026-11-12",
   "game_id": "gow1",
   "boot_id": "SCUS_973.99",
   "host_os": "macos",
@@ -13,7 +13,7 @@
   "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
   "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
   "revision_status": "fingerprinted-unverified",
-  "scope": "Opening ship and hold progression; first Hydra encounter and its original button sequence.",
+  "scope": "Opening ship/hold, first Hydra/QTE, complete hold beam route and prisoner interaction on the exterior walkway.",
   "game_logic_changes_in_this_batch": false,
   "runtime_code_changes_in_this_batch": false,
   "exploration": {
@@ -24,7 +24,9 @@
       "Hatch opened by R2; hold and barracks reached",
       "Wooden barrier destroyed by ordinary attacks",
       "First Hydra damaged and its four Triangle prompts completed",
-      "Hydra leaves the room; boss bar empty and health orbs received"
+      "Hydra leaves the room; boss bar empty and health orbs received",
+      "Beam gap crossed by ordinary double jump; remaining beams and portside exit completed",
+      "Prisoner R2 interaction and Cross dialogue prompts completed; gameplay resumes on the exterior walkway"
     ]
   },
   "continuous_qte_control": {
@@ -66,20 +68,21 @@
   },
   "frontier": {
     "updated": "2026-11-12",
-    "location": "Broken transverse beam leading to the next gap in the hold after the first Hydra",
-    "scripted_traversal_complete": false,
-    "observed": "Initial beam segment and transverse turn reached in a continuous replay; complete hold crossing remains open.",
+    "location": "Exterior walkway after the prisoner dialogue; staircase and following encounter pending",
+    "scripted_traversal_complete": true,
+    "observed": "Continuous replay from frame 37100 through 42220 reaches the exterior walkway, completes the prisoner dialogue and returns to gameplay.",
     "native_replay_evidence": "gow1-beam-replay.json",
-    "root_cause": "Unassigned: direction/landing alignment on the remaining route versus runtime behavior requires a matched control.",
+    "root_cause": "No runtime or game-code change was required for the accepted traversal; independent route/state comparison remains incomplete.",
     "reference": {
       "application": "Already installed PCSX2 v2.8.2",
       "execution_private_and_bounded": true,
       "comparison_complete": false,
       "qualitative_observation_complete": true,
       "evidence": "gow1-reference-control.json",
-      "observed": "First Hydra and four Triangle prompts completed; beam balancing, falls, hangs and Cross recovery observed. Full crossing remains open.",
+      "observed": "First Hydra/QTE, beam balancing/recovery and double-jump landing on the left longitudinal beam observed. Complete reference hold exit remains open.",
       "reference_process_reaped": true
-    }
+    },
+    "scripted_traversal_scope": "Hold beam route and portside exit, not the full level or campaign"
   },
   "persistence": {
     "actual_game_save_load": false,

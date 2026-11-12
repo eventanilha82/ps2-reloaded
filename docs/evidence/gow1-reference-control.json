@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-11",
+  "date": "2026-11-12",
   "game_id": "gow1",
   "boot_id": "SCUS_973.99",
   "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
@@ -14,27 +14,29 @@
     "executable_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
     "renderer": "Software",
     "internal_scale": 1,
-    "capture_dimensions": [
-      512,
-      448
-    ],
     "difficulty": "Mortal (Easy)",
     "private_profile": true,
-    "cheats_widescreen_and_no_interlacing_patches_enabled": false
+    "cheats_widescreen_and_no_interlacing_patches_enabled": false,
+    "raw_scanout_capture_dimensions": [
+      512,
+      448
+    ]
   },
   "procedure": {
-    "input": "Manual keyboard; analog directions separate from D-pad in the private reference profile",
+    "input": "Keyboard and existing PCSX2 input-recording playback with private pad-data files; analog directions separate from D-pad",
     "emulator_pauses_between_commands": true,
     "first_process": "New Game through the opening and first Hydra; one ordinary game death/restart, no emulator snapshot loads",
     "second_process": "One private Hydra-victory snapshot load, followed by beam exploration",
     "runtime_or_game_code_changes": false,
     "audio_listening": false,
-    "performance_benchmark": false
+    "performance_benchmark": false,
+    "additional_process": "Private beam seed with keyboard exploration and input-recording segments; double-jump landing observed"
   },
   "observations": [
     "Opening waves, hatch, hold/barracks and wooden barrier completed",
     "First Hydra defeated with four original Triangle prompts",
-    "Beam balancing, falls, ledge hangs and Cross recovery observed"
+    "Beam balancing, falls, ledge hangs and Cross recovery observed",
+    "First beam transverse turn and double-jump landing on the left longitudinal beam; standing movement after landing observed"
   ],
   "processes": [
     {
@@ -55,6 +57,16 @@
       "returncode": 0,
       "supervisor_stop": "requested stop",
       "wall_seconds_including_pauses": 314.9241192499758,
+      "reaped": true
+    },
+    {
+      "private_directory": ".work/m5-gow1-save/2026-11-12/reference-route-by6td8s9",
+      "process_record_sha256": "e7921e02b99a74de930e9016a5ad33b90d37d0615541f0e833f5c15a99965c03",
+      "result_record_sha256": "23df1f8b5ef342fad854ce991a7bfaeba484bd6991bbae9767af7a1fed0ba95a",
+      "uses_machine_snapshots": true,
+      "returncode": 0,
+      "supervisor_stop": "requested stop",
+      "wall_seconds_including_pauses": 872.9103715420351,
       "reaped": true
     }
   ],
@@ -94,6 +106,16 @@
         448
       ],
       "observation": "Standing on the first beam after Cross recovery"
+    },
+    {
+      "private_file": ".work/m5-gow1-save/2026-11-12/reference-gap-landed.png",
+      "sha256": "f3a8f70132c28fd65d10442ab9d5b32f99d3715fcf0fc0589bb22eeb1aaf1cd5",
+      "dimensions": [
+        640,
+        480
+      ],
+      "source": "Screenshot.png embedded in the private PCSX2 machine snapshot; not a raw scanout capture",
+      "observation": "Double jump lands on the left longitudinal beam"
     }
   ],
   "machine_snapshots": [
@@ -110,19 +132,27 @@
       "sha256": "acdc03eccdd22ee46813e6f1d102fa06bbb52fa16be6e8c8c693e6d3efe6e8f0",
       "milestone": "recovered onto first beam; crossing not completed",
       "actual_memory_card_save": false
+    },
+    {
+      "private_file": ".work/m5-gow1-save/2026-11-12/reference-gap-landed.p2s",
+      "bytes": 16876604,
+      "sha256": "b84083729f8533f7fa4e05b47439642db731a7bfaa687f5a7b4b9fe7891d0750",
+      "milestone": "Double-jump landing on the left longitudinal beam; full hold exit not completed in the reference",
+      "actual_memory_card_save": false
     }
   ],
   "comparison": {
-    "native_evidence": "gow1-progression.json",
+    "native_evidence": "gow1-beam-replay.json",
     "method": "Qualitative behavior observation across different checkpoints and input schedules",
     "shared_observations": [
       "First Hydra and four Triangle prompts complete",
-      "Beam balancing, falls, ledge hang and Cross recovery occur"
+      "Beam balancing, falls, ledge hang and Cross recovery occur",
+      "Double jump from the broken transverse arm lands on the left longitudinal beam"
     ],
     "matched_frame_or_state_comparison": false,
     "complete_beam_crossing": false,
     "runtime_defect_established": false,
-    "root_cause": "Unassigned: direction/camera alignment and runtime behavior have not been isolated by a matched control"
+    "root_cause": "No runtime defect is established by this qualitative control; the native gap jump succeeds with the corresponding input sequence."
   },
   "persistence": {
     "actual_gow1_save_load": false,
@@ -133,7 +163,61 @@
   "limits": [
     "Manual observation with emulator pauses does not measure command latency, real-time input timing or continuous interactive speed.",
     "No independent EE/FPU/memory/timing, pixel-fidelity, audio or AV-sync acceptance follows from this run.",
-    "Beam crossing, real GoW I memory-card saves and complete campaign acceptance remain open.",
+    "Complete reference hold exit, real GoW I memory-card saves and complete campaign acceptance remain open.",
     "Commercial inputs, images, machine snapshots, cards and raw process records remain private."
-  ]
+  ],
+  "jump_recording_control": {
+    "feature": "Existing PCSX2 v2.8.2 input-recording playback",
+    "format_source": "https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/Recording/InputRecordingFile.cpp",
+    "segment_count": 2,
+    "intermediate_snapshot_boundaries": 1,
+    "recordings": [
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-12/movie-11-gap-jump-start.p2m2",
+        "sha256": "0b4be07fadc3a476c57a2db5c68bf2c57b3845d267c1e03fdfa1eeae86618c8d",
+        "seed_sha256": "a47482c8eba47a969f30bbec41b5fa0667f08786e97c61d66e3f2abcead5e48c",
+        "frames": 30,
+        "segments": [
+          {
+            "frames": 5
+          },
+          {
+            "frames": 12,
+            "lx": 0,
+            "ly": 100,
+            "cross": true
+          },
+          {
+            "frames": 13,
+            "lx": 0,
+            "ly": 100
+          }
+        ]
+      },
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-12/movie-13-gap-double-jump.p2m2",
+        "sha256": "a57be6f0edf215f50e5426c31ac14ce7541e4d018e649962eaa76848f70e79cc",
+        "seed_sha256": "a96474afb15b9bf2516714cd9e011ce78db5db499c30880416670b602419ca8c",
+        "frames": 52,
+        "segments": [
+          {
+            "frames": 12,
+            "lx": 0,
+            "ly": 80,
+            "cross": true
+          },
+          {
+            "frames": 20,
+            "lx": 0,
+            "ly": 80
+          },
+          {
+            "frames": 20
+          }
+        ]
+      }
+    ],
+    "native_evidence": "gow1-beam-replay.json",
+    "matched_guest_frames_or_states": false
+  }
 }
