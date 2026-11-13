@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-12",
+  "date": "2026-11-13",
   "game_id": "gow1",
   "boot_id": "SCUS_973.99",
   "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
@@ -30,13 +30,15 @@
     "runtime_or_game_code_changes": false,
     "audio_listening": false,
     "performance_benchmark": false,
-    "additional_process": "Private beam seed with keyboard exploration and input-recording segments; double-jump landing observed"
+    "additional_process": "Private beam seeds with keyboard exploration and input-recording segments; complete beam route, portside exit, prisoner dialogue and stair landing observed across snapshot loads"
   },
   "observations": [
     "Opening waves, hatch, hold/barracks and wooden barrier completed",
     "First Hydra defeated with four original Triangle prompts",
     "Beam balancing, falls, ledge hangs and Cross recovery observed",
-    "First beam transverse turn and double-jump landing on the left longitudinal beam; standing movement after landing observed"
+    "First beam transverse turn and double-jump landing on the left longitudinal beam; standing movement after landing observed",
+    "Remaining hold beams crossed; final floor checkpoint stayed stable for 120 neutral input-recording frames",
+    "Portside hold exit, prisoner dialogue and stair landing reached using ordinary game controls"
   ],
   "processes": [
     {
@@ -67,6 +69,26 @@
       "returncode": 0,
       "supervisor_stop": "requested stop",
       "wall_seconds_including_pauses": 872.9103715420351,
+      "reaped": true
+    },
+    {
+      "private_directory": ".work/m5-gow1-save/2026-11-13/reference-route-i2_yj36h",
+      "process_record_sha256": "fa2e7f81cf7b4e44c63d9eed7cdfd93b95fa0848f1e54db6c95166d41f6604f5",
+      "result_record_sha256": "b9c0644e429473660e9c18f4e9d3bd24bb40aca5c20187df271885a7a6e6b507",
+      "uses_machine_snapshots": true,
+      "returncode": 0,
+      "supervisor_stop": "requested stop",
+      "wall_seconds_including_pauses": 1163.7128977919929,
+      "reaped": true
+    },
+    {
+      "private_directory": ".work/m5-gow1-save/2026-11-13/reference-route-c65imvf9",
+      "process_record_sha256": "1577e8514d27bcc917d12e9e5db5bdd9a312e4bf3891a0b89480cedb157253ea",
+      "result_record_sha256": "7aabe1ccc0412d2a936e5279ebf639e01c6643f8105c2ffc5033587e2a9efbcb",
+      "uses_machine_snapshots": true,
+      "returncode": 0,
+      "supervisor_stop": "supervisor deadline",
+      "wall_seconds_including_pauses": 1200.3339983749902,
       "reaped": true
     }
   ],
@@ -116,6 +138,16 @@
       ],
       "source": "Screenshot.png embedded in the private PCSX2 machine snapshot; not a raw scanout capture",
       "observation": "Double jump lands on the left longitudinal beam"
+    },
+    {
+      "private_file": ".work/m5-gow1-save/2026-11-13/reference-hold-platform.png",
+      "sha256": "f1894080dbdf0c7533fff1d3b53e54b4aa43c4cc202a4fa54247b947e292f4a7",
+      "dimensions": [
+        640,
+        480
+      ],
+      "source": "Screenshot.png embedded in the private PCSX2 machine snapshot; not a raw scanout capture",
+      "observation": "Kratos standing on the hold floor beside barrels after the complete beam route"
     }
   ],
   "machine_snapshots": [
@@ -139,6 +171,45 @@
       "sha256": "b84083729f8533f7fa4e05b47439642db731a7bfaa687f5a7b4b9fe7891d0750",
       "milestone": "Double-jump landing on the left longitudinal beam; full hold exit not completed in the reference",
       "actual_memory_card_save": false
+    },
+    {
+      "private_file": ".work/m5-gow1-save/2026-11-13/reference-transverse-recovered.p2s",
+      "bytes": 16667391,
+      "sha256": "ddda164eb20fd9b70f15cc4892bd71ba9d35ea16ec742f30a83d50fb91372962",
+      "milestone": "first long beam advanced; recovered onto transverse beam and landed standing, before crossing it",
+      "actual_memory_card_save": false
+    },
+    {
+      "private_file": ".work/m5-gow1-save/2026-11-13/reference-final-junction-stable.p2s",
+      "bytes": 17045267,
+      "sha256": "6bbdd79ffe0d35c3e86850ce64365519f3dfacb1680580d85ca2154851dab84a",
+      "milestone": "stable approach to final beam junction after transverse crossing; final beam pending",
+      "actual_memory_card_save": false,
+      "neutral_stability_frames": 120
+    },
+    {
+      "private_file": ".work/m5-gow1-save/2026-11-13/reference-final-beam-start.p2s",
+      "bytes": 17085908,
+      "sha256": "b2b9f34ddb2a5411ff2142d132afd96893355cb7f0fe8bbbb7d5b5ffdde0fb57",
+      "milestone": "standing at the junction with the final longitudinal beam; crossing pending",
+      "actual_memory_card_save": false,
+      "neutral_stability_frames": 120
+    },
+    {
+      "private_file": ".work/m5-gow1-save/2026-11-13/reference-final-beam-mid.p2s",
+      "bytes": 17049116,
+      "sha256": "44341b56315d17a7cd1d5713b5144f61d2e1ff8c3d9c83192f74108a7c4b7424",
+      "milestone": "advanced on the final longitudinal beam; platform not yet reached",
+      "actual_memory_card_save": false,
+      "neutral_stability_frames": 120
+    },
+    {
+      "private_file": ".work/m5-gow1-save/2026-11-13/reference-hold-platform.p2s",
+      "bytes": 16788228,
+      "sha256": "525e4103335bd3875c83e57f3bcf4c8c78387e856155ac97f9347da3c3d45419",
+      "milestone": "all hold beams crossed; standing on the hold floor beside barrels before portside exit",
+      "actual_memory_card_save": false,
+      "neutral_stability_frames": 120
     }
   ],
   "comparison": {
@@ -147,12 +218,17 @@
     "shared_observations": [
       "First Hydra and four Triangle prompts complete",
       "Beam balancing, falls, ledge hang and Cross recovery occur",
-      "Double jump from the broken transverse arm lands on the left longitudinal beam"
+      "Double jump from the broken transverse arm lands on the left longitudinal beam",
+      "Complete hold beam route and portside exit; prisoner dialogue followed by the stairs"
     ],
     "matched_frame_or_state_comparison": false,
-    "complete_beam_crossing": false,
+    "complete_beam_crossing": true,
     "runtime_defect_established": false,
-    "root_cause": "No runtime defect is established by this qualitative control; the native gap jump succeeds with the corresponding input sequence."
+    "root_cause": "No runtime defect is established by this qualitative control. Native and reference runs reach the hold exit and prisoner/stairs route using their own input schedules; the deck arena comparison remains open.",
+    "complete_reference_hold_exit": true,
+    "reference_prisoner_dialogue_completed": true,
+    "reference_stairs_reached": true,
+    "native_deck_evidence": "gow1-deck-replay.json"
   },
   "persistence": {
     "actual_gow1_save_load": false,
@@ -163,8 +239,10 @@
   "limits": [
     "Manual observation with emulator pauses does not measure command latency, real-time input timing or continuous interactive speed.",
     "No independent EE/FPU/memory/timing, pixel-fidelity, audio or AV-sync acceptance follows from this run.",
-    "Complete reference hold exit, real GoW I memory-card saves and complete campaign acceptance remain open.",
-    "Commercial inputs, images, machine snapshots, cards and raw process records remain private."
+    "Reference deck/second Hydra comparison, real GoW I memory-card saves and complete campaign acceptance remain open.",
+    "Commercial inputs, images, machine snapshots, cards and raw process records remain private.",
+    "Selected successful recordings include snapshot boundaries and keyboard recovery; they are not a continuous reference replay or a timing comparison.",
+    "Prisoner dialogue and the stair landing were observed after the saved hold-floor checkpoint; no matching native/reference frame capture was made there."
   ],
   "jump_recording_control": {
     "feature": "Existing PCSX2 v2.8.2 input-recording playback",
@@ -218,6 +296,131 @@
       }
     ],
     "native_evidence": "gow1-beam-replay.json",
+    "matched_guest_frames_or_states": false
+  },
+  "beam_traversal_control": {
+    "feature": "Existing PCSX2 v2.8.2 input-recording playback",
+    "format_source": "https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/Recording/InputRecordingFile.cpp",
+    "recordings": [
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-beam-013.p2m2",
+        "sha256": "b281d623eb3d4e48f9d0a5cbbace5e725ca5e09ef6833a8ae1fab26e8bb2a65f",
+        "seed_sha256": "b84083729f8533f7fa4e05b47439642db731a7bfaa687f5a7b4b9fe7891d0750",
+        "frames": 418,
+        "segments": [
+          {
+            "frames": 60
+          },
+          {
+            "frames": 250,
+            "lx": 140,
+            "ly": 48
+          },
+          {
+            "frames": 3
+          },
+          {
+            "frames": 80,
+            "lx": 208
+          },
+          {
+            "frames": 25
+          }
+        ],
+        "declared_playback_bytes_match_spec": true,
+        "trailing_records_outside_declared_playback": 1
+      },
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-beam-029.p2m2",
+        "sha256": "4f822aff478a377367d90b5f6aff3b7708d633515ca5a23a354f4446171d10d7",
+        "seed_sha256": "ddda164eb20fd9b70f15cc4892bd71ba9d35ea16ec742f30a83d50fb91372962",
+        "frames": 260,
+        "segments": [
+          {
+            "frames": 30
+          },
+          {
+            "frames": 110,
+            "lx": 208,
+            "ly": 128
+          },
+          {
+            "frames": 120
+          }
+        ],
+        "declared_playback_bytes_match_spec": true,
+        "trailing_records_outside_declared_playback": 1
+      },
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-beam-031.p2m2",
+        "sha256": "19ab8886528419e68b23bb148b160ad03292a1fdfe2b55f092255d72c262c908",
+        "seed_sha256": "6bbdd79ffe0d35c3e86850ce64365519f3dfacb1680580d85ca2154851dab84a",
+        "frames": 160,
+        "segments": [
+          {
+            "frames": 10
+          },
+          {
+            "frames": 30,
+            "lx": 208,
+            "ly": 128
+          },
+          {
+            "frames": 120
+          }
+        ],
+        "declared_playback_bytes_match_spec": true,
+        "trailing_records_outside_declared_playback": 1
+      },
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-beam-035.p2m2",
+        "sha256": "e6b472e8086a95b09da35d1699f22e8fe363841ebdaa0c5132ec01ffb355154e",
+        "seed_sha256": "b2b9f34ddb2a5411ff2142d132afd96893355cb7f0fe8bbbb7d5b5ffdde0fb57",
+        "frames": 250,
+        "segments": [
+          {
+            "frames": 10
+          },
+          {
+            "frames": 120,
+            "lx": 148,
+            "ly": 48
+          },
+          {
+            "frames": 120
+          }
+        ],
+        "declared_playback_bytes_match_spec": true,
+        "trailing_records_outside_declared_playback": 1
+      },
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-beam-039.p2m2",
+        "sha256": "82ae6713a5473a689460b7ac40b4fcaf7eea32cb1df39c95de9cdb8e4fd9d315",
+        "seed_sha256": "44341b56315d17a7cd1d5713b5144f61d2e1ff8c3d9c83192f74108a7c4b7424",
+        "frames": 430,
+        "segments": [
+          {
+            "frames": 10
+          },
+          {
+            "frames": 300,
+            "lx": 128,
+            "ly": 48
+          },
+          {
+            "frames": 120
+          }
+        ],
+        "declared_playback_bytes_match_spec": true,
+        "trailing_records_outside_declared_playback": 1
+      }
+    ],
+    "scope": "Selected successful beam recordings across private machine snapshots; keyboard Cross recovery and landing between recordings 013 and 029; ordinary keyboard route from hold floor through prisoner dialogue to stair landing",
+    "continuous_reference_replay": false,
+    "final_floor_neutral_frames": 120,
+    "latest_preserved_snapshot_sha256": "525e4103335bd3875c83e57f3bcf4c8c78387e856155ac97f9347da3c3d45419",
+    "latest_preserved_snapshot_milestone": "hold floor; prisoner dialogue and stair landing were observed afterwards but not snapshotted",
+    "termination": "Second process reached supervisor deadline after the interface reported that the Mac was locked; child reaped",
     "matched_guest_frames_or_states": false
   }
 }

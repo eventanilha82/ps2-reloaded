@@ -12,7 +12,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
 | Progressão GoW I | Primeira Hydra/QTE, vigas, prisioneiro, escada e convés com as duas portas/baús, desde checkpoints; segunda Hydra pendente |
 | Replay GoW I | Prisioneiro até o convés: 11.860 frames sem loads intermediários; snapshot final inteiro e 37 capturas iguais aos 28 segmentos |
-| Referência GoW I | PCSX2 2.8.2: Hydra/QTE, equilíbrio/recuperação e pouso após salto duplo observados; comparação qualitativa, sem equivalência de frames/estados |
+| Referência GoW I | PCSX2 2.8.2: Hydra/QTE, vigas completas, saída do porão, prisioneiro e escada observados; comparação qualitativa, sem equivalência de frames/estados; convés pendente |
 | GoW II | Dois encontros e saves reais no banho/Palácio; progressão até a entrada de Eastern Ramparts |
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
