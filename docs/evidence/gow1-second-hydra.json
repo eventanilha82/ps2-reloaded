@@ -273,7 +273,7 @@
     "Whole-state/capture equality compares the same runtime and generated code, not an independent PS2 implementation.",
     "PCSX2 reached the second Hydra introduction; its fight was not completed and no native/reference state or pixel equality is claimed.",
     "No runtime defect was established for the former deck frontier; original light attacks and movement progressed both implementations.",
-    "Actual GoW I save/load, independent EE/FPU/memory/timing checks, physical input and campaign acceptance remain open.",
+    "This Hydra proof does not evaluate real save/load; see gow1-save-cycle.json for subsequent native persistence validation. Independent EE/FPU/memory/timing checks, physical input and campaign acceptance remain open.",
     "Headless captures with dummy audio do not validate listening quality, AV sync or sustained interactive speed.",
     "Commercial inputs, generated code, raw states, cards, recordings, captures and logs remain private."
   ]

@@ -1,0 +1,336 @@
+{
+  "date": "2026-11-13",
+  "game_id": "gow1",
+  "boot_id": "SCUS_973.99",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "internal_scale": 1,
+  "difficulty": "Mortal (Easy)",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "revision_status": "fingerprinted-unverified",
+  "kind": "Original-game save, overwrite and fresh-process menu-load validation",
+  "scope": "Shipwrecked Vessel, first save altar on the archer ship; logical slot 1 only",
+  "identity_source": "Build receipt; native probes verify the runner hash; normal launcher reverified ISO/ELF/runner hashes and host architecture in this batch",
+  "runtime_or_game_code_changes": false,
+  "navigation": {
+    "method": "Original --press/--axis pad controls through private development checkpoints",
+    "second_hydra_evidence": "gow1-second-hydra.json",
+    "post_hydra_swim_net_and_undead_deck": true,
+    "long_beam_and_branch": true,
+    "double_jump_landed_inside_adjacent_ship": true,
+    "archer_introduction_completed": true,
+    "private_route_manifest": ".work/m5-gow1-save/post-hydra-route-frontier.json",
+    "route_manifest_sha256": "20c2b67e5959b4e36a5655fe9b0da88a5969977e1e715aa60654cbf1b10cfe61",
+    "checkpoint_segments_through_first_save": 43,
+    "loaded_seed_frame": 65340,
+    "saved_endpoint_frame": 84540,
+    "continuous_replay_verified_for_this_extension": false,
+    "uninterrupted_cold_boot_playthrough": false
+  },
+  "save": {
+    "save_title": "Shipwrecked Vessel",
+    "logical_slot": 1,
+    "created_by_original_game": true,
+    "formatted_by_original_game": true,
+    "save_complete_observed": true,
+    "game_time": "0:19:47",
+    "private_card": ".work/m5-gow1-save/2026-11-13/isolated-card.ps2",
+    "card_bytes": 8650752,
+    "card_sha256": "fd135d025028ee6f3cf771c1ece333a388222853089e38a97bfd2d42d63246a8",
+    "whole_file_commits_during_format_and_first_save": 2,
+    "format_confirmation": "Empty isolated card reported unformatted; original Yes selection and Cross confirmation",
+    "process": {
+      "private_directory": ".work/m5-gow1-save/m5-gow1-card-format-056-1794609839540487000",
+      "process_record_sha256": "6cb49bb6e4238e2b4fb4711d748d84bc750f6da2c9a7e17b4a3fd8a887db5c55",
+      "result_record_sha256": "40cfb3d340ef2ae80c9e9707e946b22b1486f226522ebac6983b80cdb0f13af3",
+      "loaded_runtime_snapshot": true,
+      "requested_run_frames": 1201,
+      "saved_frame": 84540,
+      "halt": "[ee] stopped after 84541 frames, 415539616019 cycles: frame limit reached",
+      "returncode": 0,
+      "supervisor_stop": "runner exit",
+      "reaped": true,
+      "metal": true,
+      "window": false,
+      "presses": [
+        "83350:up:6",
+        "83380:cross:12"
+      ]
+    },
+    "captures": [
+      {
+        "frame": 84360,
+        "private_file": ".work/m5-gow1-save/m5-gow1-card-format-056-1794609839540487000/shots/frame_84360.ppm",
+        "sha256": "f0c40ba643da8a85a4aeef99acdc233e71bf53f3541b2828f3a052f77dcd10e0"
+      },
+      {
+        "frame": 84480,
+        "private_file": ".work/m5-gow1-save/m5-gow1-card-format-056-1794609839540487000/shots/frame_84480.ppm",
+        "sha256": "dc4608d37feb1933219964e965078399e0fda4fdb4ab1c3c5f1e6da8b5e7976f"
+      }
+    ]
+  },
+  "initial_cold_load": {
+    "new_process": true,
+    "loaded_runtime_snapshot": false,
+    "intermediate_snapshot_loads": 0,
+    "original_load_menu_observed": true,
+    "original_slot_menu_observed": true,
+    "load_complete_observed": true,
+    "gameplay_resumed": true,
+    "save_title": "Shipwrecked Vessel",
+    "logical_slot": 1,
+    "game_time": "0:19:47",
+    "card_sha256_before": "fd135d025028ee6f3cf771c1ece333a388222853089e38a97bfd2d42d63246a8",
+    "card_sha256_after": "fd135d025028ee6f3cf771c1ece333a388222853089e38a97bfd2d42d63246a8",
+    "card_unchanged_by_load": true,
+    "process": {
+      "private_directory": ".work/m5-gow1-save/m5-gow1-cold-load-057-1794609902272232000",
+      "process_record_sha256": "c5f183bb48585fdfa76c051a2fb1b1ef0c8ced4c0af167ad54006b174ab7d1a9",
+      "result_record_sha256": "66630c8a02336510c9c02220a71390f4314f2fa4b14b1f3a2b1b015ec51e16c3",
+      "loaded_runtime_snapshot": false,
+      "requested_run_frames": 2401,
+      "saved_frame": 2400,
+      "halt": "[ee] stopped after 2401 frames, 11804359556 cycles: frame limit reached",
+      "returncode": 0,
+      "supervisor_stop": "runner exit",
+      "reaped": true,
+      "metal": true,
+      "window": false,
+      "presses": [
+        "300:start:6",
+        "600:down:6",
+        "900:cross:12",
+        "1200:cross:12",
+        "1500:cross:12"
+      ]
+    },
+    "captures": [
+      {
+        "frame": 750,
+        "private_file": ".work/m5-gow1-save/m5-gow1-cold-load-057-1794609902272232000/shots/frame_00750.ppm",
+        "sha256": "086e611b87269e21300673a3ca9b33b665a370c95a9258fe2d874a2da8aa880d"
+      },
+      {
+        "frame": 1200,
+        "private_file": ".work/m5-gow1-save/m5-gow1-cold-load-057-1794609902272232000/shots/frame_01200.ppm",
+        "sha256": "af0a29b97e6c18d97334ee86fd594bfdf78fdc06ffa93da0a2e967207b03d973"
+      },
+      {
+        "frame": 1350,
+        "private_file": ".work/m5-gow1-save/m5-gow1-cold-load-057-1794609902272232000/shots/frame_01350.ppm",
+        "sha256": "c1c1f23a7a2e6b38f9d7ce9fab035afc3d1d754fb867281d433f613703373753"
+      },
+      {
+        "frame": 2400,
+        "private_file": ".work/m5-gow1-save/m5-gow1-cold-load-057-1794609902272232000/shots/frame_02400.ppm",
+        "sha256": "04b2f9f4fa69a5567241de7af9207af1fdaf52a244211c9c05358b52e883c42b"
+      }
+    ]
+  },
+  "overwrite": {
+    "isolated_copy": true,
+    "first_save_original_preserved": true,
+    "logical_slot": 1,
+    "existing_slot_selected": true,
+    "overwrite_confirmation_observed": true,
+    "save_complete_observed": true,
+    "whole_file_commits": 1,
+    "game_time_before": "0:19:47",
+    "game_time_after": "0:19:58",
+    "card_sha256_before": "fd135d025028ee6f3cf771c1ece333a388222853089e38a97bfd2d42d63246a8",
+    "card_sha256_after": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+    "card_bytes": 8650752,
+    "processes": [
+      {
+        "private_directory": ".work/m5-gow1-save/m5-gow1-overwrite-058-1794609972497345000",
+        "process_record_sha256": "e9a099926e8372094369203cec81b6a6f1a1961c3a26029a8e43a8205a01c9eb",
+        "result_record_sha256": "24a4eb4ea44295d41466ee949e6bbf9e2d2f0ba73d95ffcaa8b817e3e0bacf37",
+        "loaded_runtime_snapshot": true,
+        "requested_run_frames": 1201,
+        "saved_frame": 3600,
+        "halt": "[ee] stopped after 3601 frames, 17702604321 cycles: frame limit reached",
+        "returncode": 0,
+        "supervisor_stop": "runner exit",
+        "reaped": true,
+        "metal": true,
+        "window": false,
+        "presses": [
+          "2410:r2:12",
+          "2700:cross:12"
+        ]
+      },
+      {
+        "private_directory": ".work/m5-gow1-save/m5-gow1-overwrite-select-059-1794610028619565000",
+        "process_record_sha256": "36ac2f4df82c96bdbb4543090b513081309ef3df3022c45187820d5974ca8cfd",
+        "result_record_sha256": "37104e2a5397258d6624745685200ca734ca51139d5a1136682199212d62892d",
+        "loaded_runtime_snapshot": true,
+        "requested_run_frames": 601,
+        "saved_frame": 4200,
+        "halt": "[ee] stopped after 4201 frames, 20651726735 cycles: frame limit reached",
+        "returncode": 0,
+        "supervisor_stop": "runner exit",
+        "reaped": true,
+        "metal": true,
+        "window": false,
+        "presses": [
+          "3610:cross:12"
+        ]
+      },
+      {
+        "private_directory": ".work/m5-gow1-save/m5-gow1-overwrite-confirm-060-1794610072648767000",
+        "process_record_sha256": "62806abb197e0754d1eecef2d10a6d5bd1709009f29a3fa0aa7b886b31073fdb",
+        "result_record_sha256": "0481a3e6d6b53e0985f141502dc8d4a22dfdec1c399b47edc4f28c4c4af5a014",
+        "loaded_runtime_snapshot": true,
+        "requested_run_frames": 601,
+        "saved_frame": 4800,
+        "halt": "[ee] stopped after 4801 frames, 23600849125 cycles: frame limit reached",
+        "returncode": 0,
+        "supervisor_stop": "runner exit",
+        "reaped": true,
+        "metal": true,
+        "window": false,
+        "presses": [
+          "4210:up:6",
+          "4240:cross:12"
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "frame": 3600,
+        "private_file": ".work/m5-gow1-save/m5-gow1-overwrite-058-1794609972497345000/shots/frame_03600.ppm",
+        "sha256": "65dd7f7e9346ef5241b7a5a05a8492e435825f3607c31e5ce349f3a33127e52d"
+      },
+      {
+        "frame": 4200,
+        "private_file": ".work/m5-gow1-save/m5-gow1-overwrite-select-059-1794610028619565000/shots/frame_04200.ppm",
+        "sha256": "3eedcd7f8ab264d3dd6da4dc14133d17c96fa2f1e90b50ddbbb5b1c0f97a8fde"
+      },
+      {
+        "frame": 4800,
+        "private_file": ".work/m5-gow1-save/m5-gow1-overwrite-confirm-060-1794610072648767000/shots/frame_04800.ppm",
+        "sha256": "047d50c252f3bd69048085a3ed593d4bebee15bc6a5ab479dc648a519b228841"
+      }
+    ]
+  },
+  "overwritten_cold_load": {
+    "new_process": true,
+    "loaded_runtime_snapshot": false,
+    "intermediate_snapshot_loads": 0,
+    "original_load_menu_observed": true,
+    "original_slot_menu_observed": true,
+    "load_complete_observed": true,
+    "gameplay_resumed": true,
+    "save_title": "Shipwrecked Vessel",
+    "logical_slot": 1,
+    "game_time": "0:19:58",
+    "card_sha256_before": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+    "card_sha256_after": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+    "card_unchanged_by_load": true,
+    "process": {
+      "private_directory": ".work/m5-gow1-save/m5-gow1-overwrite-cold-load-061-1794610092150825000",
+      "process_record_sha256": "1372d6876d336b5c205157092f1bcae30707cebe38def61bac073f371a4d64fe",
+      "result_record_sha256": "590c68f978f29e06c687399c4fb3a4abe6e6a10e6a063adf872de42a1ce752d2",
+      "loaded_runtime_snapshot": false,
+      "requested_run_frames": 2401,
+      "saved_frame": 2400,
+      "halt": "[ee] stopped after 2401 frames, 11804359341 cycles: frame limit reached",
+      "returncode": 0,
+      "supervisor_stop": "runner exit",
+      "reaped": true,
+      "metal": true,
+      "window": false,
+      "presses": [
+        "300:start:6",
+        "600:down:6",
+        "900:cross:12",
+        "1200:cross:12",
+        "1500:cross:12"
+      ]
+    },
+    "captures": [
+      {
+        "frame": 750,
+        "private_file": ".work/m5-gow1-save/m5-gow1-overwrite-cold-load-061-1794610092150825000/shots/frame_00750.ppm",
+        "sha256": "3a57230d969786160a3fa44a953735abb2255e3a8c59518d155fd5c8f1479ff7"
+      },
+      {
+        "frame": 1200,
+        "private_file": ".work/m5-gow1-save/m5-gow1-overwrite-cold-load-061-1794610092150825000/shots/frame_01200.ppm",
+        "sha256": "74fec66826cbeab14f9aff718a23fcc77b0c74bac520218f1881377de416073c"
+      },
+      {
+        "frame": 1350,
+        "private_file": ".work/m5-gow1-save/m5-gow1-overwrite-cold-load-061-1794610092150825000/shots/frame_01350.ppm",
+        "sha256": "c1c1f23a7a2e6b38f9d7ce9fab035afc3d1d754fb867281d433f613703373753"
+      },
+      {
+        "frame": 2400,
+        "private_file": ".work/m5-gow1-save/m5-gow1-overwrite-cold-load-061-1794610092150825000/shots/frame_02400.ppm",
+        "sha256": "54ff5b8de8050316bb16476c2e75dd13e835b93bdd204be5fe40e98ca67349e0"
+      }
+    ]
+  },
+  "persistent_card": {
+    "private_path": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+    "previously_absent": true,
+    "exclusive_atomic_creation": true,
+    "existing_card_replaced": false,
+    "source_is_the_validated_overwritten_card": true,
+    "card_bytes": 8650752,
+    "card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+    "gow2_existing_card_unchanged": true,
+    "gow2_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+    "creation_record_sha256": "c08fce040619008a43a51aed4633a749e26b832ef4ecfe0f6bdb630877fdd1d1"
+  },
+  "normal_launcher": {
+    "command": "scripts/cargo.sh run --locked -p ps2-reloaded -- run gow1 --headless --frames 300 --timeout 120",
+    "returncode": 0,
+    "private_log": ".work/ps2recomp/logs/gow1-1794610244294868000.log",
+    "log_sha256": "a6e51095455bc7b1ed8b54462434f1b9174c3b7d5209b6e5b841d4f6af000d5f",
+    "console_sha256": "038dc0970afd6e2023f1c0d2c098945e563c40801508c3339225dd18443f4370",
+    "integrity_verified_before_launch": true,
+    "source_iso_elf_runner_hashes_verified": true,
+    "native_architecture_verified": true,
+    "metal": true,
+    "window": false,
+    "loaded_runtime_snapshot": false,
+    "selected_saved_game": false,
+    "halt": "[ee] stopped after 300 frames, 1477515324 cycles: frame limit reached",
+    "normal_card_unchanged": true,
+    "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+  },
+  "scope_limits": {
+    "save_points_validated": [
+      "Shipwrecked Vessel"
+    ],
+    "logical_slots_validated": [
+      1
+    ],
+    "multiple_logical_slots": false,
+    "other_save_points": false,
+    "pcsx2_card_interoperability": false,
+    "complete_filesystem_or_power_loss_validation": false,
+    "independent_ee_fpu_memory_timing": false,
+    "physical_replacement_controller": false,
+    "campaign_complete": false,
+    "audio_listening": false,
+    "av_sync": false,
+    "is_performance_benchmark": false
+  },
+  "limits": [
+    "Navigation to the save altar used private machine checkpoints and included ordinary falls/retries; it is not a certified uninterrupted cold-boot playthrough.",
+    "Both accepted load tests start in new processes with no machine snapshot and use the original Load/slot menus; both resume gameplay.",
+    "The normal-launcher 300-frame probe verifies the persistent card path and integrity checks; it does not select a save or certify gameplay.",
+    "One logical slot at one save point is covered; other slots/points, independent PCSX2 card interoperability and complete filesystem behavior remain open.",
+    "No game/runtime code changes, timing modifications or game-memory patches were used.",
+    "Dummy audio/headless captures do not validate listening, AV sync or sustained interactive speed.",
+    "Commercial inputs, generated code, card bytes, states, captures and raw logs remain private."
+  ]
+}

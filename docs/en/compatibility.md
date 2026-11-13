@@ -11,12 +11,12 @@ input identity, not complete compatibility.
 | Build | Compiled | Compiled |
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
-| Menu | New Game works | New/Load work |
-| Gameplay | First two Hydra encounters/QTEs and beam/prisoner/deck route, from checkpoints (Mortal); second Hydra defeated | Two Colossus encounters and route to Eastern Ramparts entrance |
+| Menu | New/Load work | New/Load work |
+| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel save, from checkpoints (Mortal); gameplay resumed through real menu load | Two Colossus encounters and route to Eastern Ramparts entrance |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
-| Saves | Actual game save/load cycle pending | Fresh-menu Bathhouse/Palace loads; overwrite/two slots in isolated cards |
+| Saves | Shipwrecked Vessel: formatting, save, overwrite and fresh-process menu loads; one slot, persistent card preserved | Fresh-menu Bathhouse/Palace loads; overwrite/two slots in isolated cards |
 | Timing | Independent comparison pending | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 
@@ -33,6 +33,7 @@ Selected evidence: [GoW I](../evidence/gow1-shared-runtime.json),
 [native beam replay](../evidence/gow1-beam-replay.json),
 [native deck replay](../evidence/gow1-deck-replay.json),
 [second Hydra and independent control](../evidence/gow1-second-hydra.json),
+[GoW I saves](../evidence/gow1-save-cycle.json),
 [qualitative PCSX2 control](../evidence/gow1-reference-control.json),
 [GoW II/saves](../evidence/gow2-save-cycle.json), [presentation](../evidence/gs-vsync.json).
 Method: [differential testing](differential-testing.md).

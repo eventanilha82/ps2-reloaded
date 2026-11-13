@@ -13,7 +13,7 @@
   "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
   "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
   "revision_status": "fingerprinted-unverified",
-  "scope": "Opening ship/hold, first Hydra/QTE, complete hold beam route, prisoner dialogue, stairs/corridor, harpy deck and second Hydra victory.",
+  "scope": "Opening ship/hold, first two Hydra encounters/QTEs, hold/deck/beam route and real Shipwrecked Vessel save, overwrite and fresh-process loads.",
   "game_logic_changes_in_this_batch": false,
   "runtime_code_changes_in_this_batch": false,
   "exploration": {
@@ -30,7 +30,11 @@
       "Staircase and upper landing reached; corridor wooden barrier destroyed by ordinary attacks",
       "Harpy deck reached; two lateral doors opened with repeated R2 and both red-orb chests opened",
       "Second Hydra emerges after ordinary light attacks and movement back to the deck center",
-      "Second Hydra defeated through ordinary combat and the Circle mouth QTE; deck hole opens"
+      "Second Hydra defeated through ordinary combat and the Circle mouth QTE; deck hole opens",
+      "Post-second-Hydra swimming, net climb, undead deck, long beam and branch completed; double jump lands inside adjacent ship",
+      "Original archer introduction completed; Shipwrecked Vessel save altar reached",
+      "Original game formatted an empty isolated card and displayed Save Complete",
+      "Existing logical slot 1 overwritten on a copy; both first and overwritten saves loaded from original menus in new processes without snapshots"
     ]
   },
   "continuous_qte_control": {
@@ -72,8 +76,8 @@
   },
   "frontier": {
     "updated": "2026-11-13",
-    "location": "Second Hydra defeated; deck hole open, before the real memory-card save point",
-    "observed": "Continuous replay from frame 51240 through 65340 reproduces the light-attack/deck-center route and second Hydra victory; whole final state and 117 common captures match nine segments.",
+    "location": "Shipwrecked Vessel save altar on the archer ship; gameplay resumed from real memory-card loads",
+    "observed": "First save and overwrite display Save Complete; separate new-process menu loads resume gameplay without snapshots. Slot 1 game time changes from 0:19:47 to 0:19:58; both load tests leave card hashes unchanged.",
     "native_replay_evidence": "gow1-second-hydra.json",
     "second_hydra_triggered_or_defeated": true,
     "progression_condition_resolved": true,
@@ -89,19 +93,33 @@
       "second_hydra_triggered": true,
       "second_hydra_defeated": false
     },
-    "scripted_traversal_scope": "Deck light attacks and movement, second Hydra combat and Circle mouth QTE; real game save/load pending"
+    "scripted_traversal_scope": "Second Hydra through swimming, net, undead deck, long beam/branch and archer introduction to the first real save altar; route is checkpoint-assisted",
+    "save_cycle_evidence": "gow1-save-cycle.json"
   },
   "persistence": {
-    "actual_game_save_load": false,
-    "test_card_created": false,
-    "gow1_normal_card_exists": false,
+    "actual_game_save_load": true,
+    "test_card_created": true,
+    "overwrite_on_isolated_copy": true,
+    "cold_load_without_runtime_snapshot": true,
+    "save_points_validated": [
+      "Shipwrecked Vessel"
+    ],
+    "logical_slots_validated": [
+      1
+    ],
+    "gow1_normal_card_exists": true,
+    "gow1_normal_card_previously_absent": true,
+    "gow1_normal_card_created_from_validated_copy": true,
+    "gow1_normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+    "existing_normal_card_replaced": false,
     "gow2_normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
-    "normal_cards_unchanged": true
+    "previously_existing_normal_cards_unchanged": true,
+    "evidence": "gow1-save-cycle.json"
   },
   "limits": [
     "This is checkpoint-assisted exploration; the complete route has not been certified as an uninterrupted cold-boot playthrough.",
     "The first and second Hydra command sequences were replayed without intermediate loads within their own intervals, starting from private machine snapshots rather than memory-card loads.",
-    "Real GoW I save/load, physical input, independent EE/FPU/memory/timing comparison and campaign acceptance remain open.",
+    "Other GoW I save slots/points and PCSX2 card interoperability, physical input, independent EE/FPU/memory/timing comparison and campaign acceptance remain open.",
     "Headless captures with dummy audio do not validate listening quality, AV sync or interactive speed.",
     "Commercial inputs, generated code, states, cards and images are not published."
   ],
