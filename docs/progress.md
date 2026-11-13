@@ -10,14 +10,14 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
-| Progressão GoW I | Primeira Hydra/QTE, vigas, prisioneiro, escada e convés com as duas portas/baús, desde checkpoints; segunda Hydra pendente |
-| Replay GoW I | Prisioneiro até o convés: 11.860 frames sem loads intermediários; snapshot final inteiro e 37 capturas iguais aos 28 segmentos |
-| Referência GoW I | PCSX2 2.8.2: Hydra/QTE, vigas completas, saída do porão, prisioneiro e escada observados; comparação qualitativa, sem equivalência de frames/estados; convés pendente |
+| Progressão GoW I | Dois primeiros encontros da Hydra/QTE, vigas, prisioneiro, escada e convés, desde checkpoints; segunda Hydra derrotada sem alterações no jogo |
+| Replay GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
+| Referência GoW I | PCSX2 2.8.2: rota até o convés, um baú e início da segunda Hydra observados; comparação qualitativa, sem equivalência de frames/estados; combate de referência não concluído |
 | GoW II | Dois encontros e saves reais no banho/Palácio; progressão até a entrada de Eastern Ramparts |
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
-| Próximo fechamento | Resolver a progressão da arena do convés e alcançar save/load real de GoW I; ampliar comparação independente do percurso, estados e timing |
+| Próximo fechamento | Alcançar save/load real de GoW I após a segunda Hydra; ampliar comparação independente do percurso, estados e timing |
 
 ## Contratos vigentes
 
@@ -39,6 +39,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [progressão GoW I](evidence/gow1-progression.json),
 [replay das vigas GoW I](evidence/gow1-beam-replay.json),
 [replay do convés GoW I](evidence/gow1-deck-replay.json),
+[segunda Hydra e controle independente](evidence/gow1-second-hydra.json),
 [controle de referência GoW I](evidence/gow1-reference-control.json),
 [saves GoW II](evidence/gow2-save-cycle.json), [C18](evidence/gs-vsync.json),
 [C19](evidence/audio-shutdown.json), [C20](evidence/presentation-lifecycle.json).

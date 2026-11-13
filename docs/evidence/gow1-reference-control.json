@@ -38,7 +38,9 @@
     "Beam balancing, falls, ledge hangs and Cross recovery observed",
     "First beam transverse turn and double-jump landing on the left longitudinal beam; standing movement after landing observed",
     "Remaining hold beams crossed; final floor checkpoint stayed stable for 120 neutral input-recording frames",
-    "Portside hold exit, prisoner dialogue and stair landing reached using ordinary game controls"
+    "Portside hold exit, prisoner dialogue and stair landing reached using ordinary game controls",
+    "Harpy deck entered; at least one chest opened through the original R2 interaction",
+    "Second Hydra introduction reached with full boss bar; reference fight not completed"
   ],
   "processes": [
     {
@@ -219,16 +221,21 @@
       "First Hydra and four Triangle prompts complete",
       "Beam balancing, falls, ledge hang and Cross recovery occur",
       "Double jump from the broken transverse arm lands on the left longitudinal beam",
-      "Complete hold beam route and portside exit; prisoner dialogue followed by the stairs"
+      "Complete hold beam route and portside exit; prisoner dialogue followed by the stairs",
+      "Second Hydra emerges through the deck center after ordinary light attacks and movement"
     ],
     "matched_frame_or_state_comparison": false,
     "complete_beam_crossing": true,
     "runtime_defect_established": false,
-    "root_cause": "No runtime defect is established by this qualitative control. Native and reference runs reach the hold exit and prisoner/stairs route using their own input schedules; the deck arena comparison remains open.",
+    "root_cause": "No runtime defect is established by the qualitative control. Native and reference input schedules both progress through the deck arena and trigger the second Hydra; only the native fight is completed.",
     "complete_reference_hold_exit": true,
     "reference_prisoner_dialogue_completed": true,
     "reference_stairs_reached": true,
-    "native_deck_evidence": "gow1-deck-replay.json"
+    "native_deck_evidence": "gow1-deck-replay.json",
+    "reference_deck_reached": true,
+    "reference_second_hydra_triggered": true,
+    "reference_second_hydra_defeated": false,
+    "deck_and_second_hydra_evidence": "gow1-second-hydra.json"
   },
   "persistence": {
     "actual_gow1_save_load": false,
@@ -239,7 +246,7 @@
   "limits": [
     "Manual observation with emulator pauses does not measure command latency, real-time input timing or continuous interactive speed.",
     "No independent EE/FPU/memory/timing, pixel-fidelity, audio or AV-sync acceptance follows from this run.",
-    "Reference deck/second Hydra comparison, real GoW I memory-card saves and complete campaign acceptance remain open.",
+    "Reference second Hydra combat, real GoW I memory-card saves and complete campaign acceptance remain open.",
     "Commercial inputs, images, machine snapshots, cards and raw process records remain private.",
     "Selected successful recordings include snapshot boundaries and keyboard recovery; they are not a continuous reference replay or a timing comparison.",
     "Prisoner dialogue and the stair landing were observed after the saved hold-floor checkpoint; no matching native/reference frame capture was made there."

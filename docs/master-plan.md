@@ -20,8 +20,7 @@ Fechar integração preserva os critérios completos de aceitação na
 
 ## Próxima sequência
 
-1. **M5:** resolver a progressão da arena do convés de GoW I e validar saves reais
-   pelo menu. Ampliar a comparação independente do percurso, de cenas e áudio/AV sync
+1. **M5:** validar saves reais de GoW I pelo menu após a segunda Hydra. Ampliar a comparação independente do percurso, de cenas e áudio/AV sync
    nos dois títulos; validar controle físico
    substituto quando disponível. Comparar estados EE/FPU/memória e
    comportamento de física, colisões, IA, animação e timing.
