@@ -19,11 +19,10 @@ preserves full acceptance in the [per-game matrix](compatibility.md).
 
 ## Next sequence
 
-1. **M5:** validate real GoW I menu-based saves after the second Hydra.
-   Extend independent route, scene/audio/AV-sync comparisons in both titles;
-   validate a replacement controller
-   when available. Compare EE/FPU/memory states, physics, collisions, AI,
-   animation and timing independently.
+1. **M5:** extend independent route, scene/audio/AV-sync comparisons in both titles.
+   Cover other GoW I save slots/points and PCSX2 card interoperability;
+   validate a replacement controller when available. Compare EE/FPU/memory
+   states, physics, collisions, AI, animation and timing independently.
 2. **M6:** profile CPU/GPU/VU/frame time on the final path; optimize the existing
    base without clock changes. Validate 2×/3× in games, progress to 4K and
    address gaps such as SPU2 reverb with dedicated reference/tests.

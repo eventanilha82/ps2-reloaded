@@ -11,12 +11,12 @@ identificam a entrada; não certificam compatibilidade completa.
 | Build | Compilado | Compilado |
 | Executável ARM64 | Conferido | Conferido |
 | Boot nativo | Executado | Executado |
-| Menu | New Game funcional | New/Load funcionais |
-| Gameplay | Dois primeiros encontros da Hydra/QTE e rota de vigas/prisioneiro/convés, desde checkpoints (Mortal); segunda Hydra derrotada | Dois encontros do Colosso e rota até a entrada de Eastern Ramparts |
+| Menu | New/Load funcionais | New/Load funcionais |
+| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até o save Shipwrecked Vessel, desde checkpoints (Mortal); gameplay retomado por load real | Dois encontros do Colosso e rota até a entrada de Eastern Ramparts |
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais; tutorial comparado em 1×; cenas/efeitos completos abertos |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
-| Saves | Ciclo real ainda pendente | Bathhouse/Palace carregados pelo menu em processos novos; sobrescrita e dois slots em cópias isoladas |
+| Saves | Shipwrecked Vessel: formatação, save, sobrescrita e loads pelo menu em processos novos; um slot, cartão persistente preservado | Bathhouse/Palace carregados pelo menu em processos novos; sobrescrita e dois slots em cópias isoladas |
 | Timing | Comparação independente pendente | Comparação independente pendente |
 | Campanha completa | Pendente | Pendente |
 
@@ -33,6 +33,7 @@ Evidência selecionada: [GoW I](evidence/gow1-shared-runtime.json),
 [replay nativo das vigas](evidence/gow1-beam-replay.json),
 [replay nativo do convés](evidence/gow1-deck-replay.json),
 [segunda Hydra e controle independente](evidence/gow1-second-hydra.json),
+[saves GoW I](evidence/gow1-save-cycle.json),
 [controle qualitativo no PCSX2](evidence/gow1-reference-control.json),
 [GoW II/saves](evidence/gow2-save-cycle.json), [apresentação](evidence/gs-vsync.json).
 Método: [testes diferenciais](differential-testing.md).
