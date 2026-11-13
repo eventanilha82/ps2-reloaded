@@ -1,0 +1,280 @@
+{
+  "date": "2026-11-13",
+  "game_id": "gow1",
+  "boot_id": "SCUS_973.99",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "internal_scale": 1,
+  "difficulty": "Mortal (Easy)",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "revision_status": "fingerprinted-unverified",
+  "identity_source": "Existing build receipt; runner hash checked for every native probe; ISO not rehashed in this batch",
+  "scope": "Harpy-deck progression, second Hydra combat and Circle mouth QTE; independent reference reaches encounter introduction",
+  "runtime_or_game_code_changes": false,
+  "native_observations": {
+    "second_hydra_triggered": true,
+    "second_hydra_defeated": true,
+    "deck_hole_open": true,
+    "control": "Original pad interface: repeated light attacks, movement back to deck center, Square/Square/Triangle combinations, L1 block, right-stick dodge and Circle mouth QTE",
+    "completion_observed_at_frame": 65160,
+    "settled_checkpoint_frame": 65340,
+    "basis": "Empty boss bar, Hydra leaves the arena, released orbs, restored health and open deck hole in private captures",
+    "continuous_replay_is_independent_ps2_oracle": false
+  },
+  "continuous_replay": {
+    "private_directory": ".work/m5-gow1-save/m5-second-hydra-continuous-1794607340001995000",
+    "process_record_sha256": "40c4875df118616fd9309e1baedf41ed35b4298f15e6d32356448ea45037614e",
+    "result_record_sha256": "02d39504eba1255d2dc9bd3b295de5437da5fb6f6dcb2b9c636a87ab4c280106",
+    "seed_snapshot": ".work/m5-gow1-save/m5-starboard-chest-1794541585257675000/end.state",
+    "seed_snapshot_sha256": "95bbfb789d20324aafc719c7065a14fc1bb580d85fd08ea2a4361a2c21ce1ead",
+    "loaded_frame": 51240,
+    "saved_frame": 65340,
+    "frame_interval": 14100,
+    "requested_run_frames": 14101,
+    "final_frame": 65341,
+    "final_cycles": 321167546136,
+    "intermediate_snapshot_loads": 0,
+    "halt_reason": "frame limit reached",
+    "returncode": 0,
+    "supervisor_stop": "runner exit",
+    "reaped": true,
+    "metal": true,
+    "window": false,
+    "audio_listening": false,
+    "is_performance_benchmark": false,
+    "segmented_process_count": 9,
+    "intermediate_snapshot_boundaries": 8,
+    "saved_frames": [
+      55020,
+      55620,
+      58020,
+      59940,
+      60540,
+      60960,
+      64560,
+      65160,
+      65340
+    ],
+    "chain_sha256": "883492dd4d591f3c90375bd2061cc5138eef97ddc016278f4ba54dbcfb309fab",
+    "press_event_count": 982,
+    "axis_event_count": 5,
+    "effective_control_policy": "Only controls sampled after the loaded snapshot vblank are included; interval ends retained. No runtime or game changes.",
+    "boundary_clips": [
+      {
+        "segment": "m5-second-hydra-approach-003-1794606588816696000",
+        "original": "59940:circle:3",
+        "effective": "59941:circle:2"
+      },
+      {
+        "segment": "m5-second-hydra-heavy-005-1794606891425990000",
+        "original": "60960:square:8",
+        "effective": "60961:square:7"
+      },
+      {
+        "segment": "m5-second-hydra-qte-006-1794606996391789000",
+        "original": "64560:circle:3",
+        "effective": "64561:circle:2"
+      }
+    ],
+    "continuous_spec_sha256": "c6ef556a146c900a29e69f1d13202f0cbb75703d7b23c5af5d1119ea36058a74",
+    "spec_hash_encoding": "UTF-8 JSON, sorted keys, compact separators, no trailing newline"
+  },
+  "state_comparison": {
+    "kind": "Same-runtime segmented versus continuous consistency",
+    "layout_evidence": "gow1-state-replay.json",
+    "sections": [
+      {
+        "section": "ee_cpu",
+        "offset": 20,
+        "bytes": 1440,
+        "segmented_sha256": "72a14f858cb7cb5c240edee0e33c237643821cbb1e17933646557d1a6f837304",
+        "continuous_sha256": "72a14f858cb7cb5c240edee0e33c237643821cbb1e17933646557d1a6f837304",
+        "equal": true
+      },
+      {
+        "section": "ee_ram",
+        "offset": 1460,
+        "bytes": 33554432,
+        "segmented_sha256": "479299a889f8daef0116cc1df8c333e167ac8e9f2300f51cfbf012857744dabb",
+        "continuous_sha256": "479299a889f8daef0116cc1df8c333e167ac8e9f2300f51cfbf012857744dabb",
+        "equal": true
+      },
+      {
+        "section": "ee_scratchpad",
+        "offset": 33555892,
+        "bytes": 16384,
+        "segmented_sha256": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+        "continuous_sha256": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+        "equal": true
+      },
+      {
+        "section": "clock_frame_prefix",
+        "offset": 33572276,
+        "bytes": 33,
+        "segmented_sha256": "9b6d10e6552fc6bcb5f5b4f5be0c40609ad8d6e0003c311a2b5a073fd0e036de",
+        "continuous_sha256": "9b6d10e6552fc6bcb5f5b4f5be0c40609ad8d6e0003c311a2b5a073fd0e036de",
+        "equal": true
+      }
+    ],
+    "raw_snapshots": [
+      {
+        "private_file": ".work/m5-gow1-save/m5-second-hydra-victory-settled-1794607206915721000/end.state",
+        "bytes": 46233170,
+        "sha256": "78924f5adfae1c16997a35d4674e643e6613c329ac5b7f4b2595e819269574b0"
+      },
+      {
+        "private_file": ".work/m5-gow1-save/m5-second-hydra-continuous-1794607340001995000/end.state",
+        "bytes": 46233170,
+        "sha256": "78924f5adfae1c16997a35d4674e643e6613c329ac5b7f4b2595e819269574b0"
+      }
+    ],
+    "raw_files_equal": true,
+    "different_bytes": 0,
+    "common_raw_captures": 117,
+    "all_common_captures_equal": true,
+    "capture_first_frame": 51360,
+    "capture_last_frame": 65280,
+    "capture_interval": 120,
+    "capture_manifest_sha256": "269692be5d0c32120ae37336bb29c94c486470bba8c11c9d5fc867120cce4c19",
+    "capture_manifest_hash_encoding": "UTF-8 JSON capture array, sorted keys, compact separators, no trailing newline",
+    "private_comparison_record": ".work/m5-gow1-save/2026-11-13/hydra-state-comparison.json",
+    "comparison_record_sha256": "bee7828c554bb59afc12ccf7392e9c367923b816fdecd71eb190365f522f55c4"
+  },
+  "reference_control": {
+    "application": "Already installed PCSX2 v2.8.2",
+    "executable_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
+    "renderer": "Software",
+    "internal_resolution": "512x448 (1x)",
+    "isolated_profiles": true,
+    "bounded_supervision": true,
+    "second_hydra_triggered": true,
+    "second_hydra_defeated": false,
+    "actual_game_memory_card_save": false,
+    "comparison": "Qualitative route/encounter observation; no aligned frames, state equality, timing or image-fidelity score",
+    "observed": [
+      "Hold exit, prisoner dialogue, stairs/corridor and harpy deck",
+      "At least one deck chest opened with the original R2 interaction",
+      "Second Hydra introduction with full boss bar"
+    ],
+    "processes": [
+      {
+        "private_directory": ".work/m5-gow1-save/2026-11-13/reference-route-froftd67",
+        "process_record_sha256": "edb926cf51e24588bcfd223599c55519e651e259318599896d53c5486675e106",
+        "result_record_sha256": "8f7a2c56a8dfde159c579f3315c10f3a644591bb260db331d43e820363dd7491",
+        "returncode": 0,
+        "stop_reason": "requested stop",
+        "reaped": true
+      },
+      {
+        "private_directory": ".work/m5-gow1-save/2026-11-13/reference-route-oclt7835",
+        "process_record_sha256": "c7fd7fdeb080f1900011ff2fca61b54a0cd06df67cd947bbb882c4b336844665",
+        "result_record_sha256": "95e7695ecd62c47c8d73524b6fa68dda5605a5a1497059bc528bee3cb846fc5b",
+        "returncode": 0,
+        "stop_reason": "requested stop",
+        "reaped": true
+      }
+    ],
+    "selected_checkpoints": [
+      {
+        "location": "deck_entry",
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-deck-entry-91822.p2s",
+        "bytes": 17291049,
+        "sha256": "af6932f005af07cc3f268ff7331441451a1d9b0d8052476931b3545a6aef8462",
+        "actual_game_memory_card_save": false
+      },
+      {
+        "location": "first_deck_chest",
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-first-chest-91822.p2s",
+        "bytes": 16731234,
+        "sha256": "2919e2fe6f2b84817cd16040662c822dcf5bc823f458fd010beab07991f124f4",
+        "actual_game_memory_card_save": false
+      },
+      {
+        "location": "second_hydra",
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-second-hydra-95169.p2s",
+        "bytes": 16805833,
+        "sha256": "1f709aab45aab831683aaa6aff1d8496860a1684d271b580d3c50253ebec9445",
+        "actual_game_memory_card_save": false
+      }
+    ],
+    "selected_recordings": [
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-deck-001-neutral.p2m2",
+        "declared_frames": 372,
+        "sha256": "094315208361e90670b6792e0d434cdeb0b213ff3b78e60724a37191e95ffed0",
+        "spec_sha256": "60b3f02c617cb1fedad2ceb1c7f647fad7f0088349951f9005ebd7f8e5b6aa7f",
+        "terminal_extra_records": 1
+      },
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-deck-002-r2-hold.p2m2",
+        "declared_frames": 480,
+        "sha256": "48b4a7ee8ad82022313e37bba90af99b1820390e16813f6c40e02710b1411444",
+        "spec_sha256": "28d4b86ce72882236e12eb39d1a76ddb3a00b0802d84613d80ec5fdb30caa9b5",
+        "terminal_extra_records": 1
+      },
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-deck-003-second-door.p2m2",
+        "declared_frames": 1000,
+        "sha256": "fd343eb89c80bb30d3e45545188fb86a33755bdf9f4290d91f2e3c43b7a20efb",
+        "spec_sha256": "db84f27ca7e35923006b948e7122632343023de0769c1a3cc84f4ff5e304f79d",
+        "terminal_extra_records": 1
+      },
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-deck-005-door-align.p2m2",
+        "declared_frames": 671,
+        "sha256": "b869c3817e472ec3d2b1e3c7304d03adbe452bae42483e4f6648167d4d7b2cec",
+        "spec_sha256": "55f76d93abe7a563b496fd3de4ce7ae1433350210777ba32991932e1545d7d0f",
+        "terminal_extra_records": 1
+      },
+      {
+        "private_file": ".work/m5-gow1-save/2026-11-13/reference-deck-006-light-attacks.p2m2",
+        "declared_frames": 3780,
+        "sha256": "2a69d1359c60bf55335e7592fbaf7e9fb01fd70a385d568d3a5e3a506ba40674",
+        "spec_sha256": "04382dee2dec446febcf421e2bdc017b6ee2ff87c2b7b497b53ef41beb182585",
+        "terminal_extra_records": 1
+      }
+    ],
+    "manual_controls_and_snapshot_reloads_between_recordings": true,
+    "is_continuous_route_replay": false,
+    "selected_recording_frames": 6303,
+    "recording_limits": [
+      "001-neutral includes a 12-frame Cross press between two 180-frame neutral intervals.",
+      "003/005 are positioning controls; they do not alone establish a second chest opening.",
+      "The final Hydra trigger followed 006 and ordinary manual movement to the deck center; it is not attributed to movie playback alone.",
+      "PCSX2 appended one 36-byte terminal record beyond each declared playback range; original private files are retained."
+    ]
+  },
+  "persistence_at_hydra_checkpoint": {
+    "actual_gow1_save_load": false,
+    "test_cards_created": false,
+    "normal_native_cards_unchanged": true,
+    "gow1_normal_card_exists": false,
+    "gow2_normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+  },
+  "independent_review": {
+    "reviewer": "m5_deck_review",
+    "result": "approved; no blocking findings",
+    "verified": [
+      "Nine-segment chain and runner/process/result/snapshot hashes",
+      "Independent effective-input reconstruction over all 14100 sampled vblanks",
+      "Whole-state and 117 common-capture equality",
+      "Actual halt and isolated-card absence"
+    ],
+    "private_review_record": ".work/m5-gow1-save/2026-11-13/hydra-replay-review.json",
+    "review_record_sha256": "4f2c5326b576ae58e196dd1957f3a4cc9a0016078406aa43ac1d52b8ad149547"
+  },
+  "limits": [
+    "The native replay starts from a private machine checkpoint at frame 51240; it is not an uninterrupted cold-boot playthrough or a memory-card load.",
+    "Whole-state/capture equality compares the same runtime and generated code, not an independent PS2 implementation.",
+    "PCSX2 reached the second Hydra introduction; its fight was not completed and no native/reference state or pixel equality is claimed.",
+    "No runtime defect was established for the former deck frontier; original light attacks and movement progressed both implementations.",
+    "Actual GoW I save/load, independent EE/FPU/memory/timing checks, physical input and campaign acceptance remain open.",
+    "Headless captures with dummy audio do not validate listening quality, AV sync or sustained interactive speed.",
+    "Commercial inputs, generated code, raw states, cards, recordings, captures and logs remain private."
+  ]
+}

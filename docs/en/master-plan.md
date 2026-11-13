@@ -19,7 +19,7 @@ preserves full acceptance in the [per-game matrix](compatibility.md).
 
 ## Next sequence
 
-1. **M5:** resolve GoW I deck arena progression and validate real menu-based saves.
+1. **M5:** validate real GoW I menu-based saves after the second Hydra.
    Extend independent route, scene/audio/AV-sync comparisons in both titles;
    validate a replacement controller
    when available. Compare EE/FPU/memory states, physics, collisions, AI,
