@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-12",
+  "date": "2026-11-13",
   "game_id": "gow1",
   "boot_id": "SCUS_973.99",
   "host_os": "macos",
@@ -13,7 +13,7 @@
   "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
   "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
   "revision_status": "fingerprinted-unverified",
-  "scope": "Opening ship/hold, first Hydra/QTE, complete hold beam route and prisoner interaction on the exterior walkway.",
+  "scope": "Opening ship/hold, first Hydra/QTE, complete hold beam route, prisoner dialogue, stairs/corridor and harpy deck with both lateral doors/chests.",
   "game_logic_changes_in_this_batch": false,
   "runtime_code_changes_in_this_batch": false,
   "exploration": {
@@ -26,7 +26,9 @@
       "First Hydra damaged and its four Triangle prompts completed",
       "Hydra leaves the room; boss bar empty and health orbs received",
       "Beam gap crossed by ordinary double jump; remaining beams and portside exit completed",
-      "Prisoner R2 interaction and Cross dialogue prompts completed; gameplay resumes on the exterior walkway"
+      "Prisoner R2 interaction and Cross dialogue prompts completed; gameplay resumes on the exterior walkway",
+      "Staircase and upper landing reached; corridor wooden barrier destroyed by ordinary attacks",
+      "Harpy deck reached; two lateral doors opened with repeated R2 and both red-orb chests opened"
     ]
   },
   "continuous_qte_control": {
@@ -67,22 +69,23 @@
     "victory_observation": "Frame 36300 shows an empty boss bar and released orbs; frames 36600 and 36900 show the vacated room and restored player health."
   },
   "frontier": {
-    "updated": "2026-11-12",
-    "location": "Exterior walkway after the prisoner dialogue; staircase and following encounter pending",
-    "scripted_traversal_complete": true,
-    "observed": "Continuous replay from frame 37100 through 42220 reaches the exterior walkway, completes the prisoner dialogue and returns to gameplay.",
-    "native_replay_evidence": "gow1-beam-replay.json",
-    "root_cause": "No runtime or game-code change was required for the accepted traversal; independent route/state comparison remains incomplete.",
+    "updated": "2026-11-13",
+    "location": "Harpy deck after staircase/corridor; both lateral R2 doors and red-orb chests opened",
+    "observed": "Continuous replay from frame 42220 through 54080 reproduces the checkpoint route through stairs, barrier, deck, doors and both chests.",
+    "native_replay_evidence": "gow1-deck-replay.json",
+    "second_hydra_triggered_or_defeated": false,
+    "progression_condition_resolved": false,
+    "runtime_defect_established": false,
     "reference": {
       "application": "Already installed PCSX2 v2.8.2",
       "execution_private_and_bounded": true,
       "comparison_complete": false,
-      "qualitative_observation_complete": true,
       "evidence": "gow1-reference-control.json",
-      "observed": "First Hydra/QTE, beam balancing/recovery and double-jump landing on the left longitudinal beam observed. Complete reference hold exit remains open.",
+      "observed": "Previous first Hydra/QTE, beam balancing/recovery and double-jump landing only; deck comparison remains open.",
+      "latest_attempt_evidence": "gow1-deck-replay.json",
       "reference_process_reaped": true
     },
-    "scripted_traversal_scope": "Hold beam route and portside exit, not the full level or campaign"
+    "scripted_traversal_scope": "Prisoner exit through stairs, corridor barrier, harpy deck and lateral doors/chests; second Hydra and real game save/load pending"
   },
   "persistence": {
     "actual_game_save_load": false,
@@ -94,7 +97,7 @@
   "limits": [
     "This is checkpoint-assisted exploration; the complete route has not been certified as an uninterrupted cold-boot playthrough.",
     "The final Hydra command sequence was repeated in one process starting from a private machine snapshot, not from a memory-card load.",
-    "Real GoW I save/load, the following encounter, physical input, independent EE/FPU/timing comparison and campaign acceptance remain open.",
+    "Real GoW I save/load, second Hydra progression, physical input, independent EE/FPU/timing comparison and campaign acceptance remain open.",
     "Headless captures with dummy audio do not validate listening quality, AV sync or interactive speed.",
     "Commercial inputs, generated code, states, cards and images are not published."
   ],
