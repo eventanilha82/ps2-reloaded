@@ -12,7 +12,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
 | GoW I progression | First Hydra/QTE, beams, prisoner, stairs and deck with both doors/chests, from checkpoints; second Hydra pending |
 | GoW I replay | Prisoner through deck: 11,860 frames without intermediate loads; entire final snapshot and 37 captures match the 28 segments |
-| GoW I reference | PCSX2 2.8.2: Hydra/QTE, balancing/recovery and double-jump landing observed; qualitative comparison without frame/state equivalence |
+| GoW I reference | PCSX2 2.8.2: Hydra/QTE, complete beams, hold exit, prisoner and stairs observed; qualitative comparison without frame/state equivalence; deck pending |
 | GoW II | Two encounters and real Bathhouse/Palace saves; progression to Eastern Ramparts entrance |
 | Graphics | General AA1, PCRTC, sampling and VSync in the existing runtime |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |

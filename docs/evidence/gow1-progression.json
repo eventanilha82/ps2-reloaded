@@ -81,8 +81,8 @@
       "execution_private_and_bounded": true,
       "comparison_complete": false,
       "evidence": "gow1-reference-control.json",
-      "observed": "Previous first Hydra/QTE, beam balancing/recovery and double-jump landing only; deck comparison remains open.",
-      "latest_attempt_evidence": "gow1-deck-replay.json",
+      "observed": "First Hydra/QTE, complete hold beam route and portside exit, prisoner dialogue and stair landing observed using ordinary controls and private machine snapshots; deck comparison remains open.",
+      "latest_attempt_evidence": "gow1-reference-control.json",
       "reference_process_reaped": true
     },
     "scripted_traversal_scope": "Prisoner exit through stairs, corridor barrier, harpy deck and lateral doors/chests; second Hydra and real game save/load pending"
