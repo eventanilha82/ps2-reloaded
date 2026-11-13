@@ -1,0 +1,398 @@
+{
+  "date": "2026-11-13",
+  "game_id": "gow1",
+  "boot_id": "SCUS_973.99",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "internal_scale": 1,
+  "difficulty": "Mortal (Easy)",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "revision_status": "fingerprinted-unverified",
+  "identity_source": "Existing build receipt; runner hash verified for every probe; ISO not rehashed in this batch",
+  "kind": "same-runtime segmented versus continuous native replay consistency",
+  "scope": "Prisoner exit, staircase, corridor wooden barrier, harpy deck, two R2 doors and both red-orb chests",
+  "runtime_or_game_code_changes": false,
+  "independent_ps2_reference": false,
+  "continuous_run": {
+    "private_directory": ".work/m5-gow1-save/m5-deck-continuous-1794541895716835000",
+    "process_record_sha256": "d9f3457257f84a86c0e5ba9a315a8248e71ffc0b33163eb4fe4a8de2720e1a63",
+    "seed_snapshot": ".work/m5-gow1-save/m5-hold-continuous-1794524403927259000/end.state",
+    "seed_snapshot_sha256": "41123d61ce562d05fc8ba24823956a4af301fa394028626f893635e1b2f9c999",
+    "loaded_frame": 42220,
+    "saved_frame": 54080,
+    "frame_interval": 11860,
+    "requested_run_frames": 11861,
+    "final_frame": 54081,
+    "final_cycles": 265822348501,
+    "intermediate_snapshot_loads": 0,
+    "halt_reason": "frame limit reached",
+    "returncode": 0,
+    "supervisor_stop": "runner exit",
+    "reaped": true,
+    "window": false,
+    "audio_listening": false,
+    "is_performance_benchmark": false
+  },
+  "segmented_control": {
+    "process_count": 28,
+    "intermediate_snapshot_boundaries": 27,
+    "saved_frames": [
+      42360,
+      42540,
+      42720,
+      42980,
+      43160,
+      43410,
+      43610,
+      43830,
+      44160,
+      45180,
+      45420,
+      45660,
+      45960,
+      46740,
+      47880,
+      49740,
+      50160,
+      50420,
+      50720,
+      51020,
+      51240,
+      51720,
+      51850,
+      52150,
+      52390,
+      52570,
+      52820,
+      54080
+    ],
+    "private_manifest": ".work/m5-gow1-save/2026-11-13/deck-segment-manifest.json",
+    "manifest_sha256": "549f1f18a814062074815915b1aef58f6555dbd060f6615d3311a7cd15a5e88b"
+  },
+  "input": {
+    "interface": "Existing --press and --axis pad controls",
+    "press_event_count": 319,
+    "axis_event_count": 6,
+    "private_chain": ".work/m5-gow1-save/2026-11-13/deck-chain.json",
+    "chain_sha256": "9fde4c1ff64ee16219b6b9218b2b0e3c98b65bac5a7bca48998137ba50637aa7",
+    "continuous_spec_sha256": "202a3dc6ef49b73d2c67d3d33a4a769033a8405688a9b65335a708e39a6066d4",
+    "continuous_spec_hash_encoding": "UTF-8 JSON, sorted keys, compact separators, no trailing newline"
+  },
+  "state_comparison": {
+    "layout_evidence": "gow1-state-replay.json",
+    "layout_sources_verified": true,
+    "sections": [
+      {
+        "section": "ee_cpu",
+        "offset": 20,
+        "bytes": 1440,
+        "segmented_sha256": "7b40b46df23abec51877f88c6a3f6f10614a2372089bab6f1e347440298f5173",
+        "continuous_sha256": "7b40b46df23abec51877f88c6a3f6f10614a2372089bab6f1e347440298f5173",
+        "equal": true
+      },
+      {
+        "section": "ee_ram",
+        "offset": 1460,
+        "bytes": 33554432,
+        "segmented_sha256": "fa76c7a2889b350196c0b69f40ccf35ad6c79dde89e9f0aa5105e689e576ff62",
+        "continuous_sha256": "fa76c7a2889b350196c0b69f40ccf35ad6c79dde89e9f0aa5105e689e576ff62",
+        "equal": true
+      },
+      {
+        "section": "ee_scratchpad",
+        "offset": 33555892,
+        "bytes": 16384,
+        "segmented_sha256": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+        "continuous_sha256": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+        "equal": true
+      },
+      {
+        "section": "clock_frame_prefix",
+        "offset": 33572276,
+        "bytes": 33,
+        "segmented_sha256": "54780b1cb1fb162f1e71430c26e580dc1d87df0f592fc324215b8666bc414eb0",
+        "continuous_sha256": "54780b1cb1fb162f1e71430c26e580dc1d87df0f592fc324215b8666bc414eb0",
+        "equal": true
+      }
+    ],
+    "captures": [
+      {
+        "frame": 42420,
+        "segmented_sha256": "c1db8fbd888adfca21fd476d55391bce514c67b82e63af789271209d7a5ab557",
+        "continuous_sha256": "c1db8fbd888adfca21fd476d55391bce514c67b82e63af789271209d7a5ab557",
+        "equal": true
+      },
+      {
+        "frame": 42480,
+        "segmented_sha256": "4e7acdb1769b602944ea04eea5c1219fc58e56571455b6a6d1aa7d94526fadf1",
+        "continuous_sha256": "4e7acdb1769b602944ea04eea5c1219fc58e56571455b6a6d1aa7d94526fadf1",
+        "equal": true
+      },
+      {
+        "frame": 42540,
+        "segmented_sha256": "365256e415b01960321d4100bdc6369fc0444b48be287395a14f975b95a6d802",
+        "continuous_sha256": "365256e415b01960321d4100bdc6369fc0444b48be287395a14f975b95a6d802",
+        "equal": true
+      },
+      {
+        "frame": 42660,
+        "segmented_sha256": "adf23dd736b997064fe4ed6308fa853a5829bbacd2dfb1f2ca3ab31bf1e217e3",
+        "continuous_sha256": "adf23dd736b997064fe4ed6308fa853a5829bbacd2dfb1f2ca3ab31bf1e217e3",
+        "equal": true
+      },
+      {
+        "frame": 42900,
+        "segmented_sha256": "876758bd925c011dcae1446ca80dac7411cf71400ddc6aa8dae423ee49832f60",
+        "continuous_sha256": "876758bd925c011dcae1446ca80dac7411cf71400ddc6aa8dae423ee49832f60",
+        "equal": true
+      },
+      {
+        "frame": 43020,
+        "segmented_sha256": "7c243c5d38e36efc14df431d376a63711a70675d16a2db8f3ef3433cc6fcfbaa",
+        "continuous_sha256": "7c243c5d38e36efc14df431d376a63711a70675d16a2db8f3ef3433cc6fcfbaa",
+        "equal": true
+      },
+      {
+        "frame": 43200,
+        "segmented_sha256": "998cc4a732ee6fa63bd61aeb43f06df14e51295f406bc0ec32042acc2fce77dc",
+        "continuous_sha256": "998cc4a732ee6fa63bd61aeb43f06df14e51295f406bc0ec32042acc2fce77dc",
+        "equal": true
+      },
+      {
+        "frame": 43500,
+        "segmented_sha256": "aa2b7aff12379175776274309a2059d4ac429ee2a689ab366440e5f41096a08d",
+        "continuous_sha256": "aa2b7aff12379175776274309a2059d4ac429ee2a689ab366440e5f41096a08d",
+        "equal": true
+      },
+      {
+        "frame": 44880,
+        "segmented_sha256": "07e2177efa6b0c4603de1198cdf5c1d2ca9b7dbb618f7dd78154701f86783f72",
+        "continuous_sha256": "07e2177efa6b0c4603de1198cdf5c1d2ca9b7dbb618f7dd78154701f86783f72",
+        "equal": true
+      },
+      {
+        "frame": 45240,
+        "segmented_sha256": "3287773648f582307e68142f96ec6fd81595609314d236442a105e8f816a6b84",
+        "continuous_sha256": "3287773648f582307e68142f96ec6fd81595609314d236442a105e8f816a6b84",
+        "equal": true
+      },
+      {
+        "frame": 45300,
+        "segmented_sha256": "16037d5665d9fa007a53bffc640d3b0d8ec06c7b90623e255a490bf598249465",
+        "continuous_sha256": "16037d5665d9fa007a53bffc640d3b0d8ec06c7b90623e255a490bf598249465",
+        "equal": true
+      },
+      {
+        "frame": 45360,
+        "segmented_sha256": "1060d035a80ce8987de2def352ee7be2a09f9df795ed012406eaedde7b0c38b8",
+        "continuous_sha256": "1060d035a80ce8987de2def352ee7be2a09f9df795ed012406eaedde7b0c38b8",
+        "equal": true
+      },
+      {
+        "frame": 45420,
+        "segmented_sha256": "7309e1a5e2e0d34424853c725d0607e7c6aece69f7d0e370840b5d2840cc65c1",
+        "continuous_sha256": "7309e1a5e2e0d34424853c725d0607e7c6aece69f7d0e370840b5d2840cc65c1",
+        "equal": true
+      },
+      {
+        "frame": 45480,
+        "segmented_sha256": "e086b37e6c1bc9a4dd46c2fc23bbc5deb28b7deb35b28004d6074e3e8e114076",
+        "continuous_sha256": "e086b37e6c1bc9a4dd46c2fc23bbc5deb28b7deb35b28004d6074e3e8e114076",
+        "equal": true
+      },
+      {
+        "frame": 45540,
+        "segmented_sha256": "8e23e8821f04c0aeac87ce7fc5a771c40bf2d6bbc9e3eb73ce52a579af5ea19a",
+        "continuous_sha256": "8e23e8821f04c0aeac87ce7fc5a771c40bf2d6bbc9e3eb73ce52a579af5ea19a",
+        "equal": true
+      },
+      {
+        "frame": 45600,
+        "segmented_sha256": "87df5ba27bf4d0eef3b77ef2b2368e140e41b29a286d674a92d5312ffe145b2c",
+        "continuous_sha256": "87df5ba27bf4d0eef3b77ef2b2368e140e41b29a286d674a92d5312ffe145b2c",
+        "equal": true
+      },
+      {
+        "frame": 45660,
+        "segmented_sha256": "94fab662be4be12b4b4bd94c2254c417b4f5435d4b4856b1d0ce80988561870c",
+        "continuous_sha256": "94fab662be4be12b4b4bd94c2254c417b4f5435d4b4856b1d0ce80988561870c",
+        "equal": true
+      },
+      {
+        "frame": 45900,
+        "segmented_sha256": "6b97a251e336799903bc8ea3fd377f9eb9cd1a2a7a93afc9c09ece71fc9c13ce",
+        "continuous_sha256": "6b97a251e336799903bc8ea3fd377f9eb9cd1a2a7a93afc9c09ece71fc9c13ce",
+        "equal": true
+      },
+      {
+        "frame": 46020,
+        "segmented_sha256": "7c354d68c58e46db16f6bb9c1430885537be90b0255ae964cc3d42dc8afdf8af",
+        "continuous_sha256": "7c354d68c58e46db16f6bb9c1430885537be90b0255ae964cc3d42dc8afdf8af",
+        "equal": true
+      },
+      {
+        "frame": 47880,
+        "segmented_sha256": "21983b01e72fe390bfdd9647ebcde259741fcb732e5ef7031df0b4df4052662c",
+        "continuous_sha256": "21983b01e72fe390bfdd9647ebcde259741fcb732e5ef7031df0b4df4052662c",
+        "equal": true
+      },
+      {
+        "frame": 48360,
+        "segmented_sha256": "167ac53fc664bdbe7ac902277b87b546148077a3a5b1c3700a80aa9167a1ac5a",
+        "continuous_sha256": "167ac53fc664bdbe7ac902277b87b546148077a3a5b1c3700a80aa9167a1ac5a",
+        "equal": true
+      },
+      {
+        "frame": 49980,
+        "segmented_sha256": "566be3d56a3a1f151051356ead3619836e25b44e20e883cd54cb4219aa34adb5",
+        "continuous_sha256": "566be3d56a3a1f151051356ead3619836e25b44e20e883cd54cb4219aa34adb5",
+        "equal": true
+      },
+      {
+        "frame": 50700,
+        "segmented_sha256": "9077cf8ac6ac73b82ea1ea513e0c6af54c6ccc58439db0145085b9c255028d65",
+        "continuous_sha256": "9077cf8ac6ac73b82ea1ea513e0c6af54c6ccc58439db0145085b9c255028d65",
+        "equal": true
+      },
+      {
+        "frame": 51000,
+        "segmented_sha256": "6bd5bde60e4db6f6b32dd6b87d375147290ff0a93b4804f9bb0632e3eb11a493",
+        "continuous_sha256": "6bd5bde60e4db6f6b32dd6b87d375147290ff0a93b4804f9bb0632e3eb11a493",
+        "equal": true
+      },
+      {
+        "frame": 51360,
+        "segmented_sha256": "7037a814650c146f5ae91e4cbb252610f7eab757f4d75686f400ebc002552520",
+        "continuous_sha256": "7037a814650c146f5ae91e4cbb252610f7eab757f4d75686f400ebc002552520",
+        "equal": true
+      },
+      {
+        "frame": 51480,
+        "segmented_sha256": "6a3f33ab672273e4a9f2b6018b8649872b83ef5dac526589af482fb0628f609a",
+        "continuous_sha256": "6a3f33ab672273e4a9f2b6018b8649872b83ef5dac526589af482fb0628f609a",
+        "equal": true
+      },
+      {
+        "frame": 51600,
+        "segmented_sha256": "6f34f670d0bdb6bf52213fc0423cb114fd1fc94e5e8ecc7e2d666f7f1fc92954",
+        "continuous_sha256": "6f34f670d0bdb6bf52213fc0423cb114fd1fc94e5e8ecc7e2d666f7f1fc92954",
+        "equal": true
+      },
+      {
+        "frame": 51720,
+        "segmented_sha256": "882dfbc1426ae38fd216af39c224d105389ad14720e3d0be63fec09d44bcef41",
+        "continuous_sha256": "882dfbc1426ae38fd216af39c224d105389ad14720e3d0be63fec09d44bcef41",
+        "equal": true
+      },
+      {
+        "frame": 51840,
+        "segmented_sha256": "a11d94eebf94731877ead166c0a66b1f99c4302b6544f646751ce2afb3c96429",
+        "continuous_sha256": "a11d94eebf94731877ead166c0a66b1f99c4302b6544f646751ce2afb3c96429",
+        "equal": true
+      },
+      {
+        "frame": 51900,
+        "segmented_sha256": "b5d79c8c0f7b12b9034185ed47831a60e0edc533ea32f57044ec6c63ee83b950",
+        "continuous_sha256": "b5d79c8c0f7b12b9034185ed47831a60e0edc533ea32f57044ec6c63ee83b950",
+        "equal": true
+      },
+      {
+        "frame": 52200,
+        "segmented_sha256": "d1c05019fbfa8ff94917f55336f3bda850168dbf58ff6e18fa85cb8d835459b5",
+        "continuous_sha256": "d1c05019fbfa8ff94917f55336f3bda850168dbf58ff6e18fa85cb8d835459b5",
+        "equal": true
+      },
+      {
+        "frame": 52260,
+        "segmented_sha256": "fecb8fb1d0d3e15a76a85aa4ddab623e29abcfc80da92f2d446d150d9cee7e24",
+        "continuous_sha256": "fecb8fb1d0d3e15a76a85aa4ddab623e29abcfc80da92f2d446d150d9cee7e24",
+        "equal": true
+      },
+      {
+        "frame": 52320,
+        "segmented_sha256": "c9931e3107782e9c0a91d9955ee61ecfe6bb5c95af39abb4aa1dc285ad2cec14",
+        "continuous_sha256": "c9931e3107782e9c0a91d9955ee61ecfe6bb5c95af39abb4aa1dc285ad2cec14",
+        "equal": true
+      },
+      {
+        "frame": 52380,
+        "segmented_sha256": "4bdb4355f9137138d2fd468d2f6557b15954c31350076424b9c8f2bd2ca1aa6f",
+        "continuous_sha256": "4bdb4355f9137138d2fd468d2f6557b15954c31350076424b9c8f2bd2ca1aa6f",
+        "equal": true
+      },
+      {
+        "frame": 52560,
+        "segmented_sha256": "7e60a7dc93464a1db3d119ac9eaa9fd60a372c61765a3b58786b7982c56d40c6",
+        "continuous_sha256": "7e60a7dc93464a1db3d119ac9eaa9fd60a372c61765a3b58786b7982c56d40c6",
+        "equal": true
+      },
+      {
+        "frame": 52800,
+        "segmented_sha256": "d61c569849166eed478c7e090961eeaa0de532fea31722160f12462b5c45b2a2",
+        "continuous_sha256": "d61c569849166eed478c7e090961eeaa0de532fea31722160f12462b5c45b2a2",
+        "equal": true
+      },
+      {
+        "frame": 52920,
+        "segmented_sha256": "531cd45194a3536f38f7036eb87bc699c10283e93a807965b798e1df6ec23408",
+        "continuous_sha256": "531cd45194a3536f38f7036eb87bc699c10283e93a807965b798e1df6ec23408",
+        "equal": true
+      }
+    ],
+    "raw_snapshots": [
+      {
+        "private_file": ".work/m5-gow1-save/m5-harpy-backrail-grabs-1794541769678058000/end.state",
+        "bytes": 46233170,
+        "sha256": "848047e88c638ecc5208538a598478909e1415dd51cba3343d9a54f4ef100517"
+      },
+      {
+        "private_file": ".work/m5-gow1-save/m5-deck-continuous-1794541895716835000/end.state",
+        "bytes": 46233170,
+        "sha256": "848047e88c638ecc5208538a598478909e1415dd51cba3343d9a54f4ef100517"
+      }
+    ],
+    "raw_files_equal": true,
+    "different_bytes": 0,
+    "different_offsets_first_64": []
+  },
+  "persistence": {
+    "actual_gow1_save_load": false,
+    "test_cards_created": false,
+    "normal_native_cards_unchanged": true,
+    "gow1_normal_card_exists": false,
+    "gow2_normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+  },
+  "frontier": {
+    "location": "Harpy deck after staircase/corridor; both lateral R2 doors and red-orb chests opened",
+    "second_hydra_triggered_or_defeated": false,
+    "progression_condition_resolved": false,
+    "runtime_defect_established": false,
+    "next_gate": "Resolve the arena progression and reach a real game save point; then load it from a fresh process through the original menu"
+  },
+  "reference_attempt": {
+    "application": "Already installed PCSX2 v2.8.2",
+    "private_directory": ".work/m5-gow1-save/2026-11-13/reference-route-exts1r75",
+    "executable_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
+    "isolated_profile": true,
+    "bounded_supervision": true,
+    "observation_error": "The Mac is locked and automatic unlock could not unlock it.",
+    "extended_route_observed": false,
+    "exit": 0,
+    "stop_reason": "requested stop",
+    "reaped": true
+  },
+  "limits": [
+    "Both sides use the same runtime and generated code; equality establishes replay consistency, not independent PS2 fidelity.",
+    "The entire final snapshot and 37 common raw captures match; intermediate images were not compared exhaustively.",
+    "The run begins from a private checkpoint at frame 42220; it is not a cold-boot playthrough or a game memory-card load.",
+    "The second Hydra has not been triggered or defeated in this route; the arena progression condition remains unresolved and no runtime defect is established.",
+    "Independent comparison is still limited to the previously observed Hydra/QTE and beam gap; this reference attempt supplied no new route observation.",
+    "Dummy audio/headless capture does not validate listening, AV sync, sustained interactive speed or physical input.",
+    "Commercial inputs, generated code, raw snapshots, cards, images and logs remain private."
+  ]
+}

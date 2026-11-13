@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 12, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 13, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
@@ -10,14 +10,14 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
-| GoW I progression | First Hydra/QTE, beam route, portside hold exit and prisoner dialogue completed from checkpoints |
-| GoW I replay | Beams through dialogue: 5,120 frames without intermediate loads; entire final snapshot and 24 captures match the 14 segments |
+| GoW I progression | First Hydra/QTE, beams, prisoner, stairs and deck with both doors/chests, from checkpoints; second Hydra pending |
+| GoW I replay | Prisoner through deck: 11,860 frames without intermediate loads; entire final snapshot and 37 captures match the 28 segments |
 | GoW I reference | PCSX2 2.8.2: Hydra/QTE, balancing/recovery and double-jump landing observed; qualitative comparison without frame/state equivalence |
 | GoW II | Two encounters and real Bathhouse/Palace saves; progression to Eastern Ramparts entrance |
 | Graphics | General AA1, PCRTC, sampling and VSync in the existing runtime |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
-| Next closure | Progress from the exterior walkway to real GoW I save/load; extend independent route, state and timing comparison |
+| Next closure | Resolve the deck arena progression and reach real GoW I save/load; extend independent route, state and timing comparison |
 
 ## Current contracts
 
@@ -38,6 +38,7 @@ Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
 [GoW I state replay](../evidence/gow1-state-replay.json),
 [GoW I progression](../evidence/gow1-progression.json),
 [GoW I beam replay](../evidence/gow1-beam-replay.json),
+[GoW I deck replay](../evidence/gow1-deck-replay.json),
 [GoW I reference control](../evidence/gow1-reference-control.json),
 [GoW II saves](../evidence/gow2-save-cycle.json), [C18](../evidence/gs-vsync.json),
 [C19](../evidence/audio-shutdown.json), [C20](../evidence/presentation-lifecycle.json).
