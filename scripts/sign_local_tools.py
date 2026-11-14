@@ -21,13 +21,16 @@ def main():
     if len(candidates) != 1:
         raise SystemExit("Cannot locate the project-local CMake binary")
     runtime_tools = "--runtime-tools" in sys.argv
-    artifacts = [("eerecomp", ROOT / ".work/native-tools/eerecomp"), ("vurecomp", ROOT / ".work/native-tools/vurecomp")] if runtime_tools else [("cmake", candidates[0]), ("ninja", ROOT / ".tools/python/bin/ninja")]
+    adapted = "--adapted" in sys.argv
+    directory = ROOT / ".work/native-tools" / ("adapted" if adapted else "")
+    artifacts = [("eerecomp", directory / "eerecomp"), ("vurecomp", directory / "vurecomp")] if runtime_tools else [("cmake", candidates[0]), ("ninja", ROOT / ".tools/python/bin/ninja")]
     allowed = (ROOT / (".work/native-tools" if runtime_tools else ".tools")).resolve()
     for name, candidate in artifacts:
         binary = candidate.resolve()
         if not binary.is_relative_to(allowed):
             raise SystemExit("Refusing to sign a tool outside the project-owned tool directories")
-        backup = ROOT / f".work/tool-signing/{name}.original"
+        prefix = "adapted-" if adapted else ""
+        backup = ROOT / f".work/tool-signing/{prefix}{name}.original"
         backup.parent.mkdir(parents=True, exist_ok=True)
         if not backup.exists():
             shutil.copy2(binary, backup)

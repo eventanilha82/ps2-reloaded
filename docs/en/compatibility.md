@@ -34,7 +34,8 @@ without certifying arithmetic exceptions or complete FPU fidelity.
 
 C23 validates [a finite DIV.S set](../evidence/fpu-div.json), including
 extreme values, flags and destination aliases. SQRT/RSQRT and complete
-operation accuracy remain open.
+operation accuracy remain open. C24 adds [46 SQRT.S cases](../evidence/fpu-sqrt.json)
+and validates AOT cache upgrade/rollback; RSQRT remains separate.
 
 Scales 2×/3× have synthetic component validation. Internal 4K, sustained
 upscaled speed, multiple monitors and Linux/Windows execution

@@ -7,7 +7,7 @@
   "host_arch": "aarch64",
   "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
   "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
-  "implementation": "patches/ps2-web-recomp-fpu-div.toml",
+  "implementation": "https://github.com/eventanilha82/ps2-reloaded/blob/abad79575dcddeea495a9d96dcb865659c8e1484/patches/ps2-web-recomp-fpu-div.toml",
   "condition": "DIV.S set both I and D causes, omitted SI/SD, retained obsolete causes and truncated one published quotient.",
   "behavior": "EE DIV.S requests nearest/ties-even conversion with the existing exponent range; replaces I/D, accumulates SI/SD, preserves C/O/U. Original VU calls retain truncation by default.",
   "staging": "Validate all pinned preimages before detaching include and ps2 symlinks. Adapt both new builds and refreshes without modifying upstream.",
@@ -160,8 +160,6 @@
       "game": "gow1",
       "runner_sha256": "d9dfb235509aa874e9c3b0c763644eef2bb7fbb40a9c1c30eb3ae9f009538031",
       "previous_runner_sha256": "c6799c5fb0e04c33701b69edd951a2181da8c18e7a6a5052bb382fa56e556fc2",
-      "generated_ee_objects": 137,
-      "unchanged_ee_object_size_mtime": 0,
       "staged_headers_verified": true,
       "upstream_headers_unchanged": true,
       "normal_card_unchanged": true,
@@ -169,14 +167,19 @@
       "log": {
         "private_file": ".work/ps2recomp/runtime-builds/gow1-1794692579092004000/refresh.log",
         "sha256": "d1d63207a2a2e42ce2b5c3b46df48e4206676044d58fa91604acfba349f2eeac"
-      }
+      },
+      "generated_objects": 137,
+      "generated_object_groups": {
+        "ee_units": 103,
+        "vu_units": 32,
+        "tables": 2
+      },
+      "unchanged_generated_object_size_mtime": 0
     },
     {
       "game": "gow2",
       "runner_sha256": "18060c2396ae5e685118102e402ccd3c1736cde0db135c32f0797de9adabbdb9",
       "previous_runner_sha256": "fbbe8b203766e33092866f31b055355eea06694aed6d023432ffcdec2fd48683",
-      "generated_ee_objects": 157,
-      "unchanged_ee_object_size_mtime": 0,
       "staged_headers_verified": true,
       "upstream_headers_unchanged": true,
       "normal_card_unchanged": true,
@@ -184,7 +187,14 @@
       "log": {
         "private_file": ".work/ps2recomp/runtime-builds/gow2-1794692770770199000/refresh.log",
         "sha256": "f8e41faba875bb086d5b25b440b79d8d64afbe7e057e734b45b6ddeb867e39c2"
-      }
+      },
+      "generated_objects": 157,
+      "generated_object_groups": {
+        "ee_units": 118,
+        "vu_units": 37,
+        "tables": 2
+      },
+      "unchanged_generated_object_size_mtime": 0
     }
   ],
   "game_integration": [
@@ -310,5 +320,7 @@
     "SQRT.S/RSQRT.S, other arithmetic flags, exhaustive boundaries and independent game-state/timing remain open.",
     "CPU and snapshot layouts are unchanged; this batch does not certify every older snapshot.",
     "Game loads show integration/save preservation, not a specific player-visible improvement or full campaigns."
-  ]
+  ],
+  "current_adaptation": "patches/ps2-web-recomp-fpu-arithmetic.toml",
+  "source_commit": "abad79575dcddeea495a9d96dcb865659c8e1484"
 }

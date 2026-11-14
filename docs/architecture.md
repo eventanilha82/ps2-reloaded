@@ -78,3 +78,9 @@ executável. `build` traduz/compila; `compile-vu` amplia cobertura e
 `refresh-runtime` recompila dependências invalidadas e relinka. Hashes,
 carregamento e criação de pipelines GPU têm custo de inicialização próprio.
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).
+
+O cache do recompilador é separado do bootstrap. Uma revisão derivada do pin
+e da adaptação de codegen acompanha os fontes gerados; refresh refaz EE
+somente quando essa revisão muda. Regeneração reutiliza ELF/entries originais,
+mantém fontes VU e grava apenas conteúdo alterado. Falhas preservam runner e
+receipt anteriores; o próximo link não confia no timestamp do binário restaurado.

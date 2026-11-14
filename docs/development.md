@@ -15,6 +15,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/launcher/` | Comandos, apresentação de resultados e contratos da CLI |
 | `crates/game-manifest/` | Manifests e validação da configuração de cada jogo |
 | `crates/runtime-bridge/` | Staging, patches auditados, build, execução supervisionada e integridade |
+| `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
 | `scripts/disc_bridge.py` | Ponte para inspeção/preparação do disco e ferramentas existentes |
 | `games/` | Configurações experimentais dos títulos; reconhecimento não certifica compatibilidade |
 | `patches/` | Adaptações gerais reproduzíveis do runtime, com preimages exatos |
@@ -43,12 +44,18 @@ adaptações são versionadas em `patches/`, sem vendorizar checkouts.
 | `third_party/*/` | Checkouts de dependências/referências; não editar para esconder adaptações |
 | `.tools/`, `.cache/`, `target/` | Ferramentas locais e caches; preservar para execução aquecida |
 | `.work/ps2recomp/builds/` | Builds privados, fontes EE/VU e objetos AOT reaproveitáveis |
+| `.work/native-tools/adapted*` | Ferramentas/source staging auditados; bootstrap original preservado |
 | `.work/ps2recomp/games/` | Receipts ativos que identificam o build e seu hash |
 | `.work/ps2recomp/saves/` | Saves persistentes; rebuild e limpeza não removem ou reescrevem cards |
 | Demais áreas de `.work/` | Logs, comparações, snapshots e evidências privadas |
 
-`refresh-runtime` atualiza o runtime sem extrair/regerar a lógica do jogo.
-O build incremental ainda pode recompilar objetos invalidados; registre o
+`refresh-runtime` atualiza o runtime e regenera EE quando muda a revisão do
+gerador, a partir do ELF e das entradas originais já descobertas. Fontes VU
+são preservadas; o gerador só regrava conteúdo alterado. A preparação valida
+o checkout antes de configurar ferramentas e recusa roots de cache que sejam
+symlinks. O link é forçado com backup para impedir que um binário restaurado
+com timestamp recente esconda objetos atuais após falha.
+O build incremental pode recompilar objetos invalidados; registre o
 que foi efetivamente reaproveitado. Não transforme tamanho/mtime em uma
 afirmação de hash de conteúdo. Inputs comerciais continuam somente leitura.
 

@@ -122,27 +122,37 @@
       "game": "gow1",
       "before_runner_sha256": "285d3a0272fbaa06b60afe16a8470c8ca35d977be03c458fd40567e81f4b21dc",
       "after_runner_sha256": "c6799c5fb0e04c33701b69edd951a2181da8c18e7a6a5052bb382fa56e556fc2",
-      "generated_ee_objects": 137,
-      "generated_ee_objects_unchanged_size_mtime": true,
       "normal_card_sha256_before": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
       "normal_card_sha256_after": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
       "log": {
         "private_file": ".work/ps2recomp/runtime-builds/gow1-1794682897173363000/refresh.log",
         "sha256": "9ae64a507d632a4a235aafe476b4583b641f6aca36862b6040460c49ca318300"
-      }
+      },
+      "generated_objects": 137,
+      "generated_object_groups": {
+        "ee_units": 103,
+        "vu_units": 32,
+        "tables": 2
+      },
+      "generated_objects_unchanged_size_mtime": true
     },
     {
       "game": "gow2",
       "before_runner_sha256": "5c1970a11c52766fefa711519fe6ada92370711096d1221abcf8782b4673aed9",
       "after_runner_sha256": "fbbe8b203766e33092866f31b055355eea06694aed6d023432ffcdec2fd48683",
-      "generated_ee_objects": 157,
-      "generated_ee_objects_unchanged_size_mtime": true,
       "normal_card_sha256_before": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
       "normal_card_sha256_after": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
       "log": {
         "private_file": ".work/ps2recomp/runtime-builds/gow2-1794683054400795000/refresh.log",
         "sha256": "982a7fe881da852bcc477775640486ea6bf0bf40b036b64f321ef26348017c72"
-      }
+      },
+      "generated_objects": 157,
+      "generated_object_groups": {
+        "ee_units": 118,
+        "vu_units": 37,
+        "tables": 2
+      },
+      "generated_objects_unchanged_size_mtime": true
     }
   ],
   "game_integration": [

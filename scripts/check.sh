@@ -12,12 +12,13 @@ scripts/cargo.sh clippy --workspace --all-targets --locked -- -D warnings
 scripts/cargo.sh build --locked -p ps2-reloaded
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 if [ "${1:-}" = --native ]; then
-  for test in analysis_tailcall elf_bss codegen_fallthrough; do
-    python3 "third_party/ps2-web-recomp/tests/$test.py" --recompiler .work/native-tools/eerecomp
-  done
   python3 third_party/ps2-web-recomp/scripts/test_vu_codegen.py clang++
   python3 scripts/native_smoke.py
+  for test in analysis_tailcall elf_bss codegen_fallthrough; do
+    python3 "third_party/ps2-web-recomp/tests/$test.py" --recompiler .work/native-tools/adapted/eerecomp
+  done
   python3 scripts/ee_reference_smoke.py
   python3 scripts/ee_reference_smoke.py --suite fpu-control
   python3 scripts/ee_reference_smoke.py --suite fpu-div
+  python3 scripts/ee_reference_smoke.py --suite fpu-sqrt
 fi

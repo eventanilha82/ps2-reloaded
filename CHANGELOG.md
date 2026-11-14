@@ -21,6 +21,9 @@
 - **DIV.S EE:** causas I/D e acumuladores SI/SD corretos; conversão para o
   valor mais próximo no EE mantém a VU anterior. Gate com 76 casos e
   todos os 36 resultados de divisão publicados pelo ps2autotests.
+- **SQRT.S EE / cache:** flags I/D/SI e nearest em helper próprio do runtime;
+  46 casos com todos os 21 resultados SQRT publicados. Cache separado dos
+  recompiladores existentes, revisão do gerador e regressão falha/rollback/retry.
 - **Engenharia:** dependências fixadas, staging auditado, fixtures próprias,
   documentação técnica PT/EN e créditos/notices dos componentes utilizados.
   Oráculo EE de 52 casos compara 896 bytes com capturas do PCSX2 2.8.2;

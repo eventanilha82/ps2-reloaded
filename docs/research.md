@@ -20,6 +20,7 @@ contratos explícitos e correções gerais verificáveis.
 | Calendário CDVD completo | C21 aplica GMT+9 ao instante antes de obter dia/mês/ano e codificar BCD. As duas interfaces compartilham a regra; fuso de exibição e OSD continuam separados. |
 | Controle FPU por observações de hardware | C22 corrige aliases de leitura e bits fixos/graváveis de FCR31 no runtime existente. Expectativas derivadas do ps2autotests fixado (ISC); PCSX2 recompilador concorda, interpretador diverge. Exceções aritméticas continuam abertas. [Método](differential-testing.md#registradores-de-controle-fpu). |
 | Divisão EE — adaptação própria (C23) | Substitui causas I/D, acumula SI/SD e usa conversão para o valor mais próximo somente no DIV.S EE. Reutiliza a divisão existente; VU mantém truncamento. Os 36 resultados publicados do ps2autotests evitam adotar o clamp IEEE da referência como regra do PS2. [Método](differential-testing.md#divisão-ee). |
+| Raiz EE e revisão AOT — adaptação própria (C24) | SQRT.S passa pelo helper de estado e conversão nearest EE. O recompilador existente é preparado em cache separado; uma revisão do gerador refaz EE a partir do ELF/entries originais, preserva VU e força o link após rollback. [Método](differential-testing.md#raiz-quadrada-ee-e-cache-aot). |
 | Precisão antes de ampliação | 1× é a referência; 2×/3× e 4K exigem medições de fidelidade, frame time e áudio. |
 | Validação por camadas | Fixtures isolam mecanismos; jogos validam integração; comparação independente avalia comportamento/timing. Um nível não substitui os demais. |
 

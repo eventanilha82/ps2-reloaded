@@ -866,7 +866,7 @@
     ],
     "license": "ISC",
     "notice": "licenses/ps2autotests-ISC.txt",
-    "derivation": "All36 DIV.S numeric results in muldiv.expected, in original order; repeat with clear and seeded FCR31, plus destination aliases on vector6. FCR31 expectations project the documented I/D cause update and sticky accumulation contract; other flags/condition are preserved. MFC1 stores sign-extended64-bit results, FCR31 and A5 canaries.",
+    "derivation": "All 36 DIV.S numeric results in muldiv.expected, in original order; repeat with clear and seeded FCR31, plus destination aliases on vector6. FCR31 expectations project the documented I/D cause update and sticky accumulation contract; other flags/condition are preserved. MFC1 stores sign-extended 64-bit results, FCR31 and A5 canaries.",
     "limits": [
       "Numeric results are published third-party hardware observations, not our own hardware capture.",
       "The76-case ELF, seeded flags and destination-alias variants are original projections, not an exact console replay of the upstream program.",

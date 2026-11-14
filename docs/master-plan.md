@@ -9,7 +9,7 @@
 | M2 — Launcher Rust | Concluído no escopo CLI | Inspect/build/run/verify, manifests, supervisão, integridade, VU incremental e refresh |
 | M3 — GoW II | Integração funcional entregue; homologação parcial | Gameplay e dois save points; progressão completa ainda aberta |
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
-| M5 — Validação diferencial | Parcial | Oráculo EE de 52 casos, controle FPU de 77, DIV.S de 76 e componentes GS/input/saves; estados de jogos, comportamento e timing a ampliar |
+| M5 — Validação diferencial | Parcial | Oráculos EE/FPU com dados externos e componentes GS/input/saves; estados de jogos, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU e correções gerais; profiling sustentado, resolução e lacunas de fidelidade a ampliar |
 | M7 — Distribuição | Pendente | Pacote macOS e validação própria Linux/Windows |
 
@@ -30,8 +30,8 @@ ausentes mantêm o critério correspondente pendente.
    nos dois títulos. Ampliar pontos de save e escrita nativa em outros slots de GoW I; a troca
    bidirecional com PCSX2 está coberta em Shipwrecked Vessel. Resolver a diferença
    de calendário exibido; validar controle físico substituto quando
-   disponível. Com transferências FCR31 e o conjunto finito DIV.S cobertos,
-   expandir FPU para SQRT/RSQRT, demais flags aritméticos e limites
+   disponível. Com transferências FCR31 e conjuntos finitos DIV.S/SQRT.S cobertos,
+   expandir FPU para RSQRT, demais flags aritméticos e limites
    numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
    física, colisões, IA, animação e timing.
 2. **M6:** medir CPU/GPU/VU e frame time no caminho final; otimizar a base

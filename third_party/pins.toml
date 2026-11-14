@@ -47,6 +47,16 @@ expected = "tests/cpu/ee_fpu/muldiv.expected"
 expected_sha256 = "b6fd66aa99dff116f89968f4186180ac86ed673aa5d5a00a13841da8d9fa8da4"
 license = "ISC"
 
+[[reference]]
+name = "ps2autotests-ee-sqrt"
+url = "https://github.com/unknownbrackets/ps2autotests"
+commit = "97469ffbed8631277b94e28d01dabd702aa97ef3"
+source = "tests/cpu/ee_fpu/sqrt.cpp"
+source_sha256 = "7a0c37bb36ad9cbc31f291b59c023055b242cc508ba9ce9f29503c3c36486459"
+expected = "tests/cpu/ee_fpu/sqrt.expected"
+expected_sha256 = "05c7a222722b05c894c2ba84c44ebb6afaa4708ea94515055364d4cf1403b6f6"
+license = "ISC"
+
 # CI-only Linux scanner; must agree with the pinned SDK's prepush-scan.
 [ci.gitleaks]
 version = "8.30.1"

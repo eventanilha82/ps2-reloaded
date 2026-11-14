@@ -21,6 +21,9 @@
 - **EE DIV.S:** correct I/D causes and SI/SD accumulation; EE nearest
   conversion preserves prior VU behavior. Gate with 76 cases and all
   36 division results published by ps2autotests.
+- **EE SQRT.S/cache:** I/D/SI flags and nearest conversion through a runtime
+  helper; 46 cases using all 21 published SQRT results. Separate cache for
+  existing recompilers, generator revision and failure/rollback/retry regression.
 - **Engineering:** pinned dependencies, audited staging, original fixtures,
   PT/EN technical docs and credits/notices for used components.
   A 52-case EE oracle compares 896 bytes against PCSX2 2.8.2 captures;

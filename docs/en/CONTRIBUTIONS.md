@@ -30,7 +30,8 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C20 | AppKit/Metal | Window availability avoids new acquisitions during transitions; GS continues | [macos_window.mm](../../native/macos_window.mm), [evidence](../evidence/presentation-lifecycle.json) |
 | C21 | CDVD clock | Full UTC → GMT+9 conversion before BCD, including calendar carries in IOP/RPC | [ps2-web-recomp-rtc.toml](../../patches/ps2-web-recomp-rtc.toml), [evidence](../evidence/cdvd-clock.json) |
 | C22 | FPU control | CFC1 aliases and FCR31 fixed/writable bits from published hardware observations | [ps2-web-recomp-fpu-control.toml](../../patches/ps2-web-recomp-fpu-control.toml), [evidence](../evidence/fpu-control.json) |
-| C23 | EE DIV.S | I/D causes, SI/SD accumulation and nearest conversion; VU preserved | [ps2-web-recomp-fpu-div.toml](../../patches/ps2-web-recomp-fpu-div.toml), [evidence](../evidence/fpu-div.json) |
+| C23 | EE DIV.S | I/D causes, SI/SD accumulation and nearest conversion; VU preserved | [ps2-web-recomp-fpu-arithmetic.toml](../../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidence](../evidence/fpu-div.json) |
+| C24 | EE SQRT.S / AOT cache | State-aware helper, nearest conversion and generator-revision refresh; rollback forces relinking | [headers](../../patches/ps2-web-recomp-fpu-arithmetic.toml), [codegen](../../patches/ps2-web-recomp-fpu-codegen.toml), [evidence](../evidence/fpu-sqrt.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
@@ -59,3 +60,16 @@ cells before, all correct after. Values come from the 36 published
 ps2autotests cases; seeded-state flags are contract projections. Status:
 draft, needs a specific in-game impact verified before submission.
 No exhaustive divider-accuracy claim is made.
+
+## C24 — Draft for PS2 Web Recomp
+
+Target: `recomp/codegen.cpp` and FPU headers. SQRT.S must call the helper that
+updates I/D/SI while retaining the prior VU path. All 21 published
+ps2autotests SQRT results require EE nearest conversion; seeded states are
+contract projections. Reproduce with
+`python3 scripts/ee_reference_smoke.py --suite fpu-sqrt`: 34/46 differing
+cells before, all correct after. Rust integration validates sources, uses
+a separate cache and regenerates EE by revision; the test covers post-link
+failure, fresh-timestamp restoration, retry and object reuse.
+Status: draft; a specific in-game impact needs verification before
+submission. RSQRT and exhaustive accuracy remain separate.

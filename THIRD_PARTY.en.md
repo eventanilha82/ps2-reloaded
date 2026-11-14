@@ -17,7 +17,7 @@ and maintains audited general adaptations. [Credits and responsibilities](docs/e
 | Ninja 1.13.0 | Apache-2.0 | Local build tool; [source](https://github.com/ninja-build/ninja/tree/v1.13.0) |
 | Gitleaks 8.30.1 | MIT | Pre-push/CI scanner; [source](https://github.com/gitleaks/gitleaks/tree/v8.30.1) |
 | Rust crates | Per package | Direct/transitive dependencies pinned in [Cargo.lock](Cargo.lock) |
-| ps2autotests — unknownbrackets and contributors | ISC | Published FCR and DIV.S observations used only by test oracles; [pinned revision](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [preserved notice](licenses/ps2autotests-ISC.txt) |
+| ps2autotests — unknownbrackets and contributors | ISC | Published FCR, DIV.S and SQRT.S observations used only by test oracles; [pinned revision](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [preserved notice](licenses/ps2autotests-ISC.txt) |
 
 [third_party/pins.toml](third_party/pins.toml) pins source/artifact identities.
 Bootstrap obtains ignored local checkouts; Cargo resolves the SDK by Git

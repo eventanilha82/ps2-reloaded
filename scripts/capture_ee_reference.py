@@ -23,8 +23,10 @@ sys.path.insert(0, str(ROOT / "tests"))
 from ee_fixture import fixture as ee_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
+from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 
-GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture, "fpu-div": fpu_div_fixture}
+GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
+              "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture}
 
 
 def request(connection, commands):

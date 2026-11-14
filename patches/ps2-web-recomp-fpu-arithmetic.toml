@@ -1,12 +1,12 @@
-# C23: EE DIV.S cause/sticky flags and rounding at double-to-EE conversion.
+# C23/C24: EE DIV.S/SQRT.S status and numeric conversion.
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
-# Published numeric observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
-# VU callers retain the original truncating conversion by default.
+# Published observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
+# Existing VU callers retain their original defaults.
 
 [[files]]
 path = "fpu.hpp"
 before_sha256 = "1b54aeb17340ced79fee19aa22f7243963f2d7ae9b49fc94aca17f5eb5e78b9b"
-after_sha256 = "f9a132bb393bfd73175e913892b0178435df34ad3e049e8bcc9ca264dbbc4e94"
+after_sha256 = "f24cf99ef9e994dbab36f6f33dda272d2931c51bccc8454935bfb28f4bc1f9b3"
 
 [[files.edits]]
 before = '''struct Result {
@@ -32,10 +32,19 @@ before = '''    return {from_double(to_double(a) / to_double(b)), false};'''
 after = '''    const double quotient = to_double(a) / to_double(b);
     return {nearest ? from_double_nearest(quotient) : from_double(quotient), false};'''
 
+[[files.edits]]
+before = '''inline std::uint32_t sqrt(std::uint32_t a) {'''
+after = '''inline std::uint32_t sqrt(std::uint32_t a, bool nearest = false) {'''
+
+[[files.edits]]
+before = '''    return from_double(std::sqrt(to_double(a)));'''
+after = '''    const double root = std::sqrt(to_double(a));
+    return nearest ? from_double_nearest(root) : from_double(root);'''
+
 [[files]]
 path = "generated.hpp"
 before_sha256 = "4d458f0b6b02036f8028086307db785818cf168a6d6c7806d49e52d06874dec4"
-after_sha256 = "6f97a7bd777761c9bac6d58ed00a7d3da70914f50eb8a64d420629b1a0a1cee0"
+after_sha256 = "3e9315c64946325f0d2bf7f432bb23dc897e0a520424dd2407cc29af48b396ac"
 
 [[files.edits]]
 before = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
@@ -51,3 +60,13 @@ after = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32
         ? ((fp::flush(a) & fp::kAbs) ? 0x10000u : 0x20000u) : 0u;
     c.fcr31 = (c.fcr31 & ~0x30000u) | cause | (cause >> 11);
 }'''
+
+[[files.edits]]
+before = '''inline void fpu_rsqrt(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {'''
+after = '''inline void fpu_sqrt(Cpu &c, unsigned fd, std::uint32_t b) {
+    c.f[fd] = fp::sqrt(b, true);
+    const std::uint32_t cause = (b & fp::kSign) ? 0x20000u : 0u;
+    c.fcr31 = (c.fcr31 & ~0x30000u) | cause | (cause >> 11);
+}
+
+inline void fpu_rsqrt(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {'''
