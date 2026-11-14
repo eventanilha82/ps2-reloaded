@@ -28,6 +28,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C18 | VSync | Advertised Mailbox, otherwise FIFO | [ps2-web-recomp-aa1.toml](../../patches/ps2-web-recomp-aa1.toml) |
 | C19 | PCM EOF | PCM EOF signaled before UI/GS teardown | [ps2-web-recomp-host.toml](../../patches/ps2-web-recomp-host.toml), [audio_output.hpp](../../native/audio_output.hpp) |
 | C20 | AppKit/Metal | Window availability avoids new acquisitions during transitions; GS continues | [macos_window.mm](../../native/macos_window.mm), [evidence](../evidence/presentation-lifecycle.json) |
+| C21 | CDVD clock | Full UTC → GMT+9 conversion before BCD, including calendar carries in IOP/RPC | [ps2-web-recomp-rtc.toml](../../patches/ps2-web-recomp-rtc.toml), [evidence](../evidence/cdvd-clock.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live

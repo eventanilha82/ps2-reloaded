@@ -1,0 +1,28 @@
+# Normalize the full CDVD GMT+9 calendar before BCD encoding.
+# Source baseline: ps2-web-recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+
+[[files]]
+path = "cdvd.cpp"
+before_sha256 = "ba098a7912a4ad162de3606418dcd72e00a59c1dd4a1c53f1408eece6b5add7a"
+after_sha256 = "3477c0144885e36e13b60ab489005d387516f90861e9b230502f2a5097810819"
+
+[[files.edits]]
+before = '''const std::time_t t = std::time(nullptr);'''
+after = '''const std::time_t t = std::time(nullptr) + 9 * 60 * 60;'''
+
+[[files.edits]]
+before = '''bcd((tm->tm_hour + 9) % 24)'''
+after = '''bcd(tm->tm_hour)'''
+
+[[files]]
+path = "cdvdfsv.cpp"
+before_sha256 = "bc644aed2b0896d9292543ee364c0780e5cd8a1ce1f578d26537c720654b8621"
+after_sha256 = "c346bd41b3497908e6a34eebbe1fc269c19900149d3aa1b16f3593028cd28b2d"
+
+[[files.edits]]
+before = '''const std::time_t t = std::time(nullptr);'''
+after = '''const std::time_t t = std::time(nullptr) + 9 * 60 * 60;'''
+
+[[files.edits]]
+before = '''bcd((tm->tm_hour + 9) % 24)'''
+after = '''bcd(tm->tm_hour)'''

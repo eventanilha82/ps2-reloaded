@@ -13,6 +13,8 @@
   controlando novas aquisições de apresentação no macOS.
 - **Input e persistência:** teclado completo, prioridade do gamepad,
   composição de scripts e commit completo de memory cards com retry.
+- **Relógio CDVD:** conversão GMT+9 avança dia, mês e ano antes de codificar
+  o calendário BCD, nas interfaces IOP e RPC.
 - **Engenharia:** dependências fixadas, staging auditado, fixtures próprias,
   documentação técnica PT/EN e créditos/notices dos componentes utilizados.
 

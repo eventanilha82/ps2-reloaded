@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 13/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 14/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
@@ -18,6 +18,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
+| Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
 | Próximo fechamento | Ampliar comparação independente de estados/timing e cenas/AV sync; outros pontos de save e escrita nativa em outros slots; calendário exibido ainda difere da referência |
 
 ## Contratos vigentes

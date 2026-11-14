@@ -17,6 +17,7 @@ contracts and verifiable general fixes.
 | AppKit availability | Atomic window state controls new Metal acquisitions; GS/PCM continue during transitions and the SDL delegate retains its recovery. |
 | Incremental AOT | Discovery/compile-vu expand coverage without rebuilding the entire pipeline; misses and stop reasons remain visible. |
 | Saves outside builds | Persistence survives staging; complete-file replacement and retry avoid partial commits. |
+| Full CDVD calendar | C21 shifts the timestamp to GMT+9 before extracting day/month/year and encoding BCD. Both interfaces follow the same rule; display timezone and OSD remain separate. |
 | Accuracy before upscaling | 1× is the reference. 2×/3×/4K require fidelity, frame-time and audio measurements. |
 | Layered validation | Fixtures isolate mechanisms, games validate integration, independent comparisons assess behavior/timing. These levels are distinct. |
 

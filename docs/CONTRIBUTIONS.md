@@ -28,6 +28,7 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C18 | VSync | Mailbox anunciado, senão FIFO | [ps2-web-recomp-aa1.toml](../patches/ps2-web-recomp-aa1.toml) |
 | C19 | PCM EOF | Fim PCM sinalizado antes da limpeza UI/GS | [ps2-web-recomp-host.toml](../patches/ps2-web-recomp-host.toml), [audio_output.hpp](../native/audio_output.hpp) |
 | C20 | AppKit/Metal | Disponibilidade da janela evita novas aquisições durante transições; GS continua | [macos_window.mm](../native/macos_window.mm), [evidência](evidence/presentation-lifecycle.json) |
+| C21 | Relógio CDVD | Conversão completa UTC → GMT+9 antes do BCD, com virada de calendário em IOP/RPC | [ps2-web-recomp-rtc.toml](../patches/ps2-web-recomp-rtc.toml), [evidência](evidence/cdvd-clock.json) |
 
 [Renderização](rendering.md), [áudio/cadência](audio-timing.md), [input](input.md)
 e [cards](memory-cards.md) explicam comportamento e tradeoffs. Regressões

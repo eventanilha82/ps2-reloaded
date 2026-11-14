@@ -23,6 +23,20 @@ Implementation: `ps2-web-recomp-card-io.toml`,
 `ps2-web-recomp-card-shutdown.toml` and the runtime filesystem boundary.
 Complete-file replacement follows the reused SDK persistence contract.
 
+## CDVD calendar
+
+The game obtains its calendar from the runtime and writes its own metadata.
+C21 shifts the full UTC timestamp to GMT+9 before BCD encoding, in both
+`cdvdman` and `CDVDFSV` RPC. Midnight therefore carries the day, month and
+year, including leap years. Returned format/status are preserved; the fix
+does not rewrite existing files.
+
+The internal time basis follows the [PCSX2 CDVD reference](https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/CDVD/CDVD.cpp).
+Timezone/OSD settings and game-displayed times form a separate layer.
+[cdvd_clock.cpp](../../tests/cdvd_clock.cpp) executes both actual callbacks
+with a frozen test clock: BCD, status, write boundaries and calendar carries.
+[Results and limits](../evidence/cdvd-clock.json).
+
 ## Validation and limits
 
 `tests/memory_card.cpp` exercises actual SIO2/filesystem behavior: debounce,

@@ -1,0 +1,307 @@
+{
+  "date": "2026-11-14",
+  "adaptation": "C21",
+  "kind": "General CDVD calendar rollover regression and native save-load integration",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "condition": "Adding nine to tm_hour modulo 24 leaves the original UTC day/month/year after midnight in GMT+9.",
+  "behavior": "Shift the full epoch by nine hours before gmtime and BCD encoding in cdvdman export24 and CDVDFSV server0x80000593 method1.",
+  "contract_reference": "https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/CDVD/CDVD.cpp",
+  "implementation": "patches/ps2-web-recomp-rtc.toml",
+  "fixture": "tests/cdvd_clock.cpp",
+  "fixture_sha256": "22ef80cdb5e4890268795bfd6778e04f27014a556ccc2f6f073fd41f1c05def2",
+  "sources": [
+    {
+      "file": "cdvd.cpp",
+      "upstream_sha256": "ba098a7912a4ad162de3606418dcd72e00a59c1dd4a1c53f1408eece6b5add7a",
+      "staged_sha256": "3477c0144885e36e13b60ab489005d387516f90861e9b230502f2a5097810819"
+    },
+    {
+      "file": "cdvdfsv.cpp",
+      "upstream_sha256": "bc644aed2b0896d9292543ee364c0780e5cd8a1ce1f578d26537c720654b8621",
+      "staged_sha256": "c346bd41b3497908e6a34eebbe1fc269c19900149d3aa1b16f3593028cd28b2d"
+    }
+  ],
+  "regression": {
+    "method": "Compile the actual two runtime source files with only registration names redirected to a test collector. Invoke registered clock callbacks with a test-only time() boundary. No clock algorithm is copied into the fixture.",
+    "expectations": "Eight explicit UTC epochs and complete GMT+9 BCD byte arrays, each checked through IOP and RPC; return status and adjacent write canaries.",
+    "coverage": [
+      "Before/after local midnight",
+      "Leap day entry and exit",
+      "Non-leap February end",
+      "30-day month end",
+      "Year end",
+      "Nonzero minute/second BCD",
+      "Same-day positive controls"
+    ],
+    "baseline": {
+      "source": "Exact pinned upstream cdvd.cpp/cdvdfsv.cpp, with reusable runtime dependencies",
+      "host_timezone": "UTC",
+      "cases": 16,
+      "failed": 12,
+      "passed": 4,
+      "returncode": 1,
+      "expected_failure": true,
+      "log": {
+        "private_file": ".work/m5-rtc/original/run.log",
+        "sha256": "dafe16b3c28b4e5ad528f2752b47b9658a312194da4317e9a880ab848b582249"
+      }
+    },
+    "staged": {
+      "cases_per_host_timezone": 16,
+      "host_timezone_runs": [
+        {
+          "host_timezone": "UTC",
+          "cases": 16,
+          "passed": 16,
+          "log": {
+            "private_file": ".work/gs-smoke/1794626173203938000/clock-0.log",
+            "sha256": "62ec5ec9817fa07696ce8ce078243035b6fe67bea859e435c5237cb158950194"
+          }
+        },
+        {
+          "host_timezone": "Etc/GMT+12",
+          "cases": 16,
+          "passed": 16,
+          "log": {
+            "private_file": ".work/gs-smoke/1794626173203938000/clock-1.log",
+            "sha256": "62ec5ec9817fa07696ce8ce078243035b6fe67bea859e435c5237cb158950194"
+          }
+        },
+        {
+          "host_timezone": "Etc/GMT-14",
+          "cases": 16,
+          "passed": 16,
+          "log": {
+            "private_file": ".work/gs-smoke/1794626173203938000/clock-2.log",
+            "sha256": "62ec5ec9817fa07696ce8ce078243035b6fe67bea859e435c5237cb158950194"
+          }
+        }
+      ],
+      "total_checks": 48,
+      "total_passed": 48,
+      "returncode": 0
+    }
+  },
+  "runtime_checks": {
+    "command": "python3 scripts/gs_smoke.py --build-dir <existing GoW I native build> --gpu",
+    "result": "passed",
+    "game_code_linked": false,
+    "metal_required_for_gs": true,
+    "log": {
+      "private_file": ".work/m5-rtc/gs-smoke.log",
+      "sha256": "ae7de70534805770ecb7d2dae3fb7e6fa9bd196a5749f60afe42072cbeb1e793"
+    },
+    "clock_tests_require_gpu": false,
+    "scope": "Synthetic GS/Metal, input, persistence, audio and lifecycle component suite; no commercial game code linked."
+  },
+  "refreshes": [
+    {
+      "game": "gow1",
+      "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_sha256_before": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+      "runner_sha256_after": "285d3a0272fbaa06b60afe16a8470c8ca35d977be03c458fd40567e81f4b21dc",
+      "refresh_log": {
+        "private_file": ".work/ps2recomp/runtime-builds/gow1-1794626128704726000/refresh.log",
+        "sha256": "e936e95ba202f4c1e042d9ff92f4b3539152d763b45edaf5d8cca63593d88919"
+      },
+      "translated_objects_preserved": 137,
+      "translated_object_sizes_and_mtimes_unchanged": true,
+      "object_inventory": {
+        "private_file": ".work/m5-rtc/gow1-objects-before.json",
+        "sha256": "9227031a739092f29d614eef3a15e36d7c0c2fe6289cc550ed3b3116745529c5"
+      },
+      "staged_clock_sources_match_patch_hashes": true
+    },
+    {
+      "game": "gow2",
+      "source_iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_sha256_before": "484ce141b620bc817dae1373904cb05a33be593e5d6938270e0f1541f6094104",
+      "runner_sha256_after": "5c1970a11c52766fefa711519fe6ada92370711096d1221abcf8782b4673aed9",
+      "refresh_log": {
+        "private_file": ".work/ps2recomp/runtime-builds/gow2-1794626236370688000/refresh.log",
+        "sha256": "cf713dc94f097a58f971b05693f6f21fa6caa1ba06332c48cffd331e8a38dbed"
+      },
+      "translated_objects_preserved": 157,
+      "translated_object_sizes_and_mtimes_unchanged": true,
+      "object_inventory": {
+        "private_file": ".work/m5-rtc/gow2-objects-before.json",
+        "sha256": "1c5936cf80308d41f4a2ac5e70f4c0717fbaf477b54d35d5ec6a2786e88fd2bb"
+      },
+      "staged_clock_sources_match_patch_hashes": true
+    }
+  ],
+  "cold_load_regressions": [
+    {
+      "game": "gow1",
+      "logical_slot": 2,
+      "save_title": "Shipwrecked Vessel",
+      "new_process": true,
+      "loaded_runtime_snapshot": false,
+      "original_menu_load": true,
+      "load_complete_message_captured": true,
+      "gameplay_resumed": true,
+      "metal": true,
+      "headless": true,
+      "silent_audio": true,
+      "requested_frames": 3001,
+      "halt": "[ee] stopped after 3001 frames, 14753483507 cycles: frame limit reached",
+      "returncode": 0,
+      "supervisor_stop": "runner exit",
+      "child_reaped_by_wait": true,
+      "runner_sha256": "285d3a0272fbaa06b60afe16a8470c8ca35d977be03c458fd40567e81f4b21dc",
+      "card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "card_unchanged_by_load": true,
+      "process": {
+        "private_file": ".work/m5-rtc/gow1-slot2-load-1794626260179532000/process.json",
+        "sha256": "6a96428322fc832203ca557420b593d8718b0f65f0713aa08a66c25c9eecb934"
+      },
+      "result": {
+        "private_file": ".work/m5-rtc/gow1-slot2-load-1794626260179532000/result.json",
+        "sha256": "a838f1c999811510a36cb99787aee566c506011fc8ee704bdec79d295ee8891c"
+      },
+      "captures": [
+        {
+          "frame": 1500,
+          "private_file": ".work/m5-rtc/gow1-slot2-load-1794626260179532000/shots/frame_01500.ppm",
+          "sha256": "72d58dae8b4ae131f8fa78b136eee644730f90bdb7655131787ab139b44720a9"
+        },
+        {
+          "frame": 1800,
+          "private_file": ".work/m5-rtc/gow1-slot2-load-1794626260179532000/shots/frame_01800.ppm",
+          "sha256": "9338e14fdd6de807ccd00213127d15599a1b7bc5cc703e502c1002a65eb35703"
+        },
+        {
+          "frame": 3000,
+          "private_file": ".work/m5-rtc/gow1-slot2-load-1794626260179532000/shots/frame_03000.ppm",
+          "sha256": "28e31b4130bc0fda93e22f320dee6412705278fc5a511d8cbd3a9f53afe39e32"
+        }
+      ]
+    },
+    {
+      "game": "gow1",
+      "logical_slot": 1,
+      "save_title": "Shipwrecked Vessel",
+      "new_process": true,
+      "loaded_runtime_snapshot": false,
+      "original_menu_load": true,
+      "load_complete_message_captured": true,
+      "gameplay_resumed": true,
+      "metal": true,
+      "headless": true,
+      "silent_audio": true,
+      "requested_frames": 3001,
+      "halt": "[ee] stopped after 3001 frames, 14753483825 cycles: frame limit reached",
+      "returncode": 0,
+      "supervisor_stop": "runner exit",
+      "child_reaped_by_wait": true,
+      "runner_sha256": "285d3a0272fbaa06b60afe16a8470c8ca35d977be03c458fd40567e81f4b21dc",
+      "card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "card_unchanged_by_load": true,
+      "process": {
+        "private_file": ".work/m5-rtc/gow1-slot1-load-1794626303339089000/process.json",
+        "sha256": "fc966cbab18c9ff94a303be425a69789336b00ea5e4a1ee36108d35beaaa99b7"
+      },
+      "result": {
+        "private_file": ".work/m5-rtc/gow1-slot1-load-1794626303339089000/result.json",
+        "sha256": "828909ea49073d0c7205f7d86fb5fe520aea7b7154af28ea8700bd606d0d6edf"
+      },
+      "captures": [
+        {
+          "frame": 1500,
+          "private_file": ".work/m5-rtc/gow1-slot1-load-1794626303339089000/shots/frame_01500.ppm",
+          "sha256": "330e3849a3dea726e8e4be85264912b0dd1468dee59258e813b11e2b3c6b390a"
+        },
+        {
+          "frame": 1800,
+          "private_file": ".work/m5-rtc/gow1-slot1-load-1794626303339089000/shots/frame_01800.ppm",
+          "sha256": "16b53308eff69a13cf69b327bbead2f9d76516a58c13d0982ce97024cb4ef767"
+        },
+        {
+          "frame": 3000,
+          "private_file": ".work/m5-rtc/gow1-slot1-load-1794626303339089000/shots/frame_03000.ppm",
+          "sha256": "325920dd5780f3ec6b927c148db4e544a284ff11d1db92b97d150d44800ae7de"
+        }
+      ]
+    },
+    {
+      "game": "gow2",
+      "logical_slot": 1,
+      "save_title": "Rhodes Bathhouse",
+      "new_process": true,
+      "loaded_runtime_snapshot": false,
+      "original_menu_load": true,
+      "load_complete_message_captured": false,
+      "gameplay_resumed": true,
+      "metal": true,
+      "headless": true,
+      "silent_audio": true,
+      "requested_frames": 1801,
+      "halt": "[ee] stopped after 1801 frames, 8855237013 cycles: frame limit reached",
+      "returncode": 0,
+      "supervisor_stop": "runner exit",
+      "child_reaped_by_wait": true,
+      "runner_sha256": "5c1970a11c52766fefa711519fe6ada92370711096d1221abcf8782b4673aed9",
+      "card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "card_unchanged_by_load": true,
+      "process": {
+        "private_file": ".work/m5-rtc/gow2-bathhouse-load-1794626350629565000/process.json",
+        "sha256": "5e16e8787c3e5d2640d2f1481302ae94ba834a7eb696945f590f87b4f97d01c1"
+      },
+      "result": {
+        "private_file": ".work/m5-rtc/gow2-bathhouse-load-1794626350629565000/result.json",
+        "sha256": "29c30214641f3f4b2996a4cf0a4f7c373953700f1b4342bb8d6d20d9073abb20"
+      },
+      "captures": [
+        {
+          "frame": 900,
+          "private_file": ".work/m5-rtc/gow2-bathhouse-load-1794626350629565000/shots/frame_00900.ppm",
+          "sha256": "af7d549a832b50580decd90827a9b6614b069b51f0106f9c647c0f929cd76fd0"
+        },
+        {
+          "frame": 1200,
+          "private_file": ".work/m5-rtc/gow2-bathhouse-load-1794626350629565000/shots/frame_01200.ppm",
+          "sha256": "d5cd366ce8dad728c6c17f7bb051f6547393e674d20eb747892397ce0fc75ad2"
+        },
+        {
+          "frame": 1800,
+          "private_file": ".work/m5-rtc/gow2-bathhouse-load-1794626350629565000/shots/frame_01800.ppm",
+          "sha256": "c051b92adbff378fdd1b17b5bd1b016cffcd35c0f943a4dda0fba8c520cc762a"
+        }
+      ]
+    }
+  ],
+  "normal_cards": [
+    {
+      "path": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "bytes": 8650752,
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged_after_batch": true
+    },
+    {
+      "path": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "bytes": 8650752,
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged_after_batch": true
+    }
+  ],
+  "normal_checks": {
+    "command": "scripts/check.sh",
+    "returncode": 0,
+    "rust_tests_passed": 10,
+    "python_tests_passed": 14,
+    "extended_native_smoke_run": false
+  },
+  "limits": [
+    "The RTC fixture checks explicit calendar/status/write-boundary expectations, not independent PS2 or PCSX2 execution of this fixture.",
+    "The observed nine-hour difference in game-displayed save dates is not resolved or explained by this rollover fix; BIOS/OSD/timezone settings still require alignment.",
+    "Existing saves are not rewritten; no attempt is made to repair calendar fields previously saved by a game.",
+    "Native game probes only establish fresh-menu save loading at the named points; they do not validate new timestamps through an in-game save operation.",
+    "Headless silent probes do not measure listening quality, sustained frame time, AV sync, campaign progression or independent EE/FPU/memory/timing equivalence.",
+    "Only source fixtures and metadata/hashes are published; game inputs, cards, captures and generated code remain private."
+  ]
+}
