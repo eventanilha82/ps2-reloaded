@@ -58,6 +58,11 @@ The revision and `fcr`, `muldiv`, `sqrt` and `shared.h` hashes are pinned; deriv
 expectations retain the [ISC notice](../../licenses/ps2autotests-ISC.txt).
 This is test data; no code from that project is linked into the runtime.
 
+The RSQRT flag contract uses the hardware report by
+[pstef and GitHubProUser67's confirmation in PCSX2](https://github.com/PCSX2/pcsx2/pull/12001#issuecomment-5074203305).
+These are behavior facts used by an original fixture; no emulator or
+soft-float model code was incorporated.
+
 Revisions/artifacts: [pins](../../third_party/pins.toml) and [Cargo.lock](../../Cargo.lock).
 On GitHub, `third_party/` contains the manifest; bootstrap obtains local
 checkouts. [Code map](development.md) · [Licenses](../../THIRD_PARTY.en.md).

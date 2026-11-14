@@ -1,4 +1,4 @@
-Update the native runtime while reusing the already translated EE/VU code
+Update the runtime; regenerate EE when its generator revision changes
 
 Usage: ps2-reloaded refresh-runtime [OPTIONS] <GAME>
 

@@ -13,6 +13,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
 | Divisão EE | C23: 76 casos/1.280 bytes; 36 resultados de hardware publicados, flags por contrato e variantes próprias; regressões de conversão e VU preservada |
 | Raiz EE / cache | C24: 46 casos/800 bytes; todos os 21 resultados SQRT publicados; upgrade de gerador, falha/rollback/retry e cache aquecido verificados |
+| Flags RSQRT EE | C25: 47 casos/816 bytes de FCR31; causas I/D independentes, SI/SD e sequência erro→normal; dois desvios numéricos permanecem abertos |
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
 | Progressão GoW I | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel, desde checkpoints; nado, rede, vigas e cinematic dos arqueiros concluídos |
 | Replay GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
@@ -45,6 +46,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [controle FPU C22](evidence/fpu-control.json),
 [divisão EE C23](evidence/fpu-div.json),
 [raiz EE/cache C24](evidence/fpu-sqrt.json),
+[flags RSQRT C25](evidence/fpu-rsqrt-flags.json),
 [replay de estados GoW I](evidence/gow1-state-replay.json),
 [progressão GoW I](evidence/gow1-progression.json),
 [replay das vigas GoW I](evidence/gow1-beam-replay.json),

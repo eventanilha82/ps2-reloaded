@@ -24,6 +24,8 @@
 - **EE SQRT.S/cache:** I/D/SI flags and nearest conversion through a runtime
   helper; 46 cases using all 21 published SQRT results. Separate cache for
   existing recompilers, generator revision and failure/rollback/retry regression.
+- **RSQRT.S flags:** independent I/D causes and persistent SI/SD; 47 original
+  state cases. Numeric calculation is preserved, with two known differences.
 - **Engineering:** pinned dependencies, audited staging, original fixtures,
   PT/EN technical docs and credits/notices for used components.
   A 52-case EE oracle compares 896 bytes against PCSX2 2.8.2 captures;

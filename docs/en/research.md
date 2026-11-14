@@ -22,6 +22,7 @@ contracts and verifiable general fixes.
 | EE division — Our own (C23) | Replace I/D causes, accumulate SI/SD and use nearest conversion only for EE DIV.S. Reuse existing division; VU keeps truncation. All 36 published ps2autotests results avoid treating the reference's IEEE clamp as PS2 semantics. [Method](differential-testing.md#ee-division). |
 | EE square root and AOT revision — Our own (C24) | Route SQRT.S through the state-aware helper and EE nearest conversion. Prepare the existing recompiler in a separate cache; generator changes regenerate EE from original ELF/entries, preserve VU and force linking after rollback. [Method](differential-testing.md#ee-square-root-and-aot-cache). |
 | Accuracy before upscaling | 1× is the reference. 2×/3×/4K require fidelity, frame-time and audio measurements. |
+| RSQRT state separate from numeric approximation (C25) | Raw Ft sign and a zero divisor independently update I/D; SI/SD accumulate. Evidence supports a flag fix without promoting a numeric composition merely because it matches a finite set. [Method](differential-testing.md#ee-rsqrt-flags). |
 | Layered validation | Fixtures isolate mechanisms, games validate integration, independent comparisons assess behavior/timing. These levels are distinct. |
 
 **KISS:** one responsibility per module/page. **Pragmatic:** measure the

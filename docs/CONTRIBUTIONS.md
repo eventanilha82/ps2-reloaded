@@ -32,6 +32,7 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C22 | Controle FPU | Aliases CFC1 e bits fixos/graváveis de FCR31 por observações publicadas de hardware | [ps2-web-recomp-fpu-control.toml](../patches/ps2-web-recomp-fpu-control.toml), [evidência](evidence/fpu-control.json) |
 | C23 | DIV.S EE | Causas I/D, acumuladores SI/SD e conversão para o valor mais próximo; VU preservada | [ps2-web-recomp-fpu-arithmetic.toml](../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidência](evidence/fpu-div.json) |
 | C24 | SQRT.S EE / cache AOT | Helper de estado, conversão nearest e atualização por revisão do gerador; rollback força novo link | [headers](../patches/ps2-web-recomp-fpu-arithmetic.toml), [codegen](../patches/ps2-web-recomp-fpu-codegen.toml), [evidência](evidence/fpu-sqrt.json) |
+| C25 | Flags RSQRT.S EE | Causas I/D independentes e SI/SD acumulados; cálculo numérico e VU preservados | [headers](../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidência](evidence/fpu-rsqrt-flags.json) |
 
 [Renderização](rendering.md), [áudio/cadência](audio-timing.md), [input](input.md)
 e [cards](memory-cards.md) explicam comportamento e tradeoffs. Regressões
@@ -73,3 +74,14 @@ usa cache separado e refaz EE por revisão; o teste cobre falha após link,
 restauração com timestamp novo, retry e reutilização de objetos.
 Estado: rascunho; impacto específico em jogo ainda precisa ser verificado
 antes de envio. RSQRT e precisão exaustiva permanecem separados.
+
+## C25 — Rascunho para PS2 Web Recomp
+
+Destino: `runtime/include/ps2/generated.hpp`, somente `fpu_rsqrt`.
+Tratar sinal bruto de Ft e divisor zero como causas independentes, substituir
+I/D e acumular SI/SD. O caso Ft=−0/Fs≠0 pode produzir ambas as causas.
+Reproduzir com `python3 scripts/ee_reference_smoke.py --suite fpu-rsqrt-flags`:
+37/47 células de estado divergentes antes, todas corretas depois; PCSX2
+recompilador concorda. Numérico, VU e codegen ficam intactos; dois desvios
+numéricos conhecidos permanecem abertos. Estado: rascunho; impacto específico
+em jogo precisa ser verificado antes de envio.
