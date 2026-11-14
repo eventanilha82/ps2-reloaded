@@ -151,6 +151,33 @@ def main():
         log = work / f"card-{mode}.log"
         bounded([str(card_test), mode, str(directory)], cwd=work, env=environment, log=log, timeout=15)
         print(next(line for line in reversed(log.read_text().splitlines()) if line.startswith("[memory-card]")))
+    # Capture registrations at the boundary, then invoke the actual staged
+    # cdvdman/CDVDFSV bodies with a frozen test-only wall clock.
+    clock_objects = []
+    for name in ("cdvd", "cdvdfsv"):
+        target = work / f"clock-{name}.o"
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+                   "-Dregister_hle=clock_test_register_hle",
+                   "-Dregister_hle_server=clock_test_register_server",
+                   f"-I{stage / 'runtime/src/iop'}",
+                   f"-I{upstream / 'runtime/src/iop'}",
+                   f"-I{upstream / 'runtime/include'}", f"-I{upstream / 'runtime/src'}",
+                   "-c", str(stage / f"runtime/src/iop/{name}.cpp"), "-o", str(target)]
+        bounded(command, cwd=native, env=environment, log=work / f"clock-{name}-compile.log", timeout=60)
+        clock_objects.append(str(target))
+    clock_test = work / "cdvd-clock-test"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{upstream / 'runtime/include'}", f"-I{upstream / 'runtime/src'}",
+               str(ROOT / "tests/cdvd_clock.cpp"), *clock_objects,
+               "-o", str(clock_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "clock-link.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(clock_test)],
+                cwd=work, env=environment, log=work / "clock-sign.log", timeout=15)
+    for index, timezone in enumerate(("UTC", "Etc/GMT+12", "Etc/GMT-14")):
+        log = work / f"clock-{index}.log"
+        bounded([str(clock_test)], cwd=work, env={**environment, "TZ": timezone}, log=log, timeout=15)
+        print(log.read_text(), end="")
     input_test = work / "window-input-test"
     command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                f"-I{stage / 'host'}", f"-I{upstream / 'runtime/include'}",

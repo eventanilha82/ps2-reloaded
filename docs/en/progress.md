@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 13, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 14, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
@@ -18,6 +18,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Graphics | General AA1, PCRTC, sampling and VSync in the existing runtime |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
+| CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
 | Next closure | Extend independent state/timing and scene/AV-sync comparison; other save points and native writes to other slots; displayed calendar still differs from reference |
 
 ## Current contracts

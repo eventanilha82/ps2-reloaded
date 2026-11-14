@@ -180,6 +180,7 @@ pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
     for text in [
         include_str!("../../../patches/ps2-web-recomp-spu2-wide.toml"),
         include_str!("../../../patches/ps2-web-recomp-card-io.toml"),
+        include_str!("../../../patches/ps2-web-recomp-rtc.toml"),
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
@@ -233,6 +234,10 @@ mod tests {
                 include_str!("../../../patches/ps2-web-recomp-card-io.toml"),
             ),
             (
+                "iop",
+                include_str!("../../../patches/ps2-web-recomp-rtc.toml"),
+            ),
+            (
                 "",
                 include_str!("../../../patches/ps2-web-recomp-card-shutdown.toml"),
             ),
@@ -277,7 +282,14 @@ mod tests {
         let destination = work.join("staged");
         fs::create_dir_all(source.join("iop")).unwrap();
         fs::create_dir_all(&destination).unwrap();
-        for file in ["system.cpp", "iop/spu2.cpp", "iop/sio2.cpp", "iop/sio2.hpp"] {
+        for file in [
+            "system.cpp",
+            "iop/spu2.cpp",
+            "iop/sio2.cpp",
+            "iop/sio2.hpp",
+            "iop/cdvd.cpp",
+            "iop/cdvdfsv.cpp",
+        ] {
             fs::copy(
                 root.join("third_party/ps2-web-recomp/runtime/src")
                     .join(file),

@@ -13,6 +13,8 @@
   controlling new presentation acquisitions on macOS.
 - **Input/persistence:** full keyboard, gamepad priority, scripted input
   composition and complete memory-card commits with retry.
+- **CDVD clock:** GMT+9 conversion carries the day, month and year before
+  BCD calendar encoding, in both IOP and RPC interfaces.
 - **Engineering:** pinned dependencies, audited staging, original fixtures,
   PT/EN technical docs and credits/notices for used components.
 
