@@ -30,5 +30,7 @@
   PT/EN technical docs and credits/notices for used components.
   A 52-case EE oracle compares 896 bytes against PCSX2 2.8.2 captures;
   the native gate rejects incomplete or differing results.
+- **Preparation:** release launcher by default in bootstrap/script, preserving
+  full integrity verification and CLI tests against both profiles.
 
 Per-game status and limitations: [compatibility](docs/en/compatibility.md).

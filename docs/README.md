@@ -6,6 +6,7 @@ Comece pelo desenho e pelos contratos de operação. Compatibilidade/plano
 registram o escopo; evidências numéricas ficam separadas em evidence/.
 
 - [Arquitetura e AOT](architecture.md)
+- [Desempenho e execução aquecida](performance.md)
 - [Renderização](rendering.md)
 - [Áudio, filas e cadência](audio-timing.md)
 - [Decisões de engenharia](research.md)

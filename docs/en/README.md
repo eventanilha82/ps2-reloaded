@@ -6,6 +6,7 @@ Start with design and operating contracts; compatibility/plan track scope.
 Numerical evidence lives separately under ../evidence/.
 
 - [Architecture and AOT](architecture.md)
+- [Performance and warm execution](performance.md)
 - [Rendering](rendering.md)
 - [Audio, queues and cadence](audio-timing.md)
 - [Engineering decisions](research.md)

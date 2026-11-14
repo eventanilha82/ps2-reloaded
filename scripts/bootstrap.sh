@@ -29,6 +29,6 @@ cmake -S third_party/ps2-web-recomp -B .work/native-tools -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
 cmake --build .work/native-tools --target eerecomp vurecomp ps2runtime -j 4
 python3 scripts/sign_local_tools.py --runtime-tools
-"$ROOT/scripts/cargo.sh" build --workspace --locked
+"$ROOT/scripts/cargo.sh" build --release --workspace --locked
 echo 'Local native dependencies and Rust CLI are ready.'
 

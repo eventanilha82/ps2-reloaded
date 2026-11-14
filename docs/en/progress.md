@@ -9,6 +9,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 |---|---|
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
+| M6 | Partial: measured preparation with release launcher; game profiling and upscaled resolution in progress |
 | EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |
 | FPU control | C22: 77 cases and 1,296 bytes match PS2 observations published by ps2autotests; PCSX2 recompiler agrees, interpreter differs; arithmetic/exceptions open |
 | EE division | C23: 76 cases/1,280 bytes; 36 published hardware results, contract-derived flags and original variants; conversion regressions and preserved VU behavior |

@@ -45,6 +45,12 @@ jobs:
         run: python3 scripts/repo_check.py
       - name: Rust, CLI snapshots and synthetic CLI tests
         run: ./scripts/check.sh
+      - name: Release CLI behavior on synthetic inputs
+        env:
+          PS2_RELOADED_TEST_CLI: target/release/ps2-reloaded
+        run: |
+          ./scripts/cargo.sh build --release --locked -p ps2-reloaded
+          python3 -m unittest discover -s tests -p test_cli.py -v
       - name: Prepare pinned secret scanner
         env:
           REA_NO_FETCH: "1"

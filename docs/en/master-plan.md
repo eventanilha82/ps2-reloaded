@@ -10,7 +10,7 @@
 | M3 — GoW II | Functional integration delivered; partial acceptance | Gameplay/two save points; complete progression open |
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | EE/FPU oracles with external data and GS/input/save components; game states, behavior and timing to expand |
-| M6 — Optimization/quality | Partial | AOT VU/general fixes; sustained profiling, resolution and fidelity gaps to expand |
+| M6 — Optimization/quality | Partial | VU AOT, general fixes and measured release launcher; sustained profiling, resolution and fidelity to expand |
 | M7 — Distribution | Pending | macOS package and separate Linux/Windows validation |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
@@ -36,6 +36,11 @@ hardware or credentials keep the corresponding criterion pending.
 2. **M6:** profile CPU/GPU/VU/frame time on the final path; optimize the existing
    base without clock changes. Validate 2×/3× in games, progress to 4K and
    address gaps such as SPU2 reverb with dedicated reference/tests.
+
+   Preparation uses the release launcher with full integrity checks;
+   [measurement method and scope](performance.md). This does not replace
+   game profiling or upscaled-resolution acceptance.
+
 3. **M7:** macOS ARM64 packaging, signing/notarization and user experience;
    then separate Linux x86_64/Windows x86_64 build/execution support.
 
