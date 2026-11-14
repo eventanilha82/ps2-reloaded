@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "date": "2026-11-14",
+  "adaptation": "C23",
+  "kind": "EE DIV.S finite numeric and status regression with original-menu game-load integration",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "implementation": "patches/ps2-web-recomp-fpu-div.toml",
+  "condition": "DIV.S set both I and D causes, omitted SI/SD, retained obsolete causes and truncated one published quotient.",
+  "behavior": "EE DIV.S requests nearest/ties-even conversion with the existing exponent range; replaces I/D, accumulates SI/SD, preserves C/O/U. Original VU calls retain truncation by default.",
+  "staging": "Validate all pinned preimages before detaching include and ps2 symlinks. Adapt both new builds and refreshes without modifying upstream.",
+  "headers": [
+    {
+      "path": "fpu.hpp",
+      "upstream_sha256": "1b54aeb17340ced79fee19aa22f7243963f2d7ae9b49fc94aca17f5eb5e78b9b",
+      "staged_sha256": "f9a132bb393bfd73175e913892b0178435df34ad3e049e8bcc9ca264dbbc4e94"
+    },
+    {
+      "path": "generated.hpp",
+      "upstream_sha256": "4d458f0b6b02036f8028086307db785818cf168a6d6c7806d49e52d06874dec4",
+      "staged_sha256": "6f97a7bd777761c9bac6d58ed00a7d3da70914f50eb8a64d420629b1a0a1cee0"
+    }
+  ],
+  "fixture": {
+    "generator": "tests/fpu_div_fixture.py",
+    "elf_sha256": "a6ca93b3f6a1bf32284ce82142d071f3397463271997f31d4e2cb7cceb0892a1",
+    "cases": 76,
+    "published_numeric_vectors": 36,
+    "program_words": 1527,
+    "mailbox_bytes": 1280,
+    "reference": "tests/fixtures/fpu-div-reference.json",
+    "expected_mailbox_sha256": "4e4c25fe50ce463e992b0ce4b1770baa92a5e9368fd8f5ce36e6ca987d8eb543",
+    "comparison": "Every byte, including header, sign-extended64-bit MFC1, FCR31 and A5 canaries; two-frame stop guard is not a timing oracle."
+  },
+  "provenance": {
+    "kind": "published-PS2-numeric-results-and-register-contract",
+    "project": "unknownbrackets/ps2autotests",
+    "revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "source": "tests/cpu/ee_fpu/muldiv.cpp",
+    "source_sha256": "d5a2176e53a948f5cb94ea2f9bf8a3775fa5414113680b46dbd68b5400124689",
+    "inputs": "tests/cpu/ee_fpu/shared.h",
+    "inputs_sha256": "30ea059b35a90fb81db40a9b31a2f244c4e65128d7c6fa61589db0fbcdc30084",
+    "expected": "tests/cpu/ee_fpu/muldiv.expected",
+    "expected_sha256": "b6fd66aa99dff116f89968f4186180ac86ed673aa5d5a00a13841da8d9fa8da4",
+    "flag_observations": "tests/cpu/ee_fpu/fcr.expected",
+    "flag_observations_sha256": "78e83ef58a2ddbfd107f38b54d1620a3c6e81d0a1c36d5f94815533f810db546",
+    "register_contract": [
+      "https://docs.alexrp.com/mips/ee.pdf#page=159",
+      "https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/x86/iFPU.cpp"
+    ],
+    "license": "ISC",
+    "notice": "licenses/ps2autotests-ISC.txt",
+    "derivation": "All36 DIV.S numeric results in muldiv.expected, in original order; repeat with clear and seeded FCR31, plus destination aliases on vector6. FCR31 expectations project the documented I/D cause update and sticky accumulation contract; other flags/condition are preserved. MFC1 stores sign-extended64-bit results, FCR31 and A5 canaries.",
+    "limits": [
+      "Numeric results are published third-party hardware observations, not our own hardware capture.",
+      "The76-case ELF, seeded flags and destination-alias variants are original projections, not an exact console replay of the upstream program.",
+      "FCR31 seeded-state transitions require independent verification; they are contract-derived expectations, not direct hardware observations.",
+      "SQRT.S/RSQRT.S, multiply/add flags and exhaustive divider accuracy are outside this fixture."
+    ]
+  },
+  "baseline": {
+    "runner_sha256": "392983491b1b84cca7ea14cc0ff2897d96ac3a20f7fcb2b255f18c5ae6aa76e1",
+    "stop": "[ee] stopped after 2 frames, 11796483 cycles: frame limit reached",
+    "result": {
+      "private_file": ".work/ee-differential/1794692224279117000/result.json",
+      "sha256": "1dfbd9b20969e1367a4c761cc80e52c043423a4b964a76adee0d42ccc0860c70"
+    },
+    "log": {
+      "private_file": ".work/ee-differential/1794692224279117000/project/.work/ps2recomp/logs/eeprobe-1794692232835302000.log",
+      "sha256": "b3916cd028e85eb1f1dd765107d520226657aca8ce960ebcab7d57e7ae054e47"
+    },
+    "cells_with_any_difference": 50,
+    "numeric_differences": 2,
+    "flag_differences": 49,
+    "all_bytes_equal": false,
+    "mailbox_sha256": "214568185bc08b67e728c1bf4f8df1df75977de8db5e53d08836885d528c3266"
+  },
+  "corrected": {
+    "runner_sha256": "b677e1fd96668dea0179cce8b4d40af89d17076dd309db6fe0346d484a0ff3a9",
+    "stop": "[ee] stopped after 2 frames, 11796483 cycles: frame limit reached",
+    "result": {
+      "private_file": ".work/ee-differential/1794692450904103000/result.json",
+      "sha256": "ad2ab193015c572492355b53fdce39d71490c2958abde445d47fd32825f5885a"
+    },
+    "log": {
+      "private_file": ".work/ee-differential/1794692450904103000/project/.work/ps2recomp/logs/eeprobe-1794692459714164000.log",
+      "sha256": "873d63cc877348675f8e6663dedb61b75a91f426c26b115903a5818e0b2e79c8"
+    },
+    "cells_with_any_difference": 0,
+    "numeric_differences": 0,
+    "flag_differences": 0,
+    "all_bytes_equal": true,
+    "mailbox_sha256": "4e4c25fe50ce463e992b0ce4b1770baa92a5e9368fd8f5ce36e6ca987d8eb543"
+  },
+  "conversion_regression": {
+    "source": "tests/fpu_rounding.cpp",
+    "cases": 15,
+    "kind": "Exact mathematical binary64-to-EE conversion expectations, not physical-console measurements",
+    "coverage": [
+      "signed zero",
+      "even/odd ties and adjacent values",
+      "negative ties",
+      "exponent carry",
+      "minimum exponent",
+      "extended-range saturation",
+      "explicit EE/VU default separation"
+    ],
+    "result": "passed",
+    "stdout": {
+      "private_file": ".work/ee-differential/1794692450904103000/rounding-run.stdout",
+      "sha256": "306275c68484eb630bb193fd7b49266c8042b02b10f4d96d5aa73e004d74c37d"
+    }
+  },
+  "additional_software_comparison": {
+    "reference_executable_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
+    "capture": {
+      "private_file": ".work/ee-reference/1794692249211318000/capture.json",
+      "sha256": "c29cfe93743e1972eef939d7694a2f56b33a296f911808a2e71652c21f03dd76"
+    },
+    "modes_equal": false,
+    "collector_exit": 1,
+    "collector_stop": "Both modes completed and reaped cleanly; full mailbox disagreement retained. Reference output was not substituted for published PS2 numeric results.",
+    "modes": [
+      {
+        "mode": "recompiler",
+        "version": "PCSX2 v2.8.2",
+        "returncode": 0,
+        "reaped": true,
+        "forced_kill": false,
+        "mailbox_stable": true,
+        "settings_sha256_before": "dca1f093f82657290867be9d9912059726bac4272cec723df92e92d7b1b95335",
+        "stop": "fixture completed; supervisor requested shutdown",
+        "cells_with_any_difference": 52,
+        "numeric_differences": 52,
+        "flag_differences": 0,
+        "all_bytes_equal": false,
+        "mailbox_sha256": "eb27ee18d47478d74c9a0dd95716f9612bfe05b52f51261aeefd00154c3d652f"
+      },
+      {
+        "mode": "interpreter",
+        "version": "PCSX2 v2.8.2",
+        "returncode": 0,
+        "reaped": true,
+        "forced_kill": false,
+        "mailbox_stable": true,
+        "settings_sha256_before": "5e7f70694e8432b2b5d68a2f8161f1d06a210f50bb09719f5cfd7a213e47060b",
+        "stop": "fixture completed; supervisor requested shutdown",
+        "cells_with_any_difference": 76,
+        "numeric_differences": 30,
+        "flag_differences": 76,
+        "all_bytes_equal": false,
+        "mailbox_sha256": "ce0791450b9120bb6f599a69216f52549f2f9487b07df06103c72d3abdb64ccd"
+      }
+    ]
+  },
+  "refreshes": [
+    {
+      "game": "gow1",
+      "runner_sha256": "d9dfb235509aa874e9c3b0c763644eef2bb7fbb40a9c1c30eb3ae9f009538031",
+      "previous_runner_sha256": "c6799c5fb0e04c33701b69edd951a2181da8c18e7a6a5052bb382fa56e556fc2",
+      "generated_ee_objects": 137,
+      "unchanged_ee_object_size_mtime": 0,
+      "staged_headers_verified": true,
+      "upstream_headers_unchanged": true,
+      "normal_card_unchanged": true,
+      "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "log": {
+        "private_file": ".work/ps2recomp/runtime-builds/gow1-1794692579092004000/refresh.log",
+        "sha256": "d1d63207a2a2e42ce2b5c3b46df48e4206676044d58fa91604acfba349f2eeac"
+      }
+    },
+    {
+      "game": "gow2",
+      "runner_sha256": "18060c2396ae5e685118102e402ccd3c1736cde0db135c32f0797de9adabbdb9",
+      "previous_runner_sha256": "fbbe8b203766e33092866f31b055355eea06694aed6d023432ffcdec2fd48683",
+      "generated_ee_objects": 157,
+      "unchanged_ee_object_size_mtime": 0,
+      "staged_headers_verified": true,
+      "upstream_headers_unchanged": true,
+      "normal_card_unchanged": true,
+      "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "log": {
+        "private_file": ".work/ps2recomp/runtime-builds/gow2-1794692770770199000/refresh.log",
+        "sha256": "f8e41faba875bb086d5b25b440b79d8d64afbe7e057e734b45b6ddeb867e39c2"
+      }
+    }
+  ],
+  "game_integration": [
+    {
+      "game": "gow1",
+      "process": "fresh original-menu cold load; no snapshot",
+      "card": "isolated copy",
+      "frames": 3001,
+      "stop": "[ee] stopped after 3001 frames, 14753484858 cycles: frame limit reached",
+      "runner_sha256": "d9dfb235509aa874e9c3b0c763644eef2bb7fbb40a9c1c30eb3ae9f009538031",
+      "metal": true,
+      "exit": 0,
+      "normal_card_unchanged": true,
+      "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "audio": "dummy output; no new listening or AV-sync claim",
+      "result": {
+        "private_file": ".work/m5-rtc/div-gow1-load-1794692709851424000/result.json",
+        "sha256": "1a75dc3b380057094e067798770371c6365ecb3bcff079765d671ce534108c9a"
+      },
+      "log": {
+        "private_file": ".work/m5-rtc/div-gow1-load-1794692709851424000/run.log",
+        "sha256": "868f060a0b6e7ca1662118347b24ff0cb86b14e8ff2d6f630b1972bbf8b86cf5"
+      },
+      "captures": [
+        {
+          "frame": 1500,
+          "observation": "Shipwrecked Vessel save slot1",
+          "private_file": ".work/m5-rtc/div-gow1-load-1794692709851424000/shots/frame_01500.ppm",
+          "sha256": "81d78caba097e687b2582d381d3281d17d62ec120756615e6395942753b7fbfd"
+        },
+        {
+          "frame": 1800,
+          "observation": "Load Complete",
+          "private_file": ".work/m5-rtc/div-gow1-load-1794692709851424000/shots/frame_01800.ppm",
+          "sha256": "ec3bf5a9e1281ee611e3d03fd01095bbd7c301817f7bc71069fee80429f63b21"
+        },
+        {
+          "frame": 3000,
+          "observation": "Shipwrecked Vessel gameplay",
+          "private_file": ".work/m5-rtc/div-gow1-load-1794692709851424000/shots/frame_03000.ppm",
+          "sha256": "e8a7d5c9bbd9204796d48a12cb3eb6fb4d717adc9b9886d0aaf9dc5a207d6fe8"
+        }
+      ]
+    },
+    {
+      "game": "gow2",
+      "process": "fresh original-menu cold load; no snapshot",
+      "card": "isolated copy",
+      "frames": 1801,
+      "stop": "[ee] stopped after 1801 frames, 8855237691 cycles: frame limit reached",
+      "runner_sha256": "18060c2396ae5e685118102e402ccd3c1736cde0db135c32f0797de9adabbdb9",
+      "metal": true,
+      "exit": 0,
+      "normal_card_unchanged": true,
+      "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "audio": "dummy output; no new listening or AV-sync claim",
+      "result": {
+        "private_file": ".work/m5-rtc/div-gow2-load-1794692881053516000/result.json",
+        "sha256": "c2e2c4137589d98c0d921f1db305a9a8952bc2c3a85bd15ec1b6d67dd7a00c96"
+      },
+      "log": {
+        "private_file": ".work/m5-rtc/div-gow2-load-1794692881053516000/run.log",
+        "sha256": "3837cd2622c91140e7302bc37d0aef143be4dd3d5cd27b4b53b1f12f31a60613"
+      },
+      "captures": [
+        {
+          "frame": 900,
+          "observation": "Rhodes Bathhouse save slot",
+          "private_file": ".work/m5-rtc/div-gow2-load-1794692881053516000/shots/frame_00900.ppm",
+          "sha256": "d7de87b00931a58b818be94ab9139748866b659263085d7c23955e8e80c4f005"
+        },
+        {
+          "frame": 1200,
+          "observation": "Dark load transition, not Load Complete",
+          "private_file": ".work/m5-rtc/div-gow2-load-1794692881053516000/shots/frame_01200.ppm",
+          "sha256": "e7d94794569a20b945078d9c3deb759c7be781b1394785cca7c16067fb464e0c"
+        },
+        {
+          "frame": 1800,
+          "observation": "Rhodes Bathhouse gameplay",
+          "private_file": ".work/m5-rtc/div-gow2-load-1794692881053516000/shots/frame_01800.ppm",
+          "sha256": "53f45d35642656f5579fe8b70475592d50b183f6c3838c6a6f0c7bf8506411e5"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "normal": {
+      "command": "scripts/check.sh",
+      "result": "passed",
+      "rust_tests": 11,
+      "python_tests": 23,
+      "log": {
+        "private_file": ".work/m5-fpu-div/2026-11-14/check-normal.log",
+        "sha256": "14c7b68e379dcfe4aa2f63762d9489689faee90fe7d09936445646c6c3d68a7e"
+      }
+    },
+    "staging": {
+      "test": "header_staging_detaches_both_levels_and_preserves_upstream",
+      "result": "passed",
+      "log": {
+        "private_file": ".work/m5-fpu-div/2026-11-14/header-test.log",
+        "sha256": "1482eebef12f4f0ec9b957f1dbc89f588b61a54ec360ee79bdd6d796c65ad02d"
+      }
+    },
+    "native": {
+      "command": "scripts/check.sh --native",
+      "result": "passed",
+      "scope": "Existing integrated native/VU/process checks;52EE,77FCR and76DIV cases;15conversions and EE/VU rounding separation.",
+      "log": {
+        "private_file": ".work/m5-fpu-div/2026-11-14/check-native.log",
+        "sha256": "668eeee8e5df2df89cc2fcb043ab8902a102c9b5a101b69dda97b492be1b1015"
+      },
+      "ee_result": ".work/ee-differential/1794692932255423000/result.json",
+      "fcr_result": ".work/ee-differential/1794692940196997000/result.json",
+      "div_result": ".work/ee-differential/1794692948137509000/result.json"
+    }
+  },
+  "limits": [
+    "Our ELF was not run on physical PS2; numeric golden values are published third-party hardware observations.",
+    "Seeded FCR31 and destination-alias cases project the contract; PCSX2 recompiler independently matches the flags.",
+    "15 converter cases validate the mathematical helper, not exhaustive PS2 divider accuracy.",
+    "SQRT.S/RSQRT.S, other arithmetic flags, exhaustive boundaries and independent game-state/timing remain open.",
+    "CPU and snapshot layouts are unchanged; this batch does not certify every older snapshot.",
+    "Game loads show integration/save preservation, not a specific player-visible improvement or full campaigns."
+  ]
+}

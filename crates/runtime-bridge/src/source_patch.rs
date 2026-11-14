@@ -203,6 +203,32 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
     stage_files(upstream, destination, &patches, false)
 }
 
+#[cfg(unix)]
+pub(crate) fn stage_headers(upstream: &Path, destination: &Path) -> Result<()> {
+    let patches: Patches =
+        toml::from_str(include_str!("../../../patches/ps2-web-recomp-fpu-div.toml"))?;
+    // Older build stages link the whole include directory. Validate first,
+    // then detach both include/ and ps2/ before writing any header.
+    for patch in &patches.files {
+        apply(
+            &fs::read_to_string(upstream.join("ps2").join(&patch.path))?,
+            patch,
+        )?;
+    }
+    private_directory(upstream, destination)?;
+    stage_files(
+        &upstream.join("ps2"),
+        &destination.join("ps2"),
+        &patches.files,
+        false,
+    )
+}
+
+#[cfg(not(unix))]
+pub(crate) fn stage_headers(_upstream: &Path, _destination: &Path) -> Result<()> {
+    anyhow::bail!("Native header staging requires the pending Windows adapter")
+}
+
 #[cfg(not(unix))]
 pub(crate) fn stage(_upstream: &Path, _destination: &Path) -> Result<()> {
     anyhow::bail!("Native GS staging requires the pending Windows adapter")
@@ -249,6 +275,10 @@ mod tests {
                 "",
                 include_str!("../../../patches/ps2-web-recomp-fpu-control.toml"),
             ),
+            (
+                "../include/ps2",
+                include_str!("../../../patches/ps2-web-recomp-fpu-div.toml"),
+            ),
         ] {
             sources.push((directory, toml::from_str::<Patches>(spec).unwrap().files));
         }
@@ -275,6 +305,65 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn header_staging_detaches_both_levels_and_preserves_upstream() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let work = root.join(".work").join(format!("header-staging-{stamp}"));
+        let source = work.join("include");
+        let destination = work.join("staged-include");
+        fs::create_dir_all(source.join("ps2")).unwrap();
+        for file in ["fpu.hpp", "generated.hpp"] {
+            fs::copy(
+                root.join("third_party/ps2-web-recomp/runtime/include/ps2")
+                    .join(file),
+                source.join("ps2").join(file),
+            )
+            .unwrap();
+        }
+        fs::write(source.join("ps2/cpu.hpp"), "unmodified header sentinel").unwrap();
+        std::os::unix::fs::symlink(&source, &destination).unwrap();
+        let original = fs::read_to_string(source.join("ps2/fpu.hpp")).unwrap();
+        fs::write(source.join("ps2/fpu.hpp"), original.clone() + "\n").unwrap();
+        assert!(stage_headers(&source, &destination).is_err());
+        assert!(fs::symlink_metadata(&destination).unwrap().is_symlink());
+        fs::write(source.join("ps2/fpu.hpp"), &original).unwrap();
+        stage_headers(&source, &destination).unwrap();
+        let staged = fs::read_to_string(destination.join("ps2/fpu.hpp")).unwrap();
+        assert_ne!(staged, original);
+        assert_eq!(
+            fs::read_to_string(source.join("ps2/fpu.hpp")).unwrap(),
+            original
+        );
+        for part in [
+            &destination,
+            &destination.join("ps2"),
+            &destination.join("ps2/fpu.hpp"),
+        ] {
+            assert!(!fs::symlink_metadata(part).unwrap().is_symlink());
+        }
+        assert_eq!(
+            fs::read_to_string(destination.join("ps2/cpu.hpp")).unwrap(),
+            "unmodified header sentinel"
+        );
+        stage_headers(&source, &destination).unwrap();
+        assert_eq!(
+            fs::read_to_string(destination.join("ps2/fpu.hpp")).unwrap(),
+            staged
+        );
+        fs::write(source.join("ps2/fpu.hpp"), original + "\n").unwrap();
+        assert!(stage_headers(&source, &destination).is_err());
+        assert_eq!(
+            fs::read_to_string(destination.join("ps2/fpu.hpp")).unwrap(),
+            staged
+        );
+        fs::remove_dir_all(work).unwrap();
     }
 
     #[cfg(unix)]

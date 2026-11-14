@@ -30,6 +30,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C20 | AppKit/Metal | Window availability avoids new acquisitions during transitions; GS continues | [macos_window.mm](../../native/macos_window.mm), [evidence](../evidence/presentation-lifecycle.json) |
 | C21 | CDVD clock | Full UTC → GMT+9 conversion before BCD, including calendar carries in IOP/RPC | [ps2-web-recomp-rtc.toml](../../patches/ps2-web-recomp-rtc.toml), [evidence](../evidence/cdvd-clock.json) |
 | C22 | FPU control | CFC1 aliases and FCR31 fixed/writable bits from published hardware observations | [ps2-web-recomp-fpu-control.toml](../../patches/ps2-web-recomp-fpu-control.toml), [evidence](../evidence/fpu-control.json) |
+| C23 | EE DIV.S | I/D causes, SI/SD accumulation and nearest conversion; VU preserved | [ps2-web-recomp-fpu-div.toml](../../patches/ps2-web-recomp-fpu-div.toml), [evidence](../evidence/fpu-div.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
@@ -47,3 +48,14 @@ generation or arithmetic. Reproduce with
 cases before, 77 matching cases after, against pinned/licensed external data.
 Status: draft; submission requires verifying a specific in-game impact.
 Real game loads check integration without demonstrating that impact.
+
+## C23 — Draft for PS2 Web Recomp
+
+Target: `runtime/include/ps2/fpu.hpp` and `generated.hpp`. Separate I/D causes
+and accumulate SI/SD in DIV.S; enable nearest conversion only in the EE
+path, keeping existing division and the VU default. Reproduce with
+`python3 scripts/ee_reference_smoke.py --suite fpu-div`: 50/76 differing
+cells before, all correct after. Values come from the 36 published
+ps2autotests cases; seeded-state flags are contract projections. Status:
+draft, needs a specific in-game impact verified before submission.
+No exhaustive divider-accuracy claim is made.

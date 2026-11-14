@@ -17,7 +17,10 @@
   BCD calendar encoding, in both IOP and RPC interfaces.
 - **FPU control:** CFC1 aliases and FCR31 fixed/writable bits; 77 cases
   against published/licensed ps2autotests hardware observations.
-  Arithmetic exceptions and operation accuracy remain open.
+  Complete arithmetic-operation coverage remains open.
+- **EE DIV.S:** correct I/D causes and SI/SD accumulation; EE nearest
+  conversion preserves prior VU behavior. Gate with 76 cases and all
+  36 division results published by ps2autotests.
 - **Engineering:** pinned dependencies, audited staging, original fixtures,
   PT/EN technical docs and credits/notices for used components.
   A 52-case EE oracle compares 896 bytes against PCSX2 2.8.2 captures;

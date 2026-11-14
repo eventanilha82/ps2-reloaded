@@ -17,7 +17,7 @@ adaptações gerais auditadas. [Créditos e responsabilidades](docs/credits.md).
 | Ninja 1.13.0 | Apache-2.0 | Ferramenta local de build; [fonte](https://github.com/ninja-build/ninja/tree/v1.13.0) |
 | Gitleaks 8.30.1 | MIT | Scanner antes do push e na CI; [fonte](https://github.com/gitleaks/gitleaks/tree/v8.30.1) |
 | Crates Rust | Conforme cada pacote | Dependências diretas/transitivas fixadas em [Cargo.lock](Cargo.lock) |
-| ps2autotests — unknownbrackets e contribuidores | ISC | Observações publicadas de FCR, usadas somente no oráculo de teste; [revisão fixada](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [notice preservado](licenses/ps2autotests-ISC.txt) |
+| ps2autotests — unknownbrackets e contribuidores | ISC | Observações publicadas de FCR e DIV.S, usadas somente nos oráculos de teste; [revisão fixada](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [notice preservado](licenses/ps2autotests-ISC.txt) |
 
 [third_party/pins.toml](third_party/pins.toml) fixa as fontes/artefatos usados.
 O bootstrap obtém checkouts locais ignorados pelo Git; Cargo resolve o SDK

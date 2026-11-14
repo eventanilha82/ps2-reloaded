@@ -19,4 +19,5 @@ if [ "${1:-}" = --native ]; then
   python3 scripts/native_smoke.py
   python3 scripts/ee_reference_smoke.py
   python3 scripts/ee_reference_smoke.py --suite fpu-control
+  python3 scripts/ee_reference_smoke.py --suite fpu-div
 fi
