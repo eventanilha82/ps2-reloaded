@@ -1,0 +1,79 @@
+"""Guard the independent fixture identity and reject incomplete native evidence."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import struct
+import unittest
+
+from ee_fixture import fixture, read_mailbox
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("capture_ee_reference", ROOT / "scripts/capture_ee_reference.py")
+CAPTURE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CAPTURE)
+
+
+class PinePeer:
+    """Wire boundary with fragmented replies; no emulator or real socket."""
+    def __init__(self, reply):
+        self.reply = bytearray(reply)
+        self.sent = b""
+
+    def sendall(self, data):
+        self.sent = data
+
+    def recv(self, count):
+        part = bytes(self.reply[:min(count, 2)])
+        del self.reply[:len(part)]
+        return part
+
+
+class EeReferenceTests(unittest.TestCase):
+    def setUp(self):
+        self.elf, self.layout = fixture()
+        self.frozen = json.loads((ROOT / "tests/fixtures/ee-reference.json").read_text())
+        self.raw = struct.pack(f"<{len(self.frozen['mailbox_words'])}I",
+                               *(int(w, 16) for w in self.frozen["mailbox_words"]))
+        self.log = "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached\n"
+        for i in range(0, len(self.raw), 16):
+            words = struct.unpack_from("<4I", self.raw, i)
+            self.log += f"[peek] {self.layout['mailbox'] + i:08X}:" + "".join(f" {w:08X}" for w in words) + "\n"
+
+    def test_reference_identity_and_complete_mailbox(self):
+        self.assertEqual(hashlib.sha256(self.elf).hexdigest(), self.frozen["elf_sha256"])
+        self.assertEqual(self.layout, self.frozen["layout"])
+        self.assertEqual(hashlib.sha256(self.raw).hexdigest(), self.frozen["mailbox_sha256"])
+        self.assertEqual(read_mailbox(self.log, self.layout, 2), self.raw)
+
+    def test_exit_does_not_replace_frame_limit_stop(self):
+        with self.assertRaisesRegex(ValueError, "frame-limit stop"):
+            read_mailbox(self.log.replace("frame limit reached", "Exit"), self.layout, 2)
+
+    def test_last_incomplete_dump_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "Incomplete PEEK"):
+            read_mailbox(self.log + self.log.splitlines()[1] + "\n", self.layout, 2)
+
+    def test_done_and_untranslated_code_are_checked(self):
+        with self.assertRaisesRegex(ValueError, "fixture mailbox"):
+            read_mailbox(self.log.replace("52454131", "00000000"), self.layout, 2)
+        with self.assertRaisesRegex(ValueError, "untranslated code"):
+            read_mailbox(self.log + "[ee] no translated code\n", self.layout, 2)
+
+    def test_pine_fragmented_reply_and_request_framing(self):
+        expected = struct.pack("<Q", 0x0102030405060708)
+        peer = PinePeer(struct.pack("<I", 13) + b"\0" + expected)
+        command = struct.pack("<BI", 3, 0x102000)
+        self.assertEqual(CAPTURE.request(peer, command), expected)
+        self.assertEqual(peer.sent, struct.pack("<I", 9) + command)
+
+    def test_pine_failure_truncation_and_oversize_are_refused(self):
+        for reply, message in [(struct.pack("<I", 5) + b"\xFF", "refused"),
+                               (struct.pack("<I", 13) + b"\0", "EOF"),
+                               (struct.pack("<I", 450001), "reply size")]:
+            with self.subTest(message=message), self.assertRaisesRegex(RuntimeError, message):
+                CAPTURE.request(PinePeer(reply), b"\x0F")
+
+
+if __name__ == "__main__":
+    unittest.main()

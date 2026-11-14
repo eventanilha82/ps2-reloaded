@@ -68,7 +68,8 @@ afirmação de hash de conteúdo. Inputs comerciais continuam somente leitura.
 6. Integre por squash, sincronize a `main` local e retire a branch concluída.
    Não reescreva histórico publicado nem publique código derivado dos jogos.
 
-Para localizar um fix, comece pelo [registro C1–C20](CONTRIBUTIONS.md).
+O check nativo inclui o [oráculo EE congelado](differential-testing.md).
+Para localizar um fix, comece pelo [registro de adaptações](CONTRIBUTIONS.md).
 CI Linux confere a CLI e fontes publicáveis; execução Metal e homologação
 de cada jogo têm evidências próprias. Nenhum desses checks certifica campanha.
 

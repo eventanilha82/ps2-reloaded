@@ -9,6 +9,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 |---|---|
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
+| EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |
 | GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
 | GoW I progression | First two Hydra encounters/QTEs and route to Shipwrecked Vessel, from checkpoints; swimming, net, beams and archer introduction complete |
 | GoW I replay | Deck through second Hydra victory: 14,100 frames without intermediate loads; entire final snapshot and 117 captures match the nine segments |
@@ -37,6 +38,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).
 
 Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
+[independent EE/FPU/memory](../evidence/ee-differential.json),
 [GoW I state replay](../evidence/gow1-state-replay.json),
 [GoW I progression](../evidence/gow1-progression.json),
 [GoW I beam replay](../evidence/gow1-beam-replay.json),

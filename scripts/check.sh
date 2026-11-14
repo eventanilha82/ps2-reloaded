@@ -17,4 +17,5 @@ if [ "${1:-}" = --native ]; then
   done
   python3 third_party/ps2-web-recomp/scripts/test_vu_codegen.py clang++
   python3 scripts/native_smoke.py
+  python3 scripts/ee_reference_smoke.py
 fi

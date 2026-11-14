@@ -9,7 +9,7 @@
 | M2 — Launcher Rust | Concluído no escopo CLI | Inspect/build/run/verify, manifests, supervisão, integridade, VU incremental e refresh |
 | M3 — GoW II | Integração funcional entregue; homologação parcial | Gameplay e dois save points; progressão completa ainda aberta |
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
-| M5 — Validação diferencial | Parcial | Componentes GS/input/saves cobertos; estados, comportamento e timing a ampliar |
+| M5 — Validação diferencial | Parcial | Oráculo EE de 52 casos e componentes GS/input/saves; estados de jogos, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU e correções gerais; profiling sustentado, resolução e lacunas de fidelidade a ampliar |
 | M7 — Distribuição | Pendente | Pacote macOS e validação própria Linux/Windows |
 
@@ -24,8 +24,9 @@ Fechar integração preserva os critérios completos de aceitação na
    nos dois títulos. Ampliar pontos de save e escrita nativa em outros slots de GoW I; a troca
    bidirecional com PCSX2 está coberta em Shipwrecked Vessel. Resolver a diferença
    de calendário exibido; validar controle físico substituto quando
-   disponível. Comparar estados EE/FPU/memória e comportamento de física,
-   colisões, IA, animação e timing.
+   disponível. Expandir FPU para FCR31/exceções, divisão inexata e limites
+   numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
+   física, colisões, IA, animação e timing.
 2. **M6:** medir CPU/GPU/VU e frame time no caminho final; otimizar a base
    existente mantendo clocks. Validar 2×/3× em jogo, avançar para 4K e tratar
    lacunas como reverb SPU2 com referência e teste próprios.

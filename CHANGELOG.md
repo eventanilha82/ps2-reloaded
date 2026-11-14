@@ -17,5 +17,7 @@
   o calendário BCD, nas interfaces IOP e RPC.
 - **Engenharia:** dependências fixadas, staging auditado, fixtures próprias,
   documentação técnica PT/EN e créditos/notices dos componentes utilizados.
+  Oráculo EE de 52 casos compara 896 bytes com capturas do PCSX2 2.8.2;
+  o gate nativo recusa resultado incompleto ou divergente.
 
 Estado por jogo e limitações: [compatibilidade](docs/compatibility.md).

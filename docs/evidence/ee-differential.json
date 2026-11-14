@@ -1,0 +1,213 @@
+{
+  "date": "2026-11-14",
+  "kind": "Independent finite EE/FPU/memory differential regression",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "project_base_commit": "dd222266bd7c913ff30bd452c1de9650d0288bde",
+  "runtime_or_game_code_changes": false,
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "fixture": {
+    "generator": "tests/ee_fixture.py",
+    "frozen_reference": "tests/fixtures/ee-reference.json",
+    "elf_sha256": "f35701ca975a37c13492c1736774015bd523fb96cc0badf7db78a6a3f1739468",
+    "iso_sha256": "2705b9257e3882991797a6488925694c92c72f8a52998797ab06158308d00056",
+    "same_elf_in_native_and_reference": true,
+    "entry": "00100000",
+    "mailbox": "00102000",
+    "mailbox_bytes": 896,
+    "instruction_words": 282,
+    "cases": 52,
+    "case_groups": {
+      "integer": 14,
+      "control": 3,
+      "memory": 11,
+      "hi-lo": 4,
+      "mmi": 6,
+      "fpu": 14
+    },
+    "result_format": "16-byte slots with observed GPR/FPR/HI/LO or memory bits, plus control header and unchanged canaries",
+    "termination": "Write completion word after every case, then stable self-loop"
+  },
+  "reference": {
+    "name": "PCSX2",
+    "version": "2.8.2",
+    "installed_executable_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
+    "bios_sha256": "f4c948e61a291d4b3f92a141e550cf8357204287a31ff784caccbedaef910c9d",
+    "source_protocol": "https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/PINE.cpp",
+    "collector": "scripts/capture_ee_reference.py",
+    "transport": "Read-only Read64/Version/Status requests through a private owner-only Unix socket; no guest-memory writes",
+    "private_profiles": true,
+    "renderer": "Null GS (a reference window still opens in the installed Qt build)",
+    "rounding_clamping": "PCSX2 v2.8.2 CPU defaults; recompiler/interpreter selected through explicit EnableEE setting",
+    "modes_equal": true,
+    "capture_record": {
+      "private_file": ".work/ee-reference/1794670619845076000/capture.json",
+      "sha256": "04288af29cb05493a2080a6680d19485d2f583f72e8cf56bb60486a18b382294"
+    },
+    "runs": [
+      {
+        "mode": "recompiler",
+        "version": "PCSX2 v2.8.2",
+        "mailbox_bytes": 896,
+        "mailbox_sha256": "1c381111c265b3651583da634f1ae1c1eaa7d1e0f0c717704d4e3692d551dfd5",
+        "completion_word": "52454131",
+        "mailbox_read_twice_and_equal": true,
+        "snapshot_loaded": false,
+        "memory_cards_disabled": true,
+        "stop": "fixture completed; supervisor requested shutdown",
+        "returncode": 0,
+        "child_reaped": true,
+        "forced_kill": false,
+        "settings_before": {
+          "private_file": ".work/ee-reference/1794670619845076000/recompiler/settings-before.ini",
+          "sha256": "dca1f093f82657290867be9d9912059726bac4272cec723df92e92d7b1b95335"
+        },
+        "process": {
+          "private_file": ".work/ee-reference/1794670619845076000/recompiler/process.json",
+          "sha256": "f2d006982124be3d7b49bfc2fca751b3460682d6a07b3baea22c4ac733997c9a"
+        },
+        "result": {
+          "private_file": ".work/ee-reference/1794670619845076000/recompiler/result.json",
+          "sha256": "04af2c5948f657910adc542bdeabbc458d0de00cf00e4261a944132b33672696"
+        },
+        "emulator_log": {
+          "private_file": ".work/ee-reference/1794670619845076000/recompiler/emulog.txt",
+          "sha256": "4764d1d83555d0550f5ff709c7c9791cb07ef015fd374a322eff6652a7fdd95c"
+        }
+      },
+      {
+        "mode": "interpreter",
+        "version": "PCSX2 v2.8.2",
+        "mailbox_bytes": 896,
+        "mailbox_sha256": "1c381111c265b3651583da634f1ae1c1eaa7d1e0f0c717704d4e3692d551dfd5",
+        "completion_word": "52454131",
+        "mailbox_read_twice_and_equal": true,
+        "snapshot_loaded": false,
+        "memory_cards_disabled": true,
+        "stop": "fixture completed; supervisor requested shutdown",
+        "returncode": 0,
+        "child_reaped": true,
+        "forced_kill": false,
+        "settings_before": {
+          "private_file": ".work/ee-reference/1794670619845076000/interpreter/settings-before.ini",
+          "sha256": "5e7f70694e8432b2b5d68a2f8161f1d06a210f50bb09719f5cfd7a213e47060b"
+        },
+        "process": {
+          "private_file": ".work/ee-reference/1794670619845076000/interpreter/process.json",
+          "sha256": "92a49ab1164b4c23b044147bdcadb929daefbb4af96a0262ff9e4f44294e1b55"
+        },
+        "result": {
+          "private_file": ".work/ee-reference/1794670619845076000/interpreter/result.json",
+          "sha256": "7e03f44a7d543bf1b36a030893def441731b553a516ca96593b3c954b4ebc7bf"
+        },
+        "emulator_log": {
+          "private_file": ".work/ee-reference/1794670619845076000/interpreter/emulog.txt",
+          "sha256": "75d8275781f3d8a23558bacb579a38a34976dc866ba5fa9456e8782dd609751d"
+        }
+      }
+    ]
+  },
+  "native": {
+    "harness": "scripts/ee_reference_smoke.py",
+    "through_launcher_build_and_run": true,
+    "fresh_fixture_build": true,
+    "host_arch": "aarch64",
+    "runner_sha256": "8fe9cbd739d0c4e4fd3076017fd279a9fb402386905264344a6bba08e85338a5",
+    "generated_units": 2,
+    "headless": true,
+    "gs_backend": "off",
+    "silent_audio": true,
+    "snapshot_loaded": false,
+    "requested_frames": 2,
+    "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+    "returncode": 0,
+    "mailbox_sha256": "1c381111c265b3651583da634f1ae1c1eaa7d1e0f0c717704d4e3692d551dfd5",
+    "cases_equal": 52,
+    "mismatches": [],
+    "all_mailbox_bytes_equal": true,
+    "iso_unchanged": true,
+    "build_process": {
+      "private_file": ".work/ee-differential/1794671312022239000/build-process.json",
+      "sha256": "c6df311dfe458436f17b6a953d8e2eb0923478d3cca5c405d9f362dc8414e1de"
+    },
+    "run_process": {
+      "private_file": ".work/ee-differential/1794671312022239000/run-process.json",
+      "sha256": "d43b4e8458d263086e3f5b64b9df0665e97051c484aedbf7cf96b8fa936b7f22"
+    },
+    "result": {
+      "private_file": ".work/ee-differential/1794671312022239000/result.json",
+      "sha256": "6c60e0f0b283191940d3d254f5eb030c609ba78e291a43f6210769fa613030b0"
+    },
+    "native_log": {
+      "private_file": ".work/ee-differential/1794671312022239000/project/.work/ps2recomp/logs/eeprobe-1794671320108885000.log",
+      "sha256": "b4422fc04877bdf45d4af986b694b1bd8c07305e2e7d01d3d22deed14e192bc3"
+    }
+  },
+  "integration": {
+    "normal_command": "scripts/check.sh",
+    "normal_returncode": 0,
+    "rust_tests_passed": 10,
+    "python_tests_passed": 21,
+    "normal_log": {
+      "private_file": ".work/m5-ee/2026-11-14/check-final.log",
+      "sha256": "c2650236bd175f3e44c7334cc9f68ac93bfd552bf6eb9c6ad63b5b29187b9ccc"
+    },
+    "extended_command": "scripts/check.sh --native",
+    "extended_returncode": 0,
+    "extended_log": {
+      "private_file": ".work/m5-ee/2026-11-14/check-native-final.log",
+      "sha256": "8e65057b06ead8cfcc9e49d2ce8a87ab3e1e2daedf4adcf086a7d97fbc83984d"
+    },
+    "includes_existing_synthetic_exit_vu_gs_input_audio_persistence_checks": true,
+    "new_ee_gate_wired_into_extended_check": true,
+    "real_gpu_comparison_requested": false
+  },
+  "harness_cancellation": {
+    "strategy": "SIGINT cooperative CLI cancellation, wait3s, then TERM/KILL escalation and wait",
+    "separate_cli_child_process_group_test": true,
+    "before_log": {
+      "private_file": ".work/m5-ee/2026-11-14/cleanup-before.log",
+      "sha256": "26bda68a04827baf9554833ce8883a577b3a993e3a61317052aa30dc3c6be4ef"
+    },
+    "before_returncode": 1,
+    "before_failure": "CLI child remained alive; negative-control test cleaned up its own child in finally",
+    "after_log": {
+      "private_file": ".work/m5-ee/2026-11-14/cleanup-after.log",
+      "sha256": "c6474e0d37dfaff1b0386d2a03255830e757fa8ea1f4e490a8fb717544cf46fe"
+    },
+    "after_returncode": 0,
+    "launcher_runtime_changed": false
+  },
+  "guard_tests": [
+    "Frozen ELF/layout/mailbox identity",
+    "Missing frame-limit reason or untranslated code refused",
+    "Incomplete last PEEK dump refused",
+    "Missing completion word refused",
+    "Fragmented PINE replies decoded",
+    "Failure tags, EOF and oversized PINE replies refused"
+  ],
+  "normal_cards": [
+    {
+      "path": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "bytes": 8650752,
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged_after_batch": true
+    },
+    {
+      "path": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "bytes": 8650752,
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged_after_batch": true
+    }
+  ],
+  "scope_limits": [
+    "52 finite instruction/value cases; not a complete R5900 instruction or numerical-domain certification.",
+    "The two PCSX2 modes share one emulator codebase and are software references, not independent physical-console measurements.",
+    "Observed controlled register/memory stores, not complete live CPU snapshots or game-state equivalence.",
+    "No independent EE cycle, frame-time or game timing acceptance; the native frame count is only a stop guard.",
+    "FCR31/exception flags, inexact division and floating-point boundary behavior need separate reference coverage.",
+    "VU, DMA/VIF/IOP, graphics, audio, full game routes/campaigns and replacement physical controller remain separate validation scopes.",
+    "Commercial ISO/BIOS bytes, generated game code, cards and game memory dumps are not published; frozen words come exclusively from this original synthetic fixture."
+  ]
+}
