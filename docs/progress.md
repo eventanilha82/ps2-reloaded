@@ -12,13 +12,13 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
 | Progressão GoW I | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel, desde checkpoints; nado, rede, vigas e cinematic dos arqueiros concluídos |
 | Replay GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
-| Saves GoW I | Shipwrecked Vessel: formatação, save e sobrescrita pelo jogo; dois loads pelo menu em processos novos, sem snapshots; cartão persistente criado sem substituir saves |
+| Saves GoW I | Shipwrecked Vessel: save/sobrescrita nativos no slot 1; PCSX2 2.8.2 carregou esse save e gravou o slot 2; ambos recarregados nativamente sem snapshots; cards normais preservados |
 | Referência GoW I | PCSX2 2.8.2: rota até o convés, um baú e início da segunda Hydra observados; comparação qualitativa, sem equivalência de frames/estados; combate de referência não concluído |
 | GoW II | Dois encontros e saves reais no banho/Palácio; progressão até a entrada de Eastern Ramparts |
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
-| Próximo fechamento | Ampliar comparação independente de estados/timing e cenas/AV sync; outros slots/pontos de save e interoperabilidade GoW I com PCSX2 |
+| Próximo fechamento | Ampliar comparação independente de estados/timing e cenas/AV sync; outros pontos de save e escrita nativa em outros slots; calendário exibido ainda difere da referência |
 
 ## Contratos vigentes
 
@@ -42,6 +42,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [replay do convés GoW I](evidence/gow1-deck-replay.json),
 [segunda Hydra e controle independente](evidence/gow1-second-hydra.json),
 [saves GoW I](evidence/gow1-save-cycle.json),
+[interoperabilidade GoW I](evidence/gow1-save-interop.json),
 [controle de referência GoW I](evidence/gow1-reference-control.json),
 [saves GoW II](evidence/gow2-save-cycle.json), [C18](evidence/gs-vsync.json),
 [C19](evidence/audio-shutdown.json), [C20](evidence/presentation-lifecycle.json).

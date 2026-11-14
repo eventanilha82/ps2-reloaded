@@ -20,8 +20,9 @@ preserves full acceptance in the [per-game matrix](compatibility.md).
 ## Next sequence
 
 1. **M5:** extend independent route, scene/audio/AV-sync comparisons in both titles.
-   Cover other GoW I save slots/points and PCSX2 card interoperability;
-   validate a replacement controller when available. Compare EE/FPU/memory
+   Extend GoW I save points and native writes to other slots; bidirectional
+   PCSX2 exchange is covered at Shipwrecked Vessel. Resolve the displayed
+   calendar difference; validate a replacement controller when available. Compare EE/FPU/memory
    states, physics, collisions, AI, animation and timing independently.
 2. **M6:** profile CPU/GPU/VU/frame time on the final path; optimize the existing
    base without clock changes. Validate 2×/3× in games, progress to 4K and

@@ -243,12 +243,13 @@
     "gow1_normal_card_exists": false,
     "gow2_normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
     "scope": "Reference sessions only, before native Shipwrecked Vessel persistence validation.",
-    "subsequent_native_evidence": "gow1-save-cycle.json"
+    "subsequent_native_evidence": "gow1-save-cycle.json",
+    "subsequent_interoperability_evidence": "gow1-save-interop.json"
   },
   "limits": [
     "Manual observation with emulator pauses does not measure command latency, real-time input timing or continuous interactive speed.",
     "No independent EE/FPU/memory/timing, pixel-fidelity, audio or AV-sync acceptance follows from this run.",
-    "Reference second Hydra combat, GoW I PCSX2 card interoperability and complete campaign acceptance remain open.",
+    "Reference second Hydra combat and complete campaign acceptance remain open; later card interoperability is scoped in gow1-save-interop.json.",
     "Commercial inputs, images, machine snapshots, cards and raw process records remain private.",
     "Selected successful recordings include snapshot boundaries and keyboard recovery; they are not a continuous reference replay or a timing comparison.",
     "Prisoner dialogue and the stair landing were observed after the saved hold-floor checkpoint; no matching native/reference frame capture was made there."

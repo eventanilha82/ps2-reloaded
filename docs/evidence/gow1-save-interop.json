@@ -1,0 +1,207 @@
+{
+  "date": "2026-11-13",
+  "game_id": "gow1",
+  "boot_id": "SCUS_973.99",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "gpu": "Apple M4",
+  "internal_scale": 1,
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "revision_status": "fingerprinted-unverified",
+  "kind": "Bidirectional original-menu memory-card interoperability; no machine snapshots",
+  "scope": "One Shipwrecked Vessel save point; native-written logical slot 1 and reference-written logical slot 2",
+  "runtime_or_game_code_changes": false,
+  "native_save_origin": "gow1-save-cycle.json",
+  "reference": {
+    "name": "PCSX2",
+    "version": "2.8.2",
+    "installed_binary_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
+    "renderer": "Software",
+    "internal_scale": 1,
+    "isolated_profile": true,
+    "loaded_emulator_snapshot": false,
+    "private_directory": ".work/m5-gow1-interop/2026-11-13/reference-interop-lzr335mt",
+    "process_record_sha256": "6354cfc0efc9a59faba63a0cb9228123ff922657b915e8e48863ecda98afd3f2",
+    "result_record_sha256": "65f1ae18b60637830759560708ad29a92ccfe2ae7c6ca048da4fce12454dc2d3",
+    "returncode": 0,
+    "supervisor_stop": "requested stop",
+    "reaped": true,
+    "native_slot_load": {
+      "logical_slot": 1,
+      "original_load_menu": true,
+      "save_title": "Shipwrecked Vessel",
+      "difficulty": "Mortal (Easy)",
+      "game_time": "0:19:58",
+      "gameplay_resumed": true,
+      "card_sha256_before_save": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "card_unchanged_by_load": true
+    },
+    "save": {
+      "logical_slot": 2,
+      "empty_slot_selected": true,
+      "created_by_original_game": true,
+      "save_complete_observed_in_live_ui": true,
+      "save_complete_f8_capture_available": false,
+      "game_time_on_subsequent_native_load": "0:20:39",
+      "card_sha256_after_save": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840"
+    },
+    "captures": [
+      {
+        "private_file": ".work/m5-gow1-interop/2026-11-13/reference-interop-lzr335mt/data/PCSX2/snaps/God of War_SCUS-97399_20261113234920.png",
+        "sha256": "b350669245a0b0baead038844d2b4db8a415739fd1c122d9514621816dfac983",
+        "observation": "Main Load menu"
+      },
+      {
+        "private_file": ".work/m5-gow1-interop/2026-11-13/reference-interop-lzr335mt/data/PCSX2/snaps/God of War_SCUS-97399_20261113234942.png",
+        "sha256": "10563ce95a345cfc728f59fead504c3a4115f1b1330325c9e5019b4ef431753e",
+        "observation": "Native slot 1 recognized in original Load menu"
+      },
+      {
+        "private_file": ".work/m5-gow1-interop/2026-11-13/reference-interop-lzr335mt/data/PCSX2/snaps/God of War_SCUS-97399_20261113235038.png",
+        "sha256": "1da8306f4d265a7231abcdad530d439bc6741d72c220c3d4c03f2840f75a8c4c",
+        "observation": "Gameplay after loading native slot 1"
+      },
+      {
+        "private_file": ".work/m5-gow1-interop/2026-11-13/reference-interop-lzr335mt/data/PCSX2/snaps/God of War_SCUS-97399_20261113235147.png",
+        "sha256": "a6d27b07b007012201512096b5f35995f915784a44d2c33adb28a2ada12ba31c",
+        "observation": "Empty logical slot 2 selected before reference save"
+      }
+    ]
+  },
+  "native_cold_loads": [
+    {
+      "logical_slot": 2,
+      "save_writer": "PCSX2 original game",
+      "new_process": true,
+      "loaded_runtime_snapshot": false,
+      "original_menu_load": true,
+      "save_title": "Shipwrecked Vessel",
+      "difficulty": "Mortal (Easy)",
+      "game_time": "0:20:39",
+      "load_complete_observed": true,
+      "gameplay_resumed": true,
+      "card_unchanged_by_load": true,
+      "card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "process": {
+        "private_directory": ".work/m5-gow1-save/m5-interop-cold-slot2-002-1794624914192644000",
+        "process_record_sha256": "494645fdef23ed9b8bfd8d313c60224d736bf82bb4444d79324d13be1288da6b",
+        "result_record_sha256": "ba9e682a119dc8d173dd1873fc50ee5f49419ccbc9c81fe4aac07fdcaa3dcad6",
+        "halt": "[ee] stopped after 3001 frames, 14753483507 cycles: frame limit reached",
+        "returncode": 0,
+        "supervisor_stop": "runner exit",
+        "metal": true,
+        "silent_audio": true,
+        "window": false,
+        "presses": [
+          "300:start:6",
+          "600:down:6",
+          "900:cross:12",
+          "1300:right:6",
+          "1600:cross:12",
+          "1900:cross:12"
+        ]
+      },
+      "captures": [
+        {
+          "frame": 1500,
+          "private_file": ".work/m5-gow1-save/m5-interop-cold-slot2-002-1794624914192644000/shots/frame_01500.ppm",
+          "sha256": "72d58dae8b4ae131f8fa78b136eee644730f90bdb7655131787ab139b44720a9"
+        },
+        {
+          "frame": 1800,
+          "private_file": ".work/m5-gow1-save/m5-interop-cold-slot2-002-1794624914192644000/shots/frame_01800.ppm",
+          "sha256": "9338e14fdd6de807ccd00213127d15599a1b7bc5cc703e502c1002a65eb35703"
+        },
+        {
+          "frame": 3000,
+          "private_file": ".work/m5-gow1-save/m5-interop-cold-slot2-002-1794624914192644000/shots/frame_03000.ppm",
+          "sha256": "28e31b4130bc0fda93e22f320dee6412705278fc5a511d8cbd3a9f53afe39e32"
+        }
+      ]
+    },
+    {
+      "logical_slot": 1,
+      "save_writer": "Native original game",
+      "new_process": true,
+      "loaded_runtime_snapshot": false,
+      "original_menu_load": true,
+      "save_title": "Shipwrecked Vessel",
+      "difficulty": "Mortal (Easy)",
+      "game_time": "0:19:58",
+      "load_complete_observed": true,
+      "gameplay_resumed": true,
+      "card_unchanged_by_load": true,
+      "card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "process": {
+        "private_directory": ".work/m5-gow1-save/m5-interop-cold-slot1-003-1794625067900130000",
+        "process_record_sha256": "d835a3bd8921021bbd3b30103a8d03b16528ec7cf6a76d10aa08062952dd252f",
+        "result_record_sha256": "663fdf7c8da0d2655b5a48b0d1472be670bf7bf4880ee3da8e8575b936e81796",
+        "halt": "[ee] stopped after 3001 frames, 14753483825 cycles: frame limit reached",
+        "returncode": 0,
+        "supervisor_stop": "runner exit",
+        "metal": true,
+        "silent_audio": true,
+        "window": false,
+        "presses": [
+          "300:start:6",
+          "600:down:6",
+          "900:cross:12",
+          "1600:cross:12",
+          "1900:cross:12"
+        ]
+      },
+      "captures": [
+        {
+          "frame": 1500,
+          "private_file": ".work/m5-gow1-save/m5-interop-cold-slot1-003-1794625067900130000/shots/frame_01500.ppm",
+          "sha256": "330e3849a3dea726e8e4be85264912b0dd1468dee59258e813b11e2b3c6b390a"
+        },
+        {
+          "frame": 1800,
+          "private_file": ".work/m5-gow1-save/m5-interop-cold-slot1-003-1794625067900130000/shots/frame_01800.ppm",
+          "sha256": "16b53308eff69a13cf69b327bbead2f9d76516a58c13d0982ce97024cb4ef767"
+        },
+        {
+          "frame": 3000,
+          "private_file": ".work/m5-gow1-save/m5-interop-cold-slot1-003-1794625067900130000/shots/frame_03000.ppm",
+          "sha256": "325920dd5780f3ec6b927c148db4e544a284ff11d1db92b97d150d44800ae7de"
+        }
+      ]
+    }
+  ],
+  "normal_cards": [
+    {
+      "path": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "bytes": 8650752,
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged_after_batch": true
+    },
+    {
+      "path": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "bytes": 8650752,
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged_after_batch": true
+    }
+  ],
+  "calendar_display": {
+    "native_slot1": "2026-11-13 07:47:52",
+    "reference_slot1": "2026-11-12 22:47:52",
+    "same_raw_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+    "observed_difference_hours": 9,
+    "cause_established": false,
+    "timezone_and_bios_osd_config_aligned": false,
+    "acceptance": "Not a calendar/timing equivalence claim"
+  },
+  "limits": [
+    "Two logical saves at one save point; does not cover other points, all slots or the campaign.",
+    "Native wrote slot 1; the reference wrote slot 2. This is not a native second-slot write test.",
+    "No independent EE/FPU/memory/frame/timing, pixel-fidelity, audio or AV-sync acceptance follows from card interoperability.",
+    "Reference Save Complete was observed through the live UI; retained F8 captures cover menus, resumed gameplay and the empty destination slot, not Save Complete itself.",
+    "Silent headless native probes do not validate listening quality or interactive speed.",
+    "Only metadata and hashes are published; cards, captures, commercial inputs and raw process records remain private."
+  ]
+}

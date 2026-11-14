@@ -31,7 +31,11 @@ Fixtures/directories are synthetic; normal user cards never enter tests.
 
 GoW II has real save/close/menu-load cycles at Bathhouse/Palace. Overwrite,
 two slots and interoperability used isolated copies; coverage does not imply
-other save points. GoW I still needs its own real cycle.
+other save points. GoW I covers slot 1 formatting/save/overwrite at Shipwrecked
+Vessel. PCSX2 2.8.2 loaded that save and wrote an empty logical slot 2; new
+native processes loaded both through original menus without snapshots.
+Displayed dates differ between environments; timezone/OSD settings and cause
+are not yet aligned. Other points and native writes to other slots remain open.
 
 Raw comparisons must record hash timing and tool-specific changes while
 preserving the complete file. Do not normalize bytes to force equality.
@@ -39,4 +43,6 @@ Power loss, forced termination during saving, other formats and Windows
 remain outside current validation.
 
 [Storage evidence](../evidence/memory-card-validation.json) ·
-[Game evidence](../evidence/gow2-save-cycle.json) · [Compatibility](compatibility.md).
+[GoW I saves](../evidence/gow1-save-cycle.json) ·
+[GoW I interoperability](../evidence/gow1-save-interop.json) ·
+[GoW II saves](../evidence/gow2-save-cycle.json) · [Compatibility](compatibility.md).

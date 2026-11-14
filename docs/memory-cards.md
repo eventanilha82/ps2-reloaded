@@ -33,7 +33,11 @@ Fixtures e diretórios são sintéticos; nenhum card normal entra nos testes.
 GoW II tem ciclos reais salvar/fechar/carregar pelo menu no banho e no
 Palácio. Sobrescrita/dois slots e interoperabilidade foram avaliados em
 cópias isoladas; a cobertura não se estende automaticamente a outros pontos.
-GoW I ainda precisa de seu próprio ciclo real.
+GoW I cobre formatação/save/sobrescrita no slot lógico 1 em Shipwrecked
+Vessel. O PCSX2 2.8.2 carregou esse save e gravou um slot lógico 2 vazio;
+processos nativos novos carregaram ambos pelo menu original, sem snapshots.
+A data exibida difere entre ambientes; configuração de fuso/OSD e causa ainda
+não foram alinhadas. Outros pontos e escrita nativa em outros slots seguem abertos.
 
 Comparações raw devem registrar o momento do hash e mudanças próprias de
 cada ferramenta, preservando o arquivo integral. Não normalizar bytes para
@@ -41,4 +45,6 @@ forçar igualdade. Perda de energia, encerramento forçado durante gravação,
 outros formatos e Windows permanecem fora da validação atual.
 
 [Evidência de armazenamento](evidence/memory-card-validation.json) ·
-[Evidência do jogo](evidence/gow2-save-cycle.json) · [Compatibilidade](compatibility.md).
+[Saves GoW I](evidence/gow1-save-cycle.json) ·
+[Interoperabilidade GoW I](evidence/gow1-save-interop.json) ·
+[Saves GoW II](evidence/gow2-save-cycle.json) · [Compatibilidade](compatibility.md).

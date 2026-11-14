@@ -16,7 +16,7 @@ input identity, not complete compatibility.
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
-| Saves | Shipwrecked Vessel: formatting, save, overwrite and fresh-process menu loads; one slot, persistent card preserved | Fresh-menu Bathhouse/Palace loads; overwrite/two slots in isolated cards |
+| Saves | Shipwrecked Vessel: native slot 1 format/save/overwrite; bidirectional exchange with PCSX2 2.8.2, which wrote slot 2; both loaded natively from menus; normal cards preserved | Fresh-menu Bathhouse/Palace loads; overwrite/two slots in isolated cards |
 | Timing | Independent comparison pending | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 
@@ -34,6 +34,7 @@ Selected evidence: [GoW I](../evidence/gow1-shared-runtime.json),
 [native deck replay](../evidence/gow1-deck-replay.json),
 [second Hydra and independent control](../evidence/gow1-second-hydra.json),
 [GoW I saves](../evidence/gow1-save-cycle.json),
+[GoW I interoperability](../evidence/gow1-save-interop.json),
 [qualitative PCSX2 control](../evidence/gow1-reference-control.json),
 [GoW II/saves](../evidence/gow2-save-cycle.json), [presentation](../evidence/gs-vsync.json).
 Method: [differential testing](differential-testing.md).
