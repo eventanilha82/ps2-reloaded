@@ -24,6 +24,10 @@ input identity, not complete compatibility.
 full per-game acceptance. Synthetic fixtures and frame-limit stops do not
 certify campaigns or complete PS2 semantics.
 
+The [EE oracle](../evidence/ee-differential.json) compares an original
+52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
+native AOT; independent game-state and timing acceptance remains open.
+
 Scales 2×/3× have synthetic component validation. Internal 4K, sustained
 upscaled speed, multiple monitors and Linux/Windows execution
 still require their own validation.

@@ -67,7 +67,8 @@ inputs remain read-only.
 6. Squash merge, synchronize local `main` and retire the completed branch.
    Never rewrite published history or publish game-derived code.
 
-Start with the [C1–C20 record](CONTRIBUTIONS.md) to locate a fix. Linux CI
+The native check includes the [frozen EE oracle](differential-testing.md).
+Start with the [adaptation record](CONTRIBUTIONS.md) to locate a fix. Linux CI
 checks the CLI and publication candidates; Metal execution and per-game
 acceptance have separate evidence. None of these checks certify a campaign.
 

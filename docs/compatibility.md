@@ -24,6 +24,10 @@ identificam a entrada; não certificam compatibilidade completa.
 continua sendo o critério de homologação por jogo. Fixtures sintéticas e
 paradas por limite não demonstram campanha ou semântica PS2 completa.
 
+O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
+de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com
+o AOT nativo; estados e timing dos jogos mantêm validação independente aberta.
+
 Escalas 2×/3× têm validação sintética de componentes. 4K interno, desempenho
 sustentado em resolução ampliada, múltiplos monitores e execução
 Linux/Windows ainda exigem validação própria.

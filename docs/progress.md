@@ -9,6 +9,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 |---|---|
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
+| Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
 | Progressão GoW I | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel, desde checkpoints; nado, rede, vigas e cinematic dos arqueiros concluídos |
 | Replay GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
@@ -37,6 +38,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).
 
 Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
+[EE/FPU/memória independente](evidence/ee-differential.json),
 [replay de estados GoW I](evidence/gow1-state-replay.json),
 [progressão GoW I](evidence/gow1-progression.json),
 [replay das vigas GoW I](evidence/gow1-beam-replay.json),

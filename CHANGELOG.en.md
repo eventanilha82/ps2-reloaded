@@ -17,5 +17,7 @@
   BCD calendar encoding, in both IOP and RPC interfaces.
 - **Engineering:** pinned dependencies, audited staging, original fixtures,
   PT/EN technical docs and credits/notices for used components.
+  A 52-case EE oracle compares 896 bytes against PCSX2 2.8.2 captures;
+  the native gate rejects incomplete or differing results.
 
 Per-game status and limitations: [compatibility](docs/en/compatibility.md).
