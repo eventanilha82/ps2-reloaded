@@ -193,10 +193,14 @@ pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
 
 #[cfg(unix)]
 pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
-    let patches: Patches = toml::from_str(include_str!(
-        "../../../patches/ps2-web-recomp-card-shutdown.toml"
-    ))?;
-    stage_files(upstream, destination, &patches.files, false)
+    let mut patches = Vec::new();
+    for text in [
+        include_str!("../../../patches/ps2-web-recomp-card-shutdown.toml"),
+        include_str!("../../../patches/ps2-web-recomp-fpu-control.toml"),
+    ] {
+        patches.extend(toml::from_str::<Patches>(text)?.files);
+    }
+    stage_files(upstream, destination, &patches, false)
 }
 
 #[cfg(not(unix))]
@@ -241,6 +245,10 @@ mod tests {
                 "",
                 include_str!("../../../patches/ps2-web-recomp-card-shutdown.toml"),
             ),
+            (
+                "",
+                include_str!("../../../patches/ps2-web-recomp-fpu-control.toml"),
+            ),
         ] {
             sources.push((directory, toml::from_str::<Patches>(spec).unwrap().files));
         }
@@ -284,6 +292,7 @@ mod tests {
         fs::create_dir_all(&destination).unwrap();
         for file in [
             "system.cpp",
+            "cop.cpp",
             "iop/spu2.cpp",
             "iop/sio2.cpp",
             "iop/sio2.hpp",
@@ -326,7 +335,7 @@ mod tests {
         );
         stage_iop(&source.join("iop"), &destination.join("iop")).unwrap();
         stage_runtime(&source, &destination).unwrap();
-        for file in ["system.cpp", "iop/sio2.cpp"] {
+        for file in ["system.cpp", "cop.cpp", "iop/sio2.cpp"] {
             let path = source.join(file);
             let original = fs::read_to_string(&path).unwrap();
             fs::write(&path, original + "\n").unwrap();

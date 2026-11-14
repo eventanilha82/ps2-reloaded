@@ -28,6 +28,10 @@ The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
 native AOT; independent game-state and timing acceptance remains open.
 
+C22 adds [77 FPU control cases](../evidence/fpu-control.json) based on
+third-party published hardware observations. This covers CFC1/CTC1 transfers,
+without certifying arithmetic exceptions or complete FPU fidelity.
+
 Scales 2×/3× have synthetic component validation. Internal 4K, sustained
 upscaled speed, multiple monitors and Linux/Windows execution
 still require their own validation.

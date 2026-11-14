@@ -12,6 +12,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 |---|---|---|
 | Fixture MIPS própria | Delay slots, 64/128 bits, FPU e Exit por stores explícitos em RAM | Cobertura finita de instruções |
 | EE contra PCSX2 | Mesmo ELF próprio, 52 casos e 896 bytes iguais nos dois modos EE da referência e no AOT nativo | Valores finitos; estados completos e timing continuam abertos |
+| Controle FPU contra observações de hardware | 77 casos próprios de CFC1/CTC1 e 1.296 bytes comparados a resultados publicados do ps2autotests | Dados de terceiros; nosso ELF não foi executado em console físico |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -52,9 +53,34 @@ leitura; usa cópia privada da BIOS e saída em `.work/`. Ela não atualiza o
 oráculo congelado. Mudanças de fixture ou referência exigem nova captura e
 revisão independente. O caminho foi validado no macOS ARM64.
 
-FCR31/exceções, divisão inexata, limites de rounding/overflow/underflow, VU,
-DMA/VIF/IOP, estados de jogos e timing exigem cobertura própria.
+Exceções aritméticas, divisão inexata, limites de rounding/overflow/underflow,
+VU, DMA/VIF/IOP, estados de jogos e timing exigem cobertura própria.
 [Resultados e limites](evidence/ee-differential.json).
+
+## Registradores de controle FPU
+
+`tests/fpu_control_fixture.py` executa transferências CFC1/CTC1 e armazena
+leituras, FCR31 e canários. As expectativas são separadas do gerador e vêm
+dos [resultados de PS2 publicados pelo ps2autotests](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/fcr.expected),
+com revisão, hashes e [licença ISC](../licenses/ps2autotests-ISC.txt) preservados.
+O ELF próprio reorganiza essas transferências; não é uma captura nossa de hardware.
+
+C22 adapta somente `cop.cpp` no staging: CFC1 seleciona o ID `0x2E30` em
+0–15 e FCR31 em 16–31; FCR31 conserva bits fixos `0x01000001` e graváveis
+`0x0083C078`. A leitura também normaliza valores antigos sem alterar o formato
+dos snapshots. CTC1 continua escrevendo somente o seletor 31; os demais
+aliases de escrita não foram validados. Não muda a aritmética FPU.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-control
+python3 scripts/capture_ee_reference.py --suite fpu-control --pcsx2 '<executável instalado>' --bios '<BIOS existente>'
+```
+
+O recompilador EE do PCSX2 2.8.2 coincidiu nos 77 casos; seu interpretador
+divergiu nos 77. O coletor preserva ambos e retorna erro quando os modos
+divergem. Essa captura adicional não substitui o oráculo publicado.
+A regressão nativa exige todos os bytes e integra `scripts/check.sh --native`.
+[Evidência C22](evidence/fpu-control.json).
 
 ## Consistência dos checkpoints
 

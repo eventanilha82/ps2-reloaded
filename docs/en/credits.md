@@ -41,7 +41,7 @@ the process through the CLI and SDK.
 Adaptations are versioned under `patches/` and applied to private staging;
 the upstream checkout remains identifiable and clean. The renderer and
 recompilers remain the reused PS2 Web components. The
-[C1–C20 record](CONTRIBUTIONS.md) describes local changes, including the
+[C1–C22 record](CONTRIBUTIONS.md) describes local changes, including the
 withdrawn experiment. These contributions have not been submitted upstream.
 
 ## Development tools
@@ -51,6 +51,12 @@ coordinate the existing pipeline; CMake and Ninja manage C++ builds.
 Gitleaks 8.30.1 scans for secrets before push and in CI. Rust packages are
 identified individually in the Cargo inventory; Gitleaks and build tools
 serve development tasks.
+
+[ps2autotests — unknownbrackets and contributors](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
+provides the hardware observations used by the FPU control oracle.
+The revision and `fcr.cpp`/`fcr.expected` hashes are pinned; derived
+expectations retain the [ISC notice](../../licenses/ps2autotests-ISC.txt).
+This is test data; no code from that project is linked into the runtime.
 
 Revisions/artifacts: [pins](../../third_party/pins.toml) and [Cargo.lock](../../Cargo.lock).
 On GitHub, `third_party/` contains the manifest; bootstrap obtains local

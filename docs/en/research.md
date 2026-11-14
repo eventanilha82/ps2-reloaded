@@ -18,6 +18,7 @@ contracts and verifiable general fixes.
 | Incremental AOT | Discovery/compile-vu expand coverage without rebuilding the entire pipeline; misses and stop reasons remain visible. |
 | Saves outside builds | Persistence survives staging; complete-file replacement and retry avoid partial commits. |
 | Full CDVD calendar | C21 shifts the timestamp to GMT+9 before extracting day/month/year and encoding BCD. Both interfaces follow the same rule; display timezone and OSD remain separate. |
+| Hardware-observed FPU control | C22 fixes read aliases and FCR31 fixed/writable bits in the existing runtime. Expectations derive from pinned ps2autotests data (ISC); the PCSX2 recompiler agrees, interpreter differs. Arithmetic exceptions remain open. [Method](differential-testing.md#fpu-control-registers). |
 | Accuracy before upscaling | 1× is the reference. 2×/3×/4K require fidelity, frame-time and audio measurements. |
 | Layered validation | Fixtures isolate mechanisms, games validate integration, independent comparisons assess behavior/timing. These levels are distinct. |
 
