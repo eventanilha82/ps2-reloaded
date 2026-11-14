@@ -1,4 +1,5 @@
 //! Process adapter to the pinned native runtime. No new CPU or renderer.
+mod native_tools;
 mod source_patch;
 use anyhow::{Context, Result, bail, ensure};
 use game_manifest::{Manifest, valid_id};
@@ -266,7 +267,7 @@ fn link_directory(_source: &Path, _destination: &Path) -> Result<()> {
 
 fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
     check_runtime_revision(ctx)?;
-    let tools = ctx.project.join(".work/native-tools");
+    let tools = native_tools::directory(ctx);
     ensure!(
         tools.join("eerecomp").is_file() && tools.join("vurecomp").is_file(),
         "Native tools are not built. Run scripts/bootstrap.sh"
@@ -429,21 +430,7 @@ pub fn native_arch(path: &Path) -> Result<&'static str> {
 }
 
 fn prepare_build_tools(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Result<()> {
-    if cfg!(target_os = "macos") {
-        for runtime_tools in [false, true] {
-            let mut command = Command::new("python3");
-            command.arg(ctx.project.join("scripts/sign_local_tools.py"));
-            if runtime_tools {
-                command.arg("--runtime-tools");
-            }
-            ensure!(
-                run_logged(&mut command, log, None, cancel)?.success(),
-                "Cannot prepare local build tool signatures; see {}",
-                log.display()
-            );
-        }
-    }
-    Ok(())
+    native_tools::prepare(ctx, log, cancel)
 }
 
 pub fn build(
@@ -473,9 +460,10 @@ pub fn build(
         manifest.game.id,
         &inspected.sha256[..16]
     ));
-    prepare_stage(ctx, &stage)?;
+    fs::create_dir_all(&stage)?;
     let log = stage.join("build.log");
     prepare_build_tools(ctx, &log, cancel)?;
+    prepare_stage(ctx, &stage)?;
     let sdk_log = Log::new(ctx.state.join("launcher.log"));
     sdk_log.info(&format!(
         "build {} ISO {} ELF {} runtime {}",
@@ -563,6 +551,7 @@ pub fn build(
         revision_status: inspected.revision_status.clone(),
         exploration_halt,
     };
+    native_tools::mark_generated(&stage, &manifest.game.id)?;
     fsx::write_atomic(
         &ctx.receipt_path(&manifest.game.id)?,
         serde_json::to_vec_pretty(&receipt)?,
@@ -724,6 +713,7 @@ fn relink_native(
         &ctx.upstream().join("runtime/src/gs"),
         &stage.join("runtime/src/gs"),
     )?;
+    native_tools::refresh_ee(ctx, stage, &receipt.game_id, &receipt.elf, log, cancel)?;
     fsx::write_atomic(
         &stage.join("CMakeLists.txt"),
         portable_cmake(&fs::read_to_string(ctx.upstream().join("CMakeLists.txt"))?)?,
@@ -735,6 +725,10 @@ fn relink_native(
         .env("PATH", tool_path(ctx)?)
         .env("CMAKE_PREFIX_PATH", ctx.project.join(".tools/native"));
     let result = (|| -> Result<()> {
+        // A rollback can restore an old binary with a fresh timestamp. Force
+        // the link output while retaining all reusable compilation objects.
+        // The verified backup above restores this owned output on failure.
+        fs::remove_file(&receipt.runner)?;
         ensure!(
             run_logged(&mut command, log, None, cancel)?.success(),
             "Native runtime relink failed"
@@ -758,6 +752,7 @@ fn relink_native(
             native_arch(&receipt.runner)? == receipt.host_arch,
             "Updated runner has the wrong architecture"
         );
+        native_tools::mark_generated(stage, &receipt.game_id)?;
         Ok(())
     })();
     if let Err(error) = result {
@@ -770,7 +765,7 @@ fn relink_native(
     sha256(&receipt.runner)
 }
 
-/// Reuse translated EE/VU units when only the host runtime changes.
+/// Refresh the runtime, regenerating EE only when its generator revision changed.
 pub fn refresh_runtime(ctx: &ContextPaths, id: &str, cancel: &AtomicBool) -> Result<Receipt> {
     let _guard = ctx.lock(id)?;
     let mut receipt = ctx.read_receipt(id)?;
@@ -785,7 +780,7 @@ pub fn refresh_runtime(ctx: &ContextPaths, id: &str, cancel: &AtomicBool) -> Res
     let log = work.join("refresh.log");
     prepare_build_tools(ctx, &log, cancel)?;
     eprintln!(
-        "Refreshing native runtime for {id}; reusing EE/VU code. Log: {}",
+        "Refreshing native runtime for {id}; checking the EE generator revision. Log: {}",
         log.display()
     );
     receipt.executable_sha256 = relink_native(ctx, &receipt, &work, &log, cancel)?;
@@ -863,7 +858,7 @@ pub fn compile_vu(
     let backup = work.join("ps2run.previous");
     fs::copy(&receipt.runner, &backup)?;
     let compiler = work.join("vurecomp");
-    fs::copy(ctx.project.join(".work/native-tools/vurecomp"), &compiler)?;
+    fs::copy(native_tools::directory(ctx).join("vurecomp"), &compiler)?;
     if cfg!(target_os = "macos") {
         let status = Command::new("/usr/bin/codesign")
             .args(["--force", "--sign", "-"])

@@ -14,6 +14,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/launcher/` | Commands, result presentation and CLI contracts |
 | `crates/game-manifest/` | Game manifests and configuration validation |
 | `crates/runtime-bridge/` | Staging, audited patches, builds, supervised execution and integrity |
+| `crates/runtime-bridge/src/native_tools.rs` | Existing-recompiler cache, generator revision and EE regeneration |
 | `scripts/disc_bridge.py` | Bridge to disc inspection/preparation and existing tools |
 | `games/` | Experimental title configuration; recognition does not certify compatibility |
 | `patches/` | Reproducible general runtime adaptations with exact preimages |
@@ -42,12 +43,18 @@ adaptations are versioned in `patches/`, without vendoring checkouts.
 | `third_party/*/` | Dependency/reference checkouts; never edit to hide adaptations |
 | `.tools/`, `.cache/`, `target/` | Local tools and caches; preserve warm execution |
 | `.work/ps2recomp/builds/` | Private builds, generated EE/VU sources and reusable AOT objects |
+| `.work/native-tools/adapted*` | Audited tool/source staging; original bootstrap tools preserved |
 | `.work/ps2recomp/games/` | Active receipts identifying builds and hashes |
 | `.work/ps2recomp/saves/` | Persistent saves; rebuilds/cleanup never remove or rewrite cards |
 | Other `.work/` areas | Private logs, comparisons, snapshots and evidence |
 
-`refresh-runtime` updates the runtime without extracting/regenerating game
-logic. Incremental builds may still recompile invalidated objects; record
+`refresh-runtime` updates the runtime and regenerates EE when the generator
+revision changes, using the original ELF and discovered entries. VU sources
+are preserved; the generator rewrites only changed content. Preparation
+validates the checkout before configuring tools and refuses symlink cache
+roots. Linking is forced with a backup so a freshly timestamped restored
+binary cannot hide current objects after failure.
+Incremental builds may recompile invalidated objects; record
 actual reuse. Size/mtime checks are not content-hash checks. Commercial
 inputs remain read-only.
 

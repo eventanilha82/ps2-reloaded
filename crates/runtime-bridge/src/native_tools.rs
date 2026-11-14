@@ -1,0 +1,259 @@
+//! Build the pinned recompilers in an owned cache, preserving bootstrap tools.
+use super::{
+    ContextPaths, RUNTIME_REV, check_runtime_revision, native_arch, run_logged, sha256,
+    source_patch, tool_path,
+};
+use anyhow::{Context, Result, ensure};
+use rea_launcher::{fsx, identify, instance};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    process::Command,
+    sync::atomic::AtomicBool,
+    time::Duration,
+};
+
+pub(crate) fn directory(ctx: &ContextPaths) -> PathBuf {
+    ctx.project.join(".work/native-tools/adapted")
+}
+
+pub(crate) fn revision() -> String {
+    let source = format!(
+        "{RUNTIME_REV}\n{}",
+        include_str!("../../../patches/ps2-web-recomp-fpu-codegen.toml")
+    );
+    identify::hex(&identify::sha256(source.as_bytes()))
+}
+
+pub(crate) fn prepare(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Result<()> {
+    check_runtime_revision(ctx)?;
+    // Synthetic projects share the existing bootstrap cache through a link.
+    // Canonicalizing it keeps a single source/build/lock for those projects.
+    let base = ctx
+        .project
+        .join(".work/native-tools")
+        .canonicalize()
+        .context("Run scripts/bootstrap.sh first")?;
+    let upstream = ctx.upstream().canonicalize()?;
+    let owner = upstream
+        .parent()
+        .and_then(Path::parent)
+        .context("Unexpected upstream layout")?;
+    ensure!(
+        ctx.project.starts_with(owner) && base == owner.join(".work/native-tools"),
+        "Recompiler cache must belong to this workspace"
+    );
+    let guard = instance::single_at(&base.join("adapted.lock"))?;
+    ensure!(
+        guard.is_held(),
+        "Another recompilation-tool build is active"
+    );
+    if cfg!(target_os = "macos") {
+        let mut sign = Command::new("python3");
+        sign.arg(ctx.project.join("scripts/sign_local_tools.py"));
+        ensure!(
+            run_logged(&mut sign, log, Some(Duration::from_secs(90)), cancel)?.success(),
+            "Cannot prepare build tool signatures"
+        );
+    }
+    let source = base.join("adapted-source");
+    let build = base.join("adapted");
+    if let Ok(meta) = fs::symlink_metadata(&build) {
+        ensure!(
+            meta.is_dir() && !meta.is_symlink(),
+            "Adapted build root must be a private directory"
+        );
+    }
+    source_patch::stage_tools(&ctx.upstream(), &source)?;
+    for (arguments, limit) in [
+        (
+            vec![
+                "-S".into(),
+                source.to_string_lossy().into_owned(),
+                "-B".into(),
+                build.to_string_lossy().into_owned(),
+                "-G".into(),
+                "Ninja".into(),
+                "-DCMAKE_BUILD_TYPE=Release".into(),
+                "-DCMAKE_CXX_COMPILER=clang++".into(),
+            ],
+            60,
+        ),
+        (
+            vec![
+                "--build".into(),
+                build.to_string_lossy().into_owned(),
+                "--target".into(),
+                "eerecomp".into(),
+                "vurecomp".into(),
+                "--parallel".into(),
+                "4".into(),
+            ],
+            180,
+        ),
+    ] {
+        let mut command = Command::new("cmake");
+        command.args(arguments).env("PATH", tool_path(ctx)?);
+        ensure!(
+            run_logged(&mut command, log, Some(Duration::from_secs(limit)), cancel)?.success(),
+            "Cannot build adapted recompilation tools; see {}",
+            log.display()
+        );
+    }
+    if cfg!(target_os = "macos") {
+        let mut sign = Command::new("python3");
+        sign.arg(ctx.project.join("scripts/sign_local_tools.py"))
+            .args(["--runtime-tools", "--adapted"]);
+        ensure!(
+            run_logged(&mut sign, log, Some(Duration::from_secs(90)), cancel)?.success(),
+            "Cannot sign adapted tools"
+        );
+    }
+    let ee = build.join("eerecomp");
+    let vu = build.join("vurecomp");
+    ensure!(
+        native_arch(&ee)? == std::env::consts::ARCH && native_arch(&vu)? == std::env::consts::ARCH,
+        "Recompiler architecture differs from the host"
+    );
+    let origin = serde_json::json!({"runtime_rev":RUNTIME_REV,"generator_revision":revision(),"eerecomp_sha256":sha256(&ee)?,"vurecomp_sha256":sha256(&vu)?});
+    fsx::write_atomic(
+        &build.join("origin.json"),
+        serde_json::to_vec_pretty(&origin)?,
+    )?;
+    Ok(())
+}
+
+pub(crate) fn refresh_ee(
+    ctx: &ContextPaths,
+    stage: &Path,
+    id: &str,
+    elf: &Path,
+    log: &Path,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    let generated = stage.join("generated").join(id);
+    let revision = revision();
+    if fs::read_to_string(generated.join("ee-generator.sha256"))
+        .ok()
+        .as_deref()
+        == Some(revision.as_str())
+    {
+        return Ok(());
+    }
+    let game = stage.join("games").join(id);
+    let entries = game.join("entries.txt");
+    ensure!(
+        entries.is_file(),
+        "Missing original discovered EE entries; rebuild this game"
+    );
+    let mut command = Command::new(directory(ctx).join("eerecomp"));
+    command
+        .arg(elf)
+        .arg("--entries")
+        .arg(entries)
+        .arg("--out")
+        .arg(generated);
+    for part in ["modules", "overlays"] {
+        if game.join(part).is_dir() {
+            command.arg(format!("--{part}")).arg(game.join(part));
+        }
+    }
+    ensure!(
+        run_logged(&mut command, log, Some(Duration::from_secs(120)), cancel)?.success(),
+        "EE regeneration failed; runner receipt was not updated"
+    );
+    Ok(())
+}
+
+pub(crate) fn mark_generated(stage: &Path, id: &str) -> Result<()> {
+    fsx::write_atomic(
+        &stage.join("generated").join(id).join("ee-generator.sha256"),
+        revision(),
+    )?;
+    Ok(())
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+    use std::{
+        env,
+        os::unix::fs::PermissionsExt,
+        time::{SystemTime, UNIX_EPOCH},
+    };
+
+    #[test]
+    fn rejects_unverified_sources_before_tool_preparation() {
+        if let Some(root) = env::var_os("REA_TOOL_PREFLIGHT_CHILD") {
+            let root = PathBuf::from(root);
+            let ctx = ContextPaths::new(&root, None).unwrap();
+            let error =
+                prepare(&ctx, &root.join("prepare.log"), &AtomicBool::new(false)).unwrap_err();
+            let expected = if env::var("REA_TOOL_PREFLIGHT_MODE").unwrap() == "wrong-pin" {
+                "not pinned"
+            } else {
+                "local changes"
+            };
+            assert!(
+                error.to_string().contains(expected),
+                "Unexpected preflight error: {error:#}"
+            );
+            assert!(!root.join(".work/native-tools/adapted.lock").exists());
+            return;
+        }
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let work = root.join(".work").join(format!("tool-preflight-{stamp}"));
+        for part in [
+            "games",
+            ".work/native-tools",
+            "third_party/ps2-web-recomp",
+            "bin",
+        ] {
+            fs::create_dir_all(work.join(part)).unwrap();
+        }
+        let git = work.join("bin/git");
+        fs::write(&git, format!("#!/bin/sh\ncase \"$3\" in\nrev-parse) if [ \"$REA_TOOL_PREFLIGHT_MODE\" = wrong-pin ]; then printf '0000000000000000000000000000000000000000\\n'; else printf '{RUNTIME_REV}\\n'; fi;;\nstatus) printf ' M recomp/analysis.cpp\\n';;\n*) exit 9;;\nesac\n")).unwrap();
+        fs::set_permissions(&git, fs::Permissions::from_mode(0o755)).unwrap();
+        let mut statuses = Vec::new();
+        for mode in ["wrong-pin", "dirty"] {
+            let mut child = Command::new(env::current_exe().unwrap());
+            child
+                .args([
+                    "--exact",
+                    "native_tools::tests::rejects_unverified_sources_before_tool_preparation",
+                    "--nocapture",
+                ])
+                .env_clear()
+                .env("REA_TOOL_PREFLIGHT_CHILD", &work)
+                .env("REA_TOOL_PREFLIGHT_MODE", mode)
+                .env(
+                    "PATH",
+                    format!(
+                        "{}:/usr/bin:/bin:/usr/sbin:/sbin",
+                        work.join("bin").display()
+                    ),
+                )
+                .env("LC_ALL", "C")
+                .env("TMPDIR", &work)
+                .env("PYTHONDONTWRITEBYTECODE", "1")
+                .env("PYTHONNOUSERSITE", "1");
+            let log = work.join(format!("{mode}.log"));
+            let status = run_logged(
+                &mut child,
+                &log,
+                Some(Duration::from_secs(10)),
+                &AtomicBool::new(false),
+            )
+            .unwrap();
+            statuses.push((mode, status.success(), fs::read_to_string(log).unwrap()));
+        }
+        fs::remove_dir_all(&work).unwrap();
+        for (mode, passed, log) in statuses {
+            assert!(passed, "Preflight {mode} failed: {log}");
+        }
+    }
+}

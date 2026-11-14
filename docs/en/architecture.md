@@ -75,3 +75,9 @@ GoW I/II share PS2 Web Recomp → wgpu → Metal. Generated code, receipts, lock
 and cards remain per title; general runtime fixes are shared.
 [Compatibility](compatibility.md) · [Rendering](rendering.md) ·
 [Audio/cadence](audio-timing.md).
+
+The recompiler cache is separate from bootstrap tools. A revision derived
+from the pin and codegen adaptation accompanies generated sources; refresh
+regenerates EE only when it changes. Regeneration reuses original ELF/entries,
+keeps VU sources and writes only changed content. Failures preserve the prior
+runner/receipt; the next link does not trust the restored binary's timestamp.

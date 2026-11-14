@@ -14,6 +14,7 @@ cycles do not directly measure PS2 timing.
 | EE against PCSX2 | Same original ELF, 52 cases and 896 identical bytes in both reference EE modes and native AOT | Finite values; full states and timing remain open |
 | FPU control against hardware observations | 77 original CFC1/CTC1 cases and 1,296 bytes compared with published ps2autotests results | Third-party data; our ELF was not run on a physical console |
 | EE division | 76 cases/1,280 bytes: 36 published DIV.S results, two initial flag states and destination aliases | Contract-derived flags; original variants not run on a physical console |
+| EE square root | 46 cases/800 bytes: all 21 published SQRT.S results, seeded flags and destination aliases | Contract-derived flags; original ELF not run on a physical console |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
 | Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
@@ -116,6 +117,38 @@ or other arithmetic flags. Conversion ties are mathematical helper tests,
 not additional console results. Header changes recompile dependent objects
 once; subsequent executions reuse the binary.
 [C23 evidence](../evidence/fpu-div.json).
+
+## EE square root and AOT cache
+
+C24 makes the existing recompiler emit `fpu_sqrt`, which updates I/D causes,
+accumulates SI and requests nearest conversion for EE. The raw operand sign
+determines I, including −0, following the reference contract. VU retains its
+previous path. The oracle pins all 21 SQRT results in the
+[published sqrt.expected](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/sqrt.expected);
+seeded flags and aliases are original projections checked against the PCSX2
+recompiler, not new hardware captures performed by us.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-sqrt
+```
+
+The test also builds/runs a differing legacy cache. It injects failure after
+the real link, requires runner/receipt restoration and gives the restored
+executable a fresh timestamp. Retry must produce all 46 correct results;
+the next refresh preserves sources/objects. This checks executable behavior
+in addition to the generator marker. Separate guards reject wrong/dirty
+revisions before preparation and a symlink staging root, preserving the
+synthetic source.
+
+Before C24, 34 cells differed: 12 in value and 31 in flags. In the additional
+PCSX2 2.8.2 capture, the recompiler differed in 14 values and matched flags;
+the interpreter differed in 24 values and 46 flags. Complete dumps and the
+collector's mode-disagreement error remain preserved.
+
+RSQRT and exhaustive accuracy remain open. Separate characterization of
+39 published RSQRT results found two numeric differences in the current
+helper; the SQRT gate does not hide them.
+[C24 evidence](../evidence/fpu-sqrt.json).
 
 ## Checkpoint consistency
 

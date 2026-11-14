@@ -42,7 +42,7 @@ Rust coordena o processo por meio da CLI e do SDK.
 As adaptações são versionadas em `patches/` e aplicadas a uma área privada;
 o checkout upstream permanece identificável e limpo. O renderer e os
 recompiladores continuam sendo os componentes PS2 Web reutilizados.
-O [registro C1–C23](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
+O [registro C1–C24](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
 o experimento retirado. Essas contribuições ainda não foram enviadas ao upstream.
 
 ## Ferramentas de desenvolvimento
@@ -55,7 +55,7 @@ ferramentas de build têm papel de desenvolvimento.
 
 O [ps2autotests — unknownbrackets e contribuidores](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
 fornece as observações de hardware usadas pelos oráculos de controle FPU
-e DIV.S. Revisão e hashes de `fcr`, `muldiv` e `shared.h` estão fixados; as expectativas
+e DIV.S/SQRT.S. Revisão e hashes de `fcr`, `muldiv`, `sqrt` e `shared.h` estão fixados; as expectativas
 derivadas conservam o [notice ISC](../licenses/ps2autotests-ISC.txt).
 É dado de teste, sem código desse projeto vinculado ao runtime.
 

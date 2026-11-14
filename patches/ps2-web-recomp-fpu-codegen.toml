@@ -1,0 +1,9 @@
+# C24: route EE SQRT.S through the existing CPU-aware runtime helpers.
+# PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+[[files]]
+path = "codegen.cpp"
+before_sha256 = "cd83af9c97119371b99b50d494aeb0f621e07424bfe181ace8cee1ff34e7f4ae"
+after_sha256 = "55ef3657b603cc441a087b8370eceaed84a591e0f55705975eef386d11e705c5"
+[[files.edits]]
+before = '''case SqrtS: line(std::format("{} = fp::sqrt({});", f(i.fd()), f(i.ft()))); break;'''
+after = '''case SqrtS: line(std::format("fpu_sqrt(c, {}u, {});", i.fd(), f(i.ft()))); break;'''

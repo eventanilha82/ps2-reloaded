@@ -205,8 +205,9 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
 
 #[cfg(unix)]
 pub(crate) fn stage_headers(upstream: &Path, destination: &Path) -> Result<()> {
-    let patches: Patches =
-        toml::from_str(include_str!("../../../patches/ps2-web-recomp-fpu-div.toml"))?;
+    let patches: Patches = toml::from_str(include_str!(
+        "../../../patches/ps2-web-recomp-fpu-arithmetic.toml"
+    ))?;
     // Older build stages link the whole include directory. Validate first,
     // then detach both include/ and ps2/ before writing any header.
     for patch in &patches.files {
@@ -222,6 +223,55 @@ pub(crate) fn stage_headers(upstream: &Path, destination: &Path) -> Result<()> {
         &patches.files,
         false,
     )
+}
+
+#[cfg(unix)]
+pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
+    if let Ok(meta) = fs::symlink_metadata(destination) {
+        ensure!(
+            meta.is_dir() && !meta.is_symlink(),
+            "Tool source root must be a private directory"
+        );
+    }
+    let source_root = upstream.canonicalize()?;
+    let upstream = source_root.as_path();
+    let patches: Patches = toml::from_str(include_str!(
+        "../../../patches/ps2-web-recomp-fpu-codegen.toml"
+    ))?;
+    for patch in &patches.files {
+        apply(
+            &fs::read_to_string(upstream.join("recomp").join(&patch.path))?,
+            patch,
+        )?;
+    }
+    fs::create_dir_all(destination)?;
+    for part in ["runtime", "cmake"] {
+        let target = destination.join(part);
+        let source = upstream.join(part);
+        if fs::symlink_metadata(&target).is_ok() {
+            ensure!(
+                target.canonicalize()? == source.canonicalize()?,
+                "Unexpected tool source link"
+            );
+        } else {
+            std::os::unix::fs::symlink(&source, target)?;
+        }
+    }
+    write_helper(
+        &destination.join("CMakeLists.txt"),
+        &fs::read_to_string(upstream.join("CMakeLists.txt"))?,
+    )?;
+    stage_files(
+        &upstream.join("recomp"),
+        &destination.join("recomp"),
+        &patches.files,
+        false,
+    )
+}
+
+#[cfg(not(unix))]
+pub(crate) fn stage_tools(_upstream: &Path, _destination: &Path) -> Result<()> {
+    anyhow::bail!("Native tool staging requires the pending Windows adapter")
 }
 
 #[cfg(not(unix))]
@@ -277,7 +327,11 @@ mod tests {
             ),
             (
                 "../include/ps2",
-                include_str!("../../../patches/ps2-web-recomp-fpu-div.toml"),
+                include_str!("../../../patches/ps2-web-recomp-fpu-arithmetic.toml"),
+            ),
+            (
+                "../../recomp",
+                include_str!("../../../patches/ps2-web-recomp-fpu-codegen.toml"),
             ),
         ] {
             sources.push((directory, toml::from_str::<Patches>(spec).unwrap().files));
@@ -305,6 +359,92 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn tool_staging_canonicalizes_shared_sources_and_checks_preimages() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let work = root.join(".work").join(format!("tool-staging-{stamp}"));
+        let source = work.join("source");
+        let alias = work.join("source-link");
+        let destination = work.join("staged");
+        for part in ["runtime", "cmake", "recomp"] {
+            fs::create_dir_all(source.join(part)).unwrap();
+        }
+        for file in ["CMakeLists.txt", "recomp/codegen.cpp"] {
+            fs::copy(
+                root.join("third_party/ps2-web-recomp").join(file),
+                source.join(file),
+            )
+            .unwrap();
+        }
+        std::os::unix::fs::symlink(&source, &alias).unwrap();
+        let original = fs::read_to_string(source.join("recomp/codegen.cpp")).unwrap();
+        fs::write(source.join("recomp/codegen.cpp"), original.clone() + "\n").unwrap();
+        assert!(stage_tools(&alias, &destination).is_err());
+        assert!(!destination.exists());
+        fs::write(source.join("recomp/codegen.cpp"), &original).unwrap();
+        stage_tools(&alias, &destination).unwrap();
+        fs::remove_file(&alias).unwrap();
+        assert_eq!(
+            destination.join("runtime").canonicalize().unwrap(),
+            source.join("runtime").canonicalize().unwrap()
+        );
+        assert_eq!(
+            fs::read_to_string(source.join("recomp/codegen.cpp")).unwrap(),
+            original
+        );
+        let changed = fs::read_to_string(destination.join("recomp/codegen.cpp")).unwrap();
+        assert_ne!(changed, original);
+        assert!(
+            !fs::symlink_metadata(destination.join("recomp/codegen.cpp"))
+                .unwrap()
+                .is_symlink()
+        );
+        stage_tools(&source, &destination).unwrap();
+        assert_eq!(
+            fs::read_to_string(destination.join("recomp/codegen.cpp")).unwrap(),
+            changed
+        );
+        fs::remove_dir_all(work).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn tool_staging_refuses_a_root_link_to_the_source() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let work = root.join(".work").join(format!("tool-root-link-{stamp}"));
+        let source = work.join("source");
+        let destination = work.join("staged");
+        for part in ["runtime", "cmake", "recomp"] {
+            fs::create_dir_all(source.join(part)).unwrap();
+        }
+        for file in ["CMakeLists.txt", "recomp/codegen.cpp"] {
+            fs::copy(
+                root.join("third_party/ps2-web-recomp").join(file),
+                source.join(file),
+            )
+            .unwrap();
+        }
+        let original = fs::read(source.join("recomp/codegen.cpp")).unwrap();
+        std::os::unix::fs::symlink(&source, &destination).unwrap();
+        let result = stage_tools(&source, &destination);
+        let unchanged = fs::read(source.join("recomp/codegen.cpp")).unwrap() == original;
+        fs::remove_file(destination).unwrap();
+        fs::remove_dir_all(work).unwrap();
+        assert!(
+            result.is_err() && unchanged,
+            "Tool root link must be refused without changing its source"
+        );
     }
 
     #[cfg(unix)]

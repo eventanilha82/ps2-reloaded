@@ -33,5 +33,8 @@ int main() {
     if (ps2::fp::div(0x3F800000u, 0x3FFFFFFFu).value != 0x3F000000u ||
         ps2::fp::div(0x3F800000u, 0x3FFFFFFFu, true).value != 0x3F000001u)
         return 1;
-    std::puts("15 conversion cases and VU/EE rounding separation passed");
+    if (ps2::fp::sqrt(0x3FFFFFFFu) != 0x3FB504F2u ||
+        ps2::fp::sqrt(0x3FFFFFFFu, true) != 0x3FB504F3u)
+        return 1;
+    std::puts("15 conversion cases and DIV/SQRT VU/EE rounding separation passed");
 }

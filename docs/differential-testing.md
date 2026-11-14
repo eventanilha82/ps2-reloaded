@@ -14,6 +14,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | EE contra PCSX2 | Mesmo ELF próprio, 52 casos e 896 bytes iguais nos dois modos EE da referência e no AOT nativo | Valores finitos; estados completos e timing continuam abertos |
 | Controle FPU contra observações de hardware | 77 casos próprios de CFC1/CTC1 e 1.296 bytes comparados a resultados publicados do ps2autotests | Dados de terceiros; nosso ELF não foi executado em console físico |
 | Divisão EE | 76 casos/1.280 bytes: 36 resultados DIV.S publicados, dois estados iniciais de flags e aliases de destino | Flags projetados pelo contrato; variantes próprias não executadas em console físico |
+| Raiz EE | 46 casos/800 bytes: todos os 21 resultados SQRT.S publicados, flags preenchidos e aliases de destino | Flags por contrato; ELF próprio não executado em console físico |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -116,6 +117,38 @@ demais flags aritméticos. Empates da conversão são testes matemáticos do
 helper, não novos resultados de console. Alterar headers recompila os
 objetos dependentes uma vez; execuções seguintes reutilizam o binário.
 [Evidência C23](evidence/fpu-div.json).
+
+## Raiz quadrada EE e cache AOT
+
+C24 faz o recompilador existente emitir `fpu_sqrt`, que atualiza causas I/D,
+acumula SI e usa conversão nearest no EE. O sinal bruto do operando determina
+I, inclusive em −0, conforme o contrato de referência. A VU mantém o caminho
+anterior. O oráculo fixa todos os 21 resultados SQRT do
+[sqrt.expected publicado](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/sqrt.expected);
+flags preenchidos e aliases são projeções próprias verificadas com o
+recompilador PCSX2, não novas capturas nossas de hardware.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-sqrt
+```
+
+O teste também compila e executa um cache legado divergente. Injeta uma
+falha após o link real, exige restauração de runner/receipt e atribui um
+timestamp novo ao executável restaurado. O retry precisa produzir os 46
+resultados corretos; a atualização seguinte mantém fontes e objetos.
+Isso verifica comportamento do binário, além do marcador do gerador.
+Guards separados recusam revisão/checkout alterados antes da preparação e
+um root de staging que seja symlink, preservando a origem sintética.
+
+Antes de C24, 34 células divergiam: 12 em valor e 31 em flags. Na captura
+adicional do PCSX2 2.8.2, o recompilador divergiu em 14 valores e coincidiu
+nos flags; o interpretador divergiu em 24 valores e 46 flags. Os dumps e o
+erro por desacordo dos modos permanecem preservados.
+
+RSQRT e precisão exaustiva permanecem abertos. A caracterização separada de
+39 resultados RSQRT publicados encontrou duas diferenças numéricas no
+helper atual; elas não são ocultadas pelo gate SQRT.
+[Evidência C24](evidence/fpu-sqrt.json).
 
 ## Consistência dos checkpoints
 
