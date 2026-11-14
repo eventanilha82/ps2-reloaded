@@ -332,5 +332,6 @@
     "No game/runtime code changes, timing modifications or game-memory patches were used.",
     "Dummy audio/headless captures do not validate listening, AV sync or sustained interactive speed.",
     "Commercial inputs, generated code, card bytes, states, captures and raw logs remain private."
-  ]
+  ],
+  "subsequent_interoperability_evidence": "gow1-save-interop.json"
 }

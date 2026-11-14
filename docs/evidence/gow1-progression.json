@@ -105,7 +105,8 @@
       "Shipwrecked Vessel"
     ],
     "logical_slots_validated": [
-      1
+      1,
+      2
     ],
     "gow1_normal_card_exists": true,
     "gow1_normal_card_previously_absent": true,
@@ -114,12 +115,18 @@
     "existing_normal_card_replaced": false,
     "gow2_normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
     "previously_existing_normal_cards_unchanged": true,
-    "evidence": "gow1-save-cycle.json"
+    "evidence": "gow1-save-cycle.json",
+    "logical_slot_writers": {
+      "1": "native",
+      "2": "PCSX2 2.8.2"
+    },
+    "pcsx2_card_interoperability": true,
+    "interoperability_evidence": "gow1-save-interop.json"
   },
   "limits": [
     "This is checkpoint-assisted exploration; the complete route has not been certified as an uninterrupted cold-boot playthrough.",
     "The first and second Hydra command sequences were replayed without intermediate loads within their own intervals, starting from private machine snapshots rather than memory-card loads.",
-    "Other GoW I save slots/points and PCSX2 card interoperability, physical input, independent EE/FPU/memory/timing comparison and campaign acceptance remain open.",
+    "Other GoW I save points and native writes to other slots, displayed calendar differences, physical input, independent EE/FPU/memory/timing comparison and campaign acceptance remain open.",
     "Headless captures with dummy audio do not validate listening quality, AV sync or interactive speed.",
     "Commercial inputs, generated code, states, cards and images are not published."
   ],

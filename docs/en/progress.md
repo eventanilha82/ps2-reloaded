@@ -12,13 +12,13 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
 | GoW I progression | First two Hydra encounters/QTEs and route to Shipwrecked Vessel, from checkpoints; swimming, net, beams and archer introduction complete |
 | GoW I replay | Deck through second Hydra victory: 14,100 frames without intermediate loads; entire final snapshot and 117 captures match the nine segments |
-| GoW I saves | Shipwrecked Vessel: original-game formatting, save and overwrite; two menu loads in new processes without snapshots; persistent card created without replacing saves |
+| GoW I saves | Shipwrecked Vessel: native slot 1 save/overwrite; PCSX2 2.8.2 loaded it and wrote slot 2; both reloaded natively without snapshots; normal cards preserved |
 | GoW I reference | PCSX2 2.8.2: route through deck, one chest and second Hydra introduction observed; qualitative comparison without frame/state equivalence; reference fight incomplete |
 | GoW II | Two encounters and real Bathhouse/Palace saves; progression to Eastern Ramparts entrance |
 | Graphics | General AA1, PCRTC, sampling and VSync in the existing runtime |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
-| Next closure | Extend independent state/timing and scene/AV-sync comparison; other GoW I save slots/points and PCSX2 card interoperability |
+| Next closure | Extend independent state/timing and scene/AV-sync comparison; other save points and native writes to other slots; displayed calendar still differs from reference |
 
 ## Current contracts
 
@@ -42,6 +42,7 @@ Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
 [GoW I deck replay](../evidence/gow1-deck-replay.json),
 [second Hydra and independent control](../evidence/gow1-second-hydra.json),
 [GoW I saves](../evidence/gow1-save-cycle.json),
+[GoW I interoperability](../evidence/gow1-save-interop.json),
 [GoW I reference control](../evidence/gow1-reference-control.json),
 [GoW II saves](../evidence/gow2-save-cycle.json), [C18](../evidence/gs-vsync.json),
 [C19](../evidence/audio-shutdown.json), [C20](../evidence/presentation-lifecycle.json).

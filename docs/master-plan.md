@@ -21,8 +21,9 @@ Fechar integração preserva os critérios completos de aceitação na
 ## Próxima sequência
 
 1. **M5:** ampliar a comparação independente do percurso, de cenas e áudio/AV sync
-   nos dois títulos. Cobrir outros slots/pontos de save de GoW I e sua
-   interoperabilidade com PCSX2; validar controle físico substituto quando
+   nos dois títulos. Ampliar pontos de save e escrita nativa em outros slots de GoW I; a troca
+   bidirecional com PCSX2 está coberta em Shipwrecked Vessel. Resolver a diferença
+   de calendário exibido; validar controle físico substituto quando
    disponível. Comparar estados EE/FPU/memória e comportamento de física,
    colisões, IA, animação e timing.
 2. **M6:** medir CPU/GPU/VU e frame time no caminho final; otimizar a base
