@@ -20,7 +20,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
-from ee_fixture import fixture
+from ee_fixture import fixture as ee_fixture
+from fpu_control_fixture import fixture as fpu_control_fixture
 
 
 def request(connection, commands):
@@ -168,13 +169,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pcsx2", type=Path, required=True)
     parser.add_argument("--bios", type=Path, required=True, help="Read-only existing BIOS file")
+    parser.add_argument("--suite", choices=("ee", "fpu-control"), default="ee")
     args = parser.parse_args()
     if sys.platform not in ("darwin", "linux"):
         parser.error("This capture tool uses the Unix PINE transport")
     executable, bios = args.pcsx2.resolve(strict=True), args.bios.resolve(strict=True)
     work = ROOT / ".work/ee-reference" / str(time.time_ns())
     work.mkdir(parents=True)
-    elf, layout = fixture()
+    generator = ee_fixture if args.suite == "ee" else fpu_control_fixture
+    elf, layout = generator()
     elf_path = work / "Fixture.elf"
     elf_path.write_bytes(elf)
     results = []
@@ -182,7 +185,7 @@ def main():
         directory = work / mode
         directory.mkdir()
         results.append(capture(executable, bios, elf_path, layout, directory, mode))
-    record = {"reference_executable_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
+    record = {"suite": args.suite, "reference_executable_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
               "bios_sha256": hashlib.sha256(bios.read_bytes()).hexdigest(),
               "fixture_sha256": hashlib.sha256(elf).hexdigest(), "modes": results,
               "modes_equal": results[0]["mailbox"] == results[1]["mailbox"]}

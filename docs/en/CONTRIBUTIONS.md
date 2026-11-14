@@ -29,9 +29,21 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C19 | PCM EOF | PCM EOF signaled before UI/GS teardown | [ps2-web-recomp-host.toml](../../patches/ps2-web-recomp-host.toml), [audio_output.hpp](../../native/audio_output.hpp) |
 | C20 | AppKit/Metal | Window availability avoids new acquisitions during transitions; GS continues | [macos_window.mm](../../native/macos_window.mm), [evidence](../evidence/presentation-lifecycle.json) |
 | C21 | CDVD clock | Full UTC → GMT+9 conversion before BCD, including calendar carries in IOP/RPC | [ps2-web-recomp-rtc.toml](../../patches/ps2-web-recomp-rtc.toml), [evidence](../evidence/cdvd-clock.json) |
+| C22 | FPU control | CFC1 aliases and FCR31 fixed/writable bits from published hardware observations | [ps2-web-recomp-fpu-control.toml](../../patches/ps2-web-recomp-fpu-control.toml), [evidence](../evidence/fpu-control.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
 in tests/: synthetic architectural outputs, actual SIO2/filesystem, real
 CPU/Metal work and delayed-lifecycle cases. Results/limits are in evidence/.
 New fixes require an old-code failure and a relevant regression.
+
+## C22 — Draft for PS2 Web Recomp
+
+Target: `runtime/src/cop.cpp`. CFC1 returns zero for valid aliases and CTC1
+accepts bits that the PS2 does not retain. Apply the read selection and mask
+observed by ps2autotests at register access, without changing ABI, code
+generation or arithmetic. Reproduce with
+`python3 scripts/ee_reference_smoke.py --suite fpu-control`: 77 differing
+cases before, 77 matching cases after, against pinned/licensed external data.
+Status: draft; submission requires verifying a specific in-game impact.
+Real game loads check integration without demonstrating that impact.

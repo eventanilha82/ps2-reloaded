@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the original EE fixture and compare all mailbox bytes to PCSX2 captures."""
+"""Build an original EE fixture and compare every byte to its frozen reference."""
 import argparse
 import hashlib
 import json
@@ -13,7 +13,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
-from ee_fixture import fixture, read_mailbox
+from ee_fixture import fixture as ee_fixture, read_mailbox
+from fpu_control_fixture import fixture as fpu_control_fixture
 from synthetic import make_iso
 
 
@@ -53,9 +54,12 @@ def bounded(command, directory, env, name, timeout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", type=Path, default=ROOT / "target/debug/ps2-reloaded")
+    parser.add_argument("--suite", choices=("ee", "fpu-control"), default="ee")
     args = parser.parse_args()
-    elf, layout = fixture()
-    frozen = json.loads((ROOT / "tests/fixtures/ee-reference.json").read_text())
+    generator = ee_fixture if args.suite == "ee" else fpu_control_fixture
+    elf, layout = generator()
+    reference = "ee-reference.json" if args.suite == "ee" else "fpu-control-reference.json"
+    frozen = json.loads((ROOT / "tests/fixtures" / reference).read_text())
     if hashlib.sha256(elf).hexdigest() != frozen["elf_sha256"] or layout != frozen["layout"]:
         raise RuntimeError("Fixture identity changed; an independent reference capture/review is required")
     expected = struct.pack(f"<{len(frozen['mailbox_words'])}I", *(int(w, 16) for w in frozen["mailbox_words"]))
@@ -100,7 +104,7 @@ def main():
         if actual[at:at + 16] != expected[at:at + 16]:
             mismatches.append({"case": case["name"], "actual": actual[at:at + 16].hex(),
                                "reference": expected[at:at + 16].hex()})
-    result = {"fixture_sha256": frozen["elf_sha256"], "iso_sha256": iso_sha,
+    result = {"suite": args.suite, "fixture_sha256": frozen["elf_sha256"], "iso_sha256": iso_sha,
               "runner_sha256": receipt["executable_sha256"],
               "cases": len(layout["cases"]), "mailbox_bytes": len(actual),
               "mailbox_equal": actual == expected, "mismatches": mismatches,
@@ -112,7 +116,7 @@ def main():
     (work / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     if actual != expected or not result["source_iso_unchanged"]:
         raise RuntimeError(f"EE reference mismatch; details: {work / 'result.json'}")
-    print(f"[ee-reference] {result['cases']} cases passed; all {len(actual)} mailbox bytes equal")
+    print(f"[ee-reference:{args.suite}] {result['cases']} cases passed; all {len(actual)} mailbox bytes equal")
     print(json.dumps({"work": str(work.relative_to(ROOT)), "result": "passed"}))
 
 

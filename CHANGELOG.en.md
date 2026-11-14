@@ -15,6 +15,9 @@
   composition and complete memory-card commits with retry.
 - **CDVD clock:** GMT+9 conversion carries the day, month and year before
   BCD calendar encoding, in both IOP and RPC interfaces.
+- **FPU control:** CFC1 aliases and FCR31 fixed/writable bits; 77 cases
+  against published/licensed ps2autotests hardware observations.
+  Arithmetic exceptions and operation accuracy remain open.
 - **Engineering:** pinned dependencies, audited staging, original fixtures,
   PT/EN technical docs and credits/notices for used components.
   A 52-case EE oracle compares 896 bytes against PCSX2 2.8.2 captures;

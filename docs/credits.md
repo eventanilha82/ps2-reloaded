@@ -42,7 +42,7 @@ Rust coordena o processo por meio da CLI e do SDK.
 As adaptações são versionadas em `patches/` e aplicadas a uma área privada;
 o checkout upstream permanece identificável e limpo. O renderer e os
 recompiladores continuam sendo os componentes PS2 Web reutilizados.
-O [registro C1–C20](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
+O [registro C1–C22](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
 o experimento retirado. Essas contribuições ainda não foram enviadas ao upstream.
 
 ## Ferramentas de desenvolvimento
@@ -52,6 +52,12 @@ coordenam o pipeline existente; CMake e Ninja organizam o build C++.
 Gitleaks 8.30.1 verifica segredos antes do push e na CI. As dependências
 Rust são creditadas por pacote no inventário do Cargo; Gitleaks e as
 ferramentas de build têm papel de desenvolvimento.
+
+O [ps2autotests — unknownbrackets e contribuidores](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
+fornece as observações de hardware usadas pelo oráculo de controle FPU.
+A revisão e os hashes de `fcr.cpp`/`fcr.expected` estão fixados; as expectativas
+derivadas conservam o [notice ISC](../licenses/ps2autotests-ISC.txt).
+É dado de teste, sem código desse projeto vinculado ao runtime.
 
 Revisões/artefatos: [pins](../third_party/pins.toml) e [Cargo.lock](../Cargo.lock).
 No GitHub, `third_party/` contém o manifest; o bootstrap obtém os checkouts

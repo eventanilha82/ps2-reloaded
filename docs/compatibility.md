@@ -28,6 +28,10 @@ O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com
 o AOT nativo; estados e timing dos jogos mantêm validação independente aberta.
 
+C22 acrescenta [77 casos de controle FPU](evidence/fpu-control.json) baseados
+em observações de hardware publicadas por terceiros. Isso cobre transferências
+CFC1/CTC1, sem certificar exceções aritméticas ou fidelidade completa da FPU.
+
 Escalas 2×/3× têm validação sintética de componentes. 4K interno, desempenho
 sustentado em resolução ampliada, múltiplos monitores e execução
 Linux/Windows ainda exigem validação própria.

@@ -1,4 +1,4 @@
-# Active build inputs only. Provenance and inherited notices: docs/credits.md.
+# Build inputs and test-only references. Provenance/notices: docs/credits.md.
 [[repository]]
 name = "rea-launcher-sdk"
 url = "https://github.com/akitaonrails/rea-launcher-sdk.git"
@@ -23,6 +23,17 @@ version = "v29.0.1.1"
 url = "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-macos-aarch64-release.zip"
 sha256 = "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e"
 license = "MIT OR Apache-2.0"
+
+# Test-data provenance only; not fetched or linked by the runtime bootstrap.
+[[reference]]
+name = "ps2autotests-fcr"
+url = "https://github.com/unknownbrackets/ps2autotests"
+commit = "97469ffbed8631277b94e28d01dabd702aa97ef3"
+source = "tests/cpu/ee_fpu/fcr.cpp"
+source_sha256 = "a93ed0ef22e16929c288ca6afb4d76cb157be0dd7522d716880e10693cbbd842"
+expected = "tests/cpu/ee_fpu/fcr.expected"
+expected_sha256 = "78e83ef58a2ddbfd107f38b54d1620a3c6e81d0a1c36d5f94815533f810db546"
+license = "ISC"
 
 # CI-only Linux scanner; must agree with the pinned SDK's prepush-scan.
 [ci.gitleaks]

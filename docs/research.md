@@ -18,6 +18,7 @@ contratos explícitos e correções gerais verificáveis.
 | AOT incremental | Descoberta e `compile-vu` ampliam cobertura sem refazer todo o pipeline; misses e paradas permanecem observáveis. |
 | Saves fora do build | Persistência não depende da sobrevivência do staging; substituição completa e retry evitam commit parcial. |
 | Calendário CDVD completo | C21 aplica GMT+9 ao instante antes de obter dia/mês/ano e codificar BCD. As duas interfaces compartilham a regra; fuso de exibição e OSD continuam separados. |
+| Controle FPU por observações de hardware | C22 corrige aliases de leitura e bits fixos/graváveis de FCR31 no runtime existente. Expectativas derivadas do ps2autotests fixado (ISC); PCSX2 recompilador concorda, interpretador diverge. Exceções aritméticas continuam abertas. [Método](differential-testing.md#registradores-de-controle-fpu). |
 | Precisão antes de ampliação | 1× é a referência; 2×/3× e 4K exigem medições de fidelidade, frame time e áudio. |
 | Validação por camadas | Fixtures isolam mecanismos; jogos validam integração; comparação independente avalia comportamento/timing. Um nível não substitui os demais. |
 
