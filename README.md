@@ -49,17 +49,18 @@ wgpu dentro do workspace. Use o Cargo wrapper para manter o cache local.
 ./script/build_and_run.sh
 ```
 
-O segundo comando compila a CLI e executa `doctor`. Revisões e artefatos
-ficam fixados em [pins.toml](third_party/pins.toml) e [Cargo.lock](Cargo.lock).
+O segundo comando compila a CLI em release e executa `doctor`.
+Use `./script/build_and_run.sh --debug <comando>` para uma sessão LLDB.
+Revisões e artefatos ficam fixados em [pins.toml](third_party/pins.toml) e [Cargo.lock](Cargo.lock).
 O repositório é privado; clone e acesso exigem uma conta autorizada.
 
 ## Compilar e executar
 
 ```sh
-./scripts/cargo.sh run --locked -p ps2-reloaded -- inspect "/games/God of War II.iso"
-./scripts/cargo.sh run --locked -p ps2-reloaded -- build "/games/God of War II.iso"
-./scripts/cargo.sh run --locked -p ps2-reloaded -- verify gow2
-./scripts/cargo.sh run --locked -p ps2-reloaded -- run gow2
+target/release/ps2-reloaded inspect "/games/God of War II.iso"
+target/release/ps2-reloaded build "/games/God of War II.iso"
+target/release/ps2-reloaded verify gow2
+target/release/ps2-reloaded run gow2
 ```
 
 Para GoW I, use sua ISO no mesmo `build` e depois `verify gow1` / `run gow1`.
@@ -69,12 +70,12 @@ confere integridade e arquitetura. Ambos preservam a distinção entre build,
 boot, gameplay observado e campanha.
 
 ```sh
-# Atualiza o runtime aproveitando o código EE/VU já gerado.
-target/debug/ps2-reloaded refresh-runtime gow2
+# Atualiza o runtime; refaz EE somente se a revisão do gerador mudou.
+target/release/ps2-reloaded refresh-runtime gow2
 # Acrescenta cobertura VU a partir de capturas privadas existentes.
-target/debug/ps2-reloaded compile-vu gow2 /private/vu-recordings
+target/release/ps2-reloaded compile-vu gow2 /private/vu-recordings
 # Execução limitada para diagnóstico.
-target/debug/ps2-reloaded run gow2 --headless --frames 600 --timeout 120
+target/release/ps2-reloaded run gow2 --headless --frames 600 --timeout 120
 ```
 
 Builds AOT ficam em `.work/ps2recomp/builds/`; saves persistentes ficam em
@@ -91,6 +92,7 @@ As adaptações gerais ficam em `patches/`, com preimages exatos, aplicadas a
 uma área privada. Inputs comerciais e lógica/assets dos jogos são preservados.
 
 - [Arquitetura e AOT](docs/architecture.md)
+- [Desempenho, cache e perfil de execução](docs/performance.md)
 - [Renderização: AA1, PCRTC, sampler e VSync](docs/rendering.md)
 - [Áudio, filas e cadência](docs/audio-timing.md)
 - [Decisões técnicas](docs/research.md)

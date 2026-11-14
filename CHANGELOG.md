@@ -30,5 +30,7 @@
   documentação técnica PT/EN e créditos/notices dos componentes utilizados.
   Oráculo EE de 52 casos compara 896 bytes com capturas do PCSX2 2.8.2;
   o gate nativo recusa resultado incompleto ou divergente.
+- **Preparação:** launcher release por padrão no bootstrap/script, com a
+  mesma verificação integral de integridade e testes CLI em ambos os perfis.
 
 Estado por jogo e limitações: [compatibilidade](docs/compatibility.md).

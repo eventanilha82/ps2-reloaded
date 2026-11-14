@@ -38,6 +38,13 @@ adaptations are versioned in `patches/`, without vendoring checkouts.
 
 ## Private state and cache
 
+Bootstrap and `script/build_and_run.sh` use release for the launcher;
+`--debug` in the script selects development profile and LLDB. Local checks
+retain debug, and CI also runs synthetic CLI tests against release.
+`PS2_RELOADED_TEST_CLI=target/release/ps2-reloaded python3 -m unittest discover -s tests -p test_cli.py -v`
+repeats that check with an already built release binary.
+[Preparation and performance measurement](performance.md).
+
 | Ignored directory | Purpose and maintenance rule |
 |---|---|
 | `third_party/*/` | Dependency/reference checkouts; never edit to hide adaptations |

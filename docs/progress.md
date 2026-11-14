@@ -9,6 +9,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 |---|---|
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
+| M6 | Parcial: preparação medida com launcher release; profiling de jogo e resolução ampliada em andamento |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
 | Divisão EE | C23: 76 casos/1.280 bytes; 36 resultados de hardware publicados, flags por contrato e variantes próprias; regressões de conversão e VU preservada |

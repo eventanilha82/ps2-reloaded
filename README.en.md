@@ -48,17 +48,18 @@ within the workspace. Use the Cargo wrapper to keep its cache local.
 ./script/build_and_run.sh
 ```
 
-The second command builds the CLI and runs `doctor`. Revisions/artifacts are
-pinned in [pins.toml](third_party/pins.toml) and [Cargo.lock](Cargo.lock).
+The second command builds the release CLI and runs `doctor`.
+Use `./script/build_and_run.sh --debug <command>` for an LLDB session.
+Revisions/artifacts are pinned in [pins.toml](third_party/pins.toml) and [Cargo.lock](Cargo.lock).
 The repository is private; cloning/access requires an authorized account.
 
 ## Build and run
 
 ```sh
-./scripts/cargo.sh run --locked -p ps2-reloaded -- inspect "/games/God of War II.iso"
-./scripts/cargo.sh run --locked -p ps2-reloaded -- build "/games/God of War II.iso"
-./scripts/cargo.sh run --locked -p ps2-reloaded -- verify gow2
-./scripts/cargo.sh run --locked -p ps2-reloaded -- run gow2
+target/release/ps2-reloaded inspect "/games/God of War II.iso"
+target/release/ps2-reloaded build "/games/God of War II.iso"
+target/release/ps2-reloaded verify gow2
+target/release/ps2-reloaded run gow2
 ```
 
 For GoW I, pass its ISO to the same `build`, then `verify gow1` / `run gow1`.
@@ -68,12 +69,12 @@ integrity/architecture. Build, boot, observed gameplay and campaign remain
 distinct states.
 
 ```sh
-# Update the runtime using existing generated EE/VU code.
-target/debug/ps2-reloaded refresh-runtime gow2
+# Refresh the runtime; regenerate EE only if its generator revision changed.
+target/release/ps2-reloaded refresh-runtime gow2
 # Add VU coverage from existing private captures.
-target/debug/ps2-reloaded compile-vu gow2 /private/vu-recordings
+target/release/ps2-reloaded compile-vu gow2 /private/vu-recordings
 # Bounded diagnostic run.
-target/debug/ps2-reloaded run gow2 --headless --frames 600 --timeout 120
+target/release/ps2-reloaded run gow2 --headless --frames 600 --timeout 120
 ```
 
 AOT builds live in `.work/ps2recomp/builds/`; persistent saves live in
@@ -90,6 +91,7 @@ adaptations under `patches/` have exact preimages and apply to private staging.
 Commercial inputs and original game logic/assets are preserved.
 
 - [Architecture and AOT](docs/en/architecture.md)
+- [Performance, cache and build profile](docs/en/performance.md)
 - [Rendering: AA1, PCRTC, sampler and VSync](docs/en/rendering.md)
 - [Audio, queues and cadence](docs/en/audio-timing.md)
 - [Technical decisions](docs/en/research.md)

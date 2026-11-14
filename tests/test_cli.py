@@ -13,7 +13,7 @@ import unittest
 from synthetic import make_iso
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / "target/debug/ps2-reloaded"
+CLI = Path(os.environ.get("PS2_RELOADED_TEST_CLI", ROOT / "target/debug/ps2-reloaded")).resolve()
 
 
 class CliTests(unittest.TestCase):

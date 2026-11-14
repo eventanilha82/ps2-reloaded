@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "date": "2026-11-14",
+  "milestone": "M6 partial",
+  "kind": "Launcher integrity preparation, debug versus release; not game FPS",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "device": "Apple M4",
+  "source_commit": "c0edbb0d4ac84f6ba267765a159dd723df9dad74",
+  "change": "Default bootstrap/build_and_run launcher profile becomes release; explicit --debug retains development+LLDB. Runtime sources, verification rules and game runners unchanged.",
+  "measurement": {
+    "command": "target/<profile>/ps2-reloaded verify <game>",
+    "order": "one paired pass per title, debug then release; no cache purge or repeat selection",
+    "repetitions_per_profile_per_game": 1,
+    "full_iso_elf_runner_hashes": true,
+    "native_architecture_check": true,
+    "os_file_cache": "uncontrolled, debug followed by release; no purge or selected repeats",
+    "profile_cli_sha256": {
+      "debug": "207faee83e397ffc40861eeb266ae1ce171cb1881022674e97f41bbe9b1e1814",
+      "release": "f1ef570c6d131e22939abee8e369e5299f4ba957a02f86d2a587ae8680564744"
+    },
+    "raw": {
+      "private_file": ".work/m6-profile/2026-11-14/verify-benchmark.json",
+      "sha256": "77155c1a0c6b3da3f13934c57becdf06706a4bb7367f6250598c079762d724de"
+    },
+    "rows": [
+      {
+        "game": "gow1",
+        "iso_bytes": 8522792960,
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "runner_sha256": "c38207dd9e968912a00730a7918d83184ffc689d296c7d4ee1f2d70ecc17a6ae",
+        "debug_seconds": 64.07580233299996,
+        "release_seconds": 4.212711583000782,
+        "ratio": 15.210108992877629,
+        "outputs": [
+          {
+            "private_file": ".work/m6-profile/2026-11-14/verify-gow1-debug.stdout",
+            "sha256": "79432e55f82a399510a252f5ee6cdb730c46a0fbc47edf0c3a31589959097833"
+          },
+          {
+            "private_file": ".work/m6-profile/2026-11-14/verify-gow1-release.stdout",
+            "sha256": "79432e55f82a399510a252f5ee6cdb730c46a0fbc47edf0c3a31589959097833"
+          }
+        ]
+      },
+      {
+        "game": "gow2",
+        "iso_bytes": 8533671936,
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "runner_sha256": "3cec01a20415f4c8f74b395dc8db93f71e9fcd7b75b5121176321d597760082b",
+        "debug_seconds": 64.78928533399994,
+        "release_seconds": 3.91722291699989,
+        "ratio": 16.53959621568347,
+        "outputs": [
+          {
+            "private_file": ".work/m6-profile/2026-11-14/verify-gow2-debug.stdout",
+            "sha256": "481fb3c72e0fea15e44238188f19915492c2671aeb35285c3fdffd64f27b1419"
+          },
+          {
+            "private_file": ".work/m6-profile/2026-11-14/verify-gow2-release.stdout",
+            "sha256": "481fb3c72e0fea15e44238188f19915492c2671aeb35285c3fdffd64f27b1419"
+          }
+        ]
+      }
+    ],
+    "artifact_retention": {
+      "measured_debug_hash_retained": true,
+      "measured_debug_executable_preserved": false,
+      "note": "The normal Cargo checks subsequently rebuilt target/debug/ps2-reloaded. The historical measured SHA is retained without substituting the current file hash. Release still matches its measured SHA."
+    }
+  },
+  "checks": {
+    "release_build": {
+      "command": "scripts/cargo.sh build --release",
+      "result": "passed",
+      "log": {
+        "private_file": ".work/m6-profile/2026-11-14/release-build.log",
+        "sha256": "f13463088f7e2928633a05fe7af0e9d6399eba328a6925610886bdf32aca045e"
+      }
+    },
+    "release_cli": {
+      "command": "PS2_RELOADED_TEST_CLI=target/release/ps2-reloaded python3 -m unittest discover -s tests -p test_cli.py -v",
+      "result": "passed",
+      "tests": 7,
+      "log": {
+        "private_file": ".work/m6-profile/2026-11-14/release-cli-tests.log",
+        "sha256": "e4644737383b5a0e43197c22fa1fcf2ef46d2fa31926e3c4211bb34bb21a1911"
+      }
+    },
+    "default_script": {
+      "command": "./script/build_and_run.sh",
+      "result": "passed, release doctor reports pinned runtime/native dependencies",
+      "stdout": {
+        "private_file": ".work/m6-profile/2026-11-14/default-doctor.stdout",
+        "sha256": "362f89e9cf328a38f474573769f17939b3b425c04bb184b811bdf6a69f17e61b"
+      },
+      "stderr": {
+        "private_file": ".work/m6-profile/2026-11-14/default-doctor.stderr",
+        "sha256": "ec51d24a014f98193d20ee83035c6805c2ca96362a99dbf0ba0187e0a52ec9c6"
+      }
+    },
+    "release_native": {
+      "command": "PS2_GS=off python3 scripts/native_smoke.py --cli target/release/ps2-reloaded --gpu",
+      "result": "passed",
+      "scope": "Original synthetic input: inspect/build/verify/run, incremental refresh/VU, input/card/process/GS regressions and actual Metal; not game compatibility",
+      "log": {
+        "private_file": ".work/m6-profile/2026-11-14/release-native.log",
+        "sha256": "d3a6648d58cb756b4ec9aebc8060d9873c46506bdea4ab0a6362c6ab944c22ce"
+      },
+      "summary": "docs/evidence/native-smoke.json"
+    },
+    "shell_syntax": {
+      "command": "bash -n script/build_and_run.sh scripts/bootstrap.sh",
+      "result": "passed"
+    },
+    "normal": {
+      "command": "scripts/check.sh",
+      "result": "passed",
+      "rust_tests": 14,
+      "python_tests": 25,
+      "log": {
+        "private_file": ".work/m6-profile/2026-11-14/check-normal.log",
+        "sha256": "53003f933d951b2c88f58b14c5ca6611d08f284beec3b1762ba8e9c0e9247104"
+      }
+    }
+  },
+  "normal_cards_unchanged": {
+    "gow1": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+    "gow2": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+  },
+  "native_scanout_observations": [
+    {
+      "game": "gow1",
+      "scale": 1,
+      "width": 512,
+      "height": 448,
+      "frame": {
+        "private_file": ".work/m5-rtc/rsqrt-flags-gow1-load-1794697683184497000/shots/frame_03000.ppm",
+        "sha256": "634c417d76a7009cf015d029f9196e38ca50a958fed08a17889ba815c5a34e71"
+      }
+    },
+    {
+      "game": "gow2",
+      "scale": 1,
+      "width": 512,
+      "height": 448,
+      "frame": {
+        "private_file": ".work/m5-rtc/rsqrt-flags-gow2-load-1794697809677749000/shots/frame_01800.ppm",
+        "sha256": "7a9f409ede2f587613181dbfbf1168daa6707326dfb88af83055c1ac4c6b8824"
+      }
+    }
+  ],
+  "limits": [
+    "One paired observation per title, not a statistical latency distribution.",
+    "verify time is full integrity preparation, not total interactive launch time, compilation time or in-game FPS.",
+    "OS file cache and CPU frequency were not controlled.",
+    "Native scanout dimensions apply only to these captured scenes/modes.",
+    "Internal 2x/3x/4K gameplay, sustained CPU/GPU/VU profiling, game-state/timing and extended AV sync remain open.",
+    "No commercial input, game-generated code or game binary is distributed."
+  ],
+  "independent_review": {
+    "agent": "m5_fcr_review",
+    "result": "approved",
+    "open_findings": 0,
+    "scope": "Release/default and explicit LLDB paths, unchanged integrity checks, paired outputs/ratios, 13 artifact hashes, runners/cards, PT/EN docs and measurement limits. Historical debug binary identity is retained separately from a later rebuild."
+  }
+}

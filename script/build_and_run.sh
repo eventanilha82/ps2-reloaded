@@ -4,12 +4,13 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-"$ROOT/scripts/cargo.sh" build --locked -p ps2-reloaded
 if [ "${1:-}" = --debug ]; then
   shift
+  "$ROOT/scripts/cargo.sh" build --locked -p ps2-reloaded
   exec lldb -- "$ROOT/target/debug/ps2-reloaded" "$@"
 fi
+"$ROOT/scripts/cargo.sh" build --release --locked -p ps2-reloaded
 if [ $# -eq 0 ]; then
-  exec "$ROOT/target/debug/ps2-reloaded" doctor
+  exec "$ROOT/target/release/ps2-reloaded" doctor
 fi
-exec "$ROOT/target/debug/ps2-reloaded" "$@"
+exec "$ROOT/target/release/ps2-reloaded" "$@"
