@@ -13,6 +13,7 @@ cycles do not directly measure PS2 timing.
 | Original MIPS fixture | Delay slots, 64/128-bit values, FPU and Exit through explicit RAM stores | Finite instruction coverage |
 | EE against PCSX2 | Same original ELF, 52 cases and 896 identical bytes in both reference EE modes and native AOT | Finite values; full states and timing remain open |
 | FPU control against hardware observations | 77 original CFC1/CTC1 cases and 1,296 bytes compared with published ps2autotests results | Third-party data; our ELF was not run on a physical console |
+| EE division | 76 cases/1,280 bytes: 36 published DIV.S results, two initial flag states and destination aliases | Contract-derived flags; original variants not run on a physical console |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
 | Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
@@ -81,6 +82,40 @@ in all 77. The collector preserves both and returns an error when modes
 disagree. This additional capture does not replace the published oracle.
 The native regression requires every byte and runs in `scripts/check.sh --native`.
 [C22 evidence](../evidence/fpu-control.json).
+
+## EE division
+
+C23 adapts staged headers, validating their hashes and detaching both symlink
+levels used by older builds. `DIV.S` replaces I/D causes, accumulates SI/SD
+and preserves the condition and O/U. Zero divided by zero signals invalid
+operation; nonzero divided by zero signals division by zero. The binary64 →
+EE conversion rounds to nearest, ties to even, retaining the existing
+exponent range. VU keeps its previous conversion by default. CPU and snapshot
+layouts remain unchanged.
+
+The oracle pins **all 36 DIV.S results** from the
+[published muldiv.expected](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/muldiv.expected),
+with [provenance and license](credits.md). Seeded-state flags are expectations
+derived from the contract and confirmed by the PCSX2 recompiler; they are
+not our direct hardware observations. The original program includes four
+cases where the destination aliases an operand.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-div
+```
+
+The gate requires the complete block and also checks 15 exact conversions,
+ties/sign/carry/saturation and EE/VU rounding separation. Before C23, 50 cells
+differed: 49 in flags and two in value, with overlap. In the additional
+PCSX2 2.8.2 capture, the recompiler matched flags but differed in 52 values;
+the interpreter differed in 76 flags and 30 values. Complete dumps and
+the collector's error were retained.
+
+The finite fixture does not certify exhaustive divider accuracy, SQRT/RSQRT
+or other arithmetic flags. Conversion ties are mathematical helper tests,
+not additional console results. Header changes recompile dependent objects
+once; subsequent executions reuse the binary.
+[C23 evidence](../evidence/fpu-div.json).
 
 ## Checkpoint consistency
 

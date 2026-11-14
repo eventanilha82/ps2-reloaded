@@ -32,6 +32,10 @@ C22 adds [77 FPU control cases](../evidence/fpu-control.json) based on
 third-party published hardware observations. This covers CFC1/CTC1 transfers,
 without certifying arithmetic exceptions or complete FPU fidelity.
 
+C23 validates [a finite DIV.S set](../evidence/fpu-div.json), including
+extreme values, flags and destination aliases. SQRT/RSQRT and complete
+operation accuracy remain open.
+
 Scales 2×/3× have synthetic component validation. Internal 4K, sustained
 upscaled speed, multiple monitors and Linux/Windows execution
 still require their own validation.

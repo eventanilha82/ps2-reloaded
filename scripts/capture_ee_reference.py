@@ -22,6 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from ee_fixture import fixture as ee_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
+from fpu_div_fixture import fixture as fpu_div_fixture
+
+GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture, "fpu-div": fpu_div_fixture}
 
 
 def request(connection, commands):
@@ -169,15 +172,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pcsx2", type=Path, required=True)
     parser.add_argument("--bios", type=Path, required=True, help="Read-only existing BIOS file")
-    parser.add_argument("--suite", choices=("ee", "fpu-control"), default="ee")
+    parser.add_argument("--suite", choices=tuple(GENERATORS), default="ee")
     args = parser.parse_args()
     if sys.platform not in ("darwin", "linux"):
         parser.error("This capture tool uses the Unix PINE transport")
     executable, bios = args.pcsx2.resolve(strict=True), args.bios.resolve(strict=True)
     work = ROOT / ".work/ee-reference" / str(time.time_ns())
     work.mkdir(parents=True)
-    generator = ee_fixture if args.suite == "ee" else fpu_control_fixture
-    elf, layout = generator()
+    elf, layout = GENERATORS[args.suite]()
     elf_path = work / "Fixture.elf"
     elf_path.write_bytes(elf)
     results = []

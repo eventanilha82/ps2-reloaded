@@ -35,6 +35,18 @@ expected = "tests/cpu/ee_fpu/fcr.expected"
 expected_sha256 = "78e83ef58a2ddbfd107f38b54d1620a3c6e81d0a1c36d5f94815533f810db546"
 license = "ISC"
 
+[[reference]]
+name = "ps2autotests-ee-div"
+url = "https://github.com/unknownbrackets/ps2autotests"
+commit = "97469ffbed8631277b94e28d01dabd702aa97ef3"
+source = "tests/cpu/ee_fpu/muldiv.cpp"
+source_sha256 = "d5a2176e53a948f5cb94ea2f9bf8a3775fa5414113680b46dbd68b5400124689"
+inputs = "tests/cpu/ee_fpu/shared.h"
+inputs_sha256 = "30ea059b35a90fb81db40a9b31a2f244c4e65128d7c6fa61589db0fbcdc30084"
+expected = "tests/cpu/ee_fpu/muldiv.expected"
+expected_sha256 = "b6fd66aa99dff116f89968f4186180ac86ed673aa5d5a00a13841da8d9fa8da4"
+license = "ISC"
+
 # CI-only Linux scanner; must agree with the pinned SDK's prepush-scan.
 [ci.gitleaks]
 version = "8.30.1"

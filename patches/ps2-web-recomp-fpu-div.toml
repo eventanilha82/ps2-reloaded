@@ -1,0 +1,53 @@
+# C23: EE DIV.S cause/sticky flags and rounding at double-to-EE conversion.
+# PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+# Published numeric observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
+# VU callers retain the original truncating conversion by default.
+
+[[files]]
+path = "fpu.hpp"
+before_sha256 = "1b54aeb17340ced79fee19aa22f7243963f2d7ae9b49fc94aca17f5eb5e78b9b"
+after_sha256 = "f9a132bb393bfd73175e913892b0178435df34ad3e049e8bcc9ca264dbbc4e94"
+
+[[files.edits]]
+before = '''struct Result {
+'''
+after = '''// Round the conversion to 24 significant bits, retaining the EE exponent
+// range through from_double(). Integer rounding is independent of host fenv.
+inline std::uint32_t from_double_nearest(double d) {
+    std::uint64_t bits = std::bit_cast<std::uint64_t>(d);
+    bits += ((1ull << 28) - 1) + ((bits >> 29) & 1u);
+    bits &= ~((1ull << 29) - 1);
+    return from_double(std::bit_cast<double>(bits));
+}
+
+struct Result {
+'''
+
+[[files.edits]]
+before = '''inline Result div(std::uint32_t a, std::uint32_t b) {'''
+after = '''inline Result div(std::uint32_t a, std::uint32_t b, bool nearest = false) {'''
+
+[[files.edits]]
+before = '''    return {from_double(to_double(a) / to_double(b)), false};'''
+after = '''    const double quotient = to_double(a) / to_double(b);
+    return {nearest ? from_double_nearest(quotient) : from_double(quotient), false};'''
+
+[[files]]
+path = "generated.hpp"
+before_sha256 = "4d458f0b6b02036f8028086307db785818cf168a6d6c7806d49e52d06874dec4"
+after_sha256 = "6f97a7bd777761c9bac6d58ed00a7d3da70914f50eb8a64d420629b1a0a1cee0"
+
+[[files.edits]]
+before = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
+    const fp::Result r = fp::div(a, b);
+    c.f[fd] = r.value;
+    if (r.invalid) c.fcr31 |= 0x30000u;
+}'''
+after = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
+    const fp::Result r = fp::div(a, b, true);
+    c.f[fd] = r.value;
+    // DIV.S replaces I/D causes, accumulates SI/SD and preserves O/U/C.
+    const std::uint32_t cause = r.invalid
+        ? ((fp::flush(a) & fp::kAbs) ? 0x10000u : 0x20000u) : 0u;
+    c.fcr31 = (c.fcr31 & ~0x30000u) | cause | (cause >> 11);
+}'''

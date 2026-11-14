@@ -8,6 +8,7 @@ import unittest
 
 from ee_fixture import fixture, read_mailbox
 from fpu_control_fixture import fixture as fpu_control_fixture
+from fpu_div_fixture import fixture as fpu_div_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("capture_ee_reference", ROOT / "scripts/capture_ee_reference.py")
@@ -59,6 +60,16 @@ class EeReferenceTests(unittest.TestCase):
         self.assertEqual(frozen["provenance"]["kind"], "published-PS2-hardware-observations")
         self.assertEqual(hashlib.sha256((ROOT / frozen["provenance"]["notice"]).read_bytes()).hexdigest(),
                          "46d9b612667d324da59b8a7bb0adf3be40f6a3eff68ade1b246d667181564edf")
+
+    def test_div_fixture_identity_and_separate_expectations(self):
+        elf, layout = fpu_div_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/fpu-div-reference.json").read_text())
+        raw = struct.pack(f"<{len(frozen['mailbox_words'])}I",
+                          *(int(w, 16) for w in frozen["mailbox_words"]))
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(layout, frozen["layout"])
+        self.assertEqual(len(raw), layout["bytes"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
 
     def test_exit_does_not_replace_frame_limit_stop(self):
         with self.assertRaisesRegex(ValueError, "frame-limit stop"):

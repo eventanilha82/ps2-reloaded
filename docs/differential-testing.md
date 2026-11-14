@@ -13,6 +13,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | Fixture MIPS própria | Delay slots, 64/128 bits, FPU e Exit por stores explícitos em RAM | Cobertura finita de instruções |
 | EE contra PCSX2 | Mesmo ELF próprio, 52 casos e 896 bytes iguais nos dois modos EE da referência e no AOT nativo | Valores finitos; estados completos e timing continuam abertos |
 | Controle FPU contra observações de hardware | 77 casos próprios de CFC1/CTC1 e 1.296 bytes comparados a resultados publicados do ps2autotests | Dados de terceiros; nosso ELF não foi executado em console físico |
+| Divisão EE | 76 casos/1.280 bytes: 36 resultados DIV.S publicados, dois estados iniciais de flags e aliases de destino | Flags projetados pelo contrato; variantes próprias não executadas em console físico |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -81,6 +82,40 @@ divergiu nos 77. O coletor preserva ambos e retorna erro quando os modos
 divergem. Essa captura adicional não substitui o oráculo publicado.
 A regressão nativa exige todos os bytes e integra `scripts/check.sh --native`.
 [Evidência C22](evidence/fpu-control.json).
+
+## Divisão EE
+
+C23 adapta os headers no staging, validando seus hashes e separando os dois
+níveis de symlinks dos builds anteriores. `DIV.S` substitui as causas I/D,
+acumula SI/SD e preserva condição e O/U. Zero sobre zero indica operação
+inválida; valor não zero sobre zero indica divisão por zero. A conversão
+binary64 → formato EE arredonda para o valor mais próximo, com empate para
+o par, conservando a faixa de expoentes existente. A VU mantém a conversão
+anterior por padrão. O layout da CPU e dos snapshots permanece o mesmo.
+
+O oráculo fixa **todos os 36 resultados DIV.S** do
+[muldiv.expected publicado](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/muldiv.expected),
+com [proveniência e licença](credits.md). Flags com estado inicial preenchido
+são expectativas derivadas do contrato, confirmadas no recompilador PCSX2;
+não são observações diretas nossas de hardware. O programa próprio inclui
+quatro casos em que o destino coincide com um operando.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-div
+```
+
+O gate exige o bloco completo e verifica também 15 conversões exatas,
+empates/sinal/carry/saturação e a separação de rounding EE/VU. Antes de C23,
+50 células divergiam: 49 em flags e duas em valor, com sobreposição.
+Na captura adicional do PCSX2 2.8.2, o recompilador coincidiu nos flags mas
+divergiu em 52 valores; o interpretador divergiu em 76 flags e 30 valores.
+Os dumps integrais e o erro do coletor foram preservados.
+
+A fixture finita não certifica toda a precisão do divisor, SQRT/RSQRT ou
+demais flags aritméticos. Empates da conversão são testes matemáticos do
+helper, não novos resultados de console. Alterar headers recompila os
+objetos dependentes uma vez; execuções seguintes reutilizam o binário.
+[Evidência C23](evidence/fpu-div.json).
 
 ## Consistência dos checkpoints
 

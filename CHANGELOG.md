@@ -17,7 +17,10 @@
   o calendário BCD, nas interfaces IOP e RPC.
 - **Controle FPU:** aliases CFC1 e bits fixos/graváveis de FCR31; 77 casos
   contra observações de hardware publicadas/licenciadas do ps2autotests.
-  Exceções e precisão das operações aritméticas permanecem abertas.
+  Cobertura completa das operações aritméticas permanece aberta.
+- **DIV.S EE:** causas I/D e acumuladores SI/SD corretos; conversão para o
+  valor mais próximo no EE mantém a VU anterior. Gate com 76 casos e
+  todos os 36 resultados de divisão publicados pelo ps2autotests.
 - **Engenharia:** dependências fixadas, staging auditado, fixtures próprias,
   documentação técnica PT/EN e créditos/notices dos componentes utilizados.
   Oráculo EE de 52 casos compara 896 bytes com capturas do PCSX2 2.8.2;

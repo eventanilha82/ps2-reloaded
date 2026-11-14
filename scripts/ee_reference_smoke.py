@@ -15,7 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from ee_fixture import fixture as ee_fixture, read_mailbox
 from fpu_control_fixture import fixture as fpu_control_fixture
+from fpu_div_fixture import fixture as fpu_div_fixture
 from synthetic import make_iso
+
+GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture, "fpu-div": fpu_div_fixture}
 
 
 def bounded(command, directory, env, name, timeout):
@@ -54,11 +57,10 @@ def bounded(command, directory, env, name, timeout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", type=Path, default=ROOT / "target/debug/ps2-reloaded")
-    parser.add_argument("--suite", choices=("ee", "fpu-control"), default="ee")
+    parser.add_argument("--suite", choices=tuple(GENERATORS), default="ee")
     args = parser.parse_args()
-    generator = ee_fixture if args.suite == "ee" else fpu_control_fixture
-    elf, layout = generator()
-    reference = "ee-reference.json" if args.suite == "ee" else "fpu-control-reference.json"
+    elf, layout = GENERATORS[args.suite]()
+    reference = args.suite + "-reference.json"
     frozen = json.loads((ROOT / "tests/fixtures" / reference).read_text())
     if hashlib.sha256(elf).hexdigest() != frozen["elf_sha256"] or layout != frozen["layout"]:
         raise RuntimeError("Fixture identity changed; an independent reference capture/review is required")
@@ -91,6 +93,13 @@ def main():
                                  work, env, "build", 300))
     if receipt["elf_sha256"] != frozen["elf_sha256"] or receipt["iso_sha256"] != iso_sha:
         raise RuntimeError("Build receipt input identity differs")
+    if args.suite == "fpu-div":
+        include = Path(receipt["runner"]).parents[2] / "runtime/include"
+        converter = work / "fpu-rounding"
+        bounded(["clang++", "-std=c++20", "-O2", "-I", str(include),
+                 str(ROOT / "tests/fpu_rounding.cpp"), "-o", str(converter)],
+                work, env, "rounding-build", 30)
+        bounded([str(converter)], work, env, "rounding-run", 5)
     bounded([*cli, "run", "eeprobe", "--headless", "--frames", "2", "--timeout", "30"],
             work, env, "run", 45)
     logs = list((project / ".work/ps2recomp/logs").glob("eeprobe-*.log"))

@@ -30,6 +30,7 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C20 | AppKit/Metal | Disponibilidade da janela evita novas aquisições durante transições; GS continua | [macos_window.mm](../native/macos_window.mm), [evidência](evidence/presentation-lifecycle.json) |
 | C21 | Relógio CDVD | Conversão completa UTC → GMT+9 antes do BCD, com virada de calendário em IOP/RPC | [ps2-web-recomp-rtc.toml](../patches/ps2-web-recomp-rtc.toml), [evidência](evidence/cdvd-clock.json) |
 | C22 | Controle FPU | Aliases CFC1 e bits fixos/graváveis de FCR31 por observações publicadas de hardware | [ps2-web-recomp-fpu-control.toml](../patches/ps2-web-recomp-fpu-control.toml), [evidência](evidence/fpu-control.json) |
+| C23 | DIV.S EE | Causas I/D, acumuladores SI/SD e conversão para o valor mais próximo; VU preservada | [ps2-web-recomp-fpu-div.toml](../patches/ps2-web-recomp-fpu-div.toml), [evidência](evidence/fpu-div.json) |
 
 [Renderização](rendering.md), [áudio/cadência](audio-timing.md), [input](input.md)
 e [cards](memory-cards.md) explicam comportamento e tradeoffs. Regressões
@@ -47,3 +48,14 @@ geração de código ou aritmética. Reproduzir com
 antes, 77 casos corretos depois, com expectativas externas fixadas/licenciadas.
 Estado: rascunho; envio depende de verificar um impacto específico em jogo.
 Os loads reais dos jogos verificam integração, sem demonstrar esse impacto.
+
+## C23 — Rascunho para PS2 Web Recomp
+
+Destino: `runtime/include/ps2/fpu.hpp` e `generated.hpp`. Separar causas I/D
+e acumular SI/SD em DIV.S; permitir conversão para o valor mais próximo
+somente no caminho EE, conservando a divisão e o default VU existentes.
+Reproduzir com `python3 scripts/ee_reference_smoke.py --suite fpu-div`:
+50/76 células divergentes antes, todas corretas depois. Valores vêm dos
+36 casos publicados do ps2autotests; flags preenchidos são projeções do
+contrato. Estado: rascunho, precisa verificar impacto específico em jogo
+antes de envio. Nenhuma precisão exaustiva de divisor é afirmada.

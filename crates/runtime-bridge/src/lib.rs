@@ -291,7 +291,7 @@ fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
     }
     source_patch::stage_host(&ctx.upstream().join("host"), &stage.join("host"))?;
     fs::create_dir_all(stage.join("runtime/src"))?;
-    link_directory(
+    source_patch::stage_headers(
         &ctx.upstream().join("runtime/include"),
         &stage.join("runtime/include"),
     )?;
@@ -707,6 +707,10 @@ fn relink_native(
         fs::copy(&receipt.runner, &backup)?;
     }
     let mut command = Command::new("cmake");
+    source_patch::stage_headers(
+        &ctx.upstream().join("runtime/include"),
+        &stage.join("runtime/include"),
+    )?;
     source_patch::stage_host(&ctx.upstream().join("host"), &stage.join("host"))?;
     source_patch::stage_runtime(
         &ctx.upstream().join("runtime/src"),
