@@ -47,7 +47,7 @@ enum Action {
     Verify { game: String },
     /// Compile VU programs recorded during gameplay into an existing native build.
     CompileVu { game: String, recordings: PathBuf },
-    /// Update the native runtime while reusing the already translated EE/VU code.
+    /// Update the runtime; regenerate EE when its generator revision changes.
     RefreshRuntime { game: String },
     /// Show the host, native tools and pinned runtime availability.
     Doctor,

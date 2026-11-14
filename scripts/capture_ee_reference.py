@@ -24,9 +24,11 @@ from ee_fixture import fixture as ee_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
+from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 
 GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
-              "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture}
+              "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
+              "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture}
 
 
 def request(connection, commands):

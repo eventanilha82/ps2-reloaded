@@ -31,7 +31,8 @@ ausentes mantêm o critério correspondente pendente.
    bidirecional com PCSX2 está coberta em Shipwrecked Vessel. Resolver a diferença
    de calendário exibido; validar controle físico substituto quando
    disponível. Com transferências FCR31 e conjuntos finitos DIV.S/SQRT.S cobertos,
-   expandir FPU para RSQRT, demais flags aritméticos e limites
+   e o conjunto de flags RSQRT verificado, ampliar precisão RSQRT,
+   demais flags aritméticos e limites
    numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
    física, colisões, IA, animação e timing.
 2. **M6:** medir CPU/GPU/VU e frame time no caminho final; otimizar a base

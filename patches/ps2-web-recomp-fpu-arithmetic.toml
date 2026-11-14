@@ -1,4 +1,4 @@
-# C23/C24: EE DIV.S/SQRT.S status and numeric conversion.
+# C23/C24/C25: EE DIV.S/SQRT.S conversion and div-unit status.
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 # Published observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
 # Existing VU callers retain their original defaults.
@@ -44,7 +44,7 @@ after = '''    const double root = std::sqrt(to_double(a));
 [[files]]
 path = "generated.hpp"
 before_sha256 = "4d458f0b6b02036f8028086307db785818cf168a6d6c7806d49e52d06874dec4"
-after_sha256 = "3e9315c64946325f0d2bf7f432bb23dc897e0a520424dd2407cc29af48b396ac"
+after_sha256 = "49b64d28d7244bf75108ca5cdc2abdd885a65f2117cc118b894ae94245369636"
 
 [[files.edits]]
 before = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
@@ -70,3 +70,18 @@ after = '''inline void fpu_sqrt(Cpu &c, unsigned fd, std::uint32_t b) {
 }
 
 inline void fpu_rsqrt(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {'''
+
+[[files.edits]]
+before = '''inline void fpu_rsqrt(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
+    const fp::Result r = fp::rsqrt(a, b);
+    c.f[fd] = r.value;
+    if (r.invalid) c.fcr31 |= 0x30000u;
+}'''
+after = '''inline void fpu_rsqrt(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
+    const fp::Result r = fp::rsqrt(a, b);
+    c.f[fd] = r.value;
+    // Raw negative Ft raises I independently of a zero divisor raising D.
+    std::uint32_t cause = (b & fp::kSign) ? 0x20000u : 0u;
+    if (r.invalid) cause |= (fp::flush(a) & fp::kAbs) ? 0x10000u : 0x20000u;
+    c.fcr31 = (c.fcr31 & ~0x30000u) | cause | (cause >> 11);
+}'''

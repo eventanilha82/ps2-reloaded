@@ -59,6 +59,11 @@ e DIV.S/SQRT.S. Revisão e hashes de `fcr`, `muldiv`, `sqrt` e `shared.h` estão
 derivadas conservam o [notice ISC](../licenses/ps2autotests-ISC.txt).
 É dado de teste, sem código desse projeto vinculado ao runtime.
 
+O contrato de flags RSQRT usa o relato de hardware de
+[pstef e a confirmação de GitHubProUser67 no PCSX2](https://github.com/PCSX2/pcsx2/pull/12001#issuecomment-5074203305).
+São fatos de comportamento usados por uma fixture própria; nenhum código
+do emulador ou de seu modelo soft-float foi incorporado.
+
 Revisões/artefatos: [pins](../third_party/pins.toml) e [Cargo.lock](../Cargo.lock).
 No GitHub, `third_party/` contém o manifest; o bootstrap obtém os checkouts
 locais. [Mapa do código](development.md) · [Licenças](../THIRD_PARTY.md).

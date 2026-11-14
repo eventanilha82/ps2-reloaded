@@ -32,6 +32,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C22 | FPU control | CFC1 aliases and FCR31 fixed/writable bits from published hardware observations | [ps2-web-recomp-fpu-control.toml](../../patches/ps2-web-recomp-fpu-control.toml), [evidence](../evidence/fpu-control.json) |
 | C23 | EE DIV.S | I/D causes, SI/SD accumulation and nearest conversion; VU preserved | [ps2-web-recomp-fpu-arithmetic.toml](../../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidence](../evidence/fpu-div.json) |
 | C24 | EE SQRT.S / AOT cache | State-aware helper, nearest conversion and generator-revision refresh; rollback forces relinking | [headers](../../patches/ps2-web-recomp-fpu-arithmetic.toml), [codegen](../../patches/ps2-web-recomp-fpu-codegen.toml), [evidence](../evidence/fpu-sqrt.json) |
+| C25 | EE RSQRT.S flags | Independent I/D causes and SI/SD accumulation; numeric calculation and VU preserved | [headers](../../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidence](../evidence/fpu-rsqrt-flags.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
@@ -73,3 +74,13 @@ a separate cache and regenerates EE by revision; the test covers post-link
 failure, fresh-timestamp restoration, retry and object reuse.
 Status: draft; a specific in-game impact needs verification before
 submission. RSQRT and exhaustive accuracy remain separate.
+
+## C25 — Draft for PS2 Web Recomp
+
+Target: `runtime/include/ps2/generated.hpp`, only `fpu_rsqrt`. Treat raw Ft
+sign and zero divisor as independent causes, replace I/D and accumulate
+SI/SD. Ft=−0/Fs≠0 may set both causes. Reproduce with
+`python3 scripts/ee_reference_smoke.py --suite fpu-rsqrt-flags`: 37/47 state
+cells differed before, all pass after; the PCSX2 recompiler agrees. Numeric
+calculation, VU and codegen stay intact; two known numeric differences remain
+open. Status: draft; verify a specific in-game impact before submission.

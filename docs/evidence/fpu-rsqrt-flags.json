@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "date": "2026-11-14",
+  "adaptation": "C25",
+  "kind": "EE RSQRT.S FCR31-only regression and game-load integration",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "implementation": "patches/ps2-web-recomp-fpu-arithmetic.toml",
+  "condition": "RSQRT.S set I and D together on any zero divisor, omitted SI/SD, retained obsolete causes and ignored the raw sign of negative Ft.",
+  "behavior": "Keep fp::rsqrt and its numeric result unchanged. Raw negative Ft independently raises I; zero divisor raises I for zero Fs, otherwise D. Replace I/D and accumulate SI/SD, preserving other FCR31 bits.",
+  "headers": [
+    {
+      "path": "fpu.hpp",
+      "upstream_sha256": "1b54aeb17340ced79fee19aa22f7243963f2d7ae9b49fc94aca17f5eb5e78b9b",
+      "staged_sha256": "f24cf99ef9e994dbab36f6f33dda272d2931c51bccc8454935bfb28f4bc1f9b3"
+    },
+    {
+      "path": "generated.hpp",
+      "upstream_sha256": "4d458f0b6b02036f8028086307db785818cf168a6d6c7806d49e52d06874dec4",
+      "staged_sha256": "49b64d28d7244bf75108ca5cdc2abdd885a65f2117cc118b894ae94245369636"
+    }
+  ],
+  "fixture": {
+    "generator": "tests/fpu_rsqrt_flags_fixture.py",
+    "reference": "tests/fixtures/fpu-rsqrt-flags-reference.json",
+    "elf_sha256": "66a6ad4bc6e1bd512e2883a903fbc6c29be75c3a612a949528eb2ce98570c249",
+    "cases": 47,
+    "program_words": 798,
+    "mailbox_bytes": 816,
+    "expected_mailbox_sha256": "dec75922f9e09160a22c50d50de29316ef095495f0ae6844ca716b2f93bfb161",
+    "writes": "Only FCR31 at cell+8; all other cell bytes remain A5 canaries. No numeric result is written or approved."
+  },
+  "provenance": {
+    "kind": "register-contract-with-published-hardware-flag-observations",
+    "scope": "RSQRT.S FCR31 and canaries only; numeric result is intentionally not written by this program.",
+    "hardware_report": "https://github.com/PCSX2/pcsx2/pull/12001#issuecomment-5074203305",
+    "hardware_report_date": "2026-07-24",
+    "confirmation": "https://github.com/PCSX2/pcsx2/pull/12001#issuecomment-5078274350",
+    "register_contract": "https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/x86/iFPU.cpp",
+    "contract": "Raw negative Ft sets I; flushed zero divisor sets I for zero Fs or D for nonzero Fs. Independent causes can coexist. Replace I/D, accumulate SI/SD and preserve other bits.",
+    "projection": "Directed operands, two flag seeds, destination aliases and I-to-D-to-normal sequence are original contract projections. Published 90K report independently supports negative Ft and simultaneous I/D, not physical execution of this ELF.",
+    "numeric_limit": "Existing fp::rsqrt is unchanged. Two numeric differences among 39 published ps2autotests inputs remain open. No claim of full RSQRT arithmetic accuracy.",
+    "physical_console_run": false
+  },
+  "hardware_report": {
+    "private_file": ".work/m5-rsqrt-flags/2026-11-14/rsqrt-hardware-report.json",
+    "sha256": "f6d7a6032ce7ad05631e95a4d4e3669de6520fe34574f102058fd9677f83cc51"
+  },
+  "baseline": {
+    "artifact": {
+      "private_file": ".work/ee-differential/1794697307155614000/result.json",
+      "sha256": "4937474082b2faf96b313e7bfe37364f6f4cae73438decf3c52dcf0b244913af"
+    },
+    "runner_sha256": "e09339b53314f8761d72e7990b6fc26652277bd48ea5ab6d974ec92eb40819b1",
+    "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+    "cases_differing": 37,
+    "all_bytes_equal": false,
+    "mailbox_sha256": "86698328963b3e60c9c763346e3845c723b03ec3886a43fe6628d64ff3387bd5",
+    "log": {
+      "private_file": ".work/ee-differential/1794697307155614000/project/.work/ps2recomp/logs/eeprobe-1794697315243964000.log",
+      "sha256": "3b6ded4e53c8905c8282b4c8103787df0f73c43981bf7c07f6d9ee7c62641c36"
+    }
+  },
+  "corrected": {
+    "artifact": {
+      "private_file": ".work/ee-differential/1794697513573037000/result.json",
+      "sha256": "30b68296dc60ebc4b7b1c247fc6ac05fdbf32d0daafb7c3912bc5211de44b470"
+    },
+    "runner_sha256": "07a52bb9e9751eb5a12d8a6ac879b41b15c5b039d4dce462057a9cebc53b58a4",
+    "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+    "cases_differing": 0,
+    "all_bytes_equal": true,
+    "mailbox_sha256": "dec75922f9e09160a22c50d50de29316ef095495f0ae6844ca716b2f93bfb161",
+    "log": {
+      "private_file": ".work/ee-differential/1794697513573037000/project/.work/ps2recomp/logs/eeprobe-1794697521480062000.log",
+      "sha256": "3001d6703174f4aebf1e69b0f19e6970cb4e00c1e97d3542d6f9bbcae2b20a55"
+    }
+  },
+  "software_comparison": {
+    "capture": {
+      "private_file": ".work/ee-reference/1794697375654973000/capture.json",
+      "sha256": "27ad974fc6591bee8a7c0a1f7b80750898cb38e7487197b4a1ad548fa3415cbc"
+    },
+    "reference_executable_sha256": "10e7cc1b3180b5a9f48923f3dfc3900019cc8c0df7e280a0ea61190b86961390",
+    "modes_equal": false,
+    "collector_exit": 1,
+    "stop": "Both modes completed/reaped cleanly; mode disagreement retained as error.",
+    "modes": [
+      {
+        "mode": "recompiler",
+        "cells_differing": 0,
+        "all_bytes_equal": true,
+        "mailbox_sha256": "dec75922f9e09160a22c50d50de29316ef095495f0ae6844ca716b2f93bfb161",
+        "returncode": 0,
+        "forced_kill": false,
+        "stop": "fixture completed; supervisor requested shutdown"
+      },
+      {
+        "mode": "interpreter",
+        "cells_differing": 47,
+        "all_bytes_equal": false,
+        "mailbox_sha256": "c0896d123e64599f2012bf5c4714f35b4a76b144e6d896460be9ebf7781dddc9",
+        "returncode": 0,
+        "forced_kill": false,
+        "stop": "fixture completed; supervisor requested shutdown"
+      }
+    ]
+  },
+  "math_preservation": {
+    "fpu_header_sha256": "f24cf99ef9e994dbab36f6f33dda272d2931c51bccc8454935bfb28f4bc1f9b3",
+    "same_as_C24": true,
+    "RSQRT_numeric_helper_unchanged": true,
+    "codegen_manifest_sha256": "a2be5d4d7464b40cbcb49fd549a595c1addcbf502ba5f021f2ba806e6862acb9",
+    "codegen_manifest": "patches/ps2-web-recomp-fpu-codegen.toml"
+  },
+  "refreshes": [
+    {
+      "game": "gow1",
+      "runner_sha256": "c38207dd9e968912a00730a7918d83184ffc689d296c7d4ee1f2d70ecc17a6ae",
+      "before_runner_sha256": "2c7671132bd3960328afa34030c27ffc6694c765bc4fba01bec791e85632bd08",
+      "generated_sources_preserved": 137,
+      "generator_revision_unchanged": true,
+      "normal_card_unchanged": true,
+      "log": {
+        "private_file": ".work/ps2recomp/runtime-builds/gow1-1794697630782028000/refresh.log",
+        "sha256": "88c40cbd04338bf239a891ec71daf639d14efcf8058e0153df827d106bee356f"
+      }
+    },
+    {
+      "game": "gow2",
+      "runner_sha256": "3cec01a20415f4c8f74b395dc8db93f71e9fcd7b75b5121176321d597760082b",
+      "before_runner_sha256": "0d00f605b9b11c7e732f6d8984e6ec0a9fc569687606d745faab28e97a1554c8",
+      "generated_sources_preserved": 157,
+      "generator_revision_unchanged": true,
+      "normal_card_unchanged": true,
+      "log": {
+        "private_file": ".work/ps2recomp/runtime-builds/gow2-1794697729160993000/refresh.log",
+        "sha256": "b46e71460dd68013c1f7927ea587e19acb984037ef8fbbb93fa99da808467e5f"
+      }
+    }
+  ],
+  "game_integration": [
+    {
+      "game": "gow1",
+      "result": {
+        "private_file": ".work/m5-rtc/rsqrt-flags-gow1-load-1794697683184497000/result.json",
+        "sha256": "95d1c80c51d752ede9ae2964dc380fd03c24d24f89e3349a2f0f10a8ff082c45"
+      },
+      "log": {
+        "private_file": ".work/m5-rtc/rsqrt-flags-gow1-load-1794697683184497000/run.log",
+        "sha256": "83436ef933f2b0adba13df21fb194169c6167d0f17d2caf9edd3b7c59b87d0a2"
+      },
+      "runner_sha256": "c38207dd9e968912a00730a7918d83184ffc689d296c7d4ee1f2d70ecc17a6ae",
+      "stop": "[ee] stopped after 3001 frames, 14753484107 cycles: frame limit reached",
+      "metal": true,
+      "normal_card_sha256_before": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "normal_card_sha256_after": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "private_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "selected_frames": [
+        {
+          "private_file": ".work/m5-rtc/rsqrt-flags-gow1-load-1794697683184497000/shots/frame_01500.ppm",
+          "sha256": "39d0496faa237367b1cbc6d8955cdc17432f24b92dea413019977f7fa08c37b5"
+        },
+        {
+          "private_file": ".work/m5-rtc/rsqrt-flags-gow1-load-1794697683184497000/shots/frame_01800.ppm",
+          "sha256": "ec3bf5a9e1281ee611e3d03fd01095bbd7c301817f7bc71069fee80429f63b21"
+        },
+        {
+          "private_file": ".work/m5-rtc/rsqrt-flags-gow1-load-1794697683184497000/shots/frame_03000.ppm",
+          "sha256": "634c417d76a7009cf015d029f9196e38ca50a958fed08a17889ba815c5a34e71"
+        }
+      ],
+      "observation": "Slot 1 Shipwrecked Vessel at frame 1500, Load Complete 1800, gameplay 3000",
+      "audio": "Dummy driver, no listening or extended AV-sync claim",
+      "scope": "Cold original-menu load from isolated card, not campaign/state equivalence or specific visible impact"
+    },
+    {
+      "game": "gow2",
+      "result": {
+        "private_file": ".work/m5-rtc/rsqrt-flags-gow2-load-1794697809677749000/result.json",
+        "sha256": "dba3b5a774a2885f0b4f87280451e0adb5c0ffc015030d877e1a5defcb87aa42"
+      },
+      "log": {
+        "private_file": ".work/m5-rtc/rsqrt-flags-gow2-load-1794697809677749000/run.log",
+        "sha256": "81c0e05b52a3a39ae5e9298da7279f348e070604a093adecc5fe296191d12b99"
+      },
+      "runner_sha256": "3cec01a20415f4c8f74b395dc8db93f71e9fcd7b75b5121176321d597760082b",
+      "stop": "[ee] stopped after 1801 frames, 8855237251 cycles: frame limit reached",
+      "metal": true,
+      "normal_card_sha256_before": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "normal_card_sha256_after": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "private_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "selected_frames": [
+        {
+          "private_file": ".work/m5-rtc/rsqrt-flags-gow2-load-1794697809677749000/shots/frame_00900.ppm",
+          "sha256": "a232c1596189d02c5ea6f406cfe0d84864b07febe4a8da1703a62362c4f2b002"
+        },
+        {
+          "private_file": ".work/m5-rtc/rsqrt-flags-gow2-load-1794697809677749000/shots/frame_01200.ppm",
+          "sha256": "d26a5f8e08a2297ae8b2334e2875d0789429b4486c12c1f203f2795e47996987"
+        },
+        {
+          "private_file": ".work/m5-rtc/rsqrt-flags-gow2-load-1794697809677749000/shots/frame_01800.ppm",
+          "sha256": "7a9f409ede2f587613181dbfbf1168daa6707326dfb88af83055c1ac4c6b8824"
+        }
+      ],
+      "observation": "Slot 1 Rhodes Bathhouse at frame 900, dark transition 1200, gameplay 1800",
+      "audio": "Dummy driver, no listening or extended AV-sync claim",
+      "scope": "Cold original-menu load from isolated card, not campaign/state equivalence or specific visible impact"
+    }
+  ],
+  "checks": {
+    "normal": {
+      "command": "scripts/check.sh",
+      "result": "passed",
+      "rust_tests": 14,
+      "python_tests": 25,
+      "log": {
+        "private_file": ".work/m5-rsqrt-flags/2026-11-14/check-normal-final.log",
+        "sha256": "498a71a40a45c878c2f7d75de018e62b05a3888af56292958565a513c9e553d6"
+      },
+      "scope": "Final CLI-help/fixture/docs check after wording and snapshot updates; no numeric runtime changes after the integrated check."
+    },
+    "native": {
+      "command": "scripts/check.sh --native",
+      "result": "passed",
+      "scope": "Existing native/VU/compiler/cache regressions; 52 EE,77 FCR,76 DIV,46 SQRT and47 RSQRT-flags cases.",
+      "log": {
+        "private_file": ".work/m5-rsqrt-flags/2026-11-14/check-native.log",
+        "sha256": "6659fea5d4656a7da514b59b9b77dbf0a40b99215691f4088a19b71f4a797ce6"
+      },
+      "oracles": {
+        "ee": ".work/ee-differential/1794697474282961000/result.json",
+        "fpu-control": ".work/ee-differential/1794697482391838000/result.json",
+        "fpu-div": ".work/ee-differential/1794697490526026000/result.json",
+        "fpu-sqrt": ".work/ee-differential/1794697499006930000/result.json",
+        "fpu-rsqrt-flags": ".work/ee-differential/1794697513573037000/result.json"
+      }
+    }
+  },
+  "open_numeric_characterization": {
+    "source_evidence": "docs/evidence/fpu-sqrt.json",
+    "published_RSQRT_numeric_vectors": 39,
+    "known_numeric_differences": 2,
+    "unchanged_values": [
+      {
+        "fs": "3F800000",
+        "ft": "41C80000",
+        "current": "3E4CCCCC",
+        "published": "3E4CCCCD"
+      },
+      {
+        "fs": "3F800000",
+        "ft": "7F800001",
+        "current": "1F7FFFFF",
+        "published": "1F800000"
+      }
+    ],
+    "alternative_composition": "Rounded root -> rounded reciprocal -> existing multiply matched this finite corpus but is not a demonstrated hardware model and was not adopted."
+  },
+  "limits": [
+    "No physical execution of our ELF; directed flag seeds, aliases and sequences project the contract.",
+    "Only FCR31 is checked by the new fixture; it does not certify RSQRT numeric accuracy.",
+    "Published 90K observations do not establish behavior of every PS2 silicon revision.",
+    "M5 independent game states/timing, campaign coverage, controller hardware and extended AV sync remain open.",
+    "Game loads verify integration and card preservation, not a specific visible improvement."
+  ],
+  "independent_review": {
+    "agent": "m5_fcr_review",
+    "result": "approved",
+    "open_findings": 0,
+    "scope": "Frozen fixture/provenance,47cells,all-byte reference differences,helper aliases/FCR31,normal/integrated checks,game-load/card evidence and PT/EN docs. Manifest hash label clarified."
+  }
+}

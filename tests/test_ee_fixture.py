@@ -10,6 +10,7 @@ from ee_fixture import fixture, read_mailbox
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
+from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("capture_ee_reference", ROOT / "scripts/capture_ee_reference.py")
@@ -81,6 +82,20 @@ class EeReferenceTests(unittest.TestCase):
         self.assertEqual(layout, frozen["layout"])
         self.assertEqual(len(raw), layout["bytes"])
         self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+
+    def test_rsqrt_flags_fixture_identity_and_explicit_scope(self):
+        elf, layout = fpu_rsqrt_flags_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/fpu-rsqrt-flags-reference.json").read_text())
+        raw = struct.pack(f"<{len(frozen['mailbox_words'])}I",
+                          *(int(w, 16) for w in frozen["mailbox_words"]))
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(layout, frozen["layout"])
+        self.assertEqual(len(raw), layout["bytes"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        for case in layout["cases"]:
+            at = case["offset"]
+            self.assertEqual(raw[at:at + 8] + raw[at + 12:at + 16], b"\xA5" * 12)
+        self.assertFalse(frozen["provenance"]["physical_console_run"])
 
     def test_exit_does_not_replace_frame_limit_stop(self):
         with self.assertRaisesRegex(ValueError, "frame-limit stop"):

@@ -21,4 +21,5 @@ if [ "${1:-}" = --native ]; then
   python3 scripts/ee_reference_smoke.py --suite fpu-control
   python3 scripts/ee_reference_smoke.py --suite fpu-div
   python3 scripts/ee_reference_smoke.py --suite fpu-sqrt
+  python3 scripts/ee_reference_smoke.py --suite fpu-rsqrt-flags
 fi

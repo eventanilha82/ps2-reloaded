@@ -33,9 +33,11 @@ em observações de hardware publicadas por terceiros. Isso cobre transferência
 CFC1/CTC1, sem certificar exceções aritméticas ou fidelidade completa da FPU.
 
 C23 valida [um conjunto finito de DIV.S](evidence/fpu-div.json), incluindo
-valores extremos, flags e aliases de destino. SQRT/RSQRT e precisão completa
-das operações continuam abertas. C24 acrescenta [46 casos SQRT.S](evidence/fpu-sqrt.json)
-e valida o upgrade/rollback do cache AOT; RSQRT permanece separado.
+valores extremos, flags e aliases de destino. C24 acrescenta
+[46 casos SQRT.S](evidence/fpu-sqrt.json) e valida o upgrade/rollback do cache AOT.
+C25 verifica [47 casos de flags RSQRT.S](evidence/fpu-rsqrt-flags.json), sem
+alterar seu cálculo numérico. Dois desvios numéricos RSQRT e a precisão
+completa das operações continuam abertos.
 
 Escalas 2×/3× têm validação sintética de componentes. 4K interno, desempenho
 sustentado em resolução ampliada, múltiplos monitores e execução

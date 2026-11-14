@@ -8,7 +8,7 @@ Commands:
   run              Verify the build then run the existing native executable
   verify           Check source, ELF and executable hashes and native architecture; does not certify gameplay
   compile-vu       Compile VU programs recorded during gameplay into an existing native build
-  refresh-runtime  Update the native runtime while reusing the already translated EE/VU code
+  refresh-runtime  Update the runtime; regenerate EE when its generator revision changes
   doctor           Show the host, native tools and pinned runtime availability
   help             Print this message or the help of the given subcommand(s)
 

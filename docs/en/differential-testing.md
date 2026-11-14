@@ -15,6 +15,7 @@ cycles do not directly measure PS2 timing.
 | FPU control against hardware observations | 77 original CFC1/CTC1 cases and 1,296 bytes compared with published ps2autotests results | Third-party data; our ELF was not run on a physical console |
 | EE division | 76 cases/1,280 bytes: 36 published DIV.S results, two initial flag states and destination aliases | Contract-derived flags; original variants not run on a physical console |
 | EE square root | 46 cases/800 bytes: all 21 published SQRT.S results, seeded flags and destination aliases | Contract-derived flags; original ELF not run on a physical console |
+| EE RSQRT flags | 47 cases/816 bytes of FCR31 and canaries; two seeds, aliases and I→D→normal sequence | Contract projections; numeric result is not checked |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
 | Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
@@ -149,6 +150,28 @@ RSQRT and exhaustive accuracy remain open. Separate characterization of
 39 published RSQRT results found two numeric differences in the current
 helper; the SQRT gate does not hide them.
 [C24 evidence](../evidence/fpu-sqrt.json).
+
+## EE RSQRT flags
+
+C25 changes only FCR31 in `fpu_rsqrt`. A raw negative Ft sets I; a divisor
+that flushes to zero sets I if Fs is also zero, otherwise D. The causes
+are independent: Ft=−0 with nonzero Fs sets both I and D. Replace prior
+I/D causes, accumulate SI/SD and preserve all other bits.
+The [90K hardware report](https://github.com/PCSX2/pcsx2/pull/12001#issuecomment-5074203305)
+supports the simultaneous case; seeds, aliases and the sequence are original
+contract projections, not new physical measurements.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-rsqrt-flags
+```
+
+The fixture writes only FCR31 and retains canaries; it neither masks nor
+approves numeric values. All 47 cells match the PCSX2 2.8.2 recompiler;
+its interpreter differs in every cell. Before the fix, 37 cells differed.
+`fp::rsqrt`, VU, codegen and generator revision remain unchanged. The two
+numeric differences among 39 published results remain open. An alternative
+composition matching that finite set was not adopted without sufficient
+general evidence. [C25 scope and evidence](../evidence/fpu-rsqrt-flags.json).
 
 ## Checkpoint consistency
 

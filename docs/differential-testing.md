@@ -15,6 +15,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | Controle FPU contra observações de hardware | 77 casos próprios de CFC1/CTC1 e 1.296 bytes comparados a resultados publicados do ps2autotests | Dados de terceiros; nosso ELF não foi executado em console físico |
 | Divisão EE | 76 casos/1.280 bytes: 36 resultados DIV.S publicados, dois estados iniciais de flags e aliases de destino | Flags projetados pelo contrato; variantes próprias não executadas em console físico |
 | Raiz EE | 46 casos/800 bytes: todos os 21 resultados SQRT.S publicados, flags preenchidos e aliases de destino | Flags por contrato; ELF próprio não executado em console físico |
+| Flags RSQRT EE | 47 casos/816 bytes de FCR31 e canários; dois seeds, aliases e sequência I→D→normal | Projeções do contrato; não verifica o resultado numérico |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -149,6 +150,28 @@ RSQRT e precisão exaustiva permanecem abertos. A caracterização separada de
 39 resultados RSQRT publicados encontrou duas diferenças numéricas no
 helper atual; elas não são ocultadas pelo gate SQRT.
 [Evidência C24](evidence/fpu-sqrt.json).
+
+## Flags RSQRT EE
+
+C25 altera somente FCR31 no helper `fpu_rsqrt`. Sinal bruto negativo de Ft
+indica I; divisor zero após flush indica I se Fs também for zero, senão D.
+As causas são independentes: Ft=−0 com Fs não zero produz I e D juntos.
+A operação substitui I/D anteriores, acumula SI/SD e preserva os demais bits.
+O [relato de hardware 90K](https://github.com/PCSX2/pcsx2/pull/12001#issuecomment-5074203305)
+sustenta o caso simultâneo; seeds, aliases e sequência são projeções próprias
+do contrato, não novas medições físicas.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-rsqrt-flags
+```
+
+A fixture grava somente FCR31 e conserva canários; não mascara nem aprova
+valores numéricos. As 47 células coincidem com o recompilador PCSX2 2.8.2;
+o interpretador diverge em todas. Antes da correção, 37 células divergiam.
+`fp::rsqrt`, VU, codegen e revisão do gerador continuam iguais. Os dois
+desvios numéricos entre 39 resultados publicados permanecem abertos; a
+composição alternativa que coincidiu nesse conjunto não foi adotada sem
+evidência geral suficiente. [Escopo e evidência C25](evidence/fpu-rsqrt-flags.json).
 
 ## Consistência dos checkpoints
 

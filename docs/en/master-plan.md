@@ -29,7 +29,8 @@ hardware or credentials keep the corresponding criterion pending.
    Extend GoW I save points and native writes to other slots; bidirectional
    PCSX2 exchange is covered at Shipwrecked Vessel. Resolve the displayed
    calendar difference; validate a replacement controller when available.
-   With FCR31 transfers and finite DIV.S/SQRT.S sets covered, extend FPU to RSQRT, other arithmetic flags and numerical
+   With FCR31 transfers, finite DIV.S/SQRT.S sets and RSQRT flags checked,
+   extend RSQRT accuracy, other arithmetic flags and numerical
    boundaries; compare game EE/FPU/memory states, physics, collisions, AI,
    animation and timing independently.
 2. **M6:** profile CPU/GPU/VU/frame time on the final path; optimize the existing
