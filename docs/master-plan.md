@@ -34,7 +34,8 @@ priorizada é GS + wgpu sobre o host de janela/áudio existente, preservando
 macOS/Windows/Linux como alvos. O componente experimental já está em
 `native/gs_wgpu`; sua adoção exige integração e medições nos jogos.
 O [primeiro boot AOT sem janela](evidence/gs-wgpu-aot.json) de GoW II chegou
-a 120 frames; completar a segunda passagem de alfa é a próxima operação.
+a 240 frames, com a segunda passagem de alfa e sua variante Z-only.
+A próxima operação é a leitura de uma textura de profundidade no frame 244.
 Menu, gameplay e FPS nesse backend continuam abertos.
 Nenhum limite da API wgpu foi estabelecido.
 [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).

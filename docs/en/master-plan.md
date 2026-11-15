@@ -33,7 +33,8 @@ is GS + wgpu over the existing window/audio host, retaining macOS/Windows/Linux
 as targets. The experimental component is in `native/gs_wgpu`; adoption
 requires game integration and measurements. The
 [first headless AOT boot](../evidence/gs-wgpu-aot.json) of GoW II reached
-120 frames; completing the alpha second pass is the next operation.
+240 frames, with alpha second pass and its depth-only variant.
+The next operation is a depth texture source at frame 244.
 Menus, gameplay and FPS on this backend remain open.
 No wgpu API limit has been established.
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).

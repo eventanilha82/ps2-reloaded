@@ -12,8 +12,9 @@
   Rust/CMake component build from verified original sources, with pinned local
   prerequisites and supervised caching. AEM and GLSL fragment-depth output
   normalized for Naga without changing GS arithmetic. Private GoW II AOT boot
-  reached 120 frames; alpha second pass, product integration, gameplay,
-  presentation and FPS remain pending.
+  reached 240 frames. Alpha second pass has its own AREF, masks, Z and feedback;
+  `no_color` preserves color, including without a color target. Depth texture
+  sources, product integration, gameplay, presentation and FPS remain pending.
 - **Rendered-source filtering:** field provenance selects the physical source
   grid for eligible upscaled bilinear samples. Feedback and native paths
   retain existing sampling; v7 states persist classification and read v6.

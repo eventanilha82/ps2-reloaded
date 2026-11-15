@@ -200,6 +200,14 @@ columns. When dropping `depth_less`, keep the existing `gl_FragDepth` built-in
 without the plain redeclaration that becomes a user output. GS arithmetic is
 unchanged. [Synthetic reproductions and initial AOT boot](../evidence/gs-wgpu-aot.json).
 
+Main→alpha submission retains the second pass masks, Z, AREF and barriers.
+PS constants use distinct buffers: writing another AREF into one buffer before
+encoder submission would also change the first pass. RT/DS snapshots are
+shared but refreshed at the required barriers, including overlapping groups.
+`no_color` omits the color attachment. Independent/Metal oracles and three
+deliberate-defect controls verify these contracts; complete game scenes and
+performance remain open.
+
 Status: **needs game and upstream-backend verification**. The synthetic Metal
 gate passes; the strict HW/SW point differential retains 18 differences.
 This does not establish a PS2 hardware defect or approve a patch for all

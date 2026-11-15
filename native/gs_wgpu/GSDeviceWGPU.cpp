@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <optional>
 #include <sstream>
 
 #include "selector_macros.inc"
@@ -510,7 +511,7 @@ WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
     std::ostringstream identity;
     identity << unsigned(config.vs.key) << ':' << ps.key_hi << ':' << ps.key_lo << ':'
              << blend.key << ':' << unsigned(config.colormask.key) << ':' << unsigned(config.depth.key)
-             << ':' << unsigned(config.topology) << ':' << rt->native_format << ':'
+             << ':' << unsigned(config.topology) << ':' << (rt ? rt->native_format : WGPUTextureFormat_Undefined) << ':'
              << (ds_texture ? ds_texture->native_format : WGPUTextureFormat_Undefined);
     const auto key = identity.str();
     if (const auto existing = pipelines.find(key); existing != pipelines.end()) return existing->second;
@@ -542,7 +543,8 @@ WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
     vertices.arrayStride = sizeof(GSVertex); vertices.stepMode = WGPUVertexStepMode_Vertex;
     vertices.attributeCount = std::size(attributes); vertices.attributes = attributes;
     auto color = WGPU_COLOR_TARGET_STATE_INIT;
-    color.format = rt->native_format; color.writeMask = config.colormask.wrgba;
+    color.format = rt ? rt->native_format : WGPUTextureFormat_Undefined;
+    color.writeMask = config.colormask.wrgba;
     auto native_blend = WGPU_BLEND_STATE_INIT;
     if (blend.enable) {
         static constexpr WGPUBlendFactor factors[] = {
@@ -559,7 +561,8 @@ WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
         color.blend = &native_blend;
     }
     auto pixel = WGPU_FRAGMENT_STATE_INIT;
-    pixel.module = fragment; pixel.entryPoint = {"main", 4}; pixel.targetCount = 1; pixel.targets = &color;
+    pixel.module = fragment; pixel.entryPoint = {"main", 4};
+    pixel.targetCount = ps.no_color ? 0 : 1; pixel.targets = ps.no_color ? nullptr : &color;
     auto descriptor = WGPU_RENDER_PIPELINE_DESCRIPTOR_INIT;
     descriptor.layout = pipeline_layout;
     descriptor.vertex.module = vertex; descriptor.vertex.entryPoint = {"main", 4};
@@ -589,30 +592,25 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
     const bool fixed_expansion = config.vs.UseFixedExpandIndexBuffer();
     const bool indexed_expansion = config.vs.UseVSExpandIndexBuffer();
     const u32 expansion = GetExpansionFactor(config.vs.expand);
-    if (!config.rt || !config.verts || (!config.indices && !fixed_expansion) || !config.nverts || !config.nindices)
+    if ((!config.rt && !config.ds) || !config.verts || (!config.indices && !fixed_expansion) || !config.nverts || !config.nindices)
         throw std::runtime_error("GSDeviceWGPU missing draw inputs");
     if (config.line_expand || (config.vs.point_size &&
         (config.topology != GSHWDrawConfig::Topology::Point ||
          config.vs.expand != GSHWDrawConfig::VSExpand::None ||
          config.cb_vs.point_size.x != 1.0f || config.cb_vs.point_size.y != 1.0f)))
         Unsupported("native wide points/lines");
-    if (config.ps.no_color || config.ps.rov_color || unsigned(config.ps.rov_depth))
-        Unsupported("depth-only or ROV draw");
-    if (config.ps.iip != config.vs.iip) throw std::runtime_error("GS VS/PS interpolation mismatch");
-    if (config.ps.depth_fmt || config.ps.colclip_hw || config.ps.sw_aniso)
-        Unsupported("depth source, colclip or anisotropic draw");
     if (config.tex_hazard != GSHWDrawConfig::TEX_HAZARD_NONE) Unsupported("source texture hazard");
-    if (config.alpha_second_pass.enable || config.blend_multi_pass.enable || config.depth.date || config.depth.date_one)
-        Unsupported("second pass or stencil DATE");
+    if (config.blend_multi_pass.enable) Unsupported("blend multi-pass");
     if (config.destination_alpha != GSHWDrawConfig::DestinationAlphaMode::Off &&
         config.destination_alpha != GSHWDrawConfig::DestinationAlphaMode::Full)
         Unsupported("stencil or primitive DATE");
     if (config.colclip_mode != GSHWDrawConfig::ColClipMode::NoModify) Unsupported("colclip transition");
     if (config.tex && (config.tex == config.rt || config.tex == config.ds)) Unsupported("undeclared sampled attachment alias");
-    auto& rt = *static_cast<GSTextureWGPU*>(config.rt);
-    last_target_width = rt.GetWidth(); last_target_height = rt.GetHeight();
+    auto* rt = static_cast<GSTextureWGPU*>(config.rt);
     auto* depth = static_cast<GSTextureWGPU*>(config.ds);
-    const auto scissor = config.scissor.rintersect(rt.GetRect());
+    const auto& extent = rt ? *rt : *depth;
+    last_target_width = extent.GetWidth(); last_target_height = extent.GetHeight();
+    const auto scissor = config.scissor.rintersect(extent.GetRect());
     if (scissor.rempty()) return;
     if (fixed_expansion && config.nindices > expansion_indices.size())
         throw std::runtime_error("GS fixed expansion exceeds upstream index buffer");
@@ -621,12 +619,37 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
         const u32 source_index = indexed_expansion ? index_data[i] : index_data[i] / expansion;
         if (source_index >= config.nverts) throw std::runtime_error("GS expanded index outside vertex buffer");
     }
-    const bool feedback = config.IsFeedbackLoopRT(config.ps);
-    const bool depth_feedback = config.IsFeedbackLoopDepth(config.ps);
-    if (depth_feedback && !depth) throw std::runtime_error("GS depth feedback without depth target");
-    if ((config.require_one_barrier || config.require_full_barrier) && !(feedback || depth_feedback))
-        throw std::runtime_error("GS barrier without supported feedback");
-    if (config.require_full_barrier) {
+    // Original GS order: main draw, then alpha draw with its own selectors and
+    // AREF. Keep geometry, texture snapshots and vertex constants shared.
+    std::optional<GSHWDrawConfig> alpha;
+    if (config.alpha_second_pass.enable) {
+        alpha.emplace(config);
+        const auto& second = config.alpha_second_pass;
+        alpha->ps = second.ps; alpha->colormask = second.colormask; alpha->depth = second.depth;
+        alpha->cb_ps.FogColor_AREF.a = second.ps_aref;
+        alpha->require_one_barrier = second.require_one_barrier;
+        alpha->require_full_barrier = second.require_full_barrier;
+    }
+    const GSHWDrawConfig* passes[] = {&config, alpha ? &*alpha : nullptr};
+    bool feedback = false, depth_feedback = false, full_barrier = false;
+    for (const auto* pass : passes) if (pass) {
+        if (pass->ps.rov_color || unsigned(pass->ps.rov_depth)) Unsupported("ROV draw");
+        if (!pass->ps.no_color && !rt) throw std::runtime_error("GS color pass without color target");
+        if (pass->ps.iip != pass->vs.iip) throw std::runtime_error("GS VS/PS interpolation mismatch");
+        if (pass->ps.depth_fmt) Unsupported("depth texture source");
+        if (pass->ps.colclip_hw) Unsupported("colclip hardware draw");
+        if (pass->ps.sw_aniso) Unsupported("software anisotropic filtering");
+        if (pass->depth.date || pass->depth.date_one) Unsupported("stencil DATE");
+        if (pass->ps.no_color && !depth) continue; // No writable attachment.
+        const bool rt_feedback = pass->IsFeedbackLoopRT(pass->ps);
+        const bool ds_feedback = pass->IsFeedbackLoopDepth(pass->ps);
+        if (ds_feedback && !depth) throw std::runtime_error("GS depth feedback without depth target");
+        if (rt_feedback && !rt) throw std::runtime_error("GS color feedback without color target");
+        if ((pass->require_one_barrier || pass->require_full_barrier) && !(rt_feedback || ds_feedback))
+            throw std::runtime_error("GS barrier without supported feedback");
+        feedback |= rt_feedback; depth_feedback |= ds_feedback; full_barrier |= pass->require_full_barrier;
+    }
+    if (full_barrier) {
         if (!config.drawlist || !config.drawlist_bbox || config.drawlist->empty() ||
             config.drawlist->size() != config.drawlist_bbox->size() || !config.indices_per_prim)
             throw std::runtime_error("GS full feedback requires drawlist/bounds");
@@ -634,15 +657,18 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
         for (size_t count : *config.drawlist) primitives += count;
         if (primitives * config.indices_per_prim != config.nindices) throw std::runtime_error("GS drawlist index count mismatch");
     }
+    WGPURenderPipeline pass_pipelines[2]{};
+    for (unsigned i = 0; i < 2; i++)
+        if (passes[i] && !(passes[i]->ps.no_color && !depth)) pass_pipelines[i] = Pipeline(*passes[i]);
 
-    rt.CommitClear();
+    if (rt) rt->CommitClear();
     if (depth) depth->CommitClear();
     auto* sampled = config.tex ? static_cast<GSTextureWGPU*>(config.tex) : dummy.get();
     sampled->CommitClear();
     std::unique_ptr<GSTextureWGPU> copy, depth_copy;
     if (feedback) {
-        copy = std::make_unique<GSTextureWGPU>(*this, GSTexture::Texture, rt.GetWidth(), rt.GetHeight(), 1, rt.GetFormat());
-        CopyRect(&rt, copy.get(), rt.GetRect(), 0, 0);
+        copy = std::make_unique<GSTextureWGPU>(*this, GSTexture::Texture, rt->GetWidth(), rt->GetHeight(), 1, rt->GetFormat());
+        CopyRect(rt, copy.get(), rt->GetRect(), 0, 0);
         feedback_copies++;
     }
     if (depth_feedback) {
@@ -651,20 +677,24 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
         CopyRect(depth, depth_copy.get(), depth->GetRect(), 0, 0);
         depth_copy->CommitClear(); feedback_copies++;
     }
-    auto pipeline = Pipeline(config);
-    WGPUBuffer vertices = nullptr, indices = nullptr, vs = nullptr, ps = nullptr;
+    WGPUBuffer vertices = nullptr, indices = nullptr, vs = nullptr;
+    WGPUBuffer ps_buffers[2]{};
     WGPUBindGroup textures = nullptr;
     WGPUSampler sampler = nullptr;
     const ScopedGuard release([&] {
         if (textures) wgpuBindGroupRelease(textures);
         if (sampler) wgpuSamplerRelease(sampler);
-        for (auto buffer : {vertices, indices, vs, ps}) if (buffer) wgpuBufferRelease(buffer);
+        for (auto buffer : {vertices, indices, vs}) if (buffer) wgpuBufferRelease(buffer);
+        for (auto buffer : ps_buffers) if (buffer) wgpuBufferRelease(buffer);
     });
     context.begin_scope();
     vertices = make_buffer(*this, config.verts, size_t(config.nverts) * sizeof(GSVertex), WGPUBufferUsage_Vertex | WGPUBufferUsage_Storage);
     indices = make_buffer(*this, index_data, size_t(config.nindices) * sizeof(u16), WGPUBufferUsage_Index | WGPUBufferUsage_Storage);
     vs = make_buffer(*this, &config.cb_vs, sizeof(config.cb_vs), WGPUBufferUsage_Uniform);
-    ps = make_buffer(*this, &config.cb_ps, sizeof(config.cb_ps), WGPUBufferUsage_Uniform);
+    // Queue writes happen before encoder submission; different AREF values
+    // need distinct buffers so later writes cannot change the earlier pass.
+    for (unsigned i = 0; i < 2; i++) if (passes[i])
+        ps_buffers[i] = make_buffer(*this, &passes[i]->cb_ps, sizeof(config.cb_ps), WGPUBufferUsage_Uniform);
     auto bind = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
     auto sd = WGPU_SAMPLER_DESCRIPTOR_INIT;
     sd.magFilter = config.sampler.IsMagFilterLinear() ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
@@ -687,79 +717,99 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
     bind.layout = textures_layout; bind.entryCount = 5; bind.entries = images;
     textures = wgpuDeviceCreateBindGroup(context.device, &bind);
     Validate("GS draw resources");
-    auto draw = [&](u32 first, u32 count) {
-        context.begin_scope();
-        GSHWDrawConfig::VSPushConstants offsets;
-        offsets.base_index = indexed_expansion ? first : 0;
-        auto push = make_buffer(*this, &offsets, sizeof(offsets), WGPUBufferUsage_Uniform);
-        WGPUBindGroup constants = nullptr;
-        const ScopedGuard release_group([&] { if (constants) wgpuBindGroupRelease(constants); wgpuBufferRelease(push); });
-        WGPUBindGroupEntry cb[5] = {WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT,
-            WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT};
-        cb[0].buffer = vs; cb[0].size = sizeof(config.cb_vs);
-        cb[1].buffer = ps; cb[1].size = sizeof(config.cb_ps);
-        cb[2].buffer = vertices; cb[2].size = wgpuBufferGetSize(vertices);
-        cb[3].buffer = indices; cb[3].size = wgpuBufferGetSize(indices);
-        cb[4].buffer = push; cb[4].size = sizeof(offsets);
-        for (unsigned i = 0; i < 5; i++) cb[i].binding = i;
-        auto descriptor_group = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
-        descriptor_group.layout = constants_layout; descriptor_group.entryCount = 5; descriptor_group.entries = cb;
-        constants = wgpuDeviceCreateBindGroup(context.device, &descriptor_group);
-        auto color = WGPU_RENDER_PASS_COLOR_ATTACHMENT_INIT;
-        color.view = rt.view; color.loadOp = WGPULoadOp_Load; color.storeOp = WGPUStoreOp_Store;
-        auto descriptor = WGPU_RENDER_PASS_DESCRIPTOR_INIT;
-        descriptor.colorAttachmentCount = 1; descriptor.colorAttachments = &color;
-        auto ds = WGPU_RENDER_PASS_DEPTH_STENCIL_ATTACHMENT_INIT;
-        if (depth) {
-            ds.view = depth->view; ds.depthLoadOp = WGPULoadOp_Load; ds.depthStoreOp = WGPUStoreOp_Store;
-            ds.stencilLoadOp = WGPULoadOp_Load; ds.stencilStoreOp = WGPUStoreOp_Store;
-            descriptor.depthStencilAttachment = &ds;
-        }
-        auto pass = wgpuCommandEncoderBeginRenderPass(Encoder(), &descriptor);
-        wgpuRenderPassEncoderSetPipeline(pass, pipeline);
-        wgpuRenderPassEncoderSetBindGroup(pass, 0, constants, 0, nullptr);
-        wgpuRenderPassEncoderSetBindGroup(pass, 1, textures, 0, nullptr);
-        if (config.vs.expand == GSHWDrawConfig::VSExpand::None)
-            wgpuRenderPassEncoderSetVertexBuffer(pass, 0, vertices, 0, size_t(config.nverts) * sizeof(GSVertex));
-        if (!indexed_expansion)
-            wgpuRenderPassEncoderSetIndexBuffer(pass, indices, WGPUIndexFormat_Uint16, 0, size_t(config.nindices) * sizeof(u16));
-        wgpuRenderPassEncoderSetScissorRect(pass, scissor.x, scissor.y, scissor.width(), scissor.height());
-        const double factor = config.blend.constant / 128.0;
-        const WGPUColor constant{factor, factor, factor, factor};
-        wgpuRenderPassEncoderSetBlendConstant(pass, &constant);
-        if (indexed_expansion) wgpuRenderPassEncoderDraw(pass, count * expansion, 1, 0, 0);
-        else wgpuRenderPassEncoderDrawIndexed(pass, count, 1, first, 0, 0);
-        wgpuRenderPassEncoderEnd(pass); wgpuRenderPassEncoderRelease(pass);
-        Validate("GS RenderHW draw");
-        rt.MarkDirty(); if (depth && config.depth.zwe) depth->MarkDirty();
-        draw_calls++;
-        expansion_draws[unsigned(config.vs.expand)]++;
-        aa1_draws[unsigned(config.ps.aa1)]++;
-    };
-    if (config.require_full_barrier) {
-        u32 first = 0;
-        for (size_t group = 0; group < config.drawlist->size(); group++) {
-            const u32 count = config.drawlist->at(group) * config.indices_per_prim;
-            auto bounds = config.drawlist_bbox->at(group);
-            if (config.ps.aa1 != GSHWDrawConfig::PS_AA1::NONE) {
-                // GS drawlist bboxes have one physical pixel of padding. AA1
-                // expansion reaches one native pixel, which grows with upscale.
-                const int x = int(std::ceil(std::abs(config.cb_vs.point_size.x) * rt.GetWidth() * 0.5f));
-                const int y = int(std::ceil(std::abs(config.cb_vs.point_size.y) * rt.GetHeight() * 0.5f));
-                bounds += GSVector4i(-x, -y, x, y);
+    for (unsigned pass_index = 0; pass_index < (alpha ? 2u : 1u); pass_index++) {
+        const auto& pass_config = *passes[pass_index];
+        if (pass_config.ps.no_color && !depth) continue;
+        const auto pipeline = pass_pipelines[pass_index];
+        const auto ps = ps_buffers[pass_index];
+        auto draw = [&](u32 first, u32 count) {
+            context.begin_scope();
+            GSHWDrawConfig::VSPushConstants offsets;
+            offsets.base_index = indexed_expansion ? first : 0;
+            auto push = make_buffer(*this, &offsets, sizeof(offsets), WGPUBufferUsage_Uniform);
+            WGPUBindGroup constants = nullptr;
+            const ScopedGuard release_group([&] { if (constants) wgpuBindGroupRelease(constants); wgpuBufferRelease(push); });
+            WGPUBindGroupEntry cb[5] = {WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT,
+                WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT};
+            cb[0].buffer = vs; cb[0].size = sizeof(pass_config.cb_vs);
+            cb[1].buffer = ps; cb[1].size = sizeof(pass_config.cb_ps);
+            cb[2].buffer = vertices; cb[2].size = wgpuBufferGetSize(vertices);
+            cb[3].buffer = indices; cb[3].size = wgpuBufferGetSize(indices);
+            cb[4].buffer = push; cb[4].size = sizeof(offsets);
+            for (unsigned i = 0; i < 5; i++) cb[i].binding = i;
+            auto descriptor_group = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
+            descriptor_group.layout = constants_layout; descriptor_group.entryCount = 5; descriptor_group.entries = cb;
+            constants = wgpuDeviceCreateBindGroup(context.device, &descriptor_group);
+            auto color = WGPU_RENDER_PASS_COLOR_ATTACHMENT_INIT;
+            auto descriptor = WGPU_RENDER_PASS_DESCRIPTOR_INIT;
+            if (!pass_config.ps.no_color) {
+                color.view = rt->view; color.loadOp = WGPULoadOp_Load; color.storeOp = WGPUStoreOp_Store;
+                descriptor.colorAttachmentCount = 1; descriptor.colorAttachments = &color;
             }
-            bounds = bounds.rintersect(config.drawarea).rintersect(rt.GetRect());
-            if (!bounds.rempty()) {
-                if (copy) { CopyRect(&rt, copy.get(), bounds, bounds.x, bounds.y); feedback_copies++; }
-                if (depth_copy) {
-                    CopyRect(depth, depth_copy.get(), depth->GetRect(), 0, 0);
-                    depth_copy->CommitClear(); feedback_copies++;
+            auto ds = WGPU_RENDER_PASS_DEPTH_STENCIL_ATTACHMENT_INIT;
+            if (depth) {
+                ds.view = depth->view; ds.depthLoadOp = WGPULoadOp_Load; ds.depthStoreOp = WGPUStoreOp_Store;
+                ds.stencilLoadOp = WGPULoadOp_Load; ds.stencilStoreOp = WGPUStoreOp_Store;
+                descriptor.depthStencilAttachment = &ds;
+            }
+            auto pass = wgpuCommandEncoderBeginRenderPass(Encoder(), &descriptor);
+            wgpuRenderPassEncoderSetPipeline(pass, pipeline);
+            wgpuRenderPassEncoderSetBindGroup(pass, 0, constants, 0, nullptr);
+            wgpuRenderPassEncoderSetBindGroup(pass, 1, textures, 0, nullptr);
+            if (pass_config.vs.expand == GSHWDrawConfig::VSExpand::None)
+                wgpuRenderPassEncoderSetVertexBuffer(pass, 0, vertices, 0, size_t(pass_config.nverts) * sizeof(GSVertex));
+            if (!indexed_expansion)
+                wgpuRenderPassEncoderSetIndexBuffer(pass, indices, WGPUIndexFormat_Uint16, 0, size_t(pass_config.nindices) * sizeof(u16));
+            wgpuRenderPassEncoderSetScissorRect(pass, scissor.x, scissor.y, scissor.width(), scissor.height());
+            const double factor = pass_config.blend.constant / 128.0;
+            const WGPUColor constant{factor, factor, factor, factor};
+            wgpuRenderPassEncoderSetBlendConstant(pass, &constant);
+            if (indexed_expansion) wgpuRenderPassEncoderDraw(pass, count * expansion, 1, 0, 0);
+            else wgpuRenderPassEncoderDrawIndexed(pass, count, 1, first, 0, 0);
+            wgpuRenderPassEncoderEnd(pass); wgpuRenderPassEncoderRelease(pass);
+            Validate("GS RenderHW draw");
+            if (rt && !pass_config.ps.no_color) rt->MarkDirty();
+            if (depth && pass_config.depth.zwe) depth->MarkDirty();
+            draw_calls++;
+            expansion_draws[unsigned(pass_config.vs.expand)]++;
+            aa1_draws[unsigned(pass_config.ps.aa1)]++;
+        };
+        // The initial snapshot already orders the main pass. An alpha-pass
+        // barrier must see main-pass writes, not that earlier snapshot.
+        if (pass_index && pass_config.require_one_barrier && !pass_config.require_full_barrier) {
+            if (copy && pass_config.IsFeedbackLoopRT(pass_config.ps)) {
+                CopyRect(rt, copy.get(), rt->GetRect(), 0, 0); feedback_copies++;
+            }
+            if (depth_copy && pass_config.IsFeedbackLoopDepth(pass_config.ps)) {
+                CopyRect(depth, depth_copy.get(), depth->GetRect(), 0, 0);
+                depth_copy->CommitClear(); feedback_copies++;
+            }
+        }
+        if (pass_config.require_full_barrier) {
+            u32 first = 0;
+            for (size_t group = 0; group < pass_config.drawlist->size(); group++) {
+                const u32 count = pass_config.drawlist->at(group) * pass_config.indices_per_prim;
+                auto bounds = pass_config.drawlist_bbox->at(group);
+                if (pass_config.ps.aa1 != GSHWDrawConfig::PS_AA1::NONE) {
+                    // GS drawlist bboxes have one physical pixel of padding. AA1
+                    // expansion reaches one native pixel, which grows with upscale.
+                    const int x = int(std::ceil(std::abs(pass_config.cb_vs.point_size.x) * extent.GetWidth() * 0.5f));
+                    const int y = int(std::ceil(std::abs(pass_config.cb_vs.point_size.y) * extent.GetHeight() * 0.5f));
+                    bounds += GSVector4i(-x, -y, x, y);
                 }
-                draw(first, count);
+                bounds = bounds.rintersect(pass_config.drawarea).rintersect(extent.GetRect());
+                if (!bounds.rempty()) {
+                    if (copy && pass_config.IsFeedbackLoopRT(pass_config.ps)) { CopyRect(rt, copy.get(), bounds, bounds.x, bounds.y); feedback_copies++; }
+                    if (depth_copy && pass_config.IsFeedbackLoopDepth(pass_config.ps)) {
+                        CopyRect(depth, depth_copy.get(), depth->GetRect(), 0, 0);
+                        depth_copy->CommitClear(); feedback_copies++;
+                    }
+                    draw(first, count);
+                }
+                first += count;
             }
-            first += count;
-        }
-    } else draw(0, config.nindices);
+        } else draw(0, pass_config.nindices);
+    }
 }
 
 void GSDeviceWGPU::DoStretchRect(GSTexture* source, const GSVector4& source_rectangle,

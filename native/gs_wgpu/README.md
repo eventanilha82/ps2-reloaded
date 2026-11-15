@@ -70,6 +70,14 @@ ao alfa de colunas de matriz por um vetor temporário e uso do built-in
 `gl_FragDepth` sem redeclará-lo. A aritmética original é preservada. As fixtures
 conferem AEM e escrita de profundidade contra expectativas próprias e Metal.
 
+O desenho executa a passagem principal e a segunda passagem de alfa na ordem
+do GS, compartilhando geometria e texturas. Cada passagem conserva seletores,
+máscara de cor, profundidade, referência de alfa e barreiras próprias. Buffers
+de constantes separados impedem que o segundo AREF substitua o primeiro antes
+da submissão. Cópias de feedback acompanham as escritas entre passagens e grupos.
+Uma passagem `no_color` usa somente o attachment de profundidade. Quando
+também não há DS, nenhum desenho é emitido.
+
 `PS2_RELOADED_GS_WGPU_TESTS=ON` acrescenta a fixture macOS
 `ps2_reloaded_gs_wgpu_checks`; requer o target de serviços de teste
 `ps2_reloaded_gs_test_host`. Ela recebe, nessa ordem, os caminhos do TFX
@@ -86,9 +94,9 @@ HW/SW que continua reprovado em 18 pixels; seu exit code é não zero.
 Implementação parcial: operações ausentes são recusadas explicitamente.
 EXTBUF/YUV e vários conversores têm código, mas não receberam aceite.
 As comparações cobrem um conjunto finito em Metal/M4. A integração AOT privada
-de GoW II completou 120 frames de boot sem janela; uma execução mais longa
-parou na segunda passagem de alfa ainda não implementada. Isso não comprova
-menu, gameplay, qualidade de cenas ou FPS. Bootstrap completo, apresentação,
+de GoW II completou 240 frames de boot sem janela; uma execução mais longa
+parou no frame 244 ao usar uma textura de profundidade ainda não suportada.
+Isso não comprova menu, gameplay, qualidade de cenas ou FPS. Bootstrap completo, apresentação,
 áudio, integração de produto e Windows/Linux permanecem pendentes.
 [Componente](../../docs/evidence/gs-wgpu-assessment.json) e
 [AOT, regressões GLSL e limites](../../docs/evidence/gs-wgpu-aot.json).
