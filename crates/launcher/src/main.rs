@@ -42,6 +42,9 @@ enum Action {
         frames: Option<u32>,
         #[arg(long)]
         timeout: Option<u64>,
+        /// Internal GS scale (1..8); defaults to the game manifest.
+        #[arg(long, value_parser = clap::value_parser!(u32).range(1..=8))]
+        scale: Option<u32>,
     },
     /// Check source, ELF and executable hashes and native architecture; does not certify gameplay.
     Verify { game: String },
@@ -99,8 +102,10 @@ fn execute(cli: Cli) -> Result<()> {
             headless,
             frames,
             timeout,
+            scale,
         } => {
-            let log = runtime_bridge::run_game(&ctx, &game, headless, frames, timeout, &cancel)?;
+            let log =
+                runtime_bridge::run_game(&ctx, &game, headless, frames, timeout, scale, &cancel)?;
             println!("Process exited. Log: {}", log.display());
         }
         Action::Doctor => {

@@ -11,4 +11,5 @@ Options:
       --frames <FRAMES>        
       --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
       --timeout <TIMEOUT>      
+      --scale <SCALE>          Internal GS scale (1..8); defaults to the game manifest
   -h, --help                   Print help

@@ -36,6 +36,8 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.run_cli("--unknown").returncode, 2)
         self.assertEqual(self.run_cli("run", "gow2", "--frames", "no").returncode, 2)
         self.assertEqual(self.run_cli("inspect").returncode, 2)
+        for scale in ["0", "9", "-1", "2x"]:
+            self.assertEqual(self.run_cli("run", "gow2", "--scale", scale).returncode, 2)
 
     def test_retired_reference_probe_does_not_open_a_window(self):
         result = self.run_cli("--state-dir", self.work / "state", "probe-runtime", "gow2")

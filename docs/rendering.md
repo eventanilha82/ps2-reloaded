@@ -52,9 +52,30 @@ apresentação; retomada e falhas preservam o delegate SDL.
 
 A escala interna multiplica a grade do GS; tamanho de janela/HiDPI controla
 a apresentação. Ampliar a janela não cria detalhe na textura original.
-O padrão é 1×; 2×/3× têm cobertura sintética. 4K, mipmaps, alpha de feedback,
-entrelaçamento/timing completos e todas as cenas continuam em validação.
+O padrão é 1×. `run <jogo> --scale N` seleciona 1–8× e sobrepõe o manifest,
+sem modificar assets, lógica ou clocks. A alteração é feita na constante de
+escala do renderer existente; os shaders e as regras de pixels ficam iguais.
 Não há filtro suave adicional de apresentação ativo.
+
+C26 limita a escolha pelos tetos de buffer, storage binding e textura do
+adapter. O cálculo cobre os buffers fixos de cache/decode (16 MiB) e o scratch
+escalado (8 MiB × N²); não representa orçamento total ou buffers dinâmicos
+de uma cena. A configuração solicita também o limite de textura anunciado.
+A confirmação requested/effective só aparece após inicialização completa;
+mirror apresenta CPU em 1×. O launcher recusa certificar uma execução
+ampliada com fallback, erro GPU ou escala efetiva diferente da pedida.
+
+Um cache anterior precisa de `refresh-runtime` antes de pedir escala >1×;
+essa recusa ocorre antes de abrir o jogo. Mudar apenas N num runner atualizado
+não recompila EE/VU. [Escopo medido e pixels efetivos](performance.md#resolução).
+Escalas acima de 1× são experimentais. Uma cópia bilinear 1:1 de um target
+com subpixels próprios preserva os valores em sprites, mas desloca amostras
+intermediárias em triângulos. O controle em 1× passa; a igualdade nos pontos
+da grade nativa não detecta esse defeito. A correção geral da amostragem de
+targets é o próximo critério de qualidade.
+
+Mipmaps, alpha de feedback, entrelaçamento/timing completos, cobertura de
+cenas e desempenho sustentado continuam em validação.
 
 Implementação: `patches/ps2-web-recomp-aa1.toml`, `ps2-web-recomp-display.toml`
 e `ps2-web-recomp-presentation.toml`. [Mapa de adaptações](CONTRIBUTIONS.md).

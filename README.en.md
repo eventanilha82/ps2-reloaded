@@ -71,6 +71,8 @@ distinct states.
 ```sh
 # Refresh the runtime; regenerate EE only if its generator revision changed.
 target/release/ps2-reloaded refresh-runtime gow2
+# Experimental internal scale (1..8); default remains 1×.
+target/release/ps2-reloaded run gow2 --scale 2
 # Add VU coverage from existing private captures.
 target/release/ps2-reloaded compile-vu gow2 /private/vu-recordings
 # Bounded diagnostic run.

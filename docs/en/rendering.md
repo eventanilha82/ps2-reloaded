@@ -49,9 +49,30 @@ and failures preserve the SDL delegate.
 
 Internal scaling multiplies the GS grid; window size/HiDPI controls
 presentation. A larger window does not add detail to original textures.
-Default is 1×; 2×/3× have synthetic coverage. Internal 4K, mipmaps, feedback
-alpha, full interlacing/timing and complete scene coverage remain open.
+Default is 1×. `run <game> --scale N` selects 1–8× and overrides the manifest,
+without changing assets, logic or clocks. It configures the existing renderer's
+scale constant; shaders and pixel rules remain unchanged.
 No additional smooth-presentation filter is active.
+
+C26 bounds the choice by adapter buffer, storage-binding and texture limits.
+The calculation covers fixed cache/decode buffers (16 MiB) and scaled scratch
+(8 MiB × N²); it is not a total memory budget or a guarantee for a scene's
+dynamic buffers. Configuration also requests the advertised texture limit.
+The requested/effective confirmation appears only after complete initialization;
+mirror presents through the CPU at 1×. The launcher refuses to certify an
+upscaled run with fallback, GPU errors or a different effective scale.
+
+An older cache needs `refresh-runtime` before requesting scale >1×; refusal occurs
+before opening the game. Changing N on an updated runner does not recompile
+EE/VU. [Measured scope and actual pixels](performance.md#resolution).
+Scales above 1× are experimental. A bilinear 1:1 copy of a target containing
+its own subpixels preserves sprite values but shifts intermediate samples
+in triangles. The 1× control passes; identical native-grid points do not
+detect this defect. General rendered-target sampling is the next quality
+criterion.
+
+Mipmaps, feedback alpha, full interlacing/timing, scene coverage and sustained
+performance remain under validation.
 
 Implementation: `patches/ps2-web-recomp-aa1.toml`, `ps2-web-recomp-display.toml`
 and `ps2-web-recomp-presentation.toml`. [Adaptation map](CONTRIBUTIONS.md).

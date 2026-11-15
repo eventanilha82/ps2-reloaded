@@ -72,6 +72,8 @@ boot, gameplay observado e campanha.
 ```sh
 # Atualiza o runtime; refaz EE somente se a revisão do gerador mudou.
 target/release/ps2-reloaded refresh-runtime gow2
+# Escala interna experimental (1..8); padrão permanece 1×.
+target/release/ps2-reloaded run gow2 --scale 2
 # Acrescenta cobertura VU a partir de capturas privadas existentes.
 target/release/ps2-reloaded compile-vu gow2 /private/vu-recordings
 # Execução limitada para diagnóstico.
