@@ -35,6 +35,7 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C25 | Flags RSQRT.S EE | Causas I/D independentes e SI/SD acumulados; cálculo numérico e VU preservados | [headers](../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidência](evidence/fpu-rsqrt-flags.json) |
 | C26 | Escala interna / Internal scale | Seleção opt-in 1–8×, limites por recurso e confirmação após init; >1× experimental, fidelidade de targets aberta | [planejamento / planning](../native/gpu_scale.hpp), [evidência / evidence](evidence/internal-resolution.json) |
 | C27 | SDL2 / bootstrap | VERBATIM na cópia de headers em staging privado; cache separado conserva checkout e build antigo | [SDL2-native.toml](../patches/SDL2-native.toml), [evidência / evidence](evidence/macos-package.json) |
+| C28 | Raster GPU / GPU raster | Bins 16×16 divididos em quatro grupos 8×8; mesma ordem por pixel, validação de VRAM/subpixels e perfil medido | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência / evidence](evidence/gpu-raster-scheduling.json) |
 
 [Renderização](rendering.md), [áudio/cadência](audio-timing.md), [input](input.md)
 e [cards](memory-cards.md) explicam comportamento e tradeoffs. Regressões
@@ -87,3 +88,15 @@ Reproduzir com `python3 scripts/ee_reference_smoke.py --suite fpu-rsqrt-flags`:
 recompilador concorda. Numérico, VU e codegen ficam intactos; dois desvios
 numéricos conhecidos permanecem abertos. Estado: rascunho; impacto específico
 em jogo precisa ser verificado antes de envio.
+
+## C28 — Rascunho para PS2 Web Recomp
+
+Destino: `runtime/src/gs/gpu/gpu.cpp` e kernel `raster` em `gs.wgsl`.
+Conservar bins 16×16 e emitir quatro grupos 8×8 por bin, com mapeamento
+explícito de quadrantes. Isso reduz o grupo de 256 para 64 threads sem
+alterar a ordem por pixel ou aumentar as listas na CPU. No perfil finito de
+GoW II em 2×/M4, o raster passou de 19,594 para 18,050 ms; esse perfil separa
+passes e não mede FPS final. Regressões verificam VRAM, subpixels e replays
+de GoW I/II. [Método e limites](evidence/gpu-raster-scheduling.json).
+Estado: rascunho; medir FPS com foco e outros adapters antes de propor um
+padrão universal. Nenhum envio upstream realizado.

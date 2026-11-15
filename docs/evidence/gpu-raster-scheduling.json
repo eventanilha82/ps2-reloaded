@@ -1,0 +1,638 @@
+{
+  "schema": 1,
+  "date": "2026-11-15",
+  "adaptation": "C28",
+  "milestone": "M6 partial",
+  "kind": "Raster scheduling equivalence and diagnostic GPU timing; focused candidate FPS acceptance open",
+  "source_base_commit": "3e3660d",
+  "host": {
+    "os": "macos",
+    "arch": "aarch64",
+    "gpu": "Apple M4"
+  },
+  "implementation": {
+    "runtime": "Existing PS2 Web Recomp GS via wgpu-native/Metal",
+    "upstream_revision": "e026b971324068773eed88bf502437de9e581b6b",
+    "raster_threadgroup": [
+      8,
+      8
+    ],
+    "original_primitive_bin": [
+      16,
+      16
+    ],
+    "groups_per_bin": 4,
+    "dispatch_contract": "Common Command emits four groups per bin. Both ordinary and AA1 raster shaders divide the linear group index by 4 and map its two low bits to quadrant offsets of 8. Pixel positions and per-pixel primitive order are unchanged.",
+    "cpu_bin_arrays_and_lists": "unchanged; no 4x CPU-bin allocation",
+    "stage_hashes": {
+      "gpu.cpp": "7f7e6662de03a78df65e42d405ab2f882815df4a2c538a7e0317eb4f89f56d35",
+      "gs.wgsl": "fd184ec1233bb9fe490bce00fd707f6a6a64fe12270a01792829d2e787612c46",
+      "gs_aa1.wgsl": "263f67f9e24d851467ae8d8de5350639ec4fd3a572b55f7b8da2fcd373932cb5"
+    },
+    "staged_native": ".work/smoke d'Ação 1794715488181573000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794715488264805000/build/native-smoke",
+    "prototype_runner_sha256": "91050ddbd00769d22c4317ab8a3f74ee4019482b2e4e93ec69a7323551a14a86"
+  },
+  "diagnostic_profile": {
+    "scene": "GoW II Palace, same preserved snapshot; one 12-frame interval per version, headless/dummy audio",
+    "format": "wgpu GPU timestamp differences in nanoseconds",
+    "instrumentation": "Existing profiler uses a separate compute pass per dispatch and synchronous timestamp readback; differs from normal batched submission. Not final-path frame time or FPS.",
+    "results": [
+      {
+        "role": "baseline",
+        "frames": [
+          2100,
+          2101,
+          2102,
+          2103,
+          2104,
+          2105,
+          2106,
+          2107,
+          2108,
+          2109,
+          2110,
+          2111
+        ],
+        "sum_gpu_ms_per_frame": 20.493593,
+        "stages": [
+          {
+            "name": "raster",
+            "calls": 1392,
+            "gpu_ms_per_frame": 19.593792333333333,
+            "fraction": 0.9560935621846951
+          },
+          {
+            "name": "snapshot",
+            "calls": 780,
+            "gpu_ms_per_frame": 0.41900925,
+            "fraction": 0.02044586569080395
+          },
+          {
+            "name": "decode",
+            "calls": 887,
+            "gpu_ms_per_frame": 0.343097,
+            "fraction": 0.016741671409205794
+          },
+          {
+            "name": "load_clut",
+            "calls": 96,
+            "gpu_ms_per_frame": 0.1326805,
+            "fraction": 0.006474242949979538
+          },
+          {
+            "name": "upload",
+            "calls": 12,
+            "gpu_ms_per_frame": 0.005013916666666667,
+            "fraction": 0.0002446577653155631
+          }
+        ],
+        "raw": {
+          "private_file": ".work/m6-gpu/2026-11-14/gpu-2x.txt",
+          "sha256": "243cdfeacf42197d5b026f770bad118f2f592dc668bc1c37c16c24ef33702190"
+        }
+      },
+      {
+        "role": "candidate",
+        "frames": [
+          2100,
+          2101,
+          2102,
+          2103,
+          2104,
+          2105,
+          2106,
+          2107,
+          2108,
+          2109,
+          2110,
+          2111
+        ],
+        "sum_gpu_ms_per_frame": 18.9392735,
+        "stages": [
+          {
+            "name": "raster",
+            "calls": 1392,
+            "gpu_ms_per_frame": 18.05009725,
+            "fraction": 0.9530511954431621
+          },
+          {
+            "name": "snapshot",
+            "calls": 780,
+            "gpu_ms_per_frame": 0.4127328333333333,
+            "fraction": 0.021792432182434734
+          },
+          {
+            "name": "decode",
+            "calls": 887,
+            "gpu_ms_per_frame": 0.3401905833333333,
+            "fraction": 0.01796217702507614
+          },
+          {
+            "name": "load_clut",
+            "calls": 96,
+            "gpu_ms_per_frame": 0.1315445,
+            "fraction": 0.006945593768419892
+          },
+          {
+            "name": "upload",
+            "calls": 12,
+            "gpu_ms_per_frame": 0.004708333333333333,
+            "fraction": 0.0002486015809071733
+          }
+        ],
+        "raw": {
+          "private_file": ".work/m6-gpu/2026-11-14/raster-8x8/gpu-2x.txt",
+          "sha256": "64fc5ff82c3c4b149a52f24b29465587d7f91e7e297da2786042d90dd65a4713"
+        }
+      }
+    ],
+    "baseline_summary": {
+      "private_file": ".work/m6-gpu/2026-11-14/summary.json",
+      "sha256": "497243dfd77c2421ab807e3a088320022312467fc6f7588736ed0873aeb2d050"
+    }
+  },
+  "synthetic_equivalence": {
+    "fixture": "tests/gs_raster_workgroups.cpp",
+    "fixture_sha256": "e105dfc61a2a037a7bb1f267116289ca8ffb7f54c25ebe4c1b6b71c9ceebd452",
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "rectangles": 13,
+    "full_vram_words_per_version": 213909504,
+    "gouraud_samples_per_version": 3264,
+    "coverage": "Exact whole-VRAM comparison to CPU read/write_pixel for constant rectangles; explicit packed colors, masks, DATE, ATE, Z-only/RGB-only, depth and preserved memory in every subpixel phase. Affine Gouraud ROI independently checks phase-to-coordinate mapping.",
+    "positive_results": [
+      {
+        "role": "baseline",
+        "scale": 1,
+        "result": "[gs-raster-workgroups] 13 rectangles, 1048576 VRAM words and 16 Gouraud samples passed, all 1 subpixel phases, scale 1",
+        "log_sha256": "35dfe104c85ffb8b262ab94e30862ce2fd305026f793ec789b4b3a1e562abd2d"
+      },
+      {
+        "role": "candidate",
+        "scale": 1,
+        "result": "[gs-raster-workgroups] 13 rectangles, 1048576 VRAM words and 16 Gouraud samples passed, all 1 subpixel phases, scale 1",
+        "log_sha256": "35dfe104c85ffb8b262ab94e30862ce2fd305026f793ec789b4b3a1e562abd2d"
+      },
+      {
+        "role": "baseline",
+        "scale": 2,
+        "result": "[gs-raster-workgroups] 13 rectangles, 4194304 VRAM words and 64 Gouraud samples passed, all 4 subpixel phases, scale 2",
+        "log_sha256": "c61209e4291db470e04727c492835e47deab2c1038775b91e5eeb51911aef54e"
+      },
+      {
+        "role": "candidate",
+        "scale": 2,
+        "result": "[gs-raster-workgroups] 13 rectangles, 4194304 VRAM words and 64 Gouraud samples passed, all 4 subpixel phases, scale 2",
+        "log_sha256": "c61209e4291db470e04727c492835e47deab2c1038775b91e5eeb51911aef54e"
+      },
+      {
+        "role": "baseline",
+        "scale": 3,
+        "result": "[gs-raster-workgroups] 13 rectangles, 9437184 VRAM words and 144 Gouraud samples passed, all 9 subpixel phases, scale 3",
+        "log_sha256": "10fa5271d8e4aa80d29c00e01e1495192551fe70b4272356653b0bb54f18b5a2"
+      },
+      {
+        "role": "candidate",
+        "scale": 3,
+        "result": "[gs-raster-workgroups] 13 rectangles, 9437184 VRAM words and 144 Gouraud samples passed, all 9 subpixel phases, scale 3",
+        "log_sha256": "10fa5271d8e4aa80d29c00e01e1495192551fe70b4272356653b0bb54f18b5a2"
+      },
+      {
+        "role": "baseline",
+        "scale": 4,
+        "result": "[gs-raster-workgroups] 13 rectangles, 16777216 VRAM words and 256 Gouraud samples passed, all 16 subpixel phases, scale 4",
+        "log_sha256": "33789ead8875ddfdde07c22af380de64d8a26f013750570582a467bbf6d42067"
+      },
+      {
+        "role": "candidate",
+        "scale": 4,
+        "result": "[gs-raster-workgroups] 13 rectangles, 16777216 VRAM words and 256 Gouraud samples passed, all 16 subpixel phases, scale 4",
+        "log_sha256": "33789ead8875ddfdde07c22af380de64d8a26f013750570582a467bbf6d42067"
+      },
+      {
+        "role": "baseline",
+        "scale": 5,
+        "result": "[gs-raster-workgroups] 13 rectangles, 26214400 VRAM words and 400 Gouraud samples passed, all 25 subpixel phases, scale 5",
+        "log_sha256": "860a3502d20402665b1511af539b15094bf3ff9a0a3e58e2ad9ba7c7b036c2d1"
+      },
+      {
+        "role": "candidate",
+        "scale": 5,
+        "result": "[gs-raster-workgroups] 13 rectangles, 26214400 VRAM words and 400 Gouraud samples passed, all 25 subpixel phases, scale 5",
+        "log_sha256": "860a3502d20402665b1511af539b15094bf3ff9a0a3e58e2ad9ba7c7b036c2d1"
+      },
+      {
+        "role": "baseline",
+        "scale": 6,
+        "result": "[gs-raster-workgroups] 13 rectangles, 37748736 VRAM words and 576 Gouraud samples passed, all 36 subpixel phases, scale 6",
+        "log_sha256": "323f09bb3f1868549d7f1d1ce14b03581899b360cf133e018f0d3b8908dc59df"
+      },
+      {
+        "role": "candidate",
+        "scale": 6,
+        "result": "[gs-raster-workgroups] 13 rectangles, 37748736 VRAM words and 576 Gouraud samples passed, all 36 subpixel phases, scale 6",
+        "log_sha256": "323f09bb3f1868549d7f1d1ce14b03581899b360cf133e018f0d3b8908dc59df"
+      },
+      {
+        "role": "baseline",
+        "scale": 7,
+        "result": "[gs-raster-workgroups] 13 rectangles, 51380224 VRAM words and 784 Gouraud samples passed, all 49 subpixel phases, scale 7",
+        "log_sha256": "64744dbc65f064fd7f1d9031a2e590393e9858198475de0a0245ea2b345a552a"
+      },
+      {
+        "role": "candidate",
+        "scale": 7,
+        "result": "[gs-raster-workgroups] 13 rectangles, 51380224 VRAM words and 784 Gouraud samples passed, all 49 subpixel phases, scale 7",
+        "log_sha256": "64744dbc65f064fd7f1d9031a2e590393e9858198475de0a0245ea2b345a552a"
+      },
+      {
+        "role": "baseline",
+        "scale": 8,
+        "result": "[gs-raster-workgroups] 13 rectangles, 67108864 VRAM words and 1024 Gouraud samples passed, all 64 subpixel phases, scale 8",
+        "log_sha256": "99fd77e3293d9b8e6efb81098901c086345e19ace0350236aa9777070b37cd99"
+      },
+      {
+        "role": "candidate",
+        "scale": 8,
+        "result": "[gs-raster-workgroups] 13 rectangles, 67108864 VRAM words and 1024 Gouraud samples passed, all 64 subpixel phases, scale 8",
+        "log_sha256": "99fd77e3293d9b8e6efb81098901c086345e19ace0350236aa9777070b37cd99"
+      }
+    ],
+    "negative_controls": [
+      {
+        "kind": "negative-command",
+        "scale": 1,
+        "exit": 1,
+        "expected_failure": "raster color/depth or untouched memory differs",
+        "log_sha256": "48e80883ef283214d00e19738d3b547f16d2f0bf68b9741ec0a3e52de0a3da80"
+      },
+      {
+        "kind": "negative-date",
+        "scale": 1,
+        "exit": 1,
+        "expected_failure": "raster color/depth or untouched memory differs",
+        "log_sha256": "e684bc46c1f60c0a2464964464b09a057ba7bcc069e76d7059de9490e525e604"
+      },
+      {
+        "kind": "negative-phase",
+        "scale": 3,
+        "exit": 1,
+        "expected_failure": "Gouraud subpixel position or depth differs",
+        "log_sha256": "3fd9ab2e09698b4d38f0ad4f2cb9b4c2636e9bce36c8e980502ac1b1f3ab166d"
+      }
+    ],
+    "raw": {
+      "private_file": ".work/m6-gpu/2026-11-14/raster-final/results.json",
+      "sha256": "fcdd0c503957b9e2e7036bc15d3496550b536ad365e13de7b24a5361c32dae9e"
+    }
+  },
+  "integrated_checks": {
+    "native_cpu": {
+      "command": "scripts/check.sh --native",
+      "result": "passed",
+      "raw": {
+        "private_file": ".work/m6-gpu/2026-11-14/check-native-c28.log",
+        "sha256": "2bf4a74a481088d02f1c84de176e0f2a4582c7b7a51289803d230d4a4cbe564e"
+      }
+    },
+    "staged_metal": {
+      "command": "PS2_GS=off python3 scripts/gs_smoke.py --build-dir <native stage> --gpu --max-scale 8",
+      "result": "passed",
+      "scope": "Actual staged renderer; existing AA1/texture/scanout/surface/lifecycle regressions and full-subpixel raster1..8. The dedicated matrix records the final fixture source.",
+      "raw": {
+        "private_file": ".work/m6-gpu/2026-11-14/staged-metal-c28.log",
+        "sha256": "dc5098ccc08717cf3b4a9ab62c39701208785c0ec194c0b69a6d689453f77905"
+      }
+    },
+    "excluded_attempt": {
+      "scope": "Initial shipped-runner invocation under restricted sandbox had no GPU adapter; exit 0/frame limit was not accepted as Metal validation. Repeated with Metal access, results above.",
+      "log": {
+        "private_file": ".work/m5-rtc/m6-c28-shipped-gow1-1794717420235995000/run.log",
+        "sha256": "5f4f9384c8aa8ea55f4f0b8ea97c8e6328be108ba325ac86dca9667c7e57817b"
+      }
+    },
+    "native_metal": {
+      "command": "python3 scripts/native_smoke.py --gpu --max-scale 8",
+      "result": "passed",
+      "supervisor_seconds": 156.229134917,
+      "scope": "Fresh synthetic CLI build, actual staged Metal renderer, raster/subpixel and scanout/texture scales 1..8, AA1 oracle with 28,800 CPU draws and 1,800 Metal draws at each of scales 1/8, scale 8 CLI wiring, refresh integrity and own-input preservation. No commercial gameplay certification.",
+      "raw": {
+        "private_file": ".work/m6-gpu/2026-11-14/native-gpu-c28-final.log",
+        "sha256": "83d849669e02619abe2cc57a1242440490a3c914c6a89444878472c7751dc363"
+      },
+      "receipt_evidence": {
+        "file": "docs/evidence/native-smoke.json",
+        "sha256": "77f265d9db106766664a6d2f772b9cb699dbbdec0e1e2f9e97d6e908a57d9864"
+      }
+    },
+    "normal": {
+      "command": "scripts/check.sh",
+      "result": "passed",
+      "scope": "Rust fmt/tests/clippy/build and 29 Python tests; no claim of game fidelity.",
+      "raw": {
+        "private_file": ".work/m6-gpu/2026-11-14/check-final-c28-commit.log",
+        "sha256": "73c3ed00d4ea64e584430223da79b0f58beb19a3a60bbedae2c22580785b31c1"
+      }
+    }
+  },
+  "game_equivalence": {
+    "scope": "Headless 2x 360-frame replays with three whole 1024x896 captures and full serialized state; separate generated code, snapshots/cards per game. Not independent PS2 fidelity or interactive performance.",
+    "results": [
+      {
+        "game": "gow1",
+        "runs": [
+          ".work/m5-rtc/m6-wg8-gow1-baseline-state-1794715788866900000",
+          ".work/m5-rtc/m6-wg8-gow1-candidate-state-1794715799189999000"
+        ],
+        "stops": [
+          "[ee] stopped after 3360 frames, 16518042318 cycles: frame limit reached",
+          "[ee] stopped after 3360 frames, 16518042318 cycles: frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": "frame_03120.ppm",
+            "baseline_sha256": "97533bb39ea54d1285a5ac9fb3fcd2522062fbaf0bb7ff4ee885cdc08b1abc4f",
+            "candidate_sha256": "97533bb39ea54d1285a5ac9fb3fcd2522062fbaf0bb7ff4ee885cdc08b1abc4f",
+            "identical": true
+          },
+          {
+            "frame": "frame_03240.ppm",
+            "baseline_sha256": "1c5e4be507ae578aa6b855209812d78ccd75e60d76e1343422af9a3cce2eb2ba",
+            "candidate_sha256": "1c5e4be507ae578aa6b855209812d78ccd75e60d76e1343422af9a3cce2eb2ba",
+            "identical": true
+          },
+          {
+            "frame": "frame_03360.ppm",
+            "baseline_sha256": "4deb87b0b8a8b5f92c571a248c641c98df9906f8a21831d112d855e6a791981c",
+            "candidate_sha256": "4deb87b0b8a8b5f92c571a248c641c98df9906f8a21831d112d855e6a791981c",
+            "identical": true
+          }
+        ],
+        "whole_state": {
+          "baseline_sha256": "f10cb5f3c46036b37493bada8487ac8371ef92f4bc8e5b00daa97d3fb376c605",
+          "candidate_sha256": "f10cb5f3c46036b37493bada8487ac8371ef92f4bc8e5b00daa97d3fb376c605",
+          "identical": true,
+          "bytes": 58816098
+        },
+        "cards_unchanged": true,
+        "runners": {
+          "baseline_runner_sha256": "8ed28f4721166cc278016ffb083067c69ff59d3b9e2b2ada07e19f76e4d909db",
+          "candidate_runner_sha256": "ec75d0f0d1b38b133c39463aa93a7fab730f27102534d9778c0ca686589b29b8",
+          "seed_sha256": "c4d32f7d72343260506904d49bd15e9ec5917ebcc372c972edfaabfdbb3acbe8"
+        },
+        "elapsed_seconds_with_captures_and_state": [
+          10.230520624994824,
+          9.996664416998101
+        ]
+      },
+      {
+        "game": "gow2",
+        "runs": [
+          ".work/m5-rtc/m6-wg8-gow2-baseline-state-1794715809420802000",
+          ".work/m5-rtc/m6-wg8-gow2-candidate-state-1794715817184081000"
+        ],
+        "stops": [
+          "[ee] stopped after 2160 frames, 10619795572 cycles: frame limit reached",
+          "[ee] stopped after 2160 frames, 10619795572 cycles: frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": "frame_01920.ppm",
+            "baseline_sha256": "0c39401bd5fc094755258074e97fb1a8cd3753b3bace9a30c6d41e4d18bfbc7c",
+            "candidate_sha256": "0c39401bd5fc094755258074e97fb1a8cd3753b3bace9a30c6d41e4d18bfbc7c",
+            "identical": true
+          },
+          {
+            "frame": "frame_02040.ppm",
+            "baseline_sha256": "1d87d643bbf2230fa63d35d5cd953c78bc9c54d6dcd58ec78c8a1f44b096836d",
+            "candidate_sha256": "1d87d643bbf2230fa63d35d5cd953c78bc9c54d6dcd58ec78c8a1f44b096836d",
+            "identical": true
+          },
+          {
+            "frame": "frame_02160.ppm",
+            "baseline_sha256": "93ffe5ee7184518afbf42618143c9edc31a9f48714b9080e75ddd890f7b41c19",
+            "candidate_sha256": "93ffe5ee7184518afbf42618143c9edc31a9f48714b9080e75ddd890f7b41c19",
+            "identical": true
+          }
+        ],
+        "whole_state": {
+          "baseline_sha256": "840ff9468611f89e2ab6afd836648b09a02cc9a522788f579da93f2a0e5e61cb",
+          "candidate_sha256": "840ff9468611f89e2ab6afd836648b09a02cc9a522788f579da93f2a0e5e61cb",
+          "identical": true,
+          "bytes": 58816110
+        },
+        "cards_unchanged": true,
+        "runners": {
+          "baseline_runner_sha256": "63c48cbfd3106de6ef68772c9096e76fdc4ce29ac2648edd8ea1efc0b1f6994b",
+          "candidate_runner_sha256": "91050ddbd00769d22c4317ab8a3f74ee4019482b2e4e93ec69a7323551a14a86",
+          "seed_sha256": "1b598b748b16ef5c89e31091d733f9a2ba1a155ef08652e0b2c97cb91e6b2cc9"
+        },
+        "elapsed_seconds_with_captures_and_state": [
+          7.595265249998192,
+          7.048181332997046
+        ]
+      }
+    ],
+    "raw": {
+      "private_file": ".work/m6-gpu/2026-11-14/game-equivalence-result.json",
+      "sha256": "1f02090faf9a7c9b95dd6780d67d0d88046c55fab0b447e65d48a30aa0fad46e"
+    },
+    "gpu_errors": "No GPU errors or software fallback; effective scale 2 confirmed in every accepted run."
+  },
+  "focused_observations": {
+    "method": "Host processed-GS-frame rate. First 3 and last 1 intervals omitted, then focus=1 only; not an independent display-flip counter.",
+    "results": [
+      {
+        "kind": "baseline-focus",
+        "focused_intervals": 43,
+        "fps_median": 49.8,
+        "usable_for_focused_comparison": true,
+        "stop": "[ee] stopped after 4200 frames, 20646811754 cycles: frame limit reached",
+        "raw": {
+          "private_file": ".work/m5-rtc/m6-gpu-user-focused-baseline-2x-1794714481793002000/run.log",
+          "sha256": "4b3401b4e417eb05f413e775d9a273077ed6e4e8d97b86a4dde24dadc4efc622"
+        },
+        "runner_sha256": "8cbe201513436eb9b0e3c634987ddb344c57c721157a8260327ca779f7f41070"
+      },
+      {
+        "kind": "candidate-unfocused",
+        "focused_intervals": 0,
+        "fps_median": null,
+        "usable_for_focused_comparison": false,
+        "stop": "[ee] stopped after 4200 frames, 20646811754 cycles: frame limit reached",
+        "raw": {
+          "private_file": ".work/m5-rtc/m6-gpu-user-focused-candidate-2x-1794714540040368000/run.log",
+          "sha256": "dbae1120d98f23707871ab87c6d63db96d15a142221e818033215251bb7ca741"
+        },
+        "runner_sha256": "f1680df3ef59d29b56aa6c19df0736d25507295753602e908f5bf17fe262bb43"
+      },
+      {
+        "kind": "candidate-long-unfocused",
+        "focused_intervals": 0,
+        "fps_median": null,
+        "usable_for_focused_comparison": false,
+        "stop": "[ee] stopped after 6600 frames, 32443301388 cycles: frame limit reached",
+        "raw": {
+          "private_file": ".work/m5-rtc/m6-gpu-user-focused-candidate-long-2x-1794714688183664000/run.log",
+          "sha256": "82b44eeb12dbda79702f96537f51e6282aecfe7d2770b18c8843a6811a494f8d"
+        },
+        "runner_sha256": "f1680df3ef59d29b56aa6c19df0736d25507295753602e908f5bf17fe262bb43"
+      }
+    ],
+    "conclusion": "No comparable focused candidate run yet. Baseline 49.8 FPS does not establish candidate improvement."
+  },
+  "independent_review": {
+    "agent": "m5_fcr_review",
+    "status": "approved; requested documentation precision fixes resolved; no PR blocker",
+    "limits": "No independent GPU rerun",
+    "scope": "Code mapping, fixture coverage, evidence consistency and final gate records. Diagnostic GPU gain is limited; focused FPS and M6 acceptance remain open."
+  },
+  "limits": [
+    "GPU profiling interval is finite and instrumented; lower measured raster time does not certify end-to-end FPS.",
+    "Higher than 1x remains experimental: C26 rendered-target triangle sampling phase issue is still open.",
+    "Campaign, AV sync, physical controller, Linux/Windows and signed/notarized release acceptance remain open.",
+    "No game assets or extracted/generated commercial code are distributed."
+  ],
+  "known_capacity_limit": {
+    "status": "static review finding; open",
+    "scope": "The existing uint32 bin-reference sum can wrap for extreme large-viewport/high-scale batches. C28 retains the original CPU bins/list sizes and does not enlarge this boundary.",
+    "required": "Checked 64-bit capacity planning and splitting or explicit rejection before allocation/fill.",
+    "executed_extreme_allocation": false
+  },
+  "runtime_refresh": {
+    "result": "passed",
+    "scope": "Normal launcher receipt and executable verified; entire shader byte sequences embedded. Generated game source/object reuse checked by size and mtime_ns; not a pre/post content-hash comparison.",
+    "results": [
+      {
+        "game": "gow1",
+        "runner_sha256": "f101c0af34b9845b8cf1bf1d6385502183fb5c99e87542b616e1b23281f0405d",
+        "cards_unchanged": true,
+        "staged_source_hashes": {
+          "gpu.cpp": "7f7e6662de03a78df65e42d405ab2f882815df4a2c538a7e0317eb4f89f56d35",
+          "gs.wgsl": "fd184ec1233bb9fe490bce00fd707f6a6a64fe12270a01792829d2e787612c46",
+          "gs_aa1.wgsl": "263f67f9e24d851467ae8d8de5350639ec4fd3a572b55f7b8da2fcd373932cb5"
+        },
+        "shaders_embedded_in_runner": true,
+        "generated_source_object_metadata": {
+          "entries": 274,
+          "unchanged": [
+            "size",
+            "mtime_ns"
+          ],
+          "pre_refresh_content_hashes_recorded": false
+        }
+      },
+      {
+        "game": "gow2",
+        "runner_sha256": "214be994f5ff6e012240e08ebbff726dcebce6f2fe5587d265194206d1d78b77",
+        "cards_unchanged": true,
+        "staged_source_hashes": {
+          "gpu.cpp": "7f7e6662de03a78df65e42d405ab2f882815df4a2c538a7e0317eb4f89f56d35",
+          "gs.wgsl": "fd184ec1233bb9fe490bce00fd707f6a6a64fe12270a01792829d2e787612c46",
+          "gs_aa1.wgsl": "263f67f9e24d851467ae8d8de5350639ec4fd3a572b55f7b8da2fcd373932cb5"
+        },
+        "shaders_embedded_in_runner": true,
+        "generated_source_object_metadata": {
+          "entries": 314,
+          "unchanged": [
+            "size",
+            "mtime_ns"
+          ],
+          "pre_refresh_content_hashes_recorded": false
+        }
+      }
+    ],
+    "raw": {
+      "private_file": ".work/m6-gpu/2026-11-14/post-refresh.json",
+      "sha256": "9d7c3be4dedd7cdd78615e3cce28f3536dba5a384e909e7e3a9d341386c83448"
+    },
+    "shipped_runner_replays": [
+      {
+        "game": "gow1",
+        "runner_sha256": "f101c0af34b9845b8cf1bf1d6385502183fb5c99e87542b616e1b23281f0405d",
+        "result": {
+          "private_file": ".work/m5-rtc/m6-c28-shipped-gow1-1794717497273146000/result.json",
+          "sha256": "fb405fb5a490afcd16c90e5ae64ddcbd3bbd5fdaeeb8531f5aafbbb92eb0e7e2"
+        },
+        "log": {
+          "private_file": ".work/m5-rtc/m6-c28-shipped-gow1-1794717497273146000/run.log",
+          "sha256": "8d26b278b87e29bf6f88c3047eb86edd06b066b408fb27a924a2c5564ce5123e"
+        },
+        "stop": "[ee] stopped after 3360 frames, 16518042318 cycles: frame limit reached",
+        "metal_effective_scale": 2,
+        "captures": [
+          {
+            "frame": "frame_03120.ppm",
+            "sha256": "97533bb39ea54d1285a5ac9fb3fcd2522062fbaf0bb7ff4ee885cdc08b1abc4f",
+            "identical_to_baseline": true
+          },
+          {
+            "frame": "frame_03240.ppm",
+            "sha256": "1c5e4be507ae578aa6b855209812d78ccd75e60d76e1343422af9a3cce2eb2ba",
+            "identical_to_baseline": true
+          },
+          {
+            "frame": "frame_03360.ppm",
+            "sha256": "4deb87b0b8a8b5f92c571a248c641c98df9906f8a21831d112d855e6a791981c",
+            "identical_to_baseline": true
+          }
+        ],
+        "whole_state": {
+          "sha256": "f10cb5f3c46036b37493bada8487ac8371ef92f4bc8e5b00daa97d3fb376c605",
+          "bytes": 58816098,
+          "identical_to_baseline": true
+        },
+        "private_and_normal_cards_unchanged": true
+      },
+      {
+        "game": "gow2",
+        "runner_sha256": "214be994f5ff6e012240e08ebbff726dcebce6f2fe5587d265194206d1d78b77",
+        "result": {
+          "private_file": ".work/m5-rtc/m6-c28-shipped-gow2-1794717525115030000/result.json",
+          "sha256": "dfb19b29897d09765288dfa92956161f0cb64eb36def82405be12bc90e8177f3"
+        },
+        "log": {
+          "private_file": ".work/m5-rtc/m6-c28-shipped-gow2-1794717525115030000/run.log",
+          "sha256": "f20e6ef0bfd5d0f60b403302db27b8c8f95f7916489459b816475b28da8b20eb"
+        },
+        "stop": "[ee] stopped after 2160 frames, 10619795572 cycles: frame limit reached",
+        "metal_effective_scale": 2,
+        "captures": [
+          {
+            "frame": "frame_01920.ppm",
+            "sha256": "0c39401bd5fc094755258074e97fb1a8cd3753b3bace9a30c6d41e4d18bfbc7c",
+            "identical_to_baseline": true
+          },
+          {
+            "frame": "frame_02040.ppm",
+            "sha256": "1d87d643bbf2230fa63d35d5cd953c78bc9c54d6dcd58ec78c8a1f44b096836d",
+            "identical_to_baseline": true
+          },
+          {
+            "frame": "frame_02160.ppm",
+            "sha256": "93ffe5ee7184518afbf42618143c9edc31a9f48714b9080e75ddd890f7b41c19",
+            "identical_to_baseline": true
+          }
+        ],
+        "whole_state": {
+          "sha256": "840ff9468611f89e2ab6afd836648b09a02cc9a522788f579da93f2a0e5e61cb",
+          "bytes": 58816110,
+          "identical_to_baseline": true
+        },
+        "private_and_normal_cards_unchanged": true
+      }
+    ],
+    "replays_raw": {
+      "private_file": ".work/m6-gpu/2026-11-14/shipped-equivalence-result.json",
+      "sha256": "f27dc8aeff7bb9a872c11939f33fb3235586307a0baf0361bb9930e68a2af200"
+    }
+  }
+}

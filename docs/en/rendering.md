@@ -58,6 +58,9 @@ C26 bounds the choice by adapter buffer, storage-binding and texture limits.
 The calculation covers fixed cache/decode buffers (16 MiB) and scaled scratch
 (8 MiB × N²); it is not a total memory budget or a guarantee for a scene's
 dynamic buffers. Configuration also requests the advertised texture limit.
+The bin-reference accumulator uses 32 bits; extreme high-scale workloads can
+exceed it. Count/capacity guards and splitting or refusing large batches remain
+pending before accepting those workloads.
 The requested/effective confirmation appears only after complete initialization;
 mirror presents through the CPU at 1×. The launcher refuses to certify an
 upscaled run with fallback, GPU errors or a different effective scale.
@@ -73,6 +76,21 @@ criterion.
 
 Mipmaps, feedback alpha, full interlacing/timing, scene coverage and sustained
 performance remain under validation.
+
+## Raster scheduling
+
+C28 keeps the 16×16 primitive bins and distributes each bin across four
+8×8 groups. The C++ command and ordinary/AA1 shaders share the mapping:
+the linear index divided by four selects the bin; its two low bits select
+the quadrant. Position, subpixel phase and per-pixel primitive order remain
+identical. CPU bin tables and lists retain their size.
+
+The raster fixture compares entire VRAM after 13 rectangles across every
+phase at 1–8×, including packed formats, masks and color/Z. An interior
+Gouraud region checks each phase's position analytically. GoW I/II replays
+preserve captures and serialized state in the checked segment.
+[Performance](performance.md#gpu-raster) records measured GPU cost and limits;
+enhanced fidelity and rendered-target sampling retain their earlier criteria.
 
 Implementation: `patches/ps2-web-recomp-aa1.toml`, `ps2-web-recomp-display.toml`
 and `ps2-web-recomp-presentation.toml`. [Adaptation map](CONTRIBUTIONS.md).

@@ -61,6 +61,9 @@ C26 limita a escolha pelos tetos de buffer, storage binding e textura do
 adapter. O cálculo cobre os buffers fixos de cache/decode (16 MiB) e o scratch
 escalado (8 MiB × N²); não representa orçamento total ou buffers dinâmicos
 de uma cena. A configuração solicita também o limite de textura anunciado.
+O acumulador de referências de bins usa 32 bits; cargas extremas em escala
+alta podem excedê-lo. Guardas de contagem/capacidade e divisão ou recusa de
+lotes grandes continuam pendentes antes da aceitação dessas cargas.
 A confirmação requested/effective só aparece após inicialização completa;
 mirror apresenta CPU em 1×. O launcher recusa certificar uma execução
 ampliada com fallback, erro GPU ou escala efetiva diferente da pedida.
@@ -76,6 +79,22 @@ targets é o próximo critério de qualidade.
 
 Mipmaps, alpha de feedback, entrelaçamento/timing completos, cobertura de
 cenas e desempenho sustentado continuam em validação.
+
+## Agendamento do raster
+
+C28 conserva os bins de primitivas de 16×16 e distribui cada bin entre quatro
+grupos de 8×8. O comando C++ e os shaders comum/AA1 compartilham o mapeamento:
+o índice linear dividido por quatro escolhe o bin; os dois bits inferiores
+escolhem seu quadrante. Posição, fase de subpixel e ordem das primitivas por
+pixel permanecem iguais. As tabelas e listas de bins na CPU mantêm seu tamanho.
+
+A fixture de raster compara a VRAM inteira após 13 retângulos em todas as
+fases de 1–8×, incluindo formatos compactados, máscaras e cor/Z. Uma região
+interior de um gradiente Gouraud verifica analiticamente a posição em cada
+fase. Replays de GoW I/II preservam capturas e estado serializado no
+trecho conferido. O custo GPU medido e seus limites ficam em
+[desempenho](performance.md#raster-gpu); a fidelidade ampliada e o sampler de
+targets continuam com os critérios anteriores.
 
 Implementação: `patches/ps2-web-recomp-aa1.toml`, `ps2-web-recomp-display.toml`
 e `ps2-web-recomp-presentation.toml`. [Mapa de adaptações](CONTRIBUTIONS.md).

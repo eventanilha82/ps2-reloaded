@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 14/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 15/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
@@ -10,7 +10,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | M7 | Preparação: ZIP CLI ARM64 com notices e integridade; assinatura de distribuição/notarização e Linux/Windows pendentes |
-| M6 | Parcial: launcher release medido e escala opt-in 1–8×; fidelidade ampliada e profiling sustentado abertos |
+| M6 | Prioridade atual: custo da rasterização GPU; launcher release e escala opt-in 1–8× entregues, fidelidade ampliada e FPS sustentado abertos |
 | Resolução interna | C26: limites/confirmação do adapter e capturas 4096×3584 após load real dos dois jogos em 8×; >1× experimental, cópia de targets por triângulos com erro de subpixel |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
@@ -24,10 +24,11 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Referência GoW I | PCSX2 2.8.2: rota até o convés, um baú e início da segunda Hydra observados; comparação qualitativa, sem equivalência de frames/estados; combate de referência não concluído |
 | GoW II | Dois encontros e saves reais no banho/Palácio; progressão até a entrada de Eastern Ramparts |
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
+| Raster GPU | C28: quatro grupos 8×8 por bin 16×16; VRAM/subpixels 1–8× e replays de ambos os jogos preservados; perfil GPU medido, comparação de FPS com foco ainda aberta |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Ampliar comparação independente de estados/timing e cenas/AV sync; outros pontos de save e escrita nativa em outros slots; calendário exibido ainda difere da referência |
+| Próximo fechamento | Medir FPS/áudio do raster em 2×/4× e corrigir amostragem de targets; ampliar estados/timing, cenas/AV sync e persistência da M5 conforme a matriz |
 
 ## Contratos vigentes
 
@@ -51,6 +52,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [raiz EE/cache C24](evidence/fpu-sqrt.json),
 [flags RSQRT C25](evidence/fpu-rsqrt-flags.json),
 [resolução interna C26](evidence/internal-resolution.json),
+[agendamento do raster C28](evidence/gpu-raster-scheduling.json),
 [pacote macOS e bootstrap C27](evidence/macos-package.json),
 [replay de estados GoW I](evidence/gow1-state-replay.json),
 [progressão GoW I](evidence/gow1-progression.json),
