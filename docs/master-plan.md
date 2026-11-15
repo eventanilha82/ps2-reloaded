@@ -26,6 +26,13 @@ caminho final em 1×/2×/3×/4K; M7 por pacotes testados, assinatura/notarizaç�
 macOS e execução própria em Linux/Windows. Acesso, hardware ou credenciais
 ausentes mantêm o critério correspondente pendente.
 
+A prioridade atual é o renderer GPU da M6: medir e reduzir o custo da
+rasterização na base existente, preservando a lógica e os clocks. Os alvos
+no Apple M4 são 2×/4× a 60 FPS e 8× próximo de 50 FPS no trecho de referência;
+são metas de comparação, ainda sem aceitação. Widescreen fica no radar para
+investigação posterior: manter proporções, HUD e enquadramento exige validar
+o modo original do jogo e a projeção; esticar a saída não atende ao critério.
+
 1. **M5:** ampliar a comparação independente do percurso, de cenas e áudio/AV sync
    nos dois títulos. Ampliar pontos de save e escrita nativa em outros slots de GoW I; a troca
    bidirecional com PCSX2 está coberta em Shipwrecked Vessel. Resolver a diferença

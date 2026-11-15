@@ -25,6 +25,13 @@ through final-path measurements at 1×/2×/3×/4K; M7 through tested packages,
 macOS signing/notarization and actual Linux/Windows execution. Missing access,
 hardware or credentials keep the corresponding criterion pending.
 
+The current priority is M6 GPU rendering: measure and reduce rasterization
+cost in the existing base while preserving game logic and clocks. Apple M4
+targets are 60 FPS at 2×/4× and about 50 FPS at 8× in the reference segment;
+these are comparison targets, not accepted results. Widescreen remains a
+future investigation: correct proportions, HUD and framing require checking
+the game's original mode and projection; stretching the output does not qualify.
+
 1. **M5:** extend independent route, scene/audio/AV-sync comparisons in both titles.
    Extend GoW I save points and native writes to other slots; bidirectional
    PCSX2 exchange is covered at Shipwrecked Vessel. Resolve the displayed

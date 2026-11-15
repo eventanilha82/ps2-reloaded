@@ -10,7 +10,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | M7 | Preparação: ZIP CLI ARM64 com notices e integridade; assinatura de distribuição/notarização e Linux/Windows pendentes |
-| M6 | Parcial: launcher release medido e escala opt-in 1–8×; fidelidade ampliada e profiling sustentado abertos |
+| M6 | Prioridade atual: custo da rasterização GPU; launcher release e escala opt-in 1–8× entregues, fidelidade ampliada e FPS sustentado abertos |
 | Resolução interna | C26: limites/confirmação do adapter e capturas 4096×3584 após load real dos dois jogos em 8×; >1× experimental, cópia de targets por triângulos com erro de subpixel |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |

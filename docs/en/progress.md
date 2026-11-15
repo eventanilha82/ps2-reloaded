@@ -10,7 +10,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | M7 | Preparation: ARM64 CLI ZIP with notices and integrity; distribution signing/notarization and Linux/Windows pending |
-| M6 | Partial: measured release launcher and opt-in 1–8× scaling; enhanced fidelity and sustained profiling open |
+| M6 | Current priority: GPU rasterization cost; release launcher and opt-in 1–8× scaling delivered, enhanced fidelity and sustained FPS open |
 | Internal resolution | C26: adapter limits/confirmation and 4096×3584 captures after real loads of both games at 8×; >1× experimental, triangle target copy has subpixel errors |
 | EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |
 | FPU control | C22: 77 cases and 1,296 bytes match PS2 observations published by ps2autotests; PCSX2 recompiler agrees, interpreter differs; arithmetic/exceptions open |
