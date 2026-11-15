@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Oráculos EE/FPU com dados externos e componentes GS/input/saves; estados de jogos, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Pendente | Pacote macOS e validação própria Linux/Windows |
+| M7 — Distribuição | Preparação parcial | Candidato CLI macOS; assinatura/notarização e validação própria Linux/Windows abertas |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
 comum PS2 Web foi selecionada pelo proprietário para os dois títulos.
@@ -48,6 +48,9 @@ ausentes mantêm o critério correspondente pendente.
 
 3. **M7:** pacote macOS ARM64, assinatura/notarização e experiência de usuário;
    depois build/execução e suporte próprios em Linux x86_64 e Windows x86_64.
+   O [pacote CLI local](distribution.md) prepara dependências fixadas sem
+   recompilar Rust na instalação de consumo; a distribuição exige Developer ID
+   e notarização efetivos, ainda pendentes.
 
 Retomar GoW II dos saves preservados para ampliar progressão/persistência.
 A campanha de cada título é uma entrega independente; não há percentual

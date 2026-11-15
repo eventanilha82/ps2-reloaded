@@ -58,6 +58,8 @@ Selected evidence: [GoW I](../evidence/gow1-shared-runtime.json),
 [GoW II/saves](../evidence/gow2-save-cycle.json), [presentation](../evidence/gs-vsync.json).
 Method: [differential testing](differential-testing.md).
 Next gates: [plan](master-plan.md).
+The [macOS candidate](distribution.md) packages the framework; ad hoc signing
+and synthetic installation tests do not certify distribution or games.
 
 GoW I: native macOS fullscreen with ⌃⌘F: entering/exiting confirmed by the user.
 This cycle does not certify prolonged use, multiple monitors or AV sync.

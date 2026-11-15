@@ -1,0 +1,51 @@
+# Distribuição
+
+**Português (Brasil)** · [English](en/distribution.md)
+
+A M7 prepara um pacote do framework para macOS ARM64. O candidato contém a
+CLI release, fontes publicáveis do projeto, manifests e notices das crates
+resolvidas para o alvo. Não contém ISOs, BIOS, código gerado dos jogos,
+executáveis dos jogos, cards ou caches do desenvolvedor.
+
+## Candidato local macOS
+
+No checkout de desenvolvimento, `python3 scripts/package_macos.py` compila a
+CLI, confere ARM64 e dependências de sistema, aplica assinatura ad hoc e
+produz um ZIP em `dist/`. O inventário `package.json` registra SHA-256 e
+permissões de cada arquivo, revisão de origem, alterações locais e licenças.
+A verificação é de integridade em relação ao inventário; a autenticidade
+exige obter o SHA do ZIP por um canal confiável.
+
+Depois de extrair em uma pasta gravável:
+
+```sh
+python3 scripts/package_macos.py --verify .
+bash scripts/bootstrap.sh --dependencies-only
+./ps2-reloaded doctor
+./ps2-reloaded inspect "/caminho/para/seu-jogo.iso"
+./ps2-reloaded build "/caminho/para/seu-jogo.iso"
+./ps2-reloaded run gow2
+```
+
+O bootstrap obtém somente dependências abertas fixadas e prepara ferramentas
+em `.tools/`, `.cache/` e `.work/`. O modo `--dependencies-only` preserva a
+CLI pronta e dispensa Rust/Cargo na instalação de consumo. Git, Python 3.11+
+e Xcode Command Line Tools devem estar disponíveis no Mac. Builds locais
+continuam exigindo espaço, compilador e a cópia do jogo do usuário.
+
+Verifique o inventário antes da preparação: ferramentas, builds e testes
+criam arquivos adicionais. Não mova caches/receipts já construídos para outra
+pasta; eles registram caminhos absolutos. Cards são persistentes e precisam
+ser preservados nas atualizações. [Persistência](memory-cards.md).
+
+## Critérios de entrega
+
+O candidato ad hoc permite teste local; não tem Developer ID nem notarização.
+A distribuição macOS exige identidade de assinatura configurada, assinatura
+de distribuição, submissão efetiva à Apple e validação do artefato obtido.
+Não há certificado Developer ID disponível no host de desenvolvimento atual.
+Build/execução Linux x86_64 e Windows x86_64 têm critérios próprios; o sucesso
+da CLI na CI Linux não demonstra runtime gráfico nem compatibilidade de jogos.
+
+[Evidência do pacote](evidence/macos-package.json) ·
+[Plataformas e jogos](compatibility.md) · [Plano M0–M7](master-plan.md).

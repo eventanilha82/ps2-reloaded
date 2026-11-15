@@ -34,6 +34,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C24 | EE SQRT.S / AOT cache | State-aware helper, nearest conversion and generator-revision refresh; rollback forces relinking | [headers](../../patches/ps2-web-recomp-fpu-arithmetic.toml), [codegen](../../patches/ps2-web-recomp-fpu-codegen.toml), [evidence](../evidence/fpu-sqrt.json) |
 | C25 | EE RSQRT.S flags | Independent I/D causes and SI/SD accumulation; numeric calculation and VU preserved | [headers](../../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidence](../evidence/fpu-rsqrt-flags.json) |
 | C26 | Escala interna / Internal scale | Opt-in 1–8× selection, per-resource limits and post-init confirmation; >1× experimental, target fidelity open | [planejamento / planning](../../native/gpu_scale.hpp), [evidência / evidence](../evidence/internal-resolution.json) |
+| C27 | SDL2 / bootstrap | VERBATIM in privately staged header-copy commands; separate cache preserves checkout and old build | [SDL2-native.toml](../../patches/SDL2-native.toml), [evidence](../evidence/macos-package.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live

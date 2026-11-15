@@ -17,7 +17,7 @@ BINARY_HEADERS = (b"\x7fELF", b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"MZ")
 TOPICS = (
     "architecture", "rendering", "audio-timing", "development", "credits",
     "research", "master-plan", "compatibility", "progress", "input",
-    "memory-cards", "differential-testing", "CONTRIBUTIONS",
+    "memory-cards", "differential-testing", "distribution", "CONTRIBUTIONS",
 )
 
 

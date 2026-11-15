@@ -36,6 +36,8 @@ remain open. [Compatibility matrix](docs/en/compatibility.md).
 Validated platform: Apple Silicon/macOS ARM64, default internal 1× rendering.
 Scales 2×/3× have synthetic coverage; 4K and Linux/Windows execution are goals.
 [M0–M7 plan](docs/en/master-plan.md).
+[Experimental macOS CLI package](docs/en/distribution.md): prepared for local
+testing; distribution signing and notarization remain pending.
 
 ## Setup
 

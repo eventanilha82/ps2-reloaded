@@ -30,6 +30,8 @@ em `licenses/` conservam autoria, condições e avisos.
 
 Esta publicação contém fontes do adaptador e adaptações do runtime, sem
 ISO, BIOS, ELF/IRX, código gerado de jogos, saves ou assets comerciais.
-No empacotamento M7, o inventário dos binários deverá reunir também os
-notices transitivos, bibliotecas estáticas e fontes correspondentes quando
-aplicável. O pacote de distribuição ainda não foi produzido.
+O candidato M7 inclui notices das crates resolvidas para macOS ARM64; os
+casos em que o upstream fornece apenas uma declaração conservam também os
+termos MIT completos, metadados, README e proveniência fixada. SDL2, wgpu e
+ferramentas nativas são obtidos pelo bootstrap local, sem seus binários no
+ZIP. [Conteúdo, uso e limites do candidato](docs/distribution.md).

@@ -65,6 +65,15 @@ Incremental builds may recompile invalidated objects; record
 actual reuse. Size/mtime checks are not content-hash checks. Commercial
 inputs remain read-only.
 
+## Package and bootstrap
+
+[Distribution](distribution.md) covers the candidate ZIP and installation
+without Rust/Cargo. `bootstrap.sh --dependencies-only` retains the prebuilt
+CLI. C27 checks pinned SDL2 and adds `VERBATIM` to header-copy commands in
+`.work/sdl2-source`; the checkout stays intact. `.work/sdl2-native` is a
+separate cache, preserving the old `.work/sdl2`. Preflight rejects links in
+known writable namespaces; the source audit is bounded to 120 s.
+
 ## Change lifecycle
 
 1. Read `AGENTS.md`, research, progress, compatibility and SDK instructions.

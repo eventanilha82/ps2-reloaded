@@ -1,0 +1,13 @@
+# SDL2 2.32.10 / 5d249570393f7a37e037abf22cd6012a4cc56a71 (zlib).
+# Preserve spaces and apostrophes in generated header-copy commands.
+before_sha256 = "3a57962621fa8f491be25b0ec5dfd7f1b89acfab59f0bca0dd7c8e051c6f51d4"
+after_sha256 = "bef009705f1c467f1ccf6bf7d47459c1e2e7a3b4e9fbc3a67df0d40b1044684d"
+before = '''
+    add_custom_command(OUTPUT "${_bin_hdr}"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_hdr}" "${_bin_hdr}"
+        DEPENDS "${_hdr}")'''
+after = '''
+    add_custom_command(OUTPUT "${_bin_hdr}"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_hdr}" "${_bin_hdr}"
+        DEPENDS "${_hdr}"
+        VERBATIM)'''

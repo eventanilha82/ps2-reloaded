@@ -42,7 +42,7 @@ Rust coordena o processo por meio da CLI e do SDK.
 As adaptações são versionadas em `patches/` e aplicadas a uma área privada;
 o checkout upstream permanece identificável e limpo. O renderer e os
 recompiladores continuam sendo os componentes PS2 Web reutilizados.
-O [registro C1–C24](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
+O [registro C1–C27](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
 o experimento retirado. Essas contribuições ainda não foram enviadas ao upstream.
 
 ## Ferramentas de desenvolvimento
@@ -69,7 +69,9 @@ No GitHub, `third_party/` contém o manifest; o bootstrap obtém os checkouts
 locais. [Mapa do código](development.md) · [Licenças](../THIRD_PARTY.md).
 
 A licença MIT raiz cobre as contribuições próprias. Os avisos e as licenças
-dos componentes preservam sua autoria e continuam aplicáveis. A distribuição
-completa de notices dos binários será conferida no empacotamento M7.
+dos componentes preservam sua autoria e continuam aplicáveis. O candidato
+macOS reúne os notices das crates Rust resolvidas para ARM64; os componentes
+obtidos pelo bootstrap conservam suas licenças. Outros binários e plataformas
+exigem inventário próprio.
 Os jogos e seus assets permanecem de seus respectivos titulares; não são
 incluídos neste repositório.
