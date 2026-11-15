@@ -36,8 +36,9 @@ C23 valida [um conjunto finito de DIV.S](evidence/fpu-div.json), incluindo
 valores extremos, flags e aliases de destino. C24 acrescenta
 [46 casos SQRT.S](evidence/fpu-sqrt.json) e valida o upgrade/rollback do cache AOT.
 C25 verifica [47 casos de flags RSQRT.S](evidence/fpu-rsqrt-flags.json), sem
-alterar seu cálculo numérico. Dois desvios numéricos RSQRT e a precisão
-completa das operações continuam abertos.
+alterar seu cálculo numérico. A caracterização AOT dos 39 resultados publicados,
+com aliases e formas de controle, falhou em 14/125 slots nas mesmas duas linhas
+numéricas divergentes. Isso não é aprovação da precisão completa das operações.
 
 Escala opt-in 1–8×: componentes passaram no Metal em todas as escalas;
 capturas de cenas após load real dos dois jogos conferidas em 2×/3× e em

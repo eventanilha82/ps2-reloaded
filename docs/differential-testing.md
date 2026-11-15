@@ -173,6 +173,16 @@ desvios numéricos entre 39 resultados publicados permanecem abertos; a
 composição alternativa que coincidiu nesse conjunto não foi adotada sem
 evidência geral suficiente. [Escopo e evidência C25](evidence/fpu-rsqrt-flags.json).
 
+Uma observação privada executou as 39 linhas numéricas publicadas (34 pares
+brutos distintos) no caminho AOT completo. Os 125 slots incluem destino
+distinto, aliases, branch delay e dois loops de quatro iterações com contador
+final conferido. O gate numérico **falhou em 14 slots**, todos nas duas linhas
+já divergentes: Fs/Ft `3F800000/41C80000` e `3F800000/7F800001`.
+Aliases e formas de controle são projeções, não novas capturas de hardware.
+FCR31 foi somente observado; isso não amplia o oráculo de flags nem constitui
+uma regressão automática aprovada. Gerador/logs privados, hashes, paradas e
+limites estão na mesma evidência. O runtime permanece inalterado.
+
 ## Consistência dos checkpoints
 
 Antes de usar snapshots na comparação, confronte uma execução contínua com

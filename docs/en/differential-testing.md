@@ -173,6 +173,16 @@ numeric differences among 39 published results remain open. An alternative
 composition matching that finite set was not adopted without sufficient
 general evidence. [C25 scope and evidence](../evidence/fpu-rsqrt-flags.json).
 
+A private observation executed all 39 published numerical rows (34 distinct
+raw operand pairs) through the complete AOT path. Its 125 slots include
+distinct/aliased destinations, branch delay slots and two four-iteration loops
+with verified final counters. The numerical gate **failed in 14 slots**, all
+from the two previously differing rows: Fs/Ft `3F800000/41C80000` and
+`3F800000/7F800001`. Aliases/control forms are projections, not new physical
+measurements. FCR31 was only observed; this neither expands the flag oracle
+nor establishes a passing automatic regression. Private generator/logs,
+hashes, stops and limits are in the same evidence. The runtime is unchanged.
+
 ## Checkpoint consistency
 
 Before using snapshots in a comparison, check a continuous run against a
