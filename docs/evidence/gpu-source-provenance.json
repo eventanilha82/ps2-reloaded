@@ -1,7 +1,7 @@
 {
   "adaptation": "C34",
   "date": "2026-11-15",
-  "status": "validated within recorded scope",
+  "status": "Quality mechanism validated within recorded scope; measured GoW II 2x 60 FPS target failed",
   "platform": {
     "os": "macOS",
     "arch": "ARM64",
@@ -343,5 +343,340 @@
     "GoWII2x captures change in GS data while compared machine-core blocks stay equal. This is not an independent scene-fidelity proof.",
     "Malformed GS vector counts are bounded, but whole-machine failed loads retain the upstream partial-mutation and safe-halt contract.",
     "The replay corpus does not establish campaign completion, long-term AV sync, physical controller acceptance or other-platform support."
-  ]
+  ],
+  "focused_performance": {
+    "date": "2026-11-15",
+    "scene": "GoW II Bathhouse, own frame 1800 checkpoint, no scripted input",
+    "platform": "Apple M4, macOS ARM64, Metal",
+    "scale": 2,
+    "frames_per_trial": 1800,
+    "order": [
+      "a1",
+      "b1",
+      "b2",
+      "a2"
+    ],
+    "warmup_intervals": 3,
+    "minimum_focused_intervals": 20,
+    "capture": false,
+    "snapshot_save": false,
+    "gpu_profile": false,
+    "audio": "real output",
+    "counter_scope": "GS processed frames per approximately one-second host interval; not independent display flips or unique game frames",
+    "main_revisions": {
+      "C33": "cd65d509fd6c33d7b37a649bca835dc98e4aed8a",
+      "C34": "780fc8c867402d4170705f80ae1d02325af740cf"
+    },
+    "trials": [
+      {
+        "role": "a1",
+        "source_sha256": "e976aee70a618a2b5ec3eb1c82c14ed8b539c2733eececd18db2a43dff255630",
+        "log_sha256": "7fe4eb920b716acf50aa83a8d9d990740383e22769ce79ca6b3f228f89e589a9",
+        "version": "C33",
+        "runner_sha256": "e976aee70a618a2b5ec3eb1c82c14ed8b539c2733eececd18db2a43dff255630",
+        "result_sha256": "bd9b44e836afd3773e820280d351823b83c28283d8d895864c125b0e9a6d4ec8",
+        "host_intervals": 30,
+        "focused_intervals_after_warmup": 27,
+        "focused_fps_median": 59.8,
+        "focused_fps_min": 57.8,
+        "focused_fps_max": 60.9,
+        "runner_exit_code": null,
+        "stop": "[ee] stopped after 3600 frames, 17697689367 cycles: frame limit reached",
+        "card_unchanged": true,
+        "pid_gone": true,
+        "audio": {
+          "written": 1440000,
+          "consumed": 1440000,
+          "callbacks": 1419,
+          "underruns": 6,
+          "concealed_frames": 12032,
+          "refill_callbacks": 10,
+          "write_stalls": 0,
+          "peak_frames": 4000,
+          "queued_frames": 0
+        },
+        "predeclared_protocol_passed": false,
+        "limitations": [
+          "supervisor process-exit identity/reap race; exit status not captured; explicit frame-limit stop and PID disappearance verified"
+        ]
+      },
+      {
+        "role": "b1",
+        "source_sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "game_sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "version": "C34",
+        "runner_sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "result_sha256": "d176bf58bacbf0cc6e0771eda7bba3f98d87bf3462c09a4242b79332af616b82",
+        "log_sha256": "12c2d1a959bfced20636d546300de7f8663382461607632fbb5942b9c3883a88",
+        "host_intervals": 38,
+        "focused_intervals_after_warmup": 29,
+        "focused_fps_median": 47.9,
+        "focused_fps_min": 32.0,
+        "focused_fps_max": 52.8,
+        "runner_exit_code": 0,
+        "stop": "[ee] stopped after 3600 frames, 17697689390 cycles: frame limit reached",
+        "card_unchanged": true,
+        "pid_gone": true,
+        "audio": {
+          "written": 1440000,
+          "consumed": 1440000,
+          "callbacks": 1824,
+          "underruns": 108,
+          "concealed_frames": 427328,
+          "refill_callbacks": 390,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        },
+        "predeclared_protocol_passed": true,
+        "limitations": []
+      },
+      {
+        "role": "b2",
+        "source_sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "game_sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "version": "C34",
+        "runner_sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "result_sha256": "a1f36ad96b2965b77cb6fb57cd5beee80c2a2f71d8169aadb228bdb745ac4532",
+        "log_sha256": "2852e33f19c52828ab5ca53ef0d05f7b2fcc8d9f7dba5c5d948151ad1db01d5a",
+        "host_intervals": 38,
+        "focused_intervals_after_warmup": 26,
+        "focused_fps_median": 47.8,
+        "focused_fps_min": 26.0,
+        "focused_fps_max": 53.8,
+        "runner_exit_code": 0,
+        "stop": "[ee] stopped after 3600 frames, 17697689380 cycles: frame limit reached",
+        "card_unchanged": true,
+        "pid_gone": true,
+        "audio": {
+          "written": 1440000,
+          "consumed": 1440000,
+          "callbacks": 1791,
+          "underruns": 96,
+          "concealed_frames": 393856,
+          "refill_callbacks": 362,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        },
+        "predeclared_protocol_passed": true,
+        "limitations": []
+      },
+      {
+        "role": "a2",
+        "source_sha256": "e976aee70a618a2b5ec3eb1c82c14ed8b539c2733eececd18db2a43dff255630",
+        "log_sha256": "27c24247396efa5b218bd682a54ebe79c610632e33d488db27752eee757e96f3",
+        "version": "C33",
+        "runner_sha256": "e976aee70a618a2b5ec3eb1c82c14ed8b539c2733eececd18db2a43dff255630",
+        "result_sha256": "43de6e7e5319361a752bc23b2dc79e34dcea1be110a7fdb9de6c466d7fcc9e21",
+        "host_intervals": 31,
+        "focused_intervals_after_warmup": 16,
+        "focused_fps_median": 59.8,
+        "focused_fps_min": 55.9,
+        "focused_fps_max": 60.8,
+        "runner_exit_code": null,
+        "stop": "[ee] stopped after 3600 frames, 17697689472 cycles: frame limit reached",
+        "card_unchanged": true,
+        "pid_gone": true,
+        "audio": {
+          "written": 1440000,
+          "consumed": 1440000,
+          "callbacks": 1464,
+          "underruns": 5,
+          "concealed_frames": 58144,
+          "refill_callbacks": 56,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        },
+        "predeclared_protocol_passed": false,
+        "limitations": [
+          "supervisor process-exit identity/reap race; exit status not captured; explicit frame-limit stop and PID disappearance verified",
+          "fewer than predeclared 20 focused intervals after 3 warmup intervals"
+        ]
+      }
+    ],
+    "complete_abba_protocol_passed": false,
+    "conclusion": "Both protocol-qualified C34 trials miss 2x 60 FPS in this checkpoint; partial controls and user listening consistently indicate regression. No whole-game or hardware-ceiling claim.",
+    "user_observations": {
+      "c33_initial": "appeared60FPS",
+      "c34_b1": "audio failures, about45FPS",
+      "c34_b2": "same behavior",
+      "c33_final": "fluency and audio improved"
+    },
+    "audio_counter_scope": "Whole-session raw counters, including startup/drain; not an independent audio-quality or AV-sync oracle",
+    "diagnostic_profile": {
+      "scope": "One separate 12-frame interval per version; per-dispatch passes and synchronous timestamps, headless/dummy audio; not final-path frame times or FPS",
+      "frames": [
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898,
+        1899,
+        1900,
+        1901
+      ],
+      "measurements": {
+        "c33": {
+          "frames": [
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1897,
+            1898,
+            1899,
+            1900,
+            1901
+          ],
+          "frame_count": 12,
+          "maximum_measured_command_index": 264,
+          "profile_sha256": "956a3fe5c5071a1e355500fd06ae21c9d38b63cd7c53a103b59cdf063e65cb2e",
+          "stages": [
+            {
+              "name": "raster",
+              "dispatches": 1392,
+              "total_ns": 191898686,
+              "ms_per_profiled_frame": 15.991557166666666
+            },
+            {
+              "name": "snapshot",
+              "dispatches": 780,
+              "total_ns": 4857786,
+              "ms_per_profiled_frame": 0.4048155
+            },
+            {
+              "name": "decode",
+              "dispatches": 899,
+              "total_ns": 3927868,
+              "ms_per_profiled_frame": 0.3273223333333333
+            },
+            {
+              "name": "load_clut",
+              "dispatches": 96,
+              "total_ns": 1562794,
+              "ms_per_profiled_frame": 0.13023283333333333
+            },
+            {
+              "name": "upload",
+              "dispatches": 12,
+              "total_ns": 60125,
+              "ms_per_profiled_frame": 0.005010416666666667
+            }
+          ]
+        },
+        "c34": {
+          "frames": [
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1897,
+            1898,
+            1899,
+            1900,
+            1901
+          ],
+          "frame_count": 12,
+          "maximum_measured_command_index": 264,
+          "profile_sha256": "5177e0d359a3f771312b270c0c9162956e1bd8e4831f8ba3accf7788414c159c",
+          "stages": [
+            {
+              "name": "raster",
+              "dispatches": 1392,
+              "total_ns": 240946916,
+              "ms_per_profiled_frame": 20.078909666666668
+            },
+            {
+              "name": "snapshot",
+              "dispatches": 780,
+              "total_ns": 9198922,
+              "ms_per_profiled_frame": 0.7665768333333334
+            },
+            {
+              "name": "decode",
+              "dispatches": 899,
+              "total_ns": 4009697,
+              "ms_per_profiled_frame": 0.3341414166666667
+            },
+            {
+              "name": "load_clut",
+              "dispatches": 96,
+              "total_ns": 1605999,
+              "ms_per_profiled_frame": 0.13383325
+            },
+            {
+              "name": "upload",
+              "dispatches": 12,
+              "total_ns": 62749,
+              "ms_per_profiled_frame": 0.005229083333333333
+            }
+          ]
+        }
+      },
+      "no_query_truncation": true,
+      "same_stage_command_counts": true
+    },
+    "preservation": [
+      {
+        "game": "gow1",
+        "aot_sources_and_objects": 274,
+        "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "unchanged": true
+      },
+      {
+        "game": "gow2",
+        "aot_sources_and_objects": 314,
+        "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "unchanged": true
+      }
+    ],
+    "private_summary": {
+      "path": ".work/m6-gpu/2026-11-15/provenance/focused-c34/summary-reviewed.json",
+      "sha256": "1d5b870cf3b1672275685d01235dd1b76ce067aa5605415456d74e4445d8eff9"
+    }
+  },
+  "graphics_backend_assessment": {
+    "status": "Source-level assessment only; no reused GS component compiled, linked or integrated",
+    "current_product_backend": "PS2 Web Recomp > wgpu > Metal, unchanged",
+    "reference_revision": "1ccd6a8dc3574771c138849039d71951a3a1c175",
+    "source_hashes": {
+      "pcsx2/GS/GS.h": "1178713552f79550e9dd4865456fbe4ac3ccad301b1321b29a75993c6dd0a43a",
+      "pcsx2/GS/GS.cpp": "04552a073d2cd0ad7629376c779690fb04f547eb2c76f2bb8bc8c4738cea6e4a",
+      "pcsx2/GS/GSState.h": "f9c3e10861c05f63bb186a11e7111155333674a7b628e7647793fe6b60ef2bfc",
+      "pcsx2/GS/Renderers/Common/GSRenderer.h": "b7911bcb3b2dbd6173da5ea13b3a4ef0488b2e115a615d46a81aba00217f2d38",
+      "pcsx2/GS/Renderers/Common/GSRenderer.cpp": "bc587e228be55ab2ea1c754834b3358386c6022dd007a4bccb378f33c3a16bc0",
+      "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm": "d6459c7c9914783e21a3b5bb32df3183f803fa0f5ff02f7e19ea689f738dc62e",
+      "pcsx2/GS/Renderers/HW/GSTextureCache.cpp": "d9d5670ff6c2f472ceb176d59fa11a3872075c63f658cbfb3419c30974b70862",
+      "pcsx2/CMakeLists.txt": "da266a5403412423d94752331abf6b3c7b8d05209dd4ccde8dd5a213663595b8",
+      "pcsx2-gsrunner/CMakeLists.txt": "8e06d5fe01f943283fbbee099147f4c483747d23ef6134570fd20659080bfa80",
+      "pcsx2-gsrunner/Main.cpp": "c66c138316d93f4c1b9721da25dae0a52510b8a589fd7e7b744ea3c616fb5ba3",
+      "cmake/SearchForStuff.cmake": "e0612caf85eeb43918327445fecfc1044943eb2ff3d184627e55453dfbb51824"
+    },
+    "observed_boundary": "Existing ordered GIF queue consumer; candidate requires per-path parser state, CPU-observable signals, privileged registers, original VBlank, readback/fences, reset/freeze and presentation ownership",
+    "build_finding": "The upstream pcsx2-gsrunner target links the complete PCSX2 core; no standalone GS library in the installed app package",
+    "configure_only_probe": {
+      "arch": "ARM64",
+      "qt_opengl_vulkan": false,
+      "result": "Configuration failed: SDL3 >= 3.2.6 development package not found",
+      "scope": "Unmodified upstream GSRunner recipe, not an isolated GS component build. Does not establish SDL3 as a dependency of the proposed isolated component. No compilation or installation.",
+      "log_sha256": "f13e60dd93ea0ac584ca9cbaa60d2dfb1724523594fab0986f9afbec78ff806a",
+      "private_result_sha256": "3cf4e8a9ad3fbffcd2b259a3396fa27f46b3a7027d2a65b2aea12818fc55a6ce"
+    },
+    "recommendation": "Assess isolated reuse of PCSX2 hardware GS before further compute micro-optimization, preserving the current AOT CPU/runtime",
+    "adoption_decided": false,
+    "performance_of_candidate": "unmeasured",
+    "first_gate": "Isolated GS component build/link without starting PCSX2 emulated CPU; synthetic GIF/transfer/state and actual hardware Metal rendering before game integration"
+  }
 }

@@ -42,7 +42,9 @@ completa das operações continuam abertos.
 Escala opt-in 1–8×: componentes passaram no Metal em todas as escalas;
 capturas de cenas após load real dos dois jogos conferidas em 2×/3× e em
 4096×3584 a 8×. **Acima de 1× é experimental:** C34 corrige o bilinear de fontes renderizadas
-elegíveis; o controle POINT/STQ em 3× conserva divergências conhecidas.
+elegíveis; o controle POINT/STQ em 3× conserva divergências conhecidas. GoW II no trecho
+do banho em 2× mediu 47,9/47,8 FPS com falhas de áudio no C34; a meta de
+60 FPS não foi atendida. [Condições e limites](performance.md#custo-da-filtragem-ampliada-c34).
 Dimensões e igualdade na grade nativa
 não certificam fidelidade ampliada. Desempenho sustentado, apresentação UHD,
 múltiplos monitores e execução Linux/Windows permanecem abertos.

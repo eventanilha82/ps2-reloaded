@@ -26,8 +26,11 @@ caminho final em 1×/2×/3×/4K; M7 por pacotes testados, assinatura/notarizaç�
 macOS e execução própria em Linux/Windows. Acesso, hardware ou credenciais
 ausentes mantêm o critério correspondente pendente.
 
-A prioridade atual é o renderer GPU da M6: medir e reduzir o custo da
-rasterização na base existente, preservando a lógica e os clocks. Os alvos
+A prioridade atual é avaliar a arquitetura gráfica da M6 antes de novas
+otimizações pontuais do compute. A alternativa em estudo reutiliza o GS por
+hardware do PCSX2 e preserva a execução AOT do PS2 Web Recomp; ainda não foi
+integrada nem medida. [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
+Os alvos
 no Apple M4 são 2×/4× a 60 FPS e 8× próximo de 50 FPS no trecho de referência;
 são metas de comparação, ainda sem aceitação. Widescreen fica no radar para
 investigação posterior: manter proporções, HUD e enquadramento exige validar
@@ -42,8 +45,12 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    demais flags aritméticos e limites
    numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
    física, colisões, IA, animação e timing.
-2. **M6:** medir CPU/GPU/VU e frame time no caminho final; otimizar a base
-   existente mantendo clocks. Validar 2×/3× em jogo, avançar para 4K e tratar
+2. **M6:** concluir a avaliação do backend gráfico e a decisão de arquitetura;
+   a primeira prova exige um GS isolado sem iniciar a CPU emulada do PCSX2.
+   Medir CPU/GPU/VU e frame time no caminho final, mantendo clocks.
+   C34 não atingiu 60 FPS em 2× no trecho de GoW II medido, com falhas de áudio;
+   [medições e limites do controle](performance.md#custo-da-filtragem-ampliada-c34).
+   Validar 2×/3× em jogo, avançar para 4K e tratar
    lacunas como reverb SPU2 com referência e teste próprios. A seleção 1–8× e
    o raster 4096×3584 estão conferidos em cargas reais dos dois jogos; antes
    de aceitar qualidade ampliada, comparar C34 em cenas de referência, resolver

@@ -56,6 +56,35 @@ São tempos do profiler com passes separados; FPS/áudio no caminho final e
 ganhos em outros dispositivos permanecem critérios independentes.
 [Evidência C29](evidence/gpu-format-descriptors.json).
 
+## Custo da filtragem ampliada C34
+
+GoW II, checkpoint do banho, Apple M4/Metal, 2×: quatro sessões sequenciais
+de 1.800 frames, áudio real, sem captura, snapshot ou profiler GPU.
+
+| Sessão | Mediana dos intervalos com foco | Underruns de áudio | Limite da medição |
+|---|---|---|---|
+| C33 A1 | 59,8 FPS | 6 | 27 intervalos após aquecimento; exit code não recolhido pelo supervisor |
+| C34 B1 | 47,9 FPS | 108 | 29 intervalos; encerramento e condições conferidos |
+| C34 B2 | 47,8 FPS | 96 | 26 intervalos; encerramento e condições conferidos |
+| C33 A2 | 59,8 FPS | 5 | 16 intervalos, abaixo do mínimo previsto de 20; exit code não recolhido |
+
+Todos registraram limite de frames e desaparecimento do PID. A sequência
+ABBA completa não passou no protocolo: A1/A2 têm limitação de supervisão,
+e A2 também de foco. Os valores são contadores GS por segundo, não medidas
+independentes de flips ou frames únicos. O usuário relatou falhas de áudio
+nas duas sessões C34 e melhora ao voltar ao controle. A meta de 60 FPS em
+2× não foi atendida pelo C34 nesse trecho.
+
+Um diagnóstico separado de 12 frames por versão mediu raster de 15,992 ms
+no C33 e 20,079 ms no C34; snapshots passaram de 0,405 para 0,767 ms.
+As quantidades de comandos coincidem. Timestamps com passes separados
+localizam custo, sem substituir a medição interativa ou provar causalidade
+completa. [Evidência C34](evidence/gpu-source-provenance.json).
+
+A próxima etapa é a [avaliação do backend gráfico](architecture.md#backend-gráfico-por-hardware--em-avaliação),
+antes de novas otimizações pontuais do compute. Os resultados não certificam
+um teto do algoritmo nem uma limitação do hardware.
+
 ## Resolução
 
 Escala interna multiplica o raster do GS; tamanho de janela e HiDPI tratam

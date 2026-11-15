@@ -7,6 +7,8 @@
 - **Rendered-source filtering:** field provenance selects the physical source
   grid for eligible upscaled bilinear samples. Feedback and native paths
   retain existing sampling; v7 states persist classification and read v6.
+  C34 missed 60 FPS in the measured GoW II 2× segment, with audio failures;
+  graphics architecture assessment now precedes further compute optimization.
 
 - **Integration:** Rust CLI with pinned SDK; GoW I/II share PS2 Web Recomp →
   wgpu → Metal, with separate AOT builds, receipts and saves.

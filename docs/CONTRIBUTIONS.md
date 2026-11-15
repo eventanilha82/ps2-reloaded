@@ -186,5 +186,6 @@ v6 ampliado como desconhecido. O controle legado reproduz o desvio bilinear
 em 2×; um diagnóstico POINT/STQ em 3× permanece aberto nos dois caminhos.
 [Evidência e limites](evidence/gpu-source-provenance.json).
 Estado: regressões, revisão independente, integração e replays verificados.
-Comparar cenas com referência e FPS sustentado antes do envio upstream.
+Comparar cenas com referência e resolver o custo antes do envio upstream:
+o trecho GoW II em 2× mediu 47,9/47,8 FPS com falhas de áudio no C34.
 Nenhum envio upstream realizado.

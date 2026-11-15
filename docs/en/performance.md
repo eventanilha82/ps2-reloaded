@@ -56,6 +56,35 @@ separate-pass profiler timings; final-path FPS/audio and gains on other
 devices remain independent criteria.
 [C29 evidence](../evidence/gpu-format-descriptors.json).
 
+## C34 upscaled filtering cost
+
+GoW II bathhouse checkpoint, Apple M4/Metal, 2×: four sequential
+1,800-frame sessions, real audio, no capture, snapshot or GPU profiler.
+
+| Session | Median focused interval rate | Audio underruns | Measurement boundary |
+|---|---|---|---|
+| C33 A1 | 59.8 FPS | 6 | 27 intervals after warmup; supervisor did not collect exit code |
+| C34 B1 | 47.9 FPS | 108 | 29 intervals; stop and conditions verified |
+| C34 B2 | 47.8 FPS | 96 | 26 intervals; stop and conditions verified |
+| C33 A2 | 59.8 FPS | 5 | 16 intervals, below the planned minimum of 20; exit code not collected |
+
+All recorded a frame-limit stop and PID disappearance. The complete ABBA
+sequence failed its protocol: A1/A2 have a supervision limitation, and A2
+also lacks sufficient focus. Values are GS processed-frame counters per
+second, not independent flips or unique-frame measurements. The user heard
+audio failures in both C34 sessions and improvement on returning to the
+control. C34 did not meet the 2× 60 FPS target in this segment.
+
+A separate 12-frame diagnostic per version measured raster at 15.992 ms
+for C33 and 20.079 ms for C34; snapshots rose from 0.405 to 0.767 ms.
+Command counts match. Separate-pass timestamps locate cost without
+replacing interactive measurements or establishing complete causality.
+[C34 evidence](../evidence/gpu-source-provenance.json).
+
+The next step is the [graphics backend assessment](architecture.md#hardware-graphics-backend--under-assessment),
+before further compute micro-optimizations. Results establish neither an
+algorithmic ceiling nor a hardware limitation.
+
 ## Resolution
 
 Internal scale multiplies the GS raster; window size and HiDPI concern
