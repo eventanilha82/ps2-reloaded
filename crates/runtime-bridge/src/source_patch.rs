@@ -136,6 +136,10 @@ pub(crate) fn stage(upstream: &Path, destination: &Path) -> Result<()> {
     write_helper(
         &destination.join("gpu/gpu_scale.hpp"),
         include_str!("../../../native/gpu_scale.hpp"),
+    )?;
+    write_helper(
+        &destination.join("gpu/vram_pages.hpp"),
+        include_str!("../../../native/vram_pages.hpp"),
     )
 }
 

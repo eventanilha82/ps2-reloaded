@@ -13,6 +13,8 @@
   O perfil GPU melhorou no M4; aceitação de FPS sustentado permanece aberta.
 - **Formatos GS:** descritores de textura/frame/Z pré-calculados na CPU;
   regressões de VRAM e decode em 13 formatos e fases de 1–8×.
+- **Cache GS:** marcação e invalidação por páginas físicas preservam
+  subpixels em uploads, cópias e consultas com bases não alinhadas.
 - **Áudio e cadência:** mixer com intermediários largos, transporte PCM SPSC,
   prefill/drenagem, consumidor GS separado da UI e disponibilidade AppKit
   controlando novas aquisições de apresentação no macOS.

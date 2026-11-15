@@ -309,7 +309,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "59ef610b5911e4094f4c9a8158822439ab8cb7bbcd6fa0d242708c25b6a5329f"
+after_sha256 = "1e36acfdce3f0c99a457ad5dd745fef6b4de179e2d76bb758e147014b3d5d3b6"
 
 [[files.edits]]
 before = '''
@@ -765,6 +765,66 @@ after = '''    w[24] = 0xFFFFFFFFu;
     pack_fmt(w[6], w[5], w[2], w + 35);
     return flags;'''
 
+
+[[files.edits]]
+before = '''#include "gpu.hpp"'''
+after = '''#include "gpu.hpp"
+#include "vram_pages.hpp"'''
+
+[[files.edits]]
+before = '''bool g_rendered[512] = {};'''
+after = '''ps2::host::vram_pages::Bits g_rendered{};'''
+
+[[files.edits]]
+before = '''void mark_rendered(const Range &r) {
+    for (std::uint64_t at = r.lo; at < r.hi; at += 8192) g_rendered[(at >> 13) & 511u] = true;
+}
+
+bool rendered(const Range &r) {
+    for (std::uint64_t at = r.lo; at < r.hi; at += 8192)
+        if (g_rendered[(at >> 13) & 511u]) return true;
+    return false;
+}'''
+after = '''void mark_rendered(const Range &r) {
+    ps2::host::vram_pages::mark(g_rendered, r.lo, r.hi);
+}
+
+bool rendered(const Range &r) {
+    return ps2::host::vram_pages::any(g_rendered, r.lo, r.hi);
+}'''
+
+[[files.edits]]
+before = '''    for (std::uint32_t py = (im.dsay + ph - 1) / ph; py < (im.dsay + rows) / ph; ++py)
+        for (std::uint32_t px = (im.dsax + pw - 1) / pw; px < (im.dsax + im.rrw) / pw; ++px)
+            g_rendered[((im.dbp * 256 + (px + py * per_row) * 8192) >> 13) & 511u] = false;'''
+after = '''    for (const auto ys : ps2::host::vram_pages::wrapped(im.dsay, rows)) {
+        for (const auto xs : ps2::host::vram_pages::wrapped(im.dsax, im.rrw)) {
+            const std::uint32_t x0 = (xs.lo + pw - 1) / pw, x1 = xs.hi / pw;
+            const std::uint32_t y0 = (ys.lo + ph - 1) / ph, y1 = ys.hi / ph;
+            if (x0 >= x1 || y0 >= y1) continue;
+            const std::uint64_t first = static_cast<std::uint64_t>(im.dbp) * 256 + (x0 + static_cast<std::uint64_t>(y0) * per_row) * 8192;
+            const std::uint64_t row_bytes = static_cast<std::uint64_t>(x1 - x0) * 8192;
+            const std::uint64_t stride = static_cast<std::uint64_t>(per_row) * 8192;
+            // Logical pages can begin inside physical pages. Merge adjacent
+            // rows, then clear only physical pages completely overwritten.
+            if (row_bytes >= stride) {
+                ps2::host::vram_pages::clear_complete(g_rendered, first, first + (y1 - y0 - 1) * stride + row_bytes);
+            } else {
+                for (std::uint32_t row = 0; row < y1 - y0; ++row)
+                    ps2::host::vram_pages::clear_complete(g_rendered, first + row * stride, first + row * stride + row_bytes);
+            }
+        }
+    }'''
+
+[[files.edits]]
+before = '''    mark_rendered(pages(static_cast<std::uint32_t>(buf >> 32) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 48) & 0x3Fu, static_cast<std::uint32_t>(buf >> 56) & 0x3Fu,
+                        static_cast<int>(pos >> 32) & 0x7FF, static_cast<int>(pos >> 48) & 0x7FF, (static_cast<int>(pos >> 32) & 0x7FF) + static_cast<int>(w) - 1,
+                        (static_cast<int>(pos >> 48) & 0x7FF) + static_cast<int>(h) - 1));'''
+after = '''    for (const auto ys : ps2::host::vram_pages::wrapped(static_cast<std::uint32_t>(pos >> 48), h))
+        for (const auto xs : ps2::host::vram_pages::wrapped(static_cast<std::uint32_t>(pos >> 32), w))
+            if (xs.lo < xs.hi && ys.lo < ys.hi)
+                mark_rendered(pages(static_cast<std::uint32_t>(buf >> 32) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 48) & 0x3Fu, static_cast<std::uint32_t>(buf >> 56) & 0x3Fu,
+                                    static_cast<int>(xs.lo), static_cast<int>(ys.lo), static_cast<int>(xs.hi - 1), static_cast<int>(ys.hi - 1)));'''
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"

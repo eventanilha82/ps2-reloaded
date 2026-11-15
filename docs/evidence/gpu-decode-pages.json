@@ -1,0 +1,252 @@
+{
+  "adaptation": "C30",
+  "date": "2026-11-15",
+  "status": "validated within recorded scope",
+  "platform": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "adapter": "Apple M4",
+    "backend": "Metal"
+  },
+  "upstream_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "mechanism": {
+    "gs_base_unit_bytes": 256,
+    "physical_page_bytes": 8192,
+    "vram_bytes": 4194304,
+    "example": "DBP=1,CT32,64x32 writes[256,8448); first256bytes of physical page0 remain unchanged. Clearing page0 can permit a native-only decode and lose scaled sample planes.",
+    "fix": "Mark/query every intersected physical page, modulo4MiB. Merge completed full-bit logical-page upload intervals and clear only complete physical pages. Partial boundary pages and partial-bit formats remain conservative.",
+    "source_layout_authority": false,
+    "shader_changes": false,
+    "game_logic_or_clocks_changed": false,
+    "coordinate_wrap": "Split independent 11 bit X/Y transfer coverage before physical page marking/clearing. Length >= 2048 covers an entire coordinate axis."
+  },
+  "source_hashes": {
+    "gpu.cpp": "1e36acfdce3f0c99a457ad5dd745fef6b4de179e2d76bb758e147014b3d5d3b6",
+    "native/vram_pages.hpp": "4c71732eac606a75b6d88551ee693a480fcc2e3efa6ad40ef136c2eb5993afac",
+    "tests/gs_decoded_pages.cpp": "93de60138cfe1982561120b8e7114ecc7abea75dc98b8a2180a7bb4d06473fdc",
+    "tests/vram_pages.cpp": "6c88712e3e56ec8af17caca3e4f69cc02c430abe687bb873b6fdb091c0167bf1"
+  },
+  "byte_oracle": {
+    "ranges": 143,
+    "initial_masks": 3,
+    "operations": [
+      "mark",
+      "query",
+      "clear_complete"
+    ],
+    "scope": "Independent physical byte enumeration, page boundaries, unaligned bases, full VRAM periods, wrap and uint64 boundaries.",
+    "wrapped_axis_cases": 72
+  },
+  "old_code_controls": {
+    "native1x_decode_on": "passed",
+    "scaled2x_decode_off": "passed",
+    "scaled2x_decode_on": {
+      "expected_failures": 7,
+      "scenarios": [
+        "unaligned completed upload clears partial physical page",
+        "unaligned local copy omits trailing physical page",
+        "unaligned texture query omits trailing physical page",
+        "X-wrapped upload clears untouched page",
+        "X-wrapped local copy omits written pages",
+        "Y-wrapped upload clears untouched page",
+        "Y-wrapped local copy omits written pages"
+      ],
+      "symptom": "phase1 copied as phase0 instead of source phase1"
+    }
+  },
+  "candidate_matrix": {
+    "positive_runs": 16,
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "decode": [
+      0,
+      1
+    ],
+    "transfer_scenarios_per_run": 10,
+    "point_draws_per_scenario": 96,
+    "sample_phase_observations": 391680,
+    "whole_vram_words_compared": 4278190080,
+    "all_passed": true,
+    "seconds": 9.663685792000251,
+    "actual_decode_eligibility_checked": true,
+    "positive_decode_controls": [
+      "Aligned full-page upload at all scales",
+      "Two logical pages at DBP1 clear complete physical interior page"
+    ],
+    "row_gap_preservation": true,
+    "x_y_wrapped_transfers": true
+  },
+  "integration_gates": {
+    "scripts/check.sh": "passed final normal check",
+    "scripts/check.sh --native": {
+      "exit": 0,
+      "seconds": 101.47801016700032
+    },
+    "python3 scripts/native_smoke.py --cli target/release/ps2-reloaded --gpu --max-scale 8": {
+      "exit": 0,
+      "source_hashes_verified_in_actual_stage": true,
+      "scale_maximum": 8,
+      "ordinary_aa1_formats_scanout_reference_and_native_checks": "passed"
+    },
+    "byte_oracle": "143ranges,3masks,72wrapped-axis cases passed",
+    "repo_check": "221 source/evidence files, PT/EN links and digests passed"
+  },
+  "game_replays": {
+    "scope": "Both refreshed normal runners; separate 360 frame headless Metal 2x replays with three whole captures and a complete serialized state each, compared with C29. Dummy audio; no sustained FPS acceptance.",
+    "games": [
+      {
+        "game": "gow1",
+        "run": ".work/m5-rtc/m6-c30-gow1-1794727162499526000",
+        "runner_sha256": "b5bec0df3df58d84bdace3cfee7f5888293d09b3349f6851ab68efd5b2518e4b",
+        "stop": "[ee] stopped after 3360 frames, 16518042318 cycles: frame limit reached",
+        "captures": [
+          {
+            "frame": "frame_03120.ppm",
+            "sha256": "97533bb39ea54d1285a5ac9fb3fcd2522062fbaf0bb7ff4ee885cdc08b1abc4f",
+            "same_as_c29": true
+          },
+          {
+            "frame": "frame_03240.ppm",
+            "sha256": "1c5e4be507ae578aa6b855209812d78ccd75e60d76e1343422af9a3cce2eb2ba",
+            "same_as_c29": true
+          },
+          {
+            "frame": "frame_03360.ppm",
+            "sha256": "4deb87b0b8a8b5f92c571a248c641c98df9906f8a21831d112d855e6a791981c",
+            "same_as_c29": true
+          }
+        ],
+        "whole_state": {
+          "sha256": "f10cb5f3c46036b37493bada8487ac8371ef92f4bc8e5b00daa97d3fb376c605",
+          "bytes": 58816098,
+          "same_as_c29": true
+        },
+        "private_card_unchanged": true
+      },
+      {
+        "game": "gow2",
+        "run": ".work/m5-rtc/m6-c30-gow2-1794727171525969000",
+        "runner_sha256": "14d657a6a0525be6fbca622dd4546b5440181645ccbe9e7d2731e7cc2d325001",
+        "stop": "[ee] stopped after 2160 frames, 10619795572 cycles: frame limit reached",
+        "captures": [
+          {
+            "frame": "frame_01920.ppm",
+            "sha256": "0c39401bd5fc094755258074e97fb1a8cd3753b3bace9a30c6d41e4d18bfbc7c",
+            "same_as_c29": true
+          },
+          {
+            "frame": "frame_02040.ppm",
+            "sha256": "1d87d643bbf2230fa63d35d5cd953c78bc9c54d6dcd58ec78c8a1f44b096836d",
+            "same_as_c29": true
+          },
+          {
+            "frame": "frame_02160.ppm",
+            "sha256": "93ffe5ee7184518afbf42618143c9edc31a9f48714b9080e75ddd890f7b41c19",
+            "same_as_c29": true
+          }
+        ],
+        "whole_state": {
+          "sha256": "840ff9468611f89e2ab6afd836648b09a02cc9a522788f579da93f2a0e5e61cb",
+          "bytes": 58816110,
+          "same_as_c29": true
+        },
+        "private_card_unchanged": true
+      }
+    ],
+    "refresh": [
+      {
+        "game": "gow1",
+        "exit": 0,
+        "seconds": 6.4809792500000185,
+        "runner_sha256": "b5bec0df3df58d84bdace3cfee7f5888293d09b3349f6851ab68efd5b2518e4b",
+        "generated_sources_objects_unchanged": 274,
+        "card_unchanged": true,
+        "gpu_cpp_sha256": "1e36acfdce3f0c99a457ad5dd745fef6b4de179e2d76bb758e147014b3d5d3b6",
+        "helper_sha256": "4c71732eac606a75b6d88551ee693a480fcc2e3efa6ad40ef136c2eb5993afac"
+      },
+      {
+        "game": "gow2",
+        "exit": 0,
+        "seconds": 6.43159233300139,
+        "runner_sha256": "14d657a6a0525be6fbca622dd4546b5440181645ccbe9e7d2731e7cc2d325001",
+        "generated_sources_objects_unchanged": 314,
+        "card_unchanged": true,
+        "gpu_cpp_sha256": "1e36acfdce3f0c99a457ad5dd745fef6b4de179e2d76bb758e147014b3d5d3b6",
+        "helper_sha256": "4c71732eac606a75b6d88551ee693a480fcc2e3efa6ad40ef136c2eb5993afac"
+      }
+    ],
+    "preservation": [
+      {
+        "game": "gow1",
+        "unchanged_generated_source_objects": 274,
+        "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+      },
+      {
+        "game": "gow2",
+        "unchanged_generated_source_objects": 314,
+        "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+      }
+    ]
+  },
+  "independent_review": {
+    "reviewer": "m5_fcr_review",
+    "result": "approved final code, documentation and evidence; no remaining blockers",
+    "scope": "Read-only review of exact recipe/output hashes, wrapped byte arithmetic, positive/negative matrices and integrated logs. Independently read six captures/two complete states,588source/object hashes+sizes+mtimes and normalcards. No independent GPU rerun."
+  },
+  "limits": [
+    "Conservative decode eligibility is not source provenance for filtering.",
+    "Scaled rendered-target triangle sampling phase remains open.",
+    "Synthetic CT32 transfer controls and byte arithmetic do not prove every GS format/transfer/feedback case.",
+    "No new focused FPS/audio measurement or full scene/campaign acceptance."
+  ],
+  "private_evidence": [
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/baseline-reproduction.json",
+      "sha256": "4bd03b5fcd4dbcf229af6166b86122cb7258a894f4a87f08b4dcea2494a1bb73"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/pre-wrap/matrix.json",
+      "sha256": "2793d05cd25b0c91cb73dce03b028ab7faee1b6f9bcc888603dc338dbbe55a24"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/matrix-v3.json",
+      "sha256": "ced783261c530e8ea7804e09be6c6db113e063fc931dd192a544e19ef15f7d2a"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/byte-oracle-v3.log",
+      "sha256": "133ade4698d16f1a2c74cad37921ad59b51dcc8311c0dd513a834743582cc4bb"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/build-v3.json",
+      "sha256": "18ad15dbd1121e4568f85c247a3e137f067d0524a1e1de642fe8433f8bda670c"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/native-gpu-result.json",
+      "sha256": "59a3b5ef1b2cd2e1b58a01601c961827d6446cb757741e8d76d74a5a1834132b"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/check-native-result.json",
+      "sha256": "58b91d63fa360a023edf8e0a5c75c7e639d3b92cae4c2924a6d1921337ffb776"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/game-replays.json",
+      "sha256": "e0e9a81485c280c1c4e0c849cc0c4bf7ab71f580fc1c84ce173789acc611ee15"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/refresh-results.json",
+      "sha256": "6b7a878c75184cccf25a99669b4916b7c2bf37ecb38cf3a0fd040ba0894a1cdc"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/decode-pages/post-replay-preservation.json",
+      "sha256": "2e5b349714887553f8313285a7978ae29a6965076a356dc2bd318313bc9bcd23"
+    }
+  ]
+}

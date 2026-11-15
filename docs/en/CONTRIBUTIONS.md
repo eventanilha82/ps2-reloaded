@@ -37,6 +37,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C27 | SDL2 / bootstrap | VERBATIM in privately staged header-copy commands; separate cache preserves checkout and old build | [SDL2-native.toml](../../patches/SDL2-native.toml), [evidence](../evidence/macos-package.json) |
 | C28 | GPU raster | Four 8×8 groups per 16×16 bin; same per-pixel order, VRAM/subpixel validation and measured profile | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-raster-scheduling.json) |
 | C29 | GS descriptors | Compute texture/frame/Z formats once on CPU; same logical layout and decode, 13-format and 1–8× phase regression | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-format-descriptors.json) |
+| C30 | Decode coherence | Physical 8 KiB pages; uploads release only completely replaced pages, preserving sample planes with unaligned bases | [map](../../native/vram_pages.hpp), [evidence](../evidence/gpu-decode-pages.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
@@ -112,3 +113,15 @@ phase at 1–8× across 13 formats, with decode on/off and a negative control.
 [Evidence](../evidence/gpu-format-descriptors.json). Status: draft; extend
 device coverage and measure presentation/audio before proposing a universal
 default. Nothing has been submitted upstream.
+
+## C30 — Draft for PS2 Web Recomp
+
+Target: `gpu/gpu.cpp`. GS 256-byte bases do not always align with physical
+8 KiB pages. Mark/query every intersected page; clear the hint only for
+physical pages completely replaced by full-bit uploads. Merge contiguous
+intervals before clearing to avoid unnecessarily rejecting native decode.
+The fixture reproduces seven original failures and checks ten whole-VRAM
+scenarios at 1–8×, including X/Y wrap, row gaps and positive decode controls.
+[Evidence and limits](../evidence/gpu-decode-pages.json).
+Status: draft with synthetic regression and integration verified; isolate
+a specific in-game impact before upstream submission.
