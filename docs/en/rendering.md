@@ -93,6 +93,21 @@ eligibility control. Filter selection for native, scaled or mixed sources
 requires its own provenance model and remains open.
 [Regressions and limits](../evidence/gpu-decode-pages.json).
 
+## Local-copy capacity
+
+C31 bounds the source snapshot to the copy region of scratch, separate from
+display history. Rectangles up to 1,048,576 native pixels retain the compact
+snapshot; larger copies freeze the physical 4 MiB of VRAM across all scale
+phases and extract source-format fields during writes. This prevents packed
+pixels from expanding beyond the reserved capacity without growing the
+allocation or changing format normalization.
+
+Regression checks cover whole VRAM and a display-history guard at 1–8×, including
+the maximum 4095×4095 rectangle, 13 source formats, directions and wrap.
+Ordering different writes that reach the same destination remains a separate
+question; the fixture does not depend on that ordering.
+[Method and limits](../evidence/gpu-local-copy.json).
+
 ## Raster scheduling
 
 C28 keeps the 16×16 primitive bins and distributes each bin across four

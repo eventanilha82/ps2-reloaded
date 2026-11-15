@@ -38,6 +38,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C28 | GPU raster | Four 8×8 groups per 16×16 bin; same per-pixel order, VRAM/subpixel validation and measured profile | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-raster-scheduling.json) |
 | C29 | GS descriptors | Compute texture/frame/Z formats once on CPU; same logical layout and decode, 13-format and 1–8× phase regression | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-format-descriptors.json) |
 | C30 | Decode coherence | Physical 8 KiB pages; uploads release only completely replaced pages, preserving sample planes with unaligned bases | [map](../../native/vram_pages.hpp), [evidence](../evidence/gpu-decode-pages.json) |
+| C31 | Local-copy capacity | Compact or physical frozen sources within reserved scratch; display history preserved | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-local-copy.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
@@ -124,4 +125,16 @@ The fixture reproduces seven original failures and checks ten whole-VRAM
 scenarios at 1–8×, including X/Y wrap, row gaps and positive decode controls.
 [Evidence and limits](../evidence/gpu-decode-pages.json).
 Status: draft with synthetic regression and integration verified; isolate
+a specific in-game impact before upstream submission.
+
+## C31 — Draft for PS2 Web Recomp
+
+Target: `gpu/gpu.cpp` and ordinary/AA1 `copy_read`/`copy_write` kernels.
+Copies above 1,048,576 pixels can overwrite display history or exceed
+scratch. Keep compact snapshots up to that limit and freeze physical VRAM
+for larger copies; writes extract normalized source-format fields. The
+allocation remains unchanged. The fixture reproduces corruption and checks
+five capacity cases and 13 source formats at 1–8×, whole VRAM and a history guard,
+plus a negative control. [Evidence and limits](../evidence/gpu-local-copy.json).
+Status: draft with synthetic regression and integration verified. Isolate
 a specific in-game impact before upstream submission.

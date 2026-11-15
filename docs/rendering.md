@@ -97,6 +97,21 @@ conservador de elegibilidade do decode. A escolha do filtro para fontes
 nativas, ampliadas ou mistas exige proveniência própria e permanece aberta.
 [Regressões e limites](evidence/gpu-decode-pages.json).
 
+## Cópias locais e capacidade
+
+C31 limita o snapshot de origem à área de cópia do scratch, separada do
+histórico de display. Retângulos de até 1.048.576 pixels nativos conservam
+o snapshot compacto; acima disso, a cópia congela os 4 MiB físicos da VRAM
+em todas as fases da escala e extrai os campos do formato durante a escrita.
+Isso evita expandir pixels compactados além da capacidade reservada,
+sem aumentar a alocação ou alterar a normalização dos formatos.
+
+A regressão confere a VRAM inteira e uma sentinela do histórico em 1–8×, incluindo o
+retângulo máximo de 4095×4095, 13 formatos de origem, direções e wrap.
+A ordem de escritas diferentes que alcançam o mesmo destino permanece
+uma questão separada; a fixture não depende dessa ordem.
+[Método e limites](evidence/gpu-local-copy.json).
+
 ## Agendamento do raster
 
 C28 conserva os bins de primitivas de 16×16 e distribui cada bin entre quatro

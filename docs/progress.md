@@ -27,6 +27,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Raster GPU | C28: quatro grupos 8×8 por bin 16×16; VRAM/subpixels 1–8× e replays de ambos os jogos preservados; perfil GPU medido, comparação de FPS com foco ainda aberta |
 | Descritores GPU | C29: cálculo único por setup; 13 formatos/decode e fases 1–8× conferidos no Metal; replays dos dois jogos preservados, FPS sustentado aberto |
 | Coerência de decode | C30: páginas físicas e wrap X/Y; dez cenários em 1–8×/decode on-off, gates nativos e replays de ambos os jogos preservados |
+| Capacidade de cópia | C31: snapshots dentro do scratch reservado; 144 casos em Metal 1–8× e replays de ambos os jogos, sem alteração de cards ou código gerado |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
@@ -57,6 +58,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [agendamento do raster C28](evidence/gpu-raster-scheduling.json),
 [descritores GS C29](evidence/gpu-format-descriptors.json),
 [coerência das páginas C30](evidence/gpu-decode-pages.json),
+[capacidade de cópia C31](evidence/gpu-local-copy.json),
 [pacote macOS e bootstrap C27](evidence/macos-package.json),
 [replay de estados GoW I](evidence/gow1-state-replay.json),
 [progressão GoW I](evidence/gow1-progression.json),

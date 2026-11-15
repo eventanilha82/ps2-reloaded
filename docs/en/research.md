@@ -24,6 +24,7 @@ contracts and verifiable general fixes.
 | Accuracy before upscaling | 1× is the reference. 2×/3×/4K require fidelity, frame-time and audio measurements. |
 | RSQRT state separate from numeric approximation (C25) | Raw Ft sign and a zero divisor independently update I/D; SI/SD accumulate. Evidence supports a flag fix without promoting a numeric composition merely because it matches a finite set. [Method](differential-testing.md#ee-rsqrt-flags). |
 | Layered validation | Fixtures isolate mechanisms, games validate integration, independent comparisons assess behavior/timing. These levels are distinct. |
+| Local-copy capacity — own adaptation (C31) | Compact snapshots when they fit; physical VRAM snapshots for larger rectangles. Preserves frozen sources and display history without growing scratch. [Mechanism](rendering.md#local-copy-capacity), [draft](CONTRIBUTIONS.md#c31--draft-for-ps2-web-recomp). |
 
 **KISS:** one responsibility per module/page. **Pragmatic:** measure the
 problem and make the smallest general fix. **Quality:** preserve semantics,

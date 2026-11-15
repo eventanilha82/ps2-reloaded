@@ -119,6 +119,15 @@ def main():
         if sys.platform == "darwin":
             bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(decoded_pages_test)],
                     cwd=work, env=environment, log=work / "decoded-pages-sign.log", timeout=15)
+        local_copy_test = work / "gs-local-copy"
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+                   f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
+                   f"-I{stage / 'third_party/wgpu-native/include'}",
+                   str(ROOT / "tests/gs_local_copy.cpp"), "-o", str(local_copy_test), *libraries]
+        bounded(command, cwd=native, env=environment, log=work / "local-copy-compile.log", timeout=60)
+        if sys.platform == "darwin":
+            bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(local_copy_test)],
+                    cwd=work, env=environment, log=work / "local-copy-sign.log", timeout=15)
         raster_test = work / "gs-raster-workgroups"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                    f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
@@ -166,6 +175,13 @@ def main():
                 if "[gs-decoded-pages] passed: 10 transfer scenarios" not in diagnostic or f"scale {scale}, decode {decode}" not in diagnostic:
                     raise RuntimeError(f"Missing physical-page coherence result; log: {log}")
                 print(diagnostic, end="")
+            log = work / f"local-copy-gpu-{scale}.log"
+            bounded([str(local_copy_test)], cwd=work,
+                    env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=180)
+            diagnostic = log.read_text()
+            if "[gs-local-copy] passed: 5 capacity cases, 13 raw formats" not in diagnostic or f"all {scale * scale} phases, scale {scale}" not in diagnostic:
+                raise RuntimeError(f"Missing bounded local-copy result; log: {log}")
+            print(diagnostic, end="")
             log = work / f"raster-gpu-{scale}.log"
             bounded([str(raster_test)], cwd=work,
                     env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=90)
