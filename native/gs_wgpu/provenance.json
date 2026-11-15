@@ -4,7 +4,7 @@
   "source_url": "https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
   "embedded_header": {
     "file": "gs_wgpu_resources.h",
-    "output_sha256": "47d6710db051468afaae645a75a0741258a65965730da05436bf8cd2dfa230ba",
+    "output_sha256": "72b5e13acce13ab56382da721b9e0ba2d5c8295a53777e609a69d5355509c778",
     "format": 1,
     "change": "Embed the four audited GLSL outputs as unchanged C++ raw strings."
   },
@@ -33,6 +33,16 @@
           "input_sha256": "d72c2acd42fdab8c991a504148b7346f6e402aade8530f4267f90cb61adc24bf",
           "output_sha256": "d634b868027f776cd9891408dcdc796b04a1590e3f8b39df43d419e86a0ac9d4",
           "change": "Rebind the original 16 byte vertex constants at set 0 binding 4 and remove the conservative depth-less optimization qualifier."
+        },
+        {
+          "input_sha256": "d634b868027f776cd9891408dcdc796b04a1590e3f8b39df43d419e86a0ac9d4",
+          "output_sha256": "b1ea81349f35ca1fa2750e9f21c502e049ed15f4b1c8bc88022fdfb5d53b2bc0",
+          "change": "Use an equivalent temporary vector for AEM matrix-column alpha writes in the Naga GLSL frontend; retain the original arithmetic and guard FMT32 uninitialized columns."
+        },
+        {
+          "input_sha256": "b1ea81349f35ca1fa2750e9f21c502e049ed15f4b1c8bc88022fdfb5d53b2bc0",
+          "output_sha256": "e0fd7cf5c35ab0914ed25868567a340d74ad99d6b43caf799cf16ca63a506c83",
+          "change": "Use the existing gl_FragDepth built-in instead of a plain redeclaration, which Naga interprets as an extra user output; depth arithmetic unchanged."
         }
       ],
       "upstream_shader_arithmetic_changed": false,

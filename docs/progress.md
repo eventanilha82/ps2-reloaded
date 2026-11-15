@@ -14,9 +14,10 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Prova GS por hardware | PCSX2 2.8.2 sem CPU guest: 184.320 comparações de pixels, readback físico/nativo e freeze/defrost; sem jogo ou medição de FPS |
 | Prova GS + AOT | Fixtures: 65.319 verificações por escala em 1×/2×/4×; replay contínuo/retomado com estado inteiro igual. GoW II em 2×/4× observado pelo usuário; corte de áudio na troca de janelas e desempenho da correção permanecem abertos |
 | Avaliação GS + wgpu | 39 casos sintéticos/60.672 pixels conferidos no M4: pipelines GS, textura, blending, feedback ordenado, DATE por cópia e profundidade; três controles detectam cópia congelada. Backend completo, variantes, cenas e FPS pendentes |
-| Device GS + wgpu | Componente experimental em `native/gs_wgpu`: 2.148.059 verificações sem falhas no gate Metal, com AA1, expansão e PCRTC/entrelaçamento em 1×/2×/4×. Diferencial estrito HW/SW de pontos: 18 diferenças; jogos e FPS pendentes |
+| Device GS + wgpu | Componente experimental em `native/gs_wgpu`: 2.274.635 verificações sem falhas no gate Metal, incluindo AEM e saída de profundidade. AA1/expansão/PCRTC em 1×/2×/4× preservados; diferencial estrito de pontos: 18 diferenças |
+| AOT GS + wgpu | GoW II: 120 frames de boot sem janela; execução mais longa para na segunda passagem de alfa. Gameplay, cenas, áudio, apresentação e FPS pendentes |
 | Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos |
-| Build GS + wgpu | Entrada Rust/CMake reconstrói o componente a partir dos 2.934 arquivos originais, sem patch; auxiliares extraídos com hashes. Requer bibliotecas de desenvolvimento fixadas já disponíveis; AOT/jogos continuam abertos |
+| Build GS + wgpu | Entrada Rust/CMake reconstrói o componente a partir dos 2.934 arquivos originais, sem patch; auxiliares extraídos com hashes. Requer bibliotecas de desenvolvimento fixadas já disponíveis; integração AOT de produto e jogos continuam abertos |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
@@ -40,7 +41,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Integrar o componente ao AOT e usar as paradas reais para completar conversores/hazards/multipass/apresentação; validar cenas, desempenho e transições no host existente |
+| Próximo fechamento | Implementar a segunda passagem de alfa do GS e continuar o AOT pelas paradas reais de conversores/hazards/multipass/apresentação; validar cenas, desempenho e transições no host existente |
 
 ## Contratos vigentes
 
@@ -65,6 +66,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [prova isolada GS/Metal](evidence/gs-hardware-proof.json),
 [prova experimental GS + AOT](evidence/gs-aot-proof.json),
 [avaliação GS + wgpu](evidence/gs-wgpu-assessment.json),
+[boot AOT GS/wgpu e adaptações GLSL](evidence/gs-wgpu-aot.json),
 [EE/FPU/memória independente](evidence/ee-differential.json),
 [controle FPU C22](evidence/fpu-control.json),
 [divisão EE C23](evidence/fpu-div.json),

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "status": "experimental_GoW_II_AOT_boot_120_frames; longer_boot_stops_at_unimplemented_alpha_second_pass",
+  "host": "macOS ARM64 / Apple M4",
+  "component": "native/gs_wgpu",
+  "shader_provenance": "native/gs_wgpu/provenance.json",
+  "prior_component_evidence": "docs/evidence/gs-wgpu-assessment.json",
+  "integration": {
+    "scope": "Private headless integration of the current staged PS2 Web Recomp runtime, existing GoW II AOT library and the public GS/wgpu component. No product runner or backend selection changed.",
+    "game": "GoW II SCUS_974.81",
+    "guest_CPU": "PS2 Web Recomp AOT, not PCSX2 EE/VU/IOP execution",
+    "AOT_recompiled": false,
+    "AOT_library_sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+    "upstream_GS_modified": false,
+    "GS_snapshot_load_or_save": false,
+    "old_GS_snapshots_refused": true,
+    "normal_cards_runners_AOT_preserved": true,
+    "visible_window": false,
+    "audio_output_tested": false
+  },
+  "shader_adaptations": [
+    {
+      "mechanism": "AEM alpha expansion: use a temporary vec4 for a dynamically indexed matrix column; retain the original arithmetic. Guard FMT24/FMT16 to avoid reading uninitialized columns in the FMT32 fast path.",
+      "real_failure": "Naga SemanticError: Can't lookup field on this type \"a\"",
+      "synthetic_reproduction": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 0.48630874999798834,
+        "explicit_stop": false,
+        "binary_sha256": "159b92507d3bcc6b1bc657a9b697ca802461e7b2e7ceac4c454712e98482a1cb",
+        "log_sha256": "9be212451450a74e760a422907241827809a5de70bb8319e9e815e79ca25c667",
+        "cases": 30,
+        "summary": null
+      },
+      "public_fixture": "native/gs_wgpu/tests/device.cpp::aem_checks",
+      "coverage": "144 own combinations: FMT24/FMT16, AEM off/on, FST/STQ, point/bilinear, eight constant colors and one four-quadrant pattern. Pixel output checked against integer expectations and original Metal."
+    },
+    {
+      "mechanism": "Remove the plain gl_FragDepth redeclaration introduced when dropping the Vulkan conservative-depth qualifier; use the existing GLSL built-in. Depth arithmetic unchanged.",
+      "real_failure": "Naga fragment entry point: Multiple bindings at location 0 are present",
+      "synthetic_reproduction": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 2.931877083006839,
+        "explicit_stop": false,
+        "binary_sha256": "c3c18df1436fa660fea6612d2ed5d7bf3630ac85e646cdc3a7a1e4b61315aaf9",
+        "log_sha256": "cbab604b0fb78ca5af64b91a27d5ba53ff1a20886f43b9a45e21228684884bac",
+        "cases": 468,
+        "summary": null
+      },
+      "public_fixture": "native/gs_wgpu/tests/device.cpp::fragment_depth_checks",
+      "coverage": "12 own combinations: ZFLOOR/ZCLAMP off/on and three exact Z values; color/depth checked against explicit expectations and original Metal."
+    }
+  ],
+  "final_component_gate": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "elapsed": 6.646858000000066,
+    "explicit_stop": true,
+    "binary_sha256": "bf00dc74835d8e5d77837192855c745d0f25aa4153a1bb4919073668b8a36616",
+    "log_sha256": "b86b9812e6f7f074d05d2f3ce039eb9e0b1e560aa0100358b7819a5db468377c",
+    "cases": 1320,
+    "summary": [
+      2274635,
+      0,
+      227,
+      87,
+      50
+    ]
+  },
+  "strict_HW_SW_points": {
+    "exit_code": 1,
+    "timed_out": false,
+    "reaped": true,
+    "elapsed": 6.613404499999888,
+    "explicit_stop": true,
+    "binary_sha256": "bf00dc74835d8e5d77837192855c745d0f25aa4153a1bb4919073668b8a36616",
+    "log_sha256": "7de36bcf23deaf23b1e53020867d8d9900b309381c76c90a054d7e65f2438fa9",
+    "cases": 1321,
+    "summary": [
+      2278732,
+      18,
+      227,
+      87,
+      50
+    ],
+    "status": "FAIL, 18 previously known fractional point differences retained"
+  },
+  "AOT_boot": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "elapsed": 0.7384015000061481,
+    "requested_frames": 120,
+    "explicit_stops": [
+      "[GS/wgpu] AOT headless bridge ready, scale=1, original GS, guest CPU=WebRecomp AOT",
+      "[ee] halted: frame limit reached",
+      "[GS/wgpu] frames=120 qwords=39457 primitives=328 draws=13 copies=0 pipelines=6 host_errors=0",
+      "[GS/wgpu] frames=120 qwords=39457 primitives=344 draws=13 copies=0 pipelines=6 host_errors=0",
+      "EXPLICIT_STOP: AOT GS/wgpu returned result=0"
+    ],
+    "frame_limit_reached": true,
+    "runner_sha256": "57442543a37e0d9b071949c2fb9aa040b08e18d58a4f7b810616e0b9a0a9ea00",
+    "log_sha256": "16b418feb80ab9d3ef960cf81647f6522b573394d183a5576a3a9e948142738d",
+    "original_card_unchanged": true,
+    "game_AOT_reused": true,
+    "visible_window": false,
+    "audio_output_tested": false
+  },
+  "AOT_longer_boot": {
+    "exit_code": 2,
+    "timed_out": false,
+    "reaped": true,
+    "elapsed": 1.387270917002752,
+    "requested_frames": 1800,
+    "explicit_stops": [
+      "[GS/wgpu] AOT headless bridge ready, scale=1, original GS, guest CPU=WebRecomp AOT",
+      "[GS/wgpu] unimplemented_flags alpha_pass=1 blend_pass=0 date=0 date_one=0 destination_alpha=0",
+      "EXPLICIT_STOP: AOT GS/wgpu exception: GSDeviceWGPU unimplemented: second pass or stencil DATE"
+    ],
+    "frame_limit_reached": false,
+    "runner_sha256": "57442543a37e0d9b071949c2fb9aa040b08e18d58a4f7b810616e0b9a0a9ea00",
+    "log_sha256": "06486cc34a33eb01aa0e83328e65b2e5190ad6cd5e613b24d104a846d14a309a",
+    "original_card_unchanged": true,
+    "game_AOT_reused": true,
+    "visible_window": false,
+    "audio_output_tested": false
+  },
+  "validation_limits": [
+    "Finite shader subset: STQ uses Q=1 and a constant coordinate; the mixed bilinear case uses equal half weights; depth values are exactly 0.125, 0.5 and 0.75. This is not a depth-rounding-boundary proof.",
+    "The longer boot requested 1800 frames but stopped before the limit. alpha_second_pass.enable=1; blend_multi_pass/date/date_one=0; destination_alpha=Off.",
+    "No menu/gameplay, scene fidelity, campaign, FPS, real audio, presentation/window lifecycle or Windows/Linux acceptance from these headless runs.",
+    "Generic AOT bridge and build wiring remain private/experimental; normal products still use the existing WebRecomp GS. Commercial inputs, AOT objects, cards and raw game diagnostics stay ignored."
+  ],
+  "next_requirement": "Implement the original GS alpha-second-pass contract and its ordering/barriers, then rerun actual AOT stops before scene/performance/lifecycle acceptance.",
+  "project_checks": {
+    "scripts/check.sh": {
+      "mode": "project",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 16.37732712500292,
+      "log_sha256": "3706b50f3af3ce4c5a864e1244bfd7d7eb212d3ab8f699f3425243d694119aa7"
+    },
+    "repository": {
+      "mode": "repository",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 0.1317257080008858,
+      "log_sha256": "cdc6f2f0af1e124e4304df8b341a0bc7e3644ec0a8dedb2b69c148b85826eddd"
+    },
+    "SDK_profile": "Same 6 baseline errors and 2 warnings; no new errors or waivers. Root AGENTS.md defines the native CLI phase; generic Win32/GUI template checks do not validate this platform.",
+    "SDK_baseline_and_candidate_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119"
+  },
+  "independent_review": "Code and final PT/EN/evidence review approved; no remaining P1/P2 in this shader scope. The alpha-second-pass implementation is separate and pending."
+}

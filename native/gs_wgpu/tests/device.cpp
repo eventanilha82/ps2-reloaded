@@ -242,6 +242,115 @@ void sampler_checks(GSDeviceWGPU& device)
     device.RenderHW(config);
     compare("sampler_lodclamp_preserves_mip0", read(device, target.get()), std::vector<u32>(256, 0x800000e0));
 }
+void aem_checks(GSDeviceWGPU& device)
+{
+    // Own colors exercise black detection, the RGB16 low-bit mask, and the
+    // source alpha high bit. TA0/TA1 deliberately differ from both 0 and 128.
+    const u32 colors[] = {0, 0x00070707, 0x00000008, 0x007f4020,
+                          0x7f000000, 0x80000000, 0xff070707, 0xff4080e0};
+    const auto render = [&](GSDevice& backend) {
+        std::vector<std::vector<u32>> outputs;
+        std::unique_ptr<GSTexture> source(backend.CreateTexture(4, 4, 1, GSTexture::Format::Color));
+        std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(16, 16, GSTexture::Format::Color));
+        auto vertices = triangle(0x80808080);
+        for (auto& vertex : vertices) {
+            vertex.ST.S = vertex.ST.T = 0.5f;
+            vertex.UV = 32 | (32 << 16);
+        }
+        const u16 indices[] = {0, 1, 2};
+        auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+        config.tex = source.get(); config.vs.tme = 1;
+        config.ps.tfx = 1; config.ps.tcc = 1;
+        config.cb_vs.texture_scale = GSVector2(1.0f / 64);
+        config.cb_ps.WH = GSVector4(4.0f);
+        config.cb_ps.HalfTexel = GSVector4(-0.125f, -0.125f, 0.125f, 0.125f);
+        config.cb_ps.TA_MaxDepth_Af = GSVector4(37.0f / 255, 219.0f / 255, 0.0f, 0.0f);
+        for (unsigned format : {1u, 2u}) for (unsigned aem : {0u, 1u})
+            for (unsigned fixed : {0u, 1u}) for (unsigned linear : {0u, 1u})
+            for (unsigned sample = 0; sample <= std::size(colors); sample++) {
+                config.ps.aem_fmt = format; config.ps.aem = aem; config.ps.ltf = linear;
+                config.vs.fst = fixed; config.ps.fst = fixed;
+                const u32 mixed[] = {0, 0x00070707, 0x80080808, 0xff4080e0};
+                const bool interpolate = sample == std::size(colors);
+                std::array<u32, 16> data;
+                for (unsigned y = 0; y < 4; y++) for (unsigned x = 0; x < 4; x++)
+                    data[y * 4 + x] = interpolate ? mixed[(y / 2) * 2 + x / 2] : colors[sample];
+                require(source->Update(source->GetRect(), data.data(), 16), "upload AEM color");
+                backend.RenderHW(config);
+                outputs.push_back(read(backend, target.get()));
+                const auto expanded = [&](u32 color) {
+                    const unsigned alpha = format == 2 && color >= 0x80000000u ? 219 :
+                        aem && !(color & (format == 1 ? 0x00ffffffu : 0x00f8f8f8u)) ? 0 : 37;
+                    return (color & 0xffffff) | (alpha << 24);
+                };
+                u32 expected = expanded(data[10]);
+                if (interpolate && linear) {
+                    expected = 0;
+                    for (unsigned shift : {0u, 8u, 16u, 24u}) {
+                        unsigned sum = 0;
+                        for (u32 color : mixed) sum += (expanded(color) >> shift) & 255;
+                        expected |= (sum / 4) << shift;
+                    }
+                }
+                const std::string name = "AEM_integer_oracle_fmt" + std::to_string(format) +
+                    "_aem" + std::to_string(aem) + "_fst" + std::to_string(fixed) +
+                    "_ltf" + std::to_string(linear) + "_sample" + std::to_string(sample);
+                compare(name.c_str(), outputs.back(), std::vector<u32>(256, expected));
+            }
+        return outputs;
+    };
+    const auto candidate = render(device);
+    auto keep_candidate = std::move(g_gs_device);
+    const ScopedGuard restore([&] {
+        if (g_gs_device) { g_gs_device->Destroy(); g_gs_device.reset(); }
+        g_gs_device = std::move(keep_candidate);
+    });
+    g_gs_device.reset(MakeGSDeviceMTL());
+    if (!g_gs_device || !g_gs_device->Create(GSVSyncMode::Disabled, false))
+        throw std::runtime_error("AEM upstream Metal device failed");
+    const auto reference = render(*g_gs_device);
+    for (unsigned i = 0; i < candidate.size(); i++)
+        compare(("AEM_wgpu_vs_Metal_" + std::to_string(i)).c_str(), candidate[i], reference[i]);
+}
+void fragment_depth_checks(GSDeviceWGPU& device)
+{
+    const auto render = [&](GSDevice& backend) {
+        std::vector<std::vector<u32>> outputs;
+        std::unique_ptr<GSTexture> depth(backend.CreateDepthStencil(16, 16));
+        std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(16, 16, GSTexture::Format::Color));
+        std::unique_ptr<GSTexture> copied(backend.CreateRenderTarget(16, 16, GSTexture::Format::DepthColor));
+        auto vertices = triangle(0x801020e0);
+        const u16 indices[] = {0, 1, 2};
+        auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+        config.ds = depth.get(); config.depth.zwe = 1;
+        config.cb_ps.TA_MaxDepth_Af.z = 0.25f;
+        for (unsigned floor : {0u, 1u}) for (unsigned clamp : {0u, 1u})
+            for (u32 z : {0x20000000u, 0x80000000u, 0xc0000000u}) {
+                config.ps.zfloor = floor; config.ps.zclamp = clamp;
+                for (auto& vertex : vertices) vertex.XYZ.Z = z;
+                backend.RenderHW(config);
+                compare("fragment_depth_preserves_color", read(backend, target.get()), std::vector<u32>(256, 0x801020e0));
+                backend.CopyRect(depth.get(), copied.get(), depth->GetRect(), 0, 0);
+                outputs.push_back(read(backend, copied.get()));
+                const float expected = clamp && z > 0x40000000u ? 0.25f : float(z) * 0x1p-32f;
+                u32 bits; std::memcpy(&bits, &expected, 4);
+                compare("fragment_depth_integer_oracle", outputs.back(), std::vector<u32>(256, bits));
+            }
+        return outputs;
+    };
+    const auto candidate = render(device);
+    auto keep_candidate = std::move(g_gs_device);
+    const ScopedGuard restore([&] {
+        if (g_gs_device) { g_gs_device->Destroy(); g_gs_device.reset(); }
+        g_gs_device = std::move(keep_candidate);
+    });
+    g_gs_device.reset(MakeGSDeviceMTL());
+    if (!g_gs_device || !g_gs_device->Create(GSVSyncMode::Disabled, false))
+        throw std::runtime_error("fragment-depth upstream Metal device failed");
+    const auto reference = render(*g_gs_device);
+    for (unsigned i = 0; i < candidate.size(); i++)
+        compare(("fragment_depth_wgpu_vs_Metal_" + std::to_string(i)).c_str(), candidate[i], reference[i]);
+}
 void depth_copy_checks(GSDeviceWGPU& device)
 {
     std::unique_ptr<GSTexture> depth(device.CreateDepthStencil(16, 16));
@@ -614,6 +723,8 @@ int main(int argc, char** argv)
         sampler_checks(device);
         depth_copy_checks(device);
         frontend_checks(device);
+        aem_checks(device);
+        fragment_depth_checks(device);
         expanded_frontend_checks(device, strict_sw_points);
         display_checks(device);
         device.Wait();

@@ -10,8 +10,10 @@
   Código, fixtures e proveniência próprios sob GPL-3.0-or-later. Os quatro
   shaders têm preparação Rust auditada e incorporação CMake opt-in.
   Build Rust/CMake do componente a partir da fonte original verificada,
-  com pré-requisitos locais fixados e cache supervisionado. Bootstrap completo,
-  integração AOT, jogos e FPS nesse backend permanecem pendentes.
+  com pré-requisitos locais fixados e cache supervisionado. AEM e saída de
+  profundidade GLSL normalizados para Naga, sem mudar os cálculos do GS.
+  Boot AOT privado de GoW II até 120 frames; segunda passagem de alfa,
+  integração de produto, gameplay, apresentação e FPS permanecem pendentes.
 - **Integração:** CLI Rust com SDK fixado; GoW I e II na mesma base PS2 Web
   Recomp → wgpu → Metal, com builds AOT, receipts e saves separados.
 - **Gráficos:** AA1 geral, composição dos dois circuitos PCRTC, sampler com

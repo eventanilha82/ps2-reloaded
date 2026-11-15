@@ -129,6 +129,28 @@ fn split_sampler(source: &str, set: u32, name: &str, image: &str, sampler: &str)
     )
 }
 
+fn lower_aem_columns(source: &str) -> Result<String> {
+    // Naga's GLSL frontend cannot access a swizzle on a dynamic matrix column.
+    // Keep the original alpha arithmetic, using a vector before writing back.
+    const BODY: &str = concat!(
+        "\t\t#if (PS_AEM_FMT == FMT_24)\n",
+        "\t\t\tc[i].a = (PS_AEM == 0 || any(bvec3(c[i].rgb))) ? TA.x : 0.0f;\n",
+        "\t\t#elif (PS_AEM_FMT == FMT_16)\n",
+        "\t\t\tc[i].a = (c[i].a >= 0.5) ? TA.y : ((PS_AEM == 0 || any(bvec3(ivec3(c[i].rgb * 255.0f) & ivec3(0xF8)))) ? TA.x : 0.0f);\n",
+        "\t\t#endif\n",
+    );
+    let before = format!("\tfor (uint i = 0; i < 4; i++)\n\t{{\n{BODY}\t}}\n");
+    let after = format!(
+        "\t#if (PS_AEM_FMT == FMT_24) || (PS_AEM_FMT == FMT_16)\n\
+         \tfor (uint i = 0; i < 4; i++)\n\t{{\n\
+         \t\tvec4 aem_color = c[i];\n{}\
+         \t\tc[i] = aem_color;\n\t}}\n\t#endif\n",
+        BODY.replace("c[i]", "aem_color")
+    );
+    // The guard also avoids reading uninitialized columns in the FMT32 fast path.
+    replace_once(source, &before, &after)
+}
+
 fn read_shader(source: &Path, name: &str) -> Result<String> {
     let path = source.join(name);
     let mut bytes = Vec::new();
@@ -146,7 +168,7 @@ fn read_shader(source: &Path, name: &str) -> Result<String> {
 fn plan(source: &Path, provenance: &Provenance) -> Result<Vec<(String, String)>> {
     let shaders = &provenance.shader_resources;
     ensure!(
-        shaders.tfx.stages.len() == 3,
+        shaders.tfx.stages.len() == 5,
         "Unknown TFX adaptation chain"
     );
     let original = read_shader(source, &shaders.tfx.source)?;
@@ -165,6 +187,12 @@ fn plan(source: &Path, provenance: &Provenance) -> Result<Vec<(String, String)>>
             "layout(depth_less) out float gl_FragDepth;",
             "out float gl_FragDepth;",
         )
+    })?;
+    let tfx = checked_step(&tfx, &shaders.tfx.stages[3], lower_aem_columns)?;
+    let tfx = checked_step(&tfx, &shaders.tfx.stages[4], |s| {
+        // A plain redeclaration becomes a user output in Naga. Assigning the
+        // existing GLSL built-in preserves the fragment depth binding.
+        replace_once(s, "out float gl_FragDepth;", "")
     })?;
     let mut files = vec![("tfx-wgpu.glsl".into(), tfx)];
     let convert = checked_step(
