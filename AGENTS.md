@@ -26,7 +26,11 @@ alterar a integração. O pedido original prioriza GoW II e macOS ARM64.
 - Não instalar ferramentas globais, publicar, enviar mensagens externas ou
   modificar arquivos fora do workspace sem autorização específica.
 - GoW I e GoW II usam PS2 Web Recomp → wgpu → Metal, por decisão explícita
-  do usuário em 10/11/2026. Valide cada jogo com código gerado e saves próprios.
+  do usuário em 10/11/2026. Em 15/11/2026, o usuário priorizou a prova do
+  GS/Metal reutilizado do PCSX2, preservando a execução AOT, e autorizou a
+  substituição do backend se a prova passar. Mantenha o caminho vigente até
+  validar o isolamento, a integração e os resultados; não reimplemente o GS.
+  Valide cada jogo com código gerado e saves próprios.
   PS2Recomp/KIexster são referências históricas; não importar seu ABI ou renderer.
 - Git: commits focados no formato Conventional Commits; branches `codex/...`
   e pull requests para `main`. Não reescrever histórico publicado. Atualize

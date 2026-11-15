@@ -18,6 +18,7 @@ adaptações gerais auditadas. [Créditos e responsabilidades](docs/credits.md).
 | Gitleaks 8.30.1 | MIT | Scanner antes do push e na CI; [fonte](https://github.com/gitleaks/gitleaks/tree/v8.30.1) |
 | Crates Rust | Conforme cada pacote | Dependências diretas/transitivas fixadas em [Cargo.lock](Cargo.lock) |
 | ps2autotests — unknownbrackets e contribuidores | ISC | Observações publicadas de FCR, DIV.S e SQRT.S, usadas somente nos oráculos de teste; [revisão fixada](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [notice preservado](licenses/ps2autotests-ISC.txt) |
+| PCSX2 — PCSX2 Dev Team e contribuidores | GPL-3.0+ | Somente prova privada do GS/Metal 2.8.2: [fonte fixada](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [licença](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/COPYING.GPLv3). Não integrado aos runners ou ao pacote vigente. [Escopo](docs/evidence/gs-hardware-proof.json) |
 
 [third_party/pins.toml](third_party/pins.toml) fixa as fontes/artefatos usados.
 O bootstrap obtém checkouts locais ignorados pelo Git; Cargo resolve o SDK

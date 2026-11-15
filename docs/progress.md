@@ -10,7 +10,8 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | M7 | Preparação: ZIP CLI ARM64 com notices e integridade; assinatura de distribuição/notarização e Linux/Windows pendentes |
-| M6 | Prioridade atual: avaliação da arquitetura GS por hardware antes de novas otimizações do compute; backend vigente wgpu, alternativa não integrada |
+| M6 | Prioridade: GS/Metal reutilizado do PCSX2; componente isolado ARM64 verificado em 1×/2×/4×. Integração AOT pendente; backend vigente wgpu |
+| Prova GS por hardware | PCSX2 2.8.2 sem CPU guest: 184.320 comparações de pixels, readback físico/nativo e freeze/defrost; sem jogo ou medição de FPS |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
@@ -34,12 +35,15 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Avaliar isolamento do GS do PCSX2 com execução AOT preservada, decidir arquitetura e validar 1×/2×/4×; ampliar M5 conforme a matriz |
+| Próximo fechamento | Conectar o GS isolado à fila AOT, validar feedback/alpha/PCRTC e estados; medir GoW II em 1×/2×/4× com áudio e depois GoW I; ampliar M5 conforme a matriz |
 
 ## Contratos vigentes
 
 - GoW I e II compartilham PS2 Web Recomp → wgpu → Metal. Fontes AOT,
   receipts e saves são próprios de cada título; refresh preserva persistência.
+- O proprietário autorizou priorizar a prova GS/Metal do PCSX2 e substituir
+  o backend se seus critérios passarem. A prova isolada não altera os runners
+  vigentes nem aprova ainda a integração ou o desempenho dos jogos.
 - C18 mantém apresentação sincronizada. C19 publica EOF ao fim do produtor
   e torna o último PCM visível antes da drenagem.
 - C20 sinaliza disponibilidade pelo AppKit e evita novas aquisições quando
@@ -52,6 +56,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).
 
 Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
+[prova isolada GS/Metal](evidence/gs-hardware-proof.json),
 [EE/FPU/memória independente](evidence/ee-differential.json),
 [controle FPU C22](evidence/fpu-control.json),
 [divisão EE C23](evidence/fpu-div.json),

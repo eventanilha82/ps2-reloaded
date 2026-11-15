@@ -12,6 +12,7 @@ contracts and verifiable general fixes.
 | Rust CLI with REA Launcher SDK | Reuses identity, filesystem, locks, paths and logs; the bridge supervises tools/processes through their existing interface. |
 | Keep C++/WGSL | EE/VU translation and rendering remain in the reused runtime. Rewriting them increases divergence without solving a measured need. |
 | wgpu-native → Metal on Mac | Uses the base's native backend and avoids macOS OpenGL limitations. API portability does not validate another platform. |
+| PCSX2 2.8.2 GS/Metal proof | Owner-authorized priority, preserving AOT. Isolated GS without a guest CPU passed GIF/Metal/readback and state checks at 1×/2×/4×. Integration, complete fidelity and in-game FPS remain open; no wgpu API limit has been established. [Evidence](../evidence/gs-hardware-proof.json). |
 | Hashed staging adaptations | Pinned, clean upstream; exact preimage/result checks. Dependency bumps require explicit reaudit. |
 | General mechanism fixes | AA1, PCRTC, sampling, audio and VSync do not identify games, screens, icons or coordinates. |
 | AppKit availability | Atomic window state controls new Metal acquisitions; GS/PCM continue during transitions and the SDL delegate retains its recovery. |

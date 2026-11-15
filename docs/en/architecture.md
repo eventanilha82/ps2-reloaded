@@ -92,11 +92,21 @@ algorithm into rasterization by the GPU's dedicated raster units.
 The priority is to assess reusing PCSX2's hardware GS before investing in
 further compute micro-optimizations. The implemented path remains PS2 Web
 Recomp → wgpu → Metal; the alternative is not integrated.
+On November 15, 2026, the owner authorized this proof and a backend replacement
+conditional on technical acceptance. EE/VU AOT execution must be preserved.
+
+wgpu also offers graphics pipelines with hardware rasterization. The measured
+cost of the current compute renderer does not establish an API limit or rule
+out 4×. Reusing GS and its Metal backend requires an integration bridge;
+keeping wgpu with the same GS would require implementing and maintaining
+another device backend. That additional implementation is not this proof's
+priority.
 
 | Alternative | Benefit | Work and boundary |
 |---|---|---|
 | Existing compute GS | Preserves current integration, states and wgpu backend | C34 showed 47.9/47.8 FPS in one GoW II segment at 2×; no evidence of parity at 4× |
 | Reuse PCSX2 hardware GS | Reuses graphics rasterization, target caching and specialized pipelines | Requires component isolation, an adapter, and state/synchronization/presentation validation; FPS unmeasured in this integration |
+| PCSX2 GS with a new wgpu backend | Would preserve a portable graphics API with hardware rasterization | Requires a backend implementation and operation validation; neither implemented nor measured |
 
 The candidate boundary is the GS queue consumer, after GIF packet ordering.
 EE/VU AOT, DMA/VIF, IOP, audio, input and cards remain in the current runtime.
@@ -116,18 +126,30 @@ GS library ready to replace `wgpu-native`. GS code uses `GPL-3.0+`; adoption
 requires a pin, sources/notices and review of the resulting package.
 PCSX2 remains reference-only in the implemented product.
 
-The original GSRunner recipe requires SDL3 ≥ 3.2.6. ARM64 configuration with
-Qt/OpenGL/Vulkan disabled stopped because that development package was
-missing; no GS was compiled. This limits the upstream recipe without proving
-that an isolated GS component must replace SDL2.
+The first proof isolated GS from **2.8.2**, matching the installed PCSX2,
+and linked it for ARM64 without PCSX2's EE/VU/IOP CPU implementations. GS,
+cache and Metal backend sources remain unchanged. A private bridge supplies
+host services; shaders are read from the existing 2.8.2 app. The isolated build
+passed with existing tools, without requiring SDL3. It does not yet provide
+a package independent of the installed application.
 
-The first proof criterion is an isolated GS component build without starting
-PCSX2's emulated CPU. Transfer, feedback/alpha/PCRTC fixtures, gameplay with
-our own AOT and comparable 1×/2×/4× audio-enabled measurements follow.
-A graphics test does not close fidelity or sustained performance. Adoption
-changes the current graphics backend and requires an explicit decision before
-product integration.
+Synthetic GIF commands passed through GS → Metal → readback at 1×/2×/4×:
+184,320 pixel comparisons, including scaled physical targets, and GS state
+restoration after mutation. Input slot 0 requires one complete EOP-terminated
+packet per call; the bridge must respect that contract. Execution was headless
+and used no game AOT code.
+[Identities, method and limits](../evidence/gs-hardware-proof.json).
+
+The next criterion is integrating the AOT runtime queue, transfers and states.
+Feedback/alpha/PCRTC, subpixels, presentation and gameplay with our own AOT
+require validation, followed by comparable 1×/2×/4× audio-enabled measurements.
+The synthetic test does not close fidelity or sustained performance. Adoption
+depends on preserved behavior, improvement on the real path and independent
+review; owner authorization does not replace those criteria.
+Existing GS graphics backends allow investigating
+Windows/Linux later; support requires our own builds and execution there.
 
 [Measurements and limits](performance.md) · PCSX2 sources:
-[GS interface](https://github.com/PCSX2/pcsx2/blob/1ccd6a8dc3574771c138849039d71951a3a1c175/pcsx2/GS/GS.h),
-[GSRunner build](https://github.com/PCSX2/pcsx2/blob/1ccd6a8dc3574771c138849039d71951a3a1c175/pcsx2-gsrunner/CMakeLists.txt).
+[GS interface](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/GS.h),
+[GSRunner build](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2-gsrunner/CMakeLists.txt).
+The proof uses the [pinned 2.8.2 release](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3).

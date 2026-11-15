@@ -44,6 +44,12 @@ recompilers remain the reused PS2 Web components. The
 [C1–C27 record](CONTRIBUTIONS.md) describes local changes, including the
 withdrawn experiment. These contributions have not been submitted upstream.
 
+A private architecture proof reuses **PCSX2 GS/Metal**, by the PCSX2 Dev Team
+and contributors, from version 2.8.2 (`GPL-3.0+`). This component was compiled
+in isolation; it is not part of current game runners or packages. The
+experimental host bridge is ours; GS, cache and Metal backend belong to PCSX2.
+[Scope and identities](../evidence/gs-hardware-proof.json).
+
 ## Development tools
 
 Rust/Cargo and LLVM/Clang compile the CLI/native binaries. Python/Bash

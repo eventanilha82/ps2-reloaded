@@ -29,7 +29,10 @@ ausentes mantêm o critério correspondente pendente.
 A prioridade atual é avaliar a arquitetura gráfica da M6 antes de novas
 otimizações pontuais do compute. A alternativa em estudo reutiliza o GS por
 hardware do PCSX2 e preserva a execução AOT do PS2 Web Recomp; ainda não foi
-integrada nem medida. [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
+integrada nem medida em jogo. O proprietário autorizou priorizar a prova e
+substituir o backend se os critérios passarem. wgpu não foi demonstrado como
+um limite; a prioridade é reutilizar a implementação GS consolidada.
+[Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 Os alvos
 no Apple M4 são 2×/4× a 60 FPS e 8× próximo de 50 FPS no trecho de referência;
 são metas de comparação, ainda sem aceitação. Widescreen fica no radar para
@@ -45,8 +48,9 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    demais flags aritméticos e limites
    numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
    física, colisões, IA, animação e timing.
-2. **M6:** concluir a avaliação do backend gráfico e a decisão de arquitetura;
-   a primeira prova exige um GS isolado sem iniciar a CPU emulada do PCSX2.
+2. **M6:** conectar o GS/Metal isolado à execução AOT e concluir os critérios
+   de adoção. O primeiro gate de componente passou sem iniciar CPU guest:
+   [pixels e estado em 1×/2×/4×](evidence/gs-hardware-proof.json).
    Medir CPU/GPU/VU e frame time no caminho final, mantendo clocks.
    C34 não atingiu 60 FPS em 2× no trecho de GoW II medido, com falhas de áudio;
    [medições e limites do controle](performance.md#custo-da-filtragem-ampliada-c34).

@@ -18,6 +18,7 @@ and maintains audited general adaptations. [Credits and responsibilities](docs/e
 | Gitleaks 8.30.1 | MIT | Pre-push/CI scanner; [source](https://github.com/gitleaks/gitleaks/tree/v8.30.1) |
 | Rust crates | Per package | Direct/transitive dependencies pinned in [Cargo.lock](Cargo.lock) |
 | ps2autotests — unknownbrackets and contributors | ISC | Published FCR, DIV.S and SQRT.S observations used only by test oracles; [pinned revision](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [preserved notice](licenses/ps2autotests-ISC.txt) |
+| PCSX2 — PCSX2 Dev Team and contributors | GPL-3.0+ | Private GS/Metal 2.8.2 proof only: [pinned source](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [license](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/COPYING.GPLv3). Not integrated into current game runners or package. [Scope](docs/evidence/gs-hardware-proof.json) |
 
 [third_party/pins.toml](third_party/pins.toml) pins source/artifact identities.
 Bootstrap obtains ignored local checkouts; Cargo resolves the SDK by Git
