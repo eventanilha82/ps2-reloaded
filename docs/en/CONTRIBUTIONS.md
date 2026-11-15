@@ -39,6 +39,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C29 | GS descriptors | Compute texture/frame/Z formats once on CPU; same logical layout and decode, 13-format and 1–8× phase regression | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-format-descriptors.json) |
 | C30 | Decode coherence | Physical 8 KiB pages; uploads release only completely replaced pages, preserving sample planes with unaligned bases | [map](../../native/vram_pages.hpp), [evidence](../evidence/gpu-decode-pages.json) |
 | C31 | Local-copy capacity | Compact or physical frozen sources within reserved scratch; display history preserved | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-local-copy.json) |
+| C32 | Copy ordering | Final-writer election per field; proven direct path, checked resources/groups | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-copy-order.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
@@ -138,3 +139,17 @@ five capacity cases and 13 source formats at 1–8×, whole VRAM and a history g
 plus a negative control. [Evidence and limits](../evidence/gpu-local-copy.json).
 Status: draft with synthetic regression and integration verified. Isolate
 a specific in-game impact before upstream submission.
+
+## C32 — Draft for PS2 Web Recomp
+
+Target: `gpu/gpu.cpp` and WGSL copy kernels. Parallel execution does not
+define the final writer when different pixels reach the same field. Keep
+the direct path with a sufficient distinct-destination proof; otherwise,
+clear transient indices, elect the largest destination index per field,
+and apply only its frozen source. The preserved baseline reproduction
+differs in six of 13 formats on Metal 2×; `tests/gs_copy_order.cpp` checks
+the regression on the current implementation. The buffer is bounded to 32 MiB
+independently of scale. Buffer/group creation is checked, and failures
+cannot execute using the decode binding. [Evidence and limits](../evidence/gpu-copy-order.json).
+Status: synthetic regression and integration verified. Isolate a specific
+in-game impact before upstream submission.

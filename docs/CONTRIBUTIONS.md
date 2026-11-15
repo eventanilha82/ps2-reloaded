@@ -39,6 +39,7 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C29 | Descritores GS / GS descriptors | Cálculo único na CPU para textura/frame/Z; mesmo layout lógico e decode, regressão em 13 formatos e fases 1–8× | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência / evidence](evidence/gpu-format-descriptors.json) |
 | C30 | Coerência do decode | Páginas físicas de 8 KiB; upload só libera páginas completamente substituídas, preservando fases em bases não alinhadas | [mapa](../native/vram_pages.hpp), [evidência](evidence/gpu-decode-pages.json) |
 | C31 | Capacidade de cópia local | Origem congelada compacta ou física dentro do scratch reservado; histórico de display preservado | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência](evidence/gpu-local-copy.json) |
+| C32 | Ordem das cópias | Eleição da última escrita por campo; caminho direto provado, recursos e grupos verificados | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência](evidence/gpu-copy-order.json) |
 
 [Renderização](rendering.md), [áudio/cadência](audio-timing.md), [input](input.md)
 e [cards](memory-cards.md) explicam comportamento e tradeoffs. Regressões
@@ -141,3 +142,18 @@ origem em 1–8×, com sentinela do histórico e VRAM inteira, além de controle
 [Evidência e limites](evidence/gpu-local-copy.json).
 Estado: rascunho com regressão sintética e integração verificadas. Isolar
 impacto específico em jogo antes do envio upstream.
+
+## C32 — Rascunho para PS2 Web Recomp
+
+Destino: `gpu/gpu.cpp` e kernels de cópia WGSL. A execução paralela não
+define a última escrita quando pixels diferentes alcançam o mesmo campo.
+Manter o caminho direto com uma prova suficiente de destinos distintos;
+nos demais casos, limpar índices transitórios, eleger o maior índice de
+destino por campo e aplicar apenas sua origem congelada. A reprodução
+preservada da base diverge em seis de 13 formatos no Metal 2×;
+`tests/gs_copy_order.cpp` verifica a regressão na implementação atual.
+O buffer de até 32 MiB não depende da escala. Criação de buffers/grupos
+é verificada, e uma falha não permite executar com o binding de decode.
+[Evidência e limites](evidence/gpu-copy-order.json).
+Estado: regressão sintética e integração verificadas. Isolar impacto
+específico em jogo antes do envio upstream.

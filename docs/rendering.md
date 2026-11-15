@@ -108,9 +108,32 @@ sem aumentar a alocação ou alterar a normalização dos formatos.
 
 A regressão confere a VRAM inteira e uma sentinela do histórico em 1–8×, incluindo o
 retângulo máximo de 4095×4095, 13 formatos de origem, direções e wrap.
-A ordem de escritas diferentes que alcançam o mesmo destino permanece
-uma questão separada; a fixture não depende dessa ordem.
+A fixture C31 usa valores iguais nos destinos que colidem. A ordem entre
+escritas diferentes é tratada por C32.
 [Método e limites](evidence/gpu-local-copy.json).
+
+## Ordem das cópias locais
+
+C32 conserva o caminho direto quando prova que os campos de destino são
+distintos. A prova exige coordenadas sem wrap, largura em páginas compatível
+com o pitch e alcance inferior ao período físico de 512 páginas. Nos demais
+casos, uma passagem elege o maior índice de destino `y*w+x+1` por campo;
+apenas esse pixel escreve, em todas as fases. DIR continua selecionando a
+origem congelada. Isso reproduz o contrato do runtime CPU existente.
+
+O buffer transitório cresce sob demanda de 4 a 32 MiB, sem multiplicação
+pela escala. Cada cópia limpa seu domínio antes da eleição. Limites do
+adapter e falhas de criação são verificados; grupos antigos só são
+substituídos após criar os novos, e grupos pendentes não podem executar.
+Raster/decode e cópia usam grupos distintos com o mesmo slot 7, em
+[interfaces estáticas de entry points diferentes](https://www.w3.org/TR/WGSL/#resource-interface).
+O buffer de eleição não integra snapshots; seus valores nunca são reutilizados
+como estado entre cópias.
+
+Regressões conferem campos de 4/8/16/24/32 bits, índices vencedores mesmo com
+dados iguais, filas, crescimento de buffers e retorno ao decode/raster.
+Isso não define a proveniência necessária ao filtro de targets ampliados.
+[Contrato, controles e limites](evidence/gpu-copy-order.json).
 
 ## Agendamento do raster
 

@@ -28,6 +28,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | GPU descriptors | C29: one calculation per setup; 13 formats/decode and 1–8× phases checked on Metal; both game replays preserved, sustained FPS open |
 | Decode coherence | C30: physical pages and X/Y wrap; ten cases at 1–8×/decode on-off, native gates and both game replays preserved |
 | Copy capacity | C31: snapshots within reserved scratch; 144 Metal cases at 1–8× and both game replays, without changing cards or generated code |
+| Copy ordering | C32: 184 Metal copies at 1–8×, resource controls and return to decode, native gates and both game replays verified; cards and generated code preserved |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
 | CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
@@ -59,6 +60,7 @@ Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
 [C29 GS descriptors](../evidence/gpu-format-descriptors.json),
 [C30 page coherence](../evidence/gpu-decode-pages.json),
 [C31 copy capacity](../evidence/gpu-local-copy.json),
+[C32 copy ordering](../evidence/gpu-copy-order.json),
 [macOS package and C27 bootstrap](../evidence/macos-package.json),
 [GoW I state replay](../evidence/gow1-state-replay.json),
 [GoW I progression](../evidence/gow1-progression.json),
