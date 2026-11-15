@@ -206,6 +206,14 @@ inicializadas. Ao retirar `depth_less`, conservar o built-in `gl_FragDepth`
 sem a redeclaração simples que se torna uma saída de usuário. Os cálculos do
 GS permanecem iguais. [Reproduções sintéticas e primeiro boot AOT](evidence/gs-wgpu-aot.json).
 
+O envio principal→alfa mantém as máscaras, Z, AREF e barreiras da segunda
+passagem. Constantes PS têm buffers distintos: escrever outro AREF no mesmo
+buffer antes de submeter o encoder alteraria também a primeira passagem.
+Snapshots RT/DS são compartilhados, mas atualizados nas barreiras corretas,
+inclusive entre grupos sobrepostos. `no_color` omite o attachment de cor.
+Oráculos próprios/Metal e três controles com defeitos inseridos verificam
+esses contratos; ainda falta aceitar cenas e desempenho do jogo completo.
+
 Estado: **precisa de verificação em jogo e nos backends upstream**. O gate
 sintético contra Metal passa; o diferencial estrito de pontos HW/SW mantém
 18 diferenças. Isso não demonstra um defeito no hardware PS2 nem homologa

@@ -351,6 +351,169 @@ void fragment_depth_checks(GSDeviceWGPU& device)
     for (unsigned i = 0; i < candidate.size(); i++)
         compare(("fragment_depth_wgpu_vs_Metal_" + std::to_string(i)).c_str(), candidate[i], reference[i]);
 }
+void alpha_pass_checks(GSDeviceWGPU& device)
+{
+    const auto render = [&](GSDevice& backend) {
+        std::vector<std::vector<u32>> outputs;
+        for (unsigned scale : {1u, 2u, 4u}) {
+            const unsigned side = 16 * scale;
+            std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(side, side, GSTexture::Format::Color));
+            std::unique_ptr<GSTexture> depth(backend.CreateDepthStencil(side, side));
+            std::unique_ptr<GSTexture> copied(backend.CreateRenderTarget(side, side, GSTexture::Format::DepthColor));
+            for (unsigned a : {32u, 96u, 160u, 224u}) for (unsigned aref : {64u, 192u})
+                for (unsigned ztest : {1u, 2u, 3u}) for (unsigned main_write : {0u, 1u})
+                for (bool depth_only : {false, true}) {
+                    backend.ClearRenderTarget(target.get(), 0x80402010);
+                    backend.ClearDepth(depth.get(), 0.25f);
+                    const u32 color = (a << 24) | 0x00c060e0;
+                    auto vertices = triangle(color);
+                    for (auto& vertex : vertices) vertex.XYZ.Z = 0x80000000;
+                    const u16 indices[] = {0, 1, 2};
+                    auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+                    config.ds = depth.get(); config.depth.zwe = main_write;
+                    config.ps.atst = GSShader::PS_ATST::LEQUAL; config.cb_ps.FogColor_AREF.a = 128;
+                    config.colormask.key = 3;
+                    auto& second = config.alpha_second_pass;
+                    second.enable = true; second.ps = config.ps; second.ps.atst = GSShader::PS_ATST::GEQUAL;
+                    second.ps.no_color = depth_only;
+                    second.ps_aref = float(aref); second.colormask.key = 12;
+                    second.depth = config.depth; second.depth.ztst = ztest; second.depth.zwe = !main_write;
+                    backend.RenderHW(config);
+                    u32 expected = 0x80402010, expected_depth = 0x3e800000;
+                    if (a <= 128) {
+                        expected = (expected & 0xffff0000) | (color & 0xffff);
+                        if (main_write) expected_depth = 0x3f000000;
+                    }
+                    if (a >= aref && (ztest != 3 || expected_depth != 0x3f000000)) {
+                        if (!depth_only) expected = (expected & 0xffff) | (color & 0xffff0000);
+                        if (!main_write) expected_depth = 0x3f000000;
+                    }
+                    const std::string name = "alpha_pass_" + std::to_string(scale) + "x_a" + std::to_string(a) +
+                        "_ref" + std::to_string(aref) + "_ztst" + std::to_string(ztest) + "_zw" + std::to_string(main_write) +
+                        "_depth_only" + std::to_string(depth_only);
+                    outputs.push_back(read(backend, target.get()));
+                    compare((name + "_color_oracle").c_str(), outputs.back(), std::vector<u32>(side * side, expected));
+                    backend.CopyRect(depth.get(), copied.get(), depth->GetRect(), 0, 0);
+                    outputs.push_back(read(backend, copied.get()));
+                    compare((name + "_depth_oracle").c_str(), outputs.back(), std::vector<u32>(side * side, expected_depth));
+                }
+        }
+        for (unsigned scale : {1u, 2u, 4u}) for (bool full : {false, true}) for (bool main_feedback : {false, true}) {
+            const unsigned side = 16 * scale;
+            const unsigned boxes[2][4] = {{2, 2, 11, 11}, {full ? 6u : 12u, full ? 5u : 2u, full ? 14u : 15u, full ? 14u : 11u}};
+            constexpr unsigned colors[2][3] = {{192, 32, 64}, {64, 192, 32}};
+            constexpr unsigned corners[6][2] = {{0, 1}, {2, 1}, {0, 3}, {2, 1}, {2, 3}, {0, 3}};
+            std::array<GSVertex, 12> vertices{}; std::array<u16, 12> indices{};
+            for (unsigned n = 0; n < 2; n++) for (unsigned i = 0; i < 6; i++) {
+                auto& vertex = vertices[n * 6 + i];
+                vertex.XYZ.X = boxes[n][corners[i][0]] * 16;
+                vertex.XYZ.Y = boxes[n][corners[i][1]] * 16;
+                vertex.RGBAQ.R = colors[n][0]; vertex.RGBAQ.G = colors[n][1];
+                vertex.RGBAQ.B = colors[n][2]; vertex.RGBAQ.A = 64; vertex.RGBAQ.Q = 1.0f;
+                indices[n * 6 + i] = n * 6 + i;
+            }
+            std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(side, side, GSTexture::Format::Color));
+            backend.ClearRenderTarget(target.get(), 0x80604020);
+            auto config = configuration(target.get(), vertices.data(), indices.data(), vertices.size(), indices.size());
+            config.ps.blend_b = config.ps.blend_d = main_feedback;
+            config.ps.atst = GSShader::PS_ATST::LEQUAL; config.cb_ps.FogColor_AREF.a = 128;
+            config.require_one_barrier = main_feedback && !full; config.require_full_barrier = main_feedback && full;
+            std::vector<size_t> groups{2, 2}; std::vector<GSVector4i> bounds;
+            for (const auto& box : boxes) bounds.emplace_back(box[0] * scale, box[1] * scale, box[2] * scale, box[3] * scale);
+            config.drawlist = &groups; config.drawlist_bbox = &bounds;
+            auto& second = config.alpha_second_pass;
+            second.enable = true; second.ps = config.ps; second.ps.atst = GSShader::PS_ATST::GEQUAL;
+            second.ps.blend_b = second.ps.blend_d = 1; second.ps_aref = 32;
+            second.colormask = config.colormask; second.depth = config.depth;
+            second.require_one_barrier = !full; second.require_full_barrier = full;
+            backend.RenderHW(config);
+            std::vector<u32> expected(side * side, 0x80604020);
+            for (unsigned pass = 0; pass < 2; pass++) for (unsigned n = 0; n < 2; n++)
+                for (unsigned y = boxes[n][1] * scale; y < boxes[n][3] * scale; y++)
+                    for (unsigned x = boxes[n][0] * scale; x < boxes[n][2] * scale; x++) {
+                        auto& pixel = expected[y * side + x]; u32 value = 0x40000000;
+                        for (unsigned c = 0; c < 3; c++) {
+                            const unsigned channel = pass || main_feedback ?
+                                (colors[n][c] + ((pixel >> (8 * c)) & 255)) / 2 : colors[n][c];
+                            value |= channel << (8 * c);
+                        }
+                        pixel = value;
+                    }
+            outputs.push_back(read(backend, target.get()));
+            const std::string name = "alpha_feedback_" + std::to_string(scale) + "x_full" + std::to_string(full) +
+                "_main" + std::to_string(main_feedback);
+            compare(name.c_str(), outputs.back(), expected);
+        }
+        // Both passes sample depth. The second must see the first's Z write.
+        for (unsigned scale : {1u, 2u, 4u}) {
+            const unsigned side = 16 * scale;
+            std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(side, side, GSTexture::Format::Color));
+            std::unique_ptr<GSTexture> depth(backend.CreateDepthStencil(side, side));
+            backend.ClearRenderTarget(target.get(), 0x80402010); backend.ClearDepth(depth.get(), 0.25f);
+            auto vertices = triangle(0x80c060e0); const u16 indices[] = {0, 1, 2};
+            for (auto& vertex : vertices) vertex.XYZ.Z = 0x80000000;
+            auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+            config.ds = depth.get(); config.depth.zwe = 1; config.ps.ztst = 2;
+            config.require_one_barrier = true; config.colormask.key = 3;
+            auto& second = config.alpha_second_pass;
+            second.enable = true; second.ps = config.ps; second.ps.ztst = 3; second.ps_aref = 0;
+            second.colormask.key = 12; second.depth = config.depth; second.depth.zwe = 0;
+            second.require_one_barrier = true;
+            backend.RenderHW(config);
+            outputs.push_back(read(backend, target.get()));
+            compare("alpha_depth_feedback_order", outputs.back(), std::vector<u32>(side * side, 0x804060e0));
+        }
+        for (unsigned scale : {1u, 2u, 4u}) {
+            const unsigned side = 16 * scale;
+            for (bool color_target : {false, true}) for (bool alpha : {false, true}) for (unsigned a : {32u, 96u}) {
+                std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(side, side, GSTexture::Format::Color));
+                std::unique_ptr<GSTexture> depth(backend.CreateDepthStencil(side, side));
+                std::unique_ptr<GSTexture> copied(backend.CreateRenderTarget(side, side, GSTexture::Format::DepthColor));
+                backend.ClearRenderTarget(target.get(), 0x80402010); backend.ClearDepth(depth.get(), 0.25f);
+                auto vertices = triangle((a << 24) | 0x00c060e0); const u16 indices[] = {0, 1, 2};
+                for (auto& vertex : vertices) vertex.XYZ.Z = 0x80000000;
+                auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+                if (!color_target) config.rt = nullptr;
+                config.ds = depth.get(); config.depth.zwe = !alpha;
+                config.ps.no_color = 1; config.ps.atst = GSShader::PS_ATST::LEQUAL;
+                config.cb_ps.FogColor_AREF.a = 128;
+                auto& second = config.alpha_second_pass;
+                second.enable = alpha; second.ps = config.ps; second.ps.atst = GSShader::PS_ATST::GEQUAL;
+                second.ps_aref = 64; second.colormask = config.colormask;
+                second.depth = config.depth; second.depth.zwe = 1;
+                backend.RenderHW(config);
+                outputs.push_back(read(backend, target.get()));
+                compare("depth_only_preserves_color", outputs.back(), std::vector<u32>(side * side, 0x80402010));
+                backend.CopyRect(depth.get(), copied.get(), depth->GetRect(), 0, 0);
+                outputs.push_back(read(backend, copied.get()));
+                compare("depth_only_Z_oracle", outputs.back(), std::vector<u32>(side * side,
+                    !alpha || a >= 64 ? 0x3f000000 : 0x3e800000));
+            }
+            std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(side, side, GSTexture::Format::Color));
+            auto vertices = triangle(0x60c060e0); const u16 indices[] = {0, 1, 2};
+            auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+            auto& second = config.alpha_second_pass;
+            second.enable = true; second.ps = config.ps; second.ps.no_color = 1;
+            second.colormask = config.colormask; second.depth = config.depth;
+            backend.RenderHW(config);
+            outputs.push_back(read(backend, target.get()));
+            compare("alpha_without_writable_attachment_is_inert", outputs.back(), std::vector<u32>(side * side, 0x60c060e0));
+        }
+        return outputs;
+    };
+    const auto candidate = render(device);
+    auto keep_candidate = std::move(g_gs_device);
+    const ScopedGuard restore([&] {
+        if (g_gs_device) { g_gs_device->Destroy(); g_gs_device.reset(); }
+        g_gs_device = std::move(keep_candidate);
+    });
+    g_gs_device.reset(MakeGSDeviceMTL());
+    if (!g_gs_device || !g_gs_device->Create(GSVSyncMode::Disabled, false))
+        throw std::runtime_error("alpha-pass upstream Metal device failed");
+    const auto reference = render(*g_gs_device);
+    for (unsigned i = 0; i < candidate.size(); i++)
+        compare(("alpha_pass_wgpu_vs_Metal_" + std::to_string(i)).c_str(), candidate[i], reference[i]);
+}
 void depth_copy_checks(GSDeviceWGPU& device)
 {
     std::unique_ptr<GSTexture> depth(device.CreateDepthStencil(16, 16));
@@ -725,6 +888,7 @@ int main(int argc, char** argv)
         frontend_checks(device);
         aem_checks(device);
         fragment_depth_checks(device);
+        alpha_pass_checks(device);
         expanded_frontend_checks(device, strict_sw_points);
         display_checks(device);
         device.Wait();

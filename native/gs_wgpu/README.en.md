@@ -70,6 +70,13 @@ access through a temporary vector and the `gl_FragDepth` built-in without a
 redeclaration. Original arithmetic is preserved. Fixtures check AEM and
 fragment depth against independent expectations and original Metal.
 
+Draw submission runs the main and alpha second pass in GS order, sharing
+geometry and textures. Each pass retains its selectors, color mask, depth,
+alpha reference and barriers. Separate constant buffers prevent the second
+AREF from replacing the first before submission. Feedback copies follow
+writes between passes and groups. A `no_color` pass uses only the depth
+attachment. When `no_color` is set and DS is absent, no draw is submitted.
+
 `PS2_RELOADED_GS_WGPU_TESTS=ON` adds macOS fixture
 `ps2_reloaded_gs_wgpu_checks`, requiring test-service target
 `ps2_reloaded_gs_test_host`. Arguments, in order: adapted TFX path,
@@ -86,9 +93,9 @@ still fails on 18 pixels and returns a nonzero exit code.
 The implementation is partial and rejects missing operations explicitly.
 EXTBUF/YUV and several converters have code but have not received acceptance.
 Comparisons cover a finite Metal/M4 subset. The private GoW II AOT integration
-completed 120 headless boot frames; a longer run stopped at the unimplemented
-alpha second pass. This does not validate menus, gameplay, scene quality or
-FPS. Full bootstrap, presentation, audio, product integration and Windows/Linux
+completed 240 headless boot frames; a longer run stopped at frame 244 on an
+unsupported depth texture source. This does not validate menus, gameplay,
+scene quality or FPS. Full bootstrap, presentation, audio, product integration and Windows/Linux
 remain pending. [Component](../../docs/evidence/gs-wgpu-assessment.json) and
 [AOT, GLSL regressions and limits](../../docs/evidence/gs-wgpu-aot.json).
 

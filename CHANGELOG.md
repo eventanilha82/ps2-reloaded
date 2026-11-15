@@ -12,8 +12,10 @@
   Build Rust/CMake do componente a partir da fonte original verificada,
   com pré-requisitos locais fixados e cache supervisionado. AEM e saída de
   profundidade GLSL normalizados para Naga, sem mudar os cálculos do GS.
-  Boot AOT privado de GoW II até 120 frames; segunda passagem de alfa,
-  integração de produto, gameplay, apresentação e FPS permanecem pendentes.
+  Segunda passagem de alfa com AREF, máscaras, Z e feedback próprios;
+  `no_color` preserva a cor, inclusive sem target de cor. Boot AOT privado
+  de GoW II até 240 frames; leitura de texturas de profundidade, integração
+  de produto, gameplay, apresentação e FPS permanecem pendentes.
 - **Integração:** CLI Rust com SDK fixado; GoW I e II na mesma base PS2 Web
   Recomp → wgpu → Metal, com builds AOT, receipts e saves separados.
 - **Gráficos:** AA1 geral, composição dos dois circuitos PCRTC, sampler com

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-11-15",
-  "status": "experimental_GoW_II_AOT_boot_120_frames; longer_boot_stops_at_unimplemented_alpha_second_pass",
+  "status": "experimental_GoW_II_AOT_boot_240_frames; longer_boot_stops_at_frame244_depth_texture_source",
   "host": "macOS ARM64 / Apple M4",
   "component": "native/gs_wgpu",
   "shader_provenance": "native/gs_wgpu/provenance.json",
@@ -59,34 +59,34 @@
     "exit_code": 0,
     "timed_out": false,
     "reaped": true,
-    "elapsed": 6.646858000000066,
+    "elapsed": 6.90101266700367,
     "explicit_stop": true,
-    "binary_sha256": "bf00dc74835d8e5d77837192855c745d0f25aa4153a1bb4919073668b8a36616",
-    "log_sha256": "b86b9812e6f7f074d05d2f3ce039eb9e0b1e560aa0100358b7819a5db468377c",
-    "cases": 1320,
+    "binary_sha256": "e0a4046be86b48fd4ddbc061e19e488d471adab346edfa46f70eebf121233d25",
+    "log_sha256": "812e90842220735868612f027b97f4c10c99ffc70b3e298e9432db63438b9d96",
+    "cases": 3246,
     "summary": [
-      2274635,
+      5727311,
       0,
-      227,
-      87,
-      50
+      881,
+      129,
+      75
     ]
   },
   "strict_HW_SW_points": {
     "exit_code": 1,
     "timed_out": false,
     "reaped": true,
-    "elapsed": 6.613404499999888,
+    "elapsed": 7.92228608399455,
     "explicit_stop": true,
-    "binary_sha256": "bf00dc74835d8e5d77837192855c745d0f25aa4153a1bb4919073668b8a36616",
-    "log_sha256": "7de36bcf23deaf23b1e53020867d8d9900b309381c76c90a054d7e65f2438fa9",
-    "cases": 1321,
+    "binary_sha256": "e0a4046be86b48fd4ddbc061e19e488d471adab346edfa46f70eebf121233d25",
+    "log_sha256": "163af902dd2c7c1e817d8b25abe5919647f5d49df4f97e389effce91cdac4640",
+    "cases": 3247,
     "summary": [
-      2278732,
+      5731408,
       18,
-      227,
-      87,
-      50
+      881,
+      129,
+      75
     ],
     "status": "FAIL, 18 previously known fractional point differences retained"
   },
@@ -94,18 +94,18 @@
     "exit_code": 0,
     "timed_out": false,
     "reaped": true,
-    "elapsed": 0.7384015000061481,
-    "requested_frames": 120,
+    "elapsed": 0.8457349579985021,
+    "requested_frames": 240,
     "explicit_stops": [
       "[GS/wgpu] AOT headless bridge ready, scale=1, original GS, guest CPU=WebRecomp AOT",
       "[ee] halted: frame limit reached",
-      "[GS/wgpu] frames=120 qwords=39457 primitives=328 draws=13 copies=0 pipelines=6 host_errors=0",
-      "[GS/wgpu] frames=120 qwords=39457 primitives=344 draws=13 copies=0 pipelines=6 host_errors=0",
+      "[GS/wgpu] frames=240 qwords=62840 primitives=3347 draws=117 copies=0 pipelines=6 host_errors=0",
+      "[GS/wgpu] frames=240 qwords=62840 primitives=4435 draws=118 copies=0 pipelines=7 host_errors=0",
       "EXPLICIT_STOP: AOT GS/wgpu returned result=0"
     ],
     "frame_limit_reached": true,
-    "runner_sha256": "57442543a37e0d9b071949c2fb9aa040b08e18d58a4f7b810616e0b9a0a9ea00",
-    "log_sha256": "16b418feb80ab9d3ef960cf81647f6522b573394d183a5576a3a9e948142738d",
+    "runner_sha256": "45b97986f13fec1e789bda62f3fd27ba29f5915ad4e43ce0ff5b481fd0a93ab8",
+    "log_sha256": "167af5d3d988b92859bc62023223e9360f064e60df01e600d17151c9988efc35",
     "original_card_unchanged": true,
     "game_AOT_reused": true,
     "visible_window": false,
@@ -115,16 +115,15 @@
     "exit_code": 2,
     "timed_out": false,
     "reaped": true,
-    "elapsed": 1.387270917002752,
+    "elapsed": 0.7788226660049986,
     "requested_frames": 1800,
     "explicit_stops": [
       "[GS/wgpu] AOT headless bridge ready, scale=1, original GS, guest CPU=WebRecomp AOT",
-      "[GS/wgpu] unimplemented_flags alpha_pass=1 blend_pass=0 date=0 date_one=0 destination_alpha=0",
-      "EXPLICIT_STOP: AOT GS/wgpu exception: GSDeviceWGPU unimplemented: second pass or stencil DATE"
+      "EXPLICIT_STOP: AOT GS/wgpu exception at frame=244: GSDeviceWGPU unimplemented: depth texture source"
     ],
     "frame_limit_reached": false,
-    "runner_sha256": "57442543a37e0d9b071949c2fb9aa040b08e18d58a4f7b810616e0b9a0a9ea00",
-    "log_sha256": "06486cc34a33eb01aa0e83328e65b2e5190ad6cd5e613b24d104a846d14a309a",
+    "runner_sha256": "45b97986f13fec1e789bda62f3fd27ba29f5915ad4e43ce0ff5b481fd0a93ab8",
+    "log_sha256": "a785d8659030a62fc8592afb2dbffa877459d56ef2ecb2064513f48659c491f2",
     "original_card_unchanged": true,
     "game_AOT_reused": true,
     "visible_window": false,
@@ -132,30 +131,126 @@
   },
   "validation_limits": [
     "Finite shader subset: STQ uses Q=1 and a constant coordinate; the mixed bilinear case uses equal half weights; depth values are exactly 0.125, 0.5 and 0.75. This is not a depth-rounding-boundary proof.",
-    "The longer boot requested 1800 frames but stopped before the limit. alpha_second_pass.enable=1; blend_multi_pass/date/date_one=0; destination_alpha=Off.",
+    "The longer boot requested 1800 frames, then explicitly stopped at EE frame244 on an unsupported depth texture source. 240 frames completed in a separate process with the same frozen runner.",
     "No menu/gameplay, scene fidelity, campaign, FPS, real audio, presentation/window lifecycle or Windows/Linux acceptance from these headless runs.",
     "Generic AOT bridge and build wiring remain private/experimental; normal products still use the existing WebRecomp GS. Commercial inputs, AOT objects, cards and raw game diagnostics stay ignored."
   ],
-  "next_requirement": "Implement the original GS alpha-second-pass contract and its ordering/barriers, then rerun actual AOT stops before scene/performance/lifecycle acceptance.",
+  "next_requirement": "Implement the original GS depth texture source contract, then rerun actual AOT stops before scene/performance/lifecycle acceptance.",
+  "alpha_pass": {
+    "order": "Original GS main draw, then alpha second pass; no recursive RenderHW invocation.",
+    "mechanism": [
+      "Geometry, texture bindings and snapshots shared; second PS, color mask, depth state, AREF and one/full-barrier flags taken from the upstream AlphaPass structure.",
+      "Separate PS constant buffers preserve both AREF values until command encoder submission.",
+      "RT/DS feedback includes both passes and refreshes after main-pass writes or between ordered overlapping groups.",
+      "PS no_color omits the color attachment. Depth-only input may omit RT and uses DS extent/scissor; a pass with no writable attachment is inert.",
+      "Validate both pass contracts and pipelines before clears/draws. Unsupported ROV, stencil DATE, blend multi-pass and other partial operations still fail explicitly."
+    ],
+    "synthetic_draw_configurations": 330,
+    "coverage": "Own inputs at 1x/2x/4x: main/alpha tests, AREF, color masks, depth tests/writes, alpha depth-only, RT absent, inert pass, one/full RT feedback with overlap, DS feedback ordering. Independent color/depth expectations and original Metal.",
+    "limitations": "Finite constant-color, axis-aligned and exactly represented depth subset. Not exhaustive floating-point, geometry or GS feature coverage.",
+    "old_failure_reproductions": {
+      "alpha": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 2.9007857499964302,
+        "explicit_stop": false,
+        "binary_sha256": "ffab3112899066ebbb72a23dc2d9b607f639fb3c64a071adfe9ae8163b4e8d62",
+        "log_sha256": "84fef208b989a6263f094dea11c51c5bfebfae664d44fc58539b4a693e251112",
+        "cases": 522,
+        "summary": null
+      },
+      "depth_only_alpha": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 1.5146582080051303,
+        "explicit_stop": false,
+        "binary_sha256": "57d1d45acbac63510d039c38150b1ecc0a09fd9c804fcbabaf853dce310d40c8",
+        "log_sha256": "b0162700abe598f3da1a06ba8495c38d69419788f4907bd1ac9e841d8f1546af",
+        "cases": 524,
+        "summary": null
+      }
+    },
+    "negative_controls": {
+      "aref": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 7.049594750002143,
+        "explicit_stop": true,
+        "binary_sha256": "510a9610729d13239213c404f26eb3457dd4302f28c94b2ba41d34120bdda7c4",
+        "log_sha256": "dfe59751603e9573d549a55c845d348853a6897d80a555d2615ce91d0a5ad455",
+        "cases": 3246,
+        "summary": [
+          5727311,
+          406476,
+          881,
+          129,
+          75
+        ],
+        "status": "expected_failure_detected",
+        "mutations": "One exact change in a private adapter copy; product and public source unchanged."
+      },
+      "one-barrier": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 9.60187600000063,
+        "explicit_stop": true,
+        "binary_sha256": "6333642f39ce61c5f8105d59749bbe16054cb4a1b532dbeb76bb0ad7356d6db2",
+        "log_sha256": "36b8ed46bb6e6aed4abf5a380f10046cc4640140c94adab51cbddd23341e2802",
+        "cases": 3246,
+        "summary": [
+          5727311,
+          19824,
+          881,
+          120,
+          75
+        ],
+        "status": "expected_failure_detected",
+        "mutations": "One exact change in a private adapter copy; product and public source unchanged."
+      },
+      "full-barrier": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 9.552310291997856,
+        "explicit_stop": true,
+        "binary_sha256": "a6ce3181e0c4a6674eb997d6d6a60f8a578224c60d7498e1522492f0543e7aac",
+        "log_sha256": "8fd705b0c14e8a0531470786e92a1563b971c708d73f8a198b1f5a6d01dc6740",
+        "cases": 3246,
+        "summary": [
+          5727311,
+          10332,
+          881,
+          117,
+          75
+        ],
+        "status": "expected_failure_detected",
+        "mutations": "One exact change in a private adapter copy; product and public source unchanged."
+      }
+    }
+  },
   "project_checks": {
-    "scripts/check.sh": {
+    "project": {
       "mode": "project",
       "exit_code": 0,
       "timed_out": false,
       "reaped": true,
-      "elapsed": 16.37732712500292,
-      "log_sha256": "3706b50f3af3ce4c5a864e1244bfd7d7eb212d3ab8f699f3425243d694119aa7"
+      "elapsed": 16.22643954200612,
+      "log_sha256": "502597d7c34f30e548a0e4b212973e5ab4041d59a94f8d72c9d2f38797859d1f"
     },
     "repository": {
       "mode": "repository",
       "exit_code": 0,
       "timed_out": false,
       "reaped": true,
-      "elapsed": 0.1317257080008858,
+      "elapsed": 0.08228316700842697,
       "log_sha256": "cdc6f2f0af1e124e4304df8b341a0bc7e3644ec0a8dedb2b69c148b85826eddd"
     },
     "SDK_profile": "Same 6 baseline errors and 2 warnings; no new errors or waivers. Root AGENTS.md defines the native CLI phase; generic Win32/GUI template checks do not validate this platform.",
     "SDK_baseline_and_candidate_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119"
   },
-  "independent_review": "Code and final PT/EN/evidence review approved; no remaining P1/P2 in this shader scope. The alpha-second-pass implementation is separate and pending."
+  "independent_review": "Final code, receipts, three deliberate-defect controls and PT/EN documentation approved; no remaining P1/P2 in this alpha/depth-only scope. Depth texture sources and full-game acceptance remain open."
 }
