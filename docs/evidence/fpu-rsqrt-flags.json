@@ -271,5 +271,196 @@
     "result": "approved",
     "open_findings": 0,
     "scope": "Frozen fixture/provenance,47cells,all-byte reference differences,helper aliases/FCR31,normal/integrated checks,game-load/card evidence and PT/EN docs. Manifest hash label clarified."
+  },
+  "native_numeric_observation": {
+    "date": "2026-11-15",
+    "status": "FAILED numerical gate; execution and observation completed",
+    "kind": "Private synthetic MIPS program through the actual compiler/runtime, separate from the flag-only C25 gate",
+    "host": "macOS ARM64",
+    "published_source_rows": 39,
+    "distinct_raw_operand_pairs": 34,
+    "observed_case_slots": 125,
+    "forms": {
+      "plain_distinct_or_aliased_destination": 117,
+      "taken_branch_delay_slots": 6,
+      "four_iteration_loops": 2
+    },
+    "mailbox_bytes": 2064,
+    "generator": {
+      "private_file": ".work/m5-rsqrt-numeric/2026-11-15/run-1794751124554465000/probe.py",
+      "sha256": "36552a3322e7a3c83f285d657daaa5947727c5dee836990a1d8171ad8f621140"
+    },
+    "elf_sha256": "7f088548bb59954dca3343cece5fb1042355c1d30881a0f9609ce3001ca960b5",
+    "iso_sha256": "6afa5a542eb627bfb1b7384fdd14fab97b2d999e454250175f65cb407cb2757e",
+    "runner_sha256": "6caacf9d6d2bc6e3a3c65325d69998d5c2c329da9ea063e74de8abf884a4b470",
+    "source_revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "oracle_derivation": {
+      "upstream_revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+      "source_sha256": "7a0c37bb36ad9cbc31f291b59c023055b242cc508ba9ce9f29503c3c36486459",
+      "inputs_sha256": "30ea059b35a90fb81db40a9b31a2f244c4e65128d7c6fa61589db0fbcdc30084",
+      "expected_sha256": "05c7a222722b05c894c2ba84c44ebb6afaa4708ea94515055364d4cf1403b6f6",
+      "source_rows": 39,
+      "distinct_raw_pairs": 34,
+      "all_private_values_match_pinned_expected": true,
+      "method": "Parse hex observations and published constant operands; no arithmetic model used"
+    },
+    "runtime_include_sha256": {
+      "fpu.hpp": "f24cf99ef9e994dbab36f6f33dda272d2931c51bccc8454935bfb28f4bc1f9b3",
+      "generated.hpp": "49b64d28d7244bf75108ca5cdc2abdd885a65f2117cc118b894ae94245369636"
+    },
+    "numeric_gate_passed": false,
+    "diagnostic_exit": 2,
+    "mismatching_slots": 14,
+    "mismatches": [
+      {
+        "case": "rsqrt-19-fd3-plain",
+        "vector": 19,
+        "actual": "3E4CCCCC",
+        "expected": "3E4CCCCD",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-19-fd1-plain",
+        "vector": 19,
+        "actual": "3E4CCCCC",
+        "expected": "3E4CCCCD",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-19-fd2-plain",
+        "vector": 19,
+        "actual": "3E4CCCCC",
+        "expected": "3E4CCCCD",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-30-fd3-plain",
+        "vector": 30,
+        "actual": "1F7FFFFF",
+        "expected": "1F800000",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-30-fd1-plain",
+        "vector": 30,
+        "actual": "1F7FFFFF",
+        "expected": "1F800000",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-30-fd2-plain",
+        "vector": 30,
+        "actual": "1F7FFFFF",
+        "expected": "1F800000",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-19-fd3-delay",
+        "vector": 19,
+        "actual": "3E4CCCCC",
+        "expected": "3E4CCCCD",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-19-fd1-delay",
+        "vector": 19,
+        "actual": "3E4CCCCC",
+        "expected": "3E4CCCCD",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-19-fd2-delay",
+        "vector": 19,
+        "actual": "3E4CCCCC",
+        "expected": "3E4CCCCD",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-19-fd3-loop",
+        "vector": 19,
+        "actual": "3E4CCCCC",
+        "expected": "3E4CCCCD",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-30-fd3-delay",
+        "vector": 30,
+        "actual": "1F7FFFFF",
+        "expected": "1F800000",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-30-fd1-delay",
+        "vector": 30,
+        "actual": "1F7FFFFF",
+        "expected": "1F800000",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-30-fd2-delay",
+        "vector": 30,
+        "actual": "1F7FFFFF",
+        "expected": "1F800000",
+        "fcr31_observed_only": "01000061"
+      },
+      {
+        "case": "rsqrt-30-fd3-loop",
+        "vector": 30,
+        "actual": "1F7FFFFF",
+        "expected": "1F800000",
+        "fcr31_observed_only": "01000061"
+      }
+    ],
+    "loop_counters": [
+      {
+        "case": "rsqrt-19-fd3-loop",
+        "final_counter": 0,
+        "initial_counter": 4
+      },
+      {
+        "case": "rsqrt-30-fd3-loop",
+        "final_counter": 0,
+        "initial_counter": 4
+      }
+    ],
+    "generated_rsqrt_helper_call_sites": 125,
+    "stop": "[ee] stopped after 2 frames, 11796483 cycles: frame limit reached",
+    "mailbox_sha256": "36bb20c039414affd0834bd0380629de21b1dc6a2d49149bd495e0c958f40009",
+    "result": {
+      "private_file": ".work/m5-rsqrt-numeric/2026-11-15/run-1794751124554465000/result.json",
+      "sha256": "9a7455ed1b0860b4c1a4fc62ff45f0c0a62b710260dc5adc5afcb8fe289f830b"
+    },
+    "native_log": {
+      "private_file": ".work/m5-rsqrt-numeric/2026-11-15/run-1794751124554465000/project/.work/ps2recomp/logs/eeprobe-1794751131904964000.log",
+      "sha256": "fd3ca3cb4bc227f9f8c95b08bbc4e326d8e7174cf0a1e6e5abd07fa6d3f0bcae"
+    },
+    "preservation": [
+      {
+        "game": "gow1",
+        "runner_sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+        "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "aot_sources_and_objects": 274,
+        "unchanged": true
+      },
+      {
+        "game": "gow2",
+        "runner_sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "aot_sources_and_objects": 314,
+        "unchanged": true
+      }
+    ],
+    "limits": [
+      "Thirty-nine published rows include duplicates; they contain 34 distinct raw operand pairs.",
+      "Aliases, branch delays and loops project instruction semantics; these variants were not run on physical PS2.",
+      "FCR31 values in mismatch rows are observations, not an independent status oracle in this program.",
+      "This is a private diagnostic, not an additional maintained passing regression gate. No numeric implementation changed or alternative was promoted.",
+      "All numerical mismatches are failures. Completed execution, preserved canaries and loop-counter checks do not make the numerical gate pass.",
+      "No claim about complete FPU accuracy, game behavior or timing; the separate 47-case C25 flag regression retains its recorded scope."
+    ],
+    "mismatching_source_row_indices_zero_based": [
+      19,
+      30
+    ]
   }
 }
