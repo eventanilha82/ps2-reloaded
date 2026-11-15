@@ -15,6 +15,8 @@
   regressões de VRAM e decode em 13 formatos e fases de 1–8×.
 - **Cache GS:** marcação e invalidação por páginas físicas preservam
   subpixels em uploads, cópias e consultas com bases não alinhadas.
+- **Cópias GS:** snapshots limitados à área reservada preservam o histórico
+  de display em transferências grandes; formatos e fases de 1–8× verificados.
 - **Áudio e cadência:** mixer com intermediários largos, transporte PCM SPSC,
   prefill/drenagem, consumidor GS separado da UI e disponibilidade AppKit
   controlando novas aquisições de apresentação no macOS.

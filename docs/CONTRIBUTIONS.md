@@ -38,6 +38,7 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C28 | Raster GPU / GPU raster | Bins 16×16 divididos em quatro grupos 8×8; mesma ordem por pixel, validação de VRAM/subpixels e perfil medido | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência / evidence](evidence/gpu-raster-scheduling.json) |
 | C29 | Descritores GS / GS descriptors | Cálculo único na CPU para textura/frame/Z; mesmo layout lógico e decode, regressão em 13 formatos e fases 1–8× | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência / evidence](evidence/gpu-format-descriptors.json) |
 | C30 | Coerência do decode | Páginas físicas de 8 KiB; upload só libera páginas completamente substituídas, preservando fases em bases não alinhadas | [mapa](../native/vram_pages.hpp), [evidência](evidence/gpu-decode-pages.json) |
+| C31 | Capacidade de cópia local | Origem congelada compacta ou física dentro do scratch reservado; histórico de display preservado | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência](evidence/gpu-local-copy.json) |
 
 [Renderização](rendering.md), [áudio/cadência](audio-timing.md), [input](input.md)
 e [cards](memory-cards.md) explicam comportamento e tradeoffs. Regressões
@@ -126,4 +127,17 @@ e verifica dez cenários na VRAM inteira em 1–8×, incluindo wrap X/Y,
 lacunas e controles positivos, com decode ligado e desligado.
 [Evidência e limites](evidence/gpu-decode-pages.json).
 Estado: rascunho com regressão sintética e integração verificadas; isolar
+impacto específico em jogo antes do envio upstream.
+
+## C31 — Rascunho para PS2 Web Recomp
+
+Destino: `gpu/gpu.cpp` e kernels `copy_read`/`copy_write` nos shaders
+comum/AA1. Cópias acima de 1.048.576 pixels podem sobrescrever o histórico
+de display ou exceder o scratch. Conservar o snapshot compacto até esse
+limite e congelar a VRAM física para cópias maiores; a escrita extrai os
+campos normalizados do formato. A alocação permanece igual. A fixture
+reproduz a corrupção e confere cinco casos de capacidade e 13 formatos de
+origem em 1–8×, com sentinela do histórico e VRAM inteira, além de controle negativo.
+[Evidência e limites](evidence/gpu-local-copy.json).
+Estado: rascunho com regressão sintética e integração verificadas. Isolar
 impacto específico em jogo antes do envio upstream.

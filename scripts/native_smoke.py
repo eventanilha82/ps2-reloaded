@@ -69,7 +69,8 @@ def main():
         refused = subprocess.run([*cli, "run", "smoke", "--headless", "--frames", "2", "--scale", "2"],
                                  env=environment, capture_output=True, text=True, timeout=15)
         if refused.returncode == 0 or "needs refresh-runtime" not in refused.stderr:
-            raise RuntimeError("Legacy scaled runner was not refused before launch")
+            raise RuntimeError(f"Legacy scaled runner was not refused before launch: "
+                               f"exit {refused.returncode}; {refused.stderr[-1200:]}")
         if set((project / ".work/ps2recomp/logs").glob("smoke-*.log")) != existing_logs:
             raise RuntimeError("Legacy scale refusal started a runner")
     finally:

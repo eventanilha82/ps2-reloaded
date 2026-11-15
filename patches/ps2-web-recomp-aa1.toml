@@ -309,7 +309,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "1e36acfdce3f0c99a457ad5dd745fef6b4de179e2d76bb758e147014b3d5d3b6"
+after_sha256 = "025c7618892f3f18eaa628bc255e5dcae8117609525eebfa028e04578e1b433a"
 
 [[files.edits]]
 before = '''
@@ -825,10 +825,64 @@ after = '''    for (const auto ys : ps2::host::vram_pages::wrapped(static_cast<s
             if (xs.lo < xs.hi && ys.lo < ys.hi)
                 mark_rendered(pages(static_cast<std::uint32_t>(buf >> 32) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 48) & 0x3Fu, static_cast<std::uint32_t>(buf >> 56) & 0x3Fu,
                                     static_cast<int>(xs.lo), static_cast<int>(ys.lo), static_cast<int>(xs.hi - 1), static_cast<int>(ys.hi - 1)));'''
+
+[[files.edits]]
+before = '''void local_copy(const State &s) {
+    flush_all();
+    const std::uint64_t buf = s.bitbltbuf, pos = s.trxpos, reg = s.trxreg;
+    const std::uint32_t w = static_cast<std::uint32_t>(reg) & 0xFFFu, h = static_cast<std::uint32_t>(reg >> 32) & 0xFFFu;
+    if (!w || !h) return;
+    for (const auto ys : ps2::host::vram_pages::wrapped(static_cast<std::uint32_t>(pos >> 48), h))
+        for (const auto xs : ps2::host::vram_pages::wrapped(static_cast<std::uint32_t>(pos >> 32), w))
+            if (xs.lo < xs.hi && ys.lo < ys.hi)
+                mark_rendered(pages(static_cast<std::uint32_t>(buf >> 32) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 48) & 0x3Fu, static_cast<std::uint32_t>(buf >> 56) & 0x3Fu,
+                                    static_cast<int>(xs.lo), static_cast<int>(ys.lo), static_cast<int>(xs.hi - 1), static_cast<int>(ys.hi - 1)));
+    const std::uint32_t read = push_params({static_cast<std::uint32_t>(buf) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 16) & 0x3Fu, static_cast<std::uint32_t>(buf >> 24) & 0x3Fu,
+                                            static_cast<std::uint32_t>(pos) & 0x7FFu, static_cast<std::uint32_t>(pos >> 16) & 0x7FFu, w, h});
+    const std::uint32_t write = push_params({static_cast<std::uint32_t>(buf >> 32) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 48) & 0x3Fu, static_cast<std::uint32_t>(buf >> 56) & 0x3Fu,
+                                             static_cast<std::uint32_t>(pos >> 32) & 0x7FFu, static_cast<std::uint32_t>(pos >> 48) & 0x7FFu, w, h,
+                                             static_cast<std::uint32_t>(pos >> 59) & 3u});
+    dispatch_linear(kCopyRead, w * h * g_scale * g_scale, read);
+    dispatch_linear(kCopyWrite, w * h * g_scale * g_scale, write);
+}
+
+'''
+after = '''void local_copy(const State &s) {
+    flush_all();
+    const std::uint64_t buf = s.bitbltbuf, pos = s.trxpos, reg = s.trxreg;
+    const std::uint32_t w = static_cast<std::uint32_t>(reg) & 0xFFFu, h = static_cast<std::uint32_t>(reg >> 32) & 0xFFFu;
+    if (!w || !h) return;
+    for (const auto ys : ps2::host::vram_pages::wrapped(static_cast<std::uint32_t>(pos >> 48), h))
+        for (const auto xs : ps2::host::vram_pages::wrapped(static_cast<std::uint32_t>(pos >> 32), w))
+            if (xs.lo < xs.hi && ys.lo < ys.hi)
+                mark_rendered(pages(static_cast<std::uint32_t>(buf >> 32) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 48) & 0x3Fu, static_cast<std::uint32_t>(buf >> 56) & 0x3Fu,
+                                    static_cast<int>(xs.lo), static_cast<int>(ys.lo), static_cast<int>(xs.hi - 1), static_cast<int>(ys.hi - 1)));
+    const std::uint64_t pixels = static_cast<std::uint64_t>(w) * h;
+    const std::uint32_t samples = g_scale * g_scale;
+    // TRXREG is 12 bits per axis. Even the largest supported scaled copy
+    // fits a u32 dispatch, while its source snapshot must stay in copy space.
+    static_assert(0xFFFull * 0xFFF * ps2::host::scale::maximum * ps2::host::scale::maximum <= UINT32_MAX);
+    const std::uint32_t writes = static_cast<std::uint32_t>(pixels * samples);
+    const bool full = pixels > g_copy_words / samples;
+    const std::uint32_t reads = full ? g_copy_words : writes;
+    const std::uint32_t sbp = static_cast<std::uint32_t>(buf) & 0x3FFFu;
+    const std::uint32_t sbw = static_cast<std::uint32_t>(buf >> 16) & 0x3Fu;
+    const std::uint32_t spsm = static_cast<std::uint32_t>(buf >> 24) & 0x3Fu;
+    const std::uint32_t ssax = static_cast<std::uint32_t>(pos) & 0x7FFu;
+    const std::uint32_t ssay = static_cast<std::uint32_t>(pos >> 16) & 0x7FFu;
+    const std::uint32_t read = push_params({sbp, sbw, spsm, ssax, ssay, w, h, full ? 1u : 0u, reads});
+    const std::uint32_t write = push_params({static_cast<std::uint32_t>(buf >> 32) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 48) & 0x3Fu, static_cast<std::uint32_t>(buf >> 56) & 0x3Fu,
+                                             static_cast<std::uint32_t>(pos >> 32) & 0x7FFu, static_cast<std::uint32_t>(pos >> 48) & 0x7FFu, w, h,
+                                             static_cast<std::uint32_t>(pos >> 59) & 3u, sbp, sbw, spsm, ssax, ssay, full ? 1u : 0u});
+    dispatch_linear(kCopyRead, reads, read);
+    dispatch_linear(kCopyWrite, writes, write);
+}
+
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "6785d2105c42fa661f49091aef0d74a78a15847071c6f839cbbdf7fac1935902"
+after_sha256 = "bbba4243e90883edf15916cfaa01ddf38c42ebeb3251eaec54dec2eaebf1341a"
 
 [[files.edits]]
 before = '''
@@ -1030,11 +1084,102 @@ after = '''    s.tf = packed_fmt(at + 25u);
     s.ff = packed_fmt(at + 30u);
     s.zf = packed_fmt(at + 35u);'''
 
+
+[[files.edits]]
+before = '''@compute @workgroup_size(64)
+fn copy_read(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let n = SCALE * SCALE;
+    if (i >= w * prm(6u) * n) {
+        return;
+    }
+    let pixel = i / n;
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+@compute @workgroup_size(64)
+fn copy_write(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let h = prm(6u);
+    let n = SCALE * SCALE;
+    if (i >= w * h * n) {
+        return;
+    }
+    let dir = prm(7u);
+    let k = i % n;
+    let x = (i / n) % w;
+    let y = (i / n) / w;
+    var sx = x;
+    var sy = y;
+    if ((dir & 1u) != 0u) {
+        sx = w - 1u - x;
+    }
+    if ((dir & 2u) != 0u) {
+        sy = h - 1u - y;
+    }
+    write_sample(prm(2u), prm(0u), prm(1u), (prm(3u) + x) & 0x7FFu, (prm(4u) + y) & 0x7FFu, k, scratch[(sy * w + sx) * n + k]);
+}
+
+'''
+after = '''@compute @workgroup_size(64)
+fn copy_read(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let n = SCALE * SCALE;
+    if (i >= prm(8u)) {
+        return;
+    }
+    if (prm(7u) != 0u) {
+        scratch[i] = atomicLoad(&vram[i]);
+        return;
+    }
+    let pixel = i / n;
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+@compute @workgroup_size(64)
+fn copy_write(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let h = prm(6u);
+    let n = SCALE * SCALE;
+    if (i >= w * h * n) {
+        return;
+    }
+    let dir = prm(7u);
+    let k = i % n;
+    let x = (i / n) % w;
+    let y = (i / n) / w;
+    var sx = x;
+    var sy = y;
+    if ((dir & 1u) != 0u) {
+        sx = w - 1u - x;
+    }
+    if ((dir & 2u) != 0u) {
+        sy = h - 1u - y;
+    }
+    var value: u32;
+    if (prm(13u) != 0u) {
+        let src = locate(prm(10u), prm(8u), prm(9u), (prm(11u) + sx) & 0x7FFu, (prm(12u) + sy) & 0x7FFu);
+        value = (scratch[src.word * n + k] >> src.shift) & src.mask;
+    } else {
+        value = scratch[(sy * w + sx) * n + k];
+    }
+    write_sample(prm(2u), prm(0u), prm(1u), (prm(3u) + x) & 0x7FFu, (prm(4u) + y) & 0x7FFu, k, value);
+}
+
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "bd051496f92f1755b53f5229eae42a4b14a214e50cfd4274a85d6ab791bdea6a"
+after_sha256 = "3ca2af20039c195b967dc18f45cbc7f8cbc0b5acdd9a026f00239febc84f620d"
 
 [[files.edits]]
 before = '''
@@ -1513,3 +1658,94 @@ before = '''    s.tf = fmt_of(s.tpsm, s.tbp, s.tbw);
 after = '''    s.tf = packed_fmt(at + 25u);
     s.ff = packed_fmt(at + 30u);
     s.zf = packed_fmt(at + 35u);'''
+
+[[files.edits]]
+before = '''@compute @workgroup_size(64)
+fn copy_read(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let n = SCALE * SCALE;
+    if (i >= w * prm(6u) * n) {
+        return;
+    }
+    let pixel = i / n;
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+@compute @workgroup_size(64)
+fn copy_write(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let h = prm(6u);
+    let n = SCALE * SCALE;
+    if (i >= w * h * n) {
+        return;
+    }
+    let dir = prm(7u);
+    let k = i % n;
+    let x = (i / n) % w;
+    let y = (i / n) / w;
+    var sx = x;
+    var sy = y;
+    if ((dir & 1u) != 0u) {
+        sx = w - 1u - x;
+    }
+    if ((dir & 2u) != 0u) {
+        sy = h - 1u - y;
+    }
+    write_sample(prm(2u), prm(0u), prm(1u), (prm(3u) + x) & 0x7FFu, (prm(4u) + y) & 0x7FFu, k, scratch[(sy * w + sx) * n + k]);
+}
+
+'''
+after = '''@compute @workgroup_size(64)
+fn copy_read(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let n = SCALE * SCALE;
+    if (i >= prm(8u)) {
+        return;
+    }
+    if (prm(7u) != 0u) {
+        scratch[i] = atomicLoad(&vram[i]);
+        return;
+    }
+    let pixel = i / n;
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+@compute @workgroup_size(64)
+fn copy_write(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let h = prm(6u);
+    let n = SCALE * SCALE;
+    if (i >= w * h * n) {
+        return;
+    }
+    let dir = prm(7u);
+    let k = i % n;
+    let x = (i / n) % w;
+    let y = (i / n) / w;
+    var sx = x;
+    var sy = y;
+    if ((dir & 1u) != 0u) {
+        sx = w - 1u - x;
+    }
+    if ((dir & 2u) != 0u) {
+        sy = h - 1u - y;
+    }
+    var value: u32;
+    if (prm(13u) != 0u) {
+        let src = locate(prm(10u), prm(8u), prm(9u), (prm(11u) + sx) & 0x7FFu, (prm(12u) + sy) & 0x7FFu);
+        value = (scratch[src.word * n + k] >> src.shift) & src.mask;
+    } else {
+        value = scratch[(sy * w + sx) * n + k];
+    }
+    write_sample(prm(2u), prm(0u), prm(1u), (prm(3u) + x) & 0x7FFu, (prm(4u) + y) & 0x7FFu, k, value);
+}
+
+'''

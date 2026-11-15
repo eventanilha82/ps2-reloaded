@@ -24,6 +24,7 @@ contratos explícitos e correções gerais verificáveis.
 | Precisão antes de ampliação | 1× é a referência; 2×/3× e 4K exigem medições de fidelidade, frame time e áudio. |
 | Estado RSQRT separado da aproximação numérica (C25) | Sinal bruto de Ft e divisor zero atualizam I/D de forma independente; SI/SD acumulam. A evidência sustenta corrigir flags sem promover uma composição numérica por coincidir num conjunto finito. [Método](differential-testing.md#flags-rsqrt-ee). |
 | Validação por camadas | Fixtures isolam mecanismos; jogos validam integração; comparação independente avalia comportamento/timing. Um nível não substitui os demais. |
+| Capacidade de cópia local — adaptação própria (C31) | Snapshot compacto quando cabe; snapshot físico da VRAM para retângulos maiores. Preserva origem congelada e histórico de display sem aumentar o scratch. [Mecanismo](rendering.md#cópias-locais-e-capacidade), [rascunho](CONTRIBUTIONS.md#c31--rascunho-para-ps2-web-recomp). |
 
 **KISS:** uma responsabilidade por módulo e página. **Pragmático:** medir o
 problema e usar a menor mudança geral que o resolva. **Qualidade:** conservar
