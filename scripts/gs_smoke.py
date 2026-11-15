@@ -101,6 +101,15 @@ def main():
                 env=environment, log=log, timeout=20)
         print(log.read_text(), end="")
     if args.gpu:
+        formats_test = work / "gs-formats"
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+                   f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
+                   f"-I{stage / 'third_party/wgpu-native/include'}",
+                   str(ROOT / "tests/gs_formats.cpp"), "-o", str(formats_test), *libraries]
+        bounded(command, cwd=native, env=environment, log=work / "formats-compile.log", timeout=60)
+        if sys.platform == "darwin":
+            bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(formats_test)],
+                    cwd=work, env=environment, log=work / "formats-sign.log", timeout=15)
         raster_test = work / "gs-raster-workgroups"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                    f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
@@ -130,6 +139,16 @@ def main():
             raise RuntimeError(f"Mirror mode did not report native CPU presentation; log: {log}")
         print(text, end="")
         for scale in range(1, args.max_scale + 1):
+            for decode in (0, 1):
+                log = work / f"formats-gpu-{scale}-decode{decode}.log"
+                bounded([str(formats_test)], cwd=work,
+                        env={**environment, "PS2_SCALE": str(scale), "PS2_DECODE": str(decode)},
+                        log=log, timeout=90)
+                diagnostic = log.read_text()
+                marker = f"{13 if decode else 0} decode formats, {scale * scale} phases, scale {scale}"
+                if "[gs-formats] passed:" not in diagnostic or marker not in diagnostic:
+                    raise RuntimeError(f"Missing format/decode result; log: {log}")
+                print(diagnostic, end="")
             log = work / f"raster-gpu-{scale}.log"
             bounded([str(raster_test)], cwd=work,
                     env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=90)

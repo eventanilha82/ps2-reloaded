@@ -11,6 +11,8 @@
 - **GPU raster:** 8×8 groups process the same 16×16 bins; VRAM, masks, depth
   and subpixel-phase regressions cover scales 1–8×. The GPU profile improved
   on M4; sustained FPS acceptance remains open.
+- **GS formats:** CPU-precomputed texture/frame/Z descriptors; VRAM and
+  decode regressions across 13 formats and subpixel phases at 1–8×.
 - **Audio/cadence:** wide mixer intermediates, SPSC PCM transport,
   prefill/drain, a GS consumer separate from UI, and AppKit availability
   controlling new presentation acquisitions on macOS.

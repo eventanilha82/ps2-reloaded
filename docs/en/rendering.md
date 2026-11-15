@@ -92,6 +92,20 @@ preserve captures and serialized state in the checked segment.
 [Performance](performance.md#gpu-raster) records measured GPU cost and limits;
 enhanced fidelity and rendered-target sampling retain their earlier criteria.
 
+## Format descriptors
+
+C29 computes texture, framebuffer and depth address descriptors on the CPU
+when preparing state. Ordinary/AA1 shaders and decode load the same five
+fields per descriptor: base, pages per row, table, layout bits and mask.
+This avoids repeating format switches per pixel. Each setup grows from 25
+to 40 words, increasing setup traffic without changing per-pixel buffers.
+Cache keys retain their original fields.
+
+The regression compares whole VRAM against CPU draws across 13 formats,
+with CLUT, UV/STQ, bases near wrap and decode on/off. Separate physical
+regions preserve every color/Z observation in every phase at 1–8×.
+[Method, cost and limits](../evidence/gpu-format-descriptors.json).
+
 Implementation: `patches/ps2-web-recomp-aa1.toml`, `ps2-web-recomp-display.toml`
 and `ps2-web-recomp-presentation.toml`. [Adaptation map](CONTRIBUTIONS.md).
 Evidence: [AA1](../evidence/aa1-audio-validation.json),

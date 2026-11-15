@@ -25,6 +25,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | GoW II | Dois encontros e saves reais no banho/Palácio; progressão até a entrada de Eastern Ramparts |
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
 | Raster GPU | C28: quatro grupos 8×8 por bin 16×16; VRAM/subpixels 1–8× e replays de ambos os jogos preservados; perfil GPU medido, comparação de FPS com foco ainda aberta |
+| Descritores GPU | C29: cálculo único por setup; 13 formatos/decode e fases 1–8× conferidos no Metal; replays dos dois jogos preservados, FPS sustentado aberto |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
@@ -53,6 +54,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [flags RSQRT C25](evidence/fpu-rsqrt-flags.json),
 [resolução interna C26](evidence/internal-resolution.json),
 [agendamento do raster C28](evidence/gpu-raster-scheduling.json),
+[descritores GS C29](evidence/gpu-format-descriptors.json),
 [pacote macOS e bootstrap C27](evidence/macos-package.json),
 [replay de estados GoW I](evidence/gow1-state-replay.json),
 [progressão GoW I](evidence/gow1-progression.json),

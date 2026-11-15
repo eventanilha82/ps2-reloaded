@@ -47,6 +47,15 @@ the principle of measuring kernel resource limits described by
 [Apple](https://developer.apple.com/videos/play/tech-talks/10580/).
 Register occupancy and gains on other devices remain unmeasured.
 
+C29 precomputes format descriptors. Four ABBA replays with 12-frame
+intervals measured 18.002 ms of raster time in the C28 baseline and
+15.987 ms in the candidate (means per version), an 11.2% reduction.
+Padding alone had little effect; compact descriptors were slower than
+full descriptors. Each setup grows from 100 to 160 bytes. These are
+separate-pass profiler timings; final-path FPS/audio and gains on other
+devices remain independent criteria.
+[C29 evidence](../evidence/gpu-format-descriptors.json).
+
 ## Resolution
 
 Internal scale multiplies the GS raster; window size and HiDPI concern

@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "date": "2026-11-15",
+  "adaptation": "C29",
+  "milestone": "M6 partial",
+  "source_base_commit": "1a23623574aa195a56a060ebf7b5fe1c49222df0",
+  "status": "local integration gates and independent review passed",
+  "host": {
+    "os": "macos",
+    "arch": "aarch64",
+    "gpu": "Apple M4"
+  },
+  "implementation": {
+    "runtime": "Existing PS2 Web Recomp via wgpu/Metal",
+    "upstream_revision": "e026b971324068773eed88bf502437de9e581b6b",
+    "setup_words_before": 25,
+    "setup_words_after": 40,
+    "descriptor_fields": [
+      "base",
+      "per_row",
+      "table",
+      "layout_bits",
+      "mask"
+    ],
+    "descriptor_offsets": [
+      25,
+      30,
+      35
+    ],
+    "scope": "Same format math moved from WGSL load_setup to CPU make_setup; cache-key inputs unchanged; no game IDs or per-pixel buffer growth.",
+    "stage_hashes": {
+      "gpu.cpp": "59ef610b5911e4094f4c9a8158822439ab8cb7bbcd6fa0d242708c25b6a5329f",
+      "gs.wgsl": "6785d2105c42fa661f49091aef0d74a78a15847071c6f839cbbdf7fac1935902",
+      "gs_aa1.wgsl": "bd051496f92f1755b53f5229eae42a4b14a214e50cfd4274a85d6ab791bdea6a"
+    }
+  },
+  "diagnostic_profile": {
+    "baseline_raster_ms": 18.002210041666665,
+    "candidate_raster_ms": 15.987387333333334,
+    "reduction_percent": 11.19208532546816,
+    "order": "ABBA",
+    "trials": 4,
+    "frames_per_trial": 12,
+    "scope": "Separated compute passes and timestamp waits; not final window/audio FPS."
+  },
+  "profile_trials": [
+    {
+      "trial": 1,
+      "role": "baseline",
+      "run": ".work/m5-rtc/m6-formats-abba-1-baseline-1794718676608400000",
+      "runner_sha256": "214be994f5ff6e012240e08ebbff726dcebce6f2fe5587d265194206d1d78b77",
+      "profile_sha256": "f4c3eb612e76c2f8c8d0871a546f835e7388cb86607e94d5a06a4dee04d65733",
+      "raster_gpu_ms_per_frame": 18.016725333333333,
+      "sum_gpu_ms_per_frame": 18.90261025,
+      "captures_and_whole_state_identical": true
+    },
+    {
+      "trial": 2,
+      "role": "candidate",
+      "run": ".work/m5-rtc/m6-formats-abba-2-candidate-1794718684000591000",
+      "runner_sha256": "2fecb9c007b4fab5db8af5ecd25577fc40acf235f5ef9dbef3e82814ca685856",
+      "profile_sha256": "6760e3aa6d52f60f163ea101ae4ecc29b2d661260f4d8c996e0c4df55737d814",
+      "raster_gpu_ms_per_frame": 16.008951833333334,
+      "sum_gpu_ms_per_frame": 16.878532333333332,
+      "captures_and_whole_state_identical": true
+    },
+    {
+      "trial": 3,
+      "role": "candidate",
+      "run": ".work/m5-rtc/m6-formats-abba-3-candidate-1794718690639732000",
+      "runner_sha256": "2fecb9c007b4fab5db8af5ecd25577fc40acf235f5ef9dbef3e82814ca685856",
+      "profile_sha256": "f71103b44a44867ce97478affe16379145262884d533f04cae9ec3600a100817",
+      "raster_gpu_ms_per_frame": 15.965822833333334,
+      "sum_gpu_ms_per_frame": 16.829951666666666,
+      "captures_and_whole_state_identical": true
+    },
+    {
+      "trial": 4,
+      "role": "baseline",
+      "run": ".work/m5-rtc/m6-formats-abba-4-baseline-1794718697257852000",
+      "runner_sha256": "214be994f5ff6e012240e08ebbff726dcebce6f2fe5587d265194206d1d78b77",
+      "profile_sha256": "fba82a3aebbee00da153e8f35d802f7530fa37747fb3bf570579e62b711e82a3",
+      "raster_gpu_ms_per_frame": 17.98769475,
+      "sum_gpu_ms_per_frame": 18.863976666666666,
+      "captures_and_whole_state_identical": true
+    }
+  ],
+  "alternative_controls": [
+    {
+      "role": "padding32",
+      "run": ".work/m5-rtc/m6-formats-padding32-1794718909919494000",
+      "runner_sha256": "904005d1e50db8b356a88135cc4cf9d8f54751d5073973eb4933a7c9dba21b13",
+      "profile_sha256": "34a12d27e4622a15ca79a1d8fe9944cec2d6b483a5a54aa1ceb4905408413592",
+      "raster_gpu_ms_per_frame": 17.96067425,
+      "sum_gpu_ms_per_frame": 18.839038583333334,
+      "captures_and_whole_state_identical": true
+    },
+    {
+      "role": "compact32",
+      "run": ".work/m5-rtc/m6-formats-compact32-1794718918387538000",
+      "runner_sha256": "9b401fe1af9681eab2e5d1f807bb0a120d93bac981688624c7bc9b55be7e9eff",
+      "profile_sha256": "9a36f67e29e5d29d63ca943a25f69a3b5b8e27d9259ddcc019dabad57eca8395",
+      "raster_gpu_ms_per_frame": 16.51128525,
+      "sum_gpu_ms_per_frame": 17.373244833333334,
+      "captures_and_whole_state_identical": true
+    }
+  ],
+  "synthetic_formats": {
+    "file": "tests/gs_formats.cpp",
+    "sha256": "4279b5080533230d4d1e35d7de41e11e7716e92035e59e159bde68437beef513",
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "decode": [
+      0,
+      1
+    ],
+    "formats": 13,
+    "setups": 312,
+    "points_per_run": 26208,
+    "oracle": "CPU raster over whole VRAM and all scaled phases; 13 formats with actual decode dispatches when enabled",
+    "negative": {
+      "kind": "corrupt CPU table descriptor",
+      "exit": 1,
+      "log_sha256": "240f71d8be8c1eac6f95b4e33aad7ba46b1fa2b75018c072b4923252d0b8f041",
+      "expected_failure": "texture formats or preserved VRAM differ from CPU draws"
+    },
+    "status": "v2 passed; every CPU color/depth observation survives before comparison",
+    "positive_runs": 32,
+    "observability": "Disjoint physical color/depth regions per framebuffer/depth format; oracle verifies every color/Z survives all subsequent draws before GPU comparison.",
+    "matrix_seconds": 10.542403625000134
+  },
+  "raw": {
+    "matrix": {
+      "private_file": ".work/m6-gpu/2026-11-15/precomputed-formats/draw-regression-v2/summary.json",
+      "sha256": "2adf2add9bbe0f0b31a0dc31ce202b54b835500ada0ce13febac3006433b82a9"
+    },
+    "results": {
+      "private_file": ".work/m6-gpu/2026-11-15/precomputed-formats/draw-regression-v2/results.json",
+      "sha256": "89a9d3b68caf1715c07fa3cd435625d7ebb504d681cc1666ea682663d55cd85b"
+    },
+    "abba": {
+      "private_file": ".work/m6-gpu/2026-11-15/precomputed-formats/abba-results.json",
+      "sha256": "a0d2aaca46c19eae2909d419f173dc8f0d082c10deede65086b257476a4a7abd"
+    },
+    "shipped_replays": {
+      "private_file": ".work/m6-gpu/2026-11-15/c29-shipped-replays.json",
+      "sha256": "4706f34be06b406fe611ec19101c5acb522877847d84226532e2e758e6290199"
+    }
+  },
+  "integrated_checks": {
+    "native_cpu": {
+      "command": "scripts/check.sh --native",
+      "result": {
+        "exit": 0,
+        "seconds": 101.93500870799971
+      },
+      "raw": {
+        "private_file": ".work/m6-gpu/2026-11-15/check-native-c29.log",
+        "sha256": "dbbe03e04dba5175de2f22f3a67f5b571ad9fa3f8cc29b51da5932e2e745cb69"
+      }
+    },
+    "native_metal": {
+      "command": "python3 scripts/native_smoke.py --cli target/release/ps2-reloaded --gpu --max-scale 8",
+      "result": {
+        "exit": 0,
+        "reason": "exit",
+        "seconds": 153.75515737499973
+      },
+      "format_runs": 16,
+      "actual_staged_sources_match_prototype": true,
+      "raw": {
+        "private_file": ".work/m6-gpu/2026-11-15/native-gpu-c29.log",
+        "sha256": "c8f3275af565c5c8014ed658c9b047e12e92c8b23bfff51a9ddfa063387a13ab"
+      },
+      "stage": {
+        "private_file": ".work/m6-gpu/2026-11-15/c29-verified-stage.json",
+        "sha256": "4e1332da792d50fd2ae05d7023e33948922d12a82c2b6431cfd0be2f6c8dc5b1"
+      }
+    },
+    "runtime_refresh": {
+      "results": [
+        {
+          "game": "gow1",
+          "runner_sha256": "2635a479a22ddfde353e856bff9da2159d27caeaab72a788acc6f57608783e52",
+          "generated_source_object_files_unchanged": 274,
+          "verification": [
+            "sha256",
+            "size",
+            "mtime_ns"
+          ],
+          "normal_card_unchanged": true,
+          "source_hashes": {
+            "gpu.cpp": "59ef610b5911e4094f4c9a8158822439ab8cb7bbcd6fa0d242708c25b6a5329f",
+            "gs.wgsl": "6785d2105c42fa661f49091aef0d74a78a15847071c6f839cbbdf7fac1935902",
+            "gs_aa1.wgsl": "bd051496f92f1755b53f5229eae42a4b14a214e50cfd4274a85d6ab791bdea6a"
+          },
+          "both_shaders_embedded": true
+        },
+        {
+          "game": "gow2",
+          "runner_sha256": "8417d31e7df5e7bc7069a76e28b85291fbaae1bb8e11c662ddc9e7b6b59cba49",
+          "generated_source_object_files_unchanged": 314,
+          "verification": [
+            "sha256",
+            "size",
+            "mtime_ns"
+          ],
+          "normal_card_unchanged": true,
+          "source_hashes": {
+            "gpu.cpp": "59ef610b5911e4094f4c9a8158822439ab8cb7bbcd6fa0d242708c25b6a5329f",
+            "gs.wgsl": "6785d2105c42fa661f49091aef0d74a78a15847071c6f839cbbdf7fac1935902",
+            "gs_aa1.wgsl": "bd051496f92f1755b53f5229eae42a4b14a214e50cfd4274a85d6ab791bdea6a"
+          },
+          "both_shaders_embedded": true
+        }
+      ],
+      "raw": {
+        "private_file": ".work/m6-gpu/2026-11-15/c29-post-refresh.json",
+        "sha256": "cbfb693908ed619a2ff2c39b84db34d611f95bea648dbf61bc7a1f1e2bf3a548"
+      },
+      "preimage_inventory": {
+        "private_file": ".work/m6-gpu/2026-11-15/c29-pre-refresh.json",
+        "sha256": "fa088545bd2eb65ce64801fa2865cec06dfa4582330d0a591a0168b590a42ba4"
+      }
+    }
+  },
+  "game_replays": [
+    {
+      "game": "gow1",
+      "run": ".work/m5-rtc/m6-c29-shipped-gow1-1794721573469044000",
+      "runner_sha256": "2635a479a22ddfde353e856bff9da2159d27caeaab72a788acc6f57608783e52",
+      "stop": "[ee] stopped after 3360 frames, 16518042318 cycles: frame limit reached",
+      "captures": [
+        {
+          "frame": "frame_03120.ppm",
+          "sha256": "97533bb39ea54d1285a5ac9fb3fcd2522062fbaf0bb7ff4ee885cdc08b1abc4f",
+          "identical_to_baseline": true
+        },
+        {
+          "frame": "frame_03240.ppm",
+          "sha256": "1c5e4be507ae578aa6b855209812d78ccd75e60d76e1343422af9a3cce2eb2ba",
+          "identical_to_baseline": true
+        },
+        {
+          "frame": "frame_03360.ppm",
+          "sha256": "4deb87b0b8a8b5f92c571a248c641c98df9906f8a21831d112d855e6a791981c",
+          "identical_to_baseline": true
+        }
+      ],
+      "whole_state": {
+        "sha256": "f10cb5f3c46036b37493bada8487ac8371ef92f4bc8e5b00daa97d3fb376c605",
+        "bytes": 58816098,
+        "identical_to_baseline": true
+      },
+      "private_card_unchanged": true
+    },
+    {
+      "game": "gow2",
+      "run": ".work/m5-rtc/m6-c29-shipped-gow2-1794721582809584000",
+      "runner_sha256": "8417d31e7df5e7bc7069a76e28b85291fbaae1bb8e11c662ddc9e7b6b59cba49",
+      "stop": "[ee] stopped after 2160 frames, 10619795572 cycles: frame limit reached",
+      "captures": [
+        {
+          "frame": "frame_01920.ppm",
+          "sha256": "0c39401bd5fc094755258074e97fb1a8cd3753b3bace9a30c6d41e4d18bfbc7c",
+          "identical_to_baseline": true
+        },
+        {
+          "frame": "frame_02040.ppm",
+          "sha256": "1d87d643bbf2230fa63d35d5cd953c78bc9c54d6dcd58ec78c8a1f44b096836d",
+          "identical_to_baseline": true
+        },
+        {
+          "frame": "frame_02160.ppm",
+          "sha256": "93ffe5ee7184518afbf42618143c9edc31a9f48714b9080e75ddd890f7b41c19",
+          "identical_to_baseline": true
+        }
+      ],
+      "whole_state": {
+        "sha256": "840ff9468611f89e2ab6afd836648b09a02cc9a522788f579da93f2a0e5e61cb",
+        "bytes": 58816110,
+        "identical_to_baseline": true
+      },
+      "private_card_unchanged": true
+    }
+  ],
+  "independent_review": {
+    "agent": "m5_fcr_review",
+    "result": "approved prototype and final v2 fixture/evidence; no remaining findings",
+    "scope": "Code/manifest reproduction, final fixture, wiring, native/Metal gates, source/object SHA/size/mtime, cards, embedded shaders and final game replay evidence; no independent GPU rerun",
+    "production_promotion": "approved for PR; no functional blockers"
+  },
+  "limits": [
+    "Finite diagnostic GPU timing; no focused FPS/audio improvement certified.",
+    "Scaled rendered-target triangle sampling phase issue remains open.",
+    "Extreme dynamic-buffer capacity checks and full M5/M7 acceptance remain open.",
+    "Independent review approved; focused candidate FPS/audio comparison remains open."
+  ],
+  "game_replay_scope": "Own generated code, separate snapshots/cards per title; headless 2x 360-frame replay, three 1024x896 captures and one entire state per game. No claim of interactive FPS or independent PS2 fidelity.",
+  "profile_scene": {
+    "game": "gow2",
+    "checkpoint": "Palace",
+    "scale": 2,
+    "seed_frame": 1800,
+    "seed_sha256": "1b598b748b16ef5c89e31091d733f9a2ba1a155ef08652e0b2c97cb91e6b2cc9",
+    "interval_frames": [
+      2100,
+      2111
+    ],
+    "baseline_runner_sha256": "214be994f5ff6e012240e08ebbff726dcebce6f2fe5587d265194206d1d78b77",
+    "candidate_runner_sha256": "2fecb9c007b4fab5db8af5ecd25577fc40acf235f5ef9dbef3e82814ca685856"
+  }
+}

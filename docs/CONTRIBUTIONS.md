@@ -36,6 +36,7 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C26 | Escala interna / Internal scale | Seleção opt-in 1–8×, limites por recurso e confirmação após init; >1× experimental, fidelidade de targets aberta | [planejamento / planning](../native/gpu_scale.hpp), [evidência / evidence](evidence/internal-resolution.json) |
 | C27 | SDL2 / bootstrap | VERBATIM na cópia de headers em staging privado; cache separado conserva checkout e build antigo | [SDL2-native.toml](../patches/SDL2-native.toml), [evidência / evidence](evidence/macos-package.json) |
 | C28 | Raster GPU / GPU raster | Bins 16×16 divididos em quatro grupos 8×8; mesma ordem por pixel, validação de VRAM/subpixels e perfil medido | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência / evidence](evidence/gpu-raster-scheduling.json) |
+| C29 | Descritores GS / GS descriptors | Cálculo único na CPU para textura/frame/Z; mesmo layout lógico e decode, regressão em 13 formatos e fases 1–8× | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência / evidence](evidence/gpu-format-descriptors.json) |
 
 [Renderização](rendering.md), [áudio/cadência](audio-timing.md), [input](input.md)
 e [cards](memory-cards.md) explicam comportamento e tradeoffs. Regressões
@@ -100,3 +101,15 @@ passes e não mede FPS final. Regressões verificam VRAM, subpixels e replays
 de GoW I/II. [Método e limites](evidence/gpu-raster-scheduling.json).
 Estado: rascunho; medir FPS com foco e outros adapters antes de propor um
 padrão universal. Nenhum envio upstream realizado.
+
+## C29 — Rascunho para PS2 Web Recomp
+
+Destino: `gpu/gpu.cpp` e `load_setup` nos shaders comum/AA1. Calcular os
+três descritores de endereço no preparo CPU, mantendo as regras de formato
+e o default existentes. O shader carrega os campos; o registro passa de
+25 para 40 palavras. Quatro replays ABBA mediram 11,2% menos tempo de raster
+no intervalo instrumentado; FPS final continua aberto. A fixture compara
+VRAM e todas as fases 1–8× em 13 formatos, com decode ligado/desligado e
+controle negativo. [Evidência](evidence/gpu-format-descriptors.json).
+Estado: rascunho; ampliar dispositivos e medir apresentação/áudio antes
+de propor um padrão universal. Nenhum envio upstream realizado.
