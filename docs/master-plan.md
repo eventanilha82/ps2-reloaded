@@ -49,6 +49,9 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    de aceitar qualidade ampliada, corrigir a fase de amostragem de targets
    por triângulos e comparar efeitos. [Controles C26](evidence/internal-resolution.json).
 
+   Validar contagens e capacidade das listas de bins antes da alocação;
+   cargas extremas precisam de divisão ou recusa explícita, preservando a ordem.
+
    A preparação usa launcher release mantendo verificação integral;
    [método e escopo medido](performance.md). Isso não substitui profiling
    do jogo ou aceitação de resolução ampliada.

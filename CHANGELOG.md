@@ -8,6 +8,9 @@
   Recomp → wgpu → Metal, com builds AOT, receipts e saves separados.
 - **Gráficos:** AA1 geral, composição dos dois circuitos PCRTC, sampler com
   precisão GS, recuperação de superfície e apresentação sincronizada.
+- **Raster GPU:** grupos 8×8 processam os mesmos bins 16×16; regressões de
+  VRAM, máscaras, profundidade e fases de subpixel cobrem escalas 1–8×.
+  O perfil GPU melhorou no M4; aceitação de FPS sustentado permanece aberta.
 - **Áudio e cadência:** mixer com intermediários largos, transporte PCM SPSC,
   prefill/drenagem, consumidor GS separado da UI e disponibilidade AppKit
   controlando novas aquisições de apresentação no macOS.

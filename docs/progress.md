@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 14/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 15/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
@@ -24,10 +24,11 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Referência GoW I | PCSX2 2.8.2: rota até o convés, um baú e início da segunda Hydra observados; comparação qualitativa, sem equivalência de frames/estados; combate de referência não concluído |
 | GoW II | Dois encontros e saves reais no banho/Palácio; progressão até a entrada de Eastern Ramparts |
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
+| Raster GPU | C28: quatro grupos 8×8 por bin 16×16; VRAM/subpixels 1–8× e replays de ambos os jogos preservados; perfil GPU medido, comparação de FPS com foco ainda aberta |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Ampliar comparação independente de estados/timing e cenas/AV sync; outros pontos de save e escrita nativa em outros slots; calendário exibido ainda difere da referência |
+| Próximo fechamento | Medir FPS/áudio do raster em 2×/4× e corrigir amostragem de targets; ampliar estados/timing, cenas/AV sync e persistência da M5 conforme a matriz |
 
 ## Contratos vigentes
 
@@ -51,6 +52,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [raiz EE/cache C24](evidence/fpu-sqrt.json),
 [flags RSQRT C25](evidence/fpu-rsqrt-flags.json),
 [resolução interna C26](evidence/internal-resolution.json),
+[agendamento do raster C28](evidence/gpu-raster-scheduling.json),
 [pacote macOS e bootstrap C27](evidence/macos-package.json),
 [replay de estados GoW I](evidence/gow1-state-replay.json),
 [progressão GoW I](evidence/gow1-progression.json),

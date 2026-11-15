@@ -1,5 +1,7 @@
 # General GS adaptations: AA1, scanout/sampling, surface recovery and synchronized presentation.
 # Audited ps2-web-recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+# Raster scheduling keeps 16x16 primitive bins and uses four 8x8 groups per bin.
+# The command count and both shader mappings form one contract (C28).
 
 [[files]]
 path = "raster.cpp"
@@ -306,7 +308,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "24aca161a629ccd13982c37fa66472742e94a5cb61c3c9dcbd44d5a69d63d792"
+after_sha256 = "7f7e6662de03a78df65e42d405ab2f882815df4a2c538a7e0317eb4f89f56d35"
 
 [[files.edits]]
 before = '''
@@ -716,10 +718,14 @@ after = '''    ensure_capacity();
 before = '''    if (const char *scale = std::getenv("PS2_SCALE")) g_scale = std::clamp<std::uint32_t>(static_cast<std::uint32_t>(std::atoi(scale)), 1u, 3u);'''
 after = '''    // g_scale was checked against the adapter before requesting a device.'''
 
+[[files.edits]]
+before = '''std::min(tiles, 1024u), (tiles + 1023) / 1024'''
+after = '''std::min(tiles * 4u, 1024u), (tiles * 4u + 1023) / 1024'''
+
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "cffde26ac7df78c607d69c2ba1814a5ea84a7915626301b2e5bb8db015779f69"
+after_sha256 = "fd184ec1233bb9fe490bce00fd707f6a6a64fe12270a01792829d2e787612c46"
 
 [[files.edits]]
 before = '''
@@ -880,11 +886,31 @@ after = '''
         out = out | (((top * (16u - wy) + bottom * wy) >> 4u) << ch);
     }
 '''
+
+[[files.edits]]
+before = '''@compute @workgroup_size(16, 16)
+fn raster'''
+after = '''@compute @workgroup_size(8, 8)
+fn raster'''
+
+[[files.edits]]
+before = '''    let index = wid.x + wid.y * 1024u;'''
+after = '''    let group = wid.x + wid.y * 1024u;
+    let index = group / 4u;'''
+
+[[files.edits]]
+before = '''(origin & 0xFFFFu) * 16u + lid.x;'''
+after = '''(origin & 0xFFFFu) * 16u + lid.x + (group & 1u) * 8u;'''
+
+[[files.edits]]
+before = '''(origin >> 16u) * 16u + lid.y;'''
+after = '''(origin >> 16u) * 16u + lid.y + ((group >> 1u) & 1u) * 8u;'''
+
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "f3e842fe87d384c442b8f9de202178f764f61e72a81206d88bafc545f4a40b8d"
+after_sha256 = "263f67f9e24d851467ae8d8de5350639ec4fd3a572b55f7b8da2fcd373932cb5"
 
 [[files.edits]]
 before = '''
@@ -1323,3 +1349,22 @@ after = '''
         out = out | (((top * (16u - wy) + bottom * wy) >> 4u) << ch);
     }
 '''
+
+[[files.edits]]
+before = '''@compute @workgroup_size(16, 16)
+fn raster'''
+after = '''@compute @workgroup_size(8, 8)
+fn raster'''
+
+[[files.edits]]
+before = '''    let index = wid.x + wid.y * 1024u;'''
+after = '''    let group = wid.x + wid.y * 1024u;
+    let index = group / 4u;'''
+
+[[files.edits]]
+before = '''(origin & 0xFFFFu) * 16u + lid.x;'''
+after = '''(origin & 0xFFFFu) * 16u + lid.x + (group & 1u) * 8u;'''
+
+[[files.edits]]
+before = '''(origin >> 16u) * 16u + lid.y;'''
+after = '''(origin >> 16u) * 16u + lid.y + ((group >> 1u) & 1u) * 8u;'''

@@ -8,6 +8,9 @@
   wgpu → Metal, with separate AOT builds, receipts and saves.
 - **Graphics:** general AA1, two-circuit PCRTC composition, GS-precision
   sampling, surface recovery and synchronized presentation.
+- **GPU raster:** 8×8 groups process the same 16×16 bins; VRAM, masks, depth
+  and subpixel-phase regressions cover scales 1–8×. The GPU profile improved
+  on M4; sustained FPS acceptance remains open.
 - **Audio/cadence:** wide mixer intermediates, SPSC PCM transport,
   prefill/drain, a GS consumer separate from UI, and AppKit availability
   controlling new presentation acquisitions on macOS.

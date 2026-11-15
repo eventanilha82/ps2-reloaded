@@ -35,6 +35,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C25 | EE RSQRT.S flags | Independent I/D causes and SI/SD accumulation; numeric calculation and VU preserved | [headers](../../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidence](../evidence/fpu-rsqrt-flags.json) |
 | C26 | Escala interna / Internal scale | Opt-in 1–8× selection, per-resource limits and post-init confirmation; >1× experimental, target fidelity open | [planejamento / planning](../../native/gpu_scale.hpp), [evidência / evidence](../evidence/internal-resolution.json) |
 | C27 | SDL2 / bootstrap | VERBATIM in privately staged header-copy commands; separate cache preserves checkout and old build | [SDL2-native.toml](../../patches/SDL2-native.toml), [evidence](../evidence/macos-package.json) |
+| C28 | GPU raster | Four 8×8 groups per 16×16 bin; same per-pixel order, VRAM/subpixel validation and measured profile | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-raster-scheduling.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
@@ -86,3 +87,15 @@ SI/SD. Ft=−0/Fs≠0 may set both causes. Reproduce with
 cells differed before, all pass after; the PCSX2 recompiler agrees. Numeric
 calculation, VU and codegen stay intact; two known numeric differences remain
 open. Status: draft; verify a specific in-game impact before submission.
+
+## C28 — Draft for PS2 Web Recomp
+
+Target: `runtime/src/gs/gpu/gpu.cpp` and the `raster` kernel in `gs.wgsl`.
+Keep 16×16 bins and emit four 8×8 groups per bin with explicit quadrant
+mapping. This reduces each group from 256 to 64 threads without changing
+per-pixel order or enlarging CPU lists. In the finite GoW II 2×/M4 profile,
+raster time went from 19.594 to 18.050 ms; this profile separates passes and
+does not measure final FPS. Regressions check VRAM, subpixels and GoW I/II
+replays. [Method and limits](../evidence/gpu-raster-scheduling.json).
+Status: draft; measure focused FPS and other adapters before proposing a
+universal default. Nothing has been submitted upstream.

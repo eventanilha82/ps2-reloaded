@@ -101,6 +101,14 @@ def main():
                 env=environment, log=log, timeout=20)
         print(log.read_text(), end="")
     if args.gpu:
+        raster_test = work / "gs-raster-workgroups"
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+                   f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
+                   str(ROOT / "tests/gs_raster_workgroups.cpp"), "-o", str(raster_test), *libraries]
+        bounded(command, cwd=native, env=environment, log=work / "raster-compile.log", timeout=60)
+        if sys.platform == "darwin":
+            bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(raster_test)],
+                    cwd=work, env=environment, log=work / "raster-sign.log", timeout=15)
         failed_init = work / "gs-scale-init"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                    f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
@@ -122,6 +130,13 @@ def main():
             raise RuntimeError(f"Mirror mode did not report native CPU presentation; log: {log}")
         print(text, end="")
         for scale in range(1, args.max_scale + 1):
+            log = work / f"raster-gpu-{scale}.log"
+            bounded([str(raster_test)], cwd=work,
+                    env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=90)
+            diagnostic = log.read_text()
+            if f"all {scale * scale} subpixel phases, scale {scale}" not in diagnostic:
+                raise RuntimeError(f"Missing full-subpixel raster result; log: {log}")
+            print(diagnostic, end="")
             log = work / f"display-gpu-{scale}.log"
             bounded([str(display_test), "--gpu"], cwd=work,
                     env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=30)

@@ -28,6 +28,25 @@ agendamento; servem a diagnósticos separados. Registre cena, runner, escala,
 backend, frame times, trabalho CPU/GPU/VU e falhas de áudio. FPS da janela
 e ausência de estalos não demonstram equivalência de timing com o PS2.
 
+## Raster GPU
+
+O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da
+soma dos tempos GPU na rasterização. C28 usa grupos de 64 threads com os
+mesmos bins de primitivas; o raster passou de 19,594 para 18,050 ms por frame
+no intervalo instrumentado, redução de aproximadamente 7,9%.
+
+É uma passagem de 12 frames por versão. O profiler separa os dispatches em
+passes e espera a leitura dos timestamps; apresentação e áudio ficam fora
+dessa medição. Isso mantém a comparação de FPS com janela e áudio como um
+critério separado. O baseline observado com foco em 2× ficou em 49,8 FPS;
+ainda falta uma execução comparável com foco da variante.
+
+O [registro C28](evidence/gpu-raster-scheduling.json) contém tempos por etapa,
+controles negativos e equivalência de VRAM/subpixels/replays. O ajuste de
+grupos segue o princípio de medir os limites de recursos do kernel descrito
+pela [Apple](https://developer.apple.com/videos/play/tech-talks/10580/).
+Ocupação de registradores e ganhos em outros dispositivos continuam por medir.
+
 ## Resolução
 
 Escala interna multiplica o raster do GS; tamanho de janela e HiDPI tratam
@@ -41,6 +60,7 @@ aritméticas são:
 | 1× | 512×448 |
 | 2× | 1024×896 |
 | 3× | 1536×1344 |
+| 4× | 2048×1792 |
 | 6× | 3072×2688 |
 | 8× | 4096×3584 |
 

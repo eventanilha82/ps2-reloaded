@@ -47,6 +47,9 @@ the game's original mode and projection; stretching the output does not qualify.
    quality acceptance first requires correcting triangle target-sampling phase
    and comparing effects. [C26 controls](../evidence/internal-resolution.json).
 
+   Validate bin-reference counts and list capacity before allocation;
+   extreme workloads need splitting or explicit refusal while preserving order.
+
    Preparation uses the release launcher with full integrity checks;
    [measurement method and scope](performance.md). This does not replace
    game profiling or upscaled-resolution acceptance.

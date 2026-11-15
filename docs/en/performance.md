@@ -28,6 +28,25 @@ separate diagnostics. Record scene, runner, scale, backend, frame times,
 CPU/GPU/VU work and audio failures. Window FPS and clean listening do not
 establish timing equivalence with PS2.
 
+## GPU raster
+
+The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU
+time in rasterization. C28 uses 64-thread groups with the same primitive bins;
+raster time went from 19.594 to 18.050 ms per frame in the instrumented
+interval, a reduction of about 7.9%.
+
+This is one 12-frame pass per version. The profiler separates dispatches into
+passes and waits for timestamp readback; presentation and audio are outside
+this measurement. FPS with a window and audio remains a separate criterion.
+The focused 2× baseline showed 49.8 FPS; a comparable focused candidate run
+is still missing.
+
+The [C28 record](../evidence/gpu-raster-scheduling.json) includes stage timings,
+negative controls and VRAM/subpixel/replay equivalence. Group tuning follows
+the principle of measuring kernel resource limits described by
+[Apple](https://developer.apple.com/videos/play/tech-talks/10580/).
+Register occupancy and gains on other devices remain unmeasured.
+
 ## Resolution
 
 Internal scale multiplies the GS raster; window size and HiDPI concern
@@ -40,6 +59,7 @@ modes/scenes may change that size. For this scanout, arithmetic dimensions are:
 | 1× | 512×448 |
 | 2× | 1024×896 |
 | 3× | 1536×1344 |
+| 4× | 2048×1792 |
 | 6× | 3072×2688 |
 | 8× | 4096×3584 |
 
