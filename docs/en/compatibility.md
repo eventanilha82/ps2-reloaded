@@ -33,8 +33,11 @@ platforms. [Evidence](../evidence/gs-aot-proof.json).
 **Experimental GS + wgpu:** the [component](../../native/gs_wgpu/README.en.md)
 passed its synthetic Metal gate at 1×/2×/4×, including AA1 and PCRTC/interlace.
 The strict fractional-point HW/SW test retains 18 differences and a nonzero
-exit code. This backend has not run game AOT yet and does not change the
-matrix above. [Scope and pending work](../evidence/gs-wgpu-assessment.json).
+exit code. The private GoW II AOT integration completed 120 headless boot
+frames; a longer run stopped at the unimplemented alpha second pass. Menus,
+gameplay, scenes, audio and FPS are not accepted on this backend; the matrix
+above is preserved. [Component](../evidence/gs-wgpu-assessment.json) and
+[AOT](../evidence/gs-wgpu-aot.json).
 
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match

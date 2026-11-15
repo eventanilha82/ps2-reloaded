@@ -31,7 +31,11 @@ while preserving PS2 Web Recomp AOT execution. The GoW II prototype has run
 gameplay at 2×/4×; technical acceptance is pending. The prioritized direction
 is GS + wgpu over the existing window/audio host, retaining macOS/Windows/Linux
 as targets. The experimental component is in `native/gs_wgpu`; adoption
-requires game integration and measurements. No wgpu API limit has been established.
+requires game integration and measurements. The
+[first headless AOT boot](../evidence/gs-wgpu-aot.json) of GoW II reached
+120 frames; completing the alpha second pass is the next operation.
+Menus, gameplay and FPS on this backend remain open.
+No wgpu API limit has been established.
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
 Apple M4
 targets are 60 FPS at 2×/4× and about 50 FPS at 8× in the reference segment;

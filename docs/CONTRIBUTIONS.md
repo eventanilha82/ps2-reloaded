@@ -200,6 +200,12 @@ feedback precisa cobrir a borda AA1 em pixels nativos, inclusive ao ampliar;
 limites com um pixel físico de margem não bastam. A profundidade anterior
 pode ser preservada por snapshots DS inteiramente na GPU.
 
+Notas de portabilidade GLSL/Naga: a expansão AEM precisa acessar colunas
+dinâmicas por um vetor temporário; o caminho FMT32 não deve ler colunas não
+inicializadas. Ao retirar `depth_less`, conservar o built-in `gl_FragDepth`
+sem a redeclaração simples que se torna uma saída de usuário. Os cálculos do
+GS permanecem iguais. [Reproduções sintéticas e primeiro boot AOT](evidence/gs-wgpu-aot.json).
+
 Estado: **precisa de verificação em jogo e nos backends upstream**. O gate
 sintético contra Metal passa; o diferencial estrito de pontos HW/SW mantém
 18 diferenças. Isso não demonstra um defeito no hardware PS2 nem homologa

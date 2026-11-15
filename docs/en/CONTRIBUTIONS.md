@@ -194,6 +194,12 @@ aligns them with Metal hardware-point positions. Feedback copies must cover
 the AA1 edge in native-pixel units, including upscaling; one physical pixel
 of padding is insufficient. GPU DS snapshots can preserve previous depth.
 
+GLSL/Naga portability notes: AEM expansion accesses dynamic matrix columns
+through a temporary vector; the FMT32 fast path must not read uninitialized
+columns. When dropping `depth_less`, keep the existing `gl_FragDepth` built-in
+without the plain redeclaration that becomes a user output. GS arithmetic is
+unchanged. [Synthetic reproductions and initial AOT boot](../evidence/gs-wgpu-aot.json).
+
 Status: **needs game and upstream-backend verification**. The synthetic Metal
 gate passes; the strict HW/SW point differential retains 18 differences.
 This does not establish a PS2 hardware defect or approve a patch for all

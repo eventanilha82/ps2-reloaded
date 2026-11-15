@@ -64,6 +64,12 @@ mesmo quando seus timestamps são preservados. O comando não executa o teste ne
 A obtenção automática desses pré-requisitos e o uso nos runners dos jogos
 continuam pendentes.
 
+O TFX passa por cinco etapas verificadas. Além de adaptar interfaces e
+bindings, o preparo normaliza dois casos do frontend GLSL do Naga: acesso
+ao alfa de colunas de matriz por um vetor temporário e uso do built-in
+`gl_FragDepth` sem redeclará-lo. A aritmética original é preservada. As fixtures
+conferem AEM e escrita de profundidade contra expectativas próprias e Metal.
+
 `PS2_RELOADED_GS_WGPU_TESTS=ON` acrescenta a fixture macOS
 `ps2_reloaded_gs_wgpu_checks`; requer o target de serviços de teste
 `ps2_reloaded_gs_test_host`. Ela recebe, nessa ordem, os caminhos do TFX
@@ -79,9 +85,13 @@ HW/SW que continua reprovado em 18 pixels; seu exit code é não zero.
 
 Implementação parcial: operações ausentes são recusadas explicitamente.
 EXTBUF/YUV e vários conversores têm código, mas não receberam aceite.
-As comparações cobrem um conjunto finito em Metal/M4, sem jogo ou FPS;
-bootstrap completo, apresentação, integração AOT e Windows/Linux permanecem
-pendentes. [Cobertura e limites](../../docs/evidence/gs-wgpu-assessment.json).
+As comparações cobrem um conjunto finito em Metal/M4. A integração AOT privada
+de GoW II completou 120 frames de boot sem janela; uma execução mais longa
+parou na segunda passagem de alfa ainda não implementada. Isso não comprova
+menu, gameplay, qualidade de cenas ou FPS. Bootstrap completo, apresentação,
+áudio, integração de produto e Windows/Linux permanecem pendentes.
+[Componente](../../docs/evidence/gs-wgpu-assessment.json) e
+[AOT, regressões GLSL e limites](../../docs/evidence/gs-wgpu-aot.json).
 
 Código derivado do PCSX2 e este backend: **GPL-3.0-or-later**;
 [termos completos](COPYING.GPLv3). Essa licença é específica deste componente.

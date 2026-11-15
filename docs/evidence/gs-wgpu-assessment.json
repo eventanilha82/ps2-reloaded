@@ -2,6 +2,7 @@
   "schema_version": 1,
   "date": "2026-11-15",
   "status": "partial_GSDeviceWGPU_component_passed_finite_checks; product_integration_and_performance_pending",
+  "AOT_followup": "docs/evidence/gs-wgpu-aot.json",
   "owner_priority": "Reuse PCSX2 GS with a wgpu device backend and the validated native window/audio host, preserving WebRecomp AOT and macOS/Windows/Linux targets. Adoption still requires real-game quality, performance and lifecycle validation.",
   "scope": {
     "host": "macOS ARM64 / Apple M4",

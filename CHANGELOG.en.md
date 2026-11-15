@@ -10,8 +10,10 @@
   fixtures and provenance have a GPL-3.0-or-later component license.
   All four shaders have audited Rust preparation and opt-in CMake embedding.
   Rust/CMake component build from verified original sources, with pinned local
-  prerequisites and supervised caching. Complete bootstrap, AOT integration,
-  games and FPS on this backend remain pending.
+  prerequisites and supervised caching. AEM and GLSL fragment-depth output
+  normalized for Naga without changing GS arithmetic. Private GoW II AOT boot
+  reached 120 frames; alpha second pass, product integration, gameplay,
+  presentation and FPS remain pending.
 - **Rendered-source filtering:** field provenance selects the physical source
   grid for eligible upscaled bilinear samples. Feedback and native paths
   retain existing sampling; v7 states persist classification and read v6.

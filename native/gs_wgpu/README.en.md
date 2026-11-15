@@ -64,6 +64,12 @@ preserved. The command does not execute the test or open a window.
 Automatic acquisition of these prerequisites and adoption by game runners
 remain pending.
 
+TFX goes through five verified stages. Besides interfaces and bindings, the
+preparation normalizes two cases in Naga's GLSL frontend: matrix-column alpha
+access through a temporary vector and the `gl_FragDepth` built-in without a
+redeclaration. Original arithmetic is preserved. Fixtures check AEM and
+fragment depth against independent expectations and original Metal.
+
 `PS2_RELOADED_GS_WGPU_TESTS=ON` adds macOS fixture
 `ps2_reloaded_gs_wgpu_checks`, requiring test-service target
 `ps2_reloaded_gs_test_host`. Arguments, in order: adapted TFX path,
@@ -79,9 +85,12 @@ still fails on 18 pixels and returns a nonzero exit code.
 
 The implementation is partial and rejects missing operations explicitly.
 EXTBUF/YUV and several converters have code but have not received acceptance.
-Comparisons cover a finite Metal/M4 subset without games or FPS; full
-bootstrap, presentation, AOT integration and Windows/Linux remain pending.
-[Coverage and limits](../../docs/evidence/gs-wgpu-assessment.json).
+Comparisons cover a finite Metal/M4 subset. The private GoW II AOT integration
+completed 120 headless boot frames; a longer run stopped at the unimplemented
+alpha second pass. This does not validate menus, gameplay, scene quality or
+FPS. Full bootstrap, presentation, audio, product integration and Windows/Linux
+remain pending. [Component](../../docs/evidence/gs-wgpu-assessment.json) and
+[AOT, GLSL regressions and limits](../../docs/evidence/gs-wgpu-aot.json).
 
 PCSX2-derived code and this backend: **GPL-3.0-or-later**;
 [full terms](COPYING.GPLv3). This component has its own license.
