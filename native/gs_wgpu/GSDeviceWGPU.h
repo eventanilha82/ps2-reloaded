@@ -59,6 +59,9 @@ private:
 class GSDeviceWGPU final : public GSDevice
 {
 public:
+#ifdef PS2_RELOADED_GS_WGPU_EMBEDDED_SHADERS
+    GSDeviceWGPU(gswgpu::Context& context, RenderAPI api);
+#endif
     GSDeviceWGPU(gswgpu::Context& context, RenderAPI api, std::string tfx_source, std::string convert_source,
                  std::string merge_source, std::string interlace_source);
     ~GSDeviceWGPU() override;

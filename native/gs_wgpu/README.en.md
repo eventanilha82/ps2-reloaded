@@ -12,6 +12,7 @@ runners still use the PS2 Web Recomp renderer.
 |---|---|
 | `GSDeviceWGPU.h/.cpp` | Textures, uploads, copies, downloads, pipelines and GS draw submission |
 | `GSDeviceWGPUDisplay.cpp` | PCRTC composition and interlacing using GS shaders |
+| `GSDeviceWGPUEmbedded.cpp` | Opt-in constructor with all four shaders embedded in the executable |
 | `Context.h` | Retains instance/device handles supplied by the host; creates no adapter, window, surface or audio |
 | `selector_macros.inc` | Maps GS selectors to reused Vulkan shader variants |
 | `tests/` | Synthetic inputs, original Metal comparison and SW characterization |
@@ -22,14 +23,34 @@ The host defines CMake targets `ps2_reloaded_gs_core` and
 dependencies. `PS2_RELOADED_PCSX2_SOURCE` identifies the pinned tree.
 `add_subdirectory` creates static library `ps2_reloaded_gs_wgpu`.
 The host device must enable `Depth32FloatStencil8` and `DualSourceBlending`.
-The host keeps `gswgpu::Context` alive until device destruction and supplies
-adapted shaders. Automatic GS/resource staging remains pending.
+The host keeps `gswgpu::Context` alive until device destruction. It can supply
+adapted shaders to the constructor or embed them at build time.
+
+Resource preparation is a Rust development tool:
+
+```sh
+scripts/cargo.sh run --locked -p runtime-bridge --example prepare_gs_wgpu -- . "$PCSX2_SOURCE"
+```
+
+`PCSX2_SOURCE` identifies the pinned source revision. The tool checks all
+four originals and every transformation against `provenance.json` without
+changing the source. Its output under `.work/gs-wgpu/resources/` contains
+GLSL, `gs_wgpu_resources.h` and `origin.json`. Warm preparation preserves
+files; damaged content is repaired using whole-file replacement.
+
+Pass that directory as `-DPS2_RELOADED_GS_WGPU_RESOURCES=...` to the host's
+CMake build. It verifies all five outputs directly against the versioned
+manifest and enables `GSDeviceWGPU(context, api)`, requiring no GLSL file
+reads at runtime. The generated header embeds PCSX2 GPL code and retains
+that license. Complete GS source/dependency acquisition and build remain pending.
 
 `PS2_RELOADED_GS_WGPU_TESTS=ON` adds macOS fixture
 `ps2_reloaded_gs_wgpu_checks`, requiring test-service target
 `ps2_reloaded_gs_test_host`. Arguments, in order: adapted TFX path,
 `convert-wgpu.glsl` path and the pinned version's Metal resources directory.
 `merge-wgpu.glsl` and `interlace-wgpu.glsl` sit alongside the converter.
+With embedded resources, the only required argument is the Metal directory;
+the fixture does not read GLSL files.
 Supervise execution with a finite deadline; callbacks have an internal
 ten-second deadline. `--strict-sw-points` adds the HW/SW differential that
 still fails on 18 pixels and returns a nonzero exit code.

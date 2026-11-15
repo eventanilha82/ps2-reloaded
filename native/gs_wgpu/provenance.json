@@ -2,6 +2,12 @@
   "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
   "license": "GPL-3.0-or-later",
   "source_url": "https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "embedded_header": {
+    "file": "gs_wgpu_resources.h",
+    "output_sha256": "47d6710db051468afaae645a75a0741258a65965730da05436bf8cd2dfa230ba",
+    "format": 1,
+    "change": "Embed the four audited GLSL outputs as unchanged C++ raw strings."
+  },
   "derived_mapping": {
     "source": "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp",
     "source_sha256": "c78018f4407569cd4b8c77dbee7aa966eec4780fe24ef88cce59382c99b4240e",
@@ -65,6 +71,6 @@
   },
   "host_boundary": {
     "device_selection": "Retain instance/device handles supplied by the embedding host. No adapter, window, surface or audio creation.",
-    "shader_staging": "Exact original/adapted hashes are recorded above. Automatic GS source/resource staging and product integration remain pending."
+    "shader_staging": "runtime-bridge verifies every shader input/intermediate/output and the generated header against this manifest. GS source build and product integration remain pending."
   }
 }

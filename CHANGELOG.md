@@ -6,7 +6,9 @@
 
 - **GS experimental:** `native/gs_wgpu` reutiliza o GS do PCSX2 sobre pipelines
   gráficos wgpu, com AA1/depth, PCRTC e entrelaçamento comparados ao Metal.
-  Código, fixtures e proveniência próprios sob GPL-3.0-or-later. Bootstrap,
+  Código, fixtures e proveniência próprios sob GPL-3.0-or-later. Os quatro
+  shaders têm preparação Rust auditada e incorporação CMake opt-in.
+  Bootstrap GS completo,
   integração AOT, jogos e FPS nesse backend permanecem pendentes.
 - **Integração:** CLI Rust com SDK fixado; GoW I e II na mesma base PS2 Web
   Recomp → wgpu → Metal, com builds AOT, receipts e saves separados.
