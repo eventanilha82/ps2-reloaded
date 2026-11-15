@@ -33,10 +33,12 @@ GoW II já executou gameplay em 2×/4×; aceite técnico pendente. A direção
 priorizada é GS + wgpu sobre o host de janela/áudio existente, preservando
 macOS/Windows/Linux como alvos. O componente experimental já está em
 `native/gs_wgpu`; sua adoção exige integração e medições nos jogos.
-O [primeiro boot AOT sem janela](evidence/gs-wgpu-aot.json) de GoW II chegou
-a 240 frames, com a segunda passagem de alfa e sua variante Z-only.
-A próxima operação é a leitura de uma textura de profundidade no frame 244.
-Menu, gameplay e FPS nesse backend continuam abertos.
+A [integração AOT sem janela](evidence/gs-wgpu-aot.json) de GoW II já exibe
+o menu e a cinematic inicial até o frame EE 9.000 em 1×. Fontes de
+profundidade preservam os shaders GS por bindings adequados ao formato.
+A próxima operação é a transição de color clipping solicitada no frame EE
+1.354 ao carregar Rhodes Bathhouse. Gameplay, fidelidade de cenas e FPS
+nesse backend continuam abertos.
 Nenhum limite da API wgpu foi estabelecido.
 [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 Os alvos

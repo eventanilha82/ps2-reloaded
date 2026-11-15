@@ -78,6 +78,14 @@ da submissão. Cópias de feedback acompanham as escritas entre passagens e grup
 Uma passagem `no_color` usa somente o attachment de profundidade. Quando
 também não há DS, nenhum desenho é emitido.
 
+Texturas de profundidade nativas e `R32F` usam bindings de leitura sem filtro;
+texturas de cor mantêm os bindings com filtro. A classe do recurso participa
+da identidade do pipeline e da escolha do sampler. Os caminhos de profundidade
+e canal conservam o `texelFetch` e os cálculos originais do GS, sem conversão
+extra. Uma leitura comum de `R32F` com filtro linear é recusada antes do desenho.
+Fixtures próprias comparam formatos de profundidade 1/2/3, coordenadas,
+AEM, clamp/wrap e alternância de classes com expectativas inteiras e Metal.
+
 `PS2_RELOADED_GS_WGPU_TESTS=ON` acrescenta a fixture macOS
 `ps2_reloaded_gs_wgpu_checks`; requer o target de serviços de teste
 `ps2_reloaded_gs_test_host`. Ela recebe, nessa ordem, os caminhos do TFX
@@ -94,9 +102,10 @@ HW/SW que continua reprovado em 18 pixels; seu exit code é não zero.
 Implementação parcial: operações ausentes são recusadas explicitamente.
 EXTBUF/YUV e vários conversores têm código, mas não receberam aceite.
 As comparações cobrem um conjunto finito em Metal/M4. A integração AOT privada
-de GoW II completou 240 frames de boot sem janela; uma execução mais longa
-parou no frame 244 ao usar uma textura de profundidade ainda não suportada.
-Isso não comprova menu, gameplay, qualidade de cenas ou FPS. Bootstrap completo, apresentação,
+de GoW II exibiu o menu e a cinematic inicial até o frame EE 9.000, sem janela.
+O menu de load exibiu o save Rhodes Bathhouse; seu carregamento parou no
+frame EE 1.354, em uma transição de color clipping ainda ausente.
+Gameplay, fidelidade de cenas e FPS nesse backend continuam abertos. Bootstrap completo, apresentação,
 áudio, integração de produto e Windows/Linux permanecem pendentes.
 [Componente](../../docs/evidence/gs-wgpu-assessment.json) e
 [AOT, regressões GLSL e limites](../../docs/evidence/gs-wgpu-aot.json).

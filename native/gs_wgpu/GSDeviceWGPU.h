@@ -123,8 +123,8 @@ private:
                          const std::string& shader, const std::string& entry, Filter,
                          const void* constants, bool blend, u32 write_mask);
     WGPUCommandEncoder encoder = nullptr;
-    WGPUBindGroupLayout constants_layout = nullptr, textures_layout = nullptr;
-    WGPUPipelineLayout pipeline_layout = nullptr;
+    WGPUBindGroupLayout constants_layout = nullptr, textures_layout[2]{};
+    WGPUPipelineLayout pipeline_layout[2]{};
     std::unique_ptr<GSTextureWGPU> dummy, dummy_depth;
     std::vector<u16> expansion_indices;
     std::string tfx_source;

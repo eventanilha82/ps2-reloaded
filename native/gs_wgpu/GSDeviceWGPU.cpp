@@ -27,6 +27,12 @@ WGPUTextureFormat texture_format(GSTexture::Format format)
     default: GSDeviceWGPU::Unsupported("texture format");
     }
 }
+bool unfilterable_source(const GSHWDrawConfig& config)
+{
+    if (!config.tex) return false;
+    const auto format = static_cast<const GSTextureWGPU*>(config.tex)->native_format;
+    return format == WGPUTextureFormat_Depth32FloatStencil8 || format == WGPUTextureFormat_R32Float;
+}
 void check_rectangle(const GSVector4i& r, int width, int height)
 {
     if (r.x < 0 || r.y < 0 || r.z <= r.x || r.w <= r.y || r.z > width || r.w > height)
@@ -262,12 +268,16 @@ bool GSDeviceWGPU::Create(GSVSyncMode mode, bool throttle)
     }
     descriptor.entryCount = 5;
     descriptor.entries = textures;
-    textures_layout = wgpuDeviceCreateBindGroupLayout(context.device, &descriptor);
-    const WGPUBindGroupLayout layouts[] = {constants_layout, textures_layout};
-    auto pipeline = WGPU_PIPELINE_LAYOUT_DESCRIPTOR_INIT;
-    pipeline.bindGroupLayoutCount = 2;
-    pipeline.bindGroupLayouts = layouts;
-    pipeline_layout = wgpuDeviceCreatePipelineLayout(context.device, &pipeline);
+    for (unsigned nonfiltering = 0; nonfiltering < 2; nonfiltering++) {
+        textures[0].texture.sampleType = nonfiltering ? WGPUTextureSampleType_UnfilterableFloat : WGPUTextureSampleType_Float;
+        textures[2].sampler.type = nonfiltering ? WGPUSamplerBindingType_NonFiltering : WGPUSamplerBindingType_Filtering;
+        textures_layout[nonfiltering] = wgpuDeviceCreateBindGroupLayout(context.device, &descriptor);
+        const WGPUBindGroupLayout layouts[] = {constants_layout, textures_layout[nonfiltering]};
+        auto pipeline = WGPU_PIPELINE_LAYOUT_DESCRIPTOR_INIT;
+        pipeline.bindGroupLayoutCount = 2;
+        pipeline.bindGroupLayouts = layouts;
+        pipeline_layout[nonfiltering] = wgpuDeviceCreatePipelineLayout(context.device, &pipeline);
+    }
     Validate("create GS binding layouts");
     dummy = std::make_unique<GSTextureWGPU>(*this, GSTexture::Texture, 1, 1, 1, GSTexture::Format::Color);
     const u32 zero = 0;
@@ -287,11 +297,10 @@ void GSDeviceWGPU::Destroy()
     expansion_indices.clear();
     for (const auto& [key, pipeline] : pipelines) wgpuRenderPipelineRelease(pipeline);
     pipelines.clear();
-    if (pipeline_layout) wgpuPipelineLayoutRelease(pipeline_layout);
-    if (textures_layout) wgpuBindGroupLayoutRelease(textures_layout);
+    for (auto& layout : pipeline_layout) { if (layout) wgpuPipelineLayoutRelease(layout); layout = nullptr; }
+    for (auto& layout : textures_layout) { if (layout) wgpuBindGroupLayoutRelease(layout); layout = nullptr; }
     if (constants_layout) wgpuBindGroupLayoutRelease(constants_layout);
-    pipeline_layout = nullptr;
-    textures_layout = constants_layout = nullptr;
+    constants_layout = nullptr;
     wgpuQueueRelease(queue);
     queue = nullptr;
 }
@@ -508,11 +517,12 @@ WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
     if (!blend.IsEffective(config.colormask)) { blend = {}; ps.no_color1 = true; }
     const auto* rt = static_cast<GSTextureWGPU*>(config.rt);
     const auto* ds_texture = static_cast<GSTextureWGPU*>(config.ds);
+    const bool nonfiltering = unfilterable_source(config);
     std::ostringstream identity;
     identity << unsigned(config.vs.key) << ':' << ps.key_hi << ':' << ps.key_lo << ':'
              << blend.key << ':' << unsigned(config.colormask.key) << ':' << unsigned(config.depth.key)
              << ':' << unsigned(config.topology) << ':' << (rt ? rt->native_format : WGPUTextureFormat_Undefined) << ':'
-             << (ds_texture ? ds_texture->native_format : WGPUTextureFormat_Undefined);
+             << (ds_texture ? ds_texture->native_format : WGPUTextureFormat_Undefined) << ':' << nonfiltering;
     const auto key = identity.str();
     if (const auto existing = pipelines.find(key); existing != pipelines.end()) return existing->second;
 
@@ -564,7 +574,7 @@ WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
     pixel.module = fragment; pixel.entryPoint = {"main", 4};
     pixel.targetCount = ps.no_color ? 0 : 1; pixel.targets = ps.no_color ? nullptr : &color;
     auto descriptor = WGPU_RENDER_PIPELINE_DESCRIPTOR_INIT;
-    descriptor.layout = pipeline_layout;
+    descriptor.layout = pipeline_layout[nonfiltering];
     descriptor.vertex.module = vertex; descriptor.vertex.entryPoint = {"main", 4};
     if (config.vs.expand == GSHWDrawConfig::VSExpand::None) {
         descriptor.vertex.bufferCount = 1; descriptor.vertex.buffers = &vertices;
@@ -631,12 +641,17 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
         alpha->require_full_barrier = second.require_full_barrier;
     }
     const GSHWDrawConfig* passes[] = {&config, alpha ? &*alpha : nullptr};
+    const bool nonfiltering = unfilterable_source(config);
     bool feedback = false, depth_feedback = false, full_barrier = false;
     for (const auto* pass : passes) if (pass) {
         if (pass->ps.rov_color || unsigned(pass->ps.rov_depth)) Unsupported("ROV draw");
         if (!pass->ps.no_color && !rt) throw std::runtime_error("GS color pass without color target");
         if (pass->ps.iip != pass->vs.iip) throw std::runtime_error("GS VS/PS interpolation mismatch");
-        if (pass->ps.depth_fmt) Unsupported("depth texture source");
+        // The original depth/channel paths use texelFetch, independent of the
+        // GS sampler bits. Do not silently change an ordinary filtered read.
+        if (nonfiltering && pass->ps.tfx != 4 && !pass->ps.depth_fmt && !pass->ps.channel && !pass->ps.tex_is_fb &&
+            (pass->sampler.IsMagFilterLinear() || pass->sampler.IsMinFilterLinear() || pass->sampler.IsMipFilterLinear()))
+            Unsupported("filtered float32 source");
         if (pass->ps.colclip_hw) Unsupported("colclip hardware draw");
         if (pass->ps.sw_aniso) Unsupported("software anisotropic filtering");
         if (pass->depth.date || pass->depth.date_one) Unsupported("stencil DATE");
@@ -697,9 +712,9 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
         ps_buffers[i] = make_buffer(*this, &passes[i]->cb_ps, sizeof(config.cb_ps), WGPUBufferUsage_Uniform);
     auto bind = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
     auto sd = WGPU_SAMPLER_DESCRIPTOR_INIT;
-    sd.magFilter = config.sampler.IsMagFilterLinear() ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
-    sd.minFilter = config.sampler.IsMinFilterLinear() ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
-    sd.mipmapFilter = config.sampler.IsMipFilterLinear() ? WGPUMipmapFilterMode_Linear : WGPUMipmapFilterMode_Nearest;
+    sd.magFilter = !nonfiltering && config.sampler.IsMagFilterLinear() ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
+    sd.minFilter = !nonfiltering && config.sampler.IsMinFilterLinear() ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
+    sd.mipmapFilter = !nonfiltering && config.sampler.IsMipFilterLinear() ? WGPUMipmapFilterMode_Linear : WGPUMipmapFilterMode_Nearest;
     sd.addressModeU = config.sampler.tau ? WGPUAddressMode_Repeat : WGPUAddressMode_ClampToEdge;
     sd.addressModeV = config.sampler.tav ? WGPUAddressMode_Repeat : WGPUAddressMode_ClampToEdge;
     // Same clamp contract as pinned GSDeviceVK::GetSampler.
@@ -714,7 +729,7 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
     images[2].binding = 8; images[2].sampler = sampler;
     images[3].binding = 4; images[3].textureView = depth_copy ? depth_copy->sample_view : dummy_depth->sample_view;
     images[4].binding = 1; images[4].textureView = palette->sample_view;
-    bind.layout = textures_layout; bind.entryCount = 5; bind.entries = images;
+    bind.layout = textures_layout[nonfiltering]; bind.entryCount = 5; bind.entries = images;
     textures = wgpuDeviceCreateBindGroup(context.device, &bind);
     Validate("GS draw resources");
     for (unsigned pass_index = 0; pass_index < (alpha ? 2u : 1u); pass_index++) {

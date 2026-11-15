@@ -538,6 +538,7 @@ void depth_copy_checks(GSDeviceWGPU& device)
     device.CopyRect(clone.get(), color.get(), clone->GetRect(), 0, 0);
     compare("GPU_depth_snapshot_survives_later_write", read(device, color.get()), std::vector<u32>(256, 0x3f000000));
 }
+#include "depth_source.inc"
 void frontend_checks(GSDeviceWGPU& device)
 {
     require(cpuinfo_initialize(), "initialize GS ISA selection");
@@ -889,6 +890,7 @@ int main(int argc, char** argv)
         aem_checks(device);
         fragment_depth_checks(device);
         alpha_pass_checks(device);
+        depth_source_checks(device);
         expanded_frontend_checks(device, strict_sw_points);
         display_checks(device);
         device.Wait();

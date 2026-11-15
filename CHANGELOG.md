@@ -13,9 +13,11 @@
   com pré-requisitos locais fixados e cache supervisionado. AEM e saída de
   profundidade GLSL normalizados para Naga, sem mudar os cálculos do GS.
   Segunda passagem de alfa com AREF, máscaras, Z e feedback próprios;
-  `no_color` preserva a cor, inclusive sem target de cor. Boot AOT privado
-  de GoW II até 240 frames; leitura de texturas de profundidade, integração
-  de produto, gameplay, apresentação e FPS permanecem pendentes.
+  `no_color` preserva a cor, inclusive sem target de cor. Fontes nativas de
+  profundidade/`R32F` têm bindings, samplers e cache próprios à classe do
+  recurso; leitura linear comum de `R32F` é recusada explicitamente.
+  Menu e cinematic AOT privados de GoW II observados; load para em color
+  clipping. Integração de produto, gameplay, apresentação e FPS pendentes.
 - **Integração:** CLI Rust com SDK fixado; GoW I e II na mesma base PS2 Web
   Recomp → wgpu → Metal, com builds AOT, receipts e saves separados.
 - **Gráficos:** AA1 geral, composição dos dois circuitos PCRTC, sampler com

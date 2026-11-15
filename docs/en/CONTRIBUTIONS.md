@@ -208,6 +208,13 @@ shared but refreshed at the required barriers, including overlapping groups.
 deliberate-defect controls verify these contracts; complete game scenes and
 performance remain open.
 
+Native depth and `R32F` sources use a nonfiltering binding class, included in
+pipeline identity and sampler selection. Original GS `texelFetch` paths are
+unchanged; ordinary linear `R32F` reads are refused. Own/Metal oracles and
+layout/cache/sampler controls verify the distinction. The cache control
+causes a fatal wgpu-native submission-validation rejection, caught by a
+private signal guard.
+
 Status: **needs game and upstream-backend verification**. The synthetic Metal
 gate passes; the strict HW/SW point differential retains 18 differences.
 This does not establish a PS2 hardware defect or approve a patch for all

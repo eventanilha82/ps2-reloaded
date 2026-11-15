@@ -33,11 +33,12 @@ platforms. [Evidence](../evidence/gs-aot-proof.json).
 **Experimental GS + wgpu:** the [component](../../native/gs_wgpu/README.en.md)
 passed its synthetic Metal gate at 1×/2×/4×, including AA1 and PCRTC/interlace.
 The strict fractional-point HW/SW test retains 18 differences and a nonzero
-exit code. The private GoW II AOT integration completed 240 headless boot
-frames, with alpha second pass and its depth-only variant. A longer run stopped
-at frame 244 on an unsupported depth texture source. Menus,
-gameplay, scenes, audio and FPS are not accepted on this backend; the matrix
-above is preserved. [Component](../evidence/gs-wgpu-assessment.json) and
+exit code. The private GoW II AOT integration displayed the menu and opening
+cinematic through EE frame 9,000 at 1× headlessly. The load menu displayed the
+Rhodes Bathhouse save; loading stopped at EE frame 1,354 on an unimplemented
+color-clipping transition. Gameplay, scene fidelity, audio, presentation and
+FPS are not accepted on this backend; the matrix above is preserved.
+[Component](../evidence/gs-wgpu-assessment.json) and
 [AOT](../evidence/gs-wgpu-aot.json).
 
 The [EE oracle](../evidence/ee-differential.json) compares an original
