@@ -84,9 +84,10 @@ confirmation for upscaled runs; switching N recreates neither cards nor AOT.
 wgpu/Metal pipeline initialization still belongs to each process's startup.
 
 Scales above 1× are experimental: both games produced 4096×3584 captures
-after a real load at 8×, but the triangle target-copy diagnostic still shows
-subpixel errors. These captures establish dimensions and integration;
-quality and FPS acceptance remain open.
+after a real load at 8×. C34 fixes eligible rendered-source bilinear;
+the POINT/STQ control at 3× and effect comparisons remain open. Dimensions
+and integration do not certify complete fidelity or sustained FPS.
+[C34 and limits](../evidence/gpu-source-provenance.json).
 
 Memory grows approximately with N². Per-resource API limits do not guarantee
 total available memory, sustained FPS or audio synchronization. The developer

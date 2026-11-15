@@ -17,7 +17,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.hpp"
 before_sha256 = "63c5ab110f9767eeab7cf5ce2a43511c6810d21aee628ce3c7e56e865f9b1c8a"
-after_sha256 = "95bcfc42f31173c5269604974b8e2564ac9a4efeaebca04026849c57661aded4"
+after_sha256 = "a225afe093f5e2ce9079635eb6368c7e8d957488a61f0aaa93ba4f1a2225a837"
 
 # C15: compose PCRTC read circuits in the existing scanout pass.
 [[files.edits]]
@@ -39,4 +39,48 @@ struct DisplaySource {
     std::uint32_t pmode = 0, bgcolor = 0;
     bool halved = false;
 };
+'''
+
+[[files.edits]]
+before = '''
+    std::uint32_t width, height;
+};
+
+Mode mode();
+bool init(Mode m);
+void draw(const State &s, const Vertex *v, int count);
+'''
+after = '''
+    std::uint32_t width, height;
+};
+
+// Aggregate bit masks over the physical sample planes. Unknown dominates
+// filtering eligibility and may coexist with rendered bits.
+struct Provenance {
+    std::vector<std::uint32_t> rendered, unknown;
+};
+
+Mode mode();
+bool init(Mode m);
+void draw(const State &s, const Vertex *v, int count);
+'''
+
+[[files.edits]]
+before = '''
+bool finish_download(std::uint32_t serial);
+void read_state(std::vector<std::uint32_t> &vram, std::uint32_t &scale, std::vector<std::uint32_t> &clut);
+void write_state(const std::vector<std::uint32_t> &vram, std::uint32_t scale, const std::vector<std::uint32_t> &clut);
+bool display(const DisplaySource &src, std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height);
+bool display_async(const DisplaySource &src, std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height);
+bool attach_surface(const SurfaceTarget &target);
+'''
+after = '''
+bool finish_download(std::uint32_t serial);
+void read_state(std::vector<std::uint32_t> &vram, std::uint32_t &scale, std::vector<std::uint32_t> &clut);
+void write_state(const std::vector<std::uint32_t> &vram, std::uint32_t scale, const std::vector<std::uint32_t> &clut);
+void read_state(std::vector<std::uint32_t> &vram, std::uint32_t &scale, std::vector<std::uint32_t> &clut, Provenance &provenance);
+void write_state(const std::vector<std::uint32_t> &vram, std::uint32_t scale, const std::vector<std::uint32_t> &clut, const Provenance &provenance);
+bool display(const DisplaySource &src, std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height);
+bool display_async(const DisplaySource &src, std::vector<std::uint32_t> &rgba, std::uint32_t &width, std::uint32_t &height);
+bool attach_surface(const SurfaceTarget &target);
 '''

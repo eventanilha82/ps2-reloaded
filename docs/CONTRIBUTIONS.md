@@ -171,3 +171,20 @@ Conflitos com framebuffer, Z e texturas pendentes usam endereços módulo
 [Evidência e limites](evidence/gpu-upload-order.json).
 Estado: regressões sintéticas, integração nativa e replays verificados.
 Isolar impacto específico em jogo antes do envio upstream.
+
+## C34 — Rascunho para PS2 Web Recomp
+
+Destino: estado GS, `gpu/gpu.hpp`, `gpu/gpu.cpp` e shaders comum/AA1.
+O hint de páginas não distingue campos nativos, renderizados e desconhecidos.
+Manter máscaras R/U por palavra física; uploads limpam campos substituídos,
+desenhos marcam escritas efetivas e cópias transportam a classificação junto
+à origem congelada. O bilinear de fontes renderizadas elegíveis consulta
+texel e fase da origem em vez de reutilizar a fase do destino. A seleção
+considera dependências por canal, AEM, paleta e taps com peso não nulo.
+Conservar POINT e feedback existentes; serializar mapas em v7 e carregar
+v6 ampliado como desconhecido. O controle legado reproduz o desvio bilinear
+em 2×; um diagnóstico POINT/STQ em 3× permanece aberto nos dois caminhos.
+[Evidência e limites](evidence/gpu-source-provenance.json).
+Estado: regressões, revisão independente, integração e replays verificados.
+Comparar cenas com referência e FPS sustentado antes do envio upstream.
+Nenhum envio upstream realizado.

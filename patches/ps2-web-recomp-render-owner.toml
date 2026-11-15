@@ -4,7 +4,7 @@
 [[files]]
 path = "gs.cpp"
 before_sha256 = "6c6a657899284c8d6f131137b954e6d960805920299e90f6bc1ca65c1e7e8f7a"
-after_sha256 = "408c5274445a8d724722254a097891104f013e427813344b24d85b10b62fe9e4"
+after_sha256 = "f9f0ea92f58bc9ed6a299cfc664b2d8e51172790d9e8a93cc9bc5ecd75c7a43b"
 
 [[files.edits]]
 before = '''
@@ -367,6 +367,121 @@ bool copy_frame(const DisplayRegs &r, std::vector<std::uint32_t> &rgba, std::uin
 
 '''
 
+[[files.edits]]
+before = '''
+#include "raster.hpp"
+#include "../hw.hpp"
+#include "gpu/gpu.hpp"
+
+#include "ps2/state.hpp"
+#include "ps2/system.hpp"
+'''
+after = '''
+#include "raster.hpp"
+#include "../hw.hpp"
+#include "gpu/gpu.hpp"
+#include "gpu/gpu_scale.hpp"
+
+#include "ps2/state.hpp"
+#include "ps2/system.hpp"
+'''
+
+[[files.edits]]
+before = '''
+std::atomic<std::uint32_t> g_state_done{0};
+std::string g_state_error;
+
+void render_state(ps2::state::Stream &s) {
+    flush_and_wait();
+    s.pod(g_state);
+'''
+after = '''
+std::atomic<std::uint32_t> g_state_done{0};
+std::string g_state_error;
+
+void state_vector(ps2::state::Stream &s, std::vector<std::uint32_t> &v,
+                  std::size_t expected, bool empty_allowed, const char *name) {
+    const auto n = s.count(v.size());
+    if (n != expected && !(empty_allowed && n == 0))
+        throw std::runtime_error(std::string("invalid GS state ") + name + " count");
+    if (s.loading()) v.resize(n);
+    if (n != 0) s.bytes(v.data(), static_cast<std::size_t>(n) * 4);
+}
+
+void render_state(ps2::state::Stream &s) {
+    flush_and_wait();
+    s.pod(g_state);
+'''
+
+[[files.edits]]
+before = '''
+    s.pod(g_carry);
+    s.size(g_carried);
+    std::vector<std::uint32_t> vram, clut;
+    std::uint32_t scale = 1;
+#ifdef PS2_GPU
+    if (s.saving() && gpu_on()) {
+        gpu::download(g_memory);
+        gpu::read_state(vram, scale, clut);
+    }
+#endif
+    s.bytes(g_memory, kMemorySize);
+    s.pod(scale);
+    s.vec(vram);
+    s.vec(clut);
+#ifdef PS2_GPU
+    if (s.loading() && gpu_on()) {
+        if (vram.empty()) {
+'''
+after = '''
+    s.pod(g_carry);
+    s.size(g_carried);
+    std::vector<std::uint32_t> vram, clut;
+    gpu::Provenance provenance;
+    std::uint32_t scale = 1;
+#ifdef PS2_GPU
+    if (s.saving() && gpu_on()) {
+        gpu::download(g_memory);
+        if (s.version() >= 7) gpu::read_state(vram, scale, clut, provenance);
+        else gpu::read_state(vram, scale, clut);
+    }
+#endif
+    s.bytes(g_memory, kMemorySize);
+    s.pod(scale);
+    if (scale < 1 || scale > ps2::host::scale::maximum) throw std::runtime_error("invalid GS state scale");
+    state_vector(s, vram, std::size_t(kMemorySize / 4) * scale * scale, true, "VRAM");
+    if (vram.empty() && scale != 1) throw std::runtime_error("empty scaled GS state");
+    state_vector(s, clut, 512, true, "CLUT");
+    if (s.version() >= 7) {
+        const auto words = scale > 1 ? kMemorySize / 4 : 0;
+        state_vector(s, provenance.rendered, words, false, "rendered");
+        state_vector(s, provenance.unknown, words, false, "unknown");
+    }
+#ifdef PS2_GPU
+    if (s.loading() && gpu_on()) {
+        if (vram.empty()) {
+'''
+
+[[files.edits]]
+before = '''
+            clut.assign(g_state.clut, g_state.clut + 512);
+            scale = 1;
+        }
+        gpu::write_state(vram, scale, clut);
+    }
+#endif
+}
+'''
+after = '''
+            clut.assign(g_state.clut, g_state.clut + 512);
+            scale = 1;
+        }
+        if (s.version() >= 7) gpu::write_state(vram, scale, clut, provenance);
+        else gpu::write_state(vram, scale, clut);
+    }
+#endif
+}
+'''
 [[files]]
 path = "queue.hpp"
 before_sha256 = "04cb009d963d2328d2b3519658975a3acdabd6f1dc5825cca9741880b3502a2d"

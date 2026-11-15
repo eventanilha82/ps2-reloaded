@@ -44,8 +44,9 @@ the game's original mode and projection; stretching the output does not qualify.
    base without clock changes. Validate 2×/3× in games, progress to 4K and
    address gaps such as SPU2 reverb with dedicated reference/tests. Selection 1–8×
    and the 4096×3584 raster are checked in real loads of both games; enhanced
-   quality acceptance first requires correcting triangle target-sampling phase
-   and comparing effects. [C26 controls](../evidence/internal-resolution.json).
+   quality acceptance requires reference-scene comparisons for C34, resolving
+   the POINT/STQ control at 3× and validating effects. [C26 controls](../evidence/internal-resolution.json),
+   [C34 provenance/filter](../evidence/gpu-source-provenance.json).
 
    Validate bin-reference counts and list capacity before allocation;
    extreme workloads need splitting or explicit refusal while preserving order.

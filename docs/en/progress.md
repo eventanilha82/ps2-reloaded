@@ -11,7 +11,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | M7 | Preparation: ARM64 CLI ZIP with notices and integrity; distribution signing/notarization and Linux/Windows pending |
 | M6 | Current priority: GPU rasterization cost; release launcher and opt-in 1–8× scaling delivered, enhanced fidelity and sustained FPS open |
-| Internal resolution | C26: adapter limits/confirmation and 4096×3584 captures after real loads of both games at 8×; >1× experimental, triangle target copy has subpixel errors |
+| Source provenance | C34: 11,275,080 samples and 717 metadata checks on Metal 1–8×; preserved 1× in both games, exact v7 roundtrips and v6 continuations; POINT/STQ and sustained FPS open |
+| Internal resolution | 1–8× selection and 4096×3584 captures verified; C34 handles eligible rendered-source bilinear. >1× remains experimental, with POINT/STQ identity, effects and sustained FPS open |
 | EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |
 | FPU control | C22: 77 cases and 1,296 bytes match PS2 observations published by ps2autotests; PCSX2 recompiler agrees, interpreter differs; arithmetic/exceptions open |
 | EE division | C23: 76 cases/1,280 bytes; 36 published hardware results, contract-derived flags and original variants; conversion regressions and preserved VU behavior |
@@ -63,6 +64,7 @@ Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
 [C31 copy capacity](../evidence/gpu-local-copy.json),
 [C32 copy ordering](../evidence/gpu-copy-order.json),
 [C33 upload ordering](../evidence/gpu-upload-order.json),
+[C34 provenance and sampling](../evidence/gpu-source-provenance.json),
 [macOS package and C27 bootstrap](../evidence/macos-package.json),
 [GoW I state replay](../evidence/gow1-state-replay.json),
 [GoW I progression](../evidence/gow1-progression.json),
