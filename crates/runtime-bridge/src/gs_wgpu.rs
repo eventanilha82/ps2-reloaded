@@ -299,6 +299,7 @@ mod tests {
     use std::path::PathBuf;
 
     struct Scratch(PathBuf);
+    static NEXT_SCRATCH: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     impl Scratch {
         fn new() -> Result<Self> {
             let base = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.work/gs-resources-tests");
@@ -306,7 +307,11 @@ mod tests {
             let unique = std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)?
                 .as_nanos();
-            let root = base.join(format!("{}-{unique} espaço d'água", std::process::id()));
+            let sequence = NEXT_SCRATCH.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let root = base.join(format!(
+                "{}-{unique}-{sequence} espaço d'água",
+                std::process::id()
+            ));
             fs::create_dir(&root)?;
             Ok(Self(root))
         }

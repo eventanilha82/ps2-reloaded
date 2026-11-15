@@ -15,7 +15,8 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Prova GS + AOT | Fixtures: 65.319 verificações por escala em 1×/2×/4×; replay contínuo/retomado com estado inteiro igual. GoW II em 2×/4× observado pelo usuário; corte de áudio na troca de janelas e desempenho da correção permanecem abertos |
 | Avaliação GS + wgpu | 39 casos sintéticos/60.672 pixels conferidos no M4: pipelines GS, textura, blending, feedback ordenado, DATE por cópia e profundidade; três controles detectam cópia congelada. Backend completo, variantes, cenas e FPS pendentes |
 | Device GS + wgpu | Componente experimental em `native/gs_wgpu`: 2.148.059 verificações sem falhas no gate Metal, com AA1, expansão e PCRTC/entrelaçamento em 1×/2×/4×. Diferencial estrito HW/SW de pontos: 18 diferenças; jogos e FPS pendentes |
-| Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos; build completo das fontes GS permanece aberto |
+| Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos |
+| Build GS + wgpu | Entrada Rust/CMake reconstrói o componente a partir dos 2.934 arquivos originais, sem patch; auxiliares extraídos com hashes. Requer bibliotecas de desenvolvimento fixadas já disponíveis; AOT/jogos continuam abertos |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
@@ -39,7 +40,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Automatizar o build das fontes GS, completar conversores/hazards/multipass e apresentação; integrar o componente ao AOT e validar cenas, desempenho e transições no host existente |
+| Próximo fechamento | Integrar o componente ao AOT e usar as paradas reais para completar conversores/hazards/multipass/apresentação; validar cenas, desempenho e transições no host existente |
 
 ## Contratos vigentes
 

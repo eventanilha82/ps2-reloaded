@@ -139,7 +139,9 @@ remains a failure and also occurs with the original Metal device.
 
 Rust preparation verifies all four shaders and generates an embeddable header;
 CMake checks their hashes against the versioned manifest.
-Complete GS source bootstrap, complete conversions/hazards, every physical depth
+The Rust/CMake build recompiles the component with the verified original GS tree;
+it uses developer prerequisites already available at the pinned versions.
+Automatic prerequisite acquisition, complete conversions/hazards, every physical depth
 phase, multipass, presentation and AOT integration remain open. EXTBUF/YUV
 has code without acceptance; initial interlace-history fields are also not
 accepted. No game performance has been measured on this backend. Window/audio
