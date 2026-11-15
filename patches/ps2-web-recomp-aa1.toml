@@ -309,7 +309,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "4614e39f3f8dc9cc5b07e643f525c29923936d7612dcaae33f45fab98b409878"
+after_sha256 = "ccb93c658ad99629497d969efe4615d7528777c06a1b5366c6bd89b01ee7bad4"
 
 [[files.edits]]
 before = '''
@@ -1385,10 +1385,248 @@ WGPUBindGroup command_group(Pipeline pipeline) {
         if (!g_copy_group) throw std::runtime_error("ordered copy requires winner bind group");
         return g_copy_group;
 '''
+
+[[files.edits]]
+before = '''
+};
+std::vector<Decode> g_decodes;
+
+void plan_decodes(std::uint32_t prims) {
+    Batch &b = g_batch;
+    g_decodes.clear();
+'''
+after = '''
+};
+std::vector<Decode> g_decodes;
+
+// Full native-coordinate source domain after the GS wrap/clamp mode.
+// Scaled sampling never assumes raw UV bounds survive REGION_REPEAT.
+void source_axis(std::uint32_t mode, std::uint32_t region, int size, int &lo, int &hi) {
+    const int mn = static_cast<int>(region & 0x3FFu), mx = static_cast<int>(region >> 16);
+    lo = 0;
+    hi = size - 1;
+    if (mode == 2u) { lo = std::min(mn, mx); hi = std::max(mn, mx); }
+    if (mode == 3u) { lo = mx; hi = mn | mx; }
+}
+
+void source_rect(const std::uint32_t *setup, int &u0, int &v0, int &u1, int &v1) {
+    source_axis((setup[7] >> 24) & 3u, setup[18], 1 << (setup[15] & 0xFFu), u0, u1);
+    source_axis((setup[7] >> 26) & 3u, setup[19], 1 << (setup[15] >> 8), v0, v1);
+}
+
+// Preserve cached feedback, own-word reads and TEXFLUSH visibility exactly.
+// Until a stronger proof exists, a source that can see a batch's writes keeps
+// the existing filter. This flag only annotates copied batch setup records.
+void native_samples() {
+    if (g_scale == 1) return;
+    Batch &b = g_batch;
+    const Range frame = pages(b.fbp, b.fbw, b.fpsm, b.minx, b.miny, b.maxx, b.maxy);
+    const Range depth = pages(b.zbp, b.fbw, b.zpsm, b.minx, b.miny, b.maxx, b.maxy);
+    for (std::size_t i = 0; i < b.setups.size(); i += kSetupWords) {
+        auto *setup = b.setups.data() + i;
+        if (!(setup[0] & 2u)) continue;
+        int u0, v0, u1, v1;
+        source_rect(setup, u0, v0, u1, v1);
+        const Range texture = region(setup[12], setup[13], setup[14], u0, v0, u1, v1);
+        if (!rendered(pages(setup[12], setup[13], setup[14], u0, v0, u1, v1)) ||
+            physical_overlap(texture, frame) || (b.zwrite && physical_overlap(texture, depth)))
+            setup[0] |= 131072u;
+    }
+}
+
+void plan_decodes(std::uint32_t prims) {
+    Batch &b = g_batch;
+    g_decodes.clear();
+'''
+
+[[files.edits]]
+before = '''
+        }
+    }
+    g_span_start[prims] = static_cast<std::uint32_t>(g_spans.size());
+    plan_decodes(prims);
+    const std::uint32_t prim_offset = arena_append(b.prims.data(), b.prims.size() * 4);
+    const std::uint32_t setup_offset = arena_append(b.setups.data(), b.setups.size() * 4);
+'''
+after = '''
+        }
+    }
+    g_span_start[prims] = static_cast<std::uint32_t>(g_spans.size());
+    native_samples();
+    plan_decodes(prims);
+    const std::uint32_t prim_offset = arena_append(b.prims.data(), b.prims.size() * 4);
+    const std::uint32_t setup_offset = arena_append(b.setups.data(), b.setups.size() * 4);
+'''
+
+[[files.edits]]
+before = '''
+    g_tile_count.assign(static_cast<std::size_t>(g_tiles_per_row) * g_tiles_per_row, 0);
+    g_tile_fill.assign(static_cast<std::size_t>(g_tiles_per_row) * g_tiles_per_row, 0);
+    g_field_words = (1u << 19) * g_scale * g_scale;
+    g_vram = make_buffer(static_cast<std::uint64_t>(kMemorySize) * g_scale * g_scale, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc | WGPUBufferUsage_CopyDst);
+    std::vector<std::uint32_t> tables;
+    swizzle_tables(tables);
+    g_tables = make_buffer(tables.size() * 4, WGPUBufferUsage_Storage | WGPUBufferUsage_CopyDst);
+    wgpuQueueWriteBuffer(g_queue, g_tables, 0, tables.data(), tables.size() * 4);
+    g_clut = make_buffer(static_cast<std::uint64_t>(kClutSlots) * kClutEntries * 4, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc | WGPUBufferUsage_CopyDst);
+    g_scratch = make_buffer((static_cast<std::uint64_t>(g_copy_words) + 2ull * g_field_words) * 4, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc);
+    g_cache = make_buffer(static_cast<std::uint64_t>(kCacheWords) * 4, WGPUBufferUsage_Storage | WGPUBufferUsage_CopyDst);
+    g_decoded = make_buffer(static_cast<std::uint64_t>(kDecodedWords) * 4, WGPUBufferUsage_Storage);
+    if (const char *decode = std::getenv("PS2_DECODE")) g_decode = std::atoi(decode) != 0;
+'''
+after = '''
+    g_tile_count.assign(static_cast<std::size_t>(g_tiles_per_row) * g_tiles_per_row, 0);
+    g_tile_fill.assign(static_cast<std::size_t>(g_tiles_per_row) * g_tiles_per_row, 0);
+    g_field_words = (1u << 19) * g_scale * g_scale;
+    const auto metadata_bytes = g_scale > 1 ? 2ull * kMemorySize : 0ull;
+    g_vram = make_buffer(static_cast<std::uint64_t>(kMemorySize) * g_scale * g_scale + metadata_bytes, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc | WGPUBufferUsage_CopyDst);
+    std::vector<std::uint32_t> tables;
+    swizzle_tables(tables);
+    g_tables = make_buffer(tables.size() * 4, WGPUBufferUsage_Storage | WGPUBufferUsage_CopyDst);
+    wgpuQueueWriteBuffer(g_queue, g_tables, 0, tables.data(), tables.size() * 4);
+    g_clut = make_buffer(static_cast<std::uint64_t>(kClutSlots) * kClutEntries * 4, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc | WGPUBufferUsage_CopyDst);
+    g_scratch = make_buffer((static_cast<std::uint64_t>(g_copy_words) + 2ull * g_field_words) * 4 + metadata_bytes, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc);
+    g_cache = make_buffer(static_cast<std::uint64_t>(kCacheWords) * 4, WGPUBufferUsage_Storage | WGPUBufferUsage_CopyDst);
+    g_decoded = make_buffer(static_cast<std::uint64_t>(kDecodedWords) * 4, WGPUBufferUsage_Storage);
+    if (const char *decode = std::getenv("PS2_DECODE")) g_decode = std::atoi(decode) != 0;
+'''
+
+[[files.edits]]
+before = '''
+    read_back(g_scratch, bytes, memory + offset, offset);
+}
+
+void read_state(std::vector<std::uint32_t> &vram, std::uint32_t &scale, std::vector<std::uint32_t> &clut) {
+    flush_all();
+    submit();
+    scale = g_scale;
+'''
+after = '''
+    read_back(g_scratch, bytes, memory + offset, offset);
+}
+
+namespace {
+void read_state_impl(std::vector<std::uint32_t> &vram, std::uint32_t &scale,
+                     std::vector<std::uint32_t> &clut, Provenance *provenance) {
+    flush_all();
+    submit();
+    scale = g_scale;
+'''
+
+[[files.edits]]
+before = '''
+    read_back(g_vram, vram.size() * 4, vram.data());
+    clut.resize(kClutEntries);
+    read_back(g_clut, kClutEntries * 4, clut.data(), static_cast<std::uint64_t>(g_clut_slot) * kClutEntries * 4);
+}
+
+void write_state(const std::vector<std::uint32_t> &vram, std::uint32_t scale, const std::vector<std::uint32_t> &clut) {
+    wait_idle();
+    const std::size_t words = kMemorySize / 4;
+    const std::uint32_t from = scale * scale, to = g_scale * g_scale;
+    std::fill(std::begin(g_rendered), std::end(g_rendered), from == to && to > 1);
+    if (from == to && vram.size() == words * to) {
+        wgpuQueueWriteBuffer(g_queue, g_vram, 0, vram.data(), vram.size() * 4);
+    } else {
+        std::vector<std::uint32_t> layers(words * to);
+'''
+after = '''
+    read_back(g_vram, vram.size() * 4, vram.data());
+    clut.resize(kClutEntries);
+    read_back(g_clut, kClutEntries * 4, clut.data(), static_cast<std::uint64_t>(g_clut_slot) * kClutEntries * 4);
+    if (provenance) {
+        provenance->rendered.clear();
+        provenance->unknown.clear();
+        if (g_scale > 1) {
+            provenance->rendered.resize(kMemorySize / 4);
+            provenance->unknown.resize(kMemorySize / 4);
+            const auto offset = static_cast<std::uint64_t>(g_copy_words) * 4;
+            read_back(g_vram, kMemorySize, provenance->rendered.data(), offset);
+            read_back(g_vram, kMemorySize, provenance->unknown.data(), offset + kMemorySize);
+        }
+    }
+}
+
+void write_state_impl(const std::vector<std::uint32_t> &vram, std::uint32_t scale,
+                      const std::vector<std::uint32_t> &clut, const Provenance *provenance) {
+    const std::size_t words = kMemorySize / 4;
+    if (scale < 1 || scale > ps2::host::scale::maximum || vram.size() != words * scale * scale)
+        throw std::runtime_error("invalid GS state scale or VRAM size");
+    if (!clut.empty() && clut.size() != kClutEntries)
+        throw std::runtime_error("invalid GS state CLUT size");
+    if (provenance) {
+        const auto expected = scale > 1 ? words : 0;
+        if (provenance->rendered.size() != expected || provenance->unknown.size() != expected)
+            throw std::runtime_error("invalid GS provenance size");
+    }
+    // Validate before flushing pending work or changing the live buffers.
+    wait_idle();
+    const std::uint32_t from = scale * scale, to = g_scale * g_scale;
+    std::fill(std::begin(g_rendered), std::end(g_rendered), from == to && to > 1);
+    if (from == to) {
+        wgpuQueueWriteBuffer(g_queue, g_vram, 0, vram.data(), vram.size() * 4);
+    } else {
+        std::vector<std::uint32_t> layers(words * to);
+'''
+
+[[files.edits]]
+before = '''
+            for (std::uint32_t k = 0; k < to; ++k) layers[w * to + k] = vram[w * from];
+        wgpuQueueWriteBuffer(g_queue, g_vram, 0, layers.data(), layers.size() * 4);
+    }
+    if (clut.size() >= kClutEntries) wgpuQueueWriteBuffer(g_queue, g_clut, static_cast<std::uint64_t>(g_clut_slot) * kClutEntries * 4, clut.data(), kClutEntries * 4);
+    wait_idle();
+}
+
+void stats() {
+'''
+after = '''
+            for (std::uint32_t k = 0; k < to; ++k) layers[w * to + k] = vram[w * from];
+        wgpuQueueWriteBuffer(g_queue, g_vram, 0, layers.data(), layers.size() * 4);
+    }
+    if (g_scale > 1) {
+        std::vector<std::uint32_t> rendered(words, 0), unknown(words, 0);
+        if (from == to) {
+            if (provenance) {
+                rendered = provenance->rendered;
+                unknown = provenance->unknown;
+            } else {
+                // A legacy scaled state has no reliable source classification.
+                std::fill(unknown.begin(), unknown.end(), 0xFFFFFFFFu);
+            }
+        }
+        // A scale conversion explicitly collapses phase0 then replicates it:
+        // its new representation is native, not an inferred high-res source.
+        const auto offset = static_cast<std::uint64_t>(g_copy_words) * 4;
+        wgpuQueueWriteBuffer(g_queue, g_vram, offset, rendered.data(), kMemorySize);
+        wgpuQueueWriteBuffer(g_queue, g_vram, offset + kMemorySize, unknown.data(), kMemorySize);
+    }
+    // CLUT slots capture phase0 values as a native, coordinate-independent
+    // palette; they are never reclassified from later VRAM provenance.
+    if (clut.size() >= kClutEntries) wgpuQueueWriteBuffer(g_queue, g_clut, static_cast<std::uint64_t>(g_clut_slot) * kClutEntries * 4, clut.data(), kClutEntries * 4);
+    wait_idle();
+}
+}
+
+void read_state(std::vector<std::uint32_t> &vram, std::uint32_t &scale, std::vector<std::uint32_t> &clut) {
+    read_state_impl(vram, scale, clut, nullptr);
+}
+void read_state(std::vector<std::uint32_t> &vram, std::uint32_t &scale, std::vector<std::uint32_t> &clut, Provenance &provenance) {
+    read_state_impl(vram, scale, clut, &provenance);
+}
+void write_state(const std::vector<std::uint32_t> &vram, std::uint32_t scale, const std::vector<std::uint32_t> &clut) {
+    write_state_impl(vram, scale, clut, nullptr);
+}
+void write_state(const std::vector<std::uint32_t> &vram, std::uint32_t scale, const std::vector<std::uint32_t> &clut, const Provenance &provenance) {
+    write_state_impl(vram, scale, clut, &provenance);
+}
+
+void stats() {
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "13db76cb4c4213e2f60d5b8f1915fc6800d2c7769f19c83f7f2b13ecaee4d9fc"
+after_sha256 = "b511680666ca8b008d05e99eab3f41a4cf4d4dc32b76a526b81a071ed182198e"
 
 [[files.edits]]
 before = '''
@@ -1896,11 +2134,530 @@ after = '''
 
 @compute @workgroup_size(64)
 '''
+
+[[files.edits]]
+before = '''
+@group(0) @binding(7) var<storage, read_write> copy_winners: array<atomic<u32>>;
+
+override SCALE: u32 = 1u;
+
+const PSMCT32: u32 = 0x00u;
+const PSMCT24: u32 = 0x01u;
+'''
+after = '''
+@group(0) @binding(7) var<storage, read_write> copy_winners: array<atomic<u32>>;
+
+override SCALE: u32 = 1u;
+const NATIVE_WORDS: u32 = 1048576u;
+fn live_tag_base() -> u32 { return NATIVE_WORDS * SCALE * SCALE; }
+fn frozen_tag_base() -> u32 { return 2u * live_tag_base(); }
+
+const PSMCT32: u32 = 0x00u;
+const PSMCT24: u32 = 0x01u;
+'''
+
+[[files.edits]]
+before = '''
+    atomicOr(&vram[w], (value & l.mask) << l.shift);
+}
+
+fn write_sample(psm: u32, bp: u32, bw: u32, x: u32, y: u32, k: u32, value: u32) {
+    store(locate(psm, bp, bw, x, y), k, value);
+}
+'''
+after = '''
+    atomicOr(&vram[w], (value & l.mask) << l.shift);
+}
+
+fn replace_tags(l: Loc, rendered: u32, unknown: u32) {
+    if (SCALE > 1u) {
+        let bits = l.mask << l.shift;
+        atomicAnd(&vram[live_tag_base() + l.word], ~bits);
+        atomicOr(&vram[live_tag_base() + l.word], (rendered & l.mask) << l.shift);
+        atomicAnd(&vram[live_tag_base() + NATIVE_WORDS + l.word], ~bits);
+        atomicOr(&vram[live_tag_base() + NATIVE_WORDS + l.word], (unknown & l.mask) << l.shift);
+    }
+}
+
+fn render_tags(l: Loc, written: u32) {
+    if (SCALE > 1u) {
+        let bits = (written & l.mask) << l.shift;
+        if (bits != 0u && (atomicLoad(&vram[live_tag_base() + l.word]) & bits) != bits) {
+            atomicOr(&vram[live_tag_base() + l.word], bits);
+        }
+        // U is aggregate over all phases. One passing fragment cannot clear it.
+    }
+}
+
+fn live_tags(l: Loc) -> vec2<u32> {
+    if (SCALE == 1u) { return vec2<u32>(0u); }
+    return vec2<u32>((atomicLoad(&vram[live_tag_base() + l.word]) >> l.shift) & l.mask,
+                     (atomicLoad(&vram[live_tag_base() + NATIVE_WORDS + l.word]) >> l.shift) & l.mask);
+}
+
+fn write_sample(psm: u32, bp: u32, bw: u32, x: u32, y: u32, k: u32, value: u32) {
+    store(locate(psm, bp, bw, x, y), k, value);
+}
+'''
+
+[[files.edits]]
+before = '''
+        v = bits_at(data[r + 8u], data[r + 9u] + k * bpp, bpp);
+    }
+    for (var phase = 0u; phase < SCALE * SCALE; phase = phase + 1u) { store(l, phase, v); }
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+        v = bits_at(data[r + 8u], data[r + 9u] + k * bpp, bpp);
+    }
+    for (var phase = 0u; phase < SCALE * SCALE; phase = phase + 1u) { store(l, phase, v); }
+    replace_tags(l, 0u, 0u);
+}
+
+@compute @workgroup_size(64)
+'''
+
+[[files.edits]]
+before = '''
+    }
+    if (prm(7u) != 0u) {
+        scratch[i] = atomicLoad(&vram[i]);
+        return;
+    }
+    let pixel = i / n;
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+fn copy_key(l: Loc, lanes: u32) -> u32 {
+'''
+after = '''
+    }
+    if (prm(7u) != 0u) {
+        scratch[i] = atomicLoad(&vram[i]);
+        if (SCALE > 1u && i % n == 0u) {
+            let word = i / n;
+            scratch[frozen_tag_base() + word] = atomicLoad(&vram[live_tag_base() + word]);
+            scratch[frozen_tag_base() + NATIVE_WORDS + word] = atomicLoad(&vram[live_tag_base() + NATIVE_WORDS + word]);
+        }
+        return;
+    }
+    let pixel = i / n;
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    let l = locate(prm(2u), prm(0u), prm(1u), x, y);
+    scratch[i] = load_at(l, i % n);
+    if (SCALE > 1u && i % n == 0u) {
+        let tags = live_tags(l);
+        scratch[frozen_tag_base() + pixel] = tags.x;
+        scratch[frozen_tag_base() + NATIVE_WORDS + pixel] = tags.y;
+    }
+}
+
+fn copy_key(l: Loc, lanes: u32) -> u32 {
+'''
+
+[[files.edits]]
+before = '''
+        sy = h - 1u - y;
+    }
+    var value: u32;
+    if (prm(13u) != 0u) {
+        let src = locate(prm(10u), prm(8u), prm(9u), (prm(11u) + sx) & 0x7FFu, (prm(12u) + sy) & 0x7FFu);
+        value = (scratch[src.word * n + k] >> src.shift) & src.mask;
+    } else {
+        value = scratch[(sy * w + sx) * n + k];
+    }
+    store(dst, k, value);
+}
+
+@compute @workgroup_size(256)
+'''
+after = '''
+        sy = h - 1u - y;
+    }
+    var value: u32;
+    var tags = vec2<u32>(0u);
+    if (prm(13u) != 0u) {
+        let src = locate(prm(10u), prm(8u), prm(9u), (prm(11u) + sx) & 0x7FFu, (prm(12u) + sy) & 0x7FFu);
+        value = (scratch[src.word * n + k] >> src.shift) & src.mask;
+        if (SCALE > 1u && k == 0u) {
+            tags = vec2<u32>((scratch[frozen_tag_base() + src.word] >> src.shift) & src.mask,
+                             (scratch[frozen_tag_base() + NATIVE_WORDS + src.word] >> src.shift) & src.mask);
+        }
+    } else {
+        let pixel = sy * w + sx;
+        value = scratch[pixel * n + k];
+        if (SCALE > 1u && k == 0u) { tags = vec2<u32>(scratch[frozen_tag_base() + pixel], scratch[frozen_tag_base() + NATIVE_WORDS + pixel]); }
+    }
+    store(dst, k, value);
+    if (k == 0u) { replace_tags(dst, tags.x, tags.y); }
+}
+
+@compute @workgroup_size(256)
+'''
+
+[[files.edits]]
+before = '''
+const F_TCC: u32 = 8192u;
+const F_BILINEAR: u32 = 16384u;
+const F_AEM: u32 = 32768u;
+
+fn packed_fmt(at: u32) -> Fmt {
+    return Fmt(data[at], data[at + 1u], data[at + 2u], data[at + 3u], data[at + 4u]);
+'''
+after = '''
+const F_TCC: u32 = 8192u;
+const F_BILINEAR: u32 = 16384u;
+const F_AEM: u32 = 32768u;
+const F_NATIVE_SAMPLE: u32 = 131072u;
+
+fn packed_fmt(at: u32) -> Fmt {
+    return Fmt(data[at], data[at + 1u], data[at + 2u], data[at + 3u], data[at + 4u]);
+'''
+
+[[files.edits]]
+before = '''
+    }
+}
+
+fn sample(s: Setup, uin: f32, vin: f32, k: u32) -> u32 {
+    if (!has(s, F_BILINEAR)) {
+        return fetch(s, i32(floor(uin)), i32(floor(vin)), k);
+    }
+'''
+after = '''
+    }
+}
+
+fn sample_native(s: Setup, uin: f32, vin: f32, k: u32) -> u32 {
+    if (!has(s, F_BILINEAR)) {
+        return fetch(s, i32(floor(uin)), i32(floor(vin)), k);
+    }
+'''
+
+[[files.edits]]
+before = '''
+    let x0 = i32(floor(u));
+    let y0 = i32(floor(v));
+    return blend4(fetch(s, x0, y0, k), fetch(s, x0 + 1, y0, k), fetch(s, x0, y0 + 1, k), fetch(s, x0 + 1, y0 + 1, k), u - f32(x0), v - f32(y0));
+}
+
+fn blend4(c00: u32, c10: u32, c01: u32, c11: u32, fx: f32, fy: f32) -> u32 {
+'''
+after = '''
+    let x0 = i32(floor(u));
+    let y0 = i32(floor(v));
+    return blend4(fetch(s, x0, y0, k), fetch(s, x0 + 1, y0, k), fetch(s, x0, y0 + 1, k), fetch(s, x0 + 1, y0 + 1, k), u - f32(x0), v - f32(y0));
+}
+
+// Data and source classification must use the same pre-draw snapshot.
+fn texel_tags(l: Loc) -> vec2<u32> {
+    if (l.word >= snapshot_lo && l.word < snapshot_hi && (l.word - snapshot_lo) % snapshot_stride < snapshot_run) {
+        let w = frozen_tag_base() + l.word - snapshot_lo;
+        return vec2<u32>((scratch[w] >> l.shift) & l.mask,
+                         (scratch[w + NATIVE_WORDS] >> l.shift) & l.mask);
+    }
+    return live_tags(l);
+}
+
+// Native coordinate and source phase, independent of the destination phase.
+fn physical_axis(s: Setup, at: i32, horizontal: bool) -> vec2<u32> {
+    let scale = i32(SCALE);
+    let size = i32(1u << select(s.th, s.tw, horizontal));
+    let m = select(mode(s, 26u, 2u), mode(s, 24u, 2u), horizontal);
+    let mn = i32(select(s.minv, s.minu, horizontal));
+    let mx = i32(select(s.maxv, s.maxu, horizontal));
+    var p = at;
+    if (m == 1u) { p = clamp(p, 0, size * scale - 1); }
+    if (m == 2u) { p = clamp(p, mn * scale, (mx + 1) * scale - 1); }
+    var native = p / scale;
+    if (p < 0 && p % scale != 0) { native = native - 1; }
+    let phase = p - native * scale;
+    let wrapped = wrap_coord(native, size, m, u32(mn), u32(mx));
+    return vec2<u32>(u32(wrapped), u32(phase));
+}
+
+struct PhysicalTap {
+    location: Loc,
+    phase: u32,
+    known_rendered: u32,
+}
+
+fn physical_tap(s: Setup, xi: i32, yi: i32) -> PhysicalTap {
+    let x = physical_axis(s, xi, true);
+    let y = physical_axis(s, yi, false);
+    let l = addr(s.tf, x.x, y.x);
+    let tags = texel_tags(l);
+    return PhysicalTap(l, y.y * SCALE + x.y, tags.x & ~tags.y);
+}
+
+// Raw source bits required by each output channel. CLUT slots capture a
+// native palette, independent of current VRAM classification and coordinates.
+fn channel_dependency(s: Setup, channel: u32) -> u32 {
+    switch s.tpsm {
+        case 0x00u, 0x30u { return 0xFFu << channel; }
+        case 0x01u, 0x31u {
+            if (channel < 24u) { return 0xFFu << channel; }
+            return select(0u, 0xFFFFFFu, has(s, F_AEM));
+        }
+        case 0x02u, 0x0Au, 0x32u, 0x3Au {
+            if (channel < 24u) { return 0x1Fu << (channel / 8u * 5u); }
+            return select(0x8000u, 0xFFFFu, has(s, F_AEM));
+        }
+        case 0x13u, 0x1Bu { return 0xFFu; }
+        case 0x14u, 0x24u, 0x2Cu { return 0xFu; }
+        default { return 0u; }
+    }
+}
+
+fn sample(s: Setup, uin: f32, vin: f32, k: u32, source_st: vec2<f32>) -> u32 {
+    if (SCALE == 1u || !has(s, F_BILINEAR) || has(s, F_NATIVE_SAMPLE) || s.dec != 0xFFFFFFFFu) {
+        return sample_native(s, uin, vin, k);
+    }
+    // Malformed ST/Q and inverted region clamps retain the existing path.
+    let p = (source_st - vec2<f32>(0.5)) * f32(SCALE);
+    if (!all(abs(p) < vec2<f32>(262144.0)) ||
+        (mode(s, 24u, 2u) == 2u && s.minu > s.maxu) ||
+        (mode(s, 26u, 2u) == 2u && s.minv > s.maxv)) {
+        return sample_native(s, uin, vin, k);
+    }
+    // Enhancement precision: nearest 1/16 of a physical-source texel.
+    // This bounds coordinate error to 1/32; it is not a hardware claim.
+    let q = round(p * 16.0) / 16.0;
+    let at = vec2<i32>(floor(q));
+    let fraction = q - vec2<f32>(at);
+    let a = physical_tap(s, at.x, at.y);
+    let b = physical_tap(s, at.x + 1, at.y);
+    let c = physical_tap(s, at.x, at.y + 1);
+    let d = physical_tap(s, at.x + 1, at.y + 1);
+    var known = a.known_rendered;
+    if (fraction.x > 0.0) { known = known & b.known_rendered; }
+    if (fraction.y > 0.0) { known = known & c.known_rendered; }
+    if (fraction.x > 0.0 && fraction.y > 0.0) { known = known & d.known_rendered; }
+    var channels = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let dependency = channel_dependency(s, ch);
+        if (dependency != 0u && (known & dependency) == dependency) {
+            channels = channels | (0xFFu << ch);
+        }
+    }
+    if (channels == 0u) { return sample_native(s, uin, vin, k); }
+    let physical_color = blend4(convert(s, load_texel(a.location, a.phase)),
+                                convert(s, load_texel(b.location, b.phase)),
+                                convert(s, load_texel(c.location, c.phase)),
+                                convert(s, load_texel(d.location, d.phase)), fraction.x, fraction.y);
+    if (channels == 0xFFFFFFFFu) { return physical_color; }
+    let native_color = sample_native(s, uin, vin, k);
+    return (physical_color & channels) | (native_color & ~channels);
+}
+
+fn blend4(c00: u32, c10: u32, c01: u32, c11: u32, fx: f32, fy: f32) -> u32 {
+'''
+
+[[files.edits]]
+before = '''
+                m16 = m16 | 0x8000u;
+            }
+            store(l, k, (pack16(c) & ~m16) | (old & m16));
+        }
+        case 0x01u {
+            let l32 = Loc(l.word, 0u, 0xFFFFFFFFu);
+            let old = load_at(l32, k);
+            let m = mask | 0xFF000000u;
+            store(l32, k, (c & ~m) | (old & m));
+        }
+        default {
+            var v = c;
+'''
+after = '''
+                m16 = m16 | 0x8000u;
+            }
+            store(l, k, (pack16(c) & ~m16) | (old & m16));
+            render_tags(l, ~m16);
+        }
+        case 0x01u {
+            let l32 = Loc(l.word, 0u, 0xFFFFFFFFu);
+            let old = load_at(l32, k);
+            let m = mask | 0xFF000000u;
+            store(l32, k, (c & ~m) | (old & m));
+            render_tags(l32, ~m);
+        }
+        default {
+            var v = c;
+'''
+
+[[files.edits]]
+before = '''
+                v = (c & ~mask) | (old & mask);
+            }
+            store(l, k, v);
+        }
+    }
+}
+'''
+after = '''
+                v = (c & ~mask) | (old & mask);
+            }
+            store(l, k, v);
+            render_tags(l, ~mask);
+        }
+    }
+}
+'''
+
+[[files.edits]]
+before = '''
+}
+
+fn plot(s: Setup, x: i32, y: i32, k: u32, at: Attr) {
+    if (x < s.scax0 || x > s.scax1 || y < s.scay0 || y > s.scay1) {
+        return;
+    }
+'''
+after = '''
+}
+
+fn plot(s: Setup, x: i32, y: i32, k: u32, at: Attr) {
+    plot_impl(s, x, y, k, at, vec2<f32>(at.s, at.t));
+}
+
+fn plot_impl(s: Setup, x: i32, y: i32, k: u32, at: Attr, physical_st: vec2<f32>) {
+    if (x < s.scax0 || x > s.scax1 || y < s.scay0 || y > s.scay1) {
+        return;
+    }
+'''
+
+[[files.edits]]
+before = '''
+    if (has(s, F_TME)) {
+        var u: f32;
+        var v: f32;
+        if (has(s, F_FST)) {
+            u = at.s / 16.0;
+            v = at.t / 16.0;
+        } else {
+            var q = at.q;
+            if (q == 0.0) {
+'''
+after = '''
+    if (has(s, F_TME)) {
+        var u: f32;
+        var v: f32;
+        var source_st: vec2<f32>;
+        if (has(s, F_FST)) {
+            u = at.s / 16.0;
+            v = at.t / 16.0;
+            source_st = physical_st / 16.0;
+        } else {
+            var q = at.q;
+            if (q == 0.0) {
+'''
+
+[[files.edits]]
+before = '''
+            }
+            u = at.s / q * f32(1u << s.tw);
+            v = at.t / q * f32(1u << s.th);
+        }
+        let t = sample(s, u, v, k);
+        let tr = i32(t & 0xFFu);
+        let tg = i32((t >> 8u) & 0xFFu);
+        let tb = i32((t >> 16u) & 0xFFu);
+'''
+after = '''
+            }
+            u = at.s / q * f32(1u << s.tw);
+            v = at.t / q * f32(1u << s.th);
+            source_st = physical_st / q * vec2<f32>(f32(1u << s.tw), f32(1u << s.th));
+        }
+        let t = sample(s, u, v, k, source_st);
+        let tr = i32(t & 0xFFu);
+        let tg = i32((t >> 8u) & 0xFFu);
+        let tb = i32((t >> 16u) & 0xFFu);
+'''
+
+[[files.edits]]
+before = '''
+    }
+    if (write_z && zte) {
+        store(zl, k, z);
+    }
+}
+
+'''
+after = '''
+    }
+    if (write_z && zte) {
+        store(zl, k, z);
+        render_tags(zl, zl.mask);
+    }
+}
+
+'''
+
+[[files.edits]]
+before = '''
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, data[p + 24u]);
+        }
+    }
+    plot(s, x, y, k, at);
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, data[p + 24u]);
+        }
+    }
+    var physical_st = vec2<f32>(at.s, at.t);
+    if (SCALE > 1u && has(s, F_BILINEAR) && kind == 1u) {
+        let a = vertex_tex(p, 0u);
+        let b = vertex_tex(p, 1u);
+        let dx = fat(p + 6u);
+        let dy = fat(p + 7u);
+        var tx = 0.0;
+        var ty = 0.0;
+        if (dx != 0.0) { tx = (px - fat(p + 4u)) / dx; }
+        if (dy != 0.0) { ty = (py - fat(p + 5u)) / dy; }
+        physical_st = vec2<f32>(a.x + (b.x - a.x) * tx, a.y + (b.y - a.y) * ty);
+    }
+    plot_impl(s, x, y, k, at, physical_st);
+}
+
+@compute @workgroup_size(64)
+'''
+
+[[files.edits]]
+before = '''
+    let run = prm(3u) * SCALE * SCALE;
+    let at = (i / run) * prm(2u) * SCALE * SCALE + i % run;
+    scratch[at] = atomicLoad(&vram[prm(0u) * SCALE * SCALE + at]);
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+    let run = prm(3u) * SCALE * SCALE;
+    let at = (i / run) * prm(2u) * SCALE * SCALE + i % run;
+    scratch[at] = atomicLoad(&vram[prm(0u) * SCALE * SCALE + at]);
+    if (SCALE > 1u && at % (SCALE * SCALE) == 0u) {
+        let word = at / (SCALE * SCALE);
+        scratch[frozen_tag_base() + word] = atomicLoad(&vram[live_tag_base() + prm(0u) + word]);
+        scratch[frozen_tag_base() + NATIVE_WORDS + word] = atomicLoad(&vram[live_tag_base() + NATIVE_WORDS + prm(0u) + word]);
+    }
+}
+
+@compute @workgroup_size(64)
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "7d374da86427142c56734084ddfae43a2fe52276826abbd615cf39a5296c9d19"
+after_sha256 = "b0d8e6867b0ca8fb27ed070e340972aee8b972b9f9de8285ac3d83138967eaea"
 
 [[files.edits]]
 before = '''
@@ -2681,6 +3438,525 @@ after = '''
         v = bits_at(data[r + 8u], data[r + 9u] + k * bpp, bpp);
     }
     for (var phase = 0u; phase < SCALE * SCALE; phase = phase + 1u) { store(l, phase, v); }
+}
+
+@compute @workgroup_size(64)
+'''
+
+[[files.edits]]
+before = '''
+@group(0) @binding(7) var<storage, read_write> copy_winners: array<atomic<u32>>;
+
+override SCALE: u32 = 1u;
+
+const PSMCT32: u32 = 0x00u;
+const PSMCT24: u32 = 0x01u;
+'''
+after = '''
+@group(0) @binding(7) var<storage, read_write> copy_winners: array<atomic<u32>>;
+
+override SCALE: u32 = 1u;
+const NATIVE_WORDS: u32 = 1048576u;
+fn live_tag_base() -> u32 { return NATIVE_WORDS * SCALE * SCALE; }
+fn frozen_tag_base() -> u32 { return 2u * live_tag_base(); }
+
+const PSMCT32: u32 = 0x00u;
+const PSMCT24: u32 = 0x01u;
+'''
+
+[[files.edits]]
+before = '''
+    atomicOr(&vram[w], (value & l.mask) << l.shift);
+}
+
+fn write_sample(psm: u32, bp: u32, bw: u32, x: u32, y: u32, k: u32, value: u32) {
+    store(locate(psm, bp, bw, x, y), k, value);
+}
+'''
+after = '''
+    atomicOr(&vram[w], (value & l.mask) << l.shift);
+}
+
+fn replace_tags(l: Loc, rendered: u32, unknown: u32) {
+    if (SCALE > 1u) {
+        let bits = l.mask << l.shift;
+        atomicAnd(&vram[live_tag_base() + l.word], ~bits);
+        atomicOr(&vram[live_tag_base() + l.word], (rendered & l.mask) << l.shift);
+        atomicAnd(&vram[live_tag_base() + NATIVE_WORDS + l.word], ~bits);
+        atomicOr(&vram[live_tag_base() + NATIVE_WORDS + l.word], (unknown & l.mask) << l.shift);
+    }
+}
+
+fn render_tags(l: Loc, written: u32) {
+    if (SCALE > 1u) {
+        let bits = (written & l.mask) << l.shift;
+        if (bits != 0u && (atomicLoad(&vram[live_tag_base() + l.word]) & bits) != bits) {
+            atomicOr(&vram[live_tag_base() + l.word], bits);
+        }
+        // U is aggregate over all phases. One passing fragment cannot clear it.
+    }
+}
+
+fn live_tags(l: Loc) -> vec2<u32> {
+    if (SCALE == 1u) { return vec2<u32>(0u); }
+    return vec2<u32>((atomicLoad(&vram[live_tag_base() + l.word]) >> l.shift) & l.mask,
+                     (atomicLoad(&vram[live_tag_base() + NATIVE_WORDS + l.word]) >> l.shift) & l.mask);
+}
+
+fn write_sample(psm: u32, bp: u32, bw: u32, x: u32, y: u32, k: u32, value: u32) {
+    store(locate(psm, bp, bw, x, y), k, value);
+}
+'''
+
+[[files.edits]]
+before = '''
+        v = bits_at(data[r + 8u], data[r + 9u] + k * bpp, bpp);
+    }
+    for (var phase = 0u; phase < SCALE * SCALE; phase = phase + 1u) { store(l, phase, v); }
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+        v = bits_at(data[r + 8u], data[r + 9u] + k * bpp, bpp);
+    }
+    for (var phase = 0u; phase < SCALE * SCALE; phase = phase + 1u) { store(l, phase, v); }
+    replace_tags(l, 0u, 0u);
+}
+
+@compute @workgroup_size(64)
+'''
+
+[[files.edits]]
+before = '''
+    }
+    if (prm(7u) != 0u) {
+        scratch[i] = atomicLoad(&vram[i]);
+        return;
+    }
+    let pixel = i / n;
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+fn copy_key(l: Loc, lanes: u32) -> u32 {
+'''
+after = '''
+    }
+    if (prm(7u) != 0u) {
+        scratch[i] = atomicLoad(&vram[i]);
+        if (SCALE > 1u && i % n == 0u) {
+            let word = i / n;
+            scratch[frozen_tag_base() + word] = atomicLoad(&vram[live_tag_base() + word]);
+            scratch[frozen_tag_base() + NATIVE_WORDS + word] = atomicLoad(&vram[live_tag_base() + NATIVE_WORDS + word]);
+        }
+        return;
+    }
+    let pixel = i / n;
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    let l = locate(prm(2u), prm(0u), prm(1u), x, y);
+    scratch[i] = load_at(l, i % n);
+    if (SCALE > 1u && i % n == 0u) {
+        let tags = live_tags(l);
+        scratch[frozen_tag_base() + pixel] = tags.x;
+        scratch[frozen_tag_base() + NATIVE_WORDS + pixel] = tags.y;
+    }
+}
+
+fn copy_key(l: Loc, lanes: u32) -> u32 {
+'''
+
+[[files.edits]]
+before = '''
+        sy = h - 1u - y;
+    }
+    var value: u32;
+    if (prm(13u) != 0u) {
+        let src = locate(prm(10u), prm(8u), prm(9u), (prm(11u) + sx) & 0x7FFu, (prm(12u) + sy) & 0x7FFu);
+        value = (scratch[src.word * n + k] >> src.shift) & src.mask;
+    } else {
+        value = scratch[(sy * w + sx) * n + k];
+    }
+    store(dst, k, value);
+}
+
+@compute @workgroup_size(256)
+'''
+after = '''
+        sy = h - 1u - y;
+    }
+    var value: u32;
+    var tags = vec2<u32>(0u);
+    if (prm(13u) != 0u) {
+        let src = locate(prm(10u), prm(8u), prm(9u), (prm(11u) + sx) & 0x7FFu, (prm(12u) + sy) & 0x7FFu);
+        value = (scratch[src.word * n + k] >> src.shift) & src.mask;
+        if (SCALE > 1u && k == 0u) {
+            tags = vec2<u32>((scratch[frozen_tag_base() + src.word] >> src.shift) & src.mask,
+                             (scratch[frozen_tag_base() + NATIVE_WORDS + src.word] >> src.shift) & src.mask);
+        }
+    } else {
+        let pixel = sy * w + sx;
+        value = scratch[pixel * n + k];
+        if (SCALE > 1u && k == 0u) { tags = vec2<u32>(scratch[frozen_tag_base() + pixel], scratch[frozen_tag_base() + NATIVE_WORDS + pixel]); }
+    }
+    store(dst, k, value);
+    if (k == 0u) { replace_tags(dst, tags.x, tags.y); }
+}
+
+@compute @workgroup_size(256)
+'''
+
+[[files.edits]]
+before = '''
+const F_TCC: u32 = 8192u;
+const F_BILINEAR: u32 = 16384u;
+const F_AEM: u32 = 32768u;
+
+fn packed_fmt(at: u32) -> Fmt {
+    return Fmt(data[at], data[at + 1u], data[at + 2u], data[at + 3u], data[at + 4u]);
+'''
+after = '''
+const F_TCC: u32 = 8192u;
+const F_BILINEAR: u32 = 16384u;
+const F_AEM: u32 = 32768u;
+const F_NATIVE_SAMPLE: u32 = 131072u;
+
+fn packed_fmt(at: u32) -> Fmt {
+    return Fmt(data[at], data[at + 1u], data[at + 2u], data[at + 3u], data[at + 4u]);
+'''
+
+[[files.edits]]
+before = '''
+    }
+}
+
+fn sample(s: Setup, uin: f32, vin: f32, k: u32) -> u32 {
+    if (!has(s, F_BILINEAR)) {
+        return fetch(s, i32(floor(uin)), i32(floor(vin)), k);
+    }
+'''
+after = '''
+    }
+}
+
+fn sample_native(s: Setup, uin: f32, vin: f32, k: u32) -> u32 {
+    if (!has(s, F_BILINEAR)) {
+        return fetch(s, i32(floor(uin)), i32(floor(vin)), k);
+    }
+'''
+
+[[files.edits]]
+before = '''
+    let x0 = i32(floor(u));
+    let y0 = i32(floor(v));
+    return blend4(fetch(s, x0, y0, k), fetch(s, x0 + 1, y0, k), fetch(s, x0, y0 + 1, k), fetch(s, x0 + 1, y0 + 1, k), u - f32(x0), v - f32(y0));
+}
+
+fn blend4(c00: u32, c10: u32, c01: u32, c11: u32, fx: f32, fy: f32) -> u32 {
+'''
+after = '''
+    let x0 = i32(floor(u));
+    let y0 = i32(floor(v));
+    return blend4(fetch(s, x0, y0, k), fetch(s, x0 + 1, y0, k), fetch(s, x0, y0 + 1, k), fetch(s, x0 + 1, y0 + 1, k), u - f32(x0), v - f32(y0));
+}
+
+// Data and source classification must use the same pre-draw snapshot.
+fn texel_tags(l: Loc) -> vec2<u32> {
+    if (l.word >= snapshot_lo && l.word < snapshot_hi && (l.word - snapshot_lo) % snapshot_stride < snapshot_run) {
+        let w = frozen_tag_base() + l.word - snapshot_lo;
+        return vec2<u32>((scratch[w] >> l.shift) & l.mask,
+                         (scratch[w + NATIVE_WORDS] >> l.shift) & l.mask);
+    }
+    return live_tags(l);
+}
+
+// Native coordinate and source phase, independent of the destination phase.
+fn physical_axis(s: Setup, at: i32, horizontal: bool) -> vec2<u32> {
+    let scale = i32(SCALE);
+    let size = i32(1u << select(s.th, s.tw, horizontal));
+    let m = select(mode(s, 26u, 2u), mode(s, 24u, 2u), horizontal);
+    let mn = i32(select(s.minv, s.minu, horizontal));
+    let mx = i32(select(s.maxv, s.maxu, horizontal));
+    var p = at;
+    if (m == 1u) { p = clamp(p, 0, size * scale - 1); }
+    if (m == 2u) { p = clamp(p, mn * scale, (mx + 1) * scale - 1); }
+    var native = p / scale;
+    if (p < 0 && p % scale != 0) { native = native - 1; }
+    let phase = p - native * scale;
+    let wrapped = wrap_coord(native, size, m, u32(mn), u32(mx));
+    return vec2<u32>(u32(wrapped), u32(phase));
+}
+
+struct PhysicalTap {
+    location: Loc,
+    phase: u32,
+    known_rendered: u32,
+}
+
+fn physical_tap(s: Setup, xi: i32, yi: i32) -> PhysicalTap {
+    let x = physical_axis(s, xi, true);
+    let y = physical_axis(s, yi, false);
+    let l = addr(s.tf, x.x, y.x);
+    let tags = texel_tags(l);
+    return PhysicalTap(l, y.y * SCALE + x.y, tags.x & ~tags.y);
+}
+
+// Raw source bits required by each output channel. CLUT slots capture a
+// native palette, independent of current VRAM classification and coordinates.
+fn channel_dependency(s: Setup, channel: u32) -> u32 {
+    switch s.tpsm {
+        case 0x00u, 0x30u { return 0xFFu << channel; }
+        case 0x01u, 0x31u {
+            if (channel < 24u) { return 0xFFu << channel; }
+            return select(0u, 0xFFFFFFu, has(s, F_AEM));
+        }
+        case 0x02u, 0x0Au, 0x32u, 0x3Au {
+            if (channel < 24u) { return 0x1Fu << (channel / 8u * 5u); }
+            return select(0x8000u, 0xFFFFu, has(s, F_AEM));
+        }
+        case 0x13u, 0x1Bu { return 0xFFu; }
+        case 0x14u, 0x24u, 0x2Cu { return 0xFu; }
+        default { return 0u; }
+    }
+}
+
+fn sample(s: Setup, uin: f32, vin: f32, k: u32, source_st: vec2<f32>) -> u32 {
+    if (SCALE == 1u || !has(s, F_BILINEAR) || has(s, F_NATIVE_SAMPLE) || s.dec != 0xFFFFFFFFu) {
+        return sample_native(s, uin, vin, k);
+    }
+    // Malformed ST/Q and inverted region clamps retain the existing path.
+    let p = (source_st - vec2<f32>(0.5)) * f32(SCALE);
+    if (!all(abs(p) < vec2<f32>(262144.0)) ||
+        (mode(s, 24u, 2u) == 2u && s.minu > s.maxu) ||
+        (mode(s, 26u, 2u) == 2u && s.minv > s.maxv)) {
+        return sample_native(s, uin, vin, k);
+    }
+    // Enhancement precision: nearest 1/16 of a physical-source texel.
+    // This bounds coordinate error to 1/32; it is not a hardware claim.
+    let q = round(p * 16.0) / 16.0;
+    let at = vec2<i32>(floor(q));
+    let fraction = q - vec2<f32>(at);
+    let a = physical_tap(s, at.x, at.y);
+    let b = physical_tap(s, at.x + 1, at.y);
+    let c = physical_tap(s, at.x, at.y + 1);
+    let d = physical_tap(s, at.x + 1, at.y + 1);
+    var known = a.known_rendered;
+    if (fraction.x > 0.0) { known = known & b.known_rendered; }
+    if (fraction.y > 0.0) { known = known & c.known_rendered; }
+    if (fraction.x > 0.0 && fraction.y > 0.0) { known = known & d.known_rendered; }
+    var channels = 0u;
+    for (var ch = 0u; ch < 32u; ch = ch + 8u) {
+        let dependency = channel_dependency(s, ch);
+        if (dependency != 0u && (known & dependency) == dependency) {
+            channels = channels | (0xFFu << ch);
+        }
+    }
+    if (channels == 0u) { return sample_native(s, uin, vin, k); }
+    let physical_color = blend4(convert(s, load_texel(a.location, a.phase)),
+                                convert(s, load_texel(b.location, b.phase)),
+                                convert(s, load_texel(c.location, c.phase)),
+                                convert(s, load_texel(d.location, d.phase)), fraction.x, fraction.y);
+    if (channels == 0xFFFFFFFFu) { return physical_color; }
+    let native_color = sample_native(s, uin, vin, k);
+    return (physical_color & channels) | (native_color & ~channels);
+}
+
+fn blend4(c00: u32, c10: u32, c01: u32, c11: u32, fx: f32, fy: f32) -> u32 {
+'''
+
+[[files.edits]]
+before = '''
+                m16 = m16 | 0x8000u;
+            }
+            store(l, k, (pack16(c) & ~m16) | (old & m16));
+        }
+        case 0x01u {
+            let l32 = Loc(l.word, 0u, 0xFFFFFFFFu);
+            let old = load_at(l32, k);
+            let m = mask | 0xFF000000u;
+            store(l32, k, (c & ~m) | (old & m));
+        }
+        default {
+            var v = c;
+'''
+after = '''
+                m16 = m16 | 0x8000u;
+            }
+            store(l, k, (pack16(c) & ~m16) | (old & m16));
+            render_tags(l, ~m16);
+        }
+        case 0x01u {
+            let l32 = Loc(l.word, 0u, 0xFFFFFFFFu);
+            let old = load_at(l32, k);
+            let m = mask | 0xFF000000u;
+            store(l32, k, (c & ~m) | (old & m));
+            render_tags(l32, ~m);
+        }
+        default {
+            var v = c;
+'''
+
+[[files.edits]]
+before = '''
+                v = (c & ~mask) | (old & mask);
+            }
+            store(l, k, v);
+        }
+    }
+}
+'''
+after = '''
+                v = (c & ~mask) | (old & mask);
+            }
+            store(l, k, v);
+            render_tags(l, ~mask);
+        }
+    }
+}
+'''
+
+[[files.edits]]
+before = '''
+}
+
+fn plot(s: Setup, x: i32, y: i32, k: u32, at: Attr, coverage: i32) {
+    if (x < s.scax0 || x > s.scax1 || y < s.scay0 || y > s.scay1) {
+        return;
+    }
+'''
+after = '''
+}
+
+fn plot(s: Setup, x: i32, y: i32, k: u32, at: Attr, coverage: i32) {
+    plot_impl(s, x, y, k, at, coverage, vec2<f32>(at.s, at.t));
+}
+
+fn plot_impl(s: Setup, x: i32, y: i32, k: u32, at: Attr, coverage: i32, physical_st: vec2<f32>) {
+    if (x < s.scax0 || x > s.scax1 || y < s.scay0 || y > s.scay1) {
+        return;
+    }
+'''
+
+[[files.edits]]
+before = '''
+    if (has(s, F_TME)) {
+        var u: f32;
+        var v: f32;
+        if (has(s, F_FST)) {
+            u = at.s / 16.0;
+            v = at.t / 16.0;
+        } else {
+            var q = at.q;
+            if (q == 0.0) {
+'''
+after = '''
+    if (has(s, F_TME)) {
+        var u: f32;
+        var v: f32;
+        var source_st: vec2<f32>;
+        if (has(s, F_FST)) {
+            u = at.s / 16.0;
+            v = at.t / 16.0;
+            source_st = physical_st / 16.0;
+        } else {
+            var q = at.q;
+            if (q == 0.0) {
+'''
+
+[[files.edits]]
+before = '''
+            }
+            u = at.s / q * f32(1u << s.tw);
+            v = at.t / q * f32(1u << s.th);
+        }
+        let t = sample(s, u, v, k);
+        let tr = i32(t & 0xFFu);
+        let tg = i32((t >> 8u) & 0xFFu);
+        let tb = i32((t >> 16u) & 0xFFu);
+'''
+after = '''
+            }
+            u = at.s / q * f32(1u << s.tw);
+            v = at.t / q * f32(1u << s.th);
+            source_st = physical_st / q * vec2<f32>(f32(1u << s.tw), f32(1u << s.th));
+        }
+        let t = sample(s, u, v, k, source_st);
+        let tr = i32(t & 0xFFu);
+        let tg = i32((t >> 8u) & 0xFFu);
+        let tb = i32((t >> 16u) & 0xFFu);
+'''
+
+[[files.edits]]
+before = '''
+    }
+    if (write_z && zte) {
+        store(zl, k, z);
+    }
+}
+
+'''
+after = '''
+    }
+    if (write_z && zte) {
+        store(zl, k, z);
+        render_tags(zl, zl.mask);
+    }
+}
+
+'''
+
+[[files.edits]]
+before = '''
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, data[p + 24u]);
+        }
+    }
+    plot(s, x, y, k, at, -1);
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+            at = Attr(c.x, c.y, c.z, c.w, t.x, t.y, t.z, t.w, data[p + 24u]);
+        }
+    }
+    var physical_st = vec2<f32>(at.s, at.t);
+    if (SCALE > 1u && has(s, F_BILINEAR) && kind == 1u) {
+        let a = vertex_tex(p, 0u);
+        let b = vertex_tex(p, 1u);
+        let dx = fat(p + 6u);
+        let dy = fat(p + 7u);
+        var tx = 0.0;
+        var ty = 0.0;
+        if (dx != 0.0) { tx = (px - fat(p + 4u)) / dx; }
+        if (dy != 0.0) { ty = (py - fat(p + 5u)) / dy; }
+        physical_st = vec2<f32>(a.x + (b.x - a.x) * tx, a.y + (b.y - a.y) * ty);
+    }
+    plot_impl(s, x, y, k, at, -1, physical_st);
+}
+
+@compute @workgroup_size(64)
+'''
+
+[[files.edits]]
+before = '''
+    let run = prm(3u) * SCALE * SCALE;
+    let at = (i / run) * prm(2u) * SCALE * SCALE + i % run;
+    scratch[at] = atomicLoad(&vram[prm(0u) * SCALE * SCALE + at]);
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+    let run = prm(3u) * SCALE * SCALE;
+    let at = (i / run) * prm(2u) * SCALE * SCALE + i % run;
+    scratch[at] = atomicLoad(&vram[prm(0u) * SCALE * SCALE + at]);
+    if (SCALE > 1u && at % (SCALE * SCALE) == 0u) {
+        let word = at / (SCALE * SCALE);
+        scratch[frozen_tag_base() + word] = atomicLoad(&vram[live_tag_base() + prm(0u) + word]);
+        scratch[frozen_tag_base() + NATIVE_WORDS + word] = atomicLoad(&vram[live_tag_base() + NATIVE_WORDS + prm(0u) + word]);
+    }
 }
 
 @compute @workgroup_size(64)

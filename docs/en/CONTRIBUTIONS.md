@@ -166,3 +166,20 @@ texture conflicts use addresses modulo 4 MiB. Reuse the bounded local-copy
 winner buffer. [Evidence and limits](../evidence/gpu-upload-order.json).
 Status: synthetic regressions, native integration and replays verified.
 Isolate a specific in-game impact before upstream submission.
+
+## C34 — Draft for PS2 Web Recomp
+
+Target: GS state, `gpu/gpu.hpp`, `gpu/gpu.cpp` and ordinary/AA1 shaders.
+The page hint cannot distinguish native, rendered and unknown fields.
+Keep per-physical-word R/U masks; uploads clear replaced fields, draws mark
+actual writes and copies carry classification with their frozen source.
+Eligible rendered-source bilinear filtering uses source texel and phase
+instead of reusing the destination phase. Eligibility covers per-channel
+dependencies, AEM, palette indices and taps with nonzero weights.
+Retain existing POINT and feedback paths; serialize masks in v7 and treat
+upscaled v6 states as unknown. The legacy control reproduces bilinear
+errors at 2×; a POINT/STQ identity diagnostic at 3× remains open in both paths.
+[Evidence and limits](../evidence/gpu-source-provenance.json).
+Status: regressions, independent review, integration and replays verified.
+Compare scenes against a reference and measure sustained FPS before upstream
+submission. Nothing has been submitted upstream.

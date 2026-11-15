@@ -1,0 +1,347 @@
+{
+  "adaptation": "C34",
+  "date": "2026-11-15",
+  "status": "validated within recorded scope",
+  "platform": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "adapter": "Apple M4",
+    "backend": "Metal"
+  },
+  "upstream_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "contract": {
+    "origin": "R/U masks per physical-word bit; U dominates even when R is also set.",
+    "writes": "Actual raster masks, native replacement fields, normalized frozen local-copy fields and coherent snapshots.",
+    "filter": "Bilinear physical source grid only for eligible rendered channels, disjoint from batch writes; point/native/decode/feedback paths retained.",
+    "precision": "Nearest 1/16 physical-source texel; coordinate error at most 1/32. Explicit enhancement contract, not PS2 hardware behavior.",
+    "state": "Version7 appends two validated vectors to the GS block. Same-scale upscaled v6 enters unknown; scale changes retain phase0 collapse and replication.",
+    "normalization": "Canonical comparison changes only header version7 to6 and removes the GSv7 appended vectors; all other bytes are retained.",
+    "resources": "At scale>1, live and frozen maps add8MiB to VRAM and scratch each. Scratch maximum is8MiB*N*N+8MiB; fixed buffers still require16MiB.",
+    "empty_vectors": "Final state_vector skips zero-byte data calls; serialized output is unchanged."
+  },
+  "source_hashes": {
+    "runtime/src/gs/raster.cpp": "bb1c1052170207acfe2b3e193118e700df5b729e72aa2908b1d82805d3568254",
+    "runtime/src/gs/gpu/gpu.cpp": "ccb93c658ad99629497d969efe4615d7528777c06a1b5366c6bd89b01ee7bad4",
+    "runtime/src/gs/gpu/gs.wgsl": "b511680666ca8b008d05e99eab3f41a4cf4d4dc32b76a526b81a071ed182198e",
+    "runtime/src/gs/gpu/gs_aa1.wgsl": "b0d8e6867b0ca8fb27ed070e340972aee8b972b9f9de8285ac3d83138967eaea",
+    "runtime/src/gs/queue.cpp": "105164eceaf59ecd8fffef042c4e4b0008b06e9e3fe44e5b7ff32c7c01cbf890",
+    "runtime/src/gs/gs.cpp": "f9f0ea92f58bc9ed6a299cfc664b2d8e51172790d9e8a93cc9bc5ecd75c7a43b",
+    "runtime/src/gs/queue.hpp": "656d1c8e522288fd70ff1231bd10f6309d0869de025a198338d6ab897e4555be",
+    "runtime/src/gs/gs.hpp": "21ec59f6993648ede6ab238ec87f4fa5efbb373a74a5b9aee2ed531ba8b46194",
+    "runtime/src/gs/gpu/gpu.hpp": "a225afe093f5e2ce9079635eb6368c7e8d957488a61f0aaa93ba4f1a2225a837",
+    "runtime/src/gs/gpu/blit.wgsl": "e7dcd54bdef3b0b4d6133eb8d0a1d86995976caa7b6e672ea00764a146536fbd",
+    "runtime/src/system.cpp": "46d48944a946df2901fa81677958229d270e6fe487e22439ea71acc59ca3e0f8",
+    "runtime/src/gs/gpu/gpu_scale.hpp": "71cb643ce098243e018b8576fc1354c5b9d574ab057694f566566d82880dbc6a",
+    "runtime/src/gs/gpu/vram_pages.hpp": "4c71732eac606a75b6d88551ee693a480fcc2e3efa6ad40ef136c2eb5993afac"
+  },
+  "fixture_sha256": {
+    "tests/gs_provenance.cpp": "35e1cea48864e0044d1db7bc49bd1cf0d59f11e9b1220ab619b2f9cffe41f25e",
+    "tests/gs_target_sampling.cpp": "bbaac3d5561237c6d86fb4d80e4f4e0a1645ed1cdc45273bb704923a2457d25d",
+    "tests/gs_reference_view.cpp": "08b353b941123a906d8de5ade0ad2005b46b431ce0ed429bff37929a45097588",
+    "tests/gpu_scale.cpp": "ace838881493d13c6e4e35c1ff7f729035662262d0ea2071a35eda7dbd13d5b1"
+  },
+  "integrated_matrix": {
+    "sampling_samples": 11275080,
+    "metadata_checks": 717,
+    "source_destination_pairs_at2x": 169,
+    "cpu_reference": "Reused CPU GS address tables plus an explicit physical-source enhancement model; not independent PS2 hardware.",
+    "runs": [
+      {
+        "scale": 1,
+        "sampling_samples": 55270,
+        "metadata_checks": 69,
+        "sampler_log_sha256": "a64c77e23633b2a82cef1b8a119a368c614035cc920f9436f86717ec37faba27",
+        "metadata_log_sha256": "986d2c352ade7a71b30094c8d7ddfa2ab953e0021df30fe21d747aacd3a75ece"
+      },
+      {
+        "scale": 2,
+        "sampling_samples": 221080,
+        "metadata_checks": 216,
+        "sampler_log_sha256": "af3e1fcdb7e5069cf24c0187067c245b3df2ebbde3a4c62157484e3292e3c23f",
+        "metadata_log_sha256": "202e55c6deac27bf80e6332afed20b98aa4cfab46b8d4ff308584433da4e29d9"
+      },
+      {
+        "scale": 3,
+        "sampling_samples": 497430,
+        "metadata_checks": 72,
+        "sampler_log_sha256": "fd670321a7d9ab9a65363b21d6beb9109f7e44e6707089542ee28dc620b08bcb",
+        "metadata_log_sha256": "6133c68c85c856d16b07ec109f0a396c5a8a6702b7e9e8657fe561837bf08a37"
+      },
+      {
+        "scale": 4,
+        "sampling_samples": 884320,
+        "metadata_checks": 72,
+        "sampler_log_sha256": "2f8eb8ca8c1f4019879277b5a601cabe4af6d48096e004789ed395f286d9f9fd",
+        "metadata_log_sha256": "114d732830786d31d33fef710456d215f57ed1e6084a2bf7d111e357b8de63f5"
+      },
+      {
+        "scale": 5,
+        "sampling_samples": 1381750,
+        "metadata_checks": 72,
+        "sampler_log_sha256": "171e87c89121957c1415921c32f3727eac8422018e8c4e559088ffbee5534175",
+        "metadata_log_sha256": "b8b15d7cd5f05c21a3b3da879180382f3d006148893524d458c2daa51e3adccd"
+      },
+      {
+        "scale": 6,
+        "sampling_samples": 1989720,
+        "metadata_checks": 72,
+        "sampler_log_sha256": "87c1545e4d8f5c5afd67852148091b254c730b991644c8df1b08ead5bdfa0875",
+        "metadata_log_sha256": "941ff780fb2addcfcdf6a210d2eae88865ff8b612a560ed65e5b92ecac5d092f"
+      },
+      {
+        "scale": 7,
+        "sampling_samples": 2708230,
+        "metadata_checks": 72,
+        "sampler_log_sha256": "d77b7c4b86a1f7423b0f6c671a3a609dd43b1bd9e262eafcc5b2d9643eb83397",
+        "metadata_log_sha256": "93c91417d71786e4fd850abdb377801f386f06b63ca305376a976d28d309d6b8"
+      },
+      {
+        "scale": 8,
+        "sampling_samples": 3537280,
+        "metadata_checks": 72,
+        "sampler_log_sha256": "3a427bee17f2b47c232e30711c89ce085ec80cf4026953a83411068d77e8d8e5",
+        "metadata_log_sha256": "9f463896c5bffc24efb0e062cb1434d7e450b7c3b13c2916ef4f8d74aea4cff7"
+      }
+    ]
+  },
+  "independent_native_texture_control": {
+    "rgba_samples": 65536,
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fixture_sha256": "27ef3612e04eaa3bd35aca7e4825141e22a4cab2cf07af50c89c9ccfe0bf3aec",
+    "scope": "Synthetic native-upload textures observed on official PCSX2 v2.8.2; ordinary and AA1 samplers. Does not prove rendered-target fidelity."
+  },
+  "counterfactuals": {
+    "legacy_filter_1x_same_log": "a64c77e23633b2a82cef1b8a119a368c614035cc920f9436f86717ec37faba27",
+    "legacy_filter_2x_matrix_mismatches": 34018,
+    "legacy_filter_2x_bilinear_identity_mismatches": 968,
+    "feedback_and_own_word_mismatches": 0,
+    "point_3x_existing_mismatches": 48,
+    "point_candidate_and_control_same_log": "520fc396e34458bf304e82a443f88143333d5649a95f098fd67a990e5d488f8d"
+  },
+  "gates": {
+    "native": {
+      "command": "scripts/check.sh --native",
+      "exit": 0,
+      "seconds": 115.94185891700181,
+      "log_sha256": "51e0d108263ab18c784134533eb730b2c423193bb95781ee034aa3e439fd7d10",
+      "native_receipt_sha256": "e25583bab47a13c6f2f583f081a64b2d25385c36a9793460811144a458da97ab"
+    },
+    "metal": {
+      "command": "python3 scripts/native_smoke.py --cli target/release/ps2-reloaded --gpu --max-scale 8",
+      "exit": 0,
+      "seconds": 365.86215279099997,
+      "log_sha256": "6f216a8102dd406a69b83f9b889afc738f883e59a9998ac80652ec2ca77aec90",
+      "native_receipt_sha256": "3eb5bd69c908ed87b8e08c2ae37b3c77490914deefddec41cd5ac8cbe94ea169"
+    }
+  },
+  "games": [
+    {
+      "game": "gow1",
+      "runner_sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+      "generated_sources_and_objects_preserved": 274,
+      "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "replays": [
+        {
+          "scale": 1,
+          "frames_requested": 360,
+          "stop": "[ee] stopped after 3360 frames, 16518042318 cycles: frame limit reached",
+          "whole_v7_state_sha256": "055aea656467b1bdcd39a579b78ca554a4ea2cd4bb6f7c1fdc53bd6a8a06769b",
+          "canonical_v6_sha256": "2ed19b90439d46dfa3627ea30dab88bc25146a38625f304d230cb008dd3f385a",
+          "ee_through_ipu_sha256": "39a8c454f5b54c88f1a67fc24bf6ba2d110c9bdcadf474725612bc54041fb2d4",
+          "gs_registers_and_transfer_sha256": "1020685caa796b34cd41b8555076e136250ef2eb3fbd29d228c26f4a86f1f912",
+          "gif_iop_sif_sha256": "f94a5ba1db0bd6ba8f01f698f7660ba1e2ecf9d137564b391c5596e8ae502324",
+          "captures": [
+            {
+              "frame": "frame_03120.ppm",
+              "sha256": "fd8281433cb07f1cd1414c2478322860a59504f42655ca3af5851ef8cb78e4f5",
+              "same_as_control": true
+            },
+            {
+              "frame": "frame_03240.ppm",
+              "sha256": "689dd59d8666dfaeee22d543a878b507774c4705224431100327f50f3ce516e8",
+              "same_as_control": true
+            },
+            {
+              "frame": "frame_03360.ppm",
+              "sha256": "dc3016518b41b1ec84469d88c892e2f9d9c0d0278b403d5ce828e860880e2d5f",
+              "same_as_control": true
+            }
+          ],
+          "provenance": null,
+          "same_canonical_state_as_c33": true
+        },
+        {
+          "scale": 2,
+          "frames_requested": 360,
+          "stop": "[ee] stopped after 3360 frames, 16518042318 cycles: frame limit reached",
+          "whole_v7_state_sha256": "06953900eb43423d6b387bc4969f59dd036752aaee31dd68532d1abdb541854a",
+          "canonical_v6_sha256": "f10cb5f3c46036b37493bada8487ac8371ef92f4bc8e5b00daa97d3fb376c605",
+          "ee_through_ipu_sha256": "39a8c454f5b54c88f1a67fc24bf6ba2d110c9bdcadf474725612bc54041fb2d4",
+          "gs_registers_and_transfer_sha256": "1020685caa796b34cd41b8555076e136250ef2eb3fbd29d228c26f4a86f1f912",
+          "gif_iop_sif_sha256": "f94a5ba1db0bd6ba8f01f698f7660ba1e2ecf9d137564b391c5596e8ae502324",
+          "captures": [
+            {
+              "frame": "frame_03120.ppm",
+              "sha256": "97533bb39ea54d1285a5ac9fb3fcd2522062fbaf0bb7ff4ee885cdc08b1abc4f",
+              "same_as_control": true
+            },
+            {
+              "frame": "frame_03240.ppm",
+              "sha256": "1c5e4be507ae578aa6b855209812d78ccd75e60d76e1343422af9a3cce2eb2ba",
+              "same_as_control": true
+            },
+            {
+              "frame": "frame_03360.ppm",
+              "sha256": "4deb87b0b8a8b5f92c571a248c641c98df9906f8a21831d112d855e6a791981c",
+              "same_as_control": true
+            }
+          ],
+          "provenance": {
+            "rendered_nonzero_words": 681984,
+            "unknown_nonzero_words": 0
+          },
+          "same_canonical_state_as_c33": true
+        }
+      ],
+      "v7_same_scale_roundtrip": {
+        "whole_state_byte_equal": true,
+        "direct_whole_state_sha256": "06953900eb43423d6b387bc4969f59dd036752aaee31dd68532d1abdb541854a",
+        "first_stop": "[ee] stopped after 3180 frames, 15633305617 cycles: frame limit reached",
+        "resumed_stop": "[ee] stopped after 3360 frames, 16518042318 cycles: frame limit reached"
+      },
+      "legacy_v6_same_scale": {
+        "canonical_whole_state_equal": true,
+        "captures": [
+          {
+            "frame": "frame_03360.ppm",
+            "sha256": "4deb87b0b8a8b5f92c571a248c641c98df9906f8a21831d112d855e6a791981c",
+            "same_as_control": true
+          }
+        ],
+        "unknown_provenance_words": 1048576
+      }
+    },
+    {
+      "game": "gow2",
+      "runner_sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+      "generated_sources_and_objects_preserved": 314,
+      "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "replays": [
+        {
+          "scale": 1,
+          "frames_requested": 360,
+          "stop": "[ee] stopped after 2160 frames, 10619795572 cycles: frame limit reached",
+          "whole_v7_state_sha256": "e20d3c48a0dda2659fafd1355f3020bfa00a94d21d5edeae6dc6213bcf777b65",
+          "canonical_v6_sha256": "2c729619620e12820b1643db4980f1b645fb2f56991c3352169db7bc7140873d",
+          "ee_through_ipu_sha256": "4a4617b889026ba0772e094ff123954ef225ded62e4e2c084d5050f63c0ecf39",
+          "gs_registers_and_transfer_sha256": "a994646156744e498732f3f6a7bfcbab0a9f2dd42f789e0cd3824a078a2f1139",
+          "gif_iop_sif_sha256": "bace4c3bbaba13f296be8237bcfa5ffc1528bb93c2a7dd3821dddd300c10d1c4",
+          "captures": [
+            {
+              "frame": "frame_01920.ppm",
+              "sha256": "9af34f4e228d6fe3f988ef1495844b5bacf94f0a3c95bf3293263780803f1368",
+              "same_as_control": true
+            },
+            {
+              "frame": "frame_02040.ppm",
+              "sha256": "dba7113b2cb4165bbf5f6adfd196ce3f20a988ccfa928a0ecbe168a2a6afb3b8",
+              "same_as_control": true
+            },
+            {
+              "frame": "frame_02160.ppm",
+              "sha256": "00b5df0af71aac7dcde14b6fdf09b60d20d32577bf69975bcf3842f3146ca9ab",
+              "same_as_control": true
+            }
+          ],
+          "provenance": null,
+          "same_canonical_state_as_c33": true
+        },
+        {
+          "scale": 2,
+          "frames_requested": 360,
+          "stop": "[ee] stopped after 2160 frames, 10619795572 cycles: frame limit reached",
+          "whole_v7_state_sha256": "29a78fc66c7a4dcbe081020c1d02a909ddcfdcf77a3384fa25c57e3921157c9e",
+          "canonical_v6_sha256": "480853307ba72de63861cd32657cfdf4bcbcd258646ed6ad80e087e9ed2bd107",
+          "ee_through_ipu_sha256": "4a4617b889026ba0772e094ff123954ef225ded62e4e2c084d5050f63c0ecf39",
+          "gs_registers_and_transfer_sha256": "a994646156744e498732f3f6a7bfcbab0a9f2dd42f789e0cd3824a078a2f1139",
+          "gif_iop_sif_sha256": "bace4c3bbaba13f296be8237bcfa5ffc1528bb93c2a7dd3821dddd300c10d1c4",
+          "captures": [
+            {
+              "frame": "frame_01920.ppm",
+              "sha256": "f2bc726921f3138ec4c51ea8364ae8975ba209a02d93e13f87ce01c690752e83",
+              "same_as_control": false
+            },
+            {
+              "frame": "frame_02040.ppm",
+              "sha256": "01dc50fb047dbc0775a894fb60a7cc2bd967bea739c86c3e871b30f2240e77a4",
+              "same_as_control": false
+            },
+            {
+              "frame": "frame_02160.ppm",
+              "sha256": "ae2b3fa73d337a2f4f280cbf1bca553ae0ef060d6b0ec419a96d98586ad1cf66",
+              "same_as_control": false
+            }
+          ],
+          "provenance": {
+            "rendered_nonzero_words": 732928,
+            "unknown_nonzero_words": 0
+          },
+          "same_canonical_state_as_c33": false
+        }
+      ],
+      "v7_same_scale_roundtrip": {
+        "whole_state_byte_equal": true,
+        "direct_whole_state_sha256": "29a78fc66c7a4dcbe081020c1d02a909ddcfdcf77a3384fa25c57e3921157c9e",
+        "first_stop": "[ee] stopped after 1980 frames, 9735058806 cycles: frame limit reached",
+        "resumed_stop": "[ee] stopped after 2160 frames, 10619795572 cycles: frame limit reached"
+      },
+      "legacy_v6_same_scale": {
+        "canonical_whole_state_equal": true,
+        "captures": [
+          {
+            "frame": "frame_02160.ppm",
+            "sha256": "93ffe5ee7184518afbf42618143c9edc31a9f48714b9080e75ddd890f7b41c19",
+            "same_as_control": true
+          }
+        ],
+        "unknown_provenance_words": 1048320
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "m5_fcr_review",
+      "scope": "pixel provenance, per-channel dependencies, preserved legacy batch/snapshot/point paths, v7 ABI/schema, resource budget, fixture wiring, exact nine-output recipe reproduction",
+      "result": "No code blockers after resolving feedback visibility, point convention and empty-vector guard. Final artifact/scene/FPS acceptance has separate scope."
+    }
+  ],
+  "private_proof_digests": {
+    "pcsx2-source-review.json": "0f37e67d059fe89d03b3776963b5f1c4a4ff5e2490b0701bd5ef5c741836ec30",
+    "sampling-v4.json": "833badee6b4d032c2d12dee62b4d9aee0bf8a4a41d75ef01c6c01bcd6d12aa8b",
+    "golden-v1.json": "0d0a789017d191e4b8894e902ef733cfbcbb6338c01c3472ac15cdd0bbfdd1ee",
+    "state-empty-guard.json": "4b52b23563600425f46c196027804575f938e5038fd1027f25b45e3f8ff9e398",
+    "refresh-results.json": "0df3ca8e7a1d3261c149075f7d7957833ef6253d0cf773011a868ce3b0ed57bc",
+    "game-replays.json": "2b7198f519862662a616afcc273084a614f68d3a5d7c3838614a66cb88b3ace4",
+    "state-roundtrips.json": "d8b2a0c9d848c2dc7b6fbddde32bdade2de8bb40a7e6425ddbc255fe56ba623f",
+    "legacy-state-continuations.json": "aba5654c8ca7a45f9edeab700d0ddf75c7e5e548f048f0956e4dd4475353f3ce",
+    "point-existing-candidate-s3/result.json": "0ec763207fe5a5daf5cc1bfff3e78a258d22a468f5b646385c3e484853391a24",
+    "point-existing-control-s3/result.json": "5fa380a2770297aed909c00a1f8d224773f541d766c890b7f0985bbaa5d5ade5"
+  },
+  "limits": [
+    "Scales above1x remain experimental; complete scene fidelity and sustained FPS acceptance are open.",
+    "POINT/STQ identity at3x retains48 existing mismatches with byte-identical candidate/control logs.",
+    "Feedback keeps its existing filter and visibility contract; physical filtering is limited to disjoint sources.",
+    "GoWII2x captures change in GS data while compared machine-core blocks stay equal. This is not an independent scene-fidelity proof.",
+    "Malformed GS vector counts are bounded, but whole-machine failed loads retain the upstream partial-mutation and safe-halt contract.",
+    "The replay corpus does not establish campaign completion, long-term AV sync, physical controller acceptance or other-platform support."
+  ]
+}

@@ -3,7 +3,7 @@
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "4de3a6e4ae8e8e6dff366580c3808d1753754e8153d285fb3d08ab1d19967d17"
+after_sha256 = "46d48944a946df2901fa81677958229d270e6fe487e22439ea71acc59ca3e0f8"
 
 [[files.edits]]
 before = '''
@@ -111,4 +111,24 @@ void apply_presses() {
         for (int a = 0; a < 4; ++a) iop::sio2::set_axis(0, a, axes[a]);
     }
 }
+'''
+
+[[files.edits]]
+before = '''
+namespace {
+
+constexpr char kStateMagic[8] = {'P', 'S', '2', 'S', 'T', 'A', 'T', 'E'};
+constexpr std::uint32_t kStateVersion = 6;
+
+std::function<void()> event_action(int id, std::uint64_t at) {
+    if (id == hw::kEventVblank) return vblank;
+'''
+after = '''
+namespace {
+
+constexpr char kStateMagic[8] = {'P', 'S', '2', 'S', 'T', 'A', 'T', 'E'};
+constexpr std::uint32_t kStateVersion = 7;
+
+std::function<void()> event_action(int id, std::uint64_t at) {
+    if (id == hw::kEventVblank) return vblank;
 '''

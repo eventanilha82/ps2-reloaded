@@ -19,7 +19,7 @@ constexpr std::uint32_t fit(std::uint32_t requested, std::uint64_t buffer_limit,
                             std::uint64_t binding_limit, std::uint32_t texture_limit) {
     if (requested == 0 || requested > maximum) return 0;
     for (std::uint32_t scale = requested; scale; --scale) {
-        const std::uint64_t scaled = scratch_bytes * scale * scale;
+        const std::uint64_t scaled = scratch_bytes * scale * scale + (scale > 1 ? scratch_bytes : 0);
         const std::uint64_t bytes = scaled > fixed_bytes ? scaled : fixed_bytes;
         // Cover scratch plus the fixed texture/decode buffers. Dynamic draw
         // buffers still depend on the scene. Reserve the full GS

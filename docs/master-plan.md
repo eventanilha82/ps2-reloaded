@@ -46,8 +46,9 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    existente mantendo clocks. Validar 2×/3× em jogo, avançar para 4K e tratar
    lacunas como reverb SPU2 com referência e teste próprios. A seleção 1–8× e
    o raster 4096×3584 estão conferidos em cargas reais dos dois jogos; antes
-   de aceitar qualidade ampliada, corrigir a fase de amostragem de targets
-   por triângulos e comparar efeitos. [Controles C26](evidence/internal-resolution.json).
+   de aceitar qualidade ampliada, comparar C34 em cenas de referência, resolver
+   o controle POINT/STQ em 3× e validar efeitos. [C26](evidence/internal-resolution.json),
+   [origem e filtro C34](evidence/gpu-source-provenance.json).
 
    Validar contagens e capacidade das listas de bins antes da alocação;
    cargas extremas precisam de divisão ou recusa explícita, preservando a ordem.

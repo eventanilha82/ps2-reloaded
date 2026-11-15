@@ -27,6 +27,7 @@ contracts and verifiable general fixes.
 | Local-copy capacity — own adaptation (C31) | Compact snapshots when they fit; physical VRAM snapshots for larger rectangles. Preserves frozen sources and display history without growing scratch. [Mechanism](rendering.md#local-copy-capacity), [draft](CONTRIBUTIONS.md#c31--draft-for-ps2-web-recomp). |
 | Copy ordering — own adaptation (C32) | A sufficient proof keeps distinct destinations on the direct path; colliding fields elect the final writer before applying the frozen source. Resources and groups are checked before execution. [Mechanism](rendering.md#local-copy-ordering), [draft](CONTRIBUTIONS.md#c32--draft-for-ps2-web-recomp). |
 | Ordered uploads — own adaptation (C33) | Batching requires distinct physical destinations; aliases elect the final writer, and pending-draw barriers use circular VRAM intersection. [Mechanism](rendering.md#uploads-and-physical-ordering), [draft](CONTRIBUTIONS.md#c33--draft-for-ps2-web-recomp). |
+| Field provenance — own adaptation (C34) | R/U masks follow actually written bits and copies. Eligible rendered-source bilinear filtering uses the physical source grid; native paths and feedback visibility are preserved. Version 7 states retain classification. [Mechanism](rendering.md#pixel-provenance-and-upscaled-filtering), [draft](CONTRIBUTIONS.md#c34--draft-for-ps2-web-recomp). |
 
 **KISS:** one responsibility per module/page. **Pragmatic:** measure the
 problem and make the smallest general fix. **Quality:** preserve semantics,

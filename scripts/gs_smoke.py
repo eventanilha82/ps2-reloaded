@@ -145,6 +145,25 @@ def main():
         raise RuntimeError(f"Missing CPU-observed upload planner result; log: {log}")
     print(log.read_text(), end="")
     if args.gpu:
+        provenance_test = work / "gs-provenance"
+        target_sampling_test = work / "gs-target-sampling"
+        gpu_flags = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+                     f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
+                     f"-I{stage / 'third_party/wgpu-native/include'}"]
+        reference_view = work / "gs-reference-view.o"
+        bounded([*gpu_flags, "-c", str(ROOT / "tests/gs_reference_view.cpp"),
+                 "-o", str(reference_view)], cwd=native, env=environment,
+                log=work / "reference-view-compile.log", timeout=60)
+        for source, executable, extra in [
+            ("gs_provenance.cpp", provenance_test, []),
+            ("gs_target_sampling.cpp", target_sampling_test, [str(reference_view)]),
+        ]:
+            bounded([*gpu_flags, str(ROOT / "tests" / source), "-o", str(executable),
+                     *extra, *libraries], cwd=native, env=environment,
+                    log=work / f"{executable.name}-compile.log", timeout=60)
+            if sys.platform == "darwin":
+                bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(executable)],
+                        cwd=work, env=environment, log=work / f"{executable.name}-sign.log", timeout=15)
         formats_test = work / "gs-formats"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                    f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
@@ -201,6 +220,18 @@ def main():
             raise RuntimeError(f"Mirror mode did not report native CPU presentation; log: {log}")
         print(text, end="")
         for scale in range(1, args.max_scale + 1):
+            for executable, marker, options in [
+                (provenance_test, "[provenance] checks=", ["--cartesian"] if scale == 2 else []),
+                (target_sampling_test, "[sampling] passed", []),
+            ]:
+                log = work / f"{executable.name}-{scale}.log"
+                bounded([str(executable), *options], cwd=work,
+                        env={**environment, "PS2_SCALE": str(scale), "PS2_DECODE": "0"},
+                        log=log, timeout=180)
+                diagnostic = log.read_text()
+                if marker not in diagnostic or f"requested={scale} effective={scale}" not in diagnostic:
+                    raise RuntimeError(f"Missing provenance/source sampling result; log: {log}")
+                print(diagnostic, end="")
             for decode in (0, 1):
                 log = work / f"formats-gpu-{scale}-decode{decode}.log"
                 bounded([str(formats_test)], cwd=work,

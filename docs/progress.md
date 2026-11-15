@@ -11,7 +11,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | M7 | Preparação: ZIP CLI ARM64 com notices e integridade; assinatura de distribuição/notarização e Linux/Windows pendentes |
 | M6 | Prioridade atual: custo da rasterização GPU; launcher release e escala opt-in 1–8× entregues, fidelidade ampliada e FPS sustentado abertos |
-| Resolução interna | C26: limites/confirmação do adapter e capturas 4096×3584 após load real dos dois jogos em 8×; >1× experimental, cópia de targets por triângulos com erro de subpixel |
+| Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
 | Divisão EE | C23: 76 casos/1.280 bytes; 36 resultados de hardware publicados, flags por contrato e variantes próprias; regressões de conversão e VU preservada |
@@ -30,6 +30,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Capacidade de cópia | C31: snapshots dentro do scratch reservado; 144 casos em Metal 1–8× e replays de ambos os jogos, sem alteração de cards ou código gerado |
 | Ordem das cópias | C32: 184 cópias em Metal 1–8×, controles de recursos e retorno ao decode, gates nativos e replays dos dois jogos verificados; cards e código gerado preservados |
 | Ordem dos uploads | C33: 432 cenários Metal em 1–8×, 92 pares CPU, quatro controles de encerramento e replays dos dois jogos; cards e 588 arquivos AOT preservados |
+| Origem e amostragem | C34: 11.275.080 amostras e 717 checks de metadados em Metal 1–8×; 1× preservado nos dois jogos, roundtrip v7 e continuação v6 exatos; POINT/STQ e FPS sustentado abertos |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
@@ -63,6 +64,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [capacidade de cópia C31](evidence/gpu-local-copy.json),
 [ordem das cópias C32](evidence/gpu-copy-order.json),
 [ordem dos uploads C33](evidence/gpu-upload-order.json),
+[origem e amostragem C34](evidence/gpu-source-provenance.json),
 [pacote macOS e bootstrap C27](evidence/macos-package.json),
 [replay de estados GoW I](evidence/gow1-state-replay.json),
 [progressão GoW I](evidence/gow1-progression.json),

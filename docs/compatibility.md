@@ -41,8 +41,9 @@ completa das operações continuam abertos.
 
 Escala opt-in 1–8×: componentes passaram no Metal em todas as escalas;
 capturas de cenas após load real dos dois jogos conferidas em 2×/3× e em
-4096×3584 a 8×. **Acima de 1× é experimental:** a cópia bilinear de targets
-por triângulos tem erro nos subpixels. Dimensões e igualdade na grade nativa
+4096×3584 a 8×. **Acima de 1× é experimental:** C34 corrige o bilinear de fontes renderizadas
+elegíveis; o controle POINT/STQ em 3× conserva divergências conhecidas.
+Dimensões e igualdade na grade nativa
 não certificam fidelidade ampliada. Desempenho sustentado, apresentação UHD,
 múltiplos monitores e execução Linux/Windows permanecem abertos.
 [Evidência C26 e controles](evidence/internal-resolution.json).

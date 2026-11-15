@@ -85,9 +85,10 @@ cards e AOT não são recriados ao alternar N. A inicialização de pipelines
 wgpu/Metal continua pertencendo ao início de cada processo.
 
 As escalas acima de 1× são experimentais: os dois jogos produziram capturas
-4096×3584 após load real em 8×, mas o diagnóstico de cópia de target por
-triângulos ainda apresenta erro nos subpixels. Essas capturas confirmam
-dimensões e integração; a aceitação de qualidade e FPS permanece aberta.
+4096×3584 após load real em 8×. C34 corrige o bilinear de fontes
+renderizadas elegíveis; o controle POINT/STQ em 3× e a comparação de
+efeitos continuam abertos. Dimensões e integração não certificam qualidade
+completa ou FPS sustentado. [C34 e limites](evidence/gpu-source-provenance.json).
 
 Memória escala aproximadamente com N². Limites de API por recurso não
 garantem memória total disponível, FPS sustentado ou sincronismo de áudio.

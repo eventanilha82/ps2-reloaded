@@ -54,12 +54,14 @@ A escala interna multiplica a grade do GS; tamanho de janela/HiDPI controla
 a apresentação. Ampliar a janela não cria detalhe na textura original.
 O padrão é 1×. `run <jogo> --scale N` seleciona 1–8× e sobrepõe o manifest,
 sem modificar assets, lógica ou clocks. A alteração é feita na constante de
-escala do renderer existente; os shaders e as regras de pixels ficam iguais.
+escala do renderer existente; C34 distingue a grade nativa da grade das
+fontes renderizadas ao selecionar a amostragem bilinear.
 Não há filtro suave adicional de apresentação ativo.
 
 C26 limita a escolha pelos tetos de buffer, storage binding e textura do
 adapter. O cálculo cobre os buffers fixos de cache/decode (16 MiB) e o scratch
-escalado (8 MiB × N²); não representa orçamento total ou buffers dinâmicos
+escalado (8 MiB × N², mais 8 MiB de proveniência quando N > 1); não
+representa orçamento total ou buffers dinâmicos
 de uma cena. A configuração solicita também o limite de textura anunciado.
 O acumulador de referências de bins usa 32 bits; cargas extremas em escala
 alta podem excedê-lo. Guardas de contagem/capacidade e divisão ou recusa de
@@ -71,11 +73,11 @@ ampliada com fallback, erro GPU ou escala efetiva diferente da pedida.
 Um cache anterior precisa de `refresh-runtime` antes de pedir escala >1×;
 essa recusa ocorre antes de abrir o jogo. Mudar apenas N num runner atualizado
 não recompila EE/VU. [Escopo medido e pixels efetivos](performance.md#resolução).
-Escalas acima de 1× são experimentais. Uma cópia bilinear 1:1 de um target
-com subpixels próprios preserva os valores em sprites, mas desloca amostras
-intermediárias em triângulos. O controle em 1× passa; a igualdade nos pontos
-da grade nativa não detecta esse defeito. A correção geral da amostragem de
-targets é o próximo critério de qualidade.
+Escalas acima de 1× são experimentais. C34 corrige a fase de cópias
+bilineares de fontes renderizadas elegíveis, incluindo triângulos. O
+controle sintético de identidade POINT/STQ em 3× ainda apresenta 48
+divergências, iguais às do caminho anterior. POINT e feedback conservam
+seu filtro; fidelidade ampliada completa e FPS sustentado continuam abertos.
 
 Mipmaps, alpha de feedback, entrelaçamento/timing completos, cobertura de
 cenas e desempenho sustentado continuam em validação.
@@ -93,9 +95,43 @@ as páginas atingidas por uploads e cópias locais.
 
 Isso impede que o cache de uma única fase descarte subpixels de um target
 após upload/cópia não alinhados. O mapa continua sendo um controle
-conservador de elegibilidade do decode. A escolha do filtro para fontes
-nativas, ampliadas ou mistas exige proveniência própria e permanece aberta.
+conservador de elegibilidade do decode. A escolha do filtro em C34 usa
+máscaras próprias, descritas a seguir.
 [Regressões e limites](evidence/gpu-decode-pages.json).
+
+## Origem dos pixels e filtro ampliado
+
+C34 mantém dois mapas de 32 bits por palavra física de VRAM: `R` registra
+bits desenhados em alguma fase; `U` registra origem desconhecida. `U`
+domina a seleção, inclusive quando o mesmo bit aparece em ambos. Valores
+iguais entre fases não provam uma origem nativa ou ampliada.
+
+Desenhos marcam somente bits efetivamente escritos após testes e máscaras.
+Uploads nativos limpam apenas os campos substituídos. Cópias transportam os
+mapas com os campos normalizados da origem congelada; snapshots congelam
+dados e classificação juntos. A CLUT mantém a paleta nativa capturada.
+
+Para fontes disjuntas das escritas do lote, o bilinear consulta a grade
+física da origem: `p = (u − 0,5) × N`. Cada tap escolhe sua coordenada e
+fase, independentemente da fase do destino. O contrato de ampliação
+quantiza a coordenada ao múltiplo de 1/16 de texel físico mais próximo,
+com erro máximo de 1/32; isso não é uma afirmação sobre precisão do PS2.
+Clamp atua nessa grade antes da separação entre texel nativo e fase.
+
+A elegibilidade é por canal e pelos bits de origem de todos os taps com
+peso não nulo, incluindo as dependências de AEM e índices de paleta.
+Canais nativos, mistos ou desconhecidos conservam o filtro anterior.
+O hint C30 permite pular essa consulta quando toda a fonte é nativa.
+Feedback conserva limites de lote, `TEXFLUSH`, leitura da própria palavra
+e visibilidade dos snapshots. POINT, decode e 1× mantêm seus caminhos.
+
+Acima de 1×, VRAM e scratch recebem 8 MiB adicionais cada; offsets do
+histórico de display permanecem iguais. Estados v7 persistem os mapas.
+Estados v6 ampliados na mesma escala entram como desconhecidos; conversões de escala
+mantêm o colapso/replicação da fase zero. Contagens são verificadas antes
+de alocar vetores ou restaurar a GPU. Isso não torna o load da máquina
+inteira atômico: a recusa de um estado malformado conserva a parada segura
+do runtime. [Evidência e limites](evidence/gpu-source-provenance.json).
 
 ## Cópias locais e capacidade
 

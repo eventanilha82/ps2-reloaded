@@ -23,6 +23,9 @@
 - **Uploads de VRAM:** campos sobrepostos preservam a ordem do stream em
   todas as fases; conflitos com desenhos pendentes consideram o wrap físico.
   O supervisor GS encerra e recolhe o processo de teste ao ser cancelado.
+- **Filtro de targets:** proveniência por campo seleciona a grade física
+  de fontes renderizadas no bilinear ampliado. Feedback e caminhos nativos
+  conservam a amostragem; estados v7 persistem a classificação e leem v6.
 - **Áudio e cadência:** mixer com intermediários largos, transporte PCM SPSC,
   prefill/drenagem, consumidor GS separado da UI e disponibilidade AppKit
   controlando novas aquisições de apresentação no macOS.

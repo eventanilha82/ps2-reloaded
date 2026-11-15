@@ -80,14 +80,14 @@ def main():
             raise RuntimeError("Legacy scale refusal started a runner")
     finally:
         receipt_path.write_bytes(saved_receipt)
-    # The full 1-8x upload matrix adds about 102 s to the existing GS suite.
+    # The full matrix includes ordered uploads, source provenance and sampling.
     # Allow inner cancellation to finish before escalating this supervisor.
     gs_log = work / "gs-smoke.log"
     gs_harness.bounded([sys.executable, str(ROOT / "scripts/gs_smoke.py"),
                         "--build-dir", str(Path(receipt["runner"]).parent),
                         "--max-scale", str(args.max_scale),
                         *(["--gpu"] if args.gpu else [])], cwd=ROOT, env=environment,
-                       log=gs_log, timeout=270, grace=8)
+                       log=gs_log, timeout=360, grace=8)
     print(gs_log.read_text(), end="")
     reference_modes = [(False, 1)]
     if args.gpu:

@@ -51,12 +51,14 @@ Internal scaling multiplies the GS grid; window size/HiDPI controls
 presentation. A larger window does not add detail to original textures.
 Default is 1×. `run <game> --scale N` selects 1–8× and overrides the manifest,
 without changing assets, logic or clocks. It configures the existing renderer's
-scale constant; shaders and pixel rules remain unchanged.
+scale constant; C34 distinguishes native and rendered-source grids when
+selecting bilinear sampling.
 No additional smooth-presentation filter is active.
 
 C26 bounds the choice by adapter buffer, storage-binding and texture limits.
 The calculation covers fixed cache/decode buffers (16 MiB) and scaled scratch
-(8 MiB × N²); it is not a total memory budget or a guarantee for a scene's
+(8 MiB × N², plus 8 MiB of provenance when N > 1); it is not a total memory
+budget or a guarantee for a scene's
 dynamic buffers. Configuration also requests the advertised texture limit.
 The bin-reference accumulator uses 32 bits; extreme high-scale workloads can
 exceed it. Count/capacity guards and splitting or refusing large batches remain
@@ -68,11 +70,11 @@ upscaled run with fallback, GPU errors or a different effective scale.
 An older cache needs `refresh-runtime` before requesting scale >1×; refusal occurs
 before opening the game. Changing N on an updated runner does not recompile
 EE/VU. [Measured scope and actual pixels](performance.md#resolution).
-Scales above 1× are experimental. A bilinear 1:1 copy of a target containing
-its own subpixels preserves sprite values but shifts intermediate samples
-in triangles. The 1× control passes; identical native-grid points do not
-detect this defect. General rendered-target sampling is the next quality
-criterion.
+Scales above 1× are experimental. C34 fixes the phase of eligible rendered
+sources in bilinear copies, including triangles. A synthetic POINT/STQ
+identity control at 3× still has 48 mismatches, identical to the previous
+path. POINT and feedback retain their filters; complete upscaled fidelity
+and sustained FPS remain open.
 
 Mipmaps, feedback alpha, full interlacing/timing, scene coverage and sustained
 performance remain under validation.
@@ -89,9 +91,41 @@ the pages reached by uploads and local copies.
 
 This prevents a single-phase cache from discarding rendered-target subpixels
 after unaligned uploads/copies. The map remains a conservative decode
-eligibility control. Filter selection for native, scaled or mixed sources
-requires its own provenance model and remains open.
+eligibility control. C34 selects filters using separate masks described below.
 [Regressions and limits](../evidence/gpu-decode-pages.json).
+
+## Pixel provenance and upscaled filtering
+
+C34 keeps two 32-bit maps per physical VRAM word: `R` records bits drawn
+in some phase; `U` records unknown origin. `U` dominates eligibility even
+when the same bit appears in both maps. Equal phase values do not prove
+native or upscaled origin.
+
+Draws mark only bits actually written after tests and masks. Native
+uploads clear only replaced fields. Copies carry masks with normalized
+fields from the frozen source; snapshots freeze data and classification
+together. The CLUT retains its captured native palette.
+
+For sources disjoint from batch writes, bilinear sampling uses the physical
+source grid: `p = (u − 0.5) × N`. Each tap selects its own coordinate and
+phase independently of the destination phase. This enhancement contract
+rounds coordinates to the nearest 1/16 physical texel, bounding error to
+1/32; it is not a claim about PS2 precision. Clamp acts on this grid before
+splitting native texel and phase.
+
+Eligibility is per channel and requires the source bits of every tap with
+nonzero weight, including AEM and palette-index dependencies. Native,
+mixed or unknown channels retain the existing filter. The C30 hint skips
+this lookup when the entire source is native. Feedback retains batch
+boundaries, `TEXFLUSH`, own-word reads and snapshot visibility. POINT,
+decoded textures and 1× retain their existing paths.
+
+Above 1×, VRAM and scratch each grow by 8 MiB; display-history offsets stay
+unchanged. Version 7 states persist both masks. Same-scale upscaled v6 states
+enter as unknown; scale conversion retains phase-zero collapse/replication.
+Counts are checked before allocating vectors or restoring GPU state.
+This does not make whole-machine loads atomic: a malformed state retains
+the runtime's safe halt. [Evidence and limits](../evidence/gpu-source-provenance.json).
 
 ## Local-copy capacity
 
