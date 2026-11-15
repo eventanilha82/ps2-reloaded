@@ -110,6 +110,15 @@ def main():
         if sys.platform == "darwin":
             bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(formats_test)],
                     cwd=work, env=environment, log=work / "formats-sign.log", timeout=15)
+        decoded_pages_test = work / "gs-decoded-pages"
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+                   f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
+                   f"-I{stage / 'third_party/wgpu-native/include'}",
+                   str(ROOT / "tests/gs_decoded_pages.cpp"), "-o", str(decoded_pages_test), *libraries]
+        bounded(command, cwd=native, env=environment, log=work / "decoded-pages-compile.log", timeout=60)
+        if sys.platform == "darwin":
+            bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(decoded_pages_test)],
+                    cwd=work, env=environment, log=work / "decoded-pages-sign.log", timeout=15)
         raster_test = work / "gs-raster-workgroups"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                    f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
@@ -148,6 +157,14 @@ def main():
                 marker = f"{13 if decode else 0} decode formats, {scale * scale} phases, scale {scale}"
                 if "[gs-formats] passed:" not in diagnostic or marker not in diagnostic:
                     raise RuntimeError(f"Missing format/decode result; log: {log}")
+                print(diagnostic, end="")
+                log = work / f"decoded-pages-gpu-{scale}-decode{decode}.log"
+                bounded([str(decoded_pages_test)], cwd=work,
+                        env={**environment, "PS2_SCALE": str(scale), "PS2_DECODE": str(decode)},
+                        log=log, timeout=90)
+                diagnostic = log.read_text()
+                if "[gs-decoded-pages] passed: 10 transfer scenarios" not in diagnostic or f"scale {scale}, decode {decode}" not in diagnostic:
+                    raise RuntimeError(f"Missing physical-page coherence result; log: {log}")
                 print(diagnostic, end="")
             log = work / f"raster-gpu-{scale}.log"
             bounded([str(raster_test)], cwd=work,
@@ -251,6 +268,7 @@ def main():
     # PCSX2 SW tool; no PCSX2 code is linked into the product.
     for name, source, extra, arguments in [
         ("gpu-scale", "tests/gpu_scale.cpp", [], []),
+        ("vram-pages", "tests/vram_pages.cpp", [], []),
         ("script-input", "tests/script_input.cpp", [f"-I{stage / 'runtime/src'}"], []),
         ("gs-stats", "tests/gs_stats.cpp", ["-pthread"], []),
         ("render-handoff", "tests/render_handoff.cpp", ["-pthread"], []),

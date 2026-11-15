@@ -13,6 +13,8 @@
   on M4; sustained FPS acceptance remains open.
 - **GS formats:** CPU-precomputed texture/frame/Z descriptors; VRAM and
   decode regressions across 13 formats and subpixel phases at 1–8×.
+- **GS cache:** physical-page marking and invalidation preserve subpixels
+  across uploads, copies and texture queries with unaligned bases.
 - **Audio/cadence:** wide mixer intermediates, SPSC PCM transport,
   prefill/drain, a GS consumer separate from UI, and AppKit availability
   controlling new presentation acquisitions on macOS.

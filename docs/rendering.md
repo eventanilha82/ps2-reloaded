@@ -80,6 +80,23 @@ targets é o próximo critério de qualidade.
 Mipmaps, alpha de feedback, entrelaçamento/timing completos, cobertura de
 cenas e desempenho sustentado continuam em validação.
 
+## Coerência do decode
+
+C30 trata a marcação em páginas físicas de 8 KiB. Bases GS usam unidades
+de 256 bytes; uma página lógica pode atravessar duas páginas físicas.
+Marcação e consulta incluem ambas, com wrap nos 4 MiB de VRAM. Uploads só
+liberam o decode nativo quando substituem todos os bytes e bits de uma
+página física; intervalos contíguos de páginas lógicas são unidos antes
+dessa decisão. Formatos com escrita parcial de bits continuam conservadores.
+O wrap de coordenadas em 2048 é decomposto em cada eixo antes de calcular
+as páginas atingidas por uploads e cópias locais.
+
+Isso impede que o cache de uma única fase descarte subpixels de um target
+após upload/cópia não alinhados. O mapa continua sendo um controle
+conservador de elegibilidade do decode. A escolha do filtro para fontes
+nativas, ampliadas ou mistas exige proveniência própria e permanece aberta.
+[Regressões e limites](evidence/gpu-decode-pages.json).
+
 ## Agendamento do raster
 
 C28 conserva os bins de primitivas de 16×16 e distribui cada bin entre quatro

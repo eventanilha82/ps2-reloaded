@@ -77,6 +77,22 @@ criterion.
 Mipmaps, feedback alpha, full interlacing/timing, scene coverage and sustained
 performance remain under validation.
 
+## Decode coherence
+
+C30 tracks physical 8 KiB pages. GS bases use 256-byte units, so one logical
+page can cross two physical pages. Marking and queries include both, wrapping
+within 4 MiB of VRAM. Uploads permit native decode only after replacing every
+byte and bit of a physical page; contiguous logical-page intervals are merged
+before this decision. Partial-bit formats remain conservative.
+The 2048-coordinate wrap is split independently on each axis before computing
+the pages reached by uploads and local copies.
+
+This prevents a single-phase cache from discarding rendered-target subpixels
+after unaligned uploads/copies. The map remains a conservative decode
+eligibility control. Filter selection for native, scaled or mixed sources
+requires its own provenance model and remains open.
+[Regressions and limits](../evidence/gpu-decode-pages.json).
+
 ## Raster scheduling
 
 C28 keeps the 16×16 primitive bins and distributes each bin across four

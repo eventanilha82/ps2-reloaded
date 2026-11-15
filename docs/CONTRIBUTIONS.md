@@ -37,6 +37,7 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C27 | SDL2 / bootstrap | VERBATIM na cópia de headers em staging privado; cache separado conserva checkout e build antigo | [SDL2-native.toml](../patches/SDL2-native.toml), [evidência / evidence](evidence/macos-package.json) |
 | C28 | Raster GPU / GPU raster | Bins 16×16 divididos em quatro grupos 8×8; mesma ordem por pixel, validação de VRAM/subpixels e perfil medido | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência / evidence](evidence/gpu-raster-scheduling.json) |
 | C29 | Descritores GS / GS descriptors | Cálculo único na CPU para textura/frame/Z; mesmo layout lógico e decode, regressão em 13 formatos e fases 1–8× | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência / evidence](evidence/gpu-format-descriptors.json) |
+| C30 | Coerência do decode | Páginas físicas de 8 KiB; upload só libera páginas completamente substituídas, preservando fases em bases não alinhadas | [mapa](../native/vram_pages.hpp), [evidência](evidence/gpu-decode-pages.json) |
 
 [Renderização](rendering.md), [áudio/cadência](audio-timing.md), [input](input.md)
 e [cards](memory-cards.md) explicam comportamento e tradeoffs. Regressões
@@ -113,3 +114,16 @@ VRAM e todas as fases 1–8× em 13 formatos, com decode ligado/desligado e
 controle negativo. [Evidência](evidence/gpu-format-descriptors.json).
 Estado: rascunho; ampliar dispositivos e medir apresentação/áudio antes
 de propor um padrão universal. Nenhum envio upstream realizado.
+
+## C30 — Rascunho para PS2 Web Recomp
+
+Destino: `gpu/gpu.cpp`. Bases de 256 bytes não coincidem sempre com as
+páginas físicas de 8 KiB. Marcar/consultar todas as páginas intersectadas;
+limpar o hint apenas para páginas físicas completamente substituídas por
+uploads de todos os bits. Unir intervalos contíguos antes da limpeza evita
+recusar decode desnecessariamente. A fixture reproduz sete falhas da base
+e verifica dez cenários na VRAM inteira em 1–8×, incluindo wrap X/Y,
+lacunas e controles positivos, com decode ligado e desligado.
+[Evidência e limites](evidence/gpu-decode-pages.json).
+Estado: rascunho com regressão sintética e integração verificadas; isolar
+impacto específico em jogo antes do envio upstream.
