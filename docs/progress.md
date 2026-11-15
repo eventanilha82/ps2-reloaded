@@ -10,7 +10,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | M7 | Preparação: ZIP CLI ARM64 com notices e integridade; assinatura de distribuição/notarização e Linux/Windows pendentes |
-| M6 | Prioridade atual: custo da rasterização GPU; launcher release e escala opt-in 1–8× entregues, fidelidade ampliada e FPS sustentado abertos |
+| M6 | Prioridade atual: avaliação da arquitetura GS por hardware antes de novas otimizações do compute; backend vigente wgpu, alternativa não integrada |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
@@ -30,11 +30,11 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Capacidade de cópia | C31: snapshots dentro do scratch reservado; 144 casos em Metal 1–8× e replays de ambos os jogos, sem alteração de cards ou código gerado |
 | Ordem das cópias | C32: 184 cópias em Metal 1–8×, controles de recursos e retorno ao decode, gates nativos e replays dos dois jogos verificados; cards e código gerado preservados |
 | Ordem dos uploads | C33: 432 cenários Metal em 1–8×, 92 pares CPU, quatro controles de encerramento e replays dos dois jogos; cards e 588 arquivos AOT preservados |
-| Origem e amostragem | C34: 11.275.080 amostras e 717 checks de metadados em Metal 1–8×; 1× preservado nos dois jogos, roundtrip v7 e continuação v6 exatos; POINT/STQ e FPS sustentado abertos |
+| Origem e amostragem | C34: regressões de mecanismo e estados verificadas; GoW II em 2× mediu 47,9/47,8 FPS com falhas de áudio. Controle parcial em 59,8; protocolo ABBA completo não atendido |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Medir FPS/áudio do raster em 2×/4× e corrigir amostragem de targets; ampliar estados/timing, cenas/AV sync e persistência da M5 conforme a matriz |
+| Próximo fechamento | Avaliar isolamento do GS do PCSX2 com execução AOT preservada, decidir arquitetura e validar 1×/2×/4×; ampliar M5 conforme a matriz |
 
 ## Contratos vigentes
 

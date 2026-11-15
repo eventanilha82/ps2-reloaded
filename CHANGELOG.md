@@ -26,6 +26,8 @@
 - **Filtro de targets:** proveniência por campo seleciona a grade física
   de fontes renderizadas no bilinear ampliado. Feedback e caminhos nativos
   conservam a amostragem; estados v7 persistem a classificação e leem v6.
+  C34 não atingiu 60 FPS no trecho GoW II em 2× medido, com falhas de áudio;
+  avaliação da arquitetura gráfica passa a preceder novas otimizações do compute.
 - **Áudio e cadência:** mixer com intermediários largos, transporte PCM SPSC,
   prefill/drenagem, consumidor GS separado da UI e disponibilidade AppKit
   controlando novas aquisições de apresentação no macOS.

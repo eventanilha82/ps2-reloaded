@@ -67,11 +67,11 @@ runtime são compartilhadas. [Compatibilidade](compatibility.md).
 ## Resolução e responsabilidade de cada camada
 
 Rust coordena configuração, validação e execução. O backend GS/wgpu faz
-rasterização, amostragem e apresentação. A escala interna `PS2_SCALE` 1–3 é
+rasterização, amostragem e apresentação. A escala interna `PS2_SCALE` 1–8 é
 escolhida ao iniciar e não exige recompilar o jogo; a CLI padrão usa 1×.
 Escala interna, tamanho da janela e HiDPI são configurações distintas.
 4K requer ampliar/validar o backend e medir frame time, imagem e áudio;
-configuração Rust expõe somente opções já suportadas e validadas.
+configuração Rust mantém 1× como padrão e identifica a ampliação como experimental.
 
 O resultado AOT fica salvo por build/revisão. `run` verifica e carrega esse
 executável. `build` traduz/compila; `compile-vu` amplia cobertura e
@@ -84,3 +84,53 @@ e da adaptação de codegen acompanha os fontes gerados; refresh refaz EE
 somente quando essa revisão muda. Regeneração reutiliza ELF/entries originais,
 mantém fontes VU e grava apenas conteúdo alterado. Falhas preservam runner e
 receipt anteriores; o próximo link não confia no timestamp do binário restaurado.
+
+## Backend gráfico por hardware — em avaliação
+
+AOT e arquitetura gráfica resolvem custos diferentes. Traduzir EE/VU para
+ARM64 preserva o trabalho de CPU; o GS atual rasteriza primitivas em compute
+shaders. Metal compila esses shaders para a GPU, mas isso não transforma o
+algoritmo em rasterização pelas unidades dedicadas da GPU.
+
+A prioridade é avaliar o reaproveitamento do GS por hardware do PCSX2 antes
+de investir mais em otimizações pontuais do compute. A implementação vigente
+continua PS2 Web Recomp → wgpu → Metal; a alternativa ainda não está integrada.
+
+| Alternativa | Benefício | Trabalho e limite |
+|---|---|---|
+| Compute GS existente | Preserva a integração, estados e backend wgpu atuais | C34 apresentou 47,9/47,8 FPS em um trecho de GoW II em 2×; não há evidência de paridade em 4× |
+| Reutilizar GS por hardware do PCSX2 | Aproveita rasterização gráfica, cache de targets e pipelines especializados existentes | Exige isolar o componente, adaptar a interface e validar estados, sincronização e apresentação; FPS ainda não medido nesta integração |
+
+O ponto de integração candidato é o consumidor da fila GS, após a ordenação
+dos pacotes GIF. EE/VU AOT, DMA/VIF, IOP, áudio, input e cards continuam no
+runtime atual. A ponte precisa cobrir:
+
+- Pacotes GIF com estado separado por path e os sinais observáveis pela CPU.
+- Registradores privilegiados, campos entrelaçados e apresentação no VBlank original.
+- Transferências/readback com fence somente quando o consumidor exige os dados.
+- Reset e snapshots identificados por backend, com migração ou recusa explícita
+  de estados incompatíveis; memory cards permanecem independentes.
+- Janela SDL/AppKit e ciclo de vida do device Metal sob um único proprietário.
+
+O fonte oferece essas operações em `GS.h`/`GSState`, mas o alvo
+`pcsx2-gsrunner` liga ao núcleo `PCSX2` completo. Configuração, Host, ImGui e
+recursos também participam do componente: não há uma biblioteca GS pronta
+para substituir `wgpu-native` no pacote instalado. O código GS usa
+`GPL-3.0+`; adotá-lo exige pin, fontes/notices e revisão do pacote resultante.
+PCSX2 continua sendo somente referência na implementação vigente.
+
+A receita original do GSRunner exige SDL3 ≥ 3.2.6. Sua configuração ARM64,
+com Qt/OpenGL/Vulkan desligados, parou pela ausência desse pacote de
+desenvolvimento; nenhum GS foi compilado. Esse resultado limita a receita
+upstream, sem provar que o componente GS isolado precisa substituir SDL2.
+
+O primeiro critério da prova é construir um componente GS isolado sem
+inicializar a CPU emulada do PCSX2. Depois vêm fixtures de transferências,
+feedback/alpha/PCRTC, gameplay com AOT próprio e medições comparáveis em
+1×/2×/4× com áudio. Uma execução gráfica de teste não fecha fidelidade ou
+desempenho sustentado. Adoção troca o backend gráfico vigente; requer decisão
+explícita antes da integração de produto.
+
+[Medições e limites](performance.md) · Fontes PCSX2:
+[interface GS](https://github.com/PCSX2/pcsx2/blob/1ccd6a8dc3574771c138849039d71951a3a1c175/pcsx2/GS/GS.h),
+[build do GSRunner](https://github.com/PCSX2/pcsx2/blob/1ccd6a8dc3574771c138849039d71951a3a1c175/pcsx2-gsrunner/CMakeLists.txt).

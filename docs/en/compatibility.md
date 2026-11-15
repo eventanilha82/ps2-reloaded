@@ -42,7 +42,10 @@ operation accuracy remain open.
 Opt-in 1–8× scaling: components passed on Metal at every scale; real-load
 scene captures of both games checked at 2×/3× and 4096×3584 at 8×.
 **Above 1× is experimental:** C34 fixes eligible rendered-source bilinear;
-the POINT/STQ control at 3× retains known mismatches. Dimensions and
+the POINT/STQ control at 3× retains known mismatches. GoW II's bathhouse
+segment at 2× measured 47.9/47.8 FPS with audio failures on C34; the 60 FPS
+target was not met. [Conditions and limits](performance.md#c34-upscaled-filtering-cost).
+Dimensions and
 native-grid equality do not certify enhanced
 fidelity. Sustained speed, UHD presentation, multiple monitors and
 Linux/Windows execution remain open.

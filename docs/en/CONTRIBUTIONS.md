@@ -181,5 +181,6 @@ upscaled v6 states as unknown. The legacy control reproduces bilinear
 errors at 2×; a POINT/STQ identity diagnostic at 3× remains open in both paths.
 [Evidence and limits](../evidence/gpu-source-provenance.json).
 Status: regressions, independent review, integration and replays verified.
-Compare scenes against a reference and measure sustained FPS before upstream
-submission. Nothing has been submitted upstream.
+Compare reference scenes and resolve cost before upstream submission:
+the GoW II 2× segment measured 47.9/47.8 FPS with audio failures on C34.
+Nothing has been submitted upstream.

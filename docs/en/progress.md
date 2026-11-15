@@ -10,8 +10,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | M7 | Preparation: ARM64 CLI ZIP with notices and integrity; distribution signing/notarization and Linux/Windows pending |
-| M6 | Current priority: GPU rasterization cost; release launcher and opt-in 1–8× scaling delivered, enhanced fidelity and sustained FPS open |
-| Source provenance | C34: 11,275,080 samples and 717 metadata checks on Metal 1–8×; preserved 1× in both games, exact v7 roundtrips and v6 continuations; POINT/STQ and sustained FPS open |
+| M6 | Current priority: hardware GS architecture assessment before further compute optimization; implemented backend wgpu, alternative not integrated |
+| Source provenance | C34 mechanism/state regressions verified; GoW II at 2× measured 47.9/47.8 FPS with audio failures. Partial controls at 59.8; complete ABBA protocol not satisfied |
 | Internal resolution | 1–8× selection and 4096×3584 captures verified; C34 handles eligible rendered-source bilinear. >1× remains experimental, with POINT/STQ identity, effects and sustained FPS open |
 | EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |
 | FPU control | C22: 77 cases and 1,296 bytes match PS2 observations published by ps2autotests; PCSX2 recompiler agrees, interpreter differs; arithmetic/exceptions open |
@@ -34,7 +34,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
 | CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
-| Next closure | Measure raster FPS/audio at 2×/4× and fix rendered-target sampling; extend M5 state/timing, scene/AV-sync and persistence checks through the matrix |
+| Next closure | Assess isolated PCSX2 GS reuse with AOT execution preserved, decide architecture and validate 1×/2×/4×; extend M5 through the matrix |
 
 ## Current contracts
 

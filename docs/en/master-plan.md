@@ -25,8 +25,11 @@ through final-path measurements at 1×/2×/3×/4K; M7 through tested packages,
 macOS signing/notarization and actual Linux/Windows execution. Missing access,
 hardware or credentials keep the corresponding criterion pending.
 
-The current priority is M6 GPU rendering: measure and reduce rasterization
-cost in the existing base while preserving game logic and clocks. Apple M4
+The current priority is the M6 graphics architecture assessment before
+further compute micro-optimizations. The candidate reuses PCSX2 hardware GS
+while preserving PS2 Web Recomp AOT execution; it is neither integrated nor
+measured. [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
+Apple M4
 targets are 60 FPS at 2×/4× and about 50 FPS at 8× in the reference segment;
 these are comparison targets, not accepted results. Widescreen remains a
 future investigation: correct proportions, HUD and framing require checking
@@ -40,8 +43,12 @@ the game's original mode and projection; stretching the output does not qualify.
    extend RSQRT accuracy, other arithmetic flags and numerical
    boundaries; compare game EE/FPU/memory states, physics, collisions, AI,
    animation and timing independently.
-2. **M6:** profile CPU/GPU/VU/frame time on the final path; optimize the existing
-   base without clock changes. Validate 2×/3× in games, progress to 4K and
+2. **M6:** finish the graphics backend assessment and architecture decision;
+   the first proof requires an isolated GS without starting PCSX2's emulated CPU.
+   Profile CPU/GPU/VU/frame time on the final path without clock changes.
+   C34 missed 2× 60 FPS in the measured GoW II segment, with audio failures;
+   [measurements and control boundaries](performance.md#c34-upscaled-filtering-cost).
+   Validate 2×/3× in games, progress to 4K and
    address gaps such as SPU2 reverb with dedicated reference/tests. Selection 1–8×
    and the 4096×3584 raster are checked in real loads of both games; enhanced
    quality acceptance requires reference-scene comparisons for C34, resolving

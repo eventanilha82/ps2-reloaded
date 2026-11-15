@@ -65,11 +65,11 @@ EE/VU objects. `run` loads the ready executable. Startup still includes hashes,
 loading and GPU pipeline creation; it does not translate the game every time.
 
 Rust coordinates configuration, validation and execution; the existing
-GS/wgpu backend rasterizes, samples and presents. PS2_SCALE 1–3 is selected
+GS/wgpu backend rasterizes, samples and presents. PS2_SCALE 1–8 is selected
 at startup without recompiling game code; normal CLI execution uses 1×.
 Internal scale, window size and HiDPI are distinct settings. 4K requires
 backend expansion/validation and frame-time/image/audio measurements. Rust
-configuration exposes supported and validated options.
+configuration keeps 1× as default and labels upscaling experimental.
 
 GoW I/II share PS2 Web Recomp → wgpu → Metal. Generated code, receipts, locks
 and cards remain per title; general runtime fixes are shared.
@@ -81,3 +81,53 @@ from the pin and codegen adaptation accompanies generated sources; refresh
 regenerates EE only when it changes. Regeneration reuses original ELF/entries,
 keeps VU sources and writes only changed content. Failures preserve the prior
 runner/receipt; the next link does not trust the restored binary's timestamp.
+
+## Hardware graphics backend — under assessment
+
+AOT and graphics architecture address different costs. Translating EE/VU to
+ARM64 preserves CPU work; the current GS rasterizes primitives in compute
+shaders. Metal compiles those shaders for the GPU, but this does not turn the
+algorithm into rasterization by the GPU's dedicated raster units.
+
+The priority is to assess reusing PCSX2's hardware GS before investing in
+further compute micro-optimizations. The implemented path remains PS2 Web
+Recomp → wgpu → Metal; the alternative is not integrated.
+
+| Alternative | Benefit | Work and boundary |
+|---|---|---|
+| Existing compute GS | Preserves current integration, states and wgpu backend | C34 showed 47.9/47.8 FPS in one GoW II segment at 2×; no evidence of parity at 4× |
+| Reuse PCSX2 hardware GS | Reuses graphics rasterization, target caching and specialized pipelines | Requires component isolation, an adapter, and state/synchronization/presentation validation; FPS unmeasured in this integration |
+
+The candidate boundary is the GS queue consumer, after GIF packet ordering.
+EE/VU AOT, DMA/VIF, IOP, audio, input and cards remain in the current runtime.
+The bridge must cover:
+
+- GIF packets with separate per-path state and CPU-observable signals.
+- Privileged registers, interlaced fields and presentation at the original VBlank.
+- Transfers/readback with fences when the consumer needs the data.
+- Reset and backend-identified snapshots, with migration or explicit rejection
+  of incompatible states; memory cards remain independent.
+- SDL/AppKit window and Metal device lifecycle under one owner.
+
+Source exposes these operations through `GS.h`/`GSState`, but the
+`pcsx2-gsrunner` target links the complete `PCSX2` core. Configuration, Host,
+ImGui and resources also participate: the installed package has no standalone
+GS library ready to replace `wgpu-native`. GS code uses `GPL-3.0+`; adoption
+requires a pin, sources/notices and review of the resulting package.
+PCSX2 remains reference-only in the implemented product.
+
+The original GSRunner recipe requires SDL3 ≥ 3.2.6. ARM64 configuration with
+Qt/OpenGL/Vulkan disabled stopped because that development package was
+missing; no GS was compiled. This limits the upstream recipe without proving
+that an isolated GS component must replace SDL2.
+
+The first proof criterion is an isolated GS component build without starting
+PCSX2's emulated CPU. Transfer, feedback/alpha/PCRTC fixtures, gameplay with
+our own AOT and comparable 1×/2×/4× audio-enabled measurements follow.
+A graphics test does not close fidelity or sustained performance. Adoption
+changes the current graphics backend and requires an explicit decision before
+product integration.
+
+[Measurements and limits](performance.md) · PCSX2 sources:
+[GS interface](https://github.com/PCSX2/pcsx2/blob/1ccd6a8dc3574771c138849039d71951a3a1c175/pcsx2/GS/GS.h),
+[GSRunner build](https://github.com/PCSX2/pcsx2/blob/1ccd6a8dc3574771c138849039d71951a3a1c175/pcsx2-gsrunner/CMakeLists.txt).
