@@ -57,6 +57,16 @@ expected = "tests/cpu/ee_fpu/sqrt.expected"
 expected_sha256 = "05c7a222722b05c894c2ba84c44ebb6afaa4708ea94515055364d4cf1403b6f6"
 license = "ISC"
 
+# Experimental GS source proof only; runtime bootstrap does not fetch/link it.
+[[reference]]
+name = "pcsx2-gs-metal-proof"
+url = "https://github.com/PCSX2/pcsx2"
+version = "v2.8.2"
+commit = "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
+source_url = "https://codeload.github.com/PCSX2/pcsx2/tar.gz/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
+source_sha256 = "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+license = "GPL-3.0+"
+
 # CI-only Linux scanner; must agree with the pinned SDK's prepush-scan.
 [ci.gitleaks]
 version = "8.30.1"

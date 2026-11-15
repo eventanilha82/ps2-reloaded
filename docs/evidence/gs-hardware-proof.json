@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "status": "isolated_component_passed; game_integration_pending",
+  "owner_decision": {
+    "priority": "Reuse PCSX2 GS/Metal before further compute optimization",
+    "preserve": "PS2 Web Recomp EE/VU AOT execution",
+    "backend_replacement": "authorized conditional on technical proof; no product replacement performed",
+    "wgpu_api_limit_established": false
+  },
+  "reference": {
+    "project": "PCSX2",
+    "version": "v2.8.2",
+    "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "source_url": "https://codeload.github.com/PCSX2/pcsx2/tar.gz/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "license": "GPL-3.0+",
+    "source_files_compared_to_archive": 2934,
+    "source_differences": 0,
+    "note": "Earlier source assessment used a different revision. This proof matches the installed 2.8.2 app and its shader libraries."
+  },
+  "execution": {
+    "host": "macOS ARM64 / Apple M4",
+    "binary": "Mach-O arm64",
+    "headless": true,
+    "guest_cpu_implementation_linked": false,
+    "guest_cpu_started": false,
+    "commercial_inputs_used": false,
+    "new_tools_installed": false,
+    "existing_tools": {
+      "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+      "cmake": "cmake version 4.1.3",
+      "ninja": "1.13.0.git.kitware.jobserver-pipe-1"
+    },
+    "source_boundary": "GS subsystem, its software raster helpers and common/configuration dependencies; no PCSX2 EE/VU/IOP/VM implementation",
+    "host_glue": "Surfaceless window metadata, resources, configuration defaults, telemetry and disabled UI/capture callbacks. Unsupported device recovery and software-raster JIT memory calls abort explicitly.",
+    "memory_backing": "Repeated VRAM aliases use an unlinked file in the probe-owned temporary directory, replacing the global shared-memory name at the host boundary.",
+    "shader_libraries": "Read-only Metal libraries from the existing PCSX2 2.8.2 application; no offline Metal compiler is installed. A self-contained shader build/package remains open.",
+    "shader_sha256": {
+      "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a",
+      "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+      "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53"
+    }
+  },
+  "method": {
+    "input": "Original synthetic 64x64 RGBA upload patterns and untextured flat triangles with an integer scissor rectangle",
+    "gif_slots": "GSState Transfer indices 0..2 represent PS2 paths 1..3; index 3 is the generic transfer entry, not a fourth physical PS2 path.",
+    "readback": "Native RGBA FIFO and every RGB pixel of the scaled render target through the upstream Metal download/fence path",
+    "oracle": "Direct upload equality and independently constructed solid-color/scissor expectations; no reference-renderer output used to construct expected pixels",
+    "state": "Explicit texture-cache readback, upstream GS freeze, mutate, defrost and native readback comparison; privileged register values remain fixed in the harness.",
+    "negative_observation": "Initial split Transfer<0> packet lost a draw and failed pixel checks. The final producer sends complete packets to slot 0, respecting the existing GS entry contract.",
+    "state_bytes": 4194813,
+    "gif_slot0_contract": "One complete EOP-terminated packet per Transfer<0> call: incomplete tails are discarded at call end, and processing stops at the first completed EOP. Do not concatenate multiple EOP packets in one call."
+  },
+  "results": [
+    {
+      "scale": 1,
+      "pixel_comparisons": 36864,
+      "physical_target": [
+        64,
+        64
+      ],
+      "native_readback_format": "RGBA8",
+      "physical_readback_format": "RGB8 (alpha excluded)",
+      "cases": [
+        {
+          "name": "GIF_input_slot0_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "GIF_input_slot1_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "GIF_input_slot2_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "GIF_input_slot3_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "first_triangle",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "HW_triangles_scissor",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "physical_target_RGB",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "mutated_before_restore",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "freeze_defrost",
+          "pixels": 4096,
+          "mismatches": 0
+        }
+      ],
+      "draw_calls_before_vsync": 3,
+      "completed_render_passes_before_vsync": 4,
+      "freeze_bytes": 4194813,
+      "failures": 0,
+      "host_errors": 0,
+      "exit_code": 0,
+      "explicit_stop": true,
+      "log_sha256": "355744c2c903dc97846e207a2bbc920362f4171ba67b6ea2f84b68274f1a5459",
+      "private_result_sha256": "df5f63f290e17c840b6731b93f890e08bbb9e482bc968d865e7f151dd470e895"
+    },
+    {
+      "scale": 2,
+      "pixel_comparisons": 49152,
+      "physical_target": [
+        128,
+        128
+      ],
+      "native_readback_format": "RGBA8",
+      "physical_readback_format": "RGB8 (alpha excluded)",
+      "cases": [
+        {
+          "name": "GIF_input_slot0_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "GIF_input_slot1_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "GIF_input_slot2_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "GIF_input_slot3_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "first_triangle",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "HW_triangles_scissor",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "physical_target_RGB",
+          "pixels": 16384,
+          "mismatches": 0
+        },
+        {
+          "name": "mutated_before_restore",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "freeze_defrost",
+          "pixels": 4096,
+          "mismatches": 0
+        }
+      ],
+      "draw_calls_before_vsync": 3,
+      "completed_render_passes_before_vsync": 4,
+      "freeze_bytes": 4194813,
+      "failures": 0,
+      "host_errors": 0,
+      "exit_code": 0,
+      "explicit_stop": true,
+      "log_sha256": "5cb565636a3671f1ef8d55588ad4f447f941d79b636a635703f82efe790dc976",
+      "private_result_sha256": "c30377fb3910f67305e4a4e9853d30c83c109cd49c6778db3d59eb2c525791a0"
+    },
+    {
+      "scale": 4,
+      "pixel_comparisons": 98304,
+      "physical_target": [
+        256,
+        256
+      ],
+      "native_readback_format": "RGBA8",
+      "physical_readback_format": "RGB8 (alpha excluded)",
+      "cases": [
+        {
+          "name": "GIF_input_slot0_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "GIF_input_slot1_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "GIF_input_slot2_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "GIF_input_slot3_upload",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "first_triangle",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "HW_triangles_scissor",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "physical_target_RGB",
+          "pixels": 65536,
+          "mismatches": 0
+        },
+        {
+          "name": "mutated_before_restore",
+          "pixels": 4096,
+          "mismatches": 0
+        },
+        {
+          "name": "freeze_defrost",
+          "pixels": 4096,
+          "mismatches": 0
+        }
+      ],
+      "draw_calls_before_vsync": 3,
+      "completed_render_passes_before_vsync": 4,
+      "freeze_bytes": 4194813,
+      "failures": 0,
+      "host_errors": 0,
+      "exit_code": 0,
+      "explicit_stop": true,
+      "log_sha256": "15377211f5f1682e1856e9f2fe1e4209974d228ccf3fef984d2304cdac4be8f8",
+      "private_result_sha256": "6e3d8650a12029bde79a36b72c7785dbbff5a0b931598485ce1802268c069064"
+    }
+  ],
+  "total_pixel_comparisons": 184320,
+  "identities": {
+    "runner_sha256": "08ea8347cf9c5c220b38c6aea2d987ec77b3fb781dfc3dcd73a946cfc7327ca5",
+    "recipe_sha256": "0d5fe1e2ee028b605c3a964f4d1cfdc980b68b056094cc5710e36a9303a7d0e9",
+    "sources_sha256": {
+      "main.mm": "c76326454a674d47a04962a4259b03d1a3e581ff6077e1e07809cb3012bbc439",
+      "host.cpp": "e1000339fcf39228bad3c0b5275f9add179599060a0ca3813e808f4990c70091",
+      "upstream_helpers.cpp": "d9aa032b099a2294d53d713ab66203a2c9714c48d7ad1b66e8047ed0124f9504",
+      "run_step.py": "fd2e08b9e4fe0e454e4a4786791c75795a9c4eb14090693249a2e75480e89c4c"
+    },
+    "private_summary_sha256": "7a2c669054a5606f8cdefb72b02c4165bbc76b54e43e4ded4231d1b0c9edd579"
+  },
+  "preservation": {
+    "normal_game_runners": "unchanged by SHA-256",
+    "normal_memory_cards": "unchanged by SHA-256",
+    "aot_sources_and_objects": 588,
+    "aot_identity": "SHA-256, size and mtime unchanged"
+  },
+  "acceptance_scope": "First component isolation/pixel/state gate only. Private recipe and host are investigative, not a maintained backend or distributable package.",
+  "open_gates": [
+    "AOT/runtime queue bridge, per-path ordering and CPU-observable SIGNAL/FINISH/LABEL",
+    "Privileged-register lifecycle, readback fences, reset and backend-identified game snapshots",
+    "Implement/validate host memory services needed by upstream GS software-raster helpers; unsupported calls currently abort",
+    "Textured feedback, alpha and two-circuit PCRTC fidelity, including scaled subpixels",
+    "Own GoW II then GoW I code/saves: image, real audio and focused sustained 1x/2x/4x timing",
+    "Single-owner SDL/AppKit presentation and window lifecycle",
+    "Component/dependency pins, notices, shader build and portable distribution"
+  ],
+  "fps_claim": null,
+  "game_compatibility_claim": null,
+  "verification": {
+    "normal-check": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 14.18606424331665,
+      "log_sha256": "f83413728c00a89d9d749a5405759b688ad10ffc532742230694775aeda73a49"
+    },
+    "repo-check": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 0.18043279647827148,
+      "log_sha256": "e2fccb3cc1d0aaace33acd0f83fe21cafc8b06b88aaaa49ee1301a8521359f6f"
+    },
+    "sdk-launcher-check": {
+      "exit_code": 143,
+      "timed_out": true,
+      "reaped": true,
+      "elapsed": 25.01327896118164,
+      "log_sha256": "729d961badc355f93d7e183f482c5f528331241a70e820bd8ce66da8f9b8c3a1",
+      "scope": "Not passed: bounded at 25s while scanning ignored SDK caches and reporting Win32/template rules; not native CLI certification. No waiver added."
+    }
+  },
+  "independent_review": {
+    "status": "approved_for_experimental_integration",
+    "scope": "Source isolation, independent pixel expectations, source/run identities, GIF entry contract and PT/EN scope claims",
+    "product_adoption_approved": false
+  }
+}

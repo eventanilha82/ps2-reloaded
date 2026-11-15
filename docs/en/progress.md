@@ -10,7 +10,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | M7 | Preparation: ARM64 CLI ZIP with notices and integrity; distribution signing/notarization and Linux/Windows pending |
-| M6 | Current priority: hardware GS architecture assessment before further compute optimization; implemented backend wgpu, alternative not integrated |
+| M6 | Priority: reused PCSX2 GS/Metal; isolated ARM64 component checked at 1×/2×/4×. AOT integration pending; implemented backend wgpu |
+| Hardware GS proof | PCSX2 2.8.2 without guest CPU: 184,320 pixel comparisons, native/physical readback and freeze/defrost; no game or FPS measurement |
 | Source provenance | C34 mechanism/state regressions verified; GoW II at 2× measured 47.9/47.8 FPS with audio failures. Partial controls at 59.8; complete ABBA protocol not satisfied |
 | Internal resolution | 1–8× selection and 4096×3584 captures verified; C34 handles eligible rendered-source bilinear. >1× remains experimental, with POINT/STQ identity, effects and sustained FPS open |
 | EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |
@@ -34,12 +35,15 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
 | CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
-| Next closure | Assess isolated PCSX2 GS reuse with AOT execution preserved, decide architecture and validate 1×/2×/4×; extend M5 through the matrix |
+| Next closure | Connect isolated GS to the AOT queue, validate feedback/alpha/PCRTC and states; measure GoW II at 1×/2×/4× with audio, then GoW I; extend M5 through the matrix |
 
 ## Current contracts
 
 - GoW I/II share PS2 Web Recomp → wgpu → Metal. AOT sources, receipts and
   saves remain per title; refresh preserves persistence.
+- The owner authorized prioritizing PCSX2 GS/Metal and replacing the backend
+  if its criteria pass. The isolated proof does not change current game
+  runners or approve game integration/performance.
 - C18 keeps synchronized presentation. C19 publishes EOF at producer
   completion and makes final PCM visible before draining.
 - C20 signals AppKit availability and avoids new acquisitions while the
