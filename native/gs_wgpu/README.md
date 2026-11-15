@@ -42,7 +42,27 @@ Passe esse diretório em `-DPS2_RELOADED_GS_WGPU_RESOURCES=...` ao CMake do
 host. O build verifica os cinco outputs diretamente contra o manifesto
 versionado e habilita `GSDeviceWGPU(context, api)`, sem leitura de GLSL em
 execução. O header gerado incorpora código GPL do PCSX2 e mantém essa licença.
-A obtenção/build completos das fontes e dependências GS ainda estão pendentes.
+O build completo do componente em macOS ARM64 também tem uma entrada Rust:
+
+```sh
+scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCSX2_ARCHIVE"
+```
+
+`PCSX2_ARCHIVE` é o arquivo de fontes do PCSX2 identificado em `pins.toml`.
+O preparo confere os 2.934 arquivos contra a árvore fixada, sem aplicar
+alterações. Sete auxiliares são extraídos com corpos idênticos aos originais.
+`standalone/` compila GS/common, dependências incluídas na fonte, nosso device
+e o host de teste. Não compila as CPUs guest EE/VU/IOP.
+
+Esse build requer CMake/Ninja/Clang, pkg-config e as bibliotecas de
+desenvolvimento nas versões fixadas em `third_party/pins.toml`; usa o zlib do
+SDK macOS e o wgpu-native já preparado. Nenhum instalador é executado.
+Os receipts registram bibliotecas ligadas, inputs e binários. O preparo
+recusa fontes alteradas e links em destinos mutáveis; recompilações
+aquecidas reutilizam objetos. O hash dos inputs invalida os objetos locais
+mesmo quando seus timestamps são preservados. O comando não executa o teste nem abre janela.
+A obtenção automática desses pré-requisitos e o uso nos runners dos jogos
+continuam pendentes.
 
 `PS2_RELOADED_GS_WGPU_TESTS=ON` acrescenta a fixture macOS
 `ps2_reloaded_gs_wgpu_checks`; requer o target de serviços de teste
@@ -51,6 +71,8 @@ adaptado, `convert-wgpu.glsl` e os recursos Metal da versão fixada.
 `merge-wgpu.glsl` e `interlace-wgpu.glsl` ficam ao lado do conversor.
 Com recursos embutidos, o único argumento obrigatório é o diretório Metal;
 a fixture não lê arquivos GLSL.
+A fixture usa um diretório de trabalho privado com `tmp/`, além de
+`HOME`, `TMPDIR` e `XDG_CACHE_HOME` apontando para a área do teste.
 A execução deve ser supervisionada com prazo finito; os callbacks têm
 prazo interno de dez segundos. `--strict-sw-points` acrescenta o diferencial
 HW/SW que continua reprovado em 18 pixels; seu exit code é não zero.

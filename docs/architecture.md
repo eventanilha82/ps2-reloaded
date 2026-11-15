@@ -141,7 +141,9 @@ Esse resultado continua reprovado e também ocorre com o Metal original.
 
 A preparação Rust confere os quatro shaders e gera um header embutível;
 o CMake verifica seus hashes contra o manifesto versionado.
-Ainda faltam bootstrap completo das fontes GS, conversores e hazards completos,
+O build Rust/CMake recompila o componente com a árvore GS original verificada;
+usa pré-requisitos de desenvolvimento já disponíveis nas versões fixadas.
+Ainda faltam sua aquisição automática, conversores e hazards completos,
 profundidade física em todas as fases, multipass, apresentação e integração
 AOT. EXTBUF/YUV tem código sem aceite. Os primeiros campos do histórico de
 entrelaçamento também não estão aceitos. Não há medição de jogos nesse

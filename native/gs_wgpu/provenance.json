@@ -71,6 +71,6 @@
   },
   "host_boundary": {
     "device_selection": "Retain instance/device handles supplied by the embedding host. No adapter, window, surface or audio creation.",
-    "shader_staging": "runtime-bridge verifies every shader input/intermediate/output and the generated header against this manifest. GS source build and product integration remain pending."
+    "shader_staging": "runtime-bridge verifies every shader input/intermediate/output and the generated header against this manifest. Full source identity is specified separately in source.json."
   }
 }

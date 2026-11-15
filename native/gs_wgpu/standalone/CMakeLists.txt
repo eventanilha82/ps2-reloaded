@@ -1,0 +1,79 @@
+# Experimental macOS component build; no guest CPU or game is linked.
+cmake_minimum_required(VERSION 3.20...4.1)
+project(ps2_reloaded_gs_component LANGUAGES C CXX OBJCXX)
+if(NOT APPLE OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
+    message(FATAL_ERROR "This component build is currently validated only on macOS ARM64")
+endif()
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_OBJCXX_STANDARD 20)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+foreach(input PS2_RELOADED_PCSX2_SOURCE PS2_RELOADED_GS_HELPERS PS2_RELOADED_WGPU_ROOT PS2_RELOADED_GS_WGPU_RESOURCES PS2_RELOADED_GS_INPUT_REVISION)
+    if(NOT DEFINED ${input})
+        message(FATAL_ERROR "Run the runtime-bridge component build: missing ${input}")
+    endif()
+endforeach()
+
+# Versions come from third_party/pins.toml through runtime-bridge.
+find_package(PkgConfig REQUIRED)
+foreach(package FREETYPE PNG JPEG ZSTD WEBP)
+    if(NOT DEFINED PS2_GS_${package}_SPEC)
+        message(FATAL_ERROR "Missing pinned package specification for ${package}")
+    endif()
+    pkg_check_modules(${package} REQUIRED IMPORTED_TARGET "${PS2_GS_${package}_SPEC}")
+endforeach()
+find_package(ZLIB REQUIRED)
+file(WRITE "${CMAKE_BINARY_DIR}/dependency-files.txt" "${ZLIB_LIBRARIES}\n")
+foreach(package FREETYPE PNG JPEG ZSTD WEBP)
+    foreach(library IN LISTS ${package}_LINK_LIBRARIES)
+        if(NOT IS_ABSOLUTE "${library}" OR NOT EXISTS "${library}")
+            message(FATAL_ERROR "Cannot record the linked library ${library}")
+        endif()
+        file(APPEND "${CMAKE_BINARY_DIR}/dependency-files.txt" "${library}\n")
+    endforeach()
+endforeach()
+set(FMT_DOC OFF CACHE BOOL "" FORCE)
+set(FMT_TEST OFF CACHE BOOL "" FORCE)
+set(CPUINFO_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(CPUINFO_BUILD_UNIT_TESTS OFF CACHE BOOL "" FORCE)
+set(CPUINFO_BUILD_MOCK_TESTS OFF CACHE BOOL "" FORCE)
+set(CPUINFO_BUILD_BENCHMARKS OFF CACHE BOOL "" FORCE)
+add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/fmt" fmt)
+add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/cpuinfo" cpuinfo)
+add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/vixl" vixl)
+add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/lzma" lzma)
+
+include(Sources.cmake)
+add_library(ps2_reloaded_gs_core STATIC ${gs_sources} "${PS2_RELOADED_GS_HELPERS}")
+target_include_directories(ps2_reloaded_gs_core PUBLIC
+    "${PS2_RELOADED_PCSX2_SOURCE}" "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2"
+    "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS" "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/include"
+    "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/imgui/include"
+    "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/fast_float/include")
+target_compile_definitions(ps2_reloaded_gs_core PUBLIC __POSIX__)
+target_compile_options(ps2_reloaded_gs_core PRIVATE -fno-strict-aliasing -ffp-contract=off
+    -Wno-deprecated-declarations -Wno-unknown-warning-option "$<$<COMPILE_LANGUAGE:OBJCXX>:-fno-objc-arc>")
+target_precompile_headers(ps2_reloaded_gs_core PRIVATE "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/PrecompiledHeader.h")
+target_link_libraries(ps2_reloaded_gs_core PUBLIC fmt::fmt cpuinfo vixl pcsx2-lzma
+    PkgConfig::FREETYPE PkgConfig::PNG PkgConfig::JPEG PkgConfig::ZSTD PkgConfig::WEBP ZLIB::ZLIB
+    "-framework AppKit" "-framework Metal" "-framework QuartzCore" "-framework IOKit")
+set_source_files_properties("${PS2_RELOADED_PCSX2_SOURCE}/common/CocoaTools.mm"
+    PROPERTIES SKIP_PRECOMPILE_HEADERS ON COMPILE_OPTIONS "-fobjc-arc")
+
+add_library(ps2_reloaded_wgpu_native SHARED IMPORTED)
+set_target_properties(ps2_reloaded_wgpu_native PROPERTIES
+    IMPORTED_LOCATION "${PS2_RELOADED_WGPU_ROOT}/lib/libwgpu_native.dylib"
+    INTERFACE_INCLUDE_DIRECTORIES "${PS2_RELOADED_WGPU_ROOT}/include")
+add_library(ps2_reloaded_gs_test_host STATIC ../tests/Host.cpp)
+target_include_directories(ps2_reloaded_gs_test_host PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+target_link_libraries(ps2_reloaded_gs_test_host PUBLIC ps2_reloaded_gs_core)
+target_precompile_headers(ps2_reloaded_gs_test_host PRIVATE "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/PrecompiledHeader.h")
+target_compile_options(ps2_reloaded_gs_test_host PRIVATE -fno-strict-aliasing -ffp-contract=off)
+set(PS2_RELOADED_GS_WGPU_TESTS ON CACHE BOOL "Build component oracle" FORCE)
+add_subdirectory(.. adapter)
+# The command-line definition makes Ninja invalidate local objects on a content
+# change even when a checkout/restore preserves old source timestamps.
+foreach(target ps2_reloaded_gs_wgpu ps2_reloaded_gs_test_host ps2_reloaded_gs_wgpu_checks)
+    target_compile_definitions(${target} PRIVATE "PS2_RELOADED_GS_BUILD_REVISION=\"${PS2_RELOADED_GS_INPUT_REVISION}\"")
+endforeach()
+target_link_options(ps2_reloaded_gs_wgpu_checks PRIVATE -Wl,-dead_strip)

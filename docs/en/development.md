@@ -16,6 +16,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/runtime-bridge/` | Staging, audited patches, builds, supervised execution and integrity |
 | `crates/runtime-bridge/src/native_tools.rs` | Existing-recompiler cache, generator revision and EE regeneration |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Audited preparation of four GS shaders and an embeddable C++ header; [usage](../../native/gs_wgpu/README.en.md) |
+| `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Verified original GS source, helper extraction and supervised macOS component build |
 | `scripts/disc_bridge.py` | Bridge to disc inspection/preparation and existing tools |
 | `games/` | Experimental title configuration; recognition does not certify compatibility |
 | `patches/` | Reproducible general runtime adaptations with exact preimages |
@@ -54,6 +55,7 @@ repeats that check with an already built release binary.
 | `.work/ps2recomp/builds/` | Private builds, generated EE/VU sources and reusable AOT objects |
 | `.work/native-tools/adapted*` | Audited tool/source staging; original bootstrap tools preserved |
 | `.work/gs-wgpu/resources/` | Adapted GS shaders, header and receipt per manifest hash; outside the current runner |
+| `.work/gs-wgpu/source/`, `component/` | Verified source, objects, libraries and GS fixture; pinned developer prerequisites |
 | `.work/ps2recomp/games/` | Active receipts identifying builds and hashes |
 | `.work/ps2recomp/saves/` | Persistent saves; rebuilds/cleanup never remove or rewrite cards |
 | Other `.work/` areas | Private logs, comparisons, snapshots and evidence |

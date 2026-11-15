@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "root": "pcsx2-fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "files": 2934,
+  "bytes": 129603536,
+  "tree_digest_format": "Sorted UTF-8 relative paths, NUL, lowercase SHA-256, LF; no links or other file types.",
+  "tree_sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+  "helpers": [
+    {
+      "source": "pcsx2/GS/GS.cpp",
+      "signature": "std::pair<u8, u8> GSGetRGBA8AlphaMinMax(",
+      "source_sha256": "44fd090f22ab9f73f6b8fa703618a63069987f8e6c33c7967316af19208224aa",
+      "function_sha256": "b531eab6435de8ac3bb1a6a24801c0baec6f7a37672305693eb791c75b306442"
+    },
+    {
+      "source": "pcsx2/SIO/Memcard/MemoryCardFile.cpp",
+      "signature": "uint FileMcd_GetMtapPort(",
+      "source_sha256": "bea13ef9bee15e9a59ab14cf0d2235f366b79c169d7f854445b4172652e97b0a",
+      "function_sha256": "a2313504e7bc9f2d19933457f01fea215da7556be6bb148126e54c03145afffb"
+    },
+    {
+      "source": "pcsx2/SIO/Memcard/MemoryCardFile.cpp",
+      "signature": "uint FileMcd_GetMtapSlot(",
+      "source_sha256": "bea13ef9bee15e9a59ab14cf0d2235f366b79c169d7f854445b4172652e97b0a",
+      "function_sha256": "1c6db41a6bf5f77e34a21aaaebabaa959b339871582e465e8e53bde4dd4ff6c1"
+    },
+    {
+      "source": "pcsx2/SIO/Memcard/MemoryCardFile.cpp",
+      "signature": "bool FileMcd_IsMultitapSlot(",
+      "source_sha256": "bea13ef9bee15e9a59ab14cf0d2235f366b79c169d7f854445b4172652e97b0a",
+      "function_sha256": "70a05e1f2b42759d099a626e46ce579efe579c16a0ddbe0db17ab0d879f1e223"
+    },
+    {
+      "source": "pcsx2/SIO/Memcard/MemoryCardFile.cpp",
+      "signature": "std::string FileMcd_GetDefaultName(",
+      "source_sha256": "bea13ef9bee15e9a59ab14cf0d2235f366b79c169d7f854445b4172652e97b0a",
+      "function_sha256": "ccff878144793d7a5200defa71f3c12b7905f2215f7e96fec7a3533246fa6d0a"
+    },
+    {
+      "source": "pcsx2/SIO/Pad/Pad.cpp",
+      "signature": "Pad::ControllerType Pad::GetDefaultPadType(",
+      "source_sha256": "1dc37de7a0bf0c4d69387b9d832481c2c9ce5f4f592a8afaf84a4c53fd438e55",
+      "function_sha256": "09c6a42d56197e3db7f971ddae66045a44c6384f8bb97a4d0fa7acf6cddeb1cb"
+    },
+    {
+      "source": "pcsx2/GS/GS.cpp",
+      "signature": "void GSvsync(",
+      "source_sha256": "44fd090f22ab9f73f6b8fa703618a63069987f8e6c33c7967316af19208224aa",
+      "function_sha256": "70611be000791b21772a903580e8dae52cde716c6ddebcb6dc8ecb0a2905d43a"
+    }
+  ],
+  "helpers_output_sha256": "4a89c9108b26836f5c850bbd724f8c6922bf1e5bc5614b52e484cf9c30f09de0"
+}

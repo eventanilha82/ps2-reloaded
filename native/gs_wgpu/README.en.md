@@ -42,7 +42,27 @@ Pass that directory as `-DPS2_RELOADED_GS_WGPU_RESOURCES=...` to the host's
 CMake build. It verifies all five outputs directly against the versioned
 manifest and enables `GSDeviceWGPU(context, api)`, requiring no GLSL file
 reads at runtime. The generated header embeds PCSX2 GPL code and retains
-that license. Complete GS source/dependency acquisition and build remain pending.
+that license. A Rust entry also builds the full component on macOS ARM64:
+
+```sh
+scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCSX2_ARCHIVE"
+```
+
+`PCSX2_ARCHIVE` is the PCSX2 source archive identified in `pins.toml`.
+Preparation checks all 2,934 files against the pinned tree without changes.
+Seven helpers are extracted with their original function bodies.
+`standalone/` builds GS/common, dependencies included in the source, our
+device and the test host. It does not compile guest EE/VU/IOP CPUs.
+
+This build requires CMake/Ninja/Clang, pkg-config and the developer libraries
+at the versions pinned in `third_party/pins.toml`; it uses the macOS SDK's
+zlib and the already prepared wgpu-native. No installer is invoked.
+Receipts record linked libraries, inputs and binaries. Preparation refuses
+modified sources and links at mutable destinations; warm builds reuse
+objects. Input hashes invalidate local objects even when timestamps are
+preserved. The command does not execute the test or open a window.
+Automatic acquisition of these prerequisites and adoption by game runners
+remain pending.
 
 `PS2_RELOADED_GS_WGPU_TESTS=ON` adds macOS fixture
 `ps2_reloaded_gs_wgpu_checks`, requiring test-service target
@@ -51,6 +71,8 @@ that license. Complete GS source/dependency acquisition and build remain pending
 `merge-wgpu.glsl` and `interlace-wgpu.glsl` sit alongside the converter.
 With embedded resources, the only required argument is the Metal directory;
 the fixture does not read GLSL files.
+The fixture uses a private working directory containing `tmp/`, with
+`HOME`, `TMPDIR` and `XDG_CACHE_HOME` pointing into its test area.
 Supervise execution with a finite deadline; callbacks have an internal
 ten-second deadline. `--strict-sw-points` adds the HW/SW differential that
 still fails on 18 pixels and returns a nonzero exit code.

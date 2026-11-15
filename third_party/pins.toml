@@ -23,6 +23,7 @@ version = "v29.0.1.1"
 url = "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-macos-aarch64-release.zip"
 sha256 = "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e"
 license = "MIT OR Apache-2.0"
+component_files = { "lib/libwgpu_native.dylib" = "e72e8f1777dd0315bfee91c6b7e7b105234d5c1cc1621db4cf92ffee2ac2ae32", "include/webgpu/webgpu.h" = "a483031c3fed05ea5dd1c74082a71676c46c5b2b820ccca10da515c033efc997", "include/webgpu/wgpu.h" = "7bd23656d394f620a804b1f174444ea17082b6d330a2fca0c0e6b1121ec4b284" }
 
 # Test-data provenance only; not fetched or linked by the runtime bootstrap.
 [[reference]]
@@ -57,7 +58,7 @@ expected = "tests/cpu/ee_fpu/sqrt.expected"
 expected_sha256 = "05c7a222722b05c894c2ba84c44ebb6afaa4708ea94515055364d4cf1403b6f6"
 license = "ISC"
 
-# Experimental GS source proof only; runtime bootstrap does not fetch/link it.
+# Experimental GS component source; normal game bootstrap does not select it.
 [[reference]]
 name = "pcsx2-gs-metal-proof"
 url = "https://github.com/PCSX2/pcsx2"
@@ -66,6 +67,43 @@ commit = "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
 source_url = "https://codeload.github.com/PCSX2/pcsx2/tar.gz/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
 source_sha256 = "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
 license = "GPL-3.0+"
+
+# Existing developer libraries used by the opt-in macOS GS component build.
+# Package versions are checked by pkg-config; no installer is invoked.
+[[build_dependency]]
+name = "FREETYPE"
+pkg_config = "freetype2"
+version = "26.7.20"
+license = "FTL"
+url = "https://freetype.org/"
+
+[[build_dependency]]
+name = "PNG"
+pkg_config = "libpng"
+version = "1.6.59"
+license = "libpng-2.0"
+url = "http://www.libpng.org/pub/png/libpng.html"
+
+[[build_dependency]]
+name = "JPEG"
+pkg_config = "libjpeg"
+version = "3.2.1"
+license = "IJG AND Zlib AND BSD-3-Clause"
+url = "https://libjpeg-turbo.org/"
+
+[[build_dependency]]
+name = "ZSTD"
+pkg_config = "libzstd"
+version = "1.5.7"
+license = "BSD-3-Clause OR GPL-2.0-only"
+url = "https://facebook.github.io/zstd/"
+
+[[build_dependency]]
+name = "WEBP"
+pkg_config = "libwebp"
+version = "1.6.0"
+license = "BSD-3-Clause"
+url = "https://developers.google.com/speed/webp"
 
 # CI-only Linux scanner; must agree with the pinned SDK's prepush-scan.
 [ci.gitleaks]
