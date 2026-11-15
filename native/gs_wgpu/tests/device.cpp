@@ -15,6 +15,9 @@
 #include <fstream>
 #include <iterator>
 #include <filesystem>
+#ifdef PS2_RELOADED_GS_WGPU_EMBEDDED_SHADERS
+#include "gs_wgpu_resources.h"
+#endif
 
 void release_gs_host_memory();
 
@@ -564,19 +567,30 @@ void display_checks(GSDeviceWGPU& device)
 
 int main(int argc, char** argv)
 {
+#ifdef PS2_RELOADED_GS_WGPU_EMBEDDED_SHADERS
+    if (argc != 2 && (argc != 3 || std::string(argv[2]) != "--strict-sw-points")) return 2;
+    const bool strict_sw_points = argc == 3;
+    const std::string source = gswgpu::resources::tfx, convert = gswgpu::resources::convert;
+    const std::string merge = gswgpu::resources::merge, interlace = gswgpu::resources::interlace;
+    const char* metal_resources = argv[1];
+#else
     if (argc != 4 && (argc != 5 || std::string(argv[4]) != "--strict-sw-points")) return 2;
-    std::setvbuf(stdout, nullptr, _IOLBF, 0);
+    const bool strict_sw_points = argc == 5;
     std::ifstream stream(argv[1], std::ios::binary);
     if (!stream) return 2;
     const std::string source{std::istreambuf_iterator<char>(stream), {}};
     std::ifstream convert_stream(argv[2], std::ios::binary);
     if (!convert_stream) return 2;
     const std::string convert{std::istreambuf_iterator<char>(convert_stream), {}};
+    const char* metal_resources = argv[3];
+#endif
+    std::setvbuf(stdout, nullptr, _IOLBF, 0);
     ps2::host::AutoreleasePool pool;
-    EmuFolders::Resources = argv[3];
+    EmuFolders::Resources = metal_resources;
     ProbeContext gpu;
     gswgpu::Context context(gpu.instance, gpu.device);
     try {
+#ifndef PS2_RELOADED_GS_WGPU_EMBEDDED_SHADERS
         const auto shader_directory = std::filesystem::path(argv[2]).parent_path();
         auto read_shader = [&](const char* name) {
             std::ifstream input(shader_directory / name, std::ios::binary);
@@ -584,9 +598,14 @@ int main(int argc, char** argv)
             return std::string{std::istreambuf_iterator<char>(input), {}};
         };
         const auto merge = read_shader("merge-wgpu.glsl"), interlace = read_shader("interlace-wgpu.glsl");
+#endif
         feature_contract_checks(gpu, source, convert, merge, interlace);
         GSConfig.HWAA1 = true;
+#ifdef PS2_RELOADED_GS_WGPU_EMBEDDED_SHADERS
+        g_gs_device = std::make_unique<GSDeviceWGPU>(context, RenderAPI::Metal);
+#else
         g_gs_device = std::make_unique<GSDeviceWGPU>(context, RenderAPI::Metal, source, convert, merge, interlace);
+#endif
         const ScopedGuard release([] { g_gs_device.reset(); release_gs_host_memory(); });
         auto& device = *static_cast<GSDeviceWGPU*>(g_gs_device.get());
         require(device.Create(GSVSyncMode::Disabled, false), "create actual GS device");
@@ -595,7 +614,7 @@ int main(int argc, char** argv)
         sampler_checks(device);
         depth_copy_checks(device);
         frontend_checks(device);
-        expanded_frontend_checks(device, argc == 5);
+        expanded_frontend_checks(device, strict_sw_points);
         display_checks(device);
         device.Wait();
         for (unsigned i = 0; i < unsigned(ShaderConvert::Count); i++)

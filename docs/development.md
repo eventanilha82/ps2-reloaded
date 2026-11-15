@@ -16,6 +16,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/game-manifest/` | Manifests e validação da configuração de cada jogo |
 | `crates/runtime-bridge/` | Staging, patches auditados, build, execução supervisionada e integridade |
 | `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
+| `crates/runtime-bridge/src/gs_wgpu.rs` | Preparação auditada dos quatro shaders GS e header C++ embutível; [uso](../native/gs_wgpu/README.md) |
 | `scripts/disc_bridge.py` | Ponte para inspeção/preparação do disco e ferramentas existentes |
 | `games/` | Configurações experimentais dos títulos; reconhecimento não certifica compatibilidade |
 | `patches/` | Adaptações gerais reproduzíveis do runtime, com preimages exatos |
@@ -53,6 +54,7 @@ repete esse teste com o binário release já compilado.
 | `.tools/`, `.cache/`, `target/` | Ferramentas locais e caches; preservar para execução aquecida |
 | `.work/ps2recomp/builds/` | Builds privados, fontes EE/VU e objetos AOT reaproveitáveis |
 | `.work/native-tools/adapted*` | Ferramentas/source staging auditados; bootstrap original preservado |
+| `.work/gs-wgpu/resources/` | Shaders GS adaptados, header e receipt por hash do manifesto; fora do runner vigente |
 | `.work/ps2recomp/games/` | Receipts ativos que identificam o build e seu hash |
 | `.work/ps2recomp/saves/` | Saves persistentes; rebuild e limpeza não removem ou reescrevem cards |
 | Demais áreas de `.work/` | Logs, comparações, snapshots e evidências privadas |

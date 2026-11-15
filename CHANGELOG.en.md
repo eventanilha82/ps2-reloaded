@@ -7,7 +7,8 @@
 - **Experimental GS:** `native/gs_wgpu` reuses PCSX2 GS over wgpu graphics
   pipelines, with AA1/depth, PCRTC and interlace compared to Metal. Code,
   fixtures and provenance have a GPL-3.0-or-later component license.
-  Bootstrap, AOT integration, games and FPS on this backend remain pending.
+  All four shaders have audited Rust preparation and opt-in CMake embedding.
+  Complete GS bootstrap, AOT integration, games and FPS on this backend remain pending.
 - **Rendered-source filtering:** field provenance selects the physical source
   grid for eligible upscaled bilinear samples. Feedback and native paths
   retain existing sampling; v7 states persist classification and read v6.

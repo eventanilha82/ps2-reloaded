@@ -139,7 +139,9 @@ weave/bob/blend/MAD. O triângulo nativo coincide com o rasterizador SW;
 o diferencial estrito de pontos fracionários HW/SW conserva 18 diferenças.
 Esse resultado continua reprovado e também ocorre com o Metal original.
 
-Ainda faltam bootstrap GS/recursos, conversores e hazards completos,
+A preparação Rust confere os quatro shaders e gera um header embutível;
+o CMake verifica seus hashes contra o manifesto versionado.
+Ainda faltam bootstrap completo das fontes GS, conversores e hazards completos,
 profundidade física em todas as fases, multipass, apresentação e integração
 AOT. EXTBUF/YUV tem código sem aceite. Os primeiros campos do histórico de
 entrelaçamento também não estão aceitos. Não há medição de jogos nesse

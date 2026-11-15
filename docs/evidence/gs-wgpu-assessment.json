@@ -126,7 +126,7 @@
   },
   "host_plan": "Reuse existing SDL/AppKit availability, render ownership and AudioOutput lifecycle. Revalidate the new GS queue/device path; prior wgpu success does not automatically certify new synchronization.",
   "acceptance_gates": [
-    "Complete GSDeviceWGPU and automatic GS/resource staging; integrate with AOT and the existing host while retaining the GS frontend/cache.",
+    "Complete GSDeviceWGPU and complete GS source/dependency bootstrap; integrate with AOT and the existing host while retaining the GS frontend/cache.",
     "Extend finite AA1/expansion/PCRTC/interlace coverage to complete variants, conversions, hazards and physical depth phases; resolve the strict fractional-point HW/SW differential.",
     "1x independent scene comparisons, then2x/4x correctness/performance without capture.",
     "Real-window focus/resize/fullscreen audio with normal guest clocks.",
@@ -600,7 +600,7 @@
     "child_reaped": true,
     "independent_review": "Independent reviewer checked frozen code/receipts, identified missing DualSourceBlending creation guard, then verified its correction and clean negative control. No remaining P1/P2 identified within the experimental checkpoint; documentation scope must remain explicit.",
     "not_accepted": [
-      "Automatic GS/resource preparation and complete fresh-checkout reproduction",
+      "Complete GS source/dependency bootstrap and fresh-checkout reproduction",
       "Complete conversion/formats/mipmap/palette coverage",
       "Source-texture hazards, stencil/PrimID, depth-only and multipass draws",
       "Full physical depth-phase coverage and strict HW/SW fractional points",
@@ -650,5 +650,97 @@
       "log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
       "boundary": "Root AGENTS/CONTRIBUTING define the native CLI phase. Generic Win32/UI/vendored SDK template rules are not native release certification; its DRM regex also matches the official Reloaded project title."
     }
+  },
+  "resource_preparation": {
+    "status": "four_audited_shaders_staged_and_embedded; full_GS_source_build_and_game_integration_pending",
+    "implementation": "crates/runtime-bridge/src/gs_wgpu.rs",
+    "development_entry": "crates/runtime-bridge/examples/prepare_gs_wgpu.rs",
+    "commercial_inputs_used": false,
+    "windows_opened": false,
+    "normal_game_runners_and_cards_preserved": true,
+    "source_read_only": true,
+    "shader_count": 4,
+    "intermediate_and_output_hashes_checked": true,
+    "generated_header_sha256": "47d6710db051468afaae645a75a0741258a65965730da05436bf8cd2dfa230ba",
+    "generated_code_committed": false,
+    "generated_shader_license": "GPL-3.0-or-later",
+    "CMake_opt_in": "PS2_RELOADED_GS_WGPU_RESOURCES",
+    "runtime_GLSL_file_reads_required": false,
+    "source_identity_boundary": "Verifies the four shader files, not the entire PCSX2 source/dependency tree.",
+    "cache_controls": {
+      "cold_preparation": true,
+      "warm_no_rewrite": true,
+      "late_unknown_source_refused": true,
+      "failed_source_kept_cache": true,
+      "corrupt_cache_repaired": true,
+      "hardlinked_original_preserved": true,
+      "hostile_paths": true,
+      "original_sources_unchanged": true,
+      "same_audited_resources": true,
+      "CMake_header_and_receipt_tampering_refused": 1,
+      "unfixed_CMake_accepted_same_tampering": 0
+    },
+    "source_sha256": {
+      "crates/runtime-bridge/src/gs_wgpu.rs": "7f40e1a71c05ae9b35ab4a7d7f7552fc5a71c78aab7d2d29304f9331ea456668",
+      "crates/runtime-bridge/examples/prepare_gs_wgpu.rs": "2a6181e5ae2606e57c05e65c1c86de7b7aa90d30f7b42ead54f2936e5b3c4ca2",
+      "native/gs_wgpu/CMakeLists.txt": "0b6804aae44f33384692f9a6dc66f4198ea30577758e5a9f3f8a9bef3c49d8cd",
+      "native/gs_wgpu/GSDeviceWGPUEmbedded.cpp": "c6044500e28200f24ce5afb53e4ddbc91780621429d200a916b0a844f3bdac89",
+      "native/gs_wgpu/GSDeviceWGPU.h": "8bd806698ded54afdf620423a404c5611f16a114e7eb313d9de77de53c12393e",
+      "native/gs_wgpu/tests/device.cpp": "fb827b2320c50cd0ce0c8f409e0c7fc6c14c3865fb528139c4a6e9f8efe96f4f",
+      "native/gs_wgpu/provenance.json": "1b333b392e2ed9ed20f85ffba085a34e90311149d02e8f0a0d6d2e1f00d5f831"
+    },
+    "embedded_component_gate": {
+      "mode": "embedded",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "explicit_stop": true,
+      "elapsed": 4.797925082995789,
+      "binary_sha256": "6a2b207fc52eeae0bafcf1d820d747d026010e3f3f01469698824fab4bb55ada",
+      "log_sha256": "793e3759cd3fe74ebe2abef5e661aef1e52e1f0f1ceb92f2b3f891f7b8a0f011",
+      "cases": 828,
+      "summary": [
+        2148059,
+        0,
+        71,
+        87,
+        31
+      ],
+      "GLSL_file_arguments": false
+    },
+    "strict_HW_SW_points": {
+      "mode": "embedded-strict",
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "explicit_stop": true,
+      "elapsed": 4.082625458999246,
+      "binary_sha256": "6a2b207fc52eeae0bafcf1d820d747d026010e3f3f01469698824fab4bb55ada",
+      "log_sha256": "a30a8a55e58192e9a926a432035daac3f5a7b729b7e9d72187259f741bf79413",
+      "cases": 829,
+      "summary": [
+        2152156,
+        18,
+        71,
+        87,
+        31
+      ],
+      "GLSL_file_arguments": false
+    },
+    "component_outputs_match_previous_external_shader_logs": true,
+    "not_accepted": [
+      "Complete GS source/dependency bootstrap",
+      "AOT/game integration, scene quality, performance and window/audio lifecycle",
+      "Windows/Linux build and execution"
+    ],
+    "project_check": {
+      "mode": "project",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 16.74563220800337,
+      "log_sha256": "daa0793bc3a44a1fd85b90da47508dc882ea14726e2029e0efdcbe6625cf3c1f"
+    },
+    "independent_review": "Independent reviewer identified the unanchored-cache receipt issue, verified versioned shader/header pins and the old-pass/new-refusal control, then checked identical embedded/strict logs. No remaining P1/P2 in this scope."
   }
 }

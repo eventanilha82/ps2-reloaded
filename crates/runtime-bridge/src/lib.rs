@@ -1,4 +1,5 @@
 //! Process adapter to the pinned native runtime. No new CPU or renderer.
+pub mod gs_wgpu;
 mod native_tools;
 mod source_patch;
 use anyhow::{Context, Result, bail, ensure};

@@ -137,7 +137,9 @@ weave/bob/blend/MAD histories. The native triangle matches the SW rasterizer;
 the strict fractional-point HW/SW differential retains 18 differences. It
 remains a failure and also occurs with the original Metal device.
 
-GS/resource bootstrap, complete conversions/hazards, every physical depth
+Rust preparation verifies all four shaders and generates an embeddable header;
+CMake checks their hashes against the versioned manifest.
+Complete GS source bootstrap, complete conversions/hazards, every physical depth
 phase, multipass, presentation and AOT integration remain open. EXTBUF/YUV
 has code without acceptance; initial interlace-history fields are also not
 accepted. No game performance has been measured on this backend. Window/audio
