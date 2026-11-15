@@ -9,6 +9,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 |---|---|
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
+| M7 | Preparation: ARM64 CLI ZIP with notices and integrity; distribution signing/notarization and Linux/Windows pending |
 | M6 | Partial: measured release launcher and opt-in 1–8× scaling; enhanced fidelity and sustained profiling open |
 | Internal resolution | C26: adapter limits/confirmation and 4096×3584 captures after real loads of both games at 8×; >1× experimental, triangle target copy has subpixel errors |
 | EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |
@@ -50,6 +51,7 @@ Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
 [C24 EE square root/cache](../evidence/fpu-sqrt.json),
 [C25 RSQRT flags](../evidence/fpu-rsqrt-flags.json),
 [C26 internal resolution](../evidence/internal-resolution.json),
+[macOS package and C27 bootstrap](../evidence/macos-package.json),
 [GoW I state replay](../evidence/gow1-state-replay.json),
 [GoW I progression](../evidence/gow1-progression.json),
 [GoW I beam replay](../evidence/gow1-beam-replay.json),

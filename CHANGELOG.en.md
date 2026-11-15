@@ -37,4 +37,9 @@
   adapter limits and effective-scale confirmation; default 1× retained.
   Upscaled target copies and sustained performance remain open.
 
+- **macOS package:** ZIP candidate with ARM64 CLI, SHA/mode inventory and
+  Rust notices; dependency bootstrap without rebuilding the CLI. SDL2 uses
+  privately staged VERBATIM CMake commands for apostrophe paths; output
+  namespaces checked before writes. Developer ID/notarization pending.
+
 Per-game status and limitations: [compatibility](docs/en/compatibility.md).

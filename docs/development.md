@@ -66,6 +66,15 @@ O build incremental pode recompilar objetos invalidados; registre o
 que foi efetivamente reaproveitado. Não transforme tamanho/mtime em uma
 afirmação de hash de conteúdo. Inputs comerciais continuam somente leitura.
 
+## Pacote e bootstrap
+
+[Distribuição](distribution.md) descreve o ZIP candidato e a instalação sem
+Rust/Cargo. `bootstrap.sh --dependencies-only` conserva a CLI pronta. C27
+confere o SDL2 fixado e aplica `VERBATIM` ao comando de cópia de headers em
+`.work/sdl2-source`; o checkout fica intacto. `.work/sdl2-native` é um cache
+separado, preservando o antigo `.work/sdl2`. O preflight recusa links nos
+principais destinos graváveis; a auditoria de fontes tem limite de 120 s.
+
 ## Ciclo de alteração
 
 1. Leia `AGENTS.md`, pesquisa, progresso, compatibilidade e as instruções do SDK.

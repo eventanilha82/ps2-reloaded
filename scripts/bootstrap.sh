@@ -3,10 +3,18 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+BUILD_CLI=1
+if [ "${1:-}" = --dependencies-only ] && [ $# -eq 1 ]; then
+  BUILD_CLI=0
+elif [ $# -ne 0 ]; then
+  echo 'usage: scripts/bootstrap.sh [--dependencies-only]' >&2
+  exit 2
+fi
 if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
   echo 'This bootstrap currently pins native graphics artifacts for macOS ARM64.' >&2
   exit 1
 fi
+python3 scripts/stage_sdl.py --check-root
 mkdir -p .cache .tools .work docs/evidence
 if [ ! -x .tools/python/bin/cmake ] || [ ! -x .tools/python/bin/ninja ]; then
   if command -v uv >/dev/null 2>&1; then
@@ -20,15 +28,21 @@ fi
 export PATH="$ROOT/.tools/python/bin:$PATH"
 python3 scripts/sign_local_tools.py
 python3 scripts/fetch_upstreams.py
-cmake -S third_party/SDL2 -B .work/sdl2 -G Ninja \
+python3 scripts/stage_sdl.py
+cmake -S .work/sdl2-source -B .work/sdl2-native -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$ROOT/.tools/native" \
-  -DSDL_SHARED=OFF -DSDL_STATIC=ON -DSDL_TEST=OFF -DSDL_TESTS=OFF
-cmake --build .work/sdl2 -j 4
-cmake --install .work/sdl2
+  -DSDL_SHARED=OFF -DSDL_STATIC=ON -DSDL_TEST=OFF -DSDL_TESTS=OFF \
+  -DSDL_SOURCE_VERSION=2.32.10-g5d2495703-reloaded
+cmake --build .work/sdl2-native -j 4
+cmake --install .work/sdl2-native
 cmake -S third_party/ps2-web-recomp -B .work/native-tools -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
 cmake --build .work/native-tools --target eerecomp vurecomp ps2runtime -j 4
 python3 scripts/sign_local_tools.py --runtime-tools
-"$ROOT/scripts/cargo.sh" build --release --workspace --locked
-echo 'Local native dependencies and Rust CLI are ready.'
+if [ "$BUILD_CLI" = 1 ]; then
+  "$ROOT/scripts/cargo.sh" build --release --workspace --locked
+  echo 'Local native dependencies and Rust CLI are ready.'
+else
+  echo 'Local native dependencies are ready; the packaged CLI was preserved.'
+fi
 

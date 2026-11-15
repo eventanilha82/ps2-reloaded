@@ -37,4 +37,9 @@
   limites do adapter e confirmação da escala efetiva; padrão 1× preservado.
   Cópia de targets em resolução ampliada e desempenho sustentado ainda abertos.
 
+- **Pacote macOS:** candidato ZIP com CLI ARM64, inventário SHA/modos e
+  notices Rust; bootstrap de dependências sem recompilar a CLI. SDL2 usa
+  staging CMake com VERBATIM para caminhos com apóstrofos; saída privada
+  verificada antes de criar arquivos. Developer ID/notarização pendentes.
+
 Estado por jogo e limitações: [compatibilidade](docs/compatibility.md).

@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | EE/FPU oracles with external data and GS/input/save components; game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Pending | macOS package and separate Linux/Windows validation |
+| M7 — Distribution | Partial preparation | macOS CLI candidate; signing/notarization and separate Linux/Windows validation open |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
 selected shared PS2 Web for both titles. Functional integration closure
@@ -46,6 +46,9 @@ hardware or credentials keep the corresponding criterion pending.
 
 3. **M7:** macOS ARM64 packaging, signing/notarization and user experience;
    then separate Linux x86_64/Windows x86_64 build/execution support.
+   The [local CLI package](distribution.md) prepares pinned dependencies
+   without rebuilding Rust on the consumer installation; distribution requires
+   actual Developer ID signing/notarization, still pending.
 
 Resume GoW II from preserved saves to extend progression/persistence.
 Each campaign is a separate acceptance scope; there is no single global

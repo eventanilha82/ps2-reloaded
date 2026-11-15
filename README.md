@@ -37,6 +37,8 @@ de áudio/renderização continuam abertos. [Matriz de compatibilidade](docs/com
 Plataforma validada: Apple Silicon/macOS ARM64, renderização interna padrão
 1×. Escalas 2×/3× têm cobertura sintética; 4K e execução Linux/Windows são
 metas. [Plano M0–M7](docs/master-plan.md).
+[Pacote CLI macOS experimental](docs/distribution.md): preparado para teste
+local; assinatura de distribuição e notarização permanecem pendentes.
 
 ## Preparação
 

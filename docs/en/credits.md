@@ -41,7 +41,7 @@ the process through the CLI and SDK.
 Adaptations are versioned under `patches/` and applied to private staging;
 the upstream checkout remains identifiable and clean. The renderer and
 recompilers remain the reused PS2 Web components. The
-[C1–C24 record](CONTRIBUTIONS.md) describes local changes, including the
+[C1–C27 record](CONTRIBUTIONS.md) describes local changes, including the
 withdrawn experiment. These contributions have not been submitted upstream.
 
 ## Development tools
@@ -68,6 +68,8 @@ On GitHub, `third_party/` contains the manifest; bootstrap obtains local
 checkouts. [Code map](development.md) · [Licenses](../../THIRD_PARTY.en.md).
 
 The root MIT license covers original project contributions. Component
-licenses/notices retain their authorship and remain applicable. Complete
-binary notices will be checked during M7 packaging. Games/assets belong to
+licenses/notices retain their authorship and remain applicable. The macOS
+candidate gathers notices for Rust crates resolved for ARM64; components
+obtained by bootstrap retain their licenses. Other binaries/platforms require
+their own inventory. Games/assets belong to
 their respective rights holders and are not included in this repository.

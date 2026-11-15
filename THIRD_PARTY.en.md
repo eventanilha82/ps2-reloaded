@@ -29,6 +29,10 @@ provenance identified upstream. Preserved texts under `licenses/` retain
 authorship, conditions and disclaimers.
 
 This source publication contains the adapter and runtime adaptations, without
-commercial ISOs, BIOS, ELF/IRX, generated game code, saves or assets. M7
-packaging must collect transitive/static-library notices and corresponding
-source where applicable. No distribution package has been produced yet.
+commercial ISOs, BIOS, ELF/IRX, generated game code, saves or assets.
+
+The M7 candidate includes notices for crates resolved for macOS ARM64;
+where upstream supplies only a licensing declaration, complete MIT terms,
+metadata, README and pinned provenance accompany it. SDL2, wgpu and native
+tools are obtained by local bootstrap; their binaries are not in the ZIP.
+[Candidate contents, use and limits](docs/en/distribution.md).
