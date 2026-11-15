@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "status": "experimental_GoW_II_AOT_integration; no_technical_go; normal_wgpu_runners_preserved",
+  "owner_direction": {
+    "order": [
+      "Assess a wgpu device backend for the already reused GS now, retaining the validated wgpu window/audio host and WebRecomp AOT",
+      "Prove correctness,2x/4xperformance, state and transition audio before adoption",
+      "Choose the final backend with the owner after comparing results"
+    ],
+    "platform_targets": [
+      "macOS",
+      "Windows",
+      "Linux"
+    ],
+    "wgpu_api_limit_established": false,
+    "latest_steering": "Owner prioritized GS + wgpu assessment after the window-audio candidate and its rebuilt control ran slowly; initial Metal candidate remains unaccepted."
+  },
+  "scope": {
+    "host": "macOS ARM64 / Apple M4",
+    "game": "GoW II SCUS_974.81",
+    "gs_reference": "gs-hardware-proof.json",
+    "guest_execution": "Unchanged WebRecomp EE/VU AOT archive; existing IOP, DMA/VIF, audio, input and cards",
+    "pcsx2_guest_cpu_implementation_linked": false,
+    "aot_archive_sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+    "normal_runner_sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+    "commercial_artifacts": "Private and ignored; no game-generated code, binary, asset, card or snapshot committed",
+    "packaging": "Still reads shader libraries from existing PCSX2 2.8.2 app; not self-contained"
+  },
+  "integration_contract": {
+    "streaming_GIF": "Guest paths1/2/3 use GS Transfer<3>/<1>/<2>; path1 generic entry matches upstream MTGS streaming contract",
+    "CPU_signals": "Existing runtime keeps CPU-visible GIF SIGNAL/FINISH scan and packet order",
+    "scanout": "Privileged GS registers and CSR FIELD accompany the original vblank; upstream GS merge/interlacing retained",
+    "readback_state": "Upstream Freeze/Defrost plus initialized active read FIFO bytes; no draining or reconstruction from changed VRAM",
+    "state_identity": "Native outer state8, GS component3; explicitly rejects wgpu state7; memory cards unchanged",
+    "ownership": "One GS owner; queue/fences transfer ownership explicitly; AppKit remains on main"
+  },
+  "synthetic_checks": [
+    {
+      "scale": 1,
+      "checks": 65319,
+      "failures": 0,
+      "explicit_stop": true,
+      "log_sha256": "d38ce9f1a3745b88ea1136b048fb553d424805548d693a023afdd70607b7f484"
+    },
+    {
+      "scale": 2,
+      "checks": 65319,
+      "failures": 0,
+      "explicit_stop": true,
+      "log_sha256": "f51471d216a22e70271b31be28c21cdf1a2640cc0d3a07c06bfab79f51bdfe8e"
+    },
+    {
+      "scale": 4,
+      "checks": 65319,
+      "failures": 0,
+      "explicit_stop": true,
+      "log_sha256": "d921c9324e36213c79d4fa695289e3dd473adf944e3ec75dae016483f0adbcdc"
+    }
+  ],
+  "continuous_resumed_replay": {
+    "frames": 601,
+    "full_state_bytes": 42045555,
+    "full_state_sha256": "f2089ba0a817b4ac0d4f4b16e46635cae4908c9562c662976484baa3d6e68a8e",
+    "continuous_and_resumed_equal": true,
+    "later_candidate_replay_equal": true,
+    "later_candidate_capture_comparisons": 6,
+    "later_candidate_captures_equal": true,
+    "boundary": "Determinism of this replay, not independent PS2 fidelity"
+  },
+  "initial_visible_trials": [
+    {
+      "scale": 2,
+      "frames": 2700,
+      "frame_limit_reached": true,
+      "timed_out": false,
+      "runner_sha256": "a44b13b28d0661367e91d5239a90bafb456334898493250d7dc402233b00c175",
+      "elapsed_wall_seconds": 46.555262088775635,
+      "render_queue_fps": {
+        "samples": 45,
+        "mean": 58.82222222222222,
+        "median": 59.9,
+        "min": 15.9,
+        "max": 63.0
+      },
+      "audio": {
+        "written": 2160000,
+        "consumed": 2160000,
+        "callbacks": 2154,
+        "underruns": 1,
+        "concealed_frames": 44768,
+        "refill_callbacks": 43,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "gs": {
+        "frames": 2700,
+        "qwords": 606266907,
+        "path1_stream_calls": 13443905,
+        "primitives_diagnostic": 75802454,
+        "submitted_presents": 2461,
+        "skipped": 239,
+        "host_errors": 0
+      },
+      "log_sha256": "ab9e65354d5e0bff7424330e5bf55cfd23df600f1c2fd09f66c25b23133122e6"
+    },
+    {
+      "scale": 4,
+      "frames": 2700,
+      "frame_limit_reached": true,
+      "timed_out": false,
+      "runner_sha256": "a44b13b28d0661367e91d5239a90bafb456334898493250d7dc402233b00c175",
+      "elapsed_wall_seconds": 46.48387694358826,
+      "render_queue_fps": {
+        "samples": 45,
+        "mean": 58.75111111111111,
+        "median": 59.9,
+        "min": 15.0,
+        "max": 61.0
+      },
+      "audio": {
+        "written": 2160000,
+        "consumed": 2160000,
+        "callbacks": 2156,
+        "underruns": 1,
+        "concealed_frames": 47360,
+        "refill_callbacks": 46,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "gs": {
+        "frames": 2700,
+        "qwords": 527943365,
+        "path1_stream_calls": 13325096,
+        "primitives_diagnostic": 62330424,
+        "submitted_presents": 1974,
+        "skipped": 726,
+        "host_errors": 0
+      },
+      "log_sha256": "4eb39a56b22e7d6e1ccb50fa2899c638ad30d68b5b8654dead633a22a778fa17"
+    }
+  ],
+  "owner_observation": "Owner approved observed image quality and fluency; reported an audio cut when switching windows.",
+  "measurement_boundary": "FPS is render-queue throughput. Submitted presents are not independent scanout measurement. Initial trials include focus changes; neither is an uninterrupted60FPS/audio pass. Old GPU percentage telemetry is invalid and excluded.",
+  "focus_failure": {
+    "next_drawable_ms": 1008.733,
+    "whole_vsync_ms": 1009.198,
+    "producer_backpressure_ms": 1007.617,
+    "PCM_gap_ms": 1010.001,
+    "causal_chain": "In-flight nextDrawable blocks GS; bounded queue then stalls producer until PCM runs out. Availability gating cannot cancel acquisition already started.",
+    "log_sha256": "325c51aaf159da99cdc74d3ccc0636a6fe361f3e486ac457b0d43a2433226219"
+  },
+  "presentation_candidate": {
+    "mechanism": "CAMetalDisplayLink offers drawables to a one-slot mailbox. GS consumer wait is bounded and cancelled by availability/resize/shutdown; upstream GS encodes and presents.",
+    "unit_checks": 241,
+    "unit_failures": 0,
+    "thread_sanitizer_reported_races": 0,
+    "real_window_trial": {
+      "scale": 4,
+      "frames": 1500,
+      "frame_limit_reached": true,
+      "timed_out": false,
+      "runner_sha256": "111f3b134ff857a95ef7dac71db6de33a14c8a021244621937cb20df8bc52122",
+      "elapsed_wall_seconds": 83.53016304969788,
+      "render_queue_fps": {
+        "samples": 80,
+        "mean": 18.53375,
+        "median": 19.9,
+        "min": 7.0,
+        "max": 22.0
+      },
+      "audio": {
+        "written": 1200000,
+        "consumed": 1200000,
+        "callbacks": 3787,
+        "underruns": 301,
+        "concealed_frames": 2677408,
+        "refill_callbacks": 2568,
+        "write_stalls": 0,
+        "peak_frames": 3840,
+        "queued_frames": 0
+      },
+      "gs": {
+        "frames": 1500,
+        "qwords": 311259117,
+        "path1_stream_calls": 6768776,
+        "primitives_diagnostic": 41990249,
+        "submitted_presents": 1357,
+        "skipped": 143,
+        "host_errors": 0
+      },
+      "log_sha256": "1ec6e10314f163d6436af75a412bfe2f4d6490a169b6e8b8e0d044c2cb3fa93e"
+    },
+    "accepted": false,
+    "open_diagnosis": "Later rebuilt baseline and immutable normal runner also ran slowly. A repeat without active compiler processes at launch still took41.761seconds for601headless frames with identical final state/captures. Concurrent compilation does not explain the slowdown by itself. Its cause remains open; comparable performance must be recovered before accepting this correction."
+  },
+  "next_gates": [
+    "Assess GSDeviceWGPU feature/shader/feedback mappings using installed wgpu-native29; preserve the common GS renderer",
+    "Synthetic GPU correctness and feedback-order proof before game runs",
+    "Real-window comparable2x/4xperformance and focus/resize/fullscreen audio validation on the existing host",
+    "GoW I with its own AOT and saves",
+    "Independent scene/feedback/alpha/PCRTC validation and sustained timing",
+    "Self-contained shaders, reproducible package and license notices; Windows/Linux builds and execution"
+  ],
+  "performance_repeat": {
+    "runner_sha256": "b73595b6af7150abdba983b4aa31baa9473b9be72b400b6712453f541e52f2f2",
+    "frames": 601,
+    "elapsed_wall_seconds": 41.76077914237976,
+    "explicit_frame_limit": true,
+    "timed_out": false,
+    "active_compiler_at_launch": false,
+    "profiler_attached": false,
+    "full_state_equal": true,
+    "all_six_captures_equal": true,
+    "log_sha256": "41693130a90709ff9cc0db565279c384289dd8970698ea94f4a2063bdbb783be",
+    "boundary": "Headless is single-threaded and elapsed includes startup/state load/shutdown. This matches the prior601-frame capture protocol; it is not a real-window FPS test."
+  },
+  "private_source_checkpoint": {
+    "manifest_sha256": "0d4c74bd86a1e2520f69eaf0844018db197e23526933f8972b841cd1cd0b1d8c",
+    "reproduction_receipt_sha256": "4439f6e8c491d1c0d2a34dd7988336f5ce2eff6bc6f3265997928ae6b1cc297b",
+    "prepared_runtime_host_files": 82,
+    "component_files": 8,
+    "upstream_GS_files": 2934,
+    "reproduced_sources_equal": true,
+    "inventory_note": "Initial78-file inventory omitted4unchanged IPU sources/notices; source reproduction3 includes them. Frozen candidate already contained all4."
+  },
+  "restored_GS_control": {
+    "runner_sha256": "c712d067f8830a63e5964068aa099fdc255556767cf870e90c8f06709b38b14d",
+    "requested_frames": 300,
+    "scale": 4,
+    "elapsed": 20.553423166275024,
+    "timed_out": true,
+    "explicit_frame_limit": false,
+    "stop_lines": [
+      "[ee] halted: window closed",
+      "[ee] stopped after 2040 frames, 10027022153 cycles: window closed"
+    ],
+    "log_sha256": "36d51facb5f76bfbe00f9fddcdd3db60ae1ba4eaddf382879edc5f70ceed307e",
+    "interpretation": "Pre-DisplayLink sources rebuilt separately also ran slowly in the threaded real-window path. Watchdog deadline reached at240/300frames; not a frame-limit pass. This weakens exclusive attribution to the candidate but does not establish the cause."
+  },
+  "original_source_recovery": {
+    "runner_sha256": "c37d08f9e4034011ac6d3cec64aee02e050cccb746858766e69528b43be58478",
+    "requested_frames": 601,
+    "elapsed": 43.112728118896484,
+    "timed_out": false,
+    "explicit_frame_limit": true,
+    "log_sha256": "5d53bc9b7ec353e28462ad2c2eb91cb170143fb06b36539eebc3d9f4a83ab15f",
+    "GS_source_changes": 2,
+    "DisplayLink": false,
+    "virtual_drawable_hook": false,
+    "full_state_and_six_captures_equal": true,
+    "interpretation": "Full initial source recovery, not only a partial baseline, still runs slowly in matched headless replay. The cause remains unresolved; this does not prove a Metal or wgpu API limit. Latest engineering priority is GS + wgpu feasibility."
+  }
+}

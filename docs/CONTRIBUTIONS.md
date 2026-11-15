@@ -189,3 +189,19 @@ Estado: regressões, revisão independente, integração e replays verificados.
 Comparar cenas com referência e resolver o custo antes do envio upstream:
 o trecho GoW II em 2× mediu 47,9/47,8 FPS com falhas de áudio no C34.
 Nenhum envio upstream realizado.
+
+## C35 — Rascunho para PCSX2
+
+Destino proposto: revisão das convenções de expansão de pontos e das áreas
+copiadas em backends GS com `multidraw_fb_copy`. Um backend wgpu experimental
+reutiliza o frontend, cache, seletores e shaders do GS 2.8.2. Centralizar os
+quads expandidos alinha sua posição ao ponto de hardware do Metal. A cópia de
+feedback precisa cobrir a borda AA1 em pixels nativos, inclusive ao ampliar;
+limites com um pixel físico de margem não bastam. A profundidade anterior
+pode ser preservada por snapshots DS inteiramente na GPU.
+
+Estado: **precisa de verificação em jogo e nos backends upstream**. O gate
+sintético contra Metal passa; o diferencial estrito de pontos HW/SW mantém
+18 diferenças. Isso não demonstra um defeito no hardware PS2 nem homologa
+um patch para todos os backends. [Código/proveniência](../native/gs_wgpu/README.md)
+e [controles e limites](evidence/gs-wgpu-assessment.json). Nenhum envio externo.

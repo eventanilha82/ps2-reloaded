@@ -10,9 +10,9 @@ contratos explícitos e correções gerais verificáveis.
 |---|---|
 | PS2 Web Recomp para GoW I e II | Reutiliza recompiladores, runtime, scripts e host nativo. Mantém uma base de melhorias; código gerado, receipts e saves continuam por jogo. |
 | CLI Rust com REA Launcher SDK | Usa identificação, arquivos, locks, caminhos e logs prontos; a ponte controla ferramentas/processos por sua interface existente. |
-| C++/WGSL preservados | A tradução EE/VU e o renderer permanecem no runtime reutilizado. Reescrevê-los ampliaria a superfície de divergência sem resolver uma necessidade medida. |
+| Runtimes e shaders reutilizados | A tradução EE/VU permanece no PS2 Web Recomp. O GS experimental reutiliza frontend, cache e shaders do PCSX2; nosso componente mapeia sua interface de GPU, sem recriar as decisões do GS. |
 | wgpu-native → Metal no Mac | Aproveita o backend nativo da base e evita depender das limitações de OpenGL no macOS. Portabilidade de API não comprova execução em outros sistemas. |
-| Prova GS/Metal do PCSX2 2.8.2 | Prioridade autorizada pelo proprietário, preservando AOT. GS isolado sem CPU guest passou por GIF/Metal/readback e estado em 1×/2×/4×. Integração, fidelidade completa e FPS em jogo permanecem abertos; nenhum limite da API wgpu foi estabelecido. [Evidência](evidence/gs-hardware-proof.json). |
+| GS do PCSX2 2.8.2 sobre wgpu | Reutiliza frontend, cache, seletores e shaders; `native/gs_wgpu` recebe os recursos do host existente. AA1, depth, PCRTC e entrelaçamento têm comparações finitas com Metal; o diferencial estrito de pontos HW/SW continua reprovado. AOT, jogos, áudio nas transições e desempenho permanecem abertos nesse backend. Adaptação própria C35: [mecanismo e rascunho](CONTRIBUTIONS.md#c35--rascunho-para-pcsx2). [Evidência](evidence/gs-wgpu-assessment.json). |
 | Staging e patches com hash | Upstream fixado e limpo; cada adaptação valida preimage e resultado. Um bump exige reauditoria explícita. |
 | Melhorias no mecanismo geral | AA1, PCRTC, sampler, áudio e VSync são comportamentos do runtime; não dependem de identificar jogo, tela, ícone ou coordenadas. |
 | Disponibilidade AppKit | Estado atômico da janela controla novas aquisições Metal; GS/PCM continuam durante transições e o delegate SDL mantém sua recuperação. |

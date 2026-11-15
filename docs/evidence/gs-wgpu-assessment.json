@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "status": "partial_GSDeviceWGPU_component_passed_finite_checks; product_integration_and_performance_pending",
+  "owner_priority": "Reuse PCSX2 GS with a wgpu device backend and the validated native window/audio host, preserving WebRecomp AOT and macOS/Windows/Linux targets. Adoption still requires real-game quality, performance and lifecycle validation.",
+  "scope": {
+    "host": "macOS ARM64 / Apple M4",
+    "windows_opened": false,
+    "commercial_inputs_used": false,
+    "normal_game_runners_changed": false,
+    "wgpu_api_limit_established": false,
+    "GSDeviceWGPU_partial_private_prototype": false,
+    "GSDeviceWGPU_complete": false,
+    "GSDeviceWGPU_partial_experimental_component": true,
+    "experimental_component_source": "native/gs_wgpu"
+  },
+  "dependencies": {
+    "PCSX2_GS_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "PCSX2_license": "GPL-3.0+",
+    "upstream_vulkan_TFX_sha256": "2c1ee01e2badc7a37d593d749f1dd85482ca773fc3fc47e0dae497e2f7ef4e2b",
+    "wgpu_native": "v29.0.1.1, already installed",
+    "wgpu_library_sha256": "e72e8f1777dd0315bfee91c6b7e7b105234d5c1cc1621db4cf92ffee2ac2ae32",
+    "no_new_tools_installed": true
+  },
+  "adapter": {
+    "backend": "Metal",
+    "features": {
+      "dual_source_blending": true,
+      "primitive_index": true,
+      "depth_clip_control": true,
+      "depth32float_stencil8": true,
+      "texture_compression_BC": true,
+      "float32_filterable": true,
+      "float32_blendable": true,
+      "timestamp_query": true,
+      "adapter_format_features": true,
+      "immediates": true,
+      "vertex_writable_storage": true,
+      "shader_early_depth_test": false,
+      "pipeline_cache": false,
+      "clamp_to_border": true,
+      "norm16_formats": true
+    },
+    "device_created_with_reported_features": true,
+    "explicit_stop": true,
+    "timed_out": false,
+    "probe_log_sha256": "9681285911eb9540eb45113bbb4362394bb42026a365ac6e9e8b1479b928ff59"
+  },
+  "shader_modules": [
+    {
+      "variant": "upstream_interfaces",
+      "cases": {
+        "WGSL_vertex_control": true,
+        "WGSL_fragment_control": true,
+        "GLSL_vertex_control": true,
+        "GLSL_fragment_control": true,
+        "PCSX2_raw_vertex": false,
+        "PCSX2_raw_fragment": false
+      },
+      "explicit_stop": true,
+      "timed_out": false,
+      "log_sha256": "dcc0c8046b3ebaa19c961bdf5343fdd72d70fa5c64ce85765d4644fec67d2ff1"
+    },
+    {
+      "variant": "flat_varyings",
+      "cases": {
+        "WGSL_vertex_control": true,
+        "WGSL_fragment_control": true,
+        "GLSL_vertex_control": true,
+        "GLSL_fragment_control": true,
+        "PCSX2_vertex_input": true,
+        "PCSX2_fragment_input": false
+      },
+      "explicit_stop": true,
+      "timed_out": false,
+      "log_sha256": "3dd4d33e9f0733aa76ba3bc7b0d73de7a0a4e4a2468a1d10a414f1873f143160"
+    },
+    {
+      "variant": "flat_varyings_and_split_sampler",
+      "cases": {
+        "WGSL_vertex_control": true,
+        "WGSL_fragment_control": true,
+        "GLSL_vertex_control": true,
+        "GLSL_fragment_control": true,
+        "PCSX2_vertex_input": true,
+        "PCSX2_fragment_input": true
+      },
+      "explicit_stop": true,
+      "timed_out": false,
+      "log_sha256": "03dfa1486617cc267450846d4df6c441a3e3bd567fe1f9724d22f9861e883331"
+    }
+  ],
+  "interface_adaptations": [
+    {
+      "input_sha256": "2c1ee01e2badc7a37d593d749f1dd85482ca773fc3fc47e0dae497e2f7ef4e2b",
+      "output_sha256": "43c1e1e11ff9017176cae87ed399c9eb9bf9ee7e9c26b2c81aa587d5546ba93d",
+      "change": "Flatten two GLSL VSOutput interface blocks into five explicit varying locations each. Rename member accesses mechanically. Arithmetic and control flow unchanged.",
+      "status": "Accepted in finite linked GS shader pipelines and synthetic pixel comparisons; not complete shader coverage."
+    },
+    {
+      "input_sha256": "43c1e1e11ff9017176cae87ed399c9eb9bf9ee7e9c26b2c81aa587d5546ba93d",
+      "output_sha256": "d72c2acd42fdab8c991a504148b7346f6e402aade8530f4267f90cb61adc24bf",
+      "change": "Split Vulkan combined sampler binding0 into image binding0 and sampler binding8; reconstruct sampler2D at existing Texture accesses. No arithmetic/control-flow changes.",
+      "status": "Accepted in finite linked GS shader pipelines and synthetic pixel comparisons; not complete shader coverage."
+    },
+    {
+      "change": "At the vertex API boundary, call the upstream shader main and negate its final clip-space Y once to map the pinned positive-height Vulkan viewport to WebGPU coordinates. Guest geometry/projection and GS computations before that boundary are preserved.",
+      "status": "Off-center rectangle failed 256 components before this conversion and passed at 1x/2x/4x with it.",
+      "references": [
+        "https://gpuweb.github.io/gpuweb/#coordinate-systems",
+        "https://docs.vulkan.org/refpages/latest/refpages/source/VkViewport.html"
+      ]
+    }
+  ],
+  "preserved_boundary": "Reuse GSState, GSRendererHW and texture-cache decisions. A GSDeviceWGPU implements the GPU interface; it is not a new PS2 renderer frontend.",
+  "feedback_plan": {
+    "reference": "PCSX2 GSDevice11.cpp SendHWDraw / multidraw_fb_copy",
+    "mechanism": "Copy the sampled target area, then update the appropriate region between drawlist groups in their original order. Merely splitting render passes is insufficient.",
+    "wgpu_texture_barrier_or_ROV_advertised": false,
+    "performance_measured": false,
+    "synthetic_fixture_passed": true,
+    "remaining": "Complete source-texture/samplearea hazards, multipass, formats and stencil/PrimID; measure native depth and AA1 copy cost. RT/depth drawlist copies and finite expanded AA1 overlap cases pass.",
+    "complete_backend_implemented": false,
+    "partial_device_RT_drawlist_implemented": true,
+    "partial_device_depth_drawlist_implemented": true
+  },
+  "host_plan": "Reuse existing SDL/AppKit availability, render ownership and AudioOutput lifecycle. Revalidate the new GS queue/device path; prior wgpu success does not automatically certify new synchronization.",
+  "acceptance_gates": [
+    "Complete GSDeviceWGPU and automatic GS/resource staging; integrate with AOT and the existing host while retaining the GS frontend/cache.",
+    "Extend finite AA1/expansion/PCRTC/interlace coverage to complete variants, conversions, hazards and physical depth phases; resolve the strict fractional-point HW/SW differential.",
+    "1x independent scene comparisons, then2x/4x correctness/performance without capture.",
+    "Real-window focus/resize/fullscreen audio with normal guest clocks.",
+    "Both games with their own AOT and cards; sustained timing and scene coverage.",
+    "Own builds/execution on Windows/Linux; portable API alone is not platform validation."
+  ],
+  "references": [
+    "https://docs.rs/wgpu/29.0.1/wgpu/struct.Features.html",
+    "https://gpuweb.github.io/gpuweb/#compatible-usage-list",
+    "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Common/GSDevice.h",
+    "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/DX11/GSDevice11.cpp",
+    "https://github.com/gfx-rs/wgpu/tree/v29.0.1"
+  ],
+  "shader_module_boundary": "Initial probes validated vertex and fragment modules independently. The subsequent raster fixture aligns VS_IIP/PS_IIP=1, creates actual pipelines, submits draws and checks every RGBA component. This is a finite synthetic subset, not GSDeviceWGPU or game acceptance.",
+  "shader_variant_profile": {
+    "vertex": "VS_EXPAND=0, VS_IIP=1, VERTEX_SHADER=1",
+    "fragment": "FRAGMENT_SHADER=1; upstream defaultPSdefines includingPS_IIP=0",
+    "next_requirement": "Complete backend integration and representative shader/format/expansion coverage remain pending; linked IIP=1 baseline is checked.",
+    "linked_fixture": "VS_EXPAND=0, VS_IIP=1, VS_TME=0/1; PS_IIP=1, PS_TFX=4/1; PS_LTF=0 for nearest texture, PS_BLEND_B/D=1 for copy-feedback, PS_DATE=5/6 for destination alpha. DISABLE_TEXTURE_BARRIER uses upstream sampled-copy path; no ROV."
+  },
+  "raster_readback": {
+    "host": "macOS ARM64 / Apple M4 / wgpu-native Metal",
+    "scope": "Own synthetic GSVertex geometry and constants; adapted pinned Vulkan TFX shader; no GSRendererHW/GSState instance, guest CPU, game, assets or visible window.",
+    "cases": 39,
+    "positive_cases": 36,
+    "negative_controls": 3,
+    "pixels_read": 60672,
+    "unexpected_component_mismatches": 0,
+    "vertex_bytes": 32,
+    "vertex_uniform_bytes": 48,
+    "pixel_uniform_bytes": 272,
+    "constant_logical_geometry": "16x16 GS units held constant while attachment resolution changes to16x16/32x32/64x64.",
+    "coverage": [
+      "RGBA output, off-center geometry and scissor",
+      "LEQUAL source-alpha rejection and channel write mask",
+      "Dual-source hardware blend alpha0/64/128 in finite even-color cases",
+      "Nearest2x2 texture sampling with asymmetric four-color source at1x/2x/4x",
+      "Two overlapping ordered draw groups with bounded render-target copy feedback at1x/2x/4x",
+      "Frozen-copy negative control detects90/360/1440 RGBA-component differences from correct ordered output",
+      "Destination alpha DATE5/6 sampled-copy fallback atalpha0/127/128/255 and1x/2x/4x",
+      "Depth32float-stencil8 attachment: GS integerZ vertex conversion, GEQUAL pass/equal/reject and write-then-reject at1x/2x/4x"
+    ],
+    "not_covered": [
+      "Stencil DATE algorithm or stencil writes",
+      "Sampled depth feedback, depth-as-color or ROV",
+      "Texture hazards with shifted coordinates or sample area outside draw bounds",
+      "Overlapping primitives within a draw group",
+      "Expanded point/line/sprite/AA1 geometry",
+      "Palettes, bilinear/mips, packed formats and complete shader variants",
+      "Full GSDeviceWGPU, real scenes, FPS, audio or non-Metal backends"
+    ],
+    "readback_oracle": "Independent solid-color/rectangle, texture-quadrant, destination-alpha and depth expectations; exact component comparisons, no tolerance.",
+    "cases_detail": [
+      {
+        "name": "GS_constant_RGBA_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_rect_top_left",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_scissor_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_alpha_test_reject",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_color_mask_RB",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_constant_RGBA_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_constant_RGBA_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_rect_top_left_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_rect_top_left_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_dual_source_A0",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_dual_source_A64",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_dual_source_A128",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_texture_2x2_nearest_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_texture_2x2_nearest_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_texture_2x2_nearest_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_feedback_ordered_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_feedback_ordered_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_feedback_ordered_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_feedback_stale_control_1x",
+        "pixels": 256,
+        "expected_component_divergences": 90,
+        "observed": 90,
+        "unexpected_mismatches": 0
+      },
+      {
+        "name": "GS_feedback_stale_control_2x",
+        "pixels": 1024,
+        "expected_component_divergences": 360,
+        "observed": 360,
+        "unexpected_mismatches": 0
+      },
+      {
+        "name": "GS_feedback_stale_control_4x",
+        "pixels": 4096,
+        "expected_component_divergences": 1440,
+        "observed": 1440,
+        "unexpected_mismatches": 0
+      },
+      {
+        "name": "GS_DATE_DATM0_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_DATE_DATM0_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_DATE_DATM0_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_DATE_DATM1_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_DATE_DATM1_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_DATE_DATM1_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_reject_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_equal_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_pass_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_write_then_reject_1x",
+        "pixels": 256,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_reject_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_equal_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_pass_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_write_then_reject_2x",
+        "pixels": 1024,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_reject_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_equal_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_pass_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      },
+      {
+        "name": "GS_depth_write_then_reject_4x",
+        "pixels": 4096,
+        "component_mismatches": 0
+      }
+    ],
+    "shader_sha256": "d72c2acd42fdab8c991a504148b7346f6e402aade8530f4267f90cb61adc24bf",
+    "fixture_source_sha256": "50331856616e349016949e7990f4296cfdbe8fffb872c0998a64471c2daeea9b",
+    "binary_sha256": "4834ee793fd796b005d93dc1149b97d83c86d16345e937c432c087b5b9f4ff6c",
+    "context_sha256": "9e6a1b46197dc23061b9fa6e06666e8a328f4ef13d891a48fe9f40da4dfc3600",
+    "probe_log_sha256": "0d1289efc6af3fa19317ae8fb8b4c805beee21ed631ae870a711735edbc44c92",
+    "explicit_stop": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "child_reaped": true,
+    "readback_deadline_seconds": 10,
+    "process_deadline_seconds": 45,
+    "source_and_binary_frozen_privately": true,
+    "performance_measured": false,
+    "coordinate_control": {
+      "unexpected_components_before_conversion": 256,
+      "log_sha256": "6cba047d0dcbf30e593604915ea794236101beb572f5e980eb7d3a314f4562e4",
+      "preserved": true
+    },
+    "independent_review": {
+      "status": "No blocker found for proceeding to isolated device implementation; finite fixture only.",
+      "mode": "Read-only, reviewer did not author fixture.",
+      "review_record_sha256": "3ecfb826f39193fad843b20c1366eb74001c7b906bc171a65aa130ecc9269406",
+      "game_or_performance_acceptance": false
+    },
+    "GSDeviceWGPU_instantiated": false
+  },
+  "utility_shader_adaptation": {
+    "upstream_source": "bin/resources/shaders/vulkan/convert.glsl",
+    "upstream_sha256": "51bd9b2c785cc4dccb79dada660178bcb757dc5474ca85a1eb06fd0c34e154dd",
+    "adapted_sha256": "9c0884a9eb077d4d208825715c060b7f0b9c07c355138502da68d92667eddbb0",
+    "change": "Split the single combined sampler into texture binding0/sampler binding8; arithmetic and control flow unchanged. Clip Y converted once at vertex API boundary by caller.",
+    "accepted_selectors_in_code": [
+      "COPY",
+      "RTA_CORRECTION",
+      "RTA_DECORRECTION",
+      "TRANSPARENCY_FILTER",
+      "RGB5A1_TO_16_BITS",
+      "DEPTH_COPY",
+      "DEPTH32_TO_16_BITS",
+      "DEPTH32_TO_32_BITS",
+      "DEPTH32_TO_RGBA8",
+      "DEPTH32_TO_RGB8",
+      "DEPTH16_TO_RGB5A1",
+      "RGBA8_TO_DEPTH32",
+      "RGBA8_TO_DEPTH24",
+      "RGBA8_TO_DEPTH16",
+      "RGB5A1_TO_DEPTH16",
+      "DEPTH32_TO_DEPTH24"
+    ],
+    "validated_selectors_boundary": "Counters observed COPY, RTA_CORRECTION, RTA_DECORRECTION and DEPTH32_TO_32_BITS in this finite fixture. Other accepted selectors are not certified."
+  },
+  "device_prototype": {
+    "status": "experimental source in native/gs_wgpu; not selected by product runners",
+    "host": "macOS ARM64 / Apple M4 / pinned wgpu-native v29.0.1.1 Metal",
+    "components": [
+      "GSDeviceWGPU maps the pinned GSDevice interface to graphics pipelines",
+      "GSTextureWGPU and GSDownloadTextureWGPU manage transfers, snapshots, clears and remapping",
+      "GSDeviceWGPUDisplay reuses the original GS merge/interlace shaders",
+      "Context retains instance/device handles supplied by the embedding host; it creates no adapter/window/audio"
+    ],
+    "guest_CPU_or_AOT_executed": false,
+    "commercial_inputs_used": false,
+    "windows_opened": false,
+    "checks": 2148059,
+    "pixel_cases": 828,
+    "pixels_compared": 2146215,
+    "scalar_checks": 1844,
+    "failures": 0,
+    "RenderHW_draws": 71,
+    "feedback_copies": 87,
+    "pipelines_created": 31,
+    "case_groups": {
+      "GS_draw_texture_depth_frontend": {
+        "cases": 108,
+        "pixels": 1178535,
+        "mismatches": 0
+      },
+      "PCRTC_background_integer_oracle": {
+        "cases": 288,
+        "pixels": 387072,
+        "mismatches": 0
+      },
+      "PCRTC_Metal_differential": {
+        "cases": 384,
+        "pixels": 516096,
+        "mismatches": 0
+      },
+      "interlace_Metal_differential": {
+        "cases": 48,
+        "pixels": 64512,
+        "mismatches": 0
+      }
+    },
+    "frontend": {
+      "route": "GIF -> GSState -> GSRendererHW / texture cache -> GSDeviceWGPU -> physical color readback and native 64x64 color/Z FIFO",
+      "scales": [
+        1,
+        2,
+        4
+      ],
+      "expansion": "Native one-pixel points/lines and VS-expanded points, lines, sprites, AA1 lines and AA1 triangles. The fixture asserts the actual selected expansion and AA1 modes.",
+      "AA1": "Line/triangle coverage, ABE on/off, source alpha 128/64, triangle depth writes, ordered overlapping primitives and simultaneous RT/depth feedback.",
+      "SW_control": "4096 triangle pixels match the unmodified pinned SW rasterizer at 1x; fractional-point strict differential fails separately below.",
+      "Metal_control": "Original pinned Metal device receives the same GS frontend packets and synthetic inputs. Physical color and native color/Z FIFO comparisons pass.",
+      "depth_boundary": "Native depth snapshots and DS-to-R32F readback preserve exact finite f32 values. AA1 Z is checked through native FIFO; every physical depth subphase is not certified."
+    },
+    "display": {
+      "PCRTC_cases": 384,
+      "PCRTC_modes": "0/1/both/no sources, MMOD/AMOD/SLBG, alpha64/255, nearest/bilinear, 1x/2x/4x",
+      "interlace_outputs_compared": 48,
+      "interlace_history": "8 fields for each of weave, bob, blend and MAD at 1x/2x/4x; compare fields 4-7 after history initialization",
+      "not_accepted": [
+        "EXTBUF/YUV feedback",
+        "First four interlace fields",
+        "Complete scene scanout/presentation"
+      ]
+    },
+    "converters_observed": {
+      "COPY": 123,
+      "RTA_CORRECTION": 21,
+      "RTA_DECORRECTION": 37,
+      "DEPTH32_TO_32_BITS": 12
+    },
+    "required_device_features": [
+      "Depth32FloatStencil8",
+      "DualSourceBlending"
+    ],
+    "feature_controls": "Two actual devices omit one required feature each; Create rejects both before GPU setup. Omitting only the new dual-source guard produces a clean one-assertion failure with explicit stop/exit1/reaped.",
+    "regressions": [
+      {
+        "mechanism": "Only call ProcessClearsBeforeCopy when source is Cleared and destination renderable; otherwise physically copy.",
+        "failed_control_pixels": 2583,
+        "specific_cases": [
+          "dirty_full_copy_to_sampled",
+          "dirty_full_copy_to_renderable",
+          "pending_clear_copy_to_sampled"
+        ]
+      },
+      {
+        "mechanism": "Keep completed-content state independent of mapped pointer; Unmap followed by ReadTexels can remap without new copy.",
+        "specific_case": "download_remap_preserves_data"
+      },
+      {
+        "mechanism": "Respect upstream sampler lodclamp maximum 0.25, including when mip filtering is active.",
+        "failed_control_pixels": 256,
+        "specific_cases": [
+          "sampler_manual_LOD1",
+          "sampler_lodclamp_preserves_mip0"
+        ]
+      },
+      {
+        "mechanism": "Release GS host code mapping explicitly before process teardown, matching bridge ownership.",
+        "previous_run": "Pixels matched but shutdown aborted; not accepted. Final run exits cleanly."
+      },
+      {
+        "mechanism": "Center VS-expanded point quads on the native hardware-point location at the API boundary.",
+        "initial_control_physical_pixel_mismatches": 30,
+        "boundary": "Matches original Metal; strict HW/SW point fidelity remains open."
+      },
+      {
+        "mechanism": "Extend feedback copy bounds for AA1 expansion in native-pixel units before clipping to draw/target bounds.",
+        "failed_control_color_pixels": 123,
+        "control_log_sha256": "608f04ba45fecd2fd25a698eee0522059fa6b0f7dae60e1cd43e7f030b6fa33f"
+      },
+      {
+        "mechanism": "Require dual-source blending on the host-supplied device before GS initialization.",
+        "failed_control_assertions": 1,
+        "control_log_sha256": "b77a18922893b72889d40194199800e3a15910dad90af8625c651aeccf0af5cd"
+      }
+    ],
+    "unresolved_strict_differential": {
+      "case": "fractional point FIFO: GS HW vs pinned SW at 1x",
+      "checks": 2152156,
+      "pixel_mismatches": 18,
+      "exit_code": 1,
+      "explicit_stop": true,
+      "timed_out": false,
+      "child_reaped": true,
+      "same_binary_as_component_gate": true,
+      "Metal_also_matches_wgpu_in_this_case": true,
+      "status": "FAIL; no full PS2 fidelity acceptance",
+      "log_sha256": "a30a8a55e58192e9a926a432035daac3f5a7b729b7e9d72187259f741bf79413"
+    },
+    "source_integrity": {
+      "original_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+      "files_compared": 2934,
+      "mismatches": 0,
+      "new_GS_core_changes": 0,
+      "GS_library_sha256": "e4064ddb03691a892f47b18b8191d13b918d75c8a8ea675d39d09afb47605604",
+      "retained_prior_adaptations": [
+        "pcsx2/GS/GSState.h",
+        "pcsx2/GS/Renderers/Metal/GSDeviceMTL.h",
+        "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
+      ]
+    },
+    "provenance": {
+      "source_files": {
+        "native/gs_wgpu/GSDeviceWGPU.cpp": "f093b429b0f598dc884a5fa776c242a64a2a30aac8b7f0c4880ecaab47c71123",
+        "native/gs_wgpu/GSDeviceWGPU.h": "1365d0e91ef51379b28d9887a1726fac9879e6e262fbcd3ecabd3cdca6fb2042",
+        "native/gs_wgpu/Context.h": "e1bc65f7de320ff68e7a8255e72fdf8ecd399ab52940639360777dec5566d9bf",
+        "native/gs_wgpu/GSDeviceWGPUDisplay.cpp": "7faf315366dfc8d2b6f04c7f451aa591466a696a443533b4875683d2375fbd8d",
+        "native/gs_wgpu/selector_macros.inc": "4208cef7186ae8a71e6621e339beb9ac9cb841553061ec61946688baf0bb10bd",
+        "native/gs_wgpu/CMakeLists.txt": "42f9193b43f57cb77076215a8feb768abcf3dbcfef14f096d245b25ecdfe9e59",
+        "native/gs_wgpu/tests/device.cpp": "143f080022ca9d4177254591062a09d9755f8ca93e69216b942ff818ce506f6d",
+        "native/gs_wgpu/tests/ProbeContext.h": "3c4f4b500757eef69580ed02d0b13a3ca94ad7c7c5227d094b369e8f3087ce0e"
+      },
+      "fixture_host_sha256": "1b2e2d9aaf117d0a904ead0a021cceb2b0ee0a1cf3da8c8dbe4f82872fb55486",
+      "binary_sha256": "0517d2053eb540b1b92d2a17d6ab03fa4f28249bf5e07def2aa717f98fa46efa",
+      "log_sha256": "793e3759cd3fe74ebe2abef5e661aef1e52e1f0f1ceb92f2b3f891f7b8a0f011",
+      "shader_bindings_and_hashes": "native/gs_wgpu/provenance.json",
+      "input_sources_frozen_privately": true
+    },
+    "exit_code": 0,
+    "explicit_stop": true,
+    "timed_out": false,
+    "child_reaped": true,
+    "independent_review": "Independent reviewer checked frozen code/receipts, identified missing DualSourceBlending creation guard, then verified its correction and clean negative control. No remaining P1/P2 identified within the experimental checkpoint; documentation scope must remain explicit.",
+    "not_accepted": [
+      "Automatic GS/resource preparation and complete fresh-checkout reproduction",
+      "Complete conversion/formats/mipmap/palette coverage",
+      "Source-texture hazards, stencil/PrimID, depth-only and multipass draws",
+      "Full physical depth-phase coverage and strict HW/SW fractional points",
+      "EXTBUF/YUV and initial interlace history",
+      "Window presentation, lifecycle/audio, game AOT integration, scenes, campaign, FPS and Windows/Linux execution"
+    ]
+  },
+  "project_validation": {
+    "project": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "3b737577f56c0fca02da6ae5d04d385854eadcc153b75f7f819cbe3903d02010"
+    },
+    "repository": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "60d003d0c8d5ea94638ad7b522e100814d081372a412785eff023bbbd07002c3"
+    },
+    "native": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "85de3b371791090b09d1f81b39b14a42e9473d718cd6a7f0adadd6d2e18c1955"
+    },
+    "gpu": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "d75ae2698703a6721247bd27a0df06155bb8c2c5110301daa7eb36ffa2b144cf",
+      "scales_exercised": [
+        1,
+        2,
+        3
+      ],
+      "experimental_component_gate": false
+    },
+    "scope": "Normal checks cover Rust/CLI; --native covers the existing synthetic AOT/runtime; the legacy Metal GPU gate is separate from experimental GS/wgpu component acceptance.",
+    "generic_SDK_template": {
+      "exit_code": 1,
+      "same_log_as_main_baseline": true,
+      "new_diagnostics": 0,
+      "errors": 6,
+      "warnings": 2,
+      "waivers_added": false,
+      "log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+      "boundary": "Root AGENTS/CONTRIBUTING define the native CLI phase. Generic Win32/UI/vendored SDK template rules are not native release certification; its DRM regex also matches the official Reloaded project title."
+    }
+  }
+}

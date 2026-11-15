@@ -24,6 +24,18 @@ identificam a entrada; não certificam compatibilidade completa.
 continua sendo o critério de homologação por jogo. Fixtures sintéticas e
 paradas por limite não demonstram campanha ou semântica PS2 completa.
 
+**GS/Metal + AOT experimental:** GoW II foi executado em 2×/4×, com qualidade
+e fluidez aprovadas pelo usuário no trecho observado. O corte de áudio ao
+alternar janelas e o desempenho da correção ainda impedem o aceite técnico.
+Esse protótipo privado não altera a matriz do caminho vigente wgpu nem
+comprova GoW I ou outras plataformas. [Evidência](evidence/gs-aot-proof.json).
+
+**GS + wgpu experimental:** o [componente](../native/gs_wgpu/README.md) passou
+no gate sintético contra Metal em 1×/2×/4×, incluindo AA1 e PCRTC/entrelaçamento.
+O teste estrito HW/SW de pontos fracionários mantém 18 diferenças e exit não
+zero. Esse backend ainda não executou AOT/jogos; não altera a matriz acima.
+[Escopo e pendências](evidence/gs-wgpu-assessment.json).
+
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com
 o AOT nativo; estados e timing dos jogos mantêm validação independente aberta.
