@@ -55,6 +55,8 @@ pub struct Receipt {
     pub generated_units: usize,
     pub revision_status: String,
     pub exploration_halt: Option<String>,
+    #[serde(default)]
+    pub scale_report_version: u32,
 }
 
 pub struct ContextPaths {
@@ -550,6 +552,7 @@ pub fn build(
         generated_units,
         revision_status: inspected.revision_status.clone(),
         exploration_halt,
+        scale_report_version: 1,
     };
     native_tools::mark_generated(&stage, &manifest.game.id)?;
     fsx::write_atomic(
@@ -784,6 +787,7 @@ pub fn refresh_runtime(ctx: &ContextPaths, id: &str, cancel: &AtomicBool) -> Res
         log.display()
     );
     receipt.executable_sha256 = relink_native(ctx, &receipt, &work, &log, cancel)?;
+    receipt.scale_report_version = 1;
     receipt.build_log = log;
     fsx::write_atomic(&ctx.receipt_path(id)?, serde_json::to_vec_pretty(&receipt)?)?;
     Ok(receipt)
@@ -880,6 +884,7 @@ pub fn compile_vu(
         log.display()
     );
     receipt.executable_sha256 = relink_native(ctx, &receipt, &work, &log, cancel)?;
+    receipt.scale_report_version = 1;
     receipt.generated_units = fs::read_dir(&generated)?
         .filter_map(Result::ok)
         .filter(|e| e.path().extension().is_some_and(|x| x == "cpp"))
@@ -889,17 +894,41 @@ pub fn compile_vu(
     Ok(receipt)
 }
 
+fn check_scale_log(text: &str, scale: u32) -> Result<()> {
+    if scale > 1 {
+        let expected = format!("[gpu] internal scale: requested={scale} effective={scale}");
+        ensure!(
+            text.lines().any(|line| line == expected)
+                && !text.contains("[gs] WebGPU unavailable, using the software renderer")
+                && !text.contains("[gpu] error "),
+            "Requested {scale}x internal scale was not confirmed by the GPU; check the log for fallback/device limits"
+        );
+    }
+    Ok(())
+}
+
 pub fn run_game(
     ctx: &ContextPaths,
     id: &str,
     headless: bool,
     frames: Option<u32>,
     seconds: Option<u64>,
+    scale: Option<u32>,
     cancel: &AtomicBool,
 ) -> Result<PathBuf> {
     let _guard = ctx.lock(id)?;
     let receipt = ctx.read_receipt(id)?;
-    verify(&receipt)?;
+    let manifests = game_manifest::load_all(&ctx.project)?;
+    let manifest = manifests
+        .iter()
+        .find(|m| m.game.id == id)
+        .context("Missing game manifest")?;
+    let scale = scale.unwrap_or(manifest.graphics.resolution_scale);
+    ensure!((1..=8).contains(&scale), "Internal scale must be 1..8");
+    ensure!(
+        scale == 1 || receipt.scale_report_version >= 1,
+        "{id}: cached runner needs refresh-runtime before using --scale"
+    );
     ensure!(
         !headless || frames.is_some(),
         "Headless runs need --frames to keep the probe bounded"
@@ -908,6 +937,7 @@ pub fn run_game(
         frames.is_none_or(|n| n > 0) && seconds.is_none_or(|n| n > 0),
         "Frame and time limits must be positive"
     );
+    verify(&receipt)?;
     fs::create_dir_all(&receipt.save_dir)?;
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
     let log = ctx.state.join("logs").join(format!("{id}-{stamp}.log"));
@@ -919,6 +949,7 @@ pub fn run_game(
         .arg(&receipt.source)
         .arg("--memcard")
         .arg(receipt.save_dir.join("card.ps2"))
+        .env("PS2_SCALE", scale.to_string())
         .current_dir(receipt.runner.parent().context("Runner has no parent")?);
     if !headless {
         command.arg("--window");
@@ -933,7 +964,9 @@ pub fn run_game(
         "Runner exited with {status}. Log: {}",
         log.display()
     );
-    check_run_log(&fs::read_to_string(&log)?).with_context(|| format!("See {}", log.display()))?;
+    let text = fs::read_to_string(&log)?;
+    check_run_log(&text).with_context(|| format!("See {}", log.display()))?;
+    check_scale_log(&text, scale).with_context(|| format!("See {}", log.display()))?;
     Log::new(ctx.state.join("launcher.log")).info(&format!(
         "process exited for {id}; log {} (no gameplay certification)",
         log.display()
@@ -944,6 +977,28 @@ pub fn run_game(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn scaled_runs_require_confirmation_of_the_effective_gpu_scale() {
+        assert!(
+            check_scale_log("[gs] WebGPU unavailable, using the software renderer\n", 1).is_ok()
+        );
+        assert!(check_scale_log("[gpu] internal scale: requested=8 effective=8\n", 8).is_ok());
+        assert!(check_scale_log("[gpu] internal scale: requested=8 effective=4\n", 8).is_err());
+        assert!(check_scale_log("[gpu] internal scale: requested=3 effective=3\n", 8).is_err());
+        assert!(check_scale_log("[gpu] internal scale: requested=2 effective=1\n", 2).is_err());
+        assert!(
+            check_scale_log(
+                "[gpu] internal scale: requested=8 effective=8\n[gpu] error 1: invalid buffer\n",
+                8
+            )
+            .is_err()
+        );
+        assert!(check_scale_log("[gpu] internal scale: requested=8 effective=8\n[gs] WebGPU unavailable, using the software renderer\n", 8).is_err());
+        assert!(
+            check_scale_log("[gs] WebGPU unavailable, using the software renderer\n", 8).is_err()
+        );
+    }
 
     #[test]
     fn state_is_private_and_resolves_relative_to_the_selected_project() {

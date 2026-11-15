@@ -33,8 +33,37 @@ establish timing equivalence with PS2.
 Internal scale multiplies the GS raster; window size and HiDPI concern
 presentation. Record actual pixels: a 4K window does not establish internal
 4K. The measured GoW I/II segments produce 512×448 scanout at 1×; other
-modes/scenes may change that size. 2×/3× and the 4K target need their own
-game validation, GPU-memory checks and sustained-performance measurements.
+modes/scenes may change that size. For this scanout, arithmetic dimensions are:
+
+| Scale | Raster |
+|---|---|
+| 1× | 512×448 |
+| 2× | 1024×896 |
+| 3× | 1536×1344 |
+| 6× | 3072×2688 |
+| 8× | 4096×3584 |
+
+4K UHD describes 3840×2160 output; multipliers are not fixed resolutions.
+Preserve the game's original aspect ratio and record raster, viewport and
+monitor mode separately. Larger framebuffers cannot invent detail absent
+from the original textures.
+
+Use `run <game> --scale N` to override the manifest's
+`graphics.resolution_scale` (default 1). The runner reports requested/effective
+after creating its device and pipelines. The launcher requires matching
+confirmation for upscaled runs; switching N recreates neither cards nor AOT.
+wgpu/Metal pipeline initialization still belongs to each process's startup.
+
+Scales above 1× are experimental: both games produced 4096×3584 captures
+after a real load at 8×, but the triangle target-copy diagnostic still shows
+subpixel errors. These captures establish dimensions and integration;
+quality and FPS acceptance remain open.
+
+Memory grows approximately with N². Per-resource API limits do not guarantee
+total available memory, sustained FPS or audio synchronization. The developer
+test `native_smoke.py --gpu --max-scale 8` expands synthetic coverage on the
+chosen device; the standard check retains its normal scope.
+[C26 evidence and limits](../evidence/internal-resolution.json).
 
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md) ·
 [M5–M7 plan](master-plan.md).

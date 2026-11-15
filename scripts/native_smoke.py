@@ -17,7 +17,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", type=Path, default=ROOT / "target/debug/ps2-reloaded")
     parser.add_argument("--gpu", action="store_true", help="Require GPU comparison for synthetic GS tests")
+    parser.add_argument("--max-scale", type=int, choices=range(1, 9), default=3,
+                        help="Highest internal scale to exercise on the selected GPU")
     args = parser.parse_args()
+    if not args.gpu and args.max_scale != 3:
+        parser.error("--max-scale requires --gpu")
     spec = importlib.util.spec_from_file_location("synthetic", ROOT / "tests/synthetic.py")
     fixture = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(fixture)
@@ -53,15 +57,49 @@ def main():
     assert inspected["game_id"] == "smoke" and inspected["sha256"] == before
     assert inspected["revision_status"] == "fingerprinted-unverified"
     receipt = json.loads(run("build", str(iso), "--frames", "2", "--rounds", "2"))
+    # An older cache has no scale-report capability. Refuse a scaled launch
+    # before starting it, then restore this synthetic receipt exactly.
+    receipt_path = project / ".work/ps2recomp/games/smoke/build.json"
+    saved_receipt = receipt_path.read_bytes()
+    legacy_receipt = json.loads(saved_receipt)
+    legacy_receipt.pop("scale_report_version")
+    existing_logs = set((project / ".work/ps2recomp/logs").glob("smoke-*.log"))
+    try:
+        receipt_path.write_text(json.dumps(legacy_receipt, indent=2) + "\n")
+        refused = subprocess.run([*cli, "run", "smoke", "--headless", "--frames", "2", "--scale", "2"],
+                                 env=environment, capture_output=True, text=True, timeout=15)
+        if refused.returncode == 0 or "needs refresh-runtime" not in refused.stderr:
+            raise RuntimeError("Legacy scaled runner was not refused before launch")
+        if set((project / ".work/ps2recomp/logs").glob("smoke-*.log")) != existing_logs:
+            raise RuntimeError("Legacy scale refusal started a runner")
+    finally:
+        receipt_path.write_bytes(saved_receipt)
     subprocess.run([sys.executable, str(ROOT / "scripts/gs_smoke.py"),
                     "--build-dir", str(Path(receipt["runner"]).parent),
+                    "--max-scale", str(args.max_scale),
                     *(["--gpu"] if args.gpu else [])], check=True, timeout=150)
-    for gpu in ([False, True] if args.gpu else [False]):
+    reference_modes = [(False, 1)]
+    if args.gpu:
+        reference_modes += [(True, 1)]
+        if args.max_scale != 1:
+            reference_modes += [(True, args.max_scale)]
+    for gpu, scale in reference_modes:
         subprocess.run([sys.executable, str(ROOT / "scripts/gs_reference_smoke.py"),
                         "--build-dir", str(Path(receipt["runner"]).parent),
+                        "--scale", str(scale),
                         *(["--gpu"] if gpu else [])], check=True, timeout=150)
     print(run("verify", "smoke"), end="")
     print(run("run", "smoke", "--headless", "--frames", "2", "--timeout", "30"), end="")
+    if args.gpu:
+        # The product CLI must propagate the requested scale and require the
+        # runtime's effective-scale confirmation, including at the new ceiling.
+        scaled = subprocess.run([*cli, "run", "smoke", "--headless", "--frames", "2",
+                                 "--timeout", "30", "--scale", str(args.max_scale)],
+                                env={**environment, "PS2_GS": "gpu"},
+                                capture_output=True, text=True, timeout=45)
+        if scaled.returncode:
+            raise RuntimeError(scaled.stdout + scaled.stderr)
+        print(scaled.stderr, end="")
     logs = sorted((project / ".work/ps2recomp/logs").glob("smoke-*.log"))
     text = logs[-1].read_text()
     for expected in [
@@ -161,11 +199,13 @@ int main(int argc, char **argv) {
                 "render_lifecycle_checks": ["stats ordered after queued render work", "200000 concurrent frame publications and coalesced resize pairs", "scoped Objective-C destruction before thread exit on macOS"],
                 "card_checks": ["SIO2 write/read and debounce", "fresh process reopening", "retry after missing directory", "partial write preserves complete old card", "hard-link original preserved", "shutdown flush", "shutdown persistence error is a failed run", "truncated card refused without changes"],
                 "presentation_checks": ["runtime refresh restores a stale staged blit without changing upstream or EE/VU objects; C13 smooth policy withdrawn", "6 driver-capability cases select only FIFO or advertised Mailbox; Immediate and FIFO Relaxed are never selected (when --gpu)"],
-                "scanout_checks": ["31 explicit CPU PCRTC cases", "547 CPU/Metal cases at each of 1x, 2x and 3x when --gpu", "256 ALP weights and 256 pixel-alpha values against fixed-function hardware blending", "PMODE, BGCOLOR, 16/16S/24/32-bit colors, rectangles, offsets and magnification", "asynchronous capture and present use the composed scanout"],
-                "texture_checks": ["4096 original synthetic RGBA samples from official PCSX2 v2.8.2 engine screenshots", "UV and STQ, four-bit filter weights and truncation after each axis", "point and full-coverage AA1 draws exercise both samplers", "exact CPU draws; exact GPU draws at verified 1x, 2x, 3x when --gpu", "separate process; no PCSX2 code linked to product"],
+                "scanout_checks": ["31 explicit CPU PCRTC cases", f"547 CPU/Metal cases at each scale from 1x to {args.max_scale}x when --gpu", "256 ALP weights and 256 pixel-alpha values against fixed-function hardware blending", "PMODE, BGCOLOR, 16/16S/24/32-bit colors, rectangles, offsets and magnification", "asynchronous capture and present use the composed scanout"],
+                "texture_checks": ["4096 original synthetic RGBA samples from official PCSX2 v2.8.2 engine screenshots", "UV and STQ, four-bit filter weights and truncation after each axis", "point and full-coverage AA1 draws exercise both samplers", f"exact CPU draws; exact GPU draws from 1x to {args.max_scale}x when --gpu", "separate process; no PCSX2 code linked to product"],
                 "scripted_input_checks": ["20 parsed button/axis scenarios through actual SIO2 packets", "both sticks compose; explicit axes override only during their hold", "release boundaries and overlapping events", "script end yields to live input; port two preserved"],
                 "audio_shutdown_checks": ["producer EOF precedes slow UI/renderer teardown; actual SDL dummy callback drains without shortage"],
                 "synthetic_gpu_required": args.gpu,
+                "maximum_internal_scale_tested": args.max_scale if args.gpu else 1,
+                "scale_checks": ["fixed buffer/binding/texture boundaries and parser 1x..8x", "legacy receipt refused before launch", "effective-scale confirmation required for scaled CLI runs", "injected device failure never confirms GPU scale, mirror reports CPU 1x (when --gpu)"],
                 "gameplay_validated": False}
     (ROOT / "docs/evidence/native-smoke.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print("PASS: synthetic MIPS -> existing recompiler -> native runtime; architectural outputs match explicit expectations.")

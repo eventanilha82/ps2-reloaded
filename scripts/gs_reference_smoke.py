@@ -57,7 +57,7 @@ def main():
     parser.add_argument("--build-dir", type=Path, required=True)
     parser.add_argument("--gpu", action="store_true")
     parser.add_argument("--full", action="store_true", help="Use every geometry on GPU as well as CPU")
-    parser.add_argument("--scale", type=int, choices=(1, 2, 3), default=1, help="Check native-grid samples inside the scaled framebuffer")
+    parser.add_argument("--scale", type=int, choices=range(1, 9), default=1, help="Check native-grid samples inside the scaled framebuffer")
     args = parser.parse_args()
     if args.scale != 1 and not args.gpu:
         parser.error("--scale requires --gpu")

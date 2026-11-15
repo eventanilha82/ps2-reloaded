@@ -306,7 +306,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "5d1f65bce11781806c1f8f6f7ce1a9cbebc1912da573cf44bd78a0c108818da0"
+after_sha256 = "24aca161a629ccd13982c37fa66472742e94a5cb61c3c9dcbd44d5a69d63d792"
 
 [[files.edits]]
 before = '''
@@ -645,6 +645,7 @@ before = '''
 '''
 after = '''
 #include "gpu.hpp"
+#include "gpu_scale.hpp"
 #ifdef __APPLE__
 #include "presentation_state.hpp"
 #endif
@@ -664,6 +665,56 @@ after = '''
     WGPUSurfaceTexture st = WGPU_SURFACE_TEXTURE_INIT;
     wgpuSurfaceGetCurrentTexture(g_surface, &st);
 '''
+
+# C26: resource-checked integer scaling in the existing GS renderer.
+[[files.edits]]
+before = '''bool init(Mode m) {
+    if (m == Mode::off) return false;'''
+after = '''bool init(Mode m) {
+    if (m == Mode::off) return false;
+    std::uint32_t requested_scale = 1;
+    if (!ps2::host::scale::parse(std::getenv("PS2_SCALE"), requested_scale)) {
+        std::fprintf(stderr, "[gpu] invalid PS2_SCALE; expected an integer from 1 to 8\n");
+        return false;
+    }'''
+
+[[files.edits]]
+before = '''    WGPULimits supported = WGPU_LIMITS_INIT;
+    wgpuAdapterGetLimits(adapter, &supported);
+    WGPULimits limits = WGPU_LIMITS_INIT;
+    limits.maxStorageBufferBindingSize = supported.maxStorageBufferBindingSize;
+    limits.maxBufferSize = supported.maxBufferSize;'''
+after = '''    WGPULimits supported = WGPU_LIMITS_INIT;
+    const bool have_limits = wgpuAdapterGetLimits(adapter, &supported) == WGPUStatus_Success;
+    g_scale = have_limits ? ps2::host::scale::fit(requested_scale, supported.maxBufferSize,
+                                                supported.maxStorageBufferBindingSize,
+                                                supported.maxTextureDimension2D) : 0;
+    if (!g_scale) {
+        std::fprintf(stderr, "[gpu] device limits cannot support GS buffers\n");
+        wgpuAdapterRelease(adapter);
+        wgpuInstanceRelease(g_instance);
+        g_instance = nullptr;
+        return false;
+    }
+    WGPULimits limits = WGPU_LIMITS_INIT;
+    limits.maxStorageBufferBindingSize = supported.maxStorageBufferBindingSize;
+    limits.maxBufferSize = supported.maxBufferSize;
+    limits.maxTextureDimension2D = supported.maxTextureDimension2D;'''
+
+[[files.edits]]
+before = '''    ensure_capacity();
+    g_mode = m;
+    return true;'''
+after = '''    ensure_capacity();
+    g_mode = m;
+    // Confirm only after initialization; mirror mode still presents CPU 1x.
+    std::fprintf(stderr, "[gpu] internal scale: requested=%u effective=%u\n",
+                 requested_scale, m == Mode::primary ? g_scale : 1u);
+    return true;'''
+
+[[files.edits]]
+before = '''    if (const char *scale = std::getenv("PS2_SCALE")) g_scale = std::clamp<std::uint32_t>(static_cast<std::uint32_t>(std::atoi(scale)), 1u, 3u);'''
+after = '''    // g_scale was checked against the adapter before requesting a device.'''
 
 [[files]]
 path = "gpu/gs.wgsl"

@@ -39,9 +39,13 @@ C25 checks [47 RSQRT.S flag cases](../evidence/fpu-rsqrt-flags.json) without
 changing its numeric calculation. Two RSQRT numeric differences and complete
 operation accuracy remain open.
 
-Scales 2×/3× have synthetic component validation. Internal 4K, sustained
-upscaled speed, multiple monitors and Linux/Windows execution
-still require their own validation.
+Opt-in 1–8× scaling: components passed on Metal at every scale; real-load
+scene captures of both games checked at 2×/3× and 4096×3584 at 8×.
+**Above 1× is experimental:** bilinear triangle target copies have subpixel
+errors. Dimensions and native-grid equality do not certify enhanced
+fidelity. Sustained speed, UHD presentation, multiple monitors and
+Linux/Windows execution remain open.
+[C26 evidence and controls](../evidence/internal-resolution.json).
 
 Selected evidence: [GoW I](../evidence/gow1-shared-runtime.json),
 [GoW I progression and current frontier](../evidence/gow1-progression.json),

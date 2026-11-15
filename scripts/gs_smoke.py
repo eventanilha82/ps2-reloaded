@@ -36,7 +36,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", type=Path, required=True)
     parser.add_argument("--gpu", action="store_true", help="Require a real wgpu adapter; fail if unavailable")
+    parser.add_argument("--max-scale", type=int, choices=range(1, 9), default=3,
+                        help="Highest internal scale to exercise on the selected GPU")
     args = parser.parse_args()
+    if not args.gpu and args.max_scale != 3:
+        parser.error("--max-scale requires --gpu")
     native = args.build_dir.resolve()
     stage = native.parent.parent
     ninja = (native / "build.ninja").read_text()
@@ -97,7 +101,27 @@ def main():
                 env=environment, log=log, timeout=20)
         print(log.read_text(), end="")
     if args.gpu:
-        for scale in (1, 2, 3):
+        failed_init = work / "gs-scale-init"
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+                   f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
+                   f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/wgpu-native/include'}",
+                   str(ROOT / "tests/gs_scale_init.cpp"), "-o", str(failed_init), *libraries]
+        bounded(command, cwd=native, env=environment, log=work / "scale-init-compile.log", timeout=60)
+        log = work / "scale-init-run.log"
+        bounded([str(failed_init)], cwd=work,
+                env={**environment, "PS2_SCALE": str(args.max_scale)}, log=log, timeout=20)
+        text = log.read_text()
+        if "[gpu] internal scale:" in text or "[gs] WebGPU unavailable, using the software renderer" not in text:
+            raise RuntimeError(f"Failed initialization confirmed an effective GPU scale; log: {log}")
+        print(text, end="")
+        log = work / "scale-mirror-run.log"
+        bounded([str(failed_init), "--mirror"], cwd=work,
+                env={**environment, "PS2_SCALE": "2"}, log=log, timeout=20)
+        text = log.read_text()
+        if "[gpu] internal scale: requested=2 effective=1" not in text:
+            raise RuntimeError(f"Mirror mode did not report native CPU presentation; log: {log}")
+        print(text, end="")
+        for scale in range(1, args.max_scale + 1):
             log = work / f"display-gpu-{scale}.log"
             bounded([str(display_test), "--gpu"], cwd=work,
                     env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=30)
@@ -192,6 +216,7 @@ def main():
     # Additional runtime checks. AA1 reference facts come from a separate
     # PCSX2 SW tool; no PCSX2 code is linked into the product.
     for name, source, extra, arguments in [
+        ("gpu-scale", "tests/gpu_scale.cpp", [], []),
         ("script-input", "tests/script_input.cpp", [f"-I{stage / 'runtime/src'}"], []),
         ("gs-stats", "tests/gs_stats.cpp", ["-pthread"], []),
         ("render-handoff", "tests/render_handoff.cpp", ["-pthread"], []),

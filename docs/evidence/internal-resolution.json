@@ -1,0 +1,505 @@
+{
+  "schema": 1,
+  "date": "2026-11-14",
+  "milestone": "M6 partial",
+  "adaptation": "C26",
+  "kind": "Bounded 1x-8x selection and actual internal raster; enhanced-quality acceptance remains open",
+  "source_base_commit": "d2cd6135bb859ad56a893ff919110d3bc3bfd83d",
+  "host": {
+    "os": "macos",
+    "arch": "aarch64",
+    "gpu": "Apple M4",
+    "capabilities": {
+      "max_storage_buffer_binding_bytes": 4294967292,
+      "max_buffer_bytes": 14302248960,
+      "max_texture_dimension_2d": 16384,
+      "max_compute_workgroups_per_dimension": 65535,
+      "timestamp_query": true
+    }
+  },
+  "implementation": {
+    "selection": "Manifest1..8 or run --scale 1..8, default 1",
+    "runtime": "Existing SCALE constant; WGSL/pixel rules unchanged by C26",
+    "resources": "Highest requested-or-lower scale fitting maxBufferSize, maxStorageBufferBindingSize and 2048*scale texture dimension; fixed cache/decode 16MiB and scratch 8MiB*scale^2. Not a total-memory or dynamic-draw allocation guarantee.",
+    "confirmation": "Print after successful initialization; mirror CPU presentation reports1; launcher rejects missing, different, fallback or GPU-error output for requested>1",
+    "cache": "scale_report_version 1 receipt; old cache refused before verify/launch for requested>1 until refresh-runtime",
+    "stage": {
+      "native": ".work/smoke d'Ação 1794699811042976000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1794699811365080000/build/native-smoke",
+      "gpu_sha256": "24aca161a629ccd13982c37fa66472742e94a5cb61c3c9dcbd44d5a69d63d792",
+      "helper_sha256": "5fd8c4ac63c129d215d37c68d9a09b19410de8c339d206b48d75672e9fb7f0b6",
+      "scale_report_version": 1
+    }
+  },
+  "negative_controls": {
+    "legacy_clamp": {
+      "requested": 8,
+      "actual_pixels": [
+        1536,
+        1344
+      ],
+      "effective_scale": 3,
+      "scope": "pre-C26 direct native runner; no legacy launcher confirmation capability",
+      "probe": {
+        "private_file": ".work/m6-scale/2026-11-14/legacy-8x.json",
+        "sha256": "65a3b532896178efcbc8450c45404dff91011eb84ae32bf93e2c64592fb458e8"
+      },
+      "result": {
+        "private_file": ".work/m5-rtc/gow1-8x-legacy-clamp-1794699342497461000/result.json",
+        "sha256": "32b4badc29173aecde48a350555398a0b37aa39728f56ca1cc1443c14e8683a1"
+      }
+    },
+    "early_confirmation": {
+      "result": "Original early report survived injected device failure; fixed version emits no confirmation and preserves software fallback",
+      "log": {
+        "private_file": ".work/m6-scale/2026-11-14/early-confirmation-negative.log",
+        "sha256": "42395e317f53d32dfedec56300dec02fbc83b508decb360a547099388036a8cb"
+      }
+    },
+    "fixed_16mib_buffers": {
+      "result": "Original planner incorrectly accepted1x with 8MiB limit; exact fixed 16MiB boundary now required",
+      "negative_log": {
+        "private_file": ".work/m6-scale/2026-11-14/fixed-buffers-negative.log",
+        "sha256": "73807f7fa7bdfbefe6ffd98d82e41491337bf198352f1327efe383f191892bce"
+      },
+      "fixed_log": {
+        "private_file": ".work/m6-scale/2026-11-14/fixed-buffers-fixed.log",
+        "sha256": "29311e99951a53bc306ac985e52fafcb99c0b208363bd3486f91291a5775d84d"
+      }
+    }
+  },
+  "checks": {
+    "integrated_cpu": {
+      "command": "scripts/check.sh --native",
+      "result": "passed",
+      "rust_tests": 15,
+      "python_tests": 25,
+      "log": {
+        "private_file": ".work/m6-scale/2026-11-14/check-native-final.log",
+        "sha256": "ad3423b68fd27bc01b0d5f9ccecb77972751d09a4de7aa535d9f04e7d3c85fc8"
+      },
+      "scope": "Synthetic native CPU baseline, VU native/Wasm, 3 compiler regressions and 5 EE/FPU oracle suites; not a GPU request"
+    },
+    "release_build": {
+      "result": "passed",
+      "log": {
+        "private_file": ".work/m6-scale/2026-11-14/release-build-final.log",
+        "sha256": "9576f1f7e73fc2bb1ec2336aae60cb485c591eadc60a1b998573411c34057e08"
+      }
+    },
+    "release_metal": {
+      "command": "PS2_GS=off python3 scripts/native_smoke.py --cli target/release/ps2-reloaded --gpu --max-scale 8",
+      "result": "passed",
+      "log": {
+        "private_file": ".work/m6-scale/2026-11-14/release-native-8x.log",
+        "sha256": "c869e57c72b24b7843177314e74e5b77c12405b9d58be04deb6d6f2b0841c25c"
+      },
+      "scope": "Synthetic native lifecycle, actual Metal1..8, GS/texture/input/card regressions, CLI8x, legacy receipt refusal, 1800 geometry cases each at 1x and 8x"
+    },
+    "final_metal_init_mirror": {
+      "command": "PS2_GS=off python3 scripts/gs_smoke.py --build-dir <verified native stage> --gpu --max-scale 8",
+      "result": "passed",
+      "log": {
+        "private_file": ".work/m6-scale/2026-11-14/metal-8x-final.log",
+        "sha256": "e731a5b477c29bf9562d7d7af8795878eaca414c582aab460c6778b9908f8411"
+      },
+      "scope": "Actual adapter; failure injection, mirror2->1,547 display cases and4096 point+4096 AA1 RGBA samples at each scale 1..8"
+    },
+    "normal_final": {
+      "command": "scripts/check.sh",
+      "result": "passed",
+      "log": {
+        "private_file": ".work/m6-scale/2026-11-14/check-normal-final.log",
+        "sha256": "90cff45321183cf020485e659ebb89f12f9a076c4635c7b2f1bfce2f6fc0a724"
+      }
+    },
+    "release_cli_final": {
+      "command": "PS2_RELOADED_TEST_CLI=target/release/ps2-reloaded python3 -m unittest discover -s tests -p test_cli.py -v",
+      "result": "passed",
+      "tests": 7,
+      "log": {
+        "private_file": ".work/m6-scale/2026-11-14/release-cli-final.log",
+        "sha256": "d8af5e5eee93bd264972ed3b3d2ed791d41e0e8d8a588b51e7a8ca50d137a8c8"
+      }
+    }
+  },
+  "game_integration": [
+    {
+      "game": "gow1",
+      "refresh": {
+        "game": "gow1",
+        "runner_sha256": "8ed28f4721166cc278016ffb083067c69ff59d3b9e2b2ada07e19f76e4d909db",
+        "previous_runner_sha256": "c38207dd9e968912a00730a7918d83184ffc689d296c7d4ee1f2d70ecc17a6ae",
+        "scale_report_version": 1,
+        "generated_sources_preserved_by_sha256": 137,
+        "generated_objects_preserved_by_sha256_and_mtime": 139,
+        "normal_card_unchanged": true,
+        "generator_revision_unchanged": true,
+        "wall_seconds": 7.084919749999244,
+        "log": ".work/ps2recomp/runtime-builds/gow1-1794700347144582000/refresh.log",
+        "active_generated_object_files": 137,
+        "unreferenced_generated_object_files": [
+          "unit_0065.cpp 2.o",
+          "unit_0066.cpp 2.o"
+        ]
+      },
+      "runs": [
+        {
+          "game": "gow1",
+          "scale": 2,
+          "directory": ".work/m5-rtc/gow1-2x-quality-1794698456846856000",
+          "runner_sha256": "c38207dd9e968912a00730a7918d83184ffc689d296c7d4ee1f2d70ecc17a6ae",
+          "stop": "[ee] stopped after 3001 frames, 14753484107 cycles: frame limit reached",
+          "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+          "private_card_sha256_after": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+          "selected_frames": [
+            {
+              "frame": 1500,
+              "width": 1024,
+              "height": 896,
+              "sha256": "56e8be06d75b81623b17d0360dbcf01225639ef5e59833afaecab96d11d4979e",
+              "private_file": ".work/m5-rtc/gow1-2x-quality-1794698456846856000/shots/frame_01500.ppm"
+            },
+            {
+              "frame": 1800,
+              "width": 1024,
+              "height": 896,
+              "sha256": "f29f2aaee4d48d3f333abe73a9ddc65f7d51e78ebbf87984fd134d8a68967797",
+              "private_file": ".work/m5-rtc/gow1-2x-quality-1794698456846856000/shots/frame_01800.ppm"
+            },
+            {
+              "frame": 3000,
+              "width": 1024,
+              "height": 896,
+              "sha256": "12b0f39ccc29eae7e265c04e8764fe7a454511edafd9982313282d661f8dd3ab",
+              "private_file": ".work/m5-rtc/gow1-2x-quality-1794698456846856000/shots/frame_03000.ppm"
+            }
+          ],
+          "timing_scope": "Sequential headless capture with dummy audio; no final-path performance claim",
+          "result_json": {
+            "private_file": ".work/m5-rtc/gow1-2x-quality-1794698456846856000/result.json",
+            "sha256": "3da1d75cd4596ab27c861abff216c2c66210095b425e14e7aee59f4948f4965c"
+          },
+          "run_log": {
+            "private_file": ".work/m5-rtc/gow1-2x-quality-1794698456846856000/run.log",
+            "sha256": "58649c608e63d3578795aa3a718bfa026e901b4d16d678f9144274f1faa16ce8"
+          }
+        },
+        {
+          "game": "gow1",
+          "scale": 3,
+          "directory": ".work/m5-rtc/gow1-3x-quality-1794698503941466000",
+          "runner_sha256": "c38207dd9e968912a00730a7918d83184ffc689d296c7d4ee1f2d70ecc17a6ae",
+          "stop": "[ee] stopped after 3001 frames, 14753484107 cycles: frame limit reached",
+          "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+          "private_card_sha256_after": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+          "selected_frames": [
+            {
+              "frame": 1500,
+              "width": 1536,
+              "height": 1344,
+              "sha256": "650e8a2bd1e23d6c5c0774f60a0ae3fdb4c71291a64159b9502a1ed7d8a1c002",
+              "private_file": ".work/m5-rtc/gow1-3x-quality-1794698503941466000/shots/frame_01500.ppm"
+            },
+            {
+              "frame": 1800,
+              "width": 1536,
+              "height": 1344,
+              "sha256": "f6792e715fffcc99845baf5f2069de4643963838086696056d1bd2be9aa1393e",
+              "private_file": ".work/m5-rtc/gow1-3x-quality-1794698503941466000/shots/frame_01800.ppm"
+            },
+            {
+              "frame": 3000,
+              "width": 1536,
+              "height": 1344,
+              "sha256": "e3af60217803e21fdd60187247604a11e8c68442617cbe1e0988a36a5620894e",
+              "private_file": ".work/m5-rtc/gow1-3x-quality-1794698503941466000/shots/frame_03000.ppm"
+            }
+          ],
+          "timing_scope": "Sequential headless capture with dummy audio; no final-path performance claim",
+          "result_json": {
+            "private_file": ".work/m5-rtc/gow1-3x-quality-1794698503941466000/result.json",
+            "sha256": "773b6b2d2518df18210efdb19f16b5fa1d4b1fee5150c7669db1ff845f05ef68"
+          },
+          "run_log": {
+            "private_file": ".work/m5-rtc/gow1-3x-quality-1794698503941466000/run.log",
+            "sha256": "49b3e96a7ac3eddb21b2f722587affe00b12e9fcf495d24514453b75b5a6d250"
+          }
+        },
+        {
+          "game": "gow1",
+          "scale": 8,
+          "directory": ".work/m5-rtc/gow1-8x-cold-1794700451769310000",
+          "runner_sha256": "8ed28f4721166cc278016ffb083067c69ff59d3b9e2b2ada07e19f76e4d909db",
+          "stop": "[ee] stopped after 1501 frames, 7380676603 cycles: frame limit reached",
+          "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+          "private_card_sha256_after": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+          "loaded_snapshot": false,
+          "selected_frames": [
+            {
+              "frame": 900,
+              "width": 4096,
+              "height": 3584,
+              "private_file": ".work/m5-rtc/gow1-8x-cold-1794700451769310000/shots/frame_00900.ppm",
+              "sha256": "a4e77c024c53b8eb689b5961c3ad4948563b49043f6c9fadf39ebaec14d6c6df"
+            },
+            {
+              "frame": 1200,
+              "width": 4096,
+              "height": 3584,
+              "private_file": ".work/m5-rtc/gow1-8x-cold-1794700451769310000/shots/frame_01200.ppm",
+              "sha256": "813affcdbf90bdbbcb7c21ac277d0debc743ccbdfe82b813d4341cd238b0b305"
+            },
+            {
+              "frame": 1500,
+              "width": 4096,
+              "height": 3584,
+              "private_file": ".work/m5-rtc/gow1-8x-cold-1794700451769310000/shots/frame_01500.ppm",
+              "sha256": "af881baaa9489e9911b4d179dbde424dfa7055f3a450887819999cb083dd3d4b"
+            }
+          ],
+          "timing_scope": "Headless captured cold load with dummy audio; not final-path FPS/AV-sync measurement",
+          "result_json": {
+            "private_file": ".work/m5-rtc/gow1-8x-cold-1794700451769310000/result.json",
+            "sha256": "4cfccc018350bfe06065f44809773258ce2121ceccc4aefa4d431ef42859a18b"
+          },
+          "run_log": {
+            "private_file": ".work/m5-rtc/gow1-8x-cold-1794700451769310000/run.log",
+            "sha256": "80021d3f90c69c9f606d6d7ca70a295bbcd01bac8065974b52e8da8b7317aab8"
+          }
+        }
+      ]
+    },
+    {
+      "game": "gow2",
+      "refresh": {
+        "game": "gow2",
+        "runner_sha256": "63c48cbfd3106de6ef68772c9096e76fdc4ce29ac2648edd8ea1efc0b1f6994b",
+        "previous_runner_sha256": "3cec01a20415f4c8f74b395dc8db93f71e9fcd7b75b5121176321d597760082b",
+        "scale_report_version": 1,
+        "generated_sources_preserved_by_sha256": 157,
+        "generated_objects_preserved_by_sha256_and_mtime": 157,
+        "normal_card_unchanged": true,
+        "generator_revision_unchanged": true,
+        "wall_seconds": 6.5123429159975785,
+        "log": ".work/ps2recomp/runtime-builds/gow2-1794700354191535000/refresh.log",
+        "active_generated_object_files": 157,
+        "unreferenced_generated_object_files": []
+      },
+      "runs": [
+        {
+          "game": "gow2",
+          "scale": 2,
+          "directory": ".work/m5-rtc/gow2-2x-quality-1794698597228154000",
+          "runner_sha256": "3cec01a20415f4c8f74b395dc8db93f71e9fcd7b75b5121176321d597760082b",
+          "stop": "[ee] stopped after 1801 frames, 8855237251 cycles: frame limit reached",
+          "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+          "private_card_sha256_after": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+          "selected_frames": [
+            {
+              "frame": 900,
+              "width": 1024,
+              "height": 896,
+              "sha256": "643cb59fcd6e6828e75754f544342e9025d2f2bc88a565d470ddcbe86948bec2",
+              "private_file": ".work/m5-rtc/gow2-2x-quality-1794698597228154000/shots/frame_00900.ppm"
+            },
+            {
+              "frame": 1200,
+              "width": 1024,
+              "height": 896,
+              "sha256": "3cc1ce67caa9c2d7477090b4536b0221bdbd6ddcb612c28a6e765b39366d734f",
+              "private_file": ".work/m5-rtc/gow2-2x-quality-1794698597228154000/shots/frame_01200.ppm"
+            },
+            {
+              "frame": 1800,
+              "width": 1024,
+              "height": 896,
+              "sha256": "6c2aa390694ce610194485a6fdf4eebfb7fd62d6b389afc3e7521a0fc18022f9",
+              "private_file": ".work/m5-rtc/gow2-2x-quality-1794698597228154000/shots/frame_01800.ppm"
+            }
+          ],
+          "timing_scope": "Sequential headless capture with dummy audio; no final-path performance claim",
+          "result_json": {
+            "private_file": ".work/m5-rtc/gow2-2x-quality-1794698597228154000/result.json",
+            "sha256": "1c56fec163730f713e1616707ad6a87eda245f97f922f65ab5c38752cc1c9d8c"
+          },
+          "run_log": {
+            "private_file": ".work/m5-rtc/gow2-2x-quality-1794698597228154000/run.log",
+            "sha256": "495944410c9f2b522e497441d07580a2f8e5ce4ba08c4cb8f5a680bd12c584b8"
+          }
+        },
+        {
+          "game": "gow2",
+          "scale": 3,
+          "directory": ".work/m5-rtc/gow2-3x-quality-1794698622942562000",
+          "runner_sha256": "3cec01a20415f4c8f74b395dc8db93f71e9fcd7b75b5121176321d597760082b",
+          "stop": "[ee] stopped after 1801 frames, 8855237251 cycles: frame limit reached",
+          "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+          "private_card_sha256_after": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+          "selected_frames": [
+            {
+              "frame": 900,
+              "width": 1536,
+              "height": 1344,
+              "sha256": "9ecd95ebc82f8da7d921cd05321a09516b0d49e1abd19c9300fcb1b32a6e3940",
+              "private_file": ".work/m5-rtc/gow2-3x-quality-1794698622942562000/shots/frame_00900.ppm"
+            },
+            {
+              "frame": 1200,
+              "width": 1536,
+              "height": 1344,
+              "sha256": "b36a4a2851c54cb7b672d2de10fa02673b4b323a8b6f41b6058e83534d0a9434",
+              "private_file": ".work/m5-rtc/gow2-3x-quality-1794698622942562000/shots/frame_01200.ppm"
+            },
+            {
+              "frame": 1800,
+              "width": 1536,
+              "height": 1344,
+              "sha256": "ef955afb6047eb734bdabdd688fe54e48d62f9f1b0a78972c78eb3e0bb09448e",
+              "private_file": ".work/m5-rtc/gow2-3x-quality-1794698622942562000/shots/frame_01800.ppm"
+            }
+          ],
+          "timing_scope": "Sequential headless capture with dummy audio; no final-path performance claim",
+          "result_json": {
+            "private_file": ".work/m5-rtc/gow2-3x-quality-1794698622942562000/result.json",
+            "sha256": "9535e49471e2ca9b39139b9327cf930908703262335dd71b24ca769485cf03b4"
+          },
+          "run_log": {
+            "private_file": ".work/m5-rtc/gow2-3x-quality-1794698622942562000/run.log",
+            "sha256": "d042fef42c33d4bc26dac0408ad9689139107b279582f2015bb3318d53a0ba11"
+          }
+        },
+        {
+          "game": "gow2",
+          "scale": 8,
+          "directory": ".work/m5-rtc/gow2-8x-cold-1794700657757224000",
+          "runner_sha256": "63c48cbfd3106de6ef68772c9096e76fdc4ce29ac2648edd8ea1efc0b1f6994b",
+          "stop": "[ee] stopped after 1801 frames, 8855237251 cycles: frame limit reached",
+          "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+          "private_card_sha256_after": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+          "loaded_snapshot": false,
+          "selected_frames": [
+            {
+              "frame": 900,
+              "width": 4096,
+              "height": 3584,
+              "private_file": ".work/m5-rtc/gow2-8x-cold-1794700657757224000/shots/frame_00900.ppm",
+              "sha256": "ef7d686a0d0192463bac99284ab845bd3f78e9b4a252c73bc3f3a5de76a443ea"
+            },
+            {
+              "frame": 1200,
+              "width": 4096,
+              "height": 3584,
+              "private_file": ".work/m5-rtc/gow2-8x-cold-1794700657757224000/shots/frame_01200.ppm",
+              "sha256": "030da4ee81fe79dcb8125df278c7ad7eb2d040954255e4ed94ef608e157d2a0f"
+            },
+            {
+              "frame": 1800,
+              "width": 4096,
+              "height": 3584,
+              "private_file": ".work/m5-rtc/gow2-8x-cold-1794700657757224000/shots/frame_01800.ppm",
+              "sha256": "c68da12183cf3864585e58d1768a24c823eba58446c07115bcad1fc78c58a8ef"
+            }
+          ],
+          "timing_scope": "Headless captured cold load with dummy audio; not final-path FPS/AV-sync measurement",
+          "result_json": {
+            "private_file": ".work/m5-rtc/gow2-8x-cold-1794700657757224000/result.json",
+            "sha256": "d9ba155d04a68bb1ef70a7050ec54709bf96eb127758cbf083dee93d39e0eb06"
+          },
+          "run_log": {
+            "private_file": ".work/m5-rtc/gow2-8x-cold-1794700657757224000/run.log",
+            "sha256": "f53ff55cbd84d69abf4ac7e4ecc2f67398d8c00524de93979b512318bd544241"
+          }
+        }
+      ]
+    }
+  ],
+  "native_grid_diagnostic": {
+    "selected_frames": 18,
+    "pixels_per_frame": 229376,
+    "differing_pixels": 0,
+    "raw": {
+      "private_file": ".work/m6-scale/2026-11-14/native-grid-all.json",
+      "sha256": "65e4038c14abef12edf983e975c67a35f1dbcf2e4e86d3b4f4f68870f3a9b5aa"
+    },
+    "limit": "Integer native-grid sampling omits intermediate pixels. It is not an enhanced-fidelity score; RTT diagnostic below fails despite identical native-grid points."
+  },
+  "known_quality_issue": {
+    "kind": "Identity-copy phase in supersampled rendered-target sampling",
+    "status": "open; >1x experimental",
+    "fixture": "Original synthetic full-scale VRAM gradient; bilinear 1:1 copy to separate target; read actual subpixels; analytical identity expectation",
+    "source": {
+      "private_file": ".work/m6-scale/2026-11-14/rtt-probe.cpp",
+      "sha256": "4049320b50ad126d00501ef4e51b3646ccea7f74ae76121ed573a84385ed5993"
+    },
+    "results": [
+      {
+        "scale": 1,
+        "primitive": "triangle",
+        "samples": 16,
+        "mismatches": 0,
+        "native_grid_mismatches": 0,
+        "maximum_channel_difference": 0
+      },
+      {
+        "scale": 1,
+        "primitive": "sprite",
+        "samples": 16,
+        "mismatches": 0,
+        "native_grid_mismatches": 0,
+        "maximum_channel_difference": 0
+      },
+      {
+        "scale": 2,
+        "primitive": "triangle",
+        "samples": 64,
+        "mismatches": 48,
+        "native_grid_mismatches": 0,
+        "maximum_channel_difference": 4
+      },
+      {
+        "scale": 2,
+        "primitive": "sprite",
+        "samples": 64,
+        "mismatches": 0,
+        "native_grid_mismatches": 0,
+        "maximum_channel_difference": 0
+      },
+      {
+        "scale": 8,
+        "primitive": "triangle",
+        "samples": 1024,
+        "mismatches": 1008,
+        "native_grid_mismatches": 0,
+        "maximum_channel_difference": 7
+      },
+      {
+        "scale": 8,
+        "primitive": "sprite",
+        "samples": 1024,
+        "mismatches": 0,
+        "native_grid_mismatches": 0,
+        "maximum_channel_difference": 0
+      }
+    ],
+    "raw": {
+      "private_file": ".work/m6-scale/2026-11-14/rtt-probe.json",
+      "sha256": "da551488a7a273fe84a53e7f7cec7bca1f627a9928188749c50bf9ecb9803f3c"
+    },
+    "scope": "Reproduces the sampler mechanism; does not attribute a particular game effect or prove its fix. Triangle 1x and sprite copies pass. Triangle intermediate pixels differ at 2x/8x while native-grid samples match."
+  },
+  "limits": [
+    "Coldloads use isolated copies of existing saves, no snapshots, dummy audio and headless captures. Actual stop reasons and dimensions checked; no final-path FPS or AV-sync claim.",
+    "Scales 2/3 game observations used pre-C26 runners supporting those values; 8x observations used refreshed C26 runners.",
+    "4096x3584 captured GS raster is distinct from 3840x2160 UHD presentation and does not prove a physical 4K display.",
+    "Native-grid equality and non-replicated subpixels do not certify enhanced geometry, postprocessing or text fidelity.",
+    "Dynamic scene buffers, total memory, sustained frame time and thermal behaviour remain open.",
+    "No complete-game, physical-controller, Linux/Windows, signed/notarized-package or campaign acceptance.",
+    "No commercial bytes are distributed. Normal cards and existing generated sources/objects remain unchanged."
+  ],
+  "independent_review": {
+    "agent": "m5_fcr_review",
+    "result": "approved",
+    "open_findings": 0,
+    "scope": "Independent source/PT/EN/evidence review,44private artifact digests, active runner/receipt and capture checks; reviewer reran Rust guard,C++ planner and repository checks. Approval limited to opt-in scale selection/resources/initialization, default1; >1 experimental and triangulated RTT quality failure remains open."
+  }
+}

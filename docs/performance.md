@@ -33,8 +33,38 @@ e ausência de estalos não demonstram equivalência de timing com o PS2.
 Escala interna multiplica o raster do GS; tamanho de janela e HiDPI tratam
 da apresentação. Registre os pixels efetivos, pois 4K de janela não prova
 4K interno. Os trechos medidos de GoW I/II produzem scanout de 512×448 em 1×;
-outros modos/cenas podem mudar esse tamanho. 2×/3× e o alvo 4K precisam de
-validação em jogo, memória GPU e desempenho sustentado próprios.
+outros modos/cenas podem mudar esse tamanho. Para esse scanout, as dimensões
+aritméticas são:
+
+| Escala | Raster |
+|---|---|
+| 1× | 512×448 |
+| 2× | 1024×896 |
+| 3× | 1536×1344 |
+| 6× | 3072×2688 |
+| 8× | 4096×3584 |
+
+4K UHD descreve uma saída de 3840×2160; multiplicadores não são resoluções
+fixas. Preserve a proporção original do jogo e registre raster, viewport e
+modo do monitor separadamente. O framebuffer maior também não cria detalhe
+ausente nas texturas originais.
+
+Use `run <jogo> --scale N` para substituir `graphics.resolution_scale` do
+manifest (padrão 1). O runner informa requested/effective após criar o device
+e os pipelines. O launcher exige confirmação compatível em escalas ampliadas;
+cards e AOT não são recriados ao alternar N. A inicialização de pipelines
+wgpu/Metal continua pertencendo ao início de cada processo.
+
+As escalas acima de 1× são experimentais: os dois jogos produziram capturas
+4096×3584 após load real em 8×, mas o diagnóstico de cópia de target por
+triângulos ainda apresenta erro nos subpixels. Essas capturas confirmam
+dimensões e integração; a aceitação de qualidade e FPS permanece aberta.
+
+Memória escala aproximadamente com N². Limites de API por recurso não
+garantem memória total disponível, FPS sustentado ou sincronismo de áudio.
+O teste de desenvolvimento `native_smoke.py --gpu --max-scale 8` amplia a
+cobertura sintética no dispositivo escolhido; o check padrão mantém seu
+escopo normal. [Evidência C26 e limites](evidence/internal-resolution.json).
 
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md) ·
 [Plano M5–M7](master-plan.md).

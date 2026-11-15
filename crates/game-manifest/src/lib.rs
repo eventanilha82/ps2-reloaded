@@ -89,8 +89,8 @@ impl Manifest {
             "Timing changes are not implemented"
         );
         ensure!(
-            manifest.graphics.resolution_scale == 1 && !manifest.graphics.widescreen,
-            "Graphics enhancements require gameplay validation first"
+            (1..=8).contains(&manifest.graphics.resolution_scale) && !manifest.graphics.widescreen,
+            "Internal scale must be 1..8; widescreen changes are not implemented"
         );
         for digest in &manifest.source.verified_sha256 {
             ensure!(
@@ -169,9 +169,25 @@ mod tests {
             Manifest::parse(&text.replace("preserve_timing = true", "preserve_timing = false"))
                 .is_err()
         );
-        assert!(
-            Manifest::parse(&text.replace("resolution_scale = 1", "resolution_scale = 2")).is_err()
-        );
+        for scale in [1, 2, 3, 4, 5, 6, 7, 8] {
+            assert!(
+                Manifest::parse(&text.replace(
+                    "resolution_scale = 1",
+                    &format!("resolution_scale = {scale}")
+                ))
+                .is_ok()
+            );
+        }
+        for scale in [0, 9, u32::MAX] {
+            assert!(
+                Manifest::parse(&text.replace(
+                    "resolution_scale = 1",
+                    &format!("resolution_scale = {scale}")
+                ))
+                .is_err()
+            );
+        }
+        assert!(Manifest::parse(&text.replace("widescreen = false", "widescreen = true")).is_err());
         assert!(!valid_id("../gow2"));
     }
 }

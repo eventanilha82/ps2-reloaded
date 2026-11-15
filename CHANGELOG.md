@@ -33,4 +33,8 @@
 - **Preparação:** launcher release por padrão no bootstrap/script, com a
   mesma verificação integral de integridade e testes CLI em ambos os perfis.
 
+- **Resolução interna:** seleção experimental 1–8× no renderer existente,
+  limites do adapter e confirmação da escala efetiva; padrão 1× preservado.
+  Cópia de targets em resolução ampliada e desempenho sustentado ainda abertos.
+
 Estado por jogo e limitações: [compatibilidade](docs/compatibility.md).
