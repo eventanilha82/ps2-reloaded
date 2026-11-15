@@ -18,14 +18,16 @@ adaptações gerais auditadas. [Créditos e responsabilidades](docs/credits.md).
 | Gitleaks 8.30.1 | MIT | Scanner antes do push e na CI; [fonte](https://github.com/gitleaks/gitleaks/tree/v8.30.1) |
 | Crates Rust | Conforme cada pacote | Dependências diretas/transitivas fixadas em [Cargo.lock](Cargo.lock) |
 | ps2autotests — unknownbrackets e contribuidores | ISC | Observações publicadas de FCR, DIV.S e SQRT.S, usadas somente nos oráculos de teste; [revisão fixada](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [notice preservado](licenses/ps2autotests-ISC.txt) |
-| PCSX2 — PCSX2 Dev Team e contribuidores | GPL-3.0+ | Somente prova privada do GS/Metal 2.8.2: [fonte fixada](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [licença](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/COPYING.GPLv3). Não integrado aos runners ou ao pacote vigente. [Escopo](docs/evidence/gs-hardware-proof.json) |
+| PCSX2 — PCSX2 Dev Team e contribuidores | GPL-3.0-or-later | GS 2.8.2 reutilizado nas provas e base do componente experimental [native/gs_wgpu](native/gs_wgpu/README.md): [fonte fixada](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [termos preservados](native/gs_wgpu/COPYING.GPLv3), [proveniência](native/gs_wgpu/provenance.json). Não selecionado pelos runners ou pacote vigentes. [Escopo](docs/evidence/gs-wgpu-assessment.json) |
 
 [third_party/pins.toml](third_party/pins.toml) fixa as fontes/artefatos usados.
 O bootstrap obtém checkouts locais ignorados pelo Git; Cargo resolve o SDK
 pela revisão Git. Ferramentas permanecem locais ao workspace.
 
-A licença [MIT raiz](LICENSE) cobre nossas contribuições e não substitui os
-avisos/licenças dos componentes. O código IPU herdado mantém a exceção de
+A licença [MIT raiz](LICENSE) cobre nossas contribuições fora de componentes
+com licença específica. `native/gs_wgpu/`, incluindo nossas adaptações e
+fixtures desse componente, usa GPL-3.0-or-later. Os avisos/licenças dos
+componentes continuam aplicáveis. O código IPU herdado mantém a exceção de
 proveniência BSD identificada pelo próprio upstream. Os textos preservados
 em `licenses/` conservam autoria, condições e avisos.
 

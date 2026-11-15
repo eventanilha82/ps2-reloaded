@@ -19,6 +19,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `games/` | Experimental title configuration; recognition does not certify compatibility |
 | `patches/` | Reproducible general runtime adaptations with exact preimages |
 | `native/` | Runtime/host C++ helpers and Objective-C++ AppKit bridge, copied through staging |
+| `native/gs_wgpu/` | Experimental GS component and synthetic fixtures; opt-in CMake library outside the current bootstrap |
 | `tests/` | Original fixtures, regressions and checks of actual reused behavior |
 | `third_party/pins.toml`, `Cargo.lock` | Pinned dependency revisions/artifacts |
 | `docs/`, `docs/en/`, `docs/evidence/` | PT/EN contracts and shared numerical evidence |

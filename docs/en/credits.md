@@ -39,16 +39,18 @@ the process through the CLI and SDK.
   of per-title results and limits.
 
 Adaptations are versioned under `patches/` and applied to private staging;
-the upstream checkout remains identifiable and clean. The renderer and
-recompilers remain the reused PS2 Web components. The
-[C1–C27 record](CONTRIBUTIONS.md) describes local changes, including the
+the upstream checkout remains identifiable and clean. In current runners, the renderer and recompilers remain the reused
+PS2 Web components. The
+[C1–C35 record](CONTRIBUTIONS.md) describes local changes, including the
 withdrawn experiment. These contributions have not been submitted upstream.
 
-A private architecture proof reuses **PCSX2 GS/Metal**, by the PCSX2 Dev Team
-and contributors, from version 2.8.2 (`GPL-3.0+`). This component was compiled
-in isolation; it is not part of current game runners or packages. The
-experimental host bridge is ours; GS, cache and Metal backend belong to PCSX2.
-[Scope and identities](../evidence/gs-hardware-proof.json).
+Experimental component [`native/gs_wgpu`](../../native/gs_wgpu/README.en.md)
+reuses **PCSX2 2.8.2 GS**, by the PCSX2 Dev Team and contributors. Frontend,
+cache, selectors and shaders are theirs; mapping the GS interface to wgpu
+and the host bridge are our adaptations, under GPL-3.0-or-later. The original
+Metal backend serves as an independent control. Current game runners and
+packages do not select this path. [Provenance](../../native/gs_wgpu/provenance.json)
+and [verified scope](../evidence/gs-wgpu-assessment.json).
 
 ## Development tools
 
@@ -73,7 +75,8 @@ Revisions/artifacts: [pins](../../third_party/pins.toml) and [Cargo.lock](../../
 On GitHub, `third_party/` contains the manifest; bootstrap obtains local
 checkouts. [Code map](development.md) · [Licenses](../../THIRD_PARTY.en.md).
 
-The root MIT license covers original project contributions. Component
+The root MIT license covers original contributions outside components with
+specific licenses; `native/gs_wgpu/` uses GPL-3.0-or-later. Component
 licenses/notices retain their authorship and remain applicable. The macOS
 candidate gathers notices for Rust crates resolved for ARM64; components
 obtained by bootstrap retain their licenses. Other binaries/platforms require

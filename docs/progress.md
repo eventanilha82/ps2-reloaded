@@ -10,8 +10,11 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | M7 | Preparação: ZIP CLI ARM64 com notices e integridade; assinatura de distribuição/notarização e Linux/Windows pendentes |
-| M6 | Prioridade: GS/Metal reutilizado do PCSX2; componente isolado ARM64 verificado em 1×/2×/4×. Integração AOT pendente; backend vigente wgpu |
+| M6 | GS/Metal reutilizado integrado experimentalmente ao AOT de GoW II; backend vigente wgpu. Aceite técnico da alternativa pendente |
 | Prova GS por hardware | PCSX2 2.8.2 sem CPU guest: 184.320 comparações de pixels, readback físico/nativo e freeze/defrost; sem jogo ou medição de FPS |
+| Prova GS + AOT | Fixtures: 65.319 verificações por escala em 1×/2×/4×; replay contínuo/retomado com estado inteiro igual. GoW II em 2×/4× observado pelo usuário; corte de áudio na troca de janelas e desempenho da correção permanecem abertos |
+| Avaliação GS + wgpu | 39 casos sintéticos/60.672 pixels conferidos no M4: pipelines GS, textura, blending, feedback ordenado, DATE por cópia e profundidade; três controles detectam cópia congelada. Backend completo, variantes, cenas e FPS pendentes |
+| Device GS + wgpu | Componente experimental em `native/gs_wgpu`: 2.148.059 verificações sem falhas no gate Metal, com AA1, expansão e PCRTC/entrelaçamento em 1×/2×/4×. Diferencial estrito HW/SW de pontos: 18 diferenças; jogos e FPS pendentes |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
@@ -35,15 +38,16 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Conectar o GS isolado à fila AOT, validar feedback/alpha/PCRTC e estados; medir GoW II em 1×/2×/4× com áudio e depois GoW I; ampliar M5 conforme a matriz |
+| Próximo fechamento | Automatizar GS/recursos, completar conversores/hazards/multipass e apresentação; integrar o componente ao AOT e validar cenas, desempenho e transições no host existente |
 
 ## Contratos vigentes
 
 - GoW I e II compartilham PS2 Web Recomp → wgpu → Metal. Fontes AOT,
   receipts e saves são próprios de cada título; refresh preserva persistência.
-- O proprietário autorizou priorizar a prova GS/Metal do PCSX2 e substituir
-  o backend se seus critérios passarem. A prova isolada não altera os runners
-  vigentes nem aprova ainda a integração ou o desempenho dos jogos.
+- A direção priorizada é reutilizar o GS do PCSX2 sobre wgpu e o host de
+  janela/áudio existente, mantendo macOS/Windows/Linux como alvos. O componente
+  experimental conserva a execução AOT como fronteira de integração;
+  os runners vigentes são preservados até o aceite de jogos e desempenho.
 - C18 mantém apresentação sincronizada. C19 publica EOF ao fim do produtor
   e torna o último PCM visível antes da drenagem.
 - C20 sinaliza disponibilidade pelo AppKit e evita novas aquisições quando
@@ -57,6 +61,8 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [prova isolada GS/Metal](evidence/gs-hardware-proof.json),
+[prova experimental GS + AOT](evidence/gs-aot-proof.json),
+[avaliação GS + wgpu](evidence/gs-wgpu-assessment.json),
 [EE/FPU/memória independente](evidence/ee-differential.json),
 [controle FPU C22](evidence/fpu-control.json),
 [divisão EE C23](evidence/fpu-div.json),

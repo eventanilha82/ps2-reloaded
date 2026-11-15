@@ -4,9 +4,10 @@
 
 ## Unreleased
 
-- **GS architecture:** private proof with isolated PCSX2 2.8.2 GS/Metal on
-  ARM64, pixels and state checked at 1×/2×/4×. AOT integration and in-game FPS
-  pending; the current backend remains wgpu.
+- **Experimental GS:** `native/gs_wgpu` reuses PCSX2 GS over wgpu graphics
+  pipelines, with AA1/depth, PCRTC and interlace compared to Metal. Code,
+  fixtures and provenance have a GPL-3.0-or-later component license.
+  Bootstrap, AOT integration, games and FPS on this backend remain pending.
 - **Rendered-source filtering:** field provenance selects the physical source
   grid for eligible upscaled bilinear samples. Feedback and native paths
   retain existing sampling; v7 states persist classification and read v6.

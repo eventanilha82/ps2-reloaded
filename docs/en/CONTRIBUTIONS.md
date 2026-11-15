@@ -184,3 +184,18 @@ Status: regressions, independent review, integration and replays verified.
 Compare reference scenes and resolve cost before upstream submission:
 the GoW II 2× segment measured 47.9/47.8 FPS with audio failures on C34.
 Nothing has been submitted upstream.
+
+## C35 — Draft for PCSX2
+
+Proposed target: review point-expansion conventions and feedback-copy bounds
+in GS backends using `multidraw_fb_copy`. An experimental wgpu backend reuses
+GS 2.8.2 frontend, cache, selectors and shaders. Centering expanded quads
+aligns them with Metal hardware-point positions. Feedback copies must cover
+the AA1 edge in native-pixel units, including upscaling; one physical pixel
+of padding is insufficient. GPU DS snapshots can preserve previous depth.
+
+Status: **needs game and upstream-backend verification**. The synthetic Metal
+gate passes; the strict HW/SW point differential retains 18 differences.
+This does not establish a PS2 hardware defect or approve a patch for all
+backends. [Code/provenance](../../native/gs_wgpu/README.en.md) and
+[controls and limits](../evidence/gs-wgpu-assessment.json). Nothing sent externally.

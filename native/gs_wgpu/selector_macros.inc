@@ -1,0 +1,83 @@
+// SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
+// SPDX-License-Identifier: GPL-3.0+
+// Selector-to-define mappings copied mechanically from pinned GSDeviceVK.cpp.
+static std::string vertex_prefix(GSHWDrawConfig::VSSelector sel) {
+    std::ostringstream ss;
+    ss << "#version 450\n#define VERTEX_SHADER 1\n#define DISABLE_TEXTURE_BARRIER 1\n";
+    auto AddMacro=[](std::ostringstream& output,const char* key,auto value){output << "#define " << key << " " << unsigned(value) << "\n";};
+    AddMacro(ss, "VS_TME", sel.tme);
+    AddMacro(ss, "VS_FST", sel.fst);
+    AddMacro(ss, "VS_IIP", sel.iip);
+    AddMacro(ss, "VS_POINT_SIZE", sel.point_size);
+    AddMacro(ss, "VS_EXPAND", static_cast<int>(sel.expand));
+    AddMacro(ss, "VS_PROVOKING_VERTEX_LAST", 0);
+    return ss.str();
+}
+static std::string fragment_prefix(const GSHWDrawConfig::PSSelector& sel) {
+    std::ostringstream ss;
+    ss << "#version 450\n#define FRAGMENT_SHADER 1\n#define DISABLE_TEXTURE_BARRIER 1\n";
+    auto AddMacro=[](std::ostringstream& output,const char* key,auto value){output << "#define " << key << " " << unsigned(value) << "\n";};
+    AddMacro(ss, "PS_FST", sel.fst);
+    AddMacro(ss, "PS_WMS", sel.wms);
+    AddMacro(ss, "PS_WMT", sel.wmt);
+    AddMacro(ss, "PS_ADJS", sel.adjs);
+    AddMacro(ss, "PS_ADJT", sel.adjt);
+    AddMacro(ss, "PS_AEM_FMT", sel.aem_fmt);
+    AddMacro(ss, "PS_PAL_FMT", sel.pal_fmt);
+    AddMacro(ss, "PS_DST_FMT", sel.dst_fmt);
+    AddMacro(ss, "PS_DEPTH_FMT", sel.depth_fmt);
+    AddMacro(ss, "PS_CHANNEL_FETCH", sel.channel);
+    AddMacro(ss, "PS_URBAN_CHAOS_HLE", sel.urban_chaos_hle);
+    AddMacro(ss, "PS_TALES_OF_ABYSS_HLE", sel.tales_of_abyss_hle);
+    AddMacro(ss, "PS_AEM", sel.aem);
+    AddMacro(ss, "PS_TFX", sel.tfx);
+    AddMacro(ss, "PS_TCC", sel.tcc);
+    AddMacro(ss, "PS_ATST", static_cast<u32>(sel.atst));
+    AddMacro(ss, "PS_AFAIL", static_cast<u32>(sel.afail));
+    AddMacro(ss, "PS_FOG", sel.fog);
+    AddMacro(ss, "PS_BLEND_HW", sel.blend_hw);
+    AddMacro(ss, "PS_A_MASKED", sel.a_masked);
+    AddMacro(ss, "PS_FBA", sel.fba);
+    AddMacro(ss, "PS_LTF", sel.ltf);
+    AddMacro(ss, "PS_AUTOMATIC_LOD", sel.automatic_lod);
+    AddMacro(ss, "PS_MANUAL_LOD", sel.manual_lod);
+    AddMacro(ss, "PS_COLCLIP", sel.colclip);
+    AddMacro(ss, "PS_DATE", sel.date);
+    AddMacro(ss, "PS_TCOFFSETHACK", sel.tcoffsethack);
+    AddMacro(ss, "PS_REGION_RECT", sel.region_rect);
+    AddMacro(ss, "PS_BLEND_A", sel.blend_a);
+    AddMacro(ss, "PS_BLEND_B", sel.blend_b);
+    AddMacro(ss, "PS_BLEND_C", sel.blend_c);
+    AddMacro(ss, "PS_BLEND_D", sel.blend_d);
+    AddMacro(ss, "PS_BLEND_MIX", sel.blend_mix);
+    AddMacro(ss, "PS_ROUND_INV", sel.round_inv);
+    AddMacro(ss, "PS_FIXED_ONE_A", sel.fixed_one_a);
+    AddMacro(ss, "PS_IIP", sel.iip);
+    AddMacro(ss, "PS_SHUFFLE", sel.shuffle);
+    AddMacro(ss, "PS_SHUFFLE_SAME", sel.shuffle_same);
+    AddMacro(ss, "PS_PROCESS_BA", sel.process_ba);
+    AddMacro(ss, "PS_PROCESS_RG", sel.process_rg);
+    AddMacro(ss, "PS_SHUFFLE_ACROSS", sel.shuffle_across);
+    AddMacro(ss, "PS_READ16_SRC", sel.real16src);
+    AddMacro(ss, "PS_WRITE_RG", sel.write_rg);
+    AddMacro(ss, "PS_FBMASK", sel.fbmask);
+    AddMacro(ss, "PS_COLCLIP_HW", sel.colclip_hw);
+    AddMacro(ss, "PS_RTA_CORRECTION", sel.rta_correction);
+    AddMacro(ss, "PS_RTA_SRC_CORRECTION", sel.rta_source_correction);
+    AddMacro(ss, "PS_DITHER", sel.dither);
+    AddMacro(ss, "PS_DITHER_ADJUST", sel.dither_adjust);
+    AddMacro(ss, "PS_ZCLAMP", sel.zclamp);
+    AddMacro(ss, "PS_ZFLOOR", sel.zfloor);
+    AddMacro(ss, "PS_PABE", sel.pabe);
+    AddMacro(ss, "PS_SCANMSK", sel.scanmsk);
+    AddMacro(ss, "PS_TEX_IS_FB", sel.tex_is_fb);
+    AddMacro(ss, "PS_NO_COLOR", sel.no_color);
+    AddMacro(ss, "PS_NO_COLOR1", sel.no_color1);
+    AddMacro(ss, "PS_ZTST", sel.ztst);
+    AddMacro(ss, "PS_AA1", static_cast<u32>(sel.aa1));
+    AddMacro(ss, "PS_ABE", sel.abe);
+    AddMacro(ss, "PS_ANISOTROPIC_FILTERING", sel.sw_aniso);
+    AddMacro(ss, "PS_ROV_COLOR", sel.rov_color);
+    AddMacro(ss, "PS_ROV_DEPTH", static_cast<u32>(sel.rov_depth));
+    return ss.str();
+}

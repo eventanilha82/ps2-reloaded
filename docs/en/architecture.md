@@ -91,22 +91,58 @@ algorithm into rasterization by the GPU's dedicated raster units.
 
 The priority is to assess reusing PCSX2's hardware GS before investing in
 further compute micro-optimizations. The implemented path remains PS2 Web
-Recomp → wgpu → Metal; the alternative is not integrated.
-On November 15, 2026, the owner authorized this proof and a backend replacement
-conditional on technical acceptance. EE/VU AOT execution must be preserved.
+Recomp → wgpu → Metal; the alternative is integrated only in the private
+GoW II prototype, without promotion to the normal path.
+On November 15, 2026, the owner prioritized this proof while preserving EE/VU
+AOT. The prioritized direction retains wgpu as a portable graphics API for
+the reused GS and uses the existing window/audio host. Product adoption still
+requires integration gates; macOS/Windows/Linux remain targets.
 
 wgpu also offers graphics pipelines with hardware rasterization. The measured
 cost of the current compute renderer does not establish an API limit or rule
 out 4×. Reusing GS and its Metal backend requires an integration bridge;
 keeping wgpu with the same GS would require implementing and maintaining
-another device backend. That additional implementation is not this proof's
-priority.
+another device backend. It must preserve the GS frontend and validate
+feedback, shaders, performance and window transitions before adoption.
 
 | Alternative | Benefit | Work and boundary |
 |---|---|---|
 | Existing compute GS | Preserves current integration, states and wgpu backend | C34 showed 47.9/47.8 FPS in one GoW II segment at 2×; no evidence of parity at 4× |
-| Reuse PCSX2 hardware GS | Reuses graphics rasterization, target caching and specialized pipelines | Requires component isolation, an adapter, and state/synchronization/presentation validation; FPS unmeasured in this integration |
-| PCSX2 GS with a new wgpu backend | Would preserve a portable graphics API with hardware rasterization | Requires a backend implementation and operation validation; neither implemented nor measured |
+| Reuse PCSX2 hardware GS | Reuses graphics rasterization, target caching and specialized pipelines | GoW II prototype ran at 2×/4×; transition audio/presentation, comparable performance, fidelity and packaging remain open |
+| PCSX2 GS with a new wgpu backend | Would preserve a portable graphics API, hardware rasterization and the existing host | Partial device with GS frontend/FIFO comparisons on M4; complete implementation, scenes, FPS and other platforms pending |
+
+Experimental component [`native/gs_wgpu`](../../native/gs_wgpu/README.en.md)
+implements `GSDevice` over the **pinned wgpu-native 29.0.1.1**. `GSState`,
+`GSRendererHW`, the cache, selectors and shaders are reused. The host supplies
+instance/device handles; the component retains them without creating another
+window, surface, adapter selection or audio output. The device must enable
+`Depth32FloatStencil8` and `DualSourceBlending`.
+
+The original GS Vulkan shaders retain their calculations. Adaptation makes
+varyings explicit, splits image/sampler bindings, remaps constants and adjusts
+viewport conventions. Expanded point quads are centered on hardware-point
+positions. Hashes and transformations are in the
+[component manifest](../../native/gs_wgpu/provenance.json).
+
+Feedback follows `multidraw_fb_copy`: GPU snapshots and copies between
+`drawlist` groups in original order. Upscaled AA1 copy bounds cover the
+expanded edge in native-pixel units. Depth uses GPU DS snapshots and a
+depth-aspect sampling view; DS -> R32F readback also stays on GPU until the
+requested download. Uploads order previously encoded work, clears remain
+pending until use, and completed downloads can be remapped.
+
+The synthetic matrix compares physical color and native color/Z FIFO against
+original Metal at 1×/2×/4×. It covers expansion, AA1, PCRTC composition and
+weave/bob/blend/MAD histories. The native triangle matches the SW rasterizer;
+the strict fractional-point HW/SW differential retains 18 differences. It
+remains a failure and also occurs with the original Metal device.
+
+GS/resource bootstrap, complete conversions/hazards, every physical depth
+phase, multipass, presentation and AOT integration remain open. EXTBUF/YUV
+has code without acceptance; initial interlace-history fields are also not
+accepted. No game performance has been measured on this backend. Window/audio
+require new tests after integration.
+[Measurements, controls and limits](../evidence/gs-wgpu-assessment.json).
 
 The candidate boundary is the GS queue consumer, after GIF packet ordering.
 EE/VU AOT, DMA/VIF, IOP, audio, input and cards remain in the current runtime.
@@ -140,9 +176,17 @@ packet per call; the bridge must respect that contract. Execution was headless
 and used no game AOT code.
 [Identities, method and limits](../evidence/gs-hardware-proof.json).
 
-The next criterion is integrating the AOT runtime queue, transfers and states.
+The next prototype connected this queue to GoW II AOT. Path1 uses the generic
+`Transfer<3>` streaming entry, matching MTGS and preserving fragments/multiple
+EOPs; paths2/3 keep independent entries. State adds initialized active read
+FIFO bytes to upstream freeze/defrost. Fixtures passed at 1×/2×/4×, and a
+continuous/resumed replay preserved the entire snapshot. Owner-observed
+2×/4× sessions had window-transition audio cuts: an in-flight Metal acquisition
+blocked GS and then the PCM producer. The asynchronous presentation candidate
+has not passed the performance gate. [Results and limits](../evidence/gs-aot-proof.json).
+
 Feedback/alpha/PCRTC, subpixels, presentation and gameplay with our own AOT
-require validation, followed by comparable 1×/2×/4× audio-enabled measurements.
+need broader validation, including comparable 1×/2×/4× audio-enabled measurements.
 The synthetic test does not close fidelity or sustained performance. Adoption
 depends on preserved behavior, improvement on the real path and independent
 review; owner authorization does not replace those criteria.

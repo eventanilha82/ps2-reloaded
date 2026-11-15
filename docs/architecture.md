@@ -94,21 +94,57 @@ algoritmo em rasterização pelas unidades dedicadas da GPU.
 
 A prioridade é avaliar o reaproveitamento do GS por hardware do PCSX2 antes
 de investir mais em otimizações pontuais do compute. A implementação vigente
-continua PS2 Web Recomp → wgpu → Metal; a alternativa ainda não está integrada.
-Em 15/11/2026, o proprietário autorizou essa prova e a substituição do backend
-condicionada à sua aprovação técnica. A execução EE/VU AOT deve ser preservada.
+continua PS2 Web Recomp → wgpu → Metal; a alternativa está integrada apenas
+no protótipo privado de GoW II, sem promoção ao caminho normal.
+Em 15/11/2026, o proprietário priorizou essa prova, preservando EE/VU AOT.
+A direção priorizada preserva wgpu como API gráfica portátil para o GS
+reutilizado e aproveita o host de janela/áudio existente. A adoção no produto
+exige os gates de integração; macOS/Windows/Linux continuam como alvos.
 
 wgpu também oferece pipelines gráficos com rasterização por hardware. O custo
 medido do compute atual não demonstra um limite da API nem impossibilidade de
 4×. Reutilizar o GS e seu backend Metal exige uma ponte de integração; manter
 wgpu com esse mesmo GS exigiria implementar e manter outro backend de device.
-Essa implementação adicional não é a prioridade da prova.
+Essa implementação adicional deve preservar o frontend GS e comprovar
+feedback, shaders, desempenho e transições de janela antes da adoção.
 
 | Alternativa | Benefício | Trabalho e limite |
 |---|---|---|
 | Compute GS existente | Preserva a integração, estados e backend wgpu atuais | C34 apresentou 47,9/47,8 FPS em um trecho de GoW II em 2×; não há evidência de paridade em 4× |
-| Reutilizar GS por hardware do PCSX2 | Aproveita rasterização gráfica, cache de targets e pipelines especializados existentes | Exige isolar o componente, adaptar a interface e validar estados, sincronização e apresentação; FPS ainda não medido nesta integração |
-| GS do PCSX2 com novo backend wgpu | Preservaria uma API gráfica portátil usando rasterização por hardware | Exigiria implementar o backend e validar suas operações; não está implementado nem foi medido |
+| Reutilizar GS por hardware do PCSX2 | Aproveita rasterização gráfica, cache de targets e pipelines especializados existentes | Protótipo GoW II executado em 2×/4×; precisa fechar áudio/apresentação, desempenho comparável, fidelidade e empacotamento |
+| GS do PCSX2 com novo backend wgpu | Preservaria uma API gráfica portátil usando rasterização por hardware e o host atual | Device parcial com frontend GS e FIFO comparados no M4; implementação completa, cenas, FPS e demais plataformas pendentes |
+
+O componente experimental [`native/gs_wgpu`](../native/gs_wgpu/README.md)
+implementa a interface `GSDevice` sobre o **wgpu-native 29.0.1.1 fixado**.
+`GSState`, `GSRendererHW`, cache, seletores e shaders são reutilizados.
+O host fornece instance/device; o componente retém esses handles e não cria
+outra janela, superfície, seleção de adapter ou saída de áudio. O device
+precisa habilitar `Depth32FloatStencil8` e `DualSourceBlending`.
+
+Os shaders Vulkan do GS mantêm seus cálculos. A adaptação explicita varyings,
+separa textura/sampler, remapeia constantes e ajusta as convenções de viewport.
+Pontos expandidos são centralizados na posição do ponto de hardware. Os
+hashes e as transformações estão no [manifesto do componente](../native/gs_wgpu/provenance.json).
+
+Feedback segue `multidraw_fb_copy`: snapshots GPU e cópias entre grupos da
+`drawlist`, na ordem original. Em AA1 ampliado, a área copiada inclui a borda
+expandida em unidades de pixel nativo. A profundidade usa snapshots DS na GPU
+e uma view do aspecto depth para o shader; o readback DS → R32F também fica
+na GPU até o download solicitado. Uploads ordenam o trabalho já codificado,
+clears continuam pendentes até o uso e downloads podem ser remapeados.
+
+A matriz sintética compara cor física e FIFO nativo de cor/Z com o Metal
+original em 1×/2×/4×. Cobre expansão, AA1, composição PCRTC e históricos de
+weave/bob/blend/MAD. O triângulo nativo coincide com o rasterizador SW;
+o diferencial estrito de pontos fracionários HW/SW conserva 18 diferenças.
+Esse resultado continua reprovado e também ocorre com o Metal original.
+
+Ainda faltam bootstrap GS/recursos, conversores e hazards completos,
+profundidade física em todas as fases, multipass, apresentação e integração
+AOT. EXTBUF/YUV tem código sem aceite. Os primeiros campos do histórico de
+entrelaçamento também não estão aceitos. Não há medição de jogos nesse
+backend; janela/áudio exigem novos testes após a integração.
+[Medidas, controles e limites](evidence/gs-wgpu-assessment.json).
 
 O ponto de integração candidato é o consumidor da fila GS, após a ordenação
 dos pacotes GIF. EE/VU AOT, DMA/VIF, IOP, áudio, input e cards continuam no
@@ -143,9 +179,18 @@ esse contrato. A execução foi
 sem janela e não usou código AOT de jogos.
 [Identidades, método e limites](evidence/gs-hardware-proof.json).
 
-O próximo critério é integrar a fila do runtime AOT, suas transferências e
-estados. Feedback/alpha/PCRTC, subpixels, apresentação e gameplay com AOT
-próprio exigem validação, seguida de medições comparáveis em 1×/2×/4× com áudio.
+O protótipo seguinte conectou essa fila ao AOT de GoW II. O path1 usa a entrada
+genérica `Transfer<3>` de streaming, como o MTGS, preservando fragmentos e
+múltiplos EOP; paths2/3 mantêm suas entradas independentes. O estado acrescenta
+os bytes inicializados de um read FIFO ativo ao freeze/defrost original.
+Fixtures passaram em 1×/2×/4× e um replay contínuo/retomado preservou o snapshot
+inteiro. As sessões observadas em 2×/4× tiveram corte de áudio ao alternar
+janelas: a aquisição Metal já iniciada bloqueou o GS e, depois, o produtor PCM.
+A candidata de apresentação assíncrona ainda não passou pelo gate de desempenho.
+[Resultados e limites](evidence/gs-aot-proof.json).
+
+Feedback/alpha/PCRTC, subpixels, apresentação e gameplay com AOT próprio
+exigem ampliar a validação, com medições comparáveis em 1×/2×/4× e áudio.
 O teste sintético não fecha fidelidade ou desempenho sustentado. A adoção
 depende de comportamento preservado, ganho no caminho real e revisão
 independente; a autorização do proprietário não substitui esses critérios.

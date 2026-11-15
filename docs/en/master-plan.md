@@ -27,10 +27,11 @@ hardware or credentials keep the corresponding criterion pending.
 
 The current priority is the M6 graphics architecture assessment before
 further compute micro-optimizations. The candidate reuses PCSX2 hardware GS
-while preserving PS2 Web Recomp AOT execution; it is neither integrated nor
-measured in-game. The owner authorized prioritizing this proof and replacing
-the backend if its criteria pass. wgpu has not been established as a limit;
-the priority is reusing the established GS implementation.
+while preserving PS2 Web Recomp AOT execution. The GoW II prototype has run
+gameplay at 2×/4×; technical acceptance is pending. The prioritized direction
+is GS + wgpu over the existing window/audio host, retaining macOS/Windows/Linux
+as targets. The experimental component is in `native/gs_wgpu`; adoption
+requires game integration and measurements. No wgpu API limit has been established.
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
 Apple M4
 targets are 60 FPS at 2×/4× and about 50 FPS at 8× in the reference segment;
@@ -46,8 +47,11 @@ the game's original mode and projection; stretching the output does not qualify.
    extend RSQRT accuracy, other arithmetic flags and numerical
    boundaries; compare game EE/FPU/memory states, physics, collisions, AI,
    animation and timing independently.
-2. **M6:** connect isolated GS/Metal to AOT execution and complete adoption
-   criteria. The first component gate passed without starting a guest CPU:
+2. **M6:** assess the GS + wgpu backend, preserving the GS frontend and AOT
+   execution. Prove feedback/shaders, window-transition audio, comparable
+   performance and additional scenes/games before adopting the alternative.
+   [Integration and open gates](../evidence/gs-aot-proof.json).
+   The first component gate passed without starting a guest CPU:
    [pixels and state at 1×/2×/4×](../evidence/gs-hardware-proof.json).
    Profile CPU/GPU/VU/frame time on the final path without clock changes.
    C34 missed 2× 60 FPS in the measured GoW II segment, with audio failures;

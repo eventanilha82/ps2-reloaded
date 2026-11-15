@@ -20,6 +20,7 @@ antes de ampliar uma alegação de suporte.
 | `games/` | Configurações experimentais dos títulos; reconhecimento não certifica compatibilidade |
 | `patches/` | Adaptações gerais reproduzíveis do runtime, com preimages exatos |
 | `native/` | Helpers C++ do runtime/host e ponte Objective-C++ AppKit; copiados pelo staging |
+| `native/gs_wgpu/` | Componente GS experimental e fixtures sintéticas; biblioteca CMake opt-in, fora do bootstrap vigente |
 | `tests/` | Fixtures próprias, regressões e verificações do comportamento real reutilizado |
 | `third_party/pins.toml`, `Cargo.lock` | Revisões e artefatos de dependências fixados |
 | `docs/`, `docs/en/`, `docs/evidence/` | Contratos PT/EN e evidência numérica compartilhada |

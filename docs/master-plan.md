@@ -28,10 +28,12 @@ ausentes mantêm o critério correspondente pendente.
 
 A prioridade atual é avaliar a arquitetura gráfica da M6 antes de novas
 otimizações pontuais do compute. A alternativa em estudo reutiliza o GS por
-hardware do PCSX2 e preserva a execução AOT do PS2 Web Recomp; ainda não foi
-integrada nem medida em jogo. O proprietário autorizou priorizar a prova e
-substituir o backend se os critérios passarem. wgpu não foi demonstrado como
-um limite; a prioridade é reutilizar a implementação GS consolidada.
+hardware do PCSX2 e preserva a execução AOT do PS2 Web Recomp. O protótipo de
+GoW II já executou gameplay em 2×/4×; aceite técnico pendente. A direção
+priorizada é GS + wgpu sobre o host de janela/áudio existente, preservando
+macOS/Windows/Linux como alvos. O componente experimental já está em
+`native/gs_wgpu`; sua adoção exige integração e medições nos jogos.
+Nenhum limite da API wgpu foi estabelecido.
 [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 Os alvos
 no Apple M4 são 2×/4× a 60 FPS e 8× próximo de 50 FPS no trecho de referência;
@@ -48,8 +50,11 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    demais flags aritméticos e limites
    numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
    física, colisões, IA, animação e timing.
-2. **M6:** conectar o GS/Metal isolado à execução AOT e concluir os critérios
-   de adoção. O primeiro gate de componente passou sem iniciar CPU guest:
+2. **M6:** avaliar o backend GS + wgpu preservando o frontend GS e a execução
+   AOT. Provar feedback/shaders, áudio nas transições de janela, desempenho
+   comparável e demais cenas/jogos antes de adotar a alternativa.
+   [Integração e pendências](evidence/gs-aot-proof.json).
+   O primeiro gate de componente passou sem iniciar CPU guest:
    [pixels e estado em 1×/2×/4×](evidence/gs-hardware-proof.json).
    Medir CPU/GPU/VU e frame time no caminho final, mantendo clocks.
    C34 não atingiu 60 FPS em 2× no trecho de GoW II medido, com falhas de áudio;

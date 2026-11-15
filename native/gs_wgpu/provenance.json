@@ -1,0 +1,70 @@
+{
+  "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "license": "GPL-3.0-or-later",
+  "source_url": "https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "derived_mapping": {
+    "source": "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp",
+    "source_sha256": "c78018f4407569cd4b8c77dbee7aa966eec4780fe24ef88cce59382c99b4240e",
+    "result_sha256": "4208cef7186ae8a71e6621e339beb9ac9cb841553061ec61946688baf0bb10bd",
+    "adaptation": "Copy only AddMacro mappings; shader header, emitter and cache belong to new wgpu device; provoking_vertex_last=false reflects WebGPU first-vertex flat convention."
+  },
+  "shader_resources": {
+    "tfx": {
+      "source": "bin/resources/shaders/vulkan/tfx.glsl",
+      "upstream_sha256": "2c1ee01e2badc7a37d593d749f1dd85482ca773fc3fc47e0dae497e2f7ef4e2b",
+      "stages": [
+        {
+          "input_sha256": "2c1ee01e2badc7a37d593d749f1dd85482ca773fc3fc47e0dae497e2f7ef4e2b",
+          "output_sha256": "43c1e1e11ff9017176cae87ed399c9eb9bf9ee7e9c26b2c81aa587d5546ba93d",
+          "change": "Flatten VSOutput interface blocks into explicit varying locations; rename member access mechanically."
+        },
+        {
+          "input_sha256": "43c1e1e11ff9017176cae87ed399c9eb9bf9ee7e9c26b2c81aa587d5546ba93d",
+          "output_sha256": "d72c2acd42fdab8c991a504148b7346f6e402aade8530f4267f90cb61adc24bf",
+          "change": "Split sampled image and sampler bindings at set 1 bindings 0 and 8."
+        },
+        {
+          "input_sha256": "d72c2acd42fdab8c991a504148b7346f6e402aade8530f4267f90cb61adc24bf",
+          "output_sha256": "d634b868027f776cd9891408dcdc796b04a1590e3f8b39df43d419e86a0ac9d4",
+          "change": "Rebind the original 16 byte vertex constants at set 0 binding 4 and remove the conservative depth-less optimization qualifier."
+        }
+      ],
+      "upstream_shader_arithmetic_changed": false,
+      "API_boundary_adaptations": [
+        "Invert final clip-space Y for WebGPU.",
+        "Center expanded point quads on the upstream native point position.",
+        "Omit point-size output only for one-pixel native points. Wider points use VS expansion."
+      ]
+    },
+    "convert": {
+      "source": "bin/resources/shaders/vulkan/convert.glsl",
+      "input_sha256": "51bd9b2c785cc4dccb79dada660178bcb757dc5474ca85a1eb06fd0c34e154dd",
+      "output_sha256": "9c0884a9eb077d4d208825715c060b7f0b9c07c355138502da68d92667eddbb0",
+      "change": "Split the single combined sampler into texture binding0/sampler binding8; arithmetic and control flow unchanged. Clip Y converted once at vertex API boundary by caller."
+    },
+    "display": {
+      "merge": {
+        "input_sha256": "3c0eb665db06c289841829a6aa4716e46ce5ae8e08005a82ad4f3020bd8406e7",
+        "output_sha256": "102cc8299589771d15ccbe682e7cbc3e8b1fc882b74f70f0bd4e8cf95e63b328",
+        "edits": [
+          "Split sampled image and sampler at bindings 0 and 8.",
+          "Rebind original 16-byte push constants to uniform binding 9."
+        ],
+        "shader_arithmetic_changed": false
+      },
+      "interlace": {
+        "input_sha256": "af535e4b871b188957a7169ed883f6f8a209f0908e5b7aff17755605c8d07857",
+        "output_sha256": "0d69f2208ba05fb3c6367424e46e90e6d3455dd9be85c8278ef4f64b79266ac0",
+        "edits": [
+          "Split sampled image and sampler at bindings 0 and 8.",
+          "Rebind original 16-byte push constants to uniform binding 9."
+        ],
+        "shader_arithmetic_changed": false
+      }
+    }
+  },
+  "host_boundary": {
+    "device_selection": "Retain instance/device handles supplied by the embedding host. No adapter, window, surface or audio creation.",
+    "shader_staging": "Exact original/adapted hashes are recorded above. Automatic GS source/resource staging and product integration remain pending."
+  }
+}

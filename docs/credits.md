@@ -40,16 +40,19 @@ Rust coordena o processo por meio da CLI e do SDK.
   dos resultados e limites por título.
 
 As adaptações são versionadas em `patches/` e aplicadas a uma área privada;
-o checkout upstream permanece identificável e limpo. O renderer e os
-recompiladores continuam sendo os componentes PS2 Web reutilizados.
-O [registro C1–C27](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
+o checkout upstream permanece identificável e limpo. Nos runners vigentes, o renderer e os recompiladores continuam sendo os
+componentes PS2 Web reutilizados.
+O [registro C1–C35](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
 o experimento retirado. Essas contribuições ainda não foram enviadas ao upstream.
 
-A prova privada de arquitetura reutiliza o **GS/Metal do PCSX2**, do PCSX2
-Dev Team e contribuidores, na versão 2.8.2 (`GPL-3.0+`). Esse componente foi
-compilado isoladamente; não integra os runners ou o pacote atuais. A ponte
-experimental de host é nossa; GS, cache e backend Metal são do PCSX2.
-[Escopo e identidades](evidence/gs-hardware-proof.json).
+O componente experimental [`native/gs_wgpu`](../native/gs_wgpu/README.md)
+reutiliza o **GS do PCSX2 2.8.2**, do PCSX2 Dev Team e contribuidores.
+Frontend, cache, seletores e shaders são deles; o mapeamento da interface GS
+para wgpu e a ponte de host são nossas adaptações, sob GPL-3.0-or-later.
+O backend Metal original participa como controle independente. Esse caminho
+não é selecionado pelos runners ou pelo pacote vigentes.
+[Proveniência](../native/gs_wgpu/provenance.json) e
+[escopo verificado](evidence/gs-wgpu-assessment.json).
 
 ## Ferramentas de desenvolvimento
 
@@ -74,7 +77,8 @@ Revisões/artefatos: [pins](../third_party/pins.toml) e [Cargo.lock](../Cargo.lo
 No GitHub, `third_party/` contém o manifest; o bootstrap obtém os checkouts
 locais. [Mapa do código](development.md) · [Licenças](../THIRD_PARTY.md).
 
-A licença MIT raiz cobre as contribuições próprias. Os avisos e as licenças
+A licença MIT raiz cobre contribuições próprias fora dos componentes com
+licença específica; `native/gs_wgpu/` usa GPL-3.0-or-later. Os avisos e as licenças
 dos componentes preservam sua autoria e continuam aplicáveis. O candidato
 macOS reúne os notices das crates Rust resolvidas para ARM64; os componentes
 obtidos pelo bootstrap conservam suas licenças. Outros binários e plataformas

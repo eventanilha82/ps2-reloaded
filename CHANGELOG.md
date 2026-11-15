@@ -4,9 +4,10 @@
 
 ## Unreleased
 
-- **Arquitetura GS:** prova privada com GS/Metal do PCSX2 2.8.2 isolado em
-  ARM64, pixels e estado verificados em 1×/2×/4×. Integração AOT e FPS em jogo
-  pendentes; o backend vigente continua wgpu.
+- **GS experimental:** `native/gs_wgpu` reutiliza o GS do PCSX2 sobre pipelines
+  gráficos wgpu, com AA1/depth, PCRTC e entrelaçamento comparados ao Metal.
+  Código, fixtures e proveniência próprios sob GPL-3.0-or-later. Bootstrap,
+  integração AOT, jogos e FPS nesse backend permanecem pendentes.
 - **Integração:** CLI Rust com SDK fixado; GoW I e II na mesma base PS2 Web
   Recomp → wgpu → Metal, com builds AOT, receipts e saves separados.
 - **Gráficos:** AA1 geral, composição dos dois circuitos PCRTC, sampler com

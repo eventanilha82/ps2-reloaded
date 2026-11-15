@@ -10,9 +10,9 @@ contracts and verifiable general fixes.
 |---|---|
 | PS2 Web Recomp for GoW I and II | Reuses recompilers, runtime, scripts and native host. Improvements share one foundation; generated code, receipts and saves remain per game. |
 | Rust CLI with REA Launcher SDK | Reuses identity, filesystem, locks, paths and logs; the bridge supervises tools/processes through their existing interface. |
-| Keep C++/WGSL | EE/VU translation and rendering remain in the reused runtime. Rewriting them increases divergence without solving a measured need. |
+| Reuse runtimes and shaders | EE/VU translation remains in PS2 Web Recomp. The experimental GS reuses PCSX2 frontend, cache and shaders; our component maps its GPU interface without recreating GS decisions. |
 | wgpu-native → Metal on Mac | Uses the base's native backend and avoids macOS OpenGL limitations. API portability does not validate another platform. |
-| PCSX2 2.8.2 GS/Metal proof | Owner-authorized priority, preserving AOT. Isolated GS without a guest CPU passed GIF/Metal/readback and state checks at 1×/2×/4×. Integration, complete fidelity and in-game FPS remain open; no wgpu API limit has been established. [Evidence](../evidence/gs-hardware-proof.json). |
+| PCSX2 2.8.2 GS over wgpu | Reuses frontend, cache, selectors and shaders; `native/gs_wgpu` receives existing host resources. AA1, depth, PCRTC and interlace have finite Metal comparisons; the strict HW/SW point differential still fails. AOT, games, transition audio and performance remain open on this backend. Local adaptation C35: [mechanism and draft](CONTRIBUTIONS.md#c35--draft-for-pcsx2). [Evidence](../evidence/gs-wgpu-assessment.json). |
 | Hashed staging adaptations | Pinned, clean upstream; exact preimage/result checks. Dependency bumps require explicit reaudit. |
 | General mechanism fixes | AA1, PCRTC, sampling, audio and VSync do not identify games, screens, icons or coordinates. |
 | AppKit availability | Atomic window state controls new Metal acquisitions; GS/PCM continue during transitions and the SDL delegate retains its recovery. |

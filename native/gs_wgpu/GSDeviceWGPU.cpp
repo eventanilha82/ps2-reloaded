@@ -1,0 +1,909 @@
+// SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
+// SPDX-License-Identifier: GPL-3.0+
+// Utility quad/sampler mappings derive from pinned GSDeviceVK; wgpu interface is new.
+#include "GSDeviceWGPU.h"
+#include "common/ScopedGuard.h"
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <sstream>
+
+#include "selector_macros.inc"
+
+namespace {
+WGPUTextureFormat texture_format(GSTexture::Format format)
+{
+    switch (format) {
+    case GSTexture::Format::Color: return WGPUTextureFormat_RGBA8Unorm;
+    case GSTexture::Format::ColorHQ: return WGPUTextureFormat_RGB10A2Unorm;
+    case GSTexture::Format::ColorHDR: return WGPUTextureFormat_RGBA16Float;
+    case GSTexture::Format::DepthStencil: return WGPUTextureFormat_Depth32FloatStencil8;
+    case GSTexture::Format::DepthColor: return WGPUTextureFormat_R32Float;
+    case GSTexture::Format::UNorm8: return WGPUTextureFormat_R8Unorm;
+    case GSTexture::Format::UInt16: return WGPUTextureFormat_R16Uint;
+    case GSTexture::Format::UInt32: return WGPUTextureFormat_R32Uint;
+    case GSTexture::Format::PrimID: return WGPUTextureFormat_R32Float;
+    default: GSDeviceWGPU::Unsupported("texture format");
+    }
+}
+void check_rectangle(const GSVector4i& r, int width, int height)
+{
+    if (r.x < 0 || r.y < 0 || r.z <= r.x || r.w <= r.y || r.z > width || r.w > height)
+        throw std::runtime_error("GSDeviceWGPU rectangle outside texture");
+}
+WGPUBuffer make_buffer(GSDeviceWGPU& owner, const void* data, size_t bytes, WGPUBufferUsage usage)
+{
+    auto descriptor = WGPU_BUFFER_DESCRIPTOR_INIT;
+    descriptor.size = (bytes + 3) & ~size_t(3);
+    descriptor.usage = usage | WGPUBufferUsage_CopyDst;
+    auto result = wgpuDeviceCreateBuffer(owner.context.device, &descriptor);
+    if (data && descriptor.size == bytes) wgpuQueueWriteBuffer(owner.queue, result, 0, data, bytes);
+    else if (data) {
+        std::vector<u8> padded(descriptor.size);
+        std::memcpy(padded.data(), data, bytes);
+        wgpuQueueWriteBuffer(owner.queue, result, 0, padded.data(), padded.size());
+    }
+    return result;
+}
+WGPUShaderModule shader(GSDeviceWGPU& owner, const std::string& text, WGPUShaderStage stage)
+{
+    WGPUShaderSourceGLSL glsl{};
+    glsl.chain.sType = WGPUSType(WGPUSType_ShaderSourceGLSL);
+    glsl.stage = stage;
+    glsl.code = {text.data(), text.size()};
+    auto descriptor = WGPU_SHADER_MODULE_DESCRIPTOR_INIT;
+    descriptor.nextInChain = &glsl.chain;
+    return wgpuDeviceCreateShaderModule(owner.context.device, &descriptor);
+}
+void wait_map(GSDeviceWGPU& owner, gswgpu::AsyncResult<WGPUMapAsyncStatus>& result)
+{
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+    while (!result.done.load(std::memory_order_acquire)) {
+        if (std::chrono::steady_clock::now() > deadline) {
+            std::fputs("GSDeviceWGPU map deadline\n", stderr);
+            std::_Exit(3);
+        }
+        wgpuDevicePoll(owner.context.device, false, nullptr);
+        wgpuInstanceProcessEvents(owner.context.instance);
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+}
+}
+
+[[noreturn]] void GSDeviceWGPU::Unsupported(const char* operation)
+{
+    throw std::runtime_error(std::string("GSDeviceWGPU unimplemented: ") + operation);
+}
+void GSDeviceWGPU::Validate(const char* operation)
+{
+    const auto error = context.end_scope();
+    if (error.status != WGPUPopErrorScopeStatus_Success || error.type != WGPUErrorType_NoError)
+        throw std::runtime_error(std::string(operation) + ": " + error.message);
+}
+
+GSTextureWGPU::GSTextureWGPU(GSDeviceWGPU& device, Usage usage, int width, int height,
+                           int levels, Format format) : owner(device)
+{
+    if (width < 1 || height < 1 || levels < 1 || !ValidateUsageAndFormat(usage, format))
+        throw std::runtime_error("GSDeviceWGPU invalid texture dimensions or usage");
+    m_size = GSVector2i(width, height);
+    m_mipmap_levels = levels;
+    m_usage = usage;
+    m_format = format;
+    native_format = texture_format(format);
+    owner.context.begin_scope();
+    auto descriptor = WGPU_TEXTURE_DESCRIPTOR_INIT;
+    descriptor.size = {u32(width), u32(height), 1};
+    descriptor.mipLevelCount = levels;
+    descriptor.format = native_format;
+    descriptor.usage = WGPUTextureUsage_CopySrc | WGPUTextureUsage_CopyDst | WGPUTextureUsage_TextureBinding;
+    if (IsRenderTargetOrDepthStencil()) descriptor.usage |= WGPUTextureUsage_RenderAttachment;
+    texture = wgpuDeviceCreateTexture(owner.context.device, &descriptor);
+    view = wgpuTextureCreateView(texture, nullptr);
+    if (IsDepthStencil()) {
+        auto sampled = WGPU_TEXTURE_VIEW_DESCRIPTOR_INIT;
+        sampled.aspect = WGPUTextureAspect_DepthOnly;
+        sampled.format = WGPUTextureFormat_Depth32Float;
+        sample_view = wgpuTextureCreateView(texture, &sampled);
+    } else {
+        sample_view = view;
+        wgpuTextureViewAddRef(sample_view);
+    }
+    owner.Validate("create GS texture");
+}
+GSTextureWGPU::~GSTextureWGPU()
+{
+    if (sample_view) wgpuTextureViewRelease(sample_view);
+    if (view) wgpuTextureViewRelease(view);
+    if (texture) wgpuTextureRelease(texture);
+}
+void GSTextureWGPU::CommitClear()
+{
+    if (m_state != State::Cleared) return;
+    if (!IsRenderTargetOrDepthStencil()) GSDeviceWGPU::Unsupported("clear sampled-only texture");
+    owner.context.begin_scope();
+    auto descriptor = WGPU_RENDER_PASS_DESCRIPTOR_INIT;
+    auto color = WGPU_RENDER_PASS_COLOR_ATTACHMENT_INIT;
+    auto depth = WGPU_RENDER_PASS_DEPTH_STENCIL_ATTACHMENT_INIT;
+    if (IsDepthStencil()) {
+        depth.view = view;
+        depth.depthLoadOp = WGPULoadOp_Clear;
+        depth.depthStoreOp = WGPUStoreOp_Store;
+        depth.depthClearValue = GetClearDepth();
+        depth.stencilLoadOp = WGPULoadOp_Clear;
+        depth.stencilStoreOp = WGPUStoreOp_Store;
+        depth.stencilClearValue = 0;
+        descriptor.depthStencilAttachment = &depth;
+    } else {
+        const GSVector4 value = GetClearForFormat();
+        color.view = view;
+        color.loadOp = WGPULoadOp_Clear;
+        color.storeOp = WGPUStoreOp_Store;
+        color.clearValue = {value.x, value.y, value.z, value.w};
+        descriptor.colorAttachmentCount = 1;
+        descriptor.colorAttachments = &color;
+    }
+    auto pass = wgpuCommandEncoderBeginRenderPass(owner.Encoder(), &descriptor);
+    wgpuRenderPassEncoderEnd(pass);
+    wgpuRenderPassEncoderRelease(pass);
+    owner.Validate("commit lazy GS clear");
+    m_state = State::Dirty;
+}
+bool GSTextureWGPU::Update(const GSVector4i& rectangle, const void* data, int pitch, int level)
+{
+    if (level < 0 || level >= m_mipmap_levels || !data) return false;
+    check_rectangle(rectangle, std::max(1, m_size.x >> level), std::max(1, m_size.y >> level));
+    if (IsDepthStencil()) GSDeviceWGPU::Unsupported("depth texture upload");
+    const unsigned row_bytes = CalcUploadPitch(rectangle.width());
+    if (pitch < int(row_bytes)) return false;
+    const bool complete = level == 0 && rectangle.eq(GetRect());
+    if (!complete) CommitClear();
+    // Queue writes must not overtake earlier draws which read or write this texture.
+    owner.Flush();
+    owner.context.begin_scope();
+    auto destination = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
+    destination.texture = texture;
+    destination.mipLevel = level;
+    destination.origin = {u32(rectangle.x), u32(rectangle.y), 0};
+    auto layout = WGPU_TEXEL_COPY_BUFFER_LAYOUT_INIT;
+    layout.bytesPerRow = pitch;
+    layout.rowsPerImage = rectangle.height();
+    const WGPUExtent3D size{u32(rectangle.width()), u32(rectangle.height()), 1};
+    wgpuQueueWriteTexture(owner.queue, &destination, data,
+                         size_t(pitch) * (rectangle.height() - 1) + row_bytes, &layout, &size);
+    owner.Validate("upload GS texture");
+    m_state = State::Dirty;
+    return true;
+}
+bool GSTextureWGPU::Map(GSMap& result, const GSVector4i* rectangle, int level)
+{
+    if (mapped || level < 0 || level >= m_mipmap_levels) return false;
+    mapped_rectangle = rectangle ? *rectangle : GSVector4i(0, 0, std::max(1, m_size.x >> level), std::max(1, m_size.y >> level));
+    check_rectangle(mapped_rectangle, std::max(1, m_size.x >> level), std::max(1, m_size.y >> level));
+    const unsigned pitch = CalcUploadPitch(mapped_rectangle.width());
+    upload.resize(size_t(pitch) * mapped_rectangle.height());
+    result = {upload.data(), int(pitch)};
+    mapped_layer = level;
+    mapped = true;
+    return true;
+}
+void GSTextureWGPU::Unmap()
+{
+    if (!mapped) return;
+    mapped = false;
+    if (!Update(mapped_rectangle, upload.data(), CalcUploadPitch(mapped_rectangle.width()), mapped_layer))
+        throw std::runtime_error("GSDeviceWGPU mapped upload failed");
+}
+void GSTextureWGPU::GenerateMipmap() { GSDeviceWGPU::Unsupported("mipmap generation"); }
+
+GSDeviceWGPU::GSDeviceWGPU(gswgpu::Context& ctx, RenderAPI api, std::string source, std::string convert,
+                         std::string merge, std::string interlace)
+    : context(ctx), render_api(api), tfx_source(std::move(source)), convert_source(std::move(convert)),
+      merge_source(std::move(merge)), interlace_source(std::move(interlace)) {}
+GSDeviceWGPU::~GSDeviceWGPU()
+{
+    try { Destroy(); }
+    catch (const std::exception& error) { std::fprintf(stderr, "GSDeviceWGPU destroy: %s\n", error.what()); std::abort(); }
+}
+bool GSDeviceWGPU::Create(GSVSyncMode mode, bool throttle)
+{
+    if (queue) throw std::runtime_error("GSDeviceWGPU already created");
+    if (!wgpuDeviceHasFeature(context.device, WGPUFeatureName_Depth32FloatStencil8))
+        throw std::runtime_error("GSDeviceWGPU requires Depth32FloatStencil8");
+    if (!wgpuDeviceHasFeature(context.device, WGPUFeatureName_DualSourceBlending))
+        throw std::runtime_error("GSDeviceWGPU requires DualSourceBlending");
+    if (!GSDevice::Create(mode, throttle) || !AcquireWindow(false)) return false;
+    m_name = "GSDeviceWGPU";
+    WGPULimits limits = WGPU_LIMITS_INIT;
+    if (wgpuDeviceGetLimits(context.device, &limits) != WGPUStatus_Success) return false;
+    m_max_texture_size = limits.maxTextureDimension2D;
+    m_features.multidraw_fb_copy = true;
+    m_features.vs_expand = true;
+    m_features.depth_feedback = true;
+    m_features.aa1 = GSConfig.HWAA1;
+    // Stencil/PrimID and presentation remain outside this implementation phase.
+    expansion_indices.resize(EXPAND_BUFFER_SIZE / sizeof(u16));
+    GenerateExpansionIndexBuffer(expansion_indices.data());
+    queue = wgpuDeviceGetQueue(context.device);
+    context.begin_scope();
+    WGPUBindGroupLayoutEntry uniforms[5] = {WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT,
+        WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT};
+    for (unsigned i = 0; i < 2; i++) {
+        uniforms[i].binding = i;
+        uniforms[i].visibility = i ? WGPUShaderStage_Fragment : WGPUShaderStage_Vertex;
+        uniforms[i].buffer.type = WGPUBufferBindingType_Uniform;
+        uniforms[i].buffer.minBindingSize = i ? sizeof(GSHWDrawConfig::PSConstantBuffer) : sizeof(GSHWDrawConfig::VSConstantBuffer);
+    }
+    auto descriptor = WGPU_BIND_GROUP_LAYOUT_DESCRIPTOR_INIT;
+    for (unsigned i = 2; i < 5; i++) {
+        uniforms[i].binding = i; uniforms[i].visibility = WGPUShaderStage_Vertex;
+        uniforms[i].buffer.type = i == 4 ? WGPUBufferBindingType_Uniform : WGPUBufferBindingType_ReadOnlyStorage;
+        uniforms[i].buffer.minBindingSize = i == 4 ? sizeof(GSHWDrawConfig::VSPushConstants) : (i == 2 ? sizeof(GSVertex) : sizeof(u32));
+    }
+    descriptor.entryCount = 5;
+    descriptor.entries = uniforms;
+    constants_layout = wgpuDeviceCreateBindGroupLayout(context.device, &descriptor);
+    WGPUBindGroupLayoutEntry textures[5] = {WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT,
+        WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT};
+    for (unsigned i = 0; i < 2; i++) {
+        textures[i].binding = i ? 2 : 0;
+        textures[i].visibility = WGPUShaderStage_Fragment;
+        textures[i].texture.sampleType = WGPUTextureSampleType_Float;
+        textures[i].texture.viewDimension = WGPUTextureViewDimension_2D;
+    }
+    textures[2].binding = 8;
+    textures[2].visibility = WGPUShaderStage_Fragment;
+    textures[2].sampler.type = WGPUSamplerBindingType_Filtering;
+    for (unsigned i = 3; i < 5; i++) {
+        textures[i].binding = i == 3 ? 4 : 1; textures[i].visibility = WGPUShaderStage_Fragment;
+        textures[i].texture.sampleType = i == 3 ? WGPUTextureSampleType_UnfilterableFloat : WGPUTextureSampleType_Float;
+        textures[i].texture.viewDimension = WGPUTextureViewDimension_2D;
+    }
+    descriptor.entryCount = 5;
+    descriptor.entries = textures;
+    textures_layout = wgpuDeviceCreateBindGroupLayout(context.device, &descriptor);
+    const WGPUBindGroupLayout layouts[] = {constants_layout, textures_layout};
+    auto pipeline = WGPU_PIPELINE_LAYOUT_DESCRIPTOR_INIT;
+    pipeline.bindGroupLayoutCount = 2;
+    pipeline.bindGroupLayouts = layouts;
+    pipeline_layout = wgpuDeviceCreatePipelineLayout(context.device, &pipeline);
+    Validate("create GS binding layouts");
+    dummy = std::make_unique<GSTextureWGPU>(*this, GSTexture::Texture, 1, 1, 1, GSTexture::Format::Color);
+    const u32 zero = 0;
+    dummy->Update(GSVector4i(0, 0, 1, 1), &zero, 4, 0);
+    dummy_depth = std::make_unique<GSTextureWGPU>(*this, GSTexture::Texture, 1, 1, 1, GSTexture::Format::DepthColor);
+    dummy_depth->Update(GSVector4i(0, 0, 1, 1), &zero, 4, 0);
+    return true;
+}
+void GSDeviceWGPU::Destroy()
+{
+    if (!queue) return;
+    Flush();
+    Wait();
+    GSDevice::Destroy();
+    dummy.reset();
+    dummy_depth.reset();
+    expansion_indices.clear();
+    for (const auto& [key, pipeline] : pipelines) wgpuRenderPipelineRelease(pipeline);
+    pipelines.clear();
+    if (pipeline_layout) wgpuPipelineLayoutRelease(pipeline_layout);
+    if (textures_layout) wgpuBindGroupLayoutRelease(textures_layout);
+    if (constants_layout) wgpuBindGroupLayoutRelease(constants_layout);
+    pipeline_layout = nullptr;
+    textures_layout = constants_layout = nullptr;
+    wgpuQueueRelease(queue);
+    queue = nullptr;
+}
+WGPUCommandEncoder GSDeviceWGPU::Encoder()
+{
+    if (!encoder) encoder = wgpuDeviceCreateCommandEncoder(context.device, nullptr);
+    return encoder;
+}
+void GSDeviceWGPU::Flush()
+{
+    if (!encoder) return;
+    context.begin_scope();
+    auto commands = wgpuCommandEncoderFinish(encoder, nullptr);
+    wgpuCommandEncoderRelease(encoder);
+    encoder = nullptr;
+    wgpuQueueSubmit(queue, 1, &commands);
+    wgpuCommandBufferRelease(commands);
+    Validate("submit GS commands");
+}
+void GSDeviceWGPU::Wait()
+{
+    Flush();
+    gswgpu::AsyncResult<WGPUQueueWorkDoneStatus> result;
+    auto callback = WGPU_QUEUE_WORK_DONE_CALLBACK_INFO_INIT;
+    callback.mode = WGPUCallbackMode_AllowSpontaneous;
+    callback.userdata1 = &result;
+    callback.callback = [](WGPUQueueWorkDoneStatus status, WGPUStringView, void* output, void*) {
+        auto& result = *static_cast<gswgpu::AsyncResult<WGPUQueueWorkDoneStatus>*>(output);
+        result.value = status;
+        result.done.store(true, std::memory_order_release);
+    };
+    wgpuQueueOnSubmittedWorkDone(queue, callback);
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+    while (!result.done.load(std::memory_order_acquire)) {
+        if (std::chrono::steady_clock::now() > deadline) { std::fputs("GS queue deadline\n", stderr); std::_Exit(3); }
+        wgpuDevicePoll(context.device, false, nullptr);
+        wgpuInstanceProcessEvents(context.instance);
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    if (result.value != WGPUQueueWorkDoneStatus_Success) throw std::runtime_error("GS queue completion failed");
+}
+void GSDeviceWGPU::SetVSyncMode(GSVSyncMode mode, bool throttle)
+{
+    m_vsync_mode = mode;
+    m_allow_present_throttle = throttle;
+}
+void GSDeviceWGPU::ResizeWindow(u32 width, u32 height, float scale)
+{
+    m_window_info.surface_width = width;
+    m_window_info.surface_height = height;
+    m_window_info.surface_scale = scale;
+}
+GSDevice::PresentResult GSDeviceWGPU::BeginPresent(bool)
+{
+    Flush();
+    return PresentResult::FrameSkipped; // Explicitly headless until host surface integration.
+}
+GSTexture* GSDeviceWGPU::CreateSurface(GSTexture::Usage usage, int width, int height, int levels, GSTexture::Format format)
+{
+    return new GSTextureWGPU(*this, usage, width, height, levels, format);
+}
+void GSDeviceWGPU::CopyRect(GSTexture* source, GSTexture* destination,
+                          const GSVector4i& r, u32 x, u32 y)
+{
+    auto& src = *static_cast<GSTextureWGPU*>(source);
+    auto& dst = *static_cast<GSTextureWGPU*>(destination);
+    check_rectangle(r, src.GetWidth(), src.GetHeight());
+    const GSVector4i drc(x, y, x + r.width(), y + r.height());
+    check_rectangle(drc, dst.GetWidth(), dst.GetHeight());
+    const bool depth_transfer = src.IsDepthStencil() && dst.GetFormat() == GSTexture::Format::DepthColor;
+    if (depth_transfer) {
+        src.CommitClear();
+        if (!drc.eq(dst.GetRect())) dst.CommitClear();
+        // Reinterpret the same f32 depth bytes with GPU copy operations only.
+        // This supplies the upstream sampled-depth shader without a CPU round trip.
+        context.begin_scope();
+        const u32 pitch = (u32(r.width()) * 4 + 255) & ~255u;
+        auto scratch = make_buffer(*this, nullptr, size_t(pitch) * r.height(), WGPUBufferUsage_CopySrc);
+        const ScopedGuard release([&] { wgpuBufferRelease(scratch); });
+        auto from = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
+        from.texture = src.texture; from.origin = {u32(r.x), u32(r.y), 0};
+        from.aspect = src.IsDepthStencil() ? WGPUTextureAspect_DepthOnly : WGPUTextureAspect_All;
+        auto bytes = WGPU_TEXEL_COPY_BUFFER_INFO_INIT;
+        bytes.buffer = scratch; bytes.layout.bytesPerRow = pitch; bytes.layout.rowsPerImage = r.height();
+        auto to = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
+        to.texture = dst.texture; to.origin = {x, y, 0};
+        to.aspect = dst.IsDepthStencil() ? WGPUTextureAspect_DepthOnly : WGPUTextureAspect_All;
+        const WGPUExtent3D size{u32(r.width()), u32(r.height()), 1};
+        wgpuCommandEncoderCopyTextureToBuffer(Encoder(), &from, &bytes, &size);
+        wgpuCommandEncoderCopyBufferToTexture(Encoder(), &bytes, &to, &size);
+        Validate("GPU depth/R32F byte transfer");
+        dst.MarkDirty();
+        return;
+    }
+    if (src.GetFormat() != dst.GetFormat()) Unsupported("copy format conversion");
+    if (src.IsDepthStencil() && (!r.eq(src.GetRect()) || !drc.eq(dst.GetRect())))
+        Unsupported("partial native depth/stencil copy");
+    const bool complete = r.eq(src.GetRect()) && drc.eq(dst.GetRect());
+    // Upstream's helper only propagates a pending clear into renderable destinations.
+    // A dirty source or sampled-only feedback copy must perform the physical copy.
+    if (src.GetState() == GSTexture::State::Cleared && dst.IsRenderTargetOrDepthStencil() &&
+        ProcessClearsBeforeCopy(source, destination, complete)) return;
+    src.CommitClear();
+    if (!drc.eq(dst.GetRect())) dst.CommitClear();
+    if (&src == &dst) {
+        GSTextureWGPU snapshot(*this, GSTexture::Texture, r.width(), r.height(), 1, src.GetFormat());
+        CopyRect(&src, &snapshot, r, 0, 0);
+        CopyRect(&snapshot, &dst, snapshot.GetRect(), x, y);
+        return;
+    }
+    context.begin_scope();
+    auto from = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
+    from.texture = src.texture;
+    from.origin = {u32(r.x), u32(r.y), 0};
+    auto to = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
+    to.texture = dst.texture;
+    to.origin = {x, y, 0};
+    const WGPUExtent3D size{u32(r.width()), u32(r.height()), 1};
+    wgpuCommandEncoderCopyTextureToTexture(Encoder(), &from, &to, &size);
+    Validate("copy GS rectangle");
+    dst.MarkDirty();
+}
+
+GSDownloadTextureWGPU::GSDownloadTextureWGPU(GSDeviceWGPU& device, u32 width, u32 height, GSTexture::Format format)
+    : GSDownloadTexture(width, height, format), owner(device)
+{
+    m_current_pitch = (GSTexture::CalcUploadPitch(format, width) + 255) & ~255u;
+    bytes = size_t(m_current_pitch) * height;
+    owner.context.begin_scope();
+    buffer = make_buffer(owner, nullptr, bytes, WGPUBufferUsage_MapRead);
+    owner.Validate("create GS download buffer");
+}
+GSDownloadTextureWGPU::~GSDownloadTextureWGPU()
+{
+    Unmap();
+    if (buffer) wgpuBufferRelease(buffer);
+}
+void GSDownloadTextureWGPU::CopyFromTexture(const GSVector4i& destination, GSTexture* source,
+                                          const GSVector4i& r, u32 level, bool)
+{
+    auto& texture = *static_cast<GSTextureWGPU*>(source);
+    if (source->GetFormat() != m_format || source->IsDepthStencil()) GSDeviceWGPU::Unsupported("download format conversion or depth");
+    if (level >= u32(source->GetMipmapLevels())) throw std::runtime_error("invalid GS download mip");
+    check_rectangle(r, std::max(1, source->GetWidth() >> level), std::max(1, source->GetHeight() >> level));
+    check_rectangle(destination, m_width, m_height);
+    if (r.width() != destination.width() || r.height() != destination.height()) throw std::runtime_error("GS download size mismatch");
+    Unmap();
+    texture.CommitClear();
+    owner.context.begin_scope();
+    auto from = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
+    from.texture = texture.texture;
+    from.origin = {u32(r.x), u32(r.y), 0};
+    from.mipLevel = level;
+    auto to = WGPU_TEXEL_COPY_BUFFER_INFO_INIT;
+    to.buffer = buffer;
+    to.layout.offset = size_t(destination.y) * m_current_pitch + GSTexture::CalcUploadPitch(m_format, destination.x);
+    to.layout.bytesPerRow = m_current_pitch;
+    to.layout.rowsPerImage = r.height();
+    const WGPUExtent3D size{u32(r.width()), u32(r.height()), 1};
+    wgpuCommandEncoderCopyTextureToBuffer(owner.Encoder(), &from, &to, &size);
+    owner.Validate("queue GS download");
+    m_needs_flush = true;
+    completed_content = false;
+}
+void GSDownloadTextureWGPU::Flush()
+{
+    if (!m_needs_flush) return;
+    owner.Flush();
+    MapCompletedBuffer();
+    completed_content = true;
+    m_needs_flush = false;
+}
+void GSDownloadTextureWGPU::MapCompletedBuffer()
+{
+    if (m_map_pointer) return;
+    gswgpu::AsyncResult<WGPUMapAsyncStatus> result;
+    auto callback = WGPU_BUFFER_MAP_CALLBACK_INFO_INIT;
+    callback.mode = WGPUCallbackMode_AllowSpontaneous;
+    callback.userdata1 = &result;
+    callback.callback = [](WGPUMapAsyncStatus status, WGPUStringView, void* output, void*) {
+        auto& result = *static_cast<gswgpu::AsyncResult<WGPUMapAsyncStatus>*>(output);
+        result.value = status;
+        result.done.store(true, std::memory_order_release);
+    };
+    wgpuBufferMapAsync(buffer, WGPUMapMode_Read, 0, bytes, callback);
+    wait_map(owner, result);
+    if (result.value != WGPUMapAsyncStatus_Success) throw std::runtime_error("GS download mapping failed");
+    m_map_pointer = static_cast<const u8*>(wgpuBufferGetConstMappedRange(buffer, 0, bytes));
+    if (!m_map_pointer) throw std::runtime_error("GS download pointer absent");
+}
+bool GSDownloadTextureWGPU::Map(const GSVector4i& rectangle)
+{
+    check_rectangle(rectangle, m_width, m_height);
+    if (m_needs_flush) throw std::runtime_error("GS download Map requires Flush");
+    if (!completed_content) return false;
+    MapCompletedBuffer();
+    return m_map_pointer != nullptr;
+}
+void GSDownloadTextureWGPU::Unmap()
+{
+    if (!m_map_pointer) return;
+    wgpuBufferUnmap(buffer);
+    m_map_pointer = nullptr;
+}
+std::unique_ptr<GSDownloadTexture> GSDeviceWGPU::CreateDownloadTexture(u32 width, u32 height, GSTexture::Format format)
+{
+    return std::make_unique<GSDownloadTextureWGPU>(*this, width, height, format);
+}
+
+WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
+{
+    auto ps = config.ps;
+    auto blend = config.blend;
+    if (!blend.IsEffective(config.colormask)) { blend = {}; ps.no_color1 = true; }
+    const auto* rt = static_cast<GSTextureWGPU*>(config.rt);
+    const auto* ds_texture = static_cast<GSTextureWGPU*>(config.ds);
+    std::ostringstream identity;
+    identity << unsigned(config.vs.key) << ':' << ps.key_hi << ':' << ps.key_lo << ':'
+             << blend.key << ':' << unsigned(config.colormask.key) << ':' << unsigned(config.depth.key)
+             << ':' << unsigned(config.topology) << ':' << rt->native_format << ':'
+             << (ds_texture ? ds_texture->native_format : WGPUTextureFormat_Undefined);
+    const auto key = identity.str();
+    if (const auto existing = pipelines.find(key); existing != pipelines.end()) return existing->second;
+
+    context.begin_scope();
+    auto shader_vs = config.vs;
+    // WebGPU native points are one pixel. The caller rejects wider native points.
+    shader_vs.point_size = false;
+    const std::string point_center = config.vs.expand == GSHWDrawConfig::VSExpand::Point ?
+        "gl_Position.xy-=PointSize*0.5;" : "";
+    auto vertex = shader(*this, vertex_prefix(shader_vs) + "#define main gs_main\n" + tfx_source +
+                         "\n#undef main\nvoid main(){gs_main();" + point_center +
+                         "gl_Position.y=-gl_Position.y;}\n", WGPUShaderStage_Vertex);
+    auto fragment = shader(*this, fragment_prefix(ps) + tfx_source, WGPUShaderStage_Fragment);
+    const ScopedGuard release_modules([&] { wgpuShaderModuleRelease(vertex); wgpuShaderModuleRelease(fragment); });
+    Validate("GS selector shader modules");
+
+    auto attribute = [](unsigned location, WGPUVertexFormat format, unsigned offset) {
+        auto result = WGPU_VERTEX_ATTRIBUTE_INIT;
+        result.shaderLocation = location; result.format = format; result.offset = offset;
+        return result;
+    };
+    const WGPUVertexAttribute attributes[] = {
+        attribute(0, WGPUVertexFormat_Float32x2, 0), attribute(1, WGPUVertexFormat_Uint8x4, 8),
+        attribute(2, WGPUVertexFormat_Float32, 12), attribute(3, WGPUVertexFormat_Uint16x2, 16),
+        attribute(4, WGPUVertexFormat_Uint32, 20), attribute(5, WGPUVertexFormat_Uint16x2, 24),
+        attribute(6, WGPUVertexFormat_Unorm8x4, 28)};
+    auto vertices = WGPU_VERTEX_BUFFER_LAYOUT_INIT;
+    vertices.arrayStride = sizeof(GSVertex); vertices.stepMode = WGPUVertexStepMode_Vertex;
+    vertices.attributeCount = std::size(attributes); vertices.attributes = attributes;
+    auto color = WGPU_COLOR_TARGET_STATE_INIT;
+    color.format = rt->native_format; color.writeMask = config.colormask.wrgba;
+    auto native_blend = WGPU_BLEND_STATE_INIT;
+    if (blend.enable) {
+        static constexpr WGPUBlendFactor factors[] = {
+            WGPUBlendFactor_Src, WGPUBlendFactor_OneMinusSrc, WGPUBlendFactor_Dst, WGPUBlendFactor_OneMinusDst,
+            WGPUBlendFactor_Src1, WGPUBlendFactor_OneMinusSrc1, WGPUBlendFactor_SrcAlpha, WGPUBlendFactor_OneMinusSrcAlpha,
+            WGPUBlendFactor_DstAlpha, WGPUBlendFactor_OneMinusDstAlpha, WGPUBlendFactor_Src1Alpha, WGPUBlendFactor_OneMinusSrc1Alpha,
+            WGPUBlendFactor_Constant, WGPUBlendFactor_OneMinusConstant, WGPUBlendFactor_One, WGPUBlendFactor_Zero};
+        static constexpr WGPUBlendOperation operations[] = {WGPUBlendOperation_Add, WGPUBlendOperation_Subtract, WGPUBlendOperation_ReverseSubtract};
+        if (blend.op >= std::size(operations)) Unsupported("blend operation");
+        native_blend.color.srcFactor = factors[blend.src_factor]; native_blend.color.dstFactor = factors[blend.dst_factor];
+        native_blend.color.operation = operations[blend.op];
+        native_blend.alpha.srcFactor = factors[blend.src_factor_alpha]; native_blend.alpha.dstFactor = factors[blend.dst_factor_alpha];
+        native_blend.alpha.operation = WGPUBlendOperation_Add;
+        color.blend = &native_blend;
+    }
+    auto pixel = WGPU_FRAGMENT_STATE_INIT;
+    pixel.module = fragment; pixel.entryPoint = {"main", 4}; pixel.targetCount = 1; pixel.targets = &color;
+    auto descriptor = WGPU_RENDER_PIPELINE_DESCRIPTOR_INIT;
+    descriptor.layout = pipeline_layout;
+    descriptor.vertex.module = vertex; descriptor.vertex.entryPoint = {"main", 4};
+    if (config.vs.expand == GSHWDrawConfig::VSExpand::None) {
+        descriptor.vertex.bufferCount = 1; descriptor.vertex.buffers = &vertices;
+    }
+    static constexpr WGPUPrimitiveTopology topologies[] = {WGPUPrimitiveTopology_PointList, WGPUPrimitiveTopology_LineList, WGPUPrimitiveTopology_TriangleList};
+    if (unsigned(config.topology) >= std::size(topologies)) Unsupported("primitive topology");
+    descriptor.primitive.topology = topologies[unsigned(config.topology)];
+    auto ds = WGPU_DEPTH_STENCIL_STATE_INIT;
+    if (ds_texture) {
+        static constexpr WGPUCompareFunction tests[] = {WGPUCompareFunction_Never, WGPUCompareFunction_Always, WGPUCompareFunction_GreaterEqual, WGPUCompareFunction_Greater};
+        ds.format = ds_texture->native_format; ds.depthCompare = tests[config.depth.ztst];
+        ds.depthWriteEnabled = config.depth.zwe ? WGPUOptionalBool_True : WGPUOptionalBool_False;
+        descriptor.depthStencil = &ds;
+    }
+    descriptor.fragment = &pixel;
+    context.begin_scope();
+    auto pipeline = wgpuDeviceCreateRenderPipeline(context.device, &descriptor);
+    Validate("GS selector render pipeline");
+    pipelines.emplace(key, pipeline); pipeline_creations++;
+    return pipeline;
+}
+
+void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
+{
+    const bool fixed_expansion = config.vs.UseFixedExpandIndexBuffer();
+    const bool indexed_expansion = config.vs.UseVSExpandIndexBuffer();
+    const u32 expansion = GetExpansionFactor(config.vs.expand);
+    if (!config.rt || !config.verts || (!config.indices && !fixed_expansion) || !config.nverts || !config.nindices)
+        throw std::runtime_error("GSDeviceWGPU missing draw inputs");
+    if (config.line_expand || (config.vs.point_size &&
+        (config.topology != GSHWDrawConfig::Topology::Point ||
+         config.vs.expand != GSHWDrawConfig::VSExpand::None ||
+         config.cb_vs.point_size.x != 1.0f || config.cb_vs.point_size.y != 1.0f)))
+        Unsupported("native wide points/lines");
+    if (config.ps.no_color || config.ps.rov_color || unsigned(config.ps.rov_depth))
+        Unsupported("depth-only or ROV draw");
+    if (config.ps.iip != config.vs.iip) throw std::runtime_error("GS VS/PS interpolation mismatch");
+    if (config.ps.depth_fmt || config.ps.colclip_hw || config.ps.sw_aniso)
+        Unsupported("depth source, colclip or anisotropic draw");
+    if (config.tex_hazard != GSHWDrawConfig::TEX_HAZARD_NONE) Unsupported("source texture hazard");
+    if (config.alpha_second_pass.enable || config.blend_multi_pass.enable || config.depth.date || config.depth.date_one)
+        Unsupported("second pass or stencil DATE");
+    if (config.destination_alpha != GSHWDrawConfig::DestinationAlphaMode::Off &&
+        config.destination_alpha != GSHWDrawConfig::DestinationAlphaMode::Full)
+        Unsupported("stencil or primitive DATE");
+    if (config.colclip_mode != GSHWDrawConfig::ColClipMode::NoModify) Unsupported("colclip transition");
+    if (config.tex && (config.tex == config.rt || config.tex == config.ds)) Unsupported("undeclared sampled attachment alias");
+    auto& rt = *static_cast<GSTextureWGPU*>(config.rt);
+    last_target_width = rt.GetWidth(); last_target_height = rt.GetHeight();
+    auto* depth = static_cast<GSTextureWGPU*>(config.ds);
+    const auto scissor = config.scissor.rintersect(rt.GetRect());
+    if (scissor.rempty()) return;
+    if (fixed_expansion && config.nindices > expansion_indices.size())
+        throw std::runtime_error("GS fixed expansion exceeds upstream index buffer");
+    const u16* index_data = fixed_expansion ? expansion_indices.data() : config.indices;
+    for (u32 i = 0; i < config.nindices; i++) {
+        const u32 source_index = indexed_expansion ? index_data[i] : index_data[i] / expansion;
+        if (source_index >= config.nverts) throw std::runtime_error("GS expanded index outside vertex buffer");
+    }
+    const bool feedback = config.IsFeedbackLoopRT(config.ps);
+    const bool depth_feedback = config.IsFeedbackLoopDepth(config.ps);
+    if (depth_feedback && !depth) throw std::runtime_error("GS depth feedback without depth target");
+    if ((config.require_one_barrier || config.require_full_barrier) && !(feedback || depth_feedback))
+        throw std::runtime_error("GS barrier without supported feedback");
+    if (config.require_full_barrier) {
+        if (!config.drawlist || !config.drawlist_bbox || config.drawlist->empty() ||
+            config.drawlist->size() != config.drawlist_bbox->size() || !config.indices_per_prim)
+            throw std::runtime_error("GS full feedback requires drawlist/bounds");
+        size_t primitives = 0;
+        for (size_t count : *config.drawlist) primitives += count;
+        if (primitives * config.indices_per_prim != config.nindices) throw std::runtime_error("GS drawlist index count mismatch");
+    }
+
+    rt.CommitClear();
+    if (depth) depth->CommitClear();
+    auto* sampled = config.tex ? static_cast<GSTextureWGPU*>(config.tex) : dummy.get();
+    sampled->CommitClear();
+    std::unique_ptr<GSTextureWGPU> copy, depth_copy;
+    if (feedback) {
+        copy = std::make_unique<GSTextureWGPU>(*this, GSTexture::Texture, rt.GetWidth(), rt.GetHeight(), 1, rt.GetFormat());
+        CopyRect(&rt, copy.get(), rt.GetRect(), 0, 0);
+        feedback_copies++;
+    }
+    if (depth_feedback) {
+        depth_copy = std::make_unique<GSTextureWGPU>(*this, GSTexture::FeedbackDepth,
+            depth->GetWidth(), depth->GetHeight(), 1, depth->GetFormat());
+        CopyRect(depth, depth_copy.get(), depth->GetRect(), 0, 0);
+        depth_copy->CommitClear(); feedback_copies++;
+    }
+    auto pipeline = Pipeline(config);
+    WGPUBuffer vertices = nullptr, indices = nullptr, vs = nullptr, ps = nullptr;
+    WGPUBindGroup textures = nullptr;
+    WGPUSampler sampler = nullptr;
+    const ScopedGuard release([&] {
+        if (textures) wgpuBindGroupRelease(textures);
+        if (sampler) wgpuSamplerRelease(sampler);
+        for (auto buffer : {vertices, indices, vs, ps}) if (buffer) wgpuBufferRelease(buffer);
+    });
+    context.begin_scope();
+    vertices = make_buffer(*this, config.verts, size_t(config.nverts) * sizeof(GSVertex), WGPUBufferUsage_Vertex | WGPUBufferUsage_Storage);
+    indices = make_buffer(*this, index_data, size_t(config.nindices) * sizeof(u16), WGPUBufferUsage_Index | WGPUBufferUsage_Storage);
+    vs = make_buffer(*this, &config.cb_vs, sizeof(config.cb_vs), WGPUBufferUsage_Uniform);
+    ps = make_buffer(*this, &config.cb_ps, sizeof(config.cb_ps), WGPUBufferUsage_Uniform);
+    auto bind = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
+    auto sd = WGPU_SAMPLER_DESCRIPTOR_INIT;
+    sd.magFilter = config.sampler.IsMagFilterLinear() ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
+    sd.minFilter = config.sampler.IsMinFilterLinear() ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
+    sd.mipmapFilter = config.sampler.IsMipFilterLinear() ? WGPUMipmapFilterMode_Linear : WGPUMipmapFilterMode_Nearest;
+    sd.addressModeU = config.sampler.tau ? WGPUAddressMode_Repeat : WGPUAddressMode_ClampToEdge;
+    sd.addressModeV = config.sampler.tav ? WGPUAddressMode_Repeat : WGPUAddressMode_ClampToEdge;
+    // Same clamp contract as pinned GSDeviceVK::GetSampler.
+    sd.lodMaxClamp = (config.sampler.lodclamp || !config.sampler.UseMipmapFiltering()) ? 0.25f : 32.0f;
+    sampler = wgpuDeviceCreateSampler(context.device, &sd);
+    auto* palette = config.pal ? static_cast<GSTextureWGPU*>(config.pal) : dummy.get();
+    palette->CommitClear();
+    WGPUBindGroupEntry images[5] = {WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT,
+        WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT};
+    images[0].binding = 0; images[0].textureView = sampled->sample_view;
+    images[1].binding = 2; images[1].textureView = copy ? copy->sample_view : dummy->sample_view;
+    images[2].binding = 8; images[2].sampler = sampler;
+    images[3].binding = 4; images[3].textureView = depth_copy ? depth_copy->sample_view : dummy_depth->sample_view;
+    images[4].binding = 1; images[4].textureView = palette->sample_view;
+    bind.layout = textures_layout; bind.entryCount = 5; bind.entries = images;
+    textures = wgpuDeviceCreateBindGroup(context.device, &bind);
+    Validate("GS draw resources");
+    auto draw = [&](u32 first, u32 count) {
+        context.begin_scope();
+        GSHWDrawConfig::VSPushConstants offsets;
+        offsets.base_index = indexed_expansion ? first : 0;
+        auto push = make_buffer(*this, &offsets, sizeof(offsets), WGPUBufferUsage_Uniform);
+        WGPUBindGroup constants = nullptr;
+        const ScopedGuard release_group([&] { if (constants) wgpuBindGroupRelease(constants); wgpuBufferRelease(push); });
+        WGPUBindGroupEntry cb[5] = {WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT,
+            WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT};
+        cb[0].buffer = vs; cb[0].size = sizeof(config.cb_vs);
+        cb[1].buffer = ps; cb[1].size = sizeof(config.cb_ps);
+        cb[2].buffer = vertices; cb[2].size = wgpuBufferGetSize(vertices);
+        cb[3].buffer = indices; cb[3].size = wgpuBufferGetSize(indices);
+        cb[4].buffer = push; cb[4].size = sizeof(offsets);
+        for (unsigned i = 0; i < 5; i++) cb[i].binding = i;
+        auto descriptor_group = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
+        descriptor_group.layout = constants_layout; descriptor_group.entryCount = 5; descriptor_group.entries = cb;
+        constants = wgpuDeviceCreateBindGroup(context.device, &descriptor_group);
+        auto color = WGPU_RENDER_PASS_COLOR_ATTACHMENT_INIT;
+        color.view = rt.view; color.loadOp = WGPULoadOp_Load; color.storeOp = WGPUStoreOp_Store;
+        auto descriptor = WGPU_RENDER_PASS_DESCRIPTOR_INIT;
+        descriptor.colorAttachmentCount = 1; descriptor.colorAttachments = &color;
+        auto ds = WGPU_RENDER_PASS_DEPTH_STENCIL_ATTACHMENT_INIT;
+        if (depth) {
+            ds.view = depth->view; ds.depthLoadOp = WGPULoadOp_Load; ds.depthStoreOp = WGPUStoreOp_Store;
+            ds.stencilLoadOp = WGPULoadOp_Load; ds.stencilStoreOp = WGPUStoreOp_Store;
+            descriptor.depthStencilAttachment = &ds;
+        }
+        auto pass = wgpuCommandEncoderBeginRenderPass(Encoder(), &descriptor);
+        wgpuRenderPassEncoderSetPipeline(pass, pipeline);
+        wgpuRenderPassEncoderSetBindGroup(pass, 0, constants, 0, nullptr);
+        wgpuRenderPassEncoderSetBindGroup(pass, 1, textures, 0, nullptr);
+        if (config.vs.expand == GSHWDrawConfig::VSExpand::None)
+            wgpuRenderPassEncoderSetVertexBuffer(pass, 0, vertices, 0, size_t(config.nverts) * sizeof(GSVertex));
+        if (!indexed_expansion)
+            wgpuRenderPassEncoderSetIndexBuffer(pass, indices, WGPUIndexFormat_Uint16, 0, size_t(config.nindices) * sizeof(u16));
+        wgpuRenderPassEncoderSetScissorRect(pass, scissor.x, scissor.y, scissor.width(), scissor.height());
+        const double factor = config.blend.constant / 128.0;
+        const WGPUColor constant{factor, factor, factor, factor};
+        wgpuRenderPassEncoderSetBlendConstant(pass, &constant);
+        if (indexed_expansion) wgpuRenderPassEncoderDraw(pass, count * expansion, 1, 0, 0);
+        else wgpuRenderPassEncoderDrawIndexed(pass, count, 1, first, 0, 0);
+        wgpuRenderPassEncoderEnd(pass); wgpuRenderPassEncoderRelease(pass);
+        Validate("GS RenderHW draw");
+        rt.MarkDirty(); if (depth && config.depth.zwe) depth->MarkDirty();
+        draw_calls++;
+        expansion_draws[unsigned(config.vs.expand)]++;
+        aa1_draws[unsigned(config.ps.aa1)]++;
+    };
+    if (config.require_full_barrier) {
+        u32 first = 0;
+        for (size_t group = 0; group < config.drawlist->size(); group++) {
+            const u32 count = config.drawlist->at(group) * config.indices_per_prim;
+            auto bounds = config.drawlist_bbox->at(group);
+            if (config.ps.aa1 != GSHWDrawConfig::PS_AA1::NONE) {
+                // GS drawlist bboxes have one physical pixel of padding. AA1
+                // expansion reaches one native pixel, which grows with upscale.
+                const int x = int(std::ceil(std::abs(config.cb_vs.point_size.x) * rt.GetWidth() * 0.5f));
+                const int y = int(std::ceil(std::abs(config.cb_vs.point_size.y) * rt.GetHeight() * 0.5f));
+                bounds += GSVector4i(-x, -y, x, y);
+            }
+            bounds = bounds.rintersect(config.drawarea).rintersect(rt.GetRect());
+            if (!bounds.rempty()) {
+                if (copy) { CopyRect(&rt, copy.get(), bounds, bounds.x, bounds.y); feedback_copies++; }
+                if (depth_copy) {
+                    CopyRect(depth, depth_copy.get(), depth->GetRect(), 0, 0);
+                    depth_copy->CommitClear(); feedback_copies++;
+                }
+                draw(first, count);
+            }
+            first += count;
+        }
+    } else draw(0, config.nindices);
+}
+
+void GSDeviceWGPU::DoStretchRect(GSTexture* source, const GSVector4& source_rectangle,
+                               GSTexture* destination, const GSVector4& destination_rectangle,
+                               ShaderConvertSelector selector, Filter filter)
+{
+    if (!source || !destination || !destination->IsRenderTargetOrDepthStencil()) Unsupported("utility target or presentation");
+    if (selector.StencilOutput()) Unsupported("stencil utility shader");
+    if (selector.DepthOutput() != destination->IsDepthStencil())
+        throw std::runtime_error("GS utility depth output/target mismatch");
+    if (selector.Float32Input() && filter != Filter::Nearest)
+        Unsupported("filtered depth conversion");
+    switch (selector.Shader()) {
+    case ShaderConvert::COPY:
+    case ShaderConvert::RTA_CORRECTION:
+    case ShaderConvert::RTA_DECORRECTION:
+    case ShaderConvert::TRANSPARENCY_FILTER:
+    case ShaderConvert::RGB5A1_TO_16_BITS:
+    case ShaderConvert::DEPTH_COPY:
+    case ShaderConvert::DEPTH32_TO_16_BITS:
+    case ShaderConvert::DEPTH32_TO_32_BITS:
+    case ShaderConvert::DEPTH32_TO_RGBA8:
+    case ShaderConvert::DEPTH32_TO_RGB8:
+    case ShaderConvert::DEPTH16_TO_RGB5A1:
+    case ShaderConvert::RGBA8_TO_DEPTH32:
+    case ShaderConvert::RGBA8_TO_DEPTH24:
+    case ShaderConvert::RGBA8_TO_DEPTH16:
+    case ShaderConvert::RGB5A1_TO_DEPTH16:
+    case ShaderConvert::DEPTH32_TO_DEPTH24:
+        break;
+    default: Unsupported(selector.Name());
+    }
+    auto& src = *static_cast<GSTextureWGPU*>(source);
+    auto& dst = *static_cast<GSTextureWGPU*>(destination);
+    if (&src == &dst) {
+        GSTextureWGPU snapshot(*this, src.IsDepthStencil() ? GSTexture::FeedbackDepth : GSTexture::Texture, src.GetWidth(), src.GetHeight(), 1, src.GetFormat());
+        CopyRect(&src, &snapshot, src.GetRect(), 0, 0);
+        DoStretchRect(&snapshot, source_rectangle, destination, destination_rectangle, selector, filter);
+        return;
+    }
+    src.CommitClear(); dst.CommitClear();
+    std::ostringstream key;
+    key << "utility:" << unsigned(selector.Shader()) << ':' << unsigned(selector.Mask()) << ':' << dst.native_format << ':' << selector.Biln() << ':' << selector.DepthOutput();
+    WGPURenderPipeline pipeline = nullptr;
+    if (const auto cached = pipelines.find(key.str()); cached != pipelines.end()) pipeline = cached->second;
+    else {
+        std::ostringstream macros;
+        macros << "#version 450\n#define FRAGMENT_SHADER 1\n#define " << selector.EntryPoint() << " main\n"
+               << "#define HAS_BILN " << selector.Biln() << "\n#define HAS_STENCIL_OUTPUT 0\n#define HAS_INTEGER_OUTPUT "
+               << (selector.IntegerOutputBpp() != 0) << "\n#define HAS_DEPTH_OUTPUT " << selector.DepthOutput()
+               << "\n#define HAS_FLOAT32_INPUT " << selector.Float32Input()
+               << "\n#define HAS_FLOAT32_OUTPUT " << selector.Float32Output() << "\n";
+        context.begin_scope();
+        auto vs = shader(*this, "#version 450\n#define VERTEX_SHADER 1\n#define main gs_main\n" + convert_source +
+                         "\n#undef main\nvoid main(){gs_main();gl_Position.y=-gl_Position.y;}\n", WGPUShaderStage_Vertex);
+        auto ps = shader(*this, macros.str() + convert_source, WGPUShaderStage_Fragment);
+        const ScopedGuard modules([&] { wgpuShaderModuleRelease(vs); wgpuShaderModuleRelease(ps); });
+        Validate("GS utility shader modules");
+        WGPUVertexAttribute attributes[2] = {WGPU_VERTEX_ATTRIBUTE_INIT, WGPU_VERTEX_ATTRIBUTE_INIT};
+        attributes[0].shaderLocation = 0; attributes[0].format = WGPUVertexFormat_Float32x4;
+        attributes[1].shaderLocation = 1; attributes[1].format = WGPUVertexFormat_Float32x2; attributes[1].offset = 16;
+        auto vertices = WGPU_VERTEX_BUFFER_LAYOUT_INIT;
+        vertices.arrayStride = sizeof(GSVertexPT1); vertices.stepMode = WGPUVertexStepMode_Vertex;
+        vertices.attributeCount = 2; vertices.attributes = attributes;
+        auto color = WGPU_COLOR_TARGET_STATE_INIT;
+        color.format = dst.native_format; color.writeMask = selector.Mask();
+        auto fragment = WGPU_FRAGMENT_STATE_INIT;
+        fragment.module = ps; fragment.entryPoint = {"main", 4};
+        if (!selector.DepthOutput()) { fragment.targetCount = 1; fragment.targets = &color; }
+        auto depth = WGPU_DEPTH_STENCIL_STATE_INIT;
+        depth.format = dst.native_format; depth.depthCompare = WGPUCompareFunction_Always;
+        depth.depthWriteEnabled = WGPUOptionalBool_True;
+        auto descriptor = WGPU_RENDER_PIPELINE_DESCRIPTOR_INIT;
+        descriptor.vertex.module = vs; descriptor.vertex.entryPoint = {"main", 4};
+        descriptor.vertex.bufferCount = 1; descriptor.vertex.buffers = &vertices;
+        descriptor.fragment = &fragment; descriptor.primitive.topology = WGPUPrimitiveTopology_TriangleStrip;
+        if (selector.DepthOutput()) descriptor.depthStencil = &depth;
+        context.begin_scope();
+        WGPUBindGroupLayoutEntry bindings[2] = {WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT};
+        bindings[0].binding = 0; bindings[0].visibility = WGPUShaderStage_Fragment;
+        bindings[0].texture.sampleType = selector.Float32Input() ? WGPUTextureSampleType_UnfilterableFloat : WGPUTextureSampleType_Float;
+        bindings[0].texture.viewDimension = WGPUTextureViewDimension_2D;
+        bindings[1].binding = 8; bindings[1].visibility = WGPUShaderStage_Fragment;
+        bindings[1].sampler.type = selector.Float32Input() ? WGPUSamplerBindingType_NonFiltering : WGPUSamplerBindingType_Filtering;
+        auto group_descriptor = WGPU_BIND_GROUP_LAYOUT_DESCRIPTOR_INIT;
+        group_descriptor.entryCount = 2; group_descriptor.entries = bindings;
+        const auto group_layout = wgpuDeviceCreateBindGroupLayout(context.device, &group_descriptor);
+        auto layout_descriptor = WGPU_PIPELINE_LAYOUT_DESCRIPTOR_INIT;
+        layout_descriptor.bindGroupLayoutCount = 1; layout_descriptor.bindGroupLayouts = &group_layout;
+        const auto layout = wgpuDeviceCreatePipelineLayout(context.device, &layout_descriptor);
+        const ScopedGuard release_layout([&] { wgpuPipelineLayoutRelease(layout); wgpuBindGroupLayoutRelease(group_layout); });
+        descriptor.layout = layout;
+        pipeline = wgpuDeviceCreateRenderPipeline(context.device, &descriptor);
+        Validate("GS utility pipeline");
+        pipelines.emplace(key.str(), pipeline); pipeline_creations++;
+    }
+    // Same utility quad and viewport math as pinned GSDeviceVK::DrawStretchRect.
+    const float inv_x = 2.0f / dst.GetWidth(), inv_y = 2.0f / dst.GetHeight();
+    const float left = destination_rectangle.x * inv_x - 1.0f, right = destination_rectangle.z * inv_x - 1.0f;
+    const float top = 1.0f - destination_rectangle.y * inv_y, bottom = 1.0f - destination_rectangle.w * inv_y;
+    const auto& r = source_rectangle;
+    const GSVertexPT1 vertices[] = {
+        {GSVector4(left, top, 0.5f, 1.0f), GSVector2(r.x, r.y)},
+        {GSVector4(right, top, 0.5f, 1.0f), GSVector2(r.z, r.y)},
+        {GSVector4(left, bottom, 0.5f, 1.0f), GSVector2(r.x, r.w)},
+        {GSVector4(right, bottom, 0.5f, 1.0f), GSVector2(r.z, r.w)}};
+    const auto scissor = GSVector4i(destination_rectangle).rintersect(dst.GetRect());
+    if (scissor.rempty()) return;
+    WGPUBuffer buffer = nullptr; WGPUSampler sampler = nullptr;
+    WGPUBindGroupLayout layout = nullptr; WGPUBindGroup group = nullptr;
+    const ScopedGuard cleanup([&] {
+        if (group) wgpuBindGroupRelease(group); if (layout) wgpuBindGroupLayoutRelease(layout);
+        if (sampler) wgpuSamplerRelease(sampler); if (buffer) wgpuBufferRelease(buffer);
+    });
+    context.begin_scope();
+    buffer = make_buffer(*this, vertices, sizeof(vertices), WGPUBufferUsage_Vertex);
+    auto sd = WGPU_SAMPLER_DESCRIPTOR_INIT;
+    sd.magFilter = sd.minFilter = filter == Filter::Biln ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
+    sd.lodMaxClamp = 0.25f;
+    sampler = wgpuDeviceCreateSampler(context.device, &sd);
+    layout = wgpuRenderPipelineGetBindGroupLayout(pipeline, 0);
+    WGPUBindGroupEntry entries[2] = {WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT};
+    entries[0].binding = 0; entries[0].textureView = src.sample_view;
+    entries[1].binding = 8; entries[1].sampler = sampler;
+    auto bind = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
+    bind.layout = layout; bind.entryCount = 2; bind.entries = entries;
+    group = wgpuDeviceCreateBindGroup(context.device, &bind);
+    auto color = WGPU_RENDER_PASS_COLOR_ATTACHMENT_INIT;
+    color.view = dst.view; color.loadOp = WGPULoadOp_Load; color.storeOp = WGPUStoreOp_Store;
+    auto descriptor = WGPU_RENDER_PASS_DESCRIPTOR_INIT;
+    auto depth = WGPU_RENDER_PASS_DEPTH_STENCIL_ATTACHMENT_INIT;
+    if (selector.DepthOutput()) {
+        depth.view = dst.view; depth.depthLoadOp = WGPULoadOp_Load; depth.depthStoreOp = WGPUStoreOp_Store;
+        depth.stencilLoadOp = WGPULoadOp_Load; depth.stencilStoreOp = WGPUStoreOp_Store;
+        descriptor.depthStencilAttachment = &depth;
+    } else { descriptor.colorAttachmentCount = 1; descriptor.colorAttachments = &color; }
+    auto pass = wgpuCommandEncoderBeginRenderPass(Encoder(), &descriptor);
+    wgpuRenderPassEncoderSetPipeline(pass, pipeline);
+    wgpuRenderPassEncoderSetBindGroup(pass, 0, group, 0, nullptr);
+    wgpuRenderPassEncoderSetVertexBuffer(pass, 0, buffer, 0, sizeof(vertices));
+    wgpuRenderPassEncoderSetScissorRect(pass, scissor.x, scissor.y, scissor.width(), scissor.height());
+    wgpuRenderPassEncoderDraw(pass, 4, 1, 0, 0);
+    wgpuRenderPassEncoderEnd(pass); wgpuRenderPassEncoderRelease(pass);
+    Validate("GS utility draw");
+    dst.MarkDirty();
+    conversion_draws[unsigned(selector.Shader())]++;
+}
