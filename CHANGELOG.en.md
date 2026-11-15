@@ -20,6 +20,9 @@
 - **Copy ordering:** per-field election for overlapping destinations preserves
   the CPU contract's final writer. Proven distinct destinations retain the
   direct path; buffer/group limits and creation failures are explicit.
+- **VRAM uploads:** aliased fields preserve stream order across all phases;
+  pending-draw conflicts account for physical wrap. Cancelling the GS
+  supervisor terminates and reaps its test process.
 - **Audio/cadence:** wide mixer intermediates, SPSC PCM transport,
   prefill/drain, a GS consumer separate from UI, and AppKit availability
   controlling new presentation acquisitions on macOS.

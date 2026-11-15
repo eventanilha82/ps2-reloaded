@@ -131,6 +131,28 @@ data, queued commands, buffer growth and return to decode/raster.
 This does not define the provenance needed for scaled target filtering.
 [Contract, controls and limits](../evidence/gpu-copy-order.json).
 
+## Uploads and physical ordering
+
+C33 applies stream order to host → VRAM uploads. Operations without a
+distinct-destination proof execute separately: per-field election selects
+the final pixel, which writes every phase. Chunks of the same image can
+share a dispatch only when their stream intervals are disjoint and their
+combined rectangle has an injectivity proof.
+
+Conflicts with pending framebuffer, depth and texture accesses use circular
+intersection of the physical 4 MiB address space. An upload cannot move
+ahead of a draw when their overlap crosses the end of VRAM. Snapshot
+intersections retain their existing contract.
+
+Election reuses C32's bounded buffer. Clearing 4–32 MiB per non-injective
+chunk has a cost; proven distinct destinations retain the direct path.
+This does not implement provenance or the new scaled-target filter.
+[Controls and limits](../evidence/gpu-upload-order.json).
+
+The GS supervisor terminates its test group in `finally`, including on
+cancellation. The native test uses the same supervisor with a global
+deadline for the larger matrix and a longer cleanup grace than its child.
+
 ## Raster scheduling
 
 C28 keeps the 16×16 primitive bins and distributes each bin across four

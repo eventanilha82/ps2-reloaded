@@ -20,6 +20,9 @@
 - **Ordem das cópias:** eleição por campo para destinos sobrepostos preserva
   a última escrita do contrato CPU. Destinos provados distintos mantêm o
   caminho direto; limites e criação de buffers/grupos têm falha explícita.
+- **Uploads de VRAM:** campos sobrepostos preservam a ordem do stream em
+  todas as fases; conflitos com desenhos pendentes consideram o wrap físico.
+  O supervisor GS encerra e recolhe o processo de teste ao ser cancelado.
 - **Áudio e cadência:** mixer com intermediários largos, transporte PCM SPSC,
   prefill/drenagem, consumidor GS separado da UI e disponibilidade AppKit
   controlando novas aquisições de apresentação no macOS.

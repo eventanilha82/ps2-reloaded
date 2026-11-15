@@ -6,6 +6,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import time
@@ -22,6 +23,10 @@ def main():
     args = parser.parse_args()
     if not args.gpu and args.max_scale != 3:
         parser.error("--max-scale requires --gpu")
+    gs_spec = importlib.util.spec_from_file_location("gs_smoke", ROOT / "scripts/gs_smoke.py")
+    gs_harness = importlib.util.module_from_spec(gs_spec)
+    gs_spec.loader.exec_module(gs_harness)
+    signal.signal(signal.SIGTERM, gs_harness.interrupted)
     spec = importlib.util.spec_from_file_location("synthetic", ROOT / "tests/synthetic.py")
     fixture = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(fixture)
@@ -75,10 +80,15 @@ def main():
             raise RuntimeError("Legacy scale refusal started a runner")
     finally:
         receipt_path.write_bytes(saved_receipt)
-    subprocess.run([sys.executable, str(ROOT / "scripts/gs_smoke.py"),
-                    "--build-dir", str(Path(receipt["runner"]).parent),
-                    "--max-scale", str(args.max_scale),
-                    *(["--gpu"] if args.gpu else [])], check=True, timeout=150)
+    # The full 1-8x upload matrix adds about 102 s to the existing GS suite.
+    # Allow inner cancellation to finish before escalating this supervisor.
+    gs_log = work / "gs-smoke.log"
+    gs_harness.bounded([sys.executable, str(ROOT / "scripts/gs_smoke.py"),
+                        "--build-dir", str(Path(receipt["runner"]).parent),
+                        "--max-scale", str(args.max_scale),
+                        *(["--gpu"] if args.gpu else [])], cwd=ROOT, env=environment,
+                       log=gs_log, timeout=270, grace=8)
+    print(gs_log.read_text(), end="")
     reference_modes = [(False, 1)]
     if args.gpu:
         reference_modes += [(True, 1)]

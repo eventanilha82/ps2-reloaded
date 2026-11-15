@@ -309,7 +309,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "b8c860e3a9ee5b6c835ef274085d7f599123d1c83454b784f5b09db4b61a032f"
+after_sha256 = "4614e39f3f8dc9cc5b07e643f525c29923936d7612dcaae33f45fab98b409878"
 
 [[files.edits]]
 before = '''
@@ -1206,10 +1206,189 @@ after = '''
 }
 
 '''
+
+[[files.edits]]
+before = '''
+
+namespace ps2::gs::gpu {
+
+namespace {
+
+enum Pipeline { kUpload, kCopyRead, kCopyWrite, kLoadClut, kDisplay, kRaster, kRasterAA1, kResolve, kSnapshot, kDecode, kCopyWinners, kPipelines };
+const char *const kEntryPoints[kPipelines] = {"upload", "copy_read", "copy_write", "load_clut", "display", "raster", "raster", "resolve", "snapshot", "decode", "copy_winners_elect"};
+
+constexpr std::uint32_t kParamStride = 256;
+constexpr std::uint32_t kClutSlots = 2048;
+'''
+after = '''
+
+namespace ps2::gs::gpu {
+
+bool copy_injective(std::uint32_t bw, std::uint32_t psm, std::uint32_t x, std::uint32_t y, std::uint32_t w, std::uint32_t h);
+std::uint32_t copy_lanes(std::uint32_t psm);
+void reserve_copy_winners(std::uint32_t cells);
+
+namespace {
+
+enum Pipeline { kUpload, kCopyRead, kCopyWrite, kLoadClut, kDisplay, kRaster, kRasterAA1, kResolve, kSnapshot, kDecode, kCopyWinners, kWinnersClear, kUploadWinners, kPipelines };
+const char *const kEntryPoints[kPipelines] = {"upload", "copy_read", "copy_write", "load_clut", "display", "raster", "raster", "resolve", "snapshot", "decode", "copy_winners_elect", "winners_clear", "upload_winners_elect"};
+
+constexpr std::uint32_t kParamStride = 256;
+constexpr std::uint32_t kClutSlots = 2048;
+'''
+
+[[files.edits]]
+before = '''
+    std::uint32_t x0 = 0, y0 = 0, x1 = 0, y1 = 0, image = 0;
+};
+
+bool uploads_overlap(const PreOp &a, const PreOp &b) {
+    if (a.image && a.image == b.image) return false;
+    if (!a.range.overlaps(b.range.lo, b.range.hi)) return false;
+    if (a.rec[0] != b.rec[0] || a.rec[1] != b.rec[1] || a.rec[2] != b.rec[2]) return true;
+    return a.x0 <= b.x1 && b.x0 <= a.x1 && a.y0 <= b.y1 && b.y0 <= a.y1;
+}
+
+'''
+after = '''
+    std::uint32_t x0 = 0, y0 = 0, x1 = 0, y1 = 0, image = 0;
+};
+
+bool physical_overlap(const Range &a, const Range &b) {
+    if (a.lo >= a.hi || b.lo >= b.hi) return false;
+    const auto an = a.hi - a.lo, bn = b.hi - b.lo;
+    if (an >= kMemorySize || bn >= kMemorySize) return true;
+    const auto x = a.lo % kMemorySize, y = b.lo % kMemorySize;
+    return (y + kMemorySize - x) % kMemorySize < an || (x + kMemorySize - y) % kMemorySize < bn;
+}
+
+bool upload_injective(const PreOp &op) {
+    return copy_injective(op.rec[1], op.rec[2], op.x0, op.y0, op.x1 - op.x0 + 1u, op.y1 - op.y0 + 1u);
+}
+
+bool uploads_overlap(const PreOp &a, const PreOp &b) {
+    if (!physical_overlap(a.range, b.range)) return false;
+    if (a.rec[0] != b.rec[0] || a.rec[1] != b.rec[1] || a.rec[2] != b.rec[2]) return true;
+    const auto x0 = std::min(a.x0, b.x0), x1 = std::max(a.x1, b.x1);
+    const auto y0 = std::min(a.y0, b.y0), y1 = std::max(a.y1, b.y1);
+    if (!copy_injective(a.rec[1], a.rec[2], x0, y0, x1 - x0 + 1u, y1 - y0 + 1u)) return true;
+    // Same-image chunks are disjoint in stream order, but only a joint
+    // injectivity proof makes that imply distinct physical fields.
+    if (a.image && a.image == b.image &&
+        (std::uint64_t(a.rec[6]) + a.rec[7] <= b.rec[6] || std::uint64_t(b.rec[6]) + b.rec[7] <= a.rec[6])) return false;
+    return a.x0 <= b.x1 && b.x0 <= a.x1 && a.y0 <= b.y1 && b.y0 <= a.y1;
+}
+
+'''
+
+[[files.edits]]
+before = '''
+    Batch &b = g_batch;
+    if (b.prims.empty()) return false;
+    batch_ranges();
+    if (b.fb_range.overlaps(r.lo, r.hi)) return true;
+    if (b.zte && b.z_range.overlaps(r.lo, r.hi)) return true;
+    if (!clut)
+        for (const Range &t : g_batch_reads)
+            if (t.overlaps(r.lo, r.hi)) return true;
+    return false;
+}
+
+'''
+after = '''
+    Batch &b = g_batch;
+    if (b.prims.empty()) return false;
+    batch_ranges();
+    if (physical_overlap(b.fb_range, r)) return true;
+    if (b.zte && physical_overlap(b.z_range, r)) return true;
+    if (!clut)
+        for (const Range &t : g_batch_reads)
+            if (physical_overlap(t, r)) return true;
+    return false;
+}
+
+'''
+
+[[files.edits]]
+before = '''
+    std::size_t i = 0;
+    while (i < g_pre.size()) {
+        const bool clut = g_pre[i].clut;
+        std::size_t j = i + 1;
+        while (j < g_pre.size() && g_pre[j].clut == clut) {
+            bool overlap = false;
+            if (!clut)
+                for (std::size_t k = i; k < j && !overlap; ++k) overlap = uploads_overlap(g_pre[k], g_pre[j]);
+'''
+after = '''
+    std::size_t i = 0;
+    while (i < g_pre.size()) {
+        const bool clut = g_pre[i].clut;
+        const bool ordered = !clut && !upload_injective(g_pre[i]);
+        std::size_t j = i + 1;
+        while (!ordered && j < g_pre.size() && g_pre[j].clut == clut && (clut || upload_injective(g_pre[j]))) {
+            bool overlap = false;
+            if (!clut)
+                for (std::size_t k = i; k < j && !overlap; ++k) overlap = uploads_overlap(g_pre[k], g_pre[j]);
+'''
+
+[[files.edits]]
+before = '''
+                total += g_pre[k].rec[7];
+            }
+        }
+        if (clut) g_commands.push_back({kLoadClut, 1, 1, push_params({offset, count})});
+        else dispatch_linear(kUpload, total, push_params({offset, count, total}));
+        i = j;
+    }
+    g_pre.clear();
+'''
+after = '''
+                total += g_pre[k].rec[7];
+            }
+        }
+        if (clut) {
+            g_commands.push_back({kLoadClut, 1, 1, push_params({offset, count})});
+        } else {
+            const auto lanes = ordered ? copy_lanes(g_pre[i].rec[2]) : 0u;
+            const auto cells = ordered ? (kMemorySize / 4u) * lanes : 0u;
+            if (ordered) {
+                reserve_copy_winners(cells);
+                dispatch_linear(kWinnersClear, cells, push_params({cells}));
+            }
+            const auto param = push_params({offset, count, total, cells, lanes});
+            if (ordered) dispatch_linear(kUploadWinners, total, param);
+            dispatch_linear(kUpload, total, param);
+        }
+        i = j;
+    }
+    g_pre.clear();
+'''
+
+[[files.edits]]
+before = '''
+
+WGPUBindGroup command_group(Pipeline pipeline) {
+    if (g_groups_dirty || !g_group) throw std::runtime_error("GS bind groups need rebuilding");
+    const bool copy = pipeline == kCopyRead || pipeline == kCopyWrite || pipeline == kCopyWinners;
+    if (copy && g_copy_winners) {
+        if (!g_copy_group) throw std::runtime_error("ordered copy requires winner bind group");
+        return g_copy_group;
+'''
+after = '''
+
+WGPUBindGroup command_group(Pipeline pipeline) {
+    if (g_groups_dirty || !g_group) throw std::runtime_error("GS bind groups need rebuilding");
+    const bool copy = pipeline == kCopyRead || pipeline == kCopyWrite || pipeline == kCopyWinners ||
+                      pipeline == kUpload || pipeline == kWinnersClear || pipeline == kUploadWinners;
+    if (copy && g_copy_winners) {
+        if (!g_copy_group) throw std::runtime_error("ordered copy requires winner bind group");
+        return g_copy_group;
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "b7cfa5aef8407705dc84a3bdecbbfe08238736b8bc8d37e9ea39345c2c2f513a"
+after_sha256 = "13db76cb4c4213e2f60d5b8f1915fc6800d2c7769f19c83f7f2b13ecaee4d9fc"
 
 [[files.edits]]
 before = '''
@@ -1615,11 +1794,113 @@ after = '''
 
 @compute @workgroup_size(256)
 '''
+
+[[files.edits]]
+before = '''
+}
+
+
+@compute @workgroup_size(64)
+fn upload(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    if (i >= prm(2u)) {
+        return;
+    }
+    let records = prm(0u);
+    var lo = 0u;
+    var hi = prm(1u);
+'''
+after = '''
+}
+
+
+fn upload_record(i: u32) -> u32 {
+    let records = prm(0u);
+    var lo = 0u;
+    var hi = prm(1u);
+'''
+
+[[files.edits]]
+before = '''
+            hi = mid;
+        }
+    }
+    let r = records + lo * 12u;
+    let k = i - data[r + 11u];
+    let rrw = data[r + 5u];
+    let p = data[r + 6u] + k;
+    let x = (data[r + 3u] + p % rrw) & 0x7FFu;
+    let y = (data[r + 4u] + p / rrw) & 0x7FFu;
+    let bpp = data[r + 10u] & 0xFFu;
+    var v = 0u;
+    if ((data[r + 10u] & 0x80000000u) != 0u) {
+'''
+after = '''
+            hi = mid;
+        }
+    }
+    return records + lo * 12u;
+}
+
+fn upload_location(r: u32, k: u32) -> Loc {
+    let p = data[r + 6u] + k;
+    let x = (data[r + 3u] + p % data[r + 5u]) & 0x7FFu;
+    let y = (data[r + 4u] + p / data[r + 5u]) & 0x7FFu;
+    return locate(data[r + 2u], data[r], data[r + 1u], x, y);
+}
+
+@compute @workgroup_size(64)
+fn winners_clear(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    if (i < prm(0u)) { atomicStore(&copy_winners[i], 0u); }
+}
+
+@compute @workgroup_size(64)
+fn upload_winners_elect(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    if (i >= prm(2u)) { return; }
+    let r = upload_record(i);
+    let l = upload_location(r, i - data[r + 11u]);
+    atomicMax(&copy_winners[copy_key(l, prm(4u))], i + 1u);
+}
+
+@compute @workgroup_size(64)
+fn upload(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    if (i >= prm(2u)) { return; }
+    let r = upload_record(i);
+    let k = i - data[r + 11u];
+    let l = upload_location(r, k);
+    if (prm(3u) != 0u && atomicLoad(&copy_winners[copy_key(l, prm(4u))]) != i + 1u) { return; }
+    let bpp = data[r + 10u] & 0xFFu;
+    var v = 0u;
+    if ((data[r + 10u] & 0x80000000u) != 0u) {
+'''
+
+[[files.edits]]
+before = '''
+    } else {
+        v = bits_at(data[r + 8u], data[r + 9u] + k * bpp, bpp);
+    }
+    write_pixel(data[r + 2u], data[r], data[r + 1u], x, y, v);
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+    } else {
+        v = bits_at(data[r + 8u], data[r + 9u] + k * bpp, bpp);
+    }
+    for (var phase = 0u; phase < SCALE * SCALE; phase = phase + 1u) { store(l, phase, v); }
+}
+
+@compute @workgroup_size(64)
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "70452755813fbf61f28c920606a9754ff144140e2d230808b6df83e1541cd593"
+after_sha256 = "7d374da86427142c56734084ddfae43a2fe52276826abbd615cf39a5296c9d19"
 
 [[files.edits]]
 before = '''
@@ -2301,4 +2582,106 @@ after = '''
 }
 
 @compute @workgroup_size(256)
+'''
+
+[[files.edits]]
+before = '''
+}
+
+
+@compute @workgroup_size(64)
+fn upload(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    if (i >= prm(2u)) {
+        return;
+    }
+    let records = prm(0u);
+    var lo = 0u;
+    var hi = prm(1u);
+'''
+after = '''
+}
+
+
+fn upload_record(i: u32) -> u32 {
+    let records = prm(0u);
+    var lo = 0u;
+    var hi = prm(1u);
+'''
+
+[[files.edits]]
+before = '''
+            hi = mid;
+        }
+    }
+    let r = records + lo * 12u;
+    let k = i - data[r + 11u];
+    let rrw = data[r + 5u];
+    let p = data[r + 6u] + k;
+    let x = (data[r + 3u] + p % rrw) & 0x7FFu;
+    let y = (data[r + 4u] + p / rrw) & 0x7FFu;
+    let bpp = data[r + 10u] & 0xFFu;
+    var v = 0u;
+    if ((data[r + 10u] & 0x80000000u) != 0u) {
+'''
+after = '''
+            hi = mid;
+        }
+    }
+    return records + lo * 12u;
+}
+
+fn upload_location(r: u32, k: u32) -> Loc {
+    let p = data[r + 6u] + k;
+    let x = (data[r + 3u] + p % data[r + 5u]) & 0x7FFu;
+    let y = (data[r + 4u] + p / data[r + 5u]) & 0x7FFu;
+    return locate(data[r + 2u], data[r], data[r + 1u], x, y);
+}
+
+@compute @workgroup_size(64)
+fn winners_clear(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    if (i < prm(0u)) { atomicStore(&copy_winners[i], 0u); }
+}
+
+@compute @workgroup_size(64)
+fn upload_winners_elect(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    if (i >= prm(2u)) { return; }
+    let r = upload_record(i);
+    let l = upload_location(r, i - data[r + 11u]);
+    atomicMax(&copy_winners[copy_key(l, prm(4u))], i + 1u);
+}
+
+@compute @workgroup_size(64)
+fn upload(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    if (i >= prm(2u)) { return; }
+    let r = upload_record(i);
+    let k = i - data[r + 11u];
+    let l = upload_location(r, k);
+    if (prm(3u) != 0u && atomicLoad(&copy_winners[copy_key(l, prm(4u))]) != i + 1u) { return; }
+    let bpp = data[r + 10u] & 0xFFu;
+    var v = 0u;
+    if ((data[r + 10u] & 0x80000000u) != 0u) {
+'''
+
+[[files.edits]]
+before = '''
+    } else {
+        v = bits_at(data[r + 8u], data[r + 9u] + k * bpp, bpp);
+    }
+    write_pixel(data[r + 2u], data[r], data[r + 1u], x, y, v);
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+    } else {
+        v = bits_at(data[r + 8u], data[r + 9u] + k * bpp, bpp);
+    }
+    for (var phase = 0u; phase < SCALE * SCALE; phase = phase + 1u) { store(l, phase, v); }
+}
+
+@compute @workgroup_size(64)
 '''
