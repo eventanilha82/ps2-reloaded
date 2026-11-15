@@ -100,6 +100,20 @@ def main():
         bounded([str(texture_test), str(texture_fixture), *arguments], cwd=work,
                 env=environment, log=log, timeout=20)
         print(log.read_text(), end="")
+    copy_order_test = work / "gs-copy-order"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
+               f"-I{stage / 'third_party/wgpu-native/include'}",
+               str(ROOT / "tests/gs_copy_order.cpp"), "-o", str(copy_order_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "copy-order-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(copy_order_test)],
+                cwd=work, env=environment, log=work / "copy-order-sign.log", timeout=15)
+    log = work / "copy-order-proof.log"
+    bounded([str(copy_order_test), "--proof"], cwd=work, env=environment, log=log, timeout=60)
+    if "[copy-order-proof] passed:" not in log.read_text():
+        raise RuntimeError(f"Missing CPU-observed injectivity result; log: {log}")
+    print(log.read_text(), end="")
     if args.gpu:
         formats_test = work / "gs-formats"
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
@@ -181,6 +195,15 @@ def main():
             diagnostic = log.read_text()
             if "[gs-local-copy] passed: 5 capacity cases, 13 raw formats" not in diagnostic or f"all {scale * scale} phases, scale {scale}" not in diagnostic:
                 raise RuntimeError(f"Missing bounded local-copy result; log: {log}")
+            print(diagnostic, end="")
+            log = work / f"copy-order-gpu-{scale}.log"
+            bounded([str(copy_order_test)], cwd=work,
+                    env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=90)
+            diagnostic = log.read_text()
+            if (f"[copy-order] cases=23 failed=0 scale={scale} phases={scale * scale}" not in diagnostic
+                    or "[copy-order] resource controls passed:" not in diagnostic
+                    or "[copy-order] slot7 passed:" not in diagnostic):
+                raise RuntimeError(f"Missing ordered-copy/group result; log: {log}")
             print(diagnostic, end="")
             log = work / f"raster-gpu-{scale}.log"
             bounded([str(raster_test)], cwd=work,

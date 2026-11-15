@@ -17,6 +17,9 @@
   across uploads, copies and texture queries with unaligned bases.
 - **GS copies:** snapshots bounded to their reserved region preserve display
   history during large transfers; formats and 1–8× phases checked.
+- **Copy ordering:** per-field election for overlapping destinations preserves
+  the CPU contract's final writer. Proven distinct destinations retain the
+  direct path; buffer/group limits and creation failures are explicit.
 - **Audio/cadence:** wide mixer intermediates, SPSC PCM transport,
   prefill/drain, a GS consumer separate from UI, and AppKit availability
   controlling new presentation acquisitions on macOS.

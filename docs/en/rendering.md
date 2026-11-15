@@ -104,9 +104,32 @@ allocation or changing format normalization.
 
 Regression checks cover whole VRAM and a display-history guard at 1–8×, including
 the maximum 4095×4095 rectangle, 13 source formats, directions and wrap.
-Ordering different writes that reach the same destination remains a separate
-question; the fixture does not depend on that ordering.
+The C31 fixture uses equal values at colliding destinations. C32 handles
+ordering between different writes.
 [Method and limits](../evidence/gpu-local-copy.json).
+
+## Local-copy ordering
+
+C32 retains the direct path when it proves destination fields are distinct.
+The proof requires unwrapped coordinates, a page width compatible with pitch,
+and a span below the physical period of 512 pages. Otherwise, a pass elects
+the largest destination index `y*w+x+1` per field; only that pixel writes,
+across every phase. DIR still selects the frozen source. This reproduces
+the existing CPU runtime's contract.
+
+Transient winner storage grows on demand from 4 to 32 MiB, independently
+of scale. Every copy clears its domain before election. Adapter limits and
+creation failures are checked; old groups are replaced only after new groups
+are created, and pending groups cannot execute. Raster/decode and copy use
+separate groups with the same slot 7 in
+[statically disjoint entry-point interfaces](https://www.w3.org/TR/WGSL/#resource-interface).
+Winner storage is excluded from snapshots; its values are never reused as
+state between copies.
+
+Regressions check 4/8/16/24/32-bit fields, winner indices even with equal
+data, queued commands, buffer growth and return to decode/raster.
+This does not define the provenance needed for scaled target filtering.
+[Contract, controls and limits](../evidence/gpu-copy-order.json).
 
 ## Raster scheduling
 

@@ -17,6 +17,9 @@
   subpixels em uploads, cópias e consultas com bases não alinhadas.
 - **Cópias GS:** snapshots limitados à área reservada preservam o histórico
   de display em transferências grandes; formatos e fases de 1–8× verificados.
+- **Ordem das cópias:** eleição por campo para destinos sobrepostos preserva
+  a última escrita do contrato CPU. Destinos provados distintos mantêm o
+  caminho direto; limites e criação de buffers/grupos têm falha explícita.
 - **Áudio e cadência:** mixer com intermediários largos, transporte PCM SPSC,
   prefill/drenagem, consumidor GS separado da UI e disponibilidade AppKit
   controlando novas aquisições de apresentação no macOS.

@@ -309,7 +309,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "025c7618892f3f18eaa628bc255e5dcae8117609525eebfa028e04578e1b433a"
+after_sha256 = "b8c860e3a9ee5b6c835ef274085d7f599123d1c83454b784f5b09db4b61a032f"
 
 [[files.edits]]
 before = '''
@@ -879,10 +879,337 @@ after = '''void local_copy(const State &s) {
 }
 
 '''
+
+[[files.edits]]
+before = '''
+#include <cstring>
+#include <deque>
+#include <memory>
+#include <string>
+#include <unordered_map>
+
+'''
+after = '''
+#include <cstring>
+#include <deque>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <unordered_map>
+
+'''
+
+[[files.edits]]
+before = '''
+
+namespace {
+
+enum Pipeline { kUpload, kCopyRead, kCopyWrite, kLoadClut, kDisplay, kRaster, kRasterAA1, kResolve, kSnapshot, kDecode, kPipelines };
+const char *const kEntryPoints[kPipelines] = {"upload", "copy_read", "copy_write", "load_clut", "display", "raster", "raster", "resolve", "snapshot", "decode"};
+
+constexpr std::uint32_t kParamStride = 256;
+constexpr std::uint32_t kClutSlots = 2048;
+'''
+after = '''
+
+namespace {
+
+enum Pipeline { kUpload, kCopyRead, kCopyWrite, kLoadClut, kDisplay, kRaster, kRasterAA1, kResolve, kSnapshot, kDecode, kCopyWinners, kPipelines };
+const char *const kEntryPoints[kPipelines] = {"upload", "copy_read", "copy_write", "load_clut", "display", "raster", "raster", "resolve", "snapshot", "decode", "copy_winners_elect"};
+
+constexpr std::uint32_t kParamStride = 256;
+constexpr std::uint32_t kClutSlots = 2048;
+'''
+
+[[files.edits]]
+before = '''
+std::uint64_t g_params_size = 0, g_data_size = 0;
+WGPUBindGroupLayout g_layout = nullptr;
+WGPUPipelineLayout g_pipeline_layout = nullptr;
+WGPUBindGroup g_group = nullptr;
+WGPUComputePipeline g_pipelines[kPipelines] = {};
+
+struct Command {
+'''
+after = '''
+std::uint64_t g_params_size = 0, g_data_size = 0;
+WGPUBindGroupLayout g_layout = nullptr;
+WGPUPipelineLayout g_pipeline_layout = nullptr;
+WGPUBindGroup g_group = nullptr, g_copy_group = nullptr;
+bool g_groups_dirty = true;
+WGPUBuffer g_copy_winners = nullptr;
+std::uint64_t g_copy_winners_bytes = 0, g_copy_buffer_limit = 0;
+WGPUComputePipeline g_pipelines[kPipelines] = {};
+
+struct Command {
+'''
+
+[[files.edits]]
+before = '''
+    return wgpuDeviceCreateBuffer(g_device, &d);
+}
+
+void rebuild_group() {
+    if (g_group) wgpuBindGroupRelease(g_group);
+    WGPUBindGroupEntry e[8] = {};
+    WGPUBuffer buffers[8] = {g_vram, g_tables, g_params, g_data, g_clut, g_scratch, g_cache, g_decoded};
+    for (int i = 0; i < 8; ++i) {
+'''
+after = '''
+    return wgpuDeviceCreateBuffer(g_device, &d);
+}
+
+template <class Create, class Release>
+auto checked_resource(Create create, Release release, const char *message) {
+    // Pinned wgpu-native implements these two error-scope filters.
+    constexpr std::array filters{WGPUErrorFilter_Validation, WGPUErrorFilter_OutOfMemory};
+    for (const auto filter : filters) wgpuDevicePushErrorScope(g_device, filter);
+    auto resource = create();
+    bool failed = !resource;
+    for (std::size_t i = 0; i < filters.size(); ++i) {
+        struct Result { bool done = false, failed = false; } result;
+        WGPUPopErrorScopeCallbackInfo callback = WGPU_POP_ERROR_SCOPE_CALLBACK_INFO_INIT;
+        callback.mode = WGPUCallbackMode_AllowProcessEvents;
+        callback.callback = [](WGPUPopErrorScopeStatus status, WGPUErrorType type, WGPUStringView, void *out, void *) {
+            auto &r = *static_cast<Result *>(out);
+            r.failed = status != WGPUPopErrorScopeStatus_Success || type != WGPUErrorType_NoError;
+            r.done = true;
+        };
+        callback.userdata1 = &result;
+        wgpuDevicePopErrorScope(g_device, callback);
+        wait_until(result.done);
+        failed = failed || result.failed;
+    }
+    if (failed) {
+        if (resource) release(resource);
+        throw std::runtime_error(message);
+    }
+    return resource;
+}
+
+void rebuild_group() {
+    g_groups_dirty = true;
+    WGPUBindGroupEntry e[8] = {};
+    WGPUBuffer buffers[8] = {g_vram, g_tables, g_params, g_data, g_clut, g_scratch, g_cache, g_decoded};
+    for (int i = 0; i < 8; ++i) {
+'''
+
+[[files.edits]]
+before = '''
+    d.layout = g_layout;
+    d.entryCount = 8;
+    d.entries = e;
+    g_group = wgpuDeviceCreateBindGroup(g_device, &d);
+}
+
+void ensure_capacity() {
+'''
+after = '''
+    d.layout = g_layout;
+    d.entryCount = 8;
+    d.entries = e;
+    auto next = checked_resource([&] { return wgpuDeviceCreateBindGroup(g_device, &d); },
+                                 wgpuBindGroupRelease, "GS bind group creation failed");
+    WGPUBindGroup next_copy = nullptr;
+    try {
+        if (g_copy_winners) {
+            e[7].buffer = g_copy_winners;
+            next_copy = checked_resource([&] { return wgpuDeviceCreateBindGroup(g_device, &d); },
+                                         wgpuBindGroupRelease, "copy bind group creation failed");
+        }
+    } catch (...) {
+        wgpuBindGroupRelease(next);
+        throw;
+    }
+    if (g_group) wgpuBindGroupRelease(g_group);
+    if (g_copy_group) wgpuBindGroupRelease(g_copy_group);
+    g_group = next;
+    g_copy_group = next_copy;
+    g_groups_dirty = false;
+}
+
+WGPUBindGroup command_group(Pipeline pipeline) {
+    if (g_groups_dirty || !g_group) throw std::runtime_error("GS bind groups need rebuilding");
+    const bool copy = pipeline == kCopyRead || pipeline == kCopyWrite || pipeline == kCopyWinners;
+    if (copy && g_copy_winners) {
+        if (!g_copy_group) throw std::runtime_error("ordered copy requires winner bind group");
+        return g_copy_group;
+    }
+    return g_group;
+}
+
+void ensure_capacity() {
+'''
+
+[[files.edits]]
+before = '''
+        g_params = make_buffer(g_params_size, WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst);
+        changed = true;
+    }
+    if (changed || !g_group) rebuild_group();
+}
+
+void profile_submit() {
+'''
+after = '''
+        g_params = make_buffer(g_params_size, WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst);
+        changed = true;
+    }
+    g_groups_dirty = g_groups_dirty || changed;
+    if (g_groups_dirty || !g_group) rebuild_group();
+}
+
+void profile_submit() {
+'''
+
+[[files.edits]]
+before = '''
+        WGPUComputePassEncoder pass = wgpuCommandEncoderBeginComputePass(enc, &cd);
+        wgpuComputePassEncoderSetPipeline(pass, g_pipelines[c.pipeline]);
+        const std::uint32_t offset = c.param * kParamStride;
+        wgpuComputePassEncoderSetBindGroup(pass, 0, g_group, 1, &offset);
+        wgpuComputePassEncoderDispatchWorkgroups(pass, c.x, c.y, 1);
+        wgpuComputePassEncoderEnd(pass);
+        wgpuComputePassEncoderRelease(pass);
+'''
+after = '''
+        WGPUComputePassEncoder pass = wgpuCommandEncoderBeginComputePass(enc, &cd);
+        wgpuComputePassEncoderSetPipeline(pass, g_pipelines[c.pipeline]);
+        const std::uint32_t offset = c.param * kParamStride;
+        wgpuComputePassEncoderSetBindGroup(pass, 0, command_group(c.pipeline), 1, &offset);
+        wgpuComputePassEncoderDispatchWorkgroups(pass, c.x, c.y, 1);
+        wgpuComputePassEncoderEnd(pass);
+        wgpuComputePassEncoderRelease(pass);
+'''
+
+[[files.edits]]
+before = '''
+            current = c.pipeline;
+        }
+        const std::uint32_t offset = c.param * kParamStride;
+        wgpuComputePassEncoderSetBindGroup(pass, 0, g_group, 1, &offset);
+        wgpuComputePassEncoderDispatchWorkgroups(pass, c.x, c.y, 1);
+    }
+    wgpuComputePassEncoderEnd(pass);
+'''
+after = '''
+            current = c.pipeline;
+        }
+        const std::uint32_t offset = c.param * kParamStride;
+        wgpuComputePassEncoderSetBindGroup(pass, 0, command_group(c.pipeline), 1, &offset);
+        wgpuComputePassEncoderDispatchWorkgroups(pass, c.x, c.y, 1);
+    }
+    wgpuComputePassEncoderEnd(pass);
+'''
+
+[[files.edits]]
+before = '''
+    }
+    WGPULimits supported = WGPU_LIMITS_INIT;
+    const bool have_limits = wgpuAdapterGetLimits(adapter, &supported) == WGPUStatus_Success;
+    g_scale = have_limits ? ps2::host::scale::fit(requested_scale, supported.maxBufferSize,
+                                                supported.maxStorageBufferBindingSize,
+                                                supported.maxTextureDimension2D) : 0;
+'''
+after = '''
+    }
+    WGPULimits supported = WGPU_LIMITS_INIT;
+    const bool have_limits = wgpuAdapterGetLimits(adapter, &supported) == WGPUStatus_Success;
+    g_copy_buffer_limit = have_limits ? std::min(supported.maxBufferSize, supported.maxStorageBufferBindingSize) : 0;
+    g_scale = have_limits ? ps2::host::scale::fit(requested_scale, supported.maxBufferSize,
+                                                supported.maxStorageBufferBindingSize,
+                                                supported.maxTextureDimension2D) : 0;
+'''
+
+[[files.edits]]
+before = '''
+    im.pending.insert(im.pending.end(), data, data + bytes);
+}
+
+void local_copy(const State &s) {
+    flush_all();
+    const std::uint64_t buf = s.bitbltbuf, pos = s.trxpos, reg = s.trxreg;
+'''
+after = '''
+    im.pending.insert(im.pending.end(), data, data + bytes);
+}
+
+bool copy_injective(std::uint32_t bw, std::uint32_t psm, std::uint32_t x, std::uint32_t y, std::uint32_t w, std::uint32_t h) {
+    if (!w || !h || x >= 2048u || y >= 2048u || w > 2048u - x || h > 2048u - y) return false;
+    std::uint32_t pw, ph;
+    page_size(psm, pw, ph);
+    const std::uint32_t per_row = std::max(1u, bw * 64u / pw);
+    const std::uint32_t dx = (x + w - 1u) / pw - x / pw;
+    const std::uint32_t dy = (y + h - 1u) / ph - y / ph;
+    return dx < per_row && dy * per_row + dx < 512u;
+}
+
+std::uint32_t copy_lanes(std::uint32_t psm) {
+    switch (psm) {
+    case 2: case 10: case 50: case 58: return 2;
+    case 19: return 4;
+    case 20: return 8;
+    default: return 1;
+    }
+}
+
+void reserve_copy_winners(std::uint32_t cells) {
+    const std::uint64_t bytes = static_cast<std::uint64_t>(cells) * 4;
+    if (bytes <= g_copy_winners_bytes) return;
+    if (bytes > g_copy_buffer_limit) throw std::runtime_error("local-copy winner buffer exceeds adapter limits");
+    auto next = checked_resource([&] { return make_buffer(bytes, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc); },
+                                 wgpuBufferRelease, "local-copy winner buffer creation failed");
+    if (g_copy_winners) wgpuBufferRelease(g_copy_winners);
+    g_copy_winners = next;
+    g_copy_winners_bytes = bytes;
+    g_groups_dirty = true;
+}
+
+void local_copy(const State &s) {
+    flush_all();
+    const std::uint64_t buf = s.bitbltbuf, pos = s.trxpos, reg = s.trxreg;
+'''
+
+[[files.edits]]
+before = '''
+    const std::uint32_t spsm = static_cast<std::uint32_t>(buf >> 24) & 0x3Fu;
+    const std::uint32_t ssax = static_cast<std::uint32_t>(pos) & 0x7FFu;
+    const std::uint32_t ssay = static_cast<std::uint32_t>(pos >> 16) & 0x7FFu;
+    const std::uint32_t read = push_params({sbp, sbw, spsm, ssax, ssay, w, h, full ? 1u : 0u, reads});
+    const std::uint32_t write = push_params({static_cast<std::uint32_t>(buf >> 32) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 48) & 0x3Fu, static_cast<std::uint32_t>(buf >> 56) & 0x3Fu,
+                                             static_cast<std::uint32_t>(pos >> 32) & 0x7FFu, static_cast<std::uint32_t>(pos >> 48) & 0x7FFu, w, h,
+                                             static_cast<std::uint32_t>(pos >> 59) & 3u, sbp, sbw, spsm, ssax, ssay, full ? 1u : 0u});
+    dispatch_linear(kCopyRead, reads, read);
+    dispatch_linear(kCopyWrite, writes, write);
+}
+
+'''
+after = '''
+    const std::uint32_t spsm = static_cast<std::uint32_t>(buf >> 24) & 0x3Fu;
+    const std::uint32_t ssax = static_cast<std::uint32_t>(pos) & 0x7FFu;
+    const std::uint32_t ssay = static_cast<std::uint32_t>(pos >> 16) & 0x7FFu;
+    const std::uint32_t dbw = static_cast<std::uint32_t>(buf >> 48) & 0x3Fu;
+    const std::uint32_t dpsm = static_cast<std::uint32_t>(buf >> 56) & 0x3Fu;
+    const std::uint32_t dsax = static_cast<std::uint32_t>(pos >> 32) & 0x7FFu;
+    const std::uint32_t dsay = static_cast<std::uint32_t>(pos >> 48) & 0x7FFu;
+    const bool ordered = !copy_injective(dbw, dpsm, dsax, dsay, w, h);
+    const std::uint32_t lanes = copy_lanes(dpsm);
+    const std::uint32_t cells = ordered ? (1u << 20) * lanes : 0;
+    if (ordered) reserve_copy_winners(cells);
+    const std::uint32_t read = push_params({sbp, sbw, spsm, ssax, ssay, w, h, full ? 1u : 0u, reads, cells});
+    const std::uint32_t write = push_params({static_cast<std::uint32_t>(buf >> 32) & 0x3FFFu, static_cast<std::uint32_t>(buf >> 48) & 0x3Fu, static_cast<std::uint32_t>(buf >> 56) & 0x3Fu,
+                                             static_cast<std::uint32_t>(pos >> 32) & 0x7FFu, static_cast<std::uint32_t>(pos >> 48) & 0x7FFu, w, h,
+                                             static_cast<std::uint32_t>(pos >> 59) & 3u, sbp, sbw, spsm, ssax, ssay, full ? 1u : 0u, cells, lanes});
+    dispatch_linear(kCopyRead, std::max(reads, cells), read);
+    if (ordered) dispatch_linear(kCopyWinners, static_cast<std::uint32_t>(pixels), write);
+    dispatch_linear(kCopyWrite, writes, write);
+}
+
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "bbba4243e90883edf15916cfaa01ddf38c42ebeb3251eaec54dec2eaebf1341a"
+after_sha256 = "b7cfa5aef8407705dc84a3bdecbbfe08238736b8bc8d37e9ea39345c2c2f513a"
 
 [[files.edits]]
 before = '''
@@ -1175,11 +1502,124 @@ fn copy_write(@builtin(global_invocation_id) gid: vec3<u32>) {
 }
 
 '''
+
+[[files.edits]]
+before = '''
+@group(0) @binding(5) var<storage, read_write> scratch: array<u32>;
+@group(0) @binding(6) var<storage, read> cache: array<u32>;
+@group(0) @binding(7) var<storage, read_write> decoded: array<u32>;
+
+override SCALE: u32 = 1u;
+
+'''
+after = '''
+@group(0) @binding(5) var<storage, read_write> scratch: array<u32>;
+@group(0) @binding(6) var<storage, read> cache: array<u32>;
+@group(0) @binding(7) var<storage, read_write> decoded: array<u32>;
+@group(0) @binding(7) var<storage, read_write> copy_winners: array<atomic<u32>>;
+
+override SCALE: u32 = 1u;
+
+'''
+
+[[files.edits]]
+before = '''
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let n = SCALE * SCALE;
+    if (i >= prm(8u)) {
+        return;
+    }
+'''
+after = '''
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let n = SCALE * SCALE;
+    if (i < prm(9u)) {
+        atomicStore(&copy_winners[i], 0u);
+    }
+    if (i >= prm(8u)) {
+        return;
+    }
+'''
+
+[[files.edits]]
+before = '''
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+fn copy_key(l: Loc, lanes: u32) -> u32 {
+    return l.word * lanes + select(0u, l.shift / (32u / lanes), lanes > 1u);
+}
+
+@compute @workgroup_size(64)
+fn copy_winners_elect(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    if (i >= w * prm(6u)) { return; }
+    let dst = locate(prm(2u), prm(0u), prm(1u), (prm(3u) + i % w) & 0x7FFu, (prm(4u) + i / w) & 0x7FFu);
+    atomicMax(&copy_winners[copy_key(dst, prm(15u))], i + 1u);
+}
+
+@compute @workgroup_size(64)
+'''
+
+[[files.edits]]
+before = '''
+    let k = i % n;
+    let x = (i / n) % w;
+    let y = (i / n) / w;
+    var sx = x;
+    var sy = y;
+    if ((dir & 1u) != 0u) {
+'''
+after = '''
+    let k = i % n;
+    let x = (i / n) % w;
+    let y = (i / n) / w;
+    let dst = locate(prm(2u), prm(0u), prm(1u), (prm(3u) + x) & 0x7FFu, (prm(4u) + y) & 0x7FFu);
+    if (prm(14u) != 0u && atomicLoad(&copy_winners[copy_key(dst, prm(15u))]) != i / n + 1u) {
+        return;
+    }
+    var sx = x;
+    var sy = y;
+    if ((dir & 1u) != 0u) {
+'''
+
+[[files.edits]]
+before = '''
+    } else {
+        value = scratch[(sy * w + sx) * n + k];
+    }
+    write_sample(prm(2u), prm(0u), prm(1u), (prm(3u) + x) & 0x7FFu, (prm(4u) + y) & 0x7FFu, k, value);
+}
+
+@compute @workgroup_size(256)
+'''
+after = '''
+    } else {
+        value = scratch[(sy * w + sx) * n + k];
+    }
+    store(dst, k, value);
+}
+
+@compute @workgroup_size(256)
+'''
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "3ca2af20039c195b967dc18f45cbc7f8cbc0b5acdd9a026f00239febc84f620d"
+after_sha256 = "70452755813fbf61f28c920606a9754ff144140e2d230808b6df83e1541cd593"
 
 [[files.edits]]
 before = '''
@@ -1748,4 +2188,117 @@ fn copy_write(@builtin(global_invocation_id) gid: vec3<u32>) {
     write_sample(prm(2u), prm(0u), prm(1u), (prm(3u) + x) & 0x7FFu, (prm(4u) + y) & 0x7FFu, k, value);
 }
 
+'''
+
+[[files.edits]]
+before = '''
+@group(0) @binding(5) var<storage, read_write> scratch: array<u32>;
+@group(0) @binding(6) var<storage, read> cache: array<u32>;
+@group(0) @binding(7) var<storage, read_write> decoded: array<u32>;
+
+override SCALE: u32 = 1u;
+
+'''
+after = '''
+@group(0) @binding(5) var<storage, read_write> scratch: array<u32>;
+@group(0) @binding(6) var<storage, read> cache: array<u32>;
+@group(0) @binding(7) var<storage, read_write> decoded: array<u32>;
+@group(0) @binding(7) var<storage, read_write> copy_winners: array<atomic<u32>>;
+
+override SCALE: u32 = 1u;
+
+'''
+
+[[files.edits]]
+before = '''
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let n = SCALE * SCALE;
+    if (i >= prm(8u)) {
+        return;
+    }
+'''
+after = '''
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    let n = SCALE * SCALE;
+    if (i < prm(9u)) {
+        atomicStore(&copy_winners[i], 0u);
+    }
+    if (i >= prm(8u)) {
+        return;
+    }
+'''
+
+[[files.edits]]
+before = '''
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+@compute @workgroup_size(64)
+'''
+after = '''
+    let x = (prm(3u) + pixel % w) & 0x7FFu;
+    let y = (prm(4u) + pixel / w) & 0x7FFu;
+    scratch[i] = read_sample(prm(2u), prm(0u), prm(1u), x, y, i % n);
+}
+
+fn copy_key(l: Loc, lanes: u32) -> u32 {
+    return l.word * lanes + select(0u, l.shift / (32u / lanes), lanes > 1u);
+}
+
+@compute @workgroup_size(64)
+fn copy_winners_elect(@builtin(global_invocation_id) gid: vec3<u32>) {
+    let i = gid.x + gid.y * 64u * 1024u;
+    let w = prm(5u);
+    if (i >= w * prm(6u)) { return; }
+    let dst = locate(prm(2u), prm(0u), prm(1u), (prm(3u) + i % w) & 0x7FFu, (prm(4u) + i / w) & 0x7FFu);
+    atomicMax(&copy_winners[copy_key(dst, prm(15u))], i + 1u);
+}
+
+@compute @workgroup_size(64)
+'''
+
+[[files.edits]]
+before = '''
+    let k = i % n;
+    let x = (i / n) % w;
+    let y = (i / n) / w;
+    var sx = x;
+    var sy = y;
+    if ((dir & 1u) != 0u) {
+'''
+after = '''
+    let k = i % n;
+    let x = (i / n) % w;
+    let y = (i / n) / w;
+    let dst = locate(prm(2u), prm(0u), prm(1u), (prm(3u) + x) & 0x7FFu, (prm(4u) + y) & 0x7FFu);
+    if (prm(14u) != 0u && atomicLoad(&copy_winners[copy_key(dst, prm(15u))]) != i / n + 1u) {
+        return;
+    }
+    var sx = x;
+    var sy = y;
+    if ((dir & 1u) != 0u) {
+'''
+
+[[files.edits]]
+before = '''
+    } else {
+        value = scratch[(sy * w + sx) * n + k];
+    }
+    write_sample(prm(2u), prm(0u), prm(1u), (prm(3u) + x) & 0x7FFu, (prm(4u) + y) & 0x7FFu, k, value);
+}
+
+@compute @workgroup_size(256)
+'''
+after = '''
+    } else {
+        value = scratch[(sy * w + sx) * n + k];
+    }
+    store(dst, k, value);
+}
+
+@compute @workgroup_size(256)
 '''
