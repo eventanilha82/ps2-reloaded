@@ -96,6 +96,20 @@ trecho conferido. O custo GPU medido e seus limites ficam em
 [desempenho](performance.md#raster-gpu); a fidelidade ampliada e o sampler de
 targets continuam com os critérios anteriores.
 
+## Descritores de formato
+
+C29 calcula na CPU os descritores de endereçamento da textura, framebuffer
+e profundidade ao preparar o estado. Os shaders comum/AA1 e o decode carregam
+os mesmos cinco campos por descritor: base, páginas por linha, tabela,
+bits de layout e máscara. Isso evita repetir os switches de formato por pixel.
+O registro passa de 25 para 40 palavras; aumenta o tráfego de setups, sem
+alterar os buffers por pixel. As chaves de cache mantêm os campos originais.
+
+A regressão compara a VRAM inteira com draws CPU em 13 formatos, com CLUT,
+UV/STQ, bases próximas ao wrap e decode ligado/desligado. Regiões físicas
+separadas preservam todas as observações de cor/Z em cada fase de 1–8×.
+[Método, custo e limites](evidence/gpu-format-descriptors.json).
+
 Implementação: `patches/ps2-web-recomp-aa1.toml`, `ps2-web-recomp-display.toml`
 e `ps2-web-recomp-presentation.toml`. [Mapa de adaptações](CONTRIBUTIONS.md).
 Evidências: [AA1](evidence/aa1-audio-validation.json),

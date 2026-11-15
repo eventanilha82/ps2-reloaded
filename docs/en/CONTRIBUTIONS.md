@@ -36,6 +36,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C26 | Escala interna / Internal scale | Opt-in 1–8× selection, per-resource limits and post-init confirmation; >1× experimental, target fidelity open | [planejamento / planning](../../native/gpu_scale.hpp), [evidência / evidence](../evidence/internal-resolution.json) |
 | C27 | SDL2 / bootstrap | VERBATIM in privately staged header-copy commands; separate cache preserves checkout and old build | [SDL2-native.toml](../../patches/SDL2-native.toml), [evidence](../evidence/macos-package.json) |
 | C28 | GPU raster | Four 8×8 groups per 16×16 bin; same per-pixel order, VRAM/subpixel validation and measured profile | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-raster-scheduling.json) |
+| C29 | GS descriptors | Compute texture/frame/Z formats once on CPU; same logical layout and decode, 13-format and 1–8× phase regression | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-format-descriptors.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
@@ -99,3 +100,15 @@ does not measure final FPS. Regressions check VRAM, subpixels and GoW I/II
 replays. [Method and limits](../evidence/gpu-raster-scheduling.json).
 Status: draft; measure focused FPS and other adapters before proposing a
 universal default. Nothing has been submitted upstream.
+
+## C29 — Draft for PS2 Web Recomp
+
+Target: `gpu/gpu.cpp` and `load_setup` in ordinary/AA1 shaders. Compute
+three address descriptors during CPU setup, retaining existing format rules
+and defaults. Shaders load their fields; each setup grows from 25 to 40 words.
+Four ABBA replays measured 11.2% lower raster time in the instrumented
+interval; final FPS remains open. The fixture compares VRAM and every
+phase at 1–8× across 13 formats, with decode on/off and a negative control.
+[Evidence](../evidence/gpu-format-descriptors.json). Status: draft; extend
+device coverage and measure presentation/audio before proposing a universal
+default. Nothing has been submitted upstream.

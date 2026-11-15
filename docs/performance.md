@@ -47,6 +47,15 @@ grupos segue o princípio de medir os limites de recursos do kernel descrito
 pela [Apple](https://developer.apple.com/videos/play/tech-talks/10580/).
 Ocupação de registradores e ganhos em outros dispositivos continuam por medir.
 
+C29 pré-calcula os descritores de formato. Quatro replays em ordem ABBA,
+com intervalos de 12 frames, mediram 18,002 ms de raster no baseline C28 e
+15,987 ms na variante (médias por versão), redução de 11,2%. Padding
+isolado teve efeito pequeno; descritores compactos ficaram mais lentos que
+os completos. O custo inclui aumentar cada setup de 100 para 160 bytes.
+São tempos do profiler com passes separados; FPS/áudio no caminho final e
+ganhos em outros dispositivos permanecem critérios independentes.
+[Evidência C29](evidence/gpu-format-descriptors.json).
+
 ## Resolução
 
 Escala interna multiplica o raster do GS; tamanho de janela e HiDPI tratam

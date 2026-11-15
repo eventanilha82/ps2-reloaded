@@ -2,6 +2,7 @@
 # Audited ps2-web-recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 # Raster scheduling keeps 16x16 primitive bins and uses four 8x8 groups per bin.
 # The command count and both shader mappings form one contract (C28).
+# C29 packs texture/frame/depth address descriptors once per CPU setup.
 
 [[files]]
 path = "raster.cpp"
@@ -308,7 +309,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "7f7e6662de03a78df65e42d405ab2f882815df4a2c538a7e0317eb4f89f56d35"
+after_sha256 = "59ef610b5911e4094f4c9a8158822439ab8cb7bbcd6fa0d242708c25b6a5329f"
 
 [[files.edits]]
 before = '''
@@ -722,10 +723,52 @@ after = '''    // g_scale was checked against the adapter before requesting a de
 before = '''std::min(tiles, 1024u), (tiles + 1023) / 1024'''
 after = '''std::min(tiles * 4u, 1024u), (tiles * 4u + 1023) / 1024'''
 
+
+[[files.edits]]
+before = '''constexpr std::uint32_t kSetupWords = 25;'''
+after = '''constexpr std::uint32_t kSetupWords = 40;'''
+
+[[files.edits]]
+before = '''std::uint32_t make_setup('''
+after = '''void pack_fmt(std::uint32_t psm, std::uint32_t bp, std::uint32_t bw, std::uint32_t *w) {
+    std::uint32_t pws = 6, phs = 5, table = 0, amask = 0, nbit = 0, fixed = 0, mask = 0xFFFFFFFFu;
+    switch (psm) {
+    case 0x30: table = 2048; break;
+    case 0x31: table = 2048; mask = 0xFFFFFF; break;
+    case 0x01: mask = 0xFFFFFF; break;
+    case 0x02: phs = 6; table = 4096; amask = 2; mask = 0xFFFF; break;
+    case 0x0A: phs = 6; table = 8192; amask = 2; mask = 0xFFFF; break;
+    case 0x32: phs = 6; table = 12288; amask = 2; mask = 0xFFFF; break;
+    case 0x3A: phs = 6; table = 16384; amask = 2; mask = 0xFFFF; break;
+    case 0x13: pws = 7; phs = 6; table = 20480; amask = 3; mask = 0xFF; break;
+    case 0x14: pws = 7; phs = 7; table = 28672; amask = 3; nbit = 1; mask = 0xF; break;
+    case 0x1B: fixed = 24; mask = 0xFF; break;
+    case 0x24: fixed = 24; mask = 0xF; break;
+    case 0x2C: fixed = 28; mask = 0xF; break;
+    default: break;
+    }
+    w[0] = bp * 256u;
+    w[1] = std::max(1u, (bw * 64u) >> pws);
+    w[2] = table;
+    w[3] = pws | (phs << 4) | (amask << 8) | (nbit << 10) | (fixed << 11);
+    w[4] = mask;
+}
+
+std::uint32_t make_setup('''
+
+[[files.edits]]
+before = '''    w[24] = 0xFFFFFFFFu;
+    return flags;'''
+after = '''    w[24] = 0xFFFFFFFFu;
+    pack_fmt(w[14], w[12], w[13], w + 25);
+    pack_fmt(w[3], w[1], w[2], w + 30);
+    pack_fmt(w[6], w[5], w[2], w + 35);
+    return flags;'''
+
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "fd184ec1233bb9fe490bce00fd707f6a6a64fe12270a01792829d2e787612c46"
+after_sha256 = "6785d2105c42fa661f49091aef0d74a78a15847071c6f839cbbdf7fac1935902"
 
 [[files.edits]]
 before = '''
@@ -906,11 +949,32 @@ after = '''(origin & 0xFFFFu) * 16u + lid.x + (group & 1u) * 8u;'''
 before = '''(origin >> 16u) * 16u + lid.y;'''
 after = '''(origin >> 16u) * 16u + lid.y + ((group >> 1u) & 1u) * 8u;'''
 
+
+[[files.edits]]
+before = '''const SETUP_WORDS: u32 = 25u;'''
+after = '''const SETUP_WORDS: u32 = 40u;'''
+
+[[files.edits]]
+before = '''fn load_setup(at: u32) -> Setup {'''
+after = '''fn packed_fmt(at: u32) -> Fmt {
+    return Fmt(data[at], data[at + 1u], data[at + 2u], data[at + 3u], data[at + 4u]);
+}
+
+fn load_setup(at: u32) -> Setup {'''
+
+[[files.edits]]
+before = '''    s.tf = fmt_of(s.tpsm, s.tbp, s.tbw);
+    s.ff = fmt_of(s.fpsm, s.fbp, s.fbw);
+    s.zf = fmt_of(s.zpsm, s.zbp, s.fbw);'''
+after = '''    s.tf = packed_fmt(at + 25u);
+    s.ff = packed_fmt(at + 30u);
+    s.zf = packed_fmt(at + 35u);'''
+
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "263f67f9e24d851467ae8d8de5350639ec4fd3a572b55f7b8da2fcd373932cb5"
+after_sha256 = "bd051496f92f1755b53f5229eae42a4b14a214e50cfd4274a85d6ab791bdea6a"
 
 [[files.edits]]
 before = '''
@@ -1368,3 +1432,24 @@ after = '''(origin & 0xFFFFu) * 16u + lid.x + (group & 1u) * 8u;'''
 [[files.edits]]
 before = '''(origin >> 16u) * 16u + lid.y;'''
 after = '''(origin >> 16u) * 16u + lid.y + ((group >> 1u) & 1u) * 8u;'''
+
+
+[[files.edits]]
+before = '''const SETUP_WORDS: u32 = 25u;'''
+after = '''const SETUP_WORDS: u32 = 40u;'''
+
+[[files.edits]]
+before = '''fn load_setup(at: u32) -> Setup {'''
+after = '''fn packed_fmt(at: u32) -> Fmt {
+    return Fmt(data[at], data[at + 1u], data[at + 2u], data[at + 3u], data[at + 4u]);
+}
+
+fn load_setup(at: u32) -> Setup {'''
+
+[[files.edits]]
+before = '''    s.tf = fmt_of(s.tpsm, s.tbp, s.tbw);
+    s.ff = fmt_of(s.fpsm, s.fbp, s.fbw);
+    s.zf = fmt_of(s.zpsm, s.zbp, s.fbw);'''
+after = '''    s.tf = packed_fmt(at + 25u);
+    s.ff = packed_fmt(at + 30u);
+    s.zf = packed_fmt(at + 35u);'''
