@@ -135,6 +135,28 @@ dados iguais, filas, crescimento de buffers e retorno ao decode/raster.
 Isso não define a proveniência necessária ao filtro de targets ampliados.
 [Contrato, controles e limites](evidence/gpu-copy-order.json).
 
+## Uploads e ordem física
+
+C33 aplica a ordem do stream aos uploads host → VRAM. Operações sem prova
+de destinos distintos executam isoladas: a eleição por campo escolhe o
+último pixel, que escreve todas as fases. Chunks da mesma imagem só podem
+compartilhar um dispatch quando seus intervalos de stream são disjuntos e
+a união de seus retângulos tem uma prova de injetividade.
+
+Conflitos com framebuffer, profundidade e texturas de desenhos pendentes
+usam interseção circular dos endereços físicos de 4 MiB. Isso impede mover
+um upload para antes de um desenho quando a sobreposição atravessa o fim
+da VRAM. As interseções de snapshots conservam seu contrato anterior.
+
+A eleição reutiliza o buffer limitado de C32. Limpar 4–32 MiB por chunk
+não injetivo tem custo; destinos provados distintos mantêm o caminho
+direto. Essa correção não implementa a proveniência ou o novo filtro de
+targets ampliados. [Controles e limites](evidence/gpu-upload-order.json).
+
+O supervisor GS encerra seu grupo de teste em `finally`, inclusive no
+cancelamento. O teste nativo usa o mesmo supervisor com prazo global
+para a matriz ampliada e tempo de drenagem maior que o do filho.
+
 ## Agendamento do raster
 
 C28 conserva os bins de primitivas de 16×16 e distribui cada bin entre quatro

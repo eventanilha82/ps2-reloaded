@@ -1,0 +1,415 @@
+{
+  "adaptation": "C33",
+  "date": "2026-11-15",
+  "status": "validated within recorded scope",
+  "platform": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "adapter": "Apple M4",
+    "backend": "Metal"
+  },
+  "upstream_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "contract": "Host-to-local stream order from existing CPU pixel writes; not an independent PS2 hardware observation.",
+  "mechanism": {
+    "direct_path": "Each op proves distinct destination fields. Joint injectivity and disjoint stream intervals are required for the same-image batching shortcut.",
+    "ordered_path": "Non-injective ops execute separately; clear existing winner domain, elect largest op pixel index+1 per field, then let that pixel write every phase.",
+    "pending_draws": "Circular physical 4 MiB overlap protects pending framebuffer, depth and texture accesses from upload reordering. Global Range/snapshot intersections remain unchanged.",
+    "resources": "Reuses C32 checked winner buffer, up to 32 MiB and independent of scale. Clears 4-32 MiB per ordered chunk; no sustained performance improvement claimed.",
+    "game_logic_clocks_or_snapshot_format_changed": false
+  },
+  "source_hashes": {
+    "gpu.cpp": "4614e39f3f8dc9cc5b07e643f525c29923936d7612dcaae33f45fab98b409878",
+    "gs.wgsl": "13db76cb4c4213e2f60d5b8f1915fc6800d2c7769f19c83f7f2b13ecaee4d9fc",
+    "gs_aa1.wgsl": "7d374da86427142c56734084ddfae43a2fe52276826abbd615cf39a5296c9d19"
+  },
+  "fixture_sha256": "eec2bd7b7b2a67e8a8b80085926423d9872c724319e18b368d59ee550b35fb00",
+  "baseline_control": {
+    "scale": 2,
+    "cases": 53,
+    "observed_failures": 21,
+    "exit": 1,
+    "log_sha256": "e0ba5dbe2fe4e2d73a60173aae4e75e0abd0159a603f57b442de496878a5ef00",
+    "scope": "Frozen C32 code and53-case fixture in expanded-v2. Race outcomes are nondeterministic; this is the recorded observation."
+  },
+  "cpu_planner": {
+    "pairs": 92,
+    "coalesced": 39,
+    "refused": 53,
+    "physically_shared": 53,
+    "oracle": "Independent CPU write_pixel field masks; coalesced pairs must share no physical bits."
+  },
+  "private_matrix": {
+    "cases": 424,
+    "cases_per_scale": 53,
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "scope": "Prior fixture before adding queued buffer growth; frozen source and binary in validated-v1."
+  },
+  "integrated_matrix": {
+    "directory": ".work/gs-smoke/1794739592790270000",
+    "cases": 432,
+    "proof_sha256": "262fe75db84e3e1f0b26862dc6a7530e52fcf7272f3dd7218749185f79621e38",
+    "runs": [
+      {
+        "scale": 1,
+        "cases": 54,
+        "phases": 1,
+        "exit": 0,
+        "log": ".work/gs-smoke/1794739592790270000/upload-order-gpu-1.log",
+        "log_sha256": "b5d6905d888cb15237680bb9c14361da66ebd9223e977cd669dbc6a0d9c670b1"
+      },
+      {
+        "scale": 2,
+        "cases": 54,
+        "phases": 4,
+        "exit": 0,
+        "log": ".work/gs-smoke/1794739592790270000/upload-order-gpu-2.log",
+        "log_sha256": "27dc30bbda0e83e173b8ec029f2486152eb108a3752ffba6e242e20d011cdd74"
+      },
+      {
+        "scale": 3,
+        "cases": 54,
+        "phases": 9,
+        "exit": 0,
+        "log": ".work/gs-smoke/1794739592790270000/upload-order-gpu-3.log",
+        "log_sha256": "ac6bae1ade4f226b387df7267d6ca1189fac6542cb673f87d1cf1908fc32ac7b"
+      },
+      {
+        "scale": 4,
+        "cases": 54,
+        "phases": 16,
+        "exit": 0,
+        "log": ".work/gs-smoke/1794739592790270000/upload-order-gpu-4.log",
+        "log_sha256": "a1ab34d32c6bf6ba68eb195a2e00b6c2bc32e556afb594b089bc1850558db9ce"
+      },
+      {
+        "scale": 5,
+        "cases": 54,
+        "phases": 25,
+        "exit": 0,
+        "log": ".work/gs-smoke/1794739592790270000/upload-order-gpu-5.log",
+        "log_sha256": "8815f4fdae632a0e0c6ae2a6c3b32232dd8cc4cc5195a8895dabdf76f0a6d910"
+      },
+      {
+        "scale": 6,
+        "cases": 54,
+        "phases": 36,
+        "exit": 0,
+        "log": ".work/gs-smoke/1794739592790270000/upload-order-gpu-6.log",
+        "log_sha256": "62a97539f66325edd9cbb1f89001d3ecfd51b7310654b82d283e529dacffba6a"
+      },
+      {
+        "scale": 7,
+        "cases": 54,
+        "phases": 49,
+        "exit": 0,
+        "log": ".work/gs-smoke/1794739592790270000/upload-order-gpu-7.log",
+        "log_sha256": "869ec9aa5275473363386b3b415ae04e1497e2ae86f91bc628b000ada7480968"
+      },
+      {
+        "scale": 8,
+        "cases": 54,
+        "phases": 64,
+        "exit": 0,
+        "log": ".work/gs-smoke/1794739592790270000/upload-order-gpu-8.log",
+        "log_sha256": "c576e988b534f2cecb11335d46dc6e6f2199bab448ba3e7dbf7c50a2e1e5371a"
+      }
+    ],
+    "fixture_sha256": "eec2bd7b7b2a67e8a8b80085926423d9872c724319e18b368d59ee550b35fb00"
+  },
+  "coverage": [
+    "13 host upload formats, whole VRAM and every scale phase",
+    "Whole payloads, 1024-byte chunks and17-byte partial input",
+    "11-bit X/Y wrap, unaligned bases, pitch and 4 MiB aliases",
+    "Same-image chunks across a physical period and separate logically disjoint aliased images",
+    "Both directions of pending framebuffer wrap, depth wrap and texture-read wrap",
+    "Cached host bytes and queued parameter/data buffer growth"
+  ],
+  "profile_path": {
+    "status": "54-case functional profiling path including queued buffer growth; not sustained FPS",
+    "dispatches": 1535,
+    "pipeline_counts": {
+      "upload": 558,
+      "winners_clear": 486,
+      "upload_winners_elect": 486,
+      "raster": 5
+    },
+    "csv_sha256": "ec49da5194ee23b07fae56496b30cee55bc499cf2a48e084521a75ada49ac4d7",
+    "fixture_sha256": "eec2bd7b7b2a67e8a8b80085926423d9872c724319e18b368d59ee550b35fb00",
+    "private_fixture_matches_public": true
+  },
+  "lifecycle": {
+    "controls": 4,
+    "result": "passed",
+    "negative_controls": [
+      "Old cancellation left a separate child alive",
+      "Intermediate cleanup skipped a descendant after leader exit"
+    ],
+    "supervision": "Cleanup in finally, including completed leaders; 270 s suite bound and 8 s outer grace versus 3 s inner cleanup. CPU controls exercise cancellation, nested deadline, ignored TERM and residual group members."
+  },
+  "integration_gates": {
+    "check_native": {
+      "exit": 0,
+      "seconds": 108.05249712500154,
+      "command": [
+        "scripts/check.sh",
+        "--native"
+      ],
+      "log_sha256": "50c9ed83f3e8aed48a69561d8d043a13304e4cd68240fa297020b0d0ffd7c901",
+      "native_receipt_sha256": "d846732c3b704565208b1d8c4f7755fa5567d2f17af8e24a72fc099d6b260a27"
+    },
+    "native_gpu": {
+      "exit": 0,
+      "seconds": 328.27983241600305,
+      "command": [
+        "python3",
+        "scripts/native_smoke.py",
+        "--cli",
+        "target/release/ps2-reloaded",
+        "--gpu",
+        "--max-scale",
+        "8"
+      ],
+      "log_sha256": "919b83bc0c92035960c53f03ced0b9ea1df233018c9323ac65ef12cfaa765ac3",
+      "native_receipt_sha256": "ceb9d982c008f9c7b40724cb83733611e207cc0514919e6bfa31220c99cb39b7"
+    },
+    "actual_recipe_outputs_verified": true
+  },
+  "game_replays": {
+    "scope": "Separate 360-frame headless Metal 2x replays, three captures and one complete serialized state per title against C32. Dummy audio; no focused FPS/audio acceptance.",
+    "games": [
+      {
+        "game": "gow1",
+        "run": ".work/m5-rtc/m6-c33-gow1-1794740034113835000",
+        "runner_sha256": "8e0ae86f90b71bb5a8efe622a1bc13e8f9c0a61914a0ec4de75a10dbef7bb314",
+        "stop": "[ee] stopped after 3360 frames, 16518042318 cycles: frame limit reached",
+        "captures": [
+          {
+            "frame": "frame_03120.ppm",
+            "sha256": "97533bb39ea54d1285a5ac9fb3fcd2522062fbaf0bb7ff4ee885cdc08b1abc4f",
+            "same_as_c32": true
+          },
+          {
+            "frame": "frame_03240.ppm",
+            "sha256": "1c5e4be507ae578aa6b855209812d78ccd75e60d76e1343422af9a3cce2eb2ba",
+            "same_as_c32": true
+          },
+          {
+            "frame": "frame_03360.ppm",
+            "sha256": "4deb87b0b8a8b5f92c571a248c641c98df9906f8a21831d112d855e6a791981c",
+            "same_as_c32": true
+          }
+        ],
+        "whole_state": {
+          "sha256": "f10cb5f3c46036b37493bada8487ac8371ef92f4bc8e5b00daa97d3fb376c605",
+          "bytes": 58816098,
+          "same_as_c32": true
+        },
+        "private_card_unchanged": true
+      },
+      {
+        "game": "gow2",
+        "run": ".work/m5-rtc/m6-c33-gow2-1794740043512231000",
+        "runner_sha256": "e976aee70a618a2b5ec3eb1c82c14ed8b539c2733eececd18db2a43dff255630",
+        "stop": "[ee] stopped after 2160 frames, 10619795572 cycles: frame limit reached",
+        "captures": [
+          {
+            "frame": "frame_01920.ppm",
+            "sha256": "0c39401bd5fc094755258074e97fb1a8cd3753b3bace9a30c6d41e4d18bfbc7c",
+            "same_as_c32": true
+          },
+          {
+            "frame": "frame_02040.ppm",
+            "sha256": "1d87d643bbf2230fa63d35d5cd953c78bc9c54d6dcd58ec78c8a1f44b096836d",
+            "same_as_c32": true
+          },
+          {
+            "frame": "frame_02160.ppm",
+            "sha256": "93ffe5ee7184518afbf42618143c9edc31a9f48714b9080e75ddd890f7b41c19",
+            "same_as_c32": true
+          }
+        ],
+        "whole_state": {
+          "sha256": "840ff9468611f89e2ab6afd836648b09a02cc9a522788f579da93f2a0e5e61cb",
+          "bytes": 58816110,
+          "same_as_c32": true
+        },
+        "private_card_unchanged": true
+      }
+    ],
+    "refresh": [
+      {
+        "game": "gow1",
+        "exit": 0,
+        "seconds": 6.490083416003472,
+        "runner_sha256": "8e0ae86f90b71bb5a8efe622a1bc13e8f9c0a61914a0ec4de75a10dbef7bb314",
+        "generated_sources_objects_unchanged": 274,
+        "card_unchanged": true,
+        "source_hashes": {
+          "gpu.cpp": "4614e39f3f8dc9cc5b07e643f525c29923936d7612dcaae33f45fab98b409878",
+          "gs.wgsl": "13db76cb4c4213e2f60d5b8f1915fc6800d2c7769f19c83f7f2b13ecaee4d9fc",
+          "gs_aa1.wgsl": "7d374da86427142c56734084ddfae43a2fe52276826abbd615cf39a5296c9d19"
+        }
+      },
+      {
+        "game": "gow2",
+        "exit": 0,
+        "seconds": 6.378232374998333,
+        "runner_sha256": "e976aee70a618a2b5ec3eb1c82c14ed8b539c2733eececd18db2a43dff255630",
+        "generated_sources_objects_unchanged": 314,
+        "card_unchanged": true,
+        "source_hashes": {
+          "gpu.cpp": "4614e39f3f8dc9cc5b07e643f525c29923936d7612dcaae33f45fab98b409878",
+          "gs.wgsl": "13db76cb4c4213e2f60d5b8f1915fc6800d2c7769f19c83f7f2b13ecaee4d9fc",
+          "gs_aa1.wgsl": "7d374da86427142c56734084ddfae43a2fe52276826abbd615cf39a5296c9d19"
+        }
+      }
+    ],
+    "preservation": [
+      {
+        "game": "gow1",
+        "unchanged_generated_source_objects": 274,
+        "normal_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+      },
+      {
+        "game": "gow2",
+        "unchanged_generated_source_objects": 314,
+        "normal_card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+      }
+    ]
+  },
+  "independent_review": {
+    "reviewer": "m5_fcr_review",
+    "status": "approved",
+    "scope": "Read-only independent review of code, fixture, exact recipe, native/Metal gates, final normal check, full game replays,588AOT SHA/size/mtime entries, cards and PT/EN docs; no independent GPU execution.",
+    "notes": "Non-authoritative inherited source hashes in pre-refresh inventory are explicitly annotated; raw record preserved. No runtime blocker."
+  },
+  "pre_refresh_metadata_note": "Original inventory source_hashes were inherited from C31 and were not authoritative. See the preserved record and source-hash errata in private evidence; C32 baseline and C33 final sources were independently checked.",
+  "template_scanner": {
+    "exit": 143,
+    "timed_out": true,
+    "log_sha256": "729d961badc355f93d7e183f482c5f528331241a70e820bd8ce66da8f9b8c3a1",
+    "scope": "Read-only SDK template scanner. Native CLI phase excludes GUI/Win32/Wine/template-release conformance under project AGENTS. No waivers added.",
+    "status": "non-green template findings; owned process/group ended"
+  },
+  "limits": [
+    "Finite cases do not certify all GS transfers or PS2 hardware ordering.",
+    "Source native/rendered/unknown provenance and scaled target sampling remain unimplemented.",
+    "Clearing the full winner domain can be expensive for many small non-injective chunks.",
+    "These results do not close scene/campaign fidelity, sustained FPS or audio acceptance."
+  ],
+  "private_evidence": [
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/baseline.json",
+      "sha256": "f9573085c0f3976cc534df5fd27f6d7d88a1dd4371870d2eec66d587a3a61bed"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/expanded-v2/sources.json",
+      "sha256": "f7cd990ff33821f1b2258b3fa93939c39eb31ce52775be8bd2f96aeb8c40fadd"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/expanded-v2/matrix.json",
+      "sha256": "922526eed534307fb5e855f08b275cec52e5f313d05b0f2ae676e45b3745f84a"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/validated-v1/matrix.json",
+      "sha256": "203d8fb261bfc579ca2f4f1d644180e0819588da0c8b03199399b9fb6b388a4a"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/growth-v1/sources.json",
+      "sha256": "c8b86362e1e9f27ba9710d67a723e527a13f49e3aabda05b6ca40ee203b79d00"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/growth-v1/matrix.json",
+      "sha256": "7b61c7ec7fa74baea384476f627c91b7e247d235056238d17d3d41cbca282b8e"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/growth-profile-control.json",
+      "sha256": "ef79f3876c328ab4c92393b5a74991f53d1f70d04739ce36d391ca37680d538e"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/recipe-verification.json",
+      "sha256": "beb39f10b7ebcaa0b59c1f130244386b0d5663a0c15bd985c34fcf3c9a5ed93a"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/actual-integration-stage.json",
+      "sha256": "e1231c20fef6d1d951ee4588d6f2f04117f8c48eb0999536ed828af0c66d3e01"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/integrated-upload-order.json",
+      "sha256": "a89b8406cebd7c2c9d7a22179c7464f527aebc2e6856a0b7a680cd10e278f255"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/check-native-result.json",
+      "sha256": "6bedf4db69b18d6c3d7600d570a05d2e019de42f7103e2cd37cfbd65d80128e1"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/native-gpu-result.json",
+      "sha256": "f740731d91644a204c4edcd40e11a095b45b2bc3901601278b4c5900c4adf996"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/game-replays.json",
+      "sha256": "a8778c52d0c5bb36cffc465c9e71533f177f386e60c20530984df09f186ef4b5"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/refresh-results.json",
+      "sha256": "9096e550cd5339cde06464b44573eb25a2a3802d8ace2921843a8c65fe274b25"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/post-replay-preservation.json",
+      "sha256": "2e5b349714887553f8313285a7978ae29a6965076a356dc2bd318313bc9bcd23"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/cancellation-before.log",
+      "sha256": "2e1995a402907b3d4e7a3e93ec04ff90aefa5bdcc95d724577415931c7c54fa0"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/completed-leader-before.log",
+      "sha256": "b82c987c09560b1410c555fc8dabe50c5a1afcd5d1197b852bbc2636ade844e3"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/cancellation-complete.log",
+      "sha256": "81cf1cdec17da5057360a6a411283b37832183c23bf932ae2b06630fb3b8c4de"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/development-attempts.json",
+      "sha256": "d62d6989b9a2841dd17a53cb813f37b14e847b3315d2efd41f1c84d4853a70c6"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/provenance-plan.json",
+      "sha256": "6eca4ee003b56153b15de7df071e85f4907616f1239bd5989a1eaf62cf8fef73"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/launcher-check-result.json",
+      "sha256": "68a61bd6743b84d91cb29abef89cc8c3558577107d8f7b9c8797a5d880b503c0"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/pre-refresh.json",
+      "sha256": "62c8e57fbe9b9a5af96351a9c27951a984c960fee1aa4e1db54621dd88c98b3b"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/pre-refresh-source-hash-errata.json",
+      "sha256": "0caf5179bc920a2a7d5630226420b2c284d2157fb111e83be0c2d9feb026436f"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/final-check-result.json",
+      "sha256": "34a29dc6fbdb8861b5c5fd34f7d71ca2cc66ea24b8e07775b48685e8da12809d"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/private-scan-result.json",
+      "sha256": "1f22e2bfd1993d24f0a1f8d918b70bd95af068d2322410ebaf359cb1d770ac78"
+    },
+    {
+      "path": ".work/m6-gpu/2026-11-15/upload-order/independent-review.json",
+      "sha256": "2087852b673bc535508825aea5156ad83751bc67a7012547602a78efd253fcca"
+    }
+  ]
+}

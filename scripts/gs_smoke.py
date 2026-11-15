@@ -14,20 +14,36 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def bounded(command, *, cwd, env, log, timeout):
+def interrupted(signum, _frame):
+    raise SystemExit(128 + signum)
+
+
+def bounded(command, *, cwd, env, log, timeout, grace=3):
     with log.open("wb") as output:
-        child = subprocess.Popen(command, cwd=cwd, env=env, stdout=output,
-                                 stderr=subprocess.STDOUT, start_new_session=True)
+        child = None
         try:
+            child = subprocess.Popen(command, cwd=cwd, env=env, stdout=output,
+                                     stderr=subprocess.STDOUT, start_new_session=True)
             code = child.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
-            os.killpg(child.pid, signal.SIGTERM)
-            try:
-                child.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                os.killpg(child.pid, signal.SIGKILL)
-                child.wait()
             raise RuntimeError(f"Timed out; log: {log}") from None
+        finally:
+            if child is not None:
+                if child.poll() is None:
+                    try:
+                        os.killpg(child.pid, signal.SIGTERM)
+                    except ProcessLookupError:
+                        pass
+                    try:
+                        child.wait(timeout=grace)
+                    except subprocess.TimeoutExpired:
+                        pass
+                # Also stop any group members left after the leader exits.
+                try:
+                    os.killpg(child.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                child.wait()
     if code:
         raise RuntimeError(f"Exit {code}; log: {log}\n{log.read_text()[-3000:]}")
 
@@ -113,6 +129,20 @@ def main():
     bounded([str(copy_order_test), "--proof"], cwd=work, env=environment, log=log, timeout=60)
     if "[copy-order-proof] passed:" not in log.read_text():
         raise RuntimeError(f"Missing CPU-observed injectivity result; log: {log}")
+    print(log.read_text(), end="")
+    upload_order_test = work / "gs-upload-order"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
+               f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
+               f"-I{stage / 'third_party/wgpu-native/include'}",
+               str(ROOT / "tests/gs_upload_order.cpp"), "-o", str(upload_order_test), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "upload-order-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(upload_order_test)],
+                cwd=work, env=environment, log=work / "upload-order-sign.log", timeout=15)
+    log = work / "upload-order-proof.log"
+    bounded([str(upload_order_test), "--proof"], cwd=work, env=environment, log=log, timeout=60)
+    if "[upload-order-proof] passed:" not in log.read_text():
+        raise RuntimeError(f"Missing CPU-observed upload planner result; log: {log}")
     print(log.read_text(), end="")
     if args.gpu:
         formats_test = work / "gs-formats"
@@ -204,6 +234,14 @@ def main():
                     or "[copy-order] resource controls passed:" not in diagnostic
                     or "[copy-order] slot7 passed:" not in diagnostic):
                 raise RuntimeError(f"Missing ordered-copy/group result; log: {log}")
+            print(diagnostic, end="")
+            log = work / f"upload-order-gpu-{scale}.log"
+            bounded([str(upload_order_test)], cwd=work,
+                    env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=90)
+            diagnostic = log.read_text()
+            if (f"[upload-order] cases=54 failed=0 scale={scale} phases={scale * scale}" not in diagnostic
+                    or "[upload-order] cached-source control passed" not in diagnostic):
+                raise RuntimeError(f"Missing ordered-upload result; log: {log}")
             print(diagnostic, end="")
             log = work / f"raster-gpu-{scale}.log"
             bounded([str(raster_test)], cwd=work,
@@ -361,4 +399,5 @@ def main():
 
 
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, interrupted)
     main()

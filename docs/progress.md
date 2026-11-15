@@ -29,6 +29,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Coerência de decode | C30: páginas físicas e wrap X/Y; dez cenários em 1–8×/decode on-off, gates nativos e replays de ambos os jogos preservados |
 | Capacidade de cópia | C31: snapshots dentro do scratch reservado; 144 casos em Metal 1–8× e replays de ambos os jogos, sem alteração de cards ou código gerado |
 | Ordem das cópias | C32: 184 cópias em Metal 1–8×, controles de recursos e retorno ao decode, gates nativos e replays dos dois jogos verificados; cards e código gerado preservados |
+| Ordem dos uploads | C33: 432 cenários Metal em 1–8×, 92 pares CPU, quatro controles de encerramento e replays dos dois jogos; cards e 588 arquivos AOT preservados |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
@@ -61,6 +62,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [coerência das páginas C30](evidence/gpu-decode-pages.json),
 [capacidade de cópia C31](evidence/gpu-local-copy.json),
 [ordem das cópias C32](evidence/gpu-copy-order.json),
+[ordem dos uploads C33](evidence/gpu-upload-order.json),
 [pacote macOS e bootstrap C27](evidence/macos-package.json),
 [replay de estados GoW I](evidence/gow1-state-replay.json),
 [progressão GoW I](evidence/gow1-progression.json),

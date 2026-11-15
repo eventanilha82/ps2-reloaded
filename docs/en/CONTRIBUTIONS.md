@@ -40,6 +40,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C30 | Decode coherence | Physical 8 KiB pages; uploads release only completely replaced pages, preserving sample planes with unaligned bases | [map](../../native/vram_pages.hpp), [evidence](../evidence/gpu-decode-pages.json) |
 | C31 | Local-copy capacity | Compact or physical frozen sources within reserved scratch; display history preserved | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-local-copy.json) |
 | C32 | Copy ordering | Final-writer election per field; proven direct path, checked resources/groups | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-copy-order.json) |
+| C33 | Upload ordering | Per-field election and ordered chunks; physical 4 MiB conflicts with pending framebuffer/Z/texture accesses | [GS](../../patches/ps2-web-recomp-aa1.toml), [evidence](../evidence/gpu-upload-order.json) |
 
 [Rendering](rendering.md), [audio/cadence](audio-timing.md), [input](input.md)
 and [cards](memory-cards.md) explain behavior and tradeoffs. Regressions live
@@ -153,3 +154,15 @@ independently of scale. Buffer/group creation is checked, and failures
 cannot execute using the decode binding. [Evidence and limits](../evidence/gpu-copy-order.json).
 Status: synthetic regression and integration verified. Isolate a specific
 in-game impact before upstream submission.
+
+## C33 — Draft for PS2 Web Recomp
+
+Target: `gpu/gpu.cpp` and `upload`. Aliased destinations cannot receive
+values from different pixels in parallel. Prove injectivity before batching;
+otherwise, elect the final field writer and execute conflicting chunks in
+ordered dispatches. Logical separation between rectangles or chunks of
+one image does not prove physical separation. Pending framebuffer, Z and
+texture conflicts use addresses modulo 4 MiB. Reuse the bounded local-copy
+winner buffer. [Evidence and limits](../evidence/gpu-upload-order.json).
+Status: synthetic regressions, native integration and replays verified.
+Isolate a specific in-game impact before upstream submission.

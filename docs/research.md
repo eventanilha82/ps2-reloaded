@@ -26,6 +26,7 @@ contratos explícitos e correções gerais verificáveis.
 | Validação por camadas | Fixtures isolam mecanismos; jogos validam integração; comparação independente avalia comportamento/timing. Um nível não substitui os demais. |
 | Capacidade de cópia local — adaptação própria (C31) | Snapshot compacto quando cabe; snapshot físico da VRAM para retângulos maiores. Preserva origem congelada e histórico de display sem aumentar o scratch. [Mecanismo](rendering.md#cópias-locais-e-capacidade), [rascunho](CONTRIBUTIONS.md#c31--rascunho-para-ps2-web-recomp). |
 | Ordem das cópias — adaptação própria (C32) | Uma prova suficiente mantém destinos distintos no caminho direto; colisões elegem a última escrita por campo antes de aplicar a origem congelada. Recursos e grupos são verificados antes da execução. [Mecanismo](rendering.md#ordem-das-cópias-locais), [rascunho](CONTRIBUTIONS.md#c32--rascunho-para-ps2-web-recomp). |
+| Uploads ordenados — adaptação própria (C33) | Agrupamento exige destinos físicos distintos; aliases elegem a última escrita, e barreiras com desenhos usam interseção circular da VRAM. [Mecanismo](rendering.md#uploads-e-ordem-física), [rascunho](CONTRIBUTIONS.md#c33--rascunho-para-ps2-web-recomp). |
 
 **KISS:** uma responsabilidade por módulo e página. **Pragmático:** medir o
 problema e usar a menor mudança geral que o resolva. **Qualidade:** conservar

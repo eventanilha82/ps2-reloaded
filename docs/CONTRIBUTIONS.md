@@ -40,6 +40,7 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C30 | Coerência do decode | Páginas físicas de 8 KiB; upload só libera páginas completamente substituídas, preservando fases em bases não alinhadas | [mapa](../native/vram_pages.hpp), [evidência](evidence/gpu-decode-pages.json) |
 | C31 | Capacidade de cópia local | Origem congelada compacta ou física dentro do scratch reservado; histórico de display preservado | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência](evidence/gpu-local-copy.json) |
 | C32 | Ordem das cópias | Eleição da última escrita por campo; caminho direto provado, recursos e grupos verificados | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência](evidence/gpu-copy-order.json) |
+| C33 | Ordem dos uploads | Eleição por campo e chunks ordenados; conflitos físicos de 4 MiB com framebuffer/Z/texturas pendentes | [GS](../patches/ps2-web-recomp-aa1.toml), [evidência](evidence/gpu-upload-order.json) |
 
 [Renderização](rendering.md), [áudio/cadência](audio-timing.md), [input](input.md)
 e [cards](memory-cards.md) explicam comportamento e tradeoffs. Regressões
@@ -157,3 +158,16 @@ O buffer de até 32 MiB não depende da escala. Criação de buffers/grupos
 [Evidência e limites](evidence/gpu-copy-order.json).
 Estado: regressão sintética e integração verificadas. Isolar impacto
 específico em jogo antes do envio upstream.
+
+## C33 — Rascunho para PS2 Web Recomp
+
+Destino: `gpu/gpu.cpp` e kernel `upload`. Destinos com alias não podem
+receber valores de pixels diferentes em paralelo. Provar a injetividade
+antes de agrupar; nos demais casos, eleger a última escrita por campo e
+executar chunks conflitantes em dispatches ordenados. A separação lógica
+entre retângulos ou chunks da mesma imagem não prova separação física.
+Conflitos com framebuffer, Z e texturas pendentes usam endereços módulo
+4 MiB. Reutilizar o buffer limitado de eleição de cópias locais.
+[Evidência e limites](evidence/gpu-upload-order.json).
+Estado: regressões sintéticas, integração nativa e replays verificados.
+Isolar impacto específico em jogo antes do envio upstream.
