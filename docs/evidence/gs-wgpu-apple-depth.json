@@ -1,0 +1,536 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "GPU": "Apple M4",
+    "wgpu_backend": 5,
+    "reported_vendor_id": 0,
+    "Apple_name_fallback_required": true,
+    "observed_workaround": true
+  },
+  "status": "experimental; finite depth correction validated; focused 2x fluency/audio acceptance open",
+  "mechanism": {
+    "credit": "Ports the existing PCSX2 Metal BROKEN_SHADER_DEPTH workaround to reused Vulkan GLSL and our wgpu device. This is not a new driver discovery.",
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "source_hashes": {
+      "pcsx2/GS/Renderers/Metal/GSMTLDeviceInfo.mm": "f486738cb3f6929d311f1ae191f6f6a4c4bda96d4e108e0bf3a8033917e1cd31",
+      "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm": "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3",
+      "pcsx2/GS/Renderers/Metal/tfx.metal": "2c06ad20b897b6473c0c651cb2635464f5ab79793887494c287cbd469ca4ff21"
+    },
+    "selection": "actual Metal backend and Apple vendor/name from borrowed host adapter",
+    "query": "wgpuAdapterGetInfo; no retained adapter or new GPU/device/window selection",
+    "VS": "add 2^-32 at both integer-to-float vertex loads, before any AA1 extrapolation",
+    "PS": "subtract 2^-32 before Z floor",
+    "device": "force ps.zfloor when ztst >= GEQUAL or depth write enabled, before pipeline and module keys",
+    "shader_preparation": "six exact-preimage/output hash stages; same immutable device macro in VS/PS",
+    "TFX_sha256": "9781ec217f156b5a6de6db70f709822875b2c44a7b8b9178f3028c1d71406e78",
+    "header_sha256": "7b885b6d8026f71fb8e019a4ad1a9eb31bb98eeafbbe7ebb96c99b3c29d83733",
+    "arithmetic_scope": "Only the conditional intermediate clip/fragment depth pair from the original Apple Metal workaround; guest logic and GS color arithmetic unchanged."
+  },
+  "component_gate": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": true,
+    "binary_sha256": "2e79bb5eb5ff24d7f6d6b19dae73ab4452880220eb4a3fa29422fb47ed02ad59",
+    "log_sha256": "5935439049447a6f2118e2fe20a81d44fc730be50f943e282bff97a9ce379c83",
+    "cases": 5855,
+    "summary": [
+      11902820,
+      0,
+      1717,
+      219,
+      132
+    ]
+  },
+  "input_revision": "b0e9eb720b3e906a3bfb673d695c916239797a170b13e485b394cead4cf28171",
+  "own_fixture_coverage": {
+    "flat_Z": [
+      1,
+      2,
+      3,
+      17,
+      127,
+      4660,
+      65535,
+      1193046,
+      2147483648
+    ],
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "well_conditioned_slope": "CPU pixel-center rational oracle plus GEQUAL/GREATER behavior",
+    "spatial_depth": "8 seeded own planes at each of 3 dimensions and 3 scales, strict depth words against original Metal",
+    "AA1": "six variable-Z triangle cases including compact triangles and overlaps; physical color, native color and native Z readback",
+    "limits": "Finite Metal/M4 differential is not a PS2 hardware interpolation oracle. New AA1 cases pass even with a late-output-bias mutation, so GPU sensitivity to that ordering is not demonstrated; source order is matched directly to original Metal."
+  },
+  "negative_controls": [
+    {
+      "control": "apple_depth_disabled",
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "explicit_stop": true,
+      "binary_sha256": "2a04f09eed99864a6a2f6225aacc295b31f6dc5092d729f1b84666578bc9eb17",
+      "log_sha256": "1d06b0ed29b55e5f82384e288dc867bdc6f48fa68e947e32f7e94477e2226e86",
+      "cases": 5855,
+      "summary": [
+        11902820,
+        140707,
+        1717,
+        219,
+        135
+      ]
+    },
+    {
+      "control": "apple_depth_no_vertex",
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "explicit_stop": true,
+      "binary_sha256": "c630963c2dc7d7c95874f70f06d9b11747c9270d74ac5e151f8bc75452cd5215",
+      "log_sha256": "f48588cde442f9b551089554379f48f205ccee1b9dd6ac4e4e8242cd62b305e8",
+      "cases": 5855,
+      "summary": [
+        11902820,
+        731744,
+        1717,
+        219,
+        132
+      ]
+    },
+    {
+      "control": "apple_depth_no_fragment",
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "explicit_stop": true,
+      "binary_sha256": "739a6adef06c6567ecc25426e5d1c0566d7948fc27fa00740af656f51a99aa03",
+      "log_sha256": "cfa90ffbf7ab73fbcec310136c591dedf81f40f6f6d4d7b7ffdb81eb8d5fa568",
+      "cases": 5855,
+      "summary": [
+        11902820,
+        829184,
+        1717,
+        219,
+        132
+      ]
+    },
+    {
+      "control": "apple_depth_no_force",
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "explicit_stop": true,
+      "binary_sha256": "6b0f7b179b8b81a48dff0b60ae2f08df76f2095e1cf5102899bf6c2f501de86c",
+      "log_sha256": "5be2949cfb358170dae7e1e709bbccb3e9c2a06558a83fe7bab86c03645e7205",
+      "cases": 5855,
+      "summary": [
+        11902820,
+        279552,
+        1717,
+        219,
+        135
+      ]
+    }
+  ],
+  "coverage_limit_control": {
+    "control": "apple_depth_late_order",
+    "expected_failure_not_observed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": true,
+    "binary_sha256": "354ca5e7d8fa275d83fa4732313cb3edea1b8ff6e789df5bb3a76200b77e4213",
+    "log_sha256": "5935439049447a6f2118e2fe20a81d44fc730be50f943e282bff97a9ce379c83",
+    "cases": 5855,
+    "summary": [
+      11902820,
+      0,
+      1717,
+      219,
+      132
+    ],
+    "interpretation": "Static review found a float operation-order difference; the current finite rendered scenes do not distinguish it. Production code still follows the original Metal order."
+  },
+  "native_Metal_optout": {
+    "flag": "MTL_SHADER_DEPTH_WORKAROUND=0",
+    "private_frame": 1000,
+    "control_vs_native": {
+      "different_pixels": 170810,
+      "mean_abs_channel_delta": 1.2680624099004836,
+      "max_delta": 90
+    },
+    "control_vs_wgpu": {
+      "different_pixels": 0,
+      "mean_abs_channel_delta": 0.0,
+      "max_delta": 0
+    },
+    "control_image_sha256": "da067e9df83ebd7ba1cebf37268f85cc3429673606c1bd1154522b65a2be9931",
+    "meaning": "Defective wgpu baseline exactly reproduced by original Metal with its Apple workaround disabled. Normal Metal frame is different."
+  },
+  "GS_sequence_protocol": "SHA-256 over canonical LE-u64 event tags, paths/counts and raw ordered transfer bytes; frames include field and nineteen privileged values. FIFO outputs hashed separately. Readbacks do not enter the input digest.",
+  "raw_packets_or_game_images_published": false,
+  "own_game_replays": [
+    {
+      "game": "gow1",
+      "digests": {
+        "commands_sha256": "3f563e9962f7a8328d7a4704f81f0019c478b72aa3c2ee4c0e230e17e7d59e21",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": 6455797,
+        "payload_bytes": 7536513568,
+        "frames": 3000
+      },
+      "candidate": {
+        "runner_sha256": "544fa203277a4d9bd2b17a00497d00f388b46229f6a288782288c7f6518d027c",
+        "log_sha256": "77aefdfff99e3245fe259ad323a5de8671ec8add145ef76e6736d52377b40190",
+        "requested_frames": 3000,
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2,
+        "public_component_host": true,
+        "graphics_control": "GS_wgpu"
+      },
+      "reference": {
+        "runner_sha256": "43936f98d5db0cb46351916b73bf4b55e714cba16c6716362ebfa170e6809225",
+        "log_sha256": "dc9470542e3d6b411b32fd4e40a636f8c214dce0505a991d016a355cfd00848c",
+        "requested_frames": 3000,
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2,
+        "graphics_control": "native_GS_Metal"
+      },
+      "pixel_comparison": [
+        {
+          "frame_file": "frame_01000.ppm",
+          "pixels": [
+            1024,
+            896
+          ],
+          "different_pixels": 0,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 0,
+          "mean_abs_channel_delta": 0.0,
+          "wgpu_sha256": "2543dc845cb183e84829993b8d91f89ab3c22fea4388d837844b3f04b2e17a21",
+          "Metal_sha256": "2543dc845cb183e84829993b8d91f89ab3c22fea4388d837844b3f04b2e17a21"
+        },
+        {
+          "frame_file": "frame_02000.ppm",
+          "pixels": [
+            1024,
+            896
+          ],
+          "different_pixels": 368,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 1,
+          "mean_abs_channel_delta": 0.00015876406715029762,
+          "wgpu_sha256": "059b1b153cf08305a2d49d9b913f44e48016bdd2940d4beba5496c1446f4867e",
+          "Metal_sha256": "f43977373bfc700e93582343c29982ad2a5be62aeb6fda17828eff0321a44806"
+        },
+        {
+          "frame_file": "frame_03000.ppm",
+          "pixels": [
+            1024,
+            896
+          ],
+          "different_pixels": 29751,
+          "delta_gt_1": 1512,
+          "delta_gt_5": 1205,
+          "maximum_channel_delta": 62,
+          "mean_abs_channel_delta": 0.03416297549293155,
+          "wgpu_sha256": "0210c492f452929cc8195d160c7e9c726dab636273282fadb550b35ae3d52f50",
+          "Metal_sha256": "2239edbf9473b7af6f420c5d53ef98ce5b3a98377e774228792c1b748f27517e"
+        }
+      ],
+      "ordered_GS_input_digest_equal": true,
+      "FIFO_return_exercised": false,
+      "FIFO_readbacks_digest_matches_empty_stream": true,
+      "FIFO_scope": "Return digest equals its initial domain tag: no FIFO result events observed. Equality is vacuous and does not validate FIFO returns in these game replays."
+    },
+    {
+      "game": "gow2",
+      "digests": {
+        "commands_sha256": "db189611f6d4ce2200e06901ac314a17bdb7c58ec0a842d19026b330b88be3be",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": 9054689,
+        "payload_bytes": 6137106704,
+        "frames": 2700
+      },
+      "candidate": {
+        "runner_sha256": "9a6b63607ad44858049c3afb8e7c0baf462b59dab927670478e0105975bb39f4",
+        "log_sha256": "75c6a55873ea46779f67acb1092a953a5f55eb8087790217623dcc8214dd65e3",
+        "requested_frames": 2700,
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2,
+        "public_component_host": true,
+        "graphics_control": "GS_wgpu"
+      },
+      "reference": {
+        "runner_sha256": "56afb6282591296961a9759589c24f40dfc4965bbaa5ebf239df762bb013cc91",
+        "log_sha256": "e0dfe9832eac608c9f16989616116e44d920209ce51ee6182dc3df592d976235",
+        "requested_frames": 2700,
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2,
+        "public_component_host": false,
+        "graphics_control": "native_GS_Metal"
+      },
+      "pixel_comparison": [
+        {
+          "frame_file": "frame_00900.ppm",
+          "pixels": [
+            1024,
+            896
+          ],
+          "different_pixels": 177503,
+          "delta_gt_1": 2846,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 3,
+          "mean_abs_channel_delta": 0.11242784772600446,
+          "wgpu_sha256": "7285d2dd6bcd5450b75e09b3d42f9af878be3a858c5bce38fb4e46ae8b0bf115",
+          "Metal_sha256": "509f7507f5b34b8a57a726f329a5b33ef97074d896eff38ed876cb92a6c9d60b"
+        },
+        {
+          "frame_file": "frame_01800.ppm",
+          "pixels": [
+            1024,
+            896
+          ],
+          "different_pixels": 58,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 1,
+          "mean_abs_channel_delta": 4.3233235677083336e-05,
+          "wgpu_sha256": "ff54c64657324a53445f74cb763c60d4ddc9e9da30671c2ac898531beb57f54a",
+          "Metal_sha256": "17012cc6abb05379183eb95cc1a1c925f4862ddc80ea6ef98d4c194b903d2423"
+        },
+        {
+          "frame_file": "frame_02700.ppm",
+          "pixels": [
+            1024,
+            896
+          ],
+          "different_pixels": 58,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 1,
+          "mean_abs_channel_delta": 4.3233235677083336e-05,
+          "wgpu_sha256": "eefc0a73f6ebd766202ff451335ec9d117758e51856ab604a92ad40acc7617d1",
+          "Metal_sha256": "ae76ee35923766a31156a46d89db5e1c2c4d7a4568437ad13b23aed339996c95"
+        }
+      ],
+      "ordered_GS_input_digest_equal": true,
+      "FIFO_return_exercised": false,
+      "FIFO_readbacks_digest_matches_empty_stream": true,
+      "FIFO_scope": "Return digest equals its initial domain tag: no FIFO result events observed. Equality is vacuous and does not validate FIFO returns in these game replays."
+    }
+  ],
+  "integrity": {
+    "audited_inputs": 24,
+    "input_revision": "b0e9eb720b3e906a3bfb673d695c916239797a170b13e485b394cead4cf28171",
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+      "verified_now": true
+    },
+    "gow1_EE_VU_shared_headers_verified": 12,
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "kind": "runner",
+        "sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "card",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "runner",
+        "sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "card",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "aot",
+        "sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "aot",
+        "sha256": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+        "verified_now": true
+      }
+    ],
+    "GS_library_sha256": "a714edbd44413360f6c027b72e0b5afe555f05327c253938e7a6be636cd52b73",
+    "runtime_archive_sha256": "917827e63546c48e1c6b72cd90354a9a1cc5fb33a3d6b1b823bd45239235db69",
+    "wgpu_files_verified": 3,
+    "linked_libraries_verified": 6,
+    "original_source_changed": false,
+    "component_checks_sha256": "2e79bb5eb5ff24d7f6d6b19dae73ab4452880220eb4a3fa29422fb47ed02ad59"
+  },
+  "limitations": [
+    "Normal product runners remain unchanged; versioned experimental component is linked by private test hosts.",
+    "GoW I menu frame equality does not imply whole-scene or campaign fidelity; final gameplay frame retains channel differences up to 62.",
+    "GoW II final frames retain 58 pixels differing by at most one channel unit; the earlier frame still differs more.",
+    "Headless frame-cap runs are not FPS, window lifecycle, audio or AV-sync acceptance.",
+    "No new real-game 4x measurement; 2x remains the next human acceptance gate.",
+    "Other Metal devices and Linux/Windows execution unvalidated.",
+    "Signature/notarization and physical replacement controller remain unavailable.",
+    "Game replay return-stream digests equal the empty domain tag: FIFO returns were not exercised. Real FIFO readbacks are covered separately by own GS fixtures; these game runs prove only ordered GS inputs/registers."
+  ],
+  "diagnostic_rejections": [
+    {
+      "case": "first sandbox invocation",
+      "exit_code": 2,
+      "fixture_started": false,
+      "interpretation": "No adapter selected in sandbox; reran the identical binary with permitted Metal access, not counted as a renderer pass."
+    },
+    {
+      "case": "pinned wgpuDeviceGetAdapterInfo",
+      "exit_code": -6,
+      "interpretation": "Unimplemented API aborted a private diagnostic; production uses implemented AdapterGetInfo."
+    },
+    {
+      "case": "initial sloped CPU oracle",
+      "interpretation": "The same 15 pixel mismatches appeared on both backends; rejected that ill-conditioned CPU expectation and retained strict Metal spatial-depth comparisons."
+    }
+  ],
+  "strict_controls": [
+    {
+      "flag": "sw-points",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 15.061108249996323,
+        "explicit_stop": true,
+        "binary_sha256": "2e79bb5eb5ff24d7f6d6b19dae73ab4452880220eb4a3fa29422fb47ed02ad59",
+        "log_sha256": "2d1f630ace60dcf82fb96fbc71aac2bdf63448ff16972a899bf0989e84d219ca",
+        "cases": 5856,
+        "summary": [
+          11906917,
+          18,
+          1717,
+          219,
+          132
+        ]
+      }
+    },
+    {
+      "flag": "metal-colclip-clear",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 15.782280790997902,
+        "explicit_stop": true,
+        "binary_sha256": "2e79bb5eb5ff24d7f6d6b19dae73ab4452880220eb4a3fa29422fb47ed02ad59",
+        "log_sha256": "feb619d704123d9ba3ab5c798b8095fc851c80856badc7e95c39927c3556143a",
+        "cases": 5837,
+        "summary": [
+          11870546,
+          166782,
+          1717,
+          219,
+          132
+        ]
+      }
+    }
+  ],
+  "native_Metal_resources": {
+    "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a",
+    "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+    "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53"
+  },
+  "code_review": {
+    "reviewer": "independent existing project agent",
+    "finding": "P2: VS bias applied after AA1 expansion changes float operation order",
+    "resolution": "moved to both original vertex-load conversion points; prepared shader/header hashes reviewed",
+    "result": "Approved code, receipts and PT/EN documentation; both P2 findings resolved; no pending P1/P2. Final project/native/GPU gates recorded separately.",
+    "additional_finding": "P2: empty FIFO digest had been described as exercised agreement; corrected labels/PT-EN claims and explicitly recorded unexercised return stream."
+  },
+  "sdk_template_baseline": {
+    "errors": 6,
+    "warnings": 2,
+    "waivers": 0,
+    "log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "conformance_claimed": false,
+    "candidate_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "output_identical": true
+  },
+  "validation": {
+    "project_check": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "43a77d3c0188eba3411fbf18101517ecccb9d7f6dc63317cd3c7c62ba9dbf8e7"
+    },
+    "native_check": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "6f7b272a4c52daa1994f2f097ff9577a031a70dd604970a2e0777e9e7fdea266"
+    },
+    "GPU_smoke": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "7b33435121193eb13456e057d2db0b777ecad6dc6b3278453d5996f7d885ae33"
+    },
+    "repository_check": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "7bc28b682cc379e9a0eea87991ec033ce5bdc703795b4f671207a052886e6533"
+    },
+    "new_native_smoke_receipts": "Stored privately; the earlier published broader 1-8x synthetic evidence is preserved as a separate scope."
+  }
+}

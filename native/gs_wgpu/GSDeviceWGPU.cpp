@@ -609,6 +609,11 @@ std::unique_ptr<GSDownloadTexture> GSDeviceWGPU::CreateDownloadTexture(u32 width
 WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
 {
     auto ps = config.ps;
+    // Apple hardware and shader depth use different interpolation paths.
+    // Match GSDeviceMTL: route depth reads/writes through the paired shader
+    // adjustment, including flat-Z draws that do not otherwise need Z floor.
+    if (context.needs_shader_depth_workaround() && (config.depth.ztst >= ZTST_GEQUAL || config.depth.zwe))
+        ps.zfloor = true;
     auto blend = config.blend;
     if (!blend.IsEffective(config.colormask)) { blend = {}; ps.no_color1 = true; }
     // FIX is dynamic blend color, not part of a pipeline descriptor. The
@@ -641,9 +646,11 @@ WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
         if (own_vertex && vertex) wgpuShaderModuleRelease(vertex);
         if (own_fragment && fragment) wgpuShaderModuleRelease(fragment);
     });
-    if (own_vertex) vertex = shader(*this, vertex_prefix(shader_vs) + "#define main gs_main\n" + tfx_source +
+    const bool shader_depth = context.needs_shader_depth_workaround();
+    const std::string depth_option = std::string("#define PS2_APPLE_SHADER_DEPTH ") + (shader_depth ? "1\n" : "0\n");
+    if (own_vertex) vertex = shader(*this, vertex_prefix(shader_vs) + depth_option + "#define main gs_main\n" + tfx_source +
         "\n#undef main\nvoid main(){gs_main();" + point_center + "gl_Position.y=-gl_Position.y;}\n", WGPUShaderStage_Vertex);
-    if (own_fragment) fragment = shader(*this, fragment_prefix(ps) + tfx_source, WGPUShaderStage_Fragment);
+    if (own_fragment) fragment = shader(*this, fragment_prefix(ps) + depth_option + tfx_source, WGPUShaderStage_Fragment);
     Validate("GS selector shader modules");
     if (own_vertex) { vertex_shaders.emplace(shader_vs.key, vertex); own_vertex = false; vertex_shader_creations++; }
     if (own_fragment) { fragment_shaders.emplace(fragment_key, fragment); own_fragment = false; fragment_shader_creations++; }

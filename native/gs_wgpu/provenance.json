@@ -4,7 +4,7 @@
   "source_url": "https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
   "embedded_header": {
     "file": "gs_wgpu_resources.h",
-    "output_sha256": "5255ff0ebb6e13ba60acd789c72bfc313748733043d81be247a8c566c9d8f8ea",
+    "output_sha256": "7b885b6d8026f71fb8e019a4ad1a9eb31bb98eeafbbe7ebb96c99b3c29d83733",
     "format": 1,
     "change": "Embed the four audited GLSL outputs as unchanged C++ raw strings."
   },
@@ -43,14 +43,21 @@
           "input_sha256": "b1ea81349f35ca1fa2750e9f21c502e049ed15f4b1c8bc88022fdfb5d53b2bc0",
           "output_sha256": "e0fd7cf5c35ab0914ed25868567a340d74ad99d6b43caf799cf16ca63a506c83",
           "change": "Use the existing gl_FragDepth built-in instead of a plain redeclaration, which Naga interprets as an extra user output; depth arithmetic unchanged."
+        },
+        {
+          "input_sha256": "e0fd7cf5c35ab0914ed25868567a340d74ad99d6b43caf799cf16ca63a506c83",
+          "output_sha256": "9781ec217f156b5a6de6db70f709822875b2c44a7b8b9178f3028c1d71406e78",
+          "change": "Conditionally add the pinned Apple/Metal depth bias at both integer-to-float VS/load_vertex conversions, before AA1 extrapolation; subtract it in the fragment before Z floor. The same device define controls both stages."
         }
       ],
-      "upstream_shader_arithmetic_changed": false,
+      "upstream_shader_arithmetic_changed": true,
       "API_boundary_adaptations": [
         "Invert final clip-space Y for WebGPU.",
         "Center expanded point quads on the upstream native point position.",
-        "Omit point-size output only for one-pixel native points. Wider points use VS expansion."
-      ]
+        "Omit point-size output only for one-pixel native points. Wider points use VS expansion.",
+        "On Apple Metal, add 2^-32 at vertex loading before any expansion, subtract it from fragment Z before flooring, and force shader depth for depth-tested/writing draws, matching the pinned Metal backend operation order."
+      ],
+      "arithmetic_change_scope": "Only the conditional intermediate clip/fragment depth pair from the original Apple Metal workaround; guest logic and GS color arithmetic unchanged."
     },
     "convert": {
       "source": "bin/resources/shaders/vulkan/convert.glsl",
@@ -93,5 +100,14 @@
   "host_boundary": {
     "device_selection": "Retain instance/device handles supplied by the embedding host. No adapter, window, surface or audio creation.",
     "shader_staging": "runtime-bridge verifies every shader input/intermediate/output and the generated header against this manifest. Full source identity is specified separately in source.json."
+  },
+  "derived_apple_depth_boundary": {
+    "sources": {
+      "pcsx2/GS/Renderers/Metal/GSMTLDeviceInfo.mm": "f486738cb3f6929d311f1ae191f6f6a4c4bda96d4e108e0bf3a8033917e1cd31",
+      "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm": "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3",
+      "pcsx2/GS/Renderers/Metal/tfx.metal": "2c06ad20b897b6473c0c651cb2635464f5ab79793887494c287cbd469ca4ff21"
+    },
+    "device_match": "Actual wgpu Metal backend and Apple device name (or Apple vendor ID); adapter metadata queried before retaining host handles.",
+    "source_rule": "BROKEN_SHADER_DEPTH, VS +2^-32, PS -2^-32 before floor, and forced shader-depth route when depth is tested or written."
   }
 }

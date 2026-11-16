@@ -13,7 +13,7 @@ dos jogos ainda usam o renderer do PS2 Web Recomp.
 | `GSDeviceWGPU.h/.cpp` | Texturas, uploads, cópias, downloads, pipelines e submissão dos desenhos GS |
 | `GSDeviceWGPUDisplay.cpp` | Composição PCRTC, entrelaçamento e cópia para o target do host com shaders do GS |
 | `GSDeviceWGPUEmbedded.cpp` | Construtor opt-in com os quatro shaders embutidos no executável |
-| `Context.h` | Retém os handles de instance/device fornecidos pelo host; não cria adapter, janela, superfície ou áudio |
+| `Context.h` | Consulta a identidade do adapter emprestado e retém instance/device do host; não cria adapter, janela, superfície ou áudio |
 | `selector_macros.inc` | Mapeamento dos seletores GS para as variantes do shader Vulkan reutilizado |
 | `tests/` | Entradas sintéticas, comparação com Metal original e caracterização SW |
 | `provenance.json` | Revisão, hashes e transformações de interface dos recursos |
@@ -26,7 +26,9 @@ O device do host precisa habilitar `Depth32FloatStencil8`,
 `DualSourceBlending`, `TextureFormat16bitNorm` e
 `TextureAdapterSpecificFormatFeatures`. As duas últimas são extensões nativas
 do wgpu; o componente recusa devices sem essas capacidades.
-O host mantém `gswgpu::Context` vivo até destruir o device.
+O host constrói `gswgpu::Context(instance, adapter, device)` com o adapter
+que criou esse device. A consulta `wgpuAdapterGetInfo` ocorre no construtor;
+o adapter não é retido. O host mantém o contexto vivo até destruir o device.
 Pode fornecer os shaders adaptados ao construtor ou embuti-los no build.
 
 Para apresentar, o host fornece `Context::presentation`, que implementa
@@ -101,11 +103,18 @@ mesmo quando seus timestamps são preservados. O comando não executa o teste ne
 A obtenção automática desses pré-requisitos e o uso nos runners dos jogos
 continuam pendentes.
 
-O TFX passa por cinco etapas verificadas. Além de adaptar interfaces e
+O TFX passa por seis etapas verificadas. Além de adaptar interfaces e
 bindings, o preparo normaliza dois casos do frontend GLSL do Naga: acesso
 ao alfa de colunas de matriz por um vetor temporário e uso do built-in
 `gl_FragDepth` sem redeclará-lo. O conversor recebe duas etapas: sampler separado
-e o mesmo tratamento do built-in de profundidade. A aritmética é preservada.
+e o mesmo tratamento do built-in de profundidade. Essas normalizações
+preservam a aritmética. A sexta etapa TFX porta o ajuste de profundidade
+do Metal original para GPUs Apple: +2⁻³² nos dois loads de vértice, antes
+da expansão AA1; −2⁻³² no fragment antes do floor. O device força o caminho
+de profundidade por shader quando há teste ou escrita de Z. A seleção exige
+backend Metal e identidade Apple, sem identificar jogos. A alteração fica
+restrita aos intermediários de profundidade; cor e lógica guest permanecem
+originais. [Origem, controles e limites](../../docs/evidence/gs-wgpu-apple-depth.json).
 Fixtures comparam seis conversores, valores/padrões próprios, bordas e um
 desenho posterior com teste Z contra expectativas independentes e Metal.
 
@@ -165,6 +174,10 @@ de GoW II carrega Rhodes Bathhouse pelo host SDL/áudio existente. Três frames
 mantém diferenças. A coleta atual em 2× terminou sem faltas de áudio, mas
 sem foco ou aceite humano. As tentativas anteriores em 4× apresentaram
 travadas e faltas de áudio; novas medições aguardam o aceite de 2×.
+C37 porta o ajuste Apple de profundidade do Metal e acrescenta o load próprio
+de GoW I em 2×; os digests de entrada GS coincidem nos dois jogos. O menu GoW I
+é idêntico ao Metal, com diferenças restantes no gameplay.
+[Resultados e limites](../../docs/evidence/gs-wgpu-apple-depth.json).
 Bootstrap completo, fidelidade das demais cenas, áudio/cadência sustentados,
 transições de janela, integração de produto e Windows/Linux permanecem abertos.
 [Componente](../../docs/evidence/gs-wgpu-assessment.json),

@@ -43,7 +43,17 @@ set; strict HW/SW points retain 18 differences. The default gate materializes
 Metal's ColorClip clear due to C36; the unnormalized control retains failures.
 The candidate's 2× frames retain their pixels after optimization, but are not
 identical to Metal. This does not accept other scenes, campaigns, extended
-AV sync, GoW I or other platforms. [Contracts, comparison and limits](../evidence/gs-wgpu-host.json).
+AV sync or other platforms. [Contracts, comparison and limits](../evidence/gs-wgpu-host.json).
+
+C37 reuses Metal's Apple GPU depth workaround. The experimental versioned
+library completed own GoW I (3,000 frames) and II (2,700) loads at
+2×/1024×896. GS-command/register digests agree with native Metal.
+FIFO returns were not exercised in these replays.
+The GoW I menu matches exactly; its gameplay retains pixel differences
+(maximum channel delta 62). GoW II's final two frames retain 58 differences
+of at most one channel unit. This extends integration evidence without
+accepting complete fidelity, windowed audio or FPS.
+[Origin, results and limits](../evidence/gs-wgpu-apple-depth.json).
 
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match

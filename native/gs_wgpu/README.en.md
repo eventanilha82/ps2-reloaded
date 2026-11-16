@@ -13,7 +13,7 @@ runners still use the PS2 Web Recomp renderer.
 | `GSDeviceWGPU.h/.cpp` | Textures, uploads, copies, downloads, pipelines and GS draw submission |
 | `GSDeviceWGPUDisplay.cpp` | PCRTC composition and interlacing using GS shaders |
 | `GSDeviceWGPUEmbedded.cpp` | Opt-in constructor with all four shaders embedded in the executable |
-| `Context.h` | Retains instance/device handles supplied by the host; creates no adapter, window, surface or audio |
+| `Context.h` | Queries the borrowed adapter identity and retains host instance/device; creates no adapter, window, surface or audio |
 | `selector_macros.inc` | Maps GS selectors to reused Vulkan shader variants |
 | `tests/` | Synthetic inputs, original Metal comparison and SW characterization |
 | `provenance.json` | Revision, hashes and resource interface transformations |
@@ -25,7 +25,9 @@ dependencies. `PS2_RELOADED_PCSX2_SOURCE` identifies the pinned tree.
 The host device must enable `Depth32FloatStencil8`, `DualSourceBlending`,
 `TextureFormat16bitNorm` and `TextureAdapterSpecificFormatFeatures`.
 The last two are native wgpu extensions; devices missing them are refused.
-The host keeps `gswgpu::Context` alive until device destruction. It can supply
+The host constructs `gswgpu::Context(instance, adapter, device)` with the
+adapter that created the device. The constructor queries `wgpuAdapterGetInfo`
+without retaining the adapter. The context outlives the device. It can supply
 adapted shaders to the constructor or embed them at build time.
 
 To present, the host supplies `Context::presentation`, implementing
@@ -103,11 +105,18 @@ reused across pipelines, following the Metal backend. The fixture varies FIX
 through 129 values, checks pixels and distinguishes three blend operations
 using the same modules.
 
-TFX goes through five verified stages. Besides interfaces and bindings, the
+TFX goes through six verified stages. Besides interfaces and bindings, the
 preparation normalizes two cases in Naga's GLSL frontend: matrix-column alpha
 access through a temporary vector and the `gl_FragDepth` built-in without a
 redeclaration. The converter has two stages: split sampler and the same
-depth built-in treatment. Original arithmetic is preserved. Fixtures compare
+depth built-in treatment. These normalizations preserve arithmetic. The
+sixth TFX stage ports the original Metal depth workaround for Apple GPUs:
++2⁻³² at both vertex loads before AA1 expansion and −2⁻³² in the fragment
+before flooring. The device forces shader depth for depth-tested or writing
+draws. Selection requires the Metal backend and Apple identity, without
+identifying games. Only intermediate depth changes; original color and guest
+logic remain. [Origin, controls and limits](../../docs/evidence/gs-wgpu-apple-depth.json).
+Fixtures compare
 six converters, own values/patterns, unwritten borders and a later Z-tested
 draw against independent expectations and original Metal.
 
@@ -162,6 +171,9 @@ underruns, but without focus or human acceptance. Earlier 4× attempts had
 stutter and audio underruns; new measurements await 2× acceptance.
 Full bootstrap, other-scene fidelity, sustained audio/cadence, window
 transitions, product integration and Windows/Linux remain open.
+C37 ports Metal's Apple depth workaround and adds an own GoW I 2× load;
+GS input digests agree for both games. The GoW I menu matches Metal exactly;
+gameplay retains differences. [Results and limits](../../docs/evidence/gs-wgpu-apple-depth.json).
 [Component](../../docs/evidence/gs-wgpu-assessment.json),
 [AOT/GLSL](../../docs/evidence/gs-wgpu-aot.json) and
 [host, performance and limits](../../docs/evidence/gs-wgpu-host.json).

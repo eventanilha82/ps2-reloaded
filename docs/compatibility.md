@@ -42,8 +42,18 @@ passam no conjunto finito; o teste estrito de pontos HW/SW mantém 18 diferença
 O clear Metal de ColorClip é materializado no gate padrão devido a C36; seu
 controle sem normalização mantém falhas. Os frames 2× do candidato mantêm os
 pixels após as otimizações, mas não são idênticos ao Metal. Isso não homologa
-demais cenas, campanha, AV sync prolongado, GoW I ou outras plataformas.
+demais cenas, campanha, AV sync prolongado ou outras plataformas.
 [Contratos, comparação e limites](evidence/gs-wgpu-host.json).
+
+C37 reutiliza o ajuste de profundidade do Metal em GPUs Apple. A biblioteca
+versionada experimental completou loads próprios de GoW I (3.000 frames) e II
+(2.700), em 2×/1024×896. Digests dos comandos e registradores GS coincidem
+com o controle Metal. O retorno FIFO não foi exercitado nesses replays.
+O menu GoW I ficou idêntico; seu gameplay ainda tem
+pixels divergentes (delta máximo 62). Os dois últimos frames de GoW II
+mantêm 58 diferenças de até uma unidade por canal. Isso amplia a prova de
+integração, sem homologar fidelidade completa, áudio ou FPS com janela.
+[Origem, resultados e limites](evidence/gs-wgpu-apple-depth.json).
 
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com

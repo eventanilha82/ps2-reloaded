@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Profundidade Apple no GS/wgpu (C37):** reutiliza o ajuste do Metal do
+  PCSX2, com bias antes da expansão AA1 e compensação antes do floor.
+  Seleção pela identidade do adapter; GLSL preparado com hashes. GoW I/II
+  têm replays próprios em 2×; aceite de fluidez/áudio continua pendente.
 - **Host GS/wgpu experimental:** apresentação COPY em target emprestado pelo
   host, com submissão única de desenho/apresentação e continuidade GS nos skips.
   Uploads agrupados em páginas reutilizadas; FIX dinâmico fora da chave do

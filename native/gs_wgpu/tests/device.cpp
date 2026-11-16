@@ -111,7 +111,7 @@ void feature_contract_checks(ProbeContext& gpu, const std::string& tfx, const st
         if (!result.value) throw std::runtime_error("feature-contract control device creation failed");
         const ScopedGuard release([&] { wgpuDeviceRelease(result.value); });
         require(!wgpuDeviceHasFeature(result.value, features[omitted].first), "omitted feature is disabled on control device");
-        gswgpu::Context context(gpu.instance, result.value);
+        gswgpu::Context context(gpu.instance, gpu.adapter, result.value);
         if (g_gs_device) throw std::runtime_error("feature control requires an idle GS device owner");
         g_gs_device = std::make_unique<GSDeviceWGPU>(context, RenderAPI::Metal, tfx, convert, merge, interlace);
         const ScopedGuard release_device([] { g_gs_device.reset(); });
@@ -548,6 +548,7 @@ void depth_copy_checks(GSDeviceWGPU& device)
 #include "upload_stream.inc"
 #include "pipeline_cache.inc"
 #include "render_pass.inc"
+#include "depth_gradient.inc"
 void frontend_checks(GSDeviceWGPU& device)
 {
     require(cpuinfo_initialize(), "initialize GS ISA selection");
@@ -634,7 +635,7 @@ void frontend_checks(GSDeviceWGPU& device)
 
 void expanded_frontend_checks(GSDeviceWGPU& device, bool strict_sw_points)
 {
-    struct Scene { const char* name; unsigned prim, expansion, aa1; bool depth = false, overlap = false; unsigned alpha = 128; };
+    struct Scene { const char* name; unsigned prim, expansion, aa1; bool depth = false, overlap = false; unsigned alpha = 128, depth_profile = 0; };
     const Scene scenes[] = {
         {"point", 0, 1, 0}, {"line", 1, 2, 0}, {"sprite", 6, 3, 0},
         {"AA1_line", 1 | (1u << 7), 4, 1}, {"AA1_triangle", 3 | (1u << 7), 5, 2},
@@ -642,6 +643,12 @@ void expanded_frontend_checks(GSDeviceWGPU& device, bool strict_sw_points)
         {"AA1_triangle_Z_overlap", 3 | (1u << 7), 5, 3, true, true},
         {"AA1_triangle_Z_ABE", 3 | (1u << 7) | (1u << 6), 5, 3, true, true},
         {"AA1_triangle_Z_ABE64", 3 | (1u << 7) | (1u << 6), 5, 3, true, true, 64},
+        {"AA1_triangle_Z_slope", 3 | (1u << 7), 5, 3, true, false, 128, 1},
+        {"AA1_triangle_Z_slope_overlap", 3 | (1u << 7), 5, 3, true, true, 128, 1},
+        {"AA1_triangle_Z_compact", 3 | (1u << 7), 5, 3, true, false, 128, 2},
+        {"AA1_triangle_Z_compact_overlap", 3 | (1u << 7), 5, 3, true, true, 128, 2},
+        {"AA1_triangle_Z_small", 3 | (1u << 7), 5, 3, true, false, 128, 3},
+        {"AA1_triangle_Z_small_overlap", 3 | (1u << 7), 5, 3, true, true, 128, 3},
         {"AA1_line_ABE", 1 | (1u << 7) | (1u << 6), 4, 1},
         {"AA1_line_ABE64", 1 | (1u << 7) | (1u << 6), 4, 1, false, false, 64}};
     struct Output { std::vector<u32> native, physical, depth; };
@@ -676,31 +683,40 @@ void expanded_frontend_checks(GSDeviceWGPU& device, bool strict_sw_points)
         const u64 before_expand = device.expansion_draws[expected_expand];
         const u64 before_aa1 = device.aa1_draws[scene.aa1];
         const u64 rgba = (u64(scene.alpha) << 24) | 0x001020e0ULL | (0x3f800000ULL << 32);
+        // Own sloped Z planes exercise the Apple bias before AA1 extrapolates
+        // vertex depth. Flat-Z coverage cannot detect that operation order.
+        const bool compact = scene.depth_profile >= 2;
+        const u64 xs[] = {compact ? 320ULL : 52ULL, compact ? 384ULL : 439ULL, compact ? 320ULL : 71ULL};
+        const u64 ys[] = {compact ? 320ULL : 69ULL, compact ? 320ULL : 448ULL, compact ? 384ULL : 471ULL};
+        const u64 zs[4][3] = {{0x80000000ULL, 0x80000000ULL, 0x80000000ULL},
+            {17, 145, 81}, {0xfffff5, 0xfffff7, 0xfffff9}, {3, 7, 5}};
+        const auto* z = zs[scene.depth_profile];
         ad({{GIF_A_D_REG_PRMODECONT, 1}, {GIF_A_D_REG_FRAME_1, 1ULL << 16},
             {GIF_A_D_REG_ZBUF_1, 16ULL | (scene.depth ? 0 : (1ULL << 32))}, {GIF_A_D_REG_XYOFFSET_1, 0},
             {GIF_A_D_REG_SCISSOR_1, (63ULL << 16) | (63ULL << 48)},
             {GIF_A_D_REG_TEST_1, scene.overlap ? 0x50000ULL : 0x30000ULL},
             {GIF_A_D_REG_ALPHA_1, 0x44}, {GIF_A_D_REG_COLCLAMP, 1},
             {GIF_A_D_REG_PRIM, scene.prim}, {GIF_A_D_REG_RGBAQ, rgba},
-            {GIF_A_D_REG_XYZ2, 52ULL | (69ULL << 16) | (0x80000000ULL << 32)}});
+            {GIF_A_D_REG_XYZ2, xs[0] | (ys[0] << 16) | (z[0] << 32)}});
         if ((scene.prim & 7) != 0)
-            ad({{GIF_A_D_REG_XYZ2, 439ULL | (448ULL << 16) | (0x80000000ULL << 32)}});
+            ad({{GIF_A_D_REG_XYZ2, xs[1] | (ys[1] << 16) | (z[1] << 32)}});
         if ((scene.prim & 7) == 3)
-            ad({{GIF_A_D_REG_XYZ2, 71ULL | (471ULL << 16) | (0x80000000ULL << 32)}});
+            ad({{GIF_A_D_REG_XYZ2, xs[2] | (ys[2] << 16) | (z[2] << 32)}});
         if ((scene.prim & 7) == 0) for (unsigned i = 0; i < 16; i++) {
             const u64 x = (8 + (i % 4) * 8) * 16 + (i % 4) * 4;
             const u64 y = (8 + (i / 4) * 8) * 16 + (i / 4) * 4;
             ad({{GIF_A_D_REG_XYZ2, x | (y << 16)}});
         }
         if (scene.overlap) for (unsigned n = 0; n < 2; n++) {
-            const u64 z = n == 0 ? 0x40000000ULL : 0xc0000000ULL;
             const unsigned dx = n == 0 ? 96 : 48;
             const unsigned dy = n == 0 ? 32 : 64;
             const u64 rgb = n == 0 ? 0x0060d020ULL : 0x00d04080ULL;
-            ad({{GIF_A_D_REG_RGBAQ, (rgba & 0xffffffffff000000ULL) | rgb},
-                {GIF_A_D_REG_XYZ2, (52ULL + dx) | ((69ULL + dy) << 16) | (z << 32)},
-                {GIF_A_D_REG_XYZ2, (439ULL + dx) | ((448ULL + dy) << 16) | (z << 32)},
-                {GIF_A_D_REG_XYZ2, (71ULL + dx) | ((471ULL + dy) << 16) | (z << 32)}});
+            ad({{GIF_A_D_REG_RGBAQ, (rgba & 0xffffffffff000000ULL) | rgb}});
+            for (unsigned v = 0; v < 3; v++) {
+                const u64 overlap_z = scene.depth_profile ? z[v] + (n == 0 ? 0 : 2) :
+                    (n == 0 ? 0x40000000ULL : 0xc0000000ULL);
+                ad({{GIF_A_D_REG_XYZ2, (xs[v] + dx) | ((ys[v] + dy) << 16) | (overlap_z << 32)}});
+            }
         }
         renderer.Flush(GSState::SAVESTATE);
         if (!software && g_gs_device.get() == &device) {
@@ -879,7 +895,7 @@ int main(int argc, char** argv)
     ps2::host::AutoreleasePool pool;
     EmuFolders::Resources = metal_resources;
     ProbeContext gpu;
-    gswgpu::Context context(gpu.instance, gpu.device);
+    gswgpu::Context context(gpu.instance, gpu.adapter, gpu.device);
     try {
 #ifndef PS2_RELOADED_GS_WGPU_EMBEDDED_SHADERS
         const auto shader_directory = std::filesystem::path(argv[2]).parent_path();
@@ -909,6 +925,7 @@ int main(int argc, char** argv)
         frontend_checks(device);
         aem_checks(device);
         fragment_depth_checks(device);
+        depth_gradient_checks(device, gpu.adapter);
         alpha_pass_checks(device);
         depth_source_checks(device);
         color_clip_checks(device, strict_metal_clear);
