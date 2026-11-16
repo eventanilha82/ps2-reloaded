@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "snapshot_version": 9,
   "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
   "archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
   "root": "pcsx2-fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",

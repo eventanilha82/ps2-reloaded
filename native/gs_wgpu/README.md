@@ -10,6 +10,7 @@ dos jogos ainda usam o renderer do PS2 Web Recomp.
 
 | Arquivo | Responsabilidade |
 |---|---|
+| `AotSession.h/.cpp` | Sessão de frontend GS para um host AOT: caminhos GIF, registradores, FIFO, propriedade de thread e codec Freeze/Defrost fixado |
 | `GSDeviceWGPU.h/.cpp` | Texturas, uploads, cópias, downloads, pipelines e submissão dos desenhos GS |
 | `GSDeviceWGPUDisplay.cpp` | Composição PCRTC, entrelaçamento e cópia para o target do host com shaders do GS |
 | `GSDeviceWGPUEmbedded.cpp` | Construtor opt-in com os quatro shaders embutidos no executável |
@@ -64,6 +65,33 @@ de continuar. Cada desenho reaplica seus bindings e estado dinâmico. As
 fixtures conferem a ordem de cópia e os pixels/Z após trocas de RT/DS.
 FIX fica fora da chave imutável de blending; módulos VS/PS são reutilizados
 por seletor, conservando toda a chave do pixel shader.
+
+## Sessão GS para AOT
+
+`ps2_reloaded_gs_aot` oferece `gswgpu::AotSession` sobre o device existente.
+O host empresta `Context`, contexto ImGui e serviços GS já inicializados;
+conserva seleção de adapter, filas, janela e áudio. A sessão possui o frontend
+GS e seu device. Uma reserva global impede duas sessões; todas as operações
+exigem a thread proprietária. `releaseOwner` drena o GS antes da transferência
+de propriedade. Fechamento precede a destruição dos objetos emprestados.
+
+Transferências conservam os três caminhos GIF do runtime; FIFO usa as APIs
+originais. Frames carregam 19 registradores privilegiados, campo e número;
+um número repetido não apresenta novamente. Snapshots envelopam o Freeze v9
+original com revisão, escala, metadados, comprimento e checksum. A leitura
+valida identidade e tamanho antes de restaurar. Como Freeze v9 omite o cache
+de leitura FIFO, a sessão recusa snapshots enquanto essa leitura está pendente.
+O formato também não inclui histórico de entrelaçamento/targets ampliados;
+continuação de primitivas parcialmente montadas não está homologada.
+[Contrato, cobertura e limites C41](../../docs/rendering.md#sessão-gs-e-snapshots-aot).
+
+O target é habilitado por padrão com o pacote de shaders auditado.
+`PS2_RELOADED_GS_AOT_SESSION=OFF` mantém o build do device isolado; forçar ON
+sem esse pacote é recusado. O builder Rust habilita a sessão e devolve também
+`ps2_reloaded_gs_aot_checks`. Essa fixture própria recebe o diretório dos
+recursos Metal, usa o mesmo isolamento e prazo finito do teste do device,
+e não inicia CPU guest. Somente macOS ARM64/M4 foi executado; o mapeamento
+Vulkan da interface não certifica Linux/Windows.
 
 A preparação de recursos é uma ferramenta de desenvolvimento Rust:
 

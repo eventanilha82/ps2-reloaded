@@ -55,6 +55,8 @@ com delta máximo 3. Nenhuma amostra tem delta maior que 5; diferenças residuai
 e cobertura completa permanecem abertas. Essas capturas headless não homologam
 áudio ou FPS com janela. [Resultados e limites](evidence/gs-wgpu-aa1-coordinates.json).
 
+A sessão pública GS/AOT C41 conserva as 57 capturas 2× e os comandos desses replays. Seus snapshots usam Freeze v9 limitado; uma leitura FIFO pendente é recusada. O restore GoW I 1× do candidato mantém diferenças de imagem (delta máximo 17), também reproduzidas no Metal direto; o aceite de estado permanece aberto. O build normal e a matriz acima seguem separados. [Estado e limites](evidence/gs-wgpu-aot-session.json).
+
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com
 o AOT nativo; estados e timing dos jogos mantêm validação independente aberta.

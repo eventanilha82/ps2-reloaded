@@ -95,7 +95,7 @@ algoritmo em rasterização pelas unidades dedicadas da GPU.
 A prioridade é avaliar o reaproveitamento do GS por hardware do PCSX2 antes
 de investir mais em otimizações pontuais do compute. A implementação vigente
 continua PS2 Web Recomp → wgpu → Metal; a alternativa está integrada apenas
-no protótipo privado de GoW II, sem promoção ao caminho normal.
+no protótipo privado de GoW I/II, sem promoção ao caminho normal.
 Em 15/11/2026, o proprietário priorizou essa prova, preservando EE/VU AOT.
 A direção priorizada preserva wgpu como API gráfica portátil para o GS
 reutilizado e aproveita o host de janela/áudio existente. A adoção no produto
@@ -120,6 +120,8 @@ implementa a interface `GSDevice` sobre o **wgpu-native 29.0.1.1 fixado**.
 O host fornece instance/device; o componente retém esses handles e não cria
 outra janela, superfície, seleção de adapter ou saída de áudio. O device
 precisa habilitar `Depth32FloatStencil8` e `DualSourceBlending`.
+
+`AotSession` reúne a propriedade do frontend GS e o contrato GIF/FIFO/frames sobre esse contexto emprestado. O host continua responsável por filas e serviços. O codec usa Freeze/Defrost fixado e recusa leitura FIFO pendente omitida pelo formato original. [Fronteira C41](rendering.md#sessão-gs-e-snapshots-aot). O build Rust do componente produz essa biblioteca e sua fixture; o staging completo do runner de produto continua pendente.
 
 Os shaders Vulkan do GS mantêm seus cálculos. A adaptação explicita varyings,
 separa textura/sampler, remapeia constantes e ajusta as convenções de viewport.

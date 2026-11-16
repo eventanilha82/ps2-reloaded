@@ -19,6 +19,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Profundidade Apple C37 | Ajuste do Metal/PCSX2 portado ao GLSL antes de AA1, com seleção pela identidade do adapter |
 | Leituras inteiras C38 | Saturação inferior por eixo e zero no limite superior, conforme o Metal observado. GoW I em 2×: delta máximo cai de 62 para 1 nos três frames comparados; GoW II preserva os três frames anteriores. Comandos GS iguais; headless não certifica FPS/áudio |
 | Regiões de profundidade C39 | 348 resultados por backend com bits f32, padding, guardas e clear pendente conferidos. A API recebe a fonte inteira; a região é selecionada no buffer GPU |
+| Sessão GS/AOT C41 | Fronteira pública de propriedade/GIF/FIFO/estado: 643 casos sem falhas e 57 capturas 2× preservadas. GoW II retoma o checkpoint em 1×/2×; GoW I 1× mantém falha gráfica de restore (delta 17), também reproduzida no Metal direto. Produto/janela/áudio abertos |
 | Coordenadas AA1 C40 | 6.920 casos próprios em 2×; RGBA estrito, visibilidade e seed Z. Controle no mesmo binário: 540 diferenças antes, zero com a adaptação e 540 na reversão; apenas a conversão de coordenadas muda |
 | Cenas GS/wgpu | 30 amostras GoW I e 27 GoW II em 2×, com comandos GS coincidentes. C40 reduz o delta máximo de GoW I de 35 para 2; GoW II mantém as 27 capturas e delta máximo 3. Diferenças residuais, FPS/áudio e cobertura ampliada permanecem abertos |
 | Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos |
@@ -69,6 +70,7 @@ Profundidade Apple e replays por jogo: [C37](evidence/gs-wgpu-apple-depth.json).
 Leituras inteiras e comparação atual: [C38](evidence/gs-wgpu-integer-loads.json).
 Regiões de profundidade e cobertura ampliada: [C39](evidence/gs-wgpu-depth-regions.json).
 Coordenadas AA1 e cenas atuais: [C40](evidence/gs-wgpu-aa1-coordinates.json).
+Fronteira de sessão e estado: [C41](evidence/gs-wgpu-aot-session.json).
 
 [Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).

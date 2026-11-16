@@ -1,0 +1,273 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "AotSession.h"
+#include "GS/GSRegs.h"
+#include "GS/GSXXH.h"
+#include "GS/Renderers/HW/GSRendererHW.h"
+#include "GS/Renderers/HW/GSTextureReplacements.h"
+#include "GS/Renderers/SW/GSVertexSW.h"
+#include "cpuinfo.h"
+#include "imgui.h"
+#include <bit>
+#include <cstring>
+#include <limits>
+#include <mutex>
+
+namespace gswgpu {
+namespace {
+constexpr std::array<unsigned, 19> offsets{
+    0, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0x90,
+    0xa0, 0xb0, 0xc0, 0xd0, 0xe0, 0x1000, 0x1010, 0x1040, 0x1080};
+constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'G', 'S', 'A', '0', '1'};
+constexpr std::size_t headerBytes = 260, checksumBytes = 8, maxStateBytes = 16u << 20;
+constexpr std::string_view sourceRevision = PS2_RELOADED_GS_UPSTREAM_REVISION;
+constexpr std::uint32_t coreVersion = PS2_RELOADED_GS_STATE_VERSION;
+static_assert(sourceRevision.size() == 40);
+std::mutex frontendMutex;
+const AotSession* activeSession = nullptr;
+
+void put(std::vector<std::uint8_t>& output, std::uint64_t value, unsigned bytes)
+{
+    for (unsigned i = 0; i < bytes; ++i) output.push_back(std::uint8_t(value >> (i * 8)));
+}
+class Input {
+public:
+    explicit Input(std::span<const std::uint8_t> data) : data(data) {}
+    std::uint64_t get(unsigned count) {
+        const auto bytes = take(count); std::uint64_t value = 0;
+        for (unsigned i = 0; i < count; ++i) value |= std::uint64_t(bytes[i]) << (i * 8);
+        return value;
+    }
+    std::span<const std::uint8_t> take(std::size_t size) {
+        if (size > data.size()) throw std::invalid_argument("GS state is truncated");
+        auto result = data.first(size); data = data.subspan(size); return result;
+    }
+private:
+    std::span<const std::uint8_t> data;
+};
+std::uint32_t qwords(std::size_t bytes)
+{
+    if (bytes % 16 || bytes / 16 > std::numeric_limits<std::uint32_t>::max())
+        throw std::invalid_argument("GS transfer must contain whole 16-byte qwords");
+    return std::uint32_t(bytes / 16);
+}
+void validateTransferBuffer(std::span<const std::uint8_t> raw)
+{
+    // Pinned Freeze v9 writes total/start/end/write immediately before VRAM,
+    // four GIF tag/cursor pairs and Q. It does not write the FIFO cache itself.
+    static_assert(coreVersion == 9 && sizeof(int) == 4 && sizeof(bool) == 1 && sizeof(float) == 4);
+    static_assert(sizeof(GIFTag) == 16 && sizeof(decltype(GIFPath::reg)) == 4);
+    static_assert(std::endian::native == std::endian::little);
+    constexpr std::size_t suffix = GSLocalMemory::m_vmsize + 4 * (sizeof(GIFTag) + sizeof(decltype(GIFPath::reg))) + sizeof(float);
+    constexpr std::size_t cursorBytes = 3 * sizeof(int) + sizeof(bool);
+    if (raw.size() < suffix + cursorBytes) throw std::invalid_argument("GS state cursor layout mismatch");
+    Input input(raw.subspan(raw.size() - suffix - cursorBytes, cursorBytes));
+    const auto total = input.get(4), start = input.get(4), end = input.get(4), write = input.get(1);
+    if (total > GSLocalMemory::m_vmsize || start > end || end > total || write > 1)
+        throw std::invalid_argument("GS state transfer cursor is invalid");
+    if (!write && end < total)
+        throw std::invalid_argument("GS state has a pending FIFO cache omitted by Freeze v9");
+}
+}
+
+struct AotSession::Impl {
+    mutable std::mutex mutex;
+    std::thread::id owner = std::this_thread::get_id();
+    ImGuiContext* imgui = ImGui::GetCurrentContext();
+    Pcsx2Config::GSOptions oldConfig = GSConfig;
+    alignas(16) GSPrivRegSet registers{};
+    Statistics counts;
+    unsigned scale;
+    std::uint64_t lastFrame = 0;
+    std::uint32_t field = 0;
+    bool live = false, hasFrame = false;
+    double priorPrimitives = 0;
+
+    explicit Impl(unsigned scale) : scale(scale) {}
+    void requireOwner() const {
+        if (!live || owner != std::this_thread::get_id())
+            throw std::logic_error("GS session accessed outside its owner thread");
+        if (ImGui::GetCurrentContext() != imgui)
+            throw std::logic_error("GS session host ImGui context changed");
+    }
+    GSDeviceWGPU& device() { return *static_cast<GSDeviceWGPU*>(g_gs_device.get()); }
+    void countPrimitives() {
+        const double now = g_perfmon.GetCounter(GSPerfMon::Prim);
+        counts.primitives += std::uint64_t(now >= priorPrimitives ? now - priorPrimitives : now);
+        priorPrimitives = now;
+    }
+    void wait() { g_gs_renderer->Flush(GSState::SAVESTATE); countPrimitives(); device().Wait(); }
+    void copyRegisters(const std::array<std::uint64_t, 19>& values) {
+        auto* base = reinterpret_cast<std::uint8_t*>(&registers);
+        for (unsigned i = 0; i < offsets.size(); ++i) std::memcpy(base + offsets[i], &values[i], 8);
+    }
+    std::array<std::uint64_t, 19> registerValues() const {
+        std::array<std::uint64_t, 19> values{};
+        const auto* base = reinterpret_cast<const std::uint8_t*>(&registers);
+        for (unsigned i = 0; i < offsets.size(); ++i) std::memcpy(&values[i], base + offsets[i], 8);
+        return values;
+    }
+    void destroy() {
+        if (g_gs_renderer) { GSTextureReplacements::Shutdown(); g_gs_renderer->Destroy(); g_gs_renderer.reset(); }
+        if (g_gs_device) { g_gs_device->Destroy(); g_gs_device.reset(); }
+        GSConfig = oldConfig; live = false;
+    }
+};
+
+AotSession::AotSession(Context& context, RenderAPI native_api, unsigned scale)
+{
+    // Claim before reading any GS/ImGui global or constructing the GS device.
+    const std::lock_guard frontend(frontendMutex);
+    if (scale < 1 || scale > 8) throw std::invalid_argument("GS session scale must be 1..8");
+    if (activeSession || g_gs_device || g_gs_renderer) throw std::logic_error("A GS frontend is already active");
+    GSRendererType renderer;
+    switch (native_api) {
+    case RenderAPI::Metal: renderer = GSRendererType::Metal; break;
+    case RenderAPI::Vulkan: renderer = GSRendererType::VK; break;
+    default: throw std::invalid_argument("GS session requires a Metal or Vulkan API convention");
+    }
+    impl = std::make_unique<Impl>(scale);
+    if (!impl->imgui) throw std::logic_error("GS session requires the host ImGui context");
+    if (!cpuinfo_initialize()) throw std::runtime_error("GS cpuinfo initialization failed");
+    GSConfig.Renderer = renderer;
+    GSConfig.UpscaleMultiplier = float(scale);
+    GSConfig.UserHacks_DisableRenderFixes = true; GSConfig.HWAA1 = true; GSConfig.SWExtraThreads = 0;
+    GSConfig.EnableAudioCapture = false; GSConfig.EnableVideoCapture = false;
+    activeSession = this;
+    try {
+        g_gs_device = std::make_unique<GSDeviceWGPU>(context, native_api);
+        if (!g_gs_device->Create(GSVSyncMode::Disabled, false)) throw std::runtime_error("GS session device creation failed");
+        GSVertexSW::InitStatic(); g_gs_renderer = std::make_unique<GSRendererHW>();
+        g_gs_renderer->SetRegsMem(reinterpret_cast<u8*>(&impl->registers));
+        g_gs_renderer->ResetPCRTC(); g_gs_renderer->UpdateRenderFixes(); g_perfmon.Reset(); impl->live = true;
+    } catch (...) { impl->destroy(); activeSession = nullptr; throw; }
+}
+AotSession::~AotSession()
+{
+    try { close(); }
+    catch (...) { std::fputs("EXPLICIT_STOP: GS session destroyed outside its owner/lifetime contract\n", stderr); std::terminate(); }
+}
+void AotSession::close()
+{
+    const std::lock_guard lock(impl->mutex);
+    if (!impl->live) return;
+    impl->requireOwner();
+    const std::lock_guard frontend(frontendMutex);
+    if (activeSession != this) throw std::logic_error("GS session lost its global reservation");
+    impl->wait(); impl->destroy(); activeSession = nullptr;
+}
+void AotSession::transfer(unsigned path, std::span<const std::uint8_t> bytes)
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner();
+    if (path < 1 || path > 3 || (!bytes.empty() && !bytes.data())) throw std::invalid_argument("Invalid GS GIF path/data");
+    const auto count = qwords(bytes.size()); if (!count) return;
+    switch (path) {
+    case 1: g_gs_renderer->Transfer<3>(bytes.data(), count); break;
+    case 2: g_gs_renderer->Transfer<1>(bytes.data(), count); break;
+    case 3: g_gs_renderer->Transfer<2>(bytes.data(), count); break;
+    }
+    impl->counts.qwords += count; impl->countPrimitives();
+}
+void AotSession::readFifo(std::span<std::uint8_t> bytes)
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner();
+    if (!bytes.empty() && !bytes.data()) throw std::invalid_argument("Invalid GS FIFO destination");
+    const auto count = qwords(bytes.size()); if (!count) return;
+    if (count > std::numeric_limits<int>::max() / 16u) throw std::invalid_argument("GS FIFO request exceeds its native int byte range");
+    g_gs_renderer->InitReadFIFO(bytes.data(), count); g_gs_renderer->ReadFIFO(bytes.data(), count); impl->countPrimitives();
+}
+void AotSession::reset(bool hard)
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner();
+    g_gs_renderer->Reset(hard);
+    if (hard) std::memset(g_gs_renderer->m_mem.m_vm8, 0, GSLocalMemory::m_vmsize);
+    impl->hasFrame = false; impl->countPrimitives();
+}
+void AotSession::resetGif()
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner(); g_gs_renderer->SoftReset(7);
+}
+bool AotSession::frame(const Frame& frame)
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner();
+    if (frame.field > 1) throw std::invalid_argument("Invalid GS field");
+    if (impl->hasFrame && impl->lastFrame == frame.number) return false;
+    impl->copyRegisters(frame.registers); GSvsync(frame.field, true); impl->countPrimitives(); impl->device().Flush();
+    impl->field = frame.field; impl->lastFrame = frame.number; impl->hasFrame = true; ++impl->counts.frames; return true;
+}
+bool AotSession::download(std::vector<std::uint32_t>& pixels, std::uint32_t& width, std::uint32_t& height)
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner();
+    return g_gs_renderer->SaveSnapshotToMemory(0, 0, false, true, &width, &height, &pixels);
+}
+void AotSession::wait() { const std::lock_guard lock(impl->mutex); impl->requireOwner(); impl->wait(); }
+void AotSession::releaseOwner()
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner(); impl->wait(); impl->owner = {};
+}
+void AotSession::claimOwner()
+{
+    const std::lock_guard lock(impl->mutex);
+    if (!impl->live || (impl->owner != std::thread::id{} && impl->owner != std::this_thread::get_id()))
+        throw std::logic_error("GS session owner was not released");
+    impl->owner = std::this_thread::get_id(); impl->requireOwner();
+}
+AotSession::Statistics AotSession::statistics() const
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner(); return impl->counts;
+}
+
+std::vector<std::uint8_t> AotSession::save()
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner(); impl->wait();
+    g_gs_renderer->ReadbackTextureCache(); impl->device().Wait();
+    freezeData state{};
+    if (g_gs_renderer->Freeze(&state, true) != 0 || state.size < 4 || std::size_t(state.size) > maxStateBytes)
+        throw std::runtime_error("GS frontend returned an invalid state size");
+    std::vector<std::uint8_t> raw(state.size); state.data = raw.data();
+    if (g_gs_renderer->Freeze(&state, false) != 0) throw std::runtime_error("GS frontend Freeze failed");
+    Input version(raw); if (version.get(4) != coreVersion) throw std::runtime_error("GS frontend state version differs from its pin");
+    validateTransferBuffer(raw);
+    std::vector<std::uint8_t> output(magic.begin(), magic.end());
+    put(output, 1, 4); put(output, coreVersion, 4);
+    output.insert(output.end(), sourceRevision.begin(), sourceRevision.end());
+    put(output, impl->scale, 4); put(output, impl->field, 4); put(output, impl->lastFrame, 8);
+    put(output, impl->hasFrame, 4); put(output, 0, 4);
+    put(output, impl->counts.frames, 8); put(output, impl->counts.qwords, 8); put(output, impl->counts.primitives, 8);
+    for (const auto value : impl->registerValues()) put(output, value, 8);
+    put(output, raw.size(), 4);
+    if (output.size() != headerBytes) throw std::logic_error("GS state header layout changed");
+    output.insert(output.end(), raw.begin(), raw.end()); put(output, XXH3_64bits(output.data(), output.size()), 8); return output;
+}
+void AotSession::load(std::span<const std::uint8_t> snapshot)
+{
+    const std::lock_guard lock(impl->mutex); impl->requireOwner();
+    if (snapshot.size() < headerBytes + checksumBytes || snapshot.size() > headerBytes + maxStateBytes + checksumBytes)
+        throw std::invalid_argument("GS state length is invalid");
+    Input hash(snapshot.last(checksumBytes));
+    if (hash.get(8) != XXH3_64bits(snapshot.data(), snapshot.size() - checksumBytes)) throw std::invalid_argument("GS state checksum mismatch");
+    Input input(snapshot); const auto tag = input.take(magic.size());
+    if (!std::equal(tag.begin(), tag.end(), magic.begin()) || input.get(4) != 1 || input.get(4) != coreVersion)
+        throw std::invalid_argument("State from another GS backend or version");
+    const auto revision = input.take(sourceRevision.size());
+    if (!std::equal(revision.begin(), revision.end(), sourceRevision.begin()) || input.get(4) != impl->scale)
+        throw std::invalid_argument("GS state source revision or scale mismatch");
+    const auto field = input.get(4), lastFrame = input.get(8), hasFrame = input.get(4), flags = input.get(4);
+    if (field > 1 || hasFrame > 1 || flags) throw std::invalid_argument("GS state fields are invalid");
+    const Statistics counts{input.get(8), input.get(8), input.get(8)};
+    std::array<std::uint64_t, 19> registers{}; for (auto& value : registers) value = input.get(8);
+    const auto size = input.get(4); const auto raw = input.take(size);
+    freezeData expected{};
+    if (size < 4 || snapshot.size() != headerBytes + size + checksumBytes ||
+        g_gs_renderer->Freeze(&expected, true) != 0 || size != std::uint64_t(expected.size))
+        throw std::invalid_argument("GS frontend state length mismatch");
+    Input version(raw); if (version.get(4) != coreVersion) throw std::invalid_argument("GS frontend state version mismatch");
+    validateTransferBuffer(raw);
+    // All identity, size and corruption checks above precede any state mutation.
+    std::vector<std::uint8_t> storage(raw.begin(), raw.end());
+    freezeData state{int(storage.size()), storage.data()};
+    impl->wait(); impl->copyRegisters(registers); impl->device().ClearCurrent();
+    if (g_gs_renderer->Defrost(&state) != 0) throw std::runtime_error("GS frontend Defrost failed");
+    impl->device().Wait(); impl->field = std::uint32_t(field); impl->lastFrame = lastFrame; impl->hasFrame = hasFrame != 0;
+    impl->counts = counts; g_perfmon.Reset(); impl->priorPrimitives = 0;
+}
+}
