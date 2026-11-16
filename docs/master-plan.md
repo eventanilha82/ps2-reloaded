@@ -49,6 +49,9 @@ C41 publica a sessão GS/AOT e seu codec fixado. C42 acrescenta o build do
 host por Rust/CMake com AOT existente e conserva as 57 amostras 2×.
 O runner é experimental e separado; adoção, estado completo e aceite de
 janela/áudio permanecem abertos. [Contrato](evidence/gs-wgpu-aot-build.json).
+C44 conserva o histórico de dimensões nos snapshots novos e elimina a diferença
+isolada do replay GoW I 1×. O primeiro frame GoW II e os históricos ampliados
+continuam abertos. [Critérios e limites](evidence/gs-target-history.json).
 [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 Os alvos
 no Apple M4 são 2×/4× a 60 FPS e 8× próximo de 50 FPS no trecho de referência;

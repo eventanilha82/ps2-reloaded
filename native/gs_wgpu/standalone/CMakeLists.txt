@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_OBJCXX_STANDARD 20)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-foreach(input PS2_RELOADED_PCSX2_SOURCE PS2_RELOADED_GS_HELPERS PS2_RELOADED_GS_FRONTEND_SOURCE PS2_RELOADED_GS_FRONTEND_SHA256 PS2_RELOADED_WGPU_ROOT PS2_RELOADED_GS_WGPU_RESOURCES PS2_RELOADED_GS_INPUT_REVISION)
+foreach(input PS2_RELOADED_PCSX2_SOURCE PS2_RELOADED_GS_HELPERS PS2_RELOADED_GS_FRONTEND_SOURCE PS2_RELOADED_GS_FRONTEND_SHA256 PS2_RELOADED_GS_FRONTEND_INCLUDE PS2_RELOADED_GS_CACHE_HEADER_SHA256 PS2_RELOADED_WGPU_ROOT PS2_RELOADED_GS_WGPU_RESOURCES PS2_RELOADED_GS_INPUT_REVISION)
     if(NOT DEFINED ${input})
         message(FATAL_ERROR "Run the runtime-bridge component build: missing ${input}")
     endif()
@@ -44,8 +44,8 @@ add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/vixl" vixl)
 add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/lzma" lzma)
 
 include(Sources.cmake)
-# Use one audited copy outside the pristine upstream tree. Refuse a changed
-# source list or derived file instead of silently compiling both frontends.
+# Select the sole audited frontend from the verified active tree. Refuse a
+# changed source list or derived file before compiling.
 list(LENGTH gs_sources original_source_count)
 list(REMOVE_ITEM gs_sources "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/HW/GSRendererHW.cpp")
 list(LENGTH gs_sources remaining_source_count)
@@ -61,6 +61,16 @@ list(APPEND gs_sources "${PS2_RELOADED_GS_FRONTEND_SOURCE}")
 set_source_files_properties("${PS2_RELOADED_GS_FRONTEND_SOURCE}" PROPERTIES
     COMPILE_DEFINITIONS "PS2_RELOADED_GS_FRONTEND_REVISION=\"${PS2_RELOADED_GS_FRONTEND_SHA256}\"")
 add_library(ps2_reloaded_gs_core STATIC ${gs_sources} "${PS2_RELOADED_GS_HELPERS}")
+file(SHA256 "${PS2_RELOADED_GS_FRONTEND_INCLUDE}/GS/Renderers/HW/GSTextureCache.h" cache_header_hash)
+if(NOT PS2_RELOADED_GS_FRONTEND_INCLUDE STREQUAL "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2")
+    message(FATAL_ERROR "GS headers must belong to the same verified active source tree")
+endif()
+if(NOT cache_header_hash STREQUAL PS2_RELOADED_GS_CACHE_HEADER_SHA256)
+    message(FATAL_ERROR "GS cache header differs from its audited hash")
+endif()
+# All users, including quoted sibling includes and PCH, share the active tree.
+# Runtime-bridge verifies its complete inventory before and after the build.
+target_include_directories(ps2_reloaded_gs_core BEFORE PUBLIC "${PS2_RELOADED_GS_FRONTEND_INCLUDE}")
 target_include_directories(ps2_reloaded_gs_core PUBLIC
     "${PS2_RELOADED_PCSX2_SOURCE}" "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2"
     "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS" "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/include"

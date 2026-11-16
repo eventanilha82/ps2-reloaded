@@ -76,7 +76,8 @@ Transfers preserve the runtime's three GIF paths; FIFO uses original GS APIs.
 Frames carry 19 privileged registers, field and number; a repeated number does
 not present again. Snapshots wrap original Freeze v9 with source revision,
 scale, metadata, size and checksum. Identity and length are checked before
-restore. Freeze v9 omits the read FIFO cache, so snapshots with pending reads
+restore. Format 2 also transports native cache dimensions, MRU order and age;
+format 1 remains readable without that history. Freeze v9 omits the read FIFO cache, so snapshots with pending reads
 are refused. The format also omits interlace/upscaled-target history;
 continuation of partially assembled primitives is not accepted.
 [C41 contract, coverage and limits](../../docs/en/rendering.md#gs-session-and-aot-snapshots).
@@ -113,9 +114,12 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCS
 
 `PCSX2_ARCHIVE` is the PCSX2 source archive identified in `pins.toml`.
 Preparation checks all 2,934 original files against the pinned tree without
-changes to that tree. C43 prepares a recipe-addressed copy of `GSRendererHW.cpp`
-with full preimage/result hashes to correct RTA clear quantization. CMake replaces
-exactly one translation unit; receipts record `active_source_overrides = 1`.
+changes to that tree. A complete active tree retains the same files with two
+preimage/result-verified adaptations: C43 RTA clear in `GSRendererHW.cpp` and
+C44 history transport in `GSTextureCache.h`. Sources, relative includes, PCH
+and consumers use this tree, whose inventory is checked before/after build.
+Changed content, extra files and links are refused; receipts record
+`active_source_overrides = 2` and the tree hash.
 Seven helpers are extracted with their original function bodies.
 `standalone/` builds GS/common, dependencies included in the source, our
 device and the test host. It does not compile guest EE/VU/IOP CPUs.

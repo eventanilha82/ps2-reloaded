@@ -15,8 +15,8 @@ draws. The host retains wgpu context, ImGui, GS services, window and audio.
 The session is process-unique, belongs to one thread and allows handoff after
 an explicit drain. There is no new compiler or guest CPU ABI.
 
-Snapshots retain the pinned revision's `Freeze/Defrost`. An envelope bounded
-to a 16 MiB payload identifies format, GS revision, core version 9, scale,
+Snapshots retain the pinned revision's `Freeze/Defrost`. An envelope with up
+to 16 MiB of native payload identifies format, GS revision, core version 9, scale,
 field, frame, statistics and registers; XXH3 detects accidental corruption.
 Exact length, identity, fields and checksum are checked before GS mutation.
 The original payload remains opaque; this is not a hostile arbitrary-state
@@ -37,15 +37,34 @@ missing-scissor-command controls fail; the no-Defrost control aborts before
 completion and remains classified as incomplete. The large check count
 includes bytewise state comparisons as well as pixels.
 
-Private integration retains 57 2× captures and GS commands from C40.
-The tested GoW II checkpoint preserves CPU/RAM/GS and seven resumed samples
-at 1× and 2×; raw files differ only in EE Thread ABI padding. GoW I at 1×
-retains CPU/RAM but differs in GS and all eight resumed images, with maximum
-channel delta17. Direct Metal also reproduces that delta and the nine pixels
-above1; the specific cause remains open. Sampling every100 frames does not
-inspect the first99 post-restore frames. This does not adopt the backend in
-normal builds or accept arbitrary guest snapshots, FPS, audio or other platforms.
-[C41 receipts and limits](../evidence/gs-wgpu-aot-session.json).
+Integration retains all 57 2× captures and GS commands from the prior set.
+Original state/CPU/RAM coverage is recorded in [C41](../evidence/gs-wgpu-aot-session.json);
+the size history below corrects the isolated GoW I restore difference.
+Upscaled targets, complete game state, FPS/audio and other platforms retain
+their own acceptance criteria.
+
+## Target-size history in snapshots
+
+The GS cache retains native dimensions by BP/BW/PSM, with MRU order and expiry
+age. Even with equal VRAM and commands, losing this information can recreate
+a texture at another height; coordinate normalization changes and may alter
+pixels. C44 transports the history already calculated by the GS. Creation,
+expansion and expiration policy remain in the original frontend.
+
+GS envelope format 2 appends up to 65,534 little-endian 16-byte records:
+key, width, height and age. Length, fields and duplicates are validated before
+mutation; restoration follows `Defrost`, which clears the cache. Capture
+preserves MRU/age without calling getters that modify them. Format 1 remains
+readable with absent history, preserving old-file loading and its image limits.
+
+The own fixture checks MRU, expiration, refusals and the dimensions of targets
+actually created after GIF drawing. A same-binary control omits only the history
+and detects cold creation. In the automatic GoW I 1× replay, 107 post-load
+sampled images and the final GS state equal continuous execution. GoW II
+retains equal final GS state, but the first resumed frame still has 519 differing
+pixels, maximum delta 1. GPU pixel history, interlacing and incomplete
+primitives remain outside the contract.
+[C44 evidence and limits](../evidence/gs-target-history.json).
 
 ## RTA clear alpha in the experimental GS
 
@@ -57,17 +76,16 @@ image into 95. This affected feedback, blending and restore.
 
 The [recipe](../../patches/pcsx2-gs-rta-clear.toml) changes one expression in
 the existing `TryTargetClear`. Format/mask guards, Ad, AA1 and shaders keep
-their paths. Rust verifies the preimage/result and prepares a copy of
-`GSRendererHW.cpp` addressed by the recipe hash. CMake replaces exactly one
-translation unit and verifies its hash. The receipt identifies the adapted
-active source; all 2,934 original files remain verified and intact.
+their paths. Rust verifies the preimage/result and prepares `GSRendererHW.cpp`
+in the [audited active tree](development.md#experimental-gs-runner-build).
+The receipt identifies the adaptations; all 2,934 originals remain intact.
 
 All 256 alphas are compared across clear, TFX, physical RGBA and VRAM/restore
 in 1×/2×/4×. Feedback-history equality is required at 1×.
 `ps2_reloaded_gs_aot_checks RESOURCES --strict-upscaled-rta-history` also
 requires history equality in 2×/4× and retains known failures: Freeze does
-not preserve supersampled targets. GoW I restore still differs after C43.
-[Evidence and limits](../evidence/gs-rta-clear.json).
+not preserve supersampled targets. C44 size history has a separate contract.
+[Clear evidence and limits](../evidence/gs-rta-clear.json).
 
 ## Apple depth in experimental GS/wgpu
 

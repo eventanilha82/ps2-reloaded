@@ -55,7 +55,7 @@ residual differences and complete coverage remain open. Headless captures
 do not accept windowed audio or FPS.
 [Results and limits](../evidence/gs-wgpu-aa1-coordinates.json).
 
-The C41 public GS/AOT session retains all 57 2× captures and GS commands in these replays. Its snapshots use bounded Freeze v9; pending FIFO reads are refused. The candidate GoW I 1× restore retains image differences (maximum delta17), also reproduced with direct Metal; state acceptance remains open. Normal builds and the matrix above remain separate. [State and limits](../evidence/gs-wgpu-aot-session.json).
+The C41 public GS/AOT session retains all 57 2× captures and GS commands in these replays. Its snapshots use bounded Freeze v9; pending FIFO reads are refused. Normal builds and the matrix above remain separate. [Original contract](../evidence/gs-wgpu-aot-session.json).
 
 C42 compiles both games' experimental hosts from source, importing existing
 AOT. The 2× replays preserve the same 57 captures and GS commands. This checks
@@ -63,10 +63,16 @@ the build and sampled integration; it adds no FPS/audio, restore or platform
 acceptance. [Build and limits](../evidence/gs-wgpu-aot-build.json).
 
 C43 corrects optimized-clear alpha in the experimental GS. The alpha domain
-and own 1× history are checked; the first 100 frames after GoW I restore still
-differ, with maximum channel delta 3 in this segment. Histories in 2×/4× also
-retain strict failures. No new FPS/audio or state acceptance.
-[Evidence](../evidence/gs-rta-clear.json).
+and own 1× history are checked; histories in 2×/4× retain strict failures.
+[Clear evidence](../evidence/gs-rta-clear.json).
+
+C44 retains native target-size history in new experimental snapshots. In the
+GoW I 1× replay from 2200 to 3000, all 107 post-load sampled images and the final
+GS state equal continuous execution. GoW II 1× from 2000 to 2700 retains equal
+final GS state; 105 of 106 captures match, with 519 pixels differing by at most 1
+in the first resumed frame. Old snapshots remain readable with their prior
+limitations. General state, upscaled history and window/FPS/audio acceptance
+remain open. [C44](../evidence/gs-target-history.json).
 
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match

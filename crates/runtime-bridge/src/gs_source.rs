@@ -42,35 +42,114 @@ pub struct Prepared {
     pub source: PathBuf,
     pub helpers: PathBuf,
     pub frontend: PathBuf,
+    pub include_root: PathBuf,
+    pub active_source: PathBuf,
+    pub active_tree_sha256: String,
 }
 
-fn frontend_path(source: &Path) -> Result<PathBuf> {
+fn active_source_path(source: &Path) -> Result<PathBuf> {
     Ok(source
         .parent()
         .context("GS source has no cache parent")?
         .join("overrides")
-        .join(digest(source_patch::GS_FRONTEND_PATCH))
-        .join("GSRendererHW.cpp"))
+        .join(digest(format!(
+            "{}{}",
+            source_patch::GS_FRONTEND_PATCH,
+            source_patch::GS_CACHE_PATCH
+        )))
+        .join(source.file_name().context("GS source has no name")?))
 }
 
-fn verify_frontend(source: &Path) -> Result<()> {
-    let path = frontend_path(source)?;
-    for parent in [
-        path.parent().unwrap(),
-        path.parent().unwrap().parent().unwrap(),
-    ] {
-        let meta = fs::symlink_metadata(parent)?;
-        ensure!(
-            meta.is_dir() && !meta.is_symlink(),
-            "GS frontend parent must be private"
-        );
-    }
-    regular_or_absent(&path)?;
+fn derived_files(source: &Path) -> Result<BTreeMap<String, String>> {
+    Ok(BTreeMap::from([
+        (
+            source_patch::GS_FRONTEND_PATH.into(),
+            source_patch::gs_frontend(source)?,
+        ),
+        (
+            format!("pcsx2/{}", source_patch::GS_CACHE_HEADER),
+            source_patch::gs_cache_header(source)?,
+        ),
+    ]))
+}
+
+fn derived_tree(
+    source: &Path,
+    changes: &BTreeMap<String, String>,
+    cancel: &AtomicBool,
+) -> Result<Tree> {
+    let recipe = recipe()?;
+    let mut expected = fingerprint(source, recipe.files, recipe.bytes, cancel)?;
     ensure!(
-        fs::read_to_string(path)? == source_patch::gs_frontend(source)?,
-        "GS frontend override differs from its audited result"
+        expected.sha256 == recipe.tree_sha256,
+        "GS source changed while deriving the active tree"
+    );
+    for (name, text) in changes {
+        ensure!(
+            expected.rows.contains_key(name),
+            "GS adaptation is outside its source inventory"
+        );
+        expected.bytes =
+            expected.bytes - fs::metadata(source.join(name))?.len() + text.len() as u64;
+        expected.rows.insert(name.clone(), digest(text));
+    }
+    expected.sha256 = tree_digest(&expected.rows);
+    Ok(expected)
+}
+
+fn verify_frontend(source: &Path, cancel: &AtomicBool) -> Result<()> {
+    let active = active_source_path(source)?;
+    let expected = derived_tree(source, &derived_files(source)?, cancel)?;
+    ensure!(
+        fingerprint(&active, expected.files, expected.bytes, cancel)? == expected,
+        "GS active tree differs from its exact audited inventory"
     );
     Ok(())
+}
+
+fn prepare_active(source: &Path, cancel: &AtomicBool) -> Result<(PathBuf, Tree)> {
+    let active = active_source_path(source)?;
+    let changes = derived_files(source)?;
+    let expected = derived_tree(source, &changes, cancel)?;
+    let revision = active.parent().unwrap();
+    private_directory(revision.parent().unwrap())?;
+    private_directory(revision)?;
+    match fs::symlink_metadata(&active) {
+        Ok(meta) => ensure!(
+            meta.is_dir() && !meta.is_symlink(),
+            "GS active source must be private"
+        ),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            let unique = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+            let stage = revision.join(format!("stage-{}-{unique}", std::process::id()));
+            fs::create_dir(&stage)?;
+            // A complete private tree also resolves quoted sibling includes and
+            // PCH through the same headers. No links back into upstream.
+            for name in expected.rows.keys() {
+                ensure!(
+                    !cancel.load(Ordering::Relaxed),
+                    "GS active staging cancelled"
+                );
+                let target = stage.join(name);
+                fs::create_dir_all(target.parent().unwrap())?;
+                fs::copy(source.join(name), target)?;
+            }
+            for (name, text) in &changes {
+                fsx::write_atomic(&stage.join(name), text)?;
+            }
+            ensure!(
+                fingerprint(&stage, expected.files, expected.bytes, cancel)? == expected,
+                "GS active staging differs from its audited inventory"
+            );
+            fs::rename(stage, &active)?;
+        }
+        Err(error) => return Err(error.into()),
+    }
+    ensure!(
+        fingerprint(&active, expected.files, expected.bytes, cancel)? == expected,
+        "GS active tree changed; inspect it before reuse"
+    );
+    Ok((active, expected))
 }
 
 fn digest(bytes: impl AsRef<[u8]>) -> String {
@@ -172,6 +251,15 @@ struct Tree {
     files: u64,
     bytes: u64,
     sha256: String,
+    rows: BTreeMap<String, String>,
+}
+
+fn tree_digest(rows: &BTreeMap<String, String>) -> String {
+    digest(
+        rows.iter()
+            .map(|(name, hash)| format!("{name}\0{hash}\n"))
+            .collect::<String>(),
+    )
 }
 
 fn fingerprint(root: &Path, max_files: u64, max_bytes: u64, cancel: &AtomicBool) -> Result<Tree> {
@@ -230,14 +318,11 @@ fn fingerprint(root: &Path, max_files: u64, max_bytes: u64, cancel: &AtomicBool)
     walk(
         root, root, &mut rows, &mut bytes, max_files, max_bytes, cancel,
     )?;
-    let entries = rows
-        .iter()
-        .map(|(name, hash)| format!("{name}\0{hash}\n"))
-        .collect::<String>();
     Ok(Tree {
         files: rows.len() as u64,
         bytes,
-        sha256: digest(entries),
+        sha256: tree_digest(&rows),
+        rows,
     })
 }
 
@@ -343,13 +428,10 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
     }
     verify(&source, &recipe, cancel)?;
     let frontend = source_patch::gs_frontend(&source)?;
-    let frontend_path = frontend_path(&source)?;
-    private_directory(frontend_path.parent().unwrap().parent().unwrap())?;
-    private_directory(frontend_path.parent().unwrap())?;
-    regular_or_absent(&frontend_path)?;
-    if fs::read_to_string(&frontend_path).ok().as_deref() != Some(&frontend) {
-        fsx::write_atomic(&frontend_path, &frontend)?;
-    }
+    let cache_header = source_patch::gs_cache_header(&source)?;
+    let (active_source, active_tree) = prepare_active(&source, cancel)?;
+    let frontend_path = active_source.join(source_patch::GS_FRONTEND_PATH);
+    let include_root = active_source.join("pcsx2");
     let helper_path = base.join("gs_helpers.cpp");
     regular_or_absent(&helper_path)?;
     fsx::write_atomic(&helper_path, helpers(&source, &recipe)?)?;
@@ -361,21 +443,26 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
             "format":1,"pcsx2_commit":recipe.pcsx2_commit,"archive_sha256":recipe.archive_sha256,
             "files_verified":recipe.files,"bytes_verified":recipe.bytes,"tree_sha256":recipe.tree_sha256,
             "helpers_sha256":recipe.helpers_output_sha256,"recipe_sha256":digest(RECIPE),"source_files_changed":0,
-            "active_source_overrides":1,"frontend_source":source_patch::GS_FRONTEND_PATH,
-            "frontend_patch_sha256":digest(source_patch::GS_FRONTEND_PATCH),"frontend_sha256":digest(&frontend)
+            "active_source_overrides":2,"frontend_source":source_patch::GS_FRONTEND_PATH,
+            "frontend_patch_sha256":digest(source_patch::GS_FRONTEND_PATCH),"frontend_sha256":digest(&frontend),
+            "cache_header_patch_sha256":digest(source_patch::GS_CACHE_PATCH),"cache_header_sha256":digest(&cache_header),
+            "active_tree_sha256":active_tree.sha256,"active_tree_files":active_tree.files,"active_tree_bytes":active_tree.bytes
         }))?,
     )?;
     Ok(Prepared {
         source,
         helpers: helper_path,
         frontend: frontend_path,
+        include_root,
+        active_source,
+        active_tree_sha256: active_tree.sha256,
     })
 }
 
 /// Recheck source identity after external build tools have run.
 pub fn verify_prepared(source: &Path, cancel: &AtomicBool) -> Result<()> {
     verify(source, &recipe()?, cancel)?;
-    verify_frontend(source)
+    verify_frontend(source, cancel)
 }
 
 #[cfg(test)]

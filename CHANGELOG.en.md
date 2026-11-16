@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **GS history (C44):** experimental snapshots retain native dimensions,
+  cache MRU order and age. Machine format 11/GS 2 reads 10/1; normal formats
+  stay unchanged. An audited active tree keeps sources, includes and PCH
+  consistent. GoW I 1× replay matches after load; complete coverage and the
+  short GoW II difference remain open.
 - **RTA clear (C43):** optimized-clear alpha uses TFX write quantization; one
   hash-verified derived GS source keeps the original tree intact. Fixtures
   check clear/TFX/VRAM and 1× history; GoW I restore and upscaled histories

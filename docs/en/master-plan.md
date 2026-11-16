@@ -48,6 +48,9 @@ C41 publishes the GS/AOT session and pinned codec. C42 adds a Rust/CMake
 host build importing existing AOT and retains all 57 2× samples.
 The runner is separate and experimental; adoption, full state and
 window/audio acceptance remain open. [Contract](../evidence/gs-wgpu-aot-build.json).
+C44 retains target-size history in new snapshots and eliminates the isolated
+GoW I 1× replay difference. The first GoW II frame and upscaled histories
+remain open. [Criteria and limits](../evidence/gs-target-history.json).
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
 Apple M4
 targets are 60 FPS at 2×/4× and about 50 FPS at 8× in the reference segment;

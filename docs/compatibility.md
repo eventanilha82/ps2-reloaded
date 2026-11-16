@@ -55,7 +55,7 @@ com delta máximo 3. Nenhuma amostra tem delta maior que 5; diferenças residuai
 e cobertura completa permanecem abertas. Essas capturas headless não homologam
 áudio ou FPS com janela. [Resultados e limites](evidence/gs-wgpu-aa1-coordinates.json).
 
-A sessão pública GS/AOT C41 conserva as 57 capturas 2× e os comandos desses replays. Seus snapshots usam Freeze v9 limitado; uma leitura FIFO pendente é recusada. O restore GoW I 1× do candidato mantém diferenças de imagem (delta máximo 17), também reproduzidas no Metal direto; o aceite de estado permanece aberto. O build normal e a matriz acima seguem separados. [Estado e limites](evidence/gs-wgpu-aot-session.json).
+A sessão pública GS/AOT C41 conserva as 57 capturas 2× e os comandos desses replays. Seus snapshots usam Freeze v9 limitado; uma leitura FIFO pendente é recusada. O build normal e a matriz acima seguem separados. [Contrato original](evidence/gs-wgpu-aot-session.json).
 
 C42 compila o host experimental dos dois jogos a partir das fontes, importando
 seu AOT existente. Replays 2× preservam as mesmas 57 capturas e comandos GS.
@@ -63,10 +63,16 @@ Isso verifica o build e a integração amostrada; não acrescenta aceite de
 FPS/áudio, restore ou plataformas. [Build e limites](evidence/gs-wgpu-aot-build.json).
 
 C43 corrige o alfa de clears otimizados no GS experimental. O domínio de alfa
-e o histórico próprio em 1× são verificados; os primeiros 100 frames após o
-restore GoW I continuam divergindo, com delta máximo 3 nesse trecho. Históricos
-em 2×/4× também mantêm falhas estritas. Sem novo aceite de FPS/áudio ou estados.
-[Evidência](evidence/gs-rta-clear.json).
+e o histórico próprio em 1× são verificados; históricos em 2×/4× mantêm falhas
+estritas. [Evidência do clear](evidence/gs-rta-clear.json).
+
+C44 preserva o histórico nativo de dimensões nos novos snapshots experimentais.
+No replay GoW I 1× de 2200 a 3000, as 107 imagens amostradas após o load e o
+estado GS final coincidem com a execução contínua. GoW II 1× de 2000 a 2700
+mantém o estado GS final igual; 105 das 106 capturas coincidem, com 519 pixels
+de delta máximo 1 no primeiro frame retomado. Snapshots antigos continuam
+legíveis com suas limitações anteriores. Estado geral, histórico ampliado e
+aceite de janela/FPS/áudio permanecem abertos. [C44](evidence/gs-target-history.json).
 
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com

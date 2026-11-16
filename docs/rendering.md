@@ -16,8 +16,8 @@ desenhos. O host conserva contexto wgpu, ImGui, serviços GS, janela e áudio.
 A sessão é única por processo, pertence a uma thread e permite handoff após
 uma drenagem explícita. Não há outro compilador ou ABI de CPU guest.
 
-O snapshot mantém `Freeze/Defrost` da revisão fixada. Um envelope limitado a
-16 MiB de payload identifica formato, revisão GS, versão 9 do core, escala,
+O snapshot mantém `Freeze/Defrost` da revisão fixada. Um envelope com até
+16 MiB de payload nativo identifica formato, revisão GS, versão 9 do core, escala,
 campo, frame, estatísticas e registradores; XXH3 detecta corrupção acidental.
 Comprimento exato, identidade, campos e checksum são conferidos antes de
 mutar o GS. O payload original continua opaco; não é um parser para estados
@@ -38,16 +38,35 @@ sem guard FIFO e sem comandos de scissor falham; o controle sem Defrost aborta
 antes da conclusão e permanece classificado como incompleto. A grande contagem
 de verificações inclui comparação byte a byte de estados, além de pixels.
 
-A integração privada mantém 57 capturas 2× e os comandos GS iguais a C40.
-O checkpoint conferido de GoW II preserva CPU/RAM/GS e sete amostras retomadas
-em 1× e 2×; os arquivos brutos diferem apenas no padding ABI de threads EE.
-GoW I em 1× conserva CPU/RAM, mas diverge no GS e nas oito imagens retomadas,
-com delta máximo 17 por canal. O Metal direto também reproduz esse delta e
-os nove pixels acima de 1; a causa específica continua aberta. A amostragem
-a cada 100 frames não confere os primeiros 99 frames após o restore.
-Isso não promove o backend ao build normal nem homologa snapshots gerais,
-FPS, áudio ou outras plataformas.
-[Receipts e limites C41](evidence/gs-wgpu-aot-session.json).
+A integração conserva as 57 capturas 2× e os comandos GS do conjunto anterior.
+A cobertura original de estados/CPU/RAM fica em [C41](evidence/gs-wgpu-aot-session.json);
+o histórico de dimensões abaixo corrige a diferença isolada no restore GoW I.
+Targets ampliados, estado completo de jogos, FPS/áudio e outras plataformas
+mantêm critérios de aceitação próprios.
+
+## Histórico de dimensões nos snapshots
+
+O cache do GS guarda dimensões nativas por BP/BW/PSM, em ordem MRU e com idade
+de expiração. Mesmo com VRAM e comandos iguais, perder essa informação pode
+recriar uma textura com outra altura; a normalização das coordenadas muda e
+pode alterar os pixels. C44 transporta esse histórico já calculado pelo GS.
+A política de criação, expansão e expiração continua no frontend original.
+
+O envelope GS formato 2 acrescenta até 65.534 registros de 16 bytes em little
+endian: chave, largura, altura e idade. Comprimento, campos e duplicatas são
+validados antes da mutação; a restauração ocorre depois do `Defrost`, que limpa
+o cache. A captura conserva MRU/idade sem chamar os getters que os modificam.
+O formato 1 continua legível, com o histórico ausente. Isso preserva a leitura
+dos arquivos antigos, incluindo suas limitações de imagem.
+
+A fixture própria confere MRU, expiração, recusas e as dimensões dos targets
+realmente criados após um GIF. O controle no mesmo binário omite somente o
+histórico e detecta a criação fria. No replay automático GoW I 1×, 107 imagens
+amostradas após o load e o estado GS final coincidem com a execução contínua.
+GoW II mantém o estado GS final igual, mas o primeiro frame retomado conserva
+519 pixels diferentes, com delta máximo 1. O histórico de pixels GPU,
+entrelaçamento e primitivas incompletas continua fora do contrato.
+[Evidência e limites C44](evidence/gs-target-history.json).
 
 ## Alfa dos clears RTA no GS experimental
 
@@ -59,17 +78,16 @@ podia virar 95. Isso afetava feedback, blending e restore.
 
 A [receita](../patches/pcsx2-gs-rta-clear.toml) troca uma expressão no
 `TryTargetClear` existente. Guards de formato/máscara, Ad, AA1 e shaders
-continuam nos seus caminhos. Rust verifica preimage/resultado e prepara uma
-cópia de `GSRendererHW.cpp` identificada pelo hash da receita. CMake substitui
-exatamente uma unidade e confere seu hash. O receipt identifica a fonte ativa
-adaptada; os 2.934 arquivos originais continuam conferidos e intactos.
+continuam nos seus caminhos. Rust verifica preimage/resultado e prepara
+`GSRendererHW.cpp` na [árvore ativa auditada](development.md#build-experimental-do-runner-gs).
+O receipt identifica as adaptações; os 2.934 originais permanecem intactos.
 
 Os 256 alfas são comparados entre clear, TFX, RGBA físico e VRAM/restauração
 em 1×/2×/4×. O histórico com feedback exige igualdade em 1×.
 `ps2_reloaded_gs_aot_checks RESOURCES --strict-upscaled-rta-history` também
 exige igualdade dos históricos em 2×/4× e conserva suas falhas conhecidas:
-o Freeze não mantém os targets supersampled. O restore GoW I continua
-divergindo após C43. [Evidência e limites](evidence/gs-rta-clear.json).
+o Freeze não mantém os targets supersampled. O histórico de dimensões C44
+tem contrato separado. [Evidência e limites do clear](evidence/gs-rta-clear.json).
 
 ## Profundidade Apple no GS/wgpu experimental
 

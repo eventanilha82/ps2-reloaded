@@ -46,8 +46,9 @@ public:
     Statistics statistics() const;
 
     // Same-scale, pinned-frontend states. Validation precedes Defrost/mutation.
-    // GPU target/interlace history and pending primitive vertices are not
-    // included by the upstream GS format. Exact mid-primitive continuation
+    // Format 2 includes native target-size history, MRU order and age; format 1
+    // remains readable without that history. GPU pixels/interlace history and
+    // pending primitive vertices are not included. Exact mid-primitive continuation
     // is not guaranteed; the fixture resumes GIF AD before its vertices.
     // Pending cached FIFO reads are refused because v9 omits their buffer.
     std::vector<std::uint8_t> save();

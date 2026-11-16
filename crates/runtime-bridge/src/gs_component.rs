@@ -64,6 +64,7 @@ pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String
     for (name, expected) in inputs {
         let path = if name == "native/macos_autorelease.hpp"
             || name == "patches/pcsx2-gs-rta-clear.toml"
+            || name == "patches/pcsx2-gs-target-history.toml"
         {
             ctx.project.join(name)
         } else {
@@ -120,6 +121,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         "tests/device.cpp",
         "tests/aot_session.cpp",
         "tests/rta_clear.inc",
+        "tests/target_history.inc",
         "tests/line_aa1.inc",
         "tests/depth_source.inc",
         "tests/color_clip.inc",
@@ -140,9 +142,18 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
     );
     let helper_hash = sha256(&prepared.helpers)?;
     let frontend_hash = sha256(&prepared.frontend)?;
+    let cache_header_hash = sha256(
+        &prepared
+            .include_root
+            .join(crate::source_patch::GS_CACHE_HEADER),
+    )?;
     inputs.insert(
         "patches/pcsx2-gs-rta-clear.toml".into(),
         sha256(&ctx.project.join("patches/pcsx2-gs-rta-clear.toml"))?,
+    );
+    inputs.insert(
+        "patches/pcsx2-gs-target-history.toml".into(),
+        sha256(&ctx.project.join("patches/pcsx2-gs-target-history.toml"))?,
     );
     // Keep the upstream objects warm while iterating on our device. CMake/Ninja
     // tracks local inputs; each successful receipt binds their verified hashes.
@@ -182,7 +193,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         ])
         .arg(format!(
             "-DPS2_RELOADED_PCSX2_SOURCE={}",
-            prepared.source.display()
+            prepared.active_source.display()
         ))
         .arg(format!(
             "-DPS2_RELOADED_GS_HELPERS={}",
@@ -193,6 +204,13 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
             prepared.frontend.display()
         ))
         .arg(format!("-DPS2_RELOADED_GS_FRONTEND_SHA256={frontend_hash}"))
+        .arg(format!(
+            "-DPS2_RELOADED_GS_FRONTEND_INCLUDE={}",
+            prepared.include_root.display()
+        ))
+        .arg(format!(
+            "-DPS2_RELOADED_GS_CACHE_HEADER_SHA256={cache_header_hash}"
+        ))
         .arg(format!(
             "-DPS2_RELOADED_GS_WGPU_RESOURCES={}",
             resources.display()
@@ -267,11 +285,12 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
     fsx::write_atomic(
         &origin,
         serde_json::to_vec_pretty(&serde_json::json!({
-            "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":1,
+            "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":2,
         "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"inputs":inputs,"input_revision":input_revision,
             "developer_packages":pins.build_dependency,"linked_library_sha256":libraries,
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
+            "GS_cache_header_sha256":cache_header_hash,"active_tree_sha256":prepared.active_tree_sha256,
             "GS_library_sha256":sha256(&build.join("libps2_reloaded_gs_core.a"))?,
             "checks_sha256":sha256(&checks)?,
             "aot_checks_sha256":sha256(&aot_checks)?,

@@ -80,7 +80,9 @@ Transferências conservam os três caminhos GIF do runtime; FIFO usa as APIs
 originais. Frames carregam 19 registradores privilegiados, campo e número;
 um número repetido não apresenta novamente. Snapshots envelopam o Freeze v9
 original com revisão, escala, metadados, comprimento e checksum. A leitura
-valida identidade e tamanho antes de restaurar. Como Freeze v9 omite o cache
+valida identidade e tamanho antes de restaurar. O formato 2 transporta também
+as dimensões nativas, MRU e idade do cache; o formato 1 continua legível sem
+esse histórico. Como Freeze v9 omite o cache
 de leitura FIFO, a sessão recusa snapshots enquanto essa leitura está pendente.
 O formato também não inclui histórico de entrelaçamento/targets ampliados;
 continuação de primitivas parcialmente montadas não está homologada.
@@ -118,10 +120,13 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCS
 
 `PCSX2_ARCHIVE` é o arquivo de fontes do PCSX2 identificado em `pins.toml`.
 O preparo confere os 2.934 arquivos contra a árvore fixada, sem aplicar
-alterações nessa árvore. C43 prepara uma cópia de `GSRendererHW.cpp` fora dela,
-por hash de receita e com preimage/resultado completos, para corrigir a
-quantização do clear RTA. CMake substitui exatamente uma unidade; receipts
-registram `active_source_overrides = 1`. Sete auxiliares são extraídos com corpos idênticos aos originais.
+alterações nessa árvore. Uma árvore ativa completa conserva os mesmos arquivos,
+com duas adaptações por hash de preimage/resultado: o clear RTA de C43 em
+`GSRendererHW.cpp` e o transporte do histórico C44 em `GSTextureCache.h`.
+Fontes, includes relativos, PCH e consumidores usam essa árvore, cujo inventário
+é conferido antes/depois do build. Conteúdo alterado, extra ou com links é
+recusado; receipts registram `active_source_overrides = 2` e o hash da árvore.
+Sete auxiliares são extraídos com corpos idênticos aos originais.
 `standalone/` compila GS/common, dependências incluídas na fonte, nosso device
 e o host de teste. Não compila as CPUs guest EE/VU/IOP.
 

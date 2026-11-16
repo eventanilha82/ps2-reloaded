@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# C44: expose the existing target-size history for the embedding snapshot codec.
+# No cache policy, class layout, renderer or game-specific rule is changed.
+[[files]]
+path = "pcsx2/GS/Renderers/HW/GSTextureCache.h"
+before_sha256 = "bfb714014fa30a7711de06f17257c19dde893e028a036c23a9d8be731fa70512"
+after_sha256 = "ac6a6031d1ee281b93729922789ef91f15cb2944ed8ab5ebfbbfaf109bab5ab3"
+
+[[files.edits]]
+before = '''
+	struct SurfaceOffsetKeyElem
+'''
+after = '''
+	// Snapshot transport preserves the existing MRU order and age. It does not
+	// query GetTargetSize(), create targets, or change the renderer's decisions.
+	std::vector<TargetHeightElem> GetTargetSizeHistory() const
+	{
+		std::vector<TargetHeightElem> result;
+		result.reserve(m_target_heights.size());
+		for (const auto& entry : m_target_heights)
+			result.push_back(entry);
+		return result;
+	}
+
+	// The embedding snapshot codec validates the bounded records before mutation.
+	void SetTargetSizeHistory(const std::vector<TargetHeightElem>& history)
+	{
+		m_target_heights.clear();
+		for (auto it = history.rbegin(); it != history.rend(); ++it)
+			m_target_heights.push_front(*it);
+	}
+
+	struct SurfaceOffsetKeyElem
+'''
