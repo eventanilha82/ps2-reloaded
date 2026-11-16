@@ -61,6 +61,21 @@ Solicitações da fonte inteira mantêm suas dimensões e pitch. As fixtures
 cobrem regiões, offsets, padding, padrões de Z e guardas com expectativas
 próprias e Metal. [Contrato C39](evidence/gs-wgpu-depth-regions.json).
 
+## Coordenadas de linhas no GS/wgpu
+
+C40 mantém a expansão `LineAA1` no sistema de coordenadas do GS/Metal
+original. A inversão de Y ocorre na atribuição da posição de saída, após a
+expansão; os demais seletores conservam seu caminho. Converter Y durante
+o load dos vértices alterava geometria/interpolação de linhas muito curtas.
+As fórmulas de AA1, cor e teste de profundidade continuam as reutilizadas.
+
+Duas substituições com preimage e hashes formam a oitava etapa TFX.
+Uma grade própria varia direção, fase, Z e cor interpolada constante/gradiente,
+com cobertura ligada/desligada e testes Always/GEQUAL. Compara RGBA inteiro
+e confere o seed Z bruto antes/depois; não mede o Z interpolado do fragment.
+O controle no mesmo binário falha, passa com a adaptação e volta a falhar
+ao desativá-la. [Evidência C40](evidence/gs-wgpu-aa1-coordinates.json).
+
 ## AA1 e interpolação
 
 AA1 calcula cobertura de linhas e bordas de triângulos. A cobertura usa

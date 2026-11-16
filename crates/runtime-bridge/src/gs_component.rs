@@ -112,6 +112,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         "UploadStream.h",
         "selector_macros.inc",
         "tests/device.cpp",
+        "tests/line_aa1.inc",
         "tests/depth_source.inc",
         "tests/color_clip.inc",
         "tests/depth_convert.inc",

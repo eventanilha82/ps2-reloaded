@@ -210,6 +210,21 @@ fn integer_texture_loads(source: &str) -> Result<String> {
     )
 }
 
+fn aa1_line_coordinates(source: &str) -> Result<String> {
+    // Expand AA1 lines in the original GS/Metal coordinate frame. Apply the
+    // API's Y conversion at the output boundary, after expansion.
+    let source = replace_once(
+        source,
+        "\tvtx.p.y = -vtx.p.y;\n",
+        "#if VS_EXPAND != VS_EXPAND_LINE_AA1\n\tvtx.p.y = -vtx.p.y;\n#endif\n",
+    )?;
+    replace_once(
+        &source,
+        "\tgl_Position = vtx.p;\n",
+        "\tgl_Position = vtx.p;\n#if VS_EXPAND == VS_EXPAND_LINE_AA1\n\tgl_Position.y = -gl_Position.y;\n#endif\n",
+    )
+}
+
 fn read_shader(source: &Path, name: &str) -> Result<String> {
     let path = source.join(name);
     let mut bytes = Vec::new();
@@ -227,7 +242,7 @@ fn read_shader(source: &Path, name: &str) -> Result<String> {
 fn plan(source: &Path, provenance: &Provenance) -> Result<Vec<(String, String)>> {
     let shaders = &provenance.shader_resources;
     ensure!(
-        shaders.tfx.stages.len() == 7,
+        shaders.tfx.stages.len() == 8,
         "Unknown TFX adaptation chain"
     );
     let original = read_shader(source, &shaders.tfx.source)?;
@@ -251,6 +266,7 @@ fn plan(source: &Path, provenance: &Provenance) -> Result<Vec<(String, String)>>
     let tfx = checked_step(&tfx, &shaders.tfx.stages[4], use_depth_builtin)?;
     let tfx = checked_step(&tfx, &shaders.tfx.stages[5], apple_shader_depth)?;
     let tfx = checked_step(&tfx, &shaders.tfx.stages[6], integer_texture_loads)?;
+    let tfx = checked_step(&tfx, &shaders.tfx.stages[7], aa1_line_coordinates)?;
     let mut files = vec![("tfx-wgpu.glsl".into(), tfx)];
     ensure!(
         shaders.convert.stages.len() == 2,

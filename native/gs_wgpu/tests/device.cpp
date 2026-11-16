@@ -624,6 +624,7 @@ void depth_region_checks(GSDeviceWGPU& device)
 }
 
 #include "depth_source.inc"
+#include "line_aa1.inc"
 #include "color_clip.inc"
 #include "depth_convert.inc"
 #include "presentation.inc"
@@ -1005,6 +1006,7 @@ int main(int argc, char** argv)
         sampler_checks(device);
         depth_copy_checks(device);
         depth_region_checks(device);
+        aa1_coordinate_checks(device);
         frontend_checks(device);
         aem_checks(device);
         fragment_depth_checks(device);

@@ -105,7 +105,7 @@ reused across pipelines, following the Metal backend. The fixture varies FIX
 through 129 values, checks pixels and distinguishes three blend operations
 using the same modules.
 
-TFX goes through seven verified stages. Besides interfaces and bindings, the
+TFX goes through eight verified stages. Besides interfaces and bindings, the
 preparation normalizes two cases in Naga's GLSL frontend: matrix-column alpha
 access through a temporary vector and the `gl_FragDepth` built-in without a
 redeclaration. The converter has two stages: split sampler and the same
@@ -130,6 +130,12 @@ C39 handles depth regions with a complete-source GPU read and a buffer
 offset for the `R32F` write. Own/Metal oracles verify guards, f32 bits and
 pending clears; scratch scales with the source.
 [Copy contract](../../docs/evidence/gs-wgpu-depth-regions.json).
+
+The eighth TFX stage keeps original `LineAA1` coordinates during expansion
+and converts Y only at output-position assignment. An own grid compares full
+RGBA, visibility and unwritten Z, with constant/gradient interpolated color;
+IIP remains enabled. Other selectors retain their paths.
+[C40 contract](../../docs/evidence/gs-wgpu-aa1-coordinates.json).
 
 Draw submission runs the main and alpha second pass in GS order, sharing
 geometry and textures. Each pass retains its selectors, color mask, depth,
@@ -174,17 +180,16 @@ and fails. [C36: cause and limits](../../docs/en/CONTRIBUTIONS.md#c36--draft-for
 
 The implementation is partial and rejects missing operations explicitly.
 EXTBUF/YUV and several converters have code but have not received acceptance.
-Comparisons cover a finite Metal/M4 subset. The private GoW II AOT integration
-loads Rhodes Bathhouse through the existing SDL/audio host. Three 1024×896
-frames retain their pixels after optimization; comparison with GS/Metal
-retains differences. The current 2× collection completed without audio
-underruns, but without focus or human acceptance. Earlier 4× attempts had
-stutter and audio underruns; new measurements await 2× acceptance.
+Comparisons cover a finite Metal/M4 subset. The private AOT integration
+uses separate GoW I/II code and saves through the existing SDL/audio host.
+At 2×/1024×896, 30 GoW I and 27 GoW II images have maximum channel deltas
+2 and 3 against Metal. GS command digests agree; FIFO returns were not exercised.
+[Scenes and limits](../../docs/evidence/gs-wgpu-aa1-coordinates.json).
+The latest windowed 2× collection completed without audio underruns, but
+without focus or human acceptance. Earlier 4× attempts had stutter and audio
+underruns; new measurements await 2× acceptance.
 Full bootstrap, other-scene fidelity, sustained audio/cadence, window
 transitions, product integration and Windows/Linux remain open.
-C37 ports Metal's Apple depth workaround and adds an own GoW I 2× load;
-GS input digests agree for both games. The GoW I menu matches Metal exactly;
-gameplay retains differences. [Results and limits](../../docs/evidence/gs-wgpu-apple-depth.json).
 [Component](../../docs/evidence/gs-wgpu-assessment.json),
 [AOT/GLSL](../../docs/evidence/gs-wgpu-aot.json) and
 [host, performance and limits](../../docs/evidence/gs-wgpu-host.json).

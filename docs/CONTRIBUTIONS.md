@@ -312,3 +312,17 @@ ao Metal, incluindo clear pendente, destinos deslocados e padding de linhas.
 Controles introduzem origens erradas. Cobertura de cenas e aceite de FPS/áudio
 continuam separados. [Evidência](evidence/gs-wgpu-depth-regions.json).
 Nenhum envio upstream.
+
+## C40 — Coordenadas AA1 no device GS/wgpu
+
+Destino: nossa adaptação de shaders do GS reutilizado. A expansão de linhas
+`LineAA1` conserva o sistema original do Metal; a inversão de Y passa do
+load de vértice para a atribuição da posição de saída. Duas substituições
+com preimage/hash mantêm os outros seletores e as fórmulas existentes.
+
+A grade própria detecta diferenças de geometria/interpolação em linhas
+curtas, com cobertura ligada ou desligada e Always/GEQUAL. O mesmo binário
+falha antes, passa com a adaptação e reproduz as falhas ao desativá-la.
+RGBA é comparado integralmente; o Z bruto confirma seed e ausência de
+escrita. Cobertura finita não certifica todos os backends nem FPS/áudio.
+[Evidência](evidence/gs-wgpu-aa1-coordinates.json). Nenhum envio upstream.
