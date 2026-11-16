@@ -1,0 +1,1385 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "GPU": "Apple M4",
+    "backend": "wgpu-native 29.0.1.1 / Metal"
+  },
+  "status": "Experimental GS/AOT session boundary; normal product runner unchanged. Finite fixture and private replays do not close full-state, focused fluency/audio or platform acceptance.",
+  "mechanism": {
+    "own_files": [
+      "native/gs_wgpu/AotSession.h",
+      "native/gs_wgpu/AotSession.cpp",
+      "native/gs_wgpu/tests/aot_session.cpp"
+    ],
+    "credit": "Own ownership/transport/envelope integration around unchanged PCSX2 GSState/GSRendererHW/Freeze/Defrost; no new guest CPU, GS frontend or renderer algorithm.",
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "host_borrows": "Context, current ImGui context and GS host services must outlive the one session. Host retains adapter selection, queue synchronization, window, presentation and audio.",
+    "threading": "Global reservation precedes access to GS globals; instance operations require owner. Handoff drains the original GS. Close runs on owner before borrowed context destruction.",
+    "transport": "Original runtime GIF path mapping 1->Transfer<3>, 2->Transfer<1>, 3->Transfer<2>; whole-qword bounds, native FIFO int-byte bound, original reset/frame/download. 19 privileged registers and duplicate-frame no-op.",
+    "snapshot": {
+      "own_format": 1,
+      "native_core_version": 9,
+      "header_bytes": 260,
+      "checksum_bytes": 8,
+      "max_native_payload_bytes": 16777216,
+      "identity": [
+        "GS source revision",
+        "native core version",
+        "scale",
+        "field",
+        "frame",
+        "frame-valid flag",
+        "statistics",
+        "19 privileged registers",
+        "exact original Freeze payload size"
+      ],
+      "checksum": "XXH3_64bits for accidental corruption; not authentication.",
+      "validation": "Bounds, identity, fields, checksum, exact pinned native size/version and cached-FIFO cursor checked before restore mutation. Original payload otherwise opaque. Full-machine restoration is not transactional.",
+      "omitted_by_native_format": [
+        "Cached read FIFO bytes",
+        "Upscaled GPU target/interlace history",
+        "Pending primitive vertices"
+      ],
+      "FIFO_policy": "Reject save/load when !write && end<total, including end0. Pinned v9 cursor layout has compile-time assumptions. Current cached read remains intact after refusal; no VRAM reconstruction.",
+      "partial_GIF_scope": "Fixture saves AD/GIF state before vertices; not mid-primitive vertex assembly. Exact arbitrary primitive or target/history continuation not guaranteed."
+    }
+  },
+  "baseline_guest_save_failure": {
+    "explicit_failure_lines": [
+      "[state] cannot save: GS/wgpu snapshot serialization not accepted"
+    ],
+    "snapshot_absent": true,
+    "frame_limit_reached": true,
+    "note": "Runner exit0 reflects frame cap; snapshot operation failed and no file was written."
+  },
+  "positive_session_fixture": {
+    "coverage": "Own patterns, all runtime GIF paths at 1x/2x/4x; original Metal calls as independent reference; upload/FIFO/display/partial AD continuation, observable interleaved SCISSOR, frame dedup, malformed state rejection/preservation, owner/handoff and concurrent constructor exclusion. No guest CPU/assets.",
+    "value_check_unit": "Includes bytewise opaque snapshot equality and pixels; large value count is not a GPU pixel count.",
+    "result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "explicit_stop": true,
+      "cases": 643,
+      "summary": [
+        643,
+        718004272,
+        0,
+        0
+      ],
+      "stop_lines": [
+        "EXPLICIT_STOP: GS AOT session fixture completed; no guest CPU started"
+      ],
+      "binary_sha256": "6b1b8dc6687ecc35fab9f1166f2bb7376a662630f9df6b83b292328ad958baa5",
+      "log_sha256": "2eabd6b3629172bec45b1a69f463d810c998fc41951a5afe5ee58c8e15950d51"
+    }
+  },
+  "negative_controls": [
+    {
+      "mode": "remove_cached_FIFO_guard",
+      "status": "Expected failure completed",
+      "mutation": {
+        "name": "session_no_fifo_guard",
+        "base_sha256": "374a4a762d3aff46d268a2fd3144e278a5f9bdc40cf741d31147b2f3f901a034",
+        "output_sha256": "ba31835b1c31eea33512db6c4acdee36ab103427247365dff1dfc4f79c90aa66",
+        "edits": [
+          {
+            "before": "    validateTransferBuffer(raw);",
+            "after": "    // Private negative control: skip pending FIFO cache validation.",
+            "count": 2
+          }
+        ]
+      },
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "cases": 661,
+        "summary": [
+          661,
+          718078000,
+          73728,
+          0
+        ],
+        "stop_lines": [
+          "EXPLICIT_STOP: GS AOT session fixture completed; no guest CPU started"
+        ],
+        "binary_sha256": "56805a1156154ba6ff08e632370e6fcedf9afe08a0e259789b34fe5a2d46eb20",
+        "log_sha256": "b50b9e36300c3b6a136b2b03e27c12f2650876544e30d61987d6a8e6263b3f13"
+      }
+    },
+    {
+      "mode": "omit_both_SCISSOR_transfers",
+      "status": "Expected failure completed",
+      "mutation": {
+        "name": "fixture_omit_interleave",
+        "base_sha256": "270eee03588aaed3c765925f08623977dcf64188e349a6ffd6e8d8545163fc2b",
+        "output_sha256": "4e15e2729252ed6d477bb37c8f39d8e9048688f37e805510fa4b1e4ac09bc768",
+        "edits": [
+          {
+            "before": "backend.send(1, std::span(first).first(2));",
+            "after": "/* Private negative control: omit interleaved state transfer. */",
+            "count": 1
+          },
+          {
+            "before": "backend.send(2, std::span(second).first(1));",
+            "after": "/* Private negative control: omit interleaved state transfer. */",
+            "count": 1
+          },
+          {
+            "before": "backend.send(1, std::span(first).subspan(2));",
+            "after": "/* Private negative control: omit interleaved state transfer. */",
+            "count": 1
+          },
+          {
+            "before": "backend.send(2, std::span(second).subspan(1));",
+            "after": "/* Private negative control: omit interleaved state transfer. */",
+            "count": 1
+          }
+        ]
+      },
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "cases": 643,
+        "summary": [
+          643,
+          718004272,
+          55278,
+          0
+        ],
+        "stop_lines": [
+          "EXPLICIT_STOP: GS AOT session fixture completed; no guest CPU started"
+        ],
+        "binary_sha256": "f67034e867ffd363deddf50e1dc0206df1902b461390cf6daddc269694d5bb03",
+        "log_sha256": "605369bf0f61c9514d41b5bd308ddb2ca55661a85d56faee268195351234e7ba"
+      }
+    },
+    {
+      "mode": "omit_Defrost",
+      "status": "Abort/incomplete; not a completed fixture",
+      "mutation": {
+        "name": "session_no_defrost",
+        "base_sha256": "374a4a762d3aff46d268a2fd3144e278a5f9bdc40cf741d31147b2f3f901a034",
+        "output_sha256": "3730da57fbbb45b1e8eb4cca41303dfb0df61babc86ec25eb1147d5f302ab98b",
+        "edits": [
+          {
+            "before": "    if (g_gs_renderer->Defrost(&state) != 0) throw std::runtime_error(\"GS frontend Defrost failed\");",
+            "after": "    // Private negative control: deliberately omit original GS Defrost.",
+            "count": 1
+          }
+        ]
+      },
+      "result": {
+        "exit_code": -6,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": false,
+        "cases": 5,
+        "summary": null,
+        "stop_lines": [
+          "EXPLICIT_STOP: GS session destroyed outside its owner/lifetime contract"
+        ],
+        "binary_sha256": "066654430410228028ae82dee3630a234e39cdf358c9123d6c6f5a680c9e87a3",
+        "log_sha256": "f3cf8b4481427eaed7476397e28eead3c398f88c020f449c322d9979619692f6"
+      }
+    }
+  ],
+  "build": {
+    "component": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "99ccdb1cf7ac3ea4c54b620f5c834b92cbb4a9a4baf8feaf3adf14f83dbb91e0"
+    },
+    "external_shader_mode": {
+      "external_shader_library_configured_and_compiled": true,
+      "session_default_OFF_without_resources": true,
+      "explicit_session_refused_before_compile": true,
+      "configure": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 0.37582783300604206,
+        "log_sha256": "82a23352c1236b7e2819ab13e81681e5fe6b13fa7fd6254d476ce96478501ec9"
+      },
+      "build": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 1.3615789579926059,
+        "log_sha256": "5cac223f5a00e5b8f920c89b4d42d98d28fa7ee85b104243fcc55a95f59ef460"
+      },
+      "refusal": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 0.30050145799759775,
+        "log_sha256": "52ad0de398ffb5bc49298c740e65ab4248b77e67d61af73e38879fd0c88a7ed7"
+      }
+    },
+    "standalone_session_OFF": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "a9a854d3c4e3fcbd9012849efb98bedfd1e2f82fd0dccc36d28f752976dc0185"
+    },
+    "note": "External-shader library compiled; explicit session without pack refused before compilation. OFF driver configured with no AOT targets; Rust builds session ON. Only macOS ARM64 driver executed."
+  },
+  "component_gate": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": true,
+    "binary_sha256": "107bf055ca8a3932690e194abd886924aeadc99a299e5ef5e1b61e4b5872d89a",
+    "log_sha256": "849635961811551cae49fdac633a2020775832924556f0eae3efa63ea4097084",
+    "cases": 14431,
+    "summary": [
+      33220622,
+      0,
+      8859,
+      222,
+      143
+    ]
+  },
+  "strict_controls": [
+    {
+      "mode": "HW_SW_points",
+      "status": "FAIL retained",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "107bf055ca8a3932690e194abd886924aeadc99a299e5ef5e1b61e4b5872d89a",
+        "log_sha256": "8dbe8675bd9118e3569d05f11d75f041dd1824efbf9a7115b693e44aac914fc0",
+        "cases": 14432,
+        "summary": [
+          33224719,
+          18,
+          8859,
+          222,
+          143
+        ]
+      }
+    },
+    {
+      "mode": "original_Metal_ColorClip_clear",
+      "status": "FAIL retained",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "107bf055ca8a3932690e194abd886924aeadc99a299e5ef5e1b61e4b5872d89a",
+        "log_sha256": "70ba58bd2dd6f1854be329330152dfa25a84a242c48c2647867cf14a9c0ef933",
+        "cases": 14413,
+        "summary": [
+          33188348,
+          166782,
+          8859,
+          222,
+          143
+        ]
+      }
+    }
+  ],
+  "private_AOT_replays": [
+    {
+      "game": "gow1",
+      "scale": 2,
+      "frames": 3000,
+      "sample_period_frames": 100,
+      "compared_images": 30,
+      "all_images_byte_identical_to_C40": true,
+      "image_digest_format": "Ordered UTF-8 frame number, NUL, sha256, LF.",
+      "image_set_sha256": "c5bb5b214b9e981dc8925f2a3a6319b07233c7c3f1df48c85302f6dcbe5aeb8c",
+      "GS_digests": {
+        "commands_sha256": "3f563e9962f7a8328d7a4704f81f0019c478b72aa3c2ee4c0e230e17e7d59e21",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": 6455797,
+        "payload_bytes": 7536513568,
+        "frames": 3000
+      },
+      "ordered_GS_inputs_equal_to_C40_and_Metal": true,
+      "FIFO_return_exercised": false,
+      "candidate": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 3000,
+        "frame_limit_reached": true,
+        "runner_sha256": "3a1eb494aa55adc2a269b25ceef27d179fafa2b2fabf12a545609de3f8d8b63a",
+        "log_sha256": "91f53cf70262b0c4837e5c13ed5848117496ca4b3e9d9d32c4a87297d80f8c27",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2,
+        "one_thread": false,
+        "test_bundle_adhoc_verified": false,
+        "bare_window_host": false,
+        "recipe_recording": false,
+        "warm_recipe_sha256": null,
+        "native_depth_workaround_disabled": false,
+        "hw_dump_frame": null,
+        "hw_dump_pixels": false,
+        "trace_frame": null,
+        "capture_every": 100,
+        "game": "gow1",
+        "public_component_host": false,
+        "public_session_host": true,
+        "graphics_control": "GS_wgpu"
+      },
+      "C40_runner_sha256": "70c1d1ae9f62decd1affdc4f627a9752aa0a4b0fa1272d2df1af5733247bd64e",
+      "C40_log_sha256": "c0c1ca201b61d4c56d11efaa827b98b29e87c5a040c4c3d59490282dfdb4c8f9"
+    },
+    {
+      "game": "gow2",
+      "scale": 2,
+      "frames": 2700,
+      "sample_period_frames": 100,
+      "compared_images": 27,
+      "all_images_byte_identical_to_C40": true,
+      "image_digest_format": "Ordered UTF-8 frame number, NUL, sha256, LF.",
+      "image_set_sha256": "549376e052a1ddb5bf7629496b01247597f4c9837acff477147275dd1f42d285",
+      "GS_digests": {
+        "commands_sha256": "db189611f6d4ce2200e06901ac314a17bdb7c58ec0a842d19026b330b88be3be",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": 9054689,
+        "payload_bytes": 6137106704,
+        "frames": 2700
+      },
+      "ordered_GS_inputs_equal_to_C40_and_Metal": true,
+      "FIFO_return_exercised": false,
+      "candidate": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 2700,
+        "frame_limit_reached": true,
+        "runner_sha256": "930e5c7f0b29d92a99f4564a37590ec2772b79d31ce5aa56a0b971222cfcaa12",
+        "log_sha256": "df88914d86e1a61c21894e922ce1351fcd420172f0d5db28c9d1782cd6b47a36",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2,
+        "one_thread": false,
+        "test_bundle_adhoc_verified": false,
+        "bare_window_host": false,
+        "recipe_recording": false,
+        "warm_recipe_sha256": null,
+        "native_depth_workaround_disabled": false,
+        "hw_dump_frame": null,
+        "hw_dump_pixels": false,
+        "trace_frame": null,
+        "capture_every": 100,
+        "game": "gow2",
+        "public_component_host": false,
+        "public_session_host": true,
+        "graphics_control": "GS_wgpu"
+      },
+      "C40_runner_sha256": "b16012502d5827e0a3dd99ffc57bb00a7e4bccb348e92a127ef7d34a0bf4afdd",
+      "C40_log_sha256": "c795c69d1bc9e43852d724e8b63604e670259fb9460eb44689a4576a23b59055"
+    }
+  ],
+  "guest_checkpoints": [
+    {
+      "game": "gow2",
+      "scale": 1,
+      "checkpoint_frame": 2000,
+      "final_snapshot_frame": 2600,
+      "stop_frame": 2700,
+      "sample_period_frames": 100,
+      "checkpoint_capture_count": 27,
+      "saving_preserves_all_captures": true,
+      "all_resumed_samples_identical": true,
+      "machine_format_version": 10,
+      "whole_snapshot_byte_identical": false,
+      "snapshot_sizes": [
+        42037631,
+        42037631
+      ],
+      "snapshot_sha256": [
+        "cafc4a5e4832d762ef7a8191539ffb4ada3e8598595a0ccb6e510e80de6710f5",
+        "3309b036c6eee979a6a34bcd120cf582a3f7563aabdc80b88d718a86b24b4de9"
+      ],
+      "different_bytes": 10,
+      "all_differences_in_ABI_proven_EE_Thread_padding": true,
+      "nonpadding_differences": 0,
+      "Thread_layout": {
+        "cpu": 1440,
+        "context": 688,
+        "thread": 768,
+        "order": 64,
+        "thread_context": 80,
+        "wait_id": 56
+      },
+      "Thread_padding_ranges": [
+        [
+          60,
+          64
+        ],
+        [
+          72,
+          80
+        ]
+      ],
+      "CPU_identical": true,
+      "RAM_identical": true,
+      "scratchpad_identical": true,
+      "GS_envelope_identical": true,
+      "native_snapshot_metadata_version": 1,
+      "first_99_post_restore_frames_sampled": false,
+      "resumed_sample_frames": [
+        2100,
+        2200,
+        2300,
+        2400,
+        2500,
+        2600,
+        2700
+      ],
+      "receipts": [
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "reaped": true,
+          "requested_frames": 2700,
+          "frame_limit_reached": true,
+          "runner_sha256": "930e5c7f0b29d92a99f4564a37590ec2772b79d31ce5aa56a0b971222cfcaa12",
+          "log_sha256": "4433a3b590c16970ee4d74117f3bb44318173431ac43b14840de263d56c55030",
+          "original_card_unchanged": true,
+          "game_AOT_reused": true,
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 1,
+          "one_thread": false,
+          "test_bundle_adhoc_verified": false,
+          "bare_window_host": false,
+          "recipe_recording": false,
+          "warm_recipe_sha256": null,
+          "native_depth_workaround_disabled": false,
+          "hw_dump_frame": null,
+          "hw_dump_pixels": false,
+          "trace_frame": null,
+          "capture_every": 100,
+          "game": "gow2",
+          "public_component_host": false,
+          "public_session_host": true,
+          "graphics_control": "GS_wgpu"
+        },
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "reaped": true,
+          "requested_frames": 2700,
+          "frame_limit_reached": true,
+          "runner_sha256": "930e5c7f0b29d92a99f4564a37590ec2772b79d31ce5aa56a0b971222cfcaa12",
+          "log_sha256": "24ae4cb940dc6a5eb161a4f50b7c505c71ae82e5deae01e54730b4a3c7d018cd",
+          "original_card_unchanged": true,
+          "game_AOT_reused": true,
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 1,
+          "one_thread": false,
+          "test_bundle_adhoc_verified": false,
+          "bare_window_host": false,
+          "recipe_recording": false,
+          "warm_recipe_sha256": null,
+          "native_depth_workaround_disabled": false,
+          "hw_dump_frame": null,
+          "hw_dump_pixels": false,
+          "trace_frame": null,
+          "capture_every": 100,
+          "game": "gow2",
+          "public_component_host": false,
+          "public_session_host": true,
+          "graphics_control": "GS_wgpu"
+        },
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "reaped": true,
+          "requested_frames": 2700,
+          "frame_limit_reached": true,
+          "runner_sha256": "930e5c7f0b29d92a99f4564a37590ec2772b79d31ce5aa56a0b971222cfcaa12",
+          "log_sha256": "290291b8d9c97b22ff43d77334654056d020c77b89cb87e13c0946e851fa310a",
+          "original_card_unchanged": true,
+          "game_AOT_reused": true,
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 1,
+          "one_thread": false,
+          "test_bundle_adhoc_verified": false,
+          "bare_window_host": false,
+          "recipe_recording": false,
+          "warm_recipe_sha256": null,
+          "native_depth_workaround_disabled": false,
+          "hw_dump_frame": null,
+          "hw_dump_pixels": false,
+          "trace_frame": null,
+          "capture_every": 100,
+          "game": "gow2",
+          "public_component_host": false,
+          "public_session_host": true,
+          "graphics_control": "GS_wgpu"
+        }
+      ],
+      "interpretation": "Whole files differ; only ABI-proven Thread padding differs. All nonpadding bytes match, including CPU/RAM/scratchpad and GS envelope. Finite sampled images are a separate result."
+    },
+    {
+      "game": "gow2",
+      "scale": 2,
+      "checkpoint_frame": 2000,
+      "final_snapshot_frame": 2600,
+      "stop_frame": 2700,
+      "sample_period_frames": 100,
+      "checkpoint_capture_count": 27,
+      "saving_preserves_all_captures": true,
+      "all_resumed_samples_identical": true,
+      "machine_format_version": 10,
+      "whole_snapshot_byte_identical": false,
+      "snapshot_sizes": [
+        42037631,
+        42037631
+      ],
+      "snapshot_sha256": [
+        "a72ac936d7dc0581c667f07b8469a433d17f1844c922ae698caca318f4a2727a",
+        "3545dfffc73fe8554da3bbf5ac7460eb64c7c80291ab5e66c4d35bd3b5c11475"
+      ],
+      "different_bytes": 12,
+      "all_differences_in_ABI_proven_EE_Thread_padding": true,
+      "nonpadding_differences": 0,
+      "Thread_layout": {
+        "cpu": 1440,
+        "context": 688,
+        "thread": 768,
+        "order": 64,
+        "thread_context": 80,
+        "wait_id": 56
+      },
+      "Thread_padding_ranges": [
+        [
+          60,
+          64
+        ],
+        [
+          72,
+          80
+        ]
+      ],
+      "CPU_identical": true,
+      "RAM_identical": true,
+      "scratchpad_identical": true,
+      "GS_envelope_identical": true,
+      "native_snapshot_metadata_version": 1,
+      "first_99_post_restore_frames_sampled": false,
+      "resumed_sample_frames": [
+        2100,
+        2200,
+        2300,
+        2400,
+        2500,
+        2600,
+        2700
+      ],
+      "receipts": [
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "reaped": true,
+          "requested_frames": 2700,
+          "frame_limit_reached": true,
+          "runner_sha256": "930e5c7f0b29d92a99f4564a37590ec2772b79d31ce5aa56a0b971222cfcaa12",
+          "log_sha256": "8987aca8f8d2768da9af206b5a5b683d9299796baf023740a101cc60f0cdec64",
+          "original_card_unchanged": true,
+          "game_AOT_reused": true,
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 2,
+          "one_thread": false,
+          "test_bundle_adhoc_verified": false,
+          "bare_window_host": false,
+          "recipe_recording": false,
+          "warm_recipe_sha256": null,
+          "native_depth_workaround_disabled": false,
+          "hw_dump_frame": null,
+          "hw_dump_pixels": false,
+          "trace_frame": null,
+          "capture_every": 100,
+          "game": "gow2",
+          "public_component_host": false,
+          "public_session_host": true,
+          "graphics_control": "GS_wgpu"
+        },
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "reaped": true,
+          "requested_frames": 2700,
+          "frame_limit_reached": true,
+          "runner_sha256": "930e5c7f0b29d92a99f4564a37590ec2772b79d31ce5aa56a0b971222cfcaa12",
+          "log_sha256": "267682c9959b492996cf94bd4f9387a09c937acbba27579e81669c22e1433850",
+          "original_card_unchanged": true,
+          "game_AOT_reused": true,
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 2,
+          "one_thread": false,
+          "test_bundle_adhoc_verified": false,
+          "bare_window_host": false,
+          "recipe_recording": false,
+          "warm_recipe_sha256": null,
+          "native_depth_workaround_disabled": false,
+          "hw_dump_frame": null,
+          "hw_dump_pixels": false,
+          "trace_frame": null,
+          "capture_every": 100,
+          "game": "gow2",
+          "public_component_host": false,
+          "public_session_host": true,
+          "graphics_control": "GS_wgpu"
+        },
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "reaped": true,
+          "requested_frames": 2700,
+          "frame_limit_reached": true,
+          "runner_sha256": "930e5c7f0b29d92a99f4564a37590ec2772b79d31ce5aa56a0b971222cfcaa12",
+          "log_sha256": "4cea94fa1387ae7ec223c5e03fc01b0e969d04e0ad06f0b401212628f496b27a",
+          "original_card_unchanged": true,
+          "game_AOT_reused": true,
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 2,
+          "one_thread": false,
+          "test_bundle_adhoc_verified": false,
+          "bare_window_host": false,
+          "recipe_recording": false,
+          "warm_recipe_sha256": null,
+          "native_depth_workaround_disabled": false,
+          "hw_dump_frame": null,
+          "hw_dump_pixels": false,
+          "trace_frame": null,
+          "capture_every": 100,
+          "game": "gow2",
+          "public_component_host": false,
+          "public_session_host": true,
+          "graphics_control": "GS_wgpu"
+        }
+      ],
+      "interpretation": "Whole files differ; only ABI-proven Thread padding differs. All nonpadding bytes match, including CPU/RAM/scratchpad and GS envelope. Finite sampled images are a separate result."
+    },
+    {
+      "game": "gow1",
+      "scale": 1,
+      "checkpoint_frame": 2200,
+      "final_snapshot_frame": 2900,
+      "stop_frame": 3000,
+      "sample_period_frames": 100,
+      "checkpoint_capture_count": 30,
+      "saving_preserves_all_captures": true,
+      "all_resumed_samples_identical": false,
+      "machine_format_version": 10,
+      "whole_snapshot_byte_identical": false,
+      "snapshot_sizes": [
+        42037619,
+        42037619
+      ],
+      "snapshot_sha256": [
+        "ac8b52f45196a25afff0ad233969159dacdbab35337eea153a8fc4aa62b692b4",
+        "8d728f2141cfade4cf6b49a264ea3fb3f9d82c3aadcce403393cd46ae49f0be6"
+      ],
+      "different_bytes": 957,
+      "all_differences_in_ABI_proven_EE_Thread_padding": false,
+      "nonpadding_differences": 947,
+      "Thread_layout": {
+        "cpu": 1440,
+        "context": 688,
+        "thread": 768,
+        "order": 64,
+        "thread_context": 80,
+        "wait_id": 56
+      },
+      "Thread_padding_ranges": [
+        [
+          60,
+          64
+        ],
+        [
+          72,
+          80
+        ]
+      ],
+      "CPU_identical": true,
+      "RAM_identical": true,
+      "scratchpad_identical": true,
+      "GS_envelope_identical": false,
+      "native_snapshot_metadata_version": 1,
+      "first_99_post_restore_frames_sampled": false,
+      "resumed_sample_frames": [
+        2300,
+        2400,
+        2500,
+        2600,
+        2700,
+        2800,
+        2900,
+        3000
+      ],
+      "receipts": [
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "reaped": true,
+          "requested_frames": 3000,
+          "frame_limit_reached": true,
+          "runner_sha256": "3a1eb494aa55adc2a269b25ceef27d179fafa2b2fabf12a545609de3f8d8b63a",
+          "log_sha256": "81c4c9dd051ad0e59d085793c21e50f5518865f845c111b1586ce0f96a2c1b98",
+          "original_card_unchanged": true,
+          "game_AOT_reused": true,
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 1,
+          "one_thread": false,
+          "test_bundle_adhoc_verified": false,
+          "bare_window_host": false,
+          "recipe_recording": false,
+          "warm_recipe_sha256": null,
+          "native_depth_workaround_disabled": false,
+          "hw_dump_frame": null,
+          "hw_dump_pixels": false,
+          "trace_frame": null,
+          "capture_every": 100,
+          "game": "gow1",
+          "public_component_host": false,
+          "public_session_host": true,
+          "graphics_control": "GS_wgpu"
+        },
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "reaped": true,
+          "requested_frames": 3000,
+          "frame_limit_reached": true,
+          "runner_sha256": "3a1eb494aa55adc2a269b25ceef27d179fafa2b2fabf12a545609de3f8d8b63a",
+          "log_sha256": "42b13afc8d5584655ffc6e0e770cfa173a7aba276d36f8512871d981ef732a02",
+          "original_card_unchanged": true,
+          "game_AOT_reused": true,
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 1,
+          "one_thread": false,
+          "test_bundle_adhoc_verified": false,
+          "bare_window_host": false,
+          "recipe_recording": false,
+          "warm_recipe_sha256": null,
+          "native_depth_workaround_disabled": false,
+          "hw_dump_frame": null,
+          "hw_dump_pixels": false,
+          "trace_frame": null,
+          "capture_every": 100,
+          "game": "gow1",
+          "public_component_host": false,
+          "public_session_host": true,
+          "graphics_control": "GS_wgpu"
+        },
+        {
+          "exit_code": 0,
+          "timed_out": false,
+          "reaped": true,
+          "requested_frames": 3000,
+          "frame_limit_reached": true,
+          "runner_sha256": "3a1eb494aa55adc2a269b25ceef27d179fafa2b2fabf12a545609de3f8d8b63a",
+          "log_sha256": "fb22c03c0bd85f99361ce1a69e8ac2c5a7437ad6ffe59eb7946fd223258d3b0d",
+          "original_card_unchanged": true,
+          "game_AOT_reused": true,
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 1,
+          "one_thread": false,
+          "test_bundle_adhoc_verified": false,
+          "bare_window_host": false,
+          "recipe_recording": false,
+          "warm_recipe_sha256": null,
+          "native_depth_workaround_disabled": false,
+          "hw_dump_frame": null,
+          "hw_dump_pixels": false,
+          "trace_frame": null,
+          "capture_every": 100,
+          "game": "gow1",
+          "public_component_host": false,
+          "public_session_host": true,
+          "graphics_control": "GS_wgpu"
+        }
+      ],
+      "interpretation": "FAIL: CPU/RAM/scratchpad match, but GS payload and resumed images differ. Not explained by ABI padding; full graphics checkpoint acceptance remains open.",
+      "pixel_comparison": [
+        {
+          "frame": "frame_02300.ppm",
+          "dimensions": [
+            512,
+            448
+          ],
+          "different_pixels": 441,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 1,
+          "sum_abs_channel_delta": 478,
+          "gt1_bbox": null
+        },
+        {
+          "frame": "frame_02400.ppm",
+          "dimensions": [
+            512,
+            448
+          ],
+          "different_pixels": 476,
+          "delta_gt_1": 9,
+          "delta_gt_5": 5,
+          "maximum_channel_delta": 15,
+          "sum_abs_channel_delta": 659,
+          "gt1_bbox": [
+            21,
+            77,
+            23,
+            79
+          ]
+        },
+        {
+          "frame": "frame_02500.ppm",
+          "dimensions": [
+            512,
+            448
+          ],
+          "different_pixels": 510,
+          "delta_gt_1": 9,
+          "delta_gt_5": 3,
+          "maximum_channel_delta": 11,
+          "sum_abs_channel_delta": 667,
+          "gt1_bbox": [
+            21,
+            77,
+            23,
+            79
+          ]
+        },
+        {
+          "frame": "frame_02600.ppm",
+          "dimensions": [
+            512,
+            448
+          ],
+          "different_pixels": 438,
+          "delta_gt_1": 9,
+          "delta_gt_5": 6,
+          "maximum_channel_delta": 17,
+          "sum_abs_channel_delta": 663,
+          "gt1_bbox": [
+            21,
+            77,
+            23,
+            79
+          ]
+        },
+        {
+          "frame": "frame_02700.ppm",
+          "dimensions": [
+            512,
+            448
+          ],
+          "different_pixels": 543,
+          "delta_gt_1": 9,
+          "delta_gt_5": 5,
+          "maximum_channel_delta": 13,
+          "sum_abs_channel_delta": 719,
+          "gt1_bbox": [
+            21,
+            77,
+            23,
+            79
+          ]
+        },
+        {
+          "frame": "frame_02800.ppm",
+          "dimensions": [
+            512,
+            448
+          ],
+          "different_pixels": 411,
+          "delta_gt_1": 9,
+          "delta_gt_5": 5,
+          "maximum_channel_delta": 17,
+          "sum_abs_channel_delta": 619,
+          "gt1_bbox": [
+            21,
+            77,
+            23,
+            79
+          ]
+        },
+        {
+          "frame": "frame_02900.ppm",
+          "dimensions": [
+            512,
+            448
+          ],
+          "different_pixels": 419,
+          "delta_gt_1": 9,
+          "delta_gt_5": 5,
+          "maximum_channel_delta": 14,
+          "sum_abs_channel_delta": 588,
+          "gt1_bbox": [
+            21,
+            77,
+            23,
+            79
+          ]
+        },
+        {
+          "frame": "frame_03000.ppm",
+          "dimensions": [
+            512,
+            448
+          ],
+          "different_pixels": 502,
+          "delta_gt_1": 9,
+          "delta_gt_5": 5,
+          "maximum_channel_delta": 14,
+          "sum_abs_channel_delta": 692,
+          "gt1_bbox": [
+            21,
+            77,
+            23,
+            79
+          ]
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "audited_inputs": 28,
+    "input_revision": "9449d55f5d59badfb2501e61d568018819f476c629d9ecab01f7691d54cf27a0",
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+      "verified_now": true
+    },
+    "aot_checks_sha256": "6b1b8dc6687ecc35fab9f1166f2bb7376a662630f9df6b83b292328ad958baa5",
+    "aot_library_sha256": "24f9d0e1e624ce853f832296e2faff11ec8caae71bb35f620f9dd4dd1169303b",
+    "gow1_EE_VU_shared_headers_verified": 12,
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "kind": "runner",
+        "sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "card",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "runner",
+        "sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "card",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "aot",
+        "sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "aot",
+        "sha256": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+        "verified_now": true
+      }
+    ],
+    "GS_library_sha256": "a714edbd44413360f6c027b72e0b5afe555f05327c253938e7a6be636cd52b73",
+    "runtime_archive_sha256": "917827e63546c48e1c6b72cd90354a9a1cc5fb33a3d6b1b823bd45239235db69",
+    "wgpu_files_verified": 3,
+    "linked_libraries_verified": 6,
+    "original_source_changed": false,
+    "component_checks_sha256": "107bf055ca8a3932690e194abd886924aeadc99a299e5ef5e1b61e4b5872d89a"
+  },
+  "private_runtime": {
+    "product_format_unchanged": 7,
+    "experimental_machine_format": 10,
+    "original_private_format": 9,
+    "original_runtime_archive_unchanged": true,
+    "difference": "Private copy of system.cpp changes only the experimental machine version constant; that object replaces its member in a private archive. Original AOT/runtime archives and normal builds untouched.",
+    "hashes": {
+      "bridge_base": "ffaf53b26cd9f18e95693fc8cbb045ea3613daff656d15584992f244098184d6",
+      "bridge_session": "ddb956bbc07e63eef7608062f86341a102ddb69e7418676e74e443a010586333",
+      "runtime_system_base": "9bbe1aac582ae3fbedb2f8879fe9855e16a5d279f236e7d5d88b06c51ec7375d",
+      "runtime_system_version10": "917d6dfdebd3e701139e80a6fa0f5ee2b5ace5cf406be3c43ead078da707c91d",
+      "runtime_base": "917827e63546c48e1c6b72cd90354a9a1cc5fb33a3d6b1b823bd45239235db69",
+      "runtime_session": "72fa530321f49f54f0eb7211c6dc422ac1e7cb5d44167d0d4d89c9e058d46f56",
+      "private_cmake_after_control_targets": "f89e7fe8bf6dc516ccb08c286593c28e2c90e5e22e2c695b35dd2f321da6ac71",
+      "private_cmake_at_initial_integration": "b2cd29b9f19623fc48389b65e3a001dfeb0874172d6739dc2bbd5dc05b80902b"
+    }
+  },
+  "limitations": [
+    "Experimental library is source-buildable; full AOT host/services/surface/runtime staging is still a private proof and not installed by normal build/refresh.",
+    "No focused window/audio observation this increment. No new real-game 4x acceptance.",
+    "57 captures sampled every100 frames preserve C40 output, which still differs from native Metal by max channel2 (GoW I) and3 (GoW II); FIFO return was not exercised by those game replays.",
+    "Guest-state captures every100 frames do not inspect the first99 post-restore frames or arbitrary primitive/cached-FIFO boundaries; whole-file padding differences remain reported.",
+    "Freeze/Defrost reused with original cache/vertex/history limitations. No malicious arbitrary native payload parser or full PCSX2 save-state interchange promised.",
+    "Linux/Windows, sustained AV sync, transitions, campaigns and physical replacement controller remain open. Interface Vulkan enum support is not execution proof."
+  ],
+  "code_review": {
+    "reviewer": "independent existing project agent",
+    "static": "Prior P2 findings fixed: global reservation, pending FIFO v9 cache, observable interleaving and optional-target guards. Header specifies pending-vertex limit.",
+    "final_receipts": "Approved for experimental C41 commit/PR with no pending P1/P2. Reviewer verified code,28inputs,fourgate logs, historical smoke restoration, honest whole-file/padding distinction, GoW I restore FAIL and independent Metal control. Primitive/history, normal product integration and focused human window/audio acceptance remain open."
+  },
+  "validation": {
+    "project_check": {
+      "mode": "project",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "72c41f2344fdfa5e36f5390974e0f79fbe4e4f865622fd0438738ab5247a0f11"
+    },
+    "native_check": {
+      "mode": "native",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "a54f066ece445d59227bf1b7ae443fec4ab33828f9f0cbdf2d44d2edfb7a11ea"
+    },
+    "GPU_smoke": {
+      "mode": "gpu",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "5b02cfc96f613385a3476f4e9ee720e81cfcc2d3a8ee86da75fe6d0dd97939c7"
+    },
+    "repository_check": {
+      "mode": "repository",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "8482c92dd3194c8f73447124e56c922ac130fc38665678d199c66cdb4528bbb5"
+    },
+    "new_native_smoke_receipts": {
+      "CPU_sha256": "49299940dc83ee1519e4f3ac8e13f5494dbd56ab5c213cd315496a259f70f7d5",
+      "GPU_sha256": "34678ee25054fa23c9c98f9aea0104c51796447a1fd53fd59d35ca96fbfd832c",
+      "historical_published_receipt_sha256": "3eb5bd69c908ed87b8e08c2ae37b3c77490914deefddec41cd5ac8cbe94ea169",
+      "scope": "Fresh CPU/GPU receipts remain private; GPU smoke up to3x. Original broader1-8x historical receipt retained byte-identically."
+    }
+  },
+  "independent_original_Metal_restore_control": {
+    "game": "gow1",
+    "scale": 1,
+    "checkpoint_frame": 2200,
+    "stop_frame": 3000,
+    "final_snapshot_frame": 2900,
+    "saving_preserves_30_captures": true,
+    "scope": "Original GS/Metal Freeze/Defrost independent of public AotSession codec and wgpu device. Same AOT/runtime/host, isolated card. Not full PCSX2 emulator.",
+    "pixel_comparison": [
+      {
+        "frame": 2300,
+        "dimensions": [
+          512,
+          448
+        ],
+        "different_pixels": 449,
+        "delta_gt_1": 0,
+        "delta_gt_5": 0,
+        "maximum_channel_delta": 1,
+        "sum_abs_channel_delta": 486,
+        "gt1_bbox": null
+      },
+      {
+        "frame": 2400,
+        "dimensions": [
+          512,
+          448
+        ],
+        "different_pixels": 473,
+        "delta_gt_1": 9,
+        "delta_gt_5": 5,
+        "maximum_channel_delta": 15,
+        "sum_abs_channel_delta": 657,
+        "gt1_bbox": [
+          21,
+          77,
+          23,
+          79
+        ]
+      },
+      {
+        "frame": 2500,
+        "dimensions": [
+          512,
+          448
+        ],
+        "different_pixels": 508,
+        "delta_gt_1": 9,
+        "delta_gt_5": 3,
+        "maximum_channel_delta": 11,
+        "sum_abs_channel_delta": 666,
+        "gt1_bbox": [
+          21,
+          77,
+          23,
+          79
+        ]
+      },
+      {
+        "frame": 2600,
+        "dimensions": [
+          512,
+          448
+        ],
+        "different_pixels": 444,
+        "delta_gt_1": 9,
+        "delta_gt_5": 6,
+        "maximum_channel_delta": 17,
+        "sum_abs_channel_delta": 670,
+        "gt1_bbox": [
+          21,
+          77,
+          23,
+          79
+        ]
+      },
+      {
+        "frame": 2700,
+        "dimensions": [
+          512,
+          448
+        ],
+        "different_pixels": 542,
+        "delta_gt_1": 9,
+        "delta_gt_5": 5,
+        "maximum_channel_delta": 13,
+        "sum_abs_channel_delta": 719,
+        "gt1_bbox": [
+          21,
+          77,
+          23,
+          79
+        ]
+      },
+      {
+        "frame": 2800,
+        "dimensions": [
+          512,
+          448
+        ],
+        "different_pixels": 407,
+        "delta_gt_1": 9,
+        "delta_gt_5": 5,
+        "maximum_channel_delta": 17,
+        "sum_abs_channel_delta": 613,
+        "gt1_bbox": [
+          21,
+          77,
+          23,
+          79
+        ]
+      },
+      {
+        "frame": 2900,
+        "dimensions": [
+          512,
+          448
+        ],
+        "different_pixels": 417,
+        "delta_gt_1": 9,
+        "delta_gt_5": 5,
+        "maximum_channel_delta": 14,
+        "sum_abs_channel_delta": 585,
+        "gt1_bbox": [
+          21,
+          77,
+          23,
+          79
+        ]
+      },
+      {
+        "frame": 3000,
+        "dimensions": [
+          512,
+          448
+        ],
+        "different_pixels": 501,
+        "delta_gt_1": 9,
+        "delta_gt_5": 5,
+        "maximum_channel_delta": 14,
+        "sum_abs_channel_delta": 692,
+        "gt1_bbox": [
+          21,
+          77,
+          23,
+          79
+        ]
+      }
+    ],
+    "maximum_channel_delta": 17,
+    "CPU_identical": true,
+    "RAM_identical": true,
+    "scratchpad_identical": true,
+    "snapshot_sha256": [
+      "82f9b480b433a49b32e9709f10cf7f7c4ab724f9793b779304d0348637369cd9",
+      "3da19db7979818c743a39b37ee822108ec5d612c4818267a4277d309407c4476"
+    ],
+    "snapshot_size": [
+      42045567,
+      42045567
+    ],
+    "whole_snapshot_byte_identical": false,
+    "source": {
+      "base": "d3b07e7cb7642f396aa72f9539d50ebae7f0d967f22603fc7d12f4daab02f294",
+      "control": "1cc5ec1ba8269ef61ab266beabd81aafb1f8731ef5c265ecb079d382631e77cf",
+      "original_GS_source_changed": false,
+      "scope": "Direct Metal GS Freeze/Defrost; no AotSession codec/transport/owner used."
+    },
+    "receipts": [
+      {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 3000,
+        "frame_limit_reached": true,
+        "runner_sha256": "062092cc7b730bf7ca2fd492cbe21d65365f2baab4b81e52aed9cb3b4b3e2e76",
+        "log_sha256": "01c699bb4154d1b24ab4161c11d379fb18d71e39c6f84a8ae237189314104a9c",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 1,
+        "one_thread": false,
+        "test_bundle_adhoc_verified": false,
+        "bare_window_host": false,
+        "recipe_recording": false,
+        "warm_recipe_sha256": null,
+        "native_depth_workaround_disabled": false,
+        "hw_dump_frame": null,
+        "hw_dump_pixels": false,
+        "trace_frame": null,
+        "capture_every": 100,
+        "game": "gow1",
+        "public_component_host": false,
+        "public_session_host": false,
+        "snapshot_Metal_control": true,
+        "graphics_control": "native_GS_Metal"
+      },
+      {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 3000,
+        "frame_limit_reached": true,
+        "runner_sha256": "062092cc7b730bf7ca2fd492cbe21d65365f2baab4b81e52aed9cb3b4b3e2e76",
+        "log_sha256": "0a420f89f72818a61560e7f9945409188d02b4748dd63c0e989d3ca704667807",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 1,
+        "one_thread": false,
+        "test_bundle_adhoc_verified": false,
+        "bare_window_host": false,
+        "recipe_recording": false,
+        "warm_recipe_sha256": null,
+        "native_depth_workaround_disabled": false,
+        "hw_dump_frame": null,
+        "hw_dump_pixels": false,
+        "trace_frame": null,
+        "capture_every": 100,
+        "game": "gow1",
+        "public_component_host": false,
+        "public_session_host": false,
+        "snapshot_Metal_control": true,
+        "graphics_control": "native_GS_Metal"
+      },
+      {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 3000,
+        "frame_limit_reached": true,
+        "runner_sha256": "062092cc7b730bf7ca2fd492cbe21d65365f2baab4b81e52aed9cb3b4b3e2e76",
+        "log_sha256": "9ce7d220a572ef937886639a790e964ecf9451d5bb246a6d2e45c1a0a124f819",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 1,
+        "one_thread": false,
+        "test_bundle_adhoc_verified": false,
+        "bare_window_host": false,
+        "recipe_recording": false,
+        "warm_recipe_sha256": null,
+        "native_depth_workaround_disabled": false,
+        "hw_dump_frame": null,
+        "hw_dump_pixels": false,
+        "trace_frame": null,
+        "capture_every": 100,
+        "game": "gow1",
+        "public_component_host": false,
+        "public_session_host": false,
+        "snapshot_Metal_control": true,
+        "graphics_control": "native_GS_Metal"
+      }
+    ],
+    "interpretation": "Original Metal also differs after restore: max17, same nine pixels above delta1 in seven samples. This isolates the symptom from wgpu/AotSession as its sole cause, but does not establish the exact missing state or full PCSX2 behavior."
+  },
+  "sdk_template_baseline": {
+    "errors": 6,
+    "warnings": 2,
+    "waivers": 0,
+    "baseline_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "candidate_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "output_identical": true,
+    "conformance_claimed": false,
+    "scope": "Unchanged pinned Win32/GUI/release-template baseline; native CLI checks separate. No new waiver."
+  },
+  "publication_scans": {
+    "full_history_and_HEAD": "32d727fb2de50a3b0e797c0d537247fbf52aad3b167bcf4d6550c23eeb0ecd99",
+    "private_scratch": [
+      {
+        "scope": "aot-session-2026-11-16",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 3.328791749998345,
+        "findings": 0,
+        "suspected_paths": [],
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "max_file_MB": 16,
+        "archive_depth": 0,
+        "redacted": true
+      }
+    ],
+    "scope": "History/HEAD scan precedes this commit; the final post-commit scan must include the new source tree. Scratch scope has a16MB file limit and archive depth0; no private state or game data is published."
+  }
+}

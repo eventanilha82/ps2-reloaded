@@ -19,6 +19,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Apple depth C37 | PCSX2 Metal workaround ported to GLSL before AA1, selected by adapter identity |
 | Integer loads C38 | Per-axis lower saturation and zero at the upper extent, matching observed Metal behavior. GoW I at 2×: maximum delta drops from 62 to 1 across three compared frames; GoW II retains its three previous frames. GS inputs agree; headless does not certify FPS/audio |
 | Depth regions C39 | 348 outputs per backend verify f32 bits, padding, guards and pending clears. The API receives the complete source; the region is selected in the GPU buffer |
+| GS/AOT session C41 | Public ownership/GIF/FIFO/state boundary: 643 cases without failures and 57 2× captures retained. GoW II checkpoint resumes at 1×/2×; GoW I 1× retains a graphics-restore failure (delta17), also reproduced with direct Metal. Product/window/audio remain open |
 | AA1 coordinates C40 | 6,920 own cases at 2×; strict RGBA, visibility and Z seed. Same-binary control: 540 differences before, zero with adaptation, 540 on reversion; only coordinate conversion changes |
 | GS/wgpu scenes | 30 GoW I and 27 GoW II samples at 2×, with equal GS input digests. C40 lowers GoW I maximum delta from 35 to 2; GoW II retains all 27 captures and maximum delta 3. Residual differences, FPS/audio and broader coverage remain open |
 | GS + wgpu resources | Four shaders prepared in Rust with hashes at each stage; embedded header verified by CMake. Gate repeated without external GLSL files |
@@ -69,6 +70,7 @@ Apple depth and per-game replays: [C37](../evidence/gs-wgpu-apple-depth.json).
 Integer loads and current comparison: [C38](../evidence/gs-wgpu-integer-loads.json).
 Depth regions and expanded coverage: [C39](../evidence/gs-wgpu-depth-regions.json).
 AA1 coordinates and current scenes: [C40](../evidence/gs-wgpu-aa1-coordinates.json).
+Session/state boundary: [C41](../evidence/gs-wgpu-aot-session.json).
 
 [Per-game matrix](compatibility.md) · [M0–M7 plan](master-plan.md) ·
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).

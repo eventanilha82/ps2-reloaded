@@ -326,3 +326,23 @@ falha antes, passa com a adaptação e reproduz as falhas ao desativá-la.
 RGBA é comparado integralmente; o Z bruto confirma seed e ausência de
 escrita. Cobertura finita não certifica todos os backends nem FPS/áudio.
 [Evidência](evidence/gs-wgpu-aa1-coordinates.json). Nenhum envio upstream.
+
+## C41 — Sessão GS/AOT e limite do Freeze v9
+
+Destino: nossa fronteira de integração; possível aviso ao PCSX2 sobre o estado
+FIFO. `AotSession` reutiliza os caminhos GIF, FIFO e Freeze/Defrost originais,
+com propriedade de thread, exclusão global e envelope fixado. Não modifica
+o frontend nem os arquivos upstream.
+
+Rascunho: Freeze v9 serializa `m_tr.total/start/end/write` e não `m_tr.buff`.
+Uma leitura A parcial, seguida de leitura B e Defrost de A, devolve B no trecho
+que dependia do cache omitido. A fixture própria reproduz o caso com zero ou
+um qword já consumido. Nossa sessão recusa esse save/load e preserva a leitura
+atual; completar o FIFO é pré-condição para salvar.
+
+Estado: mecanismo isolado no conjunto sintético Metal/wgpu M4; impacto em
+save states do PCSX2 completo não foi estabelecido. Snapshots de jogos,
+primitivas incompletas e histórico GPU têm aceite separado. Omitir o guard
+reproduz a falha; omitir comandos de scissor é detectado pelos padrões próprios.
+O controle sem Defrost aborta e não constitui execução completa.
+[Evidência e escopo](evidence/gs-wgpu-aot-session.json). Nenhum envio externo.

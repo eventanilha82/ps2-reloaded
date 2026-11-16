@@ -92,7 +92,7 @@ algorithm into rasterization by the GPU's dedicated raster units.
 The priority is to assess reusing PCSX2's hardware GS before investing in
 further compute micro-optimizations. The implemented path remains PS2 Web
 Recomp → wgpu → Metal; the alternative is integrated only in the private
-GoW II prototype, without promotion to the normal path.
+GoW I/II prototype, without promotion to the normal path.
 On November 15, 2026, the owner prioritized this proof while preserving EE/VU
 AOT. The prioritized direction retains wgpu as a portable graphics API for
 the reused GS and uses the existing window/audio host. Product adoption still
@@ -117,6 +117,8 @@ implements `GSDevice` over the **pinned wgpu-native 29.0.1.1**. `GSState`,
 instance/device handles; the component retains them without creating another
 window, surface, adapter selection or audio output. The device must enable
 `Depth32FloatStencil8` and `DualSourceBlending`.
+
+`AotSession` groups GS frontend ownership and the GIF/FIFO/frame contract over that borrowed context. The host remains responsible for queues and services. Its pinned Freeze/Defrost codec refuses pending FIFO reads omitted by the original format. [C41 boundary](rendering.md#gs-session-and-aot-snapshots). The Rust component build produces this library and its fixture; complete product runner staging remains pending.
 
 The original GS Vulkan shaders retain their calculations. Adaptation makes
 varyings explicit, splits image/sampler bindings, remaps constants and adjusts

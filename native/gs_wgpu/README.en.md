@@ -10,6 +10,7 @@ runners still use the PS2 Web Recomp renderer.
 
 | File | Responsibility |
 |---|---|
+| `AotSession.h/.cpp` | GS frontend session for an AOT host: GIF paths, registers, FIFO, thread ownership and pinned Freeze/Defrost codec |
 | `GSDeviceWGPU.h/.cpp` | Textures, uploads, copies, downloads, pipelines and GS draw submission |
 | `GSDeviceWGPUDisplay.cpp` | PCRTC composition and interlacing using GS shaders |
 | `GSDeviceWGPUEmbedded.cpp` | Opt-in constructor with all four shaders embedded in the executable |
@@ -60,6 +61,32 @@ downloads and submissions end the pass before continuing. Each draw reapplies
 its bindings and dynamic state. Fixtures check copy ordering and pixels/Z
 after RT/DS changes. FIX stays outside the immutable blend key; VS/PS modules
 are reused by selector, retaining the complete pixel-shader key.
+
+## GS session for AOT
+
+`ps2_reloaded_gs_aot` provides `gswgpu::AotSession` over the existing device.
+The host lends initialized `Context`, ImGui context and GS services; it owns
+adapter selection, queues, window and audio. The session owns the GS frontend
+and device. A global reservation prevents two sessions; every operation requires
+the owner thread. `releaseOwner` drains GS work before handoff. Close precedes
+destruction of borrowed objects.
+
+Transfers preserve the runtime's three GIF paths; FIFO uses original GS APIs.
+Frames carry 19 privileged registers, field and number; a repeated number does
+not present again. Snapshots wrap original Freeze v9 with source revision,
+scale, metadata, size and checksum. Identity and length are checked before
+restore. Freeze v9 omits the read FIFO cache, so snapshots with pending reads
+are refused. The format also omits interlace/upscaled-target history;
+continuation of partially assembled primitives is not accepted.
+[C41 contract, coverage and limits](../../docs/en/rendering.md#gs-session-and-aot-snapshots).
+
+The target defaults ON with the audited shader pack.
+`PS2_RELOADED_GS_AOT_SESSION=OFF` retains the isolated device build; forcing ON
+without that pack is refused. The Rust builder enables the session and also
+returns `ps2_reloaded_gs_aot_checks`. This own fixture takes the Metal resource
+directory, uses the device test's isolation/finite supervision, and starts no
+guest CPU. Only macOS ARM64/M4 was executed; the interface's Vulkan convention
+mapping does not certify Linux/Windows.
 
 Resource preparation is a Rust development tool:
 

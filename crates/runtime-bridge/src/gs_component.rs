@@ -33,6 +33,7 @@ pub struct Build {
     pub source: PathBuf,
     pub directory: PathBuf,
     pub checks: PathBuf,
+    pub aot_checks: PathBuf,
     pub log: PathBuf,
 }
 
@@ -105,6 +106,8 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         "standalone/CMakeLists.txt",
         "standalone/Sources.cmake",
         "GSDeviceWGPU.cpp",
+        "AotSession.cpp",
+        "AotSession.h",
         "GSDeviceWGPU.h",
         "GSDeviceWGPUDisplay.cpp",
         "GSDeviceWGPUEmbedded.cpp",
@@ -112,6 +115,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         "UploadStream.h",
         "selector_macros.inc",
         "tests/device.cpp",
+        "tests/aot_session.cpp",
         "tests/line_aa1.inc",
         "tests/depth_source.inc",
         "tests/color_clip.inc",
@@ -181,6 +185,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         ))
         .arg(format!("-DPS2_RELOADED_WGPU_ROOT={}", wgpu.display()));
     configure.arg(format!("-DPS2_RELOADED_GS_INPUT_REVISION={input_revision}"));
+    configure.arg("-DPS2_RELOADED_GS_AOT_SESSION=ON");
     for package in &pins.build_dependency {
         configure.arg(format!(
             "-DPS2_GS_{}_SPEC={}={}",
@@ -214,9 +219,14 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         );
     }
     let checks = build.join("adapter/ps2_reloaded_gs_wgpu_checks");
+    let aot_checks = build.join("adapter/ps2_reloaded_gs_aot_checks");
     ensure!(
         native_arch(&checks)? == std::env::consts::ARCH,
         "GS component binary architecture differs from the host"
+    );
+    ensure!(
+        native_arch(&aot_checks)? == std::env::consts::ARCH,
+        "GS AOT component binary architecture differs from the host"
     );
     let mut libraries = BTreeMap::new();
     for path in fs::read_to_string(build.join("dependency-files.txt"))?
@@ -235,13 +245,16 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
             "developer_packages":pins.build_dependency,"linked_library_sha256":libraries,
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_library_sha256":sha256(&build.join("libps2_reloaded_gs_core.a"))?,
-            "checks_sha256":sha256(&checks)?
+            "checks_sha256":sha256(&checks)?,
+            "aot_checks_sha256":sha256(&aot_checks)?,
+            "aot_library_sha256":sha256(&build.join("adapter/libps2_reloaded_gs_aot.a"))?
         }))?,
     )?;
     Ok(Build {
         source: prepared.source,
         directory,
         checks,
+        aot_checks,
         log,
     })
 }

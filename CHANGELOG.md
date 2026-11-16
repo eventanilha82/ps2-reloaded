@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Sessão GS/AOT (C41):** biblioteca sobre o frontend reutilizado, com
+  proprietário único, handoff, GIF/FIFO/registradores e Freeze/Defrost fixado.
+  Valida envelope antes de restaurar e recusa o cache FIFO pendente omitido
+  pelo formato original. Fixtures próprias e replays preservam a integração;
+  adoção no produto e aceite de janela/áudio permanecem abertos.
 - **Coordenadas AA1 no GS/wgpu (C40):** expansão de linhas no sistema
   original GS/Metal, com conversão de Y na saída. Duas adaptações hashadas
   preservam os demais seletores e fórmulas; fixture própria verifica RGBA,

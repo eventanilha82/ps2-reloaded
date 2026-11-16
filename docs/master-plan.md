@@ -45,6 +45,7 @@ a comparação de 57 imagens registra delta máximo 2 em GoW I (antes 35) e 3
 em GoW II, cujas capturas são preservadas. Diferenças residuais, cobertura
 e aceite de janela/áudio continuam abertos.
 [Evidência atual](evidence/gs-wgpu-aa1-coordinates.json).
+C41 publica a sessão GS/AOT e seu codec fixado, preservando os 57 frames na prova privada; staging do runner de produto e aceite de estado permanecem abertos. [Contrato](evidence/gs-wgpu-aot-session.json).
 [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 Os alvos
 no Apple M4 são 2×/4× a 60 FPS e 8× próximo de 50 FPS no trecho de referência;

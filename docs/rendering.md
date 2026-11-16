@@ -7,6 +7,48 @@ CPU e shaders WGSL preservam o pipeline existente. O objetivo é reproduzir
 as regras do GS em 1× antes de ampliar resolução; assets e código do jogo
 permanecem originais.
 
+## Sessão GS e snapshots AOT
+
+C41 define uma fronteira pequena entre o host AOT e o GS reutilizado.
+`AotSession` recebe os mesmos caminhos GIF, FIFO e 19 registradores privilegiados;
+o frontend continua interpretando comandos, mantendo caches e decidindo os
+desenhos. O host conserva contexto wgpu, ImGui, serviços GS, janela e áudio.
+A sessão é única por processo, pertence a uma thread e permite handoff após
+uma drenagem explícita. Não há outro compilador ou ABI de CPU guest.
+
+O snapshot mantém `Freeze/Defrost` da revisão fixada. Um envelope limitado a
+16 MiB de payload identifica formato, revisão GS, versão 9 do core, escala,
+campo, frame, estatísticas e registradores; XXH3 detecta corrupção acidental.
+Comprimento exato, identidade, campos e checksum são conferidos antes de
+mutar o GS. O payload original continua opaco; não é um parser para estados
+arbitrários hostis nem um formato de intercâmbio com o PCSX2 completo.
+
+A versão 9 salva o cursor de leitura FIFO e omite seu buffer. Restaurá-la após
+outra leitura pode devolver pixels do buffer novo. A sessão recusa save/load
+com leitura cached pendente, inclusive antes do primeiro qword. A validação
+usa apenas o layout e a revisão fixados; não reconstrói dados a partir da VRAM.
+A leitura corrente continua intacta após a recusa. Targets ampliados, histórico
+de entrelaçamento e primitivas parcialmente montadas exigem validação própria;
+a fixture salva um pacote GIF AD incompleto antes de seus vértices.
+
+As fixtures próprias em 1×/2×/4× comparam VRAM/FIFO e composição contra o Metal
+direto e padrões analíticos, exercitam intercalação de caminhos, estado inválido,
+deduplicação de frames, handoff e disputa pelo frontend global. Os controles
+sem guard FIFO e sem comandos de scissor falham; o controle sem Defrost aborta
+antes da conclusão e permanece classificado como incompleto. A grande contagem
+de verificações inclui comparação byte a byte de estados, além de pixels.
+
+A integração privada mantém 57 capturas 2× e os comandos GS iguais a C40.
+O checkpoint conferido de GoW II preserva CPU/RAM/GS e sete amostras retomadas
+em 1× e 2×; os arquivos brutos diferem apenas no padding ABI de threads EE.
+GoW I em 1× conserva CPU/RAM, mas diverge no GS e nas oito imagens retomadas,
+com delta máximo 17 por canal. O Metal direto também reproduz esse delta e
+os nove pixels acima de 1; a causa específica continua aberta. A amostragem
+a cada 100 frames não confere os primeiros 99 frames após o restore.
+Isso não promove o backend ao build normal nem homologa snapshots gerais,
+FPS, áudio ou outras plataformas.
+[Receipts e limites C41](evidence/gs-wgpu-aot-session.json).
+
 ## Profundidade Apple no GS/wgpu experimental
 
 O Metal do PCSX2 aplica `BROKEN_SHADER_DEPTH` em GPUs Apple porque as rotas
