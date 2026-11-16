@@ -6,6 +6,24 @@ Rendering uses PS2 Web Recomp's GS with general PS2 Reloaded adaptations.
 CPU/WGSL retain the existing pipeline. The priority is accurate GS behavior
 at 1× before upscaling; game assets/code remain original.
 
+## Apple depth in experimental GS/wgpu
+
+PCSX2 Metal enables `BROKEN_SHADER_DEPTH` on Apple GPUs because hardware
+and shader Z interpolation differ. C37 carries this contract into reused
+GLSL: +2⁻³² at each vertex conversion before AA1 expansion and −2⁻³² in the
+fragment before flooring. GEQUAL/GREATER tests or Z writes force shader depth,
+following the original device. Float operation order matters; a bias only
+at the final VS output is insufficient.
+
+The context queries the host adapter and enables the rule only on Metal/Apple.
+Rust preparation verifies both vertex preimages, the fragment preimage and
+final hashes. There is no game or screen selection. Own Z planes, variable-Z
+AA1 and controls with parts removed compare color and depth with pinned Metal.
+2× replays use separate AOT/cards per game; command agreement does not remove
+remaining pixel differences or certify FPS/audio. These game replays do not
+exercise FIFO returns; the synthetic fixture performs real color/depth readbacks.
+[C37 evidence](../evidence/gs-wgpu-apple-depth.json).
+
 ## AA1 and interpolation
 
 AA1 computes line/triangle-edge coverage with seven-bit alpha. Edges test

@@ -7,6 +7,24 @@ CPU e shaders WGSL preservam o pipeline existente. O objetivo é reproduzir
 as regras do GS em 1× antes de ampliar resolução; assets e código do jogo
 permanecem originais.
 
+## Profundidade Apple no GS/wgpu experimental
+
+O Metal do PCSX2 aplica `BROKEN_SHADER_DEPTH` em GPUs Apple porque as rotas
+de interpolação de Z no hardware e no shader diferem. C37 transporta esse
+contrato ao GLSL reutilizado: +2⁻³² na conversão de cada vértice, antes da
+expansão AA1, e −2⁻³² no fragment antes do floor. Teste GEQUAL/GREATER ou
+escrita de Z força a rota por shader, como no device original. A ordem das
+operações importa em float; aplicar o bias só no fim do VS é insuficiente.
+
+O contexto consulta o adapter do host e ativa a regra somente em Metal/Apple.
+O preparo Rust verifica as duas preimages de vértice, a de fragment e os hashes
+finais. Não há alteração de jogo ou correção por tela. Planos de Z próprios,
+AA1 com Z variável e controles com partes removidas comparam cor e profundidade
+contra o Metal fixado. Replays em 2× usam AOT/cards separados por jogo;
+igualdade de comandos não elimina diferenças de pixels restantes nem certifica
+FPS/áudio. Os replays não exercitam retorno FIFO; a fixture sintética faz
+readbacks reais de cor/profundidade. [Evidência C37](evidence/gs-wgpu-apple-depth.json).
+
 ## AA1 e interpolação
 
 AA1 calcula cobertura de linhas e bordas de triângulos. A cobertura usa

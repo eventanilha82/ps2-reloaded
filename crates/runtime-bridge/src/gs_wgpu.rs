@@ -151,6 +151,27 @@ fn use_depth_builtin(source: &str) -> Result<String> {
     replace_once(source, "out float gl_FragDepth;", "")
 }
 
+fn apple_shader_depth(source: &str) -> Result<String> {
+    let mut output = source.to_owned();
+    // Bias each loaded vertex before AA1 computes/extrapolates depth deltas,
+    // preserving the operation order in Metal's vs_main_run.
+    for position in ["gl_Position", "vtx.p"] {
+        let before = format!("{position}.z *= exp2(-32.0f);");
+        let after = format!(
+            "{before}\n#if PS2_APPLE_SHADER_DEPTH\n\t{position}.z += exp2(-32.0f);\n#endif\n"
+        );
+        output = replace_once(&output, &before, &after)?;
+    }
+    replace_once(
+        &output,
+        "float input_z = gl_FragCoord.z;",
+        "float input_z = gl_FragCoord.z;\n\
+         #if PS2_APPLE_SHADER_DEPTH\n\
+         \tinput_z -= exp2(-32.0f);\n\
+         #endif",
+    )
+}
+
 fn read_shader(source: &Path, name: &str) -> Result<String> {
     let path = source.join(name);
     let mut bytes = Vec::new();
@@ -168,7 +189,7 @@ fn read_shader(source: &Path, name: &str) -> Result<String> {
 fn plan(source: &Path, provenance: &Provenance) -> Result<Vec<(String, String)>> {
     let shaders = &provenance.shader_resources;
     ensure!(
-        shaders.tfx.stages.len() == 5,
+        shaders.tfx.stages.len() == 6,
         "Unknown TFX adaptation chain"
     );
     let original = read_shader(source, &shaders.tfx.source)?;
@@ -190,6 +211,7 @@ fn plan(source: &Path, provenance: &Provenance) -> Result<Vec<(String, String)>>
     })?;
     let tfx = checked_step(&tfx, &shaders.tfx.stages[3], lower_aem_columns)?;
     let tfx = checked_step(&tfx, &shaders.tfx.stages[4], use_depth_builtin)?;
+    let tfx = checked_step(&tfx, &shaders.tfx.stages[5], apple_shader_depth)?;
     let mut files = vec![("tfx-wgpu.glsl".into(), tfx)];
     ensure!(
         shaders.convert.stages.len() == 2,

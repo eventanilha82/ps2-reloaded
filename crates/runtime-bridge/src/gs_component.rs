@@ -119,6 +119,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         "tests/upload_stream.inc",
         "tests/pipeline_cache.inc",
         "tests/render_pass.inc",
+        "tests/depth_gradient.inc",
         "tests/Host.cpp",
         "tests/ProbeContext.h",
     ] {

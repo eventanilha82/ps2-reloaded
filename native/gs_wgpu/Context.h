@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <thread>
 #include <utility>
 
@@ -47,15 +48,30 @@ public:
     virtual void finish(bool present) noexcept = 0;
 };
 
-// Retains handles supplied by the existing host. Owns no adapter, surface,
-// window, event loop, or audio device. Use from the GS submission thread.
+// Retains instance/device handles supplied by the existing host. The adapter
+// that created the device is borrowed only for its identity query. Owns no
+// adapter, surface, window, event loop or audio device. Use on the GS thread.
 class Context final
 {
 public:
-    Context(WGPUInstance host_instance, WGPUDevice host_device)
+    Context(WGPUInstance host_instance, WGPUAdapter host_adapter, WGPUDevice host_device)
         : instance(host_instance), device(host_device)
     {
-        if (!instance || !device) throw std::invalid_argument("GS wgpu host handles are missing");
+        if (!instance || !host_adapter || !device) throw std::invalid_argument("GS wgpu host handles are missing");
+        // wgpu-native's DeviceGetAdapterInfo is unimplemented in the pin.
+        // Query the host adapter instead.
+        auto info = WGPU_ADAPTER_INFO_INIT;
+        const auto status = wgpuAdapterGetInfo(host_adapter, &info);
+        if (status != WGPUStatus_Success) {
+            wgpuAdapterInfoFreeMembers(info);
+            throw std::runtime_error("GS wgpu adapter identity query failed");
+        }
+        const std::string_view name(info.device.data ? info.device.data : "", info.device.data ? info.device.length : 0);
+        // Same Apple-device match as pinned GSMTLDeviceInfo. Metal currently
+        // reports vendorID=0 here, so its device name is also required.
+        apple_shader_depth = info.backendType == WGPUBackendType_Metal &&
+            (info.vendorID == 0x106b || name.find("Apple") != std::string_view::npos);
+        wgpuAdapterInfoFreeMembers(info);
         wgpuInstanceAddRef(instance);
         wgpuDeviceAddRef(device);
     }
@@ -66,6 +82,8 @@ public:
         wgpuDeviceRelease(device);
         wgpuInstanceRelease(instance);
     }
+
+    bool needs_shader_depth_workaround() const noexcept { return apple_shader_depth; }
 
     void begin_scope() { wgpuDevicePushErrorScope(device, WGPUErrorFilter_Validation); }
     ScopeError end_scope()
@@ -101,5 +119,8 @@ public:
     WGPUInstance const instance;
     WGPUDevice const device;
     Presentation* presentation = nullptr; // Host-owned; outlives the GS device.
+
+private:
+    bool apple_shader_depth = false;
 };
 }

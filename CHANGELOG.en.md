@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Apple depth in GS/wgpu (C37):** reuses PCSX2 Metal's workaround, with
+  bias before AA1 expansion and compensation before flooring. Adapter-based
+  selection and hash-audited GLSL preparation. GoW I/II have own 2× replays;
+  fluency/audio acceptance remains pending.
 - **Experimental GS/wgpu host:** COPY presentation to a borrowed host target,
   one draw/present submission and GS progress on skips. Batched uploads use
   reusable pages; dynamic FIX stays out of pipeline identity and VS/PS modules

@@ -14,8 +14,9 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Prova GS por hardware | PCSX2 2.8.2 sem CPU guest: 184.320 comparações de pixels, readback físico/nativo e freeze/defrost; sem jogo ou medição de FPS |
 | Prova GS + AOT | Fixtures: 65.319 verificações por escala em 1×/2×/4×; replay contínuo/retomado com estado inteiro igual. GoW II em 2×/4× observado pelo usuário; corte de áudio na troca de janelas e desempenho da correção permanecem abertos |
 | Avaliação GS + wgpu | 39 casos sintéticos/60.672 pixels conferidos no M4: pipelines GS, textura, blending, feedback ordenado, DATE por cópia e profundidade; três controles detectam cópia congelada. Backend completo, variantes, cenas e FPS pendentes |
-| Device GS + wgpu | 5.621 casos/10.508.981 verificações sem falhas em 1×/2×/4×: ColorClip/depth, apresentação, uploads agrupados e passes HW compatíveis. Controles estritos preservam falhas conhecidas: pontos HW/SW e clear Metal |
+| Device GS + wgpu | 5.855 casos/11.902.820 verificações sem falhas em 1×/2×/4×: inclui profundidade Apple e AA1 com Z variável. Quatro controles de profundidade detectados; controles estritos mantêm 18 diferenças de pontos HW/SW e 166.782 de clear Metal |
 | AOT GS + wgpu | GoW II carrega Rhodes Bathhouse pelo host SDL/áudio existente. Coleta 2× com passes persistentes: 2.700 frames sem faltas de áudio ou erros de superfície; sem foco e sem aceite humano. O controle GS/Metal em 2× foi aprovado no trecho; integração continua experimental |
+| Profundidade Apple C37 | Ajuste do Metal/PCSX2 portado ao GLSL antes de AA1. GoW I/II: replays próprios em 2× com comandos GS iguais ao Metal; menu GoW I idêntico, demais diferenças de pixels abertas. Headless não certifica FPS/áudio |
 | Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos |
 | Build GS + wgpu | Entrada Rust/CMake reconstrói o componente a partir dos 2.934 arquivos originais, sem patch; auxiliares extraídos com hashes. Requer bibliotecas de desenvolvimento fixadas já disponíveis; integração AOT de produto e jogos continuam abertos |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
@@ -60,6 +61,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
   Builds, gameplay inicial, saves e campanha mantêm critérios separados.
 
 Apresentação, uploads, caches e passes HW: [contratos, controles e limites](evidence/gs-wgpu-host.json).
+Profundidade Apple e replays por jogo: [C37](evidence/gs-wgpu-apple-depth.json).
 
 [Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).

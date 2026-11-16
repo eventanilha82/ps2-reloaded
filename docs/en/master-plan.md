@@ -36,7 +36,10 @@ underruns, but without focus or human acceptance. The proof covers
 a GS subset and is not equivalent to the complete Metal backend. Accepting
 2×, extending scenes and validating transitions precedes new 4× measurements.
 Current product runners remain in place until technical acceptance.
-No wgpu API limit has been established.
+No wgpu API limit has been established. C37 ports Metal's existing Apple
+depth workaround and extends own 2× replays to both games, with GS input
+digest agreement against the control. Remaining pixel differences and
+window/audio acceptance stay open. [Evidence](../evidence/gs-wgpu-apple-depth.json).
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
 Apple M4
 targets are 60 FPS at 2×/4× and about 50 FPS at 8× in the reference segment;

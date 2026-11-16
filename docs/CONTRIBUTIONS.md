@@ -262,3 +262,22 @@ checkout de referência. [Recibos e limites](evidence/gs-wgpu-aot.json).
 Estado: **precisa de verificação em jogo**. A causa está isolada na fixture;
 o efeito específico em um jogo ainda não foi isolado. Este achado não explica
 a geometria ausente causada pelo built-in de profundidade. Nenhum envio externo.
+
+## C37 — Ajuste Apple reutilizado do PCSX2
+
+Origem: `GSMTLDeviceInfo.mm`, `GSDeviceMTL.mm` e `tfx.metal` da revisão fixada.
+O backend Metal já seleciona `BROKEN_SHADER_DEPTH` para GPUs Apple, aplica
++2⁻³² no load de vértice antes de AA1 e −2⁻³² no fragment antes do floor, e
+força shader depth para teste/escrita de Z. C37 porta essa regra ao device
+wgpu e ao GLSL preparado; não reivindica autoria do mecanismo upstream.
+
+A consulta usa o adapter emprestado do host, pois `DeviceGetAdapterInfo` não
+é implementado no wgpu-native fixado. A seleção combina Metal e nome/vendor
+Apple; nenhuma opção por jogo. Testes próprios cobrem Z constante/inclinado,
+AA1 compacto e sobreposições, com readback físico/nativo. Controles removem
+cada parte do par e a seleção de shader depth. O controle Metal com seu
+workaround desativado reproduz exatamente o frame defeituoso do menu GoW I.
+
+Estado: comparação finita em M4; fidelidade das demais cenas, fluidez/áudio
+com foco e outros sistemas permanecem abertos. Não há envio upstream.
+[Receipts, proveniência e diferenças restantes](evidence/gs-wgpu-apple-depth.json).

@@ -255,3 +255,22 @@ was not edited. [Receipts and limits](../evidence/gs-wgpu-aot.json).
 Status: **needs game verification**. The cause is isolated in the fixture;
 its specific effect in a game is not isolated. This finding does not explain
 the geometry hidden by the depth built-in issue. Nothing sent externally.
+
+## C37 — Apple workaround reused from PCSX2
+
+Origin: `GSMTLDeviceInfo.mm`, `GSDeviceMTL.mm` and `tfx.metal` at the pinned
+revision. Metal already selects `BROKEN_SHADER_DEPTH` on Apple GPUs, adds
++2⁻³² at vertex loading before AA1, subtracts it in the fragment before
+flooring, and forces shader depth for Z tests/writes. C37 ports that rule to
+the wgpu device and prepared GLSL; the mechanism belongs to upstream.
+
+The query uses the borrowed host adapter because pinned wgpu-native does
+not implement `DeviceGetAdapterInfo`. Selection combines Metal with Apple
+name/vendor; no per-game option. Own tests cover constant/sloped Z, compact
+AA1 and overlaps with physical/native readback. Controls remove each part
+of the pair and forced shader depth. Native Metal with its workaround
+disabled exactly reproduces the defective GoW I menu frame.
+
+Status: finite M4 comparison; remaining scenes, focused fluency/audio and
+other systems stay open. No upstream submission.
+[Receipts, provenance and remaining differences](../evidence/gs-wgpu-apple-depth.json).
