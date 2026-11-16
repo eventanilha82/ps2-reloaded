@@ -18,6 +18,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Preparação auditada dos quatro shaders GS e header C++ embutível; [uso](../native/gs_wgpu/README.md) |
 | `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Fonte GS original verificada, extração de auxiliares e build supervisionado do componente macOS |
+| `crates/runtime-bridge/src/gs_runner.rs`, `native/gs_wgpu/runtime/` | Build experimental GS/AOT, bootstrap e propriedade do host; importa o AOT existente sem regenerar o jogo |
 | `scripts/disc_bridge.py` | Ponte para inspeção/preparação do disco e ferramentas existentes |
 | `games/` | Configurações experimentais dos títulos; reconhecimento não certifica compatibilidade |
 | `patches/` | Adaptações gerais reproduzíveis do runtime, com preimages exatos |
@@ -57,6 +58,7 @@ repete esse teste com o binário release já compilado.
 | `.work/native-tools/adapted*` | Ferramentas/source staging auditados; bootstrap original preservado |
 | `.work/gs-wgpu/resources/` | Shaders GS adaptados, header e receipt por hash do manifesto; fora do runner vigente |
 | `.work/gs-wgpu/source/`, `component/` | Fonte verificada, objetos, bibliotecas e fixture do GS experimental; pré-requisitos de desenvolvimento fixados |
+| `.work/gs-wgpu/runners/` | Staging e executáveis GS/AOT experimentais por jogo/revisão; não substituem os receipts normais |
 | `.work/ps2recomp/games/` | Receipts ativos que identificam o build e seu hash |
 | `.work/ps2recomp/saves/` | Saves persistentes; rebuild e limpeza não removem ou reescrevem cards |
 | Demais áreas de `.work/` | Logs, comparações, snapshots e evidências privadas |
@@ -70,6 +72,39 @@ com timestamp recente esconda objetos atuais após falha.
 O build incremental pode recompilar objetos invalidados; registre o
 que foi efetivamente reaproveitado. Não transforme tamanho/mtime em uma
 afirmação de hash de conteúdo. Inputs comerciais continuam somente leitura.
+
+## Build experimental do runner GS
+
+C42 oferece uma entrada de desenvolvimento macOS ARM64 após o build normal
+do jogo e o preparo dos pré-requisitos GS fixados:
+
+```sh
+scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_runner -- \
+  . "$PCSX2_ARCHIVE" gow2
+```
+
+`PCSX2_ARCHIVE` identifica o arquivo de fontes fixado em `pins.toml`.
+Use `gow1` para o outro título; um quarto argumento opcional seleciona o
+diretório de estado. O comando devolve JSON com runner, origem e log.
+Ele apenas compila: a execução experimental precisa de um protocolo próprio
+com prazo, card isolado e aceite de janela/áudio.
+
+Rust verifica o build normal, confere os headers usados pelo AOT e prepara
+o runtime/host original com adaptações exatas no consumidor GS. CMake importa
+o AOT e os targets exportados do componente, compilando o runtime e a ponte
+de host. Não regenera EE/VU nem usa os serviços de teste do componente.
+
+A identidade inclui fontes, adaptações, SDL, AOT e receipt do componente.
+Fontes/headers GS, bibliotecas e inputs são conferidos antes/depois do build;
+alterações durante a compilação impedem instalar o resultado. Locks separam
+jogo, componente e runner. Staging incompleto não se torna cache válido;
+o executável experimental anterior é preservado durante compilação e assinatura.
+Builds aquecidos reaproveitam os objetos compatíveis. Receipts, runner normal,
+AOT e cards não são reescritos por essa entrada.
+
+O snapshot experimental de máquina usa versão 10; o normal permanece em 7.
+Restore GoW I, paridade visual completa, desempenho/áudio com foco e outras
+plataformas mantêm aceite separado. [Evidência e limites](evidence/gs-wgpu-aot-build.json).
 
 ## Pacote e bootstrap
 

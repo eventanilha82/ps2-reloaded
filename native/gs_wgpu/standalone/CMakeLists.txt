@@ -82,3 +82,12 @@ target_link_options(ps2_reloaded_gs_wgpu_checks PRIVATE -Wl,-dead_strip)
 if(TARGET ps2_reloaded_gs_aot_checks)
     target_link_options(ps2_reloaded_gs_aot_checks PRIVATE -Wl,-dead_strip)
 endif()
+
+# A game host imports these build-tree targets instead of copying include,
+# dependency and compiler settings out of an earlier private build.
+set(component_exports ps2_reloaded_gs_core ps2_reloaded_gs_wgpu fmt cpuinfo vixl pcsx2-lzma)
+if(TARGET ps2_reloaded_gs_aot)
+    list(APPEND component_exports ps2_reloaded_gs_aot)
+endif()
+export(TARGETS ${component_exports} NAMESPACE PS2Reloaded::
+    FILE "${CMAKE_BINARY_DIR}/GSComponentTargets.cmake")

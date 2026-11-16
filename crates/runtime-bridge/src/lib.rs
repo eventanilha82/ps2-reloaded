@@ -1,5 +1,6 @@
 //! Process adapter to the pinned native runtime. No new CPU or renderer.
 pub mod gs_component;
+pub mod gs_runner;
 pub mod gs_source;
 pub mod gs_wgpu;
 mod native_tools;

@@ -39,6 +39,11 @@ Scales 2×/3× have synthetic coverage; 4K and Linux/Windows execution are goals
 [Experimental macOS CLI package](docs/en/distribution.md): prepared for local
 testing; distribution signing and notarization remain pending.
 
+Under assessment: PCSX2 GS over wgpu, linked to existing PS2 Web AOT and host.
+The [experimental Rust/CMake build](docs/en/development.md#experimental-gs-runner-build)
+produces a separate runner for both games. Focused 2× performance/audio,
+full fidelity and other platforms remain open.
+
 ## Setup
 
 Requires Git, Python 3.11+, Rust 1.95+, Clang C++20 with `std::format`, Objective-C++, and

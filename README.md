@@ -40,6 +40,11 @@ metas. [Plano M0–M7](docs/master-plan.md).
 [Pacote CLI macOS experimental](docs/distribution.md): preparado para teste
 local; assinatura de distribuição e notarização permanecem pendentes.
 
+Em avaliação: GS do PCSX2 sobre wgpu, ligado ao AOT e host PS2 Web existentes.
+O [build experimental em Rust/CMake](docs/development.md#build-experimental-do-runner-gs)
+produz um runner separado para os dois jogos. Aceite de 2× com foco e áudio,
+fidelidade completa e demais plataformas continuam abertos.
+
 ## Preparação
 
 Requer Git, Python 3.11+, Rust 1.95+, Clang C++20 com `std::format`, Objective-C++ e macOS

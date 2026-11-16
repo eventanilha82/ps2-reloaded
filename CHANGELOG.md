@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Build GS/AOT (C42):** entrada Rust/CMake compila o host experimental
+  com o AOT existente e os targets exportados do GS. Staging completo com
+  preimages, identidade de SDL/headers/bibliotecas e conferência antes/depois
+  do build; cache separado preserva runner, receipt e cards normais.
+  GoW I/II conservam os replays amostrados; adoção e aceite AV permanecem abertos.
 - **Sessão GS/AOT (C41):** biblioteca sobre o frontend reutilizado, com
   proprietário único, handoff, GIF/FIFO/registradores e Freeze/Defrost fixado.
   Valida envelope antes de restaurar e recusa o cache FIFO pendente omitido

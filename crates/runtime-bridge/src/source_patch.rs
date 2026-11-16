@@ -60,6 +60,43 @@ fn apply(source: &str, patch: &SourcePatch) -> Result<String> {
     Ok(output)
 }
 
+/// Apply the opt-in GS transport seam only after the ordinary adaptations.
+/// Validate the complete batch before replacing any file in this private tree.
+pub(crate) fn stage_gs_hardware(stage: &Path) -> Result<()> {
+    let patches: Patches = toml::from_str(include_str!(
+        "../../../patches/ps2-web-recomp-gs-hardware.toml"
+    ))?;
+    let mut changed = Vec::new();
+    for patch in patches.files {
+        ensure!(
+            patch.output.is_none()
+                && Path::new(&patch.path)
+                    .components()
+                    .all(|part| matches!(part, std::path::Component::Normal(_))),
+            "GS host adaptation paths must stay inside their private stage"
+        );
+        let path = stage.join(&patch.path);
+        let mut parent = path.parent().context("GS adaptation has no parent")?;
+        loop {
+            let meta = fs::symlink_metadata(parent)?;
+            ensure!(
+                meta.is_dir() && !meta.is_symlink(),
+                "GS host stage parent must be private"
+            );
+            if parent == stage {
+                break;
+            }
+            parent = parent.parent().context("GS adaptation escaped its stage")?;
+            ensure!(parent.starts_with(stage), "GS adaptation escaped its stage");
+        }
+        changed.push((path.clone(), apply(&fs::read_to_string(&path)?, &patch)?));
+    }
+    for (path, text) in changed {
+        fsx::write_atomic(&path, text)?;
+    }
+    Ok(())
+}
+
 #[cfg(unix)]
 fn private_directory(source: &Path, destination: &Path) -> Result<()> {
     if let Ok(meta) = fs::symlink_metadata(destination) {
@@ -710,5 +747,69 @@ mod tests {
             first
         );
         fs::remove_dir_all(work).unwrap();
+    }
+}
+
+#[cfg(all(test, unix))]
+mod hardware_tests {
+    use super::*;
+    #[test]
+    fn hardware_batch_refuses_a_late_bad_preimage_without_detaching_earlier_inputs() -> Result<()> {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .canonicalize()?;
+        let source = root.join("third_party/ps2-web-recomp");
+        let stage = root.join(".work/gs-hardware-stage-tests").join(format!(
+            "{}-{} d'Ação",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_nanos()
+        ));
+        fs::create_dir_all(stage.join("runtime/src"))?;
+        stage_runtime(&source.join("runtime/src"), &stage.join("runtime/src"))?;
+        stage_host(&source.join("host"), &stage.join("host"))?;
+        stage_gs_base(&source, &stage)?;
+        let cmake = crate::portable_cmake(&fs::read_to_string(source.join("CMakeLists.txt"))?)?;
+        fsx::write_atomic(&stage.join("CMakeLists.txt"), &cmake)?;
+        let recipe: Patches = toml::from_str(include_str!(
+            "../../../patches/ps2-web-recomp-gs-hardware.toml"
+        ))?;
+        let before: Vec<_> = recipe
+            .files
+            .iter()
+            .map(|file| Ok((file.path.clone(), fs::read(stage.join(&file.path))?)))
+            .collect::<Result<_>>()?;
+        let upstream: Vec<_> = recipe
+            .files
+            .iter()
+            .map(|file| Ok((file.path.clone(), fs::read(source.join(&file.path))?)))
+            .collect::<Result<_>>()?;
+        fsx::write_atomic(&stage.join("CMakeLists.txt"), "own malformed late preimage")?;
+        assert!(stage_gs_hardware(&stage).is_err());
+        for (name, bytes) in &before {
+            if name != "CMakeLists.txt" {
+                assert_eq!(
+                    fs::read(stage.join(name))?,
+                    *bytes,
+                    "partial mutation of {name}"
+                );
+            }
+        }
+        fsx::write_atomic(&stage.join("CMakeLists.txt"), cmake)?;
+        stage_gs_hardware(&stage)?;
+        for file in recipe.files {
+            assert_eq!(crate::sha256(&stage.join(&file.path))?, file.after_sha256);
+        }
+        for (name, bytes) in upstream {
+            assert_eq!(fs::read(source.join(name))?, bytes);
+        }
+        Ok(())
+    }
+    fn stage_gs_base(source: &Path, destination: &Path) -> Result<()> {
+        stage(
+            &source.join("runtime/src/gs"),
+            &destination.join("runtime/src/gs"),
+        )
     }
 }

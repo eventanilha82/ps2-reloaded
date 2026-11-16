@@ -17,6 +17,7 @@ dos jogos ainda usam o renderer do PS2 Web Recomp.
 | `Context.h` | Consulta a identidade do adapter emprestado e retém instance/device do host; não cria adapter, janela, superfície ou áudio |
 | `selector_macros.inc` | Mapeamento dos seletores GS para as variantes do shader Vulkan reutilizado |
 | `tests/` | Entradas sintéticas, comparação com Metal original e caracterização SW |
+| `runtime/` | Host GS/AOT experimental: device/superfície, serviços, sessão e link do AOT existente pelo host SDL |
 | `provenance.json` | Revisão, hashes e transformações de interface dos recursos |
 
 O host define os targets CMake `ps2_reloaded_gs_core` e
@@ -128,8 +129,17 @@ Os receipts registram bibliotecas ligadas, inputs e binários. O preparo
 recusa fontes alteradas e links em destinos mutáveis; recompilações
 aquecidas reutilizam objetos. O hash dos inputs invalida os objetos locais
 mesmo quando seus timestamps são preservados. O comando não executa o teste nem abre janela.
-A obtenção automática desses pré-requisitos e o uso nos runners dos jogos
-continuam pendentes.
+A obtenção automática desses pré-requisitos e a adoção nos runners normais
+continuam pendentes. O componente exporta `GSComponentTargets.cmake`, com o
+grafo real de bibliotecas, includes e definições, para o host experimental.
+
+O builder Rust `gs_runner::build` liga o AOT já existente ao host em
+`runtime/`, em cache separado. A fila/ordenação GIF, CPU, áudio, janela,
+input e cards continuam no PS2 Web Recomp; o GS recebe os comandos pela
+sessão C41. As oito adaptações de fonte são verificadas integralmente antes
+de escrever o staging. Arquivos originais, receipt normal e saves são
+somente leitura durante o build. [Comando e contrato C42](../../docs/development.md#build-experimental-do-runner-gs).
+Esta entrada compila, mas não executa o jogo nem promove o backend.
 
 O TFX passa por oito etapas verificadas. Além de adaptar interfaces e
 bindings, o preparo normaliza dois casos do frontend GLSL do Naga: acesso

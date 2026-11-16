@@ -44,7 +44,10 @@ coordinates; the 57-image comparison records maximum delta 2 in GoW I
 (previously 35) and 3 in GoW II, whose captures are preserved. Residual
 differences, coverage and window/audio acceptance remain open.
 [Current evidence](../evidence/gs-wgpu-aa1-coordinates.json).
-C41 publishes the GS/AOT session and pinned codec, retaining all 57 frames in the private proof; product runner staging and state acceptance remain open. [Contract](../evidence/gs-wgpu-aot-session.json).
+C41 publishes the GS/AOT session and pinned codec. C42 adds a Rust/CMake
+host build importing existing AOT and retains all 57 2× samples.
+The runner is separate and experimental; adoption, full state and
+window/audio acceptance remain open. [Contract](../evidence/gs-wgpu-aot-build.json).
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
 Apple M4
 targets are 60 FPS at 2×/4× and about 50 FPS at 8× in the reference segment;
