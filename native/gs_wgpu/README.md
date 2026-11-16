@@ -103,7 +103,7 @@ mesmo quando seus timestamps são preservados. O comando não executa o teste ne
 A obtenção automática desses pré-requisitos e o uso nos runners dos jogos
 continuam pendentes.
 
-O TFX passa por seis etapas verificadas. Além de adaptar interfaces e
+O TFX passa por sete etapas verificadas. Além de adaptar interfaces e
 bindings, o preparo normaliza dois casos do frontend GLSL do Naga: acesso
 ao alfa de colunas de matriz por um vetor temporário e uso do built-in
 `gl_FragDepth` sem redeclará-lo. O conversor recebe duas etapas: sampler separado
@@ -115,6 +115,13 @@ de profundidade por shader quando há teste ou escrita de Z. A seleção exige
 backend Metal e identidade Apple, sem identificar jogos. A alteração fica
 restrita aos intermediários de profundidade; cor e lógica guest permanecem
 originais. [Origem, controles e limites](../../docs/evidence/gs-wgpu-apple-depth.json).
+A sétima etapa explicita os endereços das quatro leituras inteiras de
+`Texture`: cada eixo negativo satura em zero; no limite superior real da
+imagem, a leitura devolve zero. A regra ocorre após wrap/região do GS e
+preserva os ramos de framebuffer fetch e o sampling filtrado. Texturas de
+cor, profundidade nativa e R32F têm testes próprios, incluindo padrões
+não uniformes e coordenadas negativas.
+[Contrato C38](../../docs/evidence/gs-wgpu-integer-loads.json).
 Fixtures comparam seis conversores, valores/padrões próprios, bordas e um
 desenho posterior com teste Z contra expectativas independentes e Metal.
 

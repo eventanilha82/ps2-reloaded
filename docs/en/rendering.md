@@ -24,6 +24,27 @@ remaining pixel differences or certify FPS/audio. These game replays do not
 exercise FIFO returns; the synthetic fixture performs real color/depth readbacks.
 [C37 evidence](../evidence/gs-wgpu-apple-depth.json).
 
+## Integer loads in GS/wgpu
+
+C38 makes integer texel addresses explicit. After GS wrap/region rules,
+negative axes saturate to zero; if any axis reaches or exceeds the actual
+mip-zero image extent, the result is zero. This matches the Metal paths
+compared on M4. Filtered sampling, depth/color conversions and framebuffer
+fetch remain in the reused shaders.
+
+The [WebGPU contract](https://www.w3.org/TR/2026/CRD-WGSL-20261106/#textureload)
+allows an invalid address to return an in-bounds texel. In
+[wgpu 29.0.1 Metal](https://github.com/gfx-rs/wgpu/blob/v29.0.1/wgpu-hal/src/metal/device.rs),
+`image_load` uses `Restrict` with checks enabled. Depending on that implicit
+result changed an edge depth read; the difference then entered alpha and
+RGB composition. Rust preparation adapts four load sites with exact
+preimages/hashes, without editing the upstream tree.
+
+Own fixtures compare upper extents, per-axis lower saturation, region/channel
+paths, native depth/R32F and framebuffer-fetch bypass with original Metal.
+Finite coverage does not certify every cast, overflow, effect or backend.
+[C38 evidence](../evidence/gs-wgpu-integer-loads.json).
+
 ## AA1 and interpolation
 
 AA1 computes line/triangle-edge coverage with seven-bit alpha. Edges test

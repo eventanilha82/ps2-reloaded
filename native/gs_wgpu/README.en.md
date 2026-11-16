@@ -105,7 +105,7 @@ reused across pipelines, following the Metal backend. The fixture varies FIX
 through 129 values, checks pixels and distinguishes three blend operations
 using the same modules.
 
-TFX goes through six verified stages. Besides interfaces and bindings, the
+TFX goes through seven verified stages. Besides interfaces and bindings, the
 preparation normalizes two cases in Naga's GLSL frontend: matrix-column alpha
 access through a temporary vector and the `gl_FragDepth` built-in without a
 redeclaration. The converter has two stages: split sampler and the same
@@ -116,6 +116,12 @@ before flooring. The device forces shader depth for depth-tested or writing
 draws. Selection requires the Metal backend and Apple identity, without
 identifying games. Only intermediate depth changes; original color and guest
 logic remain. [Origin, controls and limits](../../docs/evidence/gs-wgpu-apple-depth.json).
+The seventh stage makes addresses explicit at the four integer `Texture`
+loads: negative axes saturate to zero; loads at/past the actual upper image
+extent return zero. This follows GS wrap/region rules and preserves
+framebuffer-fetch branches and filtered sampling. Own tests cover color,
+native depth and R32F, including nonuniform patterns and negative coordinates.
+[C38 contract](../../docs/evidence/gs-wgpu-integer-loads.json).
 Fixtures compare
 six converters, own values/patterns, unwritten borders and a later Z-tested
 draw against independent expectations and original Metal.

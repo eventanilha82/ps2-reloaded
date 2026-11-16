@@ -110,6 +110,132 @@ void depth_source_checks(GSDeviceWGPU& device)
                 compare("spatial_depth_source_oracle", outputs.back(), std::vector<u32>(side * side, expected));
             }
         }
+        // Integer loads at/past the upper source boundary must return zero.
+        // A sampler's clamp/repeat mode does not apply to Metal texture.read.
+        // Coordinates are own 12.4 GS UV values, including the largest UV.
+        const std::pair<u16, u16> boundary_uv[] = {
+            {0, 0}, {63, 63}, {64, 0}, {65, 0}, {0, 64}, {64, 64}, {0xffff, 8}, {8, 0xffff}};
+        for (unsigned scale : {1u, 2u, 4u}) for (unsigned format : {1u, 2u, 3u})
+            for (unsigned scalar = 0; scalar < (format == 3 ? 1u : 2u); scalar++) {
+            const unsigned side = 16 * scale, source_side = 4 * scale;
+            constexpr u32 source_z = 0x12345600, source_color = 0xa0804020;
+            std::unique_ptr<GSTexture> source(format == 3 ?
+                backend.CreateTexture(source_side, source_side, 1, GSTexture::Format::Color) : scalar ?
+                backend.CreateTexture(source_side, source_side, 1, GSTexture::Format::DepthColor) :
+                backend.CreateDepthStencil(source_side, source_side));
+            if (format == 3 || scalar) {
+                const float depth = float(source_z) * 0x1p-32f;
+                u32 bits; std::memcpy(&bits, &depth, sizeof(bits));
+                const std::vector<u32> data(source_side * source_side, format == 3 ? source_color : bits);
+                require(source->Update(source->GetRect(), data.data(), source_side * 4), "upload integer-load boundary source");
+            } else backend.ClearDepth(source.get(), float(source_z) * 0x1p-32f);
+            std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(side, side, GSTexture::Format::Color));
+            const u16 indices[] = {0, 1, 2};
+            for (auto [u, v] : boundary_uv) {
+                auto vertices = triangle(0x80808080);
+                for (auto& vertex : vertices) vertex.UV = u | (u32(v) << 16);
+                auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+                config.tex = source.get(); config.vs.tme = config.vs.fst = config.ps.fst = 1;
+                config.ps.depth_fmt = format; config.ps.tfx = config.ps.tcc = 1;
+                config.cb_vs.texture_scale = GSVector2(1.0f / 64);
+                config.cb_ps.WH = GSVector4(4.0f); config.cb_ps.ScaleFactor.x = float(scale) / 16;
+                backend.RenderHW(config);
+                outputs.push_back(read(backend, target.get()));
+                const u32 expected = u < 64 && v < 64 ? decoded(format == 3 ? source_color : source_z, format) : 0;
+                const std::string name = "integer_load_bounds_" + std::to_string(scale) + "x_fmt" +
+                    std::to_string(format) + "_scalar" + std::to_string(scalar) + "_uv" +
+                    std::to_string(u) + "_" + std::to_string(v);
+                compare(name.c_str(), outputs.back(), std::vector<u32>(side * side, expected));
+            }
+        }
+        for (unsigned scale : {1u, 2u, 4u}) {
+            const unsigned side = 16 * scale, source_side = 4 * scale;
+            const u16 indices[] = {0, 1, 2};
+            // REGION_RECT uses the integer color-load path, rather than a
+            // filtered sampler. Cover both the last texel and its boundary.
+            std::unique_ptr<GSTexture> color(backend.CreateTexture(source_side, source_side, 1, GSTexture::Format::Color));
+            const std::vector<u32> color_data(source_side * source_side, 0xa0804020);
+            require(color->Update(color->GetRect(), color_data.data(), source_side * 4), "upload region-load boundary source");
+            std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(side, side, GSTexture::Format::Color));
+            for (auto [u, v] : boundary_uv) {
+                auto vertices = triangle(0x80808080);
+                for (auto& vertex : vertices) vertex.UV = u | (u32(v) << 16);
+                auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+                config.tex = color.get(); config.vs.tme = config.vs.fst = config.ps.fst = 1;
+                config.ps.tfx = config.ps.tcc = config.ps.region_rect = 1;
+                config.ps.wms = config.ps.wmt = 1;
+                config.cb_vs.texture_scale = GSVector2(1.0f / 64);
+                config.cb_ps.WH = GSVector4(4.0f, 4.0f, float(source_side), float(source_side));
+                config.cb_ps.STRange = GSVector4(0.0f, 0.0f, float(source_side), float(source_side));
+                backend.RenderHW(config); outputs.push_back(read(backend, target.get()));
+                compare("region_integer_load_bounds", outputs.back(), std::vector<u32>(side * side,
+                    u < 64 && v < 64 ? 0xa0804020 : 0));
+            }
+            // Channel fetches use framebuffer coordinates, exercising both
+            // raw color and raw depth helpers with an independent pixel box.
+            for (unsigned format : {1u, 2u, 3u}) for (int offset : {-2, 0, 2}) {
+                std::unique_ptr<GSTexture> source(format == 3 ?
+                    backend.CreateTexture(source_side, source_side, 1, GSTexture::Format::Color) :
+                    backend.CreateDepthStencil(source_side, source_side));
+                if (format == 3) require(source->Update(source->GetRect(), color_data.data(), source_side * 4), "upload raw-color boundary source");
+                else backend.ClearDepth(source.get(), float(0x12345600) * 0x1p-32f);
+                auto vertices = triangle(0x80808080);
+                auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+                config.tex = source.get(); config.vs.tme = 1;
+                config.ps.depth_fmt = format; config.ps.channel = 6; config.ps.tfx = config.ps.tcc = 1;
+                config.cb_ps.ChannelShuffle = GSVector4i(0, 0, 255, 0);
+                config.cb_ps.ChannelShuffleOffset = GSVector2(float(offset), float(offset));
+                backend.RenderHW(config); outputs.push_back(read(backend, target.get()));
+                std::vector<u32> expected(side * side);
+                const u32 value = format == 3 ? 0x40404040 : 0x56565656;
+                const unsigned extent = unsigned(int(source_side) - offset);
+                for (unsigned y = 0; y < extent; y++)
+                    for (unsigned x = 0; x < extent; x++) expected[y * side + x] = value;
+                compare("raw_channel_integer_load_bounds", outputs.back(), expected);
+            }
+            // Distinct rows/columns distinguish per-axis lower saturation
+            // from an incorrect unconditional read of the first texel.
+            const auto texel = [](unsigned x, unsigned y) {
+                return 0x80000000u | (x + 1) | ((y + 3) << 8) | ((x + y + 5) << 16);
+            };
+            std::vector<u32> spatial(source_side * source_side);
+            for (unsigned y = 0; y < source_side; y++) for (unsigned x = 0; x < source_side; x++)
+                spatial[y * source_side + x] = texel(x, y);
+            require(color->Update(color->GetRect(), spatial.data(), source_side * 4), "upload lower-bound spatial pattern");
+            for (auto [x, y] : {std::pair{-1, -1}, {-1, 2}, {2, -1}, {-1, 4}, {4, -1}}) {
+                auto vertices = triangle(0x80808080);
+                auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+                config.tex = color.get(); config.vs.tme = 1;
+                config.ps.depth_fmt = 3; config.ps.tfx = config.ps.tcc = 1;
+                config.cb_vs.texture_scale = GSVector2(1.0f / 64);
+                config.cb_ps.WH = GSVector4(4.0f); config.cb_ps.ScaleFactor.x = float(scale) / 16;
+                for (auto& vertex : vertices) {
+                    vertex.RGBAQ.Q = 1.0f;
+                    vertex.ST.S = float(x) / 4; vertex.ST.T = float(y) / 4;
+                }
+                backend.RenderHW(config); outputs.push_back(read(backend, target.get()));
+                const u32 expected = x < 4 && y < 4 ? texel(std::max(x, 0) * scale, std::max(y, 0) * scale) : 0;
+                compare("depth_color_lower_bound_saturation", outputs.back(), std::vector<u32>(side * side, expected));
+                // The same addresses via REGION_RECT also cover its callsite.
+                for (auto& vertex : vertices) vertex.UV = 0;
+                config.vs.fst = config.ps.fst = config.ps.region_rect = config.ps.wms = config.ps.wmt = 1;
+                config.ps.depth_fmt = 0; config.cb_vs.texture_scale = GSVector2(1.0f / 64);
+                config.cb_ps.WH = GSVector4(4.0f, 4.0f, float(source_side), float(source_side));
+                config.cb_ps.STRange = GSVector4(float(x * int(scale)), float(y * int(scale)), float(source_side), float(source_side));
+                backend.RenderHW(config); outputs.push_back(read(backend, target.get()));
+                compare("region_lower_bound_saturation", outputs.back(), std::vector<u32>(side * side, expected));
+            }
+            // Framebuffer fetch is independent of source texture dimensions.
+            // The integer-load guard must not reject this branch.
+            backend.ClearRenderTarget(target.get(), 0x805070a0);
+            auto vertices = triangle(0x80808080);
+            for (auto& vertex : vertices) vertex.UV = 0xffffffff;
+            auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+            config.tex = color.get(); config.vs.tme = config.vs.fst = config.ps.fst = 1;
+            config.ps.depth_fmt = 3; config.ps.tex_is_fb = config.ps.tfx = config.ps.tcc = 1;
+            backend.RenderHW(config); outputs.push_back(read(backend, target.get()));
+            compare("framebuffer_fetch_bypasses_texture_load_bounds", outputs.back(), std::vector<u32>(side * side, 0x805070a0));
+        }
         // Same shader selectors, alternating the source resource class. This
         // must remain valid even when a pipeline already exists in the cache.
         for (unsigned step = 0; step < 5; step++) {

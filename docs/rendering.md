@@ -25,6 +25,28 @@ igualdade de comandos não elimina diferenças de pixels restantes nem certifica
 FPS/áudio. Os replays não exercitam retorno FIFO; a fixture sintética faz
 readbacks reais de cor/profundidade. [Evidência C37](evidence/gs-wgpu-apple-depth.json).
 
+## Leituras inteiras no GS/wgpu
+
+C38 torna explícito o endereço das leituras inteiras de texel. Depois das
+regras de wrap/região do GS, cada eixo negativo satura em zero; quando algum
+eixo alcança ou ultrapassa a dimensão real do mip 0, o resultado é zero.
+A regra reproduz os caminhos Metal comparados no M4. Amostragem filtrada,
+conversões de profundidade/cor e os ramos de framebuffer fetch permanecem
+nos shaders reutilizados.
+
+O [contrato WebGPU](https://www.w3.org/TR/2026/CRD-WGSL-20261106/#textureload)
+permite que um endereço inválido retorne dados de um texel válido. No backend
+[Metal do wgpu 29.0.1](https://github.com/gfx-rs/wgpu/blob/v29.0.1/wgpu-hal/src/metal/device.rs),
+`image_load` usa `Restrict` com os checks habilitados. Depender desse retorno
+implícito alterava uma leitura de profundidade na borda; a diferença depois
+entrava no alfa e na composição RGB. O preparo Rust adapta os quatro pontos
+de leitura com preimages e hashes exatos, sem editar a fonte upstream.
+
+As fixtures comparam valores próprios, limites superiores, saturação por eixo,
+regiões/canais, profundidade nativa/R32F e bypass de framebuffer fetch com o
+Metal original. A cobertura finita não certifica todos os casts, overflows,
+efeitos ou backends. [Evidência C38](evidence/gs-wgpu-integer-loads.json).
+
 ## AA1 e interpolação
 
 AA1 calcula cobertura de linhas e bordas de triângulos. A cobertura usa

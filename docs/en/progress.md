@@ -14,9 +14,10 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Hardware GS proof | PCSX2 2.8.2 without guest CPU: 184,320 pixel comparisons, native/physical readback and freeze/defrost; no game or FPS measurement |
 | GS + AOT proof | Fixtures: 65,319 checks per scale at 1×/2×/4×; continuous/resumed replay with identical entire state. Owner observed GoW II at 2×/4×; window-transition audio cut and correction performance remain open |
 | GS + wgpu assessment | 39 synthetic cases/60,672 pixels checked on M4: GS pipelines, texture, blending, ordered feedback, copy-based DATE and depth; three controls detect a frozen copy. Complete backend, variants, scenes and FPS pending |
-| GS + wgpu device | 5,855 cases/11,902,820 checks without failures at 1×/2×/4×: includes Apple depth and variable-Z AA1. Four depth controls detected; strict controls retain 18 HW/SW point and 166,782 Metal-clear differences |
+| GS + wgpu device | 6,467 cases/12,999,980 checks without failures at 1×/2×/4×: Apple depth, AA1 and integer-load boundaries. Six C38 controls detected; strict controls retain 18 HW/SW point and 166,782 Metal-clear differences |
 | GS + wgpu AOT | GoW II loads Rhodes Bathhouse through the existing SDL/audio host. Persistent-pass 2× collection: 2,700 frames without audio underruns or surface errors; unfocused and without human acceptance. Native GS/Metal at 2× was accepted in the segment; integration remains experimental |
-| Apple depth C37 | PCSX2 Metal workaround ported to GLSL before AA1. GoW I/II: own 2× replays with GS input digest agreement against Metal; identical GoW I menu, other pixel differences open. Headless does not certify FPS/audio |
+| Apple depth C37 | PCSX2 Metal workaround ported to GLSL before AA1, selected by adapter identity |
+| Integer loads C38 | Per-axis lower saturation and zero at the upper extent, matching observed Metal behavior. GoW I at 2×: maximum delta drops from 62 to 1 across three compared frames; GoW II retains its three previous frames. GS inputs agree; headless does not certify FPS/audio |
 | GS + wgpu resources | Four shaders prepared in Rust with hashes at each stage; embedded header verified by CMake. Gate repeated without external GLSL files |
 | GS + wgpu build | Rust/CMake entry rebuilds the component from 2,934 original files without patches; helpers extracted with hashes. Requires the pinned developer libraries already available; product AOT integration and games remain open |
 | Source provenance | C34 mechanism/state regressions verified; GoW II at 2× measured 47.9/47.8 FPS with audio failures. Partial controls at 59.8; complete ABBA protocol not satisfied |
@@ -62,6 +63,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 Presentation, uploads, caches and HW passes: [contracts, controls and limits](../evidence/gs-wgpu-host.json).
 Apple depth and per-game replays: [C37](../evidence/gs-wgpu-apple-depth.json).
+Integer loads and current comparison: [C38](../evidence/gs-wgpu-integer-loads.json).
 
 [Per-game matrix](compatibility.md) · [M0–M7 plan](master-plan.md) ·
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).

@@ -1,0 +1,644 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "GPU": "Apple M4",
+    "backend": "wgpu-native 29.0.1.1 / Metal"
+  },
+  "status": "experimental; finite integer-load contract validated; focused 2x window/audio acceptance open",
+  "mechanism": {
+    "credit": "Own API-boundary adaptation of reused PCSX2 Vulkan TFX, using unchanged PCSX2 Metal as the empirical reference; no new guest renderer or game-specific rule.",
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "rule": "After GS wrap/region math, saturate each negative axis to zero; return vec4(0) when any resulting axis is at/past the actual level-zero extent; otherwise perform the original integer texelFetch.",
+    "callsites": [
+      "sample_c REGION_RECT",
+      "fetch_raw_depth",
+      "fetch_raw_color",
+      "fetch_c Texture path"
+    ],
+    "unchanged_paths": [
+      "PS_TEX_IS_FB branches",
+      "filtered sampling",
+      "Palette and RTSampler loads",
+      "GS depth/color conversion formulas",
+      "guest code and CPU/VU timing"
+    ],
+    "preparation": "Seven exact-preimage/intermediate-hash stages; four checked replacements and one shared helper inserted in fragment GLSL. CMake verifies the embedded resource output.",
+    "TFX_sha256": "da4321ed9cbec509544718b87cf141d71df45d98ae6d0a1f10e1021696a612f9",
+    "header_sha256": "4c803091266aa42ee3e57857669c93549a727be3a51e9f099220b769864734c8",
+    "API_scope": "Observed finite Metal coordinate conversions and reads on M4; no universal cast, overflow or backend-equivalence claim.",
+    "primary_sources": [
+      {
+        "url": "https://www.w3.org/TR/2026/CRD-WGSL-20261106/#textureload",
+        "finding": "Invalid logical texel addresses may return an in-bounds texel; the API does not guarantee the GS Metal zero-load behavior for sampled float textures."
+      },
+      {
+        "url": "https://github.com/gfx-rs/wgpu/blob/v29.0.1/wgpu-hal/src/metal/device.rs",
+        "finding": "Metal backend assigns BoundsCheckPolicy::Restrict to image_load when bounds checks are enabled."
+      },
+      {
+        "url": "https://github.com/gfx-rs/wgpu-native/blob/v29.0.1.1/Cargo.toml",
+        "finding": "Installed release source declares wgpu-hal and naga 29.0.1 dependencies."
+      }
+    ],
+    "API_conformance_bug_claimed": false
+  },
+  "own_fixture_coverage": {
+    "added_cases_per_backend": 204,
+    "added_gate_case_outputs": 612,
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "formats": [
+      "native depth",
+      "R32F depth source",
+      "color"
+    ],
+    "addresses": [
+      "first and last valid texel",
+      "upper X/Y/corner and one-past",
+      "maximum 12.4 UV",
+      "negative per-axis and mixed negative/upper outside"
+    ],
+    "paths": [
+      "depth formats 1/2/3",
+      "REGION_RECT",
+      "raw channel depth/color offsets -2/0/2",
+      "nonuniform rows/columns",
+      "framebuffer-fetch bypass"
+    ],
+    "oracles": "Own expected pixels for each backend, then native Metal vs actual public GS/wgpu device; typed float constants, original Metal resources."
+  },
+  "baseline_upper_boundary_fixture": {
+    "own_cases_per_backend": 120,
+    "candidate_oracle_failed_cases": 90,
+    "native_Metal_oracle_failed_cases": 0,
+    "candidate_pixel_failures": 161280,
+    "finite_upper_bounds_only": true,
+    "gate": {
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 16.664716208993923,
+      "explicit_stop": true,
+      "binary_sha256": "8e024fddbd9629f7de29dfe37b05920ced233469deeae24bac39dc67e22e05c2",
+      "log_sha256": "aaf8a39bbcc9eeda0877529b043992a4a4b6f0d822c583f014e2058c99428436",
+      "cases": 6215,
+      "summary": [
+        12548198,
+        322560,
+        1837,
+        219,
+        132
+      ]
+    }
+  },
+  "component_gate": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": true,
+    "binary_sha256": "18fab027bf2551595b155df59a5c814e04b0d87e35256c8ceba8abe0427caab3",
+    "log_sha256": "894b3788e9e20d73a29085f6777c9c049a936cddf85ed3f3b0072a37ffb5e39c",
+    "cases": 6467,
+    "checks": 12999980,
+    "failures": 0,
+    "draws": 1921,
+    "copies": 222,
+    "pipelines": 138
+  },
+  "input_revision": "897028d171b0e8e50abb8da5c21ac038721a3f64c93c7a4669a1dadaa21ba6f6",
+  "semantic_controls": [
+    {
+      "control": "bounds_no_region",
+      "predeclared_exit": 1,
+      "predeclared_exit_matched": true,
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "93983d20850d53ec16f7ba861d535fe756c15cd1682622698d1914cd9ceca78f",
+        "log_sha256": "9e9b9ad202658ed4f58af5fab02f2c8bb2e7c3eccfa88305a74159401a43bb97",
+        "cases": 6467,
+        "checks": 12999980,
+        "failures": 118272,
+        "draws": 1921,
+        "copies": 222,
+        "pipelines": 138
+      },
+      "mutation": {
+        "before": "return ps2_load_texel(ivec2(uv));",
+        "after": "return texelFetch(Texture, ivec2(uv), 0);",
+        "base_fixture_sha256": "36e6d98962c78d30824de5c79eab01fdbde5e151e9330212c71486046d8d0a07",
+        "output_sha256": "5700c7384c6d897fb139dca5d32959d4e8c50e54acb04bf26ec2b465fb4d3374"
+      },
+      "interpretation": "Deliberate semantic mutation detected; fixture completed normally."
+    },
+    {
+      "control": "bounds_no_raw_depth",
+      "predeclared_exit": 1,
+      "predeclared_exit_matched": true,
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "9d8dd616fbeb56a43b13a05225a6fa9150416a3723a060d8373b5cb33344c404",
+        "log_sha256": "4333f075298a997b6828e83d0e42b2a8b0d4309382fc9fae9a686c9b525fc686",
+        "cases": 6467,
+        "checks": 12999980,
+        "failures": 60384,
+        "draws": 1921,
+        "copies": 222,
+        "pipelines": 138
+      },
+      "mutation": {
+        "before": "vec4 col = ps2_load_texel(xy);",
+        "after": "vec4 col = texelFetch(Texture, xy, 0);",
+        "base_fixture_sha256": "36e6d98962c78d30824de5c79eab01fdbde5e151e9330212c71486046d8d0a07",
+        "output_sha256": "a62499211593db188dcc5b137cc41647c773bd1a914d423dcdfb8191e7efafb1"
+      },
+      "interpretation": "Deliberate semantic mutation detected; fixture completed normally."
+    },
+    {
+      "control": "bounds_no_raw_color",
+      "predeclared_exit": 1,
+      "predeclared_exit_matched": true,
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "2c350cc7b58e44a9c9ffe6dcbfb1b40a7a0d45158ac964dc2e2fb7d81f99b1aa",
+        "log_sha256": "0ef8272da27d0e3f8ca7b94827279da437bbe32ded658cc359c13f5cdb46a6b8",
+        "cases": 6467,
+        "checks": 12999980,
+        "failures": 30192,
+        "draws": 1921,
+        "copies": 222,
+        "pipelines": 138
+      },
+      "mutation": {
+        "before": "return ps2_load_texel(xy);",
+        "after": "return texelFetch(Texture, xy, 0);",
+        "base_fixture_sha256": "36e6d98962c78d30824de5c79eab01fdbde5e151e9330212c71486046d8d0a07",
+        "output_sha256": "12b22172faa1d4c8f767788c4f08baa00af054a172378ba43798ab09a0474303"
+      },
+      "interpretation": "Deliberate semantic mutation detected; fixture completed normally."
+    },
+    {
+      "control": "bounds_no_depth_color",
+      "predeclared_exit": 1,
+      "predeclared_exit_matched": true,
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "928e0fe15738bd50672c0717099ea4706ba58bc41feb33cf339e92b2752160db",
+        "log_sha256": "a3da83eb1dc7701dd9ea1a5d075022c1eb28befedfc7fee2b603c6e896f3dfef",
+        "cases": 6467,
+        "checks": 12999980,
+        "failures": 376320,
+        "draws": 1921,
+        "copies": 222,
+        "pipelines": 138
+      },
+      "mutation": {
+        "before": "return ps2_load_texel(uv);",
+        "after": "return texelFetch(Texture, uv, 0);",
+        "base_fixture_sha256": "36e6d98962c78d30824de5c79eab01fdbde5e151e9330212c71486046d8d0a07",
+        "output_sha256": "088f29609abdfcc3a8aa1c7519c158f97214d1bc2e863b06ef3e433a815af951"
+      },
+      "interpretation": "Deliberate semantic mutation detected; fixture completed normally."
+    },
+    {
+      "control": "bounds_lower_zero",
+      "predeclared_exit": 1,
+      "predeclared_exit_matched": true,
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "850ef5b8faa1e379dc5b016dc46ff325517d1b9ccc0d427cf43b00e88e91d22e",
+        "log_sha256": "856d97fba526803aa57d369f70c865bb5ccfed839b527172146a763a53aed233",
+        "cases": 6467,
+        "checks": 12999980,
+        "failures": 64902,
+        "draws": 1921,
+        "copies": 222,
+        "pipelines": 138
+      },
+      "mutation": {
+        "before": "\txy = max(xy, ivec2(0));",
+        "after": "\tif (any(lessThan(xy, ivec2(0)))) return vec4(0.0f);",
+        "base_fixture_sha256": "36e6d98962c78d30824de5c79eab01fdbde5e151e9330212c71486046d8d0a07",
+        "output_sha256": "2e7d3d9cf19cfa5808e0e514dfe35295d34ba88c795f8864a4ca510c9c44e46d"
+      },
+      "interpretation": "Deliberate semantic mutation detected; fixture completed normally."
+    },
+    {
+      "control": "bounds_no_lower_clamp",
+      "predeclared_exit": 0,
+      "predeclared_exit_matched": false,
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "77ffa34896eea317e33e4a6b3251ffdf87d788033b4cdefb1f32915eda6b6c55",
+        "log_sha256": "cb32f7afa31a4a9208dc518af32bc263a35b659a8260d3751582675556d18a45",
+        "cases": 6467,
+        "checks": 12999980,
+        "failures": 64512,
+        "draws": 1921,
+        "copies": 222,
+        "pipelines": 138
+      },
+      "mutation": {
+        "before": "\txy = max(xy, ivec2(0));",
+        "after": "",
+        "base_fixture_sha256": "36e6d98962c78d30824de5c79eab01fdbde5e151e9330212c71486046d8d0a07",
+        "output_sha256": "5e196bf7974f4d2663c2f9f133242bd496d90de3c227011660b59c0ee4f12bea"
+      },
+      "interpretation": "Pure lower-clamp omission is detected by patterned negative-coordinate fixtures; initial expectation of equivalence was rejected."
+    }
+  ],
+  "rejected_lower_policy": {
+    "hypothesis": "Zero for every signed negative address would match the Metal reference.",
+    "result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "explicit_stop": true,
+      "binary_sha256": "4ba10a202ae1da920b1303cd6b1b5b8f7d6f6f01634b96c89c95a24554086390",
+      "log_sha256": "c1f684a4c2dc07cdcc1345599bb5cf33695d5890b19df2eb5834dd0ce07464c8",
+      "cases": 6386,
+      "checks": 12854774,
+      "failures": 11142,
+      "draws": 1894,
+      "copies": 222,
+      "pipelines": 137
+    },
+    "resolution": "Rejected before publication. Metal saturates negative axes in the compared paths; final helper includes per-axis lower saturation, verified by nonuniform patterns and two lower-policy controls.",
+    "wrapper_expectation_error": "The pure lower-clamp-omission control was initially expected to be equivalent. Its completed 64,512 failures reject that expectation. Raw predeclared result is preserved; no rerun to change the outcome."
+  },
+  "diagnostic_chain": {
+    "baseline_frame": 3000,
+    "location": "GoW I last two physical columns, x=1022/1023 at 2x",
+    "observations": [
+      "Difference already exists in original GS GetOutput(0), before merge and snapshot composition.",
+      "At draw 217610 the 1024x836 depth input is identical, but the load extends past its width: native Metal returns zero, wgpu redirects to a valid texel.",
+      "The 128x832 scratch output differs at column 127; reinterpretation at 217612 changes alpha, 217613 spreads it, and destination-alpha blending at 217615 exposes RGB differences."
+    ],
+    "diagnostic_capture_invariance": "Original GS color/alpha/texture diagnostic captures preserved all three final snapshots and ordered GS input digests in both routes.",
+    "raw_game_data_published": false
+  },
+  "own_game_replays": [
+    {
+      "game": "gow1",
+      "scale": 2,
+      "candidate": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 3000,
+        "frame_limit_reached": true,
+        "runner_sha256": "be16c0b12e233c7d4dfc887ad95f764044602513ca07d9030bd7f0c406bd1be5",
+        "log_sha256": "5172cc686e9d71bc04ec753a030dcea54bc4583bab70d532e277bc447f296749",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2
+      },
+      "native_Metal_control": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 3000,
+        "frame_limit_reached": true,
+        "runner_sha256": "43936f98d5db0cb46351916b73bf4b55e714cba16c6716362ebfa170e6809225",
+        "log_sha256": "dc9470542e3d6b411b32fd4e40a636f8c214dce0505a991d016a355cfd00848c",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2
+      },
+      "ordered_GS_input_digest_equal": true,
+      "digests": {
+        "commands_sha256": "3f563e9962f7a8328d7a4704f81f0019c478b72aa3c2ee4c0e230e17e7d59e21",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": 6455797,
+        "payload_bytes": 7536513568,
+        "frames": 3000
+      },
+      "FIFO_return_exercised": false,
+      "FIFO_scope": "Return digest equals the empty PS2Reloaded.GS.readbacks.v1 domain; equality does not validate game FIFO returns.",
+      "pixel_comparison": [
+        {
+          "frame_file": "frame_01000.ppm",
+          "dimensions": [
+            1024,
+            896
+          ],
+          "different_pixels": 0,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 0,
+          "mean_abs_channel_delta": 0.0,
+          "gt1_bbox": null,
+          "candidate_sha256": "2543dc845cb183e84829993b8d91f89ab3c22fea4388d837844b3f04b2e17a21",
+          "reference_sha256": "2543dc845cb183e84829993b8d91f89ab3c22fea4388d837844b3f04b2e17a21"
+        },
+        {
+          "frame_file": "frame_02000.ppm",
+          "dimensions": [
+            1024,
+            896
+          ],
+          "different_pixels": 368,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 1,
+          "mean_abs_channel_delta": 0.00015876406715029762,
+          "gt1_bbox": null,
+          "candidate_sha256": "059b1b153cf08305a2d49d9b913f44e48016bdd2940d4beba5496c1446f4867e",
+          "reference_sha256": "f43977373bfc700e93582343c29982ad2a5be62aeb6fda17828eff0321a44806"
+        },
+        {
+          "frame_file": "frame_03000.ppm",
+          "dimensions": [
+            1024,
+            896
+          ],
+          "different_pixels": 28223,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 1,
+          "mean_abs_channel_delta": 0.01039305187406994,
+          "gt1_bbox": null,
+          "candidate_sha256": "89d52487a31b3a226732580801b909b31bb3de2e52495327ec9622b9354a34aa",
+          "reference_sha256": "2239edbf9473b7af6f420c5d53ef98ce5b3a98377e774228792c1b748f27517e"
+        }
+      ],
+      "GoW_II_C37_candidate_snapshots_preserved": null
+    },
+    {
+      "game": "gow2",
+      "scale": 2,
+      "candidate": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 2700,
+        "frame_limit_reached": true,
+        "runner_sha256": "c42662ed9c570244a78c0313ec59160383651f63fa7890ba7c7e3bb57ddb5e70",
+        "log_sha256": "9736120d4e3a5f9488505b6ef4ae3319820e785a9fd7e40dd545302de1a5708f",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2
+      },
+      "native_Metal_control": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 2700,
+        "frame_limit_reached": true,
+        "runner_sha256": "56afb6282591296961a9759589c24f40dfc4965bbaa5ebf239df762bb013cc91",
+        "log_sha256": "e0dfe9832eac608c9f16989616116e44d920209ce51ee6182dc3df592d976235",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2
+      },
+      "ordered_GS_input_digest_equal": true,
+      "digests": {
+        "commands_sha256": "db189611f6d4ce2200e06901ac314a17bdb7c58ec0a842d19026b330b88be3be",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": 9054689,
+        "payload_bytes": 6137106704,
+        "frames": 2700
+      },
+      "FIFO_return_exercised": false,
+      "FIFO_scope": "Return digest equals the empty PS2Reloaded.GS.readbacks.v1 domain; equality does not validate game FIFO returns.",
+      "pixel_comparison": [
+        {
+          "frame_file": "frame_00900.ppm",
+          "dimensions": [
+            1024,
+            896
+          ],
+          "different_pixels": 177503,
+          "delta_gt_1": 2846,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 3,
+          "mean_abs_channel_delta": 0.11242784772600446,
+          "gt1_bbox": [
+            0,
+            86,
+            1023,
+            818
+          ],
+          "candidate_sha256": "7285d2dd6bcd5450b75e09b3d42f9af878be3a858c5bce38fb4e46ae8b0bf115",
+          "reference_sha256": "509f7507f5b34b8a57a726f329a5b33ef97074d896eff38ed876cb92a6c9d60b"
+        },
+        {
+          "frame_file": "frame_01800.ppm",
+          "dimensions": [
+            1024,
+            896
+          ],
+          "different_pixels": 58,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 1,
+          "mean_abs_channel_delta": 4.3233235677083336e-05,
+          "gt1_bbox": null,
+          "candidate_sha256": "ff54c64657324a53445f74cb763c60d4ddc9e9da30671c2ac898531beb57f54a",
+          "reference_sha256": "17012cc6abb05379183eb95cc1a1c925f4862ddc80ea6ef98d4c194b903d2423"
+        },
+        {
+          "frame_file": "frame_02700.ppm",
+          "dimensions": [
+            1024,
+            896
+          ],
+          "different_pixels": 58,
+          "delta_gt_1": 0,
+          "delta_gt_5": 0,
+          "maximum_channel_delta": 1,
+          "mean_abs_channel_delta": 4.3233235677083336e-05,
+          "gt1_bbox": null,
+          "candidate_sha256": "eefc0a73f6ebd766202ff451335ec9d117758e51856ab604a92ad40acc7617d1",
+          "reference_sha256": "ae76ee35923766a31156a46d89db5e1c2c4d7a4568437ad13b23aed339996c95"
+        }
+      ],
+      "GoW_II_C37_candidate_snapshots_preserved": true
+    }
+  ],
+  "integrity": {
+    "audited_inputs": 24,
+    "input_revision": "897028d171b0e8e50abb8da5c21ac038721a3f64c93c7a4669a1dadaa21ba6f6",
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+      "verified_now": true
+    },
+    "gow1_EE_VU_shared_headers_verified": 12,
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "kind": "runner",
+        "sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "card",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "runner",
+        "sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "card",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "aot",
+        "sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "aot",
+        "sha256": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+        "verified_now": true
+      }
+    ],
+    "GS_library_sha256": "a714edbd44413360f6c027b72e0b5afe555f05327c253938e7a6be636cd52b73",
+    "runtime_archive_sha256": "917827e63546c48e1c6b72cd90354a9a1cc5fb33a3d6b1b823bd45239235db69",
+    "wgpu_files_verified": 3,
+    "linked_libraries_verified": 6,
+    "original_source_changed": false,
+    "component_checks_sha256": "18fab027bf2551595b155df59a5c814e04b0d87e35256c8ceba8abe0427caab3"
+  },
+  "strict_controls": [
+    {
+      "flag": "sw-points",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "18fab027bf2551595b155df59a5c814e04b0d87e35256c8ceba8abe0427caab3",
+        "log_sha256": "106ab5d1e6bd15b7112ac05d140e38c4cb0d5cd319ede16b5066c66453e8342a",
+        "cases": 6468,
+        "checks": 13004077,
+        "failures": 18,
+        "draws": 1921,
+        "copies": 222,
+        "pipelines": 138
+      },
+      "interpretation": "Known strict mismatch retained, not a passing renderer-conformance result."
+    },
+    {
+      "flag": "metal-colclip-clear",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "explicit_stop": true,
+        "binary_sha256": "18fab027bf2551595b155df59a5c814e04b0d87e35256c8ceba8abe0427caab3",
+        "log_sha256": "81da19b85ad47cb92923c3953e0c19d7c356f70420cb2c3918fbe1a61ce5287f",
+        "cases": 6449,
+        "checks": 12967706,
+        "failures": 166782,
+        "draws": 1921,
+        "copies": 222,
+        "pipelines": 138
+      },
+      "interpretation": "Known strict mismatch retained, not a passing renderer-conformance result."
+    }
+  ],
+  "limitations": [
+    "Current product runners remain unchanged. The versioned experimental component is linked by private test hosts; own AOT/card copies are per game.",
+    "Six snapshots are a finite comparison. GoW I retains channel differences of at most one; GoW II earlier frame retains delta up to three.",
+    "Frame-capped headless replays do not measure focused FPS, listening, window transitions or extended AV sync.",
+    "No new real-game 4x run. Focused 2x acceptance precedes 4x; the user could not watch the last requested window.",
+    "Game FIFO return path is unexercised; own GS fixtures cover actual color/depth readbacks separately.",
+    "HW/SW point and native Metal ColorClip-clear strict discrepancies remain visible.",
+    "Other GPUs, Windows/Linux execution, distribution notarization and physical replacement-controller validation remain open."
+  ],
+  "code_review": {
+    "reviewer": "independent existing project agent",
+    "code_and_docs": "Approved helper, 24 audited inputs, fixture/control receipts, primary sources, game digests and PT/EN claims; no pending P1/P2.",
+    "review_contribution": "Negative-coordinate cases and a nonuniform pattern exposed the initial incorrect lower-zero policy before publication.",
+    "final_check_receipts": "Approved for commit/PR. All four final gates, log hashes, 3x fresh GPU scope and byte-identical preservation of historical 1-8x evidence verified; no pending P1/P2. Focused 2x fluency/audio acceptance remains open."
+  },
+  "validation": {
+    "project_check": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "f3acf024a7c4083001af1fb4af4ac84320f98cd38b44bfc10c49ba8cef1e48cd"
+    },
+    "native_check": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "c362bca2e4280410bf8438bda3380f2a62bba30cfe046f0e1e951857ba00c855"
+    },
+    "GPU_smoke": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "004b820bc1b5f1de4436101342f083a14f29f8ff10402b87e1d944ffd80d0a57"
+    },
+    "new_native_smoke_receipts": {
+      "CPU_sha256": "f9ba5031d5f4438b2fcf75ce1a7d63dd779b677a780305cda094f677f32ab3b3",
+      "GPU_sha256": "9ef76d736fcda94a10ee77a1ec21f783c9b24918d6f2f846dd0353b8c367e373",
+      "storage": "Private evidence; earlier published broader 1-8x synthetic evidence is retained with its original scope."
+    },
+    "repository_check": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "ea8e74d756dfcd886f74f503537ca27851331dcc93efbb4edffb832dbee3667e"
+    }
+  },
+  "sdk_template_baseline": {
+    "errors": 6,
+    "warnings": 2,
+    "waivers": 0,
+    "baseline_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "candidate_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "output_identical": true,
+    "conformance_claimed": false,
+    "scope": "Pinned SDK Win32/GUI/release-template checks retain the same baseline; native CLI project/integration checks are separate. No new waiver."
+  }
+}
