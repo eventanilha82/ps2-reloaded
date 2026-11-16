@@ -238,6 +238,12 @@ encoder; copies, clears and RT/DS changes end the pass, preserving order and
 depth contents. These device adaptations preserve shaders, clocks and guest
 logic. [Integration controls and limits](../evidence/gs-wgpu-host.json).
 
+The device reuses samplers within a finite domain and returns temporary feedback
+textures to the existing GS pool. Keys preserve documented filter/address
+defaults; pending commands retain their resources after cache clearing.
+Reduced creation counts retain separate FPS/audio acceptance.
+[Contract and controls](rendering.md#resource-reuse-in-gswgpu).
+
 ## C36 — Draft for PCSX2
 
 Target: ColorClip clear in the [pinned GS/Metal revision](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm#L2433).

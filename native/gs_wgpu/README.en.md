@@ -227,6 +227,12 @@ divergence. The candidate still exercises its deferred clear and integer
 oracles. `--strict-metal-colclip-clear` retains the unnormalized Metal path
 and fails. [C36: cause and limits](../../docs/en/CONTRIBUTIONS.md#c36--draft-for-pcsx2).
 
+Samplers use a cache of up to 64 combinations normalized by the pinned API's
+defaults. Temporary RT/DS snapshots reuse the original GS pool; copies and
+barriers preserve read/overwrite order. Counters distinguish resource creation
+from passes and submissions.
+[Contract, controls and limits](../../docs/en/rendering.md#resource-reuse-in-gswgpu).
+
 The implementation is partial and rejects missing operations explicitly.
 EXTBUF/YUV and several converters have code but have not received acceptance.
 Comparisons cover a finite Metal/M4 subset. The private AOT integration

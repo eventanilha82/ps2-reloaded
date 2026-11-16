@@ -9,7 +9,7 @@
     "AOT_game_control": "Private copy switches device construction/flush/wait between original Metal and wgpu. Both arms retain the same AotSession codec2, configuration, AOT and host. No new guest CPU or renderer.",
     "full_PCSX2_app_state_handling_tested": false,
     "synthetic_Metal_reference": "Direct GS Freeze/Defrost and typed size-history vector, independent of the AotSession envelope/parser. No supersampled textures are serialized.",
-    "product_change": "Only native/gs_wgpu/tests/aot_session.cpp changes. Runtime/shaders, guest logic, clocks and normal game builds are unchanged."
+    "product_change": "The reference-alignment increment changed only native/gs_wgpu/tests/aot_session.cpp plus documentation. Later device resource reuse has separate evidence."
   },
   "first_GoW_II_frame_1x": {
     "checkpoint_frame": 2000,
@@ -797,5 +797,9 @@
     "2x restore samples cover only five selected frames. A separate visible2x session was rejected by the owner for stutter/choppy audio, with23 underruns; it supplies no performance acceptance. No new real-game4x run.",
     "GPU target pixels/interlace/partial-primitive history and general snapshot acceptance remain open.",
     "No full campaign, physical replacement-controller, Apple Developer identity or Windows/Linux game execution acceptance."
-  ]
+  ],
+  "revision_context": {
+    "reference_alignment_main": "d28f6fd70ef3cea1c8b2da62157b0b6241b42ba1",
+    "subsequent_resource_optimization_evidence": "gs-resource-reuse.json"
+  }
 }

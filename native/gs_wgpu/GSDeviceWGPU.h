@@ -94,7 +94,7 @@ public:
     void ConvertToIndexedTexture(GSTexture*, float, u32, u32, u32, u32, GSTexture*, u32, u32) override { Unsupported("indexed conversion"); }
     void FilteredDownsampleTexture(GSTexture*, GSTexture*, u32, const GSVector2i&, const GSVector4&) override { Unsupported("filtered downsample"); }
     void RenderHW(GSHWDrawConfig& config) override;
-    void ClearSamplerCache() override {}
+    void ClearSamplerCache() override;
 
     WGPUCommandEncoder Encoder();
     void Flush();
@@ -108,6 +108,7 @@ public:
     u64 draw_calls = 0, feedback_copies = 0, pipeline_creations = 0;
     u64 vertex_shader_creations = 0, fragment_shader_creations = 0;
     u64 hardware_passes = 0;
+    u64 texture_creations = 0, sampler_creations = 0;
     u64 expansion_draws[6]{}, aa1_draws[4]{};
     u64 conversion_draws[unsigned(ShaderConvert::Count)]{};
     u64 presented_frames = 0;
@@ -125,6 +126,8 @@ protected:
 private:
     RenderAPI render_api;
     WGPURenderPipeline Pipeline(const GSHWDrawConfig& config);
+    WGPUSampler Sampler(const WGPUSamplerDescriptor& descriptor);
+    std::array<WGPUSampler, 64> sampler_cache{};
     WGPURenderPassEncoder BeginHWPass(WGPUTextureView color, WGPUTextureView depth);
     void EndHWPass();
     void DrawDisplayQuad(GSTexture*, const GSVector4&, GSTexture*, const GSVector4&,
