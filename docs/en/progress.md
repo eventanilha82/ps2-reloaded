@@ -19,13 +19,14 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Apple depth C37 | PCSX2 Metal workaround ported to GLSL before AA1, selected by adapter identity |
 | Integer loads C38 | Per-axis lower saturation and zero at the upper extent, matching observed Metal behavior. GoW I at 2×: maximum delta drops from 62 to 1 across three compared frames; GoW II retains its three previous frames. GS inputs agree; headless does not certify FPS/audio |
 | Depth regions C39 | 348 outputs per backend verify f32 bits, padding, guards and pending clears. The API receives the complete source; the region is selected in the GPU buffer |
-| GS/AOT session C41 | Public ownership/GIF/FIFO/state boundary: 643 cases without failures and 57 2× captures retained. GoW II checkpoint resumes at 1×/2×; GoW I 1× retains a graphics-restore failure (delta17), also reproduced with direct Metal. Product/window/audio remain open |
-| RTA clear C43 | Clear quantization aligned with TFX writes through one hash-verified GS source override. Full alpha domain in 1×/2×/4×; 1× history checked. Upscaled histories and GoW I restore remain open |
-| GS/AOT build C42 | Rust/CMake compiles runtime/host with both games' existing AOT; audited staging, exported GS graph and separate cache. 57 2× captures retained; changed-header control prevents inconsistent build installation. Adoption, focused FPS/audio and GoW I restore open |
+| GS/AOT session C41 | Public ownership/GIF/FIFO/state boundary and 57 retained 2× captures. Pending FIFO reads refused; C44 handles target-size history. General state, product/window/audio open |
+| RTA clear C43 | Clear quantization aligned with TFX writes. Full alpha domain in 1×/2×/4×; 1× history checked. Upscaled histories remain open |
+| GS history C44 | New snapshots retain dimensions/MRU/age. GoW I 1×: 107 resumed captures and final GS state equal; GoW II: final GS equal, first frame delta 1. Old formats readable; general state open |
+| GS/AOT build C42 | Rust/CMake compiles runtime/host with both games’ existing AOT; audited staging, exported GS graph and separate cache. 57 2× captures retained; adoption, complete state and focused FPS/audio open |
 | AA1 coordinates C40 | 6,920 own cases at 2×; strict RGBA, visibility and Z seed. Same-binary control: 540 differences before, zero with adaptation, 540 on reversion; only coordinate conversion changes |
 | GS/wgpu scenes | 30 GoW I and 27 GoW II samples at 2×, with equal GS input digests. C40 lowers GoW I maximum delta from 35 to 2; GoW II retains all 27 captures and maximum delta 3. Residual differences, FPS/audio and broader coverage remain open |
 | GS + wgpu resources | Four shaders prepared in Rust with hashes at each stage; embedded header verified by CMake. Gate repeated without external GLSL files |
-| GS + wgpu build | Rust/CMake entry rebuilds the component from 2,934 original files without patches; helpers extracted with hashes. Exports targets for C42; pinned prerequisites must already be available and the normal path remains separate |
+| GS + wgpu build | Rust checks 2,934 intact originals and a consistent active tree with two adaptations. Sources/includes/PCH verified before/after build; exports targets for the C42 runner |
 | Source provenance | C34 mechanism/state regressions verified; GoW II at 2× measured 47.9/47.8 FPS with audio failures. Partial controls at 59.8; complete ABBA protocol not satisfied |
 | Internal resolution | 1–8× selection and 4096×3584 captures verified; C34 handles eligible rendered-source bilinear. >1× remains experimental, with POINT/STQ identity, effects and sustained FPS open |
 | EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |
@@ -74,6 +75,7 @@ Depth regions and expanded coverage: [C39](../evidence/gs-wgpu-depth-regions.jso
 AA1 coordinates and current scenes: [C40](../evidence/gs-wgpu-aa1-coordinates.json).
 Session/state boundary: [C41](../evidence/gs-wgpu-aot-session.json).
 Host AOT build and integrity: [C42](../evidence/gs-wgpu-aot-build.json).
+Target-size history and restore: [C44](../evidence/gs-target-history.json).
 
 [Per-game matrix](compatibility.md) · [M0–M7 plan](master-plan.md) ·
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).

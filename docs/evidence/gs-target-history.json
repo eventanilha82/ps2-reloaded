@@ -1,0 +1,846 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": "macOS ARM64 / Apple M4",
+  "status": "Target-size history retained in experimental snapshots; scoped GoW I 1x replay corrected. Complete state, upscaled histories and focused FPS/audio remain open.",
+  "mechanism": {
+    "upstream_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "existing_data": "GSTextureCache::m_target_heights; BP/BW/PSM key, native dimensions, MRU order and expiry age",
+    "API": "Const export without GetTargetSize side effects; reverse import preserves MRU and age after Defrost clears caches.",
+    "cache_policy_or_class_layout_changed": false,
+    "game_specific_rule": false,
+    "GS_envelope_write": 2,
+    "GS_envelope_reads": [
+      1,
+      2
+    ],
+    "experimental_machine_write": 11,
+    "experimental_machine_reads": [
+      10,
+      11
+    ],
+    "normal_machine_format": 7,
+    "records": {
+      "limit": 65534,
+      "bytes_per_record": 16,
+      "encoding": "little endian key,width,height,age; explicit fields, no struct padding",
+      "validation": "exact length, reserved key bits, unique keys, dimensions0..16384, age0..120; before state mutation"
+    },
+    "legacy": "Old files load without missing history; old visual limits remain. No invented or game-specific size hints.",
+    "limits": "GPU pixels, interlace history, arbitrary primitive boundaries and full-machine failure atomicity are not promised."
+  },
+  "publication_scan": {
+    "source_and_evidence_files": 296,
+    "findings": 0,
+    "redacted": true
+  },
+  "source_integrity": {
+    "original_files": 2934,
+    "original_bytes": 129603536,
+    "original_tree_sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+    "active_source_overrides": 2,
+    "adaptations": [
+      "C43 clear in GSRendererHW.cpp",
+      "C44 history export/import in GSTextureCache.h"
+    ],
+    "cache_header_before_sha256": "bfb714014fa30a7711de06f17257c19dde893e028a036c23a9d8be731fa70512",
+    "cache_header_after_sha256": "ac6a6031d1ee281b93729922789ef91f15cb2944ed8ab5ebfbbfaf109bab5ab3",
+    "active_tree_sha256": "452d7e41822d9477980b258ca26bc35891a35e56f5e403249eb88737adb294c8",
+    "staging": "Complete private tree. Sources, quoted sibling includes, PCH and exported consumers share the same headers. Full inventory verified before/after build; unknown changes refused, not silently repaired.",
+    "compile_provenance": {
+      "compiled_entries": 168,
+      "original_tree_in_compile_command": [],
+      "active_tree_source_entries": 153,
+      "active_source_overrides": 2,
+      "active_tree_sha256": "452d7e41822d9477980b258ca26bc35891a35e56f5e403249eb88737adb294c8",
+      "cache_header_sha256": "ac6a6031d1ee281b93729922789ef91f15cb2944ed8ab5ebfbbfaf109bab5ab3"
+    },
+    "guards": {
+      "checks": [
+        {
+          "case": "changed_header",
+          "exit_code": 1,
+          "reaped": true,
+          "timed_out": false,
+          "elapsed": 1.1512495829956606,
+          "log_sha256": "c97f136ca3663008867aabe18cfb8d129b688b967eafb391bded5385b8e848fd",
+          "refusal": "GS source exceeds its pinned size/count"
+        },
+        {
+          "case": "extra_header",
+          "exit_code": 1,
+          "reaped": true,
+          "timed_out": false,
+          "elapsed": 0.5008690840040799,
+          "log_sha256": "c97f136ca3663008867aabe18cfb8d129b688b967eafb391bded5385b8e848fd",
+          "refusal": "GS source exceeds its pinned size/count"
+        },
+        {
+          "case": "symlink_header",
+          "exit_code": 1,
+          "reaped": true,
+          "timed_out": false,
+          "elapsed": 0.45008754200534895,
+          "log_sha256": "983ebde89fce3b57814a042b4f96d3a5b455a35fe71151aa3b820c7d6a2d2fc6",
+          "refusal": "GS source contains a symlink"
+        }
+      ],
+      "adapted_header_restored": true,
+      "installed_component_unchanged": true,
+      "original_source_mutated": false
+    },
+    "same_size_header_guard": {
+      "checks": [
+        {
+          "case": "changed_header",
+          "exit_code": 1,
+          "reaped": true,
+          "timed_out": false,
+          "elapsed": 0.4965421659871936,
+          "log_sha256": "753e9b39271718efa8cfdfee80e588f4b997a1f95f195b7aa9c0f101780494b6",
+          "refusal": "GS active tree changed; inspect it before reuse"
+        }
+      ],
+      "adapted_header_restored": true,
+      "installed_component_unchanged": true,
+      "original_source_mutated": false
+    }
+  },
+  "synthetic": {
+    "public_session_gate": {
+      "kind": "session",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "elapsed": 25.35862333397381,
+      "explicit_stop": true,
+      "summary": "RESULT session_cases=8490 checks=871375320 failures=0 host_errors=0",
+      "runner_sha256": "ae7193fb44c1a91a80d1346d46ce44fca6249cb39667f1796edc296ea2ee56ad",
+      "log_sha256": "3e7cc3bd0faa65203cc3ff83de6450eb73c2a376b8620196e00cd49b8df4df9a",
+      "visible_window": false,
+      "game_data": false
+    },
+    "actual_drawing": "Own GIF flat three-vertex triangles; no targets before save. Native and physical target dimensions64x65/64x79 match after load. Same-binary history-only omission creates64x64, restoring history reverses it. No ResizeTexture or game data.",
+    "codec": "MRU/order/age, real query side effects,119->120 expiration, duplicate/reserved/invalid/truncated/trailing refusals with unchanged whole session, own format1 pixels and upgrade to2.",
+    "pixel_prototypes": "Not promoted: some showed no sensitivity; others retained unrelated differences after size reseeding. No pixel golden based on those prototypes.",
+    "device_gate": {
+      "kind": "device",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "elapsed": 44.119231207994744,
+      "explicit_stop": true,
+      "summary": "RESULT checks=33220622 failures=0 RenderHW_draws=8859 feedback_copies=222 pipelines=143",
+      "runner_sha256": "ea616ca2155c5a1e3423ba8c96772ed4a25b74b8b23fdc1b9fcc0d9b7943cdcf",
+      "log_sha256": "849635961811551cae49fdac633a2020775832924556f0eae3efa63ea4097084",
+      "visible_window": false,
+      "game_data": false
+    },
+    "strict_upscaled_history": {
+      "kind": "session",
+      "exit_code": 1,
+      "reaped": true,
+      "timed_out": false,
+      "elapsed": 27.197935165982926,
+      "explicit_stop": true,
+      "summary": "RESULT session_cases=8746 checks=871899736 failures=190356 host_errors=0",
+      "runner_sha256": "ae7193fb44c1a91a80d1346d46ce44fca6249cb39667f1796edc296ea2ee56ad",
+      "log_sha256": "5c7ffe100d51ce4432287bc606f3e0bbfb7c8a2b65f96b3bfc019ee6bfd0081c",
+      "visible_window": false,
+      "game_data": false
+    },
+    "strict_upscaled_differences_by_backend": {
+      "wgpu_1x": 0,
+      "Metal_1x": 0,
+      "wgpu_2x": 53544,
+      "Metal_2x": 54288,
+      "wgpu_4x": 40364,
+      "Metal_4x": 42160
+    },
+    "strict_device": {
+      "kind": "device",
+      "exit_code": 1,
+      "reaped": true,
+      "timed_out": false,
+      "elapsed": 40.19264512497466,
+      "explicit_stop": true,
+      "summary": "RESULT checks=33192445 failures=166800 RenderHW_draws=8859 feedback_copies=222 pipelines=143",
+      "runner_sha256": "ea616ca2155c5a1e3423ba8c96772ed4a25b74b8b23fdc1b9fcc0d9b7943cdcf",
+      "log_sha256": "287da7a8b1bd5fd4cb7c9fa29d298fc401049d8d638a97f128e7e9a91103e2c2",
+      "visible_window": false,
+      "game_data": false
+    }
+  },
+  "causal_diagnosis": {
+    "same_binary_hints": {
+      "warm_hints": {
+        "frames": 100,
+        "different_frames_from_continuous": 0,
+        "same_as_original_cold_restore": false,
+        "whole_GS_session_different_bytes_from_continuous": 0,
+        "runner_sha256": "b219d6ad5c9eb95ed4315fd7ef30e17271693f81a79b439508b8c921b55439e7",
+        "explicit_stop_and_reaped": true
+      },
+      "cold_hints_control": {
+        "frames": 100,
+        "different_frames_from_continuous": 100,
+        "same_as_original_cold_restore": true,
+        "whole_GS_session_different_bytes_from_continuous": 939,
+        "runner_sha256": "b219d6ad5c9eb95ed4315fd7ef30e17271693f81a79b439508b8c921b55439e7",
+        "explicit_stop_and_reaped": true
+      }
+    },
+    "observed_dimensions": "First two GoW I draws warm512x418/512x449 versus cold512x416/512x448; changed normalization constants.",
+    "interpretation": "Two warm dimension records suffice for exact100-frame images and native GS state in this segment. The production codec transports the full existing bounded list without hardcoded game values.",
+    "legacy_checkpoint_identity": {
+      "snapshots": [
+        {
+          "machine_version": 10,
+          "GS_format": 1,
+          "GS_bytes": 4195081,
+          "native_bytes": 4194813,
+          "native_sha256": "5075d26fe579f157daf8aab20c361108f034393450082811958a276d91e1c3af",
+          "machine_sha256": "7deb2f3706a062e5e5de8b7b63dd9c63735d0ee83ba9aeeeaa8adb60701662ac"
+        },
+        {
+          "machine_version": 11,
+          "GS_format": 2,
+          "GS_bytes": 4195197,
+          "native_bytes": 4194813,
+          "native_sha256": "5075d26fe579f157daf8aab20c361108f034393450082811958a276d91e1c3af",
+          "machine_sha256": "f6659b26674d38e52cd9d25a935ea644eed83a17ae609f0143b55f6fe3255064"
+        }
+      ],
+      "native_core_identical": true,
+      "metadata_except_format_identical": true
+    }
+  },
+  "automatic_state_replays": [
+    {
+      "game": "GoW I",
+      "scale": 1,
+      "checkpoint_frame": 2200,
+      "stop_frame": 3000,
+      "dense_post_load_frames": 100,
+      "later_sample_period": 100,
+      "sampled_frames": 107,
+      "different_sampled_frames": 0,
+      "maximum_channel_delta": 0,
+      "first_different_frame": null,
+      "final_GS_state_byte_identical": true,
+      "final_GS_state_bytes": [
+        4195197,
+        4195197
+      ],
+      "final_GS_state_sha256": [
+        "4da705e26019d9e9c7024fc3ff1d2fda37a57f109cb7389901b9b7d0a9815954",
+        "4da705e26019d9e9c7024fc3ff1d2fda37a57f109cb7389901b9b7d0a9815954"
+      ],
+      "history_record_counts": [
+        7,
+        7
+      ],
+      "GS_state_regions": [
+        {
+          "name": "metadata",
+          "different_bytes": 0
+        },
+        {
+          "name": "fixed_state",
+          "different_bytes": 0
+        },
+        {
+          "name": "VRAM",
+          "different_bytes": 0
+        },
+        {
+          "name": "GIF_paths_Q",
+          "different_bytes": 0
+        },
+        {
+          "name": "target_history",
+          "different_bytes": 0
+        },
+        {
+          "name": "checksum",
+          "different_bytes": 0
+        }
+      ],
+      "ordered_GS_input_digest_equal": true,
+      "FIFO_return_exercised": false,
+      "FIFO_digest_matches_empty_stream": true,
+      "GS_commands": {
+        "commands_sha256": "d25ad84886d4c87f54509b59f710f08e23efa9034ede409bb93ef23bc0d4b558",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": "3606707",
+        "payload_bytes": "3538714768",
+        "frames": "800"
+      },
+      "previous_baseline_images_compared": 122,
+      "previous_baseline_images_equal": true,
+      "sample_manifest_sha256": "c21e46a33fa0af41baa7241e8bd2b492507f200bc4985b47ac41098cacb871fa",
+      "continuous": {
+        "mode": "baseline",
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "elapsed": 23.777671916992404,
+        "log_sha256": "3551cd250686c4ce22c9b80553b058e0b83fc61e34efaf1262e27fdfcacde091",
+        "runner_sha256": "e3c6b6f6bf9d524d97eb62d42f3f1a45c0e547669ad5d85d4af77c1b236b8c12",
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "original_card_unchanged": true,
+        "GS_errors": false,
+        "captured_frames": 129,
+        "end_GS_snapshot_saved": true,
+        "digest_boundary_set": true,
+        "digest_reset_count": 1,
+        "expected_diagnostic": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "resumed": {
+        "mode": "resumed",
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "elapsed": 12.837591375020565,
+        "log_sha256": "89ba8c5abda8aa11104959717adf2df01ac6e3b4a6c4db643f41a3bb91f60d6e",
+        "runner_sha256": "e3c6b6f6bf9d524d97eb62d42f3f1a45c0e547669ad5d85d4af77c1b236b8c12",
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "original_card_unchanged": true,
+        "GS_errors": false,
+        "captured_frames": 107,
+        "end_GS_snapshot_saved": true,
+        "digest_boundary_set": true,
+        "digest_reset_count": 1,
+        "expected_diagnostic": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      }
+    },
+    {
+      "game": "GoW II",
+      "scale": 1,
+      "checkpoint_frame": 2000,
+      "stop_frame": 2700,
+      "dense_post_load_frames": 100,
+      "later_sample_period": 100,
+      "sampled_frames": 106,
+      "different_sampled_frames": 1,
+      "maximum_channel_delta": 1,
+      "first_different_frame": {
+        "frame": 2001,
+        "dimensions": [
+          512,
+          448
+        ],
+        "byte_identical": false,
+        "different_pixels": 519,
+        "max_delta": 1,
+        "sha256": "19811b18d510b05c383b4ced8dde49ad98a84f19d5ee9c2dc2fea8ae12bc1624"
+      },
+      "final_GS_state_byte_identical": true,
+      "final_GS_state_bytes": [
+        4195277,
+        4195277
+      ],
+      "final_GS_state_sha256": [
+        "99516571f8ca1204d704d48754a7802ad93dbb3de3ec8912b5f27b5572e190a1",
+        "99516571f8ca1204d704d48754a7802ad93dbb3de3ec8912b5f27b5572e190a1"
+      ],
+      "history_record_counts": [
+        12,
+        12
+      ],
+      "GS_state_regions": [
+        {
+          "name": "metadata",
+          "different_bytes": 0
+        },
+        {
+          "name": "fixed_state",
+          "different_bytes": 0
+        },
+        {
+          "name": "VRAM",
+          "different_bytes": 0
+        },
+        {
+          "name": "GIF_paths_Q",
+          "different_bytes": 0
+        },
+        {
+          "name": "target_history",
+          "different_bytes": 0
+        },
+        {
+          "name": "checksum",
+          "different_bytes": 0
+        }
+      ],
+      "ordered_GS_input_digest_equal": true,
+      "FIFO_return_exercised": false,
+      "FIFO_digest_matches_empty_stream": true,
+      "GS_commands": {
+        "commands_sha256": "36c690e6a5eedbe154259cff2fe3e5ea315b546cbc404fa87465ff6b26287f55",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": "3221055",
+        "payload_bytes": "2323778656",
+        "frames": "700"
+      },
+      "previous_baseline_images_compared": 27,
+      "previous_baseline_images_equal": true,
+      "sample_manifest_sha256": "7fee062b99edd76b46a82388e4f4e4456a924b38568315fe95c9c83b286633c4",
+      "continuous": {
+        "mode": "baseline",
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "elapsed": 23.91132674997789,
+        "log_sha256": "e8ba53feacf70029b0f72a717f86886ed6acd1c7d845d6204710dfb842cc014a",
+        "runner_sha256": "f395130d0ae263876a91ade396f414331db14278ff5932df8639dc81a33e4648",
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "original_card_unchanged": true,
+        "GS_errors": false,
+        "captured_frames": 126,
+        "end_GS_snapshot_saved": true,
+        "digest_boundary_set": true,
+        "digest_reset_count": 1,
+        "expected_diagnostic": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "resumed": {
+        "mode": "resumed",
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "elapsed": 10.839354708994506,
+        "log_sha256": "f9f34cf02e58a74fe87da79bd622f3c6ea5120d0efb61746940924f2d4df16f1",
+        "runner_sha256": "f395130d0ae263876a91ade396f414331db14278ff5932df8639dc81a33e4648",
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "original_card_unchanged": true,
+        "GS_errors": false,
+        "captured_frames": 106,
+        "end_GS_snapshot_saved": true,
+        "digest_boundary_set": true,
+        "digest_reset_count": 1,
+        "expected_diagnostic": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      }
+    }
+  ],
+  "legacy_read_control": {
+    "game": "GoW I legacy v10/GS1",
+    "scale": 1,
+    "checkpoint_frame": 2200,
+    "stop_frame": 3000,
+    "dense_post_load_frames": 100,
+    "later_sample_period": 100,
+    "sampled_frames": 107,
+    "different_sampled_frames": 107,
+    "maximum_channel_delta": 17,
+    "first_different_frame": {
+      "frame": 2201,
+      "dimensions": [
+        512,
+        448
+      ],
+      "byte_identical": false,
+      "different_pixels": 437,
+      "max_delta": 1,
+      "sha256": "0b6d71dc0a32530b857dfaa2d9ffbe37aad7a3d283f3dd8992b12604e0e52327"
+    },
+    "final_GS_state_byte_identical": false,
+    "final_GS_state_bytes": [
+      4195197,
+      4195197
+    ],
+    "final_GS_state_sha256": [
+      "4da705e26019d9e9c7024fc3ff1d2fda37a57f109cb7389901b9b7d0a9815954",
+      "f01554790e89db786c08a3a0bfe42970cead90945442d6558293279bb2f1a3c9"
+    ],
+    "history_record_counts": [
+      7,
+      7
+    ],
+    "GS_state_regions": [
+      {
+        "name": "metadata",
+        "different_bytes": 0
+      },
+      {
+        "name": "fixed_state",
+        "different_bytes": 0
+      },
+      {
+        "name": "VRAM",
+        "different_bytes": 1034
+      },
+      {
+        "name": "GIF_paths_Q",
+        "different_bytes": 0
+      },
+      {
+        "name": "target_history",
+        "different_bytes": 1
+      },
+      {
+        "name": "checksum",
+        "different_bytes": 8
+      }
+    ],
+    "ordered_GS_input_digest_equal": true,
+    "FIFO_return_exercised": false,
+    "FIFO_digest_matches_empty_stream": true,
+    "GS_commands": {
+      "commands_sha256": "d25ad84886d4c87f54509b59f710f08e23efa9034ede409bb93ef23bc0d4b558",
+      "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+      "transfers": "3606707",
+      "payload_bytes": "3538714768",
+      "frames": "800"
+    },
+    "previous_baseline_images_compared": 122,
+    "previous_baseline_images_equal": true,
+    "sample_manifest_sha256": "4ed67d7975b27916c7ad6d2150a9d68d507ff02de5249bfd386336f0b9e910de",
+    "continuous": {
+      "mode": "baseline",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "elapsed": 23.777671916992404,
+      "log_sha256": "3551cd250686c4ce22c9b80553b058e0b83fc61e34efaf1262e27fdfcacde091",
+      "runner_sha256": "e3c6b6f6bf9d524d97eb62d42f3f1a45c0e547669ad5d85d4af77c1b236b8c12",
+      "frame_limit_reached": true,
+      "explicit_return": true,
+      "original_card_unchanged": true,
+      "GS_errors": false,
+      "captured_frames": 129,
+      "end_GS_snapshot_saved": true,
+      "digest_boundary_set": true,
+      "digest_reset_count": 1,
+      "expected_diagnostic": true,
+      "visible_window": false,
+      "audio_output_tested": false
+    },
+    "resumed": {
+      "mode": "resumed",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "elapsed": 12.61073862502235,
+      "log_sha256": "e287fefb834b532adbfb038a0ed2a68b102692efd68f44ab9cfdad3ad69e6be8",
+      "runner_sha256": "e3c6b6f6bf9d524d97eb62d42f3f1a45c0e547669ad5d85d4af77c1b236b8c12",
+      "frame_limit_reached": true,
+      "explicit_return": true,
+      "original_card_unchanged": true,
+      "GS_errors": false,
+      "captured_frames": 107,
+      "end_GS_snapshot_saved": true,
+      "digest_boundary_set": true,
+      "digest_reset_count": 1,
+      "expected_diagnostic": true,
+      "visible_window": false,
+      "audio_output_tested": false
+    }
+  },
+  "product_replays": [
+    {
+      "game": "gow1",
+      "scale": 2,
+      "frames": 3000,
+      "samples": 30,
+      "all_images_byte_identical_C43": true,
+      "commands_equal_C43": true,
+      "command_digest": {
+        "commands_sha256": "3f563e9962f7a8328d7a4704f81f0019c478b72aa3c2ee4c0e230e17e7d59e21",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": "6455797",
+        "payload_bytes": "7536513568",
+        "frames": "3000"
+      },
+      "result": {
+        "game": "gow1",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 3000,
+        "scale": 2,
+        "trace_commands": true,
+        "binary_sha256": "403aa39d9be58007d18a4d4b6ef129efbbdcbab7746d78292865567a21d11621",
+        "log_sha256": "2cb4023a2ccfd8cf8d68cdffbc2e69094936a55ab27ea4d8191949df9c3a79d7",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "elapsed": 22.60493270799634
+      },
+      "FIFO_return_exercised": false
+    },
+    {
+      "game": "gow2",
+      "scale": 2,
+      "frames": 2700,
+      "samples": 27,
+      "all_images_byte_identical_C43": true,
+      "commands_equal_C43": true,
+      "command_digest": {
+        "commands_sha256": "db189611f6d4ce2200e06901ac314a17bdb7c58ec0a842d19026b330b88be3be",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": "9054689",
+        "payload_bytes": "6137106704",
+        "frames": "2700"
+      },
+      "result": {
+        "game": "gow2",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 2700,
+        "scale": 2,
+        "trace_commands": true,
+        "binary_sha256": "dfbac29eff86294618fe4c1a96e5bb33b5e43a10a02b9d5afe231e8037ec922c",
+        "log_sha256": "f4d8d1849cec4b9c887439aaf098108955b9a1e96bedf93341aea6b79d556b6b",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "elapsed": 23.767189667007187
+      },
+      "FIFO_return_exercised": false
+    }
+  ],
+  "product_replay_manifest_sha256": "8efbef42ff8237aabe4618c9ab24ec88a52c0941cd3108f5681be59529fe6d01",
+  "integrity": {
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273"
+    },
+    "active_source_tree": {
+      "files": 2934,
+      "bytes": 129604221,
+      "sha256": "452d7e41822d9477980b258ca26bc35891a35e56f5e403249eb88737adb294c8"
+    },
+    "active_adaptations": [
+      "pcsx2/GS/Renderers/HW/GSRendererHW.cpp",
+      "pcsx2/GS/Renderers/HW/GSTextureCache.h"
+    ],
+    "component_inputs_verified": 32,
+    "component_origin_sha256": "a2cac1b8a633937323f140d28a513a7a2ab2ed40fa81d98c1dc497858595733c",
+    "compile_entries": 168,
+    "original_source_in_compile_commands": [],
+    "active_tree_compile_entries": 153,
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "unchanged": {
+          "receipt": "f9a83481201353fc4912b6a8d204ff9c02a8748e40e988a7d717abe22ca864ca",
+          "runner": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+          "aot": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+          "card": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+        }
+      },
+      {
+        "game": "gow2",
+        "unchanged": {
+          "receipt": "5790e684089b5c6023b026a715a6411b40238099d8d64945638449856ebb426c",
+          "runner": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+          "aot": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+          "card": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+        }
+      }
+    ],
+    "source_builds": [
+      {
+        "game": "gow1",
+        "runner_sha256": "403aa39d9be58007d18a4d4b6ef129efbbdcbab7746d78292865567a21d11621",
+        "origin_sha256": "1559fa932cb9f59fbf2d8e585d4aaba0430af97c0f1eaac8b7d6f128a45456a1",
+        "inputs_verified": 137,
+        "stage_files_verified": 83,
+        "AOT_headers_verified": 12,
+        "normal_receipt_unchanged": true,
+        "AOT_imported_without_regeneration": true,
+        "snapshot_format": 11
+      },
+      {
+        "game": "gow2",
+        "runner_sha256": "dfbac29eff86294618fe4c1a96e5bb33b5e43a10a02b9d5afe231e8037ec922c",
+        "origin_sha256": "563d4a5ca05a59539a70efd9755bd5078c292dc586c61fd241b7651505f242c1",
+        "inputs_verified": 137,
+        "stage_files_verified": 83,
+        "AOT_headers_verified": 12,
+        "normal_receipt_unchanged": true,
+        "AOT_imported_without_regeneration": true,
+        "snapshot_format": 11
+      }
+    ]
+  },
+  "validation": {
+    "native_smoke_receipts": {
+      "cpu": "1fef0a7c86188b734147be2e8e1df297e0641bf6fabb4dcdea580daaf614a279",
+      "gpu": "ecd3961f7079b459c61cc2b4ffebbe2d3cd7087c8d69e4de63687d0bedfa2f85",
+      "historical": "3eb5bd69c908ed87b8e08c2ae37b3c77490914deefddec41cd5ac8cbe94ea169"
+    },
+    "historical_native_smoke_restored": true,
+    "project_and_native": {
+      "mode": "native",
+      "pid": 78731,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 125.42093029100215,
+      "log_sha256": "e29a7ad88e4f003a8e80b5f621fd2b0ea2195d69fefcbbd864b4b424482716c6"
+    },
+    "repository": {
+      "mode": "repository",
+      "pid": 81947,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 0.09026066598016769,
+      "log_sha256": "27223917ce9a25fbec66470f9d95a122fb5bce68411d9c3b455aabbebb72d7aa"
+    },
+    "SDK_generic_template": {
+      "result": {
+        "mode": "sdk-publication",
+        "pid": 80430,
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 1.5859614160144702,
+        "log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119"
+      },
+      "errors": 6,
+      "warnings": 2,
+      "waivers": 0,
+      "baseline_log_unchanged": true,
+      "conformance_claim": false
+    },
+    "GPU_smoke": {
+      "mode": "gpu",
+      "pid": 82008,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 107.15010645802249,
+      "log_sha256": "fe9808a662a08794e3e78457e21410a6d43d978c430226356ac74632ddcc8d01"
+    }
+  },
+  "code_review": {
+    "static": "Existing independent reviewer approved coherent active tree and pre-mutation codec validation; no P1/P2.",
+    "method": "Actual frontend-created target dimensions plus omission/reversal control and real causal/replay evidence accepted; a precision-sensitive pixel golden is not required.",
+    "final_receipts": "Approved by independent existing reviewer; no P1/P2 or material pending items. Logs/receipts,32 component inputs, runner origins, historical native receipt, strict failures and PT/EN limits verified. Empty FIFO return stream explicit."
+  },
+  "limits": [
+    "GoW II first resumed frame2001 differs in519 pixels, maximum channel delta1. It is not accepted as pixel-exact.",
+    "Only the first100 resumed frames are dense; remaining frames are sampled every100. Full command digests and final GS envelopes are compared.",
+    "Supersampled pixel history remains omitted and strict2x/4x tests remain failures. Native dimension history does not restore lost GPU samples.",
+    "No focused window/FPS/audio acceptance; user could not follow the previous2x session. No new real4x game run.",
+    "Normal runners/build receipts/AOT/cards remain separate. No full campaign, replacement-controller, Apple Developer identity or Windows/Linux game execution acceptance."
+  ],
+  "product_guest_state_checks": [
+    {
+      "game": "gow1",
+      "scale": 1,
+      "checkpoint_frame": 2200,
+      "final_snapshot_frame": 2900,
+      "stop_frame": 3000,
+      "sample_period_frames": 100,
+      "saving_preserves_all_captures": true,
+      "all_resumed_samples_identical": true,
+      "machine_format_version": 11,
+      "whole_snapshot_byte_identical": false,
+      "snapshot_sizes": [
+        42037735,
+        42037735
+      ],
+      "snapshot_sha256": [
+        "2c9935d3b7625b523f949db523113fe01f7bef333db224b2012b30c40a9c2ab8",
+        "cb7bd980ead574e89b773c9535311e339cc4c3836cd05ad18117e24a4817f7d0"
+      ],
+      "different_bytes": 10,
+      "all_differences_in_ABI_proven_EE_Thread_padding": true,
+      "nonpadding_differences": 0,
+      "Thread_layout": {
+        "cpu": 1440,
+        "context": 688,
+        "thread": 768,
+        "order": 64,
+        "thread_context": 80,
+        "wait_id": 56
+      },
+      "Thread_padding_ranges": [
+        [
+          60,
+          64
+        ],
+        [
+          72,
+          80
+        ]
+      ],
+      "CPU_identical": true,
+      "RAM_identical": true,
+      "scratchpad_identical": true,
+      "GS_envelope_identical": true,
+      "first_99_post_restore_frames_sampled": false
+    },
+    {
+      "game": "gow2",
+      "scale": 1,
+      "checkpoint_frame": 2000,
+      "final_snapshot_frame": 2600,
+      "stop_frame": 2700,
+      "sample_period_frames": 100,
+      "saving_preserves_all_captures": true,
+      "all_resumed_samples_identical": true,
+      "machine_format_version": 11,
+      "whole_snapshot_byte_identical": false,
+      "snapshot_sizes": [
+        42037827,
+        42037827
+      ],
+      "snapshot_sha256": [
+        "c45f663c6365242235cd4c95b94fda17ea02d9d2c456bde715fcbb97dbf76e35",
+        "fa47ad60aa8cc89d11fdb16b42b9492abea1f1708ba4a791e0c8b45c0bf8f7c9"
+      ],
+      "different_bytes": 10,
+      "all_differences_in_ABI_proven_EE_Thread_padding": true,
+      "nonpadding_differences": 0,
+      "Thread_layout": {
+        "cpu": 1440,
+        "context": 688,
+        "thread": 768,
+        "order": 64,
+        "thread_context": 80,
+        "wait_id": 56
+      },
+      "Thread_padding_ranges": [
+        [
+          60,
+          64
+        ],
+        [
+          72,
+          80
+        ]
+      ],
+      "CPU_identical": true,
+      "RAM_identical": true,
+      "scratchpad_identical": true,
+      "GS_envelope_identical": true,
+      "first_99_post_restore_frames_sampled": false
+    }
+  ],
+  "product_guest_state_manifest_sha256": "f4c6d2fa5231b13606d4c142daceae0f276f2446749e92fd08f99afab2e1ea66"
+}

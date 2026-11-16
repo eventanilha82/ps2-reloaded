@@ -381,3 +381,19 @@ para todos os alfas em 1×/2×/4×. Histórico 1× passa; reversão no mesmo bin
 reproduz a falha. O teste estrito ampliado continua falhando, e o restore
 GoW I mantém suas diferenças. [Mecanismo](rendering.md#alfa-dos-clears-rta-no-gs-experimental),
 [evidência](evidence/gs-rta-clear.json). Nenhum envio externo.
+
+## C44 — Histórico de dimensões no snapshot GS
+
+Destino: integração GS/AOT e API de cache PCSX2; rascunho com escopo limitado.
+O Freeze v9 não conserva o histórico de dimensões BP/BW/PSM. Recriar os targets
+com alturas diferentes altera a normalização das coordenadas. O envelope GS 2
+transporta chave/dimensões/idade e conserva a ordem MRU; valida antes da mutação
+e aplica o histórico depois de Defrost. O formato 1 permanece legível sem ele.
+A API exporta/importa a lista existente, sem modificar a política do cache.
+
+A fixture observa os targets realmente criados após GIF próprio, com controle
+que omite apenas o histórico, além de MRU/expiração e arquivos inválidos.
+GoW I 1× tem imagens amostradas e GS final iguais após load; GoW II conserva
+uma diferença curta no primeiro frame. Pixels GPU/entrelaçamento e estados
+gerais não estão homologados. [Contrato](rendering.md#histórico-de-dimensões-nos-snapshots),
+[evidência](evidence/gs-target-history.json). Nenhum envio externo.

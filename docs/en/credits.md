@@ -51,7 +51,9 @@ and the host bridge are our adaptations, under GPL-3.0-or-later. The C42 host
 reuses GS services and PS2 Web device/surface policy, retaining its runtime,
 window/audio and each game's existing AOT. Rust/CMake organizes staging,
 linking, provenance and cache for this experimental executable; it replaces
-neither recompilers nor the GS frontend. The original
+neither recompilers nor the GS frontend. The C44 codec and transport of
+dimensions/MRU/age are ours; cache policy and data remain those of the reused GS.
+The original
 Metal backend serves as an independent control. Current game runners and
 packages do not select this path. [Provenance](../../native/gs_wgpu/provenance.json)
 and [verified scope](../evidence/gs-wgpu-assessment.json).

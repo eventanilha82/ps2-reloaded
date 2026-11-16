@@ -374,3 +374,19 @@ all alphas in 1×/2×/4×. 1× history passes; reversal in the same binary
 reproduces failure. Strict upscaled history still fails and GoW I restore
 retains its differences. [Mechanism](rendering.md#rta-clear-alpha-in-the-experimental-gs),
 [evidence](../evidence/gs-rta-clear.json). No external submission.
+
+## C44 — Target-size history in GS snapshots
+
+Target: GS/AOT integration and PCSX2 cache API; draft with limited scope.
+Freeze v9 omits BP/BW/PSM size history. Recreating targets at different heights
+changes coordinate normalization. GS envelope 2 transports key/dimensions/age
+and retains MRU order; it validates before mutation and applies history after
+Defrost. Format 1 remains readable without it. The API exports/imports the
+existing list without changing cache policy.
+
+The own fixture observes targets actually created after GIF drawing, including
+a control that omits only history, plus MRU/expiration and invalid files.
+GoW I 1× retains equal sampled images and final GS state after load; GoW II
+retains a short first-frame difference. GPU pixels/interlacing and general
+states are not accepted. [Contract](rendering.md#target-size-history-in-snapshots),
+[evidence](../evidence/gs-target-history.json). Not submitted upstream.

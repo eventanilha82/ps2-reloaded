@@ -53,6 +53,8 @@ O host C42 reutiliza serviços do GS e a política de device/superfície do
 PS2 Web, conservando runtime, janela/áudio e AOT existente de cada jogo.
 Rust/CMake organiza staging, link, proveniência e cache desse executável
 experimental; não substitui os recompiladores nem o frontend GS.
+O codec C44 e seu transporte de dimensões/MRU/idade são nossos; a política
+e os dados do cache continuam sendo os do GS reutilizado.
 O backend Metal original participa como controle independente. Esse caminho
 não é selecionado pelos runners ou pelo pacote vigentes.
 [Proveniência](../native/gs_wgpu/provenance.json) e

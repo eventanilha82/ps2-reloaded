@@ -196,6 +196,7 @@ void rehash(std::vector<u8>& state) {
     const u64 value = XXH3_64bits(state.data(), state.size() - 8);
     for (unsigned i = 0; i < 8; ++i) state[state.size() - 8 + i] = u8(value >> (8 * i));
 }
+#include "target_history.inc"
 void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qwords) {
     std::vector<u32> first(64 * 64), second(64 * 64);
     for (unsigned i = 0; i < first.size(); ++i) { first[i] = 0x80001000 + i; second[i] = 0x80a00000 + i; }
@@ -213,7 +214,10 @@ void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qword
     freezeData raw{}; g_gs_renderer->Freeze(&raw, true); std::vector<u8> payload(raw.size); raw.data = payload.data();
     if (g_gs_renderer->Freeze(&raw, false)) throw std::runtime_error("Own FIFO characterization Freeze failed");
     auto imported = complete;
-    require(imported.size() == 260 + payload.size() + 8, "session_FIFO_payload_matches_pinned_container");
+    const size_t history_at = 260 + payload.size();
+    require(history_word(imported, 256) == payload.size() && history_word(imported, 8) == 2 &&
+        imported.size() == history_at + 4 + history_word(imported, history_at) * 16 + 8,
+        "session_FIFO_payload_matches_pinned_container");
     std::copy(payload.begin(), payload.end(), imported.begin() + 260); rehash(imported);
     bool save_refused = false, load_refused = false; std::vector<u8> unsafe;
     try { unsafe = subject.save(); } catch (const std::logic_error& error) { save_refused = std::string_view(error.what()).find("pending FIFO") != std::string_view::npos; }
@@ -318,6 +322,7 @@ int main(int argc, char** argv) {
                 UI ui; Metal oracle(scale); rta_clear_checks(oracle, scale, "Metal", strict_upscaled_history);
             }
         }
+        { UI ui; Subject subject(context, 1); target_history_checks(subject); }
         concurrent_constructors(context); release_gs_host_memory();
         std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);
         std::puts("EXPLICIT_STOP: GS AOT session fixture completed; no guest CPU started"); return failures || host_errors ? 1 : 0;

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Histórico GS (C44):** snapshots experimentais preservam dimensões nativas,
+  ordem MRU e idade do cache. Formato de máquina 11/GS 2 lê 10/1; formatos
+  normais permanecem inalterados. Uma árvore ativa auditada mantém fontes,
+  includes e PCH coerentes. O replay GoW I 1× coincide após load; cobertura
+  completa e a diferença curta GoW II continuam abertas.
 - **Clear RTA (C43):** alfa do clear otimizado usa a quantização da escrita
   TFX; uma fonte GS derivada por hash mantém a árvore original intacta.
   Fixtures verificam clear/TFX/VRAM e o histórico em 1×; restore GoW I e

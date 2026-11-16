@@ -27,6 +27,9 @@ struct Edit {
 
 pub(crate) const GS_FRONTEND_PATCH: &str = include_str!("../../../patches/pcsx2-gs-rta-clear.toml");
 pub(crate) const GS_FRONTEND_PATH: &str = "pcsx2/GS/Renderers/HW/GSRendererHW.cpp";
+pub(crate) const GS_CACHE_PATCH: &str =
+    include_str!("../../../patches/pcsx2-gs-target-history.toml");
+pub(crate) const GS_CACHE_HEADER: &str = "GS/Renderers/HW/GSTextureCache.h";
 
 /// Derive one audited frontend source, without writing to the upstream tree.
 pub(crate) fn gs_frontend(source: &Path) -> Result<String> {
@@ -36,6 +39,17 @@ pub(crate) fn gs_frontend(source: &Path) -> Result<String> {
     ensure!(
         patch.path == GS_FRONTEND_PATH && patch.output.is_none(),
         "Unknown GS frontend source"
+    );
+    apply(&fs::read_to_string(source.join(&patch.path))?, patch)
+}
+
+pub(crate) fn gs_cache_header(source: &Path) -> Result<String> {
+    let patches: Patches = toml::from_str(GS_CACHE_PATCH)?;
+    ensure!(patches.files.len() == 1, "Unknown GS cache adaptation");
+    let patch = &patches.files[0];
+    ensure!(
+        patch.path == format!("pcsx2/{GS_CACHE_HEADER}") && patch.output.is_none(),
+        "Unknown GS cache source"
     );
     apply(&fs::read_to_string(source.join(&patch.path))?, patch)
 }

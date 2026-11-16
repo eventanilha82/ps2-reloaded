@@ -19,13 +19,14 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Profundidade Apple C37 | Ajuste do Metal/PCSX2 portado ao GLSL antes de AA1, com seleção pela identidade do adapter |
 | Leituras inteiras C38 | Saturação inferior por eixo e zero no limite superior, conforme o Metal observado. GoW I em 2×: delta máximo cai de 62 para 1 nos três frames comparados; GoW II preserva os três frames anteriores. Comandos GS iguais; headless não certifica FPS/áudio |
 | Regiões de profundidade C39 | 348 resultados por backend com bits f32, padding, guardas e clear pendente conferidos. A API recebe a fonte inteira; a região é selecionada no buffer GPU |
-| Sessão GS/AOT C41 | Fronteira pública de propriedade/GIF/FIFO/estado: 643 casos sem falhas e 57 capturas 2× preservadas. GoW II retoma o checkpoint em 1×/2×; GoW I 1× mantém falha gráfica de restore (delta 17), também reproduzida no Metal direto. Produto/janela/áudio abertos |
-| Clear RTA C43 | Quantização do clear alinhada à escrita TFX, com uma unidade GS adaptada por hash. Domínio completo de alfa em 1×/2×/4×; histórico 1× conferido. Históricos ampliados e restore GoW I permanecem abertos |
-| Build GS/AOT C42 | Rust/CMake compila runtime/host com o AOT existente dos dois jogos; staging auditado, grafo GS exportado e cache separado. 57 capturas 2× preservadas; controle de header alterado impede instalar um build inconsistente. Adoção, FPS/áudio com foco e restore GoW I abertos |
+| Sessão GS/AOT C41 | Fronteira pública de propriedade/GIF/FIFO/estado e 57 capturas 2× preservadas. Recusa leitura FIFO pendente; histórico de dimensões tratado em C44. Estado geral, produto/janela/áudio abertos |
+| Clear RTA C43 | Quantização do clear alinhada à escrita TFX. Domínio completo de alfa em 1×/2×/4×; histórico 1× conferido. Históricos ampliados permanecem abertos |
+| Histórico GS C44 | Novo snapshot conserva dimensões/MRU/idade. GoW I 1×: 107 capturas retomadas e GS final iguais; GoW II: GS final igual, primeiro frame com delta 1. Formatos antigos legíveis; estado geral aberto |
+| Build GS/AOT C42 | Rust/CMake compila runtime/host com AOT existente dos dois jogos; staging auditado, grafo GS exportado e cache separado. 57 capturas 2× preservadas; adoção, estado completo e FPS/áudio com foco abertos |
 | Coordenadas AA1 C40 | 6.920 casos próprios em 2×; RGBA estrito, visibilidade e seed Z. Controle no mesmo binário: 540 diferenças antes, zero com a adaptação e 540 na reversão; apenas a conversão de coordenadas muda |
 | Cenas GS/wgpu | 30 amostras GoW I e 27 GoW II em 2×, com comandos GS coincidentes. C40 reduz o delta máximo de GoW I de 35 para 2; GoW II mantém as 27 capturas e delta máximo 3. Diferenças residuais, FPS/áudio e cobertura ampliada permanecem abertos |
 | Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos |
-| Build GS + wgpu | Entrada Rust/CMake reconstrói o componente a partir dos 2.934 arquivos originais, sem patch; auxiliares extraídos com hashes. Exporta targets para o runner C42; pré-requisitos fixados precisam estar disponíveis e o caminho normal permanece separado |
+| Build GS + wgpu | Rust verifica 2.934 originais intactos e uma árvore ativa coerente com duas adaptações. Fontes/includes/PCH conferidos antes/depois do build; exporta targets para o runner C42 |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
@@ -74,6 +75,7 @@ Regiões de profundidade e cobertura ampliada: [C39](evidence/gs-wgpu-depth-regi
 Coordenadas AA1 e cenas atuais: [C40](evidence/gs-wgpu-aa1-coordinates.json).
 Fronteira de sessão e estado: [C41](evidence/gs-wgpu-aot-session.json).
 Build e integridade do host AOT: [C42](evidence/gs-wgpu-aot-build.json).
+Histórico de dimensões e restore: [C44](evidence/gs-target-history.json).
 
 [Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).

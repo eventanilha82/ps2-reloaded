@@ -101,14 +101,20 @@ experimental executable survives compilation/signing. Warm builds reuse
 compatible objects. This entry does not rewrite normal receipts, runner,
 AOT or cards.
 
-Experimental machine snapshots use version 10; normal snapshots remain 7.
-GoW I restore, full visual parity, focused performance/audio and other
-platforms need separate acceptance. [Evidence and limits](../evidence/gs-wgpu-aot-build.json).
+Experimental machine snapshots use version 11 and read version 10; normal
+snapshots remain 7. GS envelope format 2 preserves target-size history and reads
+format 1 without inventing missing data. Full visual parity, focused
+performance/audio and other platforms retain separate acceptance.
+[State and limits](../evidence/gs-target-history.json).
 
-The C43 component prepares one derived GS source addressed by its recipe
-hash; CMake replaces exactly one translation unit and verifies its content.
-The receipt distinguishes the adapted active source from the 2,934 intact
-originals. The fixture accepts `--strict-upscaled-rta-history` to expose known
+The component prepares a complete active tree addressed by its recipes, with
+two adaptations: RTA clear in `GSRendererHW.cpp` and history transport in
+`GSTextureCache.h`. All other files retain their hashes. Sources, relative
+includes, PCH and consumers use the same tree, avoiding inconsistent class
+declarations. Its complete inventory is checked before/after build. A changed
+header, extra file or link is refused; inconsistent caches are not silently
+repaired. Receipts distinguish both adaptations from the 2,934 intact originals.
+The fixture accepts `--strict-upscaled-rta-history` to expose known
 upscaled-history failures. [Mechanism and limits](rendering.md#rta-clear-alpha-in-the-experimental-gs).
 
 ## Package and bootstrap

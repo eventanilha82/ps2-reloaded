@@ -3,6 +3,7 @@
 #include "GS/GSRegs.h"
 #include "GS/GSXXH.h"
 #include "GS/Renderers/HW/GSRendererHW.h"
+#include "GS/Renderers/HW/GSTextureCache.h"
 #include "GS/Renderers/HW/GSTextureReplacements.h"
 #include "GS/Renderers/SW/GSVertexSW.h"
 #include "cpuinfo.h"
@@ -11,6 +12,7 @@
 #include <cstring>
 #include <limits>
 #include <mutex>
+#include <set>
 
 namespace gswgpu {
 namespace {
@@ -19,6 +21,8 @@ constexpr std::array<unsigned, 19> offsets{
     0xa0, 0xb0, 0xc0, 0xd0, 0xe0, 0x1000, 0x1010, 0x1040, 0x1080};
 constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'G', 'S', 'A', '0', '1'};
 constexpr std::size_t headerBytes = 260, checksumBytes = 8, maxStateBytes = 16u << 20;
+constexpr std::size_t maxTargetSizes = 65534, targetSizeBytes = 16;
+using TargetSizeHistory = std::vector<GSTextureCache::TargetHeightElem>;
 constexpr std::string_view sourceRevision = PS2_RELOADED_GS_UPSTREAM_REVISION;
 constexpr std::uint32_t coreVersion = PS2_RELOADED_GS_STATE_VERSION;
 static_assert(sourceRevision.size() == 40);
@@ -66,6 +70,16 @@ void validateTransferBuffer(std::span<const std::uint8_t> raw)
         throw std::invalid_argument("GS state transfer cursor is invalid");
     if (!write && end < total)
         throw std::invalid_argument("GS state has a pending FIFO cache omitted by Freeze v9");
+}
+void validateTargetSizes(const TargetSizeHistory& history)
+{
+    if (history.size() > maxTargetSizes) throw std::invalid_argument("GS target-size history exceeds its bound");
+    std::set<std::uint32_t> keys;
+    for (const auto& entry : history) {
+        if ((entry.bits & 0xfc000000u) || entry.width < 0 || entry.width > 16384 ||
+            entry.height < 0 || entry.height > 16384 || entry.age > 120 || !keys.insert(entry.bits).second)
+            throw std::invalid_argument("GS target-size history is invalid");
+    }
 }
 }
 
@@ -227,8 +241,9 @@ std::vector<std::uint8_t> AotSession::save()
     if (g_gs_renderer->Freeze(&state, false) != 0) throw std::runtime_error("GS frontend Freeze failed");
     Input version(raw); if (version.get(4) != coreVersion) throw std::runtime_error("GS frontend state version differs from its pin");
     validateTransferBuffer(raw);
+    const auto sizes = g_texture_cache->GetTargetSizeHistory(); validateTargetSizes(sizes);
     std::vector<std::uint8_t> output(magic.begin(), magic.end());
-    put(output, 1, 4); put(output, coreVersion, 4);
+    put(output, 2, 4); put(output, coreVersion, 4);
     output.insert(output.end(), sourceRevision.begin(), sourceRevision.end());
     put(output, impl->scale, 4); put(output, impl->field, 4); put(output, impl->lastFrame, 8);
     put(output, impl->hasFrame, 4); put(output, 0, 4);
@@ -236,17 +251,23 @@ std::vector<std::uint8_t> AotSession::save()
     for (const auto value : impl->registerValues()) put(output, value, 8);
     put(output, raw.size(), 4);
     if (output.size() != headerBytes) throw std::logic_error("GS state header layout changed");
-    output.insert(output.end(), raw.begin(), raw.end()); put(output, XXH3_64bits(output.data(), output.size()), 8); return output;
+    output.insert(output.end(), raw.begin(), raw.end()); put(output, sizes.size(), 4);
+    for (const auto& entry : sizes) {
+        put(output, entry.bits, 4); put(output, std::uint32_t(entry.width), 4);
+        put(output, std::uint32_t(entry.height), 4); put(output, entry.age, 4);
+    }
+    put(output, XXH3_64bits(output.data(), output.size()), 8); return output;
 }
 void AotSession::load(std::span<const std::uint8_t> snapshot)
 {
     const std::lock_guard lock(impl->mutex); impl->requireOwner();
-    if (snapshot.size() < headerBytes + checksumBytes || snapshot.size() > headerBytes + maxStateBytes + checksumBytes)
+    if (snapshot.size() < headerBytes + checksumBytes || snapshot.size() > headerBytes + maxStateBytes + 4 + maxTargetSizes * targetSizeBytes + checksumBytes)
         throw std::invalid_argument("GS state length is invalid");
     Input hash(snapshot.last(checksumBytes));
     if (hash.get(8) != XXH3_64bits(snapshot.data(), snapshot.size() - checksumBytes)) throw std::invalid_argument("GS state checksum mismatch");
     Input input(snapshot); const auto tag = input.take(magic.size());
-    if (!std::equal(tag.begin(), tag.end(), magic.begin()) || input.get(4) != 1 || input.get(4) != coreVersion)
+    const auto format = input.get(4);
+    if (!std::equal(tag.begin(), tag.end(), magic.begin()) || (format != 1 && format != 2) || input.get(4) != coreVersion)
         throw std::invalid_argument("State from another GS backend or version");
     const auto revision = input.take(sourceRevision.size());
     if (!std::equal(revision.begin(), revision.end(), sourceRevision.begin()) || input.get(4) != impl->scale)
@@ -256,8 +277,22 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
     const Statistics counts{input.get(8), input.get(8), input.get(8)};
     std::array<std::uint64_t, 19> registers{}; for (auto& value : registers) value = input.get(8);
     const auto size = input.get(4); const auto raw = input.take(size);
+    TargetSizeHistory sizes;
+    if (format == 2) {
+        const auto count = input.get(4);
+        if (count > maxTargetSizes || snapshot.size() != headerBytes + size + 4 + count * targetSizeBytes + checksumBytes)
+            throw std::invalid_argument("GS target-size history length mismatch");
+        sizes.reserve(count);
+        for (std::uint64_t i = 0; i < count; ++i) {
+            GSTextureCache::TargetHeightElem entry{}; entry.bits = std::uint32_t(input.get(4));
+            entry.width = std::bit_cast<std::int32_t>(std::uint32_t(input.get(4)));
+            entry.height = std::bit_cast<std::int32_t>(std::uint32_t(input.get(4)));
+            entry.age = std::uint32_t(input.get(4)); sizes.push_back(entry);
+        }
+        validateTargetSizes(sizes);
+    }
     freezeData expected{};
-    if (size < 4 || snapshot.size() != headerBytes + size + checksumBytes ||
+    if (size < 4 || (format == 1 && snapshot.size() != headerBytes + size + checksumBytes) ||
         g_gs_renderer->Freeze(&expected, true) != 0 || size != std::uint64_t(expected.size))
         throw std::invalid_argument("GS frontend state length mismatch");
     Input version(raw); if (version.get(4) != coreVersion) throw std::invalid_argument("GS frontend state version mismatch");
@@ -267,6 +302,7 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
     freezeData state{int(storage.size()), storage.data()};
     impl->wait(); impl->copyRegisters(registers); impl->device().ClearCurrent();
     if (g_gs_renderer->Defrost(&state) != 0) throw std::runtime_error("GS frontend Defrost failed");
+    g_texture_cache->SetTargetSizeHistory(sizes);
     impl->device().Wait(); impl->field = std::uint32_t(field); impl->lastFrame = lastFrame; impl->hasFrame = hasFrame != 0;
     impl->counts = counts; g_perfmon.Reset(); impl->priorPrimitives = 0;
 }
