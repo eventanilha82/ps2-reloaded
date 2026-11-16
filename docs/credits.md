@@ -42,13 +42,17 @@ Rust coordena o processo por meio da CLI e do SDK.
 As adaptações são versionadas em `patches/` e aplicadas a uma área privada;
 o checkout upstream permanece identificável e limpo. Nos runners vigentes, o renderer e os recompiladores continuam sendo os
 componentes PS2 Web reutilizados.
-O [registro C1–C35](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
+O [registro de adaptações](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
 o experimento retirado. Essas contribuições ainda não foram enviadas ao upstream.
 
 O componente experimental [`native/gs_wgpu`](../native/gs_wgpu/README.md)
 reutiliza o **GS do PCSX2 2.8.2**, do PCSX2 Dev Team e contribuidores.
 Frontend, cache, seletores e shaders são deles; o mapeamento da interface GS
 para wgpu e a ponte de host são nossas adaptações, sob GPL-3.0-or-later.
+O host C42 reutiliza serviços do GS e a política de device/superfície do
+PS2 Web, conservando runtime, janela/áudio e AOT existente de cada jogo.
+Rust/CMake organiza staging, link, proveniência e cache desse executável
+experimental; não substitui os recompiladores nem o frontend GS.
 O backend Metal original participa como controle independente. Esse caminho
 não é selecionado pelos runners ou pelo pacote vigentes.
 [Proveniência](../native/gs_wgpu/provenance.json) e

@@ -1,0 +1,454 @@
+//! Developer-only GS/AOT runner build. The normal game receipt is read-only.
+use crate::{
+    ContextPaths, RUNTIME_REV, SDK_REV, check_runtime_revision, gs_component, gs_source,
+    native_arch, prepare_stage, run_logged, sha256, source_patch, verify,
+};
+use anyhow::{Context, Result, ensure};
+use rea_launcher::{fsx, identify, instance};
+use serde::{Deserialize, Serialize};
+use std::{
+    collections::BTreeMap,
+    fs,
+    path::{Path, PathBuf},
+    sync::atomic::AtomicBool,
+    time::Duration,
+};
+
+#[derive(Debug, Serialize)]
+pub struct Build {
+    pub format: u32,
+    pub game_id: String,
+    pub directory: PathBuf,
+    pub runner: PathBuf,
+    pub origin: PathBuf,
+    pub log: PathBuf,
+    pub experimental: bool,
+}
+#[derive(Deserialize)]
+struct ComponentOrigin {
+    inputs: BTreeMap<String, String>,
+    archive_sha256: BTreeMap<String, String>,
+    targets_export_sha256: String,
+    linked_library_sha256: BTreeMap<String, String>,
+    wgpu_files: BTreeMap<String, String>,
+    developer_packages: Vec<Package>,
+}
+#[derive(Deserialize)]
+struct Package {
+    name: String,
+    pkg_config: String,
+    version: String,
+}
+
+fn collect(root: &Path, directory: &Path, files: &mut BTreeMap<String, String>) -> Result<()> {
+    fn walk(
+        root: &Path,
+        directory: &Path,
+        files: &mut BTreeMap<String, String>,
+        seen: &mut std::collections::BTreeSet<PathBuf>,
+    ) -> Result<()> {
+        ensure!(
+            seen.insert(directory.canonicalize()?),
+            "GS source inventory contains a directory cycle/alias"
+        );
+        for entry in fs::read_dir(directory)? {
+            let path = entry?.path();
+            let meta = fs::metadata(&path)?;
+            if meta.is_dir() {
+                walk(root, &path, files, seen)?;
+            } else {
+                ensure!(
+                    meta.is_file() && files.len() < 2048 && meta.len() <= 16 * 1024 * 1024,
+                    "GS host source inventory exceeds its file/type bound"
+                );
+                let name = path
+                    .strip_prefix(root)?
+                    .to_str()
+                    .context("GS source filename is not UTF-8")?
+                    .to_owned();
+                files.insert(name, sha256(&path)?);
+            }
+        }
+        Ok(())
+    }
+    walk(
+        root,
+        directory,
+        files,
+        &mut std::collections::BTreeSet::new(),
+    )
+}
+fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
+    let mut files = BTreeMap::new();
+    for name in [
+        "Cargo.lock",
+        "Cargo.toml",
+        "third_party/pins.toml",
+        "crates/runtime-bridge/src/lib.rs",
+        "crates/runtime-bridge/src/native_tools.rs",
+        "crates/runtime-bridge/src/source_patch.rs",
+        "crates/runtime-bridge/src/gs_runner.rs",
+        "crates/runtime-bridge/src/gs_component.rs",
+        "crates/runtime-bridge/src/gs_source.rs",
+        "crates/runtime-bridge/src/gs_wgpu.rs",
+    ] {
+        files.insert(name.into(), sha256(&ctx.project.join(name))?);
+    }
+    collect(&ctx.project, &ctx.project.join("patches"), &mut files)?;
+    collect(
+        &ctx.project,
+        &ctx.project.join("native/gs_wgpu/runtime"),
+        &mut files,
+    )?;
+    for entry in fs::read_dir(ctx.project.join("native"))? {
+        let path = entry?.path();
+        if path.is_file() {
+            files.insert(
+                path.strip_prefix(&ctx.project)?
+                    .to_string_lossy()
+                    .into_owned(),
+                sha256(&path)?,
+            );
+        }
+    }
+    files.insert(
+        ".tools/native/lib/libSDL2.a".into(),
+        sha256(&ctx.project.join(".tools/native/lib/libSDL2.a"))?,
+    );
+    collect(
+        &ctx.project,
+        &ctx.project.join(".tools/native/lib/cmake/SDL2"),
+        &mut files,
+    )?;
+    collect(
+        &ctx.project,
+        &ctx.project.join(".tools/native/include/SDL2"),
+        &mut files,
+    )?;
+    Ok(files)
+}
+fn verify_files(root: &Path, files: &BTreeMap<String, String>) -> Result<()> {
+    for (name, expected) in files {
+        ensure!(
+            sha256(&root.join(name))? == *expected,
+            "GS runner input changed: {name}"
+        );
+    }
+    Ok(())
+}
+fn verify_component(
+    ctx: &ContextPaths,
+    component: &gs_component::Build,
+    origin: &ComponentOrigin,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    gs_component::verify_inputs(ctx, &origin.inputs)?;
+    gs_source::verify_prepared(&component.source, cancel)?;
+    verify_files(&component.directory.join("build"), &origin.archive_sha256)?;
+    ensure!(
+        sha256(&component.targets)? == origin.targets_export_sha256,
+        "GS target export changed during runner build"
+    );
+    for (path, expected) in &origin.linked_library_sha256 {
+        ensure!(
+            sha256(Path::new(path))? == *expected,
+            "GS developer library changed during runner build"
+        );
+    }
+    verify_files(&ctx.project.join(".tools/wgpu-native"), &origin.wgpu_files)
+}
+fn verify_headers(original: &Path, candidate: &Path) -> Result<BTreeMap<String, String>> {
+    let mut files = BTreeMap::new();
+    collect(original, original, &mut files)?;
+    ensure!(!files.is_empty(), "AOT build has no runtime headers");
+    verify_files(candidate, &files)
+        .context("Existing game AOT headers differ; refresh the normal runtime first")?;
+    Ok(files)
+}
+fn stage_inventory(stage: &Path) -> Result<BTreeMap<String, String>> {
+    let mut files = BTreeMap::new();
+    // These are engine/host sources. Game outputs and tool build folders are excluded.
+    collect(stage, &stage.join("runtime"), &mut files)?;
+    collect(stage, &stage.join("host"), &mut files)?;
+    files.insert(
+        "CMakeLists.txt".into(),
+        sha256(&stage.join("CMakeLists.txt"))?,
+    );
+    Ok(files)
+}
+fn private_build_tree(directory: &Path) -> Result<()> {
+    for entry in fs::read_dir(directory)? {
+        let path = entry?.path();
+        let meta = fs::symlink_metadata(&path)?;
+        ensure!(
+            !meta.is_symlink(),
+            "GS runner build output must not contain links"
+        );
+        if meta.is_dir() {
+            private_build_tree(&path)?;
+        } else {
+            gs_source::private_mutable_file(&path)?;
+        }
+    }
+    Ok(())
+}
+
+/// Link the player's already built AOT archive against the experimental GS.
+/// Builds only: no process execution, save writes, download or normal refresh.
+pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) -> Result<Build> {
+    ensure!(
+        cfg!(all(target_os = "macos", target_arch = "aarch64")),
+        "The GS/AOT runner build currently requires macOS ARM64"
+    );
+    let _game_guard = ctx.lock(id)?;
+    let receipt_path = ctx.receipt_path(id)?;
+    let receipt_bytes = fs::read(&receipt_path)?;
+    let receipt = ctx.read_receipt(id)?;
+    verify(&receipt)?;
+    check_runtime_revision(ctx)?;
+    let native = receipt
+        .runner
+        .parent()
+        .context("AOT runner has no parent")?;
+    let normal_stage = native
+        .parent()
+        .and_then(Path::parent)
+        .context("Unexpected normal build layout")?;
+    ensure!(
+        normal_stage.starts_with(ctx.state.join("builds")),
+        "AOT build must belong to the selected state directory"
+    );
+    let game_aot = native.join("libps2game.a");
+    ensure!(
+        game_aot.is_file(),
+        "AOT archive is missing; build the game first"
+    );
+    let game_hash = sha256(&game_aot)?;
+    let runner_hash = sha256(&receipt.runner)?;
+    let own_inputs = inputs(ctx)?;
+    let component = gs_component::build(ctx, archive, cancel)?;
+    let component_lock = component.directory.join("build.lock");
+    gs_source::private_mutable_file(&component_lock)?;
+    let _component_guard = instance::single_at(&component_lock)?;
+    ensure!(
+        _component_guard.is_held(),
+        "Another GS component build is active"
+    );
+    let component_origin_path = component.directory.join("origin.json");
+    let component_bytes = fs::read(&component_origin_path)?;
+    let component_origin: ComponentOrigin = serde_json::from_slice(&component_bytes)?;
+    verify_component(ctx, &component, &component_origin, cancel)?;
+    let revision = identify::hex(&identify::sha256(&serde_json::to_vec(&(
+        &ctx.project,
+        id,
+        &game_hash,
+        &own_inputs,
+        &component_bytes,
+        RUNTIME_REV,
+        SDK_REV,
+    ))?));
+    let mut directory = gs_source::cache_base(ctx)?;
+    for part in ["runners", id, &revision] {
+        directory.push(part);
+        gs_source::private_directory(&directory)?;
+    }
+    let lock = directory.join("build.lock");
+    gs_source::private_mutable_file(&lock)?;
+    let _runner_guard = instance::single_at(&lock)?;
+    ensure!(_runner_guard.is_held(), "Another GS runner build is active");
+    let log = directory.join("build.log");
+    gs_source::private_mutable_file(&log)?;
+    let stage = directory.join("stage");
+    if !stage.try_exists()? {
+        let unique = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos();
+        let pending = directory.join(format!("stage-pending-{}-{unique}", std::process::id()));
+        fs::create_dir(&pending)?;
+        let prepared = (|| -> Result<()> {
+            prepare_stage(ctx, &pending)?;
+            source_patch::stage_gs_hardware(&pending)?;
+            fsx::write_atomic(
+                &pending.join("stage-files.json"),
+                serde_json::to_vec_pretty(&stage_inventory(&pending)?)?,
+            )?;
+            fs::rename(&pending, &stage)?;
+            Ok(())
+        })();
+        if let Err(error) = prepared {
+            // Only the incomplete temporary tree created above; symlinks are
+            // removed themselves, never followed into original sources.
+            if pending.try_exists()? {
+                fs::remove_dir_all(&pending)?;
+            }
+            return Err(error);
+        }
+    }
+    gs_source::private_directory(&stage)?;
+    let staged_hashes = stage.join("stage-files.json");
+    gs_source::private_mutable_file(&staged_hashes)?;
+    let staged_files: BTreeMap<String, String> = serde_json::from_slice(
+        &fs::read(&staged_hashes)
+            .context("Incomplete GS staging; inspect this cache before reuse")?,
+    )?;
+    ensure!(
+        stage_inventory(&stage)? == staged_files,
+        "GS runner stage changed; inspect it before reuse"
+    );
+    let headers = verify_headers(
+        &normal_stage.join("runtime/include/ps2"),
+        &stage.join("runtime/include/ps2"),
+    )?;
+    let build_dir = directory.join("build");
+    gs_source::private_directory(&build_dir)?;
+    private_build_tree(&build_dir)?;
+    let mut configure = gs_source::command(ctx, &directory, "cmake")?;
+    configure
+        .arg("-S")
+        .arg(ctx.project.join("native/gs_wgpu/runtime"))
+        .arg("-B")
+        .arg(&build_dir)
+        .args([
+            "-G",
+            "Ninja",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_C_COMPILER=clang",
+            "-DCMAKE_CXX_COMPILER=clang++",
+        ])
+        .arg(format!(
+            "-DCMAKE_PREFIX_PATH={}",
+            ctx.project.join(".tools/native").display()
+        ))
+        .arg(format!("-DPS2_RELOADED_WEB_STAGE={}", stage.display()))
+        .arg(format!(
+            "-DPS2_RELOADED_GS_COMPONENT_BUILD={}",
+            component.directory.join("build").display()
+        ))
+        .arg(format!(
+            "-DPS2_RELOADED_PCSX2_SOURCE={}",
+            component.source.display()
+        ))
+        .arg(format!(
+            "-DPS2_RELOADED_WGPU_ROOT={}",
+            ctx.project.join(".tools/wgpu-native").display()
+        ))
+        .arg(format!("-DPS2_RELOADED_GAME_AOT={}", game_aot.display()))
+        .arg(format!("-DPS2_RELOADED_INPUT_REVISION={revision}"));
+    for package in &component_origin.developer_packages {
+        configure.arg(format!(
+            "-DPS2_GS_{}_SPEC={}={}",
+            package.name, package.pkg_config, package.version
+        ));
+    }
+    verify_files(&ctx.project, &own_inputs)?;
+    ensure!(
+        run_logged(&mut configure, &log, Some(Duration::from_secs(90)), cancel)?.success(),
+        "GS runner configuration failed; see {}",
+        log.display()
+    );
+    let mut compile = gs_source::command(ctx, &directory, "cmake")?;
+    compile
+        .arg("--build")
+        .arg(&build_dir)
+        .args(["--target", "ps2run_gs", "--parallel", "4"]);
+    ensure!(
+        run_logged(&mut compile, &log, Some(Duration::from_secs(600)), cancel)?.success(),
+        "GS runner build failed; see {}",
+        log.display()
+    );
+    let output = build_dir.join("ps2run_gs");
+    gs_source::private_mutable_file(&output)?;
+    ensure!(
+        native_arch(&output)? == receipt.host_arch,
+        "GS/AOT runner architecture differs from its game build"
+    );
+    let mut signing = gs_source::command(ctx, &directory, "/usr/bin/codesign")?;
+    signing.args(["--force", "--sign", "-"]).arg(&output);
+    ensure!(
+        run_logged(&mut signing, &log, Some(Duration::from_secs(30)), cancel)?.success(),
+        "GS runner development signature failed"
+    );
+    verify_files(&ctx.project, &own_inputs)?;
+    verify_files(&stage, &staged_files)?;
+    verify_component(ctx, &component, &component_origin, cancel)?;
+    check_runtime_revision(ctx)?;
+    ensure!(
+        fs::read(&component_origin_path)? == component_bytes,
+        "GS component receipt changed during runner build"
+    );
+    ensure!(
+        sha256(&game_aot)? == game_hash && sha256(&receipt.runner)? == runner_hash,
+        "Original AOT/runner changed during experimental build"
+    );
+    ensure!(
+        fs::read(&receipt_path)? == receipt_bytes,
+        "Normal game receipt changed during experimental build"
+    );
+    let runner = directory.join("ps2run_gs");
+    let origin = directory.join("origin.json");
+    gs_source::private_mutable_file(&runner)?;
+    gs_source::private_mutable_file(&origin)?;
+    let origin_bytes = serde_json::to_vec_pretty(
+        &serde_json::json!({"format":1,"state":"build_complete; not_executed","experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,"inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),"game_AOT_sha256":game_hash,"normal_runner_sha256":runner_hash,"AOT_runtime_headers":headers,"stage_files":staged_files,"runner_sha256":sha256(&output)?,"normal_receipt_sha256":identify::hex(&identify::sha256(&receipt_bytes)),"normal_receipt_changed":false,"normal_save_writes":false,"snapshot_format":10,"snapshot_acceptance":"Experimental; GoW I restore retains known image differences"}),
+    )?;
+    // Compilation/signing never touch this installed artifact. A failed rebuild
+    // leaves the last verified runner available, independently of build outputs.
+    let previous = if runner.try_exists()? {
+        Some((fs::read(&runner)?, fs::metadata(&runner)?.permissions()))
+    } else {
+        None
+    };
+    fsx::put_in_place(&runner, |temporary| {
+        fs::copy(&output, temporary).map(|_| ())
+    })?;
+    if let Err(error) = fsx::write_atomic(&origin, origin_bytes) {
+        if let Some((bytes, mode)) = previous {
+            fsx::put_in_place(&runner, |temporary| {
+                fs::write(temporary, &bytes)?;
+                fs::set_permissions(temporary, mode.clone())
+            })?;
+        }
+        return Err(error.into());
+    }
+    Ok(Build {
+        format: 1,
+        game_id: id.into(),
+        directory,
+        runner,
+        origin,
+        log,
+        experimental: true,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn stale_aot_headers_and_recursive_stage_links_are_refused() -> Result<()> {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../.work/gs-runner-tests")
+            .join(format!(
+                "{}-{} d'Ação",
+                std::process::id(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)?
+                    .as_nanos()
+            ));
+        let original = root.join("original");
+        let candidate = root.join("candidate");
+        fs::create_dir_all(&original)?;
+        fs::create_dir(&candidate)?;
+        fs::write(original.join("cpu.hpp"), "own CPU ABI revision one")?;
+        fs::write(candidate.join("cpu.hpp"), "own CPU ABI revision two")?;
+        assert!(verify_headers(&original, &candidate).is_err());
+        fs::write(candidate.join("cpu.hpp"), "own CPU ABI revision one")?;
+        assert_eq!(verify_headers(&original, &candidate)?.len(), 1);
+        #[cfg(unix)]
+        {
+            std::os::unix::fs::symlink(&candidate, candidate.join("cycle"))?;
+            assert!(collect(&candidate, &candidate, &mut BTreeMap::new()).is_err());
+        }
+        Ok(())
+    }
+}

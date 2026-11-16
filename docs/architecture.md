@@ -121,7 +121,19 @@ O host fornece instance/device; o componente retém esses handles e não cria
 outra janela, superfície, seleção de adapter ou saída de áudio. O device
 precisa habilitar `Depth32FloatStencil8` e `DualSourceBlending`.
 
-`AotSession` reúne a propriedade do frontend GS e o contrato GIF/FIFO/frames sobre esse contexto emprestado. O host continua responsável por filas e serviços. O codec usa Freeze/Defrost fixado e recusa leitura FIFO pendente omitida pelo formato original. [Fronteira C41](rendering.md#sessão-gs-e-snapshots-aot). O build Rust do componente produz essa biblioteca e sua fixture; o staging completo do runner de produto continua pendente.
+`AotSession` reúne a propriedade do frontend GS e o contrato GIF/FIFO/frames
+sobre esse contexto emprestado. O host conserva filas e serviços. O codec usa
+Freeze/Defrost fixado e recusa leitura FIFO pendente omitida pelo formato
+original. [Fronteira C41](rendering.md#sessão-gs-e-snapshots-aot).
+
+C42 torna o host experimental compilável por Rust/CMake: importa o AOT já
+existente e o grafo exportado do GS, prepara adaptações no consumidor da fila
+e reutiliza runtime, janela e áudio PS2 Web. `runtime/HostGPU` possui os
+handles do device/superfície; `RuntimeBridge` possui a sessão e encerra o GS
+na thread proprietária antes do host SDL. Os serviços de teste não são
+vinculados ao runner. Inputs, headers e bibliotecas são verificados antes e
+depois do build; o cache separado não substitui o runner/receipt normal.
+[Build e fronteiras de escrita](development.md#build-experimental-do-runner-gs).
 
 Os shaders Vulkan do GS mantêm seus cálculos. A adaptação explicita varyings,
 separa textura/sampler, remapeia constantes e ajusta as convenções de viewport.
@@ -145,12 +157,13 @@ A preparação Rust confere os quatro shaders e gera um header embutível;
 o CMake verifica seus hashes contra o manifesto versionado.
 O build Rust/CMake recompila o componente com a árvore GS original verificada;
 usa pré-requisitos de desenvolvimento já disponíveis nas versões fixadas.
-Ainda faltam sua aquisição automática, conversores e hazards completos,
-profundidade física em todas as fases, multipass, apresentação e integração
-AOT. EXTBUF/YUV tem código sem aceite. Os primeiros campos do histórico de
-entrelaçamento também não estão aceitos. Não há medição de jogos nesse
-backend; janela/áudio exigem novos testes após a integração.
-[Medidas, controles e limites](evidence/gs-wgpu-assessment.json).
+Ainda faltam aquisição automática dos pré-requisitos e cobertura completa
+de conversores/hazards, profundidade, multipass e apresentação. EXTBUF/YUV
+e os primeiros campos do histórico de entrelaçamento não têm aceite.
+Os replays AOT dos dois jogos preservam as 57 capturas 2× da sessão C41;
+diferenças residuais contra Metal e o restore GoW I continuam abertos.
+FPS/áudio com foco e transições exigem aceitação própria antes da adoção.
+[Build, medidas e limites](evidence/gs-wgpu-aot-build.json).
 
 O ponto de integração candidato é o consumidor da fila GS, após a ordenação
 dos pacotes GIF. EE/VU AOT, DMA/VIF, IOP, áudio, input e cards continuam no

@@ -1,0 +1,620 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": "macOS ARM64 / Apple M4",
+  "status": "Experimental source-built GS/AOT host; normal product backend unchanged. This is build/integration evidence, not focused FPS/audio or full-state acceptance.",
+  "mechanism": {
+    "entry": "runtime_bridge::gs_runner::build; crates/launcher/examples/build_gs_runner.rs",
+    "reused": "PS2 Web Recomp existing AOT/runtime/GIF ordering/queue/SDL window/audio/input/cards; original PCSX2 GS frontend/cache/selectors/shaders through AotSession",
+    "owned": "GS host device/surface/bootstrap/services, audited runtime staging, CMake target export/import, input identity and supervised build",
+    "write_boundary": "Separate .work/gs-wgpu/runners cache; normal AOT, runner, receipt and cards read-only during build. No generated game sources compiled.",
+    "identity": "135 source/patch/tool files per game, SDL static archive/config/headers, existing AOT, component origin; GS original tree/headers, seven archives, target export, linked libraries and wgpu verified before/after building.",
+    "staging": "All eight preimages validated before any private replacement; complete temporary staging renamed into cache; incomplete or modified stage refused.",
+    "ownership": "GS session closes on owner before surface/device and SDL host teardown. Device request callbacks own late-completion state. Surface acquisition skips unavailable/zero/stopping windows; advertised Mailbox else FIFO.",
+    "build_only": true,
+    "normal_snapshot_version": 7,
+    "experimental_machine_snapshot_version": 10,
+    "default_CLI_or_package_adoption": false,
+    "GPU_timing": "Explicitly unavailable in experimental host; not reported as measured zero."
+  },
+  "source_adaptations": [
+    {
+      "path": "runtime/src/gs/gif.cpp",
+      "before_sha256": "0ff57e461b69d1bb9b02a8791a4ad49c73ad00bc8b3e0aaff98fd10df79a1593",
+      "after_sha256": "117ddb0bf06d7366e77a2df9936e60130c887367314b2dfe37e2969d0be7387e"
+    },
+    {
+      "path": "runtime/src/gs/gs.cpp",
+      "before_sha256": "f9f0ea92f58bc9ed6a299cfc664b2d8e51172790d9e8a93cc9bc5ecd75c7a43b",
+      "after_sha256": "cbdca06e00b2ad3a25627f32b1c953aa9e98293c5ad48e8f25ef2da52ba10c9d"
+    },
+    {
+      "path": "runtime/src/gs/gs.hpp",
+      "before_sha256": "21ec59f6993648ede6ab238ec87f4fa5efbb373a74a5b9aee2ed531ba8b46194",
+      "after_sha256": "7c2aa2e42f3a1572b0262b0decbcce318c3256b7de8f6012eca762d9217d57d1"
+    },
+    {
+      "path": "runtime/src/gs/queue.hpp",
+      "before_sha256": "656d1c8e522288fd70ff1231bd10f6309d0869de025a198338d6ab897e4555be",
+      "after_sha256": "efb7fb24d0c4ca362fb62c1ea53f5b04c598da097400b0bdc0372f8efd6db3c0"
+    },
+    {
+      "path": "runtime/src/system.cpp",
+      "before_sha256": "46d48944a946df2901fa81677958229d270e6fe487e22439ea71acc59ca3e0f8",
+      "after_sha256": "99295ebf17e547d220a0125e65e762a3364f1e3075d8b9bebbd78276a462974b"
+    },
+    {
+      "path": "host/window.cpp",
+      "before_sha256": "c7791813022272506d734ba0bbdbc67678b88d2a928ba3fb5aeb5872520160d4",
+      "after_sha256": "5ac1952a688fe125c2bc4764407dbbb019ad13b5ab6b69e96c3640cbc1cd29ce"
+    },
+    {
+      "path": "host/main.cpp",
+      "before_sha256": "8ded7dd67163bab8aa05ab431723db7f9183924eb2e01b54c822cd477bd74f04",
+      "after_sha256": "b0bae64fe3ab3b19c939ec37e38be6a98d4c44f2a39dccdd70c800464c33e377"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "before_sha256": "374c8a6412179286c2326c7154679790ec8fa52a6f7b51a609dd474a00d4f3b8",
+      "after_sha256": "ba077bd7852182829c8e229b4e18675890e7ebd473bb00d73e883ca816f9ff39"
+    }
+  ],
+  "source_builds": [
+    {
+      "game": "gow1",
+      "build": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "log_sha256": "41877153acc0bd942a72901b2822c85b74417f77baf008ce816565ed5761e55c"
+      },
+      "runner_sha256": "e01e771e7de2e28bcd25da350c518dbd3ef8f137ded09a3e41a676afe297564b",
+      "origin_sha256": "abf64f0413d5fff3082593a019174e9e9b1c21610616f5107488b30aadcfcc8b",
+      "input_revision": "95d5c8256943282f162350281c99bd0ec3a17f41b823f7b4dd0130ec2ff3e223",
+      "input_count": 135,
+      "stage_file_count": 83,
+      "AOT_header_count": 12,
+      "normal_receipt_sha256": "f9a83481201353fc4912b6a8d204ff9c02a8748e40e988a7d717abe22ca864ca",
+      "AOT_imported_without_regeneration": true
+    },
+    {
+      "game": "gow2",
+      "build": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "log_sha256": "6d4b9785a38f307dd0b738525285d30830947e3691b39e69f49cc87f2ad5fa42"
+      },
+      "runner_sha256": "1b71e2a7fe05e14ad2511bb366886c776ffbe49a58f33fbab7fe8e7ef9eaab15",
+      "origin_sha256": "bfbf4decbe004d399215bbdcffe7524d3c3665a88a289017d70e6468f74ac1d9",
+      "input_revision": "f67660a5d180654f0e2f1376e7fdbd812885d1c209dee95d6b60937e4d8408eb",
+      "input_count": 135,
+      "stage_file_count": 83,
+      "AOT_header_count": 12,
+      "normal_receipt_sha256": "5790e684089b5c6023b026a715a6411b40238099d8d64945638449856ebb426c",
+      "AOT_imported_without_regeneration": true
+    }
+  ],
+  "negative_controls": {
+    "header_changed_after_configure": {
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "header_changed_after_configure": true,
+      "explicit_header_refusal": true,
+      "installed_runner_absent": true,
+      "installed_origin_absent": true,
+      "isolated_header_restored": true,
+      "actual_project_header_unchanged": true,
+      "log_sha256": "81372387fce5c23394f8a53da2f4d9b195738611a137c1109a3674b08bd9ea5d",
+      "synthetic_game_only": true,
+      "CMake_installed_version_reused": true
+    },
+    "expected_refusal": "GS build input changed during preparation/build: Context.h",
+    "scope": "Only isolated own project header changed; real source stayed identical. Same installed CMake/Ninja reused.",
+    "Rust_regressions": [
+      "late bad CMake preimage refuses all earlier hardware-stage edits and preserves upstream",
+      "stale AOT runtime headers refused; recursive staged-source alias refused"
+    ]
+  },
+  "isolated_recovery_cache": {
+    "hostile_path": "spaces, apostrophe and non-ASCII in project root",
+    "retry": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "34e44de8a5398d7a3a7c4cc089f999b758a4f7ec8c1f0c7e2a3b1df3074f84cd"
+    },
+    "warm": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "34e44de8a5398d7a3a7c4cc089f999b758a4f7ec8c1f0c7e2a3b1df3074f84cd"
+    },
+    "same_recipe_and_directory": true,
+    "warm_ninja_no_work": true,
+    "scope": "Warm object reuse, no guest recompilation; elapsed build time is not game startup or FPS."
+  },
+  "own_synthetic_execution": {
+    "exit_code": 0,
+    "reaped": true,
+    "timed_out": false,
+    "all_mailbox_checks": true,
+    "expected_Exit": true,
+    "explicit_stop": true,
+    "log_sha256": "e96bc80bf1be9b896491761bfff112beabc2350d4301eabd8992171b2d44b77b",
+    "runner_sha256": "29c42fdc2a87fcab208205f3936c3784c68c227857b1b26671b68038d6bf5b2d",
+    "visible_window": false,
+    "synthetic_only": true,
+    "GS_rendering_coverage": false
+  },
+  "initial_synthetic_harness_failure": {
+    "result": {
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "all_mailbox_checks": false,
+      "expected_Exit": true,
+      "explicit_stop": true,
+      "log_sha256": "65ed240a01abdf7e8f877cebbfb18855d506e6817b509f852d429d0cb09eca37",
+      "runner_sha256": "29c42fdc2a87fcab208205f3936c3784c68c227857b1b26671b68038d6bf5b2d",
+      "visible_window": false,
+      "synthetic_only": true,
+      "GS_rendering_coverage": false
+    },
+    "cause": "Harness omitted PS2_PEEK, so no mailbox output was recorded. Runtime reached Exit; corrected harness explicitly enables peek and passes. Failure retained privately."
+  },
+  "AOT_replays": [
+    {
+      "game": "gow1",
+      "all_images_byte_identical_to_C41": true,
+      "sample_period_frames": 100,
+      "command_digest": {
+        "commands_sha256": "3f563e9962f7a8328d7a4704f81f0019c478b72aa3c2ee4c0e230e17e7d59e21",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": "6455797",
+        "payload_bytes": "7536513568",
+        "frames": "3000"
+      },
+      "FIFO_return_exercised": false,
+      "result": {
+        "game": "gow1",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 3000,
+        "scale": 2,
+        "trace_commands": true,
+        "binary_sha256": "e01e771e7de2e28bcd25da350c518dbd3ef8f137ded09a3e41a676afe297564b",
+        "log_sha256": "70aae3120c6b00bd74ce611af123e286f8bf103fedd28898f85416a058531383",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "C41_log_sha256": "91f53cf70262b0c4837e5c13ed5848117496ca4b3e9d9d32c4a87297d80f8c27",
+      "sample_count": 30,
+      "sample_manifest_sha256": "e344cf58aeab46d26e49bc751768df3b818f9e2a1ae9f1d78ff7acb9c2f6232f"
+    },
+    {
+      "game": "gow2",
+      "all_images_byte_identical_to_C41": true,
+      "sample_period_frames": 100,
+      "command_digest": {
+        "commands_sha256": "db189611f6d4ce2200e06901ac314a17bdb7c58ec0a842d19026b330b88be3be",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": "9054689",
+        "payload_bytes": "6137106704",
+        "frames": "2700"
+      },
+      "FIFO_return_exercised": false,
+      "result": {
+        "game": "gow2",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 2700,
+        "scale": 2,
+        "trace_commands": true,
+        "binary_sha256": "1b71e2a7fe05e14ad2511bb366886c776ffbe49a58f33fbab7fe8e7ef9eaab15",
+        "log_sha256": "75744586839faff93d61909b67d0f8ed1e6bd4d21fa9cbea600f7f9ef5fa558a",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "C41_log_sha256": "df88914d86e1a61c21894e922ce1351fcd420172f0d5db28c9d1782cd6b47a36",
+      "sample_count": 27,
+      "sample_manifest_sha256": "711ea2b24e1abd66e612704498949199644b604448435f9e7342af7ee44c847a"
+    }
+  ],
+  "diagnostic_disabled": [
+    {
+      "game": "gow1",
+      "traced_and_untraced_images_identical": true,
+      "images": 30,
+      "result": {
+        "game": "gow1",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 3000,
+        "scale": 2,
+        "trace_commands": false,
+        "binary_sha256": "e01e771e7de2e28bcd25da350c518dbd3ef8f137ded09a3e41a676afe297564b",
+        "log_sha256": "be537df1a7d875a3732a43fa8bf9e85d756f869c058e1e8640199079996d17b5",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      }
+    },
+    {
+      "game": "gow2",
+      "traced_and_untraced_images_identical": true,
+      "images": 27,
+      "result": {
+        "game": "gow2",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 2700,
+        "scale": 2,
+        "trace_commands": false,
+        "binary_sha256": "1b71e2a7fe05e14ad2511bb366886c776ffbe49a58f33fbab7fe8e7ef9eaab15",
+        "log_sha256": "14d96f280cf7d6f7ac1bfba659debbde7f3edb550dbd8b5c46108a0b4d1eeae9",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      }
+    }
+  ],
+  "experimental_v10_resume": [
+    {
+      "game": "gow1",
+      "scale": 1,
+      "checkpoint_frame": 2200,
+      "final_snapshot_frame": 2900,
+      "stop_frame": 3000,
+      "images_byte_identical_to_C41_resumed": 8,
+      "CPU_RAM_scratchpad_and_GS_equal_to_C41_resumed": true,
+      "whole_snapshot_byte_identical": true,
+      "different_bytes": 0,
+      "all_differences_in_ABI_proven_Thread_padding": true,
+      "snapshot_sha256": "8d728f2141cfade4cf6b49a264ea3fb3f9d82c3aadcce403393cd46ae49f0be6",
+      "C41_resumed_snapshot_sha256": "8d728f2141cfade4cf6b49a264ea3fb3f9d82c3aadcce403393cd46ae49f0be6",
+      "result": {
+        "game": "gow1",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 3000,
+        "scale": 1,
+        "trace_commands": true,
+        "binary_sha256": "e01e771e7de2e28bcd25da350c518dbd3ef8f137ded09a3e41a676afe297564b",
+        "log_sha256": "fe7ddfc7e51bd5097a786b8e1d8b8905ebbef2b47d8c5345c4bf43fa12086c83",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "acceptance": "Same behavior as C41 resumed run; GoW I continuous-vs-resumed graphics FAIL is retained, not reclassified."
+    },
+    {
+      "game": "gow2",
+      "scale": 1,
+      "checkpoint_frame": 2000,
+      "final_snapshot_frame": 2600,
+      "stop_frame": 2700,
+      "images_byte_identical_to_C41_resumed": 7,
+      "CPU_RAM_scratchpad_and_GS_equal_to_C41_resumed": true,
+      "whole_snapshot_byte_identical": true,
+      "different_bytes": 0,
+      "all_differences_in_ABI_proven_Thread_padding": true,
+      "snapshot_sha256": "3309b036c6eee979a6a34bcd120cf582a3f7563aabdc80b88d718a86b24b4de9",
+      "C41_resumed_snapshot_sha256": "3309b036c6eee979a6a34bcd120cf582a3f7563aabdc80b88d718a86b24b4de9",
+      "result": {
+        "game": "gow2",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 2700,
+        "scale": 1,
+        "trace_commands": true,
+        "binary_sha256": "1b71e2a7fe05e14ad2511bb366886c776ffbe49a58f33fbab7fe8e7ef9eaab15",
+        "log_sha256": "c4ffeed149d1767a1c7097f0081f5dcf4cbb921d47fcd093dd7e7df06f2e041b",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "acceptance": "Same behavior as C41 resumed run; GoW I continuous-vs-resumed graphics FAIL is retained, not reclassified."
+    }
+  ],
+  "device_fixture": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": true,
+    "binary_sha256": "107bf055ca8a3932690e194abd886924aeadc99a299e5ef5e1b61e4b5872d89a",
+    "log_sha256": "849635961811551cae49fdac633a2020775832924556f0eae3efa63ea4097084",
+    "cases": 14431,
+    "summary": [
+      33220622,
+      0,
+      8859,
+      222,
+      143
+    ]
+  },
+  "session_fixture": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": true,
+    "cases": 643,
+    "summary": [
+      643,
+      718004272,
+      0,
+      0
+    ],
+    "stop_lines": [
+      "EXPLICIT_STOP: GS AOT session fixture completed; no guest CPU started"
+    ],
+    "binary_sha256": "6b1b8dc6687ecc35fab9f1166f2bb7376a662630f9df6b83b292328ad958baa5",
+    "log_sha256": "2eabd6b3629172bec45b1a69f463d810c998fc41951a5afe5ee58c8e15950d51"
+  },
+  "strict_known_failures": {
+    "rerun_this_increment": false,
+    "reason": "Device check executable is byte-identical to C41; build/export/host changes do not change the tested device binary. Strict failures remain failures.",
+    "C41_evidence": "gs-wgpu-aot-session.json",
+    "HW_SW_points_differences": 18,
+    "Metal_ColorClip_clear_differences": 166782,
+    "device_binary_identical": true
+  },
+  "integrity": {
+    "audited_inputs": 28,
+    "input_revision": "958c37cd088844e452af257c1ed0dd94d4ea1a4a1f41a5450c09496cdd9477e9",
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+      "verified_now": true
+    },
+    "aot_checks_sha256": "6b1b8dc6687ecc35fab9f1166f2bb7376a662630f9df6b83b292328ad958baa5",
+    "aot_library_sha256": "34688abd80b4bbfaa7606bee5027f2675f18ed3990ebc816113d2b7bff5685c1",
+    "gow1_EE_VU_shared_headers_verified": 12,
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "kind": "runner",
+        "sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "card",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "runner",
+        "sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "card",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "aot",
+        "sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "aot",
+        "sha256": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+        "verified_now": true
+      }
+    ],
+    "GS_library_sha256": "a714edbd44413360f6c027b72e0b5afe555f05327c253938e7a6be636cd52b73",
+    "runtime_archive_sha256": "917827e63546c48e1c6b72cd90354a9a1cc5fb33a3d6b1b823bd45239235db69",
+    "wgpu_files_verified": 3,
+    "linked_libraries_verified": 6,
+    "original_source_changed": false,
+    "component_checks_sha256": "107bf055ca8a3932690e194abd886924aeadc99a299e5ef5e1b61e4b5872d89a",
+    "component_export_sha256": "f787a70187fa74ed82bd7735e8a1fa74a2a0c5646e9da435656f0460b64c8359",
+    "component_archives_verified": {
+      "adapter/libps2_reloaded_gs_aot.a": "34688abd80b4bbfaa7606bee5027f2675f18ed3990ebc816113d2b7bff5685c1",
+      "adapter/libps2_reloaded_gs_wgpu.a": "fd1c61f45f4a888dc7e22a967ea662228ec16d50951ba40a9c5933ac36ceafa6",
+      "cpuinfo/libcpuinfo.a": "25d7a3be36c999588e44a5d443118056c2a5021af1c271240087ab5488143c4d",
+      "fmt/libfmt.a": "6751b26be589ad0d072937babbc0579c5795b9ab7d3184c0ae510861ed65a735",
+      "libps2_reloaded_gs_core.a": "a714edbd44413360f6c027b72e0b5afe555f05327c253938e7a6be636cd52b73",
+      "lzma/libpcsx2-lzma.a": "73d8099b45ec73f7a31de2674a69705dd2b6bbdbca267ec953265e6681924937",
+      "vixl/libvixl.a": "f9ee8f0fcf844fcadea12e6127242001a52ffdc86c4c4faa4740111fd8359512"
+    },
+    "source_builds": [
+      {
+        "game": "gow1",
+        "runner_sha256": "e01e771e7de2e28bcd25da350c518dbd3ef8f137ded09a3e41a676afe297564b",
+        "origin_sha256": "abf64f0413d5fff3082593a019174e9e9b1c21610616f5107488b30aadcfcc8b",
+        "input_revision": "95d5c8256943282f162350281c99bd0ec3a17f41b823f7b4dd0130ec2ff3e223",
+        "inputs_verified": 135,
+        "stage_files_verified": 83,
+        "AOT_runtime_headers_verified": 12,
+        "normal_receipt_sha256": "f9a83481201353fc4912b6a8d204ff9c02a8748e40e988a7d717abe22ca864ca",
+        "normal_receipt_unchanged": true,
+        "AOT_imported_without_regeneration": true,
+        "snapshot_format": 10
+      },
+      {
+        "game": "gow2",
+        "runner_sha256": "1b71e2a7fe05e14ad2511bb366886c776ffbe49a58f33fbab7fe8e7ef9eaab15",
+        "origin_sha256": "bfbf4decbe004d399215bbdcffe7524d3c3665a88a289017d70e6468f74ac1d9",
+        "input_revision": "f67660a5d180654f0e2f1376e7fdbd812885d1c209dee95d6b60937e4d8408eb",
+        "inputs_verified": 135,
+        "stage_files_verified": 83,
+        "AOT_runtime_headers_verified": 12,
+        "normal_receipt_sha256": "5790e684089b5c6023b026a715a6411b40238099d8d64945638449856ebb426c",
+        "normal_receipt_unchanged": true,
+        "AOT_imported_without_regeneration": true,
+        "snapshot_format": 10
+      }
+    ]
+  },
+  "validation": {
+    "project_check": {
+      "mode": "project",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "53cbd22febbe4251492d566b1eb5843b2a9dbc09b5da0bcb571c5f1f7771132c"
+    },
+    "native_check": {
+      "mode": "native",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "6cdfeebb930edccde32c97de141bc5254122e4289b362e98c02b73bcce41fcf4"
+    },
+    "GPU_smoke": {
+      "mode": "gpu",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "671f9ea14a20002d79b06ef5408464fe40886cfa115f4dce3d29af98e8db1005"
+    },
+    "native_smoke_receipts": {
+      "CPU_sha256": "eafb21b6db2f4559c68683f7acfaba2143d7c98298940bcb03ffafd02135b0e4",
+      "GPU_sha256": "c45254237240af223103f68dd169406138fefe7e290d271de864df107aed7e5a",
+      "historical_published_sha256": "3eb5bd69c908ed87b8e08c2ae37b3c77490914deefddec41cd5ac8cbe94ea169",
+      "historical_receipt_restored": true,
+      "scope": "Fresh CPU/GPU receipts private; GPU smoke up to3x. Historical broader1-8x receipt kept byte-identical."
+    },
+    "repository_check": {
+      "mode": "repository",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "7c062803fea9b5ca0baefff111b3fdb9c0ba626423ce9a56813c404a38a02dea"
+    }
+  },
+  "limitations": [
+    "No visible game window, output audio, focus transitions or FPS acceptance in this increment. Focused 2x acceptance precedes new real-game4x tests.",
+    "57 captures every100 frames retain C41/C40 output; residual native Metal differences remain maximum channel2 for GoW I and3 for GoW II. FIFO return not exercised by these game replays.",
+    "v10 compatibility checks compare new resumed output against prior resumed output, not general save-state correctness. The known GoW I continuous-vs-resumed graphics FAIL remains open (also direct Metal). First99 post-restore frames and arbitrary partial-primitive/cache/history boundaries unaccepted.",
+    "No automatic developer-prerequisite acquisition or normal runner/package promotion. Build recipe currently requires macOS ARM64; API portability does not certify Linux/Windows.",
+    "Campaign, independent game timing/behavior, extended AV sync and replacement physical controller remain open.",
+    "SDK launcher template retains existing6errors/2warnings/0waivers; unchanged baseline is not SDK conformance."
+  ],
+  "code_review": {
+    "reviewer": "independent existing project agent",
+    "static": "SDL identity and component/GS header binding P2 findings fixed; no remaining static P1/P2.",
+    "final_receipts": "Approved for experimental C42 commit/PR; no pending P1/P2. Independent reviewer verified135 inputs,83 staged files and12 AOT headers per game, four gate logs/hashes,57 captures/commands,15 resumed samples against C41 resumed output, historical smoke restoration and PT/EN limits. GoW I continuous/resumed FAIL and focused window/audio/platform acceptance remain open. Final candidate and postcommit scans required before push."
+  },
+  "replay_protocol": {
+    "scale": 2,
+    "headless": true,
+    "sample_every_frames": 100,
+    "GoW_I": {
+      "frames": 3000,
+      "press": [
+        "300:start:6",
+        "600:down:6",
+        "900:cross:12",
+        "1600:cross:12",
+        "1900:cross:12"
+      ]
+    },
+    "GoW_II": {
+      "frames": 2700,
+      "press": [
+        "360:down:4",
+        "400:cross:4",
+        "900:cross:4",
+        "1200:cross:4"
+      ]
+    },
+    "deadline_seconds": 120,
+    "persistent_card": "copied to private run directory; original checked unchanged",
+    "stop": "frame limit reached plus explicit host return and reaped process",
+    "not_a_performance_benchmark": true
+  },
+  "sdk_template_baseline": {
+    "result": {
+      "mode": "sdk-baseline",
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119"
+    },
+    "errors": 6,
+    "warnings": 2,
+    "waivers": 0,
+    "unchanged": "same log SHA256 as reviewed main; native CLI scope, no conformance claim or new waiver",
+    "publication_result": {
+      "mode": "sdk-publication",
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119"
+    },
+    "identical_log_before_and_after": true
+  },
+  "publication_scans": {
+    "scratch": {
+      "exit_code": 1,
+      "findings": 5,
+      "redacted": true,
+      "max_file_MB": 16,
+      "archive_depth": 0,
+      "triage": "Four key-identifier/code matches in byte-identical pinned ImGui/xxhash sources; one SDL_hidapi.h SHA256 map entry recomputed against installed header. All five are non-credential matches; no exclusions or source changes applied.",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Private C42 scratch including isolated pinned GS source and receipts; binaries/large files outside scanner text/16MB scope."
+    },
+    "history_and_publication": "All-history/HEAD and full source candidate scans found zero credentials. Final receipt metadata and postcommit HEAD scan are commit/push gates retained privately.",
+    "history_before_commit": {
+      "mode": "scanner",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "1f7000b69b82b1cbd2f46e9b4ff7358c17a5767f0f239f260ba3d070f2f05850"
+    },
+    "source_candidate_before_final_review": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "files": 290,
+      "findings": 0,
+      "suspected_paths": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inventory_sha256": "6bfde680ab900ef70cc93c9c30baea4f8238ef2d209b185c6a9f4c2a29ca7711",
+      "redacted": true,
+      "max_file_MB": 16
+    }
+  }
+}

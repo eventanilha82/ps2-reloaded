@@ -17,6 +17,7 @@ runners still use the PS2 Web Recomp renderer.
 | `Context.h` | Queries the borrowed adapter identity and retains host instance/device; creates no adapter, window, surface or audio |
 | `selector_macros.inc` | Maps GS selectors to reused Vulkan shader variants |
 | `tests/` | Synthetic inputs, original Metal comparison and SW characterization |
+| `runtime/` | Experimental GS/AOT host: device/surface, services, session and existing AOT linked through the SDL host |
 | `provenance.json` | Revision, hashes and resource interface transformations |
 
 The host defines CMake targets `ps2_reloaded_gs_core` and
@@ -123,8 +124,17 @@ Receipts record linked libraries, inputs and binaries. Preparation refuses
 modified sources and links at mutable destinations; warm builds reuse
 objects. Input hashes invalidate local objects even when timestamps are
 preserved. The command does not execute the test or open a window.
-Automatic acquisition of these prerequisites and adoption by game runners
-remain pending.
+Automatic acquisition of these prerequisites and adoption by normal runners
+remain pending. The component exports `GSComponentTargets.cmake`, retaining
+the actual library graph, includes and definitions for the experimental host.
+
+Rust builder `gs_runner::build` links existing game AOT to `runtime/` in a
+separate cache. GIF queue/ordering, CPU, audio, window, input and cards remain
+PS2 Web Recomp code; GS receives commands through the C41 session. All eight
+source adaptations are checked before writing staging files. Original files,
+normal receipt and saves are read-only during the build.
+[C42 command and contract](../../docs/en/development.md#experimental-gs-runner-build).
+This entry builds without running a game or promoting the backend.
 
 Pipeline identity includes immutable descriptor state; FIX remains dynamic
 blend color on each draw. Selector-indexed VS/PS modules are retained and

@@ -339,3 +339,22 @@ primitives and GPU history need separate acceptance. Removing the guard
 reproduces failure; missing-scissor controls are caught by own patterns.
 The no-Defrost control aborts and is not a completed run.
 [Evidence and scope](../evidence/gs-wgpu-aot-session.json). No external submission.
+
+## C42 — Reproducible GS/AOT host build
+
+Target: PS2 Reloaded integration. Rust imports each game's existing AOT and
+the GS CMake target graph. Eight exact source adaptations connect the GS
+queue consumer to C41, retaining GIF ordering/CPU effects and the existing
+SDL runtime/host. Device, surface and services have explicit ownership and
+GS-thread teardown without depending on the synthetic test host.
+
+The experimental cache includes sources, SDL, AOT, headers and component
+receipt. A header change after configuration prevents installation; restoring
+it permits retry and object reuse. Normal receipt/runner and cards are outside
+write destinations. Staging checks the entire batch before replacing private
+files.
+
+Status: builds and sampled replays of both titles on macOS ARM64; adoption,
+focused FPS/audio, GoW I restore and other platforms remain open.
+[Contract](development.md#experimental-gs-runner-build),
+[evidence](../evidence/gs-wgpu-aot-build.json). No external submission.

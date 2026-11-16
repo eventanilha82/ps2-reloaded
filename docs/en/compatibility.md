@@ -57,6 +57,11 @@ do not accept windowed audio or FPS.
 
 The C41 public GS/AOT session retains all 57 2× captures and GS commands in these replays. Its snapshots use bounded Freeze v9; pending FIFO reads are refused. The candidate GoW I 1× restore retains image differences (maximum delta17), also reproduced with direct Metal; state acceptance remains open. Normal builds and the matrix above remain separate. [State and limits](../evidence/gs-wgpu-aot-session.json).
 
+C42 compiles both games' experimental hosts from source, importing existing
+AOT. The 2× replays preserve the same 57 captures and GS commands. This checks
+the build and sampled integration; it adds no FPS/audio, restore or platform
+acceptance. [Build and limits](../evidence/gs-wgpu-aot-build.json).
+
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
 native AOT; independent game-state and timing acceptance remains open.

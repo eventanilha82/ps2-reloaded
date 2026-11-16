@@ -34,6 +34,7 @@ pub struct Build {
     pub directory: PathBuf,
     pub checks: PathBuf,
     pub aot_checks: PathBuf,
+    pub targets: PathBuf,
     pub log: PathBuf,
 }
 
@@ -59,7 +60,7 @@ fn no_links(directory: &Path) -> Result<()> {
     Ok(())
 }
 
-fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String>) -> Result<()> {
+pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String>) -> Result<()> {
     for (name, expected) in inputs {
         let path = if name == "native/macos_autorelease.hpp" {
             ctx.project.join(name)
@@ -220,6 +221,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
     }
     let checks = build.join("adapter/ps2_reloaded_gs_wgpu_checks");
     let aot_checks = build.join("adapter/ps2_reloaded_gs_aot_checks");
+    let targets = build.join("GSComponentTargets.cmake");
     ensure!(
         native_arch(&checks)? == std::env::consts::ARCH,
         "GS component binary architecture differs from the host"
@@ -235,6 +237,18 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
     {
         libraries.insert(path.to_owned(), sha256(Path::new(path))?);
     }
+    let mut archives = BTreeMap::new();
+    for name in [
+        "libps2_reloaded_gs_core.a",
+        "adapter/libps2_reloaded_gs_wgpu.a",
+        "adapter/libps2_reloaded_gs_aot.a",
+        "fmt/libfmt.a",
+        "cpuinfo/libcpuinfo.a",
+        "vixl/libvixl.a",
+        "lzma/libpcsx2-lzma.a",
+    ] {
+        archives.insert(name, sha256(&build.join(name))?);
+    }
     let origin = directory.join("origin.json");
     gs_source::regular_or_absent(&origin)?;
     fsx::write_atomic(
@@ -247,6 +261,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
             "GS_library_sha256":sha256(&build.join("libps2_reloaded_gs_core.a"))?,
             "checks_sha256":sha256(&checks)?,
             "aot_checks_sha256":sha256(&aot_checks)?,
+            "targets_export_sha256":sha256(&targets)?,"archive_sha256":archives,
             "aot_library_sha256":sha256(&build.join("adapter/libps2_reloaded_gs_aot.a"))?
         }))?,
     )?;
@@ -255,6 +270,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         directory,
         checks,
         aot_checks,
+        targets,
         log,
     })
 }

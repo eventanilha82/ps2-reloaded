@@ -41,13 +41,17 @@ the process through the CLI and SDK.
 Adaptations are versioned under `patches/` and applied to private staging;
 the upstream checkout remains identifiable and clean. In current runners, the renderer and recompilers remain the reused
 PS2 Web components. The
-[C1–C35 record](CONTRIBUTIONS.md) describes local changes, including the
+[adaptation record](CONTRIBUTIONS.md) describes local changes, including the
 withdrawn experiment. These contributions have not been submitted upstream.
 
 Experimental component [`native/gs_wgpu`](../../native/gs_wgpu/README.en.md)
 reuses **PCSX2 2.8.2 GS**, by the PCSX2 Dev Team and contributors. Frontend,
 cache, selectors and shaders are theirs; mapping the GS interface to wgpu
-and the host bridge are our adaptations, under GPL-3.0-or-later. The original
+and the host bridge are our adaptations, under GPL-3.0-or-later. The C42 host
+reuses GS services and PS2 Web device/surface policy, retaining its runtime,
+window/audio and each game's existing AOT. Rust/CMake organizes staging,
+linking, provenance and cache for this experimental executable; it replaces
+neither recompilers nor the GS frontend. The original
 Metal backend serves as an independent control. Current game runners and
 packages do not select this path. [Provenance](../../native/gs_wgpu/provenance.json)
 and [verified scope](../evidence/gs-wgpu-assessment.json).

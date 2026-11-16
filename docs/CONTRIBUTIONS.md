@@ -346,3 +346,22 @@ primitivas incompletas e histórico GPU têm aceite separado. Omitir o guard
 reproduz a falha; omitir comandos de scissor é detectado pelos padrões próprios.
 O controle sem Defrost aborta e não constitui execução completa.
 [Evidência e escopo](evidence/gs-wgpu-aot-session.json). Nenhum envio externo.
+
+## C42 — Build reproduzível do host GS/AOT
+
+Destino: integração PS2 Reloaded. Rust importa o AOT já compilado de cada
+jogo e o grafo CMake do GS. Um lote de oito adaptações exatas liga o consumidor
+da fila GS à sessão C41, preservando a ordenação/efeitos CPU do GIF e o
+runtime/host SDL existente. Device, superfície e serviços têm propriedade
+explícita e encerramento na thread GS, sem depender do host sintético.
+
+O cache experimental inclui fontes, SDL, AOT, headers e receipt do componente.
+Uma mudança de header após configurar impede instalar o resultado; restaurar
+o arquivo permite retry e reutilização dos objetos. Receipt/runner normal e
+cards ficam fora dos destinos de escrita. Staging valida o lote completo
+antes de substituir arquivos privados.
+
+Estado: build e replays amostrados dos dois títulos em macOS ARM64;
+adoção, FPS/áudio com foco, restore GoW I e outras plataformas abertos.
+[Contrato](development.md#build-experimental-do-runner-gs),
+[evidência](evidence/gs-wgpu-aot-build.json). Nenhum envio externo.
