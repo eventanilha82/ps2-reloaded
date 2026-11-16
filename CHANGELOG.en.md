@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **AA1 coordinates in GS/wgpu (C40):** line expansion in the original
+  GS/Metal frame, with Y conversion at output. Two hashed adaptations
+  preserve other selectors and formulas; an own fixture verifies RGBA,
+  unwritten depth and short-line visibility.
 - **Depth copies in GS/wgpu (C39):** `Depth32FloatStencil8` regions reach
   `R32F` through a complete-source GPU read and a buffer offset. Preserves
   bits, destination guards and clears; own/Metal fixtures cover padding,

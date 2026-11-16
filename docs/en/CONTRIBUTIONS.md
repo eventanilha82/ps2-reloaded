@@ -305,3 +305,17 @@ Metal, including pending clears, destination offsets and row padding.
 Controls introduce incorrect origins. Scene coverage and FPS/audio
 acceptance remain separate. [Evidence](../evidence/gs-wgpu-depth-regions.json).
 No upstream submission.
+
+## C40 — AA1 coordinates in the GS/wgpu device
+
+Destination: our shader adaptation of the reused GS. `LineAA1` expansion
+retains the original Metal coordinate frame; Y inversion moves from vertex
+loading to output-position assignment. Two preimage/hash-checked substitutions
+retain other selectors and existing formulas.
+
+The own grid detects geometry/interpolation differences in short lines,
+with coverage on/off and Always/GEQUAL. The same binary fails before, passes
+with the adaptation and reproduces its failures when disabled. Full RGBA is
+compared; raw Z confirms the seed and absence of writes. Finite coverage
+does not certify every backend or FPS/audio.
+[Evidence](../evidence/gs-wgpu-aa1-coordinates.json). No upstream submission.

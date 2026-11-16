@@ -48,12 +48,12 @@ AV sync or other platforms. [Contracts, comparison and limits](../evidence/gs-wg
 The experimental library completes own GoW I (3,000 frames) and II (2,700)
 replays at 2×/1024×896. GS-command/register digests agree with native Metal;
 FIFO returns were not exercised. Sampling every 100 frames covers 30 GoW I
-and 27 GoW II images. Maximum channel deltas are 35 and 3, respectively.
-GoW I's larger difference passes through AA1 lines with depth testing and
-remains under investigation; the one-unit bound of the three C38 anchors
-does not cover the other images. This finite coverage does not accept
-complete fidelity, windowed audio or FPS.
-[Current results and limits](../evidence/gs-wgpu-depth-regions.json).
+and 27 GoW II images. C40 reduces GoW I's maximum channel delta from 35
+to 2 by retaining AA1-line expansion coordinates. GoW II preserves all 27
+previous captures, with maximum delta 3. No sample has a delta above 5;
+residual differences and complete coverage remain open. Headless captures
+do not accept windowed audio or FPS.
+[Results and limits](../evidence/gs-wgpu-aa1-coordinates.json).
 
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match

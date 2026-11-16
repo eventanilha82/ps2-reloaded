@@ -33,16 +33,18 @@ A apresentação usa targets emprestados pelo host, e uploads agrupados
 preservam faixas de vértices, índices e constantes até a submissão.
 Passes HW compatíveis reutilizam o encoder, encerrado antes de cópias,
 clears e trocas de RT/DS. O componente passa nas fixtures; a última coleta
-2× terminou sem faltas de áudio, mas sem foco ou aceite humano. A prova usa
+com janela em 2× terminou sem faltas de áudio, mas sem foco ou aceite humano. A prova usa
 um subconjunto do GS e não equivale ao backend
 Metal completo. Aceitar 2×, ampliar cenas e validar transições precede novas
 medições em 4×. Os runners vigentes são preservados até o aceite técnico.
 Nenhum limite da API wgpu foi estabelecido. C37 porta o ajuste de profundidade
 Apple do Metal; C38 explicita os limites das leituras inteiras, e C39 preserva
 regiões de profundidade por cópias GPU válidas. Os replays em 2× mantêm
-comandos GS iguais ao controle. A amostragem ampliada de 57 imagens revela
-diferenças AA1 em GoW I que continuam abertas, junto ao aceite de janela/áudio.
-[Evidência atual](evidence/gs-wgpu-depth-regions.json).
+comandos GS iguais ao controle. C40 conserva as coordenadas de expansão AA1;
+a comparação de 57 imagens registra delta máximo 2 em GoW I (antes 35) e 3
+em GoW II, cujas capturas são preservadas. Diferenças residuais, cobertura
+e aceite de janela/áudio continuam abertos.
+[Evidência atual](evidence/gs-wgpu-aa1-coordinates.json).
 [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 Os alvos
 no Apple M4 são 2×/4× a 60 FPS e 8× próximo de 50 FPS no trecho de referência;

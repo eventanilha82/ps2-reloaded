@@ -49,11 +49,11 @@ A biblioteca experimental completa replays próprios de GoW I (3.000 frames)
 e II (2.700), em 2×/1024×896. Digests dos comandos e registradores GS
 coincidem com o controle Metal; retornos FIFO não foram exercitados.
 Amostragem a cada 100 frames cobre 30 imagens de GoW I e 27 de GoW II.
-O delta máximo por canal é 35 e 3, respectivamente. A divergência maior de
-GoW I passa por linhas AA1 com teste de profundidade e continua em investigação;
-o limite de uma unidade dos três anchors C38 não cobre as demais imagens.
-Essa cobertura finita não homologa fidelidade completa, áudio ou FPS com janela.
-[Resultados atuais e limites](evidence/gs-wgpu-depth-regions.json).
+C40 reduz o delta máximo por canal de GoW I de 35 para 2 ao conservar as
+coordenadas de expansão de linhas AA1. GoW II mantém as 27 capturas anteriores,
+com delta máximo 3. Nenhuma amostra tem delta maior que 5; diferenças residuais
+e cobertura completa permanecem abertas. Essas capturas headless não homologam
+áudio ou FPS com janela. [Resultados e limites](evidence/gs-wgpu-aa1-coordinates.json).
 
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com

@@ -59,6 +59,21 @@ Full-source requests retain their dimensions and pitch. Fixtures cover
 regions, offsets, padding, Z patterns and guards against own expectations
 and Metal. [C39 contract](../evidence/gs-wgpu-depth-regions.json).
 
+## Line coordinates in GS/wgpu
+
+C40 keeps `LineAA1` expansion in the original GS/Metal coordinate frame.
+Y inversion occurs at output-position assignment, after expansion; other
+selectors retain their paths. Converting Y during vertex loading changed
+geometry/interpolation for very short lines. Reused AA1, color and depth-test
+formulas remain unchanged.
+
+Two preimage/hash-checked substitutions form the eighth TFX stage. An own
+grid varies direction, phase, Z and constant/gradient interpolated color,
+with coverage on/off and Always/GEQUAL tests. It compares full RGBA and checks
+the raw Z seed before/after; it does not measure interpolated fragment Z.
+The same binary fails without the adaptation, passes with it and fails
+again when it is disabled. [C40 evidence](../evidence/gs-wgpu-aa1-coordinates.json).
+
 ## AA1 and interpolation
 
 AA1 computes line/triangle-edge coverage with seven-bit alpha. Edges test
