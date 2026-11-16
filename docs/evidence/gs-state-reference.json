@@ -1,0 +1,801 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": "macOS ARM64 / Apple M4",
+  "status": "Shared target-cache reconstruction characterized; Metal fixture now retains the same native size history as C44. No renderer or performance improvement is claimed.",
+  "reference_scope": {
+    "original_device": "PCSX2 2.8.2 GSDeviceMTL",
+    "frontend": "Same pinned GS with the existing C43 clear and C44 cache API adaptations; original source tree is intact.",
+    "AOT_game_control": "Private copy switches device construction/flush/wait between original Metal and wgpu. Both arms retain the same AotSession codec2, configuration, AOT and host. No new guest CPU or renderer.",
+    "full_PCSX2_app_state_handling_tested": false,
+    "synthetic_Metal_reference": "Direct GS Freeze/Defrost and typed size-history vector, independent of the AotSession envelope/parser. No supersampled textures are serialized.",
+    "product_change": "Only native/gs_wgpu/tests/aot_session.cpp changes. Runtime/shaders, guest logic, clocks and normal game builds are unchanged."
+  },
+  "first_GoW_II_frame_1x": {
+    "checkpoint_frame": 2000,
+    "stop_frame": 2100,
+    "postload_frames": 100,
+    "native_Metal_different_frames": 1,
+    "native_Metal_differences": [
+      {
+        "frame": 2001,
+        "different_pixels": 519,
+        "max_delta": 1,
+        "byte_identical": false
+      }
+    ],
+    "original_Metal_final_GS_equal": true,
+    "ordered_inputs_equal": true,
+    "FIFO_return_exercised": false,
+    "restore_RGB_delta_vs_wgpu": {
+      "frame": 2001,
+      "RGB_restore_delta_arrays_identical": true,
+      "different_delta_channels": 0,
+      "interpretation": "The change after restore has exactly the same locations/signs/magnitudes with the original Metal device and wgpu. This is the shared embedded GS/AotSession boundary, not a test of full PCSX2 app save handling."
+    },
+    "absolute_Metal_vs_wgpu_images": [
+      {
+        "mode": "continuous",
+        "frame": 2001,
+        "byte_identical_pixels": false,
+        "different_pixels": 17,
+        "max_delta": 1
+      },
+      {
+        "mode": "continuous",
+        "frame": 2002,
+        "byte_identical_pixels": false,
+        "different_pixels": 17,
+        "max_delta": 1
+      },
+      {
+        "mode": "continuous",
+        "frame": 2100,
+        "byte_identical_pixels": false,
+        "different_pixels": 17,
+        "max_delta": 1
+      },
+      {
+        "mode": "resumed",
+        "frame": 2001,
+        "byte_identical_pixels": false,
+        "different_pixels": 17,
+        "max_delta": 1
+      },
+      {
+        "mode": "resumed",
+        "frame": 2002,
+        "byte_identical_pixels": false,
+        "different_pixels": 17,
+        "max_delta": 1
+      },
+      {
+        "mode": "resumed",
+        "frame": 2100,
+        "byte_identical_pixels": false,
+        "different_pixels": 17,
+        "max_delta": 1
+      }
+    ],
+    "sample_manifest_sha256": "87d4f05ac53bdc2e4e6627e1436c94c0918b37f93498cd6f2e6d1f40b57b3bb6",
+    "receipts": [
+      {
+        "mode": "baseline",
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "log_sha256": "5e2e9b142a8fd64d7ba76361f59d4fed09871314e334532ebda7a7af7038d976",
+        "runner_sha256": "ec5c18e3d753becc226aea8187285f0e8be8b52b49445d34b7d31ded18c7a6c7",
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "original_card_unchanged": true,
+        "GS_errors": false,
+        "captured_frames": 120,
+        "end_GS_snapshot_saved": true,
+        "digest_boundary_set": true,
+        "digest_reset_count": 1,
+        "expected_diagnostic": true,
+        "direct_Metal_control": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      {
+        "mode": "resumed",
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "log_sha256": "916052314cd018edcc40ee8284e328fa42bcdc5df7329adbdf393385b5463379",
+        "runner_sha256": "ec5c18e3d753becc226aea8187285f0e8be8b52b49445d34b7d31ded18c7a6c7",
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "original_card_unchanged": true,
+        "GS_errors": false,
+        "captured_frames": 100,
+        "end_GS_snapshot_saved": true,
+        "digest_boundary_set": true,
+        "digest_reset_count": 1,
+        "expected_diagnostic": true,
+        "direct_Metal_control": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      }
+    ]
+  },
+  "GoW_II_2x": {
+    "checkpoint_frame": 2000,
+    "stop_frame": 2100,
+    "sample_frames": [
+      2001,
+      2002,
+      2003,
+      2050,
+      2100
+    ],
+    "backends": [
+      {
+        "backend": "metal",
+        "scale": 2,
+        "samples": [
+          {
+            "frame": 2001,
+            "byte_identical": false,
+            "different_pixels": 737746,
+            "max_delta": 166,
+            "dimensions": "1024 896"
+          },
+          {
+            "frame": 2002,
+            "byte_identical": true,
+            "different_pixels": 0,
+            "max_delta": 0,
+            "dimensions": "1024 896"
+          },
+          {
+            "frame": 2003,
+            "byte_identical": true,
+            "different_pixels": 0,
+            "max_delta": 0,
+            "dimensions": "1024 896"
+          },
+          {
+            "frame": 2050,
+            "byte_identical": true,
+            "different_pixels": 0,
+            "max_delta": 0,
+            "dimensions": "1024 896"
+          },
+          {
+            "frame": 2100,
+            "byte_identical": true,
+            "different_pixels": 0,
+            "max_delta": 0,
+            "dimensions": "1024 896"
+          }
+        ],
+        "final_GS_state_equal": true,
+        "final_GS_different_bytes": 0,
+        "ordered_GS_inputs_equal": true,
+        "FIFO_return_exercised": false,
+        "receipts": [
+          {
+            "backend": "metal",
+            "mode": "continuous",
+            "exit_code": 0,
+            "reaped": true,
+            "timed_out": false,
+            "log_sha256": "53018e6e6352b07a6052d82954315eaa1d679fa43ed3c513c645f62193186869",
+            "runner_sha256": "4265aeaec56ffa8e7f24594baa69ce7ec4251873da4e617b6784097c9c190e84",
+            "frame_limit_reached": true,
+            "explicit_return": true,
+            "normal_card_unchanged": true,
+            "GS_errors": false,
+            "captured_frames": 5,
+            "direct_Metal_marker": true,
+            "end_GS_snapshot_saved": true,
+            "digest_reset_count": 1,
+            "visible_window": false,
+            "audio_output_tested": false,
+            "scale": 2
+          },
+          {
+            "backend": "metal",
+            "mode": "resumed",
+            "exit_code": 0,
+            "reaped": true,
+            "timed_out": false,
+            "log_sha256": "ae5ec5c1ae720c0c79b96a85f6d98d0268af9211da883838709b7ce4c12c724a",
+            "runner_sha256": "4265aeaec56ffa8e7f24594baa69ce7ec4251873da4e617b6784097c9c190e84",
+            "frame_limit_reached": true,
+            "explicit_return": true,
+            "normal_card_unchanged": true,
+            "GS_errors": false,
+            "captured_frames": 5,
+            "direct_Metal_marker": true,
+            "end_GS_snapshot_saved": true,
+            "digest_reset_count": 1,
+            "visible_window": false,
+            "audio_output_tested": false,
+            "scale": 2
+          }
+        ]
+      },
+      {
+        "backend": "wgpu",
+        "scale": 2,
+        "samples": [
+          {
+            "frame": 2001,
+            "byte_identical": false,
+            "different_pixels": 737746,
+            "max_delta": 166,
+            "dimensions": "1024 896"
+          },
+          {
+            "frame": 2002,
+            "byte_identical": true,
+            "different_pixels": 0,
+            "max_delta": 0,
+            "dimensions": "1024 896"
+          },
+          {
+            "frame": 2003,
+            "byte_identical": true,
+            "different_pixels": 0,
+            "max_delta": 0,
+            "dimensions": "1024 896"
+          },
+          {
+            "frame": 2050,
+            "byte_identical": true,
+            "different_pixels": 0,
+            "max_delta": 0,
+            "dimensions": "1024 896"
+          },
+          {
+            "frame": 2100,
+            "byte_identical": true,
+            "different_pixels": 0,
+            "max_delta": 0,
+            "dimensions": "1024 896"
+          }
+        ],
+        "final_GS_state_equal": true,
+        "final_GS_different_bytes": 0,
+        "ordered_GS_inputs_equal": true,
+        "FIFO_return_exercised": false,
+        "receipts": [
+          {
+            "backend": "wgpu",
+            "mode": "continuous",
+            "exit_code": 0,
+            "reaped": true,
+            "timed_out": false,
+            "log_sha256": "ca5dcb75fa7bd5d2adc9b08ae7af8a73035b2ddeaddb853232ce40ac348e3b54",
+            "runner_sha256": "4265aeaec56ffa8e7f24594baa69ce7ec4251873da4e617b6784097c9c190e84",
+            "frame_limit_reached": true,
+            "explicit_return": true,
+            "normal_card_unchanged": true,
+            "GS_errors": false,
+            "captured_frames": 5,
+            "direct_Metal_marker": false,
+            "end_GS_snapshot_saved": true,
+            "digest_reset_count": 1,
+            "visible_window": false,
+            "audio_output_tested": false,
+            "scale": 2
+          },
+          {
+            "backend": "wgpu",
+            "mode": "resumed",
+            "exit_code": 0,
+            "reaped": true,
+            "timed_out": false,
+            "log_sha256": "c0783b271b6ab2dd034a10c0259a6f4bb36772e51ae259661e2d97cf8a4a3116",
+            "runner_sha256": "4265aeaec56ffa8e7f24594baa69ce7ec4251873da4e617b6784097c9c190e84",
+            "frame_limit_reached": true,
+            "explicit_return": true,
+            "normal_card_unchanged": true,
+            "GS_errors": false,
+            "captured_frames": 5,
+            "direct_Metal_marker": false,
+            "end_GS_snapshot_saved": true,
+            "digest_reset_count": 1,
+            "visible_window": false,
+            "audio_output_tested": false,
+            "scale": 2
+          }
+        ]
+      }
+    ],
+    "restore_delta_cross_backend": [
+      {
+        "frame": 2001,
+        "restore_RGB_delta_arrays_equal": false,
+        "different_delta_channels": 196
+      },
+      {
+        "frame": 2002,
+        "restore_RGB_delta_arrays_equal": true,
+        "different_delta_channels": 0
+      },
+      {
+        "frame": 2003,
+        "restore_RGB_delta_arrays_equal": true,
+        "different_delta_channels": 0
+      },
+      {
+        "frame": 2050,
+        "restore_RGB_delta_arrays_equal": true,
+        "different_delta_channels": 0
+      },
+      {
+        "frame": 2100,
+        "restore_RGB_delta_arrays_equal": true,
+        "different_delta_channels": 0
+      }
+    ],
+    "absolute_Metal_vs_wgpu_images": [
+      {
+        "mode": "continuous",
+        "frame": 2001,
+        "different_RGB_pixels": 58,
+        "maximum_channel_delta": 1
+      },
+      {
+        "mode": "continuous",
+        "frame": 2002,
+        "different_RGB_pixels": 58,
+        "maximum_channel_delta": 1
+      },
+      {
+        "mode": "continuous",
+        "frame": 2003,
+        "different_RGB_pixels": 58,
+        "maximum_channel_delta": 1
+      },
+      {
+        "mode": "continuous",
+        "frame": 2050,
+        "different_RGB_pixels": 58,
+        "maximum_channel_delta": 1
+      },
+      {
+        "mode": "continuous",
+        "frame": 2100,
+        "different_RGB_pixels": 58,
+        "maximum_channel_delta": 1
+      },
+      {
+        "mode": "resumed",
+        "frame": 2001,
+        "different_RGB_pixels": 47,
+        "maximum_channel_delta": 1
+      },
+      {
+        "mode": "resumed",
+        "frame": 2002,
+        "different_RGB_pixels": 58,
+        "maximum_channel_delta": 1
+      },
+      {
+        "mode": "resumed",
+        "frame": 2003,
+        "different_RGB_pixels": 58,
+        "maximum_channel_delta": 1
+      },
+      {
+        "mode": "resumed",
+        "frame": 2050,
+        "different_RGB_pixels": 58,
+        "maximum_channel_delta": 1
+      },
+      {
+        "mode": "resumed",
+        "frame": 2100,
+        "different_RGB_pixels": 58,
+        "maximum_channel_delta": 1
+      }
+    ],
+    "interpretation": "Both arms lose supersampled target contents on restore. First-frame aggregate counts/magnitude match; their complete delta arrays are not identical. Later sampled frames equal each arm continuous execution. This is not whole-interval equality."
+  },
+  "cache_interventions_1x": [
+    {
+      "mode": "continuous",
+      "no_load_or_Defrost": true,
+      "ordered_GS_inputs_equal_continuous": true,
+      "samples": [
+        {
+          "frame": 2001,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        },
+        {
+          "frame": 2002,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        },
+        {
+          "frame": 2003,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        },
+        {
+          "frame": 2050,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        },
+        {
+          "frame": 2100,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        }
+      ],
+      "receipt": {
+        "backend": "wgpu",
+        "mode": "continuous",
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "elapsed": 17.739810041995952,
+        "log_sha256": "2a636dbecb3205ac12e497c6d9d17e3e7038f3daa082e7886ed03855d3c9aa41",
+        "runner_sha256": "310e274684a4fdedee4ac69d8fc5fa5ecfb16be387a4af09bbdaa700c1958201",
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "normal_card_unchanged": true,
+        "GS_errors": false,
+        "captured_frames": 5,
+        "direct_Metal_marker": false,
+        "state_load_performed": false,
+        "size_history_purge_marker": false,
+        "end_GS_snapshot_saved": true,
+        "digest_reset_count": 1,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 1
+      }
+    },
+    {
+      "mode": "targets",
+      "no_load_or_Defrost": true,
+      "ordered_GS_inputs_equal_continuous": true,
+      "samples": [
+        {
+          "frame": 2001,
+          "different_pixels": 519,
+          "max_delta": 1,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": true
+        },
+        {
+          "frame": 2002,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": true
+        },
+        {
+          "frame": 2003,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": true
+        },
+        {
+          "frame": 2050,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": true
+        },
+        {
+          "frame": 2100,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": true
+        }
+      ],
+      "receipt": {
+        "backend": "wgpu",
+        "mode": "targets",
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "elapsed": 14.701090874994406,
+        "log_sha256": "be175bafccb275281214db35dd7978073086900dff0228d58ab87557e4ceeaf9",
+        "runner_sha256": "310e274684a4fdedee4ac69d8fc5fa5ecfb16be387a4af09bbdaa700c1958201",
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "normal_card_unchanged": true,
+        "GS_errors": false,
+        "captured_frames": 5,
+        "direct_Metal_marker": false,
+        "state_load_performed": false,
+        "size_history_purge_marker": true,
+        "end_GS_snapshot_saved": true,
+        "digest_reset_count": 1,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 1
+      }
+    },
+    {
+      "mode": "sources",
+      "no_load_or_Defrost": true,
+      "ordered_GS_inputs_equal_continuous": true,
+      "samples": [
+        {
+          "frame": 2001,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        },
+        {
+          "frame": 2002,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        },
+        {
+          "frame": 2003,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        },
+        {
+          "frame": 2050,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        },
+        {
+          "frame": 2100,
+          "different_pixels": 0,
+          "max_delta": 0,
+          "baseline_equal_C44": true,
+          "target_purge_equal_actual_restore": null
+        }
+      ],
+      "receipt": {
+        "backend": "wgpu",
+        "mode": "sources",
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "elapsed": 14.726239750016248,
+        "log_sha256": "dac42dbfe4d5c58a4bdae0c3035a66796ff1fa879909ba42d1d03d76105b2a44",
+        "runner_sha256": "310e274684a4fdedee4ac69d8fc5fa5ecfb16be387a4af09bbdaa700c1958201",
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "normal_card_unchanged": true,
+        "GS_errors": false,
+        "captured_frames": 5,
+        "direct_Metal_marker": false,
+        "state_load_performed": false,
+        "size_history_purge_marker": true,
+        "end_GS_snapshot_saved": true,
+        "digest_reset_count": 1,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 1
+      }
+    }
+  ],
+  "cache_intervention_scope": "Both arms clear sources/palettes and invalidate temporary Z. PurgeTextureCache(false,true,false) additionally removes targets and surface-offset cache; only native dimension/MRU/age history is restored. Source-only purging retains targets and the surface-offset cache.",
+  "causal_interpretation": "With native dimensions retained, target-associated cache purge is sufficient to reproduce the loaded frame without loading a state or calling Defrost. Source-only purge preserves continuous samples. This establishes sufficiency of the target-associated intervention in this segment; it does not identify an exclusive cache field or isolate pure target-object removal.",
+  "synthetic": {
+    "default": {
+      "kind": "session",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "elapsed": 31.00676183399628,
+      "explicit_stop": true,
+      "summary": "RESULT session_cases=8490 checks=871375320 failures=0 host_errors=0",
+      "runner_sha256": "d0c76816a3d5c6ba5b859ff45b928a03e4f159022825dbf9c66ac24661a7e06c",
+      "log_sha256": "3e7cc3bd0faa65203cc3ff83de6450eb73c2a376b8620196e00cd49b8df4df9a",
+      "visible_window": false,
+      "game_data": false
+    },
+    "strict": {
+      "kind": "session",
+      "exit_code": 1,
+      "reaped": true,
+      "timed_out": false,
+      "elapsed": 30.39818487499724,
+      "explicit_stop": true,
+      "summary": "RESULT session_cases=8746 checks=871899736 failures=187816 host_errors=0",
+      "runner_sha256": "d0c76816a3d5c6ba5b859ff45b928a03e4f159022825dbf9c66ac24661a7e06c",
+      "log_sha256": "39ed9b27408d6c07b4fa303fbe144430c27938fb3fe23e32f3aab64b4099a6c2",
+      "visible_window": false,
+      "game_data": false
+    },
+    "strict_differences_by_backend": {
+      "wgpu_1x": 0,
+      "Metal_1x": 0,
+      "wgpu_2x": 53544,
+      "Metal_2x": 53544,
+      "wgpu_4x": 40364,
+      "Metal_4x": 40364
+    },
+    "meaning": "Only the native Metal reference gains typed native size history. Changed strict totals reflect aligned test state; supersampled histories remain FAIL, with exit1. The standard test domain remains unchanged.",
+    "final_binary_identity": {
+      "final_binary_sha256": "d0c76816a3d5c6ba5b859ff45b928a03e4f159022825dbf9c66ac24661a7e06c",
+      "default_and_strict_same_binary": true,
+      "comment_only_rebuild_binary_identical_to_tested": true
+    }
+  },
+  "integrity": {
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273"
+    },
+    "active_source_tree": {
+      "files": 2934,
+      "bytes": 129604221,
+      "sha256": "452d7e41822d9477980b258ca26bc35891a35e56f5e403249eb88737adb294c8"
+    },
+    "active_adaptations": [
+      "pcsx2/GS/Renderers/HW/GSRendererHW.cpp",
+      "pcsx2/GS/Renderers/HW/GSTextureCache.h"
+    ],
+    "component_inputs_verified": 32,
+    "component_origin_sha256": "e4b7e4386557ae5ce0f9c1383cf935f6ea5fabbd5d15e95bab25dcdfefa85c66",
+    "compile_entries": 168,
+    "original_source_in_compile_commands": [],
+    "active_tree_compile_entries": 153,
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "unchanged": {
+          "receipt": "f9a83481201353fc4912b6a8d204ff9c02a8748e40e988a7d717abe22ca864ca",
+          "runner": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+          "aot": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+          "card": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+        }
+      },
+      {
+        "game": "gow2",
+        "unchanged": {
+          "receipt": "5790e684089b5c6023b026a715a6411b40238099d8d64945638449856ebb426c",
+          "runner": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+          "aot": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+          "card": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+        }
+      }
+    ],
+    "source_builds": [
+      {
+        "game": "gow1",
+        "runner_sha256": "ec85e24e7e0805a65baa16192c7cd95c727c1154adafe9c7ddb6b1061b38a5c4",
+        "origin_sha256": "5e74f73bae3553c92d3f1d9f8b7d00bfcda60c38092a58e7647b93fa9dc0ba2c",
+        "inputs_verified": 137,
+        "stage_files_verified": 83,
+        "AOT_headers_verified": 12,
+        "normal_receipt_unchanged": true,
+        "AOT_imported_without_regeneration": true,
+        "snapshot_format": 11,
+        "binary_identical_to_C44_validated_runner": false
+      },
+      {
+        "game": "gow2",
+        "runner_sha256": "dfbac29eff86294618fe4c1a96e5bb33b5e43a10a02b9d5afe231e8037ec922c",
+        "origin_sha256": "a684b707943a8a328a899813654760e6f3010d0b3f05f0609879eb0982157424",
+        "inputs_verified": 137,
+        "stage_files_verified": 83,
+        "AOT_headers_verified": 12,
+        "normal_receipt_unchanged": true,
+        "AOT_imported_without_regeneration": true,
+        "snapshot_format": 11,
+        "binary_identical_to_C44_validated_runner": true
+      }
+    ],
+    "product_runtime_and_shaders_changed": false,
+    "only_code_change": "native/gs_wgpu/tests/aot_session.cpp",
+    "GoW_I_rebuilt_replay": {
+      "game": "gow1",
+      "scale": 2,
+      "receipt": {
+        "game": "gow1",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 3000,
+        "scale": 2,
+        "trace_commands": true,
+        "binary_sha256": "ec85e24e7e0805a65baa16192c7cd95c727c1154adafe9c7ddb6b1061b38a5c4",
+        "log_sha256": "045f80fee00ffc593b9ba3721fcd894d6504ea4979246cd19528bac796245822",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "elapsed": 30.44066791702062
+      },
+      "captures_equal_C44": 30,
+      "ordered_inputs_equal_C44": true,
+      "digest": [
+        "3f563e9962f7a8328d7a4704f81f0019c478b72aa3c2ee4c0e230e17e7d59e21",
+        "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "6455797",
+        "7536513568",
+        "3000"
+      ],
+      "purpose": "Regress rebuilt GoW I after link-time stub differences; not FPS/audio acceptance."
+    },
+    "historical_native_smoke_unchanged": true
+  },
+  "validation": {
+    "project": {
+      "mode": "project",
+      "pid": 92509,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 17.94426575000398,
+      "log_sha256": "c0bed2552f750bfc3c6dd1f9000538791c4be041086cb9669396de8e9497c432"
+    },
+    "repository": {
+      "mode": "repository",
+      "pid": 93772,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 0.13247995800338686,
+      "log_sha256": "872be66f771b8653dfe810b06fa477ebde9df1bb5d99a6c6e95a5850166ab230"
+    },
+    "SDK_generic_template": {
+      "result": {
+        "mode": "sdk-publication",
+        "pid": 92517,
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 0.555191042018123,
+        "log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119"
+      },
+      "errors": 6,
+      "warnings": 2,
+      "waivers": 0,
+      "baseline_log_unchanged": true,
+      "conformance_claim": false
+    }
+  },
+  "code_review": {
+    "final": "Approved for this scoped test-control/documentation increment; no P1/P2 pending. Independent reviewer verified source, receipts, profile hashes and corrected cache-intervention scope.",
+    "limits_retained": [
+      "strict upscaled history FAIL187816",
+      "2x restore only five samples",
+      "owner rejected visible2x cadence/audio",
+      "CPU stack samples and logical feedback-copy counts are not FPS/GPU time or a unique underrun cause"
+    ],
+    "reviewed_code": "native/gs_wgpu/tests/aot_session.cpp",
+    "reviewed_evidence": [
+      "docs/evidence/gs-state-reference.json",
+      "docs/evidence/gs-wgpu-host.json"
+    ]
+  },
+  "limits": [
+    "The 1x control uses the original Metal device inside the embedding session, not the complete PCSX2 application.",
+    "Native Metal and wgpu images still differ slightly in the checked samples; equal restore effects do not prove complete device equivalence.",
+    "2x restore samples cover only five selected frames. A separate visible2x session was rejected by the owner for stutter/choppy audio, with23 underruns; it supplies no performance acceptance. No new real-game4x run.",
+    "GPU target pixels/interlace/partial-primitive history and general snapshot acceptance remain open.",
+    "No full campaign, physical replacement-controller, Apple Developer identity or Windows/Linux game execution acceptance."
+  ]
+}

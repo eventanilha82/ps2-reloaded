@@ -74,6 +74,13 @@ de delta máximo 1 no primeiro frame retomado. Snapshots antigos continuam
 legíveis com suas limitações anteriores. Estado geral, histórico ampliado e
 aceite de janela/FPS/áudio permanecem abertos. [C44](evidence/gs-target-history.json).
 
+O controle Metal original dentro da sessão AOT reproduz a diferença GoW II
+do primeiro frame em 1× e 2×. Em 2×, quatro das cinco imagens amostradas após
+o load coincidem com a execução contínua de cada device; o primeiro frame
+difere bastante. Isso caracteriza uma limitação compartilhada da reconstrução
+de cache neste trecho, sem homologar o restore ampliado ou o aplicativo PCSX2.
+[Referência e intervenções](evidence/gs-state-reference.json).
+
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com
 o AOT nativo; estados e timing dos jogos mantêm validação independente aberta.

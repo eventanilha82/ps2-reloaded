@@ -31,12 +31,15 @@ and shaders remain in PCSX2 GS; EE/VU execution remains in PS2 Web Recomp.
 Presentation borrows targets from the host, and batched uploads retain distinct
 vertex, index and constant ranges until submission. Compatible HW passes reuse
 the encoder, ending before copies, clears and RT/DS changes. The component
-passes its fixtures; the latest windowed 2× collection completed without audio
-underruns, but without focus or human acceptance. The proof covers
+passes its fixtures; the owner's 2× evaluation still fails due to stutter/choppy
+audio. The 4,500-frame session recorded 23 underruns and lost focus for part of
+the run. The proof covers
 a GS subset and is not equivalent to the complete Metal backend. Accepting
 2×, extending scenes and validating transitions precedes new 4× measurements.
 Current product runners remain in place until technical acceptance.
-No wgpu API limit has been established. C37 ports Metal's Apple depth
+The next diagnosis separates CPU cost, GPU execution, pipeline compilation and
+presentation waits; headless profiles do not certify focused FPS/audio.
+No wgpu resolution/performance limit has been established. C37 ports Metal's Apple depth
 workaround; C38 makes integer texture-load boundaries explicit, and C39
 preserves depth regions through valid GPU copies. Own 2× replays retain
 GS input digest agreement against the control. C40 retains AA1 expansion

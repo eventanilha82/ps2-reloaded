@@ -15,13 +15,14 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | GS + AOT proof | Fixtures: 65,319 checks per scale at 1×/2×/4×; continuous/resumed replay with identical entire state. Owner observed GoW II at 2×/4×; window-transition audio cut and correction performance remain open |
 | GS + wgpu assessment | 39 synthetic cases/60,672 pixels checked on M4: GS pipelines, texture, blending, ordered feedback, copy-based DATE and depth; three controls detect a frozen copy. Complete backend, variants, scenes and FPS pending |
 | GS + wgpu device | 14,431 cases/33,220,622 checks without failures at 1×/2×/4×; C40 short-line AA1 grid at 2×. Strict controls retain 18 HW/SW point and 166,782 Metal-clear differences |
-| GS + wgpu AOT | GoW II loads Rhodes Bathhouse through the existing SDL/audio host. Persistent-pass 2× collection: 2,700 frames without audio underruns or surface errors; unfocused and without human acceptance. Native GS/Metal at 2× was accepted in the segment; integration remains experimental |
+| GS + wgpu AOT | GoW II loads Rhodes Bathhouse through the existing SDL/audio host. Owner's 2× evaluation failed: stutter/choppy audio; 23 audio underruns in 4,500 frames. Part of the run lost focus; no sustained acceptance. Native GS/Metal at 2× was accepted in the segment; integration remains experimental |
 | Apple depth C37 | PCSX2 Metal workaround ported to GLSL before AA1, selected by adapter identity |
 | Integer loads C38 | Per-axis lower saturation and zero at the upper extent, matching observed Metal behavior. GoW I at 2×: maximum delta drops from 62 to 1 across three compared frames; GoW II retains its three previous frames. GS inputs agree; headless does not certify FPS/audio |
 | Depth regions C39 | 348 outputs per backend verify f32 bits, padding, guards and pending clears. The API receives the complete source; the region is selected in the GPU buffer |
 | GS/AOT session C41 | Public ownership/GIF/FIFO/state boundary and 57 retained 2× captures. Pending FIFO reads refused; C44 handles target-size history. General state, product/window/audio open |
 | RTA clear C43 | Clear quantization aligned with TFX writes. Full alpha domain in 1×/2×/4×; 1× history checked. Upscaled histories remain open |
 | GS history C44 | New snapshots retain dimensions/MRU/age. GoW I 1×: 107 resumed captures and final GS state equal; GoW II: final GS equal, first frame delta 1. Old formats readable; general state open |
+| GS state reference | Direct Metal retains the fixture's same native history. GoW II control reproduces the first-frame effect at 1×/2×; a no-load intervention isolates the target-associated cache class. Upscaled histories still fail |
 | GS/AOT build C42 | Rust/CMake compiles runtime/host with both games’ existing AOT; audited staging, exported GS graph and separate cache. 57 2× captures retained; adoption, complete state and focused FPS/audio open |
 | AA1 coordinates C40 | 6,920 own cases at 2×; strict RGBA, visibility and Z seed. Same-binary control: 540 differences before, zero with adaptation, 540 on reversion; only coordinate conversion changes |
 | GS/wgpu scenes | 30 GoW I and 27 GoW II samples at 2×, with equal GS input digests. C40 lowers GoW I maximum delta from 35 to 2; GoW II retains all 27 captures and maximum delta 3. Residual differences, FPS/audio and broader coverage remain open |
@@ -50,7 +51,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
 | CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
-| Next closure | Stabilize GS/wgpu at 2× against the Metal control first: uploads, pipelines, cadence and audio; extend scenes/commands and validate transitions before advancing to 4× |
+| Next closure | Measure CPU/GPU, pipeline compilation and waits in GS/wgpu at 2× against Metal; correct the dominant cost and validate cadence/audio before advancing to 4× |
 
 ## Current contracts
 
@@ -76,6 +77,7 @@ AA1 coordinates and current scenes: [C40](../evidence/gs-wgpu-aa1-coordinates.js
 Session/state boundary: [C41](../evidence/gs-wgpu-aot-session.json).
 Host AOT build and integrity: [C42](../evidence/gs-wgpu-aot-build.json).
 Target-size history and restore: [C44](../evidence/gs-target-history.json).
+Metal reference and cache reconstruction: [controls and limits](../evidence/gs-state-reference.json).
 
 [Per-game matrix](compatibility.md) · [M0–M7 plan](master-plan.md) ·
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).

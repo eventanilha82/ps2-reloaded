@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-11-16",
-  "status": "experimental_2x_automatic_audio_and_pixel_checks_passed; focused_fluency_and_owner_listening_pending",
+  "status": "experimental; latest_owner_2x_evaluation_failed_for_stutter_choppy_audio; sustained_acceptance_open",
   "host": "macOS ARM64 / Apple M4",
   "component": "native/gs_wgpu",
   "scope": "Reused PCSX2 2.8.2 GS frontend/cache/shaders and PS2 Web Recomp EE/VU AOT, through the existing SDL/audio host. Private host wiring; default product runners unchanged.",
@@ -468,5 +468,163 @@
     "No complete scene/campaign, GoW I, extended AV-sync, live focus/fullscreen-transition or Windows/Linux acceptance for this integration.",
     "Bare local runner tests do not validate app packaging, Gatekeeper, Developer ID or notarization.",
     "Commercial inputs, generated game code, cards, frames, numeric recipes and raw traces remain private and ignored."
-  ]
+  ],
+  "latest_owner_evaluation": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "scale": 2,
+    "requested_frames": 4500,
+    "frame_limit_reached": true,
+    "explicit_return": false,
+    "GS_errors": false,
+    "normal_card_unchanged": true,
+    "source_runner_sha256": "dfbac29eff86294618fe4c1a96e5bb33b5e43a10a02b9d5afe231e8037ec922c",
+    "runner_sha256": "e40663376628e92cd774e2d04b0c831f37f2df6727e179773bbe0883f162805e",
+    "log_sha256": "9fb21a0b094292863910f555132e4847c107614914cd0329facb873c1f8ccc87",
+    "visible_window_requested": true,
+    "user_feedback_pending": false,
+    "frame_capture": false,
+    "user_feedback": "Continua travando ou \u00e1udio picotado",
+    "acceptance": false,
+    "stop_reason": "frame limit reached",
+    "owner_teardown_confirmed": true,
+    "window_exit_path": "run_window flushes and calls std::_Exit(result); the outer main return marker is not emitted",
+    "audio_output": {
+      "written": 3597152,
+      "consumed": 3597152,
+      "callbacks": 3943,
+      "underruns": 23,
+      "concealed_frames": 440256,
+      "refill_callbacks": 418,
+      "write_stalls": 0,
+      "peak_frames": 4640,
+      "queued_frames": 0
+    },
+    "focused_samples": 38,
+    "unfocused_samples": 45,
+    "host_sample_scope": "83 approximate one-second host samples, including boot/loading and focus loss; not per-frame times or sustained scene FPS.",
+    "marker_check_correction": "The private supervisor initially required the outer-main return marker. Source inspection confirms the existing window path exits directly after explicit frame-cap halt, owner teardown and PCM drain. The rejection for stutter/audio remains.",
+    "launch_retry": "The sandboxed launch aborted in macOS RegisterApplication before any game log; the native launch succeeded. Both exact children were reaped; no launch-protection attributes changed."
+  },
+  "cpu_stack_diagnostic": {
+    "wgpu": {
+      "receipt": {
+        "backend": "wgpu",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "normal_card_unchanged": true,
+        "source_binary_sha256": "4265aeaec56ffa8e7f24594baa69ce7ec4251873da4e617b6784097c9c190e84",
+        "runner_sha256": "4265aeaec56ffa8e7f24594baa69ce7ec4251873da4e617b6784097c9c190e84",
+        "checkpoint_sha256": "93e1d35c07f355aed129d6622ceb6c6097b9194cfdb621d4eec4530f7b137bea",
+        "log_sha256": "cb4aef82d0a923333f058939d467a614231e41a33710840602bae26d5ac9ae5d",
+        "scale": 2,
+        "postload_frames_requested": 9000,
+        "no_window": true,
+        "no_audio_output": true,
+        "no_capture_or_digests": true,
+        "purpose": "CPU stack diagnosis; sampling perturbs timing. Not a focused FPS or audio benchmark. Native control still constructs an unused wgpu host device."
+      },
+      "profiles": [
+        {
+          "window": "early",
+          "main_thread_samples": 3306,
+          "inclusive_stack_samples": {
+            "ps2::vu::run_fast(int, unsigned int)": 1009,
+            "GSDeviceWGPU::RenderHW(GSHWDrawConfig&)": 254,
+            "GSDeviceWGPU::Pipeline(GSHWDrawConfig const&)": 100,
+            "wgpuDeviceCreateRenderPipeline": 32,
+            "wgpuDeviceCreateSampler": 16,
+            "GSDeviceWGPU::Flush()": 436,
+            "wgpuCommandEncoderFinish": 283,
+            "wgpuDeviceCreateBindGroup": 58,
+            "wgpuQueueSubmit": 87
+          },
+          "profile_sha256": "663bedc1e26cf34cfd9d5ec6018805c283a2832d9c11b43129185c19fa39d917"
+        },
+        {
+          "window": "later",
+          "main_thread_samples": 3430,
+          "inclusive_stack_samples": {
+            "ps2::vu::run_fast(int, unsigned int)": 1033,
+            "GSDeviceWGPU::RenderHW(GSHWDrawConfig&)": 155,
+            "wgpuDeviceCreateBindGroup": 61,
+            "GSDeviceWGPU::Pipeline(GSHWDrawConfig const&)": 15,
+            "wgpuDeviceCreateSampler": 13,
+            "GSDeviceWGPU::Flush()": 425,
+            "wgpuCommandEncoderFinish": 261,
+            "wgpuQueueSubmit": 97
+          },
+          "profile_sha256": "a16bfb50cfcf4d5cf4cf951143d167e99579ca930d86fb5c2cfccc1420f945f4"
+        }
+      ],
+      "counters_scope": "Final logged shared guest counters match between devices; ordered command digests were disabled for sampling.",
+      "final_shared_counters": {
+        "frames": 11000,
+        "qwords": 2106376990,
+        "primitives": 277210271,
+        "EE_cycles": 54067250221
+      },
+      "device_counters": {
+        "draws": 1071000,
+        "feedback_copies": 108000,
+        "pipelines": 50
+      }
+    },
+    "metal": {
+      "receipt": {
+        "backend": "metal",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "normal_card_unchanged": true,
+        "source_binary_sha256": "4265aeaec56ffa8e7f24594baa69ce7ec4251873da4e617b6784097c9c190e84",
+        "runner_sha256": "4265aeaec56ffa8e7f24594baa69ce7ec4251873da4e617b6784097c9c190e84",
+        "checkpoint_sha256": "93e1d35c07f355aed129d6622ceb6c6097b9194cfdb621d4eec4530f7b137bea",
+        "log_sha256": "8bc6f942014ef9d8fa75a85f21f0f2d9b95a25db6e2d31521310e617aa629e1f",
+        "scale": 2,
+        "postload_frames_requested": 9000,
+        "no_window": true,
+        "no_audio_output": true,
+        "no_capture_or_digests": true,
+        "purpose": "CPU stack diagnosis; sampling perturbs timing. Not a focused FPS or audio benchmark. Native control still constructs an unused wgpu host device."
+      },
+      "profiles": [
+        {
+          "window": "early",
+          "main_thread_samples": 3720,
+          "inclusive_stack_samples": {
+            "ps2::vu::run_fast(int, unsigned int)": 1425,
+            "GSDeviceMTL::RenderHW(GSHWDrawConfig&)": 90
+          },
+          "profile_sha256": "e34df6e82df24bbff6b66603cf4c9ad2d03a2240c4a7a151e40a56617dd668ee"
+        },
+        {
+          "window": "later",
+          "main_thread_samples": 3781,
+          "inclusive_stack_samples": {
+            "ps2::vu::run_fast(int, unsigned int)": 1474,
+            "GSDeviceMTL::RenderHW(GSHWDrawConfig&)": 106
+          },
+          "profile_sha256": "0b793221d1038fe791b04f9762a3f3b7b999e883592c52ed165e8787d5330c15"
+        }
+      ],
+      "counters_scope": "Final logged shared guest counters match between devices; ordered command digests were disabled for sampling.",
+      "final_shared_counters": {
+        "frames": 11000,
+        "qwords": 2106376990,
+        "primitives": 277210271,
+        "EE_cycles": 54067250221
+      }
+    },
+    "scope": "Two five-second stack samples per process, approximately 0.5 and7 seconds after spawn. Same frozen binary/checkpoint, headless2x,9000 requested post-load frames; no capture/digests. Not per-frame timing, a paired FPS benchmark, GPU timing, or window/audio acceptance. Sampling perturbs execution; OS/driver caches uncontrolled; early/later are wall offsets, not proven cold/steady phases. Inclusive counts overlap across nested functions and must not be added.",
+    "interpretation": "The samples expose CPU work in resource creation, command encoding/submission and guest VU execution. They do not rank GPU execution costs or establish the cause of the visible audio failures. Metal uses native feedback paths that differ from the copy-based wgpu path; no API resolution/performance limit is established."
+  }
 }

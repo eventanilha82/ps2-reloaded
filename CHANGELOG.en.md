@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- **GS state reference:** the fixture's direct Metal control retains the same
+  native size history as C44. Upscaled histories still fail; runtime and
+  shaders are unchanged.
 - **GS history (C44):** experimental snapshots retain native dimensions,
   cache MRU order and age. Machine format 11/GS 2 reads 10/1; normal formats
   stay unchanged. An audited active tree keeps sources, includes and PCH

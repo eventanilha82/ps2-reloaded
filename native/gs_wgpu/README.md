@@ -96,6 +96,11 @@ recursos Metal, usa o mesmo isolamento e prazo finito do teste do device,
 e não inicia CPU guest. Somente macOS ARM64/M4 foi executado; o mapeamento
 Vulkan da interface não certifica Linux/Windows.
 
+A referência Metal usa Freeze/Defrost e uma lista tipada do histórico nativo
+de dimensões, independente do envelope/parser `AotSession`. O controle estrito
+de histórico ampliado continua falhando em ambos os devices.
+[Estado da referência e limites](../../docs/evidence/gs-state-reference.json).
+
 A preparação de recursos é uma ferramenta de desenvolvimento Rust:
 
 ```sh
@@ -237,9 +242,9 @@ privada usa código e saves próprios de GoW I/II pelo host SDL/áudio existente
 Em 2×/1024×896, 30 imagens de GoW I e 27 de GoW II têm delta máximo por canal
 2 e 3 contra o Metal. Comandos GS coincidem; retornos FIFO não foram exercitados.
 [Cenas e limites](../../docs/evidence/gs-wgpu-aa1-coordinates.json).
-A última coleta com janela em 2× terminou sem faltas de áudio, mas sem foco
-ou aceite humano. Tentativas anteriores em 4× apresentaram travadas e faltas
-de áudio; novas medições aguardam o aceite de 2×.
+A avaliação do usuário em 2× continua reprovada: travadas/áudio picotado,
+com 23 faltas de áudio na sessão de 4.500 frames. Parte da sessão perdeu foco;
+ela não certifica desempenho sustentado. Novas medições em 4× aguardam 2×.
 Bootstrap completo, fidelidade das demais cenas, áudio/cadência sustentados,
 transições de janela, integração de produto e Windows/Linux permanecem abertos.
 [Componente](../../docs/evidence/gs-wgpu-assessment.json),

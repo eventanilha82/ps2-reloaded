@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- **Referência de estado GS:** o controle Metal direto da fixture conserva o
+  mesmo histórico nativo de dimensões de C44. Históricos ampliados continuam
+  reprovados; runtime e shaders permanecem iguais.
 - **Histórico GS (C44):** snapshots experimentais preservam dimensões nativas,
   ordem MRU e idade do cache. Formato de máquina 11/GS 2 lê 10/1; formatos
   normais permanecem inalterados. Uma árvore ativa auditada mantém fontes,
