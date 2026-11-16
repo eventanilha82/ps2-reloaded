@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-16",
+  "status": "experimental_2x_automatic_audio_and_pixel_checks_passed; focused_fluency_and_owner_listening_pending",
+  "host": "macOS ARM64 / Apple M4",
+  "component": "native/gs_wgpu",
+  "scope": "Reused PCSX2 2.8.2 GS frontend/cache/shaders and PS2 Web Recomp EE/VU AOT, through the existing SDL/audio host. Private host wiring; default product runners unchanged.",
+  "protocol": {
+    "game": "God of War II / SCUS_974.81",
+    "route": "Own-card Load Game to Rhodes Bathhouse",
+    "scale": 2,
+    "internal_pixels": [
+      1024,
+      896
+    ],
+    "window_pixels": [
+      1920,
+      1440
+    ],
+    "present_mode": "FIFO",
+    "frame_limit": 2700,
+    "presses": [
+      "360:down:4",
+      "400:cross:4",
+      "900:cross:4",
+      "1200:cross:4"
+    ],
+    "guest_clocks_changed": false,
+    "game_AOT_recompiled": false,
+    "audio_sample_math_changed": false,
+    "windowed_streams_identical": false,
+    "headless_stream_qwords": 383569169,
+    "headless_stream_primitives_after_snapshot": 44744996,
+    "GPU_time_measured": false,
+    "limitations": "Single collections; OS/driver caches uncontrolled. Headless elapsed time is not FPS. Per-draw CPU timing probes disabled in the final candidate, enabled in earlier phase profiles."
+  },
+  "mechanisms": {
+    "presentation": "Borrowed host target. Pending GS and COPY share the normal submission. Explicit skip, missing surface and empty acquire still flush GS. Partial/invalid returned leases finish(false). Acquisition exceptions are fatal, with no local flush guarantee.",
+    "uploads": "1 MiB destination pages, distinct aligned slices and owned CPU staging; QueueWriteBuffer once per used page before QueueSubmit, then reset offsets. Queue order protects prior submissions. Driver staging allocation/copy remains.",
+    "pipelines": "FIX/constant_enable excluded from immutable blend identity after effectiveness is evaluated; original dynamic constant applied to every draw. VS modules use normalized u8 selector; PS modules retain both u64 selector words.",
+    "passes": "Keep HW passes open only for matching retained color/depth views. Non-HW Encoder access and Flush close the pass. Each draw reapplies pipeline, bindings, geometry, scissor and blend constant. Ordered feedback copies still split passes.",
+    "texture_updates": "Existing owner Flush before QueueWriteTexture preserved.",
+    "teardown": "Stop acquisition, drain GS and destroy on owner before SDL_Quit; main SDL event pump remains active while the GS worker joins."
+  },
+  "component_gate": {
+    "cases": 5621,
+    "summary": [
+      10508981,
+      0,
+      1579,
+      141,
+      132
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": true,
+    "binary_sha256": "d97e915ef83253bf7032ab14f1b7ee7fd79802a3f7c8ee9f38e04c17c0167fec",
+    "log_sha256": "02ca8771ddac4d644a3be2687a6ef767dd87b428e97d479c0279a984f53e5af4",
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "summary_columns": [
+      "checks",
+      "failures",
+      "HW_draws",
+      "feedback_copies",
+      "pipelines"
+    ],
+    "coverage": "Finite own fixtures: presentation external readbacks and skip submission; upload padding/page growth/reuse without CPU wait; 129 dynamic FIX values and shared shader modules; compatible pass counters; ordered copies/clears and real color/depth readbacks across DS switches. Existing finite Metal differential retained."
+  },
+  "negative_controls": {
+    "all_completed_exit_1_without_timeout_and_reaped": true,
+    "controls": [
+      {
+        "control": "begin_submit",
+        "failures": 512,
+        "binary_sha256": "ec9b82e77955695fe84afdfa3db861752684657724ec8bc0746ccceb78f12923",
+        "log_sha256": "0a157d86cc485cf779f99597efe5cdb062bb707dbacb4720be0cfc364d3195e5",
+        "source_sha256": "c007c051b6b79f25eea049f7d9a72e8474b8e75bc16b7467cf0e45a5e5553cd1",
+        "control_sha256": "cfb5a939909c52041168dde37fa1249a5504710e34fc48eb87a2be55e410dba3"
+      },
+      {
+        "control": "empty_submit",
+        "failures": 256,
+        "binary_sha256": "eabd254203ee6b87c8345634189ebc65b93ffc25cd3802d1ea0edee322160865",
+        "log_sha256": "5160db464ec05950d82e8b78f0b8afa6ae68efb732075fba9184e9eb2d1e7d92",
+        "source_sha256": "c007c051b6b79f25eea049f7d9a72e8474b8e75bc16b7467cf0e45a5e5553cd1",
+        "control_sha256": "9dd5fe0ad247fab4f0b82ee8e71331d2d386223a0efe4c62f5dc962a8f051688"
+      },
+      {
+        "control": "end_submit",
+        "failures": 290561,
+        "binary_sha256": "ca5ef252ca05b4d37d182d0d147c28b91ce954e45e8f4b58c5db6a8ae666ec97",
+        "log_sha256": "aca1d183363587d87278d69d97891d62df08a75a63b7733f67edf1832d95546d",
+        "source_sha256": "c007c051b6b79f25eea049f7d9a72e8474b8e75bc16b7467cf0e45a5e5553cd1",
+        "control_sha256": "e57d46d7cfc0ef80a9e61a90290b01aeda559e92536a1d6901144e382ecb80f3"
+      },
+      {
+        "control": "clear",
+        "failures": 209664,
+        "binary_sha256": "bf3beffc4e7ad2cdba078c491bd90c4d54228b14625a27f4dec0eee5f5b7bfa4",
+        "log_sha256": "d021500c5a6fc34363c31cd3203ab458fccf57d1a67fcd441d13d058230059c3",
+        "source_sha256": "c007c051b6b79f25eea049f7d9a72e8474b8e75bc16b7467cf0e45a5e5553cd1",
+        "control_sha256": "8c5199f6f7bdcc47603687e60abccea3e330d3880282b6c3ebcb5076116abf0a"
+      },
+      {
+        "control": "blend_key",
+        "failures": 2,
+        "binary_sha256": "ddce43d590c7b696b1e2b4160cb5d08c4a2318bcebfcc004b6ce7373e483e611",
+        "log_sha256": "34a9e68ac22ca2052200dbe6857d877072af14138c2855535c14c227334e0c2b",
+        "source_sha256": "c007c051b6b79f25eea049f7d9a72e8474b8e75bc16b7467cf0e45a5e5553cd1",
+        "control_sha256": "3efe0f8bcbcd9acdea3021767f1ae19b72d2c40c70579c83b9305740dd8be4fc"
+      },
+      {
+        "control": "module_cache",
+        "failures": 1,
+        "binary_sha256": "19ac5d268f4d22cdbaac2d3dbe01ddf3324ed85e9427ca3979befa75fb1238cf",
+        "log_sha256": "7e26cd551811f989bca77b07d45585211967b0ca7661b76edffe5f718724bc8d",
+        "source_sha256": "c007c051b6b79f25eea049f7d9a72e8474b8e75bc16b7467cf0e45a5e5553cd1",
+        "control_sha256": "42893c0ac3dd22c027b4b6c8aac1a260e5dfccd030cee9437d3924da6bc71d94"
+      },
+      {
+        "control": "upload_overlap",
+        "failures": 4096,
+        "binary_sha256": "bb52b9aa6c8bd2c132d4148a1039e93c5d7996c05d0558f7e0744b030e5f2db0",
+        "log_sha256": "f8bfeeb2ce369e8bcf9fe3ba3d560e080307e85d130667e70bc8adb6c4272f7b",
+        "source_sha256": "8beccca715738fffc86f6dacbbd51b5c2abde9db0876a4c4d51f73d0ab954d6e",
+        "control_sha256": "bc1f9faea3cae65df73da365d5dd71fd61caff8ea899f76ef3b8d1f873a339a0"
+      },
+      {
+        "control": "pass_reuse",
+        "failures": 5,
+        "binary_sha256": "97def54861d5d5429c0506bc511f8ee7505af43dc84d31b3ae5cf3dade6f60ae",
+        "log_sha256": "4cfcd8bf689f53bb32a4c834be96530a7d2b028656acf1761fe746836572b1e8",
+        "source_sha256": "c007c051b6b79f25eea049f7d9a72e8474b8e75bc16b7467cf0e45a5e5553cd1",
+        "control_sha256": "1dc1ee4b211305e115fec53ccd6ebb8e2202787a32ef7f3a1619bbb4141af72c"
+      },
+      {
+        "control": "depth_key",
+        "failures": 513,
+        "binary_sha256": "1e6658d8215b7185532645b90d6307f98d56fff13ac4b9a8d9bd8f2d5aecf9a0",
+        "log_sha256": "13b18f0a648cb47db0117966e49b927a0faf7033b6624aeede7021ff18fa5ff4",
+        "source_sha256": "c007c051b6b79f25eea049f7d9a72e8474b8e75bc16b7467cf0e45a5e5553cd1",
+        "control_sha256": "42a221ad021b40a65f4f94649d136220ed615b06c524b5aa41d4937f0b2c3c61"
+      }
+    ],
+    "scope": "Private single-fault variants of current public sources; overlap control uses an isolated helper fixture. Pixel/state regressions or explicit cache/pass counter assertions must fail."
+  },
+  "strict_controls": [
+    {
+      "mode": "strict-sw",
+      "cases": 5622,
+      "summary": [
+        10513078,
+        18,
+        1579,
+        141,
+        132
+      ],
+      "binary_sha256": "d97e915ef83253bf7032ab14f1b7ee7fd79802a3f7c8ee9f38e04c17c0167fec",
+      "log_sha256": "f82e77d4ac91a5672dc5a8d00d2bd8a92bf6435dc0e66f41e920c51a20594b6d",
+      "status": "FAIL_retained"
+    },
+    {
+      "mode": "strict-metal",
+      "cases": 5603,
+      "summary": [
+        10476707,
+        166782,
+        1579,
+        141,
+        132
+      ],
+      "binary_sha256": "d97e915ef83253bf7032ab14f1b7ee7fd79802a3f7c8ee9f38e04c17c0167fec",
+      "log_sha256": "4754090c438a68f3a8272bfcba063d96eeac58135cb0edded890f909aa8f58fc",
+      "status": "FAIL_retained"
+    }
+  ],
+  "headless_pixel_regression": {
+    "requested_frames": 2700,
+    "frame_limit_reached": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "runner_sha256": "5cf1464c7eb4a871f00bf1e92580e81127919f6467be3a372aa548f01daec5ef",
+    "log_sha256": "150eb45c0c7141a792c7b6b3f8bd3413e94951d77386fa7f3d0e8198f3e3f787",
+    "frames": [
+      {
+        "frame": "frame_00900.ppm",
+        "same": true,
+        "sha256": "6f6cbd2a7433bcec864cc6fd897e935f3a50e5303bce40dcc4a2580576d4d17c"
+      },
+      {
+        "frame": "frame_01800.ppm",
+        "same": true,
+        "sha256": "11c6c6315198599a52eb019dc7bfdc64e30d3523db3c22a3c260a77f375d8b72"
+      },
+      {
+        "frame": "frame_02700.ppm",
+        "same": true,
+        "sha256": "133fc617df07b15c04c47b943224405fc21c6b8d247fdb2e069898c002443f3d"
+      }
+    ],
+    "same_qwords": 383569169,
+    "same_primitives_after_snapshot": 44744996,
+    "instrumentation": "per-draw CPUphaseclockprobesdisabled; notanisolatedFPScomparison",
+    "claim": "Three exact candidate frames preserved after upload, pipeline and pass optimizations; finite sequence only."
+  },
+  "native_Metal_pixel_comparison": {
+    "shared_qwords": 383569169,
+    "shared_primitives_after_snapshot": 44744996,
+    "resolution_scale": 2,
+    "frames": [
+      {
+        "frame": "frame_00900.ppm",
+        "physical_dimensions": [
+          1024,
+          896
+        ],
+        "pixels": 917504,
+        "different_pixels": 182930,
+        "pixels_delta_gt_1": 4041,
+        "pixels_delta_gt_5": 84,
+        "max_channel_delta": 15,
+        "mean_abs_channel_delta": 0.11695098876953125,
+        "metal_sha256": "509f7507f5b34b8a57a726f329a5b33ef97074d896eff38ed876cb92a6c9d60b",
+        "wgpu_sha256": "6f6cbd2a7433bcec864cc6fd897e935f3a50e5303bce40dcc4a2580576d4d17c"
+      },
+      {
+        "frame": "frame_01800.ppm",
+        "physical_dimensions": [
+          1024,
+          896
+        ],
+        "pixels": 917504,
+        "different_pixels": 264,
+        "pixels_delta_gt_1": 22,
+        "pixels_delta_gt_5": 0,
+        "max_channel_delta": 3,
+        "mean_abs_channel_delta": 0.00017801920572916666,
+        "metal_sha256": "17012cc6abb05379183eb95cc1a1c925f4862ddc80ea6ef98d4c194b903d2423",
+        "wgpu_sha256": "11c6c6315198599a52eb019dc7bfdc64e30d3523db3c22a3c260a77f375d8b72"
+      },
+      {
+        "frame": "frame_02700.ppm",
+        "physical_dimensions": [
+          1024,
+          896
+        ],
+        "pixels": 917504,
+        "different_pixels": 200,
+        "pixels_delta_gt_1": 36,
+        "pixels_delta_gt_5": 4,
+        "max_channel_delta": 12,
+        "mean_abs_channel_delta": 0.00020962669735863094,
+        "metal_sha256": "ae76ee35923766a31156a46d89db5e1c2c4d7a4568437ad13b23aed339996c95",
+        "wgpu_sha256": "133fc617df07b15c04c47b943224405fc21c6b8d247fdb2e069898c002443f3d"
+      }
+    ],
+    "scope": "Same AOT/runtime archives, command counts, own-card seed and scripted inputs. GIF payload equality was not measured. Three finite frames; no full-scene acceptance. Headless elapsed time is not FPS.",
+    "same_command_counts_and_inputs": true,
+    "payload_equality_verified": false
+  },
+  "windowed_candidate": {
+    "requested_frames": 2700,
+    "frame_limit_reached": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "runner_sha256": "5cf1464c7eb4a871f00bf1e92580e81127919f6467be3a372aa548f01daec5ef",
+    "log_sha256": "548fcd0fc651d3c8ab477b5264d66cdc62de0606fce005de3e14ba91e373f8c3",
+    "focused_resident_intervals": 0,
+    "owner_acceptance": "pending",
+    "audio": {
+      "underruns": 0,
+      "concealed_frames": 0,
+      "refill_callbacks": 0,
+      "write_stalls": 0,
+      "written_frames": 2157152,
+      "consumed_frames": 2157152
+    },
+    "presentation": {
+      "acquired": 2690,
+      "presented": 2690,
+      "initial_suspended": 10,
+      "surface_errors": 0
+    },
+    "counters_after_final_snapshot": {
+      "HW_draws": 218871,
+      "HW_passes": 91653,
+      "copies": 19058,
+      "pipelines": 124,
+      "VS_modules": 11,
+      "PS_modules": 99,
+      "upload_buffers": 2,
+      "upload_allocations": 1079819,
+      "staging_calls": 5198,
+      "submissions": 5257
+    },
+    "warmup": {
+      "recipes": 301,
+      "unique_HW_pipelines": 122,
+      "milliseconds": 970.963,
+      "recipe_sha256": "bc416f1369ae8c27de0009b9cd888f5462c25db18fd692ab367dee73aeca472d",
+      "cold_pipeline_calls_ge_10ms_after_boot": 0,
+      "scope": "Private finite numeric selector recipes, before EE boot; no production persistent GPU-binary cache and no coverage guarantee for future scenes."
+    }
+  },
+  "single_thread_teardown": {
+    "requested_frames": 600,
+    "frame_limit_reached": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "runner_sha256": "5cf1464c7eb4a871f00bf1e92580e81127919f6467be3a372aa548f01daec5ef",
+    "log_sha256": "163d51a2dade3a000f4b7b556fbd8a2e11384f229d9ca3c4576837ad070a23b0",
+    "one_thread": true,
+    "GS_destroyed_before_SDL_quit": true,
+    "scope": "600-frame menu/load-start and teardown probe; no gameplay, listening or performance acceptance."
+  },
+  "earlier_focused_comparison": {
+    "before_persistent_HW_passes": true,
+    "runs": [
+      {
+        "backend": "GS/wgpu_before_upload_reuse",
+        "focused_resident": {
+          "samples": 10,
+          "range_fps": [
+            50.8,
+            60.8
+          ],
+          "weighted_fps": 57.54901916929307,
+          "mean_process_cpu_percent": 190.3
+        },
+        "audio_gap_frames": [
+          352,
+          1038,
+          1587,
+          1728,
+          1860,
+          2419,
+          2626,
+          2698
+        ],
+        "owner_accepted_segment": false,
+        "runner_sha256": "507042444b490babb0fe91c01bb9001b0146752a6ec5098fba79bb84f1657b61",
+        "log_sha256": "4df44f540b1a6fe27fa2351082f8bc81dd7438c98fa68c39bbaba9e914ac241a"
+      },
+      {
+        "backend": "GS/Metal",
+        "focused_resident": {
+          "samples": 19,
+          "range_fps": [
+            58.8,
+            60.8
+          ],
+          "weighted_fps": 59.76835315311872,
+          "mean_process_cpu_percent": 77.15789473684211
+        },
+        "audio_gap_frames": [
+          1188,
+          2696
+        ],
+        "owner_accepted_segment": true,
+        "runner_sha256": "52997d3e963b0ca421b74347187bada1444f7cfe9e99257c13883614a282ac20",
+        "log_sha256": "3971cd23a6cac58790c5bbf564b6c3d6615d252e7710ed5925e7d72e7e51743d"
+      }
+    ],
+    "combined_wgpu": {
+      "resident": {
+        "samples": 19,
+        "focused_samples": 19,
+        "range_fps": [
+          54.9,
+          60.9
+        ],
+        "weighted_fps": 59.59998899518071,
+        "cpu_mean": 178.78947368421052
+      },
+      "audio_gap_frames": [
+        1107,
+        1656,
+        2677,
+        2686
+      ],
+      "owner_acceptance": "not_observed"
+    },
+    "scope": "Indicative separate processes; real-time windowed streams differ. Native Metal accepted only in the observed segment, with two audio gaps elsewhere in its full session."
+  },
+  "CPU_sampling": {
+    "seconds_per_process": 3,
+    "GS_frame_trigger": 1500,
+    "FPS_benchmark": false,
+    "GS_root_samples": {
+      "wgpu": 1040,
+      "Metal": 1537
+    },
+    "wgpu_CommandEncoderFinish_inclusive_samples": 423,
+    "native_render_encoder_creation_inclusive_percent": {
+      "wgpu": 17.4,
+      "Metal": 2.28
+    },
+    "scope": "Own-process sample probes perturb timing. Inclusive stacks, not additive phase costs. Raw symbol/address traces kept private.",
+    "sample_sha256": [
+      "ca481fef08a29379ed2b2aa3de186710c0de1b87d56d341e561f32a3f39ee962",
+      "4dc4785b19e8cf2446ba7574fbb4d46be629ba086ae84f6fd7f5c6514e3b290d"
+    ]
+  },
+  "integrity": {
+    "audited_inputs": 23,
+    "input_revision": "c16ec95b657883ff3b4f4e2f7201ec8053fe59aceea9885e2ebd6de71139c265",
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+      "verified_now": true
+    },
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "kind": "runner",
+        "sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "card",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "runner",
+        "sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "card",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "aot",
+        "sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+        "matches": true,
+        "verified_now": true
+      }
+    ],
+    "GS_library_sha256": "a714edbd44413360f6c027b72e0b5afe555f05327c253938e7a6be636cd52b73",
+    "runtime_archive_sha256": "917827e63546c48e1c6b72cd90354a9a1cc5fb33a3d6b1b823bd45239235db69",
+    "wgpu_files_verified": 3,
+    "linked_libraries_verified": 6,
+    "original_source_changed": false,
+    "component_checks_sha256": "d97e915ef83253bf7032ab14f1b7ee7fd79802a3f7c8ee9f38e04c17c0167fec"
+  },
+  "limitations": [
+    "No focused or human audio/fluency acceptance for the persistent-pass candidate; no new 4x test before 2x acceptance.",
+    "Not a complete GS backend: unsupported operations still fail explicitly. Known strict HW/SW point and unnormalized Metal ColorClip-clear differences remain failures.",
+    "No complete scene/campaign, GoW I, extended AV-sync, live focus/fullscreen-transition or Windows/Linux acceptance for this integration.",
+    "Bare local runner tests do not validate app packaging, Gatekeeper, Developer ID or notarization.",
+    "Commercial inputs, generated game code, cards, frames, numeric recipes and raw traces remain private and ignored."
+  ]
+}

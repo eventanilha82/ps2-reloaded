@@ -544,6 +544,10 @@ void depth_copy_checks(GSDeviceWGPU& device)
 #include "depth_source.inc"
 #include "color_clip.inc"
 #include "depth_convert.inc"
+#include "presentation.inc"
+#include "upload_stream.inc"
+#include "pipeline_cache.inc"
+#include "render_pass.inc"
 void frontend_checks(GSDeviceWGPU& device)
 {
     require(cpuinfo_initialize(), "initialize GS ISA selection");
@@ -896,6 +900,8 @@ int main(int argc, char** argv)
         const ScopedGuard release([] { g_gs_device.reset(); release_gs_host_memory(); });
         auto& device = *static_cast<GSDeviceWGPU*>(g_gs_device.get());
         require(device.Create(GSVSyncMode::Disabled, false), "create actual GS device");
+        pipeline_cache_checks(device);
+        render_pass_checks(device);
         texture_checks(device);
         for (unsigned scale : {1u, 2u, 4u}) draw_checks(device, scale);
         sampler_checks(device);
@@ -909,6 +915,8 @@ int main(int argc, char** argv)
         depth_conversion_checks(device);
         expanded_frontend_checks(device, strict_sw_points);
         display_checks(device);
+        presentation_checks(device);
+        upload_stream_checks(device);
         device.Wait();
         for (unsigned i = 0; i < unsigned(ShaderConvert::Count); i++)
             if (device.conversion_draws[i]) std::printf("CONVERTER %s draws=%llu\n",

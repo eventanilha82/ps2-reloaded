@@ -954,5 +954,6 @@
       "log_sha256": "2309a779282b88b103944ddd99e468f796ab684e25ec9f974b7d22fe8d1ce482"
     },
     "final_binary_matches_already_GPU_tested_bytes": true
-  }
+  },
+  "current_host_evidence": "gs-wgpu-host.json"
 }

@@ -25,21 +25,17 @@ through final-path measurements at 1×/2×/3×/4K; M7 through tested packages,
 macOS signing/notarization and actual Linux/Windows execution. Missing access,
 hardware or credentials keep the corresponding criterion pending.
 
-The current priority is the M6 graphics architecture assessment before
-further compute micro-optimizations. The candidate reuses PCSX2 hardware GS
-while preserving PS2 Web Recomp AOT execution. The GoW II prototype has run
-gameplay at 2×/4×; technical acceptance is pending. The prioritized direction
-is GS + wgpu over the existing window/audio host, retaining macOS/Windows/Linux
-as targets. The experimental component is in `native/gs_wgpu`; adoption
-requires game integration and measurements. The
-[headless AOT integration](../evidence/gs-wgpu-aot.json) of GoW II displays
-the menu and opening cinematic through EE frame 9,000 at 1×. Depth sources
-retain GS shaders through format-appropriate bindings. ColorClip retains
-the 16-bit target and GS transitions.
-Converters use the depth built-in without changing arithmetic. The Rhodes
-Bathhouse save loads through EE 2,400 with character and beam present. One
-frame compares closely, but not exactly. Next, extend scenes/commands and
-integrate presentation/audio with the existing host; gameplay and FPS remain open.
+The M6 priority is stabilizing GS + wgpu at **2×**, compared with native
+GS/Metal on the same Mac, AOT and SDL/audio host. Frontend, cache, selectors
+and shaders remain in PCSX2 GS; EE/VU execution remains in PS2 Web Recomp.
+Presentation borrows targets from the host, and batched uploads retain distinct
+vertex, index and constant ranges until submission. Compatible HW passes reuse
+the encoder, ending before copies, clears and RT/DS changes. The component
+passes its fixtures; the latest 2× collection completed without audio
+underruns, but without focus or human acceptance. The proof covers
+a GS subset and is not equivalent to the complete Metal backend. Accepting
+2×, extending scenes and validating transitions precedes new 4× measurements.
+Current product runners remain in place until technical acceptance.
 No wgpu API limit has been established.
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
 Apple M4

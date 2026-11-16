@@ -85,6 +85,49 @@ The next step is the [graphics backend assessment](architecture.md#hardware-grap
 before further compute micro-optimizations. Results establish neither an
 algorithmic ceiling nor a hardware limitation.
 
+## Reused GS over wgpu
+
+The initial 2× comparison uses GoW II/Rhodes Bathhouse on the same Apple M4,
+AOT/runtime and SDL/audio host, at 1024×896 internally and 1920×1440 FIFO
+output. The intervals below last about one second, between frames 1,500–2,600,
+with confirmed focus. FPS measures completed host-queue cadence; GPU time
+was not measured. CPU uses 100% per core.
+
+| Path | Intervals | Weighted FPS | Mean CPU | PCM shortages in segment |
+|---|---:|---:|---:|---:|
+| Native GS/Metal | 19 | 59.77 | 77% | 0 |
+| GS/wgpu before upload caches | 10 | 57.55 | 190% | 4 |
+| GS/wgpu with batched uploads, caches and combined submission | 19 | 59.60 | 179% | 1 |
+
+These collections precede render-pass reuse. They are indicative and use
+separate processes: windowed GS streams are not identical and do not
+constitute a statistical benchmark. The user accepted the Metal segment
+and did not watch the wgpu version in the table. The complete sessions had
+two shortages on Metal and four on that wgpu version.
+
+With persistent passes, the 2,700-frame collection completed with zero audio
+underruns, zero concealed samples and no surface errors. It used 91,653 passes
+for 218,871 draws. The window remained unfocused; this collection does not
+certify interactive fluency or replace the user's listening check. Per-draw
+timing probes were disabled, so the gain cannot be attributed solely to pass
+reuse. **2× acceptance remains pending; 4× awaits that closure.**
+
+The device reduces destination-buffer creation and staging calls: in the
+headless replay, 1,074,562 uploads use two buffers and 5,201 write calls.
+Copies and internal driver allocations still exist. Batched staging occurs
+at submission; isolated phase timings do not represent the total cost.
+FIX remains dynamic, and VS/PS modules are reused across pipelines. Normal
+draw and presentation work share one submission. HW passes remain open while
+color and depth attachments match; copies, clears and utility commands end
+the pass before continuing. This reduces native encoder creation while
+preserving barriers.
+
+The candidate's three 2× frames retained their pixels after these changes.
+Comparison with Metal retains small differences and known strict-control
+failures. Warming a finite selector set moves observed compilation out of
+play; it does not cover future scenes or provide a persistent GPU-binary
+cache. [Method, hashes and limits](../evidence/gs-wgpu-host.json).
+
 ## Resolution
 
 Internal scale multiplies the GS raster; window size and HiDPI concern

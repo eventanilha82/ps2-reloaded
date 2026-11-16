@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 15/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 16/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
@@ -14,8 +14,8 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Prova GS por hardware | PCSX2 2.8.2 sem CPU guest: 184.320 comparações de pixels, readback físico/nativo e freeze/defrost; sem jogo ou medição de FPS |
 | Prova GS + AOT | Fixtures: 65.319 verificações por escala em 1×/2×/4×; replay contínuo/retomado com estado inteiro igual. GoW II em 2×/4× observado pelo usuário; corte de áudio na troca de janelas e desempenho da correção permanecem abertos |
 | Avaliação GS + wgpu | 39 casos sintéticos/60.672 pixels conferidos no M4: pipelines GS, textura, blending, feedback ordenado, DATE por cópia e profundidade; três controles detectam cópia congelada. Backend completo, variantes, cenas e FPS pendentes |
-| Device GS + wgpu | 9.916.043 verificações sem falhas em 1×/2×/4×, incluindo ColorClip e seis conversores de profundidade. A referência Metal materializa o clear ColorClip; o controle sem essa normalização falha. Diferencial estrito de pontos: 18 diferenças |
-| AOT GS + wgpu | GoW II: menu/cinematic e load real de Rhodes Bathhouse até EE 2.400, sem janela. Kratos e feixe presentes; comparação RGB de um frame com GS/Metal: 40/229.376 pixels diferentes, delta máximo 5/255. Gameplay, demais cenas, áudio, apresentação e FPS pendentes |
+| Device GS + wgpu | 5.621 casos/10.508.981 verificações sem falhas em 1×/2×/4×: ColorClip/depth, apresentação, uploads agrupados e passes HW compatíveis. Controles estritos preservam falhas conhecidas: pontos HW/SW e clear Metal |
+| AOT GS + wgpu | GoW II carrega Rhodes Bathhouse pelo host SDL/áudio existente. Coleta 2× com passes persistentes: 2.700 frames sem faltas de áudio ou erros de superfície; sem foco e sem aceite humano. O controle GS/Metal em 2× foi aprovado no trecho; integração continua experimental |
 | Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos |
 | Build GS + wgpu | Entrada Rust/CMake reconstrói o componente a partir dos 2.934 arquivos originais, sem patch; auxiliares extraídos com hashes. Requer bibliotecas de desenvolvimento fixadas já disponíveis; integração AOT de produto e jogos continuam abertos |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
@@ -41,7 +41,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Ampliar cenas e comandos após load; integrar GS/wgpu ao host existente e validar apresentação, áudio nas transições e desempenho em 2×/4× antes de adotá-lo |
+| Próximo fechamento | Estabilizar primeiro GS/wgpu em 2× contra o controle Metal: uploads, pipelines, cadência e áudio; ampliar cenas/comandos e validar transições antes de avançar a 4× |
 
 ## Contratos vigentes
 
@@ -58,6 +58,8 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
   de falha preservam a recuperação SDL. Aquisições já iniciadas não são canceladas.
 - Escuta limpa nos trechos observados não certifica AV sync prolongado.
   Builds, gameplay inicial, saves e campanha mantêm critérios separados.
+
+Apresentação, uploads, caches e passes HW: [contratos, controles e limites](evidence/gs-wgpu-host.json).
 
 [Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).

@@ -4,6 +4,7 @@
 
 #include "GS/Renderers/Common/GSDevice.h"
 #include "Context.h"
+#include "UploadStream.h"
 #include <map>
 #include <memory>
 #include <stdexcept>
@@ -68,13 +69,13 @@ public:
     bool Create(GSVSyncMode mode, bool throttle) override;
     void Destroy() override;
     RenderAPI GetRenderAPI() const override { return render_api; }
-    bool HasSurface() const override { return false; }
-    void DestroySurface() override {}
+    bool HasSurface() const override { return context.presentation && context.presentation->has_surface(); }
+    void DestroySurface() override;
     bool UpdateWindow() override { return AcquireWindow(false); }
     void ResizeWindow(u32 width, u32 height, float scale) override;
     bool SupportsExclusiveFullscreen() const override { return false; }
     PresentResult BeginPresent(bool skip) override;
-    void EndPresent() override { Unsupported("window presentation"); }
+    void EndPresent() override;
     void SetVSyncMode(GSVSyncMode mode, bool throttle) override;
     std::string GetDriverInfo() const override { return "experimental GSDeviceWGPU / wgpu-native"; }
     bool SetGPUTimingEnabled(bool) override { return false; }
@@ -88,7 +89,7 @@ public:
     void CopyRect(GSTexture* source, GSTexture* destination, const GSVector4i& rectangle,
                   u32 x, u32 y) override;
     void PresentRect(GSTexture*, const GSVector4&, GSTexture*, const GSVector4&,
-                     PresentShader, float, Filter) override { Unsupported("PresentRect"); }
+                     PresentShader, float, Filter) override;
     void UpdateCLUTTexture(GSTexture*, float, u32, u32, GSTexture*, u32, u32) override { Unsupported("CLUT conversion"); }
     void ConvertToIndexedTexture(GSTexture*, float, u32, u32, u32, u32, GSTexture*, u32, u32) override { Unsupported("indexed conversion"); }
     void FilteredDownsampleTexture(GSTexture*, GSTexture*, u32, const GSVector2i&, const GSVector4&) override { Unsupported("filtered downsample"); }
@@ -99,12 +100,17 @@ public:
     void Flush();
     void Wait();
     void Validate(const char* operation);
+    gswgpu::UploadSlice Upload(const void* data, size_t bytes) { return uploads->upload(data, bytes); }
+    const gswgpu::UploadStream& UploadStatistics() const { return *uploads; }
     [[noreturn]] static void Unsupported(const char* operation);
     gswgpu::Context& context;
     WGPUQueue queue = nullptr;
     u64 draw_calls = 0, feedback_copies = 0, pipeline_creations = 0;
+    u64 vertex_shader_creations = 0, fragment_shader_creations = 0;
+    u64 hardware_passes = 0;
     u64 expansion_draws[6]{}, aa1_draws[4]{};
     u64 conversion_draws[unsigned(ShaderConvert::Count)]{};
+    u64 presented_frames = 0;
     u32 last_target_width = 0, last_target_height = 0;
 
 protected:
@@ -119,10 +125,17 @@ protected:
 private:
     RenderAPI render_api;
     WGPURenderPipeline Pipeline(const GSHWDrawConfig& config);
+    WGPURenderPassEncoder BeginHWPass(WGPUTextureView color, WGPUTextureView depth);
+    void EndHWPass();
     void DrawDisplayQuad(GSTexture*, const GSVector4&, GSTexture*, const GSVector4&,
                          const std::string& shader, const std::string& entry, Filter,
                          const void* constants, bool blend, u32 write_mask);
     WGPUCommandEncoder encoder = nullptr;
+    WGPURenderPassEncoder hardware_pass = nullptr;
+    WGPUTextureView pass_color = nullptr, pass_depth = nullptr;
+    std::unique_ptr<gswgpu::UploadStream> uploads;
+    gswgpu::PresentTarget present_target;
+    gswgpu::Presentation* presenter = nullptr;
     WGPUBindGroupLayout constants_layout = nullptr, textures_layout[2]{};
     WGPUPipelineLayout pipeline_layout[2]{};
     std::unique_ptr<GSTextureWGPU> dummy, dummy_depth;
@@ -131,4 +144,6 @@ private:
     std::string convert_source;
     std::string merge_source, interlace_source;
     std::map<std::string, WGPURenderPipeline> pipelines;
+    std::map<u8, WGPUShaderModule> vertex_shaders;
+    std::map<std::pair<u64, u64>, WGPUShaderModule> fragment_shaders;
 };

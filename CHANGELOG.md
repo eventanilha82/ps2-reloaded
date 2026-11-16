@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- **Host GS/wgpu experimental:** apresentação COPY em target emprestado pelo
+  host, com submissão única de desenho/apresentação e continuidade GS nos skips.
+  Uploads agrupados em páginas reutilizadas; FIX dinâmico fora da chave do
+  pipeline, cache de módulos VS/PS e reutilização de passes HW compatíveis.
+  Fixtures de pixels, profundidade, ordem e lifecycle;
+  cadência/áudio em 2× continuam sob avaliação contra o GS/Metal.
 - **Processos:** SIGINT e SIGTERM usam o mesmo cancelamento supervisionado.
 - **GS experimental:** `native/gs_wgpu` reutiliza o GS do PCSX2 sobre pipelines
   gráficos wgpu, com AA1/depth, PCRTC e entrelaçamento comparados ao Metal.
@@ -20,7 +26,7 @@
   conversores também usam o built-in de profundidade. Load AOT privado de
   GoW II chega a Rhodes Bathhouse com personagem/feixe. Oráculos próprios,
   comparação Metal e controles estritos separados; integração de produto,
-  gameplay, apresentação e FPS pendentes.
+  gameplay completo, aceite de áudio/cadência e FPS sustentado pendentes.
 - **Integração:** CLI Rust com SDK fixado; GoW I e II na mesma base PS2 Web
   Recomp → wgpu → Metal, com builds AOT, receipts e saves separados.
 - **Gráficos:** AA1 geral, composição dos dois circuitos PCRTC, sampler com

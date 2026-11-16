@@ -30,18 +30,20 @@ and correction performance still prevent technical acceptance. This private
 prototype does not change the current wgpu matrix or validate GoW I/other
 platforms. [Evidence](../evidence/gs-aot-proof.json).
 
-**Experimental GS + wgpu:** the [component](../../native/gs_wgpu/README.en.md)
-passed its synthetic Metal gate at 1×/2×/4×, including AA1 and PCRTC/interlace.
-The strict fractional-point HW/SW test retains 18 differences and a nonzero
-exit code. ColorClip has independent integer expectations; the Metal reference
-uses a materialized clear due to the divergence documented in C36. The Metal
-control without this normalization still fails. Private GoW II AOT displayed
-menu/cinematic and loaded Rhodes Bathhouse through EE 2,400 at 1× headlessly.
-Character and beam are present; one RGB frame compared with GS/Metal differs
-in 40 of 229,376 pixels, maximum delta 5/255. This does not accept gameplay,
-other scenes, audio, presentation or FPS; the matrix above is preserved.
-[Component](../evidence/gs-wgpu-assessment.json) and
-[AOT](../evidence/gs-wgpu-aot.json).
+**Experimental GS + wgpu:** the component reuses PCSX2 GS and already
+presents GoW II through the existing SDL/audio host at 1×/2×/4×. The native
+GS/Metal 2× control was observed as fluent. With persistent passes, wgpu
+completed 2,700 frames without audio underruns; the window was unfocused,
+so fluency and listening remain unaccepted. Accepting 2× precedes new 4×
+measurements. The current product
+runner matrix remains unchanged.
+
+Presentation, upload, blending, AA1, PCRTC and depth fixtures pass a finite
+set; strict HW/SW points retain 18 differences. The default gate materializes
+Metal's ColorClip clear due to C36; the unnormalized control retains failures.
+The candidate's 2× frames retain their pixels after optimization, but are not
+identical to Metal. This does not accept other scenes, campaigns, extended
+AV sync, GoW I or other platforms. [Contracts, comparison and limits](../evidence/gs-wgpu-host.json).
 
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match

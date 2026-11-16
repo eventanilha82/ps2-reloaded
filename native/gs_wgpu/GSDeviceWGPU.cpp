@@ -8,6 +8,7 @@
 #include <cstring>
 #include <optional>
 #include <sstream>
+#include "imgui.h"
 
 #include "selector_macros.inc"
 
@@ -234,10 +235,11 @@ bool GSDeviceWGPU::Create(GSVSyncMode mode, bool throttle)
     m_features.vs_expand = true;
     m_features.depth_feedback = true;
     m_features.aa1 = GSConfig.HWAA1;
-    // Stencil/PrimID and presentation remain outside this implementation phase.
+    // Stencil/PrimID remain outside this implementation phase.
     expansion_indices.resize(EXPAND_BUFFER_SIZE / sizeof(u16));
     GenerateExpansionIndexBuffer(expansion_indices.data());
     queue = wgpuDeviceGetQueue(context.device);
+    uploads = std::make_unique<gswgpu::UploadStream>(context.device, queue);
     context.begin_scope();
     WGPUBindGroupLayoutEntry uniforms[5] = {WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT,
         WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT};
@@ -297,13 +299,18 @@ void GSDeviceWGPU::Destroy()
     if (!queue) return;
     Flush();
     Wait();
+    DestroySurface();
     if (auto* pending = GetColorClipTexture()) { SetColorClipTexture(nullptr); Recycle(pending); }
     GSDevice::Destroy();
     dummy.reset();
     dummy_depth.reset();
     expansion_indices.clear();
+    uploads.reset();
     for (const auto& [key, pipeline] : pipelines) wgpuRenderPipelineRelease(pipeline);
     pipelines.clear();
+    for (const auto& [key, module] : vertex_shaders) wgpuShaderModuleRelease(module);
+    for (const auto& [key, module] : fragment_shaders) wgpuShaderModuleRelease(module);
+    vertex_shaders.clear(); fragment_shaders.clear();
     for (auto& layout : pipeline_layout) { if (layout) wgpuPipelineLayoutRelease(layout); layout = nullptr; }
     for (auto& layout : textures_layout) { if (layout) wgpuBindGroupLayoutRelease(layout); layout = nullptr; }
     if (constants_layout) wgpuBindGroupLayoutRelease(constants_layout);
@@ -313,17 +320,59 @@ void GSDeviceWGPU::Destroy()
 }
 WGPUCommandEncoder GSDeviceWGPU::Encoder()
 {
+    // Non-HW commands (copies, clears, utilities and downloads) are barriers.
+    EndHWPass();
     if (!encoder) encoder = wgpuDeviceCreateCommandEncoder(context.device, nullptr);
     return encoder;
 }
+void GSDeviceWGPU::EndHWPass()
+{
+    if (!hardware_pass) return;
+    context.begin_scope();
+    wgpuRenderPassEncoderEnd(hardware_pass);
+    wgpuRenderPassEncoderRelease(hardware_pass);
+    hardware_pass = nullptr;
+    if (pass_color) wgpuTextureViewRelease(pass_color);
+    if (pass_depth) wgpuTextureViewRelease(pass_depth);
+    pass_color = nullptr; pass_depth = nullptr;
+    Validate("end GS hardware pass");
+}
+WGPURenderPassEncoder GSDeviceWGPU::BeginHWPass(WGPUTextureView color, WGPUTextureView depth)
+{
+    if (hardware_pass && pass_color == color && pass_depth == depth) return hardware_pass;
+    const auto commands = Encoder(); // Ends a pass with different attachments.
+    auto descriptor = WGPU_RENDER_PASS_DESCRIPTOR_INIT;
+    auto color_attachment = WGPU_RENDER_PASS_COLOR_ATTACHMENT_INIT;
+    if (color) {
+        color_attachment.view = color;
+        color_attachment.loadOp = WGPULoadOp_Load; color_attachment.storeOp = WGPUStoreOp_Store;
+        descriptor.colorAttachmentCount = 1; descriptor.colorAttachments = &color_attachment;
+    }
+    auto depth_attachment = WGPU_RENDER_PASS_DEPTH_STENCIL_ATTACHMENT_INIT;
+    if (depth) {
+        depth_attachment.view = depth;
+        depth_attachment.depthLoadOp = WGPULoadOp_Load; depth_attachment.depthStoreOp = WGPUStoreOp_Store;
+        depth_attachment.stencilLoadOp = WGPULoadOp_Load; depth_attachment.stencilStoreOp = WGPUStoreOp_Store;
+        descriptor.depthStencilAttachment = &depth_attachment;
+    }
+    hardware_pass = wgpuCommandEncoderBeginRenderPass(commands, &descriptor);
+    // Retained keys also prevent handle-address reuse if a texture is recycled
+    // while its encoded pass still owns the attachment.
+    pass_color = color; pass_depth = depth;
+    if (color) wgpuTextureViewAddRef(color);
+    if (depth) wgpuTextureViewAddRef(depth);
+    hardware_passes++;
+    return hardware_pass;
+}
 void GSDeviceWGPU::Flush()
 {
+    EndHWPass();
     if (!encoder) return;
     context.begin_scope();
     auto commands = wgpuCommandEncoderFinish(encoder, nullptr);
     wgpuCommandEncoderRelease(encoder);
     encoder = nullptr;
-    wgpuQueueSubmit(queue, 1, &commands);
+    uploads->submit(commands);
     wgpuCommandBufferRelease(commands);
     Validate("submit GS commands");
 }
@@ -360,10 +409,50 @@ void GSDeviceWGPU::ResizeWindow(u32 width, u32 height, float scale)
     m_window_info.surface_height = height;
     m_window_info.surface_scale = scale;
 }
-GSDevice::PresentResult GSDeviceWGPU::BeginPresent(bool)
+void GSDeviceWGPU::DestroySurface()
 {
     Flush();
-    return PresentResult::FrameSkipped; // Explicitly headless until host surface integration.
+    if (presenter) presenter->finish(false);
+    present_target = {}; presenter = nullptr;
+    context.presentation = nullptr;
+}
+GSDevice::PresentResult GSDeviceWGPU::BeginPresent(bool skip)
+{
+    if (presenter) throw std::runtime_error("GS presentation already active");
+    // Match native GS/Metal: normal GS and present work share one submission.
+    // A skipped frame must still submit GS work for the audio/window contract.
+    if (skip || !HasSurface()) { Flush(); return PresentResult::FrameSkipped; }
+    auto* output = context.presentation;
+    const auto target = output->acquire();
+    if (!target.view && !target.texture) { Flush(); return PresentResult::FrameSkipped; }
+    presenter = output; present_target = target;
+    try {
+        if (!target.texture || !target.view || !target.width || !target.height ||
+            (target.format != WGPUTextureFormat_RGBA8Unorm && target.format != WGPUTextureFormat_BGRA8Unorm))
+            throw std::runtime_error("GS host presentation target is invalid");
+        context.begin_scope();
+        auto color = WGPU_RENDER_PASS_COLOR_ATTACHMENT_INIT;
+        color.view = target.view; color.loadOp = WGPULoadOp_Clear; color.storeOp = WGPUStoreOp_Store;
+        color.clearValue = {0, 0, 0, 1};
+        auto descriptor = WGPU_RENDER_PASS_DESCRIPTOR_INIT;
+        descriptor.colorAttachmentCount = 1; descriptor.colorAttachments = &color;
+        auto pass = wgpuCommandEncoderBeginRenderPass(Encoder(), &descriptor);
+        wgpuRenderPassEncoderEnd(pass); wgpuRenderPassEncoderRelease(pass);
+        Validate("GS presentation clear");
+    } catch (...) {
+        presenter->finish(false); presenter = nullptr; present_target = {};
+        Flush();
+        throw;
+    }
+    return PresentResult::OK;
+}
+void GSDeviceWGPU::EndPresent()
+{
+    if (!presenter) throw std::runtime_error("GS presentation is not active");
+    ImGui::Render(); // The host has no GS-owned UI; finish the upstream frame.
+    Flush();
+    presenter->finish(true); presenter = nullptr; present_target = {};
+    presented_frames++;
 }
 GSTexture* GSDeviceWGPU::CreateSurface(GSTexture::Usage usage, int width, int height, int levels, GSTexture::Format format)
 {
@@ -522,6 +611,9 @@ WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
     auto ps = config.ps;
     auto blend = config.blend;
     if (!blend.IsEffective(config.colormask)) { blend = {}; ps.no_color1 = true; }
+    // FIX is dynamic blend color, not part of a pipeline descriptor. The
+    // native Metal selector likewise keeps it outside its pipeline identity.
+    blend.constant = 0; blend.constant_enable = false;
     const auto* rt = static_cast<GSTextureWGPU*>(config.rt);
     const auto* ds_texture = static_cast<GSTextureWGPU*>(config.ds);
     const bool nonfiltering = unfilterable_source(config);
@@ -539,12 +631,22 @@ WGPURenderPipeline GSDeviceWGPU::Pipeline(const GSHWDrawConfig& config)
     shader_vs.point_size = false;
     const std::string point_center = config.vs.expand == GSHWDrawConfig::VSExpand::Point ?
         "gl_Position.xy-=PointSize*0.5;" : "";
-    auto vertex = shader(*this, vertex_prefix(shader_vs) + "#define main gs_main\n" + tfx_source +
-                         "\n#undef main\nvoid main(){gs_main();" + point_center +
-                         "gl_Position.y=-gl_Position.y;}\n", WGPUShaderStage_Vertex);
-    auto fragment = shader(*this, fragment_prefix(ps) + tfx_source, WGPUShaderStage_Fragment);
-    const ScopedGuard release_modules([&] { wgpuShaderModuleRelease(vertex); wgpuShaderModuleRelease(fragment); });
+    const std::pair<u64, u64> fragment_key{ps.key_lo, ps.key_hi};
+    const auto cached_vertex = vertex_shaders.find(shader_vs.key);
+    const auto cached_fragment = fragment_shaders.find(fragment_key);
+    WGPUShaderModule vertex = cached_vertex == vertex_shaders.end() ? nullptr : cached_vertex->second;
+    WGPUShaderModule fragment = cached_fragment == fragment_shaders.end() ? nullptr : cached_fragment->second;
+    bool own_vertex = !vertex, own_fragment = !fragment;
+    const ScopedGuard release_modules([&] {
+        if (own_vertex && vertex) wgpuShaderModuleRelease(vertex);
+        if (own_fragment && fragment) wgpuShaderModuleRelease(fragment);
+    });
+    if (own_vertex) vertex = shader(*this, vertex_prefix(shader_vs) + "#define main gs_main\n" + tfx_source +
+        "\n#undef main\nvoid main(){gs_main();" + point_center + "gl_Position.y=-gl_Position.y;}\n", WGPUShaderStage_Vertex);
+    if (own_fragment) fragment = shader(*this, fragment_prefix(ps) + tfx_source, WGPUShaderStage_Fragment);
     Validate("GS selector shader modules");
+    if (own_vertex) { vertex_shaders.emplace(shader_vs.key, vertex); own_vertex = false; vertex_shader_creations++; }
+    if (own_fragment) { fragment_shaders.emplace(fragment_key, fragment); own_fragment = false; fragment_shader_creations++; }
 
     auto attribute = [](unsigned location, WGPUVertexFormat format, unsigned offset) {
         auto result = WGPU_VERTEX_ATTRIBUTE_INIT;
@@ -735,24 +837,21 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
         CopyRect(depth, depth_copy.get(), depth->GetRect(), 0, 0);
         depth_copy->CommitClear(); feedback_copies++;
     }
-    WGPUBuffer vertices = nullptr, indices = nullptr, vs = nullptr;
-    WGPUBuffer ps_buffers[2]{};
+    gswgpu::UploadSlice vertices{}, indices{}, vs{}, ps_buffers[2]{};
     WGPUBindGroup textures = nullptr;
     WGPUSampler sampler = nullptr;
     const ScopedGuard release([&] {
         if (textures) wgpuBindGroupRelease(textures);
         if (sampler) wgpuSamplerRelease(sampler);
-        for (auto buffer : {vertices, indices, vs}) if (buffer) wgpuBufferRelease(buffer);
-        for (auto buffer : ps_buffers) if (buffer) wgpuBufferRelease(buffer);
     });
     context.begin_scope();
-    vertices = make_buffer(*this, config.verts, size_t(config.nverts) * sizeof(GSVertex), WGPUBufferUsage_Vertex | WGPUBufferUsage_Storage);
-    indices = make_buffer(*this, index_data, size_t(config.nindices) * sizeof(u16), WGPUBufferUsage_Index | WGPUBufferUsage_Storage);
-    vs = make_buffer(*this, &config.cb_vs, sizeof(config.cb_vs), WGPUBufferUsage_Uniform);
+    vertices = Upload(config.verts, size_t(config.nverts) * sizeof(GSVertex));
+    indices = Upload(index_data, size_t(config.nindices) * sizeof(u16));
+    vs = Upload(&config.cb_vs, sizeof(config.cb_vs));
     // Queue writes happen before encoder submission; different AREF values
-    // need distinct buffers so later writes cannot change the earlier pass.
+    // need distinct upload ranges so later writes cannot change the earlier pass.
     for (unsigned i = 0; i < 2; i++) if (passes[i])
-        ps_buffers[i] = make_buffer(*this, &passes[i]->cb_ps, sizeof(config.cb_ps), WGPUBufferUsage_Uniform);
+        ps_buffers[i] = Upload(&passes[i]->cb_ps, sizeof(config.cb_ps));
     auto bind = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
     auto sd = WGPU_SAMPLER_DESCRIPTOR_INIT;
     sd.magFilter = !nonfiltering && config.sampler.IsMagFilterLinear() ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
@@ -784,47 +883,34 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
             context.begin_scope();
             GSHWDrawConfig::VSPushConstants offsets;
             offsets.base_index = indexed_expansion ? first : 0;
-            auto push = make_buffer(*this, &offsets, sizeof(offsets), WGPUBufferUsage_Uniform);
+            const auto push = Upload(&offsets, sizeof(offsets));
             WGPUBindGroup constants = nullptr;
-            const ScopedGuard release_group([&] { if (constants) wgpuBindGroupRelease(constants); wgpuBufferRelease(push); });
+            const ScopedGuard release_group([&] { if (constants) wgpuBindGroupRelease(constants); });
             WGPUBindGroupEntry cb[5] = {WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT,
                 WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT};
-            cb[0].buffer = vs; cb[0].size = sizeof(pass_config.cb_vs);
-            cb[1].buffer = ps; cb[1].size = sizeof(pass_config.cb_ps);
-            cb[2].buffer = vertices; cb[2].size = wgpuBufferGetSize(vertices);
-            cb[3].buffer = indices; cb[3].size = wgpuBufferGetSize(indices);
-            cb[4].buffer = push; cb[4].size = sizeof(offsets);
+            cb[0].buffer = vs.buffer; cb[0].offset = vs.offset; cb[0].size = sizeof(pass_config.cb_vs);
+            cb[1].buffer = ps.buffer; cb[1].offset = ps.offset; cb[1].size = sizeof(pass_config.cb_ps);
+            cb[2].buffer = vertices.buffer; cb[2].offset = vertices.offset; cb[2].size = vertices.size;
+            cb[3].buffer = indices.buffer; cb[3].offset = indices.offset; cb[3].size = indices.size;
+            cb[4].buffer = push.buffer; cb[4].offset = push.offset; cb[4].size = sizeof(offsets);
             for (unsigned i = 0; i < 5; i++) cb[i].binding = i;
             auto descriptor_group = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
             descriptor_group.layout = constants_layout; descriptor_group.entryCount = 5; descriptor_group.entries = cb;
             constants = wgpuDeviceCreateBindGroup(context.device, &descriptor_group);
-            auto color = WGPU_RENDER_PASS_COLOR_ATTACHMENT_INIT;
-            auto descriptor = WGPU_RENDER_PASS_DESCRIPTOR_INIT;
-            if (!pass_config.ps.no_color) {
-                color.view = rt->view; color.loadOp = WGPULoadOp_Load; color.storeOp = WGPUStoreOp_Store;
-                descriptor.colorAttachmentCount = 1; descriptor.colorAttachments = &color;
-            }
-            auto ds = WGPU_RENDER_PASS_DEPTH_STENCIL_ATTACHMENT_INIT;
-            if (depth) {
-                ds.view = depth->view; ds.depthLoadOp = WGPULoadOp_Load; ds.depthStoreOp = WGPUStoreOp_Store;
-                ds.stencilLoadOp = WGPULoadOp_Load; ds.stencilStoreOp = WGPUStoreOp_Store;
-                descriptor.depthStencilAttachment = &ds;
-            }
-            auto pass = wgpuCommandEncoderBeginRenderPass(Encoder(), &descriptor);
+            auto pass = BeginHWPass(pass_config.ps.no_color ? nullptr : rt->view, depth ? depth->view : nullptr);
             wgpuRenderPassEncoderSetPipeline(pass, pipeline);
             wgpuRenderPassEncoderSetBindGroup(pass, 0, constants, 0, nullptr);
             wgpuRenderPassEncoderSetBindGroup(pass, 1, textures, 0, nullptr);
             if (pass_config.vs.expand == GSHWDrawConfig::VSExpand::None)
-                wgpuRenderPassEncoderSetVertexBuffer(pass, 0, vertices, 0, size_t(pass_config.nverts) * sizeof(GSVertex));
+                wgpuRenderPassEncoderSetVertexBuffer(pass, 0, vertices.buffer, vertices.offset, size_t(pass_config.nverts) * sizeof(GSVertex));
             if (!indexed_expansion)
-                wgpuRenderPassEncoderSetIndexBuffer(pass, indices, WGPUIndexFormat_Uint16, 0, size_t(pass_config.nindices) * sizeof(u16));
+                wgpuRenderPassEncoderSetIndexBuffer(pass, indices.buffer, WGPUIndexFormat_Uint16, indices.offset, size_t(pass_config.nindices) * sizeof(u16));
             wgpuRenderPassEncoderSetScissorRect(pass, scissor.x, scissor.y, scissor.width(), scissor.height());
             const double factor = pass_config.blend.constant / 128.0;
             const WGPUColor constant{factor, factor, factor, factor};
             wgpuRenderPassEncoderSetBlendConstant(pass, &constant);
             if (indexed_expansion) wgpuRenderPassEncoderDraw(pass, count * expansion, 1, 0, 0);
             else wgpuRenderPassEncoderDrawIndexed(pass, count, 1, first, 0, 0);
-            wgpuRenderPassEncoderEnd(pass); wgpuRenderPassEncoderRelease(pass);
             Validate("GS RenderHW draw");
             if (rt && !pass_config.ps.no_color) rt->MarkDirty();
             if (depth && pass_config.depth.zwe) depth->MarkDirty();
@@ -986,14 +1072,14 @@ void GSDeviceWGPU::DoStretchRect(GSTexture* source, const GSVector4& source_rect
         {GSVector4(right, bottom, 0.5f, 1.0f), GSVector2(r.z, r.w)}};
     const auto scissor = GSVector4i(destination_rectangle).rintersect(dst.GetRect());
     if (scissor.rempty()) return;
-    WGPUBuffer buffer = nullptr; WGPUSampler sampler = nullptr;
+    gswgpu::UploadSlice buffer{}; WGPUSampler sampler = nullptr;
     WGPUBindGroupLayout layout = nullptr; WGPUBindGroup group = nullptr;
     const ScopedGuard cleanup([&] {
         if (group) wgpuBindGroupRelease(group); if (layout) wgpuBindGroupLayoutRelease(layout);
-        if (sampler) wgpuSamplerRelease(sampler); if (buffer) wgpuBufferRelease(buffer);
+        if (sampler) wgpuSamplerRelease(sampler);
     });
     context.begin_scope();
-    buffer = make_buffer(*this, vertices, sizeof(vertices), WGPUBufferUsage_Vertex);
+    buffer = Upload(vertices, sizeof(vertices));
     auto sd = WGPU_SAMPLER_DESCRIPTOR_INIT;
     sd.magFilter = sd.minFilter = filter == Filter::Biln ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
     sd.lodMaxClamp = 0.25f;
@@ -1017,7 +1103,7 @@ void GSDeviceWGPU::DoStretchRect(GSTexture* source, const GSVector4& source_rect
     auto pass = wgpuCommandEncoderBeginRenderPass(Encoder(), &descriptor);
     wgpuRenderPassEncoderSetPipeline(pass, pipeline);
     wgpuRenderPassEncoderSetBindGroup(pass, 0, group, 0, nullptr);
-    wgpuRenderPassEncoderSetVertexBuffer(pass, 0, buffer, 0, sizeof(vertices));
+    wgpuRenderPassEncoderSetVertexBuffer(pass, 0, buffer.buffer, buffer.offset, sizeof(vertices));
     wgpuRenderPassEncoderSetScissorRect(pass, scissor.x, scissor.y, scissor.width(), scissor.height());
     wgpuRenderPassEncoderDraw(pass, 4, 1, 0, 0);
     wgpuRenderPassEncoderEnd(pass); wgpuRenderPassEncoderRelease(pass);
