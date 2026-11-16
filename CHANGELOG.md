@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- **Recursos GS/wgpu:** samplers com cache limitado e feedback RT/DS pelo pool
+  existente do GS. Fixtures verificam mipmaps, limpeza com comandos pendentes
+  e conteúdo sujo reutilizado; cadência/áudio em 2× mantêm aceite separado.
 - **Referência de estado GS:** o controle Metal direto da fixture conserva o
   mesmo histórico nativo de dimensões de C44. Históricos ampliados continuam
   reprovados; runtime e shaders permanecem iguais.

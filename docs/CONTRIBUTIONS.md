@@ -245,6 +245,12 @@ cópias, clears e trocas de RT/DS encerram o passe, preservando a ordem e o
 conteúdo de profundidade. São adaptações do device, preservando shaders,
 clocks e lógica guest. [Controles e limites de integração](evidence/gs-wgpu-host.json).
 
+O device reutiliza samplers em um domínio finito e devolve texturas temporárias
+de feedback ao pool existente do GS. A chave conserva os defaults documentados
+de filtro/endereço; comandos pendentes retêm seus recursos após a limpeza do
+cache. A redução de criações tem aceite separado de FPS/áudio.
+[Contrato e controles](rendering.md#reutilização-de-recursos-no-gswgpu).
+
 ## C36 — Rascunho para PCSX2
 
 Destino: clear ColorClip do [GS/Metal na revisão fixada](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm#L2433).

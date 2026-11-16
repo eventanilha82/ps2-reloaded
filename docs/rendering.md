@@ -105,6 +105,25 @@ exige igualdade dos históricos em 2×/4× e conserva suas falhas conhecidas:
 o Freeze não mantém os targets supersampled. O histórico de dimensões C44
 tem contrato separado. [Evidência e limites do clear](evidence/gs-rta-clear.json).
 
+## Reutilização de recursos no GS/wgpu
+
+Snapshots temporários de feedback RT/DS usam o pool existente do GS, com
+preferência por reutilização e devolução ao mesmo device. A cópia seguinte
+encerra o passe anterior antes de sobrescrever a textura; cópias, áreas e
+barreiras conservam sua ordem. A otimização reduz alocações de recursos.
+
+Samplers têm um cache limitado a 64 combinações do domínio emitido pelo device:
+filtros, wrap e limite de LOD. Os sentinels `Undefined` seguem os defaults da
+API fixada: nearest para filtros e clamp para endereços. Outros descritores
+seguem a criação comum. Cache e caller conservam referências próprias;
+`ClearSamplerCache` libera o cache sem invalidar comandos já gravados.
+
+Fixtures com dois mips distinguem defaults de mip linear nas duas ordens de
+uso, incluindo limpeza com desenhos pendentes. Padrões distintos de cor e
+profundidade verificam conteúdo e ordem na reutilização antes do readback.
+Contadores de recursos medem criação de objetos; FPS, tempo GPU e áudio têm
+aceite separado. [Controles e limites](evidence/gs-resource-reuse.json).
+
 ## Profundidade Apple no GS/wgpu experimental
 
 O Metal do PCSX2 aplica `BROKEN_SHADER_DEPTH` em GPUs Apple porque as rotas

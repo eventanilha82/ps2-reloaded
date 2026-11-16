@@ -245,6 +245,122 @@ void sampler_checks(GSDeviceWGPU& device)
     device.RenderHW(config);
     compare("sampler_lodclamp_preserves_mip0", read(device, target.get()), std::vector<u32>(256, 0x800000e0));
 }
+void sampler_reuse_checks(GSDeviceWGPU& device)
+{
+    // Own mip colors distinguish nearest from linear even at the 0.25 clamp.
+    std::unique_ptr<GSTexture> source(device.CreateTexture(4, 4, 2, GSTexture::Format::Color));
+    std::array<u32, 16> base; base.fill(0x800000c0);
+    std::array<u32, 4> mip; mip.fill(0x8000c000);
+    require(source->Update(GSVector4i(0, 0, 4, 4), base.data(), 16, 0), "cache fixture upload mip0");
+    require(source->Update(GSVector4i(0, 0, 2, 2), mip.data(), 8, 1), "cache fixture upload mip1");
+    const u16 indices[] = {0, 1, 2};
+    auto vertices = triangle(0x80808080);
+    for (auto& vertex : vertices) vertex.ST.S = vertex.ST.T = 0.5f;
+    for (bool hardware_first : {false, true}) {
+        device.ClearSamplerCache();
+        std::unique_ptr<GSTexture> linear(device.CreateRenderTarget(16, 16, GSTexture::Format::Color));
+        std::unique_ptr<GSTexture> nearest(device.CreateRenderTarget(16, 16, GSTexture::Format::Color));
+        std::unique_ptr<GSTexture> utility(device.CreateRenderTarget(2, 2, GSTexture::Format::Color));
+        std::unique_ptr<GSTexture> after_clear(device.CreateRenderTarget(2, 2, GSTexture::Format::Color));
+        const auto before = device.sampler_creations;
+        auto draw = [&](GSTexture* target, GS_MIN_FILTER filter) {
+            auto config = configuration(target, vertices.data(), indices, 3, 3);
+            config.tex = source.get(); config.vs.tme = 1;
+            config.ps.tfx = 1; config.ps.tcc = 1; config.ps.manual_lod = 1;
+            config.cb_vs.texture_scale = GSVector2(1.0f / 64);
+            config.cb_ps.WH = GSVector4(4.0f);
+            config.cb_ps.LODParams = GSVector4(1.0f, 0.0f, 0.0f, 1.0f);
+            config.sampler.triln = u8(filter); config.sampler.lodclamp = 1;
+            device.RenderHW(config);
+        };
+        const auto utility_draw = [&](GSTexture* target) {
+            // Utility leaves mip/address sentinels Undefined. Minifying 4→2
+            // makes an incorrect linear mip sampler visibly mix the mip colors.
+            device.StretchRect(source.get(), target, ShaderConvert::COPY, Filter::Nearest);
+        };
+        if (hardware_first) draw(linear.get(), GS_MIN_FILTER::Nearest_Mipmap_Linear);
+        utility_draw(utility.get());
+        if (!hardware_first) draw(linear.get(), GS_MIN_FILTER::Nearest_Mipmap_Linear);
+        draw(nearest.get(), GS_MIN_FILTER::Nearest_Mipmap_Nearest);
+        require(device.sampler_creations == before + 2, "utility nearest sentinel reuses HW nearest, separates linear mip");
+        // Drop cache ownership while the encoded draws still reference samplers.
+        device.ClearSamplerCache();
+        utility_draw(after_clear.get());
+        require(device.sampler_creations == before + 3, "sampler cache clear recreates one descriptor");
+        compare(hardware_first ? "linear_mip_before_utility" : "linear_mip_after_utility",
+                read(device, linear.get()), std::vector<u32>(256, 0x80003090));
+        compare("nearest_mip_after_utility", read(device, nearest.get()), std::vector<u32>(256, 0x800000c0));
+        compare(hardware_first ? "utility_after_linear_mip" : "utility_before_linear_mip",
+                read(device, utility.get()), std::vector<u32>(4, 0x800000c0));
+        compare("utility_after_pending_sampler_cache_clear", read(device, after_clear.get()), std::vector<u32>(4, 0x800000c0));
+    }
+    device.ClearSamplerCache();
+}
+
+void feedback_reuse_checks(GSDeviceWGPU& device)
+{
+    constexpr unsigned side = 16;
+    const u16 indices[] = {0, 1, 2};
+    auto vertices = triangle(0x40603010);
+    std::unique_ptr<GSTexture> colors[2];
+    std::vector<u32> expected[2];
+    for (unsigned i = 0; i < 2; i++) {
+        colors[i].reset(device.CreateRenderTarget(side, side, GSTexture::Format::Color));
+        std::vector<u32> data(side * side);
+        expected[i].resize(data.size());
+        for (unsigned y = 0; y < side; y++) for (unsigned x = 0; x < side; x++) {
+            const u32 value = (i ? 0x80806040u : 0x80402060u) ^ ((x & 1) * 0x00002000u) ^ ((y & 1) * 0x00200000u);
+            data[y * side + x] = value;
+            u32 result = 0x40000000;
+            for (unsigned c = 0; c < 3; c++)
+                result |= ((((value >> (8 * c)) & 255) + ((0x00603010u >> (8 * c)) & 255)) / 2) << (8 * c);
+            expected[i][y * side + x] = result;
+        }
+        require(colors[i]->Update(colors[i]->GetRect(), data.data(), side * 4, 0), "upload distinct feedback source");
+    }
+    const auto color_draw = [&](GSTexture* target) {
+        auto config = configuration(target, vertices.data(), indices, 3, 3);
+        config.ps.blend_b = config.ps.blend_d = 1; config.require_one_barrier = true;
+        device.RenderHW(config);
+    };
+    color_draw(colors[0].get());
+    const auto after_color = device.texture_creations;
+    color_draw(colors[1].get());
+    require(device.texture_creations == after_color, "second color feedback reuses original GS pool");
+    // Read only after both draws: the temporary is overwritten while prior
+    // reads are encoded, exercising queue ordering and dirty pool contents.
+    for (unsigned i = 0; i < 2; i++) compare("queued_dirty_color_feedback", read(device, colors[i].get()), expected[i]);
+
+    std::unique_ptr<GSTexture> targets[2], depth[2];
+    for (unsigned i = 0; i < 2; i++) {
+        targets[i].reset(device.CreateRenderTarget(side, side, GSTexture::Format::Color));
+        depth[i].reset(device.CreateDepthStencil(side, side));
+        device.ClearRenderTarget(targets[i].get(), 0x80402010);
+        device.ClearDepth(depth[i].get(), i ? 0.75f : 0.25f);
+        static_cast<GSTextureWGPU*>(targets[i].get())->CommitClear();
+        static_cast<GSTextureWGPU*>(depth[i].get())->CommitClear();
+    }
+    vertices = triangle(0x80c060e0);
+    for (auto& vertex : vertices) vertex.XYZ.Z = 0x80000000;
+    const auto depth_draw = [&](unsigned i) {
+        auto config = configuration(targets[i].get(), vertices.data(), indices, 3, 3);
+        config.ds = depth[i].get(); config.ps.ztst = 2; config.require_one_barrier = true;
+        device.RenderHW(config);
+    };
+    depth_draw(0);
+    const auto after_depth = device.texture_creations;
+    depth_draw(1);
+    require(device.texture_creations == after_depth, "second depth feedback reuses original GS pool");
+    compare("queued_dirty_depth_pass", read(device, targets[0].get()), std::vector<u32>(side * side, 0x80c060e0));
+    compare("queued_dirty_depth_reject", read(device, targets[1].get()), std::vector<u32>(side * side, 0x80402010));
+    for (unsigned i = 0; i < 2; i++) {
+        std::unique_ptr<GSTexture> copied(device.CreateRenderTarget(side, side, GSTexture::Format::DepthColor));
+        device.CopyRect(depth[i].get(), copied.get(), depth[i]->GetRect(), 0, 0);
+        compare("feedback_keeps_depth_bits", read(device, copied.get()),
+                std::vector<u32>(side * side, i ? 0x3f400000 : 0x3e800000));
+    }
+}
+
 void aem_checks(GSDeviceWGPU& device)
 {
     // Own colors exercise black detection, the RGB16 low-bit mask, and the
@@ -1004,6 +1120,8 @@ int main(int argc, char** argv)
         texture_checks(device);
         for (unsigned scale : {1u, 2u, 4u}) draw_checks(device, scale);
         sampler_checks(device);
+        sampler_reuse_checks(device);
+        feedback_reuse_checks(device);
         depth_copy_checks(device);
         depth_region_checks(device);
         aa1_coordinate_checks(device);

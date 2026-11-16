@@ -119,6 +119,7 @@ GSTextureWGPU::GSTextureWGPU(GSDeviceWGPU& device, Usage usage, int width, int h
         wgpuTextureViewAddRef(sample_view);
     }
     owner.Validate("create GS texture");
+    owner.texture_creations++;
 }
 GSTextureWGPU::~GSTextureWGPU()
 {
@@ -311,12 +312,47 @@ void GSDeviceWGPU::Destroy()
     for (const auto& [key, module] : vertex_shaders) wgpuShaderModuleRelease(module);
     for (const auto& [key, module] : fragment_shaders) wgpuShaderModuleRelease(module);
     vertex_shaders.clear(); fragment_shaders.clear();
+    ClearSamplerCache();
     for (auto& layout : pipeline_layout) { if (layout) wgpuPipelineLayoutRelease(layout); layout = nullptr; }
     for (auto& layout : textures_layout) { if (layout) wgpuBindGroupLayoutRelease(layout); layout = nullptr; }
     if (constants_layout) wgpuBindGroupLayoutRelease(constants_layout);
     constants_layout = nullptr;
     wgpuQueueRelease(queue);
     queue = nullptr;
+}
+void GSDeviceWGPU::ClearSamplerCache()
+{
+    for (auto& sampler : sampler_cache) {
+        if (sampler) wgpuSamplerRelease(sampler);
+        sampler = nullptr;
+    }
+}
+WGPUSampler GSDeviceWGPU::Sampler(const WGPUSamplerDescriptor& sd)
+{
+    // Undefined filter/address sentinels have the documented nearest/clamp defaults.
+    // Only this finite GS descriptor domain is cacheable.
+    const bool eligible = !sd.nextInChain && (sd.addressModeW == WGPUAddressMode_Undefined || sd.addressModeW == WGPUAddressMode_ClampToEdge) &&
+        (sd.addressModeU == WGPUAddressMode_Undefined || sd.addressModeU == WGPUAddressMode_ClampToEdge || sd.addressModeU == WGPUAddressMode_Repeat) &&
+        (sd.addressModeV == WGPUAddressMode_Undefined || sd.addressModeV == WGPUAddressMode_ClampToEdge || sd.addressModeV == WGPUAddressMode_Repeat) &&
+        (sd.magFilter == WGPUFilterMode_Undefined || sd.magFilter == WGPUFilterMode_Linear || sd.magFilter == WGPUFilterMode_Nearest) &&
+        (sd.minFilter == WGPUFilterMode_Undefined || sd.minFilter == WGPUFilterMode_Linear || sd.minFilter == WGPUFilterMode_Nearest) &&
+        (sd.mipmapFilter == WGPUMipmapFilterMode_Undefined || sd.mipmapFilter == WGPUMipmapFilterMode_Linear || sd.mipmapFilter == WGPUMipmapFilterMode_Nearest) &&
+        sd.lodMinClamp == 0.f && (sd.lodMaxClamp == .25f || sd.lodMaxClamp == 32.f) &&
+        sd.compare == WGPUCompareFunction_Undefined && sd.maxAnisotropy == 1;
+    const unsigned key = unsigned(sd.magFilter == WGPUFilterMode_Linear) |
+        (unsigned(sd.minFilter == WGPUFilterMode_Linear) << 1) |
+        (unsigned(sd.mipmapFilter == WGPUMipmapFilterMode_Linear) << 2) |
+        (unsigned(sd.addressModeU == WGPUAddressMode_Repeat) << 3) |
+        (unsigned(sd.addressModeV == WGPUAddressMode_Repeat) << 4) |
+        (unsigned(sd.lodMaxClamp == 32.f) << 5);
+    if (eligible && sampler_cache[key]) {
+        wgpuSamplerAddRef(sampler_cache[key]); return sampler_cache[key];
+    }
+    auto sampler = wgpuDeviceCreateSampler(context.device, &sd); sampler_creations++;
+    if (eligible) {
+        sampler_cache[key] = sampler; wgpuSamplerAddRef(sampler);
+    }
+    return sampler; // Caller owns one reference on both paths.
 }
 WGPUCommandEncoder GSDeviceWGPU::Encoder()
 {
@@ -833,15 +869,18 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
     if (depth) depth->CommitClear();
     auto* sampled = config.tex ? static_cast<GSTextureWGPU*>(config.tex) : dummy.get();
     sampled->CommitClear();
-    std::unique_ptr<GSTextureWGPU> copy, depth_copy;
+    const auto recycle = [this](GSTextureWGPU* texture) { Recycle(texture); };
+    std::unique_ptr<GSTextureWGPU, decltype(recycle)> copy(nullptr, recycle), depth_copy(nullptr, recycle);
     if (feedback) {
-        copy = std::make_unique<GSTextureWGPU>(*this, GSTexture::Texture, rt->GetWidth(), rt->GetHeight(), 1, rt->GetFormat());
+        copy.reset(static_cast<GSTextureWGPU*>(CreateTexture(rt->GetWidth(), rt->GetHeight(), 1, rt->GetFormat(), true)));
+        if (!copy) throw std::runtime_error("GS feedback texture allocation failed");
         CopyRect(rt, copy.get(), rt->GetRect(), 0, 0);
         feedback_copies++;
     }
     if (depth_feedback) {
-        depth_copy = std::make_unique<GSTextureWGPU>(*this, GSTexture::FeedbackDepth,
-            depth->GetWidth(), depth->GetHeight(), 1, depth->GetFormat());
+        depth_copy.reset(static_cast<GSTextureWGPU*>(FetchSurface(GSTexture::FeedbackDepth,
+            depth->GetWidth(), depth->GetHeight(), 1, depth->GetFormat(), false, true)));
+        if (!depth_copy) throw std::runtime_error("GS depth feedback allocation failed");
         CopyRect(depth, depth_copy.get(), depth->GetRect(), 0, 0);
         depth_copy->CommitClear(); feedback_copies++;
     }
@@ -869,7 +908,7 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
     sd.addressModeV = config.sampler.tav ? WGPUAddressMode_Repeat : WGPUAddressMode_ClampToEdge;
     // Same clamp contract as pinned GSDeviceVK::GetSampler.
     sd.lodMaxClamp = (config.sampler.lodclamp || !config.sampler.UseMipmapFiltering()) ? 0.25f : 32.0f;
-    sampler = wgpuDeviceCreateSampler(context.device, &sd);
+    sampler = Sampler(sd);
     auto* palette = config.pal ? static_cast<GSTextureWGPU*>(config.pal) : dummy.get();
     palette->CommitClear();
     WGPUBindGroupEntry images[5] = {WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT,
@@ -1091,7 +1130,7 @@ void GSDeviceWGPU::DoStretchRect(GSTexture* source, const GSVector4& source_rect
     auto sd = WGPU_SAMPLER_DESCRIPTOR_INIT;
     sd.magFilter = sd.minFilter = filter == Filter::Biln ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
     sd.lodMaxClamp = 0.25f;
-    sampler = wgpuDeviceCreateSampler(context.device, &sd);
+    sampler = Sampler(sd);
     layout = wgpuRenderPipelineGetBindGroupLayout(pipeline, 0);
     WGPUBindGroupEntry entries[2] = {WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT};
     entries[0].binding = 0; entries[0].textureView = src.sample_view;

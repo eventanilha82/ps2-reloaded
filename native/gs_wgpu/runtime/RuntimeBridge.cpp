@@ -111,6 +111,9 @@ void stats() {
         (unsigned long long)s.frames, (unsigned long long)s.qwords, (unsigned long long)s.primitives,
         (unsigned long long)r.device().draw_calls, (unsigned long long)r.device().feedback_copies,
         (unsigned long long)r.device().pipeline_creations, host_errors);
+    std::fprintf(stderr, "[GS/wgpu] textures=%llu samplers=%llu hardware_passes=%llu upload_submissions=%llu\n",
+        (unsigned long long)r.device().texture_creations, (unsigned long long)r.device().sampler_creations,
+        (unsigned long long)r.device().hardware_passes, (unsigned long long)r.device().UploadStatistics().submissions);
     if (r.surface) std::fprintf(stderr, "[GS/wgpu] presented=%llu acquired=%llu suspended=%llu skipped=%llu surface_errors=%llu\n",
         (unsigned long long)r.device().presented_frames, (unsigned long long)r.surface->acquired,
         (unsigned long long)r.surface->suspended, (unsigned long long)r.surface->skipped, (unsigned long long)r.surface->errors);

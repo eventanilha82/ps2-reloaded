@@ -103,6 +103,25 @@ requires history equality in 2×/4× and retains known failures: Freeze does
 not preserve supersampled targets. C44 size history has a separate contract.
 [Clear evidence and limits](../evidence/gs-rta-clear.json).
 
+## Resource reuse in GS/wgpu
+
+Temporary RT/DS feedback snapshots use the existing GS pool, preferring reuse
+and returning resources to the same device. The next copy closes the prior
+pass before overwriting the texture; copies, regions and barriers retain their
+order. The optimization reduces resource allocations.
+
+Samplers use a bounded cache for 64 combinations of the device's emitted
+domain: filters, wrap and LOD clamp. `Undefined` sentinels follow the pinned
+API's defaults: nearest filtering and clamp addressing. Other descriptors
+use ordinary creation. Cache and caller retain separate references;
+`ClearSamplerCache` releases the cache without invalidating recorded commands.
+
+Two-mip fixtures distinguish defaults from linear mip filtering in both use
+orders, including clearing with pending draws. Distinct color/depth patterns
+check contents and ordering during reuse before readback. Resource counters
+measure object creation; FPS, GPU time and audio retain separate acceptance.
+[Controls and limits](../evidence/gs-resource-reuse.json).
+
 ## Apple depth in experimental GS/wgpu
 
 PCSX2 Metal enables `BROKEN_SHADER_DEPTH` on Apple GPUs because hardware

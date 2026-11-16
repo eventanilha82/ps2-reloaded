@@ -235,6 +235,12 @@ da referência. O candidato ainda exercita seu clear adiado e oráculos inteiros
 `--strict-metal-colclip-clear` mantém o caminho Metal sem essa normalização e
 retorna falha. [C36: causa e limite](../../docs/CONTRIBUTIONS.md#c36--rascunho-para-pcsx2).
 
+Samplers usam um cache de até 64 combinações normalizadas pelos defaults da
+API fixada. Snapshots temporários RT/DS reutilizam o pool original do GS;
+cópias e barreiras preservam a ordem de leitura e sobrescrita. Contadores
+distinguem criação de recursos de passes e submissões.
+[Contrato, controles e limites](../../docs/rendering.md#reutilização-de-recursos-no-gswgpu).
+
 Implementação parcial: operações ausentes são recusadas explicitamente.
 EXTBUF/YUV e vários conversores têm código, mas não receberam aceite.
 As comparações cobrem um conjunto finito em Metal/M4. A integração AOT

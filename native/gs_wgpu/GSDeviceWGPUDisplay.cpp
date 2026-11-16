@@ -119,7 +119,7 @@ void GSDeviceWGPU::DrawDisplayQuad(GSTexture* source, const GSVector4& sr,
     auto sd = WGPU_SAMPLER_DESCRIPTOR_INIT;
     sd.magFilter = sd.minFilter = filter == Filter::Biln ? WGPUFilterMode_Linear : WGPUFilterMode_Nearest;
     sd.lodMaxClamp = 0.25f;
-    sampler = wgpuDeviceCreateSampler(context.device, &sd);
+    sampler = Sampler(sd);
     layout = wgpuRenderPipelineGetBindGroupLayout(pipeline, 0);
     WGPUBindGroupEntry bindings[3] = {WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT};
     bindings[0].binding = 0; bindings[0].textureView = src.sample_view;

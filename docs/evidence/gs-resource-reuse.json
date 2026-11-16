@@ -1,0 +1,457 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": "macOS ARM64 / Apple M4",
+  "baseline_main": "d28f6fd70ef3cea1c8b2da62157b0b6241b42ba1",
+  "status": "Experimental resource reuse; synthetic/device/session and finite per-game regressions passed. No new focused FPS/audio acceptance.",
+  "mechanism": {
+    "samplers": "Bounded64 cache for emitted filters/wrap/LOD. Undefined aliases pinned Nearest/Clamp defaults; unknown descriptor domains use ordinary creation. Separate cache/caller references; clear is safe with pending commands.",
+    "feedback": "Existing GS CreateTexture/FetchSurface/Recycle pool with prefer_reuse. Owner-capturing deleter; full copies and RT/DS barriers preserve order before scratch overwrite.",
+    "unchanged": "Original GS frontend/cache policies, shaders, guest logic/clocks and serialized snapshot formats. No game/title-specific selection or new renderer.",
+    "measurement": "Counts successful wgpu texture and sampler creation calls, not physical GPU-memory allocation, FPS, GPU time or utilization."
+  },
+  "synthetic": {
+    "device": {
+      "kind": "device",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "explicit_stop": true,
+      "summary": "RESULT checks=33223222 failures=0 RenderHW_draws=8867 feedback_copies=226 pipelines=145",
+      "runner_sha256": "817be944f4807429b60396fbf917928c1e25e762845d4939f8c2276d6df04d3d",
+      "log_sha256": "4f2ae01b3dd7fa0eb70a0d6727924a2bd9f92895ec93005ab3be5fcb1d495279",
+      "visible_window": false,
+      "game_data": false
+    },
+    "session": {
+      "kind": "session",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "explicit_stop": true,
+      "summary": "RESULT session_cases=8490 checks=871375320 failures=0 host_errors=0",
+      "runner_sha256": "7855528aa0f9de35a82811bb63a3c8786b505e182b5e684675b119b9208ff849",
+      "log_sha256": "3e7cc3bd0faa65203cc3ff83de6450eb73c2a376b8620196e00cd49b8df4df9a",
+      "visible_window": false,
+      "game_data": false
+    },
+    "strict_upscaled_history": {
+      "kind": "session",
+      "exit_code": 1,
+      "reaped": true,
+      "timed_out": false,
+      "explicit_stop": true,
+      "summary": "RESULT session_cases=8746 checks=871899736 failures=187816 host_errors=0",
+      "runner_sha256": "7855528aa0f9de35a82811bb63a3c8786b505e182b5e684675b119b9208ff849",
+      "log_sha256": "39ed9b27408d6c07b4fa303fbe144430c27938fb3fe23e32f3aab64b4099a6c2",
+      "visible_window": false,
+      "game_data": false
+    },
+    "strict_meaning": "FAIL187816 is retained, matching the prior standard/strict logs. Supersampled history remains outside snapshot acceptance.",
+    "sampler_key_negative": {
+      "expected": "negative",
+      "exit_code": 1,
+      "reaped": true,
+      "timed_out": false,
+      "explicit_stop": true,
+      "summary": [
+        33221676,
+        260,
+        8863,
+        222,
+        144
+      ],
+      "bad_cases": [
+        {
+          "name": "linear_mip_after_utility",
+          "pixels": 256,
+          "mismatches": 256
+        },
+        {
+          "name": "utility_after_linear_mip",
+          "pixels": 4,
+          "mismatches": 4
+        }
+      ],
+      "runner_sha256": "1cc0cbb0c1f0d6fdcb390ca2804cf57b91c2e54200ed14c2a339db3bab2e476d",
+      "log_sha256": "de1ffe810259b1b49ce76e97a55320b89b129db88977d08bd175656bfa953475",
+      "visible_window": false,
+      "game_data": false
+    },
+    "sampler_key_positive": {
+      "expected": "pass",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "explicit_stop": true,
+      "summary": [
+        33221676,
+        0,
+        8863,
+        222,
+        144
+      ],
+      "bad_cases": [],
+      "runner_sha256": "06a3b92ad0ad5b0cf8ed9ef540d659bc01f6da2311f03b7e8a910dbfddf21d8b",
+      "log_sha256": "1b60e34512e6c04b49229727a6121e24f8b05ebfaea24480af3df0f284a6c885",
+      "visible_window": false,
+      "game_data": false
+    },
+    "negative_control_scope": "Same synthetic fixture, before/after exactly three key expressions. Incorrect Undefined/Linear alias changes256 HW pixels and4 utility pixels. Fixed key yields zero failures.",
+    "queued_reuse_scope": "Own distinct color/depth sources are drawn before readback; allocation bounds and pixels verify dirty reuse, ordering, untouched depth, both mip orders and pending sampler-cache clear.",
+    "initial_incomplete_run": "The first integrated fixture requested unsupported direct depth download and stopped explicitly. The test now uses the existing DS-to-DepthColor GPU copy/readback contract; no runtime guard was relaxed."
+  },
+  "same_binary_2x_matrix": {
+    "rows": [
+      {
+        "mode": "baseline",
+        "same_seven_images": true,
+        "same_final_GS": true,
+        "same_ordered_inputs": true,
+        "resources": {
+          "textures": 3674,
+          "samplers": 36306,
+          "hardware_passes": 14748,
+          "upload_submissions": 660
+        },
+        "receipt": {
+          "mode": "baseline",
+          "exit_code": 0,
+          "reaped": true,
+          "timed_out": false,
+          "runner_sha256": "0df74d1e435875fd94114436cfd7385c612ac1307d136e960cd98184adf371b3",
+          "log_sha256": "5101aef300954f3332b17c1b12699bf2b80913c976b9df14d14f75c7e3ba7f7e",
+          "frame_limit_reached": true,
+          "explicit_return": true,
+          "normal_card_unchanged": true,
+          "GS_errors": false,
+          "captures": 7,
+          "end_GS_snapshot_saved": true,
+          "resource_counts": {
+            "textures": 3674,
+            "samplers": 36306,
+            "hardware_passes": 14748,
+            "upload_submissions": 660
+          },
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 2,
+          "purpose": "Resource-count and finite-image correctness pilot; not FPS/GPU timing or acceptance."
+        }
+      },
+      {
+        "mode": "samplers",
+        "same_seven_images": true,
+        "same_final_GS": true,
+        "same_ordered_inputs": true,
+        "resources": {
+          "textures": 3674,
+          "samplers": 4,
+          "hardware_passes": 14748,
+          "upload_submissions": 660
+        },
+        "receipt": {
+          "mode": "samplers",
+          "exit_code": 0,
+          "reaped": true,
+          "timed_out": false,
+          "runner_sha256": "0df74d1e435875fd94114436cfd7385c612ac1307d136e960cd98184adf371b3",
+          "log_sha256": "08f96282079cfa7baef72d9401fdc8ffe9e91a3a6e7520d37e44dfd4ac1ae998",
+          "frame_limit_reached": true,
+          "explicit_return": true,
+          "normal_card_unchanged": true,
+          "GS_errors": false,
+          "captures": 7,
+          "end_GS_snapshot_saved": true,
+          "resource_counts": {
+            "textures": 3674,
+            "samplers": 4,
+            "hardware_passes": 14748,
+            "upload_submissions": 660
+          },
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 2,
+          "purpose": "Resource-count and finite-image correctness pilot; not FPS/GPU timing or acceptance."
+        }
+      },
+      {
+        "mode": "feedback",
+        "same_seven_images": true,
+        "same_final_GS": true,
+        "same_ordered_inputs": true,
+        "resources": {
+          "textures": 75,
+          "samplers": 36306,
+          "hardware_passes": 14748,
+          "upload_submissions": 660
+        },
+        "receipt": {
+          "mode": "feedback",
+          "exit_code": 0,
+          "reaped": true,
+          "timed_out": false,
+          "runner_sha256": "0df74d1e435875fd94114436cfd7385c612ac1307d136e960cd98184adf371b3",
+          "log_sha256": "61a1166596a7c8fdc78568753030e57952207c38b76266ac44801a3ca69e0a71",
+          "frame_limit_reached": true,
+          "explicit_return": true,
+          "normal_card_unchanged": true,
+          "GS_errors": false,
+          "captures": 7,
+          "end_GS_snapshot_saved": true,
+          "resource_counts": {
+            "textures": 75,
+            "samplers": 36306,
+            "hardware_passes": 14748,
+            "upload_submissions": 660
+          },
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 2,
+          "purpose": "Resource-count and finite-image correctness pilot; not FPS/GPU timing or acceptance."
+        }
+      },
+      {
+        "mode": "both",
+        "same_seven_images": true,
+        "same_final_GS": true,
+        "same_ordered_inputs": true,
+        "resources": {
+          "textures": 75,
+          "samplers": 4,
+          "hardware_passes": 14748,
+          "upload_submissions": 660
+        },
+        "receipt": {
+          "mode": "both",
+          "exit_code": 0,
+          "reaped": true,
+          "timed_out": false,
+          "runner_sha256": "0df74d1e435875fd94114436cfd7385c612ac1307d136e960cd98184adf371b3",
+          "log_sha256": "c3963c602ef93924724145092c4a7f9364ad0bdc772cd66bf16c3086fba18732",
+          "frame_limit_reached": true,
+          "explicit_return": true,
+          "normal_card_unchanged": true,
+          "GS_errors": false,
+          "captures": 7,
+          "end_GS_snapshot_saved": true,
+          "resource_counts": {
+            "textures": 75,
+            "samplers": 4,
+            "hardware_passes": 14748,
+            "upload_submissions": 660
+          },
+          "visible_window": false,
+          "audio_output_tested": false,
+          "scale": 2,
+          "purpose": "Resource-count and finite-image correctness pilot; not FPS/GPU timing or acceptance."
+        }
+      }
+    ],
+    "corrected_sampler_key": true,
+    "baseline_preserves_initial_seven_images": true,
+    "scope": "Four same-binary controls; GoW II2x frames2001-2300 with7captureframes, identical ordered inputs and final GS. Object creation reduction, not FPS/GPU time/audio acceptance.",
+    "earlier_v2": "Rejected general correctness after reviewer found sampler-key alias; its allocation counts are superseded by this fixed-key matrix."
+  },
+  "matrix_interpretation": {
+    "requested_interval": "GoW II frames2001-2300 after own checkpoint2000; 7 selected images per arm.",
+    "sampler_creations": [
+      36306,
+      4
+    ],
+    "texture_creations": [
+      3674,
+      75
+    ],
+    "HW_passes_each": 14748,
+    "upload_submissions_each": 660,
+    "sampler_reduction": "Defined object-creation domain only; finite seven-image correctness, not entire-campaign fidelity.",
+    "earlier_probe": "Private v2 sampled images passed but independent review found a missing mip-domain case. v2 is rejected for general correctness and superseded by corrected v3; its counts are not the final result."
+  },
+  "game_replays": [
+    {
+      "game": "gow1",
+      "scale": 2,
+      "captures_equal_C44": 30,
+      "ordered_inputs_equal_C44": true,
+      "receipt": {
+        "game": "gow1",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 3000,
+        "scale": 2,
+        "trace_commands": true,
+        "binary_sha256": "8142d5fc13dce22c4ded2d0df5392ce873343ac39e5692ff280819b5d1de105d",
+        "log_sha256": "7d8728b3dc4f31e8bcb00d07c54badebd57cf5c3bea3fe8d54407ceea81a42fd",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "resource_counters": {
+        "textures": 135,
+        "samplers": 4,
+        "hardware_passes": 105432,
+        "upload_submissions": 3377
+      },
+      "scope": "Headless images/commands, not FPS/audio acceptance."
+    },
+    {
+      "game": "gow2",
+      "scale": 2,
+      "captures_equal_C44": 27,
+      "ordered_inputs_equal_C44": true,
+      "receipt": {
+        "game": "gow2",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 2700,
+        "scale": 2,
+        "trace_commands": true,
+        "binary_sha256": "ca3c85d6b0c23ade783a4f3fd0af56458ae94a784770b97bbce28c0b9f2f5679",
+        "log_sha256": "b4d4b9eca5df5587ce40d62d00e47322906e49797cedbff7740c357091bfa381",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "resource_counters": {
+        "textures": 165,
+        "samplers": 4,
+        "hardware_passes": 91653,
+        "upload_submissions": 5224
+      },
+      "scope": "Headless images/commands, not FPS/audio acceptance."
+    }
+  ],
+  "game_scope": "Source-built experimental runners, original AOT archives imported without regeneration, own per-game copied cards. All57 2x captures and ordered GS inputs equal C44. FIFO return data not exercised by these replays. Headless is not focused FPS/audio acceptance.",
+  "integrity": {
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273"
+    },
+    "active_source_tree": {
+      "files": 2934,
+      "bytes": 129604221,
+      "sha256": "452d7e41822d9477980b258ca26bc35891a35e56f5e403249eb88737adb294c8"
+    },
+    "active_adaptations": [
+      "pcsx2/GS/Renderers/HW/GSRendererHW.cpp",
+      "pcsx2/GS/Renderers/HW/GSTextureCache.h"
+    ],
+    "component_inputs_verified": 32,
+    "component_origin_sha256": "b8ee1f3840b737fa54cefe1e2bd55aa576a5bee12507828afdd1fe536c945fba",
+    "compile_entries": 168,
+    "original_source_in_compile_commands": [],
+    "active_tree_compile_entries": 153,
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "unchanged": {
+          "receipt": "f9a83481201353fc4912b6a8d204ff9c02a8748e40e988a7d717abe22ca864ca",
+          "runner": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+          "aot": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+          "card": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+        }
+      },
+      {
+        "game": "gow2",
+        "unchanged": {
+          "receipt": "5790e684089b5c6023b026a715a6411b40238099d8d64945638449856ebb426c",
+          "runner": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+          "aot": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+          "card": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+        }
+      }
+    ],
+    "source_builds": [
+      {
+        "game": "gow1",
+        "runner_sha256": "8142d5fc13dce22c4ded2d0df5392ce873343ac39e5692ff280819b5d1de105d",
+        "origin_sha256": "342a227dda068528e37f07f88f378664abce8b1d005ca98e22d51ee891b1a56c",
+        "inputs_verified": 137,
+        "stage_files_verified": 83,
+        "AOT_headers_verified": 12,
+        "normal_receipt_unchanged": true,
+        "AOT_imported_without_regeneration": true,
+        "snapshot_format": 11
+      },
+      {
+        "game": "gow2",
+        "runner_sha256": "ca3c85d6b0c23ade783a4f3fd0af56458ae94a784770b97bbce28c0b9f2f5679",
+        "origin_sha256": "740aa38889453fe46b3f94984db0d98e107e0cf883a10e83b8c1ded2d0835748",
+        "inputs_verified": 137,
+        "stage_files_verified": 83,
+        "AOT_headers_verified": 12,
+        "normal_receipt_unchanged": true,
+        "AOT_imported_without_regeneration": true,
+        "snapshot_format": 11
+      }
+    ],
+    "owned_device_resources_changed": true,
+    "shaders_changed": false
+  },
+  "validation": {
+    "project": {
+      "mode": "project",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "fb92d381c02299f72ee0ccdf760495e860d5bc6085a4a06df666084954424e43"
+    },
+    "repository": {
+      "mode": "repository",
+      "pid": 9818,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 0.13252225000178441,
+      "log_sha256": "27bf26c84af9c35c43ebb2da24b239d3be073cca0c5f66ad86a6f976614a3733"
+    },
+    "SDK_generic_template": {
+      "result": {
+        "mode": "sdk-publication",
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119"
+      },
+      "errors": 6,
+      "warnings": 2,
+      "waivers": 0,
+      "baseline_log_unchanged": true,
+      "conformance_claim": false
+    }
+  },
+  "code_review": {
+    "final": "Approved for focused private commit/PR; no P1/P2 pending. Independent reviewer checked corrected key, lifetime, current component inputs, log hashes, game regressions and final scope.",
+    "resolved_finding": "Undefined/Linear key collision corrected before promotion; the same two-mip fixture has260 negative-control pixel differences and zero after the three-expression fix.",
+    "reviewed_source_sha256": {
+      "native/gs_wgpu/GSDeviceWGPU.cpp": "885bc739774b602d50a7794351be0576ddaa463f05147fd8865fc3a6357cd204",
+      "native/gs_wgpu/GSDeviceWGPU.h": "dec3631420aa3347cc190c210ad7511699192581e87f82b3aa12e95661c52cea",
+      "native/gs_wgpu/GSDeviceWGPUDisplay.cpp": "0b2ccd402fa87f82ac20e08ab24e42ad788c0123ece51e781e3b177af5edc890",
+      "native/gs_wgpu/runtime/RuntimeBridge.cpp": "8be66114ccafbe116b5c9c0cd120da501a79abcd3612f32e5340558311123861",
+      "native/gs_wgpu/tests/device.cpp": "ff6789655213e74d09ff366ff68c38bd14acf5ddd83af0d684f78b49a4e18c87"
+    },
+    "limits_retained": [
+      "strict upscaled history FAIL187816",
+      "privatev2 rejected; correctedv3 counts36306->4 samplers and3674->75textures",
+      "57finite game captures and ordered inputs preserved, not complete campaign",
+      "no new focused FPS/GPUtime/audio acceptance"
+    ]
+  },
+  "latest_attended_2x": "Prior source runner was rejected by the owner for stutter/choppy audio, with23 underruns. New source runner awaits a readiness reply; no new window opened without consent.",
+  "limits": [
+    "Resource-count reduction does not establish a frame-time improvement or an API resolution/performance limit.",
+    "Synthetic1x/2x/4x is separate from the finite2x game samples; no new real-game4x run.",
+    "General snapshot/upscaled-target history, broader GS features/scenes, audio/cadence and default product adoption remain open.",
+    "Physical replacement-controller, complete campaigns, paid Apple Developer identity and actual Windows/Linux game execution retain separate acceptance."
+  ]
+}

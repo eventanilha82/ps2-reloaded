@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- **GS/wgpu resources:** bounded sampler caching and RT/DS feedback through
+  the existing GS pool. Fixtures check mipmaps, clearing with pending commands
+  and dirty-content reuse; 2× cadence/audio retain separate acceptance.
 - **GS state reference:** the fixture's direct Metal control retains the same
   native size history as C44. Upscaled histories still fail; runtime and
   shaders are unchanged.
