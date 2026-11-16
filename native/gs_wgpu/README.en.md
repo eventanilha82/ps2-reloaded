@@ -90,6 +90,11 @@ directory, uses the device test's isolation/finite supervision, and starts no
 guest CPU. Only macOS ARM64/M4 was executed; the interface's Vulkan convention
 mapping does not certify Linux/Windows.
 
+The Metal reference uses Freeze/Defrost and a typed native size-history list,
+independently of the `AotSession` envelope/parser. Strict upscaled-history
+comparison still fails on both devices.
+[Reference state and limits](../../docs/evidence/gs-state-reference.json).
+
 Resource preparation is a Rust development tool:
 
 ```sh
@@ -229,9 +234,9 @@ uses separate GoW I/II code and saves through the existing SDL/audio host.
 At 2×/1024×896, 30 GoW I and 27 GoW II images have maximum channel deltas
 2 and 3 against Metal. GS command digests agree; FIFO returns were not exercised.
 [Scenes and limits](../../docs/evidence/gs-wgpu-aa1-coordinates.json).
-The latest windowed 2× collection completed without audio underruns, but
-without focus or human acceptance. Earlier 4× attempts had stutter and audio
-underruns; new measurements await 2× acceptance.
+The owner's 2× evaluation still fails: stutter/choppy audio, with 23 audio
+underruns in the 4,500-frame session. Focus was lost during part of the run;
+it does not certify sustained performance. New 4× measurements await 2× acceptance.
 Full bootstrap, other-scene fidelity, sustained audio/cadence, window
 transitions, product integration and Windows/Linux remain open.
 [Component](../../docs/evidence/gs-wgpu-assessment.json),

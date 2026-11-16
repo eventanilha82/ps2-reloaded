@@ -68,6 +68,22 @@ GoW II mantém o estado GS final igual, mas o primeiro frame retomado conserva
 entrelaçamento e primitivas incompletas continua fora do contrato.
 [Evidência e limites C44](evidence/gs-target-history.json).
 
+Dimensões nativas e pixels ampliados têm contratos diferentes. O Freeze grava
+VRAM nativa; recriar um target a partir dela perde as amostras extras da GPU.
+A referência Metal da fixture conserva a mesma lista tipada de dimensões,
+MRU e idade, usando Freeze/Defrost diretamente, sem o codec `AotSession`.
+O modo `--strict-upscaled-rta-history` continua reprovado em ambos os devices;
+alinhar os dados da referência não é uma melhoria do renderer.
+
+No controle GoW II, o device Metal original dentro da nossa sessão reproduz
+a diferença do primeiro frame após o load em 1× e 2×. Limpar o cache associado
+a targets, preservando as dimensões, também reproduz o efeito em 1× sem load;
+limpar só fontes não o reproduz nas amostras. Essa intervenção inclui fontes,
+paletas e Z temporário; não isola um único campo. O controle não executa o
+gerenciador de estados do aplicativo PCSX2 completo. As diferenças entre os
+devices e os limites de amostragem permanecem na
+[evidência da referência](evidence/gs-state-reference.json).
+
 ## Alfa dos clears RTA no GS experimental
 
 Targets RTA armazenam alfa normalizado por 128 em UNORM8. C43 faz o clear

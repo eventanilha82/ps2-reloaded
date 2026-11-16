@@ -74,6 +74,13 @@ in the first resumed frame. Old snapshots remain readable with their prior
 limitations. General state, upscaled history and window/FPS/audio acceptance
 remain open. [C44](../evidence/gs-target-history.json).
 
+The original Metal control inside the AOT session reproduces the first-frame
+GoW II difference at 1× and 2×. At 2×, four of five sampled post-load images
+equal each device's continuous execution; the first frame differs substantially.
+This characterizes a shared cache-reconstruction limitation in the segment,
+without accepting upscaled restore or the PCSX2 application.
+[Reference and interventions](../evidence/gs-state-reference.json).
+
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
 native AOT; independent game-state and timing acceptance remains open.

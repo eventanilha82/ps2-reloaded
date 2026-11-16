@@ -32,12 +32,15 @@ continuam no GS do PCSX2; a execução EE/VU permanece no PS2 Web Recomp.
 A apresentação usa targets emprestados pelo host, e uploads agrupados
 preservam faixas de vértices, índices e constantes até a submissão.
 Passes HW compatíveis reutilizam o encoder, encerrado antes de cópias,
-clears e trocas de RT/DS. O componente passa nas fixtures; a última coleta
-com janela em 2× terminou sem faltas de áudio, mas sem foco ou aceite humano. A prova usa
+clears e trocas de RT/DS. O componente passa nas fixtures; a avaliação do usuário
+em 2× continua reprovada por travadas/áudio picotado. A sessão de 4.500 frames
+registrou 23 faltas de áudio e perdeu foco em parte da execução. A prova usa
 um subconjunto do GS e não equivale ao backend
 Metal completo. Aceitar 2×, ampliar cenas e validar transições precede novas
 medições em 4×. Os runners vigentes são preservados até o aceite técnico.
-Nenhum limite da API wgpu foi estabelecido. C37 porta o ajuste de profundidade
+O próximo diagnóstico separa custo de CPU, execução GPU, compilação de pipelines
+e esperas de apresentação; perfis headless não certificam FPS/áudio com foco.
+Nenhum limite de resolução/desempenho da API wgpu foi estabelecido. C37 porta o ajuste de profundidade
 Apple do Metal; C38 explicita os limites das leituras inteiras, e C39 preserva
 regiões de profundidade por cópias GPU válidas. Os replays em 2× mantêm
 comandos GS iguais ao controle. C40 conserva as coordenadas de expansão AA1;

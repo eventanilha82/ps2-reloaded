@@ -15,13 +15,14 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Prova GS + AOT | Fixtures: 65.319 verificações por escala em 1×/2×/4×; replay contínuo/retomado com estado inteiro igual. GoW II em 2×/4× observado pelo usuário; corte de áudio na troca de janelas e desempenho da correção permanecem abertos |
 | Avaliação GS + wgpu | 39 casos sintéticos/60.672 pixels conferidos no M4: pipelines GS, textura, blending, feedback ordenado, DATE por cópia e profundidade; três controles detectam cópia congelada. Backend completo, variantes, cenas e FPS pendentes |
 | Device GS + wgpu | 14.431 casos/33.220.622 verificações sem falhas em 1×/2×/4×; grade curta AA1 C40 em 2×. Controles estritos mantêm 18 diferenças de pontos HW/SW e 166.782 de clear Metal |
-| AOT GS + wgpu | GoW II carrega Rhodes Bathhouse pelo host SDL/áudio existente. Coleta 2× com passes persistentes: 2.700 frames sem faltas de áudio ou erros de superfície; sem foco e sem aceite humano. O controle GS/Metal em 2× foi aprovado no trecho; integração continua experimental |
+| AOT GS + wgpu | GoW II carrega Rhodes Bathhouse pelo host SDL/áudio existente. Avaliação 2× reprovada pelo usuário: travadas/áudio picotado; 23 faltas de áudio em 4.500 frames. Parte da sessão perdeu foco; sem aceite sustentado. Controle GS/Metal em 2× aprovado no trecho; integração continua experimental |
 | Profundidade Apple C37 | Ajuste do Metal/PCSX2 portado ao GLSL antes de AA1, com seleção pela identidade do adapter |
 | Leituras inteiras C38 | Saturação inferior por eixo e zero no limite superior, conforme o Metal observado. GoW I em 2×: delta máximo cai de 62 para 1 nos três frames comparados; GoW II preserva os três frames anteriores. Comandos GS iguais; headless não certifica FPS/áudio |
 | Regiões de profundidade C39 | 348 resultados por backend com bits f32, padding, guardas e clear pendente conferidos. A API recebe a fonte inteira; a região é selecionada no buffer GPU |
 | Sessão GS/AOT C41 | Fronteira pública de propriedade/GIF/FIFO/estado e 57 capturas 2× preservadas. Recusa leitura FIFO pendente; histórico de dimensões tratado em C44. Estado geral, produto/janela/áudio abertos |
 | Clear RTA C43 | Quantização do clear alinhada à escrita TFX. Domínio completo de alfa em 1×/2×/4×; histórico 1× conferido. Históricos ampliados permanecem abertos |
 | Histórico GS C44 | Novo snapshot conserva dimensões/MRU/idade. GoW I 1×: 107 capturas retomadas e GS final iguais; GoW II: GS final igual, primeiro frame com delta 1. Formatos antigos legíveis; estado geral aberto |
+| Referência de estado GS | Metal direto conserva o mesmo histórico nativo da fixture. Controle GoW II reproduz o efeito do primeiro frame em 1×/2×; intervenção sem load isola a classe de cache associada a targets. Históricos ampliados continuam reprovados |
 | Build GS/AOT C42 | Rust/CMake compila runtime/host com AOT existente dos dois jogos; staging auditado, grafo GS exportado e cache separado. 57 capturas 2× preservadas; adoção, estado completo e FPS/áudio com foco abertos |
 | Coordenadas AA1 C40 | 6.920 casos próprios em 2×; RGBA estrito, visibilidade e seed Z. Controle no mesmo binário: 540 diferenças antes, zero com a adaptação e 540 na reversão; apenas a conversão de coordenadas muda |
 | Cenas GS/wgpu | 30 amostras GoW I e 27 GoW II em 2×, com comandos GS coincidentes. C40 reduz o delta máximo de GoW I de 35 para 2; GoW II mantém as 27 capturas e delta máximo 3. Diferenças residuais, FPS/áudio e cobertura ampliada permanecem abertos |
@@ -50,7 +51,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Estabilizar primeiro GS/wgpu em 2× contra o controle Metal: uploads, pipelines, cadência e áudio; ampliar cenas/comandos e validar transições antes de avançar a 4× |
+| Próximo fechamento | Medir CPU/GPU, compilação de pipelines e esperas no GS/wgpu em 2× contra Metal; corrigir o custo dominante e validar cadência/áudio antes de avançar a 4× |
 
 ## Contratos vigentes
 
@@ -76,6 +77,7 @@ Coordenadas AA1 e cenas atuais: [C40](evidence/gs-wgpu-aa1-coordinates.json).
 Fronteira de sessão e estado: [C41](evidence/gs-wgpu-aot-session.json).
 Build e integridade do host AOT: [C42](evidence/gs-wgpu-aot-build.json).
 Histórico de dimensões e restore: [C44](evidence/gs-target-history.json).
+Referência Metal e reconstrução de cache: [controles e limites](evidence/gs-state-reference.json).
 
 [Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).

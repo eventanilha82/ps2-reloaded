@@ -86,12 +86,16 @@ struct Subject {
         std::vector<u32> pixels; require(session.download(pixels, w, h), "session_display_available"); return pixels;
     }
 };
-// Independent reference: direct original GS APIs, no AotSession transport,
+// Independent reference: direct reused GS APIs, no AotSession transport,
 // frame dedup, tagged snapshot codec or ownership implementation.
 struct Metal {
     GSPrivRegSet registers{};
     Pcsx2Config::GSOptions old = GSConfig;
-    struct State { GSPrivRegSet registers; std::vector<u8> raw; };
+    struct State {
+        GSPrivRegSet registers;
+        std::vector<u8> raw;
+        std::vector<GSTextureCache::TargetHeightElem> sizes;
+    };
     explicit Metal(unsigned scale) {
         GSConfig.Renderer = GSRendererType::Metal; GSConfig.UpscaleMultiplier = float(scale);
         GSConfig.UserHacks_DisableRenderFixes = true; GSConfig.HWAA1 = true;
@@ -119,12 +123,15 @@ struct Metal {
     State save() {
         g_gs_renderer->Flush(GSState::SAVESTATE); g_gs_renderer->ReadbackTextureCache();
         freezeData state{}; if (g_gs_renderer->Freeze(&state, true)) throw std::runtime_error("Metal Freeze size failed");
-        State result{registers, std::vector<u8>(state.size)}; state.data = result.raw.data();
-        if (g_gs_renderer->Freeze(&state, false)) throw std::runtime_error("Metal Freeze failed"); return result;
+        State result{registers, std::vector<u8>(state.size), {}}; state.data = result.raw.data();
+        if (g_gs_renderer->Freeze(&state, false)) throw std::runtime_error("Metal Freeze failed");
+        // Match C44's retained native cache state without using its codec.
+        result.sizes = g_texture_cache->GetTargetSizeHistory(); return result;
     }
     void load(const State& state) {
         registers = state.registers; auto raw = state.raw; freezeData data{int(raw.size()), raw.data()};
         g_gs_device->ClearCurrent(); if (g_gs_renderer->Defrost(&data)) throw std::runtime_error("Metal Defrost failed");
+        g_texture_cache->SetTargetSizeHistory(state.sizes);
     }
     void frame(const gswgpu::AotSession::Frame& frame) {
         registers.PMODE.U64 = frame.registers[0]; registers.SMODE1.U64 = frame.registers[1];

@@ -66,6 +66,22 @@ pixels, maximum delta 1. GPU pixel history, interlacing and incomplete
 primitives remain outside the contract.
 [C44 evidence and limits](../evidence/gs-target-history.json).
 
+Native dimensions and upscaled pixels have different contracts. Freeze stores
+native VRAM; reconstructing a target from it loses the extra GPU samples.
+The fixture's Metal reference retains the same typed list of dimensions,
+MRU order and age through direct Freeze/Defrost, without the `AotSession` codec.
+`--strict-upscaled-rta-history` still fails on both devices; aligning reference
+data is not a renderer improvement.
+
+In the GoW II control, the original Metal device inside our session reproduces
+the first post-load frame difference at 1× and 2×. Purging target-associated
+caches while retaining dimensions also reproduces the 1× effect without load;
+source-only purging does not reproduce it in the samples. The intervention
+also clears sources, palettes and temporary Z; it does not isolate one field.
+It does not exercise the complete PCSX2 application's state handling.
+Cross-device differences and sampling limits remain in the
+[reference evidence](../evidence/gs-state-reference.json).
+
 ## RTA clear alpha in the experimental GS
 
 RTA targets store alpha normalized by 128 in UNORM8. C43 makes clears use
