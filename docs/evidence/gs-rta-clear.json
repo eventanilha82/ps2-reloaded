@@ -1,0 +1,430 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": "macOS ARM64 / Apple M4",
+  "status": "Scoped optimized-clear correction verified in synthetic GS tests; GoW I restore and upscaled history remain open. Normal game runners are unchanged.",
+  "mechanism": {
+    "upstream_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "entry": "GSRendererHW::TryTargetClear, existing A <= 128 guard",
+    "before": "min(A*2,255)",
+    "after": "(A*255+64)/128 integer division; nearest UNORM8 of A/128",
+    "changed_values": "65..127 only",
+    "source_sha256": "d897b940c87d92035b1c70dc7e2fdbde27c583d014d8f0ce265986c8f72169a6",
+    "result_sha256": "5d43377681bd45f105c867f50f7648c77e0c3720919f1b5f6e119285da5baeef",
+    "original_tree_files": 2934,
+    "original_tree_sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+    "active_source_overrides": 1,
+    "staging": "Recipe-addressed private TU, exact preimage/result, CMake removes exactly one original TU and verifies override; source tree remains intact.",
+    "shader_or_Ad_changes": false,
+    "normal_runner_adoption": false
+  },
+  "limits": [
+    "No focused FPS/audio acceptance; user could not watch the previous 2x session.",
+    "GoW I first 100 post-restore frames still differ; maximum channel delta 3 in this segment.",
+    "Strict own upscaled feedback-history comparisons fail in both backends.",
+    "Integer Ad round experiment was not promoted; full frontend controls did not solve restore.",
+    "No full campaign, physical replacement controller, Apple distribution identity, Windows/Linux game execution acceptance."
+  ],
+  "tests": {
+    "public_session_gate": {
+      "kind": "session",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "explicit_stop": true,
+      "summary": "RESULT session_cases=8451 checks=825221232 failures=0 host_errors=0",
+      "runner_sha256": "da31f6ffdbacfb7869e174b5b3a0b23e575e444a3b80b3e14542b0cc35a709e4",
+      "log_sha256": "f979573ddb440e0b173e552a13bb1fae5a091076933be8ab97f673177e7176bd",
+      "visible_window": false,
+      "game_data": false
+    },
+    "public_device_gate": {
+      "kind": "device",
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "explicit_stop": true,
+      "summary": "RESULT checks=33220622 failures=0 RenderHW_draws=8859 feedback_copies=222 pipelines=143",
+      "runner_sha256": "0f10d6d7fef15091f9867922ae13e0ffc68f345c804813aa95711301e4db95ca",
+      "log_sha256": "849635961811551cae49fdac633a2020775832924556f0eae3efa63ea4097084",
+      "visible_window": false,
+      "game_data": false
+    },
+    "domain": {
+      "alpha_values": 256,
+      "scales": [
+        1,
+        2,
+        4
+      ],
+      "backends": [
+        "GS/wgpu",
+        "GS/Metal"
+      ],
+      "frontend": "Both final backend arms use the same audited clear override; TFX drawing and native integer pixel expectations provide separate oracles.",
+      "checks": "All physical RGBA pixels, readback native VRAM, restored FIFO and ordinary 3-index TFX triangle outside the clear optimization.",
+      "cases": 1536,
+      "failures": 0
+    },
+    "history_1x": {
+      "cases": 64,
+      "heights": [
+        65,
+        67,
+        79,
+        95
+      ],
+      "color_variants": 8,
+      "checks": "Own interpolated colors, framebuffer bilinear feedback and Ad blending; >=64 distinct colors; full native RGBA before/after Freeze/Defrost.",
+      "failures": 0
+    },
+    "same_binary_reversal": {
+      "positive": {
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "explicit_stop": true,
+        "summary": [
+          64,
+          0,
+          0,
+          0,
+          0
+        ],
+        "runner_sha256": "647023c62b0b836c9e43066d5c94f568ae220d4814cbede7815045ed6552f23e",
+        "source_sha256": "cacff3ff0dcc520e1efde3289cb4f9cd38200d86c5bad4385d6cb0ebd4fdb176",
+        "log_sha256": "efa5c8a63d67de9a71524c727f5bf6ee5aed109b7cd7e10f53e1aa71bd2b6c5d",
+        "visible_window": false,
+        "game_data": false
+      },
+      "original_expression": {
+        "exit_code": 1,
+        "reaped": true,
+        "timed_out": false,
+        "explicit_stop": true,
+        "summary": [
+          64,
+          30176,
+          30176,
+          30176,
+          0
+        ],
+        "runner_sha256": "647023c62b0b836c9e43066d5c94f568ae220d4814cbede7815045ed6552f23e",
+        "source_sha256": "cacff3ff0dcc520e1efde3289cb4f9cd38200d86c5bad4385d6cb0ebd4fdb176",
+        "log_sha256": "a94b9fc798b154c7e67a07d5299db15719f2f171c57e1463de5c045a52bc954b",
+        "visible_window": false,
+        "game_data": false
+      },
+      "meaning": "Same private binary; only one clear expression switches. 30176 differing pixels across cases with the original expression, zero with canonical clear. No Ad/shader change.",
+      "all_alpha_positive": {
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "explicit_stop": true,
+        "summary": [
+          512,
+          0,
+          0,
+          0,
+          0
+        ],
+        "runner_sha256": "1f5b33e3fb29ffe3204bfa72a94b9be4f0c688d109a0d4f7471afe0ca7d011d7",
+        "source_sha256": "7b09d154e006512abb5d647470cdbaf07bcabc754a7763a73bbe0ec53fb770ca",
+        "log_sha256": "a481126b550e98f580e6fb1a26ae53f0222317f77d7b684528d57815a2053f84",
+        "visible_window": false,
+        "game_data": false
+      },
+      "all_alpha_original": {
+        "exit_code": 1,
+        "reaped": true,
+        "timed_out": false,
+        "explicit_stop": true,
+        "summary": [
+          512,
+          352256,
+          0,
+          516096,
+          0
+        ],
+        "runner_sha256": "1f5b33e3fb29ffe3204bfa72a94b9be4f0c688d109a0d4f7471afe0ca7d011d7",
+        "source_sha256": "7b09d154e006512abb5d647470cdbaf07bcabc754a7763a73bbe0ec53fb770ca",
+        "log_sha256": "c9eab017c9842fb03ff03437c6413017bc203cd6abc5ab4df5e43d865b43989f",
+        "visible_window": false,
+        "game_data": false
+      }
+    }
+  },
+  "strict_known_failures": {
+    "upscaled_history": {
+      "kind": "session",
+      "exit_code": 1,
+      "reaped": true,
+      "timed_out": false,
+      "explicit_stop": true,
+      "summary": "RESULT session_cases=8707 checks=825745648 failures=192896 host_errors=0",
+      "runner_sha256": "da31f6ffdbacfb7869e174b5b3a0b23e575e444a3b80b3e14542b0cc35a709e4",
+      "log_sha256": "122c25a2823398f904c2f7e5ce51118cc033fc34770eca5c34dd9b17cba7e430",
+      "visible_window": false,
+      "game_data": false
+    },
+    "same_binary_as_default": true,
+    "command": "ps2_reloaded_gs_aot_checks RESOURCES --strict-upscaled-rta-history",
+    "differences_by_backend": {
+      "2x": 54288,
+      "4x": 42160
+    },
+    "total_different_RGBA_pixels": 192896,
+    "initial_complete_gate": {
+      "kind": "session",
+      "exit_code": 1,
+      "reaped": true,
+      "timed_out": false,
+      "explicit_stop": true,
+      "summary": "RESULT session_cases=8707 checks=825745648 failures=192896 host_errors=0",
+      "runner_sha256": "89214b79b8311df8cc11a65dd441aec113df3dbf5ebe02d6fab0de40f27ac74d",
+      "log_sha256": "122c25a2823398f904c2f7e5ce51118cc033fc34770eca5c34dd9b17cba7e430",
+      "visible_window": false,
+      "game_data": false
+    },
+    "interpretation": "Native Freeze omits supersampled target history; equality is not accepted for these histories. Failures remain strict, with exit 1. No waiver.",
+    "existing_device_limits": "Prior 18 HW/SW point differences and 166782 original Metal ColorClip clear differences remain open; not reclassified by C43."
+  },
+  "restore_diagnosis": {
+    "game": "GoW I; headless 1x diagnostic runner",
+    "post_restore_range": [
+      2201,
+      2300
+    ],
+    "all_100_frames_still_differ": true,
+    "first_frame_different_RGB_pixels": 437,
+    "maximum_channel_delta": 3,
+    "final_different_GS_VRAM_bytes": 931,
+    "metadata_fixed_GS_and_GIF_paths_equal": true,
+    "command_digest_sha256": "4154b0e439040cd74fda7fa8dcf07297fb3a6555cd157b03eb4636721162e79c",
+    "target_cache_only_purge_reproduces_fresh_restore": true,
+    "source_cache_only_purge_preserves_continuous": true,
+    "interpretation": "Target-associated cache intervention is sufficient in this segment, not proof of an exclusive cause. Height reseeding alone does not solve the own alpha case. C43 fixes its own reproducer but leaves this game segment unchanged.",
+    "continuous": {
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "log_sha256": "70af511396efc0ff0430a9585319139805922c8dadea367e8a58b5e91271ef89",
+      "runner_sha256": "7d19550f999913d3b1b16ffac2a5195269655f4deafdf02366ca5039b0ebe7ec",
+      "frame_limit_reached": true,
+      "explicit_return": true,
+      "original_card_unchanged": true,
+      "GS_errors": false,
+      "captured_frames": 122,
+      "end_GS_snapshot_saved": true,
+      "digest_boundary_set": true,
+      "digest_reset_count": 1,
+      "expected_diagnostic": true,
+      "visible_window": false,
+      "audio_output_tested": false
+    },
+    "resumed": {
+      "exit_code": 0,
+      "reaped": true,
+      "timed_out": false,
+      "log_sha256": "9d4d730c2e39b10e17a315a9fe727eb6835e2fd57963c1eeb2421da5ee4dad05",
+      "runner_sha256": "7d19550f999913d3b1b16ffac2a5195269655f4deafdf02366ca5039b0ebe7ec",
+      "frame_limit_reached": true,
+      "explicit_return": true,
+      "original_card_unchanged": true,
+      "GS_errors": false,
+      "captured_frames": 100,
+      "end_GS_snapshot_saved": true,
+      "digest_boundary_set": true,
+      "digest_reset_count": 1,
+      "expected_diagnostic": true,
+      "visible_window": false,
+      "audio_output_tested": false
+    }
+  },
+  "AOT_replays": [
+    {
+      "game": "gow1",
+      "samples": 30,
+      "all_images_byte_identical_C42": true,
+      "commands_equal_C42": true,
+      "command_digest": {
+        "commands_sha256": "3f563e9962f7a8328d7a4704f81f0019c478b72aa3c2ee4c0e230e17e7d59e21",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": "6455797",
+        "payload_bytes": "7536513568",
+        "frames": "3000"
+      },
+      "result": {
+        "game": "gow1",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 3000,
+        "scale": 2,
+        "trace_commands": true,
+        "binary_sha256": "d49b1f04e9321ed3decbe8889e3d84df011306fb6ac129e02d5ca9b4621e83bf",
+        "log_sha256": "076eb7f84260ee3870fe4b8c08787ca89851da2dad44c4b8510baa70b726fa97",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "sample_manifest_sha256": "3589fc2cb8f304ab59d22378460bd3697b0631127ea151bd61ad202719c50d81"
+    },
+    {
+      "game": "gow2",
+      "samples": 27,
+      "all_images_byte_identical_C42": true,
+      "commands_equal_C42": true,
+      "command_digest": {
+        "commands_sha256": "db189611f6d4ce2200e06901ac314a17bdb7c58ec0a842d19026b330b88be3be",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": "9054689",
+        "payload_bytes": "6137106704",
+        "frames": "2700"
+      },
+      "result": {
+        "game": "gow2",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "GS_errors": false,
+        "frames": 2700,
+        "scale": 2,
+        "trace_commands": true,
+        "binary_sha256": "1ae67484a7220347b611a3b9b6ddcb9c08552432184bedf483918e41bb0976c7",
+        "log_sha256": "c76a3bf361f6054aff8339e3bafd0a7aeb8fa79d81fd28c0bfef1dd2b5da5e3f",
+        "original_card_unchanged": true,
+        "visible_window": false,
+        "audio_output_tested": false
+      },
+      "sample_manifest_sha256": "b0d964e4937d0646c3563febe149eb99d0334297313956c268e25015dde3c805"
+    }
+  ],
+  "replay_scope": {
+    "scale": 2,
+    "sample_period": 100,
+    "GoW_I_frames": 3000,
+    "GoW_II_frames": 2700,
+    "prior_comparison": "C42; all 57 images and full GS command digests byte-identical",
+    "FIFO_return_exercised": false,
+    "not_FPS_or_audio_acceptance": true
+  },
+  "integrity": {
+    "audited_inputs": 30,
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273"
+    },
+    "active_source_overrides": 1,
+    "frontend_sha256": "5d43377681bd45f105c867f50f7648c77e0c3720919f1b5f6e119285da5baeef",
+    "component_origin_sha256": "9346fde8a1769d5383cc2401696d7d167629b45f157033522ee86d0248059ad3",
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "unchanged": {
+          "runner": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+          "aot": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+          "card": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+          "receipt": "f9a83481201353fc4912b6a8d204ff9c02a8748e40e988a7d717abe22ca864ca"
+        }
+      },
+      {
+        "game": "gow2",
+        "unchanged": {
+          "runner": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+          "aot": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+          "card": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+          "receipt": "5790e684089b5c6023b026a715a6411b40238099d8d64945638449856ebb426c"
+        }
+      }
+    ]
+  },
+  "builds": [
+    {
+      "game": "gow1",
+      "result": {
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "log_sha256": "3257613dd113e9e84656cb9401bd53c9e2f3f5954b22a06baa3d1de9d36bf59d",
+        "builder_sha256": "1ac3135a29b2ed7565c00cd943eaf519e0c99dc8c98504ff711b57ee1ed3d0e0"
+      },
+      "runner_sha256": "d49b1f04e9321ed3decbe8889e3d84df011306fb6ac129e02d5ca9b4621e83bf",
+      "source_inputs": 136,
+      "AOT_imported_without_regeneration": true
+    },
+    {
+      "game": "gow2",
+      "result": {
+        "exit_code": 0,
+        "reaped": true,
+        "timed_out": false,
+        "log_sha256": "fbc3ac8442ffe5553cb93af3a1e50c3b32dc82cdb5b3fbe6961815e71972709f",
+        "builder_sha256": "1ac3135a29b2ed7565c00cd943eaf519e0c99dc8c98504ff711b57ee1ed3d0e0"
+      },
+      "runner_sha256": "1ae67484a7220347b611a3b9b6ddcb9c08552432184bedf483918e41bb0976c7",
+      "source_inputs": 136,
+      "AOT_imported_without_regeneration": true
+    }
+  ],
+  "validation": {
+    "project_and_native": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "586b0cc0b9577233128f6c0d5992fbf44d61f27cfcb7f027cbb1dc13f1bedec2"
+    },
+    "repository": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "b4411428053fd7c5a75e9c32d59c695af7129fc9b54260169331785c850f37f3"
+    },
+    "SDK_generic_template": {
+      "result": {
+        "mode": "sdk-publication",
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119"
+      },
+      "errors": 6,
+      "warnings": 2,
+      "waivers": 0,
+      "baseline_log_unchanged": true,
+      "conformance_claim": false
+    },
+    "GPU_smoke": {
+      "mode": "gpu",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "bf9ad4ce4367dbc6557f8fe0e4fccb122da30d49b061aeb58dec30c935f4865e"
+    },
+    "native_smoke_receipts": {
+      "cpu": "8928f6b9777d2563573f6ce2673e72b4c00e0358b4bfc6bc9f40b79c27155c54",
+      "gpu": "81f36b4a323f1f16eddeabdc8cdca101160d22b6f91bd25cd178ce8e400046df",
+      "original": "3eb5bd69c908ed87b8e08c2ae37b3c77490914deefddec41cd5ac8cbe94ea169"
+    },
+    "historical_native_smoke_restored": true,
+    "publication_scan": {
+      "source_and_evidence_files": 293,
+      "findings": 0,
+      "redacted": true
+    }
+  },
+  "code_review": {
+    "independent_static": "No P1/P2; exact single-TU override, provenance/verification/cache and separate TFX oracle reviewed.",
+    "final_receipts": "Approved by independent existing project reviewer; no P1/P2. Same-binary strict failures, 30 inputs, source/normal-artifact integrity and PT/EN limits checked. No FPS/audio or normal-runner promotion."
+  },
+  "unpromoted_experiments": {
+    "integer_Ad_rounding": "Direct canonical integer test improved, but full history did not; not adopted. Shader/Ad/AA1 arithmetic unchanged.",
+    "highest_existing_blending_level": "Did not resolve own history with the original clear; not adopted as a fix."
+  }
+}

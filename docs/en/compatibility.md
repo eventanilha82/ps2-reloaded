@@ -62,6 +62,12 @@ AOT. The 2× replays preserve the same 57 captures and GS commands. This checks
 the build and sampled integration; it adds no FPS/audio, restore or platform
 acceptance. [Build and limits](../evidence/gs-wgpu-aot-build.json).
 
+C43 corrects optimized-clear alpha in the experimental GS. The alpha domain
+and own 1× history are checked; the first 100 frames after GoW I restore still
+differ, with maximum channel delta 3 in this segment. Histories in 2×/4× also
+retain strict failures. No new FPS/audio or state acceptance.
+[Evidence](../evidence/gs-rta-clear.json).
+
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
 native AOT; independent game-state and timing acceptance remains open.

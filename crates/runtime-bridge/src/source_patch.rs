@@ -25,6 +25,21 @@ struct Edit {
     after: String,
 }
 
+pub(crate) const GS_FRONTEND_PATCH: &str = include_str!("../../../patches/pcsx2-gs-rta-clear.toml");
+pub(crate) const GS_FRONTEND_PATH: &str = "pcsx2/GS/Renderers/HW/GSRendererHW.cpp";
+
+/// Derive one audited frontend source, without writing to the upstream tree.
+pub(crate) fn gs_frontend(source: &Path) -> Result<String> {
+    let patches: Patches = toml::from_str(GS_FRONTEND_PATCH)?;
+    ensure!(patches.files.len() == 1, "Unknown GS frontend adaptation");
+    let patch = &patches.files[0];
+    ensure!(
+        patch.path == GS_FRONTEND_PATH && patch.output.is_none(),
+        "Unknown GS frontend source"
+    );
+    apply(&fs::read_to_string(source.join(&patch.path))?, patch)
+}
+
 fn patches() -> Result<Vec<SourcePatch>> {
     let mut files = Vec::new();
     for text in [

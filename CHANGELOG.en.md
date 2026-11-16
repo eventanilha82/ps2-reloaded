@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **RTA clear (C43):** optimized-clear alpha uses TFX write quantization; one
+  hash-verified derived GS source keeps the original tree intact. Fixtures
+  check clear/TFX/VRAM and 1× history; GoW I restore and upscaled histories
+  remain open.
+
 - **GS/AOT build (C42):** Rust/CMake entry builds the experimental host
   using existing AOT and exported GS targets. Complete preimage staging,
   SDL/header/library identity and before/after checks; separate cache

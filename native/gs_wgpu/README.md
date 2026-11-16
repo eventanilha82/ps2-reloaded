@@ -118,7 +118,10 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCS
 
 `PCSX2_ARCHIVE` é o arquivo de fontes do PCSX2 identificado em `pins.toml`.
 O preparo confere os 2.934 arquivos contra a árvore fixada, sem aplicar
-alterações. Sete auxiliares são extraídos com corpos idênticos aos originais.
+alterações nessa árvore. C43 prepara uma cópia de `GSRendererHW.cpp` fora dela,
+por hash de receita e com preimage/resultado completos, para corrigir a
+quantização do clear RTA. CMake substitui exatamente uma unidade; receipts
+registram `active_source_overrides = 1`. Sete auxiliares são extraídos com corpos idênticos aos originais.
 `standalone/` compila GS/common, dependências incluídas na fonte, nosso device
 e o host de teste. Não compila as CPUs guest EE/VU/IOP.
 

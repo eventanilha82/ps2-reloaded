@@ -358,3 +358,19 @@ Status: builds and sampled replays of both titles on macOS ARM64; adoption,
 focused FPS/audio, GoW I restore and other platforms remain open.
 [Contract](development.md#experimental-gs-runner-build),
 [evidence](../evidence/gs-wgpu-aot-build.json). No external submission.
+
+## C43 — RTA clear quantization
+
+Target: PCSX2 GS/HW; draft, game impact not yet isolated. `TryTargetClear`
+uses `min(A * 2, 255)` for integer alpha up to 128, while TFX writes use
+`A / 128`. At 94, UNORM8 bytes are 188 and 187; conversion back to VRAM can
+turn 188 into 95. Proposal: quantize clear with `(A * 255 + 64) / 128` inside
+the existing guard. Only 65–127 change; Ad, AA1, formats and masks retain
+their paths.
+
+A derived GS translation unit is prepared with full hashes; the checkout
+is not edited. Own fixtures compare clear/TFX, physical RGBA and VRAM for
+all alphas in 1×/2×/4×. 1× history passes; reversal in the same binary
+reproduces failure. Strict upscaled history still fails and GoW I restore
+retains its differences. [Mechanism](rendering.md#rta-clear-alpha-in-the-experimental-gs),
+[evidence](../evidence/gs-rta-clear.json). No external submission.

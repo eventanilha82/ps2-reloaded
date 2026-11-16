@@ -112,7 +112,10 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCS
 ```
 
 `PCSX2_ARCHIVE` is the PCSX2 source archive identified in `pins.toml`.
-Preparation checks all 2,934 files against the pinned tree without changes.
+Preparation checks all 2,934 original files against the pinned tree without
+changes to that tree. C43 prepares a recipe-addressed copy of `GSRendererHW.cpp`
+with full preimage/result hashes to correct RTA clear quantization. CMake replaces
+exactly one translation unit; receipts record `active_source_overrides = 1`.
 Seven helpers are extracted with their original function bodies.
 `standalone/` builds GS/common, dependencies included in the source, our
 device and the test host. It does not compile guest EE/VU/IOP CPUs.

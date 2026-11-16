@@ -47,6 +47,28 @@ inspect the first99 post-restore frames. This does not adopt the backend in
 normal builds or accept arbitrary guest snapshots, FPS, audio or other platforms.
 [C41 receipts and limits](../evidence/gs-wgpu-aot-session.json).
 
+## RTA clear alpha in the experimental GS
+
+RTA targets store alpha normalized by 128 in UNORM8. C43 makes clears use
+the same quantization as TFX writes: `E = (A × 255 + 64) / 128`, using integer
+division, for `A ≤ 128`. Doubling the byte produced 188 for `A = 94`, while
+ordinary drawing wrote 187; conversion back to VRAM could turn part of the
+image into 95. This affected feedback, blending and restore.
+
+The [recipe](../../patches/pcsx2-gs-rta-clear.toml) changes one expression in
+the existing `TryTargetClear`. Format/mask guards, Ad, AA1 and shaders keep
+their paths. Rust verifies the preimage/result and prepares a copy of
+`GSRendererHW.cpp` addressed by the recipe hash. CMake replaces exactly one
+translation unit and verifies its hash. The receipt identifies the adapted
+active source; all 2,934 original files remain verified and intact.
+
+All 256 alphas are compared across clear, TFX, physical RGBA and VRAM/restore
+in 1×/2×/4×. Feedback-history equality is required at 1×.
+`ps2_reloaded_gs_aot_checks RESOURCES --strict-upscaled-rta-history` also
+requires history equality in 2×/4× and retains known failures: Freeze does
+not preserve supersampled targets. GoW I restore still differs after C43.
+[Evidence and limits](../evidence/gs-rta-clear.json).
+
 ## Apple depth in experimental GS/wgpu
 
 PCSX2 Metal enables `BROKEN_SHADER_DEPTH` on Apple GPUs because hardware
