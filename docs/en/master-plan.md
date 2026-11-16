@@ -34,9 +34,12 @@ as targets. The experimental component is in `native/gs_wgpu`; adoption
 requires game integration and measurements. The
 [headless AOT integration](../evidence/gs-wgpu-aot.json) of GoW II displays
 the menu and opening cinematic through EE frame 9,000 at 1×. Depth sources
-retain GS shaders through format-appropriate bindings. The next operation
-is a color-clipping transition requested at EE frame 1,354 while loading
-Rhodes Bathhouse. Gameplay, scene fidelity and FPS on this backend remain open.
+retain GS shaders through format-appropriate bindings. ColorClip retains
+the 16-bit target and GS transitions.
+Converters use the depth built-in without changing arithmetic. The Rhodes
+Bathhouse save loads through EE 2,400 with character and beam present. One
+frame compares closely, but not exactly. Next, extend scenes/commands and
+integrate presentation/audio with the existing host; gameplay and FPS remain open.
 No wgpu API limit has been established.
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
 Apple M4

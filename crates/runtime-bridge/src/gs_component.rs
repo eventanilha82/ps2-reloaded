@@ -112,6 +112,8 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         "selector_macros.inc",
         "tests/device.cpp",
         "tests/depth_source.inc",
+        "tests/color_clip.inc",
+        "tests/depth_convert.inc",
         "tests/Host.cpp",
         "tests/ProbeContext.h",
     ] {

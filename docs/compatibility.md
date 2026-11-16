@@ -33,11 +33,13 @@ comprova GoW I ou outras plataformas. [Evidência](evidence/gs-aot-proof.json).
 **GS + wgpu experimental:** o [componente](../native/gs_wgpu/README.md) passou
 no gate sintético contra Metal em 1×/2×/4×, incluindo AA1 e PCRTC/entrelaçamento.
 O teste estrito HW/SW de pontos fracionários mantém 18 diferenças e exit não
-zero. A integração AOT privada de GoW II exibiu o menu e a cinematic inicial
-até o frame EE 9.000 em 1×, sem janela. O menu de load exibiu o save Rhodes
-Bathhouse; o carregamento parou no frame EE 1.354, em uma transição de color
-clipping ausente. Gameplay, fidelidade de cenas, áudio, apresentação e FPS
-não foram homologados nesse backend; a matriz acima é preservada.
+zero. ColorClip tem expectativas inteiras próprias; a referência Metal usa
+clear materializado devido à divergência documentada em C36. O controle Metal
+sem essa normalização continua reprovado. A integração AOT privada de GoW II
+exibiu menu/cinematic e carregou Rhodes Bathhouse até EE 2.400 em 1×, sem janela.
+Personagem e feixe estão presentes; um frame RGB comparado ao GS/Metal difere
+em 40 de 229.376 pixels, com delta máximo 5/255. Isso não homologa gameplay,
+demais cenas, áudio, apresentação ou FPS; a matriz acima é preservada.
 [Componente](evidence/gs-wgpu-assessment.json) e [AOT](evidence/gs-wgpu-aot.json).
 
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria

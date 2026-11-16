@@ -90,11 +90,14 @@ void feature_contract_checks(ProbeContext& gpu, const std::string& tfx, const st
 {
     const std::pair<WGPUFeatureName, const char*> features[] = {
         {WGPUFeatureName_Depth32FloatStencil8, "Depth32FloatStencil8"},
-        {WGPUFeatureName_DualSourceBlending, "DualSourceBlending"}};
-    for (unsigned omitted = 0; omitted < 2; omitted++) {
+        {WGPUFeatureName_DualSourceBlending, "DualSourceBlending"},
+        {WGPUFeatureName(WGPUNativeFeature_TextureFormat16bitNorm), "TextureFormat16bitNorm"},
+        {WGPUFeatureName(WGPUNativeFeature_TextureAdapterSpecificFormatFeatures), "TextureAdapterSpecificFormatFeatures"}};
+    for (unsigned omitted = 0; omitted < std::size(features); omitted++) {
         auto descriptor = WGPU_DEVICE_DESCRIPTOR_INIT;
-        const auto enabled = features[1 - omitted].first;
-        descriptor.requiredFeatureCount = 1; descriptor.requiredFeatures = &enabled;
+        std::vector<WGPUFeatureName> enabled;
+        for (unsigned i = 0; i < std::size(features); i++) if (i != omitted) enabled.push_back(features[i].first);
+        descriptor.requiredFeatureCount = enabled.size(); descriptor.requiredFeatures = enabled.data();
         AsyncResult<WGPUDevice> result;
         auto callback = WGPU_REQUEST_DEVICE_CALLBACK_INFO_INIT;
         callback.mode = WGPUCallbackMode_AllowSpontaneous; callback.userdata1 = &result;
@@ -539,6 +542,8 @@ void depth_copy_checks(GSDeviceWGPU& device)
     compare("GPU_depth_snapshot_survives_later_write", read(device, color.get()), std::vector<u32>(256, 0x3f000000));
 }
 #include "depth_source.inc"
+#include "color_clip.inc"
+#include "depth_convert.inc"
 void frontend_checks(GSDeviceWGPU& device)
 {
     require(cpuinfo_initialize(), "initialize GS ISA selection");
@@ -840,15 +845,24 @@ void display_checks(GSDeviceWGPU& device)
 
 int main(int argc, char** argv)
 {
+    bool strict_sw_points = false, strict_metal_clear = false;
 #ifdef PS2_RELOADED_GS_WGPU_EMBEDDED_SHADERS
-    if (argc != 2 && (argc != 3 || std::string(argv[2]) != "--strict-sw-points")) return 2;
-    const bool strict_sw_points = argc == 3;
+    constexpr int paths = 1;
+#else
+    constexpr int paths = 3;
+#endif
+    if (argc < paths + 1) return 2;
+    for (int i = paths + 1; i < argc; i++) {
+        const std::string option(argv[i]);
+        if (option == "--strict-sw-points" && !strict_sw_points) strict_sw_points = true;
+        else if (option == "--strict-metal-colclip-clear" && !strict_metal_clear) strict_metal_clear = true;
+        else return 2;
+    }
+#ifdef PS2_RELOADED_GS_WGPU_EMBEDDED_SHADERS
     const std::string source = gswgpu::resources::tfx, convert = gswgpu::resources::convert;
     const std::string merge = gswgpu::resources::merge, interlace = gswgpu::resources::interlace;
     const char* metal_resources = argv[1];
 #else
-    if (argc != 4 && (argc != 5 || std::string(argv[4]) != "--strict-sw-points")) return 2;
-    const bool strict_sw_points = argc == 5;
     std::ifstream stream(argv[1], std::ios::binary);
     if (!stream) return 2;
     const std::string source{std::istreambuf_iterator<char>(stream), {}};
@@ -891,6 +905,8 @@ int main(int argc, char** argv)
         fragment_depth_checks(device);
         alpha_pass_checks(device);
         depth_source_checks(device);
+        color_clip_checks(device, strict_metal_clear);
+        depth_conversion_checks(device);
         expanded_frontend_checks(device, strict_sw_points);
         display_checks(device);
         device.Wait();

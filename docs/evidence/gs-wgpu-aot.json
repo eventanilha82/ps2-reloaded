@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-11-15",
-  "status": "experimental_GoW_II_AOT_menu_and_opening_cinematic; save_load_stops_at_EE1354_colclip_transition",
+  "status": "experimental_GoW_II_AOT_menu_cinematic_and_Rhodes_Bathhouse_load; gameplay_presentation_audio_and_FPS_open",
   "host": "macOS ARM64 / Apple M4",
   "component": "native/gs_wgpu",
   "shader_provenance": "native/gs_wgpu/provenance.json",
@@ -17,7 +17,8 @@
     "old_GS_snapshots_refused": true,
     "normal_cards_runners_AOT_preserved": true,
     "visible_window": false,
-    "audio_output_tested": false
+    "audio_output_tested": false,
+    "runtime_library_sha256": "917827e63546c48e1c6b72cd90354a9a1cc5fb33a3d6b1b823bd45239235db69"
   },
   "shader_adaptations": [
     {
@@ -59,34 +60,34 @@
     "exit_code": 0,
     "timed_out": false,
     "reaped": true,
-    "elapsed": 10.135320290995878,
+    "elapsed": 10.78542208300496,
     "explicit_stop": true,
-    "binary_sha256": "c911214f20ddb5ec8fa357c2321ae2f793720d027128239fb022ed49d08c23a0",
-    "log_sha256": "46155cf0c2e22037c14373c20370001706656b2e100837ec0a8f0cfc76180bab",
-    "cases": 3910,
+    "binary_sha256": "7b8a5b9b29e7c445a5f9ea0e3dc31d026ffe3218f8fde278bb5f7de91f143907",
+    "log_sha256": "c99331edfe2556162610bd7f3e660ce0014ef9ee3808da5fd84abdf1ee1cc9e6",
+    "cases": 5425,
     "summary": [
-      6893137,
+      9916043,
       0,
-      1150,
-      129,
-      102
+      1435,
+      141,
+      125
     ]
   },
   "strict_HW_SW_points": {
     "exit_code": 1,
     "timed_out": false,
     "reaped": true,
-    "elapsed": 10.628876957998727,
+    "elapsed": 12.555167957994854,
     "explicit_stop": true,
-    "binary_sha256": "c911214f20ddb5ec8fa357c2321ae2f793720d027128239fb022ed49d08c23a0",
-    "log_sha256": "10d3928712ecd3bd3cc5a9f719eb0855b48da7966d6491a8da03279fddcf981c",
-    "cases": 3911,
+    "binary_sha256": "7b8a5b9b29e7c445a5f9ea0e3dc31d026ffe3218f8fde278bb5f7de91f143907",
+    "log_sha256": "e1b465599d16f051cbc2368fd7a8bc387b5553a241e6d3e9d66cf10b06ec212f",
+    "cases": 5426,
     "summary": [
-      6897234,
+      9920140,
       18,
-      1150,
-      129,
-      102
+      1435,
+      141,
+      125
     ],
     "status": "FAIL, 18 previously known fractional point differences retained"
   },
@@ -113,13 +114,13 @@
     "visual_observation": "Private capture at frame1800 displays GoW II main menu with New Game/Load Game/Options/Treasures. This is a menu observation, not whole-scene acceptance."
   },
   "validation_limits": [
-    "Finite shader subset: the earlier AEM/fragment-depth fixture uses constant coordinates, Q=1, equal bilinear half weights and exactly represented depth. Not a depth-rounding-boundary proof.",
-    "Depth-source fixture uses constant coordinates per primitive, Q=1 or2, four spatial quadrants and f32-exact normalized Z values. No broad perspective-interpolation, linear depth-filtering or complete channel/palette coverage claim.",
-    "Actual AOT menu and opening cinematic observed at 1x headlessly. A 9000-frame cap is not a gameplay/campaign or scene-equivalence proof. Own-card load explicitly stops at EE1354 on an unsupported colclip transition.",
-    "No FPS, real audio, presentation/window lifecycle or Windows/Linux acceptance from these headless runs. Elapsed time is not interactive FPS.",
-    "Generic AOT bridge/build wiring remain private and experimental; normal products still use the existing WebRecomp GS. Commercial inputs, AOT objects, cards and raw game diagnostics stay ignored."
+    "Finite GLSL/binding/ColorClip/depth fixtures and one post-load RGB frame do not establish complete GS, geometry, interpolation, alpha or temporal equivalence.",
+    "The default ColorClip reference materializes Metal clear; the unnormalized Metal-clear mode remains FAIL with 166,782 differences. The strict HW/SW point mode remains FAIL with 18 differences.",
+    "AOT menu/opening and real own-card load observed at 1× headlessly, not sustained gameplay/campaign or whole-scene acceptance. A frame cap is an explicit stop, not proof of correct gameplay.",
+    "No FPS, actual audio, presentation/window lifecycle or Windows/Linux acceptance. Headless elapsed time is not interactive FPS.",
+    "AOT bridge/build wiring remain private and experimental; normal products still use the existing WebRecomp GS. Commercial inputs, AOT code/cards/raw diagnostics remain ignored."
   ],
-  "next_requirement": "Implement original GS color-clipping transitions, then continue the actual save load before gameplay, scene, performance and lifecycle acceptance.",
+  "next_requirement": "Extend actual post-load commands/scenes, then integrate the GS/wgpu component with the existing presentation/audio host and validate lifecycle and sustained 2×/4× performance before adoption.",
   "alpha_pass": {
     "order": "Original GS main draw, then alpha second pass; no recursive RenderHW invocation.",
     "mechanism": [
@@ -222,26 +223,26 @@
       "exit_code": 0,
       "timed_out": false,
       "reaped": true,
-      "elapsed": 16.672950249994756,
-      "log_sha256": "5bd2a20ca8e5160851c809bdf2b403628c8aa347b0111145a4148b8d3ecf6baa"
+      "elapsed": 16.627069833994028,
+      "log_sha256": "232866b7ab7e7d337642ed30b99e2863e510763e05aa8029a2ab6c9e7ca13411"
     },
     "repository": {
       "mode": "repository",
       "exit_code": 0,
       "timed_out": false,
       "reaped": true,
-      "elapsed": 0.13949941699684132,
-      "log_sha256": "878f99117e90f3ff6088a95ea09418f4023402136487d7f173d01629c5bd8bc4"
+      "elapsed": 0.14684662499348633,
+      "log_sha256": "ccc69f9254a000fc67400fd4773b5a0ad1b9aee04445e8a489023085f1a10c3a"
     },
     "SDK_profile": "Same 6 baseline errors and 2 warnings; no new errors or waivers. Root AGENTS.md defines the native CLI phase; generic Win32/GUI template checks do not validate this platform.",
     "SDK_baseline_and_candidate_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119"
   },
-  "independent_review": "Final code, receipts, three deliberate-defect controls and PT/EN documentation reviewed independently; no remaining P1/P2 in this depth-source scope. Editorial fixes distinguish the original GS texture cache from pipeline caching, and EE frame9000 from cinematic-only duration. Colclip transitions and full-game acceptance remain open.",
+  "independent_review": "Final code, 18 audited inputs, receipts, deliberate-defect controls and PT/EN documentation reviewed independently; no remaining P1/P2 in this experimental ColorClip/depth-conversion scope. Strict Metal-clear and HW/SW failures, the nonidentical RGB frame and game/audio/presentation/performance limits remain explicit.",
   "AOT_opening_cinematic": {
     "exit_code": 0,
     "timed_out": false,
     "reaped": true,
-    "elapsed": 48.12272341600328,
+    "elapsed": 52.1545689170016,
     "requested_frames": 9000,
     "explicit_stops": [
       "[GS/wgpu] AOT headless bridge ready, scale=1, original GS, guest CPU=WebRecomp AOT",
@@ -251,8 +252,8 @@
       "EXPLICIT_STOP: AOT GS/wgpu returned result=0"
     ],
     "frame_limit_reached": true,
-    "runner_sha256": "947f0cdef433d2318014e2e36ba83a7ed5842cdb7d6550e0b292155d49f749d2",
-    "log_sha256": "49e96155facd2853809ddcdef48bfc28d7022ff4719965f6ff78b41ebe315446",
+    "runner_sha256": "3160a00eb4d9d9ac126738d74e97bbeda92d1645bdf3fdada4b8e79b533dfda3",
+    "log_sha256": "54ec913de5856f7de9fbd977013e1ecf397c0f57a0b1e1403a589d1526d88bc9",
     "original_card_unchanged": true,
     "game_AOT_reused": true,
     "visible_window": false,
@@ -263,37 +264,7 @@
       "--press",
       "1900:cross:12"
     ],
-    "visual_observation": "Private capture at frame9000 displays the owl beside the glowing Colossus face. Opening cinematic, not gameplay."
-  },
-  "AOT_own_card_load": {
-    "exit_code": 2,
-    "timed_out": false,
-    "reaped": true,
-    "elapsed": 13.96726445799868,
-    "requested_frames": 2400,
-    "explicit_stops": [
-      "[GS/wgpu] AOT headless bridge ready, scale=1, original GS, guest CPU=WebRecomp AOT",
-      "EXPLICIT_STOP: AOT GS/wgpu exception at frame=1354: GSDeviceWGPU unimplemented: colclip transition"
-    ],
-    "frame_limit_reached": false,
-    "runner_sha256": "947f0cdef433d2318014e2e36ba83a7ed5842cdb7d6550e0b292155d49f749d2",
-    "log_sha256": "6f770d3d0f2d7d9f6c342431c84456ad69713a3a790ea728595baa46035fbe03",
-    "original_card_unchanged": true,
-    "game_AOT_reused": true,
-    "visible_window": false,
-    "audio_output_tested": false,
-    "script_arguments": [
-      "--ntsc",
-      "--press",
-      "360:down:4",
-      "--press",
-      "400:cross:4",
-      "--press",
-      "900:cross:4",
-      "--press",
-      "1200:cross:4"
-    ],
-    "visual_observation": "Private capture at frame800 displays slot1/Rhodes Bathhouse/Spartan Normal, before the explicit colclip transition stop. Loaded gameplay not established."
+    "visual_observation": "Private frame9000 inspected: owl beside the glowing Colossus face; opening cinematic, not gameplay."
   },
   "depth_sources": {
     "mechanism": [
@@ -304,7 +275,7 @@
     ],
     "public_fixture": "native/gs_wgpu/tests/depth_source.inc::depth_source_checks",
     "synthetic_draw_configurations": 221,
-    "coverage": "72 uniform format1/2/3 source cases,144 spatial scenarios at1x/2x/4x, and5 color/R32F pipeline-class round trips with identical selectors. Independent integer pixels and original Metal. An additional filtered-R32F refusal preserves the target and draw counter.",
+    "coverage": "72 uniform format1/2/3 source cases,144 spatial scenarios at 1×/2×/4×, and5 color/R32F pipeline-class round trips with identical selectors. Independent integer pixels and original Metal. An additional filtered-R32F refusal preserves the target and draw counter.",
     "limitations": "Constant coordinates per primitive, Q=1 or2, representable Z and quadrants; no exhaustive GS format/geometry/filtering coverage.",
     "old_failure_reproduction": {
       "exit_code": 1,
@@ -362,7 +333,291 @@
       }
     },
     "controls_scope": "Each mutates one condition in a private adapter copy. The cache control causes a wgpu-native validation abort, caught by a private signal guard; none of these early-rejection controls completes the fixture. Public source and product runners remain intact.",
-    "build_input_count": 16,
+    "build_input_count": 18,
     "normal_artifacts_preserved": 5
+  },
+  "strict_Metal_ColorClip_clear": {
+    "exit_code": 1,
+    "timed_out": false,
+    "reaped": true,
+    "elapsed": 15.258601833003922,
+    "explicit_stop": true,
+    "binary_sha256": "7b8a5b9b29e7c445a5f9ea0e3dc31d026ffe3218f8fde278bb5f7de91f143907",
+    "log_sha256": "575aba5f68b0dc622d437b4bc0728e4801cbed07bc7dc08b6f40f03222a7513a",
+    "cases": 5407,
+    "summary": [
+      9883769,
+      166782,
+      1435,
+      141,
+      125
+    ],
+    "status": "FAIL, unmodified lazy Metal clear uses integer-bit divisors; 166782 differences retained; see C36"
+  },
+  "historical_colclip_transition_stop": {
+    "exit_code": 2,
+    "timed_out": false,
+    "reaped": true,
+    "elapsed": 13.96726445799868,
+    "requested_frames": 2400,
+    "explicit_stops": [
+      "[GS/wgpu] AOT headless bridge ready, scale=1, original GS, guest CPU=WebRecomp AOT",
+      "EXPLICIT_STOP: AOT GS/wgpu exception at frame=1354: GSDeviceWGPU unimplemented: colclip transition"
+    ],
+    "frame_limit_reached": false,
+    "runner_sha256": "947f0cdef433d2318014e2e36ba83a7ed5842cdb7d6550e0b292155d49f749d2",
+    "log_sha256": "6f770d3d0f2d7d9f6c342431c84456ad69713a3a790ea728595baa46035fbe03",
+    "original_card_unchanged": true,
+    "game_AOT_reused": true,
+    "visible_window": false,
+    "audio_output_tested": false,
+    "script_arguments": [
+      "--ntsc",
+      "--press",
+      "360:down:4",
+      "--press",
+      "400:cross:4",
+      "--press",
+      "900:cross:4",
+      "--press",
+      "1200:cross:4"
+    ],
+    "visual_observation": "Private capture at frame800 displays slot1/Rhodes Bathhouse/Spartan Normal, before the explicit colclip transition stop. Loaded gameplay not established."
+  },
+  "AOT_own_card_load": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "elapsed": 30.823759667007835,
+    "requested_frames": 2400,
+    "explicit_stops": [
+      "[GS/wgpu] AOT headless bridge ready, scale=1, original GS, guest CPU=WebRecomp AOT",
+      "[ee] halted: frame limit reached",
+      "[GS/wgpu] frames=2400 qwords=321313216 primitives=33435967 draws=183170 copies=15458 pipelines=279 host_errors=0",
+      "[GS/wgpu] frames=2400 qwords=321313216 primitives=33435975 draws=183171 copies=15458 pipelines=279 host_errors=0",
+      "EXPLICIT_STOP: AOT GS/wgpu returned result=0"
+    ],
+    "frame_limit_reached": true,
+    "runner_sha256": "3160a00eb4d9d9ac126738d74e97bbeda92d1645bdf3fdada4b8e79b533dfda3",
+    "log_sha256": "c66076dd3e850c90d09bc358f78bc4f12fb34f7b36d0425f7461530d9d40a9b1",
+    "original_card_unchanged": true,
+    "game_AOT_reused": true,
+    "visible_window": false,
+    "audio_output_tested": false,
+    "script_arguments": [
+      "--ntsc",
+      "--press",
+      "360:down:4",
+      "--press",
+      "400:cross:4",
+      "--press",
+      "900:cross:4",
+      "--press",
+      "1200:cross:4"
+    ],
+    "visual_observation": "Private frame2400 displays Kratos and the save beam after real menu load. Not gameplay, temporal, audio, presentation or FPS acceptance."
+  },
+  "AOT_renderer_comparison": {
+    "reference": {
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 13.1840179169958,
+      "requested_frames": 2400,
+      "explicit_stops": [
+        "[GS/Metal-oracle] AOT headless bridge ready, scale=1, original GS, guest CPU=WebRecomp AOT",
+        "[ee] halted: frame limit reached",
+        "[GS/Metal-oracle] frames=2400 qwords=321313216 primitives=33435967 host_errors=0",
+        "[GS/Metal-oracle] frames=2400 qwords=321313216 primitives=33435975 host_errors=0",
+        "EXPLICIT_STOP: AOT GS/Metal-oracle returned result=0"
+      ],
+      "frame_limit_reached": true,
+      "runner_sha256": "728d7672b50a43c2ebfbc7c83307d1aa4af1390e320f25d7eb2eabe7dc1dd1c5",
+      "log_sha256": "50c148577d8b1776e9bc4f72153afd571f13f97dc7fb2c9e91813ce7bc4db1f4",
+      "original_card_unchanged": true,
+      "game_AOT_reused": true,
+      "visible_window": false,
+      "audio_output_tested": false,
+      "script_arguments": [
+        "--ntsc",
+        "--press",
+        "360:down:4",
+        "--press",
+        "400:cross:4",
+        "--press",
+        "900:cross:4",
+        "--press",
+        "1200:cross:4"
+      ],
+      "backend": "original GS/Metal oracle, same AOT/runtime archives"
+    },
+    "archives": {
+      "scope": "Private headless renderer oracle only; original GS/Metal, same WebRecomp CPU/runtime and game AOT archives.",
+      "runtime_library_sha256": "917827e63546c48e1c6b72cd90354a9a1cc5fb33a3d6b1b823bd45239235db69",
+      "game_AOT_sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420"
+    },
+    "frame_comparison": {
+      "frames_EE": 2400,
+      "header": "P6\n512 448",
+      "pixels": 229376,
+      "different_pixels": 40,
+      "maximum_channel_difference": 5,
+      "mean_absolute_channel_difference": 0.0001366024925595238,
+      "candidate_ppm_sha256": "7286f34382fe0d0f45a11a1565b38e90e3679a627e2ffabc54da638472611301",
+      "reference_ppm_sha256": "2b866a541ba3c7456eb41cec4195e0922e2eb4ee0c97435193c74203011da203",
+      "scope": "One post-load RGB frame at 1x; no full-scene, alpha, temporal or FPS equivalence claim."
+    },
+    "scope": "Private original GS/Metal device, same WebRecomp CPU/runtime and game AOT archives, scripted input and frame cap. Final qword/primitive counts agree (321313216/33435975); this does not hash or prove equality of the entire command stream.",
+    "prior_failure": "ColorClip alone passed the load cap but left Kratos/beam absent. Per-draw checks isolated depth 0.5 before actor drawing on wgpu; original Metal contained scene depth. Converter built-in normalization restores geometry.",
+    "diagnostic_stop": "An additional private Metal probe that inserted a readback between main/alpha passes asserted on the invalidated render encoder (exit 134). Diagnostic-only stop, not an original Metal oracle failure; clean reference and corrected candidate both reach EE 2,400."
+  },
+  "depth_conversions": {
+    "mechanism": "Apply the audited gl_FragDepth built-in normalization to convert.glsl after splitting its sampler. Original conversion arithmetic/control flow retained; Rust checks each preimage/output and CMake checks the final converter/header.",
+    "public_fixture": "native/gs_wgpu/tests/depth_convert.inc::depth_conversion_checks",
+    "scenarios": 162,
+    "coverage": "Six DepthOutput converters at 1×/2×/4×, eight own packed/uniform values plus a four-quadrant pattern. Read back actual depth as R32F, check independent integer/f32 expectations, preserved border 0.375, subsequent GEQUAL visibility and original Metal.",
+    "old_failure_reproduction": {
+      "exit_code": 1,
+      "timed_out": false,
+      "reaped": true,
+      "elapsed": 13.712060082994867,
+      "explicit_stop": true,
+      "binary_sha256": "1caabe2df85d66e7b04ef2447c2f41ff60442ba8957f6fd766199d6221d6a91f",
+      "log_sha256": "2d48a74fe828f3c0a8099db5193cf153392c37240eb5f5fa8a11f6d5b04456aa",
+      "cases": 4885,
+      "summary": [
+        8947967,
+        191268,
+        1273,
+        141,
+        124
+      ]
+    },
+    "old_reproduction_scope": "Prior 144-scenario uniform fixture with DepthOutput explicitly enabled; completed with 191,268 pixel failures. Earlier probe without DepthOutput was a harness rejection and is not causal evidence.",
+    "limitation": "Finite nearest-sampled values/rectangles and representable f32; not exhaustive rounding, interpolation, converter or full-scene coverage."
+  },
+  "color_clipping": {
+    "mechanism": [
+      "RGBA16Unorm RGB integer units and normalized 8-bit alpha; four required device features checked before GPU setup.",
+      "Original GS COLCLIP_INIT/COLCLIP_RESOLVE and Get/SetColorClipTexture ownership. ConvertOnly initialization covers the full original target; accumulated update bounds cover later resolution.",
+      "Early resolve precedes the current draw; ResolveOnly/combined resolve follow it. Clear metadata, masks, alpha pass, feedback, caller RT restoration and recycle/destroy follow the original lifecycle."
+    ],
+    "public_fixture": "native/gs_wgpu/tests/color_clip.inc::color_clip_checks",
+    "coverage": "Own 1×/2×/4× dirty/cleared targets, raw 16-bit words, additive wrap, masks, alpha/feedback, all transition modes, empty-scissor early resolve, refusal preserving pending data, external resolve/recycle/reopen, unresolved destruction and ordinary-color return.",
+    "reference_contract": "Metal does not expose COLCLIP_INIT/RESOLVE in its generic StretchRect table; the fixture invokes original RenderHW transitions. Default reference materializes its initial clear through readback; candidate still exercises deferred clear and independent words/pixels. Unmodified Metal lazy-clear comparison remains a separate failing strict mode.",
+    "negative_controls": {
+      "clear": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 12.138580583006842,
+        "explicit_stop": true,
+        "binary_sha256": "6978a5d24f84263ab32bfd8b710c92bac0a91c66ace603089f5befa861b7f8ae",
+        "log_sha256": "9a892292d6068a26db67d19ecc02f9cf769940f7dca8d9ad934817f6c6b1b6cb",
+        "cases": 5425,
+        "summary": [
+          9916043,
+          119448,
+          1435,
+          141,
+          125
+        ],
+        "mutation": [
+          "GSVector4(65535.0f, 65535.0f, 65535.0f, 255.0f)",
+          "GSVector4(255.0f, 255.0f, 255.0f, 255.0f)"
+        ],
+        "source_sha256": "cb3a9d13da7b5617b8180942b1dff282dd64d40592f2eb76cb8a9047cf8f62ce",
+        "control_sha256": "c2af10ef0107127fe97794aad4391658de0c447f80075add3f2b29923f7a3bb9",
+        "status": "expected_pixel_failure_detected; fixture_completed"
+      },
+      "init_scope": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 10.056244167004479,
+        "explicit_stop": true,
+        "binary_sha256": "62c90afc184a010772c3d64dd27a16c8700f12d38995005b2d308d514dd457b6",
+        "log_sha256": "d682208d4a724a754d7a120d3a18dbd6aada1e4b1508cd014522b15d611bc9e5",
+        "cases": 5425,
+        "summary": [
+          9916043,
+          162486,
+          1435,
+          141,
+          125
+        ],
+        "mutation": [
+          "config.colclip_mode == ClipMode::ConvertOnly ? original_rt->GetRect() : config.drawarea",
+          "config.drawarea"
+        ],
+        "source_sha256": "cb3a9d13da7b5617b8180942b1dff282dd64d40592f2eb76cb8a9047cf8f62ce",
+        "control_sha256": "4b6ba6bd9a9dbe0ee5dd28b5ca1dcecca6ae6cbbc5829b44b88057fee25b9f96",
+        "status": "expected_pixel_failure_detected; fixture_completed"
+      },
+      "early": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 10.061002707996522,
+        "explicit_stop": true,
+        "binary_sha256": "ea7cea3e192a8e5ea33fe2da1a0a6d390b5e2e53d260f950745f769b41520de1",
+        "log_sha256": "cdbd6ee4005e4721dfa4999c60277130669802c9d364d81295cb8326e87d66d2",
+        "cases": 5425,
+        "summary": [
+          9916043,
+          37128,
+          1435,
+          141,
+          125
+        ],
+        "mutation": [
+          "        blit_clip(previous_clip, original_rt, config.colclip_update_area, ShaderConvert::COLCLIP_RESOLVE);",
+          "        if (false) blit_clip(previous_clip, original_rt, config.colclip_update_area, ShaderConvert::COLCLIP_RESOLVE);"
+        ],
+        "source_sha256": "cb3a9d13da7b5617b8180942b1dff282dd64d40592f2eb76cb8a9047cf8f62ce",
+        "control_sha256": "3fbc2ef45d216890c01a11bc6afba85db08964803537380e011f824273c42dff",
+        "status": "expected_pixel_failure_detected; fixture_completed"
+      },
+      "resolve_area": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 14.924919542012503,
+        "explicit_stop": true,
+        "binary_sha256": "cb3f67aefbc9a8aba134b8813e53ee90cc3ef8f7d1641a8af2f2c1ade86c5d21",
+        "log_sha256": "4e9d3248ec69c17d455909bde4b24b42d89eefdddda97001599aab03dcaa372f",
+        "cases": 5425,
+        "summary": [
+          9916043,
+          33936,
+          1435,
+          141,
+          125
+        ],
+        "mutation": [
+          "            blit_clip(clip, original_rt, config.colclip_update_area, ShaderConvert::COLCLIP_RESOLVE);",
+          "            blit_clip(clip, original_rt, config.drawarea, ShaderConvert::COLCLIP_RESOLVE);"
+        ],
+        "source_sha256": "cb3a9d13da7b5617b8180942b1dff282dd64d40592f2eb76cb8a9047cf8f62ce",
+        "control_sha256": "8f93a0c20d5dd32ca452b6730e2774aacbeedf2973253b5ac6b67d963bafa936",
+        "status": "expected_pixel_failure_detected; fixture_completed"
+      }
+    },
+    "limitations": "Finite constant-color, axis-aligned, exact integer/f32 subset. Default reference normalization is not unrestricted Metal equivalence; C36 game impact not isolated."
+  },
+  "integrity": {
+    "files": 2934,
+    "bytes": 129603536,
+    "tree_sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+    "expected_sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+    "ordering": "flat UTF-8 relative path strings, not Path components",
+    "audited_inputs": 18,
+    "GS_library_sha256": "a714edbd44413360f6c027b72e0b5afe555f05327c253938e7a6be636cd52b73",
+    "linked_libraries_verified": 6,
+    "wgpu_files_verified": 3,
+    "control_copies_verified": 4,
+    "normal_artifacts_preserved": 5,
+    "runtime_archive_unchanged": true,
+    "embedded_header_sha256": "5255ff0ebb6e13ba60acd789c72bfc313748733043d81be247a8c566c9d8f8ea"
   }
 }

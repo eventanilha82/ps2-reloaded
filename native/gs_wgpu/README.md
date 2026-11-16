@@ -22,8 +22,11 @@ O host define os targets CMake `ps2_reloaded_gs_core` e
 `ps2_reloaded_wgpu_native`, com includes, definições e dependências já
 preparados. `PS2_RELOADED_PCSX2_SOURCE` aponta para a árvore fixada.
 `add_subdirectory` cria a biblioteca estática `ps2_reloaded_gs_wgpu`.
-O device do host precisa habilitar `Depth32FloatStencil8` e
-`DualSourceBlending`. O host mantém `gswgpu::Context` vivo até destruir o device.
+O device do host precisa habilitar `Depth32FloatStencil8`,
+`DualSourceBlending`, `TextureFormat16bitNorm` e
+`TextureAdapterSpecificFormatFeatures`. As duas últimas são extensões nativas
+do wgpu; o componente recusa devices sem essas capacidades.
+O host mantém `gswgpu::Context` vivo até destruir o device.
 Pode fornecer os shaders adaptados ao construtor ou embuti-los no build.
 
 A preparação de recursos é uma ferramenta de desenvolvimento Rust:
@@ -67,8 +70,10 @@ continuam pendentes.
 O TFX passa por cinco etapas verificadas. Além de adaptar interfaces e
 bindings, o preparo normaliza dois casos do frontend GLSL do Naga: acesso
 ao alfa de colunas de matriz por um vetor temporário e uso do built-in
-`gl_FragDepth` sem redeclará-lo. A aritmética original é preservada. As fixtures
-conferem AEM e escrita de profundidade contra expectativas próprias e Metal.
+`gl_FragDepth` sem redeclará-lo. O conversor recebe duas etapas: sampler separado
+e o mesmo tratamento do built-in de profundidade. A aritmética é preservada.
+Fixtures comparam seis conversores, valores/padrões próprios, bordas e um
+desenho posterior com teste Z contra expectativas independentes e Metal.
 
 O desenho executa a passagem principal e a segunda passagem de alfa na ordem
 do GS, compartilhando geometria e texturas. Cada passagem conserva seletores,
@@ -86,6 +91,14 @@ extra. Uma leitura comum de `R32F` com filtro linear é recusada antes do desenh
 Fixtures próprias comparam formatos de profundidade 1/2/3, coordenadas,
 AEM, clamp/wrap e alternância de classes com expectativas inteiras e Metal.
 
+ColorClip usa `RGBA16Unorm`, conservando RGB no intervalo inteiro de 16 bits
+e alfa normalizado de 8 bits. O device executa os conversores originais de
+inicialização/resolução e mantém o target pelo contrato `Get/SetColorClipTexture`
+do GS. A área acumulada, a resolução antecipada e a reciclagem seguem as
+transições do frontend. Clears usam divisores float 65535/255. Fixtures próprias
+conferem os words de 16 bits, wrapping, máscaras, feedback e lifecycle;
+quatro controles com defeitos deliberados verificam esses contratos.
+
 `PS2_RELOADED_GS_WGPU_TESTS=ON` acrescenta a fixture macOS
 `ps2_reloaded_gs_wgpu_checks`; requer o target de serviços de teste
 `ps2_reloaded_gs_test_host`. Ela recebe, nessa ordem, os caminhos do TFX
@@ -98,14 +111,20 @@ A fixture usa um diretório de trabalho privado com `tmp/`, além de
 A execução deve ser supervisionada com prazo finito; os callbacks têm
 prazo interno de dez segundos. `--strict-sw-points` acrescenta o diferencial
 HW/SW que continua reprovado em 18 pixels; seu exit code é não zero.
+O gate padrão materializa o clear do Metal antes da conversão ColorClip,
+preservando os pixels iniciais e evitando a divergência de literais inteiros
+da referência. O candidato ainda exercita seu clear adiado e oráculos inteiros.
+`--strict-metal-colclip-clear` mantém o caminho Metal sem essa normalização e
+retorna falha. [C36: causa e limite](../../docs/CONTRIBUTIONS.md#c36--rascunho-para-pcsx2).
 
 Implementação parcial: operações ausentes são recusadas explicitamente.
 EXTBUF/YUV e vários conversores têm código, mas não receberam aceite.
 As comparações cobrem um conjunto finito em Metal/M4. A integração AOT privada
 de GoW II exibiu o menu e a cinematic inicial até o frame EE 9.000, sem janela.
-O menu de load exibiu o save Rhodes Bathhouse; seu carregamento parou no
-frame EE 1.354, em uma transição de color clipping ainda ausente.
-Gameplay, fidelidade de cenas e FPS nesse backend continuam abertos. Bootstrap completo, apresentação,
+O save Rhodes Bathhouse carrega até EE 2.400 com personagem e feixe presentes.
+Um frame RGB comparado ao GS/Metal difere em 40/229.376 pixels (máximo 5/255),
+usando os mesmos arquivos AOT/runtime. Gameplay, fidelidade das demais cenas
+e FPS nesse backend continuam abertos. Bootstrap completo, apresentação,
 áudio, integração de produto e Windows/Linux permanecem pendentes.
 [Componente](../../docs/evidence/gs-wgpu-assessment.json) e
 [AOT, regressões GLSL e limites](../../docs/evidence/gs-wgpu-aot.json).
