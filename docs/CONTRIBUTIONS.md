@@ -298,3 +298,17 @@ Controles por ponto de leitura e por política inferior mantêm seus resultados
 separados. A equivalência finita não certifica casts extremos, todas as cenas,
 FPS/áudio ou outras plataformas. [Receipts e limites](evidence/gs-wgpu-integer-loads.json).
 Nenhum envio upstream.
+
+## C39 — Regiões de profundidade no device GS/wgpu
+
+Destino: nosso adaptador da API de GPU, preservando o GS reutilizado.
+Uma cópia parcial de `Depth32FloatStencil8` para buffer era recusada pela
+validação WebGPU. C39 lê a fonte inteira e seleciona a região no segundo
+trecho, de buffer para `R32F`, preservando os bits de profundidade.
+O scratch escala com a fonte; não há novo shader ou conversão pela CPU.
+
+Fixtures próprias comparam regiões e guardas a expectativas analíticas e
+ao Metal, incluindo clear pendente, destinos deslocados e padding de linhas.
+Controles introduzem origens erradas. Cobertura de cenas e aceite de FPS/áudio
+continuam separados. [Evidência](evidence/gs-wgpu-depth-regions.json).
+Nenhum envio upstream.

@@ -291,3 +291,17 @@ patterns, region/channel paths, depth/R32F and framebuffer-fetch bypass at
 Finite equivalence does not certify extreme casts, every scene, FPS/audio
 or other platforms. [Receipts and limits](../evidence/gs-wgpu-integer-loads.json).
 No upstream submission.
+
+## C39 — Depth regions in the GS/wgpu device
+
+Destination: our GPU API adapter, preserving the reused GS.
+WebGPU rejected a partial `Depth32FloatStencil8` texture-to-buffer copy.
+C39 reads the complete source and selects the region in the buffer-to-`R32F`
+leg, preserving the depth bits. Scratch scales with the source; no new
+shader or CPU conversion is introduced.
+
+Own fixtures compare regions and guards against analytic expectations and
+Metal, including pending clears, destination offsets and row padding.
+Controls introduce incorrect origins. Scene coverage and FPS/audio
+acceptance remain separate. [Evidence](../evidence/gs-wgpu-depth-regions.json).
+No upstream submission.

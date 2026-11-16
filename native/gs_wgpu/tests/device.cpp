@@ -541,6 +541,88 @@ void depth_copy_checks(GSDeviceWGPU& device)
     device.CopyRect(clone.get(), color.get(), clone->GetRect(), 0, 0);
     compare("GPU_depth_snapshot_survives_later_write", read(device, color.get()), std::vector<u32>(256, 0x3f000000));
 }
+// Own finite GPU depth-region copies, with analytic raw-f32 expectations.
+void depth_region_checks(GSDeviceWGPU& device)
+{
+    const auto render = [&](GSDevice& backend) {
+        std::vector<std::vector<u32>> outputs;
+        const auto bits = [](u32 z) {
+            const float f = float(z) * 0x1p-32f; u32 value; std::memcpy(&value, &f, 4); return value;
+        };
+        for (unsigned scale : {1u, 2u, 4u}) for (const auto dimensions : {std::pair{13u, 11u}, std::pair{65u, 9u}}) {
+            const auto [logical_width, logical_height] = dimensions;
+            const unsigned width = logical_width * scale, height = logical_height * scale;
+            const unsigned dw = width + 5 * scale, dh = height + 4 * scale;
+            std::unique_ptr<GSTexture> depth(backend.CreateDepthStencil(width, height));
+            std::unique_ptr<GSTexture> target(backend.CreateRenderTarget(width, height, GSTexture::Format::Color));
+            std::unique_ptr<GSTexture> destination(backend.CreateRenderTarget(dw, dh, GSTexture::Format::DepthColor));
+            std::unique_ptr<GSTexture> source_copy(backend.CreateTexture(width, height, 1, GSTexture::Format::DepthColor));
+            const GSVector4i rectangles[] = {depth->GetRect(), {0, 0, 1, 1},
+                {int(width - 1), int(height - 1), int(width), int(height)},
+                {1, 2, int(width - 1), int(height - 1)},
+                {int(width / 2 - 1), int(height / 2 - 1), int(width / 2 + 2), int(height / 2 + 2)},
+                {0, int(height / 2), int(width), int(height / 2 + 1)},
+                {int(width / 2), 0, int(width / 2 + 1), int(height)}};
+            for (bool spatial : {false, true}) {
+                backend.ClearDepth(depth.get(), 0.375f);
+                std::vector<u32> source(width * height, 0x3ec00000);
+                if (spatial) {
+                    const u32 values[] = {17, 0x00812345, 0x80000000, 0xffffff00};
+                    auto vertices = triangle(0x80808080); const u16 indices[] = {0, 1, 2};
+                    vertices[1].XYZ.X = width * 32; vertices[2].XYZ.Y = height * 32;
+                    auto config = configuration(target.get(), vertices.data(), indices, 3, 3);
+                    config.ds = depth.get(); config.depth.zwe = 1;
+                    config.cb_vs.vertex_scale = GSVector2(2.0f / (width * 16), 2.0f / (height * 16));
+                    for (unsigned quadrant = 0; quadrant < 4; ++quadrant) {
+                        for (auto& vertex : vertices) vertex.XYZ.Z = values[quadrant];
+                        config.scissor = GSVector4i(quadrant & 1 ? width / 2 : 0,
+                            quadrant & 2 ? height / 2 : 0, quadrant & 1 ? width : width / 2,
+                            quadrant & 2 ? height : height / 2);
+                        config.drawarea = config.scissor; backend.RenderHW(config);
+                    }
+                    for (unsigned y = 0; y < height; ++y) for (unsigned x = 0; x < width; ++x)
+                        source[y * width + x] = bits(values[(y >= height / 2) * 2 + (x >= width / 2)]);
+                }
+                for (const auto& rectangle : rectangles) for (unsigned offset : {0u, 1u}) for (bool lazy : {false, true}) {
+                    const unsigned dx = offset * 3 * scale, dy = offset * 2 * scale;
+                    std::vector<u32> expected(dw * dh);
+                    if (lazy) backend.ClearRenderTarget(destination.get(), 0);
+                    else {
+                        for (unsigned y = 0; y < dh; ++y) for (unsigned x = 0; x < dw; ++x) {
+                            const float f = float(x + 1 + 31 * (y + 1)) * 0x1p-16f;
+                            std::memcpy(&expected[y * dw + x], &f, 4);
+                        }
+                        require(destination->Update(destination->GetRect(), expected.data(), dw * 4), "upload own R32F destination guards");
+                    }
+                    backend.CopyRect(depth.get(), destination.get(), rectangle, dx, dy);
+                    for (int y = 0; y < rectangle.height(); ++y) for (int x = 0; x < rectangle.width(); ++x)
+                        expected[(y + dy) * dw + x + dx] = source[(y + rectangle.y) * width + x + rectangle.x];
+                    outputs.push_back(read(backend, destination.get()));
+                    compare("depth_region_raw_float_oracle", outputs.back(), expected);
+                }
+                backend.CopyRect(depth.get(), source_copy.get(), depth->GetRect(), 0, 0);
+                outputs.push_back(read(backend, source_copy.get()));
+                compare("depth_region_source_unchanged", outputs.back(), source);
+            }
+        }
+        return outputs;
+    };
+    // Establish the independent Metal/analytic oracle before exercising the
+    // candidate's copy contract, including the pre-fix validation rejection.
+    auto keep = std::move(g_gs_device);
+    std::vector<std::vector<u32>> reference;
+    {
+        const ScopedGuard restore([&] { if (g_gs_device) { g_gs_device->Destroy(); g_gs_device.reset(); } g_gs_device = std::move(keep); });
+        g_gs_device.reset(MakeGSDeviceMTL());
+        require(g_gs_device && g_gs_device->Create(GSVSyncMode::Disabled, false), "create Metal depth-region oracle");
+        reference = render(*g_gs_device);
+    }
+    const auto candidate = render(device);
+    require(candidate.size() == reference.size(), "same depth-region case count");
+    for (unsigned i = 0; i < candidate.size(); ++i)
+        compare("depth_region_wgpu_vs_Metal", candidate[i], reference[i]);
+}
+
 #include "depth_source.inc"
 #include "color_clip.inc"
 #include "depth_convert.inc"
@@ -922,6 +1004,7 @@ int main(int argc, char** argv)
         for (unsigned scale : {1u, 2u, 4u}) draw_checks(device, scale);
         sampler_checks(device);
         depth_copy_checks(device);
+        depth_region_checks(device);
         frontend_checks(device);
         aem_checks(device);
         fragment_depth_checks(device);

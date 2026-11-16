@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Depth copies in GS/wgpu (C39):** `Depth32FloatStencil8` regions reach
+  `R32F` through a complete-source GPU read and a buffer offset. Preserves
+  bits, destination guards and clears; own/Metal fixtures cover padding,
+  boundaries and shifted origins.
 - **Integer GS/wgpu loads (C38):** per-axis lower saturation and zero at/past
   the actual upper image extent. Four audited load sites; filtered sampling
   and framebuffer fetch retain their paths. Own/Metal oracles cover region,

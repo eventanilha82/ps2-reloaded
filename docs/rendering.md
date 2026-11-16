@@ -47,6 +47,20 @@ regiões/canais, profundidade nativa/R32F e bypass de framebuffer fetch com o
 Metal original. A cobertura finita não certifica todos os casts, overflows,
 efeitos ou backends. [Evidência C38](evidence/gs-wgpu-integer-loads.json).
 
+## Cópias de profundidade no GS/wgpu
+
+C39 preserva os bits `f32` ao copiar uma região de profundidade para `R32F`.
+A [API WebGPU](https://www.w3.org/TR/webgpu/#validating-gputexelcopytextureinfo)
+exige copiar a subresource de profundidade inteira. O device lê essa fonte
+para um buffer GPU com linhas alinhadas a 256 bytes; a escrita em `R32F`
+seleciona a região por `offset = y × pitch + x × 4`. O exterior do destino
+e o clear pendente são preservados, sem passagem pela CPU ou novo shader.
+
+O scratch e a leitura têm o tamanho da fonte, mesmo para uma região pequena.
+Solicitações da fonte inteira mantêm suas dimensões e pitch. As fixtures
+cobrem regiões, offsets, padding, padrões de Z e guardas com expectativas
+próprias e Metal. [Contrato C39](evidence/gs-wgpu-depth-regions.json).
+
 ## AA1 e interpolação
 
 AA1 calcula cobertura de linhas e bordas de triângulos. A cobertura usa
