@@ -21,20 +21,14 @@ struct Header {
 }
 #[derive(Deserialize)]
 struct Shaders {
-    tfx: Tfx,
-    convert: Conversion,
+    tfx: ShaderChain,
+    convert: ShaderChain,
     display: Display,
 }
 #[derive(Deserialize)]
-struct Tfx {
+struct ShaderChain {
     source: String,
     stages: Vec<Step>,
-}
-#[derive(Deserialize)]
-struct Conversion {
-    source: String,
-    #[serde(flatten)]
-    step: Step,
 }
 #[derive(Deserialize)]
 struct Display {
@@ -151,6 +145,12 @@ fn lower_aem_columns(source: &str) -> Result<String> {
     replace_once(source, &before, &after)
 }
 
+fn use_depth_builtin(source: &str) -> Result<String> {
+    // Naga treats the plain redeclaration as a user output. Both GS shader
+    // families must write the existing fragment-depth built-in instead.
+    replace_once(source, "out float gl_FragDepth;", "")
+}
+
 fn read_shader(source: &Path, name: &str) -> Result<String> {
     let path = source.join(name);
     let mut bytes = Vec::new();
@@ -189,17 +189,18 @@ fn plan(source: &Path, provenance: &Provenance) -> Result<Vec<(String, String)>>
         )
     })?;
     let tfx = checked_step(&tfx, &shaders.tfx.stages[3], lower_aem_columns)?;
-    let tfx = checked_step(&tfx, &shaders.tfx.stages[4], |s| {
-        // A plain redeclaration becomes a user output in Naga. Assigning the
-        // existing GLSL built-in preserves the fragment depth binding.
-        replace_once(s, "out float gl_FragDepth;", "")
-    })?;
+    let tfx = checked_step(&tfx, &shaders.tfx.stages[4], use_depth_builtin)?;
     let mut files = vec![("tfx-wgpu.glsl".into(), tfx)];
+    ensure!(
+        shaders.convert.stages.len() == 2,
+        "Unknown conversion shader adaptation chain"
+    );
     let convert = checked_step(
         &read_shader(source, &shaders.convert.source)?,
-        &shaders.convert.step,
+        &shaders.convert.stages[0],
         |s| split_sampler(s, 0, "samp0", "samp0_image", "samp0_state"),
     )?;
+    let convert = checked_step(&convert, &shaders.convert.stages[1], use_depth_builtin)?;
     files.push(("convert-wgpu.glsl".into(), convert));
     for (name, block, step) in [
         ("merge", "cb10", &shaders.display.merge),

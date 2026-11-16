@@ -221,8 +221,35 @@ linear são recusadas. Oráculos próprios/Metal e controles de layout, cache
 e sampler verificam a distinção. O controle de cache provoca uma rejeição
 fatal de validação na submissão do wgpu-native, capturada por um guard privado.
 
+ColorClip mantém o target RGBA16Unorm pelo contrato de ownership do GS,
+preservando inicialização, área acumulada, resolução antecipada e reciclagem.
+RGB usa unidades inteiras de 16 bits; alfa conserva a escala de 8 bits.
+Oráculos de words e pixels, lifecycle e quatro mutações privadas verificam
+as transições. A normalização `gl_FragDepth` também cobre os seis conversores
+DepthOutput: a redeclaração deixava Z=0,5, ocultando geometria posterior.
+A fixture verifica profundidade e visibilidade posterior. Em GoW II, um load
+real volta a exibir Kratos e o feixe; um frame é próximo, não idêntico, ao Metal.
+
 Estado: **precisa de verificação em jogo e nos backends upstream**. O gate
 sintético contra Metal passa; o diferencial estrito de pontos HW/SW mantém
 18 diferenças. Isso não demonstra um defeito no hardware PS2 nem homologa
 um patch para todos os backends. [Código/proveniência](../native/gs_wgpu/README.md)
 e [controles e limites](evidence/gs-wgpu-assessment.json). Nenhum envio externo.
+
+## C36 — Rascunho para PCSX2
+
+Destino: clear ColorClip do [GS/Metal na revisão fixada](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm#L2433).
+`GSVector4::cxpr(65535, 65535, 65535, 255)` seleciona a sobrecarga inteira:
+seus bits são interpretados como floats no divisor. Um clear não zero satura
+em vez de conservar RGB/65535 e alfa/255. Proposta: usar literais float.
+
+Reprodução própria em 1×/2×/4× cobre targets inicialmente Cleared, words
+RGBA16 e pixels após init/draw/resolve. O controle Metal estrito apresenta
+166.782 diferenças. No gate padrão, materializar o clear original antes da
+conversão mantém a mesma imagem de entrada; o candidato continua exercitando
+clear adiado e expectativas inteiras independentes. Não houve edição do
+checkout de referência. [Recibos e limites](evidence/gs-wgpu-aot.json).
+
+Estado: **precisa de verificação em jogo**. A causa está isolada na fixture;
+o efeito específico em um jogo ainda não foi isolado. Este achado não explica
+a geometria ausente causada pelo built-in de profundidade. Nenhum envio externo.

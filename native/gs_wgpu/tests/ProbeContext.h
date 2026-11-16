@@ -31,7 +31,9 @@ struct ProbeContext {
         };
         wgpuInstanceRequestAdapter(instance,&options,acb);await_result(instance,a);adapter=a.value;if(!adapter)std::exit(2);
         std::vector<WGPUFeatureName> features;
-        for(auto feature:{WGPUFeatureName_DualSourceBlending,WGPUFeatureName_PrimitiveIndex,WGPUFeatureName_Depth32FloatStencil8})if(wgpuAdapterHasFeature(adapter,feature))features.push_back(feature);
+        for(auto feature:{WGPUFeatureName_DualSourceBlending,WGPUFeatureName_PrimitiveIndex,WGPUFeatureName_Depth32FloatStencil8,
+            WGPUFeatureName(WGPUNativeFeature_TextureFormat16bitNorm),WGPUFeatureName(WGPUNativeFeature_TextureAdapterSpecificFormatFeatures)})
+            if(wgpuAdapterHasFeature(adapter,feature))features.push_back(feature);
         auto descriptor=WGPU_DEVICE_DESCRIPTOR_INIT;descriptor.requiredFeatureCount=features.size();descriptor.requiredFeatures=features.data();
         descriptor.uncapturedErrorCallbackInfo.callback=[](WGPUDevice const*,WGPUErrorType,WGPUStringView message,void*,void*) {
             std::fprintf(stderr,"UNSCOPED GPU ERROR: %.*s\n",int(message.length),message.data);std::_Exit(4);

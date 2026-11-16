@@ -16,8 +16,11 @@
   `no_color` preserva a cor, inclusive sem target de cor. Fontes nativas de
   profundidade/`R32F` têm bindings, samplers e cache próprios à classe do
   recurso; leitura linear comum de `R32F` é recusada explicitamente.
-  Menu e cinematic AOT privados de GoW II observados; load para em color
-  clipping. Integração de produto, gameplay, apresentação e FPS pendentes.
+  ColorClip em RGBA16Unorm conserva transições e área acumulada do GS;
+  conversores também usam o built-in de profundidade. Load AOT privado de
+  GoW II chega a Rhodes Bathhouse com personagem/feixe. Oráculos próprios,
+  comparação Metal e controles estritos separados; integração de produto,
+  gameplay, apresentação e FPS pendentes.
 - **Integração:** CLI Rust com SDK fixado; GoW I e II na mesma base PS2 Web
   Recomp → wgpu → Metal, com builds AOT, receipts e saves separados.
 - **Gráficos:** AA1 geral, composição dos dois circuitos PCRTC, sampler com

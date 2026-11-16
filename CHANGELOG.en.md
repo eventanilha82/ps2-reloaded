@@ -15,8 +15,11 @@
   its own AREF, masks, Z and feedback; `no_color` preserves color, including
   without a color target. Native depth/`R32F` sources have format-appropriate
   bindings, samplers and pipeline caching; ordinary linear `R32F` reads fail
-  explicitly. Private GoW II AOT menu/cinematic observed; load stops on color
-  clipping. Product integration, gameplay, presentation and FPS remain pending.
+  explicitly. RGBA16Unorm ColorClip retains GS transitions and accumulated
+  bounds; converters also use the fragment-depth built-in. Private GoW II
+  AOT loads Rhodes Bathhouse with character/beam present. Own oracles,
+  Metal comparison and separate strict controls; product integration,
+  gameplay, presentation and FPS remain pending.
 - **Rendered-source filtering:** field provenance selects the physical source
   grid for eligible upscaled bilinear samples. Feedback and native paths
   retain existing sampling; v7 states persist classification and read v6.

@@ -4,7 +4,7 @@
   "source_url": "https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
   "embedded_header": {
     "file": "gs_wgpu_resources.h",
-    "output_sha256": "72b5e13acce13ab56382da721b9e0ba2d5c8295a53777e609a69d5355509c778",
+    "output_sha256": "5255ff0ebb6e13ba60acd789c72bfc313748733043d81be247a8c566c9d8f8ea",
     "format": 1,
     "change": "Embed the four audited GLSL outputs as unchanged C++ raw strings."
   },
@@ -54,9 +54,20 @@
     },
     "convert": {
       "source": "bin/resources/shaders/vulkan/convert.glsl",
-      "input_sha256": "51bd9b2c785cc4dccb79dada660178bcb757dc5474ca85a1eb06fd0c34e154dd",
-      "output_sha256": "9c0884a9eb077d4d208825715c060b7f0b9c07c355138502da68d92667eddbb0",
-      "change": "Split the single combined sampler into texture binding0/sampler binding8; arithmetic and control flow unchanged. Clip Y converted once at vertex API boundary by caller."
+      "upstream_sha256": "51bd9b2c785cc4dccb79dada660178bcb757dc5474ca85a1eb06fd0c34e154dd",
+      "stages": [
+        {
+          "input_sha256": "51bd9b2c785cc4dccb79dada660178bcb757dc5474ca85a1eb06fd0c34e154dd",
+          "output_sha256": "9c0884a9eb077d4d208825715c060b7f0b9c07c355138502da68d92667eddbb0",
+          "change": "Split the single combined sampler into texture binding0/sampler binding8; arithmetic and control flow unchanged. Clip Y converted once at vertex API boundary by caller."
+        },
+        {
+          "input_sha256": "9c0884a9eb077d4d208825715c060b7f0b9c07c355138502da68d92667eddbb0",
+          "output_sha256": "e9458ead0b042045b00c1cd2a94b03b6587b8688a4d981da3d6a87bda9f954d0",
+          "change": "Use the existing gl_FragDepth built-in instead of a plain redeclaration; retain depth conversion arithmetic and control flow."
+        }
+      ],
+      "upstream_shader_arithmetic_changed": false
     },
     "display": {
       "merge": {

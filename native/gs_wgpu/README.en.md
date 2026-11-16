@@ -22,7 +22,9 @@ The host defines CMake targets `ps2_reloaded_gs_core` and
 `ps2_reloaded_wgpu_native`, with their prepared includes, definitions and
 dependencies. `PS2_RELOADED_PCSX2_SOURCE` identifies the pinned tree.
 `add_subdirectory` creates static library `ps2_reloaded_gs_wgpu`.
-The host device must enable `Depth32FloatStencil8` and `DualSourceBlending`.
+The host device must enable `Depth32FloatStencil8`, `DualSourceBlending`,
+`TextureFormat16bitNorm` and `TextureAdapterSpecificFormatFeatures`.
+The last two are native wgpu extensions; devices missing them are refused.
 The host keeps `gswgpu::Context` alive until device destruction. It can supply
 adapted shaders to the constructor or embed them at build time.
 
@@ -67,8 +69,10 @@ remain pending.
 TFX goes through five verified stages. Besides interfaces and bindings, the
 preparation normalizes two cases in Naga's GLSL frontend: matrix-column alpha
 access through a temporary vector and the `gl_FragDepth` built-in without a
-redeclaration. Original arithmetic is preserved. Fixtures check AEM and
-fragment depth against independent expectations and original Metal.
+redeclaration. The converter has two stages: split sampler and the same
+depth built-in treatment. Original arithmetic is preserved. Fixtures compare
+six converters, own values/patterns, unwritten borders and a later Z-tested
+draw against independent expectations and original Metal.
 
 Draw submission runs the main and alpha second pass in GS order, sharing
 geometry and textures. Each pass retains its selectors, color mask, depth,
@@ -85,6 +89,14 @@ and arithmetic without an extra conversion. An ordinary linearly filtered
 1/2/3, coordinates, AEM, clamp/wrap and class switching against integer
 expectations and original Metal.
 
+ColorClip uses `RGBA16Unorm`, retaining RGB in the 16-bit integer range and
+normalized 8-bit alpha. The device runs the original init/resolve converters
+and retains the target through the GS `Get/SetColorClipTexture` contract.
+Accumulated bounds, early resolution and recycling follow frontend
+transitions. Clears use floating-point 65535/255 divisors. Own fixtures check
+raw 16-bit words, wrapping, masks, feedback and lifecycle; four deliberate
+defect controls verify these contracts.
+
 `PS2_RELOADED_GS_WGPU_TESTS=ON` adds macOS fixture
 `ps2_reloaded_gs_wgpu_checks`, requiring test-service target
 `ps2_reloaded_gs_test_host`. Arguments, in order: adapted TFX path,
@@ -97,14 +109,20 @@ The fixture uses a private working directory containing `tmp/`, with
 Supervise execution with a finite deadline; callbacks have an internal
 ten-second deadline. `--strict-sw-points` adds the HW/SW differential that
 still fails on 18 pixels and returns a nonzero exit code.
+The default gate materializes the Metal clear before ColorClip conversion,
+preserving initial pixels while avoiding the reference's integer-literal
+divergence. The candidate still exercises its deferred clear and integer
+oracles. `--strict-metal-colclip-clear` retains the unnormalized Metal path
+and fails. [C36: cause and limits](../../docs/en/CONTRIBUTIONS.md#c36--draft-for-pcsx2).
 
 The implementation is partial and rejects missing operations explicitly.
 EXTBUF/YUV and several converters have code but have not received acceptance.
 Comparisons cover a finite Metal/M4 subset. The private GoW II AOT integration
 displayed the menu and opening cinematic through EE frame 9,000 headlessly.
-The load menu displayed the Rhodes Bathhouse save; loading it stopped at
-EE frame 1,354 on an unimplemented color-clipping transition.
-Gameplay, scene fidelity and FPS on this backend remain open.
+The Rhodes Bathhouse save loads through EE 2,400 with character and beam present.
+One RGB frame compared with GS/Metal differs in 40/229,376 pixels (maximum
+5/255), using the same AOT/runtime archives. Gameplay, other scenes and FPS
+on this backend remain open.
 Full bootstrap, presentation, audio, product integration and Windows/Linux
 remain pending. [Component](../../docs/evidence/gs-wgpu-assessment.json) and
 [AOT, GLSL regressions and limits](../../docs/evidence/gs-wgpu-aot.json).

@@ -36,9 +36,11 @@ macOS/Windows/Linux como alvos. O componente experimental já está em
 A [integração AOT sem janela](evidence/gs-wgpu-aot.json) de GoW II já exibe
 o menu e a cinematic inicial até o frame EE 9.000 em 1×. Fontes de
 profundidade preservam os shaders GS por bindings adequados ao formato.
-A próxima operação é a transição de color clipping solicitada no frame EE
-1.354 ao carregar Rhodes Bathhouse. Gameplay, fidelidade de cenas e FPS
-nesse backend continuam abertos.
+ColorClip preserva o target de 16 bits e as transições do GS. Os conversores
+usam a saída de profundidade built-in, sem alterar os cálculos. O save Rhodes
+Bathhouse carrega até EE 2.400, com personagem e feixe presentes. A comparação
+de um frame é próxima, mas não exata. A próxima etapa amplia cenas/comandos
+e integra apresentação/áudio ao host existente; gameplay e FPS continuam abertos.
 Nenhum limite da API wgpu foi estabelecido.
 [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 Os alvos

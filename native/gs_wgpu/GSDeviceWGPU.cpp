@@ -18,6 +18,7 @@ WGPUTextureFormat texture_format(GSTexture::Format format)
     case GSTexture::Format::Color: return WGPUTextureFormat_RGBA8Unorm;
     case GSTexture::Format::ColorHQ: return WGPUTextureFormat_RGB10A2Unorm;
     case GSTexture::Format::ColorHDR: return WGPUTextureFormat_RGBA16Float;
+    case GSTexture::Format::ColorClip: return WGPUTextureFormat_RGBA16Unorm;
     case GSTexture::Format::DepthStencil: return WGPUTextureFormat_Depth32FloatStencil8;
     case GSTexture::Format::DepthColor: return WGPUTextureFormat_R32Float;
     case GSTexture::Format::UNorm8: return WGPUTextureFormat_R8Unorm;
@@ -142,7 +143,8 @@ void GSTextureWGPU::CommitClear()
         depth.stencilClearValue = 0;
         descriptor.depthStencilAttachment = &depth;
     } else {
-        const GSVector4 value = GetClearForFormat();
+        const GSVector4 value = GetFormat() == Format::ColorClip ?
+            GSVector4::rgba32(GetClearColor()) / GSVector4(65535.0f, 65535.0f, 65535.0f, 255.0f) : GetClearForFormat();
         color.view = view;
         color.loadOp = WGPULoadOp_Clear;
         color.storeOp = WGPUStoreOp_Store;
@@ -215,10 +217,14 @@ GSDeviceWGPU::~GSDeviceWGPU()
 bool GSDeviceWGPU::Create(GSVSyncMode mode, bool throttle)
 {
     if (queue) throw std::runtime_error("GSDeviceWGPU already created");
-    if (!wgpuDeviceHasFeature(context.device, WGPUFeatureName_Depth32FloatStencil8))
-        throw std::runtime_error("GSDeviceWGPU requires Depth32FloatStencil8");
-    if (!wgpuDeviceHasFeature(context.device, WGPUFeatureName_DualSourceBlending))
-        throw std::runtime_error("GSDeviceWGPU requires DualSourceBlending");
+    const std::pair<WGPUFeatureName, const char*> required[] = {
+        {WGPUFeatureName_Depth32FloatStencil8, "Depth32FloatStencil8"},
+        {WGPUFeatureName_DualSourceBlending, "DualSourceBlending"},
+        {WGPUFeatureName(WGPUNativeFeature_TextureFormat16bitNorm), "TextureFormat16bitNorm"},
+        {WGPUFeatureName(WGPUNativeFeature_TextureAdapterSpecificFormatFeatures), "TextureAdapterSpecificFormatFeatures"}};
+    for (const auto& [feature, name] : required)
+        if (!wgpuDeviceHasFeature(context.device, feature))
+            throw std::runtime_error(std::string("GSDeviceWGPU requires ") + name);
     if (!GSDevice::Create(mode, throttle) || !AcquireWindow(false)) return false;
     m_name = "GSDeviceWGPU";
     WGPULimits limits = WGPU_LIMITS_INIT;
@@ -291,6 +297,7 @@ void GSDeviceWGPU::Destroy()
     if (!queue) return;
     Flush();
     Wait();
+    if (auto* pending = GetColorClipTexture()) { SetColorClipTexture(nullptr); Recycle(pending); }
     GSDevice::Destroy();
     dummy.reset();
     dummy_depth.reset();
@@ -614,14 +621,34 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
     if (config.destination_alpha != GSHWDrawConfig::DestinationAlphaMode::Off &&
         config.destination_alpha != GSHWDrawConfig::DestinationAlphaMode::Full)
         Unsupported("stencil or primitive DATE");
-    if (config.colclip_mode != GSHWDrawConfig::ColClipMode::NoModify) Unsupported("colclip transition");
     if (config.tex && (config.tex == config.rt || config.tex == config.ds)) Unsupported("undeclared sampled attachment alias");
+    using ClipMode = GSHWDrawConfig::ColClipMode;
+    if (unsigned(config.colclip_mode) > unsigned(ClipMode::EarlyResolve)) Unsupported("colclip mode");
+    auto* original_rt = static_cast<GSTextureWGPU*>(config.rt);
+    auto* previous_clip = static_cast<GSTextureWGPU*>(GetColorClipTexture());
+    const bool early_resolve = previous_clip && config.colclip_mode == ClipMode::EarlyResolve;
+    const bool resolve_after = config.colclip_mode == ClipMode::ResolveOnly || config.colclip_mode == ClipMode::ConvertAndResolve;
+    auto* clip = early_resolve ? nullptr : previous_clip;
+    std::unique_ptr<GSTexture> created_clip;
+    if (early_resolve && !original_rt) throw std::runtime_error("GS colclip resolve without original target");
+    if (config.ps.colclip_hw && !clip) {
+        if (!original_rt) throw std::runtime_error("GS colclip initialization without original target");
+        created_clip.reset(CreateFeedbackTarget(original_rt->GetWidth(), original_rt->GetHeight(), GSTexture::Format::ColorClip, false));
+        clip = static_cast<GSTextureWGPU*>(created_clip.get());
+    }
+    if (clip && resolve_after && !original_rt) throw std::runtime_error("GS colclip resolve without original target");
+    if (clip && original_rt && clip->GetSize() != original_rt->GetSize())
+        throw std::runtime_error("GS colclip target extent mismatch");
+    const bool original_colclip = config.ps.colclip_hw;
+    const ScopedGuard restore_target([&] { config.rt = original_rt; config.ps.colclip_hw = original_colclip; });
+    if (clip) { config.rt = clip; config.ps.colclip_hw = 1; }
+    if (config.tex && config.tex == config.rt) Unsupported("undeclared sampled attachment alias");
     auto* rt = static_cast<GSTextureWGPU*>(config.rt);
     auto* depth = static_cast<GSTextureWGPU*>(config.ds);
     const auto& extent = rt ? *rt : *depth;
     last_target_width = extent.GetWidth(); last_target_height = extent.GetHeight();
     const auto scissor = config.scissor.rintersect(extent.GetRect());
-    if (scissor.rempty()) return;
+    if (scissor.rempty() && !clip && !early_resolve) return;
     if (fixed_expansion && config.nindices > expansion_indices.size())
         throw std::runtime_error("GS fixed expansion exceeds upstream index buffer");
     const u16* index_data = fixed_expansion ? expansion_indices.data() : config.indices;
@@ -652,7 +679,6 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
         if (nonfiltering && pass->ps.tfx != 4 && !pass->ps.depth_fmt && !pass->ps.channel && !pass->ps.tex_is_fb &&
             (pass->sampler.IsMagFilterLinear() || pass->sampler.IsMinFilterLinear() || pass->sampler.IsMipFilterLinear()))
             Unsupported("filtered float32 source");
-        if (pass->ps.colclip_hw) Unsupported("colclip hardware draw");
         if (pass->ps.sw_aniso) Unsupported("software anisotropic filtering");
         if (pass->depth.date || pass->depth.date_one) Unsupported("stencil DATE");
         if (pass->ps.no_color && !depth) continue; // No writable attachment.
@@ -676,6 +702,23 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
     for (unsigned i = 0; i < 2; i++)
         if (passes[i] && !(passes[i]->ps.no_color && !depth)) pass_pipelines[i] = Pipeline(*passes[i]);
 
+    const auto blit_clip = [&](GSTexture* source, GSTexture* target, const GSVector4i& rectangle, ShaderConvert shader) {
+        if (rectangle.rempty()) return;
+        const GSVector4 dr(rectangle);
+        DoStretchRect(source, dr / GSVector4(GSVector4i(source->GetSize()).xyxy()), target, dr, shader, Filter::Nearest);
+    };
+    if (early_resolve) {
+        blit_clip(previous_clip, original_rt, config.colclip_update_area, ShaderConvert::COLCLIP_RESOLVE);
+        SetColorClipTexture(nullptr); Recycle(previous_clip);
+    }
+    if (created_clip) {
+        config.colclip_update_area = config.drawarea;
+        if (original_rt->GetState() == GSTexture::State::Cleared) clip->SetClearColor(original_rt->GetClearColor());
+        else if (original_rt->GetState() == GSTexture::State::Dirty)
+            blit_clip(original_rt, clip, config.colclip_mode == ClipMode::ConvertOnly ? original_rt->GetRect() : config.drawarea,
+                ShaderConvert::COLCLIP_INIT);
+        SetColorClipTexture(created_clip.release());
+    }
     if (rt) rt->CommitClear();
     if (depth) depth->CommitClear();
     auto* sampled = config.tex ? static_cast<GSTextureWGPU*>(config.tex) : dummy.get();
@@ -734,7 +777,7 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
     Validate("GS draw resources");
     for (unsigned pass_index = 0; pass_index < (alpha ? 2u : 1u); pass_index++) {
         const auto& pass_config = *passes[pass_index];
-        if (pass_config.ps.no_color && !depth) continue;
+        if (scissor.rempty() || (pass_config.ps.no_color && !depth)) continue;
         const auto pipeline = pass_pipelines[pass_index];
         const auto ps = ps_buffers[pass_index];
         auto draw = [&](u32 first, u32 count) {
@@ -825,6 +868,14 @@ void GSDeviceWGPU::RenderHW(GSHWDrawConfig& config)
             }
         } else draw(0, pass_config.nindices);
     }
+    if (clip) {
+        config.colclip_update_area = config.colclip_update_area.runion(config.drawarea);
+        if (resolve_after) {
+            blit_clip(clip, original_rt, config.colclip_update_area, ShaderConvert::COLCLIP_RESOLVE);
+            SetColorClipTexture(nullptr); Recycle(clip);
+        }
+    }
+    config.colclip_mode = ClipMode::NoModify;
 }
 
 void GSDeviceWGPU::DoStretchRect(GSTexture* source, const GSVector4& source_rectangle,
@@ -841,6 +892,8 @@ void GSDeviceWGPU::DoStretchRect(GSTexture* source, const GSVector4& source_rect
     case ShaderConvert::COPY:
     case ShaderConvert::RTA_CORRECTION:
     case ShaderConvert::RTA_DECORRECTION:
+    case ShaderConvert::COLCLIP_INIT:
+    case ShaderConvert::COLCLIP_RESOLVE:
     case ShaderConvert::TRANSPARENCY_FILTER:
     case ShaderConvert::RGB5A1_TO_16_BITS:
     case ShaderConvert::DEPTH_COPY:

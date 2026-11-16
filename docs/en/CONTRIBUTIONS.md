@@ -215,8 +215,35 @@ layout/cache/sampler controls verify the distinction. The cache control
 causes a fatal wgpu-native submission-validation rejection, caught by a
 private signal guard.
 
+ColorClip retains its RGBA16Unorm target through GS ownership, preserving
+initialization, accumulated bounds, early resolution and recycling. RGB uses
+16-bit integer units; alpha keeps its 8-bit scale. Word/pixel oracles,
+lifecycle cases and four private mutations verify transitions. The
+`gl_FragDepth` normalization also covers all six DepthOutput converters:
+the redeclaration left Z=0.5 and hid later geometry. The fixture checks depth
+and subsequent visibility. A real GoW II load restores Kratos and the beam;
+one frame is close, not identical, to Metal.
+
 Status: **needs game and upstream-backend verification**. The synthetic Metal
 gate passes; the strict HW/SW point differential retains 18 differences.
 This does not establish a PS2 hardware defect or approve a patch for all
 backends. [Code/provenance](../../native/gs_wgpu/README.en.md) and
 [controls and limits](../evidence/gs-wgpu-assessment.json). Nothing sent externally.
+
+## C36 — Draft for PCSX2
+
+Target: ColorClip clear in the [pinned GS/Metal revision](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm#L2433).
+`GSVector4::cxpr(65535, 65535, 65535, 255)` selects the integer overload:
+its bits are interpreted as floating-point divisors. A nonzero clear saturates
+instead of retaining RGB/65535 and alpha/255. Proposal: use float literals.
+
+Own reproduction at 1×/2×/4× covers initially Cleared targets, RGBA16 words
+and pixels after init/draw/resolve. The strict Metal control reports 166,782
+differences. In the default gate, materializing the original clear before
+conversion retains the same input image; the candidate still exercises its
+deferred clear and independent integer expectations. The reference checkout
+was not edited. [Receipts and limits](../evidence/gs-wgpu-aot.json).
+
+Status: **needs game verification**. The cause is isolated in the fixture;
+its specific effect in a game is not isolated. This finding does not explain
+the geometry hidden by the depth built-in issue. Nothing sent externally.
