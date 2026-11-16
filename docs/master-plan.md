@@ -38,9 +38,11 @@ um subconjunto do GS e não equivale ao backend
 Metal completo. Aceitar 2×, ampliar cenas e validar transições precede novas
 medições em 4×. Os runners vigentes são preservados até o aceite técnico.
 Nenhum limite da API wgpu foi estabelecido. C37 porta o ajuste de profundidade
-Apple já usado pelo Metal e amplia os replays em 2× aos dois jogos, com
-comandos GS iguais ao controle. As diferenças de pixels restantes e o
-aceite de janela/áudio continuam abertos. [Evidência](evidence/gs-wgpu-apple-depth.json).
+Apple do Metal; C38 explicita os limites das leituras inteiras de textura.
+Os replays em 2× dos dois jogos mantêm comandos GS iguais ao controle.
+Nos três frames comparados de GoW I, o delta máximo cai de 62 para 1 por
+canal; GoW II preserva os frames anteriores. Demais cenas e o aceite de
+janela/áudio continuam abertos. [Evidência atual](evidence/gs-wgpu-integer-loads.json).
 [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 Os alvos
 no Apple M4 são 2×/4× a 60 FPS e 8× próximo de 50 FPS no trecho de referência;

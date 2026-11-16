@@ -4,7 +4,7 @@
   "source_url": "https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
   "embedded_header": {
     "file": "gs_wgpu_resources.h",
-    "output_sha256": "7b885b6d8026f71fb8e019a4ad1a9eb31bb98eeafbbe7ebb96c99b3c29d83733",
+    "output_sha256": "4c803091266aa42ee3e57857669c93549a727be3a51e9f099220b769864734c8",
     "format": 1,
     "change": "Embed the four audited GLSL outputs as unchanged C++ raw strings."
   },
@@ -48,6 +48,11 @@
           "input_sha256": "e0fd7cf5c35ab0914ed25868567a340d74ad99d6b43caf799cf16ca63a506c83",
           "output_sha256": "9781ec217f156b5a6de6db70f709822875b2c44a7b8b9178f3028c1d71406e78",
           "change": "Conditionally add the pinned Apple/Metal depth bias at both integer-to-float VS/load_vertex conversions, before AA1 extrapolation; subtract it in the fragment before Z floor. The same device define controls both stages."
+        },
+        {
+          "input_sha256": "9781ec217f156b5a6de6db70f709822875b2c44a7b8b9178f3028c1d71406e78",
+          "output_sha256": "da4321ed9cbec509544718b87cf141d71df45d98ae6d0a1f10e1021696a612f9",
+          "change": "Map four integer Texture loads through per-axis lower saturation and an explicit upper-extent check returning zero, matching observed Metal unsigned-coordinate reads. Keep framebuffer-fetch branches and filtered sampling unchanged."
         }
       ],
       "upstream_shader_arithmetic_changed": true,
@@ -55,9 +60,10 @@
         "Invert final clip-space Y for WebGPU.",
         "Center expanded point quads on the upstream native point position.",
         "Omit point-size output only for one-pixel native points. Wider points use VS expansion.",
-        "On Apple Metal, add 2^-32 at vertex loading before any expansion, subtract it from fragment Z before flooring, and force shader depth for depth-tested/writing draws, matching the pinned Metal backend operation order."
+        "On Apple Metal, add 2^-32 at vertex loading before any expansion, subtract it from fragment Z before flooring, and force shader depth for depth-tested/writing draws, matching the pinned Metal backend operation order.",
+        "Integer Texture loads saturate negative axes to zero, then return a zero vector at/past the actual level-zero upper extent. This preserves observed Metal unsigned-coordinate reads without relying on WebGPU redirection."
       ],
-      "arithmetic_change_scope": "Only the conditional intermediate clip/fragment depth pair from the original Apple Metal workaround; guest logic and GS color arithmetic unchanged."
+      "arithmetic_change_scope": "Conditional intermediate clip/fragment depth pair from original Metal plus integer image-read address mapping at the API boundary; guest logic and GS color formulas unchanged."
     },
     "convert": {
       "source": "bin/resources/shaders/vulkan/convert.glsl",

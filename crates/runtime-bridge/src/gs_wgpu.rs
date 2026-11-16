@@ -172,6 +172,44 @@ fn apple_shader_depth(source: &str) -> Result<String> {
     )
 }
 
+fn integer_texture_loads(source: &str) -> Result<String> {
+    let mut output = source.to_owned();
+    // Match Metal's unsigned-coordinate lower saturation, then explicitly
+    // return zero past the upper extent instead of WebGPU's redirection.
+    for (before, after) in [
+        (
+            "return texelFetch(Texture, ivec2(uv), 0);",
+            "return ps2_load_texel(ivec2(uv));",
+        ),
+        (
+            "vec4 col = texelFetch(Texture, xy, 0);",
+            "vec4 col = ps2_load_texel(xy);",
+        ),
+        (
+            "return texelFetch(Texture, xy, 0);",
+            "return ps2_load_texel(xy);",
+        ),
+        (
+            "return texelFetch(Texture, uv, 0);",
+            "return ps2_load_texel(uv);",
+        ),
+    ] {
+        output = replace_once(&output, before, after)?;
+    }
+    replace_once(
+        &output,
+        "vec4 sample_c(vec2 uv)",
+        "vec4 ps2_load_texel(ivec2 xy)\n\
+         {\n\
+         \txy = max(xy, ivec2(0));\n\
+         \tif (any(greaterThanEqual(xy, textureSize(Texture, 0))))\n\
+         \t\treturn vec4(0.0f);\n\
+         \treturn texelFetch(Texture, xy, 0);\n\
+         }\n\n\
+         vec4 sample_c(vec2 uv)",
+    )
+}
+
 fn read_shader(source: &Path, name: &str) -> Result<String> {
     let path = source.join(name);
     let mut bytes = Vec::new();
@@ -189,7 +227,7 @@ fn read_shader(source: &Path, name: &str) -> Result<String> {
 fn plan(source: &Path, provenance: &Provenance) -> Result<Vec<(String, String)>> {
     let shaders = &provenance.shader_resources;
     ensure!(
-        shaders.tfx.stages.len() == 6,
+        shaders.tfx.stages.len() == 7,
         "Unknown TFX adaptation chain"
     );
     let original = read_shader(source, &shaders.tfx.source)?;
@@ -212,6 +250,7 @@ fn plan(source: &Path, provenance: &Provenance) -> Result<Vec<(String, String)>>
     let tfx = checked_step(&tfx, &shaders.tfx.stages[3], lower_aem_columns)?;
     let tfx = checked_step(&tfx, &shaders.tfx.stages[4], use_depth_builtin)?;
     let tfx = checked_step(&tfx, &shaders.tfx.stages[5], apple_shader_depth)?;
+    let tfx = checked_step(&tfx, &shaders.tfx.stages[6], integer_texture_loads)?;
     let mut files = vec![("tfx-wgpu.glsl".into(), tfx)];
     ensure!(
         shaders.convert.stages.len() == 2,

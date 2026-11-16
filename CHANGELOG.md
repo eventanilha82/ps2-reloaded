@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Leituras inteiras no GS/wgpu (C38):** saturação inferior por eixo e
+  retorno zero no limite superior real da imagem. Quatro pontos de leitura
+  adaptados com hashes; filtragem e framebuffer fetch mantêm seus caminhos.
+  Oráculos próprios/Metal cobrem regiões, canais e fontes de cor/depth/R32F.
 - **Profundidade Apple no GS/wgpu (C37):** reutiliza o ajuste do Metal do
   PCSX2, com bias antes da expansão AA1 e compensação antes do floor.
   Seleção pela identidade do adapter; GLSL preparado com hashes. GoW I/II

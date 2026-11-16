@@ -274,3 +274,20 @@ disabled exactly reproduces the defective GoW I menu frame.
 Status: finite M4 comparison; remaining scenes, focused fluency/audio and
 other systems stay open. No upstream submission.
 [Receipts, provenance and remaining differences](../evidence/gs-wgpu-apple-depth.json).
+
+## C38 — Integer-load addresses in GS/wgpu
+
+Target: interface adaptation of reused Vulkan TFX for wgpu. Metal's shader
+converts coordinates to unsigned types and uses integer reads; compared
+paths saturate negative axes and return zero beyond the upper extent.
+WebGPU robustness permits redirecting an invalid address to an in-bounds
+texel. C38 makes that rule explicit after wrap/region handling, with one
+helper shared by four `Texture` load sites. Framebuffer fetch, filtered
+samplers and GS decodes retain their paths.
+
+Own fixtures cover upper extents, maximum 12.4 UV, distinct row/column
+patterns, region/channel paths, depth/R32F and framebuffer-fetch bypass at
+1×/2×/4×. Per-callsite and lower-policy controls retain separate results.
+Finite equivalence does not certify extreme casts, every scene, FPS/audio
+or other platforms. [Receipts and limits](../evidence/gs-wgpu-integer-loads.json).
+No upstream submission.

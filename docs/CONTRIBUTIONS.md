@@ -281,3 +281,20 @@ workaround desativado reproduz exatamente o frame defeituoso do menu GoW I.
 Estado: comparação finita em M4; fidelidade das demais cenas, fluidez/áudio
 com foco e outros sistemas permanecem abertos. Não há envio upstream.
 [Receipts, proveniência e diferenças restantes](evidence/gs-wgpu-apple-depth.json).
+
+## C38 — Endereços de leitura inteira no GS/wgpu
+
+Destino: adaptação de interface do TFX Vulkan reutilizado para wgpu.
+O shader Metal converte coordenadas para tipos sem sinal e usa leituras
+inteiras; os caminhos comparados saturam eixos negativos e devolvem zero
+além do limite superior. A robustez WebGPU permite redirecionar um endereço
+inválido para um texel válido. C38 explicita a regra depois de wrap/região,
+com um helper compartilhado por quatro pontos de leitura de `Texture`.
+Os ramos de framebuffer fetch, samplers filtrados e decodes GS são mantidos.
+
+Fixture própria cobre limites, UV 12.4 máximo, padrões distintos por eixo,
+região/canais, depth/R32F e bypass de framebuffer fetch em 1×/2×/4×.
+Controles por ponto de leitura e por política inferior mantêm seus resultados
+separados. A equivalência finita não certifica casts extremos, todas as cenas,
+FPS/áudio ou outras plataformas. [Receipts e limites](evidence/gs-wgpu-integer-loads.json).
+Nenhum envio upstream.

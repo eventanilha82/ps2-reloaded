@@ -45,15 +45,16 @@ The candidate's 2× frames retain their pixels after optimization, but are not
 identical to Metal. This does not accept other scenes, campaigns, extended
 AV sync or other platforms. [Contracts, comparison and limits](../evidence/gs-wgpu-host.json).
 
-C37 reuses Metal's Apple GPU depth workaround. The experimental versioned
-library completed own GoW I (3,000 frames) and II (2,700) loads at
-2×/1024×896. GS-command/register digests agree with native Metal.
-FIFO returns were not exercised in these replays.
-The GoW I menu matches exactly; its gameplay retains pixel differences
-(maximum channel delta 62). GoW II's final two frames retain 58 differences
-of at most one channel unit. This extends integration evidence without
-accepting complete fidelity, windowed audio or FPS.
-[Origin, results and limits](../evidence/gs-wgpu-apple-depth.json).
+C37 reuses Metal's Apple depth workaround; C38 makes integer texture-load
+boundaries explicit. The experimental library completed own GoW I (3,000
+frames) and II (2,700) replays at 2×/1024×896. GS-command/register digests
+agree with native Metal; FIFO returns were not exercised. Across GoW I's
+three compared frames, the menu is identical and the other two have a
+maximum channel delta of 1, down from 62 before C38. GoW II's three frames
+are preserved: the first differs by up to 3 channel units; the others retain
+58 pixels with a maximum delta of 1. This finite coverage does not accept
+complete fidelity, windowed audio or FPS.
+[Current results and limits](../evidence/gs-wgpu-integer-loads.json).
 
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
