@@ -3,7 +3,7 @@
   "date": "2026-11-16",
   "host": "macOS ARM64 / Apple M4",
   "baseline_main": "d28f6fd70ef3cea1c8b2da62157b0b6241b42ba1",
-  "status": "Experimental resource reuse; synthetic/device/session and finite per-game regressions passed. No new focused FPS/audio acceptance.",
+  "status": "Experimental resource reuse; synthetic/device/session and finite per-game regressions passed. Focused2x is subjectively improved but retains stutter/audio issues and is not accepted.",
   "mechanism": {
     "samplers": "Bounded64 cache for emitted filters/wrap/LOD. Undefined aliases pinned Nearest/Clamp defaults; unknown descriptor domains use ordinary creation. Separate cache/caller references; clear is safe with pending commands.",
     "feedback": "Existing GS CreateTexture/FetchSurface/Recycle pool with prefer_reuse. Owner-capturing deleter; full copies and RT/DS barriers preserve order before scratch overwrite.",
@@ -447,11 +447,51 @@
       "no new focused FPS/GPUtime/audio acceptance"
     ]
   },
-  "latest_attended_2x": "Prior source runner was rejected by the owner for stutter/choppy audio, with23 underruns. New source runner awaits a readiness reply; no new window opened without consent.",
+  "latest_attended_2x": "Current source runner: best version so far per owner, still stutter/audio issues. All78 host samples were focused;21 audio underruns over4500frames. No sustained2x acceptance.",
   "limits": [
     "Resource-count reduction does not establish a frame-time improvement or an API resolution/performance limit.",
     "Synthetic1x/2x/4x is separate from the finite2x game samples; no new real-game4x run.",
     "General snapshot/upscaled-target history, broader GS features/scenes, audio/cadence and default product adoption remain open.",
     "Physical replacement-controller, complete campaigns, paid Apple Developer identity and actual Windows/Linux game execution retain separate acceptance."
-  ]
+  ],
+  "focused_2x_receipt": {
+    "date": "2026-11-16",
+    "source_main": "2783fd790586c1c209bcdb04e0ecbd0c645325f3",
+    "game": "gow2",
+    "scale": 2,
+    "source_runner_sha256": "ca3c85d6b0c23ade783a4f3fd0af56458ae94a784770b97bbce28c0b9f2f5679",
+    "launched_runner_sha256": "db19d9028feb517fbb1596b509b3ce4d41e82bde745473f82460d6586145d784",
+    "local_signing": "Copied source executable, ad-hoc signed; local development only, not distribution notarization.",
+    "log_sha256": "b21b19c674785baeff6674bb4b050badda45da88aff844c13563bef169c6d368",
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "frames": 4500,
+    "frame_limit_reached": true,
+    "owner_teardown_confirmed": true,
+    "pcm_fully_drained": true,
+    "GS_errors": false,
+    "normal_card_unchanged": true,
+    "outer_return_marker": false,
+    "stop_contract": "Finite SDL window path exits after owner teardown and PCM drain; no outer-return marker. Exit0 alone is not acceptance.",
+    "focus_samples": {
+      "samples": 78,
+      "focused": 78,
+      "unfocused": 0
+    },
+    "audio_output": {
+      "written": 3597152,
+      "consumed": 3597152,
+      "callbacks": 3694,
+      "underruns": 21,
+      "concealed_frames": 185120,
+      "refill_callbacks": 168,
+      "write_stalls": 0,
+      "peak_frames": 4608,
+      "queued_frames": 0
+    },
+    "frame_capture": false,
+    "owner_assessment": "Best version so far, still stutter/audio flaws. Not clean2x acceptance.",
+    "scope": "Single attended4500frame run includes loading/menu/gameplay. Audio counters cover the entire run and do not locate individual audible faults. Focus is sampled, not continuous. No new4x game run or complete-campaign/platform acceptance."
+  }
 }

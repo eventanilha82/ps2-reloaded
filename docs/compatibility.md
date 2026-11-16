@@ -32,10 +32,12 @@ comprova GoW I ou outras plataformas. [Evidência](evidence/gs-aot-proof.json).
 
 **GS + wgpu experimental:** o componente reutiliza o GS do PCSX2 e já
 apresenta GoW II pelo host SDL/áudio existente em 1×/2×/4×. O controle GS/Metal
-em 2× foi observado como fluido. Com passes persistentes, o caminho wgpu
-terminou uma coleta de 2.700 frames sem faltas de áudio; como a janela ficou
-sem foco, fluidez e escuta permanecem sem aceite. A prioridade é aceitar 2× antes de novas medições
-em 4×. A matriz dos runners vigentes permanece preservada.
+em 2× foi observado como fluido. A avaliação atual do caminho wgpu em 2×
+foi considerada a melhor versão até agora, mas ainda apresentou travadas ou
+falhas de áudio: 21 faltas em 4.500 frames, com foco nas 78 amostras do host.
+Os contadores abrangem carregamento, menus e gameplay. O aceite sustentado
+de 2× precede novas medições em 4×. A matriz dos runners vigentes permanece
+preservada. [Avaliação e limites](evidence/gs-resource-reuse.json).
 
 As fixtures de apresentação, uploads, blending, AA1, PCRTC e profundidade
 passam no conjunto finito; o teste estrito de pontos HW/SW mantém 18 diferenças.
