@@ -26,21 +26,17 @@ caminho final em 1×/2×/3×/4K; M7 por pacotes testados, assinatura/notarizaç�
 macOS e execução própria em Linux/Windows. Acesso, hardware ou credenciais
 ausentes mantêm o critério correspondente pendente.
 
-A prioridade atual é avaliar a arquitetura gráfica da M6 antes de novas
-otimizações pontuais do compute. A alternativa em estudo reutiliza o GS por
-hardware do PCSX2 e preserva a execução AOT do PS2 Web Recomp. O protótipo de
-GoW II já executou gameplay em 2×/4×; aceite técnico pendente. A direção
-priorizada é GS + wgpu sobre o host de janela/áudio existente, preservando
-macOS/Windows/Linux como alvos. O componente experimental já está em
-`native/gs_wgpu`; sua adoção exige integração e medições nos jogos.
-A [integração AOT sem janela](evidence/gs-wgpu-aot.json) de GoW II já exibe
-o menu e a cinematic inicial até o frame EE 9.000 em 1×. Fontes de
-profundidade preservam os shaders GS por bindings adequados ao formato.
-ColorClip preserva o target de 16 bits e as transições do GS. Os conversores
-usam a saída de profundidade built-in, sem alterar os cálculos. O save Rhodes
-Bathhouse carrega até EE 2.400, com personagem e feixe presentes. A comparação
-de um frame é próxima, mas não exata. A próxima etapa amplia cenas/comandos
-e integra apresentação/áudio ao host existente; gameplay e FPS continuam abertos.
+A prioridade M6 é estabilizar o GS + wgpu em **2×**, comparado ao GS/Metal
+no mesmo Mac, AOT e host SDL/áudio. O frontend, cache, seletores e shaders
+continuam no GS do PCSX2; a execução EE/VU permanece no PS2 Web Recomp.
+A apresentação usa targets emprestados pelo host, e uploads agrupados
+preservam faixas de vértices, índices e constantes até a submissão.
+Passes HW compatíveis reutilizam o encoder, encerrado antes de cópias,
+clears e trocas de RT/DS. O componente passa nas fixtures; a última coleta
+2× terminou sem faltas de áudio, mas sem foco ou aceite humano. A prova usa
+um subconjunto do GS e não equivale ao backend
+Metal completo. Aceitar 2×, ampliar cenas e validar transições precede novas
+medições em 4×. Os runners vigentes são preservados até o aceite técnico.
 Nenhum limite da API wgpu foi estabelecido.
 [Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 Os alvos

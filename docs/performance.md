@@ -85,6 +85,50 @@ A próxima etapa é a [avaliação do backend gráfico](architecture.md#backend-
 antes de novas otimizações pontuais do compute. Os resultados não certificam
 um teto do algoritmo nem uma limitação do hardware.
 
+## GS reutilizado sobre wgpu
+
+A comparação inicial em 2× usa GoW II/Rhodes Bathhouse no mesmo Apple M4,
+AOT/runtime e host SDL/áudio, com 1024×896 internos e saída FIFO 1920×1440.
+Os intervalos abaixo têm cerca de um segundo, entre os frames 1.500–2.600,
+com foco confirmado. FPS mede a cadência concluída da fila do host; o tempo
+GPU não foi medido. CPU usa 100% por núcleo.
+
+| Caminho | Intervalos | FPS ponderado | CPU média | Faltas de PCM no trecho |
+|---|---:|---:|---:|---:|
+| GS/Metal direto | 19 | 59,77 | 77% | 0 |
+| GS/wgpu antes dos caches de upload | 10 | 57,55 | 190% | 4 |
+| GS/wgpu com uploads agrupados, cache e submissão combinada | 19 | 59,60 | 179% | 1 |
+
+Essas coletas precedem o reaproveitamento de passes gráficos. São indicativas,
+em processos distintos: os fluxos GS em janela não são idênticos e não
+constituem um benchmark estatístico. O usuário aprovou o trecho Metal;
+não acompanhou a versão wgpu da tabela. As sessões completas tiveram duas
+faltas no Metal e quatro nessa versão wgpu.
+
+Na versão com passes persistentes, a coleta de 2.700 frames terminou com
+zero faltas de áudio, zero amostras ocultadas e nenhum erro de superfície.
+Foram 91.653 passes para 218.871 desenhos. A janela ficou sem foco; essa
+coleta não certifica fluidez interativa nem substitui a escuta do usuário.
+As sondas de tempo por desenho estavam desativadas, portanto o ganho não
+pode ser atribuído somente à reutilização de passes. **O aceite de 2× segue
+pendente; 4× aguarda esse fechamento.**
+
+O device reduz a criação de buffers de destino e as chamadas de staging:
+no replay sem janela, 1.074.562 uploads usam dois buffers e 5.201 chamadas de
+escrita. A cópia e a alocação interna do driver continuam existindo. O staging
+agrupado ocorre na submissão; tempos de fases isoladas não representam o
+custo total. FIX permanece dinâmico, e módulos VS/PS são reutilizados entre
+pipelines. Desenho e apresentação compartilham uma submissão normal.
+Passes HW permanecem abertos enquanto os attachments de cor e profundidade
+coincidem; cópias, clears e comandos utilitários encerram o passe antes de
+continuar. Isso reduz a criação de encoders nativos preservando as barreiras.
+
+Os três frames 2× do candidato conservaram os pixels após essas mudanças.
+A comparação com Metal mantém pequenas diferenças, além de divergências
+conhecidas nos controles estritos. Aquecer um conjunto finito de seletores
+retira compilações observadas da partida; não cobre cenas futuras nem entrega
+um cache persistente de binários GPU. [Método, hashes e limites](evidence/gs-wgpu-host.json).
+
 ## Resolução
 
 Escala interna multiplica o raster do GS; tamanho de janela e HiDPI tratam

@@ -236,6 +236,15 @@ sintético contra Metal passa; o diferencial estrito de pontos HW/SW mantém
 um patch para todos os backends. [Código/proveniência](../native/gs_wgpu/README.md)
 e [controles e limites](evidence/gs-wgpu-assessment.json). Nenhum envio externo.
 
+O contrato de apresentação empresta targets do host e mantém GS→COPY na
+mesma submissão; os caminhos de skip ainda submetem trabalho GS. Uploads usam
+páginas alinhadas, staging agrupado e faixas distintas até o enqueue. FIX é
+estado dinâmico e não integra a identidade do pipeline; módulos VS/PS são
+reutilizados por seletor. Passes HW compatíveis mantêm o encoder aberto;
+cópias, clears e trocas de RT/DS encerram o passe, preservando a ordem e o
+conteúdo de profundidade. São adaptações do device, preservando shaders,
+clocks e lógica guest. [Controles e limites de integração](evidence/gs-wgpu-host.json).
+
 ## C36 — Rascunho para PCSX2
 
 Destino: clear ColorClip do [GS/Metal na revisão fixada](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm#L2433).

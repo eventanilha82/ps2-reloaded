@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- **Experimental GS/wgpu host:** COPY presentation to a borrowed host target,
+  one draw/present submission and GS progress on skips. Batched uploads use
+  reusable pages; dynamic FIX stays out of pipeline identity and VS/PS modules
+  are cached; compatible HW passes are reused. Pixel, depth, ordering and
+  lifecycle fixtures; 2× cadence/audio remain
+  under assessment against native GS/Metal.
 - **Processes:** SIGINT and SIGTERM share supervised cancellation.
 - **Experimental GS:** `native/gs_wgpu` reuses PCSX2 GS over wgpu graphics
   pipelines, with AA1/depth, PCRTC and interlace compared to Metal. Code,
@@ -19,7 +25,7 @@
   bounds; converters also use the fragment-depth built-in. Private GoW II
   AOT loads Rhodes Bathhouse with character/beam present. Own oracles,
   Metal comparison and separate strict controls; product integration,
-  gameplay, presentation and FPS remain pending.
+  complete gameplay, audio/cadence acceptance and sustained FPS remain pending.
 - **Rendered-source filtering:** field provenance selects the physical source
   grid for eligible upscaled bilinear samples. Feedback and native paths
   retain existing sampling; v7 states persist classification and read v6.

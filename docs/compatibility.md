@@ -30,17 +30,20 @@ alternar janelas e o desempenho da correção ainda impedem o aceite técnico.
 Esse protótipo privado não altera a matriz do caminho vigente wgpu nem
 comprova GoW I ou outras plataformas. [Evidência](evidence/gs-aot-proof.json).
 
-**GS + wgpu experimental:** o [componente](../native/gs_wgpu/README.md) passou
-no gate sintético contra Metal em 1×/2×/4×, incluindo AA1 e PCRTC/entrelaçamento.
-O teste estrito HW/SW de pontos fracionários mantém 18 diferenças e exit não
-zero. ColorClip tem expectativas inteiras próprias; a referência Metal usa
-clear materializado devido à divergência documentada em C36. O controle Metal
-sem essa normalização continua reprovado. A integração AOT privada de GoW II
-exibiu menu/cinematic e carregou Rhodes Bathhouse até EE 2.400 em 1×, sem janela.
-Personagem e feixe estão presentes; um frame RGB comparado ao GS/Metal difere
-em 40 de 229.376 pixels, com delta máximo 5/255. Isso não homologa gameplay,
-demais cenas, áudio, apresentação ou FPS; a matriz acima é preservada.
-[Componente](evidence/gs-wgpu-assessment.json) e [AOT](evidence/gs-wgpu-aot.json).
+**GS + wgpu experimental:** o componente reutiliza o GS do PCSX2 e já
+apresenta GoW II pelo host SDL/áudio existente em 1×/2×/4×. O controle GS/Metal
+em 2× foi observado como fluido. Com passes persistentes, o caminho wgpu
+terminou uma coleta de 2.700 frames sem faltas de áudio; como a janela ficou
+sem foco, fluidez e escuta permanecem sem aceite. A prioridade é aceitar 2× antes de novas medições
+em 4×. A matriz dos runners vigentes permanece preservada.
+
+As fixtures de apresentação, uploads, blending, AA1, PCRTC e profundidade
+passam no conjunto finito; o teste estrito de pontos HW/SW mantém 18 diferenças.
+O clear Metal de ColorClip é materializado no gate padrão devido a C36; seu
+controle sem normalização mantém falhas. Os frames 2× do candidato mantêm os
+pixels após as otimizações, mas não são idênticos ao Metal. Isso não homologa
+demais cenas, campanha, AV sync prolongado, GoW I ou outras plataformas.
+[Contratos, comparação e limites](evidence/gs-wgpu-host.json).
 
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com

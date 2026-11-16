@@ -26,6 +26,27 @@ struct ScopeError
     std::string message;
 };
 
+struct PresentTarget
+{
+    WGPUTexture texture = nullptr;
+    WGPUTextureView view = nullptr;
+    WGPUTextureFormat format = WGPUTextureFormat_Undefined;
+    uint32_t width = 0, height = 0;
+};
+
+// The existing host owns the surface and its acquisition/recovery policy.
+// All calls run on the GS thread. A nonempty target is borrowed until finish;
+// Both handles null means a skipped acquisition and requires no finish call.
+// Partial targets are invalid leases and are discarded with finish(false).
+class Presentation
+{
+public:
+    virtual ~Presentation() = default;
+    virtual bool has_surface() const noexcept = 0;
+    virtual PresentTarget acquire() = 0;
+    virtual void finish(bool present) noexcept = 0;
+};
+
 // Retains handles supplied by the existing host. Owns no adapter, surface,
 // window, event loop, or audio device. Use from the GS submission thread.
 class Context final
@@ -79,5 +100,6 @@ public:
 
     WGPUInstance const instance;
     WGPUDevice const device;
+    Presentation* presentation = nullptr; // Host-owned; outlives the GS device.
 };
 }

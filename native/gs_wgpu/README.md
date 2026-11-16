@@ -11,7 +11,7 @@ dos jogos ainda usam o renderer do PS2 Web Recomp.
 | Arquivo | Responsabilidade |
 |---|---|
 | `GSDeviceWGPU.h/.cpp` | Texturas, uploads, cópias, downloads, pipelines e submissão dos desenhos GS |
-| `GSDeviceWGPUDisplay.cpp` | Composição PCRTC e entrelaçamento com shaders do GS |
+| `GSDeviceWGPUDisplay.cpp` | Composição PCRTC, entrelaçamento e cópia para o target do host com shaders do GS |
 | `GSDeviceWGPUEmbedded.cpp` | Construtor opt-in com os quatro shaders embutidos no executável |
 | `Context.h` | Retém os handles de instance/device fornecidos pelo host; não cria adapter, janela, superfície ou áudio |
 | `selector_macros.inc` | Mapeamento dos seletores GS para as variantes do shader Vulkan reutilizado |
@@ -28,6 +28,40 @@ O device do host precisa habilitar `Depth32FloatStencil8`,
 do wgpu; o componente recusa devices sem essas capacidades.
 O host mantém `gswgpu::Context` vivo até destruir o device.
 Pode fornecer os shaders adaptados ao construtor ou embuti-los no build.
+
+Para apresentar, o host fornece `Context::presentation`, que implementa
+`has_surface`, `acquire` e `finish`. Esse objeto também vive até a destruição
+do device, e seus callbacks executam no proprietário do GS. O host conserva
+a superfície, a janela e os handles de cada target; o GS recebe um empréstimo
+com textura, view, formato e dimensões. Uma aquisição vazia é pulada;
+um empréstimo parcial ou inválido é devolvido com `finish(false)`.
+
+Em uma apresentação normal, comandos GS e `PresentRect(COPY)` compartilham
+um encoder; `EndPresent` submete antes de `finish(true)`. A área do host é
+limpa para preto, em `RGBA8Unorm`/`BGRA8Unorm`, com sampler point ou bilinear.
+Skip explícito, ausência de superfície e aquisição vazia ainda submetem os
+comandos GS pendentes. A destruição devolve qualquer empréstimo ativo antes
+de liberar o device. O shader COPY é reutilizado; filtros adicionais e UI
+própria do GS continuam fora do escopo.
+Fixtures sintéticas verificam pixels e submissão por leitura externa ao GS,
+além de skips, targets parciais, chamadas repetidas e cancelamento.
+
+`UploadStream.h` mantém páginas de 1 MiB e faixas alinhadas aos limites de
+uniform/storage buffers do device. Vértices, índices e constantes ocupam
+faixas distintas durante uma submissão. A cópia CPU acontece na alocação;
+`submit` agrupa o staging por página antes de enfileirar os comandos e só
+então recicla os offsets. A ordem da fila protege submissões anteriores,
+sem espera adicional pela GPU. Downloads e scratch de cópia permanecem
+separados. A fixture verifica crescimento, padding e reutilização entre
+submissões sem espera no CPU, além dos pixels/AREF dos testes GS.
+
+Passes de desenho HW são reutilizados enquanto os attachments de cor e
+profundidade coincidem. O device retém as views até encerrar o passe;
+cópias, clears, utilitários, downloads e submissões encerram o passe antes
+de continuar. Cada desenho reaplica seus bindings e estado dinâmico. As
+fixtures conferem a ordem de cópia e os pixels/Z após trocas de RT/DS.
+FIX fica fora da chave imutável de blending; módulos VS/PS são reutilizados
+por seletor, conservando toda a chave do pixel shader.
 
 A preparação de recursos é uma ferramenta de desenvolvimento Rust:
 
@@ -75,11 +109,17 @@ e o mesmo tratamento do built-in de profundidade. A aritmética é preservada.
 Fixtures comparam seis conversores, valores/padrões próprios, bordas e um
 desenho posterior com teste Z contra expectativas independentes e Metal.
 
+A identidade do pipeline inclui estado imutável do descriptor; a constante
+FIX continua no estado dinâmico de blending de cada desenho. Módulos VS/PS
+são retidos por seletor e reutilizados entre pipelines, como no backend Metal.
+A fixture varia FIX em 129 valores, verifica os pixels e distingue três
+operações de blending com os mesmos módulos.
+
 O desenho executa a passagem principal e a segunda passagem de alfa na ordem
 do GS, compartilhando geometria e texturas. Cada passagem conserva seletores,
 máscara de cor, profundidade, referência de alfa e barreiras próprias. Buffers
-de constantes separados impedem que o segundo AREF substitua o primeiro antes
-da submissão. Cópias de feedback acompanham as escritas entre passagens e grupos.
+com faixas de upload distintas impedem que o segundo AREF substitua o primeiro
+antes da submissão. Cópias de feedback acompanham as escritas entre passagens e grupos.
 Uma passagem `no_color` usa somente o attachment de profundidade. Quando
 também não há DS, nenhum desenho é emitido.
 
@@ -120,14 +160,16 @@ retorna falha. [C36: causa e limite](../../docs/CONTRIBUTIONS.md#c36--rascunho-p
 Implementação parcial: operações ausentes são recusadas explicitamente.
 EXTBUF/YUV e vários conversores têm código, mas não receberam aceite.
 As comparações cobrem um conjunto finito em Metal/M4. A integração AOT privada
-de GoW II exibiu o menu e a cinematic inicial até o frame EE 9.000, sem janela.
-O save Rhodes Bathhouse carrega até EE 2.400 com personagem e feixe presentes.
-Um frame RGB comparado ao GS/Metal difere em 40/229.376 pixels (máximo 5/255),
-usando os mesmos arquivos AOT/runtime. Gameplay, fidelidade das demais cenas
-e FPS nesse backend continuam abertos. Bootstrap completo, apresentação,
-áudio, integração de produto e Windows/Linux permanecem pendentes.
-[Componente](../../docs/evidence/gs-wgpu-assessment.json) e
-[AOT, regressões GLSL e limites](../../docs/evidence/gs-wgpu-aot.json).
+de GoW II carrega Rhodes Bathhouse pelo host SDL/áudio existente. Três frames
+1024×896 conservam os pixels após as otimizações; a comparação com GS/Metal
+mantém diferenças. A coleta atual em 2× terminou sem faltas de áudio, mas
+sem foco ou aceite humano. As tentativas anteriores em 4× apresentaram
+travadas e faltas de áudio; novas medições aguardam o aceite de 2×.
+Bootstrap completo, fidelidade das demais cenas, áudio/cadência sustentados,
+transições de janela, integração de produto e Windows/Linux permanecem abertos.
+[Componente](../../docs/evidence/gs-wgpu-assessment.json),
+[AOT/GLSL](../../docs/evidence/gs-wgpu-aot.json) e
+[host, desempenho e limites](../../docs/evidence/gs-wgpu-host.json).
 
 Código derivado do PCSX2 e este backend: **GPL-3.0-or-later**;
 [termos completos](COPYING.GPLv3). Essa licença é específica deste componente.

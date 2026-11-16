@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 15, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 16, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
@@ -14,8 +14,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Hardware GS proof | PCSX2 2.8.2 without guest CPU: 184,320 pixel comparisons, native/physical readback and freeze/defrost; no game or FPS measurement |
 | GS + AOT proof | Fixtures: 65,319 checks per scale at 1×/2×/4×; continuous/resumed replay with identical entire state. Owner observed GoW II at 2×/4×; window-transition audio cut and correction performance remain open |
 | GS + wgpu assessment | 39 synthetic cases/60,672 pixels checked on M4: GS pipelines, texture, blending, ordered feedback, copy-based DATE and depth; three controls detect a frozen copy. Complete backend, variants, scenes and FPS pending |
-| GS + wgpu device | 9,916,043 checks without failures at 1×/2×/4×, including ColorClip and six depth converters. The Metal reference materializes the ColorClip clear; the control without this normalization fails. Strict point differential: 18 differences |
-| GS + wgpu AOT | GoW II: menu/cinematic and actual Rhodes Bathhouse load through EE 2,400 headlessly. Kratos and beam present; one-frame RGB comparison with GS/Metal: 40/229,376 differing pixels, maximum delta 5/255. Gameplay, other scenes, audio, presentation and FPS pending |
+| GS + wgpu device | 5,621 cases/10,508,981 checks without failures at 1×/2×/4×: ColorClip/depth, presentation, batched uploads and compatible HW passes. Strict controls retain known failures: HW/SW points and Metal clear |
+| GS + wgpu AOT | GoW II loads Rhodes Bathhouse through the existing SDL/audio host. Persistent-pass 2× collection: 2,700 frames without audio underruns or surface errors; unfocused and without human acceptance. Native GS/Metal at 2× was accepted in the segment; integration remains experimental |
 | GS + wgpu resources | Four shaders prepared in Rust with hashes at each stage; embedded header verified by CMake. Gate repeated without external GLSL files |
 | GS + wgpu build | Rust/CMake entry rebuilds the component from 2,934 original files without patches; helpers extracted with hashes. Requires the pinned developer libraries already available; product AOT integration and games remain open |
 | Source provenance | C34 mechanism/state regressions verified; GoW II at 2× measured 47.9/47.8 FPS with audio failures. Partial controls at 59.8; complete ABBA protocol not satisfied |
@@ -41,7 +41,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
 | CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
-| Next closure | Extend post-load scenes and commands; integrate GS/wgpu with the existing host and validate presentation, transition audio and 2×/4× performance before adoption |
+| Next closure | Stabilize GS/wgpu at 2× against the Metal control first: uploads, pipelines, cadence and audio; extend scenes/commands and validate transitions before advancing to 4× |
 
 ## Current contracts
 
@@ -58,6 +58,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
   preserve SDL recovery. Acquisitions already in progress are not cancelled.
 - Clean listening in observed segments does not certify extended AV sync.
   Builds, initial gameplay, saves and campaigns retain separate criteria.
+
+Presentation, uploads, caches and HW passes: [contracts, controls and limits](../evidence/gs-wgpu-host.json).
 
 [Per-game matrix](compatibility.md) · [M0–M7 plan](master-plan.md) ·
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).

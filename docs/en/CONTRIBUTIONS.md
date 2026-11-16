@@ -201,7 +201,7 @@ without the plain redeclaration that becomes a user output. GS arithmetic is
 unchanged. [Synthetic reproductions and initial AOT boot](../evidence/gs-wgpu-aot.json).
 
 Main→alpha submission retains the second pass masks, Z, AREF and barriers.
-PS constants use distinct buffers: writing another AREF into one buffer before
+PS constants use distinct upload ranges: overwriting a range before
 encoder submission would also change the first pass. RT/DS snapshots are
 shared but refreshed at the required barriers, including overlapping groups.
 `no_color` omits the color attachment. Independent/Metal oracles and three
@@ -229,6 +229,14 @@ gate passes; the strict HW/SW point differential retains 18 differences.
 This does not establish a PS2 hardware defect or approve a patch for all
 backends. [Code/provenance](../../native/gs_wgpu/README.en.md) and
 [controls and limits](../evidence/gs-wgpu-assessment.json). Nothing sent externally.
+
+Presentation borrows host targets and retains GS→COPY in one submission;
+skips still submit GS work. Uploads use aligned pages, batched staging and
+distinct ranges until enqueue. FIX is dynamic state outside pipeline identity;
+VS/PS modules are reused by selector. Compatible HW passes retain the open
+encoder; copies, clears and RT/DS changes end the pass, preserving order and
+depth contents. These device adaptations preserve shaders, clocks and guest
+logic. [Integration controls and limits](../evidence/gs-wgpu-host.json).
 
 ## C36 — Draft for PCSX2
 

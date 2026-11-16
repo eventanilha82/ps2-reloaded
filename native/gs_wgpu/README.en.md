@@ -28,6 +28,37 @@ The last two are native wgpu extensions; devices missing them are refused.
 The host keeps `gswgpu::Context` alive until device destruction. It can supply
 adapted shaders to the constructor or embed them at build time.
 
+To present, the host supplies `Context::presentation`, implementing
+`has_surface`, `acquire` and `finish`. This object also outlives the device;
+its callbacks run on the GS owner. The host retains the surface, window and
+target handles; the GS borrows a texture, view, format and dimensions.
+An empty acquisition is skipped; a partial or invalid lease is returned
+through `finish(false)`.
+
+Normal GS commands and `PresentRect(COPY)` share one encoder;
+`EndPresent` submits before `finish(true)`. The host area is cleared to black
+in `RGBA8Unorm`/`BGRA8Unorm`, with point or bilinear sampling. Explicit skips,
+missing surfaces and empty acquisitions still submit pending GS work.
+Destruction returns any active lease before releasing the device. The COPY
+shader is reused; additional filters and a GS-owned UI remain outside scope.
+Synthetic fixtures check pixels and submission using readback external to GS,
+as well as skips, partial targets, repeated calls and cancellation.
+
+`UploadStream.h` maintains 1 MiB pages and ranges aligned to the device's
+uniform/storage buffer limits. Vertices, indices and constants occupy distinct
+ranges during a submission. Allocation copies CPU data; `submit` batches
+staging by page before enqueuing commands, then recycles the offsets. Queue
+order protects earlier submissions without an extra GPU wait. Downloads and
+copy scratch remain separate. The fixture verifies growth, padding and reuse
+across submissions without a CPU wait, alongside GS pixel/AREF checks.
+
+HW draw passes are reused while color and depth attachments match. The
+device retains their views until the pass ends; copies, clears, utilities,
+downloads and submissions end the pass before continuing. Each draw reapplies
+its bindings and dynamic state. Fixtures check copy ordering and pixels/Z
+after RT/DS changes. FIX stays outside the immutable blend key; VS/PS modules
+are reused by selector, retaining the complete pixel-shader key.
+
 Resource preparation is a Rust development tool:
 
 ```sh
@@ -65,6 +96,12 @@ objects. Input hashes invalidate local objects even when timestamps are
 preserved. The command does not execute the test or open a window.
 Automatic acquisition of these prerequisites and adoption by game runners
 remain pending.
+
+Pipeline identity includes immutable descriptor state; FIX remains dynamic
+blend color on each draw. Selector-indexed VS/PS modules are retained and
+reused across pipelines, following the Metal backend. The fixture varies FIX
+through 129 values, checks pixels and distinguishes three blend operations
+using the same modules.
 
 TFX goes through five verified stages. Besides interfaces and bindings, the
 preparation normalizes two cases in Naga's GLSL frontend: matrix-column alpha
@@ -118,14 +155,16 @@ and fails. [C36: cause and limits](../../docs/en/CONTRIBUTIONS.md#c36--draft-for
 The implementation is partial and rejects missing operations explicitly.
 EXTBUF/YUV and several converters have code but have not received acceptance.
 Comparisons cover a finite Metal/M4 subset. The private GoW II AOT integration
-displayed the menu and opening cinematic through EE frame 9,000 headlessly.
-The Rhodes Bathhouse save loads through EE 2,400 with character and beam present.
-One RGB frame compared with GS/Metal differs in 40/229,376 pixels (maximum
-5/255), using the same AOT/runtime archives. Gameplay, other scenes and FPS
-on this backend remain open.
-Full bootstrap, presentation, audio, product integration and Windows/Linux
-remain pending. [Component](../../docs/evidence/gs-wgpu-assessment.json) and
-[AOT, GLSL regressions and limits](../../docs/evidence/gs-wgpu-aot.json).
+loads Rhodes Bathhouse through the existing SDL/audio host. Three 1024×896
+frames retain their pixels after optimization; comparison with GS/Metal
+retains differences. The current 2× collection completed without audio
+underruns, but without focus or human acceptance. Earlier 4× attempts had
+stutter and audio underruns; new measurements await 2× acceptance.
+Full bootstrap, other-scene fidelity, sustained audio/cadence, window
+transitions, product integration and Windows/Linux remain open.
+[Component](../../docs/evidence/gs-wgpu-assessment.json),
+[AOT/GLSL](../../docs/evidence/gs-wgpu-aot.json) and
+[host, performance and limits](../../docs/evidence/gs-wgpu-host.json).
 
 PCSX2-derived code and this backend: **GPL-3.0-or-later**;
 [full terms](COPYING.GPLv3). This component has its own license.

@@ -619,5 +619,6 @@
     "normal_artifacts_preserved": 5,
     "runtime_archive_unchanged": true,
     "embedded_header_sha256": "5255ff0ebb6e13ba60acd789c72bfc313748733043d81be247a8c566c9d8f8ea"
-  }
+  },
+  "current_host_evidence": "gs-wgpu-host.json"
 }
