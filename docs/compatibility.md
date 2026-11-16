@@ -33,11 +33,11 @@ comprova GoW I ou outras plataformas. [Evidência](evidence/gs-aot-proof.json).
 **GS + wgpu experimental:** o [componente](../native/gs_wgpu/README.md) passou
 no gate sintético contra Metal em 1×/2×/4×, incluindo AA1 e PCRTC/entrelaçamento.
 O teste estrito HW/SW de pontos fracionários mantém 18 diferenças e exit não
-zero. A integração AOT privada de GoW II completou 240 frames de boot sem
-janela, com a segunda passagem de alfa e a variante que só escreve Z.
-Uma execução mais longa parou no frame 244, na leitura de uma textura de
-profundidade ainda não suportada. Menu, gameplay, cenas, áudio e FPS não foram
-homologados nesse backend; a matriz acima é preservada.
+zero. A integração AOT privada de GoW II exibiu o menu e a cinematic inicial
+até o frame EE 9.000 em 1×, sem janela. O menu de load exibiu o save Rhodes
+Bathhouse; o carregamento parou no frame EE 1.354, em uma transição de color
+clipping ausente. Gameplay, fidelidade de cenas, áudio, apresentação e FPS
+não foram homologados nesse backend; a matriz acima é preservada.
 [Componente](evidence/gs-wgpu-assessment.json) e [AOT](evidence/gs-wgpu-aot.json).
 
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria

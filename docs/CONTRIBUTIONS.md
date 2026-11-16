@@ -214,6 +214,13 @@ inclusive entre grupos sobrepostos. `no_color` omite o attachment de cor.
 Oráculos próprios/Metal e três controles com defeitos inseridos verificam
 esses contratos; ainda falta aceitar cenas e desempenho do jogo completo.
 
+Fontes de profundidade nativas e `R32F` usam uma classe de bindings sem filtro,
+incluída na identidade do pipeline e na seleção do sampler. Os caminhos
+`texelFetch` do GS permanecem iguais; leituras comuns de `R32F` com filtro
+linear são recusadas. Oráculos próprios/Metal e controles de layout, cache
+e sampler verificam a distinção. O controle de cache provoca uma rejeição
+fatal de validação na submissão do wgpu-native, capturada por um guard privado.
+
 Estado: **precisa de verificação em jogo e nos backends upstream**. O gate
 sintético contra Metal passa; o diferencial estrito de pontos HW/SW mantém
 18 diferenças. Isso não demonstra um defeito no hardware PS2 nem homologa

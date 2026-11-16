@@ -32,10 +32,11 @@ gameplay at 2×/4×; technical acceptance is pending. The prioritized direction
 is GS + wgpu over the existing window/audio host, retaining macOS/Windows/Linux
 as targets. The experimental component is in `native/gs_wgpu`; adoption
 requires game integration and measurements. The
-[first headless AOT boot](../evidence/gs-wgpu-aot.json) of GoW II reached
-240 frames, with alpha second pass and its depth-only variant.
-The next operation is a depth texture source at frame 244.
-Menus, gameplay and FPS on this backend remain open.
+[headless AOT integration](../evidence/gs-wgpu-aot.json) of GoW II displays
+the menu and opening cinematic through EE frame 9,000 at 1×. Depth sources
+retain GS shaders through format-appropriate bindings. The next operation
+is a color-clipping transition requested at EE frame 1,354 while loading
+Rhodes Bathhouse. Gameplay, scene fidelity and FPS on this backend remain open.
 No wgpu API limit has been established.
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
 Apple M4
