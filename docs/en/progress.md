@@ -15,8 +15,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | GS + AOT proof | Fixtures: 65,319 checks per scale at 1×/2×/4×; continuous/resumed replay with identical entire state. Owner observed GoW II at 2×/4×; window-transition audio cut and correction performance remain open |
 | GS + wgpu assessment | 39 synthetic cases/60,672 pixels checked on M4: GS pipelines, texture, blending, ordered feedback, copy-based DATE and depth; three controls detect a frozen copy. Complete backend, variants, scenes and FPS pending |
 | GS + wgpu device | 14,431 cases/33,220,622 checks without failures at 1×/2×/4×; C40 short-line AA1 grid at 2×. Strict controls retain 18 HW/SW point and 166,782 Metal-clear differences |
-| GS/wgpu resources | Bounded sampler cache and GS pool reuse for RT/DS feedback. Extended gate: 33,223,222 checks without failures; mipmaps and dirty reuse with pending commands. Both games retain 57 2× captures and commands; focused performance/audio pending |
-| GS + wgpu AOT | GoW II loads Rhodes Bathhouse through the existing SDL/audio host. Owner's 2× evaluation failed: stutter/choppy audio; 23 audio underruns in 4,500 frames. Part of the run lost focus; no sustained acceptance. Native GS/Metal at 2× was accepted in the segment; integration remains experimental |
+| GS/wgpu resources | Bounded sampler cache and GS pool reuse for RT/DS feedback. Extended gate: 33,223,222 checks without failures; mipmaps and dirty reuse with pending commands. Both games retain 57 2× captures and commands; focused evaluation indicates improvement, without fluency/audio acceptance |
+| GS + wgpu AOT | GoW II loads Rhodes Bathhouse through the existing SDL/audio host. Current 2× evaluation: owner's best version so far, still with stutter/audio flaws; 21 underruns over 4,500 frames and focus in all 78 samples. No sustained acceptance. Native GS/Metal at 2× was accepted in the segment; integration remains experimental |
 | Apple depth C37 | PCSX2 Metal workaround ported to GLSL before AA1, selected by adapter identity |
 | Integer loads C38 | Per-axis lower saturation and zero at the upper extent, matching observed Metal behavior. GoW I at 2×: maximum delta drops from 62 to 1 across three compared frames; GoW II retains its three previous frames. GS inputs agree; headless does not certify FPS/audio |
 | Depth regions C39 | 348 outputs per backend verify f32 bits, padding, guards and pending clears. The API receives the complete source; the region is selected in the GPU buffer |
@@ -52,7 +52,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
 | CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
-| Next closure | Measure CPU/GPU, pipeline compilation and waits in GS/wgpu at 2× against Metal; correct the dominant cost and validate cadence/audio before advancing to 4× |
+| Next closure | Isolate GS/wgpu pass, submission and presentation costs at 2× against Metal; correct the dominant cost and validate cadence/audio before advancing to 4× |
 
 ## Current contracts
 

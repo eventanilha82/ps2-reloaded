@@ -32,11 +32,12 @@ platforms. [Evidence](../evidence/gs-aot-proof.json).
 
 **Experimental GS + wgpu:** the component reuses PCSX2 GS and already
 presents GoW II through the existing SDL/audio host at 1×/2×/4×. The native
-GS/Metal 2× control was observed as fluent. With persistent passes, wgpu
-completed 2,700 frames without audio underruns; the window was unfocused,
-so fluency and listening remain unaccepted. Accepting 2× precedes new 4×
-measurements. The current product
-runner matrix remains unchanged.
+GS/Metal 2× control was observed as fluent. The current wgpu 2× evaluation
+was the owner's best version so far, but still showed stutter or audio flaws:
+21 underruns over 4,500 frames, with focus in all 78 host samples. Counters
+cover loading, menus and gameplay. Sustained 2× acceptance precedes new 4×
+measurements. The current product runner matrix remains unchanged.
+[Evaluation and limits](../evidence/gs-resource-reuse.json).
 
 Presentation, upload, blending, AA1, PCRTC and depth fixtures pass a finite
 set; strict HW/SW points retain 18 differences. The default gate materializes
