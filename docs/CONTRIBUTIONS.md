@@ -365,3 +365,19 @@ Estado: build e replays amostrados dos dois títulos em macOS ARM64;
 adoção, FPS/áudio com foco, restore GoW I e outras plataformas abertos.
 [Contrato](development.md#build-experimental-do-runner-gs),
 [evidência](evidence/gs-wgpu-aot-build.json). Nenhum envio externo.
+
+## C43 — Quantização do clear RTA
+
+Destino: PCSX2 GS/HW; rascunho, impacto em jogos ainda não isolado.
+`TryTargetClear` usa `min(A * 2, 255)` para alfa inteiro até 128, enquanto
+a escrita TFX usa `A / 128`. Para 94, os bytes UNORM8 são 188 e 187; a
+conversão de volta à VRAM pode transformar 188 em 95. Proposta: quantizar
+o clear com `(A * 255 + 64) / 128` dentro do guard existente. Só 65–127 mudam;
+Ad, AA1, formatos e máscaras mantêm seus caminhos.
+
+Uma cópia derivada da unidade GS é preparada com hashes completos; não
+altera o checkout. Fixtures próprias comparam clear/TFX, RGBA físico e VRAM
+para todos os alfas em 1×/2×/4×. Histórico 1× passa; reversão no mesmo binário
+reproduz a falha. O teste estrito ampliado continua falhando, e o restore
+GoW I mantém suas diferenças. [Mecanismo](rendering.md#alfa-dos-clears-rta-no-gs-experimental),
+[evidência](evidence/gs-rta-clear.json). Nenhum envio externo.

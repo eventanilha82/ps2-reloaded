@@ -5,6 +5,7 @@
 #include "GS/GSRegs.h"
 #include "GS/GSXXH.h"
 #include "GS/Renderers/HW/GSRendererHW.h"
+#include "GS/Renderers/HW/GSTextureCache.h"
 #include "GS/Renderers/HW/GSTextureReplacements.h"
 #include "GS/Renderers/SW/GSVertexSW.h"
 #include "GS/Renderers/Metal/GSMetalCPPAccessible.h"
@@ -12,7 +13,10 @@
 #include "cpuinfo.h"
 #include "imgui.h"
 #include <functional>
+#include <bit>
 #include <cstring>
+#include <set>
+#include <string_view>
 
 extern unsigned host_errors, present_callbacks;
 void release_gs_host_memory();
@@ -151,6 +155,7 @@ template<class Backend> std::vector<u32> read(Backend& backend, unsigned path) {
     backend.send(path, ad({{GIF_A_D_REG_BITBLTBUF, 1ULL << 16}, {GIF_A_D_REG_TRXPOS, 0},
         {GIF_A_D_REG_TRXREG, 64ULL | (64ULL << 32)}, {GIF_A_D_REG_TRXDIR, 1}})); return backend.fifo();
 }
+#include "rta_clear.inc"
 struct Result { std::vector<u32> fifo, display; u32 width = 0, height = 0; };
 template<class Backend> Result scenario(Backend& backend, unsigned path) {
     constexpr u32 seed = 0x806020a0, suffix = 0x80a040d0, mutation = 0x8040a020;
@@ -267,7 +272,8 @@ void state_rejections(Subject& subject) {
 }
 }
 int main(int argc, char** argv) {
-    if (argc != 2) return 2;
+    if (argc != 2 && (argc != 3 || std::string_view(argv[2]) != "--strict-upscaled-rta-history")) return 2;
+    const bool strict_upscaled_history = argc == 3;
     std::setvbuf(stdout, nullptr, _IOLBF, 0); ps2::host::AutoreleasePool pool;
     EmuFolders::Resources = argv[1]; cpuinfo_initialize();
     try {
@@ -302,6 +308,15 @@ int main(int argc, char** argv) {
             require(candidate.width == reference.width && candidate.height == reference.height, "session_wgpu_vs_Metal_dimensions");
             equal("session_wgpu_vs_direct_Metal_display", candidate.display, reference.display);
             require(host_errors == 0, "session_no_host_errors");
+        }
+        for (unsigned scale : {1u, 2u, 4u}) {
+            {
+                UI ui; GSConfig.InterlaceMode = GSInterlaceMode::Off; GSConfig.UserHacks_ReadTCOnClose = false;
+                Subject subject(context, scale); rta_clear_checks(subject, scale, "wgpu", strict_upscaled_history);
+            }
+            {
+                UI ui; Metal oracle(scale); rta_clear_checks(oracle, scale, "Metal", strict_upscaled_history);
+            }
         }
         concurrent_constructors(context); release_gs_host_memory();
         std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);

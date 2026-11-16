@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_OBJCXX_STANDARD 20)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-foreach(input PS2_RELOADED_PCSX2_SOURCE PS2_RELOADED_GS_HELPERS PS2_RELOADED_WGPU_ROOT PS2_RELOADED_GS_WGPU_RESOURCES PS2_RELOADED_GS_INPUT_REVISION)
+foreach(input PS2_RELOADED_PCSX2_SOURCE PS2_RELOADED_GS_HELPERS PS2_RELOADED_GS_FRONTEND_SOURCE PS2_RELOADED_GS_FRONTEND_SHA256 PS2_RELOADED_WGPU_ROOT PS2_RELOADED_GS_WGPU_RESOURCES PS2_RELOADED_GS_INPUT_REVISION)
     if(NOT DEFINED ${input})
         message(FATAL_ERROR "Run the runtime-bridge component build: missing ${input}")
     endif()
@@ -44,6 +44,22 @@ add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/vixl" vixl)
 add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/lzma" lzma)
 
 include(Sources.cmake)
+# Use one audited copy outside the pristine upstream tree. Refuse a changed
+# source list or derived file instead of silently compiling both frontends.
+list(LENGTH gs_sources original_source_count)
+list(REMOVE_ITEM gs_sources "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/HW/GSRendererHW.cpp")
+list(LENGTH gs_sources remaining_source_count)
+math(EXPR expected_source_count "${original_source_count} - 1")
+if(NOT remaining_source_count EQUAL expected_source_count)
+    message(FATAL_ERROR "GS frontend source list changed; re-audit upstream")
+endif()
+file(SHA256 "${PS2_RELOADED_GS_FRONTEND_SOURCE}" frontend_hash)
+if(NOT frontend_hash STREQUAL PS2_RELOADED_GS_FRONTEND_SHA256)
+    message(FATAL_ERROR "GS frontend override differs from its audited hash")
+endif()
+list(APPEND gs_sources "${PS2_RELOADED_GS_FRONTEND_SOURCE}")
+set_source_files_properties("${PS2_RELOADED_GS_FRONTEND_SOURCE}" PROPERTIES
+    COMPILE_DEFINITIONS "PS2_RELOADED_GS_FRONTEND_REVISION=\"${PS2_RELOADED_GS_FRONTEND_SHA256}\"")
 add_library(ps2_reloaded_gs_core STATIC ${gs_sources} "${PS2_RELOADED_GS_HELPERS}")
 target_include_directories(ps2_reloaded_gs_core PUBLIC
     "${PS2_RELOADED_PCSX2_SOURCE}" "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2"

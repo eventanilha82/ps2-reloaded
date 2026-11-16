@@ -49,6 +49,28 @@ Isso não promove o backend ao build normal nem homologa snapshots gerais,
 FPS, áudio ou outras plataformas.
 [Receipts e limites C41](evidence/gs-wgpu-aot-session.json).
 
+## Alfa dos clears RTA no GS experimental
+
+Targets RTA armazenam alfa normalizado por 128 em UNORM8. C43 faz o clear
+usar a mesma quantização da escrita TFX: `E = (A × 255 + 64) / 128`, com
+divisão inteira, para `A ≤ 128`. Duplicar o byte produzia 188 para `A = 94`,
+enquanto o desenho comum gravava 187; na volta à VRAM, parte da imagem
+podia virar 95. Isso afetava feedback, blending e restore.
+
+A [receita](../patches/pcsx2-gs-rta-clear.toml) troca uma expressão no
+`TryTargetClear` existente. Guards de formato/máscara, Ad, AA1 e shaders
+continuam nos seus caminhos. Rust verifica preimage/resultado e prepara uma
+cópia de `GSRendererHW.cpp` identificada pelo hash da receita. CMake substitui
+exatamente uma unidade e confere seu hash. O receipt identifica a fonte ativa
+adaptada; os 2.934 arquivos originais continuam conferidos e intactos.
+
+Os 256 alfas são comparados entre clear, TFX, RGBA físico e VRAM/restauração
+em 1×/2×/4×. O histórico com feedback exige igualdade em 1×.
+`ps2_reloaded_gs_aot_checks RESOURCES --strict-upscaled-rta-history` também
+exige igualdade dos históricos em 2×/4× e conserva suas falhas conhecidas:
+o Freeze não mantém os targets supersampled. O restore GoW I continua
+divergindo após C43. [Evidência e limites](evidence/gs-rta-clear.json).
+
 ## Profundidade Apple no GS/wgpu experimental
 
 O Metal do PCSX2 aplica `BROKEN_SHADER_DEPTH` em GPUs Apple porque as rotas

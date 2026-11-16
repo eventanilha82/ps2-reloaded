@@ -1,5 +1,5 @@
 //! Verify and stage the pinned GS source archive; never edit a checkout.
-use crate::{ContextPaths, run_logged, sha256, tool_path};
+use crate::{ContextPaths, run_logged, sha256, source_patch, tool_path};
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance};
 use serde::{Deserialize, Serialize};
@@ -41,6 +41,36 @@ struct Helper {
 pub struct Prepared {
     pub source: PathBuf,
     pub helpers: PathBuf,
+    pub frontend: PathBuf,
+}
+
+fn frontend_path(source: &Path) -> Result<PathBuf> {
+    Ok(source
+        .parent()
+        .context("GS source has no cache parent")?
+        .join("overrides")
+        .join(digest(source_patch::GS_FRONTEND_PATCH))
+        .join("GSRendererHW.cpp"))
+}
+
+fn verify_frontend(source: &Path) -> Result<()> {
+    let path = frontend_path(source)?;
+    for parent in [
+        path.parent().unwrap(),
+        path.parent().unwrap().parent().unwrap(),
+    ] {
+        let meta = fs::symlink_metadata(parent)?;
+        ensure!(
+            meta.is_dir() && !meta.is_symlink(),
+            "GS frontend parent must be private"
+        );
+    }
+    regular_or_absent(&path)?;
+    ensure!(
+        fs::read_to_string(path)? == source_patch::gs_frontend(source)?,
+        "GS frontend override differs from its audited result"
+    );
+    Ok(())
 }
 
 fn digest(bytes: impl AsRef<[u8]>) -> String {
@@ -312,6 +342,14 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
         fs::remove_dir_all(stage)?; // Only this freshly created unpacking directory.
     }
     verify(&source, &recipe, cancel)?;
+    let frontend = source_patch::gs_frontend(&source)?;
+    let frontend_path = frontend_path(&source)?;
+    private_directory(frontend_path.parent().unwrap().parent().unwrap())?;
+    private_directory(frontend_path.parent().unwrap())?;
+    regular_or_absent(&frontend_path)?;
+    if fs::read_to_string(&frontend_path).ok().as_deref() != Some(&frontend) {
+        fsx::write_atomic(&frontend_path, &frontend)?;
+    }
     let helper_path = base.join("gs_helpers.cpp");
     regular_or_absent(&helper_path)?;
     fsx::write_atomic(&helper_path, helpers(&source, &recipe)?)?;
@@ -322,18 +360,22 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
         serde_json::to_vec_pretty(&serde_json::json!({
             "format":1,"pcsx2_commit":recipe.pcsx2_commit,"archive_sha256":recipe.archive_sha256,
             "files_verified":recipe.files,"bytes_verified":recipe.bytes,"tree_sha256":recipe.tree_sha256,
-            "helpers_sha256":recipe.helpers_output_sha256,"recipe_sha256":digest(RECIPE),"source_files_changed":0
+            "helpers_sha256":recipe.helpers_output_sha256,"recipe_sha256":digest(RECIPE),"source_files_changed":0,
+            "active_source_overrides":1,"frontend_source":source_patch::GS_FRONTEND_PATH,
+            "frontend_patch_sha256":digest(source_patch::GS_FRONTEND_PATCH),"frontend_sha256":digest(&frontend)
         }))?,
     )?;
     Ok(Prepared {
         source,
         helpers: helper_path,
+        frontend: frontend_path,
     })
 }
 
 /// Recheck source identity after external build tools have run.
 pub fn verify_prepared(source: &Path, cancel: &AtomicBool) -> Result<()> {
-    verify(source, &recipe()?, cancel)
+    verify(source, &recipe()?, cancel)?;
+    verify_frontend(source)
 }
 
 #[cfg(test)]

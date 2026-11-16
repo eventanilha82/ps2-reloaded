@@ -1,0 +1,10 @@
+# C43: optimized clears must encode integer alpha like TFX A / 128 in UNORM8.
+# Applied to one private translation unit; the pinned source tree stays intact.
+[[files]]
+path = "pcsx2/GS/Renderers/HW/GSRendererHW.cpp"
+before_sha256 = "d897b940c87d92035b1c70dc7e2fdbde27c583d014d8f0ce265986c8f72169a6"
+after_sha256 = "5d43377681bd45f105c867f50f7648c77e0c3720919f1b5f6e119285da5baeef"
+
+[[files.edits]]
+before = "const u32 new_alpha = std::min((c >> 24) * 2U, 255U);"
+after = "const u32 new_alpha = ((c >> 24) * 255U + 64U) / 128U;"

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Clear RTA (C43):** alfa do clear otimizado usa a quantização da escrita
+  TFX; uma fonte GS derivada por hash mantém a árvore original intacta.
+  Fixtures verificam clear/TFX/VRAM e o histórico em 1×; restore GoW I e
+  históricos ampliados permanecem abertos.
+
 - **Build GS/AOT (C42):** entrada Rust/CMake compila o host experimental
   com o AOT existente e os targets exportados do GS. Staging completo com
   preimages, identidade de SDL/headers/bibliotecas e conferência antes/depois

@@ -105,6 +105,12 @@ Experimental machine snapshots use version 10; normal snapshots remain 7.
 GoW I restore, full visual parity, focused performance/audio and other
 platforms need separate acceptance. [Evidence and limits](../evidence/gs-wgpu-aot-build.json).
 
+The C43 component prepares one derived GS source addressed by its recipe
+hash; CMake replaces exactly one translation unit and verifies its content.
+The receipt distinguishes the adapted active source from the 2,934 intact
+originals. The fixture accepts `--strict-upscaled-rta-history` to expose known
+upscaled-history failures. [Mechanism and limits](rendering.md#rta-clear-alpha-in-the-experimental-gs).
+
 ## Package and bootstrap
 
 [Distribution](distribution.md) covers the candidate ZIP and installation
