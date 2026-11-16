@@ -45,6 +45,20 @@ paths, native depth/R32F and framebuffer-fetch bypass with original Metal.
 Finite coverage does not certify every cast, overflow, effect or backend.
 [C38 evidence](../evidence/gs-wgpu-integer-loads.json).
 
+## Depth copies in GS/wgpu
+
+C39 preserves `f32` bits when copying a depth region into `R32F`.
+The [WebGPU API](https://www.w3.org/TR/webgpu/#validating-gputexelcopytextureinfo)
+requires the complete depth subresource. The device reads that source into
+a GPU buffer with 256-byte row alignment; the `R32F` write selects its region
+using `offset = y × pitch + x × 4`. Destination guards and pending clears
+are preserved, without a CPU round trip or a new shader.
+
+Scratch size and read cost follow the source extent, even for a small region.
+Full-source requests retain their dimensions and pitch. Fixtures cover
+regions, offsets, padding, Z patterns and guards against own expectations
+and Metal. [C39 contract](../evidence/gs-wgpu-depth-regions.json).
+
 ## AA1 and interpolation
 
 AA1 computes line/triangle-edge coverage with seven-bit alpha. Edges test

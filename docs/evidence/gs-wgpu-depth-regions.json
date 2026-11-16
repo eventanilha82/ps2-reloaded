@@ -1,0 +1,540 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "GPU": "Apple M4",
+    "backend": "wgpu-native 29.0.1.1 / Metal"
+  },
+  "status": "Experimental; finite partial-depth-copy contract validated; AA1 scene fidelity and focused 2x fluency/audio acceptance remain open.",
+  "mechanism": {
+    "credit": "Own GPU API adaptation; original PCSX2 GS/cache and shaders retained.",
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "source_format": "Depth32FloatStencil8, depth-only aspect",
+    "destination_format": "R32Float",
+    "rule": "Copy the whole depth source subresource into a GPU buffer. Select the requested region in the buffer-to-R32F leg using offset = source_y * aligned_full_source_pitch + source_x * 4. Preserve destination origin, exterior and pending clear.",
+    "pitch_alignment_bytes": 256,
+    "CPU_readback_in_copy_path": false,
+    "new_shader": false,
+    "cost": "GPU scratch and source read scale with the full source even for a small region; full-source requests retain their previous pitch, extent and byte count.",
+    "primary_source": {
+      "url": "https://www.w3.org/TR/2026/CRD-webgpu-20260915/#validating-gputexelcopytextureinfo",
+      "finding": "Depth-stencil texture copy extent must equal the physical subresource size.",
+      "verified": "2026-11-16"
+    },
+    "unchanged": [
+      "GS frontend/cache logic",
+      "guest AOT/EE/VU/runtime clocks",
+      "C38 embedded shaders",
+      "normal runners and cards"
+    ]
+  },
+  "own_fixture_coverage": {
+    "source_sizes_before_scale": [
+      [
+        13,
+        11
+      ],
+      [
+        65,
+        9
+      ]
+    ],
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "source_Z": [
+      "flat pending clear",
+      "four spatial quadrants with own Z values"
+    ],
+    "source_regions": [
+      "full",
+      "one texel at origin",
+      "last corner",
+      "interior",
+      "cross-quadrant",
+      "full row",
+      "full column"
+    ],
+    "destination": [
+      "origin zero and shifted origin",
+      "uploaded nonuniform float-bit guards",
+      "pending zero clear"
+    ],
+    "checks": [
+      "raw f32 bits against analytic oracle",
+      "native Metal against analytic oracle before candidate",
+      "candidate against native Metal",
+      "source unchanged after region copies"
+    ],
+    "outputs_per_backend": 348,
+    "three_way_CASE_records": 1044,
+    "commercial_input_in_fixture": false
+  },
+  "baseline": {
+    "exit_code": -6,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": false,
+    "binary_sha256": "4e27a90e4119f3aacf73fb8a4494c238cc0e8edf5199deb13efe14e0733cd0fe",
+    "log_sha256": "6ba4587cc14bf44cfd94142160ee92a12a7cfa2b9f2a811918d8ca9e94853623",
+    "cases": 352,
+    "summary": null,
+    "case_mismatches_total": 0,
+    "native_oracle_first_348_cases_zero": true,
+    "native_oracle_outputs_passed": 348,
+    "candidate_full_copies_passed_before_abort": 4,
+    "first_partial_copy": "1x1 of 13x11 depth source",
+    "stop_reason": "wgpu validation panic: partial depth source texture-to-buffer extent; no completed-fixture stop",
+    "completed_pass": false
+  },
+  "isolated_fixed_gate": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": true,
+    "binary_sha256": "fb7c01520f943ee7e6a4303d3246a8a2f67a31ffb0be17208415903944135cc0",
+    "log_sha256": "dedb5f64f54738fe1f9db47e727f7721968a93515f48be1c3517b490893752e6",
+    "cases": 1044,
+    "summary": [
+      4255803,
+      0,
+      24,
+      0,
+      1
+    ],
+    "case_mismatches_total": 0,
+    "native_oracle_first_348_cases_zero": true
+  },
+  "component_gate": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "explicit_stop": true,
+    "binary_sha256": "9f762779561975732e8ce41a8dad0960220b6facf31cf5ca26a328fde003c784",
+    "log_sha256": "da36f6180b7d67e4e73c83b11a5c5b9fb97638deeb5394249b44a519b6bdb81f",
+    "cases": 7511,
+    "summary": [
+      17255782,
+      0,
+      1945,
+      222,
+      138
+    ]
+  },
+  "component_build": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "log_sha256": "6a933986797eae7e5156b5e07ae43e8d00df9ef00710b1035c52dea48f7384a8"
+  },
+  "public_hosts_build": {
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "log_sha256": "9d00045aa60ddbc3b3cba1fbc846da2405f8d5e937f3137ea21ac4848daa015f"
+  },
+  "input_revision": "f88ae06b1e1e21802b6bf00d392e49b8c01872ba4c635a399a00375f43e95be9",
+  "semantic_controls": [
+    {
+      "control": "no-offset",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 1.769285000002128,
+        "explicit_stop": true,
+        "binary_sha256": "c748507c0bd852b2bcb3c8c672c07378b2f4221898bb71c4a304eebfd85f1638",
+        "log_sha256": "a7153fda84974f11fe20b5b2af130d75faf53b97ea9ed2e89d249e03e0872136",
+        "cases": 1044,
+        "summary": [
+          4255803,
+          15344,
+          24,
+          0,
+          1
+        ],
+        "case_mismatches_total": 15344,
+        "native_oracle_first_348_cases_zero": true
+      }
+    },
+    {
+      "control": "wrong-destination",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 1.6154862080002204,
+        "explicit_stop": true,
+        "binary_sha256": "10c58ec0e959827114bbde0c65c6da63f57fe3acdd93fe7250a7409e44f5af0d",
+        "log_sha256": "6597b2fef5e1b10578e2ed8d72e80b4620ec9ceeccfeacd55a6397b1ea783a9e",
+        "cases": 1044,
+        "summary": [
+          4255803,
+          175720,
+          24,
+          0,
+          1
+        ],
+        "case_mismatches_total": 175720,
+        "native_oracle_first_348_cases_zero": true
+      }
+    }
+  ],
+  "strict_controls": [
+    {
+      "flag": "sw-points",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 17.98859475000063,
+        "explicit_stop": true,
+        "binary_sha256": "9f762779561975732e8ce41a8dad0960220b6facf31cf5ca26a328fde003c784",
+        "log_sha256": "c8ca01d35e3ee346ecddc4fbff7b535a559d929333d5eb1bdaa20a42c50bdc62",
+        "cases": 7512,
+        "summary": [
+          17259879,
+          18,
+          1945,
+          222,
+          138
+        ]
+      }
+    },
+    {
+      "flag": "metal-colclip-clear",
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed": 19.000516667001648,
+        "explicit_stop": true,
+        "binary_sha256": "9f762779561975732e8ce41a8dad0960220b6facf31cf5ca26a328fde003c784",
+        "log_sha256": "eebbe2174820581508d20ac50344a4f953121189ce80f849458d13576c52f52b",
+        "cases": 7493,
+        "summary": [
+          17223508,
+          166782,
+          1945,
+          222,
+          138
+        ]
+      }
+    }
+  ],
+  "own_game_replays": [
+    {
+      "game": "gow1",
+      "frames": 3000,
+      "scale": 2,
+      "dimensions": [
+        1024,
+        896
+      ],
+      "sample_period_frames": 100,
+      "compared_images": 30,
+      "maximum_channel_delta": 35,
+      "frames_with_delta_gt_1": [
+        1200,
+        1300,
+        1400,
+        1500,
+        1700,
+        2200,
+        2300,
+        2400,
+        2500,
+        2700,
+        2800
+      ],
+      "frames_with_delta_gt_5": [
+        2200,
+        2400,
+        2500,
+        2700,
+        2800
+      ],
+      "max_difference_frame": {
+        "frame": 2700,
+        "dimensions": [
+          1024,
+          896
+        ],
+        "different_pixels": 28534,
+        "delta_gt_1": 21,
+        "delta_gt_5": 15,
+        "maximum_channel_delta": 35,
+        "sum_abs_channel_delta": 29681,
+        "gt1_bbox": [
+          477,
+          48,
+          982,
+          229
+        ],
+        "candidate_sha256": "dfccebffa1b008749d9759d9b2de76d64fb00c308dd227a46698862260ac29f1",
+        "reference_sha256": "8f3ce52a29996d6b4e11aa87850ab57a3f7d623aaf089ddbe0da1f9f833613e9"
+      },
+      "all_C39_images_equal_C38": true,
+      "C38_three_anchor_images_and_metrics_preserved": true,
+      "reference_reuse": "Unchanged native GS/Metal dense run; all sampled reference file hashes reverified, no new native performance run.",
+      "GS_digests": {
+        "commands_sha256": "3f563e9962f7a8328d7a4704f81f0019c478b72aa3c2ee4c0e230e17e7d59e21",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": 6455797,
+        "payload_bytes": 7536513568,
+        "frames": 3000
+      },
+      "FIFO_return_exercised": false,
+      "candidate": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 3000,
+        "frame_limit_reached": true,
+        "runner_sha256": "6cd3de70e2d2095f7ebd852b1d6aee682501a95efd78dbc270a29baa8a47e7e7",
+        "log_sha256": "0cfe876c1cf981055e2f4c9ae0db5fb4a6f791eba32c79b35318409c93fc328d",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2,
+        "one_thread": false,
+        "test_bundle_adhoc_verified": false,
+        "bare_window_host": false,
+        "recipe_recording": false,
+        "warm_recipe_sha256": null,
+        "native_depth_workaround_disabled": false,
+        "hw_dump_frame": null,
+        "hw_dump_pixels": false,
+        "trace_frame": null,
+        "capture_every": 100,
+        "game": "gow1",
+        "public_component_host": true,
+        "graphics_control": "GS_wgpu"
+      },
+      "reference": {
+        "runner_sha256": "55627d2ab72d438e1c56f77edb5003be759c0e1d0c995435447d8477114cb047",
+        "log_sha256": "2009b472996e8ecfd4d7e261a25d8f07edaa0d821a186c38849570d967fa382d",
+        "exit_code": 0,
+        "frame_limit_reached": true,
+        "timed_out": false,
+        "reaped": true,
+        "original_card_unchanged": true
+      }
+    },
+    {
+      "game": "gow2",
+      "frames": 2700,
+      "scale": 2,
+      "dimensions": [
+        1024,
+        896
+      ],
+      "sample_period_frames": 100,
+      "compared_images": 27,
+      "maximum_channel_delta": 3,
+      "frames_with_delta_gt_1": [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1400
+      ],
+      "frames_with_delta_gt_5": [],
+      "max_difference_frame": {
+        "frame": 300,
+        "dimensions": [
+          1024,
+          896
+        ],
+        "different_pixels": 207671,
+        "delta_gt_1": 4083,
+        "delta_gt_5": 0,
+        "maximum_channel_delta": 3,
+        "sum_abs_channel_delta": 347422,
+        "gt1_bbox": [
+          3,
+          124,
+          679,
+          748
+        ],
+        "candidate_sha256": "f9eee95a8ddaa0a22e97b66f1a9c094f10f0fd907575368e594cbf7978c144ba",
+        "reference_sha256": "4931762f01b37af02d7b987f8aef23d36a6eb6ddb25bdb7cb8cdf4c70d0fe97e"
+      },
+      "all_C39_images_equal_C38": true,
+      "C38_three_anchor_images_and_metrics_preserved": true,
+      "reference_reuse": "Unchanged native GS/Metal dense run; all sampled reference file hashes reverified, no new native performance run.",
+      "GS_digests": {
+        "commands_sha256": "db189611f6d4ce2200e06901ac314a17bdb7c58ec0a842d19026b330b88be3be",
+        "readbacks_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+        "transfers": 9054689,
+        "payload_bytes": 6137106704,
+        "frames": 2700
+      },
+      "FIFO_return_exercised": false,
+      "candidate": {
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "requested_frames": 2700,
+        "frame_limit_reached": true,
+        "runner_sha256": "b8fe0dd57e8e2166e3dc2ad998bf4a5cb6699275bfdaae517225e1bb5d3f8b5f",
+        "log_sha256": "658d7ee664f2ef78a2d1edbfbf197c37cbafefe35cbfa5b3db6115ca457309d7",
+        "original_card_unchanged": true,
+        "game_AOT_reused": true,
+        "visible_window": false,
+        "audio_output_tested": false,
+        "scale": 2,
+        "one_thread": false,
+        "test_bundle_adhoc_verified": false,
+        "bare_window_host": false,
+        "recipe_recording": false,
+        "warm_recipe_sha256": null,
+        "native_depth_workaround_disabled": false,
+        "hw_dump_frame": null,
+        "hw_dump_pixels": false,
+        "trace_frame": null,
+        "capture_every": 100,
+        "game": "gow2",
+        "public_component_host": true,
+        "graphics_control": "GS_wgpu"
+      },
+      "reference": {
+        "runner_sha256": "56afb6282591296961a9759589c24f40dfc4965bbaa5ebf239df762bb013cc91",
+        "log_sha256": "7e0c551a3d38b3db7b1c9511b9572b838c4fdbc052a3d2d84fdcf497398c70f1",
+        "exit_code": 0,
+        "frame_limit_reached": true,
+        "timed_out": false,
+        "reaped": true,
+        "original_card_unchanged": true
+      }
+    }
+  ],
+  "integrity": {
+    "audited_inputs": 24,
+    "input_revision": "f88ae06b1e1e21802b6bf00d392e49b8c01872ba4c635a399a00375f43e95be9",
+    "original_source_tree": {
+      "files": 2934,
+      "bytes": 129603536,
+      "sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+      "verified_now": true
+    },
+    "gow1_EE_VU_shared_headers_verified": 12,
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "kind": "runner",
+        "sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "card",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "runner",
+        "sha256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "card",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow2",
+        "kind": "aot",
+        "sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+        "matches": true,
+        "verified_now": true
+      },
+      {
+        "game": "gow1",
+        "kind": "aot",
+        "sha256": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+        "verified_now": true
+      }
+    ],
+    "GS_library_sha256": "a714edbd44413360f6c027b72e0b5afe555f05327c253938e7a6be636cd52b73",
+    "runtime_archive_sha256": "917827e63546c48e1c6b72cd90354a9a1cc5fb33a3d6b1b823bd45239235db69",
+    "wgpu_files_verified": 3,
+    "linked_libraries_verified": 6,
+    "original_source_changed": false,
+    "component_checks_sha256": "9f762779561975732e8ce41a8dad0960220b6facf31cf5ca26a328fde003c784"
+  },
+  "limitations": [
+    "Headless captures do not measure focused FPS, audible output or presentation transitions.",
+    "Broader sampling reveals existing GoW I AA1/depth differences up to 35 channel units; GoW II reaches 3. C39 leaves all 57 candidate images unchanged.",
+    "Empty-domain FIFO readback digest equality is not guest readback coverage.",
+    "Own fixture scales 1x/2x/4x are not 4x game acceptance; no new real-game 4x run.",
+    "Cross-platform execution, full campaigns and extended AV sync remain open."
+  ],
+  "code_review": {
+    "reviewer": "independent existing project agent",
+    "static": "No P1/P2 found; full-source copy, pitch, offset, bounds and lifetime checked. Full-source cost recorded.",
+    "final_receipts": "Approved for commit/PR with no pending P1/P2. Four final check receipts and log hashes verified: exit 0, no timeout, reaped. Fresh GPU smoke scope is up to 3x; historical 1-8x evidence restored byte-for-byte. Code, own fixtures, PT/EN claims and 57 unchanged C38 frames agree. AA1, strict reference differences and focused 2x fluency/audio acceptance remain open."
+  },
+  "validation": {
+    "project_check": {
+      "mode": "project",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "b6064a9acbb9787162bc95fccaceaff00904448b2efc1f4b3572e79f4157f12f"
+    },
+    "native_check": {
+      "mode": "native",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "ce2969e33b9c8ad30954594152c0d3f19b7671b8e20180a2da799237442a6f69"
+    },
+    "GPU_smoke": {
+      "mode": "gpu",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "23c561cae2d1f011fd40c10dfd91bbb5e7fe2fa1222c023e230f7ab26b36bdde"
+    },
+    "repository_check": {
+      "mode": "repository",
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "log_sha256": "b5f5f609badd2591abcfcc05f327528c82f2c11220a7b863610f319ddaa6e9c5"
+    },
+    "new_native_smoke_receipts": {
+      "CPU_sha256": "90872c4339256e2bb9f5880edef32729906c50f9c06a630f58571fd65f1d308c",
+      "GPU_sha256": "df52a2cbb792667312f082c24ed8ff4247c4cb07f17ee17b00da57c1eba6f288",
+      "historical_published_receipt_sha256": "3eb5bd69c908ed87b8e08c2ae37b3c77490914deefddec41cd5ac8cbe94ea169",
+      "storage": "Fresh CPU/3x GPU receipts retained privately; historical broader 1-8x evidence retained unchanged with original scope."
+    }
+  },
+  "sdk_template_baseline": {
+    "errors": 6,
+    "warnings": 2,
+    "waivers": 0,
+    "baseline_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "candidate_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "output_identical": true,
+    "conformance_claimed": false,
+    "scope": "Unchanged pinned Win32/GUI/release-template baseline; native CLI checks are separate. No new waiver."
+  }
+}

@@ -470,22 +470,23 @@ void GSDeviceWGPU::CopyRect(GSTexture* source, GSTexture* destination,
     if (depth_transfer) {
         src.CommitClear();
         if (!drc.eq(dst.GetRect())) dst.CommitClear();
-        // Reinterpret the same f32 depth bytes with GPU copy operations only.
-        // This supplies the upstream sampled-depth shader without a CPU round trip.
+        // WebGPU depth copies require the complete source subresource. Select
+        // the requested raw f32 region in the buffer-to-R32F leg instead.
         context.begin_scope();
-        const u32 pitch = (u32(r.width()) * 4 + 255) & ~255u;
-        auto scratch = make_buffer(*this, nullptr, size_t(pitch) * r.height(), WGPUBufferUsage_CopySrc);
+        const u32 pitch = (u32(src.GetWidth()) * 4 + 255) & ~255u;
+        auto scratch = make_buffer(*this, nullptr, size_t(pitch) * src.GetHeight(), WGPUBufferUsage_CopySrc);
         const ScopedGuard release([&] { wgpuBufferRelease(scratch); });
         auto from = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
-        from.texture = src.texture; from.origin = {u32(r.x), u32(r.y), 0};
-        from.aspect = src.IsDepthStencil() ? WGPUTextureAspect_DepthOnly : WGPUTextureAspect_All;
+        from.texture = src.texture; from.aspect = WGPUTextureAspect_DepthOnly;
         auto bytes = WGPU_TEXEL_COPY_BUFFER_INFO_INIT;
-        bytes.buffer = scratch; bytes.layout.bytesPerRow = pitch; bytes.layout.rowsPerImage = r.height();
+        bytes.buffer = scratch; bytes.layout.bytesPerRow = pitch; bytes.layout.rowsPerImage = src.GetHeight();
         auto to = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
         to.texture = dst.texture; to.origin = {x, y, 0};
         to.aspect = dst.IsDepthStencil() ? WGPUTextureAspect_DepthOnly : WGPUTextureAspect_All;
+        const WGPUExtent3D source_size{u32(src.GetWidth()), u32(src.GetHeight()), 1};
         const WGPUExtent3D size{u32(r.width()), u32(r.height()), 1};
-        wgpuCommandEncoderCopyTextureToBuffer(Encoder(), &from, &bytes, &size);
+        wgpuCommandEncoderCopyTextureToBuffer(Encoder(), &from, &bytes, &source_size);
+        bytes.layout.offset = size_t(r.y) * pitch + size_t(r.x) * 4;
         wgpuCommandEncoderCopyBufferToTexture(Encoder(), &bytes, &to, &size);
         Validate("GPU depth/R32F byte transfer");
         dst.MarkDirty();

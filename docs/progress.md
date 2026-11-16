@@ -14,10 +14,12 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Prova GS por hardware | PCSX2 2.8.2 sem CPU guest: 184.320 comparações de pixels, readback físico/nativo e freeze/defrost; sem jogo ou medição de FPS |
 | Prova GS + AOT | Fixtures: 65.319 verificações por escala em 1×/2×/4×; replay contínuo/retomado com estado inteiro igual. GoW II em 2×/4× observado pelo usuário; corte de áudio na troca de janelas e desempenho da correção permanecem abertos |
 | Avaliação GS + wgpu | 39 casos sintéticos/60.672 pixels conferidos no M4: pipelines GS, textura, blending, feedback ordenado, DATE por cópia e profundidade; três controles detectam cópia congelada. Backend completo, variantes, cenas e FPS pendentes |
-| Device GS + wgpu | 6.467 casos/12.999.980 verificações sem falhas em 1×/2×/4×: profundidade Apple, AA1 e limites de leitura inteira. Seis controles C38 detectados; controles estritos mantêm 18 diferenças de pontos HW/SW e 166.782 de clear Metal |
+| Device GS + wgpu | 7.511 casos/17.255.782 verificações sem falhas em 1×/2×/4×: profundidade Apple, AA1, leituras inteiras e cópias regionais de Z. Dois controles C39 detectados; controles estritos mantêm 18 diferenças de pontos HW/SW e 166.782 de clear Metal |
 | AOT GS + wgpu | GoW II carrega Rhodes Bathhouse pelo host SDL/áudio existente. Coleta 2× com passes persistentes: 2.700 frames sem faltas de áudio ou erros de superfície; sem foco e sem aceite humano. O controle GS/Metal em 2× foi aprovado no trecho; integração continua experimental |
 | Profundidade Apple C37 | Ajuste do Metal/PCSX2 portado ao GLSL antes de AA1, com seleção pela identidade do adapter |
 | Leituras inteiras C38 | Saturação inferior por eixo e zero no limite superior, conforme o Metal observado. GoW I em 2×: delta máximo cai de 62 para 1 nos três frames comparados; GoW II preserva os três frames anteriores. Comandos GS iguais; headless não certifica FPS/áudio |
+| Regiões de profundidade C39 | 348 resultados por backend com bits f32, padding, guardas e clear pendente conferidos. A API recebe a fonte inteira; a região é selecionada no buffer GPU |
+| Cenas GS/wgpu | 30 amostras GoW I e 27 GoW II em 2×, com comandos GS coincidentes. A cobertura ampliada revela delta máximo 35/3; linhas AA1 com profundidade em GoW I continuam em investigação |
 | Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos |
 | Build GS + wgpu | Entrada Rust/CMake reconstrói o componente a partir dos 2.934 arquivos originais, sem patch; auxiliares extraídos com hashes. Requer bibliotecas de desenvolvimento fixadas já disponíveis; integração AOT de produto e jogos continuam abertos |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
@@ -64,6 +66,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 Apresentação, uploads, caches e passes HW: [contratos, controles e limites](evidence/gs-wgpu-host.json).
 Profundidade Apple e replays por jogo: [C37](evidence/gs-wgpu-apple-depth.json).
 Leituras inteiras e comparação atual: [C38](evidence/gs-wgpu-integer-loads.json).
+Regiões de profundidade e cobertura ampliada: [C39](evidence/gs-wgpu-depth-regions.json).
 
 [Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).

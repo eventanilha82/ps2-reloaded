@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Cópias de profundidade no GS/wgpu (C39):** regiões de `Depth32FloatStencil8`
+  chegam a `R32F` por uma leitura GPU da fonte inteira e offset no buffer.
+  Preserva bits, guardas do destino e clears; fixtures próprias/Metal cobrem
+  padding, bordas e origens deslocadas.
 - **Leituras inteiras no GS/wgpu (C38):** saturação inferior por eixo e
   retorno zero no limite superior real da imagem. Quatro pontos de leitura
   adaptados com hashes; filtragem e framebuffer fetch mantêm seus caminhos.

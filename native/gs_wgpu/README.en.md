@@ -126,6 +126,11 @@ Fixtures compare
 six converters, own values/patterns, unwritten borders and a later Z-tested
 draw against independent expectations and original Metal.
 
+C39 handles depth regions with a complete-source GPU read and a buffer
+offset for the `R32F` write. Own/Metal oracles verify guards, f32 bits and
+pending clears; scratch scales with the source.
+[Copy contract](../../docs/evidence/gs-wgpu-depth-regions.json).
+
 Draw submission runs the main and alpha second pass in GS order, sharing
 geometry and textures. Each pass retains its selectors, color mask, depth,
 alpha reference and barriers. Separate constant buffers prevent the second

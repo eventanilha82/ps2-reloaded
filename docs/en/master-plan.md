@@ -37,11 +37,11 @@ a GS subset and is not equivalent to the complete Metal backend. Accepting
 2×, extending scenes and validating transitions precedes new 4× measurements.
 Current product runners remain in place until technical acceptance.
 No wgpu API limit has been established. C37 ports Metal's Apple depth
-workaround; C38 makes integer texture-load boundaries explicit. Both games'
-own 2× replays retain GS input digest agreement against the control.
-Across GoW I's three compared frames, maximum channel delta drops from 62
-to 1; GoW II retains its previous frames. Other scenes and window/audio
-acceptance stay open. [Current evidence](../evidence/gs-wgpu-integer-loads.json).
+workaround; C38 makes integer texture-load boundaries explicit, and C39
+preserves depth regions through valid GPU copies. Own 2× replays retain
+GS input digest agreement against the control. Expanded sampling of 57 images
+reveals GoW I AA1 differences that remain open, alongside window/audio
+acceptance. [Current evidence](../evidence/gs-wgpu-depth-regions.json).
 [Boundary, dependencies and criteria](architecture.md#hardware-graphics-backend--under-assessment).
 Apple M4
 targets are 60 FPS at 2×/4× and about 50 FPS at 8× in the reference segment;

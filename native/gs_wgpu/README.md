@@ -125,6 +125,11 @@ não uniformes e coordenadas negativas.
 Fixtures comparam seis conversores, valores/padrões próprios, bordas e um
 desenho posterior com teste Z contra expectativas independentes e Metal.
 
+C39 trata regiões de profundidade com uma leitura GPU da fonte inteira e
+offset no buffer para a escrita `R32F`. Guardas, bits f32 e clear pendente
+têm oráculos próprios/Metal; o scratch cresce com a fonte.
+[Contrato de cópia](../../docs/evidence/gs-wgpu-depth-regions.json).
+
 A identidade do pipeline inclui estado imutável do descriptor; a constante
 FIX continua no estado dinâmico de blending de cada desenho. Módulos VS/PS
 são retidos por seletor e reutilizados entre pipelines, como no backend Metal.
