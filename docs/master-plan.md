@@ -77,6 +77,12 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    CLIP acrescenta 28 leituras VU0 publicadas e projeções VU1 AOT/interpretadores;
    demais flags/instruções VU, estado completo e timing continuam abertos.
    [Escopo VU](evidence/vu-clip.json).
+   Revalidar a trajetória GoW I após as revisões DIV/SQRT EE: o controle atual
+   e C45/C46 mantêm as 117 imagens, o frame final e os ciclos iguais. O roteiro
+   histórico termina em
+   outra situação de combate. A comparação independente deve decidir a
+   fidelidade; estado serializado e mídia externa são entradas separadas.
+   [Fronteira de precisão](evidence/gow1-precision-replay.json).
 2. **M6:** avaliar o backend GS + wgpu preservando o frontend GS e a execução
    AOT. Provar feedback/shaders, áudio nas transições de janela, desempenho
    comparável e demais cenas/jogos antes de adotar a alternativa.

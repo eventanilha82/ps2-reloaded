@@ -42,8 +42,9 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | VIF transfers C46 | 58→0 differing cases across 570 published observations/164,224 bytes. Another 84 own V4_5, pending-state and EE/VU-role controls; negative controls detect 4/22 failures. Private staging and original source checked; 2× replays retain 57 images/GS inputs and C45 snapshot EE regions. Other sections differ in 11/14 bytes. Replays do not exercise filling; raw fill values, partial consumption, concurrency and timing open. [Scope](../evidence/vif-differential.json) |
 | VU CLIP | 16 programs/28 published VU0 FCGET reads and separate VU1 projections. AOT/fast/exact: 9,280 equal bytes; controls verify registration and selectors. No runtime change or 24-bit/timing acceptance. [Scope](../evidence/vu-clip.json) |
 | GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
-| GoW I progression | First two Hydra encounters/QTEs and route to Shipwrecked Vessel, from checkpoints; swimming, net, beams and archer introduction complete |
-| GoW I replay | Deck through second Hydra victory: 14,100 frames without intermediate loads; entire final snapshot and 117 captures match the nine segments |
+| Historical GoW I progression | First two Hydra encounters/QTEs and route to Shipwrecked Vessel, from checkpoints; swimming, net, beams and archer introduction complete |
+| Historical GoW I replay | Deck through second Hydra victory: 14,100 frames without intermediate loads; entire final snapshot and 117 captures match the nine segments |
+| GoW I EE precision | Current control/C45-C46: 14,100 frames, 117 equal captures; final frame and cycles match; 33 differing state bytes. The old script has a different outcome on the current control; first short differing stage C23. New/formatted media does not explain the observed difference; independent reference pending. [Scope](../evidence/gow1-precision-replay.json) |
 | GoW I saves | Shipwrecked Vessel: native slot 1 save/overwrite; PCSX2 2.8.2 loaded it and wrote slot 2; both reloaded natively without snapshots; normal cards preserved |
 | GoW I reference | PCSX2 2.8.2: route through deck, one chest and second Hydra introduction observed; qualitative comparison without frame/state equivalence; reference fight incomplete |
 | GoW II | Two encounters and real Bathhouse/Palace saves; progression to Eastern Ramparts entrance |
@@ -103,6 +104,7 @@ Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
 [C45 RSQRT result/cache](../evidence/fpu-rsqrt-runtime.json),
 [C46 VIF transfers](../evidence/vif-differential.json),
 [VU CLIP and dispatch](../evidence/vu-clip.json),
+[EE precision in the GoW I replay](../evidence/gow1-precision-replay.json),
 [C26 internal resolution](../evidence/internal-resolution.json),
 [C28 raster scheduling](../evidence/gpu-raster-scheduling.json),
 [C29 GS descriptors](../evidence/gpu-format-descriptors.json),

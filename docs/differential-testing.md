@@ -323,3 +323,27 @@ FCGET expõe somente os 12 bits inferiores. O conjunto não certifica todos
 os 24 bits de histórico, outras flags/instruções, estados completos, timing
 global, fidelidade ou desempenho dos jogos. Não houve correção de runtime:
 a base já passa nesse domínio. [Identidades, resultados e limites](evidence/vu-clip.json).
+
+## Replays e revisões de aritmética
+
+Fixe executável, ELF, checkpoint, comandos por frame e mídia externa. O codec
+SIO2 conserva endereço/terminador do card; seus dados persistentes ficam no
+arquivo externo. Portanto, o mesmo snapshot com outro card não define a mesma
+entrada. Um hash do estado serializado não substitui essa identificação.
+Versões distintas do formato exigem regiões comprovadamente estáveis;
+não compare arquivos v6/v7 inteiros como se tivessem o mesmo layout.
+
+O replay GoW I de 14.100 frames preserva as 117 imagens entre o runner atual
+e o build coerente C45/C46; frame final e contagem de ciclos coincidem. Há 33 bytes diferentes:
+um em FPR7 e 32 em RAM EE; não há equivalência integral. O executável histórico
+reproduz seu estado/imagens antigos, mas o controle atual termina em outra
+situação de combate. Nos controles de 121 frames, a primeira etapa testada
+divergente é C23, da divisão EE. Isso localiza uma fronteira para investigação;
+não decide a correção numérica nem a causa completa do QTE.
+
+Usar card novo ou formatado não alterou o percurso do executável histórico
+nem do controle atual. C45/C46 foi testado com card formatado. A trajetória
+exige comparação independente antes de aceitar
+fidelidade/timing ou reclassificar o resultado. Não normalize imagens, clocks
+ou lógica do jogo para fazer um roteiro antigo passar.
+[Condições, controles e limites](evidence/gow1-precision-replay.json).
