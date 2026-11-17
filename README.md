@@ -10,6 +10,8 @@ runtime PS2, GS, IOP, SPU2, IPU e host nativo do **PS2 Web Recomp, de Samir
 Nuri e contribuidores**. O upstream já oferece execução nativa e wgpu.
 O launcher usa o núcleo portátil do **REA Launcher SDK, de AkitaOnRails e
 contribuidores**; SDL2 fornece janela/input/áudio, e wgpu-native acessa Metal.
+O resultado de RSQRT.S EE reutiliza o modelo inteiro **PS2Float, do PCSX2 Dev
+Team, GitHubProUser67 e contribuidores**, com licença GPL-3.0-or-later.
 
 ## O que acrescentamos
 
@@ -49,7 +51,8 @@ fidelidade completa e demais plataformas continuam abertos.
 
 Requer Git, Python 3.11+, Rust 1.95+, Clang C++20 com `std::format`, Objective-C++ e macOS
 14.4+ para as primitivas de fila. Bootstrap prepara CMake, Ninja, SDL2 e
-wgpu dentro do workspace. Use o Cargo wrapper para manter o cache local.
+wgpu e as duas fontes fixadas do modelo EE dentro do workspace.
+Use o Cargo wrapper para manter o cache local.
 
 ```sh
 ./scripts/bootstrap.sh

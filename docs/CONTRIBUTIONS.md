@@ -403,3 +403,25 @@ GoW I 1× tem imagens amostradas e GS final iguais após load; GoW II conserva
 uma diferença curta no primeiro frame. Pixels GPU/entrelaçamento e estados
 gerais não estão homologados. [Contrato](rendering.md#histórico-de-dimensões-nos-snapshots),
 [evidência](evidence/gs-target-history.json). Nenhum envio externo.
+
+## C45 — Resultado RSQRT EE e coerência AOT
+
+Destino: PS2 Web Recomp/runtime e integração de build; rascunho, sem envio externo.
+O cálculo anterior diverge em duas das 39 linhas RSQRT publicadas pelo
+ps2autotests. Proposta: reutilizar a unidade numérica inteira PS2Float original,
+do PCSX2 Dev Team, GitHubProUser67 e contribuidores, sob GPL-3.0-or-later.
+Uma função C numérica alimenta o helper EE; flags C25 e aritmética VU mantêm
+seus contratos. [Origem e termos](../native/ee_fpu/README.md).
+
+Nossa integração verifica dois arquivos fixados e deriva uma unidade interna
+sem alterar os corpos matemáticos. A revisão de conteúdo recompila runtime/AOT
+juntos. Receipt bem-sucedido associa archive e headers; o consumidor GS recusa
+vínculos ausentes ou divergentes, inclusive após refresh falho.
+
+A fixture numérica passa 125 slots/2.064 bytes, com controle anterior de 14
+diferenças e 47 casos de flags preservados. Falhas pré-compilação/pós-link,
+header alterado tardiamente, retry, cache aquecido e card próprio com dados
+são conferidos. O cruzamento amplo entre modelos é evidência complementar,
+sem novas medições físicas. Estados/timing e desempenho dos jogos exigem
+validação própria. [Método](differential-testing.md#resultado-numérico-rsqrt-ee),
+[evidência](evidence/fpu-rsqrt-runtime.json).

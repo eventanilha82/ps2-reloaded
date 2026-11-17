@@ -10,6 +10,10 @@ elif [ $# -ne 0 ]; then
   echo 'usage: scripts/bootstrap.sh [--dependencies-only]' >&2
   exit 2
 fi
+if [ "$BUILD_CLI" = 0 ] && [ ! -x "$ROOT/bin/ps2-reloaded" ]; then
+  echo '--dependencies-only requires the prebuilt CLI from the extracted package.' >&2
+  exit 1
+fi
 if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
   echo 'This bootstrap currently pins native graphics artifacts for macOS ARM64.' >&2
   exit 1
@@ -41,8 +45,10 @@ cmake --build .work/native-tools --target eerecomp vurecomp ps2runtime -j 4
 python3 scripts/sign_local_tools.py --runtime-tools
 if [ "$BUILD_CLI" = 1 ]; then
   "$ROOT/scripts/cargo.sh" build --release --workspace --locked
+  "$ROOT/target/release/ps2-reloaded" --project "$ROOT" prepare-runtime-sources
   echo 'Local native dependencies and Rust CLI are ready.'
 else
+  "$ROOT/bin/ps2-reloaded" --project "$ROOT" prepare-runtime-sources
   echo 'Local native dependencies are ready; the packaged CLI was preserved.'
 fi
 

@@ -17,6 +17,20 @@ pub(crate) fn directory(ctx: &ContextPaths) -> PathBuf {
     ctx.project.join(".work/native-tools/adapted")
 }
 
+pub(crate) fn workspace(ctx: &ContextPaths) -> Result<PathBuf> {
+    let upstream = ctx.upstream().canonicalize()?;
+    let owner = upstream
+        .parent()
+        .and_then(Path::parent)
+        .context("Unexpected upstream layout")?
+        .to_owned();
+    ensure!(
+        ctx.project.starts_with(&owner),
+        "Native source cache must belong to this workspace"
+    );
+    Ok(owner)
+}
+
 pub(crate) fn revision() -> String {
     let source = format!(
         "{RUNTIME_REV}\n{}",
@@ -34,13 +48,9 @@ pub(crate) fn prepare(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Re
         .join(".work/native-tools")
         .canonicalize()
         .context("Run scripts/bootstrap.sh first")?;
-    let upstream = ctx.upstream().canonicalize()?;
-    let owner = upstream
-        .parent()
-        .and_then(Path::parent)
-        .context("Unexpected upstream layout")?;
+    let owner = workspace(ctx)?;
     ensure!(
-        ctx.project.starts_with(owner) && base == owner.join(".work/native-tools"),
+        ctx.project.starts_with(&owner) && base == owner.join(".work/native-tools"),
         "Recompiler cache must belong to this workspace"
     );
     let guard = instance::single_at(&base.join("adapted.lock"))?;

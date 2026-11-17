@@ -9,6 +9,7 @@ adaptações gerais auditadas. [Créditos e responsabilidades](docs/credits.md).
 | Componente usado | Licença | Papel e fonte |
 |---|---|---|
 | PS2 Web Recomp — Samir Nuri | MIT | Recompiladores, runtime, host e scripts; [fonte fixada](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b), [notice preservado](licenses/ps2-web-recomp-MIT.txt) |
+| PS2Float — PCSX2 Dev Team, GitHubProUser67 e contribuidores | GPL-3.0-or-later | Resultado numérico RSQRT.S EE em novos builds/refreshes; [fonte fixada](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674), [adaptador e termos](native/ee_fpu/README.md). Bootstrap verifica dois arquivos; os corpos matemáticos originais são reutilizados. |
 | Play! — Jean-Philip Desjardins | BSD-2-Clause | Tabelas VLC MPEG/IPU herdadas por PS2 Web; [notice preservado](licenses/ps2-web-recomp-Play-BSD-2-Clause.txt) |
 | REA Launcher SDK — AkitaOnRails e contribuidores | MIT OR Apache-2.0 | Núcleo Rust portátil; [fonte fixada e licenças](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) |
 | SDL2 2.32.10 — Sam Lantinga e contribuidores | zlib | Janela, input e áudio; [licença na revisão usada](https://github.com/libsdl-org/SDL/blob/5d249570393f7a37e037abf22cd6012a4cc56a71/LICENSE.txt) |
@@ -17,7 +18,7 @@ adaptações gerais auditadas. [Créditos e responsabilidades](docs/credits.md).
 | Ninja 1.13.0 | Apache-2.0 | Ferramenta local de build; [fonte](https://github.com/ninja-build/ninja/tree/v1.13.0) |
 | Gitleaks 8.30.1 | MIT | Scanner antes do push e na CI; [fonte](https://github.com/gitleaks/gitleaks/tree/v8.30.1) |
 | Crates Rust | Conforme cada pacote | Dependências diretas/transitivas fixadas em [Cargo.lock](Cargo.lock) |
-| ps2autotests — unknownbrackets e contribuidores | ISC | Observações publicadas de FCR, DIV.S e SQRT.S, usadas somente nos oráculos de teste; [revisão fixada](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [notice preservado](licenses/ps2autotests-ISC.txt) |
+| ps2autotests — unknownbrackets e contribuidores | ISC | Observações publicadas de FCR, DIV.S, SQRT.S e RSQRT.S, usadas somente nos oráculos de teste; [revisão fixada](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [notice preservado](licenses/ps2autotests-ISC.txt) |
 | PCSX2 — PCSX2 Dev Team e contribuidores | GPL-3.0-or-later | GS 2.8.2 reutilizado nas provas e base do componente experimental [native/gs_wgpu](native/gs_wgpu/README.md): [fonte fixada](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [termos preservados](native/gs_wgpu/COPYING.GPLv3), [proveniência](native/gs_wgpu/provenance.json). C43 deriva uma unidade GS por [receita com hashes](patches/pcsx2-gs-rta-clear.toml), sob a mesma GPL. Não selecionado pelos runners ou pacote vigentes. [Escopo](docs/evidence/gs-wgpu-assessment.json) |
 | FreeType — David Turner, Robert Wilhelm, Werner Lemberg e contribuidores | FTL | Tipografia do GS/ImGui no build experimental; [projeto](https://freetype.org/) |
 | libpng — contribuidores libpng | libpng-2.0 | Imagens no build GS experimental; [projeto](http://www.libpng.org/pub/png/libpng.html) |
@@ -36,8 +37,9 @@ O bootstrap obtém checkouts locais ignorados pelo Git; Cargo resolve o SDK
 pela revisão Git. Ferramentas permanecem locais ao workspace.
 
 A licença [MIT raiz](LICENSE) cobre nossas contribuições fora de componentes
-com licença específica. `native/gs_wgpu/`, incluindo nossas adaptações e
-fixtures desse componente, usa GPL-3.0-or-later. Os avisos/licenças dos
+com licença específica. `native/gs_wgpu/` e `native/ee_fpu/`, incluindo
+suas adaptações, usam GPL-3.0-or-later. O runtime compilado com PS2Float
+contém esse componente GPL; sua licença não se reduz à MIT do coordenador Rust. Os avisos/licenças dos
 componentes continuam aplicáveis. O código IPU herdado mantém a exceção de
 proveniência BSD identificada pelo próprio upstream. Os textos preservados
 em `licenses/` conservam autoria, condições e avisos.

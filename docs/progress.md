@@ -36,8 +36,8 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
 | Divisão EE | C23: 76 casos/1.280 bytes; 36 resultados de hardware publicados, flags por contrato e variantes próprias; regressões de conversão e VU preservada |
 | Raiz EE / cache | C24: 46 casos/800 bytes; todos os 21 resultados SQRT publicados; upgrade de gerador, falha/rollback/retry e cache aquecido verificados |
-| Flags RSQRT EE | C25: 47 casos/816 bytes de FCR31 verificados; caracterização numérica AOT falhou em 14/125 slots, ligados às duas linhas publicadas já divergentes; precisão aberta |
-| Precisão RSQRT — prova privada | Modelo inteiro reutilizado do PS2Float: 14→0 divergências nos 125 slots AOT; 47 casos de flags preservados. GoW I/II mantêm 57 imagens e comandos GS, com diferenças reais de RAM nos estados. Custo ABBA inconclusivo, duas amostras por modo. Extração sem stubs qualificada; runtime vigente inalterado. [Escopo](evidence/fpu-rsqrt-model.json) |
+| Flags RSQRT EE | C25: 47 casos/816 bytes de FCR31 verificados; resultado numérico tem gate separado C45 |
+| Resultado RSQRT EE C45 | PS2Float integrado em novos builds/refreshes: 14→0 diferenças em 125 slots/2.064 bytes, com os 47 casos de flags preservados. Revisão coerente runtime/AOT, vínculo archive/13 headers, falha/rollback/retry e cache aquecido conferidos. Replays privados 2× dos dois jogos preservam 57 imagens/comandos GS; RAM muda em 40/64 bytes. Runners normais e candidata gráfica preservados; sem medição de FPS/áudio. [Escopo](evidence/fpu-rsqrt-runtime.json) |
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
 | Progressão GoW I | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel, desde checkpoints; nado, rede, vigas e cinematic dos arqueiros concluídos |
 | Replay GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
@@ -98,6 +98,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [divisão EE C23](evidence/fpu-div.json),
 [raiz EE/cache C24](evidence/fpu-sqrt.json),
 [flags RSQRT C25](evidence/fpu-rsqrt-flags.json),
+[resultado RSQRT/cache C45](evidence/fpu-rsqrt-runtime.json),
 [resolução interna C26](evidence/internal-resolution.json),
 [agendamento do raster C28](evidence/gpu-raster-scheduling.json),
 [descritores GS C29](evidence/gpu-format-descriptors.json),

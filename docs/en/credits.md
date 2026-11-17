@@ -12,6 +12,7 @@ REA Launcher SDK core, by AkitaOnRails and contributors.
 | Project and authorship | Responsibility here | Used version/revision | License |
 |---|---|---|---|
 | [PS2 Web Recomp — Samir Nuri / snuri00](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b) | `eerecomp`, `vurecomp`, discovery/build pipeline; EE/VU, DMA, IOP, GS, SPU2 and IPU runtime; existing native host | `e026b971324068773eed88bf502437de9e581b6b` | MIT, with the IPU table BSD notice below |
+| [PS2Float — PCSX2 Dev Team, GitHubProUser67 and contributors](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674) | EE RSQRT.S numerical result; reused integer square-root/division, with separate flags and VU paths | `0392a64e992ac3fa5445dbe484933616cb204674` | GPL-3.0-or-later |
 | [REA Launcher SDK — AkitaOnRails and contributors](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) | Hashing, filesystem operations, paths, locks, logs and Rust test helpers | `ff00ab96b04789c6b92a2a54c75ad58315da1f2c` | MIT OR Apache-2.0 |
 | [SDL2 — Sam Lantinga and contributors](https://github.com/libsdl-org/SDL/tree/5d249570393f7a37e037abf22cd6012a4cc56a71) | Window, events, keyboard/gamepad and audio output; local static build | 2.32.10, commit `5d249570393f7a37e037abf22cd6012a4cc56a71` | zlib |
 | [wgpu-native — gfx-rs and contributors](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1) | GS native graphics API, using Metal on macOS | v29.0.1.1, SHA-256-verified ARM64 artifact | MIT OR Apache-2.0 |
@@ -67,22 +68,26 @@ identified individually in the Cargo inventory; Gitleaks and build tools
 serve development tasks.
 
 [ps2autotests — unknownbrackets and contributors](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
-provides the hardware observations used by the FPU control and DIV.S/SQRT.S oracles.
+provides the hardware observations used by the FPU control and DIV.S/SQRT.S/RSQRT.S oracles.
 The revision and `fcr`, `muldiv`, `sqrt` and `shared.h` hashes are pinned; derived
 expectations retain the [ISC notice](../../licenses/ps2autotests-ISC.txt).
 This is test data; no code from that project is linked into the runtime.
 
 The RSQRT flag contract uses the hardware report by
 [pstef and GitHubProUser67's confirmation in PCSX2](https://github.com/PCSX2/pcsx2/pull/12001#issuecomment-5074203305).
-These are behavior facts used by an original fixture; no emulator or
-soft-float model code was incorporated.
+That report supports the C25 flag fixture. For numerical results, C45
+incorporates an audited extraction of original PS2Float code under GPL in
+[`native/ee_fpu/`](../../native/ee_fpu/README.en.md). Mathematics belongs to the
+reused model; extraction, interface, staging and AOT/header binding are ours.
+New builds and `refresh-runtime` use C45; older cached runners remain runnable
+until an explicit refresh.
 
 Revisions/artifacts: [pins](../../third_party/pins.toml) and [Cargo.lock](../../Cargo.lock).
 On GitHub, `third_party/` contains the manifest; bootstrap obtains local
 checkouts. [Code map](development.md) · [Licenses](../../THIRD_PARTY.en.md).
 
 The root MIT license covers original contributions outside components with
-specific licenses; `native/gs_wgpu/` uses GPL-3.0-or-later. Component
+specific licenses; `native/gs_wgpu/` and `native/ee_fpu/` use GPL-3.0-or-later. Component
 licenses/notices retain their authorship and remain applicable. The macOS
 candidate gathers notices for Rust crates resolved for ARM64; components
 obtained by bootstrap retain their licenses. Other binaries/platforms require

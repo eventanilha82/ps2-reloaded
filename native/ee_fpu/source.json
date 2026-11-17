@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "input_pin": "pcsx2-ee-div-unit-model",
+  "header_inline_tokens": 8,
+  "ranges": [
+    {
+      "begin": "struct CSAResult\n",
+      "end": "//****************************************************************\n// Booth Multiplier",
+      "sha256": "7879d929503e69df1a615df37aee6c8a9ea3a25a2ad21ff700100641abb15550"
+    },
+    {
+      "begin": "PS2Float PS2Float::Div(",
+      "end": "PS2Float PS2Float::Sqrt(",
+      "sha256": "5d537124cda860feca847ac6f64868beb8328c41be934c3e9561c67ddb3dba97"
+    },
+    {
+      "begin": "PS2Float PS2Float::Sqrt(",
+      "end": "PS2Float PS2Float::Rsqrt(",
+      "sha256": "499484d5346a3172868d2d60b3ba64d0e7641fcd1f2244a54481ec42f945429a"
+    },
+    {
+      "begin": "PS2Float PS2Float::Rsqrt(",
+      "end": "PS2Float PS2Float::ERCPR(",
+      "sha256": "4167fa0d95449bc3ab1f7b20e11cca40f2bb8912b05b1af1e155f9c2fbdec4a8"
+    },
+    {
+      "begin": "PS2Float PS2Float::Negate(",
+      "end": "s32 PS2Float::CompareTo(",
+      "sha256": "e88f812ad4fdf08487f08b98693a5988d0bae013985b53580b0cb4df7cc7439b"
+    }
+  ],
+  "preamble": "// PS2 Reloaded source adapter: original divide-unit functions, internal linkage.\n// Source revision 0392a64e992ac3fa5445dbe484933616cb204674, PCSX2 PR 12001.\n#include \"ps2/ee_rsqrt.hpp\"\n#include <bit>\n#include <cstdint>\n#include <string>\nnamespace {\nusing u8 = std::uint8_t;\nusing u32 = std::uint32_t;\nusing s32 = std::int32_t;\n",
+  "wrapper": "} // namespace\nextern \"C\" std::uint32_t ps2_reloaded_ee_rsqrt(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Rsqrt(PS2Float(b)).raw;\n}\n",
+  "output_sha256": "20ab6ed714ca085c22ed6bcd04f5f026f36a1c34e6cd36b63351a25245a370cc"
+}

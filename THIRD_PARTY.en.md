@@ -9,6 +9,7 @@ and maintains audited general adaptations. [Credits and responsibilities](docs/e
 | Used component | License | Role and source |
 |---|---|---|
 | PS2 Web Recomp — Samir Nuri | MIT | Recompilers, runtime, host and scripts; [pinned source](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b), [preserved notice](licenses/ps2-web-recomp-MIT.txt) |
+| PS2Float — PCSX2 Dev Team, GitHubProUser67 and contributors | GPL-3.0-or-later | EE RSQRT.S numerical result in new builds/refreshes; [pinned source](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674), [adapter and terms](native/ee_fpu/README.en.md). Bootstrap verifies two files; original mathematical bodies are reused. |
 | Play! — Jean-Philip Desjardins | BSD-2-Clause | MPEG/IPU VLC tables inherited through PS2 Web; [preserved notice](licenses/ps2-web-recomp-Play-BSD-2-Clause.txt) |
 | REA Launcher SDK — AkitaOnRails and contributors | MIT OR Apache-2.0 | Portable Rust core; [pinned source and licenses](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) |
 | SDL2 2.32.10 — Sam Lantinga and contributors | zlib | Window, input and audio; [license at used revision](https://github.com/libsdl-org/SDL/blob/5d249570393f7a37e037abf22cd6012a4cc56a71/LICENSE.txt) |
@@ -17,7 +18,7 @@ and maintains audited general adaptations. [Credits and responsibilities](docs/e
 | Ninja 1.13.0 | Apache-2.0 | Local build tool; [source](https://github.com/ninja-build/ninja/tree/v1.13.0) |
 | Gitleaks 8.30.1 | MIT | Pre-push/CI scanner; [source](https://github.com/gitleaks/gitleaks/tree/v8.30.1) |
 | Rust crates | Per package | Direct/transitive dependencies pinned in [Cargo.lock](Cargo.lock) |
-| ps2autotests — unknownbrackets and contributors | ISC | Published FCR, DIV.S and SQRT.S observations used only by test oracles; [pinned revision](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [preserved notice](licenses/ps2autotests-ISC.txt) |
+| ps2autotests — unknownbrackets and contributors | ISC | Published FCR, DIV.S, SQRT.S and RSQRT.S observations used only by test oracles; [pinned revision](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [preserved notice](licenses/ps2autotests-ISC.txt) |
 | PCSX2 — PCSX2 Dev Team and contributors | GPL-3.0-or-later | GS 2.8.2 reused in proofs and as the basis of experimental component [native/gs_wgpu](native/gs_wgpu/README.en.md): [pinned source](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [preserved terms](native/gs_wgpu/COPYING.GPLv3), [provenance](native/gs_wgpu/provenance.json). C43 derives one GS translation unit using a [hash-verified recipe](patches/pcsx2-gs-rta-clear.toml) under the same GPL. Not selected by current game runners or package. [Scope](docs/evidence/gs-wgpu-assessment.json) |
 | FreeType — David Turner, Robert Wilhelm, Werner Lemberg and contributors | FTL | GS/ImGui typography in the experimental build; [project](https://freetype.org/) |
 | libpng — libpng contributors | libpng-2.0 | Images in the experimental GS build; [project](http://www.libpng.org/pub/png/libpng.html) |
@@ -36,8 +37,10 @@ Bootstrap obtains ignored local checkouts; Cargo resolves the SDK by Git
 revision. Tools stay within the workspace.
 
 The [root MIT license](LICENSE) covers original contributions outside
-components with a specific license. `native/gs_wgpu/`, including our
-adaptations and its fixtures, uses GPL-3.0-or-later. Component licenses/notices
+components with a specific license. `native/gs_wgpu/` and `native/ee_fpu/`,
+including their adaptations, use GPL-3.0-or-later. A runtime built with
+PS2Float contains that GPL component; its license is not reduced to the Rust
+coordinator's MIT license. Component licenses/notices
 remain applicable. Inherited IPU code retains the BSD
 provenance identified upstream. Preserved texts under `licenses/` retain
 authorship, conditions and disclaimers.

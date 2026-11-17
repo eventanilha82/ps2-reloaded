@@ -54,6 +54,9 @@ enum Action {
     RefreshRuntime { game: String },
     /// Show the host, native tools and pinned runtime availability.
     Doctor,
+    /// Download and verify the pinned open-source EE numeric component (bootstrap only).
+    #[command(hide = true)]
+    PrepareRuntimeSources,
 }
 
 fn execute(cli: Cli) -> Result<()> {
@@ -62,6 +65,10 @@ fn execute(cli: Cli) -> Result<()> {
     let on_signal = cancel.clone();
     ctrlc::set_handler(move || on_signal.store(true, std::sync::atomic::Ordering::Relaxed))?;
     match cli.command {
+        Action::PrepareRuntimeSources => {
+            let prepared = runtime_bridge::ee_fpu::fetch(&ctx, &cancel)?;
+            println!("{}", serde_json::to_string_pretty(&prepared)?);
+        }
         Action::Inspect { iso } => {
             let manifests = game_manifest::load_all(&ctx.project)?;
             let inspection = runtime_bridge::inspect(&ctx, &iso, &manifests)?;

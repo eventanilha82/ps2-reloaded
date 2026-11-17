@@ -15,6 +15,7 @@ cycles do not directly measure PS2 timing.
 | FPU control against hardware observations | 77 original CFC1/CTC1 cases and 1,296 bytes compared with published ps2autotests results | Third-party data; our ELF was not run on a physical console |
 | EE division | 76 cases/1,280 bytes: 36 published DIV.S results, two initial flag states and destination aliases | Contract-derived flags; original variants not run on a physical console |
 | EE square root | 46 cases/800 bytes: all 21 published SQRT.S results, seeded flags and destination aliases | Contract-derived flags; original ELF not run on a physical console |
+| EE RSQRT result | 125 slots/2,064 bytes against 39 published observations; original alias/delay/loop variants | Finite coverage; no new console capture |
 | EE RSQRT flags | 47 cases/816 bytes of FCR31 and canaries; two seeds, aliases and I→D→normal sequence | Contract projections; numeric result is not checked |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
@@ -146,9 +147,9 @@ PCSX2 2.8.2 capture, the recompiler differed in 14 values and matched flags;
 the interpreter differed in 24 values and 46 flags. Complete dumps and the
 collector's mode-disagreement error remain preserved.
 
-RSQRT and exhaustive accuracy remain open. Separate characterization of
-39 published RSQRT results found two numeric differences in the current
-helper; the SQRT gate does not hide them.
+Exhaustive accuracy remains open. Earlier RSQRT characterization found two
+differing numerical rows; the C45 gate below covers that finite set without
+extending the scope of the SQRT gate.
 [C24 evidence](../evidence/fpu-sqrt.json).
 
 ## EE RSQRT flags
@@ -168,48 +169,49 @@ python3 scripts/ee_reference_smoke.py --suite fpu-rsqrt-flags
 The fixture writes only FCR31 and retains canaries; it neither masks nor
 approves numeric values. All 47 cells match the PCSX2 2.8.2 recompiler;
 its interpreter differs in every cell. Before the fix, 37 cells differed.
-`fp::rsqrt`, VU, codegen and generator revision remain unchanged. The two
-numeric differences among 39 published results remain open. An alternative
-composition matching that finite set was not adopted without sufficient
-general evidence. [C25 scope and evidence](../evidence/fpu-rsqrt-flags.json).
+C25 preserves `fp::rsqrt`, VU, codegen and generator revision. Its flag
+validation is independent of the numerical result integrated in C45. [C25 scope and evidence](../evidence/fpu-rsqrt-flags.json).
 
-A private observation executed all 39 published numerical rows (34 distinct
-raw operand pairs) through the complete AOT path. Its 125 slots include
-distinct/aliased destinations, branch delay slots and two four-iteration loops
-with verified final counters. The numerical gate **failed in 14 slots**, all
-from the two previously differing rows: Fs/Ft `3F800000/41C80000` and
-`3F800000/7F800001`. Aliases/control forms are projections, not new physical
-measurements. FCR31 was only observed; this neither expands the flag oracle
-nor establishes a passing automatic regression. Private generator/logs,
-hashes, stops and limits are in the same evidence. The runtime is unchanged.
+Earlier AOT characterization found 14/125 differing slots from Fs/Ft
+`3F800000/41C80000` and `3F800000/7F800001`. The C45 numerical gate reproduces
+this negative control; original data remain in the
+[C25 evidence](../evidence/fpu-rsqrt-flags.json).
 
-## RSQRT numerical model
+## EE RSQRT numerical result
 
-The private proof reuses the integer `PS2Float` model from
-[PCSX2 PR #12001](https://github.com/PCSX2/pcsx2/pull/12001), at the revision
-pinned in `third_party/pins.toml`. It computes square root and division in
-25 radix-2 steps; only the numerical result reaches the EE helper. C25 still
-owns flags, with independent raw-Ft-sign and zero tests. VU is unchanged.
-The model matches all 96 published DIV/SQRT/RSQRT results. AOT reduces the
-14 differences to zero in the same 125 slots; the flag fixture retains all
-816 bytes. This does not expand the hardware-observed set.
+C45 integrates the integer `PS2Float` model from [PCSX2 PR #12001](https://github.com/PCSX2/pcsx2/pull/12001),
+at the GPL revision pinned in `third_party/pins.toml`. Rust verifies two files
+and derives one C++ unit with the original mathematical bodies. A numerical
+C entry feeds `fpu_rsqrt`; C25 still owns FCR31 and VU retains its existing
+path. [Source and license](../../native/ee_fpu/README.en.md).
 
-A private extraction preserves the original mathematical bodies and limits
-the interface to one numerical C function. The class and helpers are internal
-to one C++ unit, without host stubs or PCSX2 global symbols. It repeats the
-96/125/47 controls. Crosschecking 1,069,312 pairs against the related C port
-finds no differences, but remains a model comparison. The original code is
-GPL-3.0-or-later; the C port's LGPL declaration is not used as permission to
-integrate that port into the runtime.
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-rsqrt
+```
 
-In both games' 2× replays, all 57 sampled images and GS inputs equal the
-current control. Snapshots differ in 50/78 bytes, including 40/64 bytes of
-EE RAM; these are not classified as mere padding. ABBA measures the complete
-original model, without capture or dual evaluation, in one binary: two
-samples per mode and variation exceeding the −0.46% mean delta. Cost is
-inconclusive and does not qualify the smaller extraction. Adoption requires
-integrated staging, cache and gates; the current runtime and FPS/audio
-acceptance remain separate. [Receipts, conditions and limits](../evidence/fpu-rsqrt-model.json).
+The original fixture executes 39 published results, with 34 unique raw pairs:
+distinct/aliased destinations, branch delay and two loops produce 125 slots.
+All 2,064 bytes check values, counters and canaries; this mailbox does not
+store FCR31. The frozen oracle derives from published observations, without
+computing expectations with the model under test. The previous control differs
+in 14 values; the integration passes all, retaining the 47 flag cases.
+
+A content revision forces consistent runtime/AOT recompilation. Only successful
+builds bind the archive to 13 headers in the receipt; GS import requires that
+binding. Pre-compilation failures, post-link failures and late header edits
+are refused, with previous-runner recovery, retry and warm-cache behavior
+checked. A synthetic card containing nonempty data remains intact.
+
+ASan/UBSan crosscheck the actual derived source with a related C port:
+1,069,312 pairs without differences. This compares models and adds no physical
+observations. Exhaustive accuracy, game states/timing and FPS/audio have separate
+criteria. [C45 evidence](../evidence/fpu-rsqrt-runtime.json).
+Across private 2× replays, 57 captures and GS inputs match the reference.
+GoW I/II snapshots change in 51/77 bytes, including 40/64 real EE RAM bytes.
+Differences remain preserved; the comparison does not certify complete states.
+
+The [earlier private proof](../evidence/fpu-rsqrt-model.json) retains its results
+and inconclusive cost measurement; it does not measure this integration.
 
 ## Checkpoint consistency
 

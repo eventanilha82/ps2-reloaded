@@ -1,4 +1,5 @@
 //! Developer-only GS/AOT runner build. The normal game receipt is read-only.
+use crate::native_inputs::collect;
 use crate::{
     ContextPaths, RUNTIME_REV, SDK_REV, check_runtime_revision, gs_component, gs_source,
     native_arch, prepare_stage, run_logged, sha256, source_patch, verify,
@@ -40,44 +41,6 @@ struct Package {
     version: String,
 }
 
-fn collect(root: &Path, directory: &Path, files: &mut BTreeMap<String, String>) -> Result<()> {
-    fn walk(
-        root: &Path,
-        directory: &Path,
-        files: &mut BTreeMap<String, String>,
-        seen: &mut std::collections::BTreeSet<PathBuf>,
-    ) -> Result<()> {
-        ensure!(
-            seen.insert(directory.canonicalize()?),
-            "GS source inventory contains a directory cycle/alias"
-        );
-        for entry in fs::read_dir(directory)? {
-            let path = entry?.path();
-            let meta = fs::metadata(&path)?;
-            if meta.is_dir() {
-                walk(root, &path, files, seen)?;
-            } else {
-                ensure!(
-                    meta.is_file() && files.len() < 2048 && meta.len() <= 16 * 1024 * 1024,
-                    "GS host source inventory exceeds its file/type bound"
-                );
-                let name = path
-                    .strip_prefix(root)?
-                    .to_str()
-                    .context("GS source filename is not UTF-8")?
-                    .to_owned();
-                files.insert(name, sha256(&path)?);
-            }
-        }
-        Ok(())
-    }
-    walk(
-        root,
-        directory,
-        files,
-        &mut std::collections::BTreeSet::new(),
-    )
-}
 fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
     let mut files = BTreeMap::new();
     for name in [
@@ -85,6 +48,8 @@ fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
         "Cargo.toml",
         "third_party/pins.toml",
         "crates/runtime-bridge/src/lib.rs",
+        "crates/runtime-bridge/src/ee_fpu.rs",
+        "crates/runtime-bridge/src/native_inputs.rs",
         "crates/runtime-bridge/src/native_tools.rs",
         "crates/runtime-bridge/src/source_patch.rs",
         "crates/runtime-bridge/src/gs_runner.rs",
@@ -95,6 +60,7 @@ fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
         files.insert(name.into(), sha256(&ctx.project.join(name))?);
     }
     collect(&ctx.project, &ctx.project.join("patches"), &mut files)?;
+    collect(&ctx.project, &ctx.project.join("native/ee_fpu"), &mut files)?;
     collect(
         &ctx.project,
         &ctx.project.join("native/gs_wgpu/runtime"),
@@ -219,6 +185,11 @@ pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) 
         "AOT build must belong to the selected state directory"
     );
     let game_aot = native.join("libps2game.a");
+    receipt
+        .aot_binding
+        .as_ref()
+        .context("AOT has no verified runtime binding; refresh-runtime before GS import")?
+        .verify(&game_aot, &normal_stage.join("runtime/include"))?;
     ensure!(
         game_aot.is_file(),
         "AOT archive is missing; build the game first"
@@ -296,9 +267,10 @@ pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) 
         "GS runner stage changed; inspect it before reuse"
     );
     let headers = verify_headers(
-        &normal_stage.join("runtime/include/ps2"),
-        &stage.join("runtime/include/ps2"),
+        &normal_stage.join("runtime/include"),
+        &stage.join("runtime/include"),
     )?;
+    crate::ee_fpu::verify_stage(ctx, &stage.join("runtime"))?;
     let build_dir = directory.join("build");
     gs_source::private_directory(&build_dir)?;
     private_build_tree(&build_dir)?;

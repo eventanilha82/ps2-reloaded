@@ -396,3 +396,25 @@ GoW I 1× retains equal sampled images and final GS state after load; GoW II
 retains a short first-frame difference. GPU pixels/interlacing and general
 states are not accepted. [Contract](rendering.md#target-size-history-in-snapshots),
 [evidence](../evidence/gs-target-history.json). Not submitted upstream.
+
+## C45 — EE RSQRT result and AOT consistency
+
+Target: PS2 Web Recomp/runtime and build integration; draft, not submitted.
+Previous arithmetic differs in two of the 39 RSQRT rows published by
+ps2autotests. Proposal: reuse the original integer PS2Float numerical unit,
+by the PCSX2 Dev Team, GitHubProUser67 and contributors, under GPL-3.0-or-later.
+One numerical C function feeds the EE helper; C25 flags and VU arithmetic
+retain their contracts. [Source and terms](../../native/ee_fpu/README.en.md).
+
+Our integration verifies two pinned files and derives one internally linked
+unit without changing mathematical bodies. A content revision recompiles
+runtime/AOT together. Successful receipts bind archive and headers; the GS
+consumer refuses missing or mismatched bindings, including after failed refresh.
+
+The numerical fixture passes 125 slots/2,064 bytes, with 14 differences in
+the previous control and all 47 flag cases retained. Pre-compilation/post-link
+failures, late header edits, retry, warm cache and an original populated card
+are checked. Broad related-model crosschecking is supporting evidence without
+new physical measurements. Game states/timing and performance require their
+own validation. [Method](differential-testing.md#ee-rsqrt-numerical-result),
+[evidence](../evidence/fpu-rsqrt-runtime.json).

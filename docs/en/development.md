@@ -14,6 +14,8 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/launcher/` | Commands, result presentation and CLI contracts |
 | `crates/game-manifest/` | Game manifests and configuration validation |
 | `crates/runtime-bridge/` | Staging, audited patches, builds, supervised execution and integrity |
+| `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Offline staging of pinned PS2Float source and numerical RSQRT interface; reused original GPL mathematics |
+| `crates/runtime-bridge/src/native_inputs.rs` | Header inventory and successful-build AOT/runtime binding |
 | `crates/runtime-bridge/src/native_tools.rs` | Existing-recompiler cache, generator revision and EE regeneration |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Audited preparation of four GS shaders and an embeddable C++ header; [usage](../../native/gs_wgpu/README.en.md) |
 | `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Verified original GS source, helper extraction and supervised macOS component build |
@@ -72,6 +74,22 @@ Incremental builds may recompile invalidated objects; record
 actual reuse. Size/mtime checks are not content-hash checks. Commercial
 inputs remain read-only.
 
+## EE numerical and AOT consistency
+
+Bootstrap prepares pinned `PS2Float.cpp/.h` in `.cache/ee-fpu/<revision>`.
+Build, refresh and execution never download them. Rust checks whole-file
+hashes and five recipe ranges, then derives one C++ unit for `ps2runtime`,
+with a numerical interface and internal linkage. EE flags and VU retain
+their own contracts. [Source and license](../../native/ee_fpu/README.en.md).
+
+A content revision propagated through the CMake target invalidates runtime/AOT
+objects together, including when restored cache timestamps are newer. Successful
+receipts record the archive and every effective header hash. GS import refuses
+missing or mismatched bindings before compilation. Older runners remain runnable;
+use explicit `refresh-runtime` to update arithmetic or prepare AOT for GS import.
+Failures retain the previous runner and require a valid retry.
+[C45 gate](../evidence/fpu-rsqrt-runtime.json).
+
 ## Experimental GS runner build
 
 C42 provides a macOS ARM64 developer entry after the normal game build and
@@ -120,8 +138,9 @@ upscaled-history failures. [Mechanism and limits](rendering.md#rta-clear-alpha-i
 ## Package and bootstrap
 
 [Distribution](distribution.md) covers the candidate ZIP and installation
-without Rust/Cargo. `bootstrap.sh --dependencies-only` retains the prebuilt
-CLI. C27 checks pinned SDL2 and adds `VERBATIM` to header-copy commands in
+without Rust/Cargo. `bootstrap.sh --dependencies-only` requires and retains
+`bin/ps2-reloaded`; the prebuilt CLI prepares both EE sources through an internal
+command without invoking Cargo. Full bootstrap builds the CLI first. C27 checks pinned SDL2 and adds `VERBATIM` to header-copy commands in
 `.work/sdl2-source`; the checkout stays intact. `.work/sdl2-native` is a
 separate cache, preserving the old `.work/sdl2`. Preflight rejects links in
 known writable namespaces; the source audit is bounded to 120 s.
