@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Unidade numérica EE (C47):** DIV.S/SQRT.S reutilizam os corpos inteiros
+  PS2Float já integrados. Novo gate de console: 359 casos/380 valores,
+  77→0 casos divergentes; flags, VU e formatos de estado preservados.
+
 - **Oráculo CLIP VU:** programas ISC reproduzíveis, 28 leituras VU0 publicadas
   e projeções VU1 em AOT/interpretadores. Controles de registro/seletor e
   9.280 bytes conferidos; transporte EE/DMA compartilhado preserva VIF.

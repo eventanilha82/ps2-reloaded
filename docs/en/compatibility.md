@@ -105,6 +105,13 @@ candidate remain preserved. This checks finite integration without accepting
 complete accuracy, timing, FPS/audio or campaigns.
 [C45 evidence](../evidence/fpu-rsqrt-runtime.json).
 
+C47 reuses that numerical unit for EE DIV.S/SQRT.S in new builds and
+refreshes. All 359 cases/380 values pass, against 77 differing cases/81
+values in the baseline. It includes 21 actual SQRT→DIV sequences; flags and
+VU retain their contracts. This is finite validation against third-party
+observations; game progression, timing and performance need their own evidence.
+[C47 scope](../evidence/ee-divunit-results.json).
+
 C46 checks 570 VIF cases and 164,224 bytes against published observations,
 plus 84 own state/format contracts. The baseline differs in 58 cases.
 This gate covers normal DMA transfers and registers, with first-lane STCYCL

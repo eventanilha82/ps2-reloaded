@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **EE numerical unit (C47):** DIV.S/SQRT.S reuse already integrated
+  PS2Float integer bodies. New console gate: 359 cases/380 values,
+  77→0 differing cases; flags, VU and state formats preserved.
+
 - **VU CLIP oracle:** reproducible ISC programs, 28 published VU0 reads and
   VU1 AOT/interpreter projections. Registration/selector controls and 9,280
   bytes checked; shared EE/DMA transport preserves VIF. No runtime change

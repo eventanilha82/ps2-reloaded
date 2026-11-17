@@ -106,6 +106,13 @@ candidata gráfica anterior permanecem preservados. Isso verifica integração
 finita, sem homologar precisão completa, timing, FPS/áudio ou campanha.
 [Evidência C45](evidence/fpu-rsqrt-runtime.json).
 
+C47 reutiliza a mesma unidade numérica para DIV.S/SQRT.S EE em novos builds
+e refreshes. O gate de 359 casos/380 valores passa integralmente, contra 77
+casos/81 valores divergentes na base. Inclui 21 sequências SQRT→DIV reais;
+flags e VU preservam seus contratos. É validação finita por observações de
+terceiros; progressão, timing e desempenho dos jogos exigem evidência própria.
+[Escopo C47](evidence/ee-divunit-results.json).
+
 C46 verifica 570 casos VIF e 164.224 bytes contra observações publicadas,
 mais 84 contratos próprios de estado/formato. A base diverge em 58 casos.
 Esse gate cobre transferência por DMA normal e registradores, com assinaturas

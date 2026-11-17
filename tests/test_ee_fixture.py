@@ -12,6 +12,7 @@ from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
+from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 
@@ -167,6 +168,26 @@ class EeReferenceTests(unittest.TestCase):
             at = case["offset"]
             self.assertEqual(raw[at + 8:at + 16], b"\xA5" * 8)
             self.assertEqual(raw[at + 4:at + 8], bytes(4) if case["form"] == "loop" else b"\xA5" * 4)
+
+    def test_divunit_console_fixture_identity_and_intermediate_roots(self):
+        elf, layout = fpu_divunit_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/fpu-divunit-reference.json").read_text())
+        observed = json.loads((ROOT / "tests/fixtures/fpu-divunit-observations.json").read_text())
+        self.assertFalse(observed["provenance"]["numeric_model_used_for_expectations"])
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), frozen["layout_canonical_sha256"])
+        raw = divunit_expected_mailbox(frozen, layout)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(layout["cases"]), 359)
+        self.assertEqual(sum(c["bytes_written"] // 4 for c in layout["cases"]), 380)
+        self.assertEqual(sum(c["op"] == "two_step" for c in layout["cases"]), 21)
+        for case in layout["cases"]:
+            at, size = case["offset"], case["bytes_written"]
+            self.assertEqual(raw[at + size:at + 16], b"\xA5" * (16 - size))
+            if case["op"] == "two_step":
+                row = observed["observations"]["witnesses"][case["observation"]]
+                self.assertEqual(struct.unpack_from("<I", raw, at + 4)[0], int(row[3], 16))
 
     def test_last_incomplete_dump_is_refused(self):
         with self.assertRaisesRegex(ValueError, "Incomplete PEEK"):

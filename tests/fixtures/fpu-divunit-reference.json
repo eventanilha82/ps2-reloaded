@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "generator": "tests/fpu_divunit_fixture.py",
+  "observations": "tests/fixtures/fpu-divunit-observations.json",
+  "observations_sha256": "b3ca4291b704977ff5a6f078bad567dd28a7e5ece67f30f5c704b31207583472",
+  "elf_sha256": "3154b4dd5e33cce26dedf072085f7dad03fa15191e086ec59e7980665accd154",
+  "layout_canonical_sha256": "9d50da72f2c81680b74176eb88a2fff0dd82d5849bd1e50d0707d0ee477d5b23",
+  "cases": 359,
+  "numeric_results": 380,
+  "mailbox_bytes": 5808,
+  "scope": "Published selected console outputs in an original EE transport; 21 SQRT\u2192DIV sequences also read the intermediate root. Repeated root results are explicit; no new console capture or FCR31/timing oracle.",
+  "mailbox_sha256": "24107c271f998801252d7190bd2b662605b3a35623c3026fe754ab4c28819821"
+}

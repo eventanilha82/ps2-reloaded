@@ -21,6 +21,7 @@ from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
+from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from synthetic import make_iso
@@ -28,7 +29,7 @@ from synthetic import make_iso
 GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
-              "vif": vif_fixture, "vu-clip": vu_clip_fixture}
+              "vif": vif_fixture, "vu-clip": vu_clip_fixture, "fpu-divunit": fpu_divunit_fixture}
 
 
 def bounded(command, directory, env, name, timeout):
@@ -187,17 +188,19 @@ def inject_link_failure(project, work, target, header_tamper=None, before_compil
 
 
 def rsqrt_cache_story(receipt, project, work, cli, env, layout, expected):
-    """A coherent legacy header, failed upgrade, retry and warm native cache."""
+    """Legacy RSQRT numeric control, failed upgrade, retry and warm cache."""
     stage = Path(receipt["runner"]).parents[2]
     header = stage / "runtime/include/ps2/generated.hpp"
     current = header.read_text()
-    if hashlib.sha256(current.encode()).hexdigest() != "bf7e91f0115f6593761df47d309daf8286c2b958122ea110654d1cf5447997b0":
+    if hashlib.sha256(current.encode()).hexdigest() != "bddb84098398b47724f1119afeba5da110dd69c9e4d351b20df0a18105382800":
         raise RuntimeError("RSQRT cache control needs a header re-audit")
-    legacy = current.replace('#include "ee_rsqrt.hpp"\n', '').replace(
+    # Keep the declarations needed by the current DIV/SQRT callers. Only the
+    # RSQRT numeric body is reverted; this is not an entire historical header.
+    legacy = current.replace(
         'const fp::Result r{ps2_reloaded_ee_rsqrt(a, b), (fp::flush(b) & fp::kAbs) == 0};',
         'const fp::Result r = fp::rsqrt(a, b);')
-    if hashlib.sha256(legacy.encode()).hexdigest() != "49b64d28d7244bf75108ca5cdc2abdd885a65f2117cc118b894ae94245369636":
-        raise RuntimeError("RSQRT legacy header does not reproduce qualified C25")
+    if hashlib.sha256(legacy.encode()).hexdigest() != "628d6217c0645dc15dd6ab345d1da450cfceeb52a2e54758920f6472256fbfbf":
+        raise RuntimeError("RSQRT legacy numeric control differs from its audited header")
     header.write_text(legacy)
     generated = stage / "generated/eeprobe"
     source_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in generated.glob("*.cpp")}
@@ -315,10 +318,11 @@ def main():
     elf, layout = GENERATORS[args.suite]()
     reference = args.suite + "-reference.json"
     frozen = json.loads((ROOT / "tests/fixtures" / reference).read_text())
-    if args.suite in ("vif", "vu-clip"):
+    if args.suite in ("vif", "vu-clip", "fpu-divunit"):
         canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
         layout_equal = hashlib.sha256(canonical).hexdigest() == frozen["layout_canonical_sha256"]
-        expand = vif_expected_mailbox if args.suite == "vif" else vu_clip_expected_mailbox
+        expand = {"vif": vif_expected_mailbox, "vu-clip": vu_clip_expected_mailbox,
+                  "fpu-divunit": divunit_expected_mailbox}[args.suite]
         expected = expand(frozen, layout)
     else:
         layout_equal = layout == frozen["layout"]

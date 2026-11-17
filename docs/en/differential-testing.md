@@ -93,10 +93,10 @@ The native regression requires every byte and runs in `scripts/check.sh --native
 C23 adapts staged headers, validating their hashes and detaching both symlink
 levels used by older builds. `DIV.S` replaces I/D causes, accumulates SI/SD
 and preserves the condition and O/U. Zero divided by zero signals invalid
-operation; nonzero divided by zero signals division by zero. The binary64 →
-EE conversion rounds to nearest, ties to even, retaining the existing
-exponent range. VU keeps its previous conversion by default. CPU and snapshot
-layouts remain unchanged.
+operation; nonzero divided by zero signals division by zero. Numerical
+results use the reused integer unit in C47, described below; conventional
+rounding does not reproduce every console case. VU retains its previous
+helper. CPU and snapshot layouts remain unchanged.
 
 The oracle pins **all 36 DIV.S results** from the
 [published muldiv.expected](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/muldiv.expected),
@@ -109,8 +109,9 @@ cases where the destination aliases an operand.
 python3 scripts/ee_reference_smoke.py --suite fpu-div
 ```
 
-The gate requires the complete block and also checks 15 exact conversions,
-ties/sign/carry/saturation and EE/VU rounding separation. Before C23, 50 cells
+The gate requires the complete block and also checks 15 mathematical
+conversions of the legacy helper, with ties/sign/carry/saturation and the VU
+default preserved. Current EE numerical precision has a separate C47 gate. Before C23, 50 cells
 differed: 49 in flags and two in value, with overlap. In the additional
 PCSX2 2.8.2 capture, the recompiler matched flags but differed in 52 values;
 the interpreter differed in 76 flags and 30 values. Complete dumps and
@@ -125,7 +126,7 @@ once; subsequent executions reuse the binary.
 ## EE square root and AOT cache
 
 C24 makes the existing recompiler emit `fpu_sqrt`, which updates I/D causes,
-accumulates SI and requests nearest conversion for EE. The raw operand sign
+accumulates SI and uses C47 numerical results. The raw operand sign
 determines I, including −0, following the reference contract. VU retains its
 previous path. The oracle pins all 21 SQRT results in the
 [published sqrt.expected](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/sqrt.expected);
@@ -153,6 +154,32 @@ Exhaustive accuracy remains open. Earlier RSQRT characterization found two
 differing numerical rows; the C45 gate below covers that finite set without
 extending the scope of the SQRT gate.
 [C24 evidence](../evidence/fpu-sqrt.json).
+
+## EE divide-unit results
+
+`DIV.S` and `SQRT.S` call the integer `PS2Float::Div` and `Sqrt` bodies already
+reused by RSQRT in C45. Mathematical bodies remain intact; the new C entries
+return only result bits. Flags and VU retain separate contracts. The content
+revision participates in compilation and AOT/header binding, including the
+experimental GS host.
+
+C47 uses 87 published rows and 35 individual witnesses from yaps2, distributed
+in the pinned ARMSX2 revision. It selects console columns and excludes IEEE
+or model expectations: **359 cases, 380 values and 5,808 bytes**. Twenty-one
+SQRT→DIV sequences also read the intermediate root. The baseline differs
+in 77 cases/81 values; the candidate retains every expected byte.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-divunit
+python3 scripts/emit_fpu_divunit.py --source-dir .work/divunit-sources
+```
+
+The second command checks extraction byte for byte against two hash-pinned
+sources; it neither downloads nor executes remote programs. These are
+third-party SCPH-90000 observations under GPL; the authors' raw capture archive
+was not reaudited. This finite coverage does not prove exhaustive precision,
+FCR31, timing or the cause of a game's progression divergence.
+[C47 provenance, results and limits](../evidence/ee-divunit-results.json).
 
 ## EE RSQRT flags
 

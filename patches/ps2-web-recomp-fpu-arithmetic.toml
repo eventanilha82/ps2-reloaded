@@ -1,4 +1,4 @@
-# C23/C24/C25/C45: EE DIV.S/SQRT.S conversion and div-unit status.
+# C23/C24/C25/C45/C47: EE divide-unit results and status.
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 # Published observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
 # Existing VU callers retain their original defaults.
@@ -44,7 +44,7 @@ after = '''    const double root = std::sqrt(to_double(a));
 [[files]]
 path = "generated.hpp"
 before_sha256 = "4d458f0b6b02036f8028086307db785818cf168a6d6c7806d49e52d06874dec4"
-after_sha256 = "bf7e91f0115f6593761df47d309daf8286c2b958122ea110654d1cf5447997b0"
+after_sha256 = "bddb84098398b47724f1119afeba5da110dd69c9e4d351b20df0a18105382800"
 
 [[files.edits]]
 before = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
@@ -53,7 +53,7 @@ before = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint3
     if (r.invalid) c.fcr31 |= 0x30000u;
 }'''
 after = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
-    const fp::Result r = fp::div(a, b, true);
+    const fp::Result r{ps2_reloaded_ee_div(a, b), (fp::flush(b) & fp::kAbs) == 0};
     c.f[fd] = r.value;
     // DIV.S replaces I/D causes, accumulates SI/SD and preserves O/U/C.
     const std::uint32_t cause = r.invalid
@@ -64,7 +64,7 @@ after = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32
 [[files.edits]]
 before = '''inline void fpu_rsqrt(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {'''
 after = '''inline void fpu_sqrt(Cpu &c, unsigned fd, std::uint32_t b) {
-    c.f[fd] = fp::sqrt(b, true);
+    c.f[fd] = ps2_reloaded_ee_sqrt(b);
     const std::uint32_t cause = (b & fp::kSign) ? 0x20000u : 0u;
     c.fcr31 = (c.fcr31 & ~0x30000u) | cause | (cause >> 11);
 }

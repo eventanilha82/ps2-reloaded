@@ -14,7 +14,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/launcher/` | Commands, result presentation and CLI contracts |
 | `crates/game-manifest/` | Game manifests and configuration validation |
 | `crates/runtime-bridge/` | Staging, audited patches, builds, supervised execution and integrity |
-| `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Offline staging of pinned PS2Float source and numerical RSQRT interface; reused original GPL mathematics |
+| `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Offline staging of pinned PS2Float source and numerical EE DIV/SQRT/RSQRT interfaces; reused original GPL mathematics |
 | `crates/runtime-bridge/src/native_inputs.rs` | Header inventory and successful-build AOT/runtime binding |
 | `crates/runtime-bridge/src/native_tools.rs` | Existing-recompiler cache, generator revision and EE regeneration |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Audited preparation of four GS shaders and an embeddable C++ header; [usage](../../native/gs_wgpu/README.en.md) |

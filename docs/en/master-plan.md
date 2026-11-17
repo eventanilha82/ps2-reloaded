@@ -81,6 +81,10 @@ the game's original mode and projection; stretching the output does not qualify.
    ends in a different combat situation. Independent comparison must decide
    fidelity; serialized state and external media are separate inputs.
    [Precision frontier](../evidence/gow1-precision-replay.json).
+   C47 expands the EE numerical gate with 359 cases/380 published console
+   values; DIV/SQRT use the already reused integer bodies. Game states,
+   timing and progression retain their own acceptance requirements.
+
 2. **M6:** assess the GS + wgpu backend, preserving the GS frontend and AOT
    execution. Prove feedback/shaders, window-transition audio, comparable
    performance and additional scenes/games before adopting the alternative.
