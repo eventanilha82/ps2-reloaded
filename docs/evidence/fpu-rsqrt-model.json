@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "date": "2026-11-17",
+  "kind": "Private EE RSQRT numerical-model qualification; documentation only, no default adoption",
+  "host": {
+    "os": "macos",
+    "arch": "aarch64",
+    "processor": "Apple M4"
+  },
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "source": {
+    "original": {
+      "url": "https://github.com/PCSX2/pcsx2/pull/12001",
+      "repository": "https://github.com/GitHubProUser67/pcsx2",
+      "commit": "0392a64e992ac3fa5445dbe484933616cb204674",
+      "license": "GPL-3.0-or-later",
+      "pin": "pcsx2-ee-div-unit-model"
+    },
+    "crosscheck": {
+      "url": "https://github.com/libretro/parallel-ps2",
+      "commit": "cebb30162e338c4f40cd2327091c7a085dc22304",
+      "pin": "parallel-ps2-float-model-crosscheck",
+      "limit": "Related C port, not an independent hardware oracle. Its LGPL header does not remove the original GPL provenance; research only, not selected for runtime integration."
+    },
+    "hardware_data": {
+      "project": "https://github.com/unknownbrackets/ps2autotests",
+      "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+      "license": "ISC",
+      "physical_console_run_by_this_project": false,
+      "derivation": {
+        "private_file": ".work/m5-rsqrt-model/2026-11-16/oracle-derivation.json",
+        "sha256": "79c9850c64f5cf8915b044c260bfe0a9099cc7498de7ad197080538334d770fc"
+      }
+    }
+  },
+  "mechanism": {
+    "numeric": "Reuse original integer radix-2 square-root/division model, 25 steps each. Return only the EE numeric RSQRT result.",
+    "status": "Keep C25 raw-Ft-sign/zero-divisor cause and sticky handling outside the model; do not import model flags.",
+    "preserved": [
+      "VU arithmetic",
+      "guest clocks",
+      "original game logic",
+      "normal runners and cards"
+    ],
+    "prototype_ODR": "Candidate inline helper and every AOT call have one unique name, distinct from the preserved runtime helper. Only fresh coherent builds qualify; earlier inconsistent inline-definition observations are rejected."
+  },
+  "published_numeric_helper": {
+    "results": {
+      "rsqrt": {
+        "rows": 39,
+        "current_failures": 2,
+        "model_failures": 0
+      },
+      "sqrt": {
+        "rows": 21,
+        "current_failures": 0,
+        "model_failures": 0
+      },
+      "div": {
+        "rows": 36,
+        "current_failures": 0,
+        "model_failures": 0
+      }
+    },
+    "diagnostic_exit_code": 2,
+    "current_mismatches": [
+      {
+        "index": 19,
+        "operation": "rsqrt",
+        "a": "3F800000",
+        "b": "41C80000",
+        "expected": "3E4CCCCD",
+        "current": "3E4CCCCC",
+        "model": "3E4CCCCD",
+        "model_flags": "00000000"
+      },
+      {
+        "index": 30,
+        "operation": "rsqrt",
+        "a": "3F800000",
+        "b": "7F800001",
+        "expected": "1F800000",
+        "current": "1F7FFFFF",
+        "model": "1F800000",
+        "model_flags": "00000000"
+      }
+    ],
+    "scope": "96 published rows: 39 RSQRT, 21 SQRT, 36 DIV. The current helper still fails two RSQRT rows; this is not a passing current-runtime numeric gate.",
+    "receipt": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/published-96-v2/result.json",
+      "sha256": "8a07380a5620a8bac97ef04c07896ae6db07ae0d10d204b9c055cfc4d900e774"
+    }
+  },
+  "related_model_crosscheck": {
+    "structured_pairs": 20736,
+    "random_pairs": 1048576,
+    "total_pairs": 1069312,
+    "operation_differences": {
+      "div": 0,
+      "sqrt": 0,
+      "rsqrt": 0
+    },
+    "sanitizers": "ASan and UBSan; completed, no diagnostic on stderr",
+    "scope": "Original C++ versus related C port, raw results and model flags. No new physical observations or PS2 error-rate claim.",
+    "receipt": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/cross-models-02/result.json",
+      "sha256": "0df20e7823c4e4b6d56aa8f827d0a663a1eff2b576ea49fb9a2ea680e65b12b9"
+    }
+  },
+  "coherent_AOT": {
+    "published_rows": 39,
+    "distinct_raw_pairs": 34,
+    "numeric_slots": 125,
+    "baseline_numeric_differences": 14,
+    "model_numeric_differences": 0,
+    "forms": "117 plain/aliased slots, 6 delay slots, 2 four-iteration loops; final loop counters and canaries checked.",
+    "all_non_numeric_mailbox_bytes_equal": true,
+    "flags_fixture_cases": 47,
+    "flags_fixture_bytes": 816,
+    "flags_whole_frozen_mailbox_equal": true,
+    "scope": "Aliases/control forms project the finite published oracle. Numeric-fixture FCR31 is observational; the separate frozen flag fixture supplies the flag regression.",
+    "comparison": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/aot-odr-comparison.json",
+      "sha256": "fdfc6857d757a5d49cc136e4249178d902279657cc6f04dbfcc929be7ef84c24"
+    }
+  },
+  "closed_source_subset": {
+    "recipe": {
+      "upstream_commit": "0392a64e992ac3fa5445dbe484933616cb204674",
+      "upstream_url": "https://github.com/GitHubProUser67/pcsx2",
+      "license": "GPL-3.0-or-later",
+      "source_sha256": "2fa504d2ec7fbad7c3c7a40ea0e106f67e19321d46c2b6c54328327be53f5511",
+      "header_sha256": "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b68",
+      "body_ranges_sha256": [
+        "7879d929503e69df1a615df37aee6c8a9ea3a25a2ad21ff700100641abb15550",
+        "5d537124cda860feca847ac6f64868beb8328c41be934c3e9561c67ddb3dba97",
+        "499484d5346a3172868d2d60b3ba64d0e7641fcd1f2244a54481ec42f945429a",
+        "4167fa0d95449bc3ab1f7b20e11cca40f2bb8912b05b1af1e155f9c2fbdec4a8",
+        "e88f812ad4fdf08487f08b98693a5988d0bae013985b53580b0cb4df7cc7439b"
+      ],
+      "class_adaptation": "Remove pragma once, replace __fi with inline; no layout or body edits.",
+      "linkage": "Original class, type aliases and helper functions in anonymous namespace; one C numeric wrapper.",
+      "mathematical_bodies_unchanged": true,
+      "output_sha256": "496db1560049f6137c3860ee0fc400fd99bf42cc8caf4470b79c3d1a613e1b0a",
+      "output_bytes": 7705,
+      "host_stubs": [],
+      "external_dependencies": [
+        "C++20 standard library"
+      ],
+      "scope": "Private clean-source feasibility; no runtime or default adoption."
+    },
+    "global_defined_symbols": [
+      "ps2_reloaded_ee_rsqrt_model"
+    ],
+    "published_rows": {
+      "rows": 96,
+      "failures": 0
+    },
+    "model_crosscheck_pairs": 1069312,
+    "model_crosscheck_differences": 0,
+    "numeric_slots": 125,
+    "numeric_differences": 0,
+    "numeric_mailbox_sha256": "ca5c0731c5cabb2fc2a002dc236a66941ef63b9809ee3e9ec0a0d054a1f11ed5",
+    "flag_cases": 47,
+    "flag_mailbox_bytes": 816,
+    "flag_mailbox_sha256": "dec75922f9e09160a22c50d50de29316ef095495f0ae6844ca716b2f93bfb161",
+    "check": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/clean-model-check/result.json",
+      "sha256": "c3198e6dee311b4d26ed931fb189e93f8bf6a507c50fa1efa276dce92824f693"
+    },
+    "numeric": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/aot-clean-model/result.json",
+      "sha256": "f3f2f613ae4f800c4d4192dc4b43bfd9059db2af742ab79289d153ce13328156"
+    },
+    "flags": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/flags-clean-model/result.json",
+      "sha256": "aa7fa0aa12edfb09636e9b9f97048b458aab8c6ba767dadee0b1a44d6352cde2"
+    },
+    "scope": "Private single-C++-unit extraction; math bodies unchanged, no Common/Console/page-size stubs or global model class. Same AOT/header inputs, only model archive replaced. No game or cost claim for this smaller extraction."
+  },
+  "cold_game_integration": {
+    "protocol": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/game-replay-plan.json",
+      "sha256": "e0f05fd48393b9b3d21e89dcc3cb1390f22022fc4fe2f859cc46cb3a2fd3f1b0"
+    },
+    "scale": 2,
+    "conditions": "No window/audio, captures every 100 frames and dual arithmetic evaluation. Original control returns current values and matches frozen replays; candidate returns model values.",
+    "games": [
+      {
+        "game": "gow1",
+        "sampled_images": 30,
+        "all_sampled_image_hashes_equal": true,
+        "ordered_GS_inputs_equal": true,
+        "GS_statistics_equal": true,
+        "serialized_snapshot_equal": false,
+        "snapshot_lengths": [
+          42037735,
+          42037735
+        ],
+        "snapshot_differing_bytes_in_overlap": 50,
+        "runner_sha256": "d1e4df699acff4e524449e0e20d35563727aed8979ed1d95417a994b3b6aeb24",
+        "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+        "baseline_log_sha256": "9c9db538eab36b76ad4be22a715d750c531a7ff8cd21bd35258342d161d8e251",
+        "model_log_sha256": "e8be709d1db0f2373af54c0b4951bf3103f2ca77526a516d3109d960f2a06615",
+        "frame_limit": 3000,
+        "difference_counts_by_region": {
+          "Cpu_POD": 1,
+          "EE_RAM": 40,
+          "scratchpad": 0,
+          "remaining_serialized_sections": 9
+        },
+        "baseline_qualification": {
+          "private_file": ".work/m5-rsqrt-model/2026-11-16/game-gow1-baseline-qualification.json",
+          "sha256": "29d82f1283e363da4204cd27be8e51b32662e0f913de28e4cfdcfe3ee36dbb19"
+        },
+        "comparison": {
+          "private_file": ".work/m5-rsqrt-model/2026-11-16/game-gow1-model-comparison.json",
+          "sha256": "9d7d01b057d763f03c1256f95dfb347b1e379fb88019c90947ac719fffb3a234"
+        }
+      },
+      {
+        "game": "gow2",
+        "sampled_images": 27,
+        "all_sampled_image_hashes_equal": true,
+        "ordered_GS_inputs_equal": true,
+        "GS_statistics_equal": true,
+        "serialized_snapshot_equal": false,
+        "snapshot_lengths": [
+          42037827,
+          42037827
+        ],
+        "snapshot_differing_bytes_in_overlap": 78,
+        "runner_sha256": "9417523578c61b0be2036e28888cb59915e2f4f810af4e513964821a283ad4c2",
+        "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+        "baseline_log_sha256": "6906002f69b0a593f25a6b6b4c669b52fc0434f1fcc4fa8eccacbc087b5036ee",
+        "model_log_sha256": "daeb2fef77875e24e89d01ddd8fe561fb9eaeee7e2880aa86ae7b3e26e843190",
+        "frame_limit": 2700,
+        "difference_counts_by_region": {
+          "Cpu_POD": 0,
+          "EE_RAM": 64,
+          "scratchpad": 0,
+          "remaining_serialized_sections": 14
+        },
+        "baseline_qualification": {
+          "private_file": ".work/m5-rsqrt-model/2026-11-16/game-gow2-baseline-qualification.json",
+          "sha256": "2bc11557f498932c2780deca9f0472a4d91658efa2fd60c3d8d9446048a85186"
+        },
+        "comparison": {
+          "private_file": ".work/m5-rsqrt-model/2026-11-16/game-gow2-model-comparison.json",
+          "sha256": "1a53c5693f4ef9795a8b34585b1f3cd525782aeca0bdb1747373600a1f6415c1"
+        }
+      }
+    ],
+    "snapshot_layout": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/snapshot-regions.json",
+      "sha256": "b40a24ef374532afd7c88dffd935c830650aaa3a28a87362e7502a1a865779ce"
+    },
+    "scope": "57 sampled images and ordered GS inputs/statistics match, not complete state equivalence. EE RAM differences are actual guest memory. Remaining sections are not semantically attributed; no independent PS2 game-fidelity, campaign, timing, FPS or audio conclusion."
+  },
+  "cost": {
+    "plan": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/rsqrt-cost-plan.json",
+      "sha256": "0f4154bebb98a239917b9f9e642dc320b6cdee2df40ac50218fde232dc16ad15"
+    },
+    "qualification": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/cost-qualification.json",
+      "sha256": "5552abf882ea571a3e39faec4ef38ccad5790d6c9b73cd36f7c96f2778ce507f"
+    },
+    "comparison": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/cost-comparison.json",
+      "sha256": "8436d113ee8318a59f68f17ddbe971936478b01161df613eb8ff36298fd6654a"
+    },
+    "samples_per_mode": 2,
+    "order": [
+      "base-1",
+      "model-1",
+      "model-2",
+      "base-2"
+    ],
+    "elapsed_ms": {
+      "baseline": [
+        4123.303666,
+        3966.451417
+      ],
+      "model": [
+        4015.528209,
+        4037.206291
+      ]
+    },
+    "mean_ms": {
+      "baseline": 4044.8775415,
+      "model": 4026.3672500000002
+    },
+    "mean_change_percent": -0.4576230382770885,
+    "scale": 2,
+    "window_GS_frames": [
+      2060,
+      2660
+    ],
+    "frames_in_window": 600,
+    "timer_host_archive_sha256": "9ce3315cb56ee21c8cfbd57182319e26ec9cc4174b5c2b59752f193b8b2ea4bc",
+    "rows": [
+      {
+        "label": "base-1",
+        "mode": "baseline",
+        "runner_sha256": "4b29c9949a9f0d1a68b8029466854310b82ee1e755365d7402af2886dd4a385a",
+        "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+        "work_window": {
+          "complete": true,
+          "start_gs": 2060,
+          "end_gs": 2660,
+          "elapsed_ms": 4123.303666,
+          "start_pipelines": 50,
+          "end_pipelines": 50
+        },
+        "EE_RSQRT": {
+          "calls": 200046,
+          "differing_values": 0,
+          "model": 0,
+          "compare": 0
+        },
+        "resources": {
+          "textures": 70,
+          "samplers": 4,
+          "hardware_passes": 34348,
+          "submissions": 1455
+        },
+        "log_sha256": "a6f29a6ee6678ab9e8102df71888e6c6c17375a06cf1cef492060e094692af58"
+      },
+      {
+        "label": "model-1",
+        "mode": "model",
+        "runner_sha256": "4b29c9949a9f0d1a68b8029466854310b82ee1e755365d7402af2886dd4a385a",
+        "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+        "work_window": {
+          "complete": true,
+          "start_gs": 2060,
+          "end_gs": 2660,
+          "elapsed_ms": 4015.528209,
+          "start_pipelines": 50,
+          "end_pipelines": 50
+        },
+        "EE_RSQRT": {
+          "calls": 200046,
+          "differing_values": 0,
+          "model": 1,
+          "compare": 0
+        },
+        "resources": {
+          "textures": 70,
+          "samplers": 4,
+          "hardware_passes": 34348,
+          "submissions": 1455
+        },
+        "log_sha256": "d9a07f9f5dd872acbd47ecd1431178d320ba72f32d2fd2290bfece8ff8822587"
+      },
+      {
+        "label": "model-2",
+        "mode": "model",
+        "runner_sha256": "4b29c9949a9f0d1a68b8029466854310b82ee1e755365d7402af2886dd4a385a",
+        "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+        "work_window": {
+          "complete": true,
+          "start_gs": 2060,
+          "end_gs": 2660,
+          "elapsed_ms": 4037.206291,
+          "start_pipelines": 50,
+          "end_pipelines": 50
+        },
+        "EE_RSQRT": {
+          "calls": 200046,
+          "differing_values": 0,
+          "model": 1,
+          "compare": 0
+        },
+        "resources": {
+          "textures": 70,
+          "samplers": 4,
+          "hardware_passes": 34348,
+          "submissions": 1455
+        },
+        "log_sha256": "c54d3b087f2e0968b9624c539c98a00ff8e9ca72843a8223ba45619771f6ccc6"
+      },
+      {
+        "label": "base-2",
+        "mode": "baseline",
+        "runner_sha256": "4b29c9949a9f0d1a68b8029466854310b82ee1e755365d7402af2886dd4a385a",
+        "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+        "work_window": {
+          "complete": true,
+          "start_gs": 2060,
+          "end_gs": 2660,
+          "elapsed_ms": 3966.451417,
+          "start_pipelines": 50,
+          "end_pipelines": 50
+        },
+        "EE_RSQRT": {
+          "calls": 200046,
+          "differing_values": 0,
+          "model": 0,
+          "compare": 0
+        },
+        "resources": {
+          "textures": 70,
+          "samplers": 4,
+          "hardware_passes": 34348,
+          "submissions": 1455
+        },
+        "log_sha256": "fdd5b5a6e27ada8daff86098ab204b1eed7ee0bc847913569fb08280fc0a0dc0"
+      }
+    ],
+    "interpretation": "Inconclusive. The 18.51 ms mean difference is smaller than observed between-sample variation; two samples per mode do not establish speedup, cost equivalence or absence of regressions.",
+    "scope": "One binary with current/model modes, complete original model and qualified timer with GPU drains at both boundaries. Capture, dual evaluation, digest, profiler, window and audio off. Qualification times excluded. Different numeric results may change operands; wall time is not identical-operand intrinsic cost or pure GPU time. compare=0 means differing_values=0 is not compared. Does not qualify smaller extraction, physical FPS/audio or default adoption."
+  },
+  "integrity": {
+    "normal_artifacts_verified": 8,
+    "original_game_link_inputs_verified": 44,
+    "installed_wgpu_sha256": "e72e8f1777dd0315bfee91c6b7e7b105234d5c1cc1621db4cf92ffee2ac2ae32",
+    "normal_default_changed": false,
+    "GUI_launched": false,
+    "receipt": {
+      "private_file": ".work/m5-rsqrt-model/2026-11-16/final-integrity.json",
+      "sha256": "1fa1a32073f9c593abd85eb41ff0e3101c887bb343f0b569d389f9565f92e343"
+    }
+  },
+  "adoption": {
+    "state": "Not adopted; current helper retains documented numeric mismatches.",
+    "required": [
+      "Audited source staging and licence notices",
+      "Coherent runtime/AOT build and cache refresh/rollback gates",
+      "Integrated synthetic and per-game validation, including state differences",
+      "Separate focused FPS/audio acceptance"
+    ],
+    "milestones_M5_M7_complete": false
+  }
+}

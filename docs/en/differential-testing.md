@@ -183,6 +183,34 @@ measurements. FCR31 was only observed; this neither expands the flag oracle
 nor establishes a passing automatic regression. Private generator/logs,
 hashes, stops and limits are in the same evidence. The runtime is unchanged.
 
+## RSQRT numerical model
+
+The private proof reuses the integer `PS2Float` model from
+[PCSX2 PR #12001](https://github.com/PCSX2/pcsx2/pull/12001), at the revision
+pinned in `third_party/pins.toml`. It computes square root and division in
+25 radix-2 steps; only the numerical result reaches the EE helper. C25 still
+owns flags, with independent raw-Ft-sign and zero tests. VU is unchanged.
+The model matches all 96 published DIV/SQRT/RSQRT results. AOT reduces the
+14 differences to zero in the same 125 slots; the flag fixture retains all
+816 bytes. This does not expand the hardware-observed set.
+
+A private extraction preserves the original mathematical bodies and limits
+the interface to one numerical C function. The class and helpers are internal
+to one C++ unit, without host stubs or PCSX2 global symbols. It repeats the
+96/125/47 controls. Crosschecking 1,069,312 pairs against the related C port
+finds no differences, but remains a model comparison. The original code is
+GPL-3.0-or-later; the C port's LGPL declaration is not used as permission to
+integrate that port into the runtime.
+
+In both games' 2× replays, all 57 sampled images and GS inputs equal the
+current control. Snapshots differ in 50/78 bytes, including 40/64 bytes of
+EE RAM; these are not classified as mere padding. ABBA measures the complete
+original model, without capture or dual evaluation, in one binary: two
+samples per mode and variation exceeding the −0.46% mean delta. Cost is
+inconclusive and does not qualify the smaller extraction. Adoption requires
+integrated staging, cache and gates; the current runtime and FPS/audio
+acceptance remain separate. [Receipts, conditions and limits](../evidence/fpu-rsqrt-model.json).
+
 ## Checkpoint consistency
 
 Before using snapshots in a comparison, check a continuous run against a

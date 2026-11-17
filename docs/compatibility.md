@@ -99,6 +99,11 @@ alterar seu cálculo numérico. A caracterização AOT dos 39 resultados publica
 com aliases e formas de controle, falhou em 14/125 slots nas mesmas duas linhas
 numéricas divergentes. Isso não é aprovação da precisão completa das operações.
 
+O [modelo RSQRT privado](evidence/fpu-rsqrt-model.json) passa nesses 125 slots
+e preserva as flags. Nos dois jogos, 57 imagens/comandos GS permanecem iguais,
+mas os estados contêm diferenças reais de RAM. O runtime vigente não mudou;
+precisão nos jogos, timing e adoção continuam abertos.
+
 Escala opt-in 1–8×: componentes passaram no Metal em todas as escalas;
 capturas de cenas após load real dos dois jogos conferidas em 2×/3× e em
 4096×3584 a 8×. **Acima de 1× é experimental:** C34 corrige o bilinear de fontes renderizadas

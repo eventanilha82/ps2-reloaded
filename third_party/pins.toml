@@ -58,6 +58,29 @@ expected = "tests/cpu/ee_fpu/sqrt.expected"
 expected_sha256 = "05c7a222722b05c894c2ba84c44ebb6afaa4708ea94515055364d4cf1403b6f6"
 license = "ISC"
 
+# Private numeric-model references only; not fetched, staged or linked by bootstrap.
+[[reference]]
+name = "pcsx2-ee-div-unit-model"
+url = "https://github.com/GitHubProUser67/pcsx2"
+commit = "0392a64e992ac3fa5445dbe484933616cb204674"
+source = "pcsx2/PS2Float.cpp"
+source_sha256 = "2fa504d2ec7fbad7c3c7a40ea0e106f67e19321d46c2b6c54328327be53f5511"
+header = "pcsx2/PS2Float.h"
+header_sha256 = "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b68"
+license = "GPL-3.0-or-later"
+
+[[reference]]
+name = "parallel-ps2-float-model-crosscheck"
+url = "https://github.com/libretro/parallel-ps2"
+commit = "cebb30162e338c4f40cd2327091c7a085dc22304"
+source = "pcsx2/ps2float.c"
+source_sha256 = "90f6a70ba391e1ed5d604613c1a2b27200d1bc80dcb6d33e49cfd015aa2f2001"
+header = "pcsx2/ps2float.h"
+header_sha256 = "6300850df74363f5b7f488b22743fdac637ac56c9e3290e2aeab522733065cf0"
+license = "GPL-3.0-or-later"
+port_header_license = "LGPL-3.0-or-later"
+license_scope = "Research only. The C port declares LGPL, while the original model is GPL; the port is not selected for runtime integration."
+
 # Experimental GS component source; normal game bootstrap does not select it.
 [[reference]]
 name = "pcsx2-gs-metal-proof"

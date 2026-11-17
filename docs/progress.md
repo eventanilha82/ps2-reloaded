@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 16/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 17/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
@@ -37,6 +37,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Divisão EE | C23: 76 casos/1.280 bytes; 36 resultados de hardware publicados, flags por contrato e variantes próprias; regressões de conversão e VU preservada |
 | Raiz EE / cache | C24: 46 casos/800 bytes; todos os 21 resultados SQRT publicados; upgrade de gerador, falha/rollback/retry e cache aquecido verificados |
 | Flags RSQRT EE | C25: 47 casos/816 bytes de FCR31 verificados; caracterização numérica AOT falhou em 14/125 slots, ligados às duas linhas publicadas já divergentes; precisão aberta |
+| Precisão RSQRT — prova privada | Modelo inteiro reutilizado do PS2Float: 14→0 divergências nos 125 slots AOT; 47 casos de flags preservados. GoW I/II mantêm 57 imagens e comandos GS, com diferenças reais de RAM nos estados. Custo ABBA inconclusivo, duas amostras por modo. Extração sem stubs qualificada; runtime vigente inalterado. [Escopo](evidence/fpu-rsqrt-model.json) |
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
 | Progressão GoW I | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel, desde checkpoints; nado, rede, vigas e cinematic dos arqueiros concluídos |
 | Replay GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
