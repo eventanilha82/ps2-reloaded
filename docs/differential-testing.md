@@ -251,6 +251,12 @@ DMA chain, IRQ/stalls, consumo parcial do payload, concorrência e temporizaçã
 precisam de cobertura adicional. O snapshot mantém o layout; esta fixture
 não homologa estados completos dos jogos. [Resultados e controles C46](evidence/vif-differential.json).
 
+A caracterização isolada do decoder C da referência usa lookahead sintético
+limitado e conserva as divergências observadas. A telemetria dos dois replays
+registra 31.189.204 UNPACK sem transferências de preenchimento, com 57 imagens
+e comandos GS preservados. Isso delimita o caminho exercitado; a precisão de
+dados brutos de preenchimento permanece aberta.
+
 ## Consistência dos checkpoints
 
 Antes de usar snapshots na comparação, confronte uma execução contínua com

@@ -327,5 +327,259 @@
     "Normal runners and the earlier prepared graphical candidate are preserved. New VIF behavior takes effect only on explicit build/refresh."
   ],
   "commercial_inputs_readonly": true,
-  "commercial_derived_artifacts_published": false
+  "commercial_derived_artifacts_published": false,
+  "fill_characterization": {
+    "date": "2026-11-17",
+    "kind": "Private source-level characterization and real-game path reachability; no product fix or new acceptance oracle",
+    "fixture_sha256": "2e5e14a07341ab01898c31268245f0150dc1a0cb61dc6ef3f93a9595e24bbb00",
+    "reference": {
+      "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "license": "GPL-3.0-or-later",
+      "source_sha256": "3ea4634ef1019627327cf25ac3a4f3a996146d2d6a1cf0c0c0c22afefbc6ecfa",
+      "header_sha256": "a36757a8dc392032d909a1e2d285d9b4ae22c3ed293166d36ba8e5ec1c139e6e",
+      "derived_file_sha256": "9cce6050dd8ddbfe61dc2b6b91a54a73e77707b1f44fbf63ba38633a78e9aa79",
+      "unmodified_algorithm_bodies": true
+    },
+    "cases": 3744,
+    "dimensions": {
+      "units": [
+        0,
+        1
+      ],
+      "formats": [
+        "S32",
+        "S16",
+        "S8",
+        "V2_32",
+        "V2_16",
+        "V2_8",
+        "V3_32",
+        "V3_16",
+        "V3_8",
+        "V4_32",
+        "V4_16",
+        "V4_8",
+        "V4_5"
+      ],
+      "MODE": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "USN": 0,
+      "CL_WL_NUM": [
+        [
+          1,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          8
+        ],
+        [
+          0,
+          4,
+          4
+        ],
+        [
+          1,
+          0,
+          8
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          1,
+          4
+        ]
+      ],
+      "masks": [
+        "disabled",
+        "data",
+        "row",
+        "col",
+        "protect",
+        "mixed"
+      ],
+      "destination_qwords": [
+        252,
+        1020
+      ]
+    },
+    "comparison": {
+      "fill/disabled": {
+        "cases": 416,
+        "memory_differing_cases": 408,
+        "format_defined_lane_differing_cases": 408,
+        "ROW_differing_cases": 188
+      },
+      "fill/data": {
+        "cases": 416,
+        "memory_differing_cases": 408,
+        "format_defined_lane_differing_cases": 408,
+        "ROW_differing_cases": 188
+      },
+      "fill/row": {
+        "cases": 416,
+        "memory_differing_cases": 0,
+        "format_defined_lane_differing_cases": 0,
+        "ROW_differing_cases": 0
+      },
+      "fill/col": {
+        "cases": 416,
+        "memory_differing_cases": 0,
+        "format_defined_lane_differing_cases": 0,
+        "ROW_differing_cases": 0
+      },
+      "fill/protect": {
+        "cases": 416,
+        "memory_differing_cases": 0,
+        "format_defined_lane_differing_cases": 0,
+        "ROW_differing_cases": 0
+      },
+      "fill/mixed": {
+        "cases": 416,
+        "memory_differing_cases": 394,
+        "format_defined_lane_differing_cases": 394,
+        "ROW_differing_cases": 178
+      },
+      "nonfill/disabled": {
+        "cases": 208,
+        "memory_differing_cases": 48,
+        "format_defined_lane_differing_cases": 0,
+        "ROW_differing_cases": 24
+      },
+      "nonfill/data": {
+        "cases": 208,
+        "memory_differing_cases": 48,
+        "format_defined_lane_differing_cases": 0,
+        "ROW_differing_cases": 24
+      },
+      "nonfill/row": {
+        "cases": 208,
+        "memory_differing_cases": 0,
+        "format_defined_lane_differing_cases": 0,
+        "ROW_differing_cases": 0
+      },
+      "nonfill/col": {
+        "cases": 208,
+        "memory_differing_cases": 0,
+        "format_defined_lane_differing_cases": 0,
+        "ROW_differing_cases": 0
+      },
+      "nonfill/protect": {
+        "cases": 208,
+        "memory_differing_cases": 0,
+        "format_defined_lane_differing_cases": 0,
+        "ROW_differing_cases": 0
+      },
+      "nonfill/mixed": {
+        "cases": 208,
+        "memory_differing_cases": 0,
+        "format_defined_lane_differing_cases": 0,
+        "ROW_differing_cases": 0
+      }
+    },
+    "comparison_scope": "Original pinned C decoders/loop with a thin host and forced C path for MODE0. Every reported differing case is retained. Exit zero means characterization completed, not 3744 correct hardware cases. Native memory is not normalized.",
+    "sanitizers": {
+      "reference": "AddressSanitizer only; original function-pointer casts and unaligned C accesses retained",
+      "PS2_Web": "AddressSanitizer and UndefinedBehaviorSanitizer on VIF and own fixture; remaining runtime linked normally"
+    },
+    "logs": {
+      "baseline_stdout_sha256": "f5d6a7fcc1a9baeea0f676bc76765b7e663aab301e85756e09cc0a18b62d90fa",
+      "baseline_stderr_sha256": "72a42baf17e0bf22eab6e153d01fcb01cd25b26782b5832bab93c09e8f3b6205",
+      "instrumented_stderr_sha256": "d4a7b736c12186aec6061b2d5084f18bda3f543f2698ad0c782dbdd0773b5876"
+    },
+    "counter_control": {
+      "same_3744_reported_observations": true,
+      "checked_format_unit_mode_groups": 104,
+      "each_group": {
+        "unpacks": 36,
+        "filling": 24,
+        "fill_vectors": 126,
+        "data_vectors": 63,
+        "data_lanes": 189,
+        "data_transfers": 12
+      },
+      "telemetry_source_sha256": "cc47cbe2b0017d13a1e9e7efdf9afc706c4644d1c6e93faf11b2520b2a0a60f2",
+      "scope": "Consumer-only !shadow counters include VU0/single-thread and VU1 worker; own positive controls establish nonempty fill reporting."
+    },
+    "games_2x": [
+      {
+        "game": "gow1",
+        "scale": 2,
+        "frame_cap": 3000,
+        "runner_sha256": "04aa5cecc89295823839e76e1662254fdad2c8701a5da81960cea7e04f2a7b55",
+        "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+        "capture_count": 30,
+        "all_reference_images_equal": true,
+        "GS_inputs_equal_reference": true,
+        "consumer_counters_equal_EE_command_counts": true,
+        "normal_card_unchanged": true,
+        "original_build_inputs_unchanged": true,
+        "totals": {
+          "unpacks": 15622587,
+          "filling": 0,
+          "fill_vectors": 0,
+          "data_vectors": 0,
+          "data_lanes": 0,
+          "data_transfers": 0
+        },
+        "log_sha256": "fc309a17a02361dd552a2db354828a1d350aa1ef0e125720fe922a80e5ae479a",
+        "reference_log_sha256": "b4a2fbe8b09cba6f618cb0b19ebe1faebe47ad6e39d44c00d362118813a4f689",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "owner_teardown": true
+      },
+      {
+        "game": "gow2",
+        "scale": 2,
+        "frame_cap": 2700,
+        "runner_sha256": "21225bf59e883fbe3fa0ae6cd1b27793f07db9a029bd3843ccdc8714d4075812",
+        "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+        "capture_count": 27,
+        "all_reference_images_equal": true,
+        "GS_inputs_equal_reference": true,
+        "consumer_counters_equal_EE_command_counts": true,
+        "normal_card_unchanged": true,
+        "original_build_inputs_unchanged": true,
+        "totals": {
+          "unpacks": 15566617,
+          "filling": 0,
+          "fill_vectors": 0,
+          "data_vectors": 0,
+          "data_lanes": 0,
+          "data_transfers": 0
+        },
+        "log_sha256": "04a5de975bc2d82440b584c232e7265d989fe1890f6d34d2e9f13fdc100d8234",
+        "reference_log_sha256": "966b74083a2b331d23c608c481fb31fc94f0a33e515bc31983c006f2da9b2509",
+        "exit_code": 0,
+        "timed_out": false,
+        "reaped": true,
+        "frame_limit_reached": true,
+        "explicit_return": true,
+        "owner_teardown": true
+      }
+    ],
+    "reachability": "Zero filling-write UNPACKs among 31,189,204 complete UNPACK commands in these two finite replays. Real-consumer totals equal original EE opcode counters; all 57 images and ordered GS inputs match the controls.",
+    "decision": "Retain product VIF behavior and its explicit raw-fill accuracy gap. These runs do not exercise filling writes; this characterization does not justify a production algorithm or a hardware-fidelity claim.",
+    "limits": [
+      "Artificial bounded lookahead; all supplied bytes initialized. Actual FIFO/fragment boundaries are not reproduced.",
+      "C path forced for MODE0; no application/NEON execution or new physical-console observation.",
+      "USN=0, NUM=4/8 and destination near wrap only. Format-defined lane projection does not establish valid mask0-fill values.",
+      "Nonfill ROW differences involve V3/MODE2-3 and format-indeterminate lanes; no general entire-state equivalence.",
+      "Zero reachability covers only these startup/load/gameplay segments, not other scenes, formats or campaigns.",
+      "Telemetry runners are private copies; elapsed times are not FPS/audio/window performance measurements."
+    ]
+  }
 }
