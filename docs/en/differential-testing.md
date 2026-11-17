@@ -288,14 +288,26 @@ remains open.
 ## Checkpoint consistency
 
 Before using snapshots in a comparison, check a continuous run against a
-resumed replay with identical input. GoW I reproduced the EE CPU, RAM,
-scratchpad and seven captures after resuming at frame 7000. This validates
-that checkpoint in the measured runner, not accuracy against the console.
+resumed replay with identical input, seed and card. In the normal C47/v7
+runtime, GoW I and II retain every final snapshot byte over 1,200-frame
+intervals split after 600: 46,233,178 and 46,233,206 bytes, respectively.
+Final cycle counts and ten post-split images per game also match.
+
+GoW II crosses the split with a direction held. A control that releases it
+after loading changes state and all ten images, confirming input sensitivity.
+Cards remain equal. GoW I uses the existing interpreter for 13 VU programs
+missing from AOT; this is not a performance measurement.
+
+Equality covers what the v7 serializer writes in these intervals. It does
+not prove that every required state is serialized, independent PS2 accuracy,
+global timing, audio or experimental GS v11 state.
+[Identities, controls and limits](../evidence/game-state-roundtrip.json).
 
 Native state format v6 writes some C++ structures as raw blocks. Their
 alignment padding can vary between processes. Preserve whole-file hashes
 and classify field differences; do not modify dumps to force equality.
-[Evidence and limits](../evidence/gow1-state-replay.json).
+The [historical GoW I control](../evidence/gow1-state-replay.json) checked
+EE CPU, RAM, scratchpad and seven captures after frame 7000.
 
 ## M5 expansion
 

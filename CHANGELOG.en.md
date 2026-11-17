@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **C47 state consistency:** GoW I/II retain entire normal v7 snapshots,
+  cycle counts and captures after resuming measured intervals. An input
+  control detects differences; independent comparison and experimental GS remain separate.
+
 - **EE numerical unit (C47):** DIV.S/SQRT.S reuse already integrated
   PS2Float integer bodies. New console gate: 359 cases/380 values,
   77→0 differing cases; flags, VU and state formats preserved.

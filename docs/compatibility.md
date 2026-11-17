@@ -113,6 +113,12 @@ flags e VU preservam seus contratos. É validação finita por observações de
 terceiros; progressão, timing e desempenho dos jogos exigem evidência própria.
 [Escopo C47](evidence/ee-divunit-results.json).
 
+Os snapshots normais C47/v7 foram conferidos por execução contínua e retomada
+em trechos de 1.200 frames por jogo: arquivos finais inteiros, ciclos e dez
+capturas pós-corte coincidem. Um controle de input detecta diferenças reais.
+É consistência interna finita; a comparação independente com PS2 e o estado
+GS experimental mantêm aceite próprio. [Método e limites](evidence/game-state-roundtrip.json).
+
 C46 verifica 570 casos VIF e 164.224 bytes contra observações publicadas,
 mais 84 contratos próprios de estado/formato. A base diverge em 58 casos.
 Esse gate cobre transferência por DMA normal e registradores, com assinaturas

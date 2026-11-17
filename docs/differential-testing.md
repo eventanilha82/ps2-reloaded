@@ -288,14 +288,26 @@ dados brutos de preenchimento permanece aberta.
 ## Consistência dos checkpoints
 
 Antes de usar snapshots na comparação, confronte uma execução contínua com
-a retomada do mesmo percurso. GoW I reproduziu CPU EE, RAM, scratchpad e
-sete capturas após retomar no frame 7000. Isso valida esse checkpoint no
-runner medido; não estabelece precisão em relação ao console.
+a retomada do mesmo percurso, com seed e card idênticos. No runtime normal
+C47/v7, GoW I e II preservam todos os bytes dos snapshots finais em trechos
+de 1.200 frames, com corte após 600: 46.233.178 e 46.233.206 bytes, respectivamente.
+Os ciclos finais e as dez imagens pós-corte de cada jogo coincidem.
+
+GoW II atravessa o corte com a direção pressionada. Um controle que a solta
+após o load muda o estado e as dez imagens, confirmando sensibilidade ao input.
+Os cards permanecem iguais. GoW I usa o interpretador existente para 13 programas
+VU ausentes do AOT; não é uma medição de desempenho.
+
+Essa igualdade cobre o que o serializador v7 grava nesses trechos. Não prova
+que todo estado necessário esteja serializado, nem precisão independente de
+PS2, timing global, áudio ou o estado GS experimental v11.
+[Identidades, controles e limites](evidence/game-state-roundtrip.json).
 
 O formato nativo v6 serializa algumas estruturas C++ como blocos. Seus
 bytes de alinhamento podem variar entre processos. Conserve os hashes dos
 arquivos integrais e identifique diferenças por campo; não altere dumps para
-forçar igualdade. [Evidência e limites](evidence/gow1-state-replay.json).
+forçar igualdade. O [controle histórico GoW I](evidence/gow1-state-replay.json)
+verificou CPU EE, RAM, scratchpad e sete capturas após o frame 7000.
 
 ## Expansão M5
 
