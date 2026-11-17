@@ -183,6 +183,34 @@ FCR31 foi somente observado; isso não amplia o oráculo de flags nem constitui
 uma regressão automática aprovada. Gerador/logs privados, hashes, paradas e
 limites estão na mesma evidência. O runtime permanece inalterado.
 
+## Modelo numérico RSQRT
+
+A prova privada reutiliza o modelo inteiro `PS2Float` da
+[PR PCSX2 #12001](https://github.com/PCSX2/pcsx2/pull/12001), na revisão fixada
+em `third_party/pins.toml`. Seu cálculo usa raiz e divisão radix-2 de 25 passos;
+somente o resultado numérico chega ao helper EE. As flags continuam sob C25,
+com o sinal bruto de Ft e o teste de zero independentes. VU permanece igual.
+Os 96 resultados publicados de DIV/SQRT/RSQRT coincidem com o modelo. AOT
+reduz as 14 divergências a zero nos mesmos 125 slots; a fixture de flags
+mantém todos os 816 bytes. Isso não amplia o conjunto observado em hardware.
+
+Uma extração privada conserva os corpos matemáticos originais e limita a
+interface a uma função C numérica. Classe e auxiliares ficam internos a uma
+única unidade C++; não há stubs de host ou símbolos globais do PCSX2. Ela
+repete os controles 96/125/47. O cruzamento de 1.069.312 pares com o port C
+relacionado não encontra diferenças, mas continua sendo comparação entre
+modelos. O código original usa GPL-3.0-or-later; a declaração LGPL no port C
+não é usada como autorização para integrar esse port ao runtime.
+
+Nos replays 2× dos dois jogos, as 57 imagens amostradas e os comandos GS são
+iguais ao controle atual. Os snapshots diferem em 50/78 bytes, incluindo
+40/64 bytes de RAM EE; não são classificados como mero padding. A medição
+ABBA usa o modelo original completo, sem capturas ou cálculo duplo, no mesmo
+binário: duas amostras por modo e variação maior que o delta médio de −0,46%.
+O custo é inconclusivo e não qualifica a extração menor. Adoção exige staging,
+cache e gates integrados; o runtime vigente e o aceite de FPS/áudio continuam
+separados. [Recibos, condições e limites](evidence/fpu-rsqrt-model.json).
+
 ## Consistência dos checkpoints
 
 Antes de usar snapshots na comparação, confronte uma execução contínua com

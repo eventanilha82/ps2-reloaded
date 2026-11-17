@@ -98,6 +98,11 @@ changing its numeric calculation. AOT characterization of the 39 published
 results with aliases/control forms failed in 14/125 slots from the same two
 differing numerical rows. Complete operation accuracy remains open.
 
+The [private RSQRT model](../evidence/fpu-rsqrt-model.json) passes those 125
+slots and preserves flags. Both games retain 57 images/GS inputs, but states
+contain real RAM differences. The current runtime is unchanged; game accuracy,
+timing and adoption remain open.
+
 Opt-in 1–8× scaling: components passed on Metal at every scale; real-load
 scene captures of both games checked at 2×/3× and 4096×3584 at 8×.
 **Above 1× is experimental:** C34 fixes eligible rendered-source bilinear;

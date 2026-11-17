@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 16, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 17, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
@@ -38,6 +38,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | EE division | C23: 76 cases/1,280 bytes; 36 published hardware results, contract-derived flags and original variants; conversion regressions and preserved VU behavior |
 | EE square root/cache | C24: 46 cases/800 bytes; all 21 published SQRT results; generator upgrade, failure/rollback/retry and warm cache verified |
 | EE RSQRT flags | C25: 47 cases/816 FCR31 bytes verified; numerical AOT characterization failed in 14/125 slots tied to the two previously differing published rows; accuracy open |
+| RSQRT precision — private proof | Reused PS2Float integer model: 14→0 differences across 125 AOT slots; 47 flag cases preserved. GoW I/II retain 57 images and GS inputs, with real RAM differences in states. Inconclusive ABBA cost, two samples per mode. Stub-free extraction qualified; current runtime unchanged. [Scope](../evidence/fpu-rsqrt-model.json) |
 | GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
 | GoW I progression | First two Hydra encounters/QTEs and route to Shipwrecked Vessel, from checkpoints; swimming, net, beams and archer introduction complete |
 | GoW I replay | Deck through second Hydra victory: 14,100 frames without intermediate loads; entire final snapshot and 117 captures match the nine segments |
