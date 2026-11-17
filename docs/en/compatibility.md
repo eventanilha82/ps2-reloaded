@@ -112,6 +112,12 @@ VU retain their contracts. This is finite validation against third-party
 observations; game progression, timing and performance need their own evidence.
 [C47 scope](../evidence/ee-divunit-results.json).
 
+Normal C47/v7 snapshots were checked through continuous and resumed
+1,200-frame intervals per game: entire final files, cycle counts and ten
+post-split captures match. An input control detects actual differences.
+This is finite internal consistency; independent PS2 comparison and
+experimental GS state retain separate acceptance. [Method and limits](../evidence/game-state-roundtrip.json).
+
 C46 checks 570 VIF cases and 164,224 bytes against published observations,
 plus 84 own state/format contracts. The baseline differs in 58 cases.
 This gate covers normal DMA transfers and registers, with first-lane STCYCL
