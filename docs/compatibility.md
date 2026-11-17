@@ -119,6 +119,11 @@ bytes, sem atribuição por campo. Isso não estabelece equivalência completa
 de estado ou aceitação de janela/áudio.
 [Evidência e limites C46](evidence/vif-differential.json).
 
+O gate CLIP acrescenta 28 leituras VU0 publicadas e projeções VU1 nos caminhos
+AOT/rápido/exato. Os 9.280 bytes coincidem, com controles de registro e
+seleção. FCGET observa 12 bits; esse resultado não homologa estados, timing
+ou jogos completos. [Escopo VU](evidence/vu-clip.json).
+
 Escala opt-in 1–8×: componentes passaram no Metal em todas as escalas;
 capturas de cenas após load real dos dois jogos conferidas em 2×/3× e em
 4096×3584 a 8×. **Acima de 1× é experimental:** C34 corrige o bilinear de fontes renderizadas

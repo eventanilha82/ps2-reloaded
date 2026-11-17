@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Oráculo CLIP VU:** programas ISC reproduzíveis, 28 leituras VU0 publicadas
+  e projeções VU1 em AOT/interpretadores. Controles de registro/seletor e
+  9.280 bytes conferidos; transporte EE/DMA compartilhado preserva VIF.
+  Sem mudança no runtime ou nova alegação de compatibilidade dos jogos.
+
 - **Recursos GS/wgpu:** samplers com cache limitado e feedback RT/DS pelo pool
   existente do GS. Fixtures verificam mipmaps, limpeza com comandos pendentes
   e conteúdo sujo reutilizado; cadência/áudio em 2× mantêm aceite separado.

@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "kind": "bounded-VU-CLIP-oracle-and-native-dispatch-controls",
+  "date": "2026-11-17",
+  "platform": {
+    "os": "macOS",
+    "arch": "ARM64",
+    "hardware": "Apple M4"
+  },
+  "product_runtime_changed": false,
+  "reference": {
+    "project": "unknownbrackets/ps2autotests",
+    "revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "notice": "licenses/ps2autotests-ISC.txt",
+    "programs": 16,
+    "basic_programs": 14,
+    "history_programs": 2,
+    "published_VU0_FCGET_values": 28,
+    "VU1_same_ISA_projections": 28,
+    "physical_execution_of_our_fixture": false,
+    "expected_source": "tests/vu/upper/clip.expected",
+    "expected_source_sha256": "1384c76051ee8b107574eba0e2f6006c9b2d878d166117824972e1695d3d1d6e",
+    "program_source_sha256": "6b52401b4cb6a440ce54a2e29ac6ed10a934e277fadfe801ba75d5379a5bfa57",
+    "input_emitter_sources": 10,
+    "FCGET_observable_bits": 12,
+    "full_CLIP_history_bits": 24,
+    "initial_condition": "Own FCSET(0) and four NOP pairs seed cleared CLIP; no whole-pipeline equivalence to original CTC2 setup claimed.",
+    "original_setup_alias": "Original InitRegisters overwrites C_MIN at0x100 with0xCCCCCCCC. Original RunnerExit retained. No negative-NaN observation inferred.",
+    "expectations_from_runtime_model": false
+  },
+  "fixture": {
+    "elf_sha256": "15968f1a2d41e658bb9bf933c89b14079f740fbfdbafa72d85a1daf78954ecef",
+    "layout_canonical_sha256": "ff13d17ae9212ecaa523aed9be7377aa55dd7da38e3d62fa51f98ee96ad45cdb",
+    "mailbox_bytes": 9280,
+    "mailbox_sha256": "0f909ad472186777f7d3d08cbe15a78bbeacb4a1511500f95e2bd3ae0230844b",
+    "descriptors": 32,
+    "frozen_reference": "tests/fixtures/vu-clip-reference.json",
+    "input_programs": "tests/fixtures/vu-clip-programs.json",
+    "input_programs_sha256": "5a847e78ba10b1ba1248bc35f84a5049721e5073ee247b5405299132d52c09fa",
+    "shared_driver": "tests/dma_fixture.py",
+    "shared_driver_EE_words": 87,
+    "own_contracts": [
+      "Completion/header",
+      "Initial reset VPS=0",
+      "Bounded normal-DMA timeout accumulator=0",
+      "All unwritten A5 guard bytes"
+    ]
+  },
+  "native": {
+    "runner_sha256": "5c2704d798a947b4ec162f429655e732b14838ac18196630e27a56d5f0c6286d",
+    "default_CLI_mailbox_equal": true,
+    "source_ISO_unchanged": true,
+    "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+    "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+    "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+    "controls": {
+      "modes": [
+        {
+          "mode": "aot",
+          "mailbox_equal": true,
+          "mailbox_sha256": "0f909ad472186777f7d3d08cbe15a78bbeacb4a1511500f95e2bd3ae0230844b",
+          "fast_interpreted_calls": 0,
+          "counter_verified": true,
+          "missing_programs": 0,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+          "stderr_sha256": "2b8223b1e515dd5cdd434ac003218e11455e36eb74068873a0555f24b5a4075e"
+        },
+        {
+          "mode": "fast",
+          "mailbox_equal": true,
+          "mailbox_sha256": "0f909ad472186777f7d3d08cbe15a78bbeacb4a1511500f95e2bd3ae0230844b",
+          "fast_interpreted_calls": 16,
+          "counter_verified": true,
+          "missing_programs": 0,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+          "stderr_sha256": "9714ef9cfd1485abc6b9f2bff4e4eaf76d7713df53dd8550248b34619c73acc6"
+        },
+        {
+          "mode": "exact",
+          "mailbox_equal": true,
+          "mailbox_sha256": "0f909ad472186777f7d3d08cbe15a78bbeacb4a1511500f95e2bd3ae0230844b",
+          "fast_interpreted_calls": 0,
+          "counter_verified": true,
+          "missing_programs": 0,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+          "stderr_sha256": "e6077158740bff15416c2893de792e01e13dd78463a6d066e2c2525a71d2320c"
+        },
+        {
+          "mode": "no-registration",
+          "mailbox_equal": true,
+          "mailbox_sha256": "0f909ad472186777f7d3d08cbe15a78bbeacb4a1511500f95e2bd3ae0230844b",
+          "fast_interpreted_calls": 16,
+          "counter_verified": true,
+          "missing_programs": 16,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+          "stderr_sha256": "825317900d172a2ba456afef5107416233a162923e322bf27d051021eba47ce3"
+        },
+        {
+          "mode": "no-registration-exact",
+          "mailbox_equal": true,
+          "mailbox_sha256": "0f909ad472186777f7d3d08cbe15a78bbeacb4a1511500f95e2bd3ae0230844b",
+          "fast_interpreted_calls": 0,
+          "counter_verified": true,
+          "missing_programs": 0,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+          "stderr_sha256": "7613cc56aae418fa8ea439e6fad6615284e66f78ea963e53c4102e830497d1b4"
+        }
+      ],
+      "original_link_inputs_unchanged": true,
+      "cold_programs": 16,
+      "published_vu0_values": 28,
+      "projected_vu1_values": 28
+    },
+    "result_sha256": "4f9e9242e9ac1c2e4dd6f3c5f9d0159884a7cb316e38c6256566436ec97669fb",
+    "scope": "VU0 always uses the exact base interpreter. VU1 uses generated AOT, fast or exact loops in separate scrubbed-env headless processes. The reporter reads only the existing fast-interpreter call counter; exact does not increment it. An empty registration symbol is linked only into the control executable. Native VU JIT mode is0; no new compiler/emulator.",
+    "generated_VU1_table_entries": 19,
+    "entries_are_16_recorded_programs_plus_3_jump_targets": true
+  },
+  "input_reproduction": {
+    "command": "python3 scripts/emit_vu_clip.py --source <pinned-source-tree>",
+    "all_16_inputs_equal_frozen_programs": true,
+    "original_assembler_and_selected_runner_ranges_reused": true,
+    "host_emitter_sanitizers": [
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer"
+    ],
+    "ten_source_SHA256_verified_before_after": true,
+    "remote_ELF_executed": false,
+    "expected_output_file_read_by_emitter": false,
+    "automatic_frozen_oracle_update": false,
+    "validation_log_sha256": "9d315439a313a3110c952ca5d7b31b766b72a19c0d5536797dceaad68518d20d"
+  },
+  "existing_VIF_regression": {
+    "EE_driver_refactor_only": true,
+    "elf_layout_mailbox_bit_identical": true,
+    "cases": 570,
+    "mailbox_bytes": 164224,
+    "mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
+    "mailbox_equal": true,
+    "state_role_controls": 84,
+    "native_result_sha256": "4c2b025e02d2d53e9bc972b336fb6a0af6c6a9d365660a3e5a304faf05f06a13"
+  },
+  "verification": {
+    "full_native_command": "scripts/check.sh --native",
+    "full_native_passed": true,
+    "full_native_log_sha256": "8870868a19f46a52df6587e4912a396060431b00070d18ab50900181d722e6d1",
+    "full_native_exit_code": 0,
+    "full_native_controller_reaped": true,
+    "independent_review": "m5_fcr_review: final source/oracle/driver, five native paths, receipts and PT/EN scope approved; no P1/P2 pending.",
+    "template_conformance": "Pinned SDK baseline remains6errors/2warnings/0waivers; native CLI scope does not claim template compliance.",
+    "normal_check_passed": true,
+    "normal_check_log_sha256": "9bcde8ad46f8f1bc848614c4572b39058a0e3374d7f000a1ec39eb33401b5098",
+    "Python_tests": 40,
+    "publication_files": 323,
+    "SDK_baseline_candidate_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "SDK_output_identical_to_base": true
+  },
+  "preservation": {
+    "normal_runners_AOT_receipts_cards_unchanged": 8,
+    "normal_generated_sources_unchanged": 298,
+    "wgpu_libraries_unchanged": 2,
+    "prepared_graphical_candidate_launched": false,
+    "integrity_record_sha256": "8d6549da28d4959ace3b5db06d69ef60a9f4f6ba87a18072c3b63470879033f8",
+    "headless_only": true
+  },
+  "not_established": [
+    "Full24-bit CLIP history",
+    "Other VU instructions/flags",
+    "Whole VU or game state equivalence",
+    "Global PS2 timing",
+    "New physical VU1 observations",
+    "Game fidelity/campaign",
+    "Window/FPS/audio or2x/4K acceptance",
+    "Windows/Linux game execution"
+  ]
+}

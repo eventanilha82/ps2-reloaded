@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **VU CLIP oracle:** reproducible ISC programs, 28 published VU0 reads and
+  VU1 AOT/interpreter projections. Registration/selector controls and 9,280
+  bytes checked; shared EE/DMA transport preserves VIF. No runtime change
+  or new game-compatibility claim.
+
 - **GS/wgpu resources:** bounded sampler caching and RT/DS feedback through
   the existing GS pool. Fixtures check mipmaps, clearing with pending commands
   and dirty-content reuse; 2× cadence/audio retain separate acceptance.

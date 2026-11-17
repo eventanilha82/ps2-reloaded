@@ -92,7 +92,8 @@
   "elf_sha256": "b7563b159799086087275f82ee656b924b5aee7375dafca7549c298b4748c070",
   "mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
   "mailbox_bytes": 164224,
-  "fixture_generator_sha256": "1e3d982e61827e852e2aabec50613f0fd3ae75135c79a53595c66ee5754960b3",
+  "fixture_generator_sha256": "f26e32488b944ba9be1885c3bd824cfbba080a3b5e3528a5a8d28d753a05f37e",
+  "transport_generator_sha256": "5b7645c83a9ebce45493571742953cc82eb33f7221069e726a1d2a8aa8575723",
   "layout_canonical_sha256": "34e246c19655609a99ebe6bc04e81c9fe6ee11ecce3724058243fc2ba1fb2532",
   "layout_serialization": {
     "encoding": "UTF-8",

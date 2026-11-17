@@ -18,6 +18,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | Resultado RSQRT EE | 125 slots/2.064 bytes contra 39 observações publicadas; aliases, delay e loops próprios | Cobertura finita; sem nova captura em console |
 | Flags RSQRT EE | 47 casos/816 bytes de FCR31 e canários; dois seeds, aliases e sequência I→D→normal | Projeções do contrato; não verifica o resultado numérico |
 | DMA/VIF contra observações publicadas | 570 casos/164.224 bytes, formatos, modos/ROW e ciclos; 84 controles próprios de contrato/estado | DMA normal; não cobre chain, IRQ, consumo parcial, threads ou timing |
+| CLIP VU | 16 programas/28 leituras FCGET publicadas em VU0; projeções separadas em VU1 AOT/rápido/exato, 9.280 bytes | Somente 12 bits observáveis; sem nova captura física ou timing global |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -284,3 +285,41 @@ Replays atuais têm comparações qualitativas; equivalência numérica completa
 de comportamento/timing permanece aberta. [Compatibilidade](compatibility.md).
 Evidências: [VU](evidence/gow2-vu-check.json),
 [GS](evidence/gs-texture-filter.json), [VSync](evidence/gs-vsync.json).
+
+## CLIP e leitura de flags da VU
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite vu-clip
+python3 scripts/emit_vu_clip.py --source '<árvore ps2autotests fixada>'
+```
+
+O gate reutiliza 16 programas do
+[teste CLIP do ps2autotests](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/upper/clip.cpp)
+e suas 28 leituras publicadas de FCGET/VI na VU0. O assembler e os trechos
+originais de preparação/saída emitem os inputs; o transporte EE/DMA é nosso,
+compartilhado com VIF. Programas e expectativas ficam em arquivos separados.
+O emissor confere dez fontes por SHA-256, usa arrays locais no lugar de MMIO
+e nunca executa um ELF remoto nem atualiza o oráculo congelado.
+
+São 14 programas básicos e duas sequências de histórico/leitura, incluindo
+CLIP e FCGET no mesmo par de instruções e o atraso de quatro ciclos.
+`RunnerExit` permanece no programa. A preparação original sobrescreve o
+vetor `C_MIN`, em `0x100`, com `CCCCCCCC`; a fixture preserva esse alias,
+sem atribuir ao caso uma observação de NaN negativo. Um preâmbulo FCSET(0)
+e quatro pares NOP estabelecem a condição inicial de CLIP limpo, sem alegar
+equivalência do pipeline inteiro à inicialização CTC2 original.
+
+Os mesmos programas na VU1 são projeções do contrato de ISA, **não outras
+28 observações físicas**. VU0 usa o interpretador exato da base. Na VU1,
+o gate compara AOT, interpretador rápido e exato, com 9.280 bytes idênticos
+em cada execução. Um objeto de teste lê o contador existente de chamadas
+ao interpretador rápido. O controle sem registro AOT produz 16 chamadas
+e 16 programas ausentes; com o registro, ambos são zero. O override exato
+no controle sem registro também produz zero/zero, confirmando seu desvio.
+Esse contador não mede o loop exato. Os arquivos de link originais são
+conferidos antes/depois; o objeto de teste não entra no produto.
+
+FCGET expõe somente os 12 bits inferiores. O conjunto não certifica todos
+os 24 bits de histórico, outras flags/instruções, estados completos, timing
+global, fidelidade ou desempenho dos jogos. Não houve correção de runtime:
+a base já passa nesse domínio. [Identidades, resultados e limites](evidence/vu-clip.json).
