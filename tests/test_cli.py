@@ -33,6 +33,10 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         for command in ["inspect", "build", "run", "verify", "compile-vu", "refresh-runtime", "doctor"]:
             self.assertIn(command, result.stdout)
+        self.assertNotIn("prepare-runtime-sources", result.stdout)
+        prepared_help = self.run_cli("prepare-runtime-sources", "--help")
+        self.assertEqual(prepared_help.returncode, 0, prepared_help.stderr)
+        self.assertIn("bootstrap only", prepared_help.stdout)
         self.assertEqual(self.run_cli("--unknown").returncode, 2)
         self.assertEqual(self.run_cli("run", "gow2", "--frames", "no").returncode, 2)
         self.assertEqual(self.run_cli("inspect").returncode, 2)

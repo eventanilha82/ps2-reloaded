@@ -67,9 +67,8 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    bidirecional com PCSX2 está coberta em Shipwrecked Vessel. Resolver a diferença
    de calendário exibido; validar controle físico substituto quando
    disponível. Com transferências FCR31 e conjuntos finitos DIV.S/SQRT.S cobertos,
-   e o conjunto de flags RSQRT verificado, ampliar precisão RSQRT,
-   demais flags aritméticos e limites
-   numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
+   flags RSQRT e os 125 slots numéricos C45 verificados, ampliar demais flags
+   aritméticos e limites numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
    física, colisões, IA, animação e timing.
 2. **M6:** avaliar o backend GS + wgpu preservando o frontend GS e a execução
    AOT. Provar feedback/shaders, áudio nas transições de janela, desempenho

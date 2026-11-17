@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "date": "2026-11-17",
+  "adaptation": "C45",
+  "kind": "Reused EE RSQRT numerical model, coherent AOT/header build and finite regressions",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "mechanism": "Reuse original pinned PS2Float integer square-root/division bodies through a single numerical C entry; preserve C25 EE flags and existing VU arithmetic. Content revision rebuilds runtime/AOT together. Successful receipts bind archives to effective runtime headers; GS import refuses missing or mismatched bindings.",
+  "implementation": [
+    "crates/runtime-bridge/src/ee_fpu.rs",
+    "crates/runtime-bridge/src/native_inputs.rs",
+    "native/ee_fpu/source.json",
+    "patches/ps2-web-recomp-fpu-arithmetic.toml"
+  ],
+  "model_source": {
+    "project": "GitHubProUser67/pcsx2",
+    "upstream_PR": "https://github.com/PCSX2/pcsx2/pull/12001",
+    "revision": "0392a64e992ac3fa5445dbe484933616cb204674",
+    "license": "GPL-3.0-or-later",
+    "authorship": "PCSX2 Dev Team, GitHubProUser67 and contributors",
+    "source_sha256": "2fa504d2ec7fbad7c3c7a40ea0e106f67e19321d46c2b6c54328327be53f5511",
+    "header_sha256": "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b68",
+    "derived_source_sha256": "20ab6ed714ca085c22ed6bcd04f5f026f36a1c34e6cd36b63351a25245a370cc",
+    "interface_sha256": "8c0853be5288523a12ad50a496e6897818754b98132fe6fd12ccdd134d31af1f",
+    "recipe_sha256": "5d8ceb2f07f904e8033fe4751d1ed33c328d02cb25b263d13aeab49026291588",
+    "extraction": "Original bodies unchanged, five verified ranges, internal class/helpers, eight inline-token substitutions; no PCSX2 host stubs or global class symbols. C port not linked."
+  },
+  "fixture": {
+    "generator": "tests/fpu_rsqrt_fixture.py",
+    "reference": "tests/fixtures/fpu-rsqrt-reference.json",
+    "reference_sha256": "963cb921330352b4497a54e2c1e9ddfee4aa9c835b281bc3d1a608916eed7746",
+    "ELF_sha256": "4c3e8d06144320be2a9998d6307bd0fe53a822dd0c7376620f4456cde391bc40",
+    "slots": 125,
+    "published_rows": 39,
+    "distinct_raw_pairs": 34,
+    "program_words": 1650,
+    "mailbox_bytes": 2064,
+    "expected_mailbox_sha256": "5597fcf9318ae762b6e525a9182e045eb689f94b35b0da2e22045a0b113e12db",
+    "observed_mailbox_sha256": "5597fcf9318ae762b6e525a9182e045eb689f94b35b0da2e22045a0b113e12db",
+    "all_bytes_equal": true,
+    "scope": "Numerical MFC1 results, canaries and loop counters only; no FCR31 writes in the mailbox. Expectations projected from frozen published observations, never computed by the model under test. Aliases, delay slots and loops are original variants, not new physical observations.",
+    "native_runner_sha256": "4f540308cbc7374cb5e0ef298cb2f994f6ab7d4b1a099b6c6a1d001794ab9203",
+    "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+    "result_sha256": "8ac2f5f3a1d349bee43948e86f27df08648183398fd1e2ddee4ed6bff07cd161"
+  },
+  "oracle_provenance": {
+    "kind": "published-PS2-hardware-observations-and-original-control-projections",
+    "source": "https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/sqrt.expected",
+    "source_sha256": "05c7a222722b05c894c2ba84c44ebb6afaa4708ea94515055364d4cf1403b6f6",
+    "notice": "licenses/ps2autotests-ISC.txt",
+    "published_rows": 39,
+    "distinct_raw_pairs": 34,
+    "physical_console_run": false,
+    "numeric_model_used_for_expectations": false,
+    "scope": "Numerical values are immutable published results. 117 plain/aliased slots, 6 delay slots, 2 four-iteration loops project 39 rows. Completion, counter zero and unchanged A5 canaries are original program contracts; no FCR31 written or approved."
+  },
+  "cache_regression": {
+    "legacy_header_sha256": "49b64d28d7244bf75108ca5cdc2abdd885a65f2117cc118b894ae94245369636",
+    "legacy_numeric_differences": 14,
+    "legacy_canaries_and_loop_counters_equal": true,
+    "post_link_failure_rollback_retry_verified": true,
+    "warm_object_size_mtime_unchanged": true,
+    "late_header_tamper_detected_and_rolled_back": true,
+    "pre_compile_failure_keeps_AOT_and_GS_import_refuses_unbound_cache": true,
+    "warm_objects": 37,
+    "generated_EE_sources_unchanged": true,
+    "card_unchanged": true,
+    "card_non_FF_guards": true,
+    "flags_not_written": true
+  },
+  "warm_cache_observation": "37 object sizes/mtimes unchanged; this observation is not a content-hash equivalence claim.",
+  "flags_regression": {
+    "suite": "fpu-rsqrt-flags",
+    "cases": 47,
+    "mailbox_bytes": 816,
+    "all_bytes_equal": true,
+    "scope": "Separate C25 register-contract oracle; numerical mailbox does not broaden flag coverage."
+  },
+  "source_crosscheck": {
+    "pairs": 1069312,
+    "model_differences": 0,
+    "published_DIV_SQRT_RSQRT_rows": 96,
+    "published_failures": 0,
+    "sanitizers": [
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer"
+    ],
+    "leak_checking": false,
+    "log_sha256": "d73cf42a56fd87e1c6ec0d8e975cd42937396d44feb68b8b3f81474b21132aae",
+    "scope": "Production-derived CPP from integrated fixture build compared with a related C port; no new console evidence, exhaustive precision or statistical error-rate claim."
+  },
+  "games_2x": [
+    {
+      "game": "gow1",
+      "scale": 2,
+      "frame_cap": 3000,
+      "presses": [
+        "300:start:6",
+        "600:down:6",
+        "900:cross:12",
+        "1600:cross:12",
+        "1900:cross:12"
+      ],
+      "sample_every": 100,
+      "runner_sha256": "a1549c5baae59af5d56a33031cab3224ecb999e8e8f1d98a4a1741417a5d4166",
+      "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+      "capture_count": 30,
+      "all_reference_images_equal": true,
+      "GS_inputs_equal_reference": true,
+      "GS_statistics_equal_previous_snapshot_run": true,
+      "snapshot_bytes": 42037735,
+      "snapshot_sha256": "89765a0138a163301a7c48e0afbd44f76f97c8dab322a4cb5611d393b024c9ce",
+      "snapshot_equal_previous_legacy_numeric_run": false,
+      "snapshot_differing_bytes_in_overlap": 51,
+      "normal_card_unchanged": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "frame_limit_reached": true,
+      "explicit_return": true,
+      "owner_teardown": true,
+      "reference_log_sha256": "b4a2fbe8b09cba6f618cb0b19ebe1faebe47ad6e39d44c00d362118813a4f689",
+      "log_sha256": "f71f77373320037a4455df7eca46208d1e7c635bc8a0319b9dfd64b2238b1772",
+      "generated_sources": {
+        "original_files": 139,
+        "changed_original_files": [],
+        "qualified_VU_increment": false,
+        "all_original_EE_bytes_preserved": true
+      },
+      "normal_runner_archive_card_receipt_unchanged": true,
+      "snapshot_region_difference_counts": {
+        "Cpu_POD": 1,
+        "EE_RAM": 40,
+        "scratchpad": 0,
+        "remaining_serialized_sections": 10
+      },
+      "snapshot_region_scope": "EE RAM differences are actual guest memory; remaining sections not field-attributed. No padding-only claim."
+    },
+    {
+      "game": "gow2",
+      "scale": 2,
+      "frame_cap": 2700,
+      "presses": [
+        "360:down:4",
+        "400:cross:4",
+        "900:cross:4",
+        "1200:cross:4"
+      ],
+      "sample_every": 100,
+      "runner_sha256": "531f63c28bb9ba44eacb8306290ac8b9a1b3a687aa46b6291ad4f52f15ef2141",
+      "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+      "capture_count": 27,
+      "all_reference_images_equal": true,
+      "GS_inputs_equal_reference": true,
+      "GS_statistics_equal_previous_snapshot_run": true,
+      "snapshot_bytes": 42037827,
+      "snapshot_sha256": "82584c0533c4f633c78f3623319f449530eee1d804cc6612d6e075f353b75bee",
+      "snapshot_equal_previous_legacy_numeric_run": false,
+      "snapshot_differing_bytes_in_overlap": 77,
+      "normal_card_unchanged": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "frame_limit_reached": true,
+      "explicit_return": true,
+      "owner_teardown": true,
+      "reference_log_sha256": "966b74083a2b331d23c608c481fb31fc94f0a33e515bc31983c006f2da9b2509",
+      "log_sha256": "c715b778a662578f404898a91b08ad653a38e24575b0d37e2135decac62f710b",
+      "generated_sources": {
+        "original_files": 159,
+        "changed_original_files": [
+          "vu1_table.cpp"
+        ],
+        "qualified_VU_increment": true,
+        "all_original_EE_bytes_preserved": true
+      },
+      "normal_runner_archive_card_receipt_unchanged": true,
+      "snapshot_region_difference_counts": {
+        "Cpu_POD": 0,
+        "EE_RAM": 64,
+        "scratchpad": 0,
+        "remaining_serialized_sections": 13
+      },
+      "snapshot_region_scope": "EE RAM differences are actual guest memory; remaining sections not field-attributed. No padding-only claim."
+    }
+  ],
+  "validation": {
+    "command": "scripts/check.sh --native",
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "log_sha256": "0b35db7b18f12fefe9354a5fe6d6d9a167add778e21a3ce6587eb5611ffa6acb",
+    "runtime_bridge_unit_tests": 26,
+    "Python_tests": 37,
+    "EE_FPU_suites": [
+      "ee",
+      "fpu-control",
+      "fpu-div",
+      "fpu-sqrt",
+      "fpu-rsqrt-flags",
+      "fpu-rsqrt"
+    ]
+  },
+  "preserved_stops": [
+    "First synthetic preparation stopped because the isolated card did not exist; a marked synthetic card was explicitly seeded for the persistence story.",
+    "Early checks found developer-entry argument order, CLI help exposure, CMake adaptation anchor and parallel test-directory collisions; corrected before full gate. Raw failed logs retained privately.",
+    "Duplicate developer entry removed; final gate uses existing build_gs_runner with optional private state."
+  ],
+  "limits": [
+    "No exhaustive FPU accuracy or independent physical execution of our fixture.",
+    "Game snapshots are retained unmodified; sampled images/GS inputs do not establish complete EE/memory-state equivalence or console fidelity.",
+    "No performance, sustained FPS, window/audio, campaign, physical-controller or Windows/Linux acceptance.",
+    "Existing cached normal runners and prepared graphical acceptance candidate are preserved; new arithmetic takes effect only on explicit build/refresh.",
+    "Previous full-model ABBA cost was inconclusive and does not benchmark this coherent integration."
+  ],
+  "commercial_inputs_readonly": true,
+  "commercial_derived_artifacts_published": false
+}

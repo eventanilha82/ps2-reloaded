@@ -1,12 +1,15 @@
 //! Process adapter to the pinned native runtime. No new CPU or renderer.
+pub mod ee_fpu;
 pub mod gs_component;
 pub mod gs_runner;
 pub mod gs_source;
 pub mod gs_wgpu;
+mod native_inputs;
 mod native_tools;
 mod source_patch;
 use anyhow::{Context, Result, bail, ensure};
 use game_manifest::{Manifest, valid_id};
+pub use native_inputs::AotBinding;
 use rea_launcher::{fsx, identify, instance, log::Log, paths};
 use serde::{Deserialize, Serialize};
 use std::fs::{self, File, OpenOptions};
@@ -61,6 +64,8 @@ pub struct Receipt {
     pub exploration_halt: Option<String>,
     #[serde(default)]
     pub scale_report_version: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aot_binding: Option<AotBinding>,
 }
 
 pub struct ContextPaths {
@@ -212,6 +217,20 @@ pub fn portable_port_script(original: &str) -> Result<String> {
 
 pub fn portable_cmake(original: &str) -> Result<String> {
     let mut patched = original.to_owned();
+    let before = "target_include_directories(ps2runtime PUBLIC runtime/include)";
+    ensure!(
+        patched.matches(before).count() == 1,
+        "Runtime include target changed; re-audit upstream"
+    );
+    let revision = ee_fpu::revision();
+    patched = patched.replace(
+        before,
+        &format!(
+            r#"target_sources(ps2runtime PRIVATE runtime/src/ee_rsqrt.cpp)
+target_compile_definitions(ps2runtime PUBLIC "PS2_RELOADED_EE_FPU_REVISION=\"{revision}\"")
+{before}"#
+        ),
+    );
     for shader in ["gs", "blit"] {
         let before = format!("DEPENDS runtime/src/gs/gpu/{shader}.wgsl cmake/embed.cmake)");
         ensure!(
@@ -322,6 +341,7 @@ fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
         &ctx.upstream().join("runtime/src"),
         &stage.join("runtime/src"),
     )?;
+    ee_fpu::stage(ctx, &stage.join("runtime"))?;
     fsx::write_atomic(
         &stage.join("CMakeLists.txt"),
         portable_cmake(&fs::read_to_string(ctx.upstream().join("CMakeLists.txt"))?)?,
@@ -498,6 +518,7 @@ pub fn build(
         "Native build failed. Log: {}",
         log.display()
     );
+    ee_fpu::verify_stage(ctx, &stage.join("runtime"))?;
     ensure!(
         !cancel.load(Ordering::Relaxed),
         "Build interrupted; outputs were retained in {}",
@@ -538,6 +559,10 @@ pub fn build(
         .join("saves")
         .join(&manifest.game.id)
         .join(&inspected.disc.elf_sha256);
+    let aot_binding = AotBinding::capture(
+        &runner.parent().unwrap().join("libps2game.a"),
+        &stage.join("runtime/include"),
+    )?;
     let receipt = Receipt {
         format: 1,
         game_id: manifest.game.id.clone(),
@@ -557,6 +582,7 @@ pub fn build(
         revision_status: inspected.revision_status.clone(),
         exploration_halt,
         scale_report_version: 1,
+        aot_binding: Some(aot_binding),
     };
     native_tools::mark_generated(&stage, &manifest.game.id)?;
     fsx::write_atomic(
@@ -685,7 +711,7 @@ fn relink_native(
     work: &Path,
     log: &Path,
     cancel: &AtomicBool,
-) -> Result<String> {
+) -> Result<(String, AotBinding)> {
     let native = receipt
         .runner
         .parent()
@@ -703,6 +729,7 @@ fn relink_native(
         fs::copy(&receipt.runner, &backup)?;
     }
     let mut command = Command::new("cmake");
+    ee_fpu::stage(ctx, &stage.join("runtime"))?;
     source_patch::stage_headers(
         &ctx.upstream().join("runtime/include"),
         &stage.join("runtime/include"),
@@ -731,7 +758,7 @@ fn relink_native(
         .args(["--target", "ps2run", "--parallel", "4"])
         .env("PATH", tool_path(ctx)?)
         .env("CMAKE_PREFIX_PATH", ctx.project.join(".tools/native"));
-    let result = (|| -> Result<()> {
+    let result = (|| -> Result<(String, AotBinding)> {
         // A rollback can restore an old binary with a fresh timestamp. Force
         // the link output while retaining all reusable compilation objects.
         // The verified backup above restores this owned output on failure.
@@ -740,6 +767,7 @@ fn relink_native(
             run_logged(&mut command, log, None, cancel)?.success(),
             "Native runtime relink failed"
         );
+        ee_fpu::verify_stage(ctx, &stage.join("runtime"))?;
         if cfg!(target_os = "macos") {
             let signed = work.join("ps2run.signed");
             fs::copy(&receipt.runner, &signed)?;
@@ -760,16 +788,21 @@ fn relink_native(
             "Updated runner has the wrong architecture"
         );
         native_tools::mark_generated(stage, &receipt.game_id)?;
-        Ok(())
+        Ok((
+            sha256(&receipt.runner)?,
+            AotBinding::capture(&native.join("libps2game.a"), &stage.join("runtime/include"))?,
+        ))
     })();
-    if let Err(error) = result {
-        fsx::put_in_place(&receipt.runner, |temporary| {
-            fs::copy(&backup, temporary).map(|_| ())
-        })?;
-        return Err(error)
-            .with_context(|| format!("Previous executable restored. Log: {}", log.display()));
+    match result {
+        Ok(updated) => Ok(updated),
+        Err(error) => {
+            fsx::put_in_place(&receipt.runner, |temporary| {
+                fs::copy(&backup, temporary).map(|_| ())
+            })?;
+            Err(error)
+                .with_context(|| format!("Previous executable restored. Log: {}", log.display()))
+        }
     }
-    sha256(&receipt.runner)
 }
 
 /// Refresh the runtime, regenerating EE only when its generator revision changed.
@@ -790,7 +823,9 @@ pub fn refresh_runtime(ctx: &ContextPaths, id: &str, cancel: &AtomicBool) -> Res
         "Refreshing native runtime for {id}; checking the EE generator revision. Log: {}",
         log.display()
     );
-    receipt.executable_sha256 = relink_native(ctx, &receipt, &work, &log, cancel)?;
+    let (executable, binding) = relink_native(ctx, &receipt, &work, &log, cancel)?;
+    receipt.executable_sha256 = executable;
+    receipt.aot_binding = Some(binding);
     receipt.scale_report_version = 1;
     receipt.build_log = log;
     fsx::write_atomic(&ctx.receipt_path(id)?, serde_json::to_vec_pretty(&receipt)?)?;
@@ -887,7 +922,9 @@ pub fn compile_vu(
         "VU compilation failed; see {}",
         log.display()
     );
-    receipt.executable_sha256 = relink_native(ctx, &receipt, &work, &log, cancel)?;
+    let (executable, binding) = relink_native(ctx, &receipt, &work, &log, cancel)?;
+    receipt.executable_sha256 = executable;
+    receipt.aot_binding = Some(binding);
     receipt.scale_report_version = 1;
     receipt.generated_units = fs::read_dir(&generated)?
         .filter_map(Result::ok)

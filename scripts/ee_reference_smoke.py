@@ -18,11 +18,12 @@ from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
+from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from synthetic import make_iso
 
 GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
-              "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture}
+              "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture}
 
 
 def bounded(command, directory, env, name, timeout):
@@ -58,34 +59,168 @@ def bounded(command, directory, env, name, timeout):
     return (directory / f"{name}.stdout").read_text()
 
 
-def inject_link_failure(project, work, target):
+def inject_link_failure(project, work, target, header_tamper=None, before_compile=False):
     """Wrap only this synthetic project's CMake at the external boundary."""
     tools = project / ".tools"
-    assert tools.is_symlink()
-    tools.unlink()
-    for source, destination, omitted in [
-        (ROOT / ".tools", tools, "python"),
-        (ROOT / ".tools/python", tools / "python", "bin"),
-        (ROOT / ".tools/python/bin", tools / "python/bin", "cmake"),
-    ]:
-        destination.mkdir()
-        for child in source.iterdir():
-            if child.name != omitted:
-                (destination / child.name).symlink_to(child, target_is_directory=child.is_dir())
-    trigger, consumed = work / "fail-link-once", work / "link-failure-consumed"
+    if tools.is_symlink():
+        tools.unlink()
+        for source, destination, omitted in [
+            (ROOT / ".tools", tools, "python"),
+            (ROOT / ".tools/python", tools / "python", "bin"),
+            (ROOT / ".tools/python/bin", tools / "python/bin", "cmake"),
+        ]:
+            destination.mkdir()
+            for child in source.iterdir():
+                if child.name != omitted:
+                    (destination / child.name).symlink_to(child, target_is_directory=child.is_dir())
+    else:
+        if not (tools / "python/bin/cmake").resolve().is_relative_to(project.resolve()):
+            raise RuntimeError("CMake control must remain inside its synthetic project")
+    kind = "before-compile" if before_compile else "header-tamper" if header_tamper else "link-failure"
+    trigger, consumed = work / (kind + "-once"), work / (kind + "-consumed")
     trigger.write_text("fail after the real target has linked\n")
     wrapper = tools / "python/bin/cmake"
+    action = "    consumed.write_text('real link completed; failure injected\\n')\n    code = 17\n"
+    if header_tamper:
+        header, legacy = header_tamper
+        action = ("    Path(" + repr(str(header)) + ").write_text(" + repr(legacy) + ")\n"
+                  + "    consumed.write_text('late header replacement after successful real link\\n')\n")
+    preflight = ""
+    if before_compile:
+        preflight = ("if args[:2] == ['--build', target] and trigger.exists():\n"
+                     + "    trigger.unlink()\n    consumed.write_text('failure before compilation\\n')\n    sys.exit(17)\n")
     wrapper.write_text("#!/usr/bin/env python3\nfrom pathlib import Path\nimport subprocess, sys\n"
                        + "real = " + repr(str(ROOT / ".tools/python/bin/cmake")) + "\n"
                        + "target = " + repr(str(target)) + "\n"
                        + "trigger = Path(" + repr(str(trigger)) + ")\n"
                        + "consumed = Path(" + repr(str(consumed)) + ")\n"
-                       + "args = sys.argv[1:]\ncode = subprocess.run([real, *args]).returncode\n"
+                       + "args = sys.argv[1:]\n" + preflight + "code = subprocess.run([real, *args]).returncode\n"
                        + "if code == 0 and args[:2] == ['--build', target] and trigger.exists():\n"
-                       + "    trigger.unlink()\n    consumed.write_text('real link completed; failure injected\\n')\n    code = 17\n"
+                       + "    trigger.unlink()\n" + action
                        + "sys.exit(code)\n")
     wrapper.chmod(0o755)
     return consumed
+
+
+def rsqrt_cache_story(receipt, project, work, cli, env, layout, expected):
+    """A coherent legacy header, failed upgrade, retry and warm native cache."""
+    stage = Path(receipt["runner"]).parents[2]
+    header = stage / "runtime/include/ps2/generated.hpp"
+    current = header.read_text()
+    if hashlib.sha256(current.encode()).hexdigest() != "bf7e91f0115f6593761df47d309daf8286c2b958122ea110654d1cf5447997b0":
+        raise RuntimeError("RSQRT cache control needs a header re-audit")
+    legacy = current.replace('#include "ee_rsqrt.hpp"\n', '').replace(
+        'const fp::Result r{ps2_reloaded_ee_rsqrt(a, b), (fp::flush(b) & fp::kAbs) == 0};',
+        'const fp::Result r = fp::rsqrt(a, b);')
+    if hashlib.sha256(legacy.encode()).hexdigest() != "49b64d28d7244bf75108ca5cdc2abdd885a65f2117cc118b894ae94245369636":
+        raise RuntimeError("RSQRT legacy header does not reproduce qualified C25")
+    header.write_text(legacy)
+    generated = stage / "generated/eeprobe"
+    source_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in generated.glob("*.cpp")}
+    revision = (generated / "ee-generator.sha256").read_text()
+    build_dir = Path(receipt["runner"]).parent
+    build_env = dict(env, PATH=str(ROOT / ".tools/python/bin") + ":" + env["PATH"])
+    bounded([str(ROOT / ".tools/python/bin/cmake"), "--build", str(build_dir),
+             "--target", "ps2run", "--parallel", "4"], work, build_env, "rsqrt-legacy-build", 120)
+    # Every header-dependent unit is rebuilt together; no old/new inline mix.
+    receipt["executable_sha256"] = hashlib.sha256(Path(receipt["runner"]).read_bytes()).hexdigest()
+    receipt.pop("aot_binding", None)  # Deliberately model a legacy C25 cache.
+    receipt_path = project / ".work/ps2recomp/games/eeprobe/build.json"
+    receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+    prior = set((project / ".work/ps2recomp/logs").glob("eeprobe-*.log"))
+    bounded([*cli, "run", "eeprobe", "--headless", "--frames", "2", "--timeout", "30"],
+            work, env, "rsqrt-legacy-run", 45)
+    logs = list(set((project / ".work/ps2recomp/logs").glob("eeprobe-*.log")) - prior)
+    if len(logs) != 1:
+        raise RuntimeError("Expected one legacy RSQRT log")
+    observed = read_mailbox(logs[0].read_text(), layout, 2)
+    bad = [c["name"] for c in layout["cases"] if observed[c["offset"]:c["offset"] + 4] != expected[c["offset"]:c["offset"] + 4]]
+    guards = bytearray(observed)
+    for case in layout["cases"]:
+        at = case["offset"]
+        guards[at:at + 4] = expected[at:at + 4]
+    if len(bad) != 14 or guards != expected:
+        raise RuntimeError("Legacy control must fail exactly 14 numeric slots, retaining every other byte")
+    card = Path(receipt["save_dir"]) / "card.ps2"
+    # This CPU-only ELF never writes a card. Seed our private synthetic card
+    # explicitly so the refresh story can verify persistence rather than absence.
+    if not card.exists():
+        card.parent.mkdir(parents=True, exist_ok=True)
+        payload = bytearray(b"\xFF" * (8 * 1024 * 1024))
+        marker = b"PS2R-C45-PERSISTENCE"
+        payload[4096:4096 + len(marker)] = marker
+        payload[-len(marker):] = marker
+        card.write_bytes(payload)
+    if b"PS2R-C45-PERSISTENCE" not in card.read_bytes():
+        raise RuntimeError("Synthetic persistence card lacks its non-FF guard")
+    card_sha = hashlib.sha256(card.read_bytes()).hexdigest()
+    old_receipt = receipt_path.read_bytes()
+    before_archive = hashlib.sha256((build_dir / "libps2game.a").read_bytes()).hexdigest()
+    early = inject_link_failure(project, work, build_dir, before_compile=True)
+    try:
+        bounded([*cli, "refresh-runtime", "eeprobe"], work, env, "rsqrt-before-compile", 120)
+    except RuntimeError:
+        if not early.exists() or "Previous executable restored" not in (work / "rsqrt-before-compile.stderr").read_text():
+            raise
+    else:
+        raise RuntimeError("Pre-compilation failure was not reported")
+    if receipt_path.read_bytes() != old_receipt or hashlib.sha256((build_dir / "libps2game.a").read_bytes()).hexdigest() != before_archive:
+        raise RuntimeError("Pre-compilation failure changed receipt/AOT")
+    builder = ROOT / "target/debug/examples/build_gs_runner"
+    if not builder.is_file():
+        raise RuntimeError("Build the GS importer control first: scripts/cargo.sh build --locked -p ps2-reloaded --example build_gs_runner")
+    try:
+        bounded([str(builder), str(project), str(work / "unused-archive.tar.gz"), "eeprobe", str(project / ".work/ps2recomp")],
+                work, env, "rsqrt-refuse-unbound-import", 30)
+    except RuntimeError:
+        if "AOT has no verified runtime binding" not in (work / "rsqrt-refuse-unbound-import.stderr").read_text():
+            raise
+    else:
+        raise RuntimeError("GS import accepted legacy AOT with freshly staged headers")
+    consumed = inject_link_failure(project, work, build_dir)
+    try:
+        bounded([*cli, "refresh-runtime", "eeprobe"], work, env, "rsqrt-refresh-failure", 120)
+    except RuntimeError:
+        if not consumed.exists() or "Previous executable restored" not in (work / "rsqrt-refresh-failure.stderr").read_text():
+            raise
+    else:
+        raise RuntimeError("Injected RSQRT post-link failure was not reported")
+    if receipt_path.read_bytes() != old_receipt or hashlib.sha256(Path(receipt["runner"]).read_bytes()).hexdigest() != receipt["executable_sha256"]:
+        raise RuntimeError("RSQRT rollback did not preserve the previous runner and receipt")
+    tamper = inject_link_failure(project, work, build_dir, header_tamper=(header, legacy))
+    try:
+        bounded([*cli, "refresh-runtime", "eeprobe"], work, env, "rsqrt-late-header", 120)
+    except RuntimeError:
+        reported = (work / "rsqrt-late-header.stderr").read_text()
+        if not tamper.exists() or "Staged runtime header changed during build: generated.hpp" not in reported or "Previous executable restored" not in reported:
+            raise
+    else:
+        raise RuntimeError("Late header replacement passed post-build verification")
+    if receipt_path.read_bytes() != old_receipt or hashlib.sha256(Path(receipt["runner"]).read_bytes()).hexdigest() != receipt["executable_sha256"]:
+        raise RuntimeError("Late-header rejection did not preserve runner/receipt")
+    os.utime(receipt["runner"], None)
+    if Path(receipt["runner"]).stat().st_mtime_ns < max(p.stat().st_mtime_ns for p in build_dir.rglob("*.o")):
+        raise RuntimeError("Restored-output timestamp scenario was not established")
+    receipt = json.loads(bounded([*cli, "refresh-runtime", "eeprobe"], work, env, "rsqrt-refresh-retry", 120))
+
+    def objects():
+        return {str(p): (p.stat().st_size, p.stat().st_mtime_ns) for p in build_dir.rglob("*.o")}
+
+    compiled = objects()
+    receipt = json.loads(bounded([*cli, "refresh-runtime", "eeprobe"], work, env, "rsqrt-refresh-warm", 120))
+    if not compiled or objects() != compiled:
+        raise RuntimeError("Warm RSQRT refresh unnecessarily rebuilt objects")
+    if source_hashes != {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in generated.glob("*.cpp")} or (generated / "ee-generator.sha256").read_text() != revision:
+        raise RuntimeError("Numeric helper refresh changed EE code generation")
+    if hashlib.sha256(card.read_bytes()).hexdigest() != card_sha:
+        raise RuntimeError("RSQRT refresh changed persistent card data")
+    return receipt, {"legacy_header_sha256": hashlib.sha256(legacy.encode()).hexdigest(),
+                     "legacy_numeric_differences": len(bad), "legacy_canaries_and_loop_counters_equal": True,
+                     "post_link_failure_rollback_retry_verified": True, "warm_object_size_mtime_unchanged": True,
+                     "late_header_tamper_detected_and_rolled_back": True,
+                     "pre_compile_failure_keeps_AOT_and_GS_import_refuses_unbound_cache": True,
+                     "warm_objects": len(compiled), "generated_EE_sources_unchanged": True,
+                     "card_unchanged": True, "card_non_FF_guards": True, "flags_not_written": True}
 
 
 def main():
@@ -135,6 +270,8 @@ def main():
                 work, env, "rounding-build", 30)
         bounded([str(converter)], work, env, "rounding-run", 5)
     cache_story = None
+    if args.suite == "fpu-rsqrt":
+        receipt, cache_story = rsqrt_cache_story(receipt, project, work, cli, env, layout, expected)
     if args.suite == "fpu-sqrt":
         stage = Path(receipt["runner"]).parents[2]
         generated = stage / "generated/eeprobe"

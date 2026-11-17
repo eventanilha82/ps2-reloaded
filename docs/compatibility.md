@@ -94,15 +94,17 @@ CFC1/CTC1, sem certificar exceções aritméticas ou fidelidade completa da FPU.
 C23 valida [um conjunto finito de DIV.S](evidence/fpu-div.json), incluindo
 valores extremos, flags e aliases de destino. C24 acrescenta
 [46 casos SQRT.S](evidence/fpu-sqrt.json) e valida o upgrade/rollback do cache AOT.
-C25 verifica [47 casos de flags RSQRT.S](evidence/fpu-rsqrt-flags.json), sem
-alterar seu cálculo numérico. A caracterização AOT dos 39 resultados publicados,
-com aliases e formas de controle, falhou em 14/125 slots nas mesmas duas linhas
-numéricas divergentes. Isso não é aprovação da precisão completa das operações.
+C25 verifica [47 casos de flags RSQRT.S](evidence/fpu-rsqrt-flags.json).
+C45 integra o PS2Float original no resultado numérico de novos builds/refreshes:
+os 125 slots/2.064 bytes passam, com o controle anterior de 14 diferenças.
+O receipt associa AOT e headers após sucesso; importação GS exige esse vínculo.
 
-O [modelo RSQRT privado](evidence/fpu-rsqrt-model.json) passa nesses 125 slots
-e preserva as flags. Nos dois jogos, 57 imagens/comandos GS permanecem iguais,
-mas os estados contêm diferenças reais de RAM. O runtime vigente não mudou;
-precisão nos jogos, timing e adoção continuam abertos.
+Os replays privados C45 em 2× preservam 30 imagens de GoW I e 27 de GoW II,
+além dos comandos GS. Os snapshots diferem em 51/77 bytes, incluindo 40/64
+de RAM EE: não há equivalência de estado inteiro. Runners normais, cards e
+candidata gráfica anterior permanecem preservados. Isso verifica integração
+finita, sem homologar precisão completa, timing, FPS/áudio ou campanha.
+[Evidência C45](evidence/fpu-rsqrt-runtime.json).
 
 Escala opt-in 1–8×: componentes passaram no Metal em todas as escalas;
 capturas de cenas após load real dos dois jogos conferidas em 2×/3× e em

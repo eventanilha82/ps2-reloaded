@@ -58,17 +58,20 @@ expected = "tests/cpu/ee_fpu/sqrt.expected"
 expected_sha256 = "05c7a222722b05c894c2ba84c44ebb6afaa4708ea94515055364d4cf1403b6f6"
 license = "ISC"
 
-# Private numeric-model references only; not fetched, staged or linked by bootstrap.
+# EE numeric source input. Bootstrap fetches two files; runtime uses an audited subset.
 [[reference]]
 name = "pcsx2-ee-div-unit-model"
 url = "https://github.com/GitHubProUser67/pcsx2"
 commit = "0392a64e992ac3fa5445dbe484933616cb204674"
 source = "pcsx2/PS2Float.cpp"
 source_sha256 = "2fa504d2ec7fbad7c3c7a40ea0e106f67e19321d46c2b6c54328327be53f5511"
+source_bytes = 16968
 header = "pcsx2/PS2Float.h"
 header_sha256 = "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b68"
+header_bytes = 2537
 license = "GPL-3.0-or-later"
 
+# Related-model test reference only; never fetched or linked by bootstrap.
 [[reference]]
 name = "parallel-ps2-float-model-crosscheck"
 url = "https://github.com/libretro/parallel-ps2"

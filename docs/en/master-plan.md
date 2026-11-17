@@ -65,8 +65,8 @@ the game's original mode and projection; stretching the output does not qualify.
    Extend GoW I save points and native writes to other slots; bidirectional
    PCSX2 exchange is covered at Shipwrecked Vessel. Resolve the displayed
    calendar difference; validate a replacement controller when available.
-   With FCR31 transfers, finite DIV.S/SQRT.S sets and RSQRT flags checked,
-   extend RSQRT accuracy, other arithmetic flags and numerical
+   With FCR31 transfers, finite DIV.S/SQRT.S sets, RSQRT flags and 125 C45
+   numerical slots checked, extend other arithmetic flags and numerical
    boundaries; compare game EE/FPU/memory states, physics, collisions, AI,
    animation and timing independently.
 2. **M6:** assess the GS + wgpu backend, preserving the GS frontend and AOT

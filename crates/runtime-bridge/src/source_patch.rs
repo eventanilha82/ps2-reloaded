@@ -68,6 +68,35 @@ fn patches() -> Result<Vec<SourcePatch>> {
     Ok(files)
 }
 
+/// Verify the effective arithmetic call sites after compilation as well as the
+/// numerical component itself. A correct unused object is not a valid upgrade.
+pub(crate) fn verify_headers(upstream: &Path, include: &Path) -> Result<()> {
+    let patches: Patches = toml::from_str(include_str!(
+        "../../../patches/ps2-web-recomp-fpu-arithmetic.toml"
+    ))?;
+    let mut expected = std::collections::BTreeMap::new();
+    crate::native_inputs::collect(upstream, upstream, &mut expected)?;
+    for patch in patches.files {
+        ensure!(
+            crate::sha256(&include.join("ps2").join(&patch.path))? == patch.after_sha256,
+            "Staged runtime header changed during build: {}",
+            patch.path
+        );
+        expected.insert(format!("ps2/{}", patch.path), patch.after_sha256);
+    }
+    expected.insert(
+        "ps2/ee_rsqrt.hpp".into(),
+        identify::hex(&identify::sha256(crate::ee_fpu::INTERFACE.as_bytes())),
+    );
+    let mut actual = std::collections::BTreeMap::new();
+    crate::native_inputs::collect(include, include, &mut actual)?;
+    ensure!(
+        actual == expected,
+        "Staged runtime header inventory differs from its pinned sources"
+    );
+    Ok(())
+}
+
 fn apply(source: &str, patch: &SourcePatch) -> Result<String> {
     ensure!(
         identify::hex(&identify::sha256(source.as_bytes())) == patch.before_sha256,
@@ -296,6 +325,10 @@ pub(crate) fn stage_headers(upstream: &Path, destination: &Path) -> Result<()> {
         &destination.join("ps2"),
         &patches.files,
         false,
+    )?;
+    write_helper(
+        &destination.join("ps2/ee_rsqrt.hpp"),
+        crate::ee_fpu::INTERFACE,
     )
 }
 

@@ -109,8 +109,11 @@
 - **SQRT.S EE / cache:** flags I/D/SI e nearest em helper próprio do runtime;
   46 casos com todos os 21 resultados SQRT publicados. Cache separado dos
   recompiladores existentes, revisão do gerador e regressão falha/rollback/retry.
-- **Flags RSQRT.S:** causas I/D independentes e SI/SD persistentes; 47 casos
-  próprios de estado. Cálculo numérico preservado, com dois desvios conhecidos.
+- **RSQRT.S EE:** resultado numérico pelo modelo inteiro PS2Float reutilizado
+  sob GPL; 125 slots conferidos contra observações publicadas. Causas I/D
+  independentes e SI/SD persistentes mantêm os 47 casos de flags. Build/refresh
+  vinculam archive e headers; importação GS recusa AOT incoerente ou legado
+  até refresh explícito, com rollback/retry e cache aquecido verificados.
 - **Engenharia:** dependências fixadas, staging auditado, fixtures próprias,
   documentação técnica PT/EN e créditos/notices dos componentes utilizados.
   Oráculo EE de 52 casos compara 896 bytes com capturas do PCSX2 2.8.2;
