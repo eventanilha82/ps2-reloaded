@@ -16,6 +16,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Avaliação GS + wgpu | 39 casos sintéticos/60.672 pixels conferidos no M4: pipelines GS, textura, blending, feedback ordenado, DATE por cópia e profundidade; três controles detectam cópia congelada. Backend completo, variantes, cenas e FPS pendentes |
 | Device GS + wgpu | 14.431 casos/33.220.622 verificações sem falhas em 1×/2×/4×; grade curta AA1 C40 em 2×. Controles estritos mantêm 18 diferenças de pontos HW/SW e 166.782 de clear Metal |
 | Recursos GS/wgpu | Cache limitado de samplers e reutilização do pool GS para feedback RT/DS. Gate ampliado: 33.223.222 verificações sem falhas; mipmaps e reutilização suja com comandos pendentes. 57 capturas 2× e comandos dos dois jogos preservados; avaliação com foco indica melhora, ainda sem aceite de fluidez/áudio |
+| Comandos Metal — prova privada | Agrupamento no wgpu reduz 51.001→2.402 buffers no trecho medido. Tempo −8,2% contra o protótipo de alocação adiada: janela headless de 600 frames, duas amostras por variante. 57 capturas/comandos preservados; biblioteca padrão e aceite de FPS/áudio permanecem separados |
 | AOT GS + wgpu | GoW II carrega Rhodes Bathhouse pelo host SDL/áudio existente. Avaliação atual em 2×: melhor versão até agora segundo o usuário, ainda com travadas/falhas de áudio; 21 faltas em 4.500 frames e foco nas 78 amostras. Sem aceite sustentado. Controle GS/Metal em 2× aprovado no trecho; integração continua experimental |
 | Profundidade Apple C37 | Ajuste do Metal/PCSX2 portado ao GLSL antes de AA1, com seleção pela identidade do adapter |
 | Leituras inteiras C38 | Saturação inferior por eixo e zero no limite superior, conforme o Metal observado. GoW I em 2×: delta máximo cai de 62 para 1 nos três frames comparados; GoW II preserva os três frames anteriores. Comandos GS iguais; headless não certifica FPS/áudio |
@@ -52,7 +53,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
 | Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Isolar os custos de passes, submissão e apresentação do GS/wgpu em 2× contra Metal; corrigir o custo dominante e validar cadência/áudio antes de avançar a 4× |
+| Próximo fechamento | Avaliar o agrupamento Metal em 2× com foco e áudio; medir os custos restantes antes de adotar a biblioteca ou avançar a 4× |
 
 ## Contratos vigentes
 
@@ -79,7 +80,7 @@ Fronteira de sessão e estado: [C41](evidence/gs-wgpu-aot-session.json).
 Build e integridade do host AOT: [C42](evidence/gs-wgpu-aot-build.json).
 Histórico de dimensões e restore: [C44](evidence/gs-target-history.json).
 Referência Metal e reconstrução de cache: [controles e limites](evidence/gs-state-reference.json).
-Reutilização de recursos: [contrato e evidência](evidence/gs-resource-reuse.json).
+Reutilização de recursos e prova de agrupamento Metal: [contrato e evidência](evidence/gs-resource-reuse.json).
 
 [Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).

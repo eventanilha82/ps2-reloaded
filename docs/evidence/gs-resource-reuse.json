@@ -493,5 +493,130 @@
     "frame_capture": false,
     "owner_assessment": "Best version so far, still stutter/audio flaws. Not clean2x acceptance.",
     "scope": "Single attended4500frame run includes loading/menu/gameplay. Audio counters cover the entire run and do not locate individual audible faults. Focus is sampled, not continuous. No new4x game run or complete-campaign/platform acceptance."
+  },
+  "metal_command_stream_prototype": {
+    "status": "Private source-build proof; not adopted as the installed/default library. Attended 2x FPS/audio acceptance remains pending.",
+    "product_main": "a0e68321026d6a3f5fe6ba4ab0d0c1348ed767c0",
+    "source": {
+      "wgpu_native_commit": "6aed50955d934ac36049ba8d002034841633ae02",
+      "locked_core_hal_version": "29.0.3",
+      "core_crate_sha256": "02da3ad1b568337f25513b317870960ef87073ea0945502e44b864b67a8c77b7",
+      "reference": "https://github.com/mempage4k/glue5/tree/76e67701473a7996bb1918d83907c265fdb24194",
+      "reference_patches": [
+        "hal/0004",
+        "hal/0005",
+        "hal/0009",
+        "core/0007",
+        "core/0009"
+      ],
+      "license": "Original MIT/Apache-2.0 notices retained; adapted Glue5 changes GPL-3.0-or-later.",
+      "private_patch_sha256": "d416ed99bc232cd258cd95942bae78611cb183fd8435441bc756ae0fb69ce962",
+      "lazy_library_sha256": "1267c6e915157a7aaac46b59b7601a4024345b6a43dc6f2a4fbc903a7c19817a",
+      "stream_library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d"
+    },
+    "mechanism": [
+      "Defer native Metal buffer allocation until needed; suspend/resume an uncommitted buffer to append passes and copies.",
+      "On Metal, render passes append only without discarded-surface fixups, query resets or validated-indirect preparation; compute retains its existing in-pass query/indirect ordering. Original initialization, tracking and preparation paths remain in place.",
+      "Retain the original atomic outstanding-buffer reservation. Materialize a suspended buffer so resume transfers one real buffer and one reservation.",
+      "Backends without the capability retain the original split path. No Vulkan barriers-first changes, guest/GS/shader/clock changes or platform-support claim."
+    ],
+    "headless_cost": {
+      "comparison": "Source-built lazy-allocation prototype versus source-built stream prototype; not a measured improvement against the installed product.",
+      "game": "GoW II",
+      "internal_scale": 2,
+      "GS_frame_interval": [
+        2060,
+        2660
+      ],
+      "runner_sha256": "14ad56553390372cbd0a6677db6eba00f0586065ab8ec8dec097cba3a7f31f73",
+      "checkpoint_sha256": "93e1d35c07f355aed129d6622ceb6c6097b9194cfdb621d4eec4530f7b137bea",
+      "order": [
+        "lazy-1",
+        "stream-1",
+        "stream-2",
+        "lazy-2"
+      ],
+      "samples": [
+        {
+          "variant": "lazy",
+          "elapsed_ms": 6711.907916,
+          "log_sha256": "ab51f3fe58ab1b417c74284c33899bc294c1e7b4238f4a24aa63fb292c7c1921"
+        },
+        {
+          "variant": "stream",
+          "elapsed_ms": 6128.946917,
+          "log_sha256": "e34668fc1a37d2c5967b8aeb107dca3fddaf001cddcdeca2c591726e15f0a5fb"
+        },
+        {
+          "variant": "stream",
+          "elapsed_ms": 6220.332917,
+          "log_sha256": "ae2f623fcc5f902cb43f06f2704a37d6db29398ff0936b00f83aa315c96f1640"
+        },
+        {
+          "variant": "lazy",
+          "elapsed_ms": 6740.291708,
+          "log_sha256": "b1bd248bceb1f36e8114a623affab3a68b5d07581f34c2e1ce4d322246e964ee"
+        }
+      ],
+      "samples_per_arm": 2,
+      "mean_ms": {
+        "lazy": 6726.099812,
+        "stream": 6174.639917
+      },
+      "time_reduction_percent": 8.19880629805914,
+      "protocol": "Same frozen binary and checkpoint; real wgpu waits at both boundaries; no window/audio/captures/digests/native per-command observer. No new pipelines in the window. All four planned samples retained.",
+      "limit": "CPU/GPU overlap plus polling, not pure GPU time or windowed FPS/audio acceptance. Driver cold/warm state is not isolated."
+    },
+    "separate_native_activity": {
+      "GS_frame_interval": [
+        2060,
+        2660
+      ],
+      "lazy_commits": 51001,
+      "stream_commits": 2402,
+      "reduction_percent": 95.29028842571714,
+      "stream_encoded": 2402,
+      "stream_observed_empty": 0,
+      "tracking_overflow": 0,
+      "runner_sha256": "30292996294b5e2ab1007aa2980bbca5615b9250736f7e10bb69345a41167fe5",
+      "observer_sha256": "1d20bc382eb860d0928a166df6c2055c9cf1f6744f3b61c196e39ca71de5d265",
+      "log_sha256": "ec58db02871f9cd79339531d4d079687f893735c670539cb8db508f002f4d6d2",
+      "limit": "Counts/classification from an instrumented run, separate from the cost comparison; its elapsed time is not an FPS result."
+    },
+    "regressions": {
+      "own_API": "Actual-library ordering, copies/clear, discard to Load, occlusion query, indirect draw, error cleanup, empty submit, completion and 16 dropped encodings passed.",
+      "GS_device": {
+        "checks": 33223222,
+        "failures": 0
+      },
+      "GS_session": {
+        "cases": 8490,
+        "checks": 871375320,
+        "failures": 0
+      },
+      "strict_upscaled_history": {
+        "cases": 8746,
+        "checks": 871899736,
+        "failures": 187816,
+        "status": "FAIL, same known failures as source controls; not waived"
+      },
+      "game_replays": {
+        "gow1_captures": 30,
+        "gow2_captures": 27,
+        "scale": 2,
+        "result": "Exact sampled PPM files, ordered GS inputs and final GS statistics match the lazy prototype and retained PR52 reference."
+      },
+      "review": "Independent static review favorable, without P1/P2; runtime fixture and performance scopes remain separate."
+    },
+    "integrity": "Installed wgpu, root dependency pins/lock, normal runners/AOT, receipts and memory cards preserved; private finite processes reaped.",
+    "private_receipt": ".work/gs-wgpu/wgpu-metal-stream-2026-11-16/summary.json",
+    "limits": [
+      "No attended test of this source prototype and no real-game 4x evaluation.",
+      "Finite scene samples do not establish complete campaign/state fidelity or sustained AV synchronization.",
+      "Private Rust HAL trait changes are not a Rust source-API compatibility claim.",
+      "Previous source-control 8192-drop stresses lost the device or timed out; root cause remains unisolated, and this prototype was not tested at that size.",
+      "Physical controller, paid Apple identity and actual Windows/Linux game execution retain their existing pending status."
+    ],
+    "next": "Evaluate the prepared GoW II 2x candidate with focus and audio after user readiness; investigate remaining cost before adoption or 4x."
   }
 }
