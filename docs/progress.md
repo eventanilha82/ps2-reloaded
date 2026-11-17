@@ -33,6 +33,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Build GS + wgpu | Rust verifica 2.934 originais intactos e uma árvore ativa coerente com duas adaptações. Fontes/includes/PCH conferidos antes/depois do build; exporta targets para o runner C42 |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
+| Referência sem janela | Core original PCSX2 2.8.2, frontend privado e 1.338 fontes/headers usados conferidos. Ambos os modos EE reproduzem os 896 bytes congelados; replay GoW I de 300 frames repete dez capturas, com oito diferenças no controle de input neutro. Referência x86_64/Rosetta; sem equivalência AOT, aceite de timing ou desempenho. [Escopo](evidence/pcsx2-headless-reference.json) |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |
 | Divisão EE | C23: 76 casos/1.280 bytes; 36 resultados de hardware publicados, flags por contrato e variantes próprias; regressões de conversão e VU preservada |
 | Raiz EE / cache | C24: 46 casos/800 bytes; todos os 21 resultados SQRT publicados; upgrade de gerador, falha/rollback/retry e cache aquecido verificados |

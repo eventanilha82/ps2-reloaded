@@ -34,6 +34,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Source provenance | C34 mechanism/state regressions verified; GoW II at 2× measured 47.9/47.8 FPS with audio failures. Partial controls at 59.8; complete ABBA protocol not satisfied |
 | Internal resolution | 1–8× selection and 4096×3584 captures verified; C34 handles eligible rendered-source bilinear. >1× remains experimental, with POINT/STQ identity, effects and sustained FPS open |
 | EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |
+| Headless reference | Original PCSX2 2.8.2 core, private frontend and 1,338 used sources/headers checked. Both EE modes reproduce the frozen 896 bytes; a 300-frame GoW I replay repeats ten captures, with eight differences under neutral input. x86_64/Rosetta reference; no AOT equivalence, timing or performance acceptance. [Scope](../evidence/pcsx2-headless-reference.json) |
 | FPU control | C22: 77 cases and 1,296 bytes match PS2 observations published by ps2autotests; PCSX2 recompiler agrees, interpreter differs; arithmetic/exceptions open |
 | EE division | C23: 76 cases/1,280 bytes; 36 published hardware results, contract-derived flags and original variants; conversion regressions and preserved VU behavior |
 | EE square root/cache | C24: 46 cases/800 bytes; all 21 published SQRT results; generator upgrade, failure/rollback/retry and warm cache verified |

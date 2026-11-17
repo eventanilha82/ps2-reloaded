@@ -63,6 +63,22 @@ Arithmetic exceptions, inexact division, rounding/overflow/underflow boundaries,
 VU, DMA/VIF/IOP, game states and timing need separate coverage.
 [Results and limits](../evidence/ee-differential.json).
 
+### Headless reference
+
+The private comparator reuses the original PCSX2 2.8.2 core and adapts only
+its GSRunner frontend: VM entry, isolated profile, Software renderer,
+Null output and a frame limit. The core, clocks and input playback remain
+original. PINE reads use a private socket; PINE commands depending on
+`Host::RunOnCPUThread` are not qualified in this frontend.
+
+Comparator identity covers the compiled sources, headers, libraries and
+frontend alongside the upstream revision. The local executable is x86_64
+under Rosetta; it does not represent ARM64 product performance. Collection
+requires an explicit stop reason and a reaped process. Asynchronous captures
+and internal repeatability prepare comparison, but do not establish AOT
+alignment, state equivalence or PS2 timing. The public collector above retains
+its windowed behavior. [Qualification and limits](../evidence/pcsx2-headless-reference.json).
+
 ## FPU control registers
 
 `tests/fpu_control_fixture.py` executes CFC1/CTC1 transfers and stores reads,

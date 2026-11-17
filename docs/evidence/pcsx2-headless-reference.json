@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-17",
+  "status": "finite-private-reference-host-qualified",
+  "scope": "Independent software-reference preparation for M5; no product runtime or renderer changes.",
+  "reference": {
+    "project": "PCSX2",
+    "version": "2.8.2",
+    "source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "source_archive_SHA256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "used_upstream_sources_and_headers_verified": 1338,
+    "used_source_audit_SHA256": "a6ea31f9177e3b213e87bd5300ae49135f5018fd5c53ead46782da823b90ad21",
+    "unmodified_core_archive_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "private_frontend_SHA256": "dafd0184265b112cf3680c3237413be845917d0adc155003a01046c59a88f6fc",
+    "signed_local_runner_SHA256": "b129f9fbc29ccaabef652c2344aeb4d6dc2bcfc671a77746372395dedb8f00b5",
+    "architecture": "x86_64 under Rosetta on macOS ARM64",
+    "distribution_signature": "local ad hoc only; not notarized",
+    "renderer": "Original Software",
+    "audio_output": "Null; muted; volumes zero",
+    "libraries": "Private byte-identical copies of the already installed PCSX2 app libraries; exact headers/versions checked by library ABI probe.",
+    "library_manifest_SHA256": "4e8b9e1131947e69d677b3e771e76e3301de7bfe03f451a224cad6037151b351",
+    "core_source_overrides": 0,
+    "commercial_code_or_assets_added_to_git": false
+  },
+  "runs": [
+    {
+      "private_directory": ".work/m5-headless-reference/2026-11-17/fixture-ee-recompiler-04-bounded",
+      "result_SHA256": "49a2df8e3a167e0eb71f315472417e1bfb300bb25c56e7b0ce7bbd722b2b2049",
+      "log_SHA256": "8a24896b97abea9c4ab62b1a42a277da37aa9bba2ab44b59975d81f6a12434b0",
+      "exit_code": 0,
+      "reaped": true,
+      "forced_kill": false,
+      "interrupted": false,
+      "physical_audio_stream": false,
+      "mode": "recompiler",
+      "cases": 52,
+      "mailbox_bytes": 896,
+      "mailbox_SHA256": "1c381111c265b3651583da634f1ae1c1eaa7d1e0f0c717704d4e3692d551dfd5",
+      "equals_frozen_reference": true,
+      "stop": [
+        "13",
+        "63897600",
+        "requested stop"
+      ]
+    },
+    {
+      "private_directory": ".work/m5-headless-reference/2026-11-17/fixture-ee-interpreter-02-bounded",
+      "result_SHA256": "dbaed3892fbe5720da5d6187732c0eadd039f55783a35bff7303f638459efb10",
+      "log_SHA256": "61e3c42f3a84286678071fca36d496cafe18a07e8042f50f6875a323dd8cbb39",
+      "exit_code": 0,
+      "reaped": true,
+      "forced_kill": false,
+      "interrupted": false,
+      "physical_audio_stream": false,
+      "mode": "interpreter",
+      "cases": 52,
+      "mailbox_bytes": 896,
+      "mailbox_SHA256": "1c381111c265b3651583da634f1ae1c1eaa7d1e0f0c717704d4e3692d551dfd5",
+      "equals_frozen_reference": true,
+      "stop": [
+        "11",
+        "54067201",
+        "requested stop"
+      ]
+    },
+    {
+      "private_directory": ".work/m5-headless-reference/2026-11-17/gow1-movie-light-01",
+      "result_SHA256": "530cb1d07c339e6f7f5e370488ef41d7e5b27419ae314ca9117b85ed667699f3",
+      "log_SHA256": "cdc029171e4c2e2bfa340fd6efdd7b4fa6f41e2af33b66637bb47ceb9ec442fd",
+      "exit_code": 0,
+      "reaped": true,
+      "forced_kill": false,
+      "interrupted": false,
+      "physical_audio_stream": false,
+      "control": "movie-light",
+      "start_frame": 51543,
+      "stop_frame": 51843,
+      "stop_EE_cycle": 255073458513,
+      "stop_reason": "frame limit reached",
+      "captures": 10
+    },
+    {
+      "private_directory": ".work/m5-headless-reference/2026-11-17/gow1-neutral-light-01",
+      "result_SHA256": "a1a3183a3c28fd3d1bae94351a9e1f3854ffcc64177aa0113b7a86c3e22be02c",
+      "log_SHA256": "3c9ceee6c114d761dd30d35123d6ad74311fb4fe63897b881eb5192cc1031418",
+      "exit_code": 0,
+      "reaped": true,
+      "forced_kill": false,
+      "interrupted": false,
+      "physical_audio_stream": false,
+      "control": "neutral-light",
+      "start_frame": 51543,
+      "stop_frame": 51843,
+      "stop_EE_cycle": 255073458513,
+      "stop_reason": "frame limit reached",
+      "captures": 10
+    },
+    {
+      "private_directory": ".work/m5-headless-reference/2026-11-17/gow1-movie-light-02",
+      "result_SHA256": "085ea7273b3c0af5e2260a1c1641c06e5e0703f9cfdf2a143ca5ce2f287cf455",
+      "log_SHA256": "5be1b829284a339a7dfe66612f10447f04259e26bfbeaeb84a202c43582c9b09",
+      "exit_code": 0,
+      "reaped": true,
+      "forced_kill": false,
+      "interrupted": false,
+      "physical_audio_stream": false,
+      "control": "movie-light",
+      "start_frame": 51543,
+      "stop_frame": 51843,
+      "stop_EE_cycle": 255073458513,
+      "stop_reason": "frame limit reached",
+      "captures": 10
+    },
+    {
+      "private_directory": ".work/m5-headless-reference/2026-11-17/gow1-movie-neutral-01",
+      "result_SHA256": "698a82e5572639e49ed9f8b099a3c5b15bb053bb5b15b640f6d2b45ee8688c70",
+      "log_SHA256": "b151da33e4d4e3b42f7bfc8e3fd68c3d9296f0d2a867371d562691814a970839",
+      "exit_code": 0,
+      "reaped": true,
+      "forced_kill": false,
+      "interrupted": false,
+      "physical_audio_stream": false,
+      "control": "movie-neutral",
+      "start_frame": 51543,
+      "stop_frame": 51843,
+      "stop_EE_cycle": 255073458513,
+      "stop_reason": "frame limit reached",
+      "captures": 10
+    }
+  ],
+  "input_control": {
+    "movie": "Original PCSX2 recording from a private machine snapshot, first 300 of 3780 declared frames",
+    "movie_unchanged": true,
+    "snapshot_unchanged": true,
+    "captures_equal_between_movie_runs": 10,
+    "captures_compared": 10,
+    "neutral_input_captures_different": 8,
+    "same_reported_start_stop_frames_and_EE_cycles": true,
+    "visual_inspection": "Sample51780 shows chain attacks during movie playback and different pose/camera under neutral input.",
+    "native_AOT_comparison": false,
+    "frame_presentation_phase_independently_aligned": false,
+    "neutral_control_uses_same_playback_and_sidecar": true,
+    "neutral_movie_SHA256": "ac4326cf546368c7c31b3397bb3ddde489a20725f198bc3c3057c1bf0d860a4c",
+    "neutral_movie_header_unchanged": true,
+    "neutral_movie_changed_bytes": 2400,
+    "neutral_movie_allowed_payload_changes": "Port0 Square active-low bit OR0x80 and its pressure byte0; all other bytes preserved.",
+    "neutral_movie_vs_no_playback_captures_equal": 10,
+    "earlier_no_playback_comparison": "Retained as supplemental; different load/playback paths do not alone isolate controller input."
+  },
+  "isolation": {
+    "GUI": false,
+    "private_profile_and_BIOS_copies": true,
+    "cards_disabled": true,
+    "patches_cheats_gamefixes_disabled": true,
+    "PINE": "Read64 and Version only, private Unix socket directory0700",
+    "movie_playback": "Original InputRecording API on private mutable copies",
+    "source_ISO": "Read-only; identity from prior C47 receipt, size/mtime checked this batch; no new full ISO hash.",
+    "source_BIOS_and_snapshot_hashes_rechecked": true
+  },
+  "supervision": {
+    "completed_runs_reaped": true,
+    "cleanup_grace_seconds": [
+      10,
+      3,
+      3
+    ],
+    "post_KILL_wait_bounded": true,
+    "failed_trials": "Configuration, missing-header build, dependency-loader/resource-layout and host compile failures retained privately; not counted as valid runs. Initial sandboxed SDK snapshot and preservation checks also timed out and are not accepted as successful validation.",
+    "retained_separate_probe": {
+      "private_directory": ".work/m5-headless-reference/2026-11-17/dependency-probe-run-01",
+      "role": "Earlier unsigned library ABI probe, no VM/game/window",
+      "observed_status": "Earlier observation: kernel exec/U with SIGKILL pending. After interruption the recorded PIDs are absent and both tool handles are missing; final exit/reaping was not observed.",
+      "isolated_root_cause_established": false,
+      "currently_observed_live": false
+    }
+  },
+  "limits": [
+    "The private comparator is not a shipped CLI feature; the existing public reference collector still opens windows.",
+    "Upstream core identity does not make the adapted local executable identical to the installed official application.",
+    "PINE SaveState/LoadState/reset and other CPU-dispatched mutations are not qualified: the dump frontend retains the upstream Host::RunOnCPUThread stub.",
+    "Snapshot formats and capture phase are not aligned with native AOT; no whole-state or pixel-equivalence claim.",
+    "Capture labels are asynchronous observations of the original frame counter; initial restore presentation is skipped in the final host.",
+    "The 52-case fixture is finite software-reference coverage, not new physical PS2 evidence.",
+    "Input-repeatability and a frame-limit stop do not prove combat victory, campaign progress, PS2 timing, listening quality, sustained FPS or distribution/platform acceptance.",
+    "Normal game runners, generated code, persistent cards and the separately prepared attended2x candidate are preserved; raw snapshots, images, recordings, BIOS, ISO and logs remain private."
+  ],
+  "project_validation": {
+    "scripts/check.sh": "passed",
+    "python_tests": 41,
+    "runtime_changes": false,
+    "private_result": ".work/m5-headless-reference/2026-11-17/project-docs-01/result.json",
+    "SDK_baseline_comparison": "Same6errors/2warnings/0waivers; nativeCLI phase, no fullSDK conformance claim",
+    "preservation": {
+      "normal_artifacts": 8,
+      "original_generated_sources": 298,
+      "wgpu_libraries": 2,
+      "prepared_attended_candidate_unchanged_and_not_launched": true,
+      "private_result": ".work/m5-headless-reference/2026-11-17/headless-reference-final-preservation/result.json"
+    },
+    "independent_review": "m5_fcr_review; no remainingP1/P2 in the finite evidence and PT/EN scope"
+  }
+}
