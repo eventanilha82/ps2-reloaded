@@ -17,6 +17,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | Raiz EE | 46 casos/800 bytes: todos os 21 resultados SQRT.S publicados, flags preenchidos e aliases de destino | Flags por contrato; ELF próprio não executado em console físico |
 | Resultado RSQRT EE | 125 slots/2.064 bytes contra 39 observações publicadas; aliases, delay e loops próprios | Cobertura finita; sem nova captura em console |
 | Flags RSQRT EE | 47 casos/816 bytes de FCR31 e canários; dois seeds, aliases e sequência I→D→normal | Projeções do contrato; não verifica o resultado numérico |
+| DMA/VIF contra observações publicadas | 570 casos/164.224 bytes, formatos, modos/ROW e ciclos; 84 controles próprios de contrato/estado | DMA normal; não cobre chain, IRQ, consumo parcial, threads ou timing |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -212,6 +213,43 @@ Essas diferenças são preservadas; a comparação não certifica estado complet
 
 A [prova privada anterior](evidence/fpu-rsqrt-model.json) conserva seus resultados
 e a medição de custo inconclusiva; ela não mede o desempenho desta integração.
+
+## Transferências DMA/VIF
+
+C46 mantém o decoder VIF existente e corrige três contratos compartilhados:
+WL=0 representa um ciclo de escrita de 256 no cálculo do consumo e do destino
+de UNPACK; MODE=3 grava os dados
+em ROW nas lanes sem substituição por máscara; UNPACK sem payload expõe
+CODE/NUM e VPS de espera. VIF0 conserva NUM=0 para o campo bruto zero, enquanto
+VIF1 expõe 256. O formato V4_5 ignora MODE; o estado shadow EE mantém ROW
+coerente com o papel consumidor VU. CYCLE e MODE conservam seus valores brutos.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite vif
+```
+
+Uma fixture própria de 87 palavras EE envia pacotes por DMA normal a VIF0 e
+VIF1. Os 570 casos cobrem formatos, ROW/modos e ciclos normais/truncados do
+ps2autotests fixado: 164.224 bytes incluem leituras observadas, controle de
+espera DMA e canários. As assinaturas publicadas de STCYCL representam a
+primeira lane de 64 vetores; não certificam todas as lanes desses ciclos.
+Valores de preenchimento sem seleção ROW/COL, inclusive WL=0, continuam
+abertos; a política preexistente dessas lanes não é alterada por C46.
+O JSON compacto conserva as observações separadas do programa. A identidade
+do layout usa JSON UTF-8 com chaves ordenadas, separadores `,`/`:` e sem newline.
+O modelo em teste não calcula expectativas.
+
+Outros 84 controles próprios conferem independência de MODE em V4_5, snapshot
+com UNPACK pendente e despachos determinísticos entre os papéis EE/VU, usando
+o decoder, fila e serializador reais. ASan/UBSan instrumentam VIF e fixture;
+o restante do runtime é vinculado normalmente. Não há threads reais nesses
+controles nem novas observações de console.
+
+A [receita com hashes](../patches/ps2-web-recomp-vif.toml) atua no staging por
+substituição atômica. O gate verifica arquivo privado e upstream intacto.
+DMA chain, IRQ/stalls, consumo parcial do payload, concorrência e temporização
+precisam de cobertura adicional. O snapshot mantém o layout; esta fixture
+não homologa estados completos dos jogos. [Resultados e controles C46](evidence/vif-differential.json).
 
 ## Consistência dos checkpoints
 

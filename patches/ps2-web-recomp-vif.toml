@@ -1,0 +1,68 @@
+# C46: general VIF transfer semantics, PS2 Web Recomp e026b971 (MIT).
+# Published ISC ps2autotests data; shared decoder retained, no per-game rule.
+[[files]]
+path = "vif.cpp"
+before_sha256 = "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6"
+after_sha256 = "cf905117947f9c887d7283503f2f4ebd042271cfefacb9175c7e5c5471bd7b35"
+[[files.edits]]
+before = '''std::uint32_t unpack_words(std::uint32_t cmd, const Unit &u, std::uint32_t num) {'''
+after = '''std::uint32_t cycle_width(const Unit &u) {
+    const std::uint32_t width = (u.cycle >> 8) & 0xFFu;
+    return width ? width : 256u;
+}
+
+std::uint32_t unpack_words(std::uint32_t cmd, const Unit &u, std::uint32_t num) {'''
+[[files.edits]]
+before = '''    const std::uint32_t cl = u.cycle & 0xFFu, wl = (u.cycle >> 8) & 0xFFu;
+    std::uint32_t data = num;'''
+after = '''    const std::uint32_t cl = u.cycle & 0xFFu, wl = cycle_width(u);
+    std::uint32_t data = num;'''
+[[files.edits]]
+before = '''    const std::uint32_t cl = u.cycle & 0xFFu, wl = (u.cycle >> 8) & 0xFFu;
+    const std::uint32_t components = vn + 1;'''
+after = '''    const std::uint32_t cl = u.cycle & 0xFFu, wl = cycle_width(u);
+    const std::uint32_t components = vn + 1;'''
+[[files.edits]]
+before = '''    if (dry && u.mode != 2) {
+        u.num = 0;
+        return;
+    }
+    const std::uint32_t vn = (cmd >> 26) & 3u, vl = (cmd >> 24) & 3u;'''
+after = '''    const std::uint32_t vn = (cmd >> 26) & 3u, vl = (cmd >> 24) & 3u;
+    const std::uint32_t mode = (vn == 3 && vl == 3) ? 0u : u.mode;
+    if (dry && mode < 2) {
+        u.num = 0;
+        return;
+    }'''
+[[files.edits]]
+before = '''if (!masked && u.mode == 0 && !(wl > cl)'''
+after = '''if (!masked && mode == 0 && !(wl > cl)'''
+[[files.edits]]
+before = '''            else if (u.mode == 1) out = value[j] + u.row[j];
+            else if (u.mode == 2) { out = value[j] + u.row[j]; u.row[j] = out; }
+            else out = value[j];'''
+after = '''            else if (mode == 1) out = value[j] + u.row[j];
+            else if (mode == 2) { out = value[j] + u.row[j]; u.row[j] = out; }
+            else {
+                out = value[j];
+                if (mode == 3) u.row[j] = out;
+            }'''
+[[files.edits]]
+before = '''    u.code = cmd;
+    if (!on_vu_thread()) ++g_commands[unit][op];'''
+after = '''    u.code = cmd;
+    u.stat &= ~3u;
+    if (!on_vu_thread()) ++g_commands[unit][op];'''
+[[files.edits]]
+before = '''        if (start + need > count) break;
+        execute(unit, cmd, words + start);'''
+after = '''        if (start + need > count) {
+            if (((cmd >> 24) & 0x60u) == 0x60u) {
+                u.code = cmd;
+                u.num = (cmd >> 16) & 0xFFu;
+                if (unit == 1 && !u.num) u.num = 256;
+                u.stat = (u.stat & ~3u) | 1u;
+            }
+            break;
+        }
+        execute(unit, cmd, words + start);'''

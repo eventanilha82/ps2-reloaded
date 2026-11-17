@@ -1,0 +1,165 @@
+// Own VIF contract controls over the real decoder/serializer.
+// No physical-console, real-thread scheduling or game-state equivalence claim.
+#include "vif.hpp"
+#include "gs/queue.hpp"
+#include "ps2/memory.hpp"
+#include "ps2/state.hpp"
+#include <array>
+#include <cstdio>
+#include <stdexcept>
+#include <vector>
+
+namespace {
+using Words = std::vector<std::uint32_t>;
+unsigned checks = 0, failures = 0;
+void check(bool good, const char *message) {
+    ++checks;
+    if (!good) { ++failures; std::fprintf(stderr, "FAIL: %s\n", message); }
+}
+std::uint32_t base(int unit) { return 0x11004000u + unit * 0x8000u; }
+void clear(int unit) {
+    ps2::vif::write(unit, 0x10, 1);
+    for (unsigned j = 0; j < 16; ++j) ps2::slow_st32(base(unit) + j * 4, 0);
+}
+void send(int unit, const Words &packet) {
+    if (packet.empty() || packet.size() % 4) throw std::runtime_error("unaligned own packet");
+    ps2::vif::transfer(unit, reinterpret_cast<const std::uint8_t *>(packet.data()), packet.size() / 4);
+}
+std::array<std::uint32_t, 16> memory(int unit) {
+    std::array<std::uint32_t, 16> out{};
+    for (unsigned j = 0; j < out.size(); ++j) out[j] = ps2::slow_ld32(base(unit) + j * 4);
+    return out;
+}
+std::array<std::uint32_t, 4> row(int unit) {
+    std::array<std::uint32_t, 4> out{};
+    for (unsigned j = 0; j < out.size(); ++j) out[j] = ps2::vif::read(unit, 0x100 + j * 16);
+    return out;
+}
+Words setup(unsigned mode, bool masked, bool packed) {
+    return {0, 0, 0x01000404, 0x30000000, 0x1000, 0x1000, 0x1000, 0x1000,
+            0x20000000, masked ? 0x40100401u : 0u, 0x05000000u | mode,
+            (packed ? 0x6F040000u : 0x6C040000u) | (masked ? 0x10000000u : 0u)};
+}
+Words values() {
+    Words out;
+    for (unsigned j = 0; j < 16; ++j) out.push_back(j);
+    return out;
+}
+void packed_modes() {
+    // V4_5 ignores MODE. Mode 0's first vector is additionally grounded in
+    // the published FFFF -> F8/F8/F8/80 observation; other values are a
+    // mode-invariance contract, not additional hardware observations.
+    for (int unit = 0; unit < 2; ++unit) for (bool masked : {false, true}) {
+        std::array<std::uint32_t, 16> original{};
+        for (unsigned mode = 0; mode < 4; ++mode) {
+            clear(unit);
+            Words packet = setup(mode, masked, true);
+            packet.insert(packet.end(), {0x0000FFFF, 0xABCD1234, 0, 0});
+            send(unit, packet);
+            const auto observed = memory(unit);
+            if (mode == 0) {
+                original = observed;
+                if (!masked) check(std::array{observed[0], observed[1], observed[2], observed[3]} ==
+                                   std::array<std::uint32_t, 4>{248, 248, 248, 128}, "packed published first vector");
+            } else check(observed == original, "packed V4_5 must ignore MODE");
+            check(row(unit) == std::array<std::uint32_t, 4>{4096, 4096, 4096, 4096}, "packed MODE must not update ROW");
+            check(ps2::vif::read(unit, 0x50) == mode, "packed effective mode must not rewrite MODE register");
+        }
+    }
+}
+std::vector<std::uint8_t> snapshot() {
+    ps2::state::Writer writer;
+    writer.set_version(7);
+    ps2::vif::state(writer);
+    return writer.out;
+}
+void restore(const std::vector<std::uint8_t> &bytes) {
+    ps2::state::Reader reader(bytes.data(), bytes.size());
+    reader.set_version(7);
+    ps2::vif::state(reader);
+}
+void pending_state() {
+    for (int unit = 0; unit < 2; ++unit) for (bool masked : {false, true}) {
+        clear(unit);
+        send(unit, setup(3, masked, false)); // Header present, all payload still absent.
+        check((ps2::vif::read(unit, 0) & 3) == 1, "pending UNPACK must expose waiting state");
+        check(ps2::vif::read(unit, 0x60) == 4, "pending NUM must survive snapshot");
+        const auto before = snapshot();
+        send(unit, values());
+        const auto expected = memory(unit);
+        const auto after = snapshot();
+        clear(unit);
+        restore(before);
+        check(snapshot() == before, "VIF pending snapshot roundtrip");
+        send(unit, values());
+        check(memory(unit) == expected, "VIF restored pending payload must match continuous output");
+        check(snapshot() == after, "VIF complete serialized state after resume");
+        check((ps2::vif::read(unit, 0) & 3) == 0 && ps2::vif::read(unit, 0x60) == 0,
+              "completed UNPACK must clear waiting and NUM");
+    }
+}
+void drain_role_queue() {
+    // Thin deterministic boundary driver using the same two event types as
+    // run_vu_thread. Decoder and queue are production code; no thread is
+    // spawned, and this control makes no claim about concurrent scheduling.
+    auto &queue = ps2::gs::queue::vu();
+    ps2::gs::queue::role() = ps2::gs::queue::Role::Vu;
+    ps2::gs::queue::Header header{};
+    const std::uint8_t *payload = nullptr;
+    unsigned events = 0;
+    while (queue.peek(header, payload)) {
+        if (++events > 64) throw std::runtime_error("unexpected role queue length");
+        if (header.type == ps2::gs::queue::kVif1)
+            ps2::vif::transfer(1, payload, header.arg0);
+        else if (header.type == ps2::gs::queue::kVif1Write)
+            ps2::vif::write(1, header.arg0, header.arg1);
+        else throw std::runtime_error("unexpected role event");
+        queue.pop(header);
+    }
+    ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
+}
+void shadow_row() {
+    ps2::gs::queue::vu().start(65536);
+    for (bool masked : {false, true}) {
+        clear(1);
+        send(1, setup(3, masked, false));
+        send(1, values());
+        const std::array<std::uint32_t, 4> expected_row{12, 13, 14, masked ? 11u : 15u};
+        check(row(1) == expected_row, "EE shadow MODE3 must update ROW before consumer drain");
+        drain_role_queue();
+        check(memory(1) == (masked ? std::array<std::uint32_t, 16>{4096,1,2,3,4,1,6,7,8,9,6,11,12,13,14,11}
+                                  : std::array<std::uint32_t, 16>{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}),
+              "role consumer output must retain published MODE3 values");
+        ps2::gs::queue::role() = ps2::gs::queue::Role::Vu;
+        check(row(1) == expected_row, "consumer MODE3 ROW");
+        ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
+        check(row(1) == expected_row, "EE shadow remains consistent after drain");
+    }
+    // The packed mode exception must also hold in the shadow path.
+    for (unsigned mode : {1u, 2u, 3u}) {
+        clear(1);
+        Words packet = setup(mode, false, true);
+        packet.insert(packet.end(), {0x0000FFFF, 0xABCD1234, 0, 0});
+        send(1, packet);
+        check(row(1) == std::array<std::uint32_t, 4>{4096,4096,4096,4096}, "packed shadow ROW");
+        drain_role_queue();
+        ps2::gs::queue::role() = ps2::gs::queue::Role::Vu;
+        check(row(1) == std::array<std::uint32_t, 4>{4096,4096,4096,4096}, "packed consumer ROW");
+        ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
+    }
+}
+}
+int main() {
+    try {
+        ps2::vif::reset();
+        ps2::vif::reset_vu_side();
+        packed_modes();
+        pending_state();
+        shadow_row();
+        std::fprintf(stderr, "[vif-state] checks=%u failures=%u; contract and role controls, no real threads\n", checks, failures);
+        return failures ? 1 : 0;
+    } catch (const std::exception &error) {
+        std::fprintf(stderr, "[vif-state] exception: %s\n", error.what());
+        return 2;
+    }
+}

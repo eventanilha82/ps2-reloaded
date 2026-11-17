@@ -106,6 +106,17 @@ candidata gráfica anterior permanecem preservados. Isso verifica integração
 finita, sem homologar precisão completa, timing, FPS/áudio ou campanha.
 [Evidência C45](evidence/fpu-rsqrt-runtime.json).
 
+C46 verifica 570 casos VIF e 164.224 bytes contra observações publicadas,
+mais 84 contratos próprios de estado/formato. A base diverge em 58 casos.
+Esse gate cobre transferência por DMA normal e registradores, com assinaturas
+STCYCL da primeira lane. Preenchimento sem máscara, consumo parcial, chain/IRQ,
+concorrência e timing permanecem abertos.
+Replays privados 2× preservam as 57 imagens e os comandos GS. CPU EE, RAM
+e scratchpad coincidem com os snapshots C45; outras seções diferem em 11/14
+bytes, sem atribuição por campo. Isso não estabelece equivalência completa
+de estado ou aceitação de janela/áudio.
+[Evidência e limites C46](evidence/vif-differential.json).
+
 Escala opt-in 1–8×: componentes passaram no Metal em todas as escalas;
 capturas de cenas após load real dos dois jogos conferidas em 2×/3× e em
 4096×3584 a 8×. **Acima de 1× é experimental:** C34 corrige o bilinear de fontes renderizadas

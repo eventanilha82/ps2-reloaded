@@ -39,6 +39,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | EE square root/cache | C24: 46 cases/800 bytes; all 21 published SQRT results; generator upgrade, failure/rollback/retry and warm cache verified |
 | EE RSQRT flags | C25: 47 cases/816 FCR31 bytes verified; numerical results have a separate C45 gate |
 | EE RSQRT result C45 | PS2Float integrated into new builds/refreshes: 14→0 differences across 125 slots/2,064 bytes, retaining 47 flag cases. Consistent runtime/AOT revision, archive/13-header binding, failure/rollback/retry and warm cache checked. Both private 2× game replays retain 57 images/GS inputs; RAM changes in 40/64 bytes. Normal runners and graphical candidate preserved; no FPS/audio measurement. [Scope](../evidence/fpu-rsqrt-runtime.json) |
+| VIF transfers C46 | 58→0 differing cases across 570 published observations/164,224 bytes. Another 84 own V4_5, pending-state and EE/VU-role controls; negative controls detect 4/22 failures. Private staging and original source checked; 2× replays retain 57 images/GS inputs and C45 snapshot EE regions. Other sections differ in 11/14 bytes. Unmasked data filling, partial consumption, concurrency and timing open. [Scope](../evidence/vif-differential.json) |
 | GoW I checkpoints | Continuous/resumed replay with equal EE CPU, RAM, scratchpad and captures; independent comparison remains open |
 | GoW I progression | First two Hydra encounters/QTEs and route to Shipwrecked Vessel, from checkpoints; swimming, net, beams and archer introduction complete |
 | GoW I replay | Deck through second Hydra victory: 14,100 frames without intermediate loads; entire final snapshot and 117 captures match the nine segments |
@@ -99,6 +100,7 @@ Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),
 [C24 EE square root/cache](../evidence/fpu-sqrt.json),
 [C25 RSQRT flags](../evidence/fpu-rsqrt-flags.json),
 [C45 RSQRT result/cache](../evidence/fpu-rsqrt-runtime.json),
+[C46 VIF transfers](../evidence/vif-differential.json),
 [C26 internal resolution](../evidence/internal-resolution.json),
 [C28 raster scheduling](../evidence/gpu-raster-scheduling.json),
 [C29 GS descriptors](../evidence/gpu-format-descriptors.json),

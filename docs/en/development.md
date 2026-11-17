@@ -90,6 +90,15 @@ use explicit `refresh-runtime` to update arithmetic or prepare AOT for GS import
 Failures retain the previous runner and require a valid retry.
 [C45 gate](../evidence/fpu-rsqrt-runtime.json).
 
+## VIF transfers
+
+`ps2-web-recomp-vif.toml` adapts the existing decoder in private staging.
+WL=0 counts, MODE3 ROW, V4_5 and waiting registers have a published oracle
+and separate state controls. The native gate checks 164,224 bytes and
+refuses upstream source changes or linked staging. Unmasked data filling,
+partial consumption, DMA chains and timing remain open.
+[Method](differential-testing.md#dmavif-transfers).
+
 ## Experimental GS runner build
 
 C42 provides a macOS ARM64 developer entry after the normal game build and

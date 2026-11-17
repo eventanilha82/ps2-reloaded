@@ -12,6 +12,7 @@ from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
+from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("capture_ee_reference", ROOT / "scripts/capture_ee_reference.py")
@@ -97,6 +98,24 @@ class EeReferenceTests(unittest.TestCase):
             at = case["offset"]
             self.assertEqual(raw[at:at + 8] + raw[at + 12:at + 16], b"\xA5" * 12)
         self.assertFalse(frozen["provenance"]["physical_console_run"])
+
+    def test_vif_hardware_oracle_identity_and_projection(self):
+        elf, layout = vif_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-reference.json").read_text())
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), frozen["layout_canonical_sha256"])
+        self.assertEqual(frozen["layout_serialization"]["separators"], [",", ":"])
+        raw = vif_expected_mailbox(frozen, layout)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), 164224)
+        self.assertEqual(len(layout["cases"]), 570)
+        self.assertFalse(frozen["provenance"]["physical_execution_of_our_fixture"])
+        self.assertEqual(hashlib.sha256((ROOT / "tests/vif_fixture.py").read_bytes()).hexdigest(),
+                         frozen["fixture_generator_sha256"])
+        for case in layout["cases"]:
+            at = case["offset"] + case["bytes_written"]
+            self.assertEqual(raw[at:case["offset"] + 288], b"\xA5" * (288 - case["bytes_written"]))
 
     def test_exit_does_not_replace_frame_limit_stop(self):
         with self.assertRaisesRegex(ValueError, "frame-limit stop"):

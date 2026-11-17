@@ -6,10 +6,12 @@ import json
 import os
 from pathlib import Path
 import signal
+import shlex
 import struct
 import subprocess
 import sys
 import time
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
@@ -19,11 +21,13 @@ from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
+from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
 from synthetic import make_iso
 
 GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
-              "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture}
+              "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
+              "vif": vif_fixture}
 
 
 def bounded(command, directory, env, name, timeout):
@@ -231,9 +235,15 @@ def main():
     elf, layout = GENERATORS[args.suite]()
     reference = args.suite + "-reference.json"
     frozen = json.loads((ROOT / "tests/fixtures" / reference).read_text())
-    if hashlib.sha256(elf).hexdigest() != frozen["elf_sha256"] or layout != frozen["layout"]:
+    if args.suite == "vif":
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        layout_equal = hashlib.sha256(canonical).hexdigest() == frozen["layout_canonical_sha256"]
+        expected = vif_expected_mailbox(frozen, layout)
+    else:
+        layout_equal = layout == frozen["layout"]
+        expected = struct.pack(f"<{len(frozen['mailbox_words'])}I", *(int(w, 16) for w in frozen["mailbox_words"]))
+    if hashlib.sha256(elf).hexdigest() != frozen["elf_sha256"] or not layout_equal:
         raise RuntimeError("Fixture identity changed; an independent reference capture/review is required")
-    expected = struct.pack(f"<{len(frozen['mailbox_words'])}I", *(int(w, 16) for w in frozen["mailbox_words"]))
     if len(expected) != layout["bytes"] or hashlib.sha256(expected).hexdigest() != frozen["mailbox_sha256"]:
         raise RuntimeError("Frozen mailbox identity differs")
 
@@ -269,6 +279,34 @@ def main():
                  str(ROOT / "tests/fpu_rounding.cpp"), "-o", str(converter)],
                 work, env, "rounding-build", 30)
         bounded([str(converter)], work, env, "rounding-run", 5)
+    vif_controls = None
+    if args.suite == "vif":
+        native = Path(receipt["runner"]).parent
+        stage = native.parents[1]
+        vif_patch = tomllib.loads((ROOT / "patches/ps2-web-recomp-vif.toml").read_text())["files"][0]
+        original_vif = ROOT / "third_party/ps2-web-recomp/runtime/src/vif.cpp"
+        staged_vif = stage / "runtime/src/vif.cpp"
+        if (staged_vif.is_symlink() or staged_vif.stat().st_nlink != 1
+                or hashlib.sha256(original_vif.read_bytes()).hexdigest() != vif_patch["before_sha256"]
+                or hashlib.sha256(staged_vif.read_bytes()).hexdigest() != vif_patch["after_sha256"]):
+            raise RuntimeError("VIF adaptation must be a verified private file with unchanged upstream")
+        libraries = shlex.split(next(line.split("=", 1)[1] for line in (native / "build.ninja").read_text().splitlines()
+                                    if line.startswith("  LINK_LIBRARIES =") and "libps2game.a" in line))
+        libraries.remove("libps2game.a")
+        libraries = [str(native / name) if name.endswith(".a") and not Path(name).is_absolute() else name
+                     for name in libraries]
+        helper = work / "vif-state-controls"
+        bounded(["clang++", "-std=c++20", "-O2", "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
+                 "-I", str(stage / "runtime/include"), "-I", str(stage / "runtime/src"),
+                 str(ROOT / "tests/vif_state.cpp"), str(stage / "runtime/src/vif.cpp"), "-o", str(helper),
+                 *libraries], work, env, "vif-state-build", 60)
+        bounded([str(helper)], work, dict(env, ASAN_OPTIONS="detect_leaks=0"), "vif-state-run", 10)
+        control_log = work / "vif-state-run.stderr"
+        if "[vif-state] checks=84 failures=0;" not in control_log.read_text():
+            raise RuntimeError("VIF state/role controls did not complete")
+        vif_controls = {"checks": 84, "failures": 0, "private_staged_source_verified": True,
+                        "source_sha256": vif_patch["after_sha256"], "log_sha256": hashlib.sha256(control_log.read_bytes()).hexdigest(),
+                        "scope": "Packed mode invariance, pending-state roundtrip and deterministic role dispatch; no real threads/timing or new console observations."}
     cache_story = None
     if args.suite == "fpu-rsqrt":
         receipt, cache_story = rsqrt_cache_story(receipt, project, work, cli, env, layout, expected)
@@ -352,15 +390,18 @@ def main():
     if len(logs) != 1:
         raise RuntimeError("Expected one owned native run log")
     text = logs[0].read_text()
+    if args.suite == "vif" and hashlib.sha256(original_vif.read_bytes()).hexdigest() != vif_patch["before_sha256"]:
+        raise RuntimeError("Upstream VIF source changed during the native gate")
     actual = read_mailbox(text, layout, 2)
     mismatches = []
     for case in layout["cases"]:
         at = case["offset"]
-        if actual[at:at + 16] != expected[at:at + 16]:
-            mismatches.append({"case": case["name"], "actual": actual[at:at + 16].hex(),
-                               "reference": expected[at:at + 16].hex()})
+        width = max(16, case.get("bytes_written", 16))
+        if actual[at:at + width] != expected[at:at + width]:
+            mismatches.append({"case": case["name"], "actual": actual[at:at + width].hex(),
+                               "reference": expected[at:at + width].hex()})
     result = {"suite": args.suite, "fixture_sha256": frozen["elf_sha256"], "iso_sha256": iso_sha,
-              "cache_story": cache_story,
+              "cache_story": cache_story, "vif_controls": vif_controls,
               "runner_sha256": receipt["executable_sha256"],
               "cases": len(layout["cases"]), "mailbox_bytes": len(actual),
               "mailbox_equal": actual == expected, "mismatches": mismatches,

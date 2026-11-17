@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import unittest
 
-from synthetic import make_iso
+from synthetic import make_iso, make_elf
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = Path(os.environ.get("PS2_RELOADED_TEST_CLI", ROOT / "target/debug/ps2-reloaded")).resolve()
@@ -62,6 +62,19 @@ class CliTests(unittest.TestCase):
         self.assertEqual(inspected["disc"]["elf_entry"], 0x100000)
         self.assertEqual(hashlib.sha256(iso.read_bytes()).hexdigest(), digest)
         self.assertEqual(list(self.work.iterdir()), [iso])
+
+    def test_large_original_fixture_iso_is_sized_and_inspected_without_truncation(self):
+        elf = make_elf()
+        elf.extend(bytes(range(256)) * 256)
+        iso = make_iso(self.work / "large-original-fixture.iso", boot="SCUS_974.81", elf=elf)
+        data = iso.read_bytes()
+        self.assertEqual(len(data) % 2048, 0)
+        self.assertEqual(struct.unpack_from("<I", data, 16 * 2048 + 80)[0], len(data) // 2048)
+        self.assertEqual(struct.unpack_from(">I", data, 16 * 2048 + 84)[0], len(data) // 2048)
+        self.assertEqual(data[22 * 2048:22 * 2048 + len(elf)], elf)
+        inspected = self.run_cli("inspect", iso)
+        self.assertEqual(inspected.returncode, 0, inspected.stderr)
+        self.assertEqual(json.loads(inspected.stdout)["disc"]["elf_sha256"], hashlib.sha256(elf).hexdigest())
 
     def test_unknown_title_is_reported_with_digest(self):
         iso = make_iso(self.work / "unknown.iso")

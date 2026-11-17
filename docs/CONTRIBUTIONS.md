@@ -425,3 +425,20 @@ são conferidos. O cruzamento amplo entre modelos é evidência complementar,
 sem novas medições físicas. Estados/timing e desempenho dos jogos exigem
 validação própria. [Método](differential-testing.md#resultado-numérico-rsqrt-ee),
 [evidência](evidence/fpu-rsqrt-runtime.json).
+
+## C46 — Transferências VIF e estado pendente
+
+Destino: runtime PS2 Web Recomp; rascunho, sem envio externo. O decoder atual
+diverge em 58 dos 570 casos VIF publicados pelo ps2autotests: WL=0, atualização
+de ROW em MODE=3 e observabilidade de UNPACK sem payload. A correção usa os
+mesmos loops e armazenamento, normaliza a largura do ciclo e conserva os
+valores brutos dos registradores. V4_5 mantém a exceção de MODE; o shadow EE
+aplica a atualização ROW necessária ao consumidor VU.
+
+A fixture própria envia os pacotes por DMA normal e compara todos os bytes
+do mailbox com observações fixadas, sem um modelo para gerar expectativas.
+Controles separados de modo, estado pendente e despacho de papéis usam o
+decoder/fila/serializador reais, com reversões negativas de shadow e V4_5.
+A receita verifica preimage/resultado e faz substituição atômica no staging,
+preservando o checkout. Consumo parcial, IRQ/stalls, concorrência e timing
+continuam fora do alcance homologado. [Método](differential-testing.md#transferências-dmavif).
