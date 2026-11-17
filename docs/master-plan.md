@@ -74,6 +74,9 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    84 controles próprios. Ampliar preenchimento de dados sem máscara, consumo
    parcial, DMA chain/IRQ e concorrência sem inferir precisão completa desse
    conjunto finito. [VIF e limites](evidence/vif-differential.json).
+   CLIP acrescenta 28 leituras VU0 publicadas e projeções VU1 AOT/interpretadores;
+   demais flags/instruções VU, estado completo e timing continuam abertos.
+   [Escopo VU](evidence/vu-clip.json).
 2. **M6:** avaliar o backend GS + wgpu preservando o frontend GS e a execução
    AOT. Provar feedback/shaders, áudio nas transições de janela, desempenho
    comparável e demais cenas/jogos antes de adotar a alternativa.

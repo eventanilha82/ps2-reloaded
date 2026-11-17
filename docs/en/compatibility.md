@@ -118,6 +118,11 @@ field attribution. This does not establish entire-state equivalence or
 window/audio acceptance.
 [C46 evidence and limits](../evidence/vif-differential.json).
 
+The CLIP gate adds 28 published VU0 reads and VU1 AOT/fast/exact projections.
+All 9,280 bytes match, with registration/selection controls. FCGET observes
+12 bits; this does not accept complete states, timing or games.
+[VU scope](../evidence/vu-clip.json).
+
 Opt-in 1–8× scaling: components passed on Metal at every scale; real-load
 scene captures of both games checked at 2×/3× and 4096×3584 at 8×.
 **Above 1× is experimental:** C34 fixes eligible rendered-source bilinear;

@@ -22,12 +22,13 @@ from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
+from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from synthetic import make_iso
 
 GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
-              "vif": vif_fixture}
+              "vif": vif_fixture, "vu-clip": vu_clip_fixture}
 
 
 def bounded(command, directory, env, name, timeout):
@@ -61,6 +62,85 @@ def bounded(command, directory, env, name, timeout):
     if child.returncode:
         raise RuntimeError(f"{name} exited {child.returncode}; logs: {directory}")
     return (directory / f"{name}.stdout").read_text()
+
+
+def vu_clip_controls(receipt, work, env, layout, expected):
+    """Prove native VU1 dispatch over unchanged AOT/host inputs, without a window."""
+    native = Path(receipt["runner"]).parent
+    stage = native.parents[1]
+    lines = (native / "build.ninja").read_text().splitlines()
+    targets = [i for i, line in enumerate(lines) if line.startswith("build ps2run:")]
+    if len(targets) != 1:
+        raise RuntimeError("VU controls require one audited Ninja ps2run link target")
+    at = targets[0]
+    rule = shlex.split(lines[at].split(":", 1)[1])
+    objects = [str(native / name) for name in rule[1:rule.index("|")]]
+    fields = {}
+    for line in lines[at + 1:]:
+        if not line.startswith("  "):
+            break
+        key, value = line.strip().split(" = ", 1)
+        fields[key] = value
+    if any("$" in value for value in [*objects, *fields.values()]):
+        raise RuntimeError("Ninja variables/escaped paths need a VU link-control re-audit")
+    libraries = [str(native / name) if name.endswith(".a") and not Path(name).is_absolute() else name
+                 for name in shlex.split(fields["LINK_LIBRARIES"])]
+    compiler = next(line.split("=", 1)[1] for line in (native / "CMakeCache.txt").read_text().splitlines()
+                    if line.startswith("CMAKE_CXX_COMPILER:"))
+    inputs = [Path(receipt["runner"]), native / "build.ninja", *map(Path, objects),
+              *(Path(name) for name in libraries if name.endswith((".a", ".dylib", ".tbd")))]
+    hashes = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}
+    runners = {}
+    for name, definitions in [("registered", []), ("empty", ["-DPS2_TEST_EMPTY_VU_REGISTRY"])]:
+        obj, runner = work / f"vu-{name}.o", work / f"vu-{name}"
+        bounded([compiler, "-std=c++20", "-O2", *definitions, "-I", str(stage / "runtime/include"),
+                 "-c", str(ROOT / "tests/vu_execution.cpp"), "-o", str(obj)],
+                work, env, f"vu-{name}-compile", 30)
+        bounded([compiler, *shlex.split(fields["FLAGS"]), *shlex.split(fields.get("LINK_FLAGS", "")),
+                 *objects, str(obj), "-o", str(runner), *libraries], work, env, f"vu-{name}-link", 60)
+        if sys.platform == "darwin":
+            bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(runner)], work, env, f"vu-{name}-sign", 15)
+            bounded(["/usr/bin/codesign", "--verify", "--strict", str(runner)], work, env, f"vu-{name}-verify", 15)
+        runners[name] = runner
+    cold = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in (stage / "games/eeprobe/vu1").glob("*.bin")}
+    if len(cold) != 16:
+        raise RuntimeError("Expected 16 original CLIP programs in cold VU1 discovery")
+    results = []
+    for name, binary, extra, count, recorded in [
+        ("aot", "registered", {}, 0, 0),
+        ("fast", "registered", {"PS2_VU_INTERPRET": "1"}, 16, 0),
+        ("exact", "registered", {"PS2_VU_EXACT": "1"}, 0, 0),
+        ("no-registration", "empty", {}, 16, 16),
+        ("no-registration-exact", "empty", {"PS2_VU_EXACT": "1"}, 0, 0),
+    ]:
+        records = work / f"vu-{name}-records"
+        records.mkdir()
+        # The direct host entry point is headless unless --window is supplied.
+        run_env = dict(env, **extra, PS2_VU_RECORD=str(records), PS2_VU_JIT="0")
+        bounded([str(runners[binary]), receipt["elf"], "--disc", receipt["source"],
+                 "--memcard", str(work / f"vu-{name}-card.ps2"), "--frames", "2"],
+                work, run_env, f"vu-{name}-run", 30)
+        log = work / f"vu-{name}-run.stderr"
+        text = (work / f"vu-{name}-run.stdout").read_text() + log.read_text()
+        actual = read_mailbox(text, layout, 2)
+        reports = [line for line in text.splitlines() if line.startswith("[vu-oracle]")]
+        captured = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in records.glob("*.bin")}
+        result = {"mode": name, "mailbox_equal": actual == expected,
+                  "mailbox_sha256": hashlib.sha256(actual).hexdigest(), "fast_interpreted_calls": count,
+                  "counter_verified": reports == [f"[vu-oracle] fast_interpreted_calls={count}"],
+                  "missing_programs": len(captured), "recordings_match_cold_discovery": captured == cold if recorded else not captured,
+                  "stop": next(line for line in text.splitlines() if "[ee] stopped after" in line),
+                  "stderr_sha256": hashlib.sha256(log.read_bytes()).hexdigest()}
+        results.append(result)
+        (work / "vu-controls.json").write_text(json.dumps(results, indent=2) + "\n")
+        if (not result["mailbox_equal"] or not result["counter_verified"]
+                or len(captured) != recorded or not result["recordings_match_cold_discovery"]):
+            raise RuntimeError(f"VU {name} path/output control failed; preserved evidence: {work}")
+    if any(hashlib.sha256(Path(path).read_bytes()).hexdigest() != digest for path, digest in hashes.items()):
+        raise RuntimeError("VU controls changed an original link input")
+    return {"modes": results, "original_link_inputs_unchanged": True,
+            "cold_programs": len(cold), "published_vu0_values": 28, "projected_vu1_values": 28}
 
 
 def inject_link_failure(project, work, target, header_tamper=None, before_compile=False):
@@ -235,10 +315,11 @@ def main():
     elf, layout = GENERATORS[args.suite]()
     reference = args.suite + "-reference.json"
     frozen = json.loads((ROOT / "tests/fixtures" / reference).read_text())
-    if args.suite == "vif":
+    if args.suite in ("vif", "vu-clip"):
         canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
         layout_equal = hashlib.sha256(canonical).hexdigest() == frozen["layout_canonical_sha256"]
-        expected = vif_expected_mailbox(frozen, layout)
+        expand = vif_expected_mailbox if args.suite == "vif" else vu_clip_expected_mailbox
+        expected = expand(frozen, layout)
     else:
         layout_equal = layout == frozen["layout"]
         expected = struct.pack(f"<{len(frozen['mailbox_words'])}I", *(int(w, 16) for w in frozen["mailbox_words"]))
@@ -267,11 +348,15 @@ def main():
     env = {"PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C",
            "TMPDIR": str(work), "PS2_GS": "off", "SDL_AUDIODRIVER": "dummy", "REA_NO_FETCH": "1",
            "PS2_PEEK": f"{layout['mailbox']:x},{layout['bytes']:x}"}
+    for name in ("home", "cache"):
+        (work / name).mkdir()
+    env.update(HOME=str(work / "home"), XDG_CACHE_HOME=str(work / "cache"))
     cli = [str(args.cli.resolve()), "--project", str(project)]
     receipt = json.loads(bounded([*cli, "build", str(iso), "--frames", "2", "--rounds", "3"],
                                  work, env, "build", 300))
     if receipt["elf_sha256"] != frozen["elf_sha256"] or receipt["iso_sha256"] != iso_sha:
         raise RuntimeError("Build receipt input identity differs")
+    vu_controls = vu_clip_controls(receipt, work, env, layout, expected) if args.suite == "vu-clip" else None
     if args.suite == "fpu-div":
         include = Path(receipt["runner"]).parents[2] / "runtime/include"
         converter = work / "fpu-rounding"
@@ -401,7 +486,7 @@ def main():
             mismatches.append({"case": case["name"], "actual": actual[at:at + width].hex(),
                                "reference": expected[at:at + width].hex()})
     result = {"suite": args.suite, "fixture_sha256": frozen["elf_sha256"], "iso_sha256": iso_sha,
-              "cache_story": cache_story, "vif_controls": vif_controls,
+              "cache_story": cache_story, "vif_controls": vif_controls, "vu_controls": vu_controls,
               "runner_sha256": receipt["executable_sha256"],
               "cases": len(layout["cases"]), "mailbox_bytes": len(actual),
               "mailbox_equal": actual == expected, "mismatches": mismatches,

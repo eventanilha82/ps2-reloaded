@@ -72,6 +72,9 @@ the game's original mode and projection; stretching the output does not qualify.
    controls. Extend unmasked data filling, partial consumption, DMA chains/IRQs
    and concurrency without inferring complete accuracy from that finite set.
    [VIF and limits](../evidence/vif-differential.json).
+   CLIP adds 28 published VU0 reads and VU1 AOT/interpreter projections;
+   other VU flags/instructions, complete state and timing remain open.
+   [VU scope](../evidence/vu-clip.json).
 2. **M6:** assess the GS + wgpu backend, preserving the GS frontend and AOT
    execution. Prove feedback/shaders, window-transition audio, comparable
    performance and additional scenes/games before adopting the alternative.

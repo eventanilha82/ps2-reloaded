@@ -13,6 +13,7 @@ from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
+from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("capture_ee_reference", ROOT / "scripts/capture_ee_reference.py")
@@ -113,6 +114,38 @@ class EeReferenceTests(unittest.TestCase):
         self.assertFalse(frozen["provenance"]["physical_execution_of_our_fixture"])
         self.assertEqual(hashlib.sha256((ROOT / "tests/vif_fixture.py").read_bytes()).hexdigest(),
                          frozen["fixture_generator_sha256"])
+        self.assertEqual(hashlib.sha256((ROOT / "tests/dma_fixture.py").read_bytes()).hexdigest(),
+                         frozen["transport_generator_sha256"])
+        for case in layout["cases"]:
+            at = case["offset"] + case["bytes_written"]
+            self.assertEqual(raw[at:case["offset"] + 288], b"\xA5" * (288 - case["bytes_written"]))
+
+    def test_vu_clip_frozen_inputs_observations_and_guards(self):
+        elf, layout = vu_clip_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vu-clip-reference.json").read_text())
+        programs = json.loads((ROOT / "tests/fixtures/vu-clip-programs.json").read_text())["programs"]
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), frozen["layout_canonical_sha256"])
+        raw = vu_clip_expected_mailbox(frozen, layout)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), 9280)
+        self.assertEqual(len(programs), 16)
+        self.assertEqual(sum(len(r["words"]) for r in frozen["observations"]), 28)
+        self.assertFalse(frozen["provenance"]["physical_execution_of_our_fixture"])
+        self.assertFalse(frozen["provenance"]["numeric_model_used_for_expectations"])
+        for name, digest in frozen["source_sha256"].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        for index, (program, observation) in enumerate(zip(programs, frozen["observations"])):
+            self.assertEqual(program["observed_vi"], observation["observed_vi"])
+            self.assertEqual(len(program["observed_vi"]), len(observation["words"]))
+            # FCGET exposes 12 bits, not all 24 CLIP history bits.
+            self.assertTrue(all(int(word, 16) < 4096 for word in observation["words"]))
+            a, b = layout["cases"][index], layout["cases"][index + 16]
+            self.assertEqual(a["reference_kind"], "published-vu0")
+            self.assertEqual(b["reference_kind"], "same-ISA-unit1-projection")
+            self.assertEqual(raw[a["offset"]:a["offset"] + a["bytes_written"]],
+                             raw[b["offset"]:b["offset"] + b["bytes_written"]])
         for case in layout["cases"]:
             at = case["offset"] + case["bytes_written"]
             self.assertEqual(raw[at:case["offset"] + 288], b"\xA5" * (288 - case["bytes_written"]))

@@ -71,10 +71,11 @@ ferramentas de build têm papel de desenvolvimento.
 
 O [ps2autotests — unknownbrackets e contribuidores](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
 fornece as observações de hardware usadas pelos oráculos de controle FPU
-e DIV.S/SQRT.S/RSQRT.S e DMA/VIF. Revisões e hashes dos resultados e entradas
-estão fixados em `pins.toml` e nos oráculos; as expectativas
-derivadas conservam o [notice ISC](../licenses/ps2autotests-ISC.txt).
-É dado de teste, sem código desse projeto vinculado ao runtime.
+e DIV.S/SQRT.S/RSQRT.S e DMA/VIF. O gate CLIP reutiliza também programas VU
+e o assembler original como emissor de inputs no host. Revisões e hashes
+estão fixados em `pins.toml` e nos oráculos; programas/expectativas derivados
+conservam o [notice ISC](../licenses/ps2autotests-ISC.txt). Esse código participa
+somente dos testes; não é vinculado aos runners dos jogos.
 
 O contrato de flags RSQRT usa o relato de hardware de
 [pstef e a confirmação de GitHubProUser67 no PCSX2](https://github.com/PCSX2/pcsx2/pull/12001#issuecomment-5074203305).

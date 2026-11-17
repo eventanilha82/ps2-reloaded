@@ -170,3 +170,15 @@ source_sha256 = "051242500c3d5fe7be90725c7749364941495cda2bbc1b2868e0d68881889cf
 expected = "tests/dma/vif/stcycl.expected"
 expected_sha256 = "a64571eb808c43a4e064ffb1206b20fcf97fa77abd5df39d257aa7904fcc5815"
 license = "ISC"
+
+# Published VU0 outputs and test-only CLIP input programs. Original assembler
+# sources are individually SHA-256 pinned in tests/fixtures/vu-clip-programs.json.
+[[reference]]
+name = "ps2autotests-vu-clip"
+url = "https://github.com/unknownbrackets/ps2autotests"
+commit = "97469ffbed8631277b94e28d01dabd702aa97ef3"
+source = "tests/vu/upper/clip.cpp"
+source_sha256 = "6b52401b4cb6a440ce54a2e29ac6ed10a934e277fadfe801ba75d5379a5bfa57"
+expected = "tests/vu/upper/clip.expected"
+expected_sha256 = "1384c76051ee8b107574eba0e2f6006c9b2d878d166117824972e1695d3d1d6e"
+license = "ISC"

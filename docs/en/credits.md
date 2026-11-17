@@ -69,10 +69,11 @@ serve development tasks.
 
 [ps2autotests — unknownbrackets and contributors](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
 provides the hardware observations used by FPU control, DIV.S/SQRT.S/RSQRT.S
-and DMA/VIF oracles. Revisions and result/input hashes are pinned in `pins.toml`
-and oracle metadata; derived
-expectations retain the [ISC notice](../../licenses/ps2autotests-ISC.txt).
-This is test data; no code from that project is linked into the runtime.
+and DMA/VIF oracles. The CLIP gate also reuses VU programs and the original
+assembler as a host input emitter. Revisions/hashes are pinned in `pins.toml`
+and oracle metadata; derived programs/expectations retain the
+[ISC notice](../../licenses/ps2autotests-ISC.txt). This code is used only by
+tests; it is not linked into game runners.
 
 The RSQRT flag contract uses the hardware report by
 [pstef and GitHubProUser67's confirmation in PCSX2](https://github.com/PCSX2/pcsx2/pull/12001#issuecomment-5074203305).
