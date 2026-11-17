@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "date": "2026-11-16",
+  "host": "macOS ARM64 / Apple M4",
+  "game": "GoW II / SCUS_974.81",
+  "baseline_main": "bc2b4eb0224e9f2a6851922f2daacc961dfe8c72",
+  "status": "Private incremental VU AOT candidate; finite correctness/cost controls passed. No default adoption, windowed FPS/audio acceptance or new GoW I/platform claim.",
+  "mechanism": {
+    "compiler": "Existing pinned PS2 Web Recomp vurecomp; no new compiler/interpreter and no changes to generated function bodies.",
+    "discovery": "Existing PS2_VU_RECORD/PS2_VU_COUNT hooks,18 new recordings from a finite2000..2700 replay.28 generated functions include10 already present jump targets; only18 missing bodies are added.",
+    "archive": "Rebuild registration metadata, append one object containing unchanged compiler output, rebuild symbol index. Retain156 other object members and all590 existing functions. No EE recompilation, game-specific logic or clock changes.",
+    "scope": "Zero interpreted_calls means no missing-program dispatch fallback in this workload. Existing opcode/continuation interpretation inside generated functions is not excluded. Commercial-derived inputs/code, snapshots, images and archives remain ignored/private."
+  },
+  "profile": {
+    "stream_main_thread_observations": 1944,
+    "VU_interpreter_excluding_GS_observations": 687,
+    "VU_interpreter_excluding_GS_percent": 35.339506172839506,
+    "sample_sha256": "24f6d4b11b620dad2c71309f283ba85625bf78979c800b129a58f62bccdb4c41",
+    "method": "Exclusive main-thread call-tree observations, GS descendants classified first. Post-load3s sample includes blocked/warmup observations; not CPU utilization, pureGPU timing or an exact600frame comparison."
+  },
+  "build": {
+    "compiler_sha256": "877e6b7fd68c85a7461249301910cd11c4d467ace2ca04aa86920edc9032cf65",
+    "normal_archive_sha256": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+    "candidate_archive_sha256": "517a3f5a3ecf72dfa2ddf02c3adb8b2a4449408a51f9143b09423fdb1ca34a18",
+    "registered_functions_before": 590,
+    "registered_functions_after": 608,
+    "new_functions": 18,
+    "other_object_members_byte_identical": 156,
+    "changed_old_members": [
+      "__.SYMDEF",
+      "vu1_table.cpp.o"
+    ],
+    "added_object": "vu1_increment.cpp.o",
+    "unmodified_registry_object_byte_identical": true,
+    "registry_object_sha256": "a9da79ec0bd5ef3b29494f58c6466051421a195eb25de7e7dd5d659c2755b69f",
+    "raw_candidate_runner_sha256": "b81b298603a9df9d91e176a498706e7d9c8e98cfce2e1f4717bad93638398422"
+  },
+  "loaded_state": {
+    "scale": 2,
+    "load_frame": 2000,
+    "stop_frame": 2700,
+    "snapshot_frame": 2699,
+    "snapshot_bytes": 42037827,
+    "snapshot_sha256": "4a9222e46c289ad1db32e51c222fa5a8a0bca0916800a20064b4be27d633e668",
+    "arms": [
+      "original ca3",
+      "relinked baseline with exit counter",
+      "incremental AOT with exit counter",
+      "incremental AOT with periodic VU checker and exit counter"
+    ],
+    "whole_serialized_snapshot_equal": true,
+    "sampled_images": 7,
+    "all_sampled_images_equal": true,
+    "ordered_GS_inputs_equal": true,
+    "GS_statistics_equal": true,
+    "dispatch_fallbacks_before": 7985,
+    "dispatch_fallbacks_after": 0,
+    "existing_periodic_checker": {
+      "reported_samples": 496100,
+      "reported_mismatches": 0,
+      "limits": "Reported sample count includes cases skipped when escape>=0. Full comparison occurs only for escape<0; no per-program coverage counts, no claim of496100 full comparisons or universal VU semantics."
+    },
+    "logs": [
+      {
+        "arm": "original",
+        "sha256": "2cbc3e7c40b36cf1896ef93699e1cf749732cfe40f7344ceb44be36966f70583"
+      },
+      {
+        "arm": "baseline",
+        "sha256": "6586b46f1e1ac5c988841c4670372064a6f3502bfad4629c903578b2eaa21cc4"
+      },
+      {
+        "arm": "candidate",
+        "sha256": "5daf7ccc7518ea6f9df6c55ef2644001e08da29b010ffa6cb2c3a1029cf359b7"
+      },
+      {
+        "arm": "candidate-check",
+        "sha256": "9f503d60f1bda1034a6e7441271fe4e726bc8d4379e492131e2a22710eb19968"
+      }
+    ],
+    "limits": "Byte equality of this serialized snapshot and finite sampled images/GS inputs is not complete PS2 state fidelity, every frame, other scenes or campaign acceptance."
+  },
+  "cold_replay": {
+    "frames": 2700,
+    "scale": 2,
+    "sampled_images": 27,
+    "all_sampled_images_equal": true,
+    "ordered_GS_inputs_equal": true,
+    "GS_statistics_equal": true,
+    "controls": "Prior stream prototype and retained PR52 replay, same title/input automation.",
+    "log_sha256": "253abb0d7475cd901573cbe833857bf6f95a39e339844c894ade2caa2f2869fb",
+    "limits": "No window/audio; generated GoW I code was not changed or newly tested by this increment."
+  },
+  "cost": {
+    "order": [
+      "base-1",
+      "hot-1",
+      "hot-2",
+      "base-2"
+    ],
+    "work_window": [
+      2060,
+      2660
+    ],
+    "samples_per_arm": 2,
+    "scale": 2,
+    "baseline_ms": [
+      10197.721709,
+      7900.278125
+    ],
+    "candidate_ms": [
+      5488.666583,
+      5170.467375
+    ],
+    "baseline_mean_ms": 9048.999917,
+    "candidate_mean_ms": 5329.566979,
+    "mean_change_percent": -41.10324866963969,
+    "plan_sha256": "b971e1f283ab0083b8e2c85d6127921bbaade9f6ec519079809ad642586a3604",
+    "same_wgpu_stream_library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+    "baseline_runner_sha256": "d261ce63429e84dd298809fc655baf4e6653a27a8f8e992c5f15e78dde492bee",
+    "candidate_runner_sha256": "877040f6d54d03cb58fef58b304b443d5a3667abcd26569493ce49ff249c88f5",
+    "raw_logs": [
+      {
+        "arm": "base-1",
+        "sha256": "407bfa5dfcfe265a89310ace570345f8ba6b97eb471a1bcf4f82a44e2c9dac95"
+      },
+      {
+        "arm": "hot-1",
+        "sha256": "eaa6f81cccfbb0a6fcc5e93e3d9d2e1149df84fe0f395cb9552ed081506f330d"
+      },
+      {
+        "arm": "hot-2",
+        "sha256": "0911ea61f676134a402a16edf44cbad8c1497e6e46a7ca1687b437fef10f646f"
+      },
+      {
+        "arm": "base-2",
+        "sha256": "9652f2bfd3bccbaa594faf21fb534fafaf0bdd0a12d24601b0839154b893c241"
+      }
+    ],
+    "controls": {
+      "both_boundaries_GPU_drained": true,
+      "unmodified_bridge_object_byte_identical": true,
+      "original_bridge_object_sha256": "20122c4a37a2eb13c0b8c3ecd8c475bed116713b77006e25a604ee61ccb9f6c6",
+      "timer_source_sha256": "4b1fbc599cde80b2611885eda3d35b7875e7aa733fc497cbd976c97157435afd",
+      "same_timer_host_archive_sha256": "9ce3315cb56ee21c8cfbd57182319e26ec9cc4174b5c2b59752f193b8b2ea4bc",
+      "host_changed_members": [
+        "__.SYMDEF",
+        "RuntimeBridge.cpp.o"
+      ],
+      "between_arm_link_inputs": "Only AOT archive and owned output path differ; all22 original inputs remain unchanged.",
+      "fresh_hosts_qualified": "Both with timer enabled cross2060/2660 and snapshot2699;7images/GScommands/statistics/whole snapshot equal originalca3. Qualification timings excluded.",
+      "cost_pipelines": "50 at both boundaries in every cost arm. All arms preserve the same GS statistics and70textures/4samplers/34348HWpasses/1455submissions.",
+      "observation": "No window/audio/captures/digests/checker/profiler/Metal observer/GPUtimestamps during cost runs."
+    },
+    "limits": "One predeclared ABBA, two samples per arm. Baseline varied10197.721709 to7900.278125ms; candidate5488.666583 to5170.467375ms. Shared driver-cache/order/host-scheduling effects remain; all four samples retained. Drained CPU/GPU work interval, not pureGPU time, physicalFPS,60fps acceptance or proof that the prior audio issues are resolved."
+  },
+  "qualification_boundaries": {
+    "older_14ad_host": "Rejected before cost: shared-cache source/component no longer matched its frozen binary. Fresh010a/40b pair was not executed or used. Final cost pair derives from the coherent ca3 host instead.",
+    "capture_pipeline_guard": "Qualification runs include captures and50->51pipelines; timing is excluded. Cost arms have no captures and require50->50. The rejected first qualification guard and explicit independent recheck are preserved privately; no measurement was discarded or repeated.",
+    "link_metadata": "Game-host baseline relink is not file-identical to ca3: UUID/signature and586 proven equivalent ObjC GOT-alias load instructions differ. Ordinary text and all other bytes agree under the precise copied-buffer audit; real binaries remain unmodified. This is separate from the new same-input cost pair."
+  },
+  "integrity": {
+    "normal_artifacts": [
+      {
+        "game": "gow1",
+        "unchanged": {
+          "receipt": "f9a83481201353fc4912b6a8d204ff9c02a8748e40e988a7d717abe22ca864ca",
+          "runner": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+          "aot": "2f7457bdade81e94c5debe504bb09941abf388b3542453f4601fceac19c8e7ee",
+          "card": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+        }
+      },
+      {
+        "game": "gow2",
+        "unchanged": {
+          "receipt": "5790e684089b5c6023b026a715a6411b40238099d8d64945638449856ebb426c",
+          "runner": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+          "aot": "b6c7584182803e76ce8da1c31b0664cf2d3b762d0a423162f7602f1e30abc420",
+          "card": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+        }
+      }
+    ],
+    "normal_artifacts_verified": 8,
+    "installed_wgpu_sha256": "e72e8f1777dd0315bfee91c6b7e7b105234d5c1cc1621db4cf92ffee2ac2ae32",
+    "qualified_game_link_inputs_verified": 22,
+    "qualified_game_origin_inputs_verified": 137,
+    "stage_files_verified": 83,
+    "normal_default_changed": false,
+    "window_launched": false
+  },
+  "open": [
+    "Focused2xFPS/audio acceptance before any new4x measurement.",
+    "Integrate validated incremental coverage through the ordinary per-game build flow after acceptance; private archives are not distributable artifacts.",
+    "Broader VU/state/timing/scene/campaign and physical input coverage.",
+    "M5-M7, macOS distribution identity and real Windows/Linux execution remain open."
+  ]
+}
