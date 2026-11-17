@@ -111,6 +111,8 @@ mais 84 contratos próprios de estado/formato. A base diverge em 58 casos.
 Esse gate cobre transferência por DMA normal e registradores, com assinaturas
 STCYCL da primeira lane. Preenchimento sem máscara, consumo parcial, chain/IRQ,
 concorrência e timing permanecem abertos.
+A telemetria desses trechos registra zero transferências de preenchimento
+entre 31.189.204 comandos UNPACK.
 Replays privados 2× preservam as 57 imagens e os comandos GS. CPU EE, RAM
 e scratchpad coincidem com os snapshots C45; outras seções diferem em 11/14
 bytes, sem atribuição por campo. Isso não estabelece equivalência completa

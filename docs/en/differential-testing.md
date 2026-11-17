@@ -251,6 +251,12 @@ DMA chains, IRQ/stalls, partial-payload consumption, concurrency and timing
 need additional coverage. Snapshot layout is retained; this fixture does
 not accept complete game states. [C46 results and controls](../evidence/vif-differential.json).
 
+The isolated characterization of the reference C decoder uses bounded synthetic
+lookahead and retains observed differences. Telemetry across both replays
+records 31,189,204 UNPACKs without filling-write transfers, retaining 57 images
+and GS inputs. This delimits the exercised path; raw-data fill accuracy
+remains open.
+
 ## Checkpoint consistency
 
 Before using snapshots in a comparison, check a continuous run against a
