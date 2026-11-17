@@ -54,12 +54,13 @@ def directory_record(name, sector, size, flags=0):
 def make_iso(destination: Path, boot="SMOK_000.00", *, elf=None):
     elf = make_elf() if elf is None else elf
     cnf = f"BOOT2 = cdrom0:\\{boot};1\r\nVER = 1.00\r\nVMODE = NTSC\r\n".encode()
-    iso = bytearray(32 * 2048)
+    sectors = max(32, 22 + (len(elf) + 2047) // 2048)
+    iso = bytearray(sectors * 2048)
     pvd = memoryview(iso)[16 * 2048:17 * 2048]
     pvd[:7] = b"\x01CD001\x01"
     pvd[40:72] = b"PS2RECOMP_SYNTHETIC".ljust(32, b" ")
-    struct.pack_into("<I", pvd, 80, 32)
-    struct.pack_into(">I", pvd, 84, 32)
+    struct.pack_into("<I", pvd, 80, sectors)
+    struct.pack_into(">I", pvd, 84, sectors)
     struct.pack_into("<H", pvd, 128, 2048)
     struct.pack_into(">H", pvd, 130, 2048)
     pvd[156:190] = directory_record(b"\x00", 20, 2048, 2)

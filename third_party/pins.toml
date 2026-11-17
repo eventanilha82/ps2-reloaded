@@ -137,3 +137,36 @@ version = "8.30.1"
 url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
 sha256 = "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
 license = "MIT"
+
+# Published hardware observations used only by the VIF/DMA test oracle.
+[[reference]]
+name = "ps2autotests-vif-unpack"
+url = "https://github.com/unknownbrackets/ps2autotests"
+commit = "97469ffbed8631277b94e28d01dabd702aa97ef3"
+source = "tests/dma/vif/unpack.cpp"
+source_sha256 = "10a74793091a37b284fe95fc5bfc62dfd9e15b8111bebc06f43172751880792b"
+expected = "tests/dma/vif/unpack.expected"
+expected_sha256 = "eea5875b1863adece5ce006a616b297d19470d3816de08ed19fbfdaebed2a163"
+license = "ISC"
+
+# Published hardware observations used only by the VIF/DMA test oracle.
+[[reference]]
+name = "ps2autotests-vif-stmod"
+url = "https://github.com/unknownbrackets/ps2autotests"
+commit = "97469ffbed8631277b94e28d01dabd702aa97ef3"
+source = "tests/dma/vif/stmod.cpp"
+source_sha256 = "9cf9e55604b3ba66c9fce162654cbb5f764165ffcee65b5e4ff9d2ac4eda0524"
+expected = "tests/dma/vif/stmod.expected"
+expected_sha256 = "94c03c3f6feb128ece73f1937e2f9fdaed24357ace8ca1a414656fa235a49a33"
+license = "ISC"
+
+# Published hardware observations used only by the VIF/DMA test oracle.
+[[reference]]
+name = "ps2autotests-vif-stcycl"
+url = "https://github.com/unknownbrackets/ps2autotests"
+commit = "97469ffbed8631277b94e28d01dabd702aa97ef3"
+source = "tests/dma/vif/stcycl.cpp"
+source_sha256 = "051242500c3d5fe7be90725c7749364941495cda2bbc1b2868e0d68881889cf4"
+expected = "tests/dma/vif/stcycl.expected"
+expected_sha256 = "a64571eb808c43a4e064ffb1206b20fcf97fa77abd5df39d257aa7904fcc5815"
+license = "ISC"

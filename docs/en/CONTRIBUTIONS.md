@@ -418,3 +418,20 @@ are checked. Broad related-model crosschecking is supporting evidence without
 new physical measurements. Game states/timing and performance require their
 own validation. [Method](differential-testing.md#ee-rsqrt-numerical-result),
 [evidence](../evidence/fpu-rsqrt-runtime.json).
+
+## C46 — VIF transfers and pending state
+
+Target: PS2 Web Recomp runtime; draft, not submitted. The existing decoder
+differs in 58 of 570 VIF cases published by ps2autotests: WL=0, MODE=3 ROW
+writeback and UNPACK observability without payload. The correction uses the
+same loops/storage, normalizes cycle width and retains raw register values.
+V4_5 retains its MODE exception; the EE shadow performs ROW updates needed
+by the VU consumer role.
+
+The original fixture sends normal DMA packets and compares every mailbox
+byte with pinned observations, without a model generating expectations.
+Separate mode, pending-state and role-dispatch controls use the actual
+decoder/queue/serializer, with negative shadow and V4_5 reversions. The recipe
+checks preimage/result hashes and uses atomic staging replacement, preserving
+the checkout. Partial consumption, IRQ/stalls, concurrency and timing remain
+outside accepted scope. [Method](differential-testing.md#dmavif-transfers).

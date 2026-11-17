@@ -68,8 +68,9 @@ identified individually in the Cargo inventory; Gitleaks and build tools
 serve development tasks.
 
 [ps2autotests — unknownbrackets and contributors](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
-provides the hardware observations used by the FPU control and DIV.S/SQRT.S/RSQRT.S oracles.
-The revision and `fcr`, `muldiv`, `sqrt` and `shared.h` hashes are pinned; derived
+provides the hardware observations used by FPU control, DIV.S/SQRT.S/RSQRT.S
+and DMA/VIF oracles. Revisions and result/input hashes are pinned in `pins.toml`
+and oracle metadata; derived
 expectations retain the [ISC notice](../../licenses/ps2autotests-ISC.txt).
 This is test data; no code from that project is linked into the runtime.
 

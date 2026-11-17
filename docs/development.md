@@ -91,6 +91,15 @@ Um runner antigo continua executável; use `refresh-runtime` explícito para
 atualizar a aritmética ou preparar seu AOT para importação GS. Falhas mantêm
 o runner anterior e exigem retry íntegro. [Gate C45](evidence/fpu-rsqrt-runtime.json).
 
+## Transferências VIF
+
+`ps2-web-recomp-vif.toml` adapta o decoder existente no staging privado.
+Contagem WL=0, ROW em MODE3, formato V4_5 e registradores de espera possuem
+oráculo publicado e controles de estado separados. O gate nativo confere
+164.224 bytes e recusa alteração da fonte upstream ou staging por link.
+Preenchimento de dados sem máscara, consumo parcial, DMA chain e timing
+continuam abertos. [Método](differential-testing.md#transferências-dmavif).
+
 ## Build experimental do runner GS
 
 C42 oferece uma entrada de desenvolvimento macOS ARM64 após o build normal

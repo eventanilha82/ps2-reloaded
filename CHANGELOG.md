@@ -109,6 +109,9 @@
 - **SQRT.S EE / cache:** flags I/D/SI e nearest em helper próprio do runtime;
   46 casos com todos os 21 resultados SQRT publicados. Cache separado dos
   recompiladores existentes, revisão do gerador e regressão falha/rollback/retry.
+- **DMA/VIF:** ciclo WL=0 tratado como 256, ROW atualizado em MODE=3 e registradores
+  de UNPACK pendente visíveis; V4_5 ignora MODE. Fixture EE própria com 570
+  observações publicadas e controles de estado/shadow, mantendo o decoder existente.
 - **RSQRT.S EE:** resultado numérico pelo modelo inteiro PS2Float reutilizado
   sob GPL; 125 slots conferidos contra observações publicadas. Causas I/D
   independentes e SI/SD persistentes mantêm os 47 casos de flags. Build/refresh

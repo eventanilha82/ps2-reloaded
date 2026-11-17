@@ -109,6 +109,9 @@
 - **EE SQRT.S/cache:** I/D/SI flags and nearest conversion through a runtime
   helper; 46 cases using all 21 published SQRT results. Separate cache for
   existing recompilers, generator revision and failure/rollback/retry regression.
+- **DMA/VIF:** WL=0 write cycle handled as 256, MODE=3 ROW writeback and visible pending
+  UNPACK registers; V4_5 ignores MODE. Original EE fixture with 570 published
+  observations and state/shadow controls, retaining the existing decoder.
 - **EE RSQRT.S:** numerical result through reused integer PS2Float under GPL;
   125 slots checked against published observations. Independent I/D causes
   and persistent SI/SD retain the 47 flag cases. Build/refresh bind archive

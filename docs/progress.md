@@ -38,6 +38,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Raiz EE / cache | C24: 46 casos/800 bytes; todos os 21 resultados SQRT publicados; upgrade de gerador, falha/rollback/retry e cache aquecido verificados |
 | Flags RSQRT EE | C25: 47 casos/816 bytes de FCR31 verificados; resultado numérico tem gate separado C45 |
 | Resultado RSQRT EE C45 | PS2Float integrado em novos builds/refreshes: 14→0 diferenças em 125 slots/2.064 bytes, com os 47 casos de flags preservados. Revisão coerente runtime/AOT, vínculo archive/13 headers, falha/rollback/retry e cache aquecido conferidos. Replays privados 2× dos dois jogos preservam 57 imagens/comandos GS; RAM muda em 40/64 bytes. Runners normais e candidata gráfica preservados; sem medição de FPS/áudio. [Escopo](evidence/fpu-rsqrt-runtime.json) |
+| Transferências VIF C46 | 58→0 casos divergentes em 570 observações publicadas/164.224 bytes. Mais 84 controles próprios de V4_5, estado pendente e papéis EE/VU; controles negativos detectam 4/22 falhas. Staging privado e fonte original conferidos; replays 2× preservam 57 imagens/comandos GS e regiões EE dos snapshots C45. Demais seções diferem em 11/14 bytes. Preenchimento de dados sem máscara, consumo parcial, concorrência e timing abertos. [Escopo](evidence/vif-differential.json) |
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
 | Progressão GoW I | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel, desde checkpoints; nado, rede, vigas e cinematic dos arqueiros concluídos |
 | Replay GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
@@ -99,6 +100,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [raiz EE/cache C24](evidence/fpu-sqrt.json),
 [flags RSQRT C25](evidence/fpu-rsqrt-flags.json),
 [resultado RSQRT/cache C45](evidence/fpu-rsqrt-runtime.json),
+[transferências VIF C46](evidence/vif-differential.json),
 [resolução interna C26](evidence/internal-resolution.json),
 [agendamento do raster C28](evidence/gpu-raster-scheduling.json),
 [descritores GS C29](evidence/gpu-format-descriptors.json),

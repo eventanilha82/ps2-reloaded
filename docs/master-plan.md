@@ -33,8 +33,9 @@ A apresentação usa targets emprestados pelo host, e uploads agrupados
 preservam faixas de vértices, índices e constantes até a submissão.
 Passes HW compatíveis reutilizam o encoder, encerrado antes de cópias,
 clears e trocas de RT/DS. O componente passa nas fixtures; a avaliação do usuário
-em 2× continua reprovada por travadas/áudio picotado. A sessão de 4.500 frames
-registrou 23 faltas de áudio e perdeu foco em parte da execução. A prova usa
+em 2× indica a melhor versão observada, ainda com travadas/falhas de áudio.
+A sessão atual de 4.500 frames registrou 21 faltas, com foco nas 78 amostras
+do host. A prova usa
 um subconjunto do GS e não equivale ao backend
 Metal completo. Aceitar 2×, ampliar cenas e validar transições precede novas
 medições em 4×. Os runners vigentes são preservados até o aceite técnico.
@@ -69,7 +70,10 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    disponível. Com transferências FCR31 e conjuntos finitos DIV.S/SQRT.S cobertos,
    flags RSQRT e os 125 slots numéricos C45 verificados, ampliar demais flags
    aritméticos e limites numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
-   física, colisões, IA, animação e timing.
+   física, colisões, IA, animação e timing. C46 acrescenta 570 casos VIF e
+   84 controles próprios. Ampliar preenchimento de dados sem máscara, consumo
+   parcial, DMA chain/IRQ e concorrência sem inferir precisão completa desse
+   conjunto finito. [VIF e limites](evidence/vif-differential.json).
 2. **M6:** avaliar o backend GS + wgpu preservando o frontend GS e a execução
    AOT. Provar feedback/shaders, áudio nas transições de janela, desempenho
    comparável e demais cenas/jogos antes de adotar a alternativa.

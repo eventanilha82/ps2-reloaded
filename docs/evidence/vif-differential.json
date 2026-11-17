@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "date": "2026-11-17",
+  "adaptation": "C46",
+  "kind": "Existing VIF decoder semantics, published observation oracle and separate state contracts",
+  "host_os": "macos",
+  "host_arch": "aarch64",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "mechanism": "Normalize WL=0 to 256 for UNPACK count/address calculations while retaining raw CYCLE; update ROW in MODE3, ignore MODE for V4_5, maintain EE shadow ROW and expose CODE/NUM/VPS for incomplete UNPACK. No new decoder or game-specific rule.",
+  "implementation": [
+    "patches/ps2-web-recomp-vif.toml",
+    "crates/runtime-bridge/src/source_patch.rs"
+  ],
+  "source": {
+    "before_sha256": "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6",
+    "after_sha256": "cf905117947f9c887d7283503f2f4ebd042271cfefacb9175c7e5c5471bd7b35",
+    "exact_edits": 8,
+    "existing_runtime_license": "MIT",
+    "staging": "Atomic private-file replacement; private-file/hash checks before execution, unchanged upstream hash rechecked after execution. Snapshot field layout unchanged."
+  },
+  "oracle_provenance": {
+    "kind": "published-PS2-VIF-observations",
+    "project": "unknownbrackets/ps2autotests",
+    "revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "physical_execution_of_our_fixture": false,
+    "scope": "Copied numerical observations from three pinned expected files. Original driver recreates command/data packets; guards, bounded DMA polling and initial reset checks are our contract projections. No reference output is computed by a VIF model.",
+    "sources": [
+      {
+        "path": "tests/dma/vif/emit_vifcode.cpp",
+        "bytes": 3436,
+        "sha256": "d1bbff2c8f0533691e696496750d10c132af0550ae65a84f463666e14549c087",
+        "git_blob": "dfab02f4dfbfe19c89b41f736ed43faf02647975"
+      },
+      {
+        "path": "tests/dma/vif/emit_vifcode.h",
+        "bytes": 2991,
+        "sha256": "e57cc0b0f32cb380be9cfd199d1b6017184b50fb3e91dcbf538dd4bb6c9c0a15",
+        "git_blob": "7b7c70e77e6bb5b62ee1539a5d4beadc6c5d6da8"
+      },
+      {
+        "path": "tests/dma/vif/stcycl.cpp",
+        "bytes": 3849,
+        "sha256": "051242500c3d5fe7be90725c7749364941495cda2bbc1b2868e0d68881889cf4",
+        "git_blob": "fe67b955710cc15792629012285ad9fb71d92b38"
+      },
+      {
+        "path": "tests/dma/vif/stcycl.expected",
+        "bytes": 52808,
+        "sha256": "a64571eb808c43a4e064ffb1206b20fcf97fa77abd5df39d257aa7904fcc5815",
+        "git_blob": "d44fc6cb47bf81bb0794cd326ff48381f5ae045e"
+      },
+      {
+        "path": "tests/dma/vif/stmod.cpp",
+        "bytes": 2145,
+        "sha256": "9cf9e55604b3ba66c9fce162654cbb5f764165ffcee65b5e4ff9d2ac4eda0524",
+        "git_blob": "12daf6c611a0018d361ddc974d810891a4886774"
+      },
+      {
+        "path": "tests/dma/vif/stmod.expected",
+        "bytes": 4994,
+        "sha256": "94c03c3f6feb128ece73f1937e2f9fdaed24357ace8ca1a414656fa235a49a33",
+        "git_blob": "caa6fe7bab7e4108920e50c80636e86046d17ee9"
+      },
+      {
+        "path": "tests/dma/vif/unpack.cpp",
+        "bytes": 4835,
+        "sha256": "10a74793091a37b284fe95fc5bfc62dfd9e15b8111bebc06f43172751880792b",
+        "git_blob": "2da180b83c3e61660ec3debc9cfbf62f8898c43f"
+      },
+      {
+        "path": "tests/dma/vif/unpack.expected",
+        "bytes": 3698,
+        "sha256": "eea5875b1863adece5ce006a616b297d19470d3816de08ed19fbfdaebed2a163",
+        "git_blob": "86f9e9da97b2c6da254bcea8a4e44690f095ff96"
+      },
+      {
+        "path": "tests/dma/vif/vifregs.h",
+        "bytes": 2337,
+        "sha256": "90052a8041e92d5c29e3b7220d81ee27b1c95787fd7878e17e182d4b7cf9e929",
+        "git_blob": "4c096c8e0d760c56072e8b0c5649264b77698374"
+      },
+      {
+        "path": "tests/dma/vif/vifunits.h",
+        "bytes": 416,
+        "sha256": "2762374e64ff1d8baeeda098fa5682ea601d7af84fbed0f11f5647534ab5e445",
+        "git_blob": "5c4ec24375b67b9ec2805928c14ba23fce075ea3"
+      },
+      {
+        "path": "tests/dma/dmaregs.h",
+        "bytes": 5548,
+        "sha256": "828e5cba56d47778f62558f13ed2effe61d8daab3afddf9b20c4ff7c2e8ceeb9",
+        "git_blob": "d9c97cff923bb8978294e9454676dbfe038e770a"
+      },
+      {
+        "path": "tests/dma/dmasend.cpp",
+        "bytes": 1893,
+        "sha256": "3a713a1719cb5dd2be34d386201ed28207d50cd20311e756e05e270312832b4b",
+        "git_blob": "313b2d0292ad0476dbb4dc5d54e25acd9ac036c6"
+      },
+      {
+        "path": "tests/dma/dmasend.h",
+        "bytes": 260,
+        "sha256": "e9d47ee66ae7f049e1bab1419a1c3cb2a02d5a6d616ca0ce1a656d0c423bd631",
+        "git_blob": "3ce3d83149906aa54dbf7dba93eeaa4a7c19508f"
+      }
+    ],
+    "notice": "licenses/ps2autotests-ISC.txt"
+  },
+  "fixture": {
+    "generator": "tests/vif_fixture.py",
+    "reference": "tests/fixtures/vif-reference.json",
+    "reference_sha256": "bb49127a7bb6f6f6fb24532dc48a65064746fbdd31efeeeb1196edd7d93cb3e6",
+    "generator_sha256": "1e3d982e61827e852e2aabec50613f0fd3ae75135c79a53595c66ee5754960b3",
+    "ELF_sha256": "b7563b159799086087275f82ee656b924b5aee7375dafca7549c298b4748c070",
+    "program_words": 87,
+    "layout_canonical_sha256": "34e246c19655609a99ebe6bc04e81c9fe6ee11ecce3724058243fc2ba1fb2532",
+    "layout_serialization": {
+      "encoding": "UTF-8",
+      "sort_keys": true,
+      "separators": [
+        ",",
+        ":"
+      ],
+      "ensure_ascii": true,
+      "indent": null,
+      "trailing_newline": false
+    },
+    "cases": 570,
+    "mailbox_bytes": 164224,
+    "expected_mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
+    "observed_mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
+    "all_bytes_equal": true,
+    "groups": {
+      "cycle_first_lane_signatures": 504,
+      "mode_ROW": 16,
+      "unpack": 44,
+      "pending_registers": 6
+    },
+    "scope": "Normal DMA to VIF0/VIF1. Published numerical observations plus our reset, bounded polling and A5 guard contracts. STCYCL signatures cover the first lane of 64 vectors, not every lane or unmasked data filling.",
+    "native_runner_sha256": "59e0e9093ad50d2980b9823e169a3ee015eb6b1d312fe8870983b72f5045dcd7",
+    "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+    "result_sha256": "23cd63fd81f9048134b13449f21356e792d6412d69ccfb740375c6835605439e"
+  },
+  "negative_baseline": {
+    "cases": 570,
+    "mailbox_bytes": 164224,
+    "differing_cases": 58,
+    "groups": {
+      "unpack": 2,
+      "pending": 6,
+      "mode": 4,
+      "cycle": 46
+    },
+    "stop": "[ee] stopped after 2 frames, 11796484 cycles: frame limit reached",
+    "mailbox_sha256": "828206f602bbaee3f6f3fbbf0dace04a8e6e07284aa683187096629946a53d66",
+    "log_sha256": "498784cddf1ae6efc665cb2cc42dc9d7777387aca48b4a68568b1c531aba66fa",
+    "runner_sha256": "cf0c1c48338d9cceb0def6310f9da856ef1411107877058fb816caf590cb483a"
+  },
+  "state_controls": {
+    "checks": 84,
+    "failures": 0,
+    "tests": "tests/vif_state.cpp",
+    "contracts": [
+      "V4_5 mode invariance",
+      "pending-UNPACK snapshot/continuation",
+      "deterministic EE/consumer role dispatch with real queues"
+    ],
+    "negative_controls": [
+      {
+        "variant": "old-shadow",
+        "failures": 4,
+        "expected_nonzero_exit": true
+      },
+      {
+        "variant": "old-packed",
+        "failures": 22,
+        "expected_nonzero_exit": true
+      }
+    ],
+    "sanitizers": [
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer"
+    ],
+    "instrumentation": "VIF source and own harness; remaining staged runtime linked normally. Leak checking disabled.",
+    "real_threads": false,
+    "physical_console_run": false,
+    "log_sha256": "07edb2c056b430ab0e192cf2a6d10f71ef43c3e1cda8517395880f4d666a03c6"
+  },
+  "games_2x": [
+    {
+      "game": "gow1",
+      "scale": 2,
+      "frame_cap": 3000,
+      "presses": [
+        "300:start:6",
+        "600:down:6",
+        "900:cross:12",
+        "1600:cross:12",
+        "1900:cross:12"
+      ],
+      "sample_every": 100,
+      "runner_sha256": "db5f4bd92b7c2af08ef8020c63dca1158e59d72a6f4db940c890758fc41af20b",
+      "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+      "capture_count": 30,
+      "all_reference_images_equal": true,
+      "GS_inputs_equal_reference": true,
+      "GS_statistics_equal_previous_snapshot_run": true,
+      "snapshot_bytes": 42037735,
+      "snapshot_sha256": "0088dab59750bbabd63c2992e5319252ce8427f09fc36dab624fb1779927a1b4",
+      "normal_card_unchanged": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "frame_limit_reached": true,
+      "explicit_return": true,
+      "owner_teardown": true,
+      "reference_log_sha256": "b4a2fbe8b09cba6f618cb0b19ebe1faebe47ad6e39d44c00d362118813a4f689",
+      "log_sha256": "9ddb1855163e7dedbc31e5b9766a7f5970ec28ef4af54094e960eecc193e0c1b",
+      "generated_sources": {
+        "original_files": 139,
+        "changed_original_files": [],
+        "qualified_VU_increment": false,
+        "all_original_EE_bytes_preserved": true
+      },
+      "normal_runner_archive_card_receipt_unchanged": true,
+      "C45_snapshot_comparison": {
+        "previous_C45_snapshot_sha256": "89765a0138a163301a7c48e0afbd44f76f97c8dab322a4cb5611d393b024c9ce",
+        "current_C46_snapshot_sha256": "0088dab59750bbabd63c2992e5319252ce8427f09fc36dab624fb1779927a1b4",
+        "snapshot_bytes": 42037735,
+        "all_bytes_equal": false,
+        "all_differing_bytes": 11,
+        "difference_counts": {
+          "Cpu_POD": 0,
+          "EE_RAM": 0,
+          "scratchpad": 0,
+          "remaining_serialized_sections": 11
+        },
+        "serializer_sha256": "64bca5b29da4846f39516a8034ed8fd1c48b65fa92381f53cc7ef51802d0abce",
+        "Cpu_header_sha256": "396bc1878b47e0d059ac4fb86c1f809e17d75eeee6599dbf5369ccfc6b66fe63",
+        "scope": "Raw unchanged snapshots at matching frame/input/library. Declared CPU, EE RAM and scratchpad regions checked; remaining sections not field-attributed. No padding-only or independent console equivalence claim."
+      }
+    },
+    {
+      "game": "gow2",
+      "scale": 2,
+      "frame_cap": 2700,
+      "presses": [
+        "360:down:4",
+        "400:cross:4",
+        "900:cross:4",
+        "1200:cross:4"
+      ],
+      "sample_every": 100,
+      "runner_sha256": "a6cc80c18ba60da82b32d981ba03d0b942d1ba4102b75cfa5f0b66dccc1b90d8",
+      "library_sha256": "f8d62990420a9b11f287c5a0a7abee05b2feb2015bdd6aba4dfa3ee987ad1d7d",
+      "capture_count": 27,
+      "all_reference_images_equal": true,
+      "GS_inputs_equal_reference": true,
+      "GS_statistics_equal_previous_snapshot_run": true,
+      "snapshot_bytes": 42037827,
+      "snapshot_sha256": "b8ca55850338862fb484b89be0be65f814e6c7b3aae9f6cebbad9b12d7374162",
+      "normal_card_unchanged": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "frame_limit_reached": true,
+      "explicit_return": true,
+      "owner_teardown": true,
+      "reference_log_sha256": "966b74083a2b331d23c608c481fb31fc94f0a33e515bc31983c006f2da9b2509",
+      "log_sha256": "73886a386e22a8178876764b6de808ba5623bd20cc82da7c9c2cbef5e6943bf9",
+      "generated_sources": {
+        "original_files": 159,
+        "changed_original_files": [
+          "vu1_table.cpp"
+        ],
+        "qualified_VU_increment": true,
+        "all_original_EE_bytes_preserved": true
+      },
+      "normal_runner_archive_card_receipt_unchanged": true,
+      "C45_snapshot_comparison": {
+        "previous_C45_snapshot_sha256": "82584c0533c4f633c78f3623319f449530eee1d804cc6612d6e075f353b75bee",
+        "current_C46_snapshot_sha256": "b8ca55850338862fb484b89be0be65f814e6c7b3aae9f6cebbad9b12d7374162",
+        "snapshot_bytes": 42037827,
+        "all_bytes_equal": false,
+        "all_differing_bytes": 14,
+        "difference_counts": {
+          "Cpu_POD": 0,
+          "EE_RAM": 0,
+          "scratchpad": 0,
+          "remaining_serialized_sections": 14
+        },
+        "serializer_sha256": "64bca5b29da4846f39516a8034ed8fd1c48b65fa92381f53cc7ef51802d0abce",
+        "Cpu_header_sha256": "396bc1878b47e0d059ac4fb86c1f809e17d75eeee6599dbf5369ccfc6b66fe63",
+        "scope": "Raw unchanged snapshots at matching frame/input/library. Declared CPU, EE RAM and scratchpad regions checked; remaining sections not field-attributed. No padding-only or independent console equivalence claim."
+      }
+    }
+  ],
+  "validation": {
+    "command": "scripts/check.sh --native",
+    "exit_code": 0,
+    "timed_out": false,
+    "reaped": true,
+    "log_sha256": "f94b64ca7a2828cfd7188edb4b109c7b45915db61bc04812887c24dbe145021c",
+    "runtime_bridge_unit_tests": 26,
+    "Python_tests": 39,
+    "suites": [
+      "ee",
+      "fpu-control",
+      "fpu-div",
+      "fpu-sqrt",
+      "fpu-rsqrt-flags",
+      "fpu-rsqrt",
+      "vif"
+    ]
+  },
+  "preserved_stops": [
+    "An initial diagnostic copied through a staging symlink and changed the ignored upstream file; the source guard rejected that result despite matching numbers. The exact pinned source was restored atomically; the isolated repeat and production gate verified private-file staging and the original source hash.",
+    "An early metadata field confused pretty-printed and canonical layout hashes; the original record is retained privately and the serialization is now explicit. Numerical observations and fixture bytes did not change."
+  ],
+  "limits": [
+    "570 frozen cases do not prove exhaustive VIF/DMA accuracy or an independent physical execution of our driver.",
+    "Unmasked raw-data filling retains inherited behavior and is explicitly unaccepted, including WL=0; COL-masked cycle signatures cannot establish those values.",
+    "Partial payload consumption, chain/IRQ/stall behavior, actual concurrent roles, timing and complete game state equivalence remain open.",
+    "No sustained FPS, window/audio, AV sync, campaign, replacement-controller or Windows/Linux acceptance.",
+    "Normal runners and the earlier prepared graphical candidate are preserved. New VIF behavior takes effect only on explicit build/refresh."
+  ],
+  "commercial_inputs_readonly": true,
+  "commercial_derived_artifacts_published": false
+}

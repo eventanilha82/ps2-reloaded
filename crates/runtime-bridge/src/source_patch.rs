@@ -300,6 +300,7 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
     for text in [
         include_str!("../../../patches/ps2-web-recomp-card-shutdown.toml"),
         include_str!("../../../patches/ps2-web-recomp-fpu-control.toml"),
+        include_str!("../../../patches/ps2-web-recomp-vif.toml"),
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
@@ -432,6 +433,7 @@ mod tests {
                 "",
                 include_str!("../../../patches/ps2-web-recomp-fpu-control.toml"),
             ),
+            ("", include_str!("../../../patches/ps2-web-recomp-vif.toml")),
             (
                 "../include/ps2",
                 include_str!("../../../patches/ps2-web-recomp-fpu-arithmetic.toml"),
@@ -629,6 +631,7 @@ mod tests {
         for file in [
             "system.cpp",
             "cop.cpp",
+            "vif.cpp",
             "iop/spu2.cpp",
             "iop/sio2.cpp",
             "iop/sio2.hpp",
@@ -650,8 +653,21 @@ mod tests {
         .unwrap();
         stage_iop(&source.join("iop"), &destination.join("iop")).unwrap();
         let card = fs::read_to_string(destination.join("iop/sio2.cpp")).unwrap();
+        let original_vif = fs::read_to_string(source.join("vif.cpp")).unwrap();
+        std::os::unix::fs::symlink(source.join("vif.cpp"), destination.join("vif.cpp")).unwrap();
         stage_runtime(&source, &destination).unwrap();
         let system = fs::read_to_string(destination.join("system.cpp")).unwrap();
+        let vif = fs::read_to_string(destination.join("vif.cpp")).unwrap();
+        assert_ne!(vif, original_vif);
+        assert_eq!(
+            fs::read_to_string(source.join("vif.cpp")).unwrap(),
+            original_vif
+        );
+        assert!(
+            !fs::symlink_metadata(destination.join("vif.cpp"))
+                .unwrap()
+                .is_symlink()
+        );
         assert_eq!(
             fs::read_to_string(destination.join("iop/sio2.cpp")).unwrap(),
             card
@@ -671,7 +687,11 @@ mod tests {
         );
         stage_iop(&source.join("iop"), &destination.join("iop")).unwrap();
         stage_runtime(&source, &destination).unwrap();
-        for file in ["system.cpp", "cop.cpp", "iop/sio2.cpp"] {
+        assert_eq!(
+            fs::read_to_string(destination.join("vif.cpp")).unwrap(),
+            vif
+        );
+        for file in ["system.cpp", "cop.cpp", "vif.cpp", "iop/sio2.cpp"] {
             let path = source.join(file);
             let original = fs::read_to_string(&path).unwrap();
             fs::write(&path, original + "\n").unwrap();
@@ -685,6 +705,10 @@ mod tests {
         assert_eq!(
             fs::read_to_string(destination.join("system.cpp")).unwrap(),
             system
+        );
+        assert_eq!(
+            fs::read_to_string(destination.join("vif.cpp")).unwrap(),
+            vif
         );
         fs::remove_dir_all(work).unwrap();
     }

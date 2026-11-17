@@ -31,9 +31,9 @@ and shaders remain in PCSX2 GS; EE/VU execution remains in PS2 Web Recomp.
 Presentation borrows targets from the host, and batched uploads retain distinct
 vertex, index and constant ranges until submission. Compatible HW passes reuse
 the encoder, ending before copies, clears and RT/DS changes. The component
-passes its fixtures; the owner's 2× evaluation still fails due to stutter/choppy
-audio. The 4,500-frame session recorded 23 underruns and lost focus for part of
-the run. The proof covers
+passes its fixtures; the owner's 2× evaluation reports the best version observed,
+with stutter/audio failures still present. The current 4,500-frame session
+recorded 21 underruns, with focus in all 78 host samples. The proof covers
 a GS subset and is not equivalent to the complete Metal backend. Accepting
 2×, extending scenes and validating transitions precedes new 4× measurements.
 Current product runners remain in place until technical acceptance.
@@ -68,7 +68,10 @@ the game's original mode and projection; stretching the output does not qualify.
    With FCR31 transfers, finite DIV.S/SQRT.S sets, RSQRT flags and 125 C45
    numerical slots checked, extend other arithmetic flags and numerical
    boundaries; compare game EE/FPU/memory states, physics, collisions, AI,
-   animation and timing independently.
+   animation and timing independently. C46 adds 570 VIF cases and 84 own
+   controls. Extend unmasked data filling, partial consumption, DMA chains/IRQs
+   and concurrency without inferring complete accuracy from that finite set.
+   [VIF and limits](../evidence/vif-differential.json).
 2. **M6:** assess the GS + wgpu backend, preserving the GS frontend and AOT
    execution. Prove feedback/shaders, window-transition audio, comparable
    performance and additional scenes/games before adopting the alternative.
