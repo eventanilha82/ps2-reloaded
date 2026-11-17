@@ -30,8 +30,8 @@ permanecem originais. Nada foi enviado ao upstream. C13 está retirado.
 | C20 | AppKit/Metal | Disponibilidade da janela evita novas aquisições durante transições; GS continua | [macos_window.mm](../native/macos_window.mm), [evidência](evidence/presentation-lifecycle.json) |
 | C21 | Relógio CDVD | Conversão completa UTC → GMT+9 antes do BCD, com virada de calendário em IOP/RPC | [ps2-web-recomp-rtc.toml](../patches/ps2-web-recomp-rtc.toml), [evidência](evidence/cdvd-clock.json) |
 | C22 | Controle FPU | Aliases CFC1 e bits fixos/graváveis de FCR31 por observações publicadas de hardware | [ps2-web-recomp-fpu-control.toml](../patches/ps2-web-recomp-fpu-control.toml), [evidência](evidence/fpu-control.json) |
-| C23 | DIV.S EE | Causas I/D, acumuladores SI/SD e conversão para o valor mais próximo; VU preservada | [ps2-web-recomp-fpu-arithmetic.toml](../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidência](evidence/fpu-div.json) |
-| C24 | SQRT.S EE / cache AOT | Helper de estado, conversão nearest e atualização por revisão do gerador; rollback força novo link | [headers](../patches/ps2-web-recomp-fpu-arithmetic.toml), [codegen](../patches/ps2-web-recomp-fpu-codegen.toml), [evidência](evidence/fpu-sqrt.json) |
+| C23 | DIV.S EE | Causas I/D e acumuladores SI/SD; resultado numérico C47 e VU preservada | [ps2-web-recomp-fpu-arithmetic.toml](../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidência](evidence/fpu-div.json) |
+| C24 | SQRT.S EE / cache AOT | Helper de estado, unidade numérica C47 e atualização por revisão do gerador; rollback força novo link | [headers](../patches/ps2-web-recomp-fpu-arithmetic.toml), [codegen](../patches/ps2-web-recomp-fpu-codegen.toml), [evidência](evidence/fpu-sqrt.json) |
 | C25 | Flags RSQRT.S EE | Causas I/D independentes e SI/SD acumulados; cálculo numérico e VU preservados | [headers](../patches/ps2-web-recomp-fpu-arithmetic.toml), [evidência](evidence/fpu-rsqrt-flags.json) |
 | C26 | Escala interna / Internal scale | Seleção opt-in 1–8×, limites por recurso e confirmação após init; >1× experimental, fidelidade de targets aberta | [planejamento / planning](../native/gpu_scale.hpp), [evidência / evidence](evidence/internal-resolution.json) |
 | C27 | SDL2 / bootstrap | VERBATIM na cópia de headers em staging privado; cache separado conserva checkout e build antigo | [SDL2-native.toml](../patches/SDL2-native.toml), [evidência / evidence](evidence/macos-package.json) |
@@ -62,8 +62,9 @@ Os loads reais dos jogos verificam integração, sem demonstrar esse impacto.
 ## C23 — Rascunho para PS2 Web Recomp
 
 Destino: `runtime/include/ps2/fpu.hpp` e `generated.hpp`. Separar causas I/D
-e acumular SI/SD em DIV.S; permitir conversão para o valor mais próximo
-somente no caminho EE, conservando a divisão e o default VU existentes.
+e acumular SI/SD em DIV.S, conservando o default VU existente. O resultado
+numérico vigente usa C47; nearest permanece um contrato de conversão isolado,
+insuficiente para representar a unidade do console.
 Reproduzir com `python3 scripts/ee_reference_smoke.py --suite fpu-div`:
 50/76 células divergentes antes, todas corretas depois. Valores vêm dos
 36 casos publicados do ps2autotests; flags preenchidos são projeções do
@@ -74,14 +75,15 @@ antes de envio. Nenhuma precisão exaustiva de divisor é afirmada.
 
 Destino: `recomp/codegen.cpp` e headers FPU. SQRT.S deve chamar o helper que
 atualiza I/D/SI e conserva o caminho VU anterior. Os 21 resultados SQRT
-publicados pelo ps2autotests exigem nearest no EE; estados preenchidos são
+publicados pelo ps2autotests têm gate próprio; o resultado numérico vigente
+usa C47. Estados preenchidos são
 projeções do contrato. Reproduzir com
 `python3 scripts/ee_reference_smoke.py --suite fpu-sqrt`: 34/46 células
 divergentes antes, todas corretas depois. A integração Rust valida a origem,
 usa cache separado e refaz EE por revisão; o teste cobre falha após link,
 restauração com timestamp novo, retry e reutilização de objetos.
 Estado: rascunho; impacto específico em jogo ainda precisa ser verificado
-antes de envio. RSQRT e precisão exaustiva permanecem separados.
+antes de envio. Precisão exaustiva permanece aberta.
 
 ## C25 — Rascunho para PS2 Web Recomp
 
@@ -442,3 +444,19 @@ decoder/fila/serializador reais, com reversões negativas de shadow e V4_5.
 A receita verifica preimage/resultado e faz substituição atômica no staging,
 preservando o checkout. Consumo parcial, IRQ/stalls, concorrência e timing
 continuam fora do alcance homologado. [Método](differential-testing.md#transferências-dmavif).
+
+## C47 — Resultados DIV/SQRT da unidade EE
+
+Destino: runtime PS2 Web Recomp; rascunho, sem envio externo. DIV.S e SQRT.S
+passam pelas funções inteiras PS2Float já presentes na extração C45, com
+novas entradas C e os mesmos corpos matemáticos. Flags e VU conservam seus
+contratos; revisão de compilação e hashes GS/CMake mantêm o vínculo AOT.
+
+`python3 scripts/ee_reference_smoke.py --suite fpu-divunit` verifica 359 casos
+e 380 resultados contra colunas de console publicadas pelo yaps2: 77 casos/81
+valores divergentes na base, zero na candidata. Vinte e uma sequências
+SQRT→DIV leem também a raiz intermediária. O produtor verifica duas fontes
+fixadas e preserva o notice GPL. A extração não usa expectativas de modelos.
+Impacto específico em jogo, timing e precisão exaustiva permanecem abertos.
+[Método](differential-testing.md#resultados-da-unidade-de-divisão-ee),
+[evidência](evidence/ee-divunit-results.json).

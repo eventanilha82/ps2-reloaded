@@ -10,8 +10,8 @@ runtime PS2, GS, IOP, SPU2, IPU e host nativo do **PS2 Web Recomp, de Samir
 Nuri e contribuidores**. O upstream já oferece execução nativa e wgpu.
 O launcher usa o núcleo portátil do **REA Launcher SDK, de AkitaOnRails e
 contribuidores**; SDL2 fornece janela/input/áudio, e wgpu-native acessa Metal.
-O resultado de RSQRT.S EE reutiliza o modelo inteiro **PS2Float, do PCSX2 Dev
-Team, GitHubProUser67 e contribuidores**, com licença GPL-3.0-or-later.
+Os resultados de DIV.S/SQRT.S/RSQRT.S EE reutilizam o modelo inteiro
+**PS2Float, do PCSX2 Dev Team, GitHubProUser67 e contribuidores**, com licença GPL-3.0-or-later.
 
 ## O que acrescentamos
 

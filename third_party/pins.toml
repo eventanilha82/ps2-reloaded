@@ -71,6 +71,25 @@ header_sha256 = "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b6
 header_bytes = 2537
 license = "GPL-3.0-or-later"
 
+# Published console observations only; never fetched or linked by bootstrap.
+[[reference]]
+name = "yaps2-ee-divunit-console"
+url = "https://github.com/ARMSX2/ARMSX2"
+commit = "2d73c39f03e8ab515c36f4a9b0f91f0db79ca0e7"
+source = "tests/ctest/core/recompilers/ee_fpu_divunit_console_tests.cpp"
+source_sha256 = "209ef476337499a09f879c94bcbf7fac927f6054fa321e64527f0529f11f21a1"
+source_bytes = 23528
+license = "GPL-3.0-or-later"
+
+[[reference]]
+name = "yaps2-ee-divunit-witnesses"
+url = "https://github.com/ARMSX2/ARMSX2"
+commit = "2d73c39f03e8ab515c36f4a9b0f91f0db79ca0e7"
+source = "tests/ctest/core/recompilers/ee_fpu_divunit_exhaustive_tests.cpp"
+source_sha256 = "481cd4ebeb716a030288573aef13a2fc9eeca3e7543b64572a880d0ea40d43ec"
+source_bytes = 39483
+license = "GPL-3.0-or-later"
+
 # Related-model test reference only; never fetched or linked by bootstrap.
 [[reference]]
 name = "parallel-ps2-float-model-crosscheck"

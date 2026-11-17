@@ -15,7 +15,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/launcher/` | Comandos, apresentação de resultados e contratos da CLI |
 | `crates/game-manifest/` | Manifests e validação da configuração de cada jogo |
 | `crates/runtime-bridge/` | Staging, patches auditados, build, execução supervisionada e integridade |
-| `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Preparo offline da fonte PS2Float fixada e interface numérica RSQRT; matemática original GPL reutilizada |
+| `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Preparo offline da fonte PS2Float fixada e interfaces numéricas DIV/SQRT/RSQRT EE; matemática original GPL reutilizada |
 | `crates/runtime-bridge/src/native_inputs.rs` | Inventário de headers e vínculo entre AOT e runtime após build bem-sucedido |
 | `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Preparação auditada dos quatro shaders GS e header C++ embutível; [uso](../native/gs_wgpu/README.md) |

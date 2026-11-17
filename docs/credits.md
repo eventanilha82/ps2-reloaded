@@ -12,7 +12,7 @@ o núcleo portátil do REA Launcher SDK, de AkitaOnRails e contribuidores.
 | Projeto e autoria | Responsabilidade neste projeto | Versão/revisão usada | Licença |
 |---|---|---|---|
 | [PS2 Web Recomp — Samir Nuri / snuri00](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b) | `eerecomp`, `vurecomp`, pipeline de descoberta e build; runtime EE/VU, DMA, IOP, GS, SPU2 e IPU; host nativo existente | `e026b971324068773eed88bf502437de9e581b6b` | MIT, com o notice BSD das tabelas IPU abaixo |
-| [PS2Float — PCSX2 Dev Team, GitHubProUser67 e contribuidores](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674) | Resultado numérico RSQRT.S EE; raiz/divisão inteiras reutilizadas, com flags e VU separadas | `0392a64e992ac3fa5445dbe484933616cb204674` | GPL-3.0-or-later |
+| [PS2Float — PCSX2 Dev Team, GitHubProUser67 e contribuidores](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674) | Resultados numéricos DIV.S/SQRT.S/RSQRT.S EE; raiz/divisão inteiras reutilizadas, com flags e VU separadas | `0392a64e992ac3fa5445dbe484933616cb204674` | GPL-3.0-or-later |
 | [REA Launcher SDK — AkitaOnRails e contribuidores](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) | Hashes, operações de arquivo, caminhos, locks, logs e helpers de testes Rust | `ff00ab96b04789c6b92a2a54c75ad58315da1f2c` | MIT OR Apache-2.0 |
 | [SDL2 — Sam Lantinga e contribuidores](https://github.com/libsdl-org/SDL/tree/5d249570393f7a37e037abf22cd6012a4cc56a71) | Janela, eventos, teclado/gamepad e saída de áudio; build estático local | 2.32.10, commit `5d249570393f7a37e037abf22cd6012a4cc56a71` | zlib |
 | [wgpu-native — gfx-rs e contribuidores](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1) | API gráfica nativa usada pelo GS; acesso ao Metal no macOS | v29.0.1.1, artefato ARM64 verificado por SHA-256 | MIT OR Apache-2.0 |
@@ -83,8 +83,14 @@ Esse relato sustenta a fixture de flags C25. Para o resultado numérico,
 C45 incorpora uma extração auditada do PS2Float original, sob GPL, em
 [`native/ee_fpu/`](../native/ee_fpu/README.md). A matemática é do modelo
 reutilizado; extração, interface, staging e vínculo AOT/headers são nossos.
-Builds novos e `refresh-runtime` usam C45; runners antigos em cache continuam
+C47 expõe também DIV/SQRT da mesma fonte. Builds novos e `refresh-runtime`
+usam a unidade; runners antigos em cache continuam
 executáveis até atualização explícita.
+
+O yaps2 Dev Team fornece as observações publicadas de SCPH-90000 usadas
+no gate numérico C47, pelas duas fontes fixadas no ARMSX2. Conservamos o
+[notice GPL](../licenses/yaps2-divunit-NOTICE.txt); extração e transporte EE
+são próprios. As capturas brutas citadas pelos autores não foram reauditadas.
 
 Revisões/artefatos: [pins](../third_party/pins.toml) e [Cargo.lock](../Cargo.lock).
 No GitHub, `third_party/` contém o manifest; o bootstrap obtém os checkouts

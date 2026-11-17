@@ -1,0 +1,15 @@
+Published EE divide-unit observations
+Copyright 2026 yaps2 Dev Team
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Numeric console columns were extracted from the yaps2 tests distributed in
+ARMSX2/ARMSX2, revision 2d73c39f03e8ab515c36f4a9b0f91f0db79ca0e7:
+tests/ctest/core/recompilers/ee_fpu_divunit_console_tests.cpp
+tests/ctest/core/recompilers/ee_fpu_divunit_exhaustive_tests.cpp
+
+The files credit the yaps2 Dev Team and describe SCPH-90000 captures over
+ps2link. PS2 Reloaded uses selected published observations in its original
+test transport; it does not claim to have captured the console itself.
+No commercial game data is included. Source identities and extraction are
+recorded in tests/fixtures/fpu-divunit-observations.json and
+scripts/emit_fpu_divunit.py. Full licence: native/ee_fpu/COPYING.GPLv3.

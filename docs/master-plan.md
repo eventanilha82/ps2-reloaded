@@ -83,6 +83,10 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    outra situação de combate. A comparação independente deve decidir a
    fidelidade; estado serializado e mídia externa são entradas separadas.
    [Fronteira de precisão](evidence/gow1-precision-replay.json).
+   C47 amplia a unidade numérica EE com 359 casos/380 valores de console
+   publicados; DIV/SQRT usam os corpos inteiros já reutilizados. Estados,
+   timing e progressão dos jogos continuam com aceite próprio.
+
 2. **M6:** avaliar o backend GS + wgpu preservando o frontend GS e a execução
    AOT. Provar feedback/shaders, áudio nas transições de janela, desempenho
    comparável e demais cenas/jogos antes de adotar a alternativa.

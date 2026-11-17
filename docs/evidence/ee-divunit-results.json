@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "date": "2026-11-17",
+  "adaptation": "C47",
+  "kind": "EE DIV.S/SQRT.S results through the existing pinned integer divide unit",
+  "host": {
+    "OS": "macos",
+    "arch": "aarch64"
+  },
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "mechanism": "Expose Div/Sqrt from the unchanged PS2Float mathematical bodies already staged for C45; keep EE FCR31 and VU contracts separate. Content-derived compilation revision rebuilds dependent AOT/runtime objects.",
+  "source": {
+    "recipe": "native/ee_fpu/source.json",
+    "interface": "native/ee_fpu/ee_rsqrt.hpp",
+    "derived_CPP_before_SHA256": "20ab6ed714ca085c22ed6bcd04f5f026f36a1c34e6cd36b63351a25245a370cc",
+    "derived_CPP_after_SHA256": "bb6cc5cdf01946d901620d461cc1c9146701a95a0b3f915381b9979e2f2566c4",
+    "math_ranges_unchanged": true,
+    "flags_logic_unchanged": true,
+    "VU_helpers_unchanged": true,
+    "CPU_snapshot_layout_unchanged": true,
+    "staged_header_SHA256": {
+      "fpu.hpp": "f24cf99ef9e994dbab36f6f33dda272d2931c51bccc8454935bfb28f4bc1f9b3",
+      "generated.hpp": "bddb84098398b47724f1119afeba5da110dd69c9e4d351b20df0a18105382800"
+    }
+  },
+  "oracle": {
+    "generator": "tests/fpu_divunit_fixture.py",
+    "observations": "tests/fixtures/fpu-divunit-observations.json",
+    "reference": "tests/fixtures/fpu-divunit-reference.json",
+    "reproducer": "scripts/emit_fpu_divunit.py",
+    "sources": [
+      {
+        "name": "yaps2-ee-divunit-console",
+        "url": "https://github.com/ARMSX2/ARMSX2",
+        "commit": "2d73c39f03e8ab515c36f4a9b0f91f0db79ca0e7",
+        "source": "tests/ctest/core/recompilers/ee_fpu_divunit_console_tests.cpp",
+        "source_sha256": "209ef476337499a09f879c94bcbf7fac927f6054fa321e64527f0529f11f21a1",
+        "source_bytes": 23528,
+        "license": "GPL-3.0-or-later"
+      },
+      {
+        "name": "yaps2-ee-divunit-witnesses",
+        "url": "https://github.com/ARMSX2/ARMSX2",
+        "commit": "2d73c39f03e8ab515c36f4a9b0f91f0db79ca0e7",
+        "source": "tests/ctest/core/recompilers/ee_fpu_divunit_exhaustive_tests.cpp",
+        "source_sha256": "481cd4ebeb716a030288573aef13a2fc9eeca3e7543b64572a880d0ea40d43ec",
+        "source_bytes": 39483,
+        "license": "GPL-3.0-or-later"
+      }
+    ],
+    "copyright": "2026 yaps2 Dev Team",
+    "hardware_claim": "SCPH-90000",
+    "capture_ownership": "Published third-party console observations; underlying raw capture archive was not reaudited.",
+    "license": "GPL-3.0-or-later",
+    "notice": "licenses/yaps2-divunit-NOTICE.txt",
+    "console_rows": 87,
+    "individual_witness_rows": 21,
+    "individual_law_rows": 14,
+    "cases": 359,
+    "numeric_slots": 380,
+    "two_step_cases_with_intermediate_read": 21,
+    "bytes_compared": 5808,
+    "expected_mailbox_SHA256": "24107c271f998801252d7190bd2b662605b3a35623c3026fe754ab4c28819821",
+    "ELF_SHA256": "3154b4dd5e33cce26dedf072085f7dad03fa15191e086ec59e7980665accd154",
+    "expectations_use_numeric_model": false,
+    "scope": "Original EE transport of captured columns; 21 actual SQRT\u2192DIV sequences also read intermediate roots. Repeated words keep provenance and are not additional independent measurements. Header/canaries are original transport contracts."
+  },
+  "baseline": {
+    "bad_cases": 77,
+    "different_numeric_slots": 81,
+    "all_canaries_and_header_equal": true,
+    "runner_SHA256": "967fccecd0f104fe01ed2d151fa66d79d4c032f31c91ae28c6fa9694d7a00698",
+    "mailbox_SHA256": "9b940a969a8bc0423a087d34b1fd91496bdac7197f428a2433a608c8e1b228f8",
+    "stop": "[ee] stopped after 2 frames, 11796483 cycles: frame limit reached",
+    "result": {
+      "private_file": ".work/ee-differential/1794907430836226000/result.json",
+      "sha256": "eca7e88fe91c738c1e3746090c375dc9aeb4c9ab1b8a1547f93b7c2c2892b17a"
+    },
+    "supervisor": {
+      "private_file": ".work/m5-div-model/2026-11-17/validation-baseline-native-02/result.json",
+      "sha256": "926d5b17a3d5c283f43fbf45f0bb7efd3c170d3aa7a7512d57afb013c439a831"
+    }
+  },
+  "candidate": {
+    "bad_cases": 0,
+    "different_numeric_slots": 0,
+    "all_bytes_equal": true,
+    "same_ELF_ISO_as_baseline": true,
+    "runner_SHA256": "77c33a28d11dc0c70f7d705f284ba1480febfbbfc1f55e5255cf8cca3272b0ae",
+    "mailbox_SHA256": "24107c271f998801252d7190bd2b662605b3a35623c3026fe754ab4c28819821",
+    "stop": "[ee] stopped after 2 frames, 11796483 cycles: frame limit reached",
+    "result": {
+      "private_file": ".work/ee-differential/1794908192133264000/result.json",
+      "sha256": "e2218989c782ee5bd959d54fc4ed772c9f7edb47e057bede920ac1f956dde7f6"
+    },
+    "supervisor": {
+      "private_file": ".work/m5-div-model/2026-11-17/validation-candidate-native-01/result.json",
+      "sha256": "80f03fe2b33803d0a1d3058ff3f9586ffdfb6f7a87c7abc894b809ee1c3240dd"
+    }
+  },
+  "validation": {
+    "normal_check": {
+      "private_file": ".work/m5-div-model/2026-11-17/validation-project-final-01/result.json",
+      "sha256": "ac565c3d78ecf78fbead6c40af5d90988edaa64e4a579200e9f36916be8aad97",
+      "passed": true
+    },
+    "full_native_check": {
+      "private_file": ".work/m5-div-model/2026-11-17/validation-full-native-C47-01/result.json",
+      "sha256": "9c9c8a241d59e1805ab27ce4feabf7d79adee3f8bd51c89944332eba83ba6466",
+      "passed": true,
+      "Python_tests": 41,
+      "runtime_bridge_tests": 26,
+      "EE_suites": 9,
+      "scope": "Full scripts/check.sh --native including all existing flags, aliases, generator/cache, rollback and VIF/VU gates; CPU/headless, no new attended performance claim."
+    },
+    "independent_review": {
+      "approved": true,
+      "P1_P2_pending": 0,
+      "scope": "C47 code, fixtures, source/recipe/header binding, paired documentation, licences and final evidence claims"
+    },
+    "game_replays": "Completed within the scoped integration above; numerical pixels/states are not asserted equivalent.",
+    "normal_early_failures_retained": [
+      {
+        "private_file": ".work/m5-div-model/2026-11-17/validation-project-C47-01/result.json",
+        "sha256": "6946db99aff46e732c7baec2a2a5af0cd1060c78dcbe21ab98f071218561d355"
+      },
+      {
+        "private_file": ".work/m5-div-model/2026-11-17/validation-project-C47-02/result.json",
+        "sha256": "8073bca4fb12a945d97e92edf3d7e13addfdb8ab3062b59f04ceeaa4790c01d2"
+      }
+    ],
+    "GS_CMake_revision_audit": {
+      "private_file": ".work/m5-div-model/2026-11-17/GS-CMake-revision-audit.json",
+      "sha256": "fc93a0bb8b1a14d771118678948aa9f45ac961bcae965f9aba9a65f1ad005bd5"
+    },
+    "first_baseline_prepare_failure": {
+      "private_file": ".work/m5-div-model/2026-11-17/validation-baseline-native-01/result.json",
+      "sha256": "1017359edd9e2b0657b7fd354c6c4f38075eca7e921cbe3c241cf9180a4abae4"
+    },
+    "SDK_template_check": {
+      "baseline_candidate_output_equal": true,
+      "errors_each": 6,
+      "warnings_each": 2,
+      "waivers_each": 0,
+      "output_SHA256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+      "scope": "Unchanged pinned SDK template checker baseline; native CLI phase does not claim Win32/template conformance. No exceptions or waivers added."
+    },
+    "preservation": {
+      "private_file": ".work/m5-vif-fill/2026-11-17/integrity-divunit-after.json",
+      "sha256": "8d6549da28d4959ace3b5db06d69ef60a9f4f6ba87a18072c3b63470879033f8",
+      "normal_artifacts": 8,
+      "original_generated_source_files": 298,
+      "wgpu_libraries": 2,
+      "prepared_attended_candidate_unchanged_and_unlaunched": true
+    }
+  },
+  "limits": [
+    "Finite EE numeric gate, not exhaustive hardware correctness or an FCR31/timing oracle.",
+    "Inherited VU division/square-root behavior is unchanged and not homologated by these EE results.",
+    "No attribution of the GoW I historical trajectory difference to these operations without independent scene evidence.",
+    "No sustained FPS/audio, campaign, physical-controller or other-platform acceptance.",
+    "New builds and explicit refreshes use C47; existing cached game executables and persistent media are not rewritten."
+  ],
+  "game_integration": {
+    "scope": "Private coherent normal PS2Web/wgpu/Metal builds, 1x, dummy audio, no window; commercial inputs read-only and ordinary runners/cards preserved. No independent game-scene, timing or sustained-performance acceptance.",
+    "builds": {
+      "gow1": {
+        "result": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow1/build-result.json",
+          "sha256": "a88337d7eb1861e9c147af21f1514be3829624967d4c49d62f59b52d457851d8"
+        },
+        "runner_SHA256": "4f0e0c6d0b3aaff0cbf351b7768fe6409c3eeb9b84a247fb6338c5219f0ef985",
+        "AOT_archive_SHA256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+        "bound_runtime_headers": 13,
+        "original_generated_files": 139,
+        "changed_original_generated_files": [],
+        "qualified_VU_increment_retained": false,
+        "normal_artifacts_unchanged": true,
+        "original_game_logic_source_edits": false
+      },
+      "gow2": {
+        "result": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow2/build-result.json",
+          "sha256": "8d9c6d3a05c45e1f545b1385f8ce5e506f69b8a25e0cabaee1c78e496f1b07ed"
+        },
+        "runner_SHA256": "cc27e3fdc8e53876ad8300209665748bb47561dff7c9ed8ffbebf2720b603629",
+        "AOT_archive_SHA256": "e8e1c31d8ed73540865b688ea36d4ec0d59f7063c4362babf63427ec3357b26b",
+        "bound_runtime_headers": 13,
+        "original_generated_files": 159,
+        "changed_original_generated_files": [
+          "vu1_table.cpp"
+        ],
+        "qualified_VU_increment_retained": true,
+        "normal_artifacts_unchanged": true,
+        "original_game_logic_source_edits": false
+      }
+    },
+    "gow1": {
+      "result": {
+        "private_file": ".work/m5-div-model/2026-11-17/full-C47-metal01/result.json",
+        "sha256": "1572d6dd545ea1ee0e50e25c7fae8567b68efd7520abe9fa71177db3b8446408"
+      },
+      "short_qualification": {
+        "private_file": ".work/m5-div-model/2026-11-17/qualify_first-C47-metal01/result.json",
+        "sha256": "23821528fdd23f7f501ca31da622318aa1382dfe4559f4aba520ce7ff035dbb6"
+      },
+      "comparison": {
+        "private_file": ".work/m5-div-model/2026-11-17/gow1-full-comparison.json",
+        "sha256": "aebf39d2271dd57766f0b2570bf475f846fbb45465a126f31bca55a0bdc8a545"
+      },
+      "seed_version": 6,
+      "reader_writer_version": 7,
+      "run_frames": 14101,
+      "interval_frames": 14100,
+      "intermediate_loads": 0,
+      "presses": 982,
+      "axis_inputs": 5,
+      "sampled_frames": 117,
+      "exact_equal_samples_vs_C46": 0,
+      "stop": [
+        "65341",
+        "321167545908",
+        "frame limit reached"
+      ],
+      "snapshot_SHA256": "71655066b7a6c0da590572430ed26776cd3f6dd2d175d39ef26422ee8707dd6d",
+      "log_SHA256": "afeb2360ed2a6c3b29838538be9be11f8546e1d368c9f09d1007cc576122ff7d",
+      "single_M4_initialization": true,
+      "missing_EE_or_GPU_fallback": false,
+      "last_visual_check": {
+        "frame": 65280,
+        "result": "Hydra remains active in C46 and C47; different actor/camera positions. This is not a victory check of the final checkpoint65340."
+      },
+      "whole_state_equal": false,
+      "causal_attribution": "Open; the successful finite numerical oracle does not establish sole cause or PS2 correctness of the game trajectory."
+    },
+    "gow2": {
+      "control_result": {
+        "private_file": ".work/m5-div-model/2026-11-17/gow2-cold-load-C46-metal01/result.json",
+        "sha256": "e5e06c7c170e11e335421af39499aee6fcb44948a07919a71569d6874b18473d"
+      },
+      "candidate_result": {
+        "private_file": ".work/m5-div-model/2026-11-17/gow2-cold-load-C47-metal01/result.json",
+        "sha256": "0ab6d7da72868952f40e6b934b9d6f18d13e26a7a8f60d4f29504a775bdcd042"
+      },
+      "comparison": {
+        "private_file": ".work/m5-div-model/2026-11-17/gow2-cold-load-comparison.json",
+        "sha256": "0c02da1c21fc6acea83eb941504125858113b0c5afa0959842a976ceb25b9e02"
+      },
+      "frames_per_variant": 1801,
+      "original_menu_load": true,
+      "loaded_runtime_snapshot": false,
+      "normal_card_unchanged": true,
+      "private_card_unchanged_by_load": true,
+      "captures_per_variant": 6,
+      "exact_equal_RGB_captures": 0,
+      "max_RGB_channel_deltas": [
+        13,
+        72,
+        83,
+        20,
+        135,
+        115
+      ],
+      "stop_control": [
+        "1801",
+        "8855237197",
+        "frame limit reached"
+      ],
+      "stop_candidate": [
+        "1801",
+        "8855237666",
+        "frame limit reached"
+      ],
+      "single_M4_initialization_each": true,
+      "missing_VU_programs_each": 0,
+      "last_visual_check": {
+        "frame": 1800,
+        "result": "Both reach RhodesBathhouse gameplay and the R1altar prompt."
+      },
+      "equality_claim": false,
+      "live_RTC_not_frozen": true
+    }
+  }
+}

@@ -93,10 +93,10 @@ A regressão nativa exige todos os bytes e integra `scripts/check.sh --native`.
 C23 adapta os headers no staging, validando seus hashes e separando os dois
 níveis de symlinks dos builds anteriores. `DIV.S` substitui as causas I/D,
 acumula SI/SD e preserva condição e O/U. Zero sobre zero indica operação
-inválida; valor não zero sobre zero indica divisão por zero. A conversão
-binary64 → formato EE arredonda para o valor mais próximo, com empate para
-o par, conservando a faixa de expoentes existente. A VU mantém a conversão
-anterior por padrão. O layout da CPU e dos snapshots permanece o mesmo.
+inválida; valor não zero sobre zero indica divisão por zero. O resultado
+numérico usa a unidade inteira reutilizada em C47, descrita abaixo; o
+arredondamento convencional não reproduz todos os casos do console.
+A VU conserva seu helper anterior. O layout da CPU e dos snapshots permanece o mesmo.
 
 O oráculo fixa **todos os 36 resultados DIV.S** do
 [muldiv.expected publicado](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/muldiv.expected),
@@ -109,8 +109,9 @@ quatro casos em que o destino coincide com um operando.
 python3 scripts/ee_reference_smoke.py --suite fpu-div
 ```
 
-O gate exige o bloco completo e verifica também 15 conversões exatas,
-empates/sinal/carry/saturação e a separação de rounding EE/VU. Antes de C23,
+O gate exige o bloco completo e verifica também 15 conversões matemáticas
+do helper legado, com empates/sinal/carry/saturação e o default VU preservado.
+A precisão numérica vigente do EE tem o gate C47 separado. Antes de C23,
 50 células divergiam: 49 em flags e duas em valor, com sobreposição.
 Na captura adicional do PCSX2 2.8.2, o recompilador coincidiu nos flags mas
 divergiu em 52 valores; o interpretador divergiu em 76 flags e 30 valores.
@@ -125,7 +126,7 @@ objetos dependentes uma vez; execuções seguintes reutilizam o binário.
 ## Raiz quadrada EE e cache AOT
 
 C24 faz o recompilador existente emitir `fpu_sqrt`, que atualiza causas I/D,
-acumula SI e usa conversão nearest no EE. O sinal bruto do operando determina
+acumula SI e usa o resultado numérico de C47. O sinal bruto do operando determina
 I, inclusive em −0, conforme o contrato de referência. A VU mantém o caminho
 anterior. O oráculo fixa todos os 21 resultados SQRT do
 [sqrt.expected publicado](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/sqrt.expected);
@@ -153,6 +154,32 @@ Precisão exaustiva permanece aberta. A caracterização anterior de RSQRT
 encontrou duas linhas numéricas divergentes; o gate C45 abaixo trata esse
 conjunto finito sem alterar o escopo do gate SQRT.
 [Evidência C24](evidence/fpu-sqrt.json).
+
+## Resultados da unidade de divisão EE
+
+`DIV.S` e `SQRT.S` chamam os corpos inteiros `PS2Float::Div` e `Sqrt` já
+reutilizados por RSQRT em C45. Os corpos matemáticos permanecem intactos;
+as novas entradas C devolvem somente bits do resultado. Flags e VU mantêm
+contratos separados. A revisão de conteúdo participa da compilação e do
+vínculo AOT/headers, inclusive no host GS experimental.
+
+O gate C47 usa 87 linhas publicadas e 35 testemunhos individuais do yaps2,
+distribuídos na revisão fixada do ARMSX2. Extrai as colunas de console,
+excluindo expectativas IEEE/modelos: **359 casos, 380 valores e 5.808 bytes**.
+Em 21 sequências SQRT→DIV, lê também a raiz intermediária. A base diverge
+em 77 casos/81 valores; a candidata conserva todos os bytes esperados.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-divunit
+python3 scripts/emit_fpu_divunit.py --source-dir .work/fontes-divunit
+```
+
+O segundo comando confere byte a byte a extração das duas fontes com hashes
+fixados; não baixa nem executa programas remotos. São observações de terceiros
+em SCPH-90000, sob GPL; o arquivo bruto de capturas citado pelos autores não
+foi reauditado. Essa cobertura finita não comprova precisão exaustiva, FCR31,
+timing ou a causa de uma divergência de progressão em jogo.
+[Proveniência, resultados e limites C47](evidence/ee-divunit-results.json).
 
 ## Flags RSQRT EE
 

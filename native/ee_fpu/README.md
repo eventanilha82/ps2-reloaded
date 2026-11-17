@@ -2,7 +2,8 @@
 
 **Português (Brasil)** · [English](README.en.md)
 
-Integra o resultado numérico de `RSQRT.S` ao runtime PS2 Web Recomp usando
+Integra os resultados numéricos de `DIV.S`, `SQRT.S` e `RSQRT.S` ao runtime
+PS2 Web Recomp usando
 o modelo inteiro **PS2Float**, do PCSX2 Dev Team, GitHubProUser67 e
 contribuidores. A origem é a [PR #12001](https://github.com/PCSX2/pcsx2/pull/12001),
 na revisão fixada em [`third_party/pins.toml`](../../third_party/pins.toml).
@@ -10,7 +11,7 @@ na revisão fixada em [`third_party/pins.toml`](../../third_party/pins.toml).
 O bootstrap usa a CLI pronta para baixar e verificar dois arquivos abertos.
 Rust deriva uma unidade C++ conforme [`source.json`](source.json): mantém os
 corpos de raiz/divisão originais e coloca classe e auxiliares em um namespace
-interno. A única entrada C recebe dois `uint32_t` e devolve o resultado bruto.
+interno. Três entradas C recebem operandos `uint32_t` e devolvem o resultado bruto.
 As flags FCR31 continuam no helper EE; a aritmética VU permanece na base.
 
 CMake compila a unidade dentro de `ps2runtime`. A revisão de conteúdo participa
@@ -25,3 +26,6 @@ segue a licença do framework. Fontes baixadas e builds ficam nas áreas
 ignoradas; nenhum código de jogo é incluído neste componente.
 
 Contratos e validação: [testes diferenciais](../../docs/differential-testing.md).
+O [gate da unidade EE](../../docs/evidence/ee-divunit-results.json) verifica
+359 casos/380 valores contra observações publicadas de SCPH-90000. O teste
+mantém flags, comportamento VU e timing fora dessa alegação numérica.
