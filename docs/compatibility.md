@@ -12,7 +12,7 @@ identificam a entrada; não certificam compatibilidade completa.
 | Executável ARM64 | Conferido | Conferido |
 | Boot nativo | Executado | Executado |
 | Menu | New/Load funcionais | New/Load funcionais |
-| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até o save Shipwrecked Vessel, desde checkpoints (Mortal); gameplay retomado por load real | Dois encontros do Colosso e rota até a entrada de Eastern Ramparts |
+| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | Dois encontros do Colosso e rota até a entrada de Eastern Ramparts |
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais; tutorial comparado em 1×; cenas/efeitos completos abertos |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
@@ -123,6 +123,15 @@ O gate CLIP acrescenta 28 leituras VU0 publicadas e projeções VU1 nos caminhos
 AOT/rápido/exato. Os 9.280 bytes coincidem, com controles de registro e
 seleção. FCGET observa 12 bits; esse resultado não homologa estados, timing
 ou jogos completos. [Escopo VU](evidence/vu-clip.json).
+
+No replay GoW I 1× de 14.100 frames, o controle atual e C45/C46 mantêm as
+117 capturas iguais; frame final e ciclos coincidem. Diferem 33 bytes: um em FPR7 e
+32 em RAM EE. O executável histórico reproduz a vitória na Hydra; o controle
+atual ainda mostra a Hydra ativa na última captura comparada (frame 65.280). A primeira revisão
+curta testada divergente é C23, sem causa completa atribuída. A classificação
+exige referência independente; isso não comprova incapacidade de progredir
+nem autoriza reverter correções para satisfazer um roteiro antigo.
+[Estados, mídia e fronteira](evidence/gow1-precision-replay.json).
 
 Escala opt-in 1–8×: componentes passaram no Metal em todas as escalas;
 capturas de cenas após load real dos dois jogos conferidas em 2×/3× e em

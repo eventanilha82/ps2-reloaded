@@ -322,3 +322,28 @@ FCGET exposes only the lower 12 bits. This set does not certify the entire
 24-bit history, other flags/instructions, complete states, global timing,
 or game fidelity/performance. No runtime fix was needed: the base already
 passes this domain. [Identities, results and limits](../evidence/vu-clip.json).
+
+## Replays and arithmetic revisions
+
+Pin the executable, ELF, checkpoint, per-frame controls and external media.
+The SIO2 codec keeps the card address/terminator; persistent data stays in the
+external file. The same snapshot with another card therefore does not define
+the same input. A serialized-state hash does not replace media identification.
+Different format versions require proven stable regions; do not compare
+entire v6/v7 files as though their layouts were identical.
+
+The 14,100-frame GoW I replay preserves 117 images between the current runner
+and the coherent C45/C46 build; the final frame and cycle count match. There are 33 differing bytes:
+one in FPR7 and 32 in EE RAM; this is not whole-state equivalence. The retained
+historical executable reproduces its old state/images, while the current
+control ends in a different combat situation. At the 121-frame endpoint,
+the first tested differing stage is C23, the EE division change. This locates
+an investigation boundary, without deciding numerical correctness or the
+complete cause of the QTE outcome.
+
+New/formatted media did not change the historical executable or current
+control on this route. C45/C46 was tested with formatted media. The trajectory
+requires independent comparison before
+fidelity/timing acceptance or reclassification. Do not normalize images,
+clocks or game logic to make an old controller script pass.
+[Conditions, controls and limits](../evidence/gow1-precision-replay.json).

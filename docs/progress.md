@@ -41,8 +41,9 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Transferências VIF C46 | 58→0 casos divergentes em 570 observações publicadas/164.224 bytes. Mais 84 controles próprios de V4_5, estado pendente e papéis EE/VU; controles negativos detectam 4/22 falhas. Staging privado e fonte original conferidos; replays 2× preservam 57 imagens/comandos GS e regiões EE dos snapshots C45. Demais seções diferem em 11/14 bytes. Replays não exercitam preenchimento; valores sem máscara, consumo parcial, concorrência e timing abertos. [Escopo](evidence/vif-differential.json) |
 | CLIP VU | 16 programas/28 leituras FCGET publicadas em VU0 e projeções VU1 separadas. AOT/rápido/exato: 9.280 bytes iguais; controles confirmam registro e seletores. Sem mudança de runtime ou homologação de 24 bits/timing. [Escopo](evidence/vu-clip.json) |
 | Checkpoints GoW I | Replay contínuo/retomado com CPU EE, RAM, scratchpad e capturas iguais; comparação independente permanece aberta |
-| Progressão GoW I | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel, desde checkpoints; nado, rede, vigas e cinematic dos arqueiros concluídos |
-| Replay GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
+| Progressão histórica GoW I | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel, desde checkpoints; nado, rede, vigas e cinematic dos arqueiros concluídos |
+| Replay histórico GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
+| Precisão EE em GoW I | Controle atual/C45-C46: 14.100 frames, 117 capturas iguais; frame final e ciclos coincidem; 33 bytes de estado diferentes. O roteiro antigo tem outro desfecho no controle atual; primeira etapa curta divergente C23. Card novo/formatado não explica a diferença observada; referência independente pendente. [Escopo](evidence/gow1-precision-replay.json) |
 | Saves GoW I | Shipwrecked Vessel: save/sobrescrita nativos no slot 1; PCSX2 2.8.2 carregou esse save e gravou o slot 2; ambos recarregados nativamente sem snapshots; cards normais preservados |
 | Referência GoW I | PCSX2 2.8.2: rota até o convés, um baú e início da segunda Hydra observados; comparação qualitativa, sem equivalência de frames/estados; combate de referência não concluído |
 | GoW II | Dois encontros e saves reais no banho/Palácio; progressão até a entrada de Eastern Ramparts |
@@ -103,6 +104,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [resultado RSQRT/cache C45](evidence/fpu-rsqrt-runtime.json),
 [transferências VIF C46](evidence/vif-differential.json),
 [CLIP e caminhos VU](evidence/vu-clip.json),
+[precisão EE no replay GoW I](evidence/gow1-precision-replay.json),
 [resolução interna C26](evidence/internal-resolution.json),
 [agendamento do raster C28](evidence/gpu-raster-scheduling.json),
 [descritores GS C29](evidence/gpu-format-descriptors.json),

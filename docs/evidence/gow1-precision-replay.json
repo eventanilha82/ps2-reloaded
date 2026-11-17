@@ -1,0 +1,461 @@
+{
+  "schema": 1,
+  "date": "2026-11-17",
+  "kind": "Normal-runtime GoW I precision/state replay and retained-version characterization",
+  "game": "gow1",
+  "boot_id": "SCUS_973.99",
+  "platform": "macOS ARM64 / Apple M4",
+  "runtime": "PS2 Web Recomp -> wgpu -> Metal, normal renderer,1x; not experimental PCSX2 GS host",
+  "product_code_changed": false,
+  "goal_M5_M7_complete": false,
+  "inputs": {
+    "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "ISO_SHA256_fully_rechecked": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "commercial_inputs_readonly": true,
+    "seed_sha256": "95bbfb789d20324aafc719c7065a14fc1bb580d85fd08ea2a4361a2c21ce1ead",
+    "seed_machine_version": 6,
+    "current_reader_writer_version": 7,
+    "explicit_v6_compatibility_path": true,
+    "control_canonical_sha256": "c6ef556a146c900a29e69f1d13202f0cbb75703d7b23c5af5d1119ea36058a74",
+    "press_events": 982,
+    "axis_events": 5,
+    "intermediate_loads": 0,
+    "original_generated_source_files": 139,
+    "current_normal_and_C46_generated_sources_byte_identical": true
+  },
+  "full_runs": [
+    {
+      "variant": "current-normal",
+      "card_initial_media": "formatted-copy",
+      "source_runner_sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+      "executed_copy_sha256": "f0c498794c3cd54d5dc084a8fb190290fb97235eb8d00d3e53e0d41bb80f23ba",
+      "saved_state_version": 7,
+      "loaded_frame": 51240,
+      "saved_frame": 65340,
+      "stop_frame": 65341,
+      "stop_cycles": 321167545630,
+      "stop_reason": "frame limit reached",
+      "requested_run_frames": 14101,
+      "frame_interval": 14100,
+      "window": false,
+      "scale": 1,
+      "Metal_single_M4_init": true,
+      "fallback_or_missing_EE_code": false,
+      "capture_count": 117,
+      "capture_manifest_sha256": "3d4303a01dd647f5639c5360cc6ff01a9f07f2dadc6b11b4b845cb1c2611ed0c",
+      "snapshot_sha256": "179481e737da4a4e95c68eac379fefbdf698492ffdfc87221ad1127bb04562fa",
+      "snapshot_bytes": 46233178,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "private_card_unchanged": true,
+      "normal_card_unchanged": true,
+      "log_sha256": "56931500d766523260016b5793b80362e2c36a1b6c2e0aa3712b1c3cb5e299b8",
+      "private_result": ".work/m5-game-state-precision/2026-11-17/full-normal-metal01/result.json",
+      "result_sha256": "1546e2ef9a093d1e0dfb89bd178d6ea4e295f412bb1fa1b5fb216bcaab985039"
+    },
+    {
+      "variant": "C45-C46-coherent",
+      "card_initial_media": "formatted-copy",
+      "source_runner_sha256": "4ccae6252e60217c4e9806267611b11591639c08f0c04c2941afac34c556fab7",
+      "executed_copy_sha256": "a07ea9613123053d73419333b2cd6ca7b4e221eae670aaaa59e80047ca6c213a",
+      "saved_state_version": 7,
+      "loaded_frame": 51240,
+      "saved_frame": 65340,
+      "stop_frame": 65341,
+      "stop_cycles": 321167545630,
+      "stop_reason": "frame limit reached",
+      "requested_run_frames": 14101,
+      "frame_interval": 14100,
+      "window": false,
+      "scale": 1,
+      "Metal_single_M4_init": true,
+      "fallback_or_missing_EE_code": false,
+      "capture_count": 117,
+      "capture_manifest_sha256": "3d4303a01dd647f5639c5360cc6ff01a9f07f2dadc6b11b4b845cb1c2611ed0c",
+      "snapshot_sha256": "94a7e6f0fe79d4eda14d00122fe9fbf9d01fbb7bbef6b01d627430c7c4d3a83b",
+      "snapshot_bytes": 46233178,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "private_card_unchanged": true,
+      "normal_card_unchanged": true,
+      "log_sha256": "a2353eec67a160c83eeef06a06d1d17657f80247300e1028463b2d46de4b2206",
+      "private_result": ".work/m5-game-state-precision/2026-11-17/full-C46-metal01/result.json",
+      "result_sha256": "2776e59d708659df2a8a31808171d85c8d9e49e6ab07b9dafde8b693c96b3667"
+    },
+    {
+      "variant": "retained-historical",
+      "card_initial_media": "initially-absent",
+      "source_runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+      "executed_copy_sha256": "0e54d01ae2397b8437272136d132e52d7ee97e36c66c0b513296fe07e23939c0",
+      "saved_state_version": 6,
+      "loaded_frame": 51240,
+      "saved_frame": 65340,
+      "stop_frame": 65341,
+      "stop_cycles": 321167546136,
+      "stop_reason": "frame limit reached",
+      "requested_run_frames": 14101,
+      "frame_interval": 14100,
+      "window": false,
+      "scale": 1,
+      "Metal_single_M4_init": true,
+      "fallback_or_missing_EE_code": false,
+      "capture_count": 117,
+      "capture_manifest_sha256": "5a0a5a64502920b196063e7b91c5154ad82069e578b2c9c1a24897d79161cb6e",
+      "snapshot_sha256": "78924f5adfae1c16997a35d4674e643e6613c329ac5b7f4b2595e819269574b0",
+      "snapshot_bytes": 46233170,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "private_card_unchanged": true,
+      "normal_card_unchanged": true,
+      "log_sha256": "c0fb36e6ae21a76ddef3c09d613dcedb2d31d7469753dd08d7344dd061240f1b",
+      "private_result": ".work/m5-game-state-precision/2026-11-17/full-historical-empty-metal01/result.json",
+      "result_sha256": "100f7530d701e5f5551cfa7453b045ce253e4c0a304246bf7bfd3c2b49fec95b"
+    },
+    {
+      "variant": "retained-historical",
+      "card_initial_media": "formatted-copy",
+      "source_runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+      "executed_copy_sha256": "0e54d01ae2397b8437272136d132e52d7ee97e36c66c0b513296fe07e23939c0",
+      "saved_state_version": 6,
+      "loaded_frame": 51240,
+      "saved_frame": 65340,
+      "stop_frame": 65341,
+      "stop_cycles": 321167546136,
+      "stop_reason": "frame limit reached",
+      "requested_run_frames": 14101,
+      "frame_interval": 14100,
+      "window": false,
+      "scale": 1,
+      "Metal_single_M4_init": true,
+      "fallback_or_missing_EE_code": false,
+      "capture_count": 117,
+      "capture_manifest_sha256": "5a0a5a64502920b196063e7b91c5154ad82069e578b2c9c1a24897d79161cb6e",
+      "snapshot_sha256": "78924f5adfae1c16997a35d4674e643e6613c329ac5b7f4b2595e819269574b0",
+      "snapshot_bytes": 46233170,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "private_card_unchanged": true,
+      "normal_card_unchanged": true,
+      "log_sha256": "323a8a34f27502b92a6fd20e33b59f42d739a031e58118ede8dc2f95a3647f23",
+      "private_result": ".work/m5-game-state-precision/2026-11-17/full-historical-formatted-metal01/result.json",
+      "result_sha256": "22e8308f6fdff8c234d419399fad6455af295eb1550154df50d672e290d88739"
+    },
+    {
+      "variant": "current-normal",
+      "card_initial_media": "initially-absent",
+      "source_runner_sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+      "executed_copy_sha256": "f0c498794c3cd54d5dc084a8fb190290fb97235eb8d00d3e53e0d41bb80f23ba",
+      "saved_state_version": 7,
+      "loaded_frame": 51240,
+      "saved_frame": 65340,
+      "stop_frame": 65341,
+      "stop_cycles": 321167545630,
+      "stop_reason": "frame limit reached",
+      "requested_run_frames": 14101,
+      "frame_interval": 14100,
+      "window": false,
+      "scale": 1,
+      "Metal_single_M4_init": true,
+      "fallback_or_missing_EE_code": false,
+      "capture_count": 117,
+      "capture_manifest_sha256": "3d4303a01dd647f5639c5360cc6ff01a9f07f2dadc6b11b4b845cb1c2611ed0c",
+      "snapshot_sha256": "179481e737da4a4e95c68eac379fefbdf698492ffdfc87221ad1127bb04562fa",
+      "snapshot_bytes": 46233178,
+      "exit_code": 0,
+      "timed_out": false,
+      "reaped": true,
+      "private_card_unchanged": true,
+      "normal_card_unchanged": true,
+      "log_sha256": "e252e00825fa49529151a9ad8314b3568ca7be0adb209dd888ffd9401d32b041",
+      "private_result": ".work/m5-game-state-precision/2026-11-17/full-normal-empty-metal01/result.json",
+      "result_sha256": "23aa4a806969e2aa6d4905485b86980d07518123526d953022d451e0af5b8f5c"
+    }
+  ],
+  "current_normal_vs_C45_C46": {
+    "sampled_images_compared": 117,
+    "sampled_images_identical": 117,
+    "maximum_channel_delta": 0,
+    "stop_frame_and_cycles_equal": true,
+    "whole_serialized_state_equal": false,
+    "state_comparison": {
+      "left_sha256": "179481e737da4a4e95c68eac379fefbdf698492ffdfc87221ad1127bb04562fa",
+      "right_sha256": "94a7e6f0fe79d4eda14d00122fe9fbf9d01fbb7bbef6b01d627430c7c4d3a83b",
+      "left_bytes": 46233178,
+      "right_bytes": 46233178,
+      "left_version": 7,
+      "right_version": 7,
+      "region_difference_bytes": {
+        "EE_CPU": 1,
+        "EE_RAM": 32,
+        "EE_scratchpad": 0,
+        "clock_frame_prefix": 0
+      },
+      "region_hashes": {
+        "EE_CPU": {
+          "left": "27035c9c32d40fc7b159bae37b06453f6e53bd3289cb007610c80efe623768b0",
+          "right": "789a32f72b067e97d6d141d7c6f00d953976954851ae9b29f9ccb92f3bb73d87"
+        },
+        "EE_RAM": {
+          "left": "ee19d52772141bb598f7c0941fd3444d5c707a4b6760b59f566c402c8d1e3dc5",
+          "right": "21b081346211706c36b7524d34a9349ea050204f8055a70f30bcedb2eacbaf4f"
+        },
+        "EE_scratchpad": {
+          "left": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+          "right": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b"
+        },
+        "clock_frame_prefix": {
+          "left": "19d09b3642ae69fe2d7362709e1b09e6ec8cfcaa84c5f9003dbba3b672e1fa96",
+          "right": "19d09b3642ae69fe2d7362709e1b09e6ec8cfcaa84c5f9003dbba3b672e1fa96"
+        }
+      },
+      "all_differing_bytes": 33,
+      "all_bytes_equal": false,
+      "remaining_serialized_sections_difference_bytes": 0
+    },
+    "CPU_difference_fields": [
+      {
+        "CPU_byte_offset": 588,
+        "field": "FPR[7]",
+        "byte_in_field": 0
+      }
+    ],
+    "guest_RAM_differing_bytes": 32,
+    "scope": "FPR7 low byte and32 guest RAM bytes differ; no padding-only claim. Zero other serialized byte differences is not complete runtime/PS2 equivalence. No GS-command trace collected in this normal-renderer test."
+  },
+  "card_media_controls": {
+    "historical_empty_vs_formatted_entire_snapshot_and117images_equal": true,
+    "current_normal_empty_vs_formatted_entire_snapshot_and117images_equal": true,
+    "codec": "Current SIO2 snapshot serializes card address/term, not external media present/data/dirty/quiet/path. Persistent cards are separate inputs.",
+    "normal_card_initial_copy_SHA256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+    "candidate_empty_card_executed": false,
+    "scope": "External media is a required control; no effect was observed for these two runners and this route. Not a general media-independence guarantee."
+  },
+  "historical_reference": {
+    "source": "gow1-second-hydra.json",
+    "exact_retained_executable_SHA256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+    "original_entire_v6_snapshot_reproduced": true,
+    "all_original117_images_reproduced": true,
+    "original_cycles_reproduced": true,
+    "original_defeat_visual_state_reproduced": true,
+    "current_control_and_C46_final_capture_has_Hydra_alive": true,
+    "historical_vs_current_sampled_images_equal": 0,
+    "compared_images": 117,
+    "maximum_channel_delta": 252,
+    "historical_vs_current_comparison": {
+      "left_sha256": "78924f5adfae1c16997a35d4674e643e6613c329ac5b7f4b2595e819269574b0",
+      "right_sha256": "179481e737da4a4e95c68eac379fefbdf698492ffdfc87221ad1127bb04562fa",
+      "left_bytes": 46233170,
+      "right_bytes": 46233178,
+      "left_version": 6,
+      "right_version": 7,
+      "region_difference_bytes": {
+        "EE_CPU": 226,
+        "EE_RAM": 857428,
+        "EE_scratchpad": 0,
+        "clock_frame_prefix": 4
+      },
+      "region_hashes": {
+        "EE_CPU": {
+          "left": "72a14f858cb7cb5c240edee0e33c237643821cbb1e17933646557d1a6f837304",
+          "right": "27035c9c32d40fc7b159bae37b06453f6e53bd3289cb007610c80efe623768b0"
+        },
+        "EE_RAM": {
+          "left": "479299a889f8daef0116cc1df8c333e167ac8e9f2300f51cfbf012857744dabb",
+          "right": "ee19d52772141bb598f7c0941fd3444d5c707a4b6760b59f566c402c8d1e3dc5"
+        },
+        "EE_scratchpad": {
+          "left": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b",
+          "right": "d3458bb5bfdd4d95e01fb9eba37ce745e1ddd8e4fb76dbdd606a0445f7b0c34b"
+        },
+        "clock_frame_prefix": {
+          "left": "9b6d10e6552fc6bcb5f5b4f5be0c40609ad8d6e0003c311a2b5a073fd0e036de",
+          "right": "19d09b3642ae69fe2d7362709e1b09e6ec8cfcaa84c5f9003dbba3b672e1fa96"
+        }
+      },
+      "whole_file_comparison_valid": false,
+      "reason": "Different6/7 schemas; compare only unchanged CPU/RAM/scratch/clock prefix."
+    },
+    "whole6_vs7_file_byte_comparison_used": false,
+    "scope": "The original proof remains reproducible on its identified binary. Current-control divergence predates C45/C46; it is not yet classified as a regression or a corrected old behavior. Final captures were inspected; frame-limit exit alone was not treated as boss victory.",
+    "last_inspected_capture_frame": 65280,
+    "current_boss_victory_at_final_checkpoint_verified": false,
+    "frame_limit_exit_is_boss_victory_evidence": false
+  },
+  "short_retained_stage_controls": [
+    {
+      "stage": "historical",
+      "source_runner_sha256": "1ca318d6251115eb5f4ddfdd52c3b719a499471d2b66ce6bbb71d6f14b816f86",
+      "run_frames": 121,
+      "saved_frame": 51360,
+      "stop_frame": 51361,
+      "stop_cycles": 252452993559,
+      "state_version": 6,
+      "snapshot_sha256": "b951051638f4e8247b2a353b9e3e6ca880f285ec43d7f3c5be91e396c58889b2",
+      "first_image_equals_historical": true,
+      "result_sha256": "851f761b127cd674112fed6829d9199d4963525a16626bf979495f7a2c179d60"
+    },
+    {
+      "stage": "C21",
+      "source_runner_sha256": "285d3a0272fbaa06b60afe16a8470c8ca35d977be03c458fd40567e81f4b21dc",
+      "run_frames": 121,
+      "saved_frame": 51360,
+      "stop_frame": 51361,
+      "stop_cycles": 252452993559,
+      "state_version": 6,
+      "snapshot_sha256": "b951051638f4e8247b2a353b9e3e6ca880f285ec43d7f3c5be91e396c58889b2",
+      "first_image_equals_historical": true,
+      "result_sha256": "e314d1c235decd95b00c34edb5f738011a6b15488888bd01651fb336498d79cd"
+    },
+    {
+      "stage": "C22",
+      "source_runner_sha256": "c6799c5fb0e04c33701b69edd951a2181da8c18e7a6a5052bb382fa56e556fc2",
+      "run_frames": 121,
+      "saved_frame": 51360,
+      "stop_frame": 51361,
+      "stop_cycles": 252452993559,
+      "state_version": 6,
+      "snapshot_sha256": "b951051638f4e8247b2a353b9e3e6ca880f285ec43d7f3c5be91e396c58889b2",
+      "first_image_equals_historical": true,
+      "result_sha256": "0ae2fcc1382b0e5b369d3016f9299207d7acf929443b1e75a13aacf0a8c85acb"
+    },
+    {
+      "stage": "C23",
+      "source_runner_sha256": "d9dfb235509aa874e9c3b0c763644eef2bb7fbb40a9c1c30eb3ae9f009538031",
+      "run_frames": 121,
+      "saved_frame": 51360,
+      "stop_frame": 51361,
+      "stop_cycles": 252452993648,
+      "state_version": 6,
+      "snapshot_sha256": "1c736bd4d6d66a777f1a37e43ea22bf018db22ae546f8aa6c6a4cbc716145095",
+      "first_image_equals_historical": false,
+      "result_sha256": "a98c3f4f53ceab67f66af4a086a90cab85384a9381fd57e6ca97f12a6d286cda"
+    },
+    {
+      "stage": "C24",
+      "source_runner_sha256": "2c7671132bd3960328afa34030c27ffc6694c765bc4fba01bec791e85632bd08",
+      "run_frames": 121,
+      "saved_frame": 51360,
+      "stop_frame": 51361,
+      "stop_cycles": 252452993621,
+      "state_version": 6,
+      "snapshot_sha256": "dd2232dab89ffadfb5799a59efea77a9ff45c6d16ed665b961fecf68a8af1833",
+      "first_image_equals_historical": false,
+      "result_sha256": "1a19b9223cf40f5bd340d272bbe485f658caeb54dca6e549305158bd782e56ac"
+    },
+    {
+      "stage": "C25",
+      "source_runner_sha256": "c38207dd9e968912a00730a7918d83184ffc689d296c7d4ee1f2d70ecc17a6ae",
+      "run_frames": 121,
+      "saved_frame": 51360,
+      "stop_frame": 51361,
+      "stop_cycles": 252452993621,
+      "state_version": 6,
+      "snapshot_sha256": "dd2232dab89ffadfb5799a59efea77a9ff45c6d16ed665b961fecf68a8af1833",
+      "first_image_equals_historical": false,
+      "result_sha256": "aeca19536ee2cf31ef437a936314b9a4676a8629c5c013f8ed7cf81dd6429da4"
+    },
+    {
+      "stage": "normal",
+      "source_runner_sha256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+      "run_frames": 121,
+      "saved_frame": 51360,
+      "stop_frame": 51361,
+      "stop_cycles": 252452993621,
+      "state_version": 7,
+      "snapshot_sha256": "5de1593e6fa46b393bb07af4e70e83625b46de5b20975bdd2e0e6c0890a8dbf0",
+      "first_image_equals_historical": false,
+      "result_sha256": "0f41d660e23a9003690e7777b19eced9f7d12e4feae93747b616df15711b863f"
+    }
+  ],
+  "stage_control_conclusion": "At the observed121-frame endpoint, C21/C22 match the historical whole v6 state/image. The first tested stage that differs is C23 (EE division). C24/C25 agree with each other. This does not establish the first divergent frame, complete causality of the14,100-frame outcome, or that the hardware-observation-backed DIV/SQRT corrections are wrong.",
+  "qualification": {
+    "shared_current_system_source_SHA256": "46d48944a946df2901fa81677958229d270e6fe487e22439ea71acc59ca3e0f8",
+    "shared_CPU_header_SHA256": "396bc1878b47e0d059ac4fb86c1f809e17d75eeee6599dbf5369ccfc6b66fe63",
+    "shared_VIF_serializer_SHA256": "ebef0dec9857b6974d0e2fd9cc0101b79bec420439edcde578dda3a1daaca3e1",
+    "compiled_native_layout": {
+      "layout": {
+        "cpu_bytes": 1440,
+        "ram_bytes": 33554432,
+        "scratchpad_bytes": 16384,
+        "FPR_offset_in_CPU": 560,
+        "FCR31_offset_in_CPU": 692,
+        "VU0_offset_in_CPU": 704
+      },
+      "probe_sha256": "f3022a5d929afb6ac787e6c9ddf01cb7d88e8f4837010fe949952c656b0698f1",
+      "CPU_header_sha256": "396bc1878b47e0d059ac4fb86c1f809e17d75eeee6599dbf5369ccfc6b66fe63"
+    },
+    "C46_AOT_archive_and13_headers_binding_verified": true,
+    "historical_intermediate_executables_match_public_recorded_hashes": true,
+    "old_compile_archives_available": false,
+    "supervisor_startup_metadata_failure_injection": {
+      "injected_metadata_error": true,
+      "owned_child_pid": 37212,
+      "pgid": 37212,
+      "exit_code": -2,
+      "reaped": true,
+      "group_absent": true,
+      "controller_sha256": "5d663888f8a46b3bfd7c073edd62c6384eaf14887342a5bc1a22ef92e7882df2",
+      "scope": "Real native runner, isolated synthetic failure of startup metadata write. No game progression or image/timing claim."
+    },
+    "private_spawn_guard_shared": {
+      "all_four_controllers_have_identical_protected_spawn_block": true,
+      "controllers": [
+        "run.py",
+        "run_conditions.py",
+        "run_formatted_conditions.py",
+        "run_intermediate.py"
+      ],
+      "block_sha256": "aa06f55383b3604aa0732228d224ff06615d7688e770c502127a9f217996e873",
+      "negative_test": "metadata-failure-result.json"
+    },
+    "invalid_GPU_samples_retained": {
+      "count": 2,
+      "reason": "Restricted execution reported no adapter and used software rendering; both runs rejected for Metal comparison. Qualified reruns confirmed one M4 GPU initialization.",
+      "exit_zero_did_not_override_rejection": true
+    },
+    "independent_review": "m5_fcr_review final factual and PT/EN review: no P1/P2 pending; historical progression and final-frame/cycle wording clarified."
+  },
+  "next_required": [
+    "Independent PS2/reference comparison of the DIV/SQRT-dependent trajectory before judging historical outcome differences",
+    "Revalidate progression with current numerical semantics; do not normalize images or alter clocks/game logic to pass a historical controller script",
+    "Continue per-game state/timing/campaign/AV-sync acceptance;2x performance candidate still awaits fresh owner readiness"
+  ],
+  "not_proven": [
+    "Complete PS2/game state equivalence",
+    "Independent timing or arithmetic accuracy beyond existing finite oracles",
+    "Current-runner second Hydra victory or full campaign",
+    "Audio listening/AV sync or window/FPS/2x/4K acceptance",
+    "Windows/Linux execution"
+  ],
+  "publication": "Only identities, aggregate differences and method; no commercial inputs, game-generated source, raw states, cards, captures or logs.",
+  "verification": {
+    "normal_check": "scripts/check.sh",
+    "normal_check_passed": true,
+    "normal_check_log_sha256": "09613049502ae526732d66f45595cae988686fc0098e5cf0b82d83a6d85bd9c7",
+    "Python_tests": 40,
+    "publication_files": 324,
+    "product_source_unchanged": true,
+    "new_full_native_check_repeated": false,
+    "reason": "Documentation/evidence-only increment; five full native game replays and short controls are the relevant additional runtime checks. Native framework source/test suite is unchanged from privatePR60.",
+    "SDK_template_baseline_candidate_output_identical": true,
+    "SDK_template_errors": 6,
+    "SDK_template_warnings": 2,
+    "SDK_template_waivers": 0,
+    "SDK_template_log_sha256": "f3079aa442189f235ef3ed23e006eb663a3621d23436b7637e63bd950a583119",
+    "SDK_template_conformance_claimed": false
+  },
+  "preservation": {
+    "normal_runners_archives_receipts_cards_unchanged": 8,
+    "normal_generated_sources_unchanged": 298,
+    "wgpu_libraries_unchanged": 2,
+    "prepared_2x_candidate_launched": false,
+    "upstream_VIF_original_and_tracked_diff_empty": true,
+    "integrity_record_sha256": "8d6549da28d4959ace3b5db06d69ef60a9f4f6ba87a18072c3b63470879033f8",
+    "task_process_audit_recorded_PIDs_or_groups": 28,
+    "live_owned_processes": 0
+  }
+}

@@ -12,7 +12,7 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New/Load work | New/Load work |
-| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel save, from checkpoints (Mortal); gameplay resumed through real menu load | Two Colossus encounters and route to Eastern Ramparts entrance |
+| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters and route to Eastern Ramparts entrance |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
@@ -122,6 +122,15 @@ The CLIP gate adds 28 published VU0 reads and VU1 AOT/fast/exact projections.
 All 9,280 bytes match, with registration/selection controls. FCGET observes
 12 bits; this does not accept complete states, timing or games.
 [VU scope](../evidence/vu-clip.json).
+
+In the 14,100-frame GoW I 1× replay, the current control and C45/C46 retain
+117 equal captures, with matching final frame and cycle count. They differ in 33 bytes: one in FPR7
+and 32 in EE RAM. The historical executable reproduces Hydra victory; the
+current control still shows the Hydra active in the last compared capture (frame 65,280). The
+first tested differing short revision is C23, without complete causality
+assigned. Classification requires an independent reference; this does not
+prove inability to progress or justify reverting corrections to satisfy an
+old controller script. [States, media and frontier](../evidence/gow1-precision-replay.json).
 
 Opt-in 1–8× scaling: components passed on Metal at every scale; real-load
 scene captures of both games checked at 2×/3× and 4096×3584 at 8×.
