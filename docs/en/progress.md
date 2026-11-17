@@ -17,6 +17,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | GS + wgpu device | 14,431 cases/33,220,622 checks without failures at 1×/2×/4×; C40 short-line AA1 grid at 2×. Strict controls retain 18 HW/SW point and 166,782 Metal-clear differences |
 | GS/wgpu resources | Bounded sampler cache and GS pool reuse for RT/DS feedback. Extended gate: 33,223,222 checks without failures; mipmaps and dirty reuse with pending commands. Both games retain 57 2× captures and commands; focused evaluation indicates improvement, without fluency/audio acceptance |
 | Metal commands — private proof | wgpu coalescing reduces 51,001→2,402 buffers in the measured segment. Time −8.2% against the lazy-allocation prototype: a 600-frame headless interval, two samples per variant. 57 captures/commands preserved; default-library adoption and FPS/audio acceptance remain separate |
+| VU AOT coverage — private proof | The existing compiler adds 18 GoW II programs: 7,985→0 missing-program dispatch calls in the replay. A 42 MB serialized snapshot, seven resumed images and 27 boot-replay images are preserved. Mean cost −41.1% in a 600-frame headless 2× interval, two samples per version with run-to-run variation. Current build, complete fidelity and FPS/audio acceptance remain separate |
 | GS + wgpu AOT | GoW II loads Rhodes Bathhouse through the existing SDL/audio host. Current 2× evaluation: owner's best version so far, still with stutter/audio flaws; 21 underruns over 4,500 frames and focus in all 78 samples. No sustained acceptance. Native GS/Metal at 2× was accepted in the segment; integration remains experimental |
 | Apple depth C37 | PCSX2 Metal workaround ported to GLSL before AA1, selected by adapter identity |
 | Integer loads C38 | Per-axis lower saturation and zero at the upper extent, matching observed Metal behavior. GoW I at 2×: maximum delta drops from 62 to 1 across three compared frames; GoW II retains its three previous frames. GS inputs agree; headless does not certify FPS/audio |
@@ -53,7 +54,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
 | CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
-| Next closure | Evaluate Metal coalescing at 2× with focus and audio; measure remaining costs before library adoption or advancing to 4× |
+| Next closure | Evaluate Metal coalescing and VU AOT coverage at 2× with focus and audio; integrate the candidate only after acceptance, before new 4× measurements |
 
 ## Current contracts
 
@@ -81,6 +82,7 @@ Host AOT build and integrity: [C42](../evidence/gs-wgpu-aot-build.json).
 Target-size history and restore: [C44](../evidence/gs-target-history.json).
 Metal reference and cache reconstruction: [controls and limits](../evidence/gs-state-reference.json).
 Resource reuse and Metal coalescing proof: [contract and evidence](../evidence/gs-resource-reuse.json).
+VU AOT coverage and cost with the same renderer: [controls and limits](../evidence/vu-aot-coverage.json).
 
 [Per-game matrix](compatibility.md) · [M0–M7 plan](master-plan.md) ·
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).
