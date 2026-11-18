@@ -6,6 +6,7 @@ fn cli_contract() {
         ("help.txt", &["--help"]),
         ("inspect.txt", &["inspect", "--help"]),
         ("build.txt", &["build", "--help"]),
+        ("build-gs.txt", &["build-gs", "--help"]),
         ("run.txt", &["run", "--help"]),
         ("verify.txt", &["verify", "--help"]),
         ("compile-vu.txt", &["compile-vu", "--help"]),

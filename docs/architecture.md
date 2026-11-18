@@ -92,13 +92,10 @@ ARM64 preserva o trabalho de CPU; o GS atual rasteriza primitivas em compute
 shaders. Metal compila esses shaders para a GPU, mas isso não transforma o
 algoritmo em rasterização pelas unidades dedicadas da GPU.
 
-A prioridade é avaliar o reaproveitamento do GS por hardware do PCSX2 antes
-de investir mais em otimizações pontuais do compute. A implementação vigente
-continua PS2 Web Recomp → wgpu → Metal; a alternativa está integrada apenas
-no protótipo privado de GoW I/II, sem promoção ao caminho normal.
-Em 15/11/2026, o proprietário priorizou essa prova, preservando EE/VU AOT.
-A decisão de 17/11/2026 prioriza estabilizar o GS/Metal no macOS com o host
-de janela/áudio existente. Rust seleciona o backend pelo alvo; builders
+A prioridade é estabilizar o GS/Metal do PCSX2 no macOS, preservando EE/VU
+AOT e o host de janela/áudio PS2 Web. O caminho padrão continua PS2 Web
+Recomp → wgpu → Metal; o GS por hardware tem fluxo opt-in reproduzível na CLI.
+Rust seleciona o backend pelo alvo; builders
 Vulkan/Linux e Direct3D 12/Windows ainda não estão implementados. O build
 Metal experimental usa três bibliotecas GPU originais fixadas do PCSX2
 instalado. Adoção exige aceite dos dois jogos, áudio e transições de janela.
@@ -136,12 +133,21 @@ original. [Fronteira C41](rendering.md#sessão-gs-e-snapshots-aot).
 
 C42 torna o host experimental compilável por Rust/CMake: importa o AOT já
 existente e o grafo exportado do GS, prepara adaptações no consumidor da fila
-e reutiliza runtime, janela e áudio PS2 Web. `runtime/HostGPU` possui os
-handles do device/superfície; `RuntimeBridge` possui a sessão e encerra o GS
+e reutiliza runtime, janela e áudio PS2 Web. No caminho wgpu, `runtime/HostGPU`
+possui os handles de device/superfície; o device Metal original conserva a
+apresentação Metal. `RuntimeBridge` possui a sessão e encerra o GS
 na thread proprietária antes do host SDL. Os serviços de teste não são
 vinculados ao runner. Inputs, headers e bibliotecas são verificados antes e
 depois do build; o cache separado não substitui o runner/receipt normal.
 [Build e fronteiras de escrita](development.md#build-experimental-do-runner-gs).
+
+A CLI expõe `build-gs` e `run/verify --native-gs` para esse caminho opt-in.
+`gs_runtime.rs` registra artefatos por hash e publica o recibo depois de
+copiar/verificar executável, ELF, origem e shaders. O diretório verificado
+chega ao host por `PS2_GS_RESOURCES`; o cache de compilação não fornece
+recursos ao processo lançado. O runner vinculado é independente de refreshes
+AOT posteriores. Cards conservam a identidade por ELF; dependências
+externas e adoção como padrão ainda têm gates próprios.
 
 Os shaders Vulkan do GS mantêm seus cálculos. A adaptação explicita varyings,
 separa textura/sampler, remapeia constantes e ajusta as convenções de viewport.

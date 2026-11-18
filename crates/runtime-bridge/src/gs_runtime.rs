@@ -1,0 +1,353 @@
+//! Register a native GS build without replacing the ordinary AOT receipt.
+use crate::{
+    ContextPaths, RUNTIME_REV, Receipt, SDK_REV, gs_backend::Backend, gs_runner, gs_source, sha256,
+};
+use anyhow::{Context, Result, ensure};
+use rea_launcher::{fsx, identify};
+use serde::{Deserialize, Serialize};
+use std::{
+    collections::BTreeMap,
+    fs,
+    path::{Path, PathBuf},
+    sync::atomic::{AtomicBool, Ordering},
+};
+
+#[derive(Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct NativeBuild {
+    pub format: u32,
+    pub backend: Backend,
+    pub build: Receipt,
+    pub origin_sha256: String,
+}
+
+// The complete builder origin is copied verbatim. Only these fields are
+// required at launch; toolchains and static archives are build dependencies.
+#[derive(Deserialize)]
+struct Origin {
+    format: u32,
+    game_id: String,
+    backend: Backend,
+    host_os: String,
+    host_arch: String,
+    runtime_rev: String,
+    sdk_rev: String,
+    runner_sha256: String,
+    iso_sha256: String,
+    elf_sha256: String,
+    normal_receipt_sha256: String,
+    resource_directory: PathBuf,
+    metal_resource_files: BTreeMap<String, String>,
+    linked_library_sha256: BTreeMap<String, String>,
+    snapshot_format: u32,
+}
+
+fn receipt_path(ctx: &ContextPaths, id: &str) -> Result<PathBuf> {
+    Ok(ctx.receipt_path(id)?.with_file_name("build-gs.json"))
+}
+
+fn artifact_dir(ctx: &ContextPaths, hash: &str) -> Result<PathBuf> {
+    ensure!(
+        hash.len() == 64
+            && hash
+                .bytes()
+                .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c)),
+        "Invalid GS artifact identity"
+    );
+    Ok(ctx.state.join("native-gs/artifacts").join(hash))
+}
+
+fn private_file(path: &Path) -> Result<()> {
+    gs_source::private_mutable_file(path)?;
+    ensure!(
+        path.is_file(),
+        "Missing native GS artifact: {}",
+        path.display()
+    );
+    Ok(())
+}
+
+fn validate_origin(origin: &Origin, build: &NativeBuild) -> Result<()> {
+    ensure!(
+        origin.format == 1
+            && build.format == 1
+            && origin.game_id == build.build.game_id
+            && origin.backend == build.backend
+            && origin.backend == Backend::native_for(std::env::consts::OS)?
+            && origin.host_os == build.build.host_os
+            && origin.host_arch == build.build.host_arch
+            && origin.runtime_rev == RUNTIME_REV
+            && origin.sdk_rev == SDK_REV
+            && origin.runner_sha256 == build.build.executable_sha256
+            && origin.iso_sha256 == build.build.iso_sha256
+            && origin.elf_sha256 == build.build.elf_sha256,
+        "Native GS origin differs from its build receipt"
+    );
+    // Other target policies exist, but their builders and resource contracts
+    // are not implemented. Refuse rather than execute another backend.
+    build
+        .backend
+        .require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    ensure!(
+        build.backend == Backend::Metal && origin.snapshot_format == 12,
+        "Unsupported native GS resource/state contract"
+    );
+    crate::gs_metal::verify_inventory(&origin.metal_resource_files)?;
+    ensure!(
+        !origin.linked_library_sha256.is_empty(),
+        "Missing GS dependency inventory"
+    );
+    Ok(())
+}
+
+fn verify_artifact(ctx: &ContextPaths, build: &NativeBuild) -> Result<Origin> {
+    let directory = artifact_dir(ctx, &build.origin_sha256)?;
+    ensure!(
+        build.build.runner == directory.join("ps2run")
+            && build.build.elf == directory.join("boot.elf"),
+        "Native GS executable/ELF are outside their registered artifact"
+    );
+    // Check existing directories without creating anything during verification.
+    for path in [
+        ctx.state.join("native-gs"),
+        ctx.state.join("native-gs/artifacts"),
+        directory.clone(),
+        directory.join("resources"),
+    ] {
+        let metadata = fs::symlink_metadata(&path)?;
+        ensure!(
+            metadata.is_dir() && !metadata.is_symlink(),
+            "Native GS directory is not private"
+        );
+    }
+    let origin_path = directory.join("origin.json");
+    for path in [&origin_path, &build.build.runner, &build.build.elf] {
+        private_file(path)?;
+    }
+    ensure!(
+        sha256(&origin_path)? == build.origin_sha256,
+        "Native GS origin hash changed"
+    );
+    let origin: Origin = serde_json::from_slice(&fs::read(&origin_path)?)?;
+    validate_origin(&origin, build)?;
+    for (name, expected) in &origin.metal_resource_files {
+        let file = directory.join("resources").join(name);
+        private_file(&file)?;
+        ensure!(
+            sha256(&file)? == *expected,
+            "Native GS resource changed: {name}"
+        );
+    }
+    // SDK .tbd files are linker stubs. The external dylibs remain required on
+    // this development host; distribution bundling is a separate M7 gate.
+    for (name, expected) in &origin.linked_library_sha256 {
+        let file = Path::new(name);
+        ensure!(file.is_absolute(), "GS library path must be absolute");
+        if file
+            .extension()
+            .is_some_and(|extension| extension == "dylib")
+        {
+            ensure!(
+                sha256(file)? == *expected,
+                "Native GS library changed: {name}"
+            );
+        }
+    }
+    Ok(origin)
+}
+
+pub(crate) fn read(ctx: &ContextPaths, id: &str) -> Result<NativeBuild> {
+    let path = receipt_path(ctx, id)?;
+    private_file(&path)
+        .with_context(|| format!("No registered native GS build for {id}; run build-gs first"))?;
+    let build: NativeBuild = serde_json::from_slice(&fs::read(path)?)?;
+    ensure!(
+        build.build.game_id == id,
+        "Native GS receipt belongs to another game"
+    );
+    verify_artifact(ctx, &build)?;
+    crate::verify(&build.build)?;
+    ensure!(
+        build.build.save_dir
+            == ctx
+                .state
+                .join("saves")
+                .join(id)
+                .join(&build.build.elf_sha256),
+        "Native GS save directory differs from the game identity"
+    );
+    Ok(build)
+}
+
+/// Verify the selected native artifact, not the current ordinary build.
+/// A later AOT rebuild cannot mix its headers/code into this linked artifact.
+pub fn verify_game(ctx: &ContextPaths, id: &str) -> Result<NativeBuild> {
+    let _guard = ctx.lock(id)?;
+    read(ctx, id)
+}
+
+/// Caller holds the game lock across compilation and registration. Publish the
+/// receipt last; failed compilation/copy/verification preserves the old one.
+pub(crate) fn register(
+    ctx: &ContextPaths,
+    built: &gs_runner::Build,
+    cancel: &AtomicBool,
+) -> Result<NativeBuild> {
+    ensure!(
+        !cancel.load(Ordering::Relaxed),
+        "GS registration interrupted; previous receipt retained"
+    );
+    let normal_bytes = fs::read(ctx.receipt_path(&built.game_id)?)?;
+    let mut receipt = ctx.read_receipt(&built.game_id)?;
+    let origin_bytes = fs::read(&built.origin)?;
+    let origin: Origin = serde_json::from_slice(&origin_bytes)?;
+    ensure!(
+        origin.normal_receipt_sha256 == identify::hex(&identify::sha256(&normal_bytes)),
+        "Ordinary AOT receipt changed before GS registration"
+    );
+    ensure!(
+        sha256(&built.runner)? == origin.runner_sha256,
+        "GS build changed before registration"
+    );
+    let hash = identify::hex(&identify::sha256(&origin_bytes));
+    let directory = artifact_dir(ctx, &hash)?;
+    let source_elf = receipt.elf.clone();
+    receipt.runner = directory.join("ps2run");
+    receipt.executable_sha256 = origin.runner_sha256.clone();
+    receipt.elf = directory.join("boot.elf");
+    receipt.build_log = built.log.clone();
+    // The final executable already contains the AOT. Its immutable provenance
+    // retains the archive/header binding; no mutable archive is loaded at run.
+    receipt.aot_binding = None;
+    let selected = NativeBuild {
+        format: 1,
+        backend: built.backend,
+        build: receipt,
+        origin_sha256: hash,
+    };
+    validate_origin(&origin, &selected)?;
+    for path in [
+        ctx.state.join("native-gs"),
+        ctx.state.join("native-gs/artifacts"),
+    ] {
+        gs_source::private_directory(&path)?;
+    }
+    if !directory.try_exists()? {
+        let pending = directory.with_file_name(format!(
+            "pending-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_nanos()
+        ));
+        fs::create_dir(&pending)?;
+        let result = (|| -> Result<()> {
+            fs::copy(&built.runner, pending.join("ps2run"))?;
+            fs::copy(&source_elf, pending.join("boot.elf"))?;
+            fs::write(pending.join("origin.json"), &origin_bytes)?;
+            fs::create_dir(pending.join("resources"))?;
+            for (name, expected) in &origin.metal_resource_files {
+                let source = origin.resource_directory.join(name);
+                let target = pending.join("resources").join(name);
+                ensure!(
+                    sha256(&source)? == *expected,
+                    "GS source resource changed: {name}"
+                );
+                fs::copy(source, &target)?;
+                ensure!(
+                    sha256(&target)? == *expected,
+                    "GS resource copy changed: {name}"
+                );
+            }
+            ensure!(
+                sha256(&pending.join("ps2run"))? == selected.build.executable_sha256
+                    && sha256(&pending.join("boot.elf"))? == selected.build.elf_sha256,
+                "GS executable/ELF changed during registration"
+            );
+            fs::rename(&pending, &directory)?;
+            Ok(())
+        })();
+        if let Err(error) = result {
+            if pending.try_exists()? {
+                fs::remove_dir_all(&pending)?;
+            }
+            return Err(error);
+        }
+    }
+    verify_artifact(ctx, &selected)?;
+    crate::verify(&selected.build)?;
+    let output = receipt_path(ctx, &built.game_id)?;
+    gs_source::private_mutable_file(&output)?;
+    ensure!(
+        !cancel.load(Ordering::Relaxed),
+        "GS registration interrupted; previous receipt retained"
+    );
+    fsx::write_atomic(&output, serde_json::to_vec_pretty(&selected)?)?;
+    Ok(selected)
+}
+
+pub(crate) fn check_log(text: &str, backend: Backend, scale: u32) -> Result<()> {
+    crate::check_run_log(text)?;
+    let report = format!(
+        "[gpu] internal scale: requested={scale} effective={scale} backend=GS/{}",
+        backend.name()
+    );
+    let stop = format!("EXPLICIT_STOP: AOT GS/{} returned result=0", backend.name());
+    ensure!(
+        crate::halt_reason(text).is_some()
+            && text.lines().any(|line| line == report)
+            && text
+                .lines()
+                .filter(|line| line.starts_with("EXPLICIT_STOP:"))
+                .eq([stop.as_str()])
+            && text
+                .lines()
+                .any(|line| line == "[host-lifecycle] GS and surface destroyed on owner")
+            && ![
+                "HOST_ERROR:",
+                "UNSUPPORTED_HOST_CALL:",
+                "uncaptured GPU error",
+                "[gpu] error "
+            ]
+            .iter()
+            .any(|error| text.contains(error)),
+        "Native GS did not confirm scale, normal stop and owner teardown; check the run log"
+    );
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn native_stop_requires_backend_scale_halt_and_owner_cleanup() {
+        let good = "[gpu] internal scale: requested=2 effective=2 backend=GS/metal\n\
+                    [ee] halted: frame limit reached\n\
+                    [host-lifecycle] GS and surface destroyed on owner\n\
+                    EXPLICIT_STOP: AOT GS/metal returned result=0\n";
+        assert!(check_log(good, Backend::Metal, 2).is_ok());
+        for (from, to) in [
+            ("backend=GS/metal", "backend=GS/wgpu"),
+            ("effective=2", "effective=1"),
+            ("[ee] halted:", "[no halt]"),
+            ("frame limit reached", "missing code at 0x100000"),
+            ("surface destroyed on owner", "surface not destroyed"),
+            ("returned result=0", "returned result=1"),
+            ("EXPLICIT_STOP:", "INCOMPLETE_STOP:"),
+        ] {
+            assert!(check_log(&good.replace(from, to), Backend::Metal, 2).is_err());
+        }
+        for error in [
+            "HOST_ERROR: error",
+            "UNSUPPORTED_HOST_CALL: call",
+            "uncaptured GPU error",
+            "[gpu] error 1",
+            "EXPLICIT_STOP: AOT GS/metal exception at frame=2: error",
+        ] {
+            assert!(check_log(&format!("{good}{error}\n"), Backend::Metal, 2).is_err());
+        }
+        assert!(check_log("", Backend::Metal, 1).is_err());
+        assert!(check_log(good, Backend::Metal, 1).is_err());
+    }
+}

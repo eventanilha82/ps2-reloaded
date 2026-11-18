@@ -6,10 +6,11 @@ Arguments:
   <GAME>  
 
 Options:
-      --headless               
+      --native-gs              Run the build-gs artifact; fail if it is missing or changed
       --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
-      --frames <FRAMES>        
+      --headless               
       --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
+      --frames <FRAMES>        
       --timeout <TIMEOUT>      
       --scale <SCALE>          Internal GS scale (1..8); defaults to the game manifest
   -h, --help                   Print help

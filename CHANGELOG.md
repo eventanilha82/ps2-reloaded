@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **GS nativo na CLI (experimental):** `build-gs` importa o AOT e publica
+  um recibo atômico com executável, ELF e shaders Metal próprios. `run/verify
+  --native-gs` conferem origem/recursos; execução exige escala e teardown
+  explícitos. Falhas preservam o artefato anterior; adoção, áudio e FPS abertos.
+
 - **Cadência CRT (C48):** eventos EE respeitam o modo `SetGsCrt` e conservam
   o prazo agendado, sem acumular atraso de basic blocks. Seis modos comparados
   com o núcleo original; 30 execuções AOT e dois ciclos de snapshot verificam

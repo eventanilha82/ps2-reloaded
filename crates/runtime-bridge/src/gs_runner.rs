@@ -1,4 +1,4 @@
-//! Developer-only GS/AOT runner build. The normal game receipt is read-only.
+//! GS/AOT runner build. The normal game receipt remains read-only.
 use crate::native_inputs::collect;
 use crate::{
     ContextPaths, RUNTIME_REV, SDK_REV, check_runtime_revision, gs_backend::Backend, gs_component,
@@ -57,6 +57,7 @@ fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
         "crates/runtime-bridge/src/native_tools.rs",
         "crates/runtime-bridge/src/source_patch.rs",
         "crates/runtime-bridge/src/gs_runner.rs",
+        "crates/runtime-bridge/src/gs_runtime.rs",
         "crates/runtime-bridge/src/gs_backend.rs",
         "crates/runtime-bridge/src/gs_metal.rs",
         "crates/runtime-bridge/src/gs_component.rs",
@@ -187,8 +188,33 @@ pub fn build_for_backend(
 ) -> Result<Build> {
     backend.require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
     let _game_guard = ctx.lock(id)?;
+    build_locked(ctx, archive, id, backend, cancel)
+}
+
+/// Build and register a native artifact under the same per-game instance lock.
+pub fn build_and_register(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    cancel: &AtomicBool,
+) -> Result<crate::gs_runtime::NativeBuild> {
+    let backend = Backend::native_for(std::env::consts::OS)?;
+    backend.require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    let _game_guard = ctx.lock(id)?;
+    let built = build_locked(ctx, archive, id, backend, cancel)?;
+    crate::gs_runtime::register(ctx, &built, cancel)
+}
+
+fn build_locked(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    backend: Backend,
+    cancel: &AtomicBool,
+) -> Result<Build> {
     let receipt_path = ctx.receipt_path(id)?;
-    let receipt_bytes = fs::read(&receipt_path)?;
+    let receipt_bytes = fs::read(&receipt_path)
+        .with_context(|| format!("No build for {id}. Build your ISO first"))?;
     let receipt = ctx.read_receipt(id)?;
     verify(&receipt)?;
     check_runtime_revision(ctx)?;
@@ -395,7 +421,7 @@ pub fn build_for_backend(
     gs_source::private_mutable_file(&runner)?;
     gs_source::private_mutable_file(&origin)?;
     let origin_bytes = serde_json::to_vec_pretty(
-        &serde_json::json!({"format":1,"state":"build_complete; not_executed","experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,"inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),"game_AOT_sha256":game_hash,"normal_runner_sha256":runner_hash,"AOT_runtime_headers":headers,"stage_files":staged_files,"runner_sha256":sha256(&output)?,"normal_receipt_sha256":identify::hex(&identify::sha256(&receipt_bytes)),"normal_receipt_changed":false,"normal_save_writes":false,"snapshot_format":if backend==Backend::Metal {12}else{11},"snapshot_acceptance":"Experimental; backend identity is explicit. Target-size history retained, GPU pixel history and full game-state acceptance remain open"}),
+        &serde_json::json!({"format":1,"state":"build_complete; not_executed","experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,"inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),"resource_directory":component_origin.resource_directory,"metal_resource_files":component_origin.metal_resource_files,"linked_library_sha256":component_origin.linked_library_sha256,"game_AOT_sha256":game_hash,"normal_runner_sha256":runner_hash,"AOT_runtime_headers":headers,"stage_files":staged_files,"runner_sha256":sha256(&output)?,"iso_sha256":receipt.iso_sha256,"elf_sha256":receipt.elf_sha256,"normal_receipt_sha256":identify::hex(&identify::sha256(&receipt_bytes)),"normal_receipt_changed":false,"normal_save_writes":false,"snapshot_format":if backend==Backend::Metal {12}else{11},"snapshot_acceptance":"Experimental; backend identity is explicit. Target-size history retained, GPU pixel history and full game-state acceptance remain open"}),
     )?;
     // Compilation/signing never touch this installed artifact. A failed rebuild
     // leaves the last verified runner available, independently of build outputs.

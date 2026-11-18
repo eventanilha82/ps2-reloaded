@@ -68,8 +68,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   [Build](evidence/gs-metal-build.json) · [C48](evidence/video-timing.json).
 - [ ] Validar o aplicativo atual em 2× nos dois títulos com foco, áudio real
   e transições de janela; confirmar recuperação de minimização/fullscreen.
-- [ ] Integrar o backend aceito ao fluxo de build/run da CLI, com verificação
-  de origem, cache e estado; preservar os runners anteriores até o aceite.
+- [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
+  publicação atômica e recursos independentes do cache; programa próprio em
+  1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
+- [ ] Promover o backend aceito ao fluxo padrão de build/run da CLI, com
+  origem, cache e estado verificados; preservar os runners anteriores até o aceite.
 - [ ] Ampliar fidelidade de cenas/efeitos, feedback, alpha/PCRTC e reconstrução
   de estado. Histórico ampliado e primeiro frame GoW II continuam abertos.
   [Limites de estado](evidence/gs-state-reference.json).

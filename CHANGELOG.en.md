@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- **Native GS CLI (experimental):** `build-gs` imports AOT and publishes
+  an atomic receipt with separate executable, ELF and Metal shaders. `run/verify
+  --native-gs` check origin/resources; execution requires effective scale and
+  explicit teardown. Failed rebuilds preserve the prior artifact; adoption,
+  audio and FPS remain open.
+
 - **CRT cadence (C48):** EE events follow `SetGsCrt` mode and retain their
   scheduled deadline, without accumulating basic-block overshoot. Six modes
   compared to the original core; 30 AOT runs and two snapshot cycles check

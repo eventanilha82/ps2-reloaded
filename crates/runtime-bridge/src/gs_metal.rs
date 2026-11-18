@@ -16,6 +16,15 @@ struct Resources {
     files: BTreeMap<String, String>,
 }
 
+pub(crate) fn verify_inventory(files: &BTreeMap<String, String>) -> Result<()> {
+    let pins: Pins = toml::from_str(include_str!("../../../third_party/pins.toml"))?;
+    ensure!(
+        *files == pins.gs_metal.files,
+        "Native GS Metal resource inventory differs from the pinned shaders"
+    );
+    Ok(())
+}
+
 pub(crate) fn prepare(ctx: &ContextPaths) -> Result<(PathBuf, BTreeMap<String, String>)> {
     let pins: Pins = toml::from_str(include_str!("../../../third_party/pins.toml"))?;
     let resources = pins.gs_metal;

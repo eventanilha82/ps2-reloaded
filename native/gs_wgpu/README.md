@@ -146,7 +146,7 @@ A obtenção automática desses pré-requisitos e a adoção nos runners normais
 continuam pendentes. O componente exporta `GSComponentTargets.cmake`, com o
 grafo real de bibliotecas, includes e definições, para o host experimental.
 
-O builder Rust `gs_runner::build` liga o AOT já existente ao host em
+O builder Rust `gs_runner` liga o AOT já existente ao host em
 `runtime/`, em cache separado. A fila/ordenação GIF, CPU, áudio, janela,
 input e cards continuam no PS2 Web Recomp; o GS recebe os comandos pela
 sessão C41. As oito adaptações de fonte são verificadas integralmente antes

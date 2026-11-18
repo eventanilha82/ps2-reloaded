@@ -4,6 +4,7 @@ pub mod gs_backend;
 pub mod gs_component;
 mod gs_metal;
 pub mod gs_runner;
+pub mod gs_runtime;
 pub mod gs_source;
 pub mod gs_wgpu;
 mod native_inputs;
@@ -950,17 +951,41 @@ fn check_scale_log(text: &str, scale: u32) -> Result<()> {
     Ok(())
 }
 
+#[derive(Default)]
+pub struct RunOptions {
+    pub headless: bool,
+    pub frames: Option<u32>,
+    pub seconds: Option<u64>,
+    pub scale: Option<u32>,
+    pub native_gs: bool,
+}
+
 pub fn run_game(
     ctx: &ContextPaths,
     id: &str,
-    headless: bool,
-    frames: Option<u32>,
-    seconds: Option<u64>,
-    scale: Option<u32>,
+    options: &RunOptions,
     cancel: &AtomicBool,
 ) -> Result<PathBuf> {
     let _guard = ctx.lock(id)?;
-    let receipt = ctx.read_receipt(id)?;
+    let RunOptions {
+        headless,
+        frames,
+        seconds,
+        scale,
+        native_gs,
+    } = *options;
+    let selected = if native_gs {
+        Some(gs_runtime::read(ctx, id)?)
+    } else {
+        None
+    };
+    let receipt = if let Some(native) = &selected {
+        &native.build
+    } else {
+        // Keep this value alive until the owned process has exited.
+        // The native profile has its own source/ELF/runner receipt.
+        &ctx.read_receipt(id)?
+    };
     let manifests = game_manifest::load_all(&ctx.project)?;
     let manifest = manifests
         .iter()
@@ -980,11 +1005,13 @@ pub fn run_game(
         frames.is_none_or(|n| n > 0) && seconds.is_none_or(|n| n > 0),
         "Frame and time limits must be positive"
     );
-    verify(&receipt)?;
+    if !native_gs {
+        verify(receipt)?;
+    }
     fs::create_dir_all(&receipt.save_dir)?;
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
     let log = ctx.state.join("logs").join(format!("{id}-{stamp}.log"));
-    let executable = launch_binary(ctx, &receipt, stamp)?;
+    let executable = launch_binary(ctx, receipt, stamp)?;
     let mut command = Command::new(&executable);
     command
         .arg(&receipt.elf)
@@ -994,6 +1021,12 @@ pub fn run_game(
         .arg(receipt.save_dir.join("card.ps2"))
         .env("PS2_SCALE", scale.to_string())
         .current_dir(receipt.runner.parent().context("Runner has no parent")?);
+    if let Some(native) = &selected {
+        command.env("PS2_GS", "off").env(
+            "PS2_GS_RESOURCES",
+            native.build.runner.parent().unwrap().join("resources"),
+        );
+    }
     if !headless {
         command.arg("--window");
     }
@@ -1008,8 +1041,13 @@ pub fn run_game(
         log.display()
     );
     let text = fs::read_to_string(&log)?;
-    check_run_log(&text).with_context(|| format!("See {}", log.display()))?;
-    check_scale_log(&text, scale).with_context(|| format!("See {}", log.display()))?;
+    if let Some(native) = &selected {
+        gs_runtime::check_log(&text, native.backend, scale)
+            .with_context(|| format!("See {}", log.display()))?;
+    } else {
+        check_run_log(&text).with_context(|| format!("See {}", log.display()))?;
+        check_scale_log(&text, scale).with_context(|| format!("See {}", log.display()))?;
+    }
     Log::new(ctx.state.join("launcher.log")).info(&format!(
         "process exited for {id}; log {} (no gameplay certification)",
         log.display()

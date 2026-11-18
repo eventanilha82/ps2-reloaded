@@ -140,7 +140,7 @@ Automatic acquisition of these prerequisites and adoption by normal runners
 remain pending. The component exports `GSComponentTargets.cmake`, retaining
 the actual library graph, includes and definitions for the experimental host.
 
-Rust builder `gs_runner::build` links existing game AOT to `runtime/` in a
+Rust builder `gs_runner` links existing game AOT to `runtime/` in a
 separate cache. GIF queue/ordering, CPU, audio, window, input and cards remain
 PS2 Web Recomp code; GS receives commands through the C41 session. All eight
 source adaptations are checked before writing staging files. Original files,

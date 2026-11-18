@@ -90,7 +90,9 @@ void init() {
     io.DisplaySize = ImVec2(640, 480); io.DeltaTime = 1.f / 60;
     io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures; io.Fonts->AddFontDefault(); ImGui::NewFrame();
 #ifdef PS2_RELOADED_GS_METAL
-    EmuFolders::Resources = PS2_RELOADED_GS_METAL_RESOURCES;
+    const char* resources = std::getenv("PS2_GS_RESOURCES");
+    if (resources && !*resources) throw std::invalid_argument("GS resource directory is empty");
+    EmuFolders::Resources = resources ? resources : PS2_RELOADED_GS_METAL_RESOURCES;
     created->session = std::make_unique<gswgpu::AotSession>(nullptr, RenderAPI::Metal, scale);
 #else
     created->gpu = std::make_unique<gswgpu::host::Device>();

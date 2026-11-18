@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Exercise build -> build-gs -> verify/run with an own ELF and a real native GS."""
+import argparse
+import hashlib
+import json
+import platform
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
+from synthetic import make_iso
+from video_timing_fixture import fixture
+from ee_reference_smoke import bounded
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-archive", type=Path, required=True,
+                        help="Local source archive matching native/gs_wgpu/source.json; no download")
+    parser.add_argument("--cli", type=Path, default=ROOT / "target/debug/ps2-reloaded")
+    args = parser.parse_args()
+    if sys.platform != "darwin" or platform.machine() != "arm64":
+        parser.error("The native GS smoke currently requires macOS ARM64")
+    archive = args.source_archive.resolve(strict=True)
+    work = ROOT / ".work/gs-native-smoke" / str(time.time_ns())
+    project = work / "Project d'Ação"
+    for name in ("games", "third_party", ".work"):
+        (project / name).mkdir(parents=True)
+    # Sources are copied; only existing tool/runtime inputs are shared read-only.
+    # The GS and all mutable CMake outputs belong to this isolated project.
+    for name in ("native", "crates", "patches", "scripts"):
+        shutil.copytree(ROOT / name, project / name)
+    for name in ("Cargo.toml", "Cargo.lock", "third_party/pins.toml"):
+        shutil.copy2(ROOT / name, project / name)
+    for source, target in [(ROOT / ".tools", project / ".tools"),
+                           (ROOT / "third_party/ps2-web-recomp", project / "third_party/ps2-web-recomp"),
+                           (ROOT / ".work/native-tools", project / ".work/native-tools")]:
+        target.symlink_to(source, target_is_directory=True)
+    manifest = (ROOT / "games/gow2.toml").read_text().replace('id = "gow2"', 'id = "gsprobe"').replace(
+        'name = "God of War II"', 'name = "Own native GS integration fixture"')
+    begin = manifest.index("boot_ids = ")
+    end = manifest.index("\n", begin)
+    (project / "games/gsprobe.toml").write_text(
+        manifest[:begin] + 'boot_ids = ["SMOK_000.00"]' + manifest[end:])
+    iso = make_iso(work / "Own fixture.ISO", elf=fixture()[0])
+    for name in ("home", "cache", "tmp"):
+        (work / name).mkdir()
+    env = {"PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C",
+           "HOME": str(work / "home"), "TMPDIR": str(work / "tmp"),
+           "XDG_CACHE_HOME": str(work / "cache"), "REA_NO_FETCH": "1", "PS2_GS": "off",
+           "SDL_AUDIODRIVER": "dummy"}
+    cli = [str(args.cli.resolve()), "--project", str(project)]
+    normal = json.loads(bounded([*cli, "build", str(iso), "--frames", "2", "--rounds", "2"],
+                                work, env, "build", 300))
+    state = project / ".work/ps2recomp"
+    parent = state / "games/gsprobe/build.json"
+    parent_hash = sha(parent)
+    parent_runner_hash = sha(Path(normal["runner"]))
+    selected = json.loads(bounded([*cli, "build-gs", "gsprobe", str(archive)],
+                                  work, env, "build-gs", 900))
+    sidecar = parent.with_name("build-gs.json")
+    sidecar_bytes = sidecar.read_bytes()
+    artifact = Path(selected["build"]["runner"]).parent
+    bounded([*cli, "verify", "gsprobe", "--native-gs"], work, env, "verify-native", 30)
+    origin = json.loads((artifact / "origin.json").read_text())
+    cache_resources = Path(origin["resource_directory"])
+    parked = cache_resources.with_name(cache_resources.name + "-not-at-runtime")
+    cache_resources.rename(parked)
+    try:
+        for scale in (1, 2, 4):
+            bounded([*cli, "run", "gsprobe", "--native-gs", "--headless", "--frames", "4",
+                     "--timeout", "30", "--scale", str(scale)], work, env, f"run-{scale}x", 45)
+    finally:
+        parked.rename(cache_resources)
+    card = Path(normal["save_dir"]) / "card.ps2"
+    card_hash = sha(card) if card.exists() else None
+    refusals = []
+
+    def refuse(label, arguments, reason):
+        logs = set((state / "logs").glob("*.log"))
+        result = subprocess.run([*cli, *arguments], cwd=ROOT, env=env,
+                                capture_output=True, text=True, timeout=30)
+        (work / (label + ".stdout")).write_text(result.stdout)
+        (work / (label + ".stderr")).write_text(result.stderr)
+        if result.returncode == 0 or reason not in result.stderr:
+            raise RuntimeError(f"{label}: refusal missing ({reason}); {result.stderr[-2000:]}")
+        if logs != set((state / "logs").glob("*.log")):
+            raise RuntimeError(f"{label}: refused command launched a runner")
+        refusals.append(label)
+
+    command = ["run", "gsprobe", "--native-gs", "--headless", "--frames", "4", "--scale", "2"]
+    for label, file, reason in [
+            ("changed-shader", artifact / "resources/default.metallib", "Native GS resource changed"),
+            ("changed-origin", artifact / "origin.json", "Native GS origin hash changed"),
+            ("changed-runner", artifact / "ps2run", "Runner SHA-256 differs"),
+            ("changed-elf", artifact / "boot.elf", "Boot ELF SHA-256 differs")]:
+        original = file.read_bytes()
+        try:
+            file.write_bytes(original + b"own negative control")
+            refuse(label, command, reason)
+        finally:
+            file.write_bytes(original)
+    resource = artifact / "resources/default.metallib"
+    saved = resource.with_name("saved.metallib")
+    resource.rename(saved)
+    try:
+        resource.symlink_to(saved)
+        refuse("linked-shader", command, "must not be a link")
+    finally:
+        resource.unlink()
+        saved.rename(resource)
+    for label, change, reason in [
+            ("wrong-backend", lambda value: value.update(backend="wgpu"), "Native GS origin differs"),
+            ("wrong-game", lambda value: value["build"].update(game_id="gow1"), "belongs to another game"),
+            ("escaped-save", lambda value: value["build"].update(save_dir=str(work / "outside-card")),
+             "save directory differs")]:
+        value = json.loads(sidecar_bytes)
+        change(value)
+        try:
+            sidecar.write_text(json.dumps(value))
+            refuse(label, command, reason)
+        finally:
+            sidecar.write_bytes(sidecar_bytes)
+    refuse("unbounded-headless", ["run", "gsprobe", "--native-gs", "--headless"], "need --frames")
+    # A failed replacement cannot change the selected artifact. Alter only
+    # this test's own AOT archive, then prove the linked native build still runs.
+    aot = Path(normal["runner"]).parent / "libps2game.a"
+    original_aot = aot.read_bytes()
+    try:
+        aot.write_bytes(original_aot + b"own stale-AOT control")
+        refuse("stale-aot-rebuild", ["build-gs", "gsprobe", str(archive)], "AOT archive/runtime binding changed")
+        if sidecar.read_bytes() != sidecar_bytes:
+            raise RuntimeError("Failed rebuild replaced the selected native receipt")
+        bounded([*cli, "run", "gsprobe", "--native-gs", "--headless", "--frames", "4",
+                 "--timeout", "30", "--scale", "2"], work, env, "retained-after-failure", 45)
+    finally:
+        aot.write_bytes(original_aot)
+    bounded([*cli, "verify", "gsprobe"], work, env, "verify-ordinary", 30)
+    bounded([*cli, "run", "gsprobe", "--headless", "--frames", "4", "--timeout", "30",
+             "--scale", "1"], work, env, "run-ordinary", 45)
+    if (sha(parent) != parent_hash or sha(Path(normal["runner"])) != parent_runner_hash
+            or sidecar.read_bytes() != sidecar_bytes
+            or (sha(card) if card.exists() else None) != card_hash):
+        raise RuntimeError("Native integration changed the ordinary build or saved card")
+    report = {"format": 1, "complete": True, "project": str(project), "backend": selected["backend"],
+              "cli_sha256": sha(args.cli), "native_runner_sha256": sha(artifact / "ps2run"),
+              "origin_sha256": selected["origin_sha256"], "source_archive_sha256": sha(archive),
+              "scales": [1, 2, 4], "finite_frames_per_run": 4, "negative_controls": refusals,
+              "compiled_resource_cache_absent_during_runs": True,
+              "ordinary_receipt_and_runner_unchanged": True, "card_unchanged": True,
+              "failed_rebuild_retained_runnable_artifact": True,
+              "scope": "Actual CLI and source-built native GS; own input only, dummy audio, no window, "
+                       "game fidelity, sustained FPS, notarization or other-platform acceptance"}
+    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({"result": str(work / "result.json"), **report}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

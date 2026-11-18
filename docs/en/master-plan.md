@@ -67,8 +67,11 @@ and full campaigns explicit.
   [Build](../evidence/gs-metal-build.json) · [C48](../evidence/video-timing.json).
 - [ ] Validate the current app at 2× in both games with focus, real audio and
   window transitions; confirm recovery from minimization/fullscreen.
-- [ ] Integrate the accepted backend into CLI build/run with source, cache
-  and state verification; retain previous runners until acceptance.
+- [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
+  publication and resources independent of build caches; own program at
+  1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).
+- [ ] Promote the accepted backend into the default CLI build/run flow with
+  origin, cache and state verification; preserve previous runners until acceptance.
 - [ ] Extend scene/effect fidelity, feedback, alpha/PCRTC and state rebuilds.
   Upscaled history and the first resumed GoW II frame remain open.
   [State limits](../evidence/gs-state-reference.json).

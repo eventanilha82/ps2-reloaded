@@ -33,9 +33,17 @@ enum Action {
         #[arg(long, default_value_t = 8)]
         rounds: u32,
     },
+    /// Link an existing AOT build to the target's native GS (experimental; macOS ARM64 only).
+    BuildGs {
+        game: String,
+        source_archive: PathBuf,
+    },
     /// Verify the build then run the existing native executable.
     Run {
         game: String,
+        /// Run the build-gs artifact; fail if it is missing or changed.
+        #[arg(long)]
+        native_gs: bool,
         #[arg(long)]
         headless: bool,
         #[arg(long)]
@@ -47,7 +55,12 @@ enum Action {
         scale: Option<u32>,
     },
     /// Check source, ELF and executable hashes and native architecture; does not certify gameplay.
-    Verify { game: String },
+    Verify {
+        game: String,
+        /// Verify the build-gs artifact and its GPU resources/libraries.
+        #[arg(long)]
+        native_gs: bool,
+    },
     /// Compile VU programs recorded during gameplay into an existing native build.
     CompileVu { game: String, recordings: PathBuf },
     /// Update the runtime; regenerate EE when its generator revision changes.
@@ -88,9 +101,26 @@ fn execute(cli: Cli) -> Result<()> {
                 runtime_bridge::build(&ctx, manifest, &inspection, frames, rounds, &cancel)?;
             println!("{}", serde_json::to_string_pretty(&receipt)?);
         }
-        Action::Verify { game } => {
-            let receipt = ctx.read_receipt(&game)?;
-            runtime_bridge::verify(&receipt)?;
+        Action::BuildGs {
+            game,
+            source_archive,
+        } => {
+            let selected = runtime_bridge::gs_runner::build_and_register(
+                &ctx,
+                &source_archive,
+                &game,
+                &cancel,
+            )?;
+            println!("{}", serde_json::to_string_pretty(&selected)?);
+        }
+        Action::Verify { game, native_gs } => {
+            let receipt = if native_gs {
+                runtime_bridge::gs_runtime::verify_game(&ctx, &game)?.build
+            } else {
+                let receipt = ctx.read_receipt(&game)?;
+                runtime_bridge::verify(&receipt)?;
+                receipt
+            };
             println!(
                 "{game}: hashes and native architecture verified; revision status: {}. Gameplay is not certified.",
                 receipt.revision_status
@@ -106,13 +136,20 @@ fn execute(cli: Cli) -> Result<()> {
         }
         Action::Run {
             game,
+            native_gs,
             headless,
             frames,
             timeout,
             scale,
         } => {
-            let log =
-                runtime_bridge::run_game(&ctx, &game, headless, frames, timeout, scale, &cancel)?;
+            let options = runtime_bridge::RunOptions {
+                headless,
+                frames,
+                seconds: timeout,
+                scale,
+                native_gs,
+            };
+            let log = runtime_bridge::run_game(&ctx, &game, &options, &cancel)?;
             println!("Process exited. Log: {}", log.display());
         }
         Action::Doctor => {

@@ -31,7 +31,7 @@ class CliTests(unittest.TestCase):
     def test_help_and_bad_arguments(self):
         result = self.run_cli("--help")
         self.assertEqual(result.returncode, 0, result.stderr)
-        for command in ["inspect", "build", "run", "verify", "compile-vu", "refresh-runtime", "doctor"]:
+        for command in ["inspect", "build", "build-gs", "run", "verify", "compile-vu", "refresh-runtime", "doctor"]:
             self.assertIn(command, result.stdout)
         self.assertNotIn("prepare-runtime-sources", result.stdout)
         prepared_help = self.run_cli("prepare-runtime-sources", "--help")
@@ -40,6 +40,8 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.run_cli("--unknown").returncode, 2)
         self.assertEqual(self.run_cli("run", "gow2", "--frames", "no").returncode, 2)
         self.assertEqual(self.run_cli("inspect").returncode, 2)
+        self.assertEqual(self.run_cli("build-gs", "gow2").returncode, 2)
+        self.assertEqual(self.run_cli("run", "gow2", "--native-gs=true").returncode, 2)
         for scale in ["0", "9", "-1", "2x"]:
             self.assertEqual(self.run_cli("run", "gow2", "--scale", scale).returncode, 2)
 
@@ -101,6 +103,22 @@ class CliTests(unittest.TestCase):
         self.assertIn("Invalid game id", self.run_cli("verify", "../escape").stderr)
         self.assertIn("No build", self.run_cli("refresh-runtime", "missing-fixture").stderr)
         self.assertIn("Invalid game id", self.run_cli("refresh-runtime", "../escape").stderr)
+
+    def test_native_gs_requires_its_own_receipt_and_valid_game_id(self):
+        state = self.work / "private state"
+        for command in [["verify", "missing-fixture", "--native-gs"],
+                        ["run", "missing-fixture", "--native-gs", "--headless", "--frames", "2"]]:
+            result = self.run_cli("--state-dir", state, *command)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("No registered native GS build", result.stderr)
+            self.assertFalse((state / "logs").exists())
+        result = self.run_cli("--state-dir", state, "verify", "../escape", "--native-gs")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Invalid game id", result.stderr)
+        result = self.run_cli("--state-dir", state, "build-gs", "missing-fixture", self.work / "missing.tar.gz")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertTrue(any(reason in result.stderr for reason in ("No build", "no fallback selected")), result.stderr)
+        self.assertFalse((state / "saves").exists())
 
     def test_malformed_iso_inputs_are_bounded_and_fail_with_a_reason(self):
         iso = make_iso(self.work / "broken.iso")

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "kind": "Experimental native GS CLI registration, integrity and finite launch qualification",
+  "platform": "macOS ARM64 / Apple M4",
+  "mechanism": "build-gs imports a verified existing AOT under the game lock. A separate atomic receipt selects copied runner, boot ELF, full origin and pinned Metal libraries by origin hash. run/verify --native-gs verify source/ELF/executable, origin, shaders and direct developer dylibs; the launch copy receives the verified resource path. Ordinary build receipts and save identities are retained.",
+  "commands": [
+    "build-gs GAME PINNED_SOURCE_ARCHIVE",
+    "verify GAME --native-gs",
+    "run GAME --native-gs --headless --frames N --timeout S --scale SCALE"
+  ],
+  "source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "own_fixture": {
+    "description": "Own SetGsCrt/idle-loop ELF and synthetic ISO; no commercial bytes",
+    "result": {
+      "private_file": ".work/gs-native-smoke/1794993092465402000/result.json",
+      "sha256": "24a8adb4f2ae77a956afef654192bf79bd103742c922791887593ec73243efdf"
+    },
+    "CLI_sha256": "a857b8879bfe9d9df11a363b8f845b9197dc4c89e01c51f33531c9a04b3201d5",
+    "runner_sha256": "7260633088f2f84db721510a0880e6b841e0c47432bcd16a9b6fa66ebb029cc8",
+    "internal_scales": [
+      1,
+      2,
+      4
+    ],
+    "frames_per_run": 4,
+    "negative_controls": [
+      "changed-shader",
+      "changed-origin",
+      "changed-runner",
+      "changed-elf",
+      "linked-shader",
+      "wrong-backend",
+      "wrong-game",
+      "escaped-save",
+      "unbounded-headless",
+      "stale-aot-rebuild"
+    ],
+    "compiled_resource_cache_absent_during_runs": true,
+    "failed_rebuild_retained_runnable_artifact": true,
+    "ordinary_receipt_and_runner_unchanged": true,
+    "ordinary_runner_after_refactor": {
+      "private_file": ".work/gs-native-smoke/1794993092465402000/ordinary-result.json",
+      "sha256": "5a01ce627ee875da1b12240c8ae0fcbebef48e5b0d6e1c64fe594bb30096bb39"
+    },
+    "save_card_unchanged": true
+  },
+  "final_release": {
+    "CLI_sha256": "ae7d674336a52d6a05bdd6373b9d95dd4b7becbbb6c6f683fa76216e3e60f43b",
+    "result": {
+      "private_file": ".work/m6-cli/2026-11-18/final-release-01/result.json",
+      "sha256": "7bb4e8c207856b708cceb528cb064506fa29da90973cca672b6b0aa2d72d34a3"
+    },
+    "games": {
+      "gow2": {
+        "backend": "metal",
+        "frames": 600,
+        "scale": 2,
+        "native_runner_sha256": "fd6e8ca9773dc12e70b65ee4f2d6c86ab4e5c9a012cc6d709ece5489655763cf",
+        "origin_sha256": "82d4919b89d75983df0fd187f0432251caf9b58b8c7774561b3b6fff238f71b7",
+        "ordinary_receipt_unchanged": true,
+        "private_card_unchanged": true,
+        "source_inputs_current": true,
+        "terminal": [
+          "[gpu] internal scale: requested=2 effective=2 backend=GS/metal",
+          "[ee] stopped after 600 frames, 2955006367 cycles: frame limit reached",
+          "[host-lifecycle] GS and surface destroyed on owner",
+          "EXPLICIT_STOP: AOT GS/metal returned result=0"
+        ],
+        "origin": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow2/state/native-gs/artifacts/82d4919b89d75983df0fd187f0432251caf9b58b8c7774561b3b6fff238f71b7/origin.json",
+          "sha256": "82d4919b89d75983df0fd187f0432251caf9b58b8c7774561b3b6fff238f71b7"
+        },
+        "run_log": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow2/state/logs/gow2-1794993667201697000.log",
+          "sha256": "ff6c1e50ba230efa214658652d07469f212b0c54900fb7704e2900a77222ed44"
+        }
+      },
+      "gow1": {
+        "backend": "metal",
+        "frames": 600,
+        "scale": 2,
+        "native_runner_sha256": "ab2b88d0ba8da9140829e5b522f3f08e91e91da320523843b427200746d65226",
+        "origin_sha256": "02a3cf1e2bc2b3bb448b209e75232aa76561ce62844945ff4704a82246471adc",
+        "ordinary_receipt_unchanged": true,
+        "private_card_unchanged": true,
+        "source_inputs_current": true,
+        "terminal": [
+          "[gpu] internal scale: requested=2 effective=2 backend=GS/metal",
+          "[ee] stopped after 600 frames, 2955006363 cycles: frame limit reached",
+          "[host-lifecycle] GS and surface destroyed on owner",
+          "EXPLICIT_STOP: AOT GS/metal returned result=0"
+        ],
+        "origin": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow1/state/native-gs/artifacts/02a3cf1e2bc2b3bb448b209e75232aa76561ce62844945ff4704a82246471adc/origin.json",
+          "sha256": "02a3cf1e2bc2b3bb448b209e75232aa76561ce62844945ff4704a82246471adc"
+        },
+        "run_log": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow1/state/logs/gow1-1794993689974703000.log",
+          "sha256": "b9146a52874da2e051d1485041992388c57a17640fd0ed90b6f4bc23092d457f"
+        }
+      }
+    }
+  },
+  "source_checks": {
+    "command": "scripts/check.sh",
+    "log": {
+      "private_file": ".work/m6-cli/2026-11-18/final-source-check.log",
+      "sha256": "f46227735c2d0114a35c25706d6b5a39b295d99897b86d1cbd60ecbede306dbf"
+    },
+    "Rust_tests": 30,
+    "Python_tests": 50,
+    "fmt_and_clippy": true,
+    "release_CLI_tests": 9,
+    "release_CLI_log": {
+      "private_file": ".work/m6-cli/2026-11-18/release-cli-check.log",
+      "sha256": "9eb2c6b838e3cd1455f80ab2a4b00db4f84c95b8f1fd15509861a0a9d9ef16d7"
+    }
+  },
+  "limits": [
+    "Opt-in CLI path only. Default runtime adoption remains gated by both-game acceptance.",
+    "Own fixture checks registration, refusal and lifecycle, not GS pixel fidelity or full-state reconstruction.",
+    "The two final game runs are finite 600-frame boots without inputs, captures or runtime snapshots; no new gameplay/menu visual acceptance is claimed.",
+    "All runs use dummy audio and no visible window; no listening, focused/sustained FPS, minimize/fullscreen or AV-sync acceptance.",
+    "Direct external developer dylibs are checked. Transitive dependency inventory/bundling, consumer preparation and a native-GS release package remain open.",
+    "Only macOS ARM64/Metal is implemented here; target policy does not validate Linux/Vulkan or Windows/D3D12.",
+    "No Developer ID signing or Apple notarization."
+  ]
+}

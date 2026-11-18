@@ -42,10 +42,11 @@ metas. [Plano M0–M7](docs/master-plan.md).
 [Pacote CLI macOS experimental](docs/distribution.md): preparado para teste
 local; assinatura de distribuição e notarização permanecem pendentes.
 
-Em avaliação: GS do PCSX2 sobre wgpu, ligado ao AOT e host PS2 Web existentes.
-O [build experimental em Rust/CMake](docs/development.md#build-experimental-do-runner-gs)
-produz um runner separado para os dois jogos. Aceite de 2× com foco e áudio,
-fidelidade completa e demais plataformas continuam abertos.
+Prioridade gráfica: GS/Metal do PCSX2 com EE/VU AOT e host SDL/áudio PS2 Web.
+A [CLI experimental](docs/development.md#build-experimental-do-runner-gs) expõe
+`build-gs` e `run/verify --native-gs`, com artefatos e recursos verificados
+para os dois jogos. GS/wgpu continua experimental. Adoção como padrão,
+2× com foco/áudio, fidelidade completa e outras plataformas permanecem abertos.
 
 ## Preparação
 

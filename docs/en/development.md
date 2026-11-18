@@ -19,6 +19,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/runtime-bridge/src/native_tools.rs` | Existing-recompiler cache, generator revision and EE regeneration |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Audited preparation of four GS shaders and an embeddable C++ header; [usage](../../native/gs_wgpu/README.en.md) |
 | `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Verified original GS source, helper extraction and supervised macOS component build |
+| `crates/runtime-bridge/src/gs_runtime.rs` | Atomic native GS registration and runtime artifact/resource verification |
 | `crates/runtime-bridge/src/gs_runner.rs`, `native/gs_wgpu/runtime/` | Experimental GS/AOT build, bootstrap and host ownership; imports existing AOT without regenerating game code |
 | `scripts/disc_bridge.py` | Bridge to disc inspection/preparation and existing tools |
 | `games/` | Experimental title configuration; recognition does not certify compatibility |
@@ -98,6 +99,7 @@ repeats that check with an already built release binary.
 | `.work/gs-wgpu/resources/` | Adapted GS shaders, header and receipt per manifest hash; outside the current runner |
 | `.work/gs-wgpu/source/`, `component/` | Verified source, objects, libraries and GS fixture; pinned developer prerequisites |
 | `.work/gs-wgpu/runners/` | Experimental GS/AOT staging and executables per game/revision; do not replace normal receipts |
+| `<state-dir>/native-gs/artifacts/` | Verified native GS copies by origin hash; independent of mutable AOT build objects |
 | `.work/ps2recomp/games/` | Active receipts identifying builds and hashes |
 | `.work/ps2recomp/saves/` | Persistent saves; rebuilds/cleanup never remove or rewrite cards |
 | Other `.work/` areas | Private logs, comparisons, snapshots and evidence |
@@ -150,19 +152,42 @@ partial consumption, DMA chains and timing remain open.
 
 ## Experimental GS runner build
 
-The developer builder selects GS/Metal on macOS ARM64 after the normal
-game build and preparation of pinned GS prerequisites:
+The CLI selects GS/Metal on macOS ARM64 after the ordinary AOT build and
+preparation of pinned GS prerequisites. The archive is local; this command
+never downloads sources:
 
 ```sh
-scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_runner -- \
-  . "$PCSX2_ARCHIVE" gow2
+target/debug/ps2-reloaded build-gs gow2 "$PCSX2_ARCHIVE"
+target/debug/ps2-reloaded verify gow2 --native-gs
+target/debug/ps2-reloaded run gow2 --native-gs --scale 2
 ```
 
 `PCSX2_ARCHIVE` identifies the source archive pinned in `pins.toml`.
-Use `gow1` for the other title; an optional fourth argument selects the state
-directory. The command returns JSON with runner, origin and log paths.
-It only builds: experimental execution needs a separate protocol with a
-deadline, isolated card and window/audio acceptance.
+Use `gow1` for the other title and the same `--state-dir` for every command.
+`build-gs` returns a JSON receipt and builds without running the game. `run`
+reuses supervision, cancellation, limits, local signing and the SDL/audio host.
+Use `--headless --frames N --timeout S` for a bounded probe without a window.
+The backend remains opt-in; focus, audio and transitions need separate acceptance.
+
+`build-gs.json` registers independent copies of the runner, ELF, origin and
+three Metal libraries in `<state-dir>/native-gs/artifacts/<origin-hash>/`.
+The receipt is published atomically under the build's game lock: failure
+leaves the previous selected artifact available. A later AOT refresh cannot
+change already linked code. Repeat `build-gs` to incorporate its changes.
+
+Before launch, Rust verifies ISO/ELF/runner, origin, the pinned shader inventory
+and direct GS dynamic libraries. The host receives the verified resource
+directory; execution does not depend on the compiler's shader cache. Links in
+private artifacts, changed hashes and incompatible backends are refused.
+The log must confirm effective scale, normal stop and GS destruction on its
+owner thread. Audio shortages and FPS have separate gates. External developer
+libraries must still exist on the host; resolving and bundling their transitive
+dependencies belongs to M7.
+
+`python3 scripts/gs_native_smoke.py --source-archive "$PCSX2_ARCHIVE"` checks
+the real flow in an isolated project with an own ELF/ISO, 1×/2×/4× scales,
+resources outside their original cache and negative controls. It uses dummy
+audio and opens no window; its result does not qualify the game experience.
 
 Rust verifies the normal build, checks the headers used by AOT, and stages
 the original runtime/host with exact adaptations at the GS consumer. CMake
