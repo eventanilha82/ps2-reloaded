@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "kind": "Source-built native GS/Metal qualification with coherent C47 AOT; experimental integration",
+  "platform": "macOS ARM64 / Apple M4",
+  "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+  "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+  "GS_source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "mechanism": "Rust imports existing bound EE/VU AOT and builds the original GS/Metal with the PS2 Web SDL/audio host. The ownership fixture services the macOS main queue while workers construct and close the original Metal device.",
+  "test_regression": {
+    "baseline": {
+      "private_file": ".work/m6-metal/2026-11-18/component-check/result.json",
+      "sha256": "c009465c5fbed42bb6b507de059527dd1dcddb64cb81c99a7bdf1e88f5906022"
+    },
+    "baseline_timeout_seconds": 120,
+    "baseline_stack": {
+      "private_file": ".work/m6-metal/2026-11-18/component-deadlock-stack/stack.txt",
+      "sha256": "0fd2c844dd1fc9dc0d7a218c56c61ac5751782755f8b2813588e70d96aae6e7e"
+    },
+    "confirmed_wait": "GSDeviceMTL::Create -> synchronous dispatch to the unserviced main queue",
+    "candidate": {
+      "private_file": ".work/m6-metal/2026-11-18/component-check-fixed/result.json",
+      "sha256": "f8f2fe7dfa5fdffe0de4c549bebabc348db0b5acf986c0daeca2d5a388e55ef8"
+    },
+    "session_cases": 8490,
+    "value_and_contract_checks": 871375320,
+    "failures": 0,
+    "host_errors": 0,
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "test_source_sha256": "1ef00e16cfb8f339229a84cba809f7a76987c5e1598b4a1818e4e53a8ee1a1d1",
+    "cmake_source_sha256": "673a0ae9739dedb3f14a45101175bbd20d75f1892cce8d41491bb0f6ba2bcb7d",
+    "renderer_or_guest_logic_changed": false
+  },
+  "games": {
+    "gow1": {
+      "build": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-build.json",
+        "sha256": "2b604b8315877a3d136ca50fb8aeb5d48c7eb0861db2e9d7f3374483eaf2205a"
+      },
+      "result": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-menu-2x/result.json",
+        "sha256": "8d5aa063bb345f334af8281aecbc227f093cfe149d4a91f6eeb3fe273e8e1bec"
+      },
+      "runner_sha256": "83b2363efae227ebf280d101624c056970584563309539b4cc330e91b180fa5c",
+      "AOT_archive_sha256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+      "snapshot_format": 12,
+      "frames": 3001,
+      "internal_scale": 2,
+      "captures": 10,
+      "captured_dimensions": [
+        1024,
+        896
+      ],
+      "original_menu_card_load": true,
+      "loaded_runtime_snapshot": false,
+      "source_card_unchanged": true,
+      "canonical_card_unchanged": true,
+      "explicit_owner_teardown": true
+    },
+    "gow2": {
+      "build": {
+        "private_file": ".work/m6-metal/2026-11-18/gow2-build-03.json",
+        "sha256": "b9d7f6334ba1c77e576f66d6d12f16a34fd6470fe1bd21d66441c7bb8b9d5cce"
+      },
+      "result": {
+        "private_file": ".work/m6-metal/2026-11-18/gow2-menu-2x/result.json",
+        "sha256": "273550ca30d851789f7b3267297df1793ec7c6c325b108f18981d09f91a10fad"
+      },
+      "runner_sha256": "7706f0fa2cebb1de69125237d881f4190d044a712d3f957fc5d5f8a74a23d5cc",
+      "AOT_archive_sha256": "e8e1c31d8ed73540865b688ea36d4ec0d59f7063c4362babf63427ec3357b26b",
+      "snapshot_format": 12,
+      "frames": 3001,
+      "internal_scale": 2,
+      "captures": 10,
+      "captured_dimensions": [
+        1024,
+        896
+      ],
+      "original_menu_card_load": true,
+      "loaded_runtime_snapshot": false,
+      "source_card_unchanged": true,
+      "canonical_card_unchanged": true,
+      "explicit_owner_teardown": true
+    }
+  },
+  "validation_boundary": {
+    "source_and_trash_reads_denied": true,
+    "normal_runner_promotion": false,
+    "focused_FPS_audio_acceptance": false,
+    "full_snapshot_acceptance": false,
+    "Linux_Windows_execution": false,
+    "M5_M6_M7_closed": false
+  },
+  "limits": [
+    "Component pixels/ownership and finite headless game replays do not certify focused FPS, audible output, window transitions, long AV sync or campaigns.",
+    "Native Metal machine snapshots use version12; restored GPU pixel history and complete game-state acceptance remain open.",
+    "The target policy still requires separate Linux/Vulkan and Windows/Direct3D12 builders and execution."
+  ],
+  "project_check": {
+    "private_file": ".work/m6-metal/2026-11-18/project-check-result.json",
+    "sha256": "0f520a1f51e2f8fc68d7bdde48009c8f19fcd7e6626a43fee7365fbf2d66c6c6",
+    "exit": 0,
+    "rust_tests": 29,
+    "python_tests": 46
+  }
+}

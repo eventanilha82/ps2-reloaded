@@ -85,6 +85,11 @@ the game's original mode and projection; stretching the output does not qualify.
    ends in a different combat situation. Independent comparison must decide
    fidelity; serialized state and external media are separate inputs.
    [Precision frontier](../evidence/gow1-precision-replay.json).
+   The second Hydra and submerged transition are revalidated in C47 and
+   the original reference through pad input. Different checkpoints do not
+   establish state/timing equality; measured NTSC cycles per vblank require
+   video-mode-specific investigation.
+   [Progression and limits](../evidence/gow1-hydra-c47.json).
    C47 expands the EE numerical gate with 359 cases/380 published console
    values; DIV/SQRT use the already reused integer bodies. Game states,
    timing and progression retain their own acceptance requirements.

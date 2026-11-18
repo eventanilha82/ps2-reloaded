@@ -139,8 +139,8 @@ partial consumption, DMA chains and timing remain open.
 
 ## Experimental GS runner build
 
-C42 provides a macOS ARM64 developer entry after the normal game build and
-preparation of pinned GS prerequisites:
+The developer builder selects GS/Metal on macOS ARM64 after the normal
+game build and preparation of pinned GS prerequisites:
 
 ```sh
 scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_runner -- \
@@ -158,6 +158,12 @@ the original runtime/host with exact adaptations at the GS consumer. CMake
 imports AOT and exported component targets, compiling the runtime and host
 bridge. It neither regenerates EE/VU nor uses the component's test services.
 
+The ownership fixture services the [macOS main queue](https://developer.apple.com/documentation/dispatch/dispatch_get_main_queue)
+while worker threads create and close the original Metal device. These
+operations dispatch synchronously to AppKit even without a window; blocking
+the main thread in `join` would prevent completion. This is a host contract;
+the renderer remains original. [Validation](../evidence/gs-metal-build.json).
+
 Identity includes sources, adaptations, SDL, AOT and component receipt.
 GS sources/headers, libraries and inputs are checked before/after building;
 changes during compilation prevent installation. Locks cover game, component
@@ -166,10 +172,11 @@ experimental executable survives compilation/signing. Warm builds reuse
 compatible objects. This entry does not rewrite normal receipts, runner,
 AOT or cards.
 
-Experimental machine snapshots use version 11 and read version 10; normal
-snapshots remain 7. GS envelope format 2 preserves target-size history and reads
-format 1 without inventing missing data. Full visual parity, focused
-performance/audio and other platforms retain separate acceptance.
+GS/Metal machine snapshots use version 12 with explicit backend identity.
+GS/wgpu uses version 11 and reads version 10; normal snapshots remain 7.
+GS envelope format 2 preserves target-size history and reads format 1 without
+inventing missing data. Full visual parity, focused performance/audio and
+other platforms retain separate acceptance.
 [State and limits](../evidence/gs-target-history.json).
 
 The component prepares a complete active tree addressed by its recipes, with

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "kind": "Qualified independent progression observation; no frame/state-equivalence claim",
+  "game": "God of War / SCUS_973.99",
+  "native": {
+    "result": {
+      "private_file": ".work/m5-closeout/2026-11-18/native-hydra-03/result.json",
+      "sha256": "9a8b797ca6076e8e208c3c11c7041448ba6f2e0048b1c673cd69409dc76fcf88"
+    },
+    "runner_sha256": "4f0e0c6d0b3aaff0cbf351b7768fe6409c3eeb9b84a247fb6338c5219f0ef985",
+    "start_state_sha256": "71655066b7a6c0da590572430ed26776cd3f6dd2d175d39ef26422ee8707dd6d",
+    "start_frame": 65340,
+    "saved_frame": 66540,
+    "end_state_sha256": "5eaf87940b3fb430ea4a2ce9b0dfb7076e94046778a0b801eba917920bb38820",
+    "internal_scale": 1,
+    "observed": "Hydra low-health combat continues, followed by the submerged ship interior.",
+    "final_frame": {
+      "private_file": ".work/m5-closeout/2026-11-18/native-hydra-03/frames/frame_66540.ppm",
+      "sha256": "f0575bcbb7076b32dc4b39129d675266e88c1452bedb377a9e405fbee4a39ef6"
+    },
+    "card_unchanged": true,
+    "game_code_edits": false
+  },
+  "reference": {
+    "core": "Original pinned PCSX2 2.8.2 x86_64 under Rosetta; private headless host",
+    "core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "input": "Original InputRecording pad playback and original VMManager save/load; no guest memory, clocks or game edits",
+    "segments": [
+      {
+        "result": {
+          "private_file": ".work/m5-reference-checkpoints/2026-11-17/m5resume1801/result.json",
+          "sha256": "9271e1aca5b2b1cb573dfe29ad956698f78c259c5d5815fcc9b476cdf5a2d603"
+        },
+        "start_frame": 55665,
+        "end_frame": 57525,
+        "end_EE_cycle": 283029580353
+      },
+      {
+        "result": {
+          "private_file": ".work/m5-reference-checkpoints/2026-11-17/m5resume1802/result.json",
+          "sha256": "dd6d92ff3241b707ff949ac9a87863444e6e94ec5d30b5be778a1a775024cc72"
+        },
+        "start_frame": 57525,
+        "end_frame": 59325,
+        "end_EE_cycle": 291885796353
+      },
+      {
+        "result": {
+          "private_file": ".work/m5-reference-checkpoints/2026-11-17/m5resume1803/result.json",
+          "sha256": "6146cf2d93ce9d80347d69582c27bcb1732ad4cd50fe4440db11064b387d332d"
+        },
+        "start_frame": 59325,
+        "end_frame": 61725,
+        "end_EE_cycle": 303694084353
+      },
+      {
+        "result": {
+          "private_file": ".work/m5-reference-checkpoints/2026-11-17/m5resume1804/result.json",
+          "sha256": "cf677b2c5774fcab3becb44876903ba900c67f26e78ae7348ac4511bf330e4f0"
+        },
+        "start_frame": 61725,
+        "end_frame": 62925,
+        "end_EE_cycle": 309598228353
+      },
+      {
+        "result": {
+          "private_file": ".work/m5-reference-checkpoints/2026-11-17/m5resume1805/result.json",
+          "sha256": "47e76b85c505b37f84ab11b805380c82ead8919f2431eae9c12a4d118656fb7b"
+        },
+        "start_frame": 62925,
+        "end_frame": 64125,
+        "end_EE_cycle": 315502372353
+      }
+    ],
+    "frames_across_segments": 8460,
+    "intermediate_save_loads": 4,
+    "observed": "Hydra encounter progresses to the same submerged ship area.",
+    "final_frame": {
+      "private_file": ".work/m5-reference-checkpoints/2026-11-17/m5resume1805/frames/God of War_frame64110.png",
+      "sha256": "08201637074838347f0ed7318705b073cb4cdcf46c83c0f0bd4413fa8f269d4c"
+    }
+  },
+  "comparison": {
+    "qualitative_progression_supported": true,
+    "same_initial_state": false,
+    "same_absolute_frames": false,
+    "whole_state_or_pixel_equality_claim": false,
+    "independent_timing_accepted": false
+  },
+  "clock_observation": {
+    "reference_EE_cycles_per_vblank": 4920120,
+    "observed_equal_intervals": 4,
+    "native_NTSC_EE_cycles_per_vblank": 4915200,
+    "status": "Open mode-dependent scheduling diagnosis; the reference uses a temporary60Hz rate before video-mode initialization and distinct configured rates. No timing code changed in this increment.",
+    "scope": "Simulator cycle observations, not a new physical-console measurement or a focused FPS benchmark",
+    "native_C47_frame_cycles_rule": "kEeClock / (PAL ? 50 : 60)"
+  },
+  "limits": [
+    "The native/reference seeds and frame ranges differ; this supports a finite gameplay transition, not identical physics, timing or whole-state behavior.",
+    "The historical14100frame input sequence remains a separate replay; the current run uses ordinary newly recorded pad input.",
+    "Campaigns, extended AV sync, other save points/slots and physical-controller acceptance remain open."
+  ]
+}

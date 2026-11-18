@@ -113,6 +113,12 @@ flags e VU preservam seus contratos. É validação finita por observações de
 terceiros; progressão, timing e desempenho dos jogos exigem evidência própria.
 [Escopo C47](evidence/ee-divunit-results.json).
 
+No replay privado C47, a segunda Hydra e a transição ao trecho submerso
+foram revalidadas desde um checkpoint. O core original PCSX2 alcança a mesma
+área com seu input gravado. Os pontos de partida e frames são distintos:
+trata-se de progressão qualitativa, com estado e timing ainda abertos.
+[Revalidação e limite de cadência](evidence/gow1-hydra-c47.json).
+
 Os snapshots normais C47/v7 foram conferidos por execução contínua e retomada
 em trechos de 1.200 frames por jogo: arquivos finais inteiros, ciclos e dez
 capturas pós-corte coincidem. Um controle de input detecta diferenças reais.

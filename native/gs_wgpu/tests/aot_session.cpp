@@ -24,6 +24,9 @@
 #include <chrono>
 #include <stdexcept>
 #include <thread>
+#ifdef PS2_RELOADED_GS_METAL
+#include <CoreFoundation/CFRunLoop.h>
+#endif
 
 extern unsigned host_errors, present_callbacks;
 void release_gs_host_memory();
@@ -249,24 +252,36 @@ void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qword
 }
 void concurrent_constructors(gswgpu::Context* context) {
     UI ui; const auto old_renderer = GSConfig.Renderer; const auto old_scale = GSConfig.UpscaleMultiplier;
-    std::atomic<unsigned> arrived{0}, finished{0}, accepted{0}, refused{0}, unexpected{0};
+    std::atomic<unsigned> arrived{0}, finished{0}, exited{0}, accepted{0}, refused{0}, unexpected{0};
     std::atomic<bool> start{false}, release{false};
     auto contender = [&] {
         ps2::host::AutoreleasePool pool; ++arrived;
         while (!start.load()) std::this_thread::yield();
         std::unique_ptr<gswgpu::AotSession> session;
         try { session = std::make_unique<gswgpu::AotSession>(context, RenderAPI::Metal, 1); ++accepted; }
-        catch (const std::logic_error&) { ++refused; ++finished; return; }
-        catch (...) { ++unexpected; ++finished; return; }
-        ++finished; while (!release.load()) std::this_thread::yield(); session->close();
+        catch (const std::logic_error&) { ++refused; ++finished; ++exited; return; }
+        catch (...) { ++unexpected; ++finished; ++exited; return; }
+        ++finished; while (!release.load()) std::this_thread::yield(); session->close(); ++exited;
+    };
+    // The original Metal device dispatches layer creation and destruction to
+    // the main queue even in surfaceless sessions. Service it through close.
+    const auto yield_to_host = [] {
+#ifdef PS2_RELOADED_GS_METAL
+        CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.001, true);
+#else
+        std::this_thread::yield();
+#endif
     };
     std::thread first(contender), second(contender);
     const auto until = std::chrono::steady_clock::now() + std::chrono::seconds(15);
-    while (arrived.load() != 2 && std::chrono::steady_clock::now() < until) std::this_thread::yield();
+    while (arrived.load() != 2 && std::chrono::steady_clock::now() < until) yield_to_host();
     start = true;
-    while (finished.load() != 2 && std::chrono::steady_clock::now() < until) std::this_thread::yield();
-    const bool completed = finished.load() == 2; release = true; first.join(); second.join();
-    require(completed && accepted == 1 && refused == 1 && unexpected == 0, "session_concurrent_constructors_single_global_owner");
+    while (finished.load() != 2 && std::chrono::steady_clock::now() < until) yield_to_host();
+    const bool completed = finished.load() == 2; release = true;
+    const auto close_until = std::chrono::steady_clock::now() + std::chrono::seconds(15);
+    while (exited.load() != 2 && std::chrono::steady_clock::now() < close_until) yield_to_host();
+    first.join(); second.join();
+    require(completed && exited == 2 && accepted == 1 && refused == 1 && unexpected == 0, "session_concurrent_constructors_single_global_owner");
     require(!g_gs_device && !g_gs_renderer && GSConfig.Renderer == old_renderer && GSConfig.UpscaleMultiplier == old_scale,
         "session_concurrent_constructors_preserve_globals_and_configuration");
     gswgpu::AotSession next(context, RenderAPI::Metal, 1); next.close();

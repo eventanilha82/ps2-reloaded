@@ -112,6 +112,12 @@ VU retain their contracts. This is finite validation against third-party
 observations; game progression, timing and performance need their own evidence.
 [C47 scope](../evidence/ee-divunit-results.json).
 
+The private C47 replay revalidates the second Hydra and transition into the
+submerged ship area from a checkpoint. The original PCSX2 core reaches the
+same area using its recorded pad input. Starting points and frames differ:
+this is qualitative progression; state and timing remain open.
+[Revalidation and cadence limit](../evidence/gow1-hydra-c47.json).
+
 Normal C47/v7 snapshots were checked through continuous and resumed
 1,200-frame intervals per game: entire final files, cycle counts and ten
 post-split captures match. An input control detects actual differences.

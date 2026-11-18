@@ -11,6 +11,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | M7 | Preparation: ARM64 CLI ZIP with notices and integrity; distribution signing/notarization and Linux/Windows pending |
 | M6 | GS/Metal prioritized on macOS; target selection and experimental Rust/CMake build. Integration, transitions and both-game acceptance pending; GS/wgpu experimental |
+| C47 GS/Metal build | Rust/CMake imports coherent AOT for both games; 8,490 own cases/871,375,320 checks pass at 1×/2×/4×. Real menu loads and ten 1024×896 captures per game, explicit teardown and preserved cards; focused FPS/audio and adoption remain open. [Scope](../evidence/gs-metal-build.json) |
+| C47 GoW I revalidation | Second Hydra and submerged-area transition observed natively and in the original reference with recorded pad input. Different checkpoints/frames; no whole-state or timing equality. [Scope](../evidence/gow1-hydra-c47.json) |
 | Hardware GS proof | PCSX2 2.8.2 without guest CPU: 184,320 pixel comparisons, native/physical readback and freeze/defrost; no game or FPS measurement |
 | GS + AOT proof | Fixtures: 65,319 checks per scale at 1×/2×/4×; continuous/resumed replay with identical entire state. Owner observed GoW II at 2×/4×; window-transition audio cut and correction performance remain open |
 | GS + wgpu assessment | 39 synthetic cases/60,672 pixels checked on M4: GS pipelines, texture, blending, ordered feedback, copy-based DATE and depth; three controls detect a frozen copy. Complete backend, variants, scenes and FPS pending |
@@ -60,16 +62,17 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
 | CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
-| Next closure | Evaluate Metal coalescing and VU AOT coverage at 2× with focus and audio; integrate the candidate only after acceptance, before new 4× measurements |
+| Next closure | Validate focused GS/Metal 2×, audio and window transitions in both games; expand to 4× after acceptance. Investigate independent EE/GS cadence in M5 |
 
 ## Current contracts
 
 - GoW I/II share PS2 Web Recomp → wgpu → Metal. AOT sources, receipts and
   saves remain per title; refresh preserves persistence.
-- The prioritized direction reuses PCSX2 GS over wgpu and the existing
-  window/audio host, retaining macOS/Windows/Linux as targets. AOT execution
-  remains the experimental component's integration boundary; current runners
-  are preserved until game and performance acceptance.
+- The priority is stabilizing PCSX2 GS/Metal on macOS with EE/VU AOT and
+  the existing SDL/audio host. Rust selects the target backend; Vulkan/Linux
+  and Direct3D 12/Windows still need their own builders and execution.
+  GS/wgpu remains experimental; current runners are preserved until the
+  replacement passes both games, window transitions and performance gates.
 - C18 keeps synchronized presentation. C19 publishes EOF at producer
   completion and makes final PCM visible before draining.
 - C20 signals AppKit availability and avoids new acquisitions while the

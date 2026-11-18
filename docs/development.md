@@ -140,8 +140,8 @@ continuam abertos. [Método](differential-testing.md#transferências-dmavif).
 
 ## Build experimental do runner GS
 
-C42 oferece uma entrada de desenvolvimento macOS ARM64 após o build normal
-do jogo e o preparo dos pré-requisitos GS fixados:
+O builder de desenvolvimento seleciona GS/Metal no macOS ARM64 após o build
+normal do jogo e o preparo dos pré-requisitos GS fixados:
 
 ```sh
 scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_runner -- \
@@ -159,6 +159,12 @@ o runtime/host original com adaptações exatas no consumidor GS. CMake importa
 o AOT e os targets exportados do componente, compilando o runtime e a ponte
 de host. Não regenera EE/VU nem usa os serviços de teste do componente.
 
+O teste de propriedade atende a [fila principal do macOS](https://developer.apple.com/documentation/dispatch/dispatch_get_main_queue)
+enquanto as threads criam e fecham o device Metal original. Essas operações
+usam despacho síncrono para o AppKit mesmo sem janela; bloquear a thread
+principal no `join` impediria o teste de terminar. O contrato é do host,
+com o renderer original preservado. [Validação](evidence/gs-metal-build.json).
+
 A identidade inclui fontes, adaptações, SDL, AOT e receipt do componente.
 Fontes/headers GS, bibliotecas e inputs são conferidos antes/depois do build;
 alterações durante a compilação impedem instalar o resultado. Locks separam
@@ -167,10 +173,11 @@ o executável experimental anterior é preservado durante compilação e assinat
 Builds aquecidos reaproveitam os objetos compatíveis. Receipts, runner normal,
 AOT e cards não são reescritos por essa entrada.
 
-O snapshot experimental de máquina usa versão 11 e lê a versão 10; o normal
-permanece em 7. O envelope GS formato 2 preserva o histórico de dimensões e
-lê o formato 1 sem inventar dados ausentes. Paridade visual completa,
-desempenho/áudio com foco e outras plataformas mantêm aceite separado.
+O snapshot GS/Metal usa versão 12, com identidade de backend explícita.
+O GS/wgpu usa versão 11 e lê a versão 10; o normal permanece em 7.
+O envelope GS formato 2 preserva o histórico de dimensões e lê o formato 1
+sem inventar dados ausentes. Paridade visual completa, desempenho/áudio
+com foco e outras plataformas mantêm aceite separado.
 [Estado e limites](evidence/gs-target-history.json).
 
 O componente prepara uma árvore ativa completa, identificada pelas receitas,
