@@ -102,5 +102,132 @@ class PackageTests(unittest.TestCase):
             self.assertFalse((scripts / '__pycache__').exists())
 
 
+class NativeGsPackageTests(unittest.TestCase):
+    def inputs(self, root):
+        # Own data exercises packaging identities; it is not a GPU executable
+        # or a replacement for the real GS source/build consumer test.
+        for name in ['third_party', 'native/gs_wgpu', '.tools/installed']:
+            (root / name).mkdir(parents=True, exist_ok=True)
+        archive = root / 'own-source.tar.gz'
+        archive.write_bytes(b'Own synthetic source archive payload')
+        files = {}
+        for name in ['default.metallib', 'Metal22.metallib', 'Metal23.metallib']:
+            path = root / '.tools/installed' / name
+            path.write_bytes(('Own synthetic resource ' + name).encode())
+            files[name] = package.digest(path)
+        config = f"""[[reference]]
+name = "pcsx2-gs-metal-proof"
+version = "own-v1"
+commit = "own-revision"
+source_url = "https://example.invalid/own-source.tar.gz"
+source_sha256 = "{package.digest(archive)}"
+license = "GPL-3.0-or-later"
+[gs_metal]
+version = "own-v1"
+source_commit = "own-revision"
+resources_dir = ".tools/installed"
+package_resources_dir = "share/gs-metal/own-v1"
+[gs_metal.files]
+"""
+        config += '\n'.join(f'{json.dumps(name)} = {json.dumps(checksum)}'
+                            for name, checksum in files.items()) + '\n'
+        (root / 'third_party/pins.toml').write_text(config)
+        (root / 'native/gs_wgpu/source.json').write_text(json.dumps({
+            'pcsx2_commit': 'own-revision', 'archive_sha256': package.digest(archive)}))
+        return archive
+
+    def test_native_inputs_and_inventory_bind_every_source_shader_and_revision(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            archive = self.inputs(root)
+            native, rows = package.native_gs_inputs(root, archive)
+            original = {str(source): package.digest(source) for source, _, _ in rows}
+            output = root / 'output'
+            for name in ['third_party/pins.toml', 'native/gs_wgpu/source.json']:
+                package.copy_regular(root / name, output / name)
+            package.copy_native_gs_inputs(rows, output)
+            files = {str(path.relative_to(output)): {'sha256': package.digest(path),
+                     'mode': path.stat().st_mode & 0o777}
+                     for path in output.rglob('*') if path.is_file()}
+            metadata = {'schema': 1, 'platform': 'macos-aarch64', 'signing': 'ad-hoc-local',
+                        'notarized': False, 'native_gs': native, 'files': files}
+            (output / 'package.json').write_text(json.dumps(metadata))
+            self.assertEqual(package.verify(output), metadata)
+            self.assertEqual(len(native['files']), 4)
+            self.assertFalse(native['build_headers_libraries_bundled'])
+            self.assertTrue(all(package.digest(Path(name)) == checksum
+                                for name, checksum in original.items()))
+            metadata['native_gs']['source_commit'] = 'different-revision'
+            (output / 'package.json').write_text(json.dumps(metadata))
+            with self.assertRaisesRegex(ValueError, 'GS package identity'):
+                package.verify(output)
+
+    def test_bad_or_linked_source_archive_is_refused_before_copy(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            archive = self.inputs(root)
+            original = archive.read_bytes()
+            archive.write_bytes(b'different own data')
+            with self.assertRaisesRegex(ValueError, 'differs from its pin'):
+                package.native_gs_inputs(root, archive)
+            archive.write_bytes(original)
+            link = root / 'linked-archive'
+            link.symlink_to(archive)
+            with self.assertRaisesRegex(ValueError, 'differs from its pin'):
+                package.native_gs_inputs(root, link)
+            self.assertFalse((root / 'output').exists())
+
+    def test_present_packaged_resources_never_hide_damage_with_installed_fallback(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            archive = self.inputs(root)
+            native, rows = package.native_gs_inputs(root, archive)
+            destination = root / native['metal_resource_directory']
+            destination.mkdir(parents=True)
+            for source, name, _ in rows[1:]:
+                package.copy_regular(source, root / name)
+            packaged, packaged_rows = package.native_gs_inputs(root, archive)
+            self.assertEqual(packaged, native)
+            self.assertTrue(all(source.parent.resolve() == destination.resolve()
+                                for source, _, _ in packaged_rows[1:]))
+            damaged = destination / 'default.metallib'
+            damaged.write_bytes(b'changed own resource')
+            with self.assertRaisesRegex(ValueError, 'differs from its pin'):
+                package.native_gs_inputs(root, archive)
+            damaged.unlink()
+            with self.assertRaisesRegex(ValueError, 'inventory differs'):
+                package.native_gs_inputs(root, archive)
+            # The valid developer source is still present throughout.
+            self.assertTrue((root / '.tools/installed/default.metallib').is_file())
+
+    def test_copy_rechecks_inputs_and_refuses_replacing_existing_members(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            archive = self.inputs(root)
+            _, rows = package.native_gs_inputs(root, archive)
+            source = rows[1][0]
+            original = source.read_bytes()
+            source.write_bytes(b'changed after preflight')
+            output = root / 'output'
+            with self.assertRaisesRegex(ValueError, 'changed during packaging'):
+                package.copy_native_gs_inputs(rows, output)
+            source.write_bytes(original)
+            preserved = package.digest(output / rows[0][1])
+            with self.assertRaisesRegex(ValueError, 'already exists'):
+                package.copy_native_gs_inputs(rows, output)
+            self.assertEqual(package.digest(output / rows[0][1]), preserved)
+
+    def test_source_recipe_and_shader_revisions_cannot_be_mixed(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            archive = self.inputs(root)
+            path = root / 'native/gs_wgpu/source.json'
+            data = json.loads(path.read_text())
+            data['pcsx2_commit'] = 'other-own-revision'
+            path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, 'revisions differ'):
+                package.native_gs_inputs(root, archive)
+
+
 if __name__ == '__main__':
     unittest.main()

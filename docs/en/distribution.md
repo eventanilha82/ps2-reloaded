@@ -38,6 +38,39 @@ additional files. Do not relocate already built caches/receipts; they contain
 absolute paths. Cards are persistent and must be preserved when updating.
 [Persistence](memory-cards.md).
 
+## Packaged GS/Metal inputs
+
+To include the pinned GS source archive and the installed version's three
+Metal shader libraries:
+
+```sh
+python3 scripts/package_macos.py --gs-source-archive "/path/pcsx2-original-source.tar.gz"
+```
+
+The packager checks revision/SHA-256 before compiling the CLI. Open sources
+go to `share/gs-source/pcsx2-source.tar.gz`; the three `.metallib` files go to
+`share/gs-metal/v2.8.2`. `package.json.native_gs` binds all four files to their
+pinned sources/resources and the GS GPL license. The ZIP retains adapter
+sources and notices; each game's runner is built locally.
+
+After checking the inventory and running bootstrap, opt-in consumption uses
+the same CLI actions:
+
+```sh
+./ps2-reloaded build "/path/to/your-game.iso"
+./ps2-reloaded build-gs gow2 share/gs-source/pcsx2-source.tar.gz
+./ps2-reloaded verify gow2 --native-gs
+./ps2-reloaded run gow2 --native-gs --scale 2
+```
+
+GS builds require `pkg-config` and headers/libraries at the versions pinned
+in `build_dependency` and `gs_macos_runtime`; the packager does not install
+them. Rust prefers packaged shaders and refuses altered, missing or linked
+inputs without hiding an incomplete package through developer-installation
+fallback. Built artifacts receive their own resources and dylib closure.
+This path remains experimental, with separate consumer, game, window/audio
+and performance acceptance.
+
 ## Current qualification
 
 The C48 candidate comes from a clean `main`. Extraction into a path containing
@@ -68,10 +101,9 @@ and the eight libraries' instructions are checked. These probes use dummy
 audio and no windows; they do not accept game fidelity or FPS.
 [Evidence and limits](../evidence/macos-gs-libraries.json).
 
-This prepares local GS/Metal artifacts. The qualified CLI ZIP above still
-covers the previous default runtime; bringing the accepted backend into
-bootstrap, installation/update and consumer packaging remains open. GS
-builds still require pinned local headers/packages and the source archive.
+The C48-qualified ZIP covers the previous default runtime. The GS/Metal
+input option above prepares the next consumer qualification; backend adoption,
+installation/update and delivery criteria remain open.
 
 ## Delivery criteria
 

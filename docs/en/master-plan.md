@@ -116,6 +116,9 @@ stretched output does not satisfy the requirement.
 - [x] Pinned GS/Metal transitive dylibs/notices copied by hash with relative
   load paths. Own outside-project probe and both-game boots with Homebrew/GS
   caches denied. [Scope](../evidence/macos-gs-libraries.json).
+- [x] Package option with pinned GS source/three Metal shaders, retaining
+  local header/dylib requirements and separate consumer/backend acceptance.
+  [Contract](distribution.md#packaged-gsmetal-inputs).
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
 - [ ] Actual Developer ID signing, Apple submission/notarization and validation.

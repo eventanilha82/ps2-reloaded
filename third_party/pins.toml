@@ -121,6 +121,7 @@ source_commit = "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
 url = "https://github.com/PCSX2/pcsx2/releases/tag/v2.8.2"
 license = "GPL-3.0+"
 resources_dir = ".tools/pcsx2/v2.8.2/PCSX2-v2.8.2.app/Contents/Resources"
+package_resources_dir = "share/gs-metal/v2.8.2"
 [gs_metal.files]
 "default.metallib" = "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
 "Metal22.metallib" = "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc"

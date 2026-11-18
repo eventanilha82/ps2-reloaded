@@ -38,6 +38,38 @@ criam arquivos adicionais. Não mova caches/receipts já construídos para outra
 pasta; eles registram caminhos absolutos. Cards são persistentes e precisam
 ser preservados nas atualizações. [Persistência](memory-cards.md).
 
+## Entradas GS/Metal no pacote
+
+Para incluir o archive GS fixado e os três shaders Metal da versão instalada:
+
+```sh
+python3 scripts/package_macos.py --gs-source-archive "/caminho/pcsx2-original-source.tar.gz"
+```
+
+O empacotador confere revisão e SHA-256 antes de compilar a CLI. As fontes
+abertas seguem em `share/gs-source/pcsx2-source.tar.gz`; os três `.metallib`,
+em `share/gs-metal/v2.8.2`. `package.json.native_gs` vincula os quatro arquivos
+às fontes/recursos fixados e à licença GPL do GS. O ZIP conserva as fontes do
+adaptador e os avisos; o runner de cada jogo é construído localmente.
+
+Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
+as mesmas ações da CLI:
+
+```sh
+./ps2-reloaded build "/caminho/para/seu-jogo.iso"
+./ps2-reloaded build-gs gow2 share/gs-source/pcsx2-source.tar.gz
+./ps2-reloaded verify gow2 --native-gs
+./ps2-reloaded run gow2 --native-gs --scale 2
+```
+
+O build GS requer `pkg-config` e os headers/bibliotecas nas versões fixadas
+em `build_dependency` e `gs_macos_runtime`; eles não são instalados pelo
+empacotador. Rust prefere os shaders do pacote e recusa dados alterados,
+ausentes ou vinculados, sem recorrer à instalação de desenvolvimento para
+ocultar um pacote incompleto. Os artefatos construídos recebem recursos e
+fechamento de dylibs próprios. O caminho continua experimental e mantém
+aceite de consumo, jogos, janela/áudio e desempenho separado.
+
 ## Qualificação atual
 
 O candidato da revisão C48 parte de uma `main` limpa. A extração em pasta
@@ -68,10 +100,9 @@ assinaturas e instruções das oito bibliotecas são conferidas. São testes
 sem janela, com áudio dummy, que não aceitam fidelidade dos jogos ou FPS.
 [Evidência e limites](evidence/macos-gs-libraries.json).
 
-Isso prepara os artefatos locais GS/Metal. O ZIP CLI qualificado acima ainda
-cobre o runtime padrão anterior; incorporar o backend aceito ao bootstrap,
-à instalação/atualização e ao pacote de consumo permanece pendente. O build
-GS ainda exige os headers/pacotes locais fixados e o archive de fontes.
+O ZIP qualificado em C48 cobre o runtime padrão anterior. A opção de
+entradas GS/Metal acima prepara a próxima qualificação de consumo; adoção
+do backend, instalação/atualização e critérios de entrega permanecem abertos.
 
 ## Critérios de entrega
 

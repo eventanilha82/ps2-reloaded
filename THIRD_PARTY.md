@@ -36,6 +36,10 @@ instaladas, incluindo Brotli/SharpYUV. Novos artefatos GS/Metal recebem cópias
 verificadas com caminhos/assinaturas adaptados, sem alterar suas instruções.
 Os notices acompanham o conjunto privado; o ZIP CLI qualificado ainda não
 inclui esse runtime gráfico. [Preparação e escopo](docs/distribution.md#bibliotecas-do-gsmetal).
+O modo `--gs-source-archive` do pacote inclui o archive original de fontes
+PCSX2 fixado e três bibliotecas de shaders Metal correspondentes, sob a GPL
+do GS. Revisão, origem e hashes acompanham `package.json.native_gs`; o archive
+conserva as fontes e seus avisos. Headers/dylibs de build continuam locais.
 O GS usa também zlib do SDK macOS (Zlib) e fmt (MIT), cpuinfo (BSD-2-Clause),
 VIXL (BSD-3-Clause), ImGui (MIT) e LZMA SDK (domínio público) incluídos na
 fonte PCSX2 fixada. Seus arquivos de licença permanecem na árvore preparada.
