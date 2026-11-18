@@ -98,6 +98,15 @@ unidades candidatas; os archives reutilizados não são inteiramente instrumenta
 [Gate e limites](evidence/spu2-runtime-bridge.json) ·
 [Prova isolada anterior](evidence/spu2-native-component.json).
 
+A ligação privada ao AOT/GS/Metal dos dois jogos completa boots de 600 frames
+até o menu com PCM não nulo. A comparação com o mixer vigente preserva 2/10
+capturas em GoW I e 3/9 em GoW II; o controle repetido de GoW I conserva todas
+as imagens e PCM. O agrupamento de eventos não recupera a contagem GS anterior.
+Essas diferenças exigem comparação independente do timing dos jogos; não
+constituem causa isolada, ganho ou regressão de fidelidade comprovados.
+Não houve aceite de gameplay, estado, escuta ou desempenho.
+[Ligação e controles](evidence/spu2-game-linkage.json).
+
 ## UI e consumidor GS
 
 SDL/AppKit permanecem na thread principal. Um consumidor do runtime existente

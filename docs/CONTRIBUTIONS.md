@@ -529,3 +529,8 @@ O SPU2 dos jogos não mudou. Espelhamento IOP, cobertura DSP/MMIO ampliada,
 EOF, estado de jogo, pacote, escuta, AV sync e desempenho permanecem abertos.
 [Implementação e uso](audio-timing.md#componente-dsp-original-em-arm64) ·
 [Evidência](evidence/spu2-runtime-bridge.json).
+
+A ligação privada aos dois AOTs chega ao menu em 600 frames, com PCM. As
+diferenças de imagens e timing em relação ao mixer anterior permanecem sem
+expectativa independente de jogo; não são aceitas como melhora nem corrigidas
+por ajuste de clock. [Controle](evidence/spu2-game-linkage.json).

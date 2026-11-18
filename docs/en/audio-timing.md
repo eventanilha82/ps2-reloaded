@@ -96,6 +96,15 @@ candidate units; reused archives are not wholly instrumented.
 [Gate and limits](../evidence/spu2-runtime-bridge.json) ·
 [Earlier isolated proof](../evidence/spu2-native-component.json).
 
+Private linkage to both games' AOT/GS/Metal completes 600-frame boots to the
+menu with nonzero PCM. Against the current mixer, 2/10 GoW I and 3/9 GoW II
+captures remain equal; GoW I's same-binary repeat retains every image and PCM.
+Event batching does not recover the earlier GS command count. These differences
+require independent game-timing comparison; they establish neither an isolated
+cause nor an accepted fidelity improvement/regression. Gameplay, game-state,
+listening and performance remain unaccepted.
+[Linkage and controls](../evidence/spu2-game-linkage.json).
+
 ## UI and GS consumer
 
 SDL/AppKit stay on the main thread. An existing-runtime worker consumes
