@@ -87,9 +87,12 @@ the game's original mode and projection; stretching the output does not qualify.
    [Precision frontier](../evidence/gow1-precision-replay.json).
    The second Hydra and submerged transition are revalidated in C47 and
    the original reference through pad input. Different checkpoints do not
-   establish state/timing equality; measured NTSC cycles per vblank require
-   video-mode-specific investigation.
+   establish state/timing equality.
    [Progression and limits](../evidence/gow1-hydra-c47.json).
+   C48 aligns steady-state cadence in six CRT modes with the original reference
+   and prevents accumulated block overshoot. Mode-switch phase, complete
+   timers/blanking and game timing/AV sync remain open.
+   [Cadence and limits](../evidence/video-timing.json).
    C47 expands the EE numerical gate with 359 cases/380 published console
    values; DIV/SQRT use the already reused integer bodies. Game states,
    timing and progression retain their own acceptance requirements.

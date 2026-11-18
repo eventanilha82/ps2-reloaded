@@ -301,6 +301,7 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
         include_str!("../../../patches/ps2-web-recomp-card-shutdown.toml"),
         include_str!("../../../patches/ps2-web-recomp-fpu-control.toml"),
         include_str!("../../../patches/ps2-web-recomp-vif.toml"),
+        include_str!("../../../patches/ps2-web-recomp-video-timing.toml"),
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
@@ -434,6 +435,10 @@ mod tests {
                 include_str!("../../../patches/ps2-web-recomp-fpu-control.toml"),
             ),
             ("", include_str!("../../../patches/ps2-web-recomp-vif.toml")),
+            (
+                "",
+                include_str!("../../../patches/ps2-web-recomp-video-timing.toml"),
+            ),
             (
                 "../include/ps2",
                 include_str!("../../../patches/ps2-web-recomp-fpu-arithmetic.toml"),
@@ -632,6 +637,8 @@ mod tests {
             "system.cpp",
             "cop.cpp",
             "vif.cpp",
+            "hw.cpp",
+            "hw.hpp",
             "iop/spu2.cpp",
             "iop/sio2.cpp",
             "iop/sio2.hpp",

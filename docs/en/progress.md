@@ -12,6 +12,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M7 | Preparation: ARM64 CLI ZIP with notices and integrity; distribution signing/notarization and Linux/Windows pending |
 | M6 | GS/Metal prioritized on macOS; target selection and experimental Rust/CMake build. Integration, transitions and both-game acceptance pending; GS/wgpu experimental |
 | C47 GS/Metal build | Rust/CMake imports coherent AOT for both games; 8,490 own cases/871,375,320 checks pass at 1×/2×/4×. Real menu loads and ten 1024×896 captures per game, explicit teardown and preserved cards; focused FPS/audio and adoption remain open. [Scope](../evidence/gs-metal-build.json) |
+| C48 CRT cadence | Six modes compared with the original core; 30 AOT runs and two state cycles. Zero accumulated error in measured intervals; initial phase, complete timers and game timing/AV sync pending. [Scope](../evidence/video-timing.json) |
 | C47 GoW I revalidation | Second Hydra and submerged-area transition observed natively and in the original reference with recorded pad input. Different checkpoints/frames; no whole-state or timing equality. [Scope](../evidence/gow1-hydra-c47.json) |
 | Hardware GS proof | PCSX2 2.8.2 without guest CPU: 184,320 pixel comparisons, native/physical readback and freeze/defrost; no game or FPS measurement |
 | GS + AOT proof | Fixtures: 65,319 checks per scale at 1×/2×/4×; continuous/resumed replay with identical entire state. Owner observed GoW II at 2×/4×; window-transition audio cut and correction performance remain open |

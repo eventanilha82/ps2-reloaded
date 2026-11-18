@@ -129,6 +129,17 @@ Um runner antigo continua executável; use `refresh-runtime` explícito para
 atualizar a aritmética ou preparar seu AOT para importação GS. Falhas mantêm
 o runner anterior e exigem retry íntegro. [Gate C45](evidence/fpu-rsqrt-runtime.json).
 
+## Cadência CRT
+
+`ps2-web-recomp-video-timing.toml` deriva o período dos campos CRT já
+serializados pelo runtime. A receita de `system.cpp` conserva o prazo do
+vblank no callback e o reconstrói pelo timestamp existente ao carregar um
+snapshot. A conversão de frequência mantém a precisão observada na referência;
+clocks EE/IOP e headers públicos não mudam. `refresh-runtime` atualiza os
+objetos de runtime preservando o archive AOT coerente. O mesmo staging atende
+ao runner normal e ao GS experimental, com hashes próprios do seam GS.
+[Gate reproduzível e escopo](differential-testing.md#cadência-de-vídeo-por-modo-crt).
+
 ## Transferências VIF
 
 `ps2-web-recomp-vif.toml` adapta o decoder existente no staging privado.

@@ -1,0 +1,533 @@
+{
+  "format": 1,
+  "contribution": "C48",
+  "date": "2026-11-18",
+  "kind": "Independent original-core CRT cadence and finite source-built GS/Metal integration",
+  "host": "macOS ARM64",
+  "mechanism": {
+    "CRT": "Derive EE video period from existing serialized interlace/mode/field and PAL/NTSC family; preserve reference float precision before EE-cycle conversion",
+    "scheduling": "Schedule each next vblank from the intended event deadline, not the actual late dispatch time; reconstruct callbacks from the already serialized event timestamp",
+    "no_changes": [
+      "guest game logic/code",
+      "EE/IOP clock constants",
+      "AOT archive/public runtime headers",
+      "normal v7 or experimental Metal v12 snapshot layouts",
+      "upstream checkouts",
+      "canonical game cards"
+    ],
+    "other_video_modes": "Retain the previous PAL/NTSC family default; this finite gate covers only the six listed modes"
+  },
+  "source_sha256": {
+    "crates/runtime-bridge/src/source_patch.rs": "52949eb863b85a54ffee65ff47c3cfeb84360721020a814468c707186d50a507",
+    "patches/ps2-web-recomp-card-shutdown.toml": "31e967b2ac7451cb8dcf3cf10cd73c807ddcb24b295c7b330e41d227ac67c80d",
+    "patches/ps2-web-recomp-video-timing.toml": "7a7e2558527138a001af24c4735a93b4c839b7743bfe4b676d7297a759ee7307",
+    "patches/ps2-web-recomp-gs-hardware.toml": "7846b1e4d046c337be6672bfb95b21e18216a2d872e2af7e7536853be7fc4a8f",
+    "tests/video_timing_fixture.py": "286a4a2dd650db558326ba9553a1d26c7355591ac5424400f3387ba1f048f517",
+    "tests/test_video_timing.py": "f2a18c9bab3b62db29a4c0834cfa3136d822362d0b9ebaf71b0fd31991e44644",
+    "tests/fixtures/video-timing-reference.json": "3c190b3be70a45d5260b4cbad1cfc61d839e1396ebbdce7616f82c1f430ec80c",
+    "scripts/video_timing_smoke.py": "87a48f005c86ee5afe44cd233c7bb6ed085f785ce86f2c917134e6717641c934",
+    "scripts/check.sh": "1cc2eb2ca4f4ac9fc76ff845f083b4de052bbfd271b567957aaffbb73b89d8ae"
+  },
+  "independent_reference": {
+    "oracle": "tests/fixtures/video-timing-reference.json",
+    "oracle_sha256": "3c190b3be70a45d5260b4cbad1cfc61d839e1396ebbdce7616f82c1f430ec80c",
+    "provenance": {
+      "kind": "unmodified-reference-core-run",
+      "physical_console_run": false,
+      "reference_core": "PCSX2",
+      "core_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "private_frontend_binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "EE": "original recompiler, x86_64/Rosetta",
+      "MTVU": false,
+      "renderer": "software, surfaceless",
+      "checkpoint_mailbox": "eeMemory.bin at 0x102000; exact input and done sentinel checked",
+      "commercial_data_published": false
+    },
+    "runs": [
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-u-120-01/result.json",
+        "sha256": "979dfbed4568e09d0379c20b86f194122af7c7a92709ffdbd1ce31e396c1e8d1"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-u-240-01/result.json",
+        "sha256": "cac6ec5b5798034e6cc419366ff6da1c8f6ef5c0aa37f7ada9a6dfd87ba7bdf1"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-ni-120-01/result.json",
+        "sha256": "884d4f1f07539ded485da5ab51adcade21f763acedad96af7f46ed4c60625825"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-ni-240-01/result.json",
+        "sha256": "1ba623e2697e80a221886aec1128f0327194492907f207848f312d3a61e20133"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-np-120-01/result.json",
+        "sha256": "c6c97bf75a3b81516d0c9ccfc1b5ffdac153a0bf43b458b8e9d90d3a7cdb86a6"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-np-240-01/result.json",
+        "sha256": "4e39dc0050d48221a95d298a1f574bdca468a59d433856195ef092c3c6240128"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-pi-120-01/result.json",
+        "sha256": "e8539ae1ff1367ba9ee35efe26ff9360c263bd2ab02bb78ae8f343940d1f1f23"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-pi-240-01/result.json",
+        "sha256": "67984171b1631e110daa3f8a126c84f94bd42ccf5578cd037c8e93762bc541d7"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-pp-120-01/result.json",
+        "sha256": "c00e89f727c79cf03c386a8012eeff4d1aae6abad1dc1e30700e3e17a4d8d979"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-pp-240-01/result.json",
+        "sha256": "cec6f1ae5b27ba934581cfa6ebf9105e350f896aa645c2bef0bd7bc8bf077a82"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-480p-120-01/result.json",
+        "sha256": "31ad5853f360306d9d938f6ccda987a880078bc5d7e313133a4c3698ade53fd8"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/ref-480p-240-01/result.json",
+        "sha256": "2d4b73dea8ba759cf33841b8326a1d1284fc86a75cb68eab29becce93ac5691b"
+      }
+    ],
+    "physical_console_run": false
+  },
+  "before": {
+    "native_runner_sha256": "ba84d56e3115a5028bfa2a74bc70f178324dfa387d8a58de2865e12e7f9039ff",
+    "retained_binary": {
+      "private_file": ".work/m5-timing/2026-11-18/native-before/ps2run-c47",
+      "sha256": "ba84d56e3115a5028bfa2a74bc70f178324dfa387d8a58de2865e12e7f9039ff"
+    },
+    "finite_run_records": [
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-u-120-01/result.json",
+        "sha256": "cd4a20cddbdd70b21f4990644befecb5cd6728cfa8a03fdef7bab8ba7ff18d42"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-u-240-01/result.json",
+        "sha256": "d9a588adee17aca89f8f99c7301ce255985cb99ad2cefc59f2d7c1f65bcb4a92"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-ni-120-01/result.json",
+        "sha256": "59f724e52dd42086461baaa9e2ae95f265539b51ea838567f998e23c01e63227"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-ni-240-01/result.json",
+        "sha256": "988ec9b47d5d28a6a4bcda98c56f26ecac8441fc105b089a2909452219fa0c00"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-np-120-01/result.json",
+        "sha256": "9bcea321f89b0e1726b5a46d73f44911ffca92221c54bee715fbdce9aaa5b6d0"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-np-240-01/result.json",
+        "sha256": "aad77a1099a8e583e5c83886e169398eb0cbcd3aea44462e05089c19fcc13dcf"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-pi-120-01/result.json",
+        "sha256": "b24ece5e14969917804541cc234b6deaed5470aedd4ab74d1e7bf18a67805dc1"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-pi-240-01/result.json",
+        "sha256": "eb8b2480619dce6095398a3a91711dc1ef88defc839b867eaae03944679d1807"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-pp-120-01/result.json",
+        "sha256": "e64375584ac687cdbef72707eb81d28a80d107b27b26d802302852f0c530f707"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-pp-240-01/result.json",
+        "sha256": "82d84209d3e5e84597c48f364da1fc23991e58d3a560e14a433dde6f3b989dbc"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-480p-120-01/result.json",
+        "sha256": "b43f7b5d13c9be7cba374a4f8bb5ec0db235b557552063c90a167018c7edb19a"
+      },
+      {
+        "private_file": ".work/m5-timing/2026-11-18/native-before-480p-240-01/result.json",
+        "sha256": "d86c47779ff1b18ba824454964750984a13f17d13ad7331a9435f62c5a3080be"
+      }
+    ]
+  },
+  "mode_periods": [
+    {
+      "mode": "uninitialized",
+      "reference_EE_cycles_per_vblank": 4915200,
+      "C47_error_over_120_vblanks": 240,
+      "C48_interval_errors_EE_cycles": [
+        0,
+        0
+      ],
+      "native_intervals_vblanks": [
+        120,
+        1200
+      ],
+      "absolute_error_limit_EE_cycles": 2
+    },
+    {
+      "mode": "ntsc-i",
+      "reference_EE_cycles_per_vblank": 4920120,
+      "C47_error_over_120_vblanks": -590160,
+      "C48_interval_errors_EE_cycles": [
+        0,
+        0
+      ],
+      "native_intervals_vblanks": [
+        120,
+        1200
+      ],
+      "absolute_error_limit_EE_cycles": 2
+    },
+    {
+      "mode": "ntsc-p",
+      "reference_EE_cycles_per_vblank": 4929166,
+      "C47_error_over_120_vblanks": -1675680,
+      "C48_interval_errors_EE_cycles": [
+        0,
+        0
+      ],
+      "native_intervals_vblanks": [
+        120,
+        1200
+      ],
+      "absolute_error_limit_EE_cycles": 2
+    },
+    {
+      "mode": "pal-i",
+      "reference_EE_cycles_per_vblank": 5898240,
+      "C47_error_over_120_vblanks": 240,
+      "C48_interval_errors_EE_cycles": [
+        0,
+        0
+      ],
+      "native_intervals_vblanks": [
+        120,
+        1200
+      ],
+      "absolute_error_limit_EE_cycles": 2
+    },
+    {
+      "mode": "pal-p",
+      "reference_EE_cycles_per_vblank": 5926688,
+      "C47_error_over_120_vblanks": -3413520,
+      "C48_interval_errors_EE_cycles": [
+        0,
+        0
+      ],
+      "native_intervals_vblanks": [
+        120,
+        1200
+      ],
+      "absolute_error_limit_EE_cycles": 2
+    },
+    {
+      "mode": "480p",
+      "reference_EE_cycles_per_vblank": 4920120,
+      "C47_error_over_120_vblanks": -590160,
+      "C48_interval_errors_EE_cycles": [
+        0,
+        0
+      ],
+      "native_intervals_vblanks": [
+        120,
+        1200
+      ],
+      "absolute_error_limit_EE_cycles": 2
+    }
+  ],
+  "AOT_refresh": {
+    "exit": 0,
+    "timed_out": false,
+    "reaped": true,
+    "forced_kill": false,
+    "pid": 83247,
+    "pgid": 83247,
+    "AOT_archive_unchanged": true,
+    "public_headers_unchanged": true,
+    "runner_sha256": "43f04c498f90a374abb1d16df8d8815965df1cf538060e5d5a69dc1618793103",
+    "result": {
+      "private_file": ".work/m5-timing/2026-11-18/native-after-refresh/result.json",
+      "sha256": "4d2213463f3cae47aea0782074d7d6888e6061012a52c67a5c4f9d91a065a5df"
+    }
+  },
+  "native_gate": {
+    "command": "python3 scripts/video_timing_smoke.py",
+    "own_AOT_code_identical_for_all_modes": true,
+    "mode_cases": 6,
+    "finite_runs": 30,
+    "state_cycles": 2,
+    "failures": 0,
+    "absolute_cycle_error_limit": 2,
+    "maximum_observed_interval_error": 0,
+    "result": {
+      "private_file": ".work/video-timing/1794987529919961000/result.json",
+      "sha256": "f399d4217ddab8a4ba074a52519b93faf43c4c09820aec9f767b02624a58511b"
+    },
+    "continuous_and_resumed_frames_cycles_mailbox_equal": true,
+    "entire_snapshots_equal": false,
+    "padding_diagnosis": {
+      "compiler_layout_source": "Retained current own-fixture runtime/src/kernel.cpp; Clang AST record layout, native ARM64",
+      "layout_sha256": "b3e6d097580054ef0c0bea68e345da5ecd9e8abc3d1a0e89245b139caaf9dfad",
+      "cases": [
+        {
+          "mode": "ntsc-p",
+          "state_bytes": 42025387,
+          "kernel_section_offset": 33572349,
+          "first_thread_offset": 33572365,
+          "Thread_order_offset": 64,
+          "Thread_context_offset": 80,
+          "padding_range_inclusive": [
+            33572437,
+            33572444
+          ],
+          "different_bytes": 3,
+          "different_offsets": [
+            33572438,
+            33572439,
+            33572440
+          ],
+          "all_differences_in_compiler_padding": true,
+          "bytes_normalized": false,
+          "all_other_bytes_equal": true
+        },
+        {
+          "mode": "pal-p",
+          "state_bytes": 42025387,
+          "kernel_section_offset": 33572349,
+          "first_thread_offset": 33572365,
+          "Thread_order_offset": 64,
+          "Thread_context_offset": 80,
+          "padding_range_inclusive": [
+            33572437,
+            33572444
+          ],
+          "different_bytes": 3,
+          "different_offsets": [
+            33572438,
+            33572439,
+            33572440
+          ],
+          "all_differences_in_compiler_padding": true,
+          "bytes_normalized": false,
+          "all_other_bytes_equal": true
+        }
+      ],
+      "scope": "Diagnoses whole-file hash differences in these two own snapshots; not a portable state format or complete game restore certification",
+      "record": {
+        "private_file": ".work/m5-timing/2026-11-18/snapshot-padding-diagnosis.json",
+        "sha256": "083323ebc13c6c8d2dde80c6687ff6df2310cf4d5c9dc8323210860c576ed975"
+      }
+    },
+    "bytes_normalized": false
+  },
+  "GS_Metal_game_replays": [
+    {
+      "game": "gow1",
+      "backend": "GS/Metal",
+      "C47_AOT_sha256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+      "runner_sha256": "6917bcf5204214bf58893e0d11a7b6f4cd9560f197ab804042bac4b488a8beaf",
+      "snapshot_format": 12,
+      "finite_frames": 3001,
+      "internal_scale": 2,
+      "original_menu_card_load": true,
+      "runtime_snapshot_loaded": false,
+      "headless": true,
+      "capture_count": 10,
+      "dimensions": [
+        1024,
+        896
+      ],
+      "final_gameplay_visually_inspected": true,
+      "observed_area": "Shipwrecked Vessel save point",
+      "native_host_errors": 0,
+      "owner_teardown_explicit": true,
+      "ordinary_cards_preserved": true,
+      "ISO_size_mtime_unchanged": true,
+      "focused_FPS_or_physical_audio_claim": false,
+      "build": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-build-c48.json",
+        "sha256": "11fb0c3c09b3788103fb9fec70d4ac9971a9b37e70f538fbcd455a3e595bab0e"
+      },
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow1/a26ab720794b778fabdbca312ce386ccf78a3eb34c0c6a849981e9daa8a91a2e/origin.json",
+        "sha256": "7a1b6e49ca90b170658e6d1b04c538a74b1a92d31f10ce6c2ac038e99c19d063"
+      },
+      "result": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-menu-c48-2x/result.json",
+        "sha256": "6d73994ccc72faed5f7e1f599b4e63a2fcd5f1c325d3574a3dac9232ad510cdb"
+      },
+      "captures": {
+        "frame_00300.ppm": {
+          "sha256": "970ec989c5ff6d275bb825e9b4966051582a091e073438f18a61465b1c5a8b98",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_02700.ppm": {
+          "sha256": "9253278b29d6b1d708b724ed699f3498edf2d79cafa514a317c3220c06e9645f",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_01800.ppm": {
+          "sha256": "88ea29b61cb2687ffbaf1ba6fa69085351e8b080f4caa386bb2e791dbeb29dbb",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_02100.ppm": {
+          "sha256": "67000aa3c1ad2980577c0f90ff9dbce761aecd33df0e1234051bcd08532a829d",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_02400.ppm": {
+          "sha256": "82b8f533ffbe8919871d902ee04a704c45f4cd806799c5b8dbd25656637187f2",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_00600.ppm": {
+          "sha256": "effe5b0f29873ebb85fe143d98f90a7843212b1588c7e7524033848cd2bdd5c6",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_01500.ppm": {
+          "sha256": "882b78260dd7d4c1105671c5f5aa88104e4f0d03ada755f85a7792a4249a0901",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_01200.ppm": {
+          "sha256": "c291292f6aa58856a3394cd89c414100423e4140e83692155b2f0ea808bc79bf",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_00900.ppm": {
+          "sha256": "ead8270a16ffa611c103e7e4b33015430accb5340a0c71e66733870c35026cba",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_03000.ppm": {
+          "sha256": "b40d7761ffcfb83964bfed058f9b7d1f2cbe15a3c6ee0d14562f3e7ff78e664b",
+          "width": 1024,
+          "height": 896
+        }
+      }
+    },
+    {
+      "game": "gow2",
+      "backend": "GS/Metal",
+      "C47_AOT_sha256": "e8e1c31d8ed73540865b688ea36d4ec0d59f7063c4362babf63427ec3357b26b",
+      "runner_sha256": "cc9a5aab146279534dbf0dd6bbc80d4f3b69c2caf5f6cc133bc73c5481385c6d",
+      "snapshot_format": 12,
+      "finite_frames": 3001,
+      "internal_scale": 2,
+      "original_menu_card_load": true,
+      "runtime_snapshot_loaded": false,
+      "headless": true,
+      "capture_count": 10,
+      "dimensions": [
+        1024,
+        896
+      ],
+      "final_gameplay_visually_inspected": true,
+      "observed_area": "Rhodes save beam near the statue hand",
+      "native_host_errors": 0,
+      "owner_teardown_explicit": true,
+      "ordinary_cards_preserved": true,
+      "ISO_size_mtime_unchanged": true,
+      "focused_FPS_or_physical_audio_claim": false,
+      "build": {
+        "private_file": ".work/m6-metal/2026-11-18/gow2-build-c48.json",
+        "sha256": "b1789cf7ef57a70db7f9ce238d04dc18a17f639aa04ebd81c3f53d92c0357c26"
+      },
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow2/c3671b179a492c650fe9966cec09e47392259cda917f51f618fbccc5ebb393a1/origin.json",
+        "sha256": "f795b2da303a459d025c8ee78f98b3f6ea3ee62306a1bac0264e7e13d9c2848a"
+      },
+      "result": {
+        "private_file": ".work/m6-metal/2026-11-18/gow2-menu-c48-2x/result.json",
+        "sha256": "2a7a6107f0d1431d40538a3e7274dec9ce4f80ef79c93a7a5a11873f6d82b145"
+      },
+      "captures": {
+        "frame_00300.ppm": {
+          "sha256": "de5a80d37cb5294fffc6f7265fcaad6b22efa8a76f1a05f9f263453ef2893e2b",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_02700.ppm": {
+          "sha256": "7e76be8278d009fcd076ce0ea023467f0715beb2c40291fb0d59c27c4d8386b5",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_01800.ppm": {
+          "sha256": "0e8a6a76d35342bff7276fb193876a7c1441073dd54681928c98ce3f237c202e",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_02100.ppm": {
+          "sha256": "bcfa18c051873318c193af0de667efaf9870c066c21dd82e4716130abf1cc64f",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_02400.ppm": {
+          "sha256": "d4491b53b780a04b9cbba28f316c584a78f24207608561ffb35110e7d328c4c3",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_00600.ppm": {
+          "sha256": "4cdd2127c3d0bdf321bdb94b10961e6fe74e9353ee4ee12c7315bfe23df5872a",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_01500.ppm": {
+          "sha256": "cc5e6f0b543661b2896fb6e86addd73fc24eaec246e0a876884e015cd93727e1",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_01200.ppm": {
+          "sha256": "b68cab1ecccd11acaf35a42dab2ac2462d2e62c4562c2d8da2aeacee16da42a9",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_00900.ppm": {
+          "sha256": "81fbdbd40d15255e91d45e66251cfac6c378996e236d4f61eaf19413451a9e85",
+          "width": 1024,
+          "height": 896
+        },
+        "frame_03000.ppm": {
+          "sha256": "a585cc31a135a733d1acf2000c202bb73025002217251bd730a0164ec07d9a4d",
+          "width": 1024,
+          "height": 896
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Only steady-state cadence and the own idle-program restoration contract are qualified. Initial CRT change phase, full hsync/vblank phase timing, arbitrary direct GS register writes and all mode combinations remain open.",
+    "Original-core evidence is not a new physical-console measurement; expected values were not generated by the candidate timing formula.",
+    "Own normal snapshots differ in three native Thread padding bytes each, confirmed against the actual Clang record layout. No bytes were normalized; this is not a portable full-state codec or complete game restore acceptance.",
+    "Game runs use original menu/card inputs, C47 EE/VU AOT and C48 runtime in the source-built GS/Metal host; headless captures are not focused FPS, physical audio, window-transition or full fidelity/campaign acceptance.",
+    "The active normal game runners and ordinary cards remain preserved; GS/Metal adoption, Linux/Windows execution and M7 distribution/notarization are separate gates."
+  ],
+  "project_checks": {
+    "command": "scripts/check.sh --native",
+    "exit": 0,
+    "Rust_tests": 29,
+    "Python_tests": 48,
+    "native_VU_regressions": 10,
+    "Wasm_VU_regressions": 10,
+    "native_integrated_and_EE_FPU_VIF_VU_oracles": "passed",
+    "old_origin_denied": true,
+    "fetch_disabled": true,
+    "process_reaped": true,
+    "forced_kill": false,
+    "log": {
+      "private_file": ".work/m5-timing/2026-11-18/project-native-check.log",
+      "sha256": "65fdd84ac021aebbecf6d32dc32959861975bd3e6de6c7221d5f4992f628d96e"
+    },
+    "record": {
+      "private_file": ".work/m5-timing/2026-11-18/project-native-check-result.json",
+      "sha256": "8ad2c78caab6c3dc7ac2fe61c1639071d9fbf6b33b3cc55e975ca4e2f47e0697"
+    }
+  }
+}

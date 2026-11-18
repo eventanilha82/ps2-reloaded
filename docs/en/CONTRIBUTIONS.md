@@ -452,3 +452,18 @@ retains the GPL notice, without model expectations. Specific in-game impact,
 timing and exhaustive accuracy remain open.
 [Method](differential-testing.md#ee-divide-unit-results),
 [evidence](../evidence/ee-divunit-results.json).
+
+## C48 — CRT cadence and event deadlines
+
+Destination: PS2 Web Recomp runtime; draft, not submitted externally. The EE
+period follows `SetGsCrt` and existing PAL/NTSC overrides. Each next vblank
+starts from the intended deadline; block overshoot does not shift subsequent
+periods. Loading uses the existing event timestamp and serialized CRT fields,
+without a new layout or changes to clocks, game code or AOT ABI.
+
+Six modes have independent original-core observations. The gate
+`python3 scripts/video_timing_smoke.py` checks 30 finite runs and two snapshot
+cycles; initial phase, complete hardware and game AV sync remain outside
+this acceptance scope.
+[Method](differential-testing.md#video-cadence-by-crt-mode) ·
+[Evidence](../evidence/video-timing.json).

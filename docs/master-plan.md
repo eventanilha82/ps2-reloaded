@@ -89,9 +89,12 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    [Fronteira de precisão](evidence/gow1-precision-replay.json).
    A segunda Hydra e a transição submersa foram revalidadas no C47 e na
    referência original por comandos de controle. Checkpoints distintos
-   não estabelecem igualdade de estado/timing; a cadência NTSC por vblank
-   tem uma divergência medida a investigar por modo de vídeo.
+   não estabelecem igualdade de estado/timing.
    [Progressão e limites](evidence/gow1-hydra-c47.json).
+   C48 alinha a cadência estável em seis modos CRT com a referência original e
+   impede acumular atraso dos blocos. Fase da troca de modo, timers/blanking
+   completos e timing/AV sync dos jogos continuam abertos.
+   [Cadência e limites](evidence/video-timing.json).
    C47 amplia a unidade numérica EE com 359 casos/380 valores de console
    publicados; DIV/SQRT usam os corpos inteiros já reutilizados. Estados,
    timing e progressão dos jogos continuam com aceite próprio.

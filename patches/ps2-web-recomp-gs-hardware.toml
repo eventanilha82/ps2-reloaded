@@ -956,8 +956,8 @@ class Ring {
 
 [[files]]
 path = "runtime/src/system.cpp"
-before_sha256 = "46d48944a946df2901fa81677958229d270e6fe487e22439ea71acc59ca3e0f8"
-after_sha256 = "61bec9c9a92d156f3f8b21e74bb096831531a52c41eede3ac6ab70909acabd76"
+before_sha256 = "46a6872296a13de011eb92670e4d8e53733e9d88e1c61b37d6118effe65ba923"
+after_sha256 = "0f1bab2a41e5c97d3f4fc1229476b27d60c190cd77249b22c798e05e14e52acd"
 [[files.edits]]
 before = '''
 }
@@ -971,7 +971,7 @@ constexpr char kStateMagic[8] = {'P', 'S', '2', 'S', 'T', 'A', 'T', 'E'};
 constexpr std::uint32_t kStateVersion = 7;
 
 std::function<void()> event_action(int id, std::uint64_t at) {
-    if (id == hw::kEventVblank) return vblank;
+    if (id == hw::kEventVblank) return [at] { vblank(at); };
     if (id == hw::kEventVblankEnd + 100) return [] { iop::vblank(false); };
     if (id >= hw::kEventCount) return kernel::alarm_action(id - hw::kEventCount);
     return hw::event_action(id, at);
@@ -990,7 +990,7 @@ constexpr char kStateMagic[8] = {'P', 'S', '2', 'S', 'T', 'A', 'T', 'E'};
 constexpr std::uint32_t kStateVersion = 11; // Experimental GS/wgpu; normal runner stays v7.
 
 std::function<void()> event_action(int id, std::uint64_t at) {
-    if (id == hw::kEventVblank) return vblank;
+    if (id == hw::kEventVblank) return [at] { vblank(at); };
     if (id == hw::kEventVblankEnd + 100) return [] { iop::vblank(false); };
     if (id >= hw::kEventCount) return kernel::alarm_action(id - hw::kEventCount);
     return hw::event_action(id, at);

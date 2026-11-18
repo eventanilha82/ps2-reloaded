@@ -182,3 +182,8 @@ This cycle does not certify prolonged use, multiple monitors or AV sync.
 [Evidence](../evidence/macos-fullscreen.json).
 
 [C20: AppKit availability, controls and limits](../evidence/presentation-lifecycle.json).
+
+C48 checks steady cadence in six CRT modes against the original core and
+restoration of their events in own fixtures. It changes neither clocks nor
+game code and does not close game timing/AV sync or the per-game matrix.
+[Scope](../evidence/video-timing.json).

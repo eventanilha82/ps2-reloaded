@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- **Cadência CRT (C48):** eventos EE respeitam o modo `SetGsCrt` e conservam
+  o prazo agendado, sem acumular atraso de basic blocks. Seis modos comparados
+  com o núcleo original; 30 execuções AOT e dois ciclos de snapshot verificam
+  cadência/restauração. Clocks EE/IOP, AOT e layouts de estado preservados;
+  fases completas, AV sync e comportamento dos jogos mantêm aceite separado.
+
 - **Build GS por alvo (experimental):** Rust seleciona GS/Metal no macOS e
   confere bibliotecas GPU fixadas. Snapshots distinguem Metal/wgpu; builders
   Linux/Windows e aceite de jogos/janela permanecem pendentes.

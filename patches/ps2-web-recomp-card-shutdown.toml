@@ -1,9 +1,9 @@
-# Audited system.cpp adaptations: C12 card shutdown; C17 scripted input composition.
+# Audited system.cpp: C12 card shutdown, C17 input composition, C48 video deadlines.
 
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "46d48944a946df2901fa81677958229d270e6fe487e22439ea71acc59ca3e0f8"
+after_sha256 = "46a6872296a13de011eb92670e4d8e53733e9d88e1c61b37d6118effe65ba923"
 
 [[files.edits]]
 before = '''
@@ -131,4 +131,47 @@ constexpr std::uint32_t kStateVersion = 7;
 
 std::function<void()> event_action(int id, std::uint64_t at) {
     if (id == hw::kEventVblank) return vblank;
+'''
+
+[[files.edits]]
+before = '''
+std::uint64_t frame_cycles() { return kEeClock / (g_options.pal ? 50u : 60u); }
+'''
+after = '''
+std::uint64_t frame_cycles() { return hw::gs_frame_cycles(); }
+'''
+
+[[files.edits]]
+before = '''
+void vblank() {
+'''
+after = '''
+void vblank(std::uint64_t at) {
+'''
+
+[[files.edits]]
+before = '''
+    schedule(hw::kEventVblank, now() + frame_cycles(), vblank);
+'''
+after = '''
+    // Preserve the intended deadline; basic-block overshoot must not accumulate.
+    const std::uint64_t next = at + frame_cycles();
+    schedule(hw::kEventVblank, next, [next] { vblank(next); });
+'''
+
+[[files.edits]]
+before = '''
+    if (id == hw::kEventVblank) return vblank;
+'''
+after = '''
+    if (id == hw::kEventVblank) return [at] { vblank(at); };
+'''
+
+[[files.edits]]
+before = '''
+    schedule(hw::kEventVblank, frame_cycles(), vblank);
+'''
+after = '''
+    const std::uint64_t first_vblank = frame_cycles();
+    schedule(hw::kEventVblank, first_vblank, [first_vblank] { vblank(first_vblank); });
 '''

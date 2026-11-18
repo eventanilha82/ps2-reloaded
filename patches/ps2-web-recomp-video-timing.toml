@@ -1,0 +1,53 @@
+# C48: mode-aware EE video periods, with existing serialized CRT state.
+# No game-specific bytes, clocks, memory addresses or renderer changes.
+
+[[files]]
+path = "hw.cpp"
+before_sha256 = "80155804984aea81ac1658349f320b113715d5e66b59f7d34c6e20c5c58f4589"
+after_sha256 = "6b4cd9e148a7e99867f5d023eb10eafa8eb1d73e3e7b69621d459193b90bc63f"
+
+[[files.edits]]
+before = '''
+    g_regs.clear();
+'''
+after = '''
+    g_regs.clear();
+    std::memset(g_crt, 0, sizeof g_crt);
+'''
+
+[[files.edits]]
+before = '''
+void gs_set_crt(std::uint32_t interlace, std::uint32_t mode, std::uint32_t field) {
+'''
+after = '''
+std::uint64_t gs_frame_cycles() {
+    // C48: finite mode-specific periods measured through the original reference
+    // core. Keep the pre-SetGsCrt/default family and explicit PAL/NTSC overrides.
+    float rate = g_options.pal ? 50.0f : 60.0f;
+    if (g_crt[1] == 2u || g_crt[1] == 3u) {
+        rate = g_options.pal ? 50.0f : 59.94f;
+        if (g_crt[0] == 0u) rate -= g_options.pal ? 0.24f : 0.11f;
+    } else if (g_crt[1] == 0x50u && !g_options.pal) {
+        rate = 59.94f;
+    }
+    // Preserve the reference rate's float precision before conversion to EE
+    // cycles (NTSC non-interlaced differs by one cycle from decimal 59.83).
+    return static_cast<std::uint64_t>(static_cast<double>(kEeClock) / rate);
+}
+
+void gs_set_crt(std::uint32_t interlace, std::uint32_t mode, std::uint32_t field) {
+'''
+
+[[files]]
+path = "hw.hpp"
+before_sha256 = "ac59186ec60b84f1f66002b444092b37c5e1d6bd473366b4173e7a1e2c8a8368"
+after_sha256 = "8487062e750b6f60740bd5e39b5d6c64593b2392f63a858bd1918ef2ce22669e"
+
+[[files.edits]]
+before = '''
+void gs_set_crt(std::uint32_t interlace, std::uint32_t mode, std::uint32_t field);
+'''
+after = '''
+std::uint64_t gs_frame_cycles();
+void gs_set_crt(std::uint32_t interlace, std::uint32_t mode, std::uint32_t field);
+'''

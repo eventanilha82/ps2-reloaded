@@ -182,3 +182,8 @@ Esse ciclo não certifica uso prolongado, múltiplos monitores ou AV sync.
 [Evidência](evidence/macos-fullscreen.json).
 
 [C20: disponibilidade AppKit, controles e limites](evidence/presentation-lifecycle.json).
+
+C48 verifica cadência estável em seis modos CRT contra o núcleo original e
+restauração de seus eventos em fixtures próprias. Não altera clocks nem código
+dos jogos e não fecha timing/AV sync ou a matriz por jogo.
+[Escopo](evidence/video-timing.json).

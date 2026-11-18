@@ -402,3 +402,38 @@ requires independent comparison before
 fidelity/timing acceptance or reclassification. Do not normalize images,
 clocks or game logic to make an old controller script pass.
 [Conditions, controls and limits](../evidence/gow1-precision-replay.json).
+
+## Video cadence by CRT mode
+
+C48 uses an own `SetGsCrt` fixture, completion mailbox and idle loop.
+The original PCSX2 core executes each mode for 120 and 240 vblanks; parameters
+are checked in checkpoint EE RAM. Subtracting cycle counts removes program
+startup cost and measures the steady period without assuming phase alignment.
+This is not a physical-console measurement.
+
+| Mode | Reference EE cycles per vblank |
+|---|---:|
+| Before SetGsCrt, NTSC selected | 4,915,200 |
+| Interlaced NTSC | 4,920,120 |
+| Non-interlaced NTSC | 4,929,166 |
+| Interlaced PAL | 5,898,240 |
+| Non-interlaced PAL | 5,926,688 |
+| 480p | 4,920,120 |
+
+`python3 scripts/video_timing_smoke.py` builds one own AOT fixture through the
+launcher and executes six inputs with identical code bytes. These are own
+data variants checked before each direct run; no game receipt is changed.
+The test compares intervals of 120 and 1,200 vblanks, with an absolute
+tolerance of two EE cycles for the branch/delay-slot loop. It detects both
+wrong cadence and accumulated event overshoot. Partial samples, fallback or
+an unexpected stop reason are rejected.
+
+Two additional cycles save at frame 1,200, resume, and compare frame 2,400
+against continuous execution. Frames, cycles and mailbox must match. Whole
+files are preserved and compared without normalization; native-layout padding
+differences are recorded separately without claiming binary equality.
+Clocks, AOT ABI and normal v7 layout stay unchanged. Initial phase, complete
+hsync/blanking, direct GS register changes, AV sync and game states/timing
+require separate gates.
+[Frozen oracle](../../tests/fixtures/video-timing-reference.json) ·
+[Results and limits](../evidence/video-timing.json).

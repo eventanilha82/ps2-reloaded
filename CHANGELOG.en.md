@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- **CRT cadence (C48):** EE events follow `SetGsCrt` mode and retain their
+  scheduled deadline, without accumulating basic-block overshoot. Six modes
+  compared to the original core; 30 AOT runs and two snapshot cycles check
+  cadence/restoration. EE/IOP clocks, AOT and state layouts stay unchanged;
+  full phases, AV sync and game behaviour retain separate acceptance gates.
+
 - **Target-based GS build (experimental):** Rust selects GS/Metal on macOS
   and verifies pinned GPU libraries. Snapshots distinguish Metal/wgpu;
   Linux/Windows builders and game/window acceptance remain pending.

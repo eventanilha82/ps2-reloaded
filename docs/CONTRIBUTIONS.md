@@ -460,3 +460,18 @@ fixadas e preserva o notice GPL. A extração não usa expectativas de modelos.
 Impacto específico em jogo, timing e precisão exaustiva permanecem abertos.
 [Método](differential-testing.md#resultados-da-unidade-de-divisão-ee),
 [evidência](evidence/ee-divunit-results.json).
+
+## C48 — Cadência CRT e prazos de eventos
+
+Destino: runtime PS2 Web Recomp; rascunho, sem envio externo. O período EE
+respeita `SetGsCrt` e os overrides PAL/NTSC existentes. O próximo vblank parte
+do prazo agendado; o atraso de um bloco não altera os períodos seguintes.
+O load usa o timestamp do evento e os campos CRT já serializados, sem novo
+layout ou alteração dos clocks, do código dos jogos ou do ABI AOT.
+
+Seis modos possuem observações independentes do núcleo original. O gate
+`python3 scripts/video_timing_smoke.py` verifica 30 execuções finitas e dois
+ciclos de snapshot; fase inicial, hardware completo e AV sync dos jogos
+permanecem fora desse aceite.
+[Método](differential-testing.md#cadência-de-vídeo-por-modo-crt) ·
+[Evidência](evidence/video-timing.json).

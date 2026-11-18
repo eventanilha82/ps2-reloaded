@@ -402,3 +402,38 @@ exige comparação independente antes de aceitar
 fidelidade/timing ou reclassificar o resultado. Não normalize imagens, clocks
 ou lógica do jogo para fazer um roteiro antigo passar.
 [Condições, controles e limites](evidence/gow1-precision-replay.json).
+
+## Cadência de vídeo por modo CRT
+
+C48 usa uma fixture própria com `SetGsCrt`, mailbox de conclusão e loop ocioso.
+O núcleo original PCSX2 executa cada modo por 120 e 240 vblanks; os parâmetros
+são conferidos na RAM EE do checkpoint. A diferença dos ciclos elimina o custo
+inicial do programa e mede o período estável, sem presumir alinhamento de fase.
+Não é uma medição em console físico.
+
+| Modo | Ciclos EE por vblank na referência |
+|---|---:|
+| Antes de SetGsCrt, NTSC selecionado | 4.915.200 |
+| NTSC entrelaçado | 4.920.120 |
+| NTSC não entrelaçado | 4.929.166 |
+| PAL entrelaçado | 5.898.240 |
+| PAL não entrelaçado | 5.926.688 |
+| 480p | 4.920.120 |
+
+`python3 scripts/video_timing_smoke.py` compila uma única fixture AOT pelo
+launcher e executa os seis inputs, cujos bytes de código são idênticos. São
+variações próprias de dados, verificadas antes de cada execução direta;
+nenhum receipt de jogo é alterado. O teste compara intervalos de 120 e 1.200
+vblanks, com tolerância absoluta de dois ciclos EE para o loop branch/delay slot.
+Isso detecta tanto a cadência incorreta quanto atraso acumulado por evento.
+Amostras parciais, fallback ou motivo de parada divergente são recusados.
+
+Dois ciclos adicionais salvam no frame 1.200, retomam e comparam o frame 2.400
+com a execução contínua. Frames, ciclos e mailbox devem coincidir. Os arquivos
+inteiros são preservados e comparados sem normalização; diferenças de padding
+no layout nativo são registradas separadamente, sem alegar igualdade binária.
+Clocks, ABI AOT e formato normal v7 permanecem inalterados. Fase inicial,
+hsync/blanking completos, mudanças diretas de registradores GS, AV sync e
+estados/timing dos jogos exigem outros gates.
+[Oráculo fixado](../tests/fixtures/video-timing-reference.json) ·
+[Resultados e limites](evidence/video-timing.json).

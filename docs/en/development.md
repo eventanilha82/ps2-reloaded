@@ -128,6 +128,17 @@ use explicit `refresh-runtime` to update arithmetic or prepare AOT for GS import
 Failures retain the previous runner and require a valid retry.
 [C45 gate](../evidence/fpu-rsqrt-runtime.json).
 
+## CRT cadence
+
+`ps2-web-recomp-video-timing.toml` derives the period from CRT fields already
+serialized by the runtime. The `system.cpp` recipe preserves the vblank
+deadline in its callback and reconstructs it from the existing timestamp
+when loading a snapshot. Frequency conversion retains observed reference
+precision; EE/IOP clocks and public headers stay unchanged. `refresh-runtime`
+updates runtime objects while preserving the coherent AOT archive. The same
+staging serves normal and experimental GS runners, with separate GS-seam hashes.
+[Reproducible gate and scope](differential-testing.md#video-cadence-by-crt-mode).
+
 ## VIF transfers
 
 `ps2-web-recomp-vif.toml` adapts the existing decoder in private staging.
