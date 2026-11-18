@@ -38,6 +38,17 @@ criam arquivos adicionais. Não mova caches/receipts já construídos para outra
 pasta; eles registram caminhos absolutos. Cards são persistentes e precisam
 ser preservados nas atualizações. [Persistência](memory-cards.md).
 
+## Qualificação atual
+
+O candidato da revisão C48 parte de uma `main` limpa. A extração em pasta
+com apóstrofo e caracteres não ASCII conserva inventário, permissões e
+assinatura ad hoc. O bootstrap real e o teste GPU sintético passam com rede
+bloqueada, fontes/artefatos abertos em cache e as mesmas ferramentas instaladas.
+Shims de Rust/Cargo recusam execução; a CLI empacotada conserva seu hash.
+Isso qualifica o consumo local com dependências preparadas, sem comprovar uma
+instalação por download em máquina limpa ou adoção do GS/Metal experimental.
+[Artefato, hashes e limites](evidence/macos-package.json).
+
 ## Critérios de entrega
 
 O candidato ad hoc permite teste local; não tem Developer ID nem notarização.

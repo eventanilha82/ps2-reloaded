@@ -1,224 +1,98 @@
 {
   "schema": 1,
-  "date": "2026-11-14",
+  "date": "2026-11-18",
   "milestone": "M7 partial preparation",
-  "adaptation": "C27 SDL2 bootstrap; framework packaging",
-  "status": "local candidate and clean-extraction consumer passed; distribution acceptance pending",
-  "source_base_commit": "69179e1031e5c67f6735e61384359dded444b623",
+  "status": "Clean-source local candidate and same-host cached-dependency consumer qualified; trusted distribution and other platforms remain open",
   "artifact": {
-    "directory": ".work/m7-package/1794703136268305000/ps2-reloaded-macos-arm64",
-    "archive": "dist/ps2-reloaded-macos-arm64-1794703136268305000.zip",
-    "sha256": "a74fb3eea4e9383d9b0bdda785320d8f0a050052275759fce88dea77beaffcf8",
-    "bytes": 3883331,
-    "source_commit": "69179e1031e5c67f6735e61384359dded444b623",
-    "source_worktree_dirty": true,
+    "directory": ".work/m7-package/1794988616221279000/ps2-reloaded-macos-arm64",
+    "archive": "dist/ps2-reloaded-macos-arm64-1794988616221279000.zip",
+    "sha256": "03fe3c2bc611c30e3802afee493477f8a8ead3dae421bbb2db9b49bc81e805d5",
+    "bytes": 4626450,
+    "source_commit": "d17ec82c1157e69332ce9ce11266de4b3f3a43a3",
+    "source_worktree_dirty": false,
     "signing": "ad-hoc-local",
     "notarized": false,
-    "files": 332
+    "files": 465
   },
   "inventory": {
-    "private_file": ".work/m7-package/1794703136268305000/ps2-reloaded-macos-arm64/package.json",
-    "sha256": "cb905f9cf0497b026d84c5e7fdd217ac39a5f9b4f6a297c71afbbea5a1a21ac3"
+    "private_file": ".work/m7-package/1794988616221279000/ps2-reloaded-macos-arm64/package.json",
+    "sha256": "c45a92b3ab0709d4a893f7aa9cc00f6cf7998a5c555b3f02180ba2e1c42ce51c"
   },
-  "artifact_scope": "Pre-release development candidate from a dirty source tree, recorded per file. Source/docs only plus one ARM64 CLI executable; native build dependencies fetched locally on first preparation. No game-derived or commercial bytes.",
-  "host": {
-    "os": "macos",
-    "arch": "aarch64",
-    "gpu": "Apple M4"
+  "artifact_scope": "Framework sources/notices plus one prebuilt ARM64 Rust CLI. No commercial inputs, generated game code/runners, BIOS, cards or developer caches. The ZIP is not a standalone game.",
+  "signing": {
+    "type": "ad-hoc-local",
+    "codesign_strict_verify": "passed on extracted binary",
+    "Developer_ID_available": false,
+    "notarized": false,
+    "trusted_distribution_ready": false
   },
-  "binary": {
-    "file": "bin/ps2-reloaded",
-    "sha256": "94748cb43fd9ee140ed2c0d15bc59925bd099222feaa2d548e013eaf32bb65d4",
-    "archs": "arm64",
-    "dynamic_dependencies": "System /usr/lib and /System/Library only, checked by builder",
-    "signature": "ad hoc; codesign --verify --strict passed",
-    "developer_id": false,
-    "notarized": false
-  },
-  "notices": {
-    "target": "aarch64-apple-darwin",
-    "resolved_external_crates": 54,
-    "exceptions": [
-      {
-        "name": "block2",
-        "version": "0.6.2",
-        "vcs_commit": "b4167b582b2f75f9a1be75495c41b765344fd03c",
-        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/b4167b582b2f75f9a1be75495c41b765344fd03c/LICENSE.md",
-        "file": "objc2-LICENSE.txt",
-        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
-        "selected_license": "MIT",
-        "terms_file": "MIT-terms.txt",
-        "terms_sha256": "3e85b701ef77c02f684ea92759ce0c0a2cd2153521c7676dba693a5ba6d3bf6e"
-      },
-      {
-        "name": "dispatch2",
-        "version": "0.3.1",
-        "vcs_commit": "8852b424193ca41602281b3d7540d7c8ed51e49a",
-        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/8852b424193ca41602281b3d7540d7c8ed51e49a/LICENSE.md",
-        "file": "objc2-LICENSE.txt",
-        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
-        "selected_license": "MIT",
-        "terms_file": "MIT-terms.txt",
-        "terms_sha256": "3e85b701ef77c02f684ea92759ce0c0a2cd2153521c7676dba693a5ba6d3bf6e"
-      },
-      {
-        "name": "objc2",
-        "version": "0.6.5",
-        "vcs_commit": "d7d2fa23ceaa5e6096c923b081040e5d81b3b9df",
-        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/d7d2fa23ceaa5e6096c923b081040e5d81b3b9df/LICENSE.md",
-        "file": "objc2-LICENSE.txt",
-        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
-        "selected_license": "MIT",
-        "terms_file": "MIT-terms.txt",
-        "terms_sha256": "3e85b701ef77c02f684ea92759ce0c0a2cd2153521c7676dba693a5ba6d3bf6e"
-      },
-      {
-        "name": "objc2-encode",
-        "version": "4.1.0",
-        "vcs_commit": "8d214f5477365ffcbcbb7de058c86ed9a518efb7",
-        "source_url": "https://raw.githubusercontent.com/madsmtm/objc2/8d214f5477365ffcbcbb7de058c86ed9a518efb7/LICENSE.md",
-        "file": "objc2-LICENSE.txt",
-        "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
-        "selected_license": "MIT",
-        "terms_file": "MIT-terms.txt",
-        "terms_sha256": "3e85b701ef77c02f684ea92759ce0c0a2cd2153521c7676dba693a5ba6d3bf6e"
-      }
-    ],
-    "method": "Offline Cargo.lock metadata for selected target; license files from registry source or matching pinned Git root. Reviewed exceptions preserve full selected terms, upstream declaration, normalized Cargo metadata/README and provenance.",
-    "bundled_native_dependencies": false
+  "licenses": {
+    "resolved_Rust_crates_with_notices": 54,
+    "pinned_native_notices": "retained in project source/notices; dependencies are prepared locally, not bundled"
   },
   "consumer": {
-    "result": "passed",
     "fresh_extraction": true,
-    "project": ".work/m7-consumer/1794703157832982000/Installed d'Ação/ps2-reloaded-macos-arm64",
-    "later_firstparty_code_replacements": false,
-    "missing_dependencies_refused": true,
-    "dependency_bootstrap": "Pinned Git sources/artifact and local CMake/Ninja/SDL2/native tools; --dependencies-only, no Rust/Cargo compilation",
-    "cargo_and_rustc_shims": "Both exit 97/write marker if invoked; marker absent after bootstrap and native tests",
-    "packaged_cli_unchanged": true,
-    "metal_synthetic": "Native inspect/build/verify/run, refresh/VU/card/input/GS/texture/lifecycle regressions; actual Metal 1x..3x and 1,800 geometry cases each at 1x/3x, CPU 28,800",
-    "commercial_inputs": false,
-    "source_inventory_after_native_test": {
-      "changed": [
-        "docs/evidence/native-smoke.json"
-      ],
-      "reason": "Synthetic test intentionally writes its evidence summary; all packaged production files retained their hashes."
-    },
+    "path_handles_apostrophe_and_non_ASCII": true,
+    "pristine_inventory_verified": true,
+    "unprepared_dependencies_refused": true,
+    "real_bootstrap": "bash scripts/bootstrap.sh --dependencies-only",
+    "dependencies": "Pinned open Git checkouts/archives copied from the existing project; same installed CMake/Ninja binaries/resources; Python 3.14.10",
+    "network_denied": true,
+    "old_origin_and_Trash_denied": true,
+    "Rust_Cargo_shims": "exit 97 and write marker if invoked; marker absent",
+    "packaged_CLI_unchanged": true,
+    "doctor_after_preparation": "passed",
+    "native_synthetic": "inspect/build/verify/run, refresh/VU/card/input/GS/texture/lifecycle tests; GPU required, ordinary PS2 Web Recomp -> wgpu -> Metal",
+    "synthetic_geometry": "28,800 CPU cases; 1,800 actual GPU cases each at scales 1 and 3, zero bad pixels",
+    "source_file_changes": [
+      "docs/evidence/native-smoke.json, intentionally written by the synthetic test"
+    ],
+    "production_source_changes": 0,
+    "commercial_inputs_used": false,
     "record": {
-      "private_file": ".work/m7-preflight/2026-11-14/consumer.json",
-      "sha256": "204381255d58e0ef1a8640c9b80dc0208cdb9ec17316841c40e1743aff3fc3f3"
+      "private_file": ".work/m7-closeout/2026-11-18/consumer-c48-01/result.json",
+      "sha256": "c209a998930895f72956649bec97705c053af3a4d2229e54f986a8bb5c9dc7dd"
     },
     "native_summary": {
-      "private_file": ".work/m7-consumer/1794703157832982000/Installed d'Ação/ps2-reloaded-macos-arm64/docs/evidence/native-smoke.json",
-      "sha256": "9f340dd971e3e59a23883a46d606a720b94732ce92ff10805118eab1456eddd8"
+      "private_file": ".work/m7-closeout/2026-11-18/consumer-c48-01/Installed d'A\u00e7\u00e3o/ps2-reloaded-macos-arm64/docs/evidence/native-smoke.json",
+      "sha256": "878fe1573f8f8d47a4a4d3a2e790a36f9eaff1435fe2c3250dbf3dd177f9f45b"
+    },
+    "tool_seed_record": {
+      "private_file": ".work/m7-closeout/2026-11-18/consumer-c48-01/tool-seeding.json",
+      "sha256": "b4443cda3fca348b814ab2f7684e546ba3dce7b715431d28f111223267b6a0e8"
     }
   },
-  "checks": {
-    "consumer-pristine": {
-      "stdout": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-pristine.stdout",
-        "sha256": "369e122ac039afdfb3728e3c252c6b0dcd998f8024d5fc2eb13c3ad721bd6e6d"
-      },
-      "stderr": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-pristine.stderr",
-        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "process": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-pristine-process.json",
-        "sha256": "9e27b4bb1f17144603e9b61d5526b7c563b36eb47dda6ed4346b06efc8ae3cea"
-      }
-    },
-    "consumer-bootstrap": {
-      "stdout": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-bootstrap.stdout",
-        "sha256": "1483ccc74055c7bfcb75cb6af77484b0e399da243f0b0d22fd8373672bf3bccf"
-      },
-      "stderr": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-bootstrap.stderr",
-        "sha256": "cb63b5b698341693766660dfe02a46d10a2f644aafbede9a40b0b71142f990a8"
-      },
-      "process": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-bootstrap-process.json",
-        "sha256": "5ba01f6213942cd5b4f0ffa56961925fa2faa160374945f184c2b64d6780433c"
-      }
-    },
-    "consumer-doctor": {
-      "stdout": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-doctor.stdout",
-        "sha256": "362f89e9cf328a38f474573769f17939b3b425c04bb184b811bdf6a69f17e61b"
-      },
-      "stderr": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-doctor.stderr",
-        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "process": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-doctor-process.json",
-        "sha256": "a8dc19746879ae5ff2393c7726ecf42d1c05ce845831b6854377c97f82ae80f3"
-      }
-    },
-    "consumer-native-metal": {
-      "stdout": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-native-metal.stdout",
-        "sha256": "534a75cabe1b592eecfcf0a95d89550aae7b99d58f064450c3a66dfd49a09192"
-      },
-      "stderr": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-native-metal.stderr",
-        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      "process": {
-        "private_file": ".work/m7-preflight/2026-11-14/consumer-native-metal-process.json",
-        "sha256": "af5c48376c177bce576a2fd9fd7bb2d65e739271b544317ad9be4effecd473ba"
-      }
-    },
-    "normal": {
-      "command": "scripts/check.sh",
-      "rust_tests": 15,
-      "python_tests": 29,
-      "log": {
-        "private_file": ".work/m7-preflight/2026-11-14/check-normal-final.log",
-        "sha256": "ecd564eedeff77b9a67d6fbebb86e7c7f50b6800fec334224c0f93d40f014e8e"
-      }
-    }
+  "processes": {
+    "all_recorded_children_reaped": true,
+    "forced_kills": 0,
+    "timeouts": 0
   },
-  "negative_controls": {
-    "self_mutating_verifier": {
-      "result": "The initial verifier imported local bytecode and rejected its own changed inventory; fixed by disabling bytecode before local imports, with subprocess regression",
-      "stderr": {
-        "private_file": ".work/m7-preflight/2026-11-14/inventory-negative-consumer-pristine.stderr",
-        "sha256": "95a1edb9cb3bd2b8d675a96a3a54a61277958d7c675d1bc4a2b09ee100329269"
+  "environment_controls": {
+    "initial_test_PATH_failure": "System Python lacked tomllib; initial exit 1 preserved. Corrected only the harness to the installed Python 3.14.",
+    "initial_tool_seed_failure": "Signing preflight refused incomplete CMake wrapper seeding; initial exit 1 preserved. Seeded the same installed CMake/Ninja resources before successful bootstrap.",
+    "failed_bootstrap_logs": [
+      {
+        "private_file": ".work/m7-closeout/2026-11-18/consumer-c48-01/dependency-bootstrap.stderr",
+        "sha256": "972a6c663d71dba36c2f724b1bf69f9c5dca42942f7e9414a425f79e9b68eeb5"
+      },
+      {
+        "private_file": ".work/m7-closeout/2026-11-18/consumer-c48-01/dependency-bootstrap-python314.stderr",
+        "sha256": "61c706fa81aecc5c8b1f6e1925b65e6ca4295cf9547db03dc7f915563658bbb5"
       }
+    ],
+    "successful_bootstrap": {
+      "private_file": ".work/m7-closeout/2026-11-18/consumer-c48-01/dependency-bootstrap-cached-tools.stdout",
+      "sha256": "77a7ec34664d7207fb9efe00c3de03b957ec15185815ad7d0217bb98fbc8eb0c"
     },
-    "sdl_header_quoting": {
-      "result": "Pinned SDL2 header-copy custom command failed in an apostrophe path without VERBATIM. C27 applies one exact edit in a private stage and uses a fresh native build cache",
-      "stdout": {
-        "private_file": ".work/m7-preflight/2026-11-14/sdl-quoting-negative-consumer-bootstrap.stdout",
-        "sha256": "fc3dd0838598ca867306bc9282b94f5adcabc8ce5905839f6d4f3fc737cd237a"
-      }
-    },
-    "review_output_links": {
-      "result": "Preliminary reviewer found unchecked namespace links; private_path now rejects them before Cargo/staging/ZIP/manifest writes. Four packaging tests passed, including content/mode/unexpected-file/link and pristine-verifier controls."
-    },
-    "review_notices": {
-      "result": "Preliminary reviewer rejected overview-only objc2 notices. Candidate now retains overview, full selected MIT terms, Cargo metadata/README and exact VCS/URL/authors provenance for each reviewed exception."
+    "GPU_test": {
+      "private_file": ".work/m7-closeout/2026-11-18/consumer-c48-01/native-gpu.stdout",
+      "sha256": "470fab8c4baf536845cf4ead2b86482066378fc53c7404e02232b8280bd91332"
     }
-  },
-  "normal_cards_unchanged": {
-    "gow1": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
-    "gow2": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
   },
   "limits": [
-    "Local self-produced ZIP only: no quarantined-download/Gatekeeper distribution acceptance or fresh physical Mac validated.",
-    "No Developer ID identity available; signing with a distribution identity and actual Apple notarization remain pending.",
-    "Native prerequisites Git, Python 3.11+ and Xcode Command Line Tools must be present. First preparation needs network and a writable folder.",
-    "Prepared builds/receipts contain absolute paths; moving built state is not supported by this candidate. Preserve memory cards during updates.",
-    "Synthetic installation tests do not certify either game or complete M5/M6. Upscaled RTT fidelity and sustained performance remain open.",
-    "Linux x86_64 and Windows x86_64 native build/execution not established by this artifact.",
-    "Public evidence/PT-EN documentation were finalized after this development candidate was built; production code hashes match the checked-in implementation."
-  ],
-  "independent_review": {
-    "agent": "m5_fcr_review",
-    "result": "approved for M7 partial preparation",
-    "open_findings": 0,
-    "scope": "Final ZIP 332files/hashes/modes,54 crate notices,18 evidence references, fresh-consumer Metal/no-Rust/CLI identity, fixed output namespaces/SDL2 preimage, PT/EN and meaningful focused tests. No distribution/Gatekeeper/notarization or other-host certification."
-  }
+    "Same-host consumer qualification with preseeded cached dependencies; not a clean-machine network download/installer validation.",
+    "Ad hoc signature is not Developer ID, Gatekeeper acceptance or Apple notarization; no paid Developer ID identity is available.",
+    "Synthetic Metal is the ordinary wgpu runtime path. This package does not accept or promote the experimental native GS/Metal host, game FPS/audio, full states or campaign behaviour.",
+    "Actual Linux x86_64/Vulkan and Windows x86_64/D3D12 builders, package execution and graphics/game validation remain open. A stopped local Podman VM is not Linux validation."
+  ]
 }

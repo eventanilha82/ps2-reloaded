@@ -9,7 +9,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 |---|---|
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
-| M7 | Preparation: ARM64 CLI ZIP with notices and integrity; distribution signing/notarization and Linux/Windows pending |
+| M7 | C48 candidate from clean `main`: extraction/inventory, no-network/no-Rust bootstrap and synthetic GPU test passed. Distribution signing/notarization and Linux/Windows pending. [Scope](../evidence/macos-package.json) |
 | M6 | GS/Metal prioritized on macOS; target selection and experimental Rust/CMake build. Integration, transitions and both-game acceptance pending; GS/wgpu experimental |
 | C47 GS/Metal build | Rust/CMake imports coherent AOT for both games; 8,490 own cases/871,375,320 checks pass at 1×/2×/4×. Real menu loads and ten 1024×896 captures per game, explicit teardown and preserved cards; focused FPS/audio and adoption remain open. [Scope](../evidence/gs-metal-build.json) |
 | C48 CRT cadence | Six modes compared with the original core; 30 AOT runs and two state cycles. Zero accumulated error in measured intervals; initial phase, complete timers and game timing/AV sync pending. [Scope](../evidence/video-timing.json) |

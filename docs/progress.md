@@ -9,7 +9,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 |---|---|
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
-| M7 | Preparação: ZIP CLI ARM64 com notices e integridade; assinatura de distribuição/notarização e Linux/Windows pendentes |
+| M7 | Candidato C48 de `main` limpa: extração/inventário, bootstrap sem rede/Rust e teste GPU sintético aprovados. Assinatura de distribuição/notarização e Linux/Windows pendentes. [Escopo](evidence/macos-package.json) |
 | M6 | Prioridade GS/Metal no macOS; seleção por alvo e build experimental Rust/CMake. Integração, transições e aceite dos dois jogos pendentes; GS/wgpu experimental |
 | Build GS/Metal C47 | Rust/CMake importa AOT coerente dos dois jogos; 8.490 casos próprios/871.375.320 verificações sem falhas em 1×/2×/4×. Load real e dez capturas 1024×896 por jogo, com teardown explícito e cards preservados; foco/FPS/áudio e adoção pendentes. [Escopo](evidence/gs-metal-build.json) |
 | Cadência CRT C48 | Seis modos comparados com o núcleo original; 30 execuções AOT e dois ciclos de estado. Erro acumulado zero nos intervalos medidos; fase inicial, timers completos e timing/AV sync dos jogos pendentes. [Escopo](evidence/video-timing.json) |

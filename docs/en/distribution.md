@@ -38,6 +38,17 @@ additional files. Do not relocate already built caches/receipts; they contain
 absolute paths. Cards are persistent and must be preserved when updating.
 [Persistence](memory-cards.md).
 
+## Current qualification
+
+The C48 candidate comes from a clean `main`. Extraction into a path containing
+an apostrophe and non-ASCII characters retains inventory, permissions and
+ad hoc signing. The real bootstrap and synthetic GPU test pass with network
+access denied, cached open sources/artifacts and the same installed tools.
+Rust/Cargo shims refuse invocation; the packaged CLI retains its hash.
+This qualifies local consumption with prepared dependencies, without claiming
+a download installation on a clean machine or experimental GS/Metal adoption.
+[Artifact, hashes and limits](../evidence/macos-package.json).
+
 ## Delivery criteria
 
 The ad hoc candidate enables local testing; it has no Developer ID signature
