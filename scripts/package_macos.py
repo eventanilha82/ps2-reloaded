@@ -36,23 +36,32 @@ def copy_regular(source, destination):
     destination.chmod(0o755 if source.stat().st_mode & 0o111 else 0o644)
 
 
-def verify(directory):
+def package_member(root, name):
+    try:
+        return private_path(root, name, directory=False)
+    except ValueError as error:
+        raise ValueError(f'Unsafe package member: {name}') from error
+
+
+def verify(directory, *, installed=False):
     root = directory.resolve()
-    metadata = json.loads((root / 'package.json').read_text())
+    metadata = json.loads(package_member(root, 'package.json').read_text())
     if (metadata.get('schema') != 1 or metadata['platform'] != 'macos-aarch64' or
             metadata['signing'] != 'ad-hoc-local' or metadata['notarized'] is not False):
         raise ValueError('Unsupported package identity')
     expected = metadata['files']
-    actual = {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() or p.is_symlink()}
-    if actual != set(expected) | {'package.json'}:
-        raise ValueError('Package has missing or unexpected files')
+    if not installed:
+        actual = {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() or p.is_symlink()}
+        if actual != set(expected) | {'package.json'}:
+            raise ValueError('Package has missing or unexpected files')
     for name, details in expected.items():
-        path = root / name
-        if Path(name).is_absolute() or not path.resolve().is_relative_to(root) or path.is_symlink():
-            raise ValueError('Unsafe package member')
-        if digest(path) != details['sha256'] or stat.S_IMODE(path.stat().st_mode) != details['mode']:
+        path = package_member(root, name)
+        if (not path.is_file() or digest(path) != details['sha256'] or
+                stat.S_IMODE(path.stat().st_mode) != details['mode']):
             raise ValueError(f'Package integrity differs: {name}')
     if 'native_gs' in metadata:
+        if not {'third_party/pins.toml', 'native/gs_wgpu/source.json'} <= expected.keys():
+            raise ValueError('Native GS package is missing its source inventory')
         native = native_gs_metadata(root)
         if metadata['native_gs'] != native or any(
                 expected.get(name, {}).get('sha256') != checksum
@@ -252,12 +261,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--verify', type=Path, help='Verify an untouched extracted candidate')
+    mode.add_argument('--verify-installed', type=Path,
+                      help='Verify installed payload without scanning build/save data')
     mode.add_argument('--gs-source-archive', type=Path,
                       help='Include the pinned GS source archive and matching installed Metal shaders')
     args = parser.parse_args()
-    if args.verify:
-        metadata = verify(args.verify)
-        print(f'Package integrity passed: {len(metadata["files"])} files; {metadata["signing"]}; notarized=false')
+    if args.verify or args.verify_installed:
+        metadata = verify(args.verify or args.verify_installed, installed=bool(args.verify_installed))
+        scope = 'Installed payload' if args.verify_installed else 'Package'
+        print(f'{scope} integrity passed: {len(metadata["files"])} files; {metadata["signing"]}; notarized=false')
     else:
         build(args.gs_source_archive)
 

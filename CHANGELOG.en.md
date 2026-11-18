@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Installed verification:** `--verify-installed` checks declared payload
+  after bootstrap without traversing builds/saves. Pristine extraction checks
+  remain strict; linked metadata and parent directories are refused.
+
 - **GS boot identity (C55):** new artifacts retain the original ELF filename,
   preserving `argv[0]`. Hashed origin and confined directory; earlier receipts
   remain readable and can be rebuilt.

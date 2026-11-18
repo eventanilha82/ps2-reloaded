@@ -38,6 +38,36 @@ additional files. Do not relocate already built caches/receipts; they contain
 absolute paths. Cards are persistent and must be preserved when updating.
 [Persistence](memory-cards.md).
 
+## Verification after bootstrap
+
+`--verify` requires an untouched extraction. After bootstrap, use:
+
+```sh
+python3 scripts/package_macos.py --verify-installed .
+```
+
+This mode checks hashes, modes and paths of the files declared in the
+inventory. It rejects file and parent-directory links and retains the GS
+source/shader checks. It does not traverse builds, caches, additional settings
+or saves. Extra files are not certified; the inventory still does not replace
+authenticating the ZIP through its distribution channel.
+
+To overlay a version, extract it into a separate folder and retain the
+existing installation path. With its processes stopped and the paths set
+in `PS2_NEW_PACKAGE` and `PS2_INSTALLED_PACKAGE`, use:
+
+```sh
+python3 "$PS2_NEW_PACKAGE/scripts/package_macos.py" --verify "$PS2_NEW_PACKAGE" &&
+python3 "$PS2_NEW_PACKAGE/scripts/package_macos.py" --verify-installed "$PS2_INSTALLED_PACKAGE" &&
+ditto "$PS2_NEW_PACKAGE" "$PS2_INSTALLED_PACKAGE" &&
+python3 "$PS2_INSTALLED_PACKAGE/scripts/package_macos.py" --verify-installed "$PS2_INSTALLED_PACKAGE"
+```
+
+The preflight stops this sequence if managed payload files have changed.
+The overlay uses macOS `ditto`; `.work/`, `.cache/` and `.tools/` stay at the
+same paths. This documents a manual procedure over an intact payload;
+update qualification remains separate.
+
 ## Packaged GS/Metal inputs
 
 To include the pinned GS source archive and the installed version's three

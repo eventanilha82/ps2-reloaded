@@ -38,6 +38,36 @@ criam arquivos adicionais. Não mova caches/receipts já construídos para outra
 pasta; eles registram caminhos absolutos. Cards são persistentes e precisam
 ser preservados nas atualizações. [Persistência](memory-cards.md).
 
+## Verificação após o bootstrap
+
+`--verify` exige a extração intacta. Depois do bootstrap, use:
+
+```sh
+python3 scripts/package_macos.py --verify-installed .
+```
+
+Esse modo confere hashes, permissões e caminhos dos arquivos declarados no
+inventário. Recusa links no arquivo ou em seus diretórios e mantém a validação
+das fontes/shaders GS. Não percorre builds, caches, configurações adicionais
+ou saves. Arquivos extras não são certificados; o inventário continua sem
+substituir a autenticação do ZIP pelo canal de distribuição.
+
+Para sobrepor uma versão, extraia-a em uma pasta separada e preserve o caminho
+da instalação existente. Com os processos encerrados e os dois caminhos
+em `PS2_NEW_PACKAGE` e `PS2_INSTALLED_PACKAGE`, a sequência é:
+
+```sh
+python3 "$PS2_NEW_PACKAGE/scripts/package_macos.py" --verify "$PS2_NEW_PACKAGE" &&
+python3 "$PS2_NEW_PACKAGE/scripts/package_macos.py" --verify-installed "$PS2_INSTALLED_PACKAGE" &&
+ditto "$PS2_NEW_PACKAGE" "$PS2_INSTALLED_PACKAGE" &&
+python3 "$PS2_INSTALLED_PACKAGE/scripts/package_macos.py" --verify-installed "$PS2_INSTALLED_PACKAGE"
+```
+
+A conferência anterior interrompe a sequência quando o conteúdo gerenciado
+foi modificado. A sobreposição usa o `ditto` do macOS; `.work/`, `.cache/`
+e `.tools/` permanecem no mesmo local. Isso descreve o procedimento manual
+sobre payload íntegro; a qualificação de atualização permanece separada.
+
 ## Entradas GS/Metal no pacote
 
 Para incluir o archive GS fixado e os três shaders Metal da versão instalada:

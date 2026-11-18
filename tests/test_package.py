@@ -58,6 +58,71 @@ class PackageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Unsafe package member'):
                 package.verify(root)
 
+    def test_installed_payload_does_not_scan_or_open_private_state(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            binary = root / 'ps2-reloaded'
+            binary.write_text('own payload')
+            binary.chmod(0o755)
+            metadata = {'schema': 1, 'platform': 'macos-aarch64', 'signing': 'ad-hoc-local',
+                        'notarized': False, 'files': {'ps2-reloaded': {
+                            'sha256': package.digest(binary), 'mode': 0o755}}}
+            (root / 'package.json').write_text(json.dumps(metadata))
+            state = root / '.work'
+            state.mkdir()
+            card = state / 'own-card.ps2'
+            card.write_bytes(b'own persistent marker')
+            active, observed = [True], []
+
+            def audit(event, args):
+                if active[0] and event in ('open', 'os.scandir') and args and isinstance(args[0], str):
+                    path = Path(args[0])
+                    if path == state or state in path.parents:
+                        observed.append(event)
+
+            sys.addaudithook(audit)
+            try:
+                self.assertEqual(package.verify(root, installed=True), metadata)
+            finally:
+                active[0] = False
+            self.assertEqual(observed, [])
+            self.assertEqual(card.read_bytes(), b'own persistent marker')
+            with self.assertRaisesRegex(ValueError, 'unexpected files'):
+                package.verify(root)
+            binary.write_text('changed owned payload')
+            with self.assertRaisesRegex(ValueError, 'integrity differs'):
+                package.verify(root, installed=True)
+            binary.unlink()
+            with self.assertRaisesRegex(ValueError, 'integrity differs'):
+                package.verify(root, installed=True)
+
+    def test_installed_verifier_rejects_metadata_and_parent_links(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            actual = root / 'actual'
+            actual.mkdir()
+            binary = actual / 'own-binary'
+            binary.write_bytes(b'own payload')
+            binary.chmod(0o755)
+            (root / 'bin').symlink_to(actual, target_is_directory=True)
+            metadata = {'schema': 1, 'platform': 'macos-aarch64', 'signing': 'ad-hoc-local',
+                        'notarized': False, 'files': {'bin/own-binary': {
+                            'sha256': package.digest(binary), 'mode': 0o755}}}
+            index = root / 'package.json'
+            index.write_text(json.dumps(metadata))
+            with self.assertRaisesRegex(ValueError, 'Unsafe package member'):
+                package.verify(root, installed=True)
+            (root / 'bin').unlink()
+            metadata['files'] = {'actual/own-binary': metadata['files']['bin/own-binary']}
+            index.write_text(json.dumps(metadata))
+            self.assertEqual(package.verify(root, installed=True), metadata)
+            held = root / 'own-metadata.json'
+            index.rename(held)
+            index.symlink_to(held)
+            for installed in (False, True):
+                with self.assertRaisesRegex(ValueError, 'Unsafe package member'):
+                    package.verify(root, installed=installed)
+
     def test_output_links_are_refused_before_any_write(self):
         with tempfile.TemporaryDirectory() as scratch:
             base = Path(scratch)
@@ -99,6 +164,17 @@ class PackageTests(unittest.TestCase):
                                      '--verify', str(root)], env=environment,
                                     capture_output=True, text=True, timeout=15)
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse((scripts / '__pycache__').exists())
+            state = root / '.work'
+            state.mkdir()
+            card = state / 'own-card.ps2'
+            card.write_text('own persistent marker')
+            result = subprocess.run([sys.executable, str(scripts / 'package_macos.py'),
+                                     '--verify-installed', str(root)], env=environment,
+                                    capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('Installed payload integrity passed', result.stdout)
+            self.assertEqual(card.read_text(), 'own persistent marker')
             self.assertFalse((scripts / '__pycache__').exists())
 
 
@@ -153,6 +229,7 @@ package_resources_dir = "share/gs-metal/own-v1"
                         'notarized': False, 'native_gs': native, 'files': files}
             (output / 'package.json').write_text(json.dumps(metadata))
             self.assertEqual(package.verify(output), metadata)
+            self.assertEqual(package.verify(output, installed=True), metadata)
             self.assertEqual(len(native['files']), 4)
             self.assertFalse(native['build_headers_libraries_bundled'])
             self.assertTrue(all(package.digest(Path(name)) == checksum
