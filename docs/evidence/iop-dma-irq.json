@@ -1,0 +1,796 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "contribution": "C52",
+  "kind": "General IOP DICR/DICR2 word readback, completion masks and write-triggered IRQ recheck; finite original-core qualification",
+  "base_commit": "2b15eb2b523176cd4f228b73287c03360f08ce68",
+  "source_sha256": {
+    "crates/runtime-bridge/src/source_patch.rs": "42d694e40473ebdd641e77e088c2037683f6a24f7c7217b81ce9550908262c02",
+    "patches/ps2-web-recomp-iop-dma-irq.toml": "0ad89b5202486d12a02bf94531536332a4503a16e60b6609144f69c34f9cf763",
+    "native/spu2/CMakeLists.txt": "0782d49a45a71cd8e19c566bb6f89e4646855d743795a6e9ebbd00a14e371104",
+    "native/spu2/tests/irq.cpp": "c6e9464bcac9e39c2e16442cc235801fff544fd2de2a05a50ef7a0383066b8fa",
+    "native/spu2/tests/IrqInputs.hpp": "3b6cc702784249f26a0305185f810afa58d363db4ee0681ddc6885f368248d6b",
+    "scripts/spu2_native_smoke.py": "caeef8a1639d284b5f1d394ea98b6b2911ba18e2e45afbf730cb3330b5515a12",
+    "tests/fixtures/iop-dma-irq-reference.json": "a36861c305b064b9572da81ef3a5084f0846a5553683830dfc07417f784ca9eb",
+    "native/spu2/tests/state.cpp": "f00d4afbf3ce0d056a528fac00fab2c2364b978debd3b2bb36792db138eede84"
+  },
+  "mechanism": {
+    "readback": "Bit31 derives from force, master and enabled pending flags. The second bank includes the pinned SIF0/SIF1 bypass.",
+    "word_write": "Retains controls and W1C flags, then rechecks the original six-channel mask/force request and latches I_STAT bit3.",
+    "game_code_changed": false,
+    "new_SPU2_game_adoption": false,
+    "DMA_completion": "Clears CHCR start even when masked; records the channel flag and I_STAT bit3 only when channel-enabled or SIF0/SIF1 bypass applies. No completion-deadline change.",
+    "virtual_clocks_or_DMA_deadlines_changed": false,
+    "DMA_completion_IRQ_masking_changed": true,
+    "HLE_dispatch_or_new_snapshot_fields_changed": false
+  },
+  "reference": {
+    "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "kind": "Original PCSX2 2.8.2 software core, x86_64/Rosetta; not a physical console or current-main claim",
+    "core_archive": {
+      "private_file": ".work/m5-headless-reference/2026-11-17/build/pcsx2/libPCSX2.a",
+      "sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "source_files": {
+      "pcsx2/IopHw.cpp": "5177098f40e5c9b5486fa02594986b06d89c31641d5838d71ac6123c6e2f76d1",
+      "pcsx2/IopDma.cpp": "e9c9fd7b8b32c571f109e3a6632bcc02a8d56b86cbcb68b83b2abbffabdc49cd",
+      "pcsx2/IopCounters.cpp": "9cbcab0102098c7ce442175e33fcca924354ea20f4c55a3638574f42396584ae",
+      "pcsx2/ps2/Iop/IopHwRead.cpp": "13fee698406e19db2423793643a3ce50ab483b3362a36f0c218605ba46b6d544",
+      "pcsx2/ps2/Iop/IopHwWrite.cpp": "ff5050eacf2b638d576becb140d547bf833c995bb566cc51f9468ecefa4dabbe"
+    },
+    "DMA_probe_source": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/ReferenceDma.cpp",
+      "sha256": "4fee440d48ad3129c53f25be7b99573cecc4fa635e01ddd250e1a050566fb3a1"
+    },
+    "IRQ_probe_source": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/ReferenceIrqCompletion.cpp",
+      "sha256": "08f63f3d13c4799e5316c33f998032e9a3d264489e2a0890047d733c656f638d"
+    },
+    "DMA_reference_process": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/reference-run-02/result.json",
+      "sha256": "b3c13a7e76444cdb3d428d031c4a7b68aada9d14d5fd86a75a277a39e3d94004"
+    },
+    "IRQ_reference_process": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/completion-reference-run-01/result.json",
+      "sha256": "044f9febd26c5102cdbf8ad9fafbbc1fe0974bda21aa130395b6f2df0dac35ba"
+    },
+    "DMA_link_map": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/reference.map",
+      "sha256": "7559286da40d39386935db4009612f9ac01a93bd8a11611aa537f7aff4f43f58"
+    },
+    "IRQ_link_map": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/irq-reference.map",
+      "sha256": "6c3516824eece27b2eb09335821869094fe3c38c79a01f87eb3899b2997455a4"
+    },
+    "initialization": "SPU2 Null output; original IOP counters and DMA entry points. Own RAM. DEV9init/shutdown supplies the counter callback lifetime; no DEV9open, network, guest CPU, BIOS or window."
+  },
+  "own_IRQ_corpus": {
+    "cases": 792,
+    "fixture": {
+      "private_file": "tests/fixtures/iop-dma-irq-reference.json",
+      "sha256": "a36861c305b064b9572da81ef3a5084f0846a5553683830dfc07417f784ca9eb"
+    },
+    "stimuli": "Own pending flags, bank, channel masks, master, force and W1C acknowledgement; same full input transcript in reference and candidates. Tests seed internal flags without adding a production seed API.",
+    "captures": {
+      "before": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/irq-before-run-01/result.json",
+          "sha256": "e855c18950b0662e8a3a1b08ee02e0c24dda5dc953d1b9c56259fbeb6fa68c1b"
+        },
+        "streams": {
+          "inputs.u32": {
+            "bytes": 12672,
+            "different_u32": 0,
+            "reference_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5",
+            "native_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5"
+          },
+          "readback.u32": {
+            "bytes": 3168,
+            "different_u32": 456,
+            "reference_sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e",
+            "native_sha256": "4b7dff61fbb24755764eb7f6ff6c0fd3038ae5cdbf9f75ed5e361f0f6ceca3c6"
+          },
+          "delivery.u32": {
+            "bytes": 3168,
+            "different_u32": 508,
+            "reference_sha256": "344c80b6dfebd0bcfd8cd65a26ba9f44205c08247e0d2282a540fdad3b4dc584",
+            "native_sha256": "98c87f2e8ed0d35a1677aedef5b954012bb0da4c61c421a370fb97fe99a04df0"
+          }
+        }
+      },
+      "status_only_not_accepted": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/irq-after-run-01/result.json",
+          "sha256": "26b26ce33c92a1cbaea11daaf51a364c71ea52f88fff364eda420c9458409074"
+        },
+        "streams": {
+          "inputs.u32": {
+            "bytes": 12672,
+            "different_u32": 0,
+            "reference_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5",
+            "native_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5"
+          },
+          "readback.u32": {
+            "bytes": 3168,
+            "different_u32": 0,
+            "reference_sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e",
+            "native_sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e"
+          },
+          "delivery.u32": {
+            "bytes": 3168,
+            "different_u32": 508,
+            "reference_sha256": "344c80b6dfebd0bcfd8cd65a26ba9f44205c08247e0d2282a540fdad3b4dc584",
+            "native_sha256": "98c87f2e8ed0d35a1677aedef5b954012bb0da4c61c421a370fb97fe99a04df0"
+          }
+        }
+      },
+      "after": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/completion-after-run-01/result.json",
+          "sha256": "fbc9dbc2577f1f751b0fbf3486cc5d99d6eb16e6b6183346dcfc50e6a6a47d6b"
+        },
+        "streams": {
+          "inputs.u32": {
+            "bytes": 12672,
+            "different_u32": 0,
+            "reference_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5",
+            "native_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5"
+          },
+          "readback.u32": {
+            "bytes": 3168,
+            "different_u32": 0,
+            "reference_sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e",
+            "native_sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e"
+          },
+          "delivery.u32": {
+            "bytes": 3168,
+            "different_u32": 0,
+            "reference_sha256": "344c80b6dfebd0bcfd8cd65a26ba9f44205c08247e0d2282a540fdad3b4dc584",
+            "native_sha256": "344c80b6dfebd0bcfd8cd65a26ba9f44205c08247e0d2282a540fdad3b4dc584"
+          }
+        }
+      }
+    },
+    "before_wrong_readbacks": 456,
+    "before_wrong_I_STAT_words": 508,
+    "after_wrong_readbacks": 0,
+    "after_wrong_I_STAT_words": 0,
+    "completion_cases": 5148,
+    "completion_sequence_scope": "Channels0..12: original psxDmaInterrupt/psxDmaInterrupt2 versus actual hw::dma_done, then I_STAT acknowledgement and later channel/master enable through word MMIO. Same own flags/masks/master/force/W1C inputs; no game or guest CPU. Flag/IRQ endpoint qualification, not data/timing for every channel.",
+    "completion_controls": {
+      "word_fix_without_completion_mask_not_accepted": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/completion-before-run-01/result.json",
+          "sha256": "ca438742365ec972df3e3e4edbab28d20253c2b277fa8aa84fa9f6dd3a19ab10"
+        },
+        "streams": {
+          "completion-delivery.u32": {
+            "bytes": 20592,
+            "different_u32": 2508,
+            "reference_sha256": "b926a5256cd0a70e850bda861d5ed728e08bfbaec93f527e1ac865ec0f045417",
+            "native_sha256": "681b53a60619a4a528115e5e02bd569e5e987e4965b6ecb6764a8c88a4ce740f"
+          },
+          "completion-flags.u32": {
+            "bytes": 20592,
+            "different_u32": 2312,
+            "reference_sha256": "c6dfbf12dfb22d58c4de38e113bbcf1884cb8cc53949400165c8dcbe2383ffd8",
+            "native_sha256": "dcf063a65b17813387ff12fcf820edc579fcb778882589a03c1fc4867e40aa02"
+          },
+          "completion-inputs.u32": {
+            "bytes": 102960,
+            "different_u32": 0,
+            "reference_sha256": "c2bd6c781c6a534aa8c6905ae40327a180ca781a9e94766db203253bbc140651",
+            "native_sha256": "c2bd6c781c6a534aa8c6905ae40327a180ca781a9e94766db203253bbc140651"
+          },
+          "delivery.u32": {
+            "bytes": 3168,
+            "different_u32": 0,
+            "reference_sha256": "344c80b6dfebd0bcfd8cd65a26ba9f44205c08247e0d2282a540fdad3b4dc584",
+            "native_sha256": "344c80b6dfebd0bcfd8cd65a26ba9f44205c08247e0d2282a540fdad3b4dc584"
+          },
+          "inputs.u32": {
+            "bytes": 12672,
+            "different_u32": 0,
+            "reference_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5",
+            "native_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5"
+          },
+          "late-delivery.u32": {
+            "bytes": 20592,
+            "different_u32": 874,
+            "reference_sha256": "f235729a943d79532682157f4e9edc6d557b5bd10fdf4eb57b73c1ed3cdb68c7",
+            "native_sha256": "1a7faea1168b63be3b5360e810f84b3c008c025adeff97b4122bd1628ff767cc"
+          },
+          "late-flags.u32": {
+            "bytes": 20592,
+            "different_u32": 2312,
+            "reference_sha256": "66c68f6e395aaafb425f697f1990e54338e80dc4829d58e20c2e773d15b1bd7a",
+            "native_sha256": "a02cad14053fcdbc9b5ca42d010abaf7dddc92826e3ee2f3067f3275a522458b"
+          },
+          "readback.u32": {
+            "bytes": 3168,
+            "different_u32": 0,
+            "reference_sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e",
+            "native_sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e"
+          }
+        }
+      },
+      "final": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/completion-after-run-01/result.json",
+          "sha256": "fbc9dbc2577f1f751b0fbf3486cc5d99d6eb16e6b6183346dcfc50e6a6a47d6b"
+        },
+        "streams": {
+          "completion-delivery.u32": {
+            "bytes": 20592,
+            "different_u32": 0,
+            "reference_sha256": "b926a5256cd0a70e850bda861d5ed728e08bfbaec93f527e1ac865ec0f045417",
+            "native_sha256": "b926a5256cd0a70e850bda861d5ed728e08bfbaec93f527e1ac865ec0f045417"
+          },
+          "completion-flags.u32": {
+            "bytes": 20592,
+            "different_u32": 0,
+            "reference_sha256": "c6dfbf12dfb22d58c4de38e113bbcf1884cb8cc53949400165c8dcbe2383ffd8",
+            "native_sha256": "c6dfbf12dfb22d58c4de38e113bbcf1884cb8cc53949400165c8dcbe2383ffd8"
+          },
+          "completion-inputs.u32": {
+            "bytes": 102960,
+            "different_u32": 0,
+            "reference_sha256": "c2bd6c781c6a534aa8c6905ae40327a180ca781a9e94766db203253bbc140651",
+            "native_sha256": "c2bd6c781c6a534aa8c6905ae40327a180ca781a9e94766db203253bbc140651"
+          },
+          "delivery.u32": {
+            "bytes": 3168,
+            "different_u32": 0,
+            "reference_sha256": "344c80b6dfebd0bcfd8cd65a26ba9f44205c08247e0d2282a540fdad3b4dc584",
+            "native_sha256": "344c80b6dfebd0bcfd8cd65a26ba9f44205c08247e0d2282a540fdad3b4dc584"
+          },
+          "inputs.u32": {
+            "bytes": 12672,
+            "different_u32": 0,
+            "reference_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5",
+            "native_sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5"
+          },
+          "late-delivery.u32": {
+            "bytes": 20592,
+            "different_u32": 0,
+            "reference_sha256": "f235729a943d79532682157f4e9edc6d557b5bd10fdf4eb57b73c1ed3cdb68c7",
+            "native_sha256": "f235729a943d79532682157f4e9edc6d557b5bd10fdf4eb57b73c1ed3cdb68c7"
+          },
+          "late-flags.u32": {
+            "bytes": 20592,
+            "different_u32": 0,
+            "reference_sha256": "66c68f6e395aaafb425f697f1990e54338e80dc4829d58e20c2e773d15b1bd7a",
+            "native_sha256": "66c68f6e395aaafb425f697f1990e54338e80dc4829d58e20c2e773d15b1bd7a"
+          },
+          "readback.u32": {
+            "bytes": 3168,
+            "different_u32": 0,
+            "reference_sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e",
+            "native_sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e"
+          }
+        }
+      }
+    },
+    "complete_reference_streams": 8,
+    "complete_reference_stream_bytes": 204336,
+    "masked_completion_CHCR_start_cleared": true
+  },
+  "own_DMA_counter_corpus": {
+    "cases": 24,
+    "controller": "Original psxDma4/psxDma7 and psxRcntUpdate; native uses actual IOP hardware/scheduler and unchanged original DSP.",
+    "inputs": "Cores0/1, 16/256/2048 words, phase0/19 after one warm sample, SPU IRQ off/on. DMA-channel enable and master are on. Entire own RAM pattern; no game payload.",
+    "observation_protocol": "Original counter deadlines and one cycle before each deadline; pre-deadline peeks do not call SPU2read/TimeUpdate. Native repeats these clocks and synchronization points. No time, gain, byte masking or image normalization.",
+    "native_before": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/native-run-01/result.json",
+      "sha256": "d880a7455c895294df033b748a0e8aff5b53028e80ab1a47dca8c95df6b664ad"
+    },
+    "native_after": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/masked-dma-run-01/result.json",
+      "sha256": "4ac933d4c7534fc0d57c38bc8acaf0b8a3c2b82fea118f59941a26df24e6d0c8"
+    },
+    "before_entire_traces_equal": 0,
+    "after_entire_traces_equal": 24,
+    "entire_RAM_files_equal": 24,
+    "total_observations": 2568,
+    "fields_per_observation": 14,
+    "cases_observed": [
+      {
+        "case": 0,
+        "observations": 3,
+        "complete_at_IOP_cycle": 1536,
+        "trace_bytes": 168,
+        "trace_sha256": "d4b262d4961f50b2f692aafb40e421a56b08b17710a63f2c956ce9c47759a402",
+        "entire_2_MiB_RAM_sha256": "e8a8f7ca331c1ed3bed143ecb6019bde29a5e226aa22e331a319a9ebc7b3ac65",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 1,
+        "observations": 3,
+        "complete_at_IOP_cycle": 1536,
+        "trace_bytes": 168,
+        "trace_sha256": "79463265b8b42099751b34c2112dee875171f0150eb0b7563bf56431c4a671f3",
+        "entire_2_MiB_RAM_sha256": "e8a8f7ca331c1ed3bed143ecb6019bde29a5e226aa22e331a319a9ebc7b3ac65",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 2,
+        "observations": 5,
+        "complete_at_IOP_cycle": 1555,
+        "trace_bytes": 280,
+        "trace_sha256": "337c498f7302ea031fe1e8cd3bef5b635c72dc39817c5d508a8043e862a83e9c",
+        "entire_2_MiB_RAM_sha256": "e8a8f7ca331c1ed3bed143ecb6019bde29a5e226aa22e331a319a9ebc7b3ac65",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 3,
+        "observations": 5,
+        "complete_at_IOP_cycle": 1555,
+        "trace_bytes": 280,
+        "trace_sha256": "45182234eadebc325895a9700a5f8f847916147b8d1b5095f9219367f3a1476f",
+        "entire_2_MiB_RAM_sha256": "e8a8f7ca331c1ed3bed143ecb6019bde29a5e226aa22e331a319a9ebc7b3ac65",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 4,
+        "observations": 35,
+        "complete_at_IOP_cycle": 13056,
+        "trace_bytes": 1960,
+        "trace_sha256": "47e09b34e52563346c3956bec9ed3622e15134462d416cebc4442eb9022be65c",
+        "entire_2_MiB_RAM_sha256": "e3ddb86a1f2528d70208d6ec9399a6affb933efd81f6a1bd58a796c23fedf116",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 5,
+        "observations": 35,
+        "complete_at_IOP_cycle": 13056,
+        "trace_bytes": 1960,
+        "trace_sha256": "3e0f1fae08a5f351980504936a8d89c90e63466c59dbeee15746a8beea2b0fad",
+        "entire_2_MiB_RAM_sha256": "e3ddb86a1f2528d70208d6ec9399a6affb933efd81f6a1bd58a796c23fedf116",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 6,
+        "observations": 37,
+        "complete_at_IOP_cycle": 13075,
+        "trace_bytes": 2072,
+        "trace_sha256": "f8959582ce04dffc6b4363452f05a21877b9eed8c49413bb426975b8b9a807d3",
+        "entire_2_MiB_RAM_sha256": "e3ddb86a1f2528d70208d6ec9399a6affb933efd81f6a1bd58a796c23fedf116",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 7,
+        "observations": 37,
+        "complete_at_IOP_cycle": 13075,
+        "trace_bytes": 2072,
+        "trace_sha256": "67deac98a252b00ed0bb7a8cb9c8a5ccaf55040699dca0b043bc6d2c928b8152",
+        "entire_2_MiB_RAM_sha256": "e3ddb86a1f2528d70208d6ec9399a6affb933efd81f6a1bd58a796c23fedf116",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 8,
+        "observations": 279,
+        "complete_at_IOP_cycle": 99072,
+        "trace_bytes": 15624,
+        "trace_sha256": "259944a38e1c742d5332dce1b0d3a65fb92a4c9ec7954699a77214b3e9890e1c",
+        "entire_2_MiB_RAM_sha256": "01f0a9659143bef9cc7159b5db37285b312ae2ae29d086a80248c5456f6b61d1",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 9,
+        "observations": 279,
+        "complete_at_IOP_cycle": 99072,
+        "trace_bytes": 15624,
+        "trace_sha256": "19c6665939d7b78a204f0babe1c7960da7599f0f7097ec31986fa843ab3f1d88",
+        "entire_2_MiB_RAM_sha256": "01f0a9659143bef9cc7159b5db37285b312ae2ae29d086a80248c5456f6b61d1",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 10,
+        "observations": 283,
+        "complete_at_IOP_cycle": 99091,
+        "trace_bytes": 15848,
+        "trace_sha256": "53aa20305c1d820010fed9381c10c00fcc0d07b62992c6c4e32333642bc59d15",
+        "entire_2_MiB_RAM_sha256": "01f0a9659143bef9cc7159b5db37285b312ae2ae29d086a80248c5456f6b61d1",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 11,
+        "observations": 283,
+        "complete_at_IOP_cycle": 99091,
+        "trace_bytes": 15848,
+        "trace_sha256": "3dda955861e88cf0e622febd2c4947b404a20d84c8f10f5a49c10572706148ca",
+        "entire_2_MiB_RAM_sha256": "01f0a9659143bef9cc7159b5db37285b312ae2ae29d086a80248c5456f6b61d1",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 12,
+        "observations": 3,
+        "complete_at_IOP_cycle": 1536,
+        "trace_bytes": 168,
+        "trace_sha256": "b3e4b704d99b191c611ef7f941667027eb5244f37066cc9a6ad754509e8f6baf",
+        "entire_2_MiB_RAM_sha256": "e8a8f7ca331c1ed3bed143ecb6019bde29a5e226aa22e331a319a9ebc7b3ac65",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 13,
+        "observations": 3,
+        "complete_at_IOP_cycle": 1536,
+        "trace_bytes": 168,
+        "trace_sha256": "81a1a289fb8ec745e8498cb336a7640417cf64b7073a594f540b6bcbc7b4d5be",
+        "entire_2_MiB_RAM_sha256": "e8a8f7ca331c1ed3bed143ecb6019bde29a5e226aa22e331a319a9ebc7b3ac65",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 14,
+        "observations": 5,
+        "complete_at_IOP_cycle": 1555,
+        "trace_bytes": 280,
+        "trace_sha256": "cbd8f271071aeda9f61c8e5c6efb19fae6b2cb0960d003f668ec637754f6e913",
+        "entire_2_MiB_RAM_sha256": "e8a8f7ca331c1ed3bed143ecb6019bde29a5e226aa22e331a319a9ebc7b3ac65",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 15,
+        "observations": 5,
+        "complete_at_IOP_cycle": 1555,
+        "trace_bytes": 280,
+        "trace_sha256": "60c28e29553d23ee20aa0ebc87db678bb3ae217dafcd2220a668dab9cb9ff3f1",
+        "entire_2_MiB_RAM_sha256": "e8a8f7ca331c1ed3bed143ecb6019bde29a5e226aa22e331a319a9ebc7b3ac65",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 16,
+        "observations": 35,
+        "complete_at_IOP_cycle": 13056,
+        "trace_bytes": 1960,
+        "trace_sha256": "b6d456c34236cc17766aa64abb00488f4d7e707d2bde2151d11c85a71c499c67",
+        "entire_2_MiB_RAM_sha256": "e3ddb86a1f2528d70208d6ec9399a6affb933efd81f6a1bd58a796c23fedf116",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 17,
+        "observations": 35,
+        "complete_at_IOP_cycle": 13056,
+        "trace_bytes": 1960,
+        "trace_sha256": "0a270fb15932e8362fc4d6885221390450a5e5ddac7d127d8d4c8a6e6f1d7a9e",
+        "entire_2_MiB_RAM_sha256": "e3ddb86a1f2528d70208d6ec9399a6affb933efd81f6a1bd58a796c23fedf116",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 18,
+        "observations": 37,
+        "complete_at_IOP_cycle": 13075,
+        "trace_bytes": 2072,
+        "trace_sha256": "4d61300527d6cbe190eb3382a3ef99ad9bb4c4bb33e48ce9c178b9204c83f87c",
+        "entire_2_MiB_RAM_sha256": "e3ddb86a1f2528d70208d6ec9399a6affb933efd81f6a1bd58a796c23fedf116",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 19,
+        "observations": 37,
+        "complete_at_IOP_cycle": 13075,
+        "trace_bytes": 2072,
+        "trace_sha256": "c1994ac269e1374cc27bd32db3227f8d8a6c13d57d970f927099ebd93f9b08a8",
+        "entire_2_MiB_RAM_sha256": "e3ddb86a1f2528d70208d6ec9399a6affb933efd81f6a1bd58a796c23fedf116",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 20,
+        "observations": 279,
+        "complete_at_IOP_cycle": 99072,
+        "trace_bytes": 15624,
+        "trace_sha256": "0754948afbead51298d25c06b43d29b8e5a9e70c68b40f29ee88fe4ec5607099",
+        "entire_2_MiB_RAM_sha256": "01f0a9659143bef9cc7159b5db37285b312ae2ae29d086a80248c5456f6b61d1",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 21,
+        "observations": 279,
+        "complete_at_IOP_cycle": 99072,
+        "trace_bytes": 15624,
+        "trace_sha256": "ee005fb6687657b3d143af4c39c4cd44bce9834f9e933de2cb6ce8ddc9dc8102",
+        "entire_2_MiB_RAM_sha256": "01f0a9659143bef9cc7159b5db37285b312ae2ae29d086a80248c5456f6b61d1",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 22,
+        "observations": 283,
+        "complete_at_IOP_cycle": 99091,
+        "trace_bytes": 15848,
+        "trace_sha256": "58c81d94aa27ca2043a34970e6042221fbc18011370ece3e3eb205be98f2ce8c",
+        "entire_2_MiB_RAM_sha256": "01f0a9659143bef9cc7159b5db37285b312ae2ae29d086a80248c5456f6b61d1",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      },
+      {
+        "case": 23,
+        "observations": 283,
+        "complete_at_IOP_cycle": 99091,
+        "trace_bytes": 15848,
+        "trace_sha256": "3d41f4e8b10ef49e1528af57b205272f71dbbf176b91f7db18de6d3a04d35bcc",
+        "entire_2_MiB_RAM_sha256": "01f0a9659143bef9cc7159b5db37285b312ae2ae29d086a80248c5456f6b61d1",
+        "before_mismatch": "DICR/DICR2 bit31 at completion; all other captured words equal",
+        "after_entire_trace_and_RAM_equal": true
+      }
+    ],
+    "native_after_source": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/HwMasked.inc",
+      "sha256": "24127f1a566292bde74f64772c696d00c54ef2f5fa21a55afaa1e82c2debb838"
+    }
+  },
+  "game_loading_observation": {
+    "game": "gow1",
+    "scope": "C51 private DSP linkage; observation-qualified traces are historical controls, not the new production DSP.",
+    "controls": {
+      "control-01": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/control-01/result.json",
+          "sha256": "10965075f32524a4a5c4463b7b9cfb330a2d3af9cbaac657d0dcde14169def65"
+        },
+        "bus_trace": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/control-01/bus.log",
+          "sha256": "6d67603c3b3c02d0f414dd6c0e399ac1f07b3b98aa74fc4ea7c901d1bb2fa659"
+        },
+        "observer_preserves_all_images_and_PCM": true
+      },
+      "candidate-01": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/candidate-01/result.json",
+          "sha256": "72a99ed7a4cdd06b37e2406a396eff1a12a6781ba680413cf493c657de1f3622"
+        },
+        "bus_trace": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/candidate-01/bus.log",
+          "sha256": "f1879ac98053da039f6b7511f3619c3e4f16d5b8041ed4b7550966e41fc09c7d"
+        },
+        "observer_preserves_all_images_and_PCM": true
+      }
+    },
+    "first_313_DMA_requests_identical": true,
+    "first_312_additional_DMA_busy_cycles": 14985371,
+    "same_request_312_start_drift_IOP_cycles": 14760395,
+    "first_DMA_duration_IOP_cycles": {
+      "legacy": 512,
+      "original_DSP_candidate": 12288
+    },
+    "interpretation": "Observed accumulated DMA wait is consistent with the different loading/animation phase. Own original-controller captures confirm candidate software-model deadlines. This does not isolate every game difference, establish physical-console timing, or justify forcing legacy latency."
+  },
+  "public_Rust_CMake_gates": {
+    "gow1": {
+      "result": {
+        "private_file": ".work/spu2-native/1795026788853284000/result.json",
+        "sha256": "b574d5ec58fe4dd9e8abe3defa8544e18d7c1380a9bfb3dbf5dd0cfd4e77fd15"
+      },
+      "process": {
+        "private_file": ".work/m6-spu2-timing/2026-11-18/public-gow1-check-02/result.json",
+        "sha256": "3084a1ec1cfb5868bb8c55e757824c157cae1095377309f7bf8246a2553b452d"
+      },
+      "source_inputs_verified": 168,
+      "stage_files_verified": 86,
+      "original_DSP_files_verified": 21,
+      "original_IOP_reference_files_verified": 3,
+      "IRQ_cases": 792,
+      "DSP_inputs": 20,
+      "DSP_reference_files": 120,
+      "DMA_state_checks": 115,
+      "fresh_processes": 2,
+      "all_strict_equal": true,
+      "guest_CPU_or_game_AOT_or_physical_audio": false,
+      "IRQ_completion_cases": 5148,
+      "IRQ_complete_streams": 8
+    },
+    "gow2": {
+      "result": {
+        "private_file": ".work/spu2-native/1795026892166788000/result.json",
+        "sha256": "b574d5ec58fe4dd9e8abe3defa8544e18d7c1380a9bfb3dbf5dd0cfd4e77fd15"
+      },
+      "process": {
+        "private_file": ".work/m6-spu2-timing/2026-11-18/public-gow2-check-02/result.json",
+        "sha256": "10a5dfa9a6fbf5aef4c2a63088adbb2d22d0f26ee9831bbd6d9fcb02dd0756f4"
+      },
+      "source_inputs_verified": 168,
+      "stage_files_verified": 86,
+      "original_DSP_files_verified": 21,
+      "original_IOP_reference_files_verified": 3,
+      "IRQ_cases": 792,
+      "DSP_inputs": 20,
+      "DSP_reference_files": 120,
+      "DMA_state_checks": 115,
+      "fresh_processes": 2,
+      "all_strict_equal": true,
+      "guest_CPU_or_game_AOT_or_physical_audio": false,
+      "IRQ_completion_cases": 5148,
+      "IRQ_complete_streams": 8
+    }
+  },
+  "game_regressions": {
+    "gow1": {
+      "Rust_build": {
+        "private_file": ".work/m6-spu2-timing/2026-11-18/public-gow1-build-02/build.json",
+        "sha256": "a93f24102c32a6d8543047507ba6e286797601cc029cfe905844f8a4d17e3070"
+      },
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow1/d973b2790164dcecafc2d5c27ccd8dca28278995173190179cb5144909edf550/origin.json",
+        "sha256": "56858604ce4ce991d59bd03f772a6a4d3f5ef003d369242a9fcd3ff42850badf"
+      },
+      "runner_sha256": "088f6c158432ad62ba1af3c3efd174978bd203736d3f043cdbd51809731a3f97",
+      "same_existing_game_AOT_and_13_header_binding": true,
+      "C52_IOP_source_selected": true,
+      "new_DSP_selected": false,
+      "boot": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow1-regression/boot-02/result.json",
+          "sha256": "4bd98f8e8494711b0079f54f6b0460b87c6d3fef91d3cf916dba9e36607d24f7"
+        },
+        "baseline": {
+          "private_file": ".work/m6-spu2-integration/2026-11-18/game-probe-01/control-01/result.json",
+          "sha256": "eb89708960c9e4949cda9763753919f1c71eac5ca91dc9620bfc77ec9904e0ff"
+        },
+        "frames": 600,
+        "scale": 2,
+        "all_captures_preserved": 10,
+        "entire_PCM_file_preserved": true,
+        "explicit_frame_limit_and_owner_teardown": true
+      },
+      "real_menu_load": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow1-regression/menu-load-02/result.json",
+          "sha256": "e0034e9c0a7c91ed997845acafe1de945fff727d6addf92c945969c88d762a57"
+        },
+        "command": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow1-regression/menu-load-02/started.json",
+          "sha256": "52a6bbe8da3d84c2586238f36f8668aeeed27b9c2a3441894107d3dbc9e63588"
+        },
+        "frames": 3001,
+        "scale": 2,
+        "forced_NTSC_profile": true,
+        "automated_input": "Same own per-frame menu/attack input as earlier native-card qualification; cold boot, no runtime snapshot load.",
+        "captures": 10,
+        "final_capture": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow1-regression/menu-load-02/frames/frame_03000.ppm",
+          "sha256": "b40d7761ffcfb83964bfed058f9b7d1f2cbe15a3c6ee0d14562f3e7ff78e664b"
+        },
+        "observed_gameplay": "Shipwrecked Vessel ship/deck",
+        "checkpoint": {
+          "bytes": 42037735,
+          "sha256": "e2a26c61dca853bb1c95c17f41691dcbb4d00b359a9a2e1b455fa958eb192286"
+        },
+        "checkpoint_roundtrip_accepted": false,
+        "own_card_and_read_only_source_unchanged": true,
+        "cross_revision_whole_state_or_image_equivalence_claim": false,
+        "same_images_and_PCM_as_word_fix_only": true,
+        "checkpoint_equal_to_word_fix_only": false,
+        "checkpoint_different_bytes_from_word_fix_only": 11,
+        "checkpoint_difference_field_attribution": "Not performed; no whole-state equivalence claim."
+      },
+      "protected_cards_unchanged": true,
+      "normal_artifact_promotion": false
+    },
+    "gow2": {
+      "Rust_build": {
+        "private_file": ".work/m6-spu2-timing/2026-11-18/public-gow2-build-02/build.json",
+        "sha256": "3ca25592ed190be8047204a210f7843f5b635800c2dd1851921bf257c374f7e4"
+      },
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow2/1f9872dd8e6dc43414cb9e42f2c3be9686ae58ba815eef8001b4dce5d01c0cae/origin.json",
+        "sha256": "9ffb38697fda6dd6671db5aa9cf1d2cb94132ef81d7f043f5c473a9d52158637"
+      },
+      "runner_sha256": "78088463a2b541fcafd7d026fac3d7a5182599017794e59237d86ba6c8340a66",
+      "same_existing_game_AOT_and_13_header_binding": true,
+      "C52_IOP_source_selected": true,
+      "new_DSP_selected": false,
+      "boot": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow2-regression/boot-02/result.json",
+          "sha256": "6acde49779a467fb613f0c7097f1f2807c8e3a41c4a209b9e9c5cd904d8c00ab"
+        },
+        "baseline": {
+          "private_file": ".work/m6-spu2-integration/2026-11-18/game-probe-gow2-01/control-01/result.json",
+          "sha256": "b2e90a2acbf8975f9ebdd74dcdfe291100deb1741adcfdd074e17b96cb1f5ea5"
+        },
+        "frames": 600,
+        "scale": 2,
+        "all_captures_preserved": 9,
+        "entire_PCM_file_preserved": true,
+        "explicit_frame_limit_and_owner_teardown": true
+      },
+      "real_menu_load": {
+        "process": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow2-regression/menu-load-02/result.json",
+          "sha256": "003344218ee0f0029af2490f70578529f8f44ea48764ae1d9f177b685cfa505d"
+        },
+        "command": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow2-regression/menu-load-02/started.json",
+          "sha256": "8a08cea3ff15bd91b306a3f7146f5f424fccd1f61f6549c4455ef2767dabb37c"
+        },
+        "frames": 3001,
+        "scale": 2,
+        "forced_NTSC_profile": true,
+        "automated_input": "Same own per-frame menu/attack input as earlier native-card qualification; cold boot, no runtime snapshot load.",
+        "captures": 10,
+        "final_capture": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow2-regression/menu-load-02/frames/frame_03000.ppm",
+          "sha256": "a585cc31a135a733d1acf2000c202bb73025002217251bd730a0164ec07d9a4d"
+        },
+        "observed_gameplay": "Rhodes platforms with Kratos/HUD",
+        "checkpoint": {
+          "bytes": 42037827,
+          "sha256": "0134524441f659a5c62b9266f47a4796e272a917ad645e1c4d1ccdf92ea39840"
+        },
+        "checkpoint_roundtrip_accepted": false,
+        "own_card_and_read_only_source_unchanged": true,
+        "cross_revision_whole_state_or_image_equivalence_claim": false,
+        "same_images_and_PCM_as_word_fix_only": true,
+        "checkpoint_equal_to_word_fix_only": false,
+        "checkpoint_different_bytes_from_word_fix_only": 15,
+        "checkpoint_difference_field_attribution": "Not performed; no whole-state equivalence claim."
+      },
+      "protected_cards_unchanged": true,
+      "normal_artifact_promotion": false
+    }
+  },
+  "project_checks": {
+    "command": "scripts/check.sh",
+    "result": {
+      "private_file": ".work/m6-spu2-timing/2026-11-18/project-check-03/result.json",
+      "sha256": "77a38953304aa11c8dfbdf434ba674184ab55d053c0c3a894ec72a6acde8d33e"
+    },
+    "Rust_tests": 35,
+    "Python_tests": 74,
+    "fmt_clippy_passed": true,
+    "retained_setup_failure": {
+      "result": {
+        "private_file": ".work/m6-spu2-timing/2026-11-18/project-check-01/result.json",
+        "sha256": "ce7d5fb425d90a694cd1e3d45c5af400962c436b2062ef682213603b04ae1074"
+      },
+      "resolution": "Existing isolated staging fixture gained the newly required original iop/hw.cpp; exact-preimage/source-safety assertions retained."
+    }
+  },
+  "limits": [
+    "The IRQ corpus qualifies word readback/write recheck and completion flag/IRQ endpoints for channels0..12. Six-channel write recheck follows pinned software; no current-upstream or complete physical-controller claim.",
+    "Per-channel DMA data/timing beyond24 SPU2 cases, force-IRQ HLE dispatch, byte/halfword MMIO, further cancellation combinations, mirrored IOP backing, additional DSP domains and complete game timing/AV sync remain open. Only completion IRQ masking changed, not data transfer deadlines or HLE dispatcher.",
+    "Headless captures and generated PCM do not establish focused FPS, physical audio, window transitions or campaigns. No game logic, EE/VU ABI, virtual clocks, original dependency checkout or selected normal artifacts changed.",
+    "The new game checkpoints differ from the word-fix-only controls in11/15 bytes, without field attribution; snapshot format is unchanged and no new whole-game roundtrip or independent state acceptance is inferred. The new DSP remains experimental. M5/M6/M7 remain open."
+  ],
+  "protected_cards_unchanged": [
+    {
+      "game": "gow1",
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged": true
+    },
+    {
+      "game": "gow2",
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged": true
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "role": "Original two-slot reference interchange baseline",
+      "unchanged": true
+    }
+  ]
+}

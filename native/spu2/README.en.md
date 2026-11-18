@@ -12,9 +12,9 @@ pending IRQs and unsubmitted PCM to snapshots. Host addresses are not
 persisted. Experimental component format 2 is neither a complete game state
 nor a replacement for the runner's state format.
 
-Explicit ps2_reloaded_spu2_routing_checks and ps2_reloaded_spu2_state_checks
-targets use own data and the real runtime, without executing guest CPUs or
-opening windows/physical audio. This subdirectory is excluded from default
+Explicit ps2_reloaded_spu2_routing_checks, ps2_reloaded_spu2_state_checks and
+ps2_reloaded_iop_dma_irq_checks targets use own data and the real runtime,
+without executing guest CPUs or opening windows/physical audio. This subdirectory is excluded from default
 builds. Games retain the previous SPU2 until acceptance.
 
 The first candidate refuses transfers crossing the contiguous IOP RAM end;
@@ -26,3 +26,7 @@ and performance qualification.
 Usage/limits: [audio](../../docs/en/audio-timing.md).
 License: [GPL-3.0-or-later](../gs_wgpu/COPYING.GPLv3), crediting the PCSX2 Dev
 Team. Uses the pinned GS source archive; no game, BIOS or commercial data included.
+
+The IRQ target checks DICR reads/writes and masked completion with
+acknowledgement/late enable against the pinned original controller. Its
+fixture compares complete streams, without recreating a result model.

@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **DICR/DICR2 (C52):** corrected summary, DMA completion masks and IRQ
+  recheck in the shared IOP. Regression with 792 writes and 5,148 completion/ack/
+  enable sequences against the original core; clocks and state format preserved.
+
 - **Candidate SPU2 component (C51):** original DSP/DMA bound to the real IOP
   in Rust/CMake check targets. State retains active ADPCM blocks, IRQs and
   pending PCM; 20 inputs, 115 checks and independent resumptions. Game

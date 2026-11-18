@@ -388,6 +388,37 @@ abertos. Boots finitos dos dois jogos não certificam gameplay ou AV sync.
 [Oráculo](../tests/fixtures/vif-partial-reference.json) ·
 [Resultados e limites](evidence/vif-partial-num.json).
 
+## DICR/DICR2 do IOP
+
+A leitura de palavra calcula o bit 31 a partir de força, master e pedidos
+pendentes habilitados; os pedidos SIF0/SIF1 do segundo banco ignoram a máscara
+do canal. Escritas conservam os controles e os flags W1C e reavaliam o pedido
+latched em I_STAT. Conclusões DMA só registram flags/pedidos com o canal
+habilitado ou com o bypass SIF. Prazos DMA, clocks, despacho HLE e formato
+de snapshot permanecem intactos.
+
+O oráculo usa 792 estados próprios de flags pendentes, máscara, master,
+força e limpeza, além de 5.148 sequências de conclusão/ack/habilitação posterior.
+Os handlers originais do PCSX2 fixado produzem oito arquivos completos de
+entradas, palavras lidas e I_STAT. A fixture congela tamanhos e hashes dessas
+observações; não contém um modelo do resultado. O target explícito usa o corpo
+IOP real, com acesso de teste aos flags internos. Esse acesso não entra no jogo.
+A conclusão também precisa limpar CHCR, inclusive quando o IRQ está mascarado.
+
+Com um build GS/Metal recente, o mesmo gate de componente executa o teste:
+
+~~~sh
+python3 scripts/spu2_native_smoke.py --build-dir <diretorio-cmake-gs-native>
+~~~
+
+A varredura de seis canais na reavaliação de escrita e o bypass SIF são
+comportamentos do pin de software, não uma homologação de todos os canais em
+hardware. A matriz de conclusão cobre flags e IRQ dos canais 0–12; dados e
+prazos DMA são conferidos separadamente nos 24 casos SPU2. Despacho HLE,
+acessos de byte/meia palavra e combinações adicionais ficam fora desse gate.
+[Fixture](../tests/fixtures/iop-dma-irq-reference.json) ·
+[Integração e evidência](evidence/iop-dma-irq.json).
+
 ## Consistência dos checkpoints
 
 Antes de usar snapshots na comparação, confronte uma execução contínua com

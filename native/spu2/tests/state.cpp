@@ -41,6 +41,8 @@ void step(unsigned cycles) {
 }
 void setup(unsigned core, unsigned tsa, bool irq) {
     io::reset();
+    // Enable the tested DMA IRQ so cancellation checks also detect stray delivery.
+    hw::write(core ? 0x1f801574 : 0x1f8010f4, core ? 0x00810000 : 0x00900000, 4);
     std::memset(io::ram_ptr(0x80000), 0, 0x10000);
     put(core, 0x19a, irq ? 0x8060 : 0x8020);
     put(core, 0x19c, tsa >> 16);

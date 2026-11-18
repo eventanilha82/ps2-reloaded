@@ -13,9 +13,10 @@ pelas vozes, sua relação com o cache, IRQs pendentes e PCM ainda não enviado.
 Endereços do host não são persistidos. O formato próprio 2 é experimental;
 não é um estado completo de jogo nem substitui o formato do runner.
 
-Os targets explícitos ps2_reloaded_spu2_routing_checks e
-ps2_reloaded_spu2_state_checks usam dados próprios e o runtime real, sem
-executar uma CPU guest ou abrir janela/áudio físico. O subdiretório fica fora
+Os targets explícitos ps2_reloaded_spu2_routing_checks,
+ps2_reloaded_spu2_state_checks e ps2_reloaded_iop_dma_irq_checks usam dados
+próprios e o runtime real, sem executar uma CPU guest ou abrir janela/áudio
+físico. O subdiretório fica fora
 do build padrão. Os jogos continuam com o SPU2 anterior até o aceite.
 
 A primeira candidata recusa transferências que cruzam o fim da RAM IOP
@@ -28,3 +29,7 @@ Uso e limites: [áudio](../../docs/audio-timing.md).
 Licença: [GPL-3.0-or-later](../gs_wgpu/COPYING.GPLv3), com crédito ao PCSX2
 Dev Team. O componente busca fonte no archive fixado já usado pelo GS;
 não contém jogo, BIOS ou outro dado comercial.
+
+O target de IRQ verifica leituras/escritas DICR e conclusões mascaradas com
+ack/habilitação posterior contra o controlador original fixado. A fixture
+compara streams completos; não recria um modelo de resultado.

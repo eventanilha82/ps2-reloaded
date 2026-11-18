@@ -284,6 +284,7 @@ pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
         include_str!("../../../patches/ps2-web-recomp-spu2-wide.toml"),
         include_str!("../../../patches/ps2-web-recomp-card-io.toml"),
         include_str!("../../../patches/ps2-web-recomp-rtc.toml"),
+        include_str!("../../../patches/ps2-web-recomp-iop-dma-irq.toml"),
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
@@ -425,6 +426,10 @@ mod tests {
             (
                 "iop",
                 include_str!("../../../patches/ps2-web-recomp-rtc.toml"),
+            ),
+            (
+                "iop",
+                include_str!("../../../patches/ps2-web-recomp-iop-dma-irq.toml"),
             ),
             (
                 "",
@@ -640,6 +645,7 @@ mod tests {
             "hw.cpp",
             "hw.hpp",
             "iop/spu2.cpp",
+            "iop/hw.cpp",
             "iop/sio2.cpp",
             "iop/sio2.hpp",
             "iop/cdvd.cpp",

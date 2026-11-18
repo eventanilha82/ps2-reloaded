@@ -386,6 +386,35 @@ certify gameplay or AV sync.
 [Oracle](../../tests/fixtures/vif-partial-reference.json) ·
 [Results and limits](../evidence/vif-partial-num.json).
 
+## IOP DICR/DICR2
+
+Word reads derive bit 31 from force, master and enabled pending requests;
+second-bank SIF0/SIF1 requests bypass channel masking. Writes retain controls
+and W1C flags and recheck the latched I_STAT request. This general adaptation
+records completion flags/requests only for enabled channels or SIF bypass.
+DMA deadlines, clocks, HLE dispatch and snapshot format remain unchanged.
+
+The oracle uses 792 own pending-flag, mask, master, force and acknowledgement
+states, plus 5,148 completion/ack/late-enable sequences. Original pinned PCSX2
+handlers produce eight complete input, readback and I_STAT files. The fixture
+freezes their sizes and hashes, without a result model. The explicit target
+includes the real IOP body with test-only access to internal flags; that seed
+access never enters games. Completion must also clear CHCR when IRQ is masked.
+
+With a recent GS/Metal build, the shared component gate runs the check:
+
+~~~sh
+python3 scripts/spu2_native_smoke.py --build-dir <native-gs-cmake-directory>
+~~~
+
+The six-channel word-write recheck and SIF bypass are pinned-software
+behaviour, not acceptance of every channel on hardware. The completion matrix
+covers flags and IRQ for channels 0–12; DMA data/deadlines are checked separately
+in 24 SPU2 cases. HLE dispatch, byte/halfword access and additional combinations
+remain outside this gate.
+[Fixture](../../tests/fixtures/iop-dma-irq-reference.json) ·
+[Integration and evidence](../evidence/iop-dma-irq.json).
+
 ## Checkpoint consistency
 
 Before using snapshots in a comparison, check a continuous run against a

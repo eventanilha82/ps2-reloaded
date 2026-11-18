@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **DICR/DICR2 (C52):** resumo, máscaras de conclusão DMA e reavaliação
+  de IRQ corrigidos no IOP comum. Regressão com 792 escritas e 5.148 sequências
+  de conclusão/ack/habilitação contra o núcleo original; clocks e estado preservados.
+
 - **Componente SPU2 candidato (C51):** DSP/DMA originais ligados ao IOP real
   em targets de validação Rust/CMake. Estado conserva blocos ADPCM em consumo,
   IRQs e PCM pendentes; 20 entradas, 115 checks e retomadas independentes.

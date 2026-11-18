@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "cases": 792,
+  "input_header_sha256": "3b6cc702784249f26a0305185f810afa58d363db4ee0681ddc6885f368248d6b",
+  "streams": {
+    "completion-delivery.u32": {
+      "bytes": 20592,
+      "sha256": "b926a5256cd0a70e850bda861d5ed728e08bfbaec93f527e1ac865ec0f045417"
+    },
+    "completion-flags.u32": {
+      "bytes": 20592,
+      "sha256": "c6dfbf12dfb22d58c4de38e113bbcf1884cb8cc53949400165c8dcbe2383ffd8"
+    },
+    "completion-inputs.u32": {
+      "bytes": 102960,
+      "sha256": "c2bd6c781c6a534aa8c6905ae40327a180ca781a9e94766db203253bbc140651"
+    },
+    "delivery.u32": {
+      "bytes": 3168,
+      "sha256": "344c80b6dfebd0bcfd8cd65a26ba9f44205c08247e0d2282a540fdad3b4dc584"
+    },
+    "inputs.u32": {
+      "bytes": 12672,
+      "sha256": "7da69490741748d9397f7ff4436b7a6300325cb5ebad7960618b559a33b998a5"
+    },
+    "late-delivery.u32": {
+      "bytes": 20592,
+      "sha256": "f235729a943d79532682157f4e9edc6d557b5bd10fdf4eb57b73c1ed3cdb68c7"
+    },
+    "late-flags.u32": {
+      "bytes": 20592,
+      "sha256": "66c68f6e395aaafb425f697f1990e54338e80dc4829d58e20c2e773d15b1bd7a"
+    },
+    "readback.u32": {
+      "bytes": 3168,
+      "sha256": "e4246f4ff79b0ce7fad12a7968fc0959e9dd53084ac4ba64c20a7cdb3ab2431e"
+    }
+  },
+  "source_files": {
+    "pcsx2/IopHw.cpp": "5177098f40e5c9b5486fa02594986b06d89c31641d5838d71ac6123c6e2f76d1",
+    "pcsx2/ps2/Iop/IopHwRead.cpp": "13fee698406e19db2423793643a3ce50ab483b3362a36f0c218605ba46b6d544",
+    "pcsx2/ps2/Iop/IopHwWrite.cpp": "ff5050eacf2b638d576becb140d547bf833c995bb566cc51f9468ecefa4dabbe"
+  },
+  "scope": "Own synthetic pending flags and word MMIO through original IopMemory handlers, plus 5,148 psxDmaInterrupt/psxDmaInterrupt2 completion, I_STAT acknowledgement and late-enable sequences. Complete 32-bit DICR/I_STAT streams and matching input transcript. Preserves pinned six-channel word-write recheck and SIF mask bypass. Completion callbacks qualify flag/IRQ delivery only, not per-channel DMA data or timing. HLE dispatch, byte/halfword accesses, physical-console behavior, game timing and performance remain outside this corpus.",
+  "completion_cases": 5148
+}

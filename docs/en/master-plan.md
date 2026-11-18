@@ -56,6 +56,10 @@ with its retirement condition recorded in the
   [GoW I](../evidence/gow1-save-slot-interop.json) · [GoW II](../evidence/gow2-save-cycle.json).
 - [x] GoW I nine-hour difference isolated to OSD configuration with the same
   untouched card and unchanged production default. [Calendar](../evidence/osd-calendar.json).
+- [x] DICR/DICR2: 792 writes and 5,148 completion/ack/enable sequences
+  against original handlers; 24 DMA cases check deadlines/registers/RAM.
+  Both-game card loads revalidated; HLE dispatch and additional cases remain open.
+  [C52](../evidence/iop-dma-irq.json).
 - [ ] Compare both games' EE/FPU/RAM states, physics, collisions, AI,
   animation, timing and AV sync with independent references.
 - [ ] Extend arithmetic flags/numerical boundaries beyond the covered finite

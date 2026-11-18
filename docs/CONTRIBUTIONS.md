@@ -534,3 +534,21 @@ A ligação privada aos dois AOTs chega ao menu em 600 frames, com PCM. As
 diferenças de imagens e timing em relação ao mixer anterior permanecem sem
 expectativa independente de jogo; não são aceitas como melhora nem corrigidas
 por ajuste de clock. [Controle](evidence/spu2-game-linkage.json).
+
+## C52 — Estado e reavaliação DICR/DICR2
+
+Destino: PS2 Web Recomp; rascunho local, sem envio externo. A adaptação geral
+calcula o resumo de IRQ, aplica a máscara do canal ao registrar uma conclusão
+DMA e reavalia escritas de palavra em DICR/DICR2. Conserva o bypass SIF e W1C;
+concluir com o canal desabilitado não deixa um pedido espúrio para uma
+habilitação posterior. Prazos DMA, clocks, jogo e formato de estado permanecem.
+
+O núcleo original fixado fornece 792 expectativas de leitura/I_STAT e
+5.148 sequências de conclusão, ack e habilitação posterior. Os oito streams
+completos coincidem; o controle sem máscara conserva 2.508 diferenças de
+entrega imediata e 874 após habilitação. Outros 24 casos com controlador e
+contador SPU2 conferem prazos, registradores e RAM inteira. A varredura de seis
+canais da escrita segue esse pin; despacho HLE, MMIO parcial e controlador
+físico completo permanecem abertos. O novo DSP continua separado do produto.
+[Método](differential-testing.md#dicrdicr2-do-iop) ·
+[Evidência](evidence/iop-dma-irq.json).

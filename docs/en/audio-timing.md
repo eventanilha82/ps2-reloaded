@@ -105,6 +105,20 @@ cause nor an accepted fidelity improvement/regression. Gameplay, game-state,
 listening and performance remain unaccepted.
 [Linkage and controls](../evidence/spu2-game-linkage.json).
 
+### DMA and loading phase
+
+Same-bus observation preserves control and candidate images/PCM. GoW I's first
+313 DMA requests agree, while the previous path and original DSP accumulate
+different completion times, on the order of 24 frames during loading. Across
+24 own inputs, the original controller and counter confirm candidate deadlines,
+addresses, flags and RAM after C52.
+
+Boot image differences alone do not establish a renderer defect. Game clocks
+remain intact; neither image alignment nor latency adjustment forces agreement
+with the previous mixer. Independent scene comparison, listening, AV sync and
+performance remain necessary.
+[Observation, IOP correction and limits](../evidence/iop-dma-irq.json).
+
 ## UI and GS consumer
 
 SDL/AppKit stay on the main thread. An existing-runtime worker consumes

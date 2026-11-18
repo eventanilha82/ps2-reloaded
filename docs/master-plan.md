@@ -57,6 +57,10 @@ permanece experimental, com condição de retirada documentada na
   [GoW I](evidence/gow1-save-slot-interop.json) · [GoW II](evidence/gow2-save-cycle.json).
 - [x] Diferença de nove horas em GoW I isolada na configuração OSD, mantendo
   o mesmo card intacto e o padrão do produto. [Calendário](evidence/osd-calendar.json).
+- [x] DICR/DICR2: 792 escritas e 5.148 sequências de conclusão/ack/habilitação
+  contra os handlers originais; 24 casos DMA conferem prazos/registros/RAM.
+  Carregamentos dos dois jogos rechecados; despacho HLE e casos adicionais abertos.
+  [C52](evidence/iop-dma-irq.json).
 - [ ] Comparar estados EE/FPU/RAM e comportamento de física, colisões, IA,
   animação, timing e AV sync dos dois jogos com referência independente.
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos

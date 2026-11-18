@@ -525,3 +525,21 @@ Private linkage to both AOTs reaches menus in 600 frames with PCM. Image/timing
 differences against the earlier mixer lack an independent game expectation;
 they are neither accepted as improvements nor corrected by clock adjustment.
 [Control](../evidence/spu2-game-linkage.json).
+
+## C52 — DICR/DICR2 status and recheck
+
+Target: PS2 Web Recomp; local draft, not submitted externally. The general
+adaptation derives IRQ summary, applies channel masking when recording DMA
+completion and rechecks DICR/DICR2 word writes. It retains SIF bypass and W1C;
+completion while disabled leaves no spurious request for later enable.
+DMA deadlines, clocks, game code and state format remain unchanged.
+
+The pinned original core supplies 792 readback/I_STAT expectations and
+5,148 completion, acknowledgement and late-enable sequences. All eight full
+streams agree; the unmasked control retains 2,508 immediate-delivery and 874
+late-enable differences. Another 24 SPU2 controller/counter cases check
+deadlines, registers and entire RAM. The six-channel word-write scan follows
+that pin; HLE dispatch, partial MMIO and complete physical-controller behaviour
+remain open. The new DSP remains separate from the product.
+[Method](differential-testing.md#iop-dicrdicr2) ·
+[Evidence](../evidence/iop-dma-irq.json).

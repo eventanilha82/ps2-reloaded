@@ -107,6 +107,20 @@ constituem causa isolada, ganho ou regressão de fidelidade comprovados.
 Não houve aceite de gameplay, estado, escuta ou desempenho.
 [Ligação e controles](evidence/spu2-game-linkage.json).
 
+### DMA e fase do carregamento
+
+A observação do mesmo barramento preserva imagens/PCM de controle e candidata.
+As primeiras 313 solicitações DMA de GoW I coincidem; o caminho anterior e o
+DSP original acumulam tempos de conclusão diferentes, da ordem de 24 frames
+durante a carga. Nos 24 estímulos próprios, controlador e contador originais
+confirmam os prazos, endereços, flags e RAM da candidata após C52.
+
+As diferenças visuais durante o boot não demonstram por si uma falha do
+renderer. O relógio do jogo permanece intacto; não há alinhamento de imagens
+ou ajuste de latência para reproduzir o mixer anterior. Comparação independente
+das cenas, escuta, AV sync e desempenho continuam necessários.
+[Observação, correção IOP e limites](evidence/iop-dma-irq.json).
+
 ## UI e consumidor GS
 
 SDL/AppKit permanecem na thread principal. Um consumidor do runtime existente

@@ -66,22 +66,34 @@ def main():
     if (reference["pcsx2_commit"] != source_pin["pcsx2_commit"] or
             sha(ROOT / "tests/spu2_routing_inputs.hpp") != reference["base_input_header_sha256"]):
         raise RuntimeError("SPU2 reference/input identity changed; independent recapture required")
-    binding = {str(origin_path): sha(origin_path), str(reference_path): sha(reference_path)}
+    irq_reference_path = ROOT / "tests/fixtures/iop-dma-irq-reference.json"
+    irq_reference = json.loads(irq_reference_path.read_text())
+    if (irq_reference["pcsx2_commit"] != source_pin["pcsx2_commit"] or
+            sha(ROOT / "native/spu2/tests/IrqInputs.hpp") != irq_reference["input_header_sha256"]):
+        raise RuntimeError("IOP IRQ reference/input identity changed; independent recapture required")
+    def verify_irq_reference_source():
+        for name, digest in irq_reference["source_files"].items():
+            if sha(original / name) != digest:
+                raise RuntimeError("Original IOP reference source changed: " + name)
+    verify_irq_reference_source()
+    binding = {str(origin_path): sha(origin_path), str(reference_path): sha(reference_path),
+               str(irq_reference_path): sha(irq_reference_path)}
     work = ROOT / ".work/spu2-native" / str(time.time_ns())
     for directory in (work, work / "home", work / "tmp", work / "cache",
                       work / "base", work / "extended", work / "state", work / "dma-fresh",
-                      work / "reverb-fresh"):
+                      work / "reverb-fresh", work / "irq"):
         directory.mkdir(parents=True)
     env = {"PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
            "HOME": str(work / "home"), "TMPDIR": str(work / "tmp"),
            "XDG_CACHE_HOME": str(work / "cache"), "LC_ALL": "C",
            "SDL_AUDIODRIVER": "dummy", "PS2_GS": "off"}
     bounded([cmake, "--build", str(native), "--target", "ps2_reloaded_spu2_routing_checks",
-             "ps2_reloaded_spu2_state_checks", "--parallel", "4"], work, env, "build", 180)
+             "ps2_reloaded_spu2_state_checks", "ps2_reloaded_iop_dma_irq_checks", "--parallel", "4"], work, env, "build", 180)
     routing = native / "spu2/ps2_reloaded_spu2_routing_checks"
     state = native / "spu2/ps2_reloaded_spu2_state_checks"
+    irq = native / "spu2/ps2_reloaded_iop_dma_irq_checks"
     ninja = (native / "build.ninja").read_text().splitlines()
-    for binary in (routing, state):
+    for binary in (routing, state, irq):
         target = binary.relative_to(native).as_posix()
         at = next(i for i, line in enumerate(ninja) if line.startswith("build " + target + ":"))
         fields = []
@@ -92,7 +104,7 @@ def main():
         link = "\n".join(fields)
         if "libps2game" in link or "ps2_reloaded_game_aot" in link:
             raise RuntimeError("SPU2 check unexpectedly links guest game AOT")
-    for name, binary in (("routing", routing), ("state", state)):
+    for name, binary in (("routing", routing), ("state", state), ("irq", irq)):
         bounded(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", str(binary)],
                 work, env, name + "-sign", 15)
         bounded(["/usr/bin/codesign", "--verify", "--strict", str(binary)], work, env, name + "-verify", 15)
@@ -134,21 +146,37 @@ def main():
             row["PCM_sha256"] = sha(pcm)
         accepted &= row["complete_IOP_state_equal"] and row.get("PCM_equal", True)
         fresh[label] = row
+    output = bounded([str(irq), str(work / "irq")], work, env, "irq", 30)
+    marker = ("EXPLICIT_STOP: own live IOP IRQ-register capture complete "
+              f"cases={irq_reference['cases']} completions={irq_reference['completion_cases']}")
+    if marker not in output:
+        raise RuntimeError("IOP IRQ-register observer did not complete every own input")
+    irq_streams = {name: observe(work / "irq" / name, expected)
+                   for name, expected in irq_reference["streams"].items()}
+    accepted &= all(item["equal"] for item in irq_streams.values())
     verify_inputs()
+    verify_irq_reference_source()
     if any(sha(Path(name)) != digest for name, digest in binding.items()):
         raise RuntimeError("Build/reference changed during SPU2 checks")
     report = {"format": 1, "strict_equal": accepted, "reference_sha256": sha(reference_path),
               "component_inputs": inputs, "staged_runtime_files": origin["stage_files"],
               "original_DSP_files_verified": source_pin["files"],
               "routing": results, "DMA_state_checks": int(stop[0]),
-              "fresh_processes": fresh, "test_binary_sha256": {"routing": sha(routing), "state": sha(state)},
+              "fresh_processes": fresh, "test_binary_sha256": {"routing": sha(routing), "state": sha(state), "irq": sha(irq)},
+              "IOP_IRQ_cases": irq_reference["cases"],
+              "IOP_IRQ_completion_cases": irq_reference["completion_cases"],
+              "IOP_IRQ_streams": irq_streams,
+              "IOP_IRQ_scope": irq_reference["scope"],
+              "IOP_reference_source_files_verified": irq_reference["source_files"],
               "guest_CPU_started": False, "guest_game_AOT_linked": False,
               "window_or_physical_audio_opened": False,
               "game_runner_adoption": False, "scope": reference["scope"]}
     (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({"result": str((work / "result.json").relative_to(ROOT)),
                       "strict_equal": accepted, "own_routing_cases": 20,
-                      "DMA_state_checks": int(stop[0]), "fresh_processes": 2}, indent=2))
+                      "DMA_state_checks": int(stop[0]), "fresh_processes": 2,
+                      "IOP_IRQ_cases": irq_reference["cases"],
+                      "IOP_IRQ_completion_cases": irq_reference["completion_cases"]}, indent=2))
     return 0 if accepted else 1
 
 

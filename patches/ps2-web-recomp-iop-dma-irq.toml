@@ -1,0 +1,59 @@
+# C52: DICR word readback, completion masks and IRQ recheck; clocks/state unchanged.
+# Source baseline: ps2-web-recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+
+[[files]]
+path = "hw.cpp"
+before_sha256 = "82bf5051bb7f6f4528ba7a5939c90b574cf1326b6392e7bef0821b4eab60a212"
+after_sha256 = "24127f1a566292bde74f64772c696d00c54ef2f5fa21a55afaa1e82c2debb838"
+
+[[files.edits]]
+before = '''struct Dma {
+'''
+after = '''// Read-only summary from controller flags; no serialized host pointer/state.
+std::uint32_t dma_irq_status(std::uint32_t value, std::uint32_t always_enabled) {
+    const auto pending = (value >> 24) & (((value >> 16) & 0x7Fu) | always_enabled);
+    const bool active = (value & 0x8000u) || ((value & 0x800000u) && pending);
+    return (value & 0x7FFFFFFFu) | (active ? 0x80000000u : 0u);
+}
+
+// Word writes recheck the six channels scanned by the pinned IOP handler.
+void recheck_dma_irq(std::uint32_t value, std::uint32_t always_enabled) {
+    const auto pending = (value >> 24) & (((value >> 16) & 0x3Fu) | always_enabled);
+    if ((value & 0x8000u) || pending) g_istat |= 8u;
+}
+
+struct Dma {
+'''
+
+[[files.edits]]
+before = '''    if (a == kDicr) return g_dicr;
+    if (a == kDicr2) return g_dicr2;'''
+after = '''    if (a == kDicr) return dma_irq_status(g_dicr, 0);
+    if (a == kDicr2) return dma_irq_status(g_dicr2, 0x0Cu);'''
+
+[[files.edits]]
+before = '''        g_dicr = (g_dicr & 0x7F000000u & ~(v & 0x7F000000u)) | (v & 0x00FFFFFFu);
+        return;'''
+after = '''        g_dicr = (g_dicr & 0x7F000000u & ~(v & 0x7F000000u)) | (v & 0x00FFFFFFu);
+        recheck_dma_irq(g_dicr, 0);
+        return;'''
+
+[[files.edits]]
+before = '''        g_dicr2 = (g_dicr2 & 0x7F000000u & ~(v & 0x7F000000u)) | (v & 0x00FFFFFFu);
+        return;'''
+after = '''        g_dicr2 = (g_dicr2 & 0x7F000000u & ~(v & 0x7F000000u)) | (v & 0x00FFFFFFu);
+        recheck_dma_irq(g_dicr2, 0x0Cu);
+        return;'''
+
+[[files.edits]]
+before = '''    if (ch < 7) g_dicr |= 1u << (24 + ch);
+    else g_dicr2 |= 1u << (24 + ch - 7);
+    g_istat |= 8u;'''
+after = '''    auto& control = ch < 7 ? g_dicr : g_dicr2;
+    const unsigned index = ch < 7 ? ch : ch - 7;
+    const std::uint32_t bit = 1u << index;
+    // SIF0/SIF1 tag/completion requests bypass the channel-enable mask.
+    if ((ch == 9 || ch == 10) || (control & (bit << 16))) {
+        control |= bit << 24;
+        g_istat |= 8u;
+    }'''
