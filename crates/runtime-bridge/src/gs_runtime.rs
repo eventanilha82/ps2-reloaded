@@ -40,6 +40,8 @@ struct Origin {
     metal_resource_files: BTreeMap<String, String>,
     linked_library_sha256: BTreeMap<String, String>,
     snapshot_format: u32,
+    #[serde(default)]
+    library_bundle: Option<crate::macos_libraries::Bundle>,
 }
 
 fn receipt_path(ctx: &ContextPaths, id: &str) -> Result<PathBuf> {
@@ -138,19 +140,29 @@ fn verify_artifact(ctx: &ContextPaths, build: &NativeBuild) -> Result<Origin> {
             "Native GS resource changed: {name}"
         );
     }
-    // SDK .tbd files are linker stubs. The external dylibs remain required on
-    // this development host; distribution bundling is a separate M7 gate.
-    for (name, expected) in &origin.linked_library_sha256 {
-        let file = Path::new(name);
-        ensure!(file.is_absolute(), "GS library path must be absolute");
-        if file
-            .extension()
-            .is_some_and(|extension| extension == "dylib")
-        {
-            ensure!(
-                sha256(file)? == *expected,
-                "Native GS library changed: {name}"
-            );
+    if let Some(bundle) = &origin.library_bundle {
+        let parent = directory.join("libraries");
+        let meta = fs::symlink_metadata(&parent)?;
+        ensure!(
+            meta.is_dir() && !meta.is_symlink(),
+            "GS library directory is not private"
+        );
+        bundle.verify(&parent.join(&bundle.identity))?;
+    } else {
+        // Legacy native receipts retain their original external-library contract.
+        // SDK .tbd files are linker stubs, not runtime libraries.
+        for (name, expected) in &origin.linked_library_sha256 {
+            let file = Path::new(name);
+            ensure!(file.is_absolute(), "GS library path must be absolute");
+            if file
+                .extension()
+                .is_some_and(|extension| extension == "dylib")
+            {
+                ensure!(
+                    sha256(file)? == *expected,
+                    "Native GS library changed: {name}"
+                );
+            }
         }
     }
     Ok(origin)
@@ -259,6 +271,12 @@ pub(crate) fn register(
                     "GS resource copy changed: {name}"
                 );
             }
+            if let Some(bundle) = &origin.library_bundle {
+                bundle.copy_to(
+                    &built.directory.join("libraries").join(&bundle.identity),
+                    &pending.join("libraries"),
+                )?;
+            }
             ensure!(
                 sha256(&pending.join("ps2run"))? == selected.build.executable_sha256
                     && sha256(&pending.join("boot.elf"))? == selected.build.elf_sha256,
@@ -284,6 +302,32 @@ pub(crate) fn register(
     );
     fsx::write_atomic(&output, serde_json::to_vec_pretty(&selected)?)?;
     Ok(selected)
+}
+
+/// macOS launch copies keep the build artifact immutable. Its relative
+/// library directory must travel with it, with signatures and hashes intact.
+pub(crate) fn prepare_launch_libraries(build: &NativeBuild, executable: &Path) -> Result<()> {
+    let artifact = build
+        .build
+        .runner
+        .parent()
+        .context("No GS artifact directory")?;
+    let origin_path = artifact.join("origin.json");
+    ensure!(
+        sha256(&origin_path)? == build.origin_sha256,
+        "GS origin changed before launch"
+    );
+    let origin: Origin = serde_json::from_slice(&fs::read(origin_path)?)?;
+    if let Some(bundle) = origin.library_bundle {
+        bundle.copy_to(
+            &artifact.join("libraries").join(&bundle.identity),
+            &executable
+                .parent()
+                .context("No GS launch directory")?
+                .join("libraries"),
+        )?;
+    }
+    Ok(())
 }
 
 pub(crate) fn check_log(text: &str, backend: Backend, scale: u32) -> Result<()> {

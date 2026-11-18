@@ -6,6 +6,7 @@ import json
 import platform
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -36,7 +37,7 @@ def main():
         (project / name).mkdir(parents=True)
     # Sources are copied; only existing tool/runtime inputs are shared read-only.
     # The GS and all mutable CMake outputs belong to this isolated project.
-    for name in ("native", "crates", "patches", "scripts"):
+    for name in ("native", "crates", "patches", "scripts", "licenses"):
         shutil.copytree(ROOT / name, project / name)
     for name in ("Cargo.toml", "Cargo.lock", "third_party/pins.toml"):
         shutil.copy2(ROOT / name, project / name)
@@ -71,12 +72,38 @@ def main():
     artifact = Path(selected["build"]["runner"]).parent
     bounded([*cli, "verify", "gsprobe", "--native-gs"], work, env, "verify-native", 30)
     origin = json.loads((artifact / "origin.json").read_text())
+    library_bundle = origin["library_bundle"]
+    libraries = artifact / "libraries" / library_bundle["identity"]
+    dylibs = [name for name in library_bundle["files"] if name.endswith(".dylib")]
+    if len(dylibs) != 8:
+        raise RuntimeError("Unexpected native runtime closure")
+    policy = work / "deny-developer-runtime.sb"
+    policy.write_text('(version 1)\n(allow default)\n(deny file-read* '
+                      '(subpath "/opt/homebrew") (subpath '
+                      + json.dumps(str(project / ".work/gs-wgpu"), ensure_ascii=False) + '))\n')
+    probe = work / "developer-library-probe"
+    source = work / "developer-library-probe.c"
+    source.write_text('#include <dlfcn.h>\n#include <stdio.h>\n'
+                      'int main(void) {void* p=dlopen("/opt/homebrew/opt/freetype/lib/libfreetype.6.dylib",'
+                      'RTLD_LAZY|RTLD_LOCAL); if(!p){puts("DEVELOPER_LIBRARY_DENIED");return 73;} '
+                      'dlclose(p);puts("DEVELOPER_LIBRARY_ALLOWED");return 0;}\n')
+    bounded(["/usr/bin/clang", str(source), "-o", str(probe)], work, env, "probe-build", 30)
+    bounded(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", str(probe)],
+            work, env, "probe-sign", 30)
+    bounded([str(probe)], work, env, "probe-allowed", 15)
+    denied = subprocess.run(["/usr/bin/sandbox-exec", "-f", str(policy), str(probe)],
+                            env=env, capture_output=True, text=True, timeout=15)
+    (work / "probe-denied.stdout").write_text(denied.stdout)
+    (work / "probe-denied.stderr").write_text(denied.stderr)
+    if denied.returncode != 73 or "DEVELOPER_LIBRARY_DENIED" not in denied.stdout:
+        raise RuntimeError("The developer-library denial policy was not effective")
+    runtime_cli = ["/usr/bin/sandbox-exec", "-f", str(policy), *cli]
     cache_resources = Path(origin["resource_directory"])
     parked = cache_resources.with_name(cache_resources.name + "-not-at-runtime")
     cache_resources.rename(parked)
     try:
         for scale in (1, 2, 4):
-            bounded([*cli, "run", "gsprobe", "--native-gs", "--headless", "--frames", "4",
+            bounded([*runtime_cli, "run", "gsprobe", "--native-gs", "--headless", "--frames", "4",
                      "--timeout", "30", "--scale", str(scale)], work, env, f"run-{scale}x", 45)
     finally:
         parked.rename(cache_resources)
@@ -101,13 +128,20 @@ def main():
             ("changed-shader", artifact / "resources/default.metallib", "Native GS resource changed"),
             ("changed-origin", artifact / "origin.json", "Native GS origin hash changed"),
             ("changed-runner", artifact / "ps2run", "Runner SHA-256 differs"),
-            ("changed-elf", artifact / "boot.elf", "Boot ELF SHA-256 differs")]:
+            ("changed-elf", artifact / "boot.elf", "Boot ELF SHA-256 differs"),
+            ("changed-transitive-library", libraries / "libsharpyuv.0.dylib", "macOS library bundle changed"),
+            ("changed-library-notice", libraries / "notices/project/licenses/freetype-2.15.0-FTL.txt",
+             "macOS library bundle changed")]:
         original = file.read_bytes()
+        mode = stat.S_IMODE(file.stat().st_mode)
         try:
+            # Only this test's private copy; installed Homebrew files are never edited.
+            file.chmod(mode | stat.S_IWUSR)
             file.write_bytes(original + b"own negative control")
             refuse(label, command, reason)
         finally:
             file.write_bytes(original)
+            file.chmod(mode)
     resource = artifact / "resources/default.metallib"
     saved = resource.with_name("saved.metallib")
     resource.rename(saved)
@@ -117,6 +151,12 @@ def main():
     finally:
         resource.unlink()
         saved.rename(resource)
+    extra_library = libraries / "unlisted.dylib"
+    try:
+        extra_library.write_text("own unexpected library control")
+        refuse("unlisted-library", command, "missing/extra files")
+    finally:
+        extra_library.unlink()
     for label, change, reason in [
             ("wrong-backend", lambda value: value.update(backend="wgpu"), "Native GS origin differs"),
             ("wrong-game", lambda value: value["build"].update(game_id="gow1"), "belongs to another game"),
@@ -155,6 +195,10 @@ def main():
               "origin_sha256": selected["origin_sha256"], "source_archive_sha256": sha(archive),
               "scales": [1, 2, 4], "finite_frames_per_run": 4, "negative_controls": refusals,
               "compiled_resource_cache_absent_during_runs": True,
+              "developer_library_denial_control_exit": denied.returncode,
+              "developer_libraries_and_GS_build_cache_denied_during_runs": True,
+              "bundled_dylibs": dylibs,
+              "ordinary_runtime_still_runs": True,
               "ordinary_receipt_and_runner_unchanged": True, "card_unchanged": True,
               "failed_rebuild_retained_runnable_artifact": True,
               "scope": "Actual CLI and source-built native GS; own input only, dummy audio, no window, "

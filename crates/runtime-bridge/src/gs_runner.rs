@@ -58,6 +58,7 @@ fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
         "crates/runtime-bridge/src/source_patch.rs",
         "crates/runtime-bridge/src/gs_runner.rs",
         "crates/runtime-bridge/src/gs_runtime.rs",
+        "crates/runtime-bridge/src/macos_libraries.rs",
         "crates/runtime-bridge/src/gs_backend.rs",
         "crates/runtime-bridge/src/gs_metal.rs",
         "crates/runtime-bridge/src/gs_component.rs",
@@ -378,6 +379,13 @@ fn build_locked(
         "GS runner configuration failed; see {}",
         log.display()
     );
+    let output = build_dir.join("ps2run_gs");
+    gs_source::private_mutable_file(&output)?;
+    if backend == Backend::Metal && output.try_exists()? {
+        // Only the disposable build output. Re-link before changing load
+        // commands; the installed runner and registered artifacts are intact.
+        fs::remove_file(&output)?;
+    }
     let mut compile = gs_source::command(ctx, &directory, "cmake")?;
     compile
         .arg("--build")
@@ -388,12 +396,16 @@ fn build_locked(
         "GS runner build failed; see {}",
         log.display()
     );
-    let output = build_dir.join("ps2run_gs");
     gs_source::private_mutable_file(&output)?;
     ensure!(
         native_arch(&output)? == receipt.host_arch,
         "GS/AOT runner architecture differs from its game build"
     );
+    let libraries = if backend == Backend::Metal {
+        Some(crate::macos_libraries::prepare(ctx, &output, &log, cancel)?)
+    } else {
+        None
+    };
     let mut signing = gs_source::command(ctx, &directory, "/usr/bin/codesign")?;
     signing.args(["--force", "--sign", "-"]).arg(&output);
     ensure!(
@@ -420,8 +432,12 @@ fn build_locked(
     let origin = directory.join("origin.json");
     gs_source::private_mutable_file(&runner)?;
     gs_source::private_mutable_file(&origin)?;
+    if let Some((bundle, source)) = &libraries {
+        bundle.copy_to(source, &directory.join("libraries"))?;
+    }
+    let library_bundle = libraries.as_ref().map(|(bundle, _)| bundle);
     let origin_bytes = serde_json::to_vec_pretty(
-        &serde_json::json!({"format":1,"state":"build_complete; not_executed","experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,"inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),"resource_directory":component_origin.resource_directory,"metal_resource_files":component_origin.metal_resource_files,"linked_library_sha256":component_origin.linked_library_sha256,"game_AOT_sha256":game_hash,"normal_runner_sha256":runner_hash,"AOT_runtime_headers":headers,"stage_files":staged_files,"runner_sha256":sha256(&output)?,"iso_sha256":receipt.iso_sha256,"elf_sha256":receipt.elf_sha256,"normal_receipt_sha256":identify::hex(&identify::sha256(&receipt_bytes)),"normal_receipt_changed":false,"normal_save_writes":false,"snapshot_format":if backend==Backend::Metal {12}else{11},"snapshot_acceptance":"Experimental; backend identity is explicit. Target-size history retained, GPU pixel history and full game-state acceptance remain open"}),
+        &serde_json::json!({"format":1,"state":"build_complete; not_executed","experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,"inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),"resource_directory":component_origin.resource_directory,"metal_resource_files":component_origin.metal_resource_files,"linked_library_sha256":component_origin.linked_library_sha256,"library_bundle":library_bundle,"game_AOT_sha256":game_hash,"normal_runner_sha256":runner_hash,"AOT_runtime_headers":headers,"stage_files":staged_files,"runner_sha256":sha256(&output)?,"iso_sha256":receipt.iso_sha256,"elf_sha256":receipt.elf_sha256,"normal_receipt_sha256":identify::hex(&identify::sha256(&receipt_bytes)),"normal_receipt_changed":false,"normal_save_writes":false,"snapshot_format":if backend==Backend::Metal {12}else{11},"snapshot_acceptance":"Experimental; backend identity is explicit. Target-size history retained, GPU pixel history and full game-state acceptance remain open"}),
     )?;
     // Compilation/signing never touch this installed artifact. A failed rebuild
     // leaves the last verified runner available, independently of build outputs.

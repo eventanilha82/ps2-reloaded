@@ -97,6 +97,9 @@ stretched output does not satisfy the requirement.
 - [x] Clean-`main` macOS ARM64 CLI candidate: inventory/notices, ad hoc signing,
   extraction and same-host cached-dependency consumption without network/Rust;
   synthetic GPU test passed. [Package and limits](distribution.md).
+- [x] Pinned GS/Metal transitive dylibs/notices copied by hash with relative
+  load paths. Own outside-project probe and both-game boots with Homebrew/GS
+  caches denied. [Scope](../evidence/macos-gs-libraries.json).
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
 - [ ] Actual Developer ID signing, Apple submission/notarization and validation.

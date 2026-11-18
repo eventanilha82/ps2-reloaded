@@ -20,15 +20,22 @@ adaptações gerais auditadas. [Créditos e responsabilidades](docs/credits.md).
 | Crates Rust | Conforme cada pacote | Dependências diretas/transitivas fixadas em [Cargo.lock](Cargo.lock) |
 | ps2autotests — unknownbrackets e contribuidores | ISC | Observações publicadas de FCR, DIV.S, SQRT.S, RSQRT.S e VIF0/VIF1; programas/observações CLIP e assembler usados somente em testes; [revisão fixada](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [notice preservado](licenses/ps2autotests-ISC.txt) |
 | Observações da unidade EE — yaps2 Dev Team | GPL-3.0-or-later | Colunas numéricas de console usadas somente em testes; [fontes fixadas no ARMSX2](https://github.com/ARMSX2/ARMSX2/tree/2d73c39f03e8ab515c36f4a9b0f91f0db79ca0e7/tests/ctest/core/recompilers), [notice](licenses/yaps2-divunit-NOTICE.txt), [extração](scripts/emit_fpu_divunit.py) |
-| PCSX2 — PCSX2 Dev Team e contribuidores | GPL-3.0-or-later | GS 2.8.2 reutilizado nas provas e base do componente experimental [native/gs_wgpu](native/gs_wgpu/README.md): [fonte fixada](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [termos preservados](native/gs_wgpu/COPYING.GPLv3), [proveniência](native/gs_wgpu/provenance.json). C43 deriva uma unidade GS por [receita com hashes](patches/pcsx2-gs-rta-clear.toml), sob a mesma GPL. Não selecionado pelos runners ou pacote vigentes. [Escopo](docs/evidence/gs-wgpu-assessment.json) |
-| FreeType — David Turner, Robert Wilhelm, Werner Lemberg e contribuidores | FTL | Tipografia do GS/ImGui no build experimental; [projeto](https://freetype.org/) |
+| PCSX2 — PCSX2 Dev Team e contribuidores | GPL-3.0-or-later | GS 2.8.2 reutilizado nas provas e base do componente experimental [native/gs_wgpu](native/gs_wgpu/README.md): [fonte fixada](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [termos preservados](native/gs_wgpu/COPYING.GPLv3), [proveniência](native/gs_wgpu/provenance.json). C43 deriva uma unidade GS por [receita com hashes](patches/pcsx2-gs-rta-clear.toml), sob a mesma GPL. Selecionado pelos builds GS opt-in; caminho padrão e pacote CLI qualificado permanecem separados. [Escopo](docs/evidence/gs-wgpu-assessment.json) |
+| FreeType — David Turner, Robert Wilhelm, Werner Lemberg e contribuidores | FTL e notices complementares | Tipografia GS/ImGui; [projeto](https://freetype.org/), [termos FTL](licenses/freetype-2.15.0-FTL.txt), [avisos de subcomponentes](licenses/freetype-2.15.0-additional-NOTICES.txt) |
 | libpng — contribuidores libpng | libpng-2.0 | Imagens no build GS experimental; [projeto](http://www.libpng.org/pub/png/libpng.html) |
 | libjpeg-turbo — contribuidores libjpeg-turbo | IJG AND Zlib AND BSD-3-Clause | Imagens no build GS experimental; [projeto](https://libjpeg-turbo.org/) |
 | Zstandard — Meta e contribuidores | BSD-3-Clause OR GPL-2.0-only | Compressão no build GS experimental; [projeto](https://facebook.github.io/zstd/) |
 | libwebp — Google e contribuidores | BSD-3-Clause | Imagens no build GS experimental; [projeto](https://developers.google.com/speed/webp) |
+| Brotli — Google e contribuidores | MIT | `libbrotlidec`/`libbrotlicommon`, dependências transitivas do FreeType no runtime macOS fixado; [projeto](https://github.com/google/brotli) |
+| SharpYUV — Google e contribuidores libwebp | BSD-3-Clause | Dependência transitiva do libwebp; [fonte do projeto](https://chromium.googlesource.com/webm/libwebp/) |
 
-Essas cinco bibliotecas são pré-requisitos locais do build GS opt-in, com
-versões pkg-config fixadas em `pins.toml`; o comando não as instala.
+O build GS usa versões pkg-config fixadas de FreeType, libpng, libjpeg-turbo,
+Zstandard e libwebp em `pins.toml`; o comando não as instala.
+A seção `gs_macos_runtime` fixa as oito dylibs e os avisos das seis famílias
+instaladas, incluindo Brotli/SharpYUV. Novos artefatos GS/Metal recebem cópias
+verificadas com caminhos/assinaturas adaptados, sem alterar suas instruções.
+Os notices acompanham o conjunto privado; o ZIP CLI qualificado ainda não
+inclui esse runtime gráfico. [Preparação e escopo](docs/distribution.md#bibliotecas-do-gsmetal).
 O GS usa também zlib do SDK macOS (Zlib) e fmt (MIT), cpuinfo (BSD-2-Clause),
 VIXL (BSD-3-Clause), ImGui (MIT) e LZMA SDK (domínio público) incluídos na
 fonte PCSX2 fixada. Seus arquivos de licença permanecem na árvore preparada.

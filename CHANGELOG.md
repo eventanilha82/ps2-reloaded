@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Bibliotecas GS/Metal:** fechamento transitivo fixado, oito dylibs e avisos
+  preservados em cópias próprias. Caminhos relativos e assinatura ad hoc
+  permitem execução sem Homebrew/cache GS; receipts antigos continuam legíveis.
+
 - **GS nativo na CLI (experimental):** `build-gs` importa o AOT e publica
   um recibo atômico com executável, ELF e shaders Metal próprios. `run/verify
   --native-gs` conferem origem/recursos; execução exige escala e teardown

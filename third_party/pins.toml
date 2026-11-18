@@ -214,3 +214,73 @@ source_sha256 = "6b52401b4cb6a440ce54a2e29ac6ed10a934e277fadfe801ba75d5379a5bfa5
 expected = "tests/vu/upper/clip.expected"
 expected_sha256 = "1384c76051ee8b107574eba0e2f6006c9b2d878d166117824972e1695d3d1d6e"
 license = "ISC"
+
+# Existing macOS ARM64 runtime libraries. Copy verified files only; never install.
+[gs_macos_runtime]
+format = 1
+[gs_macos_runtime.extra_notices]
+"licenses/freetype-2.15.0-FTL.txt" = "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+"licenses/freetype-2.15.0-additional-NOTICES.txt" = "690acf799695ca56f261376dba668e93328c94697f8200b57fe5f54222b40368"
+
+[gs_macos_runtime.packages."freetype"]
+version = "2.15.0"
+license = "FTL"
+url = "https://freetype.org/"
+prefix = "/opt/homebrew/opt/freetype"
+[gs_macos_runtime.packages."freetype".libraries]
+"libfreetype.6.dylib" = "1bf70387c4ef59accba8116c847cb87d2018ded2672db551686b95dce4c5d931"
+[gs_macos_runtime.packages."freetype".notices]
+"LICENSE.TXT" = "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b"
+
+[gs_macos_runtime.packages."libpng"]
+version = "1.6.59"
+license = "libpng-2.0"
+url = "http://www.libpng.org/pub/png/libpng.html"
+prefix = "/opt/homebrew/opt/libpng"
+[gs_macos_runtime.packages."libpng".libraries]
+"libpng16.16.dylib" = "90d0355e32b2a6bda0d9556b7f93b7c0cadc99815944ba83145c901b4787ae73"
+[gs_macos_runtime.packages."libpng".notices]
+"LICENSE" = "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+
+[gs_macos_runtime.packages."jpeg-turbo"]
+version = "3.2.1"
+license = "IJG AND Zlib AND BSD-3-Clause"
+url = "https://libjpeg-turbo.org/"
+prefix = "/opt/homebrew/opt/jpeg-turbo"
+[gs_macos_runtime.packages."jpeg-turbo".libraries]
+"libjpeg.8.dylib" = "14f622f5c236df60a7f97b3146785497f990a39f0481d4a53ccc0e5cb8a0df3d"
+[gs_macos_runtime.packages."jpeg-turbo".notices]
+"LICENSE.md" = "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579"
+"share/doc/libjpeg-turbo/README.ijg" = "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+
+[gs_macos_runtime.packages."zstd"]
+version = "1.5.7_1"
+license = "BSD-3-Clause"
+url = "https://facebook.github.io/zstd/"
+prefix = "/opt/homebrew/opt/zstd"
+[gs_macos_runtime.packages."zstd".libraries]
+"libzstd.1.dylib" = "e2847c4613b386683c234913ae3b7b04299254096caf7616e3b3cd9bb97a39ab"
+[gs_macos_runtime.packages."zstd".notices]
+"LICENSE" = "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+
+[gs_macos_runtime.packages."webp"]
+version = "1.6.0"
+license = "BSD-3-Clause"
+url = "https://developers.google.com/speed/webp"
+prefix = "/opt/homebrew/opt/webp"
+[gs_macos_runtime.packages."webp".libraries]
+"libwebp.7.dylib" = "d052b4517bb0183a40165f41d9b0d29a90cea9709bd586d477ca1f35fa557a9e"
+"libsharpyuv.0.dylib" = "0de28035c9e770feee00c84fbb023b96c572ef06e86b52aa4a009a9c87462c1f"
+[gs_macos_runtime.packages."webp".notices]
+"COPYING" = "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+
+[gs_macos_runtime.packages."brotli"]
+version = "1.2.1"
+license = "MIT"
+url = "https://github.com/google/brotli"
+prefix = "/opt/homebrew/opt/brotli"
+[gs_macos_runtime.packages."brotli".libraries]
+"libbrotlidec.1.dylib" = "9552b5224a03b01c179e72f810b2859bf49d36cd32ad3af7880618edfa13b5bf"
+"libbrotlicommon.1.dylib" = "1422180cea6ccf23875d18b0b043d49d43566c750af0b123c21c8eb97cf0c7c9"
+[gs_macos_runtime.packages."brotli".notices]
+"LICENSE" = "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"

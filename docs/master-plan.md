@@ -98,6 +98,9 @@ esticar a saída não atende ao critério.
 - [x] Candidato CLI macOS ARM64 de `main` limpa: inventário/notices, assinatura
   ad hoc, extração e consumo local com dependências em cache, sem rede/Rust;
   teste GPU sintético aprovado. [Pacote e limites](distribution.md).
+- [x] Dylibs transitivas GS/Metal e avisos fixados/copiados por hash, com
+  caminhos relativos. Prova própria fora do projeto e boots dos dois jogos
+  com Homebrew/cache GS negados. [Escopo](evidence/macos-gs-libraries.json).
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
 - [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.

@@ -143,8 +143,12 @@ The CLI exposes `build-gs` and `run/verify --native-gs` for this opt-in path.
 copying/verifying executable, ELF, origin and shaders. The host receives the
 verified directory through `PS2_GS_RESOURCES`; the launched process does not
 use the compiler cache for resources. Its linked runner is independent of
-later AOT refreshes. Cards retain their ELF identity; external dependencies
-and adoption as the default still have separate gates.
+later AOT refreshes. Cards retain their ELF identity.
+`macos_libraries.rs` closes dynamic dependencies against pins and prepares
+eight dylibs/notices with relative load paths in signed copies identified by
+hash. New artifacts/launches load those copies; older receipts retain the
+previous contract. Consumer preparation and default adoption still have
+separate gates. [Distribution](distribution.md#gsmetal-libraries).
 
 The original GS Vulkan shaders retain their calculations. Adaptation makes
 varyings explicit, splits image/sampler bindings, remaps constants and adjusts

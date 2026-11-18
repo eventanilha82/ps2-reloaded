@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **GS/Metal libraries:** pinned transitive closure, eight dylibs and notices
+  retained in owned copies. Relative paths and ad hoc signing enable execution
+  without Homebrew/GS caches; older receipts remain readable.
+
 - **Native GS CLI (experimental):** `build-gs` imports AOT and publishes
   an atomic receipt with separate executable, ELF and Metal shaders. `run/verify
   --native-gs` check origin/resources; execution requires effective scale and

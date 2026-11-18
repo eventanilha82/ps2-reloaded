@@ -20,6 +20,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Preparação auditada dos quatro shaders GS e header C++ embutível; [uso](../native/gs_wgpu/README.md) |
 | `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Fonte GS original verificada, extração de auxiliares e build supervisionado do componente macOS |
+| `crates/runtime-bridge/src/macos_libraries.rs` | Fechamento transitivo, cópias e relocação de dylibs/avisos fixados no macOS |
 | `crates/runtime-bridge/src/gs_runtime.rs` | Registro atômico do GS nativo e verificação de artefatos/recursos na execução |
 | `crates/runtime-bridge/src/gs_runner.rs`, `native/gs_wgpu/runtime/` | Build experimental GS/AOT, bootstrap e propriedade do host; importa o AOT existente sem regenerar o jogo |
 | `scripts/disc_bridge.py` | Ponte para inspeção/preparação do disco e ferramentas existentes |
@@ -176,17 +177,23 @@ o artefato selecionado anterior disponível. Um refresh AOT posterior não
 altera código já vinculado. Refaça `build-gs` para incorporar suas mudanças.
 
 Antes de executar, Rust confere ISO/ELF/runner, origem, inventário fixado dos
-shaders e bibliotecas dinâmicas diretas do GS. O host recebe o diretório de
+shaders e o conjunto de bibliotecas dinâmicas do GS. O host recebe o diretório de
 recursos verificado; a execução não depende do cache de shaders do compilador.
 Links em artefatos privados, hashes divergentes e backend incompatível causam
 recusa. O log deve confirmar escala efetiva, parada normal e destruição do GS
 na thread proprietária. Falta de amostras de áudio e FPS têm gates separados.
-As bibliotecas externas de desenvolvimento ainda precisam existir no host;
-resolver e empacotar suas dependências transitivas pertence à M7.
+Novos builds guardam oito dylibs e seus avisos em `libraries/<hash>/`,
+com fontes e bytes fixados em `pins.toml`. O fechamento inclui Brotli e
+SharpYUV. Caminhos de carregamento são relativos; as cópias recebem assinatura
+ad hoc e viajam com cada launch copy. Receipts antigos conservam seu contrato
+de bibliotecas externas; `build-gs` gera a versão independente.
+Headers e pacotes de desenvolvimento continuam necessários para compilar;
+o comando não instala ferramentas. [Distribuição e escopo](distribution.md#bibliotecas-do-gsmetal).
 
 `python3 scripts/gs_native_smoke.py --source-archive "$PCSX2_ARCHIVE"` verifica
 o fluxo real em projeto isolado com ELF/ISO próprios, escalas 1×/2×/4×,
-recursos fora do cache original e controles negativos. Usa áudio dummy e não
+recursos fora do cache original e controles negativos. Uma política de teste
+nega Homebrew/cache GS; um probe confirma a negação. Usa áudio dummy e não
 abre janela; seu resultado não qualifica a experiência dos jogos.
 
 Rust verifica o build normal, confere os headers usados pelo AOT e prepara

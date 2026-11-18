@@ -7,6 +7,7 @@ pub mod gs_runner;
 pub mod gs_runtime;
 pub mod gs_source;
 pub mod gs_wgpu;
+mod macos_libraries;
 mod native_inputs;
 mod native_tools;
 mod source_patch;
@@ -1012,6 +1013,9 @@ pub fn run_game(
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
     let log = ctx.state.join("logs").join(format!("{id}-{stamp}.log"));
     let executable = launch_binary(ctx, receipt, stamp)?;
+    if let Some(native) = &selected {
+        gs_runtime::prepare_launch_libraries(native, &executable)?;
+    }
     let mut command = Command::new(&executable);
     command
         .arg(&receipt.elf)

@@ -49,6 +49,30 @@ Isso qualifica o consumo local com dependências preparadas, sem comprovar uma
 instalação por download em máquina limpa ou adoção do GS/Metal experimental.
 [Artefato, hashes e limites](evidence/macos-package.json).
 
+## Bibliotecas do GS/Metal
+
+`build-gs` prepara cópias das oito dylibs efetivamente ligadas ao GS nativo,
+incluindo Brotli e SharpYUV transitivos. Versões instaladas, hashes e avisos
+estão fixados em `pins.toml`; nenhuma instalação global é feita. O build
+confere o fechamento real, recusa dependência desconhecida/ambígua e conserva
+os arquivos de desenvolvimento originais.
+
+As cópias usam `@rpath`/`@loader_path`, recebem assinatura ad hoc e acompanham
+o runner em diretório identificado por hash. O recibo verifica todos os
+arquivos e avisos antes de executar. A preparação segue as
+[orientações Apple para referências relativas](https://developer.apple.com/documentation/xcode/embedding-nonstandard-code-structures-in-a-bundle).
+
+A prova sintética executa em 1×/2×/4× com leitura de Homebrew/cache GS negada.
+Uma cópia fora do projeto também executa com origem e rede bloqueadas;
+assinaturas e instruções das oito bibliotecas são conferidas. São testes
+sem janela, com áudio dummy, que não aceitam fidelidade dos jogos ou FPS.
+[Evidência e limites](evidence/macos-gs-libraries.json).
+
+Isso prepara os artefatos locais GS/Metal. O ZIP CLI qualificado acima ainda
+cobre o runtime padrão anterior; incorporar o backend aceito ao bootstrap,
+à instalação/atualização e ao pacote de consumo permanece pendente. O build
+GS ainda exige os headers/pacotes locais fixados e o archive de fontes.
+
 ## Critérios de entrega
 
 O candidato ad hoc permite teste local; não tem Developer ID nem notarização.

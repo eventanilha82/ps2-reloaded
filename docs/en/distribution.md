@@ -49,6 +49,30 @@ This qualifies local consumption with prepared dependencies, without claiming
 a download installation on a clean machine or experimental GS/Metal adoption.
 [Artifact, hashes and limits](../evidence/macos-package.json).
 
+## GS/Metal libraries
+
+`build-gs` prepares copies of the eight dylibs actually linked to native GS,
+including transitive Brotli and SharpYUV. Installed versions, hashes and
+notices are pinned in `pins.toml`; nothing is installed globally. The build
+checks the real closure, refuses unknown/ambiguous dependencies and retains
+the original developer files.
+
+Copies use `@rpath`/`@loader_path`, receive ad hoc signatures and accompany
+the runner in a directory identified by hash. The receipt verifies every
+file and notice before execution. Preparation follows
+[Apple guidance on relative references](https://developer.apple.com/documentation/xcode/embedding-nonstandard-code-structures-in-a-bundle).
+
+The own fixture runs at 1×/2×/4× with Homebrew/GS-cache reads denied. A copy
+outside the project also runs with origin and network blocked; signatures
+and the eight libraries' instructions are checked. These probes use dummy
+audio and no windows; they do not accept game fidelity or FPS.
+[Evidence and limits](../evidence/macos-gs-libraries.json).
+
+This prepares local GS/Metal artifacts. The qualified CLI ZIP above still
+covers the previous default runtime; bringing the accepted backend into
+bootstrap, installation/update and consumer packaging remains open. GS
+builds still require pinned local headers/packages and the source archive.
+
 ## Delivery criteria
 
 The ad hoc candidate enables local testing; it has no Developer ID signature

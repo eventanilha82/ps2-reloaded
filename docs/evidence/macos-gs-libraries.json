@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "kind": "Pinned native GS/Metal dynamic-library closure and local relocation qualification",
+  "platform": "macOS ARM64 / Apple M4",
+  "mechanism": "Rust verifies the linked closure against eight installed dylib hashes and corresponding notices. Apple tools modify load commands/signatures only in private copies. Dylibs use loader-relative links, the runner a relative rpath to a content-addressed directory; copied artifacts/launches verify the complete inventory. Legacy native receipts retain their prior external-library contract.",
+  "primary_guidance": "https://developer.apple.com/documentation/xcode/embedding-nonstandard-code-structures-in-a-bundle",
+  "libraries": [
+    "libbrotlicommon.1.dylib",
+    "libbrotlidec.1.dylib",
+    "libfreetype.6.dylib",
+    "libjpeg.8.dylib",
+    "libpng16.16.dylib",
+    "libsharpyuv.0.dylib",
+    "libwebp.7.dylib",
+    "libzstd.1.dylib"
+  ],
+  "dylib_count": 8,
+  "bundle_file_count": 18,
+  "global_installations_or_updates": false,
+  "own_fixture": {
+    "result": {
+      "private_file": ".work/gs-native-smoke/1794995599306327000/result.json",
+      "sha256": "b8913ea825715c4b027c1d6e9d2b589fda5c5a2e61281fbe12310ce12c5e3041"
+    },
+    "CLI_sha256": "03d86c726fbf1c3d8240c9afc3d1d56fe5cfd7726909686b461cbfed76c4e408",
+    "runner_sha256": "9cbc1e6fe976ed236a66fba80631918a068876ca2eb3a0eccf0b6b244300455f",
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "frames_per_run": 4,
+    "negative_controls": [
+      "changed-shader",
+      "changed-origin",
+      "changed-runner",
+      "changed-elf",
+      "changed-transitive-library",
+      "changed-library-notice",
+      "linked-shader",
+      "unlisted-library",
+      "wrong-backend",
+      "wrong-game",
+      "escaped-save",
+      "unbounded-headless",
+      "stale-aot-rebuild"
+    ],
+    "denial_policy_control_exit": 73,
+    "Homebrew_and_GS_cache_denied": true,
+    "original_shader_cache_absent": true,
+    "ordinary_runner_still_runs": true,
+    "failed_rebuild_retained_runnable_artifact": true
+  },
+  "outside_project": {
+    "result": {
+      "private_file": ".work/m7-libraries/2026-11-18/relocated-own-01/result.json",
+      "sha256": "3f84f01d08846ce38f58c05f80773f69ec54e146c1e586e9a866d5a385dde6ce"
+    },
+    "run_log": {
+      "private_file": ".work/m7-libraries/2026-11-18/relocated-own-01/run.log",
+      "sha256": "ecf06fa49e9d4681c6e6543712a201d11fb4c537ff9b4cef8f103e19022e0fb8"
+    },
+    "policy": {
+      "private_file": ".work/m7-libraries/2026-11-18/relocated-own-01/deny-original-project.sb",
+      "sha256": "80dbf500bbfca14f1d5a6de38654d0d27871a007d36c75316bbb674dee1497f2"
+    },
+    "project_Homebrew_and_network_denied": true,
+    "signature_checks": 9,
+    "frames": 4,
+    "scale": 2,
+    "code_section_comparison": "otool -t output for the __TEXT,__text section, including addresses/instruction bytes, compared byte-for-byte after excluding only the tool filename header; no instruction/image/clock normalization",
+    "library_code_checks": [
+      {
+        "package": "freetype",
+        "name": "libfreetype.6.dylib",
+        "original_sha256": "1bf70387c4ef59accba8116c847cb87d2018ded2672db551686b95dce4c5d931",
+        "bundled_sha256": "eab85831c03523fa9f7d831aa1343e9f92255cf1facddba3aacfc5b33db0557f",
+        "TEXT_text_otool_sha256": "7b5227c25336a7a9ad097abe73cb10075f82a7e51384d405cc6d47a9f79f2aa3",
+        "addresses_and_instruction_bytes_unchanged": true
+      },
+      {
+        "package": "libpng",
+        "name": "libpng16.16.dylib",
+        "original_sha256": "90d0355e32b2a6bda0d9556b7f93b7c0cadc99815944ba83145c901b4787ae73",
+        "bundled_sha256": "435d8a5e3e312353e374f3096f54e94659f629136bc3f1c9b6268cc24934ac24",
+        "TEXT_text_otool_sha256": "84ce2646dbf023c5c26921adb044b13067884fceae8eaff69b9b3bc88fb48fc1",
+        "addresses_and_instruction_bytes_unchanged": true
+      },
+      {
+        "package": "jpeg-turbo",
+        "name": "libjpeg.8.dylib",
+        "original_sha256": "14f622f5c236df60a7f97b3146785497f990a39f0481d4a53ccc0e5cb8a0df3d",
+        "bundled_sha256": "46bb770712a5c75f4a6c36d6313025e929010e67dbdc415206e02140598de5d3",
+        "TEXT_text_otool_sha256": "183750cf4092b4db44d1e1aaecb98ed9a9bb73f7e6655b39cf26e30ee945772f",
+        "addresses_and_instruction_bytes_unchanged": true
+      },
+      {
+        "package": "zstd",
+        "name": "libzstd.1.dylib",
+        "original_sha256": "e2847c4613b386683c234913ae3b7b04299254096caf7616e3b3cd9bb97a39ab",
+        "bundled_sha256": "2436b4f523699171a7d1d4de96c74adde852de66629fd3ad2ea994f716fc6c69",
+        "TEXT_text_otool_sha256": "780bd24cae69ba5467ed32739cc8665f89f12deb2dd6387aa5bd320ad23b70b8",
+        "addresses_and_instruction_bytes_unchanged": true
+      },
+      {
+        "package": "webp",
+        "name": "libwebp.7.dylib",
+        "original_sha256": "d052b4517bb0183a40165f41d9b0d29a90cea9709bd586d477ca1f35fa557a9e",
+        "bundled_sha256": "41e51a61e7c027a7fa2cc7216674ef4e2ae7f77269d9dbfe3570325fa30d314f",
+        "TEXT_text_otool_sha256": "8fee6733325dc52dff9c2bedf48de50d786d231a2c2602392f523758c0c0b2a9",
+        "addresses_and_instruction_bytes_unchanged": true
+      },
+      {
+        "package": "webp",
+        "name": "libsharpyuv.0.dylib",
+        "original_sha256": "0de28035c9e770feee00c84fbb023b96c572ef06e86b52aa4a009a9c87462c1f",
+        "bundled_sha256": "099b4a26c790e59b1253dc5b076b7fef6d255434a369d1e6445e772a9d5d91ff",
+        "TEXT_text_otool_sha256": "541c7d3c144d800e6cde2fac0bf097e61ba38c26803908eb34cd8b8f2cf272b7",
+        "addresses_and_instruction_bytes_unchanged": true
+      },
+      {
+        "package": "brotli",
+        "name": "libbrotlidec.1.dylib",
+        "original_sha256": "9552b5224a03b01c179e72f810b2859bf49d36cd32ad3af7880618edfa13b5bf",
+        "bundled_sha256": "8ce8d21f8af817c8aec78db674dac454b08af5eb73301fa5d182b6e6e2dc1b2c",
+        "TEXT_text_otool_sha256": "9227168988fc25153324695cc04fac29dcdb211dd5c4840f8b9ebd4f91be4103",
+        "addresses_and_instruction_bytes_unchanged": true
+      },
+      {
+        "package": "brotli",
+        "name": "libbrotlicommon.1.dylib",
+        "original_sha256": "1422180cea6ccf23875d18b0b043d49d43566c750af0b123c21c8eb97cf0c7c9",
+        "bundled_sha256": "96ebce99c0c51aac6beaab5366c74454e17e04500eaef5548d9e761515ead8f8",
+        "TEXT_text_otool_sha256": "7a0181367f21b29fcfbfbf6962f6d9a72ce4f618b75bc71e375348224c8d14d6",
+        "addresses_and_instruction_bytes_unchanged": true
+      }
+    ],
+    "original_bundle_unchanged": true,
+    "temporary_consumer_removed": true
+  },
+  "games": {
+    "result": {
+      "private_file": ".work/m7-libraries/2026-11-18/games-01/result.json",
+      "sha256": "b2ee7aec14f37c704f799b0905481a7e1498ef002da6bbd3b19f6b0570385a81"
+    },
+    "CLI_sha256": "03d86c726fbf1c3d8240c9afc3d1d56fe5cfd7726909686b461cbfed76c4e408",
+    "cases": {
+      "gow2": {
+        "runner_sha256": "db350d6f0c29abe19cc7ee90f3ab87f5eabacbef8aa7da288b5d8f92bcd0dd15",
+        "origin_sha256": "e0ba32887910a9be2a1d25ba67edfc91a2d10e70a73a644411d65086d33607e7",
+        "library_bundle": "5686b0e0755c11da5983c22aa984045369704a604efd8c4cdfaf5b70fa1d43b0",
+        "dylibs": 8,
+        "library_bundle_files": 18,
+        "legacy_receipt_verified_before_replacement": true,
+        "ordinary_receipt_and_private_card_unchanged": true,
+        "current_source_inputs_verified": true,
+        "developer_runtime_reads_denied": true,
+        "frames": 600,
+        "scale": 2,
+        "terminal": [
+          "[gpu] internal scale: requested=2 effective=2 backend=GS/metal",
+          "[ee] stopped after 600 frames, 2955006367 cycles: frame limit reached",
+          "[host-lifecycle] GS and surface destroyed on owner",
+          "EXPLICIT_STOP: AOT GS/metal returned result=0"
+        ],
+        "origin": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow2/state/native-gs/artifacts/e0ba32887910a9be2a1d25ba67edfc91a2d10e70a73a644411d65086d33607e7/origin.json",
+          "sha256": "e0ba32887910a9be2a1d25ba67edfc91a2d10e70a73a644411d65086d33607e7"
+        },
+        "run_log": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow2/state/logs/gow2-1794995814569642000.log",
+          "sha256": "ff6c1e50ba230efa214658652d07469f212b0c54900fb7704e2900a77222ed44"
+        }
+      },
+      "gow1": {
+        "runner_sha256": "4fca23fe32e07be209777bde0d46aeb9c00624deb452671665c4721e9e3dc781",
+        "origin_sha256": "247a905771201fc52afce66189b8ad29dd5bad8f50fbbb4b32bb8c4cf6da3ff5",
+        "library_bundle": "5686b0e0755c11da5983c22aa984045369704a604efd8c4cdfaf5b70fa1d43b0",
+        "dylibs": 8,
+        "library_bundle_files": 18,
+        "legacy_receipt_verified_before_replacement": true,
+        "ordinary_receipt_and_private_card_unchanged": true,
+        "current_source_inputs_verified": true,
+        "developer_runtime_reads_denied": true,
+        "frames": 600,
+        "scale": 2,
+        "terminal": [
+          "[gpu] internal scale: requested=2 effective=2 backend=GS/metal",
+          "[ee] stopped after 600 frames, 2955006363 cycles: frame limit reached",
+          "[host-lifecycle] GS and surface destroyed on owner",
+          "EXPLICIT_STOP: AOT GS/metal returned result=0"
+        ],
+        "origin": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow1/state/native-gs/artifacts/247a905771201fc52afce66189b8ad29dd5bad8f50fbbb4b32bb8c4cf6da3ff5/origin.json",
+          "sha256": "247a905771201fc52afce66189b8ad29dd5bad8f50fbbb4b32bb8c4cf6da3ff5"
+        },
+        "run_log": {
+          "private_file": ".work/m5-div-model/2026-11-17/gow1/state/logs/gow1-1794995851187576000.log",
+          "sha256": "b9146a52874da2e051d1485041992388c57a17640fd0ed90b6f4bc23092d457f"
+        }
+      }
+    }
+  },
+  "source_checks": {
+    "command": "scripts/check.sh",
+    "log": {
+      "private_file": ".work/m7-libraries/2026-11-18/source-check.log",
+      "sha256": "52eb0357bde79b0412b684e05022670f225430260e44d8e49fdecde6e38bb847"
+    },
+    "Rust_tests": 33,
+    "Python_tests": 50,
+    "fmt_and_clippy_passed": true
+  },
+  "limits": [
+    "Native GS remains opt-in. Both-game focused FPS/audio/window-transition acceptance is still required before default adoption.",
+    "Own fixture checks startup, library closure, refusal and lifecycle. It does not establish game fidelity or complete state reconstruction.",
+    "Game runs are 600-frame boots, without scripted input, captures or runtime snapshots. No new menu/gameplay visual claim.",
+    "Dummy audio/no visible window throughout; no sustained FPS, listening, minimization/fullscreen or AV-sync acceptance.",
+    "The outside-project consumer contains only the own ELF/ISO and is removed after verification. No commercial data is exported or published.",
+    "This prepares private native artifacts; the accepted native-GS bootstrap/consumer package/install-update and full dependency source/notice delivery remain M7 gates.",
+    "Developer headers/packages and the pinned GS archive remain build prerequisites. No new global tools or packages were installed.",
+    "Ad hoc local signatures only; no Developer ID certificate, notarization or Linux/Windows GS build/run acceptance."
+  ]
+}
