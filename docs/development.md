@@ -232,12 +232,14 @@ o executável experimental anterior é preservado durante compilação e assinat
 Builds aquecidos reaproveitam os objetos compatíveis. Receipts, runner normal,
 AOT e cards não são reescritos por essa entrada.
 
-O snapshot GS/Metal usa versão 12, com identidade de backend explícita.
-O GS/wgpu usa versão 11 e lê a versão 10; o normal permanece em 7.
-O envelope GS formato 2 preserva o histórico de dimensões e lê o formato 1
-sem inventar dados ausentes. Paridade visual completa, desempenho/áudio
-com foco e outras plataformas mantêm aceite separado.
-[Estado e limites](evidence/gs-target-history.json).
+Snapshots da máquina GS/Metal usam v12 com web-recomp e v13 com pcsx2,
+com identidade explícita. GS/wgpu usa v11 e lê v10; o normal permanece v7.
+O envelope interno GS/Metal formato 3 conserva targets físicos, épocas,
+transferências e cursores GIF; lê 1/2 com suas limitações anteriores.
+GS/wgpu mantém formato 2. O Rust vincula a versão do envelope à origem do
+artefato. Paridade visual completa, desempenho/áudio com foco e outras
+plataformas mantêm aceite separado.
+[Estado e limites](rendering.md#estado-físico-dos-targets-gsmetal).
 
 O componente prepara uma árvore ativa completa, identificada pelas receitas,
 com duas adaptações: clear RTA em `GSRendererHW.cpp` e transporte do histórico

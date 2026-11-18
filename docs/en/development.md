@@ -231,12 +231,14 @@ experimental executable survives compilation/signing. Warm builds reuse
 compatible objects. This entry does not rewrite normal receipts, runner,
 AOT or cards.
 
-GS/Metal machine snapshots use version 12 with explicit backend identity.
-GS/wgpu uses version 11 and reads version 10; normal snapshots remain 7.
-GS envelope format 2 preserves target-size history and reads format 1 without
-inventing missing data. Full visual parity, focused performance/audio and
-other platforms retain separate acceptance.
-[State and limits](../evidence/gs-target-history.json).
+GS/Metal machine snapshots use v12 with web-recomp and v13 with pcsx2,
+with explicit identity. GS/wgpu uses v11 and reads v10; normal snapshots stay v7.
+The internal GS/Metal format-3 envelope retains physical targets, epochs,
+transfers and GIF cursors; it reads 1/2 with their earlier limitations.
+GS/wgpu retains format 2. Rust binds the envelope version to artifact origin.
+Full visual parity, focused performance/audio and other platforms retain
+separate acceptance.
+[State and limits](rendering.md#physical-gsmetal-target-state).
 
 The component prepares a complete active tree addressed by its recipes, with
 two adaptations: RTA clear in `GSRendererHW.cpp` and history transport in

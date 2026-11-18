@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# C44: expose the existing target-size history for the embedding snapshot codec.
+# C44/C56: expose size history and ordered read-only target descriptors.
 # No cache policy, class layout, renderer or game-specific rule is changed.
 [[files]]
 path = "pcsx2/GS/Renderers/HW/GSTextureCache.h"
 before_sha256 = "bfb714014fa30a7711de06f17257c19dde893e028a036c23a9d8be731fa70512"
-after_sha256 = "ac6a6031d1ee281b93729922789ef91f15cb2944ed8ab5ebfbbfaf109bab5ab3"
+after_sha256 = "355fa97130dbc50b54c9f2ee253e4c253ab538d8f91a3456265f0d1ae121fa08"
 
 [[files.edits]]
 before = '''
@@ -28,6 +28,16 @@ after = '''
 		m_target_heights.clear();
 		for (auto it = history.rbegin(); it != history.rend(); ++it)
 			m_target_heights.push_front(*it);
+	}
+
+	// Same per-type MRU order, read-only descriptors. The embedding codec
+	// restores through Target::Create; allocation and cache policy stay here.
+	std::vector<const Target*> GetSnapshotTargets() const
+	{
+		std::vector<const Target*> result;
+		for (unsigned type = 0; type < 2; ++type)
+			for (const auto* target : m_dst[type]) result.push_back(target);
+		return result;
 	}
 
 	struct SurfaceOffsetKeyElem

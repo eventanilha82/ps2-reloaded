@@ -589,3 +589,25 @@ receives BOOT.ELF through native GS and the correct name through ordinary boot.
 The regression exercises both CLI paths and retains v12/v13 snapshot checks.
 An updated package, games and complete state retain separate criteria.
 [Evidence and limits](../evidence/native-gs-boot-identity.json).
+
+## C56 — Physical GS/Metal target state
+
+Target: PS2 Reloaded's own GS/AOT bridge; local draft, not submitted.
+Freeze v9 retains native VRAM but omits targets holding upscaled samples;
+Defrost/Reset clears them from the cache.
+The GS3 envelope carries RGBA8 color, f32/u8 depth/stencil planes, metadata,
+order, epochs, transfers and all four expanded GIF paths. Creation/cache
+policy remain in the original frontend; Metal copies preserve plane bits.
+The inventory getter is read-only in the audited active tree; original
+source files are not rewritten.
+
+The bridge checks geometry, formats, bounds, Zstd and GIF/Freeze binding
+before mutation. GS1/2 load without invented history; GS/wgpu retains GS2
+and machine/audio state retains v12/v13. No per-game rule or per-frame wait.
+The native gate includes continuous original Metal, partial passes, 96
+histories, rehashed refusals and a real >16 MiB envelope; omitting only GIF
+binding makes all four controls fail. Two 2× replays retain all 61 post-load
+images, entire final state and PCM. Interlacing, partial vertices, extended
+scenes, AV sync and interactive acceptance remain open.
+[Contract](rendering.md#physical-gsmetal-target-state) ·
+[Evidence](../evidence/gs-metal-target-state.json).

@@ -26,8 +26,9 @@ Version 9 saves the read FIFO cursor but omits its buffer. Restoring after
 another read can return pixels from the newer buffer. The session refuses
 save/load with a pending cached read, including before the first qword.
 Validation uses only the pinned layout/revision; it does not reconstruct data
-from VRAM. The current read remains intact after refusal. Upscaled targets,
-interlace history and partially assembled primitives need separate validation;
+from VRAM. The current read remains intact after refusal. C56 adds targets
+to GS/Metal; interlace history and partially assembled primitives need
+separate validation;
 the fixture saves a partial GIF AD packet before its vertices.
 
 Own 1×/2×/4× fixtures compare VRAM/FIFO and composition with direct Metal and
@@ -40,8 +41,8 @@ includes bytewise state comparisons as well as pixels.
 Integration retains all 57 2× captures and GS commands from the prior set.
 Original state/CPU/RAM coverage is recorded in [C41](../evidence/gs-wgpu-aot-session.json);
 the size history below corrects the isolated GoW I restore difference.
-Upscaled targets, complete game state, FPS/audio and other platforms retain
-their own acceptance criteria.
+C56 extends GS/Metal target retention; complete game state, FPS/audio and
+other platforms retain their own acceptance criteria.
 
 ## Target-size history in snapshots
 
@@ -59,7 +60,7 @@ readable with absent history, preserving old-file loading and its image limits.
 
 The own fixture checks MRU, expiration, refusals and the dimensions of targets
 actually created after GIF drawing. A same-binary control omits only the history
-and detects cold creation. In the automatic GoW I 1× replay, 107 post-load
+and detects cold creation. In the C44 GoW I 1× replay, 107 post-load
 sampled images and the final GS state equal continuous execution. GoW II
 retains equal final GS state, but the first resumed frame still has 519 differing
 pixels, maximum delta 1. GPU pixel history, interlacing and incomplete
@@ -70,8 +71,10 @@ Native dimensions and upscaled pixels have different contracts. Freeze stores
 native VRAM; reconstructing a target from it loses the extra GPU samples.
 The fixture's Metal reference retains the same typed list of dimensions,
 MRU order and age through direct Freeze/Defrost, without the `AotSession` codec.
-`--strict-upscaled-rta-history` still fails on both devices; aligning reference
-data is not a renderer improvement.
+The `--strict-upscaled-rta-history` control still exposes lost history in
+raw reference Freeze and GS/wgpu format 2. GS/Metal format 3 requires all 96
+histories to match in its normal gate. Aligning reference data alone is not
+a renderer improvement.
 
 In the GoW II control, the original Metal device inside our session reproduces
 the first post-load frame difference at 1× and 2×. Purging target-associated
@@ -82,28 +85,47 @@ It does not exercise the complete PCSX2 application's state handling.
 Cross-device differences and sampling limits remain in the
 [reference evidence](../evidence/gs-state-reference.json).
 
-## Target pixels in snapshots — investigation
+## Physical GS/Metal target state
 
-GS/Metal retains upscaled samples in color targets. `Freeze` preserves native
-VRAM; `Defrost` removes the targets. In both observed 2× GoW intervals,
-readback retains color hashes and reported metadata, but restoration starts with an
-empty cache. The first frame differs while final RAM is identical.
+C56 retains original `Freeze/Defrost` and supplements what native VRAM cannot
+represent: physical target pixels, cache metadata, draw/transfer epochs,
+recent transfers and all four expanded GIF cursors. GS/Metal envelope format 3
+uses original target creation, upload and download APIs. Cache policy and
+game commands stay in the reused frontend. The [earlier causal proof](../evidence/gs-target-pixels.json)
+separates lost subpixels from lost metadata.
 
-A private counterfactual recreates color targets through the original
-`Target::Create`, download and `Update` APIs, retaining order, dimensions,
-age, channels, alpha flags, dirty regions and physical pixels. The complete
-1024×896 first frame matches continuous execution in both intervals, with
-equal RAM and PCM. With the same binary/state, collapsing only subpixels in
-the auxiliary file breaks equality again. Upscaled data participates in the
-result alongside metadata.
+Color uses RGBA8; f32 depth and u8 stencil use native Metal aspect copies,
+without shader conversion. The codec retains MRU order, age, valid/dirty
+regions, channels and alpha representation. Uploaded targets become `Dirty`,
+so the next partial pass loads their content. Epochs/recent transfers retain
+frontend validity decisions. Expanded GIF fields bind to the Freeze v9
+trailer: idle paths can have metadata that `SetTag` does not reconstruct
+when `NLOOP` is zero.
 
-All 96 own gradient/feedback histories at 1×/2×/4× pass in this counterfactual;
-the current codec retains 93,908 differing values in the same set. This
-supports transporting pixel history in state. The experiment uses a private
-color-only sidecar; integration still requires a typed codec, larger-scale
-bounds, compatibility and validation before mutation. Depth, interlacing,
-other caches and longer replays remain open. Product format/defaults are
-unchanged. [Proof, controls and limits](../evidence/gs-target-pixels.json).
+Typed little-endian records and level-1 Zstd frames have explicit limits:
+256 targets, 512 MiB raw pixels, 65,536 dirty regions and 65,536 transfers.
+The Metal envelope allows up to 576 MiB; native Freeze payload remains
+limited to 16 MiB. Geometry, formats, cursors, lengths, compression and GIF
+binding are checked before `Defrost`. Later GPU allocation failure has no
+transactional rollback guarantee. Readbacks/waits occur at state boundaries,
+without a new wait in normal frames.
+
+GS/Metal reads formats 1/2 with their missing data. GS/wgpu stays on format 2;
+machine snapshots remain v12/v13 according to the mixer. Interchange with
+full PCSX2, interlace history and partly assembled vertices remain unaccepted.
+
+The gate compares a restored session against continuous original Metal, with
+no oracle load. It includes 96 histories at 1×/2×/4×, physical planes at
+1×/2×/3×/4×/8×, partial passes and rehashed corrupt inputs. Omitting only GIF
+binding makes all four corresponding controls fail. A 4096×2048 target yields
+a 37,750,575-byte envelope and restores every pixel; this is capacity testing,
+without 4K/FPS measurement.
+
+In the two finite 2× GoW intervals, all 61 post-cut images, the entire final
+snapshot, EE cycles and PCM suffix match continuous execution, including the
+first frame. PCM is before SDL transport; listening, AV sync, longer scenes
+and independent timing retain separate criteria.
+[Implementation, controls and limits](../evidence/gs-metal-target-state.json).
 
 ## RTA clear alpha in the experimental GS
 

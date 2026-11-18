@@ -75,24 +75,21 @@ seu AOT existente. Replays 2× preservam as mesmas 57 capturas e comandos GS.
 Isso verifica o build e a integração amostrada; não acrescenta aceite de
 FPS/áudio, restore ou plataformas. [Build e limites](evidence/gs-wgpu-aot-build.json).
 
-C43 corrige o alfa de clears otimizados no GS experimental. O domínio de alfa
-e o histórico próprio em 1× são verificados; históricos em 2×/4× mantêm falhas
-estritas. [Evidência do clear](evidence/gs-rta-clear.json).
+C43 corrige a quantização de alfa dos clears; C44 conserva dimensões nativas,
+MRU e idade. O envelope GS2 não inclui pixels físicos dos targets. Seus
+históricos ampliados e o primeiro frame após load conservam diferenças,
+inclusive no controle com o Metal original. Esses limites continuam válidos
+para GS/wgpu e arquivos legados; não descrevem o novo GS/Metal GS3.
+[C43](evidence/gs-rta-clear.json) · [C44](evidence/gs-target-history.json) ·
+[Controle original](evidence/gs-state-reference.json).
 
-C44 preserva o histórico nativo de dimensões nos novos snapshots experimentais.
-No replay GoW I 1× de 2200 a 3000, as 107 imagens amostradas após o load e o
-estado GS final coincidem com a execução contínua. GoW II 1× de 2000 a 2700
-mantém o estado GS final igual; 105 das 106 capturas coincidem, com 519 pixels
-de delta máximo 1 no primeiro frame retomado. Snapshots antigos continuam
-legíveis com suas limitações anteriores. Estado geral, histórico ampliado e
-aceite de janela/FPS/áudio permanecem abertos. [C44](evidence/gs-target-history.json).
-
-O controle Metal original dentro da sessão AOT reproduz a diferença GoW II
-do primeiro frame em 1× e 2×. Em 2×, quatro das cinco imagens amostradas após
-o load coincidem com a execução contínua de cada device; o primeiro frame
-difere bastante. Isso caracteriza uma limitação compartilhada da reconstrução
-de cache neste trecho, sem homologar o restore ampliado ou o aplicativo PCSX2.
-[Referência e intervenções](evidence/gs-state-reference.json).
+C56 acrescenta cor, profundidade/stencil, cache, épocas, transferências e GIF
+no envelope GS/Metal GS3. Nos intervalos 2× dos dois jogos, 61/61 imagens
+pós-load, snapshot final inteiro, ciclos e PCM coincidem com a execução
+contínua. O primeiro frame está incluído; controle de input altera 28/29
+imagens. São trechos finitos no mesmo runtime, sem aceite de campanha,
+timing independente, escuta, janela ou FPS sustentado.
+[Evidência C56](evidence/gs-metal-target-state.json).
 
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com

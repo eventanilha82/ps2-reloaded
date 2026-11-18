@@ -1,0 +1,745 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "native_GS3_finite_roundtrip": "PASS",
+    "all_postload_game_images": "PASS in both measured intervals",
+    "whole_game_fidelity_and_timing_accepted": false,
+    "M5_M6_M7_complete": false
+  },
+  "implementation": {
+    "source_parent_commit": "c9e2ab36a728f17564071df8f7b57f811f6a8745",
+    "graphics": "Original PCSX2 GS/Metal with PS2 Web EE/VU AOT and existing SDL host",
+    "GS_session_format": 3,
+    "legacy_GS_formats_read": [
+      1,
+      2
+    ],
+    "wgpu_GS_format": 2,
+    "machine_formats_retained": [
+      12,
+      13
+    ],
+    "default_backend_changed": false,
+    "target_limit": 256,
+    "raw_pixel_limit_bytes": 536870912,
+    "GS_envelope_limit_bytes": 603979776,
+    "dirty_regions_limit": 65536,
+    "recent_transfers_limit": 65536,
+    "original_Freeze_limit_bytes": 16777216,
+    "compression": "Zstd level1; bounded complete frames, exact decompressed length, no dictionary",
+    "retained_state": [
+      "RGBA8 color and raw f32/u8 depth/stencil physical pixels",
+      "per-type MRU, native and physical sizes, age, dirty/valid/drawn regions, channel and alpha representation metadata",
+      "draw/transfer epochs and recent transfer queue",
+      "all four expanded GIF cursors/register lists bound to pinned Freeze v9 trailer"
+    ],
+    "validation_before_Defrost": true,
+    "GPU_allocation_failure_transactional": false,
+    "per_normal_frame_wait_added": false
+  },
+  "protocol": {
+    "seed_frame": 3000,
+    "cut_frame": 3060,
+    "final_snapshot_frame": 3120,
+    "stop_frame": 3121,
+    "internal_scale": 2,
+    "capture_dimensions": [
+      1024,
+      896
+    ],
+    "frame_every": 1,
+    "execution": "Fresh owned headless processes, private cards, dummy audio, explicit frame cap and 90-second deadline",
+    "strict_comparison": "All image bytes including first frame, entire final snapshot, exact final EE cycles and complete PCM suffix at observed submission boundary; no normalization, crops, tolerance, skipped frames or alignment search.",
+    "PCM_observer": "Private source adds only recording.size()/2 logging at state entry. All 61 images, checkpoint, WAV and card equal ordinary execution before using observed boundary.",
+    "nested_state_inspection": "Finite diagnostic locates unique GSMETAL1 tag and validates lengths, native magic/version and typed record extents. Not a general hostile-state parser.",
+    "independent_PS2_game_oracle": false,
+    "window_or_physical_audio": false
+  },
+  "component": {
+    "result": {
+      "private_file": ".work/m6-target-codec/2026-11-18/component-05/result.json",
+      "bytes": 150,
+      "sha256": "e084e026ef5833ac4f854a90a0b79e943d60c2b783944e435e842076423e6f86"
+    },
+    "stdout": {
+      "private_file": ".work/m6-target-codec/2026-11-18/component-05/run.stdout",
+      "bytes": 485322,
+      "sha256": "7402465ef8a76aa34615366830e9d3f25558b60ee398a70ac202a055b1f02f19"
+    },
+    "binary_sha256": "398e4d215dff88278147e4a7ddaf550fdd39d03fb9100747e85524e30c046e85",
+    "cases": 8893,
+    "checks": 1008895026,
+    "failures": 0,
+    "host_errors": 0,
+    "oracle": "Original Metal continuous without load; candidate reset/mutate/load; raw Freeze reference retained as negative control",
+    "RTA_histories_at_1x_2x_4x": 96,
+    "exact_physical_planes_scales": [
+      1,
+      2,
+      3,
+      4,
+      8
+    ],
+    "includes_partial_pass": true,
+    "capacity": {
+      "physical_dimensions": [
+        4096,
+        2048
+      ],
+      "internal_scale": 8,
+      "GS_snapshot_bytes": 37750575,
+      "above_old_transport_limit": true,
+      "FPS_or_UHD_acceptance": false
+    },
+    "GIF_binding_negative_control": {
+      "result": {
+        "private_file": ".work/m6-target-codec/2026-11-18/gif-binding-control-01/result.json",
+        "bytes": 5152,
+        "sha256": "e6a619b3467c4b127513147fe9c8652c378ba19f9fc4fca8dd53de1f5d8b80e2"
+      },
+      "only_validation_call_omitted": true,
+      "all_four_paths_detected": true,
+      "expected_exit": 1
+    },
+    "depth_plane_transport": {
+      "result": {
+        "private_file": ".work/m6-target-codec/2026-11-18/depth-io-01/result.json",
+        "bytes": 1608,
+        "sha256": "e7c1e0d2fa4e5a12738df791cfb107494e5903508702e20b90ba92545dc0dd84"
+      },
+      "all_bits_equal": true,
+      "includes_NaN_denorm_signed_zero_and_stencil_patterns": true
+    }
+  },
+  "games": [
+    {
+      "game": "gow1",
+      "runner_sha256": "5ea98590c32e4aad6e111434f83a18f8b9818e69f703ad1fd4b091714d9ff22d",
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow1/04698f687eb62124d12ef4b75814ad0cf3f3113177d13538acdda9a13eeb54e3/origin.json",
+        "bytes": 35447,
+        "sha256": "248baec5f3d0317364edc5d88c06876f0beabd613d8cc6eeb373ceeae7c92a1a"
+      },
+      "source_inputs_verified": 170,
+      "staged_files_verified": 86,
+      "seed": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/gow1/menu-load-01/final.state",
+        "bytes": 42105648,
+        "sha256": "19b492708d5a99766cd7375cac87f01528dcfc4cd1a595c3afb499abbe384865"
+      },
+      "seed_GS": {
+        "format": 2,
+        "bytes": 4195197,
+        "saved_frame": 3000
+      },
+      "cut": {
+        "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/first-01/cut.state",
+        "bytes": 45775025,
+        "sha256": "925cc6b7bce9b8a1dbea7ea083d2c73fe4392cc0dd64609ea59ee0fdd9b71428"
+      },
+      "cut_GS": {
+        "format": 3,
+        "bytes": 7864160,
+        "saved_frame": 3060,
+        "recent_transfers": 0,
+        "targets": [
+          {
+            "kind": "color",
+            "physical_dimensions": [
+              1024,
+              836
+            ],
+            "dirty_regions": 0,
+            "raw_bytes": 3424256,
+            "compressed_bytes": 1874347
+          },
+          {
+            "kind": "color",
+            "physical_dimensions": [
+              128,
+              832
+            ],
+            "dirty_regions": 0,
+            "raw_bytes": 425984,
+            "compressed_bytes": 39168
+          },
+          {
+            "kind": "color",
+            "physical_dimensions": [
+              1024,
+              898
+            ],
+            "dirty_regions": 0,
+            "raw_bytes": 3678208,
+            "compressed_bytes": 1717463
+          },
+          {
+            "kind": "depth_stencil",
+            "physical_dimensions": [
+              1024,
+              836
+            ],
+            "dirty_regions": 0,
+            "raw_bytes": 4280320,
+            "compressed_bytes": 167
+          },
+          {
+            "kind": "depth_stencil",
+            "physical_dimensions": [
+              128,
+              832
+            ],
+            "dirty_regions": 0,
+            "raw_bytes": 532480,
+            "compressed_bytes": 37058
+          }
+        ]
+      },
+      "entire_final_snapshot": {
+        "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/continuous-01/final.state",
+        "bytes": 46010651,
+        "sha256": "62fcc3ecf6c84b3c9a97b5386c2b613f0050e0c4f91325a4e693f693e96b6600"
+      },
+      "entire_final_snapshot_equal": true,
+      "final_EE_cycles": 15355679762,
+      "final_EE_cycles_equal": true,
+      "first_segment_images_equal": 61,
+      "postload_images": {
+        "compared": 61,
+        "byte_equal": 61,
+        "first_frame": 3061,
+        "last_frame": 3121,
+        "first_frame_equal": true,
+        "strict_all_frames_gate": "PASS"
+      },
+      "PCM": {
+        "format": "48 kHz stereo s16 before SDL transport",
+        "observed_submitted_frames_at_cut": 48064,
+        "continuous_stereo_frames": 96928,
+        "resumed_stereo_frames": 48864,
+        "complete_prefix_equal": true,
+        "complete_resumed_suffix_equal": true,
+        "resumed_PCM_sha256": "49470ee948bc1bc7a50ce4d3abd2ee22ee088c6347ef57d9c217988d79b787a3",
+        "continuous_WAV": {
+          "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/continuous-01/audio.wav",
+          "bytes": 387756,
+          "sha256": "8bd90267a128f948d7cf25266824c691ff5e7f5e3bc7e2ba5fe9a127d0389a6d"
+        },
+        "resumed_WAV": {
+          "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/resumed-01/audio.wav",
+          "bytes": 195500,
+          "sha256": "f8983fa81206f1b38d174dd109ae9daf5aa0e6f89399e7b55a10f551eb3c77b7"
+        }
+      },
+      "observer": {
+        "result": {
+          "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/observer/result.json",
+          "bytes": 7256,
+          "sha256": "9159e0ff402900626a74f14525b7c8e6d9b8de79b99d31bed86045d0776a7f7a"
+        },
+        "checkpoint_WAV_card_and_all_61_images_equal": true
+      },
+      "input_control": {
+        "changed_press": "3090:cross:8 -> 3090:triangle:8",
+        "changed_images": 28,
+        "first_changed_frame": 3094,
+        "snapshot_and_PCM_changed": true
+      },
+      "runs": [
+        {
+          "mode": "continuous",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/continuous-01/result.json",
+            "bytes": 13169,
+            "sha256": "00f644153539b3073bfd564bc3df38e7cba35c85370579f86d3d1b44f3139c7b"
+          },
+          "stderr_sha256": "92e11d687f116ffb1f1a5e41d9a36455c98fd923a7b18c8a3930a5199b0ac7c1",
+          "images": 121,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "first",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/first-01/result.json",
+            "bytes": 7703,
+            "sha256": "341e5a9869d94cfc2bff81f1be89c915a15772648e07e949152ac729386c822b"
+          },
+          "stderr_sha256": "d2ddabe085d922ece3d4303285bc66c8b04a59a2c81c3b7dffdb5b4b720298a3",
+          "images": 61,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "resumed",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/resumed-01/result.json",
+            "bytes": 7721,
+            "sha256": "8daf1fe0025227243bba82a530ef31085ae38e2814bfbf0a0ed12f2f7ac28b1d"
+          },
+          "stderr_sha256": "dc7661ca1d0caf762189c60ad1084fe95235c8229cfd2f748cc93e8242fbbedf",
+          "images": 61,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "observed-first",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/observed-first-01/result.json",
+            "bytes": 7685,
+            "sha256": "435065effcfb4578645e0621d5a0ab44610164f9a66606c714d09b53d5f11a0c"
+          },
+          "stderr_sha256": "0dea6cbdd8e681c7fea40f1631a118ec1b4cb2bfea39ce2867bdaf71dfd0ece9",
+          "images": 61,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "input-control",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow1/input-control-01/result.json",
+            "bytes": 7730,
+            "sha256": "0922598df222655653428b7766607c6fd9a82d3ce96862afc7772a5eb606e75c"
+          },
+          "stderr_sha256": "23a4de2491b1ecd1b9d007ee202c0df0d392096e621fb2feb5a8600ab61e34da",
+          "images": 61,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        }
+      ]
+    },
+    {
+      "game": "gow2",
+      "runner_sha256": "97833fe5936279bb2202f1ffa68c191e3fb9200442e3f34f861b4b15d36b0db3",
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow2/3d7b633f618a7663c258ecd61cc70fc23e3811f3f6d801576af7c71480d8b23c/origin.json",
+        "bytes": 35447,
+        "sha256": "7bb9dee9944c9dc83d47e21cf27897d50583c5291b467af8d6273844522353a2"
+      },
+      "source_inputs_verified": 170,
+      "staged_files_verified": 86,
+      "seed": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/gow2/menu-load-01/final.state",
+        "bytes": 42105602,
+        "sha256": "fb643eee1aa095374f6ebf0e415c6358e332ebc53cc8d88b5fc76d6afabe4767"
+      },
+      "seed_GS": {
+        "format": 2,
+        "bytes": 4195277,
+        "saved_frame": 3000
+      },
+      "cut": {
+        "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/first-01/cut.state",
+        "bytes": 45897299,
+        "sha256": "825d68431c0b0f619e7d43f0df97958bcc6e5aa1f6e485c0ba7bb97521b9533e"
+      },
+      "cut_GS": {
+        "format": 3,
+        "bytes": 7986284,
+        "saved_frame": 3060,
+        "recent_transfers": 0,
+        "targets": [
+          {
+            "kind": "color",
+            "physical_dimensions": [
+              1024,
+              896
+            ],
+            "dirty_regions": 0,
+            "raw_bytes": 3670016,
+            "compressed_bytes": 1877117
+          },
+          {
+            "kind": "color",
+            "physical_dimensions": [
+              256,
+              256
+            ],
+            "dirty_regions": 0,
+            "raw_bytes": 262144,
+            "compressed_bytes": 156255
+          },
+          {
+            "kind": "color",
+            "physical_dimensions": [
+              128,
+              896
+            ],
+            "dirty_regions": 1,
+            "raw_bytes": 458752,
+            "compressed_bytes": 162
+          },
+          {
+            "kind": "color",
+            "physical_dimensions": [
+              1024,
+              898
+            ],
+            "dirty_regions": 0,
+            "raw_bytes": 3678208,
+            "compressed_bytes": 1756801
+          }
+        ]
+      },
+      "entire_final_snapshot": {
+        "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/continuous-01/final.state",
+        "bytes": 45808274,
+        "sha256": "f7729ca6f40842b44224ace87b60a4876d86c5e6b6e4be566f18163b67ee7c95"
+      },
+      "entire_final_snapshot_equal": true,
+      "final_EE_cycles": 15355679763,
+      "final_EE_cycles_equal": true,
+      "first_segment_images_equal": 61,
+      "postload_images": {
+        "compared": 61,
+        "byte_equal": 61,
+        "first_frame": 3061,
+        "last_frame": 3121,
+        "first_frame_equal": true,
+        "strict_all_frames_gate": "PASS"
+      },
+      "PCM": {
+        "format": "48 kHz stereo s16 before SDL transport",
+        "observed_submitted_frames_at_cut": 48064,
+        "continuous_stereo_frames": 96928,
+        "resumed_stereo_frames": 48864,
+        "complete_prefix_equal": true,
+        "complete_resumed_suffix_equal": true,
+        "resumed_PCM_sha256": "242dcfadffb75831498dd08e4d793507cf4a4dbe5ebd1acadd4a430e827a129b",
+        "continuous_WAV": {
+          "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/continuous-01/audio.wav",
+          "bytes": 387756,
+          "sha256": "5e2d50c6ece2e2a2cb33b949860c05e0ad11fe5e984c90f38fdf95417af1d213"
+        },
+        "resumed_WAV": {
+          "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/resumed-01/audio.wav",
+          "bytes": 195500,
+          "sha256": "7bc25a8abc77f6bfc2657b43f00d5dae5a8729e8dbc14a670498800e53984223"
+        }
+      },
+      "observer": {
+        "result": {
+          "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/observer/result.json",
+          "bytes": 7258,
+          "sha256": "327db0d9216113a6dbeb617234af77fbf90b2b258383a7c890767a02949e84e7"
+        },
+        "checkpoint_WAV_card_and_all_61_images_equal": true
+      },
+      "input_control": {
+        "changed_press": "3090:cross:8 -> 3090:triangle:8",
+        "changed_images": 29,
+        "first_changed_frame": 3093,
+        "snapshot_and_PCM_changed": true
+      },
+      "runs": [
+        {
+          "mode": "continuous",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/continuous-01/result.json",
+            "bytes": 13169,
+            "sha256": "6ec426c72d052e446b56f148ce8cc636888afd29dac72cc609891c9f18dbf080"
+          },
+          "stderr_sha256": "5b37ba159b7efdb595824b27afce44719d3b6dff52899eddc237b3fde1e3248e",
+          "images": 121,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "first",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/first-01/result.json",
+            "bytes": 7703,
+            "sha256": "5a7d89a45caddc3150fc8e59144b6e12e3b0fddd8a3c7d58ccd039450619aae4"
+          },
+          "stderr_sha256": "d7899ead4b9af70dfc36403a779272ce1fd5e600bfac2cc231b07523a68ef2a5",
+          "images": 61,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "resumed",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/resumed-01/result.json",
+            "bytes": 7721,
+            "sha256": "084d3069c66ce734746f3d949964eedc34a915179989e2ab22e2f82dfeeae615"
+          },
+          "stderr_sha256": "982f5b2fe614606e49fa87155b616b48b7fe4c6c9868f6f18d3e9f705740055e",
+          "images": 61,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "observed-first",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/observed-first-01/result.json",
+            "bytes": 7685,
+            "sha256": "8ff27140041a4048721caa93ac6920f748b734041f1aed04daa9b98144acf272"
+          },
+          "stderr_sha256": "ed2bdb3d11f7758afdeeb80cfb17c1a70005b1f076cde21e9ea6a23450d86ba4",
+          "images": 61,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "input-control",
+          "result": {
+            "private_file": ".work/m6-target-codec/2026-11-18/games-final/gow2/input-control-01/result.json",
+            "bytes": 7730,
+            "sha256": "f6d4de767309fd195c6a8f447565c4bfff8762dc7b5a99482e50fa68117e3795"
+          },
+          "stderr_sha256": "ec664ae9c718bf72024ff3a24242ddbecbbea9df989d2ccf9a547498ebf5dd30",
+          "images": 61,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        }
+      ]
+    }
+  ],
+  "actual_CLI": [
+    {
+      "spu2": "web-recomp",
+      "machine_snapshot_version": 12,
+      "result": {
+        "private_file": ".work/gs-native-smoke/1795043686296885000/result.json",
+        "bytes": 2145,
+        "sha256": "1a6bb05f5c74c59b3ead9d738dfc458af57ba0e5d116fee2a793bd0612a0df2f"
+      },
+      "wrapper_result": {
+        "private_file": ".work/m6-target-codec/2026-11-18/native-smoke-web-recomp-01/result.json",
+        "bytes": 150,
+        "sha256": "f97dcdbd51254021d32c51bfa9fcdc960b1718705cc75e0f4d2a89078a76ef88"
+      },
+      "scales": [
+        1,
+        2,
+        4
+      ],
+      "negative_controls": 16,
+      "same_backend_restore": true,
+      "wrong_audio_header_refused": true,
+      "ordinary_boot_identity_equal": true,
+      "ordinary_artifact_and_cards_unchanged": true,
+      "resource_and_developer_library_caches_absent_or_denied": true,
+      "failed_rebuild_preserves_previous_artifact": true
+    },
+    {
+      "spu2": "pcsx2",
+      "machine_snapshot_version": 13,
+      "result": {
+        "private_file": ".work/gs-native-smoke/1795043436093560000/result.json",
+        "bytes": 2140,
+        "sha256": "71896d093b470c407134d1d88e904c04446adfc5ffcdfa088bfd2b25ff721833"
+      },
+      "wrapper_result": {
+        "private_file": ".work/m6-target-codec/2026-11-18/native-smoke-pcsx2-01/result.json",
+        "bytes": 151,
+        "sha256": "5cf52c93c627a3571387c1b26e2007c6e9a1d184fcee02a485c52835e4534748"
+      },
+      "scales": [
+        1,
+        2,
+        4
+      ],
+      "negative_controls": 16,
+      "same_backend_restore": true,
+      "wrong_audio_header_refused": true,
+      "ordinary_boot_identity_equal": true,
+      "ordinary_artifact_and_cards_unchanged": true,
+      "resource_and_developer_library_caches_absent_or_denied": true,
+      "failed_rebuild_preserves_previous_artifact": true
+    }
+  ],
+  "protected_cards": [
+    {
+      "game": "gow1",
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged": true
+    },
+    {
+      "game": "gow2",
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged": true
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "role": "Original two-slot reference interchange baseline",
+      "unchanged": true
+    }
+  ],
+  "protected_cards_unchanged": true,
+  "private_workers": [
+    {
+      "file": "/private/tmp/ps2-c56-public-20261118.py",
+      "sha256": "fed28fc002d4cfcc073758d4022e3cc67e28a17f4089214fbb562bb832af8f60"
+    },
+    {
+      "file": "/private/tmp/ps2-c56-depth-probe-20261118.py",
+      "sha256": "2b6ae694406f3e9fc684aa3fe71064de84499251ff5ff32d9c7a5cbc2487c10f"
+    },
+    {
+      "file": "/private/tmp/ps2-c56-roundtrip-final-20261118.py",
+      "sha256": "daea98be1aacd7b9632e3337b051574e6aeda7a19fc62e236283adf4a76e6969"
+    },
+    {
+      "file": "/private/tmp/ps2-c56-roundtrip-observer-final-20261118.py",
+      "sha256": "d0ee51b18fc7fa2ef2691726115dc9339b3b7c2c68573fd6c4fa2ba1df69a3e0"
+    },
+    {
+      "file": "/private/tmp/ps2-c56-binding-control-20261118.py",
+      "sha256": "af27a346ef4b64d71933b0de3ee0a003e238fe78e433f02643d8e8f6ee1f189a"
+    },
+    {
+      "file": "/private/tmp/ps2-c56-evidence-20261118.py",
+      "sha256": "db4fbcd00bb47f2e32aa33a9dbf8168693c26cbcd00707a77f9cb4df6646229c"
+    },
+    {
+      "file": "/private/tmp/ps2-c56-evidence-final-20261118.py",
+      "sha256": "f813c54ac84dc2d97c24ba84d9149633d11fa88a35e413792b712316cabd37f2"
+    }
+  ],
+  "retained_failures": [
+    {
+      "result": ".work/m6-target-codec/2026-11-18/build-gow1-01/result.json",
+      "reason": "Test used nonexistent ClearStencil API; test-only independent Metal stencil clear added."
+    },
+    {
+      "result": ".work/m6-target-codec/2026-11-18/component-01/result.json",
+      "reason": "Probe launched with wrong cwd; original HostAllocator needs owned tmp directory. Worker corrected, product unchanged."
+    },
+    {
+      "result": ".work/m6-target-codec/2026-11-18/component-02/result.json",
+      "reason": "Restore-vs-restore raw reference lost target history; continuous original Metal reference introduced. Ten remaining envelope bytes isolated, not normalized."
+    },
+    {
+      "result": ".work/m6-target-codec/2026-11-18/component-debug-01/result.json",
+      "reason": "Private diagnostic retained two idle-GIF raw differences plus checksum. Expanded state retention fixes the actual source of lost bytes."
+    },
+    {
+      "result": ".work/m6-target-codec/2026-11-18/component-checks-build-02/result.json",
+      "reason": "Compile-time enum spelling in test/cursor validation corrected to pinned packed-register names."
+    },
+    {
+      "result": ".work/m6-target-codec/2026-11-18/component-wgpu-aot-01/result.json",
+      "reason": "Exit2 incomplete: passed the embedded-wgpu shader directory to the direct Metal oracle; unchanged binary passes with pinned Metal library resources."
+    }
+  ],
+  "limits": [
+    "Finite same-runtime consistency only; independent console EE/FPU/physics/AI/timing, campaign and broader save interoperability remain open.",
+    "GS1/2 load with absent GPU history and known image limits; GS3 adds no interlace-history or partial-vertex acceptance. Pinned raw Freeze is not an arbitrary hostile-state contract.",
+    "Typed data/compression/binding checks precede Defrost; later GPU memory exhaustion may fail after frontend mutation.",
+    "Native component oracle is continuous original GS/Metal without the new codec; real games use same-runtime continuous execution, not an independent PS2 image/timing oracle.",
+    "PCM is before SDL transport; physical listening, AV sync, focus/minimize/fullscreen and sustained 1x/2x/3x/4x/4K measurements remain separate.",
+    "C55 distribution artifact is unchanged; C56 package qualification, trusted Apple signing/notarization and actual Linux/Windows builds/runs are not accepted by this evidence."
+  ],
+  "regression": {
+    "GS_wgpu": {
+      "result": {
+        "private_file": ".work/m6-target-codec/2026-11-18/component-wgpu-aot-02/result.json",
+        "bytes": 150,
+        "sha256": "8dac22d713d6f8ef0d942061ec0c9250ffef3216cfc5762f7d2ecae19fad46ef"
+      },
+      "stdout": {
+        "private_file": ".work/m6-target-codec/2026-11-18/component-wgpu-aot-02/run.stdout",
+        "bytes": 461414,
+        "sha256": "67592c74e0c9f513f9a10e84a3d76cbe70344a35b7d2346fc5023171e0bdfb44"
+      },
+      "cases": 8490,
+      "checks": 871375320,
+      "failures": 0,
+      "host_errors": 0,
+      "envelope_format_retained": 2,
+      "binary_sha256": "d1233fa81e56a96a5d9f8d599fde32be2523874bbcd6a99ab3c695f7ab9ee8da",
+      "oracle_resources": "Pinned Metal shader bundle; wgpu shaders are embedded",
+      "scope": "Existing GS2 AOT seam; not wgpu game-performance acceptance"
+    },
+    "runtime_bridge": [
+      {
+        "scale": 1,
+        "result": {
+          "private_file": ".work/m6-target-codec/2026-11-18/runtime-checks-1x-01/result.json",
+          "bytes": 151,
+          "sha256": "b0da7fb643e63af2886ffe134f0305ed576c5c050fe4dfec98ca09fdb8e69cad"
+        },
+        "stdout": {
+          "private_file": ".work/m6-target-codec/2026-11-18/runtime-checks-1x-01/run.stdout",
+          "bytes": 980,
+          "sha256": "351eb5b0dbacafbf597c077122985fad69f7bacee63151998566c038d9cd6829"
+        },
+        "cases": 21
+      },
+      {
+        "scale": 2,
+        "result": {
+          "private_file": ".work/m6-target-codec/2026-11-18/runtime-checks-2x-01/result.json",
+          "bytes": 152,
+          "sha256": "6547e1851fb2042fdbda62a38e4ac6ed87ff9236e655723dc55a3bef3a539958"
+        },
+        "stdout": {
+          "private_file": ".work/m6-target-codec/2026-11-18/runtime-checks-2x-01/run.stdout",
+          "bytes": 980,
+          "sha256": "351eb5b0dbacafbf597c077122985fad69f7bacee63151998566c038d9cd6829"
+        },
+        "cases": 21
+      },
+      {
+        "scale": 4,
+        "result": {
+          "private_file": ".work/m6-target-codec/2026-11-18/runtime-checks-4x-01/result.json",
+          "bytes": 152,
+          "sha256": "71b512cd3d8854f0a0465491b519ffedd34db728f349e2a841815c3537c7320b"
+        },
+        "stdout": {
+          "private_file": ".work/m6-target-codec/2026-11-18/runtime-checks-4x-01/run.stdout",
+          "bytes": 980,
+          "sha256": "351eb5b0dbacafbf597c077122985fad69f7bacee63151998566c038d9cd6829"
+        },
+        "cases": 21
+      }
+    ],
+    "normal_check": {
+      "result": {
+        "private_file": ".work/m6-target-codec/2026-11-18/check-01/result.json",
+        "bytes": 151,
+        "sha256": "64555b27e3e07d94f7e0164fa6ac0ed58eb9a67ee845a8e5912986dbbd11d0b5"
+      },
+      "stdout": {
+        "private_file": ".work/m6-target-codec/2026-11-18/check-01/run.stdout",
+        "bytes": 3890,
+        "sha256": "20ebac0aef143e3ee730b8b21e92480dda9b270072029409b13720d6b0a64212"
+      },
+      "stderr": {
+        "private_file": ".work/m6-target-codec/2026-11-18/check-01/run.stderr",
+        "bytes": 12079,
+        "sha256": "a06e5abfd0fa9506b32441fc7103781cc9b3912fbbf5697bcf1ffc6f4e12545b"
+      },
+      "rust_tests": 39,
+      "python_tests": 76,
+      "fmt_clippy_build": "PASS"
+    }
+  }
+}

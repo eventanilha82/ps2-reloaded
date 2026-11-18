@@ -2,6 +2,7 @@
 #include "AotSession.h"
 #ifdef PS2_RELOADED_GS_METAL
 #include "MetalDevice.h"
+#include "TargetState.h"
 #else
 #include "GSDeviceWGPU.h"
 #endif
@@ -276,7 +277,12 @@ std::vector<std::uint8_t> AotSession::save()
     validateTransferBuffer(raw);
     const auto sizes = g_texture_cache->GetTargetSizeHistory(); validateTargetSizes(sizes);
     std::vector<std::uint8_t> output(magic.begin(), magic.end());
-    put(output, 2, 4); put(output, coreVersion, 4);
+#ifdef PS2_RELOADED_GS_METAL
+    put(output, 3, 4);
+#else
+    put(output, 2, 4);
+#endif
+    put(output, coreVersion, 4);
     output.insert(output.end(), sourceRevision.begin(), sourceRevision.end());
     put(output, impl->scale, 4); put(output, impl->field, 4); put(output, impl->lastFrame, 8);
     put(output, impl->hasFrame, 4); put(output, 0, 4);
@@ -289,18 +295,26 @@ std::vector<std::uint8_t> AotSession::save()
         put(output, entry.bits, 4); put(output, std::uint32_t(entry.width), 4);
         put(output, std::uint32_t(entry.height), 4); put(output, entry.age, 4);
     }
+#ifdef PS2_RELOADED_GS_METAL
+    target_state::append(output, target_state::capture());
+#endif
+    if (output.size() > maxSnapshotBytes - checksumBytes) throw std::runtime_error("GS snapshot exceeds its bound");
     put(output, XXH3_64bits(output.data(), output.size()), 8); return output;
 }
 void AotSession::load(std::span<const std::uint8_t> snapshot)
 {
     const std::lock_guard lock(impl->mutex); impl->requireOwner();
-    if (snapshot.size() < headerBytes + checksumBytes || snapshot.size() > headerBytes + maxStateBytes + 4 + maxTargetSizes * targetSizeBytes + checksumBytes)
+    if (snapshot.size() < headerBytes + checksumBytes || snapshot.size() > maxSnapshotBytes)
         throw std::invalid_argument("GS state length is invalid");
     Input hash(snapshot.last(checksumBytes));
     if (hash.get(8) != XXH3_64bits(snapshot.data(), snapshot.size() - checksumBytes)) throw std::invalid_argument("GS state checksum mismatch");
-    Input input(snapshot); const auto tag = input.take(magic.size());
-    const auto format = input.get(4);
-    if (!std::equal(tag.begin(), tag.end(), magic.begin()) || (format != 1 && format != 2) || input.get(4) != coreVersion)
+    Input input(snapshot); const auto tag = input.take(magic.size()); const auto format = input.get(4);
+#ifdef PS2_RELOADED_GS_METAL
+    constexpr unsigned maxFormat = 3;
+#else
+    constexpr unsigned maxFormat = 2;
+#endif
+    if (!std::equal(tag.begin(), tag.end(), magic.begin()) || format < 1 || format > maxFormat || input.get(4) != coreVersion)
         throw std::invalid_argument("State from another GS backend or version");
     const auto revision = input.take(sourceRevision.size());
     if (!std::equal(revision.begin(), revision.end(), sourceRevision.begin()) || input.get(4) != impl->scale)
@@ -309,12 +323,18 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
     if (field > 1 || hasFrame > 1 || flags) throw std::invalid_argument("GS state fields are invalid");
     const Statistics counts{input.get(8), input.get(8), input.get(8)};
     std::array<std::uint64_t, 19> registers{}; for (auto& value : registers) value = input.get(8);
-    const auto size = input.get(4); const auto raw = input.take(size);
-    TargetSizeHistory sizes;
-    if (format == 2) {
+    const auto size = input.get(4); freezeData expected{};
+    if (size < 4 || size > maxStateBytes || g_gs_renderer->Freeze(&expected, true) != 0 || size != std::uint64_t(expected.size))
+        throw std::invalid_argument("GS frontend state length mismatch");
+    const auto raw = input.take(size); Input version(raw);
+    if (version.get(4) != coreVersion) throw std::invalid_argument("GS frontend state version mismatch");
+    validateTransferBuffer(raw);
+    TargetSizeHistory sizes; std::size_t end = headerBytes + size;
+    if (format >= 2) {
         const auto count = input.get(4);
-        if (count > maxTargetSizes || snapshot.size() != headerBytes + size + 4 + count * targetSizeBytes + checksumBytes)
-            throw std::invalid_argument("GS target-size history length mismatch");
+        if (count > maxTargetSizes) throw std::invalid_argument("GS target-size history count mismatch");
+        end += 4 + count * targetSizeBytes;
+        if (end > snapshot.size() - checksumBytes) throw std::invalid_argument("GS target-size history length mismatch");
         sizes.reserve(count);
         for (std::uint64_t i = 0; i < count; ++i) {
             GSTextureCache::TargetHeightElem entry{}; entry.bits = std::uint32_t(input.get(4));
@@ -324,18 +344,23 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
         }
         validateTargetSizes(sizes);
     }
-    freezeData expected{};
-    if (size < 4 || (format == 1 && snapshot.size() != headerBytes + size + checksumBytes) ||
-        g_gs_renderer->Freeze(&expected, true) != 0 || size != std::uint64_t(expected.size))
-        throw std::invalid_argument("GS frontend state length mismatch");
-    Input version(raw); if (version.get(4) != coreVersion) throw std::invalid_argument("GS frontend state version mismatch");
-    validateTransferBuffer(raw);
-    // All identity, size and corruption checks above precede any state mutation.
-    std::vector<std::uint8_t> storage(raw.begin(), raw.end());
-    freezeData state{int(storage.size()), storage.data()};
+#ifdef PS2_RELOADED_GS_METAL
+    target_state::State targets;
+    if (format == 3) {
+        targets = target_state::decode(snapshot.subspan(end, snapshot.size() - checksumBytes - end));
+        target_state::validate_paths(targets, raw);
+    }
+    else
+#endif
+    if (end + checksumBytes != snapshot.size()) throw std::invalid_argument("GS state has trailing data");
+    // All codec, metadata, compressed lengths and pixel checks precede mutation.
+    std::vector<std::uint8_t> storage(raw.begin(), raw.end()); freezeData state{int(storage.size()), storage.data()};
     impl->wait(); impl->copyRegisters(registers); g_gs_device->ClearCurrent();
     if (g_gs_renderer->Defrost(&state) != 0) throw std::runtime_error("GS frontend Defrost failed");
     g_texture_cache->SetTargetSizeHistory(sizes);
+#ifdef PS2_RELOADED_GS_METAL
+    if (format == 3) target_state::restore(targets);
+#endif
     impl->deviceWait(); impl->field = std::uint32_t(field); impl->lastFrame = lastFrame; impl->hasFrame = hasFrame != 0;
     impl->counts = counts; g_perfmon.Reset(); impl->priorPrimitives = 0;
 }

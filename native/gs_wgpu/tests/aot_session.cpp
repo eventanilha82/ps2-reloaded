@@ -25,6 +25,9 @@
 #include <stdexcept>
 #include <thread>
 #ifdef PS2_RELOADED_GS_METAL
+#include "gs_wgpu/TargetState.h"
+#include "gs_wgpu/MetalDevice.h"
+void snapshot_test_clear_stencil(GSTexture& texture, std::uint8_t value);
 #include <CoreFoundation/CFRunLoop.h>
 #endif
 
@@ -174,7 +177,7 @@ template<class Backend> std::vector<u32> read(Backend& backend, unsigned path) {
 }
 #include "rta_clear.inc"
 struct Result { std::vector<u32> fifo, display; u32 width = 0, height = 0; };
-template<class Backend> Result scenario(Backend& backend, unsigned path) {
+template<class Backend> Result scenario(Backend& backend, unsigned path, bool restore = true) {
     constexpr u32 seed = 0x806020a0, suffix = 0x80a040d0, mutation = 0x8040a020;
     std::vector<u32> pattern(64 * 64); for (unsigned i = 0; i < pattern.size(); ++i) pattern[i] = 0x80000000 | (i * 73 & 0xffffff);
     upload(backend, path, pattern); equal("session_upload_FIFO_own_pattern", read(backend, path), pattern);
@@ -201,9 +204,12 @@ template<class Backend> Result scenario(Backend& backend, unsigned path) {
     backend.frame(frame);
     const auto last = draw(suffix, 31); backend.send(path, std::span(last).first(6));
     const auto saved = backend.save();
-    backend.reset(); backend.send(path, draw(mutation));
-    equal("session_mutation_is_visible", read(backend, path), std::vector<u32>(64 * 64, mutation));
-    backend.load(saved); backend.send(path, std::span(last).subspan(6)); frame.number = 2; backend.frame(frame);
+    if (restore) {
+        backend.reset(); backend.send(path, draw(mutation));
+        equal("session_mutation_is_visible", read(backend, path), std::vector<u32>(64 * 64, mutation));
+        backend.load(saved);
+    }
+    backend.send(path, std::span(last).subspan(6)); frame.number = 2; backend.frame(frame);
     auto expected = std::vector<u32>(64 * 64, seed);
     for (unsigned y = 0; y < 64; ++y) for (unsigned x = 0; x < 32; ++x) expected[y * 64 + x] = suffix;
     Result result; result.fifo = read(backend, path); equal("session_Freeze_Defrost_partial_GIF_and_VRAM", result.fifo, expected);
@@ -214,6 +220,9 @@ void rehash(std::vector<u8>& state) {
     for (unsigned i = 0; i < 8; ++i) state[state.size() - 8 + i] = u8(value >> (8 * i));
 }
 #include "target_history.inc"
+#ifdef PS2_RELOADED_GS_METAL
+#include "target_pixels.inc"
+#endif
 void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qwords) {
     std::vector<u32> first(64 * 64), second(64 * 64);
     for (unsigned i = 0; i < first.size(); ++i) { first[i] = 0x80001000 + i; second[i] = 0x80a00000 + i; }
@@ -232,9 +241,15 @@ void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qword
     if (g_gs_renderer->Freeze(&raw, false)) throw std::runtime_error("Own FIFO characterization Freeze failed");
     auto imported = complete;
     const size_t history_at = 260 + payload.size();
+    const auto end_history = history_at + 4 + history_word(imported, history_at) * 16;
+#ifdef PS2_RELOADED_GS_METAL
+    require(history_word(imported, 256) == payload.size() && history_word(imported, 8) == 3 &&
+        imported.size() >= end_history + 160 + 8, "session_FIFO_payload_matches_pinned_container");
+    (void)gswgpu::target_state::decode(std::span<const u8>(imported).subspan(end_history, imported.size() - end_history - 8));
+#else
     require(history_word(imported, 256) == payload.size() && history_word(imported, 8) == 2 &&
-        imported.size() == history_at + 4 + history_word(imported, history_at) * 16 + 8,
-        "session_FIFO_payload_matches_pinned_container");
+        imported.size() == end_history + 8, "session_FIFO_payload_matches_pinned_container");
+#endif
     std::copy(payload.begin(), payload.end(), imported.begin() + 260); rehash(imported);
     bool save_refused = false, load_refused = false; std::vector<u8> unsafe;
     try { unsafe = subject.save(); } catch (const std::logic_error& error) { save_refused = std::string_view(error.what()).find("pending FIFO") != std::string_view::npos; }
@@ -289,7 +304,7 @@ void concurrent_constructors(gswgpu::Context* context) {
 }
 void state_rejections(Subject& subject) {
     const auto stable = subject.save(); std::vector<std::vector<u8>> invalid;
-    for (auto [offset, value] : {std::pair{0u, 0xffu}, {8u, 2u}, {12u, 10u}, {16u, 0xffu},
+    for (auto [offset, value] : {std::pair{0u, 0xffu}, {8u, 0x80u}, {12u, 10u}, {16u, 0xffu},
              {56u, 8u}, {60u, 2u}, {72u, 2u}, {76u, 1u}, {256u, 0u}, {260u, 10u}}) {
         auto bad = stable; bad[offset] ^= u8(value ? value : 1); rehash(bad); invalid.push_back(std::move(bad));
     }
@@ -340,11 +355,25 @@ int main(int argc, char** argv) {
                 subject.session.close(); require(!g_gs_device && !g_gs_renderer, "session_close_releases_GS_globals");
             }
             {
-                UI ui; Metal oracle(scale); reference = scenario(oracle, path);
+                UI ui; Metal oracle(scale);
+#ifdef PS2_RELOADED_GS_METAL
+                reference = scenario(oracle, path, false); // Continuous original GS, no shared target codec.
+#else
+                reference = scenario(oracle, path);
+#endif
             }
             equal("session_wrapper_vs_direct_Metal_FIFO", candidate.fifo, reference.fifo);
             require(candidate.width == reference.width && candidate.height == reference.height, "session_wrapper_vs_Metal_dimensions");
+#ifdef PS2_RELOADED_GS_METAL
+            equal("session_restored_wrapper_vs_continuous_Metal_display", candidate.display, reference.display);
+            {
+                UI ui; Metal raw_oracle(scale); const auto raw_restore = scenario(raw_oracle, path);
+                equal("session_raw_Freeze_keeps_native_FIFO", raw_restore.fifo, reference.fifo);
+                require(raw_restore.display != reference.display, "session_raw_Freeze_pixel_history_omission_is_visible");
+            }
+#else
             equal("session_wrapper_vs_direct_Metal_display", candidate.display, reference.display);
+#endif
             require(host_errors == 0, "session_no_host_errors");
         }
         for (unsigned scale : {1u, 2u, 4u}) {
@@ -357,6 +386,9 @@ int main(int argc, char** argv) {
             }
         }
         { UI ui; Subject subject(context, 1); target_history_checks(subject); }
+#ifdef PS2_RELOADED_GS_METAL
+        target_pixels_checks();
+#endif
         concurrent_constructors(context); release_gs_host_memory();
         std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);
         std::puts("EXPLICIT_STOP: GS AOT session fixture completed; no guest CPU started"); return failures || host_errors ? 1 : 0;

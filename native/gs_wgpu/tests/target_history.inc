@@ -49,6 +49,11 @@ void target_history_draw_checks(Subject& subject) {
     equal("history_draw_reversal_restores_dimensions", draw_targets(), expected);
 }
 void target_history_checks(Subject& subject) {
+#ifdef PS2_RELOADED_GS_METAL
+    constexpr unsigned current_format = 3;
+#else
+    constexpr unsigned current_format = 2;
+#endif
     subject.reset(); std::vector<u32> pixels(4096);
     for (unsigned i = 0; i < pixels.size(); ++i) pixels[i] = 0x80000000u | (i * 119 & 0xffffff);
     upload(subject, 3, pixels);
@@ -59,7 +64,7 @@ void target_history_checks(Subject& subject) {
     }
     g_texture_cache->SetTargetSizeHistory(history); const auto words = history_words();
     const auto saved = subject.save(); equal("history_save_does_not_change_MRU_or_age", history_words(), words);
-    require(history_word(saved, 8) == 2, "history_state_writes_format2");
+    require(history_word(saved, 8) == current_format, "history_state_writes_current_format");
     subject.reset(); subject.load(saved);
     equal("history_restore_preserves_keys_dimensions_MRU_age", history_words(), words);
     equal("history_snapshot_roundtrip", subject.save(), saved);
@@ -90,6 +95,6 @@ void target_history_checks(Subject& subject) {
     auto legacy = saved; history_word(legacy, 8, 1); legacy.erase(legacy.begin() + tail, legacy.end() - 8); rehash(legacy);
     subject.load(legacy); require(g_texture_cache->GetTargetSizeHistory().empty(), "history_legacy_format1_has_no_inferred_hints");
     equal("history_legacy_format1_native_pixels", read(subject, 3), pixels);
-    require(history_word(subject.save(), 8) == 2, "history_legacy_upgrade_writes_format2");
+    require(history_word(subject.save(), 8) == current_format, "history_legacy_upgrade_writes_current_format");
     target_history_draw_checks(subject);
 }

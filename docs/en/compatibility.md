@@ -74,24 +74,21 @@ AOT. The 2× replays preserve the same 57 captures and GS commands. This checks
 the build and sampled integration; it adds no FPS/audio, restore or platform
 acceptance. [Build and limits](../evidence/gs-wgpu-aot-build.json).
 
-C43 corrects optimized-clear alpha in the experimental GS. The alpha domain
-and own 1× history are checked; histories in 2×/4× retain strict failures.
-[Clear evidence](../evidence/gs-rta-clear.json).
+C43 corrects clear-alpha quantization; C44 retains native dimensions, MRU
+and age. The GS2 envelope omits physical target pixels. Upscaled histories
+and the first post-load frame retain differences, including the original
+Metal control. These limits still apply to GS/wgpu and legacy files; they
+do not describe the new GS/Metal GS3 envelope.
+[C43](../evidence/gs-rta-clear.json) · [C44](../evidence/gs-target-history.json) ·
+[Original control](../evidence/gs-state-reference.json).
 
-C44 retains native target-size history in new experimental snapshots. In the
-GoW I 1× replay from 2200 to 3000, all 107 post-load sampled images and the final
-GS state equal continuous execution. GoW II 1× from 2000 to 2700 retains equal
-final GS state; 105 of 106 captures match, with 519 pixels differing by at most 1
-in the first resumed frame. Old snapshots remain readable with their prior
-limitations. General state, upscaled history and window/FPS/audio acceptance
-remain open. [C44](../evidence/gs-target-history.json).
-
-The original Metal control inside the AOT session reproduces the first-frame
-GoW II difference at 1× and 2×. At 2×, four of five sampled post-load images
-equal each device's continuous execution; the first frame differs substantially.
-This characterizes a shared cache-reconstruction limitation in the segment,
-without accepting upscaled restore or the PCSX2 application.
-[Reference and interventions](../evidence/gs-state-reference.json).
+C56 adds color, depth/stencil, cache, epochs, transfers and GIF in GS/Metal
+GS3. In both games' 2× intervals, all 61 post-load images, entire final
+snapshot, cycles and PCM match continuous execution. The first frame is
+included; the input control changes 28/29 images. These are finite intervals
+on the same runtime, without campaign, independent timing, listening,
+window or sustained-FPS acceptance.
+[C56 evidence](../evidence/gs-metal-target-state.json).
 
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match

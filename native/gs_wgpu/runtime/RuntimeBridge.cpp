@@ -156,7 +156,7 @@ void state(ps2::state::Stream& stream) {
     auto payload = stream.saving() ? r.session->save() : std::vector<std::uint8_t>{};
     std::uint32_t size = payload.size(); auto last_frame = r.last_frame;
     stream.pod(size); stream.pod(last_frame);
-    if (size < 268 || size > (16u << 20) + 268) throw std::runtime_error("GS AOT state section length is invalid");
+    if (size < 268 || size > gswgpu::AotSession::maxSnapshotBytes) throw std::runtime_error("GS AOT state section length is invalid");
     if (stream.loading()) payload.resize(size);
     stream.bytes(payload.data(), payload.size());
     if (stream.loading()) { r.session->load(payload); r.last_frame = last_frame; }

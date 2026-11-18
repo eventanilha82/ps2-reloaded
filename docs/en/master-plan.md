@@ -96,12 +96,17 @@ and full campaigns explicit.
 - [ ] Promote the accepted backend into the default CLI build/run flow with
   origin, cache and state verification; preserve previous runners until acceptance.
 - [ ] Extend scene/effect fidelity, feedback, alpha/PCRTC and state rebuilds.
-  Upscaled history and both GoWs' first resumed frame remain open.
-  [State limits](../evidence/gs-state-reference.json).
+  C56 closes the measured 2× intervals; interlacing, partial vertices and
+  extended scenes remain open. [State limits](../evidence/gs-metal-target-state.json).
 - [x] Isolate color-history loss at 2×: a private counterfactual restores both
   games' first frame and 96 own histories at 1×/2×/4×; a subpixel control
-  retains binary/state/metadata and breaks equality again. Product codec,
-  depth and general acceptance remain open. [Proof and limits](../evidence/gs-target-pixels.json).
+  retains binary/state/metadata and breaks equality again.
+  [Proof and limits](../evidence/gs-target-pixels.json).
+- [x] Integrate typed GS3 state in GS/Metal: color, depth/stencil, metadata,
+  epochs, transfers and GIF; bounds/refusals before Defrost. Fresh processes
+  retain all 61 post-load images, entire final state and PCM in both games.
+  Own 1×/2×/4× histories and >16 MiB capacity checked; general fidelity and
+  interactive acceptance remain open. [C56](../evidence/gs-metal-target-state.json).
 - [x] Expose original GS/Metal command timing without new GPU waits;
   own 1×/2×/4× controls and both-game replays preserved.
   [Metric and limits](../evidence/gs-metal-timing.json).
@@ -117,9 +122,9 @@ and full campaigns explicit.
   [Scope](../evidence/spu2-runtime-bridge.json).
 - [x] Rust/CLI/CMake SPU2 selection: opt-in candidate, cache/receipt/log
   identity and separate v12/v13 snapshots. Own-program CLI, an older receipt
-  and both-game loads checked. The v13 replays retain the entire final state
-  and PCM; the first 2× image still differs. The updated package is locally
-  qualified; default adoption and listening/AV sync retain acceptance criteria.
+  and both-game loads checked. The C56 v13/GS3 replays retain all 61 post-load
+  frames, entire final state and PCM per game. The C55 package remains
+  separately qualified; default adoption and listening/AV sync retain their criteria.
   [C54 build](../evidence/spu2-build-selection.json) · [Replays](../evidence/spu2-game-state-roundtrip.json).
 - [x] Candidate PCM finalization before EOF: 64 own sample counts, every
   residue modulo 32, WAV and the existing transport against original PCM.

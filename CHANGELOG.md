@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- **Estado GS/Metal (C56):** envelope GS3 conserva pixels ampliados de cor,
+  profundidade/stencil, metadados, épocas, transferências e cursores GIF.
+  GS1/2 continuam legíveis; estado da máquina v12/v13 e cards preservados.
+  Replays finitos dos dois GoWs mantêm todos os frames pós-load, estado final
+  inteiro e PCM; entrelaçamento, cenas prolongadas e aceite interativo abertos.
+
 - **Verificação de instalação:** `--verify-installed` confere o payload
   declarado após o bootstrap, sem percorrer builds/saves. O modo de extração
   intacta continua estrito; metadados e diretórios ligados são recusados.

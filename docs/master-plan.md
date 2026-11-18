@@ -97,13 +97,19 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [ ] Promover o backend aceito ao fluxo padrão de build/run da CLI, com
   origem, cache e estado verificados; preservar os runners anteriores até o aceite.
 - [ ] Ampliar fidelidade de cenas/efeitos, feedback, alpha/PCRTC e reconstrução
-  de estado. Histórico ampliado e primeiro frame dos dois GoWs continuam abertos.
-  [Limites de estado](evidence/gs-state-reference.json).
+  de estado. C56 fecha os intervalos 2× medidos; entrelaçamento, vértices
+  parciais e cenas prolongadas continuam abertos.
+  [Limites de estado](evidence/gs-metal-target-state.json).
 - [x] Isolar a perda de histórico de cor em 2×: contrafactual privado recupera
   o primeiro frame dos dois jogos e 96 históricos próprios em 1×/2×/4×;
   controle de subpixels mantém binário/estado/metadados e volta a falhar.
-  Codec de produto, profundidade e aceite geral continuam abertos.
   [Prova e limites](evidence/gs-target-pixels.json).
+- [x] Integrar estado GS3 tipado no GS/Metal: cor, profundidade/stencil,
+  metadados, épocas, transferências e GIF; limites e recusas antes de Defrost.
+  Ambos os jogos preservam 61/61 imagens pós-load, estado final inteiro e PCM
+  em processos novos. Históricos próprios 1×/2×/4× e capacidade >16 MiB
+  conferidos; não encerra fidelidade geral ou aceite interativo.
+  [C56](evidence/gs-metal-target-state.json).
 - [x] Expor o tempo de comandos do GS/Metal pela API original, sem novas
   esperas GPU; controles próprios 1×/2×/4× e replays dos dois jogos preservados.
   [Métrica e limites](evidence/gs-metal-timing.json).
@@ -120,8 +126,8 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [x] Seleção SPU2 no Rust/CLI/CMake: candidata opt-in, identidade de cache,
   receipt e log; snapshots v12/v13 separados. CLI com programa próprio,
   compatibilidade de receipt antigo e loads dos dois jogos conferidos.
-  Replays v13 conservam estado final inteiro e PCM; o primeiro frame 2×
-  continua divergente. Pacote atualizado qualificado localmente; padrão e
+  Replays v13/GS3 C56 conservam todos os 61 frames pós-load, estado final
+  inteiro e PCM por jogo. O pacote C55 permanece qualificado separadamente; padrão e
   escuta/AV sync mantêm aceite próprio.
   [Build C54](evidence/spu2-build-selection.json) · [Replays](evidence/spu2-game-state-roundtrip.json).
 - [x] Finalização PCM da candidata antes do EOF: 64 contagens próprias,

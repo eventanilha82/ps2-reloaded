@@ -48,11 +48,15 @@ public:
     Statistics statistics() const;
 
     // Same-scale, pinned-frontend states. Validation precedes Defrost/mutation.
-    // Format 2 includes native target-size history, MRU order and age; format 1
-    // remains readable without that history. GPU pixels/interlace history and
-    // pending primitive vertices are not included. Exact mid-primitive continuation
-    // is not guaranteed; the fixture resumes GIF AD before its vertices.
-    // Pending cached FIFO reads are refused because v9 omits their buffer.
+    // Metal format 3 retains ordered targets, metadata, RGBA8 and raw f32/stencil
+    // planes. Formats 1/2 remain readable with their missing-history limits.
+    // Interlace history and pending primitive vertices are not included; cached
+    // FIFO reads omitted by Freeze v9 remain explicitly refused.
+#ifdef PS2_RELOADED_GS_METAL
+    static constexpr std::size_t maxSnapshotBytes = 576u << 20;
+#else
+    static constexpr std::size_t maxSnapshotBytes = (18u << 20);
+#endif
     std::vector<std::uint8_t> save();
     void load(std::span<const std::uint8_t> snapshot);
 

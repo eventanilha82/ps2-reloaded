@@ -598,3 +598,24 @@ anterior recebe BOOT.ELF no GS e o nome correto no boot normal. A regressão
 verifica os dois caminhos pela CLI e preserva o gate de snapshots v12/v13.
 O pacote atualizado, os jogos e o estado completo mantêm critérios próprios.
 [Evidência e limites](evidence/native-gs-boot-identity.json).
+
+## C56 — Estado físico dos targets GS/Metal
+
+Destino: ponte GS/AOT própria de PS2 Reloaded; rascunho local, sem envio.
+O Freeze v9 conserva VRAM nativa e omite os targets com amostras ampliadas;
+Defrost/Reset limpa esses targets do cache. O envelope GS3 transporta cor RGBA8, planos f32/u8 de Z/stencil,
+metadados, ordem, épocas, transferências e os quatro caminhos GIF expandidos.
+Criação e política de cache continuam no frontend original; cópias Metal
+preservam os bits dos planos. O getter de inventário é somente leitura na
+árvore ativa auditada; nenhum arquivo original é reescrito.
+
+A ponte valida geometria, formatos, limites, Zstd e vínculo GIF/Freeze antes
+da mutação. GS1/2 são lidos sem inventar histórico; GS/wgpu conserva GS2 e
+máquina/áudio conserva v12/v13. Não há regra por jogo ou espera por frame.
+O gate nativo inclui continuação Metal original, passe parcial, 96 históricos,
+recusas rehashed e envelope real >16 MiB; omitir apenas o binding GIF faz
+falhar os quatro controles. Dois replays 2× conservam 61/61 imagens pós-load,
+estado final inteiro e PCM. Interlace, vértices parciais, cenas prolongadas,
+AV sync e aceite interativo permanecem abertos.
+[Contrato](rendering.md#estado-físico-dos-targets-gsmetal) ·
+[Evidência](evidence/gs-metal-target-state.json).
