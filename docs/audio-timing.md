@@ -153,6 +153,15 @@ aceitos pelo contrato antigo. Isso não promove a candidata ao padrão nem
 homologa escuta, AV sync ou desempenho.
 [Build, controles e limites](evidence/spu2-build-selection.json).
 
+Nos replays v13 de GoW I e II, o estado final inteiro e o PCM pós-load
+coincidem com a execução contínua. O checkpoint conserva 15 frames estéreo
+pendentes; a comparação usa a fronteira de envio observada, sem buscar
+alinhamento. Todos os 61 frames retomados são comparados: o primeiro difere
+em 2× nos dois jogos, e os 60 seguintes coincidem. Portanto, o gate visual
+integral continua reprovado. É consistência finita do mesmo runtime, sem
+aceite independente de precisão PS2, escuta ou AV sync.
+[Replays, controles de input e limites](evidence/spu2-game-state-roundtrip.json).
+
 ## UI e consumidor GS
 
 SDL/AppKit permanecem na thread principal. Um consumidor do runtime existente

@@ -1,0 +1,383 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "native_SPU2_snapshot_and_PCM_consistency": "PASS in the two finite game intervals",
+    "GS_all_postload_images": "FAIL: first resumed image differs at 2x in each title",
+    "full_game_snapshot_acceptance": false
+  },
+  "product": {
+    "source_commit": "b46633e",
+    "graphics": "PCSX2 GS/Metal with PS2 Web EE/VU AOT and existing SDL host",
+    "audio": "pcsx2 opt-in, compiled by actual Rust/CMake builder",
+    "snapshot_version": 13,
+    "product_code_or_default_changed": false
+  },
+  "protocol": {
+    "seed_frame": 3000,
+    "checkpoint_frame": 3060,
+    "final_snapshot_frame": 3120,
+    "stop_frame": 3121,
+    "internal_scale": 2,
+    "captured_dimensions": [
+      1024,
+      896
+    ],
+    "frame_every": 1,
+    "presses": [
+      "3010:square:8",
+      "3030:triangle:8",
+      "3070:square:8",
+      "3090:cross:8"
+    ],
+    "execution": "fresh owned headless processes; private cards, SDL dummy, frame cap and 90-second deadline",
+    "comparison": "Every final snapshot byte and every post-cut frame; complete PCM suffix at the observed producer boundary. No pixel/byte normalization, tolerance, temporal alignment search or discarded first frame.",
+    "PCM_boundary": "A private RuntimeBridge copy only logs recording.size()/2 at state entry. Its checkpoint, WAV, card and all 61 images equal the ordinary runner. The observed 48064-frame submission count determines the continuous suffix before comparison; pending DSP PCM is included.",
+    "component_header_inspection": "Finite diagnostic locates the unique spunat tag and validates runtime1/component2 length/magic before reading pending PCM count. It is not a general snapshot parser.",
+    "public_or_independent_game_oracle": false,
+    "visible_window_or_physical_audio": false
+  },
+  "games": [
+    {
+      "game": "gow1",
+      "runner_sha256": "20d9168bfdddf2e3360a764d39dca818f36a9b4ddedb8be14f3287cc07dfe430",
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow1/6e46afbec2cf368aa7d9d0344b012303e180de0a669de06a0fd4c6126ada65ab/origin.json",
+        "bytes": 35391,
+        "sha256": "e64c15b8802d2df962cdedfb550b32091abcc91e8ceec2b0a0e3a4d1922cbad7"
+      },
+      "source_inputs_verified": 170,
+      "staged_files_verified": 86,
+      "seed": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/gow1/menu-load-01/final.state",
+        "bytes": 42105648,
+        "sha256": "19b492708d5a99766cd7375cac87f01528dcfc4cd1a595c3afb499abbe384865"
+      },
+      "cut": {
+        "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow1/first-01/cut.state",
+        "bytes": 42106062,
+        "sha256": "0cec268c3a28868654eabac7a2ff1e29be518bb97ea74407e7a52d85425be5ec"
+      },
+      "final_snapshot": {
+        "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow1/continuous-01/final.state",
+        "bytes": 42105855,
+        "sha256": "e6d7c28d21f1ab5d279f511c20315d8dfa070e7425d63fc36adf155e7ceb1246"
+      },
+      "complete_final_snapshot_equal": true,
+      "final_EE_cycles": 15355679762,
+      "final_EE_cycles_equal": true,
+      "first_segment_images_equal": 61,
+      "postload_images": {
+        "compared": 61,
+        "byte_equal": 60,
+        "strict_all_frames_gate": "FAIL",
+        "differences": [
+          {
+            "frame": 3061,
+            "dimensions": [
+              1024,
+              896
+            ],
+            "different_pixels": 736579,
+            "max_channel_delta": 115,
+            "continuous_sha256": "0d65ce4e74e4c5a2d047dc84335d66e4135a90b784c5482fc79229783c4fcfa6",
+            "resumed_sha256": "9677dd0611ac429657bddc723bbfe702d0b23372d3f33b6cefe8da808502ec6f"
+          }
+        ]
+      },
+      "PCM": {
+        "format": "48 kHz, stereo signed 16-bit, before SDL transport",
+        "seed_pending_stereo_frames": 31,
+        "cut_pending_stereo_frames": 15,
+        "observed_submitted_frames_at_cut": 48064,
+        "continuous_stereo_frames": 96928,
+        "first_segment_stereo_frames_through_3061": 48880,
+        "resumed_stereo_frames_through_3121": 48864,
+        "entire_continuous_prefix_before_cut_equal": true,
+        "entire_resumed_suffix_equal": true,
+        "resumed_PCM_sha256": "49470ee948bc1bc7a50ce4d3abd2ee22ee088c6347ef57d9c217988d79b787a3",
+        "continuous_WAV": {
+          "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow1/continuous-01/audio.wav",
+          "bytes": 387756,
+          "sha256": "8bd90267a128f948d7cf25266824c691ff5e7f5e3bc7e2ba5fe9a127d0389a6d"
+        },
+        "resumed_WAV": {
+          "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow1/resumed-01/audio.wav",
+          "bytes": 195500,
+          "sha256": "f8983fa81206f1b38d174dd109ae9daf5aa0e6f89399e7b55a10f551eb3c77b7"
+        }
+      },
+      "observer": {
+        "private_result": ".work/m6-spu2-roundtrip/2026-11-18/gow1/observer/result.json",
+        "result_sha256": "0e55d4705499ee502b5564bd37b4b4e703864e61c7e6d10dc78e22707790a60f",
+        "binary_sha256": "e150648a3fb1f2ae7e80c736c2b3db2b7c02fbb87f9daa26aa6ee729750e518f",
+        "checkpoint_WAV_card_and_all_images_identical_to_unmodified": true
+      },
+      "input_control": {
+        "changed_press": "3090:cross:8 -> 3090:triangle:8",
+        "final_snapshot_changed": true,
+        "PCM_changed": true,
+        "changed_images": 28,
+        "first_changed_frame": 3094
+      },
+      "runs": [
+        {
+          "mode": "continuous",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow1/continuous-01/result.json",
+            "bytes": 13178,
+            "sha256": "1652576f663bf2d8b0366089058761411987425b28bcc2e60a128453934f7638"
+          },
+          "stderr_sha256": "7182584ca5651a3f14d30ffcef446c060fa747208dda7bba122126528090f746",
+          "captured_images": 121,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "first",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow1/first-01/result.json",
+            "bytes": 7712,
+            "sha256": "3696c2b6fa50c2fc475b1809edaca9a9031feda043e1055b6f700ce43b64b126"
+          },
+          "stderr_sha256": "9b3d62dbe2d957f46074df750613ba7e4c8a66d87cb5a6efd7a05d819436ef37",
+          "captured_images": 61,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "resumed",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow1/resumed-01/result.json",
+            "bytes": 7699,
+            "sha256": "26d0d02cf0f57d386a6cc3656312f51a12fbef0a3e1a59af5ab795fef450e558"
+          },
+          "stderr_sha256": "c70dd93be0206ff285f6c8a506df6390d56528f5b6fc187bcf3c24b593a1734b",
+          "captured_images": 61,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "observed-first",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow1/observed-first-01/result.json",
+            "bytes": 7684,
+            "sha256": "d1de9045a544d2eb12585f1337e84d308dd2d146aadf8665261f0d1442ceb4a3"
+          },
+          "stderr_sha256": "e6c6d4269ca142f6a8755743497e0dc8adcf0d73a94d88faf62799c8a774bfe5",
+          "captured_images": 61,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "input-control",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow1/input-control-01/result.json",
+            "bytes": 7709,
+            "sha256": "5e030f8ef24b0a3cf856617adbf19908a47b8ecec1109ca8a0c5220af2bb4737"
+          },
+          "stderr_sha256": "5bfe2142d7810900986d80dd5b93a7a0869684bbab242ea37b912ff829e4b3d5",
+          "captured_images": 61,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        }
+      ]
+    },
+    {
+      "game": "gow2",
+      "runner_sha256": "9ea2f365b3acce4e30ac3d20aa7587b846a8452a963770397e934372bfca2fdd",
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow2/11ebd8cd2715a385683a74ffd52e924f402c76e0c3f0e740f78f28cccb4d9f13/origin.json",
+        "bytes": 35391,
+        "sha256": "5f94da61e3ae152c176e114ad98e88179eb64d2b96d9376ff50a389b4bac6234"
+      },
+      "source_inputs_verified": 170,
+      "staged_files_verified": 86,
+      "seed": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/gow2/menu-load-01/final.state",
+        "bytes": 42105602,
+        "sha256": "fb643eee1aa095374f6ebf0e415c6358e332ebc53cc8d88b5fc76d6afabe4767"
+      },
+      "cut": {
+        "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow2/first-01/cut.state",
+        "bytes": 42106292,
+        "sha256": "4eadf16e037d7edef9679b923099811cd78d5f7488b45f429fef97356e3b9166"
+      },
+      "final_snapshot": {
+        "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow2/continuous-01/final.state",
+        "bytes": 42105602,
+        "sha256": "baf43a3a2b681e157385ee164a6b7438eeec8517eba99cc2ef65d399a918f4a7"
+      },
+      "complete_final_snapshot_equal": true,
+      "final_EE_cycles": 15355679763,
+      "final_EE_cycles_equal": true,
+      "first_segment_images_equal": 61,
+      "postload_images": {
+        "compared": 61,
+        "byte_equal": 60,
+        "strict_all_frames_gate": "FAIL",
+        "differences": [
+          {
+            "frame": 3061,
+            "dimensions": [
+              1024,
+              896
+            ],
+            "different_pixels": 729876,
+            "max_channel_delta": 171,
+            "continuous_sha256": "38dbd8f199ef2226adbe0bcdce975a9a9aa57199872eeba5ac08a04aec8d4375",
+            "resumed_sha256": "027a918fde72dea3290e3da91a32bd337aacd0f8addb326170cb70cbbcd58f6a"
+          }
+        ]
+      },
+      "PCM": {
+        "format": "48 kHz, stereo signed 16-bit, before SDL transport",
+        "seed_pending_stereo_frames": 31,
+        "cut_pending_stereo_frames": 15,
+        "observed_submitted_frames_at_cut": 48064,
+        "continuous_stereo_frames": 96928,
+        "first_segment_stereo_frames_through_3061": 48880,
+        "resumed_stereo_frames_through_3121": 48864,
+        "entire_continuous_prefix_before_cut_equal": true,
+        "entire_resumed_suffix_equal": true,
+        "resumed_PCM_sha256": "242dcfadffb75831498dd08e4d793507cf4a4dbe5ebd1acadd4a430e827a129b",
+        "continuous_WAV": {
+          "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow2/continuous-01/audio.wav",
+          "bytes": 387756,
+          "sha256": "5e2d50c6ece2e2a2cb33b949860c05e0ad11fe5e984c90f38fdf95417af1d213"
+        },
+        "resumed_WAV": {
+          "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow2/resumed-01/audio.wav",
+          "bytes": 195500,
+          "sha256": "7bc25a8abc77f6bfc2657b43f00d5dae5a8729e8dbc14a670498800e53984223"
+        }
+      },
+      "observer": {
+        "private_result": ".work/m6-spu2-roundtrip/2026-11-18/gow2/observer/result.json",
+        "result_sha256": "fdcd81dcb93f6d15a483f8c2c3eb9ae32e6d48a780c13f9d271ae6ace00ac202",
+        "binary_sha256": "8e9b42d65d0c4dd575bb06e2d6302699fd819aefda9194da24da524b85b2522a",
+        "checkpoint_WAV_card_and_all_images_identical_to_unmodified": true
+      },
+      "input_control": {
+        "changed_press": "3090:cross:8 -> 3090:triangle:8",
+        "final_snapshot_changed": true,
+        "PCM_changed": true,
+        "changed_images": 29,
+        "first_changed_frame": 3093
+      },
+      "runs": [
+        {
+          "mode": "continuous",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow2/continuous-01/result.json",
+            "bytes": 13179,
+            "sha256": "1423be29c4dbc0ff57151bfe160455bb906c94db47b40abb1f16f08a7488fd6b"
+          },
+          "stderr_sha256": "f2a0882b5b8d5232219a832ea97c35f489671292e22cc4560b09140251b228b1",
+          "captured_images": 121,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "first",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow2/first-01/result.json",
+            "bytes": 7712,
+            "sha256": "189c68f8a3a6a7ef3c3c5a920bb706195cf95e900519ad96774b82f3de6b5b03"
+          },
+          "stderr_sha256": "a6102ae8537a2e2951103934c7b8d7665c81b30e6467389e579a88935c382b59",
+          "captured_images": 61,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "resumed",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow2/resumed-01/result.json",
+            "bytes": 7700,
+            "sha256": "b688c98f9395303b901ed099e504875c0d26deb5d0e0ddac0dc704cb945872f5"
+          },
+          "stderr_sha256": "bbc51c2b0522c121dfe30e9e476788afbfded73b3d9b5672e41a82e959c651f0",
+          "captured_images": 61,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "observed-first",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow2/observed-first-01/result.json",
+            "bytes": 7684,
+            "sha256": "5fb3c220f2b261df050af21b475fd15642d4999660b06a35a42933512770c18a"
+          },
+          "stderr_sha256": "a9cb9f5bcd0235b979bcc36154245e3c0217073efc599e6152826f557b1863a3",
+          "captured_images": 61,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        },
+        {
+          "mode": "input-control",
+          "result": {
+            "private_file": ".work/m6-spu2-roundtrip/2026-11-18/gow2/input-control-01/result.json",
+            "bytes": 7709,
+            "sha256": "6e093f413e33885e00201106436051e78be9c1adba3bff363fc405d27c19e3b0"
+          },
+          "stderr_sha256": "3b2a35054538612dcfce188f7cb6b455a6a55b44a98107a0cf98d5f26688f530",
+          "captured_images": 61,
+          "exit": 0,
+          "frame_limit_confirmed": true,
+          "reaped": true,
+          "owner_teardown": true,
+          "cards_unchanged": true
+        }
+      ]
+    }
+  ],
+  "private_workers": [
+    {
+      "file": "/private/tmp/ps2-m6-spu2-roundtrip-20261118.py",
+      "sha256": "2d14c3c0e02efec27ff326ae62671a08065a531c368b27e2459e64cfcbd996ea"
+    },
+    {
+      "file": "/private/tmp/ps2-m6-spu2-roundtrip-observer-20261118.py",
+      "sha256": "9d129e0eeeee8837c24442afb71143de80fcd893458804268f505fa012785402"
+    },
+    {
+      "file": "/private/tmp/ps2-m6-spu2-roundtrip-evidence-20261118.py",
+      "sha256": "a2e62e97f7d621674fefdd018417286e599ee04f993ae1d43fc4d9ef357a638c"
+    }
+  ],
+  "limits": [
+    "This validates finite same-runtime v13 consistency, not independent PS2 EE/FPU/timing, campaign or save-card interoperability.",
+    "The complete first 2x post-load image differs in each game; the following 60 images match. Final serialized GS/CPU/RAM/DSP bytes match, but GPU target-history reconstruction remains unaccepted; no new cause is claimed. See gs-state-reference.json.",
+    "PCM is compared before SDL transport; live quick-load queue handling, physical listening, AV sync, focus/fullscreen and sustained FPS remain separate.",
+    "No default backend change, distribution package, other platform or trusted Apple signing is accepted by this test."
+  ]
+}

@@ -151,6 +151,15 @@ their previous contract. This neither promotes the candidate to default
 nor accepts listening, AV sync or performance.
 [Build, controls and limits](../evidence/spu2-build-selection.json).
 
+In both GoW v13 replays, the entire final snapshot and post-load PCM match
+the continuous run. The checkpoint retains 15 pending stereo frames; the
+comparison uses the observed submission boundary without alignment searches.
+All 61 resumed images are compared: the first differs at 2× in both games,
+and the following 60 match. The all-images gate therefore remains failed.
+This is finite same-runtime consistency, without independent PS2 accuracy,
+listening or AV sync acceptance.
+[Replays, input controls and limits](../evidence/spu2-game-state-roundtrip.json).
+
 ## UI and GS consumer
 
 SDL/AppKit stay on the main thread. An existing-runtime worker consumes

@@ -115,7 +115,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [x] Seleção SPU2 no Rust/CLI/CMake: candidata opt-in, identidade de cache,
   receipt e log; snapshots v12/v13 separados. CLI com programa próprio,
   compatibilidade de receipt antigo e loads dos dois jogos conferidos.
-  Padrão, escuta/AV sync e pacote mantêm aceite próprio. [C54](evidence/spu2-build-selection.json).
+  Replays v13 conservam estado final inteiro e PCM; o primeiro frame 2×
+  continua divergente. Padrão, escuta/AV sync e pacote mantêm aceite próprio.
+  [Build C54](evidence/spu2-build-selection.json) · [Replays](evidence/spu2-game-state-roundtrip.json).
 - [x] Finalização PCM da candidata antes do EOF: 64 contagens próprias,
   todos os resíduos de 32, WAV e transporte existente contra PCM original.
   Sem novos ciclos; não constitui escuta/AV sync. [C53](evidence/spu2-producer-eof.json).

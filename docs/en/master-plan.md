@@ -113,8 +113,10 @@ and full campaigns explicit.
   [Scope](../evidence/spu2-runtime-bridge.json).
 - [x] Rust/CLI/CMake SPU2 selection: opt-in candidate, cache/receipt/log
   identity and separate v12/v13 snapshots. Own-program CLI, an older receipt
-  and both-game loads checked. Default adoption, listening/AV sync and
-  packaging retain acceptance criteria. [C54](../evidence/spu2-build-selection.json).
+  and both-game loads checked. The v13 replays retain the entire final state
+  and PCM; the first 2× image still differs. Default adoption, listening/AV
+  sync and packaging retain acceptance criteria.
+  [C54 build](../evidence/spu2-build-selection.json) · [Replays](../evidence/spu2-game-state-roundtrip.json).
 - [x] Candidate PCM finalization before EOF: 64 own sample counts, every
   residue modulo 32, WAV and the existing transport against original PCM.
   No new cycles; not listening/AV sync acceptance. [C53](../evidence/spu2-producer-eof.json).
