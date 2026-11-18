@@ -61,12 +61,20 @@ cópias isoladas; a cobertura não se estende automaticamente a outros pontos.
 GoW I cobre formatação/save/sobrescrita no slot lógico 1 em Shipwrecked
 Vessel. O PCSX2 2.8.2 carregou esse save e gravou um slot lógico 2 vazio;
 processos nativos novos carregaram ambos pelo menu original, sem snapshots.
-C48 acrescenta criação nativa do slot 3 e sobrescrita do slot 2 previamente
-gravado pela referência, pelo GS/Metal experimental. Os três slots retornam
-a gameplay em processos novos pelo menu, sem snapshots no load de persistência.
-Checkpoints v12 servem apenas à preparação dos diálogos de gravação. Cards
-normais e o baseline de troca permanecem intactos; outros pontos continuam
-abertos. [Slots e limites](evidence/gow1-save-slots.json).
+O GS/Metal experimental acrescenta criação nativa do slot 3 e sobrescrita
+do slot 2 da referência. O núcleo original PCSX2 carrega os três slots pelo
+menu. Ele também sobrescreve o slot 3; novos boots nativo e de referência
+carregam essa gravação e retornam a gameplay, com o mesmo tempo de jogo salvo.
+Todos os loads de persistência usam o menu original sem snapshots de entrada;
+checkpoints servem apenas para preparar os diálogos de gravação. Cards normais
+e o baseline de troca permanecem intactos. A cobertura se limita a esse
+save point. [Gravações nativas](evidence/gow1-save-slots.json) ·
+[Leitura independente e retorno](evidence/gow1-save-slot-interop.json).
+
+O replay de input original do PCSX2 usa RTC inicial fixo em 04/03/2020 quando
+o relógio manual está desativado. Essa condição explica a data da gravação
+de retorno. Os dois runtimes leem o mesmo tempo salvo e conservam a diferença
+OSD de nove horas; nenhum relógio ou byte do card é normalizado.
 
 Comparações raw devem registrar o momento do hash e mudanças próprias de
 cada ferramenta, preservando o arquivo integral. Não normalizar bytes para

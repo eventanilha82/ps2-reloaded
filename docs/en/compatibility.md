@@ -25,8 +25,11 @@ full per-game acceptance. Synthetic fixtures and frame-limit stops do not
 certify campaigns or complete PS2 semantics.
 
 **Experimental GS/Metal + AOT:** Rust/CMake builds both games with coherent
-AOT. C48 checks real menu loads and 2× captures; GoW I adds slot 3 creation,
-slot 2 overwrite and fresh-process menu loading of all three entries.
+AOT. C48 checks real menu loads and 2× captures; GoW I adds slot 3 creation
+and slot 2 overwrite. The original core loads all three and rewrites the third;
+both runtimes load that write through menus in fresh boots. One save point,
+without whole-state/timing equivalence.
+[Interoperability](../evidence/gow1-save-slot-interop.json).
 The earlier GoW II prototype received owner approval of observed quality and
 smoothness at 2×/4×; the current build still needs focused audio/window-transition
 acceptance before adoption. The ordinary wgpu matrix and other platforms

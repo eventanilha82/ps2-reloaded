@@ -40,9 +40,10 @@ with its retirement condition recorded in the
   original reference from different checkpoints. This is not whole-state or
   timing equality. [Progression](../evidence/gow1-hydra-c47.json).
 - [x] Real save/load in both games. GoW I adds native slot 3 creation,
-  reference-written slot 2 overwrite and three fresh-process menu loads on
-  C48 GS/Metal; one save point, normal cards preserved.
-  [GoW I](../evidence/gow1-save-slots.json) · [GoW II](../evidence/gow2-save-cycle.json).
+  slot 2 overwrite and original-core readback of all three entries. The
+  reference rewrites the third; both runtimes load it through fresh menu boots.
+  One save point, normal cards preserved.
+  [GoW I](../evidence/gow1-save-slot-interop.json) · [GoW II](../evidence/gow2-save-cycle.json).
 - [x] GoW I nine-hour difference isolated to OSD configuration with the same
   untouched card and unchanged production default. [Calendar](../evidence/osd-calendar.json).
 - [ ] Compare both games' EE/FPU/RAM states, physics, collisions, AI,
@@ -51,8 +52,9 @@ with its retirement condition recorded in the
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
 - [ ] Extend unmasked VIF data, partial consumption, DMA chains/IRQs and
   concurrency; check CRT phases, hsync/blanking and timers beyond steady cadence.
-- [ ] Extend save points/progression and interoperability of the new slots.
-  A regional profile and complete modern OSD API need their own implementation.
+- [ ] Extend save points/progression and interoperability combinations
+  beyond the three Shipwrecked Vessel slots. A regional profile and complete
+  modern OSD API need their own implementation.
 - [ ] Validate a replacement physical controller when available.
 
 Published console observations and original-core executions are separate

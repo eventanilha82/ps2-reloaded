@@ -25,8 +25,12 @@ continua sendo o critério de homologação por jogo. Fixtures sintéticas e
 paradas por limite não demonstram campanha ou semântica PS2 completa.
 
 **GS/Metal + AOT experimental:** Rust/CMake compila os dois jogos com AOT
-coerente. C48 verifica loads reais e capturas 2×; em GoW I, cria o slot 3, sobrescreve
-o slot 2 e carrega os três pelo menu em processos novos. O protótipo anterior de GoW II teve qualidade/fluidez aprovadas pelo
+coerente. C48 verifica loads reais e capturas 2×; em GoW I, cria o slot 3 e
+sobrescreve o slot 2. O núcleo original carrega os três e regrava o terceiro;
+ambos os runtimes carregam essa gravação pelo menu em novos boots. Um save
+point, sem equivalência de estado/timing.
+[Interoperabilidade](evidence/gow1-save-slot-interop.json).
+O protótipo anterior de GoW II teve qualidade/fluidez aprovadas pelo
 usuário em 2×/4×; o build atual ainda exige foco, áudio e transições de janela
 antes da adoção. A matriz do caminho normal wgpu e as demais plataformas
 mantêm aceite separado. [Build](evidence/gs-metal-build.json),

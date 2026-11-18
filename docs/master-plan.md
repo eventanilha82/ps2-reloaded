@@ -41,9 +41,10 @@ permanece experimental, com condição de retirada documentada na
   referência original, com checkpoints distintos. Não é igualdade de estado
   ou timing. [Progressão](evidence/gow1-hydra-c47.json).
 - [x] Save/load reais dos dois jogos. GoW I inclui criação nativa do slot 3,
-  sobrescrita do slot 2 da referência e três loads em processos novos no
-  GS/Metal C48; um save point, cards normais preservados.
-  [GoW I](evidence/gow1-save-slots.json) · [GoW II](evidence/gow2-save-cycle.json).
+  sobrescrita do slot 2 e leitura dos três pelo núcleo original. A referência
+  regrava o terceiro; ambos carregam o retorno em novos boots pelo menu.
+  Um save point, cards normais preservados.
+  [GoW I](evidence/gow1-save-slot-interop.json) · [GoW II](evidence/gow2-save-cycle.json).
 - [x] Diferença de nove horas em GoW I isolada na configuração OSD, mantendo
   o mesmo card intacto e o padrão do produto. [Calendário](evidence/osd-calendar.json).
 - [ ] Comparar estados EE/FPU/RAM e comportamento de física, colisões, IA,
@@ -52,8 +53,9 @@ permanece experimental, com condição de retirada documentada na
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
 - [ ] Ampliar VIF sem máscara, consumo parcial, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
-- [ ] Ampliar pontos de save/progressão e interoperabilidade dos novos slots.
-  Perfil regional e API OSD moderna completa exigem implementação própria.
+- [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade
+  além dos três slots de Shipwrecked Vessel. Perfil regional e API OSD
+  moderna completa exigem implementação própria.
 - [ ] Validar o controle físico substituto quando estiver disponível.
 
 As observações de console publicadas e as execuções de núcleo original são

@@ -317,5 +317,6 @@
     "The card holding the additional writes is a private test copy and is not promoted over the player normal card.",
     "No new original PCSX2 readback of the overwritten/new entries was performed in this batch; earlier bidirectional interoperability is a separate gate.",
     "Headless capture and explicit teardown do not certify focused FPS, listening, window transitions, AV sync or physical controller input."
-  ]
+  ],
+  "follow_up_evidence": "gow1-save-slot-interop.json: independent original-core readback of all three entries and reference-written slot 3 loaded by both runtimes in fresh boots"
 }

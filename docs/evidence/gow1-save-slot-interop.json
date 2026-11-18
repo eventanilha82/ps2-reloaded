@@ -1,0 +1,343 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "game": "gow1",
+  "disc": "SCUS_973.99",
+  "kind": "Independent original-core three-slot readback and original-menu overwrite roundtrip",
+  "location": "Shipwrecked Vessel",
+  "difficulty": "Mortal (Easy)",
+  "new_runtime_or_game_code_changes": false,
+  "memory_card_bytes": 8650752,
+  "native_card_provenance": "gow1-save-slots.json; native C48 created slot 3 and overwrote reference-written slot 2",
+  "source_card": {
+    "private_file": ".work/m5-save-slots/2026-11-18/gow1-overwrite-slot2-01/card.ps2",
+    "sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f"
+  },
+  "reference": {
+    "version": "PCSX2 2.8.2",
+    "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "platform": "x86_64 under Rosetta; private headless host, EE recompiler, software GS, Null audio",
+    "binary": {
+      "private_file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+      "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+    },
+    "unmodified_core_archive": {
+      "private_file": ".work/m5-headless-reference/2026-11-17/build/pcsx2/libPCSX2.a",
+      "sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "host": {
+      "private_file": ".work/m5-reference-checkpoints/2026-11-17/ReferenceMain.cpp",
+      "sha256": "358ed41ae642651092eea54340ae3872943a6ecf2dcb1b14e781682bc8aba3f6"
+    },
+    "core_binary_and_host_hashes_rechecked": true,
+    "profile": "Separate private profile, copied BIOS and raw memory card for each process; mount confirmed in original-core logs",
+    "BIOS": "USA v01.60 (07/02/2002), 4194304 bytes; source and copies unchanged",
+    "BIOS_sha256": "f4c948e61a291d4b3f92a141e550cf8357204287a31ff784caccbedaef910c9d",
+    "ISO_identity_from_receipt": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "ISO_identity_check_scope": "Reference runs check size/mtime against the existing receipt; current native CLI independently verifies the full ISO hash before the roundtrip load"
+  },
+  "fresh_reference_readbacks": [
+    {
+      "logical_slot": 1,
+      "frames": 3000,
+      "fresh_boot_without_snapshot": true,
+      "original_pad_recording": [
+        "600:down:6",
+        "900:cross:12",
+        "1600:cross:12",
+        "1900:cross:12",
+        "2400:square:8",
+        "2440:square:8",
+        "2500:triangle:8"
+      ],
+      "menu_entry_and_gameplay_visually_checked": true,
+      "reference_displayed_date": "2026-11-12 22:47:52",
+      "native_displayed_date": "2026-11-13 07:47:52",
+      "same_displayed_game_time": "0:19:58",
+      "card_sha256_before_and_after": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+      "result": {
+        "private_file": ".work/m5-slot-interop/2026-11-18/slot1-fresh-01/result.json",
+        "sha256": "6b7314ea3d67a40db2e80a137f520742c539bcd47eeb7b2e16fa09e7dd236bac"
+      },
+      "menu_capture": {
+        "private_file": ".work/m5-slot-interop/2026-11-18/slot1-fresh-01/frames/God of War_frame01500.png",
+        "sha256": "3210c790a4cd96e6dedcde13879b49c4f008509853c71278cc3924c47fd584bc"
+      },
+      "gameplay_capture": {
+        "private_file": ".work/m5-slot-interop/2026-11-18/slot1-fresh-01/frames/God of War_frame02850.png",
+        "sha256": "a58021b8616f79f14134fd2fcaf0c95fd7ad73212b2157fc11e5c248db196eae"
+      }
+    },
+    {
+      "logical_slot": 2,
+      "frames": 3000,
+      "fresh_boot_without_snapshot": true,
+      "original_pad_recording": [
+        "600:down:6",
+        "900:cross:12",
+        "1300:right:6",
+        "1600:cross:12",
+        "1900:cross:12",
+        "2400:square:8",
+        "2440:square:8",
+        "2500:triangle:8"
+      ],
+      "menu_entry_and_gameplay_visually_checked": true,
+      "reference_displayed_date": "2026-11-18 08:26:09",
+      "native_displayed_date": "2026-11-18 17:26:09",
+      "same_displayed_game_time": "0:20:16",
+      "card_sha256_before_and_after": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+      "result": {
+        "private_file": ".work/m5-slot-interop/2026-11-18/slot2-fresh-01/result.json",
+        "sha256": "b766aeeb637ae4b46c8823410f54c5b7991479659e69767a664f4243b2dc7dec"
+      },
+      "menu_capture": {
+        "private_file": ".work/m5-slot-interop/2026-11-18/slot2-fresh-01/frames/God of War_frame01500.png",
+        "sha256": "160ec62f924dc39c6436ad78f80046d9f325a1d3c40f2098bfc511e1c76f10c0"
+      },
+      "gameplay_capture": {
+        "private_file": ".work/m5-slot-interop/2026-11-18/slot2-fresh-01/frames/God of War_frame02850.png",
+        "sha256": "25b561576683ac201e656a86bc3ede71138dd847b039df10da944dba0e8de733"
+      }
+    },
+    {
+      "logical_slot": 3,
+      "frames": 3000,
+      "fresh_boot_without_snapshot": true,
+      "original_pad_recording": [
+        "600:down:6",
+        "900:cross:12",
+        "1300:right:6",
+        "1400:right:6",
+        "1600:cross:12",
+        "1900:cross:12",
+        "2400:square:8",
+        "2440:square:8",
+        "2500:triangle:8"
+      ],
+      "menu_entry_and_gameplay_visually_checked": true,
+      "reference_displayed_date": "2026-11-18 08:15:45",
+      "native_displayed_date": "2026-11-18 17:15:45",
+      "same_displayed_game_time": "0:20:12",
+      "card_sha256_before_and_after": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+      "result": {
+        "private_file": ".work/m5-slot-interop/2026-11-18/slot3-fresh-01/result.json",
+        "sha256": "365611280ed5f8e831ecc51bf0ea7170ceaf0120521d5368a85c75eb31bcaa92"
+      },
+      "menu_capture": {
+        "private_file": ".work/m5-slot-interop/2026-11-18/slot3-fresh-01/frames/God of War_frame01500.png",
+        "sha256": "fd4250e837920964828b09f281e7c6b5da5cebd3df13cca8553af086ab735d75"
+      },
+      "gameplay_capture": {
+        "private_file": ".work/m5-slot-interop/2026-11-18/slot3-fresh-01/frames/God of War_frame02850.png",
+        "sha256": "1d1b5da87e8cf9c291c317e84012623fef4771b200cf8b7eff721032f8966097"
+      }
+    }
+  ],
+  "reference_overwrite": {
+    "target_logical_slot": 3,
+    "loaded_gameplay_source_slot": 1,
+    "source": "Output checkpoint from the successful fresh reference slot-1 load; original R2/menu input saves that play state into slot 3",
+    "snapshots_used_only_to_stage_save_dialogs": true,
+    "phases": [
+      {
+        "start_frame": 3000,
+        "stop_frame": 3300,
+        "snapshot_input_sha256": "44a3117806b0aabf919fad3e411fce13232f5ec8dbe63bda034a9f9209153be5",
+        "presses_relative_to_start": [
+          "30:r2:8"
+        ],
+        "card_before_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+        "card_after_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+        "result": {
+          "private_file": ".work/m5-slot-interop/2026-11-18/reference-open-save-01/result.json",
+          "sha256": "5215e457e009b1f21369d7ae2088a12c7fea0b87f6038f7499f6666ef52296c2"
+        },
+        "observation": "Original save prompt, Yes active",
+        "capture": {
+          "private_file": ".work/m5-slot-interop/2026-11-18/reference-open-save-01/frames/God of War_frame03270.png",
+          "sha256": "02cb330f230a9c2d4342aa8c239ab07b53a8653ddff4f1d818e888b1367365c6"
+        }
+      },
+      {
+        "start_frame": 3300,
+        "stop_frame": 4200,
+        "snapshot_input_sha256": "075956f8f3c78d82e11ba5bf5b555b531739db6ca7d7544cd0c437e6df397a50",
+        "presses_relative_to_start": [
+          "30:cross:8",
+          "300:right:6",
+          "420:right:6",
+          "600:cross:8"
+        ],
+        "card_before_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+        "card_after_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+        "result": {
+          "private_file": ".work/m5-slot-interop/2026-11-18/reference-select-slot3-01/result.json",
+          "sha256": "4490cc5b894276679cca86329ce7e686a3035f56fc4b2a65b9383310c7d1b6a3"
+        },
+        "observation": "Logical slot 3 selected; old time 0:20:12",
+        "capture": {
+          "private_file": ".work/m5-slot-interop/2026-11-18/reference-select-slot3-01/frames/God of War_frame03780.png",
+          "sha256": "ab97b57cd33adb6f248ec405dd6d71df04ee973e273bea6d121b79d7808d5d81"
+        }
+      },
+      {
+        "start_frame": 4200,
+        "stop_frame": 4800,
+        "snapshot_input_sha256": "46128d5a4c59ce42425c74472a140f7c28ab0d8f0015ac68cd91737c0959d7f9",
+        "presses_relative_to_start": [
+          "30:up:6",
+          "90:cross:8"
+        ],
+        "card_before_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+        "card_after_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+        "result": {
+          "private_file": ".work/m5-slot-interop/2026-11-18/reference-write-slot3-01/result.json",
+          "sha256": "5d54e2b3d7363a53993572550b9526abd56d3983abf0152218ebe0f351f9bdd9"
+        },
+        "observation": "Save Complete",
+        "capture": {
+          "private_file": ".work/m5-slot-interop/2026-11-18/reference-write-slot3-01/frames/God of War_frame04740.png",
+          "sha256": "cbc794652f2b833485e1ac2c05ccbf0aaea3d40a29e06d014a5ca7cdb4f6b188"
+        }
+      }
+    ],
+    "overwrite_default_No_visually_checked": {
+      "private_file": ".work/m5-slot-interop/2026-11-18/reference-select-slot3-01/frames/God of War_frame04140.png",
+      "sha256": "408f7bf05c2ab6e09dbe6104c6d03ae202d7ca03eed86ac90fccc3be8c83090f"
+    },
+    "Save_Complete_visually_checked": true,
+    "written_card_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b"
+  },
+  "fresh_native_roundtrip_load": {
+    "backend": "Current registered source-built GS/Metal, macOS ARM64, 2x; dummy audio, no window",
+    "registered_runner_sha256": "4fca23fe32e07be209777bde0d46aeb9c00624deb452671665c4721e9e3dc781",
+    "signed_launch_copy_sha256": "6d63cb99411c265da5c18ad1747eec21125f0cd833c13994eae2a67b358fffb0",
+    "origin_sha256": "247a905771201fc52afce66189b8ad29dd5bad8f50fbbb4b32bb8c4cf6da3ff5",
+    "source_AOT_sha256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+    "full_input_hashes_verified_by_current_CLI": true,
+    "logical_slot": 3,
+    "frames": 3001,
+    "fresh_boot_without_snapshot": true,
+    "presses": [
+      "300:start:6",
+      "600:down:6",
+      "900:cross:12",
+      "1300:right:6",
+      "1400:right:6",
+      "1600:cross:12",
+      "1900:cross:12",
+      "2400:square:8",
+      "2440:square:8",
+      "2500:triangle:8"
+    ],
+    "menu_entry_and_gameplay_visually_checked": true,
+    "displayed_date": "2020-03-04 00:01:12",
+    "displayed_game_time": "0:20:07",
+    "card_sha256_before_and_after": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+    "result": {
+      "private_file": ".work/m5-slot-interop/2026-11-18/native-roundtrip-slot3-01/result.json",
+      "sha256": "cfd4a3baa11924f83cf8adbca803f0ae1c8063762dd2177fa8efda8ba37b9002"
+    },
+    "menu_capture": {
+      "private_file": ".work/m5-slot-interop/2026-11-18/native-roundtrip-slot3-01/frames/frame_01500.ppm",
+      "sha256": "a3e61fb06781d50d2004ec3b5feeebeefe681de84c06a02e1a9875f4b7a303fc"
+    },
+    "gameplay_capture": {
+      "private_file": ".work/m5-slot-interop/2026-11-18/native-roundtrip-slot3-01/frames/frame_03000.ppm",
+      "sha256": "28384c1f1bc1c1c14c04a420c1b903b81b6cbc396b08752f14d34e77616acb47"
+    }
+  },
+  "fresh_reference_roundtrip_load": {
+    "logical_slot": 3,
+    "frames": 3000,
+    "fresh_boot_without_snapshot": true,
+    "original_pad_recording": [
+      "600:down:6",
+      "900:cross:12",
+      "1300:right:6",
+      "1400:right:6",
+      "1600:cross:12",
+      "1900:cross:12",
+      "2400:square:8",
+      "2440:square:8",
+      "2500:triangle:8"
+    ],
+    "menu_entry_and_gameplay_visually_checked": true,
+    "reference_displayed_date": "2020-03-03 15:01:12",
+    "native_displayed_date": "2020-03-04 00:01:12",
+    "same_displayed_game_time": "0:20:07",
+    "card_sha256_before_and_after": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+    "result": {
+      "private_file": ".work/m5-slot-interop/2026-11-18/reference-roundtrip-slot3-01/result.json",
+      "sha256": "a3477569f5a9c007853f365eade9f56c4161b5f6a17a02b0f95e0bd9faf780bf"
+    },
+    "menu_capture": {
+      "private_file": ".work/m5-slot-interop/2026-11-18/reference-roundtrip-slot3-01/frames/God of War_frame01500.png",
+      "sha256": "432ace696593f632a102e26e7111e284f17bac9c793b177ee1ed0197f1ea9d01"
+    },
+    "gameplay_capture": {
+      "private_file": ".work/m5-slot-interop/2026-11-18/reference-roundtrip-slot3-01/frames/God of War_frame02850.png",
+      "sha256": "751fe5f959faf3eaf40f77261a9b4dbad11016ad66fe05d9cb8541fd3da40494"
+    }
+  },
+  "calendar": {
+    "input_recording_fixed_RTC": "Original PCSX2 CDVD uses 2020-03-04 00:00:00 when input recording is active and manual RTC is disabled; the clock then advances",
+    "original_source": "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/CDVD/CDVD.cpp#L982",
+    "original_source_sha256": "68b20757d2dd220b653fdd3c9aea18f28f931f77143edf63d44d9194f132a2b5",
+    "display_difference": "Exactly nine hours in all three readbacks and the final overwrite roundtrip; same saved game time in each pair",
+    "OSD_control_evidence": "osd-calendar.json",
+    "clock_or_card_normalization": false,
+    "production_OSD_changed": false
+  },
+  "guard_results": {
+    "processes_reaped": 8,
+    "frame_limit_normal_stops": 8,
+    "timeouts_or_forced_kills": 0,
+    "readback_cards_byte_identical_after_load": true,
+    "source_cards_and_BIOS_unchanged": true,
+    "all_recorded_capture_hashes_rechecked": true,
+    "protected_cards": [
+      {
+        "game": "gow1",
+        "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "unchanged": true
+      },
+      {
+        "game": "gow2",
+        "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "unchanged": true
+      },
+      {
+        "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+        "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+        "role": "Original two-slot reference interchange baseline",
+        "unchanged": true
+      }
+    ]
+  },
+  "private_harnesses": [
+    {
+      "private_file": ".work/m5-slot-interop/2026-11-18/reference_boot-fresh-v1.py",
+      "sha256": "4dedf42d97eca21a07c86e3b2f05d3a59c2b561398c79c571701da0a8563a0c2"
+    },
+    {
+      "private_file": ".work/m5-slot-interop/2026-11-18/reference_boot.py",
+      "sha256": "fb7d472f612910d7378e2c0dfa97e76d32418d93727ab3b1b50a4ac5950bef2c"
+    },
+    {
+      "private_file": ".work/m5-slot-interop/2026-11-18/native_boot.py",
+      "sha256": "24f617c87788d64c3df91e07c29ad74ab8a1d7b221b829d0db06223f204bccc3"
+    }
+  ],
+  "limits": [
+    "One save point and three selected entries; no additional progression, full campaign, every slot or power-loss coverage.",
+    "Independent persistence checks, not frame/pixel/full EE/FPU/RAM-state equivalence. Boot/load latency and later input effects can differ.",
+    "Machine snapshots only stage reference save dialogs; every persistence readback starts from a fresh boot through original menus.",
+    "Output checkpoints and captures do not establish complete/upscaled GS snapshot reconstruction, focused FPS, real audio, AV sync, window transitions or physical controller acceptance.",
+    "Initial neutral setup probe is excluded: it mounted a different newly created unformatted card; the harness was corrected to stage the copied card in the actual private profile and assert its mount. Normal/source cards were preserved.",
+    "All cards, BIOS, game inputs, snapshots, recordings and images remain private and ignored; the reference-written card does not replace the player card."
+  ]
+}

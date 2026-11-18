@@ -59,12 +59,19 @@ two slots and interoperability used isolated copies; coverage does not imply
 other save points. GoW I covers slot 1 formatting/save/overwrite at Shipwrecked
 Vessel. PCSX2 2.8.2 loaded that save and wrote an empty logical slot 2; new
 native processes loaded both through original menus without snapshots.
-C48 adds native creation of slot 3 and overwrite of the reference-written
-slot 2 through experimental GS/Metal. All three slots reach gameplay in fresh
-processes through menus, without snapshots in the persistence loads. V12
-checkpoints only stage the save dialogs. Normal cards and the interchange
-baseline stay intact; other points remain open.
-[Slots and limits](../evidence/gow1-save-slots.json).
+Experimental GS/Metal adds native slot 3 creation and reference-written
+slot 2 overwrite. The original PCSX2 core loads all three slots through menus.
+It also overwrites slot 3; fresh native and reference boots load that write
+and reach gameplay with the same saved game time. Every persistence load uses
+original menus without input snapshots; checkpoints only stage save dialogs.
+Normal cards and the interchange baseline stay intact. Coverage is limited
+to this save point. [Native writes](../evidence/gow1-save-slots.json) ·
+[Independent readback and roundtrip](../evidence/gow1-save-slot-interop.json).
+
+Original PCSX2 input replay uses a fixed initial RTC of March 4, 2020 when
+manual RTC is disabled. This condition explains the roundtrip write's date.
+Both runtimes read the same saved game time and retain the nine-hour OSD
+display difference; neither clocks nor card bytes are normalized.
 
 Raw comparisons must record hash timing and tool-specific changes while
 preserving the complete file. Do not normalize bytes to force equality.
