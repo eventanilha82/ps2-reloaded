@@ -242,8 +242,13 @@ jobs. The boundary delivers PCM to the current sink; it imports no PCSX2
 CPUs and runs no game during component checks.
 
 Its own snapshot retains active ADPCM history, IRQs and the PCM batch.
-Rust includes these files in build identity; CMake links them only to explicit
-check targets. The current SPU2 will be retired after substitute acceptance
+Rust includes these files and the mixer choice in build identity. With
+GS/Metal, build-gs --spu2 pcsx2 makes CMake replace the two IOP source units
+and link the original bridge/DSP. The receipt records the backend and the
+executable confirms it; web-recomp remains the default. Check targets stay
+separate. The current SPU2 will be retired after substitute acceptance
 in both games, state, MMIO/DMA, packaging, EOF, AV sync, audio and performance.
-Until then, the candidate has a specific qualification purpose and is not
-selected by game runners. [Contract and limits](audio-timing.md#original-dsp-component-on-arm64).
+The candidate stays opt-in until that acceptance. GS/Metal snapshots use v12
+with web-recomp and v13 with pcsx2; the header rejects incompatible combinations
+before reading CPU/RAM. Older receipts without an SPU2 field retain their
+previous contract; memory cards are unchanged. [Contract and limits](audio-timing.md#original-dsp-component-on-arm64).

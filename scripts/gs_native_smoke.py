@@ -7,6 +7,7 @@ import platform
 from pathlib import Path
 import shutil
 import stat
+import struct
 import subprocess
 import sys
 import time
@@ -27,6 +28,7 @@ def main():
     parser.add_argument("--source-archive", type=Path, required=True,
                         help="Local source archive matching native/gs_wgpu/source.json; no download")
     parser.add_argument("--cli", type=Path, default=ROOT / "target/debug/ps2-reloaded")
+    parser.add_argument("--spu2", choices=("web-recomp", "pcsx2"), default="web-recomp")
     args = parser.parse_args()
     if sys.platform != "darwin" or platform.machine() != "arm64":
         parser.error("The native GS smoke currently requires macOS ARM64")
@@ -39,6 +41,8 @@ def main():
     # The GS and all mutable CMake outputs belong to this isolated project.
     for name in ("native", "crates", "patches", "scripts", "licenses"):
         shutil.copytree(ROOT / name, project / name)
+    (project / "tests").mkdir()
+    shutil.copy2(ROOT / "tests/spu2_routing_inputs.hpp", project / "tests/spu2_routing_inputs.hpp")
     for name in ("Cargo.toml", "Cargo.lock", "third_party/pins.toml"):
         shutil.copy2(ROOT / name, project / name)
     for source, target in [(ROOT / ".tools", project / ".tools"),
@@ -54,7 +58,7 @@ def main():
     iso = make_iso(work / "Own fixture.ISO", elf=fixture()[0])
     for name in ("home", "cache", "tmp"):
         (work / name).mkdir()
-    env = {"PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C",
+    env = {"PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C",
            "HOME": str(work / "home"), "TMPDIR": str(work / "tmp"),
            "XDG_CACHE_HOME": str(work / "cache"), "REA_NO_FETCH": "1", "PS2_GS": "off",
            "SDL_AUDIODRIVER": "dummy"}
@@ -65,13 +69,17 @@ def main():
     parent = state / "games/gsprobe/build.json"
     parent_hash = sha(parent)
     parent_runner_hash = sha(Path(normal["runner"]))
-    selected = json.loads(bounded([*cli, "build-gs", "gsprobe", str(archive)],
+    selected = json.loads(bounded([*cli, "build-gs", "gsprobe", str(archive), "--spu2", args.spu2],
                                   work, env, "build-gs", 900))
     sidecar = parent.with_name("build-gs.json")
     sidecar_bytes = sidecar.read_bytes()
     artifact = Path(selected["build"]["runner"]).parent
     bounded([*cli, "verify", "gsprobe", "--native-gs"], work, env, "verify-native", 30)
     origin = json.loads((artifact / "origin.json").read_text())
+    if selected.get("spu2") != args.spu2 or origin.get("spu2") != args.spu2:
+        raise RuntimeError("Native SPU2 selection missing from receipt/origin")
+    if origin["snapshot_format"] != (13 if args.spu2 == "pcsx2" else 12):
+        raise RuntimeError("Native SPU2 snapshot contract differs")
     library_bundle = origin["library_bundle"]
     libraries = artifact / "libraries" / library_bundle["identity"]
     dylibs = [name for name in library_bundle["files"] if name.endswith(".dylib")]
@@ -107,6 +115,28 @@ def main():
                      "--timeout", "30", "--scale", str(scale)], work, env, f"run-{scale}x", 45)
     finally:
         parked.rename(cache_resources)
+    # Runtime snapshots have an audio-specific header, checked before machine payload.
+    snapshot = work / "own-native.state"
+    direct = [str(artifact / "ps2run"), str(artifact / "boot.elf"), "--disc", str(iso),
+              "--memcard", str(work / "own-state-card.ps2"), "--frames", "4"]
+    bounded([*direct, "--save-state", "2:" + str(snapshot)], work, env, "state-save", 30)
+    data = snapshot.read_bytes()
+    if data[:8] != b"PS2STATE" or struct.unpack_from("<I", data, 8)[0] != origin["snapshot_format"]:
+        raise RuntimeError("Runtime snapshot header differs from its SPU2 receipt")
+    restored = bounded([*direct, "--load-state", str(snapshot)], work, env, "state-load", 30)
+    if "[state] loaded frame 2" not in (work / "state-load.stderr").read_text():
+        raise RuntimeError("Same-backend snapshot did not restore its saved frame")
+    wrong = bytearray(data)
+    struct.pack_into("<I", wrong, 8, 12 if args.spu2 == "pcsx2" else 13)
+    wrong_path = work / "own-wrong-audio-version.state"
+    wrong_path.write_bytes(wrong)
+    rejected = subprocess.run([*direct, "--load-state", str(wrong_path)], cwd=work, env=env,
+                              capture_output=True, text=True, timeout=30)
+    (work / "state-wrong-version.stdout").write_text(rejected.stdout)
+    (work / "state-wrong-version.stderr").write_text(rejected.stderr)
+    if (rejected.returncode == 0 or "state from another graphics/SPU2 backend or version" not in rejected.stderr
+            or "[state] loaded" in rejected.stderr or snapshot.read_bytes() != data):
+        raise RuntimeError("Incompatible SPU2 snapshot was not rejected at the header")
     card = Path(normal["save_dir"]) / "card.ps2"
     card_hash = sha(card) if card.exists() else None
     refusals = []
@@ -159,6 +189,7 @@ def main():
         extra_library.unlink()
     for label, change, reason in [
             ("wrong-backend", lambda value: value.update(backend="wgpu"), "Native GS origin differs"),
+            ("wrong-spu2", lambda value: value.update(spu2="web-recomp" if args.spu2 == "pcsx2" else "pcsx2"), "Native GS origin differs"),
             ("wrong-game", lambda value: value["build"].update(game_id="gow1"), "belongs to another game"),
             ("escaped-save", lambda value: value["build"].update(save_dir=str(work / "outside-card")),
              "save directory differs")]:
@@ -191,6 +222,9 @@ def main():
             or (sha(card) if card.exists() else None) != card_hash):
         raise RuntimeError("Native integration changed the ordinary build or saved card")
     report = {"format": 1, "complete": True, "project": str(project), "backend": selected["backend"],
+              "spu2": args.spu2, "snapshot_format": origin["snapshot_format"],
+              "same_backend_snapshot_restore": True, "wrong_audio_header_refused": True,
+              "snapshot_sha256": sha(snapshot), "wrong_audio_header_exit": rejected.returncode,
               "cli_sha256": sha(args.cli), "native_runner_sha256": sha(artifact / "ps2run"),
               "origin_sha256": selected["origin_sha256"], "source_archive_sha256": sha(archive),
               "scales": [1, 2, 4], "finite_frames_per_run": 4, "negative_controls": refusals,

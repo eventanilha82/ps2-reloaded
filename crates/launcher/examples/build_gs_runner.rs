@@ -10,15 +10,19 @@ use std::{
 fn main() -> ExitCode {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     if args.len() == 1 && args[0] == "--help" {
-        println!("usage: build_gs_runner PROJECT PINNED_PCSX2_ARCHIVE GAME_ID [STATE_DIRECTORY]");
+        println!(
+            "usage: build_gs_runner PROJECT PINNED_PCSX2_ARCHIVE GAME_ID [STATE_DIRECTORY [SPU2_BACKEND]]"
+        );
         return ExitCode::SUCCESS;
     }
-    if !(3..=4).contains(&args.len())
+    if !(3..=5).contains(&args.len())
         || args
             .iter()
             .any(|arg| arg.to_string_lossy().starts_with('-'))
     {
-        eprintln!("usage: build_gs_runner PROJECT PINNED_PCSX2_ARCHIVE GAME_ID [STATE_DIRECTORY]");
+        eprintln!(
+            "usage: build_gs_runner PROJECT PINNED_PCSX2_ARCHIVE GAME_ID [STATE_DIRECTORY [SPU2_BACKEND]]"
+        );
         return ExitCode::from(2);
     }
     let result = (|| -> anyhow::Result<_> {
@@ -30,7 +34,23 @@ fn main() -> ExitCode {
         let id = args[2]
             .to_str()
             .ok_or_else(|| anyhow::anyhow!("Game id must be UTF-8"))?;
-        runtime_bridge::gs_runner::build(&ctx, Path::new(&args[1]), id, &cancel)
+        let audio = args
+            .get(4)
+            .map(|value| {
+                value
+                    .to_str()
+                    .ok_or_else(|| anyhow::anyhow!("SPU2 backend must be UTF-8"))
+            })
+            .transpose()?
+            .unwrap_or("web-recomp");
+        runtime_bridge::gs_runner::build_with_spu2(
+            &ctx,
+            Path::new(&args[1]),
+            id,
+            runtime_bridge::gs_backend::Backend::native_for(std::env::consts::OS)?,
+            runtime_bridge::spu2::Backend::parse(audio)?,
+            &cancel,
+        )
     })();
     match result {
         Ok(build) => {

@@ -1,5 +1,5 @@
 # Candidate DSP reuse in the existing native GS build context.
-# Explicit check targets only; no game runner links this component yet.
+# Explicit checks plus opt-in game linkage selected by the Rust GS builder.
 cmake_minimum_required(VERSION 3.20)
 if(NOT TARGET PS2Reloaded::ps2_reloaded_gs_core OR NOT TARGET ps2runtime)
     message(FATAL_ERROR "SPU2 checks require the verified GS/AOT runtime build")

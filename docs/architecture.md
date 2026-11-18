@@ -247,8 +247,13 @@ PS2 Web existente. A fronteira entrega PCM ao sink atual; não importa CPUs
 PCSX2 nem executa o jogo nos testes de componente.
 
 O snapshot próprio conserva histórico ADPCM em consumo, IRQs e lote PCM.
-Rust inclui os arquivos na identidade do build; o CMake só os liga aos targets
-de validação explícitos. O SPU2 vigente será retirado após aceitar o substituto
+Rust inclui os arquivos e a escolha do mixer na identidade do build. Em
+GS/Metal, build-gs --spu2 pcsx2 seleciona a candidata pelo CMake, que retira as
+duas unidades IOP substituídas e liga a ponte/DSP originais. O backend é
+registrado no receipt e confirmado pelo executável; o padrão continua
+web-recomp. Os targets de validação permanecem separados. O SPU2 vigente será retirado após aceitar o substituto
 nos dois jogos, estado, MMIO/DMA, pacote, EOF, AV sync, áudio e desempenho.
-Até esse aceite, a candidata tem finalidade limitada de qualificação e não
-é selecionada pelo runner. [Contrato e limites](audio-timing.md#componente-dsp-original-em-arm64).
+A candidata permanece opt-in até esse aceite. Snapshots GS/Metal usam v12
+com web-recomp e v13 com pcsx2; o cabeçalho recusa combinações incompatíveis
+antes de ler CPU/RAM. Receipts antigos sem campo SPU2 conservam o contrato
+anterior; memory cards não mudam. [Contrato e limites](audio-timing.md#componente-dsp-original-em-arm64).

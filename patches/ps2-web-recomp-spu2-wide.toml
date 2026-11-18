@@ -4,7 +4,7 @@
 [[files]]
 path = "spu2.cpp"
 before_sha256 = "6d3de0db9aa60b7852b04a1473e30174bfa9ca57f418df13d9d39878d4a84cb2"
-after_sha256 = "8425b880ba5841b377b9fe151ff41488ac8352f89afb6232302a2df573421c12"
+after_sha256 = "0b0aca0a31a264c5728fcf45894a1206de51599d94664b5a930911d80404a0fc"
 
 [[files.edits]]
 before = '''std::int16_t clamp16(std::int32_t v) { return static_cast<std::int16_t>(std::clamp(v, -32768, 32767)); }'''
@@ -25,16 +25,18 @@ after = '''// A sum of 24 voices exceeds s16; multiply before saturation in a wi
 before = '''void set_sink(std::function<void(const std::int16_t *, std::size_t)> sink) { g_sink = std::move(sink); }'''
 after = '''// This mixer emits complete batches directly; there is no pending host PCM.
 void finish() {}
+const char* backend_name() { return "web-recomp"; }
 
 void set_sink(std::function<void(const std::int16_t *, std::size_t)> sink) { g_sink = std::move(sink); }'''
 
 [[files]]
 path = "spu2.hpp"
 before_sha256 = "89e7ca9c5913ab7cc9251604aa530d87dcceb98dc7b19c954f5e23f9a6e446a7"
-after_sha256 = "ba17e06097d71e2be54686ac30446c424612bef94898af7498ca72f4ca64f7f4"
+after_sha256 = "88a6c29b4e96262833bfc59f7e81a46b9c8d4617e6ea6235c525e7a87d5f5bb5"
 
 [[files.edits]]
 before = '''void dump_audio(const char *path);'''
 after = '''// Submit already-produced PCM before host EOF, without advancing emulated time.
 void finish();
+const char* backend_name();
 void dump_audio(const char *path);'''

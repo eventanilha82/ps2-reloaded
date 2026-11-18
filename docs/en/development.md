@@ -170,6 +170,16 @@ reuses supervision, cancellation, limits, local signing and the SDL/audio host.
 Use `--headless --frames N --timeout S` for a bounded probe without a window.
 The backend remains opt-in; focus, audio and transitions need separate acceptance.
 
+To try the original SPU2 DSP, add --spu2 pcsx2 to build-gs. The default
+--spu2 web-recomp retains the current mixer. Selection enters the cache,
+origin and receipt without regenerating coherent EE/VU AOT. Run requires a
+mixer confirmation in new artifacts' logs.
+
+GS/Metal v12 snapshots belong to web-recomp; v13 belongs to pcsx2. Switching
+mixers requires a memory-card load: another backend's snapshot is rejected
+at its header. Older private candidate v12 states are not migrated. Memory
+card format stays unchanged.
+
 `build-gs.json` registers independent copies of the runner, ELF, origin and
 three Metal libraries in `<state-dir>/native-gs/artifacts/<origin-hash>/`.
 The receipt is published atomically under the build's game lock: failure

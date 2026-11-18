@@ -1,0 +1,62 @@
+//! Explicit experimental SPU2 selection; unsupported combinations never fall back.
+use crate::gs_backend::Backend as Graphics;
+use anyhow::{Result, bail};
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Backend {
+    #[default]
+    WebRecomp,
+    Pcsx2,
+}
+impl Backend {
+    pub fn parse(name: &str) -> Result<Self> {
+        match name {
+            "web-recomp" => Ok(Self::WebRecomp),
+            "pcsx2" => Ok(Self::Pcsx2),
+            _ => bail!("Unknown SPU2 backend {name}"),
+        }
+    }
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::WebRecomp => "web-recomp",
+            Self::Pcsx2 => "pcsx2",
+        }
+    }
+    pub fn snapshot_format(self, graphics: Graphics) -> Result<u32> {
+        match (graphics, self) {
+            (Graphics::Metal, Self::WebRecomp) => Ok(12),
+            (Graphics::Metal, Self::Pcsx2) => Ok(13),
+            (Graphics::Wgpu, Self::WebRecomp) => Ok(11),
+            _ => bail!(
+                "SPU2/{} is not qualified with GS/{}; no fallback selected",
+                self.name(),
+                graphics.name()
+            ),
+        }
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn selection_has_distinct_state_contracts_and_no_fallback() -> Result<()> {
+        assert_eq!(Backend::default(), Backend::WebRecomp);
+        for audio in [Backend::WebRecomp, Backend::Pcsx2] {
+            assert_eq!(Backend::parse(audio.name())?, audio);
+            let json = serde_json::to_string(&audio)?;
+            assert_eq!(serde_json::from_str::<Backend>(&json)?, audio);
+            for graphics in [Graphics::Vulkan, Graphics::Direct3d12] {
+                assert!(audio.snapshot_format(graphics).is_err());
+            }
+        }
+        assert_eq!(Backend::WebRecomp.snapshot_format(Graphics::Metal)?, 12);
+        assert_eq!(Backend::Pcsx2.snapshot_format(Graphics::Metal)?, 13);
+        assert_eq!(Backend::WebRecomp.snapshot_format(Graphics::Wgpu)?, 11);
+        assert!(Backend::Pcsx2.snapshot_format(Graphics::Wgpu).is_err());
+        assert!(Backend::parse("automatic").is_err());
+        assert!(serde_json::from_value::<Backend>(serde_json::json!("unknown")).is_err());
+        Ok(())
+    }
+}

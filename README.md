@@ -45,7 +45,8 @@ local; assinatura de distribuição e notarização permanecem pendentes.
 Prioridade gráfica: GS/Metal do PCSX2 com EE/VU AOT e host SDL/áudio PS2 Web.
 A [CLI experimental](docs/development.md#build-experimental-do-runner-gs) expõe
 `build-gs` e `run/verify --native-gs`, com artefatos e recursos verificados
-para os dois jogos. GS/wgpu continua experimental. Adoção como padrão,
+para os dois jogos. A opção `--spu2 pcsx2` liga o DSP original do PCSX2; o
+mixer anterior permanece como padrão. GS/wgpu continua experimental. Adoção como padrão,
 2× com foco/áudio, fidelidade completa e outras plataformas permanecem abertos.
 
 ## Preparação

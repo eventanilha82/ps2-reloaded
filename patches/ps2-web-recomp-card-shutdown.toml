@@ -3,7 +3,7 @@
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "a5256f1a134267ff07abc3e2d3031bf80af10a1bf416a4dd7c9dbde476ad1325"
+after_sha256 = "75f78b734302b513a73dcfe18aaf45a59b8fa6933248040883ca71d0f6a470f6"
 
 [[files.edits]]
 before = '''
@@ -176,3 +176,11 @@ after = '''
     const std::uint64_t first_vblank = frame_cycles();
     schedule(hw::kEventVblank, first_vblank, [first_vblank] { vblank(first_vblank); });
 '''
+
+# C54: report the linked mixer, independently of the build receipt.
+[[files.edits]]
+before = '''int run() {
+    Cpu &c = g_cpu;'''
+after = '''int run() {
+    std::fprintf(stderr, "[spu2] backend=%s\n", iop::spu2::backend_name());
+    Cpu &c = g_cpu;'''

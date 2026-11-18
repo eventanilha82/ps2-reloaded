@@ -170,6 +170,16 @@ a supervisão, cancelamento, limites, assinatura local e host SDL/áudio existen
 Para execução sem janela, `--headless --frames N --timeout S` limita a prova.
 O backend continua opt-in; foco, áudio e transições precisam de aceite próprio.
 
+Para experimentar o DSP SPU2 original, acrescente --spu2 pcsx2 ao build-gs.
+O padrão --spu2 web-recomp conserva o mixer vigente. A seleção entra no cache,
+na origem e no receipt, sem recompilar o AOT EE/VU já coerente. Run verifica
+uma confirmação do mixer no log dos novos artefatos.
+
+Snapshots GS/Metal v12 pertencem ao mixer web-recomp; v13, ao pcsx2. A troca
+de mixer exige carregar pelo memory card: snapshots de outro backend são
+recusados no cabeçalho. Estados privados antigos da candidata, com v12, não
+são migrados. O formato do memory card permanece intacto.
+
 `build-gs.json` registra uma cópia independente do runner, ELF, origem e três
 bibliotecas Metal em `<state-dir>/native-gs/artifacts/<hash-da-origem>/`.
 A publicação do recibo é atômica, sob o mesmo lock do build: uma falha deixa

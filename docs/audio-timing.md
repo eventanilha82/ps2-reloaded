@@ -89,7 +89,7 @@ DMA/IRQ/estado usam o scheduler e o hardware IOP reais; duas retomadas em
 processos novos preservam o estado IOP inteiro e o PCM. As expectativas são
 capturas independentes congeladas, sem normalização ou tolerância.
 
-O runner de jogo continua com o SPU2 anterior e o diagnóstico acima continua
+O fluxo padrão continua com o SPU2 anterior e o diagnóstico acima continua
 reprovado. A candidata recusa DMA que cruza o fim do backing contíguo IOP;
 espelhamento, demais formas MMIO/DMA e domínios DSP precisam de cobertura.
 Adoção requer identidade de backend/estado, integração empacotada, jogos,
@@ -137,6 +137,21 @@ original congelada de reverb, confere WAV e drena o transporte existente.
 O transporte conserva sua rampa de apresentação; ela não entra na comparação
 DSP. Não é uma avaliação de dispositivo físico, AV sync ou campanha.
 [Evidência e limites](evidence/spu2-producer-eof.json).
+
+### Seleção SPU2 e snapshots
+
+O build-gs aceita --spu2 web-recomp (padrão) ou --spu2 pcsx2 (candidata,
+apenas GS/Metal). Rust inclui a seleção na chave do cache e na origem;
+o receipt precisa concordar e novos runners informam o mixer efetivamente
+ligado. O CMake substitui as unidades correspondentes, sem relink manual.
+
+O cabeçalho de snapshot v12 identifica GS/Metal com o mixer vigente; v13
+identifica o DSP original. A validação ocorre antes do bloco de CPU/RAM.
+Não se convertem estados entre mixers; use o memory card, cujo formato e
+diretório persistente permanecem. Receipts anteriores sem campo SPU2 seguem
+aceitos pelo contrato antigo. Isso não promove a candidata ao padrão nem
+homologa escuta, AV sync ou desempenho.
+[Build, controles e limites](evidence/spu2-build-selection.json).
 
 ## UI e consumidor GS
 

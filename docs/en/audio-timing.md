@@ -87,7 +87,7 @@ IOP scheduler and hardware; two fresh-process resumptions preserve complete
 IOP state and PCM. Expectations are independently captured frozen observations,
 without normalization or tolerance.
 
-Game runners retain the previous SPU2, which still fails the diagnostic above.
+The default path retains the previous SPU2, which still fails the diagnostic above.
 The candidate refuses DMA crossing the contiguous IOP backing end; mirrored
 mapping, other MMIO/DMA forms and DSP domains need broader coverage. Adoption
 requires backend/state identity, packaged integration, game runs, listening,
@@ -135,6 +135,21 @@ capture, checks WAV and drains the existing transport. The transport retains
 its presentation ramp, which stays outside the DSP comparison. Physical-device
 listening, AV sync and campaigns require their own acceptance.
 [Evidence and limits](../evidence/spu2-producer-eof.json).
+
+### SPU2 selection and snapshots
+
+Build-gs accepts --spu2 web-recomp (default) or --spu2 pcsx2 (candidate,
+GS/Metal only). Rust includes selection in the cache key and origin; the
+receipt must agree and new runners report the actually linked mixer.
+CMake replaces the corresponding source units without manual relinking.
+
+Snapshot header v12 identifies GS/Metal with the current mixer; v13 identifies
+the original DSP. Validation precedes the CPU/RAM block. States are not
+converted between mixers; use the memory card, whose format and persistent
+directory remain unchanged. Older receipts without an SPU2 field retain
+their previous contract. This neither promotes the candidate to default
+nor accepts listening, AV sync or performance.
+[Build, controls and limits](../evidence/spu2-build-selection.json).
 
 ## UI and GS consumer
 

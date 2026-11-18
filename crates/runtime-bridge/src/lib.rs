@@ -11,6 +11,7 @@ mod macos_libraries;
 mod native_inputs;
 mod native_tools;
 mod source_patch;
+pub mod spu2;
 use anyhow::{Context, Result, bail, ensure};
 use game_manifest::{Manifest, valid_id};
 pub use native_inputs::AotBinding;
@@ -1046,7 +1047,7 @@ pub fn run_game(
     );
     let text = fs::read_to_string(&log)?;
     if let Some(native) = &selected {
-        gs_runtime::check_log(&text, native.backend, scale)
+        gs_runtime::check_log(&text, native.backend, scale, native.spu2)
             .with_context(|| format!("See {}", log.display()))?;
     } else {
         check_run_log(&text).with_context(|| format!("See {}", log.display()))?;

@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "contribution": "C54",
+  "base_commit": "786e2a7fb4ccbc210d98e1f4be191ad3aa4d0dec",
+  "kind": "Explicit Rust/CLI/CMake original-SPU2 selection with artifact, log and snapshot identity; finite integration, without default adoption",
+  "source_sha256": {
+    "crates/runtime-bridge/src/spu2.rs": "304018df9a74a679f36c127f8de2975bd1a68d4bc6ee8d430c30ca974d4da5b9",
+    "crates/runtime-bridge/src/gs_runner.rs": "1158d1dce77cd4a3b63ada0263bffde8fb253ee94116583e9e623ba515ee863d",
+    "crates/runtime-bridge/src/gs_runtime.rs": "dfa1eb7a161cc0a954b4dd8469de82feff93b6734c552288dff0a4f51ff4a790",
+    "crates/runtime-bridge/src/lib.rs": "2833808c4b3e6c2bf6a8284b970b448584e1f8338508b72383d2f7ab93aac9bc",
+    "crates/launcher/src/main.rs": "1bf7769b8dc48a5a128b2cb189b06d14e8a6337110565ba931a219f94b536cb1",
+    "crates/launcher/examples/build_gs_runner.rs": "fe90103c4d1ddc750793ea005c31a613937a801d5100854e0a22cc6be2e56852",
+    "native/gs_wgpu/runtime/CMakeLists.txt": "29e01a680421a638f9811e9c1bd6bbe872987da4c691765807b6a08675079af4",
+    "native/spu2/RuntimeBridge.cpp": "d6d18afcca97cca5ba240e8849e78598737ed894300a9996bc1c24b8e71aacdd",
+    "patches/ps2-web-recomp-card-shutdown.toml": "6c90d9d85cc69ab61f8051731ce97a3cda86b2096ccad8a2ccab5dfad71a32ef",
+    "patches/ps2-web-recomp-gs-hardware.toml": "991d60b4ff44d1ee9a5910dfd796a3856b3a0a57c6c5fcc0727a37407fb2991d",
+    "patches/ps2-web-recomp-spu2-wide.toml": "ad76981a4ce6f61bb49b23c30a7d9881e6cf282c38b80a9b4636285420172eff",
+    "scripts/gs_native_smoke.py": "71d7148be3fbcde64d436e85047c50376dc38f55322630072fdfd5a554133674",
+    "tests/test_cli.py": "a73fd64536caa34d2d59772d48beac4b1dab5ecbc72695b343374879b2f72794"
+  },
+  "contract": {
+    "CLI": "build-gs --spu2 web-recomp|pcsx2; default web-recomp. Original DSP currently qualified only with GS/Metal.",
+    "cache": "Selected audio enum enters the runner revision tuple. Same game/AOT/inputs/GS component produce separate cache revisions for the two mixers.",
+    "link": "CMake removes exactly runtime/src/iop/hw.cpp and spu2.cpp from ps2runtime for pcsx2, then links the existing SPU2 bridge/component normally; no force-load or post-build relink.",
+    "receipt": "New origin and NativeBuild explicitly agree on spu2; new runs must report exactly one matching linked-backend marker. Missing fields on old artifacts retain the previous contract.",
+    "snapshot_formats": {
+      "metal_web_recomp": 12,
+      "metal_pcsx2": 13,
+      "experimental_wgpu_web_recomp": 11
+    },
+    "snapshot_validation": "Version check precedes ee tag/CPU/RAM reads in machine_state. No payload conversion or version masking. Prior private original-DSP v12 prototypes are not migrated.",
+    "normal_game_receipts_AOT_headers_or_cards_changed": false,
+    "default_DSP_or_graphics_adoption": false
+  },
+  "own_CLI": {
+    "original_DSP": {
+      "result": {
+        "private_file": ".work/gs-native-smoke/1795029441602665000/result.json",
+        "sha256": "fba52b047c9823dbfeaa02fecf07c1bde66940b3b0d196f98d0b5a26788d0fe0"
+      },
+      "supervisor": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/cli-pcsx2-01/result.json",
+        "sha256": "5b2d88133dd9ab8820ee689ce6228cbc2a67f2654be1703db07f6f6f64ab16bd"
+      },
+      "actual_CLI_and_source_build": true,
+      "snapshot_format": 13,
+      "scales": [
+        1,
+        2,
+        4
+      ],
+      "frames_per_run": 4,
+      "same_backend_snapshot_restore": true,
+      "wrong_audio_header_refused": true,
+      "negative_controls": [
+        "changed-shader",
+        "changed-origin",
+        "changed-runner",
+        "changed-elf",
+        "changed-transitive-library",
+        "changed-library-notice",
+        "linked-shader",
+        "unlisted-library",
+        "wrong-backend",
+        "wrong-spu2",
+        "wrong-game",
+        "escaped-save",
+        "unbounded-headless",
+        "stale-aot-rebuild"
+      ],
+      "developer_libraries_and_GS_build_cache_denied": true,
+      "resource_cache_absent": true,
+      "bundled_dylibs": 8,
+      "ordinary_receipt_runner_and_card_unchanged": true,
+      "failed_rebuild_retains_runnable_artifact": true
+    },
+    "default_DSP": {
+      "result": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/default-cli-01/result.json",
+        "sha256": "96f0d690559835bc1585fb2abfb135ef775ca6f904139a49d22e191ea05ca8db"
+      },
+      "CLI_option_omitted": true,
+      "effective_spu2": "web-recomp",
+      "snapshot_format": 12,
+      "scales": [
+        1,
+        2,
+        4
+      ],
+      "same_backend_snapshot_restore": true,
+      "real_v12_v13_cross_states_refused_both_directions": true,
+      "same_AOT_inputs_GS_component_but_different_cache_revision": true,
+      "original_selected_receipt_restored": true
+    },
+    "historical_receipt": {
+      "result": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/legacy-receipt-01/result.json",
+        "sha256": "77f4500597a63b08614979ee28d9257494b42fd3adb6fe471915faef2352baaf"
+      },
+      "missing_spu2_fields_in_receipt_and_origin": true,
+      "actual_verify_and_run_with_new_CLI": true,
+      "original_files_and_card_unchanged": true
+    },
+    "scope": "Own synthetic ELF/ISO and four-frame timing loop. Runs have zero game GIF/primitives and dummy audio. No window, game FPS or physical-device listening acceptance."
+  },
+  "game_builds": {
+    "gow1": {
+      "Rust_build": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/public-gow1-pcsx2-01/build.json",
+        "sha256": "ac2d56431944b7c0316365f9f1c7b88baf2eaf54600157637e1b86d1a92155f6"
+      },
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow1/6e46afbec2cf368aa7d9d0344b012303e180de0a669de06a0fd4c6126ada65ab/origin.json",
+        "sha256": "e64c15b8802d2df962cdedfb550b32091abcc91e8ceec2b0a0e3a4d1922cbad7"
+      },
+      "runner_sha256": "20d9168bfdddf2e3360a764d39dca818f36a9b4ddedb8be14f3287cc07dfe430",
+      "CMake_link_map": {
+        "private_file": ".work/gs-wgpu/runners/gow1/6e46afbec2cf368aa7d9d0344b012303e180de0a669de06a0fd4c6126ada65ab/build/ps2run_gs.map",
+        "sha256": "b3e59ca000da860f53182a14fc14be288102cee141a4aa170b7802bfb0de7223"
+      },
+      "ordinary_AOT_and_13_header_binding_preserved": true,
+      "replacement_units_excluded_and_no_manual_relink": true,
+      "gameplay": {
+        "process": {
+          "private_file": ".work/m6-spu2-selection/2026-11-18/gow1/menu-load-01/result.json",
+          "sha256": "1a3ef4a10af162412b7a42c91ce06ebcf9adf8705b7e805b61fe7b82317f325a"
+        },
+        "prior_original_DSP_capture": {
+          "private_file": ".work/m6-spu2-eof/2026-11-18/gow1-candidate/menu-load-01/result.json",
+          "sha256": "1ce01fb372a97999258e0033aeaca734cffeef33bfa81cd99413e8c7d427524d"
+        },
+        "scale": 2,
+        "cold_boot_real_card_menu_load": true,
+        "frames": 3001,
+        "all_10_images_and_entire_PCM_equal": true,
+        "linked_backend_reported_once": true,
+        "snapshot": {
+          "bytes": 42105648,
+          "sha256": "19b492708d5a99766cd7375cac87f01528dcfc4cd1a595c3afb499abbe384865",
+          "version": 13
+        },
+        "new_full_game_snapshot_restore_or_state_equivalence_accepted": false
+      },
+      "cross_snapshot_refusals": {
+        "refuse-v12-01": {
+          "result": {
+            "private_file": ".work/m6-spu2-selection/2026-11-18/gow1/refuse-v12-01/result.json",
+            "sha256": "fcc8f2e22a9d178737b6f23d793fa23d5152aac7c691199504a7bf47cde56c59"
+          },
+          "exit": 1,
+          "state_header_version": 12,
+          "expected_early_header_error": true,
+          "execution_loop_not_started": true,
+          "source_state_and_cards_unchanged": true
+        },
+        "refuse-v13-01": {
+          "result": {
+            "private_file": ".work/m6-spu2-selection/2026-11-18/gow1/refuse-v13-01/result.json",
+            "sha256": "7f63287194a14930cb7e7652dc59e3cf177cbd70010c025218d6617a27589238"
+          },
+          "exit": 1,
+          "state_header_version": 13,
+          "expected_early_header_error": true,
+          "execution_loop_not_started": true,
+          "source_state_and_cards_unchanged": true
+        }
+      },
+      "component_gate": {
+        "result": {
+          "private_file": ".work/spu2-native/1795029282362951000/result.json",
+          "sha256": "7f9434fd8e7f013084e44cba637d4a5ceb8bc0c2f653f30304d057795e680ca0"
+        },
+        "process": {
+          "private_file": ".work/m6-spu2-selection/2026-11-18/public-gow1-check-01/result.json",
+          "sha256": "9f57b63e2d34f27b05db90121f6eda28fb0314629ef3a79d09e9a342ba2e1ab3"
+        },
+        "strict_equal": true,
+        "original_DSP_inputs": 20,
+        "original_DSP_files_compared": 120,
+        "DMA_state_checks": 115,
+        "IRQ_word_cases": 792,
+        "IRQ_completion_cases": 5148,
+        "fresh_processes": 2,
+        "EOF_cases": 64,
+        "guest_CPU_or_game_AOT_or_physical_audio": false
+      },
+      "protected_cards_unchanged": true
+    },
+    "gow2": {
+      "Rust_build": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/public-gow2-pcsx2-01/build.json",
+        "sha256": "b9510df25c40e38c86bc027b2cda214cbea0b07142d943476c322df3a29c988a"
+      },
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow2/11ebd8cd2715a385683a74ffd52e924f402c76e0c3f0e740f78f28cccb4d9f13/origin.json",
+        "sha256": "5f94da61e3ae152c176e114ad98e88179eb64d2b96d9376ff50a389b4bac6234"
+      },
+      "runner_sha256": "9ea2f365b3acce4e30ac3d20aa7587b846a8452a963770397e934372bfca2fdd",
+      "CMake_link_map": {
+        "private_file": ".work/gs-wgpu/runners/gow2/11ebd8cd2715a385683a74ffd52e924f402c76e0c3f0e740f78f28cccb4d9f13/build/ps2run_gs.map",
+        "sha256": "ebacb7794a6ee05b601df300db5c748119c7c3c7df709e76cd749473ef4fe231"
+      },
+      "ordinary_AOT_and_13_header_binding_preserved": true,
+      "replacement_units_excluded_and_no_manual_relink": true,
+      "gameplay": {
+        "process": {
+          "private_file": ".work/m6-spu2-selection/2026-11-18/gow2/menu-load-01/result.json",
+          "sha256": "7f3ee46da197c3a5eabb5ef0eee96131e2eabeafc41fcd2fc5a3eb59be3d5a6a"
+        },
+        "prior_original_DSP_capture": {
+          "private_file": ".work/m6-spu2-gameplay/2026-11-18/gow2/menu-load-01/result.json",
+          "sha256": "0ffa46d1b75c965fafd6db4d9aca7ebf4ce823f420449dc04d96a3d12b71a378"
+        },
+        "scale": 2,
+        "cold_boot_real_card_menu_load": true,
+        "frames": 3001,
+        "all_10_images_and_entire_PCM_equal": true,
+        "linked_backend_reported_once": true,
+        "snapshot": {
+          "bytes": 42105602,
+          "sha256": "fb643eee1aa095374f6ebf0e415c6358e332ebc53cc8d88b5fc76d6afabe4767",
+          "version": 13
+        },
+        "new_full_game_snapshot_restore_or_state_equivalence_accepted": false
+      },
+      "cross_snapshot_refusals": {
+        "refuse-v12-01": {
+          "result": {
+            "private_file": ".work/m6-spu2-selection/2026-11-18/gow2/refuse-v12-01/result.json",
+            "sha256": "684bf1c54937da196d4858a344359bff1d68de825e064c0a7ca2b6cd55091e90"
+          },
+          "exit": 1,
+          "state_header_version": 12,
+          "expected_early_header_error": true,
+          "execution_loop_not_started": true,
+          "source_state_and_cards_unchanged": true
+        },
+        "refuse-v13-01": {
+          "result": {
+            "private_file": ".work/m6-spu2-selection/2026-11-18/gow2/refuse-v13-01/result.json",
+            "sha256": "e125719fe2f5bf6c20d3df9d4c8c09000f8154243798b624315b11b410654c0a"
+          },
+          "exit": 1,
+          "state_header_version": 13,
+          "expected_early_header_error": true,
+          "execution_loop_not_started": true,
+          "source_state_and_cards_unchanged": true
+        }
+      },
+      "component_gate": {
+        "result": {
+          "private_file": ".work/spu2-native/1795029443998244000/result.json",
+          "sha256": "7f9434fd8e7f013084e44cba637d4a5ceb8bc0c2f653f30304d057795e680ca0"
+        },
+        "process": {
+          "private_file": ".work/m6-spu2-selection/2026-11-18/public-gow2-check-01/result.json",
+          "sha256": "23ec586528c4cae093231e20e0c4512d76a9e65b36cc83c937b904e2906b58c3"
+        },
+        "strict_equal": true,
+        "original_DSP_inputs": 20,
+        "original_DSP_files_compared": 120,
+        "DMA_state_checks": 115,
+        "IRQ_word_cases": 792,
+        "IRQ_completion_cases": 5148,
+        "fresh_processes": 2,
+        "EOF_cases": 64,
+        "guest_CPU_or_game_AOT_or_physical_audio": false
+      },
+      "protected_cards_unchanged": true
+    }
+  },
+  "checks": {
+    "normal": {
+      "private_file": ".work/m6-spu2-selection/2026-11-18/project-check-02/result.json",
+      "sha256": "cfa27d3971e82f796bec97d9fb6226322eada8d40e65d54ba6c7f298888442a5"
+    },
+    "Rust_tests": 37,
+    "Python_tests": 74,
+    "fmt_clippy": true
+  },
+  "link_map_validation_note": "Initial evidence matcher conflated the EE and IOP hw.cpp.o basenames. Actual compile_commands exclude the two IOP units, retain EE hw.cpp, and attribute IOP hw::reset to HwWrapper.cpp.o. No implementation or result normalization was used.",
+  "protected_cards": [
+    {
+      "game": "gow1",
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged": true
+    },
+    {
+      "game": "gow2",
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged": true
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "role": "Original two-slot reference interchange baseline",
+      "unchanged": true
+    }
+  ],
+  "limits": [
+    "Original DSP remains opt-in. No default replacement or retirement of the current mixer/graphics, and no adoption of the private wgpu renderer.",
+    "Own-program snapshot restore and early cross-backend rejection do not establish whole-game state equivalence. Game snapshots were written; new same-backend whole-game roundtrips remain unqualified.",
+    "The game-image/PCM comparison uses prior original-DSP candidates, without changing their clocks or resynchronizing the earlier mixer. It does not certify independent PS2 game timing/fidelity or campaigns.",
+    "Physical-controller input, real-device listening, long AV sync, focused 1x/2x/3x/4K CPU/GPU/VU profiling, packaged candidate DSP, actual Linux/Windows and trusted macOS signing/notarization remain open. M5/M6/M7 remain open."
+  ]
+}

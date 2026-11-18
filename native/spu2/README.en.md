@@ -15,7 +15,9 @@ nor a replacement for the runner's state format.
 Explicit ps2_reloaded_spu2_routing_checks, ps2_reloaded_spu2_state_checks and
 ps2_reloaded_iop_dma_irq_checks targets use own data and the real runtime,
 without executing guest CPUs or opening windows/physical audio. This subdirectory is excluded from default
-builds. Games retain the previous SPU2 until acceptance.
+builds. The previous mixer remains the default; build-gs --spu2 pcsx2
+selects the candidate explicitly with GS/Metal and its own v13 snapshots.
+Default adoption remains pending.
 
 The first candidate refuses transfers crossing the contiguous IOP RAM end;
 mirrored mapping still requires implementation/qualification. Cancellation,

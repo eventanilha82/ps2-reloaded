@@ -956,8 +956,8 @@ class Ring {
 
 [[files]]
 path = "runtime/src/system.cpp"
-before_sha256 = "a5256f1a134267ff07abc3e2d3031bf80af10a1bf416a4dd7c9dbde476ad1325"
-after_sha256 = "6ac7caabef9cc0636aa1e66cfaddcd75cb43c49951a62ced95d59e1e8903179f"
+before_sha256 = "75f78b734302b513a73dcfe18aaf45a59b8fa6933248040883ca71d0f6a470f6"
+after_sha256 = "a11a49af25aac43533a907f10c2200d3b8b9da2278a6854823a5a8fa73dd5584"
 [[files.edits]]
 before = '''
 }
@@ -1026,7 +1026,7 @@ void machine_state(state::Stream &s) {
     std::uint32_t version = kStateVersion;
     s.pod(version);
     if (std::memcmp(magic, kStateMagic, sizeof magic) != 0) throw std::runtime_error("not a state file");
-    if (version != kStateVersion && !(s.loading() && version == 10)) throw std::runtime_error("state from another graphics backend or version");
+    if (version != kStateVersion && !(s.loading() && version == 10)) throw std::runtime_error("state from another graphics/SPU2 backend or version");
     s.set_version(version);
     s.tag("ee");
     s.pod(g_cpu);
@@ -1044,7 +1044,11 @@ constexpr std::uint32_t kStateVersion = 11; // Experimental GS/wgpu; normal runn
 '''
 after = '''
 #ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_SPU2_PCSX2
+constexpr std::uint32_t kStateVersion = 13;
+#else
 constexpr std::uint32_t kStateVersion = 12;
+#endif
 constexpr bool kLegacyGSState = false;
 #else
 constexpr std::uint32_t kStateVersion = 11;
@@ -1054,10 +1058,10 @@ constexpr bool kLegacyGSState = true;
 
 [[files.edits]]
 before = '''
-    if (version != kStateVersion && !(s.loading() && version == 10)) throw std::runtime_error("state from another graphics backend or version");
+    if (version != kStateVersion && !(s.loading() && version == 10)) throw std::runtime_error("state from another graphics/SPU2 backend or version");
 '''
 after = '''
-    if (version != kStateVersion && !(kLegacyGSState && s.loading() && version == 10)) throw std::runtime_error("state from another graphics backend or version");
+    if (version != kStateVersion && !(kLegacyGSState && s.loading() && version == 10)) throw std::runtime_error("state from another graphics/SPU2 backend or version");
 '''
 
 [[files]]

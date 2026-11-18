@@ -97,6 +97,7 @@ void set_sink(std::function<void(const std::int16_t*, std::size_t)> value) {
     sink = std::move(value);
 }
 void finish() { dsp::flush_output(); }
+const char* backend_name() { return "pcsx2"; }
 void dump_voices() { dsp::dump_voices(); }
 void dump_audio(const char* path) {
     auto* file = std::fopen(path, "wb");

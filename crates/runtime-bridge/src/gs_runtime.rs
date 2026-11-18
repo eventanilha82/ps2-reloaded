@@ -1,6 +1,7 @@
 //! Register a native GS build without replacing the ordinary AOT receipt.
 use crate::{
     ContextPaths, RUNTIME_REV, Receipt, SDK_REV, gs_backend::Backend, gs_runner, gs_source, sha256,
+    spu2,
 };
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify};
@@ -17,6 +18,8 @@ use std::{
 pub struct NativeBuild {
     pub format: u32,
     pub backend: Backend,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spu2: Option<spu2::Backend>,
     pub build: Receipt,
     pub origin_sha256: String,
 }
@@ -28,6 +31,8 @@ struct Origin {
     format: u32,
     game_id: String,
     backend: Backend,
+    #[serde(default)]
+    spu2: Option<spu2::Backend>,
     host_os: String,
     host_arch: String,
     runtime_rev: String,
@@ -75,6 +80,7 @@ fn validate_origin(origin: &Origin, build: &NativeBuild) -> Result<()> {
             && build.format == 1
             && origin.game_id == build.build.game_id
             && origin.backend == build.backend
+            && origin.spu2 == build.spu2
             && origin.backend == Backend::native_for(std::env::consts::OS)?
             && origin.host_os == build.build.host_os
             && origin.host_arch == build.build.host_arch
@@ -91,7 +97,12 @@ fn validate_origin(origin: &Origin, build: &NativeBuild) -> Result<()> {
         .backend
         .require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
     ensure!(
-        build.backend == Backend::Metal && origin.snapshot_format == 12,
+        build.backend == Backend::Metal
+            && origin.snapshot_format
+                == origin
+                    .spu2
+                    .unwrap_or_default()
+                    .snapshot_format(build.backend)?,
         "Unsupported native GS resource/state contract"
     );
     crate::gs_metal::verify_inventory(&origin.metal_resource_files)?;
@@ -234,6 +245,7 @@ pub(crate) fn register(
     let selected = NativeBuild {
         format: 1,
         backend: built.backend,
+        spu2: Some(built.spu2),
         build: receipt,
         origin_sha256: hash,
     };
@@ -330,8 +342,22 @@ pub(crate) fn prepare_launch_libraries(build: &NativeBuild, executable: &Path) -
     Ok(())
 }
 
-pub(crate) fn check_log(text: &str, backend: Backend, scale: u32) -> Result<()> {
+pub(crate) fn check_log(
+    text: &str,
+    backend: Backend,
+    scale: u32,
+    audio: Option<spu2::Backend>,
+) -> Result<()> {
     crate::check_run_log(text)?;
+    if let Some(audio) = audio {
+        let expected = format!("[spu2] backend={}", audio.name());
+        ensure!(
+            text.lines()
+                .filter(|line| line.starts_with("[spu2] backend="))
+                .eq([expected.as_str()]),
+            "Native SPU2 backend differs from its receipt or was not reported"
+        );
+    }
     let report = format!(
         "[gpu] internal scale: requested={scale} effective={scale} backend=GS/{}",
         backend.name()
@@ -365,12 +391,47 @@ mod tests {
     use super::*;
 
     #[test]
+    fn old_receipts_and_explicit_audio_keep_separate_contracts() -> Result<()> {
+        let mut value = serde_json::json!({"format":1,"backend":"metal","origin_sha256":"own-origin",
+            "build":{"format":1,"game_id":"own","source":"own.iso","iso_sha256":"own-disc",
+                "elf_sha256":"own-elf","executable_sha256":"own-runner","runtime_rev":"own-runtime",
+                "sdk_rev":"own-sdk","host_os":"macos","host_arch":"aarch64","runner":"own-runner",
+                "elf":"own.elf","save_dir":"own-saves","build_log":"own.log","generated_units":1,
+                "revision_status":"synthetic","exploration_halt":null}});
+        let legacy: NativeBuild = serde_json::from_value(value.clone())?;
+        assert_eq!(legacy.spu2, None);
+        value["spu2"] = serde_json::json!("pcsx2");
+        let original: NativeBuild = serde_json::from_value(value.clone())?;
+        assert_eq!(original.spu2, Some(spu2::Backend::Pcsx2));
+        value["spu2"] = serde_json::json!("unknown");
+        assert!(serde_json::from_value::<NativeBuild>(value).is_err());
+        let good = "[gpu] internal scale: requested=2 effective=2 backend=GS/metal\n\
+                    [ee] halted: frame limit reached\n\
+                    [host-lifecycle] GS and surface destroyed on owner\n\
+                    EXPLICIT_STOP: AOT GS/metal returned result=0\n";
+        let reported = format!("[spu2] backend=pcsx2\n{good}");
+        assert!(check_log(&reported, Backend::Metal, 2, Some(spu2::Backend::Pcsx2)).is_ok());
+        assert!(check_log(good, Backend::Metal, 2, Some(spu2::Backend::Pcsx2)).is_err());
+        assert!(check_log(&reported, Backend::Metal, 2, Some(spu2::Backend::WebRecomp)).is_err());
+        assert!(
+            check_log(
+                &format!("[spu2] backend=pcsx2\n{reported}"),
+                Backend::Metal,
+                2,
+                Some(spu2::Backend::Pcsx2)
+            )
+            .is_err()
+        );
+        Ok(())
+    }
+
+    #[test]
     fn native_stop_requires_backend_scale_halt_and_owner_cleanup() {
         let good = "[gpu] internal scale: requested=2 effective=2 backend=GS/metal\n\
                     [ee] halted: frame limit reached\n\
                     [host-lifecycle] GS and surface destroyed on owner\n\
                     EXPLICIT_STOP: AOT GS/metal returned result=0\n";
-        assert!(check_log(good, Backend::Metal, 2).is_ok());
+        assert!(check_log(good, Backend::Metal, 2, None).is_ok());
         for (from, to) in [
             ("backend=GS/metal", "backend=GS/wgpu"),
             ("effective=2", "effective=1"),
@@ -380,7 +441,7 @@ mod tests {
             ("returned result=0", "returned result=1"),
             ("EXPLICIT_STOP:", "INCOMPLETE_STOP:"),
         ] {
-            assert!(check_log(&good.replace(from, to), Backend::Metal, 2).is_err());
+            assert!(check_log(&good.replace(from, to), Backend::Metal, 2, None).is_err());
         }
         for error in [
             "HOST_ERROR: error",
@@ -389,9 +450,9 @@ mod tests {
             "[gpu] error 1",
             "EXPLICIT_STOP: AOT GS/metal exception at frame=2: error",
         ] {
-            assert!(check_log(&format!("{good}{error}\n"), Backend::Metal, 2).is_err());
+            assert!(check_log(&format!("{good}{error}\n"), Backend::Metal, 2, None).is_err());
         }
-        assert!(check_log("", Backend::Metal, 1).is_err());
-        assert!(check_log(good, Backend::Metal, 1).is_err());
+        assert!(check_log("", Backend::Metal, 1, None).is_err());
+        assert!(check_log(good, Backend::Metal, 1, None).is_err());
     }
 }

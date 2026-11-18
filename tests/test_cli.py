@@ -41,6 +41,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.run_cli("run", "gow2", "--frames", "no").returncode, 2)
         self.assertEqual(self.run_cli("inspect").returncode, 2)
         self.assertEqual(self.run_cli("build-gs", "gow2").returncode, 2)
+        self.assertEqual(self.run_cli("build-gs", "gow2", "own.tar.gz", "--spu2", "unknown").returncode, 2)
         self.assertEqual(self.run_cli("run", "gow2", "--native-gs=true").returncode, 2)
         for scale in ["0", "9", "-1", "2x"]:
             self.assertEqual(self.run_cli("run", "gow2", "--scale", scale).returncode, 2)

@@ -17,7 +17,9 @@ Os targets explícitos ps2_reloaded_spu2_routing_checks,
 ps2_reloaded_spu2_state_checks e ps2_reloaded_iop_dma_irq_checks usam dados
 próprios e o runtime real, sem executar uma CPU guest ou abrir janela/áudio
 físico. O subdiretório fica fora
-do build padrão. Os jogos continuam com o SPU2 anterior até o aceite.
+do build padrão. O mixer padrão continua anterior; build-gs --spu2 pcsx2
+ativa a candidata explicitamente em GS/Metal, com snapshot próprio v13.
+Adoção como padrão continua pendente.
 
 A primeira candidata recusa transferências que cruzam o fim da RAM IOP
 contígua; o mapeamento espelhado ainda precisa de implementação/qualificação.

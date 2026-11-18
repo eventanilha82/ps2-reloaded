@@ -2,7 +2,7 @@
 use crate::native_inputs::collect;
 use crate::{
     ContextPaths, RUNTIME_REV, SDK_REV, check_runtime_revision, gs_backend::Backend, gs_component,
-    gs_source, native_arch, prepare_stage, run_logged, sha256, source_patch, verify,
+    gs_source, native_arch, prepare_stage, run_logged, sha256, source_patch, spu2, verify,
 };
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance};
@@ -18,6 +18,7 @@ use std::{
 #[derive(Debug, Serialize)]
 pub struct Build {
     pub backend: Backend,
+    pub spu2: spu2::Backend,
     pub format: u32,
     pub game_id: String,
     pub directory: PathBuf,
@@ -57,6 +58,7 @@ fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
         "crates/runtime-bridge/src/native_tools.rs",
         "crates/runtime-bridge/src/source_patch.rs",
         "crates/runtime-bridge/src/gs_runner.rs",
+        "crates/runtime-bridge/src/spu2.rs",
         "crates/runtime-bridge/src/gs_runtime.rs",
         "crates/runtime-bridge/src/macos_libraries.rs",
         "crates/runtime-bridge/src/gs_backend.rs",
@@ -192,9 +194,21 @@ pub fn build_for_backend(
     backend: Backend,
     cancel: &AtomicBool,
 ) -> Result<Build> {
+    build_with_spu2(ctx, archive, id, backend, spu2::Backend::default(), cancel)
+}
+
+pub fn build_with_spu2(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    backend: Backend,
+    audio: spu2::Backend,
+    cancel: &AtomicBool,
+) -> Result<Build> {
     backend.require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    audio.snapshot_format(backend)?;
     let _game_guard = ctx.lock(id)?;
-    build_locked(ctx, archive, id, backend, cancel)
+    build_locked(ctx, archive, id, backend, audio, cancel)
 }
 
 /// Build and register a native artifact under the same per-game instance lock.
@@ -204,10 +218,21 @@ pub fn build_and_register(
     id: &str,
     cancel: &AtomicBool,
 ) -> Result<crate::gs_runtime::NativeBuild> {
+    build_and_register_with_spu2(ctx, archive, id, spu2::Backend::default(), cancel)
+}
+
+pub fn build_and_register_with_spu2(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    audio: spu2::Backend,
+    cancel: &AtomicBool,
+) -> Result<crate::gs_runtime::NativeBuild> {
     let backend = Backend::native_for(std::env::consts::OS)?;
     backend.require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    audio.snapshot_format(backend)?;
     let _game_guard = ctx.lock(id)?;
-    let built = build_locked(ctx, archive, id, backend, cancel)?;
+    let built = build_locked(ctx, archive, id, backend, audio, cancel)?;
     crate::gs_runtime::register(ctx, &built, cancel)
 }
 
@@ -216,8 +241,10 @@ fn build_locked(
     archive: &Path,
     id: &str,
     backend: Backend,
+    audio: spu2::Backend,
     cancel: &AtomicBool,
 ) -> Result<Build> {
+    let snapshot_format = audio.snapshot_format(backend)?;
     let receipt_path = ctx.receipt_path(id)?;
     let receipt_bytes = fs::read(&receipt_path)
         .with_context(|| format!("No build for {id}. Build your ISO first"))?;
@@ -272,6 +299,7 @@ fn build_locked(
         &own_inputs,
         &component_bytes,
         backend,
+        audio,
         std::env::consts::OS,
         std::env::consts::ARCH,
         RUNTIME_REV,
@@ -366,6 +394,7 @@ fn build_locked(
         .arg(format!("-DPS2_RELOADED_GAME_AOT={}", game_aot.display()))
         .arg(format!("-DPS2_RELOADED_INPUT_REVISION={revision}"));
     configure.arg(format!("-DPS2_RELOADED_GS_BACKEND={}", backend.name()));
+    configure.arg(format!("-DPS2_RELOADED_SPU2_BACKEND={}", audio.name()));
     if backend == Backend::Metal {
         configure.arg(format!(
             "-DPS2_RELOADED_GS_METAL_RESOURCES={}",
@@ -442,7 +471,7 @@ fn build_locked(
     }
     let library_bundle = libraries.as_ref().map(|(bundle, _)| bundle);
     let origin_bytes = serde_json::to_vec_pretty(
-        &serde_json::json!({"format":1,"state":"build_complete; not_executed","experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,"inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),"resource_directory":component_origin.resource_directory,"metal_resource_files":component_origin.metal_resource_files,"linked_library_sha256":component_origin.linked_library_sha256,"library_bundle":library_bundle,"game_AOT_sha256":game_hash,"normal_runner_sha256":runner_hash,"AOT_runtime_headers":headers,"stage_files":staged_files,"runner_sha256":sha256(&output)?,"iso_sha256":receipt.iso_sha256,"elf_sha256":receipt.elf_sha256,"normal_receipt_sha256":identify::hex(&identify::sha256(&receipt_bytes)),"normal_receipt_changed":false,"normal_save_writes":false,"snapshot_format":if backend==Backend::Metal {12}else{11},"snapshot_acceptance":"Experimental; backend identity is explicit. Target-size history retained, GPU pixel history and full game-state acceptance remain open"}),
+        &serde_json::json!({"format":1,"state":"build_complete; not_executed","experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"spu2":audio,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,"inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),"resource_directory":component_origin.resource_directory,"metal_resource_files":component_origin.metal_resource_files,"linked_library_sha256":component_origin.linked_library_sha256,"library_bundle":library_bundle,"game_AOT_sha256":game_hash,"normal_runner_sha256":runner_hash,"AOT_runtime_headers":headers,"stage_files":staged_files,"runner_sha256":sha256(&output)?,"iso_sha256":receipt.iso_sha256,"elf_sha256":receipt.elf_sha256,"normal_receipt_sha256":identify::hex(&identify::sha256(&receipt_bytes)),"normal_receipt_changed":false,"normal_save_writes":false,"snapshot_format":snapshot_format,"snapshot_acceptance":"Experimental; backend identity is explicit. Target-size history retained, GPU pixel history and full game-state acceptance remain open"}),
     )?;
     // Compilation/signing never touch this installed artifact. A failed rebuild
     // leaves the last verified runner available, independently of build outputs.
@@ -465,6 +494,7 @@ fn build_locked(
     }
     Ok(Build {
         backend,
+        spu2: audio,
         format: 1,
         game_id: id.into(),
         directory,

@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Native-build SPU2 (C54):** experimental --spu2 pcsx2, cache/receipt/log
+  identity and GS/Metal v13 snapshots. The web-recomp/v12 default and older
+  receipts remain supported; memory cards are unchanged.
+
 - **PCM finalization (C53):** submits the candidate DSP partial batch before
   EOF without new cycles or gain changes. Regression over every residue modulo
   32 samples, with original PCM, WAV and the existing transport.

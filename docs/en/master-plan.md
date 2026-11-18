@@ -111,6 +111,10 @@ and full campaigns explicit.
   Rust/CMake targets, 20 inputs/120 reference-equal files, 115 DMA/IRQ/state
   checks and two fresh-process resumptions. No game adoption.
   [Scope](../evidence/spu2-runtime-bridge.json).
+- [x] Rust/CLI/CMake SPU2 selection: opt-in candidate, cache/receipt/log
+  identity and separate v12/v13 snapshots. Own-program CLI, an older receipt
+  and both-game loads checked. Default adoption, listening/AV sync and
+  packaging retain acceptance criteria. [C54](../evidence/spu2-build-selection.json).
 - [x] Candidate PCM finalization before EOF: 64 own sample counts, every
   residue modulo 32, WAV and the existing transport against original PCM.
   No new cycles; not listening/AV sync acceptance. [C53](../evidence/spu2-producer-eof.json).

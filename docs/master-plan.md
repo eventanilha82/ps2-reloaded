@@ -112,6 +112,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Rust/CMake explícitos, 20 entradas/120 arquivos iguais à referência,
   115 checks DMA/IRQ/estado e duas retomadas em processos novos.
   Sem adoção pelos jogos. [Escopo](evidence/spu2-runtime-bridge.json).
+- [x] Seleção SPU2 no Rust/CLI/CMake: candidata opt-in, identidade de cache,
+  receipt e log; snapshots v12/v13 separados. CLI com programa próprio,
+  compatibilidade de receipt antigo e loads dos dois jogos conferidos.
+  Padrão, escuta/AV sync e pacote mantêm aceite próprio. [C54](evidence/spu2-build-selection.json).
 - [x] Finalização PCM da candidata antes do EOF: 64 contagens próprias,
   todos os resíduos de 32, WAV e transporte existente contra PCM original.
   Sem novos ciclos; não constitui escuta/AV sync. [C53](evidence/spu2-producer-eof.json).

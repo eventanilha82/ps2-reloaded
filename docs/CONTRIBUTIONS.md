@@ -568,3 +568,19 @@ comparado ao prefixo de tamanho conhecido da captura original congelada,
 com os mesmos estímulos; não há alinhamento temporal ou tolerância.
 [Contrato](audio-timing.md#finalização-do-produtor-pcm) ·
 [Evidência](evidence/spu2-producer-eof.json).
+
+## C54 — Seleção SPU2 no build e no estado
+
+Destino: PS2 Web Recomp (interface runtime) e PS2 Reloaded (orquestração);
+rascunho local, sem envio externo. Rust seleciona o mixer explicitamente,
+associa a escolha ao cache e ao receipt, e verifica o relato do código ligado.
+O CMake substitui as duas unidades IOP correspondentes. GS/Metal usa snapshot
+v12 com web-recomp e v13 com pcsx2; o cabeçalho recusa outra combinação antes
+do payload CPU/RAM. O padrão e os memory cards permanecem.
+
+CLI real com ELF/ISO próprios verifica build, recursos independentes,
+execução em 1×/2×/4×, restore, recusas e preservação após rebuild falho.
+Receipts históricos sem SPU2 foram lidos/executados pela CLI nova. Loads dos
+dois GoWs preservam 20 imagens e PCM da candidata anterior; quatro recusas
+cruzadas v12/v13 antecedem o loop. Não é aceite de FPS/áudio, campanha ou
+migração de snapshots privados antigos. [Evidência](evidence/spu2-build-selection.json).

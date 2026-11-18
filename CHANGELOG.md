@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **SPU2 no build nativo (C54):** opção experimental --spu2 pcsx2, identidade
+  no cache/receipt/log e snapshots GS/Metal v13. O padrão web-recomp/v12 e
+  receipts antigos permanecem aceitos; memory cards não mudam.
+
 - **Finalização PCM (C53):** entrega do lote parcial do DSP candidato antes
   do EOF, sem novos ciclos ou mudança de ganho. Regressão em todos os resíduos
   de 32 amostras, com PCM original, WAV e transporte existente.

@@ -37,6 +37,9 @@ enum Action {
     BuildGs {
         game: String,
         source_archive: PathBuf,
+        /// SPU2 mixer (experimental); keeps the current backend by default.
+        #[arg(long, value_parser = ["web-recomp", "pcsx2"], default_value = "web-recomp")]
+        spu2: String,
     },
     /// Verify the build then run the existing native executable.
     Run {
@@ -104,11 +107,13 @@ fn execute(cli: Cli) -> Result<()> {
         Action::BuildGs {
             game,
             source_archive,
+            spu2,
         } => {
-            let selected = runtime_bridge::gs_runner::build_and_register(
+            let selected = runtime_bridge::gs_runner::build_and_register_with_spu2(
                 &ctx,
                 &source_archive,
                 &game,
+                runtime_bridge::spu2::Backend::parse(&spu2)?,
                 &cancel,
             )?;
             println!("{}", serde_json::to_string_pretty(&selected)?);
