@@ -1,0 +1,306 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "host": "macOS ARM64 / Apple M4",
+  "status": "Color-target history preservation is sufficient in a private counterfactual for the first2x post-load frame of both games and96 own histories at1/2/4x. Product codec and defaults are unchanged; general snapshot acceptance remains open.",
+  "source_base_commit": "79116d3f9ec02808f2909902a4dfe4f1494396f3",
+  "product_source_sha256": {
+    "native/gs_wgpu/AotSession.cpp": "cc65d94117e8925f1a953665cb81f413dd4d8ae2d671a09e27b4ba2aadefd00f",
+    "native/gs_wgpu/runtime/RuntimeBridge.cpp": "e8b3517e7f7c44aadb7c5fbaac392e3d11c22024344d90935d557c789bebbe8a",
+    "native/gs_wgpu/tests/rta_clear.inc": "3221826cfbbe25aa689f28c36eedc03460af0d663447373ed1f17b9368803638",
+    "patches/pcsx2-gs-target-history.toml": "a1f62f18ba6265edba70f0a62f6a0c1f5f38eb9cbc57cecd3d607ced86562b08"
+  },
+  "protocol": {
+    "actual_corrected_artifacts": "macos-native-gs-update.json",
+    "snapshot_version": 13,
+    "seed_frame": 3000,
+    "cut_frame": 3060,
+    "sample_frame": 3061,
+    "stop_frame": 3063,
+    "internal_scale": 2,
+    "sample_dimensions": [
+      1024,
+      896
+    ],
+    "presses": [
+      "3010:square:8",
+      "3030:triangle:8"
+    ],
+    "capture": "Only frame3061 is requested; every pixel/channel of that first post-load image is compared without tolerance, rescaling or cropping. Subsequent-frame fidelity is not inferred.",
+    "arms": [
+      "Unmodified artifact: continuous and fresh-process resumed",
+      "Private observer: continuous and fresh-process resumed, with metadata/color downloads but no history restoration",
+      "Private counterfactual: continuous capture and fresh-process resumed with color-target metadata/pixels restored",
+      "Same counterfactual binary and snapshot, with only copied sidecar subpixel values collapsed to top-left per2x2 block"
+    ],
+    "headless": true,
+    "audio": "SDL dummy; PCM compared before transport, no physical listening",
+    "game_oracle": "Same-runtime continuous control, not independent PS2 execution"
+  },
+  "observed_mechanism": {
+    "GS_Freeze_saves_native_VRAM_not_supersampled_targets": true,
+    "Defrost_removes_targets": true,
+    "all_saved_color_hashes_unchanged_by_ReadbackTextureCache": true,
+    "observer_preserves_complete_cut_snapshot_RAM_PCM_and_sampled_image": true,
+    "counterfactual_reuses": [
+      "original GSTextureCache::Target::Create",
+      "original texture download and Update",
+      "existing key/dimensions/scale/MRU/age/channel validity/alpha flags/dirty rectangles"
+    ],
+    "counterfactual_restores": "All color targets in the captured ordered cache; no per-title, HUD, coordinate or shader rule.",
+    "sidecar_identity": "XXH3 of the exact AotSession payload; a different seed does not receive the intervention. This private sidecar is not a shippable/authenticated state codec.",
+    "depth_targets_interlace_partial_primitive_history_preserved": false,
+    "audit": {
+      "private_file": ".work/m6-gs-target-state/2026-11-18/observation-audit-01/result.json",
+      "sha256": "028e469062178e658785861e03589f3197ad50ae95f84b6b7a0322820f131f9c"
+    }
+  },
+  "games": [
+    {
+      "game": "gow1",
+      "registered_runner_sha256": "382feb62c83f95fc0e7d089989a9279777a0d0ca96c2e54d332353ca157bb683",
+      "registered_origin_sha256": "326d9e44039c0d3e623a9b6fa2eec3d6d8f8d0ed86409d1e41597ffe505704de",
+      "unmodified_first_frame": {
+        "byte_equal": false,
+        "different_pixels": 736579,
+        "max_channel_delta": 115
+      },
+      "private_counterfactual_first_frame": {
+        "byte_equal": true,
+        "different_pixels": 0,
+        "max_channel_delta": 0
+      },
+      "pixels_only_negative_control": {
+        "byte_equal": false,
+        "different_pixels": 730548,
+        "max_channel_delta": 142
+      },
+      "all_RAM_equal": true,
+      "counterfactual_and_negative_PCM_equal_to_corresponding_unmodified_run": true,
+      "complete_cut_snapshot_equal_across_capture_arms": true,
+      "color_targets_captured": 3,
+      "nonuniform_native_color_blocks_at_cut": [
+        205148,
+        26624,
+        214368
+      ],
+      "sidecar_bytes": 7528784,
+      "sidecar_sha256": "86edfaf36bb266111c88cbaf157dd2efc6cacbf630fe29dfb002c32a0dd2ab99",
+      "lossy_sidecar_sha256": "2d0ccf62c8678038b744492dc204104f7efc54fa300898ae1477b4c1b32d1083",
+      "color_metadata_unchanged_in_negative_control": true,
+      "negative_control_modified_RGBA_texels": 1172413,
+      "color_dirty_records_retained": 0,
+      "records": {
+        "continuous-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/continuous-01/result.json",
+          "sha256": "5bbc2cb2219e4a350f8e58fb94999b619a56c527c311030d5075e48efb3b0e2d"
+        },
+        "resumed-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/resumed-01/result.json",
+          "sha256": "c9ea21a70d62e748fdc9357b0ec71121e029f6a2ed220ff0cbe9b7c111d1d7c7"
+        },
+        "observed-continuous-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/observed-continuous-01/result.json",
+          "sha256": "aee980682377313b18e18365f67c2fd28933455d6d7dccc4f981b356bb3e2c29"
+        },
+        "observed-resumed-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/observed-resumed-01/result.json",
+          "sha256": "4ba2b8f03c853949f8ac33a7c78a0e8cae8d48993713e33105ad5eb33ddd4314"
+        },
+        "prototype-continuous-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/prototype-continuous-01/result.json",
+          "sha256": "dc502651e4296168457ee6a345832729beaa72016aa1411e150defeb7c91e714"
+        },
+        "prototype-resumed-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/prototype-resumed-01/result.json",
+          "sha256": "611c9e67e6c500018201e2db774adfb2d1cc8ea4d66b96497c3d6e4a2d07c966"
+        },
+        "lossy-resumed-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/lossy-resumed-01/result.json",
+          "sha256": "146e9cd9f580a1a1b8563c56cabf6f4b9e568edd0730dddc27c201d4f475b1db"
+        }
+      },
+      "negative_input_record": {
+        "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/lossy-input-01/result.json",
+        "sha256": "dce28c40c05dbf7ac5abc57189176870ff5861b5bb937561ffa665f583f86840"
+      },
+      "observer_build_record": {
+        "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/observer-01/result.json",
+        "sha256": "795eb85b60584331a684e31f2b540894274e1c49c5ddf11680f72083ba31bc00"
+      },
+      "counterfactual_build_record": {
+        "private_file": ".work/m6-gs-target-state/2026-11-18/gow1/prototype-01/result.json",
+        "sha256": "637cd31954a585df2a806ee69f9d6c45c90de42121e2d3cad75a2026ba48ce48"
+      }
+    },
+    {
+      "game": "gow2",
+      "registered_runner_sha256": "6f9114e13e6ff5160a4e62b7728081708aca8ed34b5a691f18b2bb7e5030a5f8",
+      "registered_origin_sha256": "d10201699117e85de3841bc3fe1c4a2589caeca3cf51438a0618b806613be291",
+      "unmodified_first_frame": {
+        "byte_equal": false,
+        "different_pixels": 729876,
+        "max_channel_delta": 171
+      },
+      "private_counterfactual_first_frame": {
+        "byte_equal": true,
+        "different_pixels": 0,
+        "max_channel_delta": 0
+      },
+      "pixels_only_negative_control": {
+        "byte_equal": false,
+        "different_pixels": 735440,
+        "max_channel_delta": 151
+      },
+      "all_RAM_equal": true,
+      "counterfactual_and_negative_PCM_equal_to_corresponding_unmodified_run": true,
+      "complete_cut_snapshot_equal_across_capture_arms": true,
+      "color_targets_captured": 4,
+      "nonuniform_native_color_blocks_at_cut": [
+        219638,
+        16232,
+        0,
+        216865
+      ],
+      "sidecar_bytes": 8069593,
+      "sidecar_sha256": "c73f58bc2151766eea5ba218450d8658e2df8177109b06ce63a5d1bb14fe95b4",
+      "lossy_sidecar_sha256": "5336367c0c42c8460231bb3891a3856e30429274a208411882499ca9177647e9",
+      "color_metadata_unchanged_in_negative_control": true,
+      "negative_control_modified_RGBA_texels": 1199762,
+      "color_dirty_records_retained": 1,
+      "records": {
+        "continuous-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/continuous-01/result.json",
+          "sha256": "df2d13b385c45c44d1b774e65ea3d7009337a3762ed09d3fc772137c3d6e7c26"
+        },
+        "resumed-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/resumed-01/result.json",
+          "sha256": "7bc486c9135872f8134a06b7b8c50084b911ffc8f3ea50c790e1aa1791f5d8b2"
+        },
+        "observed-continuous-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/observed-continuous-01/result.json",
+          "sha256": "02171509b4639372defdb90282af4d8cca3d486d2d3d62b9d96465b8772f0c6b"
+        },
+        "observed-resumed-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/observed-resumed-01/result.json",
+          "sha256": "08e1f27561803cc3186503b72bd245c3e4888c20e9a6775a94051e7f7b27a48d"
+        },
+        "prototype-continuous-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/prototype-continuous-01/result.json",
+          "sha256": "01dfd276a572117436d41acda243cdceb0538b0b0c4669fdad67b84a6a959f94"
+        },
+        "prototype-resumed-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/prototype-resumed-01/result.json",
+          "sha256": "a3ceed1c172a8569c47e16e02a1aa0e501968c50848511cd683138397ed4a90a"
+        },
+        "lossy-resumed-01": {
+          "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/lossy-resumed-01/result.json",
+          "sha256": "144c170c5f37f2a532247b97575d52e29f7b9378ec28c9652af4482b276c8a4c"
+        }
+      },
+      "negative_input_record": {
+        "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/lossy-input-01/result.json",
+        "sha256": "500f02749a0add08b61413adfc84af80d5f940c57b5a822b865f0ff381601574"
+      },
+      "observer_build_record": {
+        "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/observer-01/result.json",
+        "sha256": "227d8bb1cba9315bdba577b324473d2c473be56d87d12f48656d8d44f43d3a9d"
+      },
+      "counterfactual_build_record": {
+        "private_file": ".work/m6-gs-target-state/2026-11-18/gow2/prototype-01/result.json",
+        "sha256": "fae28deebf89fc7ca91e21479210d08e8b15946ba17660f25c6fe3ed7f575269"
+      }
+    }
+  ],
+  "own_gradient_feedback": {
+    "source": "Existing rta_clear_history with all32 height/gradient variants at each1/2/4x",
+    "histories_per_arm": 96,
+    "arms": [
+      {
+        "mode": "baseline",
+        "cases": 192,
+        "checks": 393312,
+        "different_values": 93908,
+        "scales": [
+          {
+            "scale": 1,
+            "histories": 32,
+            "different_values": 0
+          },
+          {
+            "scale": 2,
+            "histories": 32,
+            "different_values": 53544
+          },
+          {
+            "scale": 4,
+            "histories": 32,
+            "different_values": 40364
+          }
+        ],
+        "exit": 1,
+        "binary_sha256": "404032150dfeee0e811676304d7b723d691180bf5c78e7152a5c8348f8fc0de2"
+      },
+      {
+        "mode": "color-history",
+        "cases": 192,
+        "checks": 393312,
+        "different_values": 0,
+        "scales": [
+          {
+            "scale": 1,
+            "histories": 32,
+            "different_values": 0
+          },
+          {
+            "scale": 2,
+            "histories": 32,
+            "different_values": 0
+          },
+          {
+            "scale": 4,
+            "histories": 32,
+            "different_values": 0
+          }
+        ],
+        "exit": 0,
+        "binary_sha256": "0a48bbc47f512dab053ded0ac322e395d87818db4d95920e0410462972489a27"
+      }
+    ],
+    "own_GIF_colors_only": true,
+    "guest_CPU_started": false,
+    "normalization_or_tolerance": false,
+    "record": {
+      "private_file": ".work/m6-gs-target-state/2026-11-18/own-01/result.json",
+      "sha256": "d37253e30d0b3c81483d1b0dce74acf2d0b800a2e24f282ea4cd5465c122e6ec"
+    }
+  },
+  "causal_scope": "Preserving ordered color targets plus their full pixels is sufficient in these cases. Collapsing only the copied subpixel data breaks equality while retaining metadata/state/binary/RAM/PCM, demonstrating the relevance of pixel history. This does not identify a single exclusive cache field or cover depth/interlace/general games.",
+  "integrity": {
+    "product_source_or_default_changed": false,
+    "registered_builds_cards_and_all_pinned_inputs_unchanged": true,
+    "private_snapshot_payloads_byte_equal_across_capture_arms": true,
+    "original_and_derived_color_inputs_retained": true,
+    "owned_children": 39,
+    "all_owned_PIDs_absent": true,
+    "all_children_reaped_without_timeout_or_forced_kill": true,
+    "private_inputs_checked": 49,
+    "physical_audio_or_window_opened": false,
+    "record": {
+      "private_file": ".work/m6-gs-target-state/2026-11-18/final-01/result.json",
+      "sha256": "0434a8f907c71a422235f26dd26912e85070248585954041380935990d47bd40"
+    }
+  },
+  "retained_attempts": [
+    "An initial observer header overlay compiled both original and copied cache headers and failed; the corrected private overlay compiled successfully. The failed attempt is retained, not a runtime failure.",
+    "The own baseline intentionally returns1 with93908 differing values; the counterfactual returns0. Neither result changes the product strict-upscaled gate."
+  ],
+  "limits": [
+    "Private counterfactual with an auxiliary color file, not an integrated product fix or a new supported state format. Product AotSession formats1/2 and machine snapshots12/13 retain their current limits.",
+    "Only color targets in the tested representation are transported. Depth targets, interlace history, partial primitives, all source/offset cache state and arbitrary games remain unqualified.",
+    "Game comparison samples the entire first post-load2x image at one cut per title. Later images, full final state, physical audio, AV sync, sustained FPS and campaign are not accepted.",
+    "The own96-case gradient/feedback fixture is finite; it does not replace independent PS2 game-state or timing comparison.",
+    "The private sidecar parser is not hardened or versioned for product consumption. Integration must validate typed sizes/formats/bounds before mutation, preserve old snapshots and raise state capacity for larger GPU histories without lossy fallback.",
+    "Registered source/builds/cards and defaults remain unchanged; no new tools, visible window, Apple signing or other-platform delivery."
+  ]
+}

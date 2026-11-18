@@ -82,6 +82,29 @@ It does not exercise the complete PCSX2 application's state handling.
 Cross-device differences and sampling limits remain in the
 [reference evidence](../evidence/gs-state-reference.json).
 
+## Target pixels in snapshots — investigation
+
+GS/Metal retains upscaled samples in color targets. `Freeze` preserves native
+VRAM; `Defrost` removes the targets. In both observed 2× GoW intervals,
+readback retains color hashes and reported metadata, but restoration starts with an
+empty cache. The first frame differs while final RAM is identical.
+
+A private counterfactual recreates color targets through the original
+`Target::Create`, download and `Update` APIs, retaining order, dimensions,
+age, channels, alpha flags, dirty regions and physical pixels. The complete
+1024×896 first frame matches continuous execution in both intervals, with
+equal RAM and PCM. With the same binary/state, collapsing only subpixels in
+the auxiliary file breaks equality again. Upscaled data participates in the
+result alongside metadata.
+
+All 96 own gradient/feedback histories at 1×/2×/4× pass in this counterfactual;
+the current codec retains 93,908 differing values in the same set. This
+supports transporting pixel history in state. The experiment uses a private
+color-only sidecar; integration still requires a typed codec, larger-scale
+bounds, compatibility and validation before mutation. Depth, interlacing,
+other caches and longer replays remain open. Product format/defaults are
+unchanged. [Proof, controls and limits](../evidence/gs-target-pixels.json).
+
 ## RTA clear alpha in the experimental GS
 
 RTA targets store alpha normalized by 128 in UNORM8. C43 makes clears use

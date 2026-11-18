@@ -96,8 +96,12 @@ and full campaigns explicit.
 - [ ] Promote the accepted backend into the default CLI build/run flow with
   origin, cache and state verification; preserve previous runners until acceptance.
 - [ ] Extend scene/effect fidelity, feedback, alpha/PCRTC and state rebuilds.
-  Upscaled history and the first resumed GoW II frame remain open.
+  Upscaled history and both GoWs' first resumed frame remain open.
   [State limits](../evidence/gs-state-reference.json).
+- [x] Isolate color-history loss at 2×: a private counterfactual restores both
+  games' first frame and 96 own histories at 1×/2×/4×; a subpixel control
+  retains binary/state/metadata and breaks equality again. Product codec,
+  depth and general acceptance remain open. [Proof and limits](../evidence/gs-target-pixels.json).
 - [x] Expose original GS/Metal command timing without new GPU waits;
   own 1×/2×/4× controls and both-game replays preserved.
   [Metric and limits](../evidence/gs-metal-timing.json).

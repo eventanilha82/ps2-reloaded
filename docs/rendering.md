@@ -84,6 +84,30 @@ gerenciador de estados do aplicativo PCSX2 completo. As diferenças entre os
 devices e os limites de amostragem permanecem na
 [evidência da referência](evidence/gs-state-reference.json).
 
+## Pixels dos targets nos snapshots — investigação
+
+O GS/Metal mantém amostras ampliadas nos targets de cor. O `Freeze` conserva
+a VRAM nativa; o `Defrost` remove os targets. Na observação dos dois GoWs em
+2×, o readback conserva os hashes de cor e metadados observados; a restauração
+recomeça com o cache vazio. O primeiro frame difere com RAM final idêntica.
+
+Um contrafactual privado recria os targets de cor pelas APIs originais
+`Target::Create`, download e `Update`, preservando ordem, dimensões, idade,
+canais, flags de alfa, regiões sujas e pixels físicos. Nos dois trechos,
+o primeiro frame de 1024×896 fica idêntico à execução contínua; RAM e PCM
+permanecem iguais. Com o mesmo binário e estado, reduzir apenas os subpixels
+do arquivo auxiliar volta a produzir diferenças. O dado ampliado participa
+do resultado, além dos metadados.
+
+Os 96 históricos próprios de gradiente/feedback em 1×/2×/4× passam nesse
+contrafactual; o codec atual mantém 93.908 valores divergentes no mesmo
+conjunto. Isso orienta transportar o histórico de pixels no estado. O
+experimento usa um arquivo auxiliar privado de cor; ainda exige integração
+em codec tipado, limites para escalas maiores, compatibilidade e validação
+antes de mutação. Profundidade, entrelaçamento, demais caches e replays
+prolongados continuam abertos. O formato/padrão de produto permanece igual.
+[Prova, controles e limites](evidence/gs-target-pixels.json).
+
 ## Alfa dos clears RTA no GS experimental
 
 Targets RTA armazenam alfa normalizado por 128 em UNORM8. C43 faz o clear

@@ -97,8 +97,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [ ] Promover o backend aceito ao fluxo padrão de build/run da CLI, com
   origem, cache e estado verificados; preservar os runners anteriores até o aceite.
 - [ ] Ampliar fidelidade de cenas/efeitos, feedback, alpha/PCRTC e reconstrução
-  de estado. Histórico ampliado e primeiro frame GoW II continuam abertos.
+  de estado. Histórico ampliado e primeiro frame dos dois GoWs continuam abertos.
   [Limites de estado](evidence/gs-state-reference.json).
+- [x] Isolar a perda de histórico de cor em 2×: contrafactual privado recupera
+  o primeiro frame dos dois jogos e 96 históricos próprios em 1×/2×/4×;
+  controle de subpixels mantém binário/estado/metadados e volta a falhar.
+  Codec de produto, profundidade e aceite geral continuam abertos.
+  [Prova e limites](evidence/gs-target-pixels.json).
 - [x] Expor o tempo de comandos do GS/Metal pela API original, sem novas
   esperas GPU; controles próprios 1×/2×/4× e replays dos dois jogos preservados.
   [Métrica e limites](evidence/gs-metal-timing.json).

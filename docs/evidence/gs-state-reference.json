@@ -801,5 +801,12 @@
   "revision_context": {
     "reference_alignment_main": "d28f6fd70ef3cea1c8b2da62157b0b6241b42ba1",
     "subsequent_resource_optimization_evidence": "gs-resource-reuse.json"
+  },
+  "target_pixel_followup": {
+    "evidence": "gs-target-pixels.json",
+    "different_interval_cut": 3060,
+    "original_reference_intervals_above_unchanged": true,
+    "private_color_target_counterfactual_first2x_frame_equal_in_both_games": true,
+    "product_snapshot_fix_accepted": false
   }
 }
