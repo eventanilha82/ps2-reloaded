@@ -1063,7 +1063,7 @@ after = '''
 [[files]]
 path = "host/window.cpp"
 before_sha256 = "c7791813022272506d734ba0bbdbc67678b88d2a928ba3fb5aeb5872520160d4"
-after_sha256 = "79404f336c15d0f35cda151ab5743f65e63625f8491cefbe88f447a5bbd2d992"
+after_sha256 = "fa5e4415b3c94f23d58f391bf97a656c0754ba273ff5d77204fdda5b0c827fec"
 [[files.edits]]
 before = '''
 #include "window.hpp"
@@ -1119,8 +1119,13 @@ after = '''
     const std::uint64_t interpreted = ps2::vu1_interpreted_calls();
     char title[256];
     const double queued = g_audio ? g_audio_output.queued() / 48.0 : 0.0;
-    std::snprintf(title, sizeof title, "PS2 Reloaded  %.1f fps  CPU %.0f%%  GPU timing n/d  idle emu %.0f%% vu %.0f%% gs %.0f%%  RAM %.0f MB  audio %.0f ms",
-                  static_cast<double>(progress.frames - frame_start) / seconds, (cpu - cpu_start) / seconds * 100.0, (emu - emu_start) / (seconds * 10.0), (vu - vu_start) / (seconds * 10.0), (gs - gs_start) / (seconds * 10.0), resident_mb(), queued);
+    char gpu_label[48] = "GPU timing n/d";
+    const auto completed_frames = progress.frames - frame_start;
+    if (ps2::gs::native_backend::gpu_timing_available() && completed_frames)
+        std::snprintf(gpu_label, sizeof gpu_label, "GPU cmd %.2f ms/f", (gpu - gpu_start) / completed_frames);
+    std::snprintf(title, sizeof title, "PS2 Reloaded  %.1f fps  CPU %.0f%%  %s  idle emu %.0f%% vu %.0f%% gs %.0f%%  RAM %.0f MB  audio %.0f ms",
+                  static_cast<double>(completed_frames) / seconds, (cpu - cpu_start) / seconds * 100.0, gpu_label,
+                  (emu - emu_start) / (seconds * 10.0), (vu - vu_start) / (seconds * 10.0), (gs - gs_start) / (seconds * 10.0), resident_mb(), queued);
     if (interpreted > interpreted_start) {
         const std::size_t used = std::strlen(title);
         std::snprintf(title + used, sizeof title - used, "  vu1 interpreted %.0f/s", static_cast<double>(interpreted - interpreted_start) / seconds);

@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Telemetria GS/Metal (C50):** tempo de comandos concluídos pela API original,
+  com capacidade explícita e handoff SDL. Sem novas esperas GPU por frame;
+  contador separado de snapshots e da utilização total do chip.
+
 - **Pacote GS/Metal opt-in:** `--gs-source-archive` inclui fontes GS e três
   shaders por hash. Rust consome os recursos empacotados; a CLI pronta
   orquestra o build local com dependências fixadas, dispensando o toolchain Rust

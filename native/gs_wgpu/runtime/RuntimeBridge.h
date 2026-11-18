@@ -20,6 +20,8 @@ bool attach_window(void* native_surface, std::uint32_t width, std::uint32_t heig
 const char* backend_name();
 void resize_window(std::uint32_t width, std::uint32_t height);
 void stop_presentation();
+// Asynchronous, cumulative completed-command time; not whole-GPU utilization.
+bool gpu_timing_available();
 double gpu_busy_ms();
 void reset(bool hard);
 void gif_reset();

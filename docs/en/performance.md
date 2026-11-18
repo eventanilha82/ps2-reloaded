@@ -28,6 +28,25 @@ separate diagnostics. Record scene, runner, scale, backend, frame times,
 CPU/GPU/VU work and audio failures. Window FPS and clean listening do not
 establish timing equivalence with PS2.
 
+## GS/Metal command time
+
+The host enables the original GS timing API and accumulates completed command
+buffer time. Presentation delivers its sample through the existing callback;
+owner-thread collection drains only the remainder. SDL reads use the existing
+atomic handoff. Polling introduces no GPU flush or wait.
+
+`GPU cmd … ms/f` divides the interval increment by completed host frames. It
+is an asynchronous GS command average, not whole-chip utilization or the latency
+of a specific frame. Unsupported devices retain `GPU timing n/d`. Final logs
+report `available` and `completed_command_ms`. Timestamp reads follow
+[Metal completion semantics](https://developer.apple.com/documentation/metal/mtlcommandbuffer/gpustarttime).
+
+The explicit `ps2_reloaded_gs_runtime_checks` target is excluded from normal
+builds and checks real GPU work, pixels, handoff, state and lifecycle at 1×/2×/4×.
+Both-game 2× replays preserve images, commands, cycles and final snapshots.
+Capture, readback and save/load add work and do not accept interactive
+performance. [Evidence and limits](../evidence/gs-metal-timing.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

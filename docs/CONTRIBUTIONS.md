@@ -491,3 +491,17 @@ Dois boots GS/Metal de 600 frames passam; impacto em gameplay, visibilidade
 VU e timing exigem validação própria.
 [Método](differential-testing.md#num-durante-unpack-parcial) ·
 [Evidência](evidence/vif-partial-num.json).
+
+## C50 — Telemetria do GS/Metal
+
+Destino: integração PS2 Reloaded; rascunho local, sem envio externo. O host
+ativa `SetGPUTimingEnabled` do GS fixado, conserva o callback de apresentação
+e drena apenas os intervalos restantes no proprietário do GS. Um acumulador
+atômico alimenta o handoff SDL. O contador fica fora do snapshot e não adiciona
+esperas GPU por frame. O GS/wgpu continua declarando ausência de suporte.
+
+O target explícito `ps2_reloaded_gs_runtime_checks` verifica trabalho Metal,
+pixels, dupla contagem, consultas, save/load e reinicialização sem CPU guest.
+A comparação finita dos jogos preserva imagens, comandos, ciclos e estado final;
+foco, título da janela, FPS/áudio e ganho de desempenho exigem medição própria.
+[Contrato](performance.md#tempo-dos-comandos-gsmetal) · [Evidência](evidence/gs-metal-timing.json).

@@ -72,3 +72,12 @@ target_link_options(ps2run_gs PRIVATE -Wl,-dead_strip)
 foreach(target ps2runtime ps2_reloaded_gs_host ps2run_gs)
     target_compile_definitions(${target} PRIVATE "PS2_RELOADED_GS_HOST_REVISION=\"${PS2_RELOADED_INPUT_REVISION}\"")
 endforeach()
+
+# Own GIF/VRAM checks against the real runtime bridge; never starts a guest CPU.
+# Explicit test target, excluded from normal runner builds.
+if(PS2_RELOADED_GS_BACKEND STREQUAL "metal")
+    add_executable(ps2_reloaded_gs_runtime_checks EXCLUDE_FROM_ALL ../tests/runtime_timing.cpp)
+    target_link_libraries(ps2_reloaded_gs_runtime_checks PRIVATE ps2_reloaded_gs_host)
+    target_precompile_headers(ps2_reloaded_gs_runtime_checks PRIVATE "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/PrecompiledHeader.h")
+    target_link_options(ps2_reloaded_gs_runtime_checks PRIVATE -Wl,-dead_strip)
+endif()

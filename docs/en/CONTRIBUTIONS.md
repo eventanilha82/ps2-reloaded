@@ -482,3 +482,17 @@ check modes, partial state and role dispatch. Both 600-frame GS/Metal boots
 pass; gameplay impact, VU visibility and timing need separate validation.
 [Method](differential-testing.md#num-during-partial-unpack) ·
 [Evidence](../evidence/vif-partial-num.json).
+
+## C50 — GS/Metal telemetry
+
+Target: PS2 Reloaded integration; local draft, not submitted externally. The
+host enables the pinned GS `SetGPUTimingEnabled`, retains its presentation
+callback and drains only remaining intervals on the GS owner. One atomic
+accumulator feeds the SDL handoff. The counter stays outside snapshots and
+adds no per-frame GPU wait. GS/wgpu continues to report unsupported timing.
+
+The explicit `ps2_reloaded_gs_runtime_checks` target checks Metal work,
+pixels, double counting, queries, save/load and reinitialization without a
+guest CPU. Finite game comparisons preserve images, commands, cycles and
+final state; focus, window title, FPS/audio and performance gains need their
+own measurements. [Contract](performance.md#gsmetal-command-time) · [Evidence](../evidence/gs-metal-timing.json).

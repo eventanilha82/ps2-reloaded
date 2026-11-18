@@ -92,6 +92,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [ ] Ampliar fidelidade de cenas/efeitos, feedback, alpha/PCRTC e reconstrução
   de estado. Histórico ampliado e primeiro frame GoW II continuam abertos.
   [Limites de estado](evidence/gs-state-reference.json).
+- [x] Expor o tempo de comandos do GS/Metal pela API original, sem novas
+  esperas GPU; controles próprios 1×/2×/4× e replays dos dois jogos preservados.
+  [Métrica e limites](evidence/gs-metal-timing.json).
 - [ ] Medir CPU/GPU/VU e frame times no caminho final em 1×/2×/3×/4× e saída
   4K, declarando resolução interna e de saída. Captura headless não aceita
   FPS/áudio. [Protocolo](performance.md).

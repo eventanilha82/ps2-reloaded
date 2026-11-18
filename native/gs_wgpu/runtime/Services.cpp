@@ -106,7 +106,7 @@ bool DeliverVideoFrame(GSTexture*) { unsupported("video capture"); }
 GSVector2i GetSize() { unsupported("capture size"); }
 }
 namespace PerformanceMetrics {
-void OnGPUPresent(float milliseconds,u64,u64) {host_gpu_time.fetch_add(milliseconds);}
+void OnGPUPresent(float milliseconds,u64,u64) {host_gpu_time.fetch_add(milliseconds, std::memory_order_relaxed);}
 InternalFPSMethod GetInternalFPSMethod() { return InternalFPSMethod::None; }
 void Update(bool,bool,bool) {}
 }

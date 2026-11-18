@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "contribution": "C50",
+  "kind": "Reuse of original GS/Metal completed-command timing in the AOT host; diagnostic qualification",
+  "platform": "macOS ARM64 / Apple M4",
+  "base_commit": "eeb2f11707d6f448372b2acb01112d7ae945cd6b",
+  "source_sha256": {
+    "native/gs_wgpu/runtime/RuntimeBridge.cpp": "e8b3517e7f7c44aadb7c5fbaac392e3d11c22024344d90935d557c789bebbe8a",
+    "native/gs_wgpu/runtime/RuntimeBridge.h": "bc6eae0b33c2bfb295e672b5cd4242fb0db85617dda92ad0c0aab68dd94d4510",
+    "native/gs_wgpu/runtime/Services.cpp": "247dd476fea9c901da5043f6f8567fcec1bea2dc07131a4062e3541493059457",
+    "native/gs_wgpu/runtime/Services.h": "04f1076e4134c17db5a483b21b4f5cc63e857153dca61c5dfca30815c12032a4",
+    "native/gs_wgpu/runtime/CMakeLists.txt": "af3aa9c0405e90aa75489338ed0ddc30d2521131672a3727f5e6ae9f9417369d",
+    "native/gs_wgpu/tests/runtime_timing.cpp": "64635bc3f816cb950455bdf75f652d63a56930029b59c74e134923d3417fe107",
+    "patches/ps2-web-recomp-gs-hardware.toml": "4330e51eaee1724ecf7146daff04d607d4f8fbb844b1552466b3e99cf10d03c0"
+  },
+  "upstream": {
+    "PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "API": [
+      "GSDevice::SetGPUTimingEnabled",
+      "GSDevice::GetAndResetAccumulatedGPUTime",
+      "PerformanceMetrics::OnGPUPresent"
+    ],
+    "source_url": "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm",
+    "Apple_GPU_time": "https://developer.apple.com/documentation/metal/mtlcommandbuffer/gpustarttime",
+    "Apple_fence_completion": "https://developer.apple.com/documentation/metal/mtlcommandbuffer/waituntilcompleted()"
+  },
+  "mechanism": {
+    "enable": "Enable the original device counter, as original GS device creation does; expose the returned capability. Experimental GS/wgpu still returns false.",
+    "collection": "Original Present drains its counter through OnGPUPresent. The owner polls only the remaining completed-command time after frames, existing waits and stats. Both feed one atomic cumulative millisecond counter.",
+    "readers": "SDL reads a copy through the existing render handoff. Public metric/capability reads are atomic, nondestructive and do not touch the GS device.",
+    "label": "GPU cmd <interval-average> ms/f when available; GPU timing n/d otherwise. Final stats expose available and completed_command_ms.",
+    "no_new_GPU_fences_or_per_frame_flushes": true,
+    "guest_code_clocks_AOT_or_snapshot_format_changes": false,
+    "serialized_host_time": false,
+    "default_backend_changed": false
+  },
+  "own_probe": {
+    "source": "native/gs_wgpu/tests/runtime_timing.cpp",
+    "target": "ps2_reloaded_gs_runtime_checks",
+    "excluded_from_default_build": true,
+    "scales": {
+      "1": {
+        "result": {
+          "private_file": ".work/m6-gpu-timing/2026-11-18/runtime-checks-1x-final/result.json",
+          "sha256": "a3c84a9b2e8eb5c72da3e5885b4ee15bfde57cd7147e0c3d16565f569a08ac17"
+        },
+        "stdout": {
+          "private_file": ".work/m6-gpu-timing/2026-11-18/runtime-checks-1x-final/run.stdout",
+          "sha256": "351eb5b0dbacafbf597c077122985fad69f7bacee63151998566c038d9cd6829"
+        },
+        "checks": 21,
+        "failures": 0,
+        "host_errors": 0
+      },
+      "2": {
+        "result": {
+          "private_file": ".work/m6-gpu-timing/2026-11-18/runtime-checks-2x-final/result.json",
+          "sha256": "3ae807cce5afcb0af7d976bdcd2c089bddf07ebe895452f834e00663b79924d0"
+        },
+        "stdout": {
+          "private_file": ".work/m6-gpu-timing/2026-11-18/runtime-checks-2x-final/run.stdout",
+          "sha256": "351eb5b0dbacafbf597c077122985fad69f7bacee63151998566c038d9cd6829"
+        },
+        "checks": 21,
+        "failures": 0,
+        "host_errors": 0
+      },
+      "4": {
+        "result": {
+          "private_file": ".work/m6-gpu-timing/2026-11-18/runtime-checks-4x-final/result.json",
+          "sha256": "4154e137ae8f693d921342db0bc1426ae02b3f9830eaefe0563a8244420d941e"
+        },
+        "stdout": {
+          "private_file": ".work/m6-gpu-timing/2026-11-18/runtime-checks-4x-final/run.stdout",
+          "sha256": "351eb5b0dbacafbf597c077122985fad69f7bacee63151998566c038d9cd6829"
+        },
+        "checks": 21,
+        "failures": 0,
+        "host_errors": 0
+      }
+    },
+    "total_checks": 63,
+    "failures": 0,
+    "guest_CPU_started": false,
+    "window_opened": false,
+    "controls": [
+      "Real Metal work produces finite positive time; disabling the original counter still renders but adds no GPU time.",
+      "Original-counter remainder and real measured Present-to-host handoff are not counted twice. Handoff is called directly without a window.",
+      "Repeated/cross-thread reads preserve the cumulative time; stats preserve the snapshot bytes.",
+      "Guest snapshot load does not rewind host time; teardown clears capability and next session starts at zero."
+    ]
+  },
+  "game_replays": {
+    "gow1": {
+      "baseline_result": {
+        "private_file": ".work/m6-gpu-timing/2026-11-18/baseline-gow1-01/result.json",
+        "sha256": "242654fcbd849755c7c3d0320bd2978feca80b8065558cc8f473d61a16b2b634"
+      },
+      "candidate_result": {
+        "private_file": ".work/m6-gpu-timing/2026-11-18/candidate-gow1-01/result.json",
+        "sha256": "0796af04f41b4cff2f9563a68f4e0978354ff0f5c4730656cc1ca677645bff28"
+      },
+      "baseline_runner_sha256": "438ac2a9825d5c003e19adf19542910cc0750fb5f93c9e5eb54dde7c6498507c",
+      "candidate_runner_sha256": "a1e5e000d0638689c25ba6aa7d058df893850af8c9ef3a9c0ca07a72da7ef88c",
+      "AOT_sha256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+      "checkpoint_sha256": "7f761bff7817057391e739b9b009f5745ccabe0984a77c35d8c27e46b5ff4e37",
+      "scale": 2,
+      "internal_capture": [
+        1024,
+        896
+      ],
+      "GS_frames": 301,
+      "same_inputs": true,
+      "captures": 10,
+      "all_captures_identical": true,
+      "all_captures_are_distinct": true,
+      "GS_command_and_readback_digests_identical": true,
+      "final_snapshot_entire_file_identical": true,
+      "final_snapshot_sha256": "0a31a5368993021acfe5d6d6ecb14e4c84eca12d395e3835c6945597642dbb2b",
+      "final_frame": 3301,
+      "EE_cycles": 16241301364,
+      "completed_command_ms_diagnostic_only": 1347.474669,
+      "normal_receipts_selected_native_artifact_and_cards_unchanged": true,
+      "exit_zero_frame_cap_and_owner_teardown": true,
+      "window": false,
+      "audio_driver": "dummy",
+      "performance_acceptance": false
+    },
+    "gow2": {
+      "baseline_result": {
+        "private_file": ".work/m6-gpu-timing/2026-11-18/baseline-gow2-01/result.json",
+        "sha256": "a16a9acb451f98d9efb288b158b192ac338c779cdd6de1c2072bce57d6648657"
+      },
+      "candidate_result": {
+        "private_file": ".work/m6-gpu-timing/2026-11-18/candidate-gow2-01/result.json",
+        "sha256": "8bbff9f7e9c94e75cb61d040cabc8a923f07a1a0d53806817de677690fa2eacc"
+      },
+      "baseline_runner_sha256": "e2415ad39246f1c393efd58039f6710b2c8bb0393614d85790dcee93a1c3255e",
+      "candidate_runner_sha256": "4176d7ac45ff6ee45cb2e8237bcf9844d0b26aa3e6005a1c663e012d8e8f6142",
+      "AOT_sha256": "e8e1c31d8ed73540865b688ea36d4ec0d59f7063c4362babf63427ec3357b26b",
+      "checkpoint_sha256": "b4ec5db3248f4af872243f90414c070c6382f9b27864af9a4eb5990a81056cbe",
+      "scale": 2,
+      "internal_capture": [
+        1024,
+        896
+      ],
+      "GS_frames": 301,
+      "same_inputs": true,
+      "captures": 10,
+      "all_captures_identical": true,
+      "all_captures_are_distinct": true,
+      "GS_command_and_readback_digests_identical": true,
+      "final_snapshot_entire_file_identical": true,
+      "final_snapshot_sha256": "35bc85e75dc3953bcabdafedcba1480b4a6646de629084c4f348a29eec180f60",
+      "final_frame": 3301,
+      "EE_cycles": 16226570131,
+      "completed_command_ms_diagnostic_only": 1101.995834,
+      "normal_receipts_selected_native_artifact_and_cards_unchanged": true,
+      "exit_zero_frame_cap_and_owner_teardown": true,
+      "window": false,
+      "audio_driver": "dummy",
+      "performance_acceptance": false
+    }
+  },
+  "project_checks": {
+    "command": "scripts/check.sh",
+    "result": {
+      "private_file": ".work/m6-gpu-timing/2026-11-18/normal-check-03/result.json",
+      "sha256": "efaa475eab6f2d5d11b5df6ddeb856ae837b5a0ab5aafaa13af9dad41900f0e3"
+    },
+    "Rust_tests": 35,
+    "Python_tests": 64,
+    "fmt_and_clippy": true
+  },
+  "retained_harness_failures": [
+    {
+      "result": {
+        "private_file": ".work/m6-gpu-timing/2026-11-18/normal-check-01/result.json",
+        "sha256": "bd5b0e9f60d72519c6043758ce1b72f9a2866f2147747115d9c0981a7f4fec4b"
+      },
+      "reason": "Isolated PATH chose system Python 3.9; three imports require tomllib."
+    },
+    {
+      "result": {
+        "private_file": ".work/m6-gpu-timing/2026-11-18/normal-check-02/result.json",
+        "sha256": "791579886c3a2e2482f02b1e662bd25fb3b5d358a76d8fd7d53e494f726ee539"
+      },
+      "reason": "The versioned installed Python directory has no unversioned python3. The final harness selects the existing unversioned 3.14 command and verifies its version before running checks."
+    },
+    {
+      "result": {
+        "private_file": ".work/m6-gpu-timing/2026-11-18/runtime-checks-build-01/result.json",
+        "sha256": "3b4eae0760603fefbca92cd2258b1132f2d58f29472fca1f704e12f84f13426b"
+      },
+      "reason": "No child started; missing private-harness CMake PATH."
+    }
+  ],
+  "limits": [
+    "GS/Metal measures render command-buffer spans with its existing overlap/out-of-order limitations; it is not whole-GPU utilization, per-pass profiling or independent hardware instrumentation.",
+    "Completed intervals are asynchronous and may be reported in a later window. Initialization, snapshots, readback and existing diagnostic waits can contribute work.",
+    "Game runs are headless with captures and dummy audio; total GPU milliseconds and host elapsed time do not establish interactive FPS, per-frame latency or audio acceptance.",
+    "The no-window handoff control does not execute drawable acquisition or accept presentation/window transitions. The window title is built but remains visually unvalidated in this qualification.",
+    "No clock, EE/VU code, guest state normalization, game-specific renderer rule or source-checkout modification. This finite regression does not establish independent PS2 accuracy, scene completeness or campaigns.",
+    "Native GS default adoption, final 1x/2x/3x/4x/4K focused profiling, signing/notarization and other-platform builds remain open."
+  ]
+}

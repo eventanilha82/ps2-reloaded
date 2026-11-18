@@ -66,6 +66,14 @@ struct Runtime {
 };
 std::unique_ptr<Runtime> runtime;
 std::atomic<std::uint64_t> primitive_total{0};
+std::atomic<bool> gpu_timing{false};
+void sample_gpu_time() {
+    // Present may already have drained the original counter through OnGPUPresent.
+    // Collect only its remainder, including work submitted without a surface.
+    // This does not flush or wait for GPU work.
+    if (gpu_timing.load(std::memory_order_relaxed))
+        host_gpu_time.fetch_add(g_gs_device->GetAndResetAccumulatedGPUTime(), std::memory_order_relaxed);
+}
 Runtime& get() {
     if (!runtime) init();
     runtime->session->statistics(); // Check ownership before changing host metadata.
@@ -100,11 +108,14 @@ void init() {
     created->session = std::make_unique<gswgpu::AotSession>(created->context.get(), RenderAPI::Metal, scale);
 #endif
     if (std::getenv("PS2_GS_TRACE_COMMANDS")) created->trace = std::make_unique<CommandDigest>();
+    host_gpu_time.store(0, std::memory_order_relaxed);
+    gpu_timing.store(g_gs_device->SetGPUTimingEnabled(true), std::memory_order_relaxed);
     runtime = std::move(created); primitive_total = 0;
-    std::fprintf(stderr, "[GS/%s] experimental AOT host ready; original GS, guest CPU=WebRecomp AOT; GPU timing unavailable\n", backend_name());
+    std::fprintf(stderr, "[GS/%s] experimental AOT host ready; original GS, guest CPU=WebRecomp AOT; GPU command timing %s\n",
+        backend_name(), gpu_timing_available() ? "available" : "unavailable");
     std::fprintf(stderr, "[gpu] internal scale: requested=%u effective=%u backend=GS/%s\n", scale, scale, backend_name());
 }
-void wait() { if (runtime) { auto& r = get(); r.session->wait(); count(r); check(r); } }
+void wait() { if (runtime) { auto& r = get(); r.session->wait(); sample_gpu_time(); count(r); check(r); } }
 void release_owner() { get().session->releaseOwner(); }
 void claim_owner() {
     if (!runtime) throw std::logic_error("GS runtime not initialized before owner handoff");
@@ -130,7 +141,7 @@ void frame(const Registers& regs) {
     r.update_surface();
 #endif
     if (r.trace) r.trace->frame(regs);
-    r.session->frame({regs.values, regs.frame, regs.field}); r.last_frame = regs.frame; count(r); check(r);
+    r.session->frame({regs.values, regs.frame, regs.field}); r.last_frame = regs.frame; sample_gpu_time(); count(r); check(r);
 }
 bool display(std::vector<std::uint32_t>& pixels, std::uint32_t& width, std::uint32_t& height) {
     auto& r = get(); return r.session->download(pixels, width, height);
@@ -154,7 +165,7 @@ void state(ps2::state::Stream& stream) {
 std::uint64_t primitives() { return primitive_total.load(std::memory_order_relaxed); }
 void stats() {
     if (!runtime) return;
-    auto& r = get(); count(r); const auto s = r.session->statistics();
+    auto& r = get(); sample_gpu_time(); count(r); const auto s = r.session->statistics();
     if (r.trace) r.trace->report();
 #ifdef PS2_RELOADED_GS_METAL
     std::fprintf(stderr, "[GS/metal] frames=%llu qwords=%llu primitives=%llu host_errors=%u\n",
@@ -172,11 +183,13 @@ void stats() {
         (unsigned long long)r.device().presented_frames, (unsigned long long)r.surface->acquired,
         (unsigned long long)r.surface->suspended, (unsigned long long)r.surface->skipped, (unsigned long long)r.surface->errors);
 #endif
+    std::fprintf(stderr, "[GS/gpu-timing] available=%u completed_command_ms=%.6f asynchronous=1\n",
+        gpu_timing_available() ? 1u : 0u, gpu_busy_ms());
     check(r);
 }
 void shutdown() {
     if (!runtime) return;
-    wait(); stats(); runtime.reset();
+    wait(); stats(); runtime.reset(); gpu_timing.store(false, std::memory_order_relaxed);
     std::fputs("[host-lifecycle] GS and surface destroyed on owner\n", stderr);
 }
 bool attach_window(void* layer, std::uint32_t width, std::uint32_t height) {
@@ -215,5 +228,6 @@ const char* backend_name() {
     return "wgpu";
 #endif
 }
-double gpu_busy_ms() { return 0; } // Unsupported timing is reported explicitly by the SDL host.
+bool gpu_timing_available() { return gpu_timing.load(std::memory_order_relaxed); }
+double gpu_busy_ms() { return host_gpu_time.load(std::memory_order_relaxed); }
 }

@@ -91,6 +91,9 @@ and full campaigns explicit.
 - [ ] Extend scene/effect fidelity, feedback, alpha/PCRTC and state rebuilds.
   Upscaled history and the first resumed GoW II frame remain open.
   [State limits](../evidence/gs-state-reference.json).
+- [x] Expose original GS/Metal command timing without new GPU waits;
+  own 1×/2×/4× controls and both-game replays preserved.
+  [Metric and limits](../evidence/gs-metal-timing.json).
 - [ ] Measure CPU/GPU/VU and frame times on the final path at 1×/2×/3×/4× and
   4K output, declaring both internal and output resolution. Headless capture
   does not accept FPS/audio. [Protocol](performance.md).

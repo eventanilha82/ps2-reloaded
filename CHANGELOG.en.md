@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **GS/Metal telemetry (C50):** completed-command time from the original API,
+  explicit capability and SDL handoff. No new per-frame GPU waits;
+  counter independent of snapshots and whole-chip utilization.
+
 - **Opt-in GS/Metal package:** `--gs-source-archive` includes hashed GS sources
   and three shaders. Rust consumes packaged resources; the prebuilt CLI
   orchestrates local builds with pinned dependencies, without a consumer Rust
