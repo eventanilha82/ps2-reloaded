@@ -20,6 +20,11 @@ input identity, not complete compatibility.
 | Timing | Independent comparison pending | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 
+Clean listening in the segments above does not accept DSP fidelity. The
+SPU2 diagnostic retains routing/envelope differences; reverb is not implemented.
+These are general gaps without a proven link to previously heard crackles.
+[Diagnostic and limits](../evidence/spu2-routing.json).
+
 **M4 completes initial functional GoW I integration.** The matrix retains
 full per-game acceptance. Synthetic fixtures and frame-limit stops do not
 certify campaigns or complete PS2 semantics.

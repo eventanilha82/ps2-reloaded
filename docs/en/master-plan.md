@@ -100,8 +100,12 @@ and full campaigns explicit.
 - [ ] Measure CPU/GPU/VU and frame times on the final path at 1×/2×/3×/4× and
   4K output, declaring both internal and output resolution. Headless capture
   does not accept FPS/audio. [Protocol](performance.md).
-- [ ] Validate remaining quality gaps, including SPU2 reverb, with their own
-  sources/tests. Preserve game clocks and behaviour.
+- [x] Diagnose SPU2 offline with own inputs and an original-source reference:
+  strict routing/envelope differences retained, without changing the mixer.
+  [Method and failures](../evidence/spu2-routing.json).
+- [ ] Fix and validate SPU2 dry/wet routing, inter-core mixing and reverb,
+  reusing original DSP. Interpolation/envelopes, listening and AV sync retain
+  separate acceptance; preserve game clocks and behaviour.
 - [ ] For the current renderer, resolve the POINT/STQ control at 3× and
   validate bin-list capacity/allocation; extreme loads need splitting or
   explicit refusal while retaining order.

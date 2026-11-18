@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Diagnóstico SPU2:** amostras offline do mixer original e comparador estrito
+  de roteamento/envelope. Diferenças atuais preservadas; nenhuma mudança no
+  áudio do produto ou alegação de fidelidade DSP completa.
+
 - **Oráculo de continuação VIF:** 80 streams/160 observações de registradores,
   ROW e memória VU, com expectativas de ambos os modos EE originais. Diagnóstico
   de reset abortado separado; decoder e comportamento do produto preservados.

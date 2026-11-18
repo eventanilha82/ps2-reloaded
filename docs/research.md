@@ -25,6 +25,7 @@ contratos explícitos e correções gerais verificáveis.
 | Clear ColorClip Metal — descoberta própria C36 | Literais inteiros em `GSVector4::cxpr` produzem bits inteiros, não divisores float. A fixture isola a saturação do clear; nosso device usa divisores float. Impacto no jogo não isolado; [rascunho precisa de verificação](CONTRIBUTIONS.md#c36--rascunho-para-pcsx2). |
 | Staging e patches com hash | Upstream fixado e limpo; cada adaptação valida preimage e resultado. Um bump exige reauditoria explícita. |
 | Melhorias no mecanismo geral | AA1, PCRTC, sampler, áudio e VSync são comportamentos do runtime; não dependem de identificar jogo, tela, ícone ou coordenadas. |
+| SPU2 por camada | O comparador offline separa buses do mixer e saída pré-transporte; expectativas são observações do código original, sem normalização. Roteamento/reverb precisam de correção coerente antes da adoção. [Diagnóstico](audio-timing.md#fidelidade-spu2). |
 | Disponibilidade AppKit | Estado atômico da janela controla novas aquisições Metal; GS/PCM continuam durante transições e o delegate SDL mantém sua recuperação. |
 | AOT incremental | Descoberta e `compile-vu` ampliam cobertura sem refazer todo o pipeline; misses e paradas permanecem observáveis. |
 | Saves fora do build | Persistência não depende da sobrevivência do staging; substituição completa e retry evitam commit parcial. |

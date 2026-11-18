@@ -1,0 +1,722 @@
+{
+  "format": 1,
+  "provenance": {
+    "core_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "original_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "original_and_tap_40_comparable_files_identical": true,
+    "observer": "Same pinned Mixer.cpp body compiled with its final output callee renamed; original-core control preserves all RAM, core-0 output, dry/wet voice buses and ENVX across eight own inputs.",
+    "reference_platform": "x86_64/Rosetta, Null output, time stretching disabled; no guest CPU, BIOS or game.",
+    "final_capture_point": "Core 1 output before DC filter, float conversion, host gain and device transport; source-identical tap, not an unmodified-core final-output recording.",
+    "physical_console_run": false,
+    "DSP_model_used_to_generate_expectations": false,
+    "encoding": "Lossless run-length encoding of captured integer tuples; no resampling, offset alignment, gain normalization or omitted samples."
+  },
+  "input_header_sha256": "97d334e733d5d2367a1fd2fd0a2cf935a47c0013355ad4f5d6da111a020595f7",
+  "sample_rate": 48000,
+  "frames_per_case": 512,
+  "scope": "Own looping constant-nibble ADPCM voice; core-0 dry MMIX/VMIX, master zero and an MMIX toggle. Core-1 master/MMIX are zero in all eight inputs. Does not accept positive external routing, input ADMA, wet/reverb, general waveforms, device audio, timing or games.",
+  "cases": [
+    {
+      "name": "dry-both",
+      "streams": {
+        "core0": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "b9ca432551aaa3598591cf0cea7529a5d01a3216e646f39a5d72329d31c39880",
+          "runs": [
+            [
+              1,
+              1781,
+              1781
+            ],
+            [
+              1,
+              3565,
+              3565
+            ],
+            [
+              1,
+              4074,
+              4074
+            ],
+            [
+              509,
+              2036,
+              2036
+            ]
+          ]
+        },
+        "dry": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d",
+          "runs": [
+            [
+              1,
+              1782,
+              1782
+            ],
+            [
+              1,
+              3566,
+              3566
+            ],
+            [
+              1,
+              4075,
+              4075
+            ],
+            [
+              509,
+              2037,
+              2037
+            ]
+          ]
+        },
+        "wet": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "env": {
+          "format": "u32le",
+          "frames": 16,
+          "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765",
+          "runs": [
+            [
+              16,
+              16383
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "mmix-off",
+      "streams": {
+        "core0": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "dry": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d",
+          "runs": [
+            [
+              1,
+              1782,
+              1782
+            ],
+            [
+              1,
+              3566,
+              3566
+            ],
+            [
+              1,
+              4075,
+              4075
+            ],
+            [
+              509,
+              2037,
+              2037
+            ]
+          ]
+        },
+        "wet": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "env": {
+          "format": "u32le",
+          "frames": 16,
+          "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765",
+          "runs": [
+            [
+              16,
+              16383
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "mmix-left",
+      "streams": {
+        "core0": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "bb74320fed5eae03a0c5951585db07b26e34922a1c70a366b84d0df8ba205b77",
+          "runs": [
+            [
+              1,
+              1781,
+              0
+            ],
+            [
+              1,
+              3565,
+              0
+            ],
+            [
+              1,
+              4074,
+              0
+            ],
+            [
+              509,
+              2036,
+              0
+            ]
+          ]
+        },
+        "dry": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d",
+          "runs": [
+            [
+              1,
+              1782,
+              1782
+            ],
+            [
+              1,
+              3566,
+              3566
+            ],
+            [
+              1,
+              4075,
+              4075
+            ],
+            [
+              509,
+              2037,
+              2037
+            ]
+          ]
+        },
+        "wet": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "env": {
+          "format": "u32le",
+          "frames": 16,
+          "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765",
+          "runs": [
+            [
+              16,
+              16383
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "mmix-right",
+      "streams": {
+        "core0": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "39e0d5ff511696ea445d5a02d0882a682e3546882c95bb330085e1e35ccdbbb4",
+          "runs": [
+            [
+              1,
+              0,
+              1781
+            ],
+            [
+              1,
+              0,
+              3565
+            ],
+            [
+              1,
+              0,
+              4074
+            ],
+            [
+              509,
+              0,
+              2036
+            ]
+          ]
+        },
+        "dry": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d",
+          "runs": [
+            [
+              1,
+              1782,
+              1782
+            ],
+            [
+              1,
+              3566,
+              3566
+            ],
+            [
+              1,
+              4075,
+              4075
+            ],
+            [
+              509,
+              2037,
+              2037
+            ]
+          ]
+        },
+        "wet": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "env": {
+          "format": "u32le",
+          "frames": 16,
+          "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765",
+          "runs": [
+            [
+              16,
+              16383
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "vmix-left-off",
+      "streams": {
+        "core0": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "39e0d5ff511696ea445d5a02d0882a682e3546882c95bb330085e1e35ccdbbb4",
+          "runs": [
+            [
+              1,
+              0,
+              1781
+            ],
+            [
+              1,
+              0,
+              3565
+            ],
+            [
+              1,
+              0,
+              4074
+            ],
+            [
+              509,
+              0,
+              2036
+            ]
+          ]
+        },
+        "dry": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "3534600fb95ce9dc72dd369fb96548cfe548e528582eb32bfa9a4ab54ef7fb2c",
+          "runs": [
+            [
+              1,
+              0,
+              1782
+            ],
+            [
+              1,
+              0,
+              3566
+            ],
+            [
+              1,
+              0,
+              4075
+            ],
+            [
+              509,
+              0,
+              2037
+            ]
+          ]
+        },
+        "wet": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "env": {
+          "format": "u32le",
+          "frames": 16,
+          "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765",
+          "runs": [
+            [
+              16,
+              16383
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "vmix-off",
+      "streams": {
+        "core0": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "dry": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "wet": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "env": {
+          "format": "u32le",
+          "frames": 16,
+          "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765",
+          "runs": [
+            [
+              16,
+              16383
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "master-off",
+      "streams": {
+        "core0": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "dry": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d",
+          "runs": [
+            [
+              1,
+              1782,
+              1782
+            ],
+            [
+              1,
+              3566,
+              3566
+            ],
+            [
+              1,
+              4075,
+              4075
+            ],
+            [
+              509,
+              2037,
+              2037
+            ]
+          ]
+        },
+        "wet": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "env": {
+          "format": "u32le",
+          "frames": 16,
+          "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765",
+          "runs": [
+            [
+              16,
+              16383
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "mmix-toggle",
+      "streams": {
+        "core0": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "ba1b52dd3b3767a448b14c1d5c0d8b8585a0287ceb6ff1d555fd95fd67d07f61",
+          "runs": [
+            [
+              1,
+              1781,
+              1781
+            ],
+            [
+              1,
+              3565,
+              3565
+            ],
+            [
+              1,
+              4074,
+              4074
+            ],
+            [
+              125,
+              2036,
+              2036
+            ],
+            [
+              128,
+              0,
+              0
+            ],
+            [
+              256,
+              2036,
+              2036
+            ]
+          ]
+        },
+        "dry": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d",
+          "runs": [
+            [
+              1,
+              1782,
+              1782
+            ],
+            [
+              1,
+              3566,
+              3566
+            ],
+            [
+              1,
+              4075,
+              4075
+            ],
+            [
+              509,
+              2037,
+              2037
+            ]
+          ]
+        },
+        "wet": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "final": {
+          "format": "s16le-stereo",
+          "frames": 512,
+          "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+          "runs": [
+            [
+              512,
+              0,
+              0
+            ]
+          ]
+        },
+        "env": {
+          "format": "u32le",
+          "frames": 16,
+          "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765",
+          "runs": [
+            [
+              16,
+              16383
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

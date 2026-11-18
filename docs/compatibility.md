@@ -20,6 +20,11 @@ identificam a entrada; não certificam compatibilidade completa.
 | Timing | Comparação independente pendente | Comparação independente pendente |
 | Campanha completa | Pendente | Pendente |
 
+A escuta limpa nos trechos acima não homologa fidelidade DSP. O diagnóstico
+SPU2 mantém diferenças de roteamento/envelope; reverb não está implementado.
+São lacunas gerais, sem atribuição comprovada aos estalos anteriores.
+[Diagnóstico e limites](evidence/spu2-routing.json).
+
 **M4 conclui integração funcional inicial de GoW I.** O checklist acima
 continua sendo o critério de homologação por jogo. Fixtures sintéticas e
 paradas por limite não demonstram campanha ou semântica PS2 completa.

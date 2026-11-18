@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **SPU2 diagnostic:** offline original-mixer samples and a strict routing/
+  envelope comparator. Current differences retained; no product audio change
+  or complete DSP-fidelity claim.
+
 - **VIF continuation oracle:** 80 streams/160 register, ROW and VU-memory
   observations with expectations from both original EE modes. Aborted-reset
   diagnostic kept separate; product decoder and behaviour preserved.

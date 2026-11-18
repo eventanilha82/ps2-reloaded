@@ -25,6 +25,38 @@ separate written/consumed frames, underruns, concealment, refills, stalls
 and final queue depth. Complete consumption alone does not prove clean
 playback or AV synchronization.
 
+## SPU2 fidelity
+
+Transport correctness is separate from mixer accuracy. The current offline
+diagnostic retains strict MMIX/VMIX, inter-core output and envelope differences.
+The reference is the pinned PCSX2 SPU2: eight own ADPCM inputs, 512 frames each,
+without a guest CPU, window or physical audio. A same-body mixer observer
+preserves 40 original-control files; final samples are captured before DC
+filtering and transport.
+
+Core1 master/MMIX are zero in all eight inputs. Reference final output is zero,
+but the runtime emits samples in seven cases. Dry-bus samples and ENVX also
+differ; matching silence cases do not accept waveform fidelity. Expectations
+are losslessly encoded captured samples with hashes, without alignment,
+gain adjustment or tolerance.
+
+The reproducible diagnostic requires an existing normal AOT build:
+
+```sh
+python3 scripts/spu2_routing_probe.py --build-dir <native-cmake-directory>
+```
+
+It currently returns **1** and writes its comparison under `.work/spu2-routing/`.
+This failing diagnostic is separate from the passing regression suite. Unit
+tests validate reader/comparator integrity; they do not accept the mixer.
+
+Existing states from both games show core1 reverb enabled with nonzero effect
+volume. The next correction must qualify dry/wet routing, inter-core mixing
+and reverb together, reusing original DSP implementations. Interpolation,
+envelopes, timing, listening and AV sync retain separate acceptance. This
+diagnostic changes no product code and does not attribute prior crackles to
+these gaps. [Samples, controls and limits](../evidence/spu2-routing.json).
+
 ## UI and GS consumer
 
 SDL/AppKit stay on the main thread. An existing-runtime worker consumes

@@ -27,6 +27,38 @@ host fecha o dispositivo com prazo limitado. Contadores separam written,
 consumed, underruns, concealment, refills, stalls e fila final. Consumo
 completo sozinho não comprova ausência de faltas ou sincronismo AV.
 
+## Fidelidade SPU2
+
+O transporte está separado da precisão do mixer. O diagnóstico offline atual
+conserva diferenças estritas de MMIX/VMIX, saída entre núcleos e envelope.
+A referência é o SPU2 do PCSX2 fixado; oito entradas ADPCM próprias observam
+512 frames cada, sem CPU convidada, janela ou áudio físico. Um observador
+com o mesmo corpo do mixer preserva 40 arquivos do controle original;
+a captura final ocorre antes do filtro DC e do transporte.
+
+O núcleo 1 fica com master/MMIX zerados nas oito entradas. A saída final da
+referência é zero, mas o runtime emite áudio em sete casos. Também há
+diferenças no barramento seco e ENVX; igualdade dos casos de silêncio não
+homologa a forma de onda. As expectativas são amostras capturadas e comprimidas
+sem perda, com hashes; nenhuma diferença recebe alinhamento, ganho ou tolerância.
+
+O diagnóstico reproduzível exige um build AOT normal existente:
+
+```sh
+python3 scripts/spu2_routing_probe.py --build-dir <diretorio-cmake-native>
+```
+
+No estado atual, retorna **1** e grava o comparativo em `.work/spu2-routing/`.
+A falha fica fora da suíte de regressões aprovadas; os testes unitários validam
+a integridade do leitor/comparador, sem declarar o mixer correto.
+
+Estados existentes dos dois jogos mostram reverb habilitado no núcleo 1 com
+volume de efeito não nulo. A próxima correção precisa qualificar roteamento
+seco/molhado, passagem entre núcleos e reverb em conjunto, reutilizando DSP
+original. Interpolação/envelope, timing, escuta e AV sync mantêm aceite próprio.
+O diagnóstico não altera o produto nem atribui os estalos anteriores a essa
+lacuna. [Amostras, controles e limites](evidence/spu2-routing.json).
+
 ## UI e consumidor GS
 
 SDL/AppKit permanecem na thread principal. Um consumidor do runtime existente

@@ -101,8 +101,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [ ] Medir CPU/GPU/VU e frame times no caminho final em 1×/2×/3×/4× e saída
   4K, declarando resolução interna e de saída. Captura headless não aceita
   FPS/áudio. [Protocolo](performance.md).
-- [ ] Validar demais lacunas de qualidade, incluindo reverb SPU2, com fontes
-  e testes próprios. Preservar clocks e comportamento dos jogos.
+- [x] Diagnosticar SPU2 offline com entradas próprias e referência original:
+  diferenças estritas de roteamento/envelope preservadas, sem alterar o mixer.
+  [Método e falhas](evidence/spu2-routing.json).
+- [ ] Corrigir e validar roteamento seco/molhado, passagem entre núcleos e
+  reverb SPU2, reutilizando DSP original. Interpolação/envelope, escuta e
+  AV sync mantêm aceite próprio; preservar clocks e comportamento dos jogos.
 - [ ] No renderer vigente, resolver o controle POINT/STQ em 3× e validar
   capacidade/alocação das listas de bins; cargas extremas precisam de divisão
   ou recusa explícita, mantendo a ordem.

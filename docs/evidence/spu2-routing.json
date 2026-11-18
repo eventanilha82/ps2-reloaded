@@ -1,0 +1,596 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "kind": "Strict offline SPU2 routing diagnostic; observed failures retained, no product mixer change",
+  "base_commit": "925e2dd7ba24611cbde7865bf34ac7e57e4064ef",
+  "source_sha256": {
+    "scripts/spu2_routing_probe.py": "f5f7e73d7aaf29d1a638a9c469375d4470a27023d9bbc3e521b924faafe82c62",
+    "tests/spu2_routing_inputs.hpp": "97d334e733d5d2367a1fd2fd0a2cf935a47c0013355ad4f5d6da111a020595f7",
+    "tests/spu2_routing_probe.cpp": "911f7dc79fc3f7aa0703b3019003689808313afd5ebd30c5048eee64e8fa1dba",
+    "tests/fixtures/spu2-routing-reference.json": "8df65fde79fd3af4f07b12953b98716c7877dbd7a84fdf76f94b75cf20559b30",
+    "tests/test_spu2_reference.py": "702ad3629920fd3d78f14b0c64adb9b896964d0f78073edf1750a4535f6d8334"
+  },
+  "method": {
+    "own_inputs": 8,
+    "frames_per_input": 512,
+    "sample_rate": 48000,
+    "streams_per_input": [
+      "core0 post-master",
+      "voice dry bus",
+      "voice wet bus",
+      "core1 final before transport",
+      "ENVX every 32 frames"
+    ],
+    "stimulus": "Own looping constant-nibble ADPCM voice; MMIX dry gates, VMIX voice gates, master zero, MMIX on/off/on. Core1 master/MMIX zero in all cases; no positive external/input/reverb coverage.",
+    "frozen_expected_values": "Lossless RLE of observed integer tuples with raw-byte SHA-256, no DSP model, sample omission, alignment, gain or tolerance.",
+    "native_implementation": "Includes the actual adapted staged SPU2 source and links its normal runtime archive without the guest game AOT archive. Signed-integer-overflow sanitizer covers this observer translation unit, not the entire runtime.",
+    "no_guest_CPU_BIOS_game_window_or_physical_audio": true
+  },
+  "reference": {
+    "core_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "original_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "original_and_tap_40_comparable_files_identical": true,
+    "observer": "Same pinned Mixer.cpp body compiled with its final output callee renamed; original-core control preserves all RAM, core-0 output, dry/wet voice buses and ENVX across eight own inputs.",
+    "reference_platform": "x86_64/Rosetta, Null output, time stretching disabled; no guest CPU, BIOS or game.",
+    "final_capture_point": "Core 1 output before DC filter, float conversion, host gain and device transport; source-identical tap, not an unmodified-core final-output recording.",
+    "physical_console_run": false,
+    "DSP_model_used_to_generate_expectations": false,
+    "encoding": "Lossless run-length encoding of captured integer tuples; no resampling, offset alignment, gain normalization or omitted samples.",
+    "source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "selected_sources_match_pinned_archive": {
+      "pcsx2/SPU2/Mixer.cpp": "94a43b48c65cd724661ffa29668428d00041bc7e55fd81934315a9dd82220791",
+      "pcsx2/SPU2/ADSR.cpp": "faea787bf4f132aeb111ac646b0ae4da898e160b602c3e3ae0e9f779d1b86ef9",
+      "pcsx2/SPU2/Reverb.cpp": "8dbb9d294ea58660f5d69c7bbddb947540f0acdabf7dd92bf74fe494242296ee",
+      "pcsx2/SPU2/ReverbResample.cpp": "a10c04edc1f590fe3da1d8d4574d8e89a06b5bcb5fbd356c17886b124d56e872",
+      "pcsx2/SPU2/ReadInput.cpp": "72adb34a7f789df24576851f5df45a379a03c2f4fed74c08aafce959c81da4cf",
+      "pcsx2/SPU2/spu2.cpp": "bd288bb73ccaa0b369a42c6fcf1e603650cee6e1ae864376d4346a4056f3de09",
+      "pcsx2/SPU2/spu2sys.cpp": "f6b3a5d337e9df0e251c4f0da90770e9d7521fc8c3ef364106c0ac8b26b8292f",
+      "pcsx2/SPU2/defs.h": "c99bb3de5ed27243abdaf18384f2d3cf6ce7578fb01fd2b6616da2d99c418960",
+      "pcsx2/SPU2/interpolate_table.h": "3c2f96bdb8aee61a6f988ed508d45811ea8f5bd1f8dac8825c59552bbd2c865a"
+    },
+    "qualification": {
+      "private_file": ".work/m5-audio-reference/2026-11-18/source-qualification.json",
+      "sha256": "96d3a4df45f32363b72cae03d34cf9c8492553782af05f1c8ff62ff4173d025d"
+    },
+    "original_control": {
+      "private_file": ".work/m5-audio-reference/2026-11-18/original-01/result.json",
+      "sha256": "37f0e513d844dde8bbef4c0b21462a8d05f5b89e61d9f39720368b8e8ff38463"
+    },
+    "tapped_capture": {
+      "private_file": ".work/m5-audio-reference/2026-11-18/tapped-01/result.json",
+      "sha256": "534bd9d460d20f57357f4c4761f0e5df6f54bdcdc2e812fa745ddaed5ca67c26"
+    },
+    "observer_sources": [
+      {
+        "private_file": ".work/m5-audio-reference/2026-11-18/Reference.cpp",
+        "sha256": "f11f74133db051f2aefab1a5cedd85304e0150d0e5a169fe63a82839d8d6dde8"
+      },
+      {
+        "private_file": ".work/m5-audio-reference/2026-11-18/MixerTap.cpp",
+        "sha256": "58b2434adc0156c1931e203ff102a8a8b909d8b581d83d40356a4fb912f6b9f7"
+      },
+      {
+        "private_file": ".work/m5-audio-reference/2026-11-18/Inputs.h",
+        "sha256": "97d334e733d5d2367a1fd2fd0a2cf935a47c0013355ad4f5d6da111a020595f7"
+      }
+    ],
+    "build_results": [
+      {
+        "private_file": ".work/m5-audio-reference/2026-11-18/compile-03/result.json",
+        "sha256": "2f6d7d32e5ce8fb12909457172ecc76a70f48e733819828c5d107acb2d139aa1"
+      },
+      {
+        "private_file": ".work/m5-audio-reference/2026-11-18/tap-01/result.json",
+        "sha256": "686496a3e43d31d2490796487b120270951c5b532d6ef853b1aeac511705a601"
+      },
+      {
+        "private_file": ".work/m5-audio-reference/2026-11-18/link-02/result.json",
+        "sha256": "39c4c20786eadf54562476e0d58b3d5f75b78be8852e99bbf00d8fec88c6cf0c"
+      },
+      {
+        "private_file": ".work/m5-audio-reference/2026-11-18/reference-prepare-01/result.json",
+        "sha256": "1fb020e1973c16221b066942fa07e2f9d326f9905150f19f3744336086820461"
+      }
+    ],
+    "retained_harness_failures": [
+      {
+        "result": {
+          "private_file": ".work/m5-audio-reference/2026-11-18/compile-01/result.json",
+          "sha256": "52aeb0626599e43864d7ce0f73c2113cdd9b925a080e63ed2f25f0d813b183c3"
+        },
+        "reason": "Frontend missing R3000A declarations, assumed unavailable original SSE4 symbol, and throw under no-exceptions flags."
+      },
+      {
+        "result": {
+          "private_file": ".work/m5-audio-reference/2026-11-18/link-01/result.json",
+          "sha256": "cae1b9245fac9228138b3e934fa0bce4dc2b22c6350c338f2d0d456e117eaf02"
+        },
+        "reason": "Original core exports the native mixer; keep its selected function instead of forcing a nonexistent SSE4 symbol."
+      }
+    ],
+    "original_core_archive_unchanged": true,
+    "qualified_control_files": 40,
+    "qualified_control_scope": "All 2 MiB SPU2 RAM, core0/dry/wet PCM and ENVX match original control vs same-body tap across eight inputs. This does not establish physical-console or complete DSP equivalence."
+  },
+  "native_diagnostic": {
+    "public_command": "python3 scripts/spu2_routing_probe.py --build-dir <normal-native-cmake-build-dir>",
+    "public_result": {
+      "private_file": ".work/spu2-routing/1795014057916045000/result.json",
+      "sha256": "b6ce23fce3178865e7e211c01ae9b303b3a2431cddb0c68b9121e593bb51cffa"
+    },
+    "process": {
+      "private_file": ".work/m5-audio-reference/2026-11-18/public-probe-01/result.json",
+      "sha256": "3cba8d5bc9f78cccdd0f37c2c9d9af40fb4f2255ce80bfd815c84946903a08de"
+    },
+    "private_capture": {
+      "private_file": ".work/m5-audio-reference/2026-11-18/native-02/result.json",
+      "sha256": "ba96f40ae43a711e036916ee04bc1bd2e67b9e81edfc4b7c2f1f788dfe720d3c"
+    },
+    "private_build_binding": {
+      "private_file": ".work/m5-audio-reference/2026-11-18/native-build-02/binding.json",
+      "sha256": "a427e9272a3521a52c6cca712ce6e67f5847bd359ada82cb303c77191dd9bbb6"
+    },
+    "native_binary_sha256": "9e8286e3a4df93483f79fb2c50e9c6645bdb35063f9dbdfa18761353129b5e61",
+    "source_sha256": "b1241ca18fd8b83cafdd8c8b3cad5c26d27328a73bf2dce9bbfa27c02cedcfc3",
+    "runtime_archive_sha256": "d5292e04824876a7704e0013750003a796a14ab7b00d4d1941a56b77932828ad",
+    "all_48_output_files_equal_private_observer": true,
+    "strict_equal": false,
+    "exit": 1,
+    "in_normal_passing_check_suite": false,
+    "failure_normalized_or_waived": false,
+    "different_cases": 8,
+    "cases": [
+      {
+        "name": "dry-both",
+        "streams": {
+          "core0": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "b9ca432551aaa3598591cf0cea7529a5d01a3216e646f39a5d72329d31c39880"
+          },
+          "dry": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "c15ded34e1d33c92c9e367e2d645eccd3788021088cff58e7d95de5a7eb0ac12",
+            "reference_sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+          },
+          "wet": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "final": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "env": {
+            "values": 16,
+            "different_values": 16,
+            "first_different_value": 0,
+            "actual_sha256": "4e473540ca6bff0e665dbc0cf1d266fcb5468d00dfe79e2cd38b4eee7e41cafb",
+            "reference_sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+          }
+        }
+      },
+      {
+        "name": "mmix-off",
+        "streams": {
+          "core0": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "dry": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "c15ded34e1d33c92c9e367e2d645eccd3788021088cff58e7d95de5a7eb0ac12",
+            "reference_sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+          },
+          "wet": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "final": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "env": {
+            "values": 16,
+            "different_values": 16,
+            "first_different_value": 0,
+            "actual_sha256": "4e473540ca6bff0e665dbc0cf1d266fcb5468d00dfe79e2cd38b4eee7e41cafb",
+            "reference_sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+          }
+        }
+      },
+      {
+        "name": "mmix-left",
+        "streams": {
+          "core0": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "bb74320fed5eae03a0c5951585db07b26e34922a1c70a366b84d0df8ba205b77"
+          },
+          "dry": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "c15ded34e1d33c92c9e367e2d645eccd3788021088cff58e7d95de5a7eb0ac12",
+            "reference_sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+          },
+          "wet": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "final": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "env": {
+            "values": 16,
+            "different_values": 16,
+            "first_different_value": 0,
+            "actual_sha256": "4e473540ca6bff0e665dbc0cf1d266fcb5468d00dfe79e2cd38b4eee7e41cafb",
+            "reference_sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+          }
+        }
+      },
+      {
+        "name": "mmix-right",
+        "streams": {
+          "core0": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "39e0d5ff511696ea445d5a02d0882a682e3546882c95bb330085e1e35ccdbbb4"
+          },
+          "dry": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "c15ded34e1d33c92c9e367e2d645eccd3788021088cff58e7d95de5a7eb0ac12",
+            "reference_sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+          },
+          "wet": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "final": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "env": {
+            "values": 16,
+            "different_values": 16,
+            "first_different_value": 0,
+            "actual_sha256": "4e473540ca6bff0e665dbc0cf1d266fcb5468d00dfe79e2cd38b4eee7e41cafb",
+            "reference_sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+          }
+        }
+      },
+      {
+        "name": "vmix-left-off",
+        "streams": {
+          "core0": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "39e0d5ff511696ea445d5a02d0882a682e3546882c95bb330085e1e35ccdbbb4"
+          },
+          "dry": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "c15ded34e1d33c92c9e367e2d645eccd3788021088cff58e7d95de5a7eb0ac12",
+            "reference_sha256": "3534600fb95ce9dc72dd369fb96548cfe548e528582eb32bfa9a4ab54ef7fb2c"
+          },
+          "wet": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "final": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "env": {
+            "values": 16,
+            "different_values": 16,
+            "first_different_value": 0,
+            "actual_sha256": "4e473540ca6bff0e665dbc0cf1d266fcb5468d00dfe79e2cd38b4eee7e41cafb",
+            "reference_sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+          }
+        }
+      },
+      {
+        "name": "vmix-off",
+        "streams": {
+          "core0": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "dry": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "c15ded34e1d33c92c9e367e2d645eccd3788021088cff58e7d95de5a7eb0ac12",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "wet": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "final": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "env": {
+            "values": 16,
+            "different_values": 16,
+            "first_different_value": 0,
+            "actual_sha256": "4e473540ca6bff0e665dbc0cf1d266fcb5468d00dfe79e2cd38b4eee7e41cafb",
+            "reference_sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+          }
+        }
+      },
+      {
+        "name": "master-off",
+        "streams": {
+          "core0": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "dry": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "c15ded34e1d33c92c9e367e2d645eccd3788021088cff58e7d95de5a7eb0ac12",
+            "reference_sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+          },
+          "wet": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "final": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "env": {
+            "values": 16,
+            "different_values": 16,
+            "first_different_value": 0,
+            "actual_sha256": "4e473540ca6bff0e665dbc0cf1d266fcb5468d00dfe79e2cd38b4eee7e41cafb",
+            "reference_sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+          }
+        }
+      },
+      {
+        "name": "mmix-toggle",
+        "streams": {
+          "core0": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "ba1b52dd3b3767a448b14c1d5c0d8b8585a0287ceb6ff1d555fd95fd67d07f61"
+          },
+          "dry": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "c15ded34e1d33c92c9e367e2d645eccd3788021088cff58e7d95de5a7eb0ac12",
+            "reference_sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+          },
+          "wet": {
+            "values": 1024,
+            "different_values": 0,
+            "first_different_value": null,
+            "actual_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "final": {
+            "values": 1024,
+            "different_values": 1024,
+            "first_different_value": 0,
+            "actual_sha256": "7cc4dc15aa01230a059f857177aa024435c8d9bee402dfc472c9e06892df3457",
+            "reference_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+          },
+          "env": {
+            "values": 16,
+            "different_values": 16,
+            "first_different_value": 0,
+            "actual_sha256": "4e473540ca6bff0e665dbc0cf1d266fcb5468d00dfe79e2cd38b4eee7e41cafb",
+            "reference_sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    "MMIX/VMIX mute and channel gates affect the original core0/voice buses; the native mixer ignores these routing registers in its current voice summation.",
+    "Original final output is zero in all eight inputs because core1 MMIX/master are zero. Native final output is nonzero in seven, exposing the direct core0-to-final bypass.",
+    "Core0 master zero produces zero at that boundary in both implementations. This is not full waveform agreement: the voice bus and ENVX still differ.",
+    "In this own sustained input, original ENVX is 16383 and native is 16384 at all sixteen reads. Baseline steady post-master PCM is 2036 versus 2046; interpolation/envelope/volume differences remain separately open.",
+    "No reverb was exercised by these eight inputs. Read-only current-game state inspection shows core1 effect processing enabled with nonzero effect volume in both titles."
+  ],
+  "game_configuration_inspections": [
+    {
+      "game": "gow1",
+      "result": {
+        "private_file": ".work/m5-audio-reference/2026-11-18/inspect-gow1-01/result.json",
+        "sha256": "019b83777f024ad683b67e67cfb301141875d2556be59917bbbf97a1a38be155"
+      },
+      "snapshot_sha256": "0a31a5368993021acfe5d6d6ecb14e4c84eca12d395e3835c6945597642dbb2b",
+      "snapshot_unchanged": true,
+      "SPU2_section_bytes": 2112429,
+      "serializer_roundtrip_exact": true,
+      "cores": [
+        {
+          "core": 0,
+          "MMIX": 3840,
+          "attr": 49152,
+          "reverb_enabled": false,
+          "master": [
+            16383,
+            16383
+          ],
+          "effect_volume": [
+            0,
+            0
+          ]
+        },
+        {
+          "core": 1,
+          "MMIX": 3855,
+          "attr": 49281,
+          "reverb_enabled": true,
+          "master": [
+            16383,
+            16383
+          ],
+          "effect_volume": [
+            4792,
+            4792
+          ]
+        }
+      ]
+    },
+    {
+      "game": "gow2",
+      "result": {
+        "private_file": ".work/m5-audio-reference/2026-11-18/inspect-gow2-01/result.json",
+        "sha256": "8e746e46e720bda10cec5b3f7e3fb3c7676acd39d52a8cf3a05a3aefd65062cf"
+      },
+      "snapshot_sha256": "35bc85e75dc3953bcabdafedcba1480b4a6646de629084c4f348a29eec180f60",
+      "snapshot_unchanged": true,
+      "SPU2_section_bytes": 2112429,
+      "serializer_roundtrip_exact": true,
+      "cores": [
+        {
+          "core": 0,
+          "MMIX": 3840,
+          "attr": 49152,
+          "reverb_enabled": false,
+          "master": [
+            16383,
+            16383
+          ],
+          "effect_volume": [
+            0,
+            0
+          ]
+        },
+        {
+          "core": 1,
+          "MMIX": 3855,
+          "attr": 49281,
+          "reverb_enabled": true,
+          "master": [
+            16383,
+            16383
+          ],
+          "effect_volume": [
+            3500,
+            3500
+          ]
+        }
+      ]
+    }
+  ],
+  "next_implementation_constraint": "Qualify dry/wet voice routing, core0-to-core1 external/input mixing and reverb together using existing original DSP implementations before changing the product default. Preserve output transport/clocks and make state compatibility explicit; no arbitrary smoothing/gain to conceal model errors.",
+  "limits": [
+    "No physical console, audible-device evaluation, AV sync, sustained performance or gameplay acceptance.",
+    "Final reference samples come from the same-source mixer tap before DC filtering/float conversion/host transport; not an unmodified-core final-output recording.",
+    "All cases keep core1 master/MMIX zero and wet buses disabled. Positive external mixing, ADMA input, reverb, noise, sweep, pitch modulation, general interpolation/envelope domains and IRQ/DMA timing remain open.",
+    "Native batch output is read in sample order; raw ring phase/timing and complete native/reference RAM equality are not accepted.",
+    "Each game inspection is one read-only existing v12 state section, not game execution or a claim that this mismatch caused previously heard crackles.",
+    "Runtime, AOT, ABI, save format, game code, normal selected artifacts and cards are unchanged. M5/M6/M7 remain open."
+  ],
+  "protected_cards_unchanged": [
+    {
+      "game": "gow1",
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged": true
+    },
+    {
+      "game": "gow2",
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged": true
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "role": "Original two-slot reference interchange baseline",
+      "unchanged": true
+    }
+  ],
+  "project_checks": {
+    "command": "scripts/check.sh",
+    "result": {
+      "private_file": ".work/m5-audio-reference/2026-11-18/check-01/result.json",
+      "sha256": "55f1a6b95a706765ad3d73dd494866f9ec5b755a4b4f81cc3f2a3ae8cce2e262"
+    },
+    "Rust_tests": 35,
+    "Python_tests": 74,
+    "fmt_and_clippy_passed": true,
+    "does_not_accept_known_failing_native_SPU2_diagnostic": true
+  }
+}
