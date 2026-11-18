@@ -33,6 +33,9 @@ void set_gs_window(void* view,unsigned width,unsigned height,float scale) {
     gs_window.type=WindowInfo::Type::MacOS;gs_window.window_handle=view;
     gs_window.surface_width=width;gs_window.surface_height=height;gs_window.surface_scale=scale;
 }
+void resize_gs_window(unsigned width,unsigned height) {
+    gs_window.surface_width=width;gs_window.surface_height=height;
+}
 [[noreturn]] static void unsupported(const char* name) { std::fprintf(stderr,"UNSUPPORTED_HOST_CALL: %s\n",name); throw std::runtime_error(name); }
 GSRendererType GSGetCurrentRenderer() { return GSConfig.Renderer; }
 bool GSIsHardwareRenderer() { return GSConfig.Renderer != GSRendererType::SW; }

@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Own GIF, VRAM and state inputs; no game CPU, executable or assets.
 #include "gs_wgpu/AotSession.h"
+#ifndef PS2_RELOADED_GS_METAL
 #include "ProbeContext.h"
+#include "gs_wgpu/GSDeviceWGPU.h"
+#endif
 #include "GS/GSRegs.h"
 #include "GS/GSXXH.h"
 #include "GS/Renderers/HW/GSRendererHW.h"
@@ -17,6 +20,10 @@
 #include <cstring>
 #include <set>
 #include <string_view>
+#include <atomic>
+#include <chrono>
+#include <stdexcept>
+#include <thread>
 
 extern unsigned host_errors, present_callbacks;
 void release_gs_host_memory();
@@ -71,7 +78,7 @@ std::span<const u8> bytes(std::span<const Qword> data) {
 }
 struct Subject {
     gswgpu::AotSession session;
-    explicit Subject(gswgpu::Context& context, unsigned scale)
+    explicit Subject(gswgpu::Context* context, unsigned scale)
         : session(context, RenderAPI::Metal, scale) { session.reset(true); }
     void send(unsigned path, std::span<const Qword> data) { session.transfer(path, bytes(data)); }
     void reset() { session.reset(true); }
@@ -240,7 +247,7 @@ void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qword
     subject.session.readFifo({reinterpret_cast<u8*>(tail.data()), tail.size() * 4});
     equal("session_partial_FIFO_tail_preserved", tail, std::vector<u32>(first.begin() + consumed, first.end()));
 }
-void concurrent_constructors(gswgpu::Context& context) {
+void concurrent_constructors(gswgpu::Context* context) {
     UI ui; const auto old_renderer = GSConfig.Renderer; const auto old_scale = GSConfig.UpscaleMultiplier;
     std::atomic<unsigned> arrived{0}, finished{0}, accepted{0}, refused{0}, unexpected{0};
     std::atomic<bool> start{false}, release{false};
@@ -288,7 +295,12 @@ int main(int argc, char** argv) {
     std::setvbuf(stdout, nullptr, _IOLBF, 0); ps2::host::AutoreleasePool pool;
     EmuFolders::Resources = argv[1]; cpuinfo_initialize();
     try {
-        ProbeContext host; gswgpu::Context context(host.instance, host.adapter, host.device);
+#ifdef PS2_RELOADED_GS_METAL
+        gswgpu::Context* context = nullptr;
+#else
+        ProbeContext host; gswgpu::Context retained_context(host.instance, host.adapter, host.device);
+        auto* context = &retained_context;
+#endif
         rejected("session_requires_host_ImGui", [&] { gswgpu::AotSession session(context, RenderAPI::Metal, 1); });
         for (unsigned scale : {1u, 2u, 4u}) for (unsigned path : {1u, 2u, 3u}) {
             Result candidate, reference;
@@ -315,15 +327,15 @@ int main(int argc, char** argv) {
             {
                 UI ui; Metal oracle(scale); reference = scenario(oracle, path);
             }
-            equal("session_wgpu_vs_direct_Metal_FIFO", candidate.fifo, reference.fifo);
-            require(candidate.width == reference.width && candidate.height == reference.height, "session_wgpu_vs_Metal_dimensions");
-            equal("session_wgpu_vs_direct_Metal_display", candidate.display, reference.display);
+            equal("session_wrapper_vs_direct_Metal_FIFO", candidate.fifo, reference.fifo);
+            require(candidate.width == reference.width && candidate.height == reference.height, "session_wrapper_vs_Metal_dimensions");
+            equal("session_wrapper_vs_direct_Metal_display", candidate.display, reference.display);
             require(host_errors == 0, "session_no_host_errors");
         }
         for (unsigned scale : {1u, 2u, 4u}) {
             {
                 UI ui; GSConfig.InterlaceMode = GSInterlaceMode::Off; GSConfig.UserHacks_ReadTCOnClose = false;
-                Subject subject(context, scale); rta_clear_checks(subject, scale, "wgpu", strict_upscaled_history);
+                Subject subject(context, scale); rta_clear_checks(subject, scale, "session", strict_upscaled_history);
             }
             {
                 UI ui; Metal oracle(scale); rta_clear_checks(oracle, scale, "Metal", strict_upscaled_history);

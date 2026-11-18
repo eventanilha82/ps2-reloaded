@@ -1,6 +1,9 @@
 # Reproducible experimental AOT host; normal build/refresh do not use this driver.
 cmake_minimum_required(VERSION 3.20...4.1)
 project(ps2_reloaded_gs_runner LANGUAGES C CXX OBJCXX)
+if(NOT PS2_RELOADED_GS_BACKEND MATCHES "^(metal|wgpu)$")
+    message(FATAL_ERROR "Rust must select an implemented GS backend explicitly")
+endif()
 if(NOT APPLE OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
     message(FATAL_ERROR "This GS/AOT host build is currently validated only on macOS ARM64")
 endif()
@@ -22,10 +25,14 @@ foreach(package FREETYPE PNG JPEG ZSTD WEBP)
 endforeach()
 find_package(ZLIB REQUIRED)
 find_package(SDL2 REQUIRED CONFIG)
-add_library(ps2_reloaded_wgpu_native SHARED IMPORTED)
-set_target_properties(ps2_reloaded_wgpu_native PROPERTIES
-    IMPORTED_LOCATION "${PS2_RELOADED_WGPU_ROOT}/lib/libwgpu_native.dylib"
-    INTERFACE_INCLUDE_DIRECTORIES "${PS2_RELOADED_WGPU_ROOT}/include")
+if(PS2_RELOADED_GS_BACKEND STREQUAL "wgpu")
+    add_library(ps2_reloaded_wgpu_native SHARED IMPORTED)
+    set_target_properties(ps2_reloaded_wgpu_native PROPERTIES
+        IMPORTED_LOCATION "${PS2_RELOADED_WGPU_ROOT}/lib/libwgpu_native.dylib"
+        INTERFACE_INCLUDE_DIRECTORIES "${PS2_RELOADED_WGPU_ROOT}/include")
+elseif(NOT DEFINED PS2_RELOADED_GS_METAL_RESOURCES)
+    message(FATAL_ERROR "Native GS/Metal requires the pinned GPU resource directory")
+endif()
 include("${PS2_RELOADED_GS_COMPONENT_BUILD}/GSComponentTargets.cmake")
 if(NOT TARGET PS2Reloaded::ps2_reloaded_gs_aot)
     message(FATAL_ERROR "The GS component must contain the audited AOT session")
@@ -34,7 +41,13 @@ endif()
 set(PS2_RELOADED_GS_HW ON)
 set(PS2_GENERATED "" CACHE PATH "Existing game AOT archive is imported below" FORCE)
 add_subdirectory("${PS2_RELOADED_WEB_STAGE}" web_runtime EXCLUDE_FROM_ALL)
-add_library(ps2_reloaded_gs_host STATIC RuntimeBridge.cpp HostGPU.cpp Services.cpp)
+add_library(ps2_reloaded_gs_host STATIC RuntimeBridge.cpp Services.cpp)
+if(PS2_RELOADED_GS_BACKEND STREQUAL "wgpu")
+    target_sources(ps2_reloaded_gs_host PRIVATE HostGPU.cpp)
+else()
+    target_compile_definitions(ps2_reloaded_gs_host PRIVATE
+        "PS2_RELOADED_GS_METAL_RESOURCES=\"${PS2_RELOADED_GS_METAL_RESOURCES}\"")
+endif()
 target_include_directories(ps2_reloaded_gs_host PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/../.."
     "${PS2_RELOADED_WEB_STAGE}/runtime/include")
 target_link_libraries(ps2_reloaded_gs_host PUBLIC PS2Reloaded::ps2_reloaded_gs_aot)

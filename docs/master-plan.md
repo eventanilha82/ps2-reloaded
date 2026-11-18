@@ -20,15 +20,19 @@ Fechar integração preserva os critérios completos de aceitação na
 
 ## Próxima sequência
 
-A meta ativa é concluir até M7. Cada marco exige evidência reproduzível:
+O objetivo do plano é concluir até M7. Cada marco exige evidência reproduzível:
 M5 pela matriz por jogo e comparações independentes; M6 por medições no
 caminho final em 1×/2×/3×/4K; M7 por pacotes testados, assinatura/notarização
 macOS e execução própria em Linux/Windows. Acesso, hardware ou credenciais
 ausentes mantêm o critério correspondente pendente.
 
-A prioridade M6 é estabilizar o GS + wgpu em **2×**, comparado ao GS/Metal
-no mesmo Mac, AOT e host SDL/áudio. O frontend, cache, seletores e shaders
-continuam no GS do PCSX2; a execução EE/VU permanece no PS2 Web Recomp.
+A prioridade M6 é estabilizar o GS/Metal reutilizado no macOS ARM64, mantendo
+EE/VU AOT e o host SDL/áudio do PS2 Web Recomp. Rust seleciona Metal no macOS,
+Vulkan no Linux e Direct3D 12 no Windows; somente o builder macOS ARM64 está
+implementado. Seleção de alvo não comprova build ou execução. GS/wgpu permanece
+experimental até validar o substituto nos dois jogos e nas transições de janela.
+
+A prova anterior GS/wgpu preserva o frontend, cache, seletores e shaders do GS.
 A apresentação usa targets emprestados pelo host, e uploads agrupados
 preservam faixas de vértices, índices e constantes até a submissão.
 Passes HW compatíveis reutilizam o encoder, encerrado antes de cópias,
@@ -87,8 +91,8 @@ o modo original do jogo e a projeção; esticar a saída não atende ao critéri
    publicados; DIV/SQRT usam os corpos inteiros já reutilizados. Estados,
    timing e progressão dos jogos continuam com aceite próprio.
 
-2. **M6:** avaliar o backend GS + wgpu preservando o frontend GS e a execução
-   AOT. Provar feedback/shaders, áudio nas transições de janela, desempenho
+2. **M6:** concluir o build experimental GS/Metal e seu aceite, preservando o
+   frontend GS, a execução AOT e o host de janela/áudio. Provar feedback/shaders, áudio nas transições de janela, desempenho
    comparável e demais cenas/jogos antes de adotar a alternativa.
    [Integração e pendências](evidence/gs-aot-proof.json).
    O primeiro gate de componente passou sem iniciar CPU guest:

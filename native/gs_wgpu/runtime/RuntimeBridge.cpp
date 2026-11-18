@@ -2,9 +2,14 @@
 #include "RuntimeBridge.h"
 #include "../AotSession.h"
 #include "CommandDigest.h"
+#ifndef PS2_RELOADED_GS_METAL
 #include "HostGPU.h"
+#include "../GSDeviceWGPU.h"
+#endif
 #include "Services.h"
+#include "GS/Renderers/Common/GSDevice.h"
 #include "gpu_scale.hpp"
+#include "presentation_state.hpp"
 #include "ps2/state.hpp"
 #include "imgui.h"
 #include <atomic>
@@ -16,9 +21,13 @@ namespace ps2::gs::native_backend {
 namespace {
 struct Runtime {
     ImGuiContext* ui = nullptr;
+#ifndef PS2_RELOADED_GS_METAL
     std::unique_ptr<gswgpu::host::Device> gpu;
     std::unique_ptr<gswgpu::Context> context;
     std::unique_ptr<gswgpu::host::Surface> surface;
+#else
+    bool attached = false, surface_active = false, stopping = false;
+#endif
     std::unique_ptr<gswgpu::AotSession> session;
     std::unique_ptr<CommandDigest> trace;
     std::uint64_t last_frame = UINT64_MAX;
@@ -27,12 +36,33 @@ struct Runtime {
         // Same owner/lifetime contract as AotSession. The window adapter drains
         // and closes on the renderer before SDL/AppKit teardown.
         if (session) { session->close(); session.reset(); }
+#ifndef PS2_RELOADED_GS_METAL
         if (context) context->presentation = nullptr;
         surface.reset();
+#endif
         if (ui) { ImGui::EndFrame(); ImGui::DestroyContext(ui); }
-        release_gs_host_memory(); context.reset(); gpu.reset();
+        release_gs_host_memory();
+#ifndef PS2_RELOADED_GS_METAL
+        context.reset(); gpu.reset();
+#endif
     }
+#ifndef PS2_RELOADED_GS_METAL
     GSDeviceWGPU& device() { return *static_cast<GSDeviceWGPU*>(g_gs_device.get()); }
+#else
+    void update_surface() {
+        const bool available = attached && !stopping && ps2::host::presentation_available();
+        if (available == surface_active) return;
+        if (available) {
+            if (!g_gs_device->UpdateWindow()) throw std::runtime_error("GS/Metal window update failed");
+        } else {
+            // A detached original surface cannot enter nextDrawable. GS and
+            // PCM production continue. The main thread keeps pumping events
+            // until owner teardown completes, including OnMainThread calls.
+            g_gs_device->DestroySurface();
+        }
+        surface_active = available;
+    }
+#endif
 };
 std::unique_ptr<Runtime> runtime;
 std::atomic<std::uint64_t> primitive_total{0};
@@ -43,7 +73,11 @@ Runtime& get() {
 }
 void count(Runtime& r) { primitive_total.store(r.session->statistics().primitives, std::memory_order_relaxed); }
 void check(const Runtime& r) {
+#ifdef PS2_RELOADED_GS_METAL
+    if (host_errors) throw std::runtime_error("GS host reported an error");
+#else
     if (host_errors || (r.surface && r.surface->errors)) throw std::runtime_error("GS host reported an error");
+#endif
 }
 }
 void init() {
@@ -55,13 +89,18 @@ void init() {
     created->ui = ImGui::CreateContext(); auto& io = ImGui::GetIO(); io.IniFilename = nullptr;
     io.DisplaySize = ImVec2(640, 480); io.DeltaTime = 1.f / 60;
     io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures; io.Fonts->AddFontDefault(); ImGui::NewFrame();
+#ifdef PS2_RELOADED_GS_METAL
+    EmuFolders::Resources = PS2_RELOADED_GS_METAL_RESOURCES;
+    created->session = std::make_unique<gswgpu::AotSession>(nullptr, RenderAPI::Metal, scale);
+#else
     created->gpu = std::make_unique<gswgpu::host::Device>();
     created->context = std::make_unique<gswgpu::Context>(created->gpu->instance, created->gpu->adapter, created->gpu->device);
-    created->session = std::make_unique<gswgpu::AotSession>(*created->context, RenderAPI::Metal, scale);
+    created->session = std::make_unique<gswgpu::AotSession>(created->context.get(), RenderAPI::Metal, scale);
+#endif
     if (std::getenv("PS2_GS_TRACE_COMMANDS")) created->trace = std::make_unique<CommandDigest>();
     runtime = std::move(created); primitive_total = 0;
-    std::fprintf(stderr, "[GS/wgpu] experimental AOT host ready; original GS, guest CPU=WebRecomp AOT; GPU timing unavailable\n");
-    std::fprintf(stderr, "[gpu] internal scale: requested=%u effective=%u backend=GS/wgpu\n", scale, scale);
+    std::fprintf(stderr, "[GS/%s] experimental AOT host ready; original GS, guest CPU=WebRecomp AOT; GPU timing unavailable\n", backend_name());
+    std::fprintf(stderr, "[gpu] internal scale: requested=%u effective=%u backend=GS/%s\n", scale, scale, backend_name());
 }
 void wait() { if (runtime) { auto& r = get(); r.session->wait(); count(r); check(r); } }
 void release_owner() { get().session->releaseOwner(); }
@@ -85,6 +124,9 @@ void read_fifo(std::uint8_t* data, std::uint32_t qwords) {
 }
 void frame(const Registers& regs) {
     auto& r = get(); if (regs.frame == r.last_frame) return;
+#ifdef PS2_RELOADED_GS_METAL
+    r.update_surface();
+#endif
     if (r.trace) r.trace->frame(regs);
     r.session->frame({regs.values, regs.frame, regs.field}); r.last_frame = regs.frame; count(r); check(r);
 }
@@ -92,7 +134,12 @@ bool display(std::vector<std::uint32_t>& pixels, std::uint32_t& width, std::uint
     auto& r = get(); return r.session->download(pixels, width, height);
 }
 void state(ps2::state::Stream& stream) {
-    auto& r = get(); stream.tag("GSWGPU1");
+    auto& r = get();
+#ifdef PS2_RELOADED_GS_METAL
+    stream.tag("GSMETAL1");
+#else
+    stream.tag("GSWGPU1");
+#endif
     auto payload = stream.saving() ? r.session->save() : std::vector<std::uint8_t>{};
     std::uint32_t size = payload.size(); auto last_frame = r.last_frame;
     stream.pod(size); stream.pod(last_frame);
@@ -107,6 +154,11 @@ void stats() {
     if (!runtime) return;
     auto& r = get(); count(r); const auto s = r.session->statistics();
     if (r.trace) r.trace->report();
+#ifdef PS2_RELOADED_GS_METAL
+    std::fprintf(stderr, "[GS/metal] frames=%llu qwords=%llu primitives=%llu host_errors=%u\n",
+        (unsigned long long)s.frames, (unsigned long long)s.qwords,
+        (unsigned long long)s.primitives, host_errors);
+#else
     std::fprintf(stderr, "[GS/wgpu] frames=%llu qwords=%llu primitives=%llu draws=%llu copies=%llu pipelines=%llu host_errors=%u\n",
         (unsigned long long)s.frames, (unsigned long long)s.qwords, (unsigned long long)s.primitives,
         (unsigned long long)r.device().draw_calls, (unsigned long long)r.device().feedback_copies,
@@ -117,6 +169,7 @@ void stats() {
     if (r.surface) std::fprintf(stderr, "[GS/wgpu] presented=%llu acquired=%llu suspended=%llu skipped=%llu surface_errors=%llu\n",
         (unsigned long long)r.device().presented_frames, (unsigned long long)r.surface->acquired,
         (unsigned long long)r.surface->suspended, (unsigned long long)r.surface->skipped, (unsigned long long)r.surface->errors);
+#endif
     check(r);
 }
 void shutdown() {
@@ -126,15 +179,39 @@ void shutdown() {
 }
 bool attach_window(void* layer, std::uint32_t width, std::uint32_t height) {
     auto& r = get();
+#ifdef PS2_RELOADED_GS_METAL
+    if (r.attached || !layer || !width || !height) throw std::logic_error("Invalid GS/Metal window attachment");
+    set_gs_window(layer, width, height, 1.f); // Native Metal receives NSView.
+    r.attached = true; r.update_surface(); return true;
+#else
     if (r.surface) throw std::logic_error("GS window already attached");
     auto surface = std::make_unique<gswgpu::host::Surface>(*r.gpu, layer, width, height);
     set_gs_window(layer, width, height, 1.f); r.context->presentation = surface.get(); r.surface = std::move(surface);
     if (!r.device().UpdateWindow()) throw std::runtime_error("GS window update failed");
     r.device().ResizeWindow(width, height, 1.f); return true;
+#endif
 }
 void resize_window(std::uint32_t width, std::uint32_t height) {
+#ifdef PS2_RELOADED_GS_METAL
+    auto& r = get(); resize_gs_window(width, height);
+    r.update_surface(); g_gs_device->ResizeWindow(width, height, 1.f);
+#else
     auto& r = get(); if (r.surface) r.surface->resize(width, height); r.device().ResizeWindow(width, height, 1.f);
+#endif
 }
-void stop_presentation() { auto& r = get(); if (r.surface) r.surface->stop(); }
+void stop_presentation() {
+#ifdef PS2_RELOADED_GS_METAL
+    auto& r = get(); r.stopping = true; r.update_surface();
+#else
+    auto& r = get(); if (r.surface) r.surface->stop();
+#endif
+}
+const char* backend_name() {
+#ifdef PS2_RELOADED_GS_METAL
+    return "metal";
+#else
+    return "wgpu";
+#endif
+}
 double gpu_busy_ms() { return 0; } // Unsupported timing is reported explicitly by the SDL host.
 }

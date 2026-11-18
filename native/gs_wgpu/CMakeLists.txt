@@ -1,6 +1,35 @@
 # Experimental adapter: the embedding host supplies the pinned dependencies.
 cmake_minimum_required(VERSION 3.20)
 
+set(PS2_RELOADED_GS_BACKEND "wgpu" CACHE STRING "GS device selected by runtime-bridge")
+if(PS2_RELOADED_GS_BACKEND STREQUAL "metal")
+    if(NOT APPLE OR NOT TARGET ps2_reloaded_gs_core)
+        message(FATAL_ERROR "Native Metal requires macOS and the pinned GS core")
+    endif()
+    file(READ "${CMAKE_CURRENT_SOURCE_DIR}/source.json" source_metadata)
+    string(JSON session_source GET "${source_metadata}" pcsx2_commit)
+    string(JSON session_state_version GET "${source_metadata}" snapshot_version)
+    add_library(ps2_reloaded_gs_aot STATIC AotSession.cpp MetalDevice.mm)
+    target_compile_features(ps2_reloaded_gs_aot PUBLIC cxx_std_20)
+    target_include_directories(ps2_reloaded_gs_aot PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(ps2_reloaded_gs_aot PUBLIC ps2_reloaded_gs_core)
+    target_compile_definitions(ps2_reloaded_gs_aot PUBLIC PS2_RELOADED_GS_METAL=1)
+    target_compile_definitions(ps2_reloaded_gs_aot PRIVATE
+        "PS2_RELOADED_GS_UPSTREAM_REVISION=\"${session_source}\""
+        "PS2_RELOADED_GS_STATE_VERSION=${session_state_version}")
+    target_compile_options(ps2_reloaded_gs_aot PRIVATE -fno-strict-aliasing -ffp-contract=off
+        "$<$<COMPILE_LANGUAGE:OBJCXX>:-fno-objc-arc>")
+    target_precompile_headers(ps2_reloaded_gs_aot PRIVATE "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/PrecompiledHeader.h")
+    add_executable(ps2_reloaded_gs_native_checks tests/aot_session.cpp)
+    target_include_directories(ps2_reloaded_gs_native_checks PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+    target_link_libraries(ps2_reloaded_gs_native_checks PRIVATE ps2_reloaded_gs_aot ps2_reloaded_gs_test_host)
+    target_precompile_headers(ps2_reloaded_gs_native_checks PRIVATE "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/PrecompiledHeader.h")
+    target_link_options(ps2_reloaded_gs_native_checks PRIVATE -Wl,-dead_strip)
+    return()
+elseif(NOT PS2_RELOADED_GS_BACKEND STREQUAL "wgpu")
+    message(FATAL_ERROR "GS device backend has no builder: ${PS2_RELOADED_GS_BACKEND}")
+endif()
+
 foreach(dependency ps2_reloaded_gs_core ps2_reloaded_wgpu_native)
     if(NOT TARGET ${dependency})
         message(FATAL_ERROR "GS/wgpu requires the host target ${dependency}")

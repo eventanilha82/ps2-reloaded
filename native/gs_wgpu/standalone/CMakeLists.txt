@@ -8,7 +8,8 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_OBJCXX_STANDARD 20)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-foreach(input PS2_RELOADED_PCSX2_SOURCE PS2_RELOADED_GS_HELPERS PS2_RELOADED_GS_FRONTEND_SOURCE PS2_RELOADED_GS_FRONTEND_SHA256 PS2_RELOADED_GS_FRONTEND_INCLUDE PS2_RELOADED_GS_CACHE_HEADER_SHA256 PS2_RELOADED_WGPU_ROOT PS2_RELOADED_GS_WGPU_RESOURCES PS2_RELOADED_GS_INPUT_REVISION)
+set(PS2_RELOADED_GS_BACKEND "wgpu" CACHE STRING "GS backend selected by Rust")
+foreach(input PS2_RELOADED_PCSX2_SOURCE PS2_RELOADED_GS_HELPERS PS2_RELOADED_GS_FRONTEND_SOURCE PS2_RELOADED_GS_FRONTEND_SHA256 PS2_RELOADED_GS_FRONTEND_INCLUDE PS2_RELOADED_GS_CACHE_HEADER_SHA256 PS2_RELOADED_GS_INPUT_REVISION)
     if(NOT DEFINED ${input})
         message(FATAL_ERROR "Run the runtime-bridge component build: missing ${input}")
     endif()
@@ -86,10 +87,17 @@ target_link_libraries(ps2_reloaded_gs_core PUBLIC fmt::fmt cpuinfo vixl pcsx2-lz
 set_source_files_properties("${PS2_RELOADED_PCSX2_SOURCE}/common/CocoaTools.mm"
     PROPERTIES SKIP_PRECOMPILE_HEADERS ON COMPILE_OPTIONS "-fobjc-arc")
 
-add_library(ps2_reloaded_wgpu_native SHARED IMPORTED)
-set_target_properties(ps2_reloaded_wgpu_native PROPERTIES
-    IMPORTED_LOCATION "${PS2_RELOADED_WGPU_ROOT}/lib/libwgpu_native.dylib"
-    INTERFACE_INCLUDE_DIRECTORIES "${PS2_RELOADED_WGPU_ROOT}/include")
+if(PS2_RELOADED_GS_BACKEND STREQUAL "wgpu")
+    foreach(input PS2_RELOADED_WGPU_ROOT PS2_RELOADED_GS_WGPU_RESOURCES)
+        if(NOT DEFINED ${input})
+            message(FATAL_ERROR "Missing GS/wgpu input: ${input}")
+        endif()
+    endforeach()
+    add_library(ps2_reloaded_wgpu_native SHARED IMPORTED)
+    set_target_properties(ps2_reloaded_wgpu_native PROPERTIES
+        IMPORTED_LOCATION "${PS2_RELOADED_WGPU_ROOT}/lib/libwgpu_native.dylib"
+        INTERFACE_INCLUDE_DIRECTORIES "${PS2_RELOADED_WGPU_ROOT}/include")
+endif()
 add_library(ps2_reloaded_gs_test_host STATIC ../tests/Host.cpp)
 target_include_directories(ps2_reloaded_gs_test_host PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../..")
 target_link_libraries(ps2_reloaded_gs_test_host PUBLIC ps2_reloaded_gs_core)
@@ -99,19 +107,24 @@ set(PS2_RELOADED_GS_WGPU_TESTS ON CACHE BOOL "Build component oracle" FORCE)
 add_subdirectory(.. adapter)
 # The command-line definition makes Ninja invalidate local objects on a content
 # change even when a checkout/restore preserves old source timestamps.
-foreach(target ps2_reloaded_gs_wgpu ps2_reloaded_gs_test_host ps2_reloaded_gs_wgpu_checks ps2_reloaded_gs_aot ps2_reloaded_gs_aot_checks)
+foreach(target ps2_reloaded_gs_wgpu ps2_reloaded_gs_test_host ps2_reloaded_gs_wgpu_checks ps2_reloaded_gs_aot ps2_reloaded_gs_aot_checks ps2_reloaded_gs_native_checks)
     if(TARGET ${target})
         target_compile_definitions(${target} PRIVATE "PS2_RELOADED_GS_BUILD_REVISION=\"${PS2_RELOADED_GS_INPUT_REVISION}\"")
     endif()
 endforeach()
-target_link_options(ps2_reloaded_gs_wgpu_checks PRIVATE -Wl,-dead_strip)
+if(TARGET ps2_reloaded_gs_wgpu_checks)
+    target_link_options(ps2_reloaded_gs_wgpu_checks PRIVATE -Wl,-dead_strip)
+endif()
 if(TARGET ps2_reloaded_gs_aot_checks)
     target_link_options(ps2_reloaded_gs_aot_checks PRIVATE -Wl,-dead_strip)
 endif()
 
 # A game host imports these build-tree targets instead of copying include,
 # dependency and compiler settings out of an earlier private build.
-set(component_exports ps2_reloaded_gs_core ps2_reloaded_gs_wgpu fmt cpuinfo vixl pcsx2-lzma)
+set(component_exports ps2_reloaded_gs_core fmt cpuinfo vixl pcsx2-lzma)
+if(TARGET ps2_reloaded_gs_wgpu)
+    list(APPEND component_exports ps2_reloaded_gs_wgpu)
+endif()
 if(TARGET ps2_reloaded_gs_aot)
     list(APPEND component_exports ps2_reloaded_gs_aot)
 endif()
