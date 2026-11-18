@@ -57,6 +57,16 @@ envelopes, timing, listening and AV sync retain separate acceptance. This
 diagnostic changes no product code and does not attribute prior crackles to
 these gaps. [Samples, controls and limits](../evidence/spu2-routing.json).
 
+### Original DSP reuse on ARM64
+
+A private proof compiles eight original SPU2 units without executing PCSX2 CPUs.
+Eight routing inputs and twelve inter-core/reverb inputs preserve 120 reference
+files, including entire RAM, buses, ENVX and pre-transport PCM. Controls isolate
+reverb enable and channel selection. This uses a memory-only frontend; product
+DMA/IRQ, scheduling, state and Rust/CMake integration remain open. The current
+mixer still fails the diagnostic above.
+[Observed implementation and limits](../evidence/spu2-native-component.json).
+
 ## UI and GS consumer
 
 SDL/AppKit stay on the main thread. An existing-runtime worker consumes

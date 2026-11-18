@@ -103,6 +103,9 @@ and full campaigns explicit.
 - [x] Diagnose SPU2 offline with own inputs and an original-source reference:
   strict routing/envelope differences retained, without changing the mixer.
   [Method and failures](../evidence/spu2-routing.json).
+- [x] Prove original DSP on ARM64 without guest CPUs: 20 own routing/reverb
+  inputs, 120 files equal to the reference. Private proof; integration and
+  games remain separate. [Scope](../evidence/spu2-native-component.json).
 - [ ] Fix and validate SPU2 dry/wet routing, inter-core mixing and reverb,
   reusing original DSP. Interpolation/envelopes, listening and AV sync retain
   separate acceptance; preserve game clocks and behaviour.

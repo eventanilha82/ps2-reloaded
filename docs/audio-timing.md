@@ -59,6 +59,16 @@ original. Interpolação/envelope, timing, escuta e AV sync mantêm aceite próp
 O diagnóstico não altera o produto nem atribui os estalos anteriores a essa
 lacuna. [Amostras, controles e limites](evidence/spu2-routing.json).
 
+### Reutilização do DSP original em ARM64
+
+Uma prova privada compila oito unidades SPU2 originais sem executar as CPUs do
+PCSX2. Oito entradas de roteamento e doze de saída entre núcleos/reverb preservam
+120 arquivos da referência, incluindo RAM inteira, buses, ENVX e PCM pré-transporte.
+Controles isolam o enable de reverb e a seleção de canais. Essa prova usa
+um frontend de memória; DMA/IRQ, scheduler, estado e integração Rust/CMake do
+produto continuam abertos. O mixer vigente ainda falha no diagnóstico acima.
+[Implementação observada e limites](evidence/spu2-native-component.json).
+
 ## UI e consumidor GS
 
 SDL/AppKit permanecem na thread principal. Um consumidor do runtime existente

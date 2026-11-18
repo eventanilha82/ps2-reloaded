@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "kind": "Private ARM64 DSP reuse proof; not a product SPU2 integration or a fidelity acceptance for games",
+  "base_commit": "d4bc03fcc1d6ae2b7440c6fd83b63d513e221aec",
+  "original": {
+    "core": "PCSX2 2.8.2",
+    "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "license": "GPL-3.0-or-later",
+    "source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "DSP_units_unchanged_and_match_pinned_archive": {
+      "Mixer.cpp": "94a43b48c65cd724661ffa29668428d00041bc7e55fd81934315a9dd82220791",
+      "ADSR.cpp": "faea787bf4f132aeb111ac646b0ae4da898e160b602c3e3ae0e9f779d1b86ef9",
+      "Reverb.cpp": "8dbb9d294ea58660f5d69c7bbddb947540f0acdabf7dd92bf74fe494242296ee",
+      "ReverbResample.cpp": "a10c04edc1f590fe3da1d8d4574d8e89a06b5bcb5fbd356c17886b124d56e872",
+      "ReadInput.cpp": "72adb34a7f789df24576851f5df45a379a03c2f4fed74c08aafce959c81da4cf",
+      "spu2sys.cpp": "f6b3a5d337e9df0e251c4f0da90770e9d7521fc8c3ef364106c0ac8b26b8292f",
+      "Dma.cpp": "322cd94a54e292a883ce378e147631759e19b0ca6011cf3b065d7420cf9472dc",
+      "RegTable.cpp": "0fcfd9a2ca7be91023beb74940914e3f304535d640438dbaa65927b1fa1054b0"
+    },
+    "reference_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "core_archive_unchanged": true
+  },
+  "mechanism": {
+    "DSP": "Compile eight original SPU2 translation units with installed clang/PCH settings from the existing ARM64 GS component; no recreated mixer, ADSR, interpolation or reverb math.",
+    "host": "Own memory-only frontend supplies clock/data containers, register calls and a pre-transport PCM sink. IRQ/DMA completion callbacks stop explicitly if reached; no guest CPU starts.",
+    "reset_and_register_boundary": "Own frontend follows the required initialization for these stimuli and calls TimeUpdate/SPU2_FastWrite plus ENVX table reads. It does not implement the final product MMIO/DMA interface or save serializer.",
+    "common_objects_linked": [
+      "Assertions.cpp.o",
+      "Console.cpp.o",
+      "Error.cpp.o",
+      "FileSystem.cpp.o",
+      "HostSys.cpp.o",
+      "SmallString.cpp.o",
+      "StringUtil.cpp.o",
+      "Timer.cpp.o",
+      "DarwinThreads.cpp.o",
+      "DarwinMisc.cpp.o",
+      "format.cc.o"
+    ],
+    "compile_and_link_plan": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/plan.json",
+      "sha256": "cc16bd5c258e9d7d01368bf97275b8132a522d25a759613a242d1a7f051f4ecc"
+    },
+    "frontends_and_inputs": [
+      {
+        "private_file": ".work/m6-spu2-component/2026-11-18/Main.cpp",
+        "sha256": "3f99369a9ce8aa496be2cedd3b54f5c923238d4c380faf8d51cccce0ad810aa9"
+      },
+      {
+        "private_file": ".work/m6-spu2-component/2026-11-18/MainDsp.cpp",
+        "sha256": "aed530206c5aeb8deafa203642484ae4009b0ea5adf101a8217275487d1b6b9e"
+      },
+      {
+        "private_file": ".work/m6-spu2-component/2026-11-18/ReferenceDsp.cpp",
+        "sha256": "c293cb4ee63cbc68996c3ad5a7dd49b1181f527bfe4ff29ca577e34619bbd33c"
+      },
+      {
+        "private_file": ".work/m6-spu2-component/2026-11-18/DspInputs.hpp",
+        "sha256": "ba3be480f7cfc9a0288d38db231239aef6f06c02feef63f8e95d901373d94b6c"
+      },
+      {
+        "private_file": ".work/m6-spu2-component/2026-11-18/InputAudit.cpp",
+        "sha256": "1771c200073ba8d1d21ff9e69861d0ee56f1ccccbf81618c1ed0d028d6039839"
+      }
+    ],
+    "normal_runtime_or_DSP_source_changed": false,
+    "guest_CPU_execution_code_linked": false,
+    "guest_CPU_started": false,
+    "window_GPU_or_physical_audio_opened": false
+  },
+  "baseline": {
+    "own_inputs": 8,
+    "frames_per_case": 512,
+    "method": "Same inputs as the strict current-runtime routing diagnostic. Entire RAM/core0/dry/wet/ENVX match the original control; final PCM matches the same-body output tap.",
+    "build": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/build-02/result.json",
+      "sha256": "d718e694f9d871902607cba30dcf2441139a1c65e41f586d482f09b548489fcd"
+    },
+    "run": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/run-01/result.json",
+      "sha256": "efb3f73bab1c412f240117e5c5dfd42a48fc3824e33439f581545b1cc5c9e652"
+    },
+    "binary_sha256": "601f87d08e1a9a07f9a2bddff752582bcb6763024a7c047b170d41ead2ff3934",
+    "files_equal": 48,
+    "comparable_original_control_files_equal": 40
+  },
+  "extended": {
+    "own_inputs": 12,
+    "frames_per_case": 4096,
+    "method": "Own dry/external channel gates and volume, core1-only and both-core voices, short-delay reverb off/wet-only/zero gain/dry+wet/right-only and fractional pitch. Every sample and the complete 2 MiB SPU2 RAM per case retained.",
+    "ARM64_build": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/dsp-build-01/result.json",
+      "sha256": "9f71bcd00552d364e3169d78b266727507b13c2a87591ac7c158661a5c66907d"
+    },
+    "ARM64_run": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/dsp-run-01/result.json",
+      "sha256": "da15021299f6a11f8c30af278ab0ee77c75ca2b64482c8b4abd67a440112ccb9"
+    },
+    "binary_sha256": "2b1c945fd8fb0f802f9487e369d1aaf9bd0b185a727b50d7c8e3c6f145f23f56",
+    "reference_compile": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/dsp-ref-compile-01/result.json",
+      "sha256": "9373448c4ff800af08440baaab4c2bec9a20a6e9b66b8339348816c943467951"
+    },
+    "reference_link": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/dsp-ref-link-01/result.json",
+      "sha256": "3bec70aefb0198733bf35cb5044f72a17cc7a6fc2e9fc2ad9ad4ac9b67633a48"
+    },
+    "reference_control": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/dsp-original-01/result.json",
+      "sha256": "8b4a6979b67d286f9dd4f2cdeeec2fb070252fa5d29fda0dbf11ed561d0f40d6"
+    },
+    "reference_tap": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/dsp-tapped-01/result.json",
+      "sha256": "7d04710df47b45f6b8e921323d7158d5b92f4d21a9a8c3aee1bfc66f62c73a6e"
+    },
+    "reference_binary_sha256": "e8c06ed4780a1070606656e1a6e2ffce25a904f834b4a86ebb35ab4e4ffe0d10",
+    "comparable_original_control_files_equal": 60,
+    "ARM64_files_equal_reference": 72,
+    "reference_final_capture": "Same original Mixer.cpp body with only its function/output callee renamed, before DC filter, float conversion and device transport. The unmodified-core control separately agrees in complete RAM and core0/dry/wet/ENVX; not an unmodified-core final-output recording.",
+    "original_and_ARM64_waveforms_normalized": false,
+    "final_PCM_observations": [
+      {
+        "case": "both-cores",
+        "frames": 4096,
+        "nonzero_L": 4096,
+        "nonzero_R": 4096,
+        "peak": 8147,
+        "sha256": "34b9bad1bfbd3a10042ab2fc7f582d75d355d79cf3c76f768a140caa7d772f1f"
+      },
+      {
+        "case": "core1-only",
+        "frames": 4096,
+        "nonzero_L": 4096,
+        "nonzero_R": 4096,
+        "peak": 4074,
+        "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+      },
+      {
+        "case": "ext-both",
+        "frames": 4096,
+        "nonzero_L": 4096,
+        "nonzero_R": 4096,
+        "peak": 4072,
+        "sha256": "4f69996baf76dd1f2b9b278ede0b59c2ceeb6d74bec10681d2770e4e3de3854a"
+      },
+      {
+        "case": "ext-left",
+        "frames": 4096,
+        "nonzero_L": 4096,
+        "nonzero_R": 0,
+        "peak": 4072,
+        "sha256": "c036a5c1c5047184a77ccbc75586e375c47ef8c80f82670438d41c45cef8d015"
+      },
+      {
+        "case": "ext-right",
+        "frames": 4096,
+        "nonzero_L": 0,
+        "nonzero_R": 4096,
+        "peak": 4072,
+        "sha256": "7782edb97993c9b18c5f04e8b0047fb49ead7d2c7c8b695363e5ed7543a17ef9"
+      },
+      {
+        "case": "ext-volume-zero",
+        "frames": 4096,
+        "nonzero_L": 0,
+        "nonzero_R": 0,
+        "peak": 0,
+        "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+      },
+      {
+        "case": "reverb-dry-and-wet",
+        "frames": 4096,
+        "nonzero_L": 4096,
+        "nonzero_R": 4096,
+        "peak": 4072,
+        "sha256": "6607ac4f86e69887800b2c5500affeb5a246446d0331913d6471373902b9c24c"
+      },
+      {
+        "case": "reverb-fractional-pitch",
+        "frames": 4096,
+        "nonzero_L": 4038,
+        "nonzero_R": 4045,
+        "peak": 1793,
+        "sha256": "2d8d9d0ef4e96b080e1acb441ea2232cfa78f3a78dd1661e9eb24d6ce69ed5ee"
+      },
+      {
+        "case": "reverb-off",
+        "frames": 4096,
+        "nonzero_L": 0,
+        "nonzero_R": 0,
+        "peak": 0,
+        "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+      },
+      {
+        "case": "reverb-right-only",
+        "frames": 4096,
+        "nonzero_L": 0,
+        "nonzero_R": 4045,
+        "peak": 1793,
+        "sha256": "51f2482c7bc7a91896413aeab329ae4a5889c21b69f7d8b2bc1ecb0688383fa6"
+      },
+      {
+        "case": "reverb-wet-only",
+        "frames": 4096,
+        "nonzero_L": 4038,
+        "nonzero_R": 4045,
+        "peak": 1793,
+        "sha256": "dca800c497002ad626d3597a9f715a1d8bb2bc5f966edcd1598bb54e7a467c89"
+      },
+      {
+        "case": "reverb-zero-volume",
+        "frames": 4096,
+        "nonzero_L": 0,
+        "nonzero_R": 0,
+        "peak": 0,
+        "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+      }
+    ]
+  },
+  "controls": {
+    "dry_wet_ENVX_equal_off_vs_enabled": true,
+    "effects_RAM_nonzero_only_when_enabled": true,
+    "effects_RAM_equal_with_effect_output_volume_zero": true,
+    "register_write_audit": {
+      "result_sha256": "0305d4ebe467902705134043e85295319cd405120ab4bdbe4814b562510b7a30",
+      "reverb_off_vs_enabled_ordered_stream_one_bit_difference": [
+        {
+          "write_index": 31,
+          "offset": 410,
+          "left": 32768,
+          "right": 32896,
+          "bits_changed": 1
+        }
+      ],
+      "external_controls": [
+        {
+          "case": "ext-left",
+          "final_register_map_differences": [
+            {
+              "offset": 1432,
+              "left": 12,
+              "right": 8,
+              "bits_changed": 1
+            }
+          ],
+          "additional_configuration_writes_at_cycle_zero": 1,
+          "ordered_write_stream_identical_except_one_bit": false
+        },
+        {
+          "case": "ext-right",
+          "final_register_map_differences": [
+            {
+              "offset": 1432,
+              "left": 12,
+              "right": 4,
+              "bits_changed": 1
+            }
+          ],
+          "additional_configuration_writes_at_cycle_zero": 1,
+          "ordered_write_stream_identical_except_one_bit": false
+        }
+      ],
+      "scope": "Reverb off/enabled have the same ordered writes except one ATTR bit. External channel controls each add a same-cycle MMIX write; only their final register maps differ by one bit, not their ordered streams."
+    },
+    "audit_run": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/input-audit-run-01/result.json",
+      "sha256": "77fca439113ce64f2155ed4a7de112de75fd6ed33f06f768dfdd16ac2e0b9b44"
+    },
+    "qualification": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/qualification.json",
+      "sha256": "05e8f93076777c87d4f5d4fba66257eb95485755e0556130eacee8f88d5de2dc"
+    },
+    "link_map": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/dsp-build-01/link.map",
+      "sha256": "cec484f69018dfe1b58efdc951075278a2809002f61b4ba4973425f4fefd91ce"
+    }
+  },
+  "retained_harness_failure": {
+    "result": {
+      "private_file": ".work/m6-spu2-component/2026-11-18/build-01/result.json",
+      "sha256": "88967accd2668c64ebccd9eeaf6425467f9213e4cab32225590f62adb896c1a3"
+    },
+    "reason": "Own frontend definition of psxRegs lacked alignas(16), required by the original declaration. Fixed only in the own frontend; original DSP units unchanged."
+  },
+  "product_status": {
+    "runtime_updated": false,
+    "normal_routing_diagnostic_still_fails": true,
+    "original_DSP_is_candidate_only": true,
+    "public_Rust_CMake_DSP_builder_implemented": false,
+    "MMIO_scheduler_DMA_IRQ_and_state_integration_qualified": false,
+    "game_audio_listening_AV_sync_FPS_or_campaign_accepted": false
+  },
+  "limits": [
+    "Finite software-reference proof, without physical-console observations or audio-device listening.",
+    "Only own constant-nibble ADPCM and a short-delay reverb preset. Noise, sweeps, modulation, general pitch/envelope domains, alternate histories and sustained performance remain open.",
+    "Dma.cpp is compiled but guest DMA/IRQ, IOP event scheduling and save/load are not exercised. Their product bridge must be qualified before default adoption.",
+    "Pre-transport output deliberately omits the original host DC filter/float/AudioStream path. SDL transport remains unchanged in the product.",
+    "No current runtime, AOT, ABI, state format, selected artifact or game changed; M5/M6/M7 stay open."
+  ],
+  "protected_cards_unchanged": [
+    {
+      "game": "gow1",
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged": true
+    },
+    {
+      "game": "gow2",
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged": true
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "role": "Original two-slot reference interchange baseline",
+      "unchanged": true
+    }
+  ]
+}
