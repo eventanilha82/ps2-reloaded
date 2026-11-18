@@ -111,6 +111,9 @@ and full campaigns explicit.
   Rust/CMake targets, 20 inputs/120 reference-equal files, 115 DMA/IRQ/state
   checks and two fresh-process resumptions. No game adoption.
   [Scope](../evidence/spu2-runtime-bridge.json).
+- [x] Candidate PCM finalization before EOF: 64 own sample counts, every
+  residue modulo 32, WAV and the existing transport against original PCM.
+  No new cycles; not listening/AV sync acceptance. [C53](../evidence/spu2-producer-eof.json).
 - [ ] Fix and validate SPU2 dry/wet routing, inter-core mixing and reverb,
   reusing original DSP. Interpolation/envelopes, listening and AV sync retain
   separate acceptance; preserve game clocks and behaviour.

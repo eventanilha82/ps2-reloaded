@@ -956,8 +956,8 @@ class Ring {
 
 [[files]]
 path = "runtime/src/system.cpp"
-before_sha256 = "46a6872296a13de011eb92670e4d8e53733e9d88e1c61b37d6118effe65ba923"
-after_sha256 = "0f1bab2a41e5c97d3f4fc1229476b27d60c190cd77249b22c798e05e14e52acd"
+before_sha256 = "a5256f1a134267ff07abc3e2d3031bf80af10a1bf416a4dd7c9dbde476ad1325"
+after_sha256 = "6ac7caabef9cc0636aa1e66cfaddcd75cb43c49951a62ced95d59e1e8903179f"
 [[files.edits]]
 before = '''
 }

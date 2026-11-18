@@ -33,3 +33,8 @@ não contém jogo, BIOS ou outro dado comercial.
 O target de IRQ verifica leituras/escritas DICR e conclusões mascaradas com
 ack/habilitação posterior contra o controlador original fixado. A fixture
 compara streams completos; não recria um modelo de resultado.
+
+A finalização do produtor entrega o lote PCM parcial antes do EOF do host,
+sem executar novos ciclos nem mudar ganho/DSP. O target explícito
+ps2_reloaded_spu2_eof_checks exercita todos os resíduos de 32, inclusive vazio,
+WAV e drenagem no transporte real; o gate confere PCM com a referência original.

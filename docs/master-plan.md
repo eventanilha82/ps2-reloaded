@@ -112,6 +112,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Rust/CMake explícitos, 20 entradas/120 arquivos iguais à referência,
   115 checks DMA/IRQ/estado e duas retomadas em processos novos.
   Sem adoção pelos jogos. [Escopo](evidence/spu2-runtime-bridge.json).
+- [x] Finalização PCM da candidata antes do EOF: 64 contagens próprias,
+  todos os resíduos de 32, WAV e transporte existente contra PCM original.
+  Sem novos ciclos; não constitui escuta/AV sync. [C53](evidence/spu2-producer-eof.json).
 - [ ] Corrigir e validar roteamento seco/molhado, passagem entre núcleos e
   reverb SPU2, reutilizando DSP original. Interpolação/envelope, escuta e
   AV sync mantêm aceite próprio; preservar clocks e comportamento dos jogos.

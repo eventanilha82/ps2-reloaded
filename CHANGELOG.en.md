@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **PCM finalization (C53):** submits the candidate DSP partial batch before
+  EOF without new cycles or gain changes. Regression over every residue modulo
+  32 samples, with original PCM, WAV and the existing transport.
+
 - **DICR/DICR2 (C52):** corrected summary, DMA completion masks and IRQ
   recheck in the shared IOP. Regression with 792 writes and 5,148 completion/ack/
   enable sequences against the original core; clocks and state format preserved.

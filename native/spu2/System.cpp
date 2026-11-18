@@ -41,6 +41,13 @@ template<class T> T take(std::span<const std::uint8_t>& data) {
     return value;
 }
 }
+namespace ps2_reloaded::spu2 {
+void flush_output() {
+    if (!output_frames) return;
+    host.output(output_batch.data(), output_frames);
+    output_frames = 0;
+}
+}
 void spu2Irq() { host.irq(); }
 void spu2DMA4Irq() { complete(0); }
 void spu2DMA7Irq() { complete(1); }

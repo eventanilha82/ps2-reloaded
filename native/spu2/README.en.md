@@ -30,3 +30,8 @@ Team. Uses the pinned GS source archive; no game, BIOS or commercial data includ
 The IRQ target checks DICR reads/writes and masked completion with
 acknowledgement/late enable against the pinned original controller. Its
 fixture compares complete streams, without recreating a result model.
+
+Producer finalization submits the partial PCM batch before host EOF without
+executing new cycles or changing gain/DSP. The explicit
+ps2_reloaded_spu2_eof_checks target covers every residue modulo32, including
+empty output, WAV and the actual transport drain; the gate checks original PCM.

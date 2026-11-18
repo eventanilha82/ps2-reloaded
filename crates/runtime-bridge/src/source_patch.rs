@@ -645,6 +645,7 @@ mod tests {
             "hw.cpp",
             "hw.hpp",
             "iop/spu2.cpp",
+            "iop/spu2.hpp",
             "iop/hw.cpp",
             "iop/sio2.cpp",
             "iop/sio2.hpp",

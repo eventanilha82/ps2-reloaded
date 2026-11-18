@@ -96,6 +96,7 @@ void stop_dma(int core) {
 void set_sink(std::function<void(const std::int16_t*, std::size_t)> value) {
     sink = std::move(value);
 }
+void finish() { dsp::flush_output(); }
 void dump_voices() { dsp::dump_voices(); }
 void dump_audio(const char* path) {
     auto* file = std::fopen(path, "wb");

@@ -41,8 +41,9 @@ endforeach()
 add_executable(ps2_reloaded_spu2_routing_checks tests/routing.cpp)
 add_executable(ps2_reloaded_spu2_state_checks tests/state.cpp)
 add_executable(ps2_reloaded_iop_dma_irq_checks tests/irq.cpp)
+add_executable(ps2_reloaded_spu2_eof_checks tests/eof.cpp)
 foreach(target ps2_reloaded_spu2_routing_checks ps2_reloaded_spu2_state_checks
-               ps2_reloaded_iop_dma_irq_checks)
+               ps2_reloaded_iop_dma_irq_checks ps2_reloaded_spu2_eof_checks)
     target_include_directories(${target} PRIVATE
         "${PS2_RELOADED_WEB_STAGE}/runtime/src" "${CMAKE_CURRENT_SOURCE_DIR}/tests"
         "${CMAKE_CURRENT_SOURCE_DIR}/../../tests")
@@ -51,7 +52,7 @@ foreach(target ps2_reloaded_spu2_routing_checks ps2_reloaded_spu2_state_checks
 endforeach()
 foreach(target ps2_reloaded_spu2_component ps2_reloaded_spu2_bridge
                ps2_reloaded_spu2_routing_checks ps2_reloaded_spu2_state_checks
-               ps2_reloaded_iop_dma_irq_checks)
+               ps2_reloaded_iop_dma_irq_checks ps2_reloaded_spu2_eof_checks)
     target_compile_definitions(${target} PRIVATE
         "PS2_RELOADED_SPU2_BUILD_REVISION=\"${PS2_RELOADED_INPUT_REVISION}\"")
 endforeach()

@@ -9,6 +9,7 @@ import re
 import signal
 import sys
 import time
+import wave
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -81,19 +82,20 @@ def main():
     work = ROOT / ".work/spu2-native" / str(time.time_ns())
     for directory in (work, work / "home", work / "tmp", work / "cache",
                       work / "base", work / "extended", work / "state", work / "dma-fresh",
-                      work / "reverb-fresh", work / "irq"):
+                      work / "reverb-fresh", work / "irq", work / "eof"):
         directory.mkdir(parents=True)
     env = {"PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
            "HOME": str(work / "home"), "TMPDIR": str(work / "tmp"),
            "XDG_CACHE_HOME": str(work / "cache"), "LC_ALL": "C",
            "SDL_AUDIODRIVER": "dummy", "PS2_GS": "off"}
     bounded([cmake, "--build", str(native), "--target", "ps2_reloaded_spu2_routing_checks",
-             "ps2_reloaded_spu2_state_checks", "ps2_reloaded_iop_dma_irq_checks", "--parallel", "4"], work, env, "build", 180)
+             "ps2_reloaded_spu2_state_checks", "ps2_reloaded_iop_dma_irq_checks", "ps2_reloaded_spu2_eof_checks", "--parallel", "4"], work, env, "build", 180)
     routing = native / "spu2/ps2_reloaded_spu2_routing_checks"
     state = native / "spu2/ps2_reloaded_spu2_state_checks"
     irq = native / "spu2/ps2_reloaded_iop_dma_irq_checks"
+    eof = native / "spu2/ps2_reloaded_spu2_eof_checks"
     ninja = (native / "build.ninja").read_text().splitlines()
-    for binary in (routing, state, irq):
+    for binary in (routing, state, irq, eof):
         target = binary.relative_to(native).as_posix()
         at = next(i for i, line in enumerate(ninja) if line.startswith("build " + target + ":"))
         fields = []
@@ -104,7 +106,7 @@ def main():
         link = "\n".join(fields)
         if "libps2game" in link or "ps2_reloaded_game_aot" in link:
             raise RuntimeError("SPU2 check unexpectedly links guest game AOT")
-    for name, binary in (("routing", routing), ("state", state), ("irq", irq)):
+    for name, binary in (("routing", routing), ("state", state), ("irq", irq), ("eof", eof)):
         bounded(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", str(binary)],
                 work, env, name + "-sign", 15)
         bounded(["/usr/bin/codesign", "--verify", "--strict", str(binary)], work, env, name + "-verify", 15)
@@ -154,6 +156,25 @@ def main():
     irq_streams = {name: observe(work / "irq" / name, expected)
                    for name, expected in irq_reference["streams"].items()}
     accepted &= all(item["equal"] for item in irq_streams.values())
+    eof_env = {**env, "PS2_DUMP_AUDIO": str(work / "eof" / "recording-enabled")}
+    output = bounded([str(eof), str(work / "eof")], work, eof_env, "eof", 30)
+    if (output.count("CASE ") != 64 or
+            "EXPLICIT_STOP: own SPU2 producer EOF checks complete cases=64" not in output):
+        raise RuntimeError("SPU2 EOF observer did not complete its intended sample counts")
+    original_pcm = (work / "extended/reverb-wet-only-final.pcm").read_bytes()
+    eof_cases = []
+    for index in range(64):
+        frames = (0 if index < 32 else 4064) + index % 32
+        raw = work / "eof" / f"eof-{index:02d}.pcm"
+        with wave.open(str(raw.with_suffix(".wav")), "rb") as recorded:
+            wav_equal = (recorded.getnchannels() == 2 and recorded.getsampwidth() == 2 and
+                         recorded.getframerate() == 48000 and recorded.getnframes() == frames and
+                         recorded.readframes(frames) == raw.read_bytes())
+        row = {"frames": frames, "residue": frames % 32, "bytes": raw.stat().st_size,
+               "PCM_sha256": sha(raw), "WAV_equal": wav_equal,
+               "original_prefix_equal": raw.read_bytes() == original_pcm[:frames * 4]}
+        accepted &= row["original_prefix_equal"] and wav_equal
+        eof_cases.append(row)
     verify_inputs()
     verify_irq_reference_source()
     if any(sha(Path(name)) != digest for name, digest in binding.items()):
@@ -162,7 +183,8 @@ def main():
               "component_inputs": inputs, "staged_runtime_files": origin["stage_files"],
               "original_DSP_files_verified": source_pin["files"],
               "routing": results, "DMA_state_checks": int(stop[0]),
-              "fresh_processes": fresh, "test_binary_sha256": {"routing": sha(routing), "state": sha(state), "irq": sha(irq)},
+              "fresh_processes": fresh, "test_binary_sha256": {"routing": sha(routing), "state": sha(state), "irq": sha(irq), "eof": sha(eof)},
+              "EOF_cases": eof_cases, "EOF_reference": "extended/reverb-wet-only-final.pcm",
               "IOP_IRQ_cases": irq_reference["cases"],
               "IOP_IRQ_completion_cases": irq_reference["completion_cases"],
               "IOP_IRQ_streams": irq_streams,
@@ -176,7 +198,8 @@ def main():
                       "strict_equal": accepted, "own_routing_cases": 20,
                       "DMA_state_checks": int(stop[0]), "fresh_processes": 2,
                       "IOP_IRQ_cases": irq_reference["cases"],
-                      "IOP_IRQ_completion_cases": irq_reference["completion_cases"]}, indent=2))
+                      "IOP_IRQ_completion_cases": irq_reference["completion_cases"],
+                      "EOF_cases": len(eof_cases)}, indent=2))
     return 0 if accepted else 1
 
 

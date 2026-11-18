@@ -16,6 +16,7 @@ struct Host {
 void bind(Host);
 void reset(std::uint64_t);
 void advance(std::uint64_t);
+void flush_output();
 std::uint16_t* ram();
 std::uint16_t read(std::uint32_t);
 void write(std::uint32_t, std::uint16_t);

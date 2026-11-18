@@ -3,7 +3,7 @@
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "46a6872296a13de011eb92670e4d8e53733e9d88e1c61b37d6118effe65ba923"
+after_sha256 = "a5256f1a134267ff07abc3e2d3031bf80af10a1bf416a4dd7c9dbde476ad1325"
 
 [[files.edits]]
 before = '''
@@ -21,6 +21,7 @@ after = '''
         if (c.budget <= 0) refill(c);
         dispatch(c, 0, 0);
     }
+    iop::spu2::finish();
     const bool card_saved = iop::sio2::flush_cards(true);
     if (!card_saved) halt("memory card write failed");
     kernel::dump();

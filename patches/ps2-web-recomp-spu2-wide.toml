@@ -4,7 +4,7 @@
 [[files]]
 path = "spu2.cpp"
 before_sha256 = "6d3de0db9aa60b7852b04a1473e30174bfa9ca57f418df13d9d39878d4a84cb2"
-after_sha256 = "b1241ca18fd8b83cafdd8c8b3cad5c26d27328a73bf2dce9bbfa27c02cedcfc3"
+after_sha256 = "8425b880ba5841b377b9fe151ff41488ac8352f89afb6232302a2df573421c12"
 
 [[files.edits]]
 before = '''std::int16_t clamp16(std::int32_t v) { return static_cast<std::int16_t>(std::clamp(v, -32768, 32767)); }'''
@@ -19,3 +19,22 @@ before = '''const std::int32_t l = sum[c][n][0] * master(g_cores[c].mvol[0]) >> 
 after = '''// A sum of 24 voices exceeds s16; multiply before saturation in a wide type.
             const std::int32_t l = static_cast<std::int64_t>(sum[c][n][0]) * master(g_cores[c].mvol[0]) >> 15;
             const std::int32_t r = static_cast<std::int64_t>(sum[c][n][1]) * master(g_cores[c].mvol[1]) >> 15;'''
+
+# C53: common producer finalization; legacy mixer has no partial output batch.
+[[files.edits]]
+before = '''void set_sink(std::function<void(const std::int16_t *, std::size_t)> sink) { g_sink = std::move(sink); }'''
+after = '''// This mixer emits complete batches directly; there is no pending host PCM.
+void finish() {}
+
+void set_sink(std::function<void(const std::int16_t *, std::size_t)> sink) { g_sink = std::move(sink); }'''
+
+[[files]]
+path = "spu2.hpp"
+before_sha256 = "89e7ca9c5913ab7cc9251604aa530d87dcceb98dc7b19c954f5e23f9a6e446a7"
+after_sha256 = "ba17e06097d71e2be54686ac30446c424612bef94898af7498ca72f4ca64f7f4"
+
+[[files.edits]]
+before = '''void dump_audio(const char *path);'''
+after = '''// Submit already-produced PCM before host EOF, without advancing emulated time.
+void finish();
+void dump_audio(const char *path);'''

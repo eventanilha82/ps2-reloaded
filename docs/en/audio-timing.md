@@ -74,7 +74,7 @@ loses the block being consumed. An independent original-source control reproduce
 the divergence; retaining actual data removes the transient without changing
 DSP. Component format 2 is separate from game snapshot formats.
 
-Rust/CMake exposes two explicit targets excluded from the default build.
+Rust/CMake exposes explicit check targets excluded from the default build.
 With a recent GS/Metal build, run the reproducible gate:
 
 ~~~sh
@@ -90,8 +90,9 @@ without normalization or tolerance.
 Game runners retain the previous SPU2, which still fails the diagnostic above.
 The candidate refuses DMA crossing the contiguous IOP backing end; mirrored
 mapping, other MMIO/DMA forms and DSP domains need broader coverage. Adoption
-requires backend/state identity, partial-batch EOF, packaged integration,
-game runs, listening, AV sync and performance qualification. ASan exercises
+requires backend/state identity, packaged integration, game runs, listening,
+AV sync and performance qualification. PCM finalization has its own contract
+below. ASan exercises
 candidate units; reused archives are not wholly instrumented.
 [Gate and limits](../evidence/spu2-runtime-bridge.json) ·
 [Earlier isolated proof](../evidence/spu2-native-component.json).
@@ -118,6 +119,22 @@ remain intact; neither image alignment nor latency adjustment forces agreement
 with the previous mixer. Independent scene comparison, listening, AV sync and
 performance remain necessary.
 [Observation, IOP correction and limits](../evidence/iop-dma-irq.json).
+
+### PCM producer finalization
+
+Before returning from the execution loop, the producer submits its already
+computed partial PCM batch. This precedes WAV dumping and SDL transport EOF.
+The earlier mixer emits only complete batches and its finalization is empty;
+the original-DSP candidate can hold up to 31 pending samples. Repeated
+finalization does not duplicate data. No new cycles execute and DSP arithmetic,
+gain, clocks and state format remain unchanged.
+
+The component gate uses 64 explicit sample counts: 0–31 and 4,064–4,095. It
+compares pre-transport PCM to exact prefixes of the frozen original reverb
+capture, checks WAV and drains the existing transport. The transport retains
+its presentation ramp, which stays outside the DSP comparison. Physical-device
+listening, AV sync and campaigns require their own acceptance.
+[Evidence and limits](../evidence/spu2-producer-eof.json).
 
 ## UI and GS consumer
 

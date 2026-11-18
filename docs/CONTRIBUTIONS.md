@@ -552,3 +552,19 @@ canais da escrita segue esse pin; despacho HLE, MMIO parcial e controlador
 físico completo permanecem abertos. O novo DSP continua separado do produto.
 [Método](differential-testing.md#dicrdicr2-do-iop) ·
 [Evidência](evidence/iop-dma-irq.json).
+
+## C53 — Finalização do produtor PCM
+
+Destino: PS2 Web Recomp; rascunho local, sem envio externo. O loop de execução
+finaliza o produtor SPU2 antes do dump WAV e do EOF do host. O mixer anterior
+emite lotes completos; a candidata original entrega o lote parcial já calculado,
+uma única vez. A finalização não executa DSP adicional, não avança clocks e
+não muda ganho ou formato de estado. A implementação permanece sem adoção
+pelos jogos até os demais critérios de integração/escuta.
+
+O gate usa o transporte existente e contagens próprias de 0–31 e 4.064–4.095
+amostras: todos os resíduos de 32, idempotência, WAV e drenagem. PCM é
+comparado ao prefixo de tamanho conhecido da captura original congelada,
+com os mesmos estímulos; não há alinhamento temporal ou tolerância.
+[Contrato](audio-timing.md#finalização-do-produtor-pcm) ·
+[Evidência](evidence/spu2-producer-eof.json).

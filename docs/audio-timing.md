@@ -76,7 +76,7 @@ o bloco em consumo. O controle original independente reproduz a divergência;
 conservar os dados reais remove o transiente sem mudar o DSP. O formato 2
 do componente não é o formato de estado dos jogos.
 
-O build Rust/CMake oferece dois targets explícitos, fora do build padrão.
+O build Rust/CMake oferece targets explícitos de validação, fora do build padrão.
 Com um build GS/Metal recente, o gate reproduzível é:
 
 ~~~sh
@@ -92,8 +92,9 @@ capturas independentes congeladas, sem normalização ou tolerância.
 O runner de jogo continua com o SPU2 anterior e o diagnóstico acima continua
 reprovado. A candidata recusa DMA que cruza o fim do backing contíguo IOP;
 espelhamento, demais formas MMIO/DMA e domínios DSP precisam de cobertura.
-Adoção requer identidade de backend/estado, EOF com lote parcial, integração
-empacotada, jogos, escuta, AV sync e desempenho próprios. O ASan exercita as
+Adoção requer identidade de backend/estado, integração empacotada, jogos,
+escuta, AV sync e desempenho próprios. O encerramento PCM tem contrato separado
+abaixo. O ASan exercita as
 unidades candidatas; os archives reutilizados não são inteiramente instrumentados.
 [Gate e limites](evidence/spu2-runtime-bridge.json) ·
 [Prova isolada anterior](evidence/spu2-native-component.json).
@@ -120,6 +121,22 @@ renderer. O relógio do jogo permanece intacto; não há alinhamento de imagens
 ou ajuste de latência para reproduzir o mixer anterior. Comparação independente
 das cenas, escuta, AV sync e desempenho continuam necessários.
 [Observação, correção IOP e limites](evidence/iop-dma-irq.json).
+
+### Finalização do produtor PCM
+
+Antes de retornar do loop de execução, o produtor entrega o lote PCM parcial
+já calculado. Isso precede o dump WAV e o EOF do transporte SDL. O mixer
+anterior entrega apenas lotes completos e sua finalização é vazia; a candidata
+original pode ter até 31 amostras aguardando envio. Chamar a finalização de
+novo não duplica dados. Não são executados novos ciclos nem alterados os
+cálculos DSP, ganho, relógios ou formato de estado.
+
+O gate de componente usa 64 contagens explícitas de amostras: 0–31 e
+4.064–4.095. Compara o PCM pré-transporte aos prefixos exatos da captura
+original congelada de reverb, confere WAV e drena o transporte existente.
+O transporte conserva sua rampa de apresentação; ela não entra na comparação
+DSP. Não é uma avaliação de dispositivo físico, AV sync ou campanha.
+[Evidência e limites](evidence/spu2-producer-eof.json).
 
 ## UI e consumidor GS
 

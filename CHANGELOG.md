@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Finalização PCM (C53):** entrega do lote parcial do DSP candidato antes
+  do EOF, sem novos ciclos ou mudança de ganho. Regressão em todos os resíduos
+  de 32 amostras, com PCM original, WAV e transporte existente.
+
 - **DICR/DICR2 (C52):** resumo, máscaras de conclusão DMA e reavaliação
   de IRQ corrigidos no IOP comum. Regressão com 792 escritas e 5.148 sequências
   de conclusão/ack/habilitação contra o núcleo original; clocks e estado preservados.

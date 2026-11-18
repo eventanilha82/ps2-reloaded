@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "contribution": "C53",
+  "base_commit": "bbabedb7a0617b83dc1b76cd92a7b1054abca94e",
+  "kind": "SPU2 producer partial-PCM finalization before host EOF; component qualification and finite private game controls, without DSP adoption",
+  "source_sha256": {
+    "crates/runtime-bridge/src/source_patch.rs": "cd7b118708f4007a610f52d4b19a93e2ccfa5c05aee582678c716831bf9de072",
+    "native/spu2/CMakeLists.txt": "4d31d906e830c6f20de288441b69e26428877be88f0b0db371d159b1fbece708",
+    "native/spu2/Component.hpp": "a4a82432e22c79999fc102c6d4310bf93be8f2274e4ea8aa772a86c02429a27b",
+    "native/spu2/RuntimeBridge.cpp": "1281bad46f6994d5414dbb94815e83baf7a91cb08e23e155c2cb5bcb457a8709",
+    "native/spu2/System.cpp": "71c028388f04dcca5b0cc7475f6b350a2c648400dd23cb6a32c27f7dc8f00846",
+    "native/spu2/tests/eof.cpp": "51756b9554df3fc4d610c9803dceda8719eef4ff1c1ddbe84e845824497be9bb",
+    "patches/ps2-web-recomp-card-shutdown.toml": "9fcf7ae57af9666a31016e0f1b2e849d485dd8cb86f5ccd2fd46caa255355ef5",
+    "patches/ps2-web-recomp-gs-hardware.toml": "a4e63cbd97ae5c01802274175127f55d768603943f6457fbb1379d5b09507beb",
+    "patches/ps2-web-recomp-spu2-wide.toml": "d20dccf2b4c8fb4c57d693f91e5ef47669f4341239b8e8997b44bb53de8492e7",
+    "scripts/spu2_native_smoke.py": "6dce1342eef87aba233b7a6abc8585d6f077efcc67f0d0e3ea406339c415ffd1"
+  },
+  "mechanism": {
+    "common_runtime_hook": "ps2::run finalizes SPU2 after the CPU loop stops and before WAV dumping/return; host publishes EOF after run returns.",
+    "legacy": "Full batches go directly to the sink; finish is empty.",
+    "candidate": "Submits only output_frames already stored in the original-DSP output batch, then clears that count. Repeated finalization emits nothing.",
+    "new_emulated_cycles_or_DSP_math_or_gain": false,
+    "snapshot_format_changed": false,
+    "normal_DSP_adoption": false
+  },
+  "component_gates": {
+    "gow1": {
+      "result": {
+        "private_file": ".work/spu2-native/1795027762551979000/result.json",
+        "sha256": "20c76d0edbe8d5d320ee2dfef937fe05a05d5337de995cb0f8b6ffe596486bdd"
+      },
+      "process": {
+        "private_file": ".work/m6-spu2-eof/2026-11-18/public-gow1-check-01/result.json",
+        "sha256": "55fafc21d2e368452d03ab325bed273a5bc2dde2f380a5760443b2ee4df798e1"
+      },
+      "source_inputs_verified": 169,
+      "staged_files_verified": 86,
+      "original_DSP_files_verified": 21,
+      "routing_cases": 20,
+      "reference_equal_files": 120,
+      "DMA_state_checks": 115,
+      "IRQ_word_cases": 792,
+      "IRQ_completion_cases": 5148,
+      "fresh_processes": 2,
+      "EOF_cases": 64,
+      "EOF_PCM_bytes": 524160,
+      "all_strict_equal": true,
+      "all_residues_and_empty_output": true,
+      "producer_idempotence_no_clock_advance_and_actual_transport_drain": true,
+      "WAV_equal_to_pretransport_PCM": true,
+      "physical_audio_or_guest_CPU_or_game_AOT": false
+    },
+    "gow2": {
+      "result": {
+        "private_file": ".work/spu2-native/1795027901461936000/result.json",
+        "sha256": "20c76d0edbe8d5d320ee2dfef937fe05a05d5337de995cb0f8b6ffe596486bdd"
+      },
+      "process": {
+        "private_file": ".work/m6-spu2-eof/2026-11-18/public-gow2-check-01/result.json",
+        "sha256": "389caa256f5f4f0ee37f0ad43e38a076c4361ab0e153c79c0ffdb12ea7821941"
+      },
+      "source_inputs_verified": 169,
+      "staged_files_verified": 86,
+      "original_DSP_files_verified": 21,
+      "routing_cases": 20,
+      "reference_equal_files": 120,
+      "DMA_state_checks": 115,
+      "IRQ_word_cases": 792,
+      "IRQ_completion_cases": 5148,
+      "fresh_processes": 2,
+      "EOF_cases": 64,
+      "EOF_PCM_bytes": 524160,
+      "all_strict_equal": true,
+      "all_residues_and_empty_output": true,
+      "producer_idempotence_no_clock_advance_and_actual_transport_drain": true,
+      "WAV_equal_to_pretransport_PCM": true,
+      "physical_audio_or_guest_CPU_or_game_AOT": false
+    }
+  },
+  "private_games": {
+    "gow1": {
+      "Rust_build": {
+        "private_file": ".work/m6-spu2-eof/2026-11-18/public-gow1-build-01/build.json",
+        "sha256": "87bfd8902af7ccbbff9f3c51c0843206175aa97eb785fe2a649c0f6889600c76"
+      },
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow1/c754bd242957ffd42244ca34a926e7a88e3da3fbcff4cad552ed768d43afc867/origin.json",
+        "sha256": "77d4eba05afdfc02261257a1a65c6c6227457f0fd14a3b68572d811308b39c31"
+      },
+      "same_AOT_and_13_header_binding": true,
+      "normal_receipt_or_save_writes": false,
+      "candidate_link": {
+        "private_file": ".work/m6-spu2-eof/2026-11-18/gow1-candidate/link-02/result.json",
+        "sha256": "b00d52ed93ed87b539ad6b11652f9aeff7db8fbe1f379117fb9c517c9034d744"
+      },
+      "candidate_link_map": {
+        "private_file": ".work/m6-spu2-eof/2026-11-18/gow1-candidate/link-02/link.map",
+        "sha256": "391dc8424ecc00d1121f86a764da5064aa102f519b3467eea3b8a72481244e56"
+      },
+      "original_DSP_linked_and_legacy_object_absent": true,
+      "legacy_regression": {
+        "process": {
+          "private_file": ".work/m6-spu2-eof/2026-11-18/gow1-legacy/menu-load-01/result.json",
+          "sha256": "8a8793f244ccb7b752977b4f098ed29ef0dd9f19cf55966344332ad555103c31"
+        },
+        "baseline": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow1-regression/menu-load-02/result.json",
+          "sha256": "e0034e9c0a7c91ed997845acafe1de945fff727d6addf92c945969c88d762a57"
+        },
+        "frames": 3001,
+        "scale": 2,
+        "entire_10_images_and_PCM_preserved": true
+      },
+      "candidate_tail_regression": {
+        "before": {
+          "private_file": ".work/m6-spu2-eof/2026-11-18/gow1/tail-before-01/result.json",
+          "sha256": "476a33285b96d9ac0e1a15a96f718e813c0755ecdce1ce2e8400336215b8b57d"
+        },
+        "after": {
+          "private_file": ".work/m6-spu2-eof/2026-11-18/gow1/tail-after-01/result.json",
+          "sha256": "5ceb1e7a83be6513e59dcf027cf04e6f8b4e34026361e268e8ff5dc004c7564c"
+        },
+        "frames": 3038,
+        "scale": 2,
+        "forced_NTSC_profile": true,
+        "real_card_load_no_runtime_snapshot_restore": true,
+        "same_original_card_and_per_frame_input": true,
+        "entire_final_capture_equal": true,
+        "before_PCM_frames": 2432800,
+        "after_PCM_frames": 2432830,
+        "added_pending_frames": 30,
+        "entire_old_PCM_prefix_equal": true,
+        "before_PCM_sha256": "73c686272f5999b6a5d61d86440bd915245f1c5966d5822a5c1159b7e43eefa2",
+        "after_PCM_sha256": "93d36a585fb3901b35e8e9ed46b48836efbce37b33a6e88c451a79311abfdebd",
+        "EE_cycles_equal": 14947309805,
+        "checkpoints_written_at_frame3000": true,
+        "checkpoint_equivalence_or_roundtrip_acceptance": false,
+        "owner_teardown_and_cards_unchanged": true
+      },
+      "physical_audio_or_window_opened": false,
+      "FPS_or_fidelity_or_campaign_acceptance": false
+    },
+    "gow2": {
+      "Rust_build": {
+        "private_file": ".work/m6-spu2-eof/2026-11-18/public-gow2-build-01/build.json",
+        "sha256": "8aaf098a17c281f8a011151ae7f969ca0ee6e05b87687682a47a26ceddbf73d0"
+      },
+      "origin": {
+        "private_file": ".work/gs-wgpu/runners/gow2/8edc436f78b45c2e705965f69a5fa1c0fb6b7c4a4a0559708e1a2cf23c264d91/origin.json",
+        "sha256": "425239b0f5116bb833bb370ea28760812b741f39f54e01ceb55765189bd18322"
+      },
+      "same_AOT_and_13_header_binding": true,
+      "normal_receipt_or_save_writes": false,
+      "candidate_link": {
+        "private_file": ".work/m6-spu2-eof/2026-11-18/gow2-candidate/link-01/result.json",
+        "sha256": "8370a798dab526ae933fe7a3dd4c82f07f2df203819ebb58b9eceb447fe0873d"
+      },
+      "candidate_link_map": {
+        "private_file": ".work/m6-spu2-eof/2026-11-18/gow2-candidate/link-01/link.map",
+        "sha256": "6efbe2a22044ffa950595c5a3af00ce5669e7e1093f196cb8607220d4a3373ed"
+      },
+      "original_DSP_linked_and_legacy_object_absent": true,
+      "legacy_regression": {
+        "process": {
+          "private_file": ".work/m6-spu2-eof/2026-11-18/gow2-legacy/menu-load-01/result.json",
+          "sha256": "dd7c23578bbee337531947b00a39e1c97a9296a3788bc6021530318809349ec1"
+        },
+        "baseline": {
+          "private_file": ".work/m6-spu2-timing/2026-11-18/gow2-regression/menu-load-02/result.json",
+          "sha256": "003344218ee0f0029af2490f70578529f8f44ea48764ae1d9f177b685cfa505d"
+        },
+        "frames": 3001,
+        "scale": 2,
+        "entire_10_images_and_PCM_preserved": true
+      },
+      "candidate_tail_regression": {
+        "before": {
+          "private_file": ".work/m6-spu2-eof/2026-11-18/gow2/tail-before-01/result.json",
+          "sha256": "271429bcad744f09368f8c0a0689c78c61dd5c27afade3dca01aec80e6f0cdb8"
+        },
+        "after": {
+          "private_file": ".work/m6-spu2-eof/2026-11-18/gow2/tail-after-01/result.json",
+          "sha256": "0a452dbffc75148ebf6e3c92e482936a96f3dcb3e70ca96f934cc601fc810fe4"
+        },
+        "frames": 3038,
+        "scale": 2,
+        "forced_NTSC_profile": true,
+        "real_card_load_no_runtime_snapshot_restore": true,
+        "same_original_card_and_per_frame_input": true,
+        "entire_final_capture_equal": true,
+        "before_PCM_frames": 2432800,
+        "after_PCM_frames": 2432830,
+        "added_pending_frames": 30,
+        "entire_old_PCM_prefix_equal": true,
+        "before_PCM_sha256": "355a12f9ae82127200dfa8aa0ca24ec2a85df300dcc923c678e15d901eb31e59",
+        "after_PCM_sha256": "0de455a4f194fd010a5979d8c0e880a7bb1e005dc0b93488d7c28ac7dd022b34",
+        "EE_cycles_equal": 14947309802,
+        "checkpoints_written_at_frame3000": true,
+        "checkpoint_equivalence_or_roundtrip_acceptance": false,
+        "owner_teardown_and_cards_unchanged": true
+      },
+      "physical_audio_or_window_opened": false,
+      "FPS_or_fidelity_or_campaign_acceptance": false
+    }
+  },
+  "independent_PCM_reference": {
+    "fixture": {
+      "private_file": "tests/fixtures/spu2-dsp-reference.json",
+      "sha256": "303359905a237a5975201ba0c642972478198fd36209ce9bd585e900475133d2"
+    },
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "stream": "extended/reverb-wet-only-final.pcm",
+    "bytes": 16384,
+    "sha256": "dca800c497002ad626d3597a9f715a1d8bb2bc5f966edcd1598bb54e7a467c89",
+    "protocol": "Same own register/ADPCM inputs. Compare explicit sample counts0..31 and4064..4095 with exactly those prefixes of an independently frozen4096-sample original stream. No time search, gain, normalization or tolerance. Transport presentation ramp is outside the DSP equality check."
+  },
+  "project_checks": {
+    "process": {
+      "private_file": ".work/m6-spu2-eof/2026-11-18/project-check-01/result.json",
+      "sha256": "3d86e2e2f974b28f8ac68bc58290c0a7a1f9d1f6df604617b0d8f0be614b8e18"
+    },
+    "command": "scripts/check.sh",
+    "Rust_tests": 35,
+    "Python_tests": 74,
+    "fmt_and_clippy": true
+  },
+  "retained_setup_failure": {
+    "private_directory": ".work/m6-spu2-eof/2026-11-18/gow1-candidate/link-01",
+    "observed_error": "Candidate bridge library not created yet while the explicit component build was running.",
+    "owned_child_started": false,
+    "resolution": "Waited for the same running component-check handle to complete; linked once afterward as link-02. No build was restarted."
+  },
+  "protected_cards_unchanged": [
+    {
+      "game": "gow1",
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged": true
+    },
+    {
+      "game": "gow2",
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged": true
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "role": "Original two-slot reference interchange baseline",
+      "unchanged": true
+    }
+  ],
+  "limits": [
+    "Finite component inputs and private game loads are not independent whole-game state/timing/fidelity acceptance. No normal DSP adoption or CLI/backend identity change.",
+    "The legacy/candidate loading-phase differences recorded in C51/C52 remain; the new proof compares the same original-DSP candidate before/after finalization, not against a resynchronized legacy mixer.",
+    "Game checkpoints were created before finalization, but no new whole-game roundtrip or state equality is claimed. HLE dispatch, wrapped IOP spans, additional DSP domains, real-device listening, AV sync, focused FPS and window transitions remain open.",
+    "No original source dependency edits, game patches, BIOS/assets, packages, trusted signing or platform acceptance added. M5/M6/M7 remain open."
+  ]
+}
