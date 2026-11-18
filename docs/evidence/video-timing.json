@@ -241,17 +241,32 @@
   ],
   "AOT_refresh": {
     "exit": 0,
-    "timed_out": false,
-    "reaped": true,
-    "forced_kill": false,
-    "pid": 83247,
-    "pgid": 83247,
     "AOT_archive_unchanged": true,
     "public_headers_unchanged": true,
-    "runner_sha256": "43f04c498f90a374abb1d16df8d8815965df1cf538060e5d5a69dc1618793103",
+    "final_C48_source": true,
+    "runner_sha256": "3af2e5c7535595d606a4bd1ab227ed1c6916f43da91b2cf5fbd833ff11651619",
+    "archive_sha256": "25c5d486f3be3c350478615cb7584896a34e4bafed8b028be38af4e7c7e10bda",
+    "recipe_sha256": "7a7e2558527138a001af24c4735a93b4c839b7743bfe4b676d7297a759ee7307",
+    "prior_candidate_retained": ".work/m5-timing/2026-11-18/native-after-refresh/ps2run-centihertz-control",
+    "refresh_log_sha256": "c0a6b1500cdb96b666176ac1ead1bad137829bcaba4cf935d4c7ee5c79ddd69d",
     "result": {
-      "private_file": ".work/m5-timing/2026-11-18/native-after-refresh/result.json",
-      "sha256": "4d2213463f3cae47aea0782074d7d6888e6061012a52c67a5c4f9d91a065a5df"
+      "private_file": ".work/m5-timing/2026-11-18/native-final-refresh/result.json",
+      "sha256": "5ee7fbe7af1acd1447ad3cb1174cda8f59a21200a50ecb45df2a3d0009c5a224"
+    },
+    "post_refresh_native_interval": {
+      "mode": "ntsc-p",
+      "vblanks": 120,
+      "error_EE_cycles": 0,
+      "records": [
+        {
+          "private_file": ".work/m5-timing/2026-11-18/native-final-np-120-01/result.json",
+          "sha256": "feb1abfb97a3e7e6efbc53f535ea1db186f289b2e20f0f2969fdc99c4521ace2"
+        },
+        {
+          "private_file": ".work/m5-timing/2026-11-18/native-final-np-240-01/result.json",
+          "sha256": "a90981ef071e8dcad4071df353b220ffff83e29451c10c37f0e6b9ff46f8778c"
+        }
+      ]
     }
   },
   "native_gate": {

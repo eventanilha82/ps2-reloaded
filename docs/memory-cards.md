@@ -38,6 +38,17 @@ O teste [cdvd_clock.cpp](../tests/cdvd_clock.cpp) executa os dois callbacks
 reais com relógio de teste fixo: BCD, status, limites de escrita e viradas
 de calendário. [Resultados e limites](evidence/cdvd-clock.json).
 
+A exibição local usa os parâmetros OSD do console. O padrão nativo anuncia
+OSD legado (versão 0), interpretado como GMT+9; o perfil da referência usa
+versão 1 e deslocamento zero. Um controle isolado de GoW I muda apenas a
+versão OSD e reproduz a diferença de nove horas com o mesmo card intacto.
+Os dois valores foram consultados por uma
+[fixture própria](../tests/osd_config_fixture.py); a conversão observada segue
+a [semântica PS2SDK](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/osd_config.c).
+O controle diagnóstico não foi promovido: o produto mantém seu padrão,
+e perfil regional/API OSD moderna completa exigem implementação própria.
+[Configurações, capturas e limites](evidence/osd-calendar.json).
+
 ## Validação e limites
 
 `tests/memory_card.cpp` exercita SIO2/filesystem reais: debounce, reabertura,
@@ -50,8 +61,12 @@ cópias isoladas; a cobertura não se estende automaticamente a outros pontos.
 GoW I cobre formatação/save/sobrescrita no slot lógico 1 em Shipwrecked
 Vessel. O PCSX2 2.8.2 carregou esse save e gravou um slot lógico 2 vazio;
 processos nativos novos carregaram ambos pelo menu original, sem snapshots.
-A data exibida difere entre ambientes; configuração de fuso/OSD e causa ainda
-não foram alinhadas. Outros pontos e escrita nativa em outros slots seguem abertos.
+C48 acrescenta criação nativa do slot 3 e sobrescrita do slot 2 previamente
+gravado pela referência, pelo GS/Metal experimental. Os três slots retornam
+a gameplay em processos novos pelo menu, sem snapshots no load de persistência.
+Checkpoints v12 servem apenas à preparação dos diálogos de gravação. Cards
+normais e o baseline de troca permanecem intactos; outros pontos continuam
+abertos. [Slots e limites](evidence/gow1-save-slots.json).
 
 Comparações raw devem registrar o momento do hash e mudanças próprias de
 cada ferramenta, preservando o arquivo integral. Não normalizar bytes para

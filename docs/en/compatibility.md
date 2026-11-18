@@ -24,11 +24,14 @@ input identity, not complete compatibility.
 full per-game acceptance. Synthetic fixtures and frame-limit stops do not
 certify campaigns or complete PS2 semantics.
 
-**Experimental GS/Metal + AOT:** GoW II ran at 2×/4×, with owner approval of
-quality and fluency in the observed segment. Window-transition audio cuts
-and correction performance still prevent technical acceptance. This private
-prototype does not change the current wgpu matrix or validate GoW I/other
-platforms. [Evidence](../evidence/gs-aot-proof.json).
+**Experimental GS/Metal + AOT:** Rust/CMake builds both games with coherent
+AOT. C48 checks real menu loads and 2× captures; GoW I adds slot 3 creation,
+slot 2 overwrite and fresh-process menu loading of all three entries.
+The earlier GoW II prototype received owner approval of observed quality and
+smoothness at 2×/4×; the current build still needs focused audio/window-transition
+acceptance before adoption. The ordinary wgpu matrix and other platforms
+retain separate acceptance gates. [Build](../evidence/gs-metal-build.json),
+[C48](../evidence/video-timing.json), [saves](../evidence/gow1-save-slots.json).
 
 **Experimental GS + wgpu:** the component reuses PCSX2 GS and already
 presents GoW II through the existing SDL/audio host at 1×/2×/4×. The native

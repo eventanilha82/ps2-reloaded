@@ -13,6 +13,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M6 | GS/Metal prioritized on macOS; target selection and experimental Rust/CMake build. Integration, transitions and both-game acceptance pending; GS/wgpu experimental |
 | C47 GS/Metal build | Rust/CMake imports coherent AOT for both games; 8,490 own cases/871,375,320 checks pass at 1×/2×/4×. Real menu loads and ten 1024×896 captures per game, explicit teardown and preserved cards; focused FPS/audio and adoption remain open. [Scope](../evidence/gs-metal-build.json) |
 | C48 CRT cadence | Six modes compared with the original core; 30 AOT runs and two state cycles. Zero accumulated error in measured intervals; initial phase, complete timers and game timing/AV sync pending. [Scope](../evidence/video-timing.json) |
+| C48 GoW I saves | Native slot 3 creation and reference-written slot 2 overwrite in isolated copies. Three fresh menu loads reach gameplay without snapshots; normal cards preserved. One save point. [Scope](../evidence/gow1-save-slots.json) |
 | C47 GoW I revalidation | Second Hydra and submerged-area transition observed natively and in the original reference with recorded pad input. Different checkpoints/frames; no whole-state or timing equality. [Scope](../evidence/gow1-hydra-c47.json) |
 | Hardware GS proof | PCSX2 2.8.2 without guest CPU: 184,320 pixel comparisons, native/physical readback and freeze/defrost; no game or FPS measurement |
 | GS + AOT proof | Fixtures: 65,319 checks per scale at 1×/2×/4×; continuous/resumed replay with identical entire state. Owner observed GoW II at 2×/4×; window-transition audio cut and correction performance remain open |
@@ -62,8 +63,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Upload ordering | C33: 432 Metal cases at 1–8×, 92 CPU pairs, four lifecycle controls and both game replays; cards and 588 AOT files preserved |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
 | Input | Keyboard/scripts with SIO2 regressions; replacement physical controller pending |
-| CDVD clock | C21 normalizes the full GMT+9 calendar in IOP/RPC; reference timezone/OSD alignment remains open |
-| Next closure | Validate focused GS/Metal 2×, audio and window transitions in both games; expand to 4× after acceptance. Investigate independent EE/GS cadence in M5 |
+| CDVD clock | C21 preserves the GMT+9 calendar. The GoW I nine-hour difference was isolated to OSD version/timezone with the same intact card; production default preserved. [Cause and limits](../evidence/osd-calendar.json) |
+| Next closure | Validate focused GS/Metal 2×, audio and window transitions in both games; expand to 4× after acceptance. Extend CRT phases and game state/timing comparisons in M5 |
 
 ## Current contracts
 

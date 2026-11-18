@@ -37,6 +37,17 @@ Timezone/OSD settings and game-displayed times form a separate layer.
 with a frozen test clock: BCD, status, write boundaries and calendar carries.
 [Results and limits](../evidence/cdvd-clock.json).
 
+Local display uses console OSD parameters. The native default advertises
+legacy OSD (version 0), interpreted as GMT+9; the reference profile uses
+version 1 and zero offset. An isolated GoW I control changes only the OSD
+version and reproduces the nine-hour difference with the same untouched card.
+Both values were queried through an
+[own fixture](../../tests/osd_config_fixture.py); observed conversion follows
+[PS2SDK semantics](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/osd_config.c).
+The diagnostic control was not promoted: production keeps its default,
+and a regional profile/complete modern OSD API needs its own implementation.
+[Settings, captures and limits](../evidence/osd-calendar.json).
+
 ## Validation and limits
 
 `tests/memory_card.cpp` exercises actual SIO2/filesystem behavior: debounce,
@@ -48,8 +59,12 @@ two slots and interoperability used isolated copies; coverage does not imply
 other save points. GoW I covers slot 1 formatting/save/overwrite at Shipwrecked
 Vessel. PCSX2 2.8.2 loaded that save and wrote an empty logical slot 2; new
 native processes loaded both through original menus without snapshots.
-Displayed dates differ between environments; timezone/OSD settings and cause
-are not yet aligned. Other points and native writes to other slots remain open.
+C48 adds native creation of slot 3 and overwrite of the reference-written
+slot 2 through experimental GS/Metal. All three slots reach gameplay in fresh
+processes through menus, without snapshots in the persistence loads. V12
+checkpoints only stage the save dialogs. Normal cards and the interchange
+baseline stay intact; other points remain open.
+[Slots and limits](../evidence/gow1-save-slots.json).
 
 Raw comparisons must record hash timing and tool-specific changes while
 preserving the complete file. Do not normalize bytes to force equality.

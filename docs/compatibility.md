@@ -24,11 +24,13 @@ identificam a entrada; não certificam compatibilidade completa.
 continua sendo o critério de homologação por jogo. Fixtures sintéticas e
 paradas por limite não demonstram campanha ou semântica PS2 completa.
 
-**GS/Metal + AOT experimental:** GoW II foi executado em 2×/4×, com qualidade
-e fluidez aprovadas pelo usuário no trecho observado. O corte de áudio ao
-alternar janelas e o desempenho da correção ainda impedem o aceite técnico.
-Esse protótipo privado não altera a matriz do caminho vigente wgpu nem
-comprova GoW I ou outras plataformas. [Evidência](evidence/gs-aot-proof.json).
+**GS/Metal + AOT experimental:** Rust/CMake compila os dois jogos com AOT
+coerente. C48 verifica loads reais e capturas 2×; em GoW I, cria o slot 3, sobrescreve
+o slot 2 e carrega os três pelo menu em processos novos. O protótipo anterior de GoW II teve qualidade/fluidez aprovadas pelo
+usuário em 2×/4×; o build atual ainda exige foco, áudio e transições de janela
+antes da adoção. A matriz do caminho normal wgpu e as demais plataformas
+mantêm aceite separado. [Build](evidence/gs-metal-build.json),
+[C48](evidence/video-timing.json), [saves](evidence/gow1-save-slots.json).
 
 **GS + wgpu experimental:** o componente reutiliza o GS do PCSX2 e já
 apresenta GoW II pelo host SDL/áudio existente em 1×/2×/4×. O controle GS/Metal

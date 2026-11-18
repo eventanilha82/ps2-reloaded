@@ -20,114 +20,89 @@ Fechar integração preserva os critérios completos de aceitação na
 
 ## Próxima sequência
 
-O objetivo do plano é concluir até M7. Cada marco exige evidência reproduzível:
-M5 pela matriz por jogo e comparações independentes; M6 por medições no
-caminho final em 1×/2×/3×/4K; M7 por pacotes testados, assinatura/notarização
-macOS e execução própria em Linux/Windows. Acesso, hardware ou credenciais
-ausentes mantêm o critério correspondente pendente.
+A meta é concluir M5, M6 e M7 com evidência reproduzível e critérios próprios
+por jogo e plataforma. Dependências externas ausentes mantêm o respectivo
+critério pendente; build, gameplay, campanha e distribuição são estados distintos.
 
-A prioridade M6 é estabilizar o GS/Metal reutilizado no macOS ARM64, mantendo
-EE/VU AOT e o host SDL/áudio do PS2 Web Recomp. Rust seleciona Metal no macOS,
-Vulkan no Linux e Direct3D 12 no Windows; somente o builder macOS ARM64 está
-implementado. Seleção de alvo não comprova build ou execução. GS/wgpu permanece
-experimental até validar o substituto nos dois jogos e nas transições de janela.
+A prioridade gráfica é o GS/Metal reutilizado no macOS ARM64, preservando
+EE/VU AOT e o host SDL/áudio. Rust seleciona Metal/macOS, Vulkan/Linux e
+Direct3D 12/Windows; somente o builder macOS ARM64 está implementado.
+Os runners normais são preservados até o aceite do substituto. GS/wgpu
+permanece experimental, com condição de retirada documentada na
+[arquitetura](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 
-A prova anterior GS/wgpu preserva o frontend, cache, seletores e shaders do GS.
-A apresentação usa targets emprestados pelo host, e uploads agrupados
-preservam faixas de vértices, índices e constantes até a submissão.
-Passes HW compatíveis reutilizam o encoder, encerrado antes de cópias,
-clears e trocas de RT/DS. O componente passa nas fixtures; a avaliação do usuário
-em 2× indica a melhor versão observada, ainda com travadas/falhas de áudio.
-A sessão atual de 4.500 frames registrou 21 faltas, com foco nas 78 amostras
-do host. A prova usa
-um subconjunto do GS e não equivale ao backend
-Metal completo. Aceitar 2×, ampliar cenas e validar transições precede novas
-medições em 4×. Os runners vigentes são preservados até o aceite técnico.
-O próximo diagnóstico separa custo de CPU, execução GPU, compilação de pipelines
-e esperas de apresentação; perfis headless não certificam FPS/áudio com foco.
-Nenhum limite de resolução/desempenho da API wgpu foi estabelecido. C37 porta o ajuste de profundidade
-Apple do Metal; C38 explicita os limites das leituras inteiras, e C39 preserva
-regiões de profundidade por cópias GPU válidas. Os replays em 2× mantêm
-comandos GS iguais ao controle. C40 conserva as coordenadas de expansão AA1;
-a comparação de 57 imagens registra delta máximo 2 em GoW I (antes 35) e 3
-em GoW II, cujas capturas são preservadas. Diferenças residuais, cobertura
-e aceite de janela/áudio continuam abertos.
-[Evidência atual](evidence/gs-wgpu-aa1-coordinates.json).
-C41 publica a sessão GS/AOT e seu codec fixado. C42 acrescenta o build do
-host por Rust/CMake com AOT existente e conserva as 57 amostras 2×.
-O runner é experimental e separado; adoção, estado completo e aceite de
-janela/áudio permanecem abertos. [Contrato](evidence/gs-wgpu-aot-build.json).
-C44 conserva o histórico de dimensões nos snapshots novos e elimina a diferença
-isolada do replay GoW I 1×. O primeiro frame GoW II e os históricos ampliados
-continuam abertos. [Critérios e limites](evidence/gs-target-history.json).
-[Fronteira, dependências e critérios](architecture.md#backend-gráfico-por-hardware--em-avaliação).
-Os alvos
-no Apple M4 são 2×/4× a 60 FPS e 8× próximo de 50 FPS no trecho de referência;
-são metas de comparação, ainda sem aceitação. Widescreen fica no radar para
-investigação posterior: manter proporções, HUD e enquadramento exige validar
-o modo original do jogo e a projeção; esticar a saída não atende ao critério.
+### M5 — Validação diferencial
 
-1. **M5:** ampliar a comparação independente do percurso, de cenas e áudio/AV sync
-   nos dois títulos. Ampliar pontos de save e escrita nativa em outros slots de GoW I; a troca
-   bidirecional com PCSX2 está coberta em Shipwrecked Vessel. Resolver a diferença
-   de calendário exibido; validar controle físico substituto quando
-   disponível. Com transferências FCR31 e conjuntos finitos DIV.S/SQRT.S cobertos,
-   flags RSQRT e os 125 slots numéricos C45 verificados, ampliar demais flags
-   aritméticos e limites numéricos; comparar estados EE/FPU/memória dos jogos e comportamento de
-   física, colisões, IA, animação e timing. C46 acrescenta 570 casos VIF e
-   84 controles próprios. Ampliar preenchimento de dados sem máscara, consumo
-   parcial, DMA chain/IRQ e concorrência sem inferir precisão completa desse
-   conjunto finito. [VIF e limites](evidence/vif-differential.json).
-   CLIP acrescenta 28 leituras VU0 publicadas e projeções VU1 AOT/interpretadores;
-   demais flags/instruções VU, estado completo e timing continuam abertos.
-   [Escopo VU](evidence/vu-clip.json).
-   Revalidar a trajetória GoW I após as revisões DIV/SQRT EE: o controle atual
-   e C45/C46 mantêm as 117 imagens, o frame final e os ciclos iguais. O roteiro
-   histórico termina em
-   outra situação de combate. A comparação independente deve decidir a
-   fidelidade; estado serializado e mídia externa são entradas separadas.
-   [Fronteira de precisão](evidence/gow1-precision-replay.json).
-   A segunda Hydra e a transição submersa foram revalidadas no C47 e na
-   referência original por comandos de controle. Checkpoints distintos
-   não estabelecem igualdade de estado/timing.
-   [Progressão e limites](evidence/gow1-hydra-c47.json).
-   C48 alinha a cadência estável em seis modos CRT com a referência original e
-   impede acumular atraso dos blocos. Fase da troca de modo, timers/blanking
-   completos e timing/AV sync dos jogos continuam abertos.
-   [Cadência e limites](evidence/video-timing.json).
-   C47 amplia a unidade numérica EE com 359 casos/380 valores de console
-   publicados; DIV/SQRT usam os corpos inteiros já reutilizados. Estados,
-   timing e progressão dos jogos continuam com aceite próprio.
+- [x] Conjuntos finitos EE/FPU, VIF e VU com expectativas externas e controles
+  separados: [método, fontes e limites](differential-testing.md).
+- [x] Cadência estável de seis modos CRT e prazos sem atraso acumulado;
+  30 execuções AOT e dois ciclos de estado. [C48](evidence/video-timing.json).
+- [x] Segunda Hydra de GoW I e transição submersa revalidadas no C47 e na
+  referência original, com checkpoints distintos. Não é igualdade de estado
+  ou timing. [Progressão](evidence/gow1-hydra-c47.json).
+- [x] Save/load reais dos dois jogos. GoW I inclui criação nativa do slot 3,
+  sobrescrita do slot 2 da referência e três loads em processos novos no
+  GS/Metal C48; um save point, cards normais preservados.
+  [GoW I](evidence/gow1-save-slots.json) · [GoW II](evidence/gow2-save-cycle.json).
+- [x] Diferença de nove horas em GoW I isolada na configuração OSD, mantendo
+  o mesmo card intacto e o padrão do produto. [Calendário](evidence/osd-calendar.json).
+- [ ] Comparar estados EE/FPU/RAM e comportamento de física, colisões, IA,
+  animação, timing e AV sync dos dois jogos com referência independente.
+- [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
+  cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
+- [ ] Ampliar VIF sem máscara, consumo parcial, DMA chain/IRQ e concorrência;
+  conferir fases CRT, hsync/blanking e timers além da cadência estável.
+- [ ] Ampliar pontos de save/progressão e interoperabilidade dos novos slots.
+  Perfil regional e API OSD moderna completa exigem implementação própria.
+- [ ] Validar o controle físico substituto quando estiver disponível.
 
-2. **M6:** concluir o build experimental GS/Metal e seu aceite, preservando o
-   frontend GS, a execução AOT e o host de janela/áudio. Provar feedback/shaders, áudio nas transições de janela, desempenho
-   comparável e demais cenas/jogos antes de adotar a alternativa.
-   [Integração e pendências](evidence/gs-aot-proof.json).
-   O primeiro gate de componente passou sem iniciar CPU guest:
-   [pixels e estado em 1×/2×/4×](evidence/gs-hardware-proof.json).
-   Medir CPU/GPU/VU e frame time no caminho final, mantendo clocks.
-   C34 não atingiu 60 FPS em 2× no trecho de GoW II medido, com falhas de áudio;
-   [medições e limites do controle](performance.md#custo-da-filtragem-ampliada-c34).
-   Validar 2×/3× em jogo, avançar para 4K e tratar
-   lacunas como reverb SPU2 com referência e teste próprios. A seleção 1–8× e
-   o raster 4096×3584 estão conferidos em cargas reais dos dois jogos; antes
-   de aceitar qualidade ampliada, comparar C34 em cenas de referência, resolver
-   o controle POINT/STQ em 3× e validar efeitos. [C26](evidence/internal-resolution.json),
-   [origem e filtro C34](evidence/gpu-source-provenance.json).
+As observações de console publicadas e as execuções de núcleo original são
+fontes diferentes. Normalização de clocks, imagens ou bytes para forçar
+igualdade não atende ao gate. A [matriz por jogo](compatibility.md) conserva
+a homologação parcial e a campanha completa como critérios explícitos.
 
-   Validar contagens e capacidade das listas de bins antes da alocação;
-   cargas extremas precisam de divisão ou recusa explícita, preservando a ordem.
+### M6 — GPU, desempenho e qualidade
 
-   A preparação usa launcher release mantendo verificação integral;
-   [método e escopo medido](performance.md). Isso não substitui profiling
-   do jogo ou aceitação de resolução ampliada.
+- [x] Build Rust/CMake do GS/Metal com AOT coerente dos dois jogos e teardown
+  no owner; componente em 1×/2×/4× e loads reais em 2×.
+  [Build](evidence/gs-metal-build.json) · [C48](evidence/video-timing.json).
+- [ ] Validar o aplicativo atual em 2× nos dois títulos com foco, áudio real
+  e transições de janela; confirmar recuperação de minimização/fullscreen.
+- [ ] Integrar o backend aceito ao fluxo de build/run da CLI, com verificação
+  de origem, cache e estado; preservar os runners anteriores até o aceite.
+- [ ] Ampliar fidelidade de cenas/efeitos, feedback, alpha/PCRTC e reconstrução
+  de estado. Histórico ampliado e primeiro frame GoW II continuam abertos.
+  [Limites de estado](evidence/gs-state-reference.json).
+- [ ] Medir CPU/GPU/VU e frame times no caminho final em 1×/2×/3×/4× e saída
+  4K, declarando resolução interna e de saída. Captura headless não aceita
+  FPS/áudio. [Protocolo](performance.md).
+- [ ] Validar demais lacunas de qualidade, incluindo reverb SPU2, com fontes
+  e testes próprios. Preservar clocks e comportamento dos jogos.
+- [ ] No renderer vigente, resolver o controle POINT/STQ em 3× e validar
+  capacidade/alocação das listas de bins; cargas extremas precisam de divisão
+  ou recusa explícita, mantendo a ordem.
+- [ ] Retirar componentes substituídos após aceitação, mantendo o projeto
+  enxuto e as evidências/histórico recuperáveis.
 
-3. **M7:** pacote macOS ARM64, assinatura/notarização e experiência de usuário;
-   depois build/execução e suporte próprios em Linux x86_64 e Windows x86_64.
-   O [pacote CLI local](distribution.md) prepara dependências fixadas sem
-   recompilar Rust na instalação de consumo; a distribuição exige Developer ID
-   e notarização efetivos, ainda pendentes.
+Metas comparáveis no Apple M4: aproximadamente 60 FPS em 2×/4× e 8× próximo
+de 50 FPS no trecho de referência. São alvos, ainda sem aceite sustentado.
+Não foi estabelecido limite de desempenho da API wgpu. Widescreen permanece
+no radar: proporções, HUD e enquadramento/projeção exigem validação própria;
+esticar a saída não atende ao critério.
 
-Retomar GoW II dos saves preservados para ampliar progressão/persistência.
-A campanha de cada título é uma entrega independente; não há percentual
-único de conclusão. [Decisões](research.md) · [Desenvolvimento](development.md).
+### M7 — Distribuição
+
+- [x] Candidato CLI macOS ARM64 de `main` limpa: inventário/notices, assinatura
+  ad hoc, extração e consumo local com dependências em cache, sem rede/Rust;
+  teste GPU sintético aprovado. [Pacote e limites](distribution.md).
+- [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
+  preparação e ao pacote de consumo, com instalação/atualização verificadas.
+- [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.
+  A identidade/conta paga não está disponível no ambiente atual.
+- [ ] Implementar e executar os builders/pacotes Linux x86_64/Vulkan e
+  Windows x86_64/Direct3D 12, com testes próprios de gráficos e jogos.
+  Seleção de alvo, CI Rust ou VM parada não comprovam essas entregas.
+
+Retomar dos saves preservados e ampliar as cenas por jogo. Não há percentual
+único de conclusão da campanha. [Decisões](research.md) ·
+[Desenvolvimento](development.md).

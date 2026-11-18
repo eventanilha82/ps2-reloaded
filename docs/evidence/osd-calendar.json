@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "kind": "Independent OSD syscall observation and controlled same-card game display",
+  "status": "GoW I nine-hour display difference explained by console OSD defaults; no product clock/card/game changes",
+  "own_fixture": {
+    "ELF_sha256": "e57ed462db5036f5652b6a7702a8806ab6dbf3ed9343ef3016692b3ee71b3e96",
+    "native_runner_sha256": "81ab3a2a7bbc42db68b8a465215492fd84ed264ed3f4b5840eda11da2047c0d7",
+    "syscall": "GetOsdConfigParam (0x4B), own completion mailbox",
+    "native": {
+      "raw": "00000000",
+      "version": 0,
+      "language": 0,
+      "raw_timezone_minutes": 0,
+      "PS2SDK_effective_timezone_minutes": 540
+    },
+    "original_reference": {
+      "raw": "00012010",
+      "version": 1,
+      "language": 1,
+      "raw_timezone_minutes": 0,
+      "PS2SDK_effective_timezone_minutes": 0
+    },
+    "reference": "Unmodified original core plus BIOS, private profile UTC/default modern OSD",
+    "native_result": {
+      "private_file": ".work/m5-timing/2026-11-18/osd-native-final/result.json",
+      "sha256": "16071af88f4460cbdde6ceb6955bac396490cf46d3b449a54872df5968b47f10"
+    },
+    "reference_result": {
+      "private_file": ".work/m5-timing/2026-11-18/ref-osd-120-01/result.json",
+      "sha256": "348eb41c98696fb09eff1106914feb2173e02e6f7cdc6750fcf7bb7c1c0dc331"
+    },
+    "physical_console_run": false,
+    "generator": "tests/osd_config_fixture.py",
+    "generator_sha256": "19030faf358480760f23e818d1817510f4cc3e6a060de55c312b83c001fd4f23",
+    "layout": {
+      "entry": 1048576,
+      "mailbox": 1056768,
+      "bytes": 32,
+      "done_offset": 16,
+      "done": 1129468977,
+      "undefined_V0_offset": 4
+    },
+    "undefined_V0_not_compared": true,
+    "interface_source": "https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/include/kernel.h"
+  },
+  "semantics": {
+    "primary_source": "https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/osd_config.c",
+    "functions": [
+      "configGetTimezone",
+      "configConvertToLocalTime",
+      "IsEarlyJap"
+    ],
+    "rule": "Legacy version 0 implies timezone +540 minutes. Modern OSD reads its signed timezone field. Local calendar conversion applies timezone - 540 plus DST.",
+    "binary_library_identity_claim": false
+  },
+  "game_control": {
+    "game": "gow1",
+    "backend": "source-built GS/Metal, C47 AOT and C48 runtime",
+    "frame": 1500,
+    "normal_OSD_raw": "00000000",
+    "diagnostic_OSD_raw": "00002000",
+    "only_changed_setting": "Set OSD version bit 13 during HLE reset; keep timezone/language/widescreen bits unchanged. Diagnostic object only.",
+    "same_raw_card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+    "card_unchanged_before_after": true,
+    "normal_display": "2026-11-13 07:47:52",
+    "diagnostic_display": "2026-11-12 22:47:52",
+    "difference_minutes": 540,
+    "same_label": "Shipwrecked Vessel, Mortal (Easy), 0:19:58",
+    "normal_capture": {
+      "private_file": ".work/m6-metal/2026-11-18/gow1-menu-c48-2x/frames/frame_01500.ppm",
+      "sha256": "882b78260dd7d4c1105671c5f5aa88104e4f0d03ada755f85a7792a4249a0901"
+    },
+    "diagnostic_capture": {
+      "private_file": ".work/m5-timing/2026-11-18/osd-gow1-version1-control-02/frames/frame_01500.ppm",
+      "sha256": "c11f4e53b61d1df8e21d44512af2868f220ab10ca8b89e8b312b14bf45e0d775"
+    },
+    "result": {
+      "private_file": ".work/m5-timing/2026-11-18/osd-gow1-version1-control-02/result.json",
+      "sha256": "e0b7680b2035a7128e1bda3b347e74c57b44a40e25e1d1673eb637db5e2100e4"
+    },
+    "production_source_stage_and_AOT_unchanged": true,
+    "reset_symbol_linked_to_only_diagnostic_object": true,
+    "diagnostic_not_promoted": true
+  },
+  "historical_reference": {
+    "evidence": "docs/evidence/gow1-save-interop.json",
+    "same_logical_slot_display": "2026-11-12 22:47:52",
+    "historical_raw_card_sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+    "current_control_card_differs_by_later_second_slot_write": true,
+    "not_a_new_original_core_game_replay": true
+  },
+  "scope": "The same-card GoW I control isolates the OSD version as sufficient to reproduce the exact observed display difference. The own syscall probe independently identifies different actual defaults. This is a configuration gate, not a rewrite of timestamps or a full modern OSD implementation.",
+  "limits": [
+    "Production keeps its existing legacy default. A regional profile/modern OSD API requires its own implementation and tests; changing only the advertised version is not shipped.",
+    "RTC/calendar IOP and RPC rules, EE/IOP clocks, game code, AOT archive, cards, BIOS and original game runner receipts were not changed.",
+    "Direct GoW II same-card display control, all languages/DST/OSD2 settings and full save/campaign fidelity remain separate gates.",
+    "All game images, cards, BIOS/snapshots and diagnostic binaries remain private; only hashes and observations are published."
+  ]
+}

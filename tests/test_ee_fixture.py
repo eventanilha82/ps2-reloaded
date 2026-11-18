@@ -7,6 +7,7 @@ import struct
 import unittest
 
 from ee_fixture import fixture, read_mailbox
+from osd_config_fixture import fixture as osd_config_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
@@ -53,6 +54,16 @@ class EeReferenceTests(unittest.TestCase):
         self.assertEqual(self.layout, self.frozen["layout"])
         self.assertEqual(hashlib.sha256(self.raw).hexdigest(), self.frozen["mailbox_sha256"])
         self.assertEqual(read_mailbox(self.log, self.layout, 2), self.raw)
+
+    def test_osd_probe_identity_matches_independently_executed_ELF(self):
+        elf, layout = osd_config_fixture()
+        frozen = json.loads((ROOT / "docs/evidence/osd-calendar.json").read_text())["own_fixture"]
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["ELF_sha256"])
+        self.assertEqual(layout, frozen["layout"])
+        self.assertEqual(hashlib.sha256((ROOT / frozen["generator"]).read_bytes()).hexdigest(),
+                         frozen["generator_sha256"])
+        self.assertTrue(frozen["undefined_V0_not_compared"])
+        self.assertFalse(frozen["physical_console_run"])
 
     def test_fpu_control_fixture_and_published_reference_identity(self):
         elf, layout = fpu_control_fixture()

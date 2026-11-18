@@ -13,6 +13,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M6 | Prioridade GS/Metal no macOS; seleção por alvo e build experimental Rust/CMake. Integração, transições e aceite dos dois jogos pendentes; GS/wgpu experimental |
 | Build GS/Metal C47 | Rust/CMake importa AOT coerente dos dois jogos; 8.490 casos próprios/871.375.320 verificações sem falhas em 1×/2×/4×. Load real e dez capturas 1024×896 por jogo, com teardown explícito e cards preservados; foco/FPS/áudio e adoção pendentes. [Escopo](evidence/gs-metal-build.json) |
 | Cadência CRT C48 | Seis modos comparados com o núcleo original; 30 execuções AOT e dois ciclos de estado. Erro acumulado zero nos intervalos medidos; fase inicial, timers completos e timing/AV sync dos jogos pendentes. [Escopo](evidence/video-timing.json) |
+| Saves GoW I C48 | Criação nativa do slot 3 e sobrescrita do slot 2 da referência em cópias isoladas. Três loads novos pelo menu retornam a gameplay, sem snapshot; cards normais preservados. Um save point. [Escopo](evidence/gow1-save-slots.json) |
 | Revalidação GoW I C47 | Segunda Hydra e transição ao trecho submerso observadas no nativo e na referência original com input gravado. Checkpoints/frames distintos; não há igualdade de estado ou timing. [Escopo](evidence/gow1-hydra-c47.json) |
 | Prova GS por hardware | PCSX2 2.8.2 sem CPU guest: 184.320 comparações de pixels, readback físico/nativo e freeze/defrost; sem jogo ou medição de FPS |
 | Prova GS + AOT | Fixtures: 65.319 verificações por escala em 1×/2×/4×; replay contínuo/retomado com estado inteiro igual. GoW II em 2×/4× observado pelo usuário; corte de áudio na troca de janelas e desempenho da correção permanecem abertos |
@@ -62,8 +63,8 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Origem e amostragem | C34: regressões de mecanismo e estados verificadas; GoW II em 2× mediu 47,9/47,8 FPS com falhas de áudio. Controle parcial em 59,8; protocolo ABBA completo não atendido |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
 | Input | Teclado/scripts com regressões SIO2; controle físico substituto pendente |
-| Relógio CDVD | C21 normaliza o calendário GMT+9 completo em IOP/RPC; alinhamento de fuso/OSD com a referência permanece aberto |
-| Próximo fechamento | Validar GS/Metal em 2× com foco, áudio e transições nos dois jogos; ampliar 4× após esse aceite. Investigar a cadência EE/GS independente na M5 |
+| Relógio CDVD | C21 conserva o calendário GMT+9. A diferença GoW I de nove horas foi isolada na versão/fuso OSD, com o mesmo card intacto; padrão do produto preservado. [Causa e limites](evidence/osd-calendar.json) |
+| Próximo fechamento | Validar GS/Metal em 2× com foco, áudio e transições nos dois jogos; ampliar 4× após esse aceite. Ampliar fases CRT e estados/timing dos jogos na M5 |
 
 ## Contratos vigentes
 

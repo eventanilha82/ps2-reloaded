@@ -1,0 +1,321 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "game": "gow1",
+  "disc": "SCUS_973.99",
+  "kind": "Original-menu native creation, overwrite and fresh-process three-slot loading",
+  "backend": "source-built GS/Metal, macOS ARM64, 2x",
+  "C47_AOT_sha256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+  "C48_runner_sha256": "6917bcf5204214bf58893e0d11a7b6f4cd9560f197ab804042bac4b488a8beaf",
+  "new_runtime_or_game_code_changes": false,
+  "memory_card_bytes": 8650752,
+  "baseline_card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+  "new_slot3_card_sha256": "fb7d0f96fa45cf8ed6f0bdde3c3a7374fead0528d11cd025b4b0415479255731",
+  "after_slot2_overwrite_card_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+  "save_setup": {
+    "experimental_Metal_v12_snapshots_used": true,
+    "source": "C48 menu-loaded Shipwrecked Vessel; subsequent snapshots only stage original pad/menu actions",
+    "not_a_complete_state_restore_acceptance_claim": true
+  },
+  "native_writes": [
+    {
+      "logical_slot": 3,
+      "operation": "Create in visually confirmed empty entry",
+      "Save_Complete_observed": true,
+      "empty_capture": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-select-empty-01/frames/frame_03900.ppm",
+        "sha256": "e9edcbd0ed7bd875ae1abf12d524e6f6051ca73c60b2b9d74eb63e2fabf0f320"
+      },
+      "complete_capture": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-write-slot3-01/frames/frame_04500.ppm",
+        "sha256": "6f63ef70f5af4a93a54d59c9c765eabf32957448d137e9e25bfe081f786e2599"
+      }
+    },
+    {
+      "logical_slot": 2,
+      "operation": "Overwrite the reference-written entry in the private card copy; original confirmation defaulted to No, then normal Up/Cross chose Yes",
+      "Save_Complete_observed": true,
+      "old_game_time": "0:20:39",
+      "new_game_time": "0:20:16",
+      "confirmation_capture": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-overwrite-prompt-01/frames/frame_05700.ppm",
+        "sha256": "12a84128cc7087401263a47fd6179f4940cf69498442ddd472165dc9340e91d3"
+      },
+      "complete_capture": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-overwrite-slot2-01/frames/frame_06300.ppm",
+        "sha256": "87d9110934a05dbd971fff9385004697c1f76e92da0e190afef40fba93abda84"
+      }
+    }
+  ],
+  "save_phases": [
+    {
+      "label": "gow1-open-save-01",
+      "start": 3000,
+      "end": 3300,
+      "presses": [
+        "3030:r2:8"
+      ],
+      "before_card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "after_card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "card_changed": false,
+      "result": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-open-save-01/result.json",
+        "sha256": "94bb42c37ed3cda859ef7ec9c228c2760529a48dadeca7e89c7be1ea88b9633a"
+      }
+    },
+    {
+      "label": "gow1-save-yes-01",
+      "start": 3300,
+      "end": 3600,
+      "presses": [
+        "3330:cross:8"
+      ],
+      "before_card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "after_card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "card_changed": false,
+      "result": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-save-yes-01/result.json",
+        "sha256": "e4c5984e958a961c596c817d19f643d929b19e3af7220c86b8597df36e664af4"
+      }
+    },
+    {
+      "label": "gow1-select-empty-01",
+      "start": 3600,
+      "end": 3900,
+      "presses": [
+        "3630:right:6",
+        "3690:right:6"
+      ],
+      "before_card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "after_card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "card_changed": false,
+      "result": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-select-empty-01/result.json",
+        "sha256": "e8e8a9250b05ee5555252dc53a6f8b2bb57f334536a4934d683d0f07a8d9d293"
+      }
+    },
+    {
+      "label": "gow1-write-slot3-01",
+      "start": 3900,
+      "end": 4500,
+      "presses": [
+        "3930:cross:8"
+      ],
+      "before_card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "after_card_sha256": "fb7d0f96fa45cf8ed6f0bdde3c3a7374fead0528d11cd025b4b0415479255731",
+      "card_changed": true,
+      "result": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-write-slot3-01/result.json",
+        "sha256": "b4255ea3a99b82728f699ce7dedb3b8bb04892753c13465250ee90c215ff635e"
+      }
+    },
+    {
+      "label": "gow1-select-slot2-01",
+      "start": 4500,
+      "end": 5400,
+      "presses": [
+        "4530:cross:8",
+        "4800:r2:8",
+        "5100:cross:8",
+        "5310:right:6"
+      ],
+      "before_card_sha256": "fb7d0f96fa45cf8ed6f0bdde3c3a7374fead0528d11cd025b4b0415479255731",
+      "after_card_sha256": "fb7d0f96fa45cf8ed6f0bdde3c3a7374fead0528d11cd025b4b0415479255731",
+      "card_changed": false,
+      "result": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-select-slot2-01/result.json",
+        "sha256": "8c13fd54fa284e7e126ecd12cb5763293823d0f1e64d35e53d95af75e78f3d43"
+      }
+    },
+    {
+      "label": "gow1-overwrite-prompt-01",
+      "start": 5400,
+      "end": 5700,
+      "presses": [
+        "5430:cross:8"
+      ],
+      "before_card_sha256": "fb7d0f96fa45cf8ed6f0bdde3c3a7374fead0528d11cd025b4b0415479255731",
+      "after_card_sha256": "fb7d0f96fa45cf8ed6f0bdde3c3a7374fead0528d11cd025b4b0415479255731",
+      "card_changed": false,
+      "result": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-overwrite-prompt-01/result.json",
+        "sha256": "66ea1714dd91d4e2664a53c05dfe53f9ffeef043c636a6354da99b39c0168303"
+      }
+    },
+    {
+      "label": "gow1-overwrite-slot2-01",
+      "start": 5700,
+      "end": 6300,
+      "presses": [
+        "5730:up:6",
+        "5790:cross:8"
+      ],
+      "before_card_sha256": "fb7d0f96fa45cf8ed6f0bdde3c3a7374fead0528d11cd025b4b0415479255731",
+      "after_card_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+      "card_changed": true,
+      "result": {
+        "private_file": ".work/m5-save-slots/2026-11-18/gow1-overwrite-slot2-01/result.json",
+        "sha256": "183e682d99f8387f7c2ea91cb07dab4b48af83736596ee1676fb7cf1051d12b4"
+      }
+    }
+  ],
+  "fresh_menu_loads": [
+    {
+      "logical_slot": 1,
+      "fresh_process": true,
+      "runtime_snapshot_loaded": false,
+      "selected_original_menu_entry_visually_checked": true,
+      "gameplay_visually_checked": true,
+      "location": "Shipwrecked Vessel",
+      "difficulty": "Mortal (Easy)",
+      "displayed_date": "2026-11-13 07:47:52",
+      "displayed_game_time": "0:19:58",
+      "frames": 3001,
+      "scale": 2,
+      "dimensions": [
+        1024,
+        896
+      ],
+      "presses": [
+        "300:start:6",
+        "600:down:6",
+        "900:cross:12",
+        "1600:cross:12",
+        "1900:cross:12",
+        "2400:square:8",
+        "2440:square:8",
+        "2500:triangle:8"
+      ],
+      "card_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+      "card_unchanged_by_load": true,
+      "capture_count": 10,
+      "menu_capture": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-allslots-slot1-01/frames/frame_01500.ppm",
+        "sha256": "63e93a4bc13cc5c1a5add9c2e9605c463586d90f5ca6c60801836362f53b7c0c"
+      },
+      "gameplay_capture": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-allslots-slot1-01/frames/frame_03000.ppm",
+        "sha256": "0476edd34d311360b825c1af291cc5b99a67681857cc9116af1e456c59322ded"
+      },
+      "result": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-allslots-slot1-01/result.json",
+        "sha256": "4cc65f1cdce2eaa75447fa3a212da4e53f4a9b7aec0acd02cfd236fd07a51395"
+      }
+    },
+    {
+      "logical_slot": 2,
+      "fresh_process": true,
+      "runtime_snapshot_loaded": false,
+      "selected_original_menu_entry_visually_checked": true,
+      "gameplay_visually_checked": true,
+      "location": "Shipwrecked Vessel",
+      "difficulty": "Mortal (Easy)",
+      "displayed_date": "2026-11-18 17:26:09",
+      "displayed_game_time": "0:20:16",
+      "frames": 3001,
+      "scale": 2,
+      "dimensions": [
+        1024,
+        896
+      ],
+      "presses": [
+        "300:start:6",
+        "600:down:6",
+        "900:cross:12",
+        "1300:right:6",
+        "1600:cross:12",
+        "1900:cross:12",
+        "2400:square:8",
+        "2440:square:8",
+        "2500:triangle:8"
+      ],
+      "card_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+      "card_unchanged_by_load": true,
+      "capture_count": 10,
+      "menu_capture": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-allslots-slot2-01/frames/frame_01500.ppm",
+        "sha256": "8e56535fbcc5f7a9f630c83b6d4c62606b074fb7968609456b9ff14cdce79bf8"
+      },
+      "gameplay_capture": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-allslots-slot2-01/frames/frame_03000.ppm",
+        "sha256": "caee0779dd4fdd079b51f98f90b14c6de9155c689c13b5d03812974334ef07aa"
+      },
+      "result": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-allslots-slot2-01/result.json",
+        "sha256": "42e8ddc461695c1b4eb7f3d71f1ec875da1722caa4a1d36dd3d7b0cf95d74afd"
+      }
+    },
+    {
+      "logical_slot": 3,
+      "fresh_process": true,
+      "runtime_snapshot_loaded": false,
+      "selected_original_menu_entry_visually_checked": true,
+      "gameplay_visually_checked": true,
+      "location": "Shipwrecked Vessel",
+      "difficulty": "Mortal (Easy)",
+      "displayed_date": "2026-11-18 17:15:45",
+      "displayed_game_time": "0:20:12",
+      "frames": 3001,
+      "scale": 2,
+      "dimensions": [
+        1024,
+        896
+      ],
+      "presses": [
+        "300:start:6",
+        "600:down:6",
+        "900:cross:12",
+        "1300:right:6",
+        "1400:right:6",
+        "1600:cross:12",
+        "1900:cross:12",
+        "2400:square:8",
+        "2440:square:8",
+        "2500:triangle:8"
+      ],
+      "card_sha256": "3bfed6c21a7abf788b19562b5254a7bd20b1579b4f16ccff7b3699d85415186f",
+      "card_unchanged_by_load": true,
+      "capture_count": 10,
+      "menu_capture": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-allslots-slot3-01/frames/frame_01500.ppm",
+        "sha256": "ab0469c0c0ca26b0527a68d1b06177ee2adab28ae549366cffdd32872d0c4b04"
+      },
+      "gameplay_capture": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-allslots-slot3-01/frames/frame_03000.ppm",
+        "sha256": "f674f289e60743dda9331ae105e61bf49157416da8d3f0eb4951dac790c48ef4"
+      },
+      "result": {
+        "private_file": ".work/m6-metal/2026-11-18/gow1-allslots-slot3-01/result.json",
+        "sha256": "95a577e91f9c963c143fe1bf97176ea04e5223dc3377146d6f2d560a89149959"
+      }
+    }
+  ],
+  "protected_cards": [
+    {
+      "game": "gow1",
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged": true
+    },
+    {
+      "game": "gow2",
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged": true
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "role": "Original two-slot reference interchange baseline",
+      "unchanged": true
+    }
+  ],
+  "scope": "One save point. Native slot 1 history remains covered by earlier evidence; C48 adds creation of slot 3 and overwrite of the reference-created slot 2. All three entries load and reach gameplay in separate fresh processes without machine snapshots. Normal cards and the interchange baseline remain byte-identical.",
+  "limits": [
+    "This tests persistence at Shipwrecked Vessel, not additional save points, every slot, campaign completion or all failure/power-loss conditions.",
+    "Save setup uses experimental Metal v12 checkpoints. The persistence loads are fresh original-menu boots and do not certify complete/upscaled GS snapshot reconstruction.",
+    "The card holding the additional writes is a private test copy and is not promoted over the player normal card.",
+    "No new original PCSX2 readback of the overwritten/new entries was performed in this batch; earlier bidirectional interoperability is a separate gate.",
+    "Headless capture and explicit teardown do not certify focused FPS, listening, window transitions, AV sync or physical controller input."
+  ]
+}
