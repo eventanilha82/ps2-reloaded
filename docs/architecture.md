@@ -97,9 +97,17 @@ de investir mais em otimizações pontuais do compute. A implementação vigente
 continua PS2 Web Recomp → wgpu → Metal; a alternativa está integrada apenas
 no protótipo privado de GoW I/II, sem promoção ao caminho normal.
 Em 15/11/2026, o proprietário priorizou essa prova, preservando EE/VU AOT.
-A direção priorizada preserva wgpu como API gráfica portátil para o GS
-reutilizado e aproveita o host de janela/áudio existente. A adoção no produto
-exige os gates de integração; macOS/Windows/Linux continuam como alvos.
+A decisão de 17/11/2026 prioriza estabilizar o GS/Metal no macOS com o host
+de janela/áudio existente. Rust seleciona o backend pelo alvo; builders
+Vulkan/Linux e Direct3D 12/Windows ainda não estão implementados. O build
+Metal experimental usa três bibliotecas GPU originais fixadas do PCSX2
+instalado. Adoção exige aceite dos dois jogos, áudio e transições de janela.
+
+| Componente mantido | Condição de retirada |
+|---|---|
+| GS/wgpu experimental | GS/Metal aprovado nos dois jogos, desempenho, áudio e transições; preservar um controle |
+| Protótipos privados da ponte Metal | Build Rust/CMake reproduzido e validado; conservar referência útil e saves |
+| Renderer compute vigente | Substituição e pacote independente validados; preservar EE/VU AOT e persistência |
 
 wgpu também oferece pipelines gráficos com rasterização por hardware. O custo
 medido do compute atual não demonstra um limite da API nem impossibilidade de

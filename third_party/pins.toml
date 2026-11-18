@@ -113,6 +113,19 @@ source_url = "https://codeload.github.com/PCSX2/pcsx2/tar.gz/fd9d310ccbb6b8b62c9
 source_sha256 = "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
 license = "GPL-3.0+"
 
+# Original GPU libraries from the already installed, matching release. The
+# native builder verifies/copies them; it never installs PCSX2 or another SDK.
+[gs_metal]
+version = "v2.8.2"
+source_commit = "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
+url = "https://github.com/PCSX2/pcsx2/releases/tag/v2.8.2"
+license = "GPL-3.0+"
+resources_dir = ".tools/pcsx2/v2.8.2/PCSX2-v2.8.2.app/Contents/Resources"
+[gs_metal.files]
+"default.metallib" = "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+"Metal22.metallib" = "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc"
+"Metal23.metallib" = "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53"
+
 # Existing developer libraries used by the opt-in macOS GS component build.
 # Package versions are checked by pkg-config; no installer is invoked.
 [[build_dependency]]

@@ -12,11 +12,11 @@ int main(int argc, char** argv) {
         const ps2::host::AutoreleasePool pool;
         const int result = ps2_reloaded_aot_main(argc, argv);
         ps2::gs::native_backend::shutdown();
-        std::fprintf(stderr, "EXPLICIT_STOP: AOT GS/wgpu returned result=%d\n", result);
+        std::fprintf(stderr, "EXPLICIT_STOP: AOT GS/%s returned result=%d\n", ps2::gs::native_backend::backend_name(), result);
         return result;
     } catch (const std::exception& error) {
-        std::fprintf(stderr, "EXPLICIT_STOP: AOT GS/wgpu exception at frame=%llu: %s\n",
-            (unsigned long long)ps2::frame_count(), error.what());
+        std::fprintf(stderr, "EXPLICIT_STOP: AOT GS/%s exception at frame=%llu: %s\n",
+            ps2::gs::native_backend::backend_name(), (unsigned long long)ps2::frame_count(), error.what());
         std::fflush(nullptr); std::_Exit(2);
     }
 }

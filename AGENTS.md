@@ -27,15 +27,21 @@ alterar a integração. O pedido original prioriza GoW II e macOS ARM64.
   modificar arquivos fora do workspace sem autorização específica.
 - GoW I e GoW II usam PS2 Web Recomp → wgpu → Metal, por decisão explícita
   do usuário em 10/11/2026. Em 15/11/2026, o usuário priorizou a prova do
-  GS/Metal reutilizado do PCSX2, preservando a execução AOT. A direção mais
-  recente prioriza o mesmo GS sobre wgpu para manter uma API gráfica portátil,
-  aproveitando o host de janela/áudio existente. O componente experimental
+  GS/Metal reutilizado do PCSX2, preservando a execução AOT. Em 17/11/2026,
+  o usuário aprovou priorizar a estabilização do GS/Metal no macOS.
+  Rust orquestra o build gráfico pelo alvo: Metal no macOS, Vulkan no Linux
+  e Direct3D 12 no Windows; seleção não comprova execução nessas plataformas.
+  GS/wgpu fica experimental, com retirada após validação do substituto.
+  Reutilize o host de janela/áudio e os backends do GS. O componente experimental
   fica em `native/gs_wgpu`, com licença GPL própria. Preserve o caminho
   vigente até o aceite; não reimplemente o frontend GS. macOS/Windows/Linux
   permanecem como alvos. Aceite exige fidelidade, desempenho,
   transições de janela e build/execução próprios em cada plataforma.
   Valide cada jogo com código gerado e saves próprios.
   PS2Recomp/KIexster são referências históricas; não importar seu ABI ou renderer.
+- Mantenha o projeto enxuto: registre componentes substituídos e a condição
+  de retirada na arquitetura; remova após validar o substituto. Não mantenha
+  implementações concorrentes sem finalidade. Preserve saves e evidências.
 - Git: commits focados no formato Conventional Commits; branches `codex/...`
   e pull requests para `main`. Não reescrever histórico publicado. Atualize
   as páginas PT/EN relacionadas e execute `scripts/check.sh` antes de enviar.

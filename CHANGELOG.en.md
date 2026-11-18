@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Target-based GS build (experimental):** Rust selects GS/Metal on macOS
+  and verifies pinned GPU libraries. Snapshots distinguish Metal/wgpu;
+  Linux/Windows builders and game/window acceptance remain pending.
+
 - **C47 state consistency:** GoW I/II retain entire normal v7 snapshots,
   cycle counts and captures after resuming measured intervals. An input
   control detects differences; independent comparison and experimental GS remain separate.

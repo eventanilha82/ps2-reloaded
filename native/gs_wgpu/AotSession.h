@@ -2,13 +2,14 @@
 // Guest-independent boundary to the pinned GS frontend, not a CPU or renderer.
 #pragma once
 
-#include "GSDeviceWGPU.h"
+#include "GS/GS.h"
 #include <array>
 #include <memory>
 #include <span>
 #include <vector>
 
 namespace gswgpu {
+class Context;
 
 class AotSession final
 {
@@ -25,7 +26,8 @@ public:
 
     // The caller owns Context, ImGui and GS host services. They must outlive
     // the session. Only one session/GS frontend can exist in this process.
-    explicit AotSession(Context& context, RenderAPI native_api, unsigned scale);
+    // Native Metal requires no WebGPU context; the wgpu build requires one.
+    explicit AotSession(Context* context, RenderAPI native_api, unsigned scale);
     ~AotSession();
     AotSession(const AotSession&) = delete;
     AotSession& operator=(const AotSession&) = delete;

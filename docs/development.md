@@ -45,6 +45,44 @@ adaptações são versionadas em `patches/`, sem vendorizar checkouts.
 
 ## Estado privado e cache
 
+### Transferência do workspace
+
+Copie a pasta completa, incluindo `.git`, `.work`, `.tools`, `.cache` e
+`third_party`. Um clone do remoto não contém os saves, entradas comerciais
+ou referências privadas. ISOs externas permanecem no local original. Pare
+jogos e builds antes da cópia.
+
+Com o código commitado, `python3 scripts/workspace_transfer.py snapshot`
+grava `.work/workspace-transfer.json`: hashes do código e artefatos críticos,
+mais metadados dos arquivos privados retidos e dependências. Não move
+arquivos nem baixa placeholders. Saída 2 indica itens ainda no iCloud;
+não comprova disponibilidade offline ou cópia completa.
+
+No destino, antes de ajustar receipts ou reconstruir caches:
+
+```sh
+git status --short
+git log -1 --oneline
+git fsck --full
+python3 scripts/workspace_transfer.py verify
+```
+
+Confira erros, hashes e itens em nuvem. Metadados não comprovam identidade
+de conteúdo. Preserve a origem até validar os saves e o ambiente no destino.
+
+| Caminho absoluto | Tratamento após a transferência |
+|---|---|
+| Receipts ativos normais/C47 `games/*/build.json` | Rebase explícito de `runner`, `elf`, `save_dir` e `build_log`; preservar hashes e ISO externa |
+| Receitas privadas M5 e plano do oráculo | Atualizar paths da próxima execução; preservar os registros históricos |
+| Bundles temporários do PCSX2 | Recriar por `stage_reference.py` |
+| CMake/Ninja, exportações GS, Cargo e rpaths | Reconfigurar/reconstruir no novo caminho; não substituir texto globalmente |
+| Cards, snapshots, AOT e código gerado | Preservar os bytes e respeitar ABI/versão de estado |
+
+GO para iniciar a transferência não certifica migração concluída nem M6.
+O próximo build GS deve importar o estado C47 coerente pelo argumento
+`STATE_DIRECTORY` de `build_gs_runner`. O novo Metal ainda exige build
+completo, execução e aceite próprios.
+
 Bootstrap e `script/build_and_run.sh` usam release para o launcher; `--debug`
 no script seleciona o perfil de desenvolvimento e LLDB. Checks locais mantêm
 debug, e o CI também executa os testes CLI sintéticos contra release.

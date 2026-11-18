@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Build GS por alvo (experimental):** Rust seleciona GS/Metal no macOS e
+  confere bibliotecas GPU fixadas. Snapshots distinguem Metal/wgpu; builders
+  Linux/Windows e aceite de jogos/janela permanecem pendentes.
+
 - **Consistência de estados C47:** GoW I/II preservam snapshots normais v7
   inteiros, ciclos e capturas após retomada nos trechos medidos. Controle de
   input detecta diferenças; comparação independente e GS experimental separados.

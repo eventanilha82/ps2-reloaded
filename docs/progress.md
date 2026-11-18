@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 17/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 18/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
@@ -10,7 +10,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | M7 | Preparação: ZIP CLI ARM64 com notices e integridade; assinatura de distribuição/notarização e Linux/Windows pendentes |
-| M6 | GS/Metal reutilizado integrado experimentalmente ao AOT de GoW II; backend vigente wgpu. Aceite técnico da alternativa pendente |
+| M6 | Prioridade GS/Metal no macOS; seleção por alvo e build experimental Rust/CMake. Integração, transições e aceite dos dois jogos pendentes; GS/wgpu experimental |
 | Prova GS por hardware | PCSX2 2.8.2 sem CPU guest: 184.320 comparações de pixels, readback físico/nativo e freeze/defrost; sem jogo ou medição de FPS |
 | Prova GS + AOT | Fixtures: 65.319 verificações por escala em 1×/2×/4×; replay contínuo/retomado com estado inteiro igual. GoW II em 2×/4× observado pelo usuário; corte de áudio na troca de janelas e desempenho da correção permanecem abertos |
 | Avaliação GS + wgpu | 39 casos sintéticos/60.672 pixels conferidos no M4: pipelines GS, textura, blending, feedback ordenado, DATE por cópia e profundidade; três controles detectam cópia congelada. Backend completo, variantes, cenas e FPS pendentes |

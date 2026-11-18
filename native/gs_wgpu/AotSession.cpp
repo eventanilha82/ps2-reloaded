@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "AotSession.h"
+#ifdef PS2_RELOADED_GS_METAL
+#include "MetalDevice.h"
+#else
+#include "GSDeviceWGPU.h"
+#endif
 #include "GS/GSRegs.h"
 #include "GS/GSXXH.h"
 #include "GS/Renderers/HW/GSRendererHW.h"
@@ -19,7 +24,11 @@ namespace {
 constexpr std::array<unsigned, 19> offsets{
     0, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0x90,
     0xa0, 0xb0, 0xc0, 0xd0, 0xe0, 0x1000, 0x1010, 0x1040, 0x1080};
+#ifdef PS2_RELOADED_GS_METAL
+constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'M', 'T', 'L', '0', '1'};
+#else
 constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'G', 'S', 'A', '0', '1'};
+#endif
 constexpr std::size_t headerBytes = 260, checksumBytes = 8, maxStateBytes = 16u << 20;
 constexpr std::size_t maxTargetSizes = 65534, targetSizeBytes = 16;
 using TargetSizeHistory = std::vector<GSTextureCache::TargetHeightElem>;
@@ -103,13 +112,26 @@ struct AotSession::Impl {
         if (ImGui::GetCurrentContext() != imgui)
             throw std::logic_error("GS session host ImGui context changed");
     }
-    GSDeviceWGPU& device() { return *static_cast<GSDeviceWGPU*>(g_gs_device.get()); }
+    void deviceFlush() {
+#ifdef PS2_RELOADED_GS_METAL
+        metal::flush();
+#else
+        static_cast<GSDeviceWGPU*>(g_gs_device.get())->Flush();
+#endif
+    }
+    void deviceWait() {
+#ifdef PS2_RELOADED_GS_METAL
+        metal::wait();
+#else
+        static_cast<GSDeviceWGPU*>(g_gs_device.get())->Wait();
+#endif
+    }
     void countPrimitives() {
         const double now = g_perfmon.GetCounter(GSPerfMon::Prim);
         counts.primitives += std::uint64_t(now >= priorPrimitives ? now - priorPrimitives : now);
         priorPrimitives = now;
     }
-    void wait() { g_gs_renderer->Flush(GSState::SAVESTATE); countPrimitives(); device().Wait(); }
+    void wait() { g_gs_renderer->Flush(GSState::SAVESTATE); countPrimitives(); deviceWait(); }
     void copyRegisters(const std::array<std::uint64_t, 19>& values) {
         auto* base = reinterpret_cast<std::uint8_t*>(&registers);
         for (unsigned i = 0; i < offsets.size(); ++i) std::memcpy(base + offsets[i], &values[i], 8);
@@ -127,18 +149,25 @@ struct AotSession::Impl {
     }
 };
 
-AotSession::AotSession(Context& context, RenderAPI native_api, unsigned scale)
+AotSession::AotSession(Context* context, RenderAPI native_api, unsigned scale)
 {
     // Claim before reading any GS/ImGui global or constructing the GS device.
     const std::lock_guard frontend(frontendMutex);
     if (scale < 1 || scale > 8) throw std::invalid_argument("GS session scale must be 1..8");
     if (activeSession || g_gs_device || g_gs_renderer) throw std::logic_error("A GS frontend is already active");
     GSRendererType renderer;
+#ifdef PS2_RELOADED_GS_METAL
+    if (context || native_api != RenderAPI::Metal)
+        throw std::invalid_argument("Native GS/Metal requires Metal and no WebGPU context");
+    renderer = GSRendererType::Metal;
+#else
+    if (!context) throw std::invalid_argument("GS/wgpu requires its host context");
     switch (native_api) {
     case RenderAPI::Metal: renderer = GSRendererType::Metal; break;
     case RenderAPI::Vulkan: renderer = GSRendererType::VK; break;
     default: throw std::invalid_argument("GS session requires a Metal or Vulkan API convention");
     }
+#endif
     impl = std::make_unique<Impl>(scale);
     if (!impl->imgui) throw std::logic_error("GS session requires the host ImGui context");
     if (!cpuinfo_initialize()) throw std::runtime_error("GS cpuinfo initialization failed");
@@ -148,7 +177,11 @@ AotSession::AotSession(Context& context, RenderAPI native_api, unsigned scale)
     GSConfig.EnableAudioCapture = false; GSConfig.EnableVideoCapture = false;
     activeSession = this;
     try {
-        g_gs_device = std::make_unique<GSDeviceWGPU>(context, native_api);
+#ifdef PS2_RELOADED_GS_METAL
+        g_gs_device = metal::create();
+#else
+        g_gs_device = std::make_unique<GSDeviceWGPU>(*context, native_api);
+#endif
         if (!g_gs_device->Create(GSVSyncMode::Disabled, false)) throw std::runtime_error("GS session device creation failed");
         GSVertexSW::InitStatic(); g_gs_renderer = std::make_unique<GSRendererHW>();
         g_gs_renderer->SetRegsMem(reinterpret_cast<u8*>(&impl->registers));
@@ -205,7 +238,7 @@ bool AotSession::frame(const Frame& frame)
     const std::lock_guard lock(impl->mutex); impl->requireOwner();
     if (frame.field > 1) throw std::invalid_argument("Invalid GS field");
     if (impl->hasFrame && impl->lastFrame == frame.number) return false;
-    impl->copyRegisters(frame.registers); GSvsync(frame.field, true); impl->countPrimitives(); impl->device().Flush();
+    impl->copyRegisters(frame.registers); GSvsync(frame.field, true); impl->countPrimitives(); impl->deviceFlush();
     impl->field = frame.field; impl->lastFrame = frame.number; impl->hasFrame = true; ++impl->counts.frames; return true;
 }
 bool AotSession::download(std::vector<std::uint32_t>& pixels, std::uint32_t& width, std::uint32_t& height)
@@ -233,7 +266,7 @@ AotSession::Statistics AotSession::statistics() const
 std::vector<std::uint8_t> AotSession::save()
 {
     const std::lock_guard lock(impl->mutex); impl->requireOwner(); impl->wait();
-    g_gs_renderer->ReadbackTextureCache(); impl->device().Wait();
+    g_gs_renderer->ReadbackTextureCache(); impl->deviceWait();
     freezeData state{};
     if (g_gs_renderer->Freeze(&state, true) != 0 || state.size < 4 || std::size_t(state.size) > maxStateBytes)
         throw std::runtime_error("GS frontend returned an invalid state size");
@@ -300,10 +333,10 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
     // All identity, size and corruption checks above precede any state mutation.
     std::vector<std::uint8_t> storage(raw.begin(), raw.end());
     freezeData state{int(storage.size()), storage.data()};
-    impl->wait(); impl->copyRegisters(registers); impl->device().ClearCurrent();
+    impl->wait(); impl->copyRegisters(registers); g_gs_device->ClearCurrent();
     if (g_gs_renderer->Defrost(&state) != 0) throw std::runtime_error("GS frontend Defrost failed");
     g_texture_cache->SetTargetSizeHistory(sizes);
-    impl->device().Wait(); impl->field = std::uint32_t(field); impl->lastFrame = lastFrame; impl->hasFrame = hasFrame != 0;
+    impl->deviceWait(); impl->field = std::uint32_t(field); impl->lastFrame = lastFrame; impl->hasFrame = hasFrame != 0;
     impl->counts = counts; g_perfmon.Reset(); impl->priorPrimitives = 0;
 }
 }

@@ -1,8 +1,8 @@
 //! Developer-only GS/AOT runner build. The normal game receipt is read-only.
 use crate::native_inputs::collect;
 use crate::{
-    ContextPaths, RUNTIME_REV, SDK_REV, check_runtime_revision, gs_component, gs_source,
-    native_arch, prepare_stage, run_logged, sha256, source_patch, verify,
+    ContextPaths, RUNTIME_REV, SDK_REV, check_runtime_revision, gs_backend::Backend, gs_component,
+    gs_source, native_arch, prepare_stage, run_logged, sha256, source_patch, verify,
 };
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance};
@@ -17,6 +17,7 @@ use std::{
 
 #[derive(Debug, Serialize)]
 pub struct Build {
+    pub backend: Backend,
     pub format: u32,
     pub game_id: String,
     pub directory: PathBuf,
@@ -27,6 +28,9 @@ pub struct Build {
 }
 #[derive(Deserialize)]
 struct ComponentOrigin {
+    backend: Backend,
+    resource_directory: PathBuf,
+    metal_resource_files: BTreeMap<String, String>,
     inputs: BTreeMap<String, String>,
     archive_sha256: BTreeMap<String, String>,
     targets_export_sha256: String,
@@ -53,6 +57,8 @@ fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
         "crates/runtime-bridge/src/native_tools.rs",
         "crates/runtime-bridge/src/source_patch.rs",
         "crates/runtime-bridge/src/gs_runner.rs",
+        "crates/runtime-bridge/src/gs_backend.rs",
+        "crates/runtime-bridge/src/gs_metal.rs",
         "crates/runtime-bridge/src/gs_component.rs",
         "crates/runtime-bridge/src/gs_source.rs",
         "crates/runtime-bridge/src/gs_wgpu.rs",
@@ -121,7 +127,8 @@ fn verify_component(
             "GS developer library changed during runner build"
         );
     }
-    verify_files(&ctx.project.join(".tools/wgpu-native"), &origin.wgpu_files)
+    verify_files(&ctx.project.join(".tools/wgpu-native"), &origin.wgpu_files)?;
+    verify_files(&origin.resource_directory, &origin.metal_resource_files)
 }
 fn verify_headers(original: &Path, candidate: &Path) -> Result<BTreeMap<String, String>> {
     let mut files = BTreeMap::new();
@@ -162,10 +169,23 @@ fn private_build_tree(directory: &Path) -> Result<()> {
 /// Link the player's already built AOT archive against the experimental GS.
 /// Builds only: no process execution, save writes, download or normal refresh.
 pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) -> Result<Build> {
-    ensure!(
-        cfg!(all(target_os = "macos", target_arch = "aarch64")),
-        "The GS/AOT runner build currently requires macOS ARM64"
-    );
+    build_for_backend(
+        ctx,
+        archive,
+        id,
+        Backend::native_for(std::env::consts::OS)?,
+        cancel,
+    )
+}
+
+pub fn build_for_backend(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    backend: Backend,
+    cancel: &AtomicBool,
+) -> Result<Build> {
+    backend.require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
     let _game_guard = ctx.lock(id)?;
     let receipt_path = ctx.receipt_path(id)?;
     let receipt_bytes = fs::read(&receipt_path)?;
@@ -197,7 +217,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) 
     let game_hash = sha256(&game_aot)?;
     let runner_hash = sha256(&receipt.runner)?;
     let own_inputs = inputs(ctx)?;
-    let component = gs_component::build(ctx, archive, cancel)?;
+    let component = gs_component::build_for_backend(ctx, archive, backend, cancel)?;
     let component_lock = component.directory.join("build.lock");
     gs_source::private_mutable_file(&component_lock)?;
     let _component_guard = instance::single_at(&component_lock)?;
@@ -208,6 +228,10 @@ pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) 
     let component_origin_path = component.directory.join("origin.json");
     let component_bytes = fs::read(&component_origin_path)?;
     let component_origin: ComponentOrigin = serde_json::from_slice(&component_bytes)?;
+    ensure!(
+        component_origin.backend == backend,
+        "GS component backend differs from the build target"
+    );
     verify_component(ctx, &component, &component_origin, cancel)?;
     let revision = identify::hex(&identify::sha256(&serde_json::to_vec(&(
         &ctx.project,
@@ -215,6 +239,9 @@ pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) 
         &game_hash,
         &own_inputs,
         &component_bytes,
+        backend,
+        std::env::consts::OS,
+        std::env::consts::ARCH,
         RUNTIME_REV,
         SDK_REV,
     ))?));
@@ -306,6 +333,13 @@ pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) 
         ))
         .arg(format!("-DPS2_RELOADED_GAME_AOT={}", game_aot.display()))
         .arg(format!("-DPS2_RELOADED_INPUT_REVISION={revision}"));
+    configure.arg(format!("-DPS2_RELOADED_GS_BACKEND={}", backend.name()));
+    if backend == Backend::Metal {
+        configure.arg(format!(
+            "-DPS2_RELOADED_GS_METAL_RESOURCES={}",
+            component.resources.display()
+        ));
+    }
     for package in &component_origin.developer_packages {
         configure.arg(format!(
             "-DPS2_GS_{}_SPEC={}={}",
@@ -361,7 +395,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) 
     gs_source::private_mutable_file(&runner)?;
     gs_source::private_mutable_file(&origin)?;
     let origin_bytes = serde_json::to_vec_pretty(
-        &serde_json::json!({"format":1,"state":"build_complete; not_executed","experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,"inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),"game_AOT_sha256":game_hash,"normal_runner_sha256":runner_hash,"AOT_runtime_headers":headers,"stage_files":staged_files,"runner_sha256":sha256(&output)?,"normal_receipt_sha256":identify::hex(&identify::sha256(&receipt_bytes)),"normal_receipt_changed":false,"normal_save_writes":false,"snapshot_format":11,"snapshot_acceptance":"Experimental; target-size history retained, GPU pixel history and full game-state acceptance remain open"}),
+        &serde_json::json!({"format":1,"state":"build_complete; not_executed","experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,"inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),"game_AOT_sha256":game_hash,"normal_runner_sha256":runner_hash,"AOT_runtime_headers":headers,"stage_files":staged_files,"runner_sha256":sha256(&output)?,"normal_receipt_sha256":identify::hex(&identify::sha256(&receipt_bytes)),"normal_receipt_changed":false,"normal_save_writes":false,"snapshot_format":if backend==Backend::Metal {12}else{11},"snapshot_acceptance":"Experimental; backend identity is explicit. Target-size history retained, GPU pixel history and full game-state acceptance remain open"}),
     )?;
     // Compilation/signing never touch this installed artifact. A failed rebuild
     // leaves the last verified runner available, independently of build outputs.
@@ -383,6 +417,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, id: &str, cancel: &AtomicBool) 
         return Err(error.into());
     }
     Ok(Build {
+        backend,
         format: 1,
         game_id: id.into(),
         directory,

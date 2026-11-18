@@ -19,15 +19,19 @@ preserves full acceptance in the [per-game matrix](compatibility.md).
 
 ## Next sequence
 
-The active goal is completion through M7. Each milestone requires reproducible
+The plan targets completion through M7. Each milestone requires reproducible
 evidence: M5 through the per-game matrix and independent comparisons; M6
 through final-path measurements at 1×/2×/3×/4K; M7 through tested packages,
 macOS signing/notarization and actual Linux/Windows execution. Missing access,
 hardware or credentials keep the corresponding criterion pending.
 
-The M6 priority is stabilizing GS + wgpu at **2×**, compared with native
-GS/Metal on the same Mac, AOT and SDL/audio host. Frontend, cache, selectors
-and shaders remain in PCSX2 GS; EE/VU execution remains in PS2 Web Recomp.
+The M6 priority is stabilizing reused GS/Metal on macOS ARM64, retaining
+PS2 Web Recomp EE/VU AOT and its SDL/audio host. Rust selects Metal on macOS,
+Vulkan on Linux and Direct3D 12 on Windows; only the macOS ARM64 builder is
+implemented. Target selection does not prove build or execution. GS/wgpu
+remains experimental until its replacement passes both games and window transitions.
+
+The earlier GS/wgpu proof retains the GS frontend, cache, selectors and shaders.
 Presentation borrows targets from the host, and batched uploads retain distinct
 vertex, index and constant ranges until submission. Compatible HW passes reuse
 the encoder, ending before copies, clears and RT/DS changes. The component
@@ -85,8 +89,8 @@ the game's original mode and projection; stretching the output does not qualify.
    values; DIV/SQRT use the already reused integer bodies. Game states,
    timing and progression retain their own acceptance requirements.
 
-2. **M6:** assess the GS + wgpu backend, preserving the GS frontend and AOT
-   execution. Prove feedback/shaders, window-transition audio, comparable
+2. **M6:** complete the experimental GS/Metal build and acceptance, retaining
+   the GS frontend, AOT execution and window/audio host. Prove feedback/shaders, window-transition audio, comparable
    performance and additional scenes/games before adopting the alternative.
    [Integration and open gates](../evidence/gs-aot-proof.json).
    The first component gate passed without starting a guest CPU:

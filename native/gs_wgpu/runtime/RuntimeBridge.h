@@ -15,7 +15,9 @@ void init();
 void shutdown();
 void release_owner();
 void claim_owner();
-bool attach_window(void* metal_layer, std::uint32_t width, std::uint32_t height);
+// Native Metal takes NSView; the experimental wgpu build takes CAMetalLayer.
+bool attach_window(void* native_surface, std::uint32_t width, std::uint32_t height);
+const char* backend_name();
 void resize_window(std::uint32_t width, std::uint32_t height);
 void stop_presentation();
 double gpu_busy_ms();

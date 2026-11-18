@@ -1,5 +1,8 @@
 //! Opt-in build of the pinned GS source and component checks, without a game.
-use crate::{ContextPaths, gs_source, gs_wgpu, native_arch, run_logged, sha256};
+use crate::{
+    ContextPaths, gs_backend::Backend, gs_metal, gs_source, gs_wgpu, native_arch, run_logged,
+    sha256,
+};
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance};
 use serde::{Deserialize, Serialize};
@@ -30,12 +33,14 @@ struct Package {
 
 #[derive(Debug, Serialize)]
 pub struct Build {
+    pub backend: Backend,
     pub source: PathBuf,
     pub directory: PathBuf,
     pub checks: PathBuf,
     pub aot_checks: PathBuf,
     pub targets: PathBuf,
     pub log: PathBuf,
+    pub resources: PathBuf,
 }
 
 fn no_links(directory: &Path) -> Result<()> {
@@ -81,21 +86,38 @@ pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String
 /// Build only the experimental GS library/device and synthetic oracle.
 /// Uses existing developer packages; installs nothing and runs no GPU test.
 pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<Build> {
-    ensure!(
-        cfg!(all(target_os = "macos", target_arch = "aarch64")),
-        "The GS component build currently requires macOS ARM64"
-    );
+    build_for_backend(ctx, archive, Backend::Wgpu, cancel)
+}
+
+pub fn build_for_backend(
+    ctx: &ContextPaths,
+    archive: &Path,
+    backend: Backend,
+    cancel: &AtomicBool,
+) -> Result<Build> {
+    backend.require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
     let prepared = gs_source::prepare(ctx, archive, cancel)?;
-    let resources = gs_wgpu::prepare_resources(ctx, &prepared.source)?;
+    let (resources, metal_files) = if backend == Backend::Metal {
+        gs_metal::prepare(ctx)?
+    } else {
+        (
+            gs_wgpu::prepare_resources(ctx, &prepared.source)?,
+            BTreeMap::new(),
+        )
+    };
     let pins: Pins = toml::from_str(include_str!("../../../third_party/pins.toml"))?;
-    let expected = pins
-        .artifact
-        .iter()
-        .find(|p| p.name == "wgpu-native-macos-aarch64")
-        .and_then(|p| p.component_files.as_ref())
-        .context("Missing wgpu component pins")?;
+    let expected = if backend == Backend::Wgpu {
+        pins.artifact
+            .iter()
+            .find(|p| p.name == "wgpu-native-macos-aarch64")
+            .and_then(|p| p.component_files.as_ref())
+            .context("Missing wgpu component pins")?
+            .clone()
+    } else {
+        BTreeMap::new()
+    };
     let wgpu = ctx.project.join(".tools/wgpu-native");
-    for (name, hash) in expected {
+    for (name, hash) in &expected {
         ensure!(
             sha256(&wgpu.join(name))? == *hash,
             "wgpu component file differs from its pin: {name}"
@@ -112,6 +134,8 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         "GSDeviceWGPU.cpp",
         "AotSession.cpp",
         "AotSession.h",
+        "MetalDevice.h",
+        "MetalDevice.mm",
         "GSDeviceWGPU.h",
         "GSDeviceWGPUDisplay.cpp",
         "GSDeviceWGPUEmbedded.cpp",
@@ -160,8 +184,12 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
     let identity = serde_json::to_vec(&(
         &prepared.source,
         &pins.build_dependency,
-        expected,
+        &expected,
         &helper_hash,
+        backend,
+        std::env::consts::OS,
+        std::env::consts::ARCH,
+        &metal_files,
     ))?;
     let input_revision = identify::hex(&identify::sha256(&serde_json::to_vec(&inputs)?));
     let revision = identify::hex(&identify::sha256(&identity));
@@ -216,6 +244,7 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
             resources.display()
         ))
         .arg(format!("-DPS2_RELOADED_WGPU_ROOT={}", wgpu.display()));
+    configure.arg(format!("-DPS2_RELOADED_GS_BACKEND={}", backend.name()));
     configure.arg(format!("-DPS2_RELOADED_GS_INPUT_REVISION={input_revision}"));
     configure.arg("-DPS2_RELOADED_GS_AOT_SESSION=ON");
     for package in &pins.build_dependency {
@@ -240,18 +269,32 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
     );
     gs_source::verify_prepared(&prepared.source, cancel)?;
     verify_inputs(ctx, &inputs)?;
+    for (name, hash) in &metal_files {
+        ensure!(
+            sha256(&resources.join(name))? == *hash,
+            "Metal resource changed during build: {name}"
+        );
+    }
     ensure!(
         sha256(&prepared.helpers)? == helper_hash,
         "GS helper source changed during the build"
     );
-    for (name, hash) in expected {
+    for (name, hash) in &expected {
         ensure!(
             sha256(&wgpu.join(name))? == *hash,
             "wgpu component changed during the build"
         );
     }
-    let checks = build.join("adapter/ps2_reloaded_gs_wgpu_checks");
-    let aot_checks = build.join("adapter/ps2_reloaded_gs_aot_checks");
+    let checks = build.join(if backend == Backend::Metal {
+        "adapter/ps2_reloaded_gs_native_checks"
+    } else {
+        "adapter/ps2_reloaded_gs_wgpu_checks"
+    });
+    let aot_checks = if backend == Backend::Metal {
+        checks.clone()
+    } else {
+        build.join("adapter/ps2_reloaded_gs_aot_checks")
+    };
     let targets = build.join("GSComponentTargets.cmake");
     ensure!(
         native_arch(&checks)? == std::env::consts::ARCH,
@@ -269,15 +312,18 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         libraries.insert(path.to_owned(), sha256(Path::new(path))?);
     }
     let mut archives = BTreeMap::new();
-    for name in [
+    let mut archive_names = vec![
         "libps2_reloaded_gs_core.a",
-        "adapter/libps2_reloaded_gs_wgpu.a",
         "adapter/libps2_reloaded_gs_aot.a",
         "fmt/libfmt.a",
         "cpuinfo/libcpuinfo.a",
         "vixl/libvixl.a",
         "lzma/libpcsx2-lzma.a",
-    ] {
+    ];
+    if backend == Backend::Wgpu {
+        archive_names.push("adapter/libps2_reloaded_gs_wgpu.a");
+    }
+    for name in archive_names {
         archives.insert(name, sha256(&build.join(name))?);
     }
     let origin = directory.join("origin.json");
@@ -286,7 +332,8 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         &origin,
         serde_json::to_vec_pretty(&serde_json::json!({
             "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":2,
-        "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"inputs":inputs,"input_revision":input_revision,
+        "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"inputs":inputs,"input_revision":input_revision,
+        "resource_directory":resources,"metal_resource_files":metal_files,
             "developer_packages":pins.build_dependency,"linked_library_sha256":libraries,
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
@@ -299,12 +346,14 @@ pub fn build(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<
         }))?,
     )?;
     Ok(Build {
+        backend,
         source: prepared.source,
         directory,
         checks,
         aot_checks,
         targets,
         log,
+        resources,
     })
 }
 
