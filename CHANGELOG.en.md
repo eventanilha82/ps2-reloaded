@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **VIF continuation oracle:** 80 streams/160 register, ROW and VU-memory
+  observations with expectations from both original EE modes. Aborted-reset
+  diagnostic kept separate; product decoder and behaviour preserved.
+
 - **GS/Metal telemetry (C50):** completed-command time from the original API,
   explicit capability and SDL handoff. No new per-frame GPU waits;
   counter independent of snapshots and whole-chip utilization.

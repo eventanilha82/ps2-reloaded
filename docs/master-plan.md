@@ -42,6 +42,9 @@ permanece experimental, com condição de retirada documentada na
   pontos, todas as lanes e controle negativo. Primeiras observações TIMER0
   de GoW I preservam estados/intervalos distintos; o aceite global segue aberto.
   [Método e limites](evidence/ee-pc-alignment.json).
+- [x] Continuação VIF V4_32: 80 streams/160 observações de registradores,
+  ROW e memória VU contra ambos os modos EE originais. Reset abortado conserva
+  diagnóstico separado; visibilidade física/timing abertos. [Escopo](evidence/vif-stream.json).
 - [x] Cadência estável de seis modos CRT e prazos sem atraso acumulado;
   30 execuções AOT e dois ciclos de estado. [C48](evidence/video-timing.json).
 - [x] Segunda Hydra de GoW I e transição submersa revalidadas no C47 e na
@@ -58,7 +61,7 @@ permanece experimental, com condição de retirada documentada na
   animação, timing e AV sync dos dois jogos com referência independente.
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
-- [ ] Ampliar VIF sem máscara e execução parcial além da leitura NUM,
+- [ ] Ampliar VIF sem máscara e execução parcial além do subconjunto V4_32,
   formatos/ciclos, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade

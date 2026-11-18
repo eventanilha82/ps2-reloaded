@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "kind": "VIF normal-DMA continuation oracle and isolated aborted-reset reference history; no product runtime change",
+  "base_commit": "08250993ca21f40a2bfeca12f317f81a930dc6b7",
+  "source_sha256": {
+    "tests/vif_stream_fixture.py": "d89cfc50393a99fa8df04fd67bf09217f456ccfaaf8024640c2c15dfe606b473",
+    "tests/fixtures/vif-stream-reference.json": "5ceacfe800577bc55614908364a05182f4ec08c629b37c49125fa749419bd674",
+    "tests/test_ee_fixture.py": "473cfb29b432a850feb5b281d439ece936623144458a7e902aeaf72275849c7e",
+    "scripts/ee_reference_smoke.py": "b078765a0b2c9a75249b7c60d768e197d370ae570aaafb099c5b9f30e91e12a7",
+    "scripts/check.sh": "eacf762a7cb9b6cac19e27ffb234c122cf3c5bb6b6f5fde5587a0d1d10dfff4b"
+  },
+  "method": {
+    "fixture": "Own 87-word EE DMA transport, with one instruction reading a per-case reset selector from an unused descriptor word. Existing common fixture generator remains unchanged.",
+    "streams": 80,
+    "observation_points": 160,
+    "observed_values_per_point": 24,
+    "observed_data_bytes": 15360,
+    "entire_mailbox_with_headers_and_guards_bytes": 46144,
+    "units": [
+      "VIF0",
+      "VIF1"
+    ],
+    "format": "V4_32",
+    "modes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "masks": "Unmasked and masked data/ROW/COL/preserve selectors",
+    "cycle": "CL=WL=4",
+    "prefix_qwords": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "reads": [
+      "pre-stage VPS",
+      "post-stage VPS",
+      "NUM",
+      "CODE",
+      "ROW0..3",
+      "first sixteen VU data words"
+    ],
+    "protocol": "Each begin-stage resets VIF, initializes the own VU target and sends a command plus payload prefix. Continuation clears an unrelated VU word, does not reset VIF, sends the remaining payload and FLUSHE/NOP padding, then repeats the same reads. Every stream completes before the next reset.",
+    "expected_data": "Verbatim observations frozen from the original core in two EE modes, not computed by an unpack model.",
+    "source_runtime_changed": false,
+    "existing_VIF_oracles_changed": false,
+    "physical_console_reference": false
+  },
+  "independent_reference": {
+    "core": "PCSX2 2.8.2",
+    "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "platform": "x86_64/Rosetta, SW GS, null audio, MTVU off, isolated profiles/cards disabled",
+    "captures": [
+      {
+        "private_file": ".work/m5-vif-stream/2026-11-18/stream/reference-recompiler-01/result.json",
+        "sha256": "534859bfea21203b87c3f9b34978a343ac1ccc1b968e7905a9ed66018bf91d68"
+      },
+      {
+        "private_file": ".work/m5-vif-stream/2026-11-18/stream/reference-interpreter-01/result.json",
+        "sha256": "656dc74c628d604ddc5a1db87f3f8a99fa8e589ffd4083b4eb8284774337e311"
+      }
+    ],
+    "EE_modes_equal": true,
+    "entire_mailbox_sha256": "d0364820c82685f030fea06e118a24e88f8b598c6abd8a8563ef85841090b2e4",
+    "qualified_scope": "No VU memory or ROW changes observed until the complete payload in these buffered software-core paths; final contents and registers match the native AOT."
+  },
+  "native": {
+    "initial_component_run": {
+      "private_file": ".work/m5-vif-stream/2026-11-18/stream/native-01/result.json",
+      "sha256": "76ed39b085de68f0d36ee7f267507501a83ddb7f83124b998f43c32c26f600d1"
+    },
+    "comparison": {
+      "private_file": ".work/m5-vif-stream/2026-11-18/stream/comparison.json",
+      "sha256": "0c465a4d61dc078d4b6d27e2c8d7f598265ac311fda86280973386494fe6d51f"
+    },
+    "public_command": "python3 scripts/ee_reference_smoke.py --suite vif-stream",
+    "public_gate": {
+      "private_file": ".work/ee-differential/1795011161329509000/result.json",
+      "sha256": "5ce665f1439961496e0b3daa57ce43a1d564d991fe954762bd90315d946e2c8b"
+    },
+    "public_gate_process": {
+      "private_file": ".work/m5-vif-stream/2026-11-18/smoke-01/result.json",
+      "sha256": "90c440bd7eb7bd50c62c7b9de6d538e5a610b1d897e8cfb2c9d856897f8d11ad"
+    },
+    "strict_mailbox_equal": true,
+    "normal_frame_cap": true,
+    "CPU_fallback_or_missing_translation": false,
+    "GUI": false,
+    "real_audio": false,
+    "game_acceptance": false
+  },
+  "negative_control": {
+    "result": {
+      "private_file": ".work/m5-vif-stream/2026-11-18/negative-01/result.json",
+      "sha256": "331218e6bf26706f0a4701a1b9395a6f65c0ef41dce3c767ac0bc22e3f22cd88"
+    },
+    "same_binary_and_instruction_bytes": true,
+    "changed_input_bits": 1,
+    "changed_output_bytes": 1,
+    "comparison_detected": true,
+    "remaining_mailbox_bytes_identical": true
+  },
+  "aborted_reset_diagnostic": {
+    "fixture_mode": "fixture(history=True)",
+    "results": [
+      {
+        "private_file": ".work/m5-vif-stream/2026-11-18/history/reference-recompiler-01/result.json",
+        "sha256": "985065bb90626136ec58b8f62bcdc156ba828808dea15a6731ef704c1a081478"
+      },
+      {
+        "private_file": ".work/m5-vif-stream/2026-11-18/history/reference-interpreter-01/result.json",
+        "sha256": "3ea34ba9afe8b9e425150111fb792e1f5997f5e7d9eb972b8b0d6bda784008b2"
+      },
+      {
+        "private_file": ".work/m5-vif-stream/2026-11-18/history/native-01/result.json",
+        "sha256": "2916c9634ca428d629ccbec7b38e9dba00ef4ff1394c04f9545ae88f26bad236"
+      }
+    ],
+    "comparison": {
+      "private_file": ".work/m5-vif-stream/2026-11-18/history/comparison.json",
+      "sha256": "3352b11a45415b4c0f4ef24efa95b862a6c636fb1c90eb8ef0eba6eb841bfe4f"
+    },
+    "original_EE_modes_equal": true,
+    "native_equals_reference": false,
+    "differing_points": 2,
+    "differing_words": 32,
+    "observed": "After resetting a partially supplied UNPACK, the original core emits the prior three payload qwords followed by one new qword; native emits all four new qwords. The following complete command agrees in both paths.",
+    "intervention": {
+      "private_file": ".work/m5-vif-stream/2026-11-18/intervention.json",
+      "sha256": "8741f128c4231e156b3d2887fef60dc7c39e780e00edc848c97a9e1ec5c4e6a5"
+    },
+    "intervention_captures": [
+      {
+        "private_file": ".work/m5-vif-stream/2026-11-18/history-variant/reference-recompiler-01/result.json",
+        "sha256": "5052698873592970cc8256025bedbc392ebbad218e267dee267d935515ffb774"
+      },
+      {
+        "private_file": ".work/m5-vif-stream/2026-11-18/history-variant/reference-interpreter-01/result.json",
+        "sha256": "a4330826bb10d96e6d875a48c755d79c0f55e34f907be519a31bb4431fbe4de3"
+      },
+      {
+        "private_file": ".work/m5-vif-stream/2026-11-18/history-variant/native-01/result.json",
+        "sha256": "d1572365424423b71a48cabccdc188e55ed0116801b295bb1c3a124c258474c6"
+      }
+    ],
+    "same_instruction_bytes_and_binaries": true,
+    "aborted_input_bits_changed": 2,
+    "reference_output_bytes_changed": 2,
+    "only_first_VU_word_after_each_aborted_reset_changed": true,
+    "native_entire_mailbox_unchanged": true,
+    "source_analysis_inference": "The intervention identifies retained aborted payload in the software reference. In the pinned source, FBRST clears vifStruct but partial payload storage lives in nVifStruct; this separate buffer explains the observed history. The internal buffer was not directly instrumented.",
+    "sources": [
+      "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif.cpp",
+      "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Unpack.cpp"
+    ],
+    "qualified_as_expected_console_behavior": false,
+    "runtime_or_original_core_modified": false,
+    "differences_normalized_or_deleted": false
+  },
+  "limits": [
+    "No physical-console execution; buffered partial-memory behavior is characterized against the pinned software core, not accepted as cycle-accurate PS2 visibility.",
+    "Aborted-reset behavior remains a strict original-core/native mismatch and is excluded from the continuation oracle. It is retained separately, without changing either implementation.",
+    "Only V4_32 with CL=WL=4 and four output vectors; other formats/cycles, unmasked filling, DMA chain/IRQ, concurrent EE/VU and timing remain open.",
+    "Mailbox equality does not imply entire RAM/EE/FPU state, gameplay, campaign, real-audio AV sync, GPU/window or platform acceptance.",
+    "No game, guest arithmetic, VIF product code, clocks, ABI or save-state layout changed. Existing cards and selected native/normal artifacts are preserved."
+  ],
+  "project_checks": {
+    "command": "scripts/check.sh",
+    "result": {
+      "private_file": ".work/m5-vif-stream/2026-11-18/check-02/result.json",
+      "sha256": "46cbf89c45266f06a869bb55c791bc6bdb498c969754490ffc695b30e3114237"
+    },
+    "Rust_tests": 35,
+    "Python_tests": 67,
+    "fmt_and_clippy_passed": true
+  },
+  "protected_cards_unchanged": [
+    {
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+    },
+    {
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840"
+    }
+  ]
+}

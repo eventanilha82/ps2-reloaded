@@ -162,6 +162,11 @@ anteriores e 156 controles próprios. Boots GS/Metal de 600 frames em 2×
 passam nos dois jogos; efeitos em gameplay, visibilidade parcial de memória
 VU e timing continuam abertos. [Escopo](evidence/vif-partial-num.json).
 
+A continuação V4_32 acrescenta 160 observações de registradores/ROW/memória,
+iguais em 46.144 bytes com os dois modos EE originais. O histórico do oráculo
+sob reset abortado permanece separado; esse gate não altera o runtime nem
+homologa visibilidade física, timing ou gameplay. [Escopo](evidence/vif-stream.json).
+
 O gate CLIP acrescenta 28 leituras VU0 publicadas e projeções VU1 nos caminhos
 AOT/rápido/exato. Os 9.280 bytes coincidem, com controles de registro e
 seleção. FCGET observa 12 bits; esse resultado não homologa estados, timing

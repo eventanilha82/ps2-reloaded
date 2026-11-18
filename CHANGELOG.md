@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Oráculo de continuação VIF:** 80 streams/160 observações de registradores,
+  ROW e memória VU, com expectativas de ambos os modos EE originais. Diagnóstico
+  de reset abortado separado; decoder e comportamento do produto preservados.
+
 - **Telemetria GS/Metal (C50):** tempo de comandos concluídos pela API original,
   com capacidade explícita e handoff SDL. Sem novas esperas GPU por frame;
   contador separado de snapshots e da utilização total do chip.

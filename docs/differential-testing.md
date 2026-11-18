@@ -380,9 +380,9 @@ O gate anterior mantém seus 570 casos; os controles próprios passam de 84
 para 156, incluindo snapshots com um a três qwords de payload já recebidos.
 ASan/UBSan instrumentam VIF e a fixture; concorrência real não é exercitada.
 
-O oráculo qualificado observa registradores. Probes combinados preservam
-diferenças não resolvidas de memória VU nas fronteiras de comando/reset;
-essas leituras não foram normalizadas nem homologadas. Outros formatos e
+O oráculo C49 observa registradores. A caracterização de memória/ROW e do
+histórico sob reset está no [gate de continuação](#continuação-de-unpack-por-dma).
+As diferenças antigas permanecem preservadas; não foram normalizadas. Outros formatos e
 ciclos, visibilidade de escritas parciais, DMA chain/IRQ e timing continuam
 abertos. Boots finitos dos dois jogos não certificam gameplay ou AV sync.
 [Oráculo](../tests/fixtures/vif-partial-reference.json) ·
@@ -524,3 +524,29 @@ hsync/blanking completos, mudanças diretas de registradores GS, AV sync e
 estados/timing dos jogos exigem outros gates.
 [Oráculo fixado](../tests/fixtures/video-timing-reference.json) ·
 [Resultados e limites](evidence/video-timing.json).
+
+## Continuação de UNPACK por DMA
+
+O oráculo mantém o mesmo comando entre prefixo e continuação: dois VIFs,
+quatro modos, máscara com seletores data/ROW/COL/preservação e prefixos de
+zero a quatro qwords. O próximo cenário começa após completar o anterior.
+São 80 streams e 160 observações de VPS/NUM/CODE, ROW e 16 palavras de memória
+VU. Os 46.144 bytes, incluindo canários, coincidem no AOT e nos dois modos
+EE do núcleo original. Não há mudança no decoder do produto.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-stream
+
+Nesses caminhos de software, memória VU/ROW só mudam com o payload completo.
+Isso não estabelece quando as escritas ficam visíveis no console físico.
+O controle negativo altera um bit de payload próprio: o mesmo binário/instruções
+produz uma diferença detectada, preservando os demais bytes observados.
+
+O diagnóstico separado aborta UNPACK por reset. A referência reutiliza três
+qwords anteriores na transferência seguinte; o AOT conserva os dados novos.
+Uma intervenção no fragmento abortado altera somente a palavra correspondente
+na referência. A fonte mantém o buffer parcial fora da estrutura limpa pelo
+reset, o que explica esse histórico como inferência apoiada pelo experimento.
+O comportamento físico de reset continua aberto, e ambos os códigos permanecem
+intactos. Demais formatos/ciclos, chain/IRQ, concorrência e timing mantêm gates
+próprios. [Expectativas](../tests/fixtures/vif-stream-reference.json) ·
+[Resultados, diagnóstico e limites](evidence/vif-stream.json).

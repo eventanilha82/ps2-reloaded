@@ -16,6 +16,7 @@ from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
 from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox as vif_partial_expected_mailbox
+from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox as vif_stream_expected_mailbox
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,6 +154,58 @@ class EeReferenceTests(unittest.TestCase):
         for case in layout["cases"]:
             end = case["offset"] + case["bytes_written"]
             self.assertEqual(raw[end:case["offset"] + 288], bytes([0xA5]) * (288 - case["bytes_written"]))
+
+    def test_vif_stream_independent_identity_and_canaries(self):
+        elf, layout = vif_stream_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-stream-reference.json").read_text())
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), frozen["layout_canonical_sha256"])
+        raw = vif_stream_expected_mailbox(frozen, layout)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), 46144)
+        self.assertEqual(len(layout["cases"]), 160)
+        self.assertTrue(frozen["provenance"]["EE_modes_equal"])
+        self.assertFalse(frozen["provenance"]["physical_console_run"])
+        self.assertFalse(frozen["provenance"]["numeric_model_used_for_expectations"])
+        for name, key in [("vif_stream_fixture.py", "fixture_generator_sha256"),
+                          ("dma_fixture.py", "transport_generator_sha256")]:
+            self.assertEqual(hashlib.sha256((ROOT / "tests" / name).read_bytes()).hexdigest(), frozen[key])
+        for case in layout["cases"]:
+            end = case["offset"] + case["bytes_written"]
+            self.assertEqual(raw[end:case["offset"] + 288], b"\xA5" * (288 - case["bytes_written"]))
+
+    def test_vif_stream_observes_both_sides_of_the_same_command(self):
+        elf, layout = vif_stream_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-stream-reference.json").read_text())
+        raw = vif_stream_expected_mailbox(frozen, layout)
+        for index, case in enumerate(layout["cases"]):
+            selector = struct.unpack_from("<I", elf, 0x100 + 0x104000 - layout["entry"] + index * 64 + 52)[0]
+            self.assertEqual(selector, 1 if case["stage"] == "begin" else 0)
+            values = struct.unpack_from("<24I", raw, case["offset"])
+            if case["stage"] == "begin" and case["prefix"] < 4:
+                self.assertEqual(values[2], 4 - case["prefix"])
+                self.assertEqual(values[4:8], (0x1000, 0x2000, 0x3000, 0x4000))
+                self.assertEqual(values[8:], (0xDEADC0DE,) * 16)
+            else:
+                self.assertEqual(values[2:4], (0, 0))
+                self.assertNotEqual(values[8:], (0xDEADC0DE,) * 16)
+
+    def test_vif_stream_refuses_mixed_or_incomplete_oracles(self):
+        _, layout = vif_stream_fixture()
+        for damage in ("count", "name", "length", "empty"):
+            frozen = json.loads((ROOT / "tests/fixtures/vif-stream-reference.json").read_text())
+            if damage == "count": frozen["observations"].pop()
+            elif damage == "name": frozen["observations"][0][0] = "different-observation"
+            elif damage == "length": frozen["observations"][0].pop()
+            else: frozen["observations"][0] = []
+            with self.subTest(damage=damage), self.assertRaises(ValueError):
+                vif_stream_expected_mailbox(frozen, layout)
+        frozen = json.loads((ROOT / "tests/fixtures/vif-stream-reference.json").read_text())
+        elf, history = vif_stream_fixture(True)
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["diagnostic_history_elf_sha256"])
+        with self.assertRaises(ValueError):
+            vif_stream_expected_mailbox(frozen, history)
 
     def test_vu_clip_frozen_inputs_observations_and_guards(self):
         elf, layout = vu_clip_fixture()

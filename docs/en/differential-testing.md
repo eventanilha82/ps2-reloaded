@@ -378,9 +378,9 @@ The previous gate retains all 570 cases. Own controls increase from 84 to
 156, including snapshots with one through three buffered payload qwords.
 ASan/UBSan instrument VIF and the fixture; real concurrency is not exercised.
 
-The qualified oracle observes registers. Combined probes retain unresolved
-VU-memory differences at command/reset boundaries; those reads were neither
-normalized nor accepted. Other formats/cycles, partial write visibility,
+The C49 oracle observes registers. Memory/ROW and reset-history characterization
+is covered by the [continuation gate](#unpack-continuation-over-dma). Earlier
+differences remain preserved, without normalization. Other formats/cycles, partial write visibility,
 DMA chains/IRQs and timing remain open. Finite boots of both games do not
 certify gameplay or AV sync.
 [Oracle](../../tests/fixtures/vif-partial-reference.json) ·
@@ -522,3 +522,29 @@ hsync/blanking, direct GS register changes, AV sync and game states/timing
 require separate gates.
 [Frozen oracle](../../tests/fixtures/video-timing-reference.json) ·
 [Results and limits](../evidence/video-timing.json).
+
+## UNPACK continuation over DMA
+
+The oracle keeps the same command across prefix and continuation: both VIFs,
+four modes, data/ROW/COL/preserve mask selectors and zero through four payload
+qwords. Each stream completes before the next scenario. There are 80 streams
+and 160 observations of VPS/NUM/CODE, ROW and sixteen VU memory words. All
+46,144 bytes, including guards, match AOT and both original-core EE modes.
+The product decoder is unchanged.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-stream
+
+These software paths update VU memory/ROW only after the complete payload.
+This does not establish physical-console write visibility. Changing one bit
+in the own payload produces a detected difference with the same native binary
+and instructions, retaining every other observed byte.
+
+A separate diagnostic aborts UNPACK by reset. The reference reuses three prior
+qwords in the next transfer; AOT retains the new data. An intervention in the
+aborted fragment changes only the corresponding reference word. Pinned source
+keeps the partial buffer outside the reset-cleared structure; this explains
+the history as an experiment-supported inference. Physical reset behaviour
+stays open and both implementations remain intact. Other formats/cycles,
+chains/IRQs, concurrency and timing retain separate gates.
+[Expectations](../../tests/fixtures/vif-stream-reference.json) ·
+[Results, diagnostic and limits](../evidence/vif-stream.json).
