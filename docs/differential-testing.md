@@ -301,6 +301,32 @@ registra 31.189.204 UNPACK sem transferências de preenchimento, com 57 imagens
 e comandos GS preservados. Isso delimita o caminho exercitado; a precisão de
 dados brutos de preenchimento permanece aberta.
 
+## NUM durante UNPACK parcial
+
+C49 corrige a leitura do contador enquanto o decoder aguarda o restante do
+payload. O cálculo usa os bits já recebidos e os campos de formato/CL/WL;
+conserva o buffering, a execução completa e o formato dos snapshots.
+
+A fixture própria lê STAT/VPS, NUM e CODE após DMA normal. O núcleo original
+PCSX2 2.8.2, em ambos os modos EE, produziu os mesmos 23.104 bytes. O oráculo
+fixa 80 casos V4_32, dois VIFs, quatro modos, máscara ligada/desligada e cinco
+prefixos. AOT anterior: 48 leituras NUM divergentes; C49: zero. Expectativas
+vêm da execução independente, sem modelo numérico do projeto.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-partial
+
+O gate anterior mantém seus 570 casos; os controles próprios passam de 84
+para 156, incluindo snapshots com um a três qwords de payload já recebidos.
+ASan/UBSan instrumentam VIF e a fixture; concorrência real não é exercitada.
+
+O oráculo qualificado observa registradores. Probes combinados preservam
+diferenças não resolvidas de memória VU nas fronteiras de comando/reset;
+essas leituras não foram normalizadas nem homologadas. Outros formatos e
+ciclos, visibilidade de escritas parciais, DMA chain/IRQ e timing continuam
+abertos. Boots finitos dos dois jogos não certificam gameplay ou AV sync.
+[Oráculo](../tests/fixtures/vif-partial-reference.json) ·
+[Resultados e limites](evidence/vif-partial-num.json).
+
 ## Consistência dos checkpoints
 
 Antes de usar snapshots na comparação, confronte uma execução contínua com

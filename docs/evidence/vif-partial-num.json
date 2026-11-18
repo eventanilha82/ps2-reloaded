@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "contribution": "C49",
+  "kind": "Partial UNPACK NUM readback in the common VIF decoder",
+  "runtime": "PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b",
+  "mechanism": {
+    "defect": "Pending UNPACK exposed the original NUM even after payload qwords had arrived.",
+    "change": "Derive remaining vectors from the buffered payload bit count and existing format/CL/WL fields; preserve VIF0 raw-zero encoding. Complete-command execution, buffering and final writes stay in the existing decoder.",
+    "no_game_specific_rules": true,
+    "state_layout_changed": false,
+    "AOT_ABI_changed": false,
+    "clock_or_game_code_changes": false,
+    "qualified_scope": "V4_32, VIF0/VIF1, modes 0-3, masked/unmasked, CL=WL=4, zero through four received payload qwords; STAT VPS, NUM and CODE only."
+  },
+  "source": {
+    "recipe": "patches/ps2-web-recomp-vif.toml",
+    "recipe_sha256": "351e05c5af859a99e2f4e67b2d8d27712f2a6130e0fa78d52c79f4f03ac9bfd9",
+    "unchanged_upstream_sha256": "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6",
+    "before_C49_staged_sha256": "cf905117947f9c887d7283503f2f4ebd042271cfefacb9175c7e5c5471bd7b35",
+    "after_C49_staged_sha256": "97053b1977d27c8d4dfdf5b4b7eca7e31340b3bb0e8b1a72d5fa3b5cfb2325d5"
+  },
+  "independent_reference": {
+    "oracle": "tests/fixtures/vif-partial-reference.json",
+    "oracle_sha256": "fee4c7d5a66c923e2497ea956c5d97ae985009d0ca61d0afbc1c270d131d7c01",
+    "original_EE_modes": [
+      "recompiler",
+      "interpreter"
+    ],
+    "complete_mailboxes_equal": true,
+    "mailbox_bytes": 23104,
+    "selected_observation_bytes": 1280,
+    "own_program_and_guards": true,
+    "numeric_model_for_expectations": false,
+    "physical_console_run": false
+  },
+  "before": {
+    "cases": 80,
+    "differing_cases": 48,
+    "differing_values": 48,
+    "scope": "Only NUM differs in the qualified register oracle.",
+    "comparison": {
+      "private_file": ".work/m5-vif-partial/2026-11-18/v3/comparison.json",
+      "sha256": "1b3555e42ad8dbffd8d3e27ab1aeab98e129cd3ab03b0dfd205504a57a234813"
+    },
+    "native_result": {
+      "private_file": ".work/m5-vif-partial/2026-11-18/v3/native-before-01/result.json",
+      "sha256": "6aa38e601cb7136c3f5088126aa022a328c23feb5bf2bc99037b70d95f4387b4"
+    },
+    "data_only_ELF_variant": "Compiled instruction/header bytes and image length checked against the earlier own build; direct component run, receipt unmodified."
+  },
+  "after": {
+    "cases": 80,
+    "differing_cases": 0,
+    "mailbox_bytes": 23104,
+    "all_mailbox_bytes_equal": true,
+    "runner_sha256": "0672bad3e5124c1fb9139ee426c6e3152e5358b959f3fd8d37fc92aea3ce50cf",
+    "mailbox_sha256": "dbf93e9dca0edd3ee217a4700393ad37c2938ce5e39d198a38430ee475fd20a9",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "result": {
+      "private_file": ".work/ee-differential/1794999462774789000/result.json",
+      "sha256": "43b07d9cc6cdb4a6578ae0fccea46cd03a6fa772748a76904049a61d2a1531b7"
+    }
+  },
+  "regressions": {
+    "published_VIF_cases": 570,
+    "published_gate_bytes": 164224,
+    "all_mailbox_bytes_equal": true,
+    "own_state_role_and_packed_controls": 156,
+    "own_control_failures": 0,
+    "partial_payload_snapshot_prefixes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "instrumentation": "ASan/UBSan on VIF and own harness; other runtime objects linked normally.",
+    "scope": "Published observations and own consistency controls are distinct; no real thread scheduling.",
+    "result": {
+      "private_file": ".work/ee-differential/1794999580839735000/result.json",
+      "sha256": "725f7e080c617e11ceef3edc2e2d4252af2dae145e830ffc832bbc3fdfc36dbe"
+    }
+  },
+  "game_boots": [
+    {
+      "game": "gow2",
+      "frames": 600,
+      "scale": 2,
+      "backend": "source-built native GS/Metal",
+      "runner_sha256": "e2415ad39246f1c393efd58039f6710b2c8bb0393614d85790dcee93a1c3255e",
+      "AOT_sha256": "e8e1c31d8ed73540865b688ea36d4ec0d59f7063c4362babf63427ec3357b26b",
+      "origin": {
+        "private_file": ".work/m5-div-model/2026-11-17/gow2/state/native-gs/artifacts/7e957b5fc92c6e7e0ec199485d9bb9f2611cbee0894775a2241c5a0fc81763a8/origin.json",
+        "sha256": "7e957b5fc92c6e7e0ec199485d9bb9f2611cbee0894775a2241c5a0fc81763a8"
+      },
+      "run_log": {
+        "private_file": ".work/m5-div-model/2026-11-17/gow2/state/logs/gow2-1794999870861918000.log",
+        "sha256": "ff6c1e50ba230efa214658652d07469f212b0c54900fb7704e2900a77222ed44"
+      },
+      "current_inputs_and_library_bundle_verified": true,
+      "Homebrew_and_GS_cache_denied": true,
+      "normal_receipt_and_private_card_unchanged": true,
+      "terminal": [
+        "[gpu] internal scale: requested=2 effective=2 backend=GS/metal",
+        "[ee] stopped after 600 frames, 2955006367 cycles: frame limit reached",
+        "[host-lifecycle] GS and surface destroyed on owner",
+        "EXPLICIT_STOP: AOT GS/metal returned result=0"
+      ]
+    },
+    {
+      "game": "gow1",
+      "frames": 600,
+      "scale": 2,
+      "backend": "source-built native GS/Metal",
+      "runner_sha256": "438ac2a9825d5c003e19adf19542910cc0750fb5f93c9e5eb54dde7c6498507c",
+      "AOT_sha256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+      "origin": {
+        "private_file": ".work/m5-div-model/2026-11-17/gow1/state/native-gs/artifacts/c99cdd425dacd75456f40feb5cd0d374d70e7904c3ab7f5d5636c9a992fba59b/origin.json",
+        "sha256": "c99cdd425dacd75456f40feb5cd0d374d70e7904c3ab7f5d5636c9a992fba59b"
+      },
+      "run_log": {
+        "private_file": ".work/m5-div-model/2026-11-17/gow1/state/logs/gow1-1794999909504267000.log",
+        "sha256": "b9146a52874da2e051d1485041992388c57a17640fd0ed90b6f4bc23092d457f"
+      },
+      "current_inputs_and_library_bundle_verified": true,
+      "Homebrew_and_GS_cache_denied": true,
+      "normal_receipt_and_private_card_unchanged": true,
+      "terminal": [
+        "[gpu] internal scale: requested=2 effective=2 backend=GS/metal",
+        "[ee] stopped after 600 frames, 2955006363 cycles: frame limit reached",
+        "[host-lifecycle] GS and surface destroyed on owner",
+        "EXPLICIT_STOP: AOT GS/metal returned result=0"
+      ]
+    }
+  ],
+  "validation": {
+    "command": "scripts/check.sh",
+    "rust_tests": 33,
+    "python_tests": 51,
+    "fmt_and_clippy": true,
+    "result": {
+      "private_file": ".work/m5-vif-partial/2026-11-18/project-check-02-result.json",
+      "sha256": "31e73973c8007b6535e936c32c7594ecf2f112b340c54a9692029f09b2e39c73"
+    },
+    "native_suites_run": [
+      "vif-partial",
+      "vif"
+    ],
+    "full_check_native_run": false,
+    "release_CLI_rebuilt": true,
+    "release_CLI_sha256": "072b73a438e26cca08c03d1760c1f0edf182555df7f3795477a896597160d8ed",
+    "SDK_conformance_comparison": {
+      "private_file": ".work/m5-vif-partial/2026-11-18/sdk-conformance/result.json",
+      "sha256": "bb3e8c01996ab9d46f693157beb70ca3a25d7817176f8557afc4c62411ae5c55",
+      "new_errors": 0,
+      "generic_template_conformance_accepted": false,
+      "baseline_and_candidate_output_identical": true,
+      "scope": "Public-source copies only. Native CLI phase per root AGENTS; generic Win32/Wine/GUI and release-template findings remain recorded. No waivers added."
+    },
+    "repository_check": {
+      "source_evidence_files": 361,
+      "PT_EN_links_and_fixture_hashes": true
+    }
+  },
+  "preservation": {
+    "protected_cards": [
+      {
+        "game": "gow1",
+        "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "unchanged": true
+      },
+      {
+        "game": "gow2",
+        "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "unchanged": true
+      },
+      {
+        "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+        "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+        "role": "Original two-slot reference interchange baseline",
+        "unchanged": true
+      }
+    ],
+    "normal_cards_promoted_or_replaced": false,
+    "upstream_checkout_modified": false,
+    "raw_game_artifacts_published": false
+  },
+  "excluded_attempts": [
+    {
+      "kind": "Combined register/VU-memory exploratory probes",
+      "qualified_as_register_oracle": false,
+      "comparison": {
+        "private_file": ".work/m5-vif-partial/2026-11-18/v2/comparison.json",
+        "sha256": "3e1b5bfbbf5c588fc428c2819e0c7cf3c15e2735011778b8119b9e0761b0f376"
+      },
+      "detail": "64 differing cases/256 values, including 208 non-NUM observations in complete commands after resets. VU-memory behavior at these boundaries is unresolved; the accepted oracle explicitly measures only VIF registers and preserves all raw results."
+    },
+    {
+      "kind": "First normal check failed on a wrongly escaped new-test canary literal",
+      "corrected": true,
+      "result": {
+        "private_file": ".work/m5-vif-partial/2026-11-18/project-check-result.json",
+        "sha256": "6393d18143b19dd9bd0e5f259bd9eb67f02e3945983f6382c4e527233c5ef5d6"
+      }
+    },
+    {
+      "kind": "Debug CLI existing-artifact verification timed out at 60 seconds before any game build/run",
+      "result": {
+        "private_file": ".work/m5-vif-partial/2026-11-18/games-01/timeout-followup.json",
+        "sha256": "3149d581b8c7748465ba422083d44ee6d5568153a676d5488ad56d44f3091916"
+      },
+      "detail": "Original process reaped and receipt/cards preserved; freshly rebuilt optimized release used for games-02 with the same limits."
+    }
+  ],
+  "limits": [
+    "No full partial-consumption, VU-memory visibility, other format/cycle, chain/IRQ, real concurrency, timer or physical-console acceptance.",
+    "The two 600-frame boots establish finite source-built integration only; no gameplay progression, image equality, focused FPS, real audio, AV sync, window-transition or campaign acceptance.",
+    "Snapshot controls cover the VIF serializer with own inputs, not complete/upscaled GS game-state reconstruction.",
+    "The ordinary default backend, current M6 acceptance gates and M7 platform/signing requirements remain unchanged."
+  ]
+}

@@ -35,6 +35,9 @@ permanece experimental, com condição de retirada documentada na
 
 - [x] Conjuntos finitos EE/FPU, VIF e VU com expectativas externas e controles
   separados: [método, fontes e limites](differential-testing.md).
+- [x] Leitura NUM de UNPACK parcial contra o núcleo original: 80 casos,
+  48→0 divergências e restauração de payload parcial em controles próprios.
+  [C49](evidence/vif-partial-num.json).
 - [x] Cadência estável de seis modos CRT e prazos sem atraso acumulado;
   30 execuções AOT e dois ciclos de estado. [C48](evidence/video-timing.json).
 - [x] Segunda Hydra de GoW I e transição submersa revalidadas no C47 e na
@@ -51,7 +54,8 @@ permanece experimental, com condição de retirada documentada na
   animação, timing e AV sync dos dois jogos com referência independente.
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
-- [ ] Ampliar VIF sem máscara, consumo parcial, DMA chain/IRQ e concorrência;
+- [ ] Ampliar VIF sem máscara e execução parcial além da leitura NUM,
+  formatos/ciclos, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade
   além dos três slots de Shipwrecked Vessel. Perfil regional e API OSD

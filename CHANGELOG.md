@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **VIF NUM parcial (C49):** o contador considera o payload já recebido,
+  preservando o decoder e o formato de estados. Oitenta casos contra o núcleo
+  original: 48→0 divergências; gates VIF anteriores e estados parciais preservados.
+
 - **Bibliotecas GS/Metal:** fechamento transitivo fixado, oito dylibs e avisos
   preservados em cópias próprias. Caminhos relativos e assinatura ad hoc
   permitem execução sem Homebrew/cache GS; receipts antigos continuam legíveis.

@@ -1,9 +1,9 @@
-# C46: general VIF transfer semantics, PS2 Web Recomp e026b971 (MIT).
+# C46/C49: general VIF transfers and partial NUM accounting, PS2 Web Recomp e026b971 (MIT).
 # Published ISC ps2autotests data; shared decoder retained, no per-game rule.
 [[files]]
 path = "vif.cpp"
 before_sha256 = "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6"
-after_sha256 = "cf905117947f9c887d7283503f2f4ebd042271cfefacb9175c7e5c5471bd7b35"
+after_sha256 = "97053b1977d27c8d4dfdf5b4b7eca7e31340b3bb0e8b1a72d5fa3b5cfb2325d5"
 [[files.edits]]
 before = '''std::uint32_t unpack_words(std::uint32_t cmd, const Unit &u, std::uint32_t num) {'''
 after = '''std::uint32_t cycle_width(const Unit &u) {
@@ -59,8 +59,16 @@ before = '''        if (start + need > count) break;
 after = '''        if (start + need > count) {
             if (((cmd >> 24) & 0x60u) == 0x60u) {
                 u.code = cmd;
-                u.num = (cmd >> 16) & 0xFFu;
-                if (unit == 1 && !u.num) u.num = 256;
+                const std::uint32_t vn = (cmd >> 26) & 3u, vl = (cmd >> 24) & 3u;
+                const std::uint32_t vector_bits = (vn == 3 && vl == 3)
+                    ? 16u : (vn + 1u) * element_bits(vl);
+                std::uint32_t received = static_cast<std::uint32_t>(
+                    ((count - start) * 32u) / vector_bits);
+                const std::uint32_t cl = u.cycle & 0xFFu, wl = cycle_width(u);
+                if (wl > cl && cl) received += (received / cl) * (wl - cl);
+                const std::uint32_t encoded_num = (cmd >> 16) & 0xFFu;
+                const std::uint32_t total = encoded_num ? encoded_num : 256u;
+                u.num = (total - std::min(total, received)) & (unit ? ~0u : 0xFFu);
                 u.stat = (u.stat & ~3u) | 1u;
             }
             break;

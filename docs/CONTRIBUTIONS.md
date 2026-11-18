@@ -475,3 +475,19 @@ ciclos de snapshot; fase inicial, hardware completo e AV sync dos jogos
 permanecem fora desse aceite.
 [Método](differential-testing.md#cadência-de-vídeo-por-modo-crt) ·
 [Evidência](evidence/video-timing.json).
+
+## C49 — NUM em UNPACK parcial
+
+Destino: runtime PS2 Web Recomp; rascunho, sem envio externo. O contador
+pendente considera os vetores representados pelo payload já recebido,
+preservando a codificação NUM de VIF0, o decoder e os estados existentes.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-partial
+
+Oitenta casos próprios contra ambos os modos EE do núcleo original:
+48→0 diferenças, 23.104 bytes conferidos. O gate VIF anterior mantém 570 casos;
+156 controles próprios verificam modo, estado parcial e despacho de papéis.
+Dois boots GS/Metal de 600 frames passam; impacto em gameplay, visibilidade
+VU e timing exigem validação própria.
+[Método](differential-testing.md#num-durante-unpack-parcial) ·
+[Evidência](evidence/vif-partial-num.json).

@@ -144,6 +144,12 @@ bytes, sem atribuição por campo. Isso não estabelece equivalência completa
 de estado ou aceitação de janela/áudio.
 [Evidência e limites C46](evidence/vif-differential.json).
 
+C49 confere 80 leituras de registradores VIF em UNPACK parcial contra o
+núcleo original e elimina 48 diferenças de NUM, preservando os 570 casos
+anteriores e 156 controles próprios. Boots GS/Metal de 600 frames em 2×
+passam nos dois jogos; efeitos em gameplay, visibilidade parcial de memória
+VU e timing continuam abertos. [Escopo](evidence/vif-partial-num.json).
+
 O gate CLIP acrescenta 28 leituras VU0 publicadas e projeções VU1 nos caminhos
 AOT/rápido/exato. Os 9.280 bytes coincidem, com controles de registro e
 seleção. FCGET observa 12 bits; esse resultado não homologa estados, timing

@@ -34,6 +34,9 @@ with its retirement condition recorded in the
 
 - [x] Finite EE/FPU, VIF and VU sets with external expectations and separate
   controls: [method, sources and limits](differential-testing.md).
+- [x] Partial UNPACK NUM readback against the original core: 80 cases,
+  48→0 differences and own partial-payload restoration controls.
+  [C49](../evidence/vif-partial-num.json).
 - [x] Steady cadence in six CRT modes and deadlines without accumulated
   overshoot; 30 AOT runs and two state cycles. [C48](../evidence/video-timing.json).
 - [x] GoW I second Hydra and submerged transition revalidated in C47 and the
@@ -50,8 +53,9 @@ with its retirement condition recorded in the
   animation, timing and AV sync with independent references.
 - [ ] Extend arithmetic flags/numerical boundaries beyond the covered finite
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
-- [ ] Extend unmasked VIF data, partial consumption, DMA chains/IRQs and
-  concurrency; check CRT phases, hsync/blanking and timers beyond steady cadence.
+- [ ] Extend unmasked VIF data and partial execution beyond NUM readback,
+  formats/cycles, DMA chains/IRQs and concurrency; check CRT phases,
+  hsync/blanking and timers beyond steady cadence.
 - [ ] Extend save points/progression and interoperability combinations
   beyond the three Shipwrecked Vessel slots. A regional profile and complete
   modern OSD API need their own implementation.

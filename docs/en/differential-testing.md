@@ -301,6 +301,32 @@ records 31,189,204 UNPACKs without filling-write transfers, retaining 57 images
 and GS inputs. This delimits the exercised path; raw-data fill accuracy
 remains open.
 
+## NUM during partial UNPACK
+
+C49 corrects counter readback while the decoder waits for the remaining
+payload. Accounting uses received bits and existing format/CL/WL fields;
+buffering, complete-command execution and snapshot layouts are retained.
+
+An own fixture reads STAT/VPS, NUM and CODE after normal DMA. Both EE modes
+of the original PCSX2 2.8.2 core produced the same 23,104 bytes. The oracle
+freezes 80 V4_32 cases: two VIFs, four modes, masked/unmasked and five payload
+prefixes. Prior AOT: 48 differing NUM reads; C49: zero. Expectations come
+from independent execution, without the project's numerical model.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-partial
+
+The previous gate retains all 570 cases. Own controls increase from 84 to
+156, including snapshots with one through three buffered payload qwords.
+ASan/UBSan instrument VIF and the fixture; real concurrency is not exercised.
+
+The qualified oracle observes registers. Combined probes retain unresolved
+VU-memory differences at command/reset boundaries; those reads were neither
+normalized nor accepted. Other formats/cycles, partial write visibility,
+DMA chains/IRQs and timing remain open. Finite boots of both games do not
+certify gameplay or AV sync.
+[Oracle](../../tests/fixtures/vif-partial-reference.json) ·
+[Results and limits](../evidence/vif-partial-num.json).
+
 ## Checkpoint consistency
 
 Before using snapshots in a comparison, check a continuous run against a

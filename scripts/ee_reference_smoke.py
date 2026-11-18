@@ -23,13 +23,14 @@ from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
+from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox as vif_partial_expected_mailbox
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from synthetic import make_iso
 
 GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
-              "vif": vif_fixture, "vu-clip": vu_clip_fixture, "fpu-divunit": fpu_divunit_fixture}
+              "vif": vif_fixture, "vif-partial": vif_partial_fixture, "vu-clip": vu_clip_fixture, "fpu-divunit": fpu_divunit_fixture}
 
 
 def bounded(command, directory, env, name, timeout):
@@ -318,10 +319,11 @@ def main():
     elf, layout = GENERATORS[args.suite]()
     reference = args.suite + "-reference.json"
     frozen = json.loads((ROOT / "tests/fixtures" / reference).read_text())
-    if args.suite in ("vif", "vu-clip", "fpu-divunit"):
+    if args.suite in ("vif", "vif-partial", "vu-clip", "fpu-divunit"):
         canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
         layout_equal = hashlib.sha256(canonical).hexdigest() == frozen["layout_canonical_sha256"]
-        expand = {"vif": vif_expected_mailbox, "vu-clip": vu_clip_expected_mailbox,
+        expand = {"vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
+                  "vu-clip": vu_clip_expected_mailbox,
                   "fpu-divunit": divunit_expected_mailbox}[args.suite]
         expected = expand(frozen, layout)
     else:
@@ -391,11 +393,11 @@ def main():
                  *libraries], work, env, "vif-state-build", 60)
         bounded([str(helper)], work, dict(env, ASAN_OPTIONS="detect_leaks=0"), "vif-state-run", 10)
         control_log = work / "vif-state-run.stderr"
-        if "[vif-state] checks=84 failures=0;" not in control_log.read_text():
+        if "[vif-state] checks=156 failures=0;" not in control_log.read_text():
             raise RuntimeError("VIF state/role controls did not complete")
-        vif_controls = {"checks": 84, "failures": 0, "private_staged_source_verified": True,
+        vif_controls = {"checks": 156, "failures": 0, "private_staged_source_verified": True,
                         "source_sha256": vif_patch["after_sha256"], "log_sha256": hashlib.sha256(control_log.read_bytes()).hexdigest(),
-                        "scope": "Packed mode invariance, pending-state roundtrip and deterministic role dispatch; no real threads/timing or new console observations."}
+                        "scope": "Packed mode invariance, partial-payload state roundtrips and deterministic role dispatch; no real threads/timing or new console observations."}
     cache_story = None
     if args.suite == "fpu-rsqrt":
         receipt, cache_story = rsqrt_cache_story(receipt, project, work, cli, env, layout, expected)

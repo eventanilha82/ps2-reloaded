@@ -15,6 +15,7 @@ from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
+from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox as vif_partial_expected_mailbox
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -131,6 +132,27 @@ class EeReferenceTests(unittest.TestCase):
         for case in layout["cases"]:
             at = case["offset"] + case["bytes_written"]
             self.assertEqual(raw[at:case["offset"] + 288], b"\xA5" * (288 - case["bytes_written"]))
+
+    def test_vif_partial_original_core_identity_and_canaries(self):
+        elf, layout = vif_partial_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-partial-reference.json").read_text())
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), frozen["layout_canonical_sha256"])
+        raw = vif_partial_expected_mailbox(frozen, layout)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), frozen["mailbox_bytes"])
+        self.assertEqual(len(layout["cases"]), 80)
+        self.assertEqual(frozen["provenance"]["kind"], "unmodified-reference-core-run")
+        self.assertTrue(frozen["provenance"]["EE_modes_equal"])
+        self.assertFalse(frozen["provenance"]["physical_console_run"])
+        self.assertFalse(frozen["provenance"]["numeric_model_used_for_expectations"])
+        for name, key in [("vif_partial_fixture.py", "fixture_generator_sha256"),
+                          ("dma_fixture.py", "transport_generator_sha256")]:
+            self.assertEqual(hashlib.sha256((ROOT / "tests" / name).read_bytes()).hexdigest(), frozen[key])
+        for case in layout["cases"]:
+            end = case["offset"] + case["bytes_written"]
+            self.assertEqual(raw[end:case["offset"] + 288], bytes([0xA5]) * (288 - case["bytes_written"]))
 
     def test_vu_clip_frozen_inputs_observations_and_guards(self):
         elf, layout = vu_clip_fixture()

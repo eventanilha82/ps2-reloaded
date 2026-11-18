@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Partial VIF NUM (C49):** the counter accounts for received payload,
+  retaining the decoder and state format. Eighty original-core cases:
+  48→0 differences; prior VIF gates and partial-state controls preserved.
+
 - **GS/Metal libraries:** pinned transitive closure, eight dylibs and notices
   retained in owned copies. Relative paths and ad hoc signing enable execution
   without Homebrew/GS caches; older receipts remain readable.

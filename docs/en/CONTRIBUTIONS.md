@@ -467,3 +467,18 @@ cycles; initial phase, complete hardware and game AV sync remain outside
 this acceptance scope.
 [Method](differential-testing.md#video-cadence-by-crt-mode) ·
 [Evidence](../evidence/video-timing.json).
+
+## C49 — Partial UNPACK NUM
+
+Destination: PS2 Web Recomp runtime; draft, not submitted externally. The
+pending counter accounts for vectors represented by received payload,
+retaining VIF0 NUM encoding, the decoder and existing states.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-partial
+
+Eighty own cases against both original-core EE modes: 48→0 differences,
+23,104 bytes checked. The prior VIF gate retains 570 cases; 156 own controls
+check modes, partial state and role dispatch. Both 600-frame GS/Metal boots
+pass; gameplay impact, VU visibility and timing need separate validation.
+[Method](differential-testing.md#num-during-partial-unpack) ·
+[Evidence](../evidence/vif-partial-num.json).

@@ -79,19 +79,24 @@ void restore(const std::vector<std::uint8_t> &bytes) {
     ps2::vif::state(reader);
 }
 void pending_state() {
-    for (int unit = 0; unit < 2; ++unit) for (bool masked : {false, true}) {
+    for (int unit = 0; unit < 2; ++unit) for (bool masked : {false, true})
+    for (unsigned prefix = 0; prefix < 4; ++prefix) {
         clear(unit);
-        send(unit, setup(3, masked, false)); // Header present, all payload still absent.
+        send(unit, setup(3, masked, false));
+        const auto data = values();
+        if (prefix) send(unit, Words(data.begin(), data.begin() + prefix * 4));
+        const Words remaining(data.begin() + prefix * 4, data.end());
         check((ps2::vif::read(unit, 0) & 3) == 1, "pending UNPACK must expose waiting state");
-        check(ps2::vif::read(unit, 0x60) == 4, "pending NUM must survive snapshot");
+        // Four through one remaining: independently observed original-core NUM values.
+        check(ps2::vif::read(unit, 0x60) == 4 - prefix, "partial NUM must survive snapshot");
         const auto before = snapshot();
-        send(unit, values());
+        send(unit, remaining);
         const auto expected = memory(unit);
         const auto after = snapshot();
         clear(unit);
         restore(before);
         check(snapshot() == before, "VIF pending snapshot roundtrip");
-        send(unit, values());
+        send(unit, remaining);
         check(memory(unit) == expected, "VIF restored pending payload must match continuous output");
         check(snapshot() == after, "VIF complete serialized state after resume");
         check((ps2::vif::read(unit, 0) & 3) == 0 && ps2::vif::read(unit, 0x60) == 0,

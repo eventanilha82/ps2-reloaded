@@ -143,6 +143,12 @@ field attribution. This does not establish entire-state equivalence or
 window/audio acceptance.
 [C46 evidence and limits](../evidence/vif-differential.json).
 
+C49 checks 80 partial UNPACK VIF-register cases against the original core
+and removes 48 NUM differences, retaining the prior 570 cases and 156 own
+controls. Both games pass 600-frame GS/Metal boots at 2×; gameplay effects,
+partial VU-memory visibility and timing remain open.
+[Scope](../evidence/vif-partial-num.json).
+
 The CLIP gate adds 28 published VU0 reads and VU1 AOT/fast/exact projections.
 All 9,280 bytes match, with registration/selection controls. FCGET observes
 12 bits; this does not accept complete states, timing or games.
