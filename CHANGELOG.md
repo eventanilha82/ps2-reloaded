@@ -7,6 +7,8 @@
 - **Verificação de instalação:** `--verify-installed` confere o payload
   declarado após o bootstrap, sem percorrer builds/saves. O modo de extração
   intacta continua estrito; metadados e diretórios ligados são recusados.
+  Atualização manual no mesmo caminho qualificada com cards/configuração/AOT
+  preservados e replays dos dois GoWs no pacote corrigido.
 
 - **Identidade de boot GS (C55):** novos artefatos conservam o nome do ELF
   original, preservando `argv[0]`. Origem por hash e diretório confinado;

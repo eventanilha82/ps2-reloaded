@@ -7,6 +7,8 @@
 - **Installed verification:** `--verify-installed` checks declared payload
   after bootstrap without traversing builds/saves. Pristine extraction checks
   remain strict; linked metadata and parent directories are refused.
+  Manual same-path update qualified with preserved cards/settings/AOT and
+  both-GoW replays from the corrected package.
 
 - **GS boot identity (C55):** new artifacts retain the original ELF filename,
   preserving `argv[0]`. Hashed origin and confined directory; earlier receipts

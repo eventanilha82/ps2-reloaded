@@ -3,7 +3,7 @@
   "date": "2026-11-18",
   "host": "macOS ARM64 / Apple M4",
   "contribution": "C55",
-  "status": "Boot identity correction qualified with own MIPS through ordinary and native CLI. Same-host original-DSP package is the discovery baseline; a corrected ZIP and corrected game artifacts are still pending.",
+  "status": "Boot identity correction qualified with own MIPS and corrected packaged game artifacts. The prior ZIP remains the discovery baseline; corrected-ZIP/manual-update evidence is linked separately.",
   "change": {
     "owner": "PS2 Reloaded Rust artifact publisher",
     "mechanism": "Retain original filename under disc/ and bind boot_elf_name to the published origin hash. Keep all builder fields, single-component names, private directories, atomic publication and receipt-last rollback.",
@@ -259,7 +259,7 @@
       }
     ],
     "fixed_publisher_in_this_ZIP": false,
-    "corrected_ZIP_and_game_artifact_qualification_pending": true
+    "corrected_ZIP_and_game_artifact_qualification_pending_at_discovery": true
   },
   "retained_private_harness_notes": [
     "Initial selected[build][spu2] predicate used the wrong receipt level; the successful build was revalidated from selected[spu2] and origin without recompilation.",
@@ -269,9 +269,16 @@
   ],
   "limits": [
     "Own MIPS proves startup identity and finite CLI/state/rollback behaviour; it is not independent PS2 game precision, campaign or timing acceptance.",
-    "Both game comparisons above belong to the baseline package with the naming defect. All complete snapshot differences remain recorded. Corrected game artifacts and a corrected package are not inferred from own-program success.",
+    "Both game comparisons in discovery_package_baseline belong to the ZIP with the naming defect. Corrected artifacts and the actual new ZIP are recorded separately in macos-native-gs-update.json; complete snapshot differences remain failures.",
     "The package uses installed same-host build headers/libraries and copied pinned tools/open-source caches; this is not a clean-machine download or installer/update qualification.",
     "No visible window, physical audio, controller, AV sync, sustained FPS or upscaled GPU performance acceptance.",
     "Ad hoc signing is not Developer ID or Apple notarization; no Developer ID Application identity is available. Linux/Vulkan and Windows/D3D12 builders and real execution remain open."
-  ]
+  ],
+  "corrected_package_qualification": {
+    "evidence": "macos-native-gs-update.json",
+    "source_commit": "b3beae9ae64fb33cddd235c4ba40aa090f894083",
+    "archive_sha256": "e3077b1051ebdd9d1f1fc63cbd8c6685d94e8bcaed3023458e40c95ef646a36c",
+    "qualified_locally_with_prepared_dependencies": true,
+    "full_raw_game_snapshots_equal": false
+  }
 }

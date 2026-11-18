@@ -65,8 +65,9 @@ python3 "$PS2_INSTALLED_PACKAGE/scripts/package_macos.py" --verify-installed "$P
 
 A conferência anterior interrompe a sequência quando o conteúdo gerenciado
 foi modificado. A sobreposição usa o `ditto` do macOS; `.work/`, `.cache/`
-e `.tools/` permanecem no mesmo local. Isso descreve o procedimento manual
-sobre payload íntegro; a qualificação de atualização permanece separada.
+e `.tools/` permanecem no mesmo local. O procedimento manual
+sobre payload íntegro foi qualificado no mesmo caminho; não é um atualizador
+automático. [Escopo](evidence/macos-native-gs-update.json).
 
 ## Entradas GS/Metal no pacote
 
@@ -102,33 +103,32 @@ aceite de consumo, jogos, janela/áudio e desempenho separado.
 
 ## Qualificação atual
 
-O candidato da revisão C48 parte de uma `main` limpa. A extração em pasta
-com apóstrofo e caracteres não ASCII conserva inventário, permissões e
-assinatura ad hoc. O bootstrap real e o teste GPU sintético passam com rede
-bloqueada, fontes/artefatos abertos em cache e as mesmas ferramentas instaladas.
-Shims de Rust/Cargo recusam execução; a CLI empacotada conserva seu hash.
-Isso qualifica o consumo local com dependências preparadas, sem comprovar uma
-instalação por download em máquina limpa ou adoção do GS/Metal experimental.
-[Artefato, hashes e limites](evidence/macos-package.json).
+O ZIP `b3beae9`, gerado de `main` limpa, inclui C55 e as entradas GS/Metal
+fixadas. A extração externa conserva inventário e assinatura ad hoc. Uma
+sobreposição manual no mesmo caminho de uma instalação preparada preserva
+17.810 registros de dados/builds, incluindo dois cards reais copiados para
+as pastas persistentes e uma configuração adicional. Os artefatos antigos
+continuam verificáveis e executáveis pela CLI atualizada.
 
-O candidato GS/Metal da revisão `ef706ca` também parte de `main` limpa e
-inclui as fontes/shaders fixados. Uma extração fora do projeto executa o
-bootstrap e compila AOT/GS com rede e leitura do checkout original bloqueadas,
-sem Rust/Cargo e preservando os arquivos do pacote. O componente GPU passa
-8.490 casos próprios; a CLI executa loops próprios de quatro frames em
-1×/2×/4× com Homebrew/cache GS bloqueados. Esses loops não desenham primitivas;
-o gate de pixels do componente é separado. Headers/bibliotecas de build
-continuam sendo os instalados no mesmo host. Não qualifica download em máquina
-limpa, atualização, jogos ou FPS/áudio.
-[Artefato, controles e limites](evidence/macos-native-gs-package.json).
+Os dois GoWs reutilizam o AOT compilado das ISOs pelo pacote anterior e
+reconstroem GS/SPU2 com a CLI nova. Cada um completa boot de 600 frames e
+replay de load/gameplay de 3.001 frames em 2×. As vinte capturas 1024×896,
+os WAVs completos e os ciclos coincidem com o controle C54 do mesmo runtime.
+O nome de boot original permanece na memória dos jogos. Os snapshots brutos
+continuam desiguais: 11/15 bytes nos espaços de alinhamento das estruturas
+EE de threads, classificados pelo compilador sobre as fontes efetivas.
+Nenhum byte é descartado para aceitar estado completo.
 
-O ZIP de referência `5e03740` também compila os dois GoWs das ISOs com
-SPU2 original, sem importar AOT de desenvolvimento. Em 2×, vinte capturas
-e os WAVs completos coincidem com o runner de controle. O teste detectou
-que o registro mudava o nome de boot para BOOT.ELF; C55 corrige os novos
-artefatos. O ZIP contendo essa correção ainda precisa ser gerado e
-qualificado. Escuta, estado completo e desempenho mantêm seus próprios gates.
-[Identidade de boot e limites](evidence/native-gs-boot-identity.json).
+Programa MIPS próprio confere boot/CRT, estados v12/v13 e recusa cruzada;
+o gate DSP original também passa no build atualizado. Builds e execuções
+negam rede e leitura do checkout de desenvolvimento, sem Rust/Cargo; o
+runtime nativo também nega Homebrew e cache GS. Cards, AOT e inventário
+permanecem íntegros ao final.
+
+O escopo usa dependências de build já preparadas no mesmo Mac e payload
+gerenciado íntegro. Instalação limpa, atualizador automático, adoção padrão,
+escuta/AV sync, janela e FPS mantêm aceite próprio.
+[Artefato, atualização e limites](evidence/macos-native-gs-update.json).
 
 ## Bibliotecas do GS/Metal
 
@@ -150,8 +150,9 @@ sem janela, com áudio dummy, que não aceitam fidelidade dos jogos ou FPS.
 [Evidência e limites](evidence/macos-gs-libraries.json).
 
 O ZIP qualificado em C48 cobre o runtime padrão anterior. A opção de
-entradas GS/Metal tem qualificação local com dependências preparadas; adoção
-do backend, instalação/atualização e critérios de entrega permanecem abertos.
+entradas GS/Metal tem qualificação local de build e atualização manual com
+dependências preparadas; adoção, instalação limpa e distribuição confiável
+permanecem abertas.
 
 ## Critérios de entrega
 

@@ -1,0 +1,325 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "host": "macOS ARM64 / Apple M4",
+  "status": "Corrected local ZIP and manual same-path update qualified with prepared same-host dependencies. Final backend adoption and M7 delivery remain open.",
+  "artifact": {
+    "directory": ".work/m7-package/1795036298827659000/ps2-reloaded-macos-arm64",
+    "archive": "dist/ps2-reloaded-macos-arm64-1795036298827659000.zip",
+    "sha256": "e3077b1051ebdd9d1f1fc63cbd8c6685d94e8bcaed3023458e40c95ef646a36c",
+    "bytes": 28754308,
+    "source_commit": "b3beae9ae64fb33cddd235c4ba40aa090f894083",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 534,
+    "native_gs_inputs": true
+  },
+  "baseline": "native-gs-boot-identity.json#discovery_package_baseline",
+  "environment": {
+    "outside_developer_checkout": true,
+    "path_with_spaces_apostrophe_and_non_ASCII": true,
+    "same_host_build_headers_and_libraries_already_installed": true,
+    "no_downloads_or_new_tools": true,
+    "network_and_developer_checkout_denied_to_build_and_run_children": true,
+    "Rust_Cargo_shims_refused_invocation": true,
+    "Homebrew_and_build_GS_cache_denied_during_native_execution": true,
+    "raw_built_GS_and_host_resources_from_new_ZIP": true
+  },
+  "update": {
+    "mechanism": "macOS ditto same-path overlay after pristine-source/installed-payload preflight",
+    "old_payload_preflight_with_new_verifier": true,
+    "new_pristine_inventory_and_signature_verified": true,
+    "managed_payload_files_before": 532,
+    "managed_payload_files_after": 534,
+    "all_nonpayload_entries_equal_immediately_before_and_after_overlay": true,
+    "nonpayload_entries": 17810,
+    "real_saved_game_copies_seeded_in_persistent_directories_before_overlay": [
+      {
+        "game": "gow1",
+        "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840"
+      },
+      {
+        "game": "gow2",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+      }
+    ],
+    "unmanaged_user_setting_preserved": true,
+    "relocation_or_automatic_installer_tested": false,
+    "preflight_record": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/prepare-01/result.json",
+      "sha256": "5711e1b7251b25a673339a8d79fda8f59651f24b6628459504896c2409d6b008"
+    },
+    "preservation_record": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/overlay-01/result.json",
+      "sha256": "5415555aaed00d3fb35702d2234fc307c2d1efd4a7ef5d82825c7cd8ed3db43d"
+    },
+    "preserved_tree_before": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/seed-01/preserved-tree.json",
+      "sha256": "981174606ba45e94e260b33d8e1c53d68b45e809a34e00515f6b72d89213d44b"
+    },
+    "preserved_tree_after": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/overlay-01/preserved-tree-after.json",
+      "sha256": "981174606ba45e94e260b33d8e1c53d68b45e809a34e00515f6b72d89213d44b"
+    }
+  },
+  "legacy_receipts": {
+    "actual_preexisting_origins_without_boot_name": [
+      "gsprobe",
+      "gow1",
+      "gow2"
+    ],
+    "updated_packaged_CLI_verify_and_four_frame_run_each": true,
+    "old_artifacts_retained": true,
+    "record": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/legacy-01/result.json",
+      "sha256": "20d5952582544bbef5a68a121ddb0ec6beb4baf8ed9599f847b617c76edf97d4"
+    }
+  },
+  "games": [
+    {
+      "game": "gow1",
+      "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "AOT": "Retained from prior packaged cold build of the ISO in this same installation; no new cold AOT build claimed.",
+      "normal_AOT_receipt_and_archive_unchanged": true,
+      "normal_AOT_archive_sha256": "671b4c38dbeaaac37c93b3c0b439b166d950e582569f246da5d4691865504433",
+      "native_GS_SPU2_rebuilt_with_new_packaged_CLI": true,
+      "native_origin_sha256": "326d9e44039c0d3e623a9b6fa2eec3d6d8f8d0ed86409d1e41597ffe505704de",
+      "original_boot_ELF_name": "SCUS_973.99",
+      "snapshot_version": 13,
+      "CLI_boot_frames": 600,
+      "menu_load_replay_frames": 3001,
+      "internal_scale": 2,
+      "sampled_dimensions": [
+        1024,
+        896
+      ],
+      "equal_sampled_images": 10,
+      "full_WAV_equal_to_C54_control": true,
+      "WAV_sha256": "ffc84f99b10b3292ef0fa06a03868584e5ea5ee37d931cdb076949ee886192c6",
+      "EE_cycles": 14765265362,
+      "EE_cycles_equal_to_C54_control": true,
+      "original_boot_name_equal_in_both_guest_strings": true,
+      "full_snapshot_equal": false,
+      "snapshot_bytes": 42105648,
+      "different_snapshot_bytes": 11,
+      "full_raw_snapshot_sha256": "e82505041ef37b12bd6ce1090110256bbd452a119c00ef3f6d6ef85ebec9b803",
+      "card_sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "card_unchanged": true,
+      "host_errors": 0,
+      "build_record": {
+        "private_file": ".work/m7-c55-upgrade/2026-11-18/build-gow1-01/result.json",
+        "sha256": "b8d99c68e01d4cec70a6ec67f4cfc0f33a4069866d34a836d807a0598dc2ef51"
+      },
+      "run_record": {
+        "private_file": ".work/m7-c55-upgrade/2026-11-18/run-gow1-01/result.json",
+        "sha256": "042ecd983499ac61f348af1a9160016b016c935f38cb44e6ad4094e9c605da8f"
+      }
+    },
+    {
+      "game": "gow2",
+      "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "AOT": "Retained from prior packaged cold build of the ISO in this same installation; no new cold AOT build claimed.",
+      "normal_AOT_receipt_and_archive_unchanged": true,
+      "normal_AOT_archive_sha256": "741dcdf2039329e93c3f856c130098548b8cc253a4b6106645286f574135c62b",
+      "native_GS_SPU2_rebuilt_with_new_packaged_CLI": true,
+      "native_origin_sha256": "d10201699117e85de3841bc3fe1c4a2589caeca3cf51438a0618b806613be291",
+      "original_boot_ELF_name": "SCUS_974.81",
+      "snapshot_version": 13,
+      "CLI_boot_frames": 600,
+      "menu_load_replay_frames": 3001,
+      "internal_scale": 2,
+      "sampled_dimensions": [
+        1024,
+        896
+      ],
+      "equal_sampled_images": 10,
+      "full_WAV_equal_to_C54_control": true,
+      "WAV_sha256": "b667461294390aebf7cd3cefa4c1b0b05554e906e92f5a65f97348b0e93ba908",
+      "EE_cycles": 14765265361,
+      "EE_cycles_equal_to_C54_control": true,
+      "original_boot_name_equal_in_both_guest_strings": true,
+      "full_snapshot_equal": false,
+      "snapshot_bytes": 42105602,
+      "different_snapshot_bytes": 15,
+      "full_raw_snapshot_sha256": "ff60fc50ff2f42829b83c32b5a296720e298d16307bb1269ba68fda33020b238",
+      "card_sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "card_unchanged": true,
+      "host_errors": 0,
+      "build_record": {
+        "private_file": ".work/m7-c55-upgrade/2026-11-18/build-gow2-01/result.json",
+        "sha256": "49c0a857ca1a2559bbc0513b81abb5e2c3d369fdc5496970fab7ae2c11605f5b"
+      },
+      "run_record": {
+        "private_file": ".work/m7-c55-upgrade/2026-11-18/run-gow2-01/result.json",
+        "sha256": "527fc226e6949f2e981264d88ea102bcad73a8056f951c97c2639e079a88c9e8"
+      }
+    }
+  ],
+  "snapshot_difference_classification": {
+    "method": "Installed Apple clang, LLVM constant expressions from actual staged kernel.cpp",
+    "actual_and_control_layout_sources_equal": true,
+    "source_sha256": {
+      "runtime/src/kernel.cpp": "e7435206a31c8d8399aaf46117392ae18418abf29247ca157cb5f69dfeb4394d",
+      "runtime/include/ps2/cpu.hpp": "396bc1878b47e0d059ac4fb86c1f809e17d75eeee6599dbf5369ccfc6b66fe63",
+      "runtime/include/ps2/system.hpp": "e7cc698c06d545ab2347cf07d4196f4d274383d4ceecaeaa3ff82d47bb9b76c8",
+      "runtime/include/ps2/state.hpp": "dedc99c192d967e0f0949b45434d6ac643060ba6b5c384019dadccd9586a65ed"
+    },
+    "layout": {
+      "thread_size": 768,
+      "thread_wait_id": 56,
+      "thread_wait_id_size": 4,
+      "thread_order": 64,
+      "thread_order_size": 8,
+      "thread_context": 80,
+      "thread_context_size": 688
+    },
+    "known_internal_gaps": [
+      [
+        60,
+        64
+      ],
+      [
+        72,
+        80
+      ]
+    ],
+    "all_remaining_differences_in_compiler_proven_Thread_padding": true,
+    "padding_byte_counts": {
+      "gow1": 11,
+      "gow2": 15
+    },
+    "raw_snapshot_files_modified": false,
+    "product_code_changed_or_bytes_excluded_from_comparison": false,
+    "full_raw_snapshot_comparison_passed": false,
+    "compiler_record": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/layout-01/compiler.json",
+      "sha256": "48770fadaa9c5a5522ff0a3a30f27a12a7993056d175eee5e9e17ee5b74d6e24"
+    },
+    "classification_record": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/layout-01/result.json",
+      "sha256": "c9ad2ead9519ddbd3217d98bca0c21e9c1794c1efc3fc5aadafb350c7501894a"
+    }
+  },
+  "own_boot_and_state": {
+    "own_ISO_only": true,
+    "guest_argc": 1,
+    "guest_argv0": "cdrom0:\\BOOT_000.00;1",
+    "SetGsCrt": [
+      1,
+      2,
+      0
+    ],
+    "cases": [
+      {
+        "mixer": "web-recomp",
+        "explicit_selector_used": false,
+        "snapshot_version": 12,
+        "native_scales": [
+          1,
+          2,
+          4
+        ],
+        "frames_per_run": 4,
+        "guest_argc": 1,
+        "guest_argv0": "cdrom0:\\BOOT_000.00;1",
+        "SetGsCrt": [
+          1,
+          2,
+          0
+        ],
+        "same_backend_restore": true,
+        "source_and_shaders_from_ZIP": true
+      },
+      {
+        "mixer": "pcsx2",
+        "explicit_selector_used": true,
+        "snapshot_version": 13,
+        "native_scales": [
+          1,
+          2,
+          4
+        ],
+        "frames_per_run": 4,
+        "guest_argc": 1,
+        "guest_argv0": "cdrom0:\\BOOT_000.00;1",
+        "SetGsCrt": [
+          1,
+          2,
+          0
+        ],
+        "same_backend_restore": true,
+        "source_and_shaders_from_ZIP": true
+      }
+    ],
+    "cross_audio_state_refusals": 2,
+    "ordinary_AOT_receipt_unchanged": true,
+    "record": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/bootprobe-01/result.json",
+      "sha256": "2db8b4e09c852cdf0abcd4f3b0e821cfbe048a840a622776677766cf6fd8ee12"
+    }
+  },
+  "own_original_DSP": {
+    "summary": {
+      "strict_equal": true,
+      "own_routing_cases": 20,
+      "DMA_state_checks": 115,
+      "fresh_processes": 2,
+      "IOP_IRQ_cases": 792,
+      "IOP_IRQ_completion_cases": 5148,
+      "EOF_cases": 64
+    },
+    "guest_CPU_started": false,
+    "window_or_physical_audio_opened": false,
+    "record": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/dsp-01/result.json",
+      "sha256": "a52a704a9cef3ee53235c5f29b6bca9908047924ab80b4c28fa3cc1f7306d3c3"
+    },
+    "original_report_sha256": "124dd66e81be4fd854f36a6daccaf89f73e1d8d38a8a35f099615ed657ddc6b9"
+  },
+  "final_integrity": {
+    "installed_inventory_and_CLI_signature_verified_after_all_runs": true,
+    "package_CLI_and_metadata_unchanged": true,
+    "persistent_game_cards_unchanged": true,
+    "user_setting_unchanged": true,
+    "normal_AOT_receipts_and_archives_unchanged": true,
+    "old_native_artifacts_retained": true,
+    "source_tree_protected_cards": [
+      {
+        "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+        "unchanged": true
+      },
+      {
+        "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+        "unchanged": true
+      },
+      {
+        "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+        "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+        "unchanged": true
+      }
+    ],
+    "no_Rust_Cargo_invocation": true,
+    "owned_children": 41,
+    "owned_PIDs_absent_at_end": true,
+    "all_children_reaped_without_deadline_or_forced_kill": true,
+    "visible_window_or_physical_audio": false,
+    "record": {
+      "private_file": ".work/m7-c55-upgrade/2026-11-18/final-01/result.json",
+      "sha256": "4f7099ba0d157533a6cb1951f7de54a6744fa463057b9f3e7a63f0a2b39d2e47"
+    }
+  },
+  "limits": [
+    "Manual same-path overlay over an intact managed payload, not an automatic or transactional updater, arbitrary customized-payload migration or relocated cache test.",
+    "Same-host prepared open-source tools/dependencies and installed build headers/libraries; no clean-machine download or installation qualification.",
+    "The corrected native builds retain the prior package-generated game AOT; baseline cold ISO compilation is recorded separately.",
+    "Game images, WAVs and cycles compare with a developer C54 same-runtime control, not an independent PS2 game oracle. Full raw snapshots remain unequal; padding diagnosis does not turn their comparison into a pass.",
+    "Own MIPS checks startup/CRT and finite v12/v13 state compatibility. Game save-state roundtrip coverage is recorded separately in spu2-game-state-roundtrip.json, including its first-frame mismatch.",
+    "No physical audio, visible window, controller, AV sync, sustained FPS, fullscreen/focus/minimization or 4K performance acceptance.",
+    "Original SPU2 and native GS remain opt-in; normal defaults preserved. Ad hoc signatures are not Developer ID or Apple notarization. Actual Linux/Vulkan and Windows/D3D12 builders/runs remain open."
+  ]
+}

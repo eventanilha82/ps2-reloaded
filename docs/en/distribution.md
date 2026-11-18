@@ -65,8 +65,8 @@ python3 "$PS2_INSTALLED_PACKAGE/scripts/package_macos.py" --verify-installed "$P
 
 The preflight stops this sequence if managed payload files have changed.
 The overlay uses macOS `ditto`; `.work/`, `.cache/` and `.tools/` stay at the
-same paths. This documents a manual procedure over an intact payload;
-update qualification remains separate.
+same paths. The manual same-path procedure over intact payload is qualified; it is not
+an automatic updater. [Scope](../evidence/macos-native-gs-update.json).
 
 ## Packaged GS/Metal inputs
 
@@ -103,32 +103,31 @@ and performance acceptance.
 
 ## Current qualification
 
-The C48 candidate comes from a clean `main`. Extraction into a path containing
-an apostrophe and non-ASCII characters retains inventory, permissions and
-ad hoc signing. The real bootstrap and synthetic GPU test pass with network
-access denied, cached open sources/artifacts and the same installed tools.
-Rust/Cargo shims refuse invocation; the packaged CLI retains its hash.
-This qualifies local consumption with prepared dependencies, without claiming
-a download installation on a clean machine or experimental GS/Metal adoption.
-[Artifact, hashes and limits](../evidence/macos-package.json).
+The `b3beae9` ZIP, produced from clean `main`, includes C55 and pinned
+GS/Metal inputs. External extraction retains its inventory and ad hoc
+signature. A manual same-path overlay of a prepared installation preserves
+17,810 data/build entries, including two real saved-card copies in persistent
+directories and an additional setting. Earlier artifacts remain verifiable
+and executable through the updated CLI.
 
-The GS/Metal candidate at `ef706ca` also comes from clean `main` and includes
-pinned sources/shaders. An extraction outside the project bootstraps and builds
-AOT/GS with network and original-checkout reads denied, without Rust/Cargo and
-with package files preserved. The GPU component passes 8,490 own cases; the
-CLI runs own four-frame loops at 1×/2×/4× with Homebrew/GS-cache reads denied.
-Those loops submit no drawing primitives; component pixel checks are separate.
-Build headers/libraries remain the same host's installed versions. This does
-not qualify clean-machine downloads, updates, games or FPS/audio.
-[Artifact, controls and limits](../evidence/macos-native-gs-package.json).
+Both GoWs retain AOT compiled from their ISOs by the previous package and
+rebuild GS/SPU2 through the new CLI. Each completes a 600-frame boot and a
+3,001-frame load/gameplay replay at 2×. All twenty 1024×896 samples, full WAVs
+and cycles match the same-runtime C54 control. The original boot name remains
+in game memory. Raw snapshots remain unequal: 11/15 bytes in EE thread-structure
+alignment gaps, classified by the compiler over the actual staged sources.
+No bytes are discarded to accept complete state.
 
-Reference ZIP `5e03740` also compiles both GoWs from their ISOs with the
-original SPU2, without importing developer AOT. At 2×, twenty captures and
-both complete WAVs match the control runner. The test found that registration
-changed the boot name to BOOT.ELF; C55 corrects new artifacts. A ZIP containing
-this fix still needs generation and qualification. Listening, complete state
-and performance retain their own gates.
-[Boot identity and limits](../evidence/native-gs-boot-identity.json).
+An own MIPS program checks boot/CRT, v12/v13 states and crossed-state refusal;
+the original DSP gate also passes in the updated build. Builds/runs deny
+network and developer-checkout reads without Rust/Cargo; native execution
+also denies Homebrew and GS caches. Cards, AOT and inventory remain intact
+at completion.
+
+The scope uses prepared build dependencies on the same Mac and intact
+managed payload. Clean-machine installation, an automatic updater, default
+adoption, listening/AV sync, windows and FPS retain their own acceptance.
+[Artifact, update and limits](../evidence/macos-native-gs-update.json).
 
 ## GS/Metal libraries
 
@@ -150,8 +149,9 @@ audio and no windows; they do not accept game fidelity or FPS.
 [Evidence and limits](../evidence/macos-gs-libraries.json).
 
 The C48-qualified ZIP covers the previous default runtime. The GS/Metal
-input option has local cached-dependency qualification; backend adoption,
-installation/update and delivery criteria remain open.
+input option has local build/manual-update qualification with prepared
+dependencies; adoption, clean-machine installation and trusted delivery
+remain open.
 
 ## Delivery criteria
 

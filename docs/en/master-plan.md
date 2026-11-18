@@ -114,8 +114,8 @@ and full campaigns explicit.
 - [x] Rust/CLI/CMake SPU2 selection: opt-in candidate, cache/receipt/log
   identity and separate v12/v13 snapshots. Own-program CLI, an older receipt
   and both-game loads checked. The v13 replays retain the entire final state
-  and PCM; the first 2× image still differs. Default adoption, listening/AV
-  sync and packaging retain acceptance criteria.
+  and PCM; the first 2× image still differs. The updated package is locally
+  qualified; default adoption and listening/AV sync retain acceptance criteria.
   [C54 build](../evidence/spu2-build-selection.json) · [Replays](../evidence/spu2-game-state-roundtrip.json).
 - [x] Candidate PCM finalization before EOF: 64 own sample counts, every
   residue modulo 32, WAV and the existing transport against original PCM.
@@ -139,7 +139,8 @@ stretched output does not satisfy the requirement.
 
 - [x] Preserve boot identity in new GS artifacts. Own MIPS observes `argv[0]`,
   origin/name are confined and the legacy layout remains readable; a package
-  containing the fix still needs fresh qualification. [C55](../evidence/native-gs-boot-identity.json).
+  containing the fix and both-game rebuilds are locally qualified.
+  [C55](../evidence/native-gs-boot-identity.json) · [Package](../evidence/macos-native-gs-update.json).
 - [x] Clean-`main` macOS ARM64 CLI candidate: inventory/notices, ad hoc signing,
   extraction and same-host cached-dependency consumption without network/Rust;
   synthetic GPU test passed. [Package and limits](distribution.md).
@@ -150,6 +151,10 @@ stretched output does not satisfy the requirement.
   AOT/GS build and own 1×/2×/4× runs outside the checkout. Network/origin reads
   denied, no Rust; build headers/dylibs already installed. No game/FPS/audio
   or clean-machine acceptance. [Scope](../evidence/macos-native-gs-package.json).
+- [x] Manual same-path update over intact payload, with preflight/inventory
+  and preserved cards, settings and AOT. Both-game GS/SPU2 rebuilds retain
+  images/PCM/cycles; raw snapshots still differ in thread padding. No
+  clean-machine or automatic-updater acceptance. [Scope](../evidence/macos-native-gs-update.json).
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
 - [ ] Actual Developer ID signing, Apple submission/notarization and validation.

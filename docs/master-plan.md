@@ -116,7 +116,8 @@ a homologação parcial e a campanha completa como critérios explícitos.
   receipt e log; snapshots v12/v13 separados. CLI com programa próprio,
   compatibilidade de receipt antigo e loads dos dois jogos conferidos.
   Replays v13 conservam estado final inteiro e PCM; o primeiro frame 2×
-  continua divergente. Padrão, escuta/AV sync e pacote mantêm aceite próprio.
+  continua divergente. Pacote atualizado qualificado localmente; padrão e
+  escuta/AV sync mantêm aceite próprio.
   [Build C54](evidence/spu2-build-selection.json) · [Replays](evidence/spu2-game-state-roundtrip.json).
 - [x] Finalização PCM da candidata antes do EOF: 64 contagens próprias,
   todos os resíduos de 32, WAV e transporte existente contra PCM original.
@@ -140,7 +141,8 @@ esticar a saída não atende ao critério.
 
 - [x] Preservar a identidade de boot nos novos artefatos GS. `argv[0]`
   observado por MIPS próprio, origem/nome confinados e leitura do layout
-  legado; o pacote com a correção ainda exige nova qualificação. [C55](evidence/native-gs-boot-identity.json).
+  legado. ZIP corrigido/rebuilds dos dois jogos qualificados localmente.
+  [C55](evidence/native-gs-boot-identity.json) · [Pacote](evidence/macos-native-gs-update.json).
 - [x] Candidato CLI macOS ARM64 de `main` limpa: inventário/notices, assinatura
   ad hoc, extração e consumo local com dependências em cache, sem rede/Rust;
   teste GPU sintético aprovado. [Pacote e limites](distribution.md).
@@ -151,6 +153,11 @@ esticar a saída não atende ao critério.
   build AOT/GS e execução própria em 1×/2×/4× fora do checkout. Rede/leitura
   da origem bloqueadas, sem toolchain Rust; headers/dylibs já instalados. Sem aceite de
   jogos/FPS/áudio ou instalação limpa. [Escopo](evidence/macos-native-gs-package.json).
+- [x] Atualização manual no mesmo caminho sobre payload íntegro, com
+  preflight/inventário, cards, configurações e AOT preservados. Rebuilds
+  GS/SPU2 dos dois jogos mantêm imagens/PCM/ciclos; snapshots brutos ainda
+  diferem em padding de threads. Sem aceite de máquina limpa ou updater
+  automático. [Escopo](evidence/macos-native-gs-update.json).
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
 - [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.
