@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "own_fixture": true,
+  "ELF_sha256": "84498deedb7aafed873238c639b7cf568cb8a89f493e576b4a7531da19c8006e",
+  "reference": {
+    "core": "PCSX2 2.8.2",
+    "source_rev": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "EE": "recompiler",
+    "source_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "capture_header_sha256": "b92a2f001992217f60cbe468da05fd1149e18e0d89d14ade5dabc016a3aca201",
+  "points": {
+    "pre": {
+      "site_pc": 1048896,
+      "architectural_words": 171,
+      "architectural_bytes": 684,
+      "architectural_sha256": "8a814e262227547b63bf1a3633ce93c11da6c4563e3da83c14fbb6f4e7e5aea9",
+      "owned_RAM_start": 1048576,
+      "owned_RAM_bytes": 16384,
+      "owned_RAM_sha256": "bc9da6eb353b644c12c4cad4b0cd4ed6574517a33e7e2d1a270b83505a7c0409"
+    },
+    "post": {
+      "site_pc": 1048900,
+      "architectural_words": 171,
+      "architectural_bytes": 684,
+      "architectural_sha256": "8a814e262227547b63bf1a3633ce93c11da6c4563e3da83c14fbb6f4e7e5aea9",
+      "owned_RAM_start": 1048576,
+      "owned_RAM_bytes": 16384,
+      "owned_RAM_sha256": "78a25e640c1f181d552d75885dd3b70b852a4e6ba6ee4c9c72585a768c786e22"
+    }
+  }
+}

@@ -37,6 +37,10 @@ with its retirement condition recorded in the
 - [x] Partial UNPACK NUM readback against the original core: 80 cases,
   48→0 differences and own partial-payload restoration controls.
   [C49](../evidence/vif-partial-num.json).
+- [x] Same-PC GPR/FPR/RAM capture qualified with an own program: two points,
+  every lane and a negative control. Initial GoW I TIMER0 observations retain
+  different states/intervals; global acceptance remains open.
+  [Method and limits](../evidence/ee-pc-alignment.json).
 - [x] Steady cadence in six CRT modes and deadlines without accumulated
   overshoot; 30 AOT runs and two state cycles. [C48](../evidence/video-timing.json).
 - [x] GoW I second Hydra and submerged transition revalidated in C47 and the
@@ -60,6 +64,12 @@ with its retirement condition recorded in the
   beyond the three Shipwrecked Vessel slots. A regional profile and complete
   modern OSD API need their own implementation.
 - [ ] Validate a replacement physical controller when available.
+
+Local comparison of two GoW I functions reuses the normal archive and
+identical original input. One agrees on registers/RAM; the other retains
+SSE/PS2Float SQRT differences without independent expectations for the new
+operands. This does not close the global criteria above.
+[States and limits](../evidence/gow1-leaf-state.json).
 
 Published console observations and original-core executions are separate
 sources. Normalizing clocks, images or bytes to force equality does not pass

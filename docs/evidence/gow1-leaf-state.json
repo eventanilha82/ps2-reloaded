@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "game": "gow1",
+  "disc": "SCUS_973.99",
+  "kind": "Original function entry/return compared with the unchanged AOT archive on exactly the captured input",
+  "capture_format_evidence": "ee-pc-alignment.json",
+  "game_ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "normal_AOT_archive_sha256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+  "normal_AOT_archive_unchanged": true,
+  "private_harness_sha256": "708bb45e160c2a3fd7632b198a243a327f610ac05ed85884c2b13120efae6c3c",
+  "private_harness_source_sha256": "87c7e30d20b96844b3e567db93aa39bba5292f8e38fb4dc47ca60f833c92001d",
+  "reference_binary_sha256": "0ddb692f474e460536abddaba0283c49709089a6619cb4d53f1628bf38388f06",
+  "reference_frontend_sha256": "5fe44de513db9703f235342a0c45191ae3a691325976555e73d87c801e798e89",
+  "reference_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+  "reference_core_unmodified": true,
+  "source_and_normal_cards_preserved": true,
+  "functions": [
+    {
+      "entry_PC": 1484664,
+      "return_PC": 1482444,
+      "original_instruction_count": 46,
+      "DIV_S_count": 4,
+      "SQRT_S_count": 4,
+      "GPR128_FPR_HI_LO_SA_FACC_FCR31_words": 171,
+      "RAM_bytes_compared": 33554432,
+      "same_input_registers_and_entire_RAM": true,
+      "same_original_process_entry_and_return": true,
+      "normal_AOT_archive_used": true,
+      "game_code_or_archive_modified": false,
+      "scheduler_or_GPU_initialized": false,
+      "different_registers": [],
+      "RAM_different_bytes": 0,
+      "strict_equal": true,
+      "original_raw_metadata": [
+        {
+          "site_pc": 1484664,
+          "raw_context_pc": 1484664,
+          "frame": 3001,
+          "cycle": 14761506425,
+          "hit": 1
+        },
+        {
+          "site_pc": 1482444,
+          "raw_context_pc": 1482444,
+          "frame": 3001,
+          "cycle": 14761506538,
+          "hit": 2
+        }
+      ],
+      "isolated_output_raw_metadata": {
+        "site_pc": 1482444,
+        "raw_context_pc": 1482444,
+        "frame": 0,
+        "cycle": 0,
+        "hit": 1
+      },
+      "isolated_frame_cycle_metadata_is_unavailable_not_timing": true,
+      "input_packet_sha256": "9dccc11eb52c1451770021c0f0c87fe4634fe6908f09e8b98ba8fc02c3b6fa42",
+      "input_RAM_sha256": "26d554bdb028a29354e6cb4edd2fbcaf4cafdc2c716074b49d141fc2e02c9582",
+      "original_output_packet_sha256": "34ac540af13a9c3ff29e8b72c58ca73830d4a9ce0d7750f8e3347db7f80cee13",
+      "original_output_RAM_sha256": "589932190e00e700c1fff3b569cb6ebc0aa835f83fc11234511d01dcb7473637",
+      "native_output_packet_sha256": "6847508e1f91394cc99d703501867e92b4bd7e850a670b4f57ba4a43eafbd17a",
+      "native_output_RAM_sha256": "589932190e00e700c1fff3b569cb6ebc0aa835f83fc11234511d01dcb7473637",
+      "original_result": {
+        "private_file": ".work/m5-leaf-reference/2026-11-18/gow1-leaf1-pair-01/result.json",
+        "sha256": "ae366667f4d78dfd9064ca863c1a71eb89e6776c15badca7e14acdd0c737f5c0"
+      },
+      "native_result": {
+        "private_file": ".work/m5-leaf-reference/2026-11-18/gow1-leaf1-native-two-01/result.json",
+        "sha256": "cd0db36d21523f277cdc4dd0334f9f4ce4542fd3dba381839adced7525c8b226"
+      },
+      "native_footprint": {
+        "changed_bytes_from_entry": 28,
+        "outside_declared_stores": 0
+      },
+      "reference_footprint": {
+        "changed_bytes_from_entry": 28,
+        "outside_declared_stores": 0
+      },
+      "declared_SQ_stores": 4,
+      "normal_and_source_cards_unchanged": true,
+      "original_stop_reason": "PC breakpoint"
+    },
+    {
+      "entry_PC": 1478672,
+      "return_PC": 1481660,
+      "original_instruction_count": 68,
+      "DIV_S_count": 8,
+      "SQRT_S_count": 4,
+      "GPR128_FPR_HI_LO_SA_FACC_FCR31_words": 171,
+      "RAM_bytes_compared": 33554432,
+      "same_input_registers_and_entire_RAM": true,
+      "same_original_process_entry_and_return": true,
+      "normal_AOT_archive_used": true,
+      "game_code_or_archive_modified": false,
+      "scheduler_or_GPU_initialized": false,
+      "different_registers": [
+        "GPR[3].w[1]",
+        "GPR[3].w[2]",
+        "GPR[6].w[0]",
+        "GPR[6].w[2]",
+        "GPR[8].w[2]",
+        "GPR[10].w[0]",
+        "GPR[14].w[0]",
+        "FPR[1]",
+        "FPR[3]",
+        "FPR[6]",
+        "FPR[8]",
+        "FPR[9]",
+        "FPR[11]"
+      ],
+      "RAM_different_bytes": 8,
+      "strict_equal": false,
+      "original_raw_metadata": [
+        {
+          "site_pc": 1478672,
+          "raw_context_pc": 1478672,
+          "frame": 3001,
+          "cycle": 14761505975,
+          "hit": 1
+        },
+        {
+          "site_pc": 1481660,
+          "raw_context_pc": 1481660,
+          "frame": 3001,
+          "cycle": 14761506130,
+          "hit": 2
+        }
+      ],
+      "isolated_output_raw_metadata": {
+        "site_pc": 1481660,
+        "raw_context_pc": 1481660,
+        "frame": 0,
+        "cycle": 0,
+        "hit": 1
+      },
+      "isolated_frame_cycle_metadata_is_unavailable_not_timing": true,
+      "input_packet_sha256": "c540ff6657c109d446a06fc33b2dffc16e3418928d94d72792bef2841051d63a",
+      "input_RAM_sha256": "7cd87ba81df6cda9fc69d605a1ace9c110709562c5ae0e2b4641754c3cdd5438",
+      "original_output_packet_sha256": "214b617a359dc074af46e02c8e2edf7b2343a2758cff04e8165627ff9a467825",
+      "original_output_RAM_sha256": "503ae6df159f36a4143ac6aa6e6a9abd6d48d1960ef365a798ac69738435c0f6",
+      "native_output_packet_sha256": "0fccf9802ea7513ee6273b54d9482f0fb390f8a492d3a2fc884de7a0f4440f06",
+      "native_output_RAM_sha256": "2824fa200c8f513fee558c83e622126eae2a2f606c838896f80ecad6f1b14b0d",
+      "original_result": {
+        "private_file": ".work/m5-leaf-reference/2026-11-18/gow1-leaf2-pair-01/result.json",
+        "sha256": "27775b47fc0a216719c2cba78d40b5aa229ab659618a48b5573ad8158b5a5bed"
+      },
+      "native_result": {
+        "private_file": ".work/m5-leaf-reference/2026-11-18/gow1-leaf2-native-01/result.json",
+        "sha256": "5c461ddb7928a541554c5041d08cf2576512566a0bd767055c9e565224605b4a"
+      },
+      "native_footprint": {
+        "changed_bytes_from_entry": 48,
+        "outside_declared_stores": 0
+      },
+      "reference_footprint": {
+        "changed_bytes_from_entry": 44,
+        "outside_declared_stores": 0
+      },
+      "declared_SQ_stores": 8,
+      "normal_and_source_cards_unchanged": true,
+      "original_stop_reason": "PC breakpoint"
+    }
+  ],
+  "negative_control": {
+    "same_private_harness": true,
+    "modified_input": "One parameter in a private copy replaced with a different finite own constant",
+    "source_and_expected_captures_unchanged": true,
+    "different_register_words": 6,
+    "different_output_bytes_excluding_changed_input": 12,
+    "strict_comparison_rejected": true,
+    "private_result": ".work/m5-leaf-reference/2026-11-18/gow1-leaf1-negative-two-01/result.json",
+    "private_result_sha256": "8bbd1a547ffd2cf7027346b076f744921d0345e75b8d5270438a734e60c21158"
+  },
+  "second_function_numeric_model_difference": {
+    "observed_not_waived": true,
+    "SQRT_boundaries": [
+      {
+        "SQRT_PC": 1478724,
+        "destination_FPR": 11,
+        "before_RAM_equals_function_entry_entirely": true,
+        "captured_operand_equals_normal_AOT_helper_chain": true,
+        "reference_matches_IEEE_nearest_sqrt": true,
+        "native_matches_reused_PS2Float_sqrt": true,
+        "result_difference_ULP": 1,
+        "original_return_registers_and_entire_RAM_preserved": true,
+        "original_raw_return_cycle_difference_vs_entry_return_pair": 0,
+        "private_result": ".work/m5-leaf-reference/2026-11-18/gow1-leaf2-before-sqrt-01/result.json",
+        "private_result_sha256": "7d11fa7137f746ba37be08860d08127ec0e39bcff9751a4cc7627272bcbe0f9e"
+      },
+      {
+        "SQRT_PC": 1478740,
+        "destination_FPR": 6,
+        "before_RAM_equals_function_entry_entirely": true,
+        "captured_operand_equals_normal_AOT_helper_chain": true,
+        "reference_matches_IEEE_nearest_sqrt": true,
+        "native_matches_reused_PS2Float_sqrt": true,
+        "result_difference_ULP": 1,
+        "original_return_registers_and_entire_RAM_preserved": true,
+        "original_raw_return_cycle_difference_vs_entry_return_pair": -1,
+        "private_result": ".work/m5-leaf-reference/2026-11-18/gow1-leaf2-before-sqrt6-01/result.json",
+        "private_result_sha256": "03b4fa9ea4dd1fe3c61dedff6226ec2b3ed7b43cff14922b8858419257ffc8ce"
+      }
+    ],
+    "original_numeric_path": "PCSX2 2.8.2 recSQRT_S_xmm, xSQRT.SS with Nearest rounding",
+    "original_iFPU_source_sha256": "e8cd2ca18455fffce292ab65f011552e9eddb0c4f7d9cecdac724e41502e1c10",
+    "native_numeric_path": "Previously integrated integer PS2Float Sqrt model, source/hash pinned by native/ee_fpu/source.json",
+    "native_model_metadata_sha256": "27796fba2a37fbee263da24c52c9653eea09ac5526a6214851ab242e09d2f3b3",
+    "interpretation": "At both observed SQRT sites the operands match the normal AOT MUL/ADD helper chain. SSE-nearest and PS2Float differ by one ULP, which propagates through later DIV and packing. This classifies the software-model difference; it does not determine hardware truth for these newly observed operands.",
+    "independent_console_expectations_for_these_operands_available": false,
+    "runtime_changed_to_force_software_agreement": false
+  },
+  "attempts_preserved": {
+    "first_private_harness_loader_failure": {
+      "private_log": ".work/m5-leaf-reference/2026-11-18/gow1-leaf1-native-01/run.stderr",
+      "game_function_executed": false,
+      "cause": "Private harness initially lacked copied relative dylibs; same executable ran after placing the already verified libraries beside it"
+    },
+    "second_function_strict_mismatch_preserved": true
+  },
+  "scope_limits": [
+    "One observed call per function, source-backed original gameplay path, software reference only.",
+    "The first call matches the captured 171 fields and all 32 MiB; this is not complete EE/IOP/VU/GS/system or campaign equivalence.",
+    "The second call remains a strict mismatch: 13 register words and 8 output RAM bytes. No normalization or tolerance added.",
+    "The AOT invocation reuses normal game code but omits scheduling and host/GPU startup; raw frame/cycle zero denotes unavailable timing.",
+    "Extra original breakpoint placement changed one recorded return EE cycle while preserving every captured register/RAM byte. Debugger/probe counts are not an instruction-accurate timing oracle.",
+    "No acceptance of physical PS2 results for the new operands, timing, physics, AI, animation, AV sync, graphics, FPS, real audio or window transitions.",
+    "Game code, registers, RAM and snapshots remain in ignored private work directories."
+  ]
+}

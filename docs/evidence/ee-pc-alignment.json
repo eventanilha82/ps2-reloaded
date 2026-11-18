@@ -1,0 +1,746 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "kind": "Instruction-boundary state capture qualification and bounded GoW I TIMER0 observations",
+  "runtime_changed": false,
+  "game_logic_changed": false,
+  "frozen_own_reference": "../../tests/fixtures/ee-pc-reference.json",
+  "capture_format": {
+    "magic": "EEPCAP1",
+    "version": 1,
+    "packet_bytes": 728,
+    "architectural_u32_words": 171,
+    "architectural_bytes": 684,
+    "RAM_bytes": 33554432,
+    "register_order": [
+      "GPR[32][4]",
+      "HI[4]",
+      "LO[4]",
+      "SA",
+      "FPR[32]",
+      "FACC",
+      "FCR31"
+    ],
+    "little_endian": true,
+    "metadata_retained": [
+      "semantic_site_PC",
+      "raw_context_PC",
+      "raw_frame",
+      "raw_EE_cycle",
+      "hit"
+    ],
+    "source_header_sha256": "b92a2f001992217f60cbe468da05fd1149e18e0d89d14ade5dabc016a3aca201"
+  },
+  "original_reference": {
+    "core": "PCSX2 2.8.2",
+    "source_rev": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "EE": "recompiler",
+    "source_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "core_unmodified": true,
+    "frontend_only": true,
+    "original_interpreter_breakpoint_qualified": false,
+    "interpreter_observation": "Own program reached the frame cap without a breakpoint; not included as a successful capture"
+  },
+  "own_fixture": {
+    "ELF_sha256": "84498deedb7aafed873238c639b7cf568cb8a89f493e576b4a7531da19c8006e",
+    "positive_pairs": [
+      {
+        "point": "pre",
+        "format": 1,
+        "same_site": true,
+        "left_metadata": {
+          "site_pc": 1048896,
+          "raw_context_pc": 1048576,
+          "frame": 0,
+          "cycle": 79,
+          "hit": 1
+        },
+        "right_metadata": {
+          "site_pc": 1048896,
+          "raw_context_pc": 1048896,
+          "frame": 9,
+          "cycle": 44427739,
+          "hit": 1
+        },
+        "architectural_words": 171,
+        "different_registers": [],
+        "RAM_ranges": [
+          {
+            "start": 1048576,
+            "bytes": 16384,
+            "different_bytes": 0,
+            "left_sha256": "bc9da6eb353b644c12c4cad4b0cd4ed6574517a33e7e2d1a270b83505a7c0409",
+            "right_sha256": "bc9da6eb353b644c12c4cad4b0cd4ed6574517a33e7e2d1a270b83505a7c0409"
+          }
+        ],
+        "equal": true,
+        "scope": "Architectural registers and specified RAM at the semantic PC; raw metadata retained, no timing or whole-game acceptance",
+        "whole_RAM_different_bytes": 119600,
+        "native_capture_sha256": "5c8c40593d3323fa1bbbe94f4509e317948d46401f587de017e09922ef99d0a9",
+        "reference_capture_sha256": "7a7778ba9dac766d07a07b57f67f02217b81aa319bf28efccec0d8ff021f8980"
+      },
+      {
+        "point": "post",
+        "format": 1,
+        "same_site": true,
+        "left_metadata": {
+          "site_pc": 1048900,
+          "raw_context_pc": 1048576,
+          "frame": 0,
+          "cycle": 79,
+          "hit": 1
+        },
+        "right_metadata": {
+          "site_pc": 1048900,
+          "raw_context_pc": 1048900,
+          "frame": 9,
+          "cycle": 44427740,
+          "hit": 1
+        },
+        "architectural_words": 171,
+        "different_registers": [],
+        "RAM_ranges": [
+          {
+            "start": 1048576,
+            "bytes": 16384,
+            "different_bytes": 0,
+            "left_sha256": "78a25e640c1f181d552d75885dd3b70b852a4e6ba6ee4c9c72585a768c786e22",
+            "right_sha256": "78a25e640c1f181d552d75885dd3b70b852a4e6ba6ee4c9c72585a768c786e22"
+          }
+        ],
+        "equal": true,
+        "scope": "Architectural registers and specified RAM at the semantic PC; raw metadata retained, no timing or whole-game acceptance",
+        "whole_RAM_different_bytes": 119600,
+        "native_capture_sha256": "984af2992753dbaa4f74687e4ac189c53615640103e75ce477d5a7732d21b363",
+        "reference_capture_sha256": "2fe3aada43b9758f39590ebde96ff74a0321cd35bda81ddf1b051783c1a15a8d"
+      }
+    ],
+    "wrong_point_negative_control": {
+      "semantic_PC_differs": true,
+      "RAM_different_bytes": 4,
+      "rejected": true
+    },
+    "no_whole_RAM_equality_claim": true,
+    "no_timing_acceptance": true
+  },
+  "game_observation": {
+    "game": "gow1",
+    "disc": "SCUS_973.99",
+    "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "site_PC": 1549172,
+    "site_role": "Return from post-vblank helper, after TIMER0 read and timestamp store",
+    "native_AOT_sha256": "731fb7aae6cab00370624e41e12d56341c78911e38117566ba6fa6172132c472",
+    "native_AOT_changes": "One existing probe() call added; removing only that line reproduces the original unit byte for byte",
+    "native_backend": "GS/Metal 2x, no window, dummy audio",
+    "source_AOT_sha256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+    "source_and_registered_artifacts_unchanged": true,
+    "initial_state_relation": "Separate engine checkpoints loaded from the same original-written card; different game timelines, not equal machine states",
+    "snapshot_formats": {
+      "native": 12,
+      "reference": "original PCSX2 2.8.2"
+    },
+    "capture_range": [
+      6,
+      13
+    ],
+    "consecutive_observations_per_engine": 8,
+    "span_vblanks_per_engine": 7,
+    "engines": {
+      "native": {
+        "binary_sha256": "0209e6337db5f7696323fef61f42ad9dabf975afdc7f1a95914f90c55b6d4d48",
+        "result": {
+          "private_file": ".work/m5-game-timing/2026-11-18/gow1-native-wrap-01/result.json",
+          "sha256": "0323f66951e771fee94f57cf890dec807df51f70b1b9fe08f8199b544e1cced0"
+        },
+        "all_original_instruction_bytes_present": true,
+        "raw_metadata": [
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3005,
+            "cycle": 14785089085,
+            "hit": 6,
+            "registers_sha256": "296eccc28c1529a57b711713289c2cd86428ab0acc4fe1c326b9687c2d4d04e0",
+            "RAM_sha256": "c11fcc4eeb2403fb375bd818ef095943cab6b0cfc42510317d1db0d36531a379",
+            "timer0": {
+              "raw_timer0": 40690,
+              "timer0_epoch": 28114944,
+              "post_wait_timestamp": 28155634,
+              "vblank_total": 3002,
+              "last_job_entries": 2927,
+              "buffer_toggle": 1
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3006,
+            "cycle": 14790011338,
+            "hit": 7,
+            "registers_sha256": "2a6fddd5269c36b946e85ea84c551d230dfa80a6cf2ea958204fb111be848d93",
+            "RAM_sha256": "7bd48c10628b921689e5b78cb5102f7688e2d81f4b97273961a5604dd7241039",
+            "timer0": {
+              "raw_timer0": 50304,
+              "timer0_epoch": 28114944,
+              "post_wait_timestamp": 28165248,
+              "vblank_total": 3003,
+              "last_job_entries": 2928,
+              "buffer_toggle": 0
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3007,
+            "cycle": 14794932075,
+            "hit": 8,
+            "registers_sha256": "8157b869df86ff6b71308dc8379cdd99723f6fe1111740d33af00631029dc81d",
+            "RAM_sha256": "3d7f84e80f22e533defb9e12f0f15f0075f28005510483d2cc4bf5a7f6dfb1f8",
+            "timer0": {
+              "raw_timer0": 59915,
+              "timer0_epoch": 28114944,
+              "post_wait_timestamp": 28174859,
+              "vblank_total": 3004,
+              "last_job_entries": 2929,
+              "buffer_toggle": 1
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3008,
+            "cycle": 14799857463,
+            "hit": 9,
+            "registers_sha256": "2553ea5eac41319c1bbbe9c97b4dc62d0cadca6d41608a6fd4d7396242b50810",
+            "RAM_sha256": "99769fc09caf3fd8e5f1a07109deb8a4274c42890c149e3e25a18b2384ed615e",
+            "timer0": {
+              "raw_timer0": 3999,
+              "timer0_epoch": 28180480,
+              "post_wait_timestamp": 28184479,
+              "vblank_total": 3005,
+              "last_job_entries": 2930,
+              "buffer_toggle": 0
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3009,
+            "cycle": 14804767673,
+            "hit": 10,
+            "registers_sha256": "b4a93140654d96f4e1b912f903776f91207133db7e6ae5e820e130b292eaab87",
+            "RAM_sha256": "5fcd3cac18a408f052f34548f7399f39db92c43211e1c52a9a77229ddc0f56c0",
+            "timer0": {
+              "raw_timer0": 13589,
+              "timer0_epoch": 28180480,
+              "post_wait_timestamp": 28194069,
+              "vblank_total": 3006,
+              "last_job_entries": 2931,
+              "buffer_toggle": 1
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3010,
+            "cycle": 14809693799,
+            "hit": 11,
+            "registers_sha256": "a66ace943ba381feed7509bbe99d3d066d6466728e423770fd354a91062423a3",
+            "RAM_sha256": "52b31a74147ad6e5bd955007e99bb618b942722c3268bcccedce00074569cc02",
+            "timer0": {
+              "raw_timer0": 23210,
+              "timer0_epoch": 28180480,
+              "post_wait_timestamp": 28203690,
+              "vblank_total": 3007,
+              "last_job_entries": 2932,
+              "buffer_toggle": 0
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3011,
+            "cycle": 14814609140,
+            "hit": 12,
+            "registers_sha256": "0ebc6a713e6a24a425f1ff17a5ac5250e319c5a09d2ee029722fa7703dc1e144",
+            "RAM_sha256": "d974a8388f2e76f8b14a09369dcab3ab87fc439180b410263513b3ac7de4b3ca",
+            "timer0": {
+              "raw_timer0": 32811,
+              "timer0_epoch": 28180480,
+              "post_wait_timestamp": 28213291,
+              "vblank_total": 3008,
+              "last_job_entries": 2933,
+              "buffer_toggle": 1
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3012,
+            "cycle": 14819538682,
+            "hit": 13,
+            "registers_sha256": "79af30da3ef9e6ba392426abb58c430901259d8fbbf8e4d7dd65274d95692d2c",
+            "RAM_sha256": "0ea2a0de5c56361cc0e0af3791c9967a7859adaab4adff639e3b38f680aca55e",
+            "timer0": {
+              "raw_timer0": 42439,
+              "timer0_epoch": 28180480,
+              "post_wait_timestamp": 28222919,
+              "vblank_total": 3009,
+              "last_job_entries": 2934,
+              "buffer_toggle": 0
+            }
+          }
+        ],
+        "intervals": [
+          {
+            "from_hit": 6,
+            "to_hit": 7,
+            "frames": 1,
+            "EE_cycles": 4922253,
+            "timer_ticks_u32": 9614,
+            "raw_timer_ticks_u16": 9614,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": -115
+          },
+          {
+            "from_hit": 7,
+            "to_hit": 8,
+            "frames": 1,
+            "EE_cycles": 4920737,
+            "timer_ticks_u32": 9611,
+            "raw_timer_ticks_u16": 9611,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": -95
+          },
+          {
+            "from_hit": 8,
+            "to_hit": 9,
+            "frames": 1,
+            "EE_cycles": 4925388,
+            "timer_ticks_u32": 9620,
+            "raw_timer_ticks_u16": 9620,
+            "epoch_delta": 65536,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": -52
+          },
+          {
+            "from_hit": 9,
+            "to_hit": 10,
+            "frames": 1,
+            "EE_cycles": 4910210,
+            "timer_ticks_u32": 9590,
+            "raw_timer_ticks_u16": 9590,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": 130
+          },
+          {
+            "from_hit": 10,
+            "to_hit": 11,
+            "frames": 1,
+            "EE_cycles": 4926126,
+            "timer_ticks_u32": 9621,
+            "raw_timer_ticks_u16": 9621,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": 174
+          },
+          {
+            "from_hit": 11,
+            "to_hit": 12,
+            "frames": 1,
+            "EE_cycles": 4915341,
+            "timer_ticks_u32": 9601,
+            "raw_timer_ticks_u16": 9601,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": -371
+          },
+          {
+            "from_hit": 12,
+            "to_hit": 13,
+            "frames": 1,
+            "EE_cycles": 4929542,
+            "timer_ticks_u32": 9628,
+            "raw_timer_ticks_u16": 9628,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": 6
+          }
+        ],
+        "span": {
+          "EE_cycles": 34449597,
+          "frames": 7,
+          "timer_ticks_u32": 67285,
+          "raw_timer_ticks_u16": 1749,
+          "epoch_delta": 65536,
+          "vblank_delta": 7,
+          "last_job_delta": 7
+        },
+        "live_TIMER0": [
+          "mode=00000082",
+          "mode=00000082",
+          "mode=00000082",
+          "mode=00000082",
+          "mode=00000082",
+          "mode=00000082",
+          "mode=00000082",
+          "mode=00000082"
+        ],
+        "capture_registers_match_stored_timer": true,
+        "same_first_two_raw_captures_as_initial_pair": true,
+        "seed_SHA256": "7f761bff7817057391e739b9b009f5745ccabe0984a77c35d8c27e46b5ff4e37",
+        "source_and_normal_cards_unchanged": true,
+        "process_reaped": true,
+        "forced_kill": false,
+        "exit": 0,
+        "actual_stop": "frame limit reached",
+        "GUI": false,
+        "physical_audio": false
+      },
+      "reference": {
+        "binary_sha256": "632669a95f94c3c86bdaad7d1b6326bc766957ba12fb3e31adf2e7394feb87eb",
+        "result": {
+          "private_file": ".work/m5-game-timing/2026-11-18/gow1-reference-wrap-01/result.json",
+          "sha256": "3808d27631056e5087a5cd811459a1d60d1815191186a4bd4c2dc1bdb8726381"
+        },
+        "all_original_instruction_bytes_present": true,
+        "raw_metadata": [
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3005,
+            "cycle": 14784801628,
+            "hit": 6,
+            "registers_sha256": "bf26f8fdf7e9a84471a93ef554c6f659a26c23ad5de32c132848c6bf779abc4c",
+            "RAM_sha256": "97f15da0a6dc61598e63c7fbd7474acc70e78d73c6d75572d3173f40cc541ee4",
+            "timer0": {
+              "raw_timer0": 60967,
+              "timer0_epoch": 25886720,
+              "post_wait_timestamp": 25947687,
+              "vblank_total": 2936,
+              "last_job_entries": 2693,
+              "buffer_toggle": 1
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3006,
+            "cycle": 14789734702,
+            "hit": 7,
+            "registers_sha256": "79744dbd82de630e309f8057decd69b0342ab4181591eb105c4ffedae66b88c1",
+            "RAM_sha256": "44688c5c6cd2d41984ddde9b952b1b583dbe538223c4b94aa78731256a71208a",
+            "timer0": {
+              "raw_timer0": 5066,
+              "timer0_epoch": 25952256,
+              "post_wait_timestamp": 25957322,
+              "vblank_total": 2937,
+              "last_job_entries": 2694,
+              "buffer_toggle": 0
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3007,
+            "cycle": 14794649324,
+            "hit": 8,
+            "registers_sha256": "f4bba9123ee9a1100f8aa7acb9b0c004b4d892ebe5602eb13e560cc1d3887359",
+            "RAM_sha256": "1cca74d651a1685362e44fc3c5a00b7f66ed6c75781383d43e3d3a7095f499c8",
+            "timer0": {
+              "raw_timer0": 14665,
+              "timer0_epoch": 25952256,
+              "post_wait_timestamp": 25966921,
+              "vblank_total": 2938,
+              "last_job_entries": 2695,
+              "buffer_toggle": 1
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3008,
+            "cycle": 14799565884,
+            "hit": 9,
+            "registers_sha256": "e436d373a0dbffa0b7c6a64f4be2bb1499c3328ca08a1591e7563eb6c9b06911",
+            "RAM_sha256": "98da5f6ad97516be1553b3d0313c74916ce0ba5ccbbb7ca1a67c94685ccd5205",
+            "timer0": {
+              "raw_timer0": 24268,
+              "timer0_epoch": 25952256,
+              "post_wait_timestamp": 25976524,
+              "vblank_total": 2939,
+              "last_job_entries": 2696,
+              "buffer_toggle": 0
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3009,
+            "cycle": 14804481724,
+            "hit": 10,
+            "registers_sha256": "2efede5f2aa37f4e9d86d397789d211f74abe93b61016c3ac05e31045c41b0f5",
+            "RAM_sha256": "92846bfc6b91f0eb9ee3293e3b888637a5f8b50a41b8184e8e46356a2abd36d3",
+            "timer0": {
+              "raw_timer0": 33869,
+              "timer0_epoch": 25952256,
+              "post_wait_timestamp": 25986125,
+              "vblank_total": 2940,
+              "last_job_entries": 2697,
+              "buffer_toggle": 1
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3010,
+            "cycle": 14809403084,
+            "hit": 11,
+            "registers_sha256": "dfe6f315a553d261ec3731d1f41170e711ce05fe92d482723c5260e108210588",
+            "RAM_sha256": "1edb132bc527bc2a9ee241c2f9a9c61111e1c5055beda0cf2be9c337b8ce092c",
+            "timer0": {
+              "raw_timer0": 43481,
+              "timer0_epoch": 25952256,
+              "post_wait_timestamp": 25995737,
+              "vblank_total": 2941,
+              "last_job_entries": 2698,
+              "buffer_toggle": 0
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3011,
+            "cycle": 14814334684,
+            "hit": 12,
+            "registers_sha256": "cbadcd6e49dbee90094353658f61a81495d935c86b444d4e23ea4c715e3ed95a",
+            "RAM_sha256": "c8d77d7380f2c6e9ba79fbedd01708c62330d102191e3f04cf94ea6553bd19f8",
+            "timer0": {
+              "raw_timer0": 53113,
+              "timer0_epoch": 25952256,
+              "post_wait_timestamp": 26005369,
+              "vblank_total": 2942,
+              "last_job_entries": 2699,
+              "buffer_toggle": 1
+            }
+          },
+          {
+            "site_pc": 1549172,
+            "raw_context_pc": 1549172,
+            "frame": 3012,
+            "cycle": 14819255794,
+            "hit": 13,
+            "registers_sha256": "a9b3a3aa6ea848a824997c3607951b4977018afcc9e3dcbeb50b574b1a430f3c",
+            "RAM_sha256": "aa615e1e1e9af3ca4e19de6c16279fd356325ad3ece3d3aeffa018f9a17b1f87",
+            "timer0": {
+              "raw_timer0": 62724,
+              "timer0_epoch": 25952256,
+              "post_wait_timestamp": 26014980,
+              "vblank_total": 2943,
+              "last_job_entries": 2700,
+              "buffer_toggle": 0
+            }
+          }
+        ],
+        "intervals": [
+          {
+            "from_hit": 6,
+            "to_hit": 7,
+            "frames": 1,
+            "EE_cycles": 4933074,
+            "timer_ticks_u32": 9635,
+            "raw_timer_ticks_u16": 9635,
+            "epoch_delta": 65536,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": -46
+          },
+          {
+            "from_hit": 7,
+            "to_hit": 8,
+            "frames": 1,
+            "EE_cycles": 4914622,
+            "timer_ticks_u32": 9599,
+            "raw_timer_ticks_u16": 9599,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": -66
+          },
+          {
+            "from_hit": 8,
+            "to_hit": 9,
+            "frames": 1,
+            "EE_cycles": 4916560,
+            "timer_ticks_u32": 9603,
+            "raw_timer_ticks_u16": 9603,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": -176
+          },
+          {
+            "from_hit": 9,
+            "to_hit": 10,
+            "frames": 1,
+            "EE_cycles": 4915840,
+            "timer_ticks_u32": 9601,
+            "raw_timer_ticks_u16": 9601,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": 128
+          },
+          {
+            "from_hit": 10,
+            "to_hit": 11,
+            "frames": 1,
+            "EE_cycles": 4921360,
+            "timer_ticks_u32": 9612,
+            "raw_timer_ticks_u16": 9612,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": 16
+          },
+          {
+            "from_hit": 11,
+            "to_hit": 12,
+            "frames": 1,
+            "EE_cycles": 4931600,
+            "timer_ticks_u32": 9632,
+            "raw_timer_ticks_u16": 9632,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": 16
+          },
+          {
+            "from_hit": 12,
+            "to_hit": 13,
+            "frames": 1,
+            "EE_cycles": 4921110,
+            "timer_ticks_u32": 9611,
+            "raw_timer_ticks_u16": 9611,
+            "epoch_delta": 0,
+            "vblank_delta": 1,
+            "last_job_delta": 1,
+            "buffer_toggled": true,
+            "EE_minus_512_timer_ticks": 278
+          }
+        ],
+        "span": {
+          "EE_cycles": 34454166,
+          "frames": 7,
+          "timer_ticks_u32": 67293,
+          "raw_timer_ticks_u16": 1757,
+          "epoch_delta": 65536,
+          "vblank_delta": 7,
+          "last_job_delta": 7
+        },
+        "live_TIMER0": [
+          "mode=00000082 divisor=512",
+          "mode=00000082 divisor=512",
+          "mode=00000082 divisor=512",
+          "mode=00000082 divisor=512",
+          "mode=00000082 divisor=512",
+          "mode=00000082 divisor=512",
+          "mode=00000082 divisor=512",
+          "mode=00000082 divisor=512"
+        ],
+        "capture_registers_match_stored_timer": true,
+        "same_first_two_raw_captures_as_initial_pair": true,
+        "seed_SHA256": "5519293452560354dfa96d13c42bd9ffe2af0a8f2b5a1fbcdc14d0035cd5e88b",
+        "source_and_normal_cards_unchanged": true,
+        "process_reaped": true,
+        "forced_kill": false,
+        "exit": 0,
+        "actual_stop": "PC breakpoint",
+        "GUI": false,
+        "physical_audio": false,
+        "final_original_snapshot_matches_entire_last_capture_RAM": true
+      }
+    },
+    "first_capture_cross_engine_architectural_differences": [
+      "GPR[2].w[2]",
+      "GPR[2].w[3]",
+      "GPR[3].w[0]",
+      "GPR[3].w[2]",
+      "GPR[3].w[3]",
+      "GPR[4].w[2]",
+      "GPR[4].w[3]",
+      "GPR[6].w[0]",
+      "GPR[12].w[2]",
+      "GPR[12].w[3]",
+      "GPR[13].w[2]",
+      "GPR[14].w[2]",
+      "GPR[14].w[3]",
+      "GPR[15].w[2]",
+      "GPR[15].w[3]",
+      "GPR[24].w[0]",
+      "GPR[25].w[0]",
+      "GPR[25].w[1]",
+      "GPR[26].w[0]",
+      "FPR[3]",
+      "FPR[7]",
+      "FPR[8]",
+      "FPR[9]",
+      "FPR[10]",
+      "FPR[11]",
+      "FPR[12]",
+      "FPR[13]",
+      "FPR[14]",
+      "FACC"
+    ],
+    "first_capture_cross_engine_RAM_different_bytes": 9408314,
+    "within_engine_live_timer_clock": {
+      "mode": 130,
+      "EE_divisor": 512,
+      "EE_Hz": 294912000,
+      "timer_Hz": 576000
+    },
+    "span_difference_native_minus_reference": {
+      "timer_ticks": -8,
+      "microseconds": -13.88888888888889,
+      "EE_cycles": -4569
+    },
+    "interpretation": "Both streams observe one vblank and one last-job entry per interval, alternating buffers and one 16-bit TIMER0 wrap over the span. Raw intervals are retained. No tolerance chosen to declare timing equivalence.",
+    "same_instruction_does_not_mean_same_state": true
+  },
+  "limits": [
+    "Software reference, not a new console capture.",
+    "Own fixture qualifies architectural payload and the stated ELF-owned RAM only; raw clocks/context PC differ.",
+    "Actual game captures use separate restored paths; no full-state/physics/AI/animation equivalence.",
+    "Probe cycles may be batched within an AOT block; absolute cycle values are not an instruction-accurate timing oracle.",
+    "Eight observations across seven vblanks do not establish sustained cadence, initial phase, hsync/blanking, timer IRQs or AV sync.",
+    "Original EE interpreter breakpoint capture remains unqualified.",
+    "No graphics fidelity, FPS, real-audio, window transition, controller or snapshot reconstruction acceptance.",
+    "Commercial code, RAM, full registers and raw snapshots remain private and ignored.",
+    "Original breakpoint placement can also change recompiler cycle accounting; raw cycles remain diagnostic, not instruction-accurate timing acceptance."
+  ],
+  "related_same_input_function_comparison": "gow1-leaf-state.json"
+}

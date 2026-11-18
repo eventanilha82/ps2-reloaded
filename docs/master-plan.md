@@ -38,6 +38,10 @@ permanece experimental, com condição de retirada documentada na
 - [x] Leitura NUM de UNPACK parcial contra o núcleo original: 80 casos,
   48→0 divergências e restauração de payload parcial em controles próprios.
   [C49](evidence/vif-partial-num.json).
+- [x] Captura GPR/FPR/RAM no mesmo PC qualificada com programa próprio: dois
+  pontos, todas as lanes e controle negativo. Primeiras observações TIMER0
+  de GoW I preservam estados/intervalos distintos; o aceite global segue aberto.
+  [Método e limites](evidence/ee-pc-alignment.json).
 - [x] Cadência estável de seis modos CRT e prazos sem atraso acumulado;
   30 execuções AOT e dois ciclos de estado. [C48](evidence/video-timing.json).
 - [x] Segunda Hydra de GoW I e transição submersa revalidadas no C47 e na
@@ -61,6 +65,12 @@ permanece experimental, com condição de retirada documentada na
   além dos três slots de Shipwrecked Vessel. Perfil regional e API OSD
   moderna completa exigem implementação própria.
 - [ ] Validar o controle físico substituto quando estiver disponível.
+
+A comparação local de duas rotinas de GoW I reutiliza o archive normal e
+a mesma entrada original. Uma coincide em registradores/RAM; a outra mantém
+divergências SQRT SSE/PS2Float sem expectativa independente para os novos
+operandos. Isso não fecha os critérios globais acima.
+[Estados e limites](evidence/gow1-leaf-state.json).
 
 As observações de console publicadas e as execuções de núcleo original são
 fontes diferentes. Normalização de clocks, imagens ou bytes para forçar

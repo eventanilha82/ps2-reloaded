@@ -79,6 +79,67 @@ interna preparam a comparação, mas não estabelecem alinhamento com o AOT,
 equivalência de estado ou timing PS2. O coletor público acima mantém seu
 comportamento com janela. [Qualificação e limites](evidence/pcsx2-headless-reference.json).
 
+### Captura no mesmo ponto de instrução
+
+O hook `probe()` existente do recompilador AOT e os breakpoints do debugger
+original permitem observar o estado antes de uma instrução guest. O mesmo
+serializer próprio, `tests/ee_pc_capture.hpp`, grava 171 palavras de
+GPR/FPR/HI/LO/SA/FACC/FCR31 e os 32 MiB de RAM. PC semântico, PC bruto do
+contexto, frame, ciclo EE e ocorrência ficam separados no pacote little-endian
+`EEPCAP1`. O PC do contexto pode representar o dispatch; ciclos AOT podem
+estar agrupados até o fim do bloco. Nenhum desses campos é reescrito na análise para
+forçar igualdade.
+
+`tests/ee_pc_fixture.py` produz um ELF próprio com dois pontos antes/depois
+de um store. Nativo e recompilador EE original coincidem nas 171 palavras e
+nos 16.384 bytes pertencentes ao ELF em ambos os pontos. A comparação
+cruzada dos pontos acusa quatro bytes de RAM diferentes. A RAM inteira
+difere pela inicialização; o interpretador original não atingiu o breakpoint
+e não está qualificado nesse caminho. As expectativas próprias ficam em
+`tests/fixtures/ee-pc-reference.json`.
+
+```sh
+python3 scripts/ee_pc_capture.py .work/<nativo> .work/<referencia> --ram-range 0x100000:0x4000
+```
+
+O leitor exige pacote e RAM completos, compara todas as lanes e devolve erro
+para diferenças de PC semântico, registradores ou RAM selecionada. Sem
+`--ram-range`, compara todos os 32 MiB. O relatório conserva os metadados
+originais; igualdade nesse escopo não aceita timing nem estado completo de jogo.
+
+Em GoW I, a primeira observação cobre oito retornos consecutivos de uma
+leitura do TIMER0 após vblank por runtime, com modo/divisor verificados e
+wrap de 16 bits. As duas séries têm sete avanços de vblank e buffers
+alternados. Usam checkpoints próprios de cada motor: chegar ao mesmo PC
+não torna os estados equivalentes. Registradores/RAM divergem e os intervalos
+brutos permanecem distintos. O jogo não recebe patch de comportamento;
+o AOT diagnóstico acrescenta somente uma chamada ao hook já existente.
+[Dados, hashes e limites](evidence/ee-pc-alignment.json).
+
+#### Funções com a mesma entrada
+
+Para isolar a tradução AOT, capture a entrada e o retorno de uma rotina
+folha no mesmo processo original. Forneça os registradores e a RAM completos
+da entrada à função já compilada no archive normal. Isso elimina diferenças
+de cena/save da comparação local, sem trocar instruções do jogo. Confira
+registradores, toda a RAM e escritas fora dos destinos previstos.
+
+Duas rotinas matemáticas de GoW I têm essa comparação. Uma coincide nas
+171 palavras e nos 32 MiB; alterar um parâmetro numa cópia privada muda seis
+campos e 12 bytes de saída. A outra mantém 13 palavras e oito bytes distintos.
+Breakpoints nos operandos isolam duas SQRT: o caminho SSE do PCSX2 2.8.2 usa
+arredondamento IEEE; o AOT usa o modelo inteiro PS2Float integrado em C47.
+Esses resultados diferem em um ULP e se propagam. As expectativas de console
+já publicadas têm cobertura finita e não resolvem esses novos operandos;
+a divergência permanece registrada, sem mudar o runtime para forçar consenso.
+
+A chamada isolada não inicializa scheduler/GS. Frame/ciclo de saída são
+explicitamente indisponíveis, representados por zero. Breakpoints adicionais
+na referência também podem alterar o contador de ciclos do recompilador sem
+mudar registradores/RAM. Esta prova cobre resultados funcionais locais;
+timing, sistema completo e comportamento do jogo mantêm gates próprios.
+[Entradas, identidades e limites](evidence/gow1-leaf-state.json).
+
 ## Registradores de controle FPU
 
 `tests/fpu_control_fixture.py` executa transferências CFC1/CTC1 e armazena

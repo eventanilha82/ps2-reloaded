@@ -93,6 +93,18 @@ O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com
 o AOT nativo; estados e timing dos jogos mantêm validação independente aberta.
 
+A captura por instrução verifica GPR/FPR/HI/LO/SA e RAM própria antes/depois
+de um store. Em GoW I, oito observações consecutivas de TIMER0/vblank por
+runtime incluem wrap, mas partem de checkpoints distintos e não coincidem
+em registradores/RAM. O mesmo PC não homologa estado completo ou timing.
+[Escopo](evidence/ee-pc-alignment.json).
+
+Duas rotinas matemáticas de GoW I foram comparadas com a mesma entrada
+capturada. Uma coincide integralmente nos 171 campos e nos 32 MiB; a outra
+mantém 13 campos/oito bytes distintos, isolados em modelos SQRT diferentes.
+Não há expectativa independente de console para esses novos operandos.
+A tradução AOT normal foi preservada. [Escopo](evidence/gow1-leaf-state.json).
+
 C22 acrescenta [77 casos de controle FPU](evidence/fpu-control.json) baseados
 em observações de hardware publicadas por terceiros. Isso cobre transferências
 CFC1/CTC1, sem certificar exceções aritméticas ou fidelidade completa da FPU.

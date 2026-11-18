@@ -92,6 +92,18 @@ The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
 native AOT; independent game-state and timing acceptance remains open.
 
+Instruction-boundary captures check GPR/FPR/HI/LO/SA and own RAM before/after
+one store. In GoW I, eight consecutive TIMER0/vblank observations per runtime
+include a wrap but start from different checkpoints and disagree in
+registers/RAM. The same PC does not accept whole-game state or timing.
+[Scope](../evidence/ee-pc-alignment.json).
+
+Two GoW I math functions were compared on identical captured input. One
+matches all 171 fields/32 MiB; the other retains 13 differing fields/eight
+bytes, isolated to different SQRT models. No independent console expectation
+is available for these new operands. Normal AOT translation is preserved.
+[Scope](../evidence/gow1-leaf-state.json).
+
 C22 adds [77 FPU control cases](../evidence/fpu-control.json) based on
 third-party published hardware observations. This covers CFC1/CTC1 transfers,
 without certifying arithmetic exceptions or complete FPU fidelity.
