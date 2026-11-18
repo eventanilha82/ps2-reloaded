@@ -82,6 +82,16 @@ This qualifies local consumption with prepared dependencies, without claiming
 a download installation on a clean machine or experimental GS/Metal adoption.
 [Artifact, hashes and limits](../evidence/macos-package.json).
 
+The GS/Metal candidate at `ef706ca` also comes from clean `main` and includes
+pinned sources/shaders. An extraction outside the project bootstraps and builds
+AOT/GS with network and original-checkout reads denied, without Rust/Cargo and
+with package files preserved. The GPU component passes 8,490 own cases; the
+CLI runs own four-frame loops at 1×/2×/4× with Homebrew/GS-cache reads denied.
+Those loops submit no drawing primitives; component pixel checks are separate.
+Build headers/libraries remain the same host's installed versions. This does
+not qualify clean-machine downloads, updates, games or FPS/audio.
+[Artifact, controls and limits](../evidence/macos-native-gs-package.json).
+
 ## GS/Metal libraries
 
 `build-gs` prepares copies of the eight dylibs actually linked to native GS,
@@ -102,7 +112,7 @@ audio and no windows; they do not accept game fidelity or FPS.
 [Evidence and limits](../evidence/macos-gs-libraries.json).
 
 The C48-qualified ZIP covers the previous default runtime. The GS/Metal
-input option above prepares the next consumer qualification; backend adoption,
+input option has local cached-dependency qualification; backend adoption,
 installation/update and delivery criteria remain open.
 
 ## Delivery criteria

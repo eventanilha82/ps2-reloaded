@@ -34,8 +34,8 @@ Zstandard e libwebp em `pins.toml`; o comando não as instala.
 A seção `gs_macos_runtime` fixa as oito dylibs e os avisos das seis famílias
 instaladas, incluindo Brotli/SharpYUV. Novos artefatos GS/Metal recebem cópias
 verificadas com caminhos/assinaturas adaptados, sem alterar suas instruções.
-Os notices acompanham o conjunto privado; o ZIP CLI qualificado ainda não
-inclui esse runtime gráfico. [Preparação e escopo](docs/distribution.md#bibliotecas-do-gsmetal).
+Os notices acompanham o conjunto privado gerado por `build-gs`.
+[Preparação e escopo](docs/distribution.md#bibliotecas-do-gsmetal).
 O modo `--gs-source-archive` do pacote inclui o archive original de fontes
 PCSX2 fixado e três bibliotecas de shaders Metal correspondentes, sob a GPL
 do GS. Revisão, origem e hashes acompanham `package.json.native_gs`; o archive

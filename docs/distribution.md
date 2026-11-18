@@ -81,6 +81,17 @@ Isso qualifica o consumo local com dependências preparadas, sem comprovar uma
 instalação por download em máquina limpa ou adoção do GS/Metal experimental.
 [Artefato, hashes e limites](evidence/macos-package.json).
 
+O candidato GS/Metal da revisão `ef706ca` também parte de `main` limpa e
+inclui as fontes/shaders fixados. Uma extração fora do projeto executa o
+bootstrap e compila AOT/GS com rede e leitura do checkout original bloqueadas,
+sem Rust/Cargo e preservando os arquivos do pacote. O componente GPU passa
+8.490 casos próprios; a CLI executa loops próprios de quatro frames em
+1×/2×/4× com Homebrew/cache GS bloqueados. Esses loops não desenham primitivas;
+o gate de pixels do componente é separado. Headers/bibliotecas de build
+continuam sendo os instalados no mesmo host. Não qualifica download em máquina
+limpa, atualização, jogos ou FPS/áudio.
+[Artefato, controles e limites](evidence/macos-native-gs-package.json).
+
 ## Bibliotecas do GS/Metal
 
 `build-gs` prepara cópias das oito dylibs efetivamente ligadas ao GS nativo,
@@ -101,7 +112,7 @@ sem janela, com áudio dummy, que não aceitam fidelidade dos jogos ou FPS.
 [Evidência e limites](evidence/macos-gs-libraries.json).
 
 O ZIP qualificado em C48 cobre o runtime padrão anterior. A opção de
-entradas GS/Metal acima prepara a próxima qualificação de consumo; adoção
+entradas GS/Metal tem qualificação local com dependências preparadas; adoção
 do backend, instalação/atualização e critérios de entrega permanecem abertos.
 
 ## Critérios de entrega

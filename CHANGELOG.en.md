@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Opt-in GS/Metal package:** `--gs-source-archive` includes hashed GS sources
+  and three shaders. Rust consumes packaged resources; the prebuilt CLI
+  orchestrates local builds with pinned dependencies, without a consumer Rust
+  toolchain.
+
 - **Partial VIF NUM (C49):** the counter accounts for received payload,
   retaining the decoder and state format. Eighty original-core cases:
   48→0 differences; prior VIF gates and partial-state controls preserved.

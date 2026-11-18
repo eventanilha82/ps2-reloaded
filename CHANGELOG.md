@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Pacote GS/Metal opt-in:** `--gs-source-archive` inclui fontes GS e três
+  shaders por hash. Rust consome os recursos empacotados; a CLI pronta
+  orquestra o build local com dependências fixadas, dispensando o toolchain Rust
+  na instalação de consumo.
+
 - **VIF NUM parcial (C49):** o contador considera o payload já recebido,
   preservando o decoder e o formato de estados. Oitenta casos contra o núcleo
   original: 48→0 divergências; gates VIF anteriores e estados parciais preservados.

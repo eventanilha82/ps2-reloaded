@@ -117,9 +117,10 @@ esticar a saída não atende ao critério.
 - [x] Dylibs transitivas GS/Metal e avisos fixados/copiados por hash, com
   caminhos relativos. Prova própria fora do projeto e boots dos dois jogos
   com Homebrew/cache GS negados. [Escopo](evidence/macos-gs-libraries.json).
-- [x] Opção de pacote com archive GS e três shaders Metal fixados, mantendo
-  requisitos de headers/dylibs locais e aceites de consumo/backend separados.
-  [Contrato](distribution.md#entradas-gsmetal-no-pacote).
+- [x] Pacote GS opt-in de `main` limpa com fontes/shaders por hash; bootstrap,
+  build AOT/GS e execução própria em 1×/2×/4× fora do checkout. Rede/leitura
+  da origem bloqueadas, sem toolchain Rust; headers/dylibs já instalados. Sem aceite de
+  jogos/FPS/áudio ou instalação limpa. [Escopo](evidence/macos-native-gs-package.json).
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
 - [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.

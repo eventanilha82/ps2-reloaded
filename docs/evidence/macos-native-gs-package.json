@@ -1,0 +1,262 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "milestone": "M7 partial native macOS packaging",
+  "status": "Clean-source GS-input ZIP and same-host cached-dependency consumer qualified; trusted distribution, accepted game backend and other platforms remain open",
+  "artifact": {
+    "directory": ".work/m7-package/1795007065051632000/ps2-reloaded-macos-arm64",
+    "archive": "dist/ps2-reloaded-macos-arm64-1795007065051632000.zip",
+    "sha256": "1eb577dae37a8c5fe8a6f4724accdc385249c6e3d45e707ef7a47e34b99bd2d5",
+    "bytes": 28589294,
+    "source_commit": "ef706cafbd800104d9221e582b086166cdad7e33",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 491,
+    "native_gs_inputs": true
+  },
+  "inventory": {
+    "private_file": ".work/m7-package/1795007065051632000/ps2-reloaded-macos-arm64/package.json",
+    "sha256": "b207992cb1a49b0f5da13c23d77a764e5c1e3b5f6d5e371548d57f32fde41676"
+  },
+  "contents": {
+    "prebuilt_CLI": "macOS ARM64, ad-hoc signed",
+    "publishable_source_and_notices": true,
+    "resolved_Rust_crates_with_notices": 54,
+    "native_GS_inputs": {
+      "backend": "metal",
+      "experimental": true,
+      "version": "v2.8.2",
+      "source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "source_url": "https://codeload.github.com/PCSX2/pcsx2/tar.gz/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "license": "GPL-3.0+",
+      "source_archive": "share/gs-source/pcsx2-source.tar.gz",
+      "metal_resource_directory": "share/gs-metal/v2.8.2",
+      "files": {
+        "share/gs-source/pcsx2-source.tar.gz": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+        "share/gs-metal/v2.8.2/default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a",
+        "share/gs-metal/v2.8.2/Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+        "share/gs-metal/v2.8.2/Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53"
+      },
+      "build_headers_libraries_bundled": false,
+      "default_backend_changed": false
+    },
+    "game_generated_code_commercial_inputs_cards_developer_caches_in_ZIP": false
+  },
+  "consumer": {
+    "fresh_extraction": true,
+    "outside_developer_project": true,
+    "path_with_apostrophe_and_non_ASCII": true,
+    "pristine_inventory_and_strict_signature_verified": true,
+    "unprepared_dependency_refusal": true,
+    "real_bootstrap": "bash scripts/bootstrap.sh --dependencies-only",
+    "no_Rust_Cargo_invocation": true,
+    "packaged_CLI_unchanged": true,
+    "packaged_files_changed": [],
+    "own_test_manifest_added": "games/gsprobe.toml, after pristine verification",
+    "GS_source_and_three_shaders_from_ZIP": true,
+    "installed_PCSX2_app_present_in_consumer": false,
+    "build_dependencies": "Same-host pinned installed headers/libraries and copied open Git sources/artifacts; identical installed CMake/Ninja binaries/data, no new versions",
+    "source_checkout_reads_and_network_denied_during_bootstrap_build_runtime": true,
+    "Homebrew_and_GS_build_cache_reads_denied_during_native_runs": true,
+    "normal_runner_and_receipt_unchanged": true,
+    "normal_runtime_run_also_completed": true,
+    "record": {
+      "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/result.json",
+      "sha256": "46caed38aa676ca21b793968f35645ea5c60a01a04cec1e7b16ccc9110ee3bcc"
+    },
+    "state_record": {
+      "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/state.json",
+      "sha256": "c9ef3c97e8a6a89955655b05dcc3c51b71fc645b7b38993f0b96e4ec0ebe744f"
+    },
+    "tool_seed_record": {
+      "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/tool-seeding.json",
+      "sha256": "7f6a9502fba25c69b10bfa9be6b14c4fd16e8a0f88cba4a399cd22a10a15e17f"
+    }
+  },
+  "component_GPU_gate": {
+    "built_from_included_source_archive": true,
+    "binary_sha256": "46dfcbe72cf989d4837a065211102f7e9ce17b15446e763e820a7be51965e00b",
+    "session_cases": 8490,
+    "checks": 871375320,
+    "failures": 0,
+    "host_errors": 0,
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "actual_GPU_GIF_pixel_state_ownership_cases": true,
+    "guest_CPU_started": false,
+    "explicit_stop": "GS AOT session fixture completed; no guest CPU started",
+    "stdout": {
+      "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/component-gpu-checks-owned-cwd.stdout",
+      "sha256": "482ed8fd48330094b9737996cb87331c688c6dd6299a6fc75041f491018d6161"
+    }
+  },
+  "actual_CLI_native_runs": [
+    {
+      "scale": 1,
+      "frames": 4,
+      "GS_qwords": 0,
+      "GS_primitives": 0,
+      "host_errors": 0,
+      "fixture": "Own EE SetGsCrt/timing loop; these CLI calls do not submit drawing packets",
+      "actual_halt": "frame limit reached",
+      "owner_teardown": true,
+      "exit": 0,
+      "log": {
+        "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/native-run-1x-runner.log",
+        "sha256": "6c5fc524741a48d2f6360059e719894e412b8e84feae73ab1cc05125c8d9f6d8"
+      }
+    },
+    {
+      "scale": 2,
+      "frames": 4,
+      "GS_qwords": 0,
+      "GS_primitives": 0,
+      "host_errors": 0,
+      "fixture": "Own EE SetGsCrt/timing loop; these CLI calls do not submit drawing packets",
+      "actual_halt": "frame limit reached",
+      "owner_teardown": true,
+      "exit": 0,
+      "log": {
+        "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/native-run-2x-runner.log",
+        "sha256": "00d1c17d28cfc13d6e6f5e839d8ca53d72bddd3d01c7a612dd9b0154746321f7"
+      }
+    },
+    {
+      "scale": 4,
+      "frames": 4,
+      "GS_qwords": 0,
+      "GS_primitives": 0,
+      "host_errors": 0,
+      "fixture": "Own EE SetGsCrt/timing loop; these CLI calls do not submit drawing packets",
+      "actual_halt": "frame limit reached",
+      "owner_teardown": true,
+      "exit": 0,
+      "log": {
+        "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/native-run-4x-runner.log",
+        "sha256": "5908e083240959fdeac4072e2cc32c7aac3ff5166df821352f51b22ab706c3ec"
+      }
+    }
+  ],
+  "native_artifact": {
+    "runner_sha256": "5d7fa8dc8567da1185d3661dcbbf680025bd8382674c21b000585271c5cd5791",
+    "origin_sha256": "9eb9af057648218c27ab530dffa809a2f7ead73d7800434685dfec3a04dfe17d",
+    "library_bundle_identity": "5686b0e0755c11da5983c22aa984045369704a604efd8c4cdfaf5b70fa1d43b0",
+    "dylibs": 8
+  },
+  "denial_controls": {
+    "origin-control-allowed": {
+      "exit": 0,
+      "observed": "READ_ALLOWED"
+    },
+    "origin-control-denied": {
+      "exit": 73,
+      "observed": "READ_DENIED"
+    },
+    "library-control-allowed": {
+      "exit": 0,
+      "observed": "LIBRARY_ALLOWED"
+    },
+    "library-control-denied": {
+      "exit": 73,
+      "observed": "LIBRARY_DENIED"
+    },
+    "network-control-allowed": {
+      "exit": 0,
+      "observed": "NETWORK_ALLOWED"
+    },
+    "network-control-denied": {
+      "exit": 74,
+      "observed": "NETWORK_DENIED"
+    },
+    "cache-control-allowed": {
+      "exit": 0,
+      "observed": "READ_ALLOWED"
+    },
+    "cache-control-denied": {
+      "exit": 73,
+      "observed": "READ_DENIED"
+    }
+  },
+  "processes": {
+    "recorded_children": 36,
+    "all_reaped": true,
+    "forced_kills": 0,
+    "timeouts": 0
+  },
+  "retained_harness_corrections": {
+    "component_initial_attempt": {
+      "exit": -6,
+      "cause": "The test-only Host.cpp uses cwd/tmp. Initial cwd was the extracted project without tmp; the unchanged binary passed from the owned directory containing tmp.",
+      "initial_stderr": {
+        "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/component-gpu-checks.stderr",
+        "sha256": "0fbcf8a8802e6b60932390434088ec69866834d76d4dc160a88b0a2aaf5c7003"
+      },
+      "corrected_stdout": {
+        "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/component-gpu-checks-owned-cwd.stdout",
+        "sha256": "482ed8fd48330094b9737996cb87331c688c6dd6299a6fc75041f491018d6161"
+      }
+    },
+    "scale_log_predicate": {
+      "cause": "Private validator initially expected internal scale 1x; the actual strict tag is requested=1 effective=1 backend=GS/metal.",
+      "completed_1x_process_revalidated_without_rerun": true,
+      "1x_stdout": {
+        "private_file": ".work/m7-native-inputs/2026-11-18/consumer-01/native-run-1x.stdout",
+        "sha256": "0b0769afb5dbfc89fd5a573923d473f85551abdfcbe15f5aba1f574bc9738177"
+      }
+    }
+  },
+  "protected_cards": [
+    {
+      "game": "gow1",
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged": true
+    },
+    {
+      "game": "gow2",
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged": true
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "role": "Original two-slot reference interchange baseline",
+      "unchanged": true
+    }
+  ],
+  "signing": {
+    "ad_hoc_strict_verify": true,
+    "Developer_ID_Application_available": false,
+    "notarized": false,
+    "trusted_distribution_ready": false
+  },
+  "validation": {
+    "project_check": "scripts/check.sh",
+    "Rust_tests": 35,
+    "Python_tests": 64,
+    "fmt_and_clippy": "passed",
+    "own_runtime_fixture_only": true
+  },
+  "limits": [
+    "Same-host offline cached-dependency consumer test; not a clean-machine download or installer qualification.",
+    "CMake/Ninja and open dependencies were copied from installed versions; GS build headers/libraries still come from the pinned host packages.",
+    "The GPU component exercises synthetic rendering separately from the EE fixture. The three CLI runs execute four-frame timing loops with zero GIF packets/primitives; they are not game graphics or frame-rate measurements.",
+    "No commercial game input, campaign, real-controller, focused window/audio, AV sync, sustained FPS or GPU performance acceptance.",
+    "Native GS remains opt-in. Default-backend adoption, install/update preservation and eventual retirement of superseded components retain separate criteria.",
+    "Ad hoc signing is not Developer ID or Apple notarization. No valid Developer ID Application identity is currently available.",
+    "Linux x86_64/Vulkan and Windows x86_64/Direct3D 12 builders/packages and actual execution remain open."
+  ],
+  "runtime_fixture": {
+    "generator": "tests/video_timing_fixture.py",
+    "generator_sha256": "286a4a2dd650db558326ba9553a1d26c7355591ac5424400f3387ba1f048f517",
+    "ELF_sha256": "9f5078348cb822dd7b881071a0f2a74a81620be31722ac82785e902ad0c589b5",
+    "ISO_sha256": "48bbf1ae0758f1f7d3de39ba81d3834033bbe20ce9decaa8be1fd3b9ac44a4b1",
+    "commercial_input": false,
+    "GS_drawing_packets_submitted": 0
+  }
+}
