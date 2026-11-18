@@ -73,6 +73,11 @@ foreach(target ps2runtime ps2_reloaded_gs_host ps2run_gs)
     target_compile_definitions(${target} PRIVATE "PS2_RELOADED_GS_HOST_REVISION=\"${PS2_RELOADED_INPUT_REVISION}\"")
 endforeach()
 
+# Candidate SPU2 is consumed by explicit checks before any game-runner adoption.
+if(PS2_RELOADED_GS_BACKEND STREQUAL "metal")
+    add_subdirectory("../../spu2" spu2 EXCLUDE_FROM_ALL)
+endif()
+
 # Own GIF/VRAM checks against the real runtime bridge; never starts a guest CPU.
 # Explicit test target, excluded from normal runner builds.
 if(PS2_RELOADED_GS_BACKEND STREQUAL "metal")

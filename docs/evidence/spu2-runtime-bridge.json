@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "date": "2026-11-18",
+  "contribution": "C51",
+  "kind": "Experimental original DSP/live IOP runtime bridge with decoded-block state history; explicit component targets only",
+  "base_commit": "9eb9e67f4fedf0f0ba1817298c2eef9ecc8b8acb",
+  "source_sha256": {
+    "crates/runtime-bridge/src/gs_runner.rs": "800e729842d56bec25faee57492f1beba9448e63b8e23774b265308ac27a49f2",
+    "native/gs_wgpu/runtime/CMakeLists.txt": "1b1c68416ba8f3b90e588aecc10ca4803a60ee8fa3c361e2181a0205029fb5ec",
+    "scripts/spu2_native_smoke.py": "db9d551d40a1d66ee6b6319c78553ab1c64565bf0f488e0912c40e08a145a56a",
+    "tests/fixtures/spu2-dsp-reference.json": "303359905a237a5975201ba0c642972478198fd36209ce9bd585e900475133d2",
+    "native/spu2/Bus.hpp": "df54c771fb7be625a50d6dccb10463d28254b015ebdb253f3170b13c80688d5a",
+    "native/spu2/CMakeLists.txt": "a824ff701e8054fc9014196eec305993163320a16d950985ad1ecab1ddd51ce5",
+    "native/spu2/Component.hpp": "f25c9e54d5558677dd45659c7df9b6eafbd5048934a12be6f4bbe8c7f51084ab",
+    "native/spu2/DmaWrapper.cpp": "e161d0612113699891e21b1236ad316fc10833f03c6088c249ef8c02d65b1407",
+    "native/spu2/HwWrapper.cpp": "8297aa1b130956966d0079566d1dc33c56ea6bbd15fc65bff1bf0f316d987dfb",
+    "native/spu2/InputWrapper.cpp": "ac646ef6993bd3432f8480d832c7b08f272c71b55d53ca6bf7a8a1eee9642ba7",
+    "native/spu2/README.en.md": "276945033230c6db76db518d3f08d4442d5e5288c103ad43a2bf57b61bfdeb7c",
+    "native/spu2/README.md": "f770cdec455de1b1f70d8bfa94cd02f7d99f8089425e1b82834d5076678284d5",
+    "native/spu2/RuntimeBridge.cpp": "4b533126f665cc6f6ec60fc93ace72edb9b2106f59b9f8476c79d79ac6b964fd",
+    "native/spu2/System.cpp": "f527b84b0ff53647b74940b76ed0929c4ea6242eb2bf0dd6d5a543d2d7b43be6",
+    "native/spu2/source.json": "b6dd00b4d6a6f237f6b1811d501ec840a34c4415c2714b30792a68c9d1e8d980",
+    "native/spu2/tests/Inputs.hpp": "55140fe836bb42cd3a07e6d7d27acc2fe4cea0272c76ea7d5a8e0c100d9fe3a7",
+    "native/spu2/tests/routing.cpp": "441d8cca1884c990979741d4fa5c98929a436b21bea0ad85118222f97fee1891",
+    "native/spu2/tests/state.cpp": "5d27014e1d03ade8225e47de0da53f521957f874767a0d2e276db2f82edd14b9"
+  },
+  "mechanism": {
+    "original_DSP": "Pinned PCSX2 2.8.2, fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3; original mixer/ADSR/interpolation/reverb/system/DMA/state bodies reused without game patches.",
+    "live_IOP": "Callbacks bind original bus accesses to actual runtime IOP RAM and MADR/TADR storage; no parallel RAM copy. Hardware jobs preserve IRQ/DMA processing and carry generation tokens.",
+    "state": "Original Freeze/Thaw plus reference-indexed decoded blocks, original cache metadata/null relationships, deferred DMA IRQ flags and pending 32-frame output batches. No host pointer is persisted; candidate component format 2.",
+    "build": "Rust includes native/spu2 and the common own stimulus header in runner identity. CMake validates 21 original source/header hashes. Explicit SPU2 targets are excluded from default game builds.",
+    "product_default_adopted": false
+  },
+  "public_gate": {
+    "command": "python3 scripts/spu2_native_smoke.py --build-dir <fresh-native-GS-cmake-build>",
+    "result": {
+      "private_file": ".work/spu2-native/1795020268113848000/result.json",
+      "sha256": "233349f7a3f94b9b1a7d1cfb9326bd8202c98b67c69ac4dbecda1266e2ff98a3"
+    },
+    "process": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/public-check-03/result.json",
+      "sha256": "2ff5c64bc3df6d2bc073d778baa03a5c36b334c83e2efc9f7b83237eb1d5026b"
+    },
+    "strict_equal": true,
+    "routing_cases": 20,
+    "entire_reference_output_files_equal": 120,
+    "extended_input_transcripts_equal": 12,
+    "source_inputs_verified": 165,
+    "staged_runtime_files_verified": 86,
+    "DMA_and_state_own_contract_checks": 115,
+    "fresh_processes": {
+      "dma-fresh": {
+        "complete_IOP_state_equal": true,
+        "state_sha256": "f472b4586a6703867f93631614ef8fdfc458e3fbf04157d4108da6c8e635be12"
+      },
+      "reverb-fresh": {
+        "complete_IOP_state_equal": true,
+        "state_sha256": "bae60007a07bfbd6ff7418bd38ed40ab80d2aa0e238ee6857a4d3fac9b539042",
+        "PCM_equal": true,
+        "PCM_sha256": "1578d3141379803cef950183d57781ad222fbf6a553beccde809d80ee9cd8cd5"
+      }
+    },
+    "guest_game_AOT_linked": false,
+    "guest_CPU_started": false,
+    "window_GPU_or_real_audio_opened": false,
+    "independent_reference": "Own frozen PCM/RAM/ENVX observations and input transcripts; original control vs same-body output tap qualifies 100 files. Final PCM capture is before DC filter/host transport, not an unmodified-core final-output recording.",
+    "timing_scope": "DMA deadlines in these own bridge tests check original-source contracts and real scheduler wiring; no independent physical-console timing claim.",
+    "original_DSP_files_verified_before_and_after": 21
+  },
+  "cache_history_diagnostic": {
+    "native_short_failure": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/dma-state-01/result.json",
+      "sha256": "a873d8dc5c19798667dde527067f69536c6c848582723215a6fa71030bc19876"
+    },
+    "native_long_failure": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/dma-state-long-control-01/result.json",
+      "sha256": "789a8eb79ae1aca97bde2f4d98cd3fe53b16c85383683b7f1629547e3fdb2562"
+    },
+    "native_before": {
+      "values": 2112,
+      "different_values": 456,
+      "first_different_value": 193,
+      "continuous_sha256": "1578d3141379803cef950183d57781ad222fbf6a553beccde809d80ee9cd8cd5",
+      "resumed_sha256": "8e126f81a9a70ce2bfbc91b548ae5689f43606c756e22e6694aead6a486c0e37"
+    },
+    "independent_original_control": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/ref-state-original-01/result.json",
+      "sha256": "9d833bfc81212652db61be77901d67b0d0df40e7685e3556ed7b425967d7bead"
+    },
+    "independent_tapped_control": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/ref-state-tapped-01/result.json",
+      "sha256": "fcb0dcb8497f74ab48e5dbf5f3a31033e87c6c9ddaf101ce29b99fccfa845536"
+    },
+    "independent_reference_source": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/ReferenceState.cpp",
+      "sha256": "a508ed0b98278f5162a8e65f6c8cd0fb507e0a901266bf5e54f3fe0e1f2f9697"
+    },
+    "original_before": {
+      "values": 2050,
+      "different_values": 456,
+      "first_different_value": 131,
+      "continuous_sha256": "fbea20093501bd785e5d8feac9f9ce2c7b4c369f6d12b7c8ed2c138e214f8b79",
+      "resumed_sha256": "77d434fdaf6613b22544beabb5a9d6a5607aef582b90ddf9f2e64b3fabac54b0"
+    },
+    "original_source_core_archive_unchanged": true,
+    "original_control_vs_tap_three_entire_RAM_captures_equal": true,
+    "original_active_block_restore_PCM_equal": true,
+    "original_active_block_restore_RAM_equal": true,
+    "original_active_block_restore_raw_state_equal_within_process": true,
+    "referenced_cache_lines_in_this_case": 1,
+    "input": "Own looping constant-nibble ADPCM, short-delay reverb; checkpoint at sample 95 and 1025 subsequent samples.",
+    "finding": "Pinned ThawIt clears the decoded cache but gives voices non-null SBuffer pointers. GetNextDataBuffered does not decode while SBuffer is non-null. Keeping the actual referenced block data and null/non-null relationships removes the observed transient without changing DSP calculations.",
+    "normalization_or_sample_alignment_applied": false,
+    "comparison_scope": "Each before/after waveform is compared in full within its capture protocol. The native host includes 31 pending pre-checkpoint frames; the original tap begins at sample 95. These two capture files are not cropped/aligned against each other. Raw original state has process-local cache pointers and is not compared across processes; original-mode empty PCM vectors are not audio observations."
+  },
+  "address_sanitizer": {
+    "build": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/address-build-01/result.json",
+      "sha256": "db1950965ddbd0da705b2c5b8b4c0cb059f6d23354cbd2928102d29ca621350f"
+    },
+    "run": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/address-check-01/result.json",
+      "sha256": "edc79900a5bf96cf11efaa79834066c9fb4ec6e9991482dbee3f42ad2401c535"
+    },
+    "checks": 115,
+    "result": "passed; no AddressSanitizer finding in exercised candidate/source units",
+    "scope": "Private prototype includes all new wrappers/original DSP source units with ASan; reused runtime/common static archives are not wholly instrumented. Leak detection disabled; not whole-product memory-safety acceptance."
+  },
+  "native_build": {
+    "build": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/public-gow1-build-01/build.json",
+      "sha256": "92530cf795061110ea15e1f4ee75c7c4c6a374c167e2e8e8dc6018127d0fa81a"
+    },
+    "origin": {
+      "private_file": ".work/gs-wgpu/runners/gow1/95328260fbe137047f79a307c4af5fe50d298f97b085ff59b37d8a1fb8791b2c/origin.json",
+      "sha256": "21ac9bd8f8a68e5ed8fea5814dd776065015dfd87822e039153f069e9ed106f0"
+    },
+    "runner_sha256": "53925c046e050f6c6e3b5322b23be3f6b9ab0a633eb1cde0ba396ca193a121b1",
+    "backend": "metal",
+    "game": "gow1",
+    "build_completed_not_executed": true,
+    "candidate_DSP_symbols_absent_from_default_runner": true,
+    "normal_receipt_and_save_writes": false,
+    "snapshot_format": 12
+  },
+  "project_checks": {
+    "command": "scripts/check.sh",
+    "result": {
+      "private_file": ".work/m6-spu2-integration/2026-11-18/project-check-01/result.json",
+      "sha256": "85fb3d6dfcd40466e4331c107559fda356e743615b060374edc41da4c7d23166"
+    },
+    "Rust_tests": 35,
+    "Python_tests": 74,
+    "fmt_and_clippy_passed": true
+  },
+  "limits": [
+    "Current product SPU2 remains unchanged and the strict current-runtime routing diagnostic still fails. This gate accepts only the experimental component.",
+    "No real game execution, window lifecycle, audible-device evaluation, sustained performance, AV sync or campaign acceptance. A runner/backend state identity and trusted-package consumer path must be qualified before game adoption.",
+    "IOP RAM spans crossing the contiguous backing end are explicitly refused; mirrored mapping is not implemented/accepted. Other MMIO/DMA forms, cancellation combinations, ADPCM filters/sweeps/noise/modulation and timing need broader coverage.",
+    "Own component checkpoints are complete IOP test states, not the current game runner state format or a claim of cross-platform state interchange. Audio EOF/partial-batch lifecycle also needs product qualification.",
+    "All original-reference findings are for the pinned source, not a claim about current PCSX2 main or physical PS2 hardware. No external issue/patch was posted.",
+    "No clocks, AOT ABI, original dependency checkout, selected normal artifacts or protected cards changed. M5/M6/M7 remain open."
+  ],
+  "protected_cards_unchanged": [
+    {
+      "game": "gow1",
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7",
+      "unchanged": true
+    },
+    {
+      "game": "gow2",
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+      "unchanged": true
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840",
+      "role": "Original two-slot reference interchange baseline",
+      "unchanged": true
+    }
+  ]
+}

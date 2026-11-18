@@ -59,6 +59,13 @@ Metal backend serves as an independent control. Current game runners and
 packages do not select this path. [Provenance](../../native/gs_wgpu/provenance.json)
 and [verified scope](../evidence/gs-wgpu-assessment.json).
 
+Candidate component [`native/spu2`](../../native/spu2/README.en.md) reuses
+mixer, ADSR, interpolation, reverb, DMA and Freeze/Thaw from the same PCSX2
+2.8.2 under GPL-3.0-or-later. Calculations are original; the PS2 Web IOP binding,
+ADPCM/PCM state-history transport and Rust/CMake gates are ours. Only explicit
+check targets select it; it is not the current game DSP.
+[Pin and limits](../evidence/spu2-runtime-bridge.json).
+
 ## Development tools
 
 Rust/Cargo and LLVM/Clang compile the CLI/native binaries. Python/Bash

@@ -69,6 +69,11 @@ fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
     }
     collect(&ctx.project, &ctx.project.join("patches"), &mut files)?;
     collect(&ctx.project, &ctx.project.join("native/ee_fpu"), &mut files)?;
+    collect(&ctx.project, &ctx.project.join("native/spu2"), &mut files)?;
+    files.insert(
+        "tests/spu2_routing_inputs.hpp".into(),
+        sha256(&ctx.project.join("tests/spu2_routing_inputs.hpp"))?,
+    );
     collect(
         &ctx.project,
         &ctx.project.join("native/gs_wgpu/runtime"),

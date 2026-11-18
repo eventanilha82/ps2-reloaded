@@ -25,7 +25,7 @@ contracts and verifiable general fixes.
 | Metal ColorClip clear — own finding C36 | Integer literals in `GSVector4::cxpr` produce integer bits, not floating-point divisors. The fixture isolates clear saturation; our device uses floating-point divisors. Game impact is not isolated; [draft needs verification](CONTRIBUTIONS.md#c36--draft-for-pcsx2). |
 | Hashed staging adaptations | Pinned, clean upstream; exact preimage/result checks. Dependency bumps require explicit reaudit. |
 | General mechanism fixes | AA1, PCRTC, sampling, audio and VSync do not identify games, screens, icons or coordinates. |
-| Layered SPU2 evaluation | The offline comparator separates mixer buses and pre-transport output; expectations are original-source observations without normalization. Routing/reverb need a coherent correction before adoption. [Diagnostic](audio-timing.md#spu2-fidelity). |
+| Layered SPU2 — own integration C51 | Reuses original DSP/DMA/state with live IOP RAM and scheduling. Snapshots retain active decoded blocks and pending PCM, without recreating DSP. The own gate is separate from the current mixer; adoption requires games, AV sync and packaging. [Contract](audio-timing.md#original-dsp-component-on-arm64), [draft](CONTRIBUTIONS.md#c51--spu2-component-and-adpcm-history). |
 | AppKit availability | Atomic window state controls new Metal acquisitions; GS/PCM continue during transitions and the SDL delegate retains its recovery. |
 | Incremental AOT | Discovery/compile-vu expand coverage without rebuilding the entire pipeline; misses and stop reasons remain visible. |
 | Saves outside builds | Persistence survives staging; complete-file replacement and retry avoid partial commits. |

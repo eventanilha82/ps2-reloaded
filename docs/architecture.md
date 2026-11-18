@@ -238,3 +238,17 @@ suporte nessas plataformas depende de build e execução próprios.
 [interface GS](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/GS.h),
 [build do GSRunner](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2-gsrunner/CMakeLists.txt).
 A prova usa a [versão 2.8.2 fixada](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3).
+
+## SPU2 original como componente candidato
+
+`native/spu2` compartilha a fonte PCSX2 fixada do GS. O DSP, DMA e
+Freeze/Thaw originais recebem callbacks para RAM, registradores e jobs do IOP
+PS2 Web existente. A fronteira entrega PCM ao sink atual; não importa CPUs
+PCSX2 nem executa o jogo nos testes de componente.
+
+O snapshot próprio conserva histórico ADPCM em consumo, IRQs e lote PCM.
+Rust inclui os arquivos na identidade do build; o CMake só os liga aos targets
+de validação explícitos. O SPU2 vigente será retirado após aceitar o substituto
+nos dois jogos, estado, MMIO/DMA, pacote, EOF, AV sync, áudio e desempenho.
+Até esse aceite, a candidata tem finalidade limitada de qualificação e não
+é selecionada pelo runner. [Contrato e limites](audio-timing.md#componente-dsp-original-em-arm64).

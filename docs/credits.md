@@ -61,6 +61,13 @@ não é selecionado pelos runners ou pelo pacote vigentes.
 [Proveniência](../native/gs_wgpu/provenance.json) e
 [escopo verificado](evidence/gs-wgpu-assessment.json).
 
+O componente candidato [`native/spu2`](../native/spu2/README.md) reutiliza
+mixer, ADSR, interpolação, reverb, DMA e Freeze/Thaw do mesmo PCSX2 2.8.2,
+sob GPL-3.0-or-later. Os cálculos são originais; a ligação ao IOP PS2 Web,
+o transporte do histórico ADPCM/PCM no estado e os gates Rust/CMake são nossos.
+Só os targets de validação o selecionam; não é o DSP atual dos jogos.
+[Pin e limites](evidence/spu2-runtime-bridge.json).
+
 ## Ferramentas de desenvolvimento
 
 Rust/Cargo e LLVM/Clang compilam a CLI e os binários nativos. Python/Bash

@@ -57,15 +57,44 @@ envelopes, timing, listening and AV sync retain separate acceptance. This
 diagnostic changes no product code and does not attribute prior crackles to
 these gaps. [Samples, controls and limits](../evidence/spu2-routing.json).
 
-### Original DSP reuse on ARM64
+### Original DSP component on ARM64
 
-A private proof compiles eight original SPU2 units without executing PCSX2 CPUs.
-Eight routing inputs and twelve inter-core/reverb inputs preserve 120 reference
-files, including entire RAM, buses, ENVX and pre-transport PCM. Controls isolate
-reverb enable and channel selection. This uses a memory-only frontend; product
-DMA/IRQ, scheduling, state and Rust/CMake integration remain open. The current
-mixer still fails the diagnostic above.
-[Observed implementation and limits](../evidence/spu2-native-component.json).
+`native/spu2` reuses the original mixer, ADSR, interpolation, reverb,
+register, DMA and Freeze/Thaw units from the same PCSX2 revision as the GS.
+Sources are hash-verified without changing DSP calculations. The bridge binds
+bus accesses to live existing IOP RAM and DMA registers; its hardware jobs
+continue processing IRQ/DMA while interrupts are suspended. Timing remains
+one sample per 768 IOP cycles, with 32-frame batches delivered to the sink.
+This gate has neither a parallel RAM copy nor a guest CPU.
+
+State retains the decoded ADPCM blocks still referenced by voices, their
+null/non-null cache relationships, pending DMA IRQs and PCM. This supplements
+the pinned Freeze/Thaw: clearing the cache while restoring a non-null pointer
+loses the block being consumed. An independent original-source control reproduces
+the divergence; retaining actual data removes the transient without changing
+DSP. Component format 2 is separate from game snapshot formats.
+
+Rust/CMake exposes two explicit targets excluded from the default build.
+With a recent GS/Metal build, run the reproducible gate:
+
+~~~sh
+python3 scripts/spu2_native_smoke.py --build-dir <native-gs-cmake-directory>
+~~~
+
+Twenty own inputs preserve 120 original-reference files, including entire RAM,
+buses, ENVX and pre-transport PCM. The 115 DMA/IRQ/state checks use the actual
+IOP scheduler and hardware; two fresh-process resumptions preserve complete
+IOP state and PCM. Expectations are independently captured frozen observations,
+without normalization or tolerance.
+
+Game runners retain the previous SPU2, which still fails the diagnostic above.
+The candidate refuses DMA crossing the contiguous IOP backing end; mirrored
+mapping, other MMIO/DMA forms and DSP domains need broader coverage. Adoption
+requires backend/state identity, partial-batch EOF, packaged integration,
+game runs, listening, AV sync and performance qualification. ASan exercises
+candidate units; reused archives are not wholly instrumented.
+[Gate and limits](../evidence/spu2-runtime-bridge.json) ·
+[Earlier isolated proof](../evidence/spu2-native-component.json).
 
 ## UI and GS consumer
 

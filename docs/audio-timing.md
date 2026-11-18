@@ -59,15 +59,44 @@ original. Interpolação/envelope, timing, escuta e AV sync mantêm aceite próp
 O diagnóstico não altera o produto nem atribui os estalos anteriores a essa
 lacuna. [Amostras, controles e limites](evidence/spu2-routing.json).
 
-### Reutilização do DSP original em ARM64
+### Componente DSP original em ARM64
 
-Uma prova privada compila oito unidades SPU2 originais sem executar as CPUs do
-PCSX2. Oito entradas de roteamento e doze de saída entre núcleos/reverb preservam
-120 arquivos da referência, incluindo RAM inteira, buses, ENVX e PCM pré-transporte.
-Controles isolam o enable de reverb e a seleção de canais. Essa prova usa
-um frontend de memória; DMA/IRQ, scheduler, estado e integração Rust/CMake do
-produto continuam abertos. O mixer vigente ainda falha no diagnóstico acima.
-[Implementação observada e limites](evidence/spu2-native-component.json).
+`native/spu2` reutiliza as unidades originais de mixer, ADSR, interpolação,
+reverb, registradores, DMA e Freeze/Thaw da mesma revisão PCSX2 usada pelo GS.
+As fontes são verificadas por hash, sem alteração dos cálculos DSP. A ponte
+liga os acessos à RAM e aos registradores DMA reais do IOP existente; seus
+jobs de hardware continuam processando IRQ/DMA com interrupções suspensas.
+O clock permanece em uma amostra por 768 ciclos IOP e o sink recebe lotes
+de 32 frames. Não há cópia paralela de RAM nem CPU guest neste gate.
+
+O estado conserva os blocos ADPCM decodificados que as vozes ainda referenciam,
+a relação nula/não nula com o cache, IRQs DMA e PCM pendentes. Isso completa o
+Freeze/Thaw fixado: limpar o cache e restaurar um ponteiro não nulo descarta
+o bloco em consumo. O controle original independente reproduz a divergência;
+conservar os dados reais remove o transiente sem mudar o DSP. O formato 2
+do componente não é o formato de estado dos jogos.
+
+O build Rust/CMake oferece dois targets explícitos, fora do build padrão.
+Com um build GS/Metal recente, o gate reproduzível é:
+
+~~~sh
+python3 scripts/spu2_native_smoke.py --build-dir <diretorio-cmake-gs-native>
+~~~
+
+Vinte entradas próprias preservam 120 arquivos da referência original,
+incluindo RAM inteira, buses, ENVX e PCM pré-transporte. Os 115 checks de
+DMA/IRQ/estado usam o scheduler e o hardware IOP reais; duas retomadas em
+processos novos preservam o estado IOP inteiro e o PCM. As expectativas são
+capturas independentes congeladas, sem normalização ou tolerância.
+
+O runner de jogo continua com o SPU2 anterior e o diagnóstico acima continua
+reprovado. A candidata recusa DMA que cruza o fim do backing contíguo IOP;
+espelhamento, demais formas MMIO/DMA e domínios DSP precisam de cobertura.
+Adoção requer identidade de backend/estado, EOF com lote parcial, integração
+empacotada, jogos, escuta, AV sync e desempenho próprios. O ASan exercita as
+unidades candidatas; os archives reutilizados não são inteiramente instrumentados.
+[Gate e limites](evidence/spu2-runtime-bridge.json) ·
+[Prova isolada anterior](evidence/spu2-native-component.json).
 
 ## UI e consumidor GS
 

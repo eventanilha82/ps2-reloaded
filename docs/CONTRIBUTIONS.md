@@ -505,3 +505,27 @@ pixels, dupla contagem, consultas, save/load e reinicialização sem CPU guest.
 A comparação finita dos jogos preserva imagens, comandos, ciclos e estado final;
 foco, título da janela, FPS/áudio e ganho de desempenho exigem medição própria.
 [Contrato](performance.md#tempo-dos-comandos-gsmetal) · [Evidência](evidence/gs-metal-timing.json).
+
+## C51 — Componente SPU2 e histórico ADPCM
+
+Destino: integração PS2 Reloaded; possível relato ao PCSX2 sobre Freeze/Thaw.
+Rascunho local, precisa de validação nos jogos e na revisão atual upstream;
+nenhum envio externo. DSP, ADSR, interpolação, reverb e DMA são do PCSX2 Dev
+Team e contribuidores, GPL-3.0-or-later. Nossa ponte liga RAM/registradores
+IOP vivos, jobs de hardware, PCM e build verificado, sem mudar esses cálculos.
+
+Rascunho: no pin `fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3`,
+`ThawIt` limpa o cache decodificado e fornece `SBuffer` não nulo às vozes.
+`GetNextDataBuffered` não decodifica enquanto esse ponteiro está presente.
+Uma entrada ADPCM própria, com reverb, retomada na amostra 95 diverge em
+456 valores PCM. O núcleo original independente reproduz o efeito; conservar
+o bloco real referenciado e a relação nula/não nula remove a diferença de PCM,
+RAM inteira e estado original dentro do processo. Não é diagnóstico causal
+dos estalos anteriormente ouvidos nem afirmação sobre o hardware PS2.
+
+A candidata conserva também IRQs e PCM pendentes. Gate reproduzível: 20 entradas,
+120 arquivos estritos, 115 checks IOP reais e duas retomadas em processos novos.
+O SPU2 dos jogos não mudou. Espelhamento IOP, cobertura DSP/MMIO ampliada,
+EOF, estado de jogo, pacote, escuta, AV sync e desempenho permanecem abertos.
+[Implementação e uso](audio-timing.md#componente-dsp-original-em-arm64) ·
+[Evidência](evidence/spu2-runtime-bridge.json).

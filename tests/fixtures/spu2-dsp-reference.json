@@ -1,0 +1,632 @@
+{
+  "format": 1,
+  "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "provenance": {
+    "source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "original_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "reference_platform": "x86_64/Rosetta original-source core, no guest CPU or BIOS, null audio",
+    "final_PCM": "Same original Mixer.cpp body with only its function/output callee renamed, before DC filter and host transport; not an unmodified-core final-output recording.",
+    "original_and_tap_comparable_files_equal": 100,
+    "physical_console": false,
+    "expected_DSP_model": false
+  },
+  "base_input_header_sha256": "97d334e733d5d2367a1fd2fd0a2cf935a47c0013355ad4f5d6da111a020595f7",
+  "extended_input_encoding": "Captured original-reference stimulus audit, u32le pairs (offset,value), all configuration writes at cycle zero; exact order retained.",
+  "scope": "Finite own inputs, all sample/RAM bytes via exact digests; no audio-device, full-domain SPU2, game, AV-sync or performance acceptance.",
+  "suites": {
+    "base": {
+      "frames": 512,
+      "cases": [
+        {
+          "name": "dry-both",
+          "streams": {
+            "dry-both-core0.pcm": {
+              "bytes": 2048,
+              "sha256": "b9ca432551aaa3598591cf0cea7529a5d01a3216e646f39a5d72329d31c39880"
+            },
+            "dry-both-dry.pcm": {
+              "bytes": 2048,
+              "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+            },
+            "dry-both-wet.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "dry-both-final.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "dry-both-env.u32": {
+              "bytes": 64,
+              "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+            },
+            "dry-both-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "06842f0d30b13b13a5936d844e2d66343aa8199028a78133a1dc24bbec85503e"
+            }
+          }
+        },
+        {
+          "name": "master-off",
+          "streams": {
+            "master-off-core0.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "master-off-dry.pcm": {
+              "bytes": 2048,
+              "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+            },
+            "master-off-wet.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "master-off-final.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "master-off-env.u32": {
+              "bytes": 64,
+              "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+            },
+            "master-off-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "c5c4f35173ceb64c450fef07490200ff02b33ebc3ad3f936843a51ac477b9ad4"
+            }
+          }
+        },
+        {
+          "name": "mmix-left",
+          "streams": {
+            "mmix-left-core0.pcm": {
+              "bytes": 2048,
+              "sha256": "bb74320fed5eae03a0c5951585db07b26e34922a1c70a366b84d0df8ba205b77"
+            },
+            "mmix-left-dry.pcm": {
+              "bytes": 2048,
+              "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+            },
+            "mmix-left-wet.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "mmix-left-final.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "mmix-left-env.u32": {
+              "bytes": 64,
+              "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+            },
+            "mmix-left-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "b025b4469ae4a4591f057a3ae85ccd1a2d731e3f0c1545ff6fb9dfc43c0cd61b"
+            }
+          }
+        },
+        {
+          "name": "mmix-off",
+          "streams": {
+            "mmix-off-core0.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "mmix-off-dry.pcm": {
+              "bytes": 2048,
+              "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+            },
+            "mmix-off-wet.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "mmix-off-final.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "mmix-off-env.u32": {
+              "bytes": 64,
+              "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+            },
+            "mmix-off-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "c5c4f35173ceb64c450fef07490200ff02b33ebc3ad3f936843a51ac477b9ad4"
+            }
+          }
+        },
+        {
+          "name": "mmix-right",
+          "streams": {
+            "mmix-right-core0.pcm": {
+              "bytes": 2048,
+              "sha256": "39e0d5ff511696ea445d5a02d0882a682e3546882c95bb330085e1e35ccdbbb4"
+            },
+            "mmix-right-dry.pcm": {
+              "bytes": 2048,
+              "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+            },
+            "mmix-right-wet.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "mmix-right-final.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "mmix-right-env.u32": {
+              "bytes": 64,
+              "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+            },
+            "mmix-right-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "93cc8b0d4ffc6939a7bf6999de9a69c88851e5c53cb02045277d0a9337b9c1f9"
+            }
+          }
+        },
+        {
+          "name": "mmix-toggle",
+          "streams": {
+            "mmix-toggle-core0.pcm": {
+              "bytes": 2048,
+              "sha256": "ba1b52dd3b3767a448b14c1d5c0d8b8585a0287ceb6ff1d555fd95fd67d07f61"
+            },
+            "mmix-toggle-dry.pcm": {
+              "bytes": 2048,
+              "sha256": "4c6ed71d87cb58ae684583146327ed5dd7efdd7e1f07837c20e9975c4824972d"
+            },
+            "mmix-toggle-wet.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "mmix-toggle-final.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "mmix-toggle-env.u32": {
+              "bytes": 64,
+              "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+            },
+            "mmix-toggle-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "fff1b77cffae52010a988148d89202d8c1264f2e6ee5da24afe0afe28429bf94"
+            }
+          }
+        },
+        {
+          "name": "vmix-left-off",
+          "streams": {
+            "vmix-left-off-core0.pcm": {
+              "bytes": 2048,
+              "sha256": "39e0d5ff511696ea445d5a02d0882a682e3546882c95bb330085e1e35ccdbbb4"
+            },
+            "vmix-left-off-dry.pcm": {
+              "bytes": 2048,
+              "sha256": "3534600fb95ce9dc72dd369fb96548cfe548e528582eb32bfa9a4ab54ef7fb2c"
+            },
+            "vmix-left-off-wet.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "vmix-left-off-final.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "vmix-left-off-env.u32": {
+              "bytes": 64,
+              "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+            },
+            "vmix-left-off-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "38815c8051092a2e64bf3541b769e4072bf696c53965780b518d84210f4f8e13"
+            }
+          }
+        },
+        {
+          "name": "vmix-off",
+          "streams": {
+            "vmix-off-core0.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "vmix-off-dry.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "vmix-off-wet.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "vmix-off-final.pcm": {
+              "bytes": 2048,
+              "sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+            },
+            "vmix-off-env.u32": {
+              "bytes": 64,
+              "sha256": "75ce13b43d90bb7d074318f79f5ef9738337d2b0a361f9c3fb88707c7550a765"
+            },
+            "vmix-off-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "cb7d540670cacf54eb83f70122e7c08a5346c0a6c49795dda1a3a9ce7bdeb6a3"
+            }
+          }
+        }
+      ]
+    },
+    "extended": {
+      "frames": 4096,
+      "cases": [
+        {
+          "name": "both-cores",
+          "streams": {
+            "both-cores-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "both-cores-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "both-cores-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "both-cores-final.pcm": {
+              "bytes": 16384,
+              "sha256": "34b9bad1bfbd3a10042ab2fc7f582d75d355d79cf3c76f768a140caa7d772f1f"
+            },
+            "both-cores-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "both-cores-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "f92ba9d83680a2c5948b06ac805a9f80613e410055ce8916f1fd37c822de7dfe"
+            }
+          },
+          "input_bytes": 384,
+          "input_sha256": "19d86434fcac940e56a87225b0c9907fda149a80993f934ecc8941b588a2a35c"
+        },
+        {
+          "name": "core1-only",
+          "streams": {
+            "core1-only-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "core1-only-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "core1-only-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "core1-only-final.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "core1-only-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "core1-only-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "de233d5e8efcfd5db6f10e06da3e567447b6103c2a18bb2ec0e3865168082397"
+            }
+          },
+          "input_bytes": 384,
+          "input_sha256": "5b288793960f3e159b3728c0e81f46a723cce1320f51591c583b29d4b4eb451b"
+        },
+        {
+          "name": "ext-both",
+          "streams": {
+            "ext-both-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "ext-both-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "ext-both-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "ext-both-final.pcm": {
+              "bytes": 16384,
+              "sha256": "4f69996baf76dd1f2b9b278ede0b59c2ceeb6d74bec10681d2770e4e3de3854a"
+            },
+            "ext-both-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "ext-both-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "d1373f63e3752998ebc5170347f428a338c5aa22d42729f032383f48431834fd"
+            }
+          },
+          "input_bytes": 232,
+          "input_sha256": "5b8f75a7826e495bbc775dc7d5ecb2d2dc47f04ebd15f01c6159686a3cc4a0d6"
+        },
+        {
+          "name": "ext-left",
+          "streams": {
+            "ext-left-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "ext-left-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "ext-left-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "ext-left-final.pcm": {
+              "bytes": 16384,
+              "sha256": "c036a5c1c5047184a77ccbc75586e375c47ef8c80f82670438d41c45cef8d015"
+            },
+            "ext-left-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "ext-left-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "d1373f63e3752998ebc5170347f428a338c5aa22d42729f032383f48431834fd"
+            }
+          },
+          "input_bytes": 240,
+          "input_sha256": "358110cd855626eb2a7c26ca2a843cc97e2e7aaeed93079ee663a6a8a622902c"
+        },
+        {
+          "name": "ext-right",
+          "streams": {
+            "ext-right-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "ext-right-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "ext-right-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "ext-right-final.pcm": {
+              "bytes": 16384,
+              "sha256": "7782edb97993c9b18c5f04e8b0047fb49ead7d2c7c8b695363e5ed7543a17ef9"
+            },
+            "ext-right-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "ext-right-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "d1373f63e3752998ebc5170347f428a338c5aa22d42729f032383f48431834fd"
+            }
+          },
+          "input_bytes": 240,
+          "input_sha256": "556d2fecba345ff403b655386ec8240a7dc8cbd16ba1b02799513a7d0bc6958f"
+        },
+        {
+          "name": "ext-volume-zero",
+          "streams": {
+            "ext-volume-zero-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "ext-volume-zero-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "ext-volume-zero-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "ext-volume-zero-final.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "ext-volume-zero-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "ext-volume-zero-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "d1373f63e3752998ebc5170347f428a338c5aa22d42729f032383f48431834fd"
+            }
+          },
+          "input_bytes": 248,
+          "input_sha256": "f4bb5b486680ca50c08c64bea099e522ccf9688b6d6e4ae18d46f0c176c8df3d"
+        },
+        {
+          "name": "reverb-dry-and-wet",
+          "streams": {
+            "reverb-dry-and-wet-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "2947e72c418aa2eec5d0ca9b6f678f42925f5aa9451cfe085a9b989546885247"
+            },
+            "reverb-dry-and-wet-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-dry-and-wet-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-dry-and-wet-final.pcm": {
+              "bytes": 16384,
+              "sha256": "6607ac4f86e69887800b2c5500affeb5a246446d0331913d6471373902b9c24c"
+            },
+            "reverb-dry-and-wet-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "reverb-dry-and-wet-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "08e2a0d968e13800c63c6428178821fca93074cb50f60b4300244b7ec3f3da90"
+            }
+          },
+          "input_bytes": 728,
+          "input_sha256": "c2430f25b2d3e28d11a0b332564ba6a3ee7c9b4e476402cf9ce55528deef5a98"
+        },
+        {
+          "name": "reverb-fractional-pitch",
+          "streams": {
+            "reverb-fractional-pitch-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "5fdffb2192b117d95446bc917150e189bf7738bc2c5fe8b1926ec5764c135b36"
+            },
+            "reverb-fractional-pitch-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "a5a75cb84a558f66795bc02573f6ca45c40023d5217593647a9db8aba402ea4e"
+            },
+            "reverb-fractional-pitch-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "a5a75cb84a558f66795bc02573f6ca45c40023d5217593647a9db8aba402ea4e"
+            },
+            "reverb-fractional-pitch-final.pcm": {
+              "bytes": 16384,
+              "sha256": "2d8d9d0ef4e96b080e1acb441ea2232cfa78f3a78dd1661e9eb24d6ce69ed5ee"
+            },
+            "reverb-fractional-pitch-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "reverb-fractional-pitch-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "037474d83714e35e2538d698f90956bc5b089389cb4d70052476e64360883713"
+            }
+          },
+          "input_bytes": 736,
+          "input_sha256": "dcf65382f11e348ff9d49cf12dcc96dda20247d18e771a7f8add2172b50c9095"
+        },
+        {
+          "name": "reverb-off",
+          "streams": {
+            "reverb-off-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "reverb-off-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-off-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-off-final.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "reverb-off-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "reverb-off-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "08866c661f6fe04c98c5c09e9f1983d020c7a8ce7268d061c490a61f33cdc854"
+            }
+          },
+          "input_bytes": 728,
+          "input_sha256": "7f4667753433294f57ea41a94374c5a14b402e3a800e24bb7f19ff322bde8da2"
+        },
+        {
+          "name": "reverb-right-only",
+          "streams": {
+            "reverb-right-only-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "f201a640cbb6b6ee95d92c7a3c2dfa64540a0060a976a98db3c60977ecb23bac"
+            },
+            "reverb-right-only-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-right-only-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-right-only-final.pcm": {
+              "bytes": 16384,
+              "sha256": "51f2482c7bc7a91896413aeab329ae4a5889c21b69f7d8b2bc1ecb0688383fa6"
+            },
+            "reverb-right-only-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "reverb-right-only-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "91786e65fcc95cc55ea54a6629c572da7c91f5081d654f30fc5db59dfa513c6d"
+            }
+          },
+          "input_bytes": 728,
+          "input_sha256": "24a12e79f3a7141f20857b64bfde7f03d6d4b1e22395132e3db7277b34543660"
+        },
+        {
+          "name": "reverb-wet-only",
+          "streams": {
+            "reverb-wet-only-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "60cf00c3df4eee1f0e9136c0538b3f1b968755ab51076b9693f2fbd8056fd002"
+            },
+            "reverb-wet-only-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-wet-only-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-wet-only-final.pcm": {
+              "bytes": 16384,
+              "sha256": "dca800c497002ad626d3597a9f715a1d8bb2bc5f966edcd1598bb54e7a467c89"
+            },
+            "reverb-wet-only-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "reverb-wet-only-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "9dc2e119fd6e2f570c91c30ffaa3ffa9c41cc3545c60bd05fd3f76a806f968ae"
+            }
+          },
+          "input_bytes": 728,
+          "input_sha256": "6923c1719f81de30771d454ff630fdf659c81e041177b7744c8c6e33c6189762"
+        },
+        {
+          "name": "reverb-zero-volume",
+          "streams": {
+            "reverb-zero-volume-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "reverb-zero-volume-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-zero-volume-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "reverb-zero-volume-final.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "reverb-zero-volume-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "reverb-zero-volume-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "ebdf820de83572e4d6f023214dbfca49de9384809d106fba43cd6fb7ed1ae4c8"
+            }
+          },
+          "input_bytes": 728,
+          "input_sha256": "2488ea900aa2ecacd3ccd22e2809ebdcb14b57e1552ccd11a502b81be41fc0db"
+        }
+      ]
+    }
+  }
+}

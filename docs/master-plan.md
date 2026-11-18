@@ -104,9 +104,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [x] Diagnosticar SPU2 offline com entradas próprias e referência original:
   diferenças estritas de roteamento/envelope preservadas, sem alterar o mixer.
   [Método e falhas](evidence/spu2-routing.json).
-- [x] Provar o DSP original em ARM64 sem CPU guest: 20 entradas próprias,
-  roteamento e reverb, 120 arquivos iguais à referência. Prova privada;
-  integração e jogos separados. [Escopo](evidence/spu2-native-component.json).
+- [x] Qualificar a candidata DSP original em ARM64 no IOP real: targets
+  Rust/CMake explícitos, 20 entradas/120 arquivos iguais à referência,
+  115 checks DMA/IRQ/estado e duas retomadas em processos novos.
+  Sem adoção pelos jogos. [Escopo](evidence/spu2-runtime-bridge.json).
 - [ ] Corrigir e validar roteamento seco/molhado, passagem entre núcleos e
   reverb SPU2, reutilizando DSP original. Interpolação/envelope, escuta e
   AV sync mantêm aceite próprio; preservar clocks e comportamento dos jogos.

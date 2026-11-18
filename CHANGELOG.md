@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Componente SPU2 candidato (C51):** DSP/DMA originais ligados ao IOP real
+  em targets de validação Rust/CMake. Estado conserva blocos ADPCM em consumo,
+  IRQs e PCM pendentes; 20 entradas, 115 checks e retomadas independentes.
+  Adoção, escuta e desempenho dos jogos continuam pendentes.
+
 - **Diagnóstico SPU2:** amostras offline do mixer original e comparador estrito
   de roteamento/envelope. Diferenças atuais preservadas; nenhuma mudança no
   áudio do produto ou alegação de fidelidade DSP completa.

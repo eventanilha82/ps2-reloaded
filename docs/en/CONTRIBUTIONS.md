@@ -496,3 +496,27 @@ pixels, double counting, queries, save/load and reinitialization without a
 guest CPU. Finite game comparisons preserve images, commands, cycles and
 final state; focus, window title, FPS/audio and performance gains need their
 own measurements. [Contract](performance.md#gsmetal-command-time) · [Evidence](../evidence/gs-metal-timing.json).
+
+## C51 — SPU2 component and ADPCM history
+
+Target: PS2 Reloaded integration; possible PCSX2 Freeze/Thaw report. Local
+draft, requiring game and current-upstream validation; nothing submitted
+externally. DSP, ADSR, interpolation, reverb and DMA belong to the PCSX2 Dev
+Team and contributors under GPL-3.0-or-later. Our bridge binds live IOP
+RAM/registers, hardware jobs, PCM and verified builds without changing DSP.
+
+Draft: in pin `fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3`,
+`ThawIt` clears the decoded cache and gives voices non-null `SBuffer`
+pointers. `GetNextDataBuffered` does not decode while that pointer is present.
+An own ADPCM/reverb input resumed at sample 95 differs in 456 PCM values.
+The independent original core reproduces it; retaining the actual referenced
+block and null/non-null relationship removes PCM, entire RAM and within-process
+original-state differences. This neither diagnoses prior audible crackles nor
+claims physical PS2 behaviour.
+
+The candidate also retains pending IRQs and PCM. Reproducible gate: 20 inputs,
+120 strict files, 115 real-IOP checks and two fresh-process resumptions. Game
+SPU2 is unchanged. IOP mirroring, broader DSP/MMIO coverage, EOF, game state,
+packaging, listening, AV sync and performance remain open.
+[Implementation and use](audio-timing.md#original-dsp-component-on-arm64) ·
+[Evidence](../evidence/spu2-runtime-bridge.json).
