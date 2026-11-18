@@ -138,6 +138,9 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
+- [x] Preservar a identidade de boot nos novos artefatos GS. `argv[0]`
+  observado por MIPS próprio, origem/nome confinados e leitura do layout
+  legado; o pacote com a correção ainda exige nova qualificação. [C55](evidence/native-gs-boot-identity.json).
 - [x] Candidato CLI macOS ARM64 de `main` limpa: inventário/notices, assinatura
   ad hoc, extração e consumo local com dependências em cache, sem rede/Rust;
   teste GPU sintético aprovado. [Pacote e limites](distribution.md).

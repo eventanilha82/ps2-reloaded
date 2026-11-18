@@ -186,6 +186,13 @@ A publicação do recibo é atômica, sob o mesmo lock do build: uma falha deixa
 o artefato selecionado anterior disponível. Um refresh AOT posterior não
 altera código já vinculado. Refaça `build-gs` para incorporar suas mudanças.
 
+O ELF conserva o nome original em `disc/<nome>` dentro do artefato. O campo
+`boot_elf_name` entra na origem verificada por hash: o runtime monta `argv[0]`
+a partir desse nome, como no boot normal. Origens anteriores sem o campo
+mantêm o layout `boot.elf`; refaça `build-gs` com a CLI nova para corrigir a
+identidade de boot. Nome, diretório e arquivo são conferidos antes do acesso.
+[Contrato e regressão C55](evidence/native-gs-boot-identity.json).
+
 Antes de executar, Rust confere ISO/ELF/runner, origem, inventário fixado dos
 shaders e o conjunto de bibliotecas dinâmicas do GS. O host recebe o diretório de
 recursos verificado; a execução não depende do cache de shaders do compilador.

@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Identidade de boot GS (C55):** novos artefatos conservam o nome do ELF
+  original, preservando `argv[0]`. Origem por hash e diretório confinado;
+  receipts anteriores continuam legíveis e podem ser reconstruídos.
+
 - **SPU2 no build nativo (C54):** opção experimental --spu2 pcsx2, identidade
   no cache/receipt/log e snapshots GS/Metal v13. O padrão web-recomp/v12 e
   receipts antigos permanecem aceitos; memory cards não mudam.

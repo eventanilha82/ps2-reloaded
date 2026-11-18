@@ -584,3 +584,17 @@ Receipts históricos sem SPU2 foram lidos/executados pela CLI nova. Loads dos
 dois GoWs preservam 20 imagens e PCM da candidata anterior; quatro recusas
 cruzadas v12/v13 antecedem o loop. Não é aceite de FPS/áudio, campanha ou
 migração de snapshots privados antigos. [Evidência](evidence/spu2-build-selection.json).
+
+## C55 — Identidade de boot no artefato GS
+
+Implementação própria no publicador Rust. A cópia do ELF mantém o nome de
+origem em `disc/<nome>`; `boot_elf_name` participa da origem verificada por
+hash. Isso conserva o `argv[0]` montado pelo runtime PS2 Web. O arquivo tem
+namespace próprio, nomes são componentes únicos, e a validação recusa links
+no diretório. Publicação continua atômica; origens antigas conservam seu layout.
+
+Um programa MIPS próprio observa argc/argv antes de `SetGsCrt`: a versão
+anterior recebe BOOT.ELF no GS e o nome correto no boot normal. A regressão
+verifica os dois caminhos pela CLI e preserva o gate de snapshots v12/v13.
+O pacote atualizado, os jogos e o estado completo mantêm critérios próprios.
+[Evidência e limites](evidence/native-gs-boot-identity.json).

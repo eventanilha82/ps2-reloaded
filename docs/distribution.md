@@ -92,6 +92,14 @@ continuam sendo os instalados no mesmo host. Não qualifica download em máquina
 limpa, atualização, jogos ou FPS/áudio.
 [Artefato, controles e limites](evidence/macos-native-gs-package.json).
 
+O ZIP de referência `5e03740` também compila os dois GoWs das ISOs com
+SPU2 original, sem importar AOT de desenvolvimento. Em 2×, vinte capturas
+e os WAVs completos coincidem com o runner de controle. O teste detectou
+que o registro mudava o nome de boot para BOOT.ELF; C55 corrige os novos
+artefatos. O ZIP contendo essa correção ainda precisa ser gerado e
+qualificado. Escuta, estado completo e desempenho mantêm seus próprios gates.
+[Identidade de boot e limites](evidence/native-gs-boot-identity.json).
+
 ## Bibliotecas do GS/Metal
 
 `build-gs` prepara cópias das oito dylibs efetivamente ligadas ao GS nativo,

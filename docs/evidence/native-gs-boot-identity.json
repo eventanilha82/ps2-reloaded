@@ -1,0 +1,277 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "host": "macOS ARM64 / Apple M4",
+  "contribution": "C55",
+  "status": "Boot identity correction qualified with own MIPS through ordinary and native CLI. Same-host original-DSP package is the discovery baseline; a corrected ZIP and corrected game artifacts are still pending.",
+  "change": {
+    "owner": "PS2 Reloaded Rust artifact publisher",
+    "mechanism": "Retain original filename under disc/ and bind boot_elf_name to the published origin hash. Keep all builder fields, single-component names, private directories, atomic publication and receipt-last rollback.",
+    "legacy": "Origins without boot_elf_name retain their existing boot.elf layout and remain readable; rebuild with the new CLI to obtain the corrected boot identity.",
+    "AOT_runtime_DSP_rendering_clocks_or_memory_card_format_changed": false,
+    "snapshot_versions_unchanged": [
+      12,
+      13
+    ]
+  },
+  "source_base_commit": "5e0374058824494d6c7f6d6025262a3a644ca2bf",
+  "changed_source_sha256": {
+    "crates/runtime-bridge/src/gs_runtime.rs": "f34cf58bc38dacc2a9b470feeabf5d0b84682a99b1b4136e33f1eb2fb76de49c",
+    "scripts/gs_native_smoke.py": "e5b7a17deec679bd002c35f29d032d688c21a0206fe0a8b63ff69c3c4733f867",
+    "tests/boot_identity_fixture.py": "a72d8c560d78e657b998fd3a5b3f2af9fb70759f8faeba808566985a1fa2bd28"
+  },
+  "before_fix": {
+    "behavioral_failure_expected": true,
+    "ordinary_guest_argv0": "cdrom0:\\SMOK_000.00;1",
+    "native_guest_argv0": "cdrom0:\\BOOT.ELF;1",
+    "argc_and_done_marker_valid_in_both": true,
+    "failure_is_CPU_observation_not_filename_assertion": true,
+    "fixture_scope": "Captures startup arguments before looping. Final corrected fixture additionally retains SetGsCrt after the identical observation prefix.",
+    "supervisor": {
+      "private_file": ".work/m7-spu2-package/2026-11-18/boot-before-fix-01/result.json",
+      "sha256": "3f9e01c75c841ec7162fcaf25ec83f7bfb9637f33f32a63e3537cc10897a4014"
+    },
+    "stderr": {
+      "private_file": ".work/m7-spu2-package/2026-11-18/boot-before-fix-01/run.stderr",
+      "sha256": "c213060b3aa04b07bf82d29ef9c5fca1d0d93353530096b34f9b052a9a655346"
+    }
+  },
+  "after_fix": [
+    {
+      "SPU2": "pcsx2",
+      "snapshot_version": 13,
+      "own_ELF_sha256": "cf5516e03d03f6e7510402cdb15948ff4d5c4f2c8c19c952e1deea40d08e3965",
+      "guest_argc": 1,
+      "guest_argv0": "cdrom0:\\SMOK_000.00;1",
+      "original_name_retained": true,
+      "SetGsCrt_after_argument_capture": [
+        1,
+        2,
+        0
+      ],
+      "CLI_scales": [
+        1,
+        2,
+        4
+      ],
+      "frames_per_run": 4,
+      "snapshot_save_frame": 2,
+      "snapshot_load_and_wrong_audio_refusal": true,
+      "negative_controls": [
+        "changed-shader",
+        "changed-origin",
+        "changed-runner",
+        "changed-elf",
+        "changed-transitive-library",
+        "changed-library-notice",
+        "linked-shader",
+        "linked-disc-directory",
+        "unlisted-library",
+        "wrong-backend",
+        "wrong-spu2",
+        "wrong-game",
+        "escaped-elf",
+        "escaped-save",
+        "unbounded-headless",
+        "stale-aot-rebuild"
+      ],
+      "bundled_dylibs": 8,
+      "ordinary_build_and_card_unchanged": true,
+      "failed_rebuild_kept_selected_artifact": true,
+      "report": {
+        "private_file": ".work/gs-native-smoke/1795034337134513000/result.json",
+        "sha256": "6756e388ef2d5ad44bc67404d913042d99651e68c0ca6bf179f0fcdaa0c43021"
+      },
+      "supervisor": {
+        "private_file": ".work/m7-spu2-package/2026-11-18/boot-fixed-pcsx2-crt-01/result.json",
+        "sha256": "685fbe761481a2dc5b13872de35f71d8bed88e7c6702938cd91cf3c18447abd0"
+      }
+    },
+    {
+      "SPU2": "web-recomp",
+      "snapshot_version": 12,
+      "own_ELF_sha256": "cf5516e03d03f6e7510402cdb15948ff4d5c4f2c8c19c952e1deea40d08e3965",
+      "guest_argc": 1,
+      "guest_argv0": "cdrom0:\\SMOK_000.00;1",
+      "original_name_retained": true,
+      "SetGsCrt_after_argument_capture": [
+        1,
+        2,
+        0
+      ],
+      "CLI_scales": [
+        1,
+        2,
+        4
+      ],
+      "frames_per_run": 4,
+      "snapshot_save_frame": 2,
+      "snapshot_load_and_wrong_audio_refusal": true,
+      "negative_controls": [
+        "changed-shader",
+        "changed-origin",
+        "changed-runner",
+        "changed-elf",
+        "changed-transitive-library",
+        "changed-library-notice",
+        "linked-shader",
+        "linked-disc-directory",
+        "unlisted-library",
+        "wrong-backend",
+        "wrong-spu2",
+        "wrong-game",
+        "escaped-elf",
+        "escaped-save",
+        "unbounded-headless",
+        "stale-aot-rebuild"
+      ],
+      "bundled_dylibs": 8,
+      "ordinary_build_and_card_unchanged": true,
+      "failed_rebuild_kept_selected_artifact": true,
+      "report": {
+        "private_file": ".work/gs-native-smoke/1795034683607827000/result.json",
+        "sha256": "f585ce21d179f48e39049d303f4abfb2de285920dded351a10e14c216ae4d54e"
+      },
+      "supervisor": {
+        "private_file": ".work/m7-spu2-package/2026-11-18/boot-fixed-default-crt-01/result.json",
+        "sha256": "77d21e051ba96aba082d2bc1d37818a6e04738e72d5f2fcdd9482a1647bc9143"
+      }
+    }
+  ],
+  "legacy_receipts": {
+    "actual_preexisting_origins_without_boot_name": true,
+    "builds": [
+      "gsprobe",
+      "gow1",
+      "gow2"
+    ],
+    "verify_and_four_frame_run_each": true,
+    "source_artifacts_and_cards_unchanged": true,
+    "network_checkout_Homebrew_GS_cache_denied": true,
+    "CLI_profile": "release",
+    "report": {
+      "private_file": ".work/m7-spu2-package/2026-11-18/legacy-receipts-release-01/result.json",
+      "sha256": "9f6c53b79a3e800fdc4850c7b57dbb448e09184023a1c519e79715340b708f8d"
+    }
+  },
+  "discovery_package_baseline": {
+    "artifact": {
+      "directory": ".work/m7-package/1795032099425539000/ps2-reloaded-macos-arm64",
+      "archive": "dist/ps2-reloaded-macos-arm64-1795032099425539000.zip",
+      "sha256": "990743d634285f65279c17953d175c19b5db9fd18ad0642e7c672f46da231fb1",
+      "bytes": 28739159,
+      "source_commit": "5e0374058824494d6c7f6d6025262a3a644ca2bf",
+      "source_worktree_dirty": false,
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "files": 532,
+      "native_gs_inputs": true
+    },
+    "same_host_cached_dependencies_only": true,
+    "pristine_inventory_and_ad_hoc_signature_checked": true,
+    "network_and_developer_checkout_denied": true,
+    "no_new_tools_or_versions": true,
+    "no_Rust_Cargo_compiler_invocation_in_consumer": true,
+    "original_SPU2_selected_by_packaged_CLI": true,
+    "package_files_and_CLI_unchanged": true,
+    "GPU_component_cases": 8490,
+    "GPU_component_checks": 871375320,
+    "DSP_summary": {
+      "result": ".work/spu2-native/1795032539412957000/result.json",
+      "strict_equal": true,
+      "own_routing_cases": 20,
+      "DMA_state_checks": 115,
+      "fresh_processes": 2,
+      "IOP_IRQ_cases": 792,
+      "IOP_IRQ_completion_cases": 5148,
+      "EOF_cases": 64
+    },
+    "consumer_record": {
+      "private_file": ".work/m7-spu2-package/2026-11-18/consumer-01/result.json",
+      "sha256": "c168a0528dd3b18c682d577caafc3c420e1a8441395ee990103d4fc2e9b4ad08"
+    },
+    "DSP_record": {
+      "private_file": ".work/m7-spu2-package/2026-11-18/consumer-01/result-dsp.json",
+      "sha256": "deb570d82505e1ea29b260b7a95262fff07d726a7f3e4065748330be4151fdbf"
+    },
+    "games": [
+      {
+        "game": "gow1",
+        "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "new_AOT_units": 125,
+        "developer_AOT_imported": false,
+        "ordinary_exploration_GS": "software (inherited private-harness off)",
+        "CLI_boot_frames": 600,
+        "menu_load_replay_frames": 3001,
+        "scale": 2,
+        "sampled_images": 10,
+        "all_sampled_images_byte_equal_to_developer_control": true,
+        "full_WAV_equal_to_developer_control": true,
+        "EE_cycles_equal_to_developer_control": true,
+        "full_snapshot_equal": false,
+        "different_snapshot_bytes": 38,
+        "guest_boot_name_different_bytes": 26,
+        "other_different_bytes_unclassified": 12,
+        "diagnosis": "Two guest boot-name strings differ. Other differing bytes remain unclassified. No bytes are normalized or excluded from the complete-state comparison.",
+        "host_errors": 0,
+        "private_card_unchanged": true,
+        "Homebrew_GS_cache_checkout_network_denied_during_native_runs": true,
+        "build_record": {
+          "private_file": ".work/m7-spu2-package/2026-11-18/games/gow1/build-01/result.json",
+          "sha256": "2043ccda0f99e69418dad0853b8864a6b7fbe0f03ff8070480443deeaa018dc5"
+        },
+        "run_record": {
+          "private_file": ".work/m7-spu2-package/2026-11-18/games/gow1/run-01/result.json",
+          "sha256": "475443fc6dbd70b6f1cb36d360e602ee3e264814423b66118bd1a79e11e8db7c"
+        }
+      },
+      {
+        "game": "gow2",
+        "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "new_AOT_units": 128,
+        "developer_AOT_imported": false,
+        "ordinary_exploration_GS": "GPU (upstream default)",
+        "CLI_boot_frames": 600,
+        "menu_load_replay_frames": 3001,
+        "scale": 2,
+        "sampled_images": 10,
+        "all_sampled_images_byte_equal_to_developer_control": true,
+        "full_WAV_equal_to_developer_control": true,
+        "EE_cycles_equal_to_developer_control": true,
+        "full_snapshot_equal": false,
+        "different_snapshot_bytes": 41,
+        "guest_boot_name_different_bytes": 26,
+        "other_different_bytes_unclassified": 15,
+        "diagnosis": "Two guest boot-name strings differ. Other differing bytes remain unclassified. No bytes are normalized or excluded from the complete-state comparison.",
+        "host_errors": 0,
+        "private_card_unchanged": true,
+        "Homebrew_GS_cache_checkout_network_denied_during_native_runs": true,
+        "build_record": {
+          "private_file": ".work/m7-spu2-package/2026-11-18/games/gow2/build-01/result.json",
+          "sha256": "6f36f05bf8160775fb215b38923dfc9b7e2a19e6f8090266a2d6ed87858cac51"
+        },
+        "run_record": {
+          "private_file": ".work/m7-spu2-package/2026-11-18/games/gow2/run-01/result.json",
+          "sha256": "b1b97022f41622415fd65b7647b4a05b46f3096fd0194073cc9b8c28dddcdd9c"
+        }
+      }
+    ],
+    "fixed_publisher_in_this_ZIP": false,
+    "corrected_ZIP_and_game_artifact_qualification_pending": true
+  },
+  "retained_private_harness_notes": [
+    "Initial selected[build][spu2] predicate used the wrong receipt level; the successful build was revalidated from selected[spu2] and origin without recompilation.",
+    "GoW I ordinary exploration inherited PS2_GS=off and used the slow CPU renderer. It completed naturally before any signal; its successful build was retained. GoW II used standard GPU exploration.",
+    "An initial legacy debug-CLI SHA scan exceeded its 60-second supervisor limit and then exited0. It is retained as timed_out; the actual release-profile compatibility qualification has no timeout.",
+    "The reviewer required retaining SetGsCrt; final v12/v13 cases use the revised fixture and all16 negative controls."
+  ],
+  "limits": [
+    "Own MIPS proves startup identity and finite CLI/state/rollback behaviour; it is not independent PS2 game precision, campaign or timing acceptance.",
+    "Both game comparisons above belong to the baseline package with the naming defect. All complete snapshot differences remain recorded. Corrected game artifacts and a corrected package are not inferred from own-program success.",
+    "The package uses installed same-host build headers/libraries and copied pinned tools/open-source caches; this is not a clean-machine download or installer/update qualification.",
+    "No visible window, physical audio, controller, AV sync, sustained FPS or upscaled GPU performance acceptance.",
+    "Ad hoc signing is not Developer ID or Apple notarization; no Developer ID Application identity is available. Linux/Vulkan and Windows/D3D12 builders and real execution remain open."
+  ]
+}

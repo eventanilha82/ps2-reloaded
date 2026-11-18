@@ -137,6 +137,9 @@ stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
 
+- [x] Preserve boot identity in new GS artifacts. Own MIPS observes `argv[0]`,
+  origin/name are confined and the legacy layout remains readable; a package
+  containing the fix still needs fresh qualification. [C55](../evidence/native-gs-boot-identity.json).
 - [x] Clean-`main` macOS ARM64 CLI candidate: inventory/notices, ad hoc signing,
   extraction and same-host cached-dependency consumption without network/Rust;
   synthetic GPU test passed. [Package and limits](distribution.md).

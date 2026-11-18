@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeMap,
     fs,
-    path::{Path, PathBuf},
+    path::{Component, Path, PathBuf},
     sync::atomic::{AtomicBool, Ordering},
 };
 
@@ -24,8 +24,9 @@ pub struct NativeBuild {
     pub origin_sha256: String,
 }
 
-// The complete builder origin is copied verbatim. Only these fields are
-// required at launch; toolchains and static archives are build dependencies.
+// The published origin retains all builder fields and records the copied ELF
+// name. Only the fields below are needed at launch; toolchains and static
+// archives remain build dependencies.
 #[derive(Deserialize)]
 struct Origin {
     format: u32,
@@ -40,6 +41,8 @@ struct Origin {
     runner_sha256: String,
     iso_sha256: String,
     elf_sha256: String,
+    #[serde(default)]
+    boot_elf_name: Option<String>,
     normal_receipt_sha256: String,
     resource_directory: PathBuf,
     metal_resource_files: BTreeMap<String, String>,
@@ -62,6 +65,41 @@ fn artifact_dir(ctx: &ContextPaths, hash: &str) -> Result<PathBuf> {
         "Invalid GS artifact identity"
     );
     Ok(ctx.state.join("native-gs/artifacts").join(hash))
+}
+
+// Keep the guest executable name independent of our artifact layout. Older
+// origins omitted the name and retain their existing boot.elf contract.
+fn valid_elf_name(name: &str) -> Result<&Path> {
+    let path = Path::new(name);
+    let mut components = path.components();
+    ensure!(
+        !name.contains(['/', '\\', '\0', ':'])
+            && matches!(components.next(), Some(Component::Normal(_)))
+            && components.next().is_none(),
+        "Invalid native GS boot ELF name"
+    );
+    Ok(path)
+}
+
+fn artifact_elf_path(directory: &Path, name: Option<&str>) -> Result<PathBuf> {
+    match name {
+        Some(name) => Ok(directory.join("disc").join(valid_elf_name(name)?)),
+        None => Ok(directory.join("boot.elf")),
+    }
+}
+
+fn published_origin(source: &[u8], name: &str) -> Result<Vec<u8>> {
+    valid_elf_name(name)?;
+    let mut value: serde_json::Value = serde_json::from_slice(source)?;
+    let fields = value
+        .as_object_mut()
+        .context("GS origin is not an object")?;
+    ensure!(
+        !fields.contains_key("boot_elf_name"),
+        "GS builder origin already contains a published boot identity"
+    );
+    fields.insert("boot_elf_name".into(), name.into());
+    Ok(serde_json::to_vec_pretty(&value)?)
 }
 
 fn private_file(path: &Path) -> Result<()> {
@@ -116,8 +154,7 @@ fn validate_origin(origin: &Origin, build: &NativeBuild) -> Result<()> {
 fn verify_artifact(ctx: &ContextPaths, build: &NativeBuild) -> Result<Origin> {
     let directory = artifact_dir(ctx, &build.origin_sha256)?;
     ensure!(
-        build.build.runner == directory.join("ps2run")
-            && build.build.elf == directory.join("boot.elf"),
+        build.build.runner == directory.join("ps2run"),
         "Native GS executable/ELF are outside their registered artifact"
     );
     // Check existing directories without creating anything during verification.
@@ -134,15 +171,27 @@ fn verify_artifact(ctx: &ContextPaths, build: &NativeBuild) -> Result<Origin> {
         );
     }
     let origin_path = directory.join("origin.json");
-    for path in [&origin_path, &build.build.runner, &build.build.elf] {
-        private_file(path)?;
-    }
+    private_file(&origin_path)?;
     ensure!(
         sha256(&origin_path)? == build.origin_sha256,
         "Native GS origin hash changed"
     );
     let origin: Origin = serde_json::from_slice(&fs::read(&origin_path)?)?;
     validate_origin(&origin, build)?;
+    ensure!(
+        build.build.elf == artifact_elf_path(&directory, origin.boot_elf_name.as_deref())?,
+        "Native GS executable/ELF are outside their registered artifact"
+    );
+    if origin.boot_elf_name.is_some() {
+        let metadata = fs::symlink_metadata(directory.join("disc"))?;
+        ensure!(
+            metadata.is_dir() && !metadata.is_symlink(),
+            "Native GS disc directory is not private"
+        );
+    }
+    for path in [&build.build.runner, &build.build.elf] {
+        private_file(path)?;
+    }
     for (name, expected) in &origin.metal_resource_files {
         let file = directory.join("resources").join(name);
         private_file(&file)?;
@@ -222,7 +271,12 @@ pub(crate) fn register(
     );
     let normal_bytes = fs::read(ctx.receipt_path(&built.game_id)?)?;
     let mut receipt = ctx.read_receipt(&built.game_id)?;
-    let origin_bytes = fs::read(&built.origin)?;
+    let source_elf = receipt.elf.clone();
+    let elf_name = source_elf
+        .file_name()
+        .and_then(|name| name.to_str())
+        .context("Native GS boot ELF has no UTF-8 filename")?;
+    let origin_bytes = published_origin(&fs::read(&built.origin)?, elf_name)?;
     let origin: Origin = serde_json::from_slice(&origin_bytes)?;
     ensure!(
         origin.normal_receipt_sha256 == identify::hex(&identify::sha256(&normal_bytes)),
@@ -234,10 +288,9 @@ pub(crate) fn register(
     );
     let hash = identify::hex(&identify::sha256(&origin_bytes));
     let directory = artifact_dir(ctx, &hash)?;
-    let source_elf = receipt.elf.clone();
     receipt.runner = directory.join("ps2run");
     receipt.executable_sha256 = origin.runner_sha256.clone();
-    receipt.elf = directory.join("boot.elf");
+    receipt.elf = artifact_elf_path(&directory, origin.boot_elf_name.as_deref())?;
     receipt.build_log = built.log.clone();
     // The final executable already contains the AOT. Its immutable provenance
     // retains the archive/header binding; no mutable archive is loaded at run.
@@ -267,7 +320,9 @@ pub(crate) fn register(
         fs::create_dir(&pending)?;
         let result = (|| -> Result<()> {
             fs::copy(&built.runner, pending.join("ps2run"))?;
-            fs::copy(&source_elf, pending.join("boot.elf"))?;
+            fs::create_dir(pending.join("disc"))?;
+            let pending_elf = artifact_elf_path(&pending, origin.boot_elf_name.as_deref())?;
+            fs::copy(&source_elf, &pending_elf)?;
             fs::write(pending.join("origin.json"), &origin_bytes)?;
             fs::create_dir(pending.join("resources"))?;
             for (name, expected) in &origin.metal_resource_files {
@@ -291,7 +346,7 @@ pub(crate) fn register(
             }
             ensure!(
                 sha256(&pending.join("ps2run"))? == selected.build.executable_sha256
-                    && sha256(&pending.join("boot.elf"))? == selected.build.elf_sha256,
+                    && sha256(&pending_elf)? == selected.build.elf_sha256,
                 "GS executable/ELF changed during registration"
             );
             fs::rename(&pending, &directory)?;
@@ -389,6 +444,54 @@ pub(crate) fn check_log(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn named_elfs_are_confined_and_legacy_origins_keep_their_layout() -> Result<()> {
+        let directory = Path::new("own-artifact");
+        assert_eq!(
+            artifact_elf_path(directory, None)?,
+            directory.join("boot.elf")
+        );
+        for name in ["SCUS_973.99", "boot.elf", "Café d'Ação.elf", "ps2run"] {
+            assert_eq!(
+                artifact_elf_path(directory, Some(name))?,
+                directory.join("disc").join(name)
+            );
+        }
+        for name in [
+            "",
+            ".",
+            "..",
+            "../escape",
+            "/absolute",
+            "a/b",
+            "a\\b",
+            "a/",
+            "C:boot",
+            "a\0b",
+        ] {
+            assert!(
+                artifact_elf_path(directory, Some(name)).is_err(),
+                "{name:?}"
+            );
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn published_boot_name_keeps_source_provenance() -> Result<()> {
+        let source = serde_json::json!({"format":1,"own_future_field":{"keep":[1,2,3]}});
+        let bytes = serde_json::to_vec(&source)?;
+        let published = published_origin(&bytes, "SMOK_000.00")?;
+        let mut decoded: serde_json::Value = serde_json::from_slice(&published)?;
+        assert_eq!(decoded["boot_elf_name"], "SMOK_000.00");
+        decoded.as_object_mut().unwrap().remove("boot_elf_name");
+        assert_eq!(decoded, source);
+        assert!(published_origin(&published, "another.elf").is_err());
+        assert!(published_origin(b"[]", "own.elf").is_err());
+        assert!(published_origin(&bytes, "../escape").is_err());
+        Ok(())
+    }
 
     #[test]
     fn old_receipts_and_explicit_audio_keep_separate_contracts() -> Result<()> {

@@ -15,7 +15,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from synthetic import make_iso
-from video_timing_fixture import fixture
+from boot_identity_fixture import fixture, read_ram
 from ee_reference_smoke import bounded
 
 
@@ -55,7 +55,7 @@ def main():
     end = manifest.index("\n", begin)
     (project / "games/gsprobe.toml").write_text(
         manifest[:begin] + 'boot_ids = ["SMOK_000.00"]' + manifest[end:])
-    iso = make_iso(work / "Own fixture.ISO", elf=fixture()[0])
+    iso = make_iso(work / "Own fixture.ISO", elf=fixture())
     for name in ("home", "cache", "tmp"):
         (work / name).mkdir()
     env = {"PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C",
@@ -69,6 +69,10 @@ def main():
     parent = state / "games/gsprobe/build.json"
     parent_hash = sha(parent)
     parent_runner_hash = sha(Path(normal["runner"]))
+    normal_ram = work / "ordinary-boot.ram"
+    bounded([*cli, "run", "gsprobe", "--headless", "--frames", "4", "--timeout", "30",
+             "--scale", "1"], work, {**env, "PS2_DUMP": str(normal_ram)}, "ordinary-boot", 45)
+    ordinary_boot = read_ram(normal_ram, "SMOK_000.00")
     selected = json.loads(bounded([*cli, "build-gs", "gsprobe", str(archive), "--spu2", args.spu2],
                                   work, env, "build-gs", 900))
     sidecar = parent.with_name("build-gs.json")
@@ -111,13 +115,19 @@ def main():
     cache_resources.rename(parked)
     try:
         for scale in (1, 2, 4):
+            native_ram = work / "native-boot.ram"
+            run_env = {**env, "PS2_DUMP": str(native_ram)} if scale == 1 else env
             bounded([*runtime_cli, "run", "gsprobe", "--native-gs", "--headless", "--frames", "4",
-                     "--timeout", "30", "--scale", str(scale)], work, env, f"run-{scale}x", 45)
+                     "--timeout", "30", "--scale", str(scale)], work, run_env, f"run-{scale}x", 45)
+            if scale == 1:
+                native_boot = read_ram(native_ram, "SMOK_000.00")
+                if native_boot != ordinary_boot:
+                    raise RuntimeError("Native and ordinary guest boot identities differ")
     finally:
         parked.rename(cache_resources)
     # Runtime snapshots have an audio-specific header, checked before machine payload.
     snapshot = work / "own-native.state"
-    direct = [str(artifact / "ps2run"), str(artifact / "boot.elf"), "--disc", str(iso),
+    direct = [str(artifact / "ps2run"), selected["build"]["elf"], "--disc", str(iso),
               "--memcard", str(work / "own-state-card.ps2"), "--frames", "4"]
     bounded([*direct, "--save-state", "2:" + str(snapshot)], work, env, "state-save", 30)
     data = snapshot.read_bytes()
@@ -158,7 +168,7 @@ def main():
             ("changed-shader", artifact / "resources/default.metallib", "Native GS resource changed"),
             ("changed-origin", artifact / "origin.json", "Native GS origin hash changed"),
             ("changed-runner", artifact / "ps2run", "Runner SHA-256 differs"),
-            ("changed-elf", artifact / "boot.elf", "Boot ELF SHA-256 differs"),
+            ("changed-elf", Path(selected["build"]["elf"]), "Boot ELF SHA-256 differs"),
             ("changed-transitive-library", libraries / "libsharpyuv.0.dylib", "macOS library bundle changed"),
             ("changed-library-notice", libraries / "notices/project/licenses/freetype-2.15.0-FTL.txt",
              "macOS library bundle changed")]:
@@ -181,6 +191,15 @@ def main():
     finally:
         resource.unlink()
         saved.rename(resource)
+    disc = artifact / "disc"
+    saved_disc = artifact / "saved-disc"
+    disc.rename(saved_disc)
+    try:
+        disc.symlink_to(saved_disc, target_is_directory=True)
+        refuse("linked-disc-directory", command, "disc directory is not private")
+    finally:
+        disc.unlink()
+        saved_disc.rename(disc)
     extra_library = libraries / "unlisted.dylib"
     try:
         extra_library.write_text("own unexpected library control")
@@ -191,6 +210,8 @@ def main():
             ("wrong-backend", lambda value: value.update(backend="wgpu"), "Native GS origin differs"),
             ("wrong-spu2", lambda value: value.update(spu2="web-recomp" if args.spu2 == "pcsx2" else "pcsx2"), "Native GS origin differs"),
             ("wrong-game", lambda value: value["build"].update(game_id="gow1"), "belongs to another game"),
+            ("escaped-elf", lambda value: value["build"].update(elf=str(work / "outside.elf")),
+             "outside their registered artifact"),
             ("escaped-save", lambda value: value["build"].update(save_dir=str(work / "outside-card")),
              "save directory differs")]:
         value = json.loads(sidecar_bytes)
@@ -223,6 +244,7 @@ def main():
         raise RuntimeError("Native integration changed the ordinary build or saved card")
     report = {"format": 1, "complete": True, "project": str(project), "backend": selected["backend"],
               "spu2": args.spu2, "snapshot_format": origin["snapshot_format"],
+              "guest_boot_identity": native_boot, "ordinary_boot_identity_equal": True,
               "same_backend_snapshot_restore": True, "wrong_audio_header_refused": True,
               "snapshot_sha256": sha(snapshot), "wrong_audio_header_exit": rejected.returncode,
               "cli_sha256": sha(args.cli), "native_runner_sha256": sha(artifact / "ps2run"),

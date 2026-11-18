@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **GS boot identity (C55):** new artifacts retain the original ELF filename,
+  preserving `argv[0]`. Hashed origin and confined directory; earlier receipts
+  remain readable and can be rebuilt.
+
 - **Native-build SPU2 (C54):** experimental --spu2 pcsx2, cache/receipt/log
   identity and GS/Metal v13 snapshots. The web-recomp/v12 default and older
   receipts remain supported; memory cards are unchanged.

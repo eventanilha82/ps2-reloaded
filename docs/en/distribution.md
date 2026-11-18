@@ -92,6 +92,14 @@ Build headers/libraries remain the same host's installed versions. This does
 not qualify clean-machine downloads, updates, games or FPS/audio.
 [Artifact, controls and limits](../evidence/macos-native-gs-package.json).
 
+Reference ZIP `5e03740` also compiles both GoWs from their ISOs with the
+original SPU2, without importing developer AOT. At 2×, twenty captures and
+both complete WAVs match the control runner. The test found that registration
+changed the boot name to BOOT.ELF; C55 corrects new artifacts. A ZIP containing
+this fix still needs generation and qualification. Listening, complete state
+and performance retain their own gates.
+[Boot identity and limits](../evidence/native-gs-boot-identity.json).
+
 ## GS/Metal libraries
 
 `build-gs` prepares copies of the eight dylibs actually linked to native GS,

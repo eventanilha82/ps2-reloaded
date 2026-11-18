@@ -186,6 +186,13 @@ The receipt is published atomically under the build's game lock: failure
 leaves the previous selected artifact available. A later AOT refresh cannot
 change already linked code. Repeat `build-gs` to incorporate its changes.
 
+The artifact retains the original ELF filename under `disc/<name>`.
+`boot_elf_name` enters the hash-verified origin: the runtime derives `argv[0]`
+from this name, as in an ordinary boot. Older origins without this field
+retain their `boot.elf` layout; repeat `build-gs` with the new CLI to correct
+the boot identity. Name, directory and file are checked before access.
+[C55 contract and regression](../evidence/native-gs-boot-identity.json).
+
 Before launch, Rust verifies ISO/ELF/runner, origin, the pinned shader inventory
 and the GS dynamic-library closure. The host receives the verified resource
 directory; execution does not depend on the compiler's shader cache. Links in
