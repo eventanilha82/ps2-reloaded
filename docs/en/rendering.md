@@ -172,22 +172,26 @@ retain separate acceptance criteria.
 ## Filtered uploads and VRAM coherence
 
 Point-readback phase and upload interpolation are related contracts. At an
-even scale, shifting a linear upload by half a physical texel recovers the
-native values on return to the CPU, including background untouched by a
-triangle. That shift also moves the entire interpolated field.
+even scale, shifting a linear upload by half a physical texel recovers
+native values on return to the CPU but moves the interpolated field.
+Against the affine field drawn by the original GS, this candidate increases
+the maximum difference at 2×/4× and was not integrated.
 
-The control uses actual GIF/FIFO commands, masked partial uploads and an
-affine field drawn by original Gouraud. The candidate preserves values and
-unwritten channels but worsens physical field registration at 2×/4×. It was
-not integrated. A replacement must satisfy native memory and physical
-alignment; readback equality alone is insufficient.
+Growing a target must preserve existing draws and populate new storage
+before GPU copies that take precedence. The filter's read margin requires
+current sources, including neighboring GPU targets. Allocating ahead to
+the scissor height does not satisfy this contract.
 
-Allocating ahead to the scissor height is also insufficient. Across 54 own
-controls, growth triggered by a later scissor retains the differences.
-With the target already allocated, splitting the lines can preserve every
-physical pixel while changing FIFO readback at the edge: the tracked
-rectangles differ. A fix must preserve GPU content and coherence on return
-to memory; increasing the target size does not solve both.
+In the original Metal backend, `Map()` already schedules the upload copy;
+`Unmap()` does not defer it. Any GPU synchronization needed by the source
+must happen before mapping the destination. Reading the GPU while filling
+the upload can execute an incomplete copy. Regional invalidation added to an
+upload must distinguish valid GPU content from the target's pending data.
+
+Own controls qualify that ordering in the prototype and separate physical
+pixels from FIFO readback. Outer borders and native coherence during
+growth still differ; the candidates remain private. Acceptance requires
+preserving native memory and physical registration, alongside game tests.
 [Diagnostic, controls and limits](../evidence/gs-preload-phase.json).
 
 ## RTA clear alpha in the experimental GS

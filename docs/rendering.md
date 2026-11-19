@@ -179,21 +179,25 @@ desempenho sustentado mantêm critérios próprios.
 
 A fase da leitura pontual e a interpolação de um upload são contratos
 relacionados. Em escala par, deslocar o upload linear em meio texel físico
-recupera os valores nativos na volta à CPU, inclusive no fundo não tocado
-por um triângulo. Esse deslocamento também move todo o campo interpolado.
+recupera valores nativos na volta à CPU, mas move o campo interpolado.
+No campo afim desenhado pelo GS original, essa candidata aumenta a diferença
+máxima em 2×/4× e não foi integrada.
 
-O controle usa comandos GIF/FIFO reais, uploads parciais com máscaras e um
-campo afim desenhado pelo Gouraud original. A candidata preserva valores e
-canais não escritos, mas piora o registro físico do campo em 2×/4×. Ela não
-foi integrada. Qualquer substituto precisa satisfazer memória nativa e
-alinhamento físico; igualdade após readback isoladamente é insuficiente.
+O crescimento de um target precisa preservar os dados já desenhados e
+preencher a área nova antes das cópias GPU que tenham prioridade. A margem
+de leitura usada pelo filtro exige fontes atuais, inclusive de targets
+vizinhos. Antecipar a alocação pelo scissor não resolve esse contrato.
 
-Antecipar a alocação pela altura do scissor também é insuficiente. Nos 54
-controles próprios, o crescimento provocado por um scissor posterior mantém
-as divergências. Com o target já alocado, dividir as linhas pode conservar
-todos os pixels físicos e ainda mudar a leitura FIFO na borda: os retângulos
-rastreados diferem. A correção precisa preservar conteúdo GPU e coerência
-na volta à memória; aumentar o target não resolve ambos.
+No Metal original, `Map()` já agenda a cópia do upload; `Unmap()` não a
+posterga. Uma sincronização GPU necessária à fonte deve acontecer antes
+de mapear o destino. Ler a GPU no meio do preenchimento pode executar a
+cópia ainda incompleta. A invalidação regional adicionada ao upload precisa
+distinguir o conteúdo GPU válido dos dados ainda pendentes do próprio target.
+
+Os controles próprios qualificam essa ordem no protótipo e separam pixels
+físicos de leitura FIFO. Bordas externas e coerência nativa durante o
+crescimento ainda divergem; as candidatas continuam privadas. O aceite
+exige preservar memória nativa e registro físico, além dos testes de jogos.
 [Diagnóstico, controles e limites](evidence/gs-preload-phase.json).
 
 ## Alfa dos clears RTA no GS experimental

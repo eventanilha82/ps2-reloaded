@@ -1231,5 +1231,337 @@
       },
       "cleanup": "No deletion; caches, saves, packages and evidence preserved."
     }
+  },
+  "sampling_margin_and_upload_order": {
+    "date": "2026-11-19",
+    "source_parent_commit": "60f52359395d416febea08251a83b297c8ff6ead",
+    "decision": {
+      "prototype_adopted": false,
+      "product_game_or_shader_code_changed": false,
+      "reason": "Safer synchronization fixes the GPU-only neighbor control, but native growth readback and outer physical borders still differ. No general replacement accepted.",
+      "M5_M6_M7_complete": false
+    },
+    "original_Metal_contract": {
+      "source": {
+        "private_file": ".work/gs-wgpu/source/05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307/overrides/76d0d46afae0f8ab8231a5ccaa48d23ceb8726e4f3aa015e2d9f67173fae2ba3/pcsx2-fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Metal/GSTextureMTL.mm",
+        "bytes": 8009,
+        "sha256": "a00a6eec5f590237a82338911a78bf2a7786a167b8f76b713d4d9827e15c0115"
+      },
+      "MapWithPitch": "Schedules the texture blit immediately; CPU fills the mapped upload memory afterwards. Unmap does not defer or reschedule the copy.",
+      "new_prototype_requirement": "Perform added GPU-to-CPU source synchronization before creating/mapping the upload texture. Calling readback after Map can flush the scheduled copy before its source is filled.",
+      "attribution": "Existing GSDeviceMTL/GSTextureMTL contract; premature readback was introduced by the private synchronization prototype, not shown to be an original PCSX2 defect."
+    },
+    "private_growth_prototype": {
+      "renderer": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-content-02/GSRendererHW.cpp",
+        "bytes": 443555,
+        "sha256": "edff684640ccf2d46afe79843f844f8d6df10b94e47ef18252f3b9ef46515989"
+      },
+      "cache_before_source_sync": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-content-02/GSTextureCache.cpp",
+        "bytes": 353607,
+        "sha256": "55c44e2a53f19517fcd4a4d673851838cdb807076292ebee9b1c5531b86ad456"
+      },
+      "cache_pre_Map_and_owner_exclusion": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-halo-owner-01/GSTextureCache.cpp",
+        "bytes": 355633,
+        "sha256": "5f84ed73372b4762432b8339d6b2f9caad3328279bab1de6300e9a7af97f6639"
+      },
+      "changes": "Populate only newly allocated color storage before original GPU merge/copy paths; retain pending CPU dirty records and original cannot_scale expression. Extend only the read footprint for filtered uploads. Original write rectangle controls RTA coverage and alpha-range overwrite/union. No global phase shift.",
+      "not_qualified": "All formats, RTA transitions, partial dirty histories, exceptional failure rollback, performance and game fidelity are not accepted by these probes."
+    },
+    "growth": {
+      "configurations": 72,
+      "scales": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "GIF_paths": [
+        1,
+        2,
+        3
+      ],
+      "variants": [
+        "flat color",
+        "STQ/Gouraud texture",
+        "FST/Gouraud texture"
+      ],
+      "contexts": [
+        0,
+        1
+      ],
+      "source": "Own CT32 upload and two horizontal line pairs; continuous, forced Flush, actual scissor widening and neutral retagging streams. Same protocol as the prior complete-tag control, with 3x added.",
+      "baseline_different_native_pixels": 114948,
+      "baseline_different_physical_pixels": 1090656,
+      "stages": {
+        "CPU_read_margin": {
+          "result": {
+            "private_file": ".work/m6-target-growth/2026-11-19/growth-content-02/result.json",
+            "bytes": 212304,
+            "sha256": "5dfe08fc45034ee09da433c43bc213c605843fb11f60a2b51601b59fd94a8859"
+          },
+          "native_different_pixels": 2016,
+          "physical_different_pixels": 0,
+          "retagging_control_differences": 0
+        },
+        "source_sync_before_Map": {
+          "result": {
+            "private_file": ".work/m6-target-growth/2026-11-19/growth-premap-01/result.json",
+            "bytes": 212546,
+            "sha256": "c1d97008ec3e5073c140fca3493a33f365f8f7fe8bbabca3ad9dbce3916a75c7"
+          },
+          "native_different_pixels": 113904,
+          "physical_different_pixels": 0,
+          "retagging_control_differences": 0
+        },
+        "source_sync_before_Map_excluding_active_upload_owners": {
+          "result": {
+            "private_file": ".work/m6-target-growth/2026-11-19/growth-owner-01/result.json",
+            "bytes": 212390,
+            "sha256": "32e7b7b05205ca7213f1c43b6e7973aafc5feeb4e0848824f59dc77239304507"
+          },
+          "native_different_pixels": 2016,
+          "physical_different_pixels": 0,
+          "retagging_control_differences": 0
+        }
+      },
+      "native_residual_after_owner_exclusion": "56 pixels at y=60, x=4..59 in each 2x/4x configuration; 1x/3x have zero native differences. Physical targets are identical within each candidate comparison.",
+      "continuous_native_crossrevision_differences": 0,
+      "continuous_physical_crossrevision": [
+        {
+          "scale": 1,
+          "configurations": 18,
+          "different_physical_pixels": 0,
+          "differences_confined_to_right_or_bottom_border": true
+        },
+        {
+          "scale": 2,
+          "configurations": 18,
+          "different_physical_pixels": 4590,
+          "differences_confined_to_right_or_bottom_border": true
+        },
+        {
+          "scale": 3,
+          "configurations": 18,
+          "different_physical_pixels": 6894,
+          "differences_confined_to_right_or_bottom_border": true
+        },
+        {
+          "scale": 4,
+          "configurations": 18,
+          "different_physical_pixels": 18360,
+          "differences_confined_to_right_or_bottom_border": true
+        }
+      ],
+      "outer_border_total_differences": 29844,
+      "outer_border_changes_accepted": false
+    },
+    "GPU_only_neighbor": {
+      "configurations": 72,
+      "scales": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "geometry": "Original-GS Gouraud triangle at BP64, 64x32, adjacent below the 64x64 destination. Varying vertex colors exclude the constant-clear shortcut.",
+      "control": "The CPU sample at native (16,64) is zero after the GPU draw. One arm uses original ReadbackTextureCache before the destination draw, making it nonzero. Both arms then issue identical complete GIF streams.",
+      "CPU_control_observations_per_variant": 144,
+      "baseline": {
+        "result": {
+          "private_file": ".work/m6-target-growth/2026-11-19/growth-halo-authority-02/result.json",
+          "bytes": 109909,
+          "sha256": "15fb10b16f69b3b9c41b3992056abcbe6ef34d59163a5b8ee67c3c1c30eb8035"
+        },
+        "native": 0,
+        "physical": 0
+      },
+      "CPU_margin_only": {
+        "result": {
+          "private_file": ".work/m6-target-growth/2026-11-19/growth-halo-authority-02/result.json",
+          "bytes": 109909,
+          "sha256": "15fb10b16f69b3b9c41b3992056abcbe6ef34d59163a5b8ee67c3c1c30eb8035"
+        },
+        "native": 0,
+        "physical": 22446
+      },
+      "sync_inside_mapped_upload": {
+        "result": {
+          "private_file": ".work/m6-target-growth/2026-11-19/growth-halo-sync-01/result.json",
+          "bytes": 110537,
+          "sha256": "41284c4d5d85b9db45283b50e70b0eb3b9d9a817dff3e48f70f825223e58fb7d"
+        },
+        "native": 110955,
+        "physical": 1409665
+      },
+      "draw_marker_deferred": {
+        "result": {
+          "private_file": ".work/m6-target-growth/2026-11-19/growth-halo-order-01/result.json",
+          "bytes": 110540,
+          "sha256": "a2723ccc0b57760150a627ca99e424ef133ef6e895087013118ade3d906b1e72"
+        },
+        "native": 110955,
+        "physical": 1409665,
+        "all_native_and_physical_outputs_equal_to_sync_inside_Map": true
+      },
+      "sync_before_Map": {
+        "result": {
+          "private_file": ".work/m6-target-growth/2026-11-19/growth-halo-premap-01/result.json",
+          "bytes": 110003,
+          "sha256": "9fdc8d7f0e174de5a74b2760e6e5ab96ca0bdb415c5d7bcd0b39789fccdb34fb"
+        },
+        "native": 0,
+        "physical": 0
+      },
+      "sync_before_Map_excluding_active_upload_owners": {
+        "result": {
+          "private_file": ".work/m6-target-growth/2026-11-19/growth-halo-owner-01/result.json",
+          "bytes": 110027,
+          "sha256": "2c8369c9cf4197e92609f5a5da6eb67f4161817b00f18d9c497a59032118fe9f"
+        },
+        "native": 0,
+        "physical": 0
+      },
+      "acceptance_scope": "Finite source-authority and upload-order control only; it does not accept changed outer borders or native growth readback.",
+      "difference_metric": "For each stage, native/physical count differing pixels between its no-explicit-readback and explicit-ReadbackTextureCache arms, within the same binary. A zero does not mean equality to the baseline core.",
+      "no_explicit_source_readback_arm_vs_baseline": {
+        "CPU_margin_only": {
+          "native": 0,
+          "physical": 29844
+        },
+        "sync_inside_mapped_upload": {
+          "native": 137954,
+          "physical": 1718752
+        },
+        "draw_marker_deferred": {
+          "native": 137954,
+          "physical": 1718752
+        },
+        "sync_before_Map": {
+          "native": 0,
+          "physical": 29844
+        },
+        "sync_before_Map_excluding_active_upload_owners": {
+          "native": 0,
+          "physical": 29844
+        }
+      }
+    },
+    "trace": {
+      "result": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-halo-trace-02/result.json",
+        "bytes": 16736,
+        "sha256": "3b7e020a3c8bc8a0a66159fd2cf2d5b9f86b4345029f2175b5d2c74843c3518d"
+      },
+      "candidate_stdout": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-halo-trace-02/run-candidate.stdout",
+        "bytes": 1091,
+        "sha256": "3f56c43a6c42d5c2d5132e2a871dadaf10998b3ef6b1af6d8e834a577ee422d7"
+      },
+      "configurations": 1,
+      "selection": "2x/path1/flat/context0; both source-sync arms.",
+      "outputs_equal_uninstrumented_matrix": true,
+      "observations": "Bottom band invokes original Read on target BP64. Right band changes the destination readback counter from0 to1. Neither band changes any of the protected 4096 CPU words. Moving only the draw marker does not alter any native or physical output in the full72-case control.",
+      "inference": "The original Metal scheduling contract and the before-Map counterfactual explain the mapped-upload failure in this probe. Owner exclusion separately removes the extra growth readback differences caused by regional self-invalidation; partial/aliased histories remain unqualified."
+    },
+    "overlap_clear_probe": {
+      "result": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-alias-01/result.json",
+        "bytes": 219014,
+        "sha256": "e0d42edd7927c80398f261026aee5d0d077203ce10cba2627db11408ed5339bd"
+      },
+      "configurations": 144,
+      "literal_color_observations_per_variant": 288,
+      "literal_color_differences": 0,
+      "exclusive_GPU_authority_proved": false,
+      "limit": "The constant sprite clear can also update CPU VRAM; this older probe is not used to qualify GPU-only source authority. Its full-image differences are retained in the private result."
+    },
+    "attempts_retained": {
+      "growth-content-01": "Preflight expected a globally unique ResizeTexture call; assertion failed before compilation. Version02 scopes the private intervention to the RT growth block.",
+      "growth-halo-authority-01": "The constant sprite clear already populated CPU VRAM; explicit CPU-only-neighbor guard failed and the direct child exited2. This is an invalid authority fixture, not a product defect. Version02 uses varying Gouraud colors and verifies CPU staleness.",
+      "growth-halo-trace-01": "Newline escaping in private diagnostic printf failed compilation before GPU execution; version02 fixes logging only."
+    },
+    "reproduction": {
+      "workers": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-authority-record-01/workers.json",
+        "bytes": 4898,
+        "sha256": "17a09b2b54c78b38e2087cfdcd82f9287fefebff3654e9cdbb40c3d6a240d891"
+      },
+      "completed_private_results_rechecked": 10,
+      "original_inputs_unchanged": true,
+      "link_maps": "Each candidate interposes private renderer/cache objects and excludes original archive members; no product cache archive modified.",
+      "shared_cache_limit": "Inputs are checked at this run. Later legitimate builds can change shared caches; retained source/object/result hashes identify these probes."
+    },
+    "teardown": {
+      "audit": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-authority-record-01/audit.json",
+        "bytes": 46316,
+        "sha256": "63e842911724d808daa05bca0b36aa808d61a98ed305b67e465b1691fae0b66d"
+      },
+      "recorded_unique_direct_children": 114,
+      "all_reaped": true,
+      "nonzero_invalid_attempts_retained": 2,
+      "detached_descendant_absence_claimed": false
+    },
+    "normal_cards_preserved": true,
+    "commercial_input_guest_CPU_window_or_physical_audio_used": false,
+    "open_gates": [
+      "Preserve both native memory coherence and the physical field, including outer bounds and aliased/partially dirty GPU sources.",
+      "Validate formats, RTA/depth/partial histories before any integration; avoid upload-lifetime violations and premature target authority.",
+      "No real-game, focused FPS, physical audio, window-transition or M5/M6/M7 acceptance from these finite probes."
+    ],
+    "review": {
+      "status": "Independent read-only diagnostic review found no material P1/P2; metric definitions, PT/EN and limits coherent.",
+      "record": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-authority-record-01/independent-review.json",
+        "bytes": 516,
+        "sha256": "90ecaed5b725d377e986dee95c361aacb797b1c4d19d943bdc542c6961111d76"
+      },
+      "private_references_checked": 23,
+      "reproduction_files_checked": 20,
+      "source_inputs_checked": 87,
+      "test_reruns_by_reviewer": false,
+      "candidate_or_milestone_acceptance": false
+    },
+    "verification": {
+      "normal_checks": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-authority-record-01/normal-checks.json",
+        "bytes": 343,
+        "sha256": "59c29b70d14d5ce49685d9bde04780484d64242496904d3ab0370325bfd47d41"
+      },
+      "normal_stdout": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-checks/normal-01/run.stdout",
+        "bytes": 3890,
+        "sha256": "5a3ad59cf4b8d9ba01f308989f6dd9f5eafb0a325bc1a9c40e66e6af6633b717"
+      },
+      "normal_stderr": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-checks/normal-01/run.stderr",
+        "bytes": 11695,
+        "sha256": "e857c4c8b561fd7dfe1437771099df805b5c8f0913d60b86f200f9e52524aab2"
+      },
+      "normal_result": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-checks/normal-01/result.json",
+        "bytes": 159,
+        "sha256": "54273ade8d91d139b513301c569005aab61715a7d897be77c189d1a832623e34"
+      },
+      "residual_and_stage_output_check": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-authority-record-01/residual-check.json",
+        "bytes": 215,
+        "sha256": "a83998fb2fd7b667d85bb39d38d74df36d72c1ab41eb311743a05744630fff95"
+      },
+      "Rust_tests": 39,
+      "Python_tests": 76,
+      "fmt_clippy_build": true,
+      "network_disabled": true,
+      "general_fidelity_or_milestone_accepted": false,
+      "cleanup_preview": {
+        "private_file": ".work/m6-target-growth/2026-11-19/growth-checks/cleanup-preview-01/result.json",
+        "bytes": 159,
+        "sha256": "073f034c10fa653ac6ea2eed53acca0fcfd4f70b1014405e5990edbecf6bb79f"
+      },
+      "cleanup": "Preview only; saves, packages, caches and evidence retained. No deletion."
+    }
   }
 }
