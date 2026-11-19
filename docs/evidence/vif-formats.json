@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "date": "2026-11-19",
+  "kind": "Strict VIF format/cycle/continuation diagnostic; no product-runtime adoption",
+  "base_commit": "f6bc0eb9b98a4e0f6b601924183f96e1ca5d40e9",
+  "method": {
+    "units": [
+      "VIF0",
+      "VIF1"
+    ],
+    "format_extension_variants": 21,
+    "modes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "masked_and_unmasked": true,
+    "cycles_CL_WL": [
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "output_vectors_per_command": 8,
+    "streams": 3984,
+    "observation_points": 7968,
+    "batches": 50,
+    "last_batch_padding_streams_excluded": 16,
+    "words_per_observation": 72,
+    "mailbox_bytes_per_batch_with_header_and_tail_guard": 46208,
+    "instructions": 87,
+    "reads": [
+      "pre/post VPS",
+      "NUM",
+      "CODE",
+      "ROW0..3",
+      "first 64 VU data words"
+    ],
+    "input_selection": "SHA-256(name) order fixed before any capture; default public diagnostic is batch 0",
+    "continuation": "Every begin resets VIF and initializes own VU memory; continuation clears an unrelated word, does not reset and completes the same command. Every stream completes before the next reset.",
+    "expectations": "Verbatim original-core words, no unpack/output model, no lane/clock normalization",
+    "all_50_public_generator_ELFs_and_layouts_equal_to_captured_inputs": true
+  },
+  "independent_reference": {
+    "core": "PCSX2 2.8.2",
+    "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "EE_modes": [
+      "recompiler",
+      "interpreter"
+    ],
+    "same_VIF_engine_in_both_EE_modes": true,
+    "platform": "x86_64/Rosetta, surfaceless SW GS, null audio, MTVU off, isolated profile/cards disabled",
+    "all_50_mailboxes_equal_between_EE_modes": true,
+    "normal_frame_limit": 120,
+    "BIOS_unchanged": true,
+    "physical_console_run": false
+  },
+  "baseline": {
+    "observations": 7968,
+    "streams": 3984,
+    "different_observations": 2652,
+    "fill_observations": 2412,
+    "different_words": 31367,
+    "VU_words": 28776,
+    "ROW_words": 2591,
+    "copy_skip_observations": 240,
+    "register_words": 0,
+    "all_tail_guards_equal": true,
+    "all_final_NUM_zero": true,
+    "full_matrix": {
+      "private_file": ".work/m5-vif-formats/2026-11-19/matrix-summary.json",
+      "sha256": "92adaca8f31f435b07dbe2ab29e662b67e71a4625c033b688beb695e17056906"
+    }
+  },
+  "public_diagnostic": {
+    "command": "python3 scripts/ee_reference_smoke.py --suite vif-formats",
+    "batch": 0,
+    "streams": 80,
+    "observations": 160,
+    "all_21_formats_present": true,
+    "different_observations": 54,
+    "different_words": 720,
+    "exit": 1,
+    "passed": false,
+    "included_in_passing_native_regression_suite": false,
+    "strict_public_run": {
+      "private_file": ".work/m5-vif-formats/2026-11-19/public-diagnostic-02/result.json",
+      "sha256": "5025f0f93533c0c554829a3f8d445afc66aca3e12fd38f3faf2394558de713b8"
+    },
+    "public_comparison": {
+      "private_file": ".work/ee-differential/1795073429419858000/result.json",
+      "sha256": "859f284cba2f64ee0bdf6f3f451cde0e89a88da1ba40546ce8fccea8a31b0932"
+    },
+    "baseline_mailbox_reproduced_by_fresh_build": true
+  },
+  "private_factorial": {
+    "result": {
+      "private_file": ".work/m5-vif-formats/2026-11-19/prototype-matrix-01/result.json",
+      "sha256": "edbf13bea1cc6ed4680e31aadef9861a003e4b5c512de1bb445f83f9b230aca2"
+    },
+    "variants": {
+      "guards": {
+        "different_observations": 2652,
+        "different_words": 31367,
+        "resolved_observations_vs_baseline": 0,
+        "new_different_observations_vs_baseline": 0,
+        "adopted": false
+      },
+      "v3": {
+        "different_observations": 2651,
+        "different_words": 31148,
+        "resolved_observations_vs_baseline": 153,
+        "new_different_observations_vs_baseline": 152,
+        "adopted": false
+      },
+      "fill": {
+        "different_observations": 686,
+        "different_words": 4883,
+        "resolved_observations_vs_baseline": 1988,
+        "new_different_observations_vs_baseline": 22,
+        "adopted": false
+      },
+      "both": {
+        "different_observations": 629,
+        "different_words": 4368,
+        "resolved_observations_vs_baseline": 2197,
+        "new_different_observations_vs_baseline": 174,
+        "adopted": false
+      }
+    },
+    "guards_control": "Available-read-length plumbing only: all 50 native mailboxes remain byte-identical to the original baseline.",
+    "V3_candidate": "Read the next packed component into W without consuming it; bounded by available input. This deliberately simple hypothesis omits alignment rules and introduces regressions.",
+    "fill_candidate": "Use the current packed cursor in fill cycles, without advancing it; keep the mask selector rather than forcing ROW. Reads are bounded.",
+    "result_scope": "Counts describe agreement with one shared software VIF engine; every new mismatch is retained. None is accepted as hardware truth or adopted."
+  },
+  "negative_control": {
+    "result": {
+      "private_file": ".work/m5-vif-formats/2026-11-19/row-control-02/result.json",
+      "sha256": "b10685bb973f9177f4df28e3121b853ca71925fc28f7b548705c59ce4edcc679"
+    },
+    "same_binaries_and_instructions": true,
+    "changed_input_bits": 1,
+    "changed_output_bytes_each_engine": 18,
+    "original_EE_modes_equal": true,
+    "only_selected_stream_ROW_Y_and_eight_VU_Y_lanes_changed": true,
+    "all_other_mailbox_bytes_equal": true
+  },
+  "source_analysis": {
+    "manual": "EE User Manual v6.0, sections 6.3.4-6.3.7: V2 Z/W and V3 W are indeterminate; ROW/COL/preserve have explicit mask selectors.",
+    "original_code": "Pinned x86 VIF unpacker contains alignment-dependent V3 rules. Filling can read the current source cursor beyond consumed input; partial completion uses a separate retained software buffer.",
+    "inference_limit": "A match to these implementation details is not a physical-console qualification. No unsafe-read or physical fill-value claim follows from this diagnostic.",
+    "sources": [
+      "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf",
+      "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Unpack.cpp",
+      "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/x86/Vif_UnpackSSE.cpp",
+      "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/x86/Vif_Dynarec.cpp"
+    ]
+  },
+  "project_checks": {
+    "command": "scripts/check.sh",
+    "result": {
+      "private_file": ".work/m5-vif-formats/2026-11-19/check-01/result.json",
+      "sha256": "2930cad078b819eb507672ee0fc49050169ccb09e6f2d8b2c02f2c1be85b88d4"
+    },
+    "Rust_tests": 39,
+    "Python_tests": 78,
+    "fmt_clippy_build_passed": true,
+    "known_failing_format_diagnostic_is_separate": true
+  },
+  "process_audit": {
+    "private_file": ".work/m5-vif-formats/2026-11-19/owned-processes.json",
+    "sha256": "2e970beaab53864355a0f7216026348828286ffd2ca714e6895287fa33ace5fe"
+  },
+  "invalid_attempts_retained": [
+    {
+      "private_file": ".work/m5-vif-formats/2026-11-19/public-diagnostic-01/result.json",
+      "sha256": "993797e4d4f9200daa755992c72adb3e9e3bbc6ea9e750a64f7eaf8a41b85202"
+    },
+    {
+      "private_file": ".work/m5-vif-formats/2026-11-19/row-control-01/result.json",
+      "sha256": "742246ccdae24aec25fe97057784d7063a38e3505219db5a12c8af3bcd368462"
+    }
+  ],
+  "source_sha256": {
+    "tests/vif_formats_fixture.py": "ddcfebc54d8e81017734096e5d4be969225422d50f578eaa85429447b04342a6",
+    "tests/fixtures/vif-formats-reference.json": "0225fca6f583cfd167a25e362f22cb18e51b0cd1e95433d7af8503230cd37269",
+    "tests/test_ee_fixture.py": "ab2a13f04346174751600bb9ecbb79705473c83cebc324ea5083e063c07eacbd",
+    "scripts/ee_reference_smoke.py": "f6777d7de5e5cc116ecaa4f35be4093c8051650488c5242045710f0ce6bc79c1"
+  },
+  "protected_cards_unchanged": [
+    {
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+    },
+    {
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840"
+    }
+  ],
+  "limits": [
+    "No product VIF, EE/VU arithmetic, AOT ABI, clocks, GPU, audio or save-state change. No commercial game, original core or selected game artifact was modified.",
+    "Some differences involve documented indeterminate fields or implementation buffer/alignment behaviour. None is silently normalized, treated as a proven PS2 defect or fixed by copying one software path.",
+    "Only the first preselected batch has a public frozen-word oracle and smoke command; all fifty own inputs, captures and comparisons remain in the private matrix.",
+    "Additional source-qword alignments, NUM values, destination wrapping, DMA chains/IRQs, concurrent EE/VU visibility and physical timing remain open.",
+    "No whole-game EE/RAM/physics/AI/AV-sync, campaign, interactive GS/Metal/FPS, physical controller, Apple trust or Linux/Windows acceptance. M5/M6/M7 remain open."
+  ]
+}

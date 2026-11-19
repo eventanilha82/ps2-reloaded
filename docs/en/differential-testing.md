@@ -588,3 +588,32 @@ stays open and both implementations remain intact. Other formats/cycles,
 chains/IRQs, concurrency and timing retain separate gates.
 [Expectations](../../tests/fixtures/vif-stream-reference.json) ·
 [Results, diagnostic and limits](../evidence/vif-stream.json).
+
+## VIF formats and filling
+
+The own generator crosses 21 format/extension combinations, both VIFs, four
+modes, masking and five cycles, including CL=0 and WL=0. Prefix and
+continuation retain the command. The matrix contains 3,984 streams in 50
+batches; sixteen padding inputs in the final batch are excluded from counts.
+
+VPS/NUM/CODE, ROW and 64 VU words are compared without dropping lanes. Both
+original-core EE modes agree on all 7,968 observations; they share the VIF
+engine and therefore are not two independent VIF oracles. Current AOT differs
+in 2,652 observations/31,367 words, concentrated in filling and V3 W.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-formats
+
+This reproduces the first batch, selected by SHA-256(name) order before
+capture: 80 streams, all 21 formats and 160 observations. **It is a failing
+diagnostic:** exit 1 with 54 differing observations. It is excluded from the
+passing regression gate in `scripts/check.sh --native`. The complete result
+is retained under `.work/ee-differential/`.
+
+The manual leaves some V2/V3 components indeterminate. The reference applies
+V3 alignment rules and may observe data beyond the logical payload during
+filling. Unconditional next-element lookahead introduces regressions. Four
+private variants separate read bounds, V3 lookahead and filling; none passed
+or was adopted. Console behaviour, buffer history, further alignments,
+chains/IRQs, concurrency and timing remain open.
+[First-batch expectations](../../tests/fixtures/vif-formats-reference.json) ·
+[Method, sources and complete matrix](../evidence/vif-formats.json).

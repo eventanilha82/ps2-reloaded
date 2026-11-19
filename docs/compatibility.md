@@ -104,6 +104,12 @@ PCM e ciclos por jogo. É qualificação finita no mesmo Mac com dependências
 preparadas, sem novo aceite de campanha, timing independente ou janela/FPS.
 [Pacote](evidence/macos-gs4-package.json) · [Atualização](evidence/macos-gs4-update.json).
 
+O diagnóstico VIF ampliado mantém diferenças em formatos/preenchimento,
+  incluindo campos documentados como indeterminados. A matriz não foi
+  normalizada, e as candidatas privadas não foram adotadas. Isso mantém
+  aberto o critério de semântica VIF; não foi atribuído um defeito visual
+  dos jogos a essas diferenças. [Escopo](evidence/vif-formats.json).
+
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com
 o AOT nativo; estados e timing dos jogos mantêm validação independente aberta.

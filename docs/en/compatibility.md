@@ -104,6 +104,11 @@ prepared dependencies, without new campaign, independent-timing or
 window/FPS acceptance. [Package](../evidence/macos-gs4-package.json) ·
 [Update](../evidence/macos-gs4-update.json).
 
+The broader VIF diagnostic retains format/filling differences, including
+  components documented as indeterminate. No lane normalization or private
+  candidate was adopted. VIF semantics remain open; no game visual defect
+  has been attributed to these differences. [Scope](../evidence/vif-formats.json).
+
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
 native AOT; independent game-state and timing acceptance remains open.

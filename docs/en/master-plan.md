@@ -64,6 +64,9 @@ with its retirement condition recorded in the
   animation, timing and AV sync with independent references.
 - [ ] Extend arithmetic flags/numerical boundaries beyond the covered finite
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
+- [ ] Resolve VIF format/filling differences: a 3,984-stream diagnostic
+  retains 2,652 differing observations without promoting candidates.
+  [Matrix and limits](../evidence/vif-formats.json).
 - [ ] Extend unmasked VIF and partial execution beyond the V4_32 subset,
   formats/cycles, DMA chains/IRQs and concurrency; check CRT phases,
   hsync/blanking and timers beyond steady cadence.

@@ -17,6 +17,7 @@ from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
 from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox as vif_partial_expected_mailbox
 from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox as vif_stream_expected_mailbox
+from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox as vif_formats_expected_mailbox
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -206,6 +207,57 @@ class EeReferenceTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["diagnostic_history_elf_sha256"])
         with self.assertRaises(ValueError):
             vif_stream_expected_mailbox(frozen, history)
+
+    def test_vif_formats_original_core_identity_and_tail_guard(self):
+        elf, layout = vif_formats_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-formats-reference.json").read_text())
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), frozen["layout_canonical_sha256"])
+        raw = vif_formats_expected_mailbox(frozen, layout)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), 46208)
+        self.assertEqual(raw[-64:], b"\xA5" * 64)
+        self.assertEqual(len(layout["cases"]), 160)
+        self.assertEqual(len({case["format"] for case in layout["cases"]}), 21)
+        self.assertTrue(frozen["provenance"]["EE_modes_equal"])
+        self.assertTrue(frozen["provenance"]["same_VIF_engine_in_both_EE_modes"])
+        self.assertFalse(frozen["provenance"]["physical_console_run"])
+        self.assertFalse(frozen["provenance"]["numeric_model_used_for_expectations"])
+        for name, key in [("vif_formats_fixture.py", "fixture_generator_sha256"),
+                          ("dma_fixture.py", "transport_generator_sha256"),
+                          ("vif_fixture.py", "input_format_table_sha256")]:
+            self.assertEqual(hashlib.sha256((ROOT / "tests" / name).read_bytes()).hexdigest(), frozen[key])
+
+    def test_vif_formats_batches_preserve_transport_and_separate_oracles(self):
+        elf, first = vif_formats_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-formats-reference.json").read_text())
+        instructions = elf[0x100:0x100 + first["words"] * 4]
+        seen, padding = set(), 0
+        for batch in range(first["batches"]):
+            image, layout = vif_formats_fixture(batch)
+            self.assertEqual(image[:0x100], elf[:0x100])
+            self.assertEqual(image[0x100:0x100 + first["words"] * 4], instructions)
+            self.assertEqual(len(image), len(elf))
+            self.assertEqual(image[-64:], b"\xA5" * 64)
+            for index, case in enumerate(layout["cases"]):
+                selector = struct.unpack_from("<I", image, 0x100 + 0x104000 - layout["entry"] + index * 64 + 52)[0]
+                self.assertEqual(selector, 1 if case["stage"] == "begin" else 0)
+                self.assertEqual(case["bytes_written"], 288)
+                if case["stage"] == "begin":
+                    if case.get("padding"):
+                        padding += 1
+                    else:
+                        self.assertNotIn(case["name"], seen)
+                        seen.add(case["name"])
+            if batch:
+                with self.assertRaises(ValueError):
+                    vif_formats_expected_mailbox(frozen, layout)
+        self.assertEqual(len(seen), 3984)
+        self.assertEqual(padding, 16)
+        for batch in (-1, first["batches"]):
+            with self.assertRaises(ValueError):
+                vif_formats_fixture(batch)
 
     def test_vu_clip_frozen_inputs_observations_and_guards(self):
         elf, layout = vu_clip_fixture()

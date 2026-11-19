@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Diagnóstico VIF por formato:** transporte próprio cobre formatos, ciclos
+  e continuação contra o núcleo original; `--suite vif-formats` mantém as
+  diferenças estritas e retorna falha. Nenhuma candidata de runtime adotada.
+
 - **Atualização manual GS3→GS4:** preflight/inventário, recusa de pacote
   adulterado e preservação de cards/configuração adicional/AOT/artefatos
   anteriores. Nova CLI executa GS3; reconstrução GS4 reutiliza AOT e mantém

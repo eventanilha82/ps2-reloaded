@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **VIF format diagnostic:** own transport covers formats, cycles and
+  continuation against the original core; `--suite vif-formats` retains
+  strict differences and fails. No runtime candidate was adopted.
+
 - **Manual GS3→GS4 update:** preflight/inventory, altered-package refusal
   and preserved cards/additional settings/AOT/previous artifacts. New CLI
   runs GS3; GS4 rebuild reuses AOT and retains images/PCM/cycles in both GoW

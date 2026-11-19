@@ -592,3 +592,34 @@ O comportamento físico de reset continua aberto, e ambos os códigos permanecem
 intactos. Demais formatos/ciclos, chain/IRQ, concorrência e timing mantêm gates
 próprios. [Expectativas](../tests/fixtures/vif-stream-reference.json) ·
 [Resultados, diagnóstico e limites](evidence/vif-stream.json).
+
+## Formatos VIF e preenchimento
+
+O gerador próprio cruza 21 combinações de formato/extensão, ambos os VIFs,
+quatro modos, máscara e cinco ciclos, incluindo CL=0 e WL=0. Prefixo e
+continuação conservam o comando. A matriz contém 3.984 fluxos em 50 lotes;
+16 entradas de preenchimento do último lote ficam fora das contagens.
+
+VPS/NUM/CODE, ROW e 64 palavras VU são comparados sem descartar lanes. Os
+dois modos EE do núcleo original coincidem nas 7.968 observações; usam o
+mesmo motor VIF, portanto não são dois oráculos VIF independentes. O AOT
+vigente diverge em 2.652 observações/31.367 palavras, concentradas no
+preenchimento e no campo W de V3.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-formats
+
+Esse comando reproduz o primeiro lote, escolhido pela ordem SHA-256 dos
+nomes antes das capturas: 80 fluxos, todos os 21 formatos e 160 observações.
+**É um diagnóstico reprovado:** retorna 1 com 54 observações divergentes;
+não integra o gate de regressões aprovadas de `scripts/check.sh --native`.
+Seu resultado completo fica em `.work/ee-differential/`.
+
+O manual deixa componentes de V2/V3 indeterminados. A referência implementa
+regras de alinhamento para V3 e pode observar dados após o payload lógico
+durante preenchimento. Copiar o próximo elemento indiscriminadamente cria
+regressões. Quatro variantes privadas separam limites de leitura, antecipação
+V3 e preenchimento; nenhuma passou ou foi incorporada. Comportamento de
+console, histórico do buffer, alinhamentos adicionais, chain/IRQ,
+concorrência e timing continuam abertos.
+[Expectativas do primeiro lote](../tests/fixtures/vif-formats-reference.json) ·
+[Método, fontes e matriz completa](evidence/vif-formats.json).

@@ -65,6 +65,9 @@ permanece experimental, com condição de retirada documentada na
   animação, timing e AV sync dos dois jogos com referência independente.
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
+- [ ] Resolver as diferenças de formatos/preenchimento VIF: diagnóstico de
+  3.984 fluxos mantém 2.652 observações divergentes, sem promover candidatas.
+  [Matriz e limites](evidence/vif-formats.json).
 - [ ] Ampliar VIF sem máscara e execução parcial além do subconjunto V4_32,
   formatos/ciclos, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
