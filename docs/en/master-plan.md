@@ -175,12 +175,13 @@ stretched output does not satisfy the requirement.
   as GS4; five frames/PCM checked per game. Prepared dependencies;
   no window/FPS or clean-machine acceptance.
   [GS4 scope](../evidence/macos-gs4-package.json).
-- [x] Manual C55→C56 same-path update over intact payload, with preflight/inventory
-  and preserved cards, settings and own AOT. The new CLI verifies/runs the
-  previous GS2 artifact; legacy state remains readable by GS3. Clean-machine
-  installation, automatic updating and default adoption remain open.
-  [Scope](../evidence/macos-gs3-package.json).
-  GS4 payload overlay still requires its own revalidation.
+- [x] Manual same-path GS3→GS4 update: preflight/inventory, altered-candidate
+  refusal and preserved cards, additional settings, AOT and GS3 artifacts.
+  The new CLI runs old executables; rebuilding GS4 reuses existing AOT.
+  Both GoWs retain all 61 images, PCM and cycles in migration; entire state
+  is compared only between the same GS3 runners. Atomicity, interruption
+  recovery, automatic updating, clean machines and default adoption retain
+  separate acceptance. [Update scope](../evidence/macos-gs4-update.json).
 
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.

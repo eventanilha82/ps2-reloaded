@@ -98,10 +98,11 @@ Fidelidade geral segue aberta. [Escopo C57](evidence/gs-primitive-state.json).
 
 O pacote GS4/C57/C58 recompila AOT dos dois jogos fora do checkout e repete
 os 61 frames pós-load, estado final inteiro, ciclos e PCM em 2×. Saves GS3
-anteriores com targets gráficos também carregam; cinco imagens e o trecho
-PCM coincidem por jogo. É qualificação finita no mesmo Mac com dependências
+anteriores com targets gráficos também carregam. A atualização no mesmo
+caminho preserva AOT/artefatos GS3/cards; os replays GS3→GS4 mantêm 61 imagens,
+PCM e ciclos por jogo. É qualificação finita no mesmo Mac com dependências
 preparadas, sem novo aceite de campanha, timing independente ou janela/FPS.
-[Escopo do pacote GS4](evidence/macos-gs4-package.json).
+[Pacote](evidence/macos-gs4-package.json) · [Atualização](evidence/macos-gs4-update.json).
 
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Manual GS3→GS4 update:** preflight/inventory, altered-package refusal
+  and preserved cards/additional settings/AOT/previous artifacts. New CLI
+  runs GS3; GS4 rebuild reuses AOT and retains images/PCM/cycles in both GoW
+  intervals. No atomicity or interruption-recovery acceptance.
+
 - **GS4/C57/C58 package:** macOS consumer rebuilds both GoW AOT programs
   and preserves images/state/PCM in 2× resumes. Graphical GS3 states load
   and resave as GS4; ad hoc signing and prepared dependencies retain

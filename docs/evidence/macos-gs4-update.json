@@ -1,0 +1,558 @@
+{
+  "format": 1,
+  "date": "2026-11-19",
+  "host": "macOS ARM64 / Apple M4",
+  "source_parent_commit": "0013c1aa27ef424c9e3cd548202fb6a818ce7098",
+  "status": {
+    "completed_manual_same_path_GS3_to_GS4_update": "PASS in declared same-host scope",
+    "tampered_staged_candidate_refused_before_copy": "PASS",
+    "old_GS3_runners_preserved_and_usable_with_new_CLI": "PASS",
+    "new_GS4_built_from_preserved_AOT": "PASS",
+    "normal_cards_configuration_marker_and_old_artifacts_preserved": true,
+    "default_backend_or_mixer_adopted": false,
+    "atomicity_or_interruption_recovery_accepted": false,
+    "M5_M6_M7_complete": false
+  },
+  "packages": {
+    "baseline": {
+      "archive": "dist/ps2-reloaded-macos-arm64-1795044622506189000.zip",
+      "sha256": "7dff59de5cf895cc556325edb5ab3dee86cacd3bcea642090ae6ca942723cebd",
+      "bytes": 28792188,
+      "source_commit": "efcf574370150ac74bff967dacfe06cd2122680d",
+      "source_worktree_dirty": false,
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "files": 541
+    },
+    "candidate": {
+      "archive": "dist/ps2-reloaded-macos-arm64-1795062716891712000.zip",
+      "sha256": "72482d523ecd664c37680d3caa8bf1970448092c17b5e090125f9841a411356e",
+      "bytes": 28849254,
+      "source_commit": "3ad60a4663c086feebd79345e7c4122268e681fd",
+      "source_worktree_dirty": false,
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "files": 552
+    },
+    "records": [
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/baseline-package.json",
+        "bytes": 726,
+        "sha256": "8c7766d3e44cc94863ff42ad6c802d9d940764b29e4821103aebf961286de850"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/candidate-package.json",
+        "bytes": 1164,
+        "sha256": "39a5b220c044d3001ed4f6f571cb4d4a2635d0b0984b442f175a9b087955840e"
+      }
+    ]
+  },
+  "installation": {
+    "record": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/consumer-01/state.json",
+      "bytes": 2019,
+      "sha256": "b6a08570b3c4465ba3676eab27ab041c0fa55187073afcc5645a2c70a6da4ca9"
+    },
+    "fresh_owned_test_installation": true,
+    "path_case": "Spaces, apostrophe and non-ASCII characters",
+    "previous_C56_GS4_installations_untouched": true,
+    "same_host_prepared_dependencies": true,
+    "Rust_compiler_or_Cargo_invoked": false,
+    "tools": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/consumer-01/tool-seeding.json",
+      "bytes": 464,
+      "sha256": "7f6a9502fba25c69b10bfa9be6b14c4fd16e8a0f88cba4a399cd22a10a15e17f"
+    },
+    "new_global_tools_download_or_version_change": false,
+    "scope": "The old ZIP builds real new AOT and GS3 executables in a separate installation before the GS4 payload overlay. No developer AOT imported. Original/commercial inputs are read-only; only private card copies are used."
+  },
+  "preflight_and_overlay": {
+    "prepare": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/update-prepare-01/result.json",
+      "bytes": 1510,
+      "sha256": "95945a5a0ddfba680bb265ecebb86e99b4ade08a79bd0c042d54a1a729c84d10"
+    },
+    "overlay": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/update-overlay-01/result.json",
+      "bytes": 717,
+      "sha256": "1563ceb019ff93f2f38029a3f3403684d36d62ea192ad7d0a0f1b8f6c9cfc6ba"
+    },
+    "manual_command": {
+      "private_external_file": "/private/tmp/ps2-reloaded-gs4-update-735yfx6s/manual-update.sh",
+      "bytes": 449,
+      "sha256": "e9c029871833f1ae8077f2ece4c9e20ce145511e20d1edb4b4ccb10319c768bb"
+    },
+    "pipeline": "verify new extraction && verify installed old payload && ditto new old && verify installed new payload",
+    "managed_payload_files_before": 541,
+    "managed_payload_files_after": 552,
+    "tamper_control": "Append own bytes to staged README.md, execute the actual documented pipeline, require exit1 and unchanged destination, restore staged file, verify again.",
+    "private_before": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/update-prepare-01/private-before.json",
+      "bytes": 4602294,
+      "sha256": "40a8c4e5647f2e383e118f14f956c2505b6cccc817b6e87492f662317bd7ddda"
+    },
+    "private_after": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/update-overlay-01/private-after.json",
+      "bytes": 4602294,
+      "sha256": "40a8c4e5647f2e383e118f14f956c2505b6cccc817b6e87492f662317bd7ddda"
+    },
+    "private_entries_identical": 16543,
+    "comparison_scope": "All untracked/private project entries except managed old/new payload files and package.json: path, object type, permissions, file bytes/size and symlink targets. Not ownership, inode identity, mtime, ACL or xattr certification.",
+    "critical_files": 59,
+    "critical_manifest": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/update-state.json",
+      "bytes": 69702,
+      "sha256": "d5016abddc1742ad73568befdb4b70ce7fe1b80a5fd91c4bb0d0b5eaaeecc659"
+    },
+    "native_receipt_rule": "build-gs.json stays unchanged through overlay/old-run checks; explicit successful GS4 build replaces that registration. Ordinary receipts/AOT/ELFs/executables, published GS3 artifacts, cards and additional settings marker remain unchanged.",
+    "configuration_marker": "Own additional settings JSON unknown to the product, not a claim of a settings UI or existing user preferences.",
+    "limits": "Successful manual overlay only; no atomic updater, power-loss/interruption recovery or concurrent-user modification acceptance."
+  },
+  "game_protocol": {
+    "games": [
+      "gow1",
+      "gow2"
+    ],
+    "old_build": "Fresh normal AOT from ISO, 3600 exploration frames/round and round limit8, then GS3+original SPU2;125/128 generated units.",
+    "old_validation": "CLI boot600 then menu/gameplay replay3001,10 PPMs and whole WAV checked per game against retained same-runtime control.",
+    "replay": "Seed3000,cut3060,final snapshot3120,stop3121;every-frame1024x896 PPM at internal2x.",
+    "input_presses": [
+      "3010:square:8",
+      "3030:triangle:8",
+      "3070:square:8",
+      "3090:cross:8"
+    ],
+    "state_contract": "Machine13/original SPU2 throughout; GS3 preserved runner and GS4 rebuilt runner. Other mixer/receipt contracts retain their earlier separate coverage.",
+    "audio": "Exact stereo signed16 PCM at48kHz before dummy SDL sink; no physical listening or AV-sync acceptance.",
+    "headless_and_bounded": true,
+    "runtime_policy": "Network/checkout/Homebrew/GS-cache reads denied; each runner uses its own resources and bundled dylibs."
+  },
+  "strict_game_gate": {
+    "result": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/strict-update-comparison.json",
+      "bytes": 3150,
+      "sha256": "0a17bf10cf9acb4ca111f333ee886b857f2ab755c8dd955326b34990c68a4f38"
+    },
+    "comparator": {
+      "private_external_file": "/private/tmp/ps2-gs4-update-compare-final-20261119.py",
+      "bytes": 4396,
+      "sha256": "8bef12f9b307920547747833f9f2600189726fc44659bfacd4e7d5e3ac517f6a"
+    },
+    "method": "Actual bytes of every named frame and state/WAV files. Same old runner must remain whole-state/WAV identical. GS3-to-GS4 has separate exact images/PCM/cycles gate; no global-state equality inferred. No crops, frame skipping, tolerance or alignment search.",
+    "prefix_PCM_assert_required": true,
+    "PCM_suffix_boundary_inferred_from_lengths": false,
+    "old_baseline_comparator_retained": {
+      "private_external_file": "/private/tmp/ps2-gs4-update-compare-20261119.py",
+      "bytes": 4312,
+      "sha256": "f36d93d256917eb44d5987672f5e59e0838d974a828577751ec4a08e89d0cb8a"
+    },
+    "games": [
+      {
+        "game": "gow1",
+        "baseline_internal_exact": true,
+        "baseline_prefix_images": 61,
+        "baseline_resumed_images": 61,
+        "baseline_entire_final_GS3_state_equal": true,
+        "baseline_EE_cycles_equal": true,
+        "baseline_first_entire_PCM_is_continuous_prefix": true,
+        "baseline_resumed_PCM_nonzero": true,
+        "baseline_resumed_PCM_sha256": "49470ee948bc1bc7a50ce4d3abd2ee22ee088c6347ef57d9c217988d79b787a3",
+        "PCM_suffix_boundary_not_inferred_from_file_lengths": true,
+        "preserved_old_GS3_images_equal": 61,
+        "preserved_old_entire_final_state_equal": true,
+        "preserved_old_entire_WAV_equal": true,
+        "new_GS4_images_equal_to_GS3": 61,
+        "new_GS4_entire_PCM_equal_to_GS3": true,
+        "new_GS4_EE_cycles_equal_to_GS3": true,
+        "GS3_GS4_entire_snapshot_equal": false,
+        "outside_tagged_native_GS_equal": true,
+        "outside_tagged_native_GS_different_bytes": 0,
+        "whole_crossrevision_state_accepted": false,
+        "current_GS4_state": {
+          "machine": 13,
+          "GS": 4,
+          "frame": 3120,
+          "native_GS_bytes": 8100169,
+          "physical_targets": 5
+        },
+        "baseline_GS3_state": {
+          "machine": 13,
+          "GS": 3,
+          "frame": 3120,
+          "native_GS_bytes": 8099993,
+          "physical_targets": 5
+        }
+      },
+      {
+        "game": "gow2",
+        "baseline_internal_exact": true,
+        "baseline_prefix_images": 61,
+        "baseline_resumed_images": 61,
+        "baseline_entire_final_GS3_state_equal": true,
+        "baseline_EE_cycles_equal": true,
+        "baseline_first_entire_PCM_is_continuous_prefix": true,
+        "baseline_resumed_PCM_nonzero": true,
+        "baseline_resumed_PCM_sha256": "242dcfadffb75831498dd08e4d793507cf4a4dbe5ebd1acadd4a430e827a129b",
+        "PCM_suffix_boundary_not_inferred_from_file_lengths": true,
+        "preserved_old_GS3_images_equal": 61,
+        "preserved_old_entire_final_state_equal": true,
+        "preserved_old_entire_WAV_equal": true,
+        "new_GS4_images_equal_to_GS3": 61,
+        "new_GS4_entire_PCM_equal_to_GS3": true,
+        "new_GS4_EE_cycles_equal_to_GS3": true,
+        "GS3_GS4_entire_snapshot_equal": false,
+        "outside_tagged_native_GS_equal": true,
+        "outside_tagged_native_GS_different_bytes": 0,
+        "whole_crossrevision_state_accepted": false,
+        "current_GS4_state": {
+          "machine": 13,
+          "GS": 4,
+          "frame": 3120,
+          "native_GS_bytes": 7898125,
+          "physical_targets": 4
+        },
+        "baseline_GS3_state": {
+          "machine": 13,
+          "GS": 3,
+          "frame": 3120,
+          "native_GS_bytes": 7897949,
+          "physical_targets": 4
+        }
+      }
+    ],
+    "no_independent_PS2_fidelity_or_performance_acceptance": true
+  },
+  "game_records": [
+    {
+      "game": "gow1",
+      "old_build": {
+        "private_file": ".work/m7-gs4-update/2026-11-19/games/gow1/build-01/result.json",
+        "bytes": 1737,
+        "sha256": "c3048de0041e5c7be66148d4891f27036e1499dd4cd6ff3c82908711fc962060"
+      },
+      "old_menu_run": {
+        "private_file": ".work/m7-gs4-update/2026-11-19/games/gow1/run-01/result.json",
+        "bytes": 2279,
+        "sha256": "927c432a8536247af9d5376bed1b0d1aba2a63a3af6846fd9b3de76695bc1e11"
+      },
+      "baseline": {
+        "private_file": ".work/m7-gs4-update/2026-11-19/baseline-gow1.json",
+        "bytes": 1019,
+        "sha256": "f9aa8e93bf29ac4cc7172752690f721716cd17a9f9c1a22187e80648e1fb06fb"
+      },
+      "replays": [
+        {
+          "phase": "control-continuous",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-control-continuous-01/result.json",
+            "bytes": 12670,
+            "sha256": "49d380428544fbbaffd3d9a4f3abd6bafc5ffd9c9dbdc9741b761998fa7125f2"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-control-continuous-01/game.stderr",
+            "bytes": 4101,
+            "sha256": "e6b1040f36b8b0dcc4a7494c41ac724e355ed6b60181fe6e05645e95cc555698"
+          }
+        },
+        {
+          "phase": "control-first",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-control-first-01/result.json",
+            "bytes": 7200,
+            "sha256": "aa1d634133fe6103d865649c112ac21df5fe8afc77ef44c8cb3fb83c6d40eac5"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-control-first-01/game.stderr",
+            "bytes": 4082,
+            "sha256": "41a7b0666167899226b15b9833b2da65be3dfa3d19de86d12c986d8bb6cb12ef"
+          }
+        },
+        {
+          "phase": "control-resumed",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-control-resumed-01/result.json",
+            "bytes": 7206,
+            "sha256": "6321ccac045f8670cdae841935ccfce745734b9d5b18aac64821cd216b4d80af"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-control-resumed-01/game.stderr",
+            "bytes": 4034,
+            "sha256": "a75a5500663509062df9f80dcfd419faf8103dd0288ed971ed5df532edf10916"
+          }
+        },
+        {
+          "phase": "preserved-old",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-preserved-old-01/result.json",
+            "bytes": 7200,
+            "sha256": "ee0e9ca16a3857e0138cb507168119216951281d33a08edda4361ca6e83c8eef"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-preserved-old-01/game.stderr",
+            "bytes": 4030,
+            "sha256": "9818a0c443e6230f4f937364e81402ca7d484c90e76d168a1c28a50ef969b713"
+          }
+        },
+        {
+          "phase": "new-gs4",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-new-gs4-01/result.json",
+            "bytes": 7189,
+            "sha256": "4f30ca084bdf2f54908ebe621c60613e83cf8e7f3568aaa470779a0b64769d02"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow1-new-gs4-01/game.stderr",
+            "bytes": 4018,
+            "sha256": "e590471c9b43738ed913c26502ca7e294b288c5adb21f176e5d0a8e7255fbeee"
+          }
+        }
+      ]
+    },
+    {
+      "game": "gow2",
+      "old_build": {
+        "private_file": ".work/m7-gs4-update/2026-11-19/games/gow2/build-01/result.json",
+        "bytes": 1736,
+        "sha256": "98aaf94d0f7746bf13ef479328e625f691a8d62b7ff203239ae46eee71eeab6b"
+      },
+      "old_menu_run": {
+        "private_file": ".work/m7-gs4-update/2026-11-19/games/gow2/run-01/result.json",
+        "bytes": 2277,
+        "sha256": "9be7107ba24aeac1e381cc2062e4a79f270fd9c5b124b74b74ab3b71cdd0b3e9"
+      },
+      "baseline": {
+        "private_file": ".work/m7-gs4-update/2026-11-19/baseline-gow2.json",
+        "bytes": 1019,
+        "sha256": "4e997030c0f52a313566aeac08e2aeb4811aa18c03d848d21536a5b767dbe807"
+      },
+      "replays": [
+        {
+          "phase": "control-continuous",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-control-continuous-01/result.json",
+            "bytes": 12671,
+            "sha256": "730c43d357021f73820e94896f72673148e9de4cd8ef15baddefd8da6a96b501"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-control-continuous-01/game.stderr",
+            "bytes": 4108,
+            "sha256": "34d679ea1815524a57aa08a75580a16a2a190cbe2cecfdf854a0101d41bd5195"
+          }
+        },
+        {
+          "phase": "control-first",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-control-first-01/result.json",
+            "bytes": 7200,
+            "sha256": "02977ac3e71c0c8431607a3f4ca478c2c5b54552a86eb566fb00bfc1f6ee1f1c"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-control-first-01/game.stderr",
+            "bytes": 4089,
+            "sha256": "7408f42bf99aeb5e2f9db78a1e14c18a10c175754e4ee2456ace2842bbc881bf"
+          }
+        },
+        {
+          "phase": "control-resumed",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-control-resumed-01/result.json",
+            "bytes": 7205,
+            "sha256": "d63d70dff9df693fc32a1f1165badb9833bf46bbad27696b331f6f9a5159dda2"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-control-resumed-01/game.stderr",
+            "bytes": 4095,
+            "sha256": "faaee1abb7d5f85d1cc131534c25e9e57af3cf8f8281d88bfd11d0bc975525da"
+          }
+        },
+        {
+          "phase": "preserved-old",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-preserved-old-01/result.json",
+            "bytes": 7202,
+            "sha256": "02c567afe42b16e5c56808d8ebb9d003de134e0937a2475fe0977e3af64bda1e"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-preserved-old-01/game.stderr",
+            "bytes": 4091,
+            "sha256": "401f6d4dee40e3c41dcffdc0764aa4096cf1ec2e49a77a0536ada172a1ba73d6"
+          }
+        },
+        {
+          "phase": "new-gs4",
+          "result": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-new-gs4-01/result.json",
+            "bytes": 7189,
+            "sha256": "7ccffcbd195bbce28993dd17dc2f4993605d1bacd106e0f4b60df97c3462feb9"
+          },
+          "stderr": {
+            "private_file": ".work/m7-gs4-update/2026-11-19/replay-gow2-new-gs4-01/game.stderr",
+            "bytes": 4079,
+            "sha256": "de50ec3d7a77801c335dffa9daff78641e9092de640911a36baa9f35ec208055"
+          }
+        }
+      ]
+    }
+  ],
+  "post_update_CLI_and_build": {
+    "old_receipt_verify_and_boot": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/update-old-01/result.json",
+      "bytes": 1860,
+      "sha256": "586a820cbd5b1727541230a4d42c3cbe8d98e28f7df0b0333f93b05d7d3dd9ad"
+    },
+    "new_GS4_builds": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/update-rebuild-01/result.json",
+      "bytes": 1151,
+      "sha256": "4e1e5caad4d5db8b523ef68bbce6b3a2cf9342aaa0de24eae5393a8f8a2bae7b"
+    },
+    "component_source_inputs": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/final-01/component-inputs.json",
+      "bytes": 525,
+      "sha256": "347e74004c010ae2a00fa3614794e51d266f5d78d74818dc08cbb574ad5e5814"
+    },
+    "current_CLI_boot_frames_per_game": 600,
+    "retained_GS3_and_current_GS4_ARM64_runners": 4,
+    "eight_signed_dylibs_per_runner": true,
+    "source_original_files_changed": 0,
+    "source_active_overrides": 4,
+    "normal_AOT_regeneration_required": false
+  },
+  "final_audit": {
+    "result": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/final-01/result.json",
+      "bytes": 13303,
+      "sha256": "32bb1862735de4c71d32b05f3e43a52721ff78fdd7754f74f72af21ea22953be"
+    },
+    "recorded_direct_children": 115,
+    "unique_recorded_PIDs": 115,
+    "all_recorded_direct_children_reaped": true,
+    "absence_of_detached_descendants_claimed": false,
+    "protected_source_cards_and_private_copies_unchanged": true,
+    "previous_installations_CLI_and_inventory_unchanged": true
+  },
+  "review": {
+    "status": "Final independent read-only review found no material P1/P2",
+    "record": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/final-independent-review.json",
+      "bytes": 364,
+      "sha256": "db86b4f63153a4984068dd2875b5715c50fd2352c948c74e5a15aacd425418a8"
+    },
+    "private_references_verified": 55,
+    "critical_hashes_verified": 59,
+    "recorded_PIDs_verified": 115,
+    "reviewer_test_reruns": false,
+    "whole_milestone_acceptance": false,
+    "comparator_note": "Original baseline source/receipts retained; final separate comparator requires first PCM prefix and passed without game reruns."
+  },
+  "reproduction": {
+    "workers": [
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-compare-20261119.py",
+        "bytes": 4312,
+        "sha256": "f36d93d256917eb44d5987672f5e59e0838d974a828577751ec4a08e89d0cb8a"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-compare-final-20261119.py",
+        "bytes": 4396,
+        "sha256": "8bef12f9b307920547747833f9f2600189726fc44659bfacd4e7d5e3ac517f6a"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-consumer-20261119.py",
+        "bytes": 14504,
+        "sha256": "ecdf0fdf2151128d6da66c5ade86db44defbfda91fb83357319ff0f48ebf3ddf"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-control-batch-20261119.py",
+        "bytes": 1978,
+        "sha256": "eeaba8903a30f3b0164f98ca7d1da6b60630ec16e3044921c20a7dba1bd9e1c6"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-docs-20261119.py",
+        "bytes": 8326,
+        "sha256": "2b5513e14f2089a179342f77d2fd80b156a3fa86aca6bc6f9752c218a3f2c896"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-evidence-20261119.py",
+        "bytes": 9361,
+        "sha256": "359be10b438c35950304d57876c5cb242ae1980b1b9abebdbef08a8ab71bc58e"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-final-20261119.py",
+        "bytes": 5223,
+        "sha256": "32a53ab01372fd84cedd8fe9dc5e31d6b70be3d4719b9e46d1d1a05e8542e4f6"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-games-old-20261119.py",
+        "bytes": 10307,
+        "sha256": "e9e8a1bf1e6916f9388d910cbbf42b9515475ae45df386729e2f9471a1314cb1"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-overlay-20261119.py",
+        "bytes": 9418,
+        "sha256": "7272a6e581047d2cb37757fa13fbec2013c0d39460ee95ca7a5a59f2fc198cdf"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-replay-20261119.py",
+        "bytes": 3588,
+        "sha256": "46daf95964863eba4164c394acb0e5e2fd5f38e647ac7ec50d3246ce8b3cca52"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2-gs4-update-seed-cards-20261119.py",
+        "bytes": 1043,
+        "sha256": "867cd4d8f124c2500b59c0744c5fe7f78fd4b5db25eb433491bd65057e836285"
+      },
+      {
+        "private_file": ".work/m7-gs4-update/2026-11-19/worker-sources/ps2_gs4_update_common_20261119.py",
+        "bytes": 4647,
+        "sha256": "14b9ad238da27c0fdf358e1ff139fce631d8cdeedfdbb4a4669d4c29c8b88b52"
+      }
+    ],
+    "private_game_data_not_committed": true,
+    "original_private_manifest_and_code_preserved": true
+  },
+  "open_gates": [
+    "M5 independent behavior/state/timing, broader progression/savepoints and physical input",
+    "M6 general GS growth/alias/alpha/Flush fidelity and interlace history",
+    "Interactive current backend/audio/window transitions and sustained final resolution/FPS profiles",
+    "Default backend adoption and retirement after acceptance",
+    "Clean-machine distribution, automatic/atomic updater and interruption recovery",
+    "Paid Apple Developer identity/notarization unavailable",
+    "Actual Linux/Vulkan and Windows/D3D12 builders and executions"
+  ],
+  "normal_checks": {
+    "result": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/normal-checks-01/result.json",
+      "bytes": 158,
+      "sha256": "b53178bbedbed936730e479af8d7c8f0396f3fc9e556486041b0e317c53abddd"
+    },
+    "stdout": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/normal-checks-01/run.stdout",
+      "bytes": 3890,
+      "sha256": "7889d2302b6147eea2dcd70ac46a3ab019ee172395c668cc8cfe0967e89fb65f"
+    },
+    "stderr": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/normal-checks-01/run.stderr",
+      "bytes": 11695,
+      "sha256": "c06dca09c9042feb8fb42a422a0747525b816c7e91b69fcb614a990dec8a424d"
+    },
+    "Rust_tests": 39,
+    "Python_tests": 76,
+    "fmt_clippy_build": true,
+    "installed_Python": "3.14.10",
+    "network_disabled": true
+  },
+  "source_input_final_hashes": {
+    "private_file": ".work/m7-gs4-update/2026-11-19/source-inputs-final.json",
+    "bytes": 459,
+    "sha256": "36775588f0b7acf3891b1434ba8e11545dc9e575b04559e7fda65e919b71e9f6"
+  },
+  "cleanup": {
+    "preview": {
+      "private_file": ".work/m7-gs4-update/2026-11-19/cleanup-preview-01/result.json",
+      "bytes": 160,
+      "sha256": "850d1c279b030193a55fc5f3b0571844110f64066c89c00964c688500fc6f5d0"
+    },
+    "removed_bytes": 0,
+    "active_goal_package_evidence_caches_and_saves_preserved": true
+  }
+}

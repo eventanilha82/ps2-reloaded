@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- **Atualização manual GS3→GS4:** preflight/inventário, recusa de pacote
+  adulterado e preservação de cards/configuração adicional/AOT/artefatos
+  anteriores. Nova CLI executa GS3; reconstrução GS4 reutiliza AOT e mantém
+  imagens/PCM/ciclos nos trechos dos dois GoWs. Sem aceite de atomicidade
+  ou recuperação de interrupção.
+
 - **Pacote GS4/C57/C58:** consumidor macOS recompila AOT dos dois GoWs e
   preserva imagens/estado/PCM nas retomadas em 2×. Estados GS3 gráficos
   carregam e são regravados como GS4; assinatura ad hoc e dependências

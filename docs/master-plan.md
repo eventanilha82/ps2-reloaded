@@ -179,12 +179,14 @@ esticar a saída não atende ao critério.
   como GS4; cinco frames/PCM conferidos por jogo. Dependências preparadas;
   sem aceite de janela/FPS ou instalação limpa.
   [Escopo GS4](evidence/macos-gs4-package.json).
-- [x] Atualização manual C55→C56 no mesmo caminho sobre payload íntegro, com
-  preflight/inventário, cards, configuração e AOT próprio preservados.
-  CLI nova verifica/executa o artefato GS2 anterior; estado legado legível
-  pelo GS3. Máquinas limpas, updater automático e adoção padrão continuam
-  abertos. [Escopo](evidence/macos-gs3-package.json).
-  A sobreposição do payload GS4 ainda precisa de revalidação própria.
+- [x] Atualização manual GS3→GS4 no mesmo caminho: preflight/inventário,
+  recusa de candidato adulterado e preservação de cards, configuração
+  adicional, AOT e artefatos GS3. A CLI nova executa os runners antigos;
+  reconstruir GS4 reutiliza o AOT existente. Ambos os GoWs mantêm 61/61
+  imagens, PCM e ciclos na migração; estado inteiro só é comparado entre
+  os mesmos runners GS3. Atomicidade, recuperação de interrupção, updater
+  automático, máquina limpa e adoção padrão mantêm aceite próprio.
+  [Escopo da atualização](evidence/macos-gs4-update.json).
 
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.

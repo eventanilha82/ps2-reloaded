@@ -66,7 +66,7 @@ python3 "$PS2_INSTALLED_PACKAGE/scripts/package_macos.py" --verify-installed "$P
 The preflight stops this sequence if managed payload files have changed.
 The overlay uses macOS `ditto`; `.work/`, `.cache/` and `.tools/` stay at the
 same paths. The manual same-path procedure over intact payload is qualified; it is not
-an automatic updater. [Scope](../evidence/macos-native-gs-update.json).
+an automatic updater. [Scope](../evidence/macos-gs4-update.json).
 
 ## Packaged GS/Metal inputs
 
@@ -130,10 +130,19 @@ PS2 fidelity. Process records audit direct children without claiming
 coverage of every descendant.
 [GS4 artifact and gates](../evidence/macos-gs4-package.json).
 
-The manual C55→C56 update preserved cards/settings/AOT at the same path.
-GS4 payload overlay has not been repeated in this round; automatic updating
-and default adoption remain open.
-[Earlier update scope](../evidence/macos-gs3-package.json).
+The GS3→GS4 update keeps the same path and replaces only inventoried files.
+Preflight refuses an altered candidate before copying; postflight verifies
+the installed payload. Cards, additional settings, normal receipts, AOT and
+GS3 artifacts remain preserved. The new CLI verifies/runs old executables,
+and `build-gs` rebuilds GS4 from existing AOT. GS4 selection replaces only
+the native receipt.
+
+Replays using the same GS3 retain all 61 post-load images, entire state,
+WAV and cycles before/after overlay. GS3→GS4 migration retains images, PCM
+and cycles in the same intervals, with separate format comparison. This is
+a completed manual overlay on the same prepared Mac; atomicity,
+interruption recovery and automatic updating remain open.
+[Scope and controls](../evidence/macos-gs4-update.json).
 
 ## GS/Metal libraries
 

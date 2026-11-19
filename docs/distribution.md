@@ -67,7 +67,7 @@ A conferência anterior interrompe a sequência quando o conteúdo gerenciado
 foi modificado. A sobreposição usa o `ditto` do macOS; `.work/`, `.cache/`
 e `.tools/` permanecem no mesmo local. O procedimento manual
 sobre payload íntegro foi qualificado no mesmo caminho; não é um atualizador
-automático. [Escopo](evidence/macos-native-gs-update.json).
+automático. [Escopo](evidence/macos-gs4-update.json).
 
 ## Entradas GS/Metal no pacote
 
@@ -130,10 +130,19 @@ janela, áudio físico, AV sync, FPS ou fidelidade PS2 independente. Os registro
 auditam filhos diretos, sem afirmar cobertura de todos os descendentes.
 [Artefato e gates GS4](evidence/macos-gs4-package.json).
 
-A atualização manual C55→C56 preservou cards/configuração/AOT no mesmo
-caminho. A sobreposição do payload GS4 ainda não foi repetida nesta rodada;
-updater automático e adoção padrão continuam abertos.
-[Escopo da atualização anterior](evidence/macos-gs3-package.json).
+A atualização GS3→GS4 usa o mesmo caminho e troca somente os arquivos do
+inventário. O preflight recusa um candidato adulterado antes da cópia; a
+verificação posterior confere o payload instalado. Cards, configuração
+adicional, receipts normais, AOT e artefatos GS3 permanecem preservados.
+A CLI nova verifica/executa os runners antigos, e `build-gs` reconstrói GS4
+com o AOT existente. A seleção GS4 substitui apenas o receipt nativo.
+
+Os replays do mesmo GS3 conservam todas as 61 imagens pós-load, estado
+inteiro, WAV e ciclos antes/depois da sobreposição. A migração GS3→GS4
+mantém imagens, PCM e ciclos nos mesmos trechos, com comparação de formatos
+separada. É uma sobreposição manual concluída no mesmo Mac preparado;
+atomicidade, recuperação de interrupção e updater automático continuam
+abertos. [Escopo e controles](evidence/macos-gs4-update.json).
 
 ## Bibliotecas do GS/Metal
 

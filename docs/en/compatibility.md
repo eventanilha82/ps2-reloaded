@@ -97,10 +97,12 @@ remains open. [C57 scope](../evidence/gs-primitive-state.json).
 
 The GS4/C57/C58 package rebuilds AOT for both games outside the checkout and
 repeats all 61 post-load frames, entire final state, cycles and PCM at 2×.
-Earlier GS3 saves with graphical targets also load; five images and the PCM
-segment match per game. This is finite qualification on the same Mac with
+Earlier GS3 saves with graphical targets also load. Same-path updating
+preserves AOT/GS3 artifacts/cards; GS3→GS4 replays retain all 61 images, PCM
+and cycles per game. This is finite qualification on the same Mac with
 prepared dependencies, without new campaign, independent-timing or
-window/FPS acceptance. [GS4 package scope](../evidence/macos-gs4-package.json).
+window/FPS acceptance. [Package](../evidence/macos-gs4-package.json) ·
+[Update](../evidence/macos-gs4-update.json).
 
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
