@@ -122,8 +122,9 @@ and full campaigns explicit.
   interactive acceptance remain open. [C56](../evidence/gs-metal-target-state.json).
 - [x] Transport unfinished vertices/cursors in GS4, retaining GS1/2/3 reads.
   918 own cases, buffer growth and both-game 2× replays checked. Original-core
-  flush invariance still fails; no general fidelity acceptance.
-  [C57](../evidence/gs-primitive-state.json).
+  flush invariance still fails; no general fidelity acceptance. The no-Flush
+  control does not transport pending batches or change that gate.
+  [C57](../evidence/gs-primitive-state.json) · [Diagnostic](../evidence/gs-freeze-boundary.json).
 - [x] Expose original GS/Metal command timing without new GPU waits;
   own 1×/2×/4× controls and both-game replays preserved.
   [Metric and limits](../evidence/gs-metal-timing.json).

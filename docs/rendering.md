@@ -151,6 +151,14 @@ reprovada em 54 casos próprios de listas de linhas. Os replays dos dois GoWs
 preservam imagens/estado/PCM em 2×; isso não fecha fidelidade geral ou timing.
 [Dados, controles e limites](evidence/gs-primitive-state.json).
 
+O controle de `Freeze` sem `Flush` isola essa fronteira de desenho, mas não
+restaura um lote pendente. A sessão também faz Flush antes de chamar Freeze.
+Evitar ambos exigiria um contrato adicional para índices, ambientes, ordem
+dos buffers e payloads de transferência; remover a chamada não completa GS4.
+O serializer original ainda atualiza a representação das tags GIF, portanto
+o controle não prova uma captura sem mutações.
+[Prova e limites](evidence/gs-freeze-boundary.json).
+
 ## Readback pontual e centros de texel
 
 C58 torna explícita a amostra usada na conversão de um target ampliado para
@@ -195,10 +203,16 @@ cópia ainda incompleta. A invalidação regional adicionada ao upload precisa
 distinguir o conteúdo GPU válido dos dados ainda pendentes do próprio target.
 
 Os controles próprios qualificam essa ordem no protótipo e separam pixels
-físicos de leitura FIFO. Bordas externas e coerência nativa durante o
-crescimento ainda divergem; as candidatas continuam privadas. O aceite
+físicos de leitura FIFO. Recortar a margem ao target preserva as imagens
+contínuas originais, mas não elimina a diferença durante o crescimento.
+Há casos em que a leitura nativa coincide e o campo físico diverge; a região
+de readback também pode mudar a VRAM sem diferença na área correspondente
+do target capturado.
+Copiar a regra de limites de linhas do renderer software muda a imagem
+contínua e não resolve a falha. As candidatas permanecem privadas; o aceite
 exige preservar memória nativa e registro físico, além dos testes de jogos.
-[Diagnóstico, controles e limites](evidence/gs-preload-phase.json).
+[Coerência e fontes](evidence/gs-preload-phase.json) ·
+[Controles de fronteira](evidence/gs-freeze-boundary.json).
 
 ## Alfa dos clears RTA no GS experimental
 

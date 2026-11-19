@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "date": "2026-11-19",
+  "kind": "Private GS save-boundary and target-growth diagnosis; no product fix",
+  "host": "macOS ARM64 / Apple M4 / original pinned GS Metal",
+  "decision": {
+    "runtime_renderer_or_state_format_changed": false,
+    "quiet_Freeze_adopted": false,
+    "growth_clamp_adopted": false,
+    "software_style_line_bounds_adopted": false,
+    "strict_original_Flush_gate": "still failing; retained unchanged",
+    "M5_M6_M7_complete": false
+  },
+  "quiet_control": {
+    "result": {
+      "private_file": ".work/m6-quiet-freeze/2026-11-19/probe-02/result.json",
+      "bytes": 265695,
+      "sha256": "f4bd65b02801fb24d726e7e504953264f8134e56f165e526f4889ac3eb60315a"
+    },
+    "analysis": {
+      "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/analysis.json",
+      "bytes": 4634,
+      "sha256": "aa7531c029ec67a97ea41b2fc869530228f8fd0dd5e8c1db46351059e5b2f49b"
+    },
+    "configurations": 54,
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "GIF_paths": [
+      1,
+      2,
+      3
+    ],
+    "variants": [
+      "flat",
+      "STQ/Gouraud",
+      "FST/Gouraud"
+    ],
+    "contexts": [
+      0,
+      1
+    ],
+    "primitive": "LINE_LIST, prefix3 of twelve own vertices",
+    "actions": [
+      "continuous",
+      "full original save",
+      "Freeze only",
+      "private Freeze without Flush",
+      "size-only query",
+      "ReadbackTextureCache only"
+    ],
+    "observations_per_binary": 324,
+    "original_core": "All three body-save actions differ in54 cases/80388 native pixels each; size-only and readback-only equal continuous.",
+    "private_core": "Only skip-Flush action changes:54 cases/80388 pixels become0. Other five actions equal original binary.",
+    "calls": {
+      "normal_Freeze": 108,
+      "quiet_Freeze": 54
+    },
+    "ReadTCOnClose": false,
+    "link_scope": "Private GSState object interposed; original GSState archive member excluded only from quiet binary.",
+    "limits": [
+      "Save-only causal intervention; no serialized pending batch, Defrost or fresh-process resume.",
+      "Freeze body still updates GIF tag representation; no general claim of mutation-free capture.",
+      "AotSession::save also Flushes in impl.wait before original Freeze; changing Freeze alone would not change the product save boundary.",
+      "Current GS4 vertex API requires one buffer and zero pending indices; complete pending batches need a separate bounded data contract for indices, environments, buffer order/cursors and transfer payloads."
+    ]
+  },
+  "growth_clamp_control": {
+    "result": {
+      "private_file": ".work/m6-quiet-freeze/2026-11-19/growth-clamp-01/result.json",
+      "bytes": 212838,
+      "sha256": "93c22e702306d6c4e2f1878f253615ec60f7956d5ae259917ceaa460dc793130"
+    },
+    "method": "Original pre-Map halo-authority prototype; align the filtered read margin to blocks then clip to actual native target bounds, instead of allowing expansion toward2048.",
+    "configurations": 72,
+    "scales": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      "continuous",
+      "Flush between two complete lines",
+      "scissor widening between lines",
+      "retagged with same scissor"
+    ],
+    "native_different_pixels_per_action": {
+      "baseline": {
+        "flush_vs_continuous": 114948,
+        "scissor_growth_vs_continuous": 114948,
+        "retagged_vs_continuous": 0
+      },
+      "candidate": {
+        "flush_vs_continuous": 4032,
+        "scissor_growth_vs_continuous": 4032,
+        "retagged_vs_continuous": 0
+      }
+    },
+    "physical_different_pixels_per_action": {
+      "baseline": {
+        "flush_vs_continuous": 1090656,
+        "scissor_growth_vs_continuous": 1090656,
+        "retagged_vs_continuous": 0
+      },
+      "candidate": {
+        "flush_vs_continuous": 14976,
+        "scissor_growth_vs_continuous": 14976,
+        "retagged_vs_continuous": 0
+      }
+    },
+    "continuous_cross_revision_native_different_pixels": 0,
+    "continuous_cross_revision_physical_different_pixels": 0,
+    "scale3_candidate_native_Flush_differences": 0,
+    "scale3_candidate_physical_Flush_differences": 3456,
+    "limit": "FIFO-native equality alone misses physical differences. Full native and physical fields remain strict; no border tolerance or cropped acceptance.",
+    "residuals": {
+      "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/residuals.json",
+      "bytes": 3788,
+      "sha256": "75556d51b32032e32ecde44026faceb735f4ce10666bb8dd5042c1bde2ed7646"
+    },
+    "representative_residuals": {
+      "selection": "flat/path1/context0",
+      "scale2": {
+        "native_rows": [
+          31,
+          60
+        ],
+        "physical_rows": [
+          63
+        ]
+      },
+      "scale3": {
+        "native_rows": [],
+        "physical_rows": [
+          95
+        ]
+      },
+      "scale4": {
+        "native_rows": [
+          31,
+          60
+        ],
+        "physical_rows": [
+          126,
+          127
+        ]
+      },
+      "inference": "Separate the physical seam at the old target boundary from native readback region/representation. Native y60 differs with no difference there in the physical target captured before FIFO; no physical-console truth established."
+    }
+  },
+  "original_strict_fixture_recheck": {
+    "result": {
+      "private_file": ".work/m6-quiet-freeze/2026-11-19/strict-clamp-01/result.json",
+      "bytes": 269655,
+      "sha256": "81f9511400389ef7f8461f998e74b578940bafa06300dc3786beb2d434b6654b"
+    },
+    "fixture_unchanged": true,
+    "configurations": 54,
+    "full_original_save": {
+      "baseline": {
+        "different_cases": 54,
+        "different_pixels": 80388
+      },
+      "private_growth_clamp": {
+        "different_cases": 36,
+        "different_pixels": 1872
+      }
+    },
+    "continuous_native_images_unchanged": 54,
+    "limit": "36 failing cases remain; improvement does not pass the original gate."
+  },
+  "line_bounds_counterfactual": {
+    "result": {
+      "private_file": ".work/m6-quiet-freeze/2026-11-19/strict-bounds-01/result.json",
+      "bytes": 273399,
+      "sha256": "a8aa6b7699b6f4a3ce0f67771ae0ffc616d5f62e8b0ba5a44a7aca69469fb008"
+    },
+    "intervention": "For non-AA1 lines only, use the SW-style floor(min/max+0.5) and exclusive right/bottom+1, together with private growth clamp.",
+    "full_original_save": {
+      "different_cases": 36,
+      "different_pixels": 1908
+    },
+    "continuous_native_images_changed": 36,
+    "decision": "Rejected as a solution: changes continuous rendering and still fails. SW bounding formulas are a source comparison, not physical-console truth."
+  },
+  "reproduction": {
+    "analysis": {
+      "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/analysis.json",
+      "bytes": 4634,
+      "sha256": "aa7531c029ec67a97ea41b2fc869530228f8fd0dd5e8c1db46351059e5b2f49b"
+    },
+    "process_audit": {
+      "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/process-audit.json",
+      "bytes": 12833,
+      "sha256": "5129fe16028044895d48ec580a5569ff0298991bcf6c9a21f3b2dcbac3c484c0"
+    },
+    "workers": [
+      {
+        "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/reproduction/ps2-quiet-freeze-probe-20261119.py",
+        "bytes": 9559,
+        "sha256": "ef14aaacb47b2c87f1b692205a007051fde8a86d79bbff999b8aa9e73083e131"
+      },
+      {
+        "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/reproduction/ps2-quiet-freeze-probe02-20261119.py",
+        "bytes": 9579,
+        "sha256": "46ad388db24bd82a86c3d08f11dd01c5c378ff76250b8d50dce58115e6c150ee"
+      },
+      {
+        "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/reproduction/ps2-growth-clamp-20261119.py",
+        "bytes": 14652,
+        "sha256": "f8d706830c7f572e6c7b041e742c18f2460fab2038782a946c7a5e6f9e1464f7"
+      },
+      {
+        "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/reproduction/ps2-strict-clamp-20261119.py",
+        "bytes": 9819,
+        "sha256": "88c8ac4fe40ff2fbd165002f388dbb6c03e748135e92eaa08e6d76869fbb5641"
+      },
+      {
+        "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/reproduction/ps2-strict-bounds-20261119.py",
+        "bytes": 10688,
+        "sha256": "c6de62a8330f231df34e2c22d7b8398e615b25accdb3a0317ac819d6e1465c6b"
+      },
+      {
+        "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/reproduction/ps2-freeze-record-20261119.py",
+        "bytes": 11299,
+        "sha256": "cd988b36cf05aba63510a228a75ffa4606376ced0415a0f279400ecc9e0dd330"
+      }
+    ],
+    "image_records_rechecked": 1944,
+    "strict_original_images_repeat_across_three_probes": true,
+    "original_inputs_unchanged": true,
+    "normal_cards_preserved": true,
+    "own_synthetic_inputs_only": true,
+    "commercial_game_CPU_window_physical_audio_or_FPS_acceptance": false
+  },
+  "open_gates": [
+    "Preserve full native memory and physical target content across growth, dirty/aliased sources and readback.",
+    "Do not substitute a new save boundary for the original Flush gate without a complete validated pending-state contract.",
+    "No new game scene, timing, focused performance, window, controller, platform or distribution acceptance."
+  ],
+  "independent_review": {
+    "private_file": ".work/m6-quiet-freeze/2026-11-19/record-01/independent-review.json",
+    "bytes": 627,
+    "sha256": "58a333224e5ad05b0971eea74eda8db5dbf3c10055b7c60ee12eb6bdeff53902"
+  }
+}

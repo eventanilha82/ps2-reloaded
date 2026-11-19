@@ -146,6 +146,14 @@ fails in 54 own line-list cases. Both GoW replays preserve images/state/PCM
 at 2×; this does not close general fidelity or timing.
 [Data, controls and limits](../evidence/gs-primitive-state.json).
 
+The `Freeze`-without-`Flush` control isolates this draw boundary but does not
+restore a pending batch. The session also Flushes before calling Freeze.
+Avoiding both would require an additional contract for indices, environments,
+buffer order and transfer payloads; removing the call does not complete GS4.
+The original serializer still updates the GIF tag representation, so the
+control does not establish mutation-free capture.
+[Proof and limits](../evidence/gs-freeze-boundary.json).
+
 ## Point readback and texel centers
 
 C58 makes the sample used to reconstruct native VRAM from an upscaled target
@@ -189,10 +197,16 @@ the upload can execute an incomplete copy. Regional invalidation added to an
 upload must distinguish valid GPU content from the target's pending data.
 
 Own controls qualify that ordering in the prototype and separate physical
-pixels from FIFO readback. Outer borders and native coherence during
-growth still differ; the candidates remain private. Acceptance requires
-preserving native memory and physical registration, alongside game tests.
-[Diagnostic, controls and limits](../evidence/gs-preload-phase.json).
+pixels from FIFO readback. Clipping the read margin to the target preserves
+original continuous images but does not eliminate differences during growth.
+Some cases have equal native readback and differing physical fields; the
+readback region can also change VRAM without a difference in the corresponding
+area of the captured target. Copying the software renderer's line bounds changes continuous
+rendering and does not resolve the failure. Candidates remain private;
+acceptance requires preserving native memory and physical registration,
+alongside game tests.
+[Coherence and sources](../evidence/gs-preload-phase.json) ·
+[Boundary controls](../evidence/gs-freeze-boundary.json).
 
 ## RTA clear alpha in the experimental GS
 

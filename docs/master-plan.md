@@ -126,7 +126,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [x] Transportar vértices/cursores pendentes no GS4 e manter leitura GS1/2/3.
   918 casos próprios, crescimento de buffers e replays dos dois GoWs em 2×
   conferidos. O gate de invariância de Flush permanece reprovado no núcleo
-  original; não há aceite geral de fidelidade. [C57](evidence/gs-primitive-state.json).
+  original; não há aceite geral de fidelidade. O controle sem Flush não
+  transporta lotes pendentes nem altera esse gate. [C57](evidence/gs-primitive-state.json) ·
+  [Diagnóstico](evidence/gs-freeze-boundary.json).
 - [x] Expor o tempo de comandos do GS/Metal pela API original, sem novas
   esperas GPU; controles próprios 1×/2×/4× e replays dos dois jogos preservados.
   [Métrica e limites](evidence/gs-metal-timing.json).
