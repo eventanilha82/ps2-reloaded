@@ -168,6 +168,21 @@ retaining state formats does not imply cross-version byte equality. Other format
 retain separate acceptance criteria.
 [C58 contract, data and limits](../evidence/gs-readback-center.json).
 
+
+## Filtered uploads and VRAM coherence
+
+Point-readback phase and upload interpolation are related contracts. At an
+even scale, shifting a linear upload by half a physical texel recovers the
+native values on return to the CPU, including background untouched by a
+triangle. That shift also moves the entire interpolated field.
+
+The control uses actual GIF/FIFO commands, masked partial uploads and an
+affine field drawn by original Gouraud. The candidate preserves values and
+unwritten channels but worsens physical field registration at 2×/4×. It was
+not integrated. A replacement must satisfy native memory and physical
+alignment; readback equality alone is insufficient.
+[Diagnostic, controls and limits](../evidence/gs-preload-phase.json).
+
 ## RTA clear alpha in the experimental GS
 
 RTA targets store alpha normalized by 128 in UNORM8. C43 makes clears use

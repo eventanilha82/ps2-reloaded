@@ -1,0 +1,772 @@
+{
+  "format": 1,
+  "date": "2026-11-19",
+  "host": "macOS ARM64 / Apple M4",
+  "source_parent_commit": "e38801b44245c90947ac836b1df58638f0a343b1",
+  "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "decision": {
+    "global_filtered_upload_phase_change_adopted": false,
+    "reason": "Native readback reversibility improves, but the original-GS affine physical comparison gets worse. No general replacement accepted.",
+    "runtime_shader_or_game_source_changed": false,
+    "GS_C58_point_phase_retained": true,
+    "original_Flush_invariance": "Known failure retained; this experiment does not fix or waive it.",
+    "M5_M6_M7_complete": false
+  },
+  "candidate": {
+    "function": "GSTextureCache::Target::Update(bool cannot_scale)",
+    "condition": "Color drect.filter == Biln; even integer m_scale >= 2",
+    "private_adjustment": "drect.src_rect -= GSVector4(0.5f / m_scale) / t_sizef",
+    "derivation": "For N even, C58 upper-center texel N*x+N/2 samples the unshifted linear upload at native x+1/2+1/(2N). Subtracting 1/(2N) reaches x+1/2. This translates the full reconstructed color field by half a physical texel.",
+    "not_a_depth_fix": "All four depth formats already pass the baseline matrix.",
+    "growth_preload_halo_or_alpha_policy_changed": false,
+    "component_origin": {
+      "private_file": ".work/gs-wgpu/component/ddeb631731b493c327cc427d360229bcda38d78c25ad0ab149ce56abb70a433f/origin.json",
+      "bytes": 8251,
+      "sha256": "5c9ca5def82956ac3cac1ecb52a3c74ad556ff67fcd8eb65426273b8499af9bf"
+    }
+  },
+  "native_roundtrip": {
+    "result": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-roundtrip-03/result.json",
+      "bytes": 408453,
+      "sha256": "6a60df9f5eb1adbe56f9846b31087eb00c0a3070cd45f3925ed4e2b4a27ca721"
+    },
+    "own_source": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-roundtrip-03/Probe.cpp",
+      "bytes": 24992,
+      "sha256": "2c98bb612c3e0c8adeb9e700a0d96cdcae188612a00da042456fe5caa3282502"
+    },
+    "candidate_source": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-roundtrip-03/GSTextureCache.cpp",
+      "bytes": 353139,
+      "sha256": "6a35dd4cdbc47459d9f4749c8ec9425b4efb09032a3abd34902f2ad54060f9f4"
+    },
+    "comparisons": 768,
+    "variants": {
+      "baseline": {
+        "result_line": "RESULT cases=768 checks=2408448 mismatches=208064 host_errors=0",
+        "different_values": 208064,
+        "different_comparisons": 96,
+        "exterior_or_nonwritten_channel_differences": 0,
+        "by_scale_format_filter": [
+          {
+            "scale": 2,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 2,
+            "psm": 1,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 2,
+            "psm": 2,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 2,
+            "psm": 10,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 4,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 4,
+            "psm": 1,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 4,
+            "psm": 2,
+            "filtered": true,
+            "different_values": 5434
+          },
+          {
+            "scale": 4,
+            "psm": 10,
+            "filtered": true,
+            "different_values": 5434
+          },
+          {
+            "scale": 6,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 6,
+            "psm": 1,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 6,
+            "psm": 2,
+            "filtered": true,
+            "different_values": 5434
+          },
+          {
+            "scale": 6,
+            "psm": 10,
+            "filtered": true,
+            "different_values": 5434
+          },
+          {
+            "scale": 8,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 8,
+            "psm": 1,
+            "filtered": true,
+            "different_values": 17546
+          },
+          {
+            "scale": 8,
+            "psm": 2,
+            "filtered": true,
+            "different_values": 5434
+          },
+          {
+            "scale": 8,
+            "psm": 10,
+            "filtered": true,
+            "different_values": 5434
+          }
+        ],
+        "stdout": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-roundtrip-03/run-baseline.stdout",
+          "bytes": 111816,
+          "sha256": "b3aafbc7de49351473b0b7a3cc6be68192382ab3739e929bdfcb0d86bc89c4c1"
+        },
+        "stderr": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-roundtrip-03/run-baseline.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "binary": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-roundtrip-03/baseline",
+          "bytes": 2572480,
+          "sha256": "8c0f53f54b408b487baa9c2954ff39fba2f6231ebfe38932a3a5f719659b6189"
+        }
+      },
+      "candidate": {
+        "result_line": "RESULT cases=768 checks=2408448 mismatches=0 host_errors=0",
+        "different_values": 0,
+        "different_comparisons": 0,
+        "exterior_or_nonwritten_channel_differences": 0,
+        "by_scale_format_filter": [],
+        "stdout": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-roundtrip-03/run-candidate.stdout",
+          "bytes": 84087,
+          "sha256": "dcb978660ad2a5ed7226b1a079d3647fedd6f77d4754b23bcda23a3e004a1171"
+        },
+        "stderr": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-roundtrip-03/run-candidate.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "binary": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-roundtrip-03/candidate",
+          "bytes": 2572480,
+          "sha256": "570e57b29f26119fd705df86f92be33ac9a998cf7dfec769e0fe0de5f5498bda"
+        }
+      }
+    },
+    "checked_values_per_variant": 2408448,
+    "formats": [
+      "CT32",
+      "CT24",
+      "CT16",
+      "CT16S",
+      "Z32",
+      "Z24",
+      "Z16",
+      "Z16S"
+    ],
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "native_sizes": [
+      [
+        64,
+        64
+      ],
+      [
+        31,
+        27
+      ],
+      [
+        63,
+        61
+      ]
+    ],
+    "patterns": 2,
+    "policies": [
+      "ForceNearest",
+      "Automatic with req_linear"
+    ],
+    "stride_TBW": 2,
+    "oracle": "Own literal raw native values, 24-bit high-byte sentinel and exterior guards. Actual original upload/readback conversion; no shader emulation in oracle.",
+    "limitation": "Direct Read after preload, without a draw, is a dataflow diagnostic. Actual program-visible reproduction is separate below."
+  },
+  "actual_GIF_draw": {
+    "result": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-draw-01/result.json",
+      "bytes": 56238,
+      "sha256": "b8a85b6d045706c9413d4dd2816eba6f17ae34ae2188bfb0d764c19499d868ad"
+    },
+    "own_source": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-draw-01/Probe.cpp",
+      "bytes": 23056,
+      "sha256": "651925ccd69a8d73935b114ef627ac09584198d12ff2b55a084490e839bccf0b"
+    },
+    "candidate_source": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-draw-01/GSTextureCache.cpp",
+      "bytes": 353139,
+      "sha256": "6a35dd4cdbc47459d9f4749c8ec9425b4efb09032a3abd34902f2ad54060f9f4"
+    },
+    "comparisons": 96,
+    "variants": {
+      "baseline": {
+        "result_line": "RESULT cases=96 checks=338592 mismatches=9072 host_errors=0",
+        "different_values": 9072,
+        "different_comparisons": 24,
+        "exterior_or_nonwritten_channel_differences": 0,
+        "by_scale_format_filter": [
+          {
+            "scale": 2,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 2268
+          },
+          {
+            "scale": 4,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 2268
+          },
+          {
+            "scale": 6,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 2268
+          },
+          {
+            "scale": 8,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 2268
+          }
+        ],
+        "stdout": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-draw-01/run-baseline.stdout",
+          "bytes": 15633,
+          "sha256": "f42782e25a945f04fe6deaeb43cb6ec391c7998b4387afd4c16b368e81c56b3c"
+        },
+        "stderr": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-draw-01/run-baseline.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "binary": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-draw-01/baseline",
+          "bytes": 2571888,
+          "sha256": "b23f22a13f5e45d792238f12ead893f9190e4688719fdb5234baed4d11e643d5"
+        }
+      },
+      "candidate": {
+        "result_line": "RESULT cases=96 checks=338592 mismatches=0 host_errors=0",
+        "different_values": 0,
+        "different_comparisons": 0,
+        "exterior_or_nonwritten_channel_differences": 0,
+        "by_scale_format_filter": [],
+        "stdout": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-draw-01/run-candidate.stdout",
+          "bytes": 9270,
+          "sha256": "58139d8be57412d8f8cbec7a040abb5cb834eb3d98a8733111837bbfe093a09d"
+        },
+        "stderr": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-draw-01/run-candidate.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "binary": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-draw-01/candidate",
+          "bytes": 2571904,
+          "sha256": "af55a89902d091a43943a0402be177514ac185c5c7beb26ac225cf879c402590"
+        }
+      }
+    },
+    "checked_values_per_variant": 338592,
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "GIF_paths": [
+      1,
+      2,
+      3
+    ],
+    "alpha_patterns": [
+      "constant 128",
+      "varying full byte"
+    ],
+    "protocol": "GIF upload 64x64, original GS opaque triangle at (8,8),(40,8),(8,40), native FIFO read. Literal background and interior oracle excludes an explicit edge margin; (12,12) must contain the distinct draw color.",
+    "observed_differences": "Untouched background only, even scales with filtered preload.",
+    "limitation": "Own triangle with native FIFO, no guest CPU, physical display, campaign or all-geometry coverage."
+  },
+  "partial_write": {
+    "result": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-partial-02/result.json",
+      "bytes": 1138088,
+      "sha256": "b13bad5b92875171a03f719ed66b5626537fc45673816d4b3605dbefb1c69b43"
+    },
+    "own_source": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-partial-02/Probe.cpp",
+      "bytes": 27015,
+      "sha256": "6d80b2c6a1a983394feac15fa5624ed5a9601a369702a14285bd9e5cb1a6abad"
+    },
+    "candidate_source": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-partial-02/GSTextureCache.cpp",
+      "bytes": 353139,
+      "sha256": "6a35dd4cdbc47459d9f4749c8ec9425b4efb09032a3abd34902f2ad54060f9f4"
+    },
+    "comparisons": 2160,
+    "variants": {
+      "baseline": {
+        "result_line": "RESULT cases=2160 checks=155762832 mismatches=222848 host_errors=0",
+        "different_values": 222848,
+        "different_comparisons": 468,
+        "exterior_or_nonwritten_channel_differences": 0,
+        "by_scale_format_filter": [
+          {
+            "scale": 2,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 19174
+          },
+          {
+            "scale": 2,
+            "psm": 1,
+            "filtered": true,
+            "different_values": 15338
+          },
+          {
+            "scale": 2,
+            "psm": 2,
+            "filtered": true,
+            "different_values": 11045
+          },
+          {
+            "scale": 2,
+            "psm": 10,
+            "filtered": true,
+            "different_values": 11045
+          },
+          {
+            "scale": 4,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 18982
+          },
+          {
+            "scale": 4,
+            "psm": 1,
+            "filtered": true,
+            "different_values": 15150
+          },
+          {
+            "scale": 4,
+            "psm": 2,
+            "filtered": true,
+            "different_values": 10888
+          },
+          {
+            "scale": 4,
+            "psm": 10,
+            "filtered": true,
+            "different_values": 10888
+          },
+          {
+            "scale": 6,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 18704
+          },
+          {
+            "scale": 6,
+            "psm": 1,
+            "filtered": true,
+            "different_values": 14876
+          },
+          {
+            "scale": 6,
+            "psm": 2,
+            "filtered": true,
+            "different_values": 10882
+          },
+          {
+            "scale": 6,
+            "psm": 10,
+            "filtered": true,
+            "different_values": 10882
+          },
+          {
+            "scale": 8,
+            "psm": 0,
+            "filtered": true,
+            "different_values": 18690
+          },
+          {
+            "scale": 8,
+            "psm": 1,
+            "filtered": true,
+            "different_values": 14862
+          },
+          {
+            "scale": 8,
+            "psm": 2,
+            "filtered": true,
+            "different_values": 10721
+          },
+          {
+            "scale": 8,
+            "psm": 10,
+            "filtered": true,
+            "different_values": 10721
+          }
+        ],
+        "stdout": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-partial-02/run-baseline.stdout",
+          "bytes": 391171,
+          "sha256": "e44caf7c802ea2b33902dd197682618bff1fc5a6ab7486f5a9d01cb96ce173e0"
+        },
+        "stderr": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-partial-02/run-baseline.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "binary": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-partial-02/baseline",
+          "bytes": 2572720,
+          "sha256": "653b16ddde61fb27798f73931b84431a2beb3973ca5c4d29293d8fd669963a45"
+        }
+      },
+      "candidate": {
+        "result_line": "RESULT cases=2160 checks=155762832 mismatches=0 host_errors=0",
+        "different_values": 0,
+        "different_comparisons": 0,
+        "exterior_or_nonwritten_channel_differences": 0,
+        "by_scale_format_filter": [],
+        "stdout": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-partial-02/run-candidate.stdout",
+          "bytes": 243476,
+          "sha256": "d393ba21dd51d0a7d148a7c3343c1ab153a423568d1f647307f8d95cf93850b9"
+        },
+        "stderr": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-partial-02/run-candidate.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "binary": {
+          "private_file": ".work/m6-target-growth/2026-11-19/preload-partial-02/candidate",
+          "bytes": 2572720,
+          "sha256": "f83b9ecd47443c66cc4f46299882d2ecfb40c5285e0a40517dd281ba400e8041"
+        }
+      }
+    },
+    "checked_channel_values_per_variant": 155762832,
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "formats": [
+      "CT32",
+      "CT24",
+      "CT16",
+      "CT16S"
+    ],
+    "native_size": [
+      31,
+      27
+    ],
+    "requested_channel_masks": [
+      7,
+      8,
+      5,
+      15
+    ],
+    "zero_masks_skipped": true,
+    "rectangles": [
+      [
+        5,
+        7,
+        23,
+        19
+      ],
+      [
+        0,
+        0,
+        13,
+        11
+      ],
+      [
+        19,
+        17,
+        31,
+        27
+      ],
+      [
+        8,
+        8,
+        16,
+        16
+      ],
+      [
+        0,
+        0,
+        31,
+        27
+      ]
+    ],
+    "policy": "Both cannot_scale values for partial rectangles; full rectangle uses cannot_scale=true. Full alpha <=128 RTA conversion is exercised separately in the roundtrip matrix.",
+    "oracle": "Own physical GPU pattern is marked Dirty and downloaded byte-for-byte before update. CPU memory is deliberately different. Every channel outside the write mask/rectangle remains byte-identical; every written native anchor matches explicit native-format expansion.",
+    "initial_alpha_representation": "m_rt_alpha_scale=false, alpha range0..255; partial matrix rejects a representation change. Not validation of RTA histories/transitions.",
+    "unconstrained": "Other interpolated physical samples inside the dirty rectangle are intentionally not accepted as an alignment oracle."
+  },
+  "affine_registration": {
+    "result": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-affine-01/result.json",
+      "bytes": 15607,
+      "sha256": "b0a38cc7102dc7dc5a4a359da9d961541ed15819aca6609f926cbf0644832d4e"
+    },
+    "own_source": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-affine-01/Probe.cpp",
+      "bytes": 24162,
+      "sha256": "8c4fb7891361e476ff5a8ba83b74da5ab9097a3d09e81a8e6eea7dc45c065c0f"
+    },
+    "candidate_source": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-affine-01/GSTextureCache.cpp",
+      "bytes": 353139,
+      "sha256": "6a35dd4cdbc47459d9f4749c8ec9425b4efb09032a3abd34902f2ad54060f9f4"
+    },
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "native_ROI": [
+      12,
+      12,
+      16,
+      16
+    ],
+    "protocol": "Own affine R=16+8x, G=32+8y field rendered by original GS Gouraud triangles. The original 1x physical output anchors the CPU-upload pattern. An opaque triangle outside the ROI makes preload observable; all physical ROI channels compared without realignment or tolerance. FIFO checked separately.",
+    "anchor_pixel_12_12": "0x80408070",
+    "variants": {
+      "baseline": [
+        {
+          "scale": 1,
+          "physical_checks": 64,
+          "physical_mismatches": 0,
+          "maximum_channel_delta": 0,
+          "native_checks": 16,
+          "native_mismatches": 0
+        },
+        {
+          "scale": 2,
+          "physical_checks": 256,
+          "physical_mismatches": 128,
+          "maximum_channel_delta": 2,
+          "native_checks": 16,
+          "native_mismatches": 16
+        },
+        {
+          "scale": 4,
+          "physical_checks": 1024,
+          "physical_mismatches": 512,
+          "maximum_channel_delta": 3,
+          "native_checks": 16,
+          "native_mismatches": 16
+        }
+      ],
+      "candidate": [
+        {
+          "scale": 1,
+          "physical_checks": 64,
+          "physical_mismatches": 0,
+          "maximum_channel_delta": 0,
+          "native_checks": 16,
+          "native_mismatches": 0
+        },
+        {
+          "scale": 2,
+          "physical_checks": 256,
+          "physical_mismatches": 128,
+          "maximum_channel_delta": 4,
+          "native_checks": 16,
+          "native_mismatches": 0
+        },
+        {
+          "scale": 4,
+          "physical_checks": 1024,
+          "physical_mismatches": 512,
+          "maximum_channel_delta": 4,
+          "native_checks": 16,
+          "native_mismatches": 0
+        }
+      ]
+    },
+    "interpretation": "Baseline is already different from the independently drawn physical field at upscaled resolutions. The candidate increases the maximum difference from 2 to 4 in 2x and 3 to 4 in 4x, while preserving all 16 native ROI pixels. Neither path satisfies both strict properties.",
+    "no_physical_GS_console_or_all_geometry_acceptance": true,
+    "logs": {
+      "baseline": {
+        "private_file": ".work/m6-target-growth/2026-11-19/preload-affine-01/run-baseline.stdout",
+        "bytes": 558,
+        "sha256": "9572cd31bb9e1d562aa19cf0b2d5abdf0bd7ca92a0d95d35bd4f9b6733c6f1af"
+      },
+      "candidate": {
+        "private_file": ".work/m6-target-growth/2026-11-19/preload-affine-01/run-candidate.stdout",
+        "bytes": 556,
+        "sha256": "acfb198d5db42090029bbe0bd5515594636dc48d2a1383807ee8c563159aef4f"
+      }
+    }
+  },
+  "attempts_retained": {
+    "preload-roundtrip-01": "Missing explicit GSUtil header; compile failed before any GPU test.",
+    "first_TBW2_preflight": "Expected replacement count was wrong; worker refused existing output directory before launch. No results overwritten.",
+    "preload-roundtrip-02": "Exterior logical coordinates with TBW=1 alias valid VRAM pixels. Interior result remains diagnostic; this exterior oracle is invalid. Version03 changes fixture stride to TBW=2 only.",
+    "preload-partial-01": "Own RT upload did not mark Invalidated texture Dirty, so partial render pass discarded it. Version02 uses the existing original target-state contract and verifies initial plane before update. This is not a new product defect or runtime fix.",
+    "normal-checks-01": "Scrubbed PATH chose macOS Python3.9, which lacks tomllib; 4 import errors. Rust/fmt/clippy/build passed. Version02 explicitly selects the already installed Python3.14; no install or product change."
+  },
+  "reproduction": {
+    "source_and_binaries": "Own private probes, original compile commands/pins, link maps and bounded worker sources retained; no commercial input used.",
+    "link_validation": "Candidate interposes only its private GSTextureCache.cpp object; original archive member absent from link map. Baseline uses the existing C58 archive.",
+    "input_integrity": "Verified before/after each probe and again before evidence generation. Shared cache can legitimately change in later builds; retained binaries/sources/results identify this run.",
+    "workers": [
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/worker-sources/ps2-preload-roundtrip-20261119.py",
+        "bytes": 12160,
+        "sha256": "df360627653d76fa9edb96def166cc663650da82d7e76907160ee5d2cfb54e1b"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/worker-sources/ps2-preload-draw-20261119.py",
+        "bytes": 7059,
+        "sha256": "2202ebf3c67cedbc6380d1887a144684b4f2ab21c1f5af060630a5a4e2fe4fd8"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/worker-sources/ps2-preload-draw-main-20261119.cpp",
+        "bytes": 3169,
+        "sha256": "f91d1c2ab65ecb422a8f337fd5f46a555e6aa7775085fb86cb1a79c707a21934"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/worker-sources/ps2-preload-partial-20261119.py",
+        "bytes": 8743,
+        "sha256": "6d2b1d5837c4e0db04ff57a43a92841a84b87c066e143a321155e78beb8c5662"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/worker-sources/ps2-preload-partial-main-20261119.cpp",
+        "bytes": 5545,
+        "sha256": "2f226a089a8b45cb879ea9a368592abc70a759ccbf85fc60a335aabedb275620"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/worker-sources/ps2-preload-affine-20261119.py",
+        "bytes": 7306,
+        "sha256": "3a09c8a7c4ea868249fd161de14ba81ec3377db256b3fab26a1cb9dcbe385151"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/worker-sources/ps2-preload-affine-main-20261119.cpp",
+        "bytes": 3732,
+        "sha256": "8075778ea34bbd2d49c8c3886f1cbe72b0a825fffb9e1c4ea6101d456bebb7e0"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/worker-sources/ps2-preload-phase-record-20261119.py",
+        "bytes": 15593,
+        "sha256": "105f31157daa27ccd63c3f1ff6416716bba7761d867c50fc854297c4357da12c"
+      }
+    ]
+  },
+  "direct_child_teardown": {
+    "audit": {
+      "private_file": ".work/m6-target-growth/2026-11-19/preload-process-audit.json",
+      "bytes": 10160,
+      "sha256": "1b977ea0ccdd49b21b2762d8aecb1b6ba816baaed9ffc6e7ac7125b900db8a43"
+    },
+    "records": 44,
+    "all_recorded_direct_children_reaped": true,
+    "absence_of_detached_descendants_claimed": false
+  },
+  "normal_cards_preserved": true,
+  "review": {
+    "status": "Independent final read-only review found no material P1/P2 in the documentary batch",
+    "record": {
+      "private_file": ".work/m6-target-growth/2026-11-19/final-independent-review.json",
+      "bytes": 404,
+      "sha256": "b8b5e1d9009757ff54ae22b1c30c4b203c922e70f257f96547d9692603e47fde"
+    },
+    "private_references_checked": 42,
+    "test_reruns_by_reviewer": false,
+    "milestone_acceptance": false
+  },
+  "open_gates": [
+    "Growth/alias/RTA semantics and strict original Flush invariance",
+    "A solution that preserves both native memory values and physical geometry/filter registration",
+    "Broader game fidelity, independent behavior/timing, physical audio/window transitions and sustained FPS",
+    "Current package qualification, paid Apple trust and actual Linux/Windows builders/runs"
+  ],
+  "normal_checks": {
+    "result": {
+      "private_file": ".work/m6-target-growth/2026-11-19/verification/normal-checks-02/result.json",
+      "bytes": 157,
+      "sha256": "9f83942fdf996ee410a624ebf8a6f1398b047d5c0bc778d9937878769ed891d0"
+    },
+    "stdout": {
+      "private_file": ".work/m6-target-growth/2026-11-19/verification/normal-checks-02/run.stdout",
+      "bytes": 3890,
+      "sha256": "d93ab88ba03c4af412a309a7a8aaabf535bbf79aa70f6a5004a0c86f1e225aa7"
+    },
+    "stderr": {
+      "private_file": ".work/m6-target-growth/2026-11-19/verification/normal-checks-02/run.stderr",
+      "bytes": 11695,
+      "sha256": "0c566ac7abf3ebbba12172d8c888f778a5eeb653c23cc2182b618b4bd76088b1"
+    },
+    "Rust_tests": 39,
+    "Python_tests": 76,
+    "fmt_clippy_build": true,
+    "installed_Python": "3.14.10",
+    "network_disabled": true,
+    "scrubbed_environment": true
+  }
+}

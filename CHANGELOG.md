@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Diagnóstico de uploads GS:** controles GIF/FIFO, canais físicos e campo
+  afim separam coerência de VRAM de alinhamento. A mudança global de fase
+  foi rejeitada; runtime e shaders preservados.
+
 - **Readback pontual (C58):** centros físicos explícitos em escalas pares,
   estabilizando RGBA32/Z32 entre recortes de tamanhos diferentes. Padrões
   próprios 1×–8× e replays 2× dos dois jogos conferidos; formatos de estado

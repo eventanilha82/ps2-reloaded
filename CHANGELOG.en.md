@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **GS upload diagnostic:** GIF/FIFO, physical-channel and affine-field
+  controls separate VRAM coherence from alignment. Global phase change
+  rejected; runtime and shaders retained.
+
 - **Point readback (C58):** explicit physical centers at even scales stabilize
   RGBA32/Z32 across rectangle sizes. Own 1×–8× patterns and both-game 2× replays
   checked; state formats retained and general fidelity still open.

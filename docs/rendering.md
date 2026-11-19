@@ -174,6 +174,21 @@ formato de estado preservado não implica igualdade de bytes entre versões. Out
 desempenho sustentado mantêm critérios próprios.
 [Contrato, dados e limites C58](evidence/gs-readback-center.json).
 
+
+## Upload filtrado e coerência da VRAM
+
+A fase da leitura pontual e a interpolação de um upload são contratos
+relacionados. Em escala par, deslocar o upload linear em meio texel físico
+recupera os valores nativos na volta à CPU, inclusive no fundo não tocado
+por um triângulo. Esse deslocamento também move todo o campo interpolado.
+
+O controle usa comandos GIF/FIFO reais, uploads parciais com máscaras e um
+campo afim desenhado pelo Gouraud original. A candidata preserva valores e
+canais não escritos, mas piora o registro físico do campo em 2×/4×. Ela não
+foi integrada. Qualquer substituto precisa satisfazer memória nativa e
+alinhamento físico; igualdade após readback isoladamente é insuficiente.
+[Diagnóstico, controles e limites](evidence/gs-preload-phase.json).
+
 ## Alfa dos clears RTA no GS experimental
 
 Targets RTA armazenam alfa normalizado por 128 em UNORM8. C43 faz o clear
