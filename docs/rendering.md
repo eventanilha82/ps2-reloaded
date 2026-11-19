@@ -187,6 +187,13 @@ campo afim desenhado pelo Gouraud original. A candidata preserva valores e
 canais não escritos, mas piora o registro físico do campo em 2×/4×. Ela não
 foi integrada. Qualquer substituto precisa satisfazer memória nativa e
 alinhamento físico; igualdade após readback isoladamente é insuficiente.
+
+Antecipar a alocação pela altura do scissor também é insuficiente. Nos 54
+controles próprios, o crescimento provocado por um scissor posterior mantém
+as divergências. Com o target já alocado, dividir as linhas pode conservar
+todos os pixels físicos e ainda mudar a leitura FIFO na borda: os retângulos
+rastreados diferem. A correção precisa preservar conteúdo GPU e coerência
+na volta à memória; aumentar o target não resolve ambos.
 [Diagnóstico, controles e limites](evidence/gs-preload-phase.json).
 
 ## Alfa dos clears RTA no GS experimental

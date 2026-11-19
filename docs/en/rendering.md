@@ -181,6 +181,13 @@ affine field drawn by original Gouraud. The candidate preserves values and
 unwritten channels but worsens physical field registration at 2×/4×. It was
 not integrated. A replacement must satisfy native memory and physical
 alignment; readback equality alone is insufficient.
+
+Allocating ahead to the scissor height is also insufficient. Across 54 own
+controls, growth triggered by a later scissor retains the differences.
+With the target already allocated, splitting the lines can preserve every
+physical pixel while changing FIFO readback at the edge: the tracked
+rectangles differ. A fix must preserve GPU content and coherence on return
+to memory; increasing the target size does not solve both.
 [Diagnostic, controls and limits](../evidence/gs-preload-phase.json).
 
 ## RTA clear alpha in the experimental GS

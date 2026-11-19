@@ -768,5 +768,468 @@
     "installed_Python": "3.14.10",
     "network_disabled": true,
     "scrubbed_environment": true
+  },
+  "allocation_from_scissor": {
+    "date": "2026-11-19",
+    "source_parent_commit": "6e5d5534af5f8c8993e3f2be74b7e311dcb21e4c",
+    "product_or_game_code_changed": false,
+    "candidate_adopted": false,
+    "purpose": "Separate allocation capacity, physical target contents and native FIFO readback under equivalent line streams.",
+    "private_candidate": "GSRendererHW::GetTargetSize raises only requested allocation height to page-aligned scissor height. Original GetValidSize, filters, shaders, valid/drawn tracking and cache policies remain in place.",
+    "source": {
+      "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-03/GSRendererHW.cpp",
+      "bytes": 442720,
+      "sha256": "b1bd92d48c1de7c94793bddb92992928d3c05f713b2d9c02e4f5f0c435c0464b"
+    },
+    "own_probe": {
+      "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-03/Probe.cpp",
+      "bytes": 23103,
+      "sha256": "4c6d8168d62277ba6f25106ce2aef04cf85b64cde8e0eda6353a82f4568a04c6"
+    },
+    "result": {
+      "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-03/result.json",
+      "bytes": 162385,
+      "sha256": "0049189d04da44caef12c984b963d330b3369ea2cbe366294bbe9214a9795541"
+    },
+    "audit": {
+      "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-record-01/audit.json",
+      "bytes": 19429,
+      "sha256": "f12f8943b2d1a3a1faea7fbc19c0da2eb184c9e54c5da0b7ff18c449e6d4dbeb"
+    },
+    "workers": [
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-record-01/worker-sources/ps2-scissor-growth-20261119.py",
+        "bytes": 8788,
+        "sha256": "34079586f20bb108d24c4445994e0f72281d493cf95bb4165de93b9497fde5ff"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-record-01/worker-sources/ps2-scissor-growth-02-20261119.py",
+        "bytes": 9687,
+        "sha256": "ad0553492b69f5cf04d80ee2221df7c761825c41b2fb22e0086da4515ad789ad"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-record-01/worker-sources/ps2-scissor-growth-03-20261119.py",
+        "bytes": 11364,
+        "sha256": "b6111bfa7ede7b49ade22f95744d6a78ac8bebca2b77432b13dabd7f8573e7fd"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-record-01/worker-sources/ps2-scissor-growth-record-20261119.py",
+        "bytes": 11089,
+        "sha256": "73bab24a6096dbac952c444c7bab6ca143b051c3232199a1ff346d616113c0d6"
+      }
+    ],
+    "matrix": {
+      "scales": [
+        1,
+        2,
+        4
+      ],
+      "GIF_paths": [
+        1,
+        2,
+        3
+      ],
+      "variants": [
+        "flat color",
+        "STQ texture/Gouraud",
+        "FST texture/Gouraud"
+      ],
+      "contexts": [
+        0,
+        1
+      ],
+      "configurations": 54,
+      "native_dimensions": [
+        64,
+        64
+      ],
+      "XYOFFSET_handled_by_existing_fixture": true,
+      "nominal_fixture_coordinates": [
+        [
+          3,
+          3
+        ],
+        [
+          59,
+          3
+        ],
+        [
+          3,
+          59
+        ],
+        [
+          59,
+          59
+        ]
+      ],
+      "GS_vertices_after_XYOFFSET": [
+        [
+          3.5,
+          3.5
+        ],
+        [
+          59.5,
+          3.5
+        ],
+        [
+          3.5,
+          59.5
+        ],
+        [
+          59.5,
+          59.5
+        ]
+      ]
+    },
+    "streams": {
+      "continuous": "Two complete lines in one GS batch; scissor y<64.",
+      "forced_Flush": "Same stream, explicit original SAVESTATE Flush between complete line pairs.",
+      "scissor_growth": "First complete tag sets scissor y<32 for the first line, then a separate complete tag widens to y<64 before the second line. Neither line is clipped differently.",
+      "retagged_control": "Same complete-tag structure and identical repeated scissor y<64; no forced Flush."
+    },
+    "statistics": [
+      {
+        "scale": 1,
+        "configurations": 18,
+        "native_pixels_per_comparison": 4096,
+        "physical_pixels_per_comparison": 4096,
+        "variants": {
+          "baseline": {
+            "flush_vs_continuous": {
+              "different_native_pixels": 28224,
+              "different_physical_pixels": 35856,
+              "native_differences_per_configuration": [
+                1568
+              ],
+              "physical_differences_per_configuration": [
+                1992
+              ]
+            },
+            "scissor_growth_vs_continuous": {
+              "different_native_pixels": 28224,
+              "different_physical_pixels": 35856,
+              "native_differences_per_configuration": [
+                1568
+              ],
+              "physical_differences_per_configuration": [
+                1992
+              ]
+            },
+            "retagged_vs_continuous": {
+              "different_native_pixels": 0,
+              "different_physical_pixels": 0,
+              "native_differences_per_configuration": [
+                0
+              ],
+              "physical_differences_per_configuration": [
+                0
+              ]
+            }
+          },
+          "candidate": {
+            "flush_vs_continuous": {
+              "different_native_pixels": 0,
+              "different_physical_pixels": 0,
+              "native_differences_per_configuration": [
+                0
+              ],
+              "physical_differences_per_configuration": [
+                0
+              ]
+            },
+            "scissor_growth_vs_continuous": {
+              "different_native_pixels": 28224,
+              "different_physical_pixels": 35856,
+              "native_differences_per_configuration": [
+                1568
+              ],
+              "physical_differences_per_configuration": [
+                1992
+              ]
+            },
+            "retagged_vs_continuous": {
+              "different_native_pixels": 0,
+              "different_physical_pixels": 0,
+              "native_differences_per_configuration": [
+                0
+              ],
+              "physical_differences_per_configuration": [
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "scale": 2,
+        "configurations": 18,
+        "native_pixels_per_comparison": 4096,
+        "physical_pixels_per_comparison": 16384,
+        "variants": {
+          "baseline": {
+            "flush_vs_continuous": {
+              "different_native_pixels": 29250,
+              "different_physical_pixels": 145728,
+              "native_differences_per_configuration": [
+                1625
+              ],
+              "physical_differences_per_configuration": [
+                8096
+              ]
+            },
+            "scissor_growth_vs_continuous": {
+              "different_native_pixels": 29250,
+              "different_physical_pixels": 145728,
+              "native_differences_per_configuration": [
+                1625
+              ],
+              "physical_differences_per_configuration": [
+                8096
+              ]
+            },
+            "retagged_vs_continuous": {
+              "different_native_pixels": 0,
+              "different_physical_pixels": 0,
+              "native_differences_per_configuration": [
+                0
+              ],
+              "physical_differences_per_configuration": [
+                0
+              ]
+            }
+          },
+          "candidate": {
+            "flush_vs_continuous": {
+              "different_native_pixels": 1008,
+              "different_physical_pixels": 0,
+              "native_differences_per_configuration": [
+                56
+              ],
+              "physical_differences_per_configuration": [
+                0
+              ]
+            },
+            "scissor_growth_vs_continuous": {
+              "different_native_pixels": 29250,
+              "different_physical_pixels": 145728,
+              "native_differences_per_configuration": [
+                1625
+              ],
+              "physical_differences_per_configuration": [
+                8096
+              ]
+            },
+            "retagged_vs_continuous": {
+              "different_native_pixels": 0,
+              "different_physical_pixels": 0,
+              "native_differences_per_configuration": [
+                0
+              ],
+              "physical_differences_per_configuration": [
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "scale": 4,
+        "configurations": 18,
+        "native_pixels_per_comparison": 4096,
+        "physical_pixels_per_comparison": 65536,
+        "variants": {
+          "baseline": {
+            "flush_vs_continuous": {
+              "different_native_pixels": 29250,
+              "different_physical_pixels": 582912,
+              "native_differences_per_configuration": [
+                1625
+              ],
+              "physical_differences_per_configuration": [
+                32384
+              ]
+            },
+            "scissor_growth_vs_continuous": {
+              "different_native_pixels": 29250,
+              "different_physical_pixels": 582912,
+              "native_differences_per_configuration": [
+                1625
+              ],
+              "physical_differences_per_configuration": [
+                32384
+              ]
+            },
+            "retagged_vs_continuous": {
+              "different_native_pixels": 0,
+              "different_physical_pixels": 0,
+              "native_differences_per_configuration": [
+                0
+              ],
+              "physical_differences_per_configuration": [
+                0
+              ]
+            }
+          },
+          "candidate": {
+            "flush_vs_continuous": {
+              "different_native_pixels": 1008,
+              "different_physical_pixels": 0,
+              "native_differences_per_configuration": [
+                56
+              ],
+              "physical_differences_per_configuration": [
+                0
+              ]
+            },
+            "scissor_growth_vs_continuous": {
+              "different_native_pixels": 29250,
+              "different_physical_pixels": 582912,
+              "native_differences_per_configuration": [
+                1625
+              ],
+              "physical_differences_per_configuration": [
+                32384
+              ]
+            },
+            "retagged_vs_continuous": {
+              "different_native_pixels": 0,
+              "different_physical_pixels": 0,
+              "native_differences_per_configuration": [
+                0
+              ],
+              "physical_differences_per_configuration": [
+                0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "native_and_physical_continuous_crossrevision_differences": 0,
+    "native_and_physical_retagging_control_differences": 0,
+    "physical_download_observation_control": "All 432 native outputs are byte-identical to version02, which does not perform the extra physical capture. Version03 adds a final Flush already implied by FIFO and downloads actual native GS color textures before FIFO.",
+    "physical_checks_per_variant_per_contrast": 1548288,
+    "native_checks_per_variant_per_contrast": 221184,
+    "residual": {
+      "preallocated_physical_planes_equal_in_all_forced_Flush_configurations": true,
+      "preallocated_native_difference_per_upscaled_configuration": 56,
+      "native_difference_coordinates": "x=4..59, y=60, only scales2/4",
+      "observed_drawn_rectangle_continuous": [
+        4,
+        4,
+        60,
+        60
+      ],
+      "observed_drawn_rectangle_split": [
+        4,
+        4,
+        60,
+        61
+      ],
+      "metadata_scope": "Exact representative CT32 2x case path1/flat/context0. All residual coordinates checked across 36 upscaled configurations.",
+      "metadata": [
+        {
+          "variant": "baseline",
+          "line": "TARGET scale-2-path-1-variant-0-context-0-mode-0 size=64x64 physical=128x128 valid=0,0,64,64 drawn=4,4,60,60 dirty=0 flags=633"
+        },
+        {
+          "variant": "baseline",
+          "line": "TARGET scale-2-path-1-variant-0-context-0-mode-1 size=64x64 physical=128x128 valid=0,0,64,61 drawn=4,4,60,61 dirty=0 flags=633"
+        },
+        {
+          "variant": "baseline",
+          "line": "TARGET scale-2-path-1-variant-0-context-0-mode-2 size=64x64 physical=128x128 valid=0,0,64,61 drawn=4,4,60,61 dirty=0 flags=633"
+        },
+        {
+          "variant": "baseline",
+          "line": "TARGET scale-2-path-1-variant-0-context-0-mode-3 size=64x64 physical=128x128 valid=0,0,64,64 drawn=4,4,60,60 dirty=0 flags=633"
+        },
+        {
+          "variant": "candidate",
+          "line": "TARGET scale-2-path-1-variant-0-context-0-mode-0 size=64x64 physical=128x128 valid=0,0,64,64 drawn=4,4,60,60 dirty=0 flags=633"
+        },
+        {
+          "variant": "candidate",
+          "line": "TARGET scale-2-path-1-variant-0-context-0-mode-1 size=64x64 physical=128x128 valid=0,0,64,64 drawn=4,4,60,61 dirty=0 flags=633"
+        },
+        {
+          "variant": "candidate",
+          "line": "TARGET scale-2-path-1-variant-0-context-0-mode-2 size=64x64 physical=128x128 valid=0,0,64,61 drawn=4,4,60,61 dirty=0 flags=633"
+        },
+        {
+          "variant": "candidate",
+          "line": "TARGET scale-2-path-1-variant-0-context-0-mode-3 size=64x64 physical=128x128 valid=0,0,64,64 drawn=4,4,60,60 dirty=0 flags=633"
+        }
+      ],
+      "interpretation": "Equal physical targets with different FIFO bytes distinguish a readback/rectangle coherence effect from a physical-rendering difference in this finite preallocated control. This is not a general root-cause or correctness verdict for all formats."
+    },
+    "decision": "Do not adopt full-scissor preallocation as a general fix. The actual scissor-growth stream retains all baseline divergences, and forced-Flush native equality still fails in upscaled cases despite equal physical planes.",
+    "attempts": {
+      "01": "Invalid scissor arm inserts a new GIF tag before completing an earlier tag. Its scissor results are excluded; sources and outputs retained.",
+      "02": "Complete tags and explicit register checks; retagging control exact. No extra physical capture.",
+      "03": "Same finite matrix plus actual physical capture; all version02 native outputs preserved."
+    },
+    "teardown": {
+      "recorded_direct_children": 31,
+      "all_reaped": true,
+      "detached_descendant_absence_claimed": false
+    },
+    "normal_cards_preserved": true,
+    "commercial_input_guest_CPU_physical_audio_or_window_used": false,
+    "milestones_completed": false,
+    "limits": [
+      "CT32 own line streams and uploaded patterns; no physical-console oracle or game acceptance.",
+      "No allocation-cost, sustained-FPS, focus, fullscreen, audio or AV-sync acceptance.",
+      "No filter, partial-write, RTA, alias or target-growth solution accepted."
+    ],
+    "review": {
+      "status": "Independent read-only diagnostic review found no material P1/P2; PT/EN and limits coherent.",
+      "record": {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-record-01/independent-review.json",
+        "bytes": 416,
+        "sha256": "43a46a2e757932f3c2c6be2979611614ebcb4575d563809649e4d8a55550e510"
+      },
+      "private_references_checked": 8,
+      "source_inputs_checked": 65,
+      "test_reruns_by_reviewer": false,
+      "candidate_or_milestone_acceptance": false
+    },
+    "verification": {
+      "normal_checks": {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-capacity-record-01/normal-checks.json",
+        "bytes": 330,
+        "sha256": "1234a3aa8ee7a3f1e111d369a8f0fe94d1341043f4be6a5d7c62ee41841826fa"
+      },
+      "normal_stdout": {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-checks/normal-01/run.stdout",
+        "bytes": 3890,
+        "sha256": "f706061c39ebccc1f494d97cfc631868fbd91adcded24a7187f96a6a032d8e35"
+      },
+      "normal_stderr": {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-checks/normal-01/run.stderr",
+        "bytes": 11695,
+        "sha256": "6052e71eddbbd5ba6ea7194cdcc7359d9845cac11d8381928914c4f90240b22e"
+      },
+      "normal_result": {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-checks/normal-01/result.json",
+        "bytes": 159,
+        "sha256": "833c115a53d206b62343bea7263340574a03e3e8153f79f75cc66d6137572423"
+      },
+      "Rust_tests": 39,
+      "Python_tests": 76,
+      "fmt_clippy_build": true,
+      "normal_checks_do_not_accept_general_Flush_invariance": true,
+      "diff_check": {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-checks/diff-check-01/result.json",
+        "bytes": 161,
+        "sha256": "a7983035d598d71b1a119a108c7efbdd546443f590cec82eba6ab68e935a5639"
+      },
+      "cleanup_preview": {
+        "private_file": ".work/m6-target-growth/2026-11-19/scissor-checks/cleanup-preview-01/result.json",
+        "bytes": 160,
+        "sha256": "8db37c552882175ad4121ac2f7d83ec13d350d325c1253f772ec7f85cd34f5df"
+      },
+      "cleanup": "No deletion; caches, saves, packages and evidence preserved."
+    }
   }
 }
