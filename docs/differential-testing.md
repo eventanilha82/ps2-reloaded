@@ -624,6 +624,34 @@ concorrência e timing continuam abertos.
 [Expectativas do primeiro lote](../tests/fixtures/vif-formats-reference.json) ·
 [Método, fontes e matriz completa](evidence/vif-formats.json).
 
+### Caminhos do oráculo
+
+O crivo compara `dVifUnpack` (`Vif_Dynarec.cpp`) com as funções C++
+originais da mesma versão fixada, mantendo o MODE real. Um controle de relink conserva todos
+os mailboxes anteriores. Nos 570 casos publicados, C++ e JIT coincidem
+integralmente entre si e mantêm a divergência de NUM do núcleo original;
+o fallback SSE selecionado na prova privada tem falhas adicionais e é recusado.
+
+Na matriz completa, C++/JIT diferem em 384 observações/2.219 palavras:
+W de V3 e ROW_W derivado dessa componente indeterminada. O AOT ainda difere
+em 30.951 palavras onde ambos concordam. Todos os valores e as 2.652
+observações reprovadas do gate original permanecem preservados.
+
+Parser e buffer parcial continuam compartilhados. Em variantes de partição
+DMA com o mesmo UNPACK/payload e prefixo seguinte conferido, ROW/VU diferem
+em 277 alternativas JIT e 326 C++. A sequência completa de comandos de
+controle não foi igualada; essa caracterização não estabelece causalidade
+exclusiva da partição ou comportamento físico do FIFO.
+São caminhos distintos do mesmo núcleo, não dois oráculos de hardware.
+Um controle separado usa a sequência VIF inteira idêntica: 176 bytes,
+V4_32, CL2/WL4 e MODE0 nos dois VIFs. Separar só o cabeçalho mantém os
+71 valores pós-transferência. Separar após um vetor faz JIT/C++ mudarem
+duas palavras X por repetição, incluindo o primeiro stream em processo novo.
+O resultado é consistente com o buffer parcial compartilhado não conservar
+os bytes seguintes vistos pelo caminho direto; a causa é inferida de fonte
+e saída controlada. A invariância do nativo não homologa seus valores.
+[Qualificação e limites](evidence/vif-reference-engines.json).
+
 ## Interrupções VIF e MARK
 
 C59 mantém o decoder compartilhado e separa detecção de interrupção de parada.

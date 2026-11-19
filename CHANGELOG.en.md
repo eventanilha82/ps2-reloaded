@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **VIF reference cross-check:** compares original JIT/C++ paths while
+  retaining indeterminate components and DMA-partition sensitivity.
+  Expectations and strict diagnostic retained; no runtime candidate adopted.
+
 - **macOS C59 package:** manual update preserves cards/AOT/artifacts and
   rejects altered payloads before copying. New GS runners reuse AOT;
   VIF observations and both GoW restores checked in the consumer.

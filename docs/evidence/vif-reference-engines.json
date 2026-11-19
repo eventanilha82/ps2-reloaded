@@ -1,0 +1,408 @@
+{
+  "format": 1,
+  "date": "2026-11-19",
+  "kind": "VIF reference-engine qualification and DMA-partition characterization; no product correction",
+  "source_parent_commit": "82e42791d66881dcb2157bf105684e38bbce497b",
+  "status": {
+    "original_reference_preserved": true,
+    "JIT_relink_control_exact_all_50_batches": true,
+    "published_control_retains_known_NUM_mismatch": true,
+    "legacy_fallback_qualified": false,
+    "production_runtime_changed": false,
+    "original_strict_format_diagnostic_still_fails": true,
+    "M5_M6_M7_complete": false
+  },
+  "reference": {
+    "project": "PCSX2",
+    "version": "2.8.2",
+    "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "original_binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "original_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "execution": "Existing qualified private headless frontend over the original pinned core; x86_64/Rosetta, same existing dependencies, EE recompiler, MTVU off, SW GS, Null audio, cards disabled, 120 frames and isolated profiles.",
+    "new_tool_or_emulator_version_installed": false,
+    "physical_execution_of_own_fixture": false
+  },
+  "private_variants": {
+    "builds": [
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/build-02/result.json",
+        "bytes": 10457,
+        "sha256": "b39ef9984f99bb18c6f96fb9404300674a99349984b64ef4682c068720dea0f8"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/build-03/result.json",
+        "bytes": 8757,
+        "sha256": "f30cfb2002df97326f5eee77a2c199d5d172dbab337e5cf5f738a18cb588691d"
+      }
+    ],
+    "variants": {
+      "compiled-control": {
+        "binary_sha256": "62a123558efaca8a5ec01472ae1e40a28971d515c86c363d89b985a592143978",
+        "source_sha256": "bd6a1c07e3210705e8ebf1882b58ee198d63c1f3b4b49b5efe796942aed53387",
+        "object_sha256": "c72af9639157f4aa646d7aae4309f138cb0fcd92bb9cc6e3a1d9e3f05e608c9c",
+        "link_map_sha256": "d26f6ddd2f38684add64e3adc8cf870edc2bc8eb195e08aa9b66ce3dd5e04d7e",
+        "behavior": "Preserves original dVifUnpack dispatch and reset path, adding one-time dispatch markers; no fallback selected."
+      },
+      "legacy": {
+        "binary_sha256": "11c9d6c178cd414e6530e045756e3357e8031c9e0396415202ec32360f7e8194",
+        "source_sha256": "67b5e7ff48ec69109a4d8176ce59d067661f31675963c17c441397b69e20ff91",
+        "object_sha256": "9f62732dbeda9dfad22e1805c43ba8a89519e0a1b13baca93b02e5e1f00422d3",
+        "link_map_sha256": "c5c389bbff95f8bdb06a93b5dd5f75432a57de5d64b7a4cddedd726ada8d9855",
+        "behavior": "Selects original _nVifUnpack fallback: original SSE table for MODE0 and C functions for MODE1/2/3. Real VIFn_MODE unchanged; this forced private variant is not qualified as an oracle."
+      },
+      "scalar": {
+        "binary_sha256": "d9e9d958606af0b83da5d0e1775fa844fedccd97cda2ef200420f82e1930a5a4",
+        "source_sha256": "a77b719caeb0c500d50241a1796ead4e32e3b96649ec05e2a8779665df2e8a96",
+        "object_sha256": "e5ef1599695050b08bae383dc1ede0c6ee153e86297761b8d6639a46eb969395",
+        "link_map_sha256": "85350e97bbeee3ea9c1adbc39a2c1d111382e4aded976608c8fae56aa8a9de46",
+        "behavior": "Same pinned core and host; one private dispatch override. Scalar selects existing C function-table branch for every MODE, without changing VIFn_MODE. Parser, buffers, reset and JIT tables unchanged."
+      }
+    },
+    "override": "One private Vif_Unpack.cpp object replaces its archive object; link maps verify exclusion. Source/core archive/host and installed version unchanged. Sources remain private GPL.",
+    "scalar_selection": "The existing doMode function-table branch is selected with 1u; its C functions read the unchanged real VIFn_MODE. MODE0 no longer goes through the old fallback SSE table in this diagnostic.",
+    "migration": "Existing compile database used old workspace prefix; private commands/textual forced include were rebased to the actual root. Original database, headers and binary PCH not modified."
+  },
+  "published_console_control": {
+    "cases": 570,
+    "original_control_scalar_entire_mailboxes_equal": true,
+    "known_console_NUM_discrepancy": [
+      {
+        "case": "vif0-pending-256",
+        "words": [
+          {
+            "cell": 3,
+            "expected": 0,
+            "actual": 256
+          }
+        ]
+      }
+    ],
+    "legacy_fallback_different_observations": 7,
+    "legacy_fallback_different_words": 43,
+    "legacy_fallback_qualified_as_oracle": false,
+    "source_observations": "Existing pinned ISC ps2autotests VIF expectations; no new console measurement",
+    "whole_mailbox_bytes": 164224,
+    "record": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/published/batch-000/result.json",
+      "bytes": 3268,
+      "sha256": "5a3d95680a77915d094f7f07a977af9c414df07f1cdf5febacb1ca15a0219d1e"
+    },
+    "scalar_record": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/published/batch-000/scalar/result.json",
+      "bytes": 1093,
+      "sha256": "ac40634d6b25dbc6fe9e44e0755103254edc0eb12b61ad92b8b334a7c555f904"
+    },
+    "qualification_limit": "Original/JIT-control/scalar retain NUM=256 where the published VIF0 value is 0. They are not strict all-case hardware passes. The forced legacy fallback also differs in six additional observations, so it is rejected as an oracle."
+  },
+  "matrix": {
+    "streams": 3984,
+    "observations": 7968,
+    "batches": 50,
+    "words_per_observation": 72,
+    "control_all_entire_mailboxes_equal": true,
+    "JIT_scalar_different_observations": 384,
+    "JIT_scalar_different_words": 2219,
+    "difference_locations": {
+      "VU_W": 2082,
+      "ROW_W_derived_in_MODE2_or3": 137
+    },
+    "all_engine_differences": "Unmasked V3 W and ROW_W derived from it; manual-indeterminate input component. Classification preserves every original word and mismatch.",
+    "strict_C59_native_vs_JIT": {
+      "observations": 2652,
+      "words": 31367
+    },
+    "strict_C59_native_vs_scalar": {
+      "observations": 2804,
+      "words": 33170
+    },
+    "native_different_words_where_engines_concur": 30951,
+    "result": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/analysis.json",
+      "bytes": 53571,
+      "sha256": "38d14ea3f4c852a1c234fb06b7b07e2ddbe3d0a398a8f34e19abbcafbe7081be"
+    },
+    "details": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/engine-differences.json",
+      "bytes": 367275,
+      "sha256": "8cfe9aa7e6d5c69fe6bfeb3a857f05ca37d3027b24ed6708239f5d83776dc08f"
+    },
+    "batch_supervisor": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/matrix-01/result.json",
+      "bytes": 10563,
+      "sha256": "ab5fc0255869ff6f67cb5aaf58f1b4f6072a420b10a7253155177d7ad6e07025"
+    },
+    "C59_prior_raw_trace_regression": "vif-interrupts.json",
+    "native_disagrees_with_both_engines_observations": 2652
+  },
+  "DMA_partition_characterization": {
+    "scope": "All four ROW words and64VUwords after completion, raw equality; this is a separate question from the unchanged72word frozen observation gate. Pre-transfer VPS and trailing-command CODE intentionally are not comparable across different packet sequences.",
+    "totals": {
+      "compiled-control_different_partitions": 277,
+      "compiled-control_different_words": 2147,
+      "scalar_different_partitions": 326,
+      "scalar_different_words": 2259,
+      "native_C59_different_partitions": 0,
+      "native_C59_different_words": 0,
+      "groups": 1680,
+      "alternate_partitions": 2304
+    },
+    "same_input_prefix": "Actual ELF packet descriptors confirm identical command, packed payload and enough following bytes for one source vector, including V3 W. Maximal prefix is selected by payload size before output comparison.",
+    "reference_JIT_and_C_share_partial_payload_buffer": true,
+    "interpretation": "Output differs across the tested DMA-partition variants. Only UNPACK/payload/following prefix is equated; the full-prefix arm also contains an extra FLUSHE outside it. These counts do not isolate partitioning as the sole cause, establish physical FIFO behavior or prove the native decoder correct.",
+    "result": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/partition-analysis.json",
+      "bytes": 1256,
+      "sha256": "c02ee624d803af8b8492e932ac6c6a1a2487230260cda851c85cb61e1dd63151"
+    },
+    "details": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/partition-differences.json",
+      "bytes": 765455,
+      "sha256": "f0da68aedd6dcefa653cd78a19237451e1c48ab17da9f581271a047ec76d38dc"
+    },
+    "raw_72word_frozen_gate_unchanged": true
+  },
+  "sources": {
+    "VIF_core": "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Unpack.cpp",
+    "VIF_JIT": "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/x86/Vif_Dynarec.cpp",
+    "manual": "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf",
+    "manual_sections": "6.3.4-6.3.7. Missing V3 W is indeterminate; MODE can propagate it into ROW_W. This is classification, not normalization.",
+    "shared_SSE_codegen": "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/x86/Vif_UnpackSSE.cpp",
+    "shared_SSE_header": "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/x86/Vif_UnpackSSE.h",
+    "JIT_dispatch_and_codegen": "dVifUnpack dispatch/loop is in Vif_Dynarec.cpp; VifUnpackSSE_Dynarec derives from VifUnpackSSE_Base and uses shared xUnpack methods from Vif_UnpackSSE.cpp. Source filename alone does not identify an executed path."
+  },
+  "invalid_harness_attempts_retained": [
+    {
+      "private_file": ".work/m5-vif-engines/2026-11-19/build-01/attempt-scope.json",
+      "bytes": 307,
+      "sha256": "a041f2fa65ad85c2cc518ea33152544f86aa153ee99356cd637b05bf325db9b4"
+    },
+    {
+      "private_file": ".work/m5-vif-engines/2026-11-19/published/batch-000/attempt-scope.json",
+      "bytes": 444,
+      "sha256": "f9fb5c94036cfa9aab7031daf50ecd2e99a42bb3bf30f03f8d9b07f9ea83e89d"
+    }
+  ],
+  "reproduction": {
+    "workers": [
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-analyze-20261119.py",
+        "bytes": 6747,
+        "sha256": "69aa00b2addc11cfc091fa409bc8b064be362a8a89275e4a2fd7fff1501b8bfb"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-audit-20261119.py",
+        "bytes": 1441,
+        "sha256": "0a1e5211714e5aad7ef271253b1ca73fc88daaf9eee2d553321012ca91b503fd"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-build-20261119.py",
+        "bytes": 6274,
+        "sha256": "9dea594f29554193b84c0d11c4c6c22a5302aba6700df04074c63d6d0857ae90"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-capture-20261119.py",
+        "bytes": 7602,
+        "sha256": "42913c946a1a04a0871d6fada934361b4f1ace51df23afbf774a51eb4722460f"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-check-20261119.py",
+        "bytes": 1783,
+        "sha256": "d2f698b4447c33b2f8509028c3d2b5bf97dfdc2ed25b7e523ab662b83da8cfa2"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-docs-20261119.py",
+        "bytes": 5008,
+        "sha256": "aba6e006c53463837599f136d9c576e544c72e230e0e6281ad299e59237ee752"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-evidence-20261119.py",
+        "bytes": 7043,
+        "sha256": "c36640530c478faebe77e88409bc2cfff0959a10f75a4c4cb2f718eb084278c2"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-matrix-20261119.py",
+        "bytes": 2057,
+        "sha256": "4a7c358ba992da411574f5af1d82daa90317170901151c68c29839ba7ba7bac5"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-partitions-20261119.py",
+        "bytes": 4456,
+        "sha256": "19477a8d32d65659ad97b9e52f9a3c5ccea5cceaacfcc454eed9954b0fa495a1"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-engines-publication-20261119.py",
+        "bytes": 5038,
+        "sha256": "3b67e4030f8c96757a34b26beeb152149488fcf04873dedf5c9ef90c96a618bb"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-equal-stream-compare-20261119.py",
+        "bytes": 4801,
+        "sha256": "f32c5fcbd14739b84009b3b6eb3c02341ad7603c77dbad38ce92f593290e8655"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-equal-stream-one-20261119.py",
+        "bytes": 2417,
+        "sha256": "065657a231d144e45da4d7a2096866d745e4a60b0d6b955d20394dd10c4b8438"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-equal-stream-one-run-20261119.py",
+        "bytes": 5627,
+        "sha256": "e827f778bb4f0155c39a689c067b5d64675255fcefadcc9d5f95ab08553834e2"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-equal-stream-prepare-20261119.py",
+        "bytes": 2911,
+        "sha256": "839a9e9d9b9717219c679c1a3d41bea4b38788ad3094d5c394435851e72f7e82"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-equal-stream-run-20261119.py",
+        "bytes": 5619,
+        "sha256": "cbf36435534cf30bb842ea97ca6b7a74277231228b752764d86a7682e6546eb4"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-scalar-build-20261119.py",
+        "bytes": 6399,
+        "sha256": "ae4addc384d756e268bff51bd9695a9490826e7cf7bc07909de52c5951f4ce00"
+      },
+      {
+        "private_file": ".work/m5-vif-engines/2026-11-19/reproduction/ps2-vif-scalar-capture-20261119.py",
+        "bytes": 7713,
+        "sha256": "53da83b10d24b89fe9b748272e46528f8c9d37b0f2d4573ed9a7b70e13868fbb"
+      }
+    ],
+    "all_inputs_unchanged": true,
+    "original_native_runtime_unchanged": true,
+    "presentation_corrections": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/presentation-corrections.json",
+      "bytes": 316,
+      "sha256": "67e6438730083017a28e579f817a3ba0b7dec3bfb0a371850daaaebca84b6cc3"
+    }
+  },
+  "independent_review": {
+    "status": "Approved in declared diagnostic scope; no material P1/P2",
+    "record": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/independent-review.json",
+      "bytes": 1187,
+      "sha256": "f101a932e163954edcd16b9a48a5de1e13f03d0af79c3de0ef6e1ab52e41237d"
+    },
+    "reviewer_reran_executors": false,
+    "global_hardware_or_milestone_acceptance": false
+  },
+  "limits": [
+    "JIT and scalar are distinct unpack paths in the same core, not independent hardware oracles; DMA parser/buffer/register core and driver are shared.",
+    "No numerical expectation is changed or removed. Existing strict format diagnostic remains 54 observations/720 words in batch 0.",
+    "No safe-read or upstream defect claim follows from raw fill data or from selecting normally unused fallback code.",
+    "No production fix, source license change, geometry/gameplay fidelity, FIFO timing, physical audio, FPS, NEON, platform or milestone acceptance."
+  ],
+  "equal_entire_stream_control": {
+    "result": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/equal-stream/comparison.json",
+      "bytes": 5389,
+      "sha256": "f09fb1547839791e494f1547d3b0d3e9c1526b2ea4d18bf483ae3bc0bed961ae"
+    },
+    "original_inputs": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/equal-stream/inputs.json",
+      "bytes": 22864,
+      "sha256": "4cba02fc0b1e41a66e30ab7a7a0104c1c854c8d44b9fd4108f730c3b231b8b25"
+    },
+    "buffered_condition_inputs": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/equal-stream/inputs-one.json",
+      "bytes": 18415,
+      "sha256": "3d6cedc2ec24ec11cdfa67bd3f0d3a76d298c49c051cbd998c4f3c069ab896e6"
+    },
+    "all_processes": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/equal-stream/all-processes.json",
+      "bytes": 2665,
+      "sha256": "f93d9804f7eacde3d143f9848c994f0f366c1d2e2cad6cc771c435f5fb77355c"
+    },
+    "difference_details": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/equal-stream/comparison-differences.json",
+      "bytes": 78693,
+      "sha256": "1eed02a857703422242bd64c3479c8ae45ae5fda04e60aafa9984654f86b2083"
+    },
+    "unique_unpack_parameter_sets": 2,
+    "repetitions_per_VIF": 40,
+    "total_stream_observations_per_variant": 80,
+    "complete_VIF_bytes_each_stream": 176,
+    "same_full_sequence_in_all_three_variants": true,
+    "format": "V4_32, CL2/WL4, MODE0, no mask",
+    "fresh_processes": 12,
+    "variants": {
+      "full_DMA_bytes": [
+        160,
+        16
+      ],
+      "header_only_split_DMA_bytes": [
+        80,
+        96
+      ],
+      "one_qword_payload_split_DMA_bytes": [
+        96,
+        80
+      ]
+    },
+    "whole_original_relink_control_scalar_mailbox_equal_within_each_variant": true,
+    "post_transfer_comparison": "71 words: VPS/NUM/CODE/ROW/VU, excluding only phase-distinct pre-transfer VPS across variants; raw 72-word mailboxes retained and original frozen gate unchanged.",
+    "header_only_split_negative_control": "All post-transfer words equal in original/JIT-control/scalar/native",
+    "buffered_payload_split": "Original/JIT-control/scalar differ in two VU_X words per repetition,160 words per path total; first VIF0 stream in fresh process included. Other post-transfer fields equal. Native has no partition differences, which does not establish its hardware fidelity.",
+    "observed_values": {
+      "full_X": 268435456,
+      "buffered_X": 0,
+      "locations": "X of final two filling vectors; cells 32/36 of raw observation"
+    },
+    "inference": "Consistent with shared nVifUnpack partial buffer copying consumed payload without the following bytes seen by direct input, while fill does not advance the source. This is an inference from code and controlled output, not a hardware FIFO qualification.",
+    "physical_hardware_truth_accepted": false
+  },
+  "normal_checks": {
+    "record": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/check-01/result.json",
+      "bytes": 152,
+      "sha256": "cc8f30bfc0121fb882a3c28d7e332b976d83bb41fd346bf312e336eddc954906"
+    },
+    "stdout": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/check-01/stdout",
+      "bytes": 3890,
+      "sha256": "82bd76f4622f588aaa35140ed68d4d6f7a7295dd36aa15804ccbb858211ef7f3"
+    },
+    "stderr": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/check-01/stderr",
+      "bytes": 12339,
+      "sha256": "24f1968e79447bcf4e55c991379dd940b2d5b1c1280c802423c1109e741b392a"
+    },
+    "Rust_tests": 39,
+    "Python_tests": 80,
+    "fmt_clippy_build_passed": true,
+    "network_disabled": true
+  },
+  "closing_checks": {
+    "source_scan": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/publication-01/result.json",
+      "bytes": 1673,
+      "sha256": "a383c352dc04af84b48513693cff9577e2e53a6629125c6aede1e90b4eacf4c0"
+    },
+    "source_files": 439,
+    "secret_findings": 0,
+    "new_SDK_errors": 0,
+    "existing_generic_SDK_errors": 6,
+    "full_template_conformance": false,
+    "waivers_added": false,
+    "owned_process_audit": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/owned-process-audit.json",
+      "bytes": 15833,
+      "sha256": "20334407afba51944659bd4f1be856f87695c3daa8267714a64be2ddddfcb8df"
+    },
+    "recorded_direct_PIDs_absent": 184,
+    "detached_descendant_absence_claimed": false,
+    "input_protection": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/input-protection.json",
+      "bytes": 809,
+      "sha256": "bc91f6998b123debe0e6124947b1e0aecdcfd42569916c4cf144bfbb94310672"
+    },
+    "cleanup_preview": {
+      "private_file": ".work/m5-vif-engines/2026-11-19/cleanup-01/result.json",
+      "bytes": 205,
+      "sha256": "5532f2cc8bab16a0b225be2a3d0ac6006b107f5c6dac9c0d3c30acd61ff30e23"
+    },
+    "removed_bytes": 0
+  }
+}

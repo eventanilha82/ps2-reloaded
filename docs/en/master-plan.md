@@ -69,7 +69,8 @@ with its retirement condition recorded in the
   remain open. [C59](../evidence/vif-interrupts.json).
 - [ ] Resolve VIF format/filling differences: a 3,984-stream diagnostic
   retains 2,652 differing observations without promoting candidates.
-  [Matrix and limits](../evidence/vif-formats.json).
+  C++/JIT cross-check retains every failure and makes oracle limits explicit.
+  [Matrix](../evidence/vif-formats.json) · [Cross-check](../evidence/vif-reference-engines.json).
 - [ ] Extend unmasked VIF and partial execution beyond the V4_32 subset,
   formats/cycles, DMA chains/IRQs and concurrency; check CRT phases,
   hsync/blanking and timers beyond steady cadence.

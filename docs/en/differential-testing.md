@@ -618,6 +618,36 @@ chains/IRQs, concurrency and timing remain open.
 [First-batch expectations](../../tests/fixtures/vif-formats-reference.json) ·
 [Method, sources and complete matrix](../evidence/vif-formats.json).
 
+### Oracle paths
+
+The cross-check compares `dVifUnpack` (`Vif_Dynarec.cpp`) with the original
+C++ functions from the same pinned version, retaining the real MODE. A relink control
+preserves every earlier mailbox. Across 570 published cases, C++ and JIT
+are byte-identical to each other and retain the original core's NUM
+discrepancy; the SSE fallback selected in the private probe has additional
+failures and is rejected.
+
+Across the full matrix, C++/JIT differ in 384 observations/2,219 words:
+V3 W and ROW_W derived from that indeterminate component. AOT still differs
+in 30,951 words where both agree. All values and the original gate's 2,652
+failing observations remain preserved.
+
+Parser and partial buffer remain shared. Across DMA-partition variants
+with the same UNPACK/payload and a verified following prefix, ROW/VU differ
+in 277 JIT alternatives and 326 C++ alternatives. The entire control-command
+sequence was not equated; this characterization does not isolate partitioning
+as the sole cause or establish physical FIFO behavior. These are distinct paths in the same core, not two hardware
+oracles.
+
+A separate control uses the identical entire VIF sequence: 176 bytes,
+V4_32, CL2/WL4 and MODE0 on both VIFs. Splitting only the header preserves
+all 71 post-transfer values. Splitting after one vector changes two X words per
+repetition in JIT/C++, including the first stream in a fresh process.
+This is consistent with the shared partial buffer not retaining following
+bytes seen by direct input; the cause is inferred from source and controlled
+output. Native invariance does not qualify its values as hardware-accurate.
+[Qualification and limits](../evidence/vif-reference-engines.json).
+
 ## VIF interrupts and MARK
 
 C59 keeps the shared decoder and separates interrupt detection from stalling.

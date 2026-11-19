@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Crivo VIF da referência:** compara JIT e C++ originais, conservando
+  componentes indeterminadas e sensibilidade à partição DMA. Expectativas
+  e diagnóstico estrito mantidos; nenhuma candidata de runtime adotada.
+
 - **Pacote macOS C59:** atualização manual preserva cards/AOT/artefatos e
   recusa payloads adulterados antes da cópia. Novos GS reutilizam AOT;
   observações VIF e retomadas dos dois GoWs conferidas no consumidor.

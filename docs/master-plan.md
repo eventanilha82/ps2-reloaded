@@ -70,7 +70,8 @@ permanece experimental, com condição de retirada documentada na
   FIFO, chain e timing continuam abertos. [C59](evidence/vif-interrupts.json).
 - [ ] Resolver as diferenças de formatos/preenchimento VIF: diagnóstico de
   3.984 fluxos mantém 2.652 observações divergentes, sem promover candidatas.
-  [Matriz e limites](evidence/vif-formats.json).
+  O crivo C++/JIT conserva todas as falhas e explicita limites do oráculo.
+  [Matriz](evidence/vif-formats.json) · [Crivo](evidence/vif-reference-engines.json).
 - [ ] Ampliar VIF sem máscara e execução parcial além do subconjunto V4_32,
   formatos/ciclos, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
