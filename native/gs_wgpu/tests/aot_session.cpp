@@ -224,6 +224,7 @@ void rehash(std::vector<u8>& state) {
 #ifdef PS2_RELOADED_GS_METAL
 #include "target_pixels.inc"
 #include "primitive_state.inc"
+#include "readback_center.inc"
 #endif
 void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qwords) {
     std::vector<u32> first(64 * 64), second(64 * 64);
@@ -401,6 +402,7 @@ int main(int argc, char** argv) {
 #ifdef PS2_RELOADED_GS_METAL
         target_pixels_checks();
         primitive_state_checks(strict_flush);
+        readback_center_checks();
 #endif
         concurrent_constructors(context); release_gs_host_memory();
         std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);

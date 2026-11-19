@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Point readback (C58):** explicit physical centers at even scales stabilize
+  RGBA32/Z32 across rectangle sizes. Own 1×–8× patterns and both-game 2× replays
+  checked; state formats retained and general fidelity still open.
+
 - **GS/Metal primitives (C57):** GS4 retains unfinished vertices, cursors and
   the XY ring while preserving GS1/2/3 reads and machine formats. Assembly
   and raster stay in the original frontend. Transport and 2× replays checked;

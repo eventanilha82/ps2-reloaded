@@ -640,3 +640,17 @@ jogos em 2×. O gate salvar/execução contínua permanece reprovado no GS
 original; fidelidade global, timing e aceite interativo continuam abertos.
 [Contrato](rendering.md#primitivas-pendentes-nos-snapshots) ·
 [Evidência](evidence/gs-primitive-state.json).
+
+## C58 — centros de texel no readback pontual
+
+**Estado:** rascunho local, não enviado.
+
+Em escalas inteiras pares, a reconstrução pontual pode cair numa fronteira
+entre texels físicos. C58 desloca a coordenada para o centro do texel escolhido
+pelo contrato `floor(N/2)`, tornando a leitura independente do recorte de
+download. Reutiliza o passe existente; a receita fixa o arquivo por hashes.
+
+A fixture usa texturas físicas próprias e expectativas escalares RGBA32/Z32
+em 1×–8×, incluindo exterior do recorte. Replays dos dois GoWs em 2×
+conferem imagem, estado e PCM. Fidelidade geral e demais formatos permanecem
+com aceite próprio. [Dados e limites](evidence/gs-readback-center.json).

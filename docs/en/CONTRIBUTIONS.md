@@ -632,3 +632,17 @@ The original-GS save/uninterrupted gate still fails; global fidelity,
 timing and interactive acceptance remain open.
 [Contract](rendering.md#unfinished-primitives-in-snapshots) ·
 [Evidence](../evidence/gs-primitive-state.json).
+
+## C58 — texel centers in point readback
+
+**Status:** local draft, not submitted.
+
+At even integer scales, point reconstruction can land on a physical texel
+boundary. C58 moves the coordinate to the center selected by the
+`floor(N/2)` contract, making the read independent of the download rectangle.
+It reuses the original pass; a recipe binds the file by preimage/result hashes.
+
+The fixture uses own physical textures and scalar RGBA32/Z32 expectations at
+1×–8×, including the rectangle exterior. Both-game 2× replays check images,
+state and PCM. General fidelity and other formats retain separate acceptance.
+[Data and limits](../evidence/gs-readback-center.json).

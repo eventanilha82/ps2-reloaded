@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 18, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 19, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
@@ -15,6 +15,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | C55 boot identity | Original ELF filename/argv[0] bound to origin; legacy contract and path controls. Own MIPS and corrected both-game artifacts checked in the ZIP. [Contract](../evidence/native-gs-boot-identity.json) · [Package](../evidence/macos-native-gs-update.json) |
 | C47 GS/Metal build | Rust/CMake imports coherent AOT for both games; 8,490 own cases/871,375,320 checks pass at 1×/2×/4×. Real menu loads and ten 1024×896 captures per game, explicit teardown and preserved cards; focused FPS/audio and adoption remain open. [Scope](../evidence/gs-metal-build.json) |
 | C56 physical GS/Metal state | GS3 retains color/Z/stencil, cache and GIF; 8,893 own cases pass. GoW I/II at 2×: all 61 post-load images, entire final state, cycles and PCM equal continuous execution. Capacity above 16 MiB checked; interlacing, campaigns, listening/FPS and independent timing remain open. [Scope](../evidence/gs-metal-target-state.json) |
+| Point readback C58 | Explicit physical phase in the original pass; 576 RGBA32/Z32 comparisons at 1×–8× with exterior preserved. GS/Metal gate and both-game 2× replays checked; general Flush invariance, other formats and interactive acceptance remain open. [Scope](../evidence/gs-readback-center.json) |
 | C57 unfinished primitives | GS4 retains vertices, cursors and the XY ring. Transport checked in 918 cases and a 100,000 skipped-vertex stream; both GoWs retain all 61 post-load images, state and PCM at 2×. Strict original-flush gate still fails in 54 cases; M6 acceptance remains open. [Scope](../evidence/gs-primitive-state.json) |
 | C54 SPU2 selection | Opt-in Rust/CMake build, cache/receipt/log identity, v12/v13 and historical receipt. GS2 replays recorded a first-frame difference; C56 resolves it in both measured intervals, retaining the entire final state and PCM. Local package checked; listening, AV sync and default adoption open. [Build](../evidence/spu2-build-selection.json) · [State and limits](../evidence/spu2-game-state-roundtrip.json) |
 | C53 PCM finalization | 64 own sample counts equal original PCM: every residue modulo 32, WAV, idempotence and actual transport drain. Clocks/DSP preserved; listening, AV sync and adoption remain pending. [Scope](../evidence/spu2-producer-eof.json) |
@@ -52,7 +53,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | AA1 coordinates C40 | 6,920 own cases at 2×; strict RGBA, visibility and Z seed. Same-binary control: 540 differences before, zero with adaptation, 540 on reversion; only coordinate conversion changes |
 | GS/wgpu scenes | 30 GoW I and 27 GoW II samples at 2×, with equal GS input digests. C40 lowers GoW I maximum delta from 35 to 2; GoW II retains all 27 captures and maximum delta 3. Residual differences, FPS/audio and broader coverage remain open |
 | GS + wgpu resources | Four shaders prepared in Rust with hashes at each stage; embedded header verified by CMake. Gate repeated without external GLSL files |
-| GS + wgpu build | Rust checks 2,934 intact originals and a consistent active tree with two adaptations. Sources/includes/PCH verified before/after build; exports targets for the C42 runner |
+| GS + wgpu build | Rust checks 2,934 intact originals and a consistent active tree with four adaptations. Sources/includes/PCH verified before/after build; exports targets for the C42 runner |
 | Source provenance | C34 mechanism/state regressions verified; GoW II at 2× measured 47.9/47.8 FPS with audio failures. Partial controls at 59.8; complete ABBA protocol not satisfied |
 | Internal resolution | 1–8× selection and 4096×3584 captures verified; C34 handles eligible rendered-source bilinear. >1× remains experimental, with POINT/STQ identity, effects and sustained FPS open |
 | EE oracle | Original 52-case fixture; 896 identical bytes in native AOT and both EE modes of PCSX2 2.8.2; reproducible gate, game states/timing open |

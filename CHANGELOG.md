@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Readback pontual (C58):** centros físicos explícitos em escalas pares,
+  estabilizando RGBA32/Z32 entre recortes de tamanhos diferentes. Padrões
+  próprios 1×–8× e replays 2× dos dois jogos conferidos; formatos de estado
+  preservados e fidelidade geral ainda aberta.
+
 - **Primitivas GS/Metal (C57):** GS4 conserva vértices pendentes, cursores e
   ring XY, com leitura GS1/2/3 e formato da máquina preservados. Montagem e
   raster continuam no frontend original. Transporte e replays 2× conferidos;

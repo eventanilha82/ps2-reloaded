@@ -120,6 +120,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [x] Expor o tempo de comandos do GS/Metal pela API original, sem novas
   esperas GPU; controles próprios 1×/2×/4× e replays dos dois jogos preservados.
   [Métrica e limites](evidence/gs-metal-timing.json).
+- [x] Estabilizar a fase do readback pontual RGBA32/Z32: 576 comparações
+  próprias em 1×–8× e replays dos dois jogos em 2×. Outros formatos e
+  invariância geral de Flush continuam abertos. [C58](evidence/gs-readback-center.json).
 - [ ] Medir CPU/GPU/VU e frame times no caminho final em 1×/2×/3×/4× e saída
   4K, declarando resolução interna e de saída. Captura headless não aceita
   FPS/áudio. [Protocolo](performance.md).

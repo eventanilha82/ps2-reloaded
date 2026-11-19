@@ -243,13 +243,14 @@ plataformas mantêm aceite separado.
 [Estado e limites](rendering.md#estado-físico-dos-targets-gsmetal).
 
 O componente prepara uma árvore ativa completa, identificada pelas receitas,
-com três adaptações: clear RTA em `GSRendererHW.cpp`, transporte do histórico
-em `GSTextureCache.h` e acesso aos vértices/cursores em `GSState.h`. Todos os outros arquivos conservam seus hashes.
+com quatro adaptações: clear RTA em `GSRendererHW.cpp`, transporte do histórico
+em `GSTextureCache.h`, acesso aos vértices/cursores em `GSState.h` e centro de
+readback em `GSTextureCache.cpp`. Todos os outros arquivos conservam seus hashes.
 Fontes, includes relativos, PCH e consumidores usam a mesma árvore; isso evita
 compilar declarações diferentes da mesma classe. O inventário completo é
 conferido antes/depois do build. Header alterado, arquivo extra ou link causam
 recusa; o cache inconsistente não é reparado silenciosamente. O receipt
-distingue as três adaptações dos 2.934 originais intactos.
+distingue as quatro adaptações dos 2.934 originais intactos.
 Na fixture Metal, `--strict-flush-invariance` compara salvar com executar
 sem salvar; retorna não zero nas diferenças do núcleo original, mesmo quando
 o transporte GS4 passa. A fixture aceita `--strict-upscaled-rta-history`

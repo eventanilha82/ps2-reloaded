@@ -151,6 +151,29 @@ reprovada em 54 casos próprios de listas de linhas. Os replays dos dois GoWs
 preservam imagens/estado/PCM em 2×; isso não fecha fidelidade geral ou timing.
 [Dados, controles e limites](evidence/gs-primitive-state.json).
 
+## Readback pontual e centros de texel
+
+C58 torna explícita a amostra usada na conversão de um target ampliado para
+VRAM nativa. O centro do pixel lógico `x` corresponde a `N × (x + ½)`;
+a amostra escolhida fica no texel físico `N × x + floor(N/2)`.
+Em escalas pares, essa coordenada cai entre dois centros de texel.
+O erro de interpolação pode então mudar a seleção conforme o tamanho do
+recorte de download, mesmo com a mesma textura.
+
+O passe pontual existente recebe um deslocamento de meio texel físico
+nessas escalas. Escalas ímpares já chegam ao centro; escalas fracionárias
+conservam o comportamento anterior. O ajuste depende da escala e das
+dimensões físicas do target, sem alterar os formatos de estado.
+
+A fixture escreve padrões próprios em RGBA8 e profundidade f32, passa pelos
+readbacks RGBA32/Z32 originais e confere a fase escolhida e os pixels externos
+ao recorte em 1×–8×. Os replays 2× dos dois GoWs preservam as 61 imagens
+pós-load, o estado final e o PCM frente à execução contínua do mesmo build.
+A VRAM reconstruída pode mudar quando a leitura anterior escolhia outra fase;
+formato de estado preservado não implica igualdade de bytes entre versões. Outros formatos, fidelidade ampliada e
+desempenho sustentado mantêm critérios próprios.
+[Contrato, dados e limites C58](evidence/gs-readback-center.json).
+
 ## Alfa dos clears RTA no GS experimental
 
 Targets RTA armazenam alfa normalizado por 128 em UNORM8. C43 faz o clear

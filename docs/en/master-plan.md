@@ -117,6 +117,9 @@ and full campaigns explicit.
 - [x] Expose original GS/Metal command timing without new GPU waits;
   own 1×/2×/4× controls and both-game replays preserved.
   [Metric and limits](../evidence/gs-metal-timing.json).
+- [x] Stabilize RGBA32/Z32 point-readback phase: 576 own comparisons at
+  1×–8× and both-game 2× replays. Other formats and general Flush invariance
+  remain open. [C58](../evidence/gs-readback-center.json).
 - [ ] Measure CPU/GPU/VU and frame times on the final path at 1×/2×/3×/4× and
   4K output, declaring both internal and output resolution. Headless capture
   does not accept FPS/audio. [Protocol](performance.md).

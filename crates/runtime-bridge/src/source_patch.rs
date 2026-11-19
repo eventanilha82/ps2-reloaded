@@ -33,6 +33,20 @@ pub(crate) const GS_CACHE_HEADER: &str = "GS/Renderers/HW/GSTextureCache.h";
 pub(crate) const GS_PRIMITIVE_PATCH: &str =
     include_str!("../../../patches/pcsx2-gs-primitive-state.toml");
 pub(crate) const GS_PRIMITIVE_HEADER: &str = "GS/GSState.h";
+pub(crate) const GS_READBACK_PATCH: &str =
+    include_str!("../../../patches/pcsx2-gs-readback-center.toml");
+pub(crate) const GS_READBACK_PATH: &str = "pcsx2/GS/Renderers/HW/GSTextureCache.cpp";
+
+pub(crate) fn gs_readback_source(source: &Path) -> Result<String> {
+    let patches: Patches = toml::from_str(GS_READBACK_PATCH)?;
+    ensure!(patches.files.len() == 1, "Unknown GS readback adaptation");
+    let patch = &patches.files[0];
+    ensure!(
+        patch.path == GS_READBACK_PATH && patch.output.is_none(),
+        "Unknown GS readback source"
+    );
+    apply(&fs::read_to_string(source.join(&patch.path))?, patch)
+}
 
 pub(crate) fn gs_primitive_header(source: &Path) -> Result<String> {
     let patches: Patches = toml::from_str(GS_PRIMITIVE_PATCH)?;

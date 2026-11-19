@@ -126,12 +126,12 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCS
 `PCSX2_ARCHIVE` é o arquivo de fontes do PCSX2 identificado em `pins.toml`.
 O preparo confere os 2.934 arquivos contra a árvore fixada, sem aplicar
 alterações nessa árvore. Uma árvore ativa completa conserva os mesmos arquivos,
-com três adaptações por hash de preimage/resultado: o clear RTA de C43 em
-`GSRendererHW.cpp`, o histórico C44 em `GSTextureCache.h` e o transporte de
-vértices C57 em `GSState.h`.
+com quatro adaptações por hash de preimage/resultado: clear RTA C43 em
+`GSRendererHW.cpp`, histórico C44 em `GSTextureCache.h`, transporte de
+vértices C57 em `GSState.h` e centros de readback C58 em `GSTextureCache.cpp`.
 Fontes, includes relativos, PCH e consumidores usam essa árvore, cujo inventário
 é conferido antes/depois do build. Conteúdo alterado, extra ou com links é
-recusado; receipts registram `active_source_overrides = 3` e o hash da árvore.
+recusado; receipts registram `active_source_overrides = 4` e o hash da árvore.
 Sete auxiliares são extraídos com corpos idênticos aos originais.
 `standalone/` compila GS/common, dependências incluídas na fonte, nosso device
 e o host de teste. Não compila as CPUs guest EE/VU/IOP.

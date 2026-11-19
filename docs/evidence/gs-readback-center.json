@@ -1,0 +1,868 @@
+{
+  "format": 1,
+  "date": "2026-11-19",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "point_readback_phase": "PASS in RGBA32/Z32 own matrix",
+    "integrated_GS_Metal": "PASS",
+    "original_Flush_invariance": "FAIL - retained and separate",
+    "whole_game_fidelity_timing_and_campaign_accepted": false,
+    "M5_M6_M7_complete": false
+  },
+  "implementation": {
+    "source_parent_commit": "2feedec546334648ab79ce5bbdfac7f8179f18f1",
+    "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "changed_source": "pcsx2/GS/Renderers/HW/GSTextureCache.cpp",
+    "before_sha256": "fa26f1dd795d6f009d529da581a1a07c02035bad26f10c5cabe357a88734b97d",
+    "after_sha256": "4552aa50de681d9c9fc3c439cc956daa83da8f9871fa68a1fea62ed3de794381",
+    "selected_physical_texel": "N*x + floor(N/2)",
+    "even_integer_scale_adjustment": "0.5 physical texel divided by physical target width/height",
+    "odd_scales": "Prior behavior retained; fixture covers 1,3,5,7",
+    "fractional_scales": "Prior behavior retained; not validated by this fixture",
+    "point_readback_scope": "Applies to the existing native target-to-VRAM Read pass, including runtime/FIFO readbacks and snapshots. Not snapshot-only.",
+    "active_source_overrides": 4,
+    "original_source_files_changed": 0,
+    "component_origin": {
+      "private_file": ".work/gs-wgpu/component/ddeb631731b493c327cc427d360229bcda38d78c25ad0ab149ce56abb70a433f/origin.json",
+      "bytes": 8251,
+      "sha256": "5c9ca5def82956ac3cac1ecb52a3c74ad556ff67fcd8eb65426273b8499af9bf"
+    },
+    "source_sha256": {
+      "crates/runtime-bridge/src/source_patch.rs": "f79e4efadd2d2f0acf3ffdb0a11ead5befaebefe4580285499b66dd4e3294a5f",
+      "crates/runtime-bridge/src/gs_source.rs": "7a020767830695e25058b5ccae2e673181207170c679e55902d0a702db65c585",
+      "crates/runtime-bridge/src/gs_component.rs": "af830ad41efdb5d9fd28c6a4ce81027088ffffe274173a8a2f108f020b8fdb40",
+      "native/gs_wgpu/standalone/CMakeLists.txt": "5552166e761be6c311af003e2e45c47079dfee1d0ff216d931b4572fd20d4b8b",
+      "native/gs_wgpu/tests/aot_session.cpp": "812aec8813b8de269417a1fccefb85094ffa8577518b3cfeeeb451cb3ed70d3a",
+      "native/gs_wgpu/tests/readback_center.inc": "8291f906924e64a729c0d6e5d388d0607119d6bd7b82080d95faeea49c0bfce3",
+      "patches/pcsx2-gs-readback-center.toml": "df5781ccf1d82a5a63abb43b845650b4b89573608ecd7b6188ef75b8c0bbfb0b"
+    },
+    "preload_growth_halo_or_alpha_policy_adopted": false,
+    "GS_session_formats_retained": {
+      "Metal": 4,
+      "wgpu": 2
+    },
+    "machine_formats_retained": [
+      12,
+      13
+    ],
+    "default_backend_changed": false,
+    "new_GPU_wait_or_per_frame_readback": false,
+    "class_layout_or_shader_code_changed": false
+  },
+  "own_GPU_matrix": {
+    "result": {
+      "private_file": ".work/m6-target-growth/2026-11-18/point-readback-02/result.json",
+      "bytes": 15498,
+      "sha256": "c92cd66ab1ca84d1da4e57aef66a0e6f079444e7507c5eba0ab11645dad2f376"
+    },
+    "cases": 576,
+    "assertions_including_setup": 720,
+    "checks": 1685136,
+    "formats": [
+      "RGBA32 from RGBA8 physical texture",
+      "Z32 from raw f32 depth plane"
+    ],
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "native_dimensions": [
+      [
+        64,
+        64
+      ],
+      [
+        31,
+        27
+      ],
+      [
+        63,
+        61
+      ]
+    ],
+    "rectangles_per_dimension": 6,
+    "patterns_per_format": 2,
+    "oracle": "Scalar physical array at N*x+floor(N/2), N*y+floor(N/2); exact all channel/integer values and CPU-memory exterior sentinel. No tolerances or normalization.",
+    "depth_input": "Planar raw f32 followed by stencil u8; finite exactly representable level/65536 values, original conversion path.",
+    "baseline_different_pixels": 212308,
+    "candidate_different_pixels": 0,
+    "failed_comparisons": {
+      "baseline": 208,
+      "candidate": 0
+    },
+    "different_pixels_by_scale_and_format": {
+      "baseline": [
+        {
+          "scale": 1,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 1,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 2,
+          "format": "RGBA32",
+          "different_pixels": 26736
+        },
+        {
+          "scale": 2,
+          "format": "Z32",
+          "different_pixels": 26736
+        },
+        {
+          "scale": 3,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 3,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 4,
+          "format": "RGBA32",
+          "different_pixels": 26736
+        },
+        {
+          "scale": 4,
+          "format": "Z32",
+          "different_pixels": 26736
+        },
+        {
+          "scale": 5,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 5,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 6,
+          "format": "RGBA32",
+          "different_pixels": 25946
+        },
+        {
+          "scale": 6,
+          "format": "Z32",
+          "different_pixels": 25946
+        },
+        {
+          "scale": 7,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 7,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 8,
+          "format": "RGBA32",
+          "different_pixels": 26736
+        },
+        {
+          "scale": 8,
+          "format": "Z32",
+          "different_pixels": 26736
+        }
+      ],
+      "candidate": [
+        {
+          "scale": 1,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 1,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 2,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 2,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 3,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 3,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 4,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 4,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 5,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 5,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 6,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 6,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 7,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 7,
+          "format": "Z32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 8,
+          "format": "RGBA32",
+          "different_pixels": 0
+        },
+        {
+          "scale": 8,
+          "format": "Z32",
+          "different_pixels": 0
+        }
+      ]
+    },
+    "no_guest_CPU_window_or_physical_audio": true,
+    "other_formats_or_all_numeric_depth_values_accepted": false,
+    "baseline_input_integrity": "Verified at completion. Later legitimate builds update shared component-cache archives. Retained binaries/source/outputs and parent revision reproduce the baseline."
+  },
+  "integrated_Metal": {
+    "result": {
+      "private_file": ".work/m6-readback-center/2026-11-19/component-run-02/result.json",
+      "bytes": 158,
+      "sha256": "ffed4ae84c2e13bbbb2b2d59b64f78a942425ac85f3ddf839964f5d6cc2e5389"
+    },
+    "stdout": {
+      "private_file": ".work/m6-readback-center/2026-11-19/component-run-02/run.stdout",
+      "bytes": 896264,
+      "sha256": "bb35adfc39f34af87ecb6b967c1aa2cbada786232dd224771f619e1cfed2c790"
+    },
+    "exit": 0,
+    "recorded_direct_child_reaped": true,
+    "cases": 13486,
+    "checks": 1362343415,
+    "failures": 0,
+    "host_errors": 0,
+    "readback_comparisons": 576,
+    "legacy_state_and_target_checks_retained": true
+  },
+  "strict_Flush_gate": {
+    "result": {
+      "private_file": ".work/m6-readback-center/2026-11-19/component-run-strict-01/result.json",
+      "bytes": 158,
+      "sha256": "524fb948ee317ef9d3741d7c1e0b8c4f6a3df353bf36837ba541db92a1906a11"
+    },
+    "stdout": {
+      "private_file": ".work/m6-readback-center/2026-11-19/component-run-strict-01/run.stdout",
+      "bytes": 974460,
+      "sha256": "2e82af9d37adcacb95b0ecec51ea7ac1fe2d4590bf49b78bd30816bf29e4ea99"
+    },
+    "exit": 1,
+    "recorded_direct_child_reaped": true,
+    "cases": 14404,
+    "checks": 1366103543,
+    "failures": 80388,
+    "host_errors": 0,
+    "option": "--strict-flush-invariance",
+    "differing_line_list_cases": 54,
+    "differing_pixels": 80388,
+    "waived": false,
+    "growth_preload_fix_accepted": false
+  },
+  "protocol": {
+    "seed_frame": 3000,
+    "cut_frame": 3060,
+    "final_snapshot_frame": 3120,
+    "stop_frame": 3121,
+    "internal_scale": 2,
+    "capture_dimensions": [
+      1024,
+      896
+    ],
+    "frame_every": 1,
+    "execution": "Fresh owned headless processes, private cards, dummy SDL, explicit frame caps/90-second deadlines.",
+    "comparison": "All post-load image bytes, whole final state, EE cycles, complete PCM suffix at observed recording boundary; no crops, tolerance, skipped frames or alignment search.",
+    "physical_audio_window_or_performance_acceptance": false
+  },
+  "games_comparison": {
+    "private_file": ".work/m6-readback-center/2026-11-19/games-comparison.json",
+    "bytes": 9008,
+    "sha256": "8452cd2616df9040463b8eb3071568e640e9605785d01267e7606b5f23b34901"
+  },
+  "games": [
+    {
+      "game": "gow1",
+      "current_origin": {
+        "private_file": ".work/gs-wgpu/runners/gow1/926c9f3ad04c0bdd170ccb21eb9a84ecf5ce54f9dd1ac8d05056d66a090debe4/origin.json",
+        "bytes": 35687,
+        "sha256": "d44f2cb8fedcc2b95f4362d100c84a35ab25361a9ee4105019a4c2bcd788c3fa"
+      },
+      "runner_sha256": "a755cd7a7e9833d2c893039901f59ac97195c5c65413c5b07dcd60f0c49c346e",
+      "source_inputs_verified": 172,
+      "stage_files_verified": 86,
+      "seed": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/gow1/menu-load-01/final.state",
+        "bytes": 42105648,
+        "sha256": "19b492708d5a99766cd7375cac87f01528dcfc4cd1a595c3afb499abbe384865"
+      },
+      "seed_GS": {
+        "format": 2,
+        "bytes": 4195197,
+        "saved_frame": 3000
+      },
+      "cut": {
+        "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/first-01/cut.state",
+        "bytes": 45775201,
+        "sha256": "5f0ac7fad7fbe789ad5418ec4bd89f9707247bdd5e5fe84a275092b1ca834e1f"
+      },
+      "cut_GS": {
+        "format": 4,
+        "bytes": 7864336,
+        "saved_frame": 3060,
+        "primitive": {
+          "vertices": 2,
+          "head": 0,
+          "next": 2,
+          "xy_tail": 10299,
+          "flags": 0,
+          "bytes": 172
+        },
+        "targets": 5,
+        "recent_transfers": 0
+      },
+      "entire_final_state": {
+        "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/continuous-01/final.state",
+        "bytes": 46010827,
+        "sha256": "5e6e5dfc5244cb521be1eeecfff61f24f3ab64205f1bb4d93bff238d865fca4d"
+      },
+      "entire_final_state_equal": true,
+      "final_EE_cycles": 15355679762,
+      "final_EE_cycles_equal": true,
+      "first_segment_images_equal": 61,
+      "postload_images_equal": 61,
+      "first_postload_image_equal": true,
+      "cross_C56_continuous_images_equal": 121,
+      "cross_C56_continuous_complete_PCM_equal": true,
+      "cross_C56_entire_snapshot_equality_claimed": false,
+      "PCM": {
+        "format": "48kHz stereo s16 before SDL",
+        "observed_stereo_frames_at_cut": 48064,
+        "continuous_frames": 96928,
+        "resumed_frames": 48864,
+        "complete_prefix_equal": true,
+        "complete_resumed_suffix_equal": true,
+        "continuous_WAV": {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/continuous-01/audio.wav",
+          "bytes": 387756,
+          "sha256": "8bd90267a128f948d7cf25266824c691ff5e7f5e3bc7e2ba5fe9a127d0389a6d"
+        },
+        "resumed_WAV": {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/resumed-01/audio.wav",
+          "bytes": 195500,
+          "sha256": "f8983fa81206f1b38d174dd109ae9daf5aa0e6f89399e7b55a10f551eb3c77b7"
+        }
+      },
+      "observer": {
+        "result": {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/observer/result.json",
+          "bytes": 7254,
+          "sha256": "379d8312908b045eaebb8f5ee7f7b2629a14967cc11565254e7a0f8108620268"
+        },
+        "all_checkpoint_WAV_card_and_61_images_equal": true
+      },
+      "input_control": {
+        "changed_images": 28,
+        "first_changed_frame": 3094,
+        "snapshot_and_PCM_changed": true
+      },
+      "runs": [
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/continuous-01/result.json",
+          "bytes": 13172,
+          "sha256": "b7147668fcbe0d63c0426c6016382c5fe16964b53bf77fa83ea9e582219aaed1"
+        },
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/first-01/result.json",
+          "bytes": 7705,
+          "sha256": "02b8c92b5b1b5d5a2d1e8f21cdeffc0db6b3a2ac03a2db448ed14f3a3575984f"
+        },
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/resumed-01/result.json",
+          "bytes": 7715,
+          "sha256": "d45cf08c822d122ba4177c7ad9583ca4d4b7a435c2706014cb076948d057c4eb"
+        },
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/observed-first-01/result.json",
+          "bytes": 7685,
+          "sha256": "de1fbd98c1baf552c274975b82242bc79760ba9c00827e6200e5e5ffef0330b0"
+        },
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/input-control-01/result.json",
+          "bytes": 7723,
+          "sha256": "4869434d476fe9f37e44269ca674beeadf539d4da80f4f813a5f26039d57b8d9"
+        }
+      ]
+    },
+    {
+      "game": "gow2",
+      "current_origin": {
+        "private_file": ".work/gs-wgpu/runners/gow2/a2bdb6656b7a3bc19292ae41973afcc7926db64b2e9775577788f188a1e82022/origin.json",
+        "bytes": 35687,
+        "sha256": "b492231065128951ca87b544e3d098ecb78b44d9cbab39afa510b6947f758619"
+      },
+      "runner_sha256": "e09d93aace9bc0047bd3448e83ec4b7134787414923338d706e5fd47cfe3049f",
+      "source_inputs_verified": 172,
+      "stage_files_verified": 86,
+      "seed": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/gow2/menu-load-01/final.state",
+        "bytes": 42105602,
+        "sha256": "fb643eee1aa095374f6ebf0e415c6358e332ebc53cc8d88b5fc76d6afabe4767"
+      },
+      "seed_GS": {
+        "format": 2,
+        "bytes": 4195277,
+        "saved_frame": 3000
+      },
+      "cut": {
+        "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/first-01/cut.state",
+        "bytes": 45897475,
+        "sha256": "83439f5d623e211bd2000a25989b7e861b3b7f171c8711b7f6955cbfa95b9d51"
+      },
+      "cut_GS": {
+        "format": 4,
+        "bytes": 7986460,
+        "saved_frame": 3060,
+        "primitive": {
+          "vertices": 2,
+          "head": 0,
+          "next": 2,
+          "xy_tail": 5873,
+          "flags": 0,
+          "bytes": 172
+        },
+        "targets": 4,
+        "recent_transfers": 0
+      },
+      "entire_final_state": {
+        "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/continuous-01/final.state",
+        "bytes": 45808450,
+        "sha256": "a5ea1cfbf33b11c9c01e85a95b35b28417bf0c8f2610322f098f20d68fde8609"
+      },
+      "entire_final_state_equal": true,
+      "final_EE_cycles": 15355679763,
+      "final_EE_cycles_equal": true,
+      "first_segment_images_equal": 61,
+      "postload_images_equal": 61,
+      "first_postload_image_equal": true,
+      "cross_C56_continuous_images_equal": 121,
+      "cross_C56_continuous_complete_PCM_equal": true,
+      "cross_C56_entire_snapshot_equality_claimed": false,
+      "PCM": {
+        "format": "48kHz stereo s16 before SDL",
+        "observed_stereo_frames_at_cut": 48064,
+        "continuous_frames": 96928,
+        "resumed_frames": 48864,
+        "complete_prefix_equal": true,
+        "complete_resumed_suffix_equal": true,
+        "continuous_WAV": {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/continuous-01/audio.wav",
+          "bytes": 387756,
+          "sha256": "5e2d50c6ece2e2a2cb33b949860c05e0ad11fe5e984c90f38fdf95417af1d213"
+        },
+        "resumed_WAV": {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/resumed-01/audio.wav",
+          "bytes": 195500,
+          "sha256": "7bc25a8abc77f6bfc2657b43f00d5dae5a8729e8dbc14a670498800e53984223"
+        }
+      },
+      "observer": {
+        "result": {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/observer/result.json",
+          "bytes": 7254,
+          "sha256": "028beee5085d1edc82e98a841613c960f2ec190059c37aaa7c75f9ce6ff97bf2"
+        },
+        "all_checkpoint_WAV_card_and_61_images_equal": true
+      },
+      "input_control": {
+        "changed_images": 29,
+        "first_changed_frame": 3093,
+        "snapshot_and_PCM_changed": true
+      },
+      "runs": [
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/continuous-01/result.json",
+          "bytes": 13173,
+          "sha256": "ecfcaba6dada4363fe6e4e9b7ba069ae7a895f2a9819d572ba58a4a29d32132e"
+        },
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/first-01/result.json",
+          "bytes": 7706,
+          "sha256": "f4625c0523c6ff8c15cbd8ff576b7f4efd39ef6d86daf12099abb90b587130cb"
+        },
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/resumed-01/result.json",
+          "bytes": 7715,
+          "sha256": "42c9a8c17dd04f04ff4ffe2c6a5bf8da3283dafe3f7f2c893ee9bcaf06d287d0"
+        },
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/observed-first-01/result.json",
+          "bytes": 7685,
+          "sha256": "395f6748c7daaefc8c49851955037d0dde9b74ea5f92dcd152a6a3a5e473a2df"
+        },
+        {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/input-control-01/result.json",
+          "bytes": 7723,
+          "sha256": "b956a4981324f379f9adc7589c828815c946a9af186fd4fc3083a1976af4c2a5"
+        }
+      ]
+    }
+  ],
+  "cross_C57_state_comparison": {
+    "result": {
+      "private_file": ".work/m6-readback-center/2026-11-19/c57-state-comparison.json",
+      "bytes": 2116,
+      "sha256": "11bb2b2c7157398c01349ef7a2bde1418c82a12254cbe3768f719ee848f3e596"
+    },
+    "games": [
+      {
+        "game": "gow1",
+        "previous_final_snapshot": {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/continuous-01/final.state",
+          "bytes": 46010827,
+          "sha256": "5cda64d0983f007f7edf11c4749cd674bc450b0ccbbe2704be79044964fc90d8"
+        },
+        "current_final_snapshot": {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow1/continuous-01/final.state",
+          "bytes": 46010827,
+          "sha256": "5e6e5dfc5244cb521be1eeecfff61f24f3ab64205f1bb4d93bff238d865fca4d"
+        },
+        "continuous_images_equal": 121,
+        "complete_PCM_equal": true,
+        "whole_snapshot_equal": false,
+        "whole_different_bytes": 714672,
+        "outside_tagged_native_GS_equal": true,
+        "GS_header_and_non_VRAM_frontend_equal": true,
+        "GS_history_primitive_and_physical_targets_equal": true,
+        "native_VRAM_different_bytes": 714664,
+        "GS_checksum_different_bytes": 8
+      },
+      {
+        "game": "gow2",
+        "previous_final_snapshot": {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/continuous-01/final.state",
+          "bytes": 45808450,
+          "sha256": "7e4855835300b8f919d48a2acc51d7e8028a0b783ee242c44e84a1a4d41adf10"
+        },
+        "current_final_snapshot": {
+          "private_file": ".work/m6-readback-center/2026-11-19/games/gow2/continuous-01/final.state",
+          "bytes": 45808450,
+          "sha256": "a5ea1cfbf33b11c9c01e85a95b35b28417bf0c8f2610322f098f20d68fde8609"
+        },
+        "continuous_images_equal": 121,
+        "complete_PCM_equal": true,
+        "whole_snapshot_equal": false,
+        "whole_different_bytes": 659577,
+        "outside_tagged_native_GS_equal": true,
+        "GS_header_and_non_VRAM_frontend_equal": true,
+        "GS_history_primitive_and_physical_targets_equal": true,
+        "native_VRAM_different_bytes": 659569,
+        "GS_checksum_different_bytes": 8
+      }
+    ],
+    "interpretation": "The point-selection correction changes native VRAM reconstructed during readback and its GS checksum. Full snapshot differences are retained; all other serialized machine bytes, physical GS targets/history/cursors and measured images/PCM remain exact. This is not independent-console fidelity acceptance."
+  },
+  "wgpu_regression": {
+    "AOT_session": {
+      "result": {
+        "private_file": ".work/m6-readback-center/2026-11-19/component-run-wgpu-aot-01/result.json",
+        "bytes": 154,
+        "sha256": "84067ed609bab1e2741b047fc53b020298a473feb74206edfe3d63b0c090917a"
+      },
+      "stdout": {
+        "private_file": ".work/m6-readback-center/2026-11-19/component-run-wgpu-aot-01/run.stdout",
+        "bytes": 461414,
+        "sha256": "67592c74e0c9f513f9a10e84a3d76cbe70344a35b7d2346fc5023171e0bdfb44"
+      },
+      "exit": 0,
+      "recorded_direct_child_reaped": true,
+      "cases": 8490,
+      "checks": 871375320,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "device": {
+      "result": {
+        "private_file": ".work/m6-readback-center/2026-11-19/component-run-wgpu-device-01/result.json",
+        "bytes": 155,
+        "sha256": "55fc37c21c3a01e24a298c4ed7428f809662fe8ea30db5be9793961b7578af3f"
+      },
+      "stdout": {
+        "private_file": ".work/m6-readback-center/2026-11-19/component-run-wgpu-device-01/run.stdout",
+        "bytes": 1389155,
+        "sha256": "4f2ae01b3dd7fa0eb70a0d6727924a2bd9f92895ec93005ab3be5fcb1d495279"
+      },
+      "exit": 0,
+      "recorded_direct_child_reaped": true,
+      "checks": 33223222,
+      "failures": 0,
+      "RenderHW_draws": 8867,
+      "feedback_copies": 226,
+      "pipelines": 145
+    },
+    "experimental_status_retained": true
+  },
+  "CLI_own_program": {
+    "result": {
+      "private_file": ".work/m6-readback-center/2026-11-19/cli-native-web-01/result.json",
+      "bytes": 159,
+      "sha256": "956ff397704ef020eb5061b87a518aae93560b910aa9d4bf2e554649f56169a6"
+    },
+    "stdout": {
+      "private_file": ".work/m6-readback-center/2026-11-19/cli-native-web-01/run.stdout",
+      "bytes": 2255,
+      "sha256": "71daf0685d701bfedcf68e5aca1c019d6fc3dfa7cd62876d7c4c29c165a78aec"
+    },
+    "exit": 0,
+    "recorded_direct_child_reaped": true,
+    "report": {
+      "private_file": ".work/gs-native-smoke/1795059112334368000/result.json",
+      "bytes": 2145,
+      "sha256": "7ebdcf64b83173d8f8e946abc2266afca0f7d317718c281b31dbfe992250a625"
+    },
+    "origin": {
+      "private_file": ".work/gs-native-smoke/1795059112334368000/Project d'Ação/.work/ps2recomp/native-gs/artifacts/1e7c99230dc655e7f21b31ecdd9d45703f3b41e5f3b5b8cd233513b4f260451d/origin.json",
+      "bytes": 35788,
+      "sha256": "1e7c99230dc655e7f21b31ecdd9d45703f3b41e5f3b5b8cd233513b4f260451d"
+    },
+    "GS_format": 4,
+    "machine_format": 12,
+    "spu2": "web-recomp",
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "negative_controls": [
+      "changed-shader",
+      "changed-origin",
+      "changed-runner",
+      "changed-elf",
+      "changed-transitive-library",
+      "changed-library-notice",
+      "linked-shader",
+      "linked-disc-directory",
+      "unlisted-library",
+      "wrong-backend",
+      "wrong-spu2",
+      "wrong-game",
+      "escaped-elf",
+      "escaped-save",
+      "unbounded-headless",
+      "stale-aot-rebuild"
+    ],
+    "ordinary_receipt_runner_card_preserved": true,
+    "developer_library_cache_denial_and_failed_rebuild_controls_pass": true,
+    "interactive_or_game_acceptance": false
+  },
+  "normal_checks": {
+    "result": {
+      "private_file": ".work/m6-readback-center/2026-11-19/normal-checks-01/result.json",
+      "bytes": 159,
+      "sha256": "2070f6ec480f30ff638a2658f59abd216a17debeda788dc68c1c45d7b4ac8e51"
+    },
+    "stdout": {
+      "private_file": ".work/m6-readback-center/2026-11-19/normal-checks-01/run.stdout",
+      "bytes": 3890,
+      "sha256": "32edecb69f72061157cbd730f28c1e0af2b2360871101aeda84bc77b50c98f2a"
+    },
+    "exit": 0,
+    "recorded_direct_child_reaped": true,
+    "Rust_tests": 39,
+    "Python_tests": 76,
+    "fmt_clippy_build": true
+  },
+  "review": {
+    "source": "Independent read-only review found no new confirmed P1/P2 in the restricted C58. No reviewer test reruns.",
+    "final_evidence_review": "Completed independent read-only review: 66 referenced files/hashes and reported gates checked; no confirmed P1/P2 or material factual error. Within-C58 equality and cross-C57 VRAM/checksum differences verified. No test reruns or general-fidelity certification.",
+    "scope": "Other formats/fractional scales unvalidated; applies to point Read generally, growth remains open."
+  },
+  "rejected_private_growth_work": {
+    "adopted": false,
+    "purpose": "Causal experiments led to isolating deterministic point readback; unsafe preload/halo changes remain outside product.",
+    "records": [
+      {
+        "private_file": ".work/m6-target-growth/2026-11-18/renderer-linear-01/result.json",
+        "bytes": 16998,
+        "sha256": "a895473340a65587e7e54b10afaf88b2f5985a6e04cd51c240e2181f963defc4"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-18/footprint-01/result.json",
+        "bytes": 22242,
+        "sha256": "550b4d89c6bec93029369b5fad28d4a191b09d012dcaa719077a36c252529da4"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-18/boundary-footprint-01/result.json",
+        "bytes": 41649,
+        "sha256": "06618dfba180d84f3e9db065f3e9667b079aa655ea81d6c770a0cd617d140ac6"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-18/footprint-power2-01/result.json",
+        "bytes": 22265,
+        "sha256": "bcb8ec59e7e668010abbe9618442be751b31d337f5f7cf6c824f27a3fcbc91c9"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-18/boundary-power2-01/result.json",
+        "bytes": 41677,
+        "sha256": "96bad9d36a88aaaf50c44946f4f03bf626a8d89fe8ca7dd18f70eedb7bee9921"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-18/authority-center-02/result.json",
+        "bytes": 22402,
+        "sha256": "70e78c7ff6ecd1e8357d6dffd74ac56c4d2360f053629e9ac1d441ae74325cab"
+      },
+      {
+        "private_file": ".work/m6-target-growth/2026-11-18/boundary-authority-01/result.json",
+        "bytes": 41815,
+        "sha256": "1e56e504dea335695d28ca2c059727e6e0cedfff0feb693ecca5c457c9d326e9"
+      }
+    ],
+    "confirmed_review_findings": [
+      "Deferred new preload can overwrite newer GPU alias copies; source mask must follow actual channels.",
+      "A read halo cannot authorize whole-target alpha representation changes.",
+      "Early Target::Update must preserve cannot_scale policy and metadata semantics."
+    ],
+    "remaining_boundary_control": "Latest private combined candidate still differs in 56 pixels in each measured 2x/4x case; no general fix accepted.",
+    "power_of_two_staging": "Did not resolve the boundary control; not adopted."
+  },
+  "attempts_retained": {
+    "point-readback-01": "Invalid depth fixture packing (interleaved instead of planar), not accepted as a depth runtime result. Color candidate passed.",
+    "point-readback-02": "Corrected only fixture depth plane packing; same point algorithm. Actual paired RGBA32/Z32 matrix retained.",
+    "component-run-01": "Relative executable failed before launch in isolated cwd; corrected absolute path in02. No GPU case started.",
+    "first_supervisor_fmt": "Stopped before launch because private parent directory did not exist; then prepared parent.",
+    "private_growth_preflights": "Own source-anchor/script-generation failures stopped before scene; retained scratch is not a passing runtime check."
+  },
+  "worker_sources": [
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-readback-center-docs-20261119.py",
+      "bytes": 10293,
+      "sha256": "95c93b1cc65bc6dbb1f7bd24262bd701dca720f5d25df1666cdd95ae4958abec"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-readback-center-evidence-20261119.py",
+      "bytes": 15774,
+      "sha256": "9cd7d3aa9d833aff646839d0b7251e20135d60f178660403fe0e03962d54e311"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-readback-center-game-observer-20261119.py",
+      "bytes": 4632,
+      "sha256": "b4d2345dfa01ce5ee9e47659f1ada9b6251c96908b0e40a815d4cb77b32419ec"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-readback-center-game-roundtrip-20261119.py",
+      "bytes": 5189,
+      "sha256": "5bd8230185ab2ffedf7a9263d7d4ffa65ea901181722589d05046b8835b36d04"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-readback-center-games-compare-20261119.py",
+      "bytes": 6180,
+      "sha256": "24d182f25ee244608e4e70a97875e3ba192af6877c54bb85268acadf07a8aa00"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-readback-center-implement-20261119.py",
+      "bytes": 7054,
+      "sha256": "d914f04c82786664a38007bbb71765f53ca4145c0ced6ee50d9aa19385c2e247"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-readback-center-run-20261119.py",
+      "bytes": 1632,
+      "sha256": "1fecfb4a1e5f82fb8a78635ff7ecbe9fa2808c4f6f7c692808df4a3d7f82ddca"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-target-point-readback-main-02-20261119.cpp",
+      "bytes": 3271,
+      "sha256": "f1809212b6e369598a15c22467d830b08bd9ecaa945f00eba3703b70fb82c154"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-target-point-readback-main-20261119.cpp",
+      "bytes": 3256,
+      "sha256": "b59e3a5d0312a886f3a8232f9fc4f4eb91f0cb1692d2a6ce6813e813bf2060e4"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-target-point-readback-prepare-20261119.py",
+      "bytes": 1828,
+      "sha256": "833e4d3cddbf747eceba4347f4f694bb08fb433c2232bd1f6dd9d4ad04f412e6"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-target-point-readback-run-02-20261119.py",
+      "bytes": 12195,
+      "sha256": "80b0ae901e8846e216763e1ce2826157b90f857ef0841fb85537d3dbfd714cf5"
+    },
+    {
+      "private_file": ".work/m6-readback-center/2026-11-19/worker-sources/ps2-target-point-readback-run-20261119.py",
+      "bytes": 11925,
+      "sha256": "d03006f23f81197e2eb05b46d82caa9b12ad6d8936b96b415e7ca6c8acb2c68a"
+    }
+  ],
+  "direct_child_teardown": {
+    "audit": {
+      "private_file": ".work/m6-readback-center/2026-11-19/process-audit.json",
+      "bytes": 6686,
+      "sha256": "12b0a93446f2110ccd44c5fda28bf131ffd3ffb6db470a9d200f717de158153b"
+    },
+    "records": 30,
+    "all_recorded_direct_children_reaped": true,
+    "absence_of_detached_descendants_claimed": false
+  },
+  "normal_cards_preserved": true,
+  "package": "C56 remains last qualified package; C58 has not been packaged or Developer-ID signed/notarized.",
+  "open_gates": [
+    "General target growth/alias/alpha/filtering correctness and original Flush invariance",
+    "Other readback formats/fractional scales and broader scene/campaign fidelity",
+    "Independent EE/FPU/RAM/physics/collision/AI/timing/AV sync acceptance",
+    "Interactive current GS/Metal both games with real audio/window transitions",
+    "Sustained final 1x/2x/3x/4x and 4K profiles",
+    "Default adoption and retirement of superseded components after acceptance",
+    "Actual Linux/Vulkan and Windows/D3D12 builders and runs",
+    "Paid Apple Developer identity unavailable; physical replacement controller absent"
+  ]
+}

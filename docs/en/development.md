@@ -242,12 +242,13 @@ separate acceptance.
 [State and limits](rendering.md#physical-gsmetal-target-state).
 
 The component prepares a complete active tree addressed by its recipes, with
-three adaptations: RTA clear in `GSRendererHW.cpp`, history transport in
-`GSTextureCache.h` and vertex/cursor access in `GSState.h`. All other files retain their hashes. Sources, relative
+four adaptations: RTA clear in `GSRendererHW.cpp`, history transport in
+`GSTextureCache.h`, vertex/cursor access in `GSState.h` and readback centers in
+`GSTextureCache.cpp`. All other files retain their hashes. Sources, relative
 includes, PCH and consumers use the same tree, avoiding inconsistent class
 declarations. Its complete inventory is checked before/after build. A changed
 header, extra file or link is refused; inconsistent caches are not silently
-repaired. Receipts distinguish all three adaptations from the 2,934 intact originals.
+repaired. Receipts distinguish all four adaptations from the 2,934 intact originals.
 In the Metal fixture, `--strict-flush-invariance` compares saving against
 uninterrupted execution; original-core differences return nonzero even when
 GS4 transport passes. The fixture accepts `--strict-upscaled-rta-history` to expose known

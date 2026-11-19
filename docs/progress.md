@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 18/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 19/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
@@ -15,6 +15,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Identidade de boot C55 | Nome ELF/argv[0] original preservado por origem; contrato legado e controles de caminho. Programa MIPS e artefatos corrigidos dos dois jogos conferidos no ZIP. [Contrato](evidence/native-gs-boot-identity.json) · [Pacote](evidence/macos-native-gs-update.json) |
 | Build GS/Metal C47 | Rust/CMake importa AOT coerente dos dois jogos; 8.490 casos próprios/871.375.320 verificações sem falhas em 1×/2×/4×. Load real e dez capturas 1024×896 por jogo, com teardown explícito e cards preservados; foco/FPS/áudio e adoção pendentes. [Escopo](evidence/gs-metal-build.json) |
 | Estado físico GS/Metal C56 | GS3 conserva cor/Z/stencil, cache e GIF; 8.893 casos próprios sem falhas. GoW I/II em 2×: 61/61 imagens pós-load, estado final inteiro, ciclos e PCM iguais à execução contínua. Capacidade acima de 16 MiB conferida; entrelaçamento, campanhas, escuta/FPS e timing independente abertos. [Escopo](evidence/gs-metal-target-state.json) |
+| Readback pontual C58 | Fase física explícita no passe original; 576 comparações RGBA32/Z32 em 1×–8× com exterior preservado. Gate GS/Metal e replays 2× dos dois jogos conferidos; Flush geral, formatos restantes e aceite interativo abertos. [Escopo](evidence/gs-readback-center.json) |
 | Primitivas pendentes C57 | GS4 conserva vértices, cursores e ring XY. Transporte em 918 casos e sequência de 100 mil vértices descartados conferidos; ambos os GoWs preservam 61/61 imagens pós-load, estado e PCM em 2×. Gate estrito de Flush original reprovado em 54 casos; aceite M6 aberto. [Escopo](evidence/gs-primitive-state.json) |
 | Seleção SPU2 C54 | Build Rust/CMake opt-in, cache/receipt/log, v12/v13 e receipt histórico. Replays GS2 registraram diferença no primeiro frame; C56 a resolve nos dois intervalos medidos, com estado final inteiro e PCM iguais. Pacote local conferido; escuta, AV sync e adoção padrão abertos. [Build](evidence/spu2-build-selection.json) · [Estado e limites](evidence/spu2-game-state-roundtrip.json) |
 | Finalização PCM C53 | 64 contagens próprias iguais ao PCM original: todos os resíduos de 32, WAV, idempotência e drenagem do transporte existente. Clocks/DSP preservados; escuta, AV sync e adoção ainda pendentes. [Escopo](evidence/spu2-producer-eof.json) |
@@ -52,7 +53,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Coordenadas AA1 C40 | 6.920 casos próprios em 2×; RGBA estrito, visibilidade e seed Z. Controle no mesmo binário: 540 diferenças antes, zero com a adaptação e 540 na reversão; apenas a conversão de coordenadas muda |
 | Cenas GS/wgpu | 30 amostras GoW I e 27 GoW II em 2×, com comandos GS coincidentes. C40 reduz o delta máximo de GoW I de 35 para 2; GoW II mantém as 27 capturas e delta máximo 3. Diferenças residuais, FPS/áudio e cobertura ampliada permanecem abertos |
 | Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos |
-| Build GS + wgpu | Rust verifica 2.934 originais intactos e uma árvore ativa coerente com duas adaptações. Fontes/includes/PCH conferidos antes/depois do build; exporta targets para o runner C42 |
+| Build GS + wgpu | Rust verifica 2.934 originais intactos e uma árvore ativa coerente com quatro adaptações. Fontes/includes/PCH conferidos antes/depois do build; exporta targets para o runner C42 |
 | Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas; C34 trata o bilinear de targets elegíveis. >1× permanece experimental, com identidade POINT/STQ, efeitos e FPS sustentado abertos |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Referência sem janela | Core original PCSX2 2.8.2, frontend privado e 1.338 fontes/headers usados conferidos. Ambos os modos EE reproduzem os 896 bytes congelados; replay GoW I de 300 frames repete dez capturas, com oito diferenças no controle de input neutro. Referência x86_64/Rosetta; sem equivalência AOT, aceite de timing ou desempenho. [Escopo](evidence/pcsx2-headless-reference.json) |

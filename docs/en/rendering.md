@@ -146,6 +146,28 @@ fails in 54 own line-list cases. Both GoW replays preserve images/state/PCM
 at 2×; this does not close general fidelity or timing.
 [Data, controls and limits](../evidence/gs-primitive-state.json).
 
+## Point readback and texel centers
+
+C58 makes the sample used to reconstruct native VRAM from an upscaled target
+explicit. Logical pixel center `x` maps to `N × (x + ½)`; the selected
+physical texel is `N × x + floor(N/2)`. At even scales that coordinate falls
+between two texel centers. Interpolation error can then change the selection
+with the download rectangle size, even for the same texture.
+
+The existing point pass receives a half-physical-texel offset at those scales.
+Odd scales already reach the center; fractional scales retain prior behavior.
+The adjustment depends on scale and physical target dimensions and retains
+state formats.
+
+The fixture writes own RGBA8 and f32 depth patterns, exercises the original
+RGBA32/Z32 readbacks, and checks the selected phase and pixels outside the
+rectangle at 1×–8×. Both-game 2× replays retain all 61 post-load images,
+final state and PCM against uninterrupted execution of the same build.
+Reconstructed VRAM can change where an older read selected another phase;
+retaining state formats does not imply cross-version byte equality. Other formats, broader fidelity and sustained performance
+retain separate acceptance criteria.
+[C58 contract, data and limits](../evidence/gs-readback-center.json).
+
 ## RTA clear alpha in the experimental GS
 
 RTA targets store alpha normalized by 128 in UNORM8. C43 makes clears use

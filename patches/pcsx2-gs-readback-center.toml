@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# C58: make native point readback sample a physical texel center.
+# No preload, cache-authority, alpha, raster or guest-code policy changes.
+[[files]]
+path = "pcsx2/GS/Renderers/HW/GSTextureCache.cpp"
+before_sha256 = "fa26f1dd795d6f009d529da581a1a07c02035bad26f10c5cabe357a88734b97d"
+after_sha256 = "4552aa50de681d9c9fc3c439cc956daa83da8f9871fa68a1fea62ed3de794381"
+
+[[files.edits]]
+before = '''
+const GSVector4 src(GSVector4(r) * GSVector4(t->m_scale) / GSVector4(t->m_texture->GetSize()).xyxy());
+'''
+after = '''
+GSVector4 src(GSVector4(r) * GSVector4(t->m_scale) / GSVector4(t->m_texture->GetSize()).xyxy());
+	// An even integer scale places the native pixel center on a physical
+	// texel boundary. Select that texel's center explicitly, so point readback
+	// does not depend on interpolation error or the download rectangle size.
+	if (t->m_scale >= 2.0f && std::fmod(t->m_scale, 2.0f) == 0.0f)
+		src += GSVector4(0.5f) / GSVector4(t->m_texture->GetSize()).xyxy();
+'''
