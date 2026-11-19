@@ -103,33 +103,33 @@ and performance acceptance.
 
 ## Current qualification
 
-The candidate from clean-`main` commit `b4893ec` contains C59 and GS4/C57/C58,
-with pinned sources/shaders, inventory and ad hoc signature verified outside
-the checkout. Its consumer uses already-installed tools/dependencies without
-invoking the Rust compiler or Cargo or downloading another tool version.
+The candidate from clean-`main` commit `f58a7b4` contains C60 and GS4/C57/C58,
+with pinned sources/shaders, an inventory and ad hoc signing checked outside
+the checkout. The consumer uses exact copies of installed tools and prepared
+dependencies, without invoking the Rust compiler or Cargo or installing another tool version.
 
-The C58→C59 update retains cards, extra configuration, normal receipts, AOT
-and previous GS artifacts. Preflight rejects both altered staged and installed
-payloads before copying. The new CLI runs old executables; `build-gs` adopts
-the new runtime while reusing AOT. Overlaying the package alone does not
-rebuild existing executables.
+The C59→C60 same-path update preserves cards, extra configuration, normal
+receipts, AOT and previous GS artifacts. Preflight refuses altered staged or
+installed payloads before copying. The new CLI runs both old game executables;
+explicit `build-gs` adopts C60 while reusing their AOT. Overlay alone does not
+recompile existing executables.
 
-The synthetic MIPS program checks six console-derived VIF cases: eight differing
-words with C58 and zero with C59. GoW I/II retain twenty captures, whole WAV
-and cycles in 3,001-frame replays at 2×. Cross-revision raw states remain
-unequal, without normalization. In the same C59 runner, restore retains all
-61 post-load images, whole final state, cycles and PCM per game, including
-the first frame. The PCM boundary is observed; changed input changes images,
-state and audio. [C59 package and update](../evidence/macos-c59-update.json).
+The own DMA-condition program has six published condition observations and
+eight separate branch/delay contracts: six differing words in C59 and zero
+in C60, with all 352 bytes compared. Both GoWs retain ten sampled images,
+complete WAV and cycles in 3,001-frame 2× replays. Cross-update raw states
+differ by eleven Thread-padding bytes per game; all other bytes match,
+without normalization. In the same C60 runner, restore retains 61 post-load
+images, entire final state, cycles and PCM, including the first frame.
+The PCM boundary is observed, and changed input changes images/state/audio.
+[Artifact, protocol and limits](../evidence/macos-c60-update.json).
 
-Builds deny network/checkout reads; runners also deny Homebrew/GS-cache reads
-and use their own resources and eight dylibs. Acceptance is finite, on this
-prepared Mac, without windows, listening, AV sync or FPS. A completed manual
-overlay does not establish atomicity, interruption recovery or an updater.
-
-Earlier GS3→GS4 reading and graphical/PCM controls keep separate evidence.
-[GS4](../evidence/macos-gs4-package.json) ·
-[GS3→GS4 migration](../evidence/macos-gs4-update.json).
+Builds deny network/checkout reads; runs also deny Homebrew/GS-cache reads
+and use their own resources and eight dylibs. Qualification is finite on the
+same prepared Mac, without window, listening, AV-sync or focused-FPS acceptance.
+A completed manual overlay does not prove atomicity, interruption recovery
+or automatic updating. Earlier GS3/GS4 compatibility keeps its own
+[qualification](../evidence/macos-gs4-package.json).
 
 ## GS/Metal libraries
 

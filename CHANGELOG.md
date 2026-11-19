@@ -12,9 +12,10 @@
   componentes indeterminadas e sensibilidade à partição DMA. Expectativas
   e diagnóstico estrito mantidos; nenhuma candidata de runtime adotada.
 
-- **Pacote macOS C59:** atualização manual preserva cards/AOT/artefatos e
-  recusa payloads adulterados antes da cópia. Novos GS reutilizam AOT;
-  observações VIF e retomadas dos dois GoWs conferidas no consumidor.
+- **Pacote macOS C60:** atualização manual no mesmo caminho preserva
+  cards/AOT/artefatos antigos e recusa payloads adulterados. Novos GS reutilizam
+  AOT e passam no programa de condição DMA; ambos os jogos conservam estado/PCM
+  completos e 61 imagens pós-load em 2×. Ad hoc; sem aceite de release confiável.
 
 - **Interrupções VIF (C59):** com ERR.MII=0, MARK(I) sinaliza INT sem parar.
   O comando ativa MRK e a escrita EE limpa a detecção; VPS distingue comando

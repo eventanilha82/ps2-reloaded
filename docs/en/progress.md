@@ -9,7 +9,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 |---|---|
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
-| M7 | C59/GS4 package and manual update qualified on the same prepared Mac: AOT/cards/artifacts preserved; six VIF cases and both GoW restores checked. Ad hoc; Apple trust, clean machines and Linux/Windows remain open. [Scope](../evidence/macos-c59-update.json) |
+| M7 | C60/GS4 package and manual update qualified on the same prepared Mac: AOT/cards/old artifacts preserved, DMA condition and both GoW restores checked. Ad hoc; Apple trust, clean machines and Linux/Windows remain open. [Scope](../evidence/macos-c60-update.json) |
 | M6 | GS/Metal prioritized on macOS; target selection and experimental Rust/CMake build. Opt-in CLI qualified; adoption, transitions and both-game acceptance pending; GS/wgpu experimental |
 | GPU pixel investigation — before C56 | Private color-target counterfactual restores both GoWs' first 2× frame and 96 own histories at 1×/2×/4×; subpixel control breaks equality again. Private proof before the C56 integration below; wider coverage retains separate acceptance. [Scope](../evidence/gs-target-pixels.json) |
 | C55 boot identity | Original ELF filename/argv[0] bound to origin; legacy contract and path controls. Own MIPS and corrected both-game artifacts checked in the ZIP. [Contract](../evidence/native-gs-boot-identity.json) · [Package](../evidence/macos-native-gs-update.json) |

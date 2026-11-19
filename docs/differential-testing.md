@@ -721,7 +721,7 @@ PCM/WAV não nulo coincidem por jogo. Os estados brutos diferem em onze bytes
 por título, restritos ao padding nativo já existente de Thread; os demais
 bytes coincidem. Arquivos/hashes desiguais são preservados sem normalização.
 Isso verifica integração finita, sem aceite de timing PS2 independente,
-escuta, janela ou FPS com foco. O ZIP consumidor qualificado ainda é C59.
+escuta, janela ou FPS com foco. O pacote consumidor C60 tem [qualificação própria](evidence/macos-c60-update.json).
 
 [Fontes e dados fixados](../tests/fixtures/cpcond-reference.json) ·
 [Evidência e limites](evidence/dma-condition.json).

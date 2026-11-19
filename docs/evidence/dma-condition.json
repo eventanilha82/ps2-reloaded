@@ -217,7 +217,7 @@
     "No independent DMA scheduling or timing acceptance",
     "No new focused FPS, window-transition or physical-audio acceptance",
     "Specific in-game impact and whole-state PS2 equivalence not established",
-    "M5/M6/M7 remain open; latest consumer ZIP remains qualified C59, not C60",
+    "Runtime checks alone do not qualify distribution; C60 consumer/package has separate evidence in docs/evidence/macos-c60-update.json. M5/M6/M7 remain open",
     "No new Linux/Windows builder or Apple signing/notarization result"
   ],
   "protected_inputs": {

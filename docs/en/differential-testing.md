@@ -716,7 +716,7 @@ the complete nonzero PCM/WAV match per game. Raw states differ by eleven
 bytes per title, confined to existing native Thread padding; every other
 byte matches. Unequal files/hashes are retained without normalization.
 This checks finite integration, with no independent PS2 timing, listening,
-window or focused-FPS acceptance. The qualified consumer ZIP is still C59.
+window or focused-FPS acceptance. C60 consumer packaging has a separate [qualification](../evidence/macos-c60-update.json).
 
 [Sources and frozen data](../../tests/fixtures/cpcond-reference.json) ·
 [Evidence and limits](../evidence/dma-condition.json).

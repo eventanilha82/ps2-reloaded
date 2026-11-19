@@ -198,11 +198,12 @@ esticar a saída não atende ao critério.
   automático, máquina limpa e adoção padrão mantêm aceite próprio.
   [Escopo da atualização](evidence/macos-gs4-update.json).
 
-- [x] Atualizar o consumidor C58→C59 no mesmo caminho: recusa de payloads
-  adulterados, AOT/cards/artefatos preservados e novos GS sem regenerar AOT.
-  Seis casos VIF passam; ambos os GoWs mantêm 61 imagens pós-load, estado
-  inteiro, ciclos e PCM no runner C59 em 2×. Estados brutos entre revisões
-  conservam suas diferenças. [Escopo C59](evidence/macos-c59-update.json).
+- [x] Atualizar o consumidor C59→C60 no mesmo caminho: recusa de payloads
+  adulterados e preservação de 17.323 entradas privadas, AOT/cards/artefatos
+  antigos. Condição DMA: seis palavras divergentes passam a zero; novos GS
+  reutilizam AOT. Ambos os jogos conservam 61 imagens pós-load, estado final
+  inteiro, ciclos e PCM no C60 em 2×. Diferenças brutas entre versões são
+  preservadas. [Escopo](evidence/macos-c60-update.json).
 
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.

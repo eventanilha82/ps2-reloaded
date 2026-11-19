@@ -103,33 +103,34 @@ aceite de consumo, jogos, janela/áudio e desempenho separado.
 
 ## Qualificação atual
 
-O candidato do commit `b4893ec`, de `main` limpa, contém C59 e GS4/C57/C58,
+O candidato do commit `f58a7b4`, de `main` limpa, contém C60 e GS4/C57/C58,
 com fontes/shaders fixados, inventário e assinatura ad hoc conferidos fora
-do checkout. O consumidor usa ferramentas/dependências já instaladas, sem
-executar o compilador Rust nem Cargo ou baixar outra versão de ferramenta.
+do checkout. O consumidor usa cópias exatas das ferramentas instaladas e
+dependências preparadas, sem executar o compilador Rust nem Cargo ou instalar outra versão.
 
-A atualização C58→C59 conserva cards, configuração adicional, receipts
-normais, AOT e artefatos GS anteriores. O preflight recusa tanto o candidato
-quanto a instalação adulterados antes da cópia. A nova CLI executa os runners
-antigos; `build-gs` adota o runtime novo reutilizando o AOT. Sobrepor o pacote
-por si só não recompila os executáveis existentes.
+A atualização C59→C60 no mesmo caminho preserva cards, configuração
+adicional, receipts normais, AOT e artefatos GS anteriores. O preflight recusa
+payloads adulterados na extração ou instalação antes da cópia. A nova CLI
+executa os dois jogos antigos; `build-gs` explícito adota C60 reutilizando
+o AOT. Sobrepor o pacote por si só não recompila os executáveis existentes.
 
-O programa MIPS sintético compara valores publicados de seis casos VIF em
-console: oito palavras divergentes no controle C58 e zero no C59. GoW I/II mantêm as vinte capturas,
-WAV e ciclos nos replays de 3.001 frames em 2×. Estados brutos entre revisões
-permanecem diferentes, sem normalização. No mesmo runner C59, a retomada
-conserva as 61 imagens pós-load, estado final inteiro, ciclos e PCM por jogo,
-incluindo o primeiro frame. A fronteira PCM é observada; mudar o input altera
-imagens, estado e áudio. [Pacote e atualização C59](evidence/macos-c59-update.json).
+O programa próprio da condição DMA contém seis observações publicadas e
+oito contratos separados de desvio/delay: seis palavras divergentes no C59
+e zero no C60, com os 352 bytes comparados. Ambos os GoWs preservam dez
+imagens amostradas, WAV completo e ciclos em replays 2× de 3.001 frames.
+Os estados brutos entre versões diferem em onze bytes de padding Thread por
+jogo; os demais bytes coincidem, sem normalização. No mesmo runner C60,
+a retomada conserva as 61 imagens pós-load, estado final inteiro, ciclos
+e PCM, incluindo o primeiro frame. A fronteira PCM é observada; mudar o
+input altera imagens, estado e áudio.
+[Artefato, protocolo e limites](evidence/macos-c60-update.json).
 
 Builds negam rede/leitura do checkout; runners negam também Homebrew/cache
-GS e usam recursos e oito dylibs próprios. O aceite é finito, no mesmo Mac
-preparado, sem janela, escuta, AV sync ou FPS. Sobreposição manual concluída
-não comprova atomicidade, recuperação de interrupção ou updater automático.
-
-A leitura GS3→GS4 e seus controles gráficos/PCM anteriores mantêm evidência
-própria. [GS4](evidence/macos-gs4-package.json) ·
-[Migração GS3→GS4](evidence/macos-gs4-update.json).
+GS e usam recursos e oito dylibs próprios. A qualificação é finita no mesmo
+Mac preparado, sem aceite de janela, escuta, AV sync ou FPS com foco.
+Sobreposição manual concluída não comprova atomicidade, recuperação de
+interrupção ou updater automático. A compatibilidade GS3/GS4 anterior mantém
+[qualificação própria](evidence/macos-gs4-package.json).
 
 ## Bibliotecas do GS/Metal
 

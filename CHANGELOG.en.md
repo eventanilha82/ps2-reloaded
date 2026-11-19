@@ -12,9 +12,10 @@
   retaining indeterminate components and DMA-partition sensitivity.
   Expectations and strict diagnostic retained; no runtime candidate adopted.
 
-- **macOS C59 package:** manual update preserves cards/AOT/artifacts and
-  rejects altered payloads before copying. New GS runners reuse AOT;
-  VIF observations and both GoW restores checked in the consumer.
+- **macOS C60 package:** same-path manual update preserves cards/AOT/old
+  artifacts and refuses altered payloads. New GS runners reuse AOT and pass
+  the DMA-condition program; both games retain complete state/PCM and
+  61 post-load images in 2× restores. Ad hoc; no trusted-release acceptance.
 
 - **VIF interrupts (C59):** with ERR.MII=0, MARK(I) signals INT without
   stalling. The command sets MRK and an EE write clears it; VPS distinguishes

@@ -1,0 +1,308 @@
+{
+  "id": "M7-C60",
+  "date": "2026-11-19",
+  "status": "Qualified finite C59-to-C60 manual update on the same prepared macOS ARM64 host; M5/M6/M7 remain open",
+  "packages": {
+    "baseline": {
+      "archive": "dist/ps2-reloaded-macos-arm64-1795077670961414000.zip",
+      "sha256": "f47bba4c8dbe8cfa5e554e0fafedc9d7631072bdaaa2070061df0fc8e2817e16",
+      "bytes": 28904357,
+      "source_commit": "b4893ece59090ffda2b428a264d5518d75fe97b4",
+      "source_worktree_dirty": false,
+      "files": 560
+    },
+    "candidate": {
+      "directory": ".work/m7-package/1795085238077675000/ps2-reloaded-macos-arm64",
+      "archive": "dist/ps2-reloaded-macos-arm64-1795085238077675000.zip",
+      "sha256": "9a95f5712f6ee9b411c1797a4e17f0faa7f0c6213bd5e40392d1cb45dea5c67b",
+      "bytes": 28934095,
+      "source_commit": "f58a7b4f500e0f406cda15140aaa2cb2f0687896",
+      "source_worktree_dirty": false,
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "files": 566,
+      "native_gs_inputs": true
+    }
+  },
+  "consumer": {
+    "record": {
+      "private_file": ".work/m7-dma-update/2026-11-19/consumer-01/state.json",
+      "sha256": "0cf4f2e38db584afef2235e956b6202df584dde0dc6d8f245ca19eab11fed35c"
+    },
+    "fresh_owned_installation_outside_checkout": true,
+    "hostile_path": "Spaces, apostrophe and non-ASCII letters",
+    "prepared_dependencies": "Pinned open-source caches and exact copies of installed CMake/Ninja; same-host headers/libraries",
+    "new_tool_version_install_or_upgrade": false,
+    "network_and_checkout_reads_denied_for_builds": true,
+    "Homebrew_and_GS_cache_also_denied_for_runs": true,
+    "denial_controls": {
+      "private_file": ".work/m7-dma-update/2026-11-19/consumer-01/phases.json",
+      "sha256": "1ba2632ed007ff122030cd393c3f7b5591b82bd27acf1b10ca69751f39658613"
+    },
+    "clean_machine_or_network_bootstrap_accepted": false,
+    "Rust_compiler_Cargo_execution": "Commands refused by owned PATH shims; no invocation marker; dependencies-only bootstrap and native C++ builds"
+  },
+  "update": {
+    "prepare": {
+      "private_file": ".work/m7-dma-update/2026-11-19/update-prepare-01/result.json",
+      "sha256": "2546a6330b4b7658a7f100f122cfb94dbd983913efe29b71fa2d2309260c3493"
+    },
+    "overlay": {
+      "private_file": ".work/m7-dma-update/2026-11-19/update-overlay-01/result.json",
+      "sha256": "8087f2e9a384a05bcd4e2105509390d90185983fd7e8d90b4c6611272754306f"
+    },
+    "old_runner_checks": {
+      "private_file": ".work/m7-dma-update/2026-11-19/update-old-check-01/result.json",
+      "sha256": "b7331e284cbedff22b3cdfc0d6649283e14fd7a16b865afb60360e7df20d9ddd"
+    },
+    "manual_command": "verify new && verify-installed old && ditto new old && verify-installed updated",
+    "tampered_candidate_and_installed_payload_refused_before_copy": true,
+    "private_entries_preserved": 17323,
+    "critical_files": 87,
+    "old_normal_receipts_AOT_cards_extra_settings_and_GS_artifacts_preserved": true,
+    "new_CLI_executes_old_runners_without_rebuilding": true,
+    "explicit_GS_rebuild_adopts_C60_reusing_AOT": true,
+    "normal_selected_receipts_unchanged": true,
+    "only_GS_selected_receipts_replaced_during_explicit_rebuild": true,
+    "prior_installation_payload_control": "CLI and package inventories of three previous qualification installations checked unchanged; no writes directed there",
+    "verification_scope": "Path/type/mode/content/size/symlink target, not ownership/inode/ACL/xattr/timestamps",
+    "automatic_updater_atomicity_or_interruption_recovery": false,
+    "old_runner_execution_games": [
+      "gow1",
+      "gow2"
+    ]
+  },
+  "DMA_condition_program": {
+    "published_condition_observations": 6,
+    "own_branch_delay_annul_contracts": 8,
+    "mailbox_bytes": 352,
+    "before_differing_words": 6,
+    "before_published_differences": 2,
+    "before_own_branch_differences": 4,
+    "after_differing_words": 0,
+    "entire_corrected_mailbox_equal": true,
+    "frozen_expectations": "tests/fixtures/cpcond-reference.json",
+    "records": [
+      {
+        "private_file": ".work/m7-dma-update/2026-11-19/fixture-old-01/result.json",
+        "sha256": "6098ca69df565b71e945cbf9625daeb3513e62469ad3aab56311a14e341926b0"
+      },
+      {
+        "private_file": ".work/m7-dma-update/2026-11-19/fixture-new-01/result.json",
+        "sha256": "fe3fa7626071b299be45dda1e0c78fe2032b5de7e8dbc5b751cff445d1d1add2"
+      }
+    ],
+    "own_ELF_run_on_physical_PS2": false,
+    "DMA_timing_or_other_channels_accepted": false
+  },
+  "game_replays": {
+    "comparison": {
+      "private_file": ".work/m7-dma-update/2026-11-19/strict-comparison.json",
+      "sha256": "a9d45168b6583bf9d7e4e08bc5c2775635c0d064711948edccd248cd4ead30aa"
+    },
+    "cross_update_state_classification": {
+      "private_file": ".work/m7-dma-update/2026-11-19/cross-update-state-classification.json",
+      "sha256": "554916c1882201d89524bdc4d8d6c8943ac1f632d393dabd6127c292aab5c343"
+    },
+    "games": [
+      {
+        "game": "gow1",
+        "cross_update_menu": {
+          "snapshot_frame": 3000,
+          "stop_frame": 3001,
+          "images_equal": 10,
+          "whole_WAV_equal": true,
+          "EE_cycles_equal": true,
+          "whole_snapshot_equal": false,
+          "different_raw_state_bytes": 11,
+          "no_normalization_or_global_state_equivalence": true
+        },
+        "current_C60_roundtrip": {
+          "seed": 3000,
+          "cut": 3060,
+          "final_snapshot": 3120,
+          "stop": 3121,
+          "scale": 2,
+          "dimensions": [
+            1024,
+            896
+          ],
+          "prefix_images_equal": 61,
+          "postload_images_equal": 61,
+          "whole_final_snapshot_equal": true,
+          "EE_cycles_equal": true,
+          "PCM_boundary_submitted_frames": 48064,
+          "complete_continuous_prefix_and_resumed_suffix_equal": true,
+          "PCM_resumed_frames": 48864,
+          "PCM_resumed_sha256": "49470ee948bc1bc7a50ce4d3abd2ee22ee088c6347ef57d9c217988d79b787a3",
+          "observed_run_state_WAV_images_identical": true,
+          "changed_input_different_images": 28,
+          "changed_input_changes_state_and_PCM": true
+        },
+        "staged_COP_sha256": "6e51db009887689e3422d3e8ebb3e986f5a757c4a548877d82a9e2ffbafc00d4"
+      },
+      {
+        "game": "gow2",
+        "cross_update_menu": {
+          "snapshot_frame": 3000,
+          "stop_frame": 3001,
+          "images_equal": 10,
+          "whole_WAV_equal": true,
+          "EE_cycles_equal": true,
+          "whole_snapshot_equal": false,
+          "different_raw_state_bytes": 11,
+          "no_normalization_or_global_state_equivalence": true
+        },
+        "current_C60_roundtrip": {
+          "seed": 3000,
+          "cut": 3060,
+          "final_snapshot": 3120,
+          "stop": 3121,
+          "scale": 2,
+          "dimensions": [
+            1024,
+            896
+          ],
+          "prefix_images_equal": 61,
+          "postload_images_equal": 61,
+          "whole_final_snapshot_equal": true,
+          "EE_cycles_equal": true,
+          "PCM_boundary_submitted_frames": 48064,
+          "complete_continuous_prefix_and_resumed_suffix_equal": true,
+          "PCM_resumed_frames": 48864,
+          "PCM_resumed_sha256": "242dcfadffb75831498dd08e4d793507cf4a4dbe5ebd1acadd4a430e827a129b",
+          "observed_run_state_WAV_images_identical": true,
+          "changed_input_different_images": 29,
+          "changed_input_changes_state_and_PCM": true
+        },
+        "staged_COP_sha256": "6e51db009887689e3422d3e8ebb3e986f5a757c4a548877d82a9e2ffbafc00d4"
+      }
+    ],
+    "cross_update_state": {
+      "gow1": {
+        "raw_states_equal": false,
+        "different_bytes": 11,
+        "only_native_Thread_padding_differs": true,
+        "all_other_bytes_equal": true,
+        "raw_sha256": {
+          "old": "a71dddbd600fefbb70ddd2d31f3e933a6c7a0b6bb7ac0fe50e4a0b97ea752378",
+          "new": "e5379148c3ea63c32c2068d6f82e24cec5212ede08adc604e4d5705b5e077826"
+        },
+        "no_normalization": true
+      },
+      "gow2": {
+        "raw_states_equal": false,
+        "different_bytes": 11,
+        "only_native_Thread_padding_differs": true,
+        "all_other_bytes_equal": true,
+        "raw_sha256": {
+          "old": "b8dd6c47bffd69e101be3d4e2898f5bbd6e28cee9ee46bca91b7f8abaa02f588",
+          "new": "850feaf60f15dca249070499ee53f219b30e91e982d74e45f47371c01a5a1145"
+        },
+        "no_normalization": true
+      }
+    },
+    "no_tolerance_normalization_offset_search_or_frame_skip": true,
+    "seed_source": "Real preserved game cards and menu loading; fresh C59 AOT compiled in consumer, then retained across update",
+    "independent_PS2_whole_state_timing_or_campaign_acceptance": false
+  },
+  "signing": {
+    "record": {
+      "private_file": ".work/m7-dma-update/2026-11-19/final-consumer-02/result.json",
+      "sha256": "15909b8905091974d9ac8f509560bcd734463f69c8fdbbab193c5b2c2e536442"
+    },
+    "new_native_runner_signatures": 3,
+    "new_dylib_signatures": 24,
+    "architecture": "arm64",
+    "CLI": "Ad hoc, strict signature/architecture/dependencies checked before and after update",
+    "Developer_ID": false,
+    "Apple_notarization": false,
+    "trusted_release_accepted": false
+  },
+  "protected_inputs": {
+    "cards": [
+      {
+        "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+        "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+      },
+      {
+        "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+        "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+      },
+      {
+        "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+        "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840"
+      }
+    ],
+    "consumer_seeded_cards_unchanged": true,
+    "original_ISO_SHA256_verified_by_game_workers": true,
+    "canonical_cards_unchanged": true
+  },
+  "reproduction": {
+    "workers": {
+      "private_file": ".work/m7-dma-update/2026-11-19/workers.json",
+      "sha256": "6611739ab0fc9fe04fe0ea2323d6ee54f0b7154f92b73392b53cbc2ed37d84cf"
+    },
+    "derived_worker_provenance": {
+      "private_file": ".work/m7-dma-update/2026-11-19/worker-provenance.json",
+      "sha256": "ee34dd0584cde43a5d4096185fdb11de4bd0db5cc3b7058209b21ae76a307396"
+    },
+    "orchestration": {
+      "private_file": ".work/m7-dma-update/2026-11-19/qualification-01/result.json",
+      "sha256": "65bf5923e61c683ebec8650d6e0dc34b6deeb45eaa4e98280cf5ea84434e7db9"
+    },
+    "no_original_qualification_worker_or_installation_overwritten": true
+  },
+  "limits": [
+    "Same prepared Apple M4 host, finite 2x headless tests with dummy physical audio",
+    "No window transitions, physical listening, sustained focused FPS or clean-machine acceptance",
+    "Original Flush, wider fidelity and independent game behavior/timing remain open",
+    "No actual Linux/Vulkan or Windows/D3D12 builder/run qualification",
+    "No paid Apple Developer identity; no notarization/trusted release",
+    "M5/M6/M7 remain incomplete"
+  ],
+  "normal_checks": {
+    "record": {
+      "private_file": ".work/m7-dma-update/2026-11-19/final-normal-01/result.json",
+      "sha256": "8f273b7249c965d1f48027c7a824d30ccf3dde6154d5a1c2ac2a7d7a476509ec"
+    },
+    "command": "CARGO_NET_OFFLINE=true REA_NO_FETCH=1 scripts/check.sh",
+    "Rust_tests": 39,
+    "Python_tests": 81,
+    "passed": true
+  },
+  "independent_review": {
+    "private_file": ".work/m7-dma-update/2026-11-19/independent-review.json",
+    "sha256": "2a5fbce9f416f2cc6454f37b5ec3c6ee9f41220074a5f84ab0f9918909d4ed85"
+  },
+  "closing_checks": {
+    "SDK_and_source_scan": {
+      "private_file": ".work/m7-dma-update/2026-11-19/publication-01/result.json",
+      "sha256": "2c2afcacd6283e718786557123d3943953c1ed83c01f0961ff4d90a5ab9a70b8"
+    },
+    "source_files": 444,
+    "public_source_secret_findings": 0,
+    "new_SDK_errors": 0,
+    "existing_generic_SDK_errors": 6,
+    "full_template_conformance": false,
+    "waivers_added": false,
+    "owned_process_audit": {
+      "private_file": ".work/m7-dma-update/2026-11-19/owned-process-audit.json",
+      "sha256": "1a4f906430c0511d29f34eff9d1d8bb20cac94356305060f268b40e728a25bae"
+    },
+    "recorded_direct_PIDs_absent": 167,
+    "not_all_detached_descendants_audited": true,
+    "owned_text_scan": {
+      "private_file": ".work/m7-dma-update/2026-11-19/owned-text-scan-01/result.json",
+      "sha256": "63940876332964babe86dd3e2186cc556decbc184565f44a75990b6f0d9c9629"
+    },
+    "owned_text_files": 591,
+    "owned_text_findings": 0,
+    "cleanup_preview": {
+      "private_file": ".work/m7-dma-update/2026-11-19/final-cleanup-01/result.json",
+      "sha256": "54af36a8874bbeb9a1cd093d3b99c725577e880ec2ac104f995d06e0942db16a"
+    },
+    "saves_evidence_packages_and_caches_retained": true,
+    "removed_bytes": 0
+  }
+}

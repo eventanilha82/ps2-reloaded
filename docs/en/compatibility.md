@@ -95,13 +95,13 @@ C57 also retains unfinished vertices/cursors in GS4 and repeats all
 strict Flush invariance retains 54 failing own cases. General fidelity
 remains open. [C57 scope](../evidence/gs-primitive-state.json).
 
-The C59/GS4 package updates the runtime using both games' retained AOT
-and preserves cards/previous artifacts. In the same C59 runner, restores
+The C60/GS4 package updates the runtime using both games' retained AOT
+and preserves cards/previous artifacts. In the same C60 runner, restores
 at 2× retain all 61 post-load images, entire final state, cycles and PCM.
-C58/C59 replays retain images/WAV/cycles; raw states remain unequal.
-This is finite qualification on the same prepared Mac, without new campaign,
-independent timing, window or FPS acceptance.
-[Package and update](../evidence/macos-c59-update.json).
+C59/C60 replays retain images/WAV/cycles; raw states differ by eleven
+Thread-padding bytes per game, with all other bytes equal. This is finite
+qualification on the same prepared Mac, without new campaign, independent
+timing, window or FPS acceptance. [Package/update](../evidence/macos-c60-update.json).
 
 C59 corrects interrupt/MARK flags in the shared decoder using six published
 console observations and state/role controls. It changes neither game code
