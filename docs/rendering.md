@@ -28,9 +28,9 @@ outra leitura pode devolver pixels do buffer novo. A sessão recusa save/load
 com leitura cached pendente, inclusive antes do primeiro qword. A validação
 usa apenas o layout e a revisão fixados; não reconstrói dados a partir da VRAM.
 A leitura corrente continua intacta após a recusa. C56 acrescenta os targets
-no GS/Metal; histórico de entrelaçamento e primitivas parcialmente montadas
-exigem validação própria;
-a fixture salva um pacote GIF AD incompleto antes de seus vértices.
+e C57 conserva vértices pendentes no GS/Metal. Histórico de entrelaçamento
+e invariância de Flush mantêm critérios próprios de aceitação. O teste GIF
+parcial de C41 salva o pacote AD antes de seus vértices.
 
 As fixtures próprias em 1×/2×/4× comparam VRAM/FIFO e composição contra o Metal
 direto e padrões analíticos, exercitam intercalação de caminhos, estado inválido,
@@ -65,8 +65,8 @@ realmente criados após um GIF. O controle no mesmo binário omite somente o
 histórico e detecta a criação fria. Nos testes C44 de GoW I 1×, 107 imagens
 amostradas após o load e o estado GS final coincidem com a execução contínua.
 GoW II mantém o estado GS final igual, mas o primeiro frame retomado conserva
-519 pixels diferentes, com delta máximo 1. O histórico de pixels GPU,
-entrelaçamento e primitivas incompletas continua fora do contrato.
+519 pixels diferentes, com delta máximo 1. No formato 2, histórico de pixels
+GPU, entrelaçamento e primitivas incompletas ficam fora do contrato.
 [Evidência e limites C44](evidence/gs-target-history.json).
 
 Dimensões nativas e pixels ampliados têm contratos diferentes. O Freeze grava
@@ -113,10 +113,10 @@ compressão e vínculo GIF são conferidos antes de `Defrost`. Falha de alocaç�
 GPU posterior não tem garantia de rollback transacional. Readbacks e esperas
 ocorrem na fronteira de estado, sem nova espera por frame normal.
 
-GS/Metal lê os formatos 1/2 com seus dados ausentes. GS/wgpu continua no
-formato 2; snapshots da máquina permanecem v12/v13 conforme o mixer.
-Intercâmbio com o aplicativo PCSX2, histórico de entrelaçamento e vértices
-parcialmente montados continuam fora do aceite.
+GS/Metal formato 4 mantém esse transporte e lê 1/2/3 com seus dados ausentes.
+GS/wgpu continua no formato 2; snapshots da máquina permanecem v12/v13
+conforme o mixer. Intercâmbio com o aplicativo PCSX2 e histórico de
+entrelaçamento continuam fora do aceite.
 
 O gate compara a sessão retomada com o Metal original contínuo, sem load
 no oráculo. Inclui 96 históricos em 1×/2×/4×, planos físicos em 1×/2×/3×/4×/8×,
@@ -130,6 +130,26 @@ final inteiro, ciclos EE e sufixo PCM coincidem com a execução contínua,
 incluindo o primeiro frame. O PCM é anterior ao transporte SDL; escuta,
 AV sync, cenas prolongadas e timing independente mantêm critérios próprios.
 [Implementação, controles e limites](evidence/gs-metal-target-state.json).
+
+## Primitivas pendentes nos snapshots
+
+C57 acrescenta ao envelope GS4 os vértices ainda em montagem, os cursores
+`head/next`, o contador e os quatro slots XY, a cabeça do fan e o marcador
+de troca de buffer. A API de dados em `GSState.h` conserva a montagem e o
+raster originais. `next` pode ultrapassar a contagem armazenada após um
+flush de fan; o contador XY usa módulo quatro no núcleo, sem ser normalizado.
+
+O codec little endian limita a lista a 1.048.576 vértices de 32 bytes,
+vincula PRIM ao payload original e valida comprimentos/cursores antes de
+`Defrost`. O checksum fica fora do leitor de payload. A alocação reaproveita
+o crescimento nativo dos buffers. GS1/2/3 continuam legíveis sem inventar
+vértices ausentes; GS/wgpu conserva seu formato anterior.
+
+A comparação de transporte usa o GS original após a mesma fronteira de save.
+A comparação estrita entre salvar e executar sem salvar é separada: continua
+reprovada em 54 casos próprios de listas de linhas. Os replays dos dois GoWs
+preservam imagens/estado/PCM em 2×; isso não fecha fidelidade geral ou timing.
+[Dados, controles e limites](evidence/gs-primitive-state.json).
 
 ## Alfa dos clears RTA no GS experimental
 

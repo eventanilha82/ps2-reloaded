@@ -617,3 +617,18 @@ reproduces this gate with its own GS3 snapshots. Manual updating preserves
 data, own AOT and the previous GS2 artifact. The environment uses prepared
 dependencies; distribution signing, clean-machine installation and performance
 retain separate acceptance. [Package qualification](../evidence/macos-gs3-package.json).
+
+## C57 — Unfinished primitives in GS/Metal state
+
+Target: own GS/AOT bridge; local draft, not submitted. Freeze v9 omits
+unfinished vertices. GS4 adds typed buffer/cursor/XY history bound to PRIM.
+An accessor in the audited tree reuses native growth without changing class
+layout, assembly or raster logic. Validation excludes the checksum from
+payload and precedes Defrost; earlier formats remain readable without
+reconstructing data they never contained.
+
+Transport qualified with own geometry and finite both-game 2× regressions.
+The original-GS save/uninterrupted gate still fails; global fidelity,
+timing and interactive acceptance remain open.
+[Contract](rendering.md#unfinished-primitives-in-snapshots) ·
+[Evidence](../evidence/gs-primitive-state.json).

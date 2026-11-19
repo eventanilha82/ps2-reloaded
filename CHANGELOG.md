@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Primitivas GS/Metal (C57):** GS4 conserva vértices pendentes, cursores e
+  ring XY, com leitura GS1/2/3 e formato da máquina preservados. Montagem e
+  raster continuam no frontend original. Transporte e replays 2× conferidos;
+  a diferença estrita de Flush original mantém aceite separado e aberto.
+
 - **Comparação funcional AOT:** duas rotinas reais por GoW com a mesma entrada
   original e archives normais intactos. Uma coincide integralmente por jogo;
   a outra mantém divergências numéricas. Breakpoints de operandos isolam SQRT/DIV;

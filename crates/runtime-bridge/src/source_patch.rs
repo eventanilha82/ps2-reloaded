@@ -30,6 +30,20 @@ pub(crate) const GS_FRONTEND_PATH: &str = "pcsx2/GS/Renderers/HW/GSRendererHW.cp
 pub(crate) const GS_CACHE_PATCH: &str =
     include_str!("../../../patches/pcsx2-gs-target-history.toml");
 pub(crate) const GS_CACHE_HEADER: &str = "GS/Renderers/HW/GSTextureCache.h";
+pub(crate) const GS_PRIMITIVE_PATCH: &str =
+    include_str!("../../../patches/pcsx2-gs-primitive-state.toml");
+pub(crate) const GS_PRIMITIVE_HEADER: &str = "GS/GSState.h";
+
+pub(crate) fn gs_primitive_header(source: &Path) -> Result<String> {
+    let patches: Patches = toml::from_str(GS_PRIMITIVE_PATCH)?;
+    ensure!(patches.files.len() == 1, "Unknown GS primitive adaptation");
+    let patch = &patches.files[0];
+    ensure!(
+        patch.path == format!("pcsx2/{GS_PRIMITIVE_HEADER}") && patch.output.is_none(),
+        "Unknown GS primitive source"
+    );
+    apply(&fs::read_to_string(source.join(&patch.path))?, patch)
+}
 
 /// Derive one audited frontend source, without writing to the upstream tree.
 pub(crate) fn gs_frontend(source: &Path) -> Result<String> {

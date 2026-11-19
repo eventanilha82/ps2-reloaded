@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **GS/Metal primitives (C57):** GS4 retains unfinished vertices, cursors and
+  the XY ring while preserving GS1/2/3 reads and machine formats. Assembly
+  and raster stay in the original frontend. Transport and 2× replays checked;
+  the strict original-flush difference keeps separate, open acceptance.
+
 - **Functional AOT comparison:** two real functions per GoW with identical
   original input and unchanged normal archives. One agrees entirely per game;
   the other retains numerical differences. Operand breakpoints isolate SQRT/DIV;

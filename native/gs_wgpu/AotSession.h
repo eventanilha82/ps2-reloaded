@@ -48,10 +48,11 @@ public:
     Statistics statistics() const;
 
     // Same-scale, pinned-frontend states. Validation precedes Defrost/mutation.
-    // Metal format 3 retains ordered targets, metadata, RGBA8 and raw f32/stencil
-    // planes. Formats 1/2 remain readable with their missing-history limits.
-    // Interlace history and pending primitive vertices are not included; cached
-    // FIFO reads omitted by Freeze v9 remain explicitly refused.
+    // Metal format 4 adds unfinished vertices, XY history and cursors to the
+    // ordered target/RGBA8/raw-depth/stencil history from format 3. Formats
+    // 1/2/3 remain readable with their missing-history limits. Interlace and
+    // original-core flush invariance keep separate gates. Cached FIFO reads
+    // omitted by Freeze v9 remain explicitly refused.
 #ifdef PS2_RELOADED_GS_METAL
     static constexpr std::size_t maxSnapshotBytes = 576u << 20;
 #else

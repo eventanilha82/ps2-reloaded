@@ -1,0 +1,769 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "GS4_finite_primitive_transport": "PASS",
+    "original_save_vs_uninterrupted_strict_flush_gate": "FAIL - retained, not waived",
+    "all_postload_game_images": "PASS in both measured intervals",
+    "M5_M6_M7_complete": false,
+    "whole_game_fidelity_and_timing_accepted": false
+  },
+  "implementation": {
+    "source_parent_commit": "9d4f23b714ba46255a6b1a1c6efc46f25b15a4e9",
+    "graphics": "Original PCSX2 GS/Metal with PS2 Web EE/VU AOT and existing SDL host",
+    "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "GS_session_format": 4,
+    "legacy_GS_formats_read": [
+      1,
+      2,
+      3
+    ],
+    "wgpu_GS_format": 2,
+    "machine_formats_retained": [
+      12,
+      13
+    ],
+    "active_source_overrides": 3,
+    "new_data_only_header": {
+      "path": "pcsx2/GS/GSState.h",
+      "before_sha256": "8c4d2c7c1503e26bb01a655342e3fa56ffbdb3dca3909f173072112c9320fe12",
+      "after_sha256": "881ef4b681d4d02f66bb600d8204492e6c2ec17f988f9f3aecd06f908a61bbbf"
+    },
+    "class_layout_or_raster_changed": false,
+    "primitive_assembly_changed": false,
+    "default_backend_changed": false,
+    "new_per_normal_frame_wait": false,
+    "vertices_limit": 1048576,
+    "bytes_per_vertex": 32,
+    "primitive_payload_bytes": "108 + 32 * vertices",
+    "primitive_payload_max_bytes": 33554540,
+    "GS_envelope_max_bytes": 603979776,
+    "validation_before_Defrost": true,
+    "checksum_excluded_from_payload_reader": true,
+    "GPU_allocation_failure_transactional": false,
+    "retained": [
+      "vertices",
+      "head/next cursors",
+      "unnormalized u32 XY ring counter and four XY slots",
+      "fan XY head",
+      "recent buffer switch marker",
+      "PRIM bound to pinned original Freeze payload"
+    ],
+    "not_serialized": [
+      "pointers",
+      "class layout",
+      "compiled shaders",
+      "new guest code"
+    ],
+    "legacy_limit": "Legacy formats read their originally absent data; no missing vertices are invented.",
+    "source_sha256": {
+      "native/gs_wgpu/PrimitiveState.cpp": "05f9d88af841f94c44712795d3b2fe8f0247a10693bcf47f0c3741a571b245a9",
+      "native/gs_wgpu/PrimitiveState.h": "8022e6ad443ac3b0e88c2cc1695ad9599f3c706b2c89727fd915f7ac673d0c7a",
+      "native/gs_wgpu/AotSession.cpp": "53406250459736e33fe829d985d6f6db9e084fe5a5728404c600aab4a5c070ad",
+      "native/gs_wgpu/AotSession.h": "a520a0d46c81abebc1eb6984b0bb0fe3c411412c3caee7d0bd60b641c38e39e1",
+      "native/gs_wgpu/CMakeLists.txt": "65487ee3ff9078af3c14ac6510261ff11a48a2abb697e6db2a15d1284b447aaa",
+      "native/gs_wgpu/standalone/CMakeLists.txt": "f55eff78fd6b8485f4e01fc0d3533a1d0c9f12fcaeefc69b4320acad6373ec6d",
+      "native/gs_wgpu/tests/primitive_state.inc": "f47ab3875e184957725f783cb5efa9fd5bfc81ad382566eb9211d4c9e901ab5f",
+      "native/gs_wgpu/tests/aot_session.cpp": "a49184caba70fe93c2557c179f6826bdbdf5df7e028d40b2d349f2ca61d1998c",
+      "native/gs_wgpu/tests/target_history.inc": "2b987d9ee691b3e56190c9ff266f615a7ed8016b3a7f973a16157b2a83f58d3f",
+      "native/gs_wgpu/tests/target_pixels.inc": "e1e7256967b9f23ad1c247a51cef6e9a4366c5042670af58945d64a5ace4b006",
+      "patches/pcsx2-gs-primitive-state.toml": "92d37174c764a09b1ef3df5559503390fac0e1fe5b1cab381d7c73ac8c18a466",
+      "crates/runtime-bridge/src/source_patch.rs": "96c8eedc0344b0a59f92e0d673126465738675638484d40c746721f89b7717e8",
+      "crates/runtime-bridge/src/gs_source.rs": "ad3d1a6322079357de9c3fcf4e07797e7e97a6da2e572e5034cc209d5a6a7d87",
+      "crates/runtime-bridge/src/gs_component.rs": "7154dddff133e442936237fad4b59b5a3d2b3218e112154b729f972aa757b63d",
+      "crates/runtime-bridge/src/gs_runner.rs": "a182526ebc89423489f76ce7a79947614b28804f2971eb96296801230edb1ae5"
+    }
+  },
+  "baseline": {
+    "result": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/baseline-03/result.json",
+      "bytes": 19639,
+      "sha256": "8b9f330353ffc3fcd02dfb351e6ccdeb284393c71115fa10ec209965b669df84"
+    },
+    "source": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/baseline-03/Probe.cpp",
+      "bytes": 21743,
+      "sha256": "c90f8d16a794a63710ea99d12a13c5c2a93ad2068ca5a48d594ac428b3963755"
+    },
+    "comparisons": 36,
+    "dimensions": [
+      64,
+      64
+    ],
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "paths": [
+      1,
+      2,
+      3
+    ],
+    "cuts_in_triangle_vertices": [
+      1,
+      2
+    ],
+    "backends": [
+      "AotSession GS3",
+      "original direct Freeze9"
+    ],
+    "save_only_different_pixels": 0,
+    "restore_different_pixels_per_comparison": 4096,
+    "input_integrity": "Verified at completion. Later legitimate builds may update shared component-cache archives; baseline Probe/results and parent source revision remain retained."
+  },
+  "component": {
+    "result": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-02/result.json",
+      "bytes": 158,
+      "sha256": "208c509b058571f0ead3e1328985b370ca38ca6597a404ac77f39330874de724"
+    },
+    "stdout": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-02/run.stdout",
+      "bytes": 813512,
+      "sha256": "b9f03d171d718241a755f1f3438d52be22dd105c786123e63ad607b066e59baf"
+    },
+    "exit": 0,
+    "direct_child_reaped": true,
+    "timed_out": false,
+    "forced_kill": false,
+    "cases": 12766,
+    "checks": 1360658279,
+    "failures": 0,
+    "host_errors": 0,
+    "own_visible_primitive_cases": 918,
+    "primitive_types": [
+      "LINE_LIST",
+      "LINE_STRIP",
+      "TRIANGLE_LIST",
+      "TRIANGLE_STRIP",
+      "TRIANGLE_FAN",
+      "SPRITE"
+    ],
+    "variants": [
+      "flat",
+      "STQ textured",
+      "UV textured"
+    ],
+    "contexts": [
+      0,
+      1
+    ],
+    "paths": [
+      1,
+      2,
+      3
+    ],
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "oracle": "Candidate continuous vs original continuous; candidate save-only and reset/mutate/load vs original save-only at the SAME flush boundary.",
+    "large_skipped_vertex_continuation": 100000,
+    "large_history_scope": "Untextured skipped XYZ3 strip, actual native buffer growth/compaction and visible XYZ2 continuation, original reference unchanged.",
+    "negative_controls": [
+      "GS4 to GS3 omission changes actual image",
+      "invalid counts/cursors/flags and exact-length mismatch",
+      "truncated rehashed footer cannot complete primitive body",
+      "PRIM binding to pinned Freeze data",
+      "whole session unchanged after validation refusal"
+    ],
+    "native_cursor_examples": {
+      "fan": {
+        "vertices": 2,
+        "next": 7,
+        "xy_tail": 2
+      },
+      "line_xy_tail": 9
+    }
+  },
+  "strict_flush_gate": {
+    "result": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-strict-flush-01/result.json",
+      "bytes": 158,
+      "sha256": "54dfa1804b9c24fb2bcc1e3bf9b7b019ebf3b962f7c098869da22fd34930df04"
+    },
+    "stdout": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-strict-flush-01/run.stdout",
+      "bytes": 891708,
+      "sha256": "d29b081b167ecd4ee83793b893ae54899bc29d95ab5cf46d03954009a863c032"
+    },
+    "exit": 1,
+    "direct_child_reaped": true,
+    "timed_out": false,
+    "forced_kill": false,
+    "cases": 13684,
+    "checks": 1364418407,
+    "failures": 80388,
+    "host_errors": 0,
+    "option": "--strict-flush-invariance",
+    "differing_cases": 54,
+    "differing_pixels": 80388,
+    "case_family": "LINE_LIST, prefix 3 vertices; 3 variants x 2 contexts x 3 paths x 3 scales",
+    "differences_by_scale": {
+      "1": 26280,
+      "2": 27054,
+      "4": 27054
+    },
+    "acceptance_waived": false,
+    "combined_strict_control": {
+      "result": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-strict-01/result.json",
+        "bytes": 158,
+        "sha256": "2807927ce8763782d68ccc9e837259c3f0ecd1c73bf25c2e54e2dc5c150b38bb"
+      },
+      "stdout": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-strict-01/run.stdout",
+        "bytes": 905969,
+        "sha256": "d30f2b1d7bab06ff58c6f5e9e8d1fd9c5231dc95555b17163cb351101e9ac4f0"
+      },
+      "exit": 1,
+      "direct_child_reaped": true,
+      "timed_out": false,
+      "forced_kill": false,
+      "cases": 13940,
+      "checks": 1364942823,
+      "failures": 174296,
+      "host_errors": 0,
+      "options": [
+        "--strict-flush-invariance",
+        "--strict-upscaled-rta-history"
+      ],
+      "separate_failed_pixel_counts": {
+        "RTA_clear_history_restore_RGBA": 93908,
+        "primitive_original_save_only_vs_continuous_strict_gate": 80388
+      },
+      "raw_Freeze_RTA_scope": "Old reference raw Freeze omits physical target history; GS4 target transport does not turn that raw reference into a passing history gate."
+    }
+  },
+  "flush_diagnostic": {
+    "comparison_result": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/line-diagnostic-01/result.json",
+      "bytes": 12293,
+      "sha256": "6d181cc3cf5ef89c5841e6c6f8c6544f556ec4927148621d33ae645d77f500be"
+    },
+    "boundary_result": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/line-boundaries-01/result.json",
+      "bytes": 12258,
+      "sha256": "b6ef386465d9e98701e92047b9165c96cfd153d9306a92264b20df75f22c8627"
+    },
+    "own_geometry_only": true,
+    "candidate_continuous_equals_original_continuous": true,
+    "candidate_save_only_and_resumed_equal_original_save_only": true,
+    "original_save_only_vs_uninterrupted_pixels": 1460,
+    "boundary_arms": [
+      {
+        "action": "none",
+        "different_pixels_vs_continuous": 0
+      },
+      {
+        "action": "Flush(SAVESTATE) only",
+        "different_pixels_vs_continuous": 1460
+      },
+      {
+        "action": "Flush plus ReadbackTextureCache",
+        "different_pixels_vs_continuous": 1460
+      },
+      {
+        "action": "Freeze9 only",
+        "different_pixels_vs_continuous": 1460
+      },
+      {
+        "action": "original Metal.save",
+        "different_pixels_vs_continuous": 1460
+      },
+      {
+        "action": "ReadbackTextureCache without Flush",
+        "different_pixels_vs_continuous": 0
+      }
+    ],
+    "confirmed": "Flush itself reproduces the difference; ReadbackTextureCache without Flush does not. The codec is not needed to trigger it.",
+    "unproven_hypothesis": "Target growth after a short isolated first line may clear a newly allocated area without loading CPU VRAM backing. Not accepted as root cause; no cache/raster policy patch made."
+  },
+  "protocol": {
+    "seed_frame": 3000,
+    "cut_frame": 3060,
+    "final_snapshot_frame": 3120,
+    "stop_frame": 3121,
+    "internal_scale": 2,
+    "capture_dimensions": [
+      1024,
+      896
+    ],
+    "frame_every": 1,
+    "execution": "Fresh owned headless processes, private cards, dummy SDL audio; explicit frame caps and 90-second deadlines.",
+    "strict_comparison": "All image bytes including first frame; whole final snapshot; exact EE cycles; complete PCM prefix/suffix at observed submission boundary. No normalization, tolerance, crops, skipped frames or alignment search.",
+    "PCM_observer": "Private recording-size log only, tested invariant against ordinary output/checkpoint/card/all61 images before using its boundary.",
+    "independent_console_or_timing_oracle": false,
+    "window_or_physical_audio": false
+  },
+  "games_comparison": {
+    "private_file": ".work/m6-partial-primitive/2026-11-18/games-comparison.json",
+    "bytes": 9048,
+    "sha256": "f918858516e3bd2486cf0feb64c7b18513a784efde34d07c06ecfd5c8be561d9"
+  },
+  "games": [
+    {
+      "game": "gow1",
+      "current_origin": {
+        "private_file": ".work/gs-wgpu/runners/gow1/9b0ee3c4fd7bb042fc75d22b6caad11f265b5e43b25c2a00ffd8f4c14ccccabf/origin.json",
+        "bytes": 35574,
+        "sha256": "0afa9cba54d8f019a3732757bc1dc3dac32e593e3052aff9902c74fd29010c2f"
+      },
+      "runner_sha256": "5f74e278763262a321faff4686c86f6b3f38c87be747a3a558711bc964eb0edc",
+      "source_inputs_verified": 171,
+      "stage_files_verified": 86,
+      "seed": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/gow1/menu-load-01/final.state",
+        "bytes": 42105648,
+        "sha256": "19b492708d5a99766cd7375cac87f01528dcfc4cd1a595c3afb499abbe384865"
+      },
+      "seed_GS": {
+        "format": 2,
+        "bytes": 4195197,
+        "saved_frame": 3000
+      },
+      "cut": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/first-01/cut.state",
+        "bytes": 45775201,
+        "sha256": "d1310762e69e2ca24f1b38fb038e7d4062309f52aac56ef0a1d5769513ec3d32"
+      },
+      "cut_GS": {
+        "format": 4,
+        "bytes": 7864336,
+        "saved_frame": 3060,
+        "primitive": {
+          "vertices": 2,
+          "head": 0,
+          "next": 2,
+          "xy_tail": 10299,
+          "flags": 0,
+          "bytes": 172
+        },
+        "targets": 5,
+        "recent_transfers": 0
+      },
+      "entire_final_state": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/continuous-01/final.state",
+        "bytes": 46010827,
+        "sha256": "5cda64d0983f007f7edf11c4749cd674bc450b0ccbbe2704be79044964fc90d8"
+      },
+      "entire_final_state_equal": true,
+      "final_EE_cycles": 15355679762,
+      "final_EE_cycles_equal": true,
+      "first_segment_images_equal": 61,
+      "postload_images_equal": 61,
+      "first_postload_image_equal": true,
+      "cross_C56_continuous_images_equal": 121,
+      "cross_C56_continuous_complete_PCM_equal": true,
+      "cross_C56_entire_snapshot_equality_claimed": false,
+      "PCM": {
+        "format": "48kHz stereo s16 before SDL",
+        "observed_stereo_frames_at_cut": 48064,
+        "continuous_frames": 96928,
+        "resumed_frames": 48864,
+        "complete_prefix_equal": true,
+        "complete_resumed_suffix_equal": true,
+        "continuous_WAV": {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/continuous-01/audio.wav",
+          "bytes": 387756,
+          "sha256": "8bd90267a128f948d7cf25266824c691ff5e7f5e3bc7e2ba5fe9a127d0389a6d"
+        },
+        "resumed_WAV": {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/resumed-01/audio.wav",
+          "bytes": 195500,
+          "sha256": "f8983fa81206f1b38d174dd109ae9daf5aa0e6f89399e7b55a10f551eb3c77b7"
+        }
+      },
+      "observer": {
+        "result": {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/observer/result.json",
+          "bytes": 7259,
+          "sha256": "9e3d9599c088069ac7db61ac0855a53e54aa84545590ab77504237d8f8f6d0bb"
+        },
+        "all_checkpoint_WAV_card_and_61_images_equal": true
+      },
+      "input_control": {
+        "changed_images": 28,
+        "first_changed_frame": 3094,
+        "snapshot_and_PCM_changed": true
+      },
+      "runs": [
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/continuous-01/result.json",
+          "bytes": 13173,
+          "sha256": "1c0b7e76f6ab7ad6a91372313f26c8a21fe97a6c506ffb91f8205d0db0f205b6"
+        },
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/first-01/result.json",
+          "bytes": 7708,
+          "sha256": "68bb19be526643b8c2352a099e8c8ba283681482e1706fc47e061ef09d919834"
+        },
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/resumed-01/result.json",
+          "bytes": 7723,
+          "sha256": "ac0246725a6c3d1aaaaebffbcb6cc3475faa2558cc2c091b96adbf6274a98c73"
+        },
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/observed-first-01/result.json",
+          "bytes": 7689,
+          "sha256": "2476f82395c4795d2cbfb3e1b6240d1d26b30b0c5cabd2143a6bf1a4ecc6f6e9"
+        },
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow1/input-control-01/result.json",
+          "bytes": 7732,
+          "sha256": "958328dd8cb566785e3b6c5853f272e8191861a63fda205af4a34a226830fb4d"
+        }
+      ]
+    },
+    {
+      "game": "gow2",
+      "current_origin": {
+        "private_file": ".work/gs-wgpu/runners/gow2/5cd6fad6971cee46c8d3ea8944b5c14fef159ca7b071b5439fe062e8240111fd/origin.json",
+        "bytes": 35574,
+        "sha256": "933e241c672dd0390cf44070615397e24fe78df432cd9feefeb68a46ab5ce636"
+      },
+      "runner_sha256": "b1c4aa5a4b3b1076793ae010ba056a1e6c9779649d5e89b910a6ff51baaeec14",
+      "source_inputs_verified": 171,
+      "stage_files_verified": 86,
+      "seed": {
+        "private_file": ".work/m6-spu2-selection/2026-11-18/gow2/menu-load-01/final.state",
+        "bytes": 42105602,
+        "sha256": "fb643eee1aa095374f6ebf0e415c6358e332ebc53cc8d88b5fc76d6afabe4767"
+      },
+      "seed_GS": {
+        "format": 2,
+        "bytes": 4195277,
+        "saved_frame": 3000
+      },
+      "cut": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/first-01/cut.state",
+        "bytes": 45897475,
+        "sha256": "73a3db7eacc695a50cf845c5c4b3a8234874cc2b323f136c6b92a04632d993f2"
+      },
+      "cut_GS": {
+        "format": 4,
+        "bytes": 7986460,
+        "saved_frame": 3060,
+        "primitive": {
+          "vertices": 2,
+          "head": 0,
+          "next": 2,
+          "xy_tail": 5873,
+          "flags": 0,
+          "bytes": 172
+        },
+        "targets": 4,
+        "recent_transfers": 0
+      },
+      "entire_final_state": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/continuous-01/final.state",
+        "bytes": 45808450,
+        "sha256": "7e4855835300b8f919d48a2acc51d7e8028a0b783ee242c44e84a1a4d41adf10"
+      },
+      "entire_final_state_equal": true,
+      "final_EE_cycles": 15355679763,
+      "final_EE_cycles_equal": true,
+      "first_segment_images_equal": 61,
+      "postload_images_equal": 61,
+      "first_postload_image_equal": true,
+      "cross_C56_continuous_images_equal": 121,
+      "cross_C56_continuous_complete_PCM_equal": true,
+      "cross_C56_entire_snapshot_equality_claimed": false,
+      "PCM": {
+        "format": "48kHz stereo s16 before SDL",
+        "observed_stereo_frames_at_cut": 48064,
+        "continuous_frames": 96928,
+        "resumed_frames": 48864,
+        "complete_prefix_equal": true,
+        "complete_resumed_suffix_equal": true,
+        "continuous_WAV": {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/continuous-01/audio.wav",
+          "bytes": 387756,
+          "sha256": "5e2d50c6ece2e2a2cb33b949860c05e0ad11fe5e984c90f38fdf95417af1d213"
+        },
+        "resumed_WAV": {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/resumed-01/audio.wav",
+          "bytes": 195500,
+          "sha256": "7bc25a8abc77f6bfc2657b43f00d5dae5a8729e8dbc14a670498800e53984223"
+        }
+      },
+      "observer": {
+        "result": {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/observer/result.json",
+          "bytes": 7259,
+          "sha256": "ba2e59e43a2b503561e0bfce42ae98d3dc948b9a4491d5e448eb0a5dec68b229"
+        },
+        "all_checkpoint_WAV_card_and_61_images_equal": true
+      },
+      "input_control": {
+        "changed_images": 29,
+        "first_changed_frame": 3093,
+        "snapshot_and_PCM_changed": true
+      },
+      "runs": [
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/continuous-01/result.json",
+          "bytes": 13173,
+          "sha256": "bd42dcc9707a0c68f6155f8bd7701f67f83fd7b956e0d5ce4f84d4660bd7af06"
+        },
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/first-01/result.json",
+          "bytes": 7708,
+          "sha256": "779494da7099d37d59d562e35db390967e02b2d042e9d2612d3eaafe6419b870"
+        },
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/resumed-01/result.json",
+          "bytes": 7723,
+          "sha256": "576e0fe34a4cc0e97ee91ce164d952516c416df4f2597e01d905ebadfe1a6cea"
+        },
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/observed-first-01/result.json",
+          "bytes": 7689,
+          "sha256": "9bea8618d579f64511ac79b6aeb87bcd1dde21463092f5f35b10a2c1fddd14f2"
+        },
+        {
+          "private_file": ".work/m6-partial-primitive/2026-11-18/games/gow2/input-control-01/result.json",
+          "bytes": 7731,
+          "sha256": "7860f15a966c31a048b15c56961e7286540112ef4850f45261b3ae0ab7a51093"
+        }
+      ]
+    }
+  ],
+  "wgpu_regression": {
+    "AOT_session": {
+      "result": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-wgpu-aot-01/result.json",
+        "bytes": 159,
+        "sha256": "6d2da71d636cbcde6f91f38ef59eb86368006565d75663918e118af1fa24599d"
+      },
+      "stdout": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-wgpu-aot-01/run.stdout",
+        "bytes": 461414,
+        "sha256": "67592c74e0c9f513f9a10e84a3d76cbe70344a35b7d2346fc5023171e0bdfb44"
+      },
+      "exit": 0,
+      "direct_child_reaped": true,
+      "timed_out": false,
+      "forced_kill": false,
+      "cases": 8490,
+      "checks": 871375320,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "device": {
+      "result": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-wgpu-device-01/result.json",
+        "bytes": 159,
+        "sha256": "d1528beafae30f0064395e6945898791ea8b037a81ec13f2111ffbba5be85e5f"
+      },
+      "stdout": {
+        "private_file": ".work/m6-partial-primitive/2026-11-18/component-run-wgpu-device-01/run.stdout",
+        "bytes": 1389155,
+        "sha256": "4f2ae01b3dd7fa0eb70a0d6727924a2bd9f92895ec93005ab3be5fcb1d495279"
+      },
+      "exit": 0,
+      "direct_child_reaped": true,
+      "timed_out": false,
+      "forced_kill": false,
+      "checks": 33223222,
+      "failures": 0,
+      "RenderHW_draws": 8867,
+      "feedback_copies": 226,
+      "pipelines": 145
+    },
+    "format_retained": 2,
+    "experimental_status_retained": true
+  },
+  "CLI_own_program": {
+    "result": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/cli-native-web-01/result.json",
+      "bytes": 159,
+      "sha256": "5e34740f9ada27a8ac25d31b43ac4d49e589de10f7514939084094318ca8830e"
+    },
+    "stdout": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/cli-native-web-01/run.stdout",
+      "bytes": 2255,
+      "sha256": "b95080d28aab9192e7c05d1991c20552550e9b423b7e386ec2e1c2f95fd57acc"
+    },
+    "exit": 0,
+    "direct_child_reaped": true,
+    "timed_out": false,
+    "forced_kill": false,
+    "report": {
+      "private_file": ".work/gs-native-smoke/1795054401156628000/result.json",
+      "bytes": 2145,
+      "sha256": "e3d57ad82cd2b5336a0cda2ecc61b3496bfd0acf6d11ded940b7dcff150c9aa3"
+    },
+    "origin": {
+      "private_file": ".work/gs-native-smoke/1795054401156628000/Project d'Ação/.work/ps2recomp/native-gs/artifacts/892d9b381953391b86fb016d4c7d350a19c472dbd2f07e17153dd566c1236750/origin.json",
+      "bytes": 35675,
+      "sha256": "892d9b381953391b86fb016d4c7d350a19c472dbd2f07e17153dd566c1236750"
+    },
+    "GS_session_format_verified": 4,
+    "machine_format": 12,
+    "spu2": "web-recomp",
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "frames_per_run": 4,
+    "negative_controls": [
+      "changed-shader",
+      "changed-origin",
+      "changed-runner",
+      "changed-elf",
+      "changed-transitive-library",
+      "changed-library-notice",
+      "linked-shader",
+      "linked-disc-directory",
+      "unlisted-library",
+      "wrong-backend",
+      "wrong-spu2",
+      "wrong-game",
+      "escaped-elf",
+      "escaped-save",
+      "unbounded-headless",
+      "stale-aot-rebuild"
+    ],
+    "runtime_closure_denial_control_passed": true,
+    "ordinary_receipt_runner_card_preserved": true,
+    "failed_rebuild_keeps_runnable_artifact": true,
+    "game_or_interactive_acceptance": false
+  },
+  "normal_checks": {
+    "result": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/normal-checks-01/result.json",
+      "bytes": 159,
+      "sha256": "9a2ef024d3d5d52e8d9e85f840557fbbd776b61789b4fa06f8fc2436ecebc2c7"
+    },
+    "stdout": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/normal-checks-01/run.stdout",
+      "bytes": 3890,
+      "sha256": "3e603e649a1351fb99e6714c3505da432fd91dbeb1ee86d6d533a61261e41beb"
+    },
+    "exit": 0,
+    "direct_child_reaped": true,
+    "timed_out": false,
+    "forced_kill": false,
+    "Rust_tests": 39,
+    "Python_tests": 76,
+    "fmt_clippy_build": true
+  },
+  "review": {
+    "independent_static_review": "No new confirmed P1/P2; validation footer bound fixed before running candidate.",
+    "first_reviewer": "Found footer-reader bound issue; later errored and did not complete review.",
+    "replacement_reviewer": "Completed read-only source, PT/EN scope and final factual evidence review; no confirmed P1/P2. Checked 61 referenced files/hashes, 918 transport cases, 54 strict failures, both game replays, PCM boundary, CLI and direct-child records. No tests reexecuted or general fidelity acceptance.",
+    "runtime_fidelity_certified_by_reviewer": false
+  },
+  "attempts_retained": {
+    "baseline-01": "Stopped before launch on own provenance-path mapping.",
+    "baseline-02": "Compiled/linked; aborted before scene because owned cwd lacked HostAllocator tmp directory. Child reaped.",
+    "baseline-03": "Actual baseline; no launch failure.",
+    "first_GS4_draft": "Built but not run before footer-bound review fix.",
+    "component-run-01": "Original full uninterrupted comparison retained exit1, not a passing transport gate.",
+    "strict_controls": "Actual nonzero exits and raw differing-pixel counts retained; not waived."
+  },
+  "worker_sources": [
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-partial-primitive-implement-20261118.py",
+      "bytes": 14768,
+      "sha256": "5911307b05b8dd3dd037fe0bff93198773fd3fa650964b4d9d06239bade335c0"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-partial-primitive-probe-02-20261118.py",
+      "bytes": 7261,
+      "sha256": "d0d97272b70d86249de926e892ff2bb34e355b92fcf6e0610461834454a334b2"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-partial-primitive-probe-03-20261118.py",
+      "bytes": 7284,
+      "sha256": "c732e9ddcb7eb5996d968a1bf6f189000eb57b878ce11858dc511cb8b2bef564"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-partial-primitive-probe-20261118.py",
+      "bytes": 7248,
+      "sha256": "f112b2bf7b48820d2cd00d47795baf428a0bec102706acf9d41bbf5547c62d6c"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-partial-primitive-tests-20261118.py",
+      "bytes": 9833,
+      "sha256": "15650509e2adcffff1e7add2e00f6e9d0c98f0427c398f2eb862e7f43e5e6bde"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-docs-20261118.py",
+      "bytes": 12892,
+      "sha256": "bc60938e6fd78346c9b006f16f8982800bea24b8f9b1268244650eb259e7789b"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-evidence-20261118.py",
+      "bytes": 16489,
+      "sha256": "66018826057d5e32f668bf672ed084452c44caff12d63e925e49aa45d6e92968"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-game-observer-20261118.py",
+      "bytes": 4676,
+      "sha256": "8ca3238d950a605c6ad6d43a50dae2bbe4be865af41ebd13254d9466c5388e6a"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-game-roundtrip-20261118.py",
+      "bytes": 5233,
+      "sha256": "ee9d4af6f7e7f38bae0435ffb3f1e4b3824169dc7addf1d59ecbe7cbea648ec9"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-games-compare-20261118.py",
+      "bytes": 6182,
+      "sha256": "2aa6cb919953268ed0920464993fa2c3db59f3251b8759ee4a055c42462fc5d9"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-line-boundaries-20261118.py",
+      "bytes": 5904,
+      "sha256": "47c199be2ee2436251029badd8acc55510fa7b88404863d12d76cddba5b5446c"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-line-diagnostic-20261118.py",
+      "bytes": 6452,
+      "sha256": "54701b77faa12ddb90d10c8e426ecc4ae542779b644f9f1413825b8615368c94"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-review-fix-20261118.py",
+      "bytes": 3322,
+      "sha256": "e67c8b1c3aabc16bce351a2f8d5f87ac6d37ae8640e6eb209ce3a9ea95edc34f"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-run-20261118.py",
+      "bytes": 1622,
+      "sha256": "ef57bfbc138893b7c19857610004ef91bec4cff14af8687a5bb94b713ee399d2"
+    },
+    {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/worker-sources/ps2-primitive-test-scopes-20261118.py",
+      "bytes": 6380,
+      "sha256": "81e42746817c4c37057afd99752b4649d2b8a3b2564fb2c439f9117cd8941b8d"
+    }
+  ],
+  "direct_child_teardown": {
+    "audit": {
+      "private_file": ".work/m6-partial-primitive/2026-11-18/process-audit.json",
+      "bytes": 11382,
+      "sha256": "f51c70db9d3b32b94c3425bdd122f377d9c7e77b4360f508c1822c7d773f2a36"
+    },
+    "records": 51,
+    "all_recorded_direct_children_reaped": true,
+    "absence_of_detached_descendants_claimed": false
+  },
+  "normal_cards_preserved": true,
+  "package": "C56 remains last qualified package. C57 has not been packaged or signed for distribution.",
+  "open_gates": [
+    "Original Flush invariance for own line-list cases",
+    "Interlace history and broader graphics/campaign fidelity",
+    "Independent full game EE/FPU/RAM, physics/collision/AI and timing/AV sync",
+    "Interactive current 2x both games with real audio and window transitions",
+    "Sustained final-path 1x/2x/3x/4x and 4K performance profiles",
+    "Default backend adoption and removal of superseded code after acceptance",
+    "Actual Linux/Vulkan and Windows/D3D12 builders/runs",
+    "Paid Developer ID/notarization credentials unavailable; no physical replacement controller"
+  ]
+}

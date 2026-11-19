@@ -98,8 +98,9 @@ and full campaigns explicit.
 - [ ] Promote the accepted backend into the default CLI build/run flow with
   origin, cache and state verification; preserve previous runners until acceptance.
 - [ ] Extend scene/effect fidelity, feedback, alpha/PCRTC and state rebuilds.
-  C56 closes the measured 2× intervals; interlacing, partial vertices and
-  extended scenes remain open. [State limits](../evidence/gs-metal-target-state.json).
+  C56/C57 cover measured 2× intervals and unfinished-primitive transport.
+  Flush invariance, interlacing and extended scenes remain open.
+  [Targets](../evidence/gs-metal-target-state.json) · [Primitives](../evidence/gs-primitive-state.json).
 - [x] Isolate color-history loss at 2×: a private counterfactual restores both
   games' first frame and 96 own histories at 1×/2×/4×; a subpixel control
   retains binary/state/metadata and breaks equality again.
@@ -109,6 +110,10 @@ and full campaigns explicit.
   retain all 61 post-load images, entire final state and PCM in both games.
   Own 1×/2×/4× histories and >16 MiB capacity checked; general fidelity and
   interactive acceptance remain open. [C56](../evidence/gs-metal-target-state.json).
+- [x] Transport unfinished vertices/cursors in GS4, retaining GS1/2/3 reads.
+  918 own cases, buffer growth and both-game 2× replays checked. Original-core
+  flush invariance still fails; no general fidelity acceptance.
+  [C57](../evidence/gs-primitive-state.json).
 - [x] Expose original GS/Metal command timing without new GPU waits;
   own 1×/2×/4× controls and both-game replays preserved.
   [Metric and limits](../evidence/gs-metal-timing.json).

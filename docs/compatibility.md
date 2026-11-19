@@ -91,6 +91,11 @@ imagens. São trechos finitos no mesmo runtime, sem aceite de campanha,
 timing independente, escuta, janela ou FPS sustentado.
 [Evidência C56](evidence/gs-metal-target-state.json).
 
+C57 conserva também os vértices/cursores pendentes no GS4 e repete os
+61 frames pós-load, estado e PCM dos dois jogos em 2×. O transporte passa;
+o teste estrito de invariância de Flush mantém 54 casos próprios reprovados.
+Fidelidade geral segue aberta. [Escopo C57](evidence/gs-primitive-state.json).
+
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com
 o AOT nativo; estados e timing dos jogos mantêm validação independente aberta.

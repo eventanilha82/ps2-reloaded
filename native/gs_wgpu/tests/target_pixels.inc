@@ -75,9 +75,10 @@ void target_pixels_checks() {
         }
         // Real AotSession envelope, de/interleave dirty records and compressed data.
         subject.reset(); subject.send(3, rta_clear_packet(47, 79)); subject.send(3, rta_gradient(3));
-        const auto stable = subject.save(); require(history_word(stable, 8) == 3, "target_pixels_Metal_writes_format3");
+        const auto stable = subject.save(); require(history_word(stable, 8) == 4, "target_pixels_Metal_writes_format4");
         const std::size_t history = 260 + history_word(stable, 256);
-        const std::size_t body = history + 4 + history_word(stable, history) * 16;
+        const std::size_t primitive_at = history + 4 + history_word(stable, history) * 16;
+        const std::size_t body = primitive_at + 4 + history_word(stable, primitive_at);
         const std::size_t count_offset = body + 152 + 4 + history_word(stable, body + 152) * 36;
         require(history_word(stable, count_offset) > 0, "target_pixels_envelope_contains_GPU_targets");
         const std::size_t first = count_offset + 4; std::vector<std::vector<u8>> malformed;
@@ -121,7 +122,9 @@ void target_pixels_checks() {
         for (std::size_t i = 0; i < continued.targets.size(); ++i)
             equal("target_pixels_partial_pass_preserves_untouched_regions", resumed.targets[i].pixels, continued.targets[i].pixels);
         subject.reset(); subject.load(stable); equal("target_pixels_full_envelope_roundtrip", subject.save(), stable);
-        auto old2 = stable; history_word(old2, 8, 2); old2.erase(old2.begin() + body, old2.end() - 8); rehash(old2);
+        auto old3 = stable; history_word(old3, 8, 3); old3.erase(old3.begin() + primitive_at, old3.begin() + body); rehash(old3);
+        subject.load(old3); require(!g_texture_cache->GetSnapshotTargets().empty(), "target_pixels_legacy3_retains_GPU_history");
+        auto old2 = stable; history_word(old2, 8, 2); old2.erase(old2.begin() + primitive_at, old2.end() - 8); rehash(old2);
         subject.load(old2); require(g_texture_cache->GetSnapshotTargets().empty(), "target_pixels_legacy2_has_no_invented_GPU_history");
         auto old1 = old2; history_word(old1, 8, 1); old1.erase(old1.begin() + history, old1.end() - 8); rehash(old1);
         subject.load(old1); require(g_texture_cache->GetSnapshotTargets().empty(), "target_pixels_legacy1_remains_readable");

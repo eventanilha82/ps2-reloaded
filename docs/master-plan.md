@@ -99,9 +99,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [ ] Promover o backend aceito ao fluxo padrão de build/run da CLI, com
   origem, cache e estado verificados; preservar os runners anteriores até o aceite.
 - [ ] Ampliar fidelidade de cenas/efeitos, feedback, alpha/PCRTC e reconstrução
-  de estado. C56 fecha os intervalos 2× medidos; entrelaçamento, vértices
-  parciais e cenas prolongadas continuam abertos.
-  [Limites de estado](evidence/gs-metal-target-state.json).
+  de estado. C56/C57 cobrem os intervalos 2× medidos e o transporte de
+  primitivas pendentes. Invariância de Flush, entrelaçamento e cenas
+  prolongadas continuam abertos.
+  [Targets](evidence/gs-metal-target-state.json) · [Primitivas](evidence/gs-primitive-state.json).
 - [x] Isolar a perda de histórico de cor em 2×: contrafactual privado recupera
   o primeiro frame dos dois jogos e 96 históricos próprios em 1×/2×/4×;
   controle de subpixels mantém binário/estado/metadados e volta a falhar.
@@ -112,6 +113,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   em processos novos. Históricos próprios 1×/2×/4× e capacidade >16 MiB
   conferidos; não encerra fidelidade geral ou aceite interativo.
   [C56](evidence/gs-metal-target-state.json).
+- [x] Transportar vértices/cursores pendentes no GS4 e manter leitura GS1/2/3.
+  918 casos próprios, crescimento de buffers e replays dos dois GoWs em 2×
+  conferidos. O gate de invariância de Flush permanece reprovado no núcleo
+  original; não há aceite geral de fidelidade. [C57](evidence/gs-primitive-state.json).
 - [x] Expor o tempo de comandos do GS/Metal pela API original, sem novas
   esperas GPU; controles próprios 1×/2×/4× e replays dos dois jogos preservados.
   [Métrica e limites](evidence/gs-metal-timing.json).

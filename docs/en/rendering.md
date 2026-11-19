@@ -27,9 +27,9 @@ another read can return pixels from the newer buffer. The session refuses
 save/load with a pending cached read, including before the first qword.
 Validation uses only the pinned layout/revision; it does not reconstruct data
 from VRAM. The current read remains intact after refusal. C56 adds targets
-to GS/Metal; interlace history and partially assembled primitives need
-separate validation;
-the fixture saves a partial GIF AD packet before its vertices.
+and C57 retains unfinished vertices in GS/Metal. Interlace history and Flush
+invariance retain separate acceptance criteria. The C41 partial-GIF fixture
+saves the AD packet before its vertices.
 
 Own 1×/2×/4× fixtures compare VRAM/FIFO and composition with direct Metal and
 analytic patterns, covering path interleaving, invalid state, frame dedup,
@@ -63,8 +63,8 @@ actually created after GIF drawing. A same-binary control omits only the history
 and detects cold creation. In the C44 GoW I 1× replay, 107 post-load
 sampled images and the final GS state equal continuous execution. GoW II
 retains equal final GS state, but the first resumed frame still has 519 differing
-pixels, maximum delta 1. GPU pixel history, interlacing and incomplete
-primitives remain outside the contract.
+pixels, maximum delta 1. In format 2, GPU pixel history, interlacing and
+incomplete primitives remain outside the contract.
 [C44 evidence and limits](../evidence/gs-target-history.json).
 
 Native dimensions and upscaled pixels have different contracts. Freeze stores
@@ -110,9 +110,9 @@ binding are checked before `Defrost`. Later GPU allocation failure has no
 transactional rollback guarantee. Readbacks/waits occur at state boundaries,
 without a new wait in normal frames.
 
-GS/Metal reads formats 1/2 with their missing data. GS/wgpu stays on format 2;
-machine snapshots remain v12/v13 according to the mixer. Interchange with
-full PCSX2, interlace history and partly assembled vertices remain unaccepted.
+GS/Metal format 4 retains this transport and reads 1/2/3 with their missing
+data. GS/wgpu stays on format 2; machine snapshots remain v12/v13 according
+to the mixer. Interchange with full PCSX2 and interlace history remain unaccepted.
 
 The gate compares a restored session against continuous original Metal, with
 no oracle load. It includes 96 histories at 1×/2×/4×, physical planes at
@@ -126,6 +126,25 @@ snapshot, EE cycles and PCM suffix match continuous execution, including the
 first frame. PCM is before SDL transport; listening, AV sync, longer scenes
 and independent timing retain separate criteria.
 [Implementation, controls and limits](../evidence/gs-metal-target-state.json).
+
+## Unfinished primitives in snapshots
+
+C57 adds unfinished vertices, `head/next` cursors, the XY counter/four slots,
+fan head and buffer-switch marker to GS4. A data API in `GSState.h` keeps
+original assembly and raster logic. `next` may exceed the stored count after
+a fan flush; the core uses the XY counter modulo four, without normalizing it.
+
+The little-endian codec bounds the list to 1,048,576 32-byte vertices,
+binds PRIM to the original payload and validates lengths/cursors before
+`Defrost`. The checksum stays outside the payload reader. Allocation reuses
+native buffer growth. GS1/2/3 remain readable without inventing missing
+vertices; GS/wgpu keeps its earlier format.
+
+The transport comparison uses original GS after the same save boundary.
+The strict save-versus-uninterrupted comparison remains separate: it still
+fails in 54 own line-list cases. Both GoW replays preserve images/state/PCM
+at 2×; this does not close general fidelity or timing.
+[Data, controls and limits](../evidence/gs-primitive-state.json).
 
 ## RTA clear alpha in the experimental GS
 

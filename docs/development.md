@@ -234,22 +234,26 @@ AOT e cards não são reescritos por essa entrada.
 
 Snapshots da máquina GS/Metal usam v12 com web-recomp e v13 com pcsx2,
 com identidade explícita. GS/wgpu usa v11 e lê v10; o normal permanece v7.
-O envelope interno GS/Metal formato 3 conserva targets físicos, épocas,
-transferências e cursores GIF; lê 1/2 com suas limitações anteriores.
+O envelope interno GS/Metal formato 4 conserva targets físicos, épocas,
+transferências, cursores GIF e primitivas pendentes; lê 1/2/3 com suas
+limitações anteriores.
 GS/wgpu mantém formato 2. O Rust vincula a versão do envelope à origem do
 artefato. Paridade visual completa, desempenho/áudio com foco e outras
 plataformas mantêm aceite separado.
 [Estado e limites](rendering.md#estado-físico-dos-targets-gsmetal).
 
 O componente prepara uma árvore ativa completa, identificada pelas receitas,
-com duas adaptações: clear RTA em `GSRendererHW.cpp` e transporte do histórico
-em `GSTextureCache.h`. Todos os outros arquivos conservam seus hashes.
+com três adaptações: clear RTA em `GSRendererHW.cpp`, transporte do histórico
+em `GSTextureCache.h` e acesso aos vértices/cursores em `GSState.h`. Todos os outros arquivos conservam seus hashes.
 Fontes, includes relativos, PCH e consumidores usam a mesma árvore; isso evita
 compilar declarações diferentes da mesma classe. O inventário completo é
 conferido antes/depois do build. Header alterado, arquivo extra ou link causam
 recusa; o cache inconsistente não é reparado silenciosamente. O receipt
-distingue as duas adaptações dos 2.934 originais intactos.
-A fixture aceita `--strict-upscaled-rta-history` para expor as falhas conhecidas
+distingue as três adaptações dos 2.934 originais intactos.
+Na fixture Metal, `--strict-flush-invariance` compara salvar com executar
+sem salvar; retorna não zero nas diferenças do núcleo original, mesmo quando
+o transporte GS4 passa. A fixture aceita `--strict-upscaled-rta-history`
+para expor as falhas conhecidas
 do histórico ampliado. [Mecanismo e limites](rendering.md#alfa-dos-clears-rta-no-gs-experimental).
 
 ## Pacote e bootstrap

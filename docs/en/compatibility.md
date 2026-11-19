@@ -90,6 +90,11 @@ on the same runtime, without campaign, independent timing, listening,
 window or sustained-FPS acceptance.
 [C56 evidence](../evidence/gs-metal-target-state.json).
 
+C57 also retains unfinished vertices/cursors in GS4 and repeats all
+61 post-load frames, state and PCM for both games at 2×. Transport passes;
+strict Flush invariance retains 54 failing own cases. General fidelity
+remains open. [C57 scope](../evidence/gs-primitive-state.json).
+
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
 native AOT; independent game-state and timing acceptance remains open.

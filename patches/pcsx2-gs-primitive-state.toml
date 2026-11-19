@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# C57: expose bounded data-only vertex/cursor transport after a frontend flush.
+# Class layout, raster logic, culling and primitive assembly stay unchanged.
+[[files]]
+path = "pcsx2/GS/GSState.h"
+before_sha256 = "8c4d2c7c1503e26bb01a655342e3fa56ffbdb3dca3909f173072112c9320fe12"
+after_sha256 = "881ef4b681d4d02f66bb600d8204492e6c2ec17f988f9f3aecd06f908a61bbbf"
+
+[[files.edits]]
+before = '''
+	void ResetDrawBuffers();
+'''
+after = '''
+	// Data-only supplement for embeddings whose snapshots may split a primitive.
+	// Call after Flush. Drawing, culling, strip/fan assembly and buffers remain
+	// owned by the original frontend; no pointers or class layout are serialized.
+	struct SnapshotVertices
+	{
+		std::vector<GSVertex> vertices;
+		u32 head = 0, next = 0, xy_tail = 0;
+		GSVector4i xy[4] = {}, xyhead = {};
+		u64 prim = 0;
+		bool recent_buffer_switch = false;
+	};
+
+	bool GetSnapshotVertices(SnapshotVertices& state, u32 limit) const
+	{
+		if (m_used_buffers_idx != 1 || m_current_buffer_idx != 0 || m_index->tail || m_vertex->tail > limit)
+			return false;
+		state.vertices.assign(m_vertex->buff, m_vertex->buff + m_vertex->tail);
+		state.head = m_vertex->head; state.next = m_vertex->next; state.xy_tail = m_vertex->xy_tail;
+		for (unsigned i = 0; i < 4; ++i) state.xy[i] = m_vertex->xy[i];
+		state.xyhead = m_vertex->xyhead; state.prim = m_env.PRIM.U64;
+		state.recent_buffer_switch = m_recent_buffer_switch;
+		return true;
+	}
+
+	bool SetSnapshotVertices(const SnapshotVertices& state, u32 limit)
+	{
+		if (m_used_buffers_idx != 1 || m_current_buffer_idx != 0 || m_index->tail ||
+			state.vertices.size() > limit || state.head > state.vertices.size() || state.next > limit || state.prim != m_env.PRIM.U64)
+			return false;
+		while (m_max_vertex_count < state.vertices.size()) GrowVertexBuffer();
+		for (size_t i = 0; i < state.vertices.size(); ++i) m_vertex->buff[i] = state.vertices[i];
+		m_vertex->head = state.head; m_vertex->tail = static_cast<u32>(state.vertices.size());
+		m_vertex->next = state.next; m_vertex->xy_tail = state.xy_tail;
+		for (unsigned i = 0; i < 4; ++i) m_vertex->xy[i] = state.xy[i];
+		m_vertex->xyhead = state.xyhead; m_recent_buffer_switch = state.recent_buffer_switch;
+		return true;
+	}
+
+	void ResetDrawBuffers();
+'''

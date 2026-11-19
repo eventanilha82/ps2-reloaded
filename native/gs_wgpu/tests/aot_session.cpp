@@ -26,6 +26,7 @@
 #include <thread>
 #ifdef PS2_RELOADED_GS_METAL
 #include "gs_wgpu/TargetState.h"
+#include "gs_wgpu/PrimitiveState.h"
 #include "gs_wgpu/MetalDevice.h"
 void snapshot_test_clear_stencil(GSTexture& texture, std::uint8_t value);
 #include <CoreFoundation/CFRunLoop.h>
@@ -222,6 +223,7 @@ void rehash(std::vector<u8>& state) {
 #include "target_history.inc"
 #ifdef PS2_RELOADED_GS_METAL
 #include "target_pixels.inc"
+#include "primitive_state.inc"
 #endif
 void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qwords) {
     std::vector<u32> first(64 * 64), second(64 * 64);
@@ -243,9 +245,12 @@ void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qword
     const size_t history_at = 260 + payload.size();
     const auto end_history = history_at + 4 + history_word(imported, history_at) * 16;
 #ifdef PS2_RELOADED_GS_METAL
-    require(history_word(imported, 256) == payload.size() && history_word(imported, 8) == 3 &&
-        imported.size() >= end_history + 160 + 8, "session_FIFO_payload_matches_pinned_container");
-    (void)gswgpu::target_state::decode(std::span<const u8>(imported).subspan(end_history, imported.size() - end_history - 8));
+    require(history_word(imported, 256) == payload.size() && history_word(imported, 8) == 4 &&
+        imported.size() >= end_history + 4 + 108 + 160 + 8, "session_FIFO_payload_matches_pinned_container");
+    const auto vertex_bytes = history_word(imported, end_history);
+    (void)gswgpu::primitive_state::decode(std::span<const u8>(imported).subspan(end_history + 4, vertex_bytes));
+    const auto target_at = end_history + 4 + vertex_bytes;
+    (void)gswgpu::target_state::decode(std::span<const u8>(imported).subspan(target_at, imported.size() - target_at - 8));
 #else
     require(history_word(imported, 256) == payload.size() && history_word(imported, 8) == 2 &&
         imported.size() == end_history + 8, "session_FIFO_payload_matches_pinned_container");
@@ -320,14 +325,21 @@ void state_rejections(Subject& subject) {
 }
 }
 int main(int argc, char** argv) {
-    if (argc != 2 && (argc != 3 || std::string_view(argv[2]) != "--strict-upscaled-rta-history")) return 2;
-    const bool strict_upscaled_history = argc == 3;
+    if (argc < 2 || argc > 4) return 2;
+    bool strict_upscaled_history = false, strict_flush = false;
+    for (int i = 2; i < argc; ++i) {
+        const std::string_view option(argv[i]);
+        if (option == "--strict-upscaled-rta-history") strict_upscaled_history = true;
+        else if (option == "--strict-flush-invariance") strict_flush = true;
+        else return 2;
+    }
     std::setvbuf(stdout, nullptr, _IOLBF, 0); ps2::host::AutoreleasePool pool;
     EmuFolders::Resources = argv[1]; cpuinfo_initialize();
     try {
 #ifdef PS2_RELOADED_GS_METAL
         gswgpu::Context* context = nullptr;
 #else
+        if (strict_flush) return 2;
         ProbeContext host; gswgpu::Context retained_context(host.instance, host.adapter, host.device);
         auto* context = &retained_context;
 #endif
@@ -388,6 +400,7 @@ int main(int argc, char** argv) {
         { UI ui; Subject subject(context, 1); target_history_checks(subject); }
 #ifdef PS2_RELOADED_GS_METAL
         target_pixels_checks();
+        primitive_state_checks(strict_flush);
 #endif
         concurrent_constructors(context); release_gs_host_memory();
         std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);

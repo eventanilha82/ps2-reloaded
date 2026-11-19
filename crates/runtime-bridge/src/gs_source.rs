@@ -53,9 +53,10 @@ fn active_source_path(source: &Path) -> Result<PathBuf> {
         .context("GS source has no cache parent")?
         .join("overrides")
         .join(digest(format!(
-            "{}{}",
+            "{}{}{}",
             source_patch::GS_FRONTEND_PATCH,
-            source_patch::GS_CACHE_PATCH
+            source_patch::GS_CACHE_PATCH,
+            source_patch::GS_PRIMITIVE_PATCH
         )))
         .join(source.file_name().context("GS source has no name")?))
 }
@@ -69,6 +70,10 @@ fn derived_files(source: &Path) -> Result<BTreeMap<String, String>> {
         (
             format!("pcsx2/{}", source_patch::GS_CACHE_HEADER),
             source_patch::gs_cache_header(source)?,
+        ),
+        (
+            format!("pcsx2/{}", source_patch::GS_PRIMITIVE_HEADER),
+            source_patch::gs_primitive_header(source)?,
         ),
     ]))
 }
@@ -429,6 +434,7 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
     verify(&source, &recipe, cancel)?;
     let frontend = source_patch::gs_frontend(&source)?;
     let cache_header = source_patch::gs_cache_header(&source)?;
+    let primitive_header = source_patch::gs_primitive_header(&source)?;
     let (active_source, active_tree) = prepare_active(&source, cancel)?;
     let frontend_path = active_source.join(source_patch::GS_FRONTEND_PATH);
     let include_root = active_source.join("pcsx2");
@@ -443,9 +449,10 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
             "format":1,"pcsx2_commit":recipe.pcsx2_commit,"archive_sha256":recipe.archive_sha256,
             "files_verified":recipe.files,"bytes_verified":recipe.bytes,"tree_sha256":recipe.tree_sha256,
             "helpers_sha256":recipe.helpers_output_sha256,"recipe_sha256":digest(RECIPE),"source_files_changed":0,
-            "active_source_overrides":2,"frontend_source":source_patch::GS_FRONTEND_PATH,
+            "active_source_overrides":3,"frontend_source":source_patch::GS_FRONTEND_PATH,
             "frontend_patch_sha256":digest(source_patch::GS_FRONTEND_PATCH),"frontend_sha256":digest(&frontend),
             "cache_header_patch_sha256":digest(source_patch::GS_CACHE_PATCH),"cache_header_sha256":digest(&cache_header),
+            "primitive_header_patch_sha256":digest(source_patch::GS_PRIMITIVE_PATCH),"primitive_header_sha256":digest(&primitive_header),
             "active_tree_sha256":active_tree.sha256,"active_tree_files":active_tree.files,"active_tree_bytes":active_tree.bytes
         }))?,
     )?;

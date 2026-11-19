@@ -625,3 +625,18 @@ esse gate com snapshots GS3 próprios. Atualização manual preserva dados,
 AOT próprio e artefato GS2 anterior. O ambiente usa dependências preparadas;
 assinatura de distribuição, instalação limpa e desempenho mantêm aceite próprio.
 [Qualificação do pacote](evidence/macos-gs3-package.json).
+
+## C57 — Primitivas pendentes no estado GS/Metal
+
+Destino: ponte GS/AOT própria; rascunho local, sem envio. O Freeze v9 não
+transporta os vértices em montagem. GS4 acrescenta dados tipados dos buffers,
+cursores e histórico XY, vinculados a PRIM. Um accessor na árvore auditada
+reutiliza o crescimento original, sem mudar layout de classe, montagem ou
+raster. A validação exclui o checksum do payload e precede Defrost; formatos
+anteriores continuam legíveis sem reconstruir dados que não continham.
+
+Transporte qualificado com geometria própria e regressão finita dos dois
+jogos em 2×. O gate salvar/execução contínua permanece reprovado no GS
+original; fidelidade global, timing e aceite interativo continuam abertos.
+[Contrato](rendering.md#primitivas-pendentes-nos-snapshots) ·
+[Evidência](evidence/gs-primitive-state.json).

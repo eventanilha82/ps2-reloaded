@@ -233,21 +233,24 @@ AOT or cards.
 
 GS/Metal machine snapshots use v12 with web-recomp and v13 with pcsx2,
 with explicit identity. GS/wgpu uses v11 and reads v10; normal snapshots stay v7.
-The internal GS/Metal format-3 envelope retains physical targets, epochs,
-transfers and GIF cursors; it reads 1/2 with their earlier limitations.
+The internal GS/Metal format-4 envelope retains physical targets, epochs,
+transfers, GIF cursors and unfinished primitives; it reads 1/2/3 with their
+earlier limitations.
 GS/wgpu retains format 2. Rust binds the envelope version to artifact origin.
 Full visual parity, focused performance/audio and other platforms retain
 separate acceptance.
 [State and limits](rendering.md#physical-gsmetal-target-state).
 
 The component prepares a complete active tree addressed by its recipes, with
-two adaptations: RTA clear in `GSRendererHW.cpp` and history transport in
-`GSTextureCache.h`. All other files retain their hashes. Sources, relative
+three adaptations: RTA clear in `GSRendererHW.cpp`, history transport in
+`GSTextureCache.h` and vertex/cursor access in `GSState.h`. All other files retain their hashes. Sources, relative
 includes, PCH and consumers use the same tree, avoiding inconsistent class
 declarations. Its complete inventory is checked before/after build. A changed
 header, extra file or link is refused; inconsistent caches are not silently
-repaired. Receipts distinguish both adaptations from the 2,934 intact originals.
-The fixture accepts `--strict-upscaled-rta-history` to expose known
+repaired. Receipts distinguish all three adaptations from the 2,934 intact originals.
+In the Metal fixture, `--strict-flush-invariance` compares saving against
+uninterrupted execution; original-core differences return nonzero even when
+GS4 transport passes. The fixture accepts `--strict-upscaled-rta-history` to expose known
 upscaled-history failures. [Mechanism and limits](rendering.md#rta-clear-alpha-in-the-experimental-gs).
 
 ## Package and bootstrap

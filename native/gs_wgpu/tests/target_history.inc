@@ -50,7 +50,7 @@ void target_history_draw_checks(Subject& subject) {
 }
 void target_history_checks(Subject& subject) {
 #ifdef PS2_RELOADED_GS_METAL
-    constexpr unsigned current_format = 3;
+    constexpr unsigned current_format = 4;
 #else
     constexpr unsigned current_format = 2;
 #endif
