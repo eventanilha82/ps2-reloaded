@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **GS4/C57/C58 package:** macOS consumer rebuilds both GoW AOT programs
+  and preserves images/state/PCM in 2× resumes. Graphical GS3 states load
+  and resave as GS4; ad hoc signing and prepared dependencies retain
+  distribution limits.
+
 - **GS upload diagnostic:** GIF/FIFO, physical-channel and affine-field
   controls separate VRAM coherence from alignment. Global phase change
   rejected; runtime and shaders retained.

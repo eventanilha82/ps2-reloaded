@@ -103,32 +103,37 @@ aceite de consumo, jogos, janela/áudio e desempenho separado.
 
 ## Qualificação atual
 
-O ZIP `efcf574`, de `main` limpa, contém C56 e as entradas GS/Metal fixadas.
-Inventário, CLI ARM64 e assinatura ad hoc foram conferidos fora do checkout.
-A atualização C55→C56 em uma instalação de teste preserva os 14.973 registros
-privados observados, incluindo duas cópias de cards salvos, configuração e
-AOT próprio. A CLI nova verifica/executa o artefato anterior; GS2 continua
-legível e pode ser regravado como GS3.
+O ZIP do commit `3ad60a4`, de `main` limpa, contém GS4/C57/C58 e as entradas GS/Metal
+fixadas. Inventário, CLI ARM64, fontes/shaders e assinaturas ad hoc são
+conferidos numa extração fora do checkout. O consumidor compila com
+ferramentas/dependências já instaladas; não executa o compilador Rust nem
+Cargo e não baixa outra
+versão de ferramenta.
 
-Rust/CMake reconstrói o GS3 usando as fontes/shaders do ZIP. O programa próprio
-exercita os dois mixers, estados v12/v13, recusas cruzadas e escalas 1×/2×/4×.
-Os testes de pixels e estado do componente passam nesse build. Os dois GoWs geram AOT
-novo a partir das ISOs na instalação atualizada e completam boot/menu/gameplay
-em 2×, com vinte capturas e WAVs iguais ao controle do mesmo runtime.
+O programa MIPS próprio verifica seleção de escala/mixer, estados v12/v13,
+recusas cruzadas e leitura GS3 com regravação GS4. Esses seis runs não emitem
+GIF nem desenham. Os testes de pixels/históricos do componente GS e os dois
+jogos verificam o caminho gráfico separadamente. GoW I/II geram AOT novo das
+ISOs e completam boot/menu/gameplay em 2×, com capturas e PCM conferidos.
 
-A comparação contínua/retomada no pacote exige 61/61 imagens pós-load, estado
-final inteiro, ciclos EE e sufixo PCM exatos por jogo. Inclui o primeiro frame;
-a fronteira PCM é medida por observador cuja saída coincide com a execução
-comum. O controle de input altera imagens, PCM e estado. Comparar C54/GS2 com
-C56/GS3 permanece distinto de aceitar estado inteiro entre revisões; as
-diferenças brutas e o layout de threads ficam na evidência.
+A retomada exige todas as 61 imagens pós-load, estado final inteiro, ciclos
+EE e sufixo PCM exatos por jogo, incluindo o primeiro frame. A fronteira PCM
+é observada sem alterar a saída. Um controle de input muda imagens, estado
+e áudio. Saves GS3 anteriores com targets gráficos preenchidos também
+carregam no GS4: cinco frames e o trecho PCM coincidem em cada jogo. Esse
+controle não homologa montagem pendente ausente no formato antigo.
 
-Os subprocessos de build/run negam rede e leitura do checkout; os runners
-nativos também negam Homebrew/cache GS. O ambiente usa dependências de build
-preparadas no mesmo Mac. Os registros de processos auditam filhos diretos;
-não certificam todos os descendentes. Instalação limpa, updater automático,
-adoção padrão, escuta/AV sync, janela e FPS mantêm aceite próprio.
-[Artefato, atualização e gates C56](evidence/macos-gs3-package.json).
+Builds negam rede e leitura do checkout; runners nativos também negam
+Homebrew/cache GS. Recursos e oito dylibs acompanham cada runner. O aceite
+é no mesmo Mac com dependências preparadas; não certifica máquina limpa,
+janela, áudio físico, AV sync, FPS ou fidelidade PS2 independente. Os registros
+auditam filhos diretos, sem afirmar cobertura de todos os descendentes.
+[Artefato e gates GS4](evidence/macos-gs4-package.json).
+
+A atualização manual C55→C56 preservou cards/configuração/AOT no mesmo
+caminho. A sobreposição do payload GS4 ainda não foi repetida nesta rodada;
+updater automático e adoção padrão continuam abertos.
+[Escopo da atualização anterior](evidence/macos-gs3-package.json).
 
 ## Bibliotecas do GS/Metal
 
@@ -150,7 +155,7 @@ sem janela, com áudio dummy, que não aceitam fidelidade dos jogos ou FPS.
 [Evidência e limites](evidence/macos-gs-libraries.json).
 
 O runtime padrão e a opção GS/Metal conservam contratos separados.
-O pacote GS3 tem qualificação local com dependências preparadas; adoção,
+O pacote GS4 tem qualificação local com dependências preparadas; adoção,
 instalação limpa e distribuição confiável permanecem abertas.
 
 ## Critérios de entrega

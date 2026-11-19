@@ -168,16 +168,19 @@ stretched output does not satisfy the requirement.
 - [x] Pinned GS/Metal transitive dylibs/notices copied by hash with relative
   load paths. Own outside-project probe and both-game boots with Homebrew/GS
   caches denied. [Scope](../evidence/macos-gs-libraries.json).
-- [x] Clean-main opt-in GS3 package with hashed sources/shaders; bootstrap,
-  AOT/GS build and own 1×/2×/4× program outside the checkout. Fresh builds
-  of both GoWs pass 2× boot/menu/gameplay and strict resumption. Network/
-  checkout reads denied, no Rust; build headers/dylibs already installed.
-  [C56 scope](../evidence/macos-gs3-package.json).
-- [x] Manual same-path update over intact payload, with preflight/inventory
+- [x] Clean-main opt-in GS4/C57/C58 package: hashed sources/shaders,
+  bootstrap/build without consumer Rust/Cargo and component gates.
+  Fresh AOT for both GoWs preserves all 61 post-load images, entire state,
+  cycles and PCM at 2×. Earlier graphical GS3 state loads and can be resaved
+  as GS4; five frames/PCM checked per game. Prepared dependencies;
+  no window/FPS or clean-machine acceptance.
+  [GS4 scope](../evidence/macos-gs4-package.json).
+- [x] Manual C55→C56 same-path update over intact payload, with preflight/inventory
   and preserved cards, settings and own AOT. The new CLI verifies/runs the
   previous GS2 artifact; legacy state remains readable by GS3. Clean-machine
   installation, automatic updating and default adoption remain open.
   [Scope](../evidence/macos-gs3-package.json).
+  GS4 payload overlay still requires its own revalidation.
 
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.

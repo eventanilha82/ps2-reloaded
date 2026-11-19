@@ -172,16 +172,19 @@ esticar a saída não atende ao critério.
 - [x] Dylibs transitivas GS/Metal e avisos fixados/copiados por hash, com
   caminhos relativos. Prova própria fora do projeto e boots dos dois jogos
   com Homebrew/cache GS negados. [Escopo](evidence/macos-gs-libraries.json).
-- [x] Pacote GS3 opt-in de `main` limpa com fontes/shaders por hash;
-  bootstrap, build AOT/GS e programa próprio em 1×/2×/4× fora do checkout.
-  Novos builds dos dois GoWs passam boot/menu/gameplay e retomada estrita
-  em 2×. Rede/checkout negados, sem Rust; headers/dylibs já instalados.
-  [Escopo C56](evidence/macos-gs3-package.json).
-- [x] Atualização manual no mesmo caminho sobre payload íntegro, com
+- [x] Pacote GS4/C57/C58 opt-in de `main` limpa: fontes/shaders por hash,
+  bootstrap/build sem Rust/Cargo no consumidor e gates do componente.
+  AOT novo dos dois GoWs preserva 61/61 imagens pós-load, estado inteiro,
+  ciclos e PCM em 2×. GS3 gráfico anterior carrega e pode ser regravado
+  como GS4; cinco frames/PCM conferidos por jogo. Dependências preparadas;
+  sem aceite de janela/FPS ou instalação limpa.
+  [Escopo GS4](evidence/macos-gs4-package.json).
+- [x] Atualização manual C55→C56 no mesmo caminho sobre payload íntegro, com
   preflight/inventário, cards, configuração e AOT próprio preservados.
   CLI nova verifica/executa o artefato GS2 anterior; estado legado legível
   pelo GS3. Máquinas limpas, updater automático e adoção padrão continuam
   abertos. [Escopo](evidence/macos-gs3-package.json).
+  A sobreposição do payload GS4 ainda precisa de revalidação própria.
 
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.

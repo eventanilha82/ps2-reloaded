@@ -1,0 +1,713 @@
+{
+  "format": 1,
+  "date": "2026-11-19",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "same_host_prepared_consumer": "PASS in declared finite scope",
+    "actual_new_GoW_AOT_GIF_GPU_chain": "PASS in both replay intervals",
+    "current_GS4_snapshot_and_PCM_roundtrip": "PASS in both replay intervals",
+    "real_GS3_graphical_state_read_and_GS4_resave": "PASS in two short controls",
+    "default_backend_or_mixer_adopted": false,
+    "M5_M6_M7_complete": false,
+    "trusted_macOS_release": false,
+    "Linux_Windows_builder_or_execution_accepted": false
+  },
+  "artifact": {
+    "directory": ".work/m7-package/1795062716891712000/ps2-reloaded-macos-arm64",
+    "archive": "dist/ps2-reloaded-macos-arm64-1795062716891712000.zip",
+    "sha256": "72482d523ecd664c37680d3caa8bf1970448092c17b5e090125f9841a411356e",
+    "bytes": 28849254,
+    "source_commit": "3ad60a4663c086feebd79345e7c4122268e681fd",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 552,
+    "native_gs_inputs": true,
+    "result": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/package-01/artifact.json",
+      "bytes": 446,
+      "sha256": "2c4b04aaa597c40e6b95b8cc4d21504da88c7900ce550d735cc954b217b170c3"
+    },
+    "package_inventory": {
+      "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/Installed d'Ação/ps2-reloaded-macos-arm64/package.json",
+      "bytes": 98326,
+      "sha256": "9762e57b24dad8e3e5a340ecf7a0ad72a81092a79d516591744723e81f53debb"
+    },
+    "license_and_sources": "Project sources, pinned GPL PCSX2 archive, matching Metal shaders, Rust/third-party notices. No commercial assets, AOT game code, ISO/BIOS or saves in ZIP.",
+    "developer_ID_or_hardened_distribution_signature": false
+  },
+  "consumer": {
+    "state_record": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/consumer-01/state.json",
+      "bytes": 11617,
+      "sha256": "18556ad61a9d58f0efbbfb5764b3d0a2443e2ccd31386061d027700cf8b71708"
+    },
+    "phase_record": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/consumer-01/phases.json",
+      "bytes": 11796,
+      "sha256": "a9bd779eccdbb6c37dc111270873c28cea9b3e69c68c97084b89c52cfe8a3e0a"
+    },
+    "outside_source_checkout": true,
+    "path_case": "Spaces, apostrophe and non-ASCII characters",
+    "dependencies": "Prepared copies of pinned repositories/artifacts and existing headers/libraries on this same Mac; no clean-machine or download/bootstrap network acceptance.",
+    "tools": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/consumer-01/tool-seeding.json",
+      "bytes": 464,
+      "sha256": "7f6a9502fba25c69b10bfa9be6b14c4fd16e8a0f88cba4a399cd22a10a15e17f"
+    },
+    "new_version_install_or_global_tool_change": false,
+    "Rust_Cargo_invoked": false,
+    "CLI_sha256": "2cb79cf8b0d6ed61425c585da1c882564fb91ef1aba6f42eff896abee4d52ba7",
+    "policy": "Controlled positive/negative probes confirm checkout, network and developer-library denial. Runtime also denies GS build cache; packaged runner resources/dylibs remain accessible.",
+    "external_root_not_a_permanent_installation": true
+  },
+  "own_MIPS_program": {
+    "fixture": "video_timing_fixture; own instructions",
+    "runs": [
+      {
+        "spu2": "pcsx2",
+        "scale": 1,
+        "frames": 4,
+        "GS_qwords": 0,
+        "GS_primitives": 0,
+        "host_errors": 0,
+        "log": {
+          "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/Installed d'Ação/ps2-reloaded-macos-arm64/.work/ps2recomp/logs/gsprobe-1795063100038435000.log",
+          "bytes": 1404,
+          "sha256": "910107d3090dbac7838b160546156d392059fae1da9a474f32ef2588608c393c"
+        }
+      },
+      {
+        "spu2": "pcsx2",
+        "scale": 2,
+        "frames": 4,
+        "GS_qwords": 0,
+        "GS_primitives": 0,
+        "host_errors": 0,
+        "log": {
+          "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/Installed d'Ação/ps2-reloaded-macos-arm64/.work/ps2recomp/logs/gsprobe-1795063101950277000.log",
+          "bytes": 1404,
+          "sha256": "2625417653663f64fe8f92b57ad96b817fc9b9e8a2b53749d2d2419d50bb2cba"
+        }
+      },
+      {
+        "spu2": "pcsx2",
+        "scale": 4,
+        "frames": 4,
+        "GS_qwords": 0,
+        "GS_primitives": 0,
+        "host_errors": 0,
+        "log": {
+          "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/Installed d'Ação/ps2-reloaded-macos-arm64/.work/ps2recomp/logs/gsprobe-1795063102576538000.log",
+          "bytes": 1404,
+          "sha256": "8230d65cd5c66e97d0f3c2d02262313fae2f38b64c15d8d49c577337442ddaaa"
+        }
+      },
+      {
+        "spu2": "web-recomp",
+        "scale": 1,
+        "frames": 4,
+        "GS_qwords": 0,
+        "GS_primitives": 0,
+        "host_errors": 0,
+        "log": {
+          "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/Installed d'Ação/ps2-reloaded-macos-arm64/.work/ps2recomp/logs/gsprobe-1795063126764811000.log",
+          "bytes": 1409,
+          "sha256": "0498dcd0e5be5cae82a0c9574a9da61e496c1608d31eba14b58910c4173bff19"
+        }
+      },
+      {
+        "spu2": "web-recomp",
+        "scale": 2,
+        "frames": 4,
+        "GS_qwords": 0,
+        "GS_primitives": 0,
+        "host_errors": 0,
+        "log": {
+          "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/Installed d'Ação/ps2-reloaded-macos-arm64/.work/ps2recomp/logs/gsprobe-1795063127382004000.log",
+          "bytes": 1409,
+          "sha256": "17c4802fa4409464aebe4e5c518b3b969a45e0b3ffb1df7f48683ba208c98ad9"
+        }
+      },
+      {
+        "spu2": "web-recomp",
+        "scale": 4,
+        "frames": 4,
+        "GS_qwords": 0,
+        "GS_primitives": 0,
+        "host_errors": 0,
+        "log": {
+          "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/Installed d'Ação/ps2-reloaded-macos-arm64/.work/ps2recomp/logs/gsprobe-1795063127888337000.log",
+          "bytes": 1409,
+          "sha256": "a8664b513cdcf05070f779f6780b9cb66cfe1c3065d1417330d2fb1c007c4828"
+        }
+      }
+    ],
+    "machine_formats": [
+      13,
+      12
+    ],
+    "GS_format": 4,
+    "states_and_cross_mixer_refusals": true,
+    "legacy_GS3_empty_state_read_and_GS4_resave": true,
+    "scope": "These six runs contain zero GIF qwords/primitives. They validate orchestration/selection/frame limits/state contracts/teardown. Pixel coverage comes from the component and actual game chains below, not these runs."
+  },
+  "packaged_component": {
+    "stdout": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/consumer-01/packaged-native-component.stdout",
+      "bytes": 896264,
+      "sha256": "bb35adfc39f34af87ecb6b967c1aa2cbada786232dd224771f619e1cfed2c790"
+    },
+    "cases": 13486,
+    "checks": 1362343415,
+    "failures": 0,
+    "host_errors": 0,
+    "scope": "Real own GS pixel/state histories in component built from packaged sources; no guest game CPU in this gate.",
+    "known_strict_Flush_invariance_not_accepted": true
+  },
+  "strict_game_gate": {
+    "result": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/strict-comparison.json",
+      "bytes": 13826,
+      "sha256": "e0ed4a3eb2395f882709305111112650565c8a305da312be54bd9a8979d31238"
+    },
+    "method": "Actual bytes of every PPM, whole final snapshot, exact EE cycles and complete PCM suffix at observed submission boundary. No normalization, crop, tolerance, frame skip or offset search.",
+    "same_runtime_control_not_independent_PS2_fidelity": true,
+    "games": [
+      {
+        "game": "gow1",
+        "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "cold_AOT_units": 125,
+        "cold_AOT_exploration": {
+          "frames_per_round": 3600,
+          "round_limit": 8,
+          "halt": "frame limit reached",
+          "imported_developer_AOT": false
+        },
+        "build": {
+          "private_file": ".work/m7-gs4-package/2026-11-19/games/gow1/build-01/result.json",
+          "bytes": 1737,
+          "sha256": "26fdc80bbcb72f7d9238dd946bc9105146722ce01dccb04fb64fe1461e5de769"
+        },
+        "origin": {
+          "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/Installed d'Ação/ps2-reloaded-macos-arm64/.work/ps2recomp/native-gs/artifacts/c8765cfb2a7bd1d273040da62bfd46c4b51ce2988babd9264c7772bd85322469/origin.json",
+          "bytes": 35772,
+          "sha256": "c8765cfb2a7bd1d273040da62bfd46c4b51ce2988babd9264c7772bd85322469"
+        },
+        "runner_sha256": "40f7eba09d80f7da28541c847367eccf81649e0748e2cdd7cda5bb1ac17712ba",
+        "menu_gameplay": {
+          "result": {
+            "private_file": ".work/m7-gs4-package/2026-11-19/games/gow1/run-01/result.json",
+            "bytes": 2283,
+            "sha256": "1217f14778e25f0a61deb3cfd7b9f175bc5686c5089aa044dfbb13301e67be87"
+          },
+          "CLI_boot_frames": 600,
+          "replay_frames": 3001,
+          "internal_scale": 2,
+          "images_equal_to_C54": 10,
+          "entire_WAV_equal_to_C54": true,
+          "EE_cycles_equal_to_C54": true,
+          "C54_snapshot": {
+            "machine": 13,
+            "GS": 2,
+            "bytes": 42105648,
+            "GS_bytes": 4195197,
+            "saved_frame": 3000
+          },
+          "C58_snapshot": {
+            "machine": 13,
+            "GS": 4,
+            "bytes": 45651600,
+            "GS_bytes": 7741149,
+            "saved_frame": 3000
+          },
+          "cross_format_snapshot_equality_accepted": false
+        },
+        "roundtrip": {
+          "seed_frame": 3000,
+          "cut_frame": 3060,
+          "final_state_frame": 3120,
+          "stop_frame": 3121,
+          "internal_scale": 2,
+          "dimensions": [
+            1024,
+            896
+          ],
+          "first_segment_images_equal": 61,
+          "postload_images_compared": 61,
+          "postload_images_equal": 61,
+          "first_postload_image_included": 3061,
+          "entire_final_state_equal": true,
+          "final_EE_cycles_equal": true,
+          "final_EE_cycles": 15355679762,
+          "final_snapshot": {
+            "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/State checks/gow1/continuous-01/final.state",
+            "bytes": 46010827,
+            "sha256": "a204b78194f1f58c37f3f06d1c6ef687eb8af9d64b2c07b7ea7baed8d270fb3a"
+          },
+          "PCM": {
+            "observed_submitted_frames_at_cut": 48064,
+            "entire_continuous_prefix_equal": true,
+            "entire_resumed_suffix_equal": true,
+            "resumed_stereo_frames": 48864,
+            "resumed_PCM_sha256": "49470ee948bc1bc7a50ce4d3abd2ee22ee088c6347ef57d9c217988d79b787a3",
+            "observer_checkpoint_WAV_card_and_all_images_equal": true,
+            "observer": {
+              "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/State checks/gow1/observer-02/result.json",
+              "bytes": 16784,
+              "sha256": "7f929e6f817b431060feaba4ba32288de656876f209044846e953207fbb56d0a"
+            }
+          },
+          "input_control": {
+            "changed_press": "3090:cross:8 -> 3090:triangle:8",
+            "different_images": 28,
+            "first_changed_frame": 3094,
+            "full_state_and_PCM_changed": true
+          },
+          "runs": [
+            {
+              "mode": "continuous",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/continuous-01/result.json",
+                "bytes": 13679,
+                "sha256": "bc17e963c7a131a4e84a71adc612633ecbba2dcba93e3ad6a71426e3df5080ff"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/continuous-01/stderr",
+                "bytes": 4093,
+                "sha256": "1025bc39eb70624b7cfea2fc1e998aa3235f9bc4647b4e78dd9e84b15eaa8ebe"
+              }
+            },
+            {
+              "mode": "first",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/first-01/result.json",
+                "bytes": 8207,
+                "sha256": "826bed0680c947f59f953761088340791d649bb67fc00cf02640bc31e527a39b"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/first-01/stderr",
+                "bytes": 4074,
+                "sha256": "cc4de9bce75a114ccd39950eea47dc83557f64b1185761d764856e5cf104172e"
+              }
+            },
+            {
+              "mode": "resumed",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/resumed-01/result.json",
+                "bytes": 8219,
+                "sha256": "e73e1cfe7140cd119f193c51829a01e075d2b709f2b2bfb342dd8955b4ffb012"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/resumed-01/stderr",
+                "bytes": 4026,
+                "sha256": "d9f1927c50e5f28c36d5500d68c6671031286fb46b632fe59a43ca35cc56afd9"
+              }
+            },
+            {
+              "mode": "input-control",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/input-control-01/result.json",
+                "bytes": 8234,
+                "sha256": "4d4b1d69a41d09b446c9c593067b62c7b4c4e34743a5c122a20f7159602d96c0"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/input-control-01/stderr",
+                "bytes": 4092,
+                "sha256": "9fa3030183c46c8987d74ef943a0a74813a39650ebd267cc298e46ba4e0a8944"
+              }
+            },
+            {
+              "mode": "observed-first",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/observed-first-02/result.json",
+                "bytes": 8112,
+                "sha256": "d86ff0f1d76d9c87268c3cdab5d6deaaed372b2163381bb86bcb148eeb9e4d41"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow1/observed-first-02/stderr",
+                "bytes": 4200,
+                "sha256": "18b937d4a85a93ee5e858549f69d6f31cffbc4cb8585278cb421cc053c9e6c9f"
+              }
+            }
+          ]
+        },
+        "observed_GPU_draw_chain": {
+          "GS_qwords": 410234860,
+          "GS_primitives": 36851588,
+          "host_errors": 0
+        },
+        "legacy_GS3_to_GS4": {
+          "result": {
+            "private_file": ".work/m7-gs4-package/2026-11-19/legacy-games/gow1/result.json",
+            "bytes": 2082,
+            "sha256": "1000cb714de93243c39d89a2912b7ef1e2d9ef71a4fb13e47da320f2006751d1"
+          },
+          "legacy_GS": {
+            "GS_format": 3,
+            "native_GS_bytes": 7864160,
+            "physical_targets": 5
+          },
+          "current_GS": {
+            "GS_format": 4,
+            "native_GS_bytes": 8076603,
+            "physical_targets": 5
+          },
+          "compared_images": 5,
+          "equal_images": 5,
+          "short_PCM_stereo_frames": 4019,
+          "entire_short_PCM_prefix_equal": true,
+          "legacy_seed_and_card_unchanged": true,
+          "pending_assembler_content_coverage_claimed": false,
+          "entire_crossrevision_snapshot_equality_claimed": false
+        }
+      },
+      {
+        "game": "gow2",
+        "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "cold_AOT_units": 128,
+        "cold_AOT_exploration": {
+          "frames_per_round": 3600,
+          "round_limit": 8,
+          "halt": "frame limit reached",
+          "imported_developer_AOT": false
+        },
+        "build": {
+          "private_file": ".work/m7-gs4-package/2026-11-19/games/gow2/build-01/result.json",
+          "bytes": 1736,
+          "sha256": "59bbf0a0eff891bbd6ae02f863a505be0b0fa7718d5b425f42c3bbfe83276371"
+        },
+        "origin": {
+          "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/Installed d'Ação/ps2-reloaded-macos-arm64/.work/ps2recomp/native-gs/artifacts/5dbf07cae63a510cf890ed47770df4648d0f0f44cc0bb382e25d6a34f8fcf1f3/origin.json",
+          "bytes": 35772,
+          "sha256": "5dbf07cae63a510cf890ed47770df4648d0f0f44cc0bb382e25d6a34f8fcf1f3"
+        },
+        "runner_sha256": "de81ae7780785ecc498060911062f633ec1bdd960be41f4bda81c3bd43a34fb5",
+        "menu_gameplay": {
+          "result": {
+            "private_file": ".work/m7-gs4-package/2026-11-19/games/gow2/run-01/result.json",
+            "bytes": 2283,
+            "sha256": "b934f9778660023a242d0cd3fd249f784890483a990a59fd4f10336fc2be3cdf"
+          },
+          "CLI_boot_frames": 600,
+          "replay_frames": 3001,
+          "internal_scale": 2,
+          "images_equal_to_C54": 10,
+          "entire_WAV_equal_to_C54": true,
+          "EE_cycles_equal_to_C54": true,
+          "C54_snapshot": {
+            "machine": 13,
+            "GS": 2,
+            "bytes": 42105602,
+            "GS_bytes": 4195277,
+            "saved_frame": 3000
+          },
+          "C58_snapshot": {
+            "machine": 13,
+            "GS": 4,
+            "bytes": 45845947,
+            "GS_bytes": 7935622,
+            "saved_frame": 3000
+          },
+          "cross_format_snapshot_equality_accepted": false
+        },
+        "roundtrip": {
+          "seed_frame": 3000,
+          "cut_frame": 3060,
+          "final_state_frame": 3120,
+          "stop_frame": 3121,
+          "internal_scale": 2,
+          "dimensions": [
+            1024,
+            896
+          ],
+          "first_segment_images_equal": 61,
+          "postload_images_compared": 61,
+          "postload_images_equal": 61,
+          "first_postload_image_included": 3061,
+          "entire_final_state_equal": true,
+          "final_EE_cycles_equal": true,
+          "final_EE_cycles": 15355679763,
+          "final_snapshot": {
+            "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/State checks/gow2/continuous-01/final.state",
+            "bytes": 45808450,
+            "sha256": "89a891d6dad813c014ad7d9a0d9dfa05da5203403589a96f4eddc5955ba55d1c"
+          },
+          "PCM": {
+            "observed_submitted_frames_at_cut": 48064,
+            "entire_continuous_prefix_equal": true,
+            "entire_resumed_suffix_equal": true,
+            "resumed_stereo_frames": 48864,
+            "resumed_PCM_sha256": "242dcfadffb75831498dd08e4d793507cf4a4dbe5ebd1acadd4a430e827a129b",
+            "observer_checkpoint_WAV_card_and_all_images_equal": true,
+            "observer": {
+              "private_external_file": "/private/tmp/ps2-reloaded-gs4-consumer-vwqcymai/State checks/gow2/observer-02/result.json",
+              "bytes": 16778,
+              "sha256": "76d8979fcfa9acc66f851a1726dae666cb9b2575b8f0bfbd32e7a39b190aca68"
+            }
+          },
+          "input_control": {
+            "changed_press": "3090:cross:8 -> 3090:triangle:8",
+            "different_images": 29,
+            "first_changed_frame": 3093,
+            "full_state_and_PCM_changed": true
+          },
+          "runs": [
+            {
+              "mode": "continuous",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/continuous-01/result.json",
+                "bytes": 13679,
+                "sha256": "c1e9fd1aee1222421d263fadebce585cb750c4bec2d3a28f5784af5d300884ef"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/continuous-01/stderr",
+                "bytes": 4100,
+                "sha256": "df67fd686ea813b54cb0f6d24c25be0897fef5102df6951e76f36898f646ae76"
+              }
+            },
+            {
+              "mode": "first",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/first-01/result.json",
+                "bytes": 8208,
+                "sha256": "7e215cc17f69e7b5750abfa469bd2b1af60be125a241dd2cc7bed6b3474deaa8"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/first-01/stderr",
+                "bytes": 4081,
+                "sha256": "67d76b3175a73c21fd8e889d21e4f2aebeca3f6cbdbf51aed3ec40d03da28c0f"
+              }
+            },
+            {
+              "mode": "resumed",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/resumed-01/result.json",
+                "bytes": 8218,
+                "sha256": "8a82e3dd2f36fdf2a9ca8d38d5033e35cb3f0e5a67e5fe75424cf3b4d82cd75b"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/resumed-01/stderr",
+                "bytes": 4087,
+                "sha256": "2aca5d61221d3100a447cfa95a372a40f77570427b4a272148f12aaea09aac55"
+              }
+            },
+            {
+              "mode": "input-control",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/input-control-01/result.json",
+                "bytes": 8234,
+                "sha256": "f1ec279e44d6e84c85d286894c40965541a91da278a958d9a7164b80bc0b497d"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/input-control-01/stderr",
+                "bytes": 4099,
+                "sha256": "8758b8657dcb0f227fa46040307d3da063001a11bed52d5c3c5e541051370065"
+              }
+            },
+            {
+              "mode": "observed-first",
+              "result": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/observed-first-02/result.json",
+                "bytes": 8112,
+                "sha256": "9e6bbcdb4766a67dfc6091ba23f415c378fde1a1023678ec4dbd6d1855cd37a0"
+              },
+              "stderr": {
+                "private_file": ".work/m7-gs4-package/2026-11-19/roundtrip/gow2/observed-first-02/stderr",
+                "bytes": 4207,
+                "sha256": "3cfc62b48f5af090ae8e2b4053b6c3e22b26fcd1d66c80721c627b179fd85586"
+              }
+            }
+          ]
+        },
+        "observed_GPU_draw_chain": {
+          "GS_qwords": 436258842,
+          "GS_primitives": 53125819,
+          "host_errors": 0
+        },
+        "legacy_GS3_to_GS4": {
+          "result": {
+            "private_file": ".work/m7-gs4-package/2026-11-19/legacy-games/gow2/result.json",
+            "bytes": 2082,
+            "sha256": "f9b8926ae811e209c4dc06037de30f9a48f426cb54bba7298fd04e1052fba77c"
+          },
+          "legacy_GS": {
+            "GS_format": 3,
+            "native_GS_bytes": 7986284,
+            "physical_targets": 4
+          },
+          "current_GS": {
+            "GS_format": 4,
+            "native_GS_bytes": 7950252,
+            "physical_targets": 4
+          },
+          "compared_images": 5,
+          "equal_images": 5,
+          "short_PCM_stereo_frames": 4019,
+          "entire_short_PCM_prefix_equal": true,
+          "legacy_seed_and_card_unchanged": true,
+          "pending_assembler_content_coverage_claimed": false,
+          "entire_crossrevision_snapshot_equality_claimed": false
+        }
+      }
+    ],
+    "all_game_cards_private": true,
+    "commercial_inputs_read_only": true,
+    "dummy_audio_and_no_windows": true
+  },
+  "source_and_signature_final": {
+    "result": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/final-01/result.json",
+      "bytes": 5413,
+      "sha256": "a2d13af8e386cae00ede9ddfc861cf140f22a87d1469b5985e7c242b79676969"
+    },
+    "inventory_verified_after_tests": true,
+    "CLI_and_two_ARM64_runner_ad_hoc_signatures": true,
+    "eight_dylibs_per_game_verified": true,
+    "ordinary_AOT_receipts_preserved": true,
+    "normal_cards_and_seeded_private_card_copies_preserved": true,
+    "direct_children_recorded": 128,
+    "all_recorded_direct_children_reaped": true,
+    "absence_of_detached_descendants_claimed": false
+  },
+  "update_scope": {
+    "this_GS4_round": "Fresh extraction/build plus actual legacy-GS3 state reads. Same-path payload overlay was not repeated in this round.",
+    "prior_manual_overlay_qualification": "C55 to C56, with preserved cards/settings/AOT, remains separately documented in macos-gs3-package.json.",
+    "automatic_updater_or_relocated_receipts_accepted": false
+  },
+  "independent_review": {
+    "status": "Independent final read-only review found no material P1/P2",
+    "record": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/final-independent-review.json",
+      "bytes": 494,
+      "sha256": "28dfcc3e8aa36d8a47dc26a25ed19d2cf6a86df1b10e604aa67588ca05dc168e"
+    },
+    "private_references_verified": 60,
+    "unique_recorded_PIDs_checked": 128,
+    "reviewer_test_reruns": false,
+    "general_milestone_acceptance": false
+  },
+  "reproduction": {
+    "workers": [
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-compare-20261119.py",
+        "bytes": 8716,
+        "sha256": "c4c94cf9858f44123892805fd2abcea8cb7aec18c7bbb41801fb5253a71f64d0"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-compare-gow1-20261119.py",
+        "bytes": 8704,
+        "sha256": "6626a853397ac60ab73959b0b00e3bd12e445ca066c5adc706a9b7bc4566cc7a"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-consumer-20261119.py",
+        "bytes": 19600,
+        "sha256": "771b255e520c8e84c4e86837019cedb7bb287b9e398c4740e07cc018a1b91b4e"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-docs-20261119.py",
+        "bytes": 9121,
+        "sha256": "bf61aa017ceff370f765f72e3befcc14add5d34403326d38590805a95c457125"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-evidence-20261119.py",
+        "bytes": 8430,
+        "sha256": "44015442dfb5ab8c8b72e63926a0d1217177253946a75e52ff8669c33ffcdb0c"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-final-20261119.py",
+        "bytes": 5227,
+        "sha256": "b82e77d334126575fcc3e7560f799bfa57d747b550cbe96d7929cdac47211c4c"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-game-prepare-20261119.py",
+        "bytes": 1043,
+        "sha256": "b1bef19cafd44915d0c0cc22cf8c3cbf4aaecfe10f19d0e4a8b731c8f23352a4"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-games-20261119.py",
+        "bytes": 10309,
+        "sha256": "4a6709fef03d15f883085459f045c0da491b43e054478eb1139b1fd6ee045151"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-legacy-game-20261119.py",
+        "bytes": 5869,
+        "sha256": "84c0cd5900d2ba8344b6bdede83d15509cb8a6e37c0cdf2224943f46b09860a5"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-observer-20261119.py",
+        "bytes": 6764,
+        "sha256": "da2dfac6d9aa9de85b84f4349d14a2fef28ceab957bbf121f3a27f64864c308e"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-own-block-20261119.pyfrag",
+        "bytes": 5079,
+        "sha256": "488b6c35f523551dc87a65c4020d1d8d35b19fd2e9817bb29a7f8502597d80cd"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-roundtrip-20261119.py",
+        "bytes": 6253,
+        "sha256": "8dfa9314a7732bc6681fa377c3707987dfb204aef9b622a0a03cc8be37415139"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-roundtrip-batch-20261119.py",
+        "bytes": 2311,
+        "sha256": "11101532b2a43d87ce1ae48056afefdf7e56d49d0c4eb8ff70d8ed48306321cf"
+      },
+      {
+        "private_file": ".work/m7-gs4-package/2026-11-19/worker-sources/ps2-m7-gs4-run-20261119.py",
+        "bytes": 1898,
+        "sha256": "a88f0d8262a46b25b71d754e4aa3da4ced8e930dadb212ab56bbe4a9330c6de9"
+      }
+    ],
+    "protocol": "New AOT per game; boot600/menu3001; seed3000/cut3060/final3120/stop3121, every-frame PPM. Complete bytes and measured PCM boundary; no tolerance/crop/frame skip or offset search.",
+    "private_game_data_and_frames_not_committed": true
+  },
+  "open_gates": [
+    "Independent EE/FPU/RAM/behavior/timing, broader savepoints/progression and physical input",
+    "General GS growth/alias/alpha/filtering, original strict Flush invariance and interlace history",
+    "Interactive current GS/Metal both games, physical audio/AV sync/window transitions and sustained resolution/FPS profiles",
+    "Default adoption and removal of superseded components after acceptance",
+    "Clean-machine installation, actual GS4 same-path update qualification and automatic updater",
+    "Paid Apple Developer identity/certificate/notarization unavailable",
+    "Actual Linux x86_64/Vulkan and Windows x86_64/D3D12 builders and execution"
+  ],
+  "normal_checks": {
+    "result": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/normal-checks-01/result.json",
+      "bytes": 159,
+      "sha256": "5a02089faf4f8705fe397749238331f77517cffd045a734e39437dc6b7294e34"
+    },
+    "stdout": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/normal-checks-01/run.stdout",
+      "bytes": 3890,
+      "sha256": "8403947394eb3868cce9caf77c6b8cde35b530f2fe954d7e713432d87bbf07fb"
+    },
+    "stderr": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/normal-checks-01/run.stderr",
+      "bytes": 11695,
+      "sha256": "ed3a4dfb3556c29a9aec7ab62d7a512f8ab4366e8c71de17b49614a8dcfea03c"
+    },
+    "Rust_tests": 39,
+    "Python_tests": 76,
+    "fmt_clippy_build": true,
+    "installed_Python": "3.14.10",
+    "network_disabled": true
+  },
+  "cleanup": {
+    "record": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/cleanup-policy.json",
+      "bytes": 303,
+      "sha256": "ebbf4c3b6263c3943039104fda8fe1e20ab79874f3d72853642c0617beda42d9"
+    },
+    "preview": {
+      "private_file": ".work/m7-gs4-package/2026-11-19/cleanup-preview-01/result.json",
+      "bytes": 159,
+      "sha256": "48b686846f9e2e472a244632a691425408b854d4976afb51cc27242b26f54a41"
+    },
+    "removed_bytes": 0,
+    "active_goal_evidence_package_saves_and_caches_preserved": true
+  }
+}

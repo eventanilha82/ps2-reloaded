@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Pacote GS4/C57/C58:** consumidor macOS recompila AOT dos dois GoWs e
+  preserva imagens/estado/PCM nas retomadas em 2×. Estados GS3 gráficos
+  carregam e são regravados como GS4; assinatura ad hoc e dependências
+  preparadas mantêm os limites de distribuição.
+
 - **Diagnóstico de uploads GS:** controles GIF/FIFO, canais físicos e campo
   afim separam coerência de VRAM de alinhamento. A mudança global de fase
   foi rejeitada; runtime e shaders preservados.

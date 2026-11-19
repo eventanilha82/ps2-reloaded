@@ -95,6 +95,13 @@ C57 also retains unfinished vertices/cursors in GS4 and repeats all
 strict Flush invariance retains 54 failing own cases. General fidelity
 remains open. [C57 scope](../evidence/gs-primitive-state.json).
 
+The GS4/C57/C58 package rebuilds AOT for both games outside the checkout and
+repeats all 61 post-load frames, entire final state, cycles and PCM at 2×.
+Earlier GS3 saves with graphical targets also load; five images and the PCM
+segment match per game. This is finite qualification on the same Mac with
+prepared dependencies, without new campaign, independent-timing or
+window/FPS acceptance. [GS4 package scope](../evidence/macos-gs4-package.json).
+
 The [EE oracle](../evidence/ee-differential.json) compares an original
 52-case fixture with both EE modes of PCSX2 2.8.2. All 896 bytes match
 native AOT; independent game-state and timing acceptance remains open.

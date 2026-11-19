@@ -96,6 +96,13 @@ C57 conserva também os vértices/cursores pendentes no GS4 e repete os
 o teste estrito de invariância de Flush mantém 54 casos próprios reprovados.
 Fidelidade geral segue aberta. [Escopo C57](evidence/gs-primitive-state.json).
 
+O pacote GS4/C57/C58 recompila AOT dos dois jogos fora do checkout e repete
+os 61 frames pós-load, estado final inteiro, ciclos e PCM em 2×. Saves GS3
+anteriores com targets gráficos também carregam; cinco imagens e o trecho
+PCM coincidem por jogo. É qualificação finita no mesmo Mac com dependências
+preparadas, sem novo aceite de campanha, timing independente ou janela/FPS.
+[Escopo do pacote GS4](evidence/macos-gs4-package.json).
+
 O [oráculo EE](evidence/ee-differential.json) compara uma fixture própria
 de 52 casos com os dois modos EE do PCSX2 2.8.2. Os 896 bytes coincidem com
 o AOT nativo; estados e timing dos jogos mantêm validação independente aberta.

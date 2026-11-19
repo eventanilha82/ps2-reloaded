@@ -103,34 +103,37 @@ and performance acceptance.
 
 ## Current qualification
 
-The `efcf574` ZIP, from clean `main`, contains C56 and pinned GS/Metal inputs.
-Inventory, ARM64 CLI and ad hoc signature were checked outside the checkout.
-A C55→C56 update in a test installation preserves all 14,973 observed private
-entries, including two saved-card copies, settings and own-program AOT.
-The new CLI verifies/runs the previous artifact; GS2 remains readable and
-can be resaved as GS3.
+The ZIP from commit `3ad60a4`, from clean `main`, contains GS4/C57/C58 and pinned
+GS/Metal inputs. Inventory, ARM64 CLI, sources/shaders and ad hoc signatures
+are checked in an extraction outside the checkout. The consumer builds
+with already installed tools/dependencies; it invokes neither the Rust
+compiler nor Cargo and downloads no replacement tool version.
 
-Rust/CMake rebuilds GS3 using the ZIP's sources/shaders. An own program
-exercises both mixers, v12/v13 state, cross-refusals and 1×/2×/4× scales.
-Component pixel/state tests also pass in this build. Both GoWs generate
-fresh AOT from their ISOs in the updated installation and complete 2×
-boot/menu/gameplay, retaining twenty captures and entire WAVs against the
-same-runtime control.
+The own MIPS program verifies scale/mixer selection, v12/v13 state,
+cross-refusals and GS3 read/GS4 resave. These six runs emit no GIF or draws.
+GS component pixel/history tests and both games check the graphics path
+separately. GoW I/II generate fresh AOT from their ISOs and complete 2×
+boot/menu/gameplay with checked captures and PCM.
 
-Continuous/resumed comparison within the package requires all 61 post-load
-images, entire final state, EE cycles and PCM suffix to match per game.
-The first frame is included; an observer measures the PCM boundary and its
-output matches ordinary execution. The input control changes images, PCM
-and state. Comparing C54/GS2 against C56/GS3 remains distinct from accepting
-whole state across revisions; evidence retains raw differences and compiler
-thread-layout classification.
+Resume requires all 61 post-load images, entire final state, EE cycles and
+PCM suffix to match per game, including the first frame. The PCM boundary
+is observed without changing output. An input control changes images,
+state and audio. Earlier GS3 saves with populated graphical targets also
+load in GS4: five frames and the PCM segment match per game. This control
+does not accept unfinished assembly missing from the older format.
 
-Build/run subprocesses deny network and checkout reads; native runners also
-deny Homebrew/GS-cache reads. Build dependencies are prepared on the same Mac.
-Process records audit direct children; they do not certify every descendant.
-Clean-machine installation, automatic updating, default adoption, listening/
-AV sync, windows and FPS retain separate acceptance.
-[C56 artifact, update and gates](../evidence/macos-gs3-package.json).
+Builds deny network and checkout reads; native runners also deny
+Homebrew/GS-cache reads. Resources and eight dylibs accompany each runner.
+Acceptance is on the same Mac with prepared dependencies; it does not
+certify a clean machine, windows, physical audio, AV sync, FPS or independent
+PS2 fidelity. Process records audit direct children without claiming
+coverage of every descendant.
+[GS4 artifact and gates](../evidence/macos-gs4-package.json).
+
+The manual C55→C56 update preserved cards/settings/AOT at the same path.
+GS4 payload overlay has not been repeated in this round; automatic updating
+and default adoption remain open.
+[Earlier update scope](../evidence/macos-gs3-package.json).
 
 ## GS/Metal libraries
 
@@ -152,7 +155,7 @@ audio and no windows; they do not accept game fidelity or FPS.
 [Evidence and limits](../evidence/macos-gs-libraries.json).
 
 The default runtime and GS/Metal option retain separate contracts.
-The GS3 package has local qualification with prepared dependencies; adoption,
+The GS4 package has local qualification with prepared dependencies; adoption,
 clean-machine installation and trusted delivery remain open.
 
 ## Delivery criteria
