@@ -30,6 +30,62 @@ preserved until the replacement is accepted. GS/wgpu remains experimental,
 with its retirement condition recorded in the
 [architecture](architecture.md#hardware-graphics-backend--under-assessment).
 
+### Execution order
+
+The queue sets priorities; the M5–M7 checklists below retain the full scope.
+Independent work may proceed in parallel. A fix enters the product only
+after comparing the previous execution and the candidate.
+
+| Order | Work | Evidence required to advance |
+|---|---|---|
+| 1 | GS/Metal coherence and coverage | Physical rendering and native VRAM, whole fields, subpixel coordinates, AA1, formats and scales; regression and changed-input controls |
+| 2 | EE/VU/VIF/IOP and DSP accuracy | Identified external expectations, resolved arithmetic/transfer differences and states compared at equivalent execution points |
+| 3 | Both-game acceptance | Broader scenes/effects, progression, campaigns, save/load and interoperability; extended audio and AV sync |
+| 4 | Final-path performance and host | Comparable focused sessions with audio, frame times and CPU/GPU/VU at 1×/2×/3×/4× and 4K output; minimize/restore/fullscreen |
+| 5 | macOS product | Accepted backend in the default flow, independent package, clean installation and recoverable updates; retire components under architecture conditions |
+| 6 | Distribution across all targets | Own builds and game runs on Linux/Vulkan and Windows/D3D12; macOS Developer ID/notarization when credentials are available |
+
+Internal scale, output resolution and FPS are recorded separately. Apple M4
+performance targets remain approximately 60 FPS at 2×/4× and close to 50 FPS
+at 8× in the reference segment; 4K output needs its own measurement. True
+16:9 with correct projection/HUD stays on the radar, outside the renderer's
+immediate priority.
+
+### Completion criteria
+
+| Milestone | Condition for completion |
+|---|---|
+| M5 | Differential and per-game checklists satisfied, including behavior, timing, progression/campaigns, persistence and physical input; differences and oracle limits explicitly addressed |
+| M6 | Accepted fidelity/state coherence, validated audio/DSP and transitions, measured final-path performance and qualified default integration; retain component retirement conditions |
+| M7 | Verifiable packages/sources/licenses/inventories, qualified installation/updates, own execution on all three targets, Apple trust and final SDK conformance |
+
+Own programs, boots, short replays and packages on the same prepared Mac
+prove only their stated scope. Comparisons retain original fields and bytes;
+crops, clock normalization or oracle changes do not close failures.
+Each delivery records sources/hashes, commands, actual stop reason, reaped
+processes, negative controls, independent review and limits.
+
+### Decisions and dependencies
+
+| Topic | Established direction |
+|---|---|
+| Execution | Reuse PS2 Web EE/VU AOT and SDL/audio host; Rust orchestrates builds and target selection |
+| GPU | Prioritize GS/Metal on Mac; Vulkan/Linux and D3D12/Windows remain targets; GS/wgpu stays experimental until replacement acceptance |
+| Fixes | General and reproducible, preserving commercial logic/inputs; reuse GS without game-, screen- or asset-specific rules |
+| Maintenance | Only `main`, focused commits, PT/EN documentation, installed tools, persistent saves and preserved evidence |
+
+| Owner dependency | Handling |
+|---|---|
+| Working physical controller | Input acceptance remains pending until an actual device test |
+| Window/audio observation | Arrange the visible session before opening; automated probes remain without windows or physical audio |
+| Linux and Windows environments | Own access/execution must be confirmed when required; target selection is not a substitute |
+| Apple credentials | Developer ID/notarization remain pending until provided |
+
+Routine technical decisions are resolved through investigation and tests.
+When a step depends on the owner, present evidence, options, a recommendation
+and impact before acting. Missing external prerequisites leave their gate
+open while independent work may continue.
+
 ### M5 — Differential validation
 
 - [x] DMA branch condition: six published observations and eight BC0 delay/annul
@@ -80,6 +136,8 @@ with its retirement condition recorded in the
 - [ ] Extend save points/progression and interoperability combinations
   beyond the three Shipwrecked Vessel slots. A regional profile and complete
   modern OSD API need their own implementation.
+- [ ] Accept full campaigns and extended GoW I/II sessions for the identified
+  editions, revalidating progression after EE changes.
 - [ ] Validate a replacement physical controller when available.
 
 Local comparison covers two functions per game, reusing each normal archive
@@ -107,6 +165,9 @@ and full campaigns explicit.
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).
 - [ ] Promote the accepted backend into the default CLI build/run flow with
   origin, cache and state verification; preserve previous runners until acceptance.
+- [ ] Correct and validate point, line, triangle and sprite coverage bounds;
+  compare physical rendering and VRAM readback at 1×, upscaled and with AA1,
+  extending own programs to real scenes.
 - [ ] Extend scene/effect fidelity, feedback, alpha/PCRTC and state rebuilds.
   C56/C57 cover measured 2× intervals and unfinished-primitive transport.
   Flush invariance, interlacing and extended scenes remain open.
@@ -202,6 +263,10 @@ stretched output does not satisfy the requirement.
 
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
+- [ ] Qualify clean installation and recovery from interrupted updates. The
+  current manual procedure does not accept atomicity or an automatic updater.
+- [ ] Address final SDK conformance for the native scope and the six recorded
+  template issues; keep errors visible without agent-added waivers.
 - [ ] Actual Developer ID signing, Apple submission/notarization and validation.
   The required identity/paid account is unavailable in the current environment.
 - [ ] Implement and run Linux x86_64/Vulkan and Windows x86_64/Direct3D 12

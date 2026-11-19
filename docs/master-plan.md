@@ -31,6 +31,62 @@ Os runners normais são preservados até o aceite do substituto. GS/wgpu
 permanece experimental, com condição de retirada documentada na
 [arquitetura](architecture.md#backend-gráfico-por-hardware--em-avaliação).
 
+### Ordem de execução
+
+A fila define a prioridade; os checklists M5–M7 abaixo preservam o escopo
+completo. Trabalho independente pode avançar em paralelo. Uma correção só
+entra no produto depois de comparar a execução anterior e a candidata.
+
+| Ordem | Trabalho | Evidência exigida para avançar |
+|---|---|---|
+| 1 | Coerência e cobertura do GS/Metal | Desenho físico e VRAM, campos inteiros, coordenadas subpixel, AA1, formatos e escalas; controles de regressão e de alteração de entrada |
+| 2 | Precisão EE/VU/VIF/IOP e DSP | Expectativas externas identificadas, diferenças aritméticas/transferências resolvidas e estados comparados em pontos equivalentes |
+| 3 | Homologação dos dois jogos | Cenas/efeitos, progressão, campanhas, save/load e interoperabilidade ampliados; áudio e AV sync prolongados |
+| 4 | Desempenho e host final | Sessões comparáveis com foco/áudio, frame times e CPU/GPU/VU em 1×/2×/3×/4× e saída 4K; minimizar/restaurar/fullscreen |
+| 5 | Produto macOS | Backend aceito no fluxo padrão, pacote independente, instalação limpa e atualização recuperável; retirar componentes pelas condições da arquitetura |
+| 6 | Distribuição em todos os alvos | Builds e jogos próprios em Linux/Vulkan e Windows/D3D12; assinatura Developer ID/notarização macOS quando houver credenciais |
+
+Escala interna, resolução de saída e FPS são registrados separadamente.
+As metas do Apple M4 continuam aproximadamente 60 FPS em 2×/4× e 8× próximo
+de 50 FPS no trecho de referência; a saída 4K exige medição própria.
+Widescreen 16:9 com projeção/HUD corretos permanece no radar, fora da
+prioridade imediata do renderer.
+
+### Critérios de fechamento
+
+| Marco | Condição para concluir |
+|---|---|
+| M5 | Checklist diferencial e por jogo atendido, incluindo comportamento, timing, progressão/campanhas, persistência e input físico; divergências e limites dos oráculos tratados explicitamente |
+| M6 | Fidelidade e coerência de estado aceitas, áudio/DSP e transições validados, desempenho medido no caminho final e integração padrão qualificada; preservar os critérios de retirada dos componentes |
+| M7 | Pacotes/fontes/licenças/inventários verificáveis, instalação/atualização qualificadas, execução própria nos três alvos, confiança Apple e conformidade final do SDK |
+
+Programas próprios, boots, replays curtos e pacotes no mesmo Mac preparado
+comprovam apenas seu escopo. Comparações conservam campos e bytes originais;
+recortes, normalização de clocks ou alteração do oráculo não encerram falhas.
+Cada entrega registra fontes/hashes, comandos, motivo real de parada,
+processos encerrados, controles negativos, revisão independente e limites.
+
+### Decisões e dependências
+
+| Tema | Direção estabelecida |
+|---|---|
+| Execução | Reutilizar EE/VU AOT e o host SDL/áudio PS2 Web; Rust orquestra o build e o alvo |
+| GPU | Priorizar GS/Metal no Mac; Vulkan/Linux e D3D12/Windows continuam alvos; GS/wgpu experimental até o aceite do substituto |
+| Correções | Gerais e reproduzíveis, preservando lógica/inputs comerciais; reutilizar o GS, sem regras por jogo, tela ou asset |
+| Manutenção | Somente `main`, commits focados, documentação PT/EN, ferramentas instaladas, saves persistentes e evidências preservadas |
+
+| Dependência do proprietário | Tratamento |
+|---|---|
+| Controle físico funcional | Aceite de input permanece pendente até o teste real |
+| Acompanhamento de janela/áudio | Combinar a rodada visível antes de abrir; probes automáticos continuam sem janela/áudio físico |
+| Ambientes Linux e Windows | Acesso e execução próprios precisam ser confirmados quando a etapa exigir; seleção de alvo não os substitui |
+| Credenciais Apple | Developer ID/notarização continuam pendentes enquanto não forem disponibilizadas |
+
+Decisões técnicas rotineiras são resolvidas por investigação e testes.
+Quando uma etapa depender do proprietário, apresentar evidência, opções,
+recomendação e impacto antes da ação. Requisitos externos ausentes mantêm
+o critério correspondente aberto e permitem continuar trabalho independente.
+
 ### M5 — Validação diferencial
 
 - [x] Condição de desvio DMA: seis observações publicadas e oito contratos
@@ -81,6 +137,8 @@ permanece experimental, com condição de retirada documentada na
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade
   além dos três slots de Shipwrecked Vessel. Perfil regional e API OSD
   moderna completa exigem implementação própria.
+- [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
+  identificadas, revalidando a progressão após alterações EE.
 - [ ] Validar o controle físico substituto quando estiver disponível.
 
 A comparação local cobre duas rotinas por jogo, com o archive normal próprio
@@ -108,6 +166,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
 - [ ] Promover o backend aceito ao fluxo padrão de build/run da CLI, com
   origem, cache e estado verificados; preservar os runners anteriores até o aceite.
+- [ ] Corrigir e validar os limites de cobertura de pontos, linhas, triângulos
+  e sprites; comparar desenho físico e retorno à VRAM em 1×, escalas e AA1,
+  ampliando programas próprios para cenas reais.
 - [ ] Ampliar fidelidade de cenas/efeitos, feedback, alpha/PCRTC e reconstrução
   de estado. C56/C57 cobrem os intervalos 2× medidos e o transporte de
   primitivas pendentes. Invariância de Flush, entrelaçamento e cenas
@@ -209,6 +270,10 @@ esticar a saída não atende ao critério.
 
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
+- [ ] Qualificar instalação limpa e recuperação de interrupção na atualização.
+  O procedimento manual atual não homologa atomicidade ou updater automático.
+- [ ] Tratar a conformidade final do SDK no escopo nativo e as seis pendências
+  já registradas no template; manter erros visíveis, sem waivers do agente.
 - [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.
   A identidade/conta paga não está disponível no ambiente atual.
 - [ ] Implementar e executar os builders/pacotes Linux x86_64/Vulkan e
