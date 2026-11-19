@@ -12,6 +12,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 |---|---|---|
 | Fixture MIPS própria | Delay slots, 64/128 bits, FPU e Exit por stores explícitos em RAM | Cobertura finita de instruções |
 | EE contra PCSX2 | Mesmo ELF próprio, 52 casos e 896 bytes iguais nos dois modos EE da referência e no AOT nativo | Valores finitos; estados completos e timing continuam abertos |
+| Condição de desvio DMA | Seis bits de condição publicados, oito contratos BC0 de delay/annul próprios, 352 bytes; 196.914 controles MMIO/estado | ELF próprio não executado em console; timing DMA e comportamento dos jogos têm [gates próprios](evidence/dma-condition.json) |
 | Controle FPU contra observações de hardware | 77 casos próprios de CFC1/CTC1 e 1.296 bytes comparados a resultados publicados do ps2autotests | Dados de terceiros; nosso ELF não foi executado em console físico |
 | Divisão EE | 76 casos/1.280 bytes: 36 resultados DIV.S publicados, dois estados iniciais de flags e aliases de destino | Flags projetados pelo contrato; variantes próprias não executadas em console físico |
 | Raiz EE | 46 casos/800 bytes: todos os 21 resultados SQRT.S publicados, flags preenchidos e aliases de destino | Flags por contrato; ELF próprio não executado em console físico |
@@ -688,3 +689,39 @@ Fronteiras de pacotes, passagem de MARK durante uma parada anterior,
 FIFO/backpressure e timing completo continuam abertos.
 [Observações fixadas](../tests/fixtures/vif-irq-reference.json) ·
 [Provas e limites](evidence/vif-interrupts.json).
+
+## Condição de desvio DMA
+
+C60 deriva CPCOND0 do estado DMA existente: os bits 0–9 de D_PCR selecionam
+as flags de conclusão D_STAT que precisam estar todas ativas. Sem seleção,
+a condição é verdadeira; prioridade e máscara de interrupção não participam.
+O gerador EE já chama esse helper para BC0F/T/FL/TL e dispensa alteração.
+Antes, o helper retornava uma constante. Controle FCR da mesma fonte,
+agendamento DMA, clocks, ABI e layout do estado permanecem iguais.
+
+    python3 scripts/ee_reference_smoke.py --suite cpcond
+
+O ELF próprio de 228 instruções realiza uma transferência finita de 16 KiB
+pelo canal 9. Seis bits de condição usam observações do ps2autotests fixado;
+estado inicial controlado, leituras PCR/CIS, timeout e canários são contratos
+próprios. Oito casos adicionais exercitam os desvios comuns/likely tomados e
+não tomados, incluindo execução/anulação do delay slot. A base diverge em duas palavras publicadas da condição e quatro de desvios
+próprios; AOT corrigido e ambos os modos EE originais coincidem nos
+352 bytes. Isso não é execução física do nosso ELF nem comparação de timing DMA.
+
+O gate nativo também cobre as 1.024 seleções de canal contra 24 padrões de
+conclusão, variando prioridades/máscaras IRQ. Os serializadores HW/DMAC
+existentes restauram bytes exatos nas versões 7/12/13, incluindo W1C e ack
+pela API do owner. As 196.914 verificações instrumentam helper e harness com
+ASan/UBSan; o archive do runtime vinculado não está totalmente instrumentado.
+
+A regressão de GoW I/II compara C59/C60 em GS/Metal 2× com SPU2 original,
+parada no frame 3.001 e snapshot no 3.000. Dez imagens amostradas e todo o
+PCM/WAV não nulo coincidem por jogo. Os estados brutos diferem em onze bytes
+por título, restritos ao padding nativo já existente de Thread; os demais
+bytes coincidem. Arquivos/hashes desiguais são preservados sem normalização.
+Isso verifica integração finita, sem aceite de timing PS2 independente,
+escuta, janela ou FPS com foco. O ZIP consumidor qualificado ainda é C59.
+
+[Fontes e dados fixados](../tests/fixtures/cpcond-reference.json) ·
+[Evidência e limites](evidence/dma-condition.json).

@@ -7,6 +7,7 @@ import struct
 import unittest
 
 from ee_fixture import fixture, read_mailbox
+from cpcond_fixture import fixture as cpcond_fixture
 from osd_config_fixture import fixture as osd_config_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
@@ -58,6 +59,23 @@ class EeReferenceTests(unittest.TestCase):
         self.assertEqual(self.layout, self.frozen["layout"])
         self.assertEqual(hashlib.sha256(self.raw).hexdigest(), self.frozen["mailbox_sha256"])
         self.assertEqual(read_mailbox(self.log, self.layout, 2), self.raw)
+
+    def test_cpcond_published_values_and_branch_contract_identity(self):
+        elf, layout = cpcond_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/cpcond-reference.json").read_text())
+        raw = struct.pack(f"<{len(frozen['mailbox_words'])}I",
+                          *(int(w, 16) for w in frozen["mailbox_words"]))
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256((ROOT / "tests/cpcond_fixture.py").read_bytes()).hexdigest(),
+                         frozen["fixture_generator_sha256"])
+        self.assertEqual(layout, frozen["layout"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), layout["bytes"])
+        self.assertEqual(raw[-64:], b"\xA5" * 64)
+        values = [struct.unpack_from("<I", raw, c["offset"])[0] for c in layout["cases"]]
+        self.assertEqual(values[:6], frozen["provenance"]["published_values"])
+        self.assertEqual(values[6:], [5, 3, 5, 2, 3, 5, 2, 5])
+        self.assertFalse(frozen["provenance"]["physical_execution_of_our_fixture"])
 
     def test_osd_probe_identity_matches_independently_executed_ELF(self):
         elf, layout = osd_config_fixture()

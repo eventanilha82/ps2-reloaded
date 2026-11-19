@@ -33,6 +33,9 @@ permanece experimental, com condição de retirada documentada na
 
 ### M5 — Validação diferencial
 
+- [x] Condição de desvio DMA: seis observações publicadas e oito contratos
+  BC0 de delay/annul, com 196.914 controles MMIO/estado próprios. Não homologa
+  timing DMA completo. [C60](evidence/dma-condition.json).
 - [x] Conjuntos finitos EE/FPU, VIF e VU com expectativas externas e controles
   separados: [método, fontes e limites](differential-testing.md).
 - [x] Leitura NUM de UNPACK parcial contra o núcleo original: 80 casos,

@@ -19,6 +19,7 @@ if [ "${1:-}" = --native ]; then
     python3 "third_party/ps2-web-recomp/tests/$test.py" --recompiler .work/native-tools/adapted/eerecomp
   done
   python3 scripts/ee_reference_smoke.py
+  python3 scripts/ee_reference_smoke.py --suite cpcond
   python3 scripts/ee_reference_smoke.py --suite fpu-control
   python3 scripts/ee_reference_smoke.py --suite fpu-div
   python3 scripts/ee_reference_smoke.py --suite fpu-sqrt

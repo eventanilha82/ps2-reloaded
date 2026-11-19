@@ -12,6 +12,7 @@ cycles do not directly measure PS2 timing.
 |---|---|---|
 | Original MIPS fixture | Delay slots, 64/128-bit values, FPU and Exit through explicit RAM stores | Finite instruction coverage |
 | EE against PCSX2 | Same original ELF, 52 cases and 896 identical bytes in both reference EE modes and native AOT | Finite values; full states and timing remain open |
+| DMA branch condition | Six published condition bits, eight own BC0 delay/annul contracts, 352 bytes; 196,914 MMIO/state checks | Own ELF not run on console; DMA timing and game behavior remain separate [gates](../evidence/dma-condition.json) |
 | FPU control against hardware observations | 77 original CFC1/CTC1 cases and 1,296 bytes compared with published ps2autotests results | Third-party data; our ELF was not run on a physical console |
 | EE division | 76 cases/1,280 bytes: 36 published DIV.S results, two initial flag states and destination aliases | Contract-derived flags; original variants not run on a physical console |
 | EE square root | 46 cases/800 bytes: all 21 published SQRT.S results, seeded flags and destination aliases | Contract-derived flags; original ELF not run on a physical console |
@@ -683,3 +684,39 @@ controls: 360 checks with ASan/UBSan, without actual concurrency. Packet
 boundaries, MARK passing a prior stall, FIFO/backpressure and complete timing
 remain open. [Frozen observations](../../tests/fixtures/vif-irq-reference.json) ·
 [Proofs and limits](../evidence/vif-interrupts.json).
+
+## DMA branch condition
+
+C60 derives CPCOND0 from existing DMA state: D_PCR bits 0–9 select the
+D_STAT completion flags that must all be set. An empty selection is true;
+channel priority and interrupt masks are unrelated. The EE branch generator
+already calls this shared helper for BC0F/T/FL/TL, so it needs no change.
+The old helper returned a constant. FCR control behavior in the same source,
+DMA scheduling, clocks, ABI and state layout remain unchanged.
+
+    python3 scripts/ee_reference_smoke.py --suite cpcond
+
+The own 228-instruction ELF performs a finite 16 KiB channel-9 transfer.
+Six condition bits use pinned ps2autotests observations; controlled initial
+state, PCR/CIS reads, completion timeout and guards are own contracts.
+Eight further cases exercise taken/untaken ordinary and likely branches,
+including delay-slot execution and annulment. The baseline differs in two published condition words and four own branch
+words; the corrected AOT and both original EE modes match all 352 bytes.
+This is not a physical-console run of our ELF or a DMA timing comparison.
+
+The native gate additionally covers all 1,024 channel selections against
+24 completion patterns, with priority/IRQ masks varied. Existing HW/DMAC
+serializers roundtrip byte exactly in versions 7/12/13, including W1C and
+owner acknowledge. The 196,914 checks instrument the helper and harness with
+ASan/UBSan; the linked runtime archive is not fully instrumented.
+
+GoW I/II regressions compare C59/C60 in 2× GS/Metal with original SPU2,
+stopping at frame 3,001 and snapshotting frame 3,000. Ten sampled images and
+the complete nonzero PCM/WAV match per game. Raw states differ by eleven
+bytes per title, confined to existing native Thread padding; every other
+byte matches. Unequal files/hashes are retained without normalization.
+This checks finite integration, with no independent PS2 timing, listening,
+window or focused-FPS acceptance. The qualified consumer ZIP is still C59.
+
+[Sources and frozen data](../../tests/fixtures/cpcond-reference.json) ·
+[Evidence and limits](../evidence/dma-condition.json).

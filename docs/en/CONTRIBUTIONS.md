@@ -664,3 +664,20 @@ Reference FIFO/reset discrepancies stay separate; chains, backpressure,
 boundaries and timing need further coverage.
 [Method](differential-testing.md#vif-interrupts-and-mark) ·
 [Evidence](../evidence/vif-interrupts.json).
+
+## C60 — DMA branch condition
+
+Draft for PS2 Web Recomp, not submitted. Target: `runtime/src/cop.cpp`.
+`cpcond0` returns true unconditionally, so BC0F/T/FL/TL cannot observe an
+incomplete selected channel. Read D_PCR.CPC0–9 and D_STAT.CIS through the
+existing MMIO handlers; true means every selected completion flag is set.
+Priority and interrupt masks do not participate. Existing FCR edits, clocks,
+ABI, DMA scheduler and serialized layout remain intact.
+
+Reproduce with `python3 scripts/ee_reference_smoke.py --suite cpcond`:
+six published condition observations and eight own branch/delay/annul
+contracts, six differing baseline words and zero after correction. The original
+reference agrees in both EE modes; MMIO/state controls have separate scope.
+Specific in-game impact and complete DMA timing remain unverified.
+[Method](differential-testing.md#dma-branch-condition) ·
+[Evidence](../evidence/dma-condition.json).

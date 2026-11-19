@@ -672,3 +672,20 @@ ASan/UBSan. Diferenças da referência em FIFO/reset são mantidas separadas;
 chain, backpressure, fronteiras e timing exigem cobertura adicional.
 [Método](differential-testing.md#interrupções-vif-e-mark) ·
 [Evidência](evidence/vif-interrupts.json).
+
+## C60 — Condição de desvio DMA
+
+Rascunho para PS2 Web Recomp, não enviado. Destino: `runtime/src/cop.cpp`.
+`cpcond0` retorna true incondicionalmente; BC0F/T/FL/TL deixam de observar um
+canal selecionado ainda incompleto. Ler D_PCR.CPC0–9 e D_STAT.CIS pelos
+handlers MMIO existentes; true significa que todas as flags selecionadas estão
+ativas. Prioridades e máscaras de interrupção não participam. Edições FCR,
+clocks, ABI, scheduler DMA e layout serializado permanecem intactos.
+
+Reproduzir com `python3 scripts/ee_reference_smoke.py --suite cpcond`:
+seis observações publicadas da condição e oito contratos próprios de desvio,
+delay e annul; seis palavras divergentes na base e zero após a correção.
+O núcleo original coincide nos dois modos EE; controles MMIO/estado têm
+escopo próprio. Impacto específico em jogo e timing DMA completo seguem abertos.
+[Método](differential-testing.md#condição-de-desvio-dma) ·
+[Evidência](evidence/dma-condition.json).

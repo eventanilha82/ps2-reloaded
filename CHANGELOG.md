@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Condição DMA (C60):** os desvios BC0 consultam as flags de conclusão
+  selecionadas em vez de uma constante. Estado DMA e controle FCR preservados;
+  seis observações publicadas, delay slots e contratos de estado têm gates nativos.
+
 - **Crivo VIF da referência:** compara JIT e C++ originais, conservando
   componentes indeterminadas e sensibilidade à partição DMA. Expectativas
   e diagnóstico estrito mantidos; nenhuma candidata de runtime adotada.

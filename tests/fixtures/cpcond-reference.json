@@ -1,0 +1,272 @@
+{
+  "provenance": {
+    "kind": "published-PS2-CPCOND0-observations-and-own-contracts",
+    "project": "unknownbrackets/ps2autotests",
+    "revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "notice": "licenses/ps2autotests-ISC.txt",
+    "published_values": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "published_condition_cases": 6,
+    "own_branch_delay_cases": 8,
+    "own_fields": [
+      "controlled initial PCR=0 and CIS9 acknowledged",
+      "PCR and masked CIS9",
+      "timeout, header and guards",
+      "BC0 branch/delay-slot/likely-annul outcomes"
+    ],
+    "source_files": [
+      {
+        "path": "tests/dma/dmasend.cpp",
+        "bytes": 1893,
+        "git_blob": "313b2d0292ad0476dbb4dc5d54e25acd9ac036c6",
+        "sha256": "3a713a1719cb5dd2be34d386201ed28207d50cd20311e756e05e270312832b4b",
+        "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/dmasend.cpp"
+      },
+      {
+        "path": "tests/dma/dmac/cpcond.cpp",
+        "git_blob": "14d409171432917b4ee7dbd21586549f20906121",
+        "bytes": 1369,
+        "sha256": "27db300bc9c15d559b022b92fabc0f139f1fce7d8916683a7f88cc54e48ca56e",
+        "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/dmac/cpcond.cpp"
+      },
+      {
+        "path": "tests/dma/dmac/cpcond.expected",
+        "git_blob": "67914dc7804fcba9ed914f19dfa8d931e449cda3",
+        "bytes": 200,
+        "sha256": "799e048790eb14bd9a36df40542bed92756d58e210785d77cddefa4d0850ab78",
+        "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/dmac/cpcond.expected"
+      }
+    ],
+    "physical_execution_of_our_fixture": false,
+    "original_reference_EE_modes_equal": true,
+    "scope": "Published condition bits are distinct from own transport/branch contracts. Finite D9 completion is checked; no DMA timing, other-channel scheduling or game fidelity acceptance."
+  },
+  "elf_sha256": "2f9a75eef709532fe54848749c27d89e0607d5ed5839a19ccb036894bf452fb5",
+  "fixture_generator_sha256": "af583796d4a3f199a758bdadf0aebfc16a0560a9ac06402557ddf7f3250422e6",
+  "mailbox_sha256": "ca1eb50caf8ddd659cf2aa33b5c394d39e45d8c66e752bb49dbf26094b5603ef",
+  "layout": {
+    "entry": 1048576,
+    "mailbox": 2097152,
+    "bytes": 352,
+    "done": 1380270385,
+    "words": 228,
+    "cases": [
+      {
+        "name": "initial",
+        "group": "published",
+        "offset": 64,
+        "bytes_written": 12,
+        "start_pc": 1048612,
+        "end_pc": 1048660
+      },
+      {
+        "name": "select-channel9",
+        "group": "published",
+        "offset": 80,
+        "bytes_written": 12,
+        "start_pc": 1048664,
+        "end_pc": 1048712
+      },
+      {
+        "name": "after-dma",
+        "group": "published",
+        "offset": 96,
+        "bytes_written": 12,
+        "start_pc": 1048844,
+        "end_pc": 1048892
+      },
+      {
+        "name": "clear-selection",
+        "group": "published",
+        "offset": 112,
+        "bytes_written": 12,
+        "start_pc": 1048896,
+        "end_pc": 1048944
+      },
+      {
+        "name": "restore-selection",
+        "group": "published",
+        "offset": 128,
+        "bytes_written": 12,
+        "start_pc": 1048948,
+        "end_pc": 1048996
+      },
+      {
+        "name": "ack-channel9",
+        "group": "published",
+        "offset": 144,
+        "bytes_written": 12,
+        "start_pc": 1049000,
+        "end_pc": 1049048
+      },
+      {
+        "name": "BC0F-false",
+        "group": "branch-contract",
+        "offset": 160,
+        "bytes_written": 12,
+        "start_pc": 1049048,
+        "end_pc": 1049100
+      },
+      {
+        "name": "BC0T-false",
+        "group": "branch-contract",
+        "offset": 176,
+        "bytes_written": 12,
+        "start_pc": 1049100,
+        "end_pc": 1049152
+      },
+      {
+        "name": "BC0FL-false",
+        "group": "branch-contract",
+        "offset": 192,
+        "bytes_written": 12,
+        "start_pc": 1049152,
+        "end_pc": 1049204
+      },
+      {
+        "name": "BC0TL-false",
+        "group": "branch-contract",
+        "offset": 208,
+        "bytes_written": 12,
+        "start_pc": 1049204,
+        "end_pc": 1049256
+      },
+      {
+        "name": "BC0F-true",
+        "group": "branch-contract",
+        "offset": 224,
+        "bytes_written": 12,
+        "start_pc": 1049260,
+        "end_pc": 1049312
+      },
+      {
+        "name": "BC0T-true",
+        "group": "branch-contract",
+        "offset": 240,
+        "bytes_written": 12,
+        "start_pc": 1049312,
+        "end_pc": 1049364
+      },
+      {
+        "name": "BC0FL-true",
+        "group": "branch-contract",
+        "offset": 256,
+        "bytes_written": 12,
+        "start_pc": 1049364,
+        "end_pc": 1049416
+      },
+      {
+        "name": "BC0TL-true",
+        "group": "branch-contract",
+        "offset": 272,
+        "bytes_written": 12,
+        "start_pc": 1049416,
+        "end_pc": 1049468
+      }
+    ],
+    "tail_guard_bytes": 64,
+    "own_initial_state": "PCR=0 and channel9 CIS acknowledged",
+    "DMA": {
+      "channel": 9,
+      "qwords": 1024,
+      "poll_budget": 30000
+    }
+  },
+  "mailbox_words": [
+    "52454131",
+    "00000001",
+    "0000000e",
+    "000000e4",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000001",
+    "00000000",
+    "00000000",
+    "a5a5a5a5",
+    "00000000",
+    "00000200",
+    "00000000",
+    "a5a5a5a5",
+    "00000001",
+    "00000200",
+    "00000200",
+    "a5a5a5a5",
+    "00000001",
+    "00000000",
+    "00000200",
+    "a5a5a5a5",
+    "00000001",
+    "00000200",
+    "00000200",
+    "a5a5a5a5",
+    "00000000",
+    "00000200",
+    "00000000",
+    "a5a5a5a5",
+    "00000005",
+    "00000200",
+    "00000000",
+    "a5a5a5a5",
+    "00000003",
+    "00000200",
+    "00000000",
+    "a5a5a5a5",
+    "00000005",
+    "00000200",
+    "00000000",
+    "a5a5a5a5",
+    "00000002",
+    "00000200",
+    "00000000",
+    "a5a5a5a5",
+    "00000003",
+    "00000000",
+    "00000000",
+    "a5a5a5a5",
+    "00000005",
+    "00000000",
+    "00000000",
+    "a5a5a5a5",
+    "00000002",
+    "00000000",
+    "00000000",
+    "a5a5a5a5",
+    "00000005",
+    "00000000",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5"
+  ]
+}

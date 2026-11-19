@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **DMA condition (C60):** BC0 branches read the selected completion flags
+  instead of a constant. Original DMA state and FCR control behavior remain;
+  six published observations, delay slots and state contracts have native gates.
+
 - **VIF reference cross-check:** compares original JIT/C++ paths while
   retaining indeterminate components and DMA-partition sensitivity.
   Expectations and strict diagnostic retained; no runtime candidate adopted.

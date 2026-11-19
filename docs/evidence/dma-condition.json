@@ -1,0 +1,261 @@
+{
+  "id": "C60",
+  "date": "2026-11-19",
+  "status": "Integrated DMA-condition correction; M5/M6/M7 acceptance remains open",
+  "mechanism": {
+    "upstream_runtime": "PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b",
+    "source": "runtime/src/cop.cpp::cpcond0",
+    "recipe": "patches/ps2-web-recomp-fpu-control.toml",
+    "before": "Constant true for BC0F/T/FL/TL",
+    "after": "All D_STAT.CIS flags selected by D_PCR.CPC0-9 must be set; empty selection is true",
+    "MMIO": [
+      "D_PCR 0x1000E020, low ten bits",
+      "D_STAT 0x1000E010"
+    ],
+    "unrelated_fields": [
+      "D_PCR.CDE priority bits16-25",
+      "D_PCR.PCE bit31",
+      "D_STAT.CIM interrupt masks"
+    ],
+    "original_source_sha256": "23bd0ebf1dca77f1467ba96288cbf3b54b4dd5f6e6f80f9d8443f8394217cfed",
+    "before_staged_C22_source_sha256": "15938d05228448f32b740edc98bb93c3ff160cde5a61252f795fbb401bd9e0ad",
+    "after_staged_C22_C60_source_sha256": "6e51db009887689e3422d3e8ebb3e986f5a757c4a548877d82a9e2ffbafc00d4",
+    "existing_FCR_edits_preserved": true,
+    "no_new_serialized_state_DMA_engine_scheduler_or_ABI": true
+  },
+  "primary_contract": {
+    "manual": "EE User's Manual version6.0, April2002, D_PCR printedpage66",
+    "manual_url": "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf",
+    "public_numeric_observations": {
+      "kind": "published-PS2-CPCOND0-observations-and-own-contracts",
+      "project": "unknownbrackets/ps2autotests",
+      "revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+      "license": "ISC",
+      "notice": "licenses/ps2autotests-ISC.txt",
+      "published_values": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "published_condition_cases": 6,
+      "own_branch_delay_cases": 8,
+      "own_fields": [
+        "controlled initial PCR=0 and CIS9 acknowledged",
+        "PCR and masked CIS9",
+        "timeout, header and guards",
+        "BC0 branch/delay-slot/likely-annul outcomes"
+      ],
+      "source_files": [
+        {
+          "path": "tests/dma/dmasend.cpp",
+          "bytes": 1893,
+          "git_blob": "313b2d0292ad0476dbb4dc5d54e25acd9ac036c6",
+          "sha256": "3a713a1719cb5dd2be34d386201ed28207d50cd20311e756e05e270312832b4b",
+          "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/dmasend.cpp"
+        },
+        {
+          "path": "tests/dma/dmac/cpcond.cpp",
+          "git_blob": "14d409171432917b4ee7dbd21586549f20906121",
+          "bytes": 1369,
+          "sha256": "27db300bc9c15d559b022b92fabc0f139f1fce7d8916683a7f88cc54e48ca56e",
+          "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/dmac/cpcond.cpp"
+        },
+        {
+          "path": "tests/dma/dmac/cpcond.expected",
+          "git_blob": "67914dc7804fcba9ed914f19dfa8d931e449cda3",
+          "bytes": 200,
+          "sha256": "799e048790eb14bd9a36df40542bed92756d58e210785d77cddefa4d0850ab78",
+          "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/dmac/cpcond.expected"
+        }
+      ],
+      "physical_execution_of_our_fixture": false,
+      "original_reference_EE_modes_equal": true,
+      "scope": "Published condition bits are distinct from own transport/branch contracts. Finite D9 completion is checked; no DMA timing, other-channel scheduling or game fidelity acceptance."
+    },
+    "frozen_data": "tests/fixtures/cpcond-reference.json",
+    "no_GPL_implementation_imported": true
+  },
+  "reproduction": {
+    "own_ELF_instructions": 228,
+    "own_ELF_sha256": "2f9a75eef709532fe54848749c27d89e0607d5ed5839a19ccb036894bf452fb5",
+    "mailbox_bytes": 352,
+    "published_condition_cases": 6,
+    "own_branch_delay_annul_cases": 8,
+    "normal_D9_transfer_bytes": 16384,
+    "finite_poll_guard_compared": true,
+    "baseline_differing_words": 6,
+    "baseline_published_differences": 2,
+    "baseline_own_branch_differences": 4,
+    "corrected_differences": 0,
+    "complete_corrected_mailbox_sha256": "ca1eb50caf8ddd659cf2aa33b5c394d39e45d8c66e752bb49dbf26094b5603ef",
+    "baseline_and_two_original_EE_modes": {
+      "private_file": ".work/m5-cpcond/2026-11-19/baseline-01/result.json",
+      "sha256": "9534458aedba3065f80fb5415f65d9e863210d1631d796b047bd1705abf342fa"
+    },
+    "current_public_native_gate": {
+      "private_file": ".work/ee-differential/1795083686351360000/result.json",
+      "sha256": "500239e158e9e712bf378156a556bbb244b74804d92cca18d276c500d50ef44c"
+    },
+    "original_reference_mailboxes_equal_expected_in_both_EE_modes": true,
+    "own_ELF_run_on_physical_console": false
+  },
+  "own_state_contracts": {
+    "checks": 196914,
+    "all_channel_selection_masks": 1024,
+    "completion_patterns": 24,
+    "priority_variants": 4,
+    "IRQ_mask_variants": 2,
+    "HW_DMAC_state_versions": [
+      7,
+      12,
+      13
+    ],
+    "roundtrip_byte_exact": true,
+    "query_side_effects_W1C_and_owner_ack_checked": true,
+    "ASan_UBSan": "Helper and harness instrumented; linked runtime archive not fully instrumented",
+    "log": {
+      "private_file": ".work/ee-differential/1795083686351360000/cpcond-state-run.stderr",
+      "sha256": "9009323fc1da13be9fb4320d47d22d77d16ce820f5c60e6030733c0509d810db"
+    }
+  },
+  "checks": {
+    "command": "CARGO_NET_OFFLINE=true REA_NO_FETCH=1 scripts/check.sh --native",
+    "passed": true,
+    "Rust_tests": 39,
+    "Python_tests": 81,
+    "passing_EE_suites": [
+      "ee",
+      "cpcond",
+      "fpu-control",
+      "fpu-div",
+      "fpu-sqrt",
+      "fpu-rsqrt-flags",
+      "fpu-rsqrt",
+      "fpu-divunit",
+      "vif",
+      "vif-partial",
+      "vif-stream",
+      "vif-irq",
+      "vu-clip"
+    ],
+    "record": {
+      "private_file": ".work/m5-cpcond/2026-11-19/gates-01/result.json",
+      "sha256": "e539b067caf6a827e06644e20873a66fde7de13546b89b2fc6e411b0c0c66ede"
+    },
+    "strict_vif_formats_still_has_separate_failing_gate": true
+  },
+  "game_regression": {
+    "status": "Qualified finite same-runtime C59/C60 integration regression",
+    "record": {
+      "private_file": ".work/m5-cpcond/2026-11-19/games-01/result.json",
+      "sha256": "1ba1e83c9daabf745645c4b80b2ed50babef8150ee15b890d1612bc3549090af"
+    },
+    "state_classification": {
+      "private_file": ".work/m5-cpcond/2026-11-19/game-state-classification.json",
+      "sha256": "b8fcf073f1cc77b80d5b1b2c1762f163f3666e1868b9e7a6a6ecd533a9210d51"
+    },
+    "scale": 2,
+    "GS": "Metal, GS4",
+    "SPU2": "original PCSX2 component",
+    "stop_frame": 3001,
+    "snapshot_frame": 3000,
+    "games": {
+      "gow1": {
+        "raw_states_equal": false,
+        "different_bytes": 11,
+        "only_native_Thread_padding_differs": true,
+        "all_other_bytes_equal": true,
+        "snapshot_hashes": {
+          "baseline": "76a0fe7e31735599cd3fba7c769761b64d47b975ab877efaa4a80a6661c9ba0f",
+          "candidate": "3ca46007f1e0986c99c3f15a8847eb49bbe39919e68f039142305d67c9919684"
+        },
+        "equal_images": 10,
+        "PCM_WAV_equal": true,
+        "audio": {
+          "channels": 2,
+          "sample_rate": 48000,
+          "sample_width": 2,
+          "frames": 2403200,
+          "nonzero_PCM": true
+        },
+        "no_bytes_or_hashes_normalized": true
+      },
+      "gow2": {
+        "raw_states_equal": false,
+        "different_bytes": 11,
+        "only_native_Thread_padding_differs": true,
+        "all_other_bytes_equal": true,
+        "snapshot_hashes": {
+          "baseline": "6226f9eccc43e3d9c8172acff17c3a0f8ba0dc63ab0eca270656beea6132b936",
+          "candidate": "18daee642e76b06f4412afcd7bca3f9685208e583da18f13c9674a5e88265158"
+        },
+        "equal_images": 10,
+        "PCM_WAV_equal": true,
+        "audio": {
+          "channels": 2,
+          "sample_rate": 48000,
+          "sample_width": 2,
+          "frames": 2403200,
+          "nonzero_PCM": true
+        },
+        "no_bytes_or_hashes_normalized": true
+      }
+    },
+    "headless": true,
+    "physical_audio": "dummy; recorded nonzero PCM only",
+    "focused_FPS_or_window_acceptance": false,
+    "original_cards_and_selected_receipts_preserved": true,
+    "source_ISO_metadata_unchanged": true,
+    "whole_original_ISO_rehash_repeated_in_this_probe": false
+  },
+  "limits": [
+    "Six published condition observations are separate from own branch/MMIO/state contracts",
+    "No physical-console execution of our ELF",
+    "No independent DMA scheduling or timing acceptance",
+    "No new focused FPS, window-transition or physical-audio acceptance",
+    "Specific in-game impact and whole-state PS2 equivalence not established",
+    "M5/M6/M7 remain open; latest consumer ZIP remains qualified C59, not C60",
+    "No new Linux/Windows builder or Apple signing/notarization result"
+  ],
+  "protected_inputs": {
+    "private_file": ".work/m5-cpcond/2026-11-19/input-protection.json",
+    "sha256": "c8967e9a539896f668dca46d402c75261ee003f66d555065a2187826651dd7b9"
+  },
+  "independent_review": {
+    "status": "approved, no remaining material P1/P2",
+    "record": {
+      "private_file": ".work/m5-cpcond/2026-11-19/independent-review.json",
+      "sha256": "de383275833a5c5d328baaea3517a5840dccefc4f8cfad30a5fb900e234ad2d4"
+    },
+    "review_did_not_repeat_executors": true
+  },
+  "cleanup_preview": {
+    "private_file": ".work/m5-cpcond/2026-11-19/cleanup-02/result.json",
+    "sha256": "6bff37005616f1a7cb6fa107287d30548fa9e59177a168f6a98ab849ead4214f"
+  },
+  "closing_checks": {
+    "source_scan": {
+      "private_file": ".work/m5-cpcond/2026-11-19/publication-01/result.json",
+      "sha256": "f43639bb368682eb023c250f36b30574bc625d1139cb8f172f2f48ecea071e2c"
+    },
+    "source_files": 443,
+    "public_source_secret_findings": 0,
+    "new_SDK_errors": 0,
+    "existing_generic_SDK_errors": 6,
+    "full_template_conformance": false,
+    "waivers_added": false,
+    "owned_process_and_text_audit": {
+      "private_file": ".work/m5-cpcond/2026-11-19/closing-audit-01/result.json",
+      "sha256": "5736855e1e7b4b0d6aef66c6922d004bcfd4806075c3184b96b6ba9eb9a3e975"
+    },
+    "recorded_direct_PIDs_absent": 108,
+    "detached_descendant_absence_claimed": false,
+    "private_text_raw_findings": 1,
+    "private_text_confirmed_secrets": 0,
+    "private_text_false_positive": "Verified archive SHA-256; raw redacted finding retained, no new allowlist or source edits",
+    "removed_bytes": 0
+  }
+}

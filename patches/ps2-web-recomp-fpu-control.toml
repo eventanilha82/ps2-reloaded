@@ -1,4 +1,4 @@
-# EE FCR read aliases and fixed/writable bits; C22.
+# EE control registers: FCR aliases/bits (C22), DMA branch condition (C60).
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 # Published hardware observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
 # No arithmetic exception or unobserved CTC1 alias semantics are introduced.
@@ -6,7 +6,7 @@
 [[files]]
 path = "cop.cpp"
 before_sha256 = "23bd0ebf1dca77f1467ba96288cbf3b54b4dd5f6e6f80f9d8443f8394217cfed"
-after_sha256 = "15938d05228448f32b740edc98bb93c3ff160cde5a61252f795fbb401bd9e0ad"
+after_sha256 = "6e51db009887689e3422d3e8ebb3e986f5a757c4a548877d82a9e2ffbafc00d4"
 
 [[files.edits]]
 before = '''std::uint32_t cfc1(Cpu &c, std::uint32_t reg) {
@@ -31,4 +31,14 @@ std::uint32_t cfc1(Cpu &c, std::uint32_t reg) {
 
 void ctc1(Cpu &c, std::uint32_t reg, std::uint32_t value) {
     if (reg == 31) c.fcr31 = (value & kFcr31Writable) | kFcr31Fixed;
+}'''
+
+[[files.edits]]
+before = '''bool cpcond0(Cpu &) { return true; }'''
+after = '''bool cpcond0(Cpu &) {
+    // D_PCR.CPC selects the D_STAT.CIS completion flags, independent of
+    // channel priority and interrupt masks (EE User's Manual, D_PCR).
+    const std::uint32_t selected = hw::read32(0x1000E020u) & 0x3FFu;
+    const std::uint32_t completed = hw::read32(0x1000E010u);
+    return (completed & selected) == selected;
 }'''

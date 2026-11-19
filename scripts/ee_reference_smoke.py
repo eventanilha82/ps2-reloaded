@@ -16,6 +16,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from ee_fixture import fixture as ee_fixture, read_mailbox
+from cpcond_fixture import fixture as cpcond_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
@@ -30,7 +31,7 @@ from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from synthetic import make_iso
 
-GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
+GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_control_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
               "vif": vif_fixture, "vif-partial": vif_partial_fixture,
@@ -407,6 +408,27 @@ def main():
         vif_controls = {"checks": 360, "failures": 0, "private_staged_source_verified": True,
                         "source_sha256": vif_patch["after_sha256"], "log_sha256": hashlib.sha256(control_log.read_bytes()).hexdigest(),
                         "scope": "Packed mode invariance, pending UNPACK/IRQ state roundtrips, MRK/ERR.MII and deterministic role dispatch; no real threads/timing or additional console execution."}
+    cpcond_controls = None
+    if args.suite == "cpcond":
+        native = Path(receipt["runner"]).parent
+        stage = native.parents[1]
+        libraries = shlex.split(next(line.split("=", 1)[1] for line in (native / "build.ninja").read_text().splitlines()
+                                    if line.startswith("  LINK_LIBRARIES =") and "libps2game.a" in line))
+        libraries.remove("libps2game.a")
+        libraries = [str(native / name) if name.endswith(".a") and not Path(name).is_absolute() else name
+                     for name in libraries]
+        helper = work / "cpcond-state-controls"
+        bounded(["clang++", "-std=c++20", "-O2", "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
+                 "-I", str(stage / "runtime/include"), "-I", str(stage / "runtime/src"),
+                 str(ROOT / "tests/cpcond_state.cpp"), str(stage / "runtime/src/cop.cpp"), "-o", str(helper),
+                 *libraries], work, env, "cpcond-state-build", 60)
+        bounded([str(helper)], work, dict(env, ASAN_OPTIONS="detect_leaks=0"), "cpcond-state-run", 10)
+        control_log = work / "cpcond-state-run.stderr"
+        if "[cpcond-state] checks=196914 failures=0;" not in control_log.read_text():
+            raise RuntimeError("CPCOND0 MMIO/state controls did not complete")
+        cpcond_controls = {"checks": 196914, "failures": 0,
+                           "log_sha256": hashlib.sha256(control_log.read_bytes()).hexdigest(),
+                           "scope": "Own all-selection masks, 24 completion patterns, priority/IRQ masks and byte-exact MMIO-state roundtrips in versions 7/12/13. Only helper/harness are instrumented; no physical timing or further console observation."}
     cache_story = None
     if args.suite == "fpu-rsqrt":
         receipt, cache_story = rsqrt_cache_story(receipt, project, work, cli, env, layout, expected)
@@ -502,6 +524,7 @@ def main():
                                "reference": expected[at:at + width].hex()})
     result = {"suite": args.suite, "fixture_sha256": frozen["elf_sha256"], "iso_sha256": iso_sha,
               "cache_story": cache_story, "vif_controls": vif_controls, "vu_controls": vu_controls,
+              "cpcond_controls": cpcond_controls,
               "runner_sha256": receipt["executable_sha256"],
               "cases": len(layout["cases"]), "mailbox_bytes": len(actual),
               "mailbox_equal": actual == expected, "mismatches": mismatches,

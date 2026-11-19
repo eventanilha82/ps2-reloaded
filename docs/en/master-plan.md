@@ -32,6 +32,9 @@ with its retirement condition recorded in the
 
 ### M5 — Differential validation
 
+- [x] DMA branch condition: six published observations and eight BC0 delay/annul
+  contracts, plus 196,914 own MMIO/state checks. No whole-DMA timing acceptance.
+  [C60](../evidence/dma-condition.json).
 - [x] Finite EE/FPU, VIF and VU sets with external expectations and separate
   controls: [method, sources and limits](differential-testing.md).
 - [x] Partial UNPACK NUM readback against the original core: 80 cases,
