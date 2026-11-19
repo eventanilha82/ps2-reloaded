@@ -127,9 +127,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   receipt e log; snapshots v12/v13 separados. CLI com programa próprio,
   compatibilidade de receipt antigo e loads dos dois jogos conferidos.
   Replays v13/GS3 C56 conservam todos os 61 frames pós-load, estado final
-  inteiro e PCM por jogo. O pacote C55 permanece qualificado separadamente; padrão e
-  escuta/AV sync mantêm aceite próprio.
-  [Build C54](evidence/spu2-build-selection.json) · [Replays](evidence/spu2-game-state-roundtrip.json).
+  inteiro e PCM por jogo. O pacote C56 reproduz esse gate com AOT novo;
+  padrão e escuta/AV sync mantêm aceite próprio.
+  [Build C54](evidence/spu2-build-selection.json) · [Pacote C56](evidence/macos-gs3-package.json).
 - [x] Finalização PCM da candidata antes do EOF: 64 contagens próprias,
   todos os resíduos de 32, WAV e transporte existente contra PCM original.
   Sem novos ciclos; não constitui escuta/AV sync. [C53](evidence/spu2-producer-eof.json).
@@ -160,15 +160,17 @@ esticar a saída não atende ao critério.
 - [x] Dylibs transitivas GS/Metal e avisos fixados/copiados por hash, com
   caminhos relativos. Prova própria fora do projeto e boots dos dois jogos
   com Homebrew/cache GS negados. [Escopo](evidence/macos-gs-libraries.json).
-- [x] Pacote GS opt-in de `main` limpa com fontes/shaders por hash; bootstrap,
-  build AOT/GS e execução própria em 1×/2×/4× fora do checkout. Rede/leitura
-  da origem bloqueadas, sem toolchain Rust; headers/dylibs já instalados. Sem aceite de
-  jogos/FPS/áudio ou instalação limpa. [Escopo](evidence/macos-native-gs-package.json).
+- [x] Pacote GS3 opt-in de `main` limpa com fontes/shaders por hash;
+  bootstrap, build AOT/GS e programa próprio em 1×/2×/4× fora do checkout.
+  Novos builds dos dois GoWs passam boot/menu/gameplay e retomada estrita
+  em 2×. Rede/checkout negados, sem Rust; headers/dylibs já instalados.
+  [Escopo C56](evidence/macos-gs3-package.json).
 - [x] Atualização manual no mesmo caminho sobre payload íntegro, com
-  preflight/inventário, cards, configurações e AOT preservados. Rebuilds
-  GS/SPU2 dos dois jogos mantêm imagens/PCM/ciclos; snapshots brutos ainda
-  diferem em padding de threads. Sem aceite de máquina limpa ou updater
-  automático. [Escopo](evidence/macos-native-gs-update.json).
+  preflight/inventário, cards, configuração e AOT próprio preservados.
+  CLI nova verifica/executa o artefato GS2 anterior; estado legado legível
+  pelo GS3. Máquinas limpas, updater automático e adoção padrão continuam
+  abertos. [Escopo](evidence/macos-gs3-package.json).
+
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
 - [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.

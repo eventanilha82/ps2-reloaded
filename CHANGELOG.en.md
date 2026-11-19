@@ -8,7 +8,9 @@
   metadata, epochs, transfers and expanded GIF cursors. GS1/2 stay readable;
   v12/v13 machine state and cards retain their contracts. Finite replays of
   both GoWs retain every post-load frame, entire final state and PCM;
-  interlacing, extended scenes and interactive acceptance remain open.
+  the ARM64 package also passed with fresh AOT for both games and a manual
+  update preserving data/builds. Interlacing, extended scenes and interactive
+  acceptance remain open.
 
 - **Installed verification:** `--verify-installed` checks declared payload
   after bootstrap without traversing builds/saves. Pristine extraction checks

@@ -9,7 +9,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 |---|---|
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
-| M7 | ZIP corrigido de `main` limpa; atualização manual no mesmo caminho preserva cards/configuração/AOT. Rebuilds e replays locais dos dois jogos conferidos. Distribuição confiável e Linux/Windows pendentes. [Escopo](evidence/macos-native-gs-update.json) |
+| M7 | ZIP C56 de `main` limpa: atualização preserva cards/configuração/AOT próprio e executa o legado GS2. Novos builds dos dois GoWs passam replay e retomada estritos em 2×. Dependências preparadas; distribuição confiável e Linux/Windows abertos. [Escopo](evidence/macos-gs3-package.json) |
 | M6 | Prioridade GS/Metal no macOS; seleção por alvo e build experimental Rust/CMake. CLI opt-in qualificada; adoção, transições e aceite dos dois jogos pendentes; GS/wgpu experimental |
 | Investigação de pixels GPU — anterior a C56 | Contrafactual privado de cor recupera o primeiro frame 2× dos dois GoWs e 96 históricos próprios em 1×/2×/4×; controle de subpixels volta a falhar. Prova privada anterior à integração C56 abaixo; cobertura ampliada mantém aceite próprio. [Escopo](evidence/gs-target-pixels.json) |
 | Identidade de boot C55 | Nome ELF/argv[0] original preservado por origem; contrato legado e controles de caminho. Programa MIPS e artefatos corrigidos dos dois jogos conferidos no ZIP. [Contrato](evidence/native-gs-boot-identity.json) · [Pacote](evidence/macos-native-gs-update.json) |

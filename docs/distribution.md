@@ -103,32 +103,32 @@ aceite de consumo, jogos, janela/áudio e desempenho separado.
 
 ## Qualificação atual
 
-O ZIP `b3beae9`, gerado de `main` limpa, inclui C55 e as entradas GS/Metal
-fixadas. A extração externa conserva inventário e assinatura ad hoc. Uma
-sobreposição manual no mesmo caminho de uma instalação preparada preserva
-17.810 registros de dados/builds, incluindo dois cards reais copiados para
-as pastas persistentes e uma configuração adicional. Os artefatos antigos
-continuam verificáveis e executáveis pela CLI atualizada.
+O ZIP `efcf574`, de `main` limpa, contém C56 e as entradas GS/Metal fixadas.
+Inventário, CLI ARM64 e assinatura ad hoc foram conferidos fora do checkout.
+A atualização C55→C56 em uma instalação de teste preserva os 14.973 registros
+privados observados, incluindo duas cópias de cards salvos, configuração e
+AOT próprio. A CLI nova verifica/executa o artefato anterior; GS2 continua
+legível e pode ser regravado como GS3.
 
-Os dois GoWs reutilizam o AOT compilado das ISOs pelo pacote anterior e
-reconstroem GS/SPU2 com a CLI nova. Cada um completa boot de 600 frames e
-replay de load/gameplay de 3.001 frames em 2×. As vinte capturas 1024×896,
-os WAVs completos e os ciclos coincidem com o controle C54 do mesmo runtime.
-O nome de boot original permanece na memória dos jogos. Os snapshots brutos
-continuam desiguais: 11/15 bytes nos espaços de alinhamento das estruturas
-EE de threads, classificados pelo compilador sobre as fontes efetivas.
-Nenhum byte é descartado para aceitar estado completo.
+Rust/CMake reconstrói o GS3 usando as fontes/shaders do ZIP. O programa próprio
+exercita os dois mixers, estados v12/v13, recusas cruzadas e escalas 1×/2×/4×.
+Os testes de pixels e estado do componente passam nesse build. Os dois GoWs geram AOT
+novo a partir das ISOs na instalação atualizada e completam boot/menu/gameplay
+em 2×, com vinte capturas e WAVs iguais ao controle do mesmo runtime.
 
-Programa MIPS próprio confere boot/CRT, estados v12/v13 e recusa cruzada;
-o gate DSP original também passa no build atualizado. Builds e execuções
-negam rede e leitura do checkout de desenvolvimento, sem Rust/Cargo; o
-runtime nativo também nega Homebrew e cache GS. Cards, AOT e inventário
-permanecem íntegros ao final.
+A comparação contínua/retomada no pacote exige 61/61 imagens pós-load, estado
+final inteiro, ciclos EE e sufixo PCM exatos por jogo. Inclui o primeiro frame;
+a fronteira PCM é medida por observador cuja saída coincide com a execução
+comum. O controle de input altera imagens, PCM e estado. Comparar C54/GS2 com
+C56/GS3 permanece distinto de aceitar estado inteiro entre revisões; as
+diferenças brutas e o layout de threads ficam na evidência.
 
-O escopo usa dependências de build já preparadas no mesmo Mac e payload
-gerenciado íntegro. Instalação limpa, atualizador automático, adoção padrão,
-escuta/AV sync, janela e FPS mantêm aceite próprio.
-[Artefato, atualização e limites](evidence/macos-native-gs-update.json).
+Os subprocessos de build/run negam rede e leitura do checkout; os runners
+nativos também negam Homebrew/cache GS. O ambiente usa dependências de build
+preparadas no mesmo Mac. Os registros de processos auditam filhos diretos;
+não certificam todos os descendentes. Instalação limpa, updater automático,
+adoção padrão, escuta/AV sync, janela e FPS mantêm aceite próprio.
+[Artefato, atualização e gates C56](evidence/macos-gs3-package.json).
 
 ## Bibliotecas do GS/Metal
 
@@ -149,10 +149,9 @@ assinaturas e instruções das oito bibliotecas são conferidas. São testes
 sem janela, com áudio dummy, que não aceitam fidelidade dos jogos ou FPS.
 [Evidência e limites](evidence/macos-gs-libraries.json).
 
-O ZIP qualificado em C48 cobre o runtime padrão anterior. A opção de
-entradas GS/Metal tem qualificação local de build e atualização manual com
-dependências preparadas; adoção, instalação limpa e distribuição confiável
-permanecem abertas.
+O runtime padrão e a opção GS/Metal conservam contratos separados.
+O pacote GS3 tem qualificação local com dependências preparadas; adoção,
+instalação limpa e distribuição confiável permanecem abertas.
 
 ## Critérios de entrega
 

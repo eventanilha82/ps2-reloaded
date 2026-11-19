@@ -611,3 +611,9 @@ images, entire final state and PCM. Interlacing, partial vertices, extended
 scenes, AV sync and interactive acceptance remain open.
 [Contract](rendering.md#physical-gsmetal-target-state) ·
 [Evidence](../evidence/gs-metal-target-state.json).
+
+The local C56 ZIP also recompiles both games outside the checkout and
+reproduces this gate with its own GS3 snapshots. Manual updating preserves
+data, own AOT and the previous GS2 artifact. The environment uses prepared
+dependencies; distribution signing, clean-machine installation and performance
+retain separate acceptance. [Package qualification](../evidence/macos-gs3-package.json).

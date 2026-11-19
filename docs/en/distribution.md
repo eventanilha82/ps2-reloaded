@@ -103,31 +103,34 @@ and performance acceptance.
 
 ## Current qualification
 
-The `b3beae9` ZIP, produced from clean `main`, includes C55 and pinned
-GS/Metal inputs. External extraction retains its inventory and ad hoc
-signature. A manual same-path overlay of a prepared installation preserves
-17,810 data/build entries, including two real saved-card copies in persistent
-directories and an additional setting. Earlier artifacts remain verifiable
-and executable through the updated CLI.
+The `efcf574` ZIP, from clean `main`, contains C56 and pinned GS/Metal inputs.
+Inventory, ARM64 CLI and ad hoc signature were checked outside the checkout.
+A C55→C56 update in a test installation preserves all 14,973 observed private
+entries, including two saved-card copies, settings and own-program AOT.
+The new CLI verifies/runs the previous artifact; GS2 remains readable and
+can be resaved as GS3.
 
-Both GoWs retain AOT compiled from their ISOs by the previous package and
-rebuild GS/SPU2 through the new CLI. Each completes a 600-frame boot and a
-3,001-frame load/gameplay replay at 2×. All twenty 1024×896 samples, full WAVs
-and cycles match the same-runtime C54 control. The original boot name remains
-in game memory. Raw snapshots remain unequal: 11/15 bytes in EE thread-structure
-alignment gaps, classified by the compiler over the actual staged sources.
-No bytes are discarded to accept complete state.
+Rust/CMake rebuilds GS3 using the ZIP's sources/shaders. An own program
+exercises both mixers, v12/v13 state, cross-refusals and 1×/2×/4× scales.
+Component pixel/state tests also pass in this build. Both GoWs generate
+fresh AOT from their ISOs in the updated installation and complete 2×
+boot/menu/gameplay, retaining twenty captures and entire WAVs against the
+same-runtime control.
 
-An own MIPS program checks boot/CRT, v12/v13 states and crossed-state refusal;
-the original DSP gate also passes in the updated build. Builds/runs deny
-network and developer-checkout reads without Rust/Cargo; native execution
-also denies Homebrew and GS caches. Cards, AOT and inventory remain intact
-at completion.
+Continuous/resumed comparison within the package requires all 61 post-load
+images, entire final state, EE cycles and PCM suffix to match per game.
+The first frame is included; an observer measures the PCM boundary and its
+output matches ordinary execution. The input control changes images, PCM
+and state. Comparing C54/GS2 against C56/GS3 remains distinct from accepting
+whole state across revisions; evidence retains raw differences and compiler
+thread-layout classification.
 
-The scope uses prepared build dependencies on the same Mac and intact
-managed payload. Clean-machine installation, an automatic updater, default
-adoption, listening/AV sync, windows and FPS retain their own acceptance.
-[Artifact, update and limits](../evidence/macos-native-gs-update.json).
+Build/run subprocesses deny network and checkout reads; native runners also
+deny Homebrew/GS-cache reads. Build dependencies are prepared on the same Mac.
+Process records audit direct children; they do not certify every descendant.
+Clean-machine installation, automatic updating, default adoption, listening/
+AV sync, windows and FPS retain separate acceptance.
+[C56 artifact, update and gates](../evidence/macos-gs3-package.json).
 
 ## GS/Metal libraries
 
@@ -148,10 +151,9 @@ and the eight libraries' instructions are checked. These probes use dummy
 audio and no windows; they do not accept game fidelity or FPS.
 [Evidence and limits](../evidence/macos-gs-libraries.json).
 
-The C48-qualified ZIP covers the previous default runtime. The GS/Metal
-input option has local build/manual-update qualification with prepared
-dependencies; adoption, clean-machine installation and trusted delivery
-remain open.
+The default runtime and GS/Metal option retain separate contracts.
+The GS3 package has local qualification with prepared dependencies; adoption,
+clean-machine installation and trusted delivery remain open.
 
 ## Delivery criteria
 

@@ -619,3 +619,9 @@ estado final inteiro e PCM. Interlace, vértices parciais, cenas prolongadas,
 AV sync e aceite interativo permanecem abertos.
 [Contrato](rendering.md#estado-físico-dos-targets-gsmetal) ·
 [Evidência](evidence/gs-metal-target-state.json).
+
+O ZIP local C56 também recompila ambos os jogos fora do checkout e reproduz
+esse gate com snapshots GS3 próprios. Atualização manual preserva dados,
+AOT próprio e artefato GS2 anterior. O ambiente usa dependências preparadas;
+assinatura de distribuição, instalação limpa e desempenho mantêm aceite próprio.
+[Qualificação do pacote](evidence/macos-gs3-package.json).
