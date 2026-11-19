@@ -1,0 +1,285 @@
+{
+  "format": 1,
+  "date": "2026-11-18",
+  "game": "God of War II",
+  "disc": "SCUS-97481",
+  "kind": "Actual original-core function entry/return and unchanged native AOT archive with identical input",
+  "capture_format_evidence": "ee-pc-alignment.json",
+  "game_ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+  "normal_AOT_archive_sha256": "e8e1c31d8ed73540865b688ea36d4ec0d59f7063c4362babf63427ec3357b26b",
+  "all_AOT_runtime_headers_checked": 13,
+  "normal_AOT_archive_and_build_inputs_unchanged": true,
+  "private_harness_sha256": "913afa3d56ba8cad9ea862ab0e1c837af14a843b2469abf55a8391fc983be1c8",
+  "private_harness_source_sha256": "aa041ce953281f1c12d384c4cd6db4adb318b29c3522593bc1b218c9a49852a9",
+  "reference_binary_sha256": "0ddb692f474e460536abddaba0283c49709089a6619cb4d53f1628bf38388f06",
+  "reference_frontend_sha256": "5fe44de513db9703f235342a0c45191ae3a691325976555e73d87c801e798e89",
+  "reference_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+  "reference_core_unmodified": true,
+  "functions": [
+    {
+      "entry_PC": 1542208,
+      "return_PC": 1540700,
+      "executed_instructions_not_EE_cycles": 46,
+      "original_frame_delta": 0,
+      "original_raw_EE_cycle_delta_not_native_comparison": 113,
+      "all_171_architectural_words_equal": true,
+      "entire_32_MiB_RAM_equal": true,
+      "different_architectural_words": 0,
+      "different_RAM_bytes": 0,
+      "written_ranges_count": 4,
+      "changed_bytes_outside_declared_stores_reference": 0,
+      "changed_bytes_outside_declared_stores_native": 0,
+      "strict_match": true,
+      "original_result": {
+        "private_file": ".work/m5-gow2-leaf/2026-11-18/leaf1-pair-01/result.json",
+        "sha256": "1bc7ecc0471bf86b778d79024a9653435cf74012c09556c28c6ae249a8812ce1",
+        "bytes": 1841
+      },
+      "native_result": {
+        "private_file": ".work/m5-gow2-leaf/2026-11-18/leaf1-native-01/result.json",
+        "sha256": "90505ee8a488b71585973f5b5dbc54617df560d54038b7b8353ada7d401a1ecf",
+        "bytes": 2934
+      },
+      "comparison": {
+        "private_file": ".work/m5-gow2-leaf/2026-11-18/leaf1-native-01/comparison.json",
+        "sha256": "7bf0204bfc018a5c4a9c7f8810a5127d1a33aaba64d774a9e9b5437870d16eed",
+        "bytes": 801
+      }
+    },
+    {
+      "entry_PC": 1535976,
+      "return_PC": 1539212,
+      "executed_instructions_not_EE_cycles": 67,
+      "original_frame_delta": 0,
+      "original_raw_EE_cycle_delta_not_native_comparison": 154,
+      "all_171_architectural_words_equal": false,
+      "entire_32_MiB_RAM_equal": false,
+      "different_architectural_words": 9,
+      "different_RAM_bytes": 6,
+      "written_ranges_count": 8,
+      "changed_bytes_outside_declared_stores_reference": 0,
+      "changed_bytes_outside_declared_stores_native": 0,
+      "strict_match": false,
+      "original_result": {
+        "private_file": ".work/m5-gow2-leaf/2026-11-18/leaf2-pair-01/result.json",
+        "sha256": "520db63a7efaa02923759d5abe832504110862137bd7db7ea8df445e23374734",
+        "bytes": 1835
+      },
+      "native_result": {
+        "private_file": ".work/m5-gow2-leaf/2026-11-18/leaf2-native-01/result.json",
+        "sha256": "2db366524e590be4bd30a677579504a5db96f9494fb2374c070d1ceccfb370b9",
+        "bytes": 4268
+      },
+      "comparison": {
+        "private_file": ".work/m5-gow2-leaf/2026-11-18/leaf2-native-01/comparison.json",
+        "sha256": "90a5ddf2a08f0b9c33785564415672e6b094ee3eaa31f031766e1b9dc8801837",
+        "bytes": 958
+      }
+    }
+  ],
+  "negative_controls": [
+    {
+      "entry_PC": 1542208,
+      "rule": "Different finite own value for one live input float, private input copy only",
+      "changed_native_output_bytes": 12,
+      "changed_native_register_words": 6,
+      "unexpected_writes": 0,
+      "original_captures_unchanged": true,
+      "private_result": {
+        "private_file": ".work/m5-gow2-leaf/2026-11-18/leaf1-input-control-01/result.json",
+        "sha256": "71ef1572d519bece3dbcec6bcc464ba346b837a0def96513e37d8b4469492a62",
+        "bytes": 4233
+      }
+    },
+    {
+      "entry_PC": 1535976,
+      "rule": "Different finite own value for one live input float, private input copy only",
+      "changed_native_output_bytes": 12,
+      "changed_native_register_words": 6,
+      "unexpected_writes": 0,
+      "original_captures_unchanged": true,
+      "private_result": {
+        "private_file": ".work/m5-gow2-leaf/2026-11-18/leaf2-input-control-01/result.json",
+        "sha256": "59d51e62ea179cb223c37a8f6cb8e2c40510dcc175492474c883e8e3705ee49d",
+        "bytes": 4925
+      }
+    }
+  ],
+  "numeric_model_difference": {
+    "SQRT": {
+      "PC": 1536028,
+      "destination_FPR": 11,
+      "captured_operand_equals_native_helper_chain": true,
+      "original_matches_IEEE_nearest": true,
+      "native_matches_integer_PS2Float": true,
+      "difference_ULP": 1
+    },
+    "DIV": {
+      "PC": 1536092,
+      "destination_FPR": 8,
+      "captured_numerator_and_denominator_equal_native": true,
+      "original_matches_IEEE_nearest": true,
+      "native_matches_integer_PS2Float": true,
+      "difference_ULP": 1,
+      "later_NEG_accounted_for": true,
+      "original_result_checked_at_PC": 1536100
+    },
+    "all_pre_store_RAM_equals_original_function_entry": true,
+    "original_return_checks": [
+      {
+        "private_case": ".work/m5-gow2-leaf/2026-11-18/leaf2-before-sqrt11-01",
+        "return_all_171_words_and_entire_RAM_equal": true,
+        "raw_cycle_delta_vs_original_pair": 0
+      },
+      {
+        "private_case": ".work/m5-gow2-leaf/2026-11-18/leaf2-div8-operands-01",
+        "return_all_171_words_and_entire_RAM_equal": true,
+        "raw_cycle_delta_vs_original_pair": 0
+      },
+      {
+        "private_case": ".work/m5-gow2-leaf/2026-11-18/leaf2-before-div8-01",
+        "return_all_171_words_and_entire_RAM_equal": true,
+        "raw_cycle_delta_vs_original_pair": -1
+      }
+    ],
+    "new_hardware_expectations_available": false,
+    "product_changed_to_force_agreement": false,
+    "scope": "Classification of two software numeric paths on original captured operands, not hardware arbitration",
+    "private_classification": {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/numeric-classification.json",
+      "sha256": "221bd4b3a507a1bfa79ac1a2063e8e642c58bee09c673f003be1dafa3085a990",
+      "bytes": 1431
+    },
+    "private_model_probe": {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/math-probe-02/result.json",
+      "sha256": "d819e4d00f4733b9d4a58291419e18df16279f1cb68e49c612ff4c4bb64d3080",
+      "bytes": 18576
+    },
+    "original_iFPU_source_sha256": "e8cd2ca18455fffce292ab65f011552e9eddb0c4f7d9cecdac724e41502e1c10",
+    "native_model_metadata_sha256": "27796fba2a37fbee263da24c52c9653eea09ac5526a6214851ab242e09d2f3b3"
+  },
+  "attempts_preserved": [
+    {
+      "private_case": ".work/m5-gow2-leaf/2026-11-18/native-build-01",
+      "result": "Own observer compile failed: missing units.hpp include path; direct child reaped. Corrected observer built separately without rebuilding game archive."
+    },
+    {
+      "private_case": ".work/m5-gow2-leaf/2026-11-18/scalar-pair-01",
+      "result": "Scalar entry not hit within 120 frames; original core exits at frame limit. No comparison accepted."
+    },
+    {
+      "private_case": ".work/m5-gow2-leaf/2026-11-18/vector-pair-01",
+      "result": "Vector entry not hit within 120 frames; original core exits at frame limit. No comparison accepted."
+    },
+    {
+      "private_case": ".work/m5-gow2-leaf/2026-11-18/scalar-movie-pair-01",
+      "result": "Prior movie path absent; failed before launching a process. No original movie modified."
+    },
+    {
+      "private_case": ".work/m5-gow2-leaf/2026-11-18/scalar-owninput-pair-01",
+      "result": "Own controller movie hit EOF before host frame limit, causing an unintended pause and exit 1; no captures accepted."
+    },
+    {
+      "private_case": ".work/m5-gow2-leaf/2026-11-18/scalar-owninput-pair-02",
+      "result": "Own 900-frame controller movie with host limit 600 exits at frame limit. Scalar entry not hit; no comparison accepted."
+    },
+    {
+      "private_case": ".work/m5-gow2-leaf/2026-11-18/leaf2-before-div8-01",
+      "result": "Directory label is imprecise: ELF verifies PC 0x177064 is after DIV.S, before MFC1. Retained as output observation; actual operand capture is at 0x17705c."
+    }
+  ],
+  "tool_limit": {
+    "REA_guest_profile": "Installed engine refused the ELF R5900/MIPS variant; no decompilation evidence or active target created",
+    "refusal": {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/rea-open-refusal.json",
+      "sha256": "a15a1bb730dd691f0414d8bfdc765bc4f65bd43758579d70e4cc0992ce42e972",
+      "bytes": 3727
+    },
+    "session_bundle": {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/rea-session-bundle.json",
+      "sha256": "000bef2a45fbd4b17adc4e2ab0acd65b076ef5c25f0d8479244c8088730de9cd",
+      "bytes": 105
+    }
+  },
+  "exact_private_workers": [
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-evidence-02-20261118.py",
+      "sha256": "6455f968ca42b8ee8ad2b4c5449485bfc6c186723c18dcadc7dfd639a292b062",
+      "bytes": 11807
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-evidence-20261118.py",
+      "sha256": "e699053c1246542a445c9f95890099e153c3a1cbb68f5f7b84186d0afe63b08a",
+      "bytes": 11699
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-math-probe-02-20261118.py",
+      "sha256": "874c7131a10aae9d373584d213ec743e8c43a8442af087599e494c6466d8a315",
+      "bytes": 9068
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-math-probe-20261118.py",
+      "sha256": "fd633abf9808acc36f8c20302cb83aa3b1907375b8bf944f7ce513ba37cb10d8",
+      "bytes": 7956
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-native-build-02-20261118.py",
+      "sha256": "96d7ccfd03bb87a02b0be7828f37c097f9fc357d91fa16411ca374d34847a635",
+      "bytes": 8377
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-native-build-20261118.py",
+      "sha256": "359fd8785b2a755f3e9a554e6413b2ef2e8d01d2607f25c1b10245f814b0dc70",
+      "bytes": 7975
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-native-run-20261118.py",
+      "sha256": "a5cb22b2c779883629c5f67d4815b4d17a4121e5c7ec89ccca48d7f2fedfb051",
+      "bytes": 6865
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-ref-20261118.py",
+      "sha256": "e6b15acf9871a7d2dc21dbf708144e5f15bd4996490679af2fabbeb1a07824ed",
+      "bytes": 7149
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-ref-movie-20261118.py",
+      "sha256": "44abaa5901b593a6f49577b541a1d5aea1f7283366b0d7f56f489b86bce2ce39",
+      "bytes": 7992
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-ref-ownmovie-20261118.py",
+      "sha256": "7da39587d8dad67bde167cae10fa3d70f1794c9d9505b33f39214886af3286b8",
+      "bytes": 8360
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-ref-ownmovie-bounded-20261118.py",
+      "sha256": "9e6da547b2207bfd02fee88e3689a23aeaa4dc24d1297da345092ac8f5c15271",
+      "bytes": 8360
+    },
+    {
+      "private_file": ".work/m5-gow2-leaf/2026-11-18/worker-sources/ps2-gow2-leaf-ref-vector-20261118.py",
+      "sha256": "b25873c6ad8fa41928bd28b0eb461346da090b49f7662fc4c8315af1dd7e302b",
+      "bytes": 7149
+    }
+  ],
+  "process_audit": {
+    "private_file": ".work/m5-gow2-leaf/2026-11-18/owned-direct-children.json",
+    "sha256": "13418c35bbdd3dc84c96f77ad20a019b7e067fd13daa1fde3d577ff5b312b104",
+    "bytes": 14626
+  },
+  "scope_limits": [
+    "One actual input per function from one GoW II checkpoint. One strict match and one strict mismatch; neither is global game acceptance.",
+    "All 171 architectural words and all 32 MiB RAM compared at captured return PCs; no numeric tolerances, masking or normalization.",
+    "Original reference is PCSX2 2.8.2 x86_64 under Rosetta with software GS, not console hardware or a performance control.",
+    "Isolated AOT invocation initializes no scheduler/GS; frame and cycle output metadata are explicitly unavailable (zero). Instruction budget is not an EE cycle count.",
+    "Additional original breakpoints preserve functional return state but can change the recompilation cycle counter by one; raw metadata is retained.",
+    "New operands have no independent console expectations. Do not replace PS2Float by IEEE just to agree with this software reference.",
+    "No game code, runtime implementation, default backend, GS/SPU2 selection, saved card or normal generated archive changed.",
+    "Physics, collision, AI, broader animation, campaign progression, device input, timing/AV sync and M5-M7 global acceptance remain open.",
+    "Cleanup checks direct children only; detached descendants after leader exit were not audited.",
+    "Write-footprint checks measure changed bytes; stores that write the same bytes are not traced.",
+    "The live reference workers check ISO device/inode/size/mtime only; disc SHA identity comes from the existing bound build receipt."
+  ],
+  "source_seed_BIOS_and_normal_cards_preserved": true
+}

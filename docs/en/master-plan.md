@@ -72,11 +72,13 @@ with its retirement condition recorded in the
   modern OSD API need their own implementation.
 - [ ] Validate a replacement physical controller when available.
 
-Local comparison of two GoW I functions reuses the normal archive and
-identical original input. One agrees on registers/RAM; the other retains
-SSE/PS2Float SQRT differences without independent expectations for the new
-operands. This does not close the global criteria above.
-[States and limits](../evidence/gow1-leaf-state.json).
+Local comparison covers two functions per game, reusing each normal archive
+and identical original input. One agrees on all 171 words/32 MiB per title;
+the other differs in 13 words/eight bytes in GoW I and nine words/six bytes
+in GoW II. SQRT/DIV differences between the SSE/PS2Float models still lack
+hardware expectations for these new operands. The global criteria above
+remain open.
+[GoW I](../evidence/gow1-leaf-state.json) · [GoW II](../evidence/gow2-leaf-state.json).
 
 Published console observations and original-core executions are separate
 sources. Normalizing clocks, images or bytes to force equality does not pass

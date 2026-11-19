@@ -133,6 +133,12 @@ flags e VU preservam seus contratos. É validação finita por observações de
 terceiros; progressão, timing e desempenho dos jogos exigem evidência própria.
 [Escopo C47](evidence/ee-divunit-results.json).
 
+Com a mesma entrada original, uma rotina de cada jogo coincide em todos os
+registradores capturados e na RAM; uma segunda rotina por título mantém
+divergências numéricas estritas. São comparações locais, sem aceite global
+de estado, física ou timing.
+[GoW I](evidence/gow1-leaf-state.json) · [GoW II](evidence/gow2-leaf-state.json).
+
 No replay privado C47, a segunda Hydra e a transição ao trecho submerso
 foram revalidadas desde um checkpoint. O core original PCSX2 alcança a mesma
 área com seu input gravado. Os pontos de partida e frames são distintos:

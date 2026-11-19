@@ -122,7 +122,8 @@ Para isolar a tradução AOT, capture a entrada e o retorno de uma rotina
 folha no mesmo processo original. Forneça os registradores e a RAM completos
 da entrada à função já compilada no archive normal. Isso elimina diferenças
 de cena/save da comparação local, sem trocar instruções do jogo. Confira
-registradores, toda a RAM e escritas fora dos destinos previstos.
+registradores, toda a RAM e bytes alterados fora dos destinos previstos.
+A comparação final não detecta stores idempotentes.
 
 Duas rotinas matemáticas de GoW I têm essa comparação. Uma coincide nas
 171 palavras e nos 32 MiB; alterar um parâmetro numa cópia privada muda seis
@@ -132,6 +133,16 @@ arredondamento IEEE; o AOT usa o modelo inteiro PS2Float integrado em C47.
 Esses resultados diferem em um ULP e se propagam. As expectativas de console
 já publicadas têm cobertura finita e não resolvem esses novos operandos;
 a divergência permanece registrada, sem mudar o runtime para forçar consenso.
+
+GoW II tem duas rotinas medidas pelo mesmo método, reutilizando seu próprio
+archive normal. A primeira coincide nas 171 palavras e nos 32 MiB; a segunda
+diverge em nove palavras e seis bytes. Um breakpoint confirma o operando de
+SQRT; outro confirma uma DIV com numerador/denominador iguais nos dois
+modelos. Os dois resultados diferem em um ULP entre PS2Float e o caminho
+IEEE observado. Cada controle de entrada altera 12 bytes de saída. Nenhuma
+alteração de RAM aparece fora dos destinos declarados. A referência usa
+PCSX2 2.8.2 x86_64/Rosetta, com GS software e sem áudio físico.
+[Resultados e tentativas limitadas](evidence/gow2-leaf-state.json).
 
 A chamada isolada não inicializa scheduler/GS. Frame/ciclo de saída são
 explicitamente indisponíveis, representados por zero. Breakpoints adicionais

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Comparação funcional AOT:** duas rotinas reais por GoW com a mesma entrada
+  original e archives normais intactos. Uma coincide integralmente por jogo;
+  a outra mantém divergências numéricas. Breakpoints de operandos isolam SQRT/DIV;
+  não há mudança de runtime nem aceite global de estado/timing.
+
 - **Estado GS/Metal (C56):** envelope GS3 conserva pixels ampliados de cor,
   profundidade/stencil, metadados, épocas, transferências e cursores GIF.
   GS1/2 continuam legíveis; estado da máquina v12/v13 e cards preservados.

@@ -120,7 +120,8 @@ To isolate AOT translation, capture a leaf function's entry and return in
 the same original process. Supply the complete entry registers/RAM to the
 function already compiled in the normal archive. This removes scene/save
 differences from the local comparison without replacing game instructions.
-Check registers, all RAM and writes outside the declared destinations.
+Check registers, all RAM and changed bytes outside the declared destinations.
+Final-state comparison does not detect idempotent stores.
 
 Two GoW I math functions have this comparison. One agrees on all 171 words
 and 32 MiB; changing one parameter in a private copy changes six fields and
@@ -130,6 +131,16 @@ IEEE rounding; AOT uses the integer PS2Float model integrated in C47. These
 results differ by one ULP and propagate. Published console expectations have
 finite coverage and do not resolve these new operands; the difference stays
 recorded, without changing the runtime to force agreement.
+
+GoW II has two functions measured with the same method, reusing its own
+normal archive. The first agrees on all 171 words and 32 MiB; the second
+differs in nine words and six bytes. One breakpoint confirms the SQRT
+operand; another confirms a DIV with identical numerator/denominator in
+both models. Both results differ by one ULP between PS2Float and the
+observed IEEE path. Each input control changes 12 output bytes. No RAM
+changes occur outside the declared destinations. The reference runs
+PCSX2 2.8.2 x86_64/Rosetta with software GS and no physical audio.
+[Results and bounded attempts](../evidence/gow2-leaf-state.json).
 
 The isolated call does not initialize scheduling/GS. Output frame/cycle
 are explicitly unavailable, represented by zero. Additional reference

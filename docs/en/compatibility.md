@@ -132,6 +132,12 @@ VU retain their contracts. This is finite validation against third-party
 observations; game progression, timing and performance need their own evidence.
 [C47 scope](../evidence/ee-divunit-results.json).
 
+On identical original input, one function per game agrees on every captured
+register and all RAM; a second function per title retains strict numerical
+differences. These are local comparisons without global state, physics or
+timing acceptance.
+[GoW I](../evidence/gow1-leaf-state.json) · [GoW II](../evidence/gow2-leaf-state.json).
+
 The private C47 replay revalidates the second Hydra and transition into the
 submerged ship area from a checkpoint. The original PCSX2 core reaches the
 same area using its recorded pad input. Starting points and frames differ:

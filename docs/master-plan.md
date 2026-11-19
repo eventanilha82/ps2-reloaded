@@ -73,11 +73,13 @@ permanece experimental, com condição de retirada documentada na
   moderna completa exigem implementação própria.
 - [ ] Validar o controle físico substituto quando estiver disponível.
 
-A comparação local de duas rotinas de GoW I reutiliza o archive normal e
-a mesma entrada original. Uma coincide em registradores/RAM; a outra mantém
-divergências SQRT SSE/PS2Float sem expectativa independente para os novos
-operandos. Isso não fecha os critérios globais acima.
-[Estados e limites](evidence/gow1-leaf-state.json).
+A comparação local cobre duas rotinas por jogo, com o archive normal próprio
+e a mesma entrada original. Uma coincide em todas as 171 palavras/32 MiB
+por título; a outra diverge em 13 palavras/oito bytes em GoW I e nove
+palavras/seis bytes em GoW II. As diferenças SQRT/DIV entre os modelos
+SSE/PS2Float permanecem sem expectativa de hardware para esses novos
+operandos. Os critérios globais acima continuam abertos.
+[GoW I](evidence/gow1-leaf-state.json) · [GoW II](evidence/gow2-leaf-state.json).
 
 As observações de console publicadas e as execuções de núcleo original são
 fontes diferentes. Normalização de clocks, imagens ou bytes para forçar

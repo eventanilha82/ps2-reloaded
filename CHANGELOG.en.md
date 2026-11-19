@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Functional AOT comparison:** two real functions per GoW with identical
+  original input and unchanged normal archives. One agrees entirely per game;
+  the other retains numerical differences. Operand breakpoints isolate SQRT/DIV;
+  no runtime change or global state/timing acceptance.
+
 - **GS/Metal state (C56):** GS3 retains upscaled color, depth/stencil,
   metadata, epochs, transfers and expanded GIF cursors. GS1/2 stay readable;
   v12/v13 machine state and cards retain their contracts. Finite replays of
