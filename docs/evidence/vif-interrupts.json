@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "date": "2026-11-19",
+  "kind": "C59 shared VIF MARK/interrupt correction; published console fields and separate software/game controls",
+  "base_commit": "a5ac864a1925ac8c50373bf52cd8eea0b484e8c5",
+  "changes": [
+    "MARK sets STAT.MRK; an EE write to MARK clears MRK without changing other status bits",
+    "With ERR.MII=0, MARK(I) raises INT without setting VIS/stalled",
+    "A following blocked command exposes VPS=decoding",
+    "No guest code, arithmetic, clocks, ABI, serializer layout or backend default changed"
+  ],
+  "published_console_oracle": {
+    "project": "unknownbrackets/ps2autotests",
+    "revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "notice": "licenses/ps2autotests-ISC.txt",
+    "source_files": [
+      "tests/dma/vif/intstall.cpp",
+      "tests/dma/vif/intstall.expected",
+      "tests/dma/vif/emit_vifcode.cpp",
+      "tests/dma/vif/emit_vifcode.h"
+    ],
+    "source_inventory": {
+      "private_file": ".work/m5-vif-control/2026-11-19/sources.json",
+      "sha256": "f822f810dfaedfb5c719896a1d69d5801f624642ab3a70d38aa993ba1bdcd5f9"
+    },
+    "console_observations": 6,
+    "published_words": 12,
+    "observed_registers": [
+      "MASK, complete 32 bits",
+      "STAT, complete 32 bits"
+    ],
+    "fixture_instructions": 88,
+    "mailbox_bytes_with_own_header_and_guards": 1792,
+    "own_projections": [
+      "reset-before VPS=0",
+      "DONE/version/count header",
+      "untouched guard bytes",
+      "bounded settling without DMA-completion assertion"
+    ],
+    "physical_execution_of_our_fixture": false,
+    "exact_console_hardware_model_not_established": true,
+    "frozen_data": "tests/fixtures/vif-irq-reference.json"
+  },
+  "before_after": {
+    "before_runtime_source_sha256": "97053b1977d27c8d4dfdf5b4b7eca7e31340b3bb0e8b1a72d5fa3b5cfb2325d5",
+    "corrected_runtime_source_sha256": "c1ffbcd6510a94cb677b654368243850dbb7de8b03f3b2d959f9aa9744503859",
+    "before_differing_observations": 6,
+    "before_differing_words": 8,
+    "corrected_differences": 0,
+    "entire_expected_mailbox_equal": true,
+    "no_STAT_masks_or_normalization": true,
+    "prototype": {
+      "private_file": ".work/m5-vif-control/2026-11-19/v2/candidate-01/result.json",
+      "sha256": "7928de2cc82bb7a95e60a60754086256b8b116e7bad268893dce620586e7d051"
+    },
+    "before": {
+      "private_file": ".work/m5-vif-control/2026-11-19/v2/batch-000/native-01/result.json",
+      "sha256": "cb1aa17428a3407e1941005da889fe419284a1bd4ae388226720e32a8a4f019b"
+    },
+    "observations": [
+      {
+        "case": "vif0-NOP(I)",
+        "console_MASK_STAT": [
+          "aaaaaaaa",
+          "00000c02"
+        ],
+        "before_MASK_STAT": [
+          "aaaaaaaa",
+          "00000c00"
+        ],
+        "reference_MASK_STAT": [
+          "aaaaaaaa",
+          "03000c02"
+        ],
+        "corrected_MASK_STAT": [
+          "aaaaaaaa",
+          "00000c02"
+        ]
+      },
+      {
+        "case": "vif0-MARK(I)",
+        "console_MASK_STAT": [
+          "cccccccc",
+          "00000840"
+        ],
+        "before_MASK_STAT": [
+          "aaaaaaaa",
+          "00000c00"
+        ],
+        "reference_MASK_STAT": [
+          "cccccccc",
+          "00000840"
+        ],
+        "corrected_MASK_STAT": [
+          "cccccccc",
+          "00000840"
+        ]
+      },
+      {
+        "case": "vif0-STMASK(I)",
+        "console_MASK_STAT": [
+          "ffffffff",
+          "00000c02"
+        ],
+        "before_MASK_STAT": [
+          "ffffffff",
+          "00000c00"
+        ],
+        "reference_MASK_STAT": [
+          "ffffffff",
+          "02000c42"
+        ],
+        "corrected_MASK_STAT": [
+          "ffffffff",
+          "00000c02"
+        ]
+      },
+      {
+        "case": "vif1-NOP(I)",
+        "console_MASK_STAT": [
+          "aaaaaaaa",
+          "00000c02"
+        ],
+        "before_MASK_STAT": [
+          "aaaaaaaa",
+          "00000c00"
+        ],
+        "reference_MASK_STAT": [
+          "aaaaaaaa",
+          "03000c02"
+        ],
+        "corrected_MASK_STAT": [
+          "aaaaaaaa",
+          "00000c02"
+        ]
+      },
+      {
+        "case": "vif1-MARK(I)",
+        "console_MASK_STAT": [
+          "cccccccc",
+          "00000840"
+        ],
+        "before_MASK_STAT": [
+          "aaaaaaaa",
+          "00000c00"
+        ],
+        "reference_MASK_STAT": [
+          "cccccccc",
+          "00000840"
+        ],
+        "corrected_MASK_STAT": [
+          "cccccccc",
+          "00000840"
+        ]
+      },
+      {
+        "case": "vif1-STMASK(I)",
+        "console_MASK_STAT": [
+          "ffffffff",
+          "00000c02"
+        ],
+        "before_MASK_STAT": [
+          "ffffffff",
+          "00000c00"
+        ],
+        "reference_MASK_STAT": [
+          "ffffffff",
+          "02000c02"
+        ],
+        "corrected_MASK_STAT": [
+          "ffffffff",
+          "00000c02"
+        ]
+      }
+    ]
+  },
+  "original_core_control": {
+    "core": "PCSX2 2.8.2",
+    "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "captures": [
+      {
+        "private_file": ".work/m5-vif-control/2026-11-19/v2/batch-000/reference-recompiler-01/result.json",
+        "sha256": "61fa1bb933eca4187db38041df2734331aafa24f589016336a4872726f0bfd8c"
+      },
+      {
+        "private_file": ".work/m5-vif-control/2026-11-19/v2/batch-000/reference-interpreter-01/result.json",
+        "sha256": "a4efcad32e0344d2a8cd2c4d3db4714eabc8622c20576c4332b3773b83837834"
+      }
+    ],
+    "EE_modes_equal": true,
+    "same_VIF_engine_in_both_EE_modes": true,
+    "different_observations_vs_console": 4,
+    "different_words_vs_console": 4,
+    "difference_scope": "FQC=3 or 2 on stalled DMA and VIF0 MRK retained after reset; all raw values retained above",
+    "not_used_to_override_console_expectations": true,
+    "no_original_core_change": true
+  },
+  "controls": {
+    "result": {
+      "private_file": ".work/m5-vif-control/2026-11-19/v2/controls-01/result.json",
+      "sha256": "a349f99992265ba2164bc71c784129f983da7126f9233ee1bb9da48d17a84661"
+    },
+    "settling_iterations": [
+      4096,
+      512
+    ],
+    "all_three_engine_mailboxes_unchanged_at_shorter_settle": true,
+    "negative_input_bits_changed": 1,
+    "negative_changed_bytes_reference_and_corrected": 1,
+    "negative_changed_bytes_old_native": 0,
+    "only_selected_MASK_low_byte_changed": true,
+    "same_instructions_and_binaries_within_each_engine": true,
+    "not_a_physical_timing_claim": true
+  },
+  "state_and_role_controls": {
+    "checks": 360,
+    "additional_checks": 204,
+    "failures": 0,
+    "sanitizers": [
+      "AddressSanitizer, leak detection disabled",
+      "UndefinedBehaviorSanitizer, no recovery"
+    ],
+    "fields": [
+      "MRK",
+      "ERR.MII",
+      "STC",
+      "INTC latch",
+      "pending IRQ remainder",
+      "serializer restore",
+      "EE shadow/VU consumer roles"
+    ],
+    "real_thread_concurrency": false,
+    "public_result": {
+      "private_file": ".work/ee-differential/1795075415384058000/result.json",
+      "sha256": "2f772a5289848c5f354ab89a80def234b7971079bc0a540cee22d83cc6fdf173"
+    }
+  },
+  "regressions": {
+    "result": {
+      "private_file": ".work/m5-vif-control/2026-11-19/gates-01/result.json",
+      "sha256": "eaf1542e95ea5522377029283260830409959d52b4570c3bbcbc85284f11462b"
+    },
+    "normal_Rust_tests": 39,
+    "normal_Python_tests": 80,
+    "passing_native_suites": {
+      "vif-irq": 6,
+      "vif": 570,
+      "vif-partial": 80,
+      "vif-stream": 160
+    },
+    "fmt_clippy_build_passed": true,
+    "known_failing_formats_diagnostic_still_fails_with_54_observations": true,
+    "complete_non_IRQ_matrix": {
+      "private_file": ".work/m5-vif-control/2026-11-19/format-regression-01/result.json",
+      "sha256": "33021469fbbfe9e08f212690ac27396f81ad7c441f5807c64b4f5ff678c8ae51"
+    },
+    "all_50_format_mailboxes_equal_before_after": true,
+    "format_streams": 3984,
+    "format_observations": 7968,
+    "existing_format_differing_observations_retained": 2652,
+    "existing_format_different_words_retained": 31367
+  },
+  "games": {
+    "result": {
+      "private_file": ".work/m5-vif-control/2026-11-19/games-02/result.json",
+      "sha256": "314b33db7f840c3d9081983e464cf1af70238b946d7f5914bfcc872e76eeb586"
+    },
+    "state_classification": {
+      "private_file": ".work/m5-vif-control/2026-11-19/game-state-classification.json",
+      "sha256": "b5f2fa58b89c99d8609eca35e1cd03f46d360469bfcb6c1ee69bcc3dd7ce35bb"
+    },
+    "actual_compiler_ABI": {
+      "private_file": ".work/m5-vif-control/2026-11-19/layout-02/result.json",
+      "sha256": "a26925e4ed5a519e031d4f93c660958d0d7293675dbb960b9d64d5b952b8acf1"
+    },
+    "summary": {
+      "gow1": {
+        "scale": 2,
+        "backend": "GS/Metal",
+        "SPU2": "pcsx2",
+        "same_AOT_archive_used_by_current_build_as_normal_source": true,
+        "sampled_images_equal": 10,
+        "sampled_images_per_runner": 10,
+        "frame_every": 300,
+        "PCM_WAV_equal": true,
+        "whole_state_equal": false,
+        "whole_state_different_bytes": 13,
+        "native_Thread_padding_bytes_different": 12,
+        "VIF1_STAT_MRK_bytes_changed_00_to_40": 1,
+        "all_other_state_bytes_equal": true,
+        "entire_prefix_EE_RAM_SPR_events_before_kernel_equal": true,
+        "normal_source_receipts_selected_GS_and_cards_preserved": true,
+        "candidate_VIF_command_counters": [
+          "[vif0] 00:5 01:1 4A:1 6C:1",
+          "[vif1] 00:17121188 01:5021124 02:637805 03:637805 04:992050 05:2201411 06:1 07:5793 10:81085 11:80307 14:2323414 20:1 30:983381 4A:111196 50:125699 60:142530 64:75768 65:2587351 6A:890944 6C:5631645 6D:2263211 6E:2075665"
+        ],
+        "snapshot_frame": 3000,
+        "stop_frame": 3001
+      },
+      "gow2": {
+        "scale": 2,
+        "backend": "GS/Metal",
+        "SPU2": "pcsx2",
+        "same_AOT_archive_used_by_current_build_as_normal_source": true,
+        "sampled_images_equal": 10,
+        "sampled_images_per_runner": 10,
+        "frame_every": 300,
+        "PCM_WAV_equal": true,
+        "whole_state_equal": false,
+        "whole_state_different_bytes": 15,
+        "native_Thread_padding_bytes_different": 14,
+        "VIF1_STAT_MRK_bytes_changed_00_to_40": 1,
+        "all_other_state_bytes_equal": true,
+        "entire_prefix_EE_RAM_SPR_events_before_kernel_equal": true,
+        "normal_source_receipts_selected_GS_and_cards_preserved": true,
+        "candidate_VIF_command_counters": [
+          "[vif0] 00:5 01:1 4A:1 6C:1",
+          "[vif1] 00:18714252 01:6217088 02:615159 03:615159 04:843987 05:2260711 06:1 07:5721 10:45081 11:109929 14:2926736 20:1 30:831516 4A:148644 50:298573 60:65590 64:38320 65:3101806 6A:1116435 6C:7341740 6D:2776623 6E:2556507"
+        ],
+        "snapshot_frame": 3000,
+        "stop_frame": 3001
+      }
+    },
+    "raw_states_modified_or_normalized": false,
+    "scope": "Finite headless GS/Metal+original-SPU2 menu/card loads and input replays in 2x; controls use prior GS4/C58 package, candidate builds use verified existing normal AOT. No independent whole-game state/timing, focused FPS, listening, AV sync, window, campaign or default-backend acceptance."
+  },
+  "sources": [
+    "https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/vif/intstall.cpp",
+    "https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/vif/intstall.expected",
+    "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf",
+    "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif0_Dma.cpp",
+    "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif.cpp"
+  ],
+  "process_audit": {
+    "private_file": ".work/m5-vif-control/2026-11-19/owned-processes.json",
+    "sha256": "c1366ebd89098fc251ed7ebecb9469e5556a180865cca90c572617bb459d24dc"
+  },
+  "exploratory_or_invalid_attempts_retained": [
+    {
+      "private_file": ".work/m5-vif-control/2026-11-19/initial-probe-scope.json",
+      "sha256": "4e5ed284906c0e47a934f38794b46139232a58a002e59914713d9bec8cbed6ae"
+    },
+    {
+      "private_file": ".work/m5-vif-control/2026-11-19/games-01/attempt-scope.json",
+      "sha256": "40cbf97de87240998eda3908d0fd0b67eb73785c1b364b97297524e175b8ed71"
+    },
+    {
+      "private_file": ".work/m5-vif-control/2026-11-19/layout-01/result.json",
+      "sha256": "653ac86b6962dc2f389ec45b8cd4917dc820a43423fac5ce4e35f61ce993cd33"
+    }
+  ],
+  "protected_cards_unchanged": [
+    {
+      "private_file": ".work/ps2recomp/saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2",
+      "sha256": "1956fed2af70fc68bd911eb16d74b0039afd877df13ff81d18b4e7bb26f92db7"
+    },
+    {
+      "private_file": ".work/ps2recomp/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453"
+    },
+    {
+      "private_file": ".work/m5-gow1-interop/2026-11-13/native-interop-card.ps2",
+      "sha256": "68ff06a6051d9a3311d80247bc50b055c9aa80072b3c11536aaeee32e2fe6840"
+    }
+  ],
+  "source_sha256": {
+    "patches/ps2-web-recomp-vif.toml": "6b0be1e3c2ab3b7c8dbd047e2bedba47ba6383541f771c833a0873bee236c407",
+    "tests/vif_irq_fixture.py": "faf78071cd7ee1f1eee5b5ac16cf36681b17f6e2b7ad84dcfea3a65345c5ef2c",
+    "tests/fixtures/vif-irq-reference.json": "c36870a044b6ba15ae45bca56a90e982aa487e918732911c493113511368b9f3",
+    "tests/vif_state.cpp": "0160029c654510ea0503f8b1a40d78869a6e56c3278c976fb45fbb5a5a00e29b",
+    "tests/test_ee_fixture.py": "40b45ef22687723217b9450a27df2ff8f267fff6319b186ffec49516669251c3",
+    "scripts/ee_reference_smoke.py": "6830fa9a104ed513df4eafc489322b8e8c8846b18dc1d49650b6bd449c50a7d4",
+    "scripts/check.sh": "babcbfcf571b7efad526260f1197b689c6e2a3d0fe353faafe56b54e44240377"
+  },
+  "limits": [
+    "The six published observations qualify a finite opcode/register subset; no physical execution of this own fixture or universal VIF compatibility is claimed.",
+    "Original-core FQC/reset discrepancies are not normalized or copied into expectations. DMA completion, FIFO capacity/backpressure, packet boundaries, MARK passing an earlier interrupt stall, chains and hardware timing remain open.",
+    "Role controls are deterministic single-threaded dispatch, not concurrent EE/VU scheduling. Snapshot layout is unchanged; legacy compatibility beyond existing transport is not inferred from one field fix.",
+    "Game snapshots remain strictly unequal: MRK is corrected and native Thread padding differs. Actual compiler layout identifies padding; complete files and hashes remain unchanged and unequal. All other bytes match in the measured pairs.",
+    "The broader format diagnostic still fails; C59 does not fix fill/V3 behaviour. No M5/M6/M7, new-platform, controller or Apple-trust completion follows."
+  ]
+}

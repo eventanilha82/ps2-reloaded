@@ -617,3 +617,39 @@ or was adopted. Console behaviour, buffer history, further alignments,
 chains/IRQs, concurrency and timing remain open.
 [First-batch expectations](../../tests/fixtures/vif-formats-reference.json) ·
 [Method, sources and complete matrix](../evidence/vif-formats.json).
+
+## VIF interrupts and MARK
+
+C59 keeps the shared decoder and separates interrupt detection from stalling.
+With ERR.MII=0, `MARK(I)` signals INT and continues; NOP/STMASK with I block
+the following command. A blocked command exposes decoding VPS. `MARK` also sets MRK; an EE
+write to the MARK register clears only that detection flag. ABI, clocks and
+state layout stay unchanged.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-irq
+
+Expectations copy twelve complete MASK/STAT values from six pinned
+ps2autotests console observations. The own transport cancels the previous
+DMA and waits for a finite interval; it does not assert DMA completion or
+physical timing. C59 resolves the eight differing baseline words without
+dropping any STAT bit. Header, reset-before VPS and guards are own contracts,
+separate from published observations.
+
+The reference core retains FQC and post-reset MRK differences. Both EE modes
+share its VIF engine and produce the same capture; agreement does not replace
+console data. Raw values and discrepancies are retained. A shorter settling
+interval and a one-bit input change after MARK check stability and transport
+sensitivity.
+
+GoW I/II complete replays through frame 3,001 at 2× with GS/Metal and
+original SPU2, with a snapshot at frame 3,000: ten sampled images and the complete WAV match per game. Whole states
+differ in 13/15 bytes: one corrected MRK byte and 12/14 Thread-padding
+bytes identified by the actual compiler layout. All remaining bytes match;
+unequal files and hashes are retained. This does not establish independent
+timing or campaign acceptance.
+
+The VIF gate adds ERR.MII, MRK, STC, INTC, pending-state and EE/VU-role
+controls: 360 checks with ASan/UBSan, without actual concurrency. Packet
+boundaries, MARK passing a prior stall, FIFO/backpressure and complete timing
+remain open. [Frozen observations](../../tests/fixtures/vif-irq-reference.json) ·
+[Proofs and limits](../evidence/vif-interrupts.json).

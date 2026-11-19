@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Interrupções VIF (C59):** com ERR.MII=0, MARK(I) sinaliza INT sem parar.
+  O comando ativa MRK e a escrita EE limpa a detecção; VPS distingue comando
+  bloqueado. Decoder, clocks, ABI e estado conservam seus contratos.
+
 - **Diagnóstico VIF por formato:** transporte próprio cobre formatos, ciclos
   e continuação contra o núcleo original; `--suite vif-formats` mantém as
   diferenças estritas e retorna falha. Nenhuma candidata de runtime adotada.

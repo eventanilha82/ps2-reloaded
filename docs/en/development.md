@@ -147,9 +147,12 @@ staging serves normal and experimental GS runners, with separate GS-seam hashes.
 `ps2-web-recomp-vif.toml` adapts the existing decoder in private staging.
 WL=0 counts, MODE3 ROW, V4_5 and waiting registers have a published oracle
 and separate state controls. The native gate checks 164,224 bytes and
-refuses upstream source changes or linked staging. Unmasked data filling,
-partial consumption, DMA chains and timing remain open.
-[Method](differential-testing.md#dmavif-transfers).
+refuses upstream source changes or linked staging. The interrupt gate compares
+six complete MASK/STAT console observations; 360 controls separate state,
+MRK/MII/STC/INTC and EE/VU roles. Unmasked filling, broader partial execution,
+DMA chains and timing remain open.
+[Method](differential-testing.md#dmavif-transfers) ·
+[Interrupts](differential-testing.md#vif-interrupts-and-mark).
 
 ## Experimental GS runner build
 

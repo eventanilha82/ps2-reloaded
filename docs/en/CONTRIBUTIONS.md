@@ -646,3 +646,21 @@ The fixture uses own physical textures and scalar RGBA32/Z32 expectations at
 1×–8×, including the rectangle exterior. Both-game 2× replays check images,
 state and PCM. General fidelity and other formats retain separate acceptance.
 [Data and limits](../evidence/gs-readback-center.json).
+
+## C59 — VIF interrupts and MARK
+
+**Status:** local draft, not submitted; the component oracle does not
+establish a specific game impact.
+
+Target: `runtime/src/vif.cpp`. Separate INT from VIS/stalling for `MARK(I)`,
+retain MRK until an EE write to MARK and expose decoding VPS when a following
+command is blocked. This is a general opcode rule with no change to game
+logic, clocks, ABI or state format.
+
+Reproduce with `python3 scripts/ee_reference_smoke.py --suite vif-irq`: six
+published console observations, eight differing baseline words and zero
+after correction. The VIF gate includes 360 state/role checks with ASan/UBSan.
+Reference FIFO/reset discrepancies stay separate; chains, backpressure,
+boundaries and timing need further coverage.
+[Method](differential-testing.md#vif-interrupts-and-mark) ·
+[Evidence](../evidence/vif-interrupts.json).

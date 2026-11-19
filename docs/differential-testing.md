@@ -623,3 +623,40 @@ console, histórico do buffer, alinhamentos adicionais, chain/IRQ,
 concorrência e timing continuam abertos.
 [Expectativas do primeiro lote](../tests/fixtures/vif-formats-reference.json) ·
 [Método, fontes e matriz completa](evidence/vif-formats.json).
+
+## Interrupções VIF e MARK
+
+C59 mantém o decoder compartilhado e separa detecção de interrupção de parada.
+Com ERR.MII=0, `MARK(I)` sinaliza INT e continua; NOP/STMASK com I bloqueiam
+o comando seguinte. Um comando bloqueado expõe VPS em decodificação. `MARK` também
+seta MRK; escrever no registrador MARK pela EE limpa apenas essa detecção.
+ABI, clocks e layout do estado permanecem iguais.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-irq
+
+A expectativa copia do ps2autotests fixado os doze valores completos
+MASK/STAT de seis testes de console. O transporte próprio cancela o DMA
+anterior e usa uma espera finita: não afirma conclusão de DMA ou timing
+físico. As oito palavras divergentes da base coincidem após C59; nenhum bit
+de STAT foi removido. Cabeçalho, VPS após reset e canários são contratos
+próprios, separados das observações publicadas.
+
+O núcleo de referência conserva diferenças em FQC e em MRK após reset. Os
+dois modos EE compartilham o motor VIF e produzem a mesma captura; essa
+concordância não substitui os dados de console. Os valores brutos e suas
+divergências ficam preservados. Uma redução da espera e uma alteração de
+um bit após MARK verificam estabilidade e sensibilidade do transporte.
+
+GoW I/II completam replays até o frame 3.001 em 2× com GS/Metal e SPU2
+original, com snapshot no frame 3.000: dez imagens amostradas e o WAV inteiro coincidem por jogo. Os
+estados completos diferem em 13/15 bytes: um byte MRK corrigido e 12/14
+bytes de padding de Thread, identificados pelo layout real do compilador.
+Todos os demais bytes coincidem; arquivos e hashes desiguais são
+preservados. Isso não demonstra timing independente ou campanha.
+
+O gate VIF acrescenta controles de ERR.MII, MRK, STC, INTC, estado pendente
+e papéis EE/VU: 360 verificações com ASan/UBSan, sem concorrência real.
+Fronteiras de pacotes, passagem de MARK durante uma parada anterior,
+FIFO/backpressure e timing completo continuam abertos.
+[Observações fixadas](../tests/fixtures/vif-irq-reference.json) ·
+[Provas e limites](evidence/vif-interrupts.json).

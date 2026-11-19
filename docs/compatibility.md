@@ -104,6 +104,12 @@ PCM e ciclos por jogo. É qualificação finita no mesmo Mac com dependências
 preparadas, sem novo aceite de campanha, timing independente ou janela/FPS.
 [Pacote](evidence/macos-gs4-package.json) · [Atualização](evidence/macos-gs4-update.json).
 
+C59 corrige flags de interrupção/MARK no decoder compartilhado, com seis
+observações publicadas de console e controles de estado/papéis. Não muda
+o código dos jogos ou o formato de saves. Replays GS/Metal com DSP original,
+em 2×/3.001 frames, preservam dez capturas e WAV por jogo. Estado bruto difere
+em MRK/padding; impacto visual específico, FIFO e timing continuam abertos. [Escopo](evidence/vif-interrupts.json).
+
 O diagnóstico VIF ampliado mantém diferenças em formatos/preenchimento,
   incluindo campos documentados como indeterminados. A matriz não foi
   normalizada, e as candidatas privadas não foram adotadas. Isso mantém

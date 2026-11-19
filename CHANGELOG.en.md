@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **VIF interrupts (C59):** with ERR.MII=0, MARK(I) signals INT without
+  stalling. The command sets MRK and an EE write clears it; VPS distinguishes
+  a blocked command. Existing decoder, clock, ABI and state contracts remain.
+
 - **VIF format diagnostic:** own transport covers formats, cycles and
   continuation against the original core; `--suite vif-formats` retains
   strict differences and fails. No runtime candidate was adopted.

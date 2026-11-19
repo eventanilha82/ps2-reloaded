@@ -654,3 +654,21 @@ A fixture usa texturas físicas próprias e expectativas escalares RGBA32/Z32
 em 1×–8×, incluindo exterior do recorte. Replays dos dois GoWs em 2×
 conferem imagem, estado e PCM. Fidelidade geral e demais formatos permanecem
 com aceite próprio. [Dados e limites](evidence/gs-readback-center.json).
+
+## C59 — interrupções VIF e MARK
+
+**Estado:** rascunho local, não enviado; impacto específico em jogo não
+demonstrado pelo oráculo de componentes.
+
+Destino: `runtime/src/vif.cpp`. Separar INT de VIS/parada para `MARK(I)`,
+conservar MRK até escrita EE em MARK e expor VPS de decodificação quando
+um comando seguinte estiver bloqueado. A adaptação é geral, por opcode,
+sem alterar lógica do jogo, clocks, ABI ou formato de estado.
+
+Reproduzir com `python3 scripts/ee_reference_smoke.py --suite vif-irq`: seis
+observações publicadas de console, oito palavras divergentes na base e zero
+após a correção. O gate VIF contém 360 controles de estado/papéis com
+ASan/UBSan. Diferenças da referência em FIFO/reset são mantidas separadas;
+chain, backpressure, fronteiras e timing exigem cobertura adicional.
+[Método](differential-testing.md#interrupções-vif-e-mark) ·
+[Evidência](evidence/vif-interrupts.json).

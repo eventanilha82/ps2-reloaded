@@ -1,6 +1,7 @@
 // Own VIF contract controls over the real decoder/serializer.
 // No physical-console, real-thread scheduling or game-state equivalence claim.
 #include "vif.hpp"
+#include "hw.hpp"
 #include "gs/queue.hpp"
 #include "ps2/memory.hpp"
 #include "ps2/state.hpp"
@@ -153,6 +154,64 @@ void shadow_row() {
         ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
     }
 }
+void irq_state(bool shadow) {
+    for (int unit = shadow ? 1 : 0; unit < 2; ++unit)
+    for (bool masked : {false, true}) for (unsigned kind = 0; kind < 3; ++kind) {
+        auto drain = [&] { if (shadow) drain_role_queue(); };
+        clear(unit);
+        ps2::hw::write32(0x1000F000u, 1u << (4 + unit));
+        if (masked) ps2::vif::write(unit, 0x20, 1);
+        Words packet{0x20000000, 0xAAAAAAAA};
+        if (kind == 0) packet.push_back(0x80000000);
+        else if (kind == 1) packet.push_back(0x8700BEEF);
+        else packet.insert(packet.end(), {0xA0000000, 0xFFFFFFFF});
+        packet.insert(packet.end(), {0x20000000, 0xBBBBBBBB, 0, 0, 0x20000000, 0xCCCCCCCC});
+        packet.resize(12);
+        send(unit, packet);
+        drain();
+        // Unmasked values are the six published hardware observations.
+        // ERR.MII and restoration are separate documented/own contracts.
+        const std::uint32_t mask = masked || kind == 1 ? 0xCCCCCCCCu
+                                  : kind == 0 ? 0xAAAAAAAAu : 0xFFFFFFFFu;
+        const std::uint32_t stat = masked ? (kind == 1 ? 0x40u : 0u)
+                                  : kind == 1 ? 0x840u : 0xC02u;
+        check(ps2::vif::read(unit, 0x70) == mask, "IRQ command MASK outcome");
+        check(ps2::vif::read(unit, 0) == stat, "IRQ command STAT outcome");
+        check(ps2::vif::stalled(unit) == (!masked && kind != 1), "MARK interrupt must not stall");
+        check(bool(ps2::hw::read32(0x1000F000u) & (1u << (4 + unit))) == !masked,
+              "ERR.MII gates the owner INTC request");
+        if (shadow) {
+            ps2::gs::queue::role() = ps2::gs::queue::Role::Vu;
+            check(ps2::vif::read(1, 0) == stat && ps2::vif::read(1, 0x70) == mask,
+                  "IRQ consumer and EE shadow agree");
+            ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
+        }
+        const auto before = snapshot();
+        ps2::vif::write(unit, 0x10, 8);
+        drain();
+        check(ps2::vif::read(unit, 0x70) == 0xCCCCCCCCu, "STC drains the blocked remainder");
+        check(ps2::vif::read(unit, 0) == (kind == 1 ? 0x40u : 0u), "STC clears IRQ but preserves MRK");
+        check(bool(ps2::hw::read32(0x1000F000u) & (1u << (4 + unit))) == !masked,
+              "STC does not acknowledge the INTC latch");
+        const auto after = snapshot();
+        clear(unit);
+        drain();
+        restore(before);
+        check(snapshot() == before, "IRQ pending VIF state roundtrip");
+        ps2::vif::write(unit, 0x10, 8);
+        drain();
+        check(snapshot() == after, "restored IRQ drains to the same complete VIF state");
+        send(unit, {0x07001234, 0, 0, 0});
+        drain();
+        check(ps2::vif::read(unit, 0x30) == 0x1234 && (ps2::vif::read(unit, 0) & 0x40u),
+              "MARK sets its register and detect flag without I");
+        const auto retained = ps2::vif::read(unit, 0) & ~0x40u;
+        ps2::vif::write(unit, 0x30, 0x5678);
+        drain();
+        check(ps2::vif::read(unit, 0x30) == 0x5678 && ps2::vif::read(unit, 0) == retained,
+              "EE MARK write clears only MRK");
+    }
+}
 }
 int main() {
     try {
@@ -160,7 +219,9 @@ int main() {
         ps2::vif::reset_vu_side();
         packed_modes();
         pending_state();
+        irq_state(false);
         shadow_row();
+        irq_state(true);
         std::fprintf(stderr, "[vif-state] checks=%u failures=%u; contract and role controls, no real threads\n", checks, failures);
         return failures ? 1 : 0;
     } catch (const std::exception &error) {

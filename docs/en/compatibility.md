@@ -104,6 +104,12 @@ prepared dependencies, without new campaign, independent-timing or
 window/FPS acceptance. [Package](../evidence/macos-gs4-package.json) ·
 [Update](../evidence/macos-gs4-update.json).
 
+C59 corrects interrupt/MARK flags in the shared decoder using six published
+console observations and state/role controls. It changes neither game code
+nor save layout. GS/Metal replays with the original DSP at 2×/3,001 frames
+preserve ten captures and WAV per game. Raw states differ in MRK/padding;
+specific visual impact, FIFO and timing remain open. [Scope](../evidence/vif-interrupts.json).
+
 The broader VIF diagnostic retains format/filling differences, including
   components documented as indeterminate. No lane normalization or private
   candidate was adopted. VIF semantics remain open; no game visual defect

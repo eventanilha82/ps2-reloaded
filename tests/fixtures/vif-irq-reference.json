@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "provenance": {
+    "kind": "published-PS2-VIF-observations",
+    "project": "unknownbrackets/ps2autotests",
+    "revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "notice": "licenses/ps2autotests-ISC.txt",
+    "physical_execution_of_our_fixture": false,
+    "sources": [
+      {
+        "path": "tests/dma/vif/intstall.cpp",
+        "bytes": 1523,
+        "sha256": "4628010785bbcd50602730234af4d39294dd83f08ae053d89a4d2aa5441969aa",
+        "git_blob": "7f308d39a8b1416491a8e0dfb4323a7867bbe34a",
+        "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/vif/intstall.cpp"
+      },
+      {
+        "path": "tests/dma/vif/intstall.expected",
+        "bytes": 454,
+        "sha256": "c616d60e4af6a0e5c453c2b7b624f4ac528299f4e8109175af425ac06a78d617",
+        "git_blob": "e6bfb24f496e734b22bd443a5cde4d1a3e501ddd",
+        "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/vif/intstall.expected"
+      },
+      {
+        "path": "tests/dma/vif/emit_vifcode.cpp",
+        "bytes": 3436,
+        "sha256": "d1bbff2c8f0533691e696496750d10c132af0550ae65a84f463666e14549c087",
+        "git_blob": "dfab02f4dfbfe19c89b41f736ed43faf02647975",
+        "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/vif/emit_vifcode.cpp"
+      },
+      {
+        "path": "tests/dma/vif/emit_vifcode.h",
+        "bytes": 2991,
+        "sha256": "e57cc0b0f32cb380be9cfd199d1b6017184b50fb3e91dcbf538dd4bb6c9c0a15",
+        "git_blob": "7b7c70e77e6bb5b62ee1539a5d4beadc6c5d6da8",
+        "url": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/dma/vif/emit_vifcode.h"
+      }
+    ],
+    "scope": "Twelve verbatim published MASK/STAT words. Own reset-before VPS, header, guards and bounded settling are contract projections. Full STAT is retained; no FIFO/flag normalization. Original software-core discrepancies are preserved separately."
+  },
+  "elf_sha256": "5e74455cf9b36d288d1ac4a04f7f2b4b2a399484e16e4adb906ab0a21a048f97",
+  "fixture_generator_sha256": "faf78071cd7ee1f1eee5b5ac16cf36681b17f6e2b7ad84dcfea3a65345c5ef2c",
+  "transport_generator_sha256": "5b7645c83a9ebce45493571742953cc82eb33f7221069e726a1d2a8aa8575723",
+  "mailbox_sha256": "52deca1db6de6c0b2474da8f2f1a6a69e582aefacb3be7a3ef109e23e42b5b4a",
+  "mailbox_bytes": 1792,
+  "layout_canonical_sha256": "2ccef5b34efc6acd8587043429c951c434df13baaa2d46089e171473d991991a",
+  "layout_serialization": {
+    "sort_keys": true,
+    "separators": [
+      ",",
+      ":"
+    ]
+  },
+  "observations": [
+    [
+      "vif0-NOP(I)",
+      "00000000",
+      "aaaaaaaa",
+      "00000c02"
+    ],
+    [
+      "vif0-MARK(I)",
+      "00000000",
+      "cccccccc",
+      "00000840"
+    ],
+    [
+      "vif0-STMASK(I)",
+      "00000000",
+      "ffffffff",
+      "00000c02"
+    ],
+    [
+      "vif1-NOP(I)",
+      "00000000",
+      "aaaaaaaa",
+      "00000c02"
+    ],
+    [
+      "vif1-MARK(I)",
+      "00000000",
+      "cccccccc",
+      "00000840"
+    ],
+    [
+      "vif1-STMASK(I)",
+      "00000000",
+      "ffffffff",
+      "00000c02"
+    ]
+  ]
+}

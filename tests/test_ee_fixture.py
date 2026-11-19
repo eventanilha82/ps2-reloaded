@@ -18,6 +18,7 @@ from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected
 from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox as vif_partial_expected_mailbox
 from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox as vif_stream_expected_mailbox
 from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox as vif_formats_expected_mailbox
+from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -258,6 +259,41 @@ class EeReferenceTests(unittest.TestCase):
         for batch in (-1, first["batches"]):
             with self.assertRaises(ValueError):
                 vif_formats_fixture(batch)
+
+    def test_vif_irq_console_observations_keep_complete_stat_and_guards(self):
+        elf, layout = vif_irq_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-irq-reference.json").read_text())
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), frozen["layout_canonical_sha256"])
+        raw = vif_irq_expected_mailbox(frozen, layout)
+        self.assertEqual(len(raw), 1792)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(frozen["provenance"]["kind"], "published-PS2-VIF-observations")
+        self.assertFalse(frozen["provenance"]["physical_execution_of_our_fixture"])
+        self.assertEqual(len(layout["cases"]), 6)
+        self.assertEqual(layout["words"], 88)
+        for name, key in [("vif_irq_fixture.py", "fixture_generator_sha256"),
+                          ("dma_fixture.py", "transport_generator_sha256")]:
+            self.assertEqual(hashlib.sha256((ROOT / "tests" / name).read_bytes()).hexdigest(), frozen[key])
+        for index, case in enumerate(layout["cases"]):
+            end = case["offset"] + case["bytes_written"]
+            self.assertEqual(raw[end:case["offset"] + 288], b"\xA5" * (288 - case["bytes_written"]))
+            read_base = struct.unpack_from("<I", elf, 0x100 + 0x104000 - layout["entry"] + index * 64 + 44)[0]
+            masks = [struct.unpack_from("<I", elf, 0x100 + read_base - layout["entry"] + j * 8 + 4)[0]
+                     for j in range(2)]
+            self.assertEqual(masks, [0xFFFFFFFF, 0xFFFFFFFF])
+
+    def test_vif_irq_rejects_mixed_or_incomplete_observations(self):
+        _, layout = vif_irq_fixture()
+        for damage in ("count", "name", "length", "empty"):
+            frozen = json.loads((ROOT / "tests/fixtures/vif-irq-reference.json").read_text())
+            if damage == "count": frozen["observations"].pop()
+            elif damage == "name": frozen["observations"][0][0] = "different-observation"
+            elif damage == "length": frozen["observations"][0].pop()
+            else: frozen["observations"][0] = []
+            with self.subTest(damage=damage), self.assertRaises(ValueError):
+                vif_irq_expected_mailbox(frozen, layout)
 
     def test_vu_clip_frozen_inputs_observations_and_guards(self):
         elf, layout = vu_clip_fixture()

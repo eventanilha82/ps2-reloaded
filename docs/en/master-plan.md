@@ -64,6 +64,9 @@ with its retirement condition recorded in the
   animation, timing and AV sync with independent references.
 - [ ] Extend arithmetic flags/numerical boundaries beyond the covered finite
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
+- [x] VIF interrupts/MARK: six console observations, eight differing words
+  corrected and 360 ASan/UBSan state/role checks. FIFO, chains and timing
+  remain open. [C59](../evidence/vif-interrupts.json).
 - [ ] Resolve VIF format/filling differences: a 3,984-stream diagnostic
   retains 2,652 differing observations without promoting candidates.
   [Matrix and limits](../evidence/vif-formats.json).

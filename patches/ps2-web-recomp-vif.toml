@@ -1,9 +1,9 @@
-# C46/C49: general VIF transfers and partial NUM accounting, PS2 Web Recomp e026b971 (MIT).
+# C46/C49/C59: VIF transfers, partial NUM and MARK/IRQ, PS2 Web Recomp e026b971 (MIT).
 # Published ISC ps2autotests data; shared decoder retained, no per-game rule.
 [[files]]
 path = "vif.cpp"
 before_sha256 = "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6"
-after_sha256 = "97053b1977d27c8d4dfdf5b4b7eca7e31340b3bb0e8b1a72d5fa3b5cfb2325d5"
+after_sha256 = "c1ffbcd6510a94cb677b654368243850dbb7de8b03f3b2d959f9aa9744503859"
 [[files.edits]]
 before = '''std::uint32_t unpack_words(std::uint32_t cmd, const Unit &u, std::uint32_t num) {'''
 after = '''std::uint32_t cycle_width(const Unit &u) {
@@ -74,3 +74,30 @@ after = '''        if (start + need > count) {
             break;
         }
         execute(unit, cmd, words + start);'''
+
+[[files.edits]]
+before = '''case 0x07: u.mark = imm; break;'''
+after = '''case 0x07: u.mark = imm; u.stat |= 0x40u; break;'''
+
+[[files.edits]]
+before = '''        u.stat |= 0xC00u;
+        u.stalled = true;'''
+after = '''        u.stat |= 0x800u;
+        if (op != 0x07u) {
+            u.stat |= 0x400u;
+            u.stalled = true;
+        }'''
+
+[[files.edits]]
+before = '''    while (pos < count && !u.stalled) {
+        const std::uint32_t cmd = words[pos];'''
+after = '''    while (pos < count) {
+        if (u.stalled) {
+            u.stat = (u.stat & ~3u) | 2u;
+            break;
+        }
+        const std::uint32_t cmd = words[pos];'''
+
+[[files.edits]]
+before = '''case 0x30: u.mark = value; break;'''
+after = '''case 0x30: u.mark = value; u.stat &= ~0x40u; break;'''

@@ -149,8 +149,11 @@ ao runner normal e ao GS experimental, com hashes próprios do seam GS.
 Contagem WL=0, ROW em MODE3, formato V4_5 e registradores de espera possuem
 oráculo publicado e controles de estado separados. O gate nativo confere
 164.224 bytes e recusa alteração da fonte upstream ou staging por link.
-Preenchimento de dados sem máscara, consumo parcial, DMA chain e timing
-continuam abertos. [Método](differential-testing.md#transferências-dmavif).
+O gate de interrupções compara seis leituras completas MASK/STAT de console;
+360 controles separam estado, MRK/MII/STC/INTC e papéis EE/VU. Preenchimento
+sem máscara, execução parcial ampliada, DMA chain e timing continuam abertos.
+[Método](differential-testing.md#transferências-dmavif) ·
+[Interrupções](differential-testing.md#interrupções-vif-e-mark).
 
 ## Build experimental do runner GS
 

@@ -65,6 +65,9 @@ permanece experimental, com condição de retirada documentada na
   animação, timing e AV sync dos dois jogos com referência independente.
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
+- [x] Interrupções VIF/MARK: seis observações de console, oito palavras
+  divergentes corrigidas e 360 controles de estado/papéis ASan/UBSan.
+  FIFO, chain e timing continuam abertos. [C59](evidence/vif-interrupts.json).
 - [ ] Resolver as diferenças de formatos/preenchimento VIF: diagnóstico de
   3.984 fluxos mantém 2.652 observações divergentes, sem promover candidatas.
   [Matriz e limites](evidence/vif-formats.json).
