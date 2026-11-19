@@ -96,13 +96,13 @@ C57 conserva também os vértices/cursores pendentes no GS4 e repete os
 o teste estrito de invariância de Flush mantém 54 casos próprios reprovados.
 Fidelidade geral segue aberta. [Escopo C57](evidence/gs-primitive-state.json).
 
-O pacote GS4/C57/C58 recompila AOT dos dois jogos fora do checkout e repete
-os 61 frames pós-load, estado final inteiro, ciclos e PCM em 2×. Saves GS3
-anteriores com targets gráficos também carregam. A atualização no mesmo
-caminho preserva AOT/artefatos GS3/cards; os replays GS3→GS4 mantêm 61 imagens,
-PCM e ciclos por jogo. É qualificação finita no mesmo Mac com dependências
-preparadas, sem novo aceite de campanha, timing independente ou janela/FPS.
-[Pacote](evidence/macos-gs4-package.json) · [Atualização](evidence/macos-gs4-update.json).
+O pacote C59/GS4 atualiza o runtime reutilizando AOT dos dois jogos e
+preservando cards/artefatos anteriores. No mesmo runner C59, as retomadas
+em 2× conservam as 61 imagens pós-load, estado final inteiro, ciclos e PCM.
+Os replays entre C58/C59 mantêm imagens/WAV/ciclos; os estados brutos
+permanecem diferentes. É qualificação finita no mesmo Mac preparado,
+sem novo aceite de campanha, timing independente, janela ou FPS.
+[Pacote e atualização](evidence/macos-c59-update.json).
 
 C59 corrige flags de interrupção/MARK no decoder compartilhado, com seis
 observações publicadas de console e controles de estado/papéis. Não muda

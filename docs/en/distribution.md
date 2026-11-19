@@ -103,46 +103,33 @@ and performance acceptance.
 
 ## Current qualification
 
-The ZIP from commit `3ad60a4`, from clean `main`, contains GS4/C57/C58 and pinned
-GS/Metal inputs. Inventory, ARM64 CLI, sources/shaders and ad hoc signatures
-are checked in an extraction outside the checkout. The consumer builds
-with already installed tools/dependencies; it invokes neither the Rust
-compiler nor Cargo and downloads no replacement tool version.
+The candidate from clean-`main` commit `b4893ec` contains C59 and GS4/C57/C58,
+with pinned sources/shaders, inventory and ad hoc signature verified outside
+the checkout. Its consumer uses already-installed tools/dependencies without
+invoking the Rust compiler or Cargo or downloading another tool version.
 
-The own MIPS program verifies scale/mixer selection, v12/v13 state,
-cross-refusals and GS3 read/GS4 resave. These six runs emit no GIF or draws.
-GS component pixel/history tests and both games check the graphics path
-separately. GoW I/II generate fresh AOT from their ISOs and complete 2×
-boot/menu/gameplay with checked captures and PCM.
+The C58→C59 update retains cards, extra configuration, normal receipts, AOT
+and previous GS artifacts. Preflight rejects both altered staged and installed
+payloads before copying. The new CLI runs old executables; `build-gs` adopts
+the new runtime while reusing AOT. Overlaying the package alone does not
+rebuild existing executables.
 
-Resume requires all 61 post-load images, entire final state, EE cycles and
-PCM suffix to match per game, including the first frame. The PCM boundary
-is observed without changing output. An input control changes images,
-state and audio. Earlier GS3 saves with populated graphical targets also
-load in GS4: five frames and the PCM segment match per game. This control
-does not accept unfinished assembly missing from the older format.
+The synthetic MIPS program checks six console-derived VIF cases: eight differing
+words with C58 and zero with C59. GoW I/II retain twenty captures, whole WAV
+and cycles in 3,001-frame replays at 2×. Cross-revision raw states remain
+unequal, without normalization. In the same C59 runner, restore retains all
+61 post-load images, whole final state, cycles and PCM per game, including
+the first frame. The PCM boundary is observed; changed input changes images,
+state and audio. [C59 package and update](../evidence/macos-c59-update.json).
 
-Builds deny network and checkout reads; native runners also deny
-Homebrew/GS-cache reads. Resources and eight dylibs accompany each runner.
-Acceptance is on the same Mac with prepared dependencies; it does not
-certify a clean machine, windows, physical audio, AV sync, FPS or independent
-PS2 fidelity. Process records audit direct children without claiming
-coverage of every descendant.
-[GS4 artifact and gates](../evidence/macos-gs4-package.json).
+Builds deny network/checkout reads; runners also deny Homebrew/GS-cache reads
+and use their own resources and eight dylibs. Acceptance is finite, on this
+prepared Mac, without windows, listening, AV sync or FPS. A completed manual
+overlay does not establish atomicity, interruption recovery or an updater.
 
-The GS3→GS4 update keeps the same path and replaces only inventoried files.
-Preflight refuses an altered candidate before copying; postflight verifies
-the installed payload. Cards, additional settings, normal receipts, AOT and
-GS3 artifacts remain preserved. The new CLI verifies/runs old executables,
-and `build-gs` rebuilds GS4 from existing AOT. GS4 selection replaces only
-the native receipt.
-
-Replays using the same GS3 retain all 61 post-load images, entire state,
-WAV and cycles before/after overlay. GS3→GS4 migration retains images, PCM
-and cycles in the same intervals, with separate format comparison. This is
-a completed manual overlay on the same prepared Mac; atomicity,
-interruption recovery and automatic updating remain open.
-[Scope and controls](../evidence/macos-gs4-update.json).
+Earlier GS3→GS4 reading and graphical/PCM controls keep separate evidence.
+[GS4](../evidence/macos-gs4-package.json) ·
+[GS3→GS4 migration](../evidence/macos-gs4-update.json).
 
 ## GS/Metal libraries
 

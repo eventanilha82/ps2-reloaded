@@ -189,6 +189,12 @@ stretched output does not satisfy the requirement.
   recovery, automatic updating, clean machines and default adoption retain
   separate acceptance. [Update scope](../evidence/macos-gs4-update.json).
 
+- [x] Same-path C58→C59 consumer update: altered payloads refused,
+  AOT/cards/artifacts retained and new GS runners built without regenerating AOT.
+  Six VIF cases pass; both GoWs retain 61 post-load images, entire state,
+  cycles and PCM in the C59 runner at 2×. Cross-revision raw states retain
+  their differences. [C59 scope](../evidence/macos-c59-update.json).
+
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
 - [ ] Actual Developer ID signing, Apple submission/notarization and validation.

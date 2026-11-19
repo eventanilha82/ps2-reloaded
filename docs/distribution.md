@@ -103,46 +103,33 @@ aceite de consumo, jogos, janela/áudio e desempenho separado.
 
 ## Qualificação atual
 
-O ZIP do commit `3ad60a4`, de `main` limpa, contém GS4/C57/C58 e as entradas GS/Metal
-fixadas. Inventário, CLI ARM64, fontes/shaders e assinaturas ad hoc são
-conferidos numa extração fora do checkout. O consumidor compila com
-ferramentas/dependências já instaladas; não executa o compilador Rust nem
-Cargo e não baixa outra
-versão de ferramenta.
+O candidato do commit `b4893ec`, de `main` limpa, contém C59 e GS4/C57/C58,
+com fontes/shaders fixados, inventário e assinatura ad hoc conferidos fora
+do checkout. O consumidor usa ferramentas/dependências já instaladas, sem
+executar o compilador Rust nem Cargo ou baixar outra versão de ferramenta.
 
-O programa MIPS próprio verifica seleção de escala/mixer, estados v12/v13,
-recusas cruzadas e leitura GS3 com regravação GS4. Esses seis runs não emitem
-GIF nem desenham. Os testes de pixels/históricos do componente GS e os dois
-jogos verificam o caminho gráfico separadamente. GoW I/II geram AOT novo das
-ISOs e completam boot/menu/gameplay em 2×, com capturas e PCM conferidos.
+A atualização C58→C59 conserva cards, configuração adicional, receipts
+normais, AOT e artefatos GS anteriores. O preflight recusa tanto o candidato
+quanto a instalação adulterados antes da cópia. A nova CLI executa os runners
+antigos; `build-gs` adota o runtime novo reutilizando o AOT. Sobrepor o pacote
+por si só não recompila os executáveis existentes.
 
-A retomada exige todas as 61 imagens pós-load, estado final inteiro, ciclos
-EE e sufixo PCM exatos por jogo, incluindo o primeiro frame. A fronteira PCM
-é observada sem alterar a saída. Um controle de input muda imagens, estado
-e áudio. Saves GS3 anteriores com targets gráficos preenchidos também
-carregam no GS4: cinco frames e o trecho PCM coincidem em cada jogo. Esse
-controle não homologa montagem pendente ausente no formato antigo.
+O programa MIPS sintético compara valores publicados de seis casos VIF em
+console: oito palavras divergentes no controle C58 e zero no C59. GoW I/II mantêm as vinte capturas,
+WAV e ciclos nos replays de 3.001 frames em 2×. Estados brutos entre revisões
+permanecem diferentes, sem normalização. No mesmo runner C59, a retomada
+conserva as 61 imagens pós-load, estado final inteiro, ciclos e PCM por jogo,
+incluindo o primeiro frame. A fronteira PCM é observada; mudar o input altera
+imagens, estado e áudio. [Pacote e atualização C59](evidence/macos-c59-update.json).
 
-Builds negam rede e leitura do checkout; runners nativos também negam
-Homebrew/cache GS. Recursos e oito dylibs acompanham cada runner. O aceite
-é no mesmo Mac com dependências preparadas; não certifica máquina limpa,
-janela, áudio físico, AV sync, FPS ou fidelidade PS2 independente. Os registros
-auditam filhos diretos, sem afirmar cobertura de todos os descendentes.
-[Artefato e gates GS4](evidence/macos-gs4-package.json).
+Builds negam rede/leitura do checkout; runners negam também Homebrew/cache
+GS e usam recursos e oito dylibs próprios. O aceite é finito, no mesmo Mac
+preparado, sem janela, escuta, AV sync ou FPS. Sobreposição manual concluída
+não comprova atomicidade, recuperação de interrupção ou updater automático.
 
-A atualização GS3→GS4 usa o mesmo caminho e troca somente os arquivos do
-inventário. O preflight recusa um candidato adulterado antes da cópia; a
-verificação posterior confere o payload instalado. Cards, configuração
-adicional, receipts normais, AOT e artefatos GS3 permanecem preservados.
-A CLI nova verifica/executa os runners antigos, e `build-gs` reconstrói GS4
-com o AOT existente. A seleção GS4 substitui apenas o receipt nativo.
-
-Os replays do mesmo GS3 conservam todas as 61 imagens pós-load, estado
-inteiro, WAV e ciclos antes/depois da sobreposição. A migração GS3→GS4
-mantém imagens, PCM e ciclos nos mesmos trechos, com comparação de formatos
-separada. É uma sobreposição manual concluída no mesmo Mac preparado;
-atomicidade, recuperação de interrupção e updater automático continuam
-abertos. [Escopo e controles](evidence/macos-gs4-update.json).
+A leitura GS3→GS4 e seus controles gráficos/PCM anteriores mantêm evidência
+própria. [GS4](evidence/macos-gs4-package.json) ·
+[Migração GS3→GS4](evidence/macos-gs4-update.json).
 
 ## Bibliotecas do GS/Metal
 

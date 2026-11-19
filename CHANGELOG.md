@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Pacote macOS C59:** atualização manual preserva cards/AOT/artefatos e
+  recusa payloads adulterados antes da cópia. Novos GS reutilizam AOT;
+  observações VIF e retomadas dos dois GoWs conferidas no consumidor.
+
 - **Interrupções VIF (C59):** com ERR.MII=0, MARK(I) sinaliza INT sem parar.
   O comando ativa MRK e a escrita EE limpa a detecção; VPS distingue comando
   bloqueado. Decoder, clocks, ABI e estado conservam seus contratos.

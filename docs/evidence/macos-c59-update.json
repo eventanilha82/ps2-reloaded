@@ -1,0 +1,530 @@
+{
+  "format": 1,
+  "date": "2026-11-19",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "manual_C58_to_C59_same_path_update": "PASS in declared finite scope",
+    "packaged_C59_console_derived_VIF_words": "PASS",
+    "both_GoW_C59_restore_images_state_PCM": "PASS in declared replay intervals",
+    "default_backend_or_mixer_adopted": false,
+    "trusted_Apple_release": false,
+    "M5_M6_M7_complete": false
+  },
+  "packages": {
+    "baseline": {
+      "directory": ".work/m7-package/1795062716891712000/ps2-reloaded-macos-arm64",
+      "archive": "dist/ps2-reloaded-macos-arm64-1795062716891712000.zip",
+      "sha256": "72482d523ecd664c37680d3caa8bf1970448092c17b5e090125f9841a411356e",
+      "bytes": 28849254,
+      "source_commit": "3ad60a4663c086feebd79345e7c4122268e681fd",
+      "source_worktree_dirty": false,
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "files": 552,
+      "native_gs_inputs": true
+    },
+    "candidate": {
+      "directory": ".work/m7-package/1795077670961414000/ps2-reloaded-macos-arm64",
+      "archive": "dist/ps2-reloaded-macos-arm64-1795077670961414000.zip",
+      "sha256": "f47bba4c8dbe8cfa5e554e0fafedc9d7631072bdaaa2070061df0fc8e2817e16",
+      "bytes": 28904357,
+      "source_commit": "b4893ece59090ffda2b428a264d5518d75fe97b4",
+      "source_worktree_dirty": false,
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "files": 560,
+      "native_gs_inputs": true
+    },
+    "records": [
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/baseline-package.json",
+        "bytes": 446,
+        "sha256": "2c4b04aaa597c40e6b95b8cc4d21504da88c7900ce550d735cc954b217b170c3"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/candidate-package.json",
+        "bytes": 446,
+        "sha256": "491af7be19eecaaaba9cfd46ad1ddd59b9d17dd2f50b53049e98419e1b128b21"
+      }
+    ]
+  },
+  "consumer": {
+    "record": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/consumer-01/state.json",
+      "bytes": 1720,
+      "sha256": "d1068207f9965707fbfa241b5dba787a9e3dd3ad3cec92987047d7971db7be64"
+    },
+    "pre_update_record": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/consumer-before-update.json",
+      "bytes": 1725,
+      "sha256": "f9cbcbfeec6a5970feaaf32a5b8a19b35d44ba6f3174363a83e2b6e7911e8ac8"
+    },
+    "phase_record": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/consumer-01/phases.json",
+      "bytes": 6284,
+      "sha256": "bc4d1c0c03b56041dd424730d398e8089fd25245a534158bfdd9408ecea54401"
+    },
+    "tools": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/consumer-01/tool-seeding.json",
+      "bytes": 464,
+      "sha256": "7f6a9502fba25c69b10bfa9be6b14c4fd16e8a0f88cba4a399cd22a10a15e17f"
+    },
+    "fresh_owned_installation_outside_checkout": true,
+    "path_case": "Spaces, apostrophe and non-ASCII characters",
+    "dependencies": "Prepared copies of pinned repositories/artifacts and existing headers/libraries on the same Mac. No clean-machine or bootstrap-network acceptance.",
+    "Rust_Cargo_invoked": false,
+    "tool_install_or_upgrade": false,
+    "previous_qualification_installations_unchanged": true,
+    "headless_dummy_audio": true
+  },
+  "update": {
+    "prepare": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/update-prepare-01/result.json",
+      "bytes": 2494,
+      "sha256": "0985d3520b82676b2dcad7e5c9b4a3aa1f8be89e72cade1f893167aff48b7482"
+    },
+    "overlay": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/update-overlay-01/result.json",
+      "bytes": 889,
+      "sha256": "e5f7ad9c9397d8a4181f667efb4bf4b18826f11d6781c5f842a5a77a8015e8f1"
+    },
+    "old_runner_checks": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/update-old-check-01/result.json",
+      "bytes": 1644,
+      "sha256": "a5fc79df13fa83bbb476f7ae6abdaae3c489f7af42525179e384b4f72f199519"
+    },
+    "pipeline": "verify new && verify-installed old && ditto new old && verify-installed updated",
+    "tampered_staged_and_installed_payload_refused_before_copy": true,
+    "managed_payload_files": [
+      552,
+      560
+    ],
+    "private_entries_preserved": 17327,
+    "critical_files": 87,
+    "private_before": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/update-prepare-01/private-before.json",
+      "bytes": 4818549,
+      "sha256": "0d6f2cc6f5a6b50fc27ced6ee767f4d43b5e75e3459adf172d57eb42121d1af7"
+    },
+    "private_after": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/update-overlay-01/private-after.json",
+      "bytes": 4818549,
+      "sha256": "0d6f2cc6f5a6b50fc27ced6ee767f4d43b5e75e3459adf172d57eb42121d1af7"
+    },
+    "protected_artifacts": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/update-state.json",
+      "bytes": 74817,
+      "sha256": "2f50f7c1dbacce51a489da7c4be0a4d97450dba708a4c0b013790f2b0ccbde2a"
+    },
+    "protected_cards": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/protected-cards-before.json",
+      "bytes": 601,
+      "sha256": "b9ee638e83f62f5d1399d6b4f63da69d1bd9fb978879bb1d985da3ae0b90f7a7"
+    },
+    "preservation_scope": "Path/type/mode/content/size/symlink target; not ownership, inode, ACL, xattr or timestamp. Existing normal receipts/AOT, old GS artifacts, cards and extra configuration retained. Only selected native GS receipts replaced during explicit rebuild.",
+    "old_runners_usable_before_rebuild": true,
+    "GS_rebuild_reuses_existing_game_AOT": true,
+    "atomicity_interruption_recovery_or_automatic_updater_accepted": false
+  },
+  "own_VIF_program": {
+    "cases": 6,
+    "mailbox_bytes": 1792,
+    "complete_32bit_words_different": [
+      8,
+      0
+    ],
+    "whole_new_mailbox_equal": true,
+    "old": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/fixture-old-01/result.json",
+      "bytes": 3141,
+      "sha256": "6268cb37def720e0e6fb0f87fea5ae96fe7e970ebaab5034dfbfb2514b858494"
+    },
+    "new": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/fixture-new-01/result.json",
+      "bytes": 2773,
+      "sha256": "e93d59432b666a6b0fa1cfaa30d5194b8ad1e4061070c75ec8e12230b2def962"
+    },
+    "primary_provenance": "Published ps2autotests console MASK/STAT observations; same independent values as C59. Own EE/DMA driver, header and guards. Not a physical execution of our fixture or FIFO/timing qualification.",
+    "reference": "vif-interrupts.json"
+  },
+  "games": {
+    "protocol": "Fresh C58 normal AOT from each user ISO, menu snapshot3000/stop3001, ten 1024x896 captures and whole WAV per game, then C59 GS rebuild from retained AOT. Same-runner C59 seed3000/cut3060/final3120/stop3121, all frames compared in 2x. Original SPU2, machine13, GS4.",
+    "strict_result": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/strict-comparison.json",
+      "bytes": 7230,
+      "sha256": "7445763c617a7cd712c95782484ae4e15963eac61bba38305ff650344a4b1b8b"
+    },
+    "comparator": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-compare-20261119.py",
+      "bytes": 7216,
+      "sha256": "f450a59abdeb585c4187cc75a1dd1f9d7749688d26298d46a2e3d6229cd6dc06"
+    },
+    "results": [
+      {
+        "game": "gow1",
+        "cross_update_menu": {
+          "snapshot_frame": 3000,
+          "stop_frame": 3001,
+          "images_equal": 10,
+          "whole_WAV_equal": true,
+          "EE_cycles_equal": true,
+          "whole_snapshot_equal": false,
+          "different_raw_state_bytes": 11,
+          "no_normalization_or_global_state_equivalence": true
+        },
+        "current_C59_roundtrip": {
+          "seed": 3000,
+          "cut": 3060,
+          "final_snapshot": 3120,
+          "stop": 3121,
+          "scale": 2,
+          "dimensions": [
+            1024,
+            896
+          ],
+          "prefix_images_equal": 61,
+          "postload_images_equal": 61,
+          "whole_final_snapshot_equal": true,
+          "EE_cycles_equal": true,
+          "PCM_boundary_submitted_frames": 48064,
+          "complete_continuous_prefix_and_resumed_suffix_equal": true,
+          "PCM_resumed_frames": 48864,
+          "PCM_resumed_sha256": "49470ee948bc1bc7a50ce4d3abd2ee22ee088c6347ef57d9c217988d79b787a3",
+          "observed_run_state_WAV_images_identical": true,
+          "changed_input_different_images": 28,
+          "changed_input_changes_state_and_PCM": true
+        },
+        "staged_VIF_sha256": "c1ffbcd6510a94cb677b654368243850dbb7de8b03f3b2d959f9aa9744503859",
+        "selected_receipt": {
+          "private_file": ".work/m7-vif-irq-update/2026-11-19/games/gow1/build-new-01/selected.json",
+          "bytes": 1742,
+          "sha256": "8987ece829be4d0e14eb51f5e89fdaf0271c080fe0aa4f0efd3c234541f6dbc4"
+        },
+        "menu_results": [
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/games/gow1/run-old-01/result.json",
+            "bytes": 2282,
+            "sha256": "6bf1287f84e3b550b3789c4c8bf82187e0f6e897659f3bbca3eb99eb7abe2208"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/games/gow1/run-new-01/result.json",
+            "bytes": 2282,
+            "sha256": "6b1ef034abc6ee5f48389225c8ebbaf42841aff97b24731a08cf0a42fe88a049"
+          }
+        ],
+        "roundtrip_records": [
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow1/continuous-01/result.json",
+            "bytes": 13685,
+            "sha256": "e4363ac5ca213a279aa9d200d6afb8423961ab3ed2a94bdc8601659df3247c20"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow1/first-01/result.json",
+            "bytes": 8213,
+            "sha256": "344983c77dcd3c52fc63e86bf23fa3cb7db92e01dcbcefe75de425eda19e3198"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow1/resumed-01/result.json",
+            "bytes": 8212,
+            "sha256": "c834b4d466219e8ff8e7ae5872b75bebc4c93ed81d72deb06903f9c1b6ca6d43"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow1/input-control-01/result.json",
+            "bytes": 8226,
+            "sha256": "84dcdd422161b73d204669c66c8eb5c793de94f7fa5a60edb0d2a93275c7ff8d"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow1/observed-first-02/result.json",
+            "bytes": 8116,
+            "sha256": "5d7bfebf46eb0360a07da5e9c40b1d5b664aa9596e13f91342d499c3ed9a2c90"
+          }
+        ]
+      },
+      {
+        "game": "gow2",
+        "cross_update_menu": {
+          "snapshot_frame": 3000,
+          "stop_frame": 3001,
+          "images_equal": 10,
+          "whole_WAV_equal": true,
+          "EE_cycles_equal": true,
+          "whole_snapshot_equal": false,
+          "different_raw_state_bytes": 14,
+          "no_normalization_or_global_state_equivalence": true
+        },
+        "current_C59_roundtrip": {
+          "seed": 3000,
+          "cut": 3060,
+          "final_snapshot": 3120,
+          "stop": 3121,
+          "scale": 2,
+          "dimensions": [
+            1024,
+            896
+          ],
+          "prefix_images_equal": 61,
+          "postload_images_equal": 61,
+          "whole_final_snapshot_equal": true,
+          "EE_cycles_equal": true,
+          "PCM_boundary_submitted_frames": 48064,
+          "complete_continuous_prefix_and_resumed_suffix_equal": true,
+          "PCM_resumed_frames": 48864,
+          "PCM_resumed_sha256": "242dcfadffb75831498dd08e4d793507cf4a4dbe5ebd1acadd4a430e827a129b",
+          "observed_run_state_WAV_images_identical": true,
+          "changed_input_different_images": 29,
+          "changed_input_changes_state_and_PCM": true
+        },
+        "staged_VIF_sha256": "c1ffbcd6510a94cb677b654368243850dbb7de8b03f3b2d959f9aa9744503859",
+        "selected_receipt": {
+          "private_file": ".work/m7-vif-irq-update/2026-11-19/games/gow2/build-new-01/selected.json",
+          "bytes": 1745,
+          "sha256": "50cab6647655ad150cd610caea921c82a8afbd7bb51fdeb98100317bfaf34cdc"
+        },
+        "menu_results": [
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/games/gow2/run-old-01/result.json",
+            "bytes": 2281,
+            "sha256": "ad3c6acc032b011fd7aa450e1006eed42f28f0d5181c27d28255429e607ba053"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/games/gow2/run-new-01/result.json",
+            "bytes": 2281,
+            "sha256": "6913d9bb0f512c160c97da9cd373c4e30b357bc89ca9a028eb59facaf89653e0"
+          }
+        ],
+        "roundtrip_records": [
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow2/continuous-01/result.json",
+            "bytes": 13684,
+            "sha256": "0ced939a3334ad5edeaa0d414c3a542794ddb2ed1a52f9e8b4eb0b5d95ae441e"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow2/first-01/result.json",
+            "bytes": 8212,
+            "sha256": "68e15423ec714ef047bfbc6800aae4bad8c5407509fcdf6971a4da69a76fa09f"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow2/resumed-01/result.json",
+            "bytes": 8212,
+            "sha256": "765acc6d1f00eb54ae59b0b8114a358928b9e1982d40c13a9a67a01c126259b2"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow2/input-control-01/result.json",
+            "bytes": 8227,
+            "sha256": "0a3ebbff6e196461b76e33453f736c4cc8a120c71ad17ee428480caebbdda343"
+          },
+          {
+            "private_file": ".work/m7-vif-irq-update/2026-11-19/roundtrip/gow2/observed-first-02/result.json",
+            "bytes": 8117,
+            "sha256": "ade862c21b9ed836ba8b9ba790d3df023319212839541d8b52a4c55d6521ae29"
+          }
+        ]
+      }
+    ],
+    "audio_method": "Exact 48kHz stereo signed16 PCM before dummy sink; submission boundary observed by a private diagnostic whose images/WAV/checkpoint are required identical to the unmodified runner. No offset search or boundary inferred from file lengths.",
+    "controls": "Changed recorded input must change images, final snapshot and PCM. C58/C59 raw menu snapshots remain unequal and are not normalized.",
+    "same_runtime_not_independent_PS2_fidelity": true,
+    "commercial_inputs_read_only": true
+  },
+  "runtime_isolation": {
+    "builds": "Network and source checkout reads denied; prepared installed headers/libraries available.",
+    "native_runs": "Network, checkout, Homebrew and GS build cache reads denied; each runner has its pinned resources and eight copied dylibs.",
+    "direct_children_only_not_all_descendants": true,
+    "owned_process_checkpoint": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/owned-process-audit.json",
+      "bytes": 20254,
+      "sha256": "8643705f2f6749a26017729648c572172c6ce7aecf2c6bf9d71b8663459c90a2"
+    },
+    "recorded_direct_PIDs_absent": 160
+  },
+  "signing": {
+    "candidate_signature_log": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/update-prepare-01/candidate-signature-details.stderr",
+      "bytes": 949,
+      "sha256": "0c8644f953d231645a1e346c3dede06d9cf690cc734c4bc0ead8b54eb304ded2"
+    },
+    "candidate_architecture_log": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/update-prepare-01/candidate-architecture.stdout",
+      "bytes": 6,
+      "sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01"
+    },
+    "candidate_libraries_log": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/update-prepare-01/candidate-libraries.stdout",
+      "bytes": 483,
+      "sha256": "90bb737f51c56aac4b6cdd90c4b5f2b75f8f5e249eadff53779cfd851586c963"
+    },
+    "local_ad_hoc_only": true,
+    "Developer_ID_hardened_distribution_notarization_accepted": false,
+    "consumer_final": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/final-consumer-02/result.json",
+      "bytes": 9291,
+      "sha256": "70dc4d2cf269a1470f639ed4d93de96ef9263f2bae47e68de99c8f758daa050f"
+    }
+  },
+  "reproduction": {
+    "workers": [
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-batch-20261119.py",
+        "bytes": 2192,
+        "sha256": "c02bd530d4ff1a8fc9f93b0e4bac33df2f22c347e970a3a53f9f7878a1628e55"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-cards-20261119.py",
+        "bytes": 1047,
+        "sha256": "7d02982085c0f47916936f26cbc56dfafc90387a01ff3f94d11f58f591115a0e"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-compare-20261119.py",
+        "bytes": 7216,
+        "sha256": "f450a59abdeb585c4187cc75a1dd1f9d7749688d26298d46a2e3d6229cd6dc06"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-consumer-20261119.py",
+        "bytes": 11334,
+        "sha256": "ecce5644e63bc2aefecbed6e33c9d72057e4c13db3e5674f15e031613aa8f5c2"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-derive-games-20261119.py",
+        "bytes": 1875,
+        "sha256": "d8f2e18fafa7e6e7fde65a85b2af101b6d094cb05828ac3dc36dd39acaca6f93"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-docs-20261119.py",
+        "bytes": 7837,
+        "sha256": "a2c657c8ffc6e2c37abddd0d65770ba1320bd6480db14dc5c1305337e18a6fa3"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-evidence-20261119.py",
+        "bytes": 6910,
+        "sha256": "90e7ad5bb5890cf0dc7cae808d204dd51ad8da92dd617d80b3743124c1e924b5"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-final-gates-20261119.py",
+        "bytes": 3558,
+        "sha256": "7c2204b605882e1941a5522b2b759285c6b01eda078ae1da1ad890c3c95ef6e0"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-fixture-20261119.py",
+        "bytes": 3353,
+        "sha256": "c590479656fa4c482544e7f447a148b8e2a4bed04ea59d81206d03438bb77b34"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-games-20261119.py",
+        "bytes": 10586,
+        "sha256": "d596d1dd22b910da3e76d37aa3d7f12a3eb40a223c7df87d4ec70788372dad96"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-observer-20261119.py",
+        "bytes": 6902,
+        "sha256": "516f2e89162eed304ce0582ef8cfc62f50383f3babb4ae6730c22b9690f90dcf"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-overlay-20261119.py",
+        "bytes": 8332,
+        "sha256": "3c6f4abf749e7a2777279c59e4ba97758c81ac0fbe717accfe240c3274fe1747"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-package-20261119.py",
+        "bytes": 2316,
+        "sha256": "6a0e869e224ce5708218c9e6a092667471924a06df6383b80f9078015f94dc2a"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-prepare-workers-20261119.py",
+        "bytes": 2389,
+        "sha256": "40f505b1b763b68e3f27a7369c483279073d849cba8724ea8bcdffff73893849"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-roundtrip-20261119.py",
+        "bytes": 6264,
+        "sha256": "c18fac5c9c97f10af787123f517bf8cdf06e019b7c7ef0265daaadbb491d5807"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2-c59-roundtrip-batch-20261119.py",
+        "bytes": 2055,
+        "sha256": "f3f883a92fbbb567358a7c393da181b5cd3647d09dc287e8ef7729de1eff17c2"
+      },
+      {
+        "private_file": ".work/m7-vif-irq-update/2026-11-19/reproduction/ps2_c59_common_20261119.py",
+        "bytes": 4651,
+        "sha256": "ff3ea5f13af35405d2ff923ed6189ccaa9dbf3f79409274ccf1cf087e62fd3ce"
+      }
+    ],
+    "commercial_game_code_frames_WAV_states_not_committed": true,
+    "editorial_corrections": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/editorial-corrections.json",
+      "bytes": 728,
+      "sha256": "3561fdda75234f613435daedc700662279f331839e78ffb2d38b82b56f050743"
+    },
+    "review_correction": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/review-corrections.json",
+      "bytes": 525,
+      "sha256": "f377a72a531b4b2b54368b726927ce541141d0bf2bec1e54f4ccdd8c3f013a04"
+    }
+  },
+  "independent_review": {
+    "status": "Approved in declared finite scope; no material P1/P2",
+    "record": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/independent-review.json",
+      "bytes": 955,
+      "sha256": "1861cb3db777afc9e7228946e492ad7e6078cc68d4b5f869b17f3cadc330d72a"
+    },
+    "references_verified": 63,
+    "reviewer_reran_executors": false,
+    "general_milestones_accepted": false
+  },
+  "limits": [
+    "Finite scenes on one prepared Mac; no new physical audio, AV sync, focused FPS, controller, window or full-campaign acceptance.",
+    "No independent whole-game PS2 state/timing equivalence; known VIF formats and GS Flush/target-growth diagnostics remain open.",
+    "Manual completed overlay only; no updater, interruption recovery or clean-machine qualification.",
+    "Developer ID/notarization and actual Linux/Vulkan and Windows/D3D12 builders and runtime acceptance remain open."
+  ],
+  "qualification_harness_correction": {
+    "private_file": ".work/m7-vif-irq-update/2026-11-19/final-consumer-01/attempt-scope.json",
+    "bytes": 484,
+    "sha256": "85584c4ac8913ae1bdb3d20091d9b1907f3a1071ebf05c322a3b6096af3ccb78"
+  },
+  "normal_checks": {
+    "record": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/final-normal-01/result.json",
+      "bytes": 408,
+      "sha256": "d1020c288b60b66a565489829303729a0625fff6d5ddd3a493ed5f36a2f06fd7"
+    },
+    "stdout": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/final-normal-01/normal-check.stdout",
+      "bytes": 3890,
+      "sha256": "5c734a8d511c5065a6aaf455b6ec43787f900bd1e477df44f4fd1967bc0251af"
+    },
+    "stderr": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/final-normal-01/normal-check.stderr",
+      "bytes": 12339,
+      "sha256": "72515f6f7e056b53edcde823feb755c2e178cad57f9a68edcdbe80a78d932dc4"
+    },
+    "Rust_tests": 39,
+    "Python_tests": 80,
+    "fmt_clippy_build": true,
+    "network_disabled": true,
+    "separate_developer_check_not_consumer_Rust": true
+  },
+  "cleanup": {
+    "record": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/final-cleanup-01/result.json",
+      "bytes": 433,
+      "sha256": "a399db59512f3cd79052f14a998121b3dcb4656586aebafdf999137ad9dc767d"
+    },
+    "removed_bytes": 0,
+    "active_goal_evidence_packages_cards_and_caches_kept": true
+  },
+  "source_scan": {
+    "record": {
+      "private_file": ".work/m7-vif-irq-update/2026-11-19/publication-01/result.json",
+      "bytes": 1672,
+      "sha256": "a86fce0dc6d9dbe47d0e7e396a1fdcb4e754e5c848882f5ba174dfd0a5f9e0bc"
+    },
+    "source_files": 438,
+    "secret_findings": 0,
+    "new_SDK_errors": 0,
+    "existing_generic_SDK_errors": 6,
+    "waivers_added": false,
+    "full_template_conformance": false
+  }
+}
