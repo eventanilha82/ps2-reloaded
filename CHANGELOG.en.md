@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **GS/Metal coherence (C66):** target growth preserves GPU fields and
+  pending CPU uploads; margins are synchronized before mapping.
+  Conservative physical coverage, write-authority discard and partial
+  transfer regression at 1×–4×; integration remains opt-in.
+
 - **Metal ColorClip clear (C65):** float divisors preserve RGB/alpha during
   deferred initialization. Frontend regression and GoW replays checked;
   native GS remains opt-in.

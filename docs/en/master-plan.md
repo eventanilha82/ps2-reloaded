@@ -155,6 +155,12 @@ and full campaigns explicit.
 
 ### M6 — GPU, performance and quality
 
+- [x] C66 GS/Metal coherence: conservative coverage, margins synchronized
+  before Map, CPU/GPU field preservation and current-write discard permission.
+  Payload/growth regression at 1×–4×, strict Flush and 2× GoW replays checked;
+  additional formats/interactions retain separate acceptance.
+  [Contract and limits](../evidence/gs-target-coherence.json).
+
 - [x] Rust/CMake GS/Metal build with coherent AOT for both games and owner
   teardown; component at 1×/2×/4× and real menu loads at 2×.
   [Build](../evidence/gs-metal-build.json) · [C48](../evidence/video-timing.json).
@@ -167,7 +173,8 @@ and full campaigns explicit.
   origin, cache and state verification; preserve previous runners until acceptance.
 - [x] Opt-in GS EE→GS history separates DBP/DBW/DPSM destinations.
   IMAGE/HWREG regression with 94 checks and both-game 2× replays checked;
-  physical coverage and the strict Flush gate remain open.
+  broader physical coverage retains separate acceptance; C66 checks strict
+  Flush in the qualified suite.
   [C61](../evidence/gs-upload-history.json).
 - [x] Order Metal expansion-index initialization with its first GPU consumer.
   Indexed-copy regression with reversion, three production controls and both
@@ -190,7 +197,8 @@ and full campaigns explicit.
   extending own programs to real scenes.
 - [ ] Extend scene/effect fidelity, feedback, alpha/PCRTC and state rebuilds.
   C56/C57 cover measured 2× intervals and unfinished-primitive transport.
-  Flush invariance, interlacing and extended scenes remain open.
+  C66 checks Flush invariance in the own suite; interlacing and extended
+  scenes remain open.
   [Targets](../evidence/gs-metal-target-state.json) · [Primitives](../evidence/gs-primitive-state.json).
 - [x] Isolate color-history loss at 2×: a private counterfactual restores both
   games' first frame and 96 own histories at 1×/2×/4×; a subpixel control
@@ -202,16 +210,16 @@ and full campaigns explicit.
   Own 1×/2×/4× histories and >16 MiB capacity checked; general fidelity and
   interactive acceptance remain open. [C56](../evidence/gs-metal-target-state.json).
 - [x] Transport unfinished vertices/cursors in GS4, retaining GS1/2/3 reads.
-  918 own cases, buffer growth and both-game 2× replays checked. Original-core
-  flush invariance still fails; no general fidelity acceptance. The no-Flush
-  control does not transport pending batches or change that gate.
+  918 own cases, buffer growth and both-game 2× replays checked. C66
+  complements transport with cache coherence and passes the strict Flush
+  suite; general fidelity retains separate acceptance.
   [C57](../evidence/gs-primitive-state.json) · [Diagnostic](../evidence/gs-freeze-boundary.json).
 - [x] Expose original GS/Metal command timing without new GPU waits;
   own 1×/2×/4× controls and both-game replays preserved.
   [Metric and limits](../evidence/gs-metal-timing.json).
 - [x] Stabilize RGBA32/Z32 point-readback phase: 576 own comparisons at
-  1×–8× and both-game 2× replays. Other formats and general Flush invariance
-  remain open. [C58](../evidence/gs-readback-center.json).
+  1×–8× and both-game 2× replays. Other formats/interactions remain open;
+  C66 checks strict Flush. [C58](../evidence/gs-readback-center.json).
   Shifting filtered uploads recovers values but worsens physical registration;
   candidate not adopted. [Diagnostic](../evidence/gs-preload-phase.json).
 - [ ] Measure CPU/GPU/VU and frame times on the final path at 1×/2×/3×/4× and

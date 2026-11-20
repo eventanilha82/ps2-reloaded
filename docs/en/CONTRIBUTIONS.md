@@ -753,3 +753,19 @@ and shaders. The native test distinguishes deferred input from the same
 materialized color and derives addition from original GS coverage. The
 regression include participates in component build identity.
 [Contract and validation](../evidence/gs-metal-colorclip-clear.json).
+
+## C66 — GS/Metal target coherence
+
+General fixes over the pinned GS: conservative physical coverage, pending
+CPU-bit protection, synchronization before `Map`, ordered growth and discard
+permission based on the current write. Reuses existing geometry, shaders,
+swizzlers and state formats; consolidated recipes reproduce final hashes
+without modifying the original checkout.
+
+`--partial-growth-only` distinguishes C65 from the corrected implementation
+in 48 scenarios at 1×–4×. Nearest preserves fields per sample; filtering uses
+an independent reference with original shaders. H4 ForceBilinear retains the
+fallback's Alpha8 semantics, separate from literal nibble conservation.
+Builds and GoW replays retain their own finite acceptance scope.
+[Mechanism](rendering.md#filtered-uploads-and-vram-coherence) ·
+[Evidence](../evidence/gs-target-coherence.json).

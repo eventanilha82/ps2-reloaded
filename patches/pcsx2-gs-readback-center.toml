@@ -1,33 +1,1319 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# C58: make native point readback sample a physical texel center.
-# C63: dirty unions compare the supplied regions, including outside valid.
+# Native readback centers, exact dirty regions and field ownership.
+# Synchronize filter margins before Map; preserve CPU payload and GPU complements.
 [[files]]
 path = "pcsx2/GS/Renderers/HW/GSTextureCache.cpp"
 before_sha256 = "fa26f1dd795d6f009d529da581a1a07c02035bad26f10c5cabe357a88734b97d"
-after_sha256 = "f7c9fd1e056da47a493f0b02168bc24acc288afacb9e140551c4344b819dd9e4"
+after_sha256 = "01ab5678dc99bb1d883af478d96e90826954043c9832eac75f6906b827d5f1c7"
 
 [[files.edits]]
 before = '''
-const GSVector4 src(GSVector4(r) * GSVector4(t->m_scale) / GSVector4(t->m_texture->GetSize()).xyxy());
+#include "fmt/format.h"
+
+#include <cinttypes>
+#include <math.h>
+
+#ifdef __APPLE__
 '''
 after = '''
-GSVector4 src(GSVector4(r) * GSVector4(t->m_scale) / GSVector4(t->m_texture->GetSize()).xyxy());
+#include "fmt/format.h"
+
+#include <cinttypes>
+#include <stdexcept>
+#include <math.h>
+
+#ifdef __APPLE__
+'''
+
+[[files.edits]]
+before = '''
+	{
+		if (rgba_mask == 0x8 && target->m_TEX0.PSM == PSMCT32)
+		{
+			target->m_valid_alpha_high = false;
+			target->m_valid_alpha_low = false;
+			return false;
+		}
+		return true;
+'''
+after = '''
+	{
+		if (rgba_mask == 0x8 && target->m_TEX0.PSM == PSMCT32)
+		{
+			// H4 invalidates one nibble, even when its rectangles cover the target.
+			const u32 written_psm = target->m_dirty[0].psm;
+			if (written_psm != PSMT4HL) target->m_valid_alpha_high = false;
+			if (written_psm != PSMT4HH) target->m_valid_alpha_low = false;
+			return false;
+		}
+		return true;
+'''
+
+[[files.edits]]
+before = '''
+				skipdirty = true;
+				break;
+			}
+			const GSVector4i new_dirty_rect = rect.rintersect(target->m_valid);
+			const GSVector4i existing_dirty_rect = it[0].r.rintersect(target->m_valid);
+			const int dirty_overlap_top = existing_dirty_rect.wwww().ge32(new_dirty_rect.yyyy()).mask() & existing_dirty_rect.yyyy().lt32(new_dirty_rect.yyyy()).mask();
+			const int dirty_overlap_bottom = existing_dirty_rect.yyyy().le32(new_dirty_rect.wwww()).mask() & existing_dirty_rect.wwww().gt32(new_dirty_rect.wwww()).mask();
+			const int dirty_overlap_left = existing_dirty_rect.zzzz().ge32(new_dirty_rect.xxxx()).mask() & existing_dirty_rect.xxxx().lt32(new_dirty_rect.xxxx()).mask();
+'''
+after = '''
+				skipdirty = true;
+				break;
+			}
+			// Decide adjacency in the same domain that is merged below. Clipping
+			// an outside dirty to valid can collapse a gap into a shared edge.
+			const GSVector4i new_dirty_rect = rect;
+			const GSVector4i existing_dirty_rect = it[0].r;
+			const int dirty_overlap_top = existing_dirty_rect.wwww().ge32(new_dirty_rect.yyyy()).mask() & existing_dirty_rect.yyyy().lt32(new_dirty_rect.yyyy()).mask();
+			const int dirty_overlap_bottom = existing_dirty_rect.yyyy().le32(new_dirty_rect.wwww()).mask() & existing_dirty_rect.wwww().gt32(new_dirty_rect.wwww()).mask();
+			const int dirty_overlap_left = existing_dirty_rect.zzzz().ge32(new_dirty_rect.xxxx()).mask() & existing_dirty_rect.xxxx().lt32(new_dirty_rect.xxxx()).mask();
+'''
+
+[[files.edits]]
+before = '''
+	}
+}
+
+void GSTextureCache::ResizeTarget(Target* t, GSVector4i rect, u32 tbp, u32 psm, u32 tbw)
+{
+	// Valid area isn't the whole texture anyway, no point in expanding.
+	if (t->m_valid.z < t->m_unscaled_size.x || t->m_valid.w < t->m_unscaled_size.y)
+		return;
+
+	const GSVector2i size_delta = {std::max(0, (rect.z - t->m_valid.z)), std::max(0, (rect.w - t->m_valid.w))};
+	// If it's 1 row, it's probably the texture bounds accounting for bilinear, ignore it.
+	if (size_delta.x > 1 || size_delta.y > 1)
+'''
+after = '''
+	}
+}
+
+void GSTextureCache::ResizeTarget(Target* t, GSVector4i rect, u32 tbp, u32 psm, u32 tbw, bool materialize_source)
+{
+
+	// Source materialization is separate from the optional texture-in-RT merge.
+	// This admission handles full-width CT32 page rows with disjoint GPU owners.
+	// Other layouts keep the existing resize and merge policy.
+	const GSVector2i page = GSLocalMemory::m_psm[PSMCT32].pgs;
+	const auto whole_page_surface = [&](const Target* surface) {
+		return surface->m_type == RenderTarget && surface->m_TEX0.PSM == PSMCT32 &&
+			surface->m_TEX0.TBW == tbw && (surface->m_TEX0.TBP0 & 31) == 0 &&
+			!surface->Wraps() && surface->UnwrappedEndBlock() < GS_MAX_BLOCKS &&
+			surface->m_scale == t->m_scale && !surface->m_downscaled &&
+			!surface->m_rt_alpha_scale &&
+			surface->m_valid_rgb && surface->m_valid_alpha_low && surface->m_valid_alpha_high &&
+			surface->m_valid.x == 0 && surface->m_valid.y == 0 &&
+			surface->m_valid.z > 0 && surface->m_valid.w > 0 &&
+			surface->m_valid.z <= static_cast<int>(tbw) * page.x &&
+			(surface->m_valid.z % page.x) == 0 && (surface->m_valid.w % page.y) == 0 &&
+			surface->m_unscaled_size.x <= static_cast<int>(tbw) * page.x &&
+			surface->m_unscaled_size.y <= 2048;
+	};
+	materialize_source = materialize_source && GSConfig.UserHacks_BilinearHack == GSBilinearDirtyMode::ForceNearest && psm == PSMCT32 && tbp == t->m_TEX0.TBP0 &&
+		tbw != 0 && whole_page_surface(t) && std::isfinite(t->m_scale) &&
+		t->m_scale >= 1.0f && std::floor(t->m_scale) == t->m_scale &&
+		rect.x == 0 && rect.y == 0 && rect.z == static_cast<int>(tbw) * page.x &&
+		rect.z == t->m_valid.z && rect.z <= 2048 && rect.w > t->m_valid.w &&
+		rect.w <= 2048 && (rect.w % page.y) == 0;
+	std::vector<GSVector4i> donor_rects;
+	if (materialize_source)
+	{
+		const u32 end_block = tbp + static_cast<u32>(rect.w / page.y) * tbw * 32;
+		materialize_source = end_block <= GS_MAX_BLOCKS;
+		const auto overlaps_requested_blocks = [&](const Target* surface) {
+			const u32 begin = surface->m_TEX0.TBP0;
+			const u32 last = surface->UnwrappedEndBlock();
+			return last >= GS_MAX_BLOCKS ? (begin < end_block || last - GS_MAX_BLOCKS >= tbp) :
+				(begin < end_block && last >= tbp);
+		};
+		// Depth aliases are not part of this color-only materialization contract.
+		for (const Target* depth : m_dst[DepthStencil])
+			if (overlaps_requested_blocks(depth))
+				materialize_source = false;
+		for (const Target* donor : m_dst[t->m_type])
+		{
+			if (!materialize_source)
+				break;
+			if (donor == t || !overlaps_requested_blocks(donor))
+				continue;
+			if (!whole_page_surface(donor) || donor->m_TEX0.TBP0 < tbp ||
+				donor->UnwrappedEndBlock() >= end_block)
+			{
+				materialize_source = false;
+				break;
+			}
+			const u32 page_offset = (donor->m_TEX0.TBP0 - tbp) >> 5;
+			const GSVector4i offset(static_cast<int>(page_offset % tbw) * page.x,
+				static_cast<int>(page_offset / tbw) * page.y);
+			const GSVector4i mapped = donor->m_valid + offset.xyxy();
+			if (!rect.rcontains(mapped) || !mapped.rintersect(t->m_valid).rempty())
+				materialize_source = false;
+			for (const GSVector4i& prior : donor_rects)
+				if (!prior.rintersect(mapped).rempty())
+					materialize_source = false;
+			donor_rects.push_back(mapped);
+		}
+	}
+
+
+	// Preserve the original guard for every existing or unsupported request.
+	if (!materialize_source && (t->m_valid.z < t->m_unscaled_size.x || t->m_valid.w < t->m_unscaled_size.y))
+		return;
+	const GSVector2i size_delta = {std::max(0, (rect.z - t->m_valid.z)), std::max(0, (rect.w - t->m_valid.w))};
+	// If it's 1 row, it's probably the texture bounds accounting for bilinear, ignore it.
+	if (size_delta.x > 1 || size_delta.y > 1)
+'''
+
+[[files.edits]]
+before = '''
+		const int new_w = std::max(t->m_unscaled_size.x, valid_rect.z);
+		const int new_h = std::max(t->m_unscaled_size.y, valid_rect.w);
+		t->ResizeTexture(new_w, new_h);
+	}
+}
+
+'''
+after = '''
+		const int new_w = std::max(t->m_unscaled_size.x, valid_rect.z);
+		const int new_h = std::max(t->m_unscaled_size.y, valid_rect.w);
+		t->ResizeTexture(new_w, new_h);
+		if (materialize_source)
+		{
+			t->Update(true);
+			CombineAlignedInsideTargets(t, nullptr, true);
+		}
+	}
+}
+
+'''
+
+[[files.edits]]
+before = '''
+{
+	if (src_r.rempty())
+		return;
+
+	const u32 start_bp = GSLocalMemory::GetStartBlockAddress(sbp, sbw, spsm, src_r);
+	const u32 end_bp = GSLocalMemory::GetEndBlockAddress(sbp, sbw, spsm, src_r);
+'''
+after = '''
+{
+	if (src_r.rempty())
+		return;
+
+	const bool packed_alpha = spsm == PSMT4HL || spsm == PSMT4HH;
+	const GSVector2i dimensions = t->m_unscaled_size;
+	const auto& source_page = GSLocalMemory::m_psm[spsm].pgs;
+	const auto& target_page = GSLocalMemory::m_psm[t->m_TEX0.PSM].pgs;
+	const u32 target_bw = t->m_TEX0.TBW;
+	const bool bounded = dimensions.x > 0 && dimensions.y > 0 && dimensions.x <= int(target_bw * 64) &&
+		src_r.x >= 0 && src_r.y >= 0 && src_r.z <= 2048 && src_r.w <= 2048;
+	if ((packed_alpha || spsm == PSMCT32) && t->m_TEX0.PSM == PSMCT32 && sbw && target_bw && bounded &&
+		!(sbp & 31) && !(t->m_TEX0.TBP0 & 31) && source_page.x == 64 && source_page.y == 32 &&
+		target_page.x == 64 && target_page.y == 32 &&
+		(sbp >> 5) + u32((src_r.w - 1) / 32) * sbw + u32((src_r.z - 1) / 64) < 512 &&
+		(t->m_TEX0.TBP0 >> 5) + u32((dimensions.y - 1) / 32) * target_bw + u32((dimensions.x - 1) / 64) < 512)
+	{
+		std::vector<GSVector4i> pieces;
+		bool exact = true;
+		for (int y = (src_r.y / 32) * 32; exact && y < src_r.w; y += 32)
+		{
+			for (int x = (src_r.x / 64) * 64; exact && x < src_r.z; x += 64)
+			{
+				// Aligned non-wrapping GS32 pages outside this allocation
+				// cannot contribute any word to this target. Skip before
+				// translating, so a preceding unrelated page cannot force
+				// the entire overlapping upload into the coarse fallback.
+				const u32 source_page_index = (sbp >> 5) + u32(y / 32) * sbw + u32(x / 64);
+				const u32 target_page_index = t->m_TEX0.TBP0 >> 5;
+				if (source_page_index < target_page_index) continue;
+				const u32 relative_page = source_page_index - target_page_index;
+				const u32 target_columns = u32((dimensions.x + 63) / 64);
+				const u32 target_rows = u32((dimensions.y + 31) / 32);
+				if (relative_page % target_bw >= target_columns || relative_page / target_bw >= target_rows) continue;
+				const GSVector4i page(x, y, x + 64, y + 32);
+				const GSVector4i mapped = TranslateAlignedRectByPage(t, sbp, spsm, sbw, page, true);
+				exact = mapped.width() == 64 && mapped.height() == 32 && !(mapped.x & 63) && !(mapped.y & 31) &&
+					mapped.x >= 0 && mapped.y >= 0 && mapped.z <= 2048 && mapped.w <= 2048;
+				if (!exact) break; // Do not index GS address tables with unsupported translated coordinates.
+				for (const GSVector2i corner : {GSVector2i(0,0), GSVector2i(63,0), GSVector2i(0,31), GSVector2i(63,31)})
+				{
+					exact &= GSLocalMemory::PixelAddress32(x + corner.x, y + corner.y, sbp, sbw) ==
+						GSLocalMemory::PixelAddress32(mapped.x + corner.x, mapped.y + corner.y, t->m_TEX0.TBP0, target_bw);
+				}
+				if (exact)
+				{
+					const GSVector4i offset(mapped.x - x, mapped.y - y);
+					const GSVector4i region = (src_r.rintersect(page) + offset.xyxy()).rintersect(GSVector4i::loadh(dimensions));
+					if (!region.rempty()) pieces.push_back(region);
+				}
+			}
+		}
+		if (exact)
+		{
+			RGBAMask rgba; rgba._u32 = GSUtil::GetChannelMask(spsm);
+			for (const auto& region : pieces) AddDirtyRectTarget(t, region, spsm, target_bw, rgba);
+
+
+			return;
+		}
+	}
+
+	const u32 start_bp = GSLocalMemory::GetStartBlockAddress(sbp, sbw, spsm, src_r);
+	const u32 end_bp = GSLocalMemory::GetEndBlockAddress(sbp, sbw, spsm, src_r);
+'''
+
+[[files.edits]]
+before = '''
+		src = nullptr;
+	}
+
+	Target* dst = nullptr;
+	int x_offset = 0;
+	int y_offset = 0;
+'''
+after = '''
+		src = nullptr;
+	}
+
+
+	Target* dst = nullptr;
+	int x_offset = 0;
+	int y_offset = 0;
+'''
+
+[[files.edits]]
+before = '''
+							resize_rect.w = std::min(resize_rect.w, std::max(t->m_valid.w * 2, dirty_rect.w));
+
+						if (t->Overlaps(bp, bw, psm, new_rect))
+							ResizeTarget(t, resize_rect, bp, psm, bw);
+					}
+					// If not all channels are clean/dirty or only part of the rect is dirty, we need to update the target.
+					if (dirty_overlap && ((channels & channel_mask) != channel_mask || partial))
+'''
+after = '''
+							resize_rect.w = std::min(resize_rect.w, std::max(t->m_valid.w * 2, dirty_rect.w));
+
+						if (t->Overlaps(bp, bw, psm, new_rect))
+							ResizeTarget(t, resize_rect, bp, psm, bw, is_color && !linear && !possible_shuffle && (!lod || (lod->x == 0 && lod->y == 0)) && !region.HasEither() && resize_rect.rcontains(GSVector4i(0, 0, 1 << TEX0.TW, 1 << TEX0.TH)) && resize_rect.rcontains(new_rect));
+					}
+					// If not all channels are clean/dirty or only part of the rect is dirty, we need to update the target.
+					if (dirty_overlap && ((channels & channel_mask) != channel_mask || partial))
+'''
+
+[[files.edits]]
+before = '''
+								resize_rect.w = std::min(resize_rect.w, t->m_valid.w * 2);
+
+							// Resize including the extra pixel for bilinear.
+							ResizeTarget(t, resize_rect, bp, psm, bw);
+						}
+					}
+				}
+'''
+after = '''
+								resize_rect.w = std::min(resize_rect.w, t->m_valid.w * 2);
+
+							// Resize including the extra pixel for bilinear.
+							ResizeTarget(t, resize_rect, bp, psm, bw, is_color && !linear && !possible_shuffle && (!lod || (lod->x == 0 && lod->y == 0)) && !region.HasEither() && resize_rect.rcontains(GSVector4i(0, 0, 1 << TEX0.TW, 1 << TEX0.TH)) && resize_rect.rcontains(req_rect));
+						}
+					}
+				}
+'''
+
+[[files.edits]]
+before = '''
+		static_cast<int>(std::ceil(static_cast<float>(sz.y) * scale)));
+}
+
+void GSTextureCache::CombineAlignedInsideTargets(Target* target, GSTextureCache::Source* src)
+{
+	// Don't combine targets if Tex in RT is off, it will just fail to find them and make a new one, causing a loop of copies.
+	if (GSConfig.UserHacks_TextureInsideRt < GSTextureInRtMode::InsideTargets)
+		return;
+
+	auto& list = m_dst[target->m_type];
+'''
+after = '''
+		static_cast<int>(std::ceil(static_cast<float>(sz.y) * scale)));
+}
+
+void GSTextureCache::CombineAlignedInsideTargets(Target* target, GSTextureCache::Source* src, bool materialize_source)
+{
+
+	// Existing callers retain the texture-in-RT policy.
+	if (!materialize_source && GSConfig.UserHacks_TextureInsideRt < GSTextureInRtMode::InsideTargets)
+		return;
+
+	auto& list = m_dst[target->m_type];
+'''
+
+[[files.edits]]
+before = '''
+
+				if ((page_offset + page_width) <= target->m_TEX0.TBW)
+				{
+					if (t->m_last_draw > target->m_last_draw || t->m_valid.rintersect(target->m_valid).rempty())
+					{
+						if (!t->m_drawn_since_read.rempty())
+						{
+							t->Update();
+
+							const u32 vertical_offset = (((t->m_TEX0.TBP0 - target->m_TEX0.TBP0) >> 5) / std::max(1U, target->m_TEX0.TBW)) * t_psm.pgs.y;
+							const u32 horizontal_offset = page_offset * t_psm.pgs.x;
+							const GSVector4i target_drect_unscaled = t->m_drawn_since_read + GSVector4i(horizontal_offset, vertical_offset).xyxy();
+
+							const GSVector4 source_rect = GSVector4(t->m_drawn_since_read) / GSVector4(t->m_unscaled_size).xyxy();
+							const GSVector4 target_drect = GSVector4(target_drect_unscaled) * target->m_scale;
+
+							const bool valid_color = t->m_valid_rgb;
+							const bool valid_alpha = (t->m_valid_alpha_high || t->m_valid_alpha_low) && (GSUtil::GetChannelMask(t->m_TEX0.PSM) & 0x8);
+
+							GL_CACHE("Combining %x-%x in to %x-%x draw %lld", t->m_TEX0.TBP0, t->m_end_block, target->m_TEX0.TBP0, target->m_end_block, GSState::s_n);
+
+							if (target->m_type == RenderTarget)
+							{
+'''
+after = '''
+
+				if ((page_offset + page_width) <= target->m_TEX0.TBW)
+				{
+					if (materialize_source || t->m_last_draw > target->m_last_draw || t->m_valid.rintersect(target->m_valid).rempty())
+					{
+						const GSVector4i copy_valid = materialize_source ? t->m_valid : t->m_drawn_since_read;
+						if (!copy_valid.rempty())
+						{
+							t->Update(materialize_source);
+							// Update(true) must keep the admitted native-alpha representation.
+							if (materialize_source && (t->m_rt_alpha_scale || target->m_rt_alpha_scale))
+								throw std::runtime_error("Source materialization changed alpha representation");
+
+							const u32 vertical_offset = (((t->m_TEX0.TBP0 - target->m_TEX0.TBP0) >> 5) / std::max(1U, target->m_TEX0.TBW)) * t_psm.pgs.y;
+							const u32 horizontal_offset = page_offset * t_psm.pgs.x;
+							const GSVector4i target_drect_unscaled = copy_valid + GSVector4i(horizontal_offset, vertical_offset).xyxy();
+
+							const GSVector4 source_rect = GSVector4(copy_valid) / GSVector4(t->m_unscaled_size).xyxy();
+							const GSVector4 target_drect = GSVector4(target_drect_unscaled) * target->m_scale;
+
+							const bool valid_color = t->m_valid_rgb;
+							const bool valid_alpha = (t->m_valid_alpha_high || t->m_valid_alpha_low) && (GSUtil::GetChannelMask(t->m_TEX0.PSM) & 0x8);
+
+							GL_CACHE("Combining %x-%x in to %x-%x draw %lld", t->m_TEX0.TBP0, t->m_end_block, target->m_TEX0.TBP0, target->m_end_block, GSState::s_n);
+
+
+							if (target->m_type == RenderTarget)
+							{
+'''
+
+[[files.edits]]
+before = '''
+							target->m_valid_rgb |= t->m_valid_rgb;
+							target->m_valid_alpha_high |= t->m_valid_alpha_high;
+							target->m_valid_alpha_low |= t->m_valid_alpha_low;
+
+							target->UpdateValidity(target_drect_unscaled);
+							target->UpdateDrawn(target_drect_unscaled);
+'''
+after = '''
+							target->m_valid_rgb |= t->m_valid_rgb;
+							target->m_valid_alpha_high |= t->m_valid_alpha_high;
+							target->m_valid_alpha_low |= t->m_valid_alpha_low;
+							if (materialize_source)
+							{
+								target->m_alpha_min = std::min(target->m_alpha_min, t->m_alpha_min);
+								target->m_alpha_max = std::max(target->m_alpha_max, t->m_alpha_max);
+								// Disjoint regions need not contain only the new extrema.
+								target->m_alpha_range |= t->m_alpha_range || target->m_alpha_min != target->m_alpha_max;
+							}
+
+							target->UpdateValidity(target_drect_unscaled);
+							target->UpdateDrawn(target_drect_unscaled);
+'''
+
+[[files.edits]]
+before = '''
+				{
+					GSVector4i new_valid = old_dst->m_valid;
+					new_valid.w /= 2;
+					if (preserve_target && old_dst->m_scale == dst->m_scale && dst->m_type == old_dst->m_type && !new_valid.rcontains(old_dst->m_drawn_since_read))
+					{
+						// Clamp the copy inside the source and destination.
+						const GSVector4i copy_rect = GSVector4i(GSVector4((new_valid + GSVector4i(0, new_valid.w).xyxy()).rintersect(old_dst->m_drawn_since_read).rintersect(GSVector4i(0, 0, dst->m_unscaled_size.x, new_valid.w + dst->m_unscaled_size.y))) * dst->m_scale);
+						// Copy over the double buffer data, in case we need it.
+						// Clear the dirty first
+						bool copy_target = true;
+
+						if (!old_dst->m_dirty.empty())
+						{
+							const GSVector4i old_dirty = old_dst->m_dirty.GetTotalRect(old_dst->m_TEX0, old_dst->m_unscaled_size);
+							if (copy_rect.rintersect(old_dirty).eq(copy_rect))
+							{
+								copy_target = false;
+								// This might do nothing, but no point in copying from the target if this area is completel dirty.
+								RGBAMask rgba;
+								rgba._u32 = GSUtil::GetChannelMask(dst->m_TEX0.PSM);
+								AddDirtyRectTarget(dst, copy_rect - GSVector4i(0, new_valid.w).xyxy(), dst->m_TEX0.PSM, dst->m_TEX0.TBW, rgba, GSLocalMemory::m_psm[dst->m_TEX0.PSM].trbpp >= 16);
+							}
+						}
+
+						if (copy_target)
+						{
+							// Copy over the double buffer data, in case we need it.
+							// Clear the dirty first
+							old_dst->Update();
+
+							if (dst->m_valid.rintersect(copy_rect - GSVector4i(0, new_valid.w).xyxy()).eq(dst->m_valid))
+								dst->m_dirty.clear();
+							else
+								dst->Update();
+'''
+after = '''
+				{
+					GSVector4i new_valid = old_dst->m_valid;
+					new_valid.w /= 2;
+					if (preserve_target && old_dst->m_scale == dst->m_scale && dst->m_type == old_dst->m_type && !new_valid.rcontains(old_dst->m_valid))
+					{
+						// Clamp the copy inside the source and destination.
+						const GSVector4i copy_rect_native = (new_valid + GSVector4i(0, new_valid.w).xyxy()).rintersect(old_dst->m_valid).rintersect(GSVector4i(0, 0, dst->m_unscaled_size.x, new_valid.w + dst->m_unscaled_size.y));
+						const GSVector4i copy_rect = GSVector4i(GSVector4(copy_rect_native) * dst->m_scale);
+						// Copy over the double buffer data, in case we need it.
+						// Clear the dirty first
+						// Dirty rectangles do not prove complete CPU byte authority.
+
+
+						// Preserve through the existing GPU update and copy path.
+						{
+							// Copy over the double buffer data, in case we need it.
+							// Clear the dirty first
+							old_dst->Update();
+
+							if (dst->m_valid.rintersect(copy_rect_native - GSVector4i(0, new_valid.w).xyxy()).eq(dst->m_valid))
+								dst->m_dirty.clear();
+							else
+								dst->Update();
+'''
+
+[[files.edits]]
+before = '''
+							dst->m_valid_alpha_high = old_dst->m_valid_alpha_high;
+							dst->m_alpha_max = old_dst->m_alpha_max;
+							dst->m_alpha_min = old_dst->m_alpha_min;
+							dst->m_rt_alpha_scale = old_dst->m_rt_alpha_scale;
+
+							g_gs_device->CopyRect(old_dst->m_texture, dst->m_texture, copy_rect, 0, 0);
+						}
+'''
+after = '''
+							dst->m_valid_alpha_high = old_dst->m_valid_alpha_high;
+							dst->m_alpha_max = old_dst->m_alpha_max;
+							dst->m_alpha_min = old_dst->m_alpha_min;
+							dst->m_alpha_range |= old_dst->m_alpha_range;
+
+							dst->m_rt_alpha_scale = old_dst->m_rt_alpha_scale;
+
+
+							g_gs_device->CopyRect(old_dst->m_texture, dst->m_texture, copy_rect, 0, 0);
+						}
+'''
+
+[[files.edits]]
+before = '''
+
+// Goal: invalidate data sent to the GPU when the source (GS memory) is modified
+// Called each time you want to write to the GS memory
+void GSTextureCache::InvalidateVideoMem(const GSOffset& off, const GSVector4i& rect, bool target)
+{
+	const u32 bp = off.bp();
+'''
+after = '''
+
+// Goal: invalidate data sent to the GPU when the source (GS memory) is modified
+// Called each time you want to write to the GS memory
+static bool Shares32BitLayout(u32 psm)
+{
+	return psm == PSMCT32 || psm == PSMCT24 || psm == PSMT8H || psm == PSMT4HL || psm == PSMT4HH;
+}
+
+static bool CanDiscardAfterWrite(const GSTextureCache::Target* target, const GSOffset& write, const GSVector4i& rect)
+{
+	const u32 psm = write.psm();
+	const u32 target_psm = target->m_TEX0.PSM;
+	const bool same_layout = psm == target_psm || (Shares32BitLayout(psm) && Shares32BitLayout(target_psm));
+	// Only the current write's untranslated footprint is evidence. A merged
+	// dirty bbox or a matched/drawn subset does not own the entire valid area.
+	if (!same_layout || !write.bw() || write.bp() != target->m_TEX0.TBP0 || write.bw() != target->m_TEX0.TBW ||
+		target->Wraps() || target->m_valid.rempty() || rect.rempty() ||
+		target->m_valid.z > int(write.bw() * 64) ||
+		rect.x < 0 || rect.y < 0 || rect.z > 2048 || rect.w > 2048 ||
+		!rect.rcontains(target->m_valid) || target->m_dirty.size() != 1)
+		return false;
+	const auto& dirty = target->m_dirty[0];
+	if (dirty.psm != psm || dirty.bw != write.bw() || !dirty.r.eq(rect))
+		return false;
+	const bool native16 = target_psm == PSMCT16 || target_psm == PSMCT16S || target_psm == PSMZ16 || target_psm == PSMZ16S;
+	const u32 required = native16 ?
+		((target->m_valid_rgb ? 0x00f8f8f8u : 0) | ((target->m_valid_alpha_low || target->m_valid_alpha_high) ? 0x80000000u : 0)) :
+		((target->m_valid_rgb ? 0x00ffffffu : 0) | (target->m_valid_alpha_low ? 0x0f000000u : 0) | (target->m_valid_alpha_high ? 0xf0000000u : 0));
+	const auto& channels = dirty.rgba.c;
+	const u32 channel_bits = (channels.r ? 0x000000ffu : 0) | (channels.g ? 0x0000ff00u : 0) |
+		(channels.b ? 0x00ff0000u : 0) | (channels.a ? 0xff000000u : 0);
+	const u32 written = GSLocalMemory::m_psm[psm].fmsk & channel_bits;
+	return (written & required) == required;
+}
+
+void GSTextureCache::InvalidateVideoMem(const GSOffset& off, const GSVector4i& rect, bool target)
+{
+	const u32 bp = off.bp();
+'''
+
+[[files.edits]]
+before = '''
+			{
+				if (bp == t->m_TEX0.TBP0)
+				{
+					if (GSUtil::HasCompatibleBits(psm, t->m_TEX0.PSM) && bw == std::max(t->m_TEX0.TBW, 1U))
+					{
+						GL_CACHE("TC: Dirty Target(%s) (0x%x) r(%d,%d,%d,%d)", to_string(type),
+							t->m_TEX0.TBP0, r.x, r.y, r.z, r.w);
+'''
+after = '''
+			{
+				if (bp == t->m_TEX0.TBP0)
+				{
+					if ((GSUtil::HasCompatibleBits(psm, t->m_TEX0.PSM) ||
+						(Shares32BitLayout(psm) && Shares32BitLayout(t->m_TEX0.PSM))) &&
+						bw == std::max(t->m_TEX0.TBW, 1U))
+					{
+						GL_CACHE("TC: Dirty Target(%s) (0x%x) r(%d,%d,%d,%d)", to_string(type),
+							t->m_TEX0.TBP0, r.x, r.y, r.z, r.w);
+'''
+
+[[files.edits]]
+before = '''
+						else
+							AddDirtyRectTarget(t, r, psm, bw, rgba);
+
+						if (FullRectDirty(t))
+						{
+							InvalidateSourcesFromTarget(t);
+							i = list.erase(j);
+'''
+after = '''
+						else
+							AddDirtyRectTarget(t, r, psm, bw, rgba);
+
+						if (CanDiscardAfterWrite(t, off, rect))
+						{
+							InvalidateSourcesFromTarget(t);
+							i = list.erase(j);
+'''
+
+[[files.edits]]
+before = '''
+					// Try the hard way for partial invalidation.
+					DirtyRectByPage(bp, psm, bw, t, r);
+
+					if (FullRectDirty(t, rgba._u32))
+					{
+						InvalidateSourcesFromTarget(t);
+						i = list.erase(j);
+'''
+after = '''
+					// Try the hard way for partial invalidation.
+					DirtyRectByPage(bp, psm, bw, t, r);
+
+					if (CanDiscardAfterWrite(t, off, rect))
+					{
+						InvalidateSourcesFromTarget(t);
+						i = list.erase(j);
+'''
+
+[[files.edits]]
+before = '''
+// Goal: retrive the data from the GPU to the GS memory.
+// Called each time you want to read from the GS memory.
+// full_flush is set when it's a Local->Local stransfer and both src and destination are the same.
+void GSTextureCache::InvalidateLocalMem(const GSOffset& off, const GSVector4i& r, bool full_flush)
+{
+	const u32 bp = off.bp();
+'''
+after = '''
+// Goal: retrive the data from the GPU to the GS memory.
+// Called each time you want to read from the GS memory.
+// full_flush is set when it's a Local->Local stransfer and both src and destination are the same.
+static std::vector<const GSTextureCache::Target*>& ActiveTargetUpdates()
+{
+	static thread_local std::vector<const GSTextureCache::Target*> targets;
+	return targets;
+}
+
+void GSTextureCache::InvalidateLocalMem(const GSOffset& off, const GSVector4i& r, bool full_flush)
+{
+	const u32 bp = off.bp();
+'''
+
+[[files.edits]]
+before = '''
+			for (auto it = dss.rbegin(); it != dss.rend(); ++it) // Iterate targets from LRU to MRU.
+			{
+				Target* t = *it;
+
+				if (t->m_32_bits_fmt && t->m_TEX0.PSM > PSMZ24)
+					t->m_TEX0.PSM = PSMZ32;
+'''
+after = '''
+			for (auto it = dss.rbegin(); it != dss.rend(); ++it) // Iterate targets from LRU to MRU.
+			{
+				Target* t = *it;
+				if (std::find(ActiveTargetUpdates().begin(), ActiveTargetUpdates().end(), t) != ActiveTargetUpdates().end())
+					continue;
+
+				if (t->m_32_bits_fmt && t->m_TEX0.PSM > PSMZ24)
+					t->m_TEX0.PSM = PSMZ32;
+'''
+
+[[files.edits]]
+before = '''
+		for (auto it = rts.rbegin(); it != rts.rend(); it++) // Iterate targets from LRU to MRU.
+		{
+			Target* t = *it;
+
+			const bool exact_bp = t->m_TEX0.TBP0 == bp;
+			// pass 0 == Exact match, pass 1 == partial match
+'''
+after = '''
+		for (auto it = rts.rbegin(); it != rts.rend(); it++) // Iterate targets from LRU to MRU.
+		{
+			Target* t = *it;
+			if (std::find(ActiveTargetUpdates().begin(), ActiveTargetUpdates().end(), t) != ActiveTargetUpdates().end())
+				continue;
+
+			const bool exact_bp = t->m_TEX0.TBP0 == bp;
+			// pass 0 == Exact match, pass 1 == partial match
+'''
+
+[[files.edits]]
+before = '''
+	return m_palette_map.LookupPalette(clut, pal, need_gs_texture);
+}
+
+void GSTextureCache::Read(Target* t, const GSVector4i& r)
+{
+	if ((!t->m_dirty.empty() && !t->m_dirty.GetTotalRect(t->m_TEX0, t->m_unscaled_size).rintersect(r).rempty()) || r.width() == 0 || r.height() == 0)
+		return;
+
+	const GIFRegTEX0& TEX0 = t->m_TEX0;
+	const bool is_depth = (t->m_type == DepthStencil);
+'''
+after = '''
+	return m_palette_map.LookupPalette(clut, pal, need_gs_texture);
+}
+
+void GSTextureCache::Read(Target* t, const GSVector4i& r, const GSDirtyRectList* protected_dirty)
+{
+
+	if (r.width() == 0 || r.height() == 0)
+		return;
+	struct ReadRegion { GSVector4i rect; u32 mask; };
+	const bool native16 = (t->m_TEX0.PSM == PSMCT16 || t->m_TEX0.PSM == PSMCT16S || t->m_TEX0.PSM == PSMZ16 || t->m_TEX0.PSM == PSMZ16S);
+	const u32 full_mask = native16 ? 0xffffu : 0xffffffffu;
+	std::vector<ReadRegion> regions;
+	const bool active_update = t->m_type == RenderTarget && std::find(ActiveTargetUpdates().begin(), ActiveTargetUpdates().end(), t) != ActiveTargetUpdates().end();
+	if (active_update)
+	{
+		// The current texture can provide GPU-written neighbors while this
+		// target is uploading. CPU-dirty bits are protected until the upload
+		// consumes them; this read never calls Update recursively.
+		const auto bounds = GSVector4i::loadh(t->m_unscaled_size);
+		const auto gpu = r.rintersect(bounds).rintersect(t->m_valid).rintersect(t->m_drawn_since_read);
+		if (gpu.rempty()) return;
+		const u32 valid_mask = native16 ?
+			((t->m_valid_rgb ? 0x7fffu : 0) | (t->m_valid_alpha_high ? 0x8000u : 0)) :
+			((t->m_valid_rgb ? 0x00ffffffu : 0) | (t->m_valid_alpha_low ? 0x0f000000u : 0) | (t->m_valid_alpha_high ? 0xf0000000u : 0));
+		if (valid_mask == 0) return;
+		regions.push_back({gpu, full_mask & valid_mask});
+		auto protect = [&](const GSVector4i& cpu, u32 mask) {
+			if (!mask || cpu.rempty()) return;
+			std::vector<ReadRegion> next;
+			for (const auto& part : regions)
+			{
+				const auto hit = part.rect.rintersect(cpu);
+				if (hit.rempty()) { next.push_back(part); continue; }
+				const GSVector4i bands[] = {
+					GSVector4i(part.rect.x, part.rect.y, part.rect.z, hit.y),
+					GSVector4i(part.rect.x, hit.w, part.rect.z, part.rect.w),
+					GSVector4i(part.rect.x, hit.y, hit.x, hit.w),
+					GSVector4i(hit.z, hit.y, part.rect.z, hit.w)
+				};
+				for (const auto& band : bands) if (!band.rempty()) next.push_back({band, part.mask});
+				if (const u32 remaining = part.mask & ~mask; remaining) next.push_back({hit, remaining});
+			}
+			regions.swap(next);
+		};
+		const auto protect_dirty = [&](const GSDirtyRectList& dirty_rects) {
+			bool same_view = true;
+			for (const auto& dirty : dirty_rects)
+				same_view &= dirty.bw == t->m_TEX0.TBW && (dirty.psm == t->m_TEX0.PSM ||
+					(Shares32BitLayout(dirty.psm) && Shares32BitLayout(t->m_TEX0.PSM)));
+			if (same_view)
+			{
+				for (size_t i = 0; i < dirty_rects.size(); ++i)
+				{
+					const auto& channels = dirty_rects[i].rgba.c;
+					u32 mask = native16 ?
+						((channels.r ? 0x001fu : 0) | (channels.g ? 0x03e0u : 0) | (channels.b ? 0x7c00u : 0) | (channels.a ? 0x8000u : 0)) :
+						((channels.r ? 0x000000ffu : 0) | (channels.g ? 0x0000ff00u : 0) | (channels.b ? 0x00ff0000u : 0) | (channels.a ? 0xff000000u : 0));
+					// These formats share PixelAddress32 and stride. Their fmsk
+					// distinguishes RGB, alpha8 and each alpha nibble; a CPU write
+					// to one nibble does not own the other nibble on the GPU.
+					if (!native16 && Shares32BitLayout(t->m_TEX0.PSM) && Shares32BitLayout(dirty_rects[i].psm))
+						mask &= GSLocalMemory::m_psm[dirty_rects[i].psm].fmsk;
+					protect(dirty_rects.GetDirtyRect(i, t->m_TEX0, bounds, false), mask);
+				}
+			}
+			else
+			{
+				// Preserve the existing conservative coordinate conversion for
+				// mixed-format/stride views; exact alias coverage is not inferred.
+				protect(dirty_rects.GetTotalRect(t->m_TEX0, t->m_unscaled_size), full_mask);
+			}
+		};
+		protect_dirty(t->m_dirty);
+		if (protected_dirty)
+			protect_dirty(*protected_dirty);
+		if (regions.empty()) return;
+
+	}
+	else
+	{
+		if (!t->m_dirty.empty() && !t->m_dirty.GetTotalRect(t->m_TEX0,t->m_unscaled_size).rintersect(r).rempty()) return;
+		regions.push_back({r, full_mask});
+	}
+
+
+	const GIFRegTEX0& TEX0 = t->m_TEX0;
+	const bool is_depth = (t->m_type == DepthStencil);
+'''
+
+[[files.edits]]
+before = '''
+
+	GL_PERF("TC: Read Back Target: (0x%x)[fmt: 0x%x]. Size %dx%d", TEX0.TBP0, TEX0.PSM, r.width(), r.height());
+
+	const GSVector4 src(GSVector4(r) * GSVector4(t->m_scale) / GSVector4(t->m_texture->GetSize()).xyxy());
+	const GSVector4i drc(0, 0, r.width(), r.height());
+	const bool direct_read = t->m_type == RenderTarget && t->m_scale == 1.0f && ps_shader == ShaderConvert::COPY;
+
+'''
+after = '''
+
+	GL_PERF("TC: Read Back Target: (0x%x)[fmt: 0x%x]. Size %dx%d", TEX0.TBP0, TEX0.PSM, r.width(), r.height());
+
+	GSVector4 src(GSVector4(r) * GSVector4(t->m_scale) / GSVector4(t->m_texture->GetSize()).xyxy());
 	// An even integer scale places the native pixel center on a physical
 	// texel boundary. Select that texel's center explicitly, so point readback
 	// does not depend on interpolation error or the download rectangle size.
 	if (t->m_scale >= 2.0f && std::fmod(t->m_scale, 2.0f) == 0.0f)
 		src += GSVector4(0.5f) / GSVector4(t->m_texture->GetSize()).xyxy();
+	const GSVector4i drc(0, 0, r.width(), r.height());
+	const bool direct_read = t->m_type == RenderTarget && t->m_scale == 1.0f && ps_shader == ShaderConvert::COPY;
+
 '''
 
-# C63: keep dirty coalescing exact outside the current valid rectangle.
 [[files.edits]]
 before = '''
-			const GSVector4i new_dirty_rect = rect.rintersect(target->m_valid);
-			const GSVector4i existing_dirty_rect = it[0].r.rintersect(target->m_valid);
+	u8* bits = const_cast<u8*>(dltex->get()->GetMapPointer());
+	const u32 pitch = dltex->get()->GetMapPitch();
+
+	switch (TEX0.PSM)
+	{
+		case PSMCT32:
+		case PSMZ32:
+		case PSMCT24:
+		case PSMZ24:
+			g_gs_renderer->m_mem.WritePixel32(bits, pitch, off, r, write_mask);
+			break;
+		case PSMCT16:
+		case PSMCT16S:
+		case PSMZ16:
+		case PSMZ16S:
+			g_gs_renderer->m_mem.WritePixel16(bits, pitch, off, r);
+			break;
+
+		default:
+			Console.Error("Unknown PSM %u on Read", TEX0.PSM);
+			break;
+	}
+
+	dltex->get()->Unmap();
 '''
 after = '''
-			// Decide adjacency in the same domain that is merged below. Clipping
-			// an outside dirty to valid can collapse a gap into a shared edge.
-			const GSVector4i new_dirty_rect = rect;
-			const GSVector4i existing_dirty_rect = it[0].r;
+	u8* bits = const_cast<u8*>(dltex->get()->GetMapPointer());
+	const u32 pitch = dltex->get()->GetMapPitch();
+
+
+	const u32 bytes_per_pixel = fmt == GSTexture::Format::UInt16 ? 2u : 4u;
+	for (const auto& part : regions)
+	{
+		const auto& write_r = part.rect;
+		u8* write_bits = bits + size_t(write_r.y-r.y)*pitch + size_t(write_r.x-r.x)*bytes_per_pixel;
+		switch (TEX0.PSM)
+		{
+			case PSMCT32: case PSMZ32: case PSMCT24: case PSMZ24:
+				g_gs_renderer->m_mem.WritePixel32(write_bits,pitch,off,write_r,write_mask & part.mask);
+				break;
+			case PSMCT16: case PSMCT16S: case PSMZ16: case PSMZ16S:
+				if (part.mask == 0xffffu)
+					g_gs_renderer->m_mem.WritePixel16(write_bits,pitch,off,write_r);
+				else
+				{
+					const u16 mask = static_cast<u16>(part.mask);
+					off.loopPixels(write_r,g_gs_renderer->m_mem.vm16(),reinterpret_cast<u16*>(write_bits),pitch,
+						[mask](u16* dst,u16* src){*dst=(*dst & ~mask)|(*src & mask);});
+				}
+				break;
+			default: Console.Error("Unknown PSM %u on Read",TEX0.PSM); break;
+		}
+	}
+
+	dltex->get()->Unmap();
+'''
+
+[[files.edits]]
+before = '''
+	return OverlapsHelper(valid_start_block, UnwrappedEndBlock(), bp, bw, psm, rect);
+}
+
+void GSTextureCache::Target::Update(bool cannot_scale)
+{
+	m_age = 0;
+
+	// FIXME: the union of the rects may also update wrong parts of the render target (but a lot faster :)
+'''
+after = '''
+	return OverlapsHelper(valid_start_block, UnwrappedEndBlock(), bp, bw, psm, rect);
+}
+
+
+static void UploadPackedAlpha(GSTexture* destination, const GSDevice::MultiStretchRect& r, u8 written_mask)
+{
+	// A unit quad avoids 12.4 GS vertex overflow at a 4K physical edge. The
+	// scissor and affine source coordinates select the existing copy rectangle.
+	const float du = (r.src_rect.z - r.src_rect.x) / (r.dst_rect.z - r.dst_rect.x);
+	const float dv = (r.src_rect.w - r.src_rect.y) / (r.dst_rect.w - r.dst_rect.y);
+	const float u0 = r.src_rect.x - r.dst_rect.x * du;
+	const float v0 = r.src_rect.y - r.dst_rect.y * dv;
+	const float u1 = u0 + destination->GetWidth() * du;
+	const float v1 = v0 + destination->GetHeight() * dv;
+	std::array<GSVertex, 4> vertices{};
+	const unsigned xs[4]{0, 16, 0, 16}, ys[4]{0, 0, 16, 16};
+	for (unsigned i = 0; i < 4; ++i)
+	{
+		vertices[i].XYZ.X = xs[i]; vertices[i].XYZ.Y = ys[i];
+		vertices[i].ST.S = (i & 1) ? u1 : u0; vertices[i].ST.T = (i & 2) ? v1 : v0;
+		vertices[i].RGBAQ.Q = 1.0f;
+		vertices[i].RGBAQ.R = vertices[i].RGBAQ.G = vertices[i].RGBAQ.B = vertices[i].RGBAQ.A = 128;
+	}
+	const u16 indices[]{0, 1, 2, 2, 1, 3};
+	GSHWDrawConfig c{};
+	c.rt = destination; c.tex = r.src; c.verts = vertices.data(); c.indices = indices;
+	c.nverts = 4; c.nindices = 6; c.indices_per_prim = 3;
+	c.topology = GSHWDrawConfig::Topology::Triangle;
+	c.scissor = GSVector4i(r.dst_rect); c.drawarea = c.scissor;
+	c.vs.iip = 1; c.ps.iip = 1; c.vs.tme = 1;
+	c.ps.tfx = 1; c.ps.tcc = 1; c.ps.no_color1 = 1; c.ps.fbmask = 1;
+	c.require_one_barrier = true; c.colormask.wrgba = 8;
+	c.depth = GSHWDrawConfig::DepthStencilSelector::NoDepth();
+	c.colclip_mode = GSHWDrawConfig::ColClipMode::NoModify;
+	// The pinned Metal VS subtracts 0.05 from the 12.4 vertex before
+	// applying this transform. Compensate that bias for a copy quad, whose
+	// affine ST mapping must coincide exactly with the original copy rectangle.
+	// The caller restricts this helper to the Metal API and integer scale.
+	c.cb_vs.vertex_scale = GSVector2(2.0f / 16.0f);
+	c.cb_vs.vertex_offset = GSVector2(1.0f - 0.05f * (2.0f / 16.0f));
+	c.cb_vs.texture_scale = GSVector2(1.0f / (r.src->GetWidth() * 16), 1.0f / (r.src->GetHeight() * 16));
+	c.cb_vs.max_depth = 0xffffffffu;
+	c.cb_ps.STScale = GSVector2(1.0f);
+	c.cb_ps.WH = GSVector4(float(r.src->GetWidth()), float(r.src->GetHeight()), float(r.src->GetWidth()), float(r.src->GetHeight()));
+	c.cb_ps.FogColor_AREF.w = 255;
+	c.cb_ps.FbMask = GSVector4i(255, 255, 255, unsigned(~written_mask) & 255);
+
+	g_gs_device->RenderHW(c);
+}
+
+static void UploadPartiallyOwnedAlpha(GSTexture* destination,
+	const GSDevice::MultiStretchRect& r, u8 written_mask, const GSVector4i& valid, float scale)
+{
+	const GSVector4 owned(std::max(r.dst_rect.x, float(valid.x) * scale),
+		std::max(r.dst_rect.y, float(valid.y) * scale),
+		std::min(r.dst_rect.z, float(valid.z) * scale),
+		std::min(r.dst_rect.w, float(valid.w) * scale));
+	if (!(owned.x < owned.z && owned.y < owned.w))
+	{
+		g_gs_device->DrawMultiStretchRects(&r, 1, destination, ShaderConvert::COPY);
+		return;
+	}
+	if (owned.x == r.dst_rect.x && owned.y == r.dst_rect.y &&
+		owned.z == r.dst_rect.z && owned.w == r.dst_rect.w)
+	{
+		UploadPackedAlpha(destination, r, written_mask);
+		return;
+	}
+	const float du = (r.src_rect.z - r.src_rect.x) / (r.dst_rect.z - r.dst_rect.x);
+	const float dv = (r.src_rect.w - r.src_rect.y) / (r.dst_rect.w - r.dst_rect.y);
+	const auto clipped = [&](const GSVector4& dst) {
+		auto copy = r;
+		copy.dst_rect = dst;
+		copy.src_rect = GSVector4(r.src_rect.x + (dst.x - r.dst_rect.x) * du,
+			r.src_rect.y + (dst.y - r.dst_rect.y) * dv,
+			r.src_rect.x + (dst.z - r.dst_rect.x) * du,
+			r.src_rect.y + (dst.w - r.dst_rect.y) * dv);
+		return copy;
+	};
+	std::array<GSDevice::MultiStretchRect, 4> outside{};
+	u32 count = 0;
+	const auto add = [&](const GSVector4& dst) {
+		if (dst.x < dst.z && dst.y < dst.w) outside[count++] = clipped(dst);
+	};
+	add(GSVector4(r.dst_rect.x, r.dst_rect.y, owned.x, r.dst_rect.w));
+	add(GSVector4(owned.z, r.dst_rect.y, r.dst_rect.z, r.dst_rect.w));
+	add(GSVector4(owned.x, r.dst_rect.y, owned.z, owned.y));
+	add(GSVector4(owned.x, owned.w, owned.z, r.dst_rect.w));
+	// These disjoint pieces have no older GPU authority. Their complete
+	// native alpha byte comes from the current CPU staging, as before.
+	if (count) g_gs_device->DrawMultiStretchRects(outside.data(), count, destination, ShaderConvert::COPY);
+	const auto retained = clipped(owned);
+	// Preserve the complementary nibble independently at every physical
+	// sample inside valid authority, including fractional triangle edges.
+	UploadPackedAlpha(destination, retained, written_mask);
+
+}
+
+void GSTextureCache::Target::Update(bool cannot_scale, const GSDirtyRectList* protected_dirty)
+{
+	auto& active_updates = ActiveTargetUpdates();
+	if (std::find(active_updates.begin(), active_updates.end(), this) != active_updates.end())
+		throw std::runtime_error("Texture cache upload re-entered its active target");
+	active_updates.push_back(this);
+	struct TargetUpdateScope { std::vector<const Target*>& active; ~TargetUpdateScope() { active.pop_back(); } } update_scope{active_updates};
+	m_age = 0;
+
+	// FIXME: the union of the rects may also update wrong parts of the render target (but a lot faster :)
+'''
+
+[[files.edits]]
+before = '''
+		return;
+	}
+
+	const GSVector4i total_rect = m_dirty.GetTotalRect(m_TEX0, m_unscaled_size);
+	if (total_rect.rempty())
+	{
+		GL_INS("TC: ERROR: Nothing to update?");
+		m_dirty.clear();
+		return;
+	}
+
+	const GSVector4i t_offset(total_rect.xyxy());
+'''
+after = '''
+		return;
+	}
+
+	// Bilinear filtering this is probably not a good thing, at least in native, but upscaling Nearest can be gross and messy.
+	// It's needed for depth, though.. filtering depth doesn't make much sense, but SMT3 needs it..
+	const bool upscaled = (m_scale != 1.0f);
+	const bool override_linear = (upscaled && GSConfig.UserHacks_BilinearHack == GSBilinearDirtyMode::ForceBilinear);
+	const bool linear = (m_type == RenderTarget && upscaled && GSConfig.UserHacks_BilinearHack != GSBilinearDirtyMode::ForceNearest);
+
+	const GSVector4i target_rect = GSVector4i::loadh(m_unscaled_size);
+	const GSVector4i logical_bounds(0, 0, 2048, 2048);
+	const GSVector4i write_total_rect = m_dirty.GetTotalRect(m_TEX0, m_unscaled_size);
+	// Aligned staging reads do not extend the logical bilinear sampling domain.
+	GSVector4i source_bounds = m_valid.rintersect(target_rect);
+	for (size_t i = 0; i < m_dirty.size(); ++i)
+	{
+		const GSVector4i written = m_dirty.GetDirtyRect(i, m_TEX0, target_rect, false);
+		if (!written.rempty())
+			source_bounds = source_bounds.rempty() ? written : source_bounds.runion(written);
+	}
+	const auto& transfers = GSRendererHW::GetInstance()->m_draw_transfers;
+	const u64 last_transfer_draw = transfers.empty() ? 0 : transfers.back().draw;
+	for (auto iter = transfers.rbegin(); iter != transfers.rend(); ++iter)
+	{
+		if (last_transfer_draw - iter->draw > 500)
+			break;
+		if (iter->transfer_type != GSState::EEGS_TransferType::EE_to_GS)
+			continue;
+		if (iter->blit.DBP == m_TEX0.TBP0 && iter->blit.DBW == m_TEX0.TBW && iter->blit.DPSM == m_TEX0.PSM &&
+			iter->rect.rintersect(target_rect).eq(target_rect))
+		{
+			source_bounds = source_bounds.runion(iter->rect).rintersect(logical_bounds);
+			break;
+		}
+	}
+
+
+	const GSVector2i block = GSLocalMemory::m_psm[m_TEX0.PSM].bs;
+	bool padded_read = false;
+	for (const auto& dirty : m_dirty) padded_read |= linear && (dirty.req_linear || override_linear);
+	GSVector4i total_rect = write_total_rect;
+	if (padded_read)
+		total_rect = (total_rect + GSVector4i(-1, -1, 1, 1)).ralign<Align_Outside>(block).rintersect(source_bounds);
+
+	if (total_rect.rempty())
+	{
+		GL_INS("TC: ERROR: Nothing to update?");
+		m_dirty.clear();
+		return;
+	}
+
+	const GSOffset off(g_gs_renderer->m_mem.GetOffset(m_TEX0.TBP0, m_TEX0.TBW, m_TEX0.PSM));
+	const auto nibble_eligible = [&](size_t i, const GSVector4i& update_r) {
+		const auto& dirty = m_dirty[i];
+		const u32 psm = dirty.psm;
+		const bool complement_valid = psm == PSMT4HL ? m_valid_alpha_high : m_valid_alpha_low;
+		return m_type == RenderTarget && (psm == PSMT4HL || psm == PSMT4HH) && m_TEX0.PSM == PSMCT32 &&
+			dirty.bw == m_TEX0.TBW && complement_valid && !(linear && (dirty.req_linear || override_linear)) &&
+			!m_valid.rintersect(update_r).rempty() && g_gs_device->GetRenderAPI() == RenderAPI::Metal &&
+			m_texture->GetFormat() == GSTexture::Format::Color && m_scale >= 1.0f && std::floor(m_scale) == m_scale;
+	};
+	bool partial_alpha_fallback = false;
+	for (size_t i = 0; i < m_dirty.size(); ++i)
+	{
+		const auto& dirty = m_dirty[i];
+		if (Shares32BitLayout(m_TEX0.PSM) && dirty.bw == m_TEX0.TBW &&
+			(dirty.psm == PSMT4HL || dirty.psm == PSMT4HH) &&
+			!nibble_eligible(i, m_dirty.GetDirtyRect(i, m_TEX0, target_rect, false)))
+			partial_alpha_fallback = true;
+	}
+	// Eligible packed-alpha complements stay on the GPU. Ineligible H4 keeps
+	// the prior native masked read before Map; no stronger physical claim is
+	// made for that fallback. Ordinary filtered margins keep their own read.
+	if ((padded_read || partial_alpha_fallback) && !m_drawn_since_read.rempty())
+	{
+		const auto gpu = total_rect.rintersect(target_rect).rintersect(m_valid).rintersect(m_drawn_since_read);
+		if (!gpu.rempty()) g_texture_cache->Read(this,gpu,protected_dirty);
+	}
+
+
+	for (size_t i = 0; i < m_dirty.size(); ++i)
+	{
+		const GSVector4i update_r = m_dirty.GetDirtyRect(i, m_TEX0, target_rect, false);
+		const bool filtered = linear && (m_dirty[i].req_linear || override_linear);
+		if (update_r.rempty() || !filtered)
+			continue;
+		const GSVector4i read_r = (update_r + GSVector4i(-1, -1, 1, 1)).ralign<Align_Outside>(block).rintersect(source_bounds).rintersect(total_rect);
+		if (filtered)
+		{
+			const GSVector4i unpadded_read = m_dirty.GetDirtyRect(i, m_TEX0, target_rect, true);
+			const GSVector4i bands[] = {
+				GSVector4i(read_r.x, read_r.y, read_r.z, unpadded_read.y),
+				GSVector4i(read_r.x, unpadded_read.w, read_r.z, read_r.w),
+				GSVector4i(read_r.x, unpadded_read.y, unpadded_read.x, unpadded_read.w),
+				GSVector4i(unpadded_read.z, unpadded_read.y, read_r.z, unpadded_read.w)
+			};
+			for (const auto& band : bands)
+				if (!band.rempty())
+					g_texture_cache->InvalidateLocalMem(off, band);
+		}
+	}
+
+	const GSVector4i t_offset(total_rect.xyxy());
+'''
+
+[[files.edits]]
+before = '''
+	TEXA.TA0 = 0;
+	TEXA.TA1 = 0x80;
+
+	// Bilinear filtering this is probably not a good thing, at least in native, but upscaling Nearest can be gross and messy.
+	// It's needed for depth, though.. filtering depth doesn't make much sense, but SMT3 needs it..
+	const bool upscaled = (m_scale != 1.0f);
+	const bool override_linear = (upscaled && GSConfig.UserHacks_BilinearHack == GSBilinearDirtyMode::ForceBilinear);
+	const bool linear = (m_type == RenderTarget && upscaled && GSConfig.UserHacks_BilinearHack != GSBilinearDirtyMode::ForceNearest);
+
+	GSDevice::MultiStretchRect* drects = static_cast<GSDevice::MultiStretchRect*>(
+		alloca(sizeof(GSDevice::MultiStretchRect) * static_cast<u32>(m_dirty.size())));
+	u32 ndrects = 0;
+
+	const GSOffset off(g_gs_renderer->m_mem.GetOffset(m_TEX0.TBP0, m_TEX0.TBW, m_TEX0.PSM));
+	const u32 bpp = GSLocalMemory::m_psm[m_TEX0.PSM].bpp;
+
+	std::pair<u8, u8> alpha_minmax = {255, 0};
+	bool transferring_alpha = false;
+
+	for (size_t i = 0; i < m_dirty.size(); i++)
+	{
+'''
+after = '''
+	TEXA.TA0 = 0;
+	TEXA.TA1 = 0x80;
+
+
+	GSDevice::MultiStretchRect* drects = static_cast<GSDevice::MultiStretchRect*>(
+		alloca(sizeof(GSDevice::MultiStretchRect) * static_cast<u32>(m_dirty.size())));
+	u32 ndrects = 0;
+
+	const u32 bpp = GSLocalMemory::m_psm[m_TEX0.PSM].bpp;
+
+	std::pair<u8, u8> alpha_minmax = {255, 0};
+	bool transferring_alpha = false;
+	std::vector<std::pair<u32, u8>> nibble_uploads;
+
+
+	for (size_t i = 0; i < m_dirty.size(); i++)
+	{
+'''
+
+[[files.edits]]
+before = '''
+		// operates at, but discard those pixels when updating the framebuffer. Onimusha 2 does this dance where it
+		// uploads the left 4 pixels to the middle of the image, then moves it to the left, and because we process
+		// the move in hardware, local memory never gets updated, and thus is stale.
+		const GSVector4i update_r = m_dirty.GetDirtyRect(i, m_TEX0, total_rect, false);
+		if (update_r.rempty())
+			continue;
+
+		transferring_alpha |= m_dirty[i].rgba.c.a;
+
+		const GSVector4i read_r = m_dirty.GetDirtyRect(i, m_TEX0, total_rect, true);
+		const GSVector4i t_r(read_r - t_offset);
+		if (mapped)
+		{
+'''
+after = '''
+		// operates at, but discard those pixels when updating the framebuffer. Onimusha 2 does this dance where it
+		// uploads the left 4 pixels to the middle of the image, then moves it to the left, and because we process
+		// the move in hardware, local memory never gets updated, and thus is stale.
+		const GSVector4i update_r = m_dirty.GetDirtyRect(i, m_TEX0, target_rect, false);
+		if (update_r.rempty())
+			continue;
+
+		transferring_alpha |= m_dirty[i].rgba.c.a;
+
+		const bool filtered = linear && (m_dirty[i].req_linear || override_linear);
+		const GSVector4i read_r = filtered ?
+			(update_r + GSVector4i(-1, -1, 1, 1)).ralign<Align_Outside>(block).rintersect(source_bounds).rintersect(total_rect) :
+			m_dirty.GetDirtyRect(i, m_TEX0, target_rect, true).rintersect(total_rect);
+		const GSVector4i t_r(read_r - t_offset);
+		if (mapped)
+		{
+'''
+
+[[files.edits]]
+before = '''
+			GL_INS("TC: ERROR: Update RenderTarget 0x%x bw:%d (%d,%d => %d,%d)", m_TEX0.TBP0, m_TEX0.TBW,
+				update_r.x, update_r.y, update_r.z, update_r.w);
+			drect.wmask = static_cast<u8>(m_dirty[i].rgba._u32);
+		}
+		else if (m_type == DepthStencil)
+		{
+'''
+after = '''
+			GL_INS("TC: ERROR: Update RenderTarget 0x%x bw:%d (%d,%d => %d,%d)", m_TEX0.TBP0, m_TEX0.TBW,
+				update_r.x, update_r.y, update_r.z, update_r.w);
+			drect.wmask = static_cast<u8>(m_dirty[i].rgba._u32);
+			const u32 psm = m_dirty[i].psm;
+			if (nibble_eligible(i, update_r))
+				nibble_uploads.emplace_back(ndrects - 1, u8(GSLocalMemory::m_psm[psm].fmsk >> 24));
+
+		}
+		else if (m_type == DepthStencil)
+		{
+'''
+
+[[files.edits]]
+before = '''
+		{
+			if (alpha_minmax.second > 128 || (m_TEX0.PSM & 0xf) == PSMCT24)
+				UnscaleRTAlpha();
+			else if (!cannot_scale && total_rect.rintersect(m_valid).eq(m_valid))
+				m_rt_alpha_scale = true;
+		}
+
+		const bool linear = upscaled && GSConfig.UserHacks_BilinearHack != GSBilinearDirtyMode::ForceNearest;
+
+'''
+after = '''
+		{
+			if (alpha_minmax.second > 128 || (m_TEX0.PSM & 0xf) == PSMCT24)
+				UnscaleRTAlpha();
+			else if (!cannot_scale && nibble_uploads.empty() && write_total_rect.rintersect(m_valid).eq(m_valid))
+				m_rt_alpha_scale = true;
+		}
+
+		if (!nibble_uploads.empty())
+			UnscaleRTAlpha(); // Original per-physical-sample conversion before native alpha bit operations.
+
+		const bool linear = upscaled && GSConfig.UserHacks_BilinearHack != GSBilinearDirtyMode::ForceNearest;
+
+'''
+
+[[files.edits]]
+before = '''
+			(m_rt_alpha_scale ? ShaderConvert::RTA_CORRECTION : ShaderConvert::COPY) :
+			GetConvertShader(GSTexture::Format::Color, m_texture->GetFormat(), bpp, bpp, linear);
+
+		g_gs_device->DrawMultiStretchRects(drects, ndrects, m_texture, shader);
+	}
+
+	if (transferring_alpha && bpp >= 16)
+	{
+		if (m_dirty.size() != 1 || !total_rect.eq(m_valid))
+		{
+			m_alpha_min = std::min(static_cast<int>(alpha_minmax.first), m_alpha_min);
+			m_alpha_max = std::max(static_cast<int>(alpha_minmax.second), m_alpha_max);
+'''
+after = '''
+			(m_rt_alpha_scale ? ShaderConvert::RTA_CORRECTION : ShaderConvert::COPY) :
+			GetConvertShader(GSTexture::Format::Color, m_texture->GetFormat(), bpp, bpp, linear);
+
+		u32 start = 0;
+		for (const auto& [index, mask] : nibble_uploads)
+		{
+			if (index > start)
+				g_gs_device->DrawMultiStretchRects(drects + start, index - start, m_texture, shader);
+			UploadPartiallyOwnedAlpha(m_texture, drects[index], mask, m_valid, m_scale);
+			start = index + 1;
+		}
+		if (start < ndrects)
+			g_gs_device->DrawMultiStretchRects(drects + start, ndrects - start, m_texture, shader);
+	}
+
+	if (transferring_alpha && bpp >= 16)
+	{
+		if (m_dirty.size() != 1 || !write_total_rect.eq(m_valid))
+		{
+			m_alpha_min = std::min(static_cast<int>(alpha_minmax.first), m_alpha_min);
+			m_alpha_max = std::max(static_cast<int>(alpha_minmax.second), m_alpha_max);
+'''
+
+[[files.edits]]
+before = '''
+		}
+
+		m_alpha_range |= alpha_minmax.first != alpha_minmax.second;
+	}
+	g_gs_device->Recycle(t);
+
+'''
+after = '''
+		}
+
+		m_alpha_range |= alpha_minmax.first != alpha_minmax.second;
+	}
+	if (!nibble_uploads.empty())
+	{
+		// CPU staging cannot bound the untouched GPU nibble. Keep the original
+		// conservative unknown-range contract until later draws refine it.
+		m_alpha_min = 0; m_alpha_max = 255; m_alpha_range = true;
+	}
+	g_gs_device->Recycle(t);
+
 '''

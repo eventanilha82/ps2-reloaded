@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Coerência GS/Metal (C66):** crescimento preserva os campos GPU e os
+  uploads CPU pendentes; margens são sincronizadas antes do mapeamento.
+  Cobertura física conservadora, descarte por autoridade de escrita e
+  regressão de transferências parciais em 1×–4×; integração segue opt-in.
+
 - **Clear ColorClip Metal (C65):** divisores float conservam RGB e alfa
   na inicialização adiada. Regressão pelo frontend e replays dos GoWs
   conferidos; GS nativo permanece opt-in.

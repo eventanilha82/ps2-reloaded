@@ -262,11 +262,10 @@ separate acceptance.
 [State and limits](rendering.md#physical-gsmetal-target-state).
 
 The component prepares a complete active tree addressed by its recipes, with
-six adaptations: RTA clear in `GSRendererHW.cpp`, history transport in
-`GSTextureCache.h`, vertex/cursor access in `GSState.h`, readback centers in
-`GSTextureCache.cpp`, upload keys in `GSState.cpp` and Metal index-buffer
-tracking in `GSDeviceMTL.mm`. All other files retain their hashes. Sources, relative
-includes, PCH and consumers use the same tree, avoiding inconsistent class
+six adapted files: renderer coverage/growth and RTA clear, cache history
+and field protection, vertex/cursor access in `GSState.h`, upload history in
+`GSState.cpp`, and Metal device initialization/clear. All other files retain
+their hashes. Sources, relative includes, PCH and consumers use the same tree, avoiding inconsistent class
 declarations. Its complete inventory is checked before/after build. A changed
 header, extra file or link is refused; inconsistent caches are not silently
 repaired. Receipts distinguish all six adaptations from the 2,934 intact originals.
@@ -274,10 +273,15 @@ The internal `--upload-spans-only` argument checks partial pixel delivery:
 a 13-format logical ledger and physical CT32 RGBA images at 1×–4×.
 The internal `--dirty-union-only` argument checks exact dirty-record unions
 against a scalar oracle, without guest CPU or a window.
-In the Metal fixture, `--strict-flush-invariance` compares saving against
-uninterrupted execution; original-core differences return nonzero even when
-GS4 transport passes. The fixture accepts `--strict-upscaled-rta-history` to expose known
-upscaled-history failures. [Mechanism and limits](rendering.md#rta-clear-alpha-in-the-experimental-gs).
+`--partial-growth-only` checks partial/full CT32/H4, known GPU owners and
+growth at 1×–4×: CPU memory, physical source, consumer and FIFO. It emits
+counters without retaining a capture matrix. Literal nearest and original
+filtered-shader expectations are explicit.
+In the Metal fixture, `--strict-flush-invariance` compares saving with running
+without saving; C66 passes the qualified suite. GS4 transport and cache
+coherence are checked separately. The `--strict-upscaled-rta-history`
+diagnostic still fails, with 95,876 differences in the raw Metal reference
+upscaled RTA history. [Mechanism and limits](rendering.md#rta-clear-alpha-in-the-experimental-gs).
 
 ## Package and bootstrap
 

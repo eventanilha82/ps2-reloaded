@@ -119,12 +119,13 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCS
 
 `PCSX2_ARCHIVE` is the PCSX2 source archive identified in `pins.toml`.
 Preparation checks all 2,934 original files against the pinned tree without
-changes to that tree. A complete active tree retains the same files with two
-preimage/result-verified adaptations: C43 RTA clear in `GSRendererHW.cpp` and
-C44 history transport in `GSTextureCache.h`. Sources, relative includes, PCH
-and consumers use this tree, whose inventory is checked before/after build.
-Changed content, extra files and links are refused; receipts record
-`active_source_overrides = 2` and the tree hash.
+changes to that tree. A complete active tree retains the same files with six
+preimage/result-verified adaptations: renderer coverage/growth/RTA, cache
+history/field protection, `GSState.h` vertices, `GSState.cpp` uploads and Metal
+initialization/clear. C66 recipes preserve shaders and geometry. Sources,
+relative includes, PCH and consumers use this tree, whose inventory is checked
+before/after build. Changed content, extra files and links are refused;
+receipts record `active_source_overrides = 6` and the tree hash.
 Seven helpers are extracted with their original function bodies.
 `standalone/` builds GS/common, dependencies included in the source, our
 device and the test host. It does not compile guest EE/VU/IOP CPUs.
@@ -227,6 +228,12 @@ The C35/C36 failure belongs to the archived integer-divisor artifact; C65
 applies float divisors to the reused device. The GS/wgpu component requires
 a fresh run to qualify its result with that source.
 [C65 contract and limits](../../docs/evidence/gs-metal-colorclip-clear.json).
+
+Native GS/Metal includes C66 coherence and `--partial-growth-only`:
+48 CT32/H4 upload/growth scenarios at 1×–4×. Strict Flush passes the native
+suite; the legacy RTA diagnostic remains separate. This does not qualify
+GS/wgpu execution or focused window/audio/FPS.
+[C66 contract](../../docs/evidence/gs-target-coherence.json).
 
 Samplers use a cache of up to 64 combinations normalized by the pinned API's
 defaults. Temporary RT/DS snapshots reuse the original GS pool; copies and

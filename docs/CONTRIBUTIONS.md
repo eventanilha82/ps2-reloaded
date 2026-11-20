@@ -760,3 +760,19 @@ o device Metal e seus shaders. O teste nativo diferencia a entrada adiada
 da mesma cor materializada e deriva a soma por coberturas originais do GS.
 O build vincula o include de regressão à identidade do componente.
 [Contrato e validação](evidence/gs-metal-colorclip-clear.json).
+
+## C66 — Coerência de targets no GS/Metal
+
+Correções gerais sobre o GS fixado: cobertura física conservadora, proteção
+dos bits CPU pendentes, sincronização antes de `Map`, crescimento ordenado
+e permissão de descarte baseada na escrita atual. Reutiliza geometria,
+shaders, swizzlers e formatos de estado existentes; as receitas consolidadas
+reproduzem os hashes finais sem alterar o checkout original.
+
+`--partial-growth-only` diferencia a C65 da implementação corrigida em
+48 cenários de 1×–4×. Nearest conserva campos por amostra; filtragem usa
+referência independente com os shaders originais. A opção H4 ForceBilinear
+mantém a semântica Alpha8 do fallback, distinta da conservação literal de
+nibbles. O build e os replays dos GoWs têm aceite finito próprio.
+[Mecanismo](rendering.md#upload-filtrado-e-coerência-da-vram) ·
+[Evidência](evidence/gs-target-coherence.json).

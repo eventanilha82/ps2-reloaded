@@ -228,6 +228,7 @@ void rehash(std::vector<u8>& state) {
 #include "readback_center.inc"
 #include "metal_startup.inc"
 #include "color_clip_clear.inc"
+#include "partial_growth.inc"
 #endif
 void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qwords) {
     std::vector<u32> first(64 * 64), second(64 * 64);
@@ -337,7 +338,7 @@ int main(int argc, char** argv) {
     if (argc < 2 || argc > 4) return 2;
     bool strict_upscaled_history = false, strict_flush = false, history_only = false;
 #ifdef PS2_RELOADED_GS_METAL
-    bool startup_only = false, dirty_only = false, spans_only = false;
+    bool startup_only = false, dirty_only = false, spans_only = false, partial_growth_only = false;
 #endif
     for (int i = 2; i < argc; ++i) {
         const std::string_view option(argv[i]);
@@ -348,6 +349,7 @@ int main(int argc, char** argv) {
         else if (option == "--metal-init-only") startup_only = true;
         else if (option == "--dirty-union-only") dirty_only = true;
         else if (option == "--upload-spans-only") spans_only = true;
+        else if (option == "--partial-growth-only") partial_growth_only = true;
 #endif
         else return 2;
     }
@@ -355,6 +357,13 @@ int main(int argc, char** argv) {
     EmuFolders::Resources = argv[1]; cpuinfo_initialize();
     try {
 #ifdef PS2_RELOADED_GS_METAL
+        if (partial_growth_only) {
+            if (argc != 3) return 2;
+            partial_growth_checks(); release_gs_host_memory();
+            std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);
+            std::puts("EXPLICIT_STOP: partial-growth fixture completed; no guest/window/audio");
+            return failures || host_errors ? 1 : 0;
+        }
         if (spans_only) {
             if (argc != 3) return 2;
             upload_span_checks(); release_gs_host_memory();
@@ -452,6 +461,7 @@ int main(int argc, char** argv) {
         primitive_state_checks(strict_flush);
         readback_center_checks();
         color_clip_clear_checks();
+        partial_growth_checks();
 #endif
         concurrent_constructors(context); release_gs_host_memory();
         std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);

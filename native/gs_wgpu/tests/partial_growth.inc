@@ -1,0 +1,193 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Own GIF/CPU/GPU inputs. No game data or replacement rasterizer.
+namespace partial_growth_fixture {
+std::vector<u32> color(const gswgpu::target_state::Target& target) {
+    if (target.type || target.pixels.size() != std::size_t(target.physical_width) * target.physical_height * 4)
+        throw std::runtime_error("Partial-growth color plane has another layout");
+    std::vector<u32> result(target.pixels.size() / 4);
+    std::memcpy(result.data(), target.pixels.data(), target.pixels.size()); return result;
+}
+const gswgpu::target_state::Target& view(const gswgpu::target_state::State& state, unsigned bp) {
+    const gswgpu::target_state::Target* found = nullptr;
+    for (const auto& target : state.targets) if (!target.type && (target.tex0 & 16383) == bp) {
+        if (found) throw std::runtime_error("Partial-growth owner is ambiguous"); found = &target;
+    }
+    if (!found) throw std::runtime_error("Partial-growth owner is absent"); return *found;
+}
+GSTextureCache::Target* owner(unsigned bp) {
+    GSTextureCache::Target* found = nullptr;
+    for (const auto* target : g_texture_cache->GetSnapshotTargets()) if (!target->m_type && target->m_TEX0.TBP0 == bp) {
+        if (found) throw std::runtime_error("Partial-growth live owner is ambiguous");
+        found = const_cast<GSTextureCache::Target*>(target);
+    }
+    if (!found) throw std::runtime_error("Partial-growth live owner is absent"); return found;
+}
+Packet sprite(unsigned bp, unsigned width, unsigned height, u32 rgba, u32 mask, bool depth) {
+    return ad({{GIF_A_D_REG_PRMODECONT, 1}, {GIF_A_D_REG_FRAME_1, (u64(bp) >> 5) | (2ULL << 16) | (u64(mask) << 32)},
+        {GIF_A_D_REG_ZBUF_1, (8192ULL >> 5) | (depth ? 0 : 1ULL << 32)}, {GIF_A_D_REG_XYOFFSET_1, 0},
+        {GIF_A_D_REG_SCISSOR_1, (63ULL << 16) | (u64(std::max(height, 64u) - 1) << 48)}, {GIF_A_D_REG_TEST_1, 0x30000},
+        {GIF_A_D_REG_COLCLAMP, 1}, {GIF_A_D_REG_PRIM, 6}, {GIF_A_D_REG_RGBAQ, rgba | (0x3f800000ULL << 32)},
+        {GIF_A_D_REG_XYZ2, 0x12345678ULL << 32},
+        {GIF_A_D_REG_XYZ2, u64(width * 16) | (u64(height * 16) << 16) | (0x12345678ULL << 32)}});
+}
+void send(Subject& subject, const Packet& packet) { subject.send(3, packet); }
+void upload(Subject& subject, unsigned psm, unsigned x, unsigned y, unsigned width, unsigned height, std::span<const u8> input) {
+    send(subject, ad({{GIF_A_D_REG_BITBLTBUF, (2ULL << 48) | (u64(psm) << 56)},
+        {GIF_A_D_REG_TRXPOS, (u64(x) << 32) | (u64(y) << 48)},
+        {GIF_A_D_REG_TRXREG, u64(width) | (u64(height) << 32)}, {GIF_A_D_REG_TRXDIR, 0}}));
+    const auto count = (input.size() + 15) / 16; Packet image(count + 1);
+    image[0] = {u64(count) | (1ULL << 15) | (2ULL << 58), 0};
+    std::memcpy(image.data() + 1, input.data(), input.size()); send(subject, image);
+}
+std::vector<u32> cpu() {
+    std::vector<u32> result(128 * 160);
+    for (unsigned y = 0; y < 160; ++y) for (unsigned x = 0; x < 128; ++x)
+        result[y * 128 + x] = g_gs_renderer->m_mem.ReadPixel32(x, y, 0, 2);
+    return result;
+}
+std::vector<u32> seed(unsigned bp, unsigned kind, unsigned scale) {
+    auto* target = owner(bp); const unsigned side = 64 * scale;
+    if (target->m_texture->GetWidth() != int(side) || target->m_texture->GetHeight() != int(side))
+        throw std::runtime_error("Partial-growth initial allocation differs");
+    std::vector<u32> pixels(side * side);
+    for (unsigned y = 0; y < side; ++y) for (unsigned x = 0; x < side; ++x)
+        pixels[y * side + x] = ((192 + ((x * 3 + y * 5 + kind * 11) & 63)) << 24) |
+            ((x * 17 + y * 3 + kind * 43) & 255) | (((x * 7 + y * 29 + kind * 61) & 255) << 8) |
+            (((x * 31 + y * 11 + kind * 83) & 255) << 16);
+    if (!target->m_texture->Update(target->m_texture->GetRect(), pixels.data(), side * 4))
+        throw std::runtime_error("Partial-growth synthetic GPU upload failed");
+    target->m_rt_alpha_scale = false; target->m_alpha_min = 192; target->m_alpha_max = 255;
+    target->m_valid_rgb = target->m_valid_alpha_low = target->m_valid_alpha_high = true;
+    target->m_valid = GSVector4i(0, 0, 64, 64); target->m_dirty.clear(); target->UpdateDrawn(target->m_valid, true);
+    return pixels;
+}
+std::vector<u32> download(GSTexture* texture) {
+    auto buffer = g_gs_device->CreateDownloadTexture(texture->GetWidth(), texture->GetHeight(), texture->GetFormat());
+    if (!buffer) throw std::runtime_error("Partial-growth reference download allocation failed");
+    const auto rect = texture->GetRect(); buffer->CopyFromTexture(rect, texture, rect, 0, true); buffer->Flush();
+    std::vector<u32> result(std::size_t(texture->GetWidth()) * texture->GetHeight());
+    if (!buffer->ReadTexels(rect, result.data(), texture->GetWidth() * 4))
+        throw std::runtime_error("Partial-growth reference download failed");
+    return result;
+}
+void check(unsigned scale, unsigned format, bool complete, bool force_bilinear) {
+    GSConfig.InterlaceMode = GSInterlaceMode::Off; GSConfig.UserHacks_ReadTCOnClose = false;
+    GSConfig.UserHacks_BilinearHack = force_bilinear ? GSBilinearDirtyMode::ForceBilinear : GSBilinearDirtyMode::ForceNearest;
+    Subject subject(nullptr, scale);
+    GSPrivRegSet registers{}; registers.PMODE.EN1 = 1; registers.SMODE1.LC = 32; registers.SMODE1.SPML = 2;
+    registers.DISP[0].DISPFB.FBW = 2; registers.DISP[0].DISPLAY.DW = 63; registers.DISP[0].DISPLAY.DH = 63;
+    gswgpu::AotSession::Frame frame; frame.number = 1; frame.registers[0] = registers.PMODE.U64;
+    frame.registers[1] = registers.SMODE1.U64; frame.registers[7] = registers.DISP[0].DISPFB.U64;
+    frame.registers[8] = registers.DISP[0].DISPLAY.U64; subject.frame(frame);
+    std::vector<u32> initial(128 * 160);
+    for (unsigned y = 0; y < 160; ++y) for (unsigned x = 0; x < 128; ++x)
+        initial[y * 128 + x] = 0xa5000000u | ((x * 17 + y * 3) & 255) |
+            (((x * 7 + y * 29) & 255) << 8) | (((x * 31 + y * 11) & 255) << 16);
+    upload(subject, PSMCT32, 0, 0, 128, 160, {reinterpret_cast<const u8*>(initial.data()), initial.size() * 4});
+    g_texture_cache->GetTargetSize(0, 2, PSMCT32, 64, 64, true);
+    send(subject, sprite(0, 64, 64, 0xc0403020u, 0, false)); g_gs_renderer->Flush(GSState::SAVESTATE);
+    for (unsigned i = 0; i < 3; ++i) {
+        send(subject, sprite(0, 4, 4, 0xc0403020u + i, 0, false)); g_gs_renderer->Flush(GSState::SAVESTATE);
+    }
+    g_texture_cache->GetTargetSize(128, 2, PSMCT32, 64, 64, true);
+    send(subject, sprite(128, 64, 64, 0xc0206040u, 0, false)); g_gs_renderer->Flush(GSState::SAVESTATE);
+    g_texture_cache->GetTargetSize(8192, 2, PSMZ32, 64, 128, true);
+    send(subject, sprite(12288, 64, 128, 0x80808080u, 0xffffffffu, true)); g_gs_renderer->Flush(GSState::SAVESTATE);
+    // Test-input boundary: direct Update can use an early upload encoder.
+    // Finish prior original draws before installing the synthetic GPU planes.
+    gswgpu::metal::wait(); const auto upper = seed(0, 0, scale), lower = seed(128, 1, scale);
+    const auto before = gswgpu::target_state::capture();
+    equal("partial_growth_upper_literal_input", color(view(before, 0)), upper);
+    equal("partial_growth_lower_literal_input", color(view(before, 128)), lower);
+    auto base = upper; base.insert(base.end(), lower.begin(), lower.end());
+    const unsigned pw = 64 * scale, ph = 128 * scale, width = format ? 6 : 8, height = format ? 8 : 4;
+    const unsigned count = complete ? width * height : format ? 32 : 4;
+    const u32 mask = format == 0 ? 0xffffffffu : format == 1 ? 0x0f000000u : 0xf0000000u;
+    const unsigned psms[]{PSMCT32, PSMT4HL, PSMT4HH}; std::vector<u8> payload; std::vector<u32> written(count);
+    for (unsigned i = 0; i < count; ++i) {
+        if (!format) {
+            written[i] = 0x99e13752u + i * 0x00010203u;
+            for (unsigned c = 0; c < 4; ++c) payload.push_back(u8(written[i] >> (8 * c)));
+        } else {
+            const u8 nibble = u8((3 + i * 5) & 15); written[i] = u32(nibble) << (format == 1 ? 24 : 28);
+            if (i & 1) payload.back() |= nibble << 4; else payload.push_back(nibble);
+        }
+    }
+    auto expected_cpu = cpu(); unsigned stale_tail = 0, stale_complement = 0;
+    for (unsigned i = 0; i < width * height; ++i) {
+        const unsigned x = 20 + i % width, y = 60 + i / width;
+        const u32 gpu = base[std::size_t(y * scale + scale / 2) * pw + x * scale + scale / 2];
+        if (i >= count) stale_tail += (expected_cpu[y * 128 + x] & mask) != (gpu & mask);
+        if (format) stale_complement += (expected_cpu[y * 128 + x] & ~mask) != (gpu & ~mask);
+    }
+    require(complete || stale_tail, "partial_growth_unreceived_tail_is_stale");
+    require(!format || stale_complement, "partial_growth_GPU_complement_is_stale_in_CPU");
+    for (unsigned i = 0; i < count; ++i) {
+        auto& pixel = expected_cpu[(60 + i / width) * 128 + 20 + i % width]; pixel = (pixel & ~mask) | written[i];
+    }
+    upload(subject, psms[format], 20, 60, width, height, payload); g_gs_renderer->Flush(GSState::SAVESTATE);
+    equal("partial_growth_received_CPU_fields_and_exterior", cpu(), expected_cpu);
+    send(subject, sprite(0, 4, 128, 0x80705030u, 0x00ffffffu, true)); g_gs_renderer->Flush(GSState::SAVESTATE);
+    send(subject, ad({{GIF_A_D_REG_PRMODECONT, 1}, {GIF_A_D_REG_FRAME_1, (4096ULL >> 5) | (1ULL << 16)},
+        {GIF_A_D_REG_ZBUF_1, 1ULL << 32}, {GIF_A_D_REG_XYOFFSET_1, 0},
+        {GIF_A_D_REG_SCISSOR_1, (63ULL << 16) | (127ULL << 48)}, {GIF_A_D_REG_TEST_1, 0x30000},
+        {GIF_A_D_REG_COLCLAMP, 1}, {GIF_A_D_REG_TEX0_1, (2ULL << 14) | (6ULL << 26) | (7ULL << 30) | (1ULL << 34) | (1ULL << 35)},
+        {GIF_A_D_REG_TEX1_1, 1}, {GIF_A_D_REG_CLAMP_1, 5}, {GIF_A_D_REG_TEXFLUSH, 0},
+        {GIF_A_D_REG_PRIM, 6 | (1 << 4) | (1 << 8)}, {GIF_A_D_REG_RGBAQ, 0x80808080ULL | (0x3f800000ULL << 32)},
+        {GIF_A_D_REG_UV, 0}, {GIF_A_D_REG_XYZ2, 0},
+        {GIF_A_D_REG_UV, 1024ULL | (2048ULL << 16)}, {GIF_A_D_REG_XYZ2, 1024ULL | (2048ULL << 16)}}));
+    g_gs_renderer->Flush(GSState::SAVESTATE); const auto consumed = gswgpu::target_state::capture();
+    const auto& source = view(consumed, 0); const auto& destination = view(consumed, 4096);
+    require(source.width == 64 && source.height == 128 && source.dirty.empty(), "partial_growth_consumed_source_dimensions_and_pending");
+    require(!(source.flags & 64) && !(destination.flags & 64), "partial_growth_native_alpha_encoding");
+    std::vector<u32> native(64 * 128);
+    for (unsigned y = 0; y < 128; ++y) for (unsigned x = 0; x < 64; ++x)
+        native[y * 64 + x] = base[std::size_t(y * scale + scale / 2) * pw + x * scale + scale / 2];
+    for (unsigned y = 0; y < ph; ++y) for (unsigned x = 0; x < 4 * scale; ++x)
+        base[std::size_t(y) * pw + x] = (base[std::size_t(y) * pw + x] & 0xffffffu) | 0x80000000u;
+    for (unsigned y = 0; y < 128; ++y) for (unsigned x = 0; x < 4; ++x) native[y * 64 + x] = (native[y * 64 + x] & 0xffffffu) | 0x80000000u;
+    for (unsigned i = 0; i < count; ++i) {
+        auto& pixel = native[(60 + i / width) * 64 + 20 + i % width]; pixel = (pixel & ~mask) | written[i];
+    }
+    auto expected = base; const bool filtered = force_bilinear && scale > 1;
+    if (filtered) {
+        // Independent source and coverage; no emitted dirty/cache rectangle
+        // defines the reference. ForceBilinear interpolates the complete alpha
+        // byte for H4 in the original fallback; literal nibble conservation is
+        // a separate nearest-only contract, not an expectation for this mode.
+        std::unique_ptr<GSTexture> input(g_gs_device->CreateTexture(64, 128, 1, GSTexture::Format::Color));
+        std::unique_ptr<GSTexture> output(g_gs_device->CreateRenderTarget(pw, ph, GSTexture::Format::Color));
+        if (!input || !output || !input->Update(input->GetRect(), native.data(), 64 * 4) ||
+            !output->Update(output->GetRect(), base.data(), pw * 4)) throw std::runtime_error("Partial-growth copy reference upload failed");
+        std::array<GSDevice::MultiStretchRect, 2> copies{}; unsigned n = 0;
+        const auto add = [&](const GSVector4i& rect) {
+            auto& copy = copies[n++]; copy.src = input.get(); copy.src_rect = GSVector4(rect) / GSVector4(64.f, 128.f, 64.f, 128.f);
+            copy.dst_rect = GSVector4(rect) * GSVector4(float(scale)); copy.filter = Biln; copy.wmask = format ? 8 : 15;
+        };
+        if (count / width) add(GSVector4i(20, 60, 20 + width, 60 + count / width));
+        if (count % width) add(GSVector4i(20, 60 + count / width, 20 + count % width, 61 + count / width));
+        g_gs_device->DrawMultiStretchRects(copies.data(), n, output.get(), ShaderConvert::COPY); expected = download(output.get());
+    } else {
+        for (unsigned i = 0; i < count; ++i) for (unsigned sy = 0; sy < scale; ++sy) for (unsigned sx = 0; sx < scale; ++sx) {
+            auto& pixel = expected[std::size_t((60 + i / width) * scale + sy) * pw + (20 + i % width) * scale + sx]; pixel = (pixel & ~mask) | written[i];
+        }
+    }
+    equal("partial_growth_physical_source", color(source), expected);
+    equal("partial_growth_actual_texture_consumer", color(destination), expected);
+    send(subject, ad({{GIF_A_D_REG_BITBLTBUF, 2ULL << 16}, {GIF_A_D_REG_TRXPOS, 0},
+        {GIF_A_D_REG_TRXREG, 64ULL | (128ULL << 32)}, {GIF_A_D_REG_TRXDIR, 1}}));
+    std::vector<u32> fifo(64 * 128), expected_fifo(64 * 128);
+    subject.session.readFifo({reinterpret_cast<u8*>(fifo.data()), fifo.size() * 4});
+    for (unsigned y = 0; y < 128; ++y) for (unsigned x = 0; x < 64; ++x)
+        expected_fifo[y * 64 + x] = expected[std::size_t(y * scale + scale / 2) * pw + x * scale + scale / 2];
+    equal("partial_growth_FIFO_and_center_phase", fifo, expected_fifo);
+    std::printf("PARTIAL_GROWTH scale=%u psm=%u declared_pixels=%u delivered_pixels=%u filter=%s\n", scale, psms[format], width * height, count, filtered ? "Biln" : "Nearest");
+}
+}
+void partial_growth_checks() {
+    UI ui; const auto previous = GSConfig;
+    struct Restore { Pcsx2Config::GSOptions previous; ~Restore() { GSConfig = previous; } } restore{previous};
+    for (unsigned scale : {1u, 2u, 3u, 4u}) for (unsigned format = 0; format < 3; ++format)
+        for (bool complete : {false, true}) for (bool bilinear : {false, true})
+            partial_growth_fixture::check(scale, format, complete, bilinear);
+}

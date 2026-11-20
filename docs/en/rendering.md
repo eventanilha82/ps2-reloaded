@@ -141,9 +141,10 @@ native buffer growth. GS1/2/3 remain readable without inventing missing
 vertices; GS/wgpu keeps its earlier format.
 
 The transport comparison uses original GS after the same save boundary.
-The strict save-versus-uninterrupted comparison remains separate: it still
-fails in 54 own line-list cases. Both GoW replays preserve images/state/PCM
-at 2×; this does not close general fidelity or timing.
+The C57 strict save-versus-uninterrupted evaluation failed in 54 own
+line-list cases. C66 passes the strict native suite; the raw Metal reference
+upscaled RTA diagnostic retains 95,876 differences. Both GoW replays preserve
+images/state/PCM at 2×; this does not close general fidelity or timing.
 [Data, controls and limits](../evidence/gs-primitive-state.json).
 
 The `Freeze`-without-`Flush` control isolates this draw boundary but does not
@@ -255,8 +256,8 @@ corrected processes pass. Three ordinary production processes also pass.
 C62 changes index tracking; the test workload stays in the optional target.
 
 Both GoW 2× replays preserve ten images, the whole WAV, cycles and GS4 against
-C61. The previous strict gate still fails with its entire assertion sequence
-unchanged. The controlled race reproduces a historical failure fingerprint
+C61. The C62 evaluation retained the previous strict gate's failure sequence;
+C66 passes the strict native suite. The controlled race reproduces a historical failure fingerprint
 without proving its unique past cause. General fidelity, focus, physical
 audio and sustained FPS retain separate criteria.
 [C62 contract, data and limits](../evidence/gs-metal-initialization.json).
@@ -277,43 +278,54 @@ coverage or cache-alias authority.
 The recipe validates source and output SHA-256 in a derived tree. Rust includes
 that tree's hash in component identity; source changes select another build
 cache and preserve the previous component. The own IMAGE/HWREG regression
-needs no device and also runs in the actual component. Physical coverage,
-filtering and general Flush invariance retain separate gates.
+needs no device and also runs in the actual component. C66 extends physical
+coverage and checks native Flush; filtering and additional interactions
+retain separate criteria.
 [C61 contract, controls and limits](../evidence/gs-upload-history.json).
 
 ## Filtered uploads and VRAM coherence
 
-Point-readback phase and upload interpolation are related contracts. At an
-even scale, shifting a linear upload by half a physical texel recovers
-native values on return to the CPU but moves the interpolated field.
-Against the affine field drawn by the original GS, this candidate increases
-the maximum difference at 2×/4× and was not integrated.
+The cache distinguishes three domains: CPU pixels actually received,
+valid GPU content and the margin required by filtering. A declared transfer
+rectangle and block alignment locate data; they do not establish ownership
+of unwritten fields.
 
-Growing a target must preserve existing draws and populate new storage
-before GPU copies that take precedence. The filter's read margin requires
-current sources, including neighboring GPU targets. Allocating ahead to
-the scissor height does not satisfy this contract.
+C66 preserves GPU content as a target grows and prepares new bands before
+copies consume them. Pending CPU records survive that operation; margin
+readback protects their bits per pixel and format. Discard requires the
+current write to cover the valid area and every valid GPU field in the same
+layout. `FullRectDirty` remains a query with no discard side effects.
 
-In the original Metal backend, `Map()` already schedules the upload copy;
-`Unmap()` does not defer it. Any GPU synchronization needed by the source
-must happen before mapping the destination. Reading the GPU while filling
-the upload can execute an incomplete copy. Regional invalidation added to an
-upload must distinguish valid GPU content from the target's pending data.
+The original Metal device schedules an upload during `Map()`. Source and
+margin synchronization therefore precede mapping. An update scope prevents
+reentry into the same target; logical rectangles remain distinct from aligned
+staging. Original affine phase and shaders are preserved. Shifting a linear
+upload to match the point center would recover native values while moving
+the upscaled field; that alternative is not used.
 
-Physical coverage and memory ownership require separate controls. The private
-prototype rounds physical bounds outward and derives a native readback
-envelope while preserving geometry and shaders. The GPU margin must also
-respect CPU-dirty channels. The candidate line-bound calculation
-`floor(min/max) + [0,0,1,1]` loses pixels at negative subpixel positions and
-was rejected.
+Physical coverage uses conservative `floor(min)`/`ceil(max)` bounds clipped
+to the scissor. Lines have a separate native readback envelope; original GS
+geometry and its rectangle are not shifted. Strict Flush invariance passes
+the qualified native suite.
 
-Existing nearest filtering restores literal values in the finite controls,
-but changes upscaled texels compared with automatic filtering. Passing the
-VRAM round trip does not choose reconstruction quality. No default filter
-changed. Private 2× replays of both GoWs preserve captures, commands, PCM and
-the entire GS4 block against original references; they do not exercise FIFO
-returns. Partial transfers, aliases, DATE and feedback retain separate gates.
-[Current coherence and limits](../evidence/gs-native-coherence.json) ·
+For eligible nearest H4 uploads, the original masked shader writes the
+received nibble while retaining the GPU complement at each physical sample.
+With `ForceBilinear`, the original fallback interpolates the entire alpha
+byte; that mode has a separate Alpha8 reference and does not promise literal
+nibble conservation. The default filter is unchanged. Native readback and
+upscaled visual quality retain separate acceptance criteria.
+
+The own regression covers CT32/H4HL/H4HH, partial/full payload, growth from
+64 to 128 rows and 1×–4× scales. It compares CPU memory, physical source,
+the actual consuming sprite destination and FIFO. Nearest uses literal owner
+composition; filtered cases use a known source and original shaders, without
+deriving expected coverage from cache-emitted dirty rectangles.
+
+Both 2× GoW replays preserve sampled images, PCM, cycles and GS4 against C65;
+they exercise neither FIFO returns nor loading the newly created checkpoint.
+Additional formats, aliases, DATE, feedback, campaigns and windowed
+performance remain under validation.
+[C66 contract and limits](../evidence/gs-target-coherence.json) ·
 [Upload phase](../evidence/gs-preload-phase.json) ·
 [Flush boundary](../evidence/gs-freeze-boundary.json).
 

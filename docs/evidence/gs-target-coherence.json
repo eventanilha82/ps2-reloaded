@@ -1,0 +1,271 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "host": "macOS ARM64 / Apple M4",
+  "implementation": {
+    "id": "C66",
+    "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "source_units": [
+      {
+        "relative": "pcsx2/GS/Renderers/HW/GSRendererHW.cpp",
+        "patch_name": "patches/pcsx2-gs-rta-clear.toml",
+        "after_source_SHA256": "ba6ae13ae858a6a0d14de6144e20e702528b60fd97a9eed729f0c6a80bfe73d2",
+        "before_recipe_SHA256": "96c1d11e6687de5b1f042ad32e700d1034e1af89d11ee1d678e3550b010d90fd",
+        "after_recipe_SHA256": "6e161c01869d911da5d537622c8603572b0d050d3ef10226254bc67987ade24d",
+        "patch_edits": 5,
+        "same_source_as_candidate07": true
+      },
+      {
+        "relative": "pcsx2/GS/Renderers/HW/GSTextureCache.cpp",
+        "patch_name": "patches/pcsx2-gs-readback-center.toml",
+        "after_source_SHA256": "01ab5678dc99bb1d883af478d96e90826954043c9832eac75f6906b827d5f1c7",
+        "before_recipe_SHA256": "1fc23bae5c75498fb553a93ff4475a7e46e4ba89f80d5d4c9153081104e08669",
+        "after_recipe_SHA256": "7bbd4c6430a7f055d5283dc6755a0a8b2463cf773ca3e200b9fd5d7f5e6afa08",
+        "patch_edits": 32,
+        "same_source_as_candidate07": true
+      },
+      {
+        "relative": "pcsx2/GS/Renderers/HW/GSTextureCache.h",
+        "patch_name": "patches/pcsx2-gs-target-history.toml",
+        "after_source_SHA256": "d4e982b17dea14547995158e75305efea85d304e511b67035045e39772e5bf8c",
+        "before_recipe_SHA256": "f9f1288381fa2cc4d4fc6c60322990a3cfc09e9b25658c4c6dbaa0f502e9a928",
+        "after_recipe_SHA256": "dd8304bd03c398bbed29db8222d919be282828ada3d0b047a84474656fdb7770",
+        "patch_edits": 4,
+        "same_source_as_candidate07": true
+      }
+    ],
+    "helper": "native/gs_wgpu/tests/partial_growth.inc",
+    "helper_SHA256": "acc3a1e74ee3f7a353d4a26569b4953091fe22e17fba8e4f4f08417241f1e979",
+    "vendor_CPP_identical_to_qualified_candidate07": true,
+    "original_shaders_geometry_swizzlers_preserved": true,
+    "C65_Metal_clear_preserved": true,
+    "default_backend_or_filter_changed": false,
+    "snapshot_version_changed": false
+  },
+  "public_regression": {
+    "scenarios": 48,
+    "scales": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "formats": [
+      "CT32",
+      "H4HL",
+      "H4HH"
+    ],
+    "payload": "CT32: declared 8x4, received 4 or 32 pixels. H4: declared 6x8, received 32 or 48 pixels. Target growth from 64 to 128 rows with a distinct GPU donor.",
+    "oracles": "Full literal seeds, exact CPU payload/exterior, physical source and consumer, FIFO centers. Nearest composes per-physical field bits; explicit filtering uses a known source/coverage and original shaders. H4 forced filtering interpolates Alpha8 and has no literal-nibble preservation claim.",
+    "summaries": {
+      "C65": {
+        "cases": 480,
+        "checks": 10223808,
+        "failures": 20436,
+        "host_errors": 0
+      },
+      "candidate07": {
+        "cases": 480,
+        "checks": 10223808,
+        "failures": 0,
+        "host_errors": 0
+      }
+    },
+    "focused_flag": "--partial-growth-only"
+  },
+  "coherent_native_gates": {
+    "native": {
+      "cases": 15129,
+      "checks": 1374722057,
+      "failures": 0,
+      "host_errors": 0,
+      "candidate07_summary": {
+        "cases": 14649,
+        "checks": 1364498249,
+        "failures": 0,
+        "host_errors": 0
+      }
+    },
+    "strict-native": {
+      "cases": 16047,
+      "checks": 1378482185,
+      "failures": 0,
+      "host_errors": 0,
+      "candidate07_summary": {
+        "cases": 15567,
+        "checks": 1368258377,
+        "failures": 0,
+        "host_errors": 0
+      }
+    },
+    "strict-extended": {
+      "cases": 16303,
+      "checks": 1379006601,
+      "failures": 95876,
+      "host_errors": 0,
+      "candidate07_summary": {
+        "cases": 15823,
+        "checks": 1368782793,
+        "failures": 95876,
+        "host_errors": 0
+      },
+      "history_groups": [
+        {
+          "backend": "session",
+          "scale": 1,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 1,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "session",
+          "scale": 2,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 2,
+          "cases": 32,
+          "errors": 53780
+        },
+        {
+          "backend": "session",
+          "scale": 4,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 4,
+          "cases": 32,
+          "errors": 42096
+        }
+      ],
+      "additional_GS4_cases": 96,
+      "additional_GS4_errors": 0,
+      "GS4_executions": 192,
+      "GS4_distinct_configurations": 96,
+      "raw_reference_failures_retained": true
+    }
+  },
+  "C65_strict_Flush_failures": 80388,
+  "C66_strict_Flush_failures": 0,
+  "extended_RTA_diagnostic": {
+    "failures_retained": 95876,
+    "whole_prior_failure_sequence_equal_candidate07": true,
+    "GS4_executions": 192,
+    "GS4_additional_errors": 0,
+    "raw_Metal_2x": 53780,
+    "raw_Metal_4x": 42096,
+    "waived_or_normalized": false
+  },
+  "game_replays_against_C65": {
+    "gow1": {
+      "frames": 3001,
+      "internal_scale": 2,
+      "sampled_images_equal": 10,
+      "whole_WAV_equal": true,
+      "EE_cycles": 14765265362,
+      "ordered_GS_digest_equal": true,
+      "GS4_tail_equal": true,
+      "raw_snapshot_different_bytes": 10,
+      "raw_snapshot_length_delta": 0,
+      "whole_raw_snapshot_equal": false,
+      "card_unchanged": true,
+      "snapshot_frame": 3000,
+      "stop_frame": 3001,
+      "stop_reason": "frame limit reached",
+      "game_checkpoint_load_exercised": false,
+      "FIFO_return_exercised": false
+    },
+    "gow2": {
+      "frames": 3001,
+      "internal_scale": 2,
+      "sampled_images_equal": 10,
+      "whole_WAV_equal": true,
+      "EE_cycles": 14765265361,
+      "ordered_GS_digest_equal": true,
+      "GS4_tail_equal": true,
+      "raw_snapshot_different_bytes": 12,
+      "raw_snapshot_length_delta": 0,
+      "whole_raw_snapshot_equal": false,
+      "card_unchanged": true,
+      "snapshot_frame": 3000,
+      "stop_frame": 3001,
+      "stop_reason": "frame limit reached",
+      "game_checkpoint_load_exercised": false,
+      "FIFO_return_exercised": false
+    }
+  },
+  "supplementary_controls": {
+    "intended_seed_round01": "NO_GO: all 84 cases failed literal upper-seed qualification; old raw outputs preserved, no renderer fix inferred.",
+    "qualified_round02": {
+      "observations": 84,
+      "literal_seed_owners_checked": 168,
+      "observer_pairs": 12,
+      "observer_whole_fields": 156,
+      "consumer_equals_observed_source_in_all_cases": true,
+      "H4_forced_literal_diagnostic_physical_errors_retained": 3142,
+      "H4_forced_literal_diagnostic_FIFO_errors_retained": 317
+    },
+    "H4_original_filtered_reference": {
+      "configurations": 8,
+      "candidate07_errors": 0,
+      "observer_pairs_available_at_2x": 4,
+      "observer_errors": 0,
+      "C65_physical_errors": 3088,
+      "C65_FIFO_errors": 313,
+      "scope": "Original public C65 Alpha8 COPY/Biln device reference; not PS2 hardware equivalence or literal bit preservation under forced filtering."
+    }
+  },
+  "measured_Thread_padding": {
+    "kernel_object_SHA256": "e606baadbd27bd52c03b54f041f16d129bf3aa5cad4a9048ddfe3d1f4c7e2a0d",
+    "Thread_bytes": 768,
+    "padding_intervals_half_open": [
+      [
+        60,
+        64
+      ],
+      [
+        72,
+        80
+      ]
+    ],
+    "all_raw_different_offsets_inside_measured_padding": true,
+    "snapshots_normalized_or_rewritten": false
+  },
+  "cache_provenance": {
+    "mutable_component_cache_refreshed_in_place": true,
+    "prior_component_origin_SHA256": "5de50712cc910cc1326a41db749b8bf2a09ff0a4ac1d47d0541785ec34df5d3b",
+    "current_component_origin_SHA256": "949114da75bf1f24c0b544c031258039f4897b61dd202ae2df695b99932e49ae",
+    "prior_component_receipt_and_archives_preserved": false,
+    "prior_runners_counterfactual_executables_and_measurements_preserved": true,
+    "published_C65_component_preserved": true,
+    "current_component_origin_and_compile_database_archived": true,
+    "current_integrated_gates_do_not_rely_on_old_mutable_cache": true
+  },
+  "private_receipts": {
+    ".work/m6-readback-roi/2026-11-19/c66-coherence-source-01/result.json": "24262bf7e86803b8e9ae36a8d157f0403b209966f15b4c70490d8fd9986c4878",
+    ".work/m6-readback-roi/2026-11-19/c66-partial-growth-regression-01/result.json": "d1c1592439d1799cfc08ffd279a7fae7b2a5236c4679b02143b3588eff8c60bb",
+    ".work/m6-readback-roi/2026-11-19/c66-coherence-builder-01/result.json": "ed7d927e092e8f11cea556ac9d6b71c6d56c4cf050aaae54773167d5f797bf9e",
+    ".work/m6-readback-roi/2026-11-19/c66-coherence-runtime-01/result.json": "2b49b50135e6bd9c11f2bec01afd8b989383b01daeba17d7ef1846abeb4cd9fe",
+    ".work/m6-readback-roi/2026-11-19/c66-coherence-runtime-01/cache-provenance-note.json": "cd08a3826bdb9bb16acde18ef92b10888a9e9d3ee0cb5c8e2c1ead5cac8fd38a",
+    ".work/m6-readback-roi/2026-11-19/native-partial-growth-analysis-01/seed-screen.json": "ef9060898eff5f490645095bd2688a274818d697455464c0ddc62f33bd670af6",
+    ".work/m6-readback-roi/2026-11-19/native-partial-growth-analysis-02/analysis.json": "5742e8cb721b4cec04202d794a0fc1a169c9f8facfdc903ec65fbb0f18b2c997",
+    ".work/m6-readback-roi/2026-11-19/native-partial-growth-filter-oracle-01/result.json": "1c79ca69b35b6320a07f1575117e2b104ef60aaf8528b87d76067cd7e64eb796"
+  },
+  "limits": [
+    "Finite own GS contracts and two sampled game replays, not general PS2 or all-format fidelity.",
+    "Odd-row packed input, native16/depth/reinterpreted aliases and additional DATE/feedback/interlacing interactions require separate qualification.",
+    "H4 forced filtering matches the original full-alpha shader policy; literal nibble differences remain retained as a distinct diagnostic.",
+    "Whole game snapshots remain unequal; every differing byte maps to independently measured current Thread padding. No bytes or clocks were normalized.",
+    "No campaign, new real checkpoint load, physical controller, focused FPS, physical audio/AV sync, window-transition, default adoption or cross-platform acceptance.",
+    "M5, M6 and M7 remain incomplete."
+  ]
+}

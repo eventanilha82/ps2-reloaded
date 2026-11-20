@@ -1,10 +1,191 @@
-# C43: optimized clears must encode integer alpha like TFX A / 128 in UNORM8.
-# Applied to one private translation unit; the pinned source tree stays intact.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Native RTA clear quantization and conservative physical work coverage.
+# Preserve original geometry; prepare growing targets before their consumers.
 [[files]]
 path = "pcsx2/GS/Renderers/HW/GSRendererHW.cpp"
 before_sha256 = "d897b940c87d92035b1c70dc7e2fdbde27c583d014d8f0ce265986c8f72169a6"
-after_sha256 = "5d43377681bd45f105c867f50f7648c77e0c3720919f1b5f6e119285da5baeef"
+after_sha256 = "ba6ae13ae858a6a0d14de6144e20e702528b60fd97a9eed729f0c6a80bfe73d2"
 
 [[files.edits]]
-before = "const u32 new_alpha = std::min((c >> 24) * 2U, 255U);"
-after = "const u32 new_alpha = ((c >> 24) * 255U + 64U) / 128U;"
+before = '''
+#include "common/BitUtils.h"
+#include "common/StringUtil.h"
+#include <bit>
+
+using PS_ATST  = GSShader::PS_ATST;
+using PS_AFAIL = GSShader::PS_AFAIL;
+'''
+after = '''
+#include "common/BitUtils.h"
+#include "common/StringUtil.h"
+#include <bit>
+#include <stdexcept>
+
+using PS_ATST  = GSShader::PS_ATST;
+using PS_AFAIL = GSShader::PS_AFAIL;
+'''
+
+[[files.edits]]
+before = '''
+{
+	const GSVector4 offset = IsCoverageAlphaSupported() ? GSVector4(-2.0f, 2.0f) : GSVector4(-1.0f, 1.0f); // Round value
+	const GSVector4 box = m_vt.m_min.p.upld(m_vt.m_max.p) + offset.xxyy();
+	return GSVector4i(box * GSVector4(rtscale)).rintersect(GSVector4i(0, 0, rtsize.x, rtsize.y));
+}
+
+GSVector4i GSRendererHW::ComputeBoundingBoxTex(const GSVector2i& texsize, const GSVector4i& coverage, const GSVector4i& region, float texscale)
+'''
+after = '''
+{
+	const GSVector4 offset = IsCoverageAlphaSupported() ? GSVector4(-2.0f, 2.0f) : GSVector4(-1.0f, 1.0f); // Round value
+	const GSVector4 box = m_vt.m_min.p.upld(m_vt.m_max.p) + offset.xxyy();
+	// Conservative integer coverage includes every physical texel touched by
+	// the floating rectangle. Truncating its fractional upper edge can make a
+	// nonempty native line envelope empty at the scissor boundary.
+	const GSVector4 physical = box * GSVector4(rtscale);
+	GSVector4i bounds(physical.floor());
+	const GSVector4i upper(physical.ceil());
+	bounds.z = upper.z;
+	bounds.w = upper.w;
+	return bounds.rintersect(GSVector4i(0, 0, rtsize.x, rtsize.y));
+}
+
+GSVector4i GSRendererHW::ComputeBoundingBoxTex(const GSVector2i& texsize, const GSVector4i& coverage, const GSVector4i& region, float texscale)
+'''
+
+[[files.edits]]
+before = '''
+			if (rt->GetUnscaledWidth() != new_w || rt->GetUnscaledHeight() != new_h)
+				GL_INS("HW: Resize RT from %dx%d to %dx%d", rt->GetUnscaledWidth(), rt->GetUnscaledHeight(), new_w, new_h);
+
+			// May not be needed/could cause problems with garbage loaded from GS memory
+			/*if (preserve_rt_color)
+			{
+				RGBAMask mask;
+				mask._u32 = 0xF;
+
+				if (new_w > rt->m_unscaled_size.x)
+				{
+					GSVector4i width_dirty_rect = GSVector4i(rt->m_unscaled_size.x, 0, new_w, new_h);
+					g_texture_cache->AddDirtyRectTarget(rt, width_dirty_rect, rt->m_TEX0.PSM, rt->m_TEX0.TBW, mask);
+				}
+
+				if (new_h > rt->m_unscaled_size.y)
+				{
+					GSVector4i height_dirty_rect = GSVector4i(0, rt->m_unscaled_size.y, new_w, new_h);
+					g_texture_cache->AddDirtyRectTarget(rt, height_dirty_rect, rt->m_TEX0.PSM, rt->m_TEX0.TBW, mask);
+				}
+			}*/
+
+			if ((new_w > rt->m_unscaled_size.x || new_h > rt->m_unscaled_size.y) && GSConfig.UserHacks_TextureInsideRt >= GSTextureInRtMode::InsideTargets)
+				merge_targets = true;
+
+			rt->ResizeTexture(new_w, new_h);
+
+			if (!m_texture_shuffle && !m_channel_shuffle)
+			{
+'''
+after = '''
+			if (rt->GetUnscaledWidth() != new_w || rt->GetUnscaledHeight() != new_h)
+				GL_INS("HW: Resize RT from %dx%d to %dx%d", rt->GetUnscaledWidth(), rt->GetUnscaledHeight(), new_w, new_h);
+
+			const GSVector2i prior_size = rt->m_unscaled_size;
+
+			if ((new_w > rt->m_unscaled_size.x || new_h > rt->m_unscaled_size.y) && GSConfig.UserHacks_TextureInsideRt >= GSTextureInRtMode::InsideTargets)
+				merge_targets = true;
+
+			rt->ResizeTexture(new_w, new_h);
+			if (preserve_rt_color && (new_w > prior_size.x || new_h > prior_size.y))
+			{
+				// The upload consumes only the new bands. Protect pending CPU bits
+				// during its self-read; replay them after the following target copies.
+				GSDirtyRectList pending;
+				pending.swap(rt->m_dirty);
+				try
+				{
+					RGBAMask mask;
+					mask._u32 = GSUtil::GetChannelMask(rt->m_TEX0.PSM);
+					const bool filtered = GSLocalMemory::m_psm[rt->m_TEX0.PSM].trbpp >= 16;
+					if (new_w > prior_size.x)
+						g_texture_cache->AddDirtyRectTarget(rt, GSVector4i(prior_size.x, 0, new_w, new_h), rt->m_TEX0.PSM, rt->m_TEX0.TBW, mask, filtered);
+					if (new_h > prior_size.y)
+						g_texture_cache->AddDirtyRectTarget(rt, GSVector4i(0, prior_size.y, prior_size.x, new_h), rt->m_TEX0.PSM, rt->m_TEX0.TBW, mask, filtered);
+					const u32 alpha = m_cached_ctx.FRAME.FBMSK >> 24;
+					const u32 alpha_mask = GSLocalMemory::m_psm[m_cached_ctx.FRAME.PSM].fmsk >> 24;
+					rt->Update(m_texture_shuffle || (alpha != 0 && (alpha & alpha_mask) != alpha_mask) ||
+						(!alpha && (GetAlphaMinMax().max | (m_context->FBA.FBA << 7)) > 128), &pending);
+					if (!rt->m_dirty.empty())
+						throw std::runtime_error("GS growth preload incomplete");
+				}
+				catch (...)
+				{
+					rt->m_dirty.swap(pending);
+					throw;
+				}
+				rt->m_dirty.swap(pending);
+			}
+
+
+			if (!m_texture_shuffle && !m_channel_shuffle)
+			{
+'''
+
+[[files.edits]]
+before = '''
+	}
+
+	if (!m_channel_shuffle_width)
+		g_gs_device->RenderHW(m_conf);
+	else
+		m_last_rt = rt;
+
+'''
+after = '''
+	}
+
+	if (!m_channel_shuffle_width)
+	{
+		const GSVector4i submitted_area = m_conf.drawarea;
+		g_gs_device->RenderHW(m_conf);
+		// Preserve physical coverage in the native cache. The original m_r, vertices and shaders stay
+		// intact. ComputeBoundingBoxRT now rounds conservatively; that also
+		// affects DATE scissors and auxiliary operations, beyond this cache
+		// envelope extension. Those paths require separate qualification.
+		if (rt && m_vt.m_primclass == GS_LINE_CLASS && m_conf.rt == rt->m_texture &&
+			m_conf.colormask.wrgba && rtscale >= 1.0f && std::floor(rtscale) == rtscale)
+		{
+			const float sample_phase = std::floor(rtscale * 0.5f);
+			const GSVector4i native_area = GSVector4i(((GSVector4(submitted_area) - GSVector4(sample_phase)) /
+				GSVector4(rtscale)).ceil()).rintersect(rt->GetUnscaledRect());
+			if (!native_area.rempty())
+			{
+				rt->UpdateValidity(native_area, true);
+				rt->UpdateDrawn(native_area, true);
+			}
+
+		}
+	}
+	else
+		m_last_rt = rt;
+
+'''
+
+[[files.edits]]
+before = '''
+			{
+				if (alpha_one_or_less)
+				{
+					const u32 new_alpha = std::min((c >> 24) * 2U, 255U);
+					clear_c = (clear_c & 0xFFFFFF) | (new_alpha << 24);
+					rt->m_rt_alpha_scale = true;
+				}
+'''
+after = '''
+			{
+				if (alpha_one_or_less)
+				{
+					const u32 new_alpha = ((c >> 24) * 255U + 64U) / 128U;
+					clear_c = (clear_c & 0xFFFFFF) | (new_alpha << 24);
+					rt->m_rt_alpha_scale = true;
+				}
+'''

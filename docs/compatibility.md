@@ -94,8 +94,9 @@ timing independente, escuta, janela ou FPS sustentado.
 
 C57 conserva também os vértices/cursores pendentes no GS4 e repete os
 61 frames pós-load, estado e PCM dos dois jogos em 2×. O transporte passa;
-o teste estrito de invariância de Flush mantém 54 casos próprios reprovados.
-Fidelidade geral segue aberta. [Escopo C57](evidence/gs-primitive-state.json).
+o transporte é complementado pela coerência C66: o conjunto estrito de
+invariância de Flush passa. Fidelidade geral segue aberta.
+[C66](evidence/gs-target-coherence.json). [Escopo C57](evidence/gs-primitive-state.json).
 
 O pacote C60/GS4 atualiza o runtime reutilizando AOT dos dois jogos e
 preservando cards/artefatos anteriores. No mesmo runner C60, as retomadas

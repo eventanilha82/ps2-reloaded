@@ -263,11 +263,10 @@ plataformas mantêm aceite separado.
 [Estado e limites](rendering.md#estado-físico-dos-targets-gsmetal).
 
 O componente prepara uma árvore ativa completa, identificada pelas receitas,
-com seis adaptações: clear RTA em `GSRendererHW.cpp`, transporte do histórico
-em `GSTextureCache.h`, acesso aos vértices/cursores em `GSState.h`, centro de
-readback em `GSTextureCache.cpp`, chave de uploads em `GSState.cpp` e
-rastreamento dos índices Metal em `GSDeviceMTL.mm`. Os demais arquivos
-conservam seus hashes.
+com seis arquivos adaptados: cobertura/crescimento e clear RTA no renderer,
+histórico e proteção de campos no cache, vértices/cursores em `GSState.h`,
+histórico de uploads em `GSState.cpp` e inicialização/clear no device Metal. Os demais arquivos conservam
+seus hashes.
 Fontes, includes relativos, PCH e consumidores usam a mesma árvore; isso evita
 compilar declarações diferentes da mesma classe. O inventário completo é
 conferido antes/depois do build. Header alterado, arquivo extra ou link causam
@@ -277,11 +276,15 @@ O argumento interno `--upload-spans-only` verifica a entrega parcial de
 pixels: ledger lógico de 13 formatos e imagem RGBA física CT32 em 1×–4×.
 O argumento interno `--dirty-union-only` verifica a coalescência exata
 de registros sujos contra um oracle escalar, sem CPU guest ou janela.
+O argumento `--partial-growth-only` verifica CT32/H4 parcial/completo,
+conteúdo GPU conhecido e crescimento em 1×–4×: CPU, fonte física, consumidor
+e FIFO. Emite contadores sem gravar uma matriz de capturas. As expectativas
+nearest por bit e filtradas pelo shader original são explícitas.
 Na fixture Metal, `--strict-flush-invariance` compara salvar com executar
-sem salvar; retorna não zero nas diferenças do núcleo original, mesmo quando
-o transporte GS4 passa. A fixture aceita `--strict-upscaled-rta-history`
-para expor as falhas conhecidas
-do histórico ampliado. [Mecanismo e limites](rendering.md#alfa-dos-clears-rta-no-gs-experimental).
+sem salvar; C66 passa no conjunto qualificado. O transporte GS4 e a
+coerência do cache são verificados separadamente. O diagnóstico
+`--strict-upscaled-rta-history` continua reprovado, com 95.876 diferenças
+no histórico RTA ampliado da referência Metal bruta. [Mecanismo e limites](rendering.md#alfa-dos-clears-rta-no-gs-experimental).
 
 ## Pacote e bootstrap
 

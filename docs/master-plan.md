@@ -156,6 +156,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
 
 ### M6 — GPU, desempenho e qualidade
 
+- [x] Coerência GS/Metal C66: cobertura conservadora, margens sincronizadas
+  antes de Map, campos CPU/GPU preservados e descarte por escrita atual.
+  Regressão de payload/crescimento em 1×–4×, Flush estrito e replays 2× dos
+  GoWs conferidos; demais formatos/interações mantêm aceite próprio.
+  [Contrato e limites](evidence/gs-target-coherence.json).
+
 - [x] Build Rust/CMake do GS/Metal com AOT coerente dos dois jogos e teardown
   no owner; componente em 1×/2×/4× e loads reais em 2×.
   [Build](evidence/gs-metal-build.json) · [C48](evidence/video-timing.json).
@@ -168,7 +174,8 @@ a homologação parcial e a campanha completa como critérios explícitos.
   origem, cache e estado verificados; preservar os runners anteriores até o aceite.
 - [x] Histórico EE→GS separa destinos por DBP/DBW/DPSM no GS opt-in.
   Regressão IMAGE/HWREG com 94 checks e replays 2× dos dois jogos conferidos;
-  cobertura física e o gate estrito de Flush continuam abertos.
+  cobertura física ampliada mantém aceite próprio; C66 confere o gate
+  estrito de Flush no conjunto qualificado.
   [C61](evidence/gs-upload-history.json).
 - [x] Ordenar a inicialização dos índices Metal com o primeiro consumidor GPU.
   Regressão de cópia indexada com reversão, três controles de produção e
@@ -191,8 +198,8 @@ a homologação parcial e a campanha completa como critérios explícitos.
   ampliando programas próprios para cenas reais.
 - [ ] Ampliar fidelidade de cenas/efeitos, feedback, alpha/PCRTC e reconstrução
   de estado. C56/C57 cobrem os intervalos 2× medidos e o transporte de
-  primitivas pendentes. Invariância de Flush, entrelaçamento e cenas
-  prolongadas continuam abertos.
+  primitivas pendentes. C66 confere invariância de Flush no conjunto próprio;
+  entrelaçamento e cenas prolongadas continuam abertos.
   [Targets](evidence/gs-metal-target-state.json) · [Primitivas](evidence/gs-primitive-state.json).
 - [x] Isolar a perda de histórico de cor em 2×: contrafactual privado recupera
   o primeiro frame dos dois jogos e 96 históricos próprios em 1×/2×/4×;
@@ -206,16 +213,15 @@ a homologação parcial e a campanha completa como critérios explícitos.
   [C56](evidence/gs-metal-target-state.json).
 - [x] Transportar vértices/cursores pendentes no GS4 e manter leitura GS1/2/3.
   918 casos próprios, crescimento de buffers e replays dos dois GoWs em 2×
-  conferidos. O gate de invariância de Flush permanece reprovado no núcleo
-  original; não há aceite geral de fidelidade. O controle sem Flush não
-  transporta lotes pendentes nem altera esse gate. [C57](evidence/gs-primitive-state.json) ·
+  conferidos. C66 complementa o transporte com coerência de cache e passa
+  no conjunto estrito de Flush; fidelidade geral mantém aceite próprio. [C57](evidence/gs-primitive-state.json) ·
   [Diagnóstico](evidence/gs-freeze-boundary.json).
 - [x] Expor o tempo de comandos do GS/Metal pela API original, sem novas
   esperas GPU; controles próprios 1×/2×/4× e replays dos dois jogos preservados.
   [Métrica e limites](evidence/gs-metal-timing.json).
 - [x] Estabilizar a fase do readback pontual RGBA32/Z32: 576 comparações
   próprias em 1×–8× e replays dos dois jogos em 2×. Outros formatos e
-  invariância geral de Flush continuam abertos. [C58](evidence/gs-readback-center.json).
+  interações ampliadas continuam em validação; Flush estrito é conferido em C66. [C58](evidence/gs-readback-center.json).
   Deslocar o upload filtrado recupera valores, mas piora o registro físico;
   a candidata não foi adotada. [Diagnóstico](evidence/gs-preload-phase.json).
 - [ ] Medir CPU/GPU/VU e frame times no caminho final em 1×/2×/3×/4× e saída

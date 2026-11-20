@@ -126,10 +126,10 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCS
 `PCSX2_ARCHIVE` é o arquivo de fontes do PCSX2 identificado em `pins.toml`.
 O preparo confere os 2.934 arquivos contra a árvore fixada, sem aplicar
 alterações nessa árvore. Uma árvore ativa completa conserva os mesmos arquivos,
-com seis adaptações por hash de preimage/resultado: clear RTA C43 em
-`GSRendererHW.cpp`, histórico C44 em `GSTextureCache.h`, transporte de
-vértices C57 em `GSState.h`, centros de readback C58 em `GSTextureCache.cpp`,
-chave de uploads C61 em `GSState.cpp` e índices Metal C62 em `GSDeviceMTL.mm`.
+com seis arquivos adaptados por hash de preimage/resultado: renderer
+(cobertura, crescimento e RTA), cache (histórico/proteção de campos),
+`GSState.h` (vértices), `GSState.cpp` (uploads) e device Metal
+(inicialização e clear). As receitas C66 preservam os shaders e a geometria.
 Fontes, includes relativos, PCH e consumidores usam essa árvore, cujo inventário
 é conferido antes/depois do build. Conteúdo alterado, extra ou com links é
 recusado; receipts registram `active_source_overrides = 6` e o hash da árvore.
@@ -242,6 +242,12 @@ A falha C35/C36 pertence ao artefato arquivado com divisores inteiros; C65
 aplica divisores float ao device reutilizado. O componente GS/wgpu precisa
 de uma nova execução para qualificar seu resultado com essa fonte.
 [C65: contrato e limites](../../docs/evidence/gs-metal-colorclip-clear.json).
+
+O GS/Metal nativo inclui a coerência C66 e o gate `--partial-growth-only`:
+48 cenários de uploads CT32/H4 e crescimento em 1×–4×. O teste estrito de
+Flush passa no conjunto nativo; o diagnóstico RTA legado continua separado.
+Isso não qualifica a execução GS/wgpu ou FPS/áudio com janela.
+[Contrato C66](../../docs/evidence/gs-target-coherence.json).
 
 Samplers usam um cache de até 64 combinações normalizadas pelos defaults da
 API fixada. Snapshots temporários RT/DS reutilizam o pool original do GS;

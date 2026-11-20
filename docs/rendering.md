@@ -146,9 +146,11 @@ o crescimento nativo dos buffers. GS1/2/3 continuam legíveis sem inventar
 vértices ausentes; GS/wgpu conserva seu formato anterior.
 
 A comparação de transporte usa o GS original após a mesma fronteira de save.
-A comparação estrita entre salvar e executar sem salvar é separada: continua
-reprovada em 54 casos próprios de listas de linhas. Os replays dos dois GoWs
-preservam imagens/estado/PCM em 2×; isso não fecha fidelidade geral ou timing.
+Na avaliação C57, a comparação estrita entre salvar e executar sem salvar
+falhou em 54 casos próprios de listas de linhas. C66 passa no conjunto estrito
+nativo; o diagnóstico RTA ampliado da referência Metal bruta conserva
+95.876 diferenças. Os replays dos dois GoWs preservam imagens/estado/PCM em
+2×; isso não fecha fidelidade geral ou timing.
 [Dados, controles e limites](evidence/gs-primitive-state.json).
 
 O controle de `Freeze` sem `Flush` isola essa fronteira de desenho, mas não
@@ -262,8 +264,8 @@ corrigidas passam. Três processos de produção sem essa carga também passam.
 C62 altera o rastreamento dos índices; a carga de teste fica no alvo opcional.
 
 Replays 2× dos dois GoWs preservam dez imagens, o WAV inteiro, ciclos e GS4
-frente ao C61. O gate estrito anterior continua reprovado, com a mesma
-sequência de verificações. A disputa controlada reproduz a assinatura de
+frente ao C61. Na avaliação C62, o gate estrito anterior manteve a mesma sequência de falhas;
+C66 passa no conjunto estrito nativo. A disputa controlada reproduz a assinatura de
 uma falha histórica, sem provar sua causa única. Fidelidade geral, foco,
 áudio físico e FPS sustentado mantêm critérios próprios.
 [Contrato, dados e limites C62](evidence/gs-metal-initialization.json).
@@ -285,42 +287,54 @@ A receita valida fonte e resultado por SHA-256, numa árvore derivada. Rust
 inclui o hash dessa árvore na identidade do componente; a mudança de fonte
 seleciona outro cache de build e preserva o componente anterior. A regressão
 própria usa IMAGE/HWREG, sem device, e também roda no componente real.
-Cobertura física, filtragem e invariância geral de Flush mantêm gates próprios.
+C66 amplia a cobertura física e confere Flush no conjunto nativo; filtragem
+e interações adicionais mantêm critérios próprios.
 [Contrato, controles e limites C61](evidence/gs-upload-history.json).
 
 ## Upload filtrado e coerência da VRAM
 
-A fase da leitura pontual e a interpolação de um upload são contratos
-relacionados. Em escala par, deslocar o upload linear em meio texel físico
-recupera valores nativos na volta à CPU, mas move o campo interpolado.
-No campo afim desenhado pelo GS original, essa candidata aumenta a diferença
-máxima em 2×/4× e não foi integrada.
+O cache distingue três domínios: pixels CPU efetivamente recebidos,
+conteúdo GPU válido e margem necessária ao filtro. O retângulo declarado
+de uma transferência e o alinhamento dos blocos ajudam a localizar dados;
+não concedem autoridade sobre campos ainda não escritos.
 
-O crescimento de um target precisa preservar os dados já desenhados e
-preencher a área nova antes das cópias GPU que tenham prioridade. A margem
-de leitura usada pelo filtro exige fontes atuais, inclusive de targets
-vizinhos. Antecipar a alocação pelo scissor não resolve esse contrato.
+C66 conserva o conteúdo GPU durante o crescimento do target e prepara as
+faixas novas antes das cópias que as consomem. Registros CPU pendentes
+acompanham essa operação; uma leitura de margem preserva seus bits por
+pixel e formato. O descarte exige que a escrita atual cubra a área e todos
+os campos GPU válidos no mesmo layout. `FullRectDirty` continua uma consulta,
+sem efeito de descarte.
 
-No Metal original, `Map()` já agenda a cópia do upload; `Unmap()` não a
-posterga. Uma sincronização GPU necessária à fonte deve acontecer antes
-de mapear o destino. Ler a GPU no meio do preenchimento pode executar a
-cópia ainda incompleta. A invalidação regional adicionada ao upload precisa
-distinguir o conteúdo GPU válido dos dados ainda pendentes do próprio target.
+No device Metal original, `Map()` agenda a cópia do upload. Por isso,
+sincronizar a fonte e as margens precede o mapeamento. Um escopo de atualização
+impede reentrada no mesmo target; retângulos lógicos e staging alinhado
+permanecem separados. A fase afim e os shaders originais são preservados. Deslocar o upload
+linear para coincidir com o centro pontual recuperaria valores nativos,
+mas deslocaria o campo ampliado; essa alternativa não é usada.
 
-Cobertura física e propriedade da memória exigem controles separados.
-O protótipo arredonda o retângulo físico para fora e deriva um envelope
-nativo de leitura, preservando geometria e shaders. A margem GPU também
-precisa respeitar os canais sujos na CPU. A candidata de limites de linha
-`floor(min/max) + [0,0,1,1]` perde pixels em posições subpixel negativas e
-foi rejeitada.
+A cobertura física usa limites conservadores `floor(min)`/`ceil(max)`,
+recortados ao scissor. Linhas têm um envelope nativo de leitura próprio;
+o retângulo original do GS e a geometria não são deslocados. O teste estrito
+de Flush passa no conjunto nativo qualificado.
 
-O filtro nearest existente recupera os valores literais nos controles finitos,
-mas altera texels ampliados em relação ao filtro automático. Passar na volta
-à VRAM não decide a qualidade da reconstrução. Nenhum filtro padrão mudou.
-Os replays privados dos dois GoWs em 2× preservam capturas, comandos, PCM e
-GS4 inteiro contra referências originais; não exercitam retorno FIFO.
-Transferências parciais, aliases, DATE e feedback mantêm critérios próprios.
-[Coerência atual e limites](evidence/gs-native-coherence.json) ·
+Em uploads H4 elegíveis com nearest, o shader de máscara original atualiza
+o nibble recebido e conserva o complemento em cada amostra física. Com
+`ForceBilinear`, o fallback original interpola o byte alfa completo; esse
+modo tem referência Alpha8 separada e não promete conservar nibbles literais.
+O filtro padrão não mudou. A volta à VRAM e a qualidade visual ampliada
+mantêm critérios distintos.
+
+A regressão própria cobre CT32/H4HL/H4HH, payload parcial/completo,
+crescimento de 64 para 128 linhas e escalas 1×–4×. Compara CPU, fonte física,
+destino do sprite consumidor e FIFO. Nearest usa composição literal dos
+campos de origem; os casos filtrados usam uma fonte conhecida e os shaders originais,
+sem obter a geometria esperada dos dirty rects emitidos pelo cache.
+
+Os replays dos GoWs em 2× preservam as imagens amostradas, PCM, ciclos e
+GS4 contra C65; não exercitam retorno FIFO nem load do checkpoint criado.
+Formatos adicionais, aliases, DATE, feedback, campanhas e desempenho com
+janela continuam em validação.
+[Contrato e limites C66](evidence/gs-target-coherence.json) ·
 [Fase do upload](evidence/gs-preload-phase.json) ·
 [Fronteira de Flush](evidence/gs-freeze-boundary.json).
 
