@@ -2,6 +2,7 @@
 #include "presentation_state.hpp"
 #include <SDL.h>
 #include <SDL_syswm.h>
+#include <cstdlib>
 #import <AppKit/AppKit.h>
 
 @interface PS2ReloadedWindowMonitor : NSObject <NSWindowDelegate> {
@@ -86,6 +87,11 @@ void unwatch_window() {
 void watch_window(SDL_Window *window) {
     @autoreleasepool {
         unwatch_window();
+        if (const char *path = std::getenv("PS2_RELOADED_APP_ICON")) {
+            NSImage *icon = [[NSImage alloc] initWithContentsOfFile:[NSString stringWithUTF8String:path]];
+            if (icon) [NSApp setApplicationIconImage:icon];
+            [icon release];
+        }
         SDL_SysWMinfo info;
         SDL_VERSION(&info.version);
         if (!SDL_GetWindowWMInfo(window, &info) || info.subsystem != SDL_SYSWM_COCOA) return;

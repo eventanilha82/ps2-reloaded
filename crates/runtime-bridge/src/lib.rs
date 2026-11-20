@@ -962,6 +962,19 @@ pub struct RunOptions {
     pub native_gs: bool,
 }
 
+// Keep artwork in the launcher so packages and arbitrary working directories
+// do not depend on a source-tree path. Older hosts safely ignore the variable.
+#[cfg(target_os = "macos")]
+fn application_icon(ctx: &ContextPaths) -> Result<PathBuf> {
+    const ICON: &[u8] = include_bytes!("../../../assets/branding/ps2-reloaded.png");
+    let path = ctx.state.join("branding/ps2-reloaded.png");
+    fs::create_dir_all(path.parent().context("Icon has no parent")?)?;
+    if fs::read(&path).ok().as_deref() != Some(ICON) {
+        fsx::write_atomic(&path, ICON)?;
+    }
+    Ok(path)
+}
+
 pub fn run_game(
     ctx: &ContextPaths,
     id: &str,
@@ -1034,6 +1047,13 @@ pub fn run_game(
     }
     if !headless {
         command.arg("--window");
+        #[cfg(target_os = "macos")]
+        match application_icon(ctx) {
+            Ok(path) => {
+                command.env("PS2_RELOADED_APP_ICON", path);
+            }
+            Err(error) => eprintln!("Application icon unavailable: {error}"),
+        }
     }
     if let Some(n) = frames {
         command.arg("--frames").arg(n.to_string());

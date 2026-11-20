@@ -34,6 +34,9 @@ def publication_errors(name, data):
         errors.append("native executable disguised as source")
     if name == "tests/fixtures/aa1-fragments.json.gz":
         return errors
+    # Project-owned artwork is reviewed by exact bytes; other binaries retain their check.
+    if name == "assets/branding/ps2-reloaded.png" and hashlib.sha256(data).hexdigest() == "5aa069cdf7deef1bf5a20755fd1e6001be478878ec99177507fe934ac9961678":
+        return errors
     try:
         text = data.decode("utf-8")
     except UnicodeDecodeError:

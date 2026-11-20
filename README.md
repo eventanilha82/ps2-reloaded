@@ -1,5 +1,7 @@
 # PS2 Reloaded
 
+<img src="assets/branding/ps2-reloaded.png" width="128" height="128" alt="PS2 Reloaded">
+
 **Português (Brasil)** · [English](README.en.md)
 
 PS2 Reloaded é uma **integração nativa em Rust, com melhorias gerais sobre

@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "identity": "PS2 Reloaded",
+  "theme": "PS2 / Matrix Reloaded / emerald reload symbol",
+  "asset": "ps2-reloaded.png",
+  "sha256": "5aa069cdf7deef1bf5a20755fd1e6001be478878ec99177507fe934ac9961678",
+  "width": 1254,
+  "height": 1254,
+  "transparent": true,
+  "generation_tool": "built-in image_gen",
+  "prompt": "Use case: logo-brand. Asset type: production desktop application icon for the independent PS2 Reloaded project, with a Matrix Reloaded inspired black-and-emerald identity. Create ONE finished square icon, 1024x1024 composition. A dark obsidian rounded-square tile with a bold, beautifully balanced custom geometric PS2 wordmark at its center, letters and numeral precisely reading \"PS2\", luminous emerald green. Integrate a simple reload-arrow arc into the overall mark so it expresses reloading and reverse engineering without clutter. Very subtle vertical green code-rain texture in the dark background, quiet and sparse; the large central silhouette must remain crisp and legible at 32px. Restrained professional software identity, clean vector-like edges rendered as polished bitmap, subtle controlled glow, almost flat relief. Front-on, centered, no perspective, no surrounding mockup, no device, no hands, no extra captions, no additional words, no watermark. Keep substantial breathing room around the central mark and a transparent outer margin beyond the rounded square. This is a distinct project identity, not an imitation of a movie poster.",
+  "consumers": [
+    "README.md",
+    "README.en.md",
+    "macOS application icon through the launcher and refreshed native host"
+  ],
+  "runtime_scope": "Cosmetic AppKit identity only; no renderer, guest, mixer, clock or game-asset changes. Existing runners need a host refresh to consume the new icon environment."
+}
