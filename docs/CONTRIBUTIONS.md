@@ -689,3 +689,20 @@ O núcleo original coincide nos dois modos EE; controles MMIO/estado têm
 escopo próprio. Impacto específico em jogo e timing DMA completo seguem abertos.
 [Método](differential-testing.md#condição-de-desvio-dma) ·
 [Evidência](evidence/dma-condition.json).
+
+## C61 — Histórico de layouts nos uploads
+
+Rascunho para PCSX2, não enviado. Destino: `GSState::Write`, na revisão
+fixada em `fd9d310`. O histórico EE→GS combina retângulos por DBP, mantendo
+o descritor antigo. Incluir DBW/DPSM na condição de união evita descrever
+um upload novo com o formato ou a largura anterior. Transferências com
+a mesma chave preservam a união e a ordem; sem regra por jogo ou asset.
+
+A receita `patches/pcsx2-gs-upload-history.toml` fixa preimage e resultado.
+O teste interno `--upload-history-only` do componente nativo usa IMAGE/HWREG:
+94 checks, 34 falhas na base e zero corrigidas. O builder real reproduz o
+positivo; replays 2× dos dois GoWs preservam imagens, PCM e GS4. Impacto
+visual específico em jogo não isolado. Retângulos são hints de preload;
+cobertura completa, aliases e as falhas estritas existentes mantêm aceite
+próprio. [Mecanismo](rendering.md#histórico-de-layouts-nos-uploads) ·
+[Evidência](evidence/gs-upload-history.json).

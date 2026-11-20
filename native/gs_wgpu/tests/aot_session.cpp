@@ -324,19 +324,27 @@ void state_rejections(Subject& subject) {
         equal("session_rejected_state_preserves_frontend", subject.save(), stable);
     }
 }
+#include "upload_history.inc"
 }
 int main(int argc, char** argv) {
     if (argc < 2 || argc > 4) return 2;
-    bool strict_upscaled_history = false, strict_flush = false;
+    bool strict_upscaled_history = false, strict_flush = false, history_only = false;
     for (int i = 2; i < argc; ++i) {
         const std::string_view option(argv[i]);
         if (option == "--strict-upscaled-rta-history") strict_upscaled_history = true;
         else if (option == "--strict-flush-invariance") strict_flush = true;
+        else if (option == "--upload-history-only") history_only = true;
         else return 2;
     }
     std::setvbuf(stdout, nullptr, _IOLBF, 0); ps2::host::AutoreleasePool pool;
     EmuFolders::Resources = argv[1]; cpuinfo_initialize();
     try {
+        upload_history_layouts();
+        if (history_only) {
+            std::printf("EXPLICIT_STOP: GS upload-history fixture completed; no renderer/device/guest started\n");
+            std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);
+            return failures || host_errors ? 1 : 0;
+        }
 #ifdef PS2_RELOADED_GS_METAL
         gswgpu::Context* context = nullptr;
 #else

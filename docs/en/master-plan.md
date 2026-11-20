@@ -165,6 +165,10 @@ and full campaigns explicit.
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).
 - [ ] Promote the accepted backend into the default CLI build/run flow with
   origin, cache and state verification; preserve previous runners until acceptance.
+- [x] Opt-in GS EE→GS history separates DBP/DBW/DPSM destinations.
+  IMAGE/HWREG regression with 94 checks and both-game 2× replays checked;
+  physical coverage and the strict Flush gate remain open.
+  [C61](../evidence/gs-upload-history.json).
 - [ ] Correct and validate point, line, triangle and sprite coverage bounds;
   compare physical rendering and VRAM readback at 1×, upscaled and with AA1,
   extending own programs to real scenes.

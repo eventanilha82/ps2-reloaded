@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# C61: retain destination layout when coalescing EE upload history.
+# Rectangles remain preload hints; this does not assert complete byte ownership.
+[[files]]
+path = "pcsx2/GS/GSState.cpp"
+before_sha256 = "ceb0e05484e7ee3e2dc7130c794019f99a6bb04a8548116a08aa29f8916ed20e"
+after_sha256 = "44ca33f62d6eb53882beacac7099afc801231b2a72cfd2e2e102de876b3cd055"
+
+[[files.edits]]
+before = 'if ((m_draw_transfers.size() > 0 && blit.DBP == m_draw_transfers.back().blit.DBP && m_draw_transfers.back().transfer_type == EEGS_TransferType::EE_to_GS))'
+after = '''if ((m_draw_transfers.size() > 0 && blit.DBP == m_draw_transfers.back().blit.DBP &&
+            blit.DBW == m_draw_transfers.back().blit.DBW && blit.DPSM == m_draw_transfers.back().blit.DPSM &&
+            m_draw_transfers.back().transfer_type == EEGS_TransferType::EE_to_GS))'''

@@ -37,6 +37,24 @@ pub(crate) const GS_READBACK_PATCH: &str =
     include_str!("../../../patches/pcsx2-gs-readback-center.toml");
 pub(crate) const GS_READBACK_PATH: &str = "pcsx2/GS/Renderers/HW/GSTextureCache.cpp";
 
+pub(crate) const GS_UPLOAD_HISTORY_PATCH: &str =
+    include_str!("../../../patches/pcsx2-gs-upload-history.toml");
+pub(crate) const GS_UPLOAD_HISTORY_PATH: &str = "pcsx2/GS/GSState.cpp";
+
+pub(crate) fn gs_upload_history_source(source: &Path) -> Result<String> {
+    let patches: Patches = toml::from_str(GS_UPLOAD_HISTORY_PATCH)?;
+    ensure!(
+        patches.files.len() == 1,
+        "Unknown GS upload-history adaptation"
+    );
+    let patch = &patches.files[0];
+    ensure!(
+        patch.path == GS_UPLOAD_HISTORY_PATH && patch.output.is_none(),
+        "Unknown GS upload-history source"
+    );
+    apply(&fs::read_to_string(source.join(&patch.path))?, patch)
+}
+
 pub(crate) fn gs_readback_source(source: &Path) -> Result<String> {
     let patches: Patches = toml::from_str(GS_READBACK_PATCH)?;
     ensure!(patches.files.len() == 1, "Unknown GS readback adaptation");

@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "destination_layout_contract": "PASS in the finite IMAGE/HWREG matrix",
+    "actual_Rust_GS_Metal_builder": "PASS",
+    "native_history_regression": "PASS",
+    "previous_strict_native_gate": "FAIL retained; full pre-existing assertion sequence unchanged",
+    "both_GoW_headless_regressions": "PASS in two 3001-frame controls",
+    "default_backend_changed": false,
+    "whole_game_fidelity_timing_and_campaign_accepted": false,
+    "M5_M6_M7_complete": false
+  },
+  "implementation": {
+    "id": "C61",
+    "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "changed_source": "pcsx2/GS/GSState.cpp",
+    "before_sha256": "ceb0e05484e7ee3e2dc7130c794019f99a6bb04a8548116a08aa29f8916ed20e",
+    "after_sha256": "44ca33f62d6eb53882beacac7099afc801231b2a72cfd2e2e102de876b3cd055",
+    "coalescing_key": [
+      "DBP",
+      "DBW",
+      "DPSM",
+      "EE_to_GS transfer type"
+    ],
+    "compatible_transfers": "Prior union and ordering retained; host source fields do not split destination history",
+    "rectangle_contract": "Preload hint only; does not prove complete byte coverage, authority or aliases",
+    "component_cache_identity": "Includes the effective source-tree hash; previous component and origin preserved",
+    "component_origin": {
+      "private_file": ".work/gs-wgpu/component/2858681cd9cbbbb5830884eeaa13004880054bb8f69e596b219f28dfcb788a21/origin.json",
+      "bytes": 8568,
+      "sha256": "3628fe106e1ccb7a409d3481eb92c4b4ec9310aa1d638c62cc64a164a10be9bd"
+    },
+    "active_source_overrides": 5,
+    "original_source_files_changed": 0,
+    "source_sha256": {
+      "crates/runtime-bridge/src/source_patch.rs": "498d8f18c31ff5dd64f7283b4e595eacb893618f4b4ffddc4df5d0102efd3d07",
+      "crates/runtime-bridge/src/gs_source.rs": "67abc1aeb08a23da98ed86e70a86d456a668184aef83bee7af7dae4b7c7fe4b2",
+      "crates/runtime-bridge/src/gs_component.rs": "632f261e0b8a71dcc17f43eb5a85840e6981933f146572e38b54a1a9157e9dfc",
+      "native/gs_wgpu/tests/aot_session.cpp": "09200c6a6bbb259cfbd83157efb6b441250f2fd4dcdd1781dc063ce661f54e5f",
+      "native/gs_wgpu/tests/upload_history.inc": "0f4b175bc03b86a16be30dd016486a7bddb97c8746b3e54c3a6d475ca5db7d38",
+      "patches/pcsx2-gs-upload-history.toml": "20d0170c277ee1cd07e98255e1907528fadfc88e7bb2e32b91b0d4c864495cec"
+    },
+    "GPU_waits_shaders_ABI_or_snapshot_formats_changed": false,
+    "private_cache_envelope_or_span_candidates_adopted": false
+  },
+  "regression": {
+    "source": "native/gs_wgpu/tests/upload_history.inc",
+    "internal_native_check_argument": "--upload-history-only",
+    "renderer_device_or_guest_started": false,
+    "assertions": 94,
+    "original_failures": 34,
+    "corrected_failures": 0,
+    "negative_control": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/history-regression-draft-02/result.json",
+      "bytes": 15069,
+      "sha256": "1a5d906561e2199b1106fb90452c171370b2576d5e793c8a1518ddb8774e325b"
+    },
+    "actual_component_positive_control": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/history-runtime-01/history-summary.json",
+      "bytes": 71,
+      "sha256": "0f8dff89affe0340ea52b7697e8ae1168782fb7315dfb1e996ec2485fc42b845"
+    }
+  },
+  "destination_layout_matrix": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/source-history-contract-01/result.json",
+      "bytes": 22191,
+      "sha256": "30d81918d9027f36aad24db97ff10db62a8c548e54b1cb3e79b264408a9f0619"
+    },
+    "observations": 36,
+    "verified_fields": 156,
+    "whole_4MiB_VRAM_fields": 84,
+    "unchanged_whole_VRAM_pairs": 42,
+    "original_latest_layout_mismatches": 16,
+    "corrected_latest_layout_mismatches": 0,
+    "inputs": [
+      "IMAGE",
+      "HWREG"
+    ],
+    "cases": [
+      "same-layout union",
+      "PSM changes both ways",
+      "DBW 1/2 both ways",
+      "DBP change",
+      "irrelevant host source fields",
+      "return to earlier width",
+      "ordered packed-alpha formats"
+    ]
+  },
+  "GPU_causal_subset": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/source-history-analysis-03/result.json",
+      "bytes": 184888,
+      "sha256": "864e43015a46aa5fcd3c84b23cdfa240fc074174e898cd7b8395ca6a8000d975"
+    },
+    "all_profiles_observations": 720,
+    "lossless_fields_verified": 11520,
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "shared_lifetime_original_source_invalid": 51,
+    "shared_lifetime_key_only_source_invalid": 0,
+    "observations_per_profile": 90,
+    "unresolved_control": "One fresh-device failure with correct history remains in the private combined cache/envelope/span prototype. That prototype is not adopted; the key does not qualify broader cache or coverage correctness."
+  },
+  "strict_native_regression": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/history-runtime-01/strict-native-summary.json",
+      "bytes": 86,
+      "sha256": "b6975a126fa70f5ba8146d33c36509a437b5829def4c59738247653448587b1e"
+    },
+    "cases": 14498,
+    "checks": 1366103637,
+    "failures": 80388,
+    "host_errors": 0,
+    "old_assertion_sequence_unchanged": true,
+    "new_history_assertions_passed": 94,
+    "legacy_gate_explanation": "Original strict Flush/coverage failures remain failures. A passing layout regression does not override them."
+  },
+  "actual_build": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/history-builder-02/result.json",
+      "bytes": 635,
+      "sha256": "5d6e78664769b6a1f5e3c039fc59e599c9550e4e9f4228e30e6237660572fc61"
+    },
+    "build_report_format": 1,
+    "machine_snapshot_format": 13,
+    "GS_session_format": 4,
+    "normal_receipts_cards_old_component_and_package_unchanged": 7,
+    "harness_setup_failure_retained": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/history-builder-01/processes.json",
+      "bytes": 576,
+      "sha256": "0479a8fd268ac3a2da1e079d409cc3c8888db2f7df9cd8e54b7aed302e76e235"
+    }
+  },
+  "game_controls": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/history-runtime-01/result.json",
+      "bytes": 93348,
+      "sha256": "5a8cada6b8cc06b6553a393aeb5d8b62c1eee245eaa39204767890ca05fc731c"
+    },
+    "state_classification": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/history-game-state-01/result.json",
+      "bytes": 4512,
+      "sha256": "d16c9baec57e9b6b34edb68498ea37ea29126d1c45763fa5db7b2435eaa6fc47"
+    },
+    "internal_scale": 2,
+    "window": false,
+    "audio_output": "SDL dummy; whole PCM WAV comparison",
+    "games": {
+      "gow1": {
+        "frames": 3001,
+        "images_equal_to_cached_original": 10,
+        "whole_WAV_equal": true,
+        "EE_cycles_equal": true,
+        "GS_commands_equal": true,
+        "whole_GS4_block_equal": true,
+        "raw_snapshot_different_bytes": 11,
+        "differences_only_in_actual_compiler_Thread_padding": true,
+        "snapshots_modified_or_normalized": false,
+        "owned_card_unchanged": true,
+        "snapshot_frame": 3000,
+        "stop_frame": 3001
+      },
+      "gow2": {
+        "frames": 3001,
+        "images_equal_to_cached_original": 10,
+        "whole_WAV_equal": true,
+        "EE_cycles_equal": true,
+        "GS_commands_equal": true,
+        "whole_GS4_block_equal": true,
+        "raw_snapshot_different_bytes": 10,
+        "differences_only_in_actual_compiler_Thread_padding": true,
+        "snapshots_modified_or_normalized": false,
+        "owned_card_unchanged": true,
+        "snapshot_frame": 3000,
+        "stop_frame": 3001
+      }
+    }
+  },
+  "limits": [
+    "Finite synthetic and short game controls do not establish independent PS2 fidelity or campaigns.",
+    "No focus, physical audio, AV sync, sustained FPS, fullscreen or platform acceptance.",
+    "Filtered upload phase, physical masked-channel preservation, cache alias authority and general Flush invariance remain separate open gates.",
+    "Only the GS opt-in build receives this correction; the standard runner remains unchanged."
+  ]
+}

@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **GS upload history (C61):** the opt-in build keeps distinct destination
+  formats and buffer widths in separate entries, preserving shaders and game
+  code. Build cache binds the effective tree; own and game regressions checked.
+
 - **DMA condition (C60):** BC0 branches read the selected completion flags
   instead of a constant. Original DMA state and FCR control behavior remain;
   six published observations, delay slots and state contracts have native gates.

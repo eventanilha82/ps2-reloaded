@@ -681,3 +681,20 @@ reference agrees in both EE modes; MMIO/state controls have separate scope.
 Specific in-game impact and complete DMA timing remain unverified.
 [Method](differential-testing.md#dma-branch-condition) ·
 [Evidence](../evidence/dma-condition.json).
+
+## C61 — Upload destination-layout history
+
+Draft for PCSX2, not submitted. Target: `GSState::Write` at pinned revision
+`fd9d310`. EE→GS history combines rectangles by DBP while retaining the
+previous descriptor. Including DBW/DPSM in the merge condition prevents a
+new upload from inheriting an earlier format or width. Matching keys keep
+the union and ordering, with no game or asset rule.
+
+`patches/pcsx2-gs-upload-history.toml` pins source and output hashes. The native
+component's internal `--upload-history-only` fixture uses IMAGE/HWREG:
+94 checks, 34 failures before and zero after. The actual builder reproduces
+the positive; both-game 2× replays preserve images, PCM and GS4. Specific visual
+impact in a game is not isolated. Rectangles remain preload hints; complete
+coverage, aliases and existing strict failures retain their own acceptance.
+[Mechanism](rendering.md#upload-destination-layout-history) ·
+[Evidence](../evidence/gs-upload-history.json).

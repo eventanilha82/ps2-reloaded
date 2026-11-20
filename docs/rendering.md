@@ -183,6 +183,26 @@ desempenho sustentado mantêm critérios próprios.
 [Contrato, dados e limites C58](evidence/gs-readback-center.json).
 
 
+## Histórico de layouts nos uploads
+
+O GS agrupa o histórico EE→GS para decidir quais regiões carregar da VRAM.
+Agrupar apenas pelo endereço base permite que um upload novo herde o formato
+ou a largura do anterior. Um registro descrito como PSMT8H pode então ocultar
+um upload CT32 válido do preload.
+
+C61 exige o mesmo destino `DBP/DBW/DPSM` e tipo EE→GS antes de unir retângulos.
+Uploads compatíveis mantêm a união; mudanças de layout conservam registros
+separados e sua ordem. Os campos de origem host não participam dessa chave.
+O retângulo continua sendo uma indicação de preload: sua união não prova
+cobertura completa de bytes ou autoridade sobre aliases do cache.
+
+A receita valida fonte e resultado por SHA-256, numa árvore derivada. Rust
+inclui o hash dessa árvore na identidade do componente; a mudança de fonte
+seleciona outro cache de build e preserva o componente anterior. A regressão
+própria usa IMAGE/HWREG, sem device, e também roda no componente real.
+Cobertura física, filtragem e invariância geral de Flush mantêm gates próprios.
+[Contrato, controles e limites C61](evidence/gs-upload-history.json).
+
 ## Upload filtrado e coerência da VRAM
 
 A fase da leitura pontual e a interpolação de um upload são contratos

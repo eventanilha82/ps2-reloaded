@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 19, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 20, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
@@ -16,6 +16,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | C47 GS/Metal build | Rust/CMake imports coherent AOT for both games; 8,490 own cases/871,375,320 checks pass at 1×/2×/4×. Real menu loads and ten 1024×896 captures per game, explicit teardown and preserved cards; focused FPS/audio and adoption remain open. [Scope](../evidence/gs-metal-build.json) |
 | C56 physical GS/Metal state | GS3 retains color/Z/stencil, cache and GIF; 8,893 own cases pass. GoW I/II at 2×: all 61 post-load images, entire final state, cycles and PCM equal continuous execution. Capacity above 16 MiB checked; interlacing, campaigns, listening/FPS and independent timing remain open. [Scope](../evidence/gs-metal-target-state.json) |
 | Point readback C58 | Explicit physical phase in the original pass; 576 RGBA32/Z32 comparisons at 1×–8× with exterior preserved. GS/Metal gate and both-game 2× replays checked; general Flush invariance, other formats and interactive acceptance remain open. [Scope](../evidence/gs-readback-center.json) |
+| Upload history C61 | Opt-in GS separates destinations by DBP/DBW/DPSM while preserving compatible unions and order. IMAGE/HWREG regression: 34→0 failures in 94 checks; actual builder and both-game 2× replays checked. Prior strict failures and interactive acceptance remain open. [Scope](../evidence/gs-upload-history.json) |
 | GS/Metal coherence — private | Conservative coverage and channel ownership pass finite controls with nearest filtering; visual policy remains open. Six arms per GoW and original references at 2× preserve captures, PCM, commands and the entire GS4 block. No adoption or FPS acceptance. [Contracts and limits](../evidence/gs-native-coherence.json) |
 | C57 unfinished primitives | GS4 retains vertices, cursors and the XY ring. Transport checked in 918 cases and a 100,000 skipped-vertex stream; both GoWs retain all 61 post-load images, state and PCM at 2×. Strict original-flush gate still fails in 54 cases. The no-Flush control isolates the boundary but does not restore pending batches. The private prototype passes the finite strict suite; general fidelity and M6 acceptance remain open. [Transport](../evidence/gs-primitive-state.json) · [Diagnostic](../evidence/gs-freeze-boundary.json) |
 | C54 SPU2 selection | Opt-in Rust/CMake build, cache/receipt/log identity, v12/v13 and historical receipt. GS2 replays recorded a first-frame difference; C56 resolves it in both measured intervals, retaining the entire final state and PCM. Local package checked; listening, AV sync and default adoption open. [Build](../evidence/spu2-build-selection.json) · [State and limits](../evidence/spu2-game-state-roundtrip.json) |

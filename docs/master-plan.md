@@ -166,6 +166,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
 - [ ] Promover o backend aceito ao fluxo padrão de build/run da CLI, com
   origem, cache e estado verificados; preservar os runners anteriores até o aceite.
+- [x] Histórico EE→GS separa destinos por DBP/DBW/DPSM no GS opt-in.
+  Regressão IMAGE/HWREG com 94 checks e replays 2× dos dois jogos conferidos;
+  cobertura física e o gate estrito de Flush continuam abertos.
+  [C61](evidence/gs-upload-history.json).
 - [ ] Corrigir e validar os limites de cobertura de pontos, linhas, triângulos
   e sprites; comparar desenho físico e retorno à VRAM em 1×, escalas e AA1,
   ampliando programas próprios para cenas reais.

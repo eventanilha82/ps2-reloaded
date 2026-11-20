@@ -72,6 +72,7 @@ pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String
             || name == "patches/pcsx2-gs-target-history.toml"
             || name == "patches/pcsx2-gs-primitive-state.toml"
             || name == "patches/pcsx2-gs-readback-center.toml"
+            || name == "patches/pcsx2-gs-upload-history.toml"
         {
             ctx.project.join(name)
         } else {
@@ -150,6 +151,7 @@ pub fn build_for_backend(
         "selector_macros.inc",
         "tests/device.cpp",
         "tests/aot_session.cpp",
+        "tests/upload_history.inc",
         "tests/rta_clear.inc",
         "tests/target_history.inc",
         "tests/target_pixels.inc",
@@ -207,10 +209,20 @@ pub fn build_for_backend(
         "patches/pcsx2-gs-readback-center.toml".into(),
         sha256(&ctx.project.join("patches/pcsx2-gs-readback-center.toml"))?,
     );
+    let upload_history_source_hash = sha256(
+        &prepared
+            .active_source
+            .join(crate::source_patch::GS_UPLOAD_HISTORY_PATH),
+    )?;
+    inputs.insert(
+        "patches/pcsx2-gs-upload-history.toml".into(),
+        sha256(&ctx.project.join("patches/pcsx2-gs-upload-history.toml"))?,
+    );
     // Keep the upstream objects warm while iterating on our device. CMake/Ninja
     // tracks local inputs; each successful receipt binds their verified hashes.
     let identity = serde_json::to_vec(&(
         &prepared.source,
+        &prepared.active_tree_sha256,
         &pins.build_dependency,
         &expected,
         &helper_hash,
@@ -365,13 +377,13 @@ pub fn build_for_backend(
     fsx::write_atomic(
         &origin,
         serde_json::to_vec_pretty(&serde_json::json!({
-            "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":4,
+            "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":5,
         "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"inputs":inputs,"input_revision":input_revision,
         "resource_directory":resources,"metal_resource_files":metal_files,
             "developer_packages":pins.build_dependency,"linked_library_sha256":libraries,
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
-            "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_readback_source_sha256":readback_source_hash,"active_tree_sha256":prepared.active_tree_sha256,
+            "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"active_tree_sha256":prepared.active_tree_sha256,
             "GS_library_sha256":sha256(&build.join("libps2_reloaded_gs_core.a"))?,
             "checks_sha256":sha256(&checks)?,
             "aot_checks_sha256":sha256(&aot_checks)?,

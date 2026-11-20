@@ -177,6 +177,26 @@ retain separate acceptance criteria.
 [C58 contract, data and limits](../evidence/gs-readback-center.json).
 
 
+## Upload destination-layout history
+
+The GS groups EE→GS upload history to decide which VRAM regions to preload.
+Grouping solely by base address allows a new upload to inherit the previous
+format or buffer width. An entry described as PSMT8H can then hide a valid
+CT32 upload from preload.
+
+C61 requires the same `DBP/DBW/DPSM` destination and EE→GS transfer type before
+merging rectangles. Compatible uploads keep their union; layout changes retain
+separate entries in order. Host source fields do not participate in this key.
+The rectangle remains a preload hint: its union does not prove complete byte
+coverage or cache-alias authority.
+
+The recipe validates source and output SHA-256 in a derived tree. Rust includes
+that tree's hash in component identity; source changes select another build
+cache and preserve the previous component. The own IMAGE/HWREG regression
+needs no device and also runs in the actual component. Physical coverage,
+filtering and general Flush invariance retain separate gates.
+[C61 contract, controls and limits](../evidence/gs-upload-history.json).
+
 ## Filtered uploads and VRAM coherence
 
 Point-readback phase and upload interpolation are related contracts. At an

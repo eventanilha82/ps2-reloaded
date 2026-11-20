@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Histórico de uploads GS (C61):** o build opt-in mantém formatos e larguras
+  de destino distintos em registros separados, sem alterar shaders ou o jogo.
+  Cache vinculado à árvore efetiva; regressão própria e replays preservados.
+
 - **Condição DMA (C60):** os desvios BC0 consultam as flags de conclusão
   selecionadas em vez de uma constante. Estado DMA e controle FCR preservados;
   seis observações publicadas, delay slots e contratos de estado têm gates nativos.
