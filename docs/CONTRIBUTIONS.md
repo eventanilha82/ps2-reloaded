@@ -776,3 +776,15 @@ mantém a semântica Alpha8 do fallback, distinta da conservação literal de
 nibbles. O build e os replays dos GoWs têm aceite finito próprio.
 [Mecanismo](rendering.md#upload-filtrado-e-coerência-da-vram) ·
 [Evidência](evidence/gs-target-coherence.json).
+
+## C67 — Seleção lógica MIN/MAX EE
+
+Chave unsigned preserva codificações de zero, subnormais e expoente estendido
+nos helpers escalares EE. O gerador existente seleciona os helpers novos;
+VU, comparações e flags conservam sua implementação. Receitas validam
+preimages/resultados e acionam a revisão AOT existente; o staging CMake GS
+acompanha o fingerprint EE sem alterar a lógica gráfica.
+
+Implementação: [headers](../patches/ps2-web-recomp-fpu-arithmetic.toml) e
+[gerador](../patches/ps2-web-recomp-fpu-codegen.toml). Expectativas numéricas:
+ps2autotests fixado, ISC. [Gate e limites](evidence/fpu-minmax.json).

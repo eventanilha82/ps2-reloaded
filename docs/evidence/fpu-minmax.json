@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "scope": "General EE numerical MIN/MAX correction in existing runtime/recompiler; no game-specific rule, VU/shared-comparison/flag/mixer change.",
+  "base_main": "0bb092b00edf75f4989afd7c81b9a17af50d3771",
+  "contribution": "C67",
+  "selection": {
+    "negative_key": "~bits",
+    "nonnegative_key": "bits xor0x80000000",
+    "unsigned_key": true,
+    "input_flushed": false,
+    "selected_encoding_returned_unchanged": true,
+    "host_IEEE_arithmetic_or_rounding_used": false,
+    "EE_only_codegen_cases": [
+      "MaxS",
+      "MinS"
+    ],
+    "shared_fp_key_min_max_unchanged": true,
+    "relational_compare_codegen_unchanged": true
+  },
+  "numerical_oracle": {
+    "repository": "unknownbrackets/ps2autotests",
+    "revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "published_lines": 72,
+    "published_lines_include_duplicates": true,
+    "fixture": "tests/fpu_minmax_fixture.py",
+    "observations": "tests/fixtures/fpu-minmax-observations.json",
+    "frozen_reference": "tests/fixtures/fpu-minmax-reference.json",
+    "numeric_model_used_for_expectations": false,
+    "physical_execution_of_our_fixture": false,
+    "fixture_ELF_SHA256": "6d59072f11eeaca61150fbc1254e9e5656640556a0a80e613473e57b3fde5886",
+    "mailbox_bytes": 13952,
+    "expected_mailbox_SHA256": "c51a9a242c3b41906660c0dbd7b566cdf11f49ee73ce52a025c8680b06fb026b"
+  },
+  "own_transport_contracts": {
+    "contexts": 432,
+    "destination_registers": [
+      3,
+      1,
+      2
+    ],
+    "FCR_seeds": [
+      0,
+      8634488
+    ],
+    "observed_words_per_context": 8,
+    "written_words_per_context": 6,
+    "before_and_after_status_words": true,
+    "non_target_FPRs_and_canaries": true,
+    "not_new_physical_MINMAX_flag_expectations": true,
+    "not432_independent_physical_observations": true
+  },
+  "actual_native_AOT": {
+    "baseline": {
+      "different_contexts": 18,
+      "different_words": 36,
+      "unique_different_published_record_indices": [
+        2,
+        37,
+        56
+      ],
+      "distinct_different_input_operations": 2,
+      "different_numeric_results": 18,
+      "other_differences": "Remaining18 words repeat the differing destination value.",
+      "flag_or_canary_differences": 0
+    },
+    "candidate": {
+      "different_contexts": 0,
+      "different_words": 0,
+      "flag_or_canary_differences": 0,
+      "whole_mailbox_equal": true
+    },
+    "same_ELF_and_literal_expectation": true,
+    "new_EE_max_calls": 216,
+    "new_EE_min_calls": 216,
+    "generated_cpp_units": 10,
+    "generated_source_change": "All ten source units equal baseline after undoing only helper-name changes.",
+    "new_runtime_headers": "Only fpu.hpp differs across13 bound headers; preexisting header contents retained literally.",
+    "no_hidden_runtime_retry": "Original candidate execution passed; source-path postprocessing was corrected from games/minmax to actual generated/minmax/Ninja without rebuilding or rerunning.",
+    "header_SHA256": "e441f766c8f3f8ca242a746428c0cb662c0e20369769884c61f9ee1a814b7736",
+    "codegen_SHA256": "9bcba0a19c5c58c1d01cc3b7b6ddb2894d3442e323df091ccd4264ffcd8cc240"
+  },
+  "public_native_command": {
+    "command": "python3 scripts/ee_reference_smoke.py --suite fpu-minmax",
+    "cases": 432,
+    "mailbox_bytes": 13952,
+    "all_bytes_equal": true,
+    "prior_EE_suite": {
+      "cases": 52,
+      "mailbox_bytes": 896,
+      "all_bytes_equal": true
+    },
+    "private_observer_interruption": "First attempt interrupted by a vanished compiler .o.tmp during storage lstat; no numeric result. Stopped groups verified absent. Retry changes only observer handling; same sources and expected bytes retained."
+  },
+  "AOT_integration": {
+    "existing_generator_revision_regenerates_EE": true,
+    "existing_header_archive_binding_retained": true,
+    "game_runner_receipts_cards_unchanged": true,
+    "new_game_build_or_replay_here": false,
+    "GS_CMake_fingerprint_reaudited": true,
+    "own_GS_Metal_SPU2_build_verify_execution": {
+      "cases": 432,
+      "mailbox_bytes": 13952,
+      "all_bytes_equal": true,
+      "new_FPU_header_binding_verified": true,
+      "normal_fixture_receipt_unchanged": true,
+      "no_new_game_build_or_replay": true
+    }
+  },
+  "private_receipts_SHA256": {
+    ".work/m5-fpu-minmax/2026-11-20/discovery-01/sources.json": "9098425f59942bfdcd19f286ab1517b120923e8d0770584cb1763934e8895f84",
+    ".work/m5-fpu-minmax/2026-11-20/discovery-01/result.json": "549eb83c7b01f2a4450507295d869e40a7f2ea67e11d0259bb170e43e18e82f5",
+    ".work/m5-fpu-minmax/2026-11-20/aot-baseline-01/protocol.json": "11b8483da49d1e94c80c2520032e6e53a2138611a8b41829ebd125883667a975",
+    ".work/m5-fpu-minmax/2026-11-20/aot-baseline-01/result.json": "6430bc5fb29279c854aa1731e037170b4ca6a5e85feb2a1be0abb7b022a4468b",
+    ".work/m5-fpu-minmax/2026-11-20/aot-baseline-01/technical-review.json": "81f322f960082d82d42bb9410af0e9290889033f6cada830494dca98d1523253",
+    ".work/m5-fpu-minmax/2026-11-20/candidate-source-01/result.json": "b9fc142be52624788a68e68c2b0756f656f059e2377e05a2da9fcd2be1ff17df",
+    ".work/m5-fpu-minmax/2026-11-20/aot-candidate-01/result.json": "aba367cd15972a42f535ea9539b5ab8519889803ecce9f74d36386fb57feb194",
+    ".work/m5-fpu-minmax/2026-11-20/aot-candidate-01/codegen-controls.json": "8dd63925bc094b1dda98e2f70637ee31b4209e3056f7001a64931867e0b30ffa",
+    ".work/m5-fpu-minmax/2026-11-20/aot-candidate-01/postprocessing-status.json": "42a2259a16a6e7215bdf7456683e76223bf700d286db3a23b0a880c955676ca0",
+    ".work/m5-fpu-minmax/2026-11-20/aot-candidate-01/technical-review.json": "f2efa00aef50d13cf9ccb1365b824673cb2699acd410721f04ac7fb7a659d492",
+    ".work/m5-fpu-minmax/2026-11-20/public-fixture-01/result.json": "e3033e8d0c0cfa35f6722a6c6dcbcff031916f7569451c8a4b33800ccc1e7f43",
+    ".work/m5-fpu-minmax/2026-11-20/public-native-01/interruption.json": "f7cc9e1be9d70e64408033497cbc38ac639b2f0dafcdd8ac309564c8ab7e0d1a",
+    ".work/m5-fpu-minmax/2026-11-20/public-native-02/result.json": "7d1bee74645d8ada2e34082e21057ef569d2b0d1252a1a4fe0273e2d8cebd27c",
+    ".work/m5-fpu-minmax/2026-11-20/gs-preimage-01/result.json": "c8a34c9d2e205720ead5afe1bd2550a2d85b4f2fe70cc6bad707d8977956c386",
+    ".work/m5-fpu-minmax/2026-11-20/gs-integration-01/protocol.json": "7936a56cee978489060febaa02daf53a7c8d82f41773cbc4d0363fa12fe67c41",
+    ".work/m5-fpu-minmax/2026-11-20/gs-integration-01/result.json": "9bf2d54a8984d89c6b61a8b8f47cdc5cf2aa1b3acc2ed5c54007a70da8e88213",
+    ".work/m5-fpu-minmax/2026-11-20/checks-01/processes.json": "c547dd3cbfc0565403f2f647685a056bc104f9c867b45f96855fddafcfc7bbcd",
+    ".work/m5-fpu-minmax/2026-11-20/checks-02/result.json": "be71346fb11a19cc53156af0da6183a282cb7e97b752412359c79614929fc7fc"
+  },
+  "sources": [
+    "https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/arithmetic.expected",
+    "https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/arithmetic.cpp",
+    "https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/shared.h"
+  ],
+  "limits": [
+    "Finite published numeric records and own compiler/transport contexts, not exhaustive hardware-domain proof.",
+    "FCR MIN/MAX arithmetic semantics, VU arithmetic, DMA/timing and whole-game behavior remain independently open.",
+    "No game replay, campaign, physical controller/audio/window/FPS, package/clean-install/trust or native-platform acceptance.",
+    "M5, M6 and M7 remain incomplete."
+  ],
+  "normal_checks": {
+    "Rust_tests": 39,
+    "Python_tests": 82,
+    "fmt_clippy_build": true,
+    "repository_files": 470,
+    "diff_check": true
+  }
+}

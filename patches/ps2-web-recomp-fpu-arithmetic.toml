@@ -1,4 +1,4 @@
-# C23/C24/C25/C45/C47: EE divide-unit results and status.
+# EE divide-unit results/status (C23/C24/C25/C45/C47), logical MIN/MAX (C67).
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 # Published observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
 # Existing VU callers retain their original defaults.
@@ -6,7 +6,7 @@
 [[files]]
 path = "fpu.hpp"
 before_sha256 = "1b54aeb17340ced79fee19aa22f7243963f2d7ae9b49fc94aca17f5eb5e78b9b"
-after_sha256 = "f24cf99ef9e994dbab36f6f33dda272d2931c51bccc8454935bfb28f4bc1f9b3"
+after_sha256 = "e441f766c8f3f8ca242a746428c0cb662c0e20369769884c61f9ee1a814b7736"
 
 [[files.edits]]
 before = '''struct Result {
@@ -40,6 +40,22 @@ after = '''inline std::uint32_t sqrt(std::uint32_t a, bool nearest = false) {'''
 before = '''    return from_double(std::sqrt(to_double(a)));'''
 after = '''    const double root = std::sqrt(to_double(a));
     return nearest ? from_double_nearest(root) : from_double(root);'''
+
+[[files.edits]]
+before = '''inline std::int32_t key(std::uint32_t x) {'''
+after = '''// EE MIN/MAX order raw encodings, including signed zero and denormals.
+// VU selection and relational comparisons retain their existing keys.
+inline std::uint32_t ee_minmax_key(std::uint32_t x) {
+    return (x & kSign) ? ~x : (x ^ kSign);
+}
+inline std::uint32_t ee_max(std::uint32_t a, std::uint32_t b) {
+    return ee_minmax_key(a) >= ee_minmax_key(b) ? a : b;
+}
+inline std::uint32_t ee_min(std::uint32_t a, std::uint32_t b) {
+    return ee_minmax_key(a) <= ee_minmax_key(b) ? a : b;
+}
+
+inline std::int32_t key(std::uint32_t x) {'''
 
 [[files]]
 path = "generated.hpp"

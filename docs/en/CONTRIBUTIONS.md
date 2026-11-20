@@ -769,3 +769,15 @@ fallback's Alpha8 semantics, separate from literal nibble conservation.
 Builds and GoW replays retain their own finite acceptance scope.
 [Mechanism](rendering.md#filtered-uploads-and-vram-coherence) ·
 [Evidence](../evidence/gs-target-coherence.json).
+
+## C67 — EE logical MIN/MAX selection
+
+An unsigned key preserves zero, subnormal and extended-exponent encodings
+in EE scalar helpers. The existing generator selects these helpers; VU,
+comparisons and flags retain their implementation. Recipes validate
+preimages/results and trigger the existing AOT revision mechanism; GS CMake
+staging tracks the EE fingerprint without changing graphics logic.
+
+Implementation: [headers](../../patches/ps2-web-recomp-fpu-arithmetic.toml) and
+[generator](../../patches/ps2-web-recomp-fpu-codegen.toml). Numerical expectations:
+pinned ps2autotests, ISC. [Gate and limits](../evidence/fpu-minmax.json).

@@ -1,9 +1,17 @@
-# C24: route EE SQRT.S through the existing CPU-aware runtime helpers.
+# C24: route SQRT.S through CPU-aware helpers; C67: logical EE MIN/MAX.
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 [[files]]
 path = "codegen.cpp"
 before_sha256 = "cd83af9c97119371b99b50d494aeb0f621e07424bfe181ace8cee1ff34e7f4ae"
-after_sha256 = "55ef3657b603cc441a087b8370eceaed84a591e0f55705975eef386d11e705c5"
+after_sha256 = "9bcba0a19c5c58c1d01cc3b7b6ddb2894d3442e323df091ccd4264ffcd8cc240"
 [[files.edits]]
 before = '''case SqrtS: line(std::format("{} = fp::sqrt({});", f(i.fd()), f(i.ft()))); break;'''
 after = '''case SqrtS: line(std::format("fpu_sqrt(c, {}u, {});", i.fd(), f(i.ft()))); break;'''
+
+[[files.edits]]
+before = '''case MaxS: line(std::format("{} = fp::max({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+after = '''case MaxS: line(std::format("{} = fp::ee_max({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+
+[[files.edits]]
+before = '''case MinS: line(std::format("{} = fp::min({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+after = '''case MinS: line(std::format("{} = fp::ee_min({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''

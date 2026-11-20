@@ -12,6 +12,7 @@ from osd_config_fixture import fixture as osd_config_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
+from fpu_minmax_fixture import fixture as fpu_minmax_fixture, expected_mailbox as minmax_expected_mailbox
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
@@ -342,6 +343,29 @@ class EeReferenceTests(unittest.TestCase):
         for case in layout["cases"]:
             at = case["offset"] + case["bytes_written"]
             self.assertEqual(raw[at:case["offset"] + 288], b"\xA5" * (288 - case["bytes_written"]))
+
+    def test_minmax_published_values_and_transport_identity(self):
+        elf, layout = fpu_minmax_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/fpu-minmax-reference.json").read_text())
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256((ROOT / "tests/fpu_minmax_fixture.py").read_bytes()).hexdigest(),
+                         frozen["fixture_generator_sha256"])
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), frozen["layout_canonical_sha256"])
+        raw = minmax_expected_mailbox(frozen, layout)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), 13952)
+        self.assertEqual(len(layout["cases"]), 432)
+        self.assertEqual({c["fd"] for c in layout["cases"]}, {1, 2, 3})
+        self.assertFalse(frozen["provenance"]["physical_execution_of_our_fixture"])
+        self.assertFalse(frozen["provenance"]["numeric_model_used_for_expectations"])
+        self.assertTrue(frozen["provenance"]["not_physical_flags_observations"])
+        for case in layout["cases"]:
+            at = case["offset"]
+            self.assertEqual(raw[at + 24:at + 32], b"\xA5" * 8)
+        self.assertEqual(raw[-64:], b"\xA5" * 64)
+        with self.assertRaises(AssertionError):
+            minmax_expected_mailbox({**frozen, "observations_sha256": "0" * 64}, layout)
 
     def test_exit_does_not_replace_frame_limit_stop(self):
         with self.assertRaisesRegex(ValueError, "frame-limit stop"):

@@ -20,6 +20,7 @@ from cpcond_fixture import fixture as cpcond_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
+from fpu_minmax_fixture import fixture as fpu_minmax_fixture, expected_mailbox as minmax_expected_mailbox
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
@@ -33,6 +34,7 @@ from synthetic import make_iso
 
 GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_control_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
+              "fpu-minmax": fpu_minmax_fixture,
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
               "vif": vif_fixture, "vif-partial": vif_partial_fixture,
               "vif-stream": vif_stream_fixture, "vif-formats": vif_formats_fixture,
@@ -326,7 +328,7 @@ def main():
     elf, layout = GENERATORS[args.suite]()
     reference = args.suite + "-reference.json"
     frozen = json.loads((ROOT / "tests/fixtures" / reference).read_text())
-    if args.suite in ("vif", "vif-partial", "vif-stream", "vif-formats", "vif-irq", "vu-clip", "fpu-divunit"):
+    if args.suite in ("vif", "vif-partial", "vif-stream", "vif-formats", "vif-irq", "vu-clip", "fpu-divunit", "fpu-minmax"):
         canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
         layout_equal = hashlib.sha256(canonical).hexdigest() == frozen["layout_canonical_sha256"]
         expand = {"vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
@@ -334,7 +336,8 @@ def main():
                   "vif-formats": vif_formats_expected_mailbox,
                   "vif-irq": vif_irq_expected_mailbox,
                   "vu-clip": vu_clip_expected_mailbox,
-                  "fpu-divunit": divunit_expected_mailbox}[args.suite]
+                  "fpu-divunit": divunit_expected_mailbox,
+                  "fpu-minmax": minmax_expected_mailbox}[args.suite]
         expected = expand(frozen, layout)
     else:
         layout_equal = layout == frozen["layout"]

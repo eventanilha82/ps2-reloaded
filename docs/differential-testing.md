@@ -177,6 +177,38 @@ divergem. Essa captura adicional não substitui o oráculo publicado.
 A regressão nativa exige todos os bytes e integra `scripts/check.sh --native`.
 [Evidência C22](evidence/fpu-control.json).
 
+## Seleção lógica MIN/MAX EE
+
+`MIN.S`/`MAX.S` retornam a codificação escolhida sem flush de entrada ou
+comparação IEEE do host. C67 transforma os bits em uma chave unsigned:
+`~bits` no domínio negativo e `bits ^ 0x80000000` no não negativo.
+Assim, `-0` precede `+0`, os payloads são preservados e a seleção não depende
+do rounding do host. Apenas esses dois casos do gerador EE usam os helpers
+`ee_min`/`ee_max`; a chave relacional e o caminho VU permanecem iguais.
+
+O oráculo contém 72 linhas publicadas do ps2autotests fixado, incluindo
+entradas repetidas. A fixture própria amplia cada linha a três destinos e
+dois seeds de FCR31: 432 contextos AOT e 13.952 bytes completos. A base
+mantém 18 resultados divergentes, associados a dois pares de operandos;
+a candidata coincide com a mesma expectativa literal. As 36 palavras
+anteriores incluem releituras duplicadas do destino.
+
+Seeds de flags, aliases e canários são contratos próprios de preservação,
+sem novas medições físicas de flags MIN/MAX. A regra geral para operandos
+não presentes na amostra mantém aceite finito; a fixture não foi executada
+em console. Não altera VU ou o mixer e não atribui efeito visual aos jogos.
+
+A revisão do gerador C24 regenera EE; o vínculo AOT/headers exige fontes
+coerentes. A receita CMake GS acompanha esse fingerprint, com preimage e
+resultado reauditados. O programa próprio também passa pelo build/registro,
+verificação e execução GS/Metal com SPU2 original, mantendo a mailbox inteira.
+A regressão pública e os 52 casos EE anteriores passam. Os runners de GoW
+existentes foram preservados; refresh/revalidação dos jogos seguem separados. [Dados, controles e limites](evidence/fpu-minmax.json).
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-minmax
+```
+
 ## Divisão EE
 
 C23 adapta os headers no staging, validando seus hashes e separando os dois

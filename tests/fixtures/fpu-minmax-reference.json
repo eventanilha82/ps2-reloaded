@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "elf_sha256": "6d59072f11eeaca61150fbc1254e9e5656640556a0a80e613473e57b3fde5886",
+  "fixture_generator_sha256": "161894cf04a53076b83c676f25e48d8e6ec4f03326993bf9016c7dfd5065a167",
+  "observations_sha256": "2c2043781960d579a20c00293a5e3abaac964a3e73e7e6407c22cf2a560b0fd4",
+  "layout_canonical_sha256": "b206be0de50ae2ac4635aebe875d497c266942ed9d6956d83a7021becf634452",
+  "mailbox_sha256": "c51a9a242c3b41906660c0dbd7b566cdf11f49ee73ce52a025c8680b06fb026b",
+  "mailbox_bytes": 13952,
+  "cases": 432,
+  "provenance": {
+    "kind": "published-console-numerical-observations-and-own-preservation-contracts",
+    "repository": "unknownbrackets/ps2autotests",
+    "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "published_records": 72,
+    "records_include_duplicate_input_operations": true,
+    "source_files": {
+      "arithmetic.cpp": {
+        "path": "tests/cpu/ee_fpu/arithmetic.cpp",
+        "git_blob": "8dab0a22fcf99610fee74ba9a2ca0d0b020b69a6",
+        "SHA256": "87b40710ae51d666793f87813e9db68921922450afd19eb7f9ed44d2ce5f7208",
+        "bytes": 8239
+      },
+      "arithmetic.expected": {
+        "path": "tests/cpu/ee_fpu/arithmetic.expected",
+        "git_blob": "60739a74b0730336fca22045fe267498a5770198",
+        "SHA256": "7838819381f0339d0edbf5a8796ae893ff657514c8e3a145da85c58b5ced0753",
+        "bytes": 12200
+      },
+      "shared.h": {
+        "path": "tests/cpu/ee_fpu/shared.h",
+        "git_blob": "b63a508b7c56f5bc7f465bd047236c821d8f7878",
+        "SHA256": "30ea059b35a90fb81db40a9b31a2f244c4e65128d7c6fa61589db0fbcdc30084",
+        "bytes": 1943
+      }
+    },
+    "physical_execution_of_our_fixture": false,
+    "numeric_model_used_for_expectations": false,
+    "own_contracts": [
+      "Three destination registers per published record, including source aliases",
+      "Two seeded FCR31 states retain the preexisting native behavior",
+      "Source/non-target registers and all canary bytes"
+    ],
+    "not_physical_flags_observations": true,
+    "not_432_independent_hardware_measurements": true
+  }
+}

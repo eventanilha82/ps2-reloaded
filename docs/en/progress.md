@@ -8,6 +8,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Area | Status |
 |---|---|
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
+| EE MIN/MAX C67 | Logical ordering without input flush: 72 published lines, 432 AOT contexts and whole mailbox. Baseline: 18→0 result mismatches; flags/VU retain the previous contract. Game runners preserved; refresh/revalidation separate. [Scope](../evidence/fpu-minmax.json) |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | M7 | C60/GS4 package and manual update qualified on the same prepared Mac: AOT/cards/old artifacts preserved, DMA condition and both GoW restores checked. Ad hoc; Apple trust, clean machines and Linux/Windows remain open. [Scope](../evidence/macos-c60-update.json) |
 | CT/Z readback | Eight layouts at 1×–4×: conversion/phase, 24-bit mask and whole VRAM checked in 768 rectangles; strict suite passes. Tests/docs only; growth/dirty/aliases and scenes remain open. [Scope](../evidence/gs-native-readback.json) |

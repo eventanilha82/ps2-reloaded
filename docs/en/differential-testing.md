@@ -175,6 +175,39 @@ disagree. This additional capture does not replace the published oracle.
 The native regression requires every byte and runs in `scripts/check.sh --native`.
 [C22 evidence](../evidence/fpu-control.json).
 
+## EE logical MIN/MAX selection
+
+`MIN.S`/`MAX.S` return the selected encoding without input flushing or host
+IEEE comparison. C67 maps bits to an unsigned key: `~bits` in the negative
+domain and `bits ^ 0x80000000` in the non-negative domain. This orders `-0`
+before `+0`, preserves payloads and avoids host rounding dependence. Only
+these two EE generator cases use `ee_min`/`ee_max`; the relational key and
+VU path remain unchanged.
+
+The oracle contains 72 published lines from pinned ps2autotests, including
+repeated inputs. The original fixture expands each line to three destinations
+and two FCR31 seeds: 432 AOT contexts and 13,952 complete bytes. The baseline
+retains 18 differing results associated with two operand pairs; the candidate
+matches the same literal expectation. The earlier 36 differing words include
+duplicate destination readbacks.
+
+Seeded flags, aliases and canaries are own preservation contracts, without
+new physical MIN/MAX flag measurements. The general rule for operands outside
+the sample retains finite acceptance; this fixture was not run on console.
+VU and mixer are unchanged; no game visual effect is attributed to this fix.
+
+The C24 generator revision regenerates EE; AOT/header binding requires
+coherent inputs. The GS CMake recipe tracks this fingerprint with reaudited
+preimage/result hashes. The authored program also passes GS/Metal build,
+registration, verification and execution with original SPU2, retaining the
+whole mailbox. The public regression and prior 52 EE cases pass. Existing
+GoW runners were preserved; game refresh/revalidation remains separate.
+[Data, controls and limits](../evidence/fpu-minmax.json).
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-minmax
+```
+
 ## EE division
 
 C23 adapts staged headers, validating their hashes and detaching both symlink

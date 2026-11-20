@@ -8,6 +8,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Área | Estado |
 |---|---|
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
+| MIN/MAX EE C67 | Ordenação lógica sem flush de entrada: 72 linhas publicadas, 432 contextos AOT e mailbox integral. Base: 18→0 divergências de resultado; flags/VU preservam o contrato anterior. Runners dos jogos mantidos; refresh/revalidação separados. [Escopo](evidence/fpu-minmax.json) |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | M7 | Pacote C60/GS4 e atualização manual qualificados no mesmo Mac preparado: AOT/cards/artefatos antigos preservados, condição DMA e retomadas dos GoWs conferidas. Ad hoc; confiança Apple, máquina limpa e Linux/Windows abertos. [Escopo](evidence/macos-c60-update.json) |
 | Readback CT/Z | Oito layouts em 1×–4×: conversão/fase, máscara de 24 bits e VRAM inteira conferidas em 768 recortes; suíte estrita aprovada. Só teste e documentação; crescimento/dirty/aliases e cenas abertos. [Escopo](evidence/gs-native-readback.json) |
