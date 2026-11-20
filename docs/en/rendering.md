@@ -196,17 +196,22 @@ must happen before mapping the destination. Reading the GPU while filling
 the upload can execute an incomplete copy. Regional invalidation added to an
 upload must distinguish valid GPU content from the target's pending data.
 
-Own controls qualify that ordering in the prototype and separate physical
-pixels from FIFO readback. Clipping the read margin to the target preserves
-original continuous images but does not eliminate differences during growth.
-Some cases have equal native readback and differing physical fields; the
-readback region can also change VRAM without a difference in the corresponding
-area of the captured target. Copying the software renderer's line bounds changes continuous
-rendering and does not resolve the failure. Candidates remain private;
-acceptance requires preserving native memory and physical registration,
-alongside game tests.
-[Coherence and sources](../evidence/gs-preload-phase.json) ·
-[Boundary controls](../evidence/gs-freeze-boundary.json).
+Physical coverage and memory ownership require separate controls. The private
+prototype rounds physical bounds outward and derives a native readback
+envelope while preserving geometry and shaders. The GPU margin must also
+respect CPU-dirty channels. The candidate line-bound calculation
+`floor(min/max) + [0,0,1,1]` loses pixels at negative subpixel positions and
+was rejected.
+
+Existing nearest filtering restores literal values in the finite controls,
+but changes upscaled texels compared with automatic filtering. Passing the
+VRAM round trip does not choose reconstruction quality. No default filter
+changed. Private 2× replays of both GoWs preserve captures, commands, PCM and
+the entire GS4 block against original references; they do not exercise FIFO
+returns. Partial transfers, aliases, DATE and feedback retain separate gates.
+[Current coherence and limits](../evidence/gs-native-coherence.json) ·
+[Upload phase](../evidence/gs-preload-phase.json) ·
+[Flush boundary](../evidence/gs-freeze-boundary.json).
 
 ## RTA clear alpha in the experimental GS
 

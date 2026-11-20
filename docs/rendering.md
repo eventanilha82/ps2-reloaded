@@ -202,17 +202,22 @@ de mapear o destino. Ler a GPU no meio do preenchimento pode executar a
 cópia ainda incompleta. A invalidação regional adicionada ao upload precisa
 distinguir o conteúdo GPU válido dos dados ainda pendentes do próprio target.
 
-Os controles próprios qualificam essa ordem no protótipo e separam pixels
-físicos de leitura FIFO. Recortar a margem ao target preserva as imagens
-contínuas originais, mas não elimina a diferença durante o crescimento.
-Há casos em que a leitura nativa coincide e o campo físico diverge; a região
-de readback também pode mudar a VRAM sem diferença na área correspondente
-do target capturado.
-Copiar a regra de limites de linhas do renderer software muda a imagem
-contínua e não resolve a falha. As candidatas permanecem privadas; o aceite
-exige preservar memória nativa e registro físico, além dos testes de jogos.
-[Coerência e fontes](evidence/gs-preload-phase.json) ·
-[Controles de fronteira](evidence/gs-freeze-boundary.json).
+Cobertura física e propriedade da memória exigem controles separados.
+O protótipo arredonda o retângulo físico para fora e deriva um envelope
+nativo de leitura, preservando geometria e shaders. A margem GPU também
+precisa respeitar os canais sujos na CPU. A candidata de limites de linha
+`floor(min/max) + [0,0,1,1]` perde pixels em posições subpixel negativas e
+foi rejeitada.
+
+O filtro nearest existente recupera os valores literais nos controles finitos,
+mas altera texels ampliados em relação ao filtro automático. Passar na volta
+à VRAM não decide a qualidade da reconstrução. Nenhum filtro padrão mudou.
+Os replays privados dos dois GoWs em 2× preservam capturas, comandos, PCM e
+GS4 inteiro contra referências originais; não exercitam retorno FIFO.
+Transferências parciais, aliases, DATE e feedback mantêm critérios próprios.
+[Coerência atual e limites](evidence/gs-native-coherence.json) ·
+[Fase do upload](evidence/gs-preload-phase.json) ·
+[Fronteira de Flush](evidence/gs-freeze-boundary.json).
 
 ## Alfa dos clears RTA no GS experimental
 

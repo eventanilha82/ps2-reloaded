@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "date": "2026-11-19",
+  "host": "macOS ARM64 / Apple M4",
+  "source_parent_commit": "0680c84bc6c155ca335aa85a658052604413c3af",
+  "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "decision": {
+    "private_prototype_only": true,
+    "runtime_shader_game_or_default_filter_changed": false,
+    "general_fidelity_or_performance_accepted": false,
+    "M5_M6_M7_complete": false
+  },
+  "contracts": {
+    "ownership": "GPU read margins require current source pixels without overwriting CPU-dirty channel bits. Source synchronization precedes Metal Map; transfer extent alone does not prove complete payload ownership.",
+    "coverage": "A conservative physical floor(min)/ceil(max) rectangle and a native readback envelope are separate from original line geometry. The private prototype retains m_r and shaders. The rejected line-bound candidate floor(min/max)+[0,0,1,1] regressed negative subpixels; this counterexample is not attributed to the distinct pinned software-renderer formula.",
+    "filtering": "Existing ForceNearest restores literal native values in the qualified finite controls. Automatic can alter untouched native pixels after a partial draw. Nearest also changes nonrepresentative upscaled texels, so memory coherence alone does not accept a filtering default."
+  },
+  "finite_controls": {
+    "native_matrix": {
+      "candidate": "private native-envelope + existing ForceNearest",
+      "RGB_checks": 6291456,
+      "wrong_RGB": 0,
+      "whole_native_pairs": 768,
+      "different_native_pairs": 0,
+      "physical_fields_equal_to_same_filter_control": true,
+      "physical_fields_changed_by_nearest_vs_Automatic": 1152
+    },
+    "mixed_ownership": {
+      "observations_per_profile": 512,
+      "candidate_RGB_checks": 2097152,
+      "candidate_alpha_checks": 1572864,
+      "wrong_candidate_RGB_or_alpha": 0,
+      "stale_GPU_samples_per_profile": 147456,
+      "physical_depth_stencil_Z_rejection_and_GB_masks_preserved": true,
+      "Automatic_candidate_wrong_RGB": 591396
+    },
+    "original_native_suite": {
+      "qualified_configurations": 4,
+      "cases_per_configuration": 14404,
+      "checks_per_configuration": 1366103543,
+      "failures": 0,
+      "strict_Flush_flag": true,
+      "all_optional_diagnostics_qualified": false,
+      "limit": "Optional legacy raw-Freeze supersampled RTA history is not certified. First wrapper attempt logged before setvbuf and is retained as diagnostic; the qualified wrapper logs after the unchanged original fixture returns."
+    },
+    "source": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/phase-native-coherence-02/phase-status.json",
+      "bytes": 5149,
+      "sha256": "ea7ff94d13323b6acad1d1b728243c0341fdc1f427de5a0f3d04ed02bc8c2032"
+    }
+  },
+  "actual_game_controls": {
+    "runs": 14,
+    "private_variant_runs": 12,
+    "unmodified_reference_runs": 2,
+    "whole_sampled_images": 140,
+    "dummy_audio_only": true,
+    "visible_window_opened": false,
+    "games": {
+      "gow1": {
+        "profiles": [
+          "cached-reference",
+          "original",
+          "roundout",
+          "prior-auto",
+          "prior-nearest",
+          "envelope-auto",
+          "envelope-nearest"
+        ],
+        "frames_per_run": 3001,
+        "sampled_images_per_run": 10,
+        "capture_dimensions": [
+          1024,
+          896
+        ],
+        "scale": 2,
+        "same_EE_VU_AOT_for_all_profiles": true,
+        "AOT_archive_sha256": "7e54fa8f3d9ef15bca8a21a8e3c058493f0f503629182beb5a4e3439b2bf13e6",
+        "AOT_runtime_headers_checked": 13,
+        "GS_staged_runtime_headers_checked": 13,
+        "cached_original_runner_qualified_against_interposed_original": true,
+        "ordered_GS_commands_and_cycles_equal": true,
+        "sampled_whole_images_and_entire_WAV_equal": true,
+        "entire_GS4_payload_equal_in_all_seven_snapshots": true,
+        "GS4_bytes": 7741149,
+        "raw_snapshot_differences": {
+          "roundout": 11,
+          "prior-auto": 12,
+          "prior-nearest": 12,
+          "envelope-auto": 12,
+          "envelope-nearest": 12,
+          "cached-reference": 11
+        },
+        "raw_differences_only_in_compiler_measured_Thread_padding": true,
+        "Thread_bytes": 768,
+        "Thread_padding_intervals_half_open": [
+          [
+            60,
+            64
+          ],
+          [
+            72,
+            80
+          ]
+        ],
+        "snapshots_normalized_or_rewritten": false,
+        "snapshot_frame": 3000
+      },
+      "gow2": {
+        "profiles": [
+          "cached-reference",
+          "original",
+          "roundout",
+          "prior-auto",
+          "prior-nearest",
+          "envelope-auto",
+          "envelope-nearest"
+        ],
+        "frames_per_run": 3001,
+        "sampled_images_per_run": 10,
+        "capture_dimensions": [
+          1024,
+          896
+        ],
+        "scale": 2,
+        "same_EE_VU_AOT_for_all_profiles": true,
+        "AOT_archive_sha256": "e8e1c31d8ed73540865b688ea36d4ec0d59f7063c4362babf63427ec3357b26b",
+        "AOT_runtime_headers_checked": 13,
+        "GS_staged_runtime_headers_checked": 13,
+        "cached_original_runner_qualified_against_interposed_original": true,
+        "ordered_GS_commands_and_cycles_equal": true,
+        "sampled_whole_images_and_entire_WAV_equal": true,
+        "entire_GS4_payload_equal_in_all_seven_snapshots": true,
+        "GS4_bytes": 7935622,
+        "raw_snapshot_differences": {
+          "roundout": 16,
+          "prior-auto": 14,
+          "prior-nearest": 15,
+          "envelope-auto": 16,
+          "envelope-nearest": 15,
+          "cached-reference": 15
+        },
+        "raw_differences_only_in_compiler_measured_Thread_padding": true,
+        "Thread_bytes": 768,
+        "Thread_padding_intervals_half_open": [
+          [
+            60,
+            64
+          ],
+          [
+            72,
+            80
+          ]
+        ],
+        "snapshots_normalized_or_rewritten": false,
+        "snapshot_frame": 3000
+      }
+    },
+    "FIFO_result_exercised": false,
+    "equal_FIFO_digest_is_domain_only": true
+  },
+  "open_gates": [
+    "Actual partial or holed GIF uploads after a GPU-only seed, channel ownership, PSM/stride aliases and stale overlapping views.",
+    "DATE, feedback, colorclip, DS-as-RT and physical coverage outside the qualified programs and game intervals.",
+    "Filtering policy that preserves literal memory and physical quality; no default accepted from the nearest controls.",
+    "Prior unexplained cold zero captures and alpha discrepancies remain preserved and unwaived.",
+    "Independent PS2 fidelity, full campaigns, focused FPS, physical audio/AV sync, window transitions and platform distribution."
+  ],
+  "reproduction": {
+    "private_build": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/gow-quality-03/build-result.json",
+      "bytes": 220904,
+      "sha256": "79a7083f7f541316a83d6a5d4df1fec7cf188b2b7a221e5258a93c7ed6764b9f"
+    },
+    "variant_runs": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/gow-quality-03/result.json",
+      "bytes": 202221,
+      "sha256": "40b74eaf306d73b19d10ad689a6a603393e2326340b335e768dd025a001eaf72"
+    },
+    "reference_runs": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/gow-quality-reference-01/result.json",
+      "bytes": 175054,
+      "sha256": "981e2588a55c3bb5046f0d0be62f424270f90cbb31e51a3edd3bca598ae8217e"
+    },
+    "comparison": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/gow-quality-analysis-01/result.json",
+      "bytes": 319904,
+      "sha256": "eb13e2828c0bce5038bddfa7c1edccf5bafe6d83f35c9fc1b550aa36e467ce83"
+    },
+    "ABI_classification": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/gow-quality-classification-01/result.json",
+      "bytes": 15498,
+      "sha256": "4c2c92b79310e5a29d7b63dec83dfe38f9ddcf208ee86fb218ba4e814a17be12"
+    },
+    "coverage_limits": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/gow-quality-analysis-01/coverage-limits.json",
+      "bytes": 2466,
+      "sha256": "d99297fcc3ba1c9b4c592acaf49526330e2b60cde25ae3673a99144f73ab2535"
+    }
+  }
+}
