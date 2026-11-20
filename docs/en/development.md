@@ -278,6 +278,9 @@ targets, known GPU content and growth at 1×–4×: CPU memory, physical source,
 consumer and FIFO. It emits
 counters without retaining a capture matrix. Literal nearest and original
 filtered-shader expectations are explicit.
+The native suite adds 768 direct-read rectangles across eight CT/Z layouts
+at 1×–4×: verified GPU input, literal conversion and whole VRAM. Normal
+execution writes no captures. [Scope](../evidence/gs-native-readback.json).
 In the Metal fixture, `--strict-flush-invariance` compares saving with running
 without saving; C66 passes the qualified suite. GS4 transport and cache
 coherence are checked separately. The `--strict-upscaled-rta-history`

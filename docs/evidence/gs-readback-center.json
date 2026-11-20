@@ -47,7 +47,8 @@
     ],
     "default_backend_changed": false,
     "new_GPU_wait_or_per_frame_readback": false,
-    "class_layout_or_shader_code_changed": false
+    "class_layout_or_shader_code_changed": false,
+    "helper_source_commit": "c040cb17a7bb71074e1f9d1c5cd67ed1e08acacc"
   },
   "own_GPU_matrix": {
     "result": {
@@ -670,7 +671,7 @@
       "sha256": "7ebdcf64b83173d8f8e946abc2266afca0f7d317718c281b31dbfe992250a625"
     },
     "origin": {
-      "private_file": ".work/gs-native-smoke/1795059112334368000/Project d'Ação/.work/ps2recomp/native-gs/artifacts/1e7c99230dc655e7f21b31ecdd9d45703f3b41e5f3b5b8cd233513b4f260451d/origin.json",
+      "private_file": ".work/gs-native-smoke/1795059112334368000/Project d'A\u00e7\u00e3o/.work/ps2recomp/native-gs/artifacts/1e7c99230dc655e7f21b31ecdd9d45703f3b41e5f3b5b8cd233513b4f260451d/origin.json",
       "bytes": 35788,
       "sha256": "1e7c99230dc655e7f21b31ecdd9d45703f3b41e5f3b5b8cd233513b4f260451d"
     },
@@ -864,5 +865,6 @@
     "Default adoption and retirement of superseded components after acceptance",
     "Actual Linux/Vulkan and Windows/D3D12 builders and runs",
     "Paid Apple Developer identity unavailable; physical replacement controller absent"
-  ]
+  ],
+  "current_native_format_extension": "gs-native-readback.json"
 }

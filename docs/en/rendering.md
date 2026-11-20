@@ -177,6 +177,19 @@ retaining state formats does not imply cross-version byte equality. Other format
 retain separate acceptance criteria.
 [C58 contract, data and limits](../evidence/gs-readback-center.json).
 
+The regression also covers direct CT32/24/16/16S and Z32/24/16/16S
+readback at 1×–4×. Known physical inputs check RGB5A1, Z integers exactly
+representable in f32, the preserved high byte in 24-bit layouts and the
+entire VRAM outside each rectangle. The 576 RGBA32/Z32 rectangles at 1×–8×
+remain; the extension adds 768 rectangles.
+
+This test uses complete `valid`, empty `dirty` and RTA off, BW1 and a full
+read before cropped reads. Expected placement reuses the GS scalar
+addresses; it is not an independent reference for physical PS2 swizzling.
+Growth, pending uploads, aliases, general Z values and scenes retain
+separate acceptance. [Coverage](../evidence/gs-native-readback.json).
+
+
 
 ## Pixels delivered by a partial upload
 

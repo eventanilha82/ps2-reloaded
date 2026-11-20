@@ -184,6 +184,19 @@ formato de estado preservado não implica igualdade de bytes entre versões. Out
 desempenho sustentado mantêm critérios próprios.
 [Contrato, dados e limites C58](evidence/gs-readback-center.json).
 
+A regressão também cobre leitura direta de CT32/24/16/16S e
+Z32/24/16/16S em 1×–4×. Entradas físicas conhecidas conferem RGB5A1,
+inteiros Z exatamente representáveis em f32, preservação do byte alto em
+24 bits e toda a VRAM fora do recorte. Os 576 recortes RGBA32/Z32 em
+1×–8× permanecem; a extensão acrescenta 768 recortes.
+
+Esse teste usa `valid` completo, `dirty` vazio e RTA desativado, com BW1 e
+leitura integral antes dos recortes. A colocação esperada reutiliza os
+endereços escalares do GS; não é uma referência independente do swizzle
+físico do PS2. Crescimento, uploads pendentes, aliases, valores Z gerais
+e cenas mantêm aceite próprio. [Cobertura](evidence/gs-native-readback.json).
+
+
 
 ## Pixels entregues por upload parcial
 

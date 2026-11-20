@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "host": "Apple M4 / macOS ARM64 / native GS Metal",
+  "scope": "Readback regression only; no renderer/shader/AOT/default or game receipt change. Existing C66 target-to-VRAM Read and original conversion shaders.",
+  "base_main": "c040cb17a7bb71074e1f9d1c5cd67ed1e08acacc",
+  "helper": {
+    "path": "native/gs_wgpu/tests/readback_center.inc",
+    "SHA256": "0223c76ca1269a9cd263c556a9a3ffb633fe6a8738692338568675f44d7dae48",
+    "legacy_RGBA32_Z32_rectangles": 576,
+    "legacy_scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "legacy_body_preserved_except_function_name": true,
+    "new_rectangles": 768,
+    "new_CASE_assertions": 1856,
+    "new_checks": 817856112,
+    "private_nominal_CASE_sequence_preserved": true,
+    "no_artifact_writer_or_poison_switch": true
+  },
+  "matrix": {
+    "layouts": [
+      "PSMCT32",
+      "PSMCT24",
+      "PSMCT16",
+      "PSMCT16S",
+      "PSMZ32",
+      "PSMZ24",
+      "PSMZ16",
+      "PSMZ16S"
+    ],
+    "scales": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "dimensions": [
+      [
+        64,
+        64
+      ],
+      [
+        31,
+        27
+      ]
+    ],
+    "patterns_per_layout": 2,
+    "rectangles_per_input": 6,
+    "physical_inputs_per_arm": 128,
+    "whole_fields_per_arm": 3328,
+    "whole_fields_total": 6656,
+    "whole_VRAM_bytes_per_read": 4194304,
+    "nominal": {
+      "cases": 1856,
+      "checks": 817856112,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "actual_GPU_input_mutation": {
+      "cases": 1856,
+      "checks": 817856112,
+      "failures": 2036512,
+      "host_errors": 0
+    },
+    "mutation_mismatches": {
+      "VRAM_u32_words": 882592,
+      "native_values": 1153920
+    },
+    "mutation_detected_in_all_768_rectangles": true
+  },
+  "input_and_oracle": {
+    "physical_inputs_observed": true,
+    "center": "N*x+floor(N/2), N*y+floor(N/2)",
+    "RGB5A1": "R[7:3], G[7:3], B[7:3], A7 packed into native16",
+    "Z16_Z24": "Chosen native integers of at most24bits, converted exactly to f32/2^32",
+    "Z32": "Chosen exactly representable multiples of256; not all32bit numeric inputs",
+    "format24": "CPU high byte preserved; low24bits written",
+    "exterior": "Whole raw4MiB VRAM compared; every unreceived/exterior bit retained",
+    "placement": "Original scalar GSLocalMemory PixelAddress functions; not independent physical PS2 swizzle truth",
+    "negative_control": "Actual GPU R bit3 or representable Z native bit0/Z32bit8 flipped; literal expected fields unchanged"
+  },
+  "finite_state": {
+    "valid": "complete target",
+    "dirty": "empty",
+    "RTA": false,
+    "TBW": 1,
+    "base_blocks": {
+      "color": 0,
+      "depth": 1024
+    },
+    "read_order": "Full rectangle followed by five crops; physical input observed first. Not a cold-start qualification.",
+    "no_GIF_upload_growth_or_texture_consumer_proof": true
+  },
+  "retention": {
+    "format": "Complete fields directly Zstd1; hardlink only after whole-vector equality",
+    "private_matrix_allocated_bytes": 60448768,
+    "limit_bytes": 134217728,
+    "permanent_payload_deletion": false,
+    "new_game_captures": 0
+  },
+  "Rust_component_builder": {
+    "API": "gs_component::build_for_backend(Metal)",
+    "private_offline_caller": true,
+    "dependencies_all_in_root_lock": true,
+    "release_profile_matches_root": true,
+    "warm_upstream_cache_reused": true,
+    "component_input_changes": [
+      "tests/readback_center.inc"
+    ],
+    "strict_native": {
+      "cases": 18223,
+      "checks": 2203154169,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "all_production_archive_member_payloads_unchanged": true,
+    "whole_archive_container_normalization": false,
+    "previous_origin_CDB_six_archives_checker_preserved": true,
+    "normal_and_native_game_receipts_runners_cards_preserved": true,
+    "new_game_replay_or_game_compatibility_claim": false
+  },
+  "prior_RTA_diagnostic": {
+    "last_measured_failures": 95876,
+    "remeasured_here": false,
+    "closed": false
+  },
+  "private_receipts": {
+    ".work/m6-readback-roi/2026-11-19/native-formats-readback-01/protocol.json": "43ab39a7b4edbc2eafa0909b7b1365cfb64d225c1b267badc27e17634ff323d7",
+    ".work/m6-readback-roi/2026-11-19/native-formats-readback-01/result.json": "b060c0500e30a81a8d7f2f90d22605f133bcdf9eb00ec0e2400a6c780f2310b1",
+    ".work/m6-readback-roi/2026-11-19/native-formats-public-proposal-01/result.json": "cedaed9acb9a2daf70372813779a86ae06d57dfba851aa85dc7681b0d66368e8",
+    ".work/m6-readback-roi/2026-11-19/native-formats-integrated-01/source.json": "5c744cdbb988d65b13be65430c793915b9de5a107892f352fcf01f2685ea5526",
+    ".work/m6-readback-roi/2026-11-19/native-formats-integrated-01/build-result.json": "e831c0e2d8d2d91a6e2101ebd1ad28804c5f66cdeb19f547f1362dd6888e672b"
+  },
+  "limits": [
+    "Direct Read under the finite state above; pending CPU writes, native-format growth, reinterpreted aliases, filtering and scene fidelity remain open.",
+    "No independent physical PS2 memory-layout, rendering, timing, campaign or AV oracle.",
+    "No new game replay, physical audio/controller, focus/window/FPS, default adoption, distribution trust or native Linux/Windows acceptance.",
+    "M5, M6 and M7 remain incomplete."
+  ]
+}

@@ -280,6 +280,9 @@ O argumento `--partial-growth-only` verifica 80 cenários de uploads
 CT32/CT24/H8/H4 sobre targets CT32, com conteúdo GPU conhecido e crescimento
 em 1×–4×: CPU, fonte física, consumidor e FIFO. Emite contadores sem gravar uma matriz de capturas. As expectativas
 nearest por bit e filtradas pelo shader original são explícitas.
+A suíte nativa acrescenta 768 recortes de readback direto em oito layouts
+CT/Z em 1×–4×: entrada GPU conferida, conversão literal e VRAM inteira.
+Não grava capturas no uso normal. [Escopo](evidence/gs-native-readback.json).
 Na fixture Metal, `--strict-flush-invariance` compara salvar com executar
 sem salvar; C66 passa no conjunto qualificado. O transporte GS4 e a
 coerência do cache são verificados separadamente. O diagnóstico

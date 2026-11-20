@@ -10,6 +10,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | M7 | C60/GS4 package and manual update qualified on the same prepared Mac: AOT/cards/old artifacts preserved, DMA condition and both GoW restores checked. Ad hoc; Apple trust, clean machines and Linux/Windows remain open. [Scope](../evidence/macos-c60-update.json) |
+| CT/Z readback | Eight layouts at 1×–4×: conversion/phase, 24-bit mask and whole VRAM checked in 768 rectangles; strict suite passes. Tests/docs only; growth/dirty/aliases and scenes remain open. [Scope](../evidence/gs-native-readback.json) |
 | CT24/H8 fields | RGB24/Alpha8 writes into CT32 targets checked at 1×–4×: complement, growth, consumer and FIFO. Permanent 80-scenario regression and strict suite pass; game executables preserved. Broader fidelity and interactive acceptance remain open. [Scope](../evidence/gs-layout-fields.json) |
 | C66 GS/Metal coherence | Opt-in CPU/GPU fields, growth and conservative coverage. Strict Flush passes; both-game 2× restores retain all 61 images, entire final state, cycles and PCM, with controls. General fidelity and window/FPS acceptance remain open. [Scope](../evidence/gs-target-coherence.json) |
 | M6 | GS/Metal prioritized on macOS; target selection and experimental Rust/CMake build. Opt-in CLI qualified; adoption, transitions and both-game acceptance pending; GS/wgpu experimental |

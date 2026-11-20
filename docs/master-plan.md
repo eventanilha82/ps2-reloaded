@@ -156,6 +156,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
 
 ### M6 — GPU, desempenho e qualidade
 
+- [x] Readback direto de oito layouts CT/Z em 1×–4×: 768 recortes,
+  RGB5A1/Z literal, máscara de 24 bits e exterior da VRAM inteira.
+  Regressão legada preservada; controle de entrada e builder Rust conferidos.
+  Crescimento/dirty/aliases e fidelidade de cenas mantêm aceite próprio.
+  [Escopo](evidence/gs-native-readback.json).
+
 - [x] Campos CT24/H8 sobre targets CT32: 32 cenários físicos adicionais
   em 1×–4×, com complemento GPU, crescimento, consumidor e FIFO.
   Regressão permanente ampliada para 80 cenários; builder Rust, suíte

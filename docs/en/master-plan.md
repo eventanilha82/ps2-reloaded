@@ -155,6 +155,12 @@ and full campaigns explicit.
 
 ### M6 — GPU, performance and quality
 
+- [x] Direct readback across eight CT/Z layouts at 1×–4×: 768 rectangles,
+  literal RGB5A1/Z, 24-bit mask and entire VRAM exterior. Legacy regression
+  retained; actual-input control and Rust builder checked. Growth/dirty/aliases
+  and scene fidelity retain separate acceptance.
+  [Scope](../evidence/gs-native-readback.json).
+
 - [x] CT24/H8 fields in CT32 targets: 32 additional physical scenarios at
   1×–4× with GPU complements, growth, actual consumer and FIFO. Permanent
   regression extended to 80 scenarios; Rust builder, strict suite and
