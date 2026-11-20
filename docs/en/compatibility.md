@@ -92,10 +92,13 @@ window or sustained-FPS acceptance.
 [C56 evidence](../evidence/gs-metal-target-state.json).
 
 C57 also retains unfinished vertices/cursors in GS4 and repeats all
-61 post-load frames, state and PCM for both games at 2×. Transport passes;
-C66 complements transport with cache coherence: the strict Flush-invariance
-suite passes. General fidelity remains open.
-[C66](../evidence/gs-target-coherence.json). [C57 scope](../evidence/gs-primitive-state.json).
+61 post-load frames, state and PCM for both games at 2×. C66 adds cache
+coherence and passes the strict Flush suite. Current-C66 restores also
+retain all 61 images, entire final state, cycles and PCM in new processes;
+changed input alters 28/29 images, state and audio. This is a same-runtime
+snapshot test, without new save points, independent fidelity, campaign,
+window or FPS acceptance.
+[C66](../evidence/gs-target-coherence.json) · [C57 scope](../evidence/gs-primitive-state.json).
 
 The C60/GS4 package updates the runtime using both games' retained AOT
 and preserves cards/previous artifacts. In the same C60 runner, restores

@@ -264,8 +264,111 @@
     "Finite own GS contracts and two sampled game replays, not general PS2 or all-format fidelity.",
     "Odd-row packed input, native16/depth/reinterpreted aliases and additional DATE/feedback/interlacing interactions require separate qualification.",
     "H4 forced filtering matches the original full-alpha shader policy; literal nibble differences remain retained as a distinct diagnostic.",
-    "Whole game snapshots remain unequal; every differing byte maps to independently measured current Thread padding. No bytes or clocks were normalized.",
-    "No campaign, new real checkpoint load, physical controller, focused FPS, physical audio/AV sync, window-transition, default adoption or cross-platform acceptance.",
+    "Boot snapshots compared across C65/C66 remain unequal; every differing byte maps to independently measured current Thread padding. No bytes or clocks were normalized.",
+    "No campaign, new memory-card save point, physical controller, focused FPS, physical audio/AV sync, window-transition, default adoption or cross-platform acceptance.",
     "M5, M6 and M7 remain incomplete."
-  ]
+  ],
+  "current_C66_checkpoint_roundtrip": {
+    "implementation_HEAD": "e69a869c24a2f37bc0b8afbb180865bfc7e33423",
+    "reference": "Same-runtime continuous execution from the original current-C66 frame3000 state. Cut3060, final save3120/stop3121. First post-load frame3061 included. No normalization, tolerance or alignment search.",
+    "games": {
+      "gow1": {
+        "game": "gow1",
+        "same_C66_runtime_seed_frame": 3000,
+        "cut_frame": 3060,
+        "final_state_frame": 3120,
+        "stop_frame": 3121,
+        "scale": 2,
+        "first_segment_images_equal": 61,
+        "postload_images_equal": 61,
+        "postload_images_checked": 61,
+        "first_postload_frame_included": 3061,
+        "whole_final_state_equal": true,
+        "EE_cycles_equal": true,
+        "EE_cycles": 15355679762,
+        "observer_cut_state_equal": true,
+        "observer_audio_equal": true,
+        "observer_all_images_equal": true,
+        "PCM": {
+          "observed_submission_boundary": 48064,
+          "prefix_equal": true,
+          "whole_suffix_equal": true,
+          "continuous_stereo_frames": 96928,
+          "resumed_stereo_frames": 48864,
+          "resumed_nonzero": true,
+          "resumed_PCM_SHA256": "49470ee948bc1bc7a50ce4d3abd2ee22ee088c6347ef57d9c217988d79b787a3"
+        },
+        "input_control": {
+          "changed_press": "3090:cross:8 -> 3090:triangle:8",
+          "changed_images": 28,
+          "first_changed_frame": 3094,
+          "state_different": true,
+          "PCM_different": true
+        },
+        "retained_unique_bytes": 125194240,
+        "original_runner_unchanged": true,
+        "private_card_unchanged": true
+      },
+      "gow2": {
+        "game": "gow2",
+        "same_C66_runtime_seed_frame": 3000,
+        "cut_frame": 3060,
+        "final_state_frame": 3120,
+        "stop_frame": 3121,
+        "scale": 2,
+        "first_segment_images_equal": 61,
+        "postload_images_equal": 61,
+        "postload_images_checked": 61,
+        "first_postload_frame_included": 3061,
+        "whole_final_state_equal": true,
+        "EE_cycles_equal": true,
+        "EE_cycles": 15355679763,
+        "observer_cut_state_equal": true,
+        "observer_audio_equal": true,
+        "observer_all_images_equal": true,
+        "PCM": {
+          "observed_submission_boundary": 48064,
+          "prefix_equal": true,
+          "whole_suffix_equal": true,
+          "continuous_stereo_frames": 96928,
+          "resumed_stereo_frames": 48864,
+          "resumed_nonzero": true,
+          "resumed_PCM_SHA256": "242dcfadffb75831498dd08e4d793507cf4a4dbe5ebd1acadd4a430e827a129b"
+        },
+        "input_control": {
+          "changed_press": "3090:cross:8 -> 3090:triangle:8",
+          "changed_images": 29,
+          "first_changed_frame": 3093,
+          "state_different": true,
+          "PCM_different": true
+        },
+        "retained_unique_bytes": 133939200,
+        "original_runner_unchanged": true,
+        "private_card_unchanged": true
+      }
+    },
+    "different_input_is_required_control": true,
+    "observer": "A private SPU2 bridge logs actual submitted PCM count at state entry; its first-segment images, checkpoint and WAV must match the original executable. Original AOT/GS/DSP and public tree remain unchanged.",
+    "memory_card_save_point_added": false,
+    "game_FIFO_returns_exercised": false,
+    "retention": {
+      "raw_PPM_and_snapshot_bytes_reconstructed_exactly": true,
+      "PPM": "Existing libwebp lossless RGB plus exact original PPM header; raw SHA/length checked.",
+      "snapshot": "Existing Zstd CLI --patch-from original C66 seed; fixed reference path/length/SHA, raw SHA/length checked.",
+      "retained_limit_bytes_per_game": 134217728,
+      "first_GoW_I_continuous_not_rerun_after_storage_stop": true,
+      "raw_payloads_recoverable": true,
+      "later_scratch_and_redundant_encodings_moved_to_Trash": true
+    },
+    "private_receipts": {
+      ".work/m6-readback-roi/2026-11-19/c66-game-roundtrip-01/result.json": "e04f00d72db3dee66d691b52b95f3fba2d7e042fb6c032014ccf2f5db2a24319",
+      ".work/m6-readback-roi/2026-11-19/c66-game-roundtrip-01/protocol.json": "535ce38c77d4a6dfd3c3b49a86f7e3b89b97d6b921f3f9de3e36c22f1fbb8b71",
+      ".work/m6-readback-roi/2026-11-19/c66-game-roundtrip-01/worker.py": "73a85967eef7188c8c9ef154ec29d39ca273e76d389501f8d4cd777d6c7ac61f",
+      ".work/m6-readback-roi/2026-11-19/c66-game-roundtrip-01/c66_retained_payloads.py": "0c26818ce673db9892b34a176c1be968d695d74e3293173aebe84f403c5cb3bb",
+      ".work/m6-readback-roi/2026-11-19/c66-game-roundtrip-01/storage-amendment-01/result.json": "a76548700a8ee7fb5487f6b9e8c284267c6d486889c39591e7acb1b8d23974b1",
+      ".work/m6-readback-roi/2026-11-19/c66-game-roundtrip-01/storage-amendment-01/prefix-result.json": "ff2c48b46e6ac08b6a2541ffe96152f8a2dca669e62d46843635bc184f57d9df",
+      ".work/m6-readback-roi/2026-11-19/c66-game-roundtrip-01/codec-toolchain.json": "3db9be5616f6a653b6c5b91f070531f55c42c2b59639e23c8016bb778c99c2c0"
+    },
+    "limits": "Finite checkpoint intervals in the same runtime. No new memory-card save point, independent PS2 timing/behavior oracle, campaign, physical controller, physical audio/AV-sync, focused FPS/window or general M5-M7 acceptance."
+  }
 }

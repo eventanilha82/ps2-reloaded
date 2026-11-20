@@ -321,10 +321,16 @@ the actual consuming sprite destination and FIFO. Nearest uses literal owner
 composition; filtered cases use a known source and original shaders, without
 deriving expected coverage from cache-emitted dirty rectangles.
 
-Both 2× GoW replays preserve sampled images, PCM, cycles and GS4 against C65;
-they exercise neither FIFO returns nor loading the newly created checkpoint.
-Additional formats, aliases, DATE, feedback, campaigns and windowed
-performance remain under validation.
+Both 2× boot replays preserve sampled images, PCM, cycles and GS4 against
+C65. A separate current-C66 round loads frame 3000, saves at 3060 and resumes
+in a new process: all 61 post-load frames, entire final state, cycles and PCM
+match continuous execution. The PCM boundary is observed at save; changing
+one input changes images, state and audio. No normalization or alignment
+search is used.
+
+This snapshot test adds neither memory-card save points nor an independent
+PS2 reference. Game FIFO returns, additional formats, aliases, DATE, feedback,
+campaigns and windowed performance remain under validation.
 [C66 contract and limits](../evidence/gs-target-coherence.json) ·
 [Upload phase](../evidence/gs-preload-phase.json) ·
 [Flush boundary](../evidence/gs-freeze-boundary.json).

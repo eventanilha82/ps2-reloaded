@@ -155,6 +155,11 @@ and full campaigns explicit.
 
 ### M6 — GPU, performance and quality
 
+- [x] Current-C66 restores in fresh processes for both GoWs at 2×: all 61
+  post-load images, entire final state, cycles and PCM equal continuous
+  execution. Observed PCM boundary and changed-input control checked;
+  this adds no save point or independent PS2 comparison.
+  [Scope](../evidence/gs-target-coherence.json).
 - [x] C66 GS/Metal coherence: conservative coverage, margins synchronized
   before Map, CPU/GPU field preservation and current-write discard permission.
   Payload/growth regression at 1×–4×, strict Flush and 2× GoW replays checked;

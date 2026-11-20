@@ -93,10 +93,13 @@ timing independente, escuta, janela ou FPS sustentado.
 [Evidência C56](evidence/gs-metal-target-state.json).
 
 C57 conserva também os vértices/cursores pendentes no GS4 e repete os
-61 frames pós-load, estado e PCM dos dois jogos em 2×. O transporte passa;
-o transporte é complementado pela coerência C66: o conjunto estrito de
-invariância de Flush passa. Fidelidade geral segue aberta.
-[C66](evidence/gs-target-coherence.json). [Escopo C57](evidence/gs-primitive-state.json).
+61 frames pós-load, estado e PCM dos dois jogos em 2×. C66 complementa o
+transporte com coerência de cache e passa no conjunto estrito de Flush.
+As retomadas atuais C66 também conservam 61/61 imagens, estado final inteiro,
+ciclos e PCM em processos novos; mudança de input altera 28/29 imagens,
+estado e áudio. É um teste de snapshot no mesmo runtime, sem novo save point,
+fidelidade independente ou aceite de campanha, janela e FPS.
+[C66](evidence/gs-target-coherence.json) · [Escopo C57](evidence/gs-primitive-state.json).
 
 O pacote C60/GS4 atualiza o runtime reutilizando AOT dos dois jogos e
 preservando cards/artefatos anteriores. No mesmo runner C60, as retomadas

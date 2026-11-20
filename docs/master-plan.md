@@ -156,6 +156,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
 
 ### M6 — GPU, desempenho e qualidade
 
+- [x] Retomadas C66 em processos novos, nos dois GoWs em 2×: 61/61 imagens
+  pós-load, estado final inteiro, ciclos e PCM iguais à continuação.
+  Fronteira PCM observada e controle de input conferidos; não é um novo
+  save point ou comparação independente de PS2.
+  [Escopo](evidence/gs-target-coherence.json).
 - [x] Coerência GS/Metal C66: cobertura conservadora, margens sincronizadas
   antes de Map, campos CPU/GPU preservados e descarte por escrita atual.
   Regressão de payload/crescimento em 1×–4×, Flush estrito e replays 2× dos

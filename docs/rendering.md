@@ -330,10 +330,16 @@ destino do sprite consumidor e FIFO. Nearest usa composição literal dos
 campos de origem; os casos filtrados usam uma fonte conhecida e os shaders originais,
 sem obter a geometria esperada dos dirty rects emitidos pelo cache.
 
-Os replays dos GoWs em 2× preservam as imagens amostradas, PCM, ciclos e
-GS4 contra C65; não exercitam retorno FIFO nem load do checkpoint criado.
-Formatos adicionais, aliases, DATE, feedback, campanhas e desempenho com
-janela continuam em validação.
+Os replays de boot dos GoWs em 2× preservam imagens amostradas, PCM, ciclos
+e GS4 contra C65. Uma rodada no próprio C66 carrega o estado do frame 3000,
+salva no 3060 e retoma em processo novo: os 61 frames pós-load, o estado
+final inteiro, ciclos e PCM coincidem com a continuação. A fronteira do PCM
+é observada no save; uma mudança de comando altera imagens, estado e áudio.
+Não há normalização ou busca de alinhamento.
+
+Esse teste de snapshot não acrescenta save points de memory card ou referência
+independente de PS2. Retorno FIFO nos jogos, formatos adicionais, aliases,
+DATE, feedback, campanhas e desempenho com janela continuam em validação.
 [Contrato e limites C66](evidence/gs-target-coherence.json) ·
 [Fase do upload](evidence/gs-preload-phase.json) ·
 [Fronteira de Flush](evidence/gs-freeze-boundary.json).
