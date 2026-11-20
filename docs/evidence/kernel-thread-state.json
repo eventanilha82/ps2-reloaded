@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "scope": "General EE snapshot Thread POD/ABI observation, isolated during C67 game integration. Diagnostic only; no serializer/runtime change.",
+  "snapshot_format": 13,
+  "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "source_file": "runtime/src/kernel.cpp",
+  "effective_source_SHA256": "e7435206a31c8d8399aaf46117392ae18418abf29247ca157cb5f69dfeb4394d",
+  "effective_kernel_object_SHA256": "e606baadbd27bd52c03b54f041f16d129bf3aa5cad4a9048ddfe3d1f4c7e2a0d",
+  "kernel_source_and_object_equal_C66_C67": true,
+  "serialization": "state::Stream::map(g_threads) serializes Thread as a complete POD.",
+  "compiler_observation": {
+    "host": "macOS ARM64",
+    "real_staged_Ninja_flags": true,
+    "syntax_only_no_object_rewrite": true,
+    "Thread_bytes": 768,
+    "Thread_alignment": 16,
+    "map_key_bytes": 4,
+    "field_offsets": {
+      "id": 0,
+      "status": 4,
+      "priority": 8,
+      "init_priority": 12,
+      "entry": 16,
+      "stack": 20,
+      "stack_size": 24,
+      "gp": 28,
+      "heap": 32,
+      "option": 36,
+      "attr": 40,
+      "wakeups": 44,
+      "suspends": 48,
+      "wait": 52,
+      "wait_id": 56,
+      "order": 64,
+      "context": 80
+    },
+    "padding_byte_intervals_half_open": [
+      [
+        60,
+        64
+      ],
+      [
+        72,
+        80
+      ]
+    ]
+  },
+  "games": {
+    "gow1": {
+      "snapshot_frame": 3000,
+      "snapshot_bytes": 45651600,
+      "whole_raw_snapshot_equal": false,
+      "different_raw_bytes": 10,
+      "all_differences_in_proven_ABI_gaps": true,
+      "raw_snapshot_modified": false
+    },
+    "gow2": {
+      "snapshot_frame": 3000,
+      "snapshot_bytes": 45845947,
+      "whole_raw_snapshot_equal": false,
+      "different_raw_bytes": 12,
+      "all_differences_in_proven_ABI_gaps": true,
+      "raw_snapshot_modified": false
+    }
+  },
+  "disposition": "Keep raw differences and hashes. Replace ABI-dependent POD serialization with explicit versioned fields and legacy reading in a separate change.",
+  "private_receipts_SHA256": {
+    ".work/m5-fpu-minmax/2026-11-20/games-replay-01/result.json": "bd9a25e087a4e1d1fd0228ccb163c2cca16649cc8cf97e60b5d4c6c601983339",
+    ".work/m5-fpu-minmax/2026-11-20/boot-state-layout-01/result.json": "859e9cd151e94bed2b8984604c418c72bc6bdc59d1aececfab7a8457f877552c",
+    ".work/m5-fpu-minmax/2026-11-20/boot-state-layout-01/compile-protocol.json": "a47204bce184ab79bef61db7120fc34da973a6fe589ff5b49516391c7e10c707",
+    ".work/m5-fpu-minmax/2026-11-20/boot-state-layout-01/Thread-layout.txt": "b3e6d097580054ef0c0bea68e345da5ecd9e8abc3d1a0e89245b139caaf9dfad",
+    ".work/m5-fpu-minmax/2026-11-20/games-retained-01/result.json": "e74b8ecd74206b55ff27dbd4afb527fdb4a28d340af296943e6c7b107d7908cd"
+  },
+  "limits": [
+    "Two finite cold-boot observations and one measured compiler ABI, not a whole-runtime determinism or portability proof.",
+    "Raw boot snapshots remain unequal; no bytes were masked, dropped or zeroed to pass a comparison.",
+    "No named-field difference outside these ABI gaps was observed in these exact snapshots; no independent PS2-state or timing acceptance follows.",
+    "The serializer correction and regression remain open."
+  ]
+}

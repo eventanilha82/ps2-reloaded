@@ -89,8 +89,12 @@ open while independent work may continue.
 ### M5 — Differential validation
 
 - [x] EE MIN/MAX: logical encoding selection, 72 published lines in 432 AOT
-  contexts; relational/VU keys and flag implementation preserved. Additional
-  physical data and game revalidation remain open. [C67](../evidence/fpu-minmax.json).
+  contexts; relational/VU keys and flag implementation preserved. Fresh GoW
+  AOT/GS and short 2× restores checked; additional physical data and broader
+  progression remain open. [C67](../evidence/fpu-minmax.json).
+- [ ] Version EE-thread serialization by fields with legacy reading. The
+  current POD includes ABI padding; raw differences remain recorded.
+  [Diagnostic](../evidence/kernel-thread-state.json).
 
 - [x] DMA branch condition: six published observations and eight BC0 delay/annul
   contracts, plus 196,914 own MMIO/state checks. No whole-DMA timing acceptance.

@@ -97,7 +97,7 @@
     "existing_generator_revision_regenerates_EE": true,
     "existing_header_archive_binding_retained": true,
     "game_runner_receipts_cards_unchanged": true,
-    "new_game_build_or_replay_here": false,
+    "new_game_build_or_replay_here": true,
     "GS_CMake_fingerprint_reaudited": true,
     "own_GS_Metal_SPU2_build_verify_execution": {
       "cases": 432,
@@ -106,7 +106,8 @@
       "new_FPU_header_binding_verified": true,
       "normal_fixture_receipt_unchanged": true,
       "no_new_game_build_or_replay": true
-    }
+    },
+    "original_game_profiles_preserved": true
   },
   "private_receipts_SHA256": {
     ".work/m5-fpu-minmax/2026-11-20/discovery-01/sources.json": "9098425f59942bfdcd19f286ab1517b120923e8d0770584cb1763934e8895f84",
@@ -126,7 +127,16 @@
     ".work/m5-fpu-minmax/2026-11-20/gs-integration-01/protocol.json": "7936a56cee978489060febaa02daf53a7c8d82f41773cbc4d0363fa12fe67c41",
     ".work/m5-fpu-minmax/2026-11-20/gs-integration-01/result.json": "9bf2d54a8984d89c6b61a8b8f47cdc5cf2aa1b3acc2ed5c54007a70da8e88213",
     ".work/m5-fpu-minmax/2026-11-20/checks-01/processes.json": "c547dd3cbfc0565403f2f647685a056bc104f9c867b45f96855fddafcfc7bbcd",
-    ".work/m5-fpu-minmax/2026-11-20/checks-02/result.json": "be71346fb11a19cc53156af0da6183a282cb7e97b752412359c79614929fc7fc"
+    ".work/m5-fpu-minmax/2026-11-20/checks-02/result.json": "be71346fb11a19cc53156af0da6183a282cb7e97b752412359c79614929fc7fc",
+    ".work/m5-fpu-minmax/2026-11-20/games-integration-01/result.json": "b82ad2b673dc0aa8aa0bdadd9ea83c80d770564295253dec424643235b5fdaeb",
+    ".work/m5-fpu-minmax/2026-11-20/games-gs-01/result.json": "70e7df4de0972629ce46ad63b2f863d501dd96d99c84ec8e5486f2be1fe0d6e3",
+    ".work/m5-fpu-minmax/2026-11-20/games-replay-01/result.json": "bd9a25e087a4e1d1fd0228ccb163c2cca16649cc8cf97e60b5d4c6c601983339",
+    ".work/m5-fpu-minmax/2026-11-20/audio-pipe-preflight-01/result.json": "be8eb381f1994eea3179878e5173aa8c5bf57721b8abdfa9ac5ca128c05181e2",
+    ".work/m5-fpu-minmax/2026-11-20/boot-state-layout-01/result.json": "859e9cd151e94bed2b8984604c418c72bc6bdc59d1aececfab7a8457f877552c",
+    ".work/m5-fpu-minmax/2026-11-20/boot-state-layout-01/compile-protocol.json": "a47204bce184ab79bef61db7120fc34da973a6fe589ff5b49516391c7e10c707",
+    ".work/m5-fpu-minmax/2026-11-20/boot-state-layout-01/Thread-layout.txt": "b3e6d097580054ef0c0bea68e345da5ecd9e8abc3d1a0e89245b139caaf9dfad",
+    ".work/m5-fpu-minmax/2026-11-20/games-retained-01/result.json": "e74b8ecd74206b55ff27dbd4afb527fdb4a28d340af296943e6c7b107d7908cd",
+    ".work/m5-fpu-minmax/2026-11-20/temporary-cleanup-01/result.json": "f1c0a89b30582a214025e6e5ff228d730523b532689bd80d6e3b38d0db28d296"
   },
   "sources": [
     "https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/arithmetic.expected",
@@ -136,14 +146,126 @@
   "limits": [
     "Finite published numeric records and own compiler/transport contexts, not exhaustive hardware-domain proof.",
     "FCR MIN/MAX arithmetic semantics, VU arithmetic, DMA/timing and whole-game behavior remain independently open.",
-    "No game replay, campaign, physical controller/audio/window/FPS, package/clean-install/trust or native-platform acceptance.",
+    "Game checks are finite2x headless comparisons against C66 with dummy audio, not an independent PS2/campaign/physical input/audio/window/FPS or platform acceptance.",
+    "Whole boot snapshots remain different by10/12 ABI-padding bytes; no normalization or serializer fix is included. Same-seed replay equality is scoped to frame3060 and four sampled images.",
+    "New PCM was compared through digests/sizes/header; its raw payload was not retained. Images/snapshots remain recoverable losslessly, including padding differences.",
     "M5, M6 and M7 remain incomplete."
   ],
   "normal_checks": {
     "Rust_tests": 39,
     "Python_tests": 82,
     "fmt_clippy_build": true,
-    "repository_files": 470,
     "diff_check": true
+  },
+  "real_game_integration": {
+    "backend": "metal",
+    "SPU2": "pcsx2",
+    "scale": 2,
+    "snapshot_format": 13,
+    "GS_session_format": 4,
+    "isolated_profiles": true,
+    "original_profiles_cards_preserved": true,
+    "games": {
+      "gow1": {
+        "generated_CPP_units": 137,
+        "EE_helper_calls": {
+          "max": 247,
+          "min": 195
+        },
+        "VU_sources_unchanged": 33,
+        "boot": {
+          "stop_frame": 3001,
+          "snapshot_frame": 3000,
+          "sampled_image_frames": [
+            1200,
+            2400
+          ],
+          "sampled_images_equal_C66": true,
+          "EE_cycles_equal_C66": true,
+          "ordered_GS_digest_equal_C66": true,
+          "WAV_digest_equal_C66": true,
+          "whole_raw_snapshot_equal": false,
+          "different_raw_bytes": 10,
+          "all_differences_in_Thread_ABI_padding": true
+        },
+        "same_C66_seed_replay": {
+          "load_snapshot_frame": 3000,
+          "stop_frame": 3061,
+          "save_snapshot_frame": 3060,
+          "executed_frames": 61,
+          "sampled_image_frames": [
+            3001,
+            3020,
+            3040,
+            3060
+          ],
+          "first_image_from_separate_one_frame_run": true,
+          "all_four_sampled_images_equal": true,
+          "whole_saved_snapshot_equal_C66": true,
+          "EE_cycles_equal_C66": true,
+          "PCM_stereo_frames": 48880,
+          "PCM_SHA256": "2a7ce2755a17267db129865c6ada730c6f7551ae84e3551cfbcd0148d83912e3",
+          "PCM_digest_and_size_equal_C66": true,
+          "WAV_digest_and_size_equal_C66": true,
+          "new_raw_audio_payload_retained": false,
+          "not_a_C67_to_C67_roundtrip": true
+        }
+      },
+      "gow2": {
+        "generated_CPP_units": 158,
+        "EE_helper_calls": {
+          "max": 360,
+          "min": 271
+        },
+        "VU_sources_unchanged": 39,
+        "boot": {
+          "stop_frame": 3001,
+          "snapshot_frame": 3000,
+          "sampled_image_frames": [
+            1200,
+            2400
+          ],
+          "sampled_images_equal_C66": true,
+          "EE_cycles_equal_C66": true,
+          "ordered_GS_digest_equal_C66": true,
+          "WAV_digest_equal_C66": true,
+          "whole_raw_snapshot_equal": false,
+          "different_raw_bytes": 12,
+          "all_differences_in_Thread_ABI_padding": true
+        },
+        "same_C66_seed_replay": {
+          "load_snapshot_frame": 3000,
+          "stop_frame": 3061,
+          "save_snapshot_frame": 3060,
+          "executed_frames": 61,
+          "sampled_image_frames": [
+            3001,
+            3020,
+            3040,
+            3060
+          ],
+          "first_image_from_separate_one_frame_run": true,
+          "all_four_sampled_images_equal": true,
+          "whole_saved_snapshot_equal_C66": true,
+          "EE_cycles_equal_C66": true,
+          "PCM_stereo_frames": 48880,
+          "PCM_SHA256": "8911b47aec1e8afd422aa639e3bd30e1806289763627f1f719b5350a56ec1e23",
+          "PCM_digest_and_size_equal_C66": true,
+          "WAV_digest_and_size_equal_C66": true,
+          "new_raw_audio_payload_retained": false,
+          "not_a_C67_to_C67_roundtrip": true
+        }
+      }
+    },
+    "ABI_padding_diagnostic": "kernel-thread-state.json",
+    "retention": {
+      "images": 12,
+      "snapshots": 4,
+      "losslessly_verified_before_raw_retirement": true,
+      "encoded_allocated_bytes": 17190912,
+      "raw_copies_moved_to_Trash": true,
+      "audio_observation": "Canonical WAV/PCM hashes, sizes and header via inherited pipe; no new raw audio retained."
+    },
+    "physical_AV_window_FPS_or_campaign_acceptance": false
   }
 }

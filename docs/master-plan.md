@@ -91,8 +91,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
 
 - [x] MIN/MAX EE: seleção lógica por codificação, 72 linhas publicadas em
   432 contextos AOT; chave relacional/VU e implementação de flags preservadas.
-  Dados físicos adicionais e revalidação dos jogos continuam abertos.
-  [C67](evidence/fpu-minmax.json).
+  AOT/GS novos dos GoWs e retomadas curtas em 2× conferidos; dados físicos
+  adicionais e progressão ampliada continuam abertos. [C67](evidence/fpu-minmax.json).
+- [ ] Versionar a serialização de threads EE por campos, com leitura legada.
+  O POD atual inclui padding ABI; as diferenças brutas permanecem registradas.
+  [Diagnóstico](evidence/kernel-thread-state.json).
 
 - [x] Condição de desvio DMA: seis observações publicadas e oito contratos
   BC0 de delay/annul, com 196.914 controles MMIO/estado próprios. Não homologa

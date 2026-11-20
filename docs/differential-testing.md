@@ -202,8 +202,9 @@ A revisão do gerador C24 regenera EE; o vínculo AOT/headers exige fontes
 coerentes. A receita CMake GS acompanha esse fingerprint, com preimage e
 resultado reauditados. O programa próprio também passa pelo build/registro,
 verificação e execução GS/Metal com SPU2 original, mantendo a mailbox inteira.
-A regressão pública e os 52 casos EE anteriores passam. Os runners de GoW
-existentes foram preservados; refresh/revalidação dos jogos seguem separados. [Dados, controles e limites](evidence/fpu-minmax.json).
+A regressão pública e os 52 casos EE anteriores passam. Os perfis anteriores
+dos GoWs foram preservados; AOT/GS novos e retomadas curtas têm o escopo
+finito descrito em [replays](#replays-e-revisões-de-aritmética). [Dados, controles e limites](evidence/fpu-minmax.json).
 
 ```sh
 python3 scripts/ee_reference_smoke.py --suite fpu-minmax
@@ -550,7 +551,7 @@ entrada. Um hash do estado serializado não substitui essa identificação.
 Versões distintas do formato exigem regiões comprovadamente estáveis;
 não compare arquivos v6/v7 inteiros como se tivessem o mesmo layout.
 
-O replay GoW I de 14.100 frames preserva as 117 imagens entre o runner atual
+O replay GoW I de 14.100 frames preserva as 117 imagens entre o runner desse ensaio
 e o build coerente C45/C46; frame final e contagem de ciclos coincidem. Há 33 bytes diferentes:
 um em FPR7 e 32 em RAM EE; não há equivalência integral. O executável histórico
 reproduz seu estado/imagens antigos, mas o controle atual termina em outra
@@ -564,6 +565,26 @@ exige comparação independente antes de aceitar
 fidelidade/timing ou reclassificar o resultado. Não normalize imagens, clocks
 ou lógica do jogo para fazer um roteiro antigo passar.
 [Condições, controles e limites](evidence/gow1-precision-replay.json).
+
+C67 recompila os mesmos fontes EE dos dois GoWs: apenas os nomes dos helpers
+MIN/MAX mudam, com fontes VU idênticas e vínculo dos 13 headers. O gate 2×
+confere boot de 3.001 frames, duas imagens e hashes WAV completos. A retomada
+parte do mesmo estado C66 no frame 3.000 e termina em 3.061; compara o estado
+salvo em 3.060, ciclos, hashes/contagens PCM e três imagens. Uma execução de
+um frame confere também a primeira imagem, 3.001. Esses dados não equivalem
+a um roundtrip C67→C67 ou a 61 capturas. Os perfis de uso foram preservados.
+[Escopo C67](evidence/fpu-minmax.json).
+
+## Representação do estado de threads EE
+
+O serializer atual grava `Thread` como POD, incluindo padding do compilador.
+O layout ARM64 medido tem 768 bytes e lacunas `[60,64)`/`[72,80)`. Os boots
+C66/C67 diferem em 10/12 bytes, todos nessas lacunas; o código do kernel é
+idêntico. Os arquivos brutos continuam desiguais e integralmente recuperáveis.
+
+A correção exige campos explícitos, versão e leitura legada. Classificar
+padding não altera o oráculo nem encerra determinismo geral ou fidelidade PS2.
+[Layout, diferenças e limites](evidence/kernel-thread-state.json).
 
 ## Cadência de vídeo por modo CRT
 

@@ -200,8 +200,9 @@ The C24 generator revision regenerates EE; AOT/header binding requires
 coherent inputs. The GS CMake recipe tracks this fingerprint with reaudited
 preimage/result hashes. The authored program also passes GS/Metal build,
 registration, verification and execution with original SPU2, retaining the
-whole mailbox. The public regression and prior 52 EE cases pass. Existing
-GoW runners were preserved; game refresh/revalidation remains separate.
+whole mailbox. The public regression and prior 52 EE cases pass. Previous
+GoW profiles were preserved; fresh AOT/GS and short restores have the finite
+scope described under [replays](#replays-and-arithmetic-revisions).
 [Data, controls and limits](../evidence/fpu-minmax.json).
 
 ```sh
@@ -546,7 +547,7 @@ the same input. A serialized-state hash does not replace media identification.
 Different format versions require proven stable regions; do not compare
 entire v6/v7 files as though their layouts were identical.
 
-The 14,100-frame GoW I replay preserves 117 images between the current runner
+The 14,100-frame GoW I replay preserves 117 images between that experiment's runner
 and the coherent C45/C46 build; the final frame and cycle count match. There are 33 differing bytes:
 one in FPR7 and 32 in EE RAM; this is not whole-state equivalence. The retained
 historical executable reproduces its old state/images, while the current
@@ -561,6 +562,26 @@ requires independent comparison before
 fidelity/timing acceptance or reclassification. Do not normalize images,
 clocks or game logic to make an old controller script pass.
 [Conditions, controls and limits](../evidence/gow1-precision-replay.json).
+
+C67 recompiles the same EE sources for both GoWs: only MIN/MAX helper names
+change, with identical VU sources and binding of all 13 headers. The 2× gate
+checks a 3,001-frame boot, two images and complete WAV digests. Replay starts
+from the same C66 frame 3,000 state and stops at 3,061; it compares the state
+saved at 3,060, cycles, PCM digests/counts and three images. A separate one-frame
+execution also checks the first image, 3,001. This is neither a C67→C67
+roundtrip nor 61 captures. Existing user profiles remain preserved.
+[C67 scope](../evidence/fpu-minmax.json).
+
+## EE-thread state representation
+
+The current serializer writes `Thread` as a POD, including compiler padding.
+The measured ARM64 layout is 768 bytes with gaps at `[60,64)`/`[72,80)`. C66/C67
+boots differ by 10/12 bytes, all within those gaps; kernel code is identical.
+Raw files remain different and completely recoverable.
+
+The correction requires explicit fields, a version and legacy reading.
+Classifying padding does not alter the oracle or close general determinism
+or PS2 fidelity. [Layout, differences and limits](../evidence/kernel-thread-state.json).
 
 ## Video cadence by CRT mode
 
