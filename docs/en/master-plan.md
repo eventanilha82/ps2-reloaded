@@ -130,6 +130,10 @@ open while independent work may continue.
   retains 2,652 differing observations without promoting candidates.
   C++/JIT cross-check retains every failure and makes oracle limits explicit.
   [Matrix](../evidence/vif-formats.json) · [Cross-check](../evidence/vif-reference-engines.json).
+  A minimal V4-32 reproduction isolates selector 0 and reference dependence
+  on following-command bytes; physical latch/correction remain open.
+  [Oracle boundary](../evidence/vif-fill-selection.json).
+
 - [ ] Extend unmasked VIF and partial execution beyond the V4_32 subset,
   formats/cycles, DMA chains/IRQs and concurrency; check CRT phases,
   hsync/blanking and timers beyond steady cadence.

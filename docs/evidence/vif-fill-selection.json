@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "host": "Apple M4 / macOS ARM64 native and pinned PCSX2 2.8.2 x86_64 reference",
+  "scope": "VIF fill selector qualification and oracle boundary; no decoder or expected-value change.",
+  "base_main": "b6750648aad8725e07bd6c5c0f4194f4b4f4c36d",
+  "retained_matrix": {
+    "observations": 7968,
+    "words_per_observation": 72,
+    "raw_native_vs_JIT_words": 31367,
+    "native_vs_concordant_words": 30951,
+    "categories": {
+      "filling_case_VU": 27095,
+      "filling_case_ROW": 2507,
+      "nonfilling_missing_input_lane_VU": 1305,
+      "nonfilling_missing_input_lane_ROW": 44
+    },
+    "category_limit": "A filling_case category includes any mismatching lane of a case containing fill, not only output cycles in the fill gap. No causal attribution of the whole historical matrix.",
+    "entire_matrix_reexecuted_here": false,
+    "raw_gate_or_thresholds_changed": false
+  },
+  "minimal_programs": {
+    "streams_per_program": 16,
+    "observations_per_program": 32,
+    "observation_points": [
+      "complete first packet",
+      "tail without new payload"
+    ],
+    "format": "V4-32",
+    "CL": 2,
+    "WL": 4,
+    "MODE": 0,
+    "X_selectors": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "VIF_units": [
+      0,
+      1
+    ],
+    "words_retained_per_observation": 72,
+    "driver_instruction_words": 87,
+    "driver_change_from_prior": "Only observation-count immediate160to32 at instruction3; fresh actual CLI native AOT built.",
+    "current_native_vif_SHA256": "c1ffbcd6510a94cb677b654368243850dbb7de8b03f3b2d959f9aa9744503859",
+    "first_program": "ROW_X bit0 intervention",
+    "second_program": "Post-payload FLUSHE immediatebit0 intervention, followed by common FLUSHE; ROW and source payload unchanged.",
+    "second_program_same_native_binary_and_EE_instructions": true,
+    "native_different_observations_per_program": 8,
+    "native_different_words_per_program": 32,
+    "original_relink_control_scalar_entire_mailboxes_equal": true,
+    "not_32_independent_conditions": true,
+    "UNPACK_m": 1,
+    "fixed_other_selectors": {
+      "Y": 1,
+      "Z": 2,
+      "W": 3
+    }
+  },
+  "intervention_changed_word_counts_per_observation": {
+    "selector0": {
+      "ROW_bit": {
+        "native": 5,
+        "reference": 1
+      },
+      "following_command_bit": {
+        "native": 0,
+        "reference": 2
+      }
+    },
+    "selector1": {
+      "ROW_bit": {
+        "native": 9,
+        "reference": 9
+      },
+      "following_command_bit": {
+        "native": 0,
+        "reference": 0
+      }
+    },
+    "selector2": {
+      "ROW_bit": {
+        "native": 1,
+        "reference": 1
+      },
+      "following_command_bit": {
+        "native": 0,
+        "reference": 0
+      }
+    },
+    "selector3": {
+      "ROW_bit": {
+        "native": 1,
+        "reference": 1
+      },
+      "following_command_bit": {
+        "native": 0,
+        "reference": 0
+      }
+    }
+  },
+  "following_command_control": {
+    "changed_byte_offset": 144,
+    "changed_bits_per_pair": 1,
+    "ROW_and_payload_bytes_unchanged": true,
+    "changed_cells": [
+      32,
+      36
+    ],
+    "changed_VU_fields": [
+      "VU6.X",
+      "VU7.X"
+    ],
+    "reference_change": [
+      "0x10000000",
+      "0x10000001"
+    ],
+    "native_change": false,
+    "other_observed_fields_changed": false
+  },
+  "interpretation": {
+    "confirmed": "Dependence of these reference outputs on following-command bytes; native current fill input selection instead depends on ROW.",
+    "production_correction_adopted": false,
+    "reason": "Manual definitions and coupled software paths do not establish the physical datum/latch while input reading is suspended. Physical discriminating observation, own or published, remains needed.",
+    "physical_selector0_datum_determined": false,
+    "selector0_declared_indeterminate_by_this_study": false
+  },
+  "preservation": {
+    "main_product_sources_unchanged": true,
+    "normal_and_native_game_inputs_receipts_runners_cards_preserved": true,
+    "no_visible_game_or_physical_audio": true,
+    "no_project_copy": true,
+    "whole_fields_retained_without_normalization": true,
+    "per_study_limit_bytes": 134217728,
+    "recorded_allocated_bytes": {
+      "minimal": 70643712,
+      "following_command": 1818624
+    },
+    "owned_executor_groups_closed": 9
+  },
+  "private_receipts": {
+    ".work/m5-vif-fill/2026-11-20/triage-01/result.json": "873075174ef2c027179db8d459eba3c0e23cd083e9e8caf4d9584c13261ff795",
+    ".work/m5-vif-fill/2026-11-20/minimal-01/protocol.json": "11e72fe9f2b5bd93d536206deb39001334eab6a20c7bdd470306cf89dbd8503c",
+    ".work/m5-vif-fill/2026-11-20/minimal-01/result.json": "3d66b8219a78e95695b6e54c5213f48f0bbc77b4388929aaee5fc95a6494fca7",
+    ".work/m5-vif-fill/2026-11-20/minimal-01/native-source.json": "98301331d6dcfe2dc65e31dc40de586c078189cdf238c641b0abb712234e0d49",
+    ".work/m5-vif-fill/2026-11-20/future-word-01/protocol.json": "130557bb84a34524f3df67f6233c6cf9e94e20ed168280fc7b7db947fda54ac2",
+    ".work/m5-vif-fill/2026-11-20/future-word-01/result.json": "c11f0ec8800c3a9751738f7b9df137c325b9dbbb819baf12863b977f8877133c",
+    ".work/m5-vif-fill/2026-11-20/technical-review.json": "436c70bdac3655df1a55c34f5a3bd935fa7d6975dd0708245b9e350b93514d37"
+  },
+  "sources": [
+    "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=94",
+    "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Unpack.cpp"
+  ],
+  "limits": [
+    "Reference paths share parser, buffers and core; not independent PS2 hardware oracles.",
+    "No full VIF timing/partial-consumption/DMA-chain/reset acceptance, game replay/campaign, physical controller/AV, focused FPS/window, native-platform or distribution trust acceptance.",
+    "The earlier31367word diagnostic is retained, not turned into a passing subset.",
+    "M5, M6 and M7 remain incomplete."
+  ],
+  "first_program_executors": {
+    "original": {
+      "binary_SHA256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "mailbox_SHA256": "fb8504f26fcab0c1ae1e5a72a57b0adb3cb38f7755e6bff8e5522eae339f2e8f"
+    },
+    "compiled-control": {
+      "binary_SHA256": "62a123558efaca8a5ec01472ae1e40a28971d515c86c363d89b985a592143978",
+      "mailbox_SHA256": "fb8504f26fcab0c1ae1e5a72a57b0adb3cb38f7755e6bff8e5522eae339f2e8f"
+    },
+    "scalar": {
+      "binary_SHA256": "d9e9d958606af0b83da5d0e1775fa844fedccd97cda2ef200420f82e1930a5a4",
+      "mailbox_SHA256": "fb8504f26fcab0c1ae1e5a72a57b0adb3cb38f7755e6bff8e5522eae339f2e8f"
+    },
+    "native": {
+      "binary_SHA256": "dd60d710c0f83225b237d660a99b7632d4ace051ae8408a2cfd7782b05d0ca6f",
+      "mailbox_SHA256": "38ebe8666576046fdd3553584247c9f70d259db4dcf07a3f9dd4e4057a8304d0"
+    }
+  }
+}

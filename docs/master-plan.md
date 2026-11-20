@@ -131,6 +131,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   3.984 fluxos mantém 2.652 observações divergentes, sem promover candidatas.
   O crivo C++/JIT conserva todas as falhas e explicita limites do oráculo.
   [Matriz](evidence/vif-formats.json) · [Crivo](evidence/vif-reference-engines.json).
+  Reprodução mínima V4-32 isola o seletor 0 e a dependência da referência
+  em bytes do comando seguinte; latch físico e correção permanecem abertos.
+  [Limite do oráculo](evidence/vif-fill-selection.json).
+
 - [ ] Ampliar VIF sem máscara e execução parcial além do subconjunto V4_32,
   formatos/ciclos, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.

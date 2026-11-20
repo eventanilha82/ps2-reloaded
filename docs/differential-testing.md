@@ -653,6 +653,33 @@ os bytes seguintes vistos pelo caminho direto; a causa é inferida de fonte
 e saída controlada. A invariância do nativo não homologa seus valores.
 [Qualificação e limites](evidence/vif-reference-engines.json).
 
+### Seletor de entrada durante preenchimento
+
+Uma reprodução V4-32, CL2/WL4, MODE0 usa UNPACK com máscara ativa (`m=1`).
+O seletor X varia; Y=ROW, Z=COL e W=preservar ficam fixos.
+Cada programa tem 16 fluxos e 32 observações: primeiro pacote completo e
+cauda sem payload novo. O nativo atual e três caminhos PCSX2 mantêm todas
+as 72 palavras por observação; os caminhos da referência compartilham parser.
+
+| Seletor X | ROW_X bit0: nativo/referência | Comando seguinte bit0: nativo/referência |
+|---|---|---|
+| 0 — entrada | 5/1 | 0/2 |
+| 1 — ROW | 9/9 | 0/0 |
+| 2 — COL | 1/1 | 0/0 |
+| 3 — preservar | 1/1 | 0/0 |
+
+Os números são palavras alteradas por observação, incluindo o registrador
+ROW_X. O segundo controle mantém ROW e payload e muda só o imediato do
+FLUSHE seguinte. A referência altera VU6.X/VU7.X, de `0x10000000` para
+`0x10000001`; os demais campos ficam iguais. Isso confirma dependência do
+word seguinte nesse caminho de software, sem determinar o latch físico.
+
+O manual distingue os seletores e suspende a leitura durante fill; essa
+descrição não resolve qual dado o seletor 0 apresenta nessa suspensão.
+Esse caso mantém uma pendência física própria, distinta das componentes
+V2/V3 explicitamente indeterminadas. O decoder e o diagnóstico estrito
+anterior permanecem inalterados. [Prova e limites](evidence/vif-fill-selection.json).
+
 ## Interrupções VIF e MARK
 
 C59 mantém o decoder compartilhado e separa detecção de interrupção de parada.

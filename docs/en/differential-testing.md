@@ -649,6 +649,32 @@ bytes seen by direct input; the cause is inferred from source and controlled
 output. Native invariance does not qualify its values as hardware-accurate.
 [Qualification and limits](../evidence/vif-reference-engines.json).
 
+### Input selector during filling
+
+A V4-32, CL2/WL4, MODE0 reproduction uses masked UNPACK (`m=1`).
+Selector X varies; Y=ROW, Z=COL and W=preserve remain fixed. Each program has 16 streams and 32 observations: complete first
+packet and a tail with no new payload. The current native runtime and three
+PCSX2 paths retain all 72 words per observation; reference paths share a parser.
+
+| Selector X | ROW_X bit0: native/reference | Following command bit0: native/reference |
+|---|---|---|
+| 0 — input | 5/1 | 0/2 |
+| 1 — ROW | 9/9 | 0/0 |
+| 2 — COL | 1/1 | 0/0 |
+| 3 — preserve | 1/1 | 0/0 |
+
+Counts are changed words per observation, including register ROW_X. The
+second control retains ROW/payload and changes only the following FLUSHE
+immediate. The reference changes VU6.X/VU7.X from `0x10000000` to
+`0x10000001`; other fields stay equal. This proves dependence on the next
+word in this software path, without determining the physical latch.
+
+The manual distinguishes selectors and suspends input reads during fill;
+that description does not resolve which data selector 0 presents while
+suspended. This retains separate physical acceptance, distinct from the
+explicitly indeterminate V2/V3 components. The decoder and earlier strict
+diagnostic remain unchanged. [Proof and limits](../evidence/vif-fill-selection.json).
+
 ## VIF interrupts and MARK
 
 C59 keeps the shared decoder and separates interrupt detection from stalling.
