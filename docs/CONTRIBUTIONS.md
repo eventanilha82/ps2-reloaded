@@ -706,3 +706,20 @@ visual específico em jogo não isolado. Retângulos são hints de preload;
 cobertura completa, aliases e as falhas estritas existentes mantêm aceite
 próprio. [Mecanismo](rendering.md#histórico-de-layouts-nos-uploads) ·
 [Evidência](evidence/gs-upload-history.json).
+
+## C62 — Inicialização dos índices Metal
+
+Rascunho para PCSX2, não enviado. Na revisão `fd9d310`, o blit que preenche
+`m_expand_index_buffer` escreve um recurso `Untracked` sem uma dependência
+para a primeira leitura indexada. Marcar esse buffer como `Tracked` usa a
+ordenação do Metal, conservando índices/shaders e sem acrescentar espera CPU.
+A receita altera apenas essa opção e confere preimage/resultado.
+
+Reproduzir a cópia própria com `--metal-init-only`. O alvo opcional
+`ps2_reloaded_gs_metal_init_checks` atrasa a inicialização na GPU, fora da
+produção. No Apple M4, seis reversões erram os 4.096 pixels; seis corrigidas
+e três controles de produção passam. O builder real e os replays 2× dos
+GoWs preservam imagens, PCM e GS4 frente ao C61. A causa única de uma falha
+histórica e o aceite gráfico geral não são inferidos desses controles.
+[Mecanismo](rendering.md#inicialização-dos-índices-no-metal) ·
+[Evidência](evidence/gs-metal-initialization.json).

@@ -5,10 +5,10 @@
   "iso_unchanged": true,
   "host": "macos",
   "arch": "aarch64",
-  "runner": ".work/smoke d'A\u00e7\u00e3o 1795083635223097000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1795083635298309000/build/native-smoke/ps2run",
-  "runner_sha256": "94c21679a9dd5f3e7d880677762ce47bd34c5b7c42340d5247de9967fe8341fc",
-  "build_log": ".work/smoke d'A\u00e7\u00e3o 1795083635223097000/project/.work/ps2recomp/vu-builds/smoke-1795083675201116000/compile.log",
-  "run_log": ".work/smoke d'A\u00e7\u00e3o 1795083635223097000/project/.work/ps2recomp/logs/smoke-1795083671277974000.log",
+  "runner": ".work/smoke d'A\u00e7\u00e3o 1795155062299262000/project/.work/ps2recomp/builds/smoke-00ab5dddbe125891-1795155062415286000/build/native-smoke/ps2run",
+  "runner_sha256": "3c5443c4998612c54c8ad2fa153bc045948958ba5a66775ec03d8a35c8354e1e",
+  "build_log": ".work/smoke d'A\u00e7\u00e3o 1795155062299262000/project/.work/ps2recomp/vu-builds/smoke-1795155188867113000/compile.log",
+  "run_log": ".work/smoke d'A\u00e7\u00e3o 1795155062299262000/project/.work/ps2recomp/logs/smoke-1795155183322589000.log",
   "checks": [
     "taken branch delay slot",
     "branch-likely annulment",
@@ -74,8 +74,8 @@
   "audio_shutdown_checks": [
     "producer EOF precedes slow UI/renderer teardown; actual SDL dummy callback drains without shortage"
   ],
-  "synthetic_gpu_required": false,
-  "maximum_internal_scale_tested": 1,
+  "synthetic_gpu_required": true,
+  "maximum_internal_scale_tested": 3,
   "scale_checks": [
     "fixed buffer/binding/texture boundaries and parser 1x..8x",
     "legacy receipt refused before launch",

@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Metal initialization (C62):** the opt-in GS tracks the dependency between
+  filling expansion indices and their first GPU use. Reversion regression
+  and both GoW 2× replays checked; artificial delay stays in the test target.
+
 - **Engineering contract:** native checks and review on `main`; the SDK is
   a technical dependency. CI and option coverage retain their own criteria.
 

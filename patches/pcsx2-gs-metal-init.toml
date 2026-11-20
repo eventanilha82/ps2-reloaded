@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# C62: track the initialization blit before the read-only indices are consumed.
+[[files]]
+path = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
+before_sha256 = "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3"
+after_sha256 = "3d29e398a0550068287d00ba988837b3afa0debc20de5e18a3a976e84fed271d"
+
+[[files.edits]]
+before = '''
+	m_expand_index_buffer = CreatePrivateBufferWithContent(m_dev.dev, initCommands, MTLResourceHazardTrackingModeUntracked, EXPAND_BUFFER_SIZE, GenerateExpansionIndexBuffer);
+'''
+after = '''
+	m_expand_index_buffer = CreatePrivateBufferWithContent(m_dev.dev, initCommands, MTLResourceHazardTrackingModeTracked, EXPAND_BUFFER_SIZE, GenerateExpansionIndexBuffer);
+'''

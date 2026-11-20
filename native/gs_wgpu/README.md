@@ -126,13 +126,19 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_wgpu -- . "$PCS
 `PCSX2_ARCHIVE` é o arquivo de fontes do PCSX2 identificado em `pins.toml`.
 O preparo confere os 2.934 arquivos contra a árvore fixada, sem aplicar
 alterações nessa árvore. Uma árvore ativa completa conserva os mesmos arquivos,
-com quatro adaptações por hash de preimage/resultado: clear RTA C43 em
+com seis adaptações por hash de preimage/resultado: clear RTA C43 em
 `GSRendererHW.cpp`, histórico C44 em `GSTextureCache.h`, transporte de
-vértices C57 em `GSState.h` e centros de readback C58 em `GSTextureCache.cpp`.
+vértices C57 em `GSState.h`, centros de readback C58 em `GSTextureCache.cpp`,
+chave de uploads C61 em `GSState.cpp` e índices Metal C62 em `GSDeviceMTL.mm`.
 Fontes, includes relativos, PCH e consumidores usam essa árvore, cujo inventário
 é conferido antes/depois do build. Conteúdo alterado, extra ou com links é
-recusado; receipts registram `active_source_overrides = 4` e o hash da árvore.
+recusado; receipts registram `active_source_overrides = 6` e o hash da árvore.
 Sete auxiliares são extraídos com corpos idênticos aos originais.
+No Metal, a fixture interna `--metal-init-only` confere a primeira cópia
+indexada. O alvo opcional `ps2_reloaded_gs_metal_init_checks` acrescenta uma
+carga GPU para expor a dependência de inicialização; fica fora do build padrão.
+A produção usa somente o rastreamento corrigido do buffer de índices.
+[Contrato e reprodução C62](../../docs/rendering.md#inicialização-dos-índices-no-metal).
 `standalone/` compila GS/common, dependências incluídas na fonte, nosso device
 e o host de teste. Não compila as CPUs guest EE/VU/IOP.
 

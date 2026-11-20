@@ -169,6 +169,10 @@ and full campaigns explicit.
   IMAGE/HWREG regression with 94 checks and both-game 2× replays checked;
   physical coverage and the strict Flush gate remain open.
   [C61](../evidence/gs-upload-history.json).
+- [x] Order Metal expansion-index initialization with its first GPU consumer.
+  Indexed-copy regression with reversion, three production controls and both
+  GoW 2× replays checked; general fidelity and interactive acceptance remain
+  open. [C62](../evidence/gs-metal-initialization.json).
 - [ ] Correct and validate point, line, triangle and sprite coverage bounds;
   compare physical rendering and VRAM readback at 1×, upscaled and with AA1,
   extending own programs to real scenes.

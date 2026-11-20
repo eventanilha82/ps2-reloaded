@@ -115,7 +115,7 @@ set(PS2_RELOADED_GS_WGPU_TESTS ON CACHE BOOL "Build component oracle" FORCE)
 add_subdirectory(.. adapter)
 # The command-line definition makes Ninja invalidate local objects on a content
 # change even when a checkout/restore preserves old source timestamps.
-foreach(target ps2_reloaded_gs_wgpu ps2_reloaded_gs_test_host ps2_reloaded_gs_wgpu_checks ps2_reloaded_gs_aot ps2_reloaded_gs_aot_checks ps2_reloaded_gs_native_checks)
+foreach(target ps2_reloaded_gs_wgpu ps2_reloaded_gs_test_host ps2_reloaded_gs_wgpu_checks ps2_reloaded_gs_aot ps2_reloaded_gs_aot_checks ps2_reloaded_gs_native_checks ps2_reloaded_gs_metal_init_checks)
     if(TARGET ${target})
         target_compile_definitions(${target} PRIVATE "PS2_RELOADED_GS_BUILD_REVISION=\"${PS2_RELOADED_GS_INPUT_REVISION}\"")
     endif()

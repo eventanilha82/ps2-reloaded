@@ -177,6 +177,30 @@ retain separate acceptance criteria.
 [C58 contract, data and limits](../evidence/gs-readback-center.json).
 
 
+## Metal expansion-index initialization
+
+GS/Metal fills its expansion-index buffer through a blit, then uses it in
+indexed draws. In the pinned revision, the resource is `Untracked` and that
+write does not publish a dependency to its first consumer. C62 marks this
+buffer `Tracked`: Metal orders the GPU dependency between initialization and
+read, preserving index generation and shaders. The change adds no CPU wait.
+[Metal resource synchronization](https://developer.apple.com/documentation/metal/resource-synchronization).
+
+The recipe checks preimage/output hashes; the original stays intact and Rust
+selects a new active tree/cache. The `--metal-init-only` fixture checks all
+4,096 pixels of the first indexed copy. The optional
+`ps2_reloaded_gs_metal_init_checks` target, excluded from the default build,
+adds a GPU copy chain before initialization: six reversions fail and six
+corrected processes pass. Three ordinary production processes also pass.
+Production receives only the tracking change.
+
+Both GoW 2× replays preserve ten images, the whole WAV, cycles and GS4 against
+C61. The previous strict gate still fails with its entire assertion sequence
+unchanged. The controlled race reproduces a historical failure fingerprint
+without proving its unique past cause. General fidelity, focus, physical
+audio and sustained FPS retain separate criteria.
+[C62 contract, data and limits](../evidence/gs-metal-initialization.json).
+
 ## Upload destination-layout history
 
 The GS groups EE→GS upload history to decide which VRAM regions to preload.

@@ -225,6 +225,7 @@ void rehash(std::vector<u8>& state) {
 #include "target_pixels.inc"
 #include "primitive_state.inc"
 #include "readback_center.inc"
+#include "metal_startup.inc"
 #endif
 void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qwords) {
     std::vector<u32> first(64 * 64), second(64 * 64);
@@ -329,16 +330,31 @@ void state_rejections(Subject& subject) {
 int main(int argc, char** argv) {
     if (argc < 2 || argc > 4) return 2;
     bool strict_upscaled_history = false, strict_flush = false, history_only = false;
+#ifdef PS2_RELOADED_GS_METAL
+    bool startup_only = false;
+#endif
     for (int i = 2; i < argc; ++i) {
         const std::string_view option(argv[i]);
         if (option == "--strict-upscaled-rta-history") strict_upscaled_history = true;
         else if (option == "--strict-flush-invariance") strict_flush = true;
         else if (option == "--upload-history-only") history_only = true;
+#ifdef PS2_RELOADED_GS_METAL
+        else if (option == "--metal-init-only") startup_only = true;
+#endif
         else return 2;
     }
     std::setvbuf(stdout, nullptr, _IOLBF, 0); ps2::host::AutoreleasePool pool;
     EmuFolders::Resources = argv[1]; cpuinfo_initialize();
     try {
+#ifdef PS2_RELOADED_GS_METAL
+        if (startup_only) {
+            if (argc != 3) return 2;
+            UI ui; metal_startup_copy(); release_gs_host_memory();
+            std::printf("EXPLICIT_STOP: Metal first indexed copy fixture completed; no guest/window/audio\n");
+            std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);
+            return failures || host_errors ? 1 : 0;
+        }
+#endif
         upload_history_layouts();
         if (history_only) {
             std::printf("EXPLICIT_STOP: GS upload-history fixture completed; no renderer/device/guest started\n");

@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "cold_indexed_copy_regression": "PASS in the predeclared finite matrix",
+    "actual_Rust_builder_and_two_GoW_replays": "PASS",
+    "previous_strict_native_gate": "FAIL retained; complete C61 assertion sequence unchanged",
+    "default_backend_changed": false,
+    "independent_PS2_fidelity_or_FPS_accepted": false,
+    "M5_M6_M7_complete": false
+  },
+  "implementation": {
+    "id": "C62",
+    "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "changed_source": "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm",
+    "before_sha256": "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3",
+    "after_sha256": "3d29e398a0550068287d00ba988837b3afa0debc20de5e18a3a976e84fed271d",
+    "change": "Only m_expand_index_buffer initialization changes hazard tracking from Untracked to Tracked. Metal tracks the blit producer and first indexed consumer.",
+    "recipe": "patches/pcsx2-gs-metal-init.toml",
+    "original_source_files_changed": 0,
+    "active_source_overrides": 6,
+    "component_origin": {
+      "private_file": ".work/gs-wgpu/component/7313a1e64c98cc45303422aa00e7739fd7cf45a5a6ddebd5cabeb4cc5e451f83/origin.json",
+      "bytes": 8978,
+      "sha256": "d595084044d2ab03d2a85147f87d76ec09c7c81e2aef34536d169c127fc4f08b"
+    },
+    "source_sha256": {
+      "patches/pcsx2-gs-metal-init.toml": "eecbb44bfa188fb8082b91725cf52ed38a74e944a4f25b41d5a0af756041afd7",
+      "crates/runtime-bridge/src/source_patch.rs": "7d15248ce6d05391ef3256d94b4ada9fa6c158a89e3c8a60b4bbb8339a133033",
+      "crates/runtime-bridge/src/gs_source.rs": "ab909a59c08bdfd9b7707247dd15123ef09bfa4be56965f1f8cdad1a92083c8a",
+      "crates/runtime-bridge/src/gs_component.rs": "007f8215f9e5499eb9a4840290a43a7bbcce7ab30f4c549763c7c8c038eaf9b2",
+      "native/gs_wgpu/tests/metal_startup.inc": "3869716e918e2313089685cf6f6edbdd84c2ace77a8ea1807170143f319975d7",
+      "native/gs_wgpu/tests/metal_init_delay.inc": "d7bbee6049a59427cfab11a19ba6c6d76c2fc31c8503c4a7c4d18ec7c9b15b6b",
+      "native/gs_wgpu/tests/aot_session.cpp": "d9fa060b378a0da044ecfd0931f8deb26c2c4deb87101a5e605e2651f22efaed",
+      "native/gs_wgpu/CMakeLists.txt": "1f7355c9c46589278c6823be5b1a77e874a67e4aa19693e4ea7741206295fc4c",
+      "native/gs_wgpu/standalone/CMakeLists.txt": "aac4c72e4b7953f4d02d3a83e5f60203f61b7c9dccd995af917a50098e686c7c"
+    },
+    "CPU_waits_shaders_guest_code_or_snapshot_formats_changed": false
+  },
+  "controlled_dependency_diagnosis": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/source-init-analysis-01/result.json",
+      "bytes": 520017,
+      "sha256": "a9d3a978840381ff46ac88576a310a26c92c907d9d0bc294a9cd718808fddb93"
+    },
+    "observations": 84,
+    "lossless_fields_verified": 996,
+    "typed_state_containers_verified": 156,
+    "controlled_missing_initialization_dependency_demonstrated": true,
+    "public_GS_without_private_cache_queue_or_geometry_replacements": true,
+    "historical_failure_fingerprint_reproduced": true,
+    "unique_cause_of_historical_execution_proven": false,
+    "historical_source_invalid_run_retained": true
+  },
+  "regression": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/metal-init-regression-01/result.json",
+      "bytes": 19100,
+      "sha256": "f473bc9af1d50ef1996237bf4a855c4d88de17f44d3081a68617339ed831a6b0"
+    },
+    "protocol": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/metal-init-regression-01/protocol.json",
+      "bytes": 463,
+      "sha256": "8787623185e4dc6cab56fc9b17698823025fd4d359ccff8eb0ab5a9675216916"
+    },
+    "source": "native/gs_wgpu/tests/metal_startup.inc",
+    "internal_argument": "--metal-init-only",
+    "ordinary_production_processes": 3,
+    "ordinary_production_failures": 0,
+    "stress_pairs": 6,
+    "pixels_per_process": 4096,
+    "reverted_Untracked_failing_processes": 6,
+    "reverted_mismatches_each": 4096,
+    "corrected_Tracked_failing_processes": 0,
+    "host_errors": 0,
+    "stress_target": "ps2_reloaded_gs_metal_init_checks",
+    "stress_excluded_from_default_build": true,
+    "GPU_delay_only_in_optional_test": true,
+    "CPU_wait_before_first_indexed_consumer_added": false,
+    "input_order_or_retry_changed_to_get_PASS": false
+  },
+  "actual_build": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/metal-init-builder-01/result.json",
+      "bytes": 1819,
+      "sha256": "a10f585fad44754a6c8ff32026a77dfa8f4afea5b581bb3ccbb0ca0768c75b4c"
+    },
+    "build_report_format": 1,
+    "machine_snapshot_format": 13,
+    "GS_session_format": 4,
+    "protected_inputs_preserved": 15
+  },
+  "strict_native_regression": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/metal-init-runtime-01/strict-native-summary.json",
+      "bytes": 86,
+      "sha256": "b6975a126fa70f5ba8146d33c36509a437b5829def4c59738247653448587b1e"
+    },
+    "cases": 14498,
+    "checks": 1366103637,
+    "failures": 80388,
+    "host_errors": 0,
+    "complete_C61_CASE_FAIL_sequence_equal": true,
+    "history_regression_checks_passed": 94
+  },
+  "game_controls": {
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/metal-init-runtime-01/result.json",
+      "bytes": 96073,
+      "sha256": "1faaf15520bb4f2e4aa75e2ff1daedf41e3dd51684c16686b71481b6e2b635b0"
+    },
+    "raw_state_classification": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/metal-init-game-state-01/result.json",
+      "bytes": 4544,
+      "sha256": "9173a11fd70d5ace9a649dd43f7d127948f50ebf98f8b2372287186994c4b59a"
+    },
+    "internal_scale": 2,
+    "window": false,
+    "audio_output": "SDL dummy; whole PCM WAV comparison",
+    "games": {
+      "gow1": {
+        "frames": 3001,
+        "images_equal_to_C61": 10,
+        "whole_WAV_equal": true,
+        "EE_cycles_equal": true,
+        "whole_GS4_block_equal": true,
+        "raw_snapshot_different_bytes": 9,
+        "differences_only_in_actual_compiler_Thread_padding": true,
+        "snapshots_modified_or_normalized": false,
+        "owned_card_unchanged": true,
+        "snapshot_frame": 3000,
+        "stop_frame": 3001,
+        "ordered_GS_input_digest_equal": true,
+        "ordered_GS_input_sha256": "e9e56775b102b59a4de47e23ecc25d835111b0d4ed16df62dc445e6277f1697a",
+        "transfers": 5810699,
+        "payload_bytes": 6563757760,
+        "identical_digest_reports_per_run": 2,
+        "FIFO_return_exercised": false,
+        "FIFO_return_digest_matches_empty_stream": true,
+        "FIFO_return_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc"
+      },
+      "gow2": {
+        "frames": 3001,
+        "images_equal_to_C61": 10,
+        "whole_WAV_equal": true,
+        "EE_cycles_equal": true,
+        "whole_GS4_block_equal": true,
+        "raw_snapshot_different_bytes": 13,
+        "differences_only_in_actual_compiler_Thread_padding": true,
+        "snapshots_modified_or_normalized": false,
+        "owned_card_unchanged": true,
+        "snapshot_frame": 3000,
+        "stop_frame": 3001,
+        "ordered_GS_input_digest_equal": true,
+        "ordered_GS_input_sha256": "2f0ff3378c3efea2e2ed4ad1302472602c39f6d14d9f504aa2911ccd9d4a52a3",
+        "transfers": 10235566,
+        "payload_bytes": 6980141472,
+        "identical_digest_reports_per_run": 2,
+        "FIFO_return_exercised": false,
+        "FIFO_return_digest_matches_empty_stream": true,
+        "FIFO_return_sha256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc"
+      }
+    },
+    "command_digest_verification": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/metal-init-command-digests-01/result.json",
+      "bytes": 2336,
+      "sha256": "994be33963211d396dce0aba835c1875f9a45db7fc7c7308e0a1a3282ffeef77"
+    }
+  },
+  "checks": {
+    "normal_integrated_native_GPU": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/metal-init-checks-01/result.json",
+      "bytes": 1831,
+      "sha256": "7d495e905d84f406b9b3dea051c320c996a3229906cceae3b0800df3f23ab538"
+    },
+    "later_CMake_review_fixes": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/metal-init-integration-01/review-fixes.json",
+      "bytes": 620,
+      "sha256": "c612e71f14f3f28d1be55499cf84d90fd310848d67c259c603eee75a0501ed04"
+    },
+    "CMake_scope": "Earlier normal/native/GPU check receipt pins the CMake before two review fixes. Both current CMake files are pinned by the subsequent successful real builder and stress regression. The other seven initial code hashes are unchanged."
+  },
+  "primary_Metal_sources": [
+    "https://developer.apple.com/documentation/metal/resource-synchronization",
+    "https://developer.apple.com/documentation/Metal/synchronizing-passes-with-a-fence",
+    "https://developer.apple.com/videos/play/wwdc2022/10101/"
+  ],
+  "limits": [
+    "Finite own RGBA copy and short same-runtime replays do not establish independent PS2 fidelity or campaigns.",
+    "No focus, physical audio, AV sync, sustained FPS, fullscreen or other-platform acceptance.",
+    "One historical source failure has a matching controlled fingerprint; its unique past cause is not proven.",
+    "General Flush, coverage, masked-channel cache authority and filtered upload phase remain separate open gates.",
+    "Only the GS opt-in path receives the correction; the standard runner and prior packages remain preserved."
+  ]
+}

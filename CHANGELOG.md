@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Inicialização Metal (C62):** o GS opt-in rastreia a dependência entre
+  preencher os índices e seu primeiro uso GPU. Regressão com reversão e
+  replays 2× dos GoWs conferidos; atraso artificial restrito ao alvo de teste.
+
 - **Contrato de engenharia:** checks nativos e revisão em `main`; o SDK é
   dependência técnica. CI e cobertura de opções mantêm critérios próprios.
 

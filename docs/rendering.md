@@ -183,6 +183,31 @@ desempenho sustentado mantêm critérios próprios.
 [Contrato, dados e limites C58](evidence/gs-readback-center.json).
 
 
+## Inicialização dos índices no Metal
+
+O GS/Metal preenche o buffer de índices de expansão por blit e o usa nos
+desenhos indexados seguintes. Na revisão fixada, o recurso é `Untracked` e
+essa escrita não publica uma dependência para o primeiro consumidor. C62
+marca esse buffer como `Tracked`: o Metal passa a ordenar a dependência GPU
+entre a inicialização e a leitura, conservando a geração dos índices e os
+shaders. A mudança não acrescenta espera da CPU.
+[Sincronização de recursos no Metal](https://developer.apple.com/documentation/metal/resource-synchronization).
+
+A receita confere preimage/resultado; o original permanece intacto e Rust
+seleciona uma nova árvore/cache. A fixture `--metal-init-only` confere os
+4.096 pixels da primeira cópia indexada. O alvo opcional
+`ps2_reloaded_gs_metal_init_checks`, fora do build padrão, acrescenta uma
+cadeia de cópias GPU antes da inicialização: seis reversões falham e seis
+corrigidas passam. Três processos de produção sem essa carga também passam.
+A produção recebe apenas a mudança de rastreamento.
+
+Replays 2× dos dois GoWs preservam dez imagens, o WAV inteiro, ciclos e GS4
+frente ao C61. O gate estrito anterior continua reprovado, com a mesma
+sequência de verificações. A disputa controlada reproduz a assinatura de
+uma falha histórica, sem provar sua causa única. Fidelidade geral, foco,
+áudio físico e FPS sustentado mantêm critérios próprios.
+[Contrato, dados e limites C62](evidence/gs-metal-initialization.json).
+
 ## Histórico de layouts nos uploads
 
 O GS agrupa o histórico EE→GS para decidir quais regiões carregar da VRAM.

@@ -698,3 +698,20 @@ impact in a game is not isolated. Rectangles remain preload hints; complete
 coverage, aliases and existing strict failures retain their own acceptance.
 [Mechanism](rendering.md#upload-destination-layout-history) ·
 [Evidence](../evidence/gs-upload-history.json).
+
+## C62 — Metal expansion-index initialization
+
+Draft for PCSX2, not submitted. In revision `fd9d310`, the blit filling
+`m_expand_index_buffer` writes an `Untracked` resource without a dependency
+to its first indexed read. Marking this buffer `Tracked` uses Metal ordering,
+preserving indices/shaders and adding no CPU wait. The recipe changes only
+that option and checks preimage/output hashes.
+
+Run the own copy through `--metal-init-only`. The optional
+`ps2_reloaded_gs_metal_init_checks` target delays initialization on the GPU,
+outside production. On Apple M4, six reversions mismatch all 4,096 pixels;
+six corrected and three production controls pass. The actual builder and
+both GoW 2× replays retain images, PCM and GS4 against C61. These controls
+do not establish a historical failure's unique cause or general fidelity.
+[Mechanism](rendering.md#metal-expansion-index-initialization) ·
+[Evidence](../evidence/gs-metal-initialization.json).
