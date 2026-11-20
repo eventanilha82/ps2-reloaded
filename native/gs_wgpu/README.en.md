@@ -217,15 +217,16 @@ defect controls verify these contracts.
 With embedded resources, the only required argument is the Metal directory;
 the fixture does not read GLSL files.
 The fixture uses a private working directory containing `tmp/`, with
-`HOME`, `TMPDIR` and `XDG_CACHE_HOME` pointing into its test area.
+`TMPDIR` and `XDG_CACHE_HOME` pointing into its test area.
 Supervise execution with a finite deadline; callbacks have an internal
 ten-second deadline. `--strict-sw-points` adds the HW/SW differential that
 still fails on 18 pixels and returns a nonzero exit code.
-The default gate materializes the Metal clear before ColorClip conversion,
-preserving initial pixels while avoiding the reference's integer-literal
-divergence. The candidate still exercises its deferred clear and integer
-oracles. `--strict-metal-colclip-clear` retains the unnormalized Metal path
-and fails. [C36: cause and limits](../../docs/en/CONTRIBUTIONS.md#c36--draft-for-pcsx2).
+The default gate materializes the Metal clear before ColorClip conversion.
+`--strict-metal-colclip-clear` retains a deferred clear in the Metal control.
+The C35/C36 failure belongs to the archived integer-divisor artifact; C65
+applies float divisors to the reused device. The GS/wgpu component requires
+a fresh run to qualify its result with that source.
+[C65 contract and limits](../../docs/evidence/gs-metal-colorclip-clear.json).
 
 Samplers use a cache of up to 64 combinations normalized by the pinned API's
 defaults. Temporary RT/DS snapshots reuse the original GS pool; copies and

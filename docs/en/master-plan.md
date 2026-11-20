@@ -173,6 +173,10 @@ and full campaigns explicit.
   Indexed-copy regression with reversion, three production controls and both
   GoW 2× replays checked; general fidelity and interactive acceptance remain
   open. [C62](../evidence/gs-metal-initialization.json).
+- [x] Normalize Metal ColorClip clears with float divisors. Frontend
+  regression with modulo256 RGB/masked alpha at 1×–4× and both-game replays;
+  other equations, formats and general acceptance remain open.
+  [C65](../evidence/gs-metal-colorclip-clear.json).
 - [x] Invalidate only pixels actually delivered by admitted partial uploads.
   Own 13-format ledger, physical CT32 RGBA at 1×–4×, reversion and 2× replays;
   remaining coherence contracts retain separate acceptance.

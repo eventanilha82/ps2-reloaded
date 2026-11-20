@@ -256,20 +256,17 @@ cache. A redução de criações tem aceite separado de FPS/áudio.
 ## C36 — Rascunho para PCSX2
 
 Destino: clear ColorClip do [GS/Metal na revisão fixada](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm#L2433).
-`GSVector4::cxpr(65535, 65535, 65535, 255)` seleciona a sobrecarga inteira:
-seus bits são interpretados como floats no divisor. Um clear não zero satura
-em vez de conservar RGB/65535 e alfa/255. Proposta: usar literais float.
+`GSVector4::cxpr(65535, 65535, 65535, 255)` seleciona armazenamento inteiro.
+Literais float preservam RGB/65535 e alfa/255 na inicialização RGBA16Unorm.
+C65 aplica a correção ao GS/Metal nativo e inclui regressão pelo frontend:
+coberturas independentes, soma módulo256 e preservação de alfa mascarado.
+[Mecanismo e limites atuais](rendering.md#clear-colorclip-no-metal).
 
-Reprodução própria em 1×/2×/4× cobre targets inicialmente Cleared, words
-RGBA16 e pixels após init/draw/resolve. O controle Metal estrito apresenta
-166.782 diferenças. No gate padrão, materializar o clear original antes da
-conversão mantém a mesma imagem de entrada; o candidato continua exercitando
-clear adiado e expectativas inteiras independentes. Não houve edição do
-checkout de referência. [Recibos e limites](evidence/gs-wgpu-aot.json).
-
-Estado: **precisa de verificação em jogo**. A causa está isolada na fixture;
-o efeito específico em um jogo ainda não foi isolado. Este achado não explica
-a geometria ausente causada pelo built-in de profundidade. Nenhum envio externo.
+A evidência C35/C36 conserva as 166.782 diferenças do controle Metal
+daquela revisão. Esse resultado pertence ao artefato arquivado; o critério
+do componente atual usa a receita e a regressão C65. Um efeito específico
+nos jogos ainda não foi isolado. [C65](evidence/gs-metal-colorclip-clear.json) ·
+[Controle anterior](evidence/gs-wgpu-aot.json).
 
 ## C37 — Ajuste Apple reutilizado do PCSX2
 
@@ -755,3 +752,11 @@ da identidade do componente. Os replays 2× dos GoWs mantêm o aceite finito
 registrado na evidência; não demonstram reparo visual específico nem FPS.
 [Mecanismo](rendering.md#pixels-entregues-por-upload-parcial) ·
 [Evidência](evidence/gs-upload-spans.json).
+
+## C65 — Clear ColorClip nativo
+
+Correção de tipo no divisor do clear adiado, aplicada à base C64. Reutiliza
+o device Metal e seus shaders. O teste nativo diferencia a entrada adiada
+da mesma cor materializada e deriva a soma por coberturas originais do GS.
+O build vincula o include de regressão à identidade do componente.
+[Contrato e validação](evidence/gs-metal-colorclip-clear.json).

@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Clear ColorClip Metal (C65):** divisores float conservam RGB e alfa
+  na inicialização adiada. Regressão pelo frontend e replays dos GoWs
+  conferidos; GS nativo permanece opt-in.
+
 - **Uploads parciais GS (C64):** a invalidação acompanha os pixels entregues
   em cada fragmento, preservando o restante do target GPU. Mantém o swizzler
   original e fallbacks conservadores; regressão própria e replays 2× dos GoWs.

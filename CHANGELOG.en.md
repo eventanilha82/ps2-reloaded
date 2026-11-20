@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Metal ColorClip clear (C65):** float divisors preserve RGB/alpha during
+  deferred initialization. Frontend regression and GoW replays checked;
+  native GS remains opt-in.
+
 - **Partial GS uploads (C64):** invalidation follows the pixels delivered by
   each chunk, preserving the remaining GPU target. Keeps the original
   swizzler and conservative fallbacks; own regression and GoW 2× replays.

@@ -232,15 +232,16 @@ adaptado, `convert-wgpu.glsl` e os recursos Metal da versão fixada.
 Com recursos embutidos, o único argumento obrigatório é o diretório Metal;
 a fixture não lê arquivos GLSL.
 A fixture usa um diretório de trabalho privado com `tmp/`, além de
-`HOME`, `TMPDIR` e `XDG_CACHE_HOME` apontando para a área do teste.
+`TMPDIR` e `XDG_CACHE_HOME` apontando para a área do teste.
 A execução deve ser supervisionada com prazo finito; os callbacks têm
 prazo interno de dez segundos. `--strict-sw-points` acrescenta o diferencial
 HW/SW que continua reprovado em 18 pixels; seu exit code é não zero.
-O gate padrão materializa o clear do Metal antes da conversão ColorClip,
-preservando os pixels iniciais e evitando a divergência de literais inteiros
-da referência. O candidato ainda exercita seu clear adiado e oráculos inteiros.
-`--strict-metal-colclip-clear` mantém o caminho Metal sem essa normalização e
-retorna falha. [C36: causa e limite](../../docs/CONTRIBUTIONS.md#c36--rascunho-para-pcsx2).
+O gate padrão materializa o clear do Metal antes da conversão ColorClip.
+`--strict-metal-colclip-clear` conserva o clear adiado no controle Metal.
+A falha C35/C36 pertence ao artefato arquivado com divisores inteiros; C65
+aplica divisores float ao device reutilizado. O componente GS/wgpu precisa
+de uma nova execução para qualificar seu resultado com essa fonte.
+[C65: contrato e limites](../../docs/evidence/gs-metal-colorclip-clear.json).
 
 Samplers usam um cache de até 64 combinações normalizadas pelos defaults da
 API fixada. Snapshots temporários RT/DS reutilizam o pool original do GS;

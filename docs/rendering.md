@@ -229,6 +229,20 @@ das duas linhas é detectada. Esse contrato geométrico não homologa aliases,
 filtragem, Flush, fidelidade completa ou FPS.
 [Receita, controles e limites C63](evidence/gs-dirty-union.json).
 
+## Clear ColorClip no Metal
+
+ColorClip acumula RGB em um target RGBA16Unorm antes de aplicar o retorno ao
+intervalo de oito bits. Um clear adiado precisa entrar nessa representação
+como RGB/65535 e alfa/255. Em `GSVector4::cxpr`, literais inteiros selecionam
+armazenamento inteiro; usá-los como divisores float satura a entrada.
+
+C65 seleciona a sobrecarga float na receita do device Metal. Conserva a
+fórmula, os shaders e a API do GS. A regressão usa a cobertura original de
+dois triângulos para calcular Cs+Cd módulo 256 e conferir o alfa mascarado,
+comparando clear adiado com a mesma cor materializada em 1×–4×. O include
+participa da identidade de build. Fidelidade geral mantém critérios próprios.
+[Receita, controles e limites C65](evidence/gs-metal-colorclip-clear.json).
+
 ## Inicialização dos índices no Metal
 
 O GS/Metal preenche o buffer de índices de expansão por blit e o usa nos
@@ -245,7 +259,7 @@ seleciona uma nova árvore/cache. A fixture `--metal-init-only` confere os
 `ps2_reloaded_gs_metal_init_checks`, fora do build padrão, acrescenta uma
 cadeia de cópias GPU antes da inicialização: seis reversões falham e seis
 corrigidas passam. Três processos de produção sem essa carga também passam.
-A produção recebe apenas a mudança de rastreamento.
+C62 altera o rastreamento dos índices; a carga de teste fica no alvo opcional.
 
 Replays 2× dos dois GoWs preservam dez imagens, o WAV inteiro, ciclos e GS4
 frente ao C61. O gate estrito anterior continua reprovado, com a mesma

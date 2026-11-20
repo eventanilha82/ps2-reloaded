@@ -248,20 +248,17 @@ Reduced creation counts retain separate FPS/audio acceptance.
 ## C36 — Draft for PCSX2
 
 Target: ColorClip clear in the [pinned GS/Metal revision](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm#L2433).
-`GSVector4::cxpr(65535, 65535, 65535, 255)` selects the integer overload:
-its bits are interpreted as floating-point divisors. A nonzero clear saturates
-instead of retaining RGB/65535 and alpha/255. Proposal: use float literals.
+`GSVector4::cxpr(65535, 65535, 65535, 255)` selects integer storage. Float
+literals preserve RGB/65535 and alpha/255 during RGBA16Unorm initialization.
+C65 applies the fix to native GS/Metal and adds a frontend regression with
+independent coverage, modulo256 addition and masked-alpha preservation.
+[Current mechanism and limits](rendering.md#metal-colorclip-clear).
 
-Own reproduction at 1×/2×/4× covers initially Cleared targets, RGBA16 words
-and pixels after init/draw/resolve. The strict Metal control reports 166,782
-differences. In the default gate, materializing the original clear before
-conversion retains the same input image; the candidate still exercises its
-deferred clear and independent integer expectations. The reference checkout
-was not edited. [Receipts and limits](../evidence/gs-wgpu-aot.json).
-
-Status: **needs game verification**. The cause is isolated in the fixture;
-its specific effect in a game is not isolated. This finding does not explain
-the geometry hidden by the depth built-in issue. Nothing sent externally.
+The C35/C36 evidence retains the pinned Metal control's 166,782 differences.
+That result belongs to the archived artifact; the current component uses
+the C65 recipe and regression. A specific game improvement has not been
+isolated. [C65](../evidence/gs-metal-colorclip-clear.json) ·
+[Previous control](../evidence/gs-wgpu-aot.json).
 
 ## C37 — Apple workaround reused from PCSX2
 
@@ -748,3 +745,11 @@ finite acceptance recorded in the evidence; they establish neither a specific
 visual game repair nor FPS.
 [Mechanism](rendering.md#pixels-delivered-by-a-partial-upload) ·
 [Evidence](../evidence/gs-upload-spans.json).
+
+## C65 — Native ColorClip clear
+
+Deferred-clear divisor type correction on C64. It reuses the Metal device
+and shaders. The native test distinguishes deferred input from the same
+materialized color and derives addition from original GS coverage. The
+regression include participates in component build identity.
+[Contract and validation](../evidence/gs-metal-colorclip-clear.json).

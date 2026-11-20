@@ -52,8 +52,9 @@ preservada. [Avaliação e limites](evidence/gs-resource-reuse.json).
 
 As fixtures de apresentação, uploads, blending, AA1, PCRTC e profundidade
 passam no conjunto finito; o teste estrito de pontos HW/SW mantém 18 diferenças.
-O clear Metal de ColorClip é materializado no gate padrão devido a C36; seu
-controle sem normalização mantém falhas. Os frames 2× do candidato mantêm os
+A fixture C35 materializa o clear Metal de ColorClip no gate padrão; seu
+controle arquivado conserva as falhas C36. O GS/Metal nativo usa a correção
+de divisores [C65](evidence/gs-metal-colorclip-clear.json). Os frames 2× do candidato mantêm os
 pixels após as otimizações, mas não são idênticos ao Metal. Isso não homologa
 demais cenas, campanha, AV sync prolongado ou outras plataformas.
 [Contratos, comparação e limites](evidence/gs-wgpu-host.json).

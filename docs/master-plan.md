@@ -174,6 +174,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Regressão de cópia indexada com reversão, três controles de produção e
   replays 2× dos dois jogos conferidos; fidelidade geral e aceite interativo
   permanecem abertos. [C62](evidence/gs-metal-initialization.json).
+- [x] Normalizar o clear ColorClip do Metal por divisores float. Regressão
+  pelo frontend com RGB módulo256/alfa mascarado em 1×–4× e replays dos
+  dois jogos; demais equações, formatos e aceite geral permanecem abertos.
+  [C65](evidence/gs-metal-colorclip-clear.json).
 - [x] Invalidar apenas pixels efetivamente entregues em uploads parciais
   admitidos. Ledger próprio de 13 formatos, RGBA físico CT32 em 1×–4×,
   reversão e replays 2×; demais contratos de coerência continuam separados.

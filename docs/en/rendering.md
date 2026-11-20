@@ -223,6 +223,20 @@ the two lines is detected. This geometry contract does not accept aliases,
 filtering, Flush, complete fidelity or FPS.
 [C63 recipe, controls and limits](../evidence/gs-dirty-union.json).
 
+## Metal ColorClip clear
+
+ColorClip accumulates RGB in an RGBA16Unorm target before wrapping to eight
+bits. A deferred clear must enter that representation as RGB/65535 and
+alpha/255. Integer literals select integer storage in `GSVector4::cxpr`;
+interpreting those bits as floating-point divisors saturates the input.
+
+C65 selects the floating-point overload in the Metal device recipe. The
+formula, shaders and GS API are preserved. Original coverage of two triangles
+defines Cs+Cd modulo256 and masked-alpha expectations; deferred clear is
+compared with the same materialized color at 1×–4×. The test include is part
+of build identity. General fidelity retains its own acceptance criteria.
+[C65 recipe, controls and limits](../evidence/gs-metal-colorclip-clear.json).
+
 ## Metal expansion-index initialization
 
 GS/Metal fills its expansion-index buffer through a blit, then uses it in
@@ -238,7 +252,7 @@ selects a new active tree/cache. The `--metal-init-only` fixture checks all
 `ps2_reloaded_gs_metal_init_checks` target, excluded from the default build,
 adds a GPU copy chain before initialization: six reversions fail and six
 corrected processes pass. Three ordinary production processes also pass.
-Production receives only the tracking change.
+C62 changes index tracking; the test workload stays in the optional target.
 
 Both GoW 2× replays preserve ten images, the whole WAV, cycles and GS4 against
 C61. The previous strict gate still fails with its entire assertion sequence

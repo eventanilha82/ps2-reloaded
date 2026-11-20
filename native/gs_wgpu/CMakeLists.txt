@@ -32,7 +32,7 @@ if(PS2_RELOADED_GS_BACKEND STREQUAL "metal")
     ps2_reloaded_configure_native_check(ps2_reloaded_gs_native_checks)
 
     # Only this optional test executable receives the GPU delay. Production
-    # uses the audited source unchanged, apart from its resource tracking fix.
+    # uses only the audited source adaptations, without the test delay.
     file(READ "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm" init_source)
     file(READ "${CMAKE_CURRENT_SOURCE_DIR}/tests/metal_init_delay.inc" init_delay)
     set(init_marker "\tfill([tmp contents]);\n\tid<MTLBlitCommandEncoder> blit = [cb blitCommandEncoder];")

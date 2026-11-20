@@ -158,6 +158,7 @@ pub fn build_for_backend(
         "tests/metal_startup.inc",
         "tests/metal_init_delay.inc",
         "tests/rta_clear.inc",
+        "tests/color_clip_clear.inc",
         "tests/target_history.inc",
         "tests/target_pixels.inc",
         "tests/primitive_state.inc",

@@ -227,6 +227,7 @@ void rehash(std::vector<u8>& state) {
 #include "primitive_state.inc"
 #include "readback_center.inc"
 #include "metal_startup.inc"
+#include "color_clip_clear.inc"
 #endif
 void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qwords) {
     std::vector<u32> first(64 * 64), second(64 * 64);
@@ -450,6 +451,7 @@ int main(int argc, char** argv) {
         upload_span_checks();
         primitive_state_checks(strict_flush);
         readback_center_checks();
+        color_clip_clear_checks();
 #endif
         concurrent_constructors(context); release_gs_host_memory();
         std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);

@@ -51,8 +51,9 @@ measurements. The current product runner matrix remains unchanged.
 [Evaluation and limits](../evidence/gs-resource-reuse.json).
 
 Presentation, upload, blending, AA1, PCRTC and depth fixtures pass a finite
-set; strict HW/SW points retain 18 differences. The default gate materializes
-Metal's ColorClip clear due to C36; the unnormalized control retains failures.
+set; strict HW/SW points retain 18 differences. The C35 fixture materializes
+the Metal ColorClip clear; its archived control retains the C36 failures.
+Native GS/Metal uses the [C65 divisor fix](../evidence/gs-metal-colorclip-clear.json).
 The candidate's 2× frames retain their pixels after optimization, but are not
 identical to Metal. This does not accept other scenes, campaigns, extended
 AV sync or other platforms. [Contracts, comparison and limits](../evidence/gs-wgpu-host.json).

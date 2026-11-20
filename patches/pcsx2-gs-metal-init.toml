@@ -3,7 +3,7 @@
 [[files]]
 path = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
 before_sha256 = "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3"
-after_sha256 = "3d29e398a0550068287d00ba988837b3afa0debc20de5e18a3a976e84fed271d"
+after_sha256 = "f8384966881d1e9e2349be7d8f7ccdf97aefe6039786e2493700e4bfed8eacbd"
 
 [[files.edits]]
 before = '''
@@ -11,4 +11,13 @@ before = '''
 '''
 after = '''
 	m_expand_index_buffer = CreatePrivateBufferWithContent(m_dev.dev, initCommands, MTLResourceHazardTrackingModeTracked, EXPAND_BUFFER_SIZE, GenerateExpansionIndexBuffer);
+'''
+
+# ColorClip clear divisors must use the floating-point vector overload.
+[[files.edits]]
+before = '''
+					GSVector4 color = GSVector4::rgba32(config.rt->GetClearColor()) / GSVector4::cxpr(65535, 65535, 65535, 255);
+'''
+after = '''
+					GSVector4 color = GSVector4::rgba32(config.rt->GetClearColor()) / GSVector4::cxpr(65535.f, 65535.f, 65535.f, 255.f);
 '''

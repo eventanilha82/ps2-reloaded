@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "native_Metal_clear_contract": "PASS in the finite regression",
+    "actual_Rust_build_and_two_game_replays": "PASS in the stated finite scope",
+    "default_backend_changed": false,
+    "broader_private_source06_adopted": false,
+    "M5_M6_M7_complete": false
+  },
+  "implementation": {
+    "id": "C65",
+    "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "source": "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm",
+    "recipe": "patches/pcsx2-gs-metal-init.toml",
+    "before_sha256": "3d29e398a0550068287d00ba988837b3afa0debc20de5e18a3a976e84fed271d",
+    "after_sha256": "f8384966881d1e9e2349be7d8f7ccdf97aefe6039786e2493700e4bfed8eacbd",
+    "mechanism": "Float literals select the F32 vector divisor for deferred ColorClip clears: RGB/65535 and alpha/255. Same shaders, arithmetic, resource layout and renderer/cache APIs.",
+    "source_hashes": {
+      "patches/pcsx2-gs-metal-init.toml": "bf3f6bfcf957aede27329af6c08dedcc4b425becd4c327b06af3fe94b4525ef8",
+      "native/gs_wgpu/tests/color_clip_clear.inc": "226c61ca5b883964dcf924c7a595152091c3bacd24abb6aa2df05899932b29ae",
+      "native/gs_wgpu/tests/aot_session.cpp": "39768913e1dbbc4840f650331f291344f4f68e3238702606745087d72e4480ab",
+      "crates/runtime-bridge/src/gs_component.rs": "2151faecd68fd8b4ee5aa56dfa41e132734474a7f28b9e5509938f1f6befbc94",
+      "native/gs_wgpu/CMakeLists.txt": "7c5c1a9daaedb4d315c40b5f9ef2ca7f7e9b499160a07b465f63a6595e5e0011"
+    }
+  },
+  "public_regression": {
+    "source": "native/gs_wgpu/tests/color_clip_clear.inc",
+    "entry": "color_clip_clear_checks in the Metal native checks",
+    "scales": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "geometry": "One pair of overlapping fractional triangles, full scissor; separate unblended coverage masks establish zero/one/two contributions.",
+    "inputs": "Same intended RGBA via deferred Clear or physically verified materialization; deferred input is not downloaded before the draw.",
+    "oracle": "Cs+Cd with FIX128 and modulo256 RGB; alpha FBMASK preserves192.",
+    "C64": {
+      "cases": 44,
+      "checks": 368672,
+      "failures": 115442,
+      "host_errors": 0
+    },
+    "corrected": {
+      "cases": 44,
+      "checks": 368672,
+      "failures": 0,
+      "host_errors": 0
+    }
+  },
+  "complementary_discovery": {
+    "context": "Private component06; its Metal MM is byte-identical to C64 before this one-line type correction. Its broader renderer/cache/header bundle is not adopted.",
+    "observations": 480,
+    "matrix": "Five arms; scales1-4, two triangle pairs, full/clipped scissor, Cleared/Dirty, coverageA/coverageB/blend.",
+    "original_deferred_cases": 16,
+    "original_deferred_RGBA_word_errors": 226112,
+    "materialized_original_errors": 0,
+    "corrected_errors": 0,
+    "corrected_fullcopy_errors": 0,
+    "corrected_legacy_bbox_errors": 0,
+    "observer_invariant_fields": 432,
+    "corrected_fullcopy_invariant_fields": 432,
+    "legacy_bbox_is_not_a_required_failing_control": true
+  },
+  "coherent_native_gates": {
+    "native": {
+      "cases": 14649,
+      "checks": 1364498249,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "strict-native": {
+      "cases": 15567,
+      "checks": 1368258377,
+      "failures": 80388,
+      "host_errors": 0
+    },
+    "strict-extended": {
+      "cases": 15823,
+      "checks": 1368782793,
+      "failures": 176264,
+      "host_errors": 0
+    }
+  },
+  "existing_strict_failures": {
+    "strict_Flush": 80388,
+    "extended_total": 176264,
+    "full_failure_sequences_equal_C64": true,
+    "GS4_executions": 192,
+    "GS4_additional_errors": 0,
+    "waived_or_normalized": false
+  },
+  "game_replays": {
+    "gow1": {
+      "frames": 3001,
+      "internal_scale": 2,
+      "images_equal": 10,
+      "whole_WAV_equal": true,
+      "EE_cycles": 14765265362,
+      "ordered_GS_digest_equal": true,
+      "GS4_tail_equal": true,
+      "raw_snapshot_different_bytes": 10,
+      "raw_snapshot_length_delta": 0,
+      "card_unchanged": true,
+      "snapshot_frame": 3000,
+      "stop_frame": 3001,
+      "stop_reason": "frame limit reached",
+      "FIFO_return_exercised": false,
+      "game_checkpoint_load_exercised": false
+    },
+    "gow2": {
+      "frames": 3001,
+      "internal_scale": 2,
+      "images_equal": 10,
+      "whole_WAV_equal": true,
+      "EE_cycles": 14765265361,
+      "ordered_GS_digest_equal": true,
+      "GS4_tail_equal": true,
+      "raw_snapshot_different_bytes": 12,
+      "raw_snapshot_length_delta": 0,
+      "card_unchanged": true,
+      "snapshot_frame": 3000,
+      "stop_frame": 3001,
+      "stop_reason": "frame limit reached",
+      "FIFO_return_exercised": false,
+      "game_checkpoint_load_exercised": false
+    }
+  },
+  "private_receipts": {
+    ".work/m6-readback-roi/2026-11-19/c65-metal-clear-source-01/result.json": "14250dd183d3e5db9b6db2f541f43d8f87a24d0b2dbc8dae57bbfc53f3fa5f84",
+    ".work/m6-readback-roi/2026-11-19/c65-clear-regression-01/result.json": "10c6fa42e454baa959152add370ed7e744e2783dc2df268f0a275ba781db36dd",
+    ".work/m6-readback-roi/2026-11-19/c65-metal-clear-builder-01/result.json": "b7d5fa31091404d1a19c03eed1dd266e7539649f24e7a198fbc9368554008f6b",
+    ".work/m6-readback-roi/2026-11-19/c65-metal-clear-runtime-01/result.json": "6254f7d976098a2c45bcebbfb50041d7c31969f62f5a968a5f56f94dd08addda",
+    ".work/m6-readback-roi/2026-11-19/native-colclip-01/result.json": "f6f71113280f735d979a8dccccc478e46f9657eb08953f9435e43aa9a31bd8d9",
+    ".work/m6-readback-roi/2026-11-19/native-colclip-analysis-01/analysis.json": "2d8598b8db0f0e5ac09d90411c7e63f11b755500323141b42d90bcb2d069da09"
+  },
+  "limits": [
+    "Finite CT32 constant-color/FIX128 regression; not every blending equation, format or interaction.",
+    "No frame shown to improve in a game; preserved replays do not prove this branch was exercised by those scenes.",
+    "No campaign, focused FPS, physical audio, window-transition or cross-platform acceptance.",
+    "Previous strict failures remain open; current source06 finite coverage work remains private."
+  ]
+}
