@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "dirty_union_contract": "PASS in the own finite matrix",
+    "actual_Rust_build_and_two_game_replays": "PASS in the stated finite scope",
+    "default_backend_changed": false,
+    "broader_private_coherence_bundle_adopted": false,
+    "M5_M6_M7_complete": false
+  },
+  "implementation": {
+    "id": "C63",
+    "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "source": "pcsx2/GS/Renderers/HW/GSTextureCache.cpp",
+    "recipe": "patches/pcsx2-gs-readback-center.toml",
+    "before_sha256": "4552aa50de681d9c9fc3c439cc956daa83da8f9871fa68a1fea62ed3de794381",
+    "after_sha256": "f7c9fd1e056da47a493f0b02168bc24acc288afacb9e140551c4344b819dd9e4",
+    "delta": "Compare the two raw input rectangles in the existing adjacency/containment predicates, rather than their intersections with m_valid.",
+    "class_layout_shaders_guest_clocks_or_state_formats_changed": false,
+    "source_hashes": {
+      "patches/pcsx2-gs-readback-center.toml": "1fc23bae5c75498fb553a93ff4475a7e46e4ba89f80d5d4c9153081104e08669",
+      "native/gs_wgpu/tests/dirty_union.inc": "d4edd896c99afe56f515dd05664aec078ebddb88b3dea4b46bc0e07046181753",
+      "native/gs_wgpu/tests/aot_session.cpp": "f576ad787e792c4c468e861ff5a3640bef0a24ab20c39a006f9f57a93f27f54a",
+      "crates/runtime-bridge/src/gs_component.rs": "34f4095f86b4eca97da7c6a73c93895f0c52b032fe484b422be189eb9f6192b3"
+    }
+  },
+  "regression": {
+    "internal_argument": "--dirty-union-only",
+    "source": "native/gs_wgpu/tests/dirty_union.inc",
+    "geometry_pairs": 14,
+    "orders": 2,
+    "valid_rectangles": 3,
+    "own_scenarios": 84,
+    "oracle": "Scalar half-open rectangle membership on the full96x96 domain, record count and unchanged layout/channel metadata.",
+    "corrected": {
+      "cases": 252,
+      "checks": 774312,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "clipped_operands_counterfactual": {
+      "cases": 252,
+      "checks": 774312,
+      "failures": 581,
+      "host_errors": 0
+    },
+    "same_header_PCH_archives_and_compiler_context": true,
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/c63-dirty-union-runtime-01/dirty-union-summary.json",
+      "bytes": 76,
+      "sha256": "1f440115b91ddab0b15abc6769efeeb34bb07b770e60b4c27bf0b0bbee6e9232"
+    },
+    "counterfactual": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/c63-dirty-union-runtime-01/dirty-union-counter-summary.json",
+      "bytes": 78,
+      "sha256": "a9f8d24febdeeb730cadfa312ef368c43df64cde620ce064961f6a155e7ff3c2"
+    }
+  },
+  "causal_pixel_control": {
+    "context": "Private growth candidate; all other candidate sources held constant. This larger bundle is not adopted by C63.",
+    "literal_input": "CT32 DBP0/BW2 uploads y60..63 and y66..69, actual adjacent GPU copy, later source consumption at2x.",
+    "unwritten_gap_RGB_samples_changed_before": 8,
+    "unwritten_gap_RGB_samples_changed_after": 0,
+    "analysis": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/native-integration-growth-analysis-02/result.json",
+      "bytes": 57920,
+      "sha256": "9315197ab804e41fab224b242a6a1687d657c04cf5937e92adfeffd0e153061e"
+    }
+  },
+  "native_gates": {
+    "functional": {
+      "cases": 13832,
+      "checks": 1363117821,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "strict_Flush": {
+      "cases": 14750,
+      "checks": 1366877949,
+      "failures": 80388,
+      "host_errors": 0,
+      "new_dirty_union_assertions": 252,
+      "new_dirty_union_failures": 0,
+      "preexisting_CASE_FAIL_sequence_equal": true
+    },
+    "strict_extended": {
+      "cases": 15006,
+      "checks": 1367402365,
+      "failures": 176264,
+      "host_errors": 0,
+      "new_dirty_union_assertions": 252,
+      "new_dirty_union_failures": 0,
+      "preexisting_CASE_FAIL_sequence_equal": null,
+      "baseline_scope": "C62 exact extended log was not retained in metal-init-runtime-01. Preserve every current assertion/failure; no exact-sequence comparison claimed.",
+      "history_groups": [
+        {
+          "backend": "session",
+          "scale": 1,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 1,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "session",
+          "scale": 2,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 2,
+          "cases": 32,
+          "errors": 53780
+        },
+        {
+          "backend": "session",
+          "scale": 4,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 4,
+          "cases": 32,
+          "errors": 42096
+        }
+      ],
+      "additional_GS4_cases": 96,
+      "additional_GS4_errors": 0,
+      "GS4_executions": 192,
+      "GS4_distinct_configurations": 96
+    },
+    "extended_baseline_limit": "No exact C62 extended log retained; all current outcomes preserved without full-sequence comparison.",
+    "logs": {
+      "native": {
+        "private_file": ".work/m6-readback-roi/2026-11-19/c63-dirty-union-runtime-01/native.stdout",
+        "bytes": 919560,
+        "sha256": "a4a591eb338be0b48e56348988b3a98e687a4201b8022323a6591c249b05a7c2"
+      },
+      "strict-native": {
+        "private_file": ".work/m6-readback-roi/2026-11-19/c63-dirty-union-runtime-01/strict-native.stdout",
+        "bytes": 997756,
+        "sha256": "d80295bbd39c9bc35bb4155d0c2fa1783568104fddbb9928253b2eb4f5804cc2"
+      },
+      "strict-extended": {
+        "private_file": ".work/m6-readback-roi/2026-11-19/c63-dirty-union-runtime-01/strict-extended.stdout",
+        "bytes": 1012017,
+        "sha256": "9f3c4d079b639ef04a8448bd613cc34bd8cb8bf340c40bef8cc576df7082c824"
+      }
+    }
+  },
+  "integration": {
+    "builder": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/c63-dirty-union-builder-01/result.json",
+      "bytes": 51331,
+      "sha256": "5f449355d4ff25ea738f392d592f7cff122b3660c31c35f1fa9bba466ee4c105"
+    },
+    "component_origin": {
+      "private_file": ".work/gs-wgpu/component/d59543764d076afc27399feb470581cd5f02664527a3b49907718d379b35136f/origin.json",
+      "bytes": 9075,
+      "sha256": "577424cee5b045ab80740bcef6e7f37b5568f392a3b0259c0dae6aa2f445c7dd"
+    },
+    "replays": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/c63-dirty-union-runtime-01/result.json",
+      "bytes": 106362,
+      "sha256": "d7763354969ed2153f012bf2e4e8d11725cb84fa631ee649ac2407ed4caeb66a"
+    },
+    "games": {
+      "gow1": {
+        "frames": 3001,
+        "scale": 2,
+        "sampled_images_equal": 10,
+        "whole_WAV_equal": true,
+        "EE_cycles": 14765265362,
+        "whole_GS4_tail_equal": true,
+        "ordered_GS_input_equal": true,
+        "FIFO_return_exercised": false,
+        "raw_snapshot_different_bytes": 11,
+        "state_length_delta": 0,
+        "card_unchanged": true
+      },
+      "gow2": {
+        "frames": 3001,
+        "scale": 2,
+        "sampled_images_equal": 10,
+        "whole_WAV_equal": true,
+        "EE_cycles": 14765265361,
+        "whole_GS4_tail_equal": true,
+        "ordered_GS_input_equal": true,
+        "FIFO_return_exercised": false,
+        "raw_snapshot_different_bytes": 11,
+        "state_length_delta": 0,
+        "card_unchanged": true
+      }
+    },
+    "protected_files_unchanged": 15,
+    "audio_scope": "Original SPU2 PCM with dummy output; no new listening, AV-sync or focus/fullscreen acceptance."
+  },
+  "limits": [
+    "Finite geometry contract, not full GS/cache fidelity or a specific game visual repair.",
+    "Known strict Flush and raw Metal RTA/Freeze failures remain recorded.",
+    "Filtering, DATE/auxiliary coverage, physical input, sustained FPS and all-platform release remain open."
+  ]
+}

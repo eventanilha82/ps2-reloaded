@@ -183,6 +183,26 @@ desempenho sustentado mantêm critérios próprios.
 [Contrato, dados e limites C58](evidence/gs-readback-center.json).
 
 
+## União exata de regiões sujas
+
+Um registro sujo representa uma região CPU ainda pendente de upload. Ele pode
+ultrapassar `m_valid`, por exemplo quando a CPU escreve antes de o target
+crescer. A decisão de unir registros precisa usar os mesmos retângulos que
+serão unidos: recortá-los antes pode transformar uma região externa numa
+borda vazia e criar uma adjacência falsa.
+
+C63 compara os retângulos fornecidos em `AddDirtyRectTarget`. Mantém os
+testes existentes de alinhamento, contato e contenção; o resultado representa
+a união exata. Escritas em `y60..63` e `y66..69` ficam separadas, preservando
+os pixels `y64..65`. Formato, largura, canais e ordem continuam nos registros.
+
+O teste interno `--dirty-union-only` confere 14 pares, duas ordens e três
+regiões válidas contra pertencimento escalar por pixel. Inclui gaps nos dois
+eixos, regiões externas, contato, contenção e sobreposição em L. A reversão
+das duas linhas é detectada. Esse contrato geométrico não homologa aliases,
+filtragem, Flush, fidelidade completa ou FPS.
+[Receita, controles e limites C63](evidence/gs-dirty-union.json).
+
 ## Inicialização dos índices no Metal
 
 O GS/Metal preenche o buffer de índices de expansão por blit e o usa nos

@@ -715,3 +715,19 @@ both GoW 2× replays retain images, PCM and GS4 against C61. These controls
 do not establish a historical failure's unique cause or general fidelity.
 [Mechanism](rendering.md#metal-expansion-index-initialization) ·
 [Evidence](../evidence/gs-metal-initialization.json).
+
+## C63 — Exact dirty-region unions
+
+Unsubmitted PCSX2 draft. Target: `GSTextureCache::AddDirtyRectTarget` at
+revision `fd9d310`. The merge decision clips both operands to `m_valid` but
+unites the originals. An outside region can collapse to an edge and include
+an unwritten gap. Comparing the original operands keeps the existing merge
+criteria in the result’s coordinate domain.
+
+The readback recipe contains both substitutions with hashes. Reproduce in
+the Metal component with `--dirty-union-only`: 84 own scenarios and a scalar
+oracle; reversion fails and correction passes. The file participates in the
+component’s Rust identity. Both GoW 2× replays retain sampled images, PCM,
+cycles and GS4. Specific game impact and overall acceptance remain open.
+[Mechanism](rendering.md#exact-dirty-region-unions) ·
+[Evidence](../evidence/gs-dirty-union.json).

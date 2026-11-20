@@ -270,6 +270,8 @@ includes, PCH and consumers use the same tree, avoiding inconsistent class
 declarations. Its complete inventory is checked before/after build. A changed
 header, extra file or link is refused; inconsistent caches are not silently
 repaired. Receipts distinguish all six adaptations from the 2,934 intact originals.
+The internal `--dirty-union-only` argument checks exact dirty-record unions
+against a scalar oracle, without guest CPU or a window.
 In the Metal fixture, `--strict-flush-invariance` compares saving against
 uninterrupted execution; original-core differences return nonzero even when
 GS4 transport passes. The fixture accepts `--strict-upscaled-rta-history` to expose known

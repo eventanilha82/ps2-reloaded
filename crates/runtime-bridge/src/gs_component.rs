@@ -153,6 +153,7 @@ pub fn build_for_backend(
         "tests/device.cpp",
         "tests/aot_session.cpp",
         "tests/upload_history.inc",
+        "tests/dirty_union.inc",
         "tests/metal_startup.inc",
         "tests/metal_init_delay.inc",
         "tests/rta_clear.inc",

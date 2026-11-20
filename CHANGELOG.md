@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Regiões sujas GS (C63):** a união mantém o intervalo não escrito entre
+  uploads, inclusive fora da área válida do target. Regressão própria no
+  componente Metal e replays 2× dos dois GoWs; integração continua opt-in.
+
 - **Inicialização Metal (C62):** o GS opt-in rastreia a dependência entre
   preencher os índices e seu primeiro uso GPU. Regressão com reversão e
   replays 2× dos GoWs conferidos; atraso artificial restrito ao alvo de teste.

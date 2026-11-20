@@ -723,3 +723,19 @@ GoWs preservam imagens, PCM e GS4 frente ao C61. A causa única de uma falha
 histórica e o aceite gráfico geral não são inferidos desses controles.
 [Mecanismo](rendering.md#inicialização-dos-índices-no-metal) ·
 [Evidência](evidence/gs-metal-initialization.json).
+
+## C63 — União exata das regiões sujas
+
+Rascunho para PCSX2, não enviado. Destino: `GSTextureCache::AddDirtyRectTarget`
+na revisão `fd9d310`. A decisão de coalescer recorta os dois operandos ao
+`m_valid`, mas une os originais. Uma região externa pode colapsar na borda e
+incluir um intervalo nunca escrito. Comparar os operandos originais mantém
+os critérios existentes de união no mesmo domínio do resultado.
+
+A receita de readback contém as duas substituições com hashes. Reproduzir
+no componente Metal com `--dirty-union-only`: 84 cenários próprios e oracle
+escalar; a reversão falha e a correção passa. O arquivo participa da identidade
+Rust do componente. Replays 2× preservam as imagens amostradas, PCM, ciclos e
+GS4 dos dois GoWs. Impacto específico nos jogos e aceite geral seguem abertos.
+[Mecanismo](rendering.md#união-exata-de-regiões-sujas) ·
+[Evidência](evidence/gs-dirty-union.json).

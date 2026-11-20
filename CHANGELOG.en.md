@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **GS dirty regions (C63):** coalescing preserves unwritten gaps between
+  uploads, including outside the target’s valid area. Own Metal-component
+  regression and both GoW 2× replays checked; integration remains opt-in.
+
 - **Metal initialization (C62):** the opt-in GS tracks the dependency between
   filling expansion indices and their first GPU use. Reversion regression
   and both GoW 2× replays checked; artificial delay stays in the test target.

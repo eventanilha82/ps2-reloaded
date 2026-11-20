@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # C58: make native point readback sample a physical texel center.
-# No preload, cache-authority, alpha, raster or guest-code policy changes.
+# C63: dirty unions compare the supplied regions, including outside valid.
 [[files]]
 path = "pcsx2/GS/Renderers/HW/GSTextureCache.cpp"
 before_sha256 = "fa26f1dd795d6f009d529da581a1a07c02035bad26f10c5cabe357a88734b97d"
-after_sha256 = "4552aa50de681d9c9fc3c439cc956daa83da8f9871fa68a1fea62ed3de794381"
+after_sha256 = "f7c9fd1e056da47a493f0b02168bc24acc288afacb9e140551c4344b819dd9e4"
 
 [[files.edits]]
 before = '''
@@ -17,4 +17,17 @@ GSVector4 src(GSVector4(r) * GSVector4(t->m_scale) / GSVector4(t->m_texture->Get
 	// does not depend on interpolation error or the download rectangle size.
 	if (t->m_scale >= 2.0f && std::fmod(t->m_scale, 2.0f) == 0.0f)
 		src += GSVector4(0.5f) / GSVector4(t->m_texture->GetSize()).xyxy();
+'''
+
+# C63: keep dirty coalescing exact outside the current valid rectangle.
+[[files.edits]]
+before = '''
+			const GSVector4i new_dirty_rect = rect.rintersect(target->m_valid);
+			const GSVector4i existing_dirty_rect = it[0].r.rintersect(target->m_valid);
+'''
+after = '''
+			// Decide adjacency in the same domain that is merged below. Clipping
+			// an outside dirty to valid can collapse a gap into a shared edge.
+			const GSVector4i new_dirty_rect = rect;
+			const GSVector4i existing_dirty_rect = it[0].r;
 '''

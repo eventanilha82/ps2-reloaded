@@ -173,6 +173,10 @@ and full campaigns explicit.
   Indexed-copy regression with reversion, three production controls and both
   GoW 2× replays checked; general fidelity and interactive acceptance remain
   open. [C62](../evidence/gs-metal-initialization.json).
+- [x] Coalesce dirty regions in their original domain, preserving unwritten
+  gaps. Own scalar regression, reversion and both GoW 2× replays; aliases,
+  filtering and overall coherence retain their own gates.
+  [C63](../evidence/gs-dirty-union.json).
 - [ ] Correct and validate point, line, triangle and sprite coverage bounds;
   compare physical rendering and VRAM readback at 1×, upscaled and with AA1,
   extending own programs to real scenes.

@@ -174,6 +174,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Regressão de cópia indexada com reversão, três controles de produção e
   replays 2× dos dois jogos conferidos; fidelidade geral e aceite interativo
   permanecem abertos. [C62](evidence/gs-metal-initialization.json).
+- [x] Coalescer regiões sujas no domínio original, conservando intervalos
+  não escritos. Regressão escalar própria, reversão e replays 2× dos GoWs;
+  aliases, filtragem e coerência geral mantêm gates próprios.
+  [C63](evidence/gs-dirty-union.json).
 - [ ] Corrigir e validar os limites de cobertura de pontos, linhas, triângulos
   e sprites; comparar desenho físico e retorno à VRAM em 1×, escalas e AA1,
   ampliando programas próprios para cenas reais.

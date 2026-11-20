@@ -177,6 +177,26 @@ retain separate acceptance criteria.
 [C58 contract, data and limits](../evidence/gs-readback-center.json).
 
 
+## Exact dirty-region unions
+
+A dirty record describes a CPU region pending upload. It may extend beyond
+`m_valid`, for example when the CPU writes before a target grows. The merge
+decision must use the rectangles that will actually be merged: clipping them
+first can collapse an outside region to an empty edge and create false
+adjacency.
+
+C63 compares the supplied rectangles in `AddDirtyRectTarget`. Existing
+alignment, contact and containment tests remain; the result is their exact
+union. Writes to `y60..63` and `y66..69` stay separate, preserving `y64..65`.
+Format, buffer width, channels and order remain in the records.
+
+The internal `--dirty-union-only` test checks 14 pairs, two orders and three
+valid regions against scalar per-pixel membership. It covers gaps on both
+axes, outside regions, contact, containment and L-shaped overlap. Reverting
+the two lines is detected. This geometry contract does not accept aliases,
+filtering, Flush, complete fidelity or FPS.
+[C63 recipe, controls and limits](../evidence/gs-dirty-union.json).
+
 ## Metal expansion-index initialization
 
 GS/Metal fills its expansion-index buffer through a blit, then uses it in
