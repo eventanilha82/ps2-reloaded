@@ -5,6 +5,7 @@
 #include "ProbeContext.h"
 #include "gs_wgpu/GSDeviceWGPU.h"
 #endif
+#include "GS/GS.h"
 #include "GS/GSRegs.h"
 #include "GS/GSXXH.h"
 #include "GS/Renderers/HW/GSRendererHW.h"
@@ -328,13 +329,14 @@ void state_rejections(Subject& subject) {
 #include "upload_history.inc"
 #ifdef PS2_RELOADED_GS_METAL
 #include "dirty_union.inc"
+#include "upload_spans.inc"
 #endif
 }
 int main(int argc, char** argv) {
     if (argc < 2 || argc > 4) return 2;
     bool strict_upscaled_history = false, strict_flush = false, history_only = false;
 #ifdef PS2_RELOADED_GS_METAL
-    bool startup_only = false, dirty_only = false;
+    bool startup_only = false, dirty_only = false, spans_only = false;
 #endif
     for (int i = 2; i < argc; ++i) {
         const std::string_view option(argv[i]);
@@ -344,6 +346,7 @@ int main(int argc, char** argv) {
 #ifdef PS2_RELOADED_GS_METAL
         else if (option == "--metal-init-only") startup_only = true;
         else if (option == "--dirty-union-only") dirty_only = true;
+        else if (option == "--upload-spans-only") spans_only = true;
 #endif
         else return 2;
     }
@@ -351,6 +354,13 @@ int main(int argc, char** argv) {
     EmuFolders::Resources = argv[1]; cpuinfo_initialize();
     try {
 #ifdef PS2_RELOADED_GS_METAL
+        if (spans_only) {
+            if (argc != 3) return 2;
+            upload_span_checks(); release_gs_host_memory();
+            std::printf("EXPLICIT_STOP: GS upload-span fixture completed; no guest/window/audio\n");
+            std::printf("RESULT session_cases=%u checks=%u failures=%u host_errors=%u\n", cases, checks, failures, host_errors);
+            return failures || host_errors ? 1 : 0;
+        }
         if (dirty_only) {
             if (argc != 3) return 2;
             dirty_union_checks(); release_gs_host_memory();
@@ -437,6 +447,7 @@ int main(int argc, char** argv) {
 #ifdef PS2_RELOADED_GS_METAL
         target_pixels_checks();
         dirty_union_checks();
+        upload_span_checks();
         primitive_state_checks(strict_flush);
         readback_center_checks();
 #endif

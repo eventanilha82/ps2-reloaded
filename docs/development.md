@@ -273,6 +273,8 @@ compilar declarações diferentes da mesma classe. O inventário completo é
 conferido antes/depois do build. Header alterado, arquivo extra ou link causam
 recusa; o cache inconsistente não é reparado silenciosamente. O receipt
 distingue as seis adaptações dos 2.934 originais intactos.
+O argumento interno `--upload-spans-only` verifica a entrega parcial de
+pixels: ledger lógico de 13 formatos e imagem RGBA física CT32 em 1×–4×.
 O argumento interno `--dirty-union-only` verifica a coalescência exata
 de registros sujos contra um oracle escalar, sem CPU guest ou janela.
 Na fixture Metal, `--strict-flush-invariance` compara salvar com executar

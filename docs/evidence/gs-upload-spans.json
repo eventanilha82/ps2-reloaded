@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "host": "macOS ARM64 / Apple M4",
+  "status": {
+    "delivered_span_contract": "PASS in the stated finite matrix",
+    "actual_Rust_build_and_game_replays": "PASS in stated finite scope",
+    "default_backend_changed": false,
+    "broader_private_coherence_bundle_adopted": false,
+    "M5_M6_M7_complete": false
+  },
+  "implementation": {
+    "id": "C64",
+    "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "source": "pcsx2/GS/GSState.cpp",
+    "recipe": "patches/pcsx2-gs-upload-history.toml",
+    "before_sha256": "44ca33f62d6eb53882beacac7099afc801231b2a72cfd2e2e102de876b3cd055",
+    "after_sha256": "00c3a1b6a94a399badd360a4ce2cab876e95bb929a52b803f1e31495eb0198dd",
+    "mechanism": "Up to three exact delivered rectangles, invalidated before the existing single swizzler call. Captured/current destination compatibility and packed-row alignment guards; unchanged conservative fallback.",
+    "headers_cache_renderer_shaders_guest_clocks_or_state_formats_changed": false,
+    "source_hashes": {
+      "patches/pcsx2-gs-upload-history.toml": "6263d9c1ea1f74542940d110984f2c68c209812e06b131a00561f74e0016cb6f",
+      "native/gs_wgpu/tests/upload_spans.inc": "dc363a86cb0d2a1f14a7d58300d8181c22066501c8fdfbb613280d80216c4dfe",
+      "native/gs_wgpu/tests/aot_session.cpp": "ff14b7b7262d74fc5264f3e82a98eefb22bb42967987e8f092c2bca1ad2324ac",
+      "crates/runtime-bridge/src/gs_component.rs": "ba74730ff262c317fbf0e8e6c4f090bff3ff70aed7f609f4b6c89322009aa602"
+    }
+  },
+  "regression": {
+    "internal_argument": "--upload-spans-only",
+    "source": "native/gs_wgpu/tests/upload_spans.inc",
+    "corrected": {
+      "cases": 773,
+      "checks": 1011756,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "legacy_invalidation_counterfactual": {
+      "cases": 602,
+      "checks": 1003546,
+      "failures": 2534,
+      "host_errors": 0
+    },
+    "logical_CPU_formats": [
+      "CT32",
+      "CT24",
+      "CT16",
+      "CT16S",
+      "T8",
+      "T4",
+      "T8H",
+      "T4HL",
+      "T4HH",
+      "Z32",
+      "Z24",
+      "Z16",
+      "Z16S"
+    ],
+    "logical_oracle": "Independent packed payload and flat scalar delivered-pixel membership; prewrite snapshots, logical fields, segment uniqueness, destination metadata and one write counter. Not a full CPU exterior/complement oracle.",
+    "fallback_controls": "Odd 4-bit row width, changed DBP/DBW/DPSM; source-only BITBLTBUF changes still admit the precise destination.",
+    "physical_format": "CT32 only",
+    "physical_scales": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "physical_scenarios": 20,
+    "physical_cuts": 32,
+    "physical_oracle": "Complete RGBA target equals its original GPU plane with only delivered logical pixels replaced at every integer-scale sample; real triangle creates CPU/GPU contrast.",
+    "nonvacuity_checks": 20,
+    "counterfactual_failures_by_kind": {
+      "logical_membership_pixel_differences": 1760,
+      "scalar_assertions": 54,
+      "physical_RGBA_word_differences": 720
+    },
+    "same_header_PCH_archives_and_compiler_context": true,
+    "result": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/c64-upload-spans-runtime-01/upload-spans-summary.json",
+      "bytes": 77,
+      "sha256": "9e74b8640ef914b9a5842e92367c15af35747e5c4d9bf150fcd2e36de5fc8569"
+    },
+    "counterfactual": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/c64-upload-spans-runtime-01/upload-spans-counter-summary.json",
+      "bytes": 80,
+      "sha256": "393b6c8e0e1c5241b43f233e7ace05c09bf00d80fe6aa834a61200aa74403b6b"
+    }
+  },
+  "native_gates": {
+    "functional": {
+      "cases": 14605,
+      "checks": 1364129577,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "strict_Flush": {
+      "cases": 15523,
+      "checks": 1367889705,
+      "failures": 80388,
+      "host_errors": 0,
+      "preexisting_CASE_FAIL_sequence_equal": true,
+      "baseline_summary": {
+        "cases": 14750,
+        "checks": 1366877949,
+        "failures": 80388,
+        "host_errors": 0
+      },
+      "new_upload_span_assertions": 773,
+      "new_upload_span_failures": 0
+    },
+    "strict_extended": {
+      "cases": 15779,
+      "checks": 1368414121,
+      "failures": 176264,
+      "host_errors": 0,
+      "preexisting_CASE_FAIL_sequence_equal": true,
+      "baseline_summary": {
+        "cases": 15006,
+        "checks": 1367402365,
+        "failures": 176264,
+        "host_errors": 0
+      },
+      "new_upload_span_assertions": 773,
+      "new_upload_span_failures": 0,
+      "history_groups": [
+        {
+          "backend": "session",
+          "scale": 1,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 1,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "session",
+          "scale": 2,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 2,
+          "cases": 32,
+          "errors": 53780
+        },
+        {
+          "backend": "session",
+          "scale": 4,
+          "cases": 32,
+          "errors": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 4,
+          "cases": 32,
+          "errors": 42096
+        }
+      ],
+      "additional_GS4_cases": 96,
+      "additional_GS4_errors": 0,
+      "GS4_executions": 192,
+      "GS4_distinct_configurations": 96
+    },
+    "logs": {
+      "native": {
+        "private_file": ".work/m6-readback-roi/2026-11-19/c64-upload-spans-runtime-01/native.stdout",
+        "bytes": 969418,
+        "sha256": "850de3c14466a320df6f9a0eafaa920e3b9050ed1fe2c544871bedfdde44bdf2"
+      },
+      "strict-native": {
+        "private_file": ".work/m6-readback-roi/2026-11-19/c64-upload-spans-runtime-01/strict-native.stdout",
+        "bytes": 1047614,
+        "sha256": "1efa4b56c2460e5375f49c17d328eb29374e09db5c44c981beb78d8e4e7aff84"
+      },
+      "strict-extended": {
+        "private_file": ".work/m6-readback-roi/2026-11-19/c64-upload-spans-runtime-01/strict-extended.stdout",
+        "bytes": 1061875,
+        "sha256": "b20dd889c38a712734fa86f4acb23714260ee5bf5bb712bfe6f1845c6fa908e1"
+      }
+    }
+  },
+  "integration": {
+    "builder": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/c64-upload-spans-builder-01/result.json",
+      "bytes": 51561,
+      "sha256": "55986111370b0ddef04b8faefbf632ba754dc12cde7c275ab4e823fc3f3df6cf"
+    },
+    "component_origin": {
+      "private_file": ".work/gs-wgpu/component/a6fbe7963a0cf508a6a3df725d6d3d3c3693bb6c64aa30ad40f8e471fabe91e9/origin.json",
+      "bytes": 9173,
+      "sha256": "4dc7b7b576ad7e360a6791c51e92cbc28bf3b72238a5aa57c33367ce1dd3281d"
+    },
+    "replays": {
+      "private_file": ".work/m6-readback-roi/2026-11-19/c64-upload-spans-runtime-01/result.json",
+      "bytes": 106029,
+      "sha256": "5bc4eb15d4539f98a77013436b40decd148e860e4db8d64c07a862b19a09d1d1"
+    },
+    "games": {
+      "gow1": {
+        "frames": 3001,
+        "scale": 2,
+        "sampled_images_equal": 10,
+        "whole_WAV_equal": true,
+        "EE_cycles": 14765265362,
+        "whole_GS4_tail_equal": true,
+        "ordered_GS_input_equal": true,
+        "FIFO_return_exercised": false,
+        "raw_snapshot_different_bytes": 11,
+        "state_length_delta": 0,
+        "card_unchanged": true
+      },
+      "gow2": {
+        "frames": 3001,
+        "scale": 2,
+        "sampled_images_equal": 10,
+        "whole_WAV_equal": true,
+        "EE_cycles": 14765265361,
+        "whole_GS4_tail_equal": true,
+        "ordered_GS_input_equal": true,
+        "FIFO_return_exercised": false,
+        "raw_snapshot_different_bytes": 12,
+        "state_length_delta": 0,
+        "card_unchanged": true
+      }
+    },
+    "protected_files_unchanged": 15,
+    "audio_scope": "Original SPU2 PCM with dummy output; not listening, sustained AV sync or window/fullscreen acceptance."
+  },
+  "limits": [
+    "Finite delivered-span contract; not independent console semantics for every format or full GS/cache coherence.",
+    "Known strict Flush and raw Metal RTA/Freeze failures are retained.",
+    "Broader growth/ownership/coverage candidate remains private and unadopted.",
+    "Physical input, sustained FPS/window/audio and all-platform release remain open."
+  ]
+}

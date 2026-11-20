@@ -739,3 +739,19 @@ Rust do componente. Replays 2× preservam as imagens amostradas, PCM, ciclos e
 GS4 dos dois GoWs. Impacto específico nos jogos e aceite geral seguem abertos.
 [Mecanismo](rendering.md#união-exata-de-regiões-sujas) ·
 [Evidência](evidence/gs-dirty-union.json).
+
+## C64 — Invalidação de uploads parciais
+
+Rascunho para PCSX2, não enviado. Destino: `GSState::FlushWrite` na revisão
+`fd9d310`. A altura conservadora pode incluir pixels sem payload recebido.
+A correção invalida os spans efetivamente entregues, calculados pelo cursor
+original; preserva o swizzler único e a invalidação antiga nos casos sem
+alinhamento, com destino divergente, direção não admitida ou wrap.
+
+A receita de uploads reproduz C61/C64 com hashes completos. O teste
+`--upload-spans-only` distingue ledger lógico de 13 formatos e imagens físicas
+CT32 em 1×–4×; reversão falha e correção passa. As fontes do teste participam
+da identidade do componente. Os replays 2× dos GoWs mantêm o aceite finito
+registrado na evidência; não demonstram reparo visual específico nem FPS.
+[Mecanismo](rendering.md#pixels-entregues-por-upload-parcial) ·
+[Evidência](evidence/gs-upload-spans.json).

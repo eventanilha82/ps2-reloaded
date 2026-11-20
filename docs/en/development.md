@@ -270,6 +270,8 @@ includes, PCH and consumers use the same tree, avoiding inconsistent class
 declarations. Its complete inventory is checked before/after build. A changed
 header, extra file or link is refused; inconsistent caches are not silently
 repaired. Receipts distinguish all six adaptations from the 2,934 intact originals.
+The internal `--upload-spans-only` argument checks partial pixel delivery:
+a 13-format logical ledger and physical CT32 RGBA images at 1×–4×.
 The internal `--dirty-union-only` argument checks exact dirty-record unions
 against a scalar oracle, without guest CPU or a window.
 In the Metal fixture, `--strict-flush-invariance` compares saving against

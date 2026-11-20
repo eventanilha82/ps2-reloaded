@@ -154,6 +154,7 @@ pub fn build_for_backend(
         "tests/aot_session.cpp",
         "tests/upload_history.inc",
         "tests/dirty_union.inc",
+        "tests/upload_spans.inc",
         "tests/metal_startup.inc",
         "tests/metal_init_delay.inc",
         "tests/rta_clear.inc",

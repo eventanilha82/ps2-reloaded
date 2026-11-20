@@ -174,6 +174,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Regressão de cópia indexada com reversão, três controles de produção e
   replays 2× dos dois jogos conferidos; fidelidade geral e aceite interativo
   permanecem abertos. [C62](evidence/gs-metal-initialization.json).
+- [x] Invalidar apenas pixels efetivamente entregues em uploads parciais
+  admitidos. Ledger próprio de 13 formatos, RGBA físico CT32 em 1×–4×,
+  reversão e replays 2×; demais contratos de coerência continuam separados.
+  [C64](evidence/gs-upload-spans.json).
 - [x] Coalescer regiões sujas no domínio original, conservando intervalos
   não escritos. Regressão escalar própria, reversão e replays 2× dos GoWs;
   aliases, filtragem e coerência geral mantêm gates próprios.

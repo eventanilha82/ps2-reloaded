@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Partial GS uploads (C64):** invalidation follows the pixels delivered by
+  each chunk, preserving the remaining GPU target. Keeps the original
+  swizzler and conservative fallbacks; own regression and GoW 2× replays.
+
 - **GS dirty regions (C63):** coalescing preserves unwritten gaps between
   uploads, including outside the target’s valid area. Own Metal-component
   regression and both GoW 2× replays checked; integration remains opt-in.

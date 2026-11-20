@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Uploads parciais GS (C64):** a invalidação acompanha os pixels entregues
+  em cada fragmento, preservando o restante do target GPU. Mantém o swizzler
+  original e fallbacks conservadores; regressão própria e replays 2× dos GoWs.
+
 - **Regiões sujas GS (C63):** a união mantém o intervalo não escrito entre
   uploads, inclusive fora da área válida do target. Regressão própria no
   componente Metal e replays 2× dos dois GoWs; integração continua opt-in.

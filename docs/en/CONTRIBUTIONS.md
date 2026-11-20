@@ -731,3 +731,20 @@ component’s Rust identity. Both GoW 2× replays retain sampled images, PCM,
 cycles and GS4. Specific game impact and overall acceptance remain open.
 [Mechanism](rendering.md#exact-dirty-region-unions) ·
 [Evidence](../evidence/gs-dirty-union.json).
+
+## C64 — Partial-upload invalidation
+
+Unsubmitted PCSX2 draft. Target: `GSState::FlushWrite` at revision `fd9d310`.
+Conservative height can include pixels whose payload has not arrived. The
+correction invalidates delivered spans using the original cursor, preserving
+the single swizzler call and legacy invalidation for unaligned inputs,
+incompatible destinations, unsupported direction or wrap.
+
+The upload recipe reproduces C61/C64 with complete hashes. The internal
+`--upload-spans-only` test distinguishes a 13-format logical ledger from
+physical CT32 images at 1×–4×; reversion fails and correction passes. Test
+sources participate in component identity. Both GoW 2× replays retain the
+finite acceptance recorded in the evidence; they establish neither a specific
+visual game repair nor FPS.
+[Mechanism](rendering.md#pixels-delivered-by-a-partial-upload) ·
+[Evidence](../evidence/gs-upload-spans.json).

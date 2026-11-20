@@ -173,6 +173,10 @@ and full campaigns explicit.
   Indexed-copy regression with reversion, three production controls and both
   GoW 2× replays checked; general fidelity and interactive acceptance remain
   open. [C62](../evidence/gs-metal-initialization.json).
+- [x] Invalidate only pixels actually delivered by admitted partial uploads.
+  Own 13-format ledger, physical CT32 RGBA at 1×–4×, reversion and 2× replays;
+  remaining coherence contracts retain separate acceptance.
+  [C64](../evidence/gs-upload-spans.json).
 - [x] Coalesce dirty regions in their original domain, preserving unwritten
   gaps. Own scalar regression, reversion and both GoW 2× replays; aliases,
   filtering and overall coherence retain their own gates.

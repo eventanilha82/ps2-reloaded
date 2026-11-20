@@ -183,6 +183,32 @@ desempenho sustentado mantêm critérios próprios.
 [Contrato, dados e limites C58](evidence/gs-readback-center.json).
 
 
+## Pixels entregues por upload parcial
+
+Um pacote IMAGE pode entregar apenas parte do retângulo declarado em TRXREG.
+Em `FlushWrite`, a invalidação anterior arredondava essa entrega por linhas e
+blocos, podendo marcar como CPU pixels que ainda pertencem à GPU. Um upload
+de quatro pixels no início de uma linha de oito não autoriza substituir os
+outros quatro pela cópia CPU desatualizada.
+
+C64 usa o cursor existente e os bits efetivamente recebidos. A região entregue
+é dividida em até três retângulos: restante da primeira linha, linhas completas
+e prefixo final. Todos são invalidados antes de chamar uma vez o swizzler
+original. O histórico de preload continua sendo uma dica conservadora.
+
+A precisão exige pixels completos, destino capturado compatível com o despacho
+atual (`DBP/DBW/DPSM`), direção admitida e coordenadas sem wrap em 2048. Em 4 bits,
+largura e fase relativa do cursor precisam ser pares. Fora desse domínio,
+mantém-se a invalidação anterior; mudanças apenas nos campos de origem do
+BITBLTBUF não alteram o destino EE→GS.
+
+`--upload-spans-only` confere os campos lógicos CPU de 13 formatos por um ledger
+escalar independente, incluindo fragmentação e continuação. A parte física usa
+CT32: imagem RGBA inteira, pixels CPU/GPU distintos, cinco sequências e escalas
+1×/2×/3×/4×. A reversão detecta perda fora da entrega. Esse conjunto não certifica
+aliases, todos os formatos físicos, campanhas ou desempenho.
+[Receita, controles e limites C64](evidence/gs-upload-spans.json).
+
 ## União exata de regiões sujas
 
 Um registro sujo representa uma região CPU ainda pendente de upload. Ele pode

@@ -177,6 +177,32 @@ retain separate acceptance criteria.
 [C58 contract, data and limits](../evidence/gs-readback-center.json).
 
 
+## Pixels delivered by a partial upload
+
+An IMAGE packet may deliver only part of the TRXREG rectangle. The previous
+`FlushWrite` invalidation rounded that delivery to rows and blocks, potentially
+assigning CPU ownership to pixels that still belonged to the GPU. Receiving
+four pixels at the start of an eight-pixel row does not authorize replacing
+the other four with stale CPU data.
+
+C64 uses the existing cursor and the bits actually received. The delivered
+region becomes at most three rectangles: the rest of the first row, complete
+rows and the final prefix. All are invalidated before calling the original
+swizzler once. Preload history remains a conservative hint.
+
+Exact coverage requires complete pixels, a captured destination compatible
+with the current dispatch (`DBP/DBW/DPSM`), supported direction and coordinates
+without 2048 wrap. Four-bit formats require even row width and relative cursor
+phase. Other inputs keep the previous invalidation; changes confined to
+BITBLTBUF source fields do not change the EE→GS destination.
+
+`--upload-spans-only` checks logical CPU fields for 13 formats against an
+independent scalar ledger, including fragmented delivery and continuation.
+Physical checks use CT32: complete RGBA images, distinct CPU/GPU pixels, five
+sequences and scales 1×/2×/3×/4×. Reversion detects loss outside the delivery.
+This finite set does not qualify aliases, every physical format, campaigns
+or performance. [C64 recipe, controls and limits](../evidence/gs-upload-spans.json).
+
 ## Exact dirty-region unions
 
 A dirty record describes a CPU region pending upload. It may extend beyond
