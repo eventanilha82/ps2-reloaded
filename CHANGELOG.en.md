@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- **Engineering contract:** native checks and review on `main`; the SDK is
+  a technical dependency. CI and option coverage retain their own criteria.
+
 - **GS upload history (C61):** the opt-in build keeps distinct destination
   formats and buffer widths in separate entries, preserving shaders and game
   code. Build cache binds the effective tree; own and game regressions checked.

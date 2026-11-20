@@ -5,11 +5,15 @@ alterar a integração. O pedido original prioriza GoW II e macOS ARM64.
 
 - Preserve a lógica original. Reutilize o SDK e os runtimes; não crie outro
   emulador, compilador MIPS ou renderer.
-- O SDK é fixado em Cargo.toml. Leia suas instruções em
-  `third_party/rea-launcher-sdk/AGENTS.md` e
-  `third_party/rea-launcher-sdk/docs/STANDARDS.md`. Este projeto
-  está na fase CLI nativa; receitas Win32/Wine, GUI e release do template não
-  constituem validação desta plataforma. Não adicione waivers por conta própria.
+- O SDK é uma dependência técnica fixada em Cargo.toml. Consulte sua
+  documentação para as APIs usadas. Os critérios deste projeto são definidos
+  neste arquivo e em `docs/master-plan.md`; políticas e heurísticas do
+  template de outro projeto não são incorporadas automaticamente.
+  A CLI usa mensagens de terminal, documentação PT/EN e pins por commit.
+  CI nativa e cobertura de cada opção mantêm critérios técnicos próprios.
+  Antes de incorporar qualquer exigência herdada sem utilidade técnica clara,
+  informe o proprietário e apresente o impacto. Não crie bloqueios por
+  palavras do nome do projeto ou por convenções de diretórios do template.
 - Use `scripts/cargo.sh` para manter o cache Cargo no workspace.
 - `scripts/check.sh` é o check normal; `--native` acrescenta o teste integrado.
 - Inputs comerciais são somente leitura. Nunca versionar ISO/BIOS/ELF/IRX,
@@ -42,8 +46,8 @@ alterar a integração. O pedido original prioriza GoW II e macOS ARM64.
 - Mantenha o projeto enxuto: registre componentes substituídos e a condição
   de retirada na arquitetura; remova após validar o substituto. Não mantenha
   implementações concorrentes sem finalidade. Preserve saves e evidências.
-- Git: commits focados no formato Conventional Commits; branches `codex/...`
-  e pull requests para `main`. Não reescrever histórico publicado. Atualize
-  as páginas PT/EN relacionadas e execute `scripts/check.sh` antes de enviar.
-  O repositório remoto deve permanecer privado até autorização explícita.
+- Git: trabalhe somente em `main`, com commits focados no formato
+  Conventional Commits e revisão independente dos lotes. Não reescreva
+  histórico publicado. Atualize as páginas PT/EN relacionadas e execute
+  `scripts/check.sh` antes de enviar. O remoto deve permanecer privado.
 

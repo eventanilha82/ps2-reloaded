@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- **Contrato de engenharia:** checks nativos e revisão em `main`; o SDK é
+  dependência técnica. CI e cobertura de opções mantêm critérios próprios.
+
 - **Histórico de uploads GS (C61):** o build opt-in mantém formatos e larguras
   de destino distintos em registros separados, sem alterar shaders ou o jogo.
   Cache vinculado à árvore efetiva; regressão própria e replays preservados.

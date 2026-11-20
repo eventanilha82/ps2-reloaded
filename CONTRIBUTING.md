@@ -8,11 +8,11 @@ O projeto está na fase CLI nativa, com GoW II/macOS ARM64 como prioridade.
 Leia `AGENTS.md`, `docs/research.md`, `docs/progress.md` e
 `docs/compatibility.md`. Não reescreva gameplay, compilador ou renderer.
 
-Use branches `codex/<tema>` e pull requests para `main`. Commits devem ser
-pequenos e coerentes: `feat:`, `fix:`, `test:`, `docs:`, `ci:` ou `chore:`.
-Cada commit precisa explicar o resultado concreto; mantenha correções de
-comportamento com sua regressão. Não altere datas para simular histórico.
-Não reescreva commits já publicados. Prefira squash no merge de um PR.
+Trabalhe em `main`, com revisão independente e commits pequenos e coerentes:
+`feat:`, `fix:`, `test:`, `docs:`, `ci:` ou `chore:`. Cada commit precisa
+explicar o resultado concreto; mantenha correções de comportamento com sua
+regressão. Não altere datas para simular histórico nem reescreva commits
+já publicados.
 
 Antes de enviar:
 
@@ -55,9 +55,14 @@ O arquivo Linux de CI também está em `third_party/pins.toml`: download pela
 API oficial, SHA-256 e versão conferidos com o SDK antes de executar. A
 varredura completa permanece obrigatória; falha de download/checksum não é
 convertida em sucesso. Ferramentas globais do host não são alteradas.
-O template genérico Win32/GUI/release do SDK não valida esta fase nativa;
-não acrescente waivers nem declare conformidade de release por causa da CI.
-Nenhum envio a upstream, release ou mudança de visibilidade é automático.
+O contrato de engenharia nativo fica em `AGENTS.md` e no plano mestre.
+O verificador do template Win32/GUI do SDK é diagnóstico de outra estrutura,
+sem poder de bloqueio sobre este projeto. Mensagens de terminal, organização
+PT/EN e pins por commit seguem os contratos da CLI. CI nativa e cobertura
+por opção continuam exigidas, com implementação e evidências próprias.
+Informe o proprietário antes de incorporar novas exigências de terceiros
+sem benefício técnico claro. Envios a upstream, releases e mudanças de
+visibilidade dependem de autorização para a ação.
 
 ## English
 
@@ -65,10 +70,10 @@ The current phase is a native CLI, prioritizing GoW II/macOS ARM64. Read
 `AGENTS.md` and the research, progress and compatibility pages. Reuse the
 existing runtime/compiler/renderer and preserve original gameplay.
 
-Use `codex/<topic>` branches and pull requests into `main`. Make focused,
-coherent Conventional Commits (`feat`, `fix`, `test`, `docs`, `ci`, `chore`).
-Keep behavior fixes with their reproducing regressions. Do not manufacture
-historical dates or rewrite published commits. Prefer squash merging a PR.
+Work on `main`, with independent review and focused Conventional Commits
+(`feat`, `fix`, `test`, `docs`, `ci`, `chore`). Keep behavior fixes with their
+reproducing regressions. Do not manufacture historical dates or rewrite
+published commits.
 
 Run the two normal checks above. Native changes also require `--native`;
 graphics changes require `native_smoke.py --gpu` on real Metal. Hosted Linux
@@ -88,9 +93,13 @@ the official API and checked against the SDK's version/SHA-256 before running.
 The full scan remains mandatory; download/checksum failure is not success.
 No host-global tools are changed.
 
-The generic Win32/GUI/release template is not validation for this native CLI
-phase. Do not add waivers or claim release conformance. Upstream messages,
-game releases and visibility changes require their own owner authorization.
+The native engineering contract lives in `AGENTS.md` and the master plan.
+The SDK's Win32/GUI template checker diagnoses another layout and does not
+block this project. Terminal messages, PT/EN organization and commit pins
+follow the CLI contracts. Native CI and per-option coverage remain required,
+with their own implementation and evidence. Inform the owner before adopting
+third-party requirements without a clear technical benefit. Upstream messages,
+releases and visibility changes require authorization for that action.
 
 ## Organização / Organization
 

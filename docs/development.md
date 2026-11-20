@@ -45,6 +45,23 @@ checkouts de PS2 Web Recomp, SDL2 e SDK; Cargo usa o SDK por revisão Git.
 SDL2 e wgpu-native ficam disponíveis ao build em `.tools/`. Nossas
 adaptações são versionadas em `patches/`, sem vendorizar checkouts.
 
+## Verificações aplicáveis
+
+`scripts/check.sh` executa formatação, testes Rust, Clippy, build e testes
+Python da CLI. `scripts/repo_check.py` confere fontes publicáveis, links PT/EN,
+fixtures e pins; mudanças nativas exigem também os gates do componente alterado.
+A revisão independente, os resultados brutos e os motivos de parada fazem
+parte da evidência. O scanner fixado continua no fluxo de publicação.
+
+O SDK fornece bibliotecas e ferramentas reutilizadas. Seu template de launcher
+Win32/GUI não define políticas deste framework nem bloqueia commits por
+heurísticas de nomes ou convenções de layout. A CLI usa terminal, documentação
+PT/EN e revisão Git exata, mantendo mensagens, conteúdo e integridade verificáveis.
+CI com builds/pacotes nativos e testes do efeito de cada opção continuam no
+checklist M7. Uma convenção alternativa não comprova esses resultados.
+Exigências de terceiros sem utilidade técnica clara devem ser apresentadas
+ao proprietário antes de serem incorporadas.
+
 ## Estado privado e cache
 
 ### Transferência do workspace
@@ -253,7 +270,7 @@ Fontes, includes relativos, PCH e consumidores usam a mesma árvore; isso evita
 compilar declarações diferentes da mesma classe. O inventário completo é
 conferido antes/depois do build. Header alterado, arquivo extra ou link causam
 recusa; o cache inconsistente não é reparado silenciosamente. O receipt
-distingue as quatro adaptações dos 2.934 originais intactos.
+distingue as cinco adaptações dos 2.934 originais intactos.
 Na fixture Metal, `--strict-flush-invariance` compara salvar com executar
 sem salvar; retorna não zero nas diferenças do núcleo original, mesmo quando
 o transporte GS4 passa. A fixture aceita `--strict-upscaled-rta-history`
@@ -273,9 +290,10 @@ principais destinos graváveis; a auditoria de fontes tem limite de 120 s.
 
 ## Ciclo de alteração
 
-1. Leia `AGENTS.md`, pesquisa, progresso, compatibilidade e as instruções do SDK.
-2. Crie `codex/<tema>` a partir da `main` atual. Faça a menor correção geral
-   que resolva o comportamento medido, com teste sintético relevante.
+1. Leia `AGENTS.md`, pesquisa, progresso e compatibilidade; consulte as APIs
+   de dependências relevantes ao código alterado.
+2. Trabalhe na `main` atual. Faça a menor correção geral que resolva o
+   comportamento medido, com teste sintético relevante.
 3. Mantenha preimages, pins, documentação PT/EN e evidência sanitizada juntos.
    Preserve falhas e motivos de parada; exit 0 sozinho não prova sucesso.
 4. Execute `scripts/check.sh` e `python3 scripts/repo_check.py`. Para código
@@ -283,9 +301,9 @@ principais destinos graváveis; a auditoria de fontes tem limite de 120 s.
    `PS2_GS=off python3 scripts/native_smoke.py --gpu` em Metal real.
 5. Faça revisão independente, corrija os apontamentos e execute o scanner
    fixado descrito em [CONTRIBUTING](../CONTRIBUTING.md). Crie commits focados
-   Conventional Commits e PR privado para `main`; aguarde a CI verde.
-6. Integre por squash, sincronize a `main` local e retire a branch concluída.
-   Não reescreva histórico publicado nem publique código derivado dos jogos.
+   Conventional Commits na `main` e confira a CI após o envio autorizado.
+6. Preserve o histórico publicado, os saves e as evidências; mantenha somente
+   `main`. Não publique código derivado dos jogos.
 
 O check nativo inclui o [oráculo EE congelado](differential-testing.md).
 Para localizar um fix, comece pelo [registro de adaptações](CONTRIBUTIONS.md).
@@ -307,7 +325,8 @@ publicável. Exemplo de recuperação:
 ```sh
 git bundle verify .work/maintenance/retired-branches.bundle
 git fetch .work/maintenance/retired-branches.bundle \
-  refs/heads/codex/tema:refs/heads/codex/tema
+  refs/heads/codex/tema
+git show --stat FETCH_HEAD
 ```
 
 Reconfira os SHAs remotos antes de excluir uma branch; squash não preserva

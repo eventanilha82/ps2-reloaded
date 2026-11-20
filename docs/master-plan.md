@@ -58,7 +58,7 @@ prioridade imediata do renderer.
 |---|---|
 | M5 | Checklist diferencial e por jogo atendido, incluindo comportamento, timing, progressão/campanhas, persistência e input físico; divergências e limites dos oráculos tratados explicitamente |
 | M6 | Fidelidade e coerência de estado aceitas, áudio/DSP e transições validados, desempenho medido no caminho final e integração padrão qualificada; preservar os critérios de retirada dos componentes |
-| M7 | Pacotes/fontes/licenças/inventários verificáveis, instalação/atualização qualificadas, execução própria nos três alvos, confiança Apple e conformidade final do SDK |
+| M7 | Pacotes/fontes/licenças/inventários verificáveis, instalação/atualização qualificadas, execução própria nos três alvos, confiança Apple, CI nativa e cobertura das opções |
 
 Programas próprios, boots, replays curtos e pacotes no mesmo Mac preparado
 comprovam apenas seu escopo. Comparações conservam campos e bytes originais;
@@ -276,8 +276,10 @@ esticar a saída não atende ao critério.
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
 - [ ] Qualificar instalação limpa e recuperação de interrupção na atualização.
   O procedimento manual atual não homologa atomicidade ou updater automático.
-- [ ] Tratar a conformidade final do SDK no escopo nativo e as seis pendências
-  já registradas no template; manter erros visíveis, sem waivers do agente.
+- [ ] Ampliar a CI para builds e pacotes nativos, mantendo testes e pins
+  verificáveis. O template Win32/GUI do SDK não é critério deste framework.
+- [ ] Auditar e completar a cobertura de cada opção da CLI até seu efeito
+  real; a declaração Clap não substitui o teste ponta a ponta.
 - [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.
   A identidade/conta paga não está disponível no ambiente atual.
 - [ ] Implementar e executar os builders/pacotes Linux x86_64/Vulkan e

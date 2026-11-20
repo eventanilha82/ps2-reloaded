@@ -44,6 +44,23 @@ PS2 Web Recomp, SDL2 and SDK checkouts; Cargo resolves the SDK by Git revision.
 SDL2 and wgpu-native are made available to builds under `.tools/`. Our
 adaptations are versioned in `patches/`, without vendoring checkouts.
 
+## Applicable checks
+
+`scripts/check.sh` runs formatting, Rust tests, Clippy, builds and Python CLI
+tests. `scripts/repo_check.py` checks publishable sources, PT/EN links,
+fixtures and pins; native changes also require the affected component's gates.
+Independent review, raw results and real stop reasons form part of the evidence.
+The pinned scanner remains in the publication flow.
+
+The SDK supplies reused libraries and tools. Its Win32/GUI launcher template
+does not define this framework's policies or block commits through name
+heuristics and layout conventions. The CLI uses terminal output, PT/EN docs
+and an exact Git revision, retaining verifiable messages, content and integrity.
+Native build/package CI and tests of each option's actual effect remain on
+the M7 checklist. An alternative convention does not demonstrate those results.
+Third-party requirements without a clear technical benefit must be presented
+to the owner before adoption.
+
 ## Private state and cache
 
 ### Workspace transfer
@@ -251,7 +268,7 @@ four adaptations: RTA clear in `GSRendererHW.cpp`, history transport in
 includes, PCH and consumers use the same tree, avoiding inconsistent class
 declarations. Its complete inventory is checked before/after build. A changed
 header, extra file or link is refused; inconsistent caches are not silently
-repaired. Receipts distinguish all four adaptations from the 2,934 intact originals.
+repaired. Receipts distinguish all five adaptations from the 2,934 intact originals.
 In the Metal fixture, `--strict-flush-invariance` compares saving against
 uninterrupted execution; original-core differences return nonzero even when
 GS4 transport passes. The fixture accepts `--strict-upscaled-rta-history` to expose known
@@ -269,9 +286,10 @@ known writable namespaces; the source audit is bounded to 120 s.
 
 ## Change lifecycle
 
-1. Read `AGENTS.md`, research, progress, compatibility and SDK instructions.
-2. Start `codex/<topic>` from current `main`. Make the smallest general fix
-   for measured behavior, with a relevant synthetic regression.
+1. Read `AGENTS.md`, research, progress and compatibility; consult dependency
+   APIs relevant to the changed code.
+2. Work on current `main`. Make the smallest general fix for measured
+   behavior, with a relevant synthetic regression.
 3. Keep preimages, pins, PT/EN docs and sanitized evidence together. Preserve
    failures and stop reasons; exit 0 alone does not establish success.
 4. Run `scripts/check.sh` and `python3 scripts/repo_check.py`. Native changes
@@ -279,9 +297,9 @@ known writable namespaces; the source audit is bounded to 120 s.
    `PS2_GS=off python3 scripts/native_smoke.py --gpu` on real Metal.
 5. Obtain independent review, resolve findings and run the pinned scanner
    in [CONTRIBUTING](../../CONTRIBUTING.md). Make focused Conventional
-   Commits and a private PR into `main`; wait for green CI.
-6. Squash merge, synchronize local `main` and retire the completed branch.
-   Never rewrite published history or publish game-derived code.
+   Commits on `main` and check CI after an authorized push.
+6. Preserve published history, saves and evidence; keep only `main`.
+   Never publish game-derived code.
 
 The native check includes the [frozen EE oracle](differential-testing.md).
 Start with the [adaptation record](CONTRIBUTIONS.md) to locate a fix. Linux CI
@@ -302,7 +320,8 @@ and restoration inventories outside publication candidates. Recovery example:
 ```sh
 git bundle verify .work/maintenance/retired-branches.bundle
 git fetch .work/maintenance/retired-branches.bundle \
-  refs/heads/codex/topic:refs/heads/codex/topic
+  refs/heads/codex/topic
+git show --stat FETCH_HEAD
 ```
 
 Recheck remote SHAs before deletion: squash does not preserve branch

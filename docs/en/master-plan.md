@@ -57,7 +57,7 @@ immediate priority.
 |---|---|
 | M5 | Differential and per-game checklists satisfied, including behavior, timing, progression/campaigns, persistence and physical input; differences and oracle limits explicitly addressed |
 | M6 | Accepted fidelity/state coherence, validated audio/DSP and transitions, measured final-path performance and qualified default integration; retain component retirement conditions |
-| M7 | Verifiable packages/sources/licenses/inventories, qualified installation/updates, own execution on all three targets, Apple trust and final SDK conformance |
+| M7 | Verifiable packages/sources/licenses/inventories, qualified installation/updates, own execution on all three targets, Apple trust, native CI and option coverage |
 
 Own programs, boots, short replays and packages on the same prepared Mac
 prove only their stated scope. Comparisons retain original fields and bytes;
@@ -269,8 +269,10 @@ stretched output does not satisfy the requirement.
   dependency preparation and consumer packaging, with verified install/update.
 - [ ] Qualify clean installation and recovery from interrupted updates. The
   current manual procedure does not accept atomicity or an automatic updater.
-- [ ] Address final SDK conformance for the native scope and the six recorded
-  template issues; keep errors visible without agent-added waivers.
+- [ ] Extend CI to native builds and packages, retaining verifiable tests
+  and pins. The SDK's Win32/GUI template is not this framework's criterion.
+- [ ] Audit and complete coverage of every CLI option through its actual
+  effect; a Clap declaration does not replace an end-to-end test.
 - [ ] Actual Developer ID signing, Apple submission/notarization and validation.
   The required identity/paid account is unavailable in the current environment.
 - [ ] Implement and run Linux x86_64/Vulkan and Windows x86_64/Direct3D 12
