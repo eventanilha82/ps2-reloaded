@@ -155,6 +155,12 @@ and full campaigns explicit.
 
 ### M6 — GPU, performance and quality
 
+- [x] CT24/H8 fields in CT32 targets: 32 additional physical scenarios at
+  1×–4× with GPU complements, growth, actual consumer and FIFO. Permanent
+  regression extended to 80 scenarios; Rust builder, strict suite and
+  checkpoint compatibility checked. Native 16-bit/depth targets and other
+  aliases retain separate acceptance.
+  [Scope](../evidence/gs-layout-fields.json).
 - [x] Current-C66 restores in fresh processes for both GoWs at 2×: all 61
   post-load images, entire final state, cycles and PCM equal continuous
   execution. Observed PCM boundary and changed-input control checked;

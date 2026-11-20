@@ -315,11 +315,22 @@ byte; that mode has a separate Alpha8 reference and does not promise literal
 nibble conservation. The default filter is unchanged. Native readback and
 upscaled visual quality retain separate acceptance criteria.
 
-The own regression covers CT32/H4HL/H4HH, partial/full payload, growth from
-64 to 128 rows and 1×–4× scales. It compares CPU memory, physical source,
-the actual consuming sprite destination and FIFO. Nearest uses literal owner
-composition; filtered cases use a known source and original shaders, without
-deriving expected coverage from cache-emitted dirty rectangles.
+The regression covers CT32, CT24, H8, H4HL and H4HH uploads into CT32 targets:
+80 scenarios at 1×–4×, partial/full payload and growth from 64 to 128 rows.
+It compares CPU memory, physical source, actual sprite-consumer destination
+and FIFO. Nearest composes literal fields; filtering uses a known source
+and coverage without deriving expectations from cache-emitted dirty rectangles.
+
+| Write into CT32 | Received mask | GPU complement |
+|---|---|---|
+| CT24 (RGB24) | `0x00ffffff` | Alpha |
+| PSMT8H (Alpha8) | `0xff000000` | RGB |
+
+For these two layouts, nearest retains the complement per physical sample;
+ForceBilinear interpolates only received channels through the original shader.
+CT24 inputs of 96/144 bytes and H8 inputs of 32/48 bytes deliver exactly
+32/48 pixels, with no additional pixel from IMAGE padding.
+[Coverage and controls](../evidence/gs-layout-fields.json).
 
 Both 2× boot replays preserve sampled images, PCM, cycles and GS4 against
 C65. A separate current-C66 round loads frame 3000, saves at 3060 and resumes

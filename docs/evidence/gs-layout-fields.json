@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "host": "Apple M4 / macOS ARM64 / native GS Metal",
+  "scope": "Regression coverage of CT24 and H8 writes into existing CT32 targets. No renderer/shader/game-code/default-filter change.",
+  "implementation_basis": "C66",
+  "base_main": "b3ac24cb901a2085384720a0efca886d86c9404f",
+  "helper": {
+    "path": "native/gs_wgpu/tests/partial_growth.inc",
+    "SHA256": "3d4f8752fa2dfeb9f6acc2bb8b6fceffe4b614a960cf4200a9f6ae8c7d57e7dc",
+    "formats": [
+      "PSMCT32",
+      "PSMT4HL",
+      "PSMT4HH",
+      "PSMCT24",
+      "PSMT8H"
+    ],
+    "total_scenarios": 80,
+    "assertions": 800,
+    "checks": 17039680,
+    "original_48_scenarios_480_CASE_records_unchanged": true,
+    "focused_C65": {
+      "cases": 800,
+      "checks": 17039680,
+      "failures": 26796,
+      "host_errors": 0
+    },
+    "focused_C66": {
+      "cases": 800,
+      "checks": 17039680,
+      "failures": 0,
+      "host_errors": 0
+    }
+  },
+  "new_physical_matrix": {
+    "scenarios_per_arm": 32,
+    "scales": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "target_layout": "PSMCT32",
+    "writes": {
+      "PSMCT24": {
+        "mask": "0x00ffffff",
+        "complement": "GPU alpha",
+        "partial_bytes": 96,
+        "full_bytes": 144
+      },
+      "PSMT8H": {
+        "mask": "0xff000000",
+        "complement": "GPU RGB",
+        "partial_bytes": 32,
+        "full_bytes": 48
+      }
+    },
+    "partial_received_pixels": 32,
+    "full_received_pixels": 48,
+    "growth_rows": [
+      64,
+      128
+    ],
+    "whole_fields_per_arm": 416,
+    "whole_fields_total": 1248,
+    "independently_verified_hardlinks": 478,
+    "nominal_C65": {
+      "cases": 320,
+      "checks": 6815872,
+      "failures": 6360,
+      "host_errors": 0,
+      "scenarios": 32,
+      "whole_fields": 416,
+      "seed_planes_valid": true
+    },
+    "nominal_C66": {
+      "cases": 320,
+      "checks": 6815872,
+      "failures": 0,
+      "host_errors": 0,
+      "scenarios": 32,
+      "whole_fields": 416,
+      "seed_planes_valid": true
+    },
+    "actual_payload_bit_flip_control": {
+      "cases": 320,
+      "checks": 6815872,
+      "failures": 488,
+      "host_errors": 0,
+      "scenarios": 32,
+      "whole_fields": 416,
+      "seed_planes_valid": true
+    },
+    "C65_mismatch_fields": {
+      "source": 3010,
+      "consumer": 3010,
+      "FIFO": 340
+    },
+    "poison_mismatch_fields": {
+      "CPU": 32,
+      "source": 214,
+      "consumer": 214,
+      "FIFO": 28
+    },
+    "changed_payload_physically_detected_in_all_32_scenarios": true,
+    "filtered_reference": "Independent known native source/coverage and original COPY/Biln shader with wmask7 forRGB,8 foralpha. This checks original filter policy, not PS2 hardware equivalence.",
+    "retention": "Complete source/consumer/CPU/FIFO/expected fields compressed directly with Zstd1; hardlink only after whole-vector equality. No raw payload removed.",
+    "declared_dimensions": [
+      6,
+      8
+    ],
+    "declared_pixels": 48,
+    "partial_unreceived_tail_distinct": true,
+    "CPU_GPU_complements_distinct": true,
+    "reference_planes_and_oracles_equal_across_arms": true
+  },
+  "actual_Rust_builder": {
+    "CLI_build_gs_verify_both_games": true,
+    "warm_upstream_component_reused": true,
+    "strict_native": {
+      "cases": 16367,
+      "checks": 1385298057,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "previous_selected_receipt_compile_database_six_archives_and_checker_preserved": true,
+    "production_archives": {
+      "adapter/libps2_reloaded_gs_aot.a": {
+        "before": "cc197ed75d6c3fe419fdf87d7d5291a019c6284ad97e3c902df51038c7422443",
+        "after": "bd696635cbd8d16463c418851f6a6800412af9f090b78745bf0f2b69d66180cf",
+        "equal": false
+      },
+      "cpuinfo/libcpuinfo.a": {
+        "before": "597abb84cde30c43cc7c36f028895cfb672f74e33dd3a89f8ba3b57dc032023e",
+        "after": "597abb84cde30c43cc7c36f028895cfb672f74e33dd3a89f8ba3b57dc032023e",
+        "equal": true
+      },
+      "fmt/libfmt.a": {
+        "before": "8cd3870ff4f2eb931e3f3412d37bd14167068ba65075fd746997670240b34815",
+        "after": "8cd3870ff4f2eb931e3f3412d37bd14167068ba65075fd746997670240b34815",
+        "equal": true
+      },
+      "libps2_reloaded_gs_core.a": {
+        "before": "05dc115c937fa63173ac0e14b4e696d19146787a11addba0c94b01fd21bed449",
+        "after": "05dc115c937fa63173ac0e14b4e696d19146787a11addba0c94b01fd21bed449",
+        "equal": true
+      },
+      "lzma/libpcsx2-lzma.a": {
+        "before": "853bc5349152e8d4816963536b2dfcd764ac2cd5eec4dc41097eda91652e641f",
+        "after": "853bc5349152e8d4816963536b2dfcd764ac2cd5eec4dc41097eda91652e641f",
+        "equal": true
+      },
+      "vixl/libvixl.a": {
+        "before": "98e25eae756f6f3cf6095b56cdfa9a2d939593834d2c8926b76eb884681a0ce3",
+        "after": "98e25eae756f6f3cf6095b56cdfa9a2d939593834d2c8926b76eb884681a0ce3",
+        "equal": true
+      }
+    },
+    "AOT_archive_members_bit_identical": true,
+    "archive_container_bytes_not_normalized": true,
+    "game_runner_bytes_identical_to_original_C66": true,
+    "old_native_artifacts_normal_AOT_receipts_cards_preserved": true
+  },
+  "new_registered_host_compatibility": {
+    "games": {
+      "gow1": {
+        "game": "gow1",
+        "new_registered_runner": ".work/m5-div-model/2026-11-17/gow1/state/native-gs/artifacts/56edd7de06892fee262647eb46af2a8b30453b9e4b577915c106304c71d20678/ps2run",
+        "runner_SHA256": "d70dddebf388297d5c118a498e6f1e4571f62f9d15f17b4babeba0f8ec293371",
+        "original_C66_seed_SHA256": "4859ef27092c56cd4be01ee19125747a95d88cd5e3f6291029c18974ed3ff5cd",
+        "seed_frame": 3000,
+        "stop_frame": 3121,
+        "save_frame": 3120,
+        "EE_cycles": 15355679762,
+        "cycles_equal_old_C66": true,
+        "first_postload_image_equal": true,
+        "first_postload_frame": 3001,
+        "sampled_images": 1,
+        "whole_final_state_equal_old_C66": true,
+        "whole_WAV_equal_old_C66": true,
+        "PCM_nonzero": true,
+        "PCM_stereo_frames": 96928,
+        "card_unchanged": true,
+        "capture_cadence_changed_from_all_to_first_only": true,
+        "frame_SHA256": "72912e7c6caee617753f57f9c0146e16d837256c2f29cf7aa86c3be10dd01c46",
+        "state_SHA256": "1498a5e5999dc07500f756f0d5f3cb941f79591903196599ac05f8fa9411a5d0",
+        "WAV_SHA256": "8bd90267a128f948d7cf25266824c691ff5e7f5e3bc7e2ba5fe9a127d0389a6d",
+        "raw_artifacts": ".work/m6-readback-roi/2026-11-19/layout-fields-integrated-01/game-compat/gow1"
+      },
+      "gow2": {
+        "game": "gow2",
+        "new_registered_runner": ".work/m5-div-model/2026-11-17/gow2/state/native-gs/artifacts/c0e1795d433a162a100286ec0f3c4dcdd4c3ff47aca7bbc31c7d28c6be521445/ps2run",
+        "runner_SHA256": "b4461841b513086ac6433474ce6973c6b1b8580bca0e17e99a3f31a3014283b4",
+        "original_C66_seed_SHA256": "0a5d2ece661c4c1c8b546687b98eec7bcea1da69a08e0bd57632947ecd291f09",
+        "seed_frame": 3000,
+        "stop_frame": 3121,
+        "save_frame": 3120,
+        "EE_cycles": 15355679763,
+        "cycles_equal_old_C66": true,
+        "first_postload_image_equal": true,
+        "first_postload_frame": 3001,
+        "sampled_images": 1,
+        "whole_final_state_equal_old_C66": true,
+        "whole_WAV_equal_old_C66": true,
+        "PCM_nonzero": true,
+        "PCM_stereo_frames": 96928,
+        "card_unchanged": true,
+        "capture_cadence_changed_from_all_to_first_only": true,
+        "frame_SHA256": "457691d9c538cdec2904a701ac878716dbab8813c8fb74d7d52dfa2bde52bc62",
+        "state_SHA256": "5bd8cd25fceda64620a04950540c89c800ca5a44c5e3160dbc88719c35b47ca4",
+        "WAV_SHA256": "5e2d50c6ece2e2a2cb33b949860c05e0ad11fe5e984c90f38fdf95417af1d213",
+        "raw_artifacts": ".work/m6-readback-roi/2026-11-19/layout-fields-integrated-01/game-compat/gow2"
+      }
+    },
+    "new_captures_per_game": 1,
+    "first_postload_frame": 3001,
+    "whole_final_state_and_WAV_compared": true,
+    "frames_executed_from_seed_per_game": 121,
+    "new_61_frame_claim": false,
+    "reference": "Retained same-runtime C66 continuous stream; capture cadence reduced to first frame only. Entire raw final state/cycles/WAV still match."
+  },
+  "cache_provenance": {
+    "mutable_cache_receipt_refreshed": true,
+    "exact_previous_component_files": ".work/m6-readback-roi/2026-11-19/layout-fields-integrated-01/previous-component",
+    "prior_measurement_payloads_unchanged": true,
+    "prior_private_folder_entirely_immutable_claimed": false,
+    "note": "Decoding old reference states appended two Zstd process records to the old diagnostic ledger; old measured payloads/receipts were not changed."
+  },
+  "prior_extended_RTA_diagnostic": {
+    "last_measured_failures": 95876,
+    "remeasured_in_this_extension": false,
+    "closed": false
+  },
+  "private_receipts": {
+    ".work/m6-readback-roi/2026-11-19/native-layout-fields-02/result.json": "0b5bd21d2b3a783954355174e95e76fb7feec3a29a349e8203918a41c1b0107f",
+    ".work/m6-readback-roi/2026-11-19/native-layout-fields-02/protocol.json": "a9c0d1bfb86db9492b6137f0b0493708b452eb2d4fc446d65c95642b5dc9306f",
+    ".work/m6-readback-roi/2026-11-19/layout-fields-public-proposal-01/result.json": "f88ca089850df043f3d4d65091c14f053737c6b3c72424470ffe5fe09022264e",
+    ".work/m6-readback-roi/2026-11-19/layout-fields-integrated-01/source.json": "904221c8ceb2e84e9f56cb5aed85f25fe09b270bd1e799b8aa1c40571e695af9",
+    ".work/m6-readback-roi/2026-11-19/layout-fields-integrated-01/build-result.json": "2c20a50a59429097d60c689f034ad67c9f13e8dbabf9b5d63749503439a82d98",
+    ".work/m6-readback-roi/2026-11-19/layout-fields-integrated-01/game-compat-result.json": "9f0e58747ba9826f63385b23342bb9693350808949cbc66184149274106eb5a4",
+    ".work/m6-readback-roi/2026-11-19/layout-fields-integrated-01/adapter-archive-members.json": "9a5b80819fe39a7b90d016b125e04b8b35cc3db6b3a8b3d539df6f7ceb7f28c0"
+  },
+  "limits": [
+    "Uploads into CT32 targets; this does not qualify native CT24 targets, native16/depth or all reinterpretations.",
+    "Finite original-shader policy/bit-ownership proof; no independent PS2 physical rendering or timing oracle.",
+    "One new sampled image per game plus full final state/cycles/WAV; prior C66 61-frame roundtrip evidence retains its original scope.",
+    "No campaign, new memory-card save point, physical controller/AV, focused FPS/window, default adoption, packaging trust or native Linux/Windows acceptance.",
+    "M5, M6 and M7 remain incomplete."
+  ]
+}

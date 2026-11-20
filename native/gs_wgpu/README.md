@@ -244,7 +244,8 @@ de uma nova execução para qualificar seu resultado com essa fonte.
 [C65: contrato e limites](../../docs/evidence/gs-metal-colorclip-clear.json).
 
 O GS/Metal nativo inclui a coerência C66 e o gate `--partial-growth-only`:
-48 cenários de uploads CT32/H4 e crescimento em 1×–4×. O teste estrito de
+80 cenários de uploads CT32/CT24/H8/H4 sobre CT32 e crescimento em 1×–4×.
+O teste estrito de
 Flush passa no conjunto nativo; o diagnóstico RTA legado continua separado.
 Isso não qualifica a execução GS/wgpu ou FPS/áudio com janela.
 [Contrato C66](../../docs/evidence/gs-target-coherence.json).

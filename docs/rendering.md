@@ -324,11 +324,22 @@ modo tem referência Alpha8 separada e não promete conservar nibbles literais.
 O filtro padrão não mudou. A volta à VRAM e a qualidade visual ampliada
 mantêm critérios distintos.
 
-A regressão própria cobre CT32/H4HL/H4HH, payload parcial/completo,
-crescimento de 64 para 128 linhas e escalas 1×–4×. Compara CPU, fonte física,
-destino do sprite consumidor e FIFO. Nearest usa composição literal dos
-campos de origem; os casos filtrados usam uma fonte conhecida e os shaders originais,
-sem obter a geometria esperada dos dirty rects emitidos pelo cache.
+A regressão cobre uploads CT32, CT24, H8, H4HL e H4HH sobre targets CT32:
+80 cenários em 1×–4×, com payload parcial/completo e crescimento de 64 para
+128 linhas. Compara CPU, fonte física, destino do sprite consumidor e FIFO.
+Nearest usa composição literal dos campos; o filtro usa fonte e cobertura
+conhecidas, sem derivar o esperado dos dirty rects emitidos pelo cache.
+
+| Escrita sobre CT32 | Máscara recebida | Complemento GPU |
+|---|---|---|
+| CT24 (RGB24) | `0x00ffffff` | Alfa |
+| PSMT8H (Alpha8) | `0xff000000` | RGB |
+
+Nesses dois layouts, nearest conserva o complemento por amostra física;
+ForceBilinear interpola apenas os canais recebidos pelo shader original.
+Entradas CT24 de 96/144 bytes e H8 de 32/48 bytes entregam exatamente 32/48
+pixels, sem pixel adicional por padding de IMAGE.
+[Cobertura e controles](evidence/gs-layout-fields.json).
 
 Os replays de boot dos GoWs em 2× preservam imagens amostradas, PCM, ciclos
 e GS4 contra C65. Uma rodada no próprio C66 carrega o estado do frame 3000,

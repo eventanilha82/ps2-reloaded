@@ -40,7 +40,8 @@
     "original_shaders_geometry_swizzlers_preserved": true,
     "C65_Metal_clear_preserved": true,
     "default_backend_or_filter_changed": false,
-    "snapshot_version_changed": false
+    "snapshot_version_changed": false,
+    "helper_source_commit": "b3ac24cb901a2085384720a0efca886d86c9404f"
   },
   "public_regression": {
     "scenarios": 48,
@@ -71,7 +72,8 @@
         "host_errors": 0
       }
     },
-    "focused_flag": "--partial-growth-only"
+    "focused_flag": "--partial-growth-only",
+    "source_commit": "b3ac24cb901a2085384720a0efca886d86c9404f"
   },
   "coherent_native_gates": {
     "native": {
@@ -370,5 +372,6 @@
       ".work/m6-readback-roi/2026-11-19/c66-game-roundtrip-01/codec-toolchain.json": "3db9be5616f6a653b6c5b91f070531f55c42c2b59639e23c8016bb778c99c2c0"
     },
     "limits": "Finite checkpoint intervals in the same runtime. No new memory-card save point, independent PS2 timing/behavior oracle, campaign, physical controller, physical audio/AV-sync, focused FPS/window or general M5-M7 acceptance."
-  }
+  },
+  "current_extended_helper_coverage": "gs-layout-fields.json"
 }

@@ -273,8 +273,9 @@ The internal `--upload-spans-only` argument checks partial pixel delivery:
 a 13-format logical ledger and physical CT32 RGBA images at 1×–4×.
 The internal `--dirty-union-only` argument checks exact dirty-record unions
 against a scalar oracle, without guest CPU or a window.
-`--partial-growth-only` checks partial/full CT32/H4, known GPU owners and
-growth at 1×–4×: CPU memory, physical source, consumer and FIFO. It emits
+`--partial-growth-only` checks 80 CT32/CT24/H8/H4 upload scenarios into CT32
+targets, known GPU content and growth at 1×–4×: CPU memory, physical source,
+consumer and FIFO. It emits
 counters without retaining a capture matrix. Literal nearest and original
 filtered-shader expectations are explicit.
 In the Metal fixture, `--strict-flush-invariance` compares saving with running

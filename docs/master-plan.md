@@ -156,6 +156,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
 
 ### M6 — GPU, desempenho e qualidade
 
+- [x] Campos CT24/H8 sobre targets CT32: 32 cenários físicos adicionais
+  em 1×–4×, com complemento GPU, crescimento, consumidor e FIFO.
+  Regressão permanente ampliada para 80 cenários; builder Rust, suíte
+  estrita e compatibilidade dos checkpoints conferidos. Targets nativos
+  de 16 bits/profundidade e demais aliases mantêm aceite próprio.
+  [Escopo](evidence/gs-layout-fields.json).
 - [x] Retomadas C66 em processos novos, nos dois GoWs em 2×: 61/61 imagens
   pós-load, estado final inteiro, ciclos e PCM iguais à continuação.
   Fronteira PCM observada e controle de input conferidos; não é um novo

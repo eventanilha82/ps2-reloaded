@@ -230,7 +230,8 @@ a fresh run to qualify its result with that source.
 [C65 contract and limits](../../docs/evidence/gs-metal-colorclip-clear.json).
 
 Native GS/Metal includes C66 coherence and `--partial-growth-only`:
-48 CT32/H4 upload/growth scenarios at 1×–4×. Strict Flush passes the native
+80 CT32/CT24/H8/H4 upload/growth scenarios into CT32 at 1×–4×.
+Strict Flush passes the native
 suite; the legacy RTA diagnostic remains separate. This does not qualify
 GS/wgpu execution or focused window/audio/FPS.
 [C66 contract](../../docs/evidence/gs-target-coherence.json).

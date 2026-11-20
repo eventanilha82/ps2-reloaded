@@ -276,9 +276,9 @@ O argumento interno `--upload-spans-only` verifica a entrega parcial de
 pixels: ledger lógico de 13 formatos e imagem RGBA física CT32 em 1×–4×.
 O argumento interno `--dirty-union-only` verifica a coalescência exata
 de registros sujos contra um oracle escalar, sem CPU guest ou janela.
-O argumento `--partial-growth-only` verifica CT32/H4 parcial/completo,
-conteúdo GPU conhecido e crescimento em 1×–4×: CPU, fonte física, consumidor
-e FIFO. Emite contadores sem gravar uma matriz de capturas. As expectativas
+O argumento `--partial-growth-only` verifica 80 cenários de uploads
+CT32/CT24/H8/H4 sobre targets CT32, com conteúdo GPU conhecido e crescimento
+em 1×–4×: CPU, fonte física, consumidor e FIFO. Emite contadores sem gravar uma matriz de capturas. As expectativas
 nearest por bit e filtradas pelo shader original são explícitas.
 Na fixture Metal, `--strict-flush-invariance` compara salvar com executar
 sem salvar; C66 passa no conjunto qualificado. O transporte GS4 e a

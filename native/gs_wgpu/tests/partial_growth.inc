@@ -95,19 +95,23 @@ void check(unsigned scale, unsigned format, bool complete, bool force_bilinear) 
     send(subject, sprite(12288, 64, 128, 0x80808080u, 0xffffffffu, true)); g_gs_renderer->Flush(GSState::SAVESTATE);
     // Test-input boundary: direct Update can use an early upload encoder.
     // Finish prior original draws before installing the synthetic GPU planes.
-    gswgpu::metal::wait(); const auto upper = seed(0, 0, scale), lower = seed(128, 1, scale);
+    gswgpu::metal::wait(); const auto upper = seed(0, format >= 3 ? 2 : 0, scale), lower = seed(128, format >= 3 ? 9 : 1, scale);
     const auto before = gswgpu::target_state::capture();
     equal("partial_growth_upper_literal_input", color(view(before, 0)), upper);
     equal("partial_growth_lower_literal_input", color(view(before, 128)), lower);
     auto base = upper; base.insert(base.end(), lower.begin(), lower.end());
     const unsigned pw = 64 * scale, ph = 128 * scale, width = format ? 6 : 8, height = format ? 8 : 4;
     const unsigned count = complete ? width * height : format ? 32 : 4;
-    const u32 mask = format == 0 ? 0xffffffffu : format == 1 ? 0x0f000000u : 0xf0000000u;
-    const unsigned psms[]{PSMCT32, PSMT4HL, PSMT4HH}; std::vector<u8> payload; std::vector<u32> written(count);
+    const u32 masks[]{0xffffffffu, 0x0f000000u, 0xf0000000u, 0x00ffffffu, 0xff000000u};
+    const u32 mask = masks[format];
+    const unsigned psms[]{PSMCT32, PSMT4HL, PSMT4HH, PSMCT24, PSMT8H}; std::vector<u8> payload; std::vector<u32> written(count);
     for (unsigned i = 0; i < count; ++i) {
-        if (!format) {
-            written[i] = 0x99e13752u + i * 0x00010203u;
-            for (unsigned c = 0; c < 4; ++c) payload.push_back(u8(written[i] >> (8 * c)));
+        if (format == 0 || format == 3) {
+            written[i] = (0x99e13752u + i * 0x00010203u) & mask;
+            for (unsigned c = 0; c < (format == 3 ? 3u : 4u); ++c) payload.push_back(u8(written[i] >> (8 * c)));
+        } else if (format == 4) {
+            written[i] = u32(u8(3 + i * 5)) << 24;
+            payload.push_back(u8(written[i] >> 24));
         } else {
             const u8 nibble = u8((3 + i * 5) & 15); written[i] = u32(nibble) << (format == 1 ? 24 : 28);
             if (i & 1) payload.back() |= nibble << 4; else payload.push_back(nibble);
@@ -125,6 +129,8 @@ void check(unsigned scale, unsigned format, bool complete, bool force_bilinear) 
     for (unsigned i = 0; i < count; ++i) {
         auto& pixel = expected_cpu[(60 + i / width) * 128 + 20 + i % width]; pixel = (pixel & ~mask) | written[i];
     }
+    // CT24/H8 use whole quadwords: IMAGE padding must not deliver an extra pixel.
+    if (format >= 3 && payload.size() % 16) throw std::runtime_error("Layout payload has an incomplete IMAGE quadword");
     upload(subject, psms[format], 20, 60, width, height, payload); g_gs_renderer->Flush(GSState::SAVESTATE);
     equal("partial_growth_received_CPU_fields_and_exterior", cpu(), expected_cpu);
     send(subject, sprite(0, 4, 128, 0x80705030u, 0x00ffffffu, true)); g_gs_renderer->Flush(GSState::SAVESTATE);
@@ -152,9 +158,9 @@ void check(unsigned scale, unsigned format, bool complete, bool force_bilinear) 
     auto expected = base; const bool filtered = force_bilinear && scale > 1;
     if (filtered) {
         // Independent source and coverage; no emitted dirty/cache rectangle
-        // defines the reference. ForceBilinear interpolates the complete alpha
-        // byte for H4 in the original fallback; literal nibble conservation is
-        // a separate nearest-only contract, not an expectation for this mode.
+        // defines the reference. Original filtering writes RGB for CT24 and
+        // alpha for H8/H4. H4 fallback interpolates the complete alpha byte;
+        // literal nibble conservation is a separate nearest-only contract.
         std::unique_ptr<GSTexture> input(g_gs_device->CreateTexture(64, 128, 1, GSTexture::Format::Color));
         std::unique_ptr<GSTexture> output(g_gs_device->CreateRenderTarget(pw, ph, GSTexture::Format::Color));
         if (!input || !output || !input->Update(input->GetRect(), native.data(), 64 * 4) ||
@@ -162,7 +168,7 @@ void check(unsigned scale, unsigned format, bool complete, bool force_bilinear) 
         std::array<GSDevice::MultiStretchRect, 2> copies{}; unsigned n = 0;
         const auto add = [&](const GSVector4i& rect) {
             auto& copy = copies[n++]; copy.src = input.get(); copy.src_rect = GSVector4(rect) / GSVector4(64.f, 128.f, 64.f, 128.f);
-            copy.dst_rect = GSVector4(rect) * GSVector4(float(scale)); copy.filter = Biln; copy.wmask = format ? 8 : 15;
+            copy.dst_rect = GSVector4(rect) * GSVector4(float(scale)); copy.filter = Biln; copy.wmask = format == 0 ? 15 : format == 3 ? 7 : 8;
         };
         if (count / width) add(GSVector4i(20, 60, 20 + width, 60 + count / width));
         if (count % width) add(GSVector4i(20, 60 + count / width, 20 + count % width, 61 + count / width));
@@ -181,13 +187,13 @@ void check(unsigned scale, unsigned format, bool complete, bool force_bilinear) 
     for (unsigned y = 0; y < 128; ++y) for (unsigned x = 0; x < 64; ++x)
         expected_fifo[y * 64 + x] = expected[std::size_t(y * scale + scale / 2) * pw + x * scale + scale / 2];
     equal("partial_growth_FIFO_and_center_phase", fifo, expected_fifo);
-    std::printf("PARTIAL_GROWTH scale=%u psm=%u declared_pixels=%u delivered_pixels=%u filter=%s\n", scale, psms[format], width * height, count, filtered ? "Biln" : "Nearest");
+    std::printf("PARTIAL_GROWTH scale=%u psm=%u declared_pixels=%u delivered_pixels=%u filter=%s requested_bilinear=%u\n", scale, psms[format], width * height, count, filtered ? "Biln" : "Nearest", force_bilinear);
 }
 }
 void partial_growth_checks() {
     UI ui; const auto previous = GSConfig;
     struct Restore { Pcsx2Config::GSOptions previous; ~Restore() { GSConfig = previous; } } restore{previous};
-    for (unsigned scale : {1u, 2u, 3u, 4u}) for (unsigned format = 0; format < 3; ++format)
+    for (unsigned scale : {1u, 2u, 3u, 4u}) for (unsigned format = 0; format < 5; ++format)
         for (bool complete : {false, true}) for (bool bilinear : {false, true})
             partial_growth_fixture::check(scale, format, complete, bilinear);
 }
