@@ -6,6 +6,8 @@
 #include "GS/GSXXH.h"
 #ifdef PS2_RELOADED_GS_D3D12
 #include "GS/Renderers/DX12/GSDevice12.h"
+#include "GS/Renderers/DX11/D3D.h"
+#include "common/StringUtil.h"
 #else
 #include "GS/Renderers/Vulkan/GSDeviceVK.h"
 #endif
@@ -147,7 +149,33 @@ void session_checks(unsigned scale, bool disable_fetch = false) {
     session.reset(true);
 #ifdef PS2_RELOADED_GS_D3D12
     DXGI_ADAPTER_DESC1 adapter{};
-    require(SUCCEEDED(GSDevice12::GetInstance()->GetAdapter()->GetDesc1(&adapter)) &&
+    auto& native = *GSDevice12::GetInstance();
+    const HRESULT description_status = native.GetAdapter()->GetDesc1(&adapter);
+    const auto device_luid = native.GetDevice()->GetAdapterLuid();
+    std::fprintf(stderr, "D3D12_ADAPTER requested=%s desc_hr=%08x name=%s flags=%u vendor=%u device=%u adapter_luid=%08x:%08x device_luid=%08x:%08x\n",
+        GSConfig.Adapter.c_str(), u32(description_status), StringUtil::WideStringToUTF8String(adapter.Description).c_str(),
+        adapter.Flags, adapter.VendorId, adapter.DeviceId, u32(adapter.AdapterLuid.HighPart), u32(adapter.AdapterLuid.LowPart),
+        u32(device_luid.HighPart), u32(device_luid.LowPart));
+    const auto factory = D3D::CreateFactory(false);
+    wil::com_ptr_nothrow<IDXGIAdapter1> warp;
+    const HRESULT warp_status = factory ? factory->EnumWarpAdapter(IID_PPV_ARGS(warp.put())) : E_FAIL;
+    DXGI_ADAPTER_DESC1 warp_description{};
+    const HRESULT warp_description_status = warp ? warp->GetDesc1(&warp_description) : E_FAIL;
+    std::fprintf(stderr, "D3D12_WARP enum_hr=%08x desc_hr=%08x name=%s flags=%u luid=%08x:%08x\n",
+        u32(warp_status), u32(warp_description_status), StringUtil::WideStringToUTF8String(warp_description.Description).c_str(),
+        warp_description.Flags, u32(warp_description.AdapterLuid.HighPart), u32(warp_description.AdapterLuid.LowPart));
+    for (UINT index = 0; factory && index < 64; ++index) {
+        wil::com_ptr_nothrow<IDXGIAdapter1> enumerated;
+        const HRESULT status = factory->EnumAdapters1(index, enumerated.put());
+        if (status == DXGI_ERROR_NOT_FOUND) break;
+        DXGI_ADAPTER_DESC1 info{};
+        const HRESULT info_status = SUCCEEDED(status) ? enumerated->GetDesc1(&info) : status;
+        std::fprintf(stderr, "D3D12_ENUM index=%u enum_hr=%08x desc_hr=%08x name=%s flags=%u luid=%08x:%08x\n",
+            index, u32(status), u32(info_status), StringUtil::WideStringToUTF8String(info.Description).c_str(),
+            info.Flags, u32(info.AdapterLuid.HighPart), u32(info.AdapterLuid.LowPart));
+        if (FAILED(status)) break;
+    }
+    require(SUCCEEDED(description_status) &&
         (adapter.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) != 0, "explicit_software_WARP_adapter");
     std::printf("D3D12_DEVICE vendor=%u device=%u software=1 scale=%u stencil=1 disable_fetch=%u\n",
         adapter.VendorId, adapter.DeviceId, scale, disable_fetch);
