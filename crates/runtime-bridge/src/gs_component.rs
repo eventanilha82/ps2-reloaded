@@ -448,7 +448,10 @@ fn component(
     );
     verify_inputs(ctx, &inputs)?;
     let mut compile = gs_source::command(ctx, &directory, cmake_program)?;
-    compile.arg("--build").arg(&build).args(["--parallel", "2"]);
+    compile
+        .arg("--build")
+        .arg(gs_windows::cmake_path(&build)?)
+        .args(["--parallel", "2"]);
     ensure!(
         run_logged(&mut compile, &log, Some(Duration::from_secs(600)), cancel)?.success(),
         "GS build failed; see {}",
