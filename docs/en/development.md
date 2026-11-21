@@ -574,8 +574,9 @@ derived active tree; differences are rejected rather than overwritten. Two
 runs check cold preparation, reuse and source preservation. Cache writes use
 the Win32 handle link count; a native test checks hardlink rejection and
 handle closure. External tools receive an explicit environment with private
-temporary paths and the required Windows/MSVC/SDK variables. The preparer
-does not compile or initialize the GS.
+temporary paths and the required Windows/MSVC/SDK variables, including the
+native architecture queried by CMake. The preparer does not compile or
+initialize the GS.
 
 Windows GS libraries are built by the same Rust adapter:
 
@@ -590,7 +591,7 @@ options for the seven original sources. CMake/Ninja builds outside the source,
 using installed clang-cl/SDK, static libraries and the `/MD` C runtime. The
 recipe disables project utilities, tests and optional downloads. JPEG uses
 installed NASM when available; the selected SIMD mode is explicit in the receipt.
-Hashes bind sources, selected tools/SDK headers, options, probe inputs and the
+Hashes bind sources, native architecture, selected tools/SDK headers, options, probe inputs and the
 installed prefix. The prefix includes the original notices. Reuse verifies its
 entire inventory; changed files are rejected.
 

@@ -307,6 +307,8 @@ pub(crate) fn command(ctx: &ContextPaths, base: &Path, program: &str) -> Result<
             "ProgramFiles",
             "ProgramFiles(x86)",
             "ProgramW6432",
+            "PROCESSOR_ARCHITECTURE",
+            "PROCESSOR_ARCHITEW6432",
             "VSINSTALLDIR",
             "VCINSTALLDIR",
             "VCToolsInstallDir",

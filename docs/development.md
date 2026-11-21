@@ -581,7 +581,8 @@ execuções verificam preparação fria, reutilização e preservação das font
 A escrita do cache usa a contagem de links do handle Win32; um teste nativo
 confere rejeição de hardlinks e fechamento do handle. Ferramentas externas
 recebem um ambiente explícito com caminhos temporários privados e variáveis
-necessárias do Windows/MSVC/SDK. O preparador não compila ou inicializa o GS.
+necessárias do Windows/MSVC/SDK, incluindo a arquitetura nativa consultada
+pelo CMake. O preparador não compila ou inicializa o GS.
 
 As bibliotecas do GS Windows são construídas pelo mesmo adaptador Rust:
 
@@ -596,7 +597,7 @@ opções das sete fontes originais. O build usa CMake/Ninja fora da fonte,
 clang-cl e SDK instalados, link estático e runtime C `/MD`. A receita desativa
 utilitários, testes e downloads opcionais dos projetos. JPEG usa NASM instalado
 quando disponível; o modo SIMD escolhido fica explícito no receipt.
-Fontes, ferramentas/headers selecionados do SDK, opções, arquivos do probe e
+Fontes, arquitetura nativa, ferramentas/headers selecionados do SDK, opções, arquivos do probe e
 prefixo instalado são vinculados por hash. O prefixo contém os notices originais.
 Reutilização verifica seu inventário completo; alterações são recusadas.
 

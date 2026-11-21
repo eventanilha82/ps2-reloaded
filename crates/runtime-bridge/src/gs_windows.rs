@@ -148,6 +148,7 @@ fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
     }
     let mut environment = BTreeMap::new();
     for key in [
+        "PROCESSOR_ARCHITECTURE",
         "VSINSTALLDIR",
         "VCINSTALLDIR",
         "VCToolsInstallDir",
@@ -166,6 +167,19 @@ fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
                 format!("Run from the installed x64 MSVC environment: missing {key}")
             })?,
         );
+    }
+    // CMake reads the native host ISA from these Windows variables. Preserve
+    // and bind the real values; do not synthesize a cross-compilation target.
+    if let Ok(value) = std::env::var("PROCESSOR_ARCHITEW6432") {
+        environment.insert("PROCESSOR_ARCHITEW6432".into(), value);
+    }
+    for key in ["PROCESSOR_ARCHITECTURE", "PROCESSOR_ARCHITEW6432"] {
+        if let Some(value) = environment.get(key) {
+            ensure!(
+                value.eq_ignore_ascii_case("AMD64"),
+                "Windows GS dependencies require native AMD64: {key}={value}"
+            );
+        }
     }
     let sdk = PathBuf::from(&environment["WindowsSdkDir"]);
     let version = environment["WindowsSDKVersion"].trim_end_matches(['\\', '/']);
