@@ -239,6 +239,22 @@ $gsSourceReport = [ordered]@{
     cold_and_warm_preparation_passed = $true; warm_sources_unchanged = $true
     native_hardlink_guard_and_handle_release_passed = $true; GS_or_guest_CPU_started = $false
 }
+# The production logged-process adapter must own descendants before any tool
+# starts executing. Use native own fixtures, observing both live process handles.
+$processTests = Invoke-ProbeStep -Name 'Windows-build-process-trees' -Executable $tools['cargo'].path -Arguments @(
+    'test', '--release', '--locked', '-p', 'runtime-bridge', 'windows_process::tests::',
+    '--', '--test-threads=1') -Seconds 120
+if ($processTests -notmatch '(?m)^test result: ok[.] 5 passed; 0 failed; 1 ignored;') {
+    throw 'Missing five native Windows process-tree contracts; the ignored case is the child-only fixture.'
+}
+$processReport = [ordered]@{
+    passed = $true; cases = 5; child_only_fixture_ignored_in_parent = 1
+    normal_completion = $true; nonzero_status_preserved = $true
+    cancellation_stops_root_and_grandchild = $true; deadline_stops_root_and_grandchild = $true
+    successful_root_with_live_grandchild_rejected = $true
+    handles_acquired_while_both_processes_alive_and_checked_after_return = $true
+    starts_suspended_then_joins_private_kill_on_close_job = $true
+}
 $readerRevision = (Invoke-ProbeStep -Name 'ISO-reader-commit' -Executable (Get-Command git.exe).Source -Arguments @(
     '-C', (Join-Path $repo 'third_party/ps2-web-recomp'), 'rev-parse', 'HEAD')).Trim()
 $cliReport = [ordered]@{
@@ -253,13 +269,13 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 3; passed = $true; HEAD = $head
-    scope = 'Native Windows x86_64 Rust CLI, pinned GS source preparation and explicit software D3D12 API queue/fence; no original GS device or game.'
+    format = 4; passed = $true; HEAD = $head
+    scope = 'Native Windows x86_64 CLI, GS source preparation, owned build-process trees and explicit software D3D12 queue/fence; no original GS device or game.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
-    CLI = $cliReport; GS_source = $gsSourceReport; Windows_CLI_executable_built = $true
+    CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; Windows_CLI_executable_built = $true
     Windows_GS_builder_implemented = $false; game_executable_built = $false
     physical_GPU_AV_FPS_or_game_acceptance = $false; goal_complete = $false
 }

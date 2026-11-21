@@ -60,7 +60,7 @@ performance/audio, full fidelity and other platforms remain open.
 
 ## Setup
 
-Requires Git, Python 3.11+, Rust 1.95+, Clang C++20 with `std::format`, Objective-C++, and
+Requires Git, Python 3.11+, Rust 1.100+, Clang C++20 with `std::format`, Objective-C++, and
 macOS 14.4+ queue primitives. Bootstrap prepares CMake, Ninja, SDL2 and wgpu
 and the two pinned EE model sources within the workspace. Use the Cargo
 wrapper to keep its cache local.

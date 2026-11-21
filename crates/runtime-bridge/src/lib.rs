@@ -15,6 +15,8 @@ mod native_inputs;
 mod native_tools;
 mod source_patch;
 pub mod spu2;
+#[cfg(windows)]
+mod windows_process;
 use anyhow::{Context, Result, bail, ensure};
 use game_manifest::{Manifest, valid_id};
 pub use native_inputs::AotBinding;
@@ -24,7 +26,9 @@ use std::fs::{self, File, OpenOptions};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+#[cfg(not(windows))]
+use std::time::Instant;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 pub const SDK_REV: &str = "ff00ab96b04789c6b92a2a54c75ad58315da1f2c";
 pub const RUNTIME_REV: &str = "e026b971324068773eed88bf502437de9e581b6b";
@@ -404,35 +408,46 @@ pub fn run_logged(
         .stdin(Stdio::null())
         .stdout(file.try_clone()?)
         .stderr(file);
-    #[cfg(unix)]
+    #[cfg(windows)]
     {
-        use std::os::unix::process::CommandExt;
-        command.process_group(0);
+        windows_process::run(command, timeout, cancel)
+            .with_context(|| format!("Windows process failed; log: {}", log.display()))
     }
-    let mut child = command
-        .spawn()
-        .with_context(|| format!("Cannot start {:?}", command.get_program()))?;
-    let start = Instant::now();
-    loop {
-        match child.try_wait() {
-            Ok(Some(status)) => return Ok(status),
-            Ok(None) => {}
-            Err(error) => {
-                stop_child(&mut child);
-                return Err(error.into());
+    #[cfg(not(windows))]
+    {
+        #[cfg(unix)]
+        {
+            use std::os::unix::process::CommandExt;
+            command.process_group(0);
+        }
+        let mut child = command
+            .spawn()
+            .with_context(|| format!("Cannot start {:?}", command.get_program()))?;
+        let start = Instant::now();
+        loop {
+            match child.try_wait() {
+                Ok(Some(status)) => return Ok(status),
+                Ok(None) => {}
+                Err(error) => {
+                    stop_child(&mut child);
+                    return Err(error.into());
+                }
             }
+            if cancel.load(Ordering::Relaxed)
+                || timeout.is_some_and(|limit| start.elapsed() >= limit)
+            {
+                stop_child(&mut child);
+                bail!(
+                    "Process stopped (interrupted or time limit reached). Log: {}",
+                    log.display()
+                );
+            }
+            std::thread::sleep(Duration::from_millis(50));
         }
-        if cancel.load(Ordering::Relaxed) || timeout.is_some_and(|limit| start.elapsed() >= limit) {
-            stop_child(&mut child);
-            bail!(
-                "Process stopped (interrupted or time limit reached). Log: {}",
-                log.display()
-            );
-        }
-        std::thread::sleep(Duration::from_millis(50));
     }
 }
 
+#[cfg(not(windows))]
 fn stop_child(child: &mut std::process::Child) {
     #[cfg(unix)]
     {

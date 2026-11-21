@@ -547,6 +547,20 @@ fixtures are preserved during the checks.
 Help displays the canonical `ps2-reloaded` command on all three systems; the
 compiled Windows file has the `.exe` extension.
 
+The tool supervisor uses a private Windows Job Object. The process starts
+suspended, joins the job, then its main thread resumes. Children such as Ninja
+and Clang therefore belong to the same tree from the first instruction.
+Cancellation and deadlines terminate the job, reap the root and check for zero
+active processes. A root that exits leaving active children is rejected. RAII
+owns the handles; closing the last job handle also terminates its processes as
+a final backstop. Unix process groups retain their existing contract.
+
+Rust 1.100 is the minimum for stable `ChildExt::main_thread_handle`. Windows CI
+uses its existing installation; Linux pins the same version. Native tests cover
+normal completion, error status, cancellation, deadline and a root abandoning
+a grandchild. Handles acquired while both processes are alive prove that both
+have exited after the supervisor returns.
+
 Component preparation uses the same Rust API as the build:
 
 ```sh

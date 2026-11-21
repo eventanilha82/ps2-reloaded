@@ -61,7 +61,7 @@ mixer anterior permanece como padrão. GS/wgpu continua experimental. Adoção c
 
 ## Preparação
 
-Requer Git, Python 3.11+, Rust 1.95+, Clang C++20 com `std::format`, Objective-C++ e macOS
+Requer Git, Python 3.11+, Rust 1.100+, Clang C++20 com `std::format`, Objective-C++ e macOS
 14.4+ para as primitivas de fila. Bootstrap prepara CMake, Ninja, SDL2 e
 wgpu e as duas fontes fixadas do modelo EE dentro do workspace.
 Use o Cargo wrapper para manter o cache local.
