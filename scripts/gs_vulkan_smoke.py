@@ -38,8 +38,40 @@ def main():
     bounded([str(ROOT / 'scripts/cargo.sh'), 'build', '--release', '--locked', '-p', 'ps2-reloaded',
              '--example', 'build_gs_native'], work, environment, 'launcher-build', 600)
     example = ROOT / 'target/release/examples/build_gs_native'
-    build = json.loads(bounded([str(example), str(ROOT), str(args.source_archive.resolve(strict=True))],
-                               work, environment, 'component-build', 900))
+    try:
+        build = json.loads(bounded([str(example), str(ROOT), str(args.source_archive.resolve(strict=True))],
+                                   work, environment, 'component-build', 900))
+    except BaseException:
+        # Keep the failure and expose only this component's logs. In CI the
+        # temporary runner disappears, so a path alone cannot diagnose a build.
+        error_file = work / 'component-build.stderr'
+        error = error_file.read_text(errors='replace') if error_file.is_file() else ''
+        print(error[-5000:], file=sys.stderr)
+        component_root = (ROOT / '.work/gs-wgpu/component').resolve()
+        for line in error.splitlines():
+            if '; see ' not in line:
+                continue
+            log = Path(line.rsplit('; see ', 1)[1].strip())
+            if log.name == 'build.log' and log.is_file() and not log.is_symlink() and log.resolve().is_relative_to(component_root):
+                selected = []
+                before = []
+                following = 0
+                with log.open(errors='replace') as source:
+                    for entry in source:
+                        if any(marker in entry for marker in ('error:', 'CMake Error', 'undefined reference', 'FAILED:')):
+                            selected.extend(before + [entry])
+                            following = 3
+                        elif following:
+                            selected.append(entry)
+                            following -= 1
+                        before = (before + [entry])[-2:]
+                        if sum(map(len, selected)) >= 14000:
+                            break
+                print(''.join(selected)[:14000], file=sys.stderr)
+                with log.open('rb') as source:
+                    source.seek(max(0, log.stat().st_size - 6000))
+                    print(source.read().decode(errors='replace'), file=sys.stderr)
+        raise
     if build['backend'] != 'vulkan':
         raise RuntimeError('Rust did not select native Vulkan')
     checks = Path(build['checks'])
