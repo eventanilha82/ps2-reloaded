@@ -304,6 +304,7 @@ try {
     if ($coldDeps.reused -ne $false -or $warmDeps.reused -ne $true -or
         $coldDeps.identity -cne $warmDeps.identity -or $coldDeps.prefix_tree_sha256 -cne $warmDeps.prefix_tree_sha256 -or
         $coldDeps.api_checks -ne 102 -or $warmDeps.api_checks -ne 102 -or
+        $coldDeps.probe_arch -cne 'x86_64' -or $warmDeps.probe_arch -cne 'x86_64' -or
         $coldDeps.c_runtime_checked_units -le 0 -or $warmDeps.c_runtime_checked_units -ne $coldDeps.c_runtime_checked_units -or
         $samplePaths.Count -ne 10) { throw 'Missing cold/warm original dependency API and cache completion.' }
     # A same-size corruption must fail before any build/probe writes to its log.
@@ -323,7 +324,8 @@ try {
     $restoredDeps = (Invoke-ProbeStep -Name 'Windows-dependencies-after-control' -Executable $env:ComSpec -Arguments @(
         '/d', '/c', 'prepare-dependencies.cmd') -Seconds 180 -WorkingDirectory $work) | ConvertFrom-Json
     if ($restoredDeps.reused -ne $true -or $restoredDeps.identity -cne $coldDeps.identity -or
-        $restoredDeps.prefix_tree_sha256 -cne $coldDeps.prefix_tree_sha256 -or $restoredDeps.api_checks -ne 102) {
+        $restoredDeps.prefix_tree_sha256 -cne $coldDeps.prefix_tree_sha256 -or $restoredDeps.api_checks -ne 102 -or
+        $restoredDeps.probe_arch -cne 'x86_64') {
         throw 'Original dependency prefix did not recover after restoring the exact owned header.'
     }
 } catch {
@@ -346,6 +348,7 @@ $dependencyReport = [ordered]@{
     Release_MD_commands_checked = $coldDeps.c_runtime_checked_units; JPEG_SIMD_enabled = $coldDeps.jpeg_simd_enabled
     cold_and_warm_passed = $true; unchanged_warm_inputs = $true; same_size_corruption_refused_before_build = $true
     exact_owned_header_restored_and_prefix_reused = $true; original_sources_unchanged = $true
+    Rust_SDK_probe_architecture = $coldDeps.probe_arch
     probe_PE32plus_AMD64 = $true; probe_SHA256 = (Get-FileHash -LiteralPath $coldDeps.probe -Algorithm SHA256).Hash.ToLowerInvariant()
     origin_SHA256 = (Get-FileHash -LiteralPath $dependencyOriginPath -Algorithm SHA256).Hash.ToLowerInvariant()
     toolchain = $dependencyOrigin.inputs.toolchain; GS_or_guest_CPU_started = $false

@@ -333,6 +333,7 @@ pub struct Build {
     pub jpeg_simd_enabled: bool,
     pub c_runtime_checked_units: usize,
     pub api_checks: u64,
+    pub probe_arch: &'static str,
 }
 fn checked_run(
     ctx: &ContextPaths,
@@ -641,6 +642,11 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         verify_imports(&prefix, &imports)?;
         total
     };
+    let probe_arch = crate::native_arch(&probe)?;
+    ensure!(
+        probe_arch == "x86_64",
+        "Windows dependency probe is not native AMD64"
+    );
     // A cached library set still has to pass the same real API roundtrips.
     let log_offset = fs::metadata(&log).map_or(0, |m| m.len());
     let mut check = gs_source::command(
@@ -705,5 +711,6 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         jpeg_simd_enabled,
         c_runtime_checked_units: units,
         api_checks,
+        probe_arch,
     })
 }

@@ -545,7 +545,10 @@ malformed metadata and absent builds. The ISO reader comes from the pinned
 runtime. Reports bind the `.exe`, lockfile and reader revision; read-only
 fixtures are preserved during the checks.
 Help displays the canonical `ps2-reloaded` command on all three systems; the
-compiled Windows file has the `.exe` extension.
+compiled Windows file has the `.exe` extension. The Rust verifier uses the SDK
+PE parser to check PE32+ and CPU architecture with bounded header reads. Mach-O
+and ELF retain their existing readers; recognizing an architecture does not
+certify execution or game compatibility.
 
 The tool supervisor uses a private Windows Job Object. The process starts
 suspended, joins the job, then its main thread resumes. Children such as Ninja

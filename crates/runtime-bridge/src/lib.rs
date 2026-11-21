@@ -474,9 +474,34 @@ fn stop_child(child: &mut std::process::Child) {
 pub fn native_arch(path: &Path) -> Result<&'static str> {
     use std::io::Read;
     let mut bytes = [0u8; 64];
-    File::open(path)?
-        .read_exact(&mut bytes)
+    let mut file = File::open(path)?;
+    file.read_exact(&mut bytes)
         .context("Truncated native executable")?;
+    if &bytes[..2] == b"MZ" {
+        // Read only the prefix required by the SDK's bounds-checked parser.
+        // Reject implausible offsets before allocating an executable-sized buffer.
+        let offset = u32::from_le_bytes(bytes[0x3c..0x40].try_into()?) as usize;
+        let length = offset
+            .checked_add(26)
+            .context("PE header offset overflow")?;
+        ensure!(length <= 1024 * 1024, "Native PE header exceeds 1 MiB");
+        let mut header = bytes.to_vec();
+        if length > header.len() {
+            header.resize(length, 0);
+            file.read_exact(&mut header[64..])
+                .context("Truncated native PE header")?;
+        }
+        let (pe, format) = rea_launcher::pe::format(&header).context("Invalid native PE header")?;
+        ensure!(
+            format == rea_launcher::pe::Format::Pe32Plus,
+            "Native PE must be PE32+"
+        );
+        return match u16::from_le_bytes(header[pe + 4..pe + 6].try_into()?) {
+            0x8664 => Ok("x86_64"),
+            0xaa64 => Ok("aarch64"),
+            _ => bail!("Unsupported PE CPU"),
+        };
+    }
     if bytes[..4] == [0xcf, 0xfa, 0xed, 0xfe] {
         return match u32::from_le_bytes(bytes[4..8].try_into()?) {
             0x0100000c => Ok("aarch64"),
@@ -1163,6 +1188,70 @@ pub fn run_game(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn native_arch_checks_pe_and_preserves_macho_elf() -> Result<()> {
+        use rea_launcher::pe::{Format, synthetic};
+        let work = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../.work/tests")
+            .join(format!(
+                "native-arch-{}-{}",
+                std::process::id(),
+                SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+            ));
+        fs::create_dir_all(&work)?;
+        let path = work.join("own-header");
+        let pe = synthetic::image(
+            Format::Pe32Plus,
+            0x140000000,
+            &[(".text", 0x1000, &[0xc3], synthetic::CODE)],
+        );
+        let (offset, _) = rea_launcher::pe::format(&pe)?;
+        fs::write(&path, &pe)?;
+        assert_eq!(native_arch(&path)?, "x86_64");
+        let mut arm = pe.clone();
+        arm[offset + 4..offset + 6].copy_from_slice(&0xaa64u16.to_le_bytes());
+        fs::write(&path, &arm)?;
+        assert_eq!(native_arch(&path)?, "aarch64");
+        let mut unsupported = pe.clone();
+        unsupported[offset + 4..offset + 6].copy_from_slice(&0x14cu16.to_le_bytes());
+        let mut signature = pe.clone();
+        signature[offset] ^= 1;
+        let mut magic = pe.clone();
+        magic[offset + 24..offset + 26].copy_from_slice(&0x107u16.to_le_bytes());
+        let mut excessive = pe.clone();
+        excessive[0x3c..0x40].copy_from_slice(&u32::MAX.to_le_bytes());
+        for invalid in [
+            synthetic::image(Format::Pe32, 0x400000, &[]),
+            unsupported,
+            signature,
+            magic,
+            excessive,
+            pe[..offset + 25].to_vec(),
+            vec![0; 63],
+            vec![0; 64],
+        ] {
+            fs::write(&path, invalid)?;
+            assert!(native_arch(&path).is_err());
+        }
+        // Native probes also use the pre-existing Mach-O and ELF readers.
+        for (machine, expected) in [(0x0100000cu32, "aarch64"), (0x01000007, "x86_64")] {
+            let mut bytes = [0u8; 64];
+            bytes[..4].copy_from_slice(&[0xcf, 0xfa, 0xed, 0xfe]);
+            bytes[4..8].copy_from_slice(&machine.to_le_bytes());
+            fs::write(&path, bytes)?;
+            assert_eq!(native_arch(&path)?, expected);
+        }
+        for (machine, expected) in [(183u16, "aarch64"), (62, "x86_64")] {
+            let mut bytes = [0u8; 64];
+            bytes[..6].copy_from_slice(b"\x7fELF\x02\x01");
+            bytes[18..20].copy_from_slice(&machine.to_le_bytes());
+            fs::write(&path, bytes)?;
+            assert_eq!(native_arch(&path)?, expected);
+        }
+        fs::remove_dir_all(work)?;
+        Ok(())
+    }
 
     #[test]
     fn scaled_runs_require_confirmation_of_the_effective_gpu_scale() {
