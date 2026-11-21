@@ -477,6 +477,10 @@ caminhos confinados e hashes. Isso ainda não é um pacote de instalação limpa
 fluxo real com ISO MIPS própria: entrada indireta, efeito VU literal com
 controle sem MSCAL, desenho/FIFO, registro, recusas e estado retomado inteiro.
 No Linux, `--component-checks --virtual-window` inclui os checks GS e uma
-janela SDL X11 virtual com áudio dummy. O teste Mac passou; a CI Linux testa
+janela SDL X11 virtual com áudio dummy. O servidor é um filho direto do
+supervisor, com `-displayfd`, prontidão limitada, `wait` e ausência do grupo
+conferidos; o processo da CLI é supervisionado separadamente. Falhas exibem
+caudas limitadas dos logs, sem dispensar o teste gráfico ou a limpeza.
+O teste Mac passou; a CI Linux testa
 a implementação separadamente. Jogos Linux, GPU física, áudio, FPS e campanhas
 continuam com aceite próprio. [Evidência e limites](evidence/native-iso-build.json).

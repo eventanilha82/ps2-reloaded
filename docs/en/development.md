@@ -473,6 +473,9 @@ hashes. This is not yet a clean-machine installation package.
 real flow with an own MIPS ISO: indirect entry, literal VU effect with a
 no-MSCAL control, drawing/FIFO, registration, refusals and whole resumed state.
 On Linux, `--component-checks --virtual-window` adds GS checks and a virtual
-SDL X11 window with dummy audio. The Mac test passed; Linux CI exercises its
+SDL X11 window with dummy audio. The server is a direct supervisor child with
+`-displayfd`, bounded readiness, `wait` and verified process-group absence;
+the CLI process is supervised separately. Failures expose bounded log tails
+without skipping graphics or cleanup checks. The Mac test passed; Linux CI exercises its
 implementation separately. Linux games, physical GPU/audio, FPS and campaigns
 retain separate acceptance. [Evidence and limits](../evidence/native-iso-build.json).
