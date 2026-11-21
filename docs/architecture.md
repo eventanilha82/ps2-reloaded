@@ -64,6 +64,9 @@ GoW I e II compartilham PS2 Web Recomp → wgpu → Metal. Código recompilado,
 receipts, locks e cards são próprios de cada título; correções gerais do
 runtime são compartilhadas. [Compatibilidade](compatibility.md).
 
+A execução macOS renova um staging por jogo, mantendo o artefato original
+e a proveniência por sessão. [Cópias, assinaturas e bibliotecas](development.md#staging-de-execução-no-macos).
+
 ## Snapshots e threads EE
 
 O snapshot da máquina tem um identificador por família de renderer/mixer.

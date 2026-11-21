@@ -801,3 +801,12 @@ truncamento em todos os bytes, valores `wait` inválidos e mapas de threads.
 [Implementação](../patches/ps2-web-recomp-thread-state.toml) ·
 [Contrato](architecture.md#snapshots-e-threads-ee) ·
 [Evidência](evidence/kernel-thread-fields.json).
+
+## C69 — Staging de execução limitado
+
+Integração Rust própria: o mesmo staging por jogo recebe um arquivo novo,
+assinado/verificado antes da troca pelo SDK. O bundle é reutilizado por
+identidade e cada log conserva sua origem; artefatos e cards permanecem
+separados. Sem mudança no código recompilado ou no renderer.
+[Contrato](development.md#staging-de-execução-no-macos) ·
+[Regressão](../tests/test_launch_staging.py) · [Escopo](evidence/launch-staging.json).

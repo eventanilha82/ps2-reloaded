@@ -658,42 +658,77 @@ pub fn check_run_log(text: &str) -> Result<()> {
     Ok(())
 }
 
-fn launch_binary(ctx: &ContextPaths, receipt: &Receipt, stamp: u128) -> Result<PathBuf> {
+fn launch_binary(ctx: &ContextPaths, receipt: &Receipt) -> Result<PathBuf> {
     if !cfg!(target_os = "macos") {
         return Ok(receipt.runner.clone());
     }
-    // Taskgated intermittently rejected reused executable vnodes on the
-    // tested Mac, even with a valid on-disk signature. Keep the build
-    // artifact immutable; every launch gets its own signed development copy.
-    let directory = ctx
-        .state
-        .join("runs")
-        .join(&receipt.game_id)
-        .join(stamp.to_string());
-    fs::create_dir_all(&directory)?;
+    // Keep the artifact immutable and publish a fresh, signed vnode each time.
+    // The game lock covers this one staging path through process termination.
+    let mut directory = ctx.state.clone();
+    for part in ["runs", receipt.game_id.as_str(), "current"] {
+        directory.push(part);
+        gs_source::private_directory(&directory)?;
+    }
     let executable = directory.join("ps2run");
     fsx::put_in_place(&executable, |temporary| {
-        fs::copy(&receipt.runner, temporary).map(|_| ())
+        fs::copy(&receipt.runner, temporary)?;
+        for (operation, arguments) in [
+            ("sign", &["--force", "--sign", "-"][..]),
+            ("verify", &["--verify", "--strict"][..]),
+        ] {
+            let signed = Command::new("/usr/bin/codesign")
+                .args(arguments)
+                .arg(temporary)
+                .output()?;
+            if !signed.status.success() {
+                return Err(std::io::Error::other(format!(
+                    "Cannot prepare local macOS launch signature ({operation}): {}",
+                    String::from_utf8_lossy(&signed.stderr)
+                )));
+            }
+        }
+        if native_arch(temporary).map_err(std::io::Error::other)? != receipt.host_arch {
+            return Err(std::io::Error::other(
+                "Launch copy has the wrong architecture",
+            ));
+        }
+        Ok(())
     })?;
-    let signed = Command::new("/usr/bin/codesign")
-        .args(["--force", "--sign", "-"])
-        .arg(&executable)
-        .output()?;
-    ensure!(
-        signed.status.success(),
-        "Cannot prepare local macOS launch signature: {}",
-        String::from_utf8_lossy(&signed.stderr)
-    );
-    ensure!(
-        native_arch(&executable)? == receipt.host_arch,
-        "Launch copy has the wrong architecture"
-    );
-    let origin = serde_json::json!({"artifact_sha256": receipt.executable_sha256, "launch_sha256": sha256(&executable)?, "runtime_rev": receipt.runtime_rev, "game_id": receipt.game_id, "development_signature": true});
+    Ok(executable)
+}
+
+#[cfg(target_os = "macos")]
+fn record_launch_origin(
+    receipt: &Receipt,
+    executable: &Path,
+    log: &Path,
+    library_identity: Option<&str>,
+) -> Result<()> {
+    use std::os::unix::fs::MetadataExt;
+    let metadata = fs::metadata(executable)?;
+    let origin = serde_json::json!({
+        "format": 1, "state": "prepared", "game_id": receipt.game_id,
+        "runtime_rev": receipt.runtime_rev, "development_signature": true,
+        "artifact_path": receipt.runner, "artifact_sha256": receipt.executable_sha256,
+        "launch_path": executable, "launch_sha256": sha256(executable)?,
+        "device": metadata.dev(), "inode": metadata.ino(),
+        "library_bundle_identity": library_identity, "log": log,
+    });
     fsx::write_atomic(
-        &directory.join("origin.json"),
+        &log.with_extension("origin.json"),
         serde_json::to_vec_pretty(&origin)?,
     )?;
-    Ok(executable)
+    Ok(())
+}
+
+#[cfg(not(target_os = "macos"))]
+fn record_launch_origin(
+    _receipt: &Receipt,
+    _executable: &Path,
+    _log: &Path,
+    _library_identity: Option<&str>,
+) -> Result<()> {
+    Ok(())
 }
 
 fn relink_native(
@@ -1012,10 +1047,13 @@ pub fn run_game(
     fs::create_dir_all(&receipt.save_dir)?;
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
     let log = ctx.state.join("logs").join(format!("{id}-{stamp}.log"));
-    let executable = launch_binary(ctx, receipt, stamp)?;
-    if let Some(native) = &selected {
-        gs_runtime::prepare_launch_libraries(native, &executable)?;
-    }
+    let executable = launch_binary(ctx, receipt)?;
+    let library_identity = if let Some(native) = &selected {
+        gs_runtime::prepare_launch_libraries(native, &executable)?
+    } else {
+        None
+    };
+    record_launch_origin(receipt, &executable, &log, library_identity.as_deref())?;
     let mut command = Command::new(&executable);
     command
         .arg(&receipt.elf)

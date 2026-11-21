@@ -38,6 +38,10 @@ criam arquivos adicionais. Não mova caches/receipts já construídos para outra
 pasta; eles registram caminhos absolutos. Cards são persistentes e precisam
 ser preservados nas atualizações. [Persistência](memory-cards.md).
 
+O macOS mantém uma cópia de execução por jogo, renovada e assinada a cada
+abertura; bibliotecas válidas são reutilizadas por identidade. Logs e origens
+continuam separados por sessão. [Contrato do staging](development.md#staging-de-execução-no-macos).
+
 ## Verificação após o bootstrap
 
 `--verify` exige a extração intacta. Depois do bootstrap, use:

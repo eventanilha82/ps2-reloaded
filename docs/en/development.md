@@ -190,15 +190,37 @@ reuses supervision, cancellation, limits, local signing and the SDL/audio host.
 Use `--headless --frames N --timeout S` for a bounded probe without a window.
 The backend remains opt-in; focus, audio and transitions need separate acceptance.
 
+### macOS launch staging
+
+Each game uses `<state-dir>/runs/<game>/current/` for one execution copy.
+Every launch creates a new temporary file, signs and verifies it with codesign,
+checks architecture and publishes through the SDK's `put_in_place`. The path
+is reused; the vnode is renewed. The build artifact remains intact. Normal
+publication uses rename; it does not promise transactional recovery against
+every interruption of the filesystem fallback.
+
+The per-game lock covers preparation and waiting for the process. Relative
+libraries stay keyed by identity: a valid bundle is verified and reused,
+rather than multiplied per session. Older bundles remain available; abrupt
+CLI death and its process/card consequences retain separate acceptance.
+Historical timestamp directories are not swept automatically.
+
+Each log has an `.origin.json` sidecar with `prepared` state, artifact and
+signed-copy paths/hashes, device/inode and library identity. It records
+preparation; the log and process termination establish execution. The process
+fixture does not emulate PS2. Regression: `tests/test_launch_staging.py`;
+[native scope and limits](../evidence/launch-staging.json).
+
 To try the original SPU2 DSP, add --spu2 pcsx2 to build-gs. The default
 --spu2 web-recomp retains the current mixer. Selection enters the cache,
 origin and receipt without regenerating coherent EE/VU AOT. Run requires a
 mixer confirmation in new artifacts' logs.
 
-GS/Metal v12 snapshots belong to web-recomp; v13 belongs to pcsx2. Switching
-mixers requires a memory-card load: another backend's snapshot is rejected
-at its header. Older private candidate v12 states are not migrated. Memory
-card format stays unchanged.
+Machine formats identify renderer/mixer and retain the legacy readers in
+the [snapshot contract](architecture.md#snapshots-and-ee-threads). Switching
+mixers requires a memory-card load; another family is rejected at the header.
+Legacy reading does not qualify fidelity for every older private state.
+Memory-card format stays unchanged.
 
 `build-gs.json` registers independent copies of the runner, ELF, origin and
 three Metal libraries in `<state-dir>/native-gs/artifacts/<origin-hash>/`.
@@ -251,8 +273,6 @@ experimental executable survives compilation/signing. Warm builds reuse
 compatible objects. This entry does not rewrite normal receipts, runner,
 AOT or cards.
 
-GS/Metal machine snapshots use v12 with web-recomp and v13 with pcsx2,
-with explicit identity. GS/wgpu uses v11 and reads v10; normal snapshots stay v7.
 The internal GS/Metal format-4 envelope retains physical targets, epochs,
 transfers, GIF cursors and unfinished primitives; it reads 1/2/3 with their
 earlier limitations.

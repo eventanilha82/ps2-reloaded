@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Execução macOS (C69):** um staging por jogo substitui cópias acumuladas
+  por sessão. Cada abertura recebe arquivo novo assinado/verificado;
+  bibliotecas são reutilizadas e a origem acompanha o log.
+
 - **Estado EE (C68):** threads usam campos explícitos, sem padding ABI nos
   novos formatos. Leitura legada preservada por família de renderer/mixer;
   memory cards e headers AOT permanecem separados desse contrato.

@@ -794,3 +794,12 @@ every byte, invalid `wait` values and thread maps.
 [Implementation](../../patches/ps2-web-recomp-thread-state.toml) ·
 [Contract](architecture.md#snapshots-and-ee-threads) ·
 [Evidence](../evidence/kernel-thread-fields.json).
+
+## C69 — Bounded launch staging
+
+Own Rust integration: the same per-game staging area receives a fresh file,
+signed/verified before the SDK swap. Bundles are reused by identity and
+per-log origins remain available; artifacts and cards stay separate. No
+recompiled-code or renderer change.
+[Contract](development.md#macos-launch-staging) ·
+[Regression](../../tests/test_launch_staging.py) · [Scope](../evidence/launch-staging.json).

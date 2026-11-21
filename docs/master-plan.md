@@ -292,6 +292,11 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
+- [x] Limitar o payload de execução macOS por jogo: novo arquivo assinado a
+  cada abertura, bundle reutilizado por identidade e origem por log. Seis
+  lançamentos reais em executáveis existentes, recusa de links/concorrência,
+  falhas e timeout conferidos. Não homologa recuperação após morte da CLI.
+  [C69](evidence/launch-staging.json).
 - [x] Preservar a identidade de boot nos novos artefatos GS. `argv[0]`
   observado por MIPS próprio, origem/nome confinados e leitura do layout
   legado. ZIP corrigido/rebuilds dos dois jogos qualificados localmente.

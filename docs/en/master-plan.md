@@ -289,6 +289,10 @@ stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
 
+- [x] Bound macOS execution payloads per game: a new signed file per launch,
+  identity-based bundle reuse and per-log provenance. Six actual launches of
+  existing executables, link/concurrency refusal, failures and timeout checked.
+  This does not qualify recovery after CLI death. [C69](../evidence/launch-staging.json).
 - [x] Preserve boot identity in new GS artifacts. Own MIPS observes `argv[0]`,
   origin/name are confined and the legacy layout remains readable; a package
   containing the fix and both-game rebuilds are locally qualified.

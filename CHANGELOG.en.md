@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **macOS execution (C69):** one staging area per game replaces accumulating
+  session copies. Each launch gets a fresh signed/verified file; libraries
+  are reused and per-log provenance is retained.
+
 - **EE state (C68):** threads use explicit fields without ABI padding in
   new formats. Legacy reading stays distinct per renderer/mixer family;
   memory cards and AOT headers remain separate from this contract.

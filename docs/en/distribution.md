@@ -38,6 +38,10 @@ additional files. Do not relocate already built caches/receipts; they contain
 absolute paths. Cards are persistent and must be preserved when updating.
 [Persistence](memory-cards.md).
 
+macOS keeps one execution copy per game, renewed and signed on each launch;
+valid libraries are reused by identity. Logs/origins remain separate per
+session. [Staging contract](development.md#macos-launch-staging).
+
 ## Verification after bootstrap
 
 `--verify` requires an untouched extraction. After bootstrap, use:

@@ -372,7 +372,10 @@ pub(crate) fn register(
 
 /// macOS launch copies keep the build artifact immutable. Its relative
 /// library directory must travel with it, with signatures and hashes intact.
-pub(crate) fn prepare_launch_libraries(build: &NativeBuild, executable: &Path) -> Result<()> {
+pub(crate) fn prepare_launch_libraries(
+    build: &NativeBuild,
+    executable: &Path,
+) -> Result<Option<String>> {
     let artifact = build
         .build
         .runner
@@ -392,8 +395,10 @@ pub(crate) fn prepare_launch_libraries(build: &NativeBuild, executable: &Path) -
                 .context("No GS launch directory")?
                 .join("libraries"),
         )?;
+        Ok(Some(bundle.identity))
+    } else {
+        Ok(None)
     }
-    Ok(())
 }
 
 pub(crate) fn check_log(

@@ -190,15 +190,37 @@ a supervisão, cancelamento, limites, assinatura local e host SDL/áudio existen
 Para execução sem janela, `--headless --frames N --timeout S` limita a prova.
 O backend continua opt-in; foco, áudio e transições precisam de aceite próprio.
 
+### Staging de execução no macOS
+
+Cada jogo usa `<state-dir>/runs/<jogo>/current/` para uma cópia de execução.
+Toda abertura cria outro arquivo temporário, assina e verifica com codesign,
+confere a arquitetura e publica pelo `put_in_place` do SDK. O caminho é
+reutilizado; o vnode é renovado. O artefato do build permanece intacto.
+A troca usa rename no caminho normal; não promete recuperação transacional
+contra toda interrupção do fallback do sistema de arquivos.
+
+O lock por jogo cobre preparação e espera pelo processo. As bibliotecas
+relativas ficam por identidade: um bundle válido é verificado e reutilizado,
+sem multiplicá-lo a cada sessão. Bundles anteriores permanecem disponíveis;
+a morte abrupta da CLI e seus efeitos sobre processos/cards mantêm aceite
+próprio. Diretórios históricos por timestamp não são varridos automaticamente.
+
+Cada log tem um arquivo `.origin.json` com estado `prepared`, caminho/SHA
+do artefato e da cópia assinada, device/inode e identidade das bibliotecas.
+Ele registra preparação; o log e o término do processo comprovam execução.
+A fixture de processo não emula PS2. Regressões: `tests/test_launch_staging.py`;
+[escopo nativo e limites](evidence/launch-staging.json).
+
 Para experimentar o DSP SPU2 original, acrescente --spu2 pcsx2 ao build-gs.
 O padrão --spu2 web-recomp conserva o mixer vigente. A seleção entra no cache,
 na origem e no receipt, sem recompilar o AOT EE/VU já coerente. Run verifica
 uma confirmação do mixer no log dos novos artefatos.
 
-Snapshots GS/Metal v12 pertencem ao mixer web-recomp; v13, ao pcsx2. A troca
-de mixer exige carregar pelo memory card: snapshots de outro backend são
-recusados no cabeçalho. Estados privados antigos da candidata, com v12, não
-são migrados. O formato do memory card permanece intacto.
+O formato da máquina identifica renderer/mixer e conserva os leitores
+legados descritos no [contrato de snapshots](architecture.md#snapshots-e-threads-ee).
+Trocar de mixer exige carregar pelo memory card; outra família é recusada
+no cabeçalho. Leitura legada não homologa fidelidade de todo estado privado
+anterior. O formato do memory card permanece intacto.
 
 `build-gs.json` registra uma cópia independente do runner, ELF, origem e três
 bibliotecas Metal em `<state-dir>/native-gs/artifacts/<hash-da-origem>/`.
@@ -252,8 +274,6 @@ o executável experimental anterior é preservado durante compilação e assinat
 Builds aquecidos reaproveitam os objetos compatíveis. Receipts, runner normal,
 AOT e cards não são reescritos por essa entrada.
 
-Snapshots da máquina GS/Metal usam v12 com web-recomp e v13 com pcsx2,
-com identidade explícita. GS/wgpu usa v11 e lê v10; o normal permanece v7.
 O envelope interno GS/Metal formato 4 conserva targets físicos, épocas,
 transferências, cursores GIF e primitivas pendentes; lê 1/2/3 com suas
 limitações anteriores.

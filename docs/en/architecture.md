@@ -57,6 +57,9 @@ a per-game lock. The Rust supervisor waits for and reaps its process group.
 The upstream native VU worker is a separate runtime lifecycle detail.
 State/receipt format changes after a release require tested migration.
 
+macOS execution renews one staging area per game, retaining the original
+artifact and per-session provenance. [Copies, signatures and libraries](development.md#macos-launch-staging).
+
 ## Snapshots and EE threads
 
 Machine snapshots have a distinct identifier per renderer/mixer family.

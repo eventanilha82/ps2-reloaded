@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "contribution": "C69",
+  "scope": "Own Rust launcher storage/signature lifecycle; no game, EE/VU, renderer, DSP or snapshot-format change.",
+  "contract": {
+    "staging": "<state>/runs/<game>/current/ps2run",
+    "per_log_origin": "<state>/logs/<game>-<stamp>.origin.json",
+    "publication": "Always copy to a fresh vnode; sign, strict-verify and check architecture in SDK put_in_place callback before normal-path rename.",
+    "identity": "Per-log prepared state, canonical/signed hashes and paths, device/inode and optional library identity. A prepared origin alone is not proof of execution.",
+    "locking": "Existing per-game lock retained until run_game returns. CLI death releases the close-on-exec lock and is not crash-recovery acceptance.",
+    "library_retention": "Verify/reuse per dependency identity. Older identities and timestamp directories are not swept automatically. Payload growth is bounded per launch for unchanged dependency identities, not an unlimited-version retention guarantee.",
+    "nonmacOS": "Direct execution of the canonical runner remains unchanged."
+  },
+  "baseline": {
+    "source_HEAD": "3a5de03896c4f39b6a2f40236490ce5ff93584df",
+    "CLI_SHA256": "cf39cae5d0e3fa892ef426b1c9caba8eccfdef697c38cb9a35f7c30af497cdb9",
+    "controlled_expected_failure": true,
+    "actual_test_exit": 1,
+    "observed_distinct_paths": 4,
+    "required_paths": 1,
+    "scope": "Own process fixture: two successful runs, zero-exit bad-log refusal and timeout. This counterfactual is not a PS2 performance measurement."
+  },
+  "own_process_regressions": {
+    "methods": 4,
+    "passed": 4,
+    "signing_negative": "64byte MH_EXECUTE with a four-byte load command; independently measured codesign refusal while native_arch prefix remains accepted.",
+    "covers": [
+      "Same staging path and adjacent fresh inodes for success, bad-log refusal, timeout and subsequent successful launch; original fixture inputs/save marker preserved.",
+      "An occupied per-game SDK lock refuses concurrent CLI before staging replacement while the fixture process is confirmed live.",
+      "codesign rejection preserves the previous current binary; a later valid launch recovers.",
+      "Symlinks at runs/game/current directory levels are refused without modifying the foreign fixture directory."
+    ],
+    "scope": "Small native process fixture, not a PS2 core or game. The held fixture has a five-second bound. Outer-deadline cleanup has bounded waits and checks both owned groups; that fallback is reviewed, not claimed exercised. No arbitrary hung-preparation or CLI-death recovery acceptance."
+  },
+  "actual_runtime_validation": {
+    "runtime_runs": 6,
+    "Homebrew_and_GS_cache_denial_probes": 2,
+    "policy_denials_confirmed": true,
+    "protected_input_count": 502,
+    "protected_inputs_preserved": true,
+    "profiles": {
+      "eeprobe": {
+        "runtime": "normal AOT EE fixture",
+        "launches": 2,
+        "stop_frames_each": 2,
+        "stop_reason": "frame limit reached",
+        "same_staging_path": true,
+        "fresh_adjacent_inodes": [
+          61022842,
+          61022852
+        ],
+        "device": 16777234,
+        "canonical_runner_SHA256": "35be5d72426d4b101b36315c581f9570f0da5fa84c1fe05f67ab805b2ddde852",
+        "canonical_bytes_and_inode_unchanged": true,
+        "signed_launch_SHA256": [
+          "d7888957357d33728ed884235f8c8cbfb1bfdb1963f1ff032ce2f0036c37f83f",
+          "d7888957357d33728ed884235f8c8cbfb1bfdb1963f1ff032ce2f0036c37f83f"
+        ],
+        "postlaunch_payload_bytes": [
+          14048704,
+          14048704
+        ],
+        "second_launch_payload_growth_bytes": 0,
+        "library_bundle_identity": null,
+        "bundle_regular_files": 0,
+        "dylibs": 0,
+        "bundle_bytes_inode_mtime_preserved": null,
+        "normal_EE_mailbox_SHA256": "1c381111c265b3651583da634f1ae1c1eaa7d1e0f0c717704d4e3692d551dfd5"
+      },
+      "gow1": {
+        "runtime": "GS/Metal + original SPU2",
+        "launches": 2,
+        "stop_frames_each": 120,
+        "stop_reason": "frame limit reached",
+        "same_staging_path": true,
+        "fresh_adjacent_inodes": [
+          61022872,
+          61022930
+        ],
+        "device": 16777234,
+        "canonical_runner_SHA256": "5d53eb803d00f8caa281795a037ac3ecc2789000dd099a065fe3ada1fba10968",
+        "canonical_bytes_and_inode_unchanged": true,
+        "signed_launch_SHA256": [
+          "b5b7ca96ea9d763d7dd177aafae4b69b4d6332c151210dd74dcac96118bd3114",
+          "b5b7ca96ea9d763d7dd177aafae4b69b4d6332c151210dd74dcac96118bd3114"
+        ],
+        "postlaunch_payload_bytes": [
+          25803466,
+          25803466
+        ],
+        "second_launch_payload_growth_bytes": 0,
+        "library_bundle_identity": "5686b0e0755c11da5983c22aa984045369704a604efd8c4cdfaf5b70fa1d43b0",
+        "bundle_regular_files": 18,
+        "dylibs": 8,
+        "bundle_bytes_inode_mtime_preserved": true,
+        "normal_EE_mailbox_SHA256": null
+      },
+      "gow2": {
+        "runtime": "GS/Metal + original SPU2",
+        "launches": 2,
+        "stop_frames_each": 120,
+        "stop_reason": "frame limit reached",
+        "same_staging_path": true,
+        "fresh_adjacent_inodes": [
+          61022955,
+          61023005
+        ],
+        "device": 16777234,
+        "canonical_runner_SHA256": "7d2f7c7da147d14f26a21ec0a840877062d0ac7676c250ced71cd5ae282c0a33",
+        "canonical_bytes_and_inode_unchanged": true,
+        "signed_launch_SHA256": [
+          "14006dca2889c1cef06bd3363e70beeb85b5de3edf244c03e4f67792cdfafc91",
+          "14006dca2889c1cef06bd3363e70beeb85b5de3edf244c03e4f67792cdfafc91"
+        ],
+        "postlaunch_payload_bytes": [
+          28508874,
+          28508874
+        ],
+        "second_launch_payload_growth_bytes": 0,
+        "library_bundle_identity": "5686b0e0755c11da5983c22aa984045369704a604efd8c4cdfaf5b70fa1d43b0",
+        "bundle_regular_files": 18,
+        "dylibs": 8,
+        "bundle_bytes_inode_mtime_preserved": true,
+        "normal_EE_mailbox_SHA256": null
+      }
+    },
+    "normal_EE_cases": 52,
+    "normal_mailbox_bytes": 896,
+    "normal_mailbox_reference_equal": true,
+    "frames_RAM_state_WAV_dumps_created": 0,
+    "visible_windows": 0,
+    "physical_audio": false
+  },
+  "attempt_accounting": "Initial four-method suite had two failed expectations: SDK occupied-lock text and an unqualified64byte generic header accepted by codesign. Retained01, calibrated a genuinely rejected header, and passed02 without a production-code change.",
+  "files_SHA256": {
+    "crates/runtime-bridge/src/lib.rs": "0b0f244c23d398e2299a68b6bf013e139406c37b4c8cb5b69a3d100eb1307b11",
+    "crates/runtime-bridge/src/gs_runtime.rs": "79de93306dc67c8aa260347a0d9f736d832973caa3233ec97bf7ec5d80277395",
+    "tests/test_launch_staging.py": "7ea5bb24bee31363b12cb53fd16c2c35c88750916af1cfa33fa2998d9b61f842",
+    "tests/launch_fixture.c": "6ff29895ec92a4d41fa34e673be5a9b8bea4cf86551231a69c31b13ce01dd0e0"
+  },
+  "private_receipts_SHA256": {
+    ".work/m7-launch-staging/2026-11-20/proposal-01/result.json": "9a877fec6b6c9cc3b3a43d78cdcd10399495e07ed9021a9e8d51c2aa3b7a7948",
+    ".work/m7-launch-staging/2026-11-20/baseline-01/result.json": "f2cdae2ff804fdba8fae1b146066f33b9f87877aaa5a73092db059a5cb16d37a",
+    ".work/m7-launch-staging/2026-11-20/baseline-01/stderr": "f01cf870642b3faa86b44f1751b31777fc456f724697aa5d1bbb67dd8a305821",
+    ".work/m7-launch-staging/2026-11-20/build-cli-01/result.json": "d4bb0373aae6c4366b1896d8192a04fff177544b623a9c242631e852e9e9f6e4",
+    ".work/m7-launch-staging/2026-11-20/launch-tests-01/result.json": "6375918ea1e33cf026e99fe53811df86de4452c607b64872c09100c4ba08ccee",
+    ".work/m7-launch-staging/2026-11-20/sign-negative-calibration-01/result.json": "445a0c532b7dcd27f7a0072f7a59d4c442c857f29cf3f62e74745938cda721c6",
+    ".work/m7-launch-staging/2026-11-20/launch-tests-02/result.json": "4cbee71fc7c18620c523e3172ae6982d2b19df0fb94993c7947f9b29524aeb11",
+    ".work/m7-launch-staging/2026-11-20/build-release-cli-01/result.json": "63885fd9e00323742c17f2af88526b788755baba792424a00229f6bf20e9ab65",
+    ".work/m7-launch-staging/2026-11-20/runtime-01/protocol.json": "edd7f51d342945361a86eff46bad01c15cfb35098f13e34d8f798c94d45c4d69",
+    ".work/m7-launch-staging/2026-11-20/runtime-01/result.json": "7842a14c0e78c93f48b988dafbf8537f85bd58738c7af856c1e2d3d12314a76a",
+    ".work/m7-launch-staging/2026-11-20/checks-02/result.json": "7b50ea72b7f6a8bbd2039cd3131b2ac1a9a498be473670840b067871ec25ac5f"
+  },
+  "limits": [
+    "Observed repeated launches on this Mac; not a universal Taskgated root-cause or signing/trust guarantee. Ad hoc is not Developer ID/notarization.",
+    "SDK fallback can use two renames after a refused replacement. No claim of transactional interruption recovery.",
+    "Historical runs and old dependency identities remain; this is not a global cache cleanup or total-disk diagnosis.",
+    "Native game checks cover startup/resource paths at120 frames, without captures, physical AV/window transitions, focused FPS or campaign acceptance.",
+    "The portable fixture defines normal direct-execution coverage on Linux; CI execution is recorded separately. Linux/Vulkan and Windows/D3D12 builders/game execution remain open.",
+    "M5-M7 remain open; the queued C66 .app audio/icon experiment is unchanged."
+  ],
+  "local_checks": {
+    "Rust_tests": 39,
+    "Python_tests": 86,
+    "failed": 0,
+    "normal_script": "scripts/check.sh",
+    "scope": "Final test includes a successful launch after timeout; fallback cleanup bounded by source review, not an exercised hang."
+  }
+}
