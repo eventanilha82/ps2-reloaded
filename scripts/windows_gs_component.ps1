@@ -66,8 +66,13 @@ exit /b %errorlevel%
             $memory.GS_or_guest_CPU_started -ne $false) { throw 'Incomplete native VRAM alias/lifetime contract.' }
         $output = Invoke-ProbeStep -Name 'original-GS-WARP-packets-planes' -Executable $component.checks -Arguments @(
             $component.resources) -Seconds 180 -WorkingDirectory $study
-        if ($output -notmatch '(?m)^RESULT checks=175 failures=0 backend=GSDevice12 original_GS=1 guest_CPU=none\r?$' -or
-            @([regex]::Matches($output, '(?m)^CASE explicit_software_WARP_adapter ok=1\r?$')).Count -ne 3) {
+        # 3 common checks + 3 sessions * (20 device + 2 * 18 frame-history checks).
+        # D3D12 always has stencil; Vulkan's four absent-stencil checks do not apply.
+        if ($output -notmatch '(?m)^RESULT checks=171 failures=0 backend=GSDevice12 original_GS=1 guest_CPU=none\r?$' -or
+            @([regex]::Matches($output, '(?m)^CASE explicit_software_WARP_adapter ok=1\r?$')).Count -ne 3 -or
+            @([regex]::Matches($output, '(?m)^CASE float32_stencil8_nonuniform_bits ok=1\r?$')).Count -ne 3 -or
+            @([regex]::Matches($output, '(?m)^CASE (float32_absent_stencil_slots|absent_stencil_nonzero_rejected|absent_stencil_rejection_preserves_pixels) ok=1\r?$')).Count -ne 0) {
+            Write-Host $output
             throw 'Missing original GSDevice12 literal GIF/FIFO/plane/snapshot completion on WARP.'
         }
         $alignmentOutput = Invoke-ProbeStep -Name 'original-GS-WARP-alignment' -Executable $stateCheck -Arguments @(
@@ -105,7 +110,7 @@ exit /b %errorlevel%
         }
         return [ordered]@{
             passed = $true; backend = 'GSDevice12'; software_adapter_requested = 'DXGI EnumWarpAdapter'; software_adapter_LUID_verified = $true
-            literal_device_checks = 175; transfers = $alignment; destination_alpha = $alpha; states = $states; host_memory = $memory
+            literal_device_checks = 171; transfers = $alignment; destination_alpha = $alpha; states = $states; host_memory = $memory
             cold_and_warm_builds_passed = $true; warm_static_archives_unchanged = $true
             Release_MD_commands_checked = $origin.windows_Release_MD_units; original_source_files_changed = 0
             active_source_overrides = 8; shader_resources = 11; static_archives = @($origin.archive_sha256.PSObject.Properties).Count
