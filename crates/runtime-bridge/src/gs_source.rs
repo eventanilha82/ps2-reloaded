@@ -252,10 +252,32 @@ pub(crate) fn private_mutable_file(path: &Path) -> Result<()> {
                 path.display()
             );
         }
-        #[cfg(not(unix))]
+        #[cfg(windows)]
+        {
+            use std::{mem::MaybeUninit, os::windows::io::AsRawHandle};
+            use windows_sys::Win32::Storage::FileSystem::{
+                BY_HANDLE_FILE_INFORMATION, GetFileInformationByHandle,
+            };
+            let _ = meta;
+            let file = fs::File::open(path)?;
+            let mut info = MaybeUninit::<BY_HANDLE_FILE_INFORMATION>::uninit();
+            // SAFETY: the live File owns this handle; the output points to a
+            // correctly sized writable buffer, read only after API success.
+            if unsafe { GetFileInformationByHandle(file.as_raw_handle(), info.as_mut_ptr()) } == 0 {
+                return Err(std::io::Error::last_os_error().into());
+            }
+            // SAFETY: GetFileInformationByHandle initialized the output above.
+            let links = unsafe { info.assume_init() }.nNumberOfLinks;
+            ensure!(
+                links == 1,
+                "Mutable GS cache file must not be a hardlink: {}",
+                path.display()
+            );
+        }
+        #[cfg(not(any(unix, windows)))]
         {
             let _ = meta;
-            anyhow::bail!("GS cache writes require the pending Windows hardlink guard");
+            anyhow::bail!("GS cache link verification is not implemented for this host");
         }
     }
     Ok(())
@@ -273,6 +295,41 @@ pub(crate) fn command(ctx: &ContextPaths, base: &Path, program: &str) -> Result<
         .env("TMPDIR", base.join("tmp"))
         .env("XDG_CACHE_HOME", base.join("cache"))
         .env("LANG", "en_US.UTF-8");
+    #[cfg(windows)]
+    {
+        // Native Windows tools need OS discovery and, when configured, the
+        // installed MSVC/SDK environment. Do not inherit unrelated credentials.
+        for name in [
+            "SystemRoot",
+            "WINDIR",
+            "COMSPEC",
+            "PATHEXT",
+            "ProgramFiles",
+            "ProgramFiles(x86)",
+            "ProgramW6432",
+            "VSINSTALLDIR",
+            "VCINSTALLDIR",
+            "VCToolsInstallDir",
+            "VCToolsVersion",
+            "WindowsSdkDir",
+            "WindowsSDKVersion",
+            "UniversalCRTSdkDir",
+            "UCRTVersion",
+            "INCLUDE",
+            "LIB",
+            "LIBPATH",
+        ] {
+            if let Some(value) = std::env::var_os(name) {
+                command.env(name, value);
+            }
+        }
+        command
+            .env("USERPROFILE", base.join("home"))
+            .env("APPDATA", base.join("cache"))
+            .env("LOCALAPPDATA", base.join("cache"))
+            .env("TEMP", base.join("tmp"))
+            .env("TMP", base.join("tmp"));
+    }
     Ok(command)
 }
 
@@ -548,6 +605,39 @@ mod tests {
             ..helper
         };
         assert!(extract_function(source, &wrong).is_err());
+        Ok(())
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_cache_checks_actual_link_count_and_closes_its_handle() -> Result<()> {
+        use std::os::windows::fs::OpenOptionsExt;
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../.work/gs-source-tests")
+            .join(format!(
+                "windows-links-{}-{}",
+                std::process::id(),
+                SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+            ));
+        fs::create_dir_all(&root)?;
+        let original = root.join("original");
+        let alias = root.join("alias");
+        fs::write(&original, "owned source bytes")?;
+        private_mutable_file(&original)?;
+        fs::hard_link(&original, &alias)?;
+        assert!(private_mutable_file(&alias).is_err());
+        assert!(private_mutable_file(&original).is_err());
+        assert_eq!(fs::read_to_string(&original)?, "owned source bytes");
+        fs::remove_file(&alias)?;
+        private_mutable_file(&original)?;
+        // An exclusive open would fail if the diagnostic retained a handle.
+        let exclusive = fs::OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(&original)?;
+        drop(exclusive);
+        private_mutable_file(&root.join("not-created"))?;
+        fs::remove_dir_all(root)?;
         Ok(())
     }
 

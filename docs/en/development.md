@@ -547,6 +547,22 @@ fixtures are preserved during the checks.
 Help displays the canonical `ps2-reloaded` command on all three systems; the
 compiled Windows file has the `.exe` extension.
 
+Component preparation uses the same Rust API as the build:
+
+```sh
+scripts/cargo.sh run --locked -p ps2-reloaded --example prepare_gs_source -- . path/pcsx2-source.tar.gz
+```
+
+On Windows, run the compiled example `.exe` with the same two arguments.
+The workflow fetches only the source archive pinned in `native/gs_wgpu/source.json`.
+The API verifies the archive SHA-256, the entire original inventory and the
+derived active tree; differences are rejected rather than overwritten. Two
+runs check cold preparation, reuse and source preservation. Cache writes use
+the Win32 handle link count; a native test checks hardlink rejection and
+handle closure. External tools receive an explicit environment with private
+temporary paths and the required Windows/MSVC/SDK variables. The preparer
+does not compile or initialize the GS.
+
 These checks start no GS or guest CPU and open no window/audio. The CLI `.exe`
 is the orchestrator; the GS/D3D12 builder and game executable remain pending.
 The full Rust unit suite also needs separate Windows qualification. This

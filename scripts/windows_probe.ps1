@@ -85,7 +85,8 @@ foreach ($entry in @(
     @{ name = 'ninja'; command = 'ninja.exe'; arguments = @('--version') },
     @{ name = 'rustc'; command = 'rustc.exe'; arguments = @('-Vv') },
     @{ name = 'cargo'; command = 'cargo.exe'; arguments = @('-V') },
-    @{ name = 'python'; command = 'python.exe'; arguments = @('--version') }
+    @{ name = 'python'; command = 'python.exe'; arguments = @('--version') },
+    @{ name = 'tar'; command = 'tar.exe'; arguments = @('--version') }
 )) {
     $command = (Get-Command $entry.command -CommandType Application -ErrorAction Stop).Source
     # Query installed defaults outside the checkout so a future repository
@@ -171,6 +172,73 @@ $cliTestOutput = [IO.File]::ReadAllText((Join-Path $work 'CLI-synthetic-inputs.s
 if ($cliTestOutput -notmatch '(?m)^Ran 9 tests in .+s\r?$' -or $cliTestOutput -notmatch '(?m)^OK\r?$') {
     throw 'Missing completion of all nine shared synthetic CLI tests without skips.'
 }
+# Exercise the production Rust source preparer before integrating GS/D3D12.
+# This downloads source only, with the same immutable archive/tree recipe used
+# by the original Metal/Vulkan component; it does not run upstream scripts.
+$gsRecipePath = Join-Path $repo 'native/gs_wgpu/source.json'
+$gsRecipe = Get-Content -LiteralPath $gsRecipePath -Raw | ConvertFrom-Json
+$gsArchive = Join-Path $work 'pcsx2-original-source.tar.gz'
+Invoke-WebRequest -Uri ("https://codeload.github.com/PCSX2/pcsx2/tar.gz/" + $gsRecipe.pcsx2_commit) `
+    -OutFile $gsArchive -TimeoutSec 120 -MaximumRedirection 3
+$archiveHash = (Get-FileHash -LiteralPath $gsArchive -Algorithm SHA256).Hash.ToLowerInvariant()
+if ((Get-Item -LiteralPath $gsArchive).Length -gt 32MB -or $archiveHash -ne $gsRecipe.archive_sha256) {
+    throw 'Original GS source archive differs from the pinned recipe.'
+}
+$null = Invoke-ProbeStep -Name 'Rust-GS-source-preparer-build' -Executable $tools['cargo'].path -Arguments @(
+    'build', '--release', '--locked', '-p', 'ps2-reloaded', '--example', 'prepare_gs_source') -Seconds 300
+$preparer = Join-Path $repo 'target/release/examples/prepare_gs_source.exe'
+Assert-NativeAmd64 -Path $preparer
+$cacheBase = Join-Path $repo ('.work/gs-wgpu/source/' + $gsRecipe.archive_sha256)
+if (Test-Path -LiteralPath $cacheBase) { throw 'Cold GS source verification requires a fresh cache.' }
+try {
+    $coldGs = (Invoke-ProbeStep -Name 'GS-source-cold' -Executable $preparer -Arguments @(
+        $repo, $gsArchive) -Seconds 180) | ConvertFrom-Json
+    $frontendBefore = Get-Item -LiteralPath $coldGs.frontend
+    $originalBefore = Get-Item -LiteralPath (Join-Path $coldGs.source 'pcsx2/GS/GS.cpp')
+    $frontendTime = $frontendBefore.LastWriteTimeUtc.Ticks
+    $originalTime = $originalBefore.LastWriteTimeUtc.Ticks
+    $frontendHash = (Get-FileHash -LiteralPath $coldGs.frontend -Algorithm SHA256).Hash.ToLowerInvariant()
+    $warmGs = (Invoke-ProbeStep -Name 'GS-source-warm' -Executable $preparer -Arguments @(
+        $repo, $gsArchive) -Seconds 180) | ConvertFrom-Json
+} catch {
+    $extractLog = Join-Path $cacheBase 'extract.log'
+    if (Test-Path -LiteralPath $extractLog) { Get-Content -LiteralPath $extractLog -Tail 60 | Write-Host }
+    throw
+}
+if ((ConvertTo-Json -InputObject $coldGs -Compress) -cne (ConvertTo-Json -InputObject $warmGs -Compress)) {
+    throw 'Cold/warm GS source identities differ.'
+}
+$originPath = Join-Path $cacheBase 'origin.json'
+$origin = Get-Content -LiteralPath $originPath -Raw | ConvertFrom-Json
+if ($origin.files_verified -ne $gsRecipe.files -or $origin.bytes_verified -ne $gsRecipe.bytes -or
+    $origin.tree_sha256 -cne $gsRecipe.tree_sha256 -or $origin.source_files_changed -ne 0 -or
+    $origin.active_source_overrides -ne 8 -or $origin.active_tree_files -ne $gsRecipe.files -or
+    $origin.active_tree_sha256 -cne $coldGs.active_tree_sha256 -or
+    $origin.active_tree_sha256 -cne 'fd1a77cbe3913859f95a224b68f4987746add681494953f81fd06d66e0cc4085' -or
+    (Get-FileHash -LiteralPath $coldGs.helpers -Algorithm SHA256).Hash.ToLowerInvariant() -cne $gsRecipe.helpers_output_sha256 -or
+    (Get-FileHash -LiteralPath $coldGs.frontend -Algorithm SHA256).Hash.ToLowerInvariant() -cne $frontendHash -or
+    (Get-Item -LiteralPath $coldGs.frontend).LastWriteTimeUtc.Ticks -ne $frontendTime -or
+    (Get-Item -LiteralPath $originalBefore.FullName).LastWriteTimeUtc.Ticks -ne $originalTime) {
+    throw 'GS sources, derived inventory, helpers or warm-cache preservation changed.'
+}
+$linkGuard = Invoke-ProbeStep -Name 'GS-cache-hardlink-guard' -Executable $tools['cargo'].path -Arguments @(
+    'test', '--release', '--locked', '-p', 'runtime-bridge',
+    'gs_source::tests::windows_cache_checks_actual_link_count_and_closes_its_handle',
+    '--', '--exact', '--test-threads=1') -Seconds 300
+if ($linkGuard -notmatch '(?m)^test result: ok[.] 1 passed; 0 failed; 0 ignored;') {
+    throw 'Missing native Windows hardlink rejection and handle-release control.'
+}
+$gsSourceReport = [ordered]@{
+    source_commit = $gsRecipe.pcsx2_commit; archive_SHA256 = $archiveHash
+    recipe_SHA256 = (Get-FileHash -LiteralPath $gsRecipePath -Algorithm SHA256).Hash.ToLowerInvariant()
+    original_files_verified = $origin.files_verified; original_bytes_verified = $origin.bytes_verified
+    original_tree_SHA256 = $origin.tree_sha256; original_source_files_changed = $origin.source_files_changed
+    active_source_overrides = $origin.active_source_overrides; active_tree_SHA256 = $origin.active_tree_sha256
+    helpers_SHA256 = $gsRecipe.helpers_output_sha256; preparer_PE32plus_AMD64 = $true
+    preparer_SHA256 = (Get-FileHash -LiteralPath $preparer -Algorithm SHA256).Hash.ToLowerInvariant()
+    cold_and_warm_preparation_passed = $true; warm_sources_unchanged = $true
+    native_hardlink_guard_and_handle_release_passed = $true; GS_or_guest_CPU_started = $false
+}
 $readerRevision = (Invoke-ProbeStep -Name 'ISO-reader-commit' -Executable (Get-Command git.exe).Source -Arguments @(
     '-C', (Join-Path $repo 'third_party/ps2-web-recomp'), 'rev-parse', 'HEAD')).Trim()
 $cliReport = [ordered]@{
@@ -185,13 +253,13 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 2; passed = $true; HEAD = $head
-    scope = 'Native Windows x86_64 Rust CLI with own synthetic ISO contracts and explicit software D3D12 API queue/fence; no original GS or game.'
+    format = 3; passed = $true; HEAD = $head
+    scope = 'Native Windows x86_64 Rust CLI, pinned GS source preparation and explicit software D3D12 API queue/fence; no original GS device or game.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
-    CLI = $cliReport; Windows_CLI_executable_built = $true
+    CLI = $cliReport; GS_source = $gsSourceReport; Windows_CLI_executable_built = $true
     Windows_GS_builder_implemented = $false; game_executable_built = $false
     physical_GPU_AV_FPS_or_game_acceptance = $false; goal_complete = $false
 }
