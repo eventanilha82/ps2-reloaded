@@ -160,6 +160,8 @@ if(APPLE)
     set_source_files_properties("${PS2_RELOADED_PCSX2_SOURCE}/common/CocoaTools.mm"
         PROPERTIES SKIP_PRECOMPILE_HEADERS ON COMPILE_OPTIONS "-fobjc-arc")
 elseif(WIN32)
+    # Original D3D.cpp includes GSDeviceVK.h on x86, even with Vulkan disabled.
+    target_include_directories(ps2_reloaded_gs_core PRIVATE "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/vulkan/include")
     target_link_libraries(ps2_reloaded_gs_core PUBLIC WIL::WIL D3D12MemAlloc
         OneCore winmm pathcch version d3dcompiler d3d12 d3d11 dxgi dxguid)
     set_source_files_properties("${PS2_RELOADED_PCSX2_SOURCE}/common/FastJmp.asm" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
