@@ -10,8 +10,9 @@
   Vulkan receives its window before selecting presentation extensions/queues,
   including warm startup. Completion reports the actual result after GS
   shutdown, on wrapper return or before the window host's `_Exit`.
-  Own Mac flow and GoW regressions checked; expanded Linux CI, Linux games
-  and interactive experience remain under qualification.
+  Own flow passed on Mac and Linux x86_64/software-Vulkan CI, including
+  normal/warm virtual X11 windows and whole-state continuation. Short GoW
+  regression retained; Linux games and interactive experience remain unqualified.
 
 - **Native AOT host (C72):** shared Metal/Vulkan CMake driver with imported
   archives or sources from the existing recompiler. Retains the SDL/audio

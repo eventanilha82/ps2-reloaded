@@ -38,7 +38,7 @@ campaigns, timing, physical input and extended audio/rendering coverage
 remain open. [Compatibility matrix](docs/en/compatibility.md).
 
 Validated platform: Apple Silicon/macOS ARM64, default internal 1× rendering.
-Scales 2×/3× have synthetic coverage; 4K and Linux/Windows execution are goals.
+Scales 2×/3× have synthetic coverage; 4K and Linux/Windows game acceptance remain goals.
 [M0–M7 plan](docs/en/master-plan.md).
 [Experimental macOS CLI package](docs/en/distribution.md): prepared for local
 testing; distribution signing and notarization remain pending.
@@ -47,8 +47,10 @@ Graphics priority: PCSX2 GS/Metal with PS2 Web EE/VU AOT and SDL/audio host.
 The [experimental CLI](docs/en/development.md#experimental-gs-runner-build)
 exposes `build-gs` and `run/verify --native-gs` with verified artifacts/resources
 for both games. `build-gs --iso` reuses EE/VU discovery to build directly on
-macOS/Metal and Linux/Vulkan with independently verified provenance. An own
-program passed on Mac; Linux games remain unaccepted.
+macOS/Metal and Linux/Vulkan with independently verified provenance. The own-ISO
+flow passed on Mac and Linux x86_64 software-Vulkan CI, including normal/warm
+virtual X11 windows. Linux games, physical GPU and audio/performance still need
+acceptance. [Scope](docs/evidence/native-iso-build.json).
 `--spu2 pcsx2` links the original PCSX2 DSP; the previous
 mixer remains the default. GS/wgpu remains experimental. Default adoption, focused 2×
 performance/audio, full fidelity and other platforms remain open.

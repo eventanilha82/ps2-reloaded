@@ -7,7 +7,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
 |---|---|
-| Native ISO build C73 | Rust reuses EE/VU discovery and the common GS driver; verified direct origin v2, resources and publication. Own Mac proof has VU effect37/control0 and whole resumed state; imported GoWs retain 2× replays. Expanded Linux CI; Linux execution/games remain unaccepted. [Scope](../evidence/native-iso-build.json) |
+| Native ISO build | Own-ISO flow passed on Mac and Linux x86_64/Lavapipe CI: EE/VU discovery, AOT, registration, execution and whole-state continuation; VU effect37/control0. Linux adds 172 GS checks and normal/warm virtual X11 windows. Legacy-import GoWs retain short 2× replays; Linux games and physical AV/FPS remain open. [Scope](../evidence/native-iso-build.json) |
+| GoW I VU coverage | Current short 2× resumptions record interpreted VU1 calls with JIT disabled; GoW II records zero in the same scope. Broader AOT coverage is pending, without an inferred FPS impact. [Diagnostic](../evidence/native-iso-build.json) |
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | EE MIN/MAX C67 | Logical ordering without input flush: 72 published lines, 432 AOT contexts and whole mailbox. Baseline: 18→0 result mismatches; flags/VU retain the previous contract. Fresh GoW AOT/GS in isolated profiles; 2× restores retain saved state, cycles, four sampled images and PCM digests. [Scope](../evidence/fpu-minmax.json) |
 | EE thread state C68 | Explicit 756-byte fields and legacy reading; 10,784 own controls. In both GoWs at 2×, resumed new/old states match the entire continuous final state, cycles, sampled images and PCM. Whole-state portability and global acceptance remain open. [Scope](../evidence/kernel-thread-fields.json) |
@@ -109,8 +110,9 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
   saves remain per title; refresh preserves persistence.
 - The priority is stabilizing PCSX2 GS/Metal on macOS with EE/VU AOT and
   the existing SDL/audio host. Rust selects the target backend; Vulkan/Linux
-  has an isolated component builder and an implemented ISO→AOT→GS pipeline.
-  Linux execution, games/packages and Direct3D 12/Windows need separate qualification.
+  has an isolated component builder and an ISO→AOT→GS pipeline qualified with
+  an own program in x86_64 CI. Linux games/audio/performance/packages and
+  Direct3D 12/Windows need separate qualification.
   GS/wgpu remains experimental; current runners are preserved until the
   replacement passes both games, window transitions and performance gates.
 - C18 keeps synchronized presentation. C19 publishes EOF at producer

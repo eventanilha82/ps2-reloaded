@@ -492,6 +492,6 @@ janela SDL X11 virtual com áudio dummy. O servidor é um filho direto do
 supervisor, com `-displayfd`, prontidão limitada, `wait` e ausência do grupo
 conferidos; o processo da CLI é supervisionado separadamente. Falhas exibem
 caudas limitadas dos logs, sem dispensar o teste gráfico ou a limpeza.
-O teste Mac passou; a CI Linux testa
-a implementação separadamente. Jogos Linux, GPU física, áudio, FPS e campanhas
-continuam com aceite próprio. [Evidência e limites](evidence/native-iso-build.json).
+O fluxo com ISO própria passou no Mac e na CI Linux x86_64/Lavapipe, com
+172 checks GS e janelas X11 normal/com aquecimento. Jogos Linux, GPU física,
+áudio real, FPS, Wayland e campanhas continuam com aceite próprio. [Evidência e limites](evidence/native-iso-build.json).

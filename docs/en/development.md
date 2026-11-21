@@ -487,6 +487,7 @@ On Linux, `--component-checks --virtual-window` adds GS checks and a virtual
 SDL X11 window with dummy audio. The server is a direct supervisor child with
 `-displayfd`, bounded readiness, `wait` and verified process-group absence;
 the CLI process is supervised separately. Failures expose bounded log tails
-without skipping graphics or cleanup checks. The Mac test passed; Linux CI exercises its
-implementation separately. Linux games, physical GPU/audio, FPS and campaigns
-retain separate acceptance. [Evidence and limits](../evidence/native-iso-build.json).
+without skipping graphics or cleanup checks. The own-ISO flow passed on Mac
+and Linux x86_64/Lavapipe CI, with 172 GS checks and normal/warm X11 windows.
+Linux games, physical GPU/audio, FPS, Wayland and campaigns retain separate
+acceptance. [Evidence and limits](../evidence/native-iso-build.json).

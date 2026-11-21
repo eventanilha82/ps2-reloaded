@@ -10,8 +10,9 @@
   Vulkan recebe a janela antes de selecionar extensões/fila de apresentação,
   incluindo a abertura com aquecimento. O encerramento registra o resultado
   real após fechar o GS, no retorno ao wrapper ou antes do `_Exit` da janela.
-  Fluxo próprio Mac e regressão dos GoWs conferidos; CI Linux ampliada,
-  jogos Linux e experiência interativa permanecem em qualificação.
+  Fluxo próprio aprovado no Mac e na CI Linux x86_64/Vulkan por software,
+  incluindo X11 virtual normal/com aquecimento e retomada integral. Regressão
+  curta dos GoWs preservada; jogos Linux e experiência interativa em qualificação.
 
 - **Host AOT nativo (C72):** driver CMake compartilhado por Metal/Vulkan,
   com archive importado ou fontes do recompilador existente. Preserva o

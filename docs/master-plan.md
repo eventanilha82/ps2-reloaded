@@ -28,8 +28,9 @@ A prioridade gráfica é o GS/Metal reutilizado no macOS ARM64, preservando
 EE/VU AOT e o host SDL/áudio. Rust seleciona Metal/macOS, Vulkan/Linux e
 Direct3D 12/Windows. O componente GS/Vulkan isolado passou pelo builder
 Rust e por testes próprios na CI Linux x86_64/Lavapipe. O fluxo direto
-`build-gs --iso` agora implementa descoberta/AOT/registro no macOS e Linux;
-prova própria no Mac aprovada, execução Linux e jogos mantêm aceite separado.
+`build-gs --iso` passou de descoberta/AOT a registro, execução e retomada
+com ISO própria no Mac e Linux x86_64, incluindo X11 virtual normal/com
+aquecimento. Jogos Linux, GPU física, áudio e desempenho mantêm aceite próprio.
 Os runners normais são preservados até o aceite do substituto. GS/wgpu
 permanece experimental, com condição de retirada documentada na
 [arquitetura](architecture.md#backend-gráfico-por-hardware--em-avaliação).
@@ -205,6 +206,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [x] Build Rust/CMake do GS/Metal com AOT coerente dos dois jogos e teardown
   no owner; componente em 1×/2×/4× e loads reais em 2×.
   [Build](evidence/gs-metal-build.json) · [C48](evidence/video-timing.json).
+- [ ] Ampliar cobertura VU AOT de GoW I pelo mecanismo de gravação/compilação
+  existente: as retomadas curtas atuais ainda registram chamadas interpretadas.
+  Isso não determina seu impacto em FPS. [Escopo](evidence/native-iso-build.json).
 - [ ] Validar o aplicativo atual em 2× nos dois títulos com foco, áudio real
   e transições de janela; confirmar recuperação de minimização/fullscreen.
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
@@ -301,22 +305,23 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
-- [x] Implementar `build-gs --iso` com descoberta EE/VU existente, origem
-  direta v2 e publicação verificada. Programa próprio Mac prova entrada
-  indireta, efeito VU37/controle0, FIFO e estado retomado inteiro; importação
-  legada dos dois GoWs conserva os replays 2×. Execução Linux e jogos pelo
-  modo direto ainda exigem qualificação. [C73](evidence/native-iso-build.json).
+- [x] Qualificar `build-gs --iso` com ISO própria no Mac e na CI Linux
+  x86_64/Lavapipe: descoberta EE/VU, origem direta v2, publicação, execução,
+  efeito VU37/controle0, FIFO e retomada integral. Linux acrescenta 172 checks
+  GS e X11 virtual normal/com aquecimento. Importação legada dos GoWs conserva
+  replays 2×; jogos pelo modo direto e jogos Linux ainda exigem qualificação.
+  [Escopo](evidence/native-iso-build.json).
 
 - [x] Compartilhar o driver nativo CMake Metal/Vulkan, com AOT gerado ou
   importado. Programa próprio Linux ARM64 exerce GIF/FIFO e retomada GS5
   com estado inteiro igual; conserva os contratos Mac e separa famílias
-  por ISA/mixer. O pipeline Rust direto é implementado em C73; x86_64
-  completo, jogos e distribuição mantêm aceite separado. [C72](evidence/native-aot-host.json).
+  por ISA/mixer. O pipeline Rust x86_64 com ISO própria está qualificado
+  separadamente; jogos e distribuição mantêm aceite próprio. [C72](evidence/native-aot-host.json).
 
 - [x] Compilar pelo Rust e executar o GS/Vulkan original isolado na CI Linux
   x86_64: 64 checks próprios de desenho/FIFO, planos e estado em 1×/2×.
-  Vulkan por software; host EE/VU AOT, jogos e GPU física mantêm aceite
-  separado. [C70](evidence/gs-vulkan-component.json).
+  Vulkan por software; o fluxo ISO acima complementa o host EE/VU AOT.
+  Jogos e GPU física mantêm aceite separado. [C70](evidence/gs-vulkan-component.json).
 
 - [x] Limitar o payload de execução macOS por jogo: novo arquivo assinado a
   cada abertura, bundle reutilizado por identidade e origem por log. Seis

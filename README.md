@@ -39,8 +39,8 @@ M4 está concluído como integração funcional inicial. A homologação complet
 de áudio/renderização continuam abertos. [Matriz de compatibilidade](docs/compatibility.md).
 
 Plataforma validada: Apple Silicon/macOS ARM64, renderização interna padrão
-1×. Escalas 2×/3× têm cobertura sintética; 4K e execução Linux/Windows são
-metas. [Plano M0–M7](docs/master-plan.md).
+1×. Escalas 2×/3× têm cobertura sintética; 4K e homologação dos jogos em
+Linux/Windows são metas. [Plano M0–M7](docs/master-plan.md).
 [Pacote CLI macOS experimental](docs/distribution.md): preparado para teste
 local; assinatura de distribuição e notarização permanecem pendentes.
 
@@ -49,7 +49,9 @@ A [CLI experimental](docs/development.md#build-experimental-do-runner-gs) expõe
 `build-gs` e `run/verify --native-gs`, com artefatos e recursos verificados
 para os dois jogos. `build-gs --iso` reutiliza a descoberta EE/VU para compilar
 diretamente no macOS/Metal e Linux/Vulkan, com origem própria verificável.
-A prova com programa próprio passou no Mac; jogos Linux ainda sem aceite.
+O fluxo com ISO própria passou no Mac e na CI Linux x86_64/Vulkan por software,
+incluindo janela X11 virtual normal/com aquecimento. Jogos Linux, GPU física e
+experiência de áudio/desempenho ainda exigem aceite. [Escopo](docs/evidence/native-iso-build.json).
 A opção `--spu2 pcsx2` liga o DSP original do PCSX2; o
 mixer anterior permanece como padrão. GS/wgpu continua experimental. Adoção como padrão,
 2× com foco/áudio, fidelidade completa e outras plataformas permanecem abertos.

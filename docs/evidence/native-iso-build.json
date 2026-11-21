@@ -1,17 +1,18 @@
 {
   "format": 1,
   "date": "2026-11-21",
-  "scope": "C75: direct native ISO flow, original-GS Vulkan window creation order, canonical host completion and retained Mac behavior. Actual own Mac program and legacy-import GoW regressions; complete Linux window execution remains a separate CI qualification. No milestone closure.",
+  "scope": "Direct native ISO flow qualified with an own program on Mac ARM64/Metal and Linux x86_64/software Vulkan CI, including normal/warm native X11 windows under a virtual server. Legacy-import Mac GoW short regressions retained. No milestone closure.",
   "status": {
     "direct_ISO_builder_implemented": true,
     "Mac_ARM64_own_direct_ISO": "PASS",
     "Mac_GoW_legacy_import_regression": "PASS",
     "normal_checks": "PASS",
-    "Linux_complete_ISO_flow_executed": false,
+    "Linux_complete_ISO_flow_executed": true,
     "direct_mode_commercial_games_qualified": false,
     "M5_complete": false,
     "M6_complete": false,
-    "M7_complete": false
+    "M7_complete": false,
+    "Linux_x86_64_own_direct_ISO_and_virtual_X11": "PASS"
   },
   "implementation": {
     "parent_commit": "4167059579afa0321db9215237414a878085a411",
@@ -66,7 +67,8 @@
       "paths": "Headless/nonthreaded window return to the wrapper; threaded window emits before its existing fflush/_Exit, after emulation/render joins, GS owner teardown and SDL_Quit. Exactly one reporter per normal path.",
       "verifier": "Existing strict unique EXPLICIT_STOP requirement unchanged. VU counter is a separate diagnostic; window smoke additionally checks real frame8 and counter0.",
       "limits": "Does not claim a return from threaded window to wrapper or orderly shutdown of detached auxiliary threads."
-    }
+    },
+    "qualified_source_commit": "fb1f7f0f99fa785c2eb033242342752817d1a9ee"
   },
   "Mac_own_program": {
     "host_os": "darwin",
@@ -121,7 +123,20 @@
     "protected_inputs_preserved": 502,
     "raw_state_WAV_files_created": 0,
     "new_retained_study_bytes_before_result": 101297540,
-    "physical_AV_window_FPS_campaign_acceptance": false
+    "physical_AV_window_FPS_campaign_acceptance": false,
+    "VU_interpreted_calls_with_JIT_disabled": {
+      "gow1": {
+        "new-prefix": 156,
+        "new-resumed": 676,
+        "new-continuous": 806
+      },
+      "gow2": {
+        "new-prefix": 0,
+        "new-resumed": 0,
+        "new-continuous": 0
+      }
+    },
+    "VU_scope": "Observed short replays only. GoW I requires broader recording/AOT coverage; zero in the own fixture and GoW II does not generalize. No FPS impact inferred."
   },
   "normal_checks": {
     "Rust_tests": 44,
@@ -173,6 +188,16 @@
       "private_file": ".work/m7-linux-host/2026-11-21/C74-window-completion-review.json",
       "sha256": "7385fd38085b5c105dbda2aa9a1534b0b7fff767582f839c16c6bec98b8475cb",
       "bytes": 10040
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C75-ci-01/qualification.json",
+      "sha256": "8efbb89dc9044dcb6f4a4248f9b814a02aa5694bff9509b81bd33929ab49352f",
+      "bytes": 5519
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C75-Mac-import-replay-01/VU-diagnostic.json",
+      "sha256": "810de9bac272071f6227c91abeb1f9c371bd7582b0341a7a7e434671ecee881b",
+      "bytes": 401
     }
   ],
   "preserved_failed_control": {
@@ -180,12 +205,13 @@
     "private_file": ".work/m7-linux-host/2026-11-21/C73-ISO-Mac-02"
   },
   "limits": [
-    "Complete Linux window flow is implemented but not qualified by these local Mac receipts. CI must exercise native own ISO,172softwareGSchecks and real normal/warm X11 attachment under a virtual server.",
+    "Linux proof uses an own ISO, Mesa software Vulkan and Xvfb with dummy audio. It qualifies the complete native x86_64 build/verification/execution and normal/warm X11 path within that scope, not commercial games or physical AV/FPS.",
     "No Linux commercial game, hardware GPU, physical audio, sustained FPS, Wayland display or clean-machine package acceptance.",
     "Mac direct ISO proof is own MIPS only; GoW runs use legacy import and existing short snapshots, not new save points or campaigns.",
     "Mac minimize/restore audio failure and actual Dock icon appearance remain open; this batch changes neither policy.",
     "Existing Vulkan18MiB inner state limit and exact-halt save request defect remain open.",
-    "No global EE/VIF/timing/fidelity, sustained2x/4x/4K, Windows or Apple signing/notarization acceptance."
+    "No global EE/VIF/timing/fidelity, sustained2x/4x/4K, Windows or Apple signing/notarization acceptance.",
+    "GoW I has interpreted VU1 calls in the observed short replays with JIT disabled; extending AOT coverage through the existing recorder/compiler remains pending. No measured FPS effect is claimed."
   ],
   "Linux_prior_attempts": [
     {
@@ -203,5 +229,70 @@
       "run": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44890798816",
       "result": "FAIL at the unchanged strict completion verifier. Actual X11/native GS attachment,8frames/18qwords/1primitive,host_errors0,frame-limit stop and owner teardown were logged. Existing threaded window _Exit bypassed wrapper EXPLICIT_STOP; VU counter was also absent as a separate diagnostic. Warm case was not reached; no complete Linux qualification."
     }
-  ]
+  ],
+  "Linux_own_program": {
+    "host_os": "linux",
+    "host_arch": "x86_64",
+    "backend": "vulkan",
+    "spu2": "pcsx2",
+    "origin_format": 2,
+    "ISO_SHA256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "boot": {
+      "argc": 1,
+      "argv0": "cdrom0:\\SMOK_000.00;1",
+      "done": 1112493908
+    },
+    "actual_ISO_to_Rust_to_AOT_to_native_GS": true,
+    "ordinary_receipt_absent": true,
+    "indirect_entry_discovered": 1114112,
+    "VU_recordings": 1,
+    "VU_interpreted_calls_in_final_runs": 0,
+    "literal_FIFO_pixels": [
+      2153067281,
+      2153067281,
+      2153067281,
+      2153067281
+    ],
+    "VU_literal_effect": 37,
+    "no_MSCAL_effect_control": 0,
+    "whole_resumed_state_equal": true,
+    "refusals": [
+      "wrong-ISO",
+      "changed-resource"
+    ],
+    "component_checked": true,
+    "virtual_window_checked": true,
+    "X11_window_modes": [
+      "normal",
+      "warm"
+    ],
+    "X11_server_process": {
+      "ready": true,
+      "display": ":0",
+      "pid": 12703,
+      "pgid": 12703,
+      "command": [
+        "Xvfb",
+        "-displayfd",
+        "4",
+        "-screen",
+        "0",
+        "1280x1024x24",
+        "-nolisten",
+        "tcp"
+      ],
+      "exit_before_shutdown": null,
+      "exit": 0,
+      "reaped": true,
+      "group_absent": true,
+      "forced_kill": false
+    },
+    "physical_audio_window_GPU_FPS_or_game_acceptance": false,
+    "CI_source_commit": "fb1f7f0f99fa785c2eb033242342752817d1a9ee",
+    "CI_run": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44894331036",
+    "CI_conclusion": "success",
+    "device": "Mesa software Vulkan, llvmpipe type4",
+    "component_checks": 172,
+    "log_sha256": "285814d01ac306e132a97d2fb5f5a78473d6a41948402f9b2724d1f99ed38957"
+  }
 }
