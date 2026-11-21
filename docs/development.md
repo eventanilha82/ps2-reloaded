@@ -401,3 +401,36 @@ O builder Rust e 64 checks passaram no job próprio x86_64/Lavapipe,
 separado dos checks da CLI. [Evidência](evidence/gs-vulkan-component.json).
 O componente não valida apresentação, áudio, EE/VU AOT ou jogos Linux;
 `build-gs` continua recusando essa plataforma até a integração do host completo.
+
+## Host AOT nativo compartilhado
+
+`native/gs_wgpu/runtime/CMakeLists.txt` liga o runtime EE/VU PS2 Web, o GS
+original e o mesmo host SDL/áudio. O driver aceita exatamente uma entrada:
+
+| Entrada CMake | Artefatos |
+|---|---|
+| `PS2_RELOADED_GAME_AOT` | Archive já verificado; preserva `ps2run_gs` |
+| `PS2_RELOADED_GAME_GENERATED` | Fontes EE/VU do recompilador existente; produz `libps2game.a` e `ps2run` |
+
+O modo gerado acompanha novos `.cpp` entre builds por `CONFIGURE_DEPENDS`.
+A revisão de conteúdo invalida os objetos AOT/runtime/host; o modo importado
+mantém o archive imutável. A orquestração Rust direta da ISO no Linux ainda
+não está implementada: esse modo do driver não habilita `build-gs` Linux.
+
+A ponte transporta `WindowTarget` inteiro: NSView no Metal, display/XID no
+X11 e display/surface no Wayland. Mantém os eventos, filas, clocks e política
+de superfície existentes. Não corrige por si só o áudio após minimizar.
+Objective-C e flags Apple ficam restritos ao macOS; Linux usa o Vulkan original.
+O digest de comandos reaproveita SHA-256 do LZMA já ligado ao GS, preservando
+o domínio e a ordem dos bytes sem outra dependência.
+
+O Vulkan usa famílias de snapshot próprias: 18/19 em x86_64 e 20/21 em
+ARM64, respectivamente mixer PS2 Web/original. Não aceita estados de outro
+ISA/mixer; a política Metal e seus leitores legados permanecem iguais.
+O envelope GS5 interno e o formato externo de máquina têm versões distintas.
+
+No Linux, o driver copia o Shaderc fixado para `libraries/` ao lado do
+executável e usa somente `$ORIGIN/libraries` como RUNPATH próprio. Bibliotecas
+do sistema, loader e ICD continuam pré-requisitos declarados do ambiente.
+Isso não qualifica instalação limpa ou empacotamento completo.
+[Evidência e limites](evidence/native-aot-host.json).

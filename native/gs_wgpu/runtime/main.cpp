@@ -9,7 +9,9 @@
 int ps2_reloaded_aot_main(int, char**);
 int main(int argc, char** argv) {
     try {
+#ifdef __APPLE__
         const ps2::host::AutoreleasePool pool;
+#endif
         const int result = ps2_reloaded_aot_main(argc, argv);
         ps2::gs::native_backend::shutdown();
         std::fprintf(stderr, "EXPLICIT_STOP: AOT GS/%s returned result=%d\n", ps2::gs::native_backend::backend_name(), result);

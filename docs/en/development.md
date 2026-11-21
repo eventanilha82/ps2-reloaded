@@ -398,3 +398,36 @@ The Rust builder and 64 checks passed in the dedicated x86_64/Lavapipe job,
 separate from CLI checks. [Evidence](../evidence/gs-vulkan-component.json).
 The component does not qualify presentation, audio, EE/VU AOT or Linux games;
 `build-gs` still rejects that platform until the complete host is integrated.
+
+## Shared native AOT host
+
+`native/gs_wgpu/runtime/CMakeLists.txt` links the PS2 Web EE/VU runtime,
+original GS and the same SDL/audio host. The driver accepts exactly one input:
+
+| CMake input | Artifacts |
+|---|---|
+| `PS2_RELOADED_GAME_AOT` | Verified archive; retains `ps2run_gs` |
+| `PS2_RELOADED_GAME_GENERATED` | Existing recompiler's EE/VU sources; produces `libps2game.a` and `ps2run` |
+
+Generated mode tracks new `.cpp` files between builds with `CONFIGURE_DEPENDS`.
+The content revision invalidates AOT/runtime/host objects; imported mode keeps
+its archive immutable. Direct Linux ISO orchestration in Rust is not yet
+implemented: this driver mode does not enable Linux `build-gs`.
+
+The bridge forwards the full `WindowTarget`: NSView on Metal, display/XID on
+X11 and display/surface on Wayland. Existing events, queues, clocks and surface
+policy are retained. This does not itself fix audio after minimizing.
+Objective-C and Apple flags stay on macOS; Linux uses original Vulkan.
+Command digests reuse SHA-256 from LZMA already linked to GS, preserving the
+domain and byte order without another dependency.
+
+Vulkan has distinct snapshot families: 18/19 on x86_64 and 20/21 on ARM64,
+respectively PS2 Web/original mixer. Other ISA/mixer states are refused;
+Metal policy and its legacy readers remain unchanged. The inner GS5 envelope
+and outer machine format are separately versioned.
+
+On Linux, the driver copies pinned Shaderc into `libraries/` beside the
+executable and uses only `$ORIGIN/libraries` as its own RUNPATH. System
+libraries, loader and ICD remain declared environment prerequisites.
+This does not qualify clean installation or complete packaging.
+[Evidence and limits](../evidence/native-aot-host.json).

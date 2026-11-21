@@ -1,22 +1,26 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
-#include <CommonCrypto/CommonDigest.h>
+#include "Sha256.h"
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
 #include <limits>
 
-// Opt-in macOS diagnostics: hash ordered GS inputs without retaining packets.
+// Opt-in diagnostics: hash ordered GS inputs without retaining packets.
 // Disabled in normal execution; does not change GS data or guest clocks.
 class CommandDigest final {
     struct Hash {
-        CC_SHA256_CTX state{};
-        Hash() { CC_SHA256_Init(&state); }
+        CSha256 state{};
+        Hash() {
+            static const bool prepared = [] { Sha256Prepare(); return true; }();
+            (void)prepared;
+            Sha256_Init(&state);
+        }
         void bytes(const void* data, size_t count) {
             auto* p = static_cast<const unsigned char*>(data);
             while (count) {
-                const size_t n = std::min(count, size_t(std::numeric_limits<CC_LONG>::max()));
-                CC_SHA256_Update(&state, p, CC_LONG(n)); p += n; count -= n;
+                const size_t n = std::min(count, size_t(std::numeric_limits<std::uint32_t>::max()));
+                Sha256_Update(&state, p, n); p += n; count -= n;
             }
         }
         void word(std::uint64_t value) {
@@ -25,8 +29,8 @@ class CommandDigest final {
             bytes(data, sizeof(data));
         }
         void hex(char (&out)[65]) const {
-            auto copy = state; unsigned char digest[CC_SHA256_DIGEST_LENGTH];
-            CC_SHA256_Final(digest, &copy);
+            auto copy = state; unsigned char digest[SHA256_DIGEST_SIZE];
+            Sha256_Final(&copy, digest);
             static constexpr char digits[] = "0123456789abcdef";
             for (unsigned i = 0; i < sizeof(digest); ++i) { out[2*i] = digits[digest[i] >> 4]; out[2*i+1] = digits[digest[i] & 15]; }
             out[64] = 0;

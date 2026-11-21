@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "RuntimeBridge.h"
 #include "../AotSession.h"
+#include "../NativeDevice.h"
+#include "ps2/system.hpp"
 #include "CommandDigest.h"
-#ifndef PS2_RELOADED_GS_METAL
+#ifndef PS2_RELOADED_GS_NATIVE
 #include "HostGPU.h"
 #include "../GSDeviceWGPU.h"
 #endif
@@ -21,7 +23,7 @@ namespace ps2::gs::native_backend {
 namespace {
 struct Runtime {
     ImGuiContext* ui = nullptr;
-#ifndef PS2_RELOADED_GS_METAL
+#ifndef PS2_RELOADED_GS_NATIVE
     std::unique_ptr<gswgpu::host::Device> gpu;
     std::unique_ptr<gswgpu::Context> context;
     std::unique_ptr<gswgpu::host::Surface> surface;
@@ -36,24 +38,24 @@ struct Runtime {
         // Same owner/lifetime contract as AotSession. The window adapter drains
         // and closes on the renderer before SDL/AppKit teardown.
         if (session) { session->close(); session.reset(); }
-#ifndef PS2_RELOADED_GS_METAL
+#ifndef PS2_RELOADED_GS_NATIVE
         if (context) context->presentation = nullptr;
         surface.reset();
 #endif
         if (ui) { ImGui::EndFrame(); ImGui::DestroyContext(ui); }
         release_gs_host_memory();
-#ifndef PS2_RELOADED_GS_METAL
+#ifndef PS2_RELOADED_GS_NATIVE
         context.reset(); gpu.reset();
 #endif
     }
-#ifndef PS2_RELOADED_GS_METAL
+#ifndef PS2_RELOADED_GS_NATIVE
     GSDeviceWGPU& device() { return *static_cast<GSDeviceWGPU*>(g_gs_device.get()); }
 #else
     void update_surface() {
         const bool available = attached && !stopping && ps2::host::presentation_available();
         if (available == surface_active) return;
         if (available) {
-            if (!g_gs_device->UpdateWindow()) throw std::runtime_error("GS/Metal window update failed");
+            if (!g_gs_device->UpdateWindow()) throw std::runtime_error("Native GS window update failed");
         } else {
             // A detached original surface cannot enter nextDrawable. GS and
             // PCM production continue. The main thread keeps pumping events
@@ -81,7 +83,7 @@ Runtime& get() {
 }
 void count(Runtime& r) { primitive_total.store(r.session->statistics().primitives, std::memory_order_relaxed); }
 void check(const Runtime& r) {
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     if (host_errors) throw std::runtime_error("GS host reported an error");
 #else
     if (host_errors || (r.surface && r.surface->errors)) throw std::runtime_error("GS host reported an error");
@@ -97,11 +99,11 @@ void init() {
     created->ui = ImGui::CreateContext(); auto& io = ImGui::GetIO(); io.IniFilename = nullptr;
     io.DisplaySize = ImVec2(640, 480); io.DeltaTime = 1.f / 60;
     io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures; io.Fonts->AddFontDefault(); ImGui::NewFrame();
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     const char* resources = std::getenv("PS2_GS_RESOURCES");
     if (resources && !*resources) throw std::invalid_argument("GS resource directory is empty");
-    EmuFolders::Resources = resources ? resources : PS2_RELOADED_GS_METAL_RESOURCES;
-    created->session = std::make_unique<gswgpu::AotSession>(nullptr, RenderAPI::Metal, scale);
+    EmuFolders::Resources = resources ? resources : PS2_RELOADED_GS_NATIVE_RESOURCES;
+    created->session = std::make_unique<gswgpu::AotSession>(nullptr, gswgpu::native_api, scale);
 #else
     created->gpu = std::make_unique<gswgpu::host::Device>();
     created->context = std::make_unique<gswgpu::Context>(created->gpu->instance, created->gpu->adapter, created->gpu->device);
@@ -137,7 +139,7 @@ void read_fifo(std::uint8_t* data, std::uint32_t qwords) {
 }
 void frame(const Registers& regs) {
     auto& r = get(); if (regs.frame == r.last_frame) return;
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     r.update_surface();
 #endif
     if (r.trace) r.trace->frame(regs);
@@ -148,8 +150,10 @@ bool display(std::vector<std::uint32_t>& pixels, std::uint32_t& width, std::uint
 }
 void state(ps2::state::Stream& stream) {
     auto& r = get();
-#ifdef PS2_RELOADED_GS_METAL
+#if defined(PS2_RELOADED_GS_METAL)
     stream.tag("GSMETAL1");
+#elif defined(PS2_RELOADED_GS_VULKAN)
+    stream.tag("GSVULK1");
 #else
     stream.tag("GSWGPU1");
 #endif
@@ -167,9 +171,9 @@ void stats() {
     if (!runtime) return;
     auto& r = get(); sample_gpu_time(); count(r); const auto s = r.session->statistics();
     if (r.trace) r.trace->report();
-#ifdef PS2_RELOADED_GS_METAL
-    std::fprintf(stderr, "[GS/metal] frames=%llu qwords=%llu primitives=%llu host_errors=%u\n",
-        (unsigned long long)s.frames, (unsigned long long)s.qwords,
+#ifdef PS2_RELOADED_GS_NATIVE
+    std::fprintf(stderr, "[GS/%s] frames=%llu qwords=%llu primitives=%llu host_errors=%u\n",
+        backend_name(), (unsigned long long)s.frames, (unsigned long long)s.qwords,
         (unsigned long long)s.primitives, host_errors);
 #else
     std::fprintf(stderr, "[GS/wgpu] frames=%llu qwords=%llu primitives=%llu draws=%llu copies=%llu pipelines=%llu host_errors=%u\n",
@@ -192,13 +196,18 @@ void shutdown() {
     wait(); stats(); runtime.reset(); gpu_timing.store(false, std::memory_order_relaxed);
     std::fputs("[host-lifecycle] GS and surface destroyed on owner\n", stderr);
 }
-bool attach_window(void* layer, std::uint32_t width, std::uint32_t height) {
+bool attach_window(int kind, void* display, std::uint64_t window, void* layer, std::uint32_t width, std::uint32_t height) {
     auto& r = get();
-#ifdef PS2_RELOADED_GS_METAL
-    if (r.attached || !layer || !width || !height) throw std::logic_error("Invalid GS/Metal window attachment");
-    set_gs_window(layer, width, height, 1.f); // Native Metal receives NSView.
+#ifdef PS2_RELOADED_GS_NATIVE
+    if (r.attached || !width || !height) throw std::logic_error("Invalid native GS window attachment");
+    ps2::WindowTarget target;
+    target.kind = static_cast<ps2::WindowTarget::Kind>(kind);
+    target.display = display; target.window = window; target.surface = layer;
+    target.width = width; target.height = height;
+    if (!set_gs_window(target)) throw std::invalid_argument("Unsupported native GS window target");
     r.attached = true; r.update_surface(); return true;
 #else
+    if (kind != int(ps2::WindowTarget::Metal)) return false;
     if (r.surface) throw std::logic_error("GS window already attached");
     auto surface = std::make_unique<gswgpu::host::Surface>(*r.gpu, layer, width, height);
     set_gs_window(layer, width, height, 1.f); r.context->presentation = surface.get(); r.surface = std::move(surface);
@@ -207,7 +216,7 @@ bool attach_window(void* layer, std::uint32_t width, std::uint32_t height) {
 #endif
 }
 void resize_window(std::uint32_t width, std::uint32_t height) {
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     auto& r = get(); resize_gs_window(width, height);
     r.update_surface(); g_gs_device->ResizeWindow(width, height, 1.f);
 #else
@@ -215,15 +224,17 @@ void resize_window(std::uint32_t width, std::uint32_t height) {
 #endif
 }
 void stop_presentation() {
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     auto& r = get(); r.stopping = true; r.update_surface();
 #else
     auto& r = get(); if (r.surface) r.surface->stop();
 #endif
 }
 const char* backend_name() {
-#ifdef PS2_RELOADED_GS_METAL
+#if defined(PS2_RELOADED_GS_METAL)
     return "metal";
+#elif defined(PS2_RELOADED_GS_VULKAN)
+    return "vulkan";
 #else
     return "wgpu";
 #endif

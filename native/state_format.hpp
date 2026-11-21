@@ -11,6 +11,20 @@ inline constexpr std::uint32_t kCurrentFormat = 17, kPreviousFormat = 13;
 #else
 inline constexpr std::uint32_t kCurrentFormat = 16, kPreviousFormat = 12;
 #endif
+#elif defined(PS2_RELOADED_GS_VULKAN)
+#if defined(__x86_64__)
+inline constexpr std::uint32_t kVulkanBaseFormat = 18;
+#elif defined(__aarch64__)
+inline constexpr std::uint32_t kVulkanBaseFormat = 20;
+#else
+#error "unsupported Vulkan snapshot ABI"
+#endif
+#if defined(PS2_RELOADED_SPU2_PCSX2)
+inline constexpr std::uint32_t kCurrentFormat = kVulkanBaseFormat + 1;
+#else
+inline constexpr std::uint32_t kCurrentFormat = kVulkanBaseFormat;
+#endif
+inline constexpr std::uint32_t kPreviousFormat = kCurrentFormat;
 #else
 #if defined(PS2_RELOADED_SPU2_PCSX2)
 #error "unsupported SPU2/state combination"
@@ -28,7 +42,7 @@ inline constexpr bool accepts_format(std::uint32_t version) {
     if (version == kCurrentFormat) return true;
 #if defined(PS2_RELOADED_GS_HW)
     if (version == kPreviousFormat) return true;
-#if !defined(PS2_RELOADED_GS_METAL)
+#if !defined(PS2_RELOADED_GS_METAL) && !defined(PS2_RELOADED_GS_VULKAN)
     if (version == 10) return true;
 #endif
     return false;

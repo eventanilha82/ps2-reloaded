@@ -5,7 +5,12 @@
 #include "GS/GSCapture.h"
 #include "GS/GSExtra.h"
 #include "GS/Renderers/Common/GSRenderer.h"
+#ifdef __APPLE__
 #include "GS/Renderers/Metal/GSMetalCPPAccessible.h"
+#endif
+#include "common/StringUtil.h"
+#include "ps2/system.hpp"
+#include <cstdarg>
 #include "Host.h"
 #include "ImGui/FullscreenUI.h"
 #include "ImGui/ImGuiManager.h"
@@ -32,6 +37,23 @@ static WindowInfo gs_window=[] {WindowInfo wi;wi.type=WindowInfo::Type::Surfacel
 void set_gs_window(void* view,unsigned width,unsigned height,float scale) {
     gs_window.type=WindowInfo::Type::MacOS;gs_window.window_handle=view;
     gs_window.surface_width=width;gs_window.surface_height=height;gs_window.surface_scale=scale;
+}
+bool set_gs_window(const ps2::WindowTarget& target) {
+    WindowInfo wi;
+    wi.surface_width = target.width; wi.surface_height = target.height; wi.surface_scale = 1.f;
+#if defined(PS2_RELOADED_GS_VULKAN)
+    wi.display_connection = target.display;
+    if (target.kind == ps2::WindowTarget::X11 && target.display && target.window) {
+        wi.type = WindowInfo::Type::X11;
+        wi.window_handle = reinterpret_cast<void*>(static_cast<std::uintptr_t>(target.window));
+    } else if (target.kind == ps2::WindowTarget::Wayland && target.display && target.surface) {
+        wi.type = WindowInfo::Type::Wayland; wi.window_handle = target.surface;
+    } else return false;
+#else
+    if (target.kind != ps2::WindowTarget::Metal || !target.surface) return false;
+    wi.type = WindowInfo::Type::MacOS; wi.window_handle = target.surface;
+#endif
+    gs_window = wi; return true;
 }
 void resize_gs_window(unsigned width,unsigned height) {
     gs_window.surface_width=width;gs_window.surface_height=height;
@@ -118,4 +140,20 @@ void SetGSSWThread(u32, Threading::ThreadHandle) { unsupported("threaded softwar
 }
 namespace VMManager::Internal {
 const std::vector<u32>& GetSoftwareRendererProcessorList() { unsupported("threaded software renderer affinity"); }
+}
+
+// Host diagnostics required by the original Vulkan device.
+namespace Host {
+std::string TranslateToString(std::string_view, std::string_view message) { return std::string(message); }
+void ReportFormattedErrorAsync(std::string_view title, const char* format, ...) {
+    std::va_list arguments; va_start(arguments, format);
+    const auto message = StringUtil::StdStringFromFormatV(format, arguments);
+    va_end(arguments); ReportErrorAsync(title, message);
+}
+}
+namespace ImGuiManager {
+void WindowResized() {
+    const auto& wi = g_gs_device->GetWindowInfo();
+    ImGui::GetIO().DisplaySize = ImVec2(float(wi.surface_width), float(wi.surface_height));
+}
 }

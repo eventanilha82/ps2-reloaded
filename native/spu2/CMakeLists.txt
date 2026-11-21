@@ -48,7 +48,11 @@ foreach(target ps2_reloaded_spu2_routing_checks ps2_reloaded_spu2_state_checks
         "${PS2_RELOADED_WEB_STAGE}/runtime/src" "${CMAKE_CURRENT_SOURCE_DIR}/tests"
         "${CMAKE_CURRENT_SOURCE_DIR}/../../tests")
     target_link_libraries(${target} PRIVATE ps2_reloaded_spu2_bridge)
-    target_link_options(${target} PRIVATE -Wl,-dead_strip)
+    if(APPLE)
+        target_link_options(${target} PRIVATE -Wl,-dead_strip)
+    else()
+        target_link_options(${target} PRIVATE -Wl,--gc-sections)
+    endif()
 endforeach()
 foreach(target ps2_reloaded_spu2_component ps2_reloaded_spu2_bridge
                ps2_reloaded_spu2_routing_checks ps2_reloaded_spu2_state_checks

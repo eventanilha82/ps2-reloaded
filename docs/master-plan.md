@@ -300,6 +300,12 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
+- [x] Compartilhar o driver nativo CMake Metal/Vulkan, com AOT gerado ou
+  importado. Programa próprio Linux ARM64 exerce GIF/FIFO e retomada GS5
+  com estado inteiro igual; conserva os contratos Mac e separa famílias
+  por ISA/mixer. Pipeline Rust Linux, x86_64 completo, jogos e distribuição
+  mantêm aceite separado. [C72](evidence/native-aot-host.json).
+
 - [x] Compilar pelo Rust e executar o GS/Vulkan original isolado na CI Linux
   x86_64: 64 checks próprios de desenho/FIFO, planos e estado em 1×/2×.
   Vulkan por software; host EE/VU AOT, jogos e GPU física mantêm aceite

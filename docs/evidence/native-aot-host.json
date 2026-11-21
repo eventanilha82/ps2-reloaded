@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "date": "2026-11-21",
+  "scope": "C72: shared original-GS/AOT host source portability. Manual Linux ARM64 own-AOT execution and actual Rust-built Mac game regressions. No full Linux Rust game builder or milestone closure.",
+  "status": {
+    "public_native_host_source": "PASS",
+    "Linux_ARM64_own_generated_and_imported_AOT": "PASS",
+    "Mac_Rust_builds_and_short_GoW_2x_regressions": "PASS",
+    "normal_Rust_Python_checks": "PASS",
+    "public_Linux_Rust_game_builder_implemented": false,
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  },
+  "implementation": {
+    "parent_commit": "d95242b8e916d35e0b8785967a680646c2c4535d",
+    "source_sha256": {
+      "native/gs_wgpu/runtime/CMakeLists.txt": "dc1e64acb5104f5370c0b476e7173bcc02fc23f9a6a64663218a2578623a7c64",
+      "native/gs_wgpu/runtime/RuntimeBridge.cpp": "ae2c5e417135a4320c0170e5aa9b836f652569877741086743f47fcba33cb032",
+      "native/gs_wgpu/runtime/RuntimeBridge.h": "d320075458b7a9911571798168a743bc4da33d1ad79d8420f3296d06a34aaace",
+      "native/gs_wgpu/runtime/Services.cpp": "7b82e1eb612f52c1e81930c064e91a5960759eebcef3daebe06946805500404d",
+      "native/gs_wgpu/runtime/Services.h": "8b59e382273546d8901b4291d0a61de8df8ff371bae6c19e0fc62590f24eeb85",
+      "native/gs_wgpu/runtime/main.cpp": "2cdc8b7c7a8a698598c79852da7e7c7ae1a33b013261ad31969ddc8ab18452b0",
+      "native/spu2/CMakeLists.txt": "558f5693f9264325d69b6dd628e0fbb70383607f96fdaa602aeff0c2282cb57e",
+      "native/state_format.hpp": "10820765d55461fc151ba7a1d6b5dbcf816ed3b970dabb16e9e7bb291c34dac7",
+      "native/gs_wgpu/runtime/CommandDigest.h": "54ac91dda576217e858c82b32548a6d56605a73f0ffec3cd8cb46008629710a6",
+      "patches/ps2-web-recomp-gs-hardware.toml": "fd4c6d4670e9fd67b6e9f3d9328916864f880d29226f4a901bf4f452f23ce29b"
+    },
+    "AOT_modes": {
+      "imported": "Verified immutable archive -> ps2run_gs",
+      "generated": "Existing translator sources, CONFIGURE_DEPENDS -> libps2game.a and ps2run"
+    },
+    "window_descriptor": "Existing SDL/PS2 WindowTarget forwarded intact: Metal NSView, X11 display/XID, Wayland display/surface. Event, surface and audio policies unchanged.",
+    "command_digest": "Pinned original LZMA SHA-256 already linked to GS; original domain, order, byte encoding and nondestructive reporting retained.",
+    "machine_snapshot_families": {
+      "Vulkan_x86_64": {
+        "web-recomp": 18,
+        "pcsx2": 19
+      },
+      "Vulkan_ARM64": {
+        "web-recomp": 20,
+        "pcsx2": 21
+      }
+    },
+    "Metal_and_normal_legacy_readers_unchanged": true,
+    "Linux_own_RUNPATH": "$ORIGIN/libraries",
+    "Linux_bundled_shaderc": "libraries/libshaderc_shared.so.1",
+    "full_Rust_Linux_builder_guard_changed": false,
+    "AOT_headers_or_guest_logic_changed": false,
+    "default_backends_or_selected_daily_artifacts_changed": false
+  },
+  "Linux_own_host": {
+    "OS_ISA": "Debian12 ARM64 in existing owned container/VM",
+    "GPU": "Original GSDeviceVK, explicit software Lavapipe ICD",
+    "scope": "Own MIPS program translated before this batch; source-built generated mode and imported archive. Not ISO->Rust->AOT proof.",
+    "CMake_modes_built": 2,
+    "invalid_configurations_rejected": 3,
+    "guest_work": "18 GIF qwords, one triangle, four literal VIF1 FIFO pixels 0x80553311",
+    "current_machine_family": 21,
+    "GS_envelope": 5,
+    "state_bytes": 42093549,
+    "whole_resumed_state_equal": true,
+    "imported_vs_generated_whole_state_equal": true,
+    "equal_post_load_images": 3,
+    "foreign_header_controls": 6,
+    "current_truncated_header_control": 1,
+    "header_controls_limit": "12-byte headers, rejected before machine payload; not cross-ISA whole-state portability.",
+    "owned_VM_and_container_stopped": true
+  },
+  "contract_controls": {
+    "actual_CPP_policies": 6,
+    "candidate_versions_per_policy": 32,
+    "policy_decisions": 192,
+    "portable_digest_reports_equal_to_prior_CommonCrypto": 3
+  },
+  "Mac_games": {
+    "titles": [
+      "GoW I",
+      "GoW II"
+    ],
+    "scale": 2,
+    "actual_executions": 12,
+    "input_frame": 3000,
+    "checkpoint_frame": 3005,
+    "final_saved_frame": 3030,
+    "halt_frame": 3031,
+    "whole_GS5_resumed_equals_continuous": true,
+    "sampled_frames": [
+      3015,
+      3030
+    ],
+    "images_same_stage_PCM_WAV_and_cycles_equal": true,
+    "unchanged_AOT_headers_per_game": 13,
+    "protected_inputs_preserved": 502,
+    "raw_state_WAV_files_created": 0,
+    "new_retained_study_bytes_before_result": 101287918,
+    "physical_audio": false,
+    "window": false,
+    "sustained_FPS_or_campaign_acceptance": false
+  },
+  "normal_checks": {
+    "Rust_tests": 39,
+    "Python_tests": 92,
+    "fmt_clippy_build": "PASS"
+  },
+  "receipts": [
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/public-host-linux-build-01/result.json",
+      "sha256": "953d05f95677e1ff41ed06d50218bae593050eef722c5a5b1a24ab489341217c",
+      "bytes": 9878
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/public-host-linux-state-01/result.json",
+      "sha256": "99f21d8d27ddb37f22b13ed1c1360402d8a27407a423c4377e8ccd1f194d40ab",
+      "bytes": 9522
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/public-host-contracts-01/result.json",
+      "sha256": "1a6a4e960d68d08294ad92507c6bbf9967438adce61d7252c59eda6dbb6dc4f7",
+      "bytes": 6384
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/public-host-mac-build-01/result.json",
+      "sha256": "5c040859ac6279a5bb26f71d6af6869ed7bbf405ce567f4eb8daa28ed45906ed",
+      "bytes": 81714
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/public-host-mac-replay-01/result.json",
+      "sha256": "8b9c7822e4bd6cf0e2bec093e5dcb16d0c4d5ce2ee233512473505a1f0f547d2",
+      "bytes": 19630
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/public-host-checks-01/result.json",
+      "sha256": "f67871a16e3d5f9f7438efedac6bfe9a851afc7e5ee247aae10fd4e6c05d2d6d",
+      "bytes": 945
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/environment-stop-03/result.json",
+      "sha256": "8cf58543db6ed203fcee5c63d320102171dca33632a3331eda26801d3f4fb0c9",
+      "bytes": 1610
+    }
+  ],
+  "limits": [
+    "Linux full Rust ISO/discovery/registration/run pipeline remains unimplemented and refused in CLI.",
+    "Linux x86_64 full host, games, hardware GPU and portable clean-machine package remain unqualified; existing x86_64 CI covers the isolated GS component only.",
+    "X11/Wayland descriptors compile; visible window/input/audio behavior has not been accepted.",
+    "No physical PCM/listening or minimize/restore acceptance; Mac audio failure and Dock visual check stay open.",
+    "Existing Vulkan 18MiB inner envelope cap and accepted exact-halt save request defect remain open.",
+    "No broader independent PS2 semantics, AA1/interlace fidelity, sustained2x/4x/4K FPS, campaigns, Windows or Apple notarization acceptance."
+  ]
+}

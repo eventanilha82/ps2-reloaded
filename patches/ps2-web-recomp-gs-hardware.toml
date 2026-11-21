@@ -103,7 +103,7 @@ std::uint32_t read(std::uint32_t a) {
 [[files]]
 path = "runtime/src/gs/gs.cpp"
 before_sha256 = "f9f0ea92f58bc9ed6a299cfc664b2d8e51172790d9e8a93cc9bc5ecd75c7a43b"
-after_sha256 = "cbdca06e00b2ad3a25627f32b1c953aa9e98293c5ad48e8f25ef2da52ba10c9d"
+after_sha256 = "f56b110aa36b55cd62ec6b3c63682ae3bd0d0112446d4a693bb2e8a47d0581d5"
 [[files.edits]]
 before = '''
     }
@@ -394,7 +394,7 @@ bool interlaced_odd_field() { return g_odd_field; }
 
 bool attach_window(int kind, void *display, std::uint64_t window, void *surface, const char *selector, std::uint32_t width, std::uint32_t height) {
 #ifdef PS2_RELOADED_GS_HW
-    return kind==int(ps2::WindowTarget::Metal) && native_backend::attach_window(surface,width,height);
+    return native_backend::attach_window(kind,display,window,surface,width,height);
 #endif
 #ifdef PS2_GPU
     if (gpu::mode() != gpu::Mode::primary) return false;

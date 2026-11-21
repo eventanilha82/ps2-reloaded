@@ -297,6 +297,12 @@ stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
 
+- [x] Share the Metal/Vulkan native CMake driver with generated or imported
+  AOT. Own Linux ARM64 code exercises GIF/FIFO and GS5 continuation with
+  whole-state equality; Mac contracts and ISA/mixer families stay separate.
+  The Linux Rust pipeline, complete x86_64 host, games and distribution
+  retain separate acceptance. [C72](../evidence/native-aot-host.json).
+
 - [x] Build through Rust and execute the isolated original GS/Vulkan in Linux
   x86_64 CI: 64 own drawing/FIFO, plane and state checks at 1×/2×.
   Software Vulkan; the EE/VU AOT host, games and physical GPU retain separate

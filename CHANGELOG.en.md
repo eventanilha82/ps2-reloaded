@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Native AOT host (C72):** shared Metal/Vulkan CMake driver with imported
+  archives or sources from the existing recompiler. Retains the SDL/audio
+  host, separates Vulkan states by ISA/mixer and uses SHA-256 from an
+  existing dependency. The Linux Rust game pipeline remains pending.
+
 - **GS5 snapshots (C71):** Metal/Vulkan preserve previous-VSync counters,
   retaining original idle-frame detection and cache age after load. Legacy
   readers keep their missing-history limits; AOT headers and cards retain

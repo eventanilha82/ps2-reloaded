@@ -7,6 +7,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
 |---|---|
+| Native AOT host C72 | Shared Metal/Vulkan driver: imported archive or generated sources, existing SDL host and platform dependencies. Own Linux ARM64 program retains whole state after load; the Linux Rust pipeline and games remain pending. [Scope](../evidence/native-aot-host.json) |
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | EE MIN/MAX C67 | Logical ordering without input flush: 72 published lines, 432 AOT contexts and whole mailbox. Baseline: 18→0 result mismatches; flags/VU retain the previous contract. Fresh GoW AOT/GS in isolated profiles; 2× restores retain saved state, cycles, four sampled images and PCM digests. [Scope](../evidence/fpu-minmax.json) |
 | EE thread state C68 | Explicit 756-byte fields and legacy reading; 10,784 own controls. In both GoWs at 2×, resumed new/old states match the entire continuous final state, cycles, sampled images and PCM. Whole-state portability and global acceptance remain open. [Scope](../evidence/kernel-thread-fields.json) |

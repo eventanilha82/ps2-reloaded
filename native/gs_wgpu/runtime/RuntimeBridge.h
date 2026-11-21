@@ -15,8 +15,8 @@ void init();
 void shutdown();
 void release_owner();
 void claim_owner();
-// Native Metal takes NSView; the experimental wgpu build takes CAMetalLayer.
-bool attach_window(void* native_surface, std::uint32_t width, std::uint32_t height);
+// Transport the existing SDL/PS2 window descriptor; GS owns the native surface.
+bool attach_window(int kind, void* display, std::uint64_t window, void* native_surface, std::uint32_t width, std::uint32_t height);
 const char* backend_name();
 void resize_window(std::uint32_t width, std::uint32_t height);
 void stop_presentation();

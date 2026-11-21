@@ -7,6 +7,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
 |---|---|
+| Host AOT nativo C72 | Driver compartilhado Metal/Vulkan: archive importado ou gerados, host SDL existente e dependências por plataforma. Programa próprio em Linux ARM64 conserva o estado inteiro após load; pipeline Rust Linux e jogos continuam pendentes. [Escopo](evidence/native-aot-host.json) |
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | MIN/MAX EE C67 | Ordenação lógica sem flush de entrada: 72 linhas publicadas, 432 contextos AOT e mailbox integral. Base: 18→0 divergências de resultado; flags/VU preservam o contrato anterior. AOT/GS novos dos GoWs em perfis isolados; retomadas 2× conservam estado salvo, ciclos, quatro imagens amostradas e hashes PCM. [Escopo](evidence/fpu-minmax.json) |
 | Estado de threads EE C68 | Campos explícitos de 756 bytes e leitura legada; 10.784 controles próprios. Nos dois GoWs em 2×, estado novo/antigo retomado coincide com estado final contínuo inteiro, ciclos, imagens amostradas e PCM. Portabilidade integral e aceite global abertos. [Escopo](evidence/kernel-thread-fields.json) |

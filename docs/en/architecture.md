@@ -124,8 +124,11 @@ and the PS2 Web window/audio host. The default remains PS2 Web Recomp → wgpu
 → Metal; the hardware GS has a reproducible opt-in CLI flow.
 Rust selects the backend by target OS;
 Linux has an isolated original GS/Vulkan component builder, without game CPU
-or window. The complete Linux AOT host and Direct3D 12/Windows builder remain pending. The
-experimental Metal build stages three pinned original GPU libraries from
+or window. The shared host CMake driver also builds and runs own AOT on Linux
+ARM64 through the existing EE/VU runtime and SDL host. The complete Linux Rust
+game pipeline and Direct3D 12/Windows builder remain pending.
+[Host contract](development.md#shared-native-aot-host).
+The experimental Metal build stages three pinned original GPU libraries from
 the installed PCSX2. Adoption requires both games, audio and window transitions.
 
 | Retained component | Retirement condition |
