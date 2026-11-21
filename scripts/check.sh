@@ -7,7 +7,10 @@ if [ $# -gt 1 ] || { [ $# -eq 1 ] && [ "$1" != --native ]; }; then
   exit 2
 fi
 scripts/cargo.sh fmt --all --check
-scripts/cargo.sh test --workspace --locked
+scripts/cargo.sh test --workspace --exclude runtime-bridge --locked
+# Process-spawning cases must not inherit another case's advisory file lock.
+# Keep all explicit contention/timeout scenarios; isolate only this test binary.
+scripts/cargo.sh test -p runtime-bridge --locked -- --test-threads=1
 scripts/cargo.sh clippy --workspace --all-targets --locked -- -D warnings
 scripts/cargo.sh build --locked -p ps2-reloaded
 python3 -m unittest discover -s tests -p 'test_*.py' -v
