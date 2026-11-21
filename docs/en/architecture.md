@@ -123,7 +123,8 @@ The priority is stabilizing PCSX2 GS/Metal on macOS, preserving EE/VU AOT
 and the PS2 Web window/audio host. The default remains PS2 Web Recomp → wgpu
 → Metal; the hardware GS has a reproducible opt-in CLI flow.
 Rust selects the backend by target OS;
-Vulkan/Linux and Direct3D 12/Windows builders are not implemented yet. The
+Linux has an isolated original GS/Vulkan component builder, without game CPU
+or window. The complete Linux AOT host and Direct3D 12/Windows builder remain pending. The
 experimental Metal build stages three pinned original GPU libraries from
 the installed PCSX2. Adoption requires both games, audio and window transitions.
 

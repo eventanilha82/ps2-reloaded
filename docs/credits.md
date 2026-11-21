@@ -111,3 +111,10 @@ obtidos pelo bootstrap conservam suas licenças. Outros binários e plataformas
 exigem inventário próprio.
 Os jogos e seus assets permanecem de seus respectivos titulares; não são
 incluídos neste repositório.
+
+O componente Linux GS/Vulkan reutiliza também o backend Vulkan original.
+A compilação GLSL→SPIR-V usa [Shaderc v2023.2](https://github.com/google/shaderc/tree/69aead488f9761c3bf478deda5999549ffec2c28),
+dos Shaderc Authors (Apache-2.0), com glslang (BSD) e SPIRV-Tools (Apache-2.0)
+instalados. A CAPI é compilada sem alteração; a escolha de fontes, ligação,
+verificação e codec de host são integrações nossas. Fontes/GLSL e bibliotecas
+participam do inventário do build. Isso não constitui um pacote Linux de jogo.

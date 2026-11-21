@@ -285,3 +285,64 @@ prefix = "/opt/homebrew/opt/brotli"
 "libbrotlicommon.1.dylib" = "1422180cea6ccf23875d18b0b043d49d43566c750af0b123c21c8eb97cf0c7c9"
 [gs_macos_runtime.packages."brotli".notices]
 "LICENSE" = "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+
+# Original Vulkan shaders and installed Debian 12 developer package profile.
+# Component development only; a game host and GPU acceptance remain separate.
+[gs_vulkan]
+source_commit = "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
+license = "GPL-3.0+"
+[gs_vulkan.files]
+"shaders/common/ffx_a.h" = "a77e8b8cb03eefc7259cce808fb0c7ed37a97c9d2424a7e6c263bae96871ea68"
+"shaders/common/ffx_cas.h" = "58e3eec49d30207287c9a6d692111bf5395f11a181bb40da5a81514f8c4c5a84"
+"shaders/common/fxaa.fx" = "c769d784c3cd47760ed7bf85b867cda545237d4d52feac7290a059d3ff5848fb"
+"shaders/vulkan/cas.glsl" = "ea3f65c6d1b18abe23b42a3d9ddf48d787df287feef6cfac52ca6109d8852d97"
+"shaders/vulkan/convert.glsl" = "51bd9b2c785cc4dccb79dada660178bcb757dc5474ca85a1eb06fd0c34e154dd"
+"shaders/vulkan/imgui.glsl" = "372e33cccb520a987983dd897c51c6b7e609f16badd67d056a95799a7f768566"
+"shaders/vulkan/interlace.glsl" = "af535e4b871b188957a7169ed883f6f8a209f0908e5b7aff17755605c8d07857"
+"shaders/vulkan/merge.glsl" = "3c0eb665db06c289841829a6aa4716e46ce5ae8e08005a82ad4f3020bd8406e7"
+"shaders/vulkan/present.glsl" = "94abba9d5f3fe9fc806190f93bf9728f64f7191694b4976226054e1d1f1daae1"
+"shaders/vulkan/shadeboost.glsl" = "31ab20c5617e0bdd3e1afaf9cac2212586f94433f176ca30810a1fecf3f338e8"
+"shaders/vulkan/tfx.glsl" = "2c1ee01e2badc7a37d593d749f1dd85482ca773fc3fc47e0dae497e2f7ef4e2b"
+
+[[linux_build_dependency]]
+name = "FREETYPE"
+pkg_config = "freetype2"
+version = "24.3.18"
+
+[[linux_build_dependency]]
+name = "PNG"
+pkg_config = "libpng"
+version = "1.6.39"
+
+[[linux_build_dependency]]
+name = "JPEG"
+pkg_config = "libjpeg"
+version = "2.1.5"
+
+[[linux_build_dependency]]
+name = "ZSTD"
+pkg_config = "libzstd"
+version = "1.5.4"
+
+[[linux_build_dependency]]
+name = "WEBP"
+pkg_config = "libwebp"
+version = "1.2.4"
+
+[[linux_build_dependency]]
+name = "SHADERC"
+pkg_config = "shaderc"
+version = "2023.2.1"
+
+[gs_vulkan.shaderc]
+version = "v2023.2"
+license = "Apache-2.0"
+source_dir = ".tools/gs-shaderc/v2023.2"
+commit = "69aead488f9761c3bf478deda5999549ffec2c28"
+source_url = "https://codeload.github.com/google/shaderc/tar.gz/69aead488f9761c3bf478deda5999549ffec2c28"
+archive_sha256 = "16df380f36efd5f9493b92c4732ee2f77b5916d10b25a9ef7b0d2772df592cdb"
+tree_sha256 = "b0b7e27e9cea54d5433f34130d0ec40a8b5460e388ac1c8ce872bf1162b38faa"
+api_sha256 = "24ce9d9792058f67a248532f99d8b406b5b704324f9ed004087a01a075b612d0"
+archive_bytes = 222576
+files = 214
+bytes = 1173421

@@ -1,7 +1,7 @@
 //! Opt-in build of the pinned GS source and component checks, without a game.
 use crate::{
-    ContextPaths, gs_backend::Backend, gs_metal, gs_source, gs_wgpu, native_arch, run_logged,
-    sha256,
+    ContextPaths, gs_backend::Backend, gs_metal, gs_source, gs_vulkan, gs_wgpu, native_arch,
+    run_logged, sha256,
 };
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance};
@@ -18,6 +18,7 @@ use std::{
 struct Pins {
     artifact: Vec<ArtifactPin>,
     build_dependency: Vec<Package>,
+    linux_build_dependency: Vec<Package>,
 }
 #[derive(Deserialize)]
 struct ArtifactPin {
@@ -99,17 +100,35 @@ pub fn build_for_backend(
     backend: Backend,
     cancel: &AtomicBool,
 ) -> Result<Build> {
-    backend.require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
-    let prepared = gs_source::prepare(ctx, archive, cancel)?;
-    let (resources, metal_files) = if backend == Backend::Metal {
-        gs_metal::prepare(ctx)?
+    backend.require_component_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    let shader_compiler = if backend == Backend::Vulkan {
+        Some(gs_vulkan::compiler_source(ctx, cancel)?)
     } else {
-        (
+        None
+    };
+    let prepared = gs_source::prepare(ctx, archive, cancel)?;
+    let (resources, metal_files, vulkan_files) = match backend {
+        Backend::Metal => {
+            let (path, files) = gs_metal::prepare(ctx)?;
+            (path, files, BTreeMap::new())
+        }
+        Backend::Vulkan => {
+            let (path, files) = gs_vulkan::prepare(ctx, &prepared.source)?;
+            (path, BTreeMap::new(), files)
+        }
+        Backend::Wgpu => (
             gs_wgpu::prepare_resources(ctx, &prepared.source)?,
             BTreeMap::new(),
-        )
+            BTreeMap::new(),
+        ),
+        Backend::Direct3d12 => unreachable!("Builder guard precedes resource selection"),
     };
     let pins: Pins = toml::from_str(include_str!("../../../third_party/pins.toml"))?;
+    let packages = if backend == Backend::Vulkan {
+        &pins.linux_build_dependency
+    } else {
+        &pins.build_dependency
+    };
     let expected = if backend == Backend::Wgpu {
         pins.artifact
             .iter()
@@ -143,6 +162,10 @@ pub fn build_for_backend(
         "PrimitiveState.cpp",
         "PrimitiveState.h",
         "MetalDevice.h",
+        "NativeDevice.h",
+        "VulkanDevice.h",
+        "VulkanDevice.cpp",
+        "tests/vulkan.cpp",
         "MetalDevice.mm",
         "GSDeviceWGPU.h",
         "GSDeviceWGPUDisplay.cpp",
@@ -239,13 +262,15 @@ pub fn build_for_backend(
     let identity = serde_json::to_vec(&(
         &prepared.source,
         &prepared.active_tree_sha256,
-        &pins.build_dependency,
+        packages,
         &expected,
         &helper_hash,
         backend,
         std::env::consts::OS,
         std::env::consts::ARCH,
         &metal_files,
+        &vulkan_files,
+        &shader_compiler,
     ))?;
     let input_revision = identify::hex(&identify::sha256(&serde_json::to_vec(&inputs)?));
     let revision = identify::hex(&identify::sha256(&identity));
@@ -309,7 +334,17 @@ pub fn build_for_backend(
     configure.arg(format!("-DPS2_RELOADED_GS_BACKEND={}", backend.name()));
     configure.arg(format!("-DPS2_RELOADED_GS_INPUT_REVISION={input_revision}"));
     configure.arg("-DPS2_RELOADED_GS_AOT_SESSION=ON");
-    for package in &pins.build_dependency {
+    if let Some(compiler) = &shader_compiler {
+        configure.arg(format!(
+            "-DPS2_RELOADED_SHADERC_SOURCE={}",
+            compiler.source.display()
+        ));
+        configure.arg(format!(
+            "-DPS2_RELOADED_SHADERC_API_SHA256={}",
+            compiler.api_sha256
+        ));
+    }
+    for package in packages {
         configure.arg(format!(
             "-DPS2_GS_{}_SPEC={}={}",
             package.name, package.pkg_config, package.version
@@ -330,8 +365,14 @@ pub fn build_for_backend(
         log.display()
     );
     gs_source::verify_prepared(&prepared.source, cancel)?;
+    if let Some(expected) = &shader_compiler {
+        ensure!(
+            gs_vulkan::compiler_source(ctx, cancel)? == *expected,
+            "Shaderc source changed during build"
+        );
+    }
     verify_inputs(ctx, &inputs)?;
-    for (name, hash) in &metal_files {
+    for (name, hash) in metal_files.iter().chain(vulkan_files.iter()) {
         ensure!(
             sha256(&resources.join(name))? == *hash,
             "Metal resource changed during build: {name}"
@@ -347,12 +388,14 @@ pub fn build_for_backend(
             "wgpu component changed during the build"
         );
     }
-    let checks = build.join(if backend == Backend::Metal {
+    let checks = build.join(if backend == Backend::Vulkan {
+        "adapter/ps2_reloaded_gs_vulkan_checks"
+    } else if backend == Backend::Metal {
         "adapter/ps2_reloaded_gs_native_checks"
     } else {
         "adapter/ps2_reloaded_gs_wgpu_checks"
     });
-    let aot_checks = if backend == Backend::Metal {
+    let aot_checks = if backend != Backend::Wgpu {
         checks.clone()
     } else {
         build.join("adapter/ps2_reloaded_gs_aot_checks")
@@ -379,15 +422,25 @@ pub fn build_for_backend(
         "adapter/libps2_reloaded_gs_aot.a",
         "fmt/libfmt.a",
         "cpuinfo/libcpuinfo.a",
-        "vixl/libvixl.a",
         "lzma/libpcsx2-lzma.a",
     ];
+    if std::env::consts::ARCH == "aarch64" {
+        archive_names.push("vixl/libvixl.a");
+    }
     if backend == Backend::Wgpu {
         archive_names.push("adapter/libps2_reloaded_gs_wgpu.a");
     }
     for name in archive_names {
         archives.insert(name, sha256(&build.join(name))?);
     }
+    let auxiliary_libraries = if backend == Backend::Vulkan {
+        BTreeMap::from([(
+            "libshaderc_shared.so.1",
+            sha256(&build.join("libshaderc_shared.so.1"))?,
+        )])
+    } else {
+        BTreeMap::new()
+    };
     let origin = directory.join("origin.json");
     gs_source::regular_or_absent(&origin)?;
     fsx::write_atomic(
@@ -395,8 +448,8 @@ pub fn build_for_backend(
         serde_json::to_vec_pretty(&serde_json::json!({
             "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":6,
         "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"inputs":inputs,"input_revision":input_revision,
-        "resource_directory":resources,"metal_resource_files":metal_files,
-            "developer_packages":pins.build_dependency,"linked_library_sha256":libraries,
+        "resource_directory":resources,"metal_resource_files":metal_files,"vulkan_resource_files":vulkan_files,"auxiliary_library_sha256":auxiliary_libraries,"shader_compiler_source":shader_compiler,
+            "developer_packages":packages,"linked_library_sha256":libraries,
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
             "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":metal_init_source_hash,"active_tree_sha256":prepared.active_tree_sha256,

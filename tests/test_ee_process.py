@@ -1,5 +1,6 @@
 """Cancellation must let the CLI reap children in separately owned groups."""
 import importlib.util
+import json
 import os
 from pathlib import Path
 import signal
@@ -64,6 +65,31 @@ time.sleep(30)
                         time.sleep(0.02)
                     else:
                         self.fail("Owned synthetic child was not cleaned up")
+
+    def test_timeout_kill_has_finite_reap_and_group_record(self):
+        with tempfile.TemporaryDirectory(prefix="ee-kill-", dir=ROOT / ".work") as name:
+            work = Path(name)
+            code = "import signal,time;signal.signal(signal.SIGINT,signal.SIG_IGN);signal.signal(signal.SIGTERM,signal.SIG_IGN);time.sleep(30)"
+            started = time.monotonic()
+            with self.assertRaises(subprocess.TimeoutExpired):
+                HARNESS.bounded([sys.executable, "-c", code], work,
+                                {"PATH": "/usr/bin:/bin"}, "kill", 1)
+            self.assertLess(time.monotonic() - started, 12)
+            record = json.loads((work / "kill-process.json").read_text())
+            self.assertTrue(record["reaped"] and record["group_absent"] and record["forced_kill"])
+            self.assertEqual(record["exit"], -signal.SIGKILL)
+            with self.assertRaises(ProcessLookupError):
+                os.killpg(record["pgid"], 0)
+
+    def test_normal_exit_records_reaped_group(self):
+        with tempfile.TemporaryDirectory(prefix="ee-normal-", dir=ROOT / ".work") as name:
+            work = Path(name)
+            output = HARNESS.bounded([sys.executable, "-c", "print('own process')"], work,
+                                     {"PATH": "/usr/bin:/bin"}, "normal", 5, cwd=work)
+            self.assertEqual(output, "own process\n")
+            record = json.loads((work / "normal-process.json").read_text())
+            self.assertTrue(record["reaped"] and record["group_absent"])
+            self.assertFalse(record["forced_kill"])
 
 
 if __name__ == "__main__":

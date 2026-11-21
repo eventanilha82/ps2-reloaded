@@ -84,3 +84,48 @@ jobs:
         env:
           REA_NO_FETCH: "1"
         run: third_party/rea-launcher-sdk/scripts/prepush-scan --all .
+
+  vulkan-component:
+    name: Native Vulkan component (Linux x86_64, Mesa software)
+    runs-on: ubuntu-24.04
+    container:
+      image: debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+    timeout-minutes: 25
+    steps:
+      - name: Component development dependencies (isolated CI container)
+        run: |
+          apt-get update
+          apt-get install --no-install-recommends -y ca-certificates curl git python3 clang cmake ninja-build pkg-config libfreetype6-dev libpng-dev libjpeg62-turbo-dev libzstd-dev libwebp-dev zlib1g-dev libshaderc-dev libvulkan1 mesa-vulkan-drivers libdbus-1-dev libx11-dev libxrandr-dev libxi-dev libwayland-dev
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Pinned SDK source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: akitaonrails/rea-launcher-sdk
+          ref: ff00ab96b04789c6b92a2a54c75ad58315da1f2c
+          path: third_party/rea-launcher-sdk
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable action revision
+        with:
+          toolchain: 1.99.1
+      - name: Verify original shader compiler source
+        run: python3 scripts/prepare_gs_vulkan.py --download
+      - name: Obtain pinned original GS source
+        run: |
+          python3 - <<'PYGS'
+          from pathlib import Path
+          import hashlib, tomllib, urllib.request
+          pin = tomllib.loads(Path('third_party/pins.toml').read_text())['reference']
+          pin = next(value for value in pin if value['name'] == 'pcsx2-gs-metal-proof')
+          request = urllib.request.Request(pin['source_url'], headers={'User-Agent': 'ps2-reloaded-native-ci'})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              data = response.read(32 * 1024 * 1024 + 1)
+          if len(data) > 32 * 1024 * 1024 or hashlib.sha256(data).hexdigest() != pin['source_sha256']:
+              raise SystemExit('Pinned GS archive mismatch')
+          output = Path('.work/ci-vulkan/pcsx2-source.tar.gz')
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_bytes(data)
+          PYGS
+      - name: Rust build and original Vulkan GS execution on own fixtures
+        run: python3 scripts/gs_vulkan_smoke.py --source-archive .work/ci-vulkan/pcsx2-source.tar.gz

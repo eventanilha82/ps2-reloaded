@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "TargetState.h"
-#include "MetalDevice.h"
+#include "NativeDevice.h"
 #include "GS/Renderers/HW/GSRendererHW.h"
 #include "GS/Renderers/HW/GSTextureCache.h"
 #include "GS/Renderers/Common/GSDevice.h"
@@ -157,7 +157,7 @@ State capture() {
     validate(state, false);
     for (std::size_t i = 0; i < targets.size(); ++i) {
         auto& v = targets[i]; auto& texture = *current[i]->m_texture;
-        if (v.type) v.pixels = metal::read_depth(texture);
+        if (v.type) v.pixels = native_device::read_depth(texture);
         else {
             auto download = g_gs_device->CreateDownloadTexture(v.physical_width, v.physical_height, texture.GetFormat());
             if (!download) throw std::runtime_error("GS target download allocation failed");
@@ -293,7 +293,7 @@ void restore(const State& state) {
             GSDirtyRect record; for (unsigned i = 0; i < 4; ++i) record.r.v[i] = d.rect[i];
             record.psm = d.psm; record.bw = d.bw; record.rgba._u32 = d.rgba; record.req_linear = d.linear != 0; t->m_dirty.push_back(record);
         }
-        if (v.type) metal::write_depth(*t->m_texture, v.pixels);
+        if (v.type) native_device::write_depth(*t->m_texture, v.pixels);
         else {
             if (!t->m_texture->Update(GSVector4i(0, 0, v.physical_width, v.physical_height), v.pixels.data(), v.physical_width * 4))
                 throw std::runtime_error("GS target restore upload failed");

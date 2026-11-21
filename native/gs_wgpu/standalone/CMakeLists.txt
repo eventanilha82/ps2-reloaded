@@ -1,8 +1,15 @@
-# Experimental macOS component build; no guest CPU or game is linked.
+# Original GS component build; no guest CPU or game is linked.
 cmake_minimum_required(VERSION 3.20...4.1)
-project(ps2_reloaded_gs_component LANGUAGES C CXX OBJCXX)
-if(NOT APPLE OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
-    message(FATAL_ERROR "This component build is currently validated only on macOS ARM64")
+project(ps2_reloaded_gs_component LANGUAGES C CXX)
+set(PS2_RELOADED_GS_BACKEND "wgpu" CACHE STRING "GS backend selected by Rust")
+if(APPLE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
+    enable_language(OBJCXX)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|x86_64|AMD64)$")
+    if(NOT PS2_RELOADED_GS_BACKEND STREQUAL "vulkan")
+        message(FATAL_ERROR "Linux component builds require the native Vulkan backend")
+    endif()
+else()
+    message(FATAL_ERROR "This GS component has no builder for the selected platform/ISA")
 endif()
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -41,7 +48,9 @@ set(CPUINFO_BUILD_MOCK_TESTS OFF CACHE BOOL "" FORCE)
 set(CPUINFO_BUILD_BENCHMARKS OFF CACHE BOOL "" FORCE)
 add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/fmt" fmt)
 add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/cpuinfo" cpuinfo)
-add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/vixl" vixl)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
+    add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/vixl" vixl)
+endif()
 add_subdirectory("${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/lzma" lzma)
 
 include(Sources.cmake)
@@ -89,11 +98,63 @@ target_compile_definitions(ps2_reloaded_gs_core PUBLIC __POSIX__)
 target_compile_options(ps2_reloaded_gs_core PRIVATE -fno-strict-aliasing -ffp-contract=off
     -Wno-deprecated-declarations -Wno-unknown-warning-option "$<$<COMPILE_LANGUAGE:OBJCXX>:-fno-objc-arc>")
 target_precompile_headers(ps2_reloaded_gs_core PRIVATE "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/PrecompiledHeader.h")
-target_link_libraries(ps2_reloaded_gs_core PUBLIC fmt::fmt cpuinfo vixl pcsx2-lzma
-    PkgConfig::FREETYPE PkgConfig::PNG PkgConfig::JPEG PkgConfig::ZSTD PkgConfig::WEBP ZLIB::ZLIB
-    "-framework AppKit" "-framework Metal" "-framework QuartzCore" "-framework IOKit")
-set_source_files_properties("${PS2_RELOADED_PCSX2_SOURCE}/common/CocoaTools.mm"
-    PROPERTIES SKIP_PRECOMPILE_HEADERS ON COMPILE_OPTIONS "-fobjc-arc")
+target_link_libraries(ps2_reloaded_gs_core PUBLIC fmt::fmt cpuinfo pcsx2-lzma
+    PkgConfig::FREETYPE PkgConfig::PNG PkgConfig::JPEG PkgConfig::ZSTD PkgConfig::WEBP ZLIB::ZLIB)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
+    target_link_libraries(ps2_reloaded_gs_core PUBLIC vixl)
+else()
+    target_compile_options(ps2_reloaded_gs_core PUBLIC -msse4.1)
+endif()
+if(APPLE)
+    target_link_libraries(ps2_reloaded_gs_core PUBLIC
+        "-framework AppKit" "-framework Metal" "-framework QuartzCore" "-framework IOKit")
+    set_source_files_properties("${PS2_RELOADED_PCSX2_SOURCE}/common/CocoaTools.mm"
+        PROPERTIES SKIP_PRECOMPILE_HEADERS ON COMPILE_OPTIONS "-fobjc-arc")
+else()
+    # Match macOS dead_strip: omit unused emulator/UI methods from this slice.
+    target_compile_options(ps2_reloaded_gs_core PUBLIC -ffunction-sections -fdata-sections)
+    target_link_options(ps2_reloaded_gs_core INTERFACE -Wl,--gc-sections)
+    pkg_check_modules(DBUS REQUIRED IMPORTED_TARGET dbus-1)
+    pkg_check_modules(WAYLAND REQUIRED IMPORTED_TARGET wayland-client)
+    pkg_check_modules(SHADERC REQUIRED IMPORTED_TARGET "${PS2_GS_SHADERC_SPEC}")
+    find_package(X11 REQUIRED COMPONENTS Xrandr Xi)
+    target_include_directories(ps2_reloaded_gs_core PUBLIC "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/vulkan/include")
+    target_compile_definitions(ps2_reloaded_gs_core PUBLIC X11_API WAYLAND_API)
+    target_link_libraries(ps2_reloaded_gs_core PUBLIC
+        PkgConfig::DBUS PkgConfig::WAYLAND X11::X11 X11::Xrandr X11::Xi ${CMAKE_DL_LIBS} pthread)
+    target_include_directories(ps2_reloaded_gs_core PUBLIC ${SHADERC_INCLUDE_DIRS})
+    # Compile the original C API as shared code. Debian's static C API is
+    # hidden, and its shared package does not contain a coherent dependency closure.
+    if(NOT DEFINED PS2_RELOADED_SHADERC_SOURCE)
+        message(FATAL_ERROR "Prepare the pinned Shaderc source before building native Vulkan")
+    endif()
+    file(SHA256 "${PS2_RELOADED_SHADERC_SOURCE}/libshaderc/src/shaderc.cc" shaderc_api_hash)
+    if(NOT shaderc_api_hash STREQUAL PS2_RELOADED_SHADERC_API_SHA256)
+        message(FATAL_ERROR "Original Shaderc C API differs from the pin supplied by Rust")
+    endif()
+    pkg_check_modules(SHADERC_COMBINED REQUIRED IMPORTED_TARGET "shaderc_combined=${SHADERC_VERSION}")
+    pkg_check_modules(GLSLANG REQUIRED IMPORTED_TARGET glslang)
+    pkg_check_modules(SPIRVTOOLS REQUIRED IMPORTED_TARGET SPIRV-Tools)
+    find_library(SPIRV_LIBRARY NAMES SPIRV REQUIRED)
+    find_path(GLSLANG_SPIRV_INCLUDE_DIR SPIRV/GlslangToSpv.h PATH_SUFFIXES glslang REQUIRED)
+    add_library(ps2_reloaded_shaderc_shared SHARED "${PS2_RELOADED_SHADERC_SOURCE}/libshaderc/src/shaderc.cc")
+    set_target_properties(ps2_reloaded_shaderc_shared PROPERTIES
+        OUTPUT_NAME shaderc_shared SUFFIX ".so.1" CXX_STANDARD 17)
+    target_compile_definitions(ps2_reloaded_shaderc_shared PRIVATE SHADERC_SHAREDLIB)
+    target_include_directories(ps2_reloaded_shaderc_shared PRIVATE
+        "${PS2_RELOADED_SHADERC_SOURCE}/libshaderc/include"
+        "${PS2_RELOADED_SHADERC_SOURCE}/libshaderc_util/include" "${GLSLANG_SPIRV_INCLUDE_DIR}")
+    target_link_libraries(ps2_reloaded_shaderc_shared PRIVATE -Wl,--start-group
+        ${SHADERC_COMBINED_LINK_LIBRARIES} ${GLSLANG_LINK_LIBRARIES}
+        ${SPIRV_LIBRARY} ${SPIRVTOOLS_LINK_LIBRARIES} -Wl,--end-group)
+    target_link_options(ps2_reloaded_shaderc_shared PRIVATE -Wl,--no-undefined -Wl,--no-allow-shlib-undefined)
+    foreach(package SHADERC_COMBINED GLSLANG SPIRVTOOLS)
+        foreach(library IN LISTS ${package}_LINK_LIBRARIES)
+            file(APPEND "${CMAKE_BINARY_DIR}/dependency-files.txt" "${library}\n")
+        endforeach()
+    endforeach()
+    file(APPEND "${CMAKE_BINARY_DIR}/dependency-files.txt" "${SPIRV_LIBRARY}\n")
+endif()
 
 if(PS2_RELOADED_GS_BACKEND STREQUAL "wgpu")
     foreach(input PS2_RELOADED_WGPU_ROOT PS2_RELOADED_GS_WGPU_RESOURCES)
@@ -129,7 +190,10 @@ endif()
 
 # A game host imports these build-tree targets instead of copying include,
 # dependency and compiler settings out of an earlier private build.
-set(component_exports ps2_reloaded_gs_core fmt cpuinfo vixl pcsx2-lzma)
+set(component_exports ps2_reloaded_gs_core fmt cpuinfo pcsx2-lzma)
+if(TARGET vixl)
+    list(APPEND component_exports vixl)
+endif()
 if(TARGET ps2_reloaded_gs_wgpu)
     list(APPEND component_exports ps2_reloaded_gs_wgpu)
 endif()

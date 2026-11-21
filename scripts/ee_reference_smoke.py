@@ -42,34 +42,46 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vu-clip": vu_clip_fixture, "fpu-divunit": fpu_divunit_fixture}
 
 
-def bounded(command, directory, env, name, timeout):
+def bounded(command, directory, env, name, timeout, *, cwd=ROOT):
     with (directory / f"{name}.stdout").open("wb") as out, (directory / f"{name}.stderr").open("wb") as err:
-        child = subprocess.Popen(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
+        child = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
                                  stdout=out, stderr=err, start_new_session=True)
         try:
             (directory / f"{name}-process.json").write_text(json.dumps(
                 {"pid": child.pid, "command": command}, indent=2) + "\n")
             child.wait(timeout=timeout)
         finally:
-            # The CLI handles SIGINT cooperatively and owns separate child
-            # groups. Give it time to stop/reap them before escalation.
-            for requested_signal in (signal.SIGINT, signal.SIGTERM):
-                if child.poll() is not None:
+            # Cooperate with the CLI's separate child groups, then bound every
+            # escalation and observe the original group even if its leader exited.
+            forced = False
+            def group_exists():
+                try:
+                    os.killpg(child.pid, 0)
+                except ProcessLookupError:
+                    return False
+                return True
+            for requested_signal, grace in ((signal.SIGINT, 3), (signal.SIGTERM, 3), (signal.SIGKILL, 3)):
+                if child.poll() is not None and not group_exists():
                     break
+                forced |= requested_signal == signal.SIGKILL
                 try:
                     os.killpg(child.pid, requested_signal)
                 except ProcessLookupError:
                     pass
-                try:
-                    child.wait(timeout=3)
-                except subprocess.TimeoutExpired:
-                    continue
-            if child.poll() is None:
-                try:
-                    os.killpg(child.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-            child.wait()
+                deadline = time.monotonic() + grace
+                while time.monotonic() < deadline:
+                    if child.poll() is not None and not group_exists():
+                        break
+                    time.sleep(0.02)
+            reaped = child.poll() is not None
+            absent = not group_exists()
+            record = {"pid": child.pid, "pgid": child.pid, "command": command,
+                      "exit": child.returncode, "reaped": reaped, "group_absent": absent,
+                      "forced_kill": forced}
+            (directory / f"{name}-process.json").write_text(json.dumps(record, indent=2) + "\n")
+            if not reaped or not absent:
+                raise RuntimeError(f"Process cleanup incomplete for PID/PGID {child.pid}; logs: {directory}")
+
     if child.returncode:
         raise RuntimeError(f"{name} exited {child.returncode}; logs: {directory}")
     return (directory / f"{name}.stdout").read_text()

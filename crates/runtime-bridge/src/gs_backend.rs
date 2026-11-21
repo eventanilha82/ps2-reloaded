@@ -31,7 +31,22 @@ impl Backend {
         }
     }
 
-    /// Fail before staging when a platform has no builder. Never fall back.
+    /// Component availability is independent of the complete AOT game host.
+    pub(crate) fn require_component_builder(
+        self,
+        target_os: &str,
+        target_arch: &str,
+    ) -> Result<()> {
+        if target_os == "linux"
+            && matches!(target_arch, "aarch64" | "x86_64")
+            && self == Self::Vulkan
+        {
+            return Ok(());
+        }
+        self.require_builder(target_os, target_arch)
+    }
+
+    /// Fail before staging when a game platform has no builder. Never fall back.
     pub(crate) fn require_builder(self, target_os: &str, target_arch: &str) -> Result<()> {
         ensure!(
             target_os == "macos"
@@ -62,6 +77,24 @@ mod tests {
                 os == "macos"
             );
         }
+        for arch in ["aarch64", "x86_64"] {
+            assert!(
+                Backend::Vulkan
+                    .require_component_builder("linux", arch)
+                    .is_ok()
+            );
+            assert!(Backend::Vulkan.require_builder("linux", arch).is_err());
+        }
+        assert!(
+            Backend::Wgpu
+                .require_component_builder("linux", "x86_64")
+                .is_err()
+        );
+        assert!(
+            Backend::Vulkan
+                .require_component_builder("linux", "riscv64")
+                .is_err()
+        );
         assert!(Backend::native_for("android").is_err());
         assert!(Backend::Metal.require_builder("linux", "aarch64").is_err());
         assert!(Backend::Metal.require_builder("macos", "x86_64").is_err());

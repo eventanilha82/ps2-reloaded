@@ -360,3 +360,30 @@ git show --stat FETCH_HEAD
 Recheck remote SHAs before deletion: squash does not preserve branch
 ancestry. Close superseded PRs after verifying incorporated or explicitly
 withdrawn functionality.
+
+## Linux GS/Vulkan component
+
+The isolated builder reuses original PCSX2 `GSDeviceVK`, frontend, cache and
+GLSL. CMake selects Linux and ARM64/x86_64 emitter sources; Rust checks source
+trees, dependencies, linked files and resources before/after building.
+The development profile is Debian 12, with versions in `pins.toml`.
+It does not incorporate PCSX2 EE/VU/IOP execution.
+
+```sh
+python3 scripts/prepare_gs_vulkan.py --archive "$SHADERC_ARCHIVE"
+python3 scripts/gs_vulkan_smoke.py --source-archive "$PCSX2_ARCHIVE"
+```
+
+The first command also accepts `--download` to obtain only pinned Shaderc
+source. It installs no compiler or package. The original C API is compiled
+as a shared library with matching installed static archives; it does not
+use the distribution's incomplete shared library. Full GLSL→SPIR-V compilation
+checks that boundary before GS creation.
+
+The smoke explicitly selects Lavapipe; `--icd` selects another ICD.
+Device, driver, API, capabilities, hashes and terminated processes are recorded
+under `.work/gs-vulkan-smoke/`. It exercises drawing/FIFO, physical planes,
+target continuation and incompatible-state rejection at 1×/2×.
+CI has a dedicated x86_64 job, separate from CLI checks.
+The component does not qualify presentation, audio, EE/VU AOT or Linux games;
+`build-gs` still rejects that platform until the complete host is integrated.

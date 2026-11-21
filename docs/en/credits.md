@@ -108,3 +108,10 @@ candidate gathers notices for Rust crates resolved for ARM64; components
 obtained by bootstrap retain their licenses. Other binaries/platforms require
 their own inventory. Games/assets belong to
 their respective rights holders and are not included in this repository.
+
+The Linux GS/Vulkan component also reuses the original Vulkan backend.
+GLSL→SPIR-V compilation uses [Shaderc v2023.2](https://github.com/google/shaderc/tree/69aead488f9761c3bf478deda5999549ffec2c28),
+by the Shaderc Authors (Apache-2.0), with installed glslang (BSD) and SPIRV-Tools
+(Apache-2.0). The C API is compiled unchanged; source selection, linking,
+verification and host state codec are our integrations. Source/GLSL and
+libraries participate in the build inventory. This is not a Linux game package.

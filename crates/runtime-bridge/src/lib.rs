@@ -6,6 +6,7 @@ mod gs_metal;
 pub mod gs_runner;
 pub mod gs_runtime;
 pub mod gs_source;
+mod gs_vulkan;
 pub mod gs_wgpu;
 mod macos_libraries;
 mod native_inputs;

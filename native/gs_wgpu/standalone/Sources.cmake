@@ -34,11 +34,6 @@ set(gs_sources
   "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSDrawScanline.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSRasterizer.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSRendererSW.cpp"
-  "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSDrawScanlineCodeGenerator.arm64.cpp"
-  "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSSetupPrimCodeGenerator.arm64.cpp"
-  "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
-  "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Metal/GSMTLDeviceInfo.mm"
-  "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Metal/GSTextureMTL.mm"
   "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/Pcsx2Config.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/common/AlignedMalloc.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/common/Assertions.cpp"
@@ -59,9 +54,6 @@ set(gs_sources
   "${PS2_RELOADED_PCSX2_SOURCE}/common/TextureDecompress.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/common/Timer.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/common/WindowInfo.cpp"
-  "${PS2_RELOADED_PCSX2_SOURCE}/common/CocoaTools.mm"
-  "${PS2_RELOADED_PCSX2_SOURCE}/common/Darwin/DarwinThreads.cpp"
-  "${PS2_RELOADED_PCSX2_SOURCE}/common/Darwin/DarwinMisc.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/common/Linux/LnxHostSys.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/imgui/src/imgui.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/imgui/src/imgui_draw.cpp"
@@ -70,3 +62,35 @@ set(gs_sources
   "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/imgui/src/imgui_freetype.cpp"
   "${PS2_RELOADED_PCSX2_SOURCE}/common/FastJmp.cpp"
 )
+
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
+    list(APPEND gs_sources
+        "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSDrawScanlineCodeGenerator.arm64.cpp"
+        "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSSetupPrimCodeGenerator.arm64.cpp")
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+    list(APPEND gs_sources
+        "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSDrawScanlineCodeGenerator.all.cpp"
+        "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSSetupPrimCodeGenerator.all.cpp")
+    foreach(emitter bmi fpu groups jmp legacy legacy_sse movs simd x86emitter)
+        list(APPEND gs_sources "${PS2_RELOADED_PCSX2_SOURCE}/common/emitter/${emitter}.cpp")
+    endforeach()
+endif()
+if(APPLE)
+    list(APPEND gs_sources
+        "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
+        "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Metal/GSMTLDeviceInfo.mm"
+        "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Metal/GSTextureMTL.mm"
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/CocoaTools.mm"
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/Darwin/DarwinThreads.cpp"
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/Darwin/DarwinMisc.cpp")
+else()
+    list(APPEND gs_sources
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/Linux/LnxThreads.cpp"
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/Linux/LnxMisc.cpp")
+endif()
+if(PS2_RELOADED_GS_BACKEND STREQUAL "vulkan")
+    foreach(unit GSDeviceVK GSTextureVK vk_mem_alloc VKBuilders VKLoader VKShaderCache VKStreamBuffer VKSwapChain)
+        list(APPEND gs_sources "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Vulkan/${unit}.cpp")
+    endforeach()
+    list(APPEND gs_sources "${PS2_RELOADED_PCSX2_SOURCE}/common/MD5Digest.cpp")
+endif()

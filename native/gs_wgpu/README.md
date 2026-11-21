@@ -1,4 +1,4 @@
-# GS sobre wgpu — experimental
+# GS nativo e wgpu experimental
 
 **Português (Brasil)** · [English](README.en.md)
 
@@ -274,3 +274,11 @@ transições de janela, integração de produto e Windows/Linux permanecem abert
 
 Código derivado do PCSX2 e este backend: **GPL-3.0-or-later**;
 [termos completos](COPYING.GPLv3). Essa licença é específica deste componente.
+
+## Devices nativos
+
+`NativeDevice.h` seleciona `MetalDevice.mm` ou `VulkanDevice.cpp`.
+Esses adaptadores reutilizam `GSDeviceMTL`/`GSDeviceVK`; conservam submissão,
+drenagem e planos físicos de estado sem reimplementar o renderer.
+O componente Vulkan Linux tem build/testes próprios; o runner de jogos
+Linux ainda não está integrado. [Uso](../../docs/development.md#componente-gsvulkan-em-linux).

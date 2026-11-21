@@ -364,3 +364,30 @@ git show --stat FETCH_HEAD
 Reconfira os SHAs remotos antes de excluir uma branch; squash não preserva
 a ancestralidade da branch original. Feche PRs substituídos após conferir
 que a funcionalidade foi incorporada ou retirada explicitamente.
+
+## Componente GS/Vulkan em Linux
+
+O builder isolado reutiliza `GSDeviceVK`, frontend, cache e GLSL originais do
+PCSX2. CMake seleciona fontes Linux e emissores ARM64/x86_64; Rust verifica
+árvores, dependências, arquivos ligados e recursos antes/depois do build.
+O perfil de desenvolvimento é Debian 12, com versões em `pins.toml`.
+Não incorpora execução EE/VU/IOP do PCSX2.
+
+```sh
+python3 scripts/prepare_gs_vulkan.py --archive "$SHADERC_ARCHIVE"
+python3 scripts/gs_vulkan_smoke.py --source-archive "$PCSX2_ARCHIVE"
+```
+
+O primeiro comando também aceita `--download` para obter somente a fonte
+Shaderc fixada. Não instala compilador ou pacote. A CAPI original é compilada
+como biblioteca compartilhada com os arquivos estáticos compatíveis instalados;
+não usa a biblioteca compartilhada incompleta da distribuição. Uma compilação
+GLSL→SPIR-V completa verifica essa fronteira antes de iniciar o GS.
+
+O smoke escolhe explicitamente Lavapipe; `--icd` permite informar outro ICD.
+Registra dispositivo, driver, API, capacidades, hashes e encerramento dos
+processos em `.work/gs-vulkan-smoke/`. Exerce desenho/FIFO, planos físicos,
+continuação de targets e rejeição de estados incompatíveis em 1×/2×.
+A CI tem job próprio x86_64, separado dos checks da CLI.
+O componente não valida apresentação, áudio, EE/VU AOT ou jogos Linux;
+`build-gs` continua recusando essa plataforma até a integração do host completo.

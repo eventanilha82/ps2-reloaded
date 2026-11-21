@@ -399,6 +399,22 @@ fn helpers(source: &Path, recipe: &Recipe) -> Result<String> {
     Ok(output)
 }
 
+/// Verify another pinned native source tree using the same bounded inventory.
+pub(crate) fn verify_pinned_tree(
+    root: &Path,
+    files: u64,
+    bytes: u64,
+    expected: &str,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    ensure!(
+        fingerprint(root, files, bytes, cancel)?.sha256 == expected,
+        "Native source tree differs from its exact pin: {}",
+        root.display()
+    );
+    Ok(())
+}
+
 /// Stage the exact archive in a private cache and validate all source files.
 /// A modified warm tree is refused rather than overwritten. No download occurs.
 pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Result<Prepared> {

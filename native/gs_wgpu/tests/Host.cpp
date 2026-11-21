@@ -18,6 +18,8 @@
 #include <cstdlib>
 #include <cstdio>
 #include <atomic>
+#include <cstdarg>
+#include "common/StringUtil.h"
 
 Pcsx2Config::GSOptions GSConfig;
 bool FMVstarted=false;
@@ -109,4 +111,20 @@ void SetGSSWThread(u32, Threading::ThreadHandle) { unsupported("threaded SW orac
 }
 namespace VMManager::Internal {
 const std::vector<u32>& GetSoftwareRendererProcessorList() { unsupported("threaded SW oracle affinity"); }
+}
+
+// Host-only diagnostics/OSD services used by the original Vulkan device.
+namespace Host {
+std::string TranslateToString(std::string_view, std::string_view message) { return std::string(message); }
+void ReportFormattedErrorAsync(std::string_view title, const char* format, ...) {
+    std::va_list arguments; va_start(arguments, format);
+    const auto message = StringUtil::StdStringFromFormatV(format, arguments);
+    va_end(arguments); ReportErrorAsync(title, message);
+}
+}
+namespace ImGuiManager {
+void WindowResized() {
+    const auto& wi = g_gs_device->GetWindowInfo();
+    ImGui::GetIO().DisplaySize = ImVec2(float(wi.surface_width), float(wi.surface_height));
+}
 }

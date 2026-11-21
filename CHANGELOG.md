@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **GS/Vulkan (C70):** builder isolado Linux por ISA, shaders originais e
+  snapshots vinculados ao layout físico D32/S8. Compilador GLSL original
+  fixado; CI gráfica x86_64 separada. Host de jogos Linux permanece pendente.
+
 - **Execução macOS (C69):** um staging por jogo substitui cópias acumuladas
   por sessão. Cada abertura recebe arquivo novo assinado/verificado;
   bibliotecas são reutilizadas e a origem acompanha o log.

@@ -26,7 +26,7 @@ public:
 
     // The caller owns Context, ImGui and GS host services. They must outlive
     // the session. Only one session/GS frontend can exist in this process.
-    // Native Metal requires no WebGPU context; the wgpu build requires one.
+    // Native GS requires no WebGPU context; the wgpu build requires one.
     explicit AotSession(Context* context, RenderAPI native_api, unsigned scale);
     ~AotSession();
     AotSession(const AotSession&) = delete;

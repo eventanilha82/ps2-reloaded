@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "date": "2026-11-21",
+  "kind": "Original GSDeviceVK standalone component; no game-host acceptance",
+  "source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "source_tree_files": 2934,
+  "original_Vulkan_resource_files": 11,
+  "mechanism": "Rust verifies sources/resources and chooses the native component. CMake selects Linux/ISA sources; AotSession uses the original GSDeviceVK with no WebGPU context or PCSX2 guest CPU. Native depth/stencil snapshots bind the physical capability before mutation.",
+  "Linux_ARM64_development": {
+    "backend": "GSDeviceVK",
+    "ICD": "Mesa Lavapipe / llvmpipe LLVM15.0.6",
+    "device_type": "CPU software ICD",
+    "scales": [
+      1,
+      2
+    ],
+    "sessions": 3,
+    "checks": 64,
+    "failures": 0,
+    "host_errors": 0,
+    "D32_and_D32S8_exercised": true,
+    "own_draw_FIFO_literal": true,
+    "full_target_restore": true,
+    "layout_and_backend_negatives": true,
+    "no_window": true,
+    "no_audio": true,
+    "no_guest_CPU": true,
+    "not_FPS_measurement": true,
+    "result": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/run-08/result.json",
+      "sha256": "dc632f59175fdb5595897b47a2a5edbb327412f4c38121436c3577d401bf5339"
+    },
+    "stdout": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/run-08/checks.stdout",
+      "sha256": "73c721211a082f2ed4cdf2efcf23b7a4d0fab9e3312c1a43bef597474ba21a3c"
+    },
+    "native_build_inputs": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/build-15/source-inputs.json",
+      "sha256": "2ef3868bedbe198c8759386ab61f181655d431bf31dd43861bf1682688a9bcf8"
+    },
+    "cached_depth_stencil_envelope_restore": true,
+    "observed_stencil_capabilities": [
+      false,
+      false,
+      true
+    ],
+    "build_entry": "Direct CMake in the owned development container; complete public Rust to Linux Vulkan execution remains pending CI."
+  },
+  "shader_compiler": {
+    "original_version": "v2023.2",
+    "original_commit": "69aead488f9761c3bf478deda5999549ffec2c28",
+    "source_files": 214,
+    "source_bytes": 1173421,
+    "API_compiled_unchanged": true,
+    "installed_static_dependencies": true,
+    "CAPI_GLSL_SPIRV_probe": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/compiler-public-probe-01/result.json",
+      "sha256": "4cbdb289d966194fa62f27069805bb1b52d73fca34b9cc449e8123abc954b951"
+    },
+    "failed_shared_library_control": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/compiler-probe-01/result.json",
+      "sha256": "251187e821a0b64add575c60c6944408f70fe89be5d1df60e5a41c8171ee9853"
+    },
+    "source_probe": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/compiler-source-probe-01/result.json",
+      "sha256": "d40f661e319b36db7b2ab3dcbbe80effa6f988d16ef58d4072d80919dd154b91"
+    }
+  },
+  "Metal_regression": {
+    "session_cases": 17305,
+    "checks": 2199394041,
+    "failures": 0,
+    "host_errors": 0,
+    "protected_inputs_preserved": 502,
+    "result": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/metal-regression-01/result.json",
+      "sha256": "b4971c6842997facc3fbde8eb90b0b5c1e5cbc0cf74d1511d19a75ff81d8fe20"
+    },
+    "current_compiled_source_equivalence": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/metal-regression-01/compiled-source-equivalence.json",
+      "sha256": "fbfd1b86ddbe8a605d826dd360a3bb8015e87271a06ce9ad773ee9184a7848f7"
+    }
+  },
+  "Linux_x86_64_CI": {
+    "configured": true,
+    "execution_accepted": false,
+    "pending": "First exact-head native build/run in the dedicated CI job"
+  },
+  "limits": [
+    "Linux game runner remains rejected before staging.",
+    "No Linux EE/VU AOT/SPU2/game, presentation, window-transition, physical GPU or FPS acceptance.",
+    "Windows D3D12 and Apple distribution trust remain open.",
+    "Physical controller, campaigns, independent game timing and interactive audio/window gates remain open."
+  ],
+  "goal_complete": false
+}

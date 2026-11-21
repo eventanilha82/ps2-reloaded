@@ -13,6 +13,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | macOS staging C69 | One execution binary per game, renewed/signed on launch; identity-based library reuse and per-log provenance. Two actual launches each of EE/GoW I/II retain payload size, with no growth on the second session. Global installation/recovery remain open. [Scope](../evidence/launch-staging.json) |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | M7 | C60/GS4 package and manual update qualified on the same prepared Mac: AOT/cards/old artifacts preserved, DMA condition and both GoW restores checked. Ad hoc; Apple trust, clean machines and Linux/Windows remain open. [Scope](../evidence/macos-c60-update.json) |
+| GS/Vulkan C70 | Original component on Linux ARM64/Lavapipe: 64 drawing, FIFO, state and D32/S8 plane checks. GS/Metal retains 17,305 cases without failures; 502 inputs preserved. x86_64 CI added, execution pending at this checkpoint; Linux games and performance remain open. [Scope](../evidence/gs-vulkan-component.json) |
 | CT/Z readback | Eight layouts at 1×–4×: conversion/phase, 24-bit mask and whole VRAM checked in 768 rectangles; strict suite passes. Tests/docs only; growth/dirty/aliases and scenes remain open. [Scope](../evidence/gs-native-readback.json) |
 | CT24/H8 fields | RGB24/Alpha8 writes into CT32 targets checked at 1×–4×: complement, growth, consumer and FIFO. Permanent 80-scenario regression and strict suite pass; game executables preserved. Broader fidelity and interactive acceptance remain open. [Scope](../evidence/gs-layout-fields.json) |
 | C66 GS/Metal coherence | Opt-in CPU/GPU fields, growth and conservative coverage. Strict Flush passes; both-game 2× restores retain all 61 images, entire final state, cycles and PCM, with controls. General fidelity and window/FPS acceptance remain open. [Scope](../evidence/gs-target-coherence.json) |
@@ -106,7 +107,8 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
   saves remain per title; refresh preserves persistence.
 - The priority is stabilizing PCSX2 GS/Metal on macOS with EE/VU AOT and
   the existing SDL/audio host. Rust selects the target backend; Vulkan/Linux
-  and Direct3D 12/Windows still need their own builders and execution.
+  has an isolated component builder. Full Linux game runners and
+  Direct3D 12/Windows still need integration and execution.
   GS/wgpu remains experimental; current runners are preserved until the
   replacement passes both games, window transitions and performance gates.
 - C18 keeps synchronized presentation. C19 publishes EOF at producer

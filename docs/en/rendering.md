@@ -684,3 +684,21 @@ Evidence: [AA1](../evidence/aa1-audio-validation.json),
 [PCRTC](../evidence/gs-pcrtc.json), [sampling](../evidence/gs-texture-filter.json),
 [VSync](../evidence/gs-vsync.json).
 [Differential validation](differential-testing.md) · [Audio/cadence](audio-timing.md).
+
+## Vulkan component state
+
+`NativeDevice` selects host operations on the original device; the GS frontend
+and drawing decisions stay shared. Metal retains its envelope and GPU libraries.
+Vulkan has its own magic and format 4, retaining the same targets, epochs,
+dirty records, GIF and unfinished primitives.
+
+GS may select D32 without stencil when using framebuffer fetch. The Vulkan
+envelope binds that capability. The codec retains f32 bits and the S8 plane
+when present; absent-stencil slots are explicit zero. Nonzero absent slots
+and differing capabilities are rejected before Defrost. Copies respect
+layouts/barriers and VMA coherence; staging data is consumed only after
+checking the original queue fence. No new per-frame wait is introduced.
+
+This contract belongs to the component. It does not extend C68 runner snapshot
+families or Linux game qualification.
+[Build and limits](development.md#linux-gsvulkan-component).

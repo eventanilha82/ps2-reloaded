@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "AotSession.h"
-#ifdef PS2_RELOADED_GS_METAL
-#include "MetalDevice.h"
+#ifdef PS2_RELOADED_GS_NATIVE
+#include "NativeDevice.h"
 #include "TargetState.h"
 #include "PrimitiveState.h"
 #else
@@ -26,8 +26,12 @@ namespace {
 constexpr std::array<unsigned, 19> offsets{
     0, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0x90,
     0xa0, 0xb0, 0xc0, 0xd0, 0xe0, 0x1000, 0x1010, 0x1040, 0x1080};
+#ifdef PS2_RELOADED_GS_NATIVE
 #ifdef PS2_RELOADED_GS_METAL
 constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'M', 'T', 'L', '0', '1'};
+#else
+constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'V', 'U', 'L', '0', '1'};
+#endif
 #else
 constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'G', 'S', 'A', '0', '1'};
 #endif
@@ -115,15 +119,15 @@ struct AotSession::Impl {
             throw std::logic_error("GS session host ImGui context changed");
     }
     void deviceFlush() {
-#ifdef PS2_RELOADED_GS_METAL
-        metal::flush();
+#ifdef PS2_RELOADED_GS_NATIVE
+        native_device::flush();
 #else
         static_cast<GSDeviceWGPU*>(g_gs_device.get())->Flush();
 #endif
     }
     void deviceWait() {
-#ifdef PS2_RELOADED_GS_METAL
-        metal::wait();
+#ifdef PS2_RELOADED_GS_NATIVE
+        native_device::wait();
 #else
         static_cast<GSDeviceWGPU*>(g_gs_device.get())->Wait();
 #endif
@@ -158,10 +162,10 @@ AotSession::AotSession(Context* context, RenderAPI native_api, unsigned scale)
     if (scale < 1 || scale > 8) throw std::invalid_argument("GS session scale must be 1..8");
     if (activeSession || g_gs_device || g_gs_renderer) throw std::logic_error("A GS frontend is already active");
     GSRendererType renderer;
-#ifdef PS2_RELOADED_GS_METAL
-    if (context || native_api != RenderAPI::Metal)
-        throw std::invalid_argument("Native GS/Metal requires Metal and no WebGPU context");
-    renderer = GSRendererType::Metal;
+#ifdef PS2_RELOADED_GS_NATIVE
+    if (context || native_api != gswgpu::native_api)
+        throw std::invalid_argument("Native GS requires its selected API and no WebGPU context");
+    renderer = native_renderer;
 #else
     if (!context) throw std::invalid_argument("GS/wgpu requires its host context");
     switch (native_api) {
@@ -179,8 +183,8 @@ AotSession::AotSession(Context* context, RenderAPI native_api, unsigned scale)
     GSConfig.EnableAudioCapture = false; GSConfig.EnableVideoCapture = false;
     activeSession = this;
     try {
-#ifdef PS2_RELOADED_GS_METAL
-        g_gs_device = metal::create();
+#ifdef PS2_RELOADED_GS_NATIVE
+        g_gs_device = native_device::create();
 #else
         g_gs_device = std::make_unique<GSDeviceWGPU>(*context, native_api);
 #endif
@@ -278,7 +282,7 @@ std::vector<std::uint8_t> AotSession::save()
     validateTransferBuffer(raw);
     const auto sizes = g_texture_cache->GetTargetSizeHistory(); validateTargetSizes(sizes);
     std::vector<std::uint8_t> output(magic.begin(), magic.end());
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     put(output, 4, 4);
 #else
     put(output, 2, 4);
@@ -286,7 +290,12 @@ std::vector<std::uint8_t> AotSession::save()
     put(output, coreVersion, 4);
     output.insert(output.end(), sourceRevision.begin(), sourceRevision.end());
     put(output, impl->scale, 4); put(output, impl->field, 4); put(output, impl->lastFrame, 8);
-    put(output, impl->hasFrame, 4); put(output, 0, 4);
+    put(output, impl->hasFrame, 4);
+#ifdef PS2_RELOADED_GS_VULKAN
+    put(output, vulkan::snapshot_flags(), 4);
+#else
+    put(output, 0, 4);
+#endif
     put(output, impl->counts.frames, 8); put(output, impl->counts.qwords, 8); put(output, impl->counts.primitives, 8);
     for (const auto value : impl->registerValues()) put(output, value, 8);
     put(output, raw.size(), 4);
@@ -296,7 +305,7 @@ std::vector<std::uint8_t> AotSession::save()
         put(output, entry.bits, 4); put(output, std::uint32_t(entry.width), 4);
         put(output, std::uint32_t(entry.height), 4); put(output, entry.age, 4);
     }
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     const auto primitive = primitive_state::encode(primitive_state::capture());
     put(output, primitive.size(), 4); output.insert(output.end(), primitive.begin(), primitive.end());
     target_state::append(output, target_state::capture());
@@ -313,18 +322,28 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
     if (hash.get(8) != XXH3_64bits(snapshot.data(), snapshot.size() - checksumBytes)) throw std::invalid_argument("GS state checksum mismatch");
     Input input(snapshot.first(snapshot.size() - checksumBytes));
     const auto tag = input.take(magic.size()); const auto format = input.get(4);
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     constexpr unsigned maxFormat = 4;
 #else
     constexpr unsigned maxFormat = 2;
 #endif
-    if (!std::equal(tag.begin(), tag.end(), magic.begin()) || format < 1 || format > maxFormat || input.get(4) != coreVersion)
+#ifdef PS2_RELOADED_GS_VULKAN
+    constexpr unsigned minFormat = 4; // No legacy Vulkan envelopes exist.
+#else
+    constexpr unsigned minFormat = 1;
+#endif
+    if (!std::equal(tag.begin(), tag.end(), magic.begin()) || format < minFormat || format > maxFormat || input.get(4) != coreVersion)
         throw std::invalid_argument("State from another GS backend or version");
     const auto revision = input.take(sourceRevision.size());
     if (!std::equal(revision.begin(), revision.end(), sourceRevision.begin()) || input.get(4) != impl->scale)
         throw std::invalid_argument("GS state source revision or scale mismatch");
     const auto field = input.get(4), lastFrame = input.get(8), hasFrame = input.get(4), flags = input.get(4);
-    if (field > 1 || hasFrame > 1 || flags) throw std::invalid_argument("GS state fields are invalid");
+#ifdef PS2_RELOADED_GS_VULKAN
+    const auto expectedFlags = vulkan::snapshot_flags();
+#else
+    constexpr unsigned expectedFlags = 0;
+#endif
+    if (field > 1 || hasFrame > 1 || flags != expectedFlags) throw std::invalid_argument("GS state fields or native layout are invalid");
     const Statistics counts{input.get(8), input.get(8), input.get(8)};
     std::array<std::uint64_t, 19> registers{}; for (auto& value : registers) value = input.get(8);
     const auto size = input.get(4); freezeData expected{};
@@ -348,7 +367,7 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
         }
         validateTargetSizes(sizes);
     }
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     target_state::State targets;
     primitive_state::State primitive;
     if (format == 4) {
@@ -360,6 +379,10 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
     if (format >= 3) {
         targets = target_state::decode(snapshot.subspan(end, snapshot.size() - checksumBytes - end));
         target_state::validate_paths(targets, raw);
+#ifdef PS2_RELOADED_GS_VULKAN
+        for (const auto& target : targets.targets)
+            if (target.type) vulkan::validate_depth_planes(target.pixels, target.physical_width, target.physical_height);
+#endif
     }
     else
 #endif
@@ -369,7 +392,7 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
     impl->wait(); impl->copyRegisters(registers); g_gs_device->ClearCurrent();
     if (g_gs_renderer->Defrost(&state) != 0) throw std::runtime_error("GS frontend Defrost failed");
     g_texture_cache->SetTargetSizeHistory(sizes);
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     if (format >= 3) target_state::restore(targets);
     if (format == 4) primitive_state::restore(primitive);
 #endif
