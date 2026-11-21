@@ -506,3 +506,16 @@ without skipping graphics or cleanup checks. The own-ISO flow passed on Mac
 and Linux x86_64/Lavapipe CI, with 172 GS checks and normal/warm X11 windows.
 Linux games, physical GPU/audio, FPS, Wayland and campaigns retain separate
 acceptance. [Evidence and limits](../evidence/native-iso-build.json).
+
+## Windows preflight
+
+The `windows-native` workflow uses the tools already installed on the
+Windows x86_64 runner using the `windows-2022`/VS2022 profile with compatible
+LLVM/STL. `scripts/windows_probe.ps1` records compiler/SDK,
+versions and hashes; builds `tests/windows_device.cpp`, checks PE32+ AMD64
+and runs an explicit D3D12 WARP queue/fence test. It installs no tools.
+Source uses LF through `.gitattributes`, preserving fingerprints across checkouts.
+The test starts no GS or guest CPU and opens no window/audio. Its report
+separates this prerequisite from the still-pending GS/D3D12 builder.
+This workflow will receive original-component and AOT-host checks as they
+are integrated; it is not a Windows game package.

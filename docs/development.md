@@ -512,3 +512,16 @@ caudas limitadas dos logs, sem dispensar o teste gráfico ou a limpeza.
 O fluxo com ISO própria passou no Mac e na CI Linux x86_64/Lavapipe, com
 172 checks GS e janelas X11 normal/com aquecimento. Jogos Linux, GPU física,
 áudio real, FPS, Wayland e campanhas continuam com aceite próprio. [Evidência e limites](evidence/native-iso-build.json).
+
+## Pré-verificação Windows
+
+O workflow `windows-native` usa as ferramentas já instaladas no runner
+Windows x86_64 no perfil `windows-2022`/VS2022, com LLVM e STL compatíveis.
+`scripts/windows_probe.ps1` registra compilador/SDK, versões
+e hashes; compila `tests/windows_device.cpp`, confere PE32+ AMD64 e executa
+um teste explícito de fila/fence D3D12 sobre WARP. Não instala ferramentas.
+As fontes usam LF por `.gitattributes`, preservando fingerprints entre checkouts.
+O teste não inicia o GS ou CPU convidada, nem abre janela/áudio. O relatório
+separa esse pré-requisito do builder GS/D3D12, que permanece pendente.
+Este workflow receberá os testes do componente original e do host AOT à
+medida que forem integrados; não é um pacote de jogo Windows.

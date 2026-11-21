@@ -1,0 +1,30 @@
+name: windows-native
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/windows-native.yml
+      - scripts/windows_probe.ps1
+      - tests/windows_device.cpp
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preflight:
+    name: Windows x86_64 installed tools and software D3D12 preflight
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Installed compiler/SDK and explicit WARP queue/fence
+        shell: pwsh
+        run: ./scripts/windows_probe.ps1
