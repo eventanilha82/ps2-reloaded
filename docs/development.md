@@ -622,6 +622,10 @@ WIL, D3D12MemAlloc e o `FastJmp.asm` original com MASM instalado. O receipt
 vincula os onze recursos HLSL originais, objetos/exports, arquitetura AMD64 e
 runtime C `/MD`. Nenhuma CPU convidada participa desse componente.
 
+No Windows, a árvore ativa usa um caminho privado mais curto, identificado
+por um SHA-256 completo que vincula arquivo original e adaptações. A
+verificação integral do inventário permanece a mesma.
+
 A CI passa a exigir o device original sobre WARP explicitamente identificado:
 GIF/desenho/FIFO literais, planos físicos de profundidade/stencil, alinhamento,
 alfa de destino e estados 1×/4× retomados em processos novos. O build aquecido

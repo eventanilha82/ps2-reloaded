@@ -616,6 +616,10 @@ WIL, D3D12MemAlloc and `FastJmp.asm` with installed MASM. The receipt binds
 eleven original HLSL resources, objects/exports, AMD64 architecture and the
 `/MD` C runtime. No guest CPU participates in this component.
 
+On Windows, the active tree uses a shorter private path with one full
+SHA-256 binding the original archive and adaptations. Complete inventory
+verification stays unchanged.
+
 CI additionally requires the original device on explicitly identified WARP:
 literal GIF/draw/FIFO, physical depth/stencil planes, alignment, destination
 alpha and 1×/4× states resumed in fresh processes. Warm builds preserve static

@@ -48,21 +48,45 @@ pub struct Prepared {
 }
 
 fn active_source_path(source: &Path) -> Result<PathBuf> {
-    Ok(source
-        .parent()
-        .context("GS source has no cache parent")?
+    active_source_path_for(source, std::env::consts::OS)
+}
+
+fn active_source_path_for(source: &Path, target_os: &str) -> Result<PathBuf> {
+    let parent = source.parent().context("GS source has no cache parent")?;
+    let revision = digest(format!(
+        "{}{}{}{}{}{}{}{}",
+        source_patch::GS_FRONTEND_PATCH,
+        source_patch::GS_CACHE_PATCH,
+        source_patch::GS_PRIMITIVE_PATCH,
+        source_patch::GS_READBACK_PATCH,
+        source_patch::GS_UPLOAD_HISTORY_PATCH,
+        source_patch::GS_METAL_INIT_PATCH,
+        source_patch::GS_FRAME_HISTORY_PATCH,
+        source_patch::GS_VULKAN_FEEDBACK_PATCH
+    ));
+    if target_os == "windows" {
+        // Installed Windows build tools can reject long dependency-header paths.
+        // Bind both full identities in one full SHA, without an archive-root or
+        // second hash in the active path. Complete tree verification is unchanged.
+        let archive = parent
+            .file_name()
+            .and_then(|p| p.to_str())
+            .context("GS archive cache has no identity")?;
+        ensure!(
+            archive.len() == 64 && archive.bytes().all(|b| b.is_ascii_hexdigit()),
+            "Invalid GS archive cache identity"
+        );
+        let base = parent
+            .parent()
+            .and_then(Path::parent)
+            .context("GS source has no cache root")?;
+        return Ok(base
+            .join("active")
+            .join(digest(format!("{archive}\n{revision}"))));
+    }
+    Ok(parent
         .join("overrides")
-        .join(digest(format!(
-            "{}{}{}{}{}{}{}{}",
-            source_patch::GS_FRONTEND_PATCH,
-            source_patch::GS_CACHE_PATCH,
-            source_patch::GS_PRIMITIVE_PATCH,
-            source_patch::GS_READBACK_PATCH,
-            source_patch::GS_UPLOAD_HISTORY_PATCH,
-            source_patch::GS_METAL_INIT_PATCH,
-            source_patch::GS_FRAME_HISTORY_PATCH,
-            source_patch::GS_VULKAN_FEEDBACK_PATCH
-        )))
+        .join(revision)
         .join(source.file_name().context("GS source has no name")?))
 }
 
@@ -619,6 +643,31 @@ mod tests {
     #[test]
     fn source_recipe_agrees_with_the_pinned_archive() -> Result<()> {
         recipe().map(|_| ())
+    }
+
+    #[test]
+    fn windows_active_tree_paths_retain_full_identity_without_header_path_bloat() -> Result<()> {
+        let base = Path::new("workspace/.work/gs-wgpu");
+        let archive_a = "a".repeat(64);
+        let archive_b = format!("{}b", "a".repeat(63));
+        let source = |id: &str| {
+            base.join("source")
+                .join(id)
+                .join("pcsx2-0123456789012345678901234567890123456789")
+        };
+        let a = source(&archive_a);
+        let mac = active_source_path_for(&a, "macos")?;
+        assert_eq!(mac, active_source_path_for(&a, "linux")?);
+        assert!(mac.starts_with(a.parent().unwrap().join("overrides")));
+        assert_eq!(mac.file_name(), a.file_name());
+        let win = active_source_path_for(&a, "windows")?;
+        assert!(win.starts_with(base.join("active")));
+        assert_eq!(win.file_name().unwrap().to_str().unwrap().len(), 64);
+        assert_ne!(win, active_source_path_for(&source(&archive_b), "windows")?);
+        let header = "pcsx2/GS/Renderers/HW/GSTextureCache.h";
+        assert!(win.join(header).as_os_str().len() + 100 < mac.join(header).as_os_str().len());
+        assert!(active_source_path_for(&source("invalid"), "windows").is_err());
+        Ok(())
     }
 
     #[test]
