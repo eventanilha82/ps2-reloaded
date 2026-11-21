@@ -44,28 +44,6 @@ pub struct Build {
     pub resources: PathBuf,
 }
 
-fn no_links(directory: &Path) -> Result<()> {
-    for entry in fs::read_dir(directory)? {
-        let path = entry?.path();
-        let meta = fs::symlink_metadata(&path)?;
-        ensure!(
-            !meta.is_symlink(),
-            "GS build cache contains a symlink: {}",
-            path.display()
-        );
-        if meta.is_dir() {
-            no_links(&path)?;
-        } else {
-            ensure!(
-                meta.is_file(),
-                "GS build cache contains an unsupported file type"
-            );
-            gs_source::private_mutable_file(&path)?;
-        }
-    }
-    Ok(())
-}
-
 pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String>) -> Result<()> {
     for (name, expected) in inputs {
         let path = if name == "native/macos_autorelease.hpp"
@@ -301,7 +279,7 @@ pub fn build_for_backend(
     gs_source::private_directory(&parent)?;
     let directory = parent.join(revision);
     gs_source::private_directory(&directory)?;
-    no_links(&directory)?;
+    gs_source::private_tree(&directory)?;
     let lock = directory.join("build.lock");
     gs_source::regular_or_absent(&lock)?;
     let guard = instance::single_at(&lock)?;
@@ -541,7 +519,7 @@ mod tests {
         let original = root.join("original");
         fs::write(&original, "protected bytes")?;
         fs::hard_link(&original, output.join("build.log"))?;
-        assert!(no_links(&output).is_err());
+        assert!(gs_source::private_tree(&output).is_err());
         assert_eq!(fs::read_to_string(&original)?, "protected bytes");
         fs::remove_dir_all(root)?;
         Ok(())

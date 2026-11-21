@@ -15,7 +15,7 @@ $records = [Collections.Generic.List[object]]::new()
 
 function Invoke-ProbeStep {
     param([string]$Name, [string]$Executable, [string[]]$Arguments, [int]$Seconds = 60,
-          [string]$WorkingDirectory = $repo)
+          [string]$WorkingDirectory = $repo, [int]$ExpectedExit = 0)
     $info = [Diagnostics.ProcessStartInfo]::new()
     $info.FileName = $Executable
     $info.WorkingDirectory = $WorkingDirectory
@@ -56,13 +56,13 @@ function Invoke-ProbeStep {
         [IO.File]::WriteAllText((Join-Path $work "$Name.stderr"), $errors, $utf8)
         $record = [ordered]@{
             name = $Name; executable = $Executable; arguments = $Arguments
-            pid = $process.Id; exit = $process.ExitCode; timed_out = $timedOut
+            pid = $process.Id; exit = $process.ExitCode; expected_exit = $ExpectedExit; timed_out = $timedOut
             root_reaped = $process.HasExited; started_UTC = $started.ToString('o')
         }
         $records.Add($record)
         [IO.File]::WriteAllText((Join-Path $work 'processes.json'),
             (ConvertTo-Json -InputObject @($records.ToArray()) -Depth 8), $utf8)
-        if ($timedOut -or $process.ExitCode -ne 0) {
+        if ($timedOut -or $process.ExitCode -ne $ExpectedExit) {
             Write-Host $output
             Write-Host $errors
             throw "$Name failed; exit=$($process.ExitCode), timeout=$timedOut"
@@ -255,6 +255,93 @@ $processReport = [ordered]@{
     handles_acquired_while_both_processes_alive_and_checked_after_return = $true
     starts_suspended_then_joins_private_kill_on_close_job = $true
 }
+# Source-built original GS dependencies share the production Rust supervisor.
+$null = Invoke-ProbeStep -Name 'Rust-Windows-dependency-preparer-build' -Executable $tools['cargo'].path -Arguments @(
+    'build', '--release', '--locked', '-p', 'ps2-reloaded', '--example', 'prepare_gs_windows') -Seconds 300
+$dependencyPreparer = Join-Path $repo 'target/release/examples/prepare_gs_windows.exe'
+Assert-NativeAmd64 -Path $dependencyPreparer
+$dependencyPins = (Invoke-ProbeStep -Name 'Windows-dependency-pins' -Executable $dependencyPreparer -Arguments @('--pins')) | ConvertFrom-Json
+if ($dependencyPins.dependency.Count -ne 7) { throw 'Unexpected Windows GS dependency closure.' }
+$dependencyArchives = Join-Path $work 'dependency-archives'
+$null = New-Item -ItemType Directory -Path $dependencyArchives
+foreach ($pin in $dependencyPins.dependency) {
+    $archivePath = Join-Path $dependencyArchives $pin.archive
+    Invoke-WebRequest -Uri $pin.url -OutFile $archivePath -TimeoutSec 120 -MaximumRedirection 3
+    if ((Get-Item -LiteralPath $archivePath).Length -ne $pin.archive_bytes -or
+        (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pin.archive_sha256) {
+        throw "Windows dependency source archive differs: $($pin.name)"
+    }
+}
+$dependencyBatch = Join-Path $work 'prepare-dependencies.cmd'
+$dependencyBody = @"
+@echo off
+call "$vcvars" >nul
+if errorlevel 1 exit /b 1
+"$dependencyPreparer" "$repo" "$dependencyArchives"
+exit /b %errorlevel%
+"@
+[IO.File]::WriteAllText($dependencyBatch, $dependencyBody.Replace("`r`n", "`n").Replace("`n", "`r`n"), $utf8)
+try {
+    $coldDeps = (Invoke-ProbeStep -Name 'Windows-dependencies-cold' -Executable $env:ComSpec -Arguments @(
+        '/d', '/c', 'prepare-dependencies.cmd') -Seconds 900 -WorkingDirectory $work) | ConvertFrom-Json
+    Assert-NativeAmd64 -Path $coldDeps.probe
+    $samplePaths = @([IO.File]::ReadAllLines((Join-Path $coldDeps.directory 'probe/imports.txt'), $utf8)) + @((Join-Path $coldDeps.prefix 'include/zlib.h'))
+    $sampleTimes = @{}
+    foreach ($path in $samplePaths) { $sampleTimes[$path] = (Get-Item -LiteralPath $path).LastWriteTimeUtc.Ticks }
+    $warmDeps = (Invoke-ProbeStep -Name 'Windows-dependencies-warm' -Executable $env:ComSpec -Arguments @(
+        '/d', '/c', 'prepare-dependencies.cmd') -Seconds 180 -WorkingDirectory $work) | ConvertFrom-Json
+    foreach ($path in $samplePaths) {
+        if ((Get-Item -LiteralPath $path).LastWriteTimeUtc.Ticks -ne $sampleTimes[$path]) { throw 'Warm dependencies rewrote an installed input.' }
+    }
+    if ($coldDeps.reused -ne $false -or $warmDeps.reused -ne $true -or
+        $coldDeps.identity -cne $warmDeps.identity -or $coldDeps.prefix_tree_sha256 -cne $warmDeps.prefix_tree_sha256 -or
+        $coldDeps.api_checks -ne 102 -or $warmDeps.api_checks -ne 102 -or
+        $coldDeps.c_runtime_checked_units -le 0 -or $warmDeps.c_runtime_checked_units -ne $coldDeps.c_runtime_checked_units -or
+        $samplePaths.Count -ne 10) { throw 'Missing cold/warm original dependency API and cache completion.' }
+    # A same-size corruption must fail before any build/probe writes to its log.
+    $header = Join-Path $coldDeps.prefix 'include/zlib.h'
+    $originalHeader = [IO.File]::ReadAllBytes($header)
+    $badHeader = [byte[]]$originalHeader.Clone(); $badHeader[0] = $badHeader[0] -bxor 1
+    $logLength = (Get-Item -LiteralPath $coldDeps.log).Length
+    try {
+        [IO.File]::WriteAllBytes($header, $badHeader)
+        $null = Invoke-ProbeStep -Name 'Windows-dependencies-corrupt-prefix' -Executable $env:ComSpec -Arguments @(
+            '/d', '/c', 'prepare-dependencies.cmd') -Seconds 180 -WorkingDirectory $work -ExpectedExit 1
+        $refusal = [IO.File]::ReadAllText((Join-Path $work 'Windows-dependencies-corrupt-prefix.stderr'), $utf8)
+        if ($refusal -notmatch 'Cached Windows GS dependencies changed' -or (Get-Item -LiteralPath $coldDeps.log).Length -ne $logLength) {
+            throw 'Modified dependency prefix was not refused before external build/probe execution.'
+        }
+    } finally { [IO.File]::WriteAllBytes($header, $originalHeader) }
+    $restoredDeps = (Invoke-ProbeStep -Name 'Windows-dependencies-after-control' -Executable $env:ComSpec -Arguments @(
+        '/d', '/c', 'prepare-dependencies.cmd') -Seconds 180 -WorkingDirectory $work) | ConvertFrom-Json
+    if ($restoredDeps.reused -ne $true -or $restoredDeps.identity -cne $coldDeps.identity -or
+        $restoredDeps.prefix_tree_sha256 -cne $coldDeps.prefix_tree_sha256 -or $restoredDeps.api_checks -ne 102) {
+        throw 'Original dependency prefix did not recover after restoring the exact owned header.'
+    }
+} catch {
+    # Retain bounded diagnostics when the Rust adapter points at its build log.
+    $dependencyRoot = Join-Path $repo '.work/gs-wgpu/windows-deps'
+    if (Test-Path -LiteralPath $dependencyRoot) {
+        Get-ChildItem -LiteralPath $dependencyRoot -Filter '*.log' -File -Recurse | ForEach-Object {
+            Write-Host $_.FullName; Get-Content -LiteralPath $_.FullName -Tail 45 | Write-Host
+        }
+    }
+    throw
+}
+$dependencyOriginPath = Join-Path $coldDeps.directory 'origin.json'
+$dependencyOrigin = Get-Content -LiteralPath $dependencyOriginPath -Raw | ConvertFrom-Json
+$dependencyReport = [ordered]@{
+    passed = $true; source_groups = 7; static_imports = 9; API_checks_per_run = 102; positive_API_runs = 3
+    source_files = ($dependencyPins.dependency.files | Measure-Object -Sum).Sum
+    identity = $coldDeps.identity; prefix_tree_SHA256 = $coldDeps.prefix_tree_sha256
+    prefix_files = $dependencyOrigin.prefix.files; prefix_bytes = $dependencyOrigin.prefix.bytes
+    Release_MD_commands_checked = $coldDeps.c_runtime_checked_units; JPEG_SIMD_enabled = $coldDeps.jpeg_simd_enabled
+    cold_and_warm_passed = $true; unchanged_warm_inputs = $true; same_size_corruption_refused_before_build = $true
+    exact_owned_header_restored_and_prefix_reused = $true; original_sources_unchanged = $true
+    probe_PE32plus_AMD64 = $true; probe_SHA256 = (Get-FileHash -LiteralPath $coldDeps.probe -Algorithm SHA256).Hash.ToLowerInvariant()
+    origin_SHA256 = (Get-FileHash -LiteralPath $dependencyOriginPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    toolchain = $dependencyOrigin.inputs.toolchain; GS_or_guest_CPU_started = $false
+}
 $readerRevision = (Invoke-ProbeStep -Name 'ISO-reader-commit' -Executable (Get-Command git.exe).Source -Arguments @(
     '-C', (Join-Path $repo 'third_party/ps2-web-recomp'), 'rev-parse', 'HEAD')).Trim()
 $cliReport = [ordered]@{
@@ -269,13 +356,13 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 4; passed = $true; HEAD = $head
-    scope = 'Native Windows x86_64 CLI, GS source preparation, owned build-process trees and explicit software D3D12 queue/fence; no original GS device or game.'
+    format = 5; passed = $true; HEAD = $head
+    scope = 'Native Windows x86_64 CLI, GS sources and static dependencies, owned build-process trees and explicit software D3D12 queue/fence; no original GS device or game.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
-    CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; Windows_CLI_executable_built = $true
+    CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; Windows_CLI_executable_built = $true
     Windows_GS_builder_implemented = $false; game_executable_built = $false
     physical_GPU_AV_FPS_or_game_acceptance = $false; goal_complete = $false
 }

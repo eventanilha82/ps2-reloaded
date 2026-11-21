@@ -9,6 +9,7 @@ pub mod gs_runtime;
 pub mod gs_source;
 mod gs_vulkan;
 pub mod gs_wgpu;
+pub mod gs_windows;
 mod linux_libraries;
 mod macos_libraries;
 mod native_inputs;

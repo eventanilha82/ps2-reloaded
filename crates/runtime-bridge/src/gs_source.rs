@@ -333,12 +333,34 @@ pub(crate) fn command(ctx: &ContextPaths, base: &Path, program: &str) -> Result<
     Ok(command)
 }
 
-#[derive(Debug, PartialEq)]
-struct Tree {
-    files: u64,
-    bytes: u64,
-    sha256: String,
-    rows: BTreeMap<String, String>,
+pub(crate) fn private_tree(directory: &Path) -> Result<()> {
+    for entry in fs::read_dir(directory)? {
+        let path = entry?.path();
+        let meta = fs::symlink_metadata(&path)?;
+        ensure!(
+            !meta.is_symlink(),
+            "GS build cache contains a symlink: {}",
+            path.display()
+        );
+        if meta.is_dir() {
+            private_tree(&path)?;
+        } else {
+            ensure!(
+                meta.is_file(),
+                "GS build cache contains an unsupported file type"
+            );
+            private_mutable_file(&path)?;
+        }
+    }
+    Ok(())
+}
+
+#[derive(Debug, PartialEq, Deserialize, Serialize)]
+pub(crate) struct Tree {
+    pub(crate) files: u64,
+    pub(crate) bytes: u64,
+    pub(crate) sha256: String,
+    pub(crate) rows: BTreeMap<String, String>,
 }
 
 fn tree_digest(rows: &BTreeMap<String, String>) -> String {
@@ -349,7 +371,12 @@ fn tree_digest(rows: &BTreeMap<String, String>) -> String {
     )
 }
 
-fn fingerprint(root: &Path, max_files: u64, max_bytes: u64, cancel: &AtomicBool) -> Result<Tree> {
+pub(crate) fn fingerprint(
+    root: &Path,
+    max_files: u64,
+    max_bytes: u64,
+    cancel: &AtomicBool,
+) -> Result<Tree> {
     fn walk(
         root: &Path,
         directory: &Path,

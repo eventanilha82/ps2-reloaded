@@ -583,6 +583,30 @@ confere rejeição de hardlinks e fechamento do handle. Ferramentas externas
 recebem um ambiente explícito com caminhos temporários privados e variáveis
 necessárias do Windows/MSVC/SDK. O preparador não compila ou inicializa o GS.
 
+As bibliotecas do GS Windows são construídas pelo mesmo adaptador Rust:
+
+```sh
+scripts/cargo.sh run --locked -p ps2-reloaded --example prepare_gs_windows -- --pins
+# No prompt x64 do MSVC, com os sete archives fixados já obtidos:
+prepare_gs_windows.exe . caminho/archives
+```
+
+`gs_windows` em `third_party/pins.toml` fixa versões, archives, inventários e
+opções das sete fontes originais. O build usa CMake/Ninja fora da fonte,
+clang-cl e SDK instalados, link estático e runtime C `/MD`. A receita desativa
+utilitários, testes e downloads opcionais dos projetos. JPEG usa NASM instalado
+quando disponível; o modo SIMD escolhido fica explícito no receipt.
+Fontes, ferramentas/headers selecionados do SDK, opções, arquivos do probe e
+prefixo instalado são vinculados por hash. O prefixo contém os notices originais.
+Reutilização verifica seu inventário completo; alterações são recusadas.
+
+O probe chama APIs reais de zlib, PNG, JPEG, FreeType, zstd, WebP e DirectX-Headers.
+Confere roundtrips próprios, formatos/ABI e os nove imports estáticos dentro do
+prefixo. Os comandos C/C++ gerados são conferidos quanto a `/MD`. A CI exige
+execuções fria/aquecida, preservação do cache e recusa de corrupção do mesmo
+tamanho antes de iniciar ferramentas. Esse gate prepara dependências; não
+compila ou inicializa o frontend GS/D3D12.
+
 Esses checks não iniciam GS ou CPU convidada, nem abrem janela/áudio. O `.exe`
 da CLI é o orquestrador; o builder e o executável de jogo GS/D3D12 permanecem
 pendentes. A suíte unitária Rust completa também mantém qualificação própria

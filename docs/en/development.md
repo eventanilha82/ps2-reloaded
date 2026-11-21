@@ -577,6 +577,30 @@ handle closure. External tools receive an explicit environment with private
 temporary paths and the required Windows/MSVC/SDK variables. The preparer
 does not compile or initialize the GS.
 
+Windows GS libraries are built by the same Rust adapter:
+
+```sh
+scripts/cargo.sh run --locked -p ps2-reloaded --example prepare_gs_windows -- --pins
+# In the installed x64 MSVC prompt, after obtaining the seven pinned archives:
+prepare_gs_windows.exe . path/archives
+```
+
+`gs_windows` in `third_party/pins.toml` pins versions, archives, inventories and
+options for the seven original sources. CMake/Ninja builds outside the source,
+using installed clang-cl/SDK, static libraries and the `/MD` C runtime. The
+recipe disables project utilities, tests and optional downloads. JPEG uses
+installed NASM when available; the selected SIMD mode is explicit in the receipt.
+Hashes bind sources, selected tools/SDK headers, options, probe inputs and the
+installed prefix. The prefix includes the original notices. Reuse verifies its
+entire inventory; changed files are rejected.
+
+The probe calls actual zlib, PNG, JPEG, FreeType, zstd, WebP and DirectX-Headers
+APIs. It checks own roundtrips, layouts/ABI and nine static imports within the
+prefix. Generated C/C++ commands are checked for `/MD`. CI requires cold/warm
+runs, cache preservation and same-size corruption refusal before tools start.
+This gate prepares dependencies; it does not build or initialize the GS/D3D12
+frontend.
+
 These checks start no GS or guest CPU and open no window/audio. The CLI `.exe`
 is the orchestrator; the GS/D3D12 builder and game executable remain pending.
 The full Rust unit suite also needs separate Windows qualification. This

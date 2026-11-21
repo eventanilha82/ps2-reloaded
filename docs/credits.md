@@ -68,6 +68,17 @@ o transporte do histórico ADPCM/PCM no estado e os gates Rust/CMake são nossos
 Só os targets de validação o selecionam; não é o DSP atual dos jogos.
 [Pin e limites](evidence/spu2-runtime-bridge.json).
 
+## Bibliotecas do build GS Windows
+
+O preparador reutiliza fontes originais de zlib (1.3.2, zlib), libpng
+(1.6.58, libpng-2.0), libjpeg-turbo (3.2.0, IJG/BSD), FreeType
+(2.14.3, FTL/GPLv2 ou posterior), zstd (1.5.7, BSD/GPLv2), WebP
+(1.6.0, BSD) e DirectX-Headers (1.619.1, MIT). Autoria e notices permanecem
+nos arquivos originais de cada projeto, copiados ao prefixo de dependências.
+Versões, URLs, hashes e notices específicos ficam em `gs_windows` no
+[pins.toml](../third_party/pins.toml). São dependências do componente gráfico;
+seu build isolado não homologa o GS ou jogos no Windows.
+
 ## Ferramentas de desenvolvimento
 
 Rust/Cargo e LLVM/Clang compilam a CLI e os binários nativos. Python/Bash

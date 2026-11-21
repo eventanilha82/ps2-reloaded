@@ -66,6 +66,17 @@ ADPCM/PCM state-history transport and Rust/CMake gates are ours. Only explicit
 check targets select it; it is not the current game DSP.
 [Pin and limits](../evidence/spu2-runtime-bridge.json).
 
+## Windows GS build libraries
+
+The preparer reuses original zlib (1.3.2, zlib), libpng (1.6.58, libpng-2.0),
+libjpeg-turbo (3.2.0, IJG/BSD), FreeType (2.14.3, FTL/GPLv2 or later),
+zstd (1.5.7, BSD/GPLv2), WebP (1.6.0, BSD) and DirectX-Headers
+(1.619.1, MIT) sources. Authorship and notices remain in each project's
+original files, copied to the dependency prefix. Exact versions, URLs,
+hashes and notice paths are in `gs_windows` in
+[pins.toml](../../third_party/pins.toml). These are graphics-component
+dependencies; their isolated build does not qualify Windows GS or games.
+
 ## Development tools
 
 Rust/Cargo and LLVM/Clang compile the CLI/native binaries. Python/Bash
