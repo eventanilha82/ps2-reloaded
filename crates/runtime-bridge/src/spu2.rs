@@ -25,10 +25,18 @@ impl Backend {
         }
     }
     pub fn snapshot_format(self, graphics: Graphics) -> Result<u32> {
+        Ok(self.snapshot_formats(graphics)?.0)
+    }
+    // Old origins stay verifiable; their binaries keep their original readers.
+    pub fn supports_snapshot_format(self, graphics: Graphics, format: u32) -> Result<bool> {
+        let (current, previous) = self.snapshot_formats(graphics)?;
+        Ok(format == current || previous.contains(&format))
+    }
+    fn snapshot_formats(self, graphics: Graphics) -> Result<(u32, &'static [u32])> {
         match (graphics, self) {
-            (Graphics::Metal, Self::WebRecomp) => Ok(12),
-            (Graphics::Metal, Self::Pcsx2) => Ok(13),
-            (Graphics::Wgpu, Self::WebRecomp) => Ok(11),
+            (Graphics::Metal, Self::WebRecomp) => Ok((16, &[12])),
+            (Graphics::Metal, Self::Pcsx2) => Ok((17, &[13])),
+            (Graphics::Wgpu, Self::WebRecomp) => Ok((15, &[10, 11])),
             _ => bail!(
                 "SPU2/{} is not qualified with GS/{}; no fallback selected",
                 self.name(),
@@ -51,9 +59,19 @@ mod tests {
                 assert!(audio.snapshot_format(graphics).is_err());
             }
         }
-        assert_eq!(Backend::WebRecomp.snapshot_format(Graphics::Metal)?, 12);
-        assert_eq!(Backend::Pcsx2.snapshot_format(Graphics::Metal)?, 13);
-        assert_eq!(Backend::WebRecomp.snapshot_format(Graphics::Wgpu)?, 11);
+        for (graphics, audio, current, readable) in [
+            (Graphics::Metal, Backend::WebRecomp, 16, vec![12, 16]),
+            (Graphics::Metal, Backend::Pcsx2, 17, vec![13, 17]),
+            (Graphics::Wgpu, Backend::WebRecomp, 15, vec![10, 11, 15]),
+        ] {
+            assert_eq!(audio.snapshot_format(graphics)?, current);
+            for format in 0..=32 {
+                assert_eq!(
+                    audio.supports_snapshot_format(graphics, format)?,
+                    readable.contains(&format)
+                );
+            }
+        }
         assert!(Backend::Pcsx2.snapshot_format(Graphics::Wgpu).is_err());
         assert!(Backend::parse("automatic").is_err());
         assert!(serde_json::from_value::<Backend>(serde_json::json!("unknown")).is_err());

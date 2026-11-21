@@ -75,6 +75,54 @@ def bounded(command, directory, env, name, timeout):
     return (directory / f"{name}.stdout").read_text()
 
 
+def kernel_thread_controls(receipt, work, env):
+    """Own host-state schema tests; separate from the independent EE mailbox."""
+    native = Path(receipt["runner"]).parent
+    stage = native.parents[1]
+    patch = tomllib.loads((ROOT / "patches/ps2-web-recomp-thread-state.toml").read_text())["files"][0]
+    source = stage / "runtime/src/kernel.cpp"
+    policy = stage / "runtime/src/state_format.hpp"
+    upstream = ROOT / "third_party/ps2-web-recomp/runtime/src/kernel.cpp"
+    if (source.is_symlink() or source.stat().st_nlink != 1
+            or hashlib.sha256(upstream.read_bytes()).hexdigest() != patch["before_sha256"]
+            or hashlib.sha256(source.read_bytes()).hexdigest() != patch["after_sha256"]
+            or policy.read_bytes() != (ROOT / "native/state_format.hpp").read_bytes()):
+        raise RuntimeError("Thread state must use the verified private codec and current family policy")
+    libraries = shlex.split(next(line.split("=", 1)[1] for line in (native / "build.ninja").read_text().splitlines()
+                                if line.startswith("  LINK_LIBRARIES =") and "libps2game.a" in line))
+    libraries.remove("libps2game.a")
+    libraries = [str(native / name) if name.endswith(".a") and not Path(name).is_absolute() else name
+                 for name in libraries]
+    helper = work / "kernel-thread-controls"
+    bounded(["clang++", "-std=c++20", "-O2", "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
+             "-I", str(stage / "runtime/include"), "-I", str(stage / "runtime/src"),
+             str(ROOT / "tests/kernel_thread_state.cpp"), "-o", str(helper), *libraries],
+            work, env, "kernel-thread-build", 60)
+    controls = json.loads(bounded([str(helper)], work, dict(env, ASAN_OPTIONS="detect_leaks=0"),
+                                  "kernel-thread-run", 15))
+    if controls["failures"] or controls["checks"] < 10000 or controls["payload_bytes"] != 756:
+        raise RuntimeError("Thread wire-format controls did not complete")
+    matrices = [
+        ("normal", [], 14, [2, 3, 4, 5, 6, 7, 14]),
+        ("wgpu", ["-DPS2_RELOADED_GS_HW=1"], 15, [10, 11, 15]),
+        ("metal-web", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1"], 16, [12, 16]),
+        ("metal-pcsx2", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1", "-DPS2_RELOADED_SPU2_PCSX2=1"], 17, [13, 17]),
+    ]
+    formats = {}
+    for name, flags, current, readable in matrices:
+        binary = work / ("state-formats-" + name)
+        bounded(["clang++", "-std=c++20", "-O2", "-I", str(stage / "runtime/src"), *flags,
+                 str(ROOT / "tests/state_formats.cpp"), "-o", str(binary)],
+                work, env, name + "-format-build", 30)
+        actual = json.loads(bounded([str(binary)], work, env, name + "-format-run", 5))
+        if actual != {"current": current, "accepted": readable}:
+            raise RuntimeError("Snapshot family gate differs: " + name)
+        formats[name] = actual
+    return {**controls, "formats": formats, "source_sha256": patch["after_sha256"],
+            "policy_sha256": hashlib.sha256(policy.read_bytes()).hexdigest(),
+            "scope": "Own Thread schema, all-byte truncations, invalid wait, legacy POD readers and actual four-family gate. ASan/UBSan instrument this helper and included kernel; other archive objects retain their normal build. No guest, scheduler, whole-state portability or campaign acceptance."}
+
+
 def vu_clip_controls(receipt, work, env, layout, expected):
     """Prove native VU1 dispatch over unchanged AOT/host inputs, without a window."""
     native = Path(receipt["runner"]).parent
@@ -375,6 +423,7 @@ def main():
                                  work, env, "build", 300))
     if receipt["elf_sha256"] != frozen["elf_sha256"] or receipt["iso_sha256"] != iso_sha:
         raise RuntimeError("Build receipt input identity differs")
+    kernel_controls = kernel_thread_controls(receipt, work, env) if args.suite == "ee" else None
     vu_controls = vu_clip_controls(receipt, work, env, layout, expected) if args.suite == "vu-clip" else None
     if args.suite == "fpu-div":
         include = Path(receipt["runner"]).parents[2] / "runtime/include"
@@ -527,7 +576,7 @@ def main():
                                "reference": expected[at:at + width].hex()})
     result = {"suite": args.suite, "fixture_sha256": frozen["elf_sha256"], "iso_sha256": iso_sha,
               "cache_story": cache_story, "vif_controls": vif_controls, "vu_controls": vu_controls,
-              "cpcond_controls": cpcond_controls,
+              "cpcond_controls": cpcond_controls, "kernel_thread_controls": kernel_controls,
               "runner_sha256": receipt["executable_sha256"],
               "cases": len(layout["cases"]), "mailbox_bytes": len(actual),
               "mailbox_equal": actual == expected, "mismatches": mismatches,

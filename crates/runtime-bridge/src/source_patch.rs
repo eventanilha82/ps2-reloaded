@@ -360,14 +360,19 @@ pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
 pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
     let mut patches = Vec::new();
     for text in [
-        include_str!("../../../patches/ps2-web-recomp-card-shutdown.toml"),
+        include_str!("../../../patches/ps2-web-recomp-system.toml"),
         include_str!("../../../patches/ps2-web-recomp-fpu-control.toml"),
         include_str!("../../../patches/ps2-web-recomp-vif.toml"),
         include_str!("../../../patches/ps2-web-recomp-video-timing.toml"),
+        include_str!("../../../patches/ps2-web-recomp-thread-state.toml"),
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
-    stage_files(upstream, destination, &patches, false)
+    stage_files(upstream, destination, &patches, false)?;
+    write_helper(
+        &destination.join("state_format.hpp"),
+        include_str!("../../../native/state_format.hpp"),
+    )
 }
 
 #[cfg(unix)]
@@ -494,13 +499,17 @@ mod tests {
             ),
             (
                 "",
-                include_str!("../../../patches/ps2-web-recomp-card-shutdown.toml"),
+                include_str!("../../../patches/ps2-web-recomp-system.toml"),
             ),
             (
                 "",
                 include_str!("../../../patches/ps2-web-recomp-fpu-control.toml"),
             ),
             ("", include_str!("../../../patches/ps2-web-recomp-vif.toml")),
+            (
+                "",
+                include_str!("../../../patches/ps2-web-recomp-thread-state.toml"),
+            ),
             (
                 "",
                 include_str!("../../../patches/ps2-web-recomp-video-timing.toml"),
@@ -688,7 +697,7 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
-    fn card_staging_preserves_substages_and_refuses_unknown_sources() {
+    fn runtime_staging_preserves_substages_and_refuses_unknown_sources() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let stamp = SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -701,6 +710,7 @@ mod tests {
         fs::create_dir_all(&destination).unwrap();
         for file in [
             "system.cpp",
+            "kernel.cpp",
             "cop.cpp",
             "vif.cpp",
             "hw.cpp",
@@ -720,9 +730,9 @@ mod tests {
             )
             .unwrap();
         }
-        fs::write(source.join("kernel.cpp"), "synthetic upstream sentinel").unwrap();
+        fs::write(source.join("keep.cpp"), "synthetic upstream sentinel").unwrap();
         fs::write(
-            destination.join("kernel.cpp"),
+            destination.join("keep.cpp"),
             "keep the earlier private adaptation",
         )
         .unwrap();
@@ -730,7 +740,25 @@ mod tests {
         let card = fs::read_to_string(destination.join("iop/sio2.cpp")).unwrap();
         let original_vif = fs::read_to_string(source.join("vif.cpp")).unwrap();
         std::os::unix::fs::symlink(source.join("vif.cpp"), destination.join("vif.cpp")).unwrap();
+        // A bad final recipe must not detach an earlier valid symlink.
+        let original_kernel = fs::read_to_string(source.join("kernel.cpp")).unwrap();
+        fs::write(source.join("kernel.cpp"), original_kernel.clone() + "\n").unwrap();
+        assert!(stage_runtime(&source, &destination).is_err());
+        assert!(
+            fs::symlink_metadata(destination.join("vif.cpp"))
+                .unwrap()
+                .is_symlink()
+        );
+        assert!(!destination.join("state_format.hpp").exists());
+        fs::write(source.join("kernel.cpp"), original_kernel).unwrap();
         stage_runtime(&source, &destination).unwrap();
+        let kernel = fs::read_to_string(destination.join("kernel.cpp")).unwrap();
+        assert!(kernel.contains("thread_fields(s, next)"));
+        assert!(kernel.contains("c.pc |= kUnwind"));
+        assert_eq!(
+            fs::read_to_string(destination.join("state_format.hpp")).unwrap(),
+            include_str!("../../../native/state_format.hpp")
+        );
         let system = fs::read_to_string(destination.join("system.cpp")).unwrap();
         let vif = fs::read_to_string(destination.join("vif.cpp")).unwrap();
         assert_ne!(vif, original_vif);
@@ -748,7 +776,7 @@ mod tests {
             card
         );
         assert_eq!(
-            fs::read_to_string(destination.join("kernel.cpp")).unwrap(),
+            fs::read_to_string(destination.join("keep.cpp")).unwrap(),
             "keep the earlier private adaptation"
         );
         assert_eq!(
@@ -766,7 +794,17 @@ mod tests {
             fs::read_to_string(destination.join("vif.cpp")).unwrap(),
             vif
         );
-        for file in ["system.cpp", "cop.cpp", "vif.cpp", "iop/sio2.cpp"] {
+        assert_eq!(
+            fs::read_to_string(destination.join("kernel.cpp")).unwrap(),
+            kernel
+        );
+        for file in [
+            "system.cpp",
+            "kernel.cpp",
+            "cop.cpp",
+            "vif.cpp",
+            "iop/sio2.cpp",
+        ] {
             let path = source.join(file);
             let original = fs::read_to_string(&path).unwrap();
             fs::write(&path, original + "\n").unwrap();

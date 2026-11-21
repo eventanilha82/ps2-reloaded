@@ -111,8 +111,9 @@ transactional rollback guarantee. Readbacks/waits occur at state boundaries,
 without a new wait in normal frames.
 
 GS/Metal format 4 retains this transport and reads 1/2/3 with their missing
-data. GS/wgpu stays on format 2; machine snapshots remain v12/v13 according
-to the mixer. Interchange with full PCSX2 and interlace history remain unaccepted.
+data. GS/wgpu stays on format 2. The machine envelope uses v16/v17 according
+to the mixer and reads legacy v12/v13; [C68](architecture.md#snapshots-and-ee-threads)
+versions only the EE-thread fields. Interchange with full PCSX2 and interlace history remain unaccepted.
 
 The gate compares a restored session against continuous original Metal, with
 no oracle load. It includes 96 histories at 1×/2×/4×, physical planes at

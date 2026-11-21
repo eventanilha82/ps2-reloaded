@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+- **Estado EE (C68):** threads usam campos explícitos, sem padding ABI nos
+  novos formatos. Leitura legada preservada por família de renderer/mixer;
+  memory cards e headers AOT permanecem separados desse contrato.
+
+- **MIN/MAX EE (C67):** seleção lógica conserva zeros, subnormais e expoente
+  estendido sem flush de entrada. Flags, comparações e VU preservam seus
+  caminhos existentes.
+
 - **Coerência GS/Metal (C66):** crescimento preserva os campos GPU e os
   uploads CPU pendentes; margens são sincronizadas antes do mapeamento.
   Cobertura física conservadora, descarte por autoridade de escrita e

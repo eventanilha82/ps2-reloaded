@@ -273,15 +273,6 @@ target_compile_definitions(ps2runtime PUBLIC "PS2_RELOADED_EE_FPU_REVISION=\"{re
     Ok(patched.replace(before, after))
 }
 
-pub fn exit_unwind_kernel(original: &str) -> Result<String> {
-    let before = "case 0x04: halt(\"Exit\"); break;";
-    ensure!(
-        original.matches(before).count() == 1,
-        "Exit handler changed; re-audit upstream"
-    );
-    Ok(original.replace(before, "case 0x04: halt(\"Exit\"); c.pc |= kUnwind; break; // PS2Recomp-RS: Exit never returns to guest code."))
-}
-
 #[cfg(unix)]
 fn link_directory(source: &Path, destination: &Path) -> Result<()> {
     std::os::unix::fs::symlink(source, destination)?;
@@ -329,12 +320,7 @@ fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
     for entry in fs::read_dir(ctx.upstream().join("runtime/src"))? {
         let entry = entry?;
         let destination = stage.join("runtime/src").join(entry.file_name());
-        if entry.file_name() == "kernel.cpp" {
-            fsx::write_atomic(
-                &destination,
-                exit_unwind_kernel(&fs::read_to_string(entry.path())?)?,
-            )?;
-        } else if entry.file_name() == "gs" {
+        if entry.file_name() == "gs" {
             source_patch::stage(&entry.path(), &destination)?;
         } else if entry.file_name() == "iop" {
             source_patch::stage_iop(&entry.path(), &destination)?;

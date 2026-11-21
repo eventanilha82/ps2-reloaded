@@ -64,6 +64,34 @@ GoW I e II compartilham PS2 Web Recomp → wgpu → Metal. Código recompilado,
 receipts, locks e cards são próprios de cada título; correções gerais do
 runtime são compartilhadas. [Compatibilidade](compatibility.md).
 
+## Snapshots e threads EE
+
+O snapshot da máquina tem um identificador por família de renderer/mixer.
+A política em `native/state_format.hpp` é compartilhada pelo cabeçalho da
+máquina e pelo kernel; a CLI mantém os mesmos contratos para verificar
+origens antigas.
+
+| Família | Escrita atual | Leitura legada |
+|---|---|---|
+| Runtime normal | 14 | 2–7 |
+| GS/wgpu, SPU2 Web Recomp | 15 | 10/11 |
+| GS/Metal, SPU2 Web Recomp | 16 | 12 |
+| GS/Metal, SPU2 PCSX2 | 17 | 13 |
+
+C68 grava cada campo de `Thread`, incluindo os bits de todos os registradores,
+em **756 bytes**. O POD legado usa 768 bytes no ABI ARM64 medido, incluindo
+12 bytes de padding. A leitura antiga permanece por POD; a nova lê primeiro
+uma thread temporária e só a substitui após completar os campos e validar
+`wait`. Isso protege esse registro contra truncamento, sem tornar o load
+inteiro transacional. Outros PODs e a ordem de bytes nativa continuam no
+formato; não há promessa de portabilidade integral.
+
+A preparação comum aplica a mesma receita no build, refresh e GS. Os 13
+headers ligados ao AOT permanecem iguais; a política participa da identidade
+do cache GS. Executáveis antigos mantêm seus leitores antigos: verificar um
+receipt anterior não lhes permite carregar os formatos novos. Memory cards
+continuam separados. [Regressões e limites](evidence/kernel-thread-fields.json).
+
 ## Resolução e responsabilidade de cada camada
 
 Rust coordena configuração, validação e execução. O backend GS/wgpu faz
@@ -253,7 +281,7 @@ duas unidades IOP substituídas e liga a ponte/DSP originais. O backend é
 registrado no receipt e confirmado pelo executável; o padrão continua
 web-recomp. Os targets de validação permanecem separados. O SPU2 vigente será retirado após aceitar o substituto
 nos dois jogos, estado, MMIO/DMA, pacote, EOF, AV sync, áudio e desempenho.
-A candidata permanece opt-in até esse aceite. Snapshots GS/Metal usam v12
-com web-recomp e v13 com pcsx2; o cabeçalho recusa combinações incompatíveis
-antes de ler CPU/RAM. Receipts antigos sem campo SPU2 conservam o contrato
+A candidata permanece opt-in até esse aceite. Snapshots GS/Metal usam v16
+com web-recomp e v17 com pcsx2, lendo respectivamente v12 e v13 legados;
+o cabeçalho recusa combinações incompatíveis antes de ler CPU/RAM. Receipts antigos sem campo SPU2 conservam o contrato
 anterior; memory cards não mudam. [Contrato e limites](audio-timing.md#componente-dsp-original-em-arm64).

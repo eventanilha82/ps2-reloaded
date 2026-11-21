@@ -114,8 +114,9 @@ GPU posterior não tem garantia de rollback transacional. Readbacks e esperas
 ocorrem na fronteira de estado, sem nova espera por frame normal.
 
 GS/Metal formato 4 mantém esse transporte e lê 1/2/3 com seus dados ausentes.
-GS/wgpu continua no formato 2; snapshots da máquina permanecem v12/v13
-conforme o mixer. Intercâmbio com o aplicativo PCSX2 e histórico de
+GS/wgpu continua no formato 2. O envelope da máquina usa v16/v17 conforme
+o mixer e lê v12/v13 legados; [C68](architecture.md#snapshots-e-threads-ee)
+versiona somente os campos de threads EE. Intercâmbio com o aplicativo PCSX2 e histórico de
 entrelaçamento continuam fora do aceite.
 
 O gate compara a sessão retomada com o Metal original contínuo, sem load

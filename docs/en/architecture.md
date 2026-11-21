@@ -57,6 +57,33 @@ a per-game lock. The Rust supervisor waits for and reaps its process group.
 The upstream native VU worker is a separate runtime lifecycle detail.
 State/receipt format changes after a release require tested migration.
 
+## Snapshots and EE threads
+
+Machine snapshots have a distinct identifier per renderer/mixer family.
+`native/state_format.hpp` shares the policy between the machine header and
+kernel; the CLI retains matching contracts when verifying old origins.
+
+| Family | Current writer | Legacy reader |
+|---|---|---|
+| Normal runtime | 14 | 2–7 |
+| GS/wgpu, Web Recomp SPU2 | 15 | 10/11 |
+| GS/Metal, Web Recomp SPU2 | 16 | 12 |
+| GS/Metal, PCSX2 SPU2 | 17 | 13 |
+
+C68 writes each `Thread` field, including every register's raw bits, in
+**756 bytes**. The legacy POD occupies 768 bytes in the measured ARM64 ABI,
+including 12 padding bytes. Older records retain their POD reader; new records
+load into a temporary thread and replace the destination only after complete
+fields and a valid `wait`. This protects that record against truncation;
+it does not make whole-state loading transactional. Other PODs and native
+byte order remain; the entire format is not guaranteed portable.
+
+Common staging applies the recipe during builds, refreshes and GS builds.
+The 13 AOT-bound headers stay equal; the GS cache identity includes the policy.
+Old executables retain their old readers: verifying an older receipt does
+not enable that executable to read new formats. Memory cards stay separate.
+[Regressions and limits](../evidence/kernel-thread-fields.json).
+
 ## Warm AOT and resolution
 
 `build` translates and compiles the game. `compile-vu` extends VU coverage;
@@ -248,7 +275,7 @@ and link the original bridge/DSP. The receipt records the backend and the
 executable confirms it; web-recomp remains the default. Check targets stay
 separate. The current SPU2 will be retired after substitute acceptance
 in both games, state, MMIO/DMA, packaging, EOF, AV sync, audio and performance.
-The candidate stays opt-in until that acceptance. GS/Metal snapshots use v12
-with web-recomp and v13 with pcsx2; the header rejects incompatible combinations
-before reading CPU/RAM. Older receipts without an SPU2 field retain their
+The candidate stays opt-in until that acceptance. GS/Metal snapshots use v16
+with web-recomp and v17 with pcsx2, reading legacy v12 and v13 respectively;
+the header rejects incompatible combinations before reading CPU/RAM. Older receipts without an SPU2 field retain their
 previous contract; memory cards are unchanged. [Contract and limits](audio-timing.md#original-dsp-component-on-arm64).

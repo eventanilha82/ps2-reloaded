@@ -136,11 +136,10 @@ fn validate_origin(origin: &Origin, build: &NativeBuild) -> Result<()> {
         .require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
     ensure!(
         build.backend == Backend::Metal
-            && origin.snapshot_format
-                == origin
-                    .spu2
-                    .unwrap_or_default()
-                    .snapshot_format(build.backend)?,
+            && origin
+                .spu2
+                .unwrap_or_default()
+                .supports_snapshot_format(build.backend, origin.snapshot_format)?,
         "Unsupported native GS resource/state contract"
     );
     crate::gs_metal::verify_inventory(&origin.metal_resource_files)?;

@@ -82,7 +82,7 @@ def main():
     origin = json.loads((artifact / "origin.json").read_text())
     if selected.get("spu2") != args.spu2 or origin.get("spu2") != args.spu2:
         raise RuntimeError("Native SPU2 selection missing from receipt/origin")
-    if origin["snapshot_format"] != (13 if args.spu2 == "pcsx2" else 12):
+    if origin["snapshot_format"] != (17 if args.spu2 == "pcsx2" else 16):
         raise RuntimeError("Native SPU2 snapshot contract differs")
     library_bundle = origin["library_bundle"]
     libraries = artifact / "libraries" / library_bundle["identity"]
@@ -137,7 +137,7 @@ def main():
     if "[state] loaded frame 2" not in (work / "state-load.stderr").read_text():
         raise RuntimeError("Same-backend snapshot did not restore its saved frame")
     wrong = bytearray(data)
-    struct.pack_into("<I", wrong, 8, 12 if args.spu2 == "pcsx2" else 13)
+    struct.pack_into("<I", wrong, 8, 16 if args.spu2 == "pcsx2" else 17)
     wrong_path = work / "own-wrong-audio-version.state"
     wrong_path.write_bytes(wrong)
     rejected = subprocess.run([*direct, "--load-state", str(wrong_path)], cwd=work, env=env,

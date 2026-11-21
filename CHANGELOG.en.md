@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+- **EE state (C68):** threads use explicit fields without ABI padding in
+  new formats. Legacy reading stays distinct per renderer/mixer family;
+  memory cards and AOT headers remain separate from this contract.
+
+- **EE MIN/MAX (C67):** logical selection preserves zeros, subnormals and
+  extended exponents without input flush. Flags, comparisons and VU retain
+  their existing paths.
+
 - **GS/Metal coherence (C66):** target growth preserves GPU fields and
   pending CPU uploads; margins are synchronized before mapping.
   Conservative physical coverage, write-authority discard and partial

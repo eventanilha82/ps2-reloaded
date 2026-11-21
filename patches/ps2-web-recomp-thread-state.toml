@@ -1,0 +1,71 @@
+# Audited kernel.cpp: existing Exit handoff and explicit EE-thread state fields.
+# PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+
+[[files]]
+path = "kernel.cpp"
+before_sha256 = "4764557939bb8a9de8251425543a801d84ce3d516f4dab8da02ddf849b79a742"
+after_sha256 = "e11d1514c3a4f4e571bf29dff95c186c2bf9f0b7eef14020e2f7c1ed66cec05b"
+
+[[files.edits]]
+before = '''#include "ps2/state.hpp"'''
+after = '''#include "ps2/state.hpp"
+#include "state_format.hpp"'''
+
+[[files.edits]]
+before = '''case 0x04: halt("Exit"); break;'''
+after = '''case 0x04: halt("Exit"); c.pc |= kUnwind; break; // PS2Recomp-RS: Exit never returns to guest code.'''
+
+[[files.edits]]
+before = '''void state(ps2::state::Stream &s) {
+    s.tag("eekern");
+    if (s.saving() && (g_in_handler || !g_guest_calls.empty())) throw std::runtime_error("the EE is inside an interrupt handler");
+    s.map(g_threads);'''
+after = '''namespace {
+void thread_fields(ps2::state::Stream &s, Thread &t) {
+    static_assert(sizeof(int) == 4);
+    s.pod(t.id);
+    s.pod(t.status);
+    s.pod(t.priority);
+    s.pod(t.init_priority);
+    s.pod(t.entry);
+    s.pod(t.stack);
+    s.pod(t.stack_size);
+    s.pod(t.gp);
+    s.pod(t.heap);
+    s.pod(t.option);
+    s.pod(t.attr);
+    s.pod(t.wakeups);
+    s.pod(t.suspends);
+    std::uint32_t wait = t.wait;
+    s.pod(wait);
+    if (s.loading()) {
+        if (wait > kWaitSema) throw std::runtime_error("invalid EE thread wait type");
+        t.wait = static_cast<WaitType>(wait);
+    }
+    s.pod(t.wait_id);
+    s.pod(t.order);
+    for (auto &reg : t.context.r) for (auto &word : reg.w) s.pod(word);
+    for (auto &word : t.context.hi.w) s.pod(word);
+    for (auto &word : t.context.lo.w) s.pod(word);
+    s.pod(t.context.sa);
+    s.pod(t.context.pc);
+    for (auto &word : t.context.f) s.pod(word);
+    s.pod(t.context.facc);
+    s.pod(t.context.fcr31);
+}
+void thread_state(ps2::state::Stream &s, Thread &t) {
+    if (s.version() < ps2::state::kThreadFieldsFormat) { s.pod(t); return; }
+    if (s.loading()) {
+        Thread next{};
+        thread_fields(s, next);
+        t = next;
+    } else {
+        thread_fields(s, t);
+    }
+}
+} // namespace
+
+void state(ps2::state::Stream &s) {
+    s.tag("eekern");
+    if (s.saving() && (g_in_handler || !g_guest_calls.empty())) throw std::runtime_error("the EE is inside an interrupt handler");
+    s.map(g_threads, [&s](Thread &t) { thread_state(s, t); });'''

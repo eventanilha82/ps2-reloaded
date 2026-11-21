@@ -20,7 +20,7 @@ sizes/incomplete reads are refused as writable cards. A new path represents
 an unformatted card; the game formats/saves it. No automatic format conversion.
 
 Implementation: `ps2-web-recomp-card-io.toml`,
-`ps2-web-recomp-card-shutdown.toml` and the runtime filesystem boundary.
+`ps2-web-recomp-system.toml` and the runtime filesystem boundary.
 Complete-file replacement follows the reused SDK persistence contract.
 
 ## CDVD calendar

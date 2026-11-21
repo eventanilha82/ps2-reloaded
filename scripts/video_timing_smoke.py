@@ -119,13 +119,13 @@ def main():
         for path in (continuous, seed, resumed):
             with path.open("rb") as source:
                 magic, version = struct.unpack("<8sI", source.read(12))
-            if magic != b"PS2STATE" or version != 7:
+            if magic != b"PS2STATE" or version != 14:
                 raise RuntimeError("Unexpected normal snapshot layout")
         report["state_restoration"].append({"mode": mode, "continuous": straight,
             "resumed": loaded, "continuous_snapshot_sha256": sha(continuous),
             "seed_snapshot_sha256": sha(seed), "resumed_snapshot_sha256": sha(resumed),
             "whole_own_snapshot_equal": continuous.read_bytes() == resumed.read_bytes(),
-            "format": 7, "scope": "Own idle program, same frames/cycles and completed mailbox"})
+            "format": version, "scope": "Own idle program, same frames/cycles and completed mailbox"})
     if sha(runner) != runner_sha or sha(iso) != receipt["iso_sha256"]:
         raise RuntimeError("Timing input or runner changed during qualification")
     report["complete"] = True

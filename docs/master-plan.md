@@ -93,9 +93,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   432 contextos AOT; chave relacional/VU e implementação de flags preservadas.
   AOT/GS novos dos GoWs e retomadas curtas em 2× conferidos; dados físicos
   adicionais e progressão ampliada continuam abertos. [C67](evidence/fpu-minmax.json).
-- [ ] Versionar a serialização de threads EE por campos, com leitura legada.
-  O POD atual inclui padding ABI; as diferenças brutas permanecem registradas.
-  [Diagnóstico](evidence/kernel-thread-state.json).
+- [x] Threads EE por campos com leitura legada: 10.784 controles próprios,
+  matriz das quatro famílias e cadência normal conferidas. Os dois GoWs em
+  2× retomam estados novos/antigos e igualam o estado bruto final contínuo,
+  ciclos, amostras de imagem e PCM. Outros PODs/ABI e validação global
+  permanecem abertos. [C68](evidence/kernel-thread-fields.json).
 
 - [x] Condição de desvio DMA: seis observações publicadas e oito contratos
   BC0 de delay/annul, com 196.914 controles MMIO/estado próprios. Não homologa
@@ -264,7 +266,7 @@ a homologação parcial e a campanha completa como critérios explícitos.
   115 checks DMA/IRQ/estado e duas retomadas em processos novos.
   Sem adoção pelos jogos. [Escopo](evidence/spu2-runtime-bridge.json).
 - [x] Seleção SPU2 no Rust/CLI/CMake: candidata opt-in, identidade de cache,
-  receipt e log; snapshots v12/v13 separados. CLI com programa próprio,
+  receipt e log; formatos v16/v17 separados e leitura legada v12/v13. CLI com programa próprio,
   compatibilidade de receipt antigo e loads dos dois jogos conferidos.
   Replays v13/GS3 C56 conservam todos os 61 frames pós-load, estado final
   inteiro e PCM por jogo. O pacote C56 reproduz esse gate com AOT novo;

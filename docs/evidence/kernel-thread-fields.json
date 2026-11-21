@@ -1,0 +1,318 @@
+{
+  "format": 1,
+  "date": "2026-11-20",
+  "contribution": "C68",
+  "scope": "Versioned field-wise EE Thread payloads and exact legacy reading, common private staging for build/refresh/GS, plus finite own/native and two-game integration checks. No full snapshot portability or milestone acceptance.",
+  "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "source_preimage_SHA256": "4764557939bb8a9de8251425543a801d84ce3d516f4dab8da02ddf849b79a742",
+  "derived_kernel_SHA256": "e11d1514c3a4f4e571bf29dff95c186c2bf9f0b7eef14020e2f7c1ed66cec05b",
+  "derived_system_SHA256": "bf329126a332ae8eb3a9a4c9fdb419d87d63b6f6ab1aca1665eee6c80a30a9ef",
+  "payload": {
+    "new_bytes": 756,
+    "legacy_ARM64_POD_bytes": 768,
+    "named_32bit_words": 189,
+    "ABI_padding_bytes_removed": 12,
+    "thread_context_words": 172,
+    "raw_register_bits_preserved": true,
+    "legacy_reading": "Original POD for legacy families; no rewrite or normalization of old files.",
+    "new_reading": "Temporary Thread committed only after complete field reads and valid wait enum; not whole-machine transactionality."
+  },
+  "formats": {
+    "normal": {
+      "current": 14,
+      "accepted": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        14
+      ]
+    },
+    "wgpu": {
+      "current": 15,
+      "accepted": [
+        10,
+        11,
+        15
+      ]
+    },
+    "metal-web": {
+      "current": 16,
+      "accepted": [
+        12,
+        16
+      ]
+    },
+    "metal-pcsx2": {
+      "current": 17,
+      "accepted": [
+        13,
+        17
+      ]
+    }
+  },
+  "CXX_compile_controls": {
+    "kernel_and_system_syntax_checks": 8,
+    "executed_policy_matrices": 4,
+    "policy_versions_checked_per_matrix": 32,
+    "failures": 0
+  },
+  "own_thread_contract": {
+    "checks": 10784,
+    "failures": 0,
+    "payload_bytes": 756,
+    "legacy_bytes": 768,
+    "formats": {
+      "normal": {
+        "current": 14,
+        "accepted": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          14
+        ]
+      },
+      "wgpu": {
+        "current": 15,
+        "accepted": [
+          10,
+          11,
+          15
+        ]
+      },
+      "metal-web": {
+        "current": 16,
+        "accepted": [
+          12,
+          16
+        ]
+      },
+      "metal-pcsx2": {
+        "current": 17,
+        "accepted": [
+          13,
+          17
+        ]
+      }
+    },
+    "source_sha256": "e11d1514c3a4f4e571bf29dff95c186c2bf9f0b7eef14020e2f7c1ed66cec05b",
+    "policy_sha256": "7ae2e350e599a7fe0305381eeb89d0901d2d5ede8c7772896085392521b03629",
+    "scope": "Own Thread schema, all-byte truncations, invalid wait, legacy POD readers and actual four-family gate. ASan/UBSan instrument this helper and included kernel; other archive objects retain their normal build. No guest, scheduler, whole-state portability or campaign acceptance."
+  },
+  "independent_EE_regression": {
+    "cases": 52,
+    "mailbox_bytes": 896,
+    "mailbox_equal": true,
+    "mailbox_SHA256": "1c381111c265b3651583da634f1ae1c1eaa7d1e0f0c717704d4e3692d551dfd5",
+    "scope": "Unchanged frozen EE differential fixture; not an independent oracle for the host snapshot schema."
+  },
+  "normal_runtime_video_regression": {
+    "mode_cases": 6,
+    "native_runs": 30,
+    "state_restorations": 2,
+    "whole_own_snapshots_equal": true,
+    "failures": 0,
+    "snapshot_format": 14,
+    "report_annotation": "The original successful run checked actual binary format14 but recorded a stale literal7. A separate retained annotation parses all six snapshot headers as14; future script output now uses that parsed value. No execution rerun."
+  },
+  "actual_native_header_controls": {
+    "runner_family": 17,
+    "controls": 5,
+    "other_families_refused": [
+      12,
+      14,
+      15,
+      16
+    ],
+    "own_family_minimal_payload_refused_as_truncated": 17,
+    "full_positive_loads": "Real17 own state and13 legacy seed in both game replays."
+  },
+  "games": {
+    "gow1": {
+      "backend": "GS/Metal",
+      "SPU2": "pcsx2",
+      "internal_scale": 2,
+      "AOT_archive_SHA256": "a3a8878bc53f648df8d847100ddb7c7e28bfbe86dc913fcb75bda1a4e3591f27",
+      "AOT_headers_unchanged": 13,
+      "new_runner_SHA256": "5d53eb803d00f8caa281795a037ac3ecc2789000dd099a065fe3ada1fba10968",
+      "new_snapshot_format": 17,
+      "GS_session_format": 4,
+      "legacy_seed_format": 13,
+      "seed_frame": 3000,
+      "final_snapshot_frame": 3060,
+      "stop_frame": 3061,
+      "whole_raw_final_snapshot_SHA256": "0fd4996f767e58141e6b302b8df37a27097a500009a21b42fdf9540b910ed254",
+      "whole_raw_final_snapshot_bytes": 45775165,
+      "whole_state_equal_own_resume_and_continuous": true,
+      "whole_state_equal_legacy_migration_and_own_resume": true,
+      "raw_state_normalized": false,
+      "EE_cycles": 15060472565,
+      "all_comparisons": {
+        "own_resume_equals_continuous": {
+          "whole_raw_equal": true,
+          "different_common_bytes": 0,
+          "length_delta": 0,
+          "first_different_offsets": []
+        },
+        "legacy_migration_equals_own_resume": {
+          "whole_raw_equal": true,
+          "different_common_bytes": 0,
+          "length_delta": 0,
+          "first_different_offsets": []
+        },
+        "final_sample_equal_C66_all_three": true,
+        "boot_samples_equal_C67": {
+          "frame_02400.ppm": true,
+          "frame_01200.ppm": true
+        },
+        "boot_full_WAV_equal_C67": true,
+        "cycles_equal_all_three": true,
+        "cycles_equal_C67": true,
+        "resume_full_WAV_PCM_equal_C67": true,
+        "continuous_PCM_tail_equals_resume": true,
+        "card_copy_unchanged": true
+      },
+      "sampled_boot_frames": [
+        1200,
+        2400
+      ],
+      "sampled_postload_frames_per_replay": [
+        3060
+      ],
+      "resumed_PCM_stereo_frames": 48880,
+      "resumed_PCM_SHA256": "2a7ce2755a17267db129865c6ada730c6f7551ae84e3551cfbcd0148d83912e3",
+      "resumed_WAV_SHA256": "921d660e0d15bdfee380cfad1477d7cc2fd697ed561241848ca5e77e34a1dae6",
+      "retained_bytes": 100932796,
+      "retained_limit_bytes": 134217728,
+      "raw_state_WAV_files_created": 0
+    },
+    "gow2": {
+      "backend": "GS/Metal",
+      "SPU2": "pcsx2",
+      "internal_scale": 2,
+      "AOT_archive_SHA256": "872d7e571a9da6bdce9fce95615ddd870e6cdb0e8ad7ea9583415b44832642ab",
+      "AOT_headers_unchanged": 13,
+      "new_runner_SHA256": "7d2f7c7da147d14f26a21ec0a840877062d0ac7676c250ced71cd5ae282c0a33",
+      "new_snapshot_format": 17,
+      "GS_session_format": 4,
+      "legacy_seed_format": 13,
+      "seed_frame": 3000,
+      "final_snapshot_frame": 3060,
+      "stop_frame": 3061,
+      "whole_raw_final_snapshot_SHA256": "f0cc212f5d0520bada105adfdf99d01fb23f5adcabff80718c5fdbe30ed5077b",
+      "whole_raw_final_snapshot_bytes": 45897439,
+      "whole_state_equal_own_resume_and_continuous": true,
+      "whole_state_equal_legacy_migration_and_own_resume": true,
+      "raw_state_normalized": false,
+      "EE_cycles": 15060472565,
+      "all_comparisons": {
+        "own_resume_equals_continuous": {
+          "whole_raw_equal": true,
+          "different_common_bytes": 0,
+          "length_delta": 0,
+          "first_different_offsets": []
+        },
+        "legacy_migration_equals_own_resume": {
+          "whole_raw_equal": true,
+          "different_common_bytes": 0,
+          "length_delta": 0,
+          "first_different_offsets": []
+        },
+        "final_sample_equal_C66_all_three": true,
+        "boot_samples_equal_C67": {
+          "frame_02400.ppm": true,
+          "frame_01200.ppm": true
+        },
+        "boot_full_WAV_equal_C67": true,
+        "cycles_equal_all_three": true,
+        "cycles_equal_C67": true,
+        "resume_full_WAV_PCM_equal_C67": true,
+        "continuous_PCM_tail_equals_resume": true,
+        "card_copy_unchanged": true
+      },
+      "sampled_boot_frames": [
+        1200,
+        2400
+      ],
+      "sampled_postload_frames_per_replay": [
+        3060
+      ],
+      "resumed_PCM_stereo_frames": 48880,
+      "resumed_PCM_SHA256": "8911b47aec1e8afd422aa639e3bd30e1806289763627f1f719b5350a56ec1e23",
+      "resumed_WAV_SHA256": "aac2e6d07b3976d575337c431ad3a17056c0e743152eb6746bd08c50399e3603",
+      "retained_bytes": 103989436,
+      "retained_limit_bytes": 134217728,
+      "raw_state_WAV_files_created": 0
+    }
+  },
+  "integrity": {
+    "build_protected_input_count": 494,
+    "replay_protected_input_count": 502,
+    "protected_inputs_preserved": true,
+    "old_format13_origins_verify_with_new_CLI": true,
+    "same_AOT_archives_and_13_headers_reused": true,
+    "GS_session_and_resource_hashes_preserved": true,
+    "state_policy_in_actual_GS_input_fingerprint": true,
+    "canonical_release_CLI_rebuilt": "An intentional tool update is explicitly separated from immutable game/input pins.",
+    "staging_preimage_validation": "Bad final kernel preimage rejects before any earlier valid symlink detaches; repeated staging and unknown-source refusal in Rust unit tests."
+  },
+  "attempt_accounting": [
+    {
+      "attempt": "games-build-01",
+      "result": "Debug CLI verification exceeded60s; stdout and exit0 arrived during cooperative stop. Retained as timed-out attempt, not counted as a passing gate."
+    },
+    {
+      "attempt": "games-build-02",
+      "result": "Stopped before any child in immutable-input preflight because rebuilt canonical release CLI was still treated as an old pin."
+    },
+    {
+      "attempt": "games-build-03",
+      "result": "Production CLI,180s verify budgets, intentional canonical-tool hash update recorded; all six build/verify processes passed."
+    }
+  ],
+  "files_SHA256": {
+    "native/state_format.hpp": "7ae2e350e599a7fe0305381eeb89d0901d2d5ede8c7772896085392521b03629",
+    "patches/ps2-web-recomp-thread-state.toml": "0999271f4ab1748f1d79420c57a5ba4c064ded967083d659dd9ee040ade8521e",
+    "patches/ps2-web-recomp-system.toml": "d2d07063249a6f7c846a52faebe9ea480b2618b89f24f8032689c12f86ce4934",
+    "patches/ps2-web-recomp-gs-hardware.toml": "daf5f8a565516f61f2d30d549e702019ff9321e4b6c4e768b81753ca4918fa84",
+    "crates/runtime-bridge/src/lib.rs": "0979b2b3f95709a6b8adc330a0b822db2396816298500185c42cfa2844a27dde",
+    "crates/runtime-bridge/src/source_patch.rs": "20d67c16c0f961a202bf49ab6d7ecd299899bbbf84c36eb0c869d45f30495683",
+    "crates/runtime-bridge/src/spu2.rs": "b26ef10495f8b04c5f563f3792b81f2a70cbbeac900ed2a20064d0acedb2840e",
+    "crates/runtime-bridge/src/gs_runtime.rs": "4cf959a8a16e9ff650e7b9dd6b222bf17956dd9b61e89a514e669fd62432932b",
+    "tests/kernel_thread_state.cpp": "323b01330368618856dd5c4d6761e932719cd53debd4b2f4eebb40b1aad049d8",
+    "tests/state_formats.cpp": "7d6c138786248481f1afcdb75ca9dfd50d93f863ee90f3a6692f9c4a0d563ca7",
+    "scripts/ee_reference_smoke.py": "eb3faccc26f236f410508dcc311d4bdb281fa99f7f145cd05764aaa7a419d771",
+    "scripts/gs_native_smoke.py": "c3eb1029fd84fc37d984fdd063182f0dc90d3bb7984248d246374d64431028be",
+    "scripts/video_timing_smoke.py": "a70f3b6606824c09497e4070c8fa5462cbd429e8b199109f3aeb987530089f3e"
+  },
+  "private_receipts_SHA256": {
+    ".work/m5-thread-state/2026-11-20/proposal-01/result.json": "263c15c284b385e4b77ad0246bdf5207e489ee570283cdbd236c85a2c695f09e",
+    ".work/m5-thread-state/2026-11-20/proposal-check-01/result.json": "036bb0355878c99bd0bb7a0335c26ebde7de7a257141a79ad80bd3bafe1b2ae9",
+    ".work/ee-differential/1795221456680262000/result.json": "4b56d8f388aa055cc42b6750433856cb72022b08fa8f69816c65ac56ef6ef214",
+    ".work/ee-differential/1795221456680262000/kernel-thread-run.stderr": "24080d871fcbba9ea6664c50875c1499b3de3e6eb3183be3cbeb10d5bc8dc9e1",
+    ".work/video-timing/1795222041378451000/result.json": "7aadde1697f27e4f7b374f39c04173b043643903e1c1cc4f389cdff1c12feb7b",
+    ".work/m5-thread-state/2026-11-20/build-cli-01/result.json": "76fd4cc5d33f628d9e73a21f7ec4d99478611413ba09f1899e2ea42b363b9391",
+    ".work/m5-thread-state/2026-11-20/build-release-cli-01/result.json": "622f6f15b456fb88bb39f92d913eb9f5204a9e5e4854765cd65206a723df8e4f",
+    ".work/m5-thread-state/2026-11-20/games-build-01/processes.json": "5a8891a0c86446d8a8be3db9fbb3cd5bf5e8e94d95d4af719bb0508342109f7e",
+    ".work/m5-thread-state/2026-11-20/games-build-03/protocol.json": "5f8eb791f31038d03e0e84490949ec9d85b883a69b4042f7391a404042eea066",
+    ".work/m5-thread-state/2026-11-20/games-build-03/tool-update.json": "5f990b67039d3992fd55640f599e9f2108d710ece5673a54dc0ac5eb1bebf2bc",
+    ".work/m5-thread-state/2026-11-20/games-build-03/result.json": "0926def7e2b081e19822bc595af89b2abe7301ca13f1cb5cca9b82a0fc7f8be6",
+    ".work/m5-thread-state/2026-11-20/games-replay-01/protocol.json": "b26e02d5661ead5d600da870d4add51b537f9bfb746c68d6974e52c9794f4239",
+    ".work/m5-thread-state/2026-11-20/games-replay-01/result.json": "003dda766f6ffbea9851c8abdcf0cf6d91ff10fb4720036a1f841b4c7ac98b56",
+    ".work/m5-thread-state/2026-11-20/header-controls-01/result.json": "ec7e955c86bf42755c616cfff1935f1ba89b7db7cbfd895365bfc4a9f3ed5a11",
+    ".work/m5-thread-state/2026-11-20/video-report-correction-01/result.json": "e91b9e3ccec7f470631e3879d15478df1fa788d8f5e6272ec7c1aea5af1fef70"
+  },
+  "limits": [
+    "Legacy POD reading retains its host ABI dependency. Other machine PODs/native byte order remain; this change does not make the entire state portable or all cold boots deterministic.",
+    "Old binaries retain old decoders. New CLI verification of their origins does not enable them to load14/15/16/17.",
+    "Formats15/16 are checked by actual C++ kernel/system compilation, shared gate execution and per-thread wire contracts; the real two-game integration here uses17, not new end-to-end15/16 runs.",
+    "Game replays cover61 post-load frames with one sampled final image per replay/control, plus two boot images. This is not61 sampled images or extended game/campaign coverage.",
+    "ASan/UBSan instrument the own harness and included kernel; linked runtime archive objects use their normal build.",
+    "No physical audio, window restore, AV sync, focused FPS, independent console-state/timing, clean installation, Apple trust or Linux/Windows acceptance. M5-M7 remain open."
+  ]
+}

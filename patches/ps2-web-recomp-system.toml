@@ -1,9 +1,9 @@
-# Audited system.cpp: C12 card shutdown, C17 input composition, C48 video deadlines.
+# Audited system.cpp: persistence, input composition, video cadence and snapshot family.
 
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "75f78b734302b513a73dcfe18aaf45a59b8fa6933248040883ca71d0f6a470f6"
+after_sha256 = "bf329126a332ae8eb3a9a4c9fdb419d87d63b6f6ab1aca1665eee6c80a30a9ef"
 
 [[files.edits]]
 before = '''
@@ -184,3 +184,16 @@ before = '''int run() {
 after = '''int run() {
     std::fprintf(stderr, "[spu2] backend=%s\n", iop::spu2::backend_name());
     Cpu &c = g_cpu;'''
+
+[[files.edits]]
+before = '''#include "ps2/state.hpp"'''
+after = '''#include "ps2/state.hpp"
+#include "state_format.hpp"'''
+
+[[files.edits]]
+before = '''constexpr std::uint32_t kStateVersion = 7;'''
+after = '''constexpr std::uint32_t kStateVersion = state::kCurrentFormat;'''
+
+[[files.edits]]
+before = '''    if (version != kStateVersion && !(s.loading() && version >= 2 && version < kStateVersion)) throw std::runtime_error("state file from another version");'''
+after = '''    if (!state::accepts_format(version)) throw std::runtime_error("state from another graphics/SPU2 backend or version");'''

@@ -92,9 +92,11 @@ open while independent work may continue.
   contexts; relational/VU keys and flag implementation preserved. Fresh GoW
   AOT/GS and short 2× restores checked; additional physical data and broader
   progression remain open. [C67](../evidence/fpu-minmax.json).
-- [ ] Version EE-thread serialization by fields with legacy reading. The
-  current POD includes ABI padding; raw differences remain recorded.
-  [Diagnostic](../evidence/kernel-thread-state.json).
+- [x] Field-wise EE threads with legacy reading: 10,784 own controls,
+  four-family matrix and normal cadence checked. Both GoWs at 2× resume
+  new/old states and match the continuous raw final state, cycles, sampled
+  images and PCM. Other POD/ABI dependencies and global acceptance remain
+  open. [C68](../evidence/kernel-thread-fields.json).
 
 - [x] DMA branch condition: six published observations and eight BC0 delay/annul
   contracts, plus 196,914 own MMIO/state checks. No whole-DMA timing acceptance.
@@ -262,7 +264,7 @@ and full campaigns explicit.
   checks and two fresh-process resumptions. No game adoption.
   [Scope](../evidence/spu2-runtime-bridge.json).
 - [x] Rust/CLI/CMake SPU2 selection: opt-in candidate, cache/receipt/log
-  identity and separate v12/v13 snapshots. Own-program CLI, an older receipt
+  identity, separate v16/v17 snapshots and legacy v12/v13 reading. Own-program CLI, an older receipt
   and both-game loads checked. The C56 v13/GS3 replays retain all 61 post-load
   frames, entire final state and PCM per game. The C56 package reproduces this
   gate with fresh AOT; default adoption and listening/AV sync retain their criteria.

@@ -21,7 +21,7 @@ Um caminho novo representa card não formatado; o próprio jogo formata/salva.
 Não há conversão automática de formato.
 
 Implementação: `ps2-web-recomp-card-io.toml`,
-`ps2-web-recomp-card-shutdown.toml` e a fronteira de arquivos do runtime.
+`ps2-web-recomp-system.toml` e a fronteira de arquivos do runtime.
 A troca completa segue o contrato de persistência do SDK reutilizado.
 
 ## Calendário do CDVD

@@ -24,7 +24,7 @@ changes have not been submitted upstream. C13 is withdrawn.
 | C14 | Gamepad | Port-one priority; keyboard restored on disconnect | [ps2-web-recomp-host.toml](../../patches/ps2-web-recomp-host.toml) |
 | C15 | PCRTC | Two-circuit composition through one descriptor | [ps2-web-recomp-display.toml](../../patches/ps2-web-recomp-display.toml) |
 | C16 | Sampler GS | Four-bit weights and per-axis truncation | [ps2-web-recomp-aa1.toml](../../patches/ps2-web-recomp-aa1.toml) |
-| C17 | Input | Compose both sticks and release scripted input | [ps2-web-recomp-card-shutdown.toml](../../patches/ps2-web-recomp-card-shutdown.toml) |
+| C17 | Input | Compose both sticks and release scripted input | [ps2-web-recomp-system.toml](../../patches/ps2-web-recomp-system.toml) |
 | C18 | VSync | Advertised Mailbox, otherwise FIFO | [ps2-web-recomp-aa1.toml](../../patches/ps2-web-recomp-aa1.toml) |
 | C19 | PCM EOF | PCM EOF signaled before UI/GS teardown | [ps2-web-recomp-host.toml](../../patches/ps2-web-recomp-host.toml), [audio_output.hpp](../../native/audio_output.hpp) |
 | C20 | AppKit/Metal | Window availability avoids new acquisitions during transitions; GS continues | [macos_window.mm](../../native/macos_window.mm), [evidence](../evidence/presentation-lifecycle.json) |
@@ -781,3 +781,16 @@ staging tracks the EE fingerprint without changing graphics logic.
 Implementation: [headers](../../patches/ps2-web-recomp-fpu-arithmetic.toml) and
 [generator](../../patches/ps2-web-recomp-fpu-codegen.toml). Numerical expectations:
 pinned ps2autotests, ISC. [Gate and limits](../evidence/fpu-minmax.json).
+
+## C68 — EE thread state by fields
+
+The kernel recipe replaces thread PODs with explicit fields in new formats
+and retains legacy reading. Shared policy selects per-family identifiers,
+without changing AOT headers, guest, renderer or DSP. Common staging covers
+builds and refreshes; GS build identity includes the policy. Regression uses
+the actual kernel with per-field patterns, varying padding, truncation at
+every byte, invalid `wait` values and thread maps.
+
+[Implementation](../../patches/ps2-web-recomp-thread-state.toml) ·
+[Contract](architecture.md#snapshots-and-ee-threads) ·
+[Evidence](../evidence/kernel-thread-fields.json).
