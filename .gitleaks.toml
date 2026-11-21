@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+# Preserve the pinned SDK's default exception for its launcher settings.
+[[allowlists]]
+description = "rea-play.sh settings named *_KEY, not secrets"
+regexTarget = "line"
+regexes = ['''\bREA_[A-Z0-9_]*KEY=''']
+
+# SHA-256 of unmodified libshaderc/src/shaderc.cc at google/shaderc
+# 69aead488f9761c3bf478deda5999549ffec2c28; verified by the source inventory.
+# Match only this public checksum, never an entire file, line, rule or field.
+[[allowlists]]
+description = "Public checksum of the pinned original Shaderc C API source"
+regexTarget = "secret"
+regexes = ['''^24ce9d9792058f67a248532f99d8b406b5b704324f9ed004087a01a075b612d0$''']
