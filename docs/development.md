@@ -527,6 +527,8 @@ os snapshots e os testes de CLI compartilhados: leitura de ISOs sintéticas,
 caminhos com Unicode/espaços, metadados inválidos e ausência de builds. O leitor
 ISO vem do runtime fixado. Os relatórios vinculam o `.exe`, lockfile e revisão
 do leitor; as fixtures somente leitura são preservadas durante as verificações.
+A ajuda apresenta o comando canônico `ps2-reloaded` nos três sistemas; no
+Windows, o arquivo compilado tem a extensão `.exe`.
 
 Esses checks não iniciam GS ou CPU convidada, nem abrem janela/áudio. O `.exe`
 da CLI é o orquestrador; o builder e o executável de jogo GS/D3D12 permanecem

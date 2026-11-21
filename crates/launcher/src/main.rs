@@ -7,6 +7,7 @@ use std::sync::atomic::AtomicBool;
 
 #[derive(Parser)]
 #[command(
+    bin_name = "ps2-reloaded",
     version,
     about = "Build native PS2 code with existing runtimes. Game compatibility is experimental."
 )]
