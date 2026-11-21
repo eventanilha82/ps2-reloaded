@@ -94,6 +94,9 @@ Summary run() {
         for (const auto& test : cases) {
             GSConfig.DisableFramebufferFetch = mode != 0;
             gswgpu::AotSession session(nullptr, gswgpu::native_api, 1);
+#ifdef PS2_RELOADED_GS_D3D12
+            gswgpu::tests::warp::require_current();
+#endif
             session.reset(true); background(session);
             if (test.date)
                 send(session, {{GIF_A_D_REG_TEST_1, 0x30000ULL | (1ULL << 14) |

@@ -104,7 +104,7 @@ exit /b %errorlevel%
                 state_SHA256 = $hash; write_after_SHA256 = $afterWrite; read_after_SHA256 = $afterRead }
         }
         return [ordered]@{
-            passed = $true; backend = 'GSDevice12'; software_adapter_requested = 'Microsoft Basic Render Driver'
+            passed = $true; backend = 'GSDevice12'; software_adapter_requested = 'DXGI EnumWarpAdapter'; software_adapter_LUID_verified = $true
             literal_device_checks = 175; transfers = $alignment; destination_alpha = $alpha; states = $states; host_memory = $memory
             cold_and_warm_builds_passed = $true; warm_static_archives_unchanged = $true
             Release_MD_commands_checked = $origin.windows_Release_MD_units; original_source_files_changed = 0

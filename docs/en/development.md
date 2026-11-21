@@ -624,6 +624,10 @@ On Windows, the active tree uses a shorter private path with one full
 SHA-256 binding the original archive and adaptations. Complete inventory
 verification stays unchanged.
 
+WARP selection in tests matches `EnumWarpAdapter` by LUID against both
+the active adapter and device, using the original GS deduplicated names.
+The display name alone does not distinguish duplicate adapters.
+
 CI additionally requires the original device on explicitly identified WARP:
 literal GIF/draw/FIFO, physical depth/stencil planes, alignment, destination
 alpha and 1×/4× states resumed in fresh processes. Warm builds preserve static

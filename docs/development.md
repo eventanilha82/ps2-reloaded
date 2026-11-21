@@ -630,6 +630,10 @@ No Windows, a árvore ativa usa um caminho privado mais curto, identificado
 por um SHA-256 completo que vincula arquivo original e adaptações. A
 verificação integral do inventário permanece a mesma.
 
+A seleção de WARP nos testes compara o LUID de `EnumWarpAdapter` com o
+adapter e o device ativos, usando os nomes diferenciados pelo GS original.
+O nome exibido sozinho não distingue adapters duplicados.
+
 A CI passa a exigir o device original sobre WARP explicitamente identificado:
 GIF/desenho/FIFO literais, planos físicos de profundidade/stencil, alinhamento,
 alfa de destino e estados 1×/4× retomados em processos novos. O build aquecido

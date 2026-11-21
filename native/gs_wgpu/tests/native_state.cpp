@@ -21,6 +21,7 @@
 #include <string_view>
 #ifdef _WIN32
 #include "common/RedtapeWindows.h"
+#include "windows_warp.h"
 #else
 #include <sys/resource.h>
 #endif
@@ -178,7 +179,7 @@ int main(int argc, char** argv) {
 #endif
 #ifdef _WIN32
         SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
-        GSConfig.Adapter = "Microsoft Basic Render Driver";
+        GSConfig.Adapter = gswgpu::tests::warp::select_name();
 #else
         const rlimit no_core{0, 0}; setrlimit(RLIMIT_CORE, &no_core);
 #endif
@@ -210,6 +211,9 @@ int main(int argc, char** argv) {
         if (alignment) {
             {
                 gswgpu::AotSession session(nullptr, gswgpu::native_api, 1);
+#ifdef PS2_RELOADED_GS_D3D12
+                gswgpu::tests::warp::require_current();
+#endif
                 alignment_checks(session);
             }
             release_gs_host_memory();
@@ -218,6 +222,9 @@ int main(int argc, char** argv) {
         }
         {
             gswgpu::AotSession session(nullptr, gswgpu::native_api, scale); session.reset(true);
+#ifdef PS2_RELOADED_GS_D3D12
+            gswgpu::tests::warp::require_current();
+#endif
             std::vector<u8> saved;
             if (writing) {
                 draw(session, 0x80553311); entropy(0x6a09e667);

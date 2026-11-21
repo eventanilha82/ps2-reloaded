@@ -234,6 +234,7 @@ fn component(
             "WindowsWrappedMemory.h",
             "WindowsWrappedMemory.cpp",
             "tests/windows_wrapped_memory.cpp",
+            "tests/windows_warp.h",
             "dependencies/windows/packages.cmake",
         ] {
             inputs.insert(name.to_owned(), sha256(&component.join(name))?);
