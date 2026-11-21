@@ -488,6 +488,32 @@ arquivos integrais e identifique diferenças por campo; não altere dumps para
 forçar igualdade. O [controle histórico GoW I](evidence/gow1-state-replay.json)
 verificou CPU EE, RAM, scratchpad e sete capturas após o frame 7000.
 
+### Pedidos de snapshot e encerramento
+
+VBlank sinaliza o pedido; a CPU grava no ponto seguro existente antes do
+próximo dispatch. C77 atende também o pedido pendente quando o loop termina,
+antes do EOF de áudio e do teardown GS, sem executar ciclos adicionais.
+A fila fecha sob o mesmo mutex usado pelo produtor. Gravação e callback
+ocorrem fora do lock; pedidos posteriores são recusados. Um load pendente
+na saída recebe cancelamento explícito. Load malsucedido fecha a fila antes
+do callback e impede gravar o estado parcialmente carregado.
+
+Falhas de gravação da CLI e do save atendido na saída propagam erro no
+retorno real; a interface recebe o resultado pelo callback. O contrato é
+uma sessão de máquina por processo, com o serializer e formato existentes.
+Troca atômica de arquivos arbitrários e interrupção fatal exigem contratos
+separados.
+
+O teste `scripts/gs_iso_smoke.py` usa o host original e um caller próprio da
+API: save antecipado/final, cancelamento de load, erros de I/O, produtores
+concorrentes, reentrada e recusa após fechamento. No Mac, 18 casos passam.
+Nos dois GoWs em 2×, o checkpoint na parada coincide com o checkpoint
+ordinário e sua retomada conserva estado final inteiro, WAV/PCM, ciclos e
+imagens amostradas. A CI Linux exige também save final em X11 virtual normal
+e com aquecimento, confirmando Vulkan no próprio processo. Esses controles
+não homologam campanhas, input físico, AV sync ou desempenho.
+[Evidência e limites](evidence/state-request-lifecycle.json).
+
 ## Expansão M5
 
 Priorize necessidades medidas: chamadas indiretas, alinhamento e MMI;

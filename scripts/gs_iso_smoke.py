@@ -23,6 +23,7 @@ from boot_identity_fixture import read_ram
 from ee_reference_smoke import bounded as run_bounded
 from virtual_display import x11
 from gs_smoke import interrupted
+from state_request_smoke import build_checks as build_state_checks, check_matrix as check_state_matrix, execute as execute_state_test
 
 
 
@@ -62,6 +63,7 @@ def sync_project(project, work):
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     (project / 'tests').mkdir(exist_ok=True)
     shutil.copy2(ROOT / 'tests/spu2_routing_inputs.hpp', project / 'tests/spu2_routing_inputs.hpp')
+    shutil.copy2(ROOT / 'tests/state_requests.cpp', project / 'tests/state_requests.cpp')
     for name in ('Cargo.toml', 'Cargo.lock', 'third_party/pins.toml'):
         (project / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, project / name)
@@ -219,7 +221,8 @@ def main():
               '--memcard', str(invocation / 'own-card.ps2'), '--ntsc', '--frames', '8']
     state_env = dict(env, PS2_GS_RESOURCES=str(artifact / 'resources'), PS2_SCALE='1')
     paths = {}
-    for name, stop, save, load in [('continuous', 8, 7, None), ('split', 6, 5, None), ('resumed', 8, 7, 'split')]:
+    for name, stop, save, load in [('continuous', 8, 7, None), ('split', 6, 5, None), ('resumed', 8, 7, 'split'),
+                                   ('terminal', 6, 6, None), ('terminal-resumed', 8, 7, 'terminal')]:
         target = invocation / (name + '.state')
         command = direct.copy()
         command[command.index('--frames') + 1] = str(stop)
@@ -234,8 +237,32 @@ def main():
         expected = hashlib.file_digest(source_file, 'sha256').hexdigest()
     if sha(paths['resumed']) != expected:
         raise RuntimeError('Whole resumed native machine state differs from continuous execution')
-    for name in ('split', 'resumed'):
+    if sha(paths['terminal-resumed']) != expected:
+        raise RuntimeError('Whole state differs after a save exactly at halt and fresh-process load')
+    for name in ('split', 'resumed', 'terminal', 'terminal-resumed'):
         retained[name] = compress_owned(paths[name])
+    invalid_output = invocation / 'state-output-is-directory'
+    invalid_output.mkdir()
+    sentinel = invalid_output / 'previous-output.sentinel'
+    sentinel.write_bytes(b'owned previous output\n')
+    sentinel_hash = sha(sentinel)
+    for when in (7, 8):
+        name = 'state-write-error-' + str(when)
+        log = execute_state_test(run_bounded, [*direct, '--save-state', f'{when}:{invalid_output}'],
+                                 invocation, state_env, name, expected=1)
+        for marker in ('[state] cannot save:', '[ee] stopped after 8 frames,',
+                       '[host-lifecycle] GS and surface destroyed on owner',
+                       f'EXPLICIT_STOP: AOT GS/{selected["backend"]} returned result=1'):
+            if marker not in log:
+                raise RuntimeError('Missing real snapshot failure outcome: ' + marker)
+        if sha(sentinel) != sentinel_hash:
+            raise RuntimeError('Owned prior output sentinel changed after failed save')
+    stage = Path(selected['build']['build_log']).parent
+    native_archive = stage / 'build/native-gsprobe/libps2game.a'
+    state_checker = build_state_checks(ROOT, invocation / 'state-request-build', stage, native_archive, state_env, bounded)
+    api_report = check_state_matrix(state_checker,
+        [selected['build']['elf'], '--disc', str(iso), '--memcard', str(invocation / 'api-card.ps2'),
+         '--ntsc', '--frames', '8'], invocation / 'state-request-api', state_env, run_bounded)
     refusals = []
     def refuse(label, command, text):
         try:
@@ -300,6 +327,20 @@ def main():
                     if expected not in window_log:
                         log_tail(latest, 'X11 native host log')
                         raise RuntimeError('Missing actual X11/native GS proof: ' + expected)
+
+                target = invocation / ('X11-terminal-' + mode + '.state')
+                name = 'X11-terminal-' + mode
+                window_state_log = execute_state_test(run_bounded,
+                    [*direct, '--window', '--save-state', f'8:{target}'], invocation, present_env, name)
+                for marker in ('[window] presenting through WebGPU', 'backend=GS/vulkan',
+                               '[aot] vu1_interpreted_calls=0', '[state] saved frame 8 to ',
+                               '[ee] stopped after 8 frames,',
+                               '[host-lifecycle] GS and surface destroyed on owner',
+                               'EXPLICIT_STOP: AOT GS/vulkan returned result=0'):
+                    if marker not in window_state_log:
+                        log_tail(invocation / (name + '.stderr'), 'X11 terminal-save log')
+                        raise RuntimeError('Missing virtual X11 terminal-save proof: ' + marker)
+                retained['X11-terminal-' + mode] = compress_owned(target)
     if sha(iso) != iso_hash or normal.exists():
         raise RuntimeError('Direct integration changed its input or ordinary build state')
     report = {'format': 1, 'passed': True, 'host_os': sys.platform, 'host_arch': platform.machine(),
@@ -309,7 +350,10 @@ def main():
         'indirect_entry_discovered': DISCOVERED_ENTRY, 'VU_recordings': len(recordings),
         'VU_interpreted_calls_in_final_runs': 0, 'literal_FIFO_pixels': [COLOR] * 4,
         'VU_literal_effect': VU_VALUE, 'no_MSCAL_effect_control': 0,
-        'whole_resumed_state_equal': True, 'retained': retained, 'refusals': refusals,
+        'whole_resumed_state_equal': True, 'whole_terminal_resumed_state_equal': True,
+        'CLI_save_failure_result_checked': True, 'state_request_API': api_report,
+        'X11_terminal_save_modes': ['normal', 'warm'] if args.virtual_window else [],
+        'retained': retained, 'refusals': refusals,
         'component_checked': component_report is not None, 'virtual_window_checked': args.virtual_window,
         'X11_window_modes': ['normal', 'warm'] if args.virtual_window else [],
         'X11_server_process': json.loads((invocation / 'X11-server-process.json').read_text()) if args.virtual_window else None,

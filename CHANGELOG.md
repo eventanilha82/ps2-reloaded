@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Pedidos de snapshot (C77):** save pendente atendido no ponto seguro ao
+  encerrar; fila fechada, callbacks/cancelamentos explícitos e erros reais
+  propagados. Codec, clocks e código dos jogos preservados. Controles próprios
+  e retomadas 2× dos dois GoWs conferidos; campanhas e aceite AV separados.
+
 - **Qualificação VU AOT (C76):** o fluxo existente de gravação/compilação
   conserva 500 entradas e acrescenta sete no candidato GoW I GS/Metal.
   Replays 2× preservam estado, PCM, ciclos e imagens; 601 frames zeram os

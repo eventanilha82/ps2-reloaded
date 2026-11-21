@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Snapshot requests (C77):** pending saves serviced at the shutdown safe
+  point; closed enqueue, explicit completion/cancellation and actual errors
+  propagated. Codec, clocks and guest code preserved. Own controls and both
+  GoWs' 2× continuations checked; campaigns and AV acceptance remain separate.
+
 - **VU AOT qualification (C76):** the existing recording/compiler flow
   retains 500 entries and adds seven in the GoW I GS/Metal candidate.
   2× replays retain state, PCM, cycles and images; 601 frames remove the

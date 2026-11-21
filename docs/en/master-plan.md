@@ -92,6 +92,11 @@ open while independent work may continue.
 
 ### M5 — Differential validation
 
+- [x] C77 snapshot requests: safe point and shutdown queue closure, actual
+  errors and callbacks checked in 18 own Mac cases. Both GoWs at 2× resume
+  exact-halt saves with whole state/PCM/cycles/images equal to continuation.
+  Campaigns, wider persistence and physical input retain separate acceptance.
+  [Scope](../evidence/state-request-lifecycle.json).
 - [x] EE MIN/MAX: logical encoding selection, 72 published lines in 432 AOT
   contexts; relational/VU keys and flag implementation preserved. Fresh GoW
   AOT/GS and short 2× restores checked; additional physical data and broader

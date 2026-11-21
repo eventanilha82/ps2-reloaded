@@ -54,6 +54,11 @@ fallbacks VU1 caem a zero, preservando estado inteiro, PCM, ciclos e imagens
 amostradas. Campanhas, desempenho e adoção mantêm aceite próprio.
 [Escopo VU](evidence/vu-aot-gow1.json).
 
+C77 preserva os replays curtos 2× dos dois jogos e confere save de snapshot
+exatamente na parada, com retomada integral igual à execução contínua. É
+consistência do mesmo runtime; não acrescenta save point do jogo, campanha
+ou aceite de janela/áudio. [Contrato](differential-testing.md#pedidos-de-snapshot-e-encerramento).
+
 **GS + wgpu experimental:** o componente reutiliza o GS do PCSX2 e já
 apresenta GoW II pelo host SDL/áudio existente em 1×/2×/4×. O controle GS/Metal
 em 2× foi observado como fluido. A avaliação atual do caminho wgpu em 2×

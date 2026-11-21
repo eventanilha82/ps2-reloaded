@@ -1,0 +1,385 @@
+{
+  "format": 1,
+  "date": "2026-11-21",
+  "scope": "Deferred snapshot request completion at an existing CPU safe point, including normal shutdown. Original host/serializer/GS/SPU2 retained; no guest-code, scheduler, clock or state-format change.",
+  "source_base_commit": "3e33e2c162a96d27bce3f4ecc1406eeec33b4e6d",
+  "source_sha256": {
+    "patches/ps2-web-recomp-system.toml": "cca8ade2cb277c8b25bded4b84a16134de7b16ce58eb08f360fa037e7107e378",
+    "scripts/gs_iso_smoke.py": "ddd97e6e970eac35fc4cdafc3a9fbdcf4b8a8ef7cad60fb9c85857474a8dfaf8",
+    "scripts/state_request_smoke.py": "be50db31ee3111e136cf7525d516c741c5a0ccc6e64ff28877525007275d56b3",
+    "tests/state_requests.cpp": "41ae54311929d558a0bb0a67e41b6b104c38f8f33082dc583e8df7d84a80a16b"
+  },
+  "implementation": {
+    "vendor_system_SHA256": "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92",
+    "derived_system_before_SHA256": "bf329126a332ae8eb3a9a4c9fdb419d87d63b6f6ab1aca1665eee6c80a30a9ef",
+    "derived_system_after_SHA256": "e48f9b778e1d7a0d8606ce8e443772ca63edfef8a0b57a42d2ca6a0f4d18532b",
+    "acceptance_and_close_share_mutex": true,
+    "terminal_writer_and_callback_outside_mutex": true,
+    "terminal_pending_load_explicitly_canceled": true,
+    "failed_UI_load_closes_before_callback_and_suppresses_CLI_save": true,
+    "CLI_and_terminal_writer_errors_propagate": true,
+    "same_process_restart_supported": false,
+    "guest_ticks_added": 0,
+    "state_format_changed": false
+  },
+  "baseline": {
+    "own_CLI_save_at_stop_frame": {
+      "exit": 0,
+      "snapshot_bytes": 0
+    },
+    "own_CLI_writer_error_exit": 0,
+    "own_UI_accepted_at_stop": {
+      "accepted": 1,
+      "completed": 0,
+      "runtime_result": 0,
+      "checker_exit": 3
+    }
+  },
+  "own_Mac": {
+    "ISO_to_Rust_to_AOT_to_Metal": true,
+    "whole_terminal_continuation_state_equal": true,
+    "CLI_writer_failure_before_and_at_halt_returns_error": true,
+    "API_cases": [
+      {
+        "mode": "save-early",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "save-tail",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "load-tail",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "save-error-tail",
+        "exit": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 1,
+        "passed": true
+      },
+      {
+        "mode": "bad-load",
+        "exit": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 1,
+        "passed": true
+      },
+      {
+        "mode": "contended-tail",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 1,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      },
+      {
+        "mode": "closing-race",
+        "exit": 0,
+        "accepted": 1,
+        "rejected": 0,
+        "completed": 1,
+        "runtime_result": 0,
+        "passed": true
+      }
+    ],
+    "closing_race_observed_accepted": 12,
+    "closing_race_observed_rejected": 0,
+    "sentinel_preserved": true
+  },
+  "games": {
+    "gow1": {
+      "scale": 2,
+      "input_frame": 3000,
+      "checkpoint_frame": 3005,
+      "terminal_halt_frame": 3005,
+      "final_saved_frame": 3030,
+      "final_halt_frame": 3031,
+      "checks": {
+        "prefix": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "resumed": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "continuous": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "terminal": {
+          "whole_exact_halt_checkpoint_equals_ordinary_checkpoint": true,
+          "whole_final_resumed_equals_continuous": true,
+          "full_WAV_PCM_resumed_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true,
+          "scratch_card_unchanged": true
+        }
+      },
+      "final_whole_state_SHA256": "948b67d847a0da5f531dbb9f310ffd0df15acf723039a25b2b3db98ab7dfbf9e",
+      "exact_halt_state_SHA256": "c37549552cff8542594e9d27e342a7f1e5bb1b12c945b253a6dbe9f3daa243fa",
+      "AOT_archive_SHA256": "4c9a4cb9fedc9c2acd226664b2d77af7d35b93de0a1c53b3f38e6a4cd3915b7b",
+      "AOT_headers_unchanged": 13,
+      "VU1_interpreted_calls": {
+        "baseline-prefix": 0,
+        "baseline-resumed": 0,
+        "baseline-continuous": 0,
+        "candidate-prefix": 0,
+        "candidate-resumed": 0,
+        "candidate-continuous": 0,
+        "candidate-terminal": 0,
+        "candidate-terminal-resumed": 0
+      }
+    },
+    "gow2": {
+      "scale": 2,
+      "input_frame": 3000,
+      "checkpoint_frame": 3005,
+      "terminal_halt_frame": 3005,
+      "final_saved_frame": 3030,
+      "final_halt_frame": 3031,
+      "checks": {
+        "prefix": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "resumed": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "continuous": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "terminal": {
+          "whole_exact_halt_checkpoint_equals_ordinary_checkpoint": true,
+          "whole_final_resumed_equals_continuous": true,
+          "full_WAV_PCM_resumed_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true,
+          "scratch_card_unchanged": true
+        }
+      },
+      "final_whole_state_SHA256": "e1d1e5366b849a3ccbe3a76228f0d009a8af8d2a583b28fd7f99ad2cbdb82a81",
+      "exact_halt_state_SHA256": "4da6c8cc32f9a6f345b5c05dd0494fd18f064e014dbae658d56d94d7d2820841",
+      "AOT_archive_SHA256": "872d7e571a9da6bdce9fce95615ddd870e6cdb0e8ad7ea9583415b44832642ab",
+      "AOT_headers_unchanged": 13,
+      "VU1_interpreted_calls": {
+        "baseline-prefix": 0,
+        "baseline-resumed": 0,
+        "baseline-continuous": 0,
+        "candidate-prefix": 0,
+        "candidate-resumed": 0,
+        "candidate-continuous": 0,
+        "candidate-terminal": 0,
+        "candidate-terminal-resumed": 0
+      }
+    }
+  },
+  "checks": {
+    "scripts_check_native": true,
+    "static_P1_P2_resolved": true,
+    "raw_game_state_or_WAV_files_created": false,
+    "protected_inputs_preserved": 1139,
+    "Linux_X11_own_program_regression": "Required in the exact-source native Vulkan CI job; qualified Mac results here do not claim that platform.",
+    "daily_profile_promoted": false,
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  },
+  "receipts": [
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C77-terminal-save-baseline-01/result.json",
+      "sha256": "ee3fa27d5aa4e2a894adbf29a0f750d4bf210101f379eb4fac8269dbe19ca56a",
+      "bytes": 1898
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C77-save-error-baseline-01/result.json",
+      "sha256": "5ad7436b0347ff832792087877f89a00b779a1f04724bb252d9c3c62613fd5f3",
+      "bytes": 804
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C77-api-baseline-03/result.json",
+      "sha256": "863b58335b8b4421f1fea7d671db6111c6f146afafd41bb9a72fc190b7c274c2",
+      "bytes": 910
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C77-static-review.json",
+      "sha256": "d5062fcfcc60cf4cf939d12e6ab7f5b2d67db5e1e3c9b211c3465307930d8df9",
+      "bytes": 4441
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C77-static-review-resolved.json",
+      "sha256": "1505d00d00e24bd93463779ed19abb972353cfe899ed9b2b92e19533d48c62ae",
+      "bytes": 1513
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C77-own-Mac-01/result.json",
+      "sha256": "45a815805e1ed34c0f10e9c1987650009cc5194251566a8ab08b49546d146c7a",
+      "bytes": 9738
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C77-native-check-01/result.json",
+      "sha256": "5db99c0a9a9f3e3ceff2850d516074bc8036db3565dfdbc3573c93680848b09a",
+      "bytes": 383
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C77-games-build-01/result.json",
+      "sha256": "e85821d1a1c1b435d46436623eb552ec7fafafdbe36161c4b75cf07d2467122d",
+      "bytes": 83147
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C77-games-replay-01/result.json",
+      "sha256": "17f1b458eb4cf1f3404eaf855fadc8b5bba20c2f4a3959931d1cb6e450f48bbd",
+      "bytes": 27164
+    }
+  ],
+  "limits": [
+    "One machine session per process and normal stop/error returns; no completion guarantee after fatal process termination.",
+    "Writer/codec unchanged: arbitrary snapshot replacement atomicity and crash durability are not qualified.",
+    "Own API cases and finite closing-race repetitions do not exhaust thread schedules. The Mac repetitions observed12accepted/0rejected; explicit post-close and callback reentry refusals are tested separately.",
+    "Short same-runtime game replays at2x, not independent PS2 fidelity, a new game save point, full campaigns, physical input/audio/window or sustained FPS/4K acceptance.",
+    "No qualified Linux commercial game or Windows execution in this evidence."
+  ]
+}

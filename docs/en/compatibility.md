@@ -54,6 +54,11 @@ zero VU1 fallbacks while retaining entire state, PCM, cycles and sampled
 images. Campaigns, performance and adoption retain their own acceptance.
 [VU scope](../evidence/vu-aot-gow1.json).
 
+C77 preserves both games' short 2× replays and checks snapshots saved exactly
+at halt, with whole-state continuation equal to uninterrupted execution.
+This is same-runtime consistency; it adds no game save point, campaign or
+window/audio acceptance. [Contract](differential-testing.md#snapshot-requests-and-shutdown).
+
 **Experimental GS + wgpu:** the component reuses PCSX2 GS and already
 presents GoW II through the existing SDL/audio host at 1×/2×/4×. The native
 GS/Metal 2× control was observed as fluent. The current wgpu 2× evaluation

@@ -485,6 +485,32 @@ and classify field differences; do not modify dumps to force equality.
 The [historical GoW I control](../evidence/gow1-state-replay.json) checked
 EE CPU, RAM, scratchpad and seven captures after frame 7000.
 
+### Snapshot requests and shutdown
+
+VBlank signals a request; the CPU writes at the existing safe point before
+the next dispatch. C77 also services a pending request when the loop exits,
+before audio EOF and GS teardown, without executing additional guest cycles.
+Enqueue and closure share the same mutex. Serialization and completion run
+outside that lock; later requests are refused. A pending terminal load is
+explicitly canceled. A failed load closes enqueue before its callback and
+prevents saving the partially loaded machine.
+
+CLI and terminal-drain writer failures affect the actual return status;
+the UI receives results through its callback. The contract is one machine
+session per process, using the existing serializer and state format.
+Atomic replacement of arbitrary files and fatal termination require separate
+contracts.
+
+`scripts/gs_iso_smoke.py` uses the original host and an own API caller:
+early/terminal save, load cancellation, I/O failures, concurrent producers,
+reentry and post-close refusal. All 18 cases pass on Mac. In both GoWs at
+2×, the exact-halt checkpoint equals the ordinary checkpoint and its fresh
+continuation retains the entire final state, WAV/PCM, cycles and sampled
+images. Linux CI also requires terminal saves in normal/warm virtual X11,
+confirming Vulkan attachment in each process. These controls do not qualify
+campaigns, physical input, AV sync or performance.
+[Evidence and limits](../evidence/state-request-lifecycle.json).
+
 ## M5 expansion
 
 Prioritize measured needs: indirect calls, alignment/MMI; FPU rounding and

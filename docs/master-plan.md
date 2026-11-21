@@ -93,6 +93,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
 
 ### M5 — Validação diferencial
 
+- [x] Pedidos de snapshot C77: ponto seguro e fila fechada no encerramento,
+  erros reais e callbacks conferidos em 18 casos próprios no Mac. Nos dois
+  GoWs em 2×, save na parada retoma com estado inteiro/PCM/ciclos/imagens
+  iguais à continuação. Campanhas, persistência ampliada e input físico
+  mantêm aceite próprio. [Escopo](evidence/state-request-lifecycle.json).
 - [x] MIN/MAX EE: seleção lógica por codificação, 72 linhas publicadas em
   432 contextos AOT; chave relacional/VU e implementação de flags preservadas.
   AOT/GS novos dos GoWs e retomadas curtas em 2× conferidos; dados físicos

@@ -3,7 +3,7 @@
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "bf329126a332ae8eb3a9a4c9fdb419d87d63b6f6ab1aca1665eee6c80a30a9ef"
+after_sha256 = "e48f9b778e1d7a0d8606ce8e443772ca63edfef8a0b57a42d2ca6a0f4d18532b"
 
 [[files.edits]]
 before = '''
@@ -197,3 +197,98 @@ after = '''constexpr std::uint32_t kStateVersion = state::kCurrentFormat;'''
 [[files.edits]]
 before = '''    if (version != kStateVersion && !(s.loading() && version >= 2 && version < kStateVersion)) throw std::runtime_error("state file from another version");'''
 after = '''    if (!state::accepts_format(version)) throw std::runtime_error("state from another graphics/SPU2 backend or version");'''
+
+# C77: finish deferred requests after CPU unwind, before producer EOF.
+
+[[files.edits]]
+before = '''void (*g_state_complete)(bool, bool) = nullptr;'''
+after = '''void (*g_state_complete)(bool, bool) = nullptr;
+// Guarded by g_state_mutex; the host runs one machine session per process.
+bool g_state_accepting = true;'''
+
+[[files.edits]]
+before = '''    if (g_state_operation.load(std::memory_order_acquire)) return false;'''
+after = '''    if (!g_state_accepting || g_state_operation.load(std::memory_order_acquire)) return false;'''
+
+[[files.edits]]
+before = '''int run() {
+    std::fprintf(stderr, "[spu2] backend=%s\n", iop::spu2::backend_name());
+    Cpu &c = g_cpu;
+'''
+after = '''namespace {
+
+bool finish_state_operations(bool machine_valid) {
+    int operation = 0;
+    std::string path;
+    void (*complete)(bool, bool) = nullptr;
+    {
+        std::lock_guard<std::mutex> lock(g_state_mutex);
+        // Linearize shutdown against UI enqueue, then release the lock before
+        // serialization or a completion callback that may enqueue again.
+        g_state_accepting = false;
+        operation = g_state_operation.load(std::memory_order_acquire);
+        path = std::move(g_state_path);
+        complete = g_state_complete;
+        g_state_complete = nullptr;
+    }
+    if (!operation) return true;
+    const bool loading = operation == 2;
+    bool success = false;
+    if (!machine_valid) std::fprintf(stderr, "[state] operation canceled: machine invalid after failed load\n");
+    else if (loading) std::fprintf(stderr, "[state] load canceled: emulation stopped\n");
+    else success = save_state(path);
+    g_state_operation.store(0, std::memory_order_release);
+    if (complete) complete(loading, success);
+    return loading || success;
+}
+
+}
+
+int run() {
+    std::fprintf(stderr, "[spu2] backend=%s\n", iop::spu2::backend_name());
+    Cpu &c = g_cpu;
+    bool state_saved = true;
+    bool machine_valid = true;
+    const auto save_requested_state = [&] {
+        if (!g_state_request) return;
+        g_state_request = false;
+        if (!machine_valid) {
+            std::fprintf(stderr, "[state] cannot save: machine invalid after failed load\n");
+            state_saved = false;
+            return;
+        }
+        state_saved = save_state(g_options.save_state_path) && state_saved;
+    };
+'''
+
+[[files.edits]]
+before = '''            const auto complete = g_state_complete;
+            g_state_operation.store(0, std::memory_order_release);'''
+after = '''            const auto complete = g_state_complete;
+            if (loading && !success) {
+                machine_valid = false;
+                std::lock_guard<std::mutex> lock(g_state_mutex);
+                g_state_accepting = false;
+            }
+            g_state_operation.store(0, std::memory_order_release);'''
+
+[[files.edits]]
+before = '''        if (g_state_request) {
+            g_state_request = false;
+            save_state(g_options.save_state_path);
+        }'''
+after = '''        save_requested_state();'''
+
+[[files.edits]]
+before = '''    iop::spu2::finish();
+    const bool card_saved'''
+after = '''    // Generated code has unwound. Preserve this exact CPU/clock boundary and
+    // snapshot pending PCM before the normal producer EOF/owner teardown.
+    state_saved = finish_state_operations(machine_valid) && state_saved;
+    save_requested_state();
+    iop::spu2::finish();
+    const bool card_saved'''
+
+[[files.edits]]
+before = '''    return card_saved ? 0 : 1;'''
+after = '''    return card_saved && state_saved && machine_valid ? 0 : 1;'''
