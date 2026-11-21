@@ -568,7 +568,7 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example prepare_gs_source -- . p
 ```
 
 On Windows, run the compiled example `.exe` with the same two arguments.
-The workflow fetches only the source archive pinned in `native/gs_wgpu/source.json`.
+This stage fetches the source archive pinned in `native/gs_wgpu/source.json`.
 The API verifies the archive SHA-256, the entire original inventory and the
 derived active tree; differences are rejected rather than overwritten. Two
 runs check cold preparation, reuse and source preservation. Cache writes use

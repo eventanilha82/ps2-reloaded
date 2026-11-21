@@ -86,7 +86,8 @@ foreach ($entry in @(
     @{ name = 'rustc'; command = 'rustc.exe'; arguments = @('-Vv') },
     @{ name = 'cargo'; command = 'cargo.exe'; arguments = @('-V') },
     @{ name = 'python'; command = 'python.exe'; arguments = @('--version') },
-    @{ name = 'tar'; command = 'tar.exe'; arguments = @('--version') }
+    @{ name = 'tar'; command = 'tar.exe'; arguments = @('--version') },
+    @{ name = 'curl'; command = 'curl.exe'; arguments = @('--version') }
 )) {
     $command = (Get-Command $entry.command -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
     # Query installed defaults outside the checkout so a future repository
@@ -266,10 +267,17 @@ $dependencyArchives = Join-Path $work 'dependency-archives'
 $null = New-Item -ItemType Directory -Path $dependencyArchives
 foreach ($pin in $dependencyPins.dependency) {
     $archivePath = Join-Path $dependencyArchives $pin.archive
-    Invoke-WebRequest -Uri $pin.url -OutFile $archivePath -TimeoutSec 120 -MaximumRedirection 3
-    if ((Get-Item -LiteralPath $archivePath).Length -ne $pin.archive_bytes -or
-        (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pin.archive_sha256) {
-        throw "Windows dependency source archive differs: $($pin.name)"
+    $null = Invoke-ProbeStep -Name ("download-dependency-" + $pin.name) -Executable $tools['curl'].path -Arguments @(
+        '--fail', '--location', '--connect-timeout', '20', '--max-time', '120',
+        '--output', $archivePath, $pin.url) -Seconds 135
+    $actualSize = (Get-Item -LiteralPath $archivePath).Length
+    $actualHash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actualSize -ne $pin.archive_bytes -or $actualHash -cne $pin.archive_sha256) {
+        $stream = [IO.File]::OpenRead($archivePath)
+        try { $first = [byte[]]::new(16); $read = $stream.Read($first, 0, $first.Length) }
+        finally { $stream.Dispose() }
+        $signature = [Convert]::ToHexString($first, 0, $read)
+        throw "Windows dependency source archive differs: $($pin.name); bytes=$actualSize; SHA256=$actualHash; signature=$signature"
     }
 }
 $dependencyBatch = Join-Path $work 'prepare-dependencies.cmd'

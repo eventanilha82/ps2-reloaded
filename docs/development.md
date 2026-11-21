@@ -574,7 +574,7 @@ scripts/cargo.sh run --locked -p ps2-reloaded --example prepare_gs_source -- . c
 ```
 
 No Windows, execute o exemplo compilado `.exe` com os mesmos dois argumentos.
-O workflow obtém somente o arquivo de fontes fixado em `native/gs_wgpu/source.json`.
+Essa etapa obtém o arquivo de fontes fixado em `native/gs_wgpu/source.json`.
 A API confere o SHA-256 do arquivo, o inventário original completo e a árvore
 ativa derivada; rejeita diferenças em vez de sobrescrever o cache. Duas
 execuções verificam preparação fria, reutilização e preservação das fontes.
