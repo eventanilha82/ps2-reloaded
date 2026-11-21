@@ -21,6 +21,15 @@ struct Resources {
     shaderc: CompilerPin,
 }
 
+pub(crate) fn verify_inventory(files: &BTreeMap<String, String>) -> Result<()> {
+    let pins: Pins = toml::from_str(include_str!("../../../third_party/pins.toml"))?;
+    ensure!(
+        *files == pins.gs_vulkan.files,
+        "Native Vulkan resource inventory differs from its pin"
+    );
+    Ok(())
+}
+
 pub(crate) fn prepare(
     ctx: &ContextPaths,
     source: &Path,

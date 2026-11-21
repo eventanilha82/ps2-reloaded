@@ -57,6 +57,16 @@ impl Backend {
         );
         Ok(())
     }
+
+    pub(crate) fn require_direct_builder(self, os: &str, arch: &str) -> Result<()> {
+        ensure!(
+            (os == "linux" && matches!(arch, "aarch64" | "x86_64") && self == Self::Vulkan)
+                || (os == "macos" && arch == "aarch64" && self == Self::Metal),
+            "Direct ISO GS/{} build is not implemented for {arch}-{os}; no fallback selected",
+            self.name()
+        );
+        Ok(())
+    }
 }
 
 #[cfg(test)]

@@ -33,10 +33,19 @@ enum Action {
         #[arg(long, default_value_t = 8)]
         rounds: u32,
     },
-    /// Link an existing AOT build to the target's native GS (experimental; macOS ARM64 only).
+    /// Build with native GS: import existing Mac AOT, or discover/recompile an ISO directly.
     BuildGs {
         game: String,
         source_archive: PathBuf,
+        /// ISO for direct native discovery/build; does not need an ordinary build.
+        #[arg(long)]
+        iso: Option<PathBuf>,
+        /// Discovery frame limit per round in direct ISO mode.
+        #[arg(long, requires = "iso")]
+        frames: Option<u32>,
+        /// Maximum discovery rounds in direct ISO mode.
+        #[arg(long, requires = "iso")]
+        rounds: Option<u32>,
         /// SPU2 mixer (experimental); keeps the current backend by default.
         #[arg(long, value_parser = ["web-recomp", "pcsx2"], default_value = "web-recomp")]
         spu2: String,
@@ -108,14 +117,33 @@ fn execute(cli: Cli) -> Result<()> {
             game,
             source_archive,
             spu2,
+            iso,
+            frames,
+            rounds,
         } => {
-            let selected = runtime_bridge::gs_runner::build_and_register_with_spu2(
-                &ctx,
-                &source_archive,
-                &game,
-                runtime_bridge::spu2::Backend::parse(&spu2)?,
-                &cancel,
-            )?;
+            let audio = runtime_bridge::spu2::Backend::parse(&spu2)?;
+            let selected = if let Some(iso) = iso {
+                runtime_bridge::gs_runner::build_iso_and_register(
+                    &ctx,
+                    &source_archive,
+                    &game,
+                    &runtime_bridge::gs_runner::IsoBuildOptions {
+                        iso: &iso,
+                        frames,
+                        rounds: rounds.unwrap_or(8),
+                        spu2: audio,
+                    },
+                    &cancel,
+                )?
+            } else {
+                runtime_bridge::gs_runner::build_and_register_with_spu2(
+                    &ctx,
+                    &source_archive,
+                    &game,
+                    audio,
+                    &cancel,
+                )?
+            };
             println!("{}", serde_json::to_string_pretty(&selected)?);
         }
         Action::Verify { game, native_gs } => {

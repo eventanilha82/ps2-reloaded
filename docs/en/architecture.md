@@ -122,11 +122,12 @@ algorithm into rasterization by the GPU's dedicated raster units.
 The priority is stabilizing PCSX2 GS/Metal on macOS, preserving EE/VU AOT
 and the PS2 Web window/audio host. The default remains PS2 Web Recomp → wgpu
 → Metal; the hardware GS has a reproducible opt-in CLI flow.
-Rust selects the backend by target OS;
-Linux has an isolated original GS/Vulkan component builder, without game CPU
-or window. The shared host CMake driver also builds and runs own AOT on Linux
-ARM64 through the existing EE/VU runtime and SDL host. The complete Linux Rust
-game pipeline and Direct3D 12/Windows builder remain pending.
+Rust selects the backend by target OS. The shared CMake driver accepts
+imported AOT or sources from the existing translators. `build-gs --iso`
+orchestrates EE/VU discovery, GS, registration and execution on macOS/Metal
+and Linux/Vulkan; direct origins and legacy imports have distinct contracts.
+Linux still needs qualification per game, GPU and package. The Direct3D 12/
+Windows builder remains pending.
 [Host contract](development.md#shared-native-aot-host).
 The experimental Metal build stages three pinned original GPU libraries from
 the installed PCSX2. Adoption requires both games, audio and window transitions.

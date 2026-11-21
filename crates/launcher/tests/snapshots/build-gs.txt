@@ -1,4 +1,4 @@
-Link an existing AOT build to the target's native GS (experimental; macOS ARM64 only)
+Build with native GS: import existing Mac AOT, or discover/recompile an ISO directly
 
 Usage: ps2-reloaded build-gs [OPTIONS] <GAME> <SOURCE_ARCHIVE>
 
@@ -7,7 +7,10 @@ Arguments:
   <SOURCE_ARCHIVE>  
 
 Options:
+      --iso <ISO>              ISO for direct native discovery/build; does not need an ordinary build
       --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
-      --spu2 <SPU2>            SPU2 mixer (experimental); keeps the current backend by default [default: web-recomp] [possible values: web-recomp, pcsx2]
+      --frames <FRAMES>        Discovery frame limit per round in direct ISO mode
       --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
+      --rounds <ROUNDS>        Maximum discovery rounds in direct ISO mode
+      --spu2 <SPU2>            SPU2 mixer (experimental); keeps the current backend by default [default: web-recomp] [possible values: web-recomp, pcsx2]
   -h, --help                   Print help

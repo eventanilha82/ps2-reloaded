@@ -33,10 +33,21 @@ impl Backend {
         Ok(format == current || previous.contains(&format))
     }
     fn snapshot_formats(self, graphics: Graphics) -> Result<(u32, &'static [u32])> {
+        self.formats_for_arch(graphics, std::env::consts::ARCH)
+    }
+    fn formats_for_arch(self, graphics: Graphics, arch: &str) -> Result<(u32, &'static [u32])> {
         match (graphics, self) {
             (Graphics::Metal, Self::WebRecomp) => Ok((16, &[12])),
             (Graphics::Metal, Self::Pcsx2) => Ok((17, &[13])),
             (Graphics::Wgpu, Self::WebRecomp) => Ok((15, &[10, 11])),
+            (Graphics::Vulkan, audio) => {
+                let base = match arch {
+                    "x86_64" => 18,
+                    "aarch64" => 20,
+                    _ => bail!("Unsupported Vulkan snapshot ABI {arch}"),
+                };
+                Ok((base + u32::from(audio == Self::Pcsx2), &[]))
+            }
             _ => bail!(
                 "SPU2/{} is not qualified with GS/{}; no fallback selected",
                 self.name(),
@@ -55,9 +66,7 @@ mod tests {
             assert_eq!(Backend::parse(audio.name())?, audio);
             let json = serde_json::to_string(&audio)?;
             assert_eq!(serde_json::from_str::<Backend>(&json)?, audio);
-            for graphics in [Graphics::Vulkan, Graphics::Direct3d12] {
-                assert!(audio.snapshot_format(graphics).is_err());
-            }
+            assert!(audio.snapshot_format(Graphics::Direct3d12).is_err());
         }
         for (graphics, audio, current, readable) in [
             (Graphics::Metal, Backend::WebRecomp, 16, vec![12, 16]),
@@ -73,6 +82,19 @@ mod tests {
             }
         }
         assert!(Backend::Pcsx2.snapshot_format(Graphics::Wgpu).is_err());
+        for (arch, base) in [("x86_64", 18), ("aarch64", 20)] {
+            for (audio, offset) in [(Backend::WebRecomp, 0), (Backend::Pcsx2, 1)] {
+                assert_eq!(
+                    audio.formats_for_arch(Graphics::Vulkan, arch)?,
+                    (base + offset, &[][..])
+                );
+            }
+        }
+        assert!(
+            Backend::WebRecomp
+                .formats_for_arch(Graphics::Vulkan, "riscv64")
+                .is_err()
+        );
         assert!(Backend::parse("automatic").is_err());
         assert!(serde_json::from_value::<Backend>(serde_json::json!("unknown")).is_err());
         Ok(())

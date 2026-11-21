@@ -2,12 +2,14 @@
 pub mod ee_fpu;
 pub mod gs_backend;
 pub mod gs_component;
+mod gs_direct;
 mod gs_metal;
 pub mod gs_runner;
 pub mod gs_runtime;
 pub mod gs_source;
 mod gs_vulkan;
 pub mod gs_wgpu;
+mod linux_libraries;
 mod macos_libraries;
 mod native_inputs;
 mod native_tools;
@@ -48,7 +50,7 @@ pub struct Inspection {
     pub revision_status: String,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Receipt {
     pub format: u32,
@@ -287,7 +289,33 @@ fn link_directory(_source: &Path, _destination: &Path) -> Result<()> {
     )
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum StageGraphics {
+    Compute,
+    Native,
+}
+
 fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
+    prepare_stage_for(ctx, stage, StageGraphics::Compute)
+}
+
+// Only build_native changes. Disc extraction, EE discovery, overlays and VU
+// generation remain the original port.sh pipeline, including partial stops.
+fn native_port_script(original: &str) -> Result<String> {
+    let portable = portable_port_script(original)?;
+    let before = "    . \"$here/cxx.sh\"\n    cmake -S \"$ROOT\" -B \"$native\" -G Ninja -DCMAKE_BUILD_TYPE=Release \"${cxx_flags[@]}\" -DPS2_GENERATED=\"$generated\" > /dev/null";
+    ensure!(
+        portable.matches(before).count() == 1,
+        "Native configure command changed; re-audit upstream"
+    );
+    Ok(portable.replace(before, "    cmake -C \"$ROOT/native-host.cmake\" -S \"$PS2_RELOADED_NATIVE_DRIVER\" -B \"$native\" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DPS2_RELOADED_GAME_GENERATED=\"$generated\" > /dev/null"))
+}
+
+pub(crate) fn prepare_stage_for(
+    ctx: &ContextPaths,
+    stage: &Path,
+    graphics: StageGraphics,
+) -> Result<()> {
     check_runtime_revision(ctx)?;
     let tools = native_tools::directory(ctx);
     ensure!(
@@ -295,9 +323,11 @@ fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
         "Native tools are not built. Run scripts/bootstrap.sh"
     );
     ensure!(
-        ctx.project
-            .join(".tools/wgpu-native/lib/libwgpu_native.a")
-            .is_file(),
+        graphics == StageGraphics::Native
+            || ctx
+                .project
+                .join(".tools/wgpu-native/lib/libwgpu_native.a")
+                .is_file(),
         "wgpu-native is missing. Run scripts/bootstrap.sh"
     );
     ensure!(
@@ -341,7 +371,11 @@ fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
     for entry in fs::read_dir(ctx.upstream().join("scripts"))? {
         let entry = entry?;
         if entry.file_name() == "port.sh" {
-            let text = portable_port_script(&fs::read_to_string(entry.path())?)?;
+            let original = fs::read_to_string(entry.path())?;
+            let text = match graphics {
+                StageGraphics::Compute => portable_port_script(&original)?,
+                StageGraphics::Native => native_port_script(&original)?,
+            };
             fsx::write_atomic(&stage.join("scripts/port.sh"), text)?;
         } else if entry.file_type()?.is_file() {
             link_directory(
@@ -351,10 +385,12 @@ fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
         }
     }
     link_directory(&tools, &stage.join("build/tools"))?;
-    link_directory(
-        &ctx.project.join(".tools/wgpu-native"),
-        &stage.join("third_party/wgpu-native"),
-    )?;
+    if graphics == StageGraphics::Compute {
+        link_directory(
+            &ctx.project.join(".tools/wgpu-native"),
+            &stage.join("third_party/wgpu-native"),
+        )?;
+    }
     Ok(())
 }
 
@@ -1069,6 +1105,13 @@ pub fn run_game(
             "PS2_GS_RESOURCES",
             native.build.runner.parent().unwrap().join("resources"),
         );
+        if cfg!(target_os = "linux") {
+            // Match the loader environment used by Linux dependency verification.
+            command
+                .env_remove("LD_LIBRARY_PATH")
+                .env_remove("LD_PRELOAD")
+                .env_remove("LD_AUDIT");
+        }
     }
     if !headless {
         command.arg("--window");

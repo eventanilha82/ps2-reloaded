@@ -180,9 +180,9 @@ DMA chains and timing remain open.
 
 ## Experimental GS runner build
 
-The CLI selects GS/Metal on macOS ARM64 after the ordinary AOT build and
-preparation of pinned GS prerequisites. The archive is local; this command
-never downloads sources:
+The CLI has two modes: import ordinary AOT on macOS ARM64, or discover and
+recompile an ISO directly on macOS/Metal and Linux/Vulkan. Both require pinned
+GS prerequisites. The archive is local; this command never downloads sources:
 
 ```sh
 target/debug/ps2-reloaded build-gs gow2 "$PCSX2_ARCHIVE"
@@ -192,7 +192,7 @@ target/debug/ps2-reloaded run gow2 --native-gs --scale 2
 
 `PCSX2_ARCHIVE` identifies the source archive pinned in `pins.toml`.
 Use `gow1` for the other title and the same `--state-dir` for every command.
-`build-gs` returns a JSON receipt and builds without running the game. `run`
+Without `--iso`, `build-gs` returns a JSON receipt and builds without running the game. `run`
 reuses supervision, cancellation, limits, local signing and the SDL/audio host.
 Use `--headless --frames N --timeout S` for a bounded probe without a window.
 The backend remains opt-in; focus, audio and transitions need separate acceptance.
@@ -229,8 +229,9 @@ mixers requires a memory-card load; another family is rejected at the header.
 Legacy reading does not qualify fidelity for every older private state.
 Memory-card format stays unchanged.
 
-`build-gs.json` registers independent copies of the runner, ELF, origin and
-three Metal libraries in `<state-dir>/native-gs/artifacts/<origin-hash>/`.
+`build-gs.json` registers independent copies of runner, ELF, origin, resources
+and owned libraries under `<state-dir>/native-gs/artifacts/<origin-hash>/`.
+Metal uses three original GPU libraries; Vulkan retains its GLSL inventory.
 The receipt is published atomically under the build's game lock: failure
 leaves the previous selected artifact available. A later AOT refresh cannot
 change already linked code. Repeat `build-gs` to incorporate its changes.
@@ -261,7 +262,7 @@ resources outside their original cache and negative controls. A test policy
 denies Homebrew/GS caches; a probe confirms denial. It uses dummy
 audio and opens no window; its result does not qualify the game experience.
 
-Rust verifies the normal build, checks the headers used by AOT, and stages
+In import mode, Rust verifies the normal build, checks the headers used by AOT, and stages
 the original runtime/host with exact adaptations at the GS consumer. CMake
 imports AOT and exported component targets, compiling the runtime and host
 bridge. It neither regenerates EE/VU nor uses the component's test services.
@@ -396,8 +397,9 @@ under `.work/gs-vulkan-smoke/`. It exercises drawing/FIFO, physical planes,
 target continuation and incompatible-state rejection at 1×/2×.
 The Rust builder and 64 checks passed in the dedicated x86_64/Lavapipe job,
 separate from CLI checks. [Evidence](../evidence/gs-vulkan-component.json).
-The component does not qualify presentation, audio, EE/VU AOT or Linux games;
-`build-gs` still rejects that platform until the complete host is integrated.
+This component test does not qualify presentation, audio, EE/VU AOT or Linux games.
+The experimental complete flow uses `build-gs --iso`, described below; importing
+an ordinary archive without `--iso` remains restricted to macOS.
 
 ## Shared native AOT host
 
@@ -411,8 +413,8 @@ original GS and the same SDL/audio host. The driver accepts exactly one input:
 
 Generated mode tracks new `.cpp` files between builds with `CONFIGURE_DEPENDS`.
 The content revision invalidates AOT/runtime/host objects; imported mode keeps
-its archive immutable. Direct Linux ISO orchestration in Rust is not yet
-implemented: this driver mode does not enable Linux `build-gs`.
+its archive immutable. `build-gs --iso` uses generated mode; legacy import
+stays separate and never repurposes an ordinary receipt as another origin.
 
 The bridge forwards the full `WindowTarget`: NSView on Metal, display/XID on
 X11 and display/surface on Wayland. Existing events, queues, clocks and surface
@@ -431,3 +433,46 @@ executable and uses only `$ORIGIN/libraries` as its own RUNPATH. System
 libraries, loader and ICD remain declared environment prerequisites.
 This does not qualify clean installation or complete packaging.
 [Evidence and limits](../evidence/native-aot-host.json).
+
+## Direct native ISO build
+
+```sh
+./scripts/bootstrap.sh
+target/release/ps2-reloaded build-gs gow2 "$PCSX2_ARCHIVE" --iso "$GAME_ISO" --frames 3000 --rounds 8
+target/release/ps2-reloaded verify gow2 --native-gs
+target/release/ps2-reloaded run gow2 --native-gs --scale 2
+```
+
+`--iso` skips the ordinary build and reuses prepared PS2 Web `port.sh`: extract
+the original ELF, discover entries/overlays, record VU microprograms and invoke
+the existing EE/VU recompilers. CMake links generated sources to native GS and
+the shared SDL/audio host. Discovery executes game segments; `--frames` bounds
+each round and `--rounds` bounds iterations (1–32). No misses in observed
+rounds do not demonstrate complete game coverage.
+
+Origin v2 records `direct-iso`, bounds, stops, tools, generated sources and the
+AOT/header binding. It neither creates nor requires an ordinary `build.json`.
+Origin v1 retains import by ordinary receipt SHA; mixing both models is
+refused. A game lock protects publication, selecting the new profile only
+after all artifacts verify. Failure preserves the prior profile and cards.
+
+On Linux, `bootstrap.sh` requires installed tools and prepares pinned sources,
+static SDL2 and Shaderc within the workspace. The Debian 12 profile uses
+Clang 19/libc++ only for translators needing `std::format`; runtime, AOT and
+GS use the GS profile's Clang/libstdc++. Flags never leak between toolchains.
+SDL retains X11/Wayland/Vulkan and ALSA/Pulse audio. Prerequisites are listed
+in the Linux CI job; bootstrap installs no system compiler or package.
+
+The owned Shaderc library travels by hash with each artifact. `verify/run`
+checks resolution of declared system SONAMEs without pinning host libc bytes.
+The loader and Vulkan ICD remain system prerequisites; `LD_LIBRARY_PATH`,
+`LD_PRELOAD` and `LD_AUDIT` do not affect diagnosis or launch. GLSL resources retain confined paths and
+hashes. This is not yet a clean-machine installation package.
+
+`python3 scripts/gs_iso_smoke.py --source-archive "$PCSX2_ARCHIVE"` exercises the
+real flow with an own MIPS ISO: indirect entry, literal VU effect with a
+no-MSCAL control, drawing/FIFO, registration, refusals and whole resumed state.
+On Linux, `--component-checks --virtual-window` adds GS checks and a virtual
+SDL X11 window with dummy audio. The Mac test passed; Linux CI exercises its
+implementation separately. Linux games, physical GPU/audio, FPS and campaigns
+retain separate acceptance. [Evidence and limits](../evidence/native-iso-build.json).

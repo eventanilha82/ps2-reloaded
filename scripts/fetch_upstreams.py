@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fetch the explicitly pinned open-source build inputs, only in this repo."""
+import argparse
 import hashlib
 from pathlib import Path
 import shutil
@@ -41,6 +42,10 @@ def verify_tracked_sources(destination):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--verify-sources', action='store_true')
+    parser.add_argument('--sources-only', action='store_true', help='Skip platform GPU binary artifacts')
+    args = parser.parse_args()
     pins = tomllib.loads((ROOT / "third_party/pins.toml").read_text())
     for pin in pins["repository"]:
         destination = ROOT / "third_party" / pin["name"]
@@ -55,9 +60,11 @@ def main():
         # Builds use the pinned checkout; the runtime adapter additionally
         # refuses tracked modifications to the CPU/runtime it compiles. Full
         # source-blob audits can be requested separately below.
-        if "--verify-sources" in __import__("sys").argv:
+        if args.verify_sources:
             verify_tracked_sources(destination)
         print(f"Pinned {pin['name']} at {head}", flush=True)
+    if args.sources_only:
+        return
     for pin in pins["artifact"]:
         archive = ROOT / ".cache" / f"{pin['name']}-{pin['version']}.zip"
         archive.parent.mkdir(parents=True, exist_ok=True)

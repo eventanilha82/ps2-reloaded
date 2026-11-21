@@ -5,7 +5,7 @@ Usage: ps2-reloaded [OPTIONS] <COMMAND>
 Commands:
   inspect          Read an ISO and print its boot ELF identity and SHA-256. Does not extract files
   build            Recompile an identified title, discover indirect entry points and build its native runner
-  build-gs         Link an existing AOT build to the target's native GS (experimental; macOS ARM64 only)
+  build-gs         Build with native GS: import existing Mac AOT, or discover/recompile an ISO directly
   run              Verify the build then run the existing native executable
   verify           Check source, ELF and executable hashes and native architecture; does not certify gameplay
   compile-vu       Compile VU programs recorded during gameplay into an existing native build

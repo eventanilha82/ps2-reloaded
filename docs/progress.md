@@ -7,7 +7,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
 |---|---|
-| Host AOT nativo C72 | Driver compartilhado Metal/Vulkan: archive importado ou gerados, host SDL existente e dependências por plataforma. Programa próprio em Linux ARM64 conserva o estado inteiro após load; pipeline Rust Linux e jogos continuam pendentes. [Escopo](evidence/native-aot-host.json) |
+| Build ISO nativo C73 | Rust reutiliza descoberta EE/VU e o driver GS comum; origem direta v2, recursos e publicação verificados. Prova própria Mac com efeito VU37/controle0 e estado inteiro após load; importação dos GoWs conserva os replays 2×. CI Linux ampliada; execução Linux/jogos ainda sem aceite. [Escopo](evidence/native-iso-build.json) |
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | MIN/MAX EE C67 | Ordenação lógica sem flush de entrada: 72 linhas publicadas, 432 contextos AOT e mailbox integral. Base: 18→0 divergências de resultado; flags/VU preservam o contrato anterior. AOT/GS novos dos GoWs em perfis isolados; retomadas 2× conservam estado salvo, ciclos, quatro imagens amostradas e hashes PCM. [Escopo](evidence/fpu-minmax.json) |
 | Estado de threads EE C68 | Campos explícitos de 756 bytes e leitura legada; 10.784 controles próprios. Nos dois GoWs em 2×, estado novo/antigo retomado coincide com estado final contínuo inteiro, ciclos, imagens amostradas e PCM. Portabilidade integral e aceite global abertos. [Escopo](evidence/kernel-thread-fields.json) |
@@ -109,8 +109,8 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
   receipts e saves são próprios de cada título; refresh preserva persistência.
 - A prioridade é estabilizar o GS/Metal do PCSX2 no macOS com EE/VU AOT e
   o host SDL/áudio existente. Rust seleciona o backend por alvo; Vulkan/Linux
-  já tem builder do componente isolado. Os runners completos de jogos Linux
-  e Direct3D 12/Windows ainda precisam de integração e execução próprias.
+  tem componente isolado e pipeline ISO→AOT→GS implementados. Execução Linux,
+  jogos/pacotes e Direct3D 12/Windows ainda precisam de qualificação própria.
   GS/wgpu permanece experimental; os runners vigentes são preservados até
   o aceite do substituto nos dois jogos, nas transições e no desempenho.
 - C18 mantém apresentação sincronizada. C19 publica EOF ao fim do produtor

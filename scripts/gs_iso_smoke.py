@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Own ISO through Rust/native discovery, registration, execution and state."""
+import argparse
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import signal
+import stat
+import struct
+import sys
+import time
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+from synthetic import make_iso
+from native_gs_iso_fixture import fixture, COLOR, PIXEL_MAILBOX, DISCOVERED_ENTRY, DISCOVERY_MAILBOX, DISCOVERY_VALUE, VU_MAILBOX, VU_VALUE
+from boot_identity_fixture import read_ram
+from ee_reference_smoke import bounded
+from gs_smoke import interrupted
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as source:
+        for block in iter(lambda: source.read(1048576), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def sync_project(project, work):
+    """One reusable study project; verify its old source copies before updates."""
+    inventory = work / 'project-inputs.json'
+    if inventory.exists():
+        for name, expected in json.loads(inventory.read_text()).items():
+            if sha(project / name) != expected:
+                raise RuntimeError('Study source changed outside the producer: ' + name)
+    for name in ('native', 'crates', 'patches', 'scripts', 'licenses'):
+        shutil.copytree(ROOT / name, project / name, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+    (project / 'tests').mkdir(exist_ok=True)
+    shutil.copy2(ROOT / 'tests/spu2_routing_inputs.hpp', project / 'tests/spu2_routing_inputs.hpp')
+    for name in ('Cargo.toml', 'Cargo.lock', 'third_party/pins.toml'):
+        (project / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, project / name)
+    files = {}
+    for directory in ('native', 'crates', 'patches', 'scripts', 'licenses', 'tests'):
+        for p in sorted((project / directory).rglob('*')):
+            if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc':
+                files[str(p.relative_to(project))] = sha(p)
+    for name in ('Cargo.toml', 'Cargo.lock', 'third_party/pins.toml'):
+        files[name] = sha(project / name)
+    inventory.write_text(json.dumps(files, indent=2) + '\n')
+    links = [(ROOT / 'third_party/ps2-web-recomp', project / 'third_party/ps2-web-recomp'),
+             (ROOT / '.work/native-tools', project / '.work/native-tools')]
+    if sys.platform == 'linux':
+        (project / '.tools').mkdir(exist_ok=True)
+        links += [(ROOT / '.tools' / name, project / '.tools' / name)
+                  for name in ('native', 'python') if (ROOT / '.tools' / name).exists()]
+    else:
+        links.append((ROOT / '.tools', project / '.tools'))
+    for source, target in links:
+        if target.is_symlink():
+            if target.resolve() != source.resolve():
+                raise RuntimeError('Unexpected study dependency link')
+        elif target.exists():
+            raise RuntimeError('Unexpected study dependency directory')
+        else:
+            target.symlink_to(source, target_is_directory=True)
+    if sys.platform == 'linux':
+        name = tomllib.loads((ROOT / 'third_party/pins.toml').read_text())['gs_vulkan']['shaderc']['source_dir']
+        if not (project / name).exists():
+            shutil.copytree(ROOT / name, project / name)
+
+
+def compress_owned(path):
+    encoded = path.with_suffix(path.suffix + '.gz')
+    digest = sha(path)
+    with path.open('rb') as source, gzip.open(encoded, 'wb', compresslevel=6) as target:
+        shutil.copyfileobj(source, target)
+    with gzip.open(encoded, 'rb') as source:
+        actual = hashlib.file_digest(source, 'sha256').hexdigest()
+    if actual != digest:
+        raise RuntimeError('Own output compression changed bytes')
+    path.unlink()  # Only this test's freshly generated output, never player data.
+    return {'file': str(encoded), 'raw_SHA256': digest, 'encoded_SHA256': sha(encoded), 'bytes': encoded.stat().st_size}
+
+
+def main():
+    signal.signal(signal.SIGTERM, interrupted)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source-archive', type=Path, required=True)
+    parser.add_argument('--cli', type=Path, default=ROOT / 'target/debug/ps2-reloaded')
+    parser.add_argument('--work', type=Path, help='Reuse this own source/component study, keeping each execution separate')
+    parser.add_argument('--spu2', choices=('web-recomp', 'pcsx2'), default='pcsx2')
+    parser.add_argument('--component-checks', action='store_true')
+    parser.add_argument('--virtual-window', action='store_true')
+    args = parser.parse_args()
+    if sys.platform not in ('darwin', 'linux') or platform.machine() not in ('arm64', 'aarch64', 'x86_64'):
+        parser.error('Requires a supported native execution environment')
+    work = (args.work or ROOT / '.work/gs-iso-smoke' / str(time.time_ns())).resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    project = work / "Project d'Ação"
+    for name in ('games', 'third_party', '.work'):
+        (project / name).mkdir(parents=True, exist_ok=True)
+    sync_project(project, work)
+    invocation = work / ('run-' + str(time.time_ns()))
+    for name in ('home', 'tmp', 'cache', 'xdg'):
+        (invocation / name).mkdir(parents=True, exist_ok=True)
+    (invocation / 'xdg').chmod(0o700)
+    manifest = (ROOT / 'games/gow2.toml').read_text().replace('id = "gow2"', 'id = "gsprobe"').replace(
+        'name = "God of War II"', 'name = "Own native ISO fixture"')
+    start = manifest.index('boot_ids = ')
+    end = manifest.index('\n', start)
+    (project / 'games/gsprobe.toml').write_text(manifest[:start] + 'boot_ids = ["SMOK_000.00"]' + manifest[end:])
+    iso = make_iso(invocation / 'Own.ISO', elf=fixture())
+    iso_hash = sha(iso)
+    iso.chmod(0o444)
+    env = {k: v for k, v in os.environ.items() if not k.startswith(('PS2_', 'SDL_', 'DYLD_', 'LD_', 'VK_', 'MESA_'))}
+    env.update(HOME=str(invocation / 'home'), TMPDIR=str(invocation / 'tmp'),
+               XDG_CACHE_HOME=str(invocation / 'cache'), XDG_RUNTIME_DIR=str(invocation / 'xdg'),
+               REA_NO_FETCH='1', PS2_GS='off', PS2_VU_JIT='0', SDL_AUDIODRIVER='dummy')
+    if sys.platform == 'linux':
+        icds = sorted(Path('/usr/share/vulkan/icd.d').glob('lvp_icd.*.json'))
+        if len(icds) != 1:
+            raise RuntimeError('An explicit unique software Vulkan ICD is required by this smoke')
+        env['VK_ICD_FILENAMES'] = str(icds[0])
+    cli = [str(args.cli.resolve()), '--project', str(project), '--state-dir', str(invocation / 'state')]
+    state = invocation / 'state'
+    normal = state / 'games/gsprobe/build.json'
+    if normal.exists():
+        raise RuntimeError('The direct-ISO proof must not have an ordinary receipt')
+    selected = json.loads(bounded([*cli, 'build-gs', 'gsprobe', str(args.source_archive.resolve()),
+        '--iso', str(iso), '--frames', '2', '--rounds', '3', '--spu2', args.spu2],
+        invocation, env, 'native-ISO-build', 1200))
+    if normal.exists():
+        raise RuntimeError('Direct ISO build wrote an ordinary receipt')
+    receipt = state / 'games/gsprobe/build-gs.json'
+    receipt_bytes = receipt.read_bytes()
+    artifact = Path(selected['build']['runner']).parent
+    origin = json.loads((artifact / 'origin.json').read_text())
+    source = origin['aot_source']
+    if origin['format'] != 2 or source['kind'] != 'direct-iso' or 'normal_receipt_sha256' in origin:
+        raise RuntimeError('Native ISO provenance is not explicit')
+    build_stage = Path(selected['build']['build_log']).parent
+    game = build_stage / 'games/gsprobe'
+    entries = {int(value, 16) for value in (game / 'entries.txt').read_text().split()}
+    if DISCOVERED_ENTRY not in entries:
+        raise RuntimeError('The real indirect-entry discovery was not exercised')
+    recordings = sorted((game / 'vu1').glob('*.bin'))
+    if len(recordings) != 1 or not any(name.startswith('vu') and name.endswith('.cpp') for name in source['generated_files']):
+        raise RuntimeError('Real VU recording/code generation was not exercised')
+    if sha(recordings[0]) != source['discovery_files']['vu1/' + recordings[0].name]:
+        raise RuntimeError('VU recording provenance differs')
+    bounded([*cli, 'verify', 'gsprobe', '--native-gs'], invocation, env, 'verify', 30)
+    ram = invocation / 'own.ram'
+    for scale in (1, 2):
+        run_env = dict(env, PS2_DUMP=str(ram)) if scale == 1 else env
+        bounded([*cli, 'run', 'gsprobe', '--native-gs', '--headless', '--frames', '8', '--timeout', '30', '--scale', str(scale)],
+                invocation, run_env, f'run-{scale}x', 45)
+        latest = max((state / 'logs').glob('*.log'), key=lambda p: p.stat().st_mtime_ns)
+        if '[aot] vu1_interpreted_calls=0' not in latest.read_text():
+            raise RuntimeError('Final own VU program did not execute with zero interpreted calls')
+    boot = read_ram(ram, 'SMOK_000.00')
+    with ram.open('rb') as data:
+        data.seek(PIXEL_MAILBOX)
+        if struct.unpack('<4I', data.read(16)) != (COLOR,) * 4:
+            raise RuntimeError('Actual GS/VIF1 FIFO differs from the literal own pixels')
+        data.seek(DISCOVERY_MAILBOX)
+        if struct.unpack('<I', data.read(4))[0] != DISCOVERY_VALUE:
+            raise RuntimeError('Discovered guest function did not execute')
+        data.seek(VU_MAILBOX)
+        if struct.unpack('<I', data.read(4))[0] != VU_VALUE:
+            raise RuntimeError('Own VU1 integer side effect did not reach the EE mailbox')
+    retained = {'RAM': compress_owned(ram)}
+    # Calibrate the observation: without MSCAL, zero interpreted calls still
+    # holds, but the literal VU result must disappear. Keep the positive profile.
+    no_vu_iso = make_iso(invocation / 'No MSCAL.ISO', elf=fixture(run_vu=False))
+    control_cli = cli.copy()
+    control_cli[control_cli.index('--state-dir') + 1] = str(invocation / 'control-state')
+    control = json.loads(bounded([*control_cli, 'build-gs', 'gsprobe', str(args.source_archive.resolve()),
+        '--iso', str(no_vu_iso), '--frames', '2', '--rounds', '3', '--spu2', args.spu2], invocation, env, 'no-MSCAL-build', 1200))
+    control_origin = json.loads((Path(control['build']['runner']).parent / 'origin.json').read_text())
+    if any(name.startswith('vu1/') for name in control_origin['aot_source']['discovery_files']):
+        raise RuntimeError('No-MSCAL control unexpectedly recorded a VU program')
+    no_vu_ram = invocation / 'no-MSCAL.ram'
+    bounded([*control_cli, 'run', 'gsprobe', '--native-gs', '--headless', '--frames', '8', '--timeout', '30'],
+            invocation, dict(env, PS2_DUMP=str(no_vu_ram)), 'no-MSCAL-run', 45)
+    with no_vu_ram.open('rb') as data:
+        data.seek(VU_MAILBOX)
+        if struct.unpack('<I', data.read(4))[0] != 0:
+            raise RuntimeError('VU side-effect control did not remove the observation')
+    if receipt.read_bytes() != receipt_bytes:
+        raise RuntimeError('Control build changed the positive profile')
+    retained['no_MSCAL_RAM'] = compress_owned(no_vu_ram)
+    direct = [str(artifact / 'ps2run'), selected['build']['elf'], '--disc', str(iso),
+              '--memcard', str(invocation / 'own-card.ps2'), '--ntsc', '--frames', '8']
+    state_env = dict(env, PS2_GS_RESOURCES=str(artifact / 'resources'), PS2_SCALE='1')
+    paths = {}
+    for name, stop, save, load in [('continuous', 8, 7, None), ('split', 6, 5, None), ('resumed', 8, 7, 'split')]:
+        target = invocation / (name + '.state')
+        command = direct.copy()
+        command[command.index('--frames') + 1] = str(stop)
+        command += ['--save-state', f'{save}:{target}']
+        if load:
+            command += ['--load-state', str(paths[load])]
+        bounded(command, invocation, state_env, name, 45)
+        paths[name] = target
+        if name == 'continuous':
+            retained[name] = compress_owned(target)
+    with gzip.open(retained['continuous']['file'], 'rb') as source_file:
+        expected = hashlib.file_digest(source_file, 'sha256').hexdigest()
+    if sha(paths['resumed']) != expected:
+        raise RuntimeError('Whole resumed native machine state differs from continuous execution')
+    for name in ('split', 'resumed'):
+        retained[name] = compress_owned(paths[name])
+    refusals = []
+    def refuse(label, command, text):
+        try:
+            bounded(command, invocation, env, label, 30)
+        except RuntimeError:
+            if text not in (invocation / (label + '.stderr')).read_text():
+                raise
+        else:
+            raise RuntimeError('Expected refusal: ' + label)
+        if receipt.read_bytes() != receipt_bytes:
+            raise RuntimeError('Failed operation changed selected native build')
+        refusals.append(label)
+    other = make_iso(invocation / 'other.iso', boot='OTHR_000.00')
+    refuse('wrong-ISO', [*cli, 'build-gs', 'gsprobe', str(args.source_archive), '--iso', str(other)], 'does not match')
+    owned_resource = artifact / 'resources' / next(iter(origin['vulkan_resource_files'] if sys.platform == 'linux' else origin['metal_resource_files']))
+    original = owned_resource.read_bytes()
+    mode = stat.S_IMODE(owned_resource.stat().st_mode)
+    try:
+        owned_resource.chmod(mode | stat.S_IWUSR)
+        owned_resource.write_bytes(original + b'own changed resource')
+        refuse('changed-resource', [*cli, 'verify', 'gsprobe', '--native-gs'], 'Native GS resource changed')
+    finally:
+        owned_resource.write_bytes(original)
+        owned_resource.chmod(mode)
+    bounded([*cli, 'verify', 'gsprobe', '--native-gs'], invocation, env, 'verify-retained', 30)
+    component_report = None
+    if args.component_checks:
+        origins = [p for p in (project / '.work/gs-wgpu/component').glob('*/origin.json') if sha(p) == origin['component_origin_sha256']]
+        if len(origins) != 1 or sys.platform != 'linux':
+            raise RuntimeError('Expected the one actual native Vulkan component origin')
+        component = json.loads(origins[0].read_text())
+        binary = origins[0].parent / 'build/adapter/ps2_reloaded_gs_vulkan_checks'
+        bounded([sys.executable, str(ROOT / 'tests/shaderc_probe.py'), str(origins[0].parent / 'build/libshaderc_shared.so.1')], invocation, env, 'shaderc-CAPI', 30)
+        component_report = bounded([str(binary), component['resource_directory']], invocation, env, 'original-GS-component', 120)
+        if 'failures=0 backend=GSDeviceVK original_GS=1 guest_CPU=none' not in component_report:
+            raise RuntimeError('Missing native GS component completion')
+        print(component_report, end='')
+    if args.virtual_window:
+        if sys.platform != 'linux':
+            raise RuntimeError('Only a virtual Linux window is allowed by this option')
+        bounded(['xvfb-run', '-a', *cli, 'run', 'gsprobe', '--native-gs', '--frames', '8', '--timeout', '30'],
+                invocation, env, 'virtual-X11-window', 45)
+    if sha(iso) != iso_hash or normal.exists():
+        raise RuntimeError('Direct integration changed its input or ordinary build state')
+    report = {'format': 1, 'passed': True, 'host_os': sys.platform, 'host_arch': platform.machine(),
+        'backend': selected['backend'], 'spu2': args.spu2, 'origin_format': origin['format'],
+        'origin_SHA256': sha(artifact / 'origin.json'), 'ISO_SHA256': iso_hash, 'boot': boot,
+        'actual_ISO_to_Rust_to_AOT_to_native_GS': True, 'ordinary_receipt_absent': True,
+        'indirect_entry_discovered': DISCOVERED_ENTRY, 'VU_recordings': len(recordings),
+        'VU_interpreted_calls_in_final_runs': 0, 'literal_FIFO_pixels': [COLOR] * 4,
+        'VU_literal_effect': VU_VALUE, 'no_MSCAL_effect_control': 0,
+        'whole_resumed_state_equal': True, 'retained': retained, 'refusals': refusals,
+        'component_checked': component_report is not None, 'virtual_window_checked': args.virtual_window,
+        'physical_audio_window_GPU_FPS_or_game_acceptance': False, 'goal_complete': False}
+    (invocation / 'result.json').write_text(json.dumps(report, indent=2) + '\n')
+    print(json.dumps({'result': str(invocation / 'result.json'), **report}, indent=2))
+
+
+if __name__ == '__main__':
+    main()

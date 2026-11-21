@@ -27,8 +27,9 @@ critério pendente; build, gameplay, campanha e distribuição são estados dist
 A prioridade gráfica é o GS/Metal reutilizado no macOS ARM64, preservando
 EE/VU AOT e o host SDL/áudio. Rust seleciona Metal/macOS, Vulkan/Linux e
 Direct3D 12/Windows. O componente GS/Vulkan isolado passou pelo builder
-Rust e por testes próprios na CI Linux x86_64/Lavapipe; o runner completo
-de jogos continua implementado apenas em macOS ARM64.
+Rust e por testes próprios na CI Linux x86_64/Lavapipe. O fluxo direto
+`build-gs --iso` agora implementa descoberta/AOT/registro no macOS e Linux;
+prova própria no Mac aprovada, execução Linux e jogos mantêm aceite separado.
 Os runners normais são preservados até o aceite do substituto. GS/wgpu
 permanece experimental, com condição de retirada documentada na
 [arquitetura](architecture.md#backend-gráfico-por-hardware--em-avaliação).
@@ -300,11 +301,17 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
+- [x] Implementar `build-gs --iso` com descoberta EE/VU existente, origem
+  direta v2 e publicação verificada. Programa próprio Mac prova entrada
+  indireta, efeito VU37/controle0, FIFO e estado retomado inteiro; importação
+  legada dos dois GoWs conserva os replays 2×. Execução Linux e jogos pelo
+  modo direto ainda exigem qualificação. [C73](evidence/native-iso-build.json).
+
 - [x] Compartilhar o driver nativo CMake Metal/Vulkan, com AOT gerado ou
   importado. Programa próprio Linux ARM64 exerce GIF/FIFO e retomada GS5
   com estado inteiro igual; conserva os contratos Mac e separa famílias
-  por ISA/mixer. Pipeline Rust Linux, x86_64 completo, jogos e distribuição
-  mantêm aceite separado. [C72](evidence/native-aot-host.json).
+  por ISA/mixer. O pipeline Rust direto é implementado em C73; x86_64
+  completo, jogos e distribuição mantêm aceite separado. [C72](evidence/native-aot-host.json).
 
 - [x] Compilar pelo Rust e executar o GS/Vulkan original isolado na CI Linux
   x86_64: 64 checks próprios de desenho/FIFO, planos e estado em 1×/2×.

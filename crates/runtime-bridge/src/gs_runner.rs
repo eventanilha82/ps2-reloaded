@@ -15,6 +15,20 @@ use std::{
     time::Duration,
 };
 
+pub use crate::gs_direct::IsoBuildOptions;
+
+/// Recompile an identified ISO directly with the selected native GS host.
+/// Discovery runs in a private stage; ordinary receipts/cards are not inputs.
+pub fn build_iso_and_register(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    options: &IsoBuildOptions<'_>,
+    cancel: &AtomicBool,
+) -> Result<crate::gs_runtime::NativeBuild> {
+    crate::gs_direct::build_and_register(ctx, archive, id, options, cancel)
+}
+
 #[derive(Debug, Serialize)]
 pub struct Build {
     pub backend: Backend,
@@ -28,14 +42,18 @@ pub struct Build {
     pub experimental: bool,
 }
 #[derive(Deserialize)]
-struct ComponentOrigin {
-    backend: Backend,
-    resource_directory: PathBuf,
-    metal_resource_files: BTreeMap<String, String>,
+pub(crate) struct ComponentOrigin {
+    pub(crate) backend: Backend,
+    pub(crate) resource_directory: PathBuf,
+    pub(crate) metal_resource_files: BTreeMap<String, String>,
+    #[serde(default)]
+    pub(crate) vulkan_resource_files: BTreeMap<String, String>,
+    #[serde(default)]
+    pub(crate) auxiliary_library_sha256: BTreeMap<String, String>,
     inputs: BTreeMap<String, String>,
     archive_sha256: BTreeMap<String, String>,
     targets_export_sha256: String,
-    linked_library_sha256: BTreeMap<String, String>,
+    pub(crate) linked_library_sha256: BTreeMap<String, String>,
     wgpu_files: BTreeMap<String, String>,
     developer_packages: Vec<Package>,
 }
@@ -46,18 +64,22 @@ struct Package {
     version: String,
 }
 
-fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
+pub(crate) fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
     let mut files = BTreeMap::new();
     for name in [
         "Cargo.lock",
         "Cargo.toml",
         "third_party/pins.toml",
+        "scripts/disc_bridge.py",
+        "scripts/sign_local_tools.py",
         "crates/runtime-bridge/src/lib.rs",
         "crates/runtime-bridge/src/ee_fpu.rs",
         "crates/runtime-bridge/src/native_inputs.rs",
         "crates/runtime-bridge/src/native_tools.rs",
         "crates/runtime-bridge/src/source_patch.rs",
         "crates/runtime-bridge/src/gs_runner.rs",
+        "crates/runtime-bridge/src/gs_direct.rs",
+        "crates/runtime-bridge/src/linux_libraries.rs",
         "crates/runtime-bridge/src/spu2.rs",
         "crates/runtime-bridge/src/gs_runtime.rs",
         "crates/runtime-bridge/src/macos_libraries.rs",
@@ -108,7 +130,7 @@ fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
     )?;
     Ok(files)
 }
-fn verify_files(root: &Path, files: &BTreeMap<String, String>) -> Result<()> {
+pub(crate) fn verify_files(root: &Path, files: &BTreeMap<String, String>) -> Result<()> {
     for (name, expected) in files {
         ensure!(
             sha256(&root.join(name))? == *expected,
@@ -117,7 +139,7 @@ fn verify_files(root: &Path, files: &BTreeMap<String, String>) -> Result<()> {
     }
     Ok(())
 }
-fn verify_component(
+pub(crate) fn verify_component(
     ctx: &ContextPaths,
     component: &gs_component::Build,
     origin: &ComponentOrigin,
@@ -137,7 +159,80 @@ fn verify_component(
         );
     }
     verify_files(&ctx.project.join(".tools/wgpu-native"), &origin.wgpu_files)?;
-    verify_files(&origin.resource_directory, &origin.metal_resource_files)
+    verify_files(
+        &component.directory.join("build"),
+        &origin.auxiliary_library_sha256,
+    )?;
+    if component.backend == Backend::Vulkan {
+        crate::gs_vulkan::verify_inventory(&origin.vulkan_resource_files)?;
+        verify_files(&origin.resource_directory, &origin.vulkan_resource_files)
+    } else {
+        verify_files(&origin.resource_directory, &origin.metal_resource_files)
+    }
+}
+
+// Both AOT modes use the same host/component/backend configuration. The
+// direct-ISO path writes these values as a quoted initial CMake cache.
+pub(crate) fn host_definitions(
+    ctx: &ContextPaths,
+    stage: &Path,
+    component: &gs_component::Build,
+    origin: &ComponentOrigin,
+    backend: Backend,
+    audio: spu2::Backend,
+    revision: &str,
+) -> BTreeMap<String, String> {
+    let mut values = BTreeMap::new();
+    for (name, value) in [
+        ("CMAKE_C_COMPILER", "clang".into()),
+        ("CMAKE_CXX_COMPILER", "clang++".into()),
+        (
+            "CMAKE_PREFIX_PATH",
+            ctx.project.join(".tools/native").display().to_string(),
+        ),
+        ("PS2_RELOADED_WEB_STAGE", stage.display().to_string()),
+        (
+            "PS2_RELOADED_GS_COMPONENT_BUILD",
+            component.directory.join("build").display().to_string(),
+        ),
+        (
+            "PS2_RELOADED_PCSX2_SOURCE",
+            component.source.display().to_string(),
+        ),
+        ("PS2_RELOADED_INPUT_REVISION", revision.into()),
+        ("PS2_RELOADED_GS_BACKEND", backend.name().into()),
+        ("PS2_RELOADED_SPU2_BACKEND", audio.name().into()),
+    ] {
+        values.insert(name.into(), value);
+    }
+    match backend {
+        Backend::Metal => {
+            values.insert(
+                "PS2_RELOADED_GS_METAL_RESOURCES".into(),
+                component.resources.display().to_string(),
+            );
+        }
+        Backend::Vulkan => {
+            values.insert(
+                "PS2_RELOADED_GS_NATIVE_RESOURCES".into(),
+                component.resources.display().to_string(),
+            );
+        }
+        Backend::Wgpu => {
+            values.insert(
+                "PS2_RELOADED_WGPU_ROOT".into(),
+                ctx.project.join(".tools/wgpu-native").display().to_string(),
+            );
+        }
+        Backend::Direct3d12 => unreachable!("Builder policy precedes configuration"),
+    }
+    for package in &origin.developer_packages {
+        values.insert(
+            format!("PS2_GS_{}_SPEC", package.name),
+            format!("{}={}", package.pkg_config, package.version),
+        );
+    }
+    values
 }
 fn verify_headers(original: &Path, candidate: &Path) -> Result<BTreeMap<String, String>> {
     let mut files = BTreeMap::new();
@@ -147,7 +242,7 @@ fn verify_headers(original: &Path, candidate: &Path) -> Result<BTreeMap<String, 
         .context("Existing game AOT headers differ; refresh the normal runtime first")?;
     Ok(files)
 }
-fn stage_inventory(stage: &Path) -> Result<BTreeMap<String, String>> {
+pub(crate) fn stage_inventory(stage: &Path) -> Result<BTreeMap<String, String>> {
     let mut files = BTreeMap::new();
     // These are engine/host sources. Game outputs and tool build folders are excluded.
     collect(stage, &stage.join("runtime"), &mut files)?;
@@ -156,9 +251,14 @@ fn stage_inventory(stage: &Path) -> Result<BTreeMap<String, String>> {
         "CMakeLists.txt".into(),
         sha256(&stage.join("CMakeLists.txt"))?,
     );
+    for name in ["scripts/port.sh", "native-host.cmake"] {
+        if stage.join(name).is_file() {
+            files.insert(name.into(), sha256(&stage.join(name))?);
+        }
+    }
     Ok(files)
 }
-fn private_build_tree(directory: &Path) -> Result<()> {
+pub(crate) fn private_build_tree(directory: &Path) -> Result<()> {
     for entry in fs::read_dir(directory)? {
         let path = entry?.path();
         let meta = fs::symlink_metadata(&path)?;
@@ -367,46 +467,19 @@ fn build_locked(
         .arg(ctx.project.join("native/gs_wgpu/runtime"))
         .arg("-B")
         .arg(&build_dir)
-        .args([
-            "-G",
-            "Ninja",
-            "-DCMAKE_BUILD_TYPE=Release",
-            "-DCMAKE_C_COMPILER=clang",
-            "-DCMAKE_CXX_COMPILER=clang++",
-        ])
-        .arg(format!(
-            "-DCMAKE_PREFIX_PATH={}",
-            ctx.project.join(".tools/native").display()
-        ))
-        .arg(format!("-DPS2_RELOADED_WEB_STAGE={}", stage.display()))
-        .arg(format!(
-            "-DPS2_RELOADED_GS_COMPONENT_BUILD={}",
-            component.directory.join("build").display()
-        ))
-        .arg(format!(
-            "-DPS2_RELOADED_PCSX2_SOURCE={}",
-            component.source.display()
-        ))
-        .arg(format!(
-            "-DPS2_RELOADED_WGPU_ROOT={}",
-            ctx.project.join(".tools/wgpu-native").display()
-        ))
-        .arg(format!("-DPS2_RELOADED_GAME_AOT={}", game_aot.display()))
-        .arg(format!("-DPS2_RELOADED_INPUT_REVISION={revision}"));
-    configure.arg(format!("-DPS2_RELOADED_GS_BACKEND={}", backend.name()));
-    configure.arg(format!("-DPS2_RELOADED_SPU2_BACKEND={}", audio.name()));
-    if backend == Backend::Metal {
-        configure.arg(format!(
-            "-DPS2_RELOADED_GS_METAL_RESOURCES={}",
-            component.resources.display()
-        ));
+        .args(["-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release"]);
+    for (name, value) in host_definitions(
+        ctx,
+        &stage,
+        &component,
+        &component_origin,
+        backend,
+        audio,
+        &revision,
+    ) {
+        configure.arg(format!("-D{name}={value}"));
     }
-    for package in &component_origin.developer_packages {
-        configure.arg(format!(
-            "-DPS2_GS_{}_SPEC={}={}",
-            package.name, package.pkg_config, package.version
-        ));
-    }
+    configure.arg(format!("-DPS2_RELOADED_GAME_AOT={}", game_aot.display()));
     verify_files(&ctx.project, &own_inputs)?;
     ensure!(
         run_logged(&mut configure, &log, Some(Duration::from_secs(90)), cancel)?.success(),

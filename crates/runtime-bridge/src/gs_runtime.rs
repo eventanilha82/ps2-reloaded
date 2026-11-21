@@ -5,7 +5,7 @@ use crate::{
 };
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize, de::Error as _};
 use std::{
     collections::BTreeMap,
     fs,
@@ -29,7 +29,8 @@ pub struct NativeBuild {
 // archives remain build dependencies.
 #[derive(Deserialize)]
 struct Origin {
-    format: u32,
+    #[serde(flatten)]
+    provenance: AotSource,
     game_id: String,
     backend: Backend,
     #[serde(default)]
@@ -43,13 +44,118 @@ struct Origin {
     elf_sha256: String,
     #[serde(default)]
     boot_elf_name: Option<String>,
-    normal_receipt_sha256: String,
     resource_directory: PathBuf,
     metal_resource_files: BTreeMap<String, String>,
+    #[serde(default)]
+    vulkan_resource_files: BTreeMap<String, String>,
     linked_library_sha256: BTreeMap<String, String>,
     snapshot_format: u32,
     #[serde(default)]
     library_bundle: Option<crate::macos_libraries::Bundle>,
+    #[serde(default)]
+    linux_libraries: Option<crate::linux_libraries::Bundle>,
+}
+
+// Numeric origin versions retain strict, different source contracts. In
+// particular, format1 never accepts a missing ordinary receipt hash.
+enum AotSource {
+    Imported(String),
+    Direct(Box<crate::gs_direct::Provenance>),
+}
+
+impl<'de> Deserialize<'de> for AotSource {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> std::result::Result<Self, D::Error> {
+        let fields = serde_json::Value::deserialize(deserializer)?;
+        match fields.get("format").and_then(serde_json::Value::as_u64) {
+            Some(1) if fields.get("aot_source").is_none() => {
+                let hash = fields
+                    .get("normal_receipt_sha256")
+                    .and_then(serde_json::Value::as_str)
+                    .filter(|s| valid_digest(s))
+                    .ok_or_else(|| {
+                        D::Error::custom("Format1 requires the ordinary AOT receipt hash")
+                    })?;
+                Ok(Self::Imported(hash.into()))
+            }
+            Some(2) if fields.get("normal_receipt_sha256").is_none() => {
+                let source = fields
+                    .get("aot_source")
+                    .ok_or_else(|| D::Error::custom("Format2 requires direct ISO provenance"))?;
+                serde_json::from_value(source.clone())
+                    .map(Self::Direct)
+                    .map_err(D::Error::custom)
+            }
+            _ => Err(D::Error::custom(
+                "Unsupported or conflicting native AOT origin",
+            )),
+        }
+    }
+}
+
+fn valid_digest(hash: &str) -> bool {
+    hash.len() == 64
+        && hash
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+
+fn valid_manifest(files: &BTreeMap<String, String>) -> bool {
+    !files.is_empty()
+        && files.iter().all(|(name, hash)| {
+            !name.is_empty()
+                && Path::new(name)
+                    .components()
+                    .all(|p| matches!(p, Component::Normal(_)))
+                && valid_digest(hash)
+        })
+}
+
+impl AotSource {
+    fn validate(&self, origin: &Origin, build: &NativeBuild) -> Result<()> {
+        match self {
+            Self::Imported(_) => {
+                build
+                    .backend
+                    .require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+            }
+            Self::Direct(source) => {
+                build
+                    .backend
+                    .require_direct_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+                ensure!(
+                    source.iso_size == fs::metadata(&build.build.source)?.len()
+                        && source.disc.elf_sha256 == build.build.elf_sha256
+                        && origin.boot_elf_name.as_deref() == Some(source.disc.boot_id.as_str())
+                        && source.frames_per_round > 0
+                        && (1..=32).contains(&source.max_rounds)
+                        && build.build.exploration_halt.as_deref()
+                            == Some(source.observed_halt.as_str())
+                        && valid_digest(&source.generator_revision)
+                        && source
+                            .tools
+                            .keys()
+                            .map(String::as_str)
+                            .eq(["eerecomp", "vurecomp"])
+                        && source.tools.values().all(|s| valid_digest(s))
+                        && valid_manifest(&source.generated_files)
+                        && source
+                            .generated_files
+                            .keys()
+                            .filter(|s| s.ends_with(".cpp"))
+                            .count()
+                            == build.build.generated_units
+                        && valid_manifest(&source.discovery_files)
+                        && source.discovery_files.contains_key("entries.txt")
+                        && source.discovery_files.contains_key("explore.log")
+                        && source.aot_binding.format == 1
+                        && valid_digest(&source.aot_binding.archive_sha256)
+                        && valid_manifest(&source.aot_binding.runtime_headers),
+                    "Native direct-ISO provenance differs from its build receipt"
+                );
+            }
+        }
+        Ok(())
+    }
 }
 
 fn receipt_path(ctx: &ContextPaths, id: &str) -> Result<PathBuf> {
@@ -114,8 +220,7 @@ fn private_file(path: &Path) -> Result<()> {
 
 fn validate_origin(origin: &Origin, build: &NativeBuild) -> Result<()> {
     ensure!(
-        origin.format == 1
-            && build.format == 1
+        build.format == 1
             && origin.game_id == build.build.game_id
             && origin.backend == build.backend
             && origin.spu2 == build.spu2
@@ -129,25 +234,76 @@ fn validate_origin(origin: &Origin, build: &NativeBuild) -> Result<()> {
             && origin.elf_sha256 == build.build.elf_sha256,
         "Native GS origin differs from its build receipt"
     );
-    // Other target policies exist, but their builders and resource contracts
-    // are not implemented. Refuse rather than execute another backend.
-    build
-        .backend
-        .require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    origin.provenance.validate(origin, build)?;
     ensure!(
-        build.backend == Backend::Metal
+        matches!(build.backend, Backend::Metal | Backend::Vulkan)
             && origin
                 .spu2
                 .unwrap_or_default()
                 .supports_snapshot_format(build.backend, origin.snapshot_format)?,
         "Unsupported native GS resource/state contract"
     );
-    crate::gs_metal::verify_inventory(&origin.metal_resource_files)?;
+    match build.backend {
+        Backend::Metal => {
+            crate::gs_metal::verify_inventory(&origin.metal_resource_files)?;
+            ensure!(
+                origin.vulkan_resource_files.is_empty() && origin.linux_libraries.is_none(),
+                "Unexpected Vulkan resources in Metal origin"
+            );
+        }
+        Backend::Vulkan => {
+            crate::gs_vulkan::verify_inventory(&origin.vulkan_resource_files)?;
+            ensure!(
+                origin.metal_resource_files.is_empty()
+                    && origin.library_bundle.is_none()
+                    && origin.linux_libraries.is_some(),
+                "Incomplete Vulkan library/resource contract"
+            );
+        }
+        _ => unreachable!("Native resource contract checked above"),
+    }
     ensure!(
         !origin.linked_library_sha256.is_empty(),
         "Missing GS dependency inventory"
     );
     Ok(())
+}
+
+impl Origin {
+    fn resources(&self) -> &BTreeMap<String, String> {
+        if self.backend == Backend::Vulkan {
+            &self.vulkan_resource_files
+        } else {
+            &self.metal_resource_files
+        }
+    }
+}
+
+fn resource_path(root: &Path, name: &str, create: bool) -> Result<PathBuf> {
+    ensure!(
+        Path::new(name)
+            .components()
+            .all(|p| matches!(p, Component::Normal(_))),
+        "Invalid GS resource path"
+    );
+    let mut directory = root.to_owned();
+    for part in Path::new(name)
+        .parent()
+        .unwrap_or(Path::new(""))
+        .components()
+    {
+        directory.push(part);
+        if create {
+            gs_source::private_directory(&directory)?;
+        } else {
+            let meta = fs::symlink_metadata(&directory)?;
+            ensure!(
+                meta.is_dir() && !meta.is_symlink(),
+                "GS resource directory is not private"
+            );
+        }
+    }
+    Ok(root.join(name))
 }
 
 fn verify_artifact(ctx: &ContextPaths, build: &NativeBuild) -> Result<Origin> {
@@ -191,15 +347,18 @@ fn verify_artifact(ctx: &ContextPaths, build: &NativeBuild) -> Result<Origin> {
     for path in [&build.build.runner, &build.build.elf] {
         private_file(path)?;
     }
-    for (name, expected) in &origin.metal_resource_files {
-        let file = directory.join("resources").join(name);
+    crate::verify(&build.build)?;
+    for (name, expected) in origin.resources() {
+        let file = resource_path(&directory.join("resources"), name, false)?;
         private_file(&file)?;
         ensure!(
             sha256(&file)? == *expected,
             "Native GS resource changed: {name}"
         );
     }
-    if let Some(bundle) = &origin.library_bundle {
+    if let Some(bundle) = &origin.linux_libraries {
+        bundle.verify(&build.build.runner)?;
+    } else if let Some(bundle) = &origin.library_bundle {
         let parent = directory.join("libraries");
         let meta = fs::symlink_metadata(&parent)?;
         ensure!(
@@ -237,7 +396,6 @@ pub(crate) fn read(ctx: &ContextPaths, id: &str) -> Result<NativeBuild> {
         "Native GS receipt belongs to another game"
     );
     verify_artifact(ctx, &build)?;
-    crate::verify(&build.build)?;
     ensure!(
         build.build.save_dir
             == ctx
@@ -269,7 +427,36 @@ pub(crate) fn register(
         "GS registration interrupted; previous receipt retained"
     );
     let normal_bytes = fs::read(ctx.receipt_path(&built.game_id)?)?;
-    let mut receipt = ctx.read_receipt(&built.game_id)?;
+    let receipt = ctx.read_receipt(&built.game_id)?;
+    register_prepared(
+        ctx,
+        built,
+        receipt,
+        Some(identify::hex(&identify::sha256(&normal_bytes))),
+        cancel,
+    )
+}
+
+pub(crate) fn register_direct(
+    ctx: &ContextPaths,
+    built: &gs_runner::Build,
+    receipt: Receipt,
+    cancel: &AtomicBool,
+) -> Result<NativeBuild> {
+    register_prepared(ctx, built, receipt, None, cancel)
+}
+
+fn register_prepared(
+    ctx: &ContextPaths,
+    built: &gs_runner::Build,
+    mut receipt: Receipt,
+    normal_hash: Option<String>,
+    cancel: &AtomicBool,
+) -> Result<NativeBuild> {
+    ensure!(
+        !cancel.load(Ordering::Relaxed),
+        "GS registration interrupted; previous receipt retained"
+    );
     let source_elf = receipt.elf.clone();
     let elf_name = source_elf
         .file_name()
@@ -277,10 +464,14 @@ pub(crate) fn register(
         .context("Native GS boot ELF has no UTF-8 filename")?;
     let origin_bytes = published_origin(&fs::read(&built.origin)?, elf_name)?;
     let origin: Origin = serde_json::from_slice(&origin_bytes)?;
-    ensure!(
-        origin.normal_receipt_sha256 == identify::hex(&identify::sha256(&normal_bytes)),
-        "Ordinary AOT receipt changed before GS registration"
-    );
+    match (&origin.provenance, normal_hash) {
+        (AotSource::Imported(expected), Some(actual)) => ensure!(
+            *expected == actual,
+            "Ordinary AOT receipt changed before GS registration"
+        ),
+        (AotSource::Direct(_), None) => {}
+        _ => anyhow::bail!("Native AOT registration source differs from its origin"),
+    }
     ensure!(
         sha256(&built.runner)? == origin.runner_sha256,
         "GS build changed before registration"
@@ -324,9 +515,9 @@ pub(crate) fn register(
             fs::copy(&source_elf, &pending_elf)?;
             fs::write(pending.join("origin.json"), &origin_bytes)?;
             fs::create_dir(pending.join("resources"))?;
-            for (name, expected) in &origin.metal_resource_files {
-                let source = origin.resource_directory.join(name);
-                let target = pending.join("resources").join(name);
+            for (name, expected) in origin.resources() {
+                let source = resource_path(&origin.resource_directory, name, false)?;
+                let target = resource_path(&pending.join("resources"), name, true)?;
                 ensure!(
                     sha256(&source)? == *expected,
                     "GS source resource changed: {name}"
@@ -342,6 +533,9 @@ pub(crate) fn register(
                     &built.directory.join("libraries").join(&bundle.identity),
                     &pending.join("libraries"),
                 )?;
+            }
+            if let Some(bundle) = &origin.linux_libraries {
+                bundle.copy_to(&built.runner, &pending.join("ps2run"))?;
             }
             ensure!(
                 sha256(&pending.join("ps2run"))? == selected.build.executable_sha256
@@ -359,7 +553,6 @@ pub(crate) fn register(
         }
     }
     verify_artifact(ctx, &selected)?;
-    crate::verify(&selected.build)?;
     let output = receipt_path(ctx, &built.game_id)?;
     gs_source::private_mutable_file(&output)?;
     ensure!(
@@ -448,6 +641,27 @@ pub(crate) fn check_log(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn source_versions_require_their_own_provenance_and_refuse_mixed_shapes() -> Result<()> {
+        let hash = "a".repeat(64);
+        let imported = serde_json::json!({"format":1,"normal_receipt_sha256":hash});
+        assert!(matches!(
+            serde_json::from_value::<AotSource>(imported.clone())?,
+            AotSource::Imported(_)
+        ));
+        for bad in [
+            serde_json::json!({"format":1}),
+            serde_json::json!({"format":2}),
+            serde_json::json!({"format":2,"normal_receipt_sha256":hash}),
+            serde_json::json!({"format":1,"normal_receipt_sha256":hash,"aot_source":{}}),
+            serde_json::json!({"format":2,"aot_source":{"kind":"direct-iso"}}),
+            serde_json::json!({"format":3,"normal_receipt_sha256":hash}),
+        ] {
+            assert!(serde_json::from_value::<AotSource>(bad).is_err());
+        }
+        Ok(())
+    }
 
     #[test]
     fn named_elfs_are_confined_and_legacy_origins_keep_their_layout() -> Result<()> {

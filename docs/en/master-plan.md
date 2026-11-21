@@ -26,8 +26,9 @@ gate open; build, gameplay, campaign and distribution are different states.
 The graphics priority is reused GS/Metal on macOS ARM64, retaining EE/VU AOT
 and the SDL/audio host. Rust selects Metal/macOS, Vulkan/Linux and Direct3D 12/
 Windows. The isolated GS/Vulkan component passed the Rust builder and own
-fixtures in Linux x86_64/Lavapipe CI; the complete game runner remains
-implemented only on macOS ARM64. Ordinary runners stay
+fixtures in Linux x86_64/Lavapipe CI. Direct `build-gs --iso` now implements
+discovery/AOT/registration on macOS and Linux; the own Mac proof passed,
+while Linux execution and games retain separate acceptance. Ordinary runners stay
 preserved until the replacement is accepted. GS/wgpu remains experimental,
 with its retirement condition recorded in the
 [architecture](architecture.md#hardware-graphics-backend--under-assessment).
@@ -297,11 +298,17 @@ stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
 
+- [x] Implement `build-gs --iso` with existing EE/VU discovery, direct origin
+  v2 and verified publication. An own Mac program proves an indirect entry,
+  VU effect37/control0, FIFO and whole resumed state; legacy import of both
+  GoWs retains 2× replays. Linux execution and direct-mode games still need
+  qualification. [C73](../evidence/native-iso-build.json).
+
 - [x] Share the Metal/Vulkan native CMake driver with generated or imported
   AOT. Own Linux ARM64 code exercises GIF/FIFO and GS5 continuation with
   whole-state equality; Mac contracts and ISA/mixer families stay separate.
-  The Linux Rust pipeline, complete x86_64 host, games and distribution
-  retain separate acceptance. [C72](../evidence/native-aot-host.json).
+  The direct Linux Rust pipeline is implemented in C73; the complete
+  x86_64 host, games and distribution retain separate acceptance. [C72](../evidence/native-aot-host.json).
 
 - [x] Build through Rust and execute the isolated original GS/Vulkan in Linux
   x86_64 CI: 64 own drawing/FIFO, plane and state checks at 1×/2×.

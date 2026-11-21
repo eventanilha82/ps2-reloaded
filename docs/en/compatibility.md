@@ -41,6 +41,12 @@ acceptance before adoption. The ordinary wgpu matrix and other platforms
 retain separate acceptance gates. [Build](../evidence/gs-metal-build.json),
 [C48](../evidence/video-timing.json), [saves](../evidence/gow1-save-slots.json).
 
+Direct `build-gs --iso` has an own-program proof on Mac: discovered indirect
+entry, AOT VU with a literal effect and negative control, FIFO and whole-state
+continuation. Both GoWs' short 2× legacy-import replays retain images/PCM/
+cycles; they do not qualify games through the new direct mode or Linux.
+[C73 scope](../evidence/native-iso-build.json).
+
 **Experimental GS + wgpu:** the component reuses PCSX2 GS and already
 presents GoW II through the existing SDL/audio host at 1×/2×/4×. The native
 GS/Metal 2× control was observed as fluent. The current wgpu 2× evaluation

@@ -14,7 +14,19 @@ use std::{
 };
 
 pub(crate) fn directory(ctx: &ContextPaths) -> PathBuf {
-    ctx.project.join(".work/native-tools/adapted")
+    host_cache(&ctx.project.join(".work/native-tools")).join("adapted")
+}
+
+fn host_cache(base: &Path) -> PathBuf {
+    if cfg!(target_os = "macos") {
+        base.to_owned() // Preserve existing warmed Mac caches and consumers.
+    } else {
+        base.join(format!(
+            "{}-{}",
+            std::env::consts::OS,
+            std::env::consts::ARCH
+        ))
+    }
 }
 
 pub(crate) fn workspace(ctx: &ContextPaths) -> Result<PathBuf> {
@@ -53,6 +65,8 @@ pub(crate) fn prepare(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Re
         ctx.project.starts_with(&owner) && base == owner.join(".work/native-tools"),
         "Recompiler cache must belong to this workspace"
     );
+    let base = host_cache(&base);
+    crate::gs_source::private_directory(&base)?;
     let guard = instance::single_at(&base.join("adapted.lock"))?;
     ensure!(
         guard.is_held(),
@@ -85,7 +99,11 @@ pub(crate) fn prepare(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Re
                 "-G".into(),
                 "Ninja".into(),
                 "-DCMAKE_BUILD_TYPE=Release".into(),
-                "-DCMAKE_CXX_COMPILER=clang++".into(),
+                if cfg!(target_os = "linux") {
+                    "-DCMAKE_CXX_COMPILER=clang++-19".into()
+                } else {
+                    "-DCMAKE_CXX_COMPILER=clang++".into()
+                },
             ],
             60,
         ),
@@ -103,6 +121,9 @@ pub(crate) fn prepare(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Re
         ),
     ] {
         let mut command = Command::new("cmake");
+        if cfg!(target_os = "linux") && arguments.first().is_some_and(|arg| arg == "-S") {
+            command.arg("-DCMAKE_CXX_FLAGS=-stdlib=libc++");
+        }
         command.args(arguments).env("PATH", tool_path(ctx)?);
         ensure!(
             run_logged(&mut command, log, Some(Duration::from_secs(limit)), cancel)?.success(),

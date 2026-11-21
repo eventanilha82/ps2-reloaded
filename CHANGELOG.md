@@ -4,10 +4,16 @@
 
 ## Unreleased
 
+- **Build ISO nativo (C73):** `build-gs --iso` reutiliza descoberta EE/VU e
+  host/GS compartilhado, sem build normal intermediário. Origem direta v2,
+  bibliotecas/recursos verificados e bootstrap Linux com toolchains separadas.
+  Fluxo próprio Mac e regressão dos GoWs conferidos; CI Linux ampliada,
+  jogos Linux e experiência interativa permanecem em qualificação.
+
 - **Host AOT nativo (C72):** driver CMake compartilhado por Metal/Vulkan,
   com archive importado ou fontes do recompilador existente. Preserva o
   host SDL/áudio, separa estados Vulkan por ISA/mixer e usa o SHA-256 da
-  dependência existente. Pipeline Rust de jogos Linux continua pendente.
+  dependência existente. A orquestração Rust direta vem em C73.
 
 - **Snapshots GS5 (C71):** Metal/Vulkan preservam os contadores do VSync
   anterior, mantendo a detecção de frames ociosos e a idade do cache após
@@ -16,7 +22,7 @@
 
 - **GS/Vulkan (C70):** builder isolado Linux por ISA, shaders originais e
   snapshots vinculados ao layout físico D32/S8. Compilador GLSL original
-  fixado; CI gráfica x86_64 separada. Host de jogos Linux permanece pendente.
+  fixado; CI gráfica x86_64 separada. Host e orquestração vêm em C72/C73.
 
 - **Execução macOS (C69):** um staging por jogo substitui cópias acumuladas
   por sessão. Cada abertura recebe arquivo novo assinado/verificado;

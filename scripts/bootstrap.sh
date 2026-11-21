@@ -14,6 +14,43 @@ if [ "$BUILD_CLI" = 0 ] && [ ! -x "$ROOT/bin/ps2-reloaded" ]; then
   echo '--dependencies-only requires the prebuilt CLI from the extracted package.' >&2
   exit 1
 fi
+if [ "$(uname -s)" = Linux ]; then
+  # Use the installed Debian development profile; never install system tools.
+  # Only the translator executables use clang19/libc++. GS/runtime use the
+  # existing clang/libstdc++ profile; do not export a different CXXFLAGS.
+  for tool in clang++ clang++-19 cmake ninja pkg-config; do
+    command -v "$tool" >/dev/null || { echo "Required installed Linux tool: $tool" >&2; exit 1; }
+  done
+  python3 scripts/stage_sdl.py --check-root
+  python3 scripts/fetch_upstreams.py --sources-only
+  python3 scripts/stage_sdl.py
+  cmake -S .work/sdl2-source -B .work/sdl2-native -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$ROOT/.tools/native" \
+    -DSDL_SHARED=OFF -DSDL_STATIC=ON -DSDL_TEST=OFF -DSDL_TESTS=OFF \
+    -DSDL_X11=ON -DSDL_WAYLAND=ON -DSDL_ALSA=ON -DSDL_PULSEAUDIO=ON -DSDL_VULKAN=ON \
+    -DSDL_SOURCE_VERSION=2.32.10-g5d2495703-reloaded
+  cmake --build .work/sdl2-native --parallel 4
+  cmake --install .work/sdl2-native
+  python3 - <<'PYSDL'
+from pathlib import Path
+text = Path('.tools/native/include/SDL2/SDL_config.h').read_text()
+for feature in ('SDL_VIDEO_DRIVER_X11', 'SDL_VIDEO_DRIVER_WAYLAND',
+                'SDL_VIDEO_VULKAN', 'SDL_AUDIO_DRIVER_ALSA', 'SDL_AUDIO_DRIVER_PULSEAUDIO'):
+    if '#define ' + feature + ' 1' not in text:
+        raise SystemExit('Missing Linux SDL development dependency for ' + feature)
+PYSDL
+  mkdir -p .work/native-tools
+  if [ "$BUILD_CLI" = 1 ]; then
+    scripts/cargo.sh build --release --workspace --locked
+    CLI="$ROOT/target/release/ps2-reloaded"
+  else
+    CLI="$ROOT/bin/ps2-reloaded"
+  fi
+  "$CLI" --project "$ROOT" prepare-runtime-sources
+  python3 scripts/prepare_gs_vulkan.py --download
+  echo 'Linux native-GS dependencies ready; build-gs --iso performs the EE/VU build.'
+  exit 0
+fi
 if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
   echo 'This bootstrap currently pins native graphics artifacts for macOS ARM64.' >&2
   exit 1

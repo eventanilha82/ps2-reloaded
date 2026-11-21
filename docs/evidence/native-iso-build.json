@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "date": "2026-11-21",
+  "scope": "C73: direct ISO -> existing EE/VU discovery -> native GS build, registration, verify and run. Actual own Mac program and legacy-import GoW regressions; Linux CI implementation awaiting execution. No milestone closure.",
+  "status": {
+    "direct_ISO_builder_implemented": true,
+    "Mac_ARM64_own_direct_ISO": "PASS",
+    "Mac_GoW_legacy_import_regression": "PASS",
+    "normal_checks": "PASS",
+    "Linux_complete_ISO_flow_executed": false,
+    "direct_mode_commercial_games_qualified": false,
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  },
+  "implementation": {
+    "parent_commit": "a18cb6b6e41e22fb41f7da421b0f614debf8a9ca",
+    "source_sha256": {
+      ".github/workflows/ci.yml": "477cf6f6615095c70a3a47e530bb041642261140f057cf55b43fe0b4cca3e269",
+      "crates/launcher/src/main.rs": "3d5d47b561c3d04f1f12241bbc72d9113b6556039192c44d44e05fc1fe5c4b11",
+      "crates/launcher/tests/snapshots/build-gs.txt": "d88f0ba6007b5804ebca20585444d3bb048ab42c851b95711eaca53437de09d2",
+      "crates/launcher/tests/snapshots/help.txt": "ee87edfbd6dc884304334b48ae3d5b889bb73bcc0e748fc9db645ff98ae08751",
+      "crates/runtime-bridge/src/gs_backend.rs": "8e45cab43c9965d19fe87b0c8d5ffd589b69a4aeb250ad4bfa4f115425bc705a",
+      "crates/runtime-bridge/src/gs_direct.rs": "494809c72e28c1b8c92c15b19b9a02de2eb0303ef60a0f345391ac0fbc1d8e78",
+      "crates/runtime-bridge/src/gs_runner.rs": "ff85466ec21e46f51095fbfe87a34f3b13fd6c51a477d654cb9a17ccc7c2e4e0",
+      "crates/runtime-bridge/src/gs_runtime.rs": "7bacff7112ff80b435245eaa2f8b647fd3b55e24b1d18c1936799acb9c6d6e87",
+      "crates/runtime-bridge/src/gs_vulkan.rs": "cc6f144c6445e1031b14855ad155a1f77a8ed49ed788e0af5d3503f40e6c5c14",
+      "crates/runtime-bridge/src/lib.rs": "6c410f5cb8f75f574241ea9b61d16e7b3ec29348785a38daabd1b2ad07c7e8e4",
+      "crates/runtime-bridge/src/linux_libraries.rs": "088b19c18b334390251828ea0cb4a950587837fb2ff75ca4521d471b9f24e5b2",
+      "crates/runtime-bridge/src/native_tools.rs": "d83d24bb7b812a0ba5c6c498c7bb731e5c3d4b3494900f7b28afca103e304012",
+      "crates/runtime-bridge/src/spu2.rs": "072b3b1cd485c86953699d6665e2fa680a63fdb9800220da1bb53f5ba58bcc51",
+      "native/gs_wgpu/runtime/main.cpp": "f23a8afed5ac73aea81bbb5e7bd237a387c8fc4dc89f63803757f806846c79ae",
+      "scripts/bootstrap.sh": "cd6a18ddd2a4a8674f11f19260630cd51c4f2f19b283f42d0b6d323418f1978d",
+      "scripts/fetch_upstreams.py": "758b8e4dab3e2d252b5e96213430ca590b29d08ea1f85e7b1374119065579fba",
+      "scripts/gs_iso_smoke.py": "b6441f72da2a410acd4bdd7a5dd403fe753dd16af20bc9a51978e5be9f2b1497",
+      "tests/native_gs_iso_fixture.py": "b92346f715a44a6251154ddb527cfc6010eeddbbc4c1d5ff048cd8451871b05f",
+      "tests/test_cli.py": "cfbc17b295b7fde04647c063ebf635f894ad048c13e735f1e01e5c306118f343"
+    },
+    "entry": "build-gs GAME ARCHIVE --iso ISO [--frames N --rounds N]",
+    "reuses": "Original prepared port.sh disc/ELF/entry/overlay discovery and EE/VU translators, shared GS CMake driver and SDL/audio host. No replacement compiler or renderer.",
+    "origins": {
+      "1": "Legacy Mac import requires actual ordinary receipt SHA and no direct source.",
+      "2": "Direct ISO records bounds, observed stop, tools, generated/discovery files and AOT/header binding; ordinary receipt is absent and forbidden.",
+      "mixed_missing_unknown": "Refused"
+    },
+    "publication": "Same per-game SDK lock; receipt selected last after immutable runner/ELF/resources/libraries verify. Earlier profile and persistent cards retained on failure.",
+    "Linux_toolchains": "Debian 12 Clang19/libc++ translators only; existing GS profile Clang/libstdc++ for runtime/AOT/GS, no exported global flags.",
+    "Linux_resources": "Original pinned GLSL inventory with nested paths confined and hashed.",
+    "Linux_libraries": "Owned Shaderc hash plus resolvable declared system SONAME set. $ORIGIN/libraries RUNPATH, LD_LIBRARY_PATH/LD_PRELOAD/LD_AUDIT removed in verification/launch; loader and GPU ICD remain environment prerequisites.",
+    "ELF_inspection": "Owned process group, nonblocking bounded output, deadline includes descendants holding pipes, reap and group-absence verification.",
+    "default_DSP_renderer_and_daily_profiles_changed": false
+  },
+  "Mac_own_program": {
+    "host_os": "darwin",
+    "host_arch": "arm64",
+    "backend": "metal",
+    "spu2": "pcsx2",
+    "origin_format": 2,
+    "ISO_SHA256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "boot": {
+      "argc": 1,
+      "argv0": "cdrom0:\\SMOK_000.00;1",
+      "done": 1112493908
+    },
+    "actual_ISO_to_Rust_to_AOT_to_native_GS": true,
+    "ordinary_receipt_absent": true,
+    "indirect_entry_discovered": 1114112,
+    "VU_recordings": 1,
+    "VU_interpreted_calls_in_final_runs": 0,
+    "literal_FIFO_pixels": [
+      2153067281,
+      2153067281,
+      2153067281,
+      2153067281
+    ],
+    "VU_literal_effect": 37,
+    "no_MSCAL_effect_control": 0,
+    "whole_resumed_state_equal": true,
+    "refusals": [
+      "wrong-ISO",
+      "changed-resource"
+    ]
+  },
+  "Mac_games": {
+    "titles": [
+      "gow1",
+      "gow2"
+    ],
+    "mode": "Legacy verified AOT import; not new direct ISO qualification.",
+    "scale": 2,
+    "actual_executions": 12,
+    "input_frame": 3000,
+    "checkpoint_frame": 3005,
+    "final_saved_frame": 3030,
+    "halt_frame": 3031,
+    "sampled_frames": [
+      3015,
+      3030
+    ],
+    "same_stage_images_full_WAV_PCM_cycles_equal": true,
+    "whole_GS5_resumed_equals_continuous": true,
+    "AOT_headers_unchanged_per_game": 13,
+    "protected_inputs_preserved": 502,
+    "raw_state_WAV_files_created": 0,
+    "new_retained_study_bytes_before_result": 101297536,
+    "physical_AV_window_FPS_campaign_acceptance": false
+  },
+  "normal_checks": {
+    "Rust_tests": 44,
+    "Python_tests": 92,
+    "fmt_clippy_build": "PASS"
+  },
+  "receipts": [
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C73-ISO-Mac-03/result.json",
+      "sha256": "d7741be9c3c26f7f9465e44c7f8e1a14f3a89aae63ae25cc874d2f8d4169976a",
+      "bytes": 3663
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C73-Mac-import-build-01/result.json",
+      "sha256": "14f7e66e139499ab8f56610afd3e913f2ee27b629cf227c303b948b1dac914d9",
+      "bytes": 82826
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C73-Mac-import-replay-01/result.json",
+      "sha256": "d7d83e6d44247e7b22e6cd71820b90812ddc07c92bb60213a5b9ad016f7b1d00",
+      "bytes": 19627
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C73-checks-01/result.json",
+      "sha256": "fc87ce3ccfb3bccf1a8571e4ec64a9afa8799c1301e47625e69087c2966b9220",
+      "bytes": 1254
+    }
+  ],
+  "preserved_failed_control": {
+    "scope": "Earlier strengthened own VU fixture read DMEM as a VI register; actual ISW now stores literal37 to DMEM and the no-MSCAL control observes0. The failed run remains retained; no runtime semantics were patched to satisfy the fixture.",
+    "private_file": ".work/m7-linux-host/2026-11-21/C73-ISO-Mac-02"
+  },
+  "limits": [
+    "Complete Linux x86_64 ISO pipeline is implemented but not yet executed by this evidence; CI adds native own ISO plus software GS checks and a virtual X11 window.",
+    "No Linux commercial game, hardware GPU, physical audio, sustained FPS, Wayland display or clean-machine package acceptance.",
+    "Mac direct ISO proof is own MIPS only; GoW runs use legacy import and existing short snapshots, not new save points or campaigns.",
+    "Mac minimize/restore audio failure and actual Dock icon appearance remain open; this batch changes neither policy.",
+    "Existing Vulkan18MiB inner state limit and exact-halt save request defect remain open.",
+    "No global EE/VIF/timing/fidelity, sustained2x/4x/4K, Windows or Apple signing/notarization acceptance."
+  ]
+}

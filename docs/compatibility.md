@@ -41,6 +41,12 @@ antes da adoção. A matriz do caminho normal wgpu e as demais plataformas
 mantêm aceite separado. [Build](evidence/gs-metal-build.json),
 [C48](evidence/video-timing.json), [saves](evidence/gow1-save-slots.json).
 
+O modo direto `build-gs --iso` tem prova com programa próprio no Mac:
+entrada indireta descoberta, VU AOT com efeito literal e controle negativo,
+FIFO e retomada integral. Os replays curtos 2× dos dois GoWs pela importação
+legada conservam imagens/PCM/ciclos; não validam os jogos pelo novo modo
+direto ou no Linux. [Escopo C73](evidence/native-iso-build.json).
+
 **GS + wgpu experimental:** o componente reutiliza o GS do PCSX2 e já
 apresenta GoW II pelo host SDL/áudio existente em 1×/2×/4×. O controle GS/Metal
 em 2× foi observado como fluido. A avaliação atual do caminho wgpu em 2×
