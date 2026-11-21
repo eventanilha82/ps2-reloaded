@@ -88,7 +88,7 @@ foreach ($entry in @(
     @{ name = 'python'; command = 'python.exe'; arguments = @('--version') },
     @{ name = 'tar'; command = 'tar.exe'; arguments = @('--version') }
 )) {
-    $command = (Get-Command $entry.command -CommandType Application -ErrorAction Stop).Source
+    $command = (Get-Command $entry.command -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
     # Query installed defaults outside the checkout so a future repository
     # rust-toolchain override cannot cause an installation during inventory.
     $version = Invoke-ProbeStep -Name $entry.name -Executable $command -Arguments $entry.arguments -WorkingDirectory ([IO.Path]::GetTempPath())
