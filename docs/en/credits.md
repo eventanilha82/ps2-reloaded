@@ -115,3 +115,7 @@ by the Shaderc Authors (Apache-2.0), with installed glslang (BSD) and SPIRV-Tool
 (Apache-2.0). The C API is compiled unchanged; source selection, linking,
 verification and host state codec are our integrations. Source/GLSL and
 libraries participate in the build inventory. This is not a Linux game package.
+
+The x86_64 GS helpers reuse Xbyak, by MITSUNARI Shigeo (BSD-3-Clause),
+included in the same pinned PCSX2 source. Its
+`3rdparty/xbyak/xbyak/COPYRIGHT` notice remains in the prepared tree.

@@ -126,8 +126,8 @@ algoritmo em rasterização pelas unidades dedicadas da GPU.
 A prioridade é estabilizar o GS/Metal do PCSX2 no macOS, preservando EE/VU
 AOT e o host de janela/áudio PS2 Web. O caminho padrão continua PS2 Web
 Recomp → wgpu → Metal; o GS por hardware tem fluxo opt-in reproduzível na CLI.
-Rust seleciona o backend pelo alvo; builders
-Linux tem builder isolado do GS/Vulkan original, sem CPU de jogo ou janela.
+Rust seleciona o backend pelo sistema-alvo. Linux tem builder isolado do
+GS/Vulkan original, sem CPU de jogo ou janela.
 O host AOT completo Linux e o builder Direct3D 12/Windows permanecem pendentes. O build
 Metal experimental usa três bibliotecas GPU originais fixadas do PCSX2
 instalado. Adoção exige aceite dos dois jogos, áudio e transições de janela.

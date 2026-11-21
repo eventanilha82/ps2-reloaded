@@ -21,6 +21,7 @@ adaptações gerais auditadas. [Créditos e responsabilidades](docs/credits.md).
 | ps2autotests — unknownbrackets e contribuidores | ISC | Observações publicadas de FCR, DIV.S, SQRT.S, RSQRT.S e VIF0/VIF1; programas/observações CLIP e assembler usados somente em testes; [revisão fixada](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [notice preservado](licenses/ps2autotests-ISC.txt) |
 | Observações da unidade EE — yaps2 Dev Team | GPL-3.0-or-later | Colunas numéricas de console usadas somente em testes; [fontes fixadas no ARMSX2](https://github.com/ARMSX2/ARMSX2/tree/2d73c39f03e8ab515c36f4a9b0f91f0db79ca0e7/tests/ctest/core/recompilers), [notice](licenses/yaps2-divunit-NOTICE.txt), [extração](scripts/emit_fpu_divunit.py) |
 | PCSX2 — PCSX2 Dev Team e contribuidores | GPL-3.0-or-later | GS 2.8.2 reutilizado nas provas e base do componente experimental [native/gs_wgpu](native/gs_wgpu/README.md): [fonte fixada](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [termos preservados](native/gs_wgpu/COPYING.GPLv3), [proveniência](native/gs_wgpu/provenance.json). C43 deriva uma unidade GS por [receita com hashes](patches/pcsx2-gs-rta-clear.toml), sob a mesma GPL. Selecionado pelos builds GS opt-in; o componente candidato [SPU2](native/spu2/README.md) reutiliza DSP/DMA/estado do mesmo pin, sob a mesma GPL, em targets de validação e no build opt-in `--spu2 pcsx2`. Caminho padrão e pacote CLI qualificado permanecem separados. [Escopo](docs/evidence/gs-wgpu-assessment.json) |
+| Shaderc — Shaderc Authors | Apache-2.0 | Compilação GLSL→SPIR-V no componente GS/Vulkan Linux; [fonte fixada](https://github.com/google/shaderc/tree/69aead488f9761c3bf478deda5999549ffec2c28). glslang (BSD) e SPIRV-Tools (Apache-2.0) participam da ligação; [escopo](docs/credits.md). |
 | FreeType — David Turner, Robert Wilhelm, Werner Lemberg e contribuidores | FTL e notices complementares | Tipografia GS/ImGui; [projeto](https://freetype.org/), [termos FTL](licenses/freetype-2.15.0-FTL.txt), [avisos de subcomponentes](licenses/freetype-2.15.0-additional-NOTICES.txt) |
 | libpng — contribuidores libpng | libpng-2.0 | Imagens no build GS experimental; [projeto](http://www.libpng.org/pub/png/libpng.html) |
 | libjpeg-turbo — contribuidores libjpeg-turbo | IJG AND Zlib AND BSD-3-Clause | Imagens no build GS experimental; [projeto](https://libjpeg-turbo.org/) |
@@ -41,8 +42,9 @@ PCSX2 fixado e três bibliotecas de shaders Metal correspondentes, sob a GPL
 do GS. Revisão, origem e hashes acompanham `package.json.native_gs`; o archive
 conserva as fontes e seus avisos. Headers/dylibs de build continuam locais.
 O GS usa também zlib do SDK macOS (Zlib) e fmt (MIT), cpuinfo (BSD-2-Clause),
-VIXL (BSD-3-Clause), ImGui (MIT) e LZMA SDK (domínio público) incluídos na
-fonte PCSX2 fixada. Seus arquivos de licença permanecem na árvore preparada.
+VIXL (BSD-3-Clause), ImGui (MIT), LZMA SDK (domínio público) e, nos helpers
+x86_64, Xbyak — MITSUNARI Shigeo (BSD-3-Clause), incluídos na fonte PCSX2
+fixada. Seus arquivos de licença permanecem na árvore preparada.
 
 [third_party/pins.toml](third_party/pins.toml) fixa as fontes/artefatos usados.
 O bootstrap obtém checkouts locais ignorados pelo Git; Cargo resolve o SDK

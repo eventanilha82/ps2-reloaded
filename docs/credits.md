@@ -118,3 +118,7 @@ dos Shaderc Authors (Apache-2.0), com glslang (BSD) e SPIRV-Tools (Apache-2.0)
 instalados. A CAPI é compilada sem alteração; a escolha de fontes, ligação,
 verificação e codec de host são integrações nossas. Fontes/GLSL e bibliotecas
 participam do inventário do build. Isso não constitui um pacote Linux de jogo.
+
+Os helpers GS x86_64 reutilizam Xbyak, de MITSUNARI Shigeo (BSD-3-Clause),
+incluído na mesma fonte PCSX2 fixada. Seu aviso
+`3rdparty/xbyak/xbyak/COPYRIGHT` permanece na árvore preparada.

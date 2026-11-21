@@ -93,8 +93,9 @@ O target é habilitado por padrão com o pacote de shaders auditado.
 sem esse pacote é recusado. O builder Rust habilita a sessão e devolve também
 `ps2_reloaded_gs_aot_checks`. Essa fixture própria recebe o diretório dos
 recursos Metal, usa o mesmo isolamento e prazo finito do teste do device,
-e não inicia CPU guest. Somente macOS ARM64/M4 foi executado; o mapeamento
-Vulkan da interface não certifica Linux/Windows.
+e não inicia CPU guest. Nesse caminho GS/wgpu, somente macOS ARM64/M4 foi
+executado; o mapeamento Vulkan da interface não certifica Linux/Windows.
+O componente GS/Vulkan original tem [aceite próprio](../../docs/evidence/gs-vulkan-component.json).
 
 A referência Metal usa Freeze/Defrost e uma lista tipada do histórico nativo
 de dimensões, independente do envelope/parser `AotSession`. O controle estrito

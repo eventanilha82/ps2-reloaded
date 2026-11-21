@@ -87,8 +87,9 @@ The target defaults ON with the audited shader pack.
 without that pack is refused. The Rust builder enables the session and also
 returns `ps2_reloaded_gs_aot_checks`. This own fixture takes the Metal resource
 directory, uses the device test's isolation/finite supervision, and starts no
-guest CPU. Only macOS ARM64/M4 was executed; the interface's Vulkan convention
-mapping does not certify Linux/Windows.
+guest CPU. This GS/wgpu path was executed only on macOS ARM64/M4; the
+interface's Vulkan convention mapping does not certify Linux/Windows.
+The original GS/Vulkan component has [separate acceptance](../../docs/evidence/gs-vulkan-component.json).
 
 The Metal reference uses Freeze/Defrost and a typed native size-history list,
 independently of the `AotSession` envelope/parser. Strict upscaled-history

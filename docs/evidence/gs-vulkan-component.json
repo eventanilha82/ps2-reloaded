@@ -44,7 +44,7 @@
       false,
       true
     ],
-    "build_entry": "Direct CMake in the owned development container; complete public Rust to Linux Vulkan execution remains pending CI."
+    "build_entry": "Direct CMake in the owned ARM64 development container. The x86_64 CI below exercises the complete public Rust component builder."
   },
   "shader_compiler": {
     "original_version": "v2023.2",
@@ -76,15 +76,54 @@
       "private_file": ".work/m7-linux-vulkan/2026-11-20/metal-regression-01/result.json",
       "sha256": "b4971c6842997facc3fbde8eb90b0b5c1e5cbc0cf74d1511d19a75ff81d8fe20"
     },
-    "current_compiled_source_equivalence": {
+    "fixture_extension_source_equivalence": {
       "private_file": ".work/m7-linux-vulkan/2026-11-20/metal-regression-01/compiled-source-equivalence.json",
       "sha256": "fbfd1b86ddbe8a605d826dd360a3bb8015e87271a06ce9ad773ee9184a7848f7"
-    }
+    },
+    "subsequent_x86_only_configuration_reviews": [
+      {
+        "private_file": ".work/m7-linux-vulkan/2026-11-20/xbyak-review.json",
+        "sha256": "7f4e5cd245fa903c029a8f867e895ed7de8b0f63f3bfefd2942c8d5aea098df9"
+      },
+      {
+        "private_file": ".work/m7-linux-vulkan/2026-11-20/x86-definition-review.json",
+        "sha256": "a56ed82055f8d953032af391d3fe0de42a8e9dd5927385c82f30cb234323a515"
+      }
+    ],
+    "new_Metal_execution_after_x86_only_changes": false
   },
   "Linux_x86_64_CI": {
     "configured": true,
-    "execution_accepted": false,
-    "pending": "First exact-head native build/run in the dedicated CI job"
+    "execution_accepted": true,
+    "source_HEAD": "1ffae8ee868732aa98d4bcf7abca213ba7064b11",
+    "run_url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44864907255",
+    "build_entry": "Rust build_gs_native -> isolated CMake -> original GSDeviceVK, plus complete original Shaderc CAPI GLSL/SPIR-V probe.",
+    "host_arch": "x86_64",
+    "ICD": "Mesa Lavapipe / llvmpipe LLVM15.0.6",
+    "device_type": "CPU software ICD",
+    "scales": [
+      1,
+      2
+    ],
+    "sessions": 3,
+    "checks": 64,
+    "failures": 0,
+    "observed_stencil_capabilities": [
+      false,
+      false,
+      true
+    ],
+    "raw_depth_stencil_and_cached_target_restore": true,
+    "result": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/ci-04/qualification.json",
+      "sha256": "20fd06c04b2e86d7898ffb1d4dbdc102cc2a32ef9bea44cff8104c754335ccc8"
+    },
+    "stdout": {
+      "private_file": ".work/m7-linux-vulkan/2026-11-20/ci-04/native-checks.stdout",
+      "sha256": "918cdf84a4f0ec33b8a24968f1b874b10774cb329ab0fe540ec823498098af24"
+    },
+    "CI_component_receipt_retained": false,
+    "retained_evidence": "Exact source commit, terminal job metadata, complete job log and extracted native fixture output; no claim of retained CI binary artifacts."
   },
   "limits": [
     "Linux game runner remains rejected before staging.",

@@ -53,6 +53,13 @@ fixtures e pins; mudanças nativas exigem também os gates do componente alterad
 A revisão independente, os resultados brutos e os motivos de parada fazem
 parte da evidência. O scanner fixado continua no fluxo de publicação.
 
+A suíte `runtime-bridge` roda em uma invocação Cargo própria, com um thread
+de teste; os demais membros mantêm o paralelismo padrão. Isso isola criação
+de processos das verificações de liberação de locks: descritores herdados
+podem conservar o [lock até o fechamento](https://doc.rust-lang.org/std/fs/struct.File.html#method.try_lock).
+Os cenários explícitos de concorrência e timeout continuam obrigatórios,
+com os mesmos asserts e prazos, sem retries de aprovação.
+
 O SDK fornece bibliotecas e ferramentas reutilizadas. Seu template de launcher
 Win32/GUI não define políticas deste framework nem bloqueia commits por
 heurísticas de nomes ou convenções de layout. A CLI usa terminal, documentação
@@ -388,6 +395,7 @@ O smoke escolhe explicitamente Lavapipe; `--icd` permite informar outro ICD.
 Registra dispositivo, driver, API, capacidades, hashes e encerramento dos
 processos em `.work/gs-vulkan-smoke/`. Exerce desenho/FIFO, planos físicos,
 continuação de targets e rejeição de estados incompatíveis em 1×/2×.
-A CI tem job próprio x86_64, separado dos checks da CLI.
+O builder Rust e 64 checks passaram no job próprio x86_64/Lavapipe,
+separado dos checks da CLI. [Evidência](evidence/gs-vulkan-component.json).
 O componente não valida apresentação, áudio, EE/VU AOT ou jogos Linux;
 `build-gs` continua recusando essa plataforma até a integração do host completo.

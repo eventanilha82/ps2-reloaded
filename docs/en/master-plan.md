@@ -25,8 +25,9 @@ gate open; build, gameplay, campaign and distribution are different states.
 
 The graphics priority is reused GS/Metal on macOS ARM64, retaining EE/VU AOT
 and the SDL/audio host. Rust selects Metal/macOS, Vulkan/Linux and Direct3D 12/
-Windows. Linux has a standalone GS/Vulkan component builder; the complete
-game runner remains implemented only on macOS ARM64. Ordinary runners stay
+Windows. The isolated GS/Vulkan component passed the Rust builder and own
+fixtures in Linux x86_64/Lavapipe CI; the complete game runner remains
+implemented only on macOS ARM64. Ordinary runners stay
 preserved until the replacement is accepted. GS/wgpu remains experimental,
 with its retirement condition recorded in the
 [architecture](architecture.md#hardware-graphics-backend--under-assessment).
@@ -289,6 +290,11 @@ on the radar: proportions, HUD and framing/projection need separate validation;
 stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
+
+- [x] Build through Rust and execute the isolated original GS/Vulkan in Linux
+  x86_64 CI: 64 own drawing/FIFO, plane and state checks at 1×/2×.
+  Software Vulkan; the EE/VU AOT host, games and physical GPU retain separate
+  acceptance. [C70](../evidence/gs-vulkan-component.json).
 
 - [x] Bound macOS execution payloads per game: a new signed file per launch,
   identity-based bundle reuse and per-log provenance. Six actual launches of

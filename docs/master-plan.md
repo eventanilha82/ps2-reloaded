@@ -26,8 +26,9 @@ critério pendente; build, gameplay, campanha e distribuição são estados dist
 
 A prioridade gráfica é o GS/Metal reutilizado no macOS ARM64, preservando
 EE/VU AOT e o host SDL/áudio. Rust seleciona Metal/macOS, Vulkan/Linux e
-Direct3D 12/Windows. O componente GS/Vulkan tem builder isolado em Linux;
-o runner completo de jogos continua implementado apenas em macOS ARM64.
+Direct3D 12/Windows. O componente GS/Vulkan isolado passou pelo builder
+Rust e por testes próprios na CI Linux x86_64/Lavapipe; o runner completo
+de jogos continua implementado apenas em macOS ARM64.
 Os runners normais são preservados até o aceite do substituto. GS/wgpu
 permanece experimental, com condição de retirada documentada na
 [arquitetura](architecture.md#backend-gráfico-por-hardware--em-avaliação).
@@ -292,6 +293,11 @@ no radar: proporções, HUD e enquadramento/projeção exigem validação própr
 esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
+
+- [x] Compilar pelo Rust e executar o GS/Vulkan original isolado na CI Linux
+  x86_64: 64 checks próprios de desenho/FIFO, planos e estado em 1×/2×.
+  Vulkan por software; host EE/VU AOT, jogos e GPU física mantêm aceite
+  separado. [C70](evidence/gs-vulkan-component.json).
 
 - [x] Limitar o payload de execução macOS por jogo: novo arquivo assinado a
   cada abertura, bundle reutilizado por identidade e origem por log. Seis
