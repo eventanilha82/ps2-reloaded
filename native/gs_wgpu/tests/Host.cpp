@@ -15,6 +15,12 @@
 #include "imgui.h"
 #ifdef _WIN32
 #include "WindowsWrappedMemory.h"
+#include "Host/AudioStream.h"
+#include "SIO/Pad/Pad.h"
+#include "USB/USB.h"
+#include "common/HostSys.h"
+#include "common/CrashHandler.h"
+#include <functional>
 #else
 #include <sys/mman.h>
 #include <unistd.h>
@@ -140,3 +146,38 @@ void WindowResized() {
     ImGui::GetIO().DisplaySize = ImVec2(float(wi.surface_width), float(wi.surface_height));
 }
 }
+
+#ifdef _WIN32
+// COFF retains references from original application-only methods in these
+// objects. This headless test host has defaults, no CPU scheduler and no
+// optional application services. Unexpected requests stop the fixture.
+namespace Host {
+bool IsFullscreen() { return false; }
+void SetFullscreen(bool) { unsupported("Host::SetFullscreen"); }
+void RunOnCPUThread(std::function<void()>, bool) { unsupported("Host::RunOnCPUThread"); }
+std::string GetStringSettingValue(const char*, const char*, const char* fallback) { return fallback; }
+bool GetBaseBoolSettingValue(const char*, const char*, bool fallback) { return fallback; }
+const char* TranslateToCString(std::string_view, std::string_view) { unsupported("Host::TranslateToCString"); }
+}
+namespace VMManager { std::string GetTitle(bool) { unsupported("VMManager::GetTitle"); } }
+namespace GSCapture {
+bool BeginCapture(float, GSVector2i, float, std::string) { unsupported("GSCapture::BeginCapture"); }
+}
+namespace CrashHandler { void WriteDumpForCaller() { unsupported("CrashHandler::WriteDumpForCaller"); } }
+namespace PageFaultHandler {
+HandlerResult HandlePageFault(void*, void*, bool) { return HandlerResult::ExecuteNextHandler; }
+}
+const char* AudioStream::GetBackendName(AudioBackend) { unsupported("AudioStream::GetBackendName"); }
+std::optional<AudioBackend> AudioStream::ParseBackendName(const char*) { unsupported("AudioStream::ParseBackendName"); }
+void AudioStreamParameters::LoadSave(SettingsWrapper&, const char*) { unsupported("AudioStreamParameters::LoadSave"); }
+namespace USB {
+std::string GetConfigSection(int) { unsupported("USB::GetConfigSection"); }
+const char* DeviceTypeIndexToName(s32) { unsupported("USB::DeviceTypeIndexToName"); }
+s32 DeviceTypeNameToIndex(std::string_view) { unsupported("USB::DeviceTypeNameToIndex"); }
+}
+namespace Pad {
+std::string GetConfigSection(u32) { unsupported("Pad::GetConfigSection"); }
+const ControllerInfo* GetControllerInfo(ControllerType) { unsupported("Pad::GetControllerInfo"); }
+const ControllerInfo* GetControllerInfoByName(std::string_view) { unsupported("Pad::GetControllerInfoByName"); }
+}
+#endif

@@ -88,6 +88,7 @@ if(APPLE)
         "${PS2_RELOADED_PCSX2_SOURCE}/common/Darwin/DarwinMisc.cpp")
 elseif(WIN32)
     list(APPEND gs_sources
+        "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/SourceLog.cpp"
         "${PS2_RELOADED_PCSX2_SOURCE}/common/Windows/WinHostSys.cpp"
         "${PS2_RELOADED_PCSX2_SOURCE}/common/Windows/WinThreads.cpp"
         "${PS2_RELOADED_PCSX2_SOURCE}/common/Windows/WinMisc.cpp"

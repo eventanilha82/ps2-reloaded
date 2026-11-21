@@ -616,6 +616,10 @@ WIL, D3D12MemAlloc and `FastJmp.asm` with installed MASM. The receipt binds
 eleven original HLSL resources, objects/exports, AMD64 architecture and the
 `/MD` C runtime. No guest CPU participates in this component.
 
+The test host provides no CPU scheduler or optional original-application
+services; unexpected requests stop the fixture. This layer is not linked
+into the full game host.
+
 On Windows, the active tree uses a shorter private path with one full
 SHA-256 binding the original archive and adaptations. Complete inventory
 verification stays unchanged.

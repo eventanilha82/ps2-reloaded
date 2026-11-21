@@ -622,6 +622,10 @@ WIL, D3D12MemAlloc e o `FastJmp.asm` original com MASM instalado. O receipt
 vincula os onze recursos HLSL originais, objetos/exports, arquitetura AMD64 e
 runtime C `/MD`. Nenhuma CPU convidada participa desse componente.
 
+O host de testes não fornece scheduler de CPU nem serviços opcionais do
+aplicativo original; chamadas inesperadas encerram o teste. Essa camada
+não é vinculada ao host completo dos jogos.
+
 No Windows, a árvore ativa usa um caminho privado mais curto, identificado
 por um SHA-256 completo que vincula arquivo original e adaptações. A
 verificação integral do inventário permanece a mesma.
