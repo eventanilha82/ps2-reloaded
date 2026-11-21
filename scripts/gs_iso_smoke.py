@@ -277,18 +277,28 @@ def main():
         if sys.platform != 'linux':
             raise RuntimeError('Only a virtual Linux window is allowed by this option')
         with x11(invocation, env) as window_env:
-            bounded([*cli, 'run', 'gsprobe', '--native-gs', '--frames', '8', '--timeout', '30'],
-                    invocation, window_env, 'virtual-X11-window', 45)
-            latest = max((state / 'logs').glob('*.log'), key=lambda p: p.stat().st_mtime_ns)
-            window_log = latest.read_text()
-            # The pinned SDL host retains this generic WebGPU label even when
-            # attach_window is supplied by the native GS bridge.
-            for expected in ('[window] presenting through WebGPU',
-                             'backend=GS/vulkan', '[host-lifecycle] GS and surface destroyed on owner',
-                             'EXPLICIT_STOP: AOT GS/vulkan returned result=0'):
-                if expected not in window_log:
-                    log_tail(latest, 'X11 native host log')
-                    raise RuntimeError('Missing actual X11/native GS proof: ' + expected)
+            for mode in ('normal', 'warm'):
+                present_env = dict(window_env)
+                if mode == 'warm':
+                    present_env['PS2_GS_WARM_PIPELINES'] = '1'
+                try:
+                    bounded([*cli, 'run', 'gsprobe', '--native-gs', '--frames', '8', '--timeout', '30'],
+                            invocation, present_env, 'virtual-X11-' + mode, 45)
+                except BaseException:
+                    logs = list((state / 'logs').glob('*.log'))
+                    if logs:
+                        log_tail(max(logs, key=lambda p: p.stat().st_mtime_ns), 'X11 native host log')
+                    raise
+                latest = max((state / 'logs').glob('*.log'), key=lambda p: p.stat().st_mtime_ns)
+                window_log = latest.read_text()
+                # The pinned SDL host retains this generic WebGPU label even
+                # when attach_window is supplied by the native GS bridge.
+                for expected in ('[window] presenting through WebGPU',
+                                 'backend=GS/vulkan', '[host-lifecycle] GS and surface destroyed on owner',
+                                 'EXPLICIT_STOP: AOT GS/vulkan returned result=0'):
+                    if expected not in window_log:
+                        log_tail(latest, 'X11 native host log')
+                        raise RuntimeError('Missing actual X11/native GS proof: ' + expected)
     if sha(iso) != iso_hash or normal.exists():
         raise RuntimeError('Direct integration changed its input or ordinary build state')
     report = {'format': 1, 'passed': True, 'host_os': sys.platform, 'host_arch': platform.machine(),
@@ -300,6 +310,7 @@ def main():
         'VU_literal_effect': VU_VALUE, 'no_MSCAL_effect_control': 0,
         'whole_resumed_state_equal': True, 'retained': retained, 'refusals': refusals,
         'component_checked': component_report is not None, 'virtual_window_checked': args.virtual_window,
+        'X11_window_modes': ['normal', 'warm'] if args.virtual_window else [],
         'X11_server_process': json.loads((invocation / 'X11-server-process.json').read_text()) if args.virtual_window else None,
         'physical_audio_window_GPU_FPS_or_game_acceptance': False, 'goal_complete': False}
     (invocation / 'result.json').write_text(json.dumps(report, indent=2) + '\n')

@@ -1,7 +1,7 @@
 {
   "format": 1,
   "date": "2026-11-21",
-  "scope": "C73: direct ISO -> existing EE/VU discovery -> native GS build, registration, verify and run. Actual own Mac program and legacy-import GoW regressions; Linux CI implementation awaiting execution. No milestone closure.",
+  "scope": "C74: direct native ISO flow, original-GS Vulkan window creation order and retained Mac behavior. Actual own Mac program and legacy-import GoW regressions; complete Linux window execution remains a separate CI qualification. No milestone closure.",
   "status": {
     "direct_ISO_builder_implemented": true,
     "Mac_ARM64_own_direct_ISO": "PASS",
@@ -14,7 +14,7 @@
     "M7_complete": false
   },
   "implementation": {
-    "parent_commit": "a18cb6b6e41e22fb41f7da421b0f614debf8a9ca",
+    "parent_commit": "8faca52ffc514dfdaa3e9b21b1d93306c0e592f0",
     "source_sha256": {
       ".github/workflows/ci.yml": "477cf6f6615095c70a3a47e530bb041642261140f057cf55b43fe0b4cca3e269",
       "crates/launcher/src/main.rs": "3d5d47b561c3d04f1f12241bbc72d9113b6556039192c44d44e05fc1fe5c4b11",
@@ -29,12 +29,16 @@
       "crates/runtime-bridge/src/linux_libraries.rs": "088b19c18b334390251828ea0cb4a950587837fb2ff75ca4521d471b9f24e5b2",
       "crates/runtime-bridge/src/native_tools.rs": "d83d24bb7b812a0ba5c6c498c7bb731e5c3d4b3494900f7b28afca103e304012",
       "crates/runtime-bridge/src/spu2.rs": "072b3b1cd485c86953699d6665e2fa680a63fdb9800220da1bb53f5ba58bcc51",
+      "native/gs_wgpu/runtime/RuntimeBridge.cpp": "8e5d14f1881defb1866a921a3020c993f250f22800e5fd9f12110f7736f986f7",
       "native/gs_wgpu/runtime/main.cpp": "f23a8afed5ac73aea81bbb5e7bd237a387c8fc4dc89f63803757f806846c79ae",
+      "patches/ps2-web-recomp-gs-hardware.toml": "f5c2b697650aebd9cc2c0550198899508ea1a264bb34b6c56a75fa2f19734393",
       "scripts/bootstrap.sh": "cd6a18ddd2a4a8674f11f19260630cd51c4f2f19b283f42d0b6d323418f1978d",
       "scripts/fetch_upstreams.py": "758b8e4dab3e2d252b5e96213430ca590b29d08ea1f85e7b1374119065579fba",
-      "scripts/gs_iso_smoke.py": "b6441f72da2a410acd4bdd7a5dd403fe753dd16af20bc9a51978e5be9f2b1497",
+      "scripts/gs_iso_smoke.py": "bfc816033db27e42ef5c49b9e89677a996f23dc492835e040ef51f6ef32437f3",
+      "scripts/virtual_display.py": "c4da4590279b46c5b17cb753c8eab9821cd135c871ab2efe029b17bfa3d8584a",
       "tests/native_gs_iso_fixture.py": "b92346f715a44a6251154ddb527cfc6010eeddbbc4c1d5ff048cd8451871b05f",
-      "tests/test_cli.py": "cfbc17b295b7fde04647c063ebf635f894ad048c13e735f1e01e5c306118f343"
+      "tests/test_cli.py": "cfbc17b295b7fde04647c063ebf635f894ad048c13e735f1e01e5c306118f343",
+      "tests/test_virtual_display.py": "695c7edebd08611facb0986980a6cd9392c7181027175bb483ada2b303149ae6"
     },
     "entry": "build-gs GAME ARCHIVE --iso ISO [--frames N --rounds N]",
     "reuses": "Original prepared port.sh disc/ELF/entry/overlay discovery and EE/VU translators, shared GS CMake driver and SDL/audio host. No replacement compiler or renderer.",
@@ -48,7 +52,14 @@
     "Linux_resources": "Original pinned GLSL inventory with nested paths confined and hashed.",
     "Linux_libraries": "Owned Shaderc hash plus resolvable declared system SONAME set. $ORIGIN/libraries RUNPATH, LD_LIBRARY_PATH/LD_PRELOAD/LD_AUDIT removed in verification/launch; loader and GPU ICD remain environment prerequisites.",
     "ELF_inspection": "Owned process group, nonblocking bounded output, deadline includes descendants holding pipes, reap and group-absence verification.",
-    "default_DSP_renderer_and_daily_profiles_changed": false
+    "default_DSP_renderer_and_daily_profiles_changed": false,
+    "Vulkan_window_creation": {
+      "order": "SDL descriptor -> set_gs_window -> original GSDeviceVK::Create -> presentation. Native instance/device WSI extensions and presentation queue are selected using the actual WindowInfo.",
+      "warm": "Initial graphics creation is deferred until window attachment in normal and PS2_GS_WARM_PIPELINES modes.",
+      "headless": "Existing headless creation remains surfaceless. Later window attachment is refused before changing the active runtime.",
+      "source_recipe": "Original before hashes preserved; prepared host/main.cpp and host/window.cpp have newly verified after hashes. Runtime bridge binds the descriptor before get/init.",
+      "Metal_wgpu": "Original branch ordering retained. No game/AOT header, GPU algorithm, mixer, clock or snapshot-format change."
+    }
   },
   "Mac_own_program": {
     "host_os": "darwin",
@@ -102,34 +113,49 @@
     "AOT_headers_unchanged_per_game": 13,
     "protected_inputs_preserved": 502,
     "raw_state_WAV_files_created": 0,
-    "new_retained_study_bytes_before_result": 101297536,
+    "new_retained_study_bytes_before_result": 101297537,
     "physical_AV_window_FPS_campaign_acceptance": false
   },
   "normal_checks": {
     "Rust_tests": 44,
-    "Python_tests": 92,
+    "Python_tests": 96,
     "fmt_clippy_build": "PASS"
   },
   "receipts": [
     {
-      "private_file": ".work/m7-linux-host/2026-11-21/C73-ISO-Mac-03/result.json",
-      "sha256": "d7741be9c3c26f7f9465e44c7f8e1a14f3a89aae63ae25cc874d2f8d4169976a",
-      "bytes": 3663
+      "private_file": ".work/m7-linux-host/2026-11-21/C74-ISO-Mac-01/result.json",
+      "sha256": "ef13bce0b67c841876a9bd5a0d132e3460b7998f710e9849f051276f4045765a",
+      "bytes": 3723
     },
     {
-      "private_file": ".work/m7-linux-host/2026-11-21/C73-Mac-import-build-01/result.json",
-      "sha256": "14f7e66e139499ab8f56610afd3e913f2ee27b629cf227c303b948b1dac914d9",
+      "private_file": ".work/m7-linux-host/2026-11-21/C74-Mac-import-build-01/result.json",
+      "sha256": "1abecc699240dc1c2f32e480bd5c17872be8ab7ab35e425651c9aeae0ee60118",
       "bytes": 82826
     },
     {
-      "private_file": ".work/m7-linux-host/2026-11-21/C73-Mac-import-replay-01/result.json",
-      "sha256": "d7d83e6d44247e7b22e6cd71820b90812ddc07c92bb60213a5b9ad016f7b1d00",
-      "bytes": 19627
+      "private_file": ".work/m7-linux-host/2026-11-21/C74-Mac-import-replay-01/result.json",
+      "sha256": "47e134ab4819acc9e93ece05666f6ce4fa2c259a7eaf9dbc7b1d1906ad4eb1e8",
+      "bytes": 19629
     },
     {
-      "private_file": ".work/m7-linux-host/2026-11-21/C73-checks-01/result.json",
-      "sha256": "fc87ce3ccfb3bccf1a8571e4ec64a9afa8799c1301e47625e69087c2966b9220",
-      "bytes": 1254
+      "private_file": ".work/m7-linux-host/2026-11-21/C74-checks-01/result.json",
+      "sha256": "d6069f7ecc2e89c1bbb487c48012e0f5f931e365e7aa07eb18dbf357084c4cca",
+      "bytes": 997
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C73-ci-01/result.json",
+      "sha256": "d12002ef646ec4dc60f45e494e23e069d4f0ee9bc50ba6e5b2e2522832a6a100",
+      "bytes": 9781
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C73-X11-ci-01/result.json",
+      "sha256": "3d1b7783477d7c6f0b6a78e2c64818a226dece54555c4e90e4105c436b128142",
+      "bytes": 9780
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C73-Vulkan-X11-crash-review.json",
+      "sha256": "c92c0d7fdd066e671b188e888c72cc5571793818e47ea03e7130ceca09c91d09",
+      "bytes": 14263
     }
   ],
   "preserved_failed_control": {
@@ -137,11 +163,23 @@
     "private_file": ".work/m7-linux-host/2026-11-21/C73-ISO-Mac-02"
   },
   "limits": [
-    "Complete Linux x86_64 ISO pipeline is implemented but not yet executed by this evidence; CI adds native own ISO plus software GS checks and a virtual X11 window.",
+    "Complete Linux window flow is implemented but not qualified by these local Mac receipts. CI must exercise native own ISO,172softwareGSchecks and real normal/warm X11 attachment under a virtual server.",
     "No Linux commercial game, hardware GPU, physical audio, sustained FPS, Wayland display or clean-machine package acceptance.",
     "Mac direct ISO proof is own MIPS only; GoW runs use legacy import and existing short snapshots, not new save points or campaigns.",
     "Mac minimize/restore audio failure and actual Dock icon appearance remain open; this batch changes neither policy.",
     "Existing Vulkan18MiB inner state limit and exact-halt save request defect remain open.",
     "No global EE/VIF/timing/fidelity, sustained2x/4x/4K, Windows or Apple signing/notarization acceptance."
+  ],
+  "Linux_prior_attempts": [
+    {
+      "commit": "9a3ca2ce03a782029b6c6e1bb9ad699024c39920",
+      "run": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44886404518",
+      "result": "FAIL in virtual-window wrapper process cleanup; normal checks and172GSchecks passed. Native window logs were not exposed; no full qualification."
+    },
+    {
+      "commit": "8faca52ffc514dfdaa3e9b21b1d93306c0e592f0",
+      "run": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44887872529",
+      "result": "FAIL: actual virtual X11 runner SIGSEGV after headless flow and172GSchecks. Direct Xvfb ownership cleaned up. Source proves surfaceless->WSI creation-contract mismatch; exact historical signal location not isolated without a stack."
+    }
   ]
 }

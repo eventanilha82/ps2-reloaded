@@ -197,6 +197,21 @@ void shutdown() {
     std::fputs("[host-lifecycle] GS and surface destroyed on owner\n", stderr);
 }
 bool attach_window(int kind, void* display, std::uint64_t window, void* layer, std::uint32_t width, std::uint32_t height) {
+#if defined(PS2_RELOADED_GS_VULKAN)
+    // Vulkan's instance/device/queue selection requires the real window at
+    // first creation. A live surfaceless device cannot become a WSI device.
+    if (runtime) throw std::logic_error("Vulkan window must precede GS initialization");
+    if (!width || !height) throw std::logic_error("Invalid native GS window extent");
+    ps2::WindowTarget target;
+    target.kind = static_cast<ps2::WindowTarget::Kind>(kind);
+    target.display = display; target.window = window; target.surface = layer;
+    target.width = width; target.height = height;
+    if (!set_gs_window(target)) throw std::invalid_argument("Unsupported native GS window target");
+    auto& r = get(); // Original GSDeviceVK::Create now sees the initial WindowInfo.
+    r.attached = true;
+    r.surface_active = true;
+    return true;
+#else
     auto& r = get();
 #ifdef PS2_RELOADED_GS_NATIVE
     if (r.attached || !width || !height) throw std::logic_error("Invalid native GS window attachment");
@@ -213,6 +228,7 @@ bool attach_window(int kind, void* display, std::uint64_t window, void* layer, s
     set_gs_window(layer, width, height, 1.f); r.context->presentation = surface.get(); r.surface = std::move(surface);
     if (!r.device().UpdateWindow()) throw std::runtime_error("GS window update failed");
     r.device().ResizeWindow(width, height, 1.f); return true;
+#endif
 #endif
 }
 void resize_window(std::uint32_t width, std::uint32_t height) {

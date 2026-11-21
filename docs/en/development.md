@@ -416,6 +416,11 @@ The content revision invalidates AOT/runtime/host objects; imported mode keeps
 its archive immutable. `build-gs --iso` uses generated mode; legacy import
 stays separate and never repurposes an ordinary receipt as another origin.
 
+For Vulkan, the host supplies the SDL descriptor before the first GS creation.
+The original device selects WSI extensions, swapchain and presentation queues
+using that `WindowInfo`; warm startup follows the same order. An already
+headless device refuses later attachment before changing its state.
+
 The bridge forwards the full `WindowTarget`: NSView on Metal, display/XID on
 X11 and display/surface on Wayland. Existing events, queues, clocks and surface
 policy are retained. This does not itself fix audio after minimizing.

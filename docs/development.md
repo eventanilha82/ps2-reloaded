@@ -420,6 +420,11 @@ A revisão de conteúdo invalida os objetos AOT/runtime/host; o modo importado
 mantém o archive imutável. `build-gs --iso` usa o modo gerado; a importação
 legada permanece separada, sem transformar um receipt normal em outra origem.
 
+No Vulkan, o host entrega o descritor SDL antes da primeira criação do GS.
+O device original seleciona extensões WSI, swapchain e fila de apresentação
+com essa `WindowInfo`; o aquecimento segue a mesma ordem. Um device já criado
+headless recusa attachment posterior antes de alterar seu estado.
+
 A ponte transporta `WindowTarget` inteiro: NSView no Metal, display/XID no
 X11 e display/surface no Wayland. Mantém os eventos, filas, clocks e política
 de superfície existentes. Não corrige por si só o áudio após minimizar.

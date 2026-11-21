@@ -7,6 +7,8 @@
 - **Build ISO nativo (C73):** `build-gs --iso` reutiliza descoberta EE/VU e
   host/GS compartilhado, sem build normal intermediário. Origem direta v2,
   bibliotecas/recursos verificados e bootstrap Linux com toolchains separadas.
+  Vulkan recebe a janela antes de selecionar extensões/fila de apresentação,
+  incluindo a abertura com aquecimento.
   Fluxo próprio Mac e regressão dos GoWs conferidos; CI Linux ampliada,
   jogos Linux e experiência interativa permanecem em qualificação.
 

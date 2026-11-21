@@ -957,7 +957,7 @@ class Ring {
 [[files]]
 path = "host/window.cpp"
 before_sha256 = "c7791813022272506d734ba0bbdbc67678b88d2a928ba3fb5aeb5872520160d4"
-after_sha256 = "fa5e4415b3c94f23d58f391bf97a656c0754ba273ff5d77204fdda5b0c827fec"
+after_sha256 = "d86669b752e6bf4e992d61439dbecfc494fb5491c4cc63fda31b1f03f3d71a59"
 [[files.edits]]
 before = '''
 #include "window.hpp"
@@ -1186,10 +1186,27 @@ after = '''
 #endif
 '''
 
+[[files.edits]]
+before = '''
+        ps2::init_graphics();
+        g_gpu_present = attach_gpu();
+'''
+after = '''
+#if defined(PS2_RELOADED_GS_VULKAN)
+        // The original Vulkan device selects WSI extensions and present queues
+        // during creation, using the complete initial SDL window descriptor.
+        g_gpu_present = attach_gpu();
+        ps2::init_graphics();
+#else
+        ps2::init_graphics();
+        g_gpu_present = attach_gpu();
+#endif
+'''
+
 [[files]]
 path = "host/main.cpp"
 before_sha256 = "8ded7dd67163bab8aa05ab431723db7f9183924eb2e01b54c822cd477bd74f04"
-after_sha256 = "b0bae64fe3ab3b19c939ec37e38be6a98d4c44f2a39dccdd70c800464c33e377"
+after_sha256 = "11d56b47a42cdc44552284908ddb5dfc9151122c164a6f6f22b12e29a9bc866a"
 [[files.edits]]
 before = '''
             ps2::g_options.save_state_frame = std::strtoull(spec.substr(0, colon).c_str(), nullptr, 10);
@@ -1218,7 +1235,9 @@ after = '''
     }
 
 #ifdef PS2_WINDOW
+#if !defined(PS2_RELOADED_GS_VULKAN)
     if (window && std::getenv("PS2_GS_WARM_PIPELINES")) ps2::init_graphics();
+#endif
     if (window && !open_window(fullscreen)) return 1;
 #endif
     register_generated_code();
