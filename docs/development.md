@@ -281,24 +281,26 @@ o executável experimental anterior é preservado durante compilação e assinat
 Builds aquecidos reaproveitam os objetos compatíveis. Receipts, runner normal,
 AOT e cards não são reescritos por essa entrada.
 
-O envelope interno GS/Metal formato 4 conserva targets físicos, épocas,
-transferências, cursores GIF e primitivas pendentes; lê 1/2/3 com suas
-limitações anteriores.
+O envelope interno GS/Metal formato 5 conserva targets físicos, épocas,
+transferências, cursores GIF, primitivas pendentes e os dois contadores do
+VSync anterior. Lê 1/2/3/4 com suas limitações anteriores.
+[Histórico ocioso](rendering.md#histórico-de-frames-ociosos-nos-snapshots).
 GS/wgpu mantém formato 2. O Rust vincula a versão do envelope à origem do
 artefato. Paridade visual completa, desempenho/áudio com foco e outras
 plataformas mantêm aceite separado.
 [Estado e limites](rendering.md#estado-físico-dos-targets-gsmetal).
 
 O componente prepara uma árvore ativa completa, identificada pelas receitas,
-com seis arquivos adaptados: cobertura/crescimento e clear RTA no renderer,
+com sete arquivos adaptados: cobertura/crescimento e clear RTA no renderer,
 histórico e proteção de campos no cache, vértices/cursores em `GSState.h`,
-histórico de uploads em `GSState.cpp` e inicialização/clear no device Metal. Os demais arquivos conservam
+histórico de uploads em `GSState.cpp`, inicialização/clear no device Metal
+e acesso aos contadores do VSync anterior em `GSRenderer.h`. Os demais arquivos conservam
 seus hashes.
 Fontes, includes relativos, PCH e consumidores usam a mesma árvore; isso evita
 compilar declarações diferentes da mesma classe. O inventário completo é
 conferido antes/depois do build. Header alterado, arquivo extra ou link causam
 recusa; o cache inconsistente não é reparado silenciosamente. O receipt
-distingue as seis adaptações dos 2.934 originais intactos.
+registra as sete adaptações e preserva os 2.934 arquivos da árvore original.
 O argumento interno `--upload-spans-only` verifica a entrega parcial de
 pixels: ledger lógico de 13 formatos e imagem RGBA física CT32 em 1×–4×.
 O argumento interno `--dirty-union-only` verifica a coalescência exata

@@ -72,6 +72,7 @@ pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String
             || name == "patches/pcsx2-gs-rta-clear.toml"
             || name == "patches/pcsx2-gs-target-history.toml"
             || name == "patches/pcsx2-gs-primitive-state.toml"
+            || name == "patches/pcsx2-gs-frame-history.toml"
             || name == "patches/pcsx2-gs-readback-center.toml"
             || name == "patches/pcsx2-gs-upload-history.toml"
             || name == "patches/pcsx2-gs-metal-init.toml"
@@ -186,6 +187,7 @@ pub fn build_for_backend(
         "tests/target_history.inc",
         "tests/target_pixels.inc",
         "tests/primitive_state.inc",
+        "tests/frame_history.inc",
         "tests/readback_center.inc",
         "tests/metal_planes.mm",
         "tests/line_aa1.inc",
@@ -229,6 +231,15 @@ pub fn build_for_backend(
     inputs.insert(
         "patches/pcsx2-gs-primitive-state.toml".into(),
         sha256(&ctx.project.join("patches/pcsx2-gs-primitive-state.toml"))?,
+    );
+    let frame_history_header_hash = sha256(
+        &prepared
+            .include_root
+            .join(crate::source_patch::GS_FRAME_HISTORY_HEADER),
+    )?;
+    inputs.insert(
+        "patches/pcsx2-gs-frame-history.toml".into(),
+        sha256(&ctx.project.join("patches/pcsx2-gs-frame-history.toml"))?,
     );
     let readback_source_hash = sha256(
         &prepared
@@ -322,6 +333,9 @@ pub fn build_for_backend(
         ))
         .arg(format!(
             "-DPS2_RELOADED_GS_PRIMITIVE_HEADER_SHA256={primitive_header_hash}"
+        ))
+        .arg(format!(
+            "-DPS2_RELOADED_GS_FRAME_HISTORY_HEADER_SHA256={frame_history_header_hash}"
         ))
         .arg(format!(
             "-DPS2_RELOADED_GS_READBACK_SHA256={readback_source_hash}"
@@ -446,13 +460,13 @@ pub fn build_for_backend(
     fsx::write_atomic(
         &origin,
         serde_json::to_vec_pretty(&serde_json::json!({
-            "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":6,
+            "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":7,
         "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"inputs":inputs,"input_revision":input_revision,
         "resource_directory":resources,"metal_resource_files":metal_files,"vulkan_resource_files":vulkan_files,"auxiliary_library_sha256":auxiliary_libraries,"shader_compiler_source":shader_compiler,
             "developer_packages":packages,"linked_library_sha256":libraries,
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
-            "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":metal_init_source_hash,"active_tree_sha256":prepared.active_tree_sha256,
+            "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_frame_history_header_sha256":frame_history_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":metal_init_source_hash,"active_tree_sha256":prepared.active_tree_sha256,
             "GS_library_sha256":sha256(&build.join("libps2_reloaded_gs_core.a"))?,
             "checks_sha256":sha256(&checks)?,
             "aot_checks_sha256":sha256(&aot_checks)?,

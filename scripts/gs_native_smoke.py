@@ -82,6 +82,8 @@ def main():
     origin = json.loads((artifact / "origin.json").read_text())
     if selected.get("spu2") != args.spu2 or origin.get("spu2") != args.spu2:
         raise RuntimeError("Native SPU2 selection missing from receipt/origin")
+    if origin.get("gs_session_format") != 5:
+        raise RuntimeError("Native GS build must report the GS5 snapshot envelope")
     if origin["snapshot_format"] != (17 if args.spu2 == "pcsx2" else 16):
         raise RuntimeError("Native SPU2 snapshot contract differs")
     library_bundle = origin["library_bundle"]
@@ -133,6 +135,9 @@ def main():
     data = snapshot.read_bytes()
     if data[:8] != b"PS2STATE" or struct.unpack_from("<I", data, 8)[0] != origin["snapshot_format"]:
         raise RuntimeError("Runtime snapshot header differs from its SPU2 receipt")
+    inner = data.index(b"PS2MTL01")
+    if struct.unpack_from("<I", data, inner + 8)[0] != origin["gs_session_format"]:
+        raise RuntimeError("Actual GS envelope differs from its build origin")
     restored = bounded([*direct, "--load-state", str(snapshot)], work, env, "state-load", 30)
     if "[state] loaded frame 2" not in (work / "state-load.stderr").read_text():
         raise RuntimeError("Same-backend snapshot did not restore its saved frame")

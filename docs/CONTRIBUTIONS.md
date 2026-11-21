@@ -810,3 +810,17 @@ identidade e cada log conserva sua origem; artefatos e cards permanecem
 separados. Sem mudança no código recompilado ou no renderer.
 [Contrato](development.md#staging-de-execução-no-macos) ·
 [Regressão](../tests/test_launch_staging.py) · [Escopo](evidence/launch-staging.json).
+
+## C71 — Histórico de ociosidade no GS5
+
+API de dados em `GSRenderer.h` expõe os contadores já existentes do VSync
+anterior. O codec transporta os dois campos antes dos targets e restaura
+depois da validação/Defrost; detecção de ociosidade, envelhecimento, layout
+da classe e shaders permanecem originais. A receita tem hashes completos e
+participa da identidade da árvore ativa e do componente.
+
+Metal lê GS1–4 e Vulkan lê GS4 com os limites do histórico ausente. Os testes
+separam desenho de IMAGE, reproduzem a falha omitindo um campo e conservam
+recusa de truncamento/trailing data. O build informa GS5 e confere o envelope
+real no smoke de integração. [Contrato](rendering.md#histórico-de-frames-ociosos-nos-snapshots) ·
+[Evidência](evidence/gs-idle-frame-history.json).

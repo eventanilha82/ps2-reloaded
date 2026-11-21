@@ -110,7 +110,7 @@ binding are checked before `Defrost`. Later GPU allocation failure has no
 transactional rollback guarantee. Readbacks/waits occur at state boundaries,
 without a new wait in normal frames.
 
-GS/Metal format 4 retains this transport and reads 1/2/3 with their missing
+GS/Metal format 5 retains this transport and reads 1/2/3/4 with their missing
 data. GS/wgpu stays on format 2. The machine envelope uses v16/v17 according
 to the mixer and reads legacy v12/v13; [C68](architecture.md#snapshots-and-ee-threads)
 versions only the EE-thread fields. Interchange with full PCSX2 and interlace history remain unaccepted.
@@ -155,6 +155,31 @@ buffer order and transfer payloads; removing the call does not complete GS4.
 The original serializer still updates the GIF tag representation, so the
 control does not establish mutation-free capture.
 [Proof and limits](../evidence/gs-freeze-boundary.json).
+
+## Idle-frame history in snapshots
+
+GS decides whether to age its cache by comparing current draw/transfer
+counters with those observed at the previous VSync. Restoring only current
+counters loses that relationship: the first frame can be treated as active
+without a new operation, incorrectly incrementing cache age.
+
+GS5 retains `m_last_draw_n` and `m_last_transfer_n` through a data API in
+`GSRenderer.h`, without adding instance fields. The two little-endian `u64`
+values follow primitives and precede targets; checksum, bounds and GS
+envelope validation precede `Defrost`. Rust binds the recipe, header and
+consumers to one active tree. Original drawing, idle detection and aging
+logic remain in use.
+
+Metal reads GS1–4 and Vulkan reads GS4; these files lack the two fields and
+retain their missing-history limitation. New saves use GS5. GS/wgpu keeps
+GS2 and outer machine-state families remain unchanged.
+
+Regression separates drawing from IMAGE uploads and omits one latch at a
+time: the control reproduces extra aging and restoration recovers the whole
+state. Controls cover Metal at 1×/2×/4×, software Vulkan and short 2× restores
+of both GoWs. These are finite transport tests; audio/window, FPS, interlace,
+campaigns and general fidelity retain separate acceptance.
+[C71 evidence](../evidence/gs-idle-frame-history.json).
 
 ## Point readback and texel centers
 
@@ -689,8 +714,9 @@ Evidence: [AA1](../evidence/aa1-audio-validation.json),
 
 `NativeDevice` selects host operations on the original device; the GS frontend
 and drawing decisions stay shared. Metal retains its envelope and GPU libraries.
-Vulkan has its own magic and format 4, retaining the same targets, epochs,
-dirty records, GIF and unfinished primitives.
+Vulkan has its own magic and GS5, retaining the same targets, epochs, dirty
+records, GIF, unfinished primitives and idle-frame history. Its GS4 reader
+remains available with its earlier missing-history limitation.
 
 GS may select D32 without stencil when using framebuffer fetch. The Vulkan
 envelope binds that capability. The codec retains f32 bits and the S8 plane

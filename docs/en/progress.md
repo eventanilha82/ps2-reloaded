@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 20, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 21, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
@@ -10,6 +10,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | EE MIN/MAX C67 | Logical ordering without input flush: 72 published lines, 432 AOT contexts and whole mailbox. Baseline: 18→0 result mismatches; flags/VU retain the previous contract. Fresh GoW AOT/GS in isolated profiles; 2× restores retain saved state, cycles, four sampled images and PCM digests. [Scope](../evidence/fpu-minmax.json) |
 | EE thread state C68 | Explicit 756-byte fields and legacy reading; 10,784 own controls. In both GoWs at 2×, resumed new/old states match the entire continuous final state, cycles, sampled images and PCM. Whole-state portability and global acceptance remain open. [Scope](../evidence/kernel-thread-fields.json) |
+| GS5 idle history C71 | Two previous-VSync fields preserve cache age after load. Separate draw/IMAGE controls on Metal and Vulkan; both GoW 2× runs retain whole final GS5 state, cycles, two sampled images and WAV/PCM across comparable executions. Listening, window, FPS and campaigns remain open. [Scope](../evidence/gs-idle-frame-history.json) |
 | macOS staging C69 | One execution binary per game, renewed/signed on launch; identity-based library reuse and per-log provenance. Two actual launches each of EE/GoW I/II retain payload size, with no growth on the second session. Global installation/recovery remain open. [Scope](../evidence/launch-staging.json) |
 | M5 | In progress: per-game validation, persistence, scenes, input and timing |
 | M7 | C60/GS4 package and manual update qualified on the same prepared Mac: AOT/cards/old artifacts preserved, DMA condition and both GoW restores checked. Ad hoc; Apple trust, clean machines and Linux/Windows remain open. [Scope](../evidence/macos-c60-update.json) |

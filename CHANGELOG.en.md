@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **GS5 snapshots (C71):** Metal/Vulkan preserve previous-VSync counters,
+  retaining original idle-frame detection and cache age after load. Legacy
+  readers keep their missing-history limits; AOT headers and cards retain
+  their contracts.
+
 - **GS/Vulkan (C70):** isolated Linux builder by ISA, original shaders and
   snapshots bound to physical D32/S8 layout. Pinned original GLSL compiler;
   separate x86_64 graphics CI. The Linux game host remains pending.

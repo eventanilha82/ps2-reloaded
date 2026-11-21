@@ -75,10 +75,10 @@ void target_pixels_checks() {
         }
         // Real AotSession envelope, de/interleave dirty records and compressed data.
         subject.reset(); subject.send(3, rta_clear_packet(47, 79)); subject.send(3, rta_gradient(3));
-        const auto stable = subject.save(); require(history_word(stable, 8) == 4, "target_pixels_Metal_writes_format4");
+        const auto stable = subject.save(); require(history_word(stable, 8) == 5, "target_pixels_Metal_writes_format5");
         const std::size_t history = 260 + history_word(stable, 256);
         const std::size_t primitive_at = history + 4 + history_word(stable, history) * 16;
-        const std::size_t body = primitive_at + 4 + history_word(stable, primitive_at);
+        const std::size_t body = primitive_at + 4 + history_word(stable, primitive_at) + 16;
         const std::size_t count_offset = body + 152 + 4 + history_word(stable, body + 152) * 36;
         require(history_word(stable, count_offset) > 0, "target_pixels_envelope_contains_GPU_targets");
         const std::size_t first = count_offset + 4; std::vector<std::vector<u8>> malformed;

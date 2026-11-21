@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 20/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 21/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
@@ -10,6 +10,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | MIN/MAX EE C67 | Ordenação lógica sem flush de entrada: 72 linhas publicadas, 432 contextos AOT e mailbox integral. Base: 18→0 divergências de resultado; flags/VU preservam o contrato anterior. AOT/GS novos dos GoWs em perfis isolados; retomadas 2× conservam estado salvo, ciclos, quatro imagens amostradas e hashes PCM. [Escopo](evidence/fpu-minmax.json) |
 | Estado de threads EE C68 | Campos explícitos de 756 bytes e leitura legada; 10.784 controles próprios. Nos dois GoWs em 2×, estado novo/antigo retomado coincide com estado final contínuo inteiro, ciclos, imagens amostradas e PCM. Portabilidade integral e aceite global abertos. [Escopo](evidence/kernel-thread-fields.json) |
+| Histórico ocioso GS5 C71 | Dois campos do VSync anterior preservam a idade do cache após load. Controles separados de desenho/IMAGE em Metal e Vulkan; ambos os GoWs em 2× conservam estado final GS5 inteiro, ciclos, duas imagens amostradas e WAV/PCM nas execuções comparáveis. Escuta, janela, FPS e campanhas continuam abertos. [Escopo](evidence/gs-idle-frame-history.json) |
 | Staging macOS C69 | Um executável de execução por jogo, renovado/assinado por abertura; bibliotecas reaproveitadas por identidade e origem por log. Dois lançamentos reais de EE/GoW I/II conservam o payload, sem crescimento na segunda sessão. Instalação/recuperação globais abertas. [Escopo](evidence/launch-staging.json) |
 | M5 | Em execução: validação por jogo, persistência, cenas, input e timing |
 | M7 | Pacote C60/GS4 e atualização manual qualificados no mesmo Mac preparado: AOT/cards/artefatos antigos preservados, condição DMA e retomadas dos GoWs conferidas. Ad hoc; confiança Apple, máquina limpa e Linux/Windows abertos. [Escopo](evidence/macos-c60-update.json) |

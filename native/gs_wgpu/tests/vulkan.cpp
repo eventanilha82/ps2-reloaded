@@ -6,6 +6,7 @@
 #include "GS/GSXXH.h"
 #include "GS/Renderers/Vulkan/GSDeviceVK.h"
 #include "GS/Renderers/Common/GSTexture.h"
+#include "GS/Renderers/Common/GSRenderer.h"
 #include "GS/Renderers/HW/GSTextureCache.h"
 #include "imgui.h"
 #include "common/Console.h"
@@ -125,6 +126,7 @@ void checksum(std::vector<u8>& state) {
     const u64 value = XXH3_64bits(state.data(), state.size() - 8);
     for (unsigned i = 0; i < 8; ++i) state[state.size() - 8 + i] = u8(value >> (i * 8));
 }
+#include "frame_history.inc"
 void session_checks(unsigned scale, bool disable_fetch = false) {
     struct Restore { bool old; ~Restore() { GSConfig.DisableFramebufferFetch = old; } } restore{GSConfig.DisableFramebufferFetch};
     GSConfig.DisableFramebufferFetch = disable_fetch;
@@ -141,7 +143,7 @@ void session_checks(unsigned scale, bool disable_fetch = false) {
     require(!expected_depth.empty(), "original_GS_cache_has_depth_target");
     require(cached_depth(0, false) == expected_depth, "cached_depth_stencil_matches_own_nonuniform_planes");
     const auto saved = session.save();
-    require(saved.size() > 268 && std::string_view(reinterpret_cast<const char*>(saved.data()), 8) == "PS2VUL01" && saved[8] == 4,
+    require(saved.size() > 268 && std::string_view(reinterpret_cast<const char*>(saved.data()), 8) == "PS2VUL01" && saved[8] == 5,
         "Vulkan_state_backend_and_full_target_format");
     draw(session, b, true); solid(session, b, "changed_input_changes_pixels");
     require(cached_depth(41, true) != expected_depth, "changed_cached_depth_planes_detected");
@@ -157,6 +159,7 @@ void session_checks(unsigned scale, bool disable_fetch = false) {
     rejected("incomplete_Vulkan_envelope_rejected", [&] { session.load(partial); });
     solid(session, a, "rejected_states_preserve_live_pixels");
     require(cached_depth(0, false) == expected_depth, "rejected_envelopes_preserve_cached_depth_stencil");
+    frame_history_fixture::checks(session);
     session.wait();
 }
 }

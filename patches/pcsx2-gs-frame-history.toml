@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Preserve original idle-frame history across native GS snapshots.
+# No fields, drawing logic, cache-aging rules or class layout are added.
+[[files]]
+path = "pcsx2/GS/Renderers/Common/GSRenderer.h"
+before_sha256 = "2eefc04de30910cee30e0110fe837c5592633938fa032ac8f050fa347fea264f"
+after_sha256 = "80cedd977bbd4e010cfeae5bf35c899efaf74be7d0dfc35b1c926b9125aec0dd"
+
+[[files.edits]]
+before = '''
+	bool IsIdleFrame() const;
+'''
+after = '''
+	bool IsIdleFrame() const;
+
+	// Data-only snapshot transport. Keep idle detection and cache aging original.
+	struct SnapshotFrameHistory
+	{
+		u64 last_draw = 0;
+		u64 last_transfer = 0;
+	};
+
+	SnapshotFrameHistory GetSnapshotFrameHistory() const
+	{
+		return {m_last_draw_n, m_last_transfer_n};
+	}
+
+	void SetSnapshotFrameHistory(const SnapshotFrameHistory& state)
+	{
+		m_last_draw_n = state.last_draw;
+		m_last_transfer_n = state.last_transfer;
+	}
+'''

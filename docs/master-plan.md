@@ -172,6 +172,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
 
 ### M6 — GPU, desempenho e qualidade
 
+- [x] Histórico ocioso GS5: preservar os dois contadores do VSync anterior,
+  com desenho/IMAGE separados em Metal e Vulkan. Retomadas curtas dos dois
+  GoWs em 2× conservam estado GS5 inteiro, ciclos, duas imagens amostradas e
+  WAV/PCM nas execuções comparáveis. Janela, FPS e campanhas seguem abertos.
+  [C71](evidence/gs-idle-frame-history.json).
+
 - [x] Readback direto de oito layouts CT/Z em 1×–4×: 768 recortes,
   RGB5A1/Z literal, máscara de 24 bits e exterior da VRAM inteira.
   Regressão legada preservada; controle de entrada e builder Rust conferidos.

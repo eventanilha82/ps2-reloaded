@@ -48,9 +48,10 @@ public:
     Statistics statistics() const;
 
     // Same-scale, pinned-frontend states. Validation precedes Defrost/mutation.
-    // Metal format 4 adds unfinished vertices, XY history and cursors to the
-    // ordered target/RGBA8/raw-depth/stencil history from format 3. Formats
-    // 1/2/3 remain readable with their missing-history limits. Interlace and
+    // Native format 5 also preserves the original idle-frame history latches.
+    // Format 4 contains unfinished vertices, XY history and cursors; format 3
+    // contains physical target history. Metal 1..4 and Vulkan 4 remain readable
+    // with their missing-history limits. Interlace and
     // original-core flush invariance keep separate gates. Cached FIFO reads
     // omitted by Freeze v9 remain explicitly refused.
 #ifdef PS2_RELOADED_GS_METAL

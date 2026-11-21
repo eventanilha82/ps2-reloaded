@@ -283,7 +283,7 @@ std::vector<std::uint8_t> AotSession::save()
     const auto sizes = g_texture_cache->GetTargetSizeHistory(); validateTargetSizes(sizes);
     std::vector<std::uint8_t> output(magic.begin(), magic.end());
 #ifdef PS2_RELOADED_GS_NATIVE
-    put(output, 4, 4);
+    put(output, 5, 4);
 #else
     put(output, 2, 4);
 #endif
@@ -308,6 +308,8 @@ std::vector<std::uint8_t> AotSession::save()
 #ifdef PS2_RELOADED_GS_NATIVE
     const auto primitive = primitive_state::encode(primitive_state::capture());
     put(output, primitive.size(), 4); output.insert(output.end(), primitive.begin(), primitive.end());
+    const auto history = g_gs_renderer->GetSnapshotFrameHistory();
+    put(output, history.last_draw, 8); put(output, history.last_transfer, 8);
     target_state::append(output, target_state::capture());
 #endif
     if (output.size() > maxSnapshotBytes - checksumBytes) throw std::runtime_error("GS snapshot exceeds its bound");
@@ -323,7 +325,7 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
     Input input(snapshot.first(snapshot.size() - checksumBytes));
     const auto tag = input.take(magic.size()); const auto format = input.get(4);
 #ifdef PS2_RELOADED_GS_NATIVE
-    constexpr unsigned maxFormat = 4;
+    constexpr unsigned maxFormat = 5;
 #else
     constexpr unsigned maxFormat = 2;
 #endif
@@ -370,11 +372,16 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
 #ifdef PS2_RELOADED_GS_NATIVE
     target_state::State targets;
     primitive_state::State primitive;
-    if (format == 4) {
+    GSRenderer::SnapshotFrameHistory history;
+    if (format >= 4) {
         const auto bytes = input.get(4);
         primitive = primitive_state::decode(input.take(bytes));
         primitive_state::validate_frontend(primitive, raw);
         end += 4 + bytes;
+    }
+    if (format >= 5) {
+        history.last_draw = input.get(8); history.last_transfer = input.get(8);
+        end += 16;
     }
     if (format >= 3) {
         targets = target_state::decode(snapshot.subspan(end, snapshot.size() - checksumBytes - end));
@@ -394,7 +401,8 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
     g_texture_cache->SetTargetSizeHistory(sizes);
 #ifdef PS2_RELOADED_GS_NATIVE
     if (format >= 3) target_state::restore(targets);
-    if (format == 4) primitive_state::restore(primitive);
+    if (format >= 4) primitive_state::restore(primitive);
+    if (format >= 5) g_gs_renderer->SetSnapshotFrameHistory(history);
 #endif
     impl->deviceWait(); impl->field = std::uint32_t(field); impl->lastFrame = lastFrame; impl->hasFrame = hasFrame != 0;
     impl->counts = counts; g_perfmon.Reset(); impl->priorPrimitives = 0;

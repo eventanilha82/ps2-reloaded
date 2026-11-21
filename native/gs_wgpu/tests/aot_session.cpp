@@ -225,6 +225,7 @@ void rehash(std::vector<u8>& state) {
 #ifdef PS2_RELOADED_GS_METAL
 #include "target_pixels.inc"
 #include "primitive_state.inc"
+#include "frame_history.inc"
 #include "readback_center.inc"
 #include "metal_startup.inc"
 #include "color_clip_clear.inc"
@@ -250,11 +251,11 @@ void partial_fifo_state(Subject& subject, unsigned path, unsigned consumed_qword
     const size_t history_at = 260 + payload.size();
     const auto end_history = history_at + 4 + history_word(imported, history_at) * 16;
 #ifdef PS2_RELOADED_GS_METAL
-    require(history_word(imported, 256) == payload.size() && history_word(imported, 8) == 4 &&
-        imported.size() >= end_history + 4 + 108 + 160 + 8, "session_FIFO_payload_matches_pinned_container");
+    require(history_word(imported, 256) == payload.size() && history_word(imported, 8) == 5 &&
+        imported.size() >= end_history + 4 + 108 + 16 + 160 + 8, "session_FIFO_payload_matches_pinned_container");
     const auto vertex_bytes = history_word(imported, end_history);
     (void)gswgpu::primitive_state::decode(std::span<const u8>(imported).subspan(end_history + 4, vertex_bytes));
-    const auto target_at = end_history + 4 + vertex_bytes;
+    const auto target_at = end_history + 4 + vertex_bytes + 16;
     (void)gswgpu::target_state::decode(std::span<const u8>(imported).subspan(target_at, imported.size() - target_at - 8));
 #else
     require(history_word(imported, 256) == payload.size() && history_word(imported, 8) == 2 &&
@@ -455,6 +456,9 @@ int main(int argc, char** argv) {
         }
         { UI ui; Subject subject(context, 1); target_history_checks(subject); }
 #ifdef PS2_RELOADED_GS_METAL
+        for (unsigned scale : {1u, 2u, 4u}) {
+            UI ui; Subject subject(context, scale); frame_history_fixture::checks(subject.session);
+        }
         target_pixels_checks();
         dirty_union_checks();
         upload_span_checks();

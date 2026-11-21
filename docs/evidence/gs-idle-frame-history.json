@@ -1,0 +1,287 @@
+{
+  "format": 1,
+  "date": "2026-11-21",
+  "scope": "C71: original idle-frame history transported in native GS snapshots. Finite component and short same-runtime game continuity; no broad milestone acceptance.",
+  "status": {
+    "Metal_Rust_build_and_qualified_component_suite": "PASS",
+    "Vulkan_ARM64_manual_component": "PASS",
+    "both_game_short_2x_continuity": "PASS",
+    "private_Linux_own_EE_AOT_state_case": "PASS",
+    "expanded_legacy_Metal_RTA_diagnostic": "FAIL retained, identical in old/new",
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  },
+  "implementation": {
+    "parent_commit": "f77b6a677d351d30dab42ad567844eae470249d7",
+    "pinned_PCSX2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "upstream_API_file": "pcsx2/GS/Renderers/Common/GSRenderer.h",
+    "header": {
+      "before_sha256": "2eefc04de30910cee30e0110fe837c5592633938fa032ac8f050fa347fea264f",
+      "after_sha256": "80cedd977bbd4e010cfeae5bf35c899efaf74be7d0dfc35b1c926b9125aec0dd"
+    },
+    "recipe_sha256": "d592d526c023ba744907abebdfd417fd5b76960b22c88eb4d92456cd391bc82b",
+    "original_source_files_changed": 0,
+    "active_source_overrides": 7,
+    "stored_fields": [
+      "GSRenderer::m_last_draw_n",
+      "GSRenderer::m_last_transfer_n"
+    ],
+    "encoding": "Two little-endian u64 values,16bytes after primitive payload and before TargetState; included in existing envelope checksum. GS validation precedes Defrost.",
+    "new_native_envelope": 5,
+    "readable_native_envelopes": {
+      "Metal": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "Vulkan": [
+        4,
+        5
+      ]
+    },
+    "legacy_rule": "Earlier formats lack these latches; their reader and missing-history semantics are retained, with no inferred reconstruction.",
+    "new_wgpu_envelope": 2,
+    "public_Metal_machine_families_unchanged": [
+      12,
+      13,
+      16,
+      17
+    ],
+    "class_layout_shader_guest_logic_or_AOT_headers_changed": false,
+    "new_normal_frame_wait_or_readback": false,
+    "default_backend_changed": false,
+    "source_sha256": {
+      "patches/pcsx2-gs-frame-history.toml": "d592d526c023ba744907abebdfd417fd5b76960b22c88eb4d92456cd391bc82b",
+      "native/gs_wgpu/AotSession.cpp": "89a79f4bbd41b5378a149faa6896dcbeae3afbf561f5a8bb51dbeb85920484ad",
+      "native/gs_wgpu/tests/frame_history.inc": "b5fd81faad8b91bfa35617e3d6e61d2745dc034a0509525b28198fcc75168d3d",
+      "crates/runtime-bridge/src/source_patch.rs": "b4bd9e2b94f407b1c3e2225bfbe4b565f91a4fb0ea5ea0b3db78abede962ac06",
+      "crates/runtime-bridge/src/gs_source.rs": "a77fcf1ec2fc1d0344eacc828c69b3ec8c94bc32f8b58564306eef467425ecb9",
+      "crates/runtime-bridge/src/gs_component.rs": "5383d1593e921b9500a11f98dd5a5959709f53c0945a9b3cfe24e5970eff440b",
+      "native/gs_wgpu/standalone/CMakeLists.txt": "d9b51dc056f06c8108e133dff278a5908d6ed50782cd12e7643ec67fe123f183",
+      "native/gs_wgpu/AotSession.h": "73fd075df439e40446d80219bb717ef73c99bce8f46893300c4148a1f1ff2a6b",
+      "native/gs_wgpu/tests/aot_session.cpp": "09b1d10289e2317806eac9507403fc2e57cdf88010102bdda74528940010726c",
+      "native/gs_wgpu/tests/vulkan.cpp": "75767f719e4fbdfc0e1e4a192c6fa3224b3686cd616f283334751e3d0cfe495c",
+      "native/gs_wgpu/tests/target_history.inc": "01967a8d0736aaaf398c226f4a910e6f9b8a3298a774c1c07dba077c10d51c4c",
+      "native/gs_wgpu/tests/target_pixels.inc": "25e2864c3d41010837c6b1a745c97b0b8ee80571d180808daece7b6fdc203774",
+      "native/gs_wgpu/tests/primitive_state.inc": "25f930c0787b34dc120f0f3d16a4b029c829c312edf1b09621b339172dbbed3b",
+      "crates/runtime-bridge/src/gs_runner.rs": "cfede1763cf14dfb922ffaf1a2de84dad86c7e274914f3f97e5ea8fa2c283d0b",
+      "scripts/gs_native_smoke.py": "a2b0be4c1a749cc07a232d313ccad74e4c7f55717e8339b2e384aed9abe7c926"
+    }
+  },
+  "regression_contract": {
+    "stimuli": [
+      "Draw-only epoch change followed by idle frames",
+      "IMAGE-only epoch change followed by idle frames"
+    ],
+    "counterfactual": "Clear only the relevant nonzero last-seen field. Original GS IsIdleFrame becomes false and original IncAge produces age2 instead of1. Restoring the exact saved fields recovers the whole envelope.",
+    "integrity": "Truncated16byte history cannot consume checksum bytes; extra payload remains rejected; rejected inputs preserve the whole GS session. Authentic GS4 layout remains readable and rewrites asGS5."
+  },
+  "Metal_component": {
+    "result": {
+      "private_file": ".work/m7-linux-host/2026-11-21/metal-regression-03/result.json",
+      "sha256": "9206892a302c7ebd68894afe9332f7ef0176d81f87e318e9f3ef3a36af3bbfc0",
+      "bytes": 12743
+    },
+    "stdout": {
+      "private_file": ".work/m7-linux-host/2026-11-21/metal-regression-03/strict-native-checks.stdout",
+      "sha256": "0479b17b622ebc61e2a1981f7f31b21d0f8050787604b68a8a313100221aa841",
+      "bytes": 1287944
+    },
+    "Rust_component_origin": {
+      "private_file": ".work/gs-wgpu/component/f860ab6c4cf4a0396b3b8d97587bccc101825dec31c2665d33a21e3693f99048/origin.json",
+      "sha256": "d7180707cd84c84211d924077897ef51f82c8c20a821a6d017ffa1d746326fde",
+      "bytes": 10152
+    },
+    "cases": 18331,
+    "checks": 2203158869,
+    "failures": 0,
+    "host_errors": 0,
+    "new_history_cases": 108,
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "strict_Flush_invariance": true
+  },
+  "Vulkan_component": {
+    "result": {
+      "private_file": ".work/m7-linux-host/2026-11-21/vulkan-regression-02/result.json",
+      "sha256": "d960692cb24f301c286688c5ee56e5e16c0ca7f96ad692bf32500dbd8c2bf65f",
+      "bytes": 3421
+    },
+    "stdout": {
+      "private_file": ".work/m7-linux-host/2026-11-21/vulkan-regression-02/native-checks.stdout",
+      "sha256": "c016d15adc8d8ace40b9a4a13cc6e0f12404d6e12053628cdf8c92dab1170a17",
+      "bytes": 11817
+    },
+    "host": "Linux ARM64 in existing owned VM/container",
+    "device": "Original GSDeviceVK on explicit Mesa Lavapipe software ICD",
+    "checks": 172,
+    "new_history_checks": 108,
+    "sessions": 3,
+    "scales": [
+      1,
+      2,
+      1
+    ],
+    "public_Rust_x86_CI_receipt_included_in_this_local_evidence": false
+  },
+  "GoW_regression": {
+    "result": {
+      "private_file": ".work/m7-linux-host/2026-11-21/games-replay-01/result.json",
+      "sha256": "743d890a5436109131b8a9f34de0bc9a37103dc486dc71d15493959c6bae826d",
+      "bytes": 19629
+    },
+    "build_result": {
+      "private_file": ".work/m7-linux-host/2026-11-21/games-build-01/result.json",
+      "sha256": "f90a8b72e87d21b0684adc4e9397fc5fb1bf044e350b7db19a052591a12dd523",
+      "bytes": 81714
+    },
+    "executions": 12,
+    "games": {
+      "gow1": {
+        "AOT_archive_SHA256": "a3a8878bc53f648df8d847100ddb7c7e28bfbe86dc913fcb75bda1a4e3591f27",
+        "unchanged_AOT_headers": 13,
+        "runner_SHA256": "0114a442c9c8cece297c25381c8de8e05665784556b77cfa7cf66f1c1e15d16b",
+        "origin_SHA256": "ee472b0e65303e83509511e1e87b7e5c94c116b865bb1886daa5b8be8032e588",
+        "scale": 2,
+        "input_frame": 3000,
+        "checkpoint_frame": 3005,
+        "final_snapshot_frame": 3030,
+        "halt_frame": 3031,
+        "comparisons": {
+          "whole_GS5_final_resumed_equals_continuous": {
+            "whole_raw_equal": true,
+            "different_common_bytes": 0,
+            "length_delta": 0,
+            "first_different_offsets": []
+          },
+          "prefix_full_WAV_equal": true,
+          "resumed_full_WAV_equal": true,
+          "continuous_full_WAV_equal": true,
+          "prefix_cycles_equal": true,
+          "final_cycles_equal_all_four": true,
+          "two_images_equal_all_four": true,
+          "copied_card_unchanged": true
+        },
+        "new_final_state_bytes": 45536764,
+        "new_final_state_SHA256": "948b67d847a0da5f531dbb9f310ffd0df15acf723039a25b2b3db98ab7dfbf9e",
+        "post_load_sample_frames": [
+          3015,
+          3030
+        ],
+        "new_resumed_PCM_stereo_frames": 20824,
+        "new_resumed_PCM_SHA256": "51f09b343d06e1fbcaae63545284f30bee6fc99f929785f98e2dea8383f24662",
+        "new_continuous_PCM_SHA256": "d845977200543bf9776ab16b4dbfa5ad1e988bfc0b34f5d12eb9d198eb9bedde",
+        "snapshot_format": 17,
+        "new_GS_format": 5,
+        "previous_GS_format": 4
+      },
+      "gow2": {
+        "AOT_archive_SHA256": "872d7e571a9da6bdce9fce95615ddd870e6cdb0e8ad7ea9583415b44832642ab",
+        "unchanged_AOT_headers": 13,
+        "runner_SHA256": "ac5d5b5a72cda21d27a4e9bf5e6e14614891c15ea6daf1656cdaf0dec9482b2d",
+        "origin_SHA256": "e6d9b895953228024aa85c2450e2751b64562e47519a3caae7bd3424fab31cfe",
+        "scale": 2,
+        "input_frame": 3000,
+        "checkpoint_frame": 3005,
+        "final_snapshot_frame": 3030,
+        "halt_frame": 3031,
+        "comparisons": {
+          "whole_GS5_final_resumed_equals_continuous": {
+            "whole_raw_equal": true,
+            "different_common_bytes": 0,
+            "length_delta": 0,
+            "first_different_offsets": []
+          },
+          "prefix_full_WAV_equal": true,
+          "resumed_full_WAV_equal": true,
+          "continuous_full_WAV_equal": true,
+          "prefix_cycles_equal": true,
+          "final_cycles_equal_all_four": true,
+          "two_images_equal_all_four": true,
+          "copied_card_unchanged": true
+        },
+        "new_final_state_bytes": 45842756,
+        "new_final_state_SHA256": "e1d1e5366b849a3ccbe3a76228f0d009a8af8d2a583b28fd7f99ad2cbdb82a81",
+        "post_load_sample_frames": [
+          3015,
+          3030
+        ],
+        "new_resumed_PCM_stereo_frames": 20824,
+        "new_resumed_PCM_SHA256": "3bd9faf2d71205535a813511c4637f29697a6dda4a916ea17f8f99f697a605d9",
+        "new_continuous_PCM_SHA256": "7fe07bbe9197882d5c879d7c49201823a3c1430d234ccaef74cf7e88862d243a",
+        "snapshot_format": 17,
+        "new_GS_format": 5,
+        "previous_GS_format": 4
+      }
+    },
+    "protected_inputs_preserved": 502,
+    "raw_state_or_WAV_files_created": 0,
+    "scope": "Both actual normal EE/VU AOT archives linked through Rust/CMake. Existing C68 GS4 checkpoint3000 -> prefix3005 and fresh-process continuation to3031. Same-stage complete PCM/WAV, sampled frames and cycles compare literally against the old runner. Current GS5 resumed final state3030 compares byte-for-byte against continuous current execution. No clock/image/state normalization, new memory-card save point, campaign, physical sound/window or FPS acceptance.",
+    "retained_bytes_before_final_result_metadata": 101296777,
+    "retained_bytes_after_final_result_metadata": 101316406,
+    "retention_measurement": "Sum of logical file lengths, including compressed checkpoints, copied cards, sampled images and metadata. This is not a reclaimed-volume-space measurement."
+  },
+  "private_Linux_host_observation": {
+    "earlier_failed_result": {
+      "private_file": ".work/m7-linux-host/2026-11-21/host-state-01/result.json",
+      "sha256": "95b9cfc4512626aa5634bf68bb405c1b1783b2ae7fb5f6eebc539bf5e4ef2856",
+      "bytes": 10035
+    },
+    "earlier_different_bytes": 9,
+    "diagnosed_difference": "One target-size history age byte1->2 plus its8byte checksum. Other machine bytes and3images already equal.",
+    "candidate_result": {
+      "private_file": ".work/m7-linux-host/2026-11-21/host-state-02/result.json",
+      "sha256": "589e4be1ad06fee5dd1489bf423c2b59b0040e10efc9230c0ecd7b85e5b14411",
+      "bytes": 9499
+    },
+    "candidate_state_bytes": 42093549,
+    "candidate_whole_raw_equal": true,
+    "candidate_different_bytes": 0,
+    "candidate_post_load_images": 3,
+    "scope": "Own MIPS translated by pinned EE tool, native Vulkan software and original SPU2 selected. Eleven additional private host-portability source edits are not integrated into the public product. This is not a qualified Linux Rust game builder, x86_64 full host, game or physical GPU/audio result.",
+    "short_header_controls": 7,
+    "foreign_family_rejections": 6,
+    "current_family_truncation_control": 1
+  },
+  "private_Linux_SPU2_observation": {
+    "result": {
+      "private_file": ".work/m7-linux-host/2026-11-21/spu2-02/result.json",
+      "sha256": "d360b82f968d85e6ce573f5db2e6eb41d51e8514842b80a23ef243aec8bc48d8",
+      "bytes": 38785
+    },
+    "own_routing_cases": 20,
+    "literal_routing_streams": 132,
+    "DMA_state_checks": 115,
+    "fresh_processes": 2,
+    "nonzero_PCM_and_complete_IOP_state_equal": true,
+    "IRQ_register_cases": 792,
+    "IRQ_completion_cases": 5148,
+    "EOF_cases": 64,
+    "scope": "Original DSP on live IOP runtime against pinned original-source reference; no guest CPU/game AOT or audio device. This does not resolve Mac minimize/restore audio."
+  },
+  "retained_limits": {
+    "expanded_legacy_Metal_RTA": {
+      "paired_result": {
+        "private_file": ".work/m7-linux-host/2026-11-21/metal-regression-02/result.json",
+        "sha256": "bccb4c13cdeae4b8697c5761b839cf70d2685f12b8b32df824a2ba5b3c9ca3d3",
+        "bytes": 3117
+      },
+      "passed": false,
+      "old_and_new_same64_failed_rows": true,
+      "different_values": 95876,
+      "scope": "Known strict-upscaled RTA diagnostic uses the raw original Metal Freeze+size-history oracle without physical supersampled target history. Retained separately from the usual qualified native suite and strict Flush gate."
+    },
+    "accepted_save_exactly_at_halt_frame": "Known open runtime P2: request is accepted but not serviced before loop exit. Earlier-frame save/load tests do not waive it.",
+    "Vulkan_snapshot_capacity": "Existing18MiB envelope bound remains; C71 does not qualify large Vulkan game snapshots.",
+    "public_complete_Linux_or_Windows_game_builder": false,
+    "general_AA1_interlace_fidelity_timing_campaign_or_FPS": false,
+    "physical_Mac_audio_window_Dock_acceptance": false,
+    "Apple_Developer_ID_notarization_or_physical_controller": false
+  }
+}

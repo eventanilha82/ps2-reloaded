@@ -171,6 +171,12 @@ and full campaigns explicit.
 
 ### M6 — GPU, performance and quality
 
+- [x] GS5 idle history: retain both previous-VSync counters, with separate
+  draw/IMAGE controls on Metal and Vulkan. Short both-game 2× restores keep
+  whole GS5 state, cycles, two sampled images and WAV/PCM across comparable
+  executions. Window, FPS and campaigns remain open.
+  [C71](../evidence/gs-idle-frame-history.json).
+
 - [x] Direct readback across eight CT/Z layouts at 1×–4×: 768 rectangles,
   literal RGB5A1/Z, 24-bit mask and entire VRAM exterior. Legacy regression
   retained; actual-input control and Rust builder checked. Growth/dirty/aliases

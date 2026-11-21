@@ -803,3 +803,18 @@ per-log origins remain available; artifacts and cards stay separate. No
 recompiled-code or renderer change.
 [Contract](development.md#macos-launch-staging) ·
 [Regression](../../tests/test_launch_staging.py) · [Scope](../evidence/launch-staging.json).
+
+## C71 — GS5 idle history
+
+A data API in `GSRenderer.h` exposes existing previous-VSync counters. The
+codec transports both fields before targets and restores them after
+validation/Defrost; original idle detection, aging, class layout and shaders
+remain in place. The full-hash recipe participates in active-tree and
+component identity.
+
+Metal reads GS1–4 and Vulkan reads GS4 with their missing-history limits.
+Tests separate drawing from IMAGE uploads, reproduce failure by omitting
+one field, and retain truncation/trailing-data rejection. Builds report GS5;
+the integration smoke checks the actual envelope.
+[Contract](rendering.md#idle-frame-history-in-snapshots) ·
+[Evidence](../evidence/gs-idle-frame-history.json).

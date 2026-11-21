@@ -280,22 +280,25 @@ experimental executable survives compilation/signing. Warm builds reuse
 compatible objects. This entry does not rewrite normal receipts, runner,
 AOT or cards.
 
-The internal GS/Metal format-4 envelope retains physical targets, epochs,
-transfers, GIF cursors and unfinished primitives; it reads 1/2/3 with their
-earlier limitations.
+The internal GS/Metal format-5 envelope retains physical targets, epochs,
+transfers, GIF cursors, unfinished primitives and both previous-VSync
+counters. It reads 1/2/3/4 with their earlier limitations.
+[Idle history](rendering.md#idle-frame-history-in-snapshots).
 GS/wgpu retains format 2. Rust binds the envelope version to artifact origin.
 Full visual parity, focused performance/audio and other platforms retain
 separate acceptance.
 [State and limits](rendering.md#physical-gsmetal-target-state).
 
 The component prepares a complete active tree addressed by its recipes, with
-six adapted files: renderer coverage/growth and RTA clear, cache history
+seven adapted files: renderer coverage/growth and RTA clear, cache history
 and field protection, vertex/cursor access in `GSState.h`, upload history in
-`GSState.cpp`, and Metal device initialization/clear. All other files retain
+`GSState.cpp`, Metal device initialization/clear, and previous-VSync counter
+access in `GSRenderer.h`. All other files retain
 their hashes. Sources, relative includes, PCH and consumers use the same tree, avoiding inconsistent class
 declarations. Its complete inventory is checked before/after build. A changed
 header, extra file or link is refused; inconsistent caches are not silently
-repaired. Receipts distinguish all six adaptations from the 2,934 intact originals.
+repaired. Receipts record all seven adaptations while preserving the 2,934 files in
+the original source tree.
 The internal `--upload-spans-only` argument checks partial pixel delivery:
 a 13-format logical ledger and physical CT32 RGBA images at 1×–4×.
 The internal `--dirty-union-only` argument checks exact dirty-record unions

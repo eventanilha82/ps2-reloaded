@@ -113,7 +113,7 @@ compressão e vínculo GIF são conferidos antes de `Defrost`. Falha de alocaç�
 GPU posterior não tem garantia de rollback transacional. Readbacks e esperas
 ocorrem na fronteira de estado, sem nova espera por frame normal.
 
-GS/Metal formato 4 mantém esse transporte e lê 1/2/3 com seus dados ausentes.
+GS/Metal formato 5 mantém esse transporte e lê 1/2/3/4 com seus dados ausentes.
 GS/wgpu continua no formato 2. O envelope da máquina usa v16/v17 conforme
 o mixer e lê v12/v13 legados; [C68](architecture.md#snapshots-e-threads-ee)
 versiona somente os campos de threads EE. Intercâmbio com o aplicativo PCSX2 e histórico de
@@ -161,6 +161,31 @@ dos buffers e payloads de transferência; remover a chamada não completa GS4.
 O serializer original ainda atualiza a representação das tags GIF, portanto
 o controle não prova uma captura sem mutações.
 [Prova e limites](evidence/gs-freeze-boundary.json).
+
+## Histórico de frames ociosos nos snapshots
+
+O GS decide se envelhece o cache comparando os contadores atuais de desenho
+e transferência com os observados no VSync anterior. Restaurar apenas os
+contadores atuais perde essa relação: o primeiro frame pode ser considerado
+ativo sem nova operação e incrementar indevidamente a idade do cache.
+
+GS5 conserva `m_last_draw_n` e `m_last_transfer_n` por uma API de dados em
+`GSRenderer.h`, sem novos campos de instância na classe. Os dois `u64` little endian
+ficam depois das primitivas e antes dos targets; checksum, limites e
+validação do envelope GS precedem `Defrost`. O build Rust vincula receita,
+header e consumidores à mesma árvore ativa. A lógica original de desenho,
+detecção de ociosidade e envelhecimento continua sendo usada.
+
+Metal lê GS1–4 e Vulkan lê GS4; esses arquivos não contêm os dois campos e
+conservam seu limite de histórico. Novas gravações usam GS5. GS/wgpu mantém
+GS2, e as famílias externas da máquina permanecem iguais.
+
+A regressão separa desenho de upload IMAGE e omite um campo de cada vez;
+o controle reproduz o incremento extra e a restauração recupera o estado
+inteiro. Há controles em Metal 1×/2×/4×, Vulkan por software e retomadas
+curtas dos dois GoWs em 2×. São testes finitos de transporte; áudio/janela,
+FPS, entrelaçamento, campanhas e fidelidade geral mantêm aceite próprio.
+[Evidência C71](evidence/gs-idle-frame-history.json).
 
 ## Readback pontual e centros de texel
 
@@ -705,8 +730,10 @@ Evidências: [AA1](evidence/aa1-audio-validation.json),
 
 `NativeDevice` seleciona operações de host do device original; o frontend
 GS e as decisões de desenho permanecem compartilhados. Metal conserva seu
-envelope e suas bibliotecas GPU. Vulkan usa magic própria e formato 4, com
-os mesmos targets, épocas, dirty records, GIF e primitivas pendentes.
+envelope e suas bibliotecas GPU. Vulkan usa magic própria e GS5, com
+os mesmos targets, épocas, dirty records, GIF, primitivas pendentes e
+histórico de frames ociosos. O leitor GS4 permanece disponível com seu limite
+de histórico anterior.
 
 O GS pode escolher D32 sem stencil quando usa framebuffer fetch. O envelope
 Vulkan registra essa capacidade. O codec conserva os bits f32 e, quando

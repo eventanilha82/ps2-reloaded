@@ -51,7 +51,7 @@ void primitive_rejections(Subject& b) {
     const auto history = 260 + history_word(stable, 256);
     const auto begin = history + 4 + history_word(stable, history) * 16;
     const auto payload = begin + 4, count = history_word(stable, payload);
-    require(history_word(stable, 8) == 4 && count == 2, "primitive_real_partial_envelope_format4");
+    require(history_word(stable, 8) == 5 && count == 2, "primitive_real_partial_envelope_format5");
     for (auto [at,value] : {std::pair{begin, 107u}, {begin, u32(gswgpu::primitive_state::max_bytes + 1)},
             {payload, gswgpu::primitive_state::max_vertices + 1}, {payload + 4, count + 1},
             {payload + 8, gswgpu::primitive_state::max_vertices + 1}, {payload + 16, 2u}}) {
@@ -70,7 +70,7 @@ void primitive_rejections(Subject& b) {
     try { b.load(bad); } catch(const std::invalid_argument& error) { bound = std::string_view(error.what()) == "GS primitive differs from frontend PRIM"; }
     require(bound, "primitive_register_binding_before_mutation"); equal("primitive_binding_preserves_session", b.save(), stable);
     b.reset(); b.load(stable); b.send(3, std::span(packet).subspan(22)); const auto restored = read(b, 3);
-    auto legacy3 = stable; legacy3.erase(legacy3.begin() + begin, legacy3.begin() + begin + 4 + history_word(stable, begin));
+    auto legacy3 = stable; legacy3.erase(legacy3.begin() + begin, legacy3.begin() + begin + 4 + history_word(stable, begin) + 16);
     history_word(legacy3, 8, 3); rehash(legacy3); b.reset(); b.load(legacy3); b.send(3, std::span(packet).subspan(22));
     require(read(b, 3) != restored, "primitive_omitting_only_vertex_supplement_changes_render");
     b.reset(); b.load(stable); equal("primitive_complete_envelope_roundtrip", b.save(), stable);
