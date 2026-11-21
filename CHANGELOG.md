@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- **Qualificação VU AOT (C76):** o fluxo existente de gravação/compilação
+  conserva 500 entradas e acrescenta sete no candidato GoW I GS/Metal.
+  Replays 2× preservam estado, PCM, ciclos e imagens; 601 frames zeram os
+  15.626 fallbacks observados. Compilador/runtime e perfis diários preservados;
+  desempenho e campanhas mantêm aceite próprio.
+
 - **Build ISO nativo (C73):** `build-gs --iso` reutiliza descoberta EE/VU e
   host/GS compartilhado, sem build normal intermediário. Origem direta v2,
   bibliotecas/recursos verificados e bootstrap Linux com toolchains separadas.

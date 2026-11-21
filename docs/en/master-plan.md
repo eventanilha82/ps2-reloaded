@@ -205,9 +205,12 @@ and full campaigns explicit.
 - [x] Rust/CMake GS/Metal build with coherent AOT for both games and owner
   teardown; component at 1×/2×/4× and real menu loads at 2×.
   [Build](../evidence/gs-metal-build.json) · [C48](../evidence/video-timing.json).
-- [ ] Extend GoW I VU AOT coverage through the existing recording/compiler
-  mechanism: current short resumptions still record interpreted calls. This
-  does not establish an FPS impact. [Scope](../evidence/native-iso-build.json).
+- [x] Extend VU AOT in the GoW I GS/Metal candidate with the existing compiler:
+  408 recordings/507 entries, retaining the prior 500. Short resumptions and
+  601 frames at 2× remove observed VU1 fallbacks while retaining entire state,
+  audio, cycles and sampled images. [C76](../evidence/vu-aot-gow1.json).
+- [ ] Extend VU coverage during progression and measure final-path cost; observed
+  AOT acceptance does not close fidelity, campaigns or performance.
 - [ ] Validate the current app at 2× in both games with focus, real audio and
   window transitions; confirm recovery from minimization/fullscreen.
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic

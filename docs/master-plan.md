@@ -206,9 +206,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [x] Build Rust/CMake do GS/Metal com AOT coerente dos dois jogos e teardown
   no owner; componente em 1×/2×/4× e loads reais em 2×.
   [Build](evidence/gs-metal-build.json) · [C48](evidence/video-timing.json).
-- [ ] Ampliar cobertura VU AOT de GoW I pelo mecanismo de gravação/compilação
-  existente: as retomadas curtas atuais ainda registram chamadas interpretadas.
-  Isso não determina seu impacto em FPS. [Escopo](evidence/native-iso-build.json).
+- [x] Ampliar VU AOT no candidato GS/Metal de GoW I pelo compilador existente:
+  408 gravações/507 entradas, conservando as 500 anteriores. Retomadas curtas
+  e 601 frames em 2× zeram fallbacks VU1 e preservam estado inteiro, áudio,
+  ciclos e imagens amostradas. [C76](evidence/vu-aot-gow1.json).
+- [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
+  o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
 - [ ] Validar o aplicativo atual em 2× nos dois títulos com foco, áudio real
   e transições de janela; confirmar recuperação de minimização/fullscreen.
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,

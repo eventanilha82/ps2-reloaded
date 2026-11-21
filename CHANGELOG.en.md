@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+- **VU AOT qualification (C76):** the existing recording/compiler flow
+  retains 500 entries and adds seven in the GoW I GS/Metal candidate.
+  2× replays retain state, PCM, cycles and images; 601 frames remove the
+  15,626 observed fallbacks. Compiler/runtime and daily profiles preserved;
+  performance and campaigns retain separate acceptance.
+
 - **Native ISO build (C73):** `build-gs --iso` reuses EE/VU discovery and the
   shared host/GS without an intermediate ordinary build. Direct origin v2,
   verified libraries/resources and Linux bootstrap with separate toolchains.

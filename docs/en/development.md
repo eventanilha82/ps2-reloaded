@@ -139,6 +139,21 @@ Incremental builds may recompile invalidated objects; record
 actual reuse. Size/mtime checks are not content-hash checks. Commercial
 inputs remain read-only.
 
+## Incremental VU coverage
+
+The existing runtime records missing VU1 programs in the directory selected
+by `PS2_VU_RECORD`. `compile-vu GAME RECORDINGS` adds these files to the
+ordinary build's collection and invokes the original `vurecomp`. The accumulated
+collection must accompany imported sources: the compiler regenerates every
+`vu1_*` unit and its table from it, including jump targets.
+
+Rust relinks and updates the archive/header binding. EE sources are preserved
+while their generator revision remains valid. Run `build-gs` again to import
+the updated AOT into native GS; the previous profile remains a control until
+acceptance. Recordings and game-derived code stay private. Acceptance compares
+entire state, PCM, cycles and images; FPS, progression and window transitions
+have separate measurements. [GoW I qualification](../evidence/vu-aot-gow1.json).
+
 ## EE numerical and AOT consistency
 
 Bootstrap prepares pinned `PS2Float.cpp/.h` in `.cache/ee-fpu/<revision>`.

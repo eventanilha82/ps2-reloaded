@@ -8,7 +8,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 | Area | Status |
 |---|---|
 | Native ISO build | Own-ISO flow passed on Mac and Linux x86_64/Lavapipe CI: EE/VU discovery, AOT, registration, execution and whole-state continuation; VU effect37/control0. Linux adds 172 GS checks and normal/warm virtual X11 windows. Legacy-import GoWs retain short 2× replays; Linux games and physical AV/FPS remain open. [Scope](../evidence/native-iso-build.json) |
-| GoW I VU coverage | Current short 2× resumptions record interpreted VU1 calls with JIT disabled; GoW II records zero in the same scope. Broader AOT coverage is pending, without an inferred FPS impact. [Diagnostic](../evidence/native-iso-build.json) |
+| GoW I VU coverage C76 | GS/Metal candidate with 408 recordings and 507 AOT entries, retaining the prior 500. Short 2× resumptions: 156/676/806→0/0/0 interpreted VU1 calls; 601 frames: 15,626→0. Entire state, WAV/PCM, cycles and sampled images identical. Progression, FPS and adoption remain open. [Scope](../evidence/vu-aot-gow1.json) |
 | M4 | GoW I initial functional integration complete: ARM64, menu/cinematic and ship gameplay |
 | EE MIN/MAX C67 | Logical ordering without input flush: 72 published lines, 432 AOT contexts and whole mailbox. Baseline: 18→0 result mismatches; flags/VU retain the previous contract. Fresh GoW AOT/GS in isolated profiles; 2× restores retain saved state, cycles, four sampled images and PCM digests. [Scope](../evidence/fpu-minmax.json) |
 | EE thread state C68 | Explicit 756-byte fields and legacy reading; 10,784 own controls. In both GoWs at 2×, resumed new/old states match the entire continuous final state, cycles, sampled images and PCM. Whole-state portability and global acceptance remain open. [Scope](../evidence/kernel-thread-fields.json) |
@@ -133,7 +133,8 @@ Host AOT build and integrity: [C42](../evidence/gs-wgpu-aot-build.json).
 Target-size history and restore: [C44](../evidence/gs-target-history.json).
 Metal reference and cache reconstruction: [controls and limits](../evidence/gs-state-reference.json).
 Resource reuse and Metal coalescing proof: [contract and evidence](../evidence/gs-resource-reuse.json).
-VU AOT coverage and cost with the same renderer: [controls and limits](../evidence/vu-aot-coverage.json).
+VU AOT coverage: [GoW II and headless cost](../evidence/vu-aot-coverage.json) ·
+[GoW I on GS/Metal](../evidence/vu-aot-gow1.json).
 
 [Per-game matrix](compatibility.md) · [M0–M7 plan](master-plan.md) ·
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).

@@ -46,8 +46,13 @@ Lavapipe CI: EE/VU discovery, AOT, execution, FIFO and whole-state continuation.
 Linux includes normal/warm virtual X11 windows and dummy audio; it does not
 qualify physical GPU/audio or performance. Both GoWs' short 2× legacy-import
 replays retain images/PCM/cycles; they do not qualify games through the new
-direct mode or Linux. GoW I still partly uses interpreted VU in these
-resumptions. [Scope](../evidence/native-iso-build.json).
+direct mode or Linux. [Scope](../evidence/native-iso-build.json).
+
+The GoW I candidate with extended VU AOT retains the previous 500 entries
+and adds seven through the existing compiler. Qualified 2× replays have
+zero VU1 fallbacks while retaining entire state, PCM, cycles and sampled
+images. Campaigns, performance and adoption retain their own acceptance.
+[VU scope](../evidence/vu-aot-gow1.json).
 
 **Experimental GS + wgpu:** the component reuses PCSX2 GS and already
 presents GoW II through the existing SDL/audio host at 1×/2×/4×. The native

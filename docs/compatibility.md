@@ -46,8 +46,13 @@ Linux x86_64/Lavapipe: descoberta EE/VU, AOT, execução, FIFO e retomada
 integral. Linux inclui X11 virtual normal/com aquecimento e áudio dummy;
 não comprova GPU/áudio físicos ou desempenho. Os replays curtos 2× dos GoWs
 pela importação legada conservam imagens/PCM/ciclos; não validam os jogos
-pelo novo modo direto ou no Linux. GoW I ainda usa VU interpretada em parte
-dessas retomadas. [Escopo](evidence/native-iso-build.json).
+pelo novo modo direto ou no Linux. [Escopo](evidence/native-iso-build.json).
+
+O candidato GoW I com VU AOT ampliada conserva as 500 entradas anteriores
+e acrescenta sete pelo compilador existente. Nos replays qualificados em 2×,
+fallbacks VU1 caem a zero, preservando estado inteiro, PCM, ciclos e imagens
+amostradas. Campanhas, desempenho e adoção mantêm aceite próprio.
+[Escopo VU](evidence/vu-aot-gow1.json).
 
 **GS + wgpu experimental:** o componente reutiliza o GS do PCSX2 e já
 apresenta GoW II pelo host SDL/áudio existente em 1×/2×/4×. O controle GS/Metal

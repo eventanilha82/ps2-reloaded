@@ -140,6 +140,22 @@ O build incremental pode recompilar objetos invalidados; registre o
 que foi efetivamente reaproveitado. Não transforme tamanho/mtime em uma
 afirmação de hash de conteúdo. Inputs comerciais continuam somente leitura.
 
+## Cobertura VU incremental
+
+O runtime existente grava programas VU1 ausentes no diretório indicado por
+`PS2_VU_RECORD`. `compile-vu JOGO GRAVAÇÕES` acrescenta esses arquivos ao
+conjunto do build normal e executa o `vurecomp` original. O conjunto acumulado
+precisa acompanhar os fontes importados: o compilador regenera todas as
+unidades `vu1_*` e a tabela a partir dele, incluindo destinos de salto.
+
+Rust relinka e atualiza o vínculo entre archive e headers. Quando a revisão
+do gerador EE continua válida, seus fontes são preservados. Execute
+`build-gs` novamente para importar o novo AOT no GS nativo; o perfil anterior
+permanece como controle até o aceite. Gravações e código derivado do jogo
+ficam na área privada. O aceite compara estado inteiro, PCM, ciclos e imagens;
+FPS, progressão e transições de janela têm medições próprias.
+[Qualificação em GoW I](evidence/vu-aot-gow1.json).
+
 ## Coerência numérica EE e AOT
 
 O bootstrap prepara `PS2Float.cpp/.h` fixados em `.cache/ee-fpu/<revisão>`.

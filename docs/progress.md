@@ -8,7 +8,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 | Área | Estado |
 |---|---|
 | Build ISO nativo | Fluxo com ISO própria aprovado no Mac e na CI Linux x86_64/Lavapipe: descoberta EE/VU, AOT, registro, execução e retomada integral; efeito VU37/controle0. Linux acrescenta 172 checks GS e X11 virtual normal/com aquecimento. Importação legada dos GoWs conserva replays curtos 2×; jogos Linux e AV/FPS físicos continuam abertos. [Escopo](evidence/native-iso-build.json) |
-| Cobertura VU GoW I | Retomadas curtas 2× atuais registram chamadas VU1 interpretadas com JIT desativado; GoW II registra zero no mesmo escopo. Cobertura AOT ampliada pendente, sem impacto em FPS inferido. [Diagnóstico](evidence/native-iso-build.json) |
+| Cobertura VU GoW I C76 | Candidato GS/Metal com 408 gravações e 507 entradas AOT, conservando as 500 anteriores. Retomadas curtas 2×: 156/676/806→0/0/0 chamadas VU1 interpretadas; 601 frames: 15.626→0. Estado inteiro, WAV/PCM, ciclos e imagens amostradas idênticos. Progressão, FPS e adoção continuam abertos. [Escopo](evidence/vu-aot-gow1.json) |
 | M4 | Integração funcional inicial de GoW I concluída: ARM64, menu/cinematic e gameplay no navio |
 | MIN/MAX EE C67 | Ordenação lógica sem flush de entrada: 72 linhas publicadas, 432 contextos AOT e mailbox integral. Base: 18→0 divergências de resultado; flags/VU preservam o contrato anterior. AOT/GS novos dos GoWs em perfis isolados; retomadas 2× conservam estado salvo, ciclos, quatro imagens amostradas e hashes PCM. [Escopo](evidence/fpu-minmax.json) |
 | Estado de threads EE C68 | Campos explícitos de 756 bytes e leitura legada; 10.784 controles próprios. Nos dois GoWs em 2×, estado novo/antigo retomado coincide com estado final contínuo inteiro, ciclos, imagens amostradas e PCM. Portabilidade integral e aceite global abertos. [Escopo](evidence/kernel-thread-fields.json) |
@@ -133,7 +133,8 @@ Build e integridade do host AOT: [C42](evidence/gs-wgpu-aot-build.json).
 Histórico de dimensões e restore: [C44](evidence/gs-target-history.json).
 Referência Metal e reconstrução de cache: [controles e limites](evidence/gs-state-reference.json).
 Reutilização de recursos e prova de agrupamento Metal: [contrato e evidência](evidence/gs-resource-reuse.json).
-Cobertura VU AOT e custo no mesmo renderer: [controles e limites](evidence/vu-aot-coverage.json).
+Cobertura VU AOT: [GoW II e custo headless](evidence/vu-aot-coverage.json) ·
+[GoW I no GS/Metal](evidence/vu-aot-gow1.json).
 
 [Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).
