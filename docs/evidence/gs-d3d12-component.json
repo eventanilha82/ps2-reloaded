@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "scope": "Original GSDevice12 standalone component on native hosted Windows x86_64 and explicitly verified software WARP. Own packets and pixels; no guest CPU or game.",
+  "source_commit": "c5bce0a6e29ee4252435bb5a0ef167d5b3a2e718",
+  "qualification": {
+    "Windows_CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44960957879",
+    "Windows_log_SHA256": "b09e3397e497a2ce36f1ded940478b49001f44e031cfb31820ab1a519996259f",
+    "Windows_report_SHA256": "a089e350e4b6cc4541eecfb5f7967e9cffb9bf5dee9378dddcf6cd02c22a0f82",
+    "Linux_CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44960957858",
+    "Linux_log_SHA256": "e3740e1fed985094054426b8f6cc8ca49d488e898378ae3b913574a05a2ed8c2",
+    "independent_review": true
+  },
+  "implementation": {
+    "original_GS_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "backend": "GSDevice12",
+    "state_magic": "PS2D1201",
+    "minimum_state_format": 5,
+    "literal_shader_resources": 11,
+    "original_source_files_changed": 0,
+    "reproduced_active_source_overrides": 8,
+    "source_files": {
+      "native/gs_wgpu/D3D12Device.cpp": "4a52666ae485807a5a147449ffa8e611ef4f0b41c0e5a3ff83b273d805212f07",
+      "native/gs_wgpu/WindowsWrappedMemory.cpp": "40a9f220e3d5bff559d74e21174e5749e02f8c22d9b36d58c4502608323c5c26",
+      "native/gs_wgpu/tests/native_device.cpp": "b8789a817587f3903ea5671f3a803fa214d69b3a0cafa083afc63f47d690efb4",
+      "native/gs_wgpu/tests/frame_history.inc": "8f5f496657298f88e2d9c9a6ffb8eee26907908d77074ac9c9d503d21a4cd8ee",
+      "native/gs_wgpu/tests/windows_warp.h": "6ca93562262391eadc2b9aa450d74e9bac273b3b67e6cef9bbb5242610d6f2c6",
+      "scripts/windows_gs_component.ps1": "86b0fb3eb690d1890a4da4a6242de7f060051e3846660f71da0cc7d12c60ffdc",
+      "crates/runtime-bridge/src/gs_d3d12.rs": "df4588b42beb9469f27e8b6cae20cee7a28be89c32ec546c9b8357e43923206b"
+    }
+  },
+  "validation": {
+    "software_adapter": {
+      "selection": "Original D3D adapter names and lookup, selecting the identity returned by DXGI EnumWarpAdapter",
+      "software_flag_required": true,
+      "adapter_and_device_LUIDs_match_EnumWarp": true,
+      "sessions": 3
+    },
+    "literal_device_checks": 171,
+    "transfers": {
+      "passed": true,
+      "cases": 96,
+      "paths": 3,
+      "offsets": 16,
+      "split": true,
+      "checks": 291
+    },
+    "destination_alpha": {
+      "passed": true,
+      "backend": "direct3d12",
+      "cases": 24,
+      "pixels_per_case": 4096,
+      "fetch_enabled_cases": 0,
+      "fetch_disabled_cases": 24
+    },
+    "VRAM_alias_lifetime": {
+      "passed": true,
+      "checks": 787,
+      "bytes": 4194304,
+      "aliases": 4,
+      "map_failure_positions": 4,
+      "repeated_cycles": 64,
+      "handle_count_preserved": true,
+      "all_reservations_released": true,
+      "GS_or_guest_CPU_started": false
+    },
+    "cold_and_warm_builds_passed": true,
+    "warm_static_archives_unchanged": true,
+    "Release_MD_commands_checked": 179,
+    "native_state": [
+      {
+        "scale": 1,
+        "saved_bytes": 5980595,
+        "state_SHA256": "4529718a7b0b70dec137d1ea8d6ce7cb4621d8e5ecaed5edf0dd76950c641d84",
+        "whole_fresh_process_continuation_equal": true,
+        "write_after_SHA256": "c985730c0bf1096ab5f42567f5badc0b979ebcd1cab0a012a2cb9c5b7be1b8c6",
+        "read_after_SHA256": "c985730c0bf1096ab5f42567f5badc0b979ebcd1cab0a012a2cb9c5b7be1b8c6"
+      },
+      {
+        "scale": 4,
+        "saved_bytes": 32754864,
+        "state_SHA256": "b961a69def1e6da8882a3f0fb235e5e135630b3504be1b0a11c8268e30c9d4aa",
+        "whole_fresh_process_continuation_equal": true,
+        "write_after_SHA256": "081d830a4fe6dd18759e49fb526d687eeba41c778cf22198427766ff8e7fe961",
+        "read_after_SHA256": "081d830a4fe6dd18759e49fb526d687eeba41c778cf22198427766ff8e7fe961"
+      }
+    ]
+  },
+  "regression": {
+    "Metal_strict_flush": {
+      "session_cases": 18331,
+      "checks": 2203158869,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "Metal_all_six_previous_raw_states_equal": true,
+    "Metal_current_test_binaries_identical_to_tested": true,
+    "Metal_strict_binary_SHA256": "ca272b4a18fafcaa41855160360254872bd56f1a84e10dcb17a6412ee10c370f",
+    "Metal_state_binary_SHA256": "7216cee7c850393cafce93fb18e3c038198f230d2645e29f30a3bdd183c68c03",
+    "Linux_generic_own_ISO_AOT_and_virtual_X11": true,
+    "Linux_all_six_previous_raw_states_equal": true
+  },
+  "limits": {
+    "Windows_full_AOT_game_builder_implemented": false,
+    "Windows_SDL_window_audio_qualified": false,
+    "physical_GPU_AV_FPS_or_game_acceptance": false,
+    "whole_Windows_Rust_unit_suite_qualified": false,
+    "extended_Metal_RTA_diagnostic_qualified": false,
+    "milestones_M5_M6_M7_complete": false
+  }
+}

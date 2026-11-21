@@ -99,9 +99,14 @@ Candidates to extend the test set, to be chosen when an ISO is available:
 | Title | Reference mechanism/case |
 |---|---|
 | Jak and Daxter | [VIF while collecting orbs](https://github.com/PCSX2/pcsx2/issues/4759) |
-| Metal Gear Solid 3 | [Channel/texture shuffle](https://github.com/PCSX2/pcsx2/discussions/4109) |
-| Gran Turismo 4 | [Shadows/lights in license B-2](https://github.com/PCSX2/pcsx2/issues/13921) |
+| Metal Gear Solid 3 | [Channel shuffle](https://github.com/PCSX2/pcsx2/discussions/4109) |
+| Gran Turismo 4 PAL — SCES_517.19 | [Shadows/lights in license B-2](https://github.com/PCSX2/pcsx2/issues/13921) |
 | Shadow of the Colossus | [Rounding and drift](https://github.com/PCSX2/pcsx2/issues/11528); the report includes a hardware comparison indicating original behavior |
+
+Physics, AI and animations belong to each game's recompiled logic.
+Validation observes movement, collisions and cadence in integrated execution;
+differences must be traced to shared mechanisms before applying a fix,
+preserving original behavior.
 
 Fixes address shared mechanisms. Results enter the per-game/edition/platform
 matrix; a successful third title expands observed coverage without

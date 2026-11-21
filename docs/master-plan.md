@@ -100,9 +100,14 @@ Candidatos para ampliar a bancada, a escolher quando houver a ISO:
 | Título | Mecanismo/caso de referência |
 |---|---|
 | Jak and Daxter | [VIF ao coletar orbs](https://github.com/PCSX2/pcsx2/issues/4759) |
-| Metal Gear Solid 3 | [Channel/texture shuffle](https://github.com/PCSX2/pcsx2/discussions/4109) |
-| Gran Turismo 4 | [Sombras/luzes no teste B-2](https://github.com/PCSX2/pcsx2/issues/13921) |
+| Metal Gear Solid 3 | [Channel shuffle](https://github.com/PCSX2/pcsx2/discussions/4109) |
+| Gran Turismo 4 PAL — SCES_517.19 | [Sombras/luzes no teste B-2](https://github.com/PCSX2/pcsx2/issues/13921) |
 | Shadow of the Colossus | [Arredondamento e deriva](https://github.com/PCSX2/pcsx2/issues/11528); o relato inclui comparação com hardware indicando comportamento original |
+
+Física, IA e animações pertencem à lógica recompilada de cada jogo. A
+validação observa movimento, colisões e cadência na execução integrada;
+divergências devem ser localizadas nos mecanismos compartilhados antes de
+qualquer correção, preservando o comportamento original.
 
 Correções atuam nos mecanismos compartilhados. O resultado entra na matriz
 por jogo/edição/plataforma; um terceiro título aprovado amplia a cobertura

@@ -4,11 +4,14 @@
 
 [Português (Brasil)](README.md) · **English**
 
-PS2 Reloaded is a **native Rust integration with general improvements on
-the PS2 Web Recomp runtime**, initially targeting GoW I/II on Mac.
-The goal is to handle PS2 games generally through the same pipeline. GoW I/II
-are the first validation cases; completion includes a previously untested
-third title, from ISO through gameplay, save/load and build reuse.
+PS2 Reloaded is a **static recompilation platform for PS2 games**,
+orchestrated in Rust on top of the PS2 Web Recomp runtime. A valid PS2 ISO
+receives an automatic profile, with builds, cache and saves separated by identity.
+
+GoW I/II are the first reference games. The flow accepts titles without manual
+registration; compatibility is recorded per game, edition and platform.
+The final gate includes a previously untested third title, from ISO through
+gameplay, save/load and build reuse.
 
 We reuse most of the required technical foundation: EE/VU recompilers, PS2
 runtime, GS, IOP, SPU2, IPU and native host from **PS2 Web Recomp, by Samir
