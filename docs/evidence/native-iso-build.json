@@ -1,7 +1,7 @@
 {
   "format": 1,
   "date": "2026-11-21",
-  "scope": "C74: direct native ISO flow, original-GS Vulkan window creation order and retained Mac behavior. Actual own Mac program and legacy-import GoW regressions; complete Linux window execution remains a separate CI qualification. No milestone closure.",
+  "scope": "C75: direct native ISO flow, original-GS Vulkan window creation order, canonical host completion and retained Mac behavior. Actual own Mac program and legacy-import GoW regressions; complete Linux window execution remains a separate CI qualification. No milestone closure.",
   "status": {
     "direct_ISO_builder_implemented": true,
     "Mac_ARM64_own_direct_ISO": "PASS",
@@ -14,7 +14,7 @@
     "M7_complete": false
   },
   "implementation": {
-    "parent_commit": "8faca52ffc514dfdaa3e9b21b1d93306c0e592f0",
+    "parent_commit": "4167059579afa0321db9215237414a878085a411",
     "source_sha256": {
       ".github/workflows/ci.yml": "477cf6f6615095c70a3a47e530bb041642261140f057cf55b43fe0b4cca3e269",
       "crates/launcher/src/main.rs": "3d5d47b561c3d04f1f12241bbc72d9113b6556039192c44d44e05fc1fe5c4b11",
@@ -29,12 +29,13 @@
       "crates/runtime-bridge/src/linux_libraries.rs": "088b19c18b334390251828ea0cb4a950587837fb2ff75ca4521d471b9f24e5b2",
       "crates/runtime-bridge/src/native_tools.rs": "d83d24bb7b812a0ba5c6c498c7bb731e5c3d4b3494900f7b28afca103e304012",
       "crates/runtime-bridge/src/spu2.rs": "072b3b1cd485c86953699d6665e2fa680a63fdb9800220da1bb53f5ba58bcc51",
-      "native/gs_wgpu/runtime/RuntimeBridge.cpp": "8e5d14f1881defb1866a921a3020c993f250f22800e5fd9f12110f7736f986f7",
-      "native/gs_wgpu/runtime/main.cpp": "f23a8afed5ac73aea81bbb5e7bd237a387c8fc4dc89f63803757f806846c79ae",
-      "patches/ps2-web-recomp-gs-hardware.toml": "f5c2b697650aebd9cc2c0550198899508ea1a264bb34b6c56a75fa2f19734393",
+      "native/gs_wgpu/runtime/RuntimeBridge.cpp": "70e209e3ddbb74dc797c2f3668edd8e5176af2833729c9059dc72496d7fea8ca",
+      "native/gs_wgpu/runtime/RuntimeBridge.h": "214e4c2d1c6e7f5219ea372eb82b0a9e4d26e07ef6597d40991a38f4d191b367",
+      "native/gs_wgpu/runtime/main.cpp": "f440d4cf7d22c2a696bb98e4ac308c8ff75c1aca96a588dc0d94834352579512",
+      "patches/ps2-web-recomp-gs-hardware.toml": "815e309c29112e5bdf6147b8b0612f1a85be3509f8108aebb645ca96f788ef1e",
       "scripts/bootstrap.sh": "cd6a18ddd2a4a8674f11f19260630cd51c4f2f19b283f42d0b6d323418f1978d",
       "scripts/fetch_upstreams.py": "758b8e4dab3e2d252b5e96213430ca590b29d08ea1f85e7b1374119065579fba",
-      "scripts/gs_iso_smoke.py": "bfc816033db27e42ef5c49b9e89677a996f23dc492835e040ef51f6ef32437f3",
+      "scripts/gs_iso_smoke.py": "2100c25034c3f2ba97dfba086f5aa6e40e131e6b173c9f211a72e91c25de572f",
       "scripts/virtual_display.py": "c4da4590279b46c5b17cb753c8eab9821cd135c871ab2efe029b17bfa3d8584a",
       "tests/native_gs_iso_fixture.py": "b92346f715a44a6251154ddb527cfc6010eeddbbc4c1d5ff048cd8451871b05f",
       "tests/test_cli.py": "cfbc17b295b7fde04647c063ebf635f894ad048c13e735f1e01e5c306118f343",
@@ -59,6 +60,12 @@
       "headless": "Existing headless creation remains surfaceless. Later window attachment is refused before changing the active runtime.",
       "source_recipe": "Original before hashes preserved; prepared host/main.cpp and host/window.cpp have newly verified after hashes. Runtime bridge binds the descriptor before get/init.",
       "Metal_wgpu": "Original branch ordering retained. No game/AOT header, GPU algorithm, mixer, clock or snapshot-format change."
+    },
+    "canonical_completion": {
+      "reporter": "Shared report_exit accepts the actual result and reads the actual VU counter only after the runtime has been closed. It neither initializes nor shuts down GS.",
+      "paths": "Headless/nonthreaded window return to the wrapper; threaded window emits before its existing fflush/_Exit, after emulation/render joins, GS owner teardown and SDL_Quit. Exactly one reporter per normal path.",
+      "verifier": "Existing strict unique EXPLICIT_STOP requirement unchanged. VU counter is a separate diagnostic; window smoke additionally checks real frame8 and counter0.",
+      "limits": "Does not claim a return from threaded window to wrapper or orderly shutdown of detached auxiliary threads."
     }
   },
   "Mac_own_program": {
@@ -113,7 +120,7 @@
     "AOT_headers_unchanged_per_game": 13,
     "protected_inputs_preserved": 502,
     "raw_state_WAV_files_created": 0,
-    "new_retained_study_bytes_before_result": 101297537,
+    "new_retained_study_bytes_before_result": 101297540,
     "physical_AV_window_FPS_campaign_acceptance": false
   },
   "normal_checks": {
@@ -123,24 +130,24 @@
   },
   "receipts": [
     {
-      "private_file": ".work/m7-linux-host/2026-11-21/C74-ISO-Mac-01/result.json",
-      "sha256": "ef13bce0b67c841876a9bd5a0d132e3460b7998f710e9849f051276f4045765a",
+      "private_file": ".work/m7-linux-host/2026-11-21/C75-ISO-Mac-01/result.json",
+      "sha256": "485bbd6caaf5786aa25aa86f36d1839c814fe4d7b19a6fb3ce173bd21f269aaf",
       "bytes": 3723
     },
     {
-      "private_file": ".work/m7-linux-host/2026-11-21/C74-Mac-import-build-01/result.json",
-      "sha256": "1abecc699240dc1c2f32e480bd5c17872be8ab7ab35e425651c9aeae0ee60118",
+      "private_file": ".work/m7-linux-host/2026-11-21/C75-Mac-import-build-01/result.json",
+      "sha256": "5f91bb0e4b0b8380aa20fba1647cbbaece7f40b96a68fd0dfc50ad679552fffc",
       "bytes": 82826
     },
     {
-      "private_file": ".work/m7-linux-host/2026-11-21/C74-Mac-import-replay-01/result.json",
-      "sha256": "47e134ab4819acc9e93ece05666f6ce4fa2c259a7eaf9dbc7b1d1906ad4eb1e8",
+      "private_file": ".work/m7-linux-host/2026-11-21/C75-Mac-import-replay-01/result.json",
+      "sha256": "33a1f42a75714853487880dc38473db06e8027a7d796eb4010ec25edccf10d7c",
       "bytes": 19629
     },
     {
-      "private_file": ".work/m7-linux-host/2026-11-21/C74-checks-01/result.json",
-      "sha256": "d6069f7ecc2e89c1bbb487c48012e0f5f931e365e7aa07eb18dbf357084c4cca",
-      "bytes": 997
+      "private_file": ".work/m7-linux-host/2026-11-21/C75-checks-01/result.json",
+      "sha256": "fe52ca611f16a43713684936b44ee580684b6c628ae19e402ed84ad53570784d",
+      "bytes": 995
     },
     {
       "private_file": ".work/m7-linux-host/2026-11-21/C73-ci-01/result.json",
@@ -156,6 +163,16 @@
       "private_file": ".work/m7-linux-host/2026-11-21/C73-Vulkan-X11-crash-review.json",
       "sha256": "c92c0d7fdd066e671b188e888c72cc5571793818e47ea03e7130ceca09c91d09",
       "bytes": 14263
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C74-ci-01/result.json",
+      "sha256": "19bfd5863b333e3e4091599394c91d214b15d898e5d80a4c1b2714bddc995020",
+      "bytes": 9779
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C74-window-completion-review.json",
+      "sha256": "7385fd38085b5c105dbda2aa9a1534b0b7fff767582f839c16c6bec98b8475cb",
+      "bytes": 10040
     }
   ],
   "preserved_failed_control": {
@@ -180,6 +197,11 @@
       "commit": "8faca52ffc514dfdaa3e9b21b1d93306c0e592f0",
       "run": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44887872529",
       "result": "FAIL: actual virtual X11 runner SIGSEGV after headless flow and172GSchecks. Direct Xvfb ownership cleaned up. Source proves surfaceless->WSI creation-contract mismatch; exact historical signal location not isolated without a stack."
+    },
+    {
+      "commit": "4167059579afa0321db9215237414a878085a411",
+      "run": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44890798816",
+      "result": "FAIL at the unchanged strict completion verifier. Actual X11/native GS attachment,8frames/18qwords/1primitive,host_errors0,frame-limit stop and owner teardown were logged. Existing threaded window _Exit bypassed wrapper EXPLICIT_STOP; VU counter was also absent as a separate diagnostic. Warm case was not reached; no complete Linux qualification."
     }
   ]
 }

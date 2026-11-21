@@ -294,6 +294,7 @@ def main():
                 # The pinned SDL host retains this generic WebGPU label even
                 # when attach_window is supplied by the native GS bridge.
                 for expected in ('[window] presenting through WebGPU',
+                                 '[ee] stopped after 8 frames,', '[aot] vu1_interpreted_calls=0',
                                  'backend=GS/vulkan', '[host-lifecycle] GS and surface destroyed on owner',
                                  'EXPLICIT_STOP: AOT GS/vulkan returned result=0'):
                     if expected not in window_log:

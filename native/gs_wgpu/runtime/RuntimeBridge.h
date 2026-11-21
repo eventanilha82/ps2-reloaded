@@ -13,6 +13,8 @@ struct Registers {
 };
 void init();
 void shutdown();
+// Report the real result/counter after owner shutdown, before return or _Exit.
+void report_exit(int result);
 void release_owner();
 void claim_owner();
 // Transport the existing SDL/PS2 window descriptor; GS owns the native surface.

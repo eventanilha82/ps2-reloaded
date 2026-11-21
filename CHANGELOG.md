@@ -8,7 +8,8 @@
   host/GS compartilhado, sem build normal intermediário. Origem direta v2,
   bibliotecas/recursos verificados e bootstrap Linux com toolchains separadas.
   Vulkan recebe a janela antes de selecionar extensões/fila de apresentação,
-  incluindo a abertura com aquecimento.
+  incluindo a abertura com aquecimento. O encerramento registra o resultado
+  real após fechar o GS, no retorno ao wrapper ou antes do `_Exit` da janela.
   Fluxo próprio Mac e regressão dos GoWs conferidos; CI Linux ampliada,
   jogos Linux e experiência interativa permanecem em qualificação.
 

@@ -425,6 +425,12 @@ O device original seleciona extensões WSI, swapchain e fila de apresentação
 com essa `WindowInfo`; o aquecimento segue a mesma ordem. Um device já criado
 headless recusa attachment posterior antes de alterar seu estado.
 
+O encerramento publica o mesmo resultado e contador VU reais depois de
+fechar o GS na thread proprietária. O caminho headless retorna ao wrapper;
+o host de janela publica antes do `std::_Exit` já existente, após aguardar
+suas threads de emulação/render e fechar o SDL. O verifier exige o marcador
+canônico de encerramento; o contador VU é um diagnóstico separado.
+
 A ponte transporta `WindowTarget` inteiro: NSView no Metal, display/XID no
 X11 e display/surface no Wayland. Mantém os eventos, filas, clocks e política
 de superfície existentes. Não corrige por si só o áudio após minimizar.

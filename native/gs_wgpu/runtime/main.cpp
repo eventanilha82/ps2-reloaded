@@ -14,8 +14,7 @@ int main(int argc, char** argv) {
 #endif
         const int result = ps2_reloaded_aot_main(argc, argv);
         ps2::gs::native_backend::shutdown();
-        std::fprintf(stderr, "[aot] vu1_interpreted_calls=%llu\n", (unsigned long long)ps2::vu1_interpreted_calls());
-        std::fprintf(stderr, "EXPLICIT_STOP: AOT GS/%s returned result=%d\n", ps2::gs::native_backend::backend_name(), result);
+        ps2::gs::native_backend::report_exit(result);
         return result;
     } catch (const std::exception& error) {
         std::fprintf(stderr, "EXPLICIT_STOP: AOT GS/%s exception at frame=%llu: %s\n",

@@ -421,6 +421,12 @@ The original device selects WSI extensions, swapchain and presentation queues
 using that `WindowInfo`; warm startup follows the same order. An already
 headless device refuses later attachment before changing its state.
 
+Completion reports the same real result and VU counter after owner-thread
+GS shutdown. The headless path returns to its wrapper; the window host
+reports before its existing `std::_Exit`, after joining its emulation/render
+threads and closing SDL. The verifier requires the canonical completion
+marker; the VU counter is a separate diagnostic.
+
 The bridge forwards the full `WindowTarget`: NSView on Metal, display/XID on
 X11 and display/surface on Wayland. Existing events, queues, clocks and surface
 policy are retained. This does not itself fix audio after minimizing.

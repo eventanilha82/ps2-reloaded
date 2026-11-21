@@ -196,6 +196,11 @@ void shutdown() {
     wait(); stats(); runtime.reset(); gpu_timing.store(false, std::memory_order_relaxed);
     std::fputs("[host-lifecycle] GS and surface destroyed on owner\n", stderr);
 }
+void report_exit(int result) {
+    if (runtime) throw std::logic_error("GS completion reported before owner shutdown");
+    std::fprintf(stderr, "[aot] vu1_interpreted_calls=%llu\n", (unsigned long long)ps2::vu1_interpreted_calls());
+    std::fprintf(stderr, "EXPLICIT_STOP: AOT GS/%s returned result=%d\n", backend_name(), result);
+}
 bool attach_window(int kind, void* display, std::uint64_t window, void* layer, std::uint32_t width, std::uint32_t height) {
 #if defined(PS2_RELOADED_GS_VULKAN)
     // Vulkan's instance/device/queue selection requires the real window at

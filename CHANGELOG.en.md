@@ -8,7 +8,8 @@
   shared host/GS without an intermediate ordinary build. Direct origin v2,
   verified libraries/resources and Linux bootstrap with separate toolchains.
   Vulkan receives its window before selecting presentation extensions/queues,
-  including warm startup.
+  including warm startup. Completion reports the actual result after GS
+  shutdown, on wrapper return or before the window host's `_Exit`.
   Own Mac flow and GoW regressions checked; expanded Linux CI, Linux games
   and interactive experience remain under qualification.
 

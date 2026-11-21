@@ -957,7 +957,7 @@ class Ring {
 [[files]]
 path = "host/window.cpp"
 before_sha256 = "c7791813022272506d734ba0bbdbc67678b88d2a928ba3fb5aeb5872520160d4"
-after_sha256 = "d86669b752e6bf4e992d61439dbecfc494fb5491c4cc63fda31b1f03f3d71a59"
+after_sha256 = "6569046a77d55f511bc8777dfc37863e1b2fd08b286d733c049f3c43b355c187"
 [[files.edits]]
 before = '''
 #include "window.hpp"
@@ -1201,6 +1201,17 @@ after = '''
         ps2::init_graphics();
         g_gpu_present = attach_gpu();
 #endif
+'''
+
+[[files.edits]]
+before = '''
+    std::fflush(nullptr);
+    std::_Exit(result);
+'''
+after = '''
+    ps2::gs::native_backend::report_exit(result);
+    std::fflush(nullptr);
+    std::_Exit(result);
 '''
 
 [[files]]
