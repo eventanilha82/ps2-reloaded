@@ -107,12 +107,18 @@ void scenario(gswgpu::AotSession& session, bool transfer_only) {
     auto legacy = saved;
     legacy[8] = 4;
     legacy.erase(legacy.begin() + at, legacy.begin() + at + 16); hash(legacy);
+#ifdef PS2_RELOADED_GS_D3D12
+    // This backend starts at GS5; no D3D12 GS4 format was ever written.
+    rejected("frame_history_D3D12_GS4_stays_rejected", [&] { session.load(legacy); });
+    require(session.save() == saved, "frame_history_GS4_rejection_preserves_whole_session");
+#else
     session.load(legacy);
     const auto upgraded = session.save();
     require(upgraded.at(8) == 5, "frame_history_legacy_GS4_loads_and_rewrites_GS5");
     const auto bytes = word(saved, 256);
     require(std::equal(saved.begin() + 260, saved.begin() + 260 + bytes, upgraded.begin() + 260),
         "frame_history_legacy_read_preserves_original_frontend_bytes");
+#endif
 }
 void checks(gswgpu::AotSession& session) {
     scenario(session, false);
