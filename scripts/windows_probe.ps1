@@ -330,7 +330,7 @@ try {
     # Retain bounded diagnostics when the Rust adapter points at its build log.
     $dependencyRoot = Join-Path $repo '.work/gs-wgpu/windows-deps'
     if (Test-Path -LiteralPath $dependencyRoot) {
-        Get-ChildItem -LiteralPath $dependencyRoot -Filter '*.log' -File -Recurse | ForEach-Object {
+        Get-ChildItem -LiteralPath $dependencyRoot -File -Recurse | Where-Object { $_.Name -in @('build.log', 'extract.log') } | ForEach-Object {
             Write-Host $_.FullName; Get-Content -LiteralPath $_.FullName -Tail 45 | Write-Host
         }
     }

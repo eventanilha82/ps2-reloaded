@@ -501,10 +501,14 @@ pub(crate) fn verify_pinned_tree(
     expected: &str,
     cancel: &AtomicBool,
 ) -> Result<()> {
+    let actual = fingerprint(root, files, bytes, cancel)?;
     ensure!(
-        fingerprint(root, files, bytes, cancel)?.sha256 == expected,
-        "Native source tree differs from its exact pin: {}",
-        root.display()
+        actual.files == files && actual.bytes == bytes && actual.sha256 == expected,
+        "Native source tree differs from its exact pin: {} (expected {files} files/{bytes} bytes/{expected}; found {} files/{} bytes/{})",
+        root.display(),
+        actual.files,
+        actual.bytes,
+        actual.sha256
     );
     Ok(())
 }
