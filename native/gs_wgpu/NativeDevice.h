@@ -16,4 +16,11 @@ namespace native_device = vulkan;
 inline constexpr RenderAPI native_api = RenderAPI::Vulkan;
 inline constexpr GSRendererType native_renderer = GSRendererType::VK;
 }
+#elif defined(PS2_RELOADED_GS_D3D12)
+#include "D3D12Device.h"
+namespace gswgpu {
+namespace native_device = direct3d12;
+inline constexpr RenderAPI native_api = RenderAPI::D3D12;
+inline constexpr GSRendererType native_renderer = GSRendererType::DX12;
+}
 #endif

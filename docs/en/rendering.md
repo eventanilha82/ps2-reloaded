@@ -119,11 +119,19 @@ when `NLOOP` is zero.
 
 Typed little-endian records and level-1 Zstd frames have explicit limits:
 256 targets, 512 MiB raw pixels, 65,536 dirty regions and 65,536 transfers.
-The native Metal/Vulkan envelope allows up to 576 MiB; native Freeze payload remains
+The native Metal/Vulkan/D3D12 envelope allows up to 576 MiB; native Freeze payload remains
 limited to 16 MiB. Geometry, formats, cursors, lengths, compression and GIF
 binding are checked before `Defrost`. Later GPU allocation failure has no
 transactional rollback guarantee. Readbacks/waits occur at state boundaries,
 without a new wait in normal frames.
+
+On D3D12, the bridge copies the native target's R32 and R8 subresources.
+The original capability selects `R32G8X24_TYPELESS` or `D32_FLOAT_S8X24_UINT`.
+`GetCopyableFootprints` supplies offsets and strides;
+row padding stays in staging, while the codec receives only original f32/u8
+bits. The device retains transitions, submission and binding invalidation.
+Additional waits stay at snapshot boundaries. The `PS2D1201` envelope accepts
+only format 5 and rejects another backend's state before restore.
 
 GS/Metal format 5 retains this transport and reads 1/2/3/4 with their missing
 data. GS/wgpu stays on format 2. The machine envelope uses v16/v17 according

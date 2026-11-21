@@ -91,7 +91,7 @@ pub fn recipe() -> Result<Recipe> {
     }
     Ok(result)
 }
-fn cmake_path(path: &Path) -> Result<String> {
+pub(crate) fn cmake_path(path: &Path) -> Result<String> {
     Ok(paths::simplify_extended_length(path)
         .to_str()
         .context("CMake path must be Unicode")?
@@ -109,8 +109,8 @@ fn file_input(path: &Path) -> Result<FileInput> {
         path,
     })
 }
-#[derive(Debug, Deserialize, Serialize)]
-struct Toolchain {
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub(crate) struct Toolchain {
     tools: BTreeMap<String, FileInput>,
     sdk_files: BTreeMap<String, FileInput>,
     environment: BTreeMap<String, String>,
@@ -135,7 +135,7 @@ fn find_tool(ctx: &ContextPaths, name: &str) -> Result<Option<FileInput>> {
 fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
     let mut tools = BTreeMap::new();
     for name in [
-        "cmake", "ninja", "clang-cl", "link", "lib", "rc", "mt", "tar",
+        "cmake", "ninja", "clang-cl", "link", "lib", "rc", "mt", "tar", "ml64",
     ] {
         tools.insert(
             name.into(),
@@ -334,6 +334,8 @@ pub struct Build {
     pub c_runtime_checked_units: usize,
     pub api_checks: u64,
     pub probe_arch: &'static str,
+    #[serde(skip)]
+    pub(crate) toolchain: Toolchain,
 }
 fn checked_run(
     ctx: &ContextPaths,
@@ -403,7 +405,7 @@ fn configure_args(
     args.push(format!("-DCMAKE_INSTALL_PREFIX={}", cmake_path(prefix)?));
     Ok(args)
 }
-fn crt_units(build: &Path) -> Result<usize> {
+pub(crate) fn crt_units(build: &Path) -> Result<usize> {
     #[derive(Deserialize)]
     struct Unit {
         file: String,
@@ -476,7 +478,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     let tc = toolchain(ctx)?;
     let jpeg_simd_enabled = tc.tools.contains_key("nasm");
     let project = ctx.project.join("native/gs_wgpu/dependencies/windows");
-    let probe_files = ["CMakeLists.txt", "probe.cpp"]
+    let probe_files = ["CMakeLists.txt", "packages.cmake", "probe.cpp"]
         .into_iter()
         .map(|n| Ok((n.to_owned(), sha256(&project.join(n))?)))
         .collect::<Result<BTreeMap<_, _>>>()?;
@@ -487,6 +489,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         builder_sha256: identify::hex(&identify::sha256(include_bytes!("gs_windows.rs"))),
         probe_files,
     };
+    let component_toolchain = inputs.toolchain.clone();
     let identity = identify::hex(&identify::sha256(&serde_json::to_vec(&inputs)?));
     let base = gs_source::cache_base(ctx)?.join("windows-deps");
     gs_source::private_directory(&base)?;
@@ -712,5 +715,29 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         c_runtime_checked_units: units,
         api_checks,
         probe_arch,
+        toolchain: component_toolchain,
     })
+}
+
+pub(crate) fn component_args(
+    build: &Build,
+    source: &Path,
+    directory: &Path,
+) -> Result<Vec<String>> {
+    let mut args = configure_args(source, directory, &build.prefix, &build.toolchain)?;
+    args.push(format!(
+        "-DCMAKE_ASM_MASM_COMPILER={}",
+        cmake_path(&build.toolchain.tools["ml64"].path)?
+    ));
+    args.push(format!(
+        "-DPS2_GS_PRIVATE_PREFIX={}",
+        cmake_path(&build.prefix)?
+    ));
+    Ok(args)
+}
+pub(crate) fn cmake_program(build: &Build) -> Result<&str> {
+    build.toolchain.tools["cmake"]
+        .path
+        .to_str()
+        .context("Invalid installed CMake path")
 }

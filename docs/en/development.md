@@ -605,8 +605,26 @@ runs, cache preservation and same-size corruption refusal before tools start.
 This gate prepares dependencies; it does not build or initialize the GS/D3D12
 frontend.
 
-These checks start no GS or guest CPU and open no window/audio. The CLI `.exe`
-is the orchestrator; the GS/D3D12 builder and game executable remain pending.
-The full Rust unit suite also needs separate Windows qualification. This
-workflow will receive original-component and AOT-host checks as they are
-integrated; it does not yet produce a Windows game package.
+The graphics component can be prepared separately in the same prompt:
+
+```text
+prepare_gs_windows.exe --component . path/pcsx2-source.tar.gz path/archives
+```
+
+Rust reuses the verified prefix and selects the original Windows GS units,
+WIL, D3D12MemAlloc and `FastJmp.asm` with installed MASM. The receipt binds
+eleven original HLSL resources, objects/exports, AMD64 architecture and the
+`/MD` C runtime. No guest CPU participates in this component.
+
+CI additionally requires the original device on explicitly identified WARP:
+literal GIF/draw/FIFO, physical depth/stencil planes, alignment, destination
+alpha and 1×/4× states resumed in fresh processes. Warm builds preserve static
+archives. Host VRAM uses four aliases of the same 4 MiB mapping; an own
+executable checks every byte, handle/reservation release and rollback after
+failure at each map position. These tests do not qualify games, physical GPU,
+audio or FPS on Windows.
+
+The source/dependency preparation checks start no GS or guest CPU. The CLI `.exe`
+is the orchestrator; the original GS/D3D12 component has its own native gate.
+The full AOT game host, game executable and Rust unit suite still need Windows
+qualification. The workflow does not yet produce a Windows game package.

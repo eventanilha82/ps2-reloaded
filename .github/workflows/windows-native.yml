@@ -7,12 +7,13 @@ on:
     paths:
       - .github/workflows/windows-native.yml
       - scripts/windows_probe.ps1
+      - scripts/windows_gs_component.ps1
       - tests/windows_device.cpp
       - tests/test_cli.py
       - tests/synthetic.py
       - scripts/disc_bridge.py
       - native/gs_wgpu/source.json
-      - native/gs_wgpu/dependencies/windows/**
+      - native/gs_wgpu/**
       - patches/**
       - third_party/pins.toml
       - crates/**

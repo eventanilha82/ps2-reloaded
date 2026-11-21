@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Original private static exports, shared by the dependency probe and GS.
+set(ZLIB_USE_STATIC_LIBS ON)
+set(ZLIB_LIBRARY "${PS2_GS_PRIVATE_PREFIX}/lib/zs.lib" CACHE FILEPATH "" FORCE)
+set(ZLIB_INCLUDE_DIR "${PS2_GS_PRIVATE_PREFIX}/include" CACHE PATH "" FORCE)
+find_package(ZLIB MODULE REQUIRED)
+find_package(PNG CONFIG REQUIRED PATHS "${PS2_GS_PRIVATE_PREFIX}" NO_DEFAULT_PATH)
+set(FREETYPE_LIBRARY_RELEASE "${PS2_GS_PRIVATE_PREFIX}/lib/freetype.lib" CACHE FILEPATH "" FORCE)
+set(FREETYPE_INCLUDE_DIR_ft2build "${PS2_GS_PRIVATE_PREFIX}/include/freetype2" CACHE PATH "" FORCE)
+set(FREETYPE_INCLUDE_DIR_freetype2 "${PS2_GS_PRIVATE_PREFIX}/include/freetype2" CACHE PATH "" FORCE)
+find_package(Freetype MODULE REQUIRED)
+find_package(libjpeg-turbo CONFIG REQUIRED PATHS "${PS2_GS_PRIVATE_PREFIX}" NO_DEFAULT_PATH)
+find_package(zstd CONFIG REQUIRED PATHS "${PS2_GS_PRIVATE_PREFIX}" NO_DEFAULT_PATH)
+find_package(WebP CONFIG REQUIRED PATHS "${PS2_GS_PRIVATE_PREFIX}" NO_DEFAULT_PATH)
+find_package(directx-headers CONFIG REQUIRED PATHS "${PS2_GS_PRIVATE_PREFIX}" NO_DEFAULT_PATH)
+set(ps2_gs_windows_dependencies ZLIB::ZLIB PNG::png_static Freetype::Freetype libjpeg-turbo::jpeg-static
+    zstd::libzstd_static WebP::webp WebP::sharpyuv Microsoft::DirectX-Headers Microsoft::DirectX-Guids)
+
+set(ps2_gs_windows_imports "")
+foreach(dependency IN LISTS ps2_gs_windows_dependencies)
+    if(NOT TARGET ${dependency})
+        message(FATAL_ERROR "Missing original static export: ${dependency}")
+    endif()
+    string(APPEND ps2_gs_windows_imports "$<TARGET_FILE:${dependency}>\n")
+endforeach()

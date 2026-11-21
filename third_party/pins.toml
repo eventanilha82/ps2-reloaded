@@ -469,3 +469,19 @@ notices = ["LICENSE"]
 cmake_subdir = ""
 cmake_args = ["DXHEADERS_BUILD_TEST=OFF", "DXHEADERS_BUILD_GOOGLE_TEST=OFF", "DXHEADERS_INSTALL=ON"]
 exclude = []
+
+[gs_direct3d12]
+source_commit = "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
+
+[gs_direct3d12.files]
+"shaders/common/ffx_a.h" = "a77e8b8cb03eefc7259cce808fb0c7ed37a97c9d2424a7e6c263bae96871ea68"
+"shaders/common/ffx_cas.h" = "58e3eec49d30207287c9a6d692111bf5395f11a181bb40da5a81514f8c4c5a84"
+"shaders/common/fxaa.fx" = "c769d784c3cd47760ed7bf85b867cda545237d4d52feac7290a059d3ff5848fb"
+"shaders/dx11/cas.hlsl" = "74cfcdc60c5f7d5fdeccbd4650911a377b5532ac60633aa265969dbf961c2a63"
+"shaders/dx11/convert.fx" = "dce5359c78027b87a7de800ea619d734eac613bd31486de412d336c988eb652f"
+"shaders/dx11/imgui.fx" = "549ec23dea1cc5e036013ced7099c038c880fcdc2aac8e36c53a9a61fe7d58c6"
+"shaders/dx11/interlace.fx" = "36eee253a1428098ca12f0ac5f90aa257a763eda2747c80df8c95c83645b2ada"
+"shaders/dx11/merge.fx" = "c749cd9513bd345b9f12ff46eac0ffbf4e54c0b0884921df97ca8297396e3fea"
+"shaders/dx11/present.fx" = "e740b08eb0f7bd074a0a7e6033f5ab9292fb601157e64aacbd9fec6174020d42"
+"shaders/dx11/shadeboost.fx" = "432c5a34e7b14e294211bf209d0cf242f4f13f51876b84a8b0a3a80b98d05fd6"
+"shaders/dx11/tfx.fx" = "1f051dfa009cf9728af7b879f8dd802f132690a52f183d04ca664a81f8b8ab8f"

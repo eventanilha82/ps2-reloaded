@@ -353,6 +353,9 @@ $dependencyReport = [ordered]@{
     origin_SHA256 = (Get-FileHash -LiteralPath $dependencyOriginPath -Algorithm SHA256).Hash.ToLowerInvariant()
     toolchain = $dependencyOrigin.inputs.toolchain; GS_or_guest_CPU_started = $false
 }
+. (Join-Path $PSScriptRoot 'windows_gs_component.ps1')
+$gsComponentReport = Test-WindowsGSComponent -Repo $repo -Work $work -Preparer $dependencyPreparer `
+    -GSArchive $gsArchive -DependencyArchives $dependencyArchives -VCVars $vcvars
 $readerRevision = (Invoke-ProbeStep -Name 'ISO-reader-commit' -Executable (Get-Command git.exe).Source -Arguments @(
     '-C', (Join-Path $repo 'third_party/ps2-web-recomp'), 'rev-parse', 'HEAD')).Trim()
 $cliReport = [ordered]@{
@@ -367,14 +370,14 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 5; passed = $true; HEAD = $head
-    scope = 'Native Windows x86_64 CLI, GS sources and static dependencies, owned build-process trees and explicit software D3D12 queue/fence; no original GS device or game.'
+    format = 6; passed = $true; HEAD = $head
+    scope = 'Native Windows x86_64 CLI and original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; no guest CPU, game or physical AV/FPS.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
-    CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; Windows_CLI_executable_built = $true
-    Windows_GS_builder_implemented = $false; game_executable_built = $false
+    CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; GS_component = $gsComponentReport; Windows_CLI_executable_built = $true
+    Windows_GS_component_builder_implemented = $true; Windows_game_builder_implemented = $false; game_executable_built = $false
     physical_GPU_AV_FPS_or_game_acceptance = $false; goal_complete = $false
 }
 $json = ConvertTo-Json -InputObject $report -Depth 12

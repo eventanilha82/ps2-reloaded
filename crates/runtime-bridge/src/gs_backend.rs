@@ -43,6 +43,9 @@ impl Backend {
         {
             return Ok(());
         }
+        if target_os == "windows" && target_arch == "x86_64" && self == Self::Direct3d12 {
+            return Ok(());
+        }
         self.require_builder(target_os, target_arch)
     }
 
@@ -103,6 +106,27 @@ mod tests {
         assert!(
             Backend::Vulkan
                 .require_component_builder("linux", "riscv64")
+                .is_err()
+        );
+
+        assert!(
+            Backend::Direct3d12
+                .require_component_builder("windows", "x86_64")
+                .is_ok()
+        );
+        assert!(
+            Backend::Direct3d12
+                .require_component_builder("windows", "aarch64")
+                .is_err()
+        );
+        assert!(
+            Backend::Direct3d12
+                .require_builder("windows", "x86_64")
+                .is_err()
+        );
+        assert!(
+            Backend::Direct3d12
+                .require_direct_builder("windows", "x86_64")
                 .is_err()
         );
         assert!(Backend::native_for("android").is_err());

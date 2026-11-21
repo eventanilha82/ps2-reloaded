@@ -63,6 +63,9 @@ set(gs_sources
   "${PS2_RELOADED_PCSX2_SOURCE}/common/FastJmp.cpp"
 )
 
+if(WIN32)
+    list(REMOVE_ITEM gs_sources "${PS2_RELOADED_PCSX2_SOURCE}/common/Linux/LnxHostSys.cpp")
+endif()
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
     list(APPEND gs_sources
         "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/SW/GSDrawScanlineCodeGenerator.arm64.cpp"
@@ -83,6 +86,12 @@ if(APPLE)
         "${PS2_RELOADED_PCSX2_SOURCE}/common/CocoaTools.mm"
         "${PS2_RELOADED_PCSX2_SOURCE}/common/Darwin/DarwinThreads.cpp"
         "${PS2_RELOADED_PCSX2_SOURCE}/common/Darwin/DarwinMisc.cpp")
+elseif(WIN32)
+    list(APPEND gs_sources
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/Windows/WinHostSys.cpp"
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/Windows/WinThreads.cpp"
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/Windows/WinMisc.cpp"
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/FastJmp.asm")
 else()
     list(APPEND gs_sources
         "${PS2_RELOADED_PCSX2_SOURCE}/common/Linux/LnxThreads.cpp"
@@ -93,4 +102,13 @@ if(PS2_RELOADED_GS_BACKEND STREQUAL "vulkan")
         list(APPEND gs_sources "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Vulkan/${unit}.cpp")
     endforeach()
     list(APPEND gs_sources "${PS2_RELOADED_PCSX2_SOURCE}/common/MD5Digest.cpp")
+endif()
+
+if(PS2_RELOADED_GS_BACKEND STREQUAL "direct3d12")
+    foreach(unit GSDevice12 GSTexture12 D3D12Builders D3D12DescriptorHeapManager D3D12ShaderCache D3D12StreamBuffer)
+        list(APPEND gs_sources "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/DX12/${unit}.cpp")
+    endforeach()
+    list(APPEND gs_sources
+        "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/DX11/D3D.cpp"
+        "${PS2_RELOADED_PCSX2_SOURCE}/common/MD5Digest.cpp")
 endif()

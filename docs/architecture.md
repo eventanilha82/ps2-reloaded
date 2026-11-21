@@ -131,7 +131,9 @@ aceita AOT importado ou gerado pelos tradutores existentes. `build-gs --iso`
 orquestra descoberta EE/VU, GS, registro e execução no macOS/Metal e
 Linux/Vulkan; origem direta e importação legada têm contratos distintos.
 A implementação Linux ainda exige qualificação própria por jogo, GPU e
-pacote. O builder Direct3D 12/Windows permanece pendente.
+pacote. O componente Direct3D 12/Windows reutiliza `GSDevice12`, seus shaders e
+as bibliotecas originais; seu gate nativo usa WARP com programas próprios.
+O builder de jogo Windows, janela/áudio e GPU física mantêm aceite separado.
 [Contrato do host](development.md#host-aot-nativo-compartilhado).
 O build Metal experimental usa três bibliotecas GPU originais fixadas do PCSX2
 instalado. Adoção exige aceite dos dois jogos, áudio e transições de janela.

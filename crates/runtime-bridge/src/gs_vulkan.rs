@@ -1,7 +1,6 @@
 //! Original Vulkan resources from the verified GS source, with no shader port.
 use crate::{ContextPaths, gs_source, sha256};
 use anyhow::{Result, ensure};
-use rea_launcher::{fsx, identify};
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::AtomicBool;
 use std::{
@@ -40,48 +39,7 @@ pub(crate) fn prepare(
         resources.source_commit == "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
         "Vulkan resources and GS source revisions differ"
     );
-    let identity = identify::hex(&identify::sha256(&serde_json::to_vec(&resources.files)?));
-    let parent = gs_source::cache_base(ctx)?.join("vulkan-resources");
-    gs_source::private_directory(&parent)?;
-    let output = parent.join(identity);
-    gs_source::private_directory(&output)?;
-    for (name, expected) in &resources.files {
-        ensure!(
-            name.starts_with("shaders/")
-                && Path::new(name)
-                    .components()
-                    .all(|c| matches!(c, Component::Normal(_))),
-            "Invalid Vulkan resource path"
-        );
-        let original = source.join("bin/resources").join(name);
-        let meta = fs::symlink_metadata(&original)?;
-        ensure!(
-            meta.is_file() && !meta.is_symlink() && sha256(&original)? == *expected,
-            "Vulkan resource differs from its pin: {name}"
-        );
-        let mut directory = output.clone();
-        for part in Path::new(name).parent().unwrap().components() {
-            directory.push(part);
-            gs_source::private_directory(&directory)?;
-        }
-        let target = output.join(name);
-        gs_source::private_mutable_file(&target)?;
-        if target.try_exists()? {
-            ensure!(
-                sha256(&target)? == *expected,
-                "Cached Vulkan resource changed: {name}"
-            );
-        } else {
-            fsx::put_in_place(&target, |temporary| {
-                fs::copy(&original, temporary).map(|_| ())
-            })?;
-        }
-        ensure!(
-            sha256(&original)? == *expected && sha256(&target)? == *expected,
-            "Vulkan resource changed during staging: {name}"
-        );
-    }
-    Ok((output, resources.files))
+    crate::gs_resources::stage(ctx, source, resources.files, "vulkan-resources")
 }
 
 #[derive(Deserialize)]

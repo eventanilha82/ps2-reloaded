@@ -122,11 +122,19 @@ ter metadados que `SetTag` não reconstitui quando `NLOOP` é zero.
 
 Registros tipados em little endian e frames Zstd de nível 1 têm limites
 explícitos: 256 targets, 512 MiB de pixels brutos, 65.536 regiões sujas e
-65.536 transferências. O envelope nativo Metal/Vulkan admite até 576 MiB; o payload do
+65.536 transferências. O envelope nativo Metal/Vulkan/D3D12 admite até 576 MiB; o payload do
 Freeze continua limitado a 16 MiB. Geometria, formatos, cursores, comprimentos,
 compressão e vínculo GIF são conferidos antes de `Defrost`. Falha de alocação
 GPU posterior não tem garantia de rollback transacional. Readbacks e esperas
 ocorrem na fronteira de estado, sem nova espera por frame normal.
+
+No D3D12, a ponte copia os subresources R32 e R8 do target nativo
+`R32G8X24_TYPELESS` ou `D32_FLOAT_S8X24_UINT`, conforme a capacidade original.
+`GetCopyableFootprints` fornece offsets e strides;
+linhas/padding ficam no staging, e o codec recebe somente f32 e u8 originais.
+O device mantém transições, submissão e invalidação de bindings. Esperas
+adicionais ficam nas fronteiras de snapshot. O envelope `PS2D1201` aceita
+somente formato 5 e recusa estados de outro backend antes do restore.
 
 GS/Metal formato 5 mantém esse transporte e lê 1/2/3/4 com seus dados ausentes.
 GS/wgpu continua no formato 2. O envelope da máquina usa v16/v17 conforme

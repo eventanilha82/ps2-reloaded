@@ -19,7 +19,11 @@
 #include <fstream>
 #include <stdexcept>
 #include <string_view>
+#ifdef _WIN32
+#include "common/RedtapeWindows.h"
+#else
 #include <sys/resource.h>
+#endif
 
 extern unsigned host_errors;
 void release_gs_host_memory();
@@ -172,7 +176,12 @@ int main(int argc, char** argv) {
 #ifdef __APPLE__
         ps2::host::AutoreleasePool pool;
 #endif
+#ifdef _WIN32
+        SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+        GSConfig.Adapter = "Microsoft Basic Render Driver";
+#else
         const rlimit no_core{0, 0}; setrlimit(RLIMIT_CORE, &no_core);
+#endif
         const bool alignment = argc == 3 && std::string_view(argv[2]) == "alignment";
         const bool destination_alpha = argc == 3 && std::string_view(argv[2]) == "destination-alpha";
         const bool isolated = alignment || destination_alpha;
@@ -187,7 +196,9 @@ int main(int argc, char** argv) {
         if (destination_alpha) {
             const auto result = destination_alpha_fixture::run();
             release_gs_host_memory();
-#ifdef PS2_RELOADED_GS_VULKAN
+#ifdef PS2_RELOADED_GS_D3D12
+            constexpr const char* backend = "direct3d12";
+#elif defined(PS2_RELOADED_GS_VULKAN)
             constexpr const char* backend = "vulkan";
 #else
             constexpr const char* backend = "metal";

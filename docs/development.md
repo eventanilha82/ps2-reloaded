@@ -611,8 +611,27 @@ execuções fria/aquecida, preservação do cache e recusa de corrupção do mes
 tamanho antes de iniciar ferramentas. Esse gate prepara dependências; não
 compila ou inicializa o frontend GS/D3D12.
 
-Esses checks não iniciam GS ou CPU convidada, nem abrem janela/áudio. O `.exe`
+O componente gráfico pode ser preparado separadamente no mesmo prompt:
+
+```text
+prepare_gs_windows.exe --component . caminho/pcsx2-source.tar.gz caminho/archives
+```
+
+Rust reutiliza o prefixo verificado e seleciona as unidades Windows do GS,
+WIL, D3D12MemAlloc e o `FastJmp.asm` original com MASM instalado. O receipt
+vincula os onze recursos HLSL originais, objetos/exports, arquitetura AMD64 e
+runtime C `/MD`. Nenhuma CPU convidada participa desse componente.
+
+A CI passa a exigir o device original sobre WARP explicitamente identificado:
+GIF/desenho/FIFO literais, planos físicos de profundidade/stencil, alinhamento,
+alfa de destino e estados 1×/4× retomados em processos novos. O build aquecido
+preserva os arquivos estáticos. A memória VRAM do host usa quatro aliases do
+mesmo mapeamento de 4 MiB; um executável próprio confere todos os bytes,
+fechamento de handles/reservas e rollback após falhas em cada posição de mapa.
+Esses testes não homologam jogos, GPU física, áudio ou FPS no Windows.
+
+Os checks de preparação de fontes/dependências não iniciam GS ou CPU convidada. O `.exe`
 da CLI é o orquestrador; o builder e o executável de jogo GS/D3D12 permanecem
 pendentes. A suíte unitária Rust completa também mantém qualificação própria
-no Windows. Este workflow receberá os testes do componente original e do host
-AOT à medida que forem integrados; ainda não produz um pacote de jogo Windows.
+no Windows. O host AOT completo e os jogos precisam de seus próprios testes;
+este workflow ainda não produz um pacote de jogo Windows.

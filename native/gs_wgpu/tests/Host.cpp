@@ -13,8 +13,12 @@
 #include "VMManager.h"
 #include "Memory.h"
 #include "imgui.h"
+#ifdef _WIN32
+#include "WindowsWrappedMemory.h"
+#else
 #include <sys/mman.h>
 #include <unistd.h>
+#endif
 #include <cstdlib>
 #include <cstdio>
 #include <atomic>
@@ -37,6 +41,12 @@ bool GSIsHardwareRenderer() { return GSConfig.Renderer != GSRendererType::SW; }
 std::string GetDefaultAdapter() { return {}; }
 bool GSreopen(bool,bool,GSRendererType,std::optional<const Pcsx2Config::GSOptions*>) { unsupported("GSreopen"); }
 
+#ifdef _WIN32
+void* GSAllocateWrappedMemory(size_t size,size_t repeat) { return gswgpu::host_memory::allocate(size,repeat); }
+void GSFreeWrappedMemory(void* base,size_t size,size_t repeat) {
+    if (!gswgpu::host_memory::release(base,size,repeat)) unsupported("unbalanced VRAM free");
+}
+#else
 // Same repeated-alias mapping contract as upstream GSAllocateWrappedMemory.
 // Only the host backing file changes: use the probe's owned tmp/ instead of a global /GS.mem name.
 static int vram_fd=-1;
@@ -61,6 +71,8 @@ void GSFreeWrappedMemory(void* ptr,size_t size,size_t repeat) {
     if(vram_fd<0) unsupported("unbalanced VRAM free");
     munmap(ptr,size*repeat);close(vram_fd);vram_fd=-1;
 }
+#endif
+
 namespace {
 std::unique_ptr<SharedMemoryMappingArea> gs_code;
 }

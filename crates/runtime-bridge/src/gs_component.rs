@@ -1,7 +1,7 @@
 //! Opt-in build of the pinned GS source and component checks, without a game.
 use crate::{
-    ContextPaths, gs_backend::Backend, gs_metal, gs_source, gs_vulkan, gs_wgpu, native_arch,
-    run_logged, sha256,
+    ContextPaths, gs_backend::Backend, gs_d3d12, gs_metal, gs_source, gs_vulkan, gs_wgpu,
+    gs_windows, native_arch, run_logged, sha256,
 };
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance};
@@ -80,34 +80,76 @@ pub fn build_for_backend(
     backend: Backend,
     cancel: &AtomicBool,
 ) -> Result<Build> {
+    component(ctx, archive, backend, None, cancel)
+}
+
+/// Original Windows GS with its verified source-built dependencies; no game.
+pub fn build_windows(
+    ctx: &ContextPaths,
+    archive: &Path,
+    dependency_archives: &Path,
+    cancel: &AtomicBool,
+) -> Result<Build> {
+    Backend::Direct3d12.require_component_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    let dependencies = gs_windows::prepare(ctx, dependency_archives, cancel)?;
+    let built = component(
+        ctx,
+        archive,
+        Backend::Direct3d12,
+        Some(&dependencies),
+        cancel,
+    )?;
+    let after = gs_windows::prepare(ctx, dependency_archives, cancel)?;
+    ensure!(
+        dependencies.identity == after.identity
+            && dependencies.prefix_tree_sha256 == after.prefix_tree_sha256,
+        "Windows dependencies changed during original GS build"
+    );
+    Ok(built)
+}
+fn component(
+    ctx: &ContextPaths,
+    archive: &Path,
+    backend: Backend,
+    windows: Option<&gs_windows::Build>,
+    cancel: &AtomicBool,
+) -> Result<Build> {
     backend.require_component_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    ensure!(
+        backend != Backend::Direct3d12 || windows.is_some(),
+        "Native Windows GS requires build_windows and explicit dependency archives"
+    );
     let shader_compiler = if backend == Backend::Vulkan {
         Some(gs_vulkan::compiler_source(ctx, cancel)?)
     } else {
         None
     };
     let prepared = gs_source::prepare(ctx, archive, cancel)?;
-    let (resources, metal_files, vulkan_files) = match backend {
+    let (resources, metal_files, vulkan_files, d3d12_files) = match backend {
         Backend::Metal => {
             let (path, files) = gs_metal::prepare(ctx)?;
-            (path, files, BTreeMap::new())
+            (path, files, BTreeMap::new(), BTreeMap::new())
         }
         Backend::Vulkan => {
             let (path, files) = gs_vulkan::prepare(ctx, &prepared.source)?;
-            (path, BTreeMap::new(), files)
+            (path, BTreeMap::new(), files, BTreeMap::new())
         }
         Backend::Wgpu => (
             gs_wgpu::prepare_resources(ctx, &prepared.source)?,
             BTreeMap::new(),
             BTreeMap::new(),
+            BTreeMap::new(),
         ),
-        Backend::Direct3d12 => unreachable!("Builder guard precedes resource selection"),
+        Backend::Direct3d12 => {
+            let (path, files) = gs_d3d12::prepare(ctx, &prepared.source)?;
+            (path, BTreeMap::new(), BTreeMap::new(), files)
+        }
     };
     let pins: Pins = toml::from_str(include_str!("../../../third_party/pins.toml"))?;
-    let packages = if backend == Backend::Vulkan {
-        &pins.linux_build_dependency
-    } else {
-        &pins.build_dependency
+    let packages: &[Package] = match backend {
+        Backend::Vulkan => &pins.linux_build_dependency,
+        Backend::Direct3d12 => &[],
+        _ => &pins.build_dependency,
     };
     let expected = if backend == Backend::Wgpu {
         pins.artifact
@@ -145,7 +187,7 @@ pub fn build_for_backend(
         "NativeDevice.h",
         "VulkanDevice.h",
         "VulkanDevice.cpp",
-        "tests/vulkan.cpp",
+        "tests/native_device.cpp",
         "tests/native_state.cpp",
         "tests/destination_alpha.inc",
         "MetalDevice.mm",
@@ -184,6 +226,18 @@ pub fn build_for_backend(
         "tests/ProbeContext.h",
     ] {
         inputs.insert(name.to_owned(), sha256(&component.join(name))?);
+    }
+    if backend == Backend::Direct3d12 {
+        for name in [
+            "D3D12Device.h",
+            "D3D12Device.cpp",
+            "WindowsWrappedMemory.h",
+            "WindowsWrappedMemory.cpp",
+            "tests/windows_wrapped_memory.cpp",
+            "dependencies/windows/packages.cmake",
+        ] {
+            inputs.insert(name.to_owned(), sha256(&component.join(name))?);
+        }
     }
     inputs.insert(
         "native/macos_autorelease.hpp".into(),
@@ -273,6 +327,16 @@ pub fn build_for_backend(
         &vulkan_files,
         &shader_compiler,
     ))?;
+    let identity = if let Some(dependencies) = windows {
+        serde_json::to_vec(&(
+            &identity,
+            &dependencies.identity,
+            &dependencies.prefix_tree_sha256,
+            &d3d12_files,
+        ))?
+    } else {
+        identity
+    }; // Preserve existing Metal/Vulkan cache identities.
     let input_revision = identify::hex(&identify::sha256(&serde_json::to_vec(&inputs)?));
     let revision = identify::hex(&identify::sha256(&identity));
     let parent = gs_source::cache_base(ctx)?.join("component");
@@ -288,35 +352,49 @@ pub fn build_for_backend(
     gs_source::private_mutable_file(&log)?;
     let build = directory.join("build");
     gs_source::private_directory(&build)?;
-    let mut configure = gs_source::command(ctx, &directory, "cmake")?;
+    let cmake_program = if let Some(dependencies) = windows {
+        gs_windows::cmake_program(dependencies)?
+    } else {
+        "cmake"
+    };
+    let mut configure = gs_source::command(ctx, &directory, cmake_program)?;
+    if let Some(dependencies) = windows {
+        configure.args(gs_windows::component_args(
+            dependencies,
+            &component.join("standalone"),
+            &build,
+        )?);
+    } else {
+        configure
+            .arg("-S")
+            .arg(component.join("standalone"))
+            .arg("-B")
+            .arg(&build)
+            .args([
+                "-G",
+                "Ninja",
+                "-DCMAKE_BUILD_TYPE=Release",
+                "-DCMAKE_C_COMPILER=clang",
+                "-DCMAKE_CXX_COMPILER=clang++",
+            ]);
+    }
     configure
-        .arg("-S")
-        .arg(component.join("standalone"))
-        .arg("-B")
-        .arg(&build)
-        .args([
-            "-G",
-            "Ninja",
-            "-DCMAKE_BUILD_TYPE=Release",
-            "-DCMAKE_C_COMPILER=clang",
-            "-DCMAKE_CXX_COMPILER=clang++",
-        ])
         .arg(format!(
             "-DPS2_RELOADED_PCSX2_SOURCE={}",
-            prepared.active_source.display()
+            gs_windows::cmake_path(&prepared.active_source)?
         ))
         .arg(format!(
             "-DPS2_RELOADED_GS_HELPERS={}",
-            prepared.helpers.display()
+            gs_windows::cmake_path(&prepared.helpers)?
         ))
         .arg(format!(
             "-DPS2_RELOADED_GS_FRONTEND_SOURCE={}",
-            prepared.frontend.display()
+            gs_windows::cmake_path(&prepared.frontend)?
         ))
         .arg(format!("-DPS2_RELOADED_GS_FRONTEND_SHA256={frontend_hash}"))
         .arg(format!(
             "-DPS2_RELOADED_GS_FRONTEND_INCLUDE={}",
-            prepared.include_root.display()
+            gs_windows::cmake_path(&prepared.include_root)?
         ))
         .arg(format!(
             "-DPS2_RELOADED_GS_CACHE_HEADER_SHA256={cache_header_hash}"
@@ -332,9 +410,12 @@ pub fn build_for_backend(
         ))
         .arg(format!(
             "-DPS2_RELOADED_GS_WGPU_RESOURCES={}",
-            resources.display()
+            gs_windows::cmake_path(&resources)?
         ))
-        .arg(format!("-DPS2_RELOADED_WGPU_ROOT={}", wgpu.display()));
+        .arg(format!(
+            "-DPS2_RELOADED_WGPU_ROOT={}",
+            gs_windows::cmake_path(&wgpu)?
+        ));
     configure.arg(format!("-DPS2_RELOADED_GS_BACKEND={}", backend.name()));
     configure.arg(format!("-DPS2_RELOADED_GS_INPUT_REVISION={input_revision}"));
     configure.arg("-DPS2_RELOADED_GS_AOT_SESSION=ON");
@@ -346,7 +427,7 @@ pub fn build_for_backend(
     if let Some(compiler) = &shader_compiler {
         configure.arg(format!(
             "-DPS2_RELOADED_SHADERC_SOURCE={}",
-            compiler.source.display()
+            gs_windows::cmake_path(&compiler.source)?
         ));
         configure.arg(format!(
             "-DPS2_RELOADED_SHADERC_API_SHA256={}",
@@ -366,7 +447,7 @@ pub fn build_for_backend(
         log.display()
     );
     verify_inputs(ctx, &inputs)?;
-    let mut compile = gs_source::command(ctx, &directory, "cmake")?;
+    let mut compile = gs_source::command(ctx, &directory, cmake_program)?;
     compile.arg("--build").arg(&build).args(["--parallel", "2"]);
     ensure!(
         run_logged(&mut compile, &log, Some(Duration::from_secs(600)), cancel)?.success(),
@@ -381,7 +462,11 @@ pub fn build_for_backend(
         );
     }
     verify_inputs(ctx, &inputs)?;
-    for (name, hash) in metal_files.iter().chain(vulkan_files.iter()) {
+    for (name, hash) in metal_files
+        .iter()
+        .chain(vulkan_files.iter())
+        .chain(d3d12_files.iter())
+    {
         ensure!(
             sha256(&resources.join(name))? == *hash,
             "Metal resource changed during build: {name}"
@@ -397,20 +482,35 @@ pub fn build_for_backend(
             "wgpu component changed during the build"
         );
     }
-    let checks = build.join(if backend == Backend::Vulkan {
+    let windows_crt_units = if windows.is_some() {
+        Some(gs_windows::crt_units(&build)?)
+    } else {
+        None
+    };
+    let executable = |name: &str| format!("{name}{}", std::env::consts::EXE_SUFFIX);
+    let static_library = |name: &str| {
+        if cfg!(windows) {
+            format!("{name}.lib")
+        } else {
+            format!("lib{name}.a")
+        }
+    };
+    let checks = build.join(executable(if backend == Backend::Direct3d12 {
+        "adapter/ps2_reloaded_gs_d3d12_checks"
+    } else if backend == Backend::Vulkan {
         "adapter/ps2_reloaded_gs_vulkan_checks"
     } else if backend == Backend::Metal {
         "adapter/ps2_reloaded_gs_native_checks"
     } else {
         "adapter/ps2_reloaded_gs_wgpu_checks"
-    });
+    }));
     let aot_checks = if backend != Backend::Wgpu {
         checks.clone()
     } else {
-        build.join("adapter/ps2_reloaded_gs_aot_checks")
+        build.join(executable("adapter/ps2_reloaded_gs_aot_checks"))
     };
     let state_checks_sha256 = if backend != Backend::Wgpu {
-        let executable = build.join("adapter/ps2_reloaded_gs_state_checks");
+        let executable = build.join(executable("adapter/ps2_reloaded_gs_state_checks"));
         ensure!(
             native_arch(&executable)? == std::env::consts::ARCH,
             "GS state check binary architecture differs from the host"
@@ -437,20 +537,27 @@ pub fn build_for_backend(
     }
     let mut archives = BTreeMap::new();
     let mut archive_names = vec![
-        "libps2_reloaded_gs_core.a",
-        "adapter/libps2_reloaded_gs_aot.a",
-        "fmt/libfmt.a",
-        "cpuinfo/libcpuinfo.a",
-        "lzma/libpcsx2-lzma.a",
+        static_library("ps2_reloaded_gs_core"),
+        format!("adapter/{}", static_library("ps2_reloaded_gs_aot")),
+        format!("fmt/{}", static_library("fmt")),
+        format!("cpuinfo/{}", static_library("cpuinfo")),
+        format!("lzma/{}", static_library("pcsx2-lzma")),
     ];
     if std::env::consts::ARCH == "aarch64" {
-        archive_names.push("vixl/libvixl.a");
+        archive_names.push(format!("vixl/{}", static_library("vixl")));
     }
     if backend == Backend::Wgpu {
-        archive_names.push("adapter/libps2_reloaded_gs_wgpu.a");
+        archive_names.push(format!(
+            "adapter/{}",
+            static_library("ps2_reloaded_gs_wgpu")
+        ));
+    }
+    if windows.is_some() {
+        archive_names.push(format!("d3d12memalloc/{}", static_library("D3D12MemAlloc")));
     }
     for name in archive_names {
-        archives.insert(name, sha256(&build.join(name))?);
+        let hash = sha256(&build.join(&name))?;
+        archives.insert(name, hash);
     }
     let auxiliary_libraries = if backend == Backend::Vulkan {
         BTreeMap::from([(
@@ -459,6 +566,16 @@ pub fn build_for_backend(
         )])
     } else {
         BTreeMap::new()
+    };
+    let memory_checks_sha256 = if windows.is_some() {
+        let path = build.join(executable("adapter/ps2_reloaded_gs_wrapped_memory_checks"));
+        ensure!(
+            native_arch(&path)? == "x86_64",
+            "Windows GS memory check architecture differs"
+        );
+        Some(sha256(&path)?)
+    } else {
+        None
     };
     let origin = directory.join("origin.json");
     gs_source::regular_or_absent(&origin)?;
@@ -472,12 +589,13 @@ pub fn build_for_backend(
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
             "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_frame_history_header_sha256":frame_history_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":metal_init_source_hash,"GS_vulkan_feedback_source_sha256":vulkan_feedback_source_hash,"active_tree_sha256":prepared.active_tree_sha256,
-            "GS_library_sha256":sha256(&build.join("libps2_reloaded_gs_core.a"))?,
+            "GS_library_sha256":sha256(&build.join(static_library("ps2_reloaded_gs_core")))?,
             "checks_sha256":sha256(&checks)?,
             "aot_checks_sha256":sha256(&aot_checks)?,
-            "native_state_checks_sha256":state_checks_sha256,
+            "native_state_checks_sha256":state_checks_sha256,"host_memory_checks_sha256":memory_checks_sha256,
+            "windows_dependency_build":windows,"windows_Release_MD_units":windows_crt_units,"direct3d12_resource_files":d3d12_files,
             "targets_export_sha256":sha256(&targets)?,"archive_sha256":archives,
-            "aot_library_sha256":sha256(&build.join("adapter/libps2_reloaded_gs_aot.a"))?
+            "aot_library_sha256":sha256(&build.join("adapter").join(static_library("ps2_reloaded_gs_aot")))?
         }))?,
     )?;
     Ok(Build {

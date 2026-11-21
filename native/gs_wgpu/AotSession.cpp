@@ -29,6 +29,8 @@ constexpr std::array<unsigned, 19> offsets{
 #ifdef PS2_RELOADED_GS_NATIVE
 #ifdef PS2_RELOADED_GS_METAL
 constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'M', 'T', 'L', '0', '1'};
+#elif defined(PS2_RELOADED_GS_D3D12)
+constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'D', '1', '2', '0', '1'};
 #else
 constexpr std::array<std::uint8_t, 8> magic{'P', 'S', '2', 'V', 'U', 'L', '0', '1'};
 #endif
@@ -341,7 +343,9 @@ void AotSession::load(std::span<const std::uint8_t> snapshot)
 #else
     constexpr unsigned maxFormat = 2;
 #endif
-#ifdef PS2_RELOADED_GS_VULKAN
+#ifdef PS2_RELOADED_GS_D3D12
+    constexpr unsigned minFormat = 5; // Only complete D3D12 envelopes exist.
+#elif defined(PS2_RELOADED_GS_VULKAN)
     constexpr unsigned minFormat = 4; // No legacy Vulkan envelopes exist.
 #else
     constexpr unsigned minFormat = 1;

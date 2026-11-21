@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Own synthetic GIF/physical-plane checks on the original GSDeviceVK.
+// Own shared GIF/physical-plane checks on the selected original native device.
 // No commercial input, emulated CPU, window, audio or FPS measurement.
 #include "AotSession.h"
 #include "NativeDevice.h"
 #include "GS/GSXXH.h"
+#ifdef PS2_RELOADED_GS_D3D12
+#include "GS/Renderers/DX12/GSDevice12.h"
+#else
 #include "GS/Renderers/Vulkan/GSDeviceVK.h"
+#endif
 #include "GS/Renderers/Common/GSTexture.h"
 #include "GS/Renderers/Common/GSRenderer.h"
 #include "GS/Renderers/HW/GSTextureCache.h"
@@ -16,11 +20,20 @@
 #include <filesystem>
 #include <stdexcept>
 #include <string_view>
+#ifndef _WIN32
 #include <sys/resource.h>
+#endif
 
 extern unsigned host_errors;
 void release_gs_host_memory();
 namespace {
+#ifdef PS2_RELOADED_GS_D3D12
+constexpr bool has_stencil() { return true; }
+constexpr const char* state_magic = "PS2D1201";
+#else
+bool has_stencil() { return gswgpu::vulkan::snapshot_flags() == 0; }
+constexpr const char* state_magic = "PS2VUL01";
+#endif
 unsigned checks = 0;
 void require(bool value, const char* name) {
     ++checks;
@@ -76,30 +89,30 @@ void physical_planes() {
     constexpr unsigned width = 13, height = 7;
     auto texture = std::unique_ptr<GSTexture>(g_gs_device->CreateDepthStencil(width, height, false));
     require(bool(texture), "depth_stencil_allocation");
-    const bool stencil = gswgpu::vulkan::snapshot_flags() == 0;
+    const bool stencil = has_stencil();
     std::vector<u8> planes(width * height * 5);
     for (unsigned i = 0; i < width * height; ++i) {
         const float depth = float(i + 1) / 128.f;
         std::memcpy(planes.data() + i * 4, &depth, 4);
         planes[width * height * 4 + i] = stencil ? u8(i * 17 + 3) : 0;
     }
-    gswgpu::vulkan::write_depth(*texture, planes);
-    require(gswgpu::vulkan::read_depth(*texture) == planes, stencil ? "float32_stencil8_nonuniform_bits" : "float32_absent_stencil_slots");
+    gswgpu::native_device::write_depth(*texture, planes);
+    require(gswgpu::native_device::read_depth(*texture) == planes, stencil ? "float32_stencil8_nonuniform_bits" : "float32_absent_stencil_slots");
     g_gs_device->ClearDepth(texture.get(), 0.375f);
-    auto cleared = gswgpu::vulkan::read_depth(*texture);
+    auto cleared = gswgpu::native_device::read_depth(*texture);
     bool same = cleared.size() == planes.size();
     for (unsigned i = 0; i < width * height && same; ++i) {
         float value; std::memcpy(&value, cleared.data() + i * 4, 4);
         same = std::bit_cast<u32>(value) == std::bit_cast<u32>(0.375f) && cleared[width * height * 4 + i] == planes[width * height * 4 + i];
     }
     require(same, "pending_depth_clear_preserves_stencil");
-    rejected("truncated_plane_upload", [&] { gswgpu::vulkan::write_depth(*texture, std::span(planes).first(planes.size() - 1)); });
-    gswgpu::vulkan::write_depth(*texture, planes);
-    require(gswgpu::vulkan::read_depth(*texture) == planes, "plane_recovery_after_rejection");
+    rejected("truncated_plane_upload", [&] { gswgpu::native_device::write_depth(*texture, std::span(planes).first(planes.size() - 1)); });
+    gswgpu::native_device::write_depth(*texture, planes);
+    require(gswgpu::native_device::read_depth(*texture) == planes, "plane_recovery_after_rejection");
     if (!stencil) {
         auto bad = planes; bad.back() = 1;
-        rejected("absent_stencil_nonzero_rejected", [&] { gswgpu::vulkan::write_depth(*texture, bad); });
-        require(gswgpu::vulkan::read_depth(*texture) == planes, "absent_stencil_rejection_preserves_pixels");
+        rejected("absent_stencil_nonzero_rejected", [&] { gswgpu::native_device::write_depth(*texture, bad); });
+        require(gswgpu::native_device::read_depth(*texture) == planes, "absent_stencil_rejection_preserves_pixels");
     }
     texture.reset();
 }
@@ -109,15 +122,15 @@ DepthPlanes cached_depth(unsigned seed, bool writing) {
     for (const auto* target : g_texture_cache->GetSnapshotTargets()) {
         if (!target->m_type) continue;
         auto& texture = *target->m_texture;
-        if (!writing) { result.push_back(gswgpu::vulkan::read_depth(texture)); continue; }
+        if (!writing) { result.push_back(gswgpu::native_device::read_depth(texture)); continue; }
         const std::size_t pixels = std::size_t(texture.GetWidth()) * texture.GetHeight();
         std::vector<u8> data(pixels * 5);
         for (std::size_t i = 0; i < pixels; ++i) {
             const float depth = float((i + seed) % 113 + 1) / 128.f;
             std::memcpy(data.data() + i * 4, &depth, 4);
-            data[pixels * 4 + i] = gswgpu::vulkan::snapshot_flags() ? 0 : u8(i * 7 + seed);
+            data[pixels * 4 + i] = has_stencil() ? u8(i * 7 + seed) : 0;
         }
-        gswgpu::vulkan::write_depth(texture, data); result.push_back(std::move(data));
+        gswgpu::native_device::write_depth(texture, data); result.push_back(std::move(data));
     }
     return result;
 }
@@ -130,12 +143,20 @@ void checksum(std::vector<u8>& state) {
 void session_checks(unsigned scale, bool disable_fetch = false) {
     struct Restore { bool old; ~Restore() { GSConfig.DisableFramebufferFetch = old; } } restore{GSConfig.DisableFramebufferFetch};
     GSConfig.DisableFramebufferFetch = disable_fetch;
-    gswgpu::AotSession session(nullptr, RenderAPI::Vulkan, scale);
+    gswgpu::AotSession session(nullptr, gswgpu::native_api, scale);
     session.reset(true);
+#ifdef PS2_RELOADED_GS_D3D12
+    DXGI_ADAPTER_DESC1 adapter{};
+    require(SUCCEEDED(GSDevice12::GetInstance()->GetAdapter()->GetDesc1(&adapter)) &&
+        (adapter.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) != 0, "explicit_software_WARP_adapter");
+    std::printf("D3D12_DEVICE vendor=%u device=%u software=1 scale=%u stencil=1 disable_fetch=%u\n",
+        adapter.VendorId, adapter.DeviceId, scale, disable_fetch);
+#else
     const auto& properties = GSDeviceVK::GetInstance()->GetDeviceProperties();
     std::printf("VULKAN_DEVICE name=%s vendor=%u device=%u type=%u driver=%u api=%u scale=%u stencil=%u disable_fetch=%u\n",
         properties.deviceName, properties.vendorID, properties.deviceID, unsigned(properties.deviceType),
-        properties.driverVersion, properties.apiVersion, scale, gswgpu::vulkan::snapshot_flags() == 0, disable_fetch);
+        properties.driverVersion, properties.apiVersion, scale, has_stencil(), disable_fetch);
+#endif
     physical_planes();
     constexpr u32 a = 0x80553311, b = 0x80cc8844;
     draw(session, a, true); solid(session, a, "original_GS_draw_FIFO_literal");
@@ -143,8 +164,8 @@ void session_checks(unsigned scale, bool disable_fetch = false) {
     require(!expected_depth.empty(), "original_GS_cache_has_depth_target");
     require(cached_depth(0, false) == expected_depth, "cached_depth_stencil_matches_own_nonuniform_planes");
     const auto saved = session.save();
-    require(saved.size() > 268 && std::string_view(reinterpret_cast<const char*>(saved.data()), 8) == "PS2VUL01" && saved[8] == 5,
-        "Vulkan_state_backend_and_full_target_format");
+    require(saved.size() > 268 && std::string_view(reinterpret_cast<const char*>(saved.data()), 8) == state_magic && saved[8] == 5,
+        "native_state_backend_and_full_target_format");
     draw(session, b, true); solid(session, b, "changed_input_changes_pixels");
     require(cached_depth(41, true) != expected_depth, "changed_cached_depth_planes_detected");
     session.load(saved); solid(session, a, "full_target_snapshot_restores_draw");
@@ -156,7 +177,7 @@ void session_checks(unsigned scale, bool disable_fetch = false) {
     auto wrong_layout = saved; wrong_layout[76] ^= 1; checksum(wrong_layout);
     rejected("native_layout_rejected_with_valid_checksum", [&] { session.load(wrong_layout); });
     auto partial = saved; partial[8] = 2; checksum(partial);
-    rejected("incomplete_Vulkan_envelope_rejected", [&] { session.load(partial); });
+    rejected("incomplete_native_envelope_rejected", [&] { session.load(partial); });
     solid(session, a, "rejected_states_preserve_live_pixels");
     require(cached_depth(0, false) == expected_depth, "rejected_envelopes_preserve_cached_depth_stencil");
     frame_history_fixture::checks(session);
@@ -165,7 +186,12 @@ void session_checks(unsigned scale, bool disable_fetch = false) {
 }
 int main(int argc, char** argv) {
     try {
+#ifdef _WIN32
+        SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+        GSConfig.Adapter = "Microsoft Basic Render Driver";
+#else
         const rlimit no_core{0, 0}; setrlimit(RLIMIT_CORE, &no_core);
+#endif
         if (argc != 2) throw std::invalid_argument("usage: ps2_reloaded_gs_vulkan_checks ORIGINAL_RESOURCE_DIRECTORY");
         Log::SetConsoleOutputLevel(LOGLEVEL_INFO);
         EmuFolders::Resources = argv[1];
@@ -174,11 +200,15 @@ int main(int argc, char** argv) {
         std::filesystem::create_directories("tmp");
         UI ui;
         rejected("wrong_native_API", [&] { gswgpu::AotSession wrong(nullptr, RenderAPI::Metal, 1); });
-        rejected("zero_scale", [&] { gswgpu::AotSession wrong(nullptr, RenderAPI::Vulkan, 0); });
+        rejected("zero_scale", [&] { gswgpu::AotSession wrong(nullptr, gswgpu::native_api, 0); });
         session_checks(1); session_checks(2); session_checks(1, true);
         require(host_errors == 0, "no_GS_host_errors");
         release_gs_host_memory();
+#ifdef PS2_RELOADED_GS_D3D12
+        std::printf("RESULT checks=%u failures=0 backend=GSDevice12 original_GS=1 guest_CPU=none\n", checks);
+#else
         std::printf("RESULT checks=%u failures=0 backend=GSDeviceVK original_GS=1 guest_CPU=none\n", checks);
+#endif
         return 0;
     } catch (const std::exception& error) {
         std::fprintf(stderr, "FAIL %s\n", error.what());
