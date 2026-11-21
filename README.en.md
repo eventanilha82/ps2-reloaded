@@ -6,6 +6,9 @@
 
 PS2 Reloaded is a **native Rust integration with general improvements on
 the PS2 Web Recomp runtime**, initially targeting GoW I/II on Mac.
+The goal is to handle PS2 games generally through the same pipeline. GoW I/II
+are the first validation cases; completion includes a previously untested
+third title, from ISO through gameplay, save/load and build reuse.
 
 We reuse most of the required technical foundation: EE/VU recompilers, PS2
 runtime, GS, IOP, SPU2, IPU and native host from **PS2 Web Recomp, by Samir
@@ -80,6 +83,10 @@ target/release/ps2-reloaded build "/games/God of War II.iso"
 target/release/ps2-reloaded verify gow2
 target/release/ps2-reloaded run gow2
 ```
+
+Other valid ISOs receive an automatic profile and a `game_id` in the result.
+The native GS path accepts `build-gs auto <GS-archive> --iso <ISO>`, followed
+by `run <game_id> --native-gs`. [Generic contract](docs/en/development.md#generic-identification-and-builds).
 
 For GoW I, pass its ISO to the same `build`, then `verify gow1` / `run gow1`.
 The runtime is shared; recompiled sources, receipts and saves stay separate

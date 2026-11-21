@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "scope": "Generic unregistered-disc profiles with actual ordinary CLI build/run/verify and own ISO -> EE/VU AOT -> original GS/Metal, plus cached/default launch. No retail third-title, campaign or physical AV/FPS acceptance.",
+  "implementation": {
+    "profile": "Optional known metadata; automatic defaults for an unregistered root boot ELF",
+    "generic_id": "ps2-<up to24 sanitized boot bytes>-<first16 ELF SHA256 hex>",
+    "save_identity": "Existing per-id plus full ELF SHA256 directory; known GoW ids/settings retained",
+    "native_ISO_selector": "build-gs auto",
+    "default_scale": 1,
+    "timing_changes": false,
+    "inputs": {
+      "crates/game-manifest/src/lib.rs": "4182f41da31995edcd8cd8e34582f1eaf876c234036687dccbad1661bd1cc07e",
+      "crates/launcher/src/main.rs": "9f2cbb6dee74a84d3575ca37335bb1f7e370b8da58c75843effc2557a9a8c62a",
+      "crates/runtime-bridge/src/lib.rs": "7b3d2ea50d50b1b443d1d381df975e8ebcd2b4b74b919e04296fc321769631be",
+      "crates/runtime-bridge/src/gs_direct.rs": "166f45a910ad3d2397f69ee100f69b8e56f568bc6488283c8c22df3db05c72f6",
+      "tests/test_cli.py": "1338e0ac3b5b8702ea932e299a71c7447746e797b3e4e1879f77407496ea7f30",
+      "scripts/gs_iso_smoke.py": "42d825a6837a0feee76e4fc8f37fbce572f7647bfb3aca55029797057d8d39c8",
+      "tests/native_gs_iso_fixture.py": "b92346f715a44a6251154ddb527cfc6010eeddbbc4c1d5ff048cd8451871b05f",
+      "tests/synthetic.py": "d8280248a87d196a630c00946810b8065392b8422d2c3da3979548eee606ddd1"
+    }
+  },
+  "validation": {
+    "host_os": "macos",
+    "host_arch": "aarch64",
+    "GS_backend": "metal",
+    "SPU2": "pcsx2",
+    "fixture": "tests/native_gs_iso_fixture.py",
+    "ISO_SHA256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "generic_game_id": "ps2-smok-000-00-ce15b59d55cc0a50",
+    "matching_title_manifest_present": false,
+    "normal_build_receipt_required": false,
+    "public_CLI_run_and_verify_passed": true,
+    "runs": [
+      {
+        "name": "2x",
+        "frames": 8,
+        "literal_FIFO_pixels": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "discovered_function_effect": 20903,
+        "VU_effect": 37,
+        "VU_interpreted_calls": 0,
+        "cached_AOT_and_runner_unchanged": true
+      },
+      {
+        "name": "cached-default",
+        "frames": 8,
+        "literal_FIFO_pixels": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "discovered_function_effect": 20903,
+        "VU_effect": 37,
+        "VU_interpreted_calls": 0,
+        "cached_AOT_and_runner_unchanged": true
+      }
+    ],
+    "AOT_SHA256": "1f3d91adbfcbd0ef8fef6a7518adddb9748ba52e022003e52b18251a54107c91",
+    "runner_SHA256": "7b76c183aca07a9f30a67ad356931e4f72eb13cba81cd84d3864ea5b0d46b9b9",
+    "original_GoW_cards_preserved": 2,
+    "ordinary_CLI": {
+      "game_id": "ps2-smok-000-00-274b17b28795b40c",
+      "ISO_SHA256": "00ab5dddbe125891dc8052de33ac7941053d43dde677c22dd3d1758c265cfda5",
+      "ELF_SHA256": "274b17b28795b40c366611dc630ceb949f12e8ebd375a3c7591e1d5798cde8c4",
+      "AOT_SHA256": "ae67b4c515df2d1a2b030beca6ee71eaa051e137d18731a259f937bfebd9471d",
+      "literal_EE_observations_passed": true,
+      "cached_AOT_unchanged": true,
+      "save_directory_uses_full_ELF_hash": true,
+      "scope": "Own basic EE Exit program; branch/delay,64bit,FPU and128bit literals. No gameplay/frame-rate acceptance."
+    },
+    "original_GoW_ISO_identities_retained": [
+      "gow1",
+      "gow2"
+    ]
+  },
+  "limits": [
+    "The third retail ISO has not been provided. Its menu/gameplay/save/load gate is pending.",
+    "The shared native ISO CI smoke now requires an empty catalog; exact-source Linux and Windows follow-up CI remains required.",
+    "Format/ELF validation, missing guest coverage, runtime/backend/platform support and original stop reasons remain enforced.",
+    "Graphical ISO selection and automatic consumer dependency preparation are separate product work."
+  ]
+}

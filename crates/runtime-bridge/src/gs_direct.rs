@@ -137,12 +137,18 @@ pub(crate) fn build_and_register(
     let audio = options.spu2;
     let snapshot_format = audio.snapshot_format(backend)?;
     let manifests = game_manifest::load_all(&ctx.project)?;
-    let manifest = manifests
-        .iter()
-        .find(|m| m.game.id == id)
-        .context("Missing game manifest")?;
-    manifest.require_buildable()?;
     let inspected = crate::inspect(ctx, options.iso, &manifests)?;
+    let manifest = game_manifest::Manifest::for_disc(
+        &manifests,
+        &inspected.disc.boot_id,
+        &inspected.disc.elf_sha256,
+    )?;
+    manifest.require_buildable()?;
+    let id = if id == "auto" {
+        manifest.game.id.as_str()
+    } else {
+        id
+    };
     ensure!(
         inspected.game_id.as_deref() == Some(id),
         "This ISO does not match the selected game {id}"

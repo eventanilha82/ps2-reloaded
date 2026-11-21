@@ -507,6 +507,29 @@ and Linux x86_64/Lavapipe CI, with 172 GS checks and normal/warm X11 windows.
 Linux games, physical GPU/audio, FPS, Wayland and campaigns retain separate
 acceptance. [Evidence and limits](../evidence/native-iso-build.json).
 
+## Generic identification and builds
+
+`inspect` resolves known metadata by boot ELF or creates an experimental
+profile: a sanitized identity with an ELF-hash prefix, 1× scale and original
+timing. The full ELF hash still separates saves. Known IDs/settings are
+preserved; automatic profiles do not write new manifests into Git.
+The ID is a persistence key: metadata added later must retain the ID assigned
+on the first build.
+
+`build` accepts that profile directly. For the native GS:
+
+```sh
+./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso "/path/game.iso"
+./ps2-reloaded run <game_id> --native-gs
+```
+
+The build returns `game_id`; supplying an explicit ID retains the ISO match
+check. `run` uses known settings or defaults to 1× without a profile, reusing
+the existing receipt/AOT. Missing code and stop reasons stay observable.
+The own proof checks the Mac/Metal path and AOT reuse; the shared smoke requires
+an empty catalog. Actual compatibility depends on game/edition/target.
+[Evidence](../evidence/generic-iso-profile.json).
+
 ## Windows preflight
 
 The `windows-native` workflow uses the tools already installed on the

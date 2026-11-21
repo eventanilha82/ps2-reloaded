@@ -133,11 +133,8 @@ def main():
     for name in ('home', 'tmp', 'cache', 'xdg'):
         (invocation / name).mkdir(parents=True, exist_ok=True)
     (invocation / 'xdg').chmod(0o700)
-    manifest = (ROOT / 'games/gow2.toml').read_text().replace('id = "gow2"', 'id = "gsprobe"').replace(
-        'name = "God of War II"', 'name = "Own native ISO fixture"')
-    start = manifest.index('boot_ids = ')
-    end = manifest.index('\n', start)
-    (project / 'games/gsprobe.toml').write_text(manifest[:start] + 'boot_ids = ["SMOK_000.00"]' + manifest[end:])
+    if list((project / 'games').glob('*.toml')):
+        raise RuntimeError('Generic ISO proof requires a study with no title manifests; use a fresh --work')
     iso = make_iso(invocation / 'Own.ISO', elf=fixture())
     iso_hash = sha(iso)
     iso.chmod(0o444)
@@ -152,15 +149,19 @@ def main():
         env['VK_ICD_FILENAMES'] = str(icds[0])
     cli = [str(args.cli.resolve()), '--project', str(project), '--state-dir', str(invocation / 'state')]
     state = invocation / 'state'
-    normal = state / 'games/gsprobe/build.json'
+    inspected = json.loads(bounded([*cli, 'inspect', str(iso)], invocation, env, 'inspect-generic', 30))
+    game_id = inspected['game_id']
+    if not game_id.startswith('ps2-smok-000-00-') or inspected['revision_status'] != 'fingerprinted-unverified':
+        raise RuntimeError('Unregistered disc did not receive its generic experimental identity')
+    normal = state / 'games' / game_id / 'build.json'
     if normal.exists():
         raise RuntimeError('The direct-ISO proof must not have an ordinary receipt')
-    selected = json.loads(bounded([*cli, 'build-gs', 'gsprobe', str(args.source_archive.resolve()),
+    selected = json.loads(bounded([*cli, 'build-gs', 'auto', str(args.source_archive.resolve()),
         '--iso', str(iso), '--frames', '2', '--rounds', '3', '--spu2', args.spu2],
         invocation, env, 'native-ISO-build', 1200))
     if normal.exists():
         raise RuntimeError('Direct ISO build wrote an ordinary receipt')
-    receipt = state / 'games/gsprobe/build-gs.json'
+    receipt = state / 'games' / game_id / 'build-gs.json'
     receipt_bytes = receipt.read_bytes()
     artifact = Path(selected['build']['runner']).parent
     origin = json.loads((artifact / 'origin.json').read_text())
@@ -168,7 +169,7 @@ def main():
     if origin['format'] != 2 or source['kind'] != 'direct-iso' or 'normal_receipt_sha256' in origin:
         raise RuntimeError('Native ISO provenance is not explicit')
     build_stage = Path(selected['build']['build_log']).parent
-    game = build_stage / 'games/gsprobe'
+    game = build_stage / 'games' / game_id
     entries = {int(value, 16) for value in (game / 'entries.txt').read_text().split()}
     if DISCOVERED_ENTRY not in entries:
         raise RuntimeError('The real indirect-entry discovery was not exercised')
@@ -177,11 +178,11 @@ def main():
         raise RuntimeError('Real VU recording/code generation was not exercised')
     if sha(recordings[0]) != source['discovery_files']['vu1/' + recordings[0].name]:
         raise RuntimeError('VU recording provenance differs')
-    bounded([*cli, 'verify', 'gsprobe', '--native-gs'], invocation, env, 'verify', 30)
+    bounded([*cli, 'verify', game_id, '--native-gs'], invocation, env, 'verify', 30)
     ram = invocation / 'own.ram'
     for scale in (1, 2):
         run_env = dict(env, PS2_DUMP=str(ram)) if scale == 1 else env
-        bounded([*cli, 'run', 'gsprobe', '--native-gs', '--headless', '--frames', '8', '--timeout', '30', '--scale', str(scale)],
+        bounded([*cli, 'run', game_id, '--native-gs', '--headless', '--frames', '8', '--timeout', '30', '--scale', str(scale)],
                 invocation, run_env, f'run-{scale}x', 45)
         latest = max((state / 'logs').glob('*.log'), key=lambda p: p.stat().st_mtime_ns)
         if '[aot] vu1_interpreted_calls=0' not in latest.read_text():
@@ -203,13 +204,16 @@ def main():
     no_vu_iso = make_iso(invocation / 'No MSCAL.ISO', elf=fixture(run_vu=False))
     control_cli = cli.copy()
     control_cli[control_cli.index('--state-dir') + 1] = str(invocation / 'control-state')
-    control = json.loads(bounded([*control_cli, 'build-gs', 'gsprobe', str(args.source_archive.resolve()),
+    control = json.loads(bounded([*control_cli, 'build-gs', 'auto', str(args.source_archive.resolve()),
         '--iso', str(no_vu_iso), '--frames', '2', '--rounds', '3', '--spu2', args.spu2], invocation, env, 'no-MSCAL-build', 1200))
+    control_game_id = control['build']['game_id']
+    if control_game_id == game_id:
+        raise RuntimeError('Different unregistered ELF revisions shared an artifact identity')
     control_origin = json.loads((Path(control['build']['runner']).parent / 'origin.json').read_text())
     if any(name.startswith('vu1/') for name in control_origin['aot_source']['discovery_files']):
         raise RuntimeError('No-MSCAL control unexpectedly recorded a VU program')
     no_vu_ram = invocation / 'no-MSCAL.ram'
-    bounded([*control_cli, 'run', 'gsprobe', '--native-gs', '--headless', '--frames', '8', '--timeout', '30'],
+    bounded([*control_cli, 'run', control_game_id, '--native-gs', '--headless', '--frames', '8', '--timeout', '30'],
             invocation, dict(env, PS2_DUMP=str(no_vu_ram)), 'no-MSCAL-run', 45)
     with no_vu_ram.open('rb') as data:
         data.seek(VU_MAILBOX)
@@ -259,7 +263,7 @@ def main():
         if sha(sentinel) != sentinel_hash:
             raise RuntimeError('Owned prior output sentinel changed after failed save')
     stage = Path(selected['build']['build_log']).parent
-    native_archive = stage / 'build/native-gsprobe/libps2game.a'
+    native_archive = stage / 'build' / ('native-' + game_id) / 'libps2game.a'
     state_checker = build_state_checks(ROOT, invocation / 'state-request-build', stage, native_archive, state_env, bounded)
     api_report = check_state_matrix(state_checker,
         [selected['build']['elf'], '--disc', str(iso), '--memcard', str(invocation / 'api-card.ps2'),
@@ -277,18 +281,18 @@ def main():
             raise RuntimeError('Failed operation changed selected native build')
         refusals.append(label)
     other = make_iso(invocation / 'other.iso', boot='OTHR_000.00')
-    refuse('wrong-ISO', [*cli, 'build-gs', 'gsprobe', str(args.source_archive), '--iso', str(other)], 'does not match')
+    refuse('wrong-ISO', [*cli, 'build-gs', game_id, str(args.source_archive), '--iso', str(other)], 'does not match')
     owned_resource = artifact / 'resources' / next(iter(origin['vulkan_resource_files'] if sys.platform == 'linux' else origin['metal_resource_files']))
     original = owned_resource.read_bytes()
     mode = stat.S_IMODE(owned_resource.stat().st_mode)
     try:
         owned_resource.chmod(mode | stat.S_IWUSR)
         owned_resource.write_bytes(original + b'own changed resource')
-        refuse('changed-resource', [*cli, 'verify', 'gsprobe', '--native-gs'], 'Native GS resource changed')
+        refuse('changed-resource', [*cli, 'verify', game_id, '--native-gs'], 'Native GS resource changed')
     finally:
         owned_resource.write_bytes(original)
         owned_resource.chmod(mode)
-    bounded([*cli, 'verify', 'gsprobe', '--native-gs'], invocation, env, 'verify-retained', 30)
+    bounded([*cli, 'verify', game_id, '--native-gs'], invocation, env, 'verify-retained', 30)
     origins = [p for p in (project / '.work/gs-wgpu/component').glob('*/origin.json') if sha(p) == origin['component_origin_sha256']]
     if len(origins) != 1:
         raise RuntimeError('Expected the one actual native GS component origin')
@@ -314,7 +318,7 @@ def main():
                 if mode == 'warm':
                     present_env['PS2_GS_WARM_PIPELINES'] = '1'
                 try:
-                    bounded([*cli, 'run', 'gsprobe', '--native-gs', '--frames', '8', '--timeout', '30'],
+                    bounded([*cli, 'run', game_id, '--native-gs', '--frames', '8', '--timeout', '30'],
                             invocation, present_env, 'virtual-X11-' + mode, 45)
                 except BaseException:
                     logs = list((state / 'logs').glob('*.log'))
@@ -352,6 +356,7 @@ def main():
         'backend': selected['backend'], 'spu2': args.spu2, 'origin_format': origin['format'],
         'origin_SHA256': sha(artifact / 'origin.json'), 'ISO_SHA256': iso_hash, 'boot': boot,
         'actual_ISO_to_Rust_to_AOT_to_native_GS': True, 'ordinary_receipt_absent': True,
+        'generic_profile_without_manifest': True, 'game_id': game_id, 'control_game_id': control_game_id,
         'indirect_entry_discovered': DISCOVERED_ENTRY, 'VU_recordings': len(recordings),
         'VU_interpreted_calls_in_final_runs': 0, 'literal_FIFO_pixels': [COLOR] * 4,
         'VU_literal_effect': VU_VALUE, 'no_MSCAL_effect_control': 0,

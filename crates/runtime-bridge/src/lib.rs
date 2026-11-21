@@ -152,18 +152,13 @@ pub fn inspect(ctx: &ContextPaths, source: &Path, manifests: &[Manifest]) -> Res
     let disc: Disc =
         serde_json::from_slice(&output.stdout).context("Invalid ISO reader response")?;
     let digest = sha256(&source)?;
-    let game = manifests.iter().find(|m| {
-        m.source
-            .boot_ids
-            .iter()
-            .any(|b| b.eq_ignore_ascii_case(&disc.boot_id))
-    });
-    let revision_status = if game.is_some_and(|m| {
-        m.source
-            .verified_sha256
-            .iter()
-            .any(|s| s.eq_ignore_ascii_case(&digest))
-    }) {
+    let profile = Manifest::for_disc(manifests, &disc.boot_id, &disc.elf_sha256)?;
+    let revision_status = if profile
+        .source
+        .verified_sha256
+        .iter()
+        .any(|s| s.eq_ignore_ascii_case(&digest))
+    {
         "validated-revision"
     } else {
         "fingerprinted-unverified"
@@ -173,7 +168,7 @@ pub fn inspect(ctx: &ContextPaths, source: &Path, manifests: &[Manifest]) -> Res
         source,
         sha256: digest,
         disc,
-        game_id: game.map(|m| m.game.id.clone()),
+        game_id: Some(profile.game.id),
         revision_status: revision_status.into(),
     })
 }
@@ -1060,11 +1055,12 @@ pub fn run_game(
         &ctx.read_receipt(id)?
     };
     let manifests = game_manifest::load_all(&ctx.project)?;
-    let manifest = manifests
-        .iter()
-        .find(|m| m.game.id == id)
-        .context("Missing game manifest")?;
-    let scale = scale.unwrap_or(manifest.graphics.resolution_scale);
+    let scale = scale.unwrap_or_else(|| {
+        manifests
+            .iter()
+            .find(|m| m.game.id == id)
+            .map_or(1, |m| m.graphics.resolution_scale)
+    });
     ensure!((1..=8).contains(&scale), "Internal scale must be 1..8");
     ensure!(
         scale == 1 || receipt.scale_report_version >= 1,

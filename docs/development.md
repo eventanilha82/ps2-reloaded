@@ -513,6 +513,29 @@ O fluxo com ISO própria passou no Mac e na CI Linux x86_64/Lavapipe, com
 172 checks GS e janelas X11 normal/com aquecimento. Jogos Linux, GPU física,
 áudio real, FPS, Wayland e campanhas continuam com aceite próprio. [Evidência e limites](evidence/native-iso-build.json).
 
+## Identificação e build genéricos
+
+`inspect` resolve metadados conhecidos pelo boot ELF ou cria um perfil
+experimental: identidade saneada com prefixo do hash ELF, escala 1× e timing
+original. O hash ELF completo continua separando os saves. IDs e configurações
+conhecidos são preservados; perfis automáticos não gravam novos manifests no Git.
+O ID é uma chave de persistência: metadados adicionados depois devem conservar
+o ID atribuído na primeira construção.
+
+`build` aceita esse perfil diretamente. Para o GS nativo:
+
+```sh
+./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso "/caminho/jogo.iso"
+./ps2-reloaded run <game_id> --native-gs
+```
+
+O build retorna `game_id`; informar um ID explícito conserva a checagem de
+correspondência com a ISO. `run` usa as opções conhecidas ou escala 1× quando
+não há perfil, reutilizando o receipt/AOT existente. Faltas de código e paradas
+continuam observáveis. A prova própria valida o caminho Mac/Metal e a
+reutilização do AOT; o smoke compartilhado exige catálogo vazio. Compatibilidade
+real depende do jogo/edição/alvo. [Evidência](evidence/generic-iso-profile.json).
+
 ## Pré-verificação Windows
 
 O workflow `windows-native` usa as ferramentas já instaladas no runner

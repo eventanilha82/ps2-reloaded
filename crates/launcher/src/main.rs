@@ -1,4 +1,4 @@
-use anyhow::{Context, Result, ensure};
+use anyhow::{Result, ensure};
 use clap::{Parser, Subcommand};
 use runtime_bridge::ContextPaths;
 use std::path::PathBuf;
@@ -107,11 +107,14 @@ fn execute(cli: Cli) -> Result<()> {
         } => {
             let manifests = game_manifest::load_all(&ctx.project)?;
             let inspection = runtime_bridge::inspect(&ctx, &iso, &manifests)?;
-            let manifest = manifests.iter().find(|m| Some(&m.game.id) == inspection.game_id.as_ref())
-                .with_context(|| format!("Unknown boot id {}. ISO SHA-256: {}. Add a reviewed title manifest before building; no patches applied", inspection.disc.boot_id, inspection.sha256))?;
+            let manifest = game_manifest::Manifest::for_disc(
+                &manifests,
+                &inspection.disc.boot_id,
+                &inspection.disc.elf_sha256,
+            )?;
             let frames = frames.unwrap_or(manifest.runtime.exploration_frames);
             let receipt =
-                runtime_bridge::build(&ctx, manifest, &inspection, frames, rounds, &cancel)?;
+                runtime_bridge::build(&ctx, &manifest, &inspection, frames, rounds, &cancel)?;
             println!("{}", serde_json::to_string_pretty(&receipt)?);
         }
         Action::BuildGs {

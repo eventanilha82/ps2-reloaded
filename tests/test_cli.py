@@ -90,12 +90,20 @@ class CliTests(unittest.TestCase):
         self.assertEqual(inspected.returncode, 0, inspected.stderr)
         self.assertEqual(json.loads(inspected.stdout)["disc"]["elf_sha256"], hashlib.sha256(elf).hexdigest())
 
-    def test_unknown_title_is_reported_with_digest(self):
+    def test_unregistered_title_gets_a_generic_identity_and_reaches_build_validation(self):
         iso = make_iso(self.work / "unknown.iso")
-        result = self.run_cli("build", iso)
+        digest = hashlib.sha256(iso.read_bytes()).hexdigest()
+        result = self.run_cli("inspect", iso)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        inspected = json.loads(result.stdout)
+        self.assertEqual(inspected["game_id"], "ps2-smok-000-00-" + hashlib.sha256(make_elf()).hexdigest()[:16])
+        self.assertEqual(inspected["revision_status"], "fingerprinted-unverified")
+        state = self.work / "state"
+        result = self.run_cli("--state-dir", state, "build", iso, "--frames", "0")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Unknown boot id SMOK_000.00", result.stderr)
-        self.assertIn(hashlib.sha256(iso.read_bytes()).hexdigest(), result.stderr)
+        self.assertIn("Exploration needs positive frames", result.stderr)
+        self.assertFalse(state.exists())
+        self.assertEqual(hashlib.sha256(iso.read_bytes()).hexdigest(), digest)
 
     def test_gow1_is_recognized_without_claiming_compatibility(self):
         iso = make_iso(self.work / "gow1-fixture.iso", boot="SCUS_973.99")

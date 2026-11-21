@@ -7,6 +7,27 @@ CLI release, fontes publicáveis do projeto, manifests e notices das crates
 resolvidas para o alvo. Não contém ISOs, BIOS, código gerado dos jogos,
 executáveis dos jogos, cards ou caches do desenvolvedor.
 
+## Fluxo de release planejado
+
+| Pacote | Arquitetura inicial | Backend GS nativo |
+|---|---|---|
+| macOS | ARM64 / Apple Silicon | Metal |
+| Windows | x86_64 | Direct3D 12 |
+| Linux | x86_64 | Vulkan |
+
+Cada pacote entrega o framework. O usuário aponta sua ISO; a preparação
+identifica formato/edição, informa a cobertura conhecida e constrói EE/VU AOT
+com o runtime/GS do alvo. A ISO continua acessível para os dados do jogo.
+A primeira preparação exige compilador C++ e dependências; aberturas
+seguintes reutilizam o build, com saves persistentes separados.
+
+A interface atual é CLI. Seleção gráfica da ISO e preparação automática das
+dependências são trabalho de produto ainda a entregar. O fluxo genérico usa
+perfis automáticos para títulos sem cadastro; os perfis conhecidos acrescentam
+metadados/opções. A release será validada
+com um terceiro jogo ainda não testado, pelo [gate de generalização](master-plan.md#gate-final-de-generalização).
+A existência da CLI em um alvo não qualifica o jogo, o GS ou seu pacote.
+
 ## Candidato local macOS
 
 No checkout de desenvolvimento, `python3 scripts/package_macos.py` compila a

@@ -49,6 +49,7 @@ entra no produto depois de comparar a execução anterior e a candidata.
 | 4 | Desempenho e host final | Sessões comparáveis com foco/áudio, frame times e CPU/GPU/VU em 1×/2×/3×/4× e saída 4K; minimizar/restaurar/fullscreen |
 | 5 | Produto macOS | Backend aceito no fluxo padrão, pacote independente, instalação limpa e atualização recuperável; retirar componentes pelas condições da arquitetura |
 | 6 | Distribuição em todos os alvos | Builds e jogos próprios em Linux/Vulkan e Windows/D3D12; assinatura Developer ID/notarização macOS quando houver credenciais |
+| 7 | Generalização do framework | Um terceiro título escolhido antes do teste, pelo fluxo genérico completo: ISO, AOT, gameplay, save/load e abertura pelo cache |
 
 Escala interna, resolução de saída e FPS são registrados separadamente.
 As metas do Apple M4 continuam aproximadamente 60 FPS em 2×/4× e 8× próximo
@@ -62,13 +63,50 @@ prioridade imediata do renderer.
 |---|---|
 | M5 | Checklist diferencial e por jogo atendido, incluindo comportamento, timing, progressão/campanhas, persistência e input físico; divergências e limites dos oráculos tratados explicitamente |
 | M6 | Fidelidade e coerência de estado aceitas, áudio/DSP e transições validados, desempenho medido no caminho final e integração padrão qualificada; preservar os critérios de retirada dos componentes |
-| M7 | Pacotes/fontes/licenças/inventários verificáveis, instalação/atualização qualificadas, execução própria nos três alvos, confiança Apple, CI nativa e cobertura das opções |
+| M7 | Pacotes/fontes/licenças/inventários verificáveis, instalação/atualização qualificadas, execução própria nos três alvos, confiança Apple, CI nativa, cobertura das opções e gate final de generalização |
 
 Programas próprios, boots, replays curtos e pacotes no mesmo Mac preparado
 comprovam apenas seu escopo. Comparações conservam campos e bytes originais;
 recortes, normalização de clocks ou alteração do oráculo não encerram falhas.
 Cada entrega registra fontes/hashes, comandos, motivo real de parada,
 processos encerrados, controles negativos, revisão independente e limites.
+
+### Gate final de generalização
+
+O alvo é um framework para jogos de PS2 em geral. GoW I/II são os primeiros
+casos de validação. Manifests devem fornecer nomes, opções e conhecimento de
+compatibilidade. O fluxo genérico identifica e tenta construir uma ISO PS2
+válida sem cadastro manual do título, com `build-gs auto` no caminho nativo.
+A prova própria em Metal confere AOT, FIFO/VU, execução e abertura pelo cache;
+o terceiro jogo real mantém seu gate abaixo. [Escopo](evidence/generic-iso-profile.json).
+
+- [x] Preparar identificação/configuração genéricas, com builds e saves
+  separados por identidade, preservando os caminhos existentes dos GoWs.
+- [ ] Selecionar e registrar um terceiro jogo/edição antes de executar o
+  teste. A ISO adicional será fornecida pelo proprietário; o gate fica
+  pendente enquanto isso. Uma falha mantém o título e o critério abertos.
+- [ ] Partir de instalação sem AOT, receipt, código gerado ou save prévio
+  desse título; executar o mesmo fluxo público da release desde a ISO.
+- [ ] Alcançar menu e gameplay com progressão observável, conferir imagem,
+  áudio e comandos e fazer um ciclo real de save/load pela interface do jogo.
+- [ ] Encerrar e abrir novamente pelo cache, reutilizando EE/VU compilados e
+  recuperando o save persistente. Registrar faltas de cobertura e fallbacks.
+- [ ] Registrar edição/hashes, alvo/backend, comandos e motivos de parada,
+  com revisão independente. Validar primeiro no Mac/Metal e repetir nos
+  pacotes Linux/Vulkan e Windows/D3D12 quando esses ambientes estiverem prontos.
+
+Candidatos para ampliar a bancada, a escolher quando houver a ISO:
+
+| Título | Mecanismo/caso de referência |
+|---|---|
+| Jak and Daxter | [VIF ao coletar orbs](https://github.com/PCSX2/pcsx2/issues/4759) |
+| Metal Gear Solid 3 | [Channel/texture shuffle](https://github.com/PCSX2/pcsx2/discussions/4109) |
+| Gran Turismo 4 | [Sombras/luzes no teste B-2](https://github.com/PCSX2/pcsx2/issues/13921) |
+| Shadow of the Colossus | [Arredondamento e deriva](https://github.com/PCSX2/pcsx2/issues/11528); o relato inclui comparação com hardware indicando comportamento original |
+
+Correções atuam nos mecanismos compartilhados. O resultado entra na matriz
+por jogo/edição/plataforma; um terceiro título aprovado amplia a cobertura
+observada, sem certificar automaticamente todo o catálogo.
 
 ### Decisões e dependências
 
@@ -385,6 +423,8 @@ esticar a saída não atende ao critério.
   inteiro, ciclos e PCM no C60 em 2×. Diferenças brutas entre versões são
   preservadas. [Escopo](evidence/macos-c60-update.json).
 
+- [ ] Concluir o [gate final de generalização](#gate-final-de-generalização)
+  com o terceiro título, desde a ISO até gameplay, save/load e abertura pelo cache.
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
 - [ ] Qualificar instalação limpa e recuperação de interrupção na atualização.

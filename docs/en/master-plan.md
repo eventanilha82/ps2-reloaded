@@ -48,6 +48,7 @@ after comparing the previous execution and the candidate.
 | 4 | Final-path performance and host | Comparable focused sessions with audio, frame times and CPU/GPU/VU at 1×/2×/3×/4× and 4K output; minimize/restore/fullscreen |
 | 5 | macOS product | Accepted backend in the default flow, independent package, clean installation and recoverable updates; retire components under architecture conditions |
 | 6 | Distribution across all targets | Own builds and game runs on Linux/Vulkan and Windows/D3D12; macOS Developer ID/notarization when credentials are available |
+| 7 | Framework generalization | A third title selected before testing, through the complete generic flow: ISO, AOT, gameplay, save/load and cached launch |
 
 Internal scale, output resolution and FPS are recorded separately. Apple M4
 performance targets remain approximately 60 FPS at 2×/4× and close to 50 FPS
@@ -61,13 +62,50 @@ immediate priority.
 |---|---|
 | M5 | Differential and per-game checklists satisfied, including behavior, timing, progression/campaigns, persistence and physical input; differences and oracle limits explicitly addressed |
 | M6 | Accepted fidelity/state coherence, validated audio/DSP and transitions, measured final-path performance and qualified default integration; retain component retirement conditions |
-| M7 | Verifiable packages/sources/licenses/inventories, qualified installation/updates, own execution on all three targets, Apple trust, native CI and option coverage |
+| M7 | Verifiable packages/sources/licenses/inventories, qualified installation/updates, own execution on all three targets, Apple trust, native CI, option coverage and the final generalization gate |
 
 Own programs, boots, short replays and packages on the same prepared Mac
 prove only their stated scope. Comparisons retain original fields and bytes;
 crops, clock normalization or oracle changes do not close failures.
 Each delivery records sources/hashes, commands, actual stop reason, reaped
 processes, negative controls, independent review and limits.
+
+### Final generalization gate
+
+The target is a framework for PS2 games generally. GoW I/II are the first
+validation cases. Manifests should supply names, options and compatibility
+knowledge. The generic flow identifies and attempts to build a valid PS2 ISO
+without manual title registration, with `build-gs auto` on the native path.
+The own Metal proof checks AOT, FIFO/VU, execution and cached launch; the
+third retail game retains its gate below. [Scope](../evidence/generic-iso-profile.json).
+
+- [x] Prepare generic identification/configuration, with builds and saves
+  separated by identity, preserving existing GoW paths.
+- [ ] Select and record a third game/edition before running the test. The
+  owner will provide the additional ISO; the gate stays pending meanwhile.
+  A failure leaves that title and criterion open.
+- [ ] Start from an installation without that title's prior AOT, receipt,
+  generated code or save; run the same public release flow from the ISO.
+- [ ] Reach menu and gameplay with observable progression, check image,
+  audio and controls, and complete a real save/load through the game UI.
+- [ ] Exit and launch again from cache, reusing compiled EE/VU and restoring
+  the persistent save. Record coverage misses and fallbacks.
+- [ ] Record edition/hashes, target/backend, commands and stop reasons with
+  independent review. Validate first on Mac/Metal and repeat in Linux/Vulkan
+  and Windows/D3D12 packages when those environments are ready.
+
+Candidates to extend the test set, to be chosen when an ISO is available:
+
+| Title | Reference mechanism/case |
+|---|---|
+| Jak and Daxter | [VIF while collecting orbs](https://github.com/PCSX2/pcsx2/issues/4759) |
+| Metal Gear Solid 3 | [Channel/texture shuffle](https://github.com/PCSX2/pcsx2/discussions/4109) |
+| Gran Turismo 4 | [Shadows/lights in license B-2](https://github.com/PCSX2/pcsx2/issues/13921) |
+| Shadow of the Colossus | [Rounding and drift](https://github.com/PCSX2/pcsx2/issues/11528); the report includes a hardware comparison indicating original behavior |
+
+Fixes address shared mechanisms. Results enter the per-game/edition/platform
+matrix; a successful third title expands observed coverage without
+implicitly certifying the entire catalog.
 
 ### Decisions and dependencies
 
@@ -379,6 +417,8 @@ stretched output does not satisfy the requirement.
   retain 61 post-load images, entire final state, cycles and PCM in C60 at 2×.
   Cross-update raw state differences remain visible. [Scope](../evidence/macos-c60-update.json).
 
+- [ ] Complete the [final generalization gate](#final-generalization-gate)
+  with the third title, from ISO to gameplay, save/load and cached launch.
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
 - [ ] Qualify clean installation and recovery from interrupted updates. The
