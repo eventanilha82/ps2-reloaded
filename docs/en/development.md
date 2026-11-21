@@ -515,7 +515,15 @@ LLVM/STL. `scripts/windows_probe.ps1` records compiler/SDK,
 versions and hashes; builds `tests/windows_device.cpp`, checks PE32+ AMD64
 and runs an explicit D3D12 WARP queue/fence test. It installs no tools.
 Source uses LF through `.gitattributes`, preserving fingerprints across checkouts.
-The test starts no GS or guest CPU and opens no window/audio. Its report
-separates this prerequisite from the still-pending GS/D3D12 builder.
-This workflow will receive original-component and AOT-host checks as they
-are integrated; it is not a Windows game package.
+The same run builds the release Rust CLI with `Cargo.lock`, using the same
+cache directories as `scripts/cargo.sh`. It checks PE32+ AMD64 and runs the
+shared CLI snapshots and tests: synthetic ISO reading, Unicode/space paths,
+malformed metadata and absent builds. The ISO reader comes from the pinned
+runtime. Reports bind the `.exe`, lockfile and reader revision; read-only
+fixtures are preserved during the checks.
+
+These checks start no GS or guest CPU and open no window/audio. The CLI `.exe`
+is the orchestrator; the GS/D3D12 builder and game executable remain pending.
+The full Rust unit suite also needs separate Windows qualification. This
+workflow will receive original-component and AOT-host checks as they are
+integrated; it does not yet produce a Windows game package.

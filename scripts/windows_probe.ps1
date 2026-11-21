@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Use installed tools only. This preflight does not implement a Windows GS builder.
+# Use installed tools only. The native CLI is separate from the pending GS/game builder.
 [CmdletBinding()]
 param()
 Set-StrictMode -Version Latest
@@ -23,6 +23,11 @@ function Invoke-ProbeStep {
     $info.CreateNoWindow = $true
     $info.Environment['RUSTUP_AUTO_INSTALL'] = '0'
     $info.Environment['REA_NO_FETCH'] = '1'
+    # Windows counterpart of scripts/cargo.sh: keep dependencies/builds private.
+    $info.Environment['CARGO_HOME'] = Join-Path $repo '.cache/cargo'
+    $info.Environment['CARGO_TARGET_DIR'] = Join-Path $repo 'target'
+    $info.Environment['PYTHONUTF8'] = '1'
+    $info.Environment['PYTHONDONTWRITEBYTECODE'] = '1'
     $info.RedirectStandardOutput = $true
     $info.RedirectStandardError = $true
     $info.StandardOutputEncoding = $utf8
@@ -79,7 +84,8 @@ foreach ($entry in @(
     @{ name = 'cmake'; command = 'cmake.exe'; arguments = @('--version') },
     @{ name = 'ninja'; command = 'ninja.exe'; arguments = @('--version') },
     @{ name = 'rustc'; command = 'rustc.exe'; arguments = @('-Vv') },
-    @{ name = 'cargo'; command = 'cargo.exe'; arguments = @('-V') }
+    @{ name = 'cargo'; command = 'cargo.exe'; arguments = @('-V') },
+    @{ name = 'python'; command = 'python.exe'; arguments = @('--version') }
 )) {
     $command = (Get-Command $entry.command -CommandType Application -ErrorAction Stop).Source
     # Query installed defaults outside the checkout so a future repository
@@ -126,27 +132,66 @@ $sdk = [ordered]@{
     d3d12_header = $sdkHeader; d3d12_header_SHA256 = (Get-FileHash -LiteralPath $sdkHeader -Algorithm SHA256).Hash.ToLowerInvariant()
     linker = $linker; linker_SHA256 = (Get-FileHash -LiteralPath $linker -Algorithm SHA256).Hash.ToLowerInvariant()
 }
-$data = [IO.File]::ReadAllBytes($executable)
-if ($data.Length -lt 256 -or $data[0] -ne 0x4d -or $data[1] -ne 0x5a) { throw 'Probe is not a PE executable.' }
-$pe = [BitConverter]::ToInt32($data, 0x3c)
-if ($pe -lt 0 -or $pe -gt $data.Length - 26 -or
-    [BitConverter]::ToUInt32($data, $pe) -ne 0x4550 -or
-    [BitConverter]::ToUInt16($data, $pe + 4) -ne 0x8664 -or
-    [BitConverter]::ToUInt16($data, $pe + 24) -ne 0x20b) { throw 'Probe is not PE32+ AMD64.' }
+function Assert-NativeAmd64 {
+    param([string]$Path)
+    $data = [IO.File]::ReadAllBytes($Path)
+    if ($data.Length -lt 256 -or $data[0] -ne 0x4d -or $data[1] -ne 0x5a) { throw "Not a PE executable: $Path" }
+    $pe = [BitConverter]::ToInt32($data, 0x3c)
+    if ($pe -lt 0 -or $pe -gt $data.Length - 26 -or
+        [BitConverter]::ToUInt32($data, $pe) -ne 0x4550 -or
+        [BitConverter]::ToUInt16($data, $pe + 4) -ne 0x8664 -or
+        [BitConverter]::ToUInt16($data, $pe + 24) -ne 0x20b) { throw "Not PE32+ AMD64: $Path" }
+}
+Assert-NativeAmd64 -Path $executable
 $device = (Invoke-ProbeStep -Name 'D3D12-WARP-queue-fence' -Executable $executable -Arguments @() -Seconds 30) | ConvertFrom-Json
 if ($device.format -ne 1 -or $device.passed -ne $true -or $device.host_arch -ne 'x86_64' -or
     $device.software -ne $true -or $device.completed_fence -ne 1 -or
     $device.GS_started -ne $false -or $device.guest_CPU_started -ne $false) {
     throw 'Missing explicit software D3D12 preflight completion.'
 }
+# Compile and execute the actual project CLI, reusing the shared CLI contracts.
+# These tests read only original synthetic images, including Unicode/space paths,
+# malformed metadata and absent builds. They never run guest CPU or a game.
+$null = Invoke-ProbeStep -Name 'Rust-release-CLI' -Executable $tools['cargo'].path -Arguments @(
+    'build', '--release', '--locked', '-p', 'ps2-reloaded') -Seconds 600
+$cli = Join-Path $repo 'target/release/ps2-reloaded.exe'
+Assert-NativeAmd64 -Path $cli
+$snapshotOutput = Invoke-ProbeStep -Name 'Rust-CLI-snapshots' -Executable $tools['cargo'].path -Arguments @(
+    'test', '--release', '--locked', '-p', 'ps2-reloaded', '--test', 'snapshots') -Seconds 300
+if ($snapshotOutput -notmatch '(?m)^test result: ok[.] 1 passed; 0 failed; 0 ignored;') {
+    throw 'Missing completion of the shared ten-snapshot CLI contract.'
+}
+$priorCli = [Environment]::GetEnvironmentVariable('PS2_RELOADED_TEST_CLI', 'Process')
+try {
+    $env:PS2_RELOADED_TEST_CLI = $cli
+    $null = Invoke-ProbeStep -Name 'CLI-synthetic-inputs' -Executable $tools['python'].path -Arguments @(
+        '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_cli.py', '-v') -Seconds 180
+} finally { [Environment]::SetEnvironmentVariable('PS2_RELOADED_TEST_CLI', $priorCli, 'Process') }
+$cliTestOutput = [IO.File]::ReadAllText((Join-Path $work 'CLI-synthetic-inputs.stderr'), $utf8)
+if ($cliTestOutput -notmatch '(?m)^Ran 9 tests in .+s\r?$' -or $cliTestOutput -notmatch '(?m)^OK\r?$') {
+    throw 'Missing completion of all nine shared synthetic CLI tests without skips.'
+}
+$readerRevision = (Invoke-ProbeStep -Name 'ISO-reader-commit' -Executable (Get-Command git.exe).Source -Arguments @(
+    '-C', (Join-Path $repo 'third_party/ps2-web-recomp'), 'rev-parse', 'HEAD')).Trim()
+$cliReport = [ordered]@{
+    native_PE32plus_AMD64 = $true; executable = $cli
+    executable_SHA256 = (Get-FileHash -LiteralPath $cli -Algorithm SHA256).Hash.ToLowerInvariant()
+    Cargo_lock_SHA256 = (Get-FileHash -LiteralPath (Join-Path $repo 'Cargo.lock') -Algorithm SHA256).Hash.ToLowerInvariant()
+    ISO_reader_revision = $readerRevision
+    ISO_reader_SHA256 = (Get-FileHash -LiteralPath (Join-Path $repo 'third_party/ps2-web-recomp/scripts/disc.py') -Algorithm SHA256).Hash.ToLowerInvariant()
+    shared_CLI_snapshot_cases = 10; shared_synthetic_CLI_test_cases = 9; profile = 'release'
+    shared_CLI_snapshots_passed = $true; shared_synthetic_CLI_tests_passed = $true
+    full_Rust_unit_suite_qualified = $false; original_GS_or_guest_CPU_started = $false
+}
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 1; passed = $true; HEAD = $head
-    scope = 'Installed Windows x86_64 toolchain and explicit software D3D12 API queue/fence; no original GS or game.'
+    format = 2; passed = $true; HEAD = $head
+    scope = 'Native Windows x86_64 Rust CLI with own synthetic ISO contracts and explicit software D3D12 API queue/fence; no original GS or game.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
+    CLI = $cliReport; Windows_CLI_executable_built = $true
     Windows_GS_builder_implemented = $false; game_executable_built = $false
     physical_GPU_AV_FPS_or_game_acceptance = $false; goal_complete = $false
 }

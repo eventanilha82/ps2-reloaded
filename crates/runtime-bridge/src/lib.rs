@@ -136,7 +136,7 @@ pub fn sha256(path: &Path) -> Result<String> {
 pub fn inspect(ctx: &ContextPaths, source: &Path, manifests: &[Manifest]) -> Result<Inspection> {
     let source = source.canonicalize().context("ISO file does not exist")?;
     ensure!(source.is_file(), "Expected an ISO file");
-    let output = Command::new("python3")
+    let output = Command::new(if cfg!(windows) { "python" } else { "python3" })
         .arg("-I")
         .arg(ctx.project.join("scripts/disc_bridge.py"))
         .arg("--upstream")

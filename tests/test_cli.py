@@ -23,10 +23,16 @@ class CliTests(unittest.TestCase):
         self.work = Path(self.scratch.name)
 
     def tearDown(self):
+        # Windows denies deleting read-only files; restore only our own fixtures
+        # after all preservation assertions have completed.
+        if os.name == "nt":
+            for fixture in self.work.iterdir():
+                if fixture.is_file():
+                    fixture.chmod(0o600)
         self.scratch.cleanup()
 
     def run_cli(self, *args):
-        return subprocess.run([str(CLI), "--project", str(ROOT), *map(str, args)], capture_output=True, text=True, timeout=15)
+        return subprocess.run([str(CLI), "--project", str(ROOT), *map(str, args)], capture_output=True, text=True, encoding="utf-8", timeout=15)
 
     def test_help_and_bad_arguments(self):
         result = self.run_cli("--help")

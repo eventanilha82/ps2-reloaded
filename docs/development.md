@@ -521,7 +521,15 @@ Windows x86_64 no perfil `windows-2022`/VS2022, com LLVM e STL compatíveis.
 e hashes; compila `tests/windows_device.cpp`, confere PE32+ AMD64 e executa
 um teste explícito de fila/fence D3D12 sobre WARP. Não instala ferramentas.
 As fontes usam LF por `.gitattributes`, preservando fingerprints entre checkouts.
-O teste não inicia o GS ou CPU convidada, nem abre janela/áudio. O relatório
-separa esse pré-requisito do builder GS/D3D12, que permanece pendente.
-Este workflow receberá os testes do componente original e do host AOT à
-medida que forem integrados; não é um pacote de jogo Windows.
+A mesma execução compila a CLI Rust em release com `Cargo.lock`, usando os
+mesmos diretórios de cache de `scripts/cargo.sh`. Confere PE32+ AMD64 e executa
+os snapshots e os testes de CLI compartilhados: leitura de ISOs sintéticas,
+caminhos com Unicode/espaços, metadados inválidos e ausência de builds. O leitor
+ISO vem do runtime fixado. Os relatórios vinculam o `.exe`, lockfile e revisão
+do leitor; as fixtures somente leitura são preservadas durante as verificações.
+
+Esses checks não iniciam GS ou CPU convidada, nem abrem janela/áudio. O `.exe`
+da CLI é o orquestrador; o builder e o executável de jogo GS/D3D12 permanecem
+pendentes. A suíte unitária Rust completa também mantém qualificação própria
+no Windows. Este workflow receberá os testes do componente original e do host
+AOT à medida que forem integrados; ainda não produz um pacote de jogo Windows.

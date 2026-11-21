@@ -8,6 +8,13 @@ on:
       - .github/workflows/windows-native.yml
       - scripts/windows_probe.ps1
       - tests/windows_device.cpp
+      - tests/test_cli.py
+      - tests/synthetic.py
+      - scripts/disc_bridge.py
+      - crates/**
+      - Cargo.toml
+      - Cargo.lock
+      - games/**
 
 permissions:
   contents: read
@@ -18,13 +25,20 @@ concurrency:
 
 jobs:
   preflight:
-    name: Windows x86_64 installed tools and software D3D12 preflight
+    name: Windows x86_64 native Rust CLI and software D3D12 preflight
     runs-on: windows-2022
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Installed compiler/SDK and explicit WARP queue/fence
+      - name: Pinned ISO reader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: snuri00/ps2-web-recomp
+          ref: e026b971324068773eed88bf502437de9e581b6b
+          path: third_party/ps2-web-recomp
+          persist-credentials: false
+      - name: Installed tools, WARP and native CLI contracts on own ISO fixtures
         shell: pwsh
         run: ./scripts/windows_probe.ps1
