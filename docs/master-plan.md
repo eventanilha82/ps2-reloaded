@@ -179,6 +179,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
 
 ### M6 — GPU, desempenho e qualidade
 
+- [x] Capacidade de estado nativo C78: teto Metal/Vulkan de 576 MiB com
+  limites internos preservados. Casos próprios 1×/4×, resave/continuação
+  integrais e recusas conferidos no Mac e Linux ARM64 por software;
+  regressão 2× dos GoWs preservada. Máquina inteira grande, jogos Linux e
+  aceite AV/FPS continuam abertos. [Escopo](evidence/native-state-capacity.json).
 - [x] Histórico ocioso GS5: preservar os dois contadores do VSync anterior,
   com desenho/IMAGE separados em Metal e Vulkan. Retomadas curtas dos dois
   GoWs em 2× conservam estado GS5 inteiro, ciclos, duas imagens amostradas e

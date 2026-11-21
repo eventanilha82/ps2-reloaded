@@ -2,6 +2,10 @@
 // Own integration caller for the unchanged host and public state-request API.
 #include "ps2/state_request.hpp"
 #include "ps2/system.hpp"
+#include "ps2/state.hpp"
+#include "gs_wgpu/AotSession.h"
+#include "gs_wgpu/runtime/RuntimeBridge.h"
+#include <limits>
 #include <atomic>
 #include <cstdio>
 #include <string>
@@ -31,10 +35,39 @@ void enqueue() {
 }
 }
 
+int section_limits(int argc, char** argv) {
+    const int result = ps2_reloaded_original_aot_main(argc, argv);
+    bool passed = result == 0;
+    ps2::state::Writer before;
+    ps2::gs::native_backend::state(before);
+    unsigned checks = 0;
+    for (const std::uint32_t size : {267u, std::uint32_t(gswgpu::AotSession::maxSnapshotBytes + 1), std::numeric_limits<std::uint32_t>::max()}) {
+        ps2::state::Writer header;
+        header.tag(std::string_view(ps2::gs::native_backend::backend_name()) == "metal" ? "GSMETAL1" : "GSVULK1");
+        auto count = size; std::uint64_t frame = 0; header.pod(count); header.pod(frame);
+        ps2::state::Reader reader(header.out.data(), header.out.size());
+        bool caught = false;
+        try { ps2::gs::native_backend::state(reader); }
+        catch (const std::runtime_error& error) { caught = std::string_view(error.what()) == "GS AOT state section length is invalid"; }
+        passed = passed && caught; ++checks;
+    }
+    ps2::state::Writer after;
+    ps2::gs::native_backend::state(after);
+    passed = passed && before.out == after.out;
+    std::fprintf(stderr, "GS_SECTION_LIMIT_TEST checks=%u actual_runtime_result=%d passed=%d\n", checks, result, passed);
+    return passed ? result : 3;
+}
+
 int ps2_reloaded_aot_main(int argc, char** argv) {
     if (argc < 5) return 2;
     mode = argv[1];
     path = argv[2];
+    if (mode == "section-limits") {
+        std::vector<char*> args{argv[0]};
+        for (int i = 3; i < argc; ++i) args.push_back(argv[i]);
+        args.push_back(nullptr);
+        return section_limits(static_cast<int>(args.size() - 1), args.data());
+    }
     if (mode != "save-early" && mode != "save-tail" && mode != "load-tail" &&
         mode != "save-error-tail" && mode != "bad-load" && mode != "contended-tail" &&
         mode != "closing-race") return 2;

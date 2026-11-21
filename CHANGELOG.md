@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Capacidade de snapshots (C78):** Vulkan compartilha o teto nativo de
+  576 MiB com Metal; formatos, compressão, validações e limites internos preservados.
+  Regressão própria de estado grande e continuação em processo novo; ponte
+  e replays 2× dos dois GoWs conferidos.
+
 - **Pedidos de snapshot (C77):** save pendente atendido no ponto seguro ao
   encerrar; fila fechada, callbacks/cancelamentos explícitos e erros reais
   propagados. Codec, clocks e código dos jogos preservados. Controles próprios

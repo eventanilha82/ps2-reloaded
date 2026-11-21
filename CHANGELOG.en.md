@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Snapshot capacity (C78):** Vulkan shares Metal's native 576 MiB cap;
+  formats, compression, validation and sub-bounds retained. Own large-state
+  and fresh-process continuation regression; bridge limits and both GoWs'
+  2× replays checked.
+
 - **Snapshot requests (C77):** pending saves serviced at the shutdown safe
   point; closed enqueue, explicit completion/cancellation and actual errors
   propagated. Codec, clocks and guest code preserved. Own controls and both

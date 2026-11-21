@@ -107,7 +107,7 @@ ter metadados que `SetTag` não reconstitui quando `NLOOP` é zero.
 
 Registros tipados em little endian e frames Zstd de nível 1 têm limites
 explícitos: 256 targets, 512 MiB de pixels brutos, 65.536 regiões sujas e
-65.536 transferências. O envelope Metal admite até 576 MiB; o payload do
+65.536 transferências. O envelope nativo Metal/Vulkan admite até 576 MiB; o payload do
 Freeze continua limitado a 16 MiB. Geometria, formatos, cursores, comprimentos,
 compressão e vínculo GIF são conferidos antes de `Defrost`. Falha de alocação
 GPU posterior não tem garantia de rollback transacional. Readbacks e esperas
@@ -741,6 +741,17 @@ existe, o plano S8; slots de stencil ausente são zero explícito. Dados não
 zero nesses slots e capacidades diferentes são recusados antes de Defrost.
 As cópias respeitam layouts/barreiras e coerência VMA; o staging só é consumido
 após conferir a fence da fila original. Não há espera nova por frame.
+
+O teto nativo de 576 MiB é compartilhado entre save, load e a seção da ponte;
+GS/wgpu conserva 18 MiB. O tamanho codificado inclui targets comprimidos,
+portanto pixels brutos maiores que 18 MiB não bastam para testar o limite.
+O programa próprio usa uploads GPU pouco compressíveis em 1×/4×, altera e
+restaura os targets e exige resave byte a byte igual. Uma segunda execução
+carrega o arquivo e produz continuação integralmente igual. Recusas de
+formato/checksum/layout/escala conservam os dados vivos; três cabeçalhos
+inválidos exercitam a ponte antes de alocar o payload. Não é um teste de
+576 MiB ou de retomada grande da máquina inteira.
+[Capacidade e limites](evidence/native-state-capacity.json).
 
 Esse contrato pertence ao componente. As famílias de snapshots do runner
 C68 e a homologação dos jogos Linux não são ampliadas por ele.

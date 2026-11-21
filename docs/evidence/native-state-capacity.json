@@ -1,0 +1,257 @@
+{
+  "format": 1,
+  "date": "2026-11-21",
+  "source_base_commit": "f582f21803baa0426aa4019b5243a76190f65630",
+  "scope": "Native GS state envelope capacity shared by Metal/Vulkan, preserving serializer, compressed targets, sub-bounds, checksums and pre-mutation validation. Current own Metal and local LinuxARM64 software-Vulkan execution plus actual-game Mac regression.",
+  "source_sha256": {
+    "crates/runtime-bridge/src/gs_component.rs": "177a761b08c3c9b8180c542fbda64cd06c6df509c34104964ea018261e604aa0",
+    "native/gs_wgpu/AotSession.h": "6cdfd9a2e7c32c31bc95896a9f7b5d6bcffc4f6e399ffb4c6034c4bbd22ca0bd",
+    "native/gs_wgpu/CMakeLists.txt": "f2d985ac5a97e374c09085c5ec5414de1bf99de19da11f47065b3a65ee40a709",
+    "native/gs_wgpu/standalone/CMakeLists.txt": "77d2f61b1aec938b12b1909e3bf5266b1d89f227f7ac301d3fc635860ea3abf6",
+    "native/gs_wgpu/tests/native_state.cpp": "fd05b2bc186c8392fb758c70f91a4693859e8226ffdf760df6963e822202fe67",
+    "scripts/gs_iso_smoke.py": "7485c04d99247daeef467b8c5f872b0c4f3627075ae2ca7fde370b299970e753",
+    "scripts/gs_state_smoke.py": "95f2614d9a0f5d8c19fdc82b7c89b951a25f42684f8993117b9a9611c760601f",
+    "scripts/state_request_smoke.py": "d5fdf6b8fef9b72c466b3949268558934b1c3e3ca15700d7e82903550320f6df",
+    "tests/state_requests.cpp": "b58d3c1f0e68535167eec4f4c6326738d4d12213f9bc7346d93552fc474bfd66"
+  },
+  "implementation": {
+    "runtime_behavior_change": "AotSession.h uses PS2_RELOADED_GS_NATIVE for the existing576MiB envelope bound; Metal output and experimental wgpu18MiB policy retain their conditions.",
+    "before_header_SHA256": "73fd075df439e40446d80219bb717ef73c99bce8f46893300c4148a1f1ff2a6b",
+    "after_header_SHA256": "6cdfd9a2e7c32c31bc95896a9f7b5d6bcffc4f6e399ffb4c6034c4bbd22ca0bd",
+    "native_envelope_max_bytes": 603979776,
+    "experimental_wgpu_envelope_max_bytes": 18874368,
+    "frontend_max_bytes_unchanged": 16777216,
+    "aggregate_target_raw_pixels_max_bytes_unchanged": 536870912,
+    "codec_or_format_changed": false,
+    "renderer_guest_clock_or_DSP_changed": false,
+    "build_contract": "Own state test source belongs to component identity; its executable architecture/SHA is verified and recorded by Rust. Smoke checks that exact component origin and executable before launching the test."
+  },
+  "baseline": {
+    "own_real_Vulkan_component_arch": "LinuxARM64",
+    "device": "llvmpipe software Vulkan",
+    "scale": 4,
+    "physical_target_bytes": 33030144,
+    "encoded_target_bytes": 24889621,
+    "old_envelope_bound_bytes": 18874368,
+    "save_refused_exact_error": "GS snapshot exceeds its bound",
+    "small_1x_saved_bytes": 5751272,
+    "compressible_4x_control_did_not_exceed_the_bound": true,
+    "prior_nonqualifying_attempts_retained": true
+  },
+  "macOS_ARM64_Metal": {
+    "ISO_Rust_AOT_native_flow_passed": true,
+    "native_states": [
+      {
+        "scale": 1,
+        "saved_bytes": 5980595,
+        "physical_target_bytes": 2064384,
+        "encoded_target_bytes": 1785366,
+        "writer_checks": 27,
+        "reader_checks": 24,
+        "resave_whole_byte_equality_checked": true,
+        "whole_continuation_equal": true,
+        "saved_SHA256": "92f55d2e191cd1b13779d83b2537ce92b0ac892949b21784eb368a16447f9fba",
+        "continuation_SHA256": "0f489d6fc39b7f8ea1913ce1b4561a5e5d94926e6f1da5e3eb527a594e5d1621"
+      },
+      {
+        "scale": 4,
+        "saved_bytes": 32754864,
+        "physical_target_bytes": 33030144,
+        "encoded_target_bytes": 28559635,
+        "writer_checks": 27,
+        "reader_checks": 24,
+        "resave_whole_byte_equality_checked": true,
+        "whole_continuation_equal": true,
+        "saved_SHA256": "dff443d525b201066da96f29d99b44468562eac9fc4b8c72fb9f8234be5e097b",
+        "continuation_SHA256": "149d0668c9837cdd7e35dec371781dca4c57c68d06f275ef00cffcfc41466da1"
+      }
+    ],
+    "existing_request_API_cases": 18,
+    "actual_bridge_length_controls": 3
+  },
+  "Linux_ARM64_Vulkan": {
+    "build": "Isolated current CMake component on existing installed tools; original source/control archives preserved. Separate from Rust/x86 CI.",
+    "device": "llvmpipe software Vulkan",
+    "native_states": [
+      {
+        "scale": 1,
+        "saved_bytes": 5751272,
+        "physical_target_bytes": 2064384,
+        "encoded_target_bytes": 1556043,
+        "writer_checks": 27,
+        "reader_checks": 24,
+        "resave_whole_byte_equality_checked": true,
+        "whole_continuation_equal": true,
+        "saved_SHA256": "54f43eae397ce1b08a731a54e6238e587845d26dabc21fd7de09f176757c82c0",
+        "continuation_SHA256": "a8d5ddeace063b4ede484d9248e01208f9551a795c5e7542fdead392c464a309"
+      },
+      {
+        "scale": 4,
+        "saved_bytes": 29084850,
+        "physical_target_bytes": 33030144,
+        "encoded_target_bytes": 24889621,
+        "writer_checks": 27,
+        "reader_checks": 24,
+        "resave_whole_byte_equality_checked": true,
+        "whole_continuation_equal": true,
+        "saved_SHA256": "736264f71b3f212ddb53b658a9d1223978f4e39dbddc50c3fe02f45706c79500",
+        "continuation_SHA256": "c2c658b15853faad3a85380144e1449a8ebbe5f288fb4dbcaea922b3ae1ec93d"
+      }
+    ],
+    "original_component_checks": 172,
+    "old_control_sources_and_archives_preserved": true
+  },
+  "actual_GoW_Metal_regression": {
+    "scale": 2,
+    "new_runs": 16,
+    "same_qualified_component_reused_without_duplicate_cache": true,
+    "AOT_headers_unchanged_per_game": 13,
+    "checks": {
+      "gow1": {
+        "prefix": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "resumed": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "continuous": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "terminal": {
+          "whole_exact_halt_checkpoint_equals_ordinary_checkpoint": true,
+          "whole_final_resumed_equals_continuous": true,
+          "full_WAV_PCM_resumed_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true,
+          "scratch_card_unchanged": true
+        }
+      },
+      "gow2": {
+        "prefix": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "resumed": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "continuous": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "terminal": {
+          "whole_exact_halt_checkpoint_equals_ordinary_checkpoint": true,
+          "whole_final_resumed_equals_continuous": true,
+          "full_WAV_PCM_resumed_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true,
+          "scratch_card_unchanged": true
+        }
+      }
+    },
+    "protected_pins": 1139,
+    "new_raw_game_state_or_WAV_files": false,
+    "daily_default_promoted": false
+  },
+  "acceptance": {
+    "scripts_check_native": true,
+    "Linux_x86_64_execution": "Required in exact-source native CI; Mac and local ARM64 records here do not claim that platform.",
+    "whole_machine_large_state_restore_qualified": false,
+    "physical_AV_or_FPS_qualified": false,
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  },
+  "receipts": [
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-implementation-plan-01/plan.json",
+      "sha256": "a3f07c619589a721e46c1a352e204e606480f793be214729563573a430d4d490",
+      "bytes": 3703
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-Vulkan-bound-baseline-05/result.json",
+      "sha256": "77b81101cf9f689c1d64076888ac6f42b2db25fba8f31c54d346f986254d715c",
+      "bytes": 1664
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-Vulkan-bound-baseline-05/guest/result.json",
+      "sha256": "c7b3672b87d104baadc773a9ad2c0311d2e02410097f0deb61b027b6bd06df02",
+      "bytes": 5575
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-baseline-review.json",
+      "sha256": "a2e2d29299cffed98fefad146b4bffaeb444cd1d3cc5aed6ae4befc51a90c813",
+      "bytes": 5767
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-code-01/before-hash-errata.json",
+      "sha256": "aa25f6788074c0c64f7eb9d33f01856bccec6d337aedd3a539d39fea8b69b6be",
+      "bytes": 1514
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-static-review.json",
+      "sha256": "692cf672d3da09365514978bb5c3679c603f453c2b65eb87a28c3becb6612e0d",
+      "bytes": 4908
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-own-Mac-01/result.json",
+      "sha256": "f4bc84a7a34d0b050ea8e2df85ddfdb6234bd4b7e7bc54a1b178f2aa4c9cf714",
+      "bytes": 14951
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-Linux-component-01/guest/result.json",
+      "sha256": "2bd4baed8ee57a6f64d088688a7f25c8ae7a3b6ac9f80d9626670bb2ceb03cce",
+      "bytes": 9262
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-games-build-01/result.json",
+      "sha256": "740971a1fbb07e0e3a3c92e90f6dd63655dc4738be88a7e66db1e25e1316c266",
+      "bytes": 84403
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-games-replay-01/result.json",
+      "sha256": "9ced5446a221cded5e2158bbe34680a0f70463f8df5382adc6b71750f2922c30",
+      "bytes": 27163
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-native-check-01/result.json",
+      "sha256": "e6a034c17c484698a2394470575600a20caaf6cca15559b1b269d0b6351c5b41",
+      "bytes": 385
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C78-environment-stop-02/result.json",
+      "sha256": "35edc8b115872ed9e081470ab21fe42f79ac56d26a1422395741c3b49ed8f14c",
+      "bytes": 1167
+    }
+  ],
+  "limits": [
+    "Own high-entropy uploads validate transport of actual GPU targets, not natural game entropy or independent PS2 raster/depth correctness.",
+    "No stress at576MiB, no end-to-end whole-machine large-state restore, no Linux commercial games, Windows, physical input/window/audio or sustained FPS/4K acceptance.",
+    "Fresh-process component continuation files and same-process resaves are compared as complete bytes. Target hashes supplement those comparisons.",
+    "All tests retain native format/layout/scale/source/checksum refusal checks and the512MiB raw target aggregate budget; later GPU allocation failure still has no transactional rollback guarantee.",
+    "The existing Mac C77 game controls and daily profiles remain; wgpu retirement and final native adoption await the full acceptance gates."
+  ]
+}

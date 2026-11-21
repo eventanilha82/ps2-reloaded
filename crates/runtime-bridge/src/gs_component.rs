@@ -167,6 +167,7 @@ pub fn build_for_backend(
         "VulkanDevice.h",
         "VulkanDevice.cpp",
         "tests/vulkan.cpp",
+        "tests/native_state.cpp",
         "MetalDevice.mm",
         "GSDeviceWGPU.h",
         "GSDeviceWGPUDisplay.cpp",
@@ -414,6 +415,16 @@ pub fn build_for_backend(
     } else {
         build.join("adapter/ps2_reloaded_gs_aot_checks")
     };
+    let state_checks_sha256 = if backend != Backend::Wgpu {
+        let executable = build.join("adapter/ps2_reloaded_gs_state_checks");
+        ensure!(
+            native_arch(&executable)? == std::env::consts::ARCH,
+            "GS state check binary architecture differs from the host"
+        );
+        Some(sha256(&executable)?)
+    } else {
+        None
+    };
     let targets = build.join("GSComponentTargets.cmake");
     ensure!(
         native_arch(&checks)? == std::env::consts::ARCH,
@@ -470,6 +481,7 @@ pub fn build_for_backend(
             "GS_library_sha256":sha256(&build.join("libps2_reloaded_gs_core.a"))?,
             "checks_sha256":sha256(&checks)?,
             "aot_checks_sha256":sha256(&aot_checks)?,
+            "native_state_checks_sha256":state_checks_sha256,
             "targets_export_sha256":sha256(&targets)?,"archive_sha256":archives,
             "aot_library_sha256":sha256(&build.join("adapter/libps2_reloaded_gs_aot.a"))?
         }))?,

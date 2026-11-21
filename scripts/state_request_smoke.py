@@ -102,6 +102,10 @@ def check_matrix(executable, host_args, directory, env, bounded):
             raise RuntimeError('Expected writer failure was not observed')
         results.append({'mode': mode, 'exit': expected, 'accepted': int(match[2]), 'rejected': int(match[3]),
                         'completed': int(match[4]), 'runtime_result': int(match[9]), 'passed': True})
+    length_log = execute(bounded, [str(executable), 'section-limits', 'unused', *host_args],
+                         directory, env, 'section-limits')
+    if 'GS_SECTION_LIMIT_TEST checks=3 actual_runtime_result=0 passed=1' not in length_log:
+        raise RuntimeError('Native bridge section-size controls failed: ' + length_log[-4000:])
     # Only freshly generated own-fixture state outputs are compacted here.
     retained = []
     for name in ('early.state', 'tail.state'):
@@ -116,7 +120,7 @@ def check_matrix(executable, host_args, directory, env, bounded):
         retained.append({'file': str(target), 'raw_SHA256': digest, 'encoded_SHA256': sha(target)})
         p.unlink()
     result = {'passed': True, 'scope': 'Own headless caller over original host/runtime; callback/queue shutdown only, not physical input/window/audio.',
-              'cases': results, 'retained': retained, 'sentinel_preserved': True,
+              'cases': results, 'retained': retained, 'sentinel_preserved': True, 'GS_section_length_checks': 3,
               'race_accepted': sum(x['accepted'] for x in results if x['mode'] == 'closing-race'),
               'race_rejected': sum(x['rejected'] for x in results if x['mode'] == 'closing-race')}
     (directory / 'result.json').write_text(json.dumps(result, indent=2) + '\n')

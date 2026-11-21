@@ -178,6 +178,11 @@ and full campaigns explicit.
 
 ### M6 — GPU, performance and quality
 
+- [x] C78 native state capacity: shared Metal/Vulkan 576 MiB cap, retaining
+  sub-bounds. Own 1×/4× cases, whole resave/continuation and refusals checked
+  on Mac and software Linux ARM64; GoW 2× regression retained. Large states of the whole machine, Linux games and AV/FPS acceptance
+  remain open.
+  [Scope](../evidence/native-state-capacity.json).
 - [x] GS5 idle history: retain both previous-VSync counters, with separate
   draw/IMAGE controls on Metal and Vulkan. Short both-game 2× restores keep
   whole GS5 state, cycles, two sampled images and WAV/PCM across comparable

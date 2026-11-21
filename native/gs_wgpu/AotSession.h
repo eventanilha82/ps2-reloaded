@@ -54,7 +54,7 @@ public:
     // with their missing-history limits. Interlace and
     // original-core flush invariance keep separate gates. Cached FIFO reads
     // omitted by Freeze v9 remain explicitly refused.
-#ifdef PS2_RELOADED_GS_METAL
+#ifdef PS2_RELOADED_GS_NATIVE
     static constexpr std::size_t maxSnapshotBytes = 576u << 20;
 #else
     static constexpr std::size_t maxSnapshotBytes = (18u << 20);

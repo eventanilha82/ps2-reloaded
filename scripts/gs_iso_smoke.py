@@ -21,6 +21,7 @@ from synthetic import make_iso
 from native_gs_iso_fixture import fixture, COLOR, PIXEL_MAILBOX, DISCOVERED_ENTRY, DISCOVERY_MAILBOX, DISCOVERY_VALUE, VU_MAILBOX, VU_VALUE
 from boot_identity_fixture import read_ram
 from ee_reference_smoke import bounded as run_bounded
+from gs_state_smoke import check as check_native_states
 from virtual_display import x11
 from gs_smoke import interrupted
 from state_request_smoke import build_checks as build_state_checks, check_matrix as check_state_matrix, execute as execute_state_test
@@ -288,12 +289,16 @@ def main():
         owned_resource.write_bytes(original)
         owned_resource.chmod(mode)
     bounded([*cli, 'verify', 'gsprobe', '--native-gs'], invocation, env, 'verify-retained', 30)
+    origins = [p for p in (project / '.work/gs-wgpu/component').glob('*/origin.json') if sha(p) == origin['component_origin_sha256']]
+    if len(origins) != 1:
+        raise RuntimeError('Expected the one actual native GS component origin')
+    component = json.loads(origins[0].read_text())
+    native_states = check_native_states(origins[0].parent / 'build/adapter/ps2_reloaded_gs_state_checks',
+        component['resource_directory'], invocation / 'native-states', env, bounded, component['native_state_checks_sha256'])
     component_report = None
     if args.component_checks:
-        origins = [p for p in (project / '.work/gs-wgpu/component').glob('*/origin.json') if sha(p) == origin['component_origin_sha256']]
-        if len(origins) != 1 or sys.platform != 'linux':
-            raise RuntimeError('Expected the one actual native Vulkan component origin')
-        component = json.loads(origins[0].read_text())
+        if sys.platform != 'linux':
+            raise RuntimeError('Component checks require native Vulkan on Linux')
         binary = origins[0].parent / 'build/adapter/ps2_reloaded_gs_vulkan_checks'
         bounded([sys.executable, str(ROOT / 'tests/shaderc_probe.py'), str(origins[0].parent / 'build/libshaderc_shared.so.1')], invocation, env, 'shaderc-CAPI', 30)
         component_report = bounded([str(binary), component['resource_directory']], invocation, env, 'original-GS-component', 120)
@@ -352,6 +357,7 @@ def main():
         'VU_literal_effect': VU_VALUE, 'no_MSCAL_effect_control': 0,
         'whole_resumed_state_equal': True, 'whole_terminal_resumed_state_equal': True,
         'CLI_save_failure_result_checked': True, 'state_request_API': api_report,
+        'native_large_state': native_states,
         'X11_terminal_save_modes': ['normal', 'warm'] if args.virtual_window else [],
         'retained': retained, 'refusals': refusals,
         'component_checked': component_report is not None, 'virtual_window_checked': args.virtual_window,

@@ -104,7 +104,7 @@ when `NLOOP` is zero.
 
 Typed little-endian records and level-1 Zstd frames have explicit limits:
 256 targets, 512 MiB raw pixels, 65,536 dirty regions and 65,536 transfers.
-The Metal envelope allows up to 576 MiB; native Freeze payload remains
+The native Metal/Vulkan envelope allows up to 576 MiB; native Freeze payload remains
 limited to 16 MiB. Geometry, formats, cursors, lengths, compression and GIF
 binding are checked before `Defrost`. Later GPU allocation failure has no
 transactional rollback guarantee. Readbacks/waits occur at state boundaries,
@@ -724,6 +724,17 @@ when present; absent-stencil slots are explicit zero. Nonzero absent slots
 and differing capabilities are rejected before Defrost. Copies respect
 layouts/barriers and VMA coherence; staging data is consumed only after
 checking the original queue fence. No new per-frame wait is introduced.
+
+The native 576 MiB cap is shared by save, load and the bridge section;
+GS/wgpu retains 18 MiB. Encoded size includes compressed targets, so more
+than 18 MiB of raw pixels alone does not exercise that boundary. The own
+program uses low-compressibility GPU uploads at 1×/4×, mutates/restores
+targets and requires a byte-identical resave. A second process loads the
+file and produces an identical complete continuation. Format/checksum/
+layout/scale refusals preserve live data; three invalid length headers
+exercise the bridge before payload allocation. This is neither a 576 MiB
+stress test nor a large whole-machine continuation qualification.
+[Capacity and limits](../evidence/native-state-capacity.json).
 
 This contract belongs to the component. It does not extend C68 runner snapshot
 families or Linux game qualification.
