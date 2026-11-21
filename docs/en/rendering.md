@@ -44,6 +44,21 @@ the size history below corrects the isolated GoW I restore difference.
 C56 extends GS/Metal target retention; complete game state, FPS/audio and
 other platforms retain their own acceptance criteria.
 
+## GIF boundary alignment
+
+The runtime may supply VIF DIRECT payloads at a four-byte-aligned address.
+The original GS uses SIMD reads requiring 16-byte alignment.
+`AotSession::transfer` accepts whole qwords without imposing that alignment
+on callers: unaligned input uses a session-owned buffer of 16-byte-aligned
+elements, reused as needed. Already aligned input goes directly to the
+frontend.
+
+Copying follows path/size validation under the existing mutex/owner and
+preserves bytes, order and counts. Scratch storage is not serialized. The
+regression covers all three paths, offsets 0–15 and whole/split packets,
+with varying in-payload RGBA and literal whole-FIFO pixels.
+[Contract and scope](../evidence/gs-transfer-alignment.json).
+
 ## Target-size history in snapshots
 
 The GS cache retains native dimensions by BP/BW/PSM, with MRU order and expiry

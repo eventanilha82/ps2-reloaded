@@ -179,6 +179,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
 
 ### M6 — GPU, desempenho e qualidade
 
+- [x] Fronteira GIF C81: entradas VIF desalinhadas recebem o alinhamento
+  SIMD original sem alterar bytes ou decoder. 96 casos em Metal/Linux x86
+  traduzido, estados anteriores e regressão 2× dos dois GoWs conferidos;
+  cenas Linux e AV/FPS mantêm aceite próprio. [Escopo](evidence/gs-transfer-alignment.json).
+
 - [x] Capacidade de estado nativo C78: teto Metal/Vulkan de 576 MiB com
   limites internos preservados. Casos próprios 1×/4×, resave/continuação
   integrais e recusas conferidos no Mac e Linux ARM64 por software;

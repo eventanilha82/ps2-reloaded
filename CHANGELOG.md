@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Alinhamento GIF (C81):** a ponte fornece entradas alinhadas em 16 bytes
+  ao GS original, com scratch reutilizado apenas quando necessário. Corrige
+  falha de payload VIF no x86; decoder, shaders, AOT e formatos preservados.
+  Regressão própria e replays Metal 2× dos dois jogos conferidos.
+
 - **Capacidade de snapshots (C78):** Vulkan compartilha o teto nativo de
   576 MiB com Metal; formatos, compressão, validações e limites internos preservados.
   Regressão própria de estado grande e continuação em processo novo; ponte

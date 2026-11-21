@@ -110,6 +110,9 @@ struct AotSession::Impl {
     std::uint32_t field = 0;
     bool live = false, hasFrame = false;
     double priorPrimitives = 0;
+    struct alignas(16) TransferWord { std::array<std::uint8_t, 16> bytes; };
+    static_assert(sizeof(TransferWord) == 16 && alignof(TransferWord) == 16);
+    std::vector<TransferWord> transferWords;
 
     explicit Impl(unsigned scale) : scale(scale) {}
     void requireOwner() const {
@@ -213,10 +216,19 @@ void AotSession::transfer(unsigned path, std::span<const std::uint8_t> bytes)
     const std::lock_guard lock(impl->mutex); impl->requireOwner();
     if (path < 1 || path > 3 || (!bytes.empty() && !bytes.data())) throw std::invalid_argument("Invalid GS GIF path/data");
     const auto count = qwords(bytes.size()); if (!count) return;
+    const auto* data = bytes.data();
+    // VIF DIRECT payloads may start at a 32-bit word. The original GS uses
+    // aligned SIMD loads, so stage only pointers that violate its contract.
+    if (reinterpret_cast<std::uintptr_t>(data) % 16) {
+        if (impl->transferWords.size() < count) impl->transferWords.resize(count);
+        auto* aligned = reinterpret_cast<std::uint8_t*>(impl->transferWords.data());
+        std::memcpy(aligned, data, bytes.size());
+        data = aligned;
+    }
     switch (path) {
-    case 1: g_gs_renderer->Transfer<3>(bytes.data(), count); break;
-    case 2: g_gs_renderer->Transfer<1>(bytes.data(), count); break;
-    case 3: g_gs_renderer->Transfer<2>(bytes.data(), count); break;
+    case 1: g_gs_renderer->Transfer<3>(data, count); break;
+    case 2: g_gs_renderer->Transfer<1>(data, count); break;
+    case 3: g_gs_renderer->Transfer<2>(data, count); break;
     }
     impl->counts.qwords += count; impl->countPrimitives();
 }

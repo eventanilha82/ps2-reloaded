@@ -58,6 +58,46 @@ void draw(gswgpu::AotSession& session, u32 color) {
     session.readFifo({reinterpret_cast<u8*>(pixels.data()), sizeof(pixels)});
     require(std::all_of(pixels.begin(), pixels.end(), [=](u32 value) { return value == color; }), "literal draw/FIFO");
 }
+void alignment_checks(gswgpu::AotSession& session) {
+    for (unsigned path = 1; path <= 3; ++path) {
+        for (unsigned offset = 0; offset < 16; ++offset) {
+            for (unsigned split = 0; split < 2; ++split) {
+                session.reset(true);
+                send(session, {{GIF_A_D_REG_PRMODECONT, 1}, {GIF_A_D_REG_FRAME_1, 1ULL << 16},
+                    {GIF_A_D_REG_ZBUF_1, 1ULL << 32}, {GIF_A_D_REG_XYOFFSET_1, 0},
+                    {GIF_A_D_REG_SCISSOR_1, (63ULL << 16) | (63ULL << 48)},
+                    {GIF_A_D_REG_TEST_1, 0x30000}, {GIF_A_D_REG_COLCLAMP, 1},
+                    {GIF_A_D_REG_PRIM, 6}, {GIF_A_D_REG_RGBAQ, 0x3f80000080000000ULL}});
+                const u32 color = 0x80000000u | (path << 16) | (offset << 8) | (split ? 0x7du : 0x2bu);
+                const Qword rgba{u64(color & 255) | (u64((color >> 8) & 255) << 32),
+                    u64((color >> 16) & 255) | (u64(color >> 24) << 32)};
+                const std::array<Qword, 5> packet{{
+                    {2ULL | (1ULL << 15) | (2ULL << 60), GIF_REG_RGBA | (GIF_REG_XYZ2 << 4)},
+                    rgba, {0, 0}, rgba, {1024ULL | (1024ULL << 32), 0}}};
+                alignas(16) std::array<u8, sizeof(packet) + 31> storage;
+                storage.fill(0xa5); std::memcpy(storage.data() + offset, packet.data(), sizeof(packet));
+                const auto original = storage;
+                const auto before = session.statistics().qwords;
+                const std::span<const u8> bytes(storage.data() + offset, sizeof(packet));
+                if (split) {
+                    session.transfer(path, bytes.first(16));
+                    session.transfer(path, bytes.subspan(16));
+                } else {
+                    session.transfer(path, bytes);
+                }
+                require(storage == original, "all input bytes and guards preserved");
+                require(session.statistics().qwords - before == packet.size(), "aligned and staged qword counts");
+                send(session, {{GIF_A_D_REG_BITBLTBUF, 1ULL << 16}, {GIF_A_D_REG_TRXPOS, 0},
+                    {GIF_A_D_REG_TRXREG, 64ULL | (64ULL << 32)}, {GIF_A_D_REG_TRXDIR, 1}});
+                std::vector<u32> pixels(64 * 64);
+                session.readFifo({reinterpret_cast<u8*>(pixels.data()), pixels.size() * sizeof(u32)});
+                require(std::all_of(pixels.begin(), pixels.end(), [=](u32 value) { return value == color; }),
+                    "whole literal packed RGBA/XYZ2 sprite across all input alignments");
+            }
+        }
+    }
+    require(host_errors == 0, "no host errors");
+}
 void entropy(u32 rng) {
     const auto next = [&] { rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5; return rng; };
     bool color = false, depth = false;
@@ -131,14 +171,24 @@ int main(int argc, char** argv) {
         ps2::host::AutoreleasePool pool;
 #endif
         const rlimit no_core{0, 0}; setrlimit(RLIMIT_CORE, &no_core);
-        if (argc != 5) throw std::invalid_argument("usage: native_state RESOURCE_DIRECTORY write|read 1|4 OWN_STATE");
+        const bool alignment = argc == 3 && std::string_view(argv[2]) == "alignment";
+        if (!alignment && argc != 5) throw std::invalid_argument("usage: native_state RESOURCE_DIRECTORY alignment | write|read 1|4 OWN_STATE");
         const bool writing = std::string_view(argv[2]) == "write";
-        require(writing || std::string_view(argv[2]) == "read", "mode");
-        const unsigned scale = std::string_view(argv[3]) == "1" ? 1 : 4;
-        require(std::string_view(argv[3]) == "1" || std::string_view(argv[3]) == "4", "scale");
+        require(alignment || writing || std::string_view(argv[2]) == "read", "mode");
+        const unsigned scale = alignment || std::string_view(argv[3]) == "1" ? 1 : 4;
+        require(alignment || std::string_view(argv[3]) == "1" || std::string_view(argv[3]) == "4", "scale");
         Log::SetConsoleOutputLevel(LOGLEVEL_INFO); EmuFolders::Resources = argv[1]; EmuFolders::Cache = "cache";
         std::filesystem::create_directories("cache"); std::filesystem::create_directories("tmp");
         UI ui;
+        if (alignment) {
+            {
+                gswgpu::AotSession session(nullptr, gswgpu::native_api, 1);
+                alignment_checks(session);
+            }
+            release_gs_host_memory();
+            std::printf("NATIVE_TRANSFER_CHECK {\"passed\":true,\"cases\":96,\"paths\":3,\"offsets\":16,\"split\":true,\"checks\":%u}\n", checks);
+            std::puts("EXPLICIT_STOP: native GS transfer fixture completed; no guest CPU started"); return 0;
+        }
         {
             gswgpu::AotSession session(nullptr, gswgpu::native_api, scale); session.reset(true);
             std::vector<u8> saved;

@@ -1,0 +1,255 @@
+{
+  "format": 1,
+  "date": "2026-11-21",
+  "source_base_commit": "97df360afb9b4fb9aee8430c527c82c8e9318848",
+  "scope": "General byte-span to original-GS SIMD alignment contract. No shader, GS decoder, guest instruction, clock, DSP or snapshot-format change.",
+  "source_sha256": {
+    "native/gs_wgpu/AotSession.cpp": "a51275890fe14bb413b988f4df2bb7ab9af150214e6c1a25d4293727c7a4aa3b",
+    "native/gs_wgpu/AotSession.h": "c5244179fc91689118d593c8e92e6f7e7bad39942fdef923edb7a63f8ed476ee",
+    "native/gs_wgpu/tests/native_state.cpp": "d3c81404a9dc587ff83a5a945f19fde7aadf1dea8f844d38c71fc68454c650ff",
+    "scripts/gs_state_smoke.py": "ad72e75b13ce1ac97d913ea1e367c474fb596e288b5208663989e1f8781fcdcd"
+  },
+  "implementation": {
+    "entrypoint": "gswgpu::AotSession::transfer",
+    "caller_alignment_requirement": 1,
+    "original_GS_input_alignment_bytes": 16,
+    "scratch_element_bytes": 16,
+    "scratch_element_alignment_bytes": 16,
+    "scratch_reused_and_grows_only": true,
+    "aligned_input_copied": false,
+    "unaligned_input_copy": "Exactly the validated byte span, under the existing owner/mutex; original transfer path/order/count retained.",
+    "scratch_serialized": false,
+    "AOT_runtime_headers_or_archives_changed": false,
+    "snapshot_codec_or_format_changed": false
+  },
+  "baseline": {
+    "own_primitive": "Packed XYZ2 sprite with literal whole64x64 FIFO pixels",
+    "path": 2,
+    "same_bytes": 48,
+    "aligned_offset": 0,
+    "aligned_literal_pixels_passed": true,
+    "unaligned_offset": 4,
+    "unaligned_result": "SIGSEGV",
+    "actual_GoW_I_fault": "GSState::GIFPackedRegHandlerXYZ2<6u,0u,false> aligned SSE load",
+    "instruction": "movdqa (%rbx),%xmm2",
+    "input_pointer_mod16": 4,
+    "fault_trace": "VIF DIRECT -> native RuntimeBridge -> AotSession -> original GS Transfer<1>"
+  },
+  "regression": {
+    "case_count": 96,
+    "assertions": 291,
+    "paths": [
+      1,
+      2,
+      3
+    ],
+    "input_offsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "packet_delivery": [
+      "whole",
+      "tag_then_payload"
+    ],
+    "payload": "Packed RGBA/XYZ2 with a distinct in-packet color per case",
+    "whole_FIFO_pixels_per_case": 4096,
+    "input_and_guards_unchanged": true,
+    "qword_counts_checked": true,
+    "separate_process_from_state_capacity_cases": true
+  },
+  "macOS_ARM64_Metal": {
+    "builder": "Current Rust/CMake native component",
+    "alignment": {
+      "passed": true,
+      "cases": 96,
+      "paths": 3,
+      "offsets": 16,
+      "split": true,
+      "checks": 291
+    },
+    "prior_own_state_envelopes_byte_identical": 6,
+    "native_large_states": [
+      {
+        "scale": 1,
+        "bytes": 5980595,
+        "whole_continuation_equal": true
+      },
+      {
+        "scale": 4,
+        "bytes": 32754864,
+        "whole_continuation_equal": true
+      }
+    ]
+  },
+  "Linux_x86_64_QEMU": {
+    "builder": "Existing ARM64 Clang14 cross-target and isolated amd64 libraries; original native CMake",
+    "execution": "Existing QEMU translation inside ARM64 Linux VM, software Vulkan",
+    "CPU_model": "Haswell,-hle,-rtm",
+    "alignment": {
+      "passed": true,
+      "cases": 96,
+      "paths": 3,
+      "offsets": 16,
+      "split": true,
+      "checks": 291
+    },
+    "prior_own_state_envelopes_byte_identical": 6,
+    "original_GS_checks": 172,
+    "actual_game_AOT_builds": 2,
+    "actual_game_qualification": false,
+    "hardware_GPU_or_performance_qualification": false
+  },
+  "actual_GoW_Metal_regression": {
+    "scale": 2,
+    "runs": 16,
+    "checks": {
+      "gow1": {
+        "prefix": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "resumed": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "continuous": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "terminal": {
+          "whole_exact_halt_checkpoint_equals_ordinary_checkpoint": true,
+          "whole_final_resumed_equals_continuous": true,
+          "full_WAV_PCM_resumed_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true,
+          "scratch_card_unchanged": true
+        }
+      },
+      "gow2": {
+        "prefix": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "resumed": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "continuous": {
+          "entire_saved_state_equal": true,
+          "entire_WAV_PCM_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true
+        },
+        "terminal": {
+          "whole_exact_halt_checkpoint_equals_ordinary_checkpoint": true,
+          "whole_final_resumed_equals_continuous": true,
+          "full_WAV_PCM_resumed_equal": true,
+          "frames_cycles_stop_equal": true,
+          "sampled_images_equal": true,
+          "VU_fallback_count_equal": true,
+          "scratch_card_unchanged": true
+        }
+      }
+    },
+    "protected_inputs": 1139,
+    "daily_default_promoted": false
+  },
+  "acceptance": {
+    "scripts_check_native": true,
+    "Python_tests": 96,
+    "exact_source_native_x86_CI": "Required separately; the local translated process is not that CI.",
+    "physical_AV_FPS_or_campaign": false,
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false,
+    "Rust_workspace_suite_passed": true
+  },
+  "receipts": [
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C80-own-packed-GIF-baseline-01/result.json",
+      "sha256": "0db532ba7a6a2b068875ab80beca7527771c293f4c3908ab03444984d4fa45bc",
+      "bytes": 1419
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C80-gow1-crash-diagnostic-02/result.json",
+      "sha256": "cbd44830bb3d6a516208ea8db4ca3a2100c62f11b30ddf1e140d1926c6c0b1c7",
+      "bytes": 621
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C80-gow1-native-fault-symbols-01/result.json",
+      "sha256": "e24899d404d80a020fb61179ee67afe01bc811e3ad4709b199bbc95dffeac89f",
+      "bytes": 3780
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C80-x86-games-build-01/guest/result.json",
+      "sha256": "3e2be8944b15b70ca2d5791a8de0644b9fe5921ce57de032186c10e68a552271",
+      "bytes": 8738
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C81-Linux-component-01/guest/result.json",
+      "sha256": "3c41f6c1311c5e76fec0e3c07446876bacd392130cbb6e776bb5480f32880c61",
+      "bytes": 13821
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C81-Linux-games-build-01/guest/result.json",
+      "sha256": "d288da284dad55f152f03eaa0241c05f7e5d23f94994becff5a7713bc8c1c43f",
+      "bytes": 8498
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C81-Mac-build-01/result.json",
+      "sha256": "791faa97ae72345642e71d1ede249513e2f819c41e6185d5a242d7c44352a270",
+      "bytes": 85067
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C81-Mac-component-check-01/result.json",
+      "sha256": "190253628f97e9e2efcf2dca4d38bf2986fe774d5d6457d1c14dda7fe14573dd",
+      "bytes": 9857
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C81-Mac-games-replay-01/result.json",
+      "sha256": "90f9aadc3b27f398f9c67adf4d4a574b834b626cc0ba58967ef947e2da2dc846",
+      "bytes": 27164
+    },
+    {
+      "private_file": ".work/m7-linux-host/2026-11-21/C81-native-check-review-01/result.json",
+      "sha256": "7645d5a91ac38fe60f635e4a1239c808063ea164196ef7babead75b1d86367ba",
+      "bytes": 953
+    }
+  ],
+  "limits": [
+    "Own transfer tests establish literal pixels, input integrity and continuation of split GIF packets; they do not qualify all GS primitives, blending, formats, feedback or independent PS2 fidelity.",
+    "Commercial Linux menu rendering and progression/save continuation remain in qualification. One observed menu frame differs from the same Metal control; no visual-parity or gameplay acceptance is inferred.",
+    "No physical Linux GPU/AV/FPS, Windows/D3D12, Mac window/audio recovery, sustained4x/4K or complete milestone acceptance."
+  ]
+}

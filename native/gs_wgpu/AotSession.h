@@ -32,6 +32,8 @@ public:
     AotSession(const AotSession&) = delete;
     AotSession& operator=(const AotSession&) = delete;
 
+    // Whole qwords, with no caller alignment requirement (including VIF data).
+    // The session supplies the original GS's 16-byte input alignment.
     void transfer(unsigned path, std::span<const std::uint8_t> bytes);
     void readFifo(std::span<std::uint8_t> bytes);
     void reset(bool hard);

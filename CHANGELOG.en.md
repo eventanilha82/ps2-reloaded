@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **GIF alignment (C81):** the bridge supplies 16-byte-aligned input to the
+  original GS, reusing scratch only when needed. Fixes the x86 VIF payload
+  fault; decoder, shaders, AOT and formats retained. Own regression and both
+  games' Metal 2× replays checked.
+
 - **Snapshot capacity (C78):** Vulkan shares Metal's native 576 MiB cap;
   formats, compression, validation and sub-bounds retained. Own large-state
   and fresh-process continuation regression; bridge limits and both GoWs'

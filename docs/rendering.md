@@ -45,6 +45,21 @@ o histórico de dimensões abaixo corrige a diferença isolada no restore GoW I.
 C56 amplia a retenção dos targets no GS/Metal; estado completo de jogos,
 FPS/áudio e outras plataformas mantêm critérios de aceitação próprios.
 
+## Alinhamento na fronteira GIF
+
+O runtime pode entregar payloads VIF DIRECT em um endereço alinhado a
+quatro bytes. O GS original usa leituras SIMD que exigem 16 bytes.
+`AotSession::transfer` aceita qwords completos sem impor esse alinhamento
+ao chamador: entradas desalinhadas passam por um buffer de elementos
+alinhados em 16 bytes, reutilizado pela sessão. Entradas já alinhadas seguem
+diretamente ao frontend.
+
+A cópia acontece depois das validações de caminho/tamanho, sob o mesmo
+mutex e owner, e preserva bytes, ordem e contagens. O scratch não participa
+do estado serializado. A regressão cobre os três caminhos, todos os offsets
+0–15 e pacotes inteiros/divididos, com RGBA variável no payload e FIFO
+inteiro literal. [Contrato e escopo](evidence/gs-transfer-alignment.json).
+
 ## Histórico de dimensões nos snapshots
 
 O cache do GS guarda dimensões nativas por BP/BW/PSM, em ordem MRU e com idade

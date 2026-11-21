@@ -17,6 +17,15 @@ def check(executable, resources, directory, env, bounded, expected_sha256):
     directory.mkdir()
     if sha(executable) != expected_sha256:
         raise RuntimeError('Native GS state-check executable changed')
+    output = bounded([str(executable), str(resources), 'alignment'],
+                     directory, env, 'alignment', 120, cwd=directory)
+    alignment = [json.loads(line.removeprefix('NATIVE_TRANSFER_CHECK '))
+                 for line in output.splitlines() if line.startswith('NATIVE_TRANSFER_CHECK ')]
+    if (len(alignment) != 1 or alignment[0].get('passed') is not True
+            or alignment[0].get('cases') != 96 or alignment[0].get('paths') != 3
+            or alignment[0].get('offsets') != 16 or alignment[0].get('split') is not True
+            or 'EXPLICIT_STOP: native GS transfer fixture completed; no guest CPU started' not in output):
+        raise RuntimeError('Missing native GS input-alignment result')
     cases = []
     for scale in (1, 4):
         state = directory / f'scale-{scale}.state'
@@ -55,6 +64,6 @@ def check(executable, resources, directory, env, bounded, expected_sha256):
             path.unlink()  # This invocation's own outputs only.
         cases.append({'scale': scale, 'write': a, 'read': b, 'whole_continuation_equal': True, 'retained': files})
     result = {'passed': True, 'scope': 'Own headless original-GS native component, encoded state size, physical targets and fresh-process continuation; no guest, physical AV or FPS acceptance.',
-              'cases': cases, 'executable_SHA256': expected_sha256, 'goal_complete': False}
+              'alignment': alignment[0], 'cases': cases, 'executable_SHA256': expected_sha256, 'goal_complete': False}
     (directory / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
     return result

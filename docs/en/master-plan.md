@@ -178,6 +178,11 @@ and full campaigns explicit.
 
 ### M6 — GPU, performance and quality
 
+- [x] C81 GIF boundary: unaligned VIF input receives original SIMD alignment
+  without changing bytes or the decoder. 96 cases on Metal/translated Linux
+  x86, prior states and both GoW 2× regressions checked; Linux scenes and
+  AV/FPS retain separate acceptance. [Scope](../evidence/gs-transfer-alignment.json).
+
 - [x] C78 native state capacity: shared Metal/Vulkan 576 MiB cap, retaining
   sub-bounds. Own 1×/4× cases, whole resave/continuation and refusals checked
   on Mac and software Linux ARM64; GoW 2× regression retained. Large states of the whole machine, Linux games and AV/FPS acceptance
