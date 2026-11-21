@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Vulkan feedback (C83):** configures attachment/subpass feedback even without
+  explicit barriers. Fixes DATE/transparency while retaining framebuffer fetch
+  and original shaders/game code; shared literal regression coverage.
+
 - **GIF alignment (C81):** the bridge supplies 16-byte-aligned input to the
   original GS, reusing scratch only when needed. Fixes the x86 VIF payload
   fault; decoder, shaders, AOT and formats retained. Own regression and both

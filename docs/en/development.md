@@ -306,14 +306,14 @@ separate acceptance.
 [State and limits](rendering.md#physical-gsmetal-target-state).
 
 The component prepares a complete active tree addressed by its recipes, with
-seven adapted files: renderer coverage/growth and RTA clear, cache history
+eight adapted files: renderer coverage/growth and RTA clear, cache history
 and field protection, vertex/cursor access in `GSState.h`, upload history in
 `GSState.cpp`, Metal device initialization/clear, and previous-VSync counter
-access in `GSRenderer.h`. All other files retain
+access in `GSRenderer.h`, and Vulkan feedback selection. All other files retain
 their hashes. Sources, relative includes, PCH and consumers use the same tree, avoiding inconsistent class
 declarations. Its complete inventory is checked before/after build. A changed
 header, extra file or link is refused; inconsistent caches are not silently
-repaired. Receipts record all seven adaptations while preserving the 2,934 files in
+repaired. Receipts record all eight adaptations while preserving the 2,934 files in
 the original source tree.
 The internal `--upload-spans-only` argument checks partial pixel delivery:
 a 13-format logical ledger and physical CT32 RGBA images at 1×–4×.

@@ -53,14 +53,15 @@ fn active_source_path(source: &Path) -> Result<PathBuf> {
         .context("GS source has no cache parent")?
         .join("overrides")
         .join(digest(format!(
-            "{}{}{}{}{}{}{}",
+            "{}{}{}{}{}{}{}{}",
             source_patch::GS_FRONTEND_PATCH,
             source_patch::GS_CACHE_PATCH,
             source_patch::GS_PRIMITIVE_PATCH,
             source_patch::GS_READBACK_PATCH,
             source_patch::GS_UPLOAD_HISTORY_PATCH,
             source_patch::GS_METAL_INIT_PATCH,
-            source_patch::GS_FRAME_HISTORY_PATCH
+            source_patch::GS_FRAME_HISTORY_PATCH,
+            source_patch::GS_VULKAN_FEEDBACK_PATCH
         )))
         .join(source.file_name().context("GS source has no name")?))
 }
@@ -94,6 +95,10 @@ fn derived_files(source: &Path) -> Result<BTreeMap<String, String>> {
         (
             source_patch::GS_METAL_INIT_PATH.into(),
             source_patch::gs_metal_init_source(source)?,
+        ),
+        (
+            source_patch::GS_VULKAN_FEEDBACK_PATH.into(),
+            source_patch::gs_vulkan_feedback_source(source)?,
         ),
     ]))
 }
@@ -475,6 +480,7 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
     let readback_source = source_patch::gs_readback_source(&source)?;
     let upload_history_source = source_patch::gs_upload_history_source(&source)?;
     let metal_init_source = source_patch::gs_metal_init_source(&source)?;
+    let vulkan_feedback_source = source_patch::gs_vulkan_feedback_source(&source)?;
     let (active_source, active_tree) = prepare_active(&source, cancel)?;
     let frontend_path = active_source.join(source_patch::GS_FRONTEND_PATH);
     let include_root = active_source.join("pcsx2");
@@ -489,7 +495,7 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
             "format":1,"pcsx2_commit":recipe.pcsx2_commit,"archive_sha256":recipe.archive_sha256,
             "files_verified":recipe.files,"bytes_verified":recipe.bytes,"tree_sha256":recipe.tree_sha256,
             "helpers_sha256":recipe.helpers_output_sha256,"recipe_sha256":digest(RECIPE),"source_files_changed":0,
-            "active_source_overrides":7,"frontend_source":source_patch::GS_FRONTEND_PATH,
+            "active_source_overrides":8,"frontend_source":source_patch::GS_FRONTEND_PATH,
             "frontend_patch_sha256":digest(source_patch::GS_FRONTEND_PATCH),"frontend_sha256":digest(&frontend),
             "cache_header_patch_sha256":digest(source_patch::GS_CACHE_PATCH),"cache_header_sha256":digest(&cache_header),
             "primitive_header_patch_sha256":digest(source_patch::GS_PRIMITIVE_PATCH),"primitive_header_sha256":digest(&primitive_header),
@@ -497,6 +503,7 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
             "readback_patch_sha256":digest(source_patch::GS_READBACK_PATCH),"readback_source_sha256":digest(&readback_source),
             "upload_history_patch_sha256":digest(source_patch::GS_UPLOAD_HISTORY_PATCH),"upload_history_source_sha256":digest(&upload_history_source),
             "metal_init_patch_sha256":digest(source_patch::GS_METAL_INIT_PATCH),"metal_init_source_sha256":digest(&metal_init_source),
+            "vulkan_feedback_patch_sha256":digest(source_patch::GS_VULKAN_FEEDBACK_PATCH),"vulkan_feedback_source_sha256":digest(&vulkan_feedback_source),
             "active_tree_sha256":active_tree.sha256,"active_tree_files":active_tree.files,"active_tree_bytes":active_tree.bytes
         }))?,
     )?;

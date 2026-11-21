@@ -76,6 +76,7 @@ pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String
             || name == "patches/pcsx2-gs-readback-center.toml"
             || name == "patches/pcsx2-gs-upload-history.toml"
             || name == "patches/pcsx2-gs-metal-init.toml"
+            || name == "patches/pcsx2-gs-vulkan-feedback.toml"
         {
             ctx.project.join(name)
         } else {
@@ -168,6 +169,7 @@ pub fn build_for_backend(
         "VulkanDevice.cpp",
         "tests/vulkan.cpp",
         "tests/native_state.cpp",
+        "tests/destination_alpha.inc",
         "MetalDevice.mm",
         "GSDeviceWGPU.h",
         "GSDeviceWGPUDisplay.cpp",
@@ -269,6 +271,15 @@ pub fn build_for_backend(
         "patches/pcsx2-gs-metal-init.toml".into(),
         sha256(&ctx.project.join("patches/pcsx2-gs-metal-init.toml"))?,
     );
+    let vulkan_feedback_source_hash = sha256(
+        &prepared
+            .active_source
+            .join(crate::source_patch::GS_VULKAN_FEEDBACK_PATH),
+    )?;
+    inputs.insert(
+        "patches/pcsx2-gs-vulkan-feedback.toml".into(),
+        sha256(&ctx.project.join("patches/pcsx2-gs-vulkan-feedback.toml"))?,
+    );
     // Keep the upstream objects warm while iterating on our device. CMake/Ninja
     // tracks local inputs; each successful receipt binds their verified hashes.
     let identity = serde_json::to_vec(&(
@@ -349,6 +360,11 @@ pub fn build_for_backend(
     configure.arg(format!("-DPS2_RELOADED_GS_BACKEND={}", backend.name()));
     configure.arg(format!("-DPS2_RELOADED_GS_INPUT_REVISION={input_revision}"));
     configure.arg("-DPS2_RELOADED_GS_AOT_SESSION=ON");
+    if backend == Backend::Vulkan {
+        configure.arg(format!(
+            "-DPS2_RELOADED_GS_VULKAN_FEEDBACK_SHA256={vulkan_feedback_source_hash}"
+        ));
+    }
     if let Some(compiler) = &shader_compiler {
         configure.arg(format!(
             "-DPS2_RELOADED_SHADERC_SOURCE={}",
@@ -471,13 +487,13 @@ pub fn build_for_backend(
     fsx::write_atomic(
         &origin,
         serde_json::to_vec_pretty(&serde_json::json!({
-            "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":7,
+            "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":8,
         "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"inputs":inputs,"input_revision":input_revision,
         "resource_directory":resources,"metal_resource_files":metal_files,"vulkan_resource_files":vulkan_files,"auxiliary_library_sha256":auxiliary_libraries,"shader_compiler_source":shader_compiler,
             "developer_packages":packages,"linked_library_sha256":libraries,
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
-            "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_frame_history_header_sha256":frame_history_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":metal_init_source_hash,"active_tree_sha256":prepared.active_tree_sha256,
+            "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_frame_history_header_sha256":frame_history_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":metal_init_source_hash,"GS_vulkan_feedback_source_sha256":vulkan_feedback_source_hash,"active_tree_sha256":prepared.active_tree_sha256,
             "GS_library_sha256":sha256(&build.join("libps2_reloaded_gs_core.a"))?,
             "checks_sha256":sha256(&checks)?,
             "aot_checks_sha256":sha256(&aot_checks)?,

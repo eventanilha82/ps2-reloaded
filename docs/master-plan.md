@@ -179,6 +179,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
 
 ### M6 — GPU, desempenho e qualidade
 
+- [x] Feedback Vulkan C83: conservar configuração de anexos quando o frontend
+  dispensa barreiras com fetch. Casos próprios DATE/transparência literais em
+  Metal/Vulkan e controle finito de menu GoW I; fidelidade, profundidade,
+  segunda passagem alfa e aceite Linux completos continuam abertos.
+  [Escopo](evidence/gs-vulkan-feedback.json).
+
 - [x] Fronteira GIF C81: entradas VIF desalinhadas recebem o alinhamento
   SIMD original sem alterar bytes ou decoder. 96 casos em Metal/Linux x86
   traduzido, estados anteriores e regressão 2× dos dois GoWs conferidos;

@@ -309,16 +309,17 @@ plataformas mantêm aceite separado.
 [Estado e limites](rendering.md#estado-físico-dos-targets-gsmetal).
 
 O componente prepara uma árvore ativa completa, identificada pelas receitas,
-com sete arquivos adaptados: cobertura/crescimento e clear RTA no renderer,
+com oito arquivos adaptados: cobertura/crescimento e clear RTA no renderer,
 histórico e proteção de campos no cache, vértices/cursores em `GSState.h`,
 histórico de uploads em `GSState.cpp`, inicialização/clear no device Metal
-e acesso aos contadores do VSync anterior em `GSRenderer.h`. Os demais arquivos conservam
+acesso aos contadores do VSync anterior em `GSRenderer.h` e configuração de
+feedback no seletor Vulkan. Os demais arquivos conservam
 seus hashes.
 Fontes, includes relativos, PCH e consumidores usam a mesma árvore; isso evita
 compilar declarações diferentes da mesma classe. O inventário completo é
 conferido antes/depois do build. Header alterado, arquivo extra ou link causam
 recusa; o cache inconsistente não é reparado silenciosamente. O receipt
-registra as sete adaptações e preserva os 2.934 arquivos da árvore original.
+registra as oito adaptações e preserva os 2.934 arquivos da árvore original.
 O argumento interno `--upload-spans-only` verifica a entrega parcial de
 pixels: ledger lógico de 13 formatos e imagem RGBA física CT32 em 1×–4×.
 O argumento interno `--dirty-union-only` verifica a coalescência exata

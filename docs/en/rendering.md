@@ -725,6 +725,25 @@ Evidence: [AA1](../evidence/aa1-audio-validation.json),
 [VSync](../evidence/gs-vsync.json).
 [Differential validation](differential-testing.md) · [Audio/cadence](audio-timing.md).
 
+## Vulkan destination feedback
+
+The frontend removes explicit barriers when framebuffer fetch provides
+per-pixel ordering. The device must still configure the render target as an
+input: feedback flags select descriptors, layout, subpass and rasterization
+order. The Vulkan selector considers fetch capability alongside barrier
+requests, retaining the original color/depth-read predicates. The no-fetch
+path retains its previous condition.
+
+The [C83 recipe](../../patches/pcsx2-gs-vulkan-feedback.toml) verifies input/output
+source hashes and participates in active-tree identity. It changes no shader,
+register, geometry, clock, state format or per-game setting. Regression uses
+the same 24 own cases on Metal and under each Vulkan policy: literal colors,
+transparency, DECAL/MODULATE textures and DATE with both DATM values. Every
+one of 4,096 pixels per case is checked; successive draws are distinct from
+the internal `alpha_second_pass`. FBMASK, that second pass and depth feedback
+retain separate pending coverage. The menu control does not establish full
+Linux fidelity or performance. [Scope](../evidence/gs-vulkan-feedback.json).
+
 ## Vulkan component state
 
 `NativeDevice` selects host operations on the original device; the GS frontend

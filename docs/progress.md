@@ -7,6 +7,7 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
 |---|---|
+| Feedback Vulkan C83 | Leitura do destino conserva anexos/subpass com framebuffer fetch: 24 casos literais Metal e 48 Linux ARM64 passam; base falhava nos nove casos DATE. Menu GoW I restaurado com fetch ativo, com diferenças residuais em relação ao Metal; fidelidade/Linux AV/FPS separados. [Escopo](evidence/gs-vulkan-feedback.json) |
 | Alinhamento GIF C81 | Ponte conserva o alinhamento SIMD do GS para payloads VIF: 96 casos em Metal e Linux x86 sob QEMU; seis estados anteriores por backend e replays 2× dos GoWs preservados. Qualificação comercial Linux e aceite AV/FPS separados. [Escopo](evidence/gs-transfer-alignment.json) |
 | Build ISO nativo | Fluxo com ISO própria aprovado no Mac e na CI Linux x86_64/Lavapipe: descoberta EE/VU, AOT, registro, execução e retomada integral; efeito VU37/controle0. Linux acrescenta 172 checks GS e X11 virtual normal/com aquecimento. Importação legada dos GoWs conserva replays curtos 2×; jogos Linux e AV/FPS físicos continuam abertos. [Escopo](evidence/native-iso-build.json) |
 | Capacidade de estado nativo C78 | Metal/Vulkan compartilham teto de 576 MiB, com codec e limites internos preservados. Estados pouco compressíveis 1×/4×, mutação/restore, resave integral e continuação em processo novo conferidos no Mac e Linux ARM64/Vulkan por software; três limites da ponte e regressão 2× dos GoWs passam. Máquina inteira grande, jogos Linux e AV/FPS mantêm aceite próprio. [Escopo](evidence/native-state-capacity.json) |

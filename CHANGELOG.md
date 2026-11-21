@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Feedback Vulkan (C83):** configura anexos/subpass para framebuffer fetch
+  mesmo sem barreiras explícitas. Corrige DATE/transparência sem desativar a
+  capacidade ou alterar shaders/código dos jogos; regressão literal compartilhada.
+
 - **Alinhamento GIF (C81):** a ponte fornece entradas alinhadas em 16 bytes
   ao GS original, com scratch reutilizado apenas quando necessário. Corrige
   falha de payload VIF no x86; decoder, shaders, AOT e formatos preservados.

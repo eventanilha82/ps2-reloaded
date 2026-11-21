@@ -818,3 +818,14 @@ one field, and retain truncation/trailing-data rejection. Builds report GS5;
 the integration smoke checks the actual envelope.
 [Contract](rendering.md#idle-frame-history-in-snapshots) ·
 [Evidence](../evidence/gs-idle-frame-history.json).
+
+## C83 — Vulkan attachment feedback
+
+`GSDeviceVK::UpdateHWPipelineSelector` retains feedback flags for framebuffer
+fetch even after the frontend removes explicit barrier requests. It reuses
+the original predicates, descriptors, subpasses and shaders. The no-fetch
+branch is preserved. The exact-hash recipe participates in staging/cache;
+a shared own fixture checks every color/transparency/DATE pixel.
+[Implementation](../../patches/pcsx2-gs-vulkan-feedback.toml) ·
+[Contract](rendering.md#vulkan-destination-feedback) ·
+[Scope](../evidence/gs-vulkan-feedback.json).

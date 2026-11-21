@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Framebuffer fetch still requires RT/depth attachment feedback configuration
+# after the original frontend removes explicit barriers.
+[[files]]
+path = "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp"
+before_sha256 = "c78018f4407569cd4b8c77dbee7aa966eec4780fe24ef88cce59382c99b4240e"
+after_sha256 = "dd9677aa165a9f72cbf97e2030417c7e2d4d8bd9217d6a10343ce5405c689de4"
+
+[[files.edits]]
+before = '''
+	if (m_features.texture_barrier && (config.require_one_barrier || config.require_full_barrier))
+	{
+		if (config.IsFeedbackLoopRT(config.ps))
+'''
+after = '''
+	if (m_features.texture_barrier && (m_features.framebuffer_fetch || config.require_one_barrier || config.require_full_barrier))
+	{
+		if (config.IsFeedbackLoopRT(config.ps))
+'''

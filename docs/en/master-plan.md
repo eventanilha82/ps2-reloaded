@@ -178,6 +178,12 @@ and full campaigns explicit.
 
 ### M6 — GPU, performance and quality
 
+- [x] C83 Vulkan feedback: retain attachment setup when the frontend removes
+  barriers with fetch. Own literal DATE/transparency cases on Metal/Vulkan
+  and finite GoW I menu control; wider fidelity, depth, alpha second pass
+  and complete Linux acceptance remain open.
+  [Scope](../evidence/gs-vulkan-feedback.json).
+
 - [x] C81 GIF boundary: unaligned VIF input receives original SIMD alignment
   without changing bytes or the decoder. 96 cases on Metal/translated Linux
   x86, prior states and both GoW 2× regressions checked; Linux scenes and

@@ -48,6 +48,24 @@ pub(crate) const GS_METAL_INIT_PATCH: &str =
     include_str!("../../../patches/pcsx2-gs-metal-init.toml");
 pub(crate) const GS_METAL_INIT_PATH: &str = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm";
 
+pub(crate) const GS_VULKAN_FEEDBACK_PATCH: &str =
+    include_str!("../../../patches/pcsx2-gs-vulkan-feedback.toml");
+pub(crate) const GS_VULKAN_FEEDBACK_PATH: &str = "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp";
+
+pub(crate) fn gs_vulkan_feedback_source(source: &Path) -> Result<String> {
+    let patches: Patches = toml::from_str(GS_VULKAN_FEEDBACK_PATCH)?;
+    ensure!(
+        patches.files.len() == 1,
+        "Unknown GS Vulkan-feedback adaptation"
+    );
+    let patch = &patches.files[0];
+    ensure!(
+        patch.path == GS_VULKAN_FEEDBACK_PATH && patch.output.is_none(),
+        "Unknown GS Vulkan-feedback source"
+    );
+    apply(&fs::read_to_string(source.join(&patch.path))?, patch)
+}
+
 pub(crate) fn gs_metal_init_source(source: &Path) -> Result<String> {
     let patches: Patches = toml::from_str(GS_METAL_INIT_PATCH)?;
     ensure!(patches.files.len() == 1, "Unknown GS Metal-init adaptation");

@@ -7,6 +7,7 @@ numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 | Area | Status |
 |---|---|
+| Vulkan feedback C83 | Destination reads retain attachment/subpass setup with framebuffer fetch: 24 literal Metal and 48 Linux ARM64 cases pass; baseline failed nine DATE cases. GoW I menu restored with fetch active, retaining residual differences from Metal; fidelity/Linux AV/FPS remain separate. [Scope](../evidence/gs-vulkan-feedback.json) |
 | GIF alignment C81 | Bridge supplies original GS SIMD alignment for VIF payloads: 96 cases on Metal and Linux x86 under QEMU; six previous states per backend and GoW 2× replays preserved. Commercial Linux qualification and AV/FPS remain separate. [Scope](../evidence/gs-transfer-alignment.json) |
 | Native ISO build | Own-ISO flow passed on Mac and Linux x86_64/Lavapipe CI: EE/VU discovery, AOT, registration, execution and whole-state continuation; VU effect37/control0. Linux adds 172 GS checks and normal/warm virtual X11 windows. Legacy-import GoWs retain short 2× replays; Linux games and physical AV/FPS remain open. [Scope](../evidence/native-iso-build.json) |
 | C78 native state capacity | Metal/Vulkan share a 576 MiB cap while retaining codec/sub-bounds. Low-compressibility 1×/4× states, mutation/restore, whole resave and fresh-process continuation checked on Mac and Linux ARM64/software Vulkan; three bridge limits and GoW 2× regression pass. Large whole-machine state, Linux games and AV/FPS retain separate acceptance. [Scope](../evidence/native-state-capacity.json) |

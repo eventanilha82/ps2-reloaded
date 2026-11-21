@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "date": "2026-11-21",
+  "source_base_commit": "ed0289fc5834b84450a1d8e006d73e4703455839",
+  "scope": "General original GS Vulkan attachment-feedback selection after the original frontend removes explicit barriers for framebuffer fetch. No shader, game/guest code, default feature-disable, clocks or snapshot-format change.",
+  "source_sha256": {
+    "patches/pcsx2-gs-vulkan-feedback.toml": "08764779bd5c51a8e21f20eafa6ab1bd6dd9285e19aba3adbc57c4352b180b02",
+    "crates/runtime-bridge/src/source_patch.rs": "92a5d046cee794825de144c491cfc97e61b20a7d55db08aec3bb40efd2499554",
+    "crates/runtime-bridge/src/gs_source.rs": "5d9ac10d3c1e7a3b741da32bd6d3c122be01cb6506f9db01fd9c3fa72a1d0ea7",
+    "crates/runtime-bridge/src/gs_component.rs": "0ed66bc26c56deffd4dd1a30aa9332eac5c45bc2f42286021cf0c731c8f1b2cb",
+    "native/gs_wgpu/standalone/CMakeLists.txt": "417dc98b97e5b2c270bdb4ef908756499def87b32a0fb1eb7afd84e2fd664f33",
+    "native/gs_wgpu/tests/native_state.cpp": "bfe3c9c50e860dc751fec0aefbeefe8a6dff8fd17a0e14c94bc47289e0b0b09c",
+    "native/gs_wgpu/tests/destination_alpha.inc": "52e39420b6863009a03624255a6d6d81ace52afbb05cb81efa1c4102946c13f3",
+    "scripts/gs_state_smoke.py": "c6959370a234b502de223285ad7bf77659d5f847865a1e1fa3a52ba150c536b9"
+  },
+  "implementation": {
+    "function": "GSDeviceVK::UpdateHWPipelineSelector",
+    "original_source_SHA256": "c78018f4407569cd4b8c77dbee7aa966eec4780fe24ef88cce59382c99b4240e",
+    "derived_source_SHA256": "dd9677aa165a9f72cbf97e2030417c7e2d4d8bd9217d6a10343ce5405c689de4",
+    "condition_before": "if (m_features.texture_barrier && (config.require_one_barrier || config.require_full_barrier))",
+    "condition_after": "if (m_features.texture_barrier && (m_features.framebuffer_fetch || config.require_one_barrier || config.require_full_barrier))",
+    "active_source_adaptations": 8,
+    "active_tree_SHA256": "fd1a77cbe3913859f95a224b68f4987746add681494953f81fd06d66e0cc4085",
+    "pristine_source_mutated": false,
+    "original_color_depth_predicates_preserved": true,
+    "no_fetch_branch_preserved": true,
+    "framebuffer_fetch_left_enabled": true,
+    "driver_or_shader_compiler_changed": false
+  },
+  "baseline": {
+    "own_cases_per_policy": 24,
+    "whole_pixels_per_case": 4096,
+    "default_fetch_failed_cases": 9,
+    "no_fetch_failed_cases": 0,
+    "failures": [
+      "plain_DATE_pass",
+      "plain_DATE_fail",
+      "texture_DATE_pass",
+      "texture_DATE_fail",
+      "texture_modulate_DATE_pass",
+      "texture_modulate_DATE_fail",
+      "plain_DATE_second_fails",
+      "texture_DATE_second_fails",
+      "texture_modulate_DATE_second_fails"
+    ],
+    "observed_DATE6_flags": {
+      "fetch": 1,
+      "one_barrier": 0,
+      "full_barrier": 0,
+      "shader_reads_RT": 1,
+      "feedback_loop_flags": 0
+    },
+    "corrected_DATE6_flags": {
+      "fetch": 1,
+      "one_barrier": 0,
+      "full_barrier": 0,
+      "shader_reads_RT": 1,
+      "feedback_loop_flags": 1
+    }
+  },
+  "private_single_unit_counterfactual": {
+    "original_object_and_component_preserved": true,
+    "same_trace_in_both_arms": true,
+    "candidate_default_failed_cases": 0,
+    "candidate_no_fetch_failed_cases": 0,
+    "all_15_previously_passing_case_images_preserved": true
+  },
+  "permanent_regression": {
+    "CLI": "native_state RESOURCE_DIRECTORY destination-alpha",
+    "input": "Own colors and GIF packets, no guest CPU/game",
+    "cases": "Literal background, unblended controls, alpha0/64/128, plain/textured DECAL/MODULATE, repeated draws, DATE DATM0/1 including alpha change after a preceding draw",
+    "pixels_per_case": 4096,
+    "scope_is_1x_native_FIFO": true,
+    "internal_alpha_second_pass_exercised": false,
+    "macOS_ARM64_Metal": {
+      "passed": true,
+      "backend": "metal",
+      "cases": 24,
+      "pixels_per_case": 4096,
+      "fetch_enabled_cases": 24,
+      "fetch_disabled_cases": 0
+    },
+    "Linux_ARM64_Vulkan_installed_software_driver": {
+      "passed": true,
+      "backend": "vulkan",
+      "cases": 48,
+      "pixels_per_case": 4096,
+      "fetch_enabled_cases": 24,
+      "fetch_disabled_cases": 24
+    },
+    "completion_and_result_required_by": "scripts/gs_state_smoke.py",
+    "prior_Metal_state_envelopes_byte_identical": 6,
+    "prior_Linux_Vulkan_checks_passed": 172,
+    "prior_alignment_cases_passed_each_backend": 96
+  },
+  "GoW_I_private_Linux_ARM64_menu_control": {
+    "execution": "Existing Linux ARM64 VM and installed llvmpipe software Vulkan, no x86 translation",
+    "candidate": "Pure derived Vulkan implementation unit linked with the same original AOT/runtime/host; no trace or main wrapper",
+    "stop_frame": 301,
+    "stop_reason": "frame limit reached",
+    "cycles": 1480941365,
+    "same_ordered_GS_input_digest_as_Metal": {
+      "commands_SHA256": "20d9ae3646b409bfdcbbe6806637d170d05b1b5d68734eb1a2c9ef541f09fe8d",
+      "readbacks_SHA256": "b963dd0f6729ed54b25cb5349681a3867b3002dbb1023983e8a78749b2eda5fc",
+      "transfers": "172483",
+      "payload_bytes": "276825344",
+      "frames": "301"
+    },
+    "framebuffer_fetch_and_D32_absent_stencil_layout_preserved": true,
+    "visible_logo_text_transparency_and_Kratos_restored": true,
+    "whole_PPM_equal_to_Metal": false,
+    "whole_PPM_RGB_channels_different": 291423,
+    "maximum_RGB_channel_difference": 4,
+    "crop_tolerance_or_normalization": false,
+    "not_a_Rust_commercial_Linux_build_acceptance": true
+  },
+  "GoW_Metal_regression": {
+    "scale": 2,
+    "runs": 16,
+    "whole_state_WAV_PCM_cycles_sampled_images_VU_counts_preserved": true,
+    "exact_halt_save_and_fresh_continuation_preserved": true,
+    "runtime_headers_preserved_each_game": 13,
+    "AOT_and_original_cards_preserved": true,
+    "protected_files": 1139
+  },
+  "limits": [
+    "Own literal color/DATE component coverage is not full PS2 graphics fidelity.",
+    "FBMASK, depth feedback and true alpha_second_pass need separate targeted coverage.",
+    "Early commercial Linux menu control is not gameplay/save/resume, physical GPU/audio/performance or distribution acceptance.",
+    "Native Linux x86_64 game qualification and Windows D3D12 builder/execution remain open.",
+    "Current Mac physical window/audio/FPS acceptance and daily profile promotion remain open."
+  ],
+  "goal_complete": false
+}

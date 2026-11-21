@@ -26,6 +26,22 @@ def check(executable, resources, directory, env, bounded, expected_sha256):
             or alignment[0].get('offsets') != 16 or alignment[0].get('split') is not True
             or 'EXPLICIT_STOP: native GS transfer fixture completed; no guest CPU started' not in output):
         raise RuntimeError('Missing native GS input-alignment result')
+    output = bounded([str(executable), str(resources), 'destination-alpha'],
+                     directory, env, 'destination-alpha', 120, cwd=directory)
+    destination_alpha = [json.loads(line.removeprefix('NATIVE_DESTINATION_ALPHA_CHECK '))
+                         for line in output.splitlines() if line.startswith('NATIVE_DESTINATION_ALPHA_CHECK ')]
+    if len(destination_alpha) != 1:
+        raise RuntimeError('Missing native GS destination-alpha result')
+    alpha = destination_alpha[0]
+    expected_cases = {'metal': 24, 'vulkan': 48}.get(alpha.get('backend'))
+    if (alpha.get('passed') is not True or expected_cases is None
+            or alpha.get('cases') != expected_cases or alpha.get('pixels_per_case') != 4096
+            or not isinstance(alpha.get('fetch_enabled_cases'), int)
+            or not isinstance(alpha.get('fetch_disabled_cases'), int)
+            or alpha['fetch_enabled_cases'] < 0 or alpha['fetch_disabled_cases'] < 0
+            or alpha['fetch_enabled_cases'] + alpha['fetch_disabled_cases'] != expected_cases
+            or 'EXPLICIT_STOP: native GS destination alpha fixture completed; no guest CPU started' not in output):
+        raise RuntimeError('Invalid native GS destination-alpha result')
     cases = []
     for scale in (1, 4):
         state = directory / f'scale-{scale}.state'
@@ -64,6 +80,6 @@ def check(executable, resources, directory, env, bounded, expected_sha256):
             path.unlink()  # This invocation's own outputs only.
         cases.append({'scale': scale, 'write': a, 'read': b, 'whole_continuation_equal': True, 'retained': files})
     result = {'passed': True, 'scope': 'Own headless original-GS native component, encoded state size, physical targets and fresh-process continuation; no guest, physical AV or FPS acceptance.',
-              'alignment': alignment[0], 'cases': cases, 'executable_SHA256': expected_sha256, 'goal_complete': False}
+              'alignment': alignment[0], 'destination_alpha': alpha, 'cases': cases, 'executable_SHA256': expected_sha256, 'goal_complete': False}
     (directory / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
     return result

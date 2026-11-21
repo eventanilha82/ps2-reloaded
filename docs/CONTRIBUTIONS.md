@@ -824,3 +824,14 @@ separam desenho de IMAGE, reproduzem a falha omitindo um campo e conservam
 recusa de truncamento/trailing data. O build informa GS5 e confere o envelope
 real no smoke de integração. [Contrato](rendering.md#histórico-de-frames-ociosos-nos-snapshots) ·
 [Evidência](evidence/gs-idle-frame-history.json).
+
+## C83 — Feedback de anexos no Vulkan
+
+`GSDeviceVK::UpdateHWPipelineSelector` conserva os flags de feedback para
+framebuffer fetch mesmo sem pedidos de barreira explícita do frontend.
+Reutiliza os predicados, descritores, subpasses e shaders originais. Sem fetch,
+o ramo anterior é preservado. A receita com hashes integra staging e cache;
+uma fixture própria compartilhada verifica cor/transparência/DATE em todos os
+pixels. [Implementação](../patches/pcsx2-gs-vulkan-feedback.toml) ·
+[Contrato](rendering.md#feedback-do-destino-no-vulkan) ·
+[Escopo](evidence/gs-vulkan-feedback.json).

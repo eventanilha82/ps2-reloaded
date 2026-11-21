@@ -90,6 +90,13 @@ file(SHA256 "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/HW/GSTextureCache.c
 if(NOT readback_hash STREQUAL PS2_RELOADED_GS_READBACK_SHA256)
     message(FATAL_ERROR "GS readback source differs from its audited hash")
 endif()
+if(PS2_RELOADED_GS_BACKEND STREQUAL "vulkan")
+    file(SHA256 "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp" vulkan_feedback_hash)
+    if(NOT DEFINED PS2_RELOADED_GS_VULKAN_FEEDBACK_SHA256 OR
+            NOT vulkan_feedback_hash STREQUAL PS2_RELOADED_GS_VULKAN_FEEDBACK_SHA256)
+        message(FATAL_ERROR "GS Vulkan feedback source differs from its audited hash")
+    endif()
+endif()
 # All users, including quoted sibling includes and PCH, share the active tree.
 # Runtime-bridge verifies its complete inventory before and after the build.
 target_include_directories(ps2_reloaded_gs_core BEFORE PUBLIC "${PS2_RELOADED_GS_FRONTEND_INCLUDE}")
