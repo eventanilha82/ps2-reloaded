@@ -103,6 +103,9 @@ target_link_libraries(ps2_reloaded_gs_core PUBLIC fmt::fmt cpuinfo pcsx2-lzma
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
     target_link_libraries(ps2_reloaded_gs_core PUBLIC vixl)
 else()
+    # Match upstream PCSX2_FLAGS for its original x86 scanline generators.
+    target_include_directories(ps2_reloaded_gs_core PUBLIC "${PS2_RELOADED_PCSX2_SOURCE}/3rdparty/xbyak")
+    target_compile_definitions(ps2_reloaded_gs_core PUBLIC XBYAK_NO_EXCEPTION)
     target_compile_options(ps2_reloaded_gs_core PUBLIC -msse4.1)
 endif()
 if(APPLE)
