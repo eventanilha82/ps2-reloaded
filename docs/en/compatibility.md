@@ -286,3 +286,28 @@ C48 checks steady cadence in six CRT modes against the original core and
 restoration of their events in own fixtures. It changes neither clocks nor
 game code and does not close game timing/AV sync or the per-game matrix.
 [Scope](../evidence/video-timing.json).
+
+## Generalization test set
+
+All candidates below are **untested in this project**. The order is an
+engineering recommendation to diversify mechanisms; GoW I/II stay in
+regression. PCSX2 reports guide scenarios and investigation without
+establishing that an issue remains in its current revision or in our runtime.
+
+| Proposed order | Game | Mechanism and initial scenario |
+|---|---|---|
+| 1 | Jak and Daxter | VIF and EE/VU interaction: collect orbs at locations associated with the [VIF command report](https://github.com/PCSX2/pcsx2/issues/4759). Add movement, jumping and collisions along the same route. |
+| 2 | Gran Turismo 4 — PAL, SCES_517.19 for the cited case | Loading, cadence and GS: race/replay and braking in license B-2. [Shadow/light report](https://github.com/PCSX2/pcsx2/issues/13921); the author stopped reproducing it in gameplay on a later revision while retaining the difference in the dump. |
+| 3 | Metal Gear Solid 3 | GS/channel shuffle and post-processing, [documented by the PCSX2 team](https://github.com/PCSX2/pcsx2/discussions/4109). Compare scenes with effects active, transitions and HUD at 1× before raising resolution. |
+| 4 | Shadow of the Colossus — SCUS_974.72 for the cited case | FPU, movement and GS effects. The [charged-attack drift report](https://github.com/PCSX2/pcsx2/issues/11528) includes hardware video indicating original behavior; preserve that movement when confirmed. |
+
+For each title, record its edition/ISO and scenes before testing; start
+without prior AOT, build through the CLI and reach gameplay. Check image,
+audio/AV sync, controls and behavior, save/load through the menu and relaunch
+from cache with the same card. This is the complete contract applied to each
+game; the table's scenarios add mechanism-specific coverage.
+
+Fix differences in the shared component and repeat prior-game regression.
+Unexpected results require an independent reference before changing the
+implementation: original behavior can include visual limitations, FPS
+fluctuations and physics peculiarities.

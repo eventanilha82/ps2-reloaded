@@ -5,6 +5,11 @@
 Checkpoint: November 22, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
+Product direction: one generic ISO→AOT→execution→save/load→cache flow.
+GoW I/II are the regression baseline; the [next test set](compatibility.md#generalization-test-set)
+diversifies engines and mechanisms during M5–M7. Catalog-free identification
+already exists; all four candidates remain untested, awaiting another ISO.
+
 | Area | Status |
 |---|---|
 | Generic builds | Automatic profiles for unregistered titles; known GoW IDs/settings preserved. Own ISO passed EE/VU discovery, AOT and GS/Metal at2×/1×, with literal FIFO/VU, verification and retained cached AOT. Third retail game and AV/FPS remain open; own-input Linux/Windows flows are qualified separately. [Scope](../evidence/generic-iso-profile.json) |

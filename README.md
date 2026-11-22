@@ -8,10 +8,13 @@ PS2 Reloaded é uma **plataforma de recompilação estática de jogos de PS2**,
 orquestrada em Rust sobre o runtime PS2 Web Recomp. Uma ISO PS2 válida recebe
 um perfil automático, com build, cache e saves separados por identidade.
 
-GoW I/II são os primeiros jogos de referência. O fluxo aceita títulos sem
-cadastro manual; a compatibilidade é registrada por jogo, edição e plataforma.
-O gate final inclui um terceiro título ainda não testado, desde a ISO até
-gameplay, save/load e reutilização do build.
+O produto tem um único fluxo para qualquer título: **ISO → identificação →
+descoberta EE/VU → build nativo → execução → save/load → abertura pelo cache**.
+Cada jogo gera seu próprio AOT sobre o runtime compartilhado. GoW I/II são
+os primeiros jogos de referência; títulos novos entram sem cadastro manual.
+A compatibilidade observada é registrada por jogo, edição e plataforma.
+Um terceiro motor exercitará esse fluxo completo antes do fechamento M7.
+[Bancada proposta](docs/compatibility.md#bancada-de-generalização).
 
 Física, colisões, IA e animações continuam sendo calculadas pela lógica
 original recompilada. O runtime compartilhado fornece CPU/dispositivos,
@@ -98,21 +101,30 @@ O repositório é privado; clone e acesso exigem uma conta autorizada.
 ## Compilar e executar
 
 ```sh
-target/release/ps2-reloaded inspect "/games/God of War II.iso"
-target/release/ps2-reloaded build "/games/God of War II.iso"
-target/release/ps2-reloaded verify gow2
-target/release/ps2-reloaded run gow2
+target/release/ps2-reloaded inspect "/games/jogo.iso"
+target/release/ps2-reloaded build "/games/jogo.iso"
 ```
 
-Outras ISOs válidas recebem um perfil automático e um `game_id` no resultado.
-O caminho GS nativo aceita `build-gs auto <archive-GS> --iso <ISO>`, seguido
-de `run <game_id> --native-gs`. [Contrato genérico](docs/development.md#identificação-e-build-genéricos).
+O resultado informa `game_id`. Substitua `GAME_ID` abaixo por esse valor;
+os perfis conhecidos conservam `gow1` e `gow2`. No fluxo normal, use
+`verify GAME_ID` e `run GAME_ID`.
 
-Para GoW I, use sua ISO no mesmo `build` e depois `verify gow1` / `run gow1`.
-O runtime é compartilhado; fontes recompiladas, receipts e saves são próprios
-de cada jogo. Serial reconhecido identifica um título candidato; `verify`
-confere integridade e arquitetura. Ambos preservam a distinção entre build,
-boot, gameplay observado e campanha.
+Para o GS nativo experimental, com as ferramentas e o archive de fontes GS
+fixados já preparados:
+
+```sh
+target/release/ps2-reloaded build-gs auto "$PCSX2_ARCHIVE" --iso "/games/jogo.iso"
+target/release/ps2-reloaded verify GAME_ID --native-gs
+target/release/ps2-reloaded run GAME_ID --native-gs
+```
+
+Use o `game_id` retornado por esse build. Rust seleciona o backend do host;
+Windows exige também `--dependency-archives`. O primeiro build descobre e
+compila o código; as aberturas seguintes reutilizam o AOT existente. Novos
+caminhos EE/VU podem exigir ampliar a descoberta. Fontes recompiladas,
+receipts e saves são próprios de cada jogo. `verify` confere integridade e
+arquitetura; gameplay e campanha têm validação própria.
+[Contrato e pré-requisitos](docs/development.md#identificação-e-build-genéricos).
 
 ```sh
 # Atualiza o runtime; refaz EE somente se a revisão do gerador mudou.

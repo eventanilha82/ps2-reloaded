@@ -18,6 +18,20 @@ comum PS2 Web foi selecionada pelo proprietário para os dois títulos.
 Fechar integração preserva os critérios completos de aceitação na
 [matriz por jogo](compatibility.md).
 
+## Contrato do produto
+
+A plataforma recebe uma ISO PS2 válida e percorre identificação, descoberta
+EE/VU, build nativo por alvo, execução, save/load e abertura pelo cache. O
+runtime é comum; cada jogo tem código AOT, identidade, receipts e saves próprios.
+GoW I/II formam a base inicial de regressão. A expansão passa a escolher
+motores e mecanismos diferentes, usando o mesmo fluxo público.
+
+Imagem, áudio, input, física, colisões, IA, animações e timing são avaliados
+em conjunto. A lógica dos jogos permanece original; diferenças de integração
+viram correções gerais, acompanhadas de regressões nos títulos já verificados.
+A compatibilidade de cada edição/backend cresce conforme essa execução é
+observada. [Bancada e critérios](compatibility.md#bancada-de-generalização).
+
 ## Próxima sequência
 
 A meta é concluir M5, M6 e M7 com evidência reproduzível e critérios próprios
@@ -40,16 +54,17 @@ permanece experimental, com condição de retirada documentada na
 A fila define a prioridade; os checklists M5–M7 abaixo preservam o escopo
 completo. Trabalho independente pode avançar em paralelo. Uma correção só
 entra no produto depois de comparar a execução anterior e a candidata.
+A generalização acompanha M5–M7: o teste de outro motor começa quando houver
+a ISO, sem esperar terminar a distribuição nos três sistemas.
 
 | Ordem | Trabalho | Evidência exigida para avançar |
 |---|---|---|
 | 1 | Coerência e cobertura do GS/Metal | Desenho físico e VRAM, campos inteiros, coordenadas subpixel, AA1, formatos e escalas; controles de regressão e de alteração de entrada |
 | 2 | Precisão EE/VU/VIF/IOP e DSP | Expectativas externas identificadas, diferenças aritméticas/transferências resolvidas e estados comparados em pontos equivalentes |
-| 3 | Homologação dos dois jogos | Cenas/efeitos, progressão, campanhas, save/load e interoperabilidade ampliados; áudio e AV sync prolongados |
+| 3 | Homologação e generalização | Ampliar a regressão dos GoWs e exercitar um terceiro motor pelo fluxo ISO→AOT→gameplay→save/load→cache; cenas, comportamento, campanhas e AV sync |
 | 4 | Desempenho e host final | Sessões comparáveis com foco/áudio, frame times e CPU/GPU/VU em 1×/2×/3×/4× e saída 4K; minimizar/restaurar/fullscreen |
 | 5 | Produto macOS | Backend aceito no fluxo padrão, pacote independente, instalação limpa e atualização recuperável; retirar componentes pelas condições da arquitetura |
 | 6 | Distribuição em todos os alvos | Builds e jogos próprios em Linux/Vulkan e Windows/D3D12; assinatura Developer ID/notarização macOS quando houver credenciais |
-| 7 | Generalização do framework | Um terceiro título escolhido antes do teste, pelo fluxo genérico completo: ISO, AOT, gameplay, save/load e abertura pelo cache |
 
 Escala interna, resolução de saída e FPS são registrados separadamente.
 As metas do Apple M4 continuam aproximadamente 60 FPS em 2×/4× e 8× próximo
@@ -95,14 +110,10 @@ o terceiro jogo real mantém seu gate abaixo. [Escopo](evidence/generic-iso-prof
   com revisão independente. Validar primeiro no Mac/Metal e repetir nos
   pacotes Linux/Vulkan e Windows/D3D12 quando esses ambientes estiverem prontos.
 
-Candidatos para ampliar a bancada, a escolher quando houver a ISO:
-
-| Título | Mecanismo/caso de referência |
-|---|---|
-| Jak and Daxter | [VIF ao coletar orbs](https://github.com/PCSX2/pcsx2/issues/4759) |
-| Metal Gear Solid 3 | [Channel shuffle](https://github.com/PCSX2/pcsx2/discussions/4109) |
-| Gran Turismo 4 PAL — SCES_517.19 | [Sombras/luzes no teste B-2](https://github.com/PCSX2/pcsx2/issues/13921) |
-| Shadow of the Colossus | [Arredondamento e deriva](https://github.com/PCSX2/pcsx2/issues/11528); o relato inclui comparação com hardware indicando comportamento original |
+A [bancada de generalização](compatibility.md#bancada-de-generalização)
+prioriza Jak and Daxter, seguido de Gran Turismo 4, Metal Gear Solid 3 e
+Shadow of the Colossus. São propostas por mecanismo; edição e cena ficam
+registradas antes da execução, conforme a ISO disponível.
 
 Física, IA e animações pertencem à lógica recompilada de cada jogo. A
 validação observa movimento, colisões e cadência na execução integrada;

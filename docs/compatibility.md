@@ -287,3 +287,28 @@ C48 verifica cadência estável em seis modos CRT contra o núcleo original e
 restauração de seus eventos em fixtures próprias. Não altera clocks nem código
 dos jogos e não fecha timing/AV sync ou a matriz por jogo.
 [Escopo](evidence/video-timing.json).
+
+## Bancada de generalização
+
+Todos os candidatos abaixo estão **sem teste neste projeto**. A ordem é uma
+recomendação de engenharia para diversificar mecanismos; GoW I/II continuam
+na regressão. Os relatos do PCSX2 orientam cenários e investigação, sem
+estabelecer que o problema ainda exista na revisão atual ou em nosso runtime.
+
+| Ordem proposta | Jogo | Mecanismo e cenário inicial |
+|---|---|---|
+| 1 | Jak and Daxter | VIF e interação EE/VU: coletar orbs nos locais associados ao [relato de comandos VIF](https://github.com/PCSX2/pcsx2/issues/4759). Acrescentar movimento, salto e colisões no mesmo percurso. |
+| 2 | Gran Turismo 4 — PAL, SCES_517.19 para o caso citado | Carregamento, cadência e GS: corrida/replay e frenagem na licença B-2. [Relato de sombras/luzes](https://github.com/PCSX2/pcsx2/issues/13921); o autor deixou de reproduzi-lo em gameplay numa revisão posterior, mantendo a diferença no dump. |
+| 3 | Metal Gear Solid 3 | GS/channel shuffle e pós-processamento, [documentados pela equipe PCSX2](https://github.com/PCSX2/pcsx2/discussions/4109). Comparar cenas com os efeitos ativos, transições e HUD em 1× antes de ampliar a resolução. |
+| 4 | Shadow of the Colossus — SCUS_974.72 para o caso citado | FPU, movimento e efeitos GS. O [relato sobre deriva ao carregar um ataque](https://github.com/PCSX2/pcsx2/issues/11528) inclui vídeo de hardware indicando comportamento original; esse movimento deve ser preservado quando confirmado. |
+
+Para cada título, registrar a edição/ISO e as cenas antes do teste; partir
+sem AOT prévio, construir pela CLI e alcançar gameplay. Conferir imagem,
+áudio/AV sync, comandos e comportamento, salvar/carregar pelo menu e reabrir
+pelo cache com o mesmo card. Esse é o contrato completo aplicado a cada
+jogo; os cenários da tabela acrescentam cobertura específica de mecanismos.
+
+Corrigir divergências no componente comum e repetir a regressão dos jogos
+anteriores. Um resultado inesperado exige referência independente antes de
+alterar a implementação: o comportamento original pode incluir limitações
+visuais, oscilações de FPS e particularidades de física.

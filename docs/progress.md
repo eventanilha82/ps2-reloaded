@@ -5,6 +5,11 @@
 Checkpoint: 22/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
+Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
+GoW I/II são a base de regressão; a [próxima bancada](compatibility.md#bancada-de-generalização)
+diversifica motores e mecanismos durante M5–M7. A identificação sem catálogo
+já existe; os quatro candidatos seguem sem teste, aguardando a ISO adicional.
+
 | Área | Estado |
 |---|---|
 | Build genérico | Perfis automáticos para títulos sem cadastro; IDs/opções dos GoWs preservados. ISO própria passou por descoberta EE/VU, AOT e GS/Metal em 2×/1×, com FIFO/VU literais, verificação e AOT em cache preservado. Terceiro jogo real e AV/FPS continuam abertos; o fluxo próprio Linux/Windows está qualificado separadamente. [Escopo](evidence/generic-iso-profile.json) |

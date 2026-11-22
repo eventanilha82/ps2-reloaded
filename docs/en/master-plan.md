@@ -17,6 +17,20 @@ Original M4 requires integration, runtime reuse and gameplay. The owner
 selected shared PS2 Web for both titles. Functional integration closure
 preserves full acceptance in the [per-game matrix](compatibility.md).
 
+## Product contract
+
+The platform takes a valid PS2 ISO through identification, EE/VU discovery,
+per-target native build, execution, save/load and cached launch. The runtime
+is shared; each game has its own AOT, identity, receipts and saves.
+GoW I/II form the initial regression baseline. Expansion now selects
+different engines and mechanisms through the same public flow.
+
+Image, audio, input, physics, collisions, AI, animation and timing are
+evaluated together. Game logic stays original; integration differences lead
+to general fixes with regression checks on previously verified titles.
+Compatibility for each edition/backend grows with observed execution.
+[Test set and criteria](compatibility.md#generalization-test-set).
+
 ## Next sequence
 
 The goal is to complete M5, M6 and M7 with reproducible evidence and separate
@@ -39,16 +53,17 @@ with its retirement condition recorded in the
 The queue sets priorities; the M5–M7 checklists below retain the full scope.
 Independent work may proceed in parallel. A fix enters the product only
 after comparing the previous execution and the candidate.
+Generalization accompanies M5–M7: testing another engine starts when its
+ISO is available, without waiting for distribution across all three systems.
 
 | Order | Work | Evidence required to advance |
 |---|---|---|
 | 1 | GS/Metal coherence and coverage | Physical rendering and native VRAM, whole fields, subpixel coordinates, AA1, formats and scales; regression and changed-input controls |
 | 2 | EE/VU/VIF/IOP and DSP accuracy | Identified external expectations, resolved arithmetic/transfer differences and states compared at equivalent execution points |
-| 3 | Both-game acceptance | Broader scenes/effects, progression, campaigns, save/load and interoperability; extended audio and AV sync |
+| 3 | Acceptance and generalization | Expand GoW regression and exercise a third engine through ISO→AOT→gameplay→save/load→cache; scenes, behavior, campaigns and AV sync |
 | 4 | Final-path performance and host | Comparable focused sessions with audio, frame times and CPU/GPU/VU at 1×/2×/3×/4× and 4K output; minimize/restore/fullscreen |
 | 5 | macOS product | Accepted backend in the default flow, independent package, clean installation and recoverable updates; retire components under architecture conditions |
 | 6 | Distribution across all targets | Own builds and game runs on Linux/Vulkan and Windows/D3D12; macOS Developer ID/notarization when credentials are available |
-| 7 | Framework generalization | A third title selected before testing, through the complete generic flow: ISO, AOT, gameplay, save/load and cached launch |
 
 Internal scale, output resolution and FPS are recorded separately. Apple M4
 performance targets remain approximately 60 FPS at 2×/4× and close to 50 FPS
@@ -94,14 +109,10 @@ third retail game retains its gate below. [Scope](../evidence/generic-iso-profil
   independent review. Validate first on Mac/Metal and repeat in Linux/Vulkan
   and Windows/D3D12 packages when those environments are ready.
 
-Candidates to extend the test set, to be chosen when an ISO is available:
-
-| Title | Reference mechanism/case |
-|---|---|
-| Jak and Daxter | [VIF while collecting orbs](https://github.com/PCSX2/pcsx2/issues/4759) |
-| Metal Gear Solid 3 | [Channel shuffle](https://github.com/PCSX2/pcsx2/discussions/4109) |
-| Gran Turismo 4 PAL — SCES_517.19 | [Shadows/lights in license B-2](https://github.com/PCSX2/pcsx2/issues/13921) |
-| Shadow of the Colossus | [Rounding and drift](https://github.com/PCSX2/pcsx2/issues/11528); the report includes a hardware comparison indicating original behavior |
+The [generalization test set](compatibility.md#generalization-test-set)
+prioritizes Jak and Daxter, followed by Gran Turismo 4, Metal Gear Solid 3
+and Shadow of the Colossus. These are mechanism-based proposals; edition
+and scene are recorded before execution according to the available ISO.
 
 Physics, AI and animations belong to each game's recompiled logic.
 Validation observes movement, collisions and cadence in integrated execution;
