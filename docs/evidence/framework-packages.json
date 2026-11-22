@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "scope": "Native framework candidates: release CLI, publishable sources, target-resolved notices, extracted-payload integrity and public source preparation/doctor/own-ISO inspection. No game/AOT build from the consumer package.",
+  "scope": "Native framework candidates: release CLI, publishable sources, target-resolved notices and extracted-payload integrity on all three hosts. Linux additionally prepares fresh native dependencies inside the extraction and builds/runs an owned ISO through public EE/VU AOT and GS/Vulkan; no retail or physical-device acceptance.",
   "contract": {
     "Mac_schema": 1,
     "Linux_Windows_schema": 2,
@@ -26,15 +26,15 @@
       "binary_dependencies": null
     },
     "windows-x86_64": {
-      "source_commit": "7c7672b206fda823b58d8ae8adf943e7c7c10626",
-      "archive_SHA256": "1871726a61e2b4879d7582d7876236a31b958ec1b89e53138abeeca3e058c791",
-      "launcher_SHA256": "e160bd7c38debf1a85ef3797b8b3f9c2a6c64a88f074ff7c13ce613c2aef40c0",
-      "package_files": 657,
+      "source_commit": "a0ad8a7d75bbf56681db316ea7996b38d54dd9d3",
+      "archive_SHA256": "d4a82547a1c24a281cb8cc8afe20835643ee8ef8ed7dd7ba37f3eae864ad07d6",
+      "launcher_SHA256": "80a6c1d36df898b768207a4b9f0aafaeef5c152b459c7210041f333587af239d",
+      "package_files": 658,
       "rust_notice_packages": 50,
       "process_supervision": "native-build-job",
       "owned_command_count": 14,
-      "CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/45004525036",
-      "report_SHA256": "3c78b0331640a6972ee3886d39a9b6ea29535a6f6123b8dd36b516b2510c9ac5",
+      "CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/45009797480",
+      "report_SHA256": "db668c1d56ec8c56164a3159cd16ddc1dd1d26a7e2275c225f62a5a8a45602e3",
       "signing": "unsigned",
       "binary_dependencies": {
         "libraries": [
@@ -53,18 +53,19 @@
         "inspection_tool": "llvm-readobj.exe",
         "inspection_tool_SHA256": "9c6b8adcaf1fea2889105e1d97f5b319b7d600f053069baa817ce462b611805a",
         "runtime_closure_qualified": false
-      }
+      },
+      "build_and_run_ISO_from_package_qualified": false
     },
     "linux-x86_64": {
-      "source_commit": "7c7672b206fda823b58d8ae8adf943e7c7c10626",
-      "archive_SHA256": "903d701b8b63bb5a437d023d47a962cef3bce5ddb9f03d3429d554383b520e02",
+      "source_commit": "a0ad8a7d75bbf56681db316ea7996b38d54dd9d3",
+      "archive_SHA256": "34baf920c459e2a491ce3340fabd8c4c6a8707cfd1fe477dd0dad57d6e38ee6c",
       "launcher_SHA256": "32dd7b682d70515c4e7dc6f1ebba93bac37d8e4a2623a55322b76f061240bb93",
-      "package_files": 657,
+      "package_files": 658,
       "rust_notice_packages": 50,
       "process_supervision": "bounded-posix-group",
-      "owned_command_count": 16,
-      "CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/45004525024",
-      "report_SHA256": "79bb1e997110e245f07472903b7b17481e6799374e1aef92a851c3600a9046a2",
+      "owned_command_count": 18,
+      "CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/45009797542",
+      "report_SHA256": "b6dc20e536d02c1d1b968b7b2f0987ad690f9cea459421e7fd56e4f349e0d859",
       "signing": "unsigned",
       "binary_dependencies": {
         "libraries": [
@@ -95,7 +96,8 @@
         "inspection_tool": "readelf",
         "inspection_tool_SHA256": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
         "runtime_closure_qualified": false
-      }
+      },
+      "build_and_run_ISO_from_package_qualified": true
     }
   },
   "validation": {
@@ -112,10 +114,67 @@
     "independent_review": true
   },
   "limits": [
-    "Own-ISO AOT/GS execution in development CI has separate qualification; this candidate proof stops at extracted CLI/source preparation/inspection.",
+    "The extracted native-consumer gate is qualified only for the owned Linux ISO and installed development profile. Mac/Windows base-candidate proofs remain CLI/source preparation/inspection; earlier Mac game-package evidence has its separate scope.",
     "No clean-install/update, physical AV/input/GPU/FPS, retail-title or campaign acceptance.",
     "Windows CLI imports VCRUNTIME140.dll; the current runtime closure is not bundled or qualified.",
     "Mac signing is ad hoc; Developer ID/notarization remain pending.",
     "CI archives are generated/verified candidates, not a published downloadable release."
-  ]
+  ],
+  "native_consumer": {
+    "platform": "linux-x86_64",
+    "source_commit": "a0ad8a7d75bbf56681db316ea7996b38d54dd9d3",
+    "CLI_SHA256": "32dd7b682d70515c4e7dc6f1ebba93bac37d8e4a2623a55322b76f061240bb93",
+    "report_SHA256": "256de969ce0e7927a50d83d78905f76a535d54463afb7d8f7c2829c93d9f56b5",
+    "backend": "vulkan",
+    "SPU2": "pcsx2",
+    "ISO_SHA256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "original_GS_source_is_external_and_pinned": true,
+    "public_dependencies_only_bootstrap": true,
+    "fresh_package_owned_native_tools_and_AOT": true,
+    "consumer_Rust_build_required": false,
+    "existing_title_profiles_preserved": true,
+    "generic_profile_without_manifest": true,
+    "indirect_EE_entry": 1114112,
+    "VU_recordings": 1,
+    "VU_literal_effect": 37,
+    "no_MSCAL_effect_control": 0,
+    "literal_FIFO_pixels": [
+      2153067281,
+      2153067281,
+      2153067281,
+      2153067281
+    ],
+    "VU_interpreted_calls_in_final_runs": 0,
+    "cached_native_files_SHA256_mtime_preserved": 5,
+    "final_public_runs": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "whole_continuous_resumed_and_terminal_resumed_equal": true,
+    "state_request_API_cases": 18,
+    "native_alignment_cases": 96,
+    "native_destination_alpha_cases": 48,
+    "six_GS_state_files_equal_to_source_checkout_control": true,
+    "virtual_X11_modes": [
+      "normal",
+      "warm"
+    ],
+    "audio_device": "dummy",
+    "GPU": "Mesa Lavapipe software",
+    "owned_nested_process_trees_closed": 52,
+    "installed_payload_and_owned_card_marker_preserved": true,
+    "gameplay_save_campaign_or_physical_AV_input_GPU_FPS_qualified": false
+  }
 }

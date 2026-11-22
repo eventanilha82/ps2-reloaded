@@ -53,8 +53,10 @@ Validated platform: Apple Silicon/macOS ARM64, default internal 1× rendering.
 Scales 2×/3× have synthetic coverage; 4K and Linux/Windows game acceptance remain goals.
 [M0–M7 plan](docs/en/master-plan.md).
 [CLI candidates for all three targets](docs/en/distribution.md): generation,
-extraction, inventory and CLI use checked on each host. Package game consumption,
-clean installation and distribution trust retain their gates.
+extraction, inventory and CLI use checked on each host. On Linux, an owned ISO
+is also compiled and executed from the extracted package, with dependencies
+and cache prepared in place. Retail games, clean installation and distribution
+trust retain their gates.
 
 Graphics priority: PCSX2 GS/Metal with PS2 Web EE/VU AOT and SDL/audio host.
 The [experimental CLI](docs/en/development.md#experimental-gs-runner-build)

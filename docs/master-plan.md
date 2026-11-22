@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Oráculos EE/FPU com dados externos e componentes GS/input/saves; estados de jogos, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Preparação parcial | Candidatos CLI nos três hosts; consumo ISO pelos pacotes, instalação/atualização e confiança de distribuição abertos |
+| M7 — Distribuição | Preparação parcial | Candidatos CLI nos três hosts e consumo Linux com ISO própria; jogos, instalação/atualização e confiança de distribuição abertos |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
 comum PS2 Web foi selecionada pelo proprietário para os dois títulos.
@@ -376,6 +376,11 @@ esticar a saída não atende ao critério.
   extração fora do checkout, fontes preparadas ali, doctor/inspect e controles
   de integridade/persistência. Consumo ISO→AOT pelo pacote e instalação limpa
   mantêm critérios próprios. [Escopo](evidence/framework-packages.json).
+- [x] Consumir o pacote Linux x86_64 fora do checkout: dependências novas pelo
+  bootstrap público, ISO própria sem perfil→EE/VU AOT→Vulkan em 1×/2×,
+  X11 virtual e retomada integral. Cinco arquivos em cache mantêm SHA/mtime;
+  seis estados GS e ciclos coincidem com o controle. Ferramentas instaladas,
+  Lavapipe/áudio dummy; jogos e instalação limpa mantêm aceite separado.
 
 - [x] Qualificar o fluxo público ISO→EE/VU AOT→GS/D3D12 no Windows
   x86_64/WARP: registro/run/verify, ambos os mixers, Win32/áudio dummy,

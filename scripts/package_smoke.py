@@ -23,10 +23,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--supervisor', type=Path, help='Existing native Windows build-Job adapter')
     parser.add_argument('--work', type=Path, required=True, help='New owned log directory')
-    parser.add_argument('--source-archive', type=Path, help='Also prove Linux ISO/AOT execution from this pinned original GS source archive')
+    parser.add_argument('--source-archive', type=Path, help='Also prove native Linux/Windows ISO/AOT consumption using this original pinned GS archive')
+    parser.add_argument('--dependency-archives', type=Path, help='Original pinned Windows GS/SDL source archives')
+    parser.add_argument('--windows-proof-driver', type=Path, help='Existing native Windows own-ISO CI driver')
+    parser.add_argument('--vcvars', type=Path, help='Installed x64 vcvars64.bat for the Windows consumer proof')
     args = parser.parse_args()
-    if args.source_archive and native_platform() != 'linux-x86_64':
-        parser.error('The extracted native ISO consumer proof currently requires Linux x86_64')
+    platform = native_platform()
+    if args.source_archive and platform not in ('linux-x86_64', 'windows-x86_64'):
+        parser.error('The extracted native ISO consumer proof requires Linux or Windows x86_64')
+    windows_inputs = (args.dependency_archives, args.windows_proof_driver, args.vcvars)
+    if any(windows_inputs) and (not args.source_archive or platform != 'windows-x86_64'):
+        parser.error('Windows proof inputs require --source-archive on native Windows x86_64')
+    if args.source_archive and platform == 'windows-x86_64' and not all((*windows_inputs, args.supervisor)):
+        parser.error('Windows native consumer requires dependency archives, original CI driver, x64 vcvars and Job supervisor')
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1',
@@ -143,7 +152,10 @@ def main():
     if inspected['revision_status'] != 'fingerprinted-unverified' or digest(iso) != frozen_iso:
         raise RuntimeError('Public inspection changed the owned ISO or overstated compatibility')
     native_proof = None
-    if args.source_archive:
+    if args.source_archive and platform == 'windows-x86_64':
+        from windows_package_consumer import check as check_windows_consumer
+        native_proof = check_windows_consumer(project, executable, args, env, run)
+    elif args.source_archive:
         # Use only installed Linux development tools and fresh package-owned inputs.
         # No source checkout tools, compiled prefix, AOT cache or Rust compiler is borrowed.
         native_home, native_tmp = consumer / 'native-home', consumer / 'native-tmp'

@@ -54,8 +54,10 @@ Plataforma validada: Apple Silicon/macOS ARM64, renderização interna padrão
 1×. Escalas 2×/3× têm cobertura sintética; 4K e homologação dos jogos em
 Linux/Windows são metas. [Plano M0–M7](docs/master-plan.md).
 [Candidatos CLI para os três alvos](docs/distribution.md): geração, extração,
-inventário e uso da CLI conferidos em cada host. Consumo de jogos pelo pacote,
-instalação limpa e confiança de distribuição mantêm seus gates.
+inventário e uso da CLI conferidos em cada host. No Linux, uma ISO própria
+também é compilada e executada pelo pacote extraído, com dependências e cache
+preparados ali. Jogos comerciais, instalação limpa e confiança de distribuição
+mantêm seus gates.
 
 Prioridade gráfica: GS/Metal do PCSX2 com EE/VU AOT e host SDL/áudio PS2 Web.
 A [CLI experimental](docs/development.md#build-experimental-do-runner-gs) expõe

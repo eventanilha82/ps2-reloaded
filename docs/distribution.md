@@ -63,10 +63,26 @@ A CI gera e extrai o candidato fora do checkout, em caminho com espaço e
 Unicode, verifica o inventário e executa a CLI extraída. A prova cobre help,
 versão, inspeção de ISO própria, preparo público das fontes e doctor,
 recusa de adulteração/arquivos extras e preservação de um marcador de card.
-Construir/executar um jogo a partir desse pacote, instalação limpa e
-atualização têm gates próprios. A geração e o consumo básico da CLI passaram
-nos três hosts.
+A geração e o consumo básico da CLI passaram nos três hosts. No Linux,
+o gate com ISO própria também passou: dependências novas dentro do pacote,
+CLI preservada sem build Rust, AOT EE/VU, Vulkan em 1×/2×, X11 virtual e
+retomada integral. Cinco arquivos em cache conservaram SHA/mtime; seis
+estados GS e os ciclos medidos coincidiram com o controle do checkout.
+Esse perfil usa ferramentas de desenvolvimento instaladas, Lavapipe e áudio
+dummy. Consumo nativo Windows, jogos comerciais, instalação limpa e atualização
+mantêm seus critérios próprios.
 [Artefatos, revisões e limites](evidence/framework-packages.json).
+
+O gate Windows usa `--source-archive`, `--dependency-archives`,
+`--windows-proof-driver` e `--vcvars`, além do supervisor Job do teste.
+Reutiliza o driver de ISO própria existente como instrumento de CI; CLI,
+helpers, fontes, builds e estado pertencem ao pacote extraído. O build
+público prepara GS/SDL/recompiladores com MSVC x64 instalado e os archives
+originais fixados; não recebe prefixos compilados do checkout. Os dois mixers
+percorrem o mesmo fluxo, com Win32/áudio dummy e WARP. O checkout novo das
+dependências conserva bytes LF por opções Git locais ao comando; configuração
+global e checkouts existentes permanecem intactos. O perfil de CI usa disco
+local; caminhos UNC e instalação limpa mantêm aceite próprio.
 
 O gate Linux de consumo nativo é acionado com
 `scripts/package_smoke.py --work DIRETORIO_NOVO --source-archive PCSX2_ARCHIVE`.

@@ -7,10 +7,12 @@ on:
     paths:
       - .github/workflows/windows-native.yml
       - scripts/package_*.py
+      - scripts/windows_package_consumer.py
       - scripts/repo_check.py
       - scripts/workspace_paths.py
       - scripts/fetch_upstreams.py
       - tests/test_native_package.py
+      - tests/test_fetch_sources.py
       - scripts/windows_probe.ps1
       - scripts/windows_gs_component.ps1
       - scripts/windows_recompilers.ps1

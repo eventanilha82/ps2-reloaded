@@ -63,9 +63,25 @@ CI generates and extracts the candidate outside the checkout under a path
 with spaces and Unicode, verifies the inventory and executes the extracted
 CLI. The proof covers help, version, inspection of an owned ISO, public source
 preparation and doctor, tamper/extra-file refusal and preservation of an owned
-card marker. Building/running a game from that package, clean installation
-and updates retain separate gates. Generation and basic CLI consumption passed on all three hosts.
+card marker. Generation and basic CLI consumption passed on all three hosts.
+On Linux, the owned-ISO gate also passed: fresh in-package dependencies,
+preserved CLI without a Rust build, EE/VU AOT, Vulkan at 1×/2×, virtual X11 and
+whole-state continuation. Five cached files retained SHA/mtime; six GS states
+and measured guest cycles matched the source-checkout control. This profile
+uses installed development tools, Lavapipe and dummy audio. Windows native
+consumption, retail games, clean installation and updates retain separate gates.
 [Artifacts, revisions and limits](../evidence/framework-packages.json).
+
+The Windows gate uses `--source-archive`, `--dependency-archives`,
+`--windows-proof-driver` and `--vcvars`, in addition to the test's Job
+supervisor. It reuses the existing owned-ISO driver as a CI instrument; CLI,
+helpers, sources, builds and state belong to the extracted package. The
+public build prepares GS/SDL/recompilers with installed x64 MSVC and pinned
+original archives; no compiled checkout prefix is provided. Both mixers
+follow the same flow, with Win32/dummy audio and WARP. New dependency
+checkouts retain LF bytes through command-local Git options; global
+configuration and existing checkouts remain intact. The CI profile uses a
+local disk; UNC paths and clean installation retain separate acceptance.
 
 The Linux native-consumer gate is enabled with
 `scripts/package_smoke.py --work NEW_DIRECTORY --source-archive PCSX2_ARCHIVE`.

@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | EE/FPU oracles with external data and GS/input/save components; game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial preparation | CLI candidates on all three hosts; package ISO consumption, install/update and distribution trust remain open |
+| M7 — Distribution | Partial preparation | CLI candidates on all three hosts and Linux owned-ISO package consumption; games, install/update and distribution trust remain open |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
 selected shared PS2 Web for both titles. Functional integration closure
@@ -373,6 +373,11 @@ stretched output does not satisfy the requirement.
   extraction outside checkout, in-place source preparation, doctor/inspect and
   integrity/persistence controls. Package ISO→AOT and clean installation
   retain separate criteria. [Scope](../evidence/framework-packages.json).
+- [x] Consume the Linux x86_64 package outside checkout: fresh dependencies
+  through public bootstrap, unregistered owned ISO→EE/VU AOT→Vulkan at
+  1×/2×, virtual X11 and whole-state continuation. Five cached files retain
+  SHA/mtime; six GS states and guest cycles match the control. Installed tools,
+  Lavapipe/dummy audio; games and clean installation retain separate acceptance.
 
 - [x] Qualify the public ISO→EE/VU AOT→GS/D3D12 flow on Windows x86_64/
   WARP: registration/run/verify, both mixers, Win32/dummy audio, whole states
