@@ -15,6 +15,14 @@ struct Resources {
     source_commit: String,
     files: BTreeMap<String, String>,
 }
+pub(crate) fn verify_inventory(files: &BTreeMap<String, String>) -> Result<()> {
+    let pins: Pins = toml::from_str(include_str!("../../../third_party/pins.toml"))?;
+    ensure!(
+        *files == pins.gs_direct3d12.files,
+        "Native D3D12 resource inventory differs from its pin"
+    );
+    Ok(())
+}
 pub(crate) fn prepare(
     ctx: &ContextPaths,
     source: &Path,

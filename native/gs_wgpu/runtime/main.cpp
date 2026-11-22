@@ -5,10 +5,16 @@
 #include <cstdio>
 #include <cstdlib>
 #include <exception>
+#ifdef _WIN32
+#include <SDL.h>
+#endif
 
 int ps2_reloaded_aot_main(int, char**);
 int main(int argc, char** argv) {
     try {
+#ifdef _WIN32
+        SDL_SetMainReady();
+#endif
 #ifdef __APPLE__
         const ps2::host::AutoreleasePool pool;
 #endif

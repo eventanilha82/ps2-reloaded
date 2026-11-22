@@ -14,6 +14,12 @@
 #include "presentation_state.hpp"
 #include "ps2/state.hpp"
 #include "imgui.h"
+#ifdef PS2_RELOADED_GS_D3D12
+#include "GS/Renderers/DX12/GSDevice12.h"
+#include "GS/Renderers/DX11/D3D.h"
+#endif
+#include <algorithm>
+#include <cstring>
 #include <atomic>
 #include <limits>
 #include <memory>
@@ -103,7 +109,46 @@ void init() {
     const char* resources = std::getenv("PS2_GS_RESOURCES");
     if (resources && !*resources) throw std::invalid_argument("GS resource directory is empty");
     EmuFolders::Resources = resources ? resources : PS2_RELOADED_GS_NATIVE_RESOURCES;
+#ifdef PS2_RELOADED_GS_D3D12
+    std::optional<LUID> requested_warp;
+    if (const char* adapter = std::getenv("PS2_GS_ADAPTER")) {
+        auto factory = D3D::CreateFactory(false);
+        if (!factory || !*adapter) throw std::invalid_argument("Invalid D3D12 adapter selection");
+        const auto names = D3D::GetAdapterInfo(factory.get());
+        if (std::strcmp(adapter, "warp") == 0) {
+            wil::com_ptr_nothrow<IDXGIAdapter1> warp; DXGI_ADAPTER_DESC1 expected{};
+            if (FAILED(factory->EnumWarpAdapter(IID_PPV_ARGS(warp.put()))) || FAILED(warp->GetDesc1(&expected)))
+                throw std::runtime_error("D3D12 WARP adapter is unavailable");
+            requested_warp = expected.AdapterLuid;
+            GSConfig.Adapter.clear();
+            for (const auto& info : names) {
+                auto named = D3D::GetAdapterByName(factory.get(), info.name); DXGI_ADAPTER_DESC1 actual{};
+                if (named && SUCCEEDED(named->GetDesc1(&actual)) && (actual.Flags & DXGI_ADAPTER_FLAG_SOFTWARE)
+                    && actual.AdapterLuid.LowPart == expected.AdapterLuid.LowPart && actual.AdapterLuid.HighPart == expected.AdapterLuid.HighPart) {
+                    GSConfig.Adapter = info.name; break;
+                }
+            }
+            if (GSConfig.Adapter.empty()) throw std::runtime_error("Original GS names contain no WARP adapter");
+        } else {
+            if (std::none_of(names.begin(), names.end(), [adapter](const auto& info) { return info.name == adapter; }))
+                throw std::invalid_argument("D3D12 adapter name is unavailable");
+            GSConfig.Adapter = adapter;
+        }
+    }
+#endif
     created->session = std::make_unique<gswgpu::AotSession>(nullptr, gswgpu::native_api, scale);
+#ifdef PS2_RELOADED_GS_D3D12
+    auto& device = *GSDevice12::GetInstance(); DXGI_ADAPTER_DESC1 adapter{};
+    if (FAILED(device.GetAdapter()->GetDesc1(&adapter))) throw std::runtime_error("D3D12 adapter identity unavailable");
+    const auto luid = device.GetDevice()->GetAdapterLuid();
+    if (luid.LowPart != adapter.AdapterLuid.LowPart || luid.HighPart != adapter.AdapterLuid.HighPart)
+        throw std::runtime_error("D3D12 device/adapter identity mismatch");
+    if (requested_warp && (!(adapter.Flags & DXGI_ADAPTER_FLAG_SOFTWARE)
+        || luid.LowPart != requested_warp->LowPart || luid.HighPart != requested_warp->HighPart))
+        throw std::runtime_error("D3D12 device does not match the requested WARP LUID");
+    std::fprintf(stderr, "[GS/direct3d12-adapter] flags=%u adapter_luid=%08x:%08x device_luid=%08x:%08x\n",
+        adapter.Flags, u32(adapter.AdapterLuid.HighPart), u32(adapter.AdapterLuid.LowPart), u32(luid.HighPart), u32(luid.LowPart));
+#endif
 #else
     created->gpu = std::make_unique<gswgpu::host::Device>();
     created->context = std::make_unique<gswgpu::Context>(created->gpu->instance, created->gpu->adapter, created->gpu->device);
@@ -154,6 +199,8 @@ void state(ps2::state::Stream& stream) {
     stream.tag("GSMETAL1");
 #elif defined(PS2_RELOADED_GS_VULKAN)
     stream.tag("GSVULK1");
+#elif defined(PS2_RELOADED_GS_D3D12)
+    stream.tag("GSD3D121");
 #else
     stream.tag("GSWGPU1");
 #endif

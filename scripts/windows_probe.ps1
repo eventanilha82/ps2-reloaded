@@ -15,19 +15,20 @@ $records = [Collections.Generic.List[object]]::new()
 
 function Invoke-ProbeStep {
     param([string]$Name, [string]$Executable, [string[]]$Arguments, [int]$Seconds = 60,
-          [string]$WorkingDirectory = $repo, [int]$ExpectedExit = 0)
+          [string]$WorkingDirectory = $repo, [int]$ExpectedExit = 0, [switch]$AllowPinnedFetch, [hashtable]$Environment = @{})
     $info = [Diagnostics.ProcessStartInfo]::new()
     $info.FileName = $Executable
     $info.WorkingDirectory = $WorkingDirectory
     $info.UseShellExecute = $false
     $info.CreateNoWindow = $true
     $info.Environment['RUSTUP_AUTO_INSTALL'] = '0'
-    $info.Environment['REA_NO_FETCH'] = '1'
+    $info.Environment['REA_NO_FETCH'] = $(if ($AllowPinnedFetch) { '0' } else { '1' })
     # Windows counterpart of scripts/cargo.sh: keep dependencies/builds private.
     $info.Environment['CARGO_HOME'] = Join-Path $repo '.cache/cargo'
     $info.Environment['CARGO_TARGET_DIR'] = Join-Path $repo 'target'
     $info.Environment['PYTHONUTF8'] = '1'
     $info.Environment['PYTHONDONTWRITEBYTECODE'] = '1'
+    foreach ($entry in $Environment.GetEnumerator()) { $info.Environment[$entry.Key] = [string]$entry.Value }
     $info.RedirectStandardOutput = $true
     $info.RedirectStandardError = $true
     $info.StandardOutputEncoding = $utf8
@@ -360,6 +361,9 @@ $dependencyReport = [ordered]@{
 . (Join-Path $PSScriptRoot 'windows_gs_component.ps1')
 $gsComponentReport = Test-WindowsGSComponent -Repo $repo -Work $work -Preparer $dependencyPreparer `
     -GSArchive $gsArchive -DependencyArchives $dependencyArchives -VCVars $vcvars
+. (Join-Path $PSScriptRoot 'windows_host.ps1')
+$hostReport = Test-WindowsAOTHost -Repo $repo -Work $work -VCVars $vcvars -Python $tools['python'].path `
+    -Cargo $tools['cargo'].path -CLI $cli -GSArchive $gsArchive -DependencyArchives $dependencyArchives
 $readerRevision = (Invoke-ProbeStep -Name 'ISO-reader-commit' -Executable (Get-Command git.exe).Source -Arguments @(
     '-C', (Join-Path $repo 'third_party/ps2-web-recomp'), 'rev-parse', 'HEAD')).Trim()
 $cliReport = [ordered]@{
@@ -374,14 +378,16 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 8; passed = $true; HEAD = $head
-    scope = 'Native Windows x86_64 CLI and EE/VU generators on own inputs and original static SDL on dummy devices; original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; no guest CPU, game or physical AV/FPS.'
+    format = 9; passed = $true; HEAD = $head
+    scope = 'Native Windows x86_64 CLI and EE/VU generators on own inputs and original static SDL on dummy devices; original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; own ISO guest execution through the original AOT host; no commercial game or physical AV/FPS.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
-    EE_VU_generators = $recompilerReport; SDL_host_dependency = $sdlReport; CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; GS_component = $gsComponentReport; Windows_CLI_executable_built = $true
-    Windows_GS_component_builder_implemented = $true; Windows_game_builder_implemented = $false; game_executable_built = $false
+    EE_VU_generators = $recompilerReport; SDL_host_dependency = $sdlReport; Windows_AOT_host = $hostReport; CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; GS_component = $gsComponentReport; Windows_CLI_executable_built = $true
+    Windows_GS_component_builder_implemented = $true; Windows_AOT_host_core_implemented = $true
+    own_guest_executable_built = $true; own_guest_CPU_started = $true
+    Windows_game_builder_implemented = $false; game_executable_built = $false
     physical_GPU_AV_FPS_or_game_acceptance = $false; goal_complete = $false
 }
 $json = ConvertTo-Json -InputObject $report -Depth 12

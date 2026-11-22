@@ -1,0 +1,167 @@
+//! Installed Windows tools and verified original GS/SDL host dependencies.
+use crate::{ContextPaths, gs_source, gs_windows, sdl_windows, sha256};
+use anyhow::{Context, Result, ensure};
+use rea_launcher::paths;
+use std::{
+    collections::BTreeMap,
+    path::{Path, PathBuf},
+    process::Command,
+    sync::atomic::AtomicBool,
+    time::Duration,
+};
+
+pub(crate) struct Prepared {
+    pub graphics: gs_windows::Build,
+    pub sdl: sdl_windows::Build,
+    archives: PathBuf,
+    bash: PathBuf,
+    python: PathBuf,
+    git_bin: PathBuf,
+    tools: BTreeMap<PathBuf, String>,
+}
+impl Prepared {
+    pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Result<Self> {
+        ensure!(
+            cfg!(all(windows, target_arch = "x86_64")),
+            "Windows AOT host requires native Windows x86_64"
+        );
+        let git = gs_windows::installed_tool(ctx, "git.exe")?;
+        let git_root = git
+            .parent()
+            .and_then(Path::parent)
+            .context("Installed Git has no root")?;
+        let bash = git_root.join("bin/bash.exe");
+        let git_bin = git_root.join("usr/bin");
+        ensure!(
+            bash.is_file() && git_bin.join("cygpath.exe").is_file(),
+            "Installed Git for Windows Bash is required; WSL is not selected"
+        );
+        let python = gs_windows::installed_tool(ctx, "python.exe")?;
+        let mut tools = BTreeMap::new();
+        for path in [
+            git,
+            bash.clone(),
+            python.clone(),
+            git_bin.join("cygpath.exe"),
+        ] {
+            tools.insert(path.clone(), sha256(&path)?);
+        }
+        let graphics = gs_windows::prepare(ctx, archives, cancel)?;
+        let sdl = sdl_windows::prepare(ctx, archives, cancel)?;
+        let result = Self {
+            graphics,
+            sdl,
+            archives: archives.into(),
+            bash,
+            python,
+            git_bin,
+            tools,
+        };
+        let mut probe = result.command(ctx, &ctx.project)?;
+        probe.args([
+            "--noprofile",
+            "--norc",
+            "-c",
+            "case $(uname -s) in MINGW*|MSYS*) ;; *) exit 2;; esac; command -v cygpath >/dev/null",
+        ]);
+        ensure!(
+            crate::run_logged(
+                &mut probe,
+                &result.sdl.directory.join("bash.log"),
+                Some(Duration::from_secs(15)),
+                cancel
+            )?
+            .success(),
+            "Installed Bash is not Git for Windows/MSYS"
+        );
+        Ok(result)
+    }
+    pub fn command(&self, ctx: &ContextPaths, directory: &Path) -> Result<Command> {
+        let mut command = gs_source::command(
+            ctx,
+            directory,
+            self.bash
+                .to_str()
+                .context("Git Bash path must be Unicode")?,
+        )?;
+        let mut path = vec![self.git_bin.clone()];
+        path.extend(std::env::split_paths(&crate::tool_path(ctx)?));
+        command
+            .env("PATH", std::env::join_paths(path)?)
+            .env("LANG", "C.UTF-8")
+            .env("LC_ALL", "C.UTF-8")
+            .env("PS2_VU_JIT", "0")
+            .env("PS2_RELOADED_PYTHON", gs_windows::cmake_path(&self.python)?)
+            .env(
+                "PS2_RELOADED_CMAKE",
+                gs_windows::tool(&self.graphics.toolchain, "cmake")?,
+            )
+            .env(
+                "PS2_RELOADED_NINJA",
+                gs_windows::tool(&self.graphics.toolchain, "ninja")?,
+            );
+        Ok(command)
+    }
+    pub fn definitions(
+        &self,
+        ctx: &ContextPaths,
+        values: &mut BTreeMap<String, String>,
+    ) -> Result<()> {
+        for name in [
+            "PS2_RELOADED_WEB_STAGE",
+            "PS2_RELOADED_GS_COMPONENT_BUILD",
+            "PS2_RELOADED_PCSX2_SOURCE",
+            "PS2_RELOADED_GS_NATIVE_RESOURCES",
+        ] {
+            if let Some(value) = values.get(name) {
+                values.insert(name.into(), gs_windows::cmake_path(Path::new(value))?);
+            }
+        }
+        for flag in gs_windows::configure_args(
+            &ctx.project,
+            &ctx.project,
+            &self.graphics.prefix,
+            &self.graphics.toolchain,
+        )? {
+            if let Some((key, value)) = flag.strip_prefix("-D").and_then(|s| s.split_once('=')) {
+                values.insert(key.into(), value.into());
+            }
+        }
+        values.insert(
+            "PS2_GS_PRIVATE_PREFIX".into(),
+            gs_windows::cmake_path(&self.graphics.prefix)?,
+        );
+        values.insert(
+            "PS2_RELOADED_SDL_PREFIX".into(),
+            gs_windows::cmake_path(&self.sdl.prefix)?,
+        );
+        values.insert("CMAKE_OBJECT_PATH_MAX".into(), "200".into());
+        Ok(())
+    }
+    pub fn verify(&self, ctx: &ContextPaths, cancel: &AtomicBool) -> Result<()> {
+        for (path, expected) in &self.tools {
+            ensure!(
+                sha256(path)? == *expected,
+                "Installed Windows host tool changed"
+            );
+        }
+        let graphics = gs_windows::prepare(ctx, &self.archives, cancel)?;
+        let sdl = sdl_windows::prepare(ctx, &self.archives, cancel)?;
+        ensure!(
+            graphics.identity == self.graphics.identity
+                && graphics.prefix_tree_sha256 == self.graphics.prefix_tree_sha256
+                && sdl.identity == self.sdl.identity
+                && sdl.prefix_tree_sha256 == self.sdl.prefix_tree_sha256,
+            "Windows host dependencies changed during compilation"
+        );
+        Ok(())
+    }
+}
+pub(crate) fn stage_directory(ctx: &ContextPaths, identity: &str) -> Result<PathBuf> {
+    let mut root = paths::simplify_extended_length(&ctx.project);
+    for name in [".work", "win-aot", identity] {
+        root.push(name);
+        gs_source::private_directory(&root)?;
+    }
+    Ok(root)
+}

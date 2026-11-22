@@ -1,0 +1,21 @@
+# Windows host portability only; applied in a private tree after shared adaptations.
+[[files]]
+path = "window.cpp"
+before_sha256 = "6569046a77d55f511bc8777dfc37863e1b2fd08b286d733c049f3c43b355c187"
+after_sha256 = "740867a0a06cb170a4f6aa6aaf151050b23750e3cec6f470631174eff113fce5"
+
+[[files.edits]]
+before = "#include <sys/resource.h>\n#include <unistd.h>"
+after = "#include <windows.h>\n#include <psapi.h>"
+
+[[files.edits]]
+before = "double process_cpu_seconds() {\n    rusage usage{};\n    getrusage(RUSAGE_SELF, &usage);\n    return static_cast<double>(usage.ru_utime.tv_sec + usage.ru_stime.tv_sec) + static_cast<double>(usage.ru_utime.tv_usec + usage.ru_stime.tv_usec) / 1e6;\n}\n\ndouble resident_mb() {\n#ifdef __APPLE__\n    mach_task_basic_info_data_t task{};\n    mach_msg_type_number_t count = MACH_TASK_BASIC_INFO_COUNT;\n    if (task_info(mach_task_self(), MACH_TASK_BASIC_INFO, reinterpret_cast<task_info_t>(&task), &count) != KERN_SUCCESS) return 0.0;\n    return static_cast<double>(task.resident_size) / (1024.0 * 1024.0);\n#endif\n    long pages = 0, resident = 0;\n    if (std::FILE *f = std::fopen(\"/proc/self/statm\", \"r\")) {\n        if (std::fscanf(f, \"%ld %ld\", &pages, &resident) != 2) resident = 0;\n        std::fclose(f);\n    }\n    return static_cast<double>(resident) * static_cast<double>(sysconf(_SC_PAGESIZE)) / (1024.0 * 1024.0);\n}\n"
+after = "double process_cpu_seconds() {\n    FILETIME created{}, exited{}, kernel{}, user{};\n    if (!GetProcessTimes(GetCurrentProcess(), &created, &exited, &kernel, &user)) return 0.0;\n    const auto ticks = [](FILETIME time) {\n        ULARGE_INTEGER value{}; value.LowPart = time.dwLowDateTime; value.HighPart = time.dwHighDateTime;\n        return static_cast<double>(value.QuadPart);\n    };\n    return (ticks(kernel) + ticks(user)) / 1e7;\n}\n\ndouble resident_mb() {\n    PROCESS_MEMORY_COUNTERS counters{};\n    if (!K32GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof(counters))) return 0.0;\n    return static_cast<double>(counters.WorkingSetSize) / (1024.0 * 1024.0);\n}\n"
+
+[[files.edits]]
+before = "    switch (info.subsystem) {\n"
+after = "    switch (info.subsystem) {\n#if defined(SDL_VIDEO_DRIVER_WINDOWS)\n    case SDL_SYSWM_WINDOWS:\n        target.kind = ps2::WindowTarget::Win32;\n        target.window = static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(info.info.win.window));\n        break;\n#endif\n"
+
+[[files.edits]]
+before = "    for (int i = 0; i < SDL_NumJoysticks(); ++i)"
+after = "    std::fprintf(stderr, \"[windows-host] video=%s audio=%s device=%u frequency=%d channels=%u\\n\",\n        SDL_GetCurrentVideoDriver(), SDL_GetCurrentAudioDriver(), g_audio ? 1u : 0u, have.freq, unsigned(have.channels));\n    for (int i = 0; i < SDL_NumJoysticks(); ++i)"

@@ -107,7 +107,7 @@ pub fn build_windows(
     );
     Ok(built)
 }
-fn component(
+pub(crate) fn component(
     ctx: &ContextPaths,
     archive: &Path,
     backend: Backend,

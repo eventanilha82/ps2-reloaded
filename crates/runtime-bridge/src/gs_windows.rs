@@ -137,6 +137,19 @@ fn find_tool(ctx: &ContextPaths, name: &str) -> Result<Option<FileInput>> {
     }
     Ok(None)
 }
+pub(crate) fn installed_tool(ctx: &ContextPaths, name: &str) -> Result<PathBuf> {
+    Ok(find_tool(ctx, name)?
+        .with_context(|| format!("Installed Windows tool is missing: {name}"))?
+        .path)
+}
+pub(crate) fn tool(tc: &Toolchain, name: &str) -> Result<String> {
+    cmake_path(
+        &tc.tools
+            .get(name)
+            .context("Missing installed Windows tool")?
+            .path,
+    )
+}
 pub(crate) fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
     let mut tools = BTreeMap::new();
     for name in [

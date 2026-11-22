@@ -48,6 +48,8 @@ struct Origin {
     metal_resource_files: BTreeMap<String, String>,
     #[serde(default)]
     vulkan_resource_files: BTreeMap<String, String>,
+    #[serde(default)]
+    direct3d12_resource_files: BTreeMap<String, String>,
     linked_library_sha256: BTreeMap<String, String>,
     snapshot_format: u32,
     #[serde(default)]
@@ -158,6 +160,14 @@ impl AotSource {
     }
 }
 
+pub(crate) fn runner_name() -> &'static str {
+    if cfg!(windows) {
+        "ps2run.exe"
+    } else {
+        "ps2run"
+    }
+}
+
 fn receipt_path(ctx: &ContextPaths, id: &str) -> Result<PathBuf> {
     Ok(ctx.receipt_path(id)?.with_file_name("build-gs.json"))
 }
@@ -236,18 +246,22 @@ fn validate_origin(origin: &Origin, build: &NativeBuild) -> Result<()> {
     );
     origin.provenance.validate(origin, build)?;
     ensure!(
-        matches!(build.backend, Backend::Metal | Backend::Vulkan)
-            && origin
-                .spu2
-                .unwrap_or_default()
-                .supports_snapshot_format(build.backend, origin.snapshot_format)?,
+        matches!(
+            build.backend,
+            Backend::Metal | Backend::Vulkan | Backend::Direct3d12
+        ) && origin
+            .spu2
+            .unwrap_or_default()
+            .supports_snapshot_format(build.backend, origin.snapshot_format)?,
         "Unsupported native GS resource/state contract"
     );
     match build.backend {
         Backend::Metal => {
             crate::gs_metal::verify_inventory(&origin.metal_resource_files)?;
             ensure!(
-                origin.vulkan_resource_files.is_empty() && origin.linux_libraries.is_none(),
+                origin.vulkan_resource_files.is_empty()
+                    && origin.direct3d12_resource_files.is_empty()
+                    && origin.linux_libraries.is_none(),
                 "Unexpected Vulkan resources in Metal origin"
             );
         }
@@ -255,9 +269,20 @@ fn validate_origin(origin: &Origin, build: &NativeBuild) -> Result<()> {
             crate::gs_vulkan::verify_inventory(&origin.vulkan_resource_files)?;
             ensure!(
                 origin.metal_resource_files.is_empty()
+                    && origin.direct3d12_resource_files.is_empty()
                     && origin.library_bundle.is_none()
                     && origin.linux_libraries.is_some(),
                 "Incomplete Vulkan library/resource contract"
+            );
+        }
+        Backend::Direct3d12 => {
+            crate::gs_d3d12::verify_inventory(&origin.direct3d12_resource_files)?;
+            ensure!(
+                origin.metal_resource_files.is_empty()
+                    && origin.vulkan_resource_files.is_empty()
+                    && origin.library_bundle.is_none()
+                    && origin.linux_libraries.is_none(),
+                "Unexpected foreign resource/library contract in D3D12 origin"
             );
         }
         _ => unreachable!("Native resource contract checked above"),
@@ -273,6 +298,8 @@ impl Origin {
     fn resources(&self) -> &BTreeMap<String, String> {
         if self.backend == Backend::Vulkan {
             &self.vulkan_resource_files
+        } else if self.backend == Backend::Direct3d12 {
+            &self.direct3d12_resource_files
         } else {
             &self.metal_resource_files
         }
@@ -309,7 +336,7 @@ fn resource_path(root: &Path, name: &str, create: bool) -> Result<PathBuf> {
 fn verify_artifact(ctx: &ContextPaths, build: &NativeBuild) -> Result<Origin> {
     let directory = artifact_dir(ctx, &build.origin_sha256)?;
     ensure!(
-        build.build.runner == directory.join("ps2run"),
+        build.build.runner == directory.join(runner_name()),
         "Native GS executable/ELF are outside their registered artifact"
     );
     // Check existing directories without creating anything during verification.
@@ -478,7 +505,7 @@ fn register_prepared(
     );
     let hash = identify::hex(&identify::sha256(&origin_bytes));
     let directory = artifact_dir(ctx, &hash)?;
-    receipt.runner = directory.join("ps2run");
+    receipt.runner = directory.join(runner_name());
     receipt.executable_sha256 = origin.runner_sha256.clone();
     receipt.elf = artifact_elf_path(&directory, origin.boot_elf_name.as_deref())?;
     receipt.build_log = built.log.clone();
@@ -509,7 +536,7 @@ fn register_prepared(
         ));
         fs::create_dir(&pending)?;
         let result = (|| -> Result<()> {
-            fs::copy(&built.runner, pending.join("ps2run"))?;
+            fs::copy(&built.runner, pending.join(runner_name()))?;
             fs::create_dir(pending.join("disc"))?;
             let pending_elf = artifact_elf_path(&pending, origin.boot_elf_name.as_deref())?;
             fs::copy(&source_elf, &pending_elf)?;
@@ -535,10 +562,10 @@ fn register_prepared(
                 )?;
             }
             if let Some(bundle) = &origin.linux_libraries {
-                bundle.copy_to(&built.runner, &pending.join("ps2run"))?;
+                bundle.copy_to(&built.runner, &pending.join(runner_name()))?;
             }
             ensure!(
-                sha256(&pending.join("ps2run"))? == selected.build.executable_sha256
+                sha256(&pending.join(runner_name()))? == selected.build.executable_sha256
                     && sha256(&pending_elf)? == selected.build.elf_sha256,
                 "GS executable/ELF changed during registration"
             );

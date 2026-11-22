@@ -35,9 +35,14 @@ pub(crate) fn collect(
                 );
                 let name = path
                     .strip_prefix(root)?
-                    .to_str()
-                    .context("GS source filename is not UTF-8")?
-                    .to_owned();
+                    .components()
+                    .map(|part| {
+                        part.as_os_str()
+                            .to_str()
+                            .context("GS source filename is not UTF-8")
+                    })
+                    .collect::<Result<Vec<_>>>()?
+                    .join("/");
                 files.insert(name, sha256(&path)?);
             }
         }

@@ -21,6 +21,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/runtime-bridge/src/native_tools_windows.rs` | Build nativo dos mesmos geradores EE/VU no Windows, cache próprio e verificação PE/SDK |
 | `crates/runtime-bridge/src/gs_windows.rs` | Perfil das ferramentas instaladas, opções CMake/CRT e dependências originais do GS no Windows |
 | `crates/runtime-bridge/src/sdl_windows.rs`, `native/sdl/windows/` | SDL2 original estática no Windows, prefixo privado e contratos de eventos/joystick virtual/áudio dummy |
+| `crates/runtime-bridge/src/windows_host.rs` | Liga o pipeline original ao toolchain/GS/SDL Windows; Git Bash instalado, caminhos e dependências verificados |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Preparação auditada dos quatro shaders GS e header C++ embutível; [uso](../native/gs_wgpu/README.md) |
 | `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Fonte GS original verificada, extração de auxiliares e build supervisionado do componente por alvo |
 | `crates/runtime-bridge/src/macos_libraries.rs` | Fechamento transitivo, cópias e relocação de dylibs/avisos fixados no macOS |
@@ -708,3 +709,35 @@ pausa/retomada e fechamento do áudio dummy. O receipt vincula fontes,
 headers, biblioteca, ferramenta e executável. Isso prepara a dependência
 do host; jogo AOT completo, janela nativa e AV/controle físicos conservam
 seus gates.
+
+### Prova do host AOT Windows
+
+```sh
+windows_iso_proof.exe PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES OWN_ISO NO_VU_ISO STATE_DIRECTORY [SPU2]
+```
+
+Exemplo de desenvolvimento para ISOs próprias, usado pela CI. O mesmo núcleo
+`gs_direct` mantém a descoberta original de entradas EE, módulos, overlays e
+programas VU; o compilador e o runtime continuam sendo os existentes. Git Bash
+é localizado na instalação do Git para Windows; CMake/Ninja/Python vêm do
+ambiente MSVC x64 conferido. A construção usa as bibliotecas GS e SDL estáticas
+verificadas. As fontes são cópias privadas, com composição de patches validada
+antes de escrever. Mac/Linux conservam seu staging; o registro público Windows
+continua fechado até a prova completa pelo fluxo CLI.
+
+As adaptações Windows tratam `.exe/.lib`, caminhos nativos, metadados Python
+CRLF consumidos por Bash, telemetria de processo e HWND. Um manifesto de
+processo define UTF-8; a bancada inclui nomes com espaço, apóstrofo e acentos.
+A seleção explícita `PS2_GS_ADAPTER=warp` procura o LUID de `EnumWarpAdapter`
+por meio dos nomes originais do GS e confere o dispositivo criado. A seleção
+normal continua no backend original. Snapshots Windows usam famílias 22/23
+por mixer; estados de outras ABIs são recusados.
+
+A prova exige os dois mixers, geração EE/VU observada, leitura FIFO literal,
+controle sem MSCAL, execução 1×/2× sem fallback VU, estados inteiros contínuos/
+retomados e janela Win32 normal/com aquecimento usando áudio dummy. O exemplo
+usa o Job Object do supervisor e não publica um receipt selecionado. Isso
+qualifica somente o escopo efetivamente executado: comandos públicos de
+registro/run/verify, jogos comerciais, dispositivos físicos, FPS e pacote
+mantêm seus gates. As observações brutas de memória, estados e código emitido
+não são normalizadas.

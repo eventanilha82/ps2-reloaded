@@ -164,12 +164,25 @@ fn patches() -> Result<Vec<SourcePatch>> {
     Ok(files)
 }
 
+fn header_patches() -> Result<Patches> {
+    #[allow(unused_mut)]
+    let mut patches: Patches = toml::from_str(include_str!(
+        "../../../patches/ps2-web-recomp-fpu-arithmetic.toml"
+    ))?;
+    #[cfg(windows)]
+    patches.files.extend(
+        toml::from_str::<Patches>(include_str!(
+            "../../../patches/ps2-web-recomp-windows-headers.toml"
+        ))?
+        .files,
+    );
+    Ok(patches)
+}
+
 /// Verify the effective arithmetic call sites after compilation as well as the
 /// numerical component itself. A correct unused object is not a valid upgrade.
 pub(crate) fn verify_headers(upstream: &Path, include: &Path) -> Result<()> {
-    let patches: Patches = toml::from_str(include_str!(
-        "../../../patches/ps2-web-recomp-fpu-arithmetic.toml"
-    ))?;
+    let patches = header_patches()?;
     let mut expected = std::collections::BTreeMap::new();
     crate::native_inputs::collect(upstream, upstream, &mut expected)?;
     for patch in patches.files {
@@ -217,6 +230,9 @@ fn apply(source: &str, patch: &SourcePatch) -> Result<String> {
 /// Apply the opt-in GS transport seam only after the ordinary adaptations.
 /// Validate the complete batch before replacing any file in this private tree.
 pub(crate) fn stage_gs_hardware(stage: &Path) -> Result<()> {
+    stage_gs_hardware_for(stage, cfg!(windows))
+}
+fn stage_gs_hardware_for(stage: &Path, windows: bool) -> Result<()> {
     let patches: Patches = toml::from_str(include_str!(
         "../../../patches/ps2-web-recomp-gs-hardware.toml"
     ))?;
@@ -245,7 +261,22 @@ pub(crate) fn stage_gs_hardware(stage: &Path) -> Result<()> {
         }
         changed.push((path.clone(), apply(&fs::read_to_string(&path)?, &patch)?));
     }
+    if windows {
+        let windows: Patches = toml::from_str(include_str!(
+            "../../../patches/ps2-web-recomp-windows-host.toml"
+        ))?;
+        for patch in windows.files {
+            let path = stage.join("host").join(&patch.path);
+            let (_, text) = changed
+                .iter_mut()
+                .find(|(name, _)| *name == path)
+                .context("Windows host adaptation requires the staged native GS boundary")?;
+            *text = apply(text, &patch)?;
+        }
+    }
     for (path, text) in changed {
+        #[cfg(windows)]
+        crate::gs_source::private_mutable_file(&path)?;
         fsx::write_atomic(&path, text)?;
     }
     Ok(())
@@ -275,7 +306,52 @@ fn private_directory(source: &Path, destination: &Path) -> Result<()> {
     Ok(())
 }
 
-#[cfg(unix)]
+// Owned Windows copies preserve earlier adapted files while filling missing children.
+#[cfg(windows)]
+fn private_directory(source: &Path, destination: &Path) -> Result<()> {
+    crate::gs_source::private_directory(destination)?;
+    ensure!(
+        source.canonicalize()? != destination.canonicalize()?,
+        "Staging must not write into the original source"
+    );
+    for entry in fs::read_dir(source)? {
+        let entry = entry?;
+        let kind = entry.file_type()?;
+        ensure!(
+            !kind.is_symlink(),
+            "Original staging source must not contain links"
+        );
+        let target = destination.join(entry.file_name());
+        if kind.is_dir() {
+            private_directory(&entry.path(), &target)?;
+        } else {
+            ensure!(kind.is_file(), "Unsupported staging source type");
+            crate::gs_source::private_mutable_file(&target)?;
+            if !target.exists() {
+                fsx::write_atomic(&target, fs::read(entry.path())?)?;
+            }
+        }
+    }
+    crate::gs_source::private_tree(destination)
+}
+#[cfg(windows)]
+pub(crate) fn copy_owned(source: &Path, destination: &Path) -> Result<()> {
+    let metadata = fs::symlink_metadata(source)?;
+    ensure!(
+        !metadata.is_symlink(),
+        "Original staging source must not be a link"
+    );
+    if metadata.is_dir() {
+        private_directory(source, destination)
+    } else {
+        ensure!(metadata.is_file(), "Unsupported staging source type");
+        crate::gs_source::private_mutable_file(destination)?;
+        fsx::write_atomic(destination, fs::read(source)?)?;
+        Ok(())
+    }
+}
+
+#[cfg(any(unix, windows))]
 fn stage_files(
     upstream: &Path,
     destination: &Path,
@@ -305,6 +381,8 @@ fn stage_files(
         private_directory(&upstream.join("gpu"), &destination.join("gpu"))?;
     }
     for (path, text) in changed {
+        #[cfg(windows)]
+        crate::gs_source::private_mutable_file(&path)?;
         if fs::read_to_string(&path).ok().as_deref() != Some(&text) {
             // Atomic rename replaces the staging symlink itself.
             fsx::write_atomic(&path, text)?;
@@ -313,7 +391,7 @@ fn stage_files(
     Ok(())
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 pub(crate) fn stage(upstream: &Path, destination: &Path) -> Result<()> {
     stage_files(upstream, destination, &patches()?, true)?;
     write_helper(
@@ -334,7 +412,7 @@ pub(crate) fn stage(upstream: &Path, destination: &Path) -> Result<()> {
     )
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 pub(crate) fn stage_host(upstream: &Path, destination: &Path) -> Result<()> {
     let patches: Patches =
         toml::from_str(include_str!("../../../patches/ps2-web-recomp-host.toml"))?;
@@ -365,15 +443,17 @@ pub(crate) fn stage_host(upstream: &Path, destination: &Path) -> Result<()> {
     )
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 fn write_helper(path: &Path, text: &str) -> Result<()> {
+    #[cfg(windows)]
+    crate::gs_source::private_mutable_file(path)?;
     if fs::read_to_string(path).ok().as_deref() != Some(text) {
         fsx::write_atomic(path, text)?;
     }
     Ok(())
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
     let mut patches = Vec::new();
     for text in [
@@ -391,7 +471,7 @@ pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
     )
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
     let mut patches = Vec::new();
     for text in [
@@ -410,11 +490,9 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
     )
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 pub(crate) fn stage_headers(upstream: &Path, destination: &Path) -> Result<()> {
-    let patches: Patches = toml::from_str(include_str!(
-        "../../../patches/ps2-web-recomp-fpu-arithmetic.toml"
-    ))?;
+    let patches = header_patches()?;
     // Older build stages link the whole include directory. Validate first,
     // then detach both include/ and ps2/ before writing any header.
     for patch in &patches.files {
@@ -552,27 +630,27 @@ pub(crate) fn stage_tools(_upstream: &Path, _destination: &Path) -> Result<()> {
     anyhow::bail!("Native tool staging is unavailable for this host")
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 pub(crate) fn stage_headers(_upstream: &Path, _destination: &Path) -> Result<()> {
     anyhow::bail!("Native header staging requires the pending Windows adapter")
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 pub(crate) fn stage(_upstream: &Path, _destination: &Path) -> Result<()> {
     anyhow::bail!("Native GS staging requires the pending Windows adapter")
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 pub(crate) fn stage_host(_upstream: &Path, _destination: &Path) -> Result<()> {
     anyhow::bail!("Native host staging requires the pending Windows adapter")
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 pub(crate) fn stage_iop(_upstream: &Path, _destination: &Path) -> Result<()> {
     anyhow::bail!("Native IOP staging requires the pending Windows adapter")
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 pub(crate) fn stage_runtime(_upstream: &Path, _destination: &Path) -> Result<()> {
     anyhow::bail!("Native runtime staging requires the pending Windows adapter")
 }
@@ -1107,10 +1185,66 @@ mod hardware_tests {
         }
         Ok(())
     }
+    #[test]
+    fn windows_host_composes_after_the_native_gs_boundary_and_refuses_partial_writes() -> Result<()>
+    {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .canonicalize()?;
+        let source = root.join("third_party/ps2-web-recomp");
+        let stage = root.join(".work/gs-hardware-stage-tests").join(format!(
+            "windows-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_nanos()
+        ));
+        fs::create_dir_all(stage.join("runtime/src"))?;
+        stage_runtime(&source.join("runtime/src"), &stage.join("runtime/src"))?;
+        stage_host(&source.join("host"), &stage.join("host"))?;
+        stage_gs_base(&source, &stage)?;
+        let cmake = crate::portable_cmake(&fs::read_to_string(source.join("CMakeLists.txt"))?)?;
+        fsx::write_atomic(&stage.join("CMakeLists.txt"), &cmake)?;
+        let host = stage.join("host/window.cpp");
+        let before = fs::read(&host)?;
+        fsx::write_atomic(&stage.join("CMakeLists.txt"), "own wrong late preimage")?;
+        assert!(stage_gs_hardware_for(&stage, true).is_err());
+        assert_eq!(fs::read(&host)?, before);
+        fsx::write_atomic(&stage.join("CMakeLists.txt"), cmake)?;
+        stage_gs_hardware_for(&stage, true)?;
+        let windows: Patches = toml::from_str(include_str!(
+            "../../../patches/ps2-web-recomp-windows-host.toml"
+        ))?;
+        assert_eq!(crate::sha256(&host)?, windows.files[0].after_sha256);
+        let headers: Patches = toml::from_str(include_str!(
+            "../../../patches/ps2-web-recomp-windows-headers.toml"
+        ))?;
+        let original = fs::read_to_string(source.join("runtime/include/ps2/system.hpp"))?;
+        let result = apply(&original, &headers.files[0])?;
+        assert!(result.contains("Canvas, Metal, Win32"));
+        assert!(apply(&(original.clone() + "changed"), &headers.files[0]).is_err());
+        assert_eq!(
+            fs::read_to_string(source.join("runtime/include/ps2/system.hpp"))?,
+            original
+        );
+        fs::remove_dir_all(stage)?;
+        Ok(())
+    }
     fn stage_gs_base(source: &Path, destination: &Path) -> Result<()> {
         stage(
             &source.join("runtime/src/gs"),
             &destination.join("runtime/src/gs"),
         )
     }
+}
+
+pub(crate) fn windows_port_script(portable_native: &str) -> Result<String> {
+    let patches: Patches = toml::from_str(include_str!(
+        "../../../patches/ps2-web-recomp-windows-port.toml"
+    ))?;
+    ensure!(
+        patches.files.len() == 1,
+        "Unknown Windows script adaptation"
+    );
+    apply(portable_native, &patches.files[0])
 }

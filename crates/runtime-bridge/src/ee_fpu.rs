@@ -246,7 +246,15 @@ impl download::Fetch for Curl<'_> {
             let log = self.directory.join("fetch.log");
             gs_source::private_mutable_file(&body)?;
             gs_source::private_mutable_file(&log)?;
-            let mut command = gs_source::command(self.ctx, &self.directory, "/usr/bin/curl")?;
+            let mut command = gs_source::command(
+                self.ctx,
+                &self.directory,
+                if cfg!(windows) {
+                    "curl.exe"
+                } else {
+                    "/usr/bin/curl"
+                },
+            )?;
             command
                 .args([
                     "--proto",

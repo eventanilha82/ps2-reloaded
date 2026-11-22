@@ -48,6 +48,9 @@ impl Backend {
                 };
                 Ok((base + u32::from(audio == Self::Pcsx2), &[]))
             }
+            (Graphics::Direct3d12, audio) if arch == "x86_64" => {
+                Ok((22 + u32::from(audio == Self::Pcsx2), &[]))
+            }
             _ => bail!(
                 "SPU2/{} is not qualified with GS/{}; no fallback selected",
                 self.name(),
@@ -66,7 +69,15 @@ mod tests {
             assert_eq!(Backend::parse(audio.name())?, audio);
             let json = serde_json::to_string(&audio)?;
             assert_eq!(serde_json::from_str::<Backend>(&json)?, audio);
-            assert!(audio.snapshot_format(Graphics::Direct3d12).is_err());
+            assert_eq!(
+                audio.formats_for_arch(Graphics::Direct3d12, "x86_64")?.0,
+                22 + u32::from(audio == Backend::Pcsx2)
+            );
+            assert!(
+                audio
+                    .formats_for_arch(Graphics::Direct3d12, "aarch64")
+                    .is_err()
+            );
         }
         for (graphics, audio, current, readable) in [
             (Graphics::Metal, Backend::WebRecomp, 16, vec![12, 16]),

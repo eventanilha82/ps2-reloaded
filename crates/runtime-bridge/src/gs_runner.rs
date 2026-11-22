@@ -29,6 +29,18 @@ pub fn build_iso_and_register(
     crate::gs_direct::build_and_register(ctx, archive, id, options, cancel)
 }
 
+#[doc(hidden)]
+pub fn build_windows_iso_unregistered(
+    ctx: &ContextPaths,
+    archive: &Path,
+    archives: &Path,
+    id: &str,
+    options: &IsoBuildOptions<'_>,
+    cancel: &AtomicBool,
+) -> Result<(Build, crate::Receipt)> {
+    crate::gs_direct::build_windows_unregistered(ctx, archive, archives, id, options, cancel)
+}
+
 #[derive(Debug, Serialize)]
 pub struct Build {
     pub backend: Backend,
@@ -49,6 +61,8 @@ pub(crate) struct ComponentOrigin {
     #[serde(default)]
     pub(crate) vulkan_resource_files: BTreeMap<String, String>,
     #[serde(default)]
+    pub(crate) direct3d12_resource_files: BTreeMap<String, String>,
+    #[serde(default)]
     pub(crate) auxiliary_library_sha256: BTreeMap<String, String>,
     inputs: BTreeMap<String, String>,
     archive_sha256: BTreeMap<String, String>,
@@ -65,6 +79,12 @@ struct Package {
 }
 
 pub(crate) fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
+    inputs_with_sdl(ctx, None)
+}
+pub(crate) fn inputs_with_sdl(
+    ctx: &ContextPaths,
+    sdl: Option<&Path>,
+) -> Result<BTreeMap<String, String>> {
     let mut files = BTreeMap::new();
     for name in [
         "Cargo.lock",
@@ -114,20 +134,34 @@ pub(crate) fn inputs(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
             );
         }
     }
-    files.insert(
-        ".tools/native/lib/libSDL2.a".into(),
-        sha256(&ctx.project.join(".tools/native/lib/libSDL2.a"))?,
-    );
-    collect(
-        &ctx.project,
-        &ctx.project.join(".tools/native/lib/cmake/SDL2"),
-        &mut files,
-    )?;
-    collect(
-        &ctx.project,
-        &ctx.project.join(".tools/native/include/SDL2"),
-        &mut files,
-    )?;
+    if cfg!(windows) {
+        let prefix = sdl.context("Windows host requires its verified SDL prefix")?;
+        for file in [
+            "gs_windows.rs",
+            "sdl_windows.rs",
+            "windows_host.rs",
+            "native_tools_windows.rs",
+        ] {
+            let name = format!("crates/runtime-bridge/src/{file}");
+            files.insert(name.clone(), sha256(&ctx.project.join(name))?);
+        }
+        collect(&ctx.project, prefix, &mut files)?;
+    } else {
+        files.insert(
+            ".tools/native/lib/libSDL2.a".into(),
+            sha256(&ctx.project.join(".tools/native/lib/libSDL2.a"))?,
+        );
+        collect(
+            &ctx.project,
+            &ctx.project.join(".tools/native/lib/cmake/SDL2"),
+            &mut files,
+        )?;
+        collect(
+            &ctx.project,
+            &ctx.project.join(".tools/native/include/SDL2"),
+            &mut files,
+        )?;
+    }
     Ok(files)
 }
 pub(crate) fn verify_files(root: &Path, files: &BTreeMap<String, String>) -> Result<()> {
@@ -166,6 +200,12 @@ pub(crate) fn verify_component(
     if component.backend == Backend::Vulkan {
         crate::gs_vulkan::verify_inventory(&origin.vulkan_resource_files)?;
         verify_files(&origin.resource_directory, &origin.vulkan_resource_files)
+    } else if component.backend == Backend::Direct3d12 {
+        crate::gs_d3d12::verify_inventory(&origin.direct3d12_resource_files)?;
+        verify_files(
+            &origin.resource_directory,
+            &origin.direct3d12_resource_files,
+        )
     } else {
         verify_files(&origin.resource_directory, &origin.metal_resource_files)
     }
@@ -224,7 +264,12 @@ pub(crate) fn host_definitions(
                 ctx.project.join(".tools/wgpu-native").display().to_string(),
             );
         }
-        Backend::Direct3d12 => unreachable!("Builder policy precedes configuration"),
+        Backend::Direct3d12 => {
+            values.insert(
+                "PS2_RELOADED_GS_NATIVE_RESOURCES".into(),
+                component.resources.display().to_string(),
+            );
+        }
     }
     for package in &origin.developer_packages {
         values.insert(

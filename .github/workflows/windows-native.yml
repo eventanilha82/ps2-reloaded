@@ -10,8 +10,12 @@ on:
       - scripts/windows_gs_component.ps1
       - scripts/windows_recompilers.ps1
       - scripts/windows_sdl.ps1
+      - scripts/windows_host.ps1
+      - scripts/windows_host_smoke.py
       - scripts/recompiler_smoke.py
       - tests/ee_fixture.py
+      - tests/native_gs_iso_fixture.py
+      - tests/boot_identity_fixture.py
       - tests/fixtures/recompiler-contract.json
       - tests/windows_device.cpp
       - tests/test_cli.py
@@ -38,7 +42,7 @@ jobs:
   preflight:
     name: Windows x86_64 CLI, recompilers, SDL and software D3D12
     runs-on: windows-2022
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

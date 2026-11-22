@@ -21,6 +21,12 @@
 #include "imgui.h"
 #ifdef _WIN32
 #include "WindowsWrappedMemory.h"
+#include "Host/AudioStream.h"
+#include "SIO/Pad/Pad.h"
+#include "USB/USB.h"
+#include "common/HostSys.h"
+#include "common/CrashHandler.h"
+#include <functional>
 #else
 #include <sys/mman.h>
 #include <unistd.h>
@@ -53,6 +59,10 @@ bool set_gs_window(const ps2::WindowTarget& target) {
     } else if (target.kind == ps2::WindowTarget::Wayland && target.display && target.surface) {
         wi.type = WindowInfo::Type::Wayland; wi.window_handle = target.surface;
     } else return false;
+#elif defined(PS2_RELOADED_GS_D3D12)
+    if (target.kind != ps2::WindowTarget::Win32 || !target.window) return false;
+    wi.type = WindowInfo::Type::Win32;
+    wi.window_handle = reinterpret_cast<void*>(static_cast<std::uintptr_t>(target.window));
 #else
     if (target.kind != ps2::WindowTarget::Metal || !target.surface) return false;
     wi.type = WindowInfo::Type::MacOS; wi.window_handle = target.surface;
@@ -169,3 +179,46 @@ void WindowResized() {
     ImGui::GetIO().DisplaySize = ImVec2(float(wi.surface_width), float(wi.surface_height));
 }
 }
+
+#ifdef _WIN32
+// COFF retains references from optional original-application methods. Settings
+// use their original defaults; SDL owns the window. Unsupported optional
+// capture/CPU/UI services stop explicitly rather than reporting success.
+namespace Host {
+bool IsFullscreen() {
+    if (gs_window.type != WindowInfo::Type::Win32 || !gs_window.window_handle) return false;
+    const HWND window = static_cast<HWND>(gs_window.window_handle);
+    if (GetWindowLongPtrW(window, GWL_STYLE) & WS_OVERLAPPEDWINDOW) return false;
+    RECT bounds{}; MONITORINFO monitor{}; monitor.cbSize = sizeof(monitor);
+    if (!GetWindowRect(window, &bounds) || !GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &monitor))
+        throw std::runtime_error("Cannot query native fullscreen state");
+    return EqualRect(&bounds, &monitor.rcMonitor) != 0;
+}
+void SetFullscreen(bool) { unsupported("Host::SetFullscreen"); }
+void RunOnCPUThread(std::function<void()>, bool) { unsupported("Host::RunOnCPUThread"); }
+std::string GetStringSettingValue(const char*, const char*, const char* fallback) { return fallback; }
+bool GetBaseBoolSettingValue(const char*, const char*, bool fallback) { return fallback; }
+const char* TranslateToCString(std::string_view, std::string_view) { unsupported("Host::TranslateToCString"); }
+}
+namespace VMManager { std::string GetTitle(bool) { unsupported("VMManager::GetTitle"); } }
+namespace GSCapture {
+bool BeginCapture(float, GSVector2i, float, std::string) { unsupported("GSCapture::BeginCapture"); }
+}
+namespace CrashHandler { void WriteDumpForCaller() { unsupported("CrashHandler::WriteDumpForCaller"); } }
+namespace PageFaultHandler {
+HandlerResult HandlePageFault(void*, void*, bool) { return HandlerResult::ExecuteNextHandler; }
+}
+const char* AudioStream::GetBackendName(AudioBackend) { unsupported("AudioStream::GetBackendName"); }
+std::optional<AudioBackend> AudioStream::ParseBackendName(const char*) { unsupported("AudioStream::ParseBackendName"); }
+void AudioStreamParameters::LoadSave(SettingsWrapper&, const char*) { unsupported("AudioStreamParameters::LoadSave"); }
+namespace USB {
+std::string GetConfigSection(int) { unsupported("USB::GetConfigSection"); }
+const char* DeviceTypeIndexToName(s32) { unsupported("USB::DeviceTypeIndexToName"); }
+s32 DeviceTypeNameToIndex(std::string_view) { unsupported("USB::DeviceTypeNameToIndex"); }
+}
+namespace Pad {
+std::string GetConfigSection(u32) { unsupported("Pad::GetConfigSection"); }
+const ControllerInfo* GetControllerInfo(ControllerType) { unsupported("Pad::GetControllerInfo"); }
+const ControllerInfo* GetControllerInfoByName(std::string_view) { unsupported("Pad::GetControllerInfoByName"); }
+}
+#endif

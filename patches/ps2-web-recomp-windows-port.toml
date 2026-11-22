@@ -1,0 +1,101 @@
+# Windows build metadata portability; guest data and generated EE/VU bytes stay untouched.
+[[files]]
+path = "port.sh"
+before_sha256 = "ca8d680b62838a272c01392c5a387669d15622ed6f48c52368844c3f601c77a2"
+after_sha256 = "61b4700122036f50cd4dac169d4c3edffb5ef5fa8f55286b76d870d486da23eb"
+
+[[files.edits]]
+before = "set -eo pipefail"
+after = "set -eo pipefail\n# Native Python emits CRLF metadata; the original Bash discovery consumes LF.\npython_windows() { \"$PS2_RELOADED_PYTHON\" -X utf8 -I \"$@\" | tr -d '\\r'; }"
+
+[[files.edits]]
+before = "iso=\"$game/disc.iso\"\nif [ -e \"$iso\" ]; then\n  echo \"already in place\"\nelse\n  case \"$(printf '%s' \"$source_path\" | tr '[:upper:]' '[:lower:]')\" in\n    *.zip|*.bin|*.cue|*.img) python3 -I \"$here/disc.py\" iso \"$source_path\" \"$iso\" ;;\n    *.7z) 7z e -so -r \"$source_path\" '*.iso' > \"$iso\" ;;\n    *) ln -s \"$(realpath \"$source_path\")\" \"$iso\" ;;\n  esac\nfi\n"
+after = "iso=\"$(cygpath -u \"$source_path\")\"\n"
+
+[[files.edits]]
+before = "    if [ \"$(uname -s)\" = Darwin ]; then\n      cp \"$native/ps2run\" \"$native/ps2run.signing\"\n      codesign --force --sign - \"$native/ps2run.signing\"\n      mv \"$native/ps2run.signing\" \"$native/ps2run\"\n    fi"
+after = ""
+
+[[files.edits]]
+before = "[ ! -x \"$tools/eerecomp\" ]"
+after = "[ ! -x \"$tools/eerecomp.exe\" ]"
+
+[[files.edits]]
+before = "[ ! -x \"$tools/vurecomp\" ]"
+after = "[ ! -x \"$tools/vurecomp.exe\" ]"
+
+[[files.edits]]
+before = "translate() { \"$tools/eerecomp\""
+after = "translate() { \"$tools/eerecomp.exe\""
+
+[[files.edits]]
+before = "  \"$tools/vurecomp\" \"$game/vu1\""
+after = "  \"$tools/vurecomp.exe\" \"$game/vu1\""
+
+[[files.edits]]
+before = "\"$native/ps2run\" \"$elf\""
+after = "\"$native/ps2run.exe\" \"$elf\""
+
+[[files.edits]]
+before = "    cmake -C "
+after = "    \"$PS2_RELOADED_CMAKE\" -C "
+
+[[files.edits]]
+before = " -DCMAKE_CXX_COMPILER=clang++ -DPS2_RELOADED_GAME_GENERATED"
+after = " -DPS2_RELOADED_GAME_GENERATED"
+
+[[files.edits]]
+before = "  ninja -C \"$native\""
+after = "  \"$PS2_RELOADED_NINJA\" -C \"$native\""
+
+[[files.edits]]
+before = "PS2_DUMP=\"$game/explore_ram.bin\""
+after = "PS2_DUMP=\"$(cygpath -w \"$game/explore_ram.bin\")\""
+
+[[files.edits]]
+before = "PS2_VU_RECORD=\"$game/vu1\""
+after = "PS2_VU_RECORD=\"$(cygpath -w \"$game/vu1\")\""
+
+[[files.edits]]
+before = "python3 -I \"$here/disc.py\" extract \"$iso\" \"$game/disc\" SYSTEM.CNF > /dev/null"
+after = "python_windows \"$here/disc.py\" extract \"$iso\" \"$game/disc\" SYSTEM.CNF > /dev/null"
+
+[[files.edits]]
+before = "python3 -I \"$here/disc.py\" extract \"$iso\" \"$game/disc\" \"$program\" > /dev/null"
+after = "python_windows \"$here/disc.py\" extract \"$iso\" \"$game/disc\" \"$program\" > /dev/null"
+
+[[files.edits]]
+before = "echo \"PCSX2 patch files for it end in _$(python3 -I \"$here/pnach.py\" crc \"$game/disc/$program\").pnach\""
+after = "echo \"PCSX2 patch files for it end in _$(python_windows \"$here/pnach.py\" crc \"$game/disc/$program\").pnach\""
+
+[[files.edits]]
+before = "elif python3 -I \"$here/disc.py\" list \"$iso\" | awk '{print $4}' | grep -qx CORE.GT4; then"
+after = "elif python_windows \"$here/disc.py\" list \"$iso\" | awk '{print $4}' | grep -qx CORE.GT4; then"
+
+[[files.edits]]
+before = "  python3 -I \"$here/disc.py\" extract \"$iso\" \"$game/disc\" CORE.GT4 > /dev/null"
+after = "  python_windows \"$here/disc.py\" extract \"$iso\" \"$game/disc\" CORE.GT4 > /dev/null"
+
+[[files.edits]]
+before = "  python3 -I \"$here/gt4_core.py\" \"$game/disc/CORE.GT4\" \"$game/core.elf\" > /dev/null"
+after = "  python_windows \"$here/gt4_core.py\" \"$game/disc/CORE.GT4\" \"$game/core.elf\" > /dev/null"
+
+[[files.edits]]
+before = "  python3 -I \"$here/pnach.py\" apply \"$elf\" \"$game/patched/$(basename \"$elf\")\" \"$game/patches.txt\" \"${pnach[@]}\""
+after = "  python_windows \"$here/pnach.py\" apply \"$elf\" \"$game/patched/$(basename \"$elf\")\" \"$game/patches.txt\" \"${pnach[@]}\""
+
+[[files.edits]]
+before = "  python3 -I \"$here/disc.py\" modules \"$iso\" \"$game/modules\""
+after = "  python_windows \"$here/disc.py\" modules \"$iso\" \"$game/modules\""
+
+[[files.edits]]
+before = "if windows=$(python3 -I \"$here/windows.py\" list \"$elf\") && [ -n \"$windows\" ]; then"
+after = "if windows=$(python_windows \"$here/windows.py\" list \"$elf\") && [ -n \"$windows\" ]; then"
+
+[[files.edits]]
+before = "      captured=$(python3 -I \"$here/windows.py\" capture \"$elf\" \"$game/explore_ram.bin\" \"$game/overlays\" \"$game/misses.txt\" | grep -c '^captured' || true)"
+after = "      captured=$(python_windows \"$here/windows.py\" capture \"$elf\" \"$game/explore_ram.bin\" \"$game/overlays\" \"$game/misses.txt\" | grep -c '^captured' || true)"
+
+[[files.edits]]
+before = "    added=$(python3 -I - \"$game/entries.txt\" \"$game/misses.txt\" <<'EOF'"
+after = "    added=$(python_windows - \"$game/entries.txt\" \"$game/misses.txt\" <<'EOF'"

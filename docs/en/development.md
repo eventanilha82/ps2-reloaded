@@ -20,6 +20,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/runtime-bridge/src/native_tools_windows.rs` | Native Windows build of the same EE/VU generators, owned cache and PE/SDK verification |
 | `crates/runtime-bridge/src/gs_windows.rs` | Installed toolchain profile, CMake/CRT options and original Windows GS dependencies |
 | `crates/runtime-bridge/src/sdl_windows.rs`, `native/sdl/windows/` | Original static SDL2 on Windows, private prefix and event/virtual joystick/dummy audio contracts |
+| `crates/runtime-bridge/src/windows_host.rs` | Connects the original pipeline to the Windows toolchain/GS/SDL; installed Git Bash, verified paths and dependencies |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Audited preparation of four GS shaders and an embeddable C++ header; [usage](../../native/gs_wgpu/README.en.md) |
 | `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Verified original GS source, helper extraction and supervised per-target component builds |
 | `crates/runtime-bridge/src/macos_libraries.rs` | Transitive closure, copying and relocation of pinned macOS dylibs/notices |
@@ -700,3 +701,34 @@ of dummy audio open, stereo PCM callbacks, pause/resume and close. The
 receipt binds sources, headers, library, toolchain and executable. This
 prepares the host dependency; the full AOT game host, native window and
 physical AV/controller keep their own gates.
+
+### Windows AOT host proof
+
+```sh
+windows_iso_proof.exe PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES OWN_ISO NO_VU_ISO STATE_DIRECTORY [SPU2]
+```
+
+Developer example for owned ISOs, used by CI. The same `gs_direct` core retains
+the original discovery of EE entries, modules, overlays and VU programs; the
+existing compiler and runtime remain responsible for execution. Git Bash is
+located in the installed Git for Windows tree; CMake/Ninja/Python come from the
+verified x64 MSVC environment. The build uses verified static GS and SDL
+libraries. Sources are private copies, with patch composition checked before
+writes. Mac/Linux retain their staging; public Windows registration stays
+closed until the complete CLI flow is proved.
+
+Windows adaptations handle `.exe/.lib`, native paths, Python CRLF metadata
+consumed by Bash, process telemetry and HWND. A process manifest selects UTF-8;
+the fixture includes spaces, apostrophes and accents in paths. Explicit
+`PS2_GS_ADAPTER=warp` selection resolves `EnumWarpAdapter`'s LUID through the
+original GS names and checks the created device. Normal selection remains in
+the original backend. Windows snapshots use mixer-specific families 22/23;
+foreign ABI states are refused.
+
+The proof requires both mixers, observed EE/VU generation, literal FIFO reads,
+a no-MSCAL control, 1×/2× execution without VU fallback, whole continuous/resumed
+states and normal/warmed native Win32 windows with dummy audio. The example
+uses the supervisor Job Object and publishes no selected receipt. Only actual
+execution qualifies its stated scope: public register/run/verify commands,
+commercial games, physical devices, FPS and packaging keep their own gates.
+Raw memory, states and emitted code observations are not normalized.

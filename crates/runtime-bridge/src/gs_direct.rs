@@ -127,8 +127,46 @@ pub(crate) fn build_and_register(
     options: &IsoBuildOptions<'_>,
     cancel: &AtomicBool,
 ) -> Result<gs_runtime::NativeBuild> {
+    Backend::native_for(std::env::consts::OS)?
+        .require_direct_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    build_with(ctx, archive, id, options, None, cancel, |built, receipt| {
+        gs_runtime::register_direct(ctx, &built, receipt, cancel)
+    })
+}
+
+pub(crate) fn build_windows_unregistered(
+    ctx: &ContextPaths,
+    archive: &Path,
+    archives: &Path,
+    id: &str,
+    options: &IsoBuildOptions<'_>,
+    cancel: &AtomicBool,
+) -> Result<(gs_runner::Build, Receipt)> {
+    ensure!(
+        cfg!(all(windows, target_arch = "x86_64")),
+        "Windows AOT host requires native Windows x86_64"
+    );
+    build_with(
+        ctx,
+        archive,
+        id,
+        options,
+        Some(archives),
+        cancel,
+        |built, receipt| Ok((built, receipt)),
+    )
+}
+
+fn build_with<T>(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    options: &IsoBuildOptions<'_>,
+    windows_archives: Option<&Path>,
+    cancel: &AtomicBool,
+    finish: impl FnOnce(gs_runner::Build, Receipt) -> Result<T>,
+) -> Result<T> {
     let backend = Backend::native_for(std::env::consts::OS)?;
-    backend.require_direct_builder(std::env::consts::OS, std::env::consts::ARCH)?;
     let audio = options.spu2;
     let snapshot_format = audio.snapshot_format(backend)?;
     let manifests = game_manifest::load_all(&ctx.project)?;
@@ -158,17 +196,34 @@ pub(crate) fn build_and_register(
     paths::check_separate(&inspected.source, &ctx.state).map_err(anyhow::Error::msg)?;
     let _game_guard = ctx.lock(id)?;
     crate::check_runtime_revision(ctx)?;
-    let own_inputs = gs_runner::inputs(ctx)?;
+    let windows = windows_archives
+        .map(|archives| crate::windows_host::Prepared::prepare(ctx, archives, cancel))
+        .transpose()?;
+    let own_inputs =
+        gs_runner::inputs_with_sdl(ctx, windows.as_ref().map(|w| w.sdl.prefix.as_path()))?;
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
-    let stage = ctx
-        .state
-        .join("builds")
-        .join(format!("native-{id}-{}-{stamp}", &inspected.sha256[..16]));
+    let stage = if windows.is_some() {
+        let identity = identify::hex(&identify::sha256(&serde_json::to_vec(&(
+            &ctx.state,
+            id,
+            &inspected.sha256,
+            stamp,
+        ))?));
+        crate::windows_host::stage_directory(ctx, &identity)?
+    } else {
+        ctx.state
+            .join("builds")
+            .join(format!("native-{id}-{}-{stamp}", &inspected.sha256[..16]))
+    };
     fs::create_dir_all(&stage)?;
     let log = stage.join("build.log");
     native_tools::prepare(ctx, &log, cancel)?;
     let tools = tool_hashes(ctx)?;
-    let component = gs_component::build_for_backend(ctx, archive, backend, cancel)?;
+    let component = if let Some(windows) = &windows {
+        gs_component::component(ctx, archive, backend, Some(&windows.graphics), cancel)?
+    } else {
+        gs_component::build_for_backend(ctx, archive, backend, cancel)?
+    };
     let lock = component.directory.join("build.lock");
     gs_source::private_mutable_file(&lock)?;
     let guard = instance::single_at(&lock)?;
@@ -197,24 +252,38 @@ pub(crate) fn build_and_register(
     ))?));
     prepare_stage_for(ctx, &stage, StageGraphics::Native)?;
     source_patch::stage_gs_hardware(&stage)?;
-    write_preset(
-        &stage.join("native-host.cmake"),
-        &gs_runner::host_definitions(
-            ctx,
-            &stage,
-            &component,
-            &component_origin,
-            backend,
-            audio,
-            &revision,
-        ),
-    )?;
+    let mut definitions = gs_runner::host_definitions(
+        ctx,
+        &stage,
+        &component,
+        &component_origin,
+        backend,
+        audio,
+        &revision,
+    );
+    if let Some(windows) = &windows {
+        windows.definitions(ctx, &mut definitions)?;
+    }
+    write_preset(&stage.join("native-host.cmake"), &definitions)?;
     let staged_files = gs_runner::stage_inventory(&stage)?;
-    let mut command = gs_source::command(ctx, &stage, "bash")?;
+    let mut command = if let Some(windows) = &windows {
+        windows.command(ctx, &stage)?
+    } else {
+        gs_source::command(ctx, &stage, "bash")?
+    };
+    let script: std::ffi::OsString = if windows.is_some() {
+        crate::gs_windows::cmake_path(&stage.join("scripts/port.sh"))?.into()
+    } else {
+        stage.join("scripts/port.sh").into_os_string()
+    };
     command
-        .arg(stage.join("scripts/port.sh"))
+        .arg(script)
         .arg(id)
-        .arg(&inspected.source)
+        .arg(if windows.is_some() {
+            paths::simplify_extended_length(&inspected.source)
+        } else {
+            inspected.source.clone()
+        })
         .args([
             "--native-only",
             "--frames",
@@ -227,9 +296,20 @@ pub(crate) fn build_and_register(
         .env("PS2_SCALE", "1")
         .env(
             "PS2_RELOADED_NATIVE_DRIVER",
-            ctx.project.join("native/gs_wgpu/runtime"),
+            if windows.is_some() {
+                std::ffi::OsString::from(crate::gs_windows::cmake_path(
+                    &ctx.project.join("native/gs_wgpu/runtime"),
+                )?)
+            } else {
+                ctx.project.join("native/gs_wgpu/runtime").into_os_string()
+            },
         );
-    for name in ["VK_ICD_FILENAMES", "VK_DRIVER_FILES", "XDG_RUNTIME_DIR"] {
+    for name in [
+        "VK_ICD_FILENAMES",
+        "VK_DRIVER_FILES",
+        "XDG_RUNTIME_DIR",
+        "PS2_GS_ADAPTER",
+    ] {
         if let Some(value) = std::env::var_os(name) {
             command.env(name, value);
         }
@@ -248,6 +328,9 @@ pub(crate) fn build_and_register(
         !cancel.load(Ordering::Relaxed),
         "Native ISO build interrupted; previous selection retained"
     );
+    if let Some(windows) = &windows {
+        windows.verify(ctx, cancel)?;
+    }
     ee_fpu::verify_stage(ctx, &stage.join("runtime"))?;
     gs_runner::verify_files(&ctx.project, &own_inputs)?;
     ensure!(
@@ -275,7 +358,7 @@ pub(crate) fn build_and_register(
         "Extracted boot ELF differs from the inspected input"
     );
     let native = stage.join("build").join(format!("native-{id}"));
-    let output = native.join("ps2run");
+    let output = native.join(gs_runtime::runner_name());
     ensure!(
         crate::native_arch(&output)? == std::env::consts::ARCH,
         "Native runner architecture differs"
@@ -306,8 +389,14 @@ pub(crate) fn build_and_register(
             collect(&game, &game.join(name), &mut discovery_files)?;
         }
     }
-    let binding =
-        AotBinding::capture(&native.join("libps2game.a"), &stage.join("runtime/include"))?;
+    let binding = AotBinding::capture(
+        &native.join(if cfg!(windows) {
+            "ps2game.lib"
+        } else {
+            "libps2game.a"
+        }),
+        &stage.join("runtime/include"),
+    )?;
     let source = Provenance {
         kind: DirectKind::Iso,
         iso_size: inspected.size,
@@ -338,7 +427,7 @@ pub(crate) fn build_and_register(
             "Native ISO runner signing failed"
         );
     }
-    let runner = directory.join("ps2run");
+    let runner = directory.join(gs_runtime::runner_name());
     fs::copy(&output, &runner)?;
     let linux_libraries = if backend == Backend::Vulkan {
         let hash = component_origin
@@ -364,7 +453,7 @@ pub(crate) fn build_and_register(
             "backend":backend,"spu2":audio,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,
             "inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),
             "resource_directory":component_origin.resource_directory,"metal_resource_files":component_origin.metal_resource_files,
-            "vulkan_resource_files":component_origin.vulkan_resource_files,"linked_library_sha256":component_origin.linked_library_sha256,
+            "vulkan_resource_files":component_origin.vulkan_resource_files,"direct3d12_resource_files":component_origin.direct3d12_resource_files,"linked_library_sha256":component_origin.linked_library_sha256,
             "library_bundle":library_bundle,"linux_libraries":linux_libraries,"stage_files":staged_files,
             "runner_sha256":sha256(&runner)?,"iso_sha256":inspected.sha256,"elf_sha256":inspected.disc.elf_sha256,
             "snapshot_format":snapshot_format,"gs_session_format":5
@@ -406,7 +495,7 @@ pub(crate) fn build_and_register(
         log,
         experimental: true,
     };
-    gs_runtime::register_direct(ctx, &built, receipt, cancel)
+    finish(built, receipt)
 }
 
 #[cfg(test)]

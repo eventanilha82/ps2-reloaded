@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Own inputs and strict observations for the native Windows AOT host proof."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+from synthetic import make_iso
+from native_gs_iso_fixture import fixture, COLOR, PIXEL_MAILBOX, DISCOVERED_ENTRY, DISCOVERY_MAILBOX, DISCOVERY_VALUE, VU_MAILBOX, VU_VALUE
+from boot_identity_fixture import read_ram
+
+
+def sha(path):
+    with Path(path).open('rb') as source:
+        return hashlib.file_digest(source, 'sha256').hexdigest()
+
+
+def prepare(directory):
+    directory.mkdir(parents=True, exist_ok=False)
+    iso = make_iso(directory / "Jogos d'Ação" / 'Own.ISO', elf=fixture())
+    control = make_iso(directory / "Jogos d'Ação" / 'No VU.ISO', elf=fixture(run_vu=False))
+    for path in (iso, control):
+        path.chmod(0o444)
+    result = {'ISO': str(iso), 'control_ISO': str(control),
+              'ISO_SHA256': sha(iso), 'control_ISO_SHA256': sha(control)}
+    (directory / 'inputs.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
+def verify(directory, mode):
+    inputs = json.loads((directory / 'inputs.json').read_text(encoding='utf-8'))
+    state = directory / ("Estado d'Ação " + mode)
+    proof = json.loads((state / 'native-result.json').read_text(encoding='utf-8'))
+    if proof['passed'] is not True or proof['full_public_Windows_CLI_qualified'] is not False:
+        raise ValueError('Unexpected Windows host proof scope')
+    if proof['physical_AV_GPU_input_FPS_or_game_acceptance'] is not False:
+        raise ValueError('Synthetic host proof cannot qualify physical AV or games')
+    built, receipt = proof['built'], proof['receipt']
+    origin = json.loads(Path(built['origin']).read_text(encoding='utf-8'))
+    control_origin = json.loads(Path(proof['control']['origin']).read_text(encoding='utf-8'))
+    source = origin['aot_source']
+    if built['backend'] != 'direct3d12' or origin['format'] != 2 or source['kind'] != 'direct-iso':
+        raise ValueError('Original direct ISO builder was not exercised')
+    if receipt['host_os'] != 'windows' or receipt['host_arch'] != 'x86_64':
+        raise ValueError('Native Windows guest host was not built')
+    if not receipt['game_id'].startswith('ps2-smok-000-00-') or receipt['game_id'] == proof['control_receipt']['game_id']:
+        raise ValueError('Unregistered revisions did not get independent generic profiles')
+    if receipt['runner'] != built['runner'] or sha(built['runner']) != receipt['executable_sha256']:
+        raise ValueError('Final native executable differs from its receipt')
+    stage = Path(built['log']).parent
+    game = stage / 'games' / receipt['game_id']
+    if DISCOVERED_ENTRY not in {int(v, 16) for v in (game / 'entries.txt').read_text(encoding='utf-8').split()}:
+        raise ValueError('Indirect function discovery was not exercised')
+    recordings = list((game / 'vu1').glob('*.bin'))
+    if len(recordings) != 1 or not any(name.startswith('vu') and name.endswith('.cpp') for name in source['generated_files']):
+        raise ValueError('Original VU recording/code generator was not exercised')
+    if source['discovery_files']['vu1/' + recordings[0].name] != sha(recordings[0]):
+        raise ValueError('Original VU recording provenance differs')
+    if any(name.startswith('vu1/') for name in control_origin['aot_source']['discovery_files']):
+        raise ValueError('No-MSCAL control recorded a VU program')
+    for field in ('ISO', 'control_ISO'):
+        if sha(inputs[field]) != inputs[field + '_SHA256']:
+            raise ValueError('Own readonly source changed')
+    boot = read_ram(proof['RAM'], 'SMOK_000.00')
+    with Path(proof['RAM']).open('rb') as ram:
+        for address, values in [(PIXEL_MAILBOX, (COLOR,) * 4), (DISCOVERY_MAILBOX, (DISCOVERY_VALUE,)), (VU_MAILBOX, (VU_VALUE,))]:
+            ram.seek(address)
+            if struct.unpack('<' + 'I' * len(values), ram.read(4 * len(values))) != values:
+                raise ValueError('Literal CPU/VIF/GS FIFO/VU observation differs')
+    with Path(proof['control_RAM']).open('rb') as ram:
+        ram.seek(VU_MAILBOX)
+        if struct.unpack('<I', ram.read(4))[0] != 0:
+            raise ValueError('No-MSCAL control did not remove the VU effect')
+    expected_format = 23 if mode == 'pcsx2' else 22
+    states = {name: sha(path) for name, path in proof['states'].items()}
+    if not states['continuous'] == states['resumed'] == states['terminal-resumed'] == proof['whole_state_SHA256']:
+        raise ValueError('Whole fresh-process snapshot does not match continuous execution')
+    for path in proof['states'].values():
+        with Path(path).open('rb') as stream:
+            header = stream.read(12)
+        if header[:8] != b'PS2STATE' or struct.unpack_from('<I', header, 8)[0] != expected_format:
+            raise ValueError('Wrong actual Windows snapshot family')
+    adapter_luids = set()
+    execution_observations = {}
+    for label in ['run-1x', 'run-2x', 'continuous', 'split', 'resumed', 'terminal', 'terminal-resumed', 'window', 'window-warm', 'no-VU']:
+        log = (state / (label + '.log')).read_text(encoding='utf-8')
+        frames = 6 if label in ('split', 'terminal') else 8
+        scale = 2 if label == 'run-2x' else 1
+        scales = re.findall(r'^\[gpu\] internal scale: requested=(\d+) effective=(\d+) backend=(.+)$', log, re.M)
+        stops = re.findall(r'^\[ee\] stopped after (\d+) frames, (\d+) cycles: (.+)$', log, re.M)
+        if scales != [(str(scale), str(scale), 'GS/direct3d12')]:
+            raise ValueError('Native Windows internal scale differs: ' + label)
+        if len(stops) != 1 or int(stops[0][0]) != frames or int(stops[0][1]) <= 0 or stops[0][2] != 'frame limit reached':
+            raise ValueError('Native Windows EE frame limit/stop differs: ' + label)
+        if re.findall(r'^\[spu2\] backend=(.+)$', log, re.M) != [mode]:
+            raise ValueError('Native Windows SPU2 differs: ' + label)
+        execution_observations[label] = {'frames': frames, 'cycles': int(stops[0][1]),
+                                         'reason': stops[0][2], 'requested_scale': scale, 'effective_scale': scale}
+        matches = re.findall(r'\[GS/direct3d12-adapter\] flags=(\d+) adapter_luid=([0-9a-f:]+) device_luid=([0-9a-f:]+)', log)
+        if len(matches) != 1 or not int(matches[0][0]) & 2 or matches[0][1] != matches[0][2]:
+            raise ValueError('Original GS did not report the actual software adapter/device LUID')
+        adapter_luids.add(matches[0][1])
+        if 'vu1_interpreted_calls=0' not in log or 'EXPLICIT_STOP: AOT GS/direct3d12 returned result=0' not in log:
+            raise ValueError('Missing VU AOT or actual normal stop')
+        if label.startswith('window') and ('[window] presenting through WebGPU' not in log or
+            '[windows-host] video=windows audio=dummy device=1 frequency=48000 channels=2' not in log):
+            raise ValueError('Actual Win32 window/dummy SDL output was not exercised')
+    if len(adapter_luids) != 1:
+        raise ValueError('Software adapter changed between own runs')
+    result = {'format': 1, 'passed': True, 'backend': 'direct3d12', 'host_arch': 'x86_64', 'SPU2': mode,
+              'actual_ISO_to_original_EE_VU_AOT_to_GSDevice12': True,
+              'boot': boot, 'generic_profiles_without_title_manifest': [receipt['game_id'], proof['control_receipt']['game_id']],
+              'literal_FIFO_pixels': [COLOR] * 4, 'indirect_entry_discovered': DISCOVERED_ENTRY,
+              'VU_recordings': 1, 'VU_literal_effect': VU_VALUE, 'no_MSCAL_control': 0,
+              'final_VU_interpreted_calls': 0, 'snapshot_format': expected_format,
+              'whole_state_continuation_equal': True, 'whole_terminal_resume_equal': True, 'raw_state_SHA256': states,
+              'native_Win32_dummy_audio_modes': proof['native_Win32_modes'], 'actual_software_adapter_LUID': next(iter(adapter_luids)),
+              'native_execution_observations': execution_observations,
+              'readonly_inputs_unchanged': True, 'full_public_Windows_CLI_qualified': False,
+              'physical_AV_input_GPU_FPS_or_game_acceptance': False, 'goal_complete': False}
+    (state / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['prepare', 'verify'])
+    parser.add_argument('directory', type=Path)
+    parser.add_argument('--spu2', choices=['web-recomp', 'pcsx2'], default='web-recomp')
+    args = parser.parse_args()
+    result = prepare(args.directory) if args.action == 'prepare' else verify(args.directory, args.spu2)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == '__main__':
+    main()

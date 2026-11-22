@@ -19,6 +19,7 @@ pub mod native_tools;
 pub mod sdl_windows;
 mod source_patch;
 pub mod spu2;
+mod windows_host;
 #[cfg(windows)]
 mod windows_process;
 use anyhow::{Context, Result, bail, ensure};
@@ -285,7 +286,11 @@ fn link_directory(source: &Path, destination: &Path) -> Result<()> {
     Ok(())
 }
 
-#[cfg(not(unix))]
+#[cfg(windows)]
+fn link_directory(source: &Path, destination: &Path) -> Result<()> {
+    source_patch::copy_owned(source, destination)
+}
+#[cfg(not(any(unix, windows)))]
 fn link_directory(_source: &Path, _destination: &Path) -> Result<()> {
     bail!(
         "Native build staging is currently implemented for Unix hosts; Windows adapter is pending"
@@ -305,13 +310,21 @@ fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
 // Only build_native changes. Disc extraction, EE discovery, overlays and VU
 // generation remain the original port.sh pipeline, including partial stops.
 fn native_port_script(original: &str) -> Result<String> {
+    native_port_script_for(original, cfg!(windows))
+}
+fn native_port_script_for(original: &str, windows: bool) -> Result<String> {
     let portable = portable_port_script(original)?;
     let before = "    . \"$here/cxx.sh\"\n    cmake -S \"$ROOT\" -B \"$native\" -G Ninja -DCMAKE_BUILD_TYPE=Release \"${cxx_flags[@]}\" -DPS2_GENERATED=\"$generated\" > /dev/null";
     ensure!(
         portable.matches(before).count() == 1,
         "Native configure command changed; re-audit upstream"
     );
-    Ok(portable.replace(before, "    cmake -C \"$ROOT/native-host.cmake\" -S \"$PS2_RELOADED_NATIVE_DRIVER\" -B \"$native\" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DPS2_RELOADED_GAME_GENERATED=\"$generated\" > /dev/null"))
+    let script = portable.replace(before, "    cmake -C \"$ROOT/native-host.cmake\" -S \"$PS2_RELOADED_NATIVE_DRIVER\" -B \"$native\" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DPS2_RELOADED_GAME_GENERATED=\"$generated\" > /dev/null");
+    if windows {
+        source_patch::windows_port_script(&script)
+    } else {
+        Ok(script)
+    }
 }
 
 pub(crate) fn prepare_stage_for(
@@ -335,9 +348,11 @@ pub(crate) fn prepare_stage_for(
         "wgpu-native is missing. Run scripts/bootstrap.sh"
     );
     ensure!(
-        ctx.project
-            .join(".tools/native/lib/cmake/SDL2/SDL2Config.cmake")
-            .is_file(),
+        cfg!(windows)
+            || ctx
+                .project
+                .join(".tools/native/lib/cmake/SDL2/SDL2Config.cmake")
+                .is_file(),
         "SDL2 is missing. Run scripts/bootstrap.sh"
     );
     fs::create_dir_all(stage.join("scripts"))?;
@@ -388,7 +403,17 @@ pub(crate) fn prepare_stage_for(
             )?;
         }
     }
-    link_directory(&tools, &stage.join("build/tools"))?;
+    if cfg!(windows) {
+        gs_source::private_directory(&stage.join("build/tools"))?;
+        for name in ["eerecomp", "vurecomp"] {
+            link_directory(
+                &native_tools::executable(ctx, name),
+                &stage.join("build/tools").join(format!("{name}.exe")),
+            )?;
+        }
+    } else {
+        link_directory(&tools, &stage.join("build/tools"))?;
+    }
     if graphics == StageGraphics::Compute {
         link_directory(
             &ctx.project.join(".tools/wgpu-native"),
@@ -1196,6 +1221,32 @@ pub fn run_game(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn windows_native_script_preserves_audited_discovery_without_unix_links() -> Result<()> {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .canonicalize()?;
+        let original = fs::read_to_string(root.join("third_party/ps2-web-recomp/scripts/port.sh"))?;
+        let windows = native_port_script_for(&original, true)?;
+        assert!(
+            windows.contains("CORE.GT4")
+                && windows.contains("windows.py")
+                && windows.contains("--entries")
+        );
+        assert!(
+            windows.contains("eerecomp.exe")
+                && windows.contains("vurecomp.exe")
+                && windows.contains("cygpath -w")
+        );
+        assert!(!windows.contains("ln -s") && !windows.contains("python3 -I"));
+        assert!(native_port_script_for(&(original.clone() + "\nchanged"), true).is_err());
+        assert_eq!(
+            fs::read_to_string(root.join("third_party/ps2-web-recomp/scripts/port.sh"))?,
+            original
+        );
+        Ok(())
+    }
 
     #[test]
     fn native_arch_checks_pe_and_preserves_macho_elf() -> Result<()> {
