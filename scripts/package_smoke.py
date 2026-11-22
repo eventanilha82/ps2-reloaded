@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import tarfile
 import tempfile
 import zipfile
 
@@ -82,8 +81,8 @@ def main():
         with zipfile.ZipFile(archive) as bundle:
             bundle.extractall(consumer)
     else:
-        with tarfile.open(archive) as bundle:
-            bundle.extractall(consumer, filter='data')
+        run('extract-Linux-TAR', ['tar', '-xzf', str(archive), '-C', str(consumer),
+                                  '--no-same-owner'], ROOT)
     roots = list(consumer.iterdir())
     if len(roots) != 1 or not roots[0].is_dir():
         raise RuntimeError('Unexpected extracted package root')
