@@ -60,13 +60,15 @@ Prioridade gráfica: GS/Metal do PCSX2 com EE/VU AOT e host SDL/áudio PS2 Web.
 A [CLI experimental](docs/development.md#build-experimental-do-runner-gs) expõe
 `build-gs` e `run/verify --native-gs`, com artefatos e recursos verificados
 para os dois jogos. `build-gs --iso` reutiliza a descoberta EE/VU para compilar
-diretamente no macOS/Metal e Linux/Vulkan, com origem própria verificável.
-O fluxo com ISO própria passou no Mac e na CI Linux x86_64/Vulkan por software,
-incluindo janela X11 virtual normal/com aquecimento. Jogos Linux, GPU física e
-experiência de áudio/desempenho ainda exigem aceite. [Escopo](docs/evidence/native-iso-build.json).
-No Windows x86_64, a candidata D3D12 usa também `--dependency-archives`;
-a prova pública com ISO própria tem gate separado do núcleo já executado.
-[Contrato Windows](docs/development.md#prova-do-host-aot-windows).
+diretamente em Metal/macOS, Vulkan/Linux e D3D12/Windows. O fluxo público com
+ISO própria passou no Mac e nas CIs nativas Linux x86_64/Lavapipe e Windows
+x86_64/WARP, com descoberta EE/VU, registro, execução e retomada integral.
+Linux inclui X11 virtual; Windows inclui Win32 normal/com aquecimento e ambos
+os mixers. Áudio dummy e GPU por software na CI; jogos, dispositivos físicos,
+FPS e pacotes Linux/Windows mantêm homologação própria.
+[Metal/Vulkan](docs/evidence/native-iso-build.json) · [Windows](docs/evidence/windows-aot-host.json).
+O build Windows exige também `--dependency-archives`.
+[Pré-requisitos](docs/development.md#prova-do-host-aot-windows).
 A opção `--spu2 pcsx2` liga o DSP original do PCSX2; o
 mixer anterior permanece como padrão. GS/wgpu continua experimental. Adoção como padrão,
 2× com foco/áudio, fidelidade completa e outras plataformas permanecem abertos.
@@ -126,8 +128,9 @@ objetos invalidados; um início normal usa o executável existente.
 ## Como o projeto funciona
 
 Rust coordena identificação, manifests, ferramentas, integridade, processos
-e saves. O pipeline PS2 Web traduz EE/VU para C++; Clang compila para ARM64;
-o runtime implementa os serviços/dispositivos PS2 e desenha por wgpu/Metal.
+e saves. O pipeline PS2 Web traduz EE/VU para C++; Clang compila para a CPU
+alvo. O runtime fornece serviços/dispositivos PS2; no fluxo GS nativo, Rust
+seleciona Metal, Vulkan ou D3D12 conforme o host.
 As adaptações gerais ficam em `patches/`, com preimages exatos, aplicadas a
 uma área privada. Inputs comerciais e lógica/assets dos jogos são preservados.
 

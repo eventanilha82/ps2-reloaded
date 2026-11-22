@@ -48,6 +48,12 @@ qualify physical GPU/audio or performance. Both GoWs' short 2× legacy-import
 replays retain images/PCM/cycles; they do not qualify games through the new
 direct mode or Linux. [Scope](../evidence/native-iso-build.json).
 
+The public Windows x86_64/D3D12 flow also passed with an own ISO and
+WARP adapter: both mixers, Win32/dummy audio, states and SIO2 persistence.
+This qualifies the generic pipeline; GoWs and other Windows titles retain
+per-edition, physical-GPU and audio/performance acceptance.
+[Windows scope](../evidence/windows-aot-host.json).
+
 The GoW I candidate with extended VU AOT retains the previous 500 entries
 and adds seven through the existing compiler. Qualified 2× replays have
 zero VU1 fallbacks while retaining entire state, PCM, cycles and sampled

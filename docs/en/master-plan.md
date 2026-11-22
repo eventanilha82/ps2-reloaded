@@ -369,14 +369,11 @@ stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
 
-- [x] Run the ISO→EE/VU AOT→GS/D3D12 core on Windows x86_64 with an own ISO,
-  both mixers, Win32/dummy audio, whole states and nine SIO2/card cases per
-  mixer. Identified WARP; no physical hardware or commercial game acceptance.
-  [Scope](../evidence/windows-aot-host.json).
-- [ ] Qualify the same flow through public Windows commands, including
-  registration, local resources, integrity controls, interruption and cache.
-  Implementation and harness prepared; native candidate execution pending.
-
+- [x] Qualify the public ISO→EE/VU AOT→GS/D3D12 flow on Windows x86_64/
+  WARP: registration/run/verify, both mixers, Win32/dummy audio, whole states
+  and nine SIO2/card cases per mixer. Three integrity controls, interrupted
+  rebuild and SHA/mtime cache checked; physical hardware and commercial
+  games retain separate acceptance. [Scope](../evidence/windows-aot-host.json).
 
 - [x] Qualify `build-gs --iso` with an own ISO on Mac and Linux x86_64/
   Lavapipe CI: EE/VU discovery, direct origin v2, publication, execution,
@@ -443,9 +440,10 @@ stretched output does not satisfy the requirement.
   effect; a Clap declaration does not replace an end-to-end test.
 - [ ] Actual Developer ID signing, Apple submission/notarization and validation.
   The required identity/paid account is unavailable in the current environment.
-- [ ] Implement and run Linux x86_64/Vulkan and Windows x86_64/Direct3D 12
-  builders/packages, with their own graphics/game tests. Target selection,
-  Rust CI or a stopped VM does not demonstrate these deliveries.
+- [ ] Deliver Linux x86_64/Vulkan and Windows x86_64/Direct3D 12 packages,
+  with qualified install/update, games and physical GPU/audio.
+  Builders and the public own-ISO flow already have CI qualification;
+  consumer delivery retains these additional criteria.
 
 Resume from preserved saves and extend per-game scenes. There is no single
 campaign-completion percentage. [Decisions](research.md) ·

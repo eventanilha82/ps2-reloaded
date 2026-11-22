@@ -372,14 +372,11 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
-- [x] Executar o núcleo ISO→EE/VU AOT→GS/D3D12 no Windows x86_64 com
-  ISO própria, ambos os mixers, Win32/áudio dummy, estados integrais e nove
-  casos SIO2/card por mixer. WARP identificado; sem homologação de hardware
-  ou jogo comercial. [Escopo](evidence/windows-aot-host.json).
-- [ ] Qualificar o mesmo fluxo pelos comandos públicos Windows, incluindo
-  registro, recursos locais, controles de integridade, interrupção e cache.
-  Implementação e harness preparados; execução nativa da candidata pendente.
-
+- [x] Qualificar o fluxo público ISO→EE/VU AOT→GS/D3D12 no Windows
+  x86_64/WARP: registro/run/verify, ambos os mixers, Win32/áudio dummy,
+  estados integrais e nove casos SIO2/card por mixer. Três controles de
+  integridade, rebuild interrompido e cache SHA/mtime conferidos; hardware
+  físico e jogos comerciais mantêm aceite próprio. [Escopo](evidence/windows-aot-host.json).
 
 - [x] Qualificar `build-gs --iso` com ISO própria no Mac e na CI Linux
   x86_64/Lavapipe: descoberta EE/VU, origem direta v2, publicação, execução,
@@ -449,9 +446,10 @@ esticar a saída não atende ao critério.
   real; a declaração Clap não substitui o teste ponta a ponta.
 - [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.
   A identidade/conta paga não está disponível no ambiente atual.
-- [ ] Implementar e executar os builders/pacotes Linux x86_64/Vulkan e
-  Windows x86_64/Direct3D 12, com testes próprios de gráficos e jogos.
-  Seleção de alvo, CI Rust ou VM parada não comprovam essas entregas.
+- [ ] Entregar pacotes Linux x86_64/Vulkan e Windows x86_64/Direct3D 12,
+  com instalação/atualização, jogos e GPU/áudio físicos qualificados.
+  Os builders e o fluxo público com ISOs próprias já têm qualificação em CI;
+  a entrega de consumo mantém esses critérios adicionais.
 
 Retomar dos saves preservados e ampliar as cenas por jogo. Não há percentual
 único de conclusão da campanha. [Decisões](research.md) ·

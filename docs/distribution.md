@@ -186,8 +186,11 @@ O candidato ad hoc permite teste local; não tem Developer ID nem notarização.
 A distribuição macOS exige identidade de assinatura configurada, assinatura
 de distribuição, submissão efetiva à Apple e validação do artefato obtido.
 Não há certificado Developer ID disponível no host de desenvolvimento atual.
-Build/execução Linux x86_64 e Windows x86_64 têm critérios próprios; o sucesso
-da CLI na CI Linux não demonstra runtime gráfico nem compatibilidade de jogos.
+O fluxo público ISO→EE/VU AOT→GS passou com programas próprios na CI
+Linux/Vulkan e Windows/D3D12, usando GPU por software e áudio dummy.
+Pacotes de consumo, instalação limpa, jogos e dispositivos físicos nesses
+alvos mantêm homologação própria. [Linux](evidence/native-iso-build.json) ·
+[Windows](evidence/windows-aot-host.json).
 
 [Evidência do pacote](evidence/macos-package.json) ·
 [Plataformas e jogos](compatibility.md) · [Plano M0–M7](master-plan.md).

@@ -743,11 +743,12 @@ calls the actual CLI, publishes the receipt and uses the registered runner and
 resources. It requires executable/origin/HLSL corruption refusal, retention of
 the selected profile after interrupting a rebuild Job during native preparation,
 SHA/mtime cache checks and a default scale independent of inherited settings.
-Snapshots use the registered runner's original arguments. The prior core passed
-CI; the public candidate requires its own execution before qualification.
-Commercial games, physical devices, FPS and packaging retain separate gates.
-`refresh-runtime` and `compile-vu` still use ordinary receipts; rebuild a direct
-profile with `build-gs --iso`. [Evidence and limits](../evidence/windows-aot-host.json).
+Snapshots use the registered runner's original arguments. The public flow passed
+native Windows CI with both mixers; commercial games, physical devices, FPS
+and packaging retain separate gates. `refresh-runtime` and `compile-vu` still
+use ordinary receipts; rebuild a direct profile with `build-gs --iso`. `doctor`
+still checks macOS-bootstrap paths; native Windows/Linux diagnostics are pending.
+[Evidence and limits](../evidence/windows-aot-host.json).
 Raw memory, states and emitted code observations are not normalized.
 
 In the owned Windows proof, `PS2_RELOADED_NATIVE_TRACE=1` enables Bash tracing in the private build log. Normal builds do not enable this diagnostic; failures retain the actual process status.

@@ -59,13 +59,15 @@ Graphics priority: PCSX2 GS/Metal with PS2 Web EE/VU AOT and SDL/audio host.
 The [experimental CLI](docs/en/development.md#experimental-gs-runner-build)
 exposes `build-gs` and `run/verify --native-gs` with verified artifacts/resources
 for both games. `build-gs --iso` reuses EE/VU discovery to build directly on
-macOS/Metal and Linux/Vulkan with independently verified provenance. The own-ISO
-flow passed on Mac and Linux x86_64 software-Vulkan CI, including normal/warm
-virtual X11 windows. Linux games, physical GPU and audio/performance still need
-acceptance. [Scope](docs/evidence/native-iso-build.json).
-On Windows x86_64, the D3D12 candidate also uses `--dependency-archives`;
-the public own-ISO proof has a separate gate from the already executed core.
-[Windows contract](docs/en/development.md#windows-aot-host-proof).
+Metal/macOS, Vulkan/Linux and D3D12/Windows. The public own-ISO flow passed on
+Mac and native Linux x86_64/Lavapipe and Windows x86_64/WARP CI, including
+EE/VU discovery, registration, execution and whole-state continuation.
+Linux includes virtual X11; Windows includes normal/warm Win32 and both
+mixers. CI uses dummy audio/software GPUs; games, physical devices, FPS and
+Linux/Windows packages retain separate acceptance.
+[Metal/Vulkan](docs/evidence/native-iso-build.json) · [Windows](docs/evidence/windows-aot-host.json).
+Windows builds also require `--dependency-archives`.
+[Prerequisites](docs/en/development.md#windows-aot-host-proof).
 `--spu2 pcsx2` links the original PCSX2 DSP; the previous
 mixer remains the default. GS/wgpu remains experimental. Default adoption, focused 2×
 performance/audio, full fidelity and other platforms remain open.
@@ -125,8 +127,9 @@ objects; a normal launch uses the existing executable.
 ## Design
 
 Rust coordinates identity, manifests, tools, integrity, processes and saves.
-PS2 Web translates EE/VU into C++; Clang compiles for ARM64. Its runtime
-implements PS2 services/devices and renders through wgpu/Metal. General
+PS2 Web translates EE/VU into C++; Clang compiles for the target CPU.
+The runtime supplies PS2 services/devices; in the native GS flow, Rust selects
+Metal, Vulkan or D3D12 for the host. General
 adaptations under `patches/` have exact preimages and apply to private staging.
 Commercial inputs and original game logic/assets are preserved.
 

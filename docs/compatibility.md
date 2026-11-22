@@ -48,6 +48,12 @@ não comprova GPU/áudio físicos ou desempenho. Os replays curtos 2× dos GoWs
 pela importação legada conservam imagens/PCM/ciclos; não validam os jogos
 pelo novo modo direto ou no Linux. [Escopo](evidence/native-iso-build.json).
 
+O fluxo público Windows x86_64/D3D12 também passou com ISO própria e
+adaptador WARP: ambos os mixers, Win32/áudio dummy, estados e persistência
+SIO2. A prova cobre o pipeline genérico; os GoWs e outros títulos no Windows
+mantêm homologação por edição, GPU física e áudio/desempenho.
+[Escopo Windows](evidence/windows-aot-host.json).
+
 O candidato GoW I com VU AOT ampliada conserva as 500 entradas anteriores
 e acrescenta sete pelo compilador existente. Nos replays qualificados em 2×,
 fallbacks VU1 caem a zero, preservando estado inteiro, PCM, ciclos e imagens

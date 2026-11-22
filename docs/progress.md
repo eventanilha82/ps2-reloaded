@@ -7,8 +7,8 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 | Área | Estado |
 |---|---|
-| Build genérico | Perfis automáticos para títulos sem cadastro; IDs/opções dos GoWs preservados. ISO própria passou por descoberta EE/VU, AOT e GS/Metal em 2×/1×, com FIFO/VU literais, verificação e AOT em cache preservado. Terceiro jogo real, outros alvos e AV/FPS continuam abertos. [Escopo](evidence/generic-iso-profile.json) |
-| Windows | Núcleo ISO→EE/VU AOT→GSDevice12 aprovado em CI Windows x86_64/WARP com ambos os mixers. Boot guest literal, FIFO/VU, continuação integral, Win32 normal/aquecido com áudio dummy e nove casos SIO2/card por mixer conferidos. A CLI pública direta está implementada, com teste de registro/run/verify, corrupção, interrupção e cache ainda pendente de execução nativa. Jogos, AV/GPU físicos, FPS, ciclo incremental e pacote continuam abertos. [Escopo](evidence/windows-aot-host.json) · [Contrato](development.md#prova-do-host-aot-windows) |
+| Build genérico | Perfis automáticos para títulos sem cadastro; IDs/opções dos GoWs preservados. ISO própria passou por descoberta EE/VU, AOT e GS/Metal em 2×/1×, com FIFO/VU literais, verificação e AOT em cache preservado. Terceiro jogo real e AV/FPS continuam abertos; o fluxo próprio Linux/Windows está qualificado separadamente. [Escopo](evidence/generic-iso-profile.json) |
+| Windows | Fluxo público ISO→EE/VU AOT→GSDevice12 aprovado na CI Windows x86_64/WARP com ambos os mixers: registro/run/verify, 11 execuções por mixer, recursos locais, três controles de integridade, rebuild interrompido e cache SHA/mtime. Boot/FIFO/VU, estados integrais, Win32/áudio dummy e nove casos SIO2/card por mixer conferidos. Jogos, AV/GPU físicos, FPS, doctor/ciclo incremental e pacote continuam abertos. [Escopo](evidence/windows-aot-host.json) · [Contrato](development.md#prova-do-host-aot-windows) |
 | Feedback Vulkan C83 | Leitura do destino conserva anexos/subpass com framebuffer fetch: 24 casos literais Metal e 48 Linux ARM64 passam; base falhava nos nove casos DATE. Menu GoW I restaurado com fetch ativo, com diferenças residuais em relação ao Metal; fidelidade/Linux AV/FPS separados. [Escopo](evidence/gs-vulkan-feedback.json) |
 | Alinhamento GIF C81 | Ponte conserva o alinhamento SIMD do GS para payloads VIF: 96 casos em Metal e Linux x86 sob QEMU; seis estados anteriores por backend e replays 2× dos GoWs preservados. Qualificação comercial Linux e aceite AV/FPS separados. [Escopo](evidence/gs-transfer-alignment.json) |
 | Build ISO nativo | Fluxo com ISO própria aprovado no Mac e na CI Linux x86_64/Lavapipe: descoberta EE/VU, AOT, registro, execução e retomada integral; efeito VU37/controle0. Linux acrescenta 172 checks GS e X11 virtual normal/com aquecimento. Importação legada dos GoWs conserva replays curtos 2×; jogos Linux e AV/FPS físicos continuam abertos. [Escopo](evidence/native-iso-build.json) |
@@ -116,9 +116,9 @@ números e limites em `evidence/`; histórico detalhado no Git/estado privado.
   receipts e saves são próprios de cada título; refresh preserva persistência.
 - A prioridade é estabilizar o GS/Metal do PCSX2 no macOS com EE/VU AOT e
   o host SDL/áudio existente. Rust seleciona o backend por alvo; Vulkan/Linux
-  tem componente isolado e pipeline ISO→AOT→GS qualificados com programa
-  próprio na CI x86_64. Jogos/áudio/desempenho/pacotes Linux e Direct3D 12/
-  Windows ainda precisam de qualificação própria.
+  e D3D12/Windows têm componente e pipeline público ISO→AOT→GS qualificados
+  com programas próprios na CI x86_64. Jogos, AV/GPU físicos, desempenho e
+  pacotes Linux/Windows mantêm qualificação própria.
   GS/wgpu permanece experimental; os runners vigentes são preservados até
   o aceite do substituto nos dois jogos, nas transições e no desempenho.
 - C18 mantém apresentação sincronizada. C19 publica EOF ao fim do produtor

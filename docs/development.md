@@ -751,11 +751,12 @@ chama a CLI real, publica o receipt e executa o runner e os recursos registrados
 Exige recusa de corrupção do executável/origem/HLSL, preservação do perfil após
 interromper o Job de um rebuild durante o preparo nativo, cache por SHA/mtime
 e escala padrão independente do ambiente herdado. Snapshots usam os argumentos
-originais do runner registrado. O núcleo anterior passou na CI; a candidata
-pública exige execução própria antes de ser homologada. Jogos comerciais,
-dispositivos físicos, FPS e pacote mantêm seus gates. `refresh-runtime` e
-`compile-vu` ainda usam receipts normais; para um perfil direto, reconstrua
-com `build-gs --iso`. [Evidência e limites](evidence/windows-aot-host.json).
+originais do runner registrado. O fluxo público passou na CI Windows nativa
+com os dois mixers; jogos comerciais, dispositivos físicos, FPS e pacote
+mantêm seus gates. `refresh-runtime` e `compile-vu` ainda usam receipts normais;
+para um perfil direto, reconstrua com `build-gs --iso`. O `doctor` ainda consulta
+caminhos do bootstrap macOS; seu diagnóstico nativo Windows/Linux está pendente.
+[Evidência e limites](evidence/windows-aot-host.json).
 As observações brutas de memória, estados e código emitido não são normalizadas.
 
 Na prova própria Windows, `PS2_RELOADED_NATIVE_TRACE=1` ativa o trace do Bash no log privado de build. O fluxo normal não ativa esse diagnóstico; falhas conservam o status real do processo.
