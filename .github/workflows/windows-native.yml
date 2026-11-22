@@ -12,6 +12,7 @@ on:
       - scripts/workspace_paths.py
       - scripts/fetch_upstreams.py
       - tests/test_native_package.py
+      - tests/test_package_candidate.py
       - tests/test_fetch_sources.py
       - scripts/windows_probe.ps1
       - scripts/windows_gs_component.ps1
@@ -68,5 +69,16 @@ jobs:
           path: third_party/ps2-web-recomp
           persist-credentials: false
       - name: Installed tools, WARP, native CLI and original GS source contracts
+        id: native_proof
         shell: pwsh
         run: ./scripts/windows_probe.ps1
+      - name: Retain verified Windows candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2; MIT, reviewed source
+        with:
+          name: ps2-reloaded-windows-x86_64-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ steps.native_proof.outputs.candidate_directory }}
+          archive: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: false

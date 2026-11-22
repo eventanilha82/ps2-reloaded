@@ -219,6 +219,19 @@ Completing and shipping its runtime closure remains a clean-install gate.
 CI archives are generated/verified candidates; they are not yet a published
 downloadable release.
 
+`package_smoke.py --retain` keeps the archive and its producer receipt in a
+fresh `dist/ci/` directory after the checks, requiring clean source. The
+receipt binds revision, target, size, SHA-256 and proof scope. The Linux/Windows
+workflows are configured to retain only these two files for seven days in
+private GitHub; caches, states and cards stay outside the upload. The inner
+archive preserves package permissions.
+
+Use `python3 scripts/package_candidate.py --verify RECEIVED_DIRECTORY` from
+a trusted source to check the two files. This verifies transport integrity;
+after extraction, `package_framework.py --verify` checks inventory, permissions
+and the native executable. Hashes alone do not authenticate the source or
+replace signing. The first retained upload/download cycle has its own gate.
+
 Native GS/Metal consumption and same-path updates retain their
 [earlier qualification](../evidence/macos-c60-update.json), using prepared
 tools, both GoW AOT programs and persistent data. The current base package has

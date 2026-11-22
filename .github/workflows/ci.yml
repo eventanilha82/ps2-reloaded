@@ -132,6 +132,7 @@ jobs:
       - name: Rust ISO discovery, AOT, native Vulkan and virtual SDL window on own fixtures
         run: python3 scripts/gs_iso_smoke.py --source-archive .work/ci-vulkan/pcsx2-source.tar.gz --cli target/release/ps2-reloaded --component-checks --virtual-window
       - name: Extracted native framework candidate
+        id: framework_candidate
         run: |
           python3 - <<'PYPACKBUILD'
           import json, os, subprocess, sys
@@ -153,10 +154,20 @@ jobs:
               env['GIT_CONFIG_COUNT'] = str(count + 1)
           elif probe.returncode:
               raise RuntimeError('Source checkout inspection failed: ' + probe.stderr)
-          subprocess.run([sys.executable, 'scripts/package_smoke.py', '--work',
+          subprocess.run([sys.executable, 'scripts/package_smoke.py', '--retain', '--work',
                           '.work/ci-framework-package', '--source-archive',
                           '.work/ci-vulkan/pcsx2-source.tar.gz'], cwd=root, env=env, check=True)
           PYPACKBUILD
+      - name: Retain verified Linux candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2; MIT, reviewed source
+        with:
+          name: ps2-reloaded-linux-x86_64-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ steps.framework_candidate.outputs.candidate_directory }}
+          archive: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: false
       - name: Preserve native package failure diagnostics
         if: failure()
         run: |

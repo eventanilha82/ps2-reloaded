@@ -421,6 +421,12 @@ $packageUnitLog = [IO.File]::ReadAllText((Join-Path $work 'Native-package-invent
 if ($packageUnitLog -notmatch '(?m)^Ran 4 tests in .+s\r?$' -or $packageUnitLog -notmatch '(?m)^OK\r?$') {
     throw 'Missing completion of all four native package inventory controls.'
 }
+$null = Invoke-ProbeStep -Name 'Candidate-retention-tests' -Executable $tools['python'].path -Arguments @(
+    '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_package_candidate.py', '-v') -Seconds 60
+$candidateUnitLog = [IO.File]::ReadAllText((Join-Path $work 'Candidate-retention-tests.stderr'), $utf8)
+if ($candidateUnitLog -notmatch '(?m)^Ran 4 tests in .+s\r?$' -or $candidateUnitLog -notmatch '(?m)^OK\r?$') {
+    throw 'Missing completion of the four candidate retention controls.'
+}
 $null = Invoke-ProbeStep -Name 'Package-Job-adapter-build' -Executable $tools['cargo'].path -Arguments @(
     'build', '--release', '--locked', '--target', 'x86_64-pc-windows-msvc', '-p', 'ps2-reloaded', '--example', 'supervised_command') -Seconds 300
 $packageSupervisor = Join-Path $repo 'target/x86_64-pc-windows-msvc/release/examples/supervised_command.exe'
@@ -428,7 +434,7 @@ Assert-NativeAmd64 -Path $packageSupervisor
 $packageDriver = Join-Path $repo 'target/release/examples/windows_iso_proof.exe'
 Assert-NativeAmd64 -Path $packageDriver
 $packageReport = (Invoke-ProbeStep -Name 'Native-framework-package' -Executable $tools['python'].path -Arguments @(
-    (Join-Path $repo 'scripts/package_smoke.py'), '--work', (Join-Path $work 'framework-package'),
+    (Join-Path $repo 'scripts/package_smoke.py'), '--retain', '--work', (Join-Path $work 'framework-package'),
     '--supervisor', $packageSupervisor, '--source-archive', $gsArchive,
     '--dependency-archives', $dependencyArchives, '--windows-proof-driver', $packageDriver,
     '--vcvars', $vcvars) -Seconds 1800) | ConvertFrom-Json

@@ -23,6 +23,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--supervisor', type=Path, help='Existing native Windows build-Job adapter')
     parser.add_argument('--work', type=Path, required=True, help='New owned log directory')
+    parser.add_argument('--retain', action='store_true', help='Retain the native archive and producer receipt under dist/ci; requires clean source')
     parser.add_argument('--source-archive', type=Path, help='Also prove native Linux/Windows ISO/AOT consumption using this original pinned GS archive')
     parser.add_argument('--dependency-archives', type=Path, help='Original pinned Windows GS/SDL source archives')
     parser.add_argument('--windows-proof-driver', type=Path, help='Existing native Windows own-ISO CI driver')
@@ -104,6 +105,9 @@ def main():
     verifier = [sys.executable, str(project / 'scripts/package_framework.py')]
     run('verify-extracted', [*verifier, '--verify', str(project)], consumer)
     meta = json.loads((project / 'package.json').read_text(encoding='utf-8'))
+    if (meta.get('source_commit') != built['source_commit'] or
+            meta.get('source_worktree_dirty') is not built['source_worktree_dirty']):
+        raise RuntimeError('Extracted inventory and producer source identity differ')
     member = meta.get('launcher', 'bin/ps2-reloaded')
     executable = project / member
     if digest(executable) != meta['files'][member]['sha256']:
@@ -248,6 +252,16 @@ def main():
               'native_ISO_consumer': native_proof,
               'clean_install_or_retail_or_physical_devices_qualified': False,
               'consumer_directory': str(consumer)}
+    if args.retain:
+        from package_candidate import retain
+        if (os.environ.get('GITHUB_ACTIONS') == 'true' and
+                built['source_commit'] != os.environ.get('GITHUB_SHA')):
+            raise RuntimeError('Candidate source differs from the assigned CI revision')
+        retained = retain(ROOT, built, result)
+        if output := os.environ.get('GITHUB_OUTPUT'):
+            with open(output, 'a', encoding='utf-8') as stream:
+                stream.write('candidate_directory=' + retained['directory'] + '\n')
+        result['retained_candidate'] = retained
     (work / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 
