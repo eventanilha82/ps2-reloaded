@@ -47,10 +47,21 @@ exit /b %errorlevel%
             }
             $reports += $result
         } catch {
-            $root = Join-Path $Repo '.work/win-aot'
-            if (Test-Path -LiteralPath $root) {
-                Get-ChildItem -LiteralPath $root -File -Recurse | Where-Object { $_.Name -in @('build.log', 'ninja.log', 'explore.log') } | ForEach-Object {
-                    Write-Host $_.FullName; Get-Content -LiteralPath $_.FullName -Tail 70 | Write-Host
+            foreach ($root in @((Join-Path $Repo '.work/win-aot'), $study)) {
+                if (Test-Path -LiteralPath $root) {
+                    Get-ChildItem -LiteralPath $root -File -Recurse -Filter '*.log' | Where-Object { $_.Length -gt 0 } | ForEach-Object {
+                        $logPath = $_.FullName
+                        Write-Host $logPath
+                        # Parallel successful units can bury the first failed unit
+                        # under warnings. Read errors from the whole owned log.
+                        $diagnostics = @(Select-String -LiteralPath $logPath -Pattern '\berror\b|FAILED:|Traceback|HOST_ERROR:|UNSUPPORTED_HOST_CALL:' -Context 2,4 | Select-Object -First 32)
+                        foreach ($diagnostic in $diagnostics) {
+                            $diagnostic.Context.PreContext | ForEach-Object { Write-Host $_ }
+                            Write-Host $diagnostic.Line
+                            $diagnostic.Context.PostContext | ForEach-Object { Write-Host $_ }
+                        }
+                        Get-Content -LiteralPath $logPath -Tail 70 | Write-Host
+                    }
                 }
             }
             throw
