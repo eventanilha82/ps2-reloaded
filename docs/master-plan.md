@@ -195,11 +195,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
 - [x] Segunda Hydra de GoW I e transição submersa revalidadas no C47 e na
   referência original, com checkpoints distintos. Não é igualdade de estado
   ou timing. [Progressão](evidence/gow1-hydra-c47.json).
-- [x] Save/load reais dos dois jogos. GoW I inclui criação nativa do slot 3,
-  sobrescrita do slot 2 e leitura dos três pelo núcleo original. A referência
-  regrava o terceiro; ambos carregam o retorno em novos boots pelo menu.
-  Um save point, cards normais preservados.
-  [GoW I](evidence/gow1-save-slot-interop.json) · [GoW II](evidence/gow2-save-cycle.json).
+- [x] Save/load reais dos dois jogos. GoW I qualifica três slots em
+  Shipwrecked Vessel. GoW II qualifica três entre Bathhouse/Palace: a
+  referência cria o terceiro, o nativo sobrescreve e ambos leem o card final
+  por menus em boots novos. Cards canônicos preservados; filesystem completo,
+  interrupção de escrita, estado/timing e campanhas mantêm aceite próprio.
+  [GoW I](evidence/gow1-save-slot-interop.json) · [GoW II](evidence/gow2-save-slot-interop.json).
 - [x] Diferença de nove horas em GoW I isolada na configuração OSD, mantendo
   o mesmo card intacto e o padrão do produto. [Calendário](evidence/osd-calendar.json).
 - [x] DICR/DICR2: 792 escritas e 5.148 sequências de conclusão/ack/habilitação

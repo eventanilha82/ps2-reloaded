@@ -21,7 +21,7 @@ identificam a entrada; não certificam compatibilidade completa.
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais; tutorial comparado em 1×; cenas/efeitos completos abertos |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
-| Saves | Shipwrecked Vessel: formatação/save/sobrescrita nativos no slot 1; troca bidirecional com PCSX2 2.8.2, que gravou o slot 2; ambos carregados nativamente pelo menu; cards normais preservados | Bathhouse/Palace carregados pelo menu em processos novos; sobrescrita e dois slots em cópias isoladas |
+| Saves | Shipwrecked Vessel: formatação/save/sobrescrita nativos no slot 1; troca bidirecional com PCSX2 2.8.2, que gravou o slot 2; ambos carregados nativamente pelo menu; cards normais preservados | GS/Metal: três slots entre Bathhouse/Palace; referência cria o terceiro, nativo sobrescreve e ambos leem o card final por menus em boots novos. Cards canônicos preservados. [Escopo](evidence/gow2-save-slot-interop.json) |
 | Timing | Comparação independente pendente | Comparação independente pendente |
 | Campanha completa | Pendente | Pendente |
 

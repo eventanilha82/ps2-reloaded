@@ -21,7 +21,7 @@ input identity, not complete compatibility.
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
-| Saves | Shipwrecked Vessel: native slot 1 format/save/overwrite; bidirectional exchange with PCSX2 2.8.2, which wrote slot 2; both loaded natively from menus; normal cards preserved | Fresh-menu Bathhouse/Palace loads; overwrite/two slots in isolated cards |
+| Saves | Shipwrecked Vessel: native slot 1 format/save/overwrite; bidirectional exchange with PCSX2 2.8.2, which wrote slot 2; both loaded natively from menus; normal cards preserved | GS/Metal: three slots across Bathhouse/Palace; reference creates the third, native overwrites it and both read the final card through fresh menu boots. Canonical cards preserved. [Scope](../evidence/gow2-save-slot-interop.json) |
 | Timing | Independent comparison pending | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 

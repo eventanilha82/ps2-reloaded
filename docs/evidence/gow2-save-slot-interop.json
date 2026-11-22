@@ -1,0 +1,420 @@
+{
+  "format": 1,
+  "date": "2026-11-22",
+  "scope": "Current EE/ACC and GS/Metal GoWII card interoperability with the already-installed original PCSX2 core at two existing save points. Eight accepted fresh menu loads and two actual in-game writes; no new product/runtime implementation or third save point.",
+  "qualified_source_commit": "ac3beafb95666d4d988063d9b8ec13c59e82e6d4",
+  "status": {
+    "scoped_save_load_interoperability": "PASS",
+    "prior_slots_gameplay_after_overwrite": "PASS",
+    "source_cards_and_BIOS_preserved": "PASS",
+    "independent_review": "PASS",
+    "normal_checks": "PASS",
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  },
+  "edition": {
+    "game": "gow2",
+    "serial": "SCUS_974.81",
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "ISO_full_hash_verified_in_initial_reference_run": true
+  },
+  "runtimes": {
+    "native": {
+      "architecture": "macOS ARM64",
+      "CPU": "PS2 Web Recomp EE/VU AOT",
+      "GS": "PCSX2 GS/Metal",
+      "SPU2": "PCSX2",
+      "internal_scale": 2,
+      "runner_SHA256": "9a1d8efca8f5753862c4a5ea19090d21ca3146bad88350571fd7012d8d09ab49",
+      "snapshot_format": 27,
+      "GS_state_format": 5,
+      "VU_JIT": 0,
+      "VU_interpreted_calls_all8_native_runs": 0,
+      "window": false,
+      "audio_driver": "dummy"
+    },
+    "reference": {
+      "version": "PCSX2 2.8.2 existing private headless host",
+      "architecture": "x86_64 under Rosetta on the same Apple M4",
+      "binary_SHA256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "unmodified_core_archive_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "EE_mode": "original recompiler",
+      "renderer": "original software 1x",
+      "MTVU": false,
+      "input": "original InputRecording pad replay",
+      "window": false,
+      "audio_output": "Null/muted"
+    },
+    "runtime_core_or_guest_instructions_modified": false,
+    "new_emulator_or_tool_version_installed": false
+  },
+  "persistence": {
+    "memory_card_port": 1,
+    "save_file_slots": [
+      1,
+      2,
+      3
+    ],
+    "save_points": [
+      "Rhodes Bathhouse",
+      "Rhodes Palace"
+    ],
+    "third_save_point_reached": false,
+    "card_versions": {
+      "native_original_two_slots": {
+        "path": ".work/m5-gow2-current/2026-11-22/C116-load-02/card.ps2",
+        "SHA256": "3c2ca17a9c87475d4757d7c7e68a9007f928aa224716d23ee54b4825a88ceb3e",
+        "bytes": 8650752
+      },
+      "reference_created_slot3": {
+        "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-create-slot3-01/profile/PCSX2/memcards/palace-private.ps2",
+        "SHA256": "e6965508f1c2101e83e3b4b45fbddddb26ff9da67d3200c26aa103cd1e222acc",
+        "bytes": 8650752
+      },
+      "native_overwritten_slot3": {
+        "path": ".work/m5-gow2-reference/2026-11-22/C117-native-overwrite-slot3-01/card.ps2",
+        "SHA256": "522ab373c18d6590aded51ada7148d0e1b61714e0d6c9e19706114abd4b8488e",
+        "bytes": 8650752
+      }
+    },
+    "actual_save_operations": [
+      {
+        "runtime": "original core",
+        "save_file_slot": 3,
+        "operation": "create empty slot through original altar/menu",
+        "before_card_SHA256": "3c2ca17a9c87475d4757d7c7e68a9007f928aa224716d23ee54b4825a88ceb3e",
+        "after_card_SHA256": "e6965508f1c2101e83e3b4b45fbddddb26ff9da67d3200c26aa103cd1e222acc",
+        "save_complete": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-create-slot3-01/frames/God of War II_frame03720.png",
+          "SHA256": "fe1462104948d3be43489b5cf4290b3af617c1ba872feee0a948c96fbb86ac31",
+          "bytes": 27770,
+          "reference": true
+        }
+      },
+      {
+        "runtime": "current native GS/Metal2x",
+        "save_file_slot": 3,
+        "operation": "select existing slot, change overwrite No to Yes, confirm through original game UI",
+        "before_card_SHA256": "e6965508f1c2101e83e3b4b45fbddddb26ff9da67d3200c26aa103cd1e222acc",
+        "after_card_SHA256": "522ab373c18d6590aded51ada7148d0e1b61714e0d6c9e19706114abd4b8488e",
+        "save_complete": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-native-overwrite-slot3-01/frames/frame_03000.ppm",
+          "SHA256": "8e521c9e58ea7f7b8caa3db47958056f8b7a1bf2b33a2e42b50ec5fb252a631f",
+          "bytes": 2752528,
+          "reference": false
+        }
+      }
+    ],
+    "accepted_fresh_loads": [
+      {
+        "tag": "C117-ref-load-palace-01",
+        "runtime": "original core",
+        "memory_card_port": 1,
+        "observed_save_file_slot": 2,
+        "observed_title": "Rhodes Palace",
+        "observed_game_time": "0:23:25",
+        "fresh_process": true,
+        "machine_snapshot_loaded": false,
+        "card_unchanged": true,
+        "source_card_SHA256": "3c2ca17a9c87475d4757d7c7e68a9007f928aa224716d23ee54b4825a88ceb3e",
+        "menu": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-load-palace-01/frames/God of War II_frame02000.png",
+          "SHA256": "24714800e131392c2256ddc82051df702937bdb207b201a393351fdf9b32c4b5",
+          "bytes": 340799,
+          "reference": true
+        },
+        "gameplay": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-load-palace-01/frames/God of War II_frame02800.png",
+          "SHA256": "20c35b35d1e9b61fae642146629df60cc732075697f91a3509dac7efd65847cc",
+          "bytes": 410888,
+          "reference": true
+        },
+        "observation": "Menu slot/title/time and gameplay scene inspected directly; not inferred from exit code"
+      },
+      {
+        "tag": "C117-native-slot3-load-01",
+        "runtime": "current native GS/Metal2x",
+        "memory_card_port": 1,
+        "observed_save_file_slot": 2,
+        "observed_title": "Rhodes Palace",
+        "observed_game_time": "0:23:25",
+        "fresh_process": true,
+        "machine_snapshot_loaded": false,
+        "card_unchanged": true,
+        "source_card_SHA256": "e6965508f1c2101e83e3b4b45fbddddb26ff9da67d3200c26aa103cd1e222acc",
+        "menu": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-native-slot3-load-01/frames/frame_01050.ppm",
+          "SHA256": "f52ae69d13c64e0711a812d4aeb62bab18907cb850878db65d97815433f7f8b4",
+          "bytes": 2752528,
+          "reference": false
+        },
+        "gameplay": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-native-slot3-load-01/frames/frame_02100.ppm",
+          "SHA256": "227954d6895128b76d14cc10490ec7c3e69f7cc90fcab3246dc284136f61cc92",
+          "bytes": 2752528,
+          "reference": false
+        },
+        "observation": "Menu slot/title/time and gameplay scene inspected directly; not inferred from exit code"
+      },
+      {
+        "tag": "C117-native-slot2-load-01",
+        "runtime": "current native GS/Metal2x",
+        "memory_card_port": 1,
+        "observed_save_file_slot": 1,
+        "observed_title": "Rhodes Bathhouse",
+        "observed_game_time": "0:09:59",
+        "fresh_process": true,
+        "machine_snapshot_loaded": false,
+        "card_unchanged": true,
+        "source_card_SHA256": "e6965508f1c2101e83e3b4b45fbddddb26ff9da67d3200c26aa103cd1e222acc",
+        "menu": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-native-slot2-load-01/frames/frame_01050.ppm",
+          "SHA256": "34ef26e151a5b2ac628604c551b4ec29f6e0bf918b8e4a3218b6d1b954b90799",
+          "bytes": 2752528,
+          "reference": false
+        },
+        "gameplay": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-native-slot2-load-01/frames/frame_02100.ppm",
+          "SHA256": "ff2f114a1c0df936913cc89f4e88b6d592c2f38032df054ca9b90c04992b5325",
+          "bytes": 2752528,
+          "reference": false
+        },
+        "observation": "Menu slot/title/time and gameplay scene inspected directly; not inferred from exit code"
+      },
+      {
+        "tag": "C117-native-slot3-corrected-01",
+        "runtime": "current native GS/Metal2x",
+        "memory_card_port": 1,
+        "observed_save_file_slot": 3,
+        "observed_title": "Rhodes Palace",
+        "observed_game_time": "0:23:31",
+        "fresh_process": true,
+        "machine_snapshot_loaded": false,
+        "card_unchanged": true,
+        "source_card_SHA256": "e6965508f1c2101e83e3b4b45fbddddb26ff9da67d3200c26aa103cd1e222acc",
+        "menu": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-native-slot3-corrected-01/frames/frame_01050.ppm",
+          "SHA256": "0600b8eabcd6a9e3da46eef905619c8f76752b91e614b0692c67563b58a3a213",
+          "bytes": 2752528,
+          "reference": false
+        },
+        "gameplay": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-native-slot3-corrected-01/frames/frame_02100.ppm",
+          "SHA256": "256c8f402f6c2190f70dc3b758f6b247fa5a0a777939f2b7459fb7b37b92ca81",
+          "bytes": 2752528,
+          "reference": false
+        },
+        "observation": "Menu slot/title/time and gameplay scene inspected directly; not inferred from exit code"
+      },
+      {
+        "tag": "C117-ref-return-slot3-02",
+        "runtime": "original core",
+        "memory_card_port": 1,
+        "observed_save_file_slot": 3,
+        "observed_title": "Rhodes Palace",
+        "observed_game_time": "0:23:39",
+        "fresh_process": true,
+        "machine_snapshot_loaded": false,
+        "card_unchanged": true,
+        "source_card_SHA256": "522ab373c18d6590aded51ada7148d0e1b61714e0d6c9e19706114abd4b8488e",
+        "menu": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-return-slot3-02/frames/God of War II_frame02000.png",
+          "SHA256": "42c94d12c96237d08220520dd48a89c11cb44582e7840ea07053b711928dde78",
+          "bytes": 353122,
+          "reference": true
+        },
+        "gameplay": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-return-slot3-02/frames/God of War II_frame03600.png",
+          "SHA256": "69af1b5df38c2b6976f9f3f8e453d909c7224c44d8149db8b16496170633f306",
+          "bytes": 414774,
+          "reference": true
+        },
+        "observation": "Menu slot/title/time and gameplay scene inspected directly; not inferred from exit code"
+      },
+      {
+        "tag": "C117-ref-return-slot2-02",
+        "runtime": "original core",
+        "memory_card_port": 1,
+        "observed_save_file_slot": 2,
+        "observed_title": "Rhodes Palace",
+        "observed_game_time": "0:23:25",
+        "fresh_process": true,
+        "machine_snapshot_loaded": false,
+        "card_unchanged": true,
+        "source_card_SHA256": "522ab373c18d6590aded51ada7148d0e1b61714e0d6c9e19706114abd4b8488e",
+        "menu": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-return-slot2-02/frames/God of War II_frame02000.png",
+          "SHA256": "b6ccbbe90639c4feff7144ffdaa2312013d66d6f612917d8c5883991d5e193e8",
+          "bytes": 352806,
+          "reference": true
+        },
+        "gameplay": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-return-slot2-02/frames/God of War II_frame03600.png",
+          "SHA256": "7dd314c2a6af1ed04b1061c40489fe6d9f0b7461c0c17a9d55710d5d44e6ceb5",
+          "bytes": 409387,
+          "reference": true
+        },
+        "observation": "Menu slot/title/time and gameplay scene inspected directly; not inferred from exit code"
+      },
+      {
+        "tag": "C117-ref-return-slot1-02",
+        "runtime": "original core",
+        "memory_card_port": 1,
+        "observed_save_file_slot": 1,
+        "observed_title": "Rhodes Bathhouse",
+        "observed_game_time": "0:09:59",
+        "fresh_process": true,
+        "machine_snapshot_loaded": false,
+        "card_unchanged": true,
+        "source_card_SHA256": "522ab373c18d6590aded51ada7148d0e1b61714e0d6c9e19706114abd4b8488e",
+        "menu": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-return-slot1-02/frames/God of War II_frame02000.png",
+          "SHA256": "41489a1e03d4d03b6487f9aaa5531cd1163240b459d3e6f42960382b5bc0b692",
+          "bytes": 351339,
+          "reference": true
+        },
+        "gameplay": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-return-slot1-02/frames/God of War II_frame03600.png",
+          "SHA256": "171c257d5609b1e899f327f51590306e6cb22c0aeff7b49b8642c2da4bd83b77",
+          "bytes": 441328,
+          "reference": true
+        },
+        "observation": "Menu slot/title/time and gameplay scene inspected directly; not inferred from exit code"
+      },
+      {
+        "tag": "C117-native-final-card-load-01",
+        "runtime": "current native GS/Metal2x",
+        "memory_card_port": 1,
+        "observed_save_file_slot": 3,
+        "observed_title": "Rhodes Palace",
+        "observed_game_time": "0:23:39",
+        "fresh_process": true,
+        "machine_snapshot_loaded": false,
+        "card_unchanged": true,
+        "source_card_SHA256": "522ab373c18d6590aded51ada7148d0e1b61714e0d6c9e19706114abd4b8488e",
+        "menu": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-native-final-card-load-01/frames/frame_01050.ppm",
+          "SHA256": "94d4e9a2868b92fdcf348e8260b944b5b52e49ea5f32a61c994fb81ebdff5364",
+          "bytes": 2752528,
+          "reference": false
+        },
+        "gameplay": {
+          "path": ".work/m5-gow2-reference/2026-11-22/C117-native-final-card-load-01/frames/frame_02100.ppm",
+          "SHA256": "2d05a20f952cf0025b6bd70c3a9e2f2f365f512fa325d382331fa8287239c570",
+          "bytes": 2752528,
+          "reference": false
+        },
+        "observation": "Menu slot/title/time and gameplay scene inspected directly; not inferred from exit code"
+      }
+    ],
+    "final_native_written_card_read_by_both_runtimes": true,
+    "prior_slots_after_final_write": "Original core fresh boots load old Bathhouse slot1 and Palace slot2, retaining observed titles/game times and reaching their gameplay locations. This is functional preservation, not a byte audit of every older save-file payload.",
+    "canonical_daily_card_unchanged": true,
+    "canonical_daily_card_SHA256": "fb50f28120e8444124043ca561d0e92ca98d93677b8dc5d1a86f5f634925a453",
+    "card_bytes": 8650752
+  },
+  "execution_audit": {
+    "distinct_game_processes": 19,
+    "reference_processes": 11,
+    "native_processes": 8,
+    "accepted_fresh_loads": 8,
+    "actual_writes": 2,
+    "all_processes_reaped_and_groups_absent": true,
+    "forced_kills": 0,
+    "exit_code_used_as_gameplay_proof": false,
+    "native_saved_frame_and_halt_distinct": {
+      "readbacks": [
+        2100,
+        2101
+      ],
+      "overwrite": [
+        3300,
+        3301
+      ]
+    },
+    "reference_return_complete_window": {
+      "frames": 4000,
+      "menu_capture_frame": 2000,
+      "gameplay_capture_frame": 3600,
+      "halt_frame": 4000
+    }
+  },
+  "qualitative_progression": {
+    "reference": {
+      "path": ".work/m5-gow2-reference/2026-11-22/C117-ref-palace-exit-01/frames/God of War II_frame03360.png",
+      "SHA256": "97da32374e8913485a5663cbdc4db8656491ca3c3126d3201307c8ed6fb29a6e",
+      "bytes": 358219,
+      "reference": true
+    },
+    "native_canonical": ".work/m5-gow2-current/2026-11-22/C116-route01-altar-exit/frames/frame_02160.ppm",
+    "events_after_loaded_checkpoint": [
+      "5:ldown:140",
+      "160:lright:160"
+    ],
+    "neutral_axis": 128,
+    "result": "Both leave altar and reach same corridor with two soldiers; initial clock/state and output scale differ. No numerical state/timing or global scene-fidelity equality claimed.",
+    "native_canonical_SHA256": "4dfd81ca57b651c5964d4792e2bff602c88d140522e12c55f4e097fd5edd3edf",
+    "current_673_entry_candidate_capture_equality_evidence": "docs/evidence/vu-aot-gow2.json"
+  },
+  "clock_limits": {
+    "original_InputRecording_default_RTC": "2020-03-04 00:00:00",
+    "source_file": ".work/gs-wgpu/source/05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307/pcsx2-fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/CDVD/CDVD.cpp",
+    "source_SHA256": "68b20757d2dd220b653fdd3c9aea18f28f931f77143edf63d44d9194f132a2b5",
+    "native_and_reference_displayed_time_offset_hours": 9,
+    "native_final_slot3_displayed_timestamp": "2026-11-23 08:00:50",
+    "reference_final_slot3_displayed_timestamp": "2026-11-22 23:00:50",
+    "fields_or_clock_normalized": false,
+    "initial_slot_choice_by_date_causality": "Hypothesis only; selection was inspected and explicitly controlled."
+  },
+  "observation_corrections": {
+    "empty_save_file_slot10": "C117-native-slot1-load-01 did not load a game; preserved, excluded from accepted loads. Initial requested-versus-observed mapping is in C117-navigation-observations.json.",
+    "short_return_observation_window": "The3,000-frame reference return cases sampled Loading at2,800 and do not establish post-load gameplay. New4,000-frame cases preserve inputs/cards and show gameplay at3,200/3,600.",
+    "menu_only_probe": "C117-ref-menu-01 is boot/menu only."
+  },
+  "retention": {
+    "commercial_data": "Private ignored workspace only: cards, ISO/BIOS, generated code, snapshots and captures are not versioned.",
+    "all_original_and_qualified_card_versions_preserved": true,
+    "cleanup": "PASS; exact duplicate closed-case BIOS copies, input sidecars and whole captures moved to recoverable Trash. All cards, unique states, current profiles and critical captures retained.",
+    "permanent_deletion": false,
+    "items_moved_to_Trash": 56,
+    "logical_bytes_moved": 116625023,
+    "protected_files_revalidated": 2555,
+    "physical_space_freed_claimed": false
+  },
+  "reproduction": {
+    "native_operation": "Existing current compiled runner with original --press input, copied card, headless Metal and dummy audio; no machine snapshot loaded in accepted cold-load cases.",
+    "reference_operation": "Existing fixed original-core host with private BIOS/card, original pad movies, software renderer and frame limit; no machine snapshot loaded in accepted cold-load cases.",
+    "mid_save_checkpoints": "Reference/native snapshots only continue the observed original save dialogs; they are not supplied to any accepted fresh card-load proof.",
+    "private_reports": {
+      ".work/m5-gow2-reference/2026-11-22/C117-qualification-01/result.json": "45abac2f4a766f410ace24487e8669b7c899d9b1dcc4e46e15775ccd19f94fee",
+      ".work/m5-gow2-reference/2026-11-22/C117-navigation-observations.json": "4ca57f2533bd4317f5afd01fb3f05aa58a2ad936f2fb019c8d21c4c1e10fede5",
+      ".work/m5-gow2-reference/2026-11-22/C117-checks-01/result.json": "28f2299930d45f2dc1260e851ea7961c6ed541c1797e80a4d8de8546128c34b8",
+      ".work/m5-gow2-reference/2026-11-22/C117-independent-review-01.json": "b155ff73ec7a17b284b5a0252266840f0bddd415d94bf00bca454b0adc6e1850",
+      ".work/m5-gow2-reference/2026-11-22/C117-cleanup-02/result.json": "89cab72007627f6ee5fa95785e73e38af10b9267328f3c2650475337dcba5122",
+      ".work/m5-gow2-reference/2026-11-22/C117-cleanup-02/restoration.json": "e495c97b513640dc8118e23660323b65d34dc60f0ecd699ca776a567aeaeb44d",
+      ".work/m5-gow2-reference/2026-11-22/C117-cleanup-02/reviewed-manifest.json": "d0e176825d047af2c9c00b90ba2001a123433aafa86bde3f62c104a21f23003b"
+    },
+    "normal_check_report": ".work/m5-gow2-reference/2026-11-22/C117-checks-01/result.json"
+  },
+  "limits": [
+    "Two existing GoWII save points and three save-file slots on one private 8MiB card; no third save point or campaign completion.",
+    "Whole filesystem, interrupted writes and arbitrary games/editions are not qualified.",
+    "No native/reference RAM, physics, global render state, timing or audio byte equality claimed; original software 1x and native Metal 2x captures are qualitatively inspected without rescaling/normalization.",
+    "Original InputRecording uses its deterministic default 2020 calendar; native and reference displayed timezone offsets differ. Original fields and clocks are retained.",
+    "No physical controller/audio/window transitions, sustained FPS, 4K, clean-machine or Windows/Linux retail acceptance."
+  ],
+  "normal_checks": {
+    "Rust": 65,
+    "Python": 109,
+    "format_Clippy_build_and_publication_source_validation": "PASS"
+  },
+  "independent_review": {
+    "verdict": "GO",
+    "P0_P1_P2_pending": false,
+    "reviewed_evidence_SHA256": "f8961531564b9699626903669096bb9a92210a6bed72bf4e07dd9f088b85a024",
+    "private_record": ".work/m5-gow2-reference/2026-11-22/C117-independent-review-01.json",
+    "private_record_SHA256": "b155ff73ec7a17b284b5a0252266840f0bddd415d94bf00bca454b0adc6e1850"
+  }
+}
