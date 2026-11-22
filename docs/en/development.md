@@ -220,11 +220,14 @@ and retry. Games, physical window/audio, performance and Linux/Windows
 repetition retain their own acceptance. [Executable contract](../../scripts/gs_incremental_smoke.py) ·
 [Scope](../evidence/native-incremental.json).
 
-GoW II also completes direct ISO → incremental VU → refresh on Mac. In the
-matched 2× continuation, interpreted calls fall from 283 to zero, retaining
-whole state, PCM, cycles and two sampled images against the imported runner.
-Two public CLI launches preserve the cache without recompiling.
-[Edition and interval scope](../evidence/gow2-native-iso-lifecycle.json).
+Both GoWs complete direct ISO → incremental VU → refresh on Mac.
+GoW II reduces interpreted VU calls from 283 to zero in its qualified segment;
+GoW I checks two input sequences, extends coverage again through the same
+command and reaches zero in both. Whole state, PCM, cycles and sampled images
+retain their control results; CLI launches preserve the cache. These are
+finite 2× continuations, with separate AV/FPS and campaign acceptance.
+[GoW I](../evidence/gow1-native-iso-lifecycle.json) ·
+[GoW II](../evidence/gow2-native-iso-lifecycle.json).
 
 ## EE numerical and AOT consistency
 

@@ -50,12 +50,20 @@ direct mode or Linux. [Scope](../evidence/native-iso-build.json).
 
 GoW II/SCUS_974.81 also passed the direct flow on Mac: 12,000-frame discovery
 to the initial Rhodes combat, AOT/registration/verification, incremental VU
-and refresh. In a 25-frame 2× continuation from the same checkpoint, whole
+and refresh. Between snapshots3005 and3030 at 2×, whole
 state, PCM, cycles and two sampled images match the imported runner;
 interpreted VU calls fall from 283 to zero. The input control changes state,
 images and PCM. Two public CLI launches retain the cache. Listening,
 window/FPS, campaigns and other targets retain separate acceptance.
 [Edition, execution and limits](../evidence/gow2-native-iso-lifecycle.json).
+
+GoW I/SCUS_973.99 also completes the direct cycle on Mac, with 12,000-frame
+discovery through ship combat. Two input sequences at 2× retain whole state,
+PCM, cycles and two images against the C76 candidate. Actual recordings extend
+VU AOT; both unchanged input and control reach zero interpreted calls while
+retaining results after refresh and cached launch. These are comparisons
+between snapshots; campaigns, listening, windows and FPS retain separate acceptance.
+[Edition, execution and limits](../evidence/gow1-native-iso-lifecycle.json).
 
 The public Windows x86_64/D3D12 flow also passed with an own ISO and
 WARP adapter: both mixers, Win32/dummy audio, states and SIO2 persistence.

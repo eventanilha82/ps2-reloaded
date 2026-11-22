@@ -29,10 +29,9 @@
     "ordinary_build_required": false
   },
   "matched_interval": {
-    "seed_frame": 3006,
+    "seed_frame": 3005,
     "stop_frame": 3031,
     "saved_final_frame": 3030,
-    "frames": 25,
     "internal_scale": 2,
     "snapshot_machine_version": 17,
     "GS_version": 5,
@@ -116,7 +115,26 @@
           283
         ]
       }
-    }
+    },
+    "seed_producer_stop_frame": 3006,
+    "saved_snapshot_frame_delta": 25,
+    "frame_semantics": "Seed/final frames are serialized snapshot counters; producer/runner stop frames are exit counters. Saved snapshot delta25 is not a measured count of executed frames.",
+    "frame_observations": [
+      {
+        "private_file": ".work/m7-native-retail/2026-11-22/C105-GoWII-matched-replay-01/legacy.stderr",
+        "SHA256": "4535dd05548efc7b427de1bd4eb77704b98e691bfe23d50c02e690830656edb9",
+        "loaded_snapshot_frame": 3005,
+        "saved_final_frame": 3030,
+        "stop_frame": 3031
+      },
+      {
+        "private_file": ".work/m7-native-retail/2026-11-22/C105-GoWII-matched-replay-01/direct.stderr",
+        "SHA256": "bc3a16a939579531df5d1f79efd0406353d94ce71dcf27bbd3e989034f7d9235",
+        "loaded_snapshot_frame": 3005,
+        "saved_final_frame": 3030,
+        "stop_frame": 3031
+      }
+    ]
   },
   "incremental": {
     "recorded_VU_inputs": 18,

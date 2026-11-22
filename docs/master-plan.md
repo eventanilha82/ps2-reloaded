@@ -405,9 +405,11 @@ esticar a saída não atende ao critério.
   x86_64/Lavapipe: descoberta EE/VU, origem direta v2, publicação, execução,
   efeito VU37/controle0, FIFO e retomada integral. Linux acrescenta 172 checks
   GS e X11 virtual normal/com aquecimento. Importação legada dos GoWs conserva
-  replays 2×. GoW II no Mac acrescenta ciclo direto/incremental e comparação
-  estrita de trecho com o runner importado. GoW I pelo modo direto, cobertura
-  ampliada e jogos Linux continuam abertos. [Fluxo próprio](evidence/native-iso-build.json) ·
+  replays 2×. Os dois GoWs no Mac acrescentam ciclos diretos/incrementais,
+  refresh e cache, com comparações estritas de trechos contra AOT importado;
+  GoW I inclui duas sequências de input. Cobertura ampliada e jogos Linux
+  continuam abertos. [Fluxo próprio](evidence/native-iso-build.json) ·
+  [GoW I/escopo](evidence/gow1-native-iso-lifecycle.json) ·
   [GoW II/escopo](evidence/gow2-native-iso-lifecycle.json).
 
 - [x] Compartilhar o driver nativo CMake Metal/Vulkan, com AOT gerado ou

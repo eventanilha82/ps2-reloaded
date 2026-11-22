@@ -50,12 +50,20 @@ pelo novo modo direto ou no Linux. [Escopo](evidence/native-iso-build.json).
 
 GoW II/SCUS_974.81 também passou pelo fluxo direto no Mac: descoberta de
 12.000 frames até o combate inicial de Rhodes, AOT/registro/verificação,
-VU incremental e refresh. Numa continuação de 25 frames em 2× a partir do
-mesmo checkpoint, estado inteiro, PCM, ciclos e duas imagens amostradas
+VU incremental e refresh. Entre os snapshots 3005 e 3030, em 2×, estado
+inteiro, PCM, ciclos e duas imagens amostradas
 coincidem com o runner importado; VU interpretada cai de 283 para zero.
 O controle por comando altera estado, imagens e PCM. Duas aberturas pela CLI
 conservam o cache. Escuta, janela/FPS, campanhas e demais alvos mantêm aceite
 separado. [Edição, execução e limites](evidence/gow2-native-iso-lifecycle.json).
+
+GoW I/SCUS_973.99 também completa o ciclo direto no Mac, com descoberta de
+12.000 frames até o combate no navio. Duas sequências de input em 2× conservam
+estado inteiro, PCM, ciclos e duas imagens contra o candidato C76. Capturas
+reais ampliam VU AOT; a sequência principal e o controle chegam a zero chamadas
+interpretadas, com resultados preservados após refresh e abertura pelo cache.
+São comparações entre snapshots; campanha, escuta, janela e FPS mantêm aceite
+próprio. [Edição, execução e limites](evidence/gow1-native-iso-lifecycle.json).
 
 O fluxo público Windows x86_64/D3D12 também passou com ISO própria e
 adaptador WARP: ambos os mixers, Win32/áudio dummy, estados e persistência

@@ -220,11 +220,14 @@ retry. Jogos, áudio/janela físicos, desempenho e repetição Linux/Windows tê
 aceite próprio. [Contrato executável](../scripts/gs_incremental_smoke.py) ·
 [Escopo](evidence/native-incremental.json).
 
-GoW II também percorre o ciclo ISO direto → VU incremental → refresh no Mac.
-Na continuação comparada em 2×, as chamadas interpretadas caem de 283 a zero,
-com estado inteiro, PCM, ciclos e duas imagens amostradas iguais ao runner
-importado. Duas aberturas pela CLI preservam o cache sem recompilar.
-[Escopo por edição e trecho](evidence/gow2-native-iso-lifecycle.json).
+Os dois GoWs percorrem ISO direto → VU incremental → refresh no Mac.
+GoW II reduz chamadas VU interpretadas de 283 a zero no trecho qualificado;
+GoW I confere duas sequências de input, amplia novamente a cobertura pelo
+mesmo comando e chega a zero em ambas. Estado inteiro, PCM, ciclos e imagens
+amostradas permanecem iguais aos controles; aberturas pela CLI conservam o
+cache. São continuações finitas em 2×, com aceite AV/FPS e campanhas separado.
+[GoW I](evidence/gow1-native-iso-lifecycle.json) ·
+[GoW II](evidence/gow2-native-iso-lifecycle.json).
 
 ## Coerência numérica EE e AOT
 
