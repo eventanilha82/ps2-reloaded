@@ -156,7 +156,8 @@ def main():
     (invocation / 'xdg').chmod(0o700)
     if not args.consumer_project and list((project / 'games').glob('*.toml')):
         raise RuntimeError('Generic ISO proof requires a study with no title manifests; use a fresh --work')
-    iso = make_iso(invocation / 'Own.ISO', elf=fixture())
+    iso = make_iso(invocation / 'Own.ISO', elf=fixture(),
+                   cnf=b'  boot2 = CDROM0:/smok_000.00;1\r\nVER = 1.00\r\nVMODE = NTSC\r\n')
     iso_hash = sha(iso)
     iso.chmod(0o444)
     env = {k: v for k, v in os.environ.items() if not k.startswith(('PS2_', 'SDL_', 'DYLD_', 'LD_', 'VK_', 'MESA_'))}

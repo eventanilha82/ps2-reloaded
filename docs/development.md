@@ -598,6 +598,15 @@ conhecidos são preservados; perfis automáticos não gravam novos manifests no 
 O ID é uma chave de persistência: metadados adicionados depois devem conservar
 o ID atribuído na primeira construção.
 
+A entrada atual é uma ISO9660 de setores de 2048 bytes com `SYSTEM.CNF` e
+ELF32 MIPS little-endian na raiz. A inspeção aceita variações de caixa,
+espaços e barras em `BOOT2`; o build usa o nome validado, sem reinterpretá-lo
+por `sed`. A seleção é transmitida pelos adaptadores normal e GS nativo;
+fontes e arquivos da ISO permanecem intactos. [Regressão](evidence/generic-boot-binding.json).
+Boot em subdiretório, outros formatos de imagem e a cobertura de loaders,
+ELFs secundários ou código carregado durante o jogo exigem evolução e testes
+próprios. A identificação genérica não demonstra que esses caminhos funcionam.
+
 `build` aceita esse perfil diretamente. Para o GS nativo:
 
 ```sh

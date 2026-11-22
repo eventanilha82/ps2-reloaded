@@ -203,8 +203,8 @@ try {
         '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_cli.py', '-v') -Seconds 180
 } finally { [Environment]::SetEnvironmentVariable('PS2_RELOADED_TEST_CLI', $priorCli, 'Process') }
 $cliTestOutput = [IO.File]::ReadAllText((Join-Path $work 'CLI-synthetic-inputs.stderr'), $utf8)
-if ($cliTestOutput -notmatch '(?m)^Ran 9 tests in .+s\r?$' -or $cliTestOutput -notmatch '(?m)^OK\r?$') {
-    throw 'Missing completion of all nine shared synthetic CLI tests without skips.'
+if ($cliTestOutput -notmatch '(?m)^Ran 10 tests in .+s\r?$' -or $cliTestOutput -notmatch '(?m)^OK\r?$') {
+    throw 'Missing completion of all ten shared synthetic CLI tests without skips.'
 }
 # Verify the actual installed Bash against inherited file handles before the
 # larger native dependency build. Keep the former append-only mode observable.
@@ -453,7 +453,7 @@ $cliReport = [ordered]@{
     Cargo_lock_SHA256 = (Get-FileHash -LiteralPath (Join-Path $repo 'Cargo.lock') -Algorithm SHA256).Hash.ToLowerInvariant()
     ISO_reader_revision = $readerRevision
     ISO_reader_SHA256 = (Get-FileHash -LiteralPath (Join-Path $repo 'third_party/ps2-web-recomp/scripts/disc.py') -Algorithm SHA256).Hash.ToLowerInvariant()
-    shared_CLI_snapshot_cases = 10; shared_synthetic_CLI_test_cases = 9; profile = 'release'
+    shared_CLI_snapshot_cases = 10; shared_synthetic_CLI_test_cases = 10; profile = 'release'
     shared_CLI_snapshots_passed = $true; shared_synthetic_CLI_tests_passed = $true
     shared_native_tool_inspection_cases = 11; shared_native_tool_inspection_tests_passed = $true
     full_Rust_unit_suite_qualified = $false; original_GS_or_guest_CPU_started = $false

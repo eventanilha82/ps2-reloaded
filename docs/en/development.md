@@ -595,6 +595,15 @@ preserved; automatic profiles do not write new manifests into Git.
 The ID is a persistence key: metadata added later must retain the ID assigned
 on the first build.
 
+Current input is an ISO9660 image with 2048-byte sectors, `SYSTEM.CNF` and a
+root little-endian MIPS ELF32. Inspection accepts case, whitespace and slash
+variations in `BOOT2`; the build uses the validated name without reinterpreting
+it through `sed`. Both ordinary and native GS adapters pass that selection;
+ISO sources/files remain intact. [Regression](../evidence/generic-boot-binding.json).
+Subdirectory boot, other image formats and coverage of loaders, secondary ELFs
+or code loaded during gameplay require their own development and tests.
+Generic identification does not establish that these paths work.
+
 `build` accepts that profile directly. For the native GS:
 
 ```sh

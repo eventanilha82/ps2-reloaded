@@ -2,6 +2,11 @@
 
 [Português (Brasil)](../compatibility.md) · **English**
 
+The platform targets PS2 games in general. Titles in this matrix are
+validation cases and do not restrict which games enter the build. GoW I/II
+remain regression references; each new engine extends shared-runtime coverage.
+[Supported input and limits](development.md#generic-identification-and-builds).
+
 Validated target: macOS ARM64 / Apple M4. Both titles use PS2 Web Recomp →
 wgpu → Metal, default internal 1×. Serial/hash identification establishes
 input identity, not complete compatibility.
@@ -316,6 +321,9 @@ without prior AOT, build through the CLI and reach gameplay. Check image,
 audio/AV sync, controls and behavior, save/load through the menu and relaunch
 from cache with the same card. This is the complete contract applied to each
 game; the table's scenarios add mechanism-specific coverage.
+Compare movement, collisions, camera, AI and animation alongside image and
+sound. Record original cadence, FPS and execution speed separately: PAL or
+30 FPS game logic does not receive a universal 60 FPS target.
 
 Fix differences in the shared component and repeat prior-game regression.
 Unexpected results require an independent reference before changing the

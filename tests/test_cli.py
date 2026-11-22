@@ -121,6 +121,24 @@ class CliTests(unittest.TestCase):
         self.assertFalse(state.exists())
         self.assertEqual(hashlib.sha256(iso.read_bytes()).hexdigest(), digest)
 
+    def test_boot_configuration_variants_keep_the_same_generic_identity(self):
+        configurations = [
+            b"BOOT2 = cdrom0:\\SMOK_000.00;1\r\n",
+            b"  boot2 = CDROM0:/smok_000.00;1\r\n",
+            b"\tBoOt2\t=\tcdrom:\\SMOK_000.00\n",
+        ]
+        identities = []
+        for index, cnf in enumerate(configurations):
+            iso = make_iso(self.work / f"boot-{index}.iso", cnf=cnf)
+            before = hashlib.sha256(iso.read_bytes()).hexdigest()
+            result = self.run_cli("inspect", iso)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            inspected = json.loads(result.stdout)
+            self.assertEqual(inspected["disc"]["boot_id"], "SMOK_000.00")
+            identities.append((inspected["game_id"], inspected["disc"]["elf_sha256"]))
+            self.assertEqual(hashlib.sha256(iso.read_bytes()).hexdigest(), before)
+        self.assertEqual(identities, [identities[0]] * len(configurations))
+
     def test_gow1_is_recognized_without_claiming_compatibility(self):
         iso = make_iso(self.work / "gow1-fixture.iso", boot="SCUS_973.99")
         digest = hashlib.sha256(iso.read_bytes()).hexdigest()

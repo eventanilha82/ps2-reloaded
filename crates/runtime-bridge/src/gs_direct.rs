@@ -349,6 +349,7 @@ fn build_locked(
             &rounds.to_string(),
         ])
         .current_dir(&stage)
+        .env("PS2_RELOADED_BOOT_ELF", &inspected.disc.boot_id)
         .env("PS2_GS", "off")
         .env("PS2_SCALE", "1")
         .env(

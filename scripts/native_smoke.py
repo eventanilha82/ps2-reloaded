@@ -46,7 +46,8 @@ def main():
     end = manifest.index("\n", begin)
     manifest = manifest[:begin] + 'boot_ids = ["SMOK_000.00"]' + manifest[end:]
     (project / "games/smoke.toml").write_text(manifest)
-    iso = fixture.make_iso(work / "Jogos d'Ação" / "Fixture.ISO")
+    iso = fixture.make_iso(work / "Jogos d'Ação" / "Fixture.ISO",
+                           cnf=b"boot2 = CDROM0:/smok_000.00;1\r\nVER = 1.00\r\nVMODE = NTSC\r\n")
     before = hashlib.sha256(iso.read_bytes()).hexdigest()
     cli = [str(args.cli.resolve()), "--project", str(project)]
     environment = dict(os.environ, PS2_PEEK="102000,40")

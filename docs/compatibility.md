@@ -2,6 +2,11 @@
 
 **Português (Brasil)** · [English](en/compatibility.md)
 
+A plataforma visa jogos de PS2 em geral. Os títulos desta matriz são casos
+de validação, sem limitar quais jogos entram no build. GoW I/II continuam
+como regressão; cada novo motor amplia a cobertura do runtime compartilhado.
+[Entrada suportada e limites](development.md#identificação-e-build-genéricos).
+
 Alvo validado: macOS ARM64 / Apple M4. Ambos os títulos usam PS2 Web Recomp
 → wgpu → Metal e escala interna padrão 1×. Reconhecimento de serial e hash
 identificam a entrada; não certificam compatibilidade completa.
@@ -317,6 +322,9 @@ sem AOT prévio, construir pela CLI e alcançar gameplay. Conferir imagem,
 áudio/AV sync, comandos e comportamento, salvar/carregar pelo menu e reabrir
 pelo cache com o mesmo card. Esse é o contrato completo aplicado a cada
 jogo; os cenários da tabela acrescentam cobertura específica de mecanismos.
+Comparar movimento, colisões, câmera, IA e animação, além de imagem e som.
+Registrar cadência original, FPS e velocidade de execução separadamente:
+um jogo PAL ou com lógica de 30 FPS não recebe uma meta universal de 60 FPS.
 
 Corrigir divergências no componente comum e repetir a regressão dos jogos
 anteriores. Um resultado inesperado exige referência independente antes de

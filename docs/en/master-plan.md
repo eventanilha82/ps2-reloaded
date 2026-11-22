@@ -96,6 +96,8 @@ third retail game retains its gate below. [Scope](../evidence/generic-iso-profil
 
 - [x] Prepare generic identification/configuration, with builds and saves
   separated by identity, preserving existing GoW paths.
+  Both adapters also pass the validated ELF selection to extraction, with
+  own `BOOT2` variation regression. [Scope](../evidence/generic-boot-binding.json).
 - [ ] Select and record a third game/edition before running the test. The
   owner will provide the additional ISO; the gate stays pending meanwhile.
   A failure leaves that title and criterion open.

@@ -97,6 +97,8 @@ o terceiro jogo real mantém seu gate abaixo. [Escopo](evidence/generic-iso-prof
 
 - [x] Preparar identificação/configuração genéricas, com builds e saves
   separados por identidade, preservando os caminhos existentes dos GoWs.
+  A escolha do ELF validado também segue para a extração nos dois adaptadores,
+  com regressão própria de variações `BOOT2`. [Escopo](evidence/generic-boot-binding.json).
 - [ ] Selecionar e registrar um terceiro jogo/edição antes de executar o
   teste. A ISO adicional será fornecida pelo proprietário; o gate fica
   pendente enquanto isso. Uma falha mantém o título e o critério abertos.

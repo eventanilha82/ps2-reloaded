@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "scope": "Generic inspected root BOOT2 selection through ordinary and direct native builds on macOS ARM64. Own synthetic programs; no retail, physical AV/FPS or other-host acceptance.",
+  "implementation": {
+    "inputs": {
+      "crates/runtime-bridge/src/lib.rs": "92994ebe286577b0437265b134a099bba611f490348a5196c7feda969ca10b32",
+      "crates/runtime-bridge/src/gs_direct.rs": "283d0c0831453a0c0b54cb8c6f2a0ad685544e858345fe1d5a73f6a7ceeb38d7",
+      "tests/synthetic.py": "4820c27a935366135eb208a3ffb81ecc731d4e9ba694f31731cef8028047d87e",
+      "tests/test_cli.py": "8a07b49e1a36a9087e05d539819bbb61a1abd0d6ab992ad325deef33f74b25bd",
+      "scripts/native_smoke.py": "beb4a5f8a5d6271a896ce369c36256af2a0f0a50ff97bc5e8df69d9bb01d1998",
+      "scripts/gs_iso_smoke.py": "f4082865b9c6ea356d00721cab6e72422083d45d7e15683a0259fb9151ed7e1d",
+      "scripts/windows_probe.ps1": "630c8bdceb513d83eb2d4ee7079a09e7d77f85e72b129506cb369ef9a34aad74"
+    },
+    "selection": "Pass the root ELF name validated by ISO inspection to staged port.sh using PS2_RELOADED_BOOT_ELF; both Rust commands override the inherited value.",
+    "stage": "Guarded substitution after the audited Windows adaptation; staged script inventoried; original source checkout unchanged.",
+    "runtime_game_or_timing_changes": false,
+    "profile_identity_changes": false
+  },
+  "validation": {
+    "host_os": "macos",
+    "host_arch": "aarch64",
+    "native_backend": "metal",
+    "native_SPU2": "pcsx2",
+    "before": {
+      "inspection_passed": true,
+      "build_exit": 1,
+      "stop": "SYSTEM.CNF names no BOOT2 program",
+      "guest_started": false,
+      "CLI_SHA256": "8769176697abd5937f1f66629fec825938310905167ec74fb4efb956568a4a58",
+      "ISO_SHA256": "c0aa92cf2d726dacd2d4a187f43cd280d158a04a806e6fa0480296a8e2b222c7",
+      "ELF_SHA256": "274b17b28795b40c366611dc630ceb949f12e8ebd375a3c7591e1d5798cde8c4"
+    },
+    "after": {
+      "CLI_SHA256": "4cd84a6db3f408fa5fea4c3cbd8b972691422d25b1f5c4633edd81bf78db2335",
+      "ordinary_same_ISO_inspect_build_verify_run_passed": true,
+      "ordinary_stop": "Exit",
+      "ordinary_ELF_SHA256": "274b17b28795b40c366611dc630ceb949f12e8ebd375a3c7591e1d5798cde8c4",
+      "native_ISO_SHA256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+      "native_ELF_SHA256": "ce15b59d55cc0a507227ad03e454ad2747a0efd2781c2e0b3feb706e28d09443",
+      "native_game_id": "ps2-smok-000-00-ce15b59d55cc0a50",
+      "native_origin_format": 2,
+      "native_runs": [
+        {
+          "scale": 1,
+          "frames": 8,
+          "cycles": 40402403,
+          "halt": "frame limit reached",
+          "literal_FIFO_pixels": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "indirect_EE_effect": 20903,
+          "VU_effect": 37,
+          "VU_interpreted_calls": 0
+        },
+        {
+          "scale": 2,
+          "frames": 8,
+          "cycles": 40402403,
+          "halt": "frame limit reached",
+          "literal_FIFO_pixels": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "indirect_EE_effect": 20903,
+          "VU_effect": 37,
+          "VU_interpreted_calls": 0
+        }
+      ],
+      "original_ISOs_unchanged": true,
+      "matching_title_manifest_required": false,
+      "native_build_and_1x_repeated": false,
+      "native_wrapper_format": 1,
+      "cached_native_files_preserved_during_2x_SHA256_and_mtime": 5
+    },
+    "observer_correction": "The first post-build observer expected Frame limit instead of frame limit reached. Actual native build and 1x run exited0; their logs/process ledgers were qualified without repeating them. A separate 2x cached run passed.",
+    "smoke_coverage": "Ordinary/native shared smokes now use noncanonical case/slash BOOT2. CLI identity tests cover three forms; Windows guard/report expects all10 shared CLI cases."
+  },
+  "limits": [
+    "Current inspection requires cooked ISO9660 with 2048-byte sectors and a root little-endian MIPS ELF32; subdirectory boot and other image formats remain unsupported.",
+    "This change aligns inspection and extraction. Secondary executables, packed loaders, overlays and discovered code still require per-title observed coverage.",
+    "No third retail ISO is available. GoW regression evidence does not certify every PS2 title, campaigns, independent physics/timing or all hardware devices.",
+    "No physical audio/window, sustained FPS, native Windows or native Linux execution was qualified by this batch."
+  ]
+}

@@ -51,9 +51,10 @@ def directory_record(name, sector, size, flags=0):
     return record
 
 
-def make_iso(destination: Path, boot="SMOK_000.00", *, elf=None):
+def make_iso(destination: Path, boot="SMOK_000.00", *, elf=None, cnf=None):
     elf = make_elf() if elf is None else elf
-    cnf = f"BOOT2 = cdrom0:\\{boot};1\r\nVER = 1.00\r\nVMODE = NTSC\r\n".encode()
+    if cnf is None:
+        cnf = f"BOOT2 = cdrom0:\\{boot};1\r\nVER = 1.00\r\nVMODE = NTSC\r\n".encode()
     sectors = max(32, 22 + (len(elf) + 2047) // 2048)
     iso = bytearray(sectors * 2048)
     pvd = memoryview(iso)[16 * 2048:17 * 2048]

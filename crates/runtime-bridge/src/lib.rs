@@ -328,6 +328,23 @@ fn native_port_script_for(original: &str, windows: bool) -> Result<String> {
     }
 }
 
+// Use the same root executable that ISO inspection validated. Parsing BOOT2
+// a second time in sed made accepted case/separator variants fail at build time.
+fn inspected_boot_script(script: &str) -> Result<String> {
+    let before = r#"boot=$(sed -n 's/^BOOT2 *= *//p' "$game/disc/SYSTEM.CNF" | tr -d '\r')
+program=${boot#*\\}
+program=${program%;*}"#;
+    ensure!(
+        script.matches(before).count() == 1,
+        "Boot extraction command changed; re-audit upstream"
+    );
+    Ok(script.replace(
+        before,
+        r#"program="${PS2_RELOADED_BOOT_ELF:?Missing inspected boot executable}"
+boot="cdrom0:\\$program;1""#,
+    ))
+}
+
 pub(crate) fn prepare_stage_for(
     ctx: &ContextPaths,
     stage: &Path,
@@ -396,7 +413,10 @@ pub(crate) fn prepare_stage_for(
                 StageGraphics::Compute => portable_port_script(&original)?,
                 StageGraphics::Native => native_port_script(&original)?,
             };
-            fsx::write_atomic(&stage.join("scripts/port.sh"), text)?;
+            fsx::write_atomic(
+                &stage.join("scripts/port.sh"),
+                inspected_boot_script(&text)?,
+            )?;
         } else if entry.file_type()?.is_file() {
             link_directory(
                 &entry.path(),
@@ -617,6 +637,7 @@ pub fn build(
             &rounds.to_string(),
         ])
         .current_dir(&stage)
+        .env("PS2_RELOADED_BOOT_ELF", &inspected.disc.boot_id)
         .env("PATH", tool_path(ctx)?)
         .env("CXX", "clang++")
         .env("CMAKE_PREFIX_PATH", ctx.project.join(".tools/native"));
@@ -1517,6 +1538,13 @@ mod tests {
         let patched = portable_port_script(&original).unwrap();
         assert!(!patched.contains("${source_path,,}"));
         assert!(portable_port_script(&patched).is_err());
+        // Bind after the Windows adaptation, whose audited preimage stays intact.
+        for text in [patched, native_port_script_for(&original, true).unwrap()] {
+            let bound = inspected_boot_script(&text).unwrap();
+            assert!(bound.contains("PS2_RELOADED_BOOT_ELF:?"));
+            assert!(!bound.contains("program=${boot#"));
+            assert!(inspected_boot_script(&bound).is_err());
+        }
         // On Apple's Bash 3.2 the upstream expression fails, while the
         // adapter handles spaces, apostrophes and accented characters.
         let output = Command::new("/bin/bash").args(["-c", "set -eo pipefail; source_path=\"/tmp/Jogos d'Ação.ISO\"; case \"$(printf '%s' \"$source_path\" | tr '[:upper:]' '[:lower:]')\" in *.iso) printf ok;; esac"]).output().unwrap();

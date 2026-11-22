@@ -12,8 +12,10 @@ O produto tem um único fluxo para qualquer título: **ISO → identificação �
 descoberta EE/VU → build nativo → execução → save/load → abertura pelo cache**.
 Cada jogo gera seu próprio AOT sobre o runtime compartilhado. GoW I/II são
 os primeiros jogos de referência; títulos novos entram sem cadastro manual.
-A compatibilidade observada é registrada por jogo, edição e plataforma.
-Um terceiro motor exercitará esse fluxo completo antes do fechamento M7.
+A meta é receber jogos de PS2 em geral pelo mesmo produto, sem um port
+dedicado por título. A compatibilidade observada é registrada por jogo,
+edição e plataforma. Um terceiro motor exercitará esse fluxo completo antes
+do fechamento M7.
 [Bancada proposta](docs/compatibility.md#bancada-de-generalização).
 
 Física, colisões, IA e animações continuam sendo calculadas pela lógica

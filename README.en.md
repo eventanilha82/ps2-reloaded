@@ -12,8 +12,9 @@ The product has one flow for any title: **ISO → identification → EE/VU
 discovery → native build → execution → save/load → cached launch**.
 Each game generates its own AOT on the shared runtime. GoW I/II are the first
 reference games; new titles enter without manual registration. Observed
-compatibility is recorded per game, edition and platform. A third engine will
-exercise this complete flow before M7 closes.
+compatibility is recorded per game, edition and platform. The goal is to handle
+PS2 games in general through the same product, without a dedicated port per
+title. A third engine will exercise this complete flow before M7 closes.
 [Proposed test set](docs/en/compatibility.md#generalization-test-set).
 
 Physics, collisions, AI and animation continue to run through the recompiled
