@@ -715,7 +715,11 @@ located in the installed Git for Windows tree; CMake/Ninja/Python come from the
 verified x64 MSVC environment. The build uses verified static GS and SDL
 libraries. Sources are private copies, with patch composition checked before
 writes. Mac/Linux retain their staging; public Windows registration stays
-closed until the complete CLI flow is proved.
+closed until the complete CLI flow is proved. The Windows build uses
+`<full SHA-256 stage>/b`, without repeating the game ID in object paths.
+CMake's 240-character budget leaves room for hashed names and keeps library
+archiving within the native tools' limit; guest names, EE/VU sources and
+persistent files are unchanged.
 
 Windows adaptations handle `.exe/.lib`, native paths, Python CRLF metadata
 consumed by Bash, process telemetry and HWND. The ISO retains its Windows path for the native Python and runner calls. A process manifest selects UTF-8;

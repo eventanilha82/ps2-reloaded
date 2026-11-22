@@ -2,7 +2,7 @@
 [[files]]
 path = "port.sh"
 before_sha256 = "ca8d680b62838a272c01392c5a387669d15622ed6f48c52368844c3f601c77a2"
-after_sha256 = "cd75c72579f542e4101f5933d04036184f18af6422c325da2a0f4cac0e1aa645"
+after_sha256 = "ad21d384484d3cb01c77ead3b74a84b18e7af646c1ec111563a0540aac674c7c"
 
 [[files.edits]]
 before = "set -eo pipefail"
@@ -99,3 +99,11 @@ after = "      captured=$(python_windows \"$here/windows.py\" capture \"$elf\" \
 [[files.edits]]
 before = "    added=$(python3 -I - \"$game/entries.txt\" \"$game/misses.txt\" <<'EOF'"
 after = "    added=$(python_windows - \"$game/entries.txt\" \"$game/misses.txt\" <<'EOF'"
+
+[[files.edits]]
+before = "native=\"$ROOT/build/native-$name\""
+after = "native=\"$ROOT/b\""
+
+[[files.edits]]
+before = "play=$(printf '%q %q --disc %q --window' \"build/native-$name/ps2run\" \"${elf#$ROOT/}\" \"games/$name/disc.iso\")"
+after = "play=$(printf '%q %q --disc %q --window' \"$native/ps2run.exe\" \"$elf\" \"$iso\")"

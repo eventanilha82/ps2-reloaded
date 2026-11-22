@@ -723,7 +723,11 @@ programas VU; o compilador e o runtime continuam sendo os existentes. Git Bash
 ambiente MSVC x64 conferido. A construção usa as bibliotecas GS e SDL estáticas
 verificadas. As fontes são cópias privadas, com composição de patches validada
 antes de escrever. Mac/Linux conservam seu staging; o registro público Windows
-continua fechado até a prova completa pelo fluxo CLI.
+continua fechado até a prova completa pelo fluxo CLI. O build Windows usa
+`<stage SHA-256 completo>/b`, sem repetir o ID do jogo no caminho dos objetos.
+O orçamento CMake de 240 caracteres deixa espaço para o hash de nomes e
+mantém a montagem das bibliotecas dentro do limite das ferramentas nativas;
+isso não muda nomes guest, fontes EE/VU ou arquivos persistentes.
 
 As adaptações Windows tratam `.exe/.lib`, caminhos nativos, metadados Python
 CRLF consumidos por Bash, telemetria de processo e HWND. A ISO conserva seu caminho Windows nas chamadas ao Python e ao runner nativos. Um manifesto de

@@ -149,9 +149,7 @@ fn memory_cards(
         .log
         .parent()
         .ok_or_else(|| anyhow::anyhow!("Missing native stage"))?;
-    let native = stage
-        .join("build")
-        .join(format!("native-{}", built.game_id));
+    let native = stage.join("b");
     let mut compile = Command::new("cmake.exe");
     compile.args(["--build"]).arg(&native).args([
         "--target",

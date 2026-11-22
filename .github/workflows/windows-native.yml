@@ -24,6 +24,8 @@ on:
       - native/gs_wgpu/source.json
       - native/gs_wgpu/**
       - native/sdl/**
+      - native/card_storage.hpp
+      - tests/memory_card.cpp
       - patches/**
       - third_party/pins.toml
       - crates/**

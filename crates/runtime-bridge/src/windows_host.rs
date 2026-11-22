@@ -146,7 +146,8 @@ impl Prepared {
             "PS2_RELOADED_SDL_PREFIX".into(),
             gs_windows::cmake_path(&self.sdl.prefix)?,
         );
-        values.insert("CMAKE_OBJECT_PATH_MAX".into(), "200".into());
+        // Keep room for CMake's hash below the native librarian's path limit.
+        values.insert("CMAKE_OBJECT_PATH_MAX".into(), "240".into());
         Ok(())
     }
     pub fn verify(&self, ctx: &ContextPaths, cancel: &AtomicBool) -> Result<()> {

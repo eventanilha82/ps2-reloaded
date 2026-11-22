@@ -46,6 +46,7 @@ exit /b %errorlevel%
                 throw 'Incomplete original Windows AOT host proof.'
             }
             $reports += $result
+            Write-Host ('WINDOWS_AOT_HOST_RESULT ' + ($result | ConvertTo-Json -Depth 30 -Compress))
         } catch {
             foreach ($root in @((Join-Path $Repo '.work/win-aot'), $study)) {
                 if (Test-Path -LiteralPath $root) {

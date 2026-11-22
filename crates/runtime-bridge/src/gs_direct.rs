@@ -366,7 +366,11 @@ fn build_with<T>(
         sha256(&elf)? == inspected.disc.elf_sha256,
         "Extracted boot ELF differs from the inspected input"
     );
-    let native = stage.join("build").join(format!("native-{id}"));
+    let native = if cfg!(windows) {
+        stage.join("b")
+    } else {
+        stage.join("build").join(format!("native-{id}"))
+    };
     let output = native.join(gs_runtime::runner_name());
     ensure!(
         crate::native_arch(&output)? == std::env::consts::ARCH,
