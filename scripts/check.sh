@@ -6,6 +6,7 @@ if [ $# -gt 1 ] || { [ $# -eq 1 ] && [ "$1" != --native ]; }; then
   echo 'usage: scripts/check.sh [--native]' >&2
   exit 2
 fi
+python3 scripts/repo_check.py
 scripts/cargo.sh fmt --all --check
 scripts/cargo.sh test --workspace --exclude runtime-bridge --locked
 # Process-spawning cases must not inherit another case's advisory file lock.

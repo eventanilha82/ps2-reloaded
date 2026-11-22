@@ -412,7 +412,7 @@
         "cache_files_preserved_SHA256_mtime_mode": 1155,
         "no_new_build_or_artifact": true,
         "card_preserved": true,
-        "log": "/Users/eventanilha/Projects/ps2-reloaded/.work/m5-fpu-mac/2026-11-22/C113-retail-01/state/logs/gow2-1795379679285945000.log",
+        "log": ".work/m5-fpu-mac/2026-11-22/C113-retail-01/state/logs/gow2-1795379679285945000.log",
         "log_SHA256": "b91652be499b282a34fa38dc1f6937fbe5ea39a7699be88ce59aef2e91b74403",
         "runner_SHA256": "dab8f0c4bfb4eeb1746ce7007ff58b0b1c71baf8554d5ef2024a52d98a6179d7"
       },
@@ -517,7 +517,7 @@
         "cache_files_preserved_SHA256_mtime_mode": 998,
         "no_new_build_or_artifact": true,
         "card_preserved": true,
-        "log": "/Users/eventanilha/Projects/ps2-reloaded/.work/m5-fpu-mac/2026-11-22/C113-retail-01/state/logs/gow1-1795379688886888000.log",
+        "log": ".work/m5-fpu-mac/2026-11-22/C113-retail-01/state/logs/gow1-1795379688886888000.log",
         "log_SHA256": "5670c4185015d88865a20c676502976d77cd040f7c56b756514aabb1e5cbcc32",
         "runner_SHA256": "c7c1f16d9a2a95032096f287493711276a072ba3d75c00fb61043058b158241b"
       },

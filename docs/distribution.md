@@ -31,6 +31,12 @@ A existência da CLI em um alvo não qualifica o jogo, o GS ou seu pacote.
 
 ## Contrato comum dos candidatos
 
+`scripts/check.sh` executa o mesmo validador de fontes usado pelos
+empacotadores: referências locais, identidades sintéticas, pins de CI e
+exclusão de dados privados são conferidos antes do build. Relatórios
+versionados usam caminhos relativos; logs e artefatos reais ficam privados.
+[Escopo e regressão](evidence/package-source-validation.json).
+
 `python3 scripts/package_framework.py` constrói o candidato do host atual;
 não faz cross-compilation. Cargo recebe o target explícito e o empacotador
 seleciona o executável desse mesmo diretório. O núcleo `package_common.py`

@@ -31,6 +31,12 @@ A CLI existing on a target does not qualify its game, GS or package.
 
 ## Shared candidate contract
 
+`scripts/check.sh` runs the same source validator used by package builders:
+local references, synthetic identities, CI pins and exclusion of private
+data are checked before building. Versioned reports use relative paths;
+actual logs and artifacts remain private.
+[Scope and regression](../evidence/package-source-validation.json).
+
 `python3 scripts/package_framework.py` builds a candidate for the current host;
 it does not cross-compile. Cargo receives an explicit target and the packager
 selects the executable from that same directory. `package_common.py` shares

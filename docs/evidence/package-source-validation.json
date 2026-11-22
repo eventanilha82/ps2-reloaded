@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "date": "2026-11-22",
+  "contribution": "C114",
+  "base_main": "938e47e8c886b54b6d83cec3077140c45a583b34",
+  "scope": "Use relative source/evidence references and run the existing package publication validator in the normal engineering check. No new policy, runtime change, game modification or numerical expectation change.",
+  "source_validation": {
+    "baseline_failed": true,
+    "baseline_issue": "Two absolute local log references in the C113 public evidence file prevent framework packaging.",
+    "corrected_fields": [
+      "real_games.gow2.cached_boot.log",
+      "real_games.gow1.cached_boot.log"
+    ],
+    "candidate_passes": true,
+    "actual_private_logs_verified_by_existing_SHA256": true,
+    "all_numeric_state_image_PCM_cycle_hashes_and_provenance_preserved": true
+  },
+  "normal_gate": {
+    "command": "scripts/check.sh",
+    "existing_validator": "python3 scripts/repo_check.py",
+    "same_package_validator_reused": true,
+    "checks": "Publication source names/content, local PT/EN links, synthetic fixture identities and CI pins.",
+    "normal_checks": {
+      "passed": true,
+      "Rust_tests": 65,
+      "Python_tests": 109,
+      "fmt_Clippy_build": true
+    }
+  },
+  "current_commit_CI": {
+    "source_commit": "938e47e8c886b54b6d83cec3077140c45a583b34",
+    "status": "not-started-account-billing",
+    "runs": [
+      {
+        "id": 45069012019,
+        "workflow": "ci",
+        "url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/45069012019",
+        "check_run": 137351537543
+      },
+      {
+        "id": 45069011975,
+        "workflow": "windows-native",
+        "url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/45069011975",
+        "check_run": 137351537413
+      }
+    ],
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "no_build_or_test_step_executed": true,
+    "retry_requested": false,
+    "account_settings_changed": false
+  },
+  "private_receipts_SHA256": {
+    ".work/m7-current-package/2026-11-22/C114-source-validation-01/result.json": "682a420429b9bb3443582dfae49793ba4578479f1ddcf5ff8add1e413a943ad7",
+    ".work/m7-current-package/2026-11-22/C114-checks-final-01/result.json": "a5e93e9f62382e450d1d077d63d3d32c315d24fb815935c4d1b9ea79c75cfa0e"
+  },
+  "limits": [
+    "This corrects the package source admission stage; extracted current-package retail execution is qualified separately.",
+    "Earlier Linux/Windows software/own-program proofs remain historical scopes; current native CI did not run.",
+    "Not clean-machine installation, physical audio/window/FPS, campaign, Apple trust or M5/M6/M7 closure."
+  ],
+  "goal_complete": false,
+  "independent_review": {
+    "decision": "GO",
+    "P0_P1_P2_pending": [],
+    "scope": "Two path references, preserved actual log hashes and the same existing publication validator in normal checks."
+  }
+}
