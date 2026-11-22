@@ -303,6 +303,8 @@ const char* backend_name() {
     return "metal";
 #elif defined(PS2_RELOADED_GS_VULKAN)
     return "vulkan";
+#elif defined(PS2_RELOADED_GS_D3D12)
+    return "direct3d12";
 #else
     return "wgpu";
 #endif
