@@ -292,7 +292,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada, desenhos/VRAM e estado GS inteiro enquanto a fila principal espera.
-  A validação interativa abaixo permanece aberta. [Escopo](evidence/metal-surface-lifecycle.json).
+  Retomadas curtas 2× dos GoWs, sem janela, conservam estado completo,
+  PCM, ciclos e imagens. A validação interativa abaixo permanece aberta.
+  [Mecanismo](evidence/metal-surface-lifecycle.json) · [Jogos](evidence/metal-surface-games.json).
 - [ ] Validar o aplicativo atual em 2× nos dois títulos com foco, áudio real
   e transições de janela; confirmar recuperação de minimização/fullscreen.
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,

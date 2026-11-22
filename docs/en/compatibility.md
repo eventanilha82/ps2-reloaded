@@ -46,6 +46,12 @@ acceptance before adoption. The ordinary wgpu matrix and other platforms
 retain separate acceptance gates. [Build](../evidence/gs-metal-build.json),
 [C48](../evidence/video-timing.json), [saves](../evidence/gow1-save-slots.json).
 
+Both current GS/Metal game runners were updated through the CLI, preserving
+generated code and EE/VU discovery. Paired 2× continuations with unchanged
+input and a changed control match prior runners in whole state, PCM, cycles
+and two images. Cache/cards are preserved; windows/listening/FPS and campaigns
+retain separate acceptance. [Update regression](../evidence/metal-surface-games.json).
+
 Direct `build-gs --iso` has an own-ISO proof on Mac and Linux x86_64/
 Lavapipe CI: EE/VU discovery, AOT, execution, FIFO and whole-state continuation.
 Linux includes normal/warm virtual X11 windows and dummy audio; it does not

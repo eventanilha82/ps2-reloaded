@@ -291,7 +291,9 @@ and full campaigns explicit.
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws/VRAM and whole GS state while the main queue waits. Interactive
-  acceptance below stays open. [Scope](../evidence/metal-surface-lifecycle.json).
+  acceptance below stays open. Short headless 2× GoW continuations retain
+  whole state, PCM, cycles and images.
+  [Mechanism](../evidence/metal-surface-lifecycle.json) · [Games](../evidence/metal-surface-games.json).
 - [ ] Validate the current app at 2× in both games with focus, real audio and
   window transitions; confirm recovery from minimization/fullscreen.
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic

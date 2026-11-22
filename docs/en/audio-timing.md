@@ -205,6 +205,11 @@ drawable. This proves the wait mechanism. In-game minimize/restore/fullscreen, r
 listening and the race with an acquisition already in progress retain their
 own acceptance. [Evidence and controls](../evidence/metal-surface-lifecycle.json).
 
+Both updated GoW runners retain whole state, PCM, cycles and two images in
+paired 2× continuations, including an input control. Public cached launch
+preserves AOT/cards. This is a finite regression within the same runtime;
+interactive acceptance remains open. [Game regression](../evidence/metal-surface-games.json).
+
 ## Status and limits
 
 One GoW II session with external capture recorded a short shortage; the

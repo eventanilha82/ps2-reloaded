@@ -208,6 +208,12 @@ primeiro drawable. É uma prova do mecanismo de espera. Minimizar/restaurar/full
 escuta real e a corrida com uma aquisição já iniciada mantêm aceite próprio.
 [Evidência e controles](evidence/metal-surface-lifecycle.json).
 
+Nos dois GoWs, os runners atualizados conservam estado completo, PCM,
+ciclos e duas imagens em continuações pareadas 2×, incluindo controle de
+input. A abertura pública em cache preserva AOT/cards. É uma regressão finita
+no mesmo runtime; a validação interativa permanece aberta.
+[Regressão dos jogos](evidence/metal-surface-games.json).
+
 ## Estado e limites
 
 Uma sessão GoW II com captura externa registrou uma falta curta; o trace sem

@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "scope": "Real GoW I/II native GS/Metal refresh and finite paired upgrade regression at 2x, on macOS ARM64. Whole state/PCM/images/cycles; no independent PS2 fidelity, campaign, interactive audio/window or sustained FPS acceptance.",
+  "product_source_commit": "18bc9a9c81c948942558608fce55e154da559cb9",
+  "lifecycle_mechanism": "metal-surface-lifecycle.json",
+  "CLI_profile": "release aarch64-apple-darwin",
+  "CLI_SHA256": "a748baea2c73d5072cc252abbaf46ad8bcefec36fa0e460cbffe5b1c5bb951ae",
+  "setup": {
+    "private_APFS_profile_copies": true,
+    "hardlinks_used": false,
+    "receipt_rebinding_only": [
+      "runner",
+      "elf",
+      "save_dir",
+      "build_log"
+    ],
+    "immutable_origins_preserved": true,
+    "public_migration_feature_claimed": false,
+    "original_inputs_preserved_SHA256_mtime_mode": 1378,
+    "original_game_inputs_modified": false,
+    "canonical_cards_preserved": true
+  },
+  "validation": {
+    "input_saved_snapshot_frame": 3005,
+    "output_saved_snapshot_frame": 3030,
+    "process_stop_frame": 3031,
+    "saved_snapshot_frame_delta": 25,
+    "scale": 2,
+    "machine_snapshot_format": 17,
+    "inner_GS_format": 5,
+    "runtime_processes": 8,
+    "input_control": [
+      "--press",
+      "3007:cross:100"
+    ],
+    "comparison": "Entire raw bytes and lengths, no masks or padding/clock normalization. Two images per run and full WAV/PCM compared. Four version-pairs: two inputs per game.",
+    "games": {
+      "gow2": {
+        "boot_id": "SCUS_974.81",
+        "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "before_runner_SHA256": "c09449f1f8e7fc0e7dee15cf51038376528a9a82a3780ce5aea0c342854afce8",
+        "current_runner_SHA256": "0bfb24a04e326b4008ef214eec56a8a817dec164d8db87962c35eae7666d2fed",
+        "before_origin_SHA256": "9e3a84eeed5a519ac8d858275196eb762363c4982f71523418142edee45362d0",
+        "current_origin_SHA256": "3bf0d48bfdf34f9a04095849fee0631db2e3adb7084eebbed2896ed106ae8325",
+        "origin_format": 3,
+        "generated_units": 159,
+        "recorded_VU_programs": 550,
+        "generated_code_files_byte_unchanged": true,
+        "discovery_files_byte_unchanged": true,
+        "EE_VU_tools_unchanged": true,
+        "runtime_headers_unchanged": true,
+        "compiled_Metal_source_SHA256": "60c61ca54a8dd15cb290f278a738edef74fb4cc3917d5d0af2b45ef5cb653bdd",
+        "compiled_Metal_object_in_linked_core_verified": true,
+        "local_adhoc_signature_strict_verification_passed": true,
+        "paired_outputs": {
+          "unchanged": {
+            "whole_state_bytes": 45842756,
+            "before_whole_state_SHA256": "e1d1e5366b849a3ccbe3a76228f0d009a8af8d2a583b28fd7f99ad2cbdb82a81",
+            "current_whole_state_SHA256": "e1d1e5366b849a3ccbe3a76228f0d009a8af8d2a583b28fd7f99ad2cbdb82a81",
+            "whole_state_byte_equal": true,
+            "different_common_bytes": 0,
+            "length_delta": 0,
+            "WAV_bytes": 83340,
+            "WAV_SHA256": "7c97821d85181d2d1bc6d0492b1fc057c0eb25f939f417b58343c9aa5bb3b1eb",
+            "PCM_SHA256": "3bd9faf2d71205535a813511c4637f29697a6dda4a916ea17f8f99f697a605d9",
+            "PCM_stereo_frames": 20824,
+            "whole_WAV_PCM_old_current_equal": true,
+            "process_stop_frame": 3031,
+            "cycles": 14912868966,
+            "halt": "frame limit reached",
+            "two_images": {
+              "frame_03030.ppm": {
+                "SHA256": "2efc8e32068249aa98e4b3303e1f86380bdd6e8eeb169b85968ed6f7724cba06",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "030cf3c65d9adbc1e2cbb1424f298153aa87fa5b0d54fb06b99394bfed905786",
+                "bytes": 2752528
+              }
+            },
+            "images_old_current_equal": true,
+            "VU_interpreted_calls_before": 0,
+            "VU_interpreted_calls_current": 0
+          },
+          "control": {
+            "whole_state_bytes": 45847032,
+            "before_whole_state_SHA256": "be307bbf39c88140249c1469bb1a3e58c10160dee2ccde55d5b6de1035982a72",
+            "current_whole_state_SHA256": "be307bbf39c88140249c1469bb1a3e58c10160dee2ccde55d5b6de1035982a72",
+            "whole_state_byte_equal": true,
+            "different_common_bytes": 0,
+            "length_delta": 0,
+            "WAV_bytes": 83340,
+            "WAV_SHA256": "0c5da55fa628348ae33ed743f17d93e36a11f70b51ba68f424d64c4e63c21766",
+            "PCM_SHA256": "7790b149f7daf47da96096cc80ac1696e30ca019fc25d46b7aad78a9442d2a2f",
+            "PCM_stereo_frames": 20824,
+            "whole_WAV_PCM_old_current_equal": true,
+            "process_stop_frame": 3031,
+            "cycles": 14912868966,
+            "halt": "frame limit reached",
+            "two_images": {
+              "frame_03030.ppm": {
+                "SHA256": "4521eae0d6a88691a0de6b728334f312e9ef0ee8611b0f46eb6dc7145a8d7113",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "d7ba3ef729bf40b32c9110283fd31e0c55eba16774571a2db2b91cf821d8fb5c",
+                "bytes": 2752528
+              }
+            },
+            "images_old_current_equal": true,
+            "VU_interpreted_calls_before": 0,
+            "VU_interpreted_calls_current": 0
+          }
+        },
+        "input_control_changes_state_PCM_and_images": {
+          "whole_state_changes": true,
+          "PCM_changes": true,
+          "image_samples_change": true
+        },
+        "public_cached_boot": {
+          "public_cached_run": true,
+          "frames": 120,
+          "scale": 2,
+          "cache_files_preserved_SHA256_mtime_mode": 1155,
+          "no_new_build_or_artifact": true,
+          "card_preserved": true,
+          "runner_SHA256": "0bfb24a04e326b4008ef214eec56a8a817dec164d8db87962c35eae7666d2fed"
+        }
+      },
+      "gow1": {
+        "boot_id": "SCUS_973.99",
+        "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "before_runner_SHA256": "c766aeac636de2a9880fde864f624496debbc7780b40d2c0191eb3e06a6659e3",
+        "current_runner_SHA256": "796d87bf1695f47684b913da07732b993e5f53bfda225d5a64123b3754026517",
+        "before_origin_SHA256": "4bd24bc103da8f5511f8f364323b70ce40a453ba037de39f5e361f2d99f64b91",
+        "current_origin_SHA256": "52b74a623d679de8d79c503cbfc9ba149f144caa9cbd721f64885dbeaa20a8e8",
+        "origin_format": 3,
+        "generated_units": 138,
+        "recorded_VU_programs": 435,
+        "generated_code_files_byte_unchanged": true,
+        "discovery_files_byte_unchanged": true,
+        "EE_VU_tools_unchanged": true,
+        "runtime_headers_unchanged": true,
+        "compiled_Metal_source_SHA256": "60c61ca54a8dd15cb290f278a738edef74fb4cc3917d5d0af2b45ef5cb653bdd",
+        "compiled_Metal_object_in_linked_core_verified": true,
+        "local_adhoc_signature_strict_verification_passed": true,
+        "paired_outputs": {
+          "unchanged": {
+            "whole_state_bytes": 45536764,
+            "before_whole_state_SHA256": "948b67d847a0da5f531dbb9f310ffd0df15acf723039a25b2b3db98ab7dfbf9e",
+            "current_whole_state_SHA256": "948b67d847a0da5f531dbb9f310ffd0df15acf723039a25b2b3db98ab7dfbf9e",
+            "whole_state_byte_equal": true,
+            "different_common_bytes": 0,
+            "length_delta": 0,
+            "WAV_bytes": 83340,
+            "WAV_SHA256": "078726d6ddeeb77b9543adc71137255cb82e8015fc24c5c2d1cd785ea0a99aea",
+            "PCM_SHA256": "51f09b343d06e1fbcaae63545284f30bee6fc99f929785f98e2dea8383f24662",
+            "PCM_stereo_frames": 20824,
+            "whole_WAV_PCM_old_current_equal": true,
+            "process_stop_frame": 3031,
+            "cycles": 14912868967,
+            "halt": "frame limit reached",
+            "two_images": {
+              "frame_03030.ppm": {
+                "SHA256": "a387fcaa0a73e37be958bd806f0fb27f0d8519ce8a3937b660ebefc2b1abc1dc",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "d848906504eb682240f1f140a811fba5e73edf2d6315ef06b7beb669b0a1f250",
+                "bytes": 2752528
+              }
+            },
+            "images_old_current_equal": true,
+            "VU_interpreted_calls_before": 0,
+            "VU_interpreted_calls_current": 0
+          },
+          "control": {
+            "whole_state_bytes": 45889273,
+            "before_whole_state_SHA256": "cc99712cd6518ab0f9af855f580356dae2ab3ca5fa9dbce79561a14a9dc33aa0",
+            "current_whole_state_SHA256": "cc99712cd6518ab0f9af855f580356dae2ab3ca5fa9dbce79561a14a9dc33aa0",
+            "whole_state_byte_equal": true,
+            "different_common_bytes": 0,
+            "length_delta": 0,
+            "WAV_bytes": 83340,
+            "WAV_SHA256": "7e18a22050ce98dc6418b8468ff8c05dd3ec05f2a85ece5a882300e47129ebb1",
+            "PCM_SHA256": "b7de0472253d73a5731b6c0eb1ad0a1d36fd0d82219972420d0dc745b98c0cb2",
+            "PCM_stereo_frames": 20824,
+            "whole_WAV_PCM_old_current_equal": true,
+            "process_stop_frame": 3031,
+            "cycles": 14912868961,
+            "halt": "frame limit reached",
+            "two_images": {
+              "frame_03030.ppm": {
+                "SHA256": "beb3262d0f58cd8347e631bff89329bd793231b8cd02f7cd53d732de1f69125d",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "02433094df88750dd78f1e9c577ea08fafb1d8fc782a0a2d842af9d337f00d15",
+                "bytes": 2752528
+              }
+            },
+            "images_old_current_equal": true,
+            "VU_interpreted_calls_before": 0,
+            "VU_interpreted_calls_current": 0
+          }
+        },
+        "input_control_changes_state_PCM_and_images": {
+          "whole_state_changes": true,
+          "PCM_changes": true,
+          "image_samples_change": true
+        },
+        "public_cached_boot": {
+          "public_cached_run": true,
+          "frames": 120,
+          "scale": 2,
+          "cache_files_preserved_SHA256_mtime_mode": 998,
+          "no_new_build_or_artifact": true,
+          "card_preserved": true,
+          "runner_SHA256": "796d87bf1695f47684b913da07732b993e5f53bfda225d5a64123b3754026517"
+        }
+      }
+    },
+    "public_cached_boots": 2,
+    "cached_frames_per_boot": 120,
+    "attended_launch_commands_prepared": true,
+    "attended_sessions_executed": 0,
+    "retained_observer_correction": "First GoW II refresh exited0; post-build observer initially inspected the pristine header-source tree. Actual core compile database, object payload and runner link proved the adapted Metal unit. Refresh was not repeated."
+  },
+  "limits": [
+    "This regression uses the same compatibility runtime on both sides; it is not an independent PS2 behavior/timing oracle.",
+    "Captured continuations are short and start from retained snapshots; they do not extend campaign or in-game save-point coverage.",
+    "Headless runs have dummy audio/no physical output. PCM equality does not prove perceived continuity during actual window transitions.",
+    "First drawable/presentation after restore, acquisitions already in progress, minimize/restore/fullscreen and real listening remain pending.",
+    "No sustained game FPS or 4K acceptance, replacement physical controller, third retail title, Linux/Windows game acceptance or new consumer release package is claimed."
+  ]
+}
