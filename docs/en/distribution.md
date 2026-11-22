@@ -80,8 +80,14 @@ public build prepares GS/SDL/recompilers with installed x64 MSVC and pinned
 original archives; no compiled checkout prefix is provided. Both mixers
 follow the same flow, with Win32/dummy audio and WARP. New dependency
 checkouts retain LF bytes through command-local Git options; global
-configuration and existing checkouts remain intact. The CI profile uses a
-local disk; UNC paths and clean installation retain separate acceptance.
+configuration and existing checkouts remain intact. For Windows tools,
+Rust uses native short directory aliases when provided by the volume;
+executable basenames and original files remain the same. Outputs that do
+not yet exist retain their names below the corresponding existing directory.
+This does not enable 8.3 names on the volume or remove limits in tools without
+long-path support: without aliases, a shorter installation path may be
+needed. The CI profile uses a local disk; UNC paths and clean installation
+retain separate acceptance.
 
 The Linux native-consumer gate is enabled with
 `scripts/package_smoke.py --work NEW_DIRECTORY --source-archive PCSX2_ARCHIVE`.

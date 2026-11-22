@@ -96,7 +96,63 @@ pub(crate) fn validate_dependencies(dependencies: &[Dependency]) -> Result<()> {
     }
     Ok(())
 }
+// Keep compiler basenames (notably clang-cl.exe) intact: driver mode can
+// depend on argv[0]. Only existing directory components use their native
+// short aliases. Nothing is relocated and no volume setting is changed.
+#[cfg(windows)]
+fn cmake_native_path(path: &Path) -> Result<PathBuf> {
+    use std::os::windows::ffi::{OsStrExt, OsStringExt};
+    use windows_sys::Win32::Storage::FileSystem::GetShortPathNameW;
+
+    if !path.is_absolute() {
+        return Ok(path.into());
+    }
+    let mut directory = path;
+    let mut suffix = Vec::new();
+    loop {
+        match fs::metadata(directory) {
+            Ok(meta) if meta.is_dir() => break,
+            Ok(_) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+        }
+        suffix.push(
+            directory
+                .file_name()
+                .context("CMake path has no existing directory")?,
+        );
+        directory = directory.parent().context("CMake path has no parent")?;
+    }
+    let mut input: Vec<u16> = directory.as_os_str().encode_wide().collect();
+    ensure!(!input.contains(&0), "CMake path contains NUL");
+    input.push(0);
+    // SAFETY: input is NUL terminated. A null output with zero capacity asks
+    // Windows for the required buffer length, including the terminator.
+    let capacity = unsafe { GetShortPathNameW(input.as_ptr(), std::ptr::null_mut(), 0) };
+    ensure!(
+        capacity > 0,
+        "Cannot obtain native CMake directory: {}",
+        std::io::Error::last_os_error()
+    );
+    let mut output = vec![0u16; capacity as usize];
+    // SAFETY: output has exactly the writable capacity passed to Windows.
+    let written = unsafe { GetShortPathNameW(input.as_ptr(), output.as_mut_ptr(), capacity) };
+    ensure!(
+        written > 0 && written < capacity,
+        "Cannot read native CMake directory: {}",
+        std::io::Error::last_os_error()
+    );
+    let mut result = PathBuf::from(std::ffi::OsString::from_wide(&output[..written as usize]));
+    for name in suffix.into_iter().rev() {
+        result.push(name);
+    }
+    Ok(result)
+}
 pub(crate) fn cmake_path(path: &Path) -> Result<String> {
+    #[cfg(windows)]
+    let native = cmake_native_path(path)?;
+    #[cfg(windows)]
+    let path = native.as_path();
     Ok(paths::simplify_extended_length(path)
         .to_str()
         .context("CMake path must be Unicode")?
@@ -767,4 +823,72 @@ pub(crate) fn cmake_program(build: &Build) -> Result<&str> {
         .path
         .to_str()
         .context("Invalid installed CMake path")
+}
+
+#[cfg(all(test, windows))]
+mod tests {
+    use super::*;
+    use std::os::windows::ffi::OsStrExt;
+
+    #[test]
+    fn cmake_path_preserves_native_file_and_output_identity() -> Result<()> {
+        let root = std::env::temp_dir().join(format!(
+            "ps2-reloaded CMake d'Ação {}-{}",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+        ));
+        fs::create_dir(&root)?;
+        let result = (|| -> Result<()> {
+            let source = root.join("clang-cl.exe");
+            fs::write(&source, b"Owned path fixture\0\xff")?;
+            let before = (sha256(&source)?, fs::metadata(&source)?.modified()?);
+            let alias = PathBuf::from(cmake_path(&source)?);
+            ensure!(
+                alias.canonicalize()? == source.canonicalize()?,
+                "CMake alias changed file identity"
+            );
+            ensure!(
+                alias.file_name() == source.file_name(),
+                "Compiler basename changed"
+            );
+            let future = root.join("not created/output file.lib");
+            let future_alias = PathBuf::from(cmake_path(&future)?);
+            ensure!(
+                !future.exists() && !future.parent().unwrap().exists(),
+                "Path conversion created output data"
+            );
+            fs::create_dir(future_alias.parent().unwrap())?;
+            fs::write(&future_alias, b"Owned future output")?;
+            ensure!(
+                fs::read(&future)? == b"Owned future output",
+                "Future output reached another directory"
+            );
+            ensure!(
+                before == (sha256(&source)?, fs::metadata(&source)?.modified()?),
+                "Read-only source changed"
+            );
+            ensure!(
+                cmake_path(Path::new("relative/output.lib"))? == "relative/output.lib",
+                "Relative path changed"
+            );
+            let original = paths::simplify_extended_length(&root)
+                .as_os_str()
+                .encode_wide()
+                .count();
+            let native = cmake_path(&root)?.encode_utf16().count();
+            println!(
+                "WINDOWS_CMAKE_PATH_RESULT {}",
+                serde_json::json!({
+                    "passed":true,"cases":4,"existing_file_and_mtime_preserved":true,
+                    "executable_basename_preserved":true,"absent_output_reaches_same_directory":true,
+                    "relative_path_preserved":true,"original_directory_UTF16_units":original,
+                    "native_directory_UTF16_units":native,"short_aliases_available":native < original,
+                    "files_relocated_or_volume_configuration_changed":false
+                })
+            );
+            Ok(())
+        })();
+        fs::remove_dir_all(&root)?;
+        result
+    }
 }

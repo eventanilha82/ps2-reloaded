@@ -180,6 +180,22 @@ $inspectorOutput = Invoke-ProbeStep -Name 'Native-tool-inspection-tests' -Execut
 if ($inspectorOutput -notmatch '(?m)^test result: ok[.] 11 passed; 0 failed; 0 ignored;') {
     throw 'Missing completion of the eleven shared read-only native-tool inspector cases.'
 }
+$cmakePathOutput = Invoke-ProbeStep -Name 'Native-CMake-path-identity' -Executable $tools['cargo'].path -Arguments @(
+    'test', '--release', '--locked', '-p', 'runtime-bridge',
+    'gs_windows::tests::cmake_path_preserves_native_file_and_output_identity', '--', '--exact', '--nocapture') -Seconds 180
+$cmakePathMatches = [regex]::Matches($cmakePathOutput, 'WINDOWS_CMAKE_PATH_RESULT (\{[^\r\n]+\})')
+if ($cmakePathMatches.Count -ne 1 -or $cmakePathOutput -notmatch '(?m)^test result: ok[.] 1 passed; 0 failed; 0 ignored;') {
+    throw 'Missing actual native CMake path-identity test completion.'
+}
+$cmakePathReport = $cmakePathMatches[0].Groups[1].Value | ConvertFrom-Json
+if ($cmakePathReport.passed -ne $true -or $cmakePathReport.cases -ne 4 -or
+    $cmakePathReport.existing_file_and_mtime_preserved -ne $true -or
+    $cmakePathReport.executable_basename_preserved -ne $true -or
+    $cmakePathReport.absent_output_reaches_same_directory -ne $true -or
+    $cmakePathReport.relative_path_preserved -ne $true -or
+    $cmakePathReport.files_relocated_or_volume_configuration_changed -ne $false) {
+    throw 'Native CMake path identity/preservation contract failed.'
+}
 $priorCli = [Environment]::GetEnvironmentVariable('PS2_RELOADED_TEST_CLI', 'Process')
 try {
     $env:PS2_RELOADED_TEST_CLI = $cli
@@ -438,7 +454,7 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 14; passed = $true; HEAD = $head
+    format = 15; passed = $true; HEAD = $head
     scope = 'Native Windows x86_64 CLI and EE/VU generators on own inputs and original static SDL on dummy devices; original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; public ISO build/register/run/verify and cached execution through the original AOT host on owned inputs; no commercial game or physical AV/FPS.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
@@ -446,6 +462,7 @@ $report = [ordered]@{
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
     framework_package_candidate = $packageReport
     pinned_source_materialization = $sourcePreparationReport
+    native_CMake_path_identity = $cmakePathReport
     installed_Bash_logging = $bashReport
     EE_VU_generators = $recompilerReport; SDL_host_dependency = $sdlReport; Windows_AOT_host = $hostReport; CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; GS_component = $gsComponentReport; Windows_CLI_executable_built = $true
     Windows_GS_component_builder_implemented = $true; Windows_AOT_host_core_implemented = $true
