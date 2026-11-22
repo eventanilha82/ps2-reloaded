@@ -1,0 +1,403 @@
+{
+  "format": 1,
+  "date": "2026-11-22",
+  "scope": "Finite GoWII Rhodes Palace progression and VU AOT coverage on the current EE/ACC runtime, using original game input, original memory-card menu and the existing public Rust CLI/vurecomp. No product implementation change; no independent PS2 correctness, physical AV, FPS or campaign qualification.",
+  "qualified_source_commit": "1ab8996f8fede8a94d5442dbd394eb9b503916f4",
+  "status": {
+    "build_and_integrity": "PASS",
+    "captured_context_generation": "PASS",
+    "prior_generated_function_preservation": "PASS",
+    "matched_replays_and_cold_original_menu": "PASS",
+    "normal_checks": "PASS",
+    "final_independent_review": "PASS",
+    "daily_profile_promoted": false,
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  },
+  "game": {
+    "id": "gow2",
+    "edition": "SCUS_974.81",
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "card_SHA256": "3c2ca17a9c87475d4757d7c7e68a9007f928aa224716d23ee54b4825a88ceb3e",
+    "original_load_slot": 2,
+    "original_load_title": "Rhodes Palace",
+    "new_save_point": false,
+    "new_frontier_beyond_historical_Eastern_Ramparts": false
+  },
+  "implementation": {
+    "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+    "backend": "PCSX2 GS/Metal",
+    "SPU2": "PCSX2",
+    "internal_scale": 2,
+    "window": false,
+    "audio_driver": "dummy",
+    "VU_JIT": 0,
+    "snapshot_format": 27,
+    "GS_session_format": 5,
+    "public_operation": "compile-vu gow2 ORIGINAL_CAPTURE_DIRECTORY --native-gs --source-archive ORIGINAL_SOURCE_ARCHIVE",
+    "generator_SHA256": "877e6b7fd68c85a7461249301910cd11c4d467ace2ca04aa86920edc9032cf65",
+    "runner_before_SHA256": "dab8f0c4bfb4eeb1746ce7007ff58b0b1c71baf8554d5ef2024a52d98a6179d7",
+    "runner_after_SHA256": "9a1d8efca8f5753862c4a5ea19090d21ca3146bad88350571fd7012d8d09ab49",
+    "origin_before_SHA256": "9210c18c65ed2d2d27ce1174349432bdcfbda594962930cebcbd4d9dad7b3bf8",
+    "origin_after_SHA256": "47f867cdf040e24ff393f5efe091d0172b2f0b8f6b89a28fa9f51bd946ed4e52",
+    "game_runtime_or_product_source_patched": false,
+    "EE_and_non_VU_generated_files_byte_preserved": 121,
+    "Metal_resources_and_cards_preserved": true,
+    "public_whole_16KiB_recording_collision_guard_changed": false
+  },
+  "coverage": {
+    "recorded_programs_before": 550,
+    "recorded_programs_after": 600,
+    "original_captured_inputs_added": 50,
+    "registered_AOT_entries_before": 615,
+    "registered_AOT_entries_after": 673,
+    "all_615_prior_complete_function_bodies_preserved": true,
+    "new_registered_keys": 58,
+    "generated_CPP_units_before": 159,
+    "generated_CPP_units_after": 163
+  },
+  "context_control": {
+    "independently_generated_original_contexts": 4,
+    "recorded_key_union": 50,
+    "keys_with_different_full_16KiB_memory_images": 50,
+    "whole_generated_function_union": 78,
+    "complete_function_body_differences": 0,
+    "secondary_entries_included": true,
+    "selected_original_context_contains_all_78_functions": true,
+    "input_selection": "One complete untouched route03 capture directory; no per-file merge or payload normalization.",
+    "reason": "A key covers reachable code, while generator scheduling can inspect surrounding instructions. Exact generated-function comparison checks those context dependencies for this captured set.",
+    "protocol_independent_review_report_SHA256": "80a810e067070521f892c9a244c83debf15d9387678ff74f8cd253b154cd4d57"
+  },
+  "matched_intervals": {
+    "C116-route01-altar-exit": {
+      "loaded_snapshot_frame": 1800,
+      "saved_frame": 2160,
+      "stop": [
+        "2161",
+        "10632364563",
+        "frame limit reached"
+      ],
+      "VU_interpreted_calls_before": 130643,
+      "VU_interpreted_calls_after": 0,
+      "whole_state_bytes": 45386556,
+      "whole_state_SHA256": "4cf2995d2f8abb084a842714c8d76a50d61b75547d93cf67fad76ecbd803c21a",
+      "whole_PCM_SHA256": "e4f0b3c017e4845f1388d0a5b9b815f6e406b319564a5b45e5603c3dc0b28a65",
+      "all_sampled_images": {
+        "frame_01980.ppm": {
+          "SHA256": "a52fbb0833cedda1d654f91ed8e97fde3d97bd4fe348ea6e1fd846d1ff6249d8",
+          "bytes": 2752528
+        },
+        "frame_02160.ppm": {
+          "SHA256": "4dfd81ca57b651c5964d4792e2bff602c88d140522e12c55f4e097fd5edd3edf",
+          "bytes": 2752528
+        }
+      },
+      "comparison": {
+        "whole_raw_state_equal": true,
+        "state_bytes": [
+          45386556,
+          45386556
+        ],
+        "stop_frames_cycles_reason_equal": true,
+        "whole_WAV_PCM_equal": true,
+        "all_sampled_images_equal": true,
+        "sampled_images": 2,
+        "copied_card_equal_unchanged": true,
+        "candidate_VU_interpreted_calls": [
+          "0"
+        ],
+        "originals_preserved": true
+      }
+    },
+    "C116-route02-hall-combat": {
+      "loaded_snapshot_frame": 2160,
+      "saved_frame": 2880,
+      "stop": [
+        "2881",
+        "14174850965",
+        "frame limit reached"
+      ],
+      "VU_interpreted_calls_before": 80200,
+      "VU_interpreted_calls_after": 0,
+      "whole_state_bytes": 46480791,
+      "whole_state_SHA256": "6e31d7e7d61484b5f6f82a465f0a353c893b95b6d4b1f11b204bf96dc0bd1256",
+      "whole_PCM_SHA256": "2cc47f8a9de5bbede8ad33cc046720e4b50bf6d58aa0684f3bd47f05c29ec2b5",
+      "all_sampled_images": {
+        "frame_02520.ppm": {
+          "SHA256": "94bbcf440cb77cab35dde6ea856223507518098b32afb63409858e68629ce815",
+          "bytes": 2752528
+        },
+        "frame_02880.ppm": {
+          "SHA256": "648158ecb01ad740ad9e6a9f5aa74eb47ebf12e065aada3ec54eb4aecf610d49",
+          "bytes": 2752528
+        }
+      },
+      "comparison": {
+        "whole_raw_state_equal": true,
+        "state_bytes": [
+          46480791,
+          46480791
+        ],
+        "stop_frames_cycles_reason_equal": true,
+        "whole_WAV_PCM_equal": true,
+        "all_sampled_images_equal": true,
+        "sampled_images": 2,
+        "copied_card_equal_unchanged": true,
+        "candidate_VU_interpreted_calls": [
+          "0"
+        ],
+        "originals_preserved": true
+      }
+    },
+    "C116-route03-hall-clear": {
+      "loaded_snapshot_frame": 2880,
+      "saved_frame": 3960,
+      "stop": [
+        "3961",
+        "19488580565",
+        "frame limit reached"
+      ],
+      "VU_interpreted_calls_before": 236832,
+      "VU_interpreted_calls_after": 0,
+      "whole_state_bytes": 46194889,
+      "whole_state_SHA256": "b38075a441c73fa1eb62e0e53dd3bae2f88676e3a107f6983dda01c7158c5df2",
+      "whole_PCM_SHA256": "1eb8b82cb4201f1c4097a567d335463c946bf5cae003a34a498caa424255dddf",
+      "all_sampled_images": {
+        "frame_03240.ppm": {
+          "SHA256": "6a71502719c26450690cf4ffb3710417e2a875c2dbdac93a8a77d24dbb340d73",
+          "bytes": 2752528
+        },
+        "frame_03600.ppm": {
+          "SHA256": "c06cbc9070e840042ca8c020182122c1fafd7b6c75109141aac399b0adeed54a",
+          "bytes": 2752528
+        },
+        "frame_03960.ppm": {
+          "SHA256": "adba9158a3872ddb860d2350b7ed18c4e44ba7dffd44556adb043c5b3e1904e8",
+          "bytes": 2752528
+        }
+      },
+      "comparison": {
+        "whole_raw_state_equal": true,
+        "state_bytes": [
+          46194889,
+          46194889
+        ],
+        "stop_frames_cycles_reason_equal": true,
+        "whole_WAV_PCM_equal": true,
+        "all_sampled_images_equal": true,
+        "sampled_images": 3,
+        "copied_card_equal_unchanged": true,
+        "candidate_VU_interpreted_calls": [
+          "0"
+        ],
+        "originals_preserved": true
+      }
+    },
+    "C116-route04-side-corridor": {
+      "loaded_snapshot_frame": 3960,
+      "saved_frame": 4440,
+      "stop": [
+        "4441",
+        "21850238164",
+        "frame limit reached"
+      ],
+      "VU_interpreted_calls_before": 163477,
+      "VU_interpreted_calls_after": 0,
+      "whole_state_bytes": 45945752,
+      "whole_state_SHA256": "93a0f55936b379acec1539d24a41e3f1baf34dc2c0adf1712954875302fcf727",
+      "whole_PCM_SHA256": "4386316cef157e65d201a21a0e55dd731cbd1051f237589df8cba7204a568617",
+      "all_sampled_images": {
+        "frame_04080.ppm": {
+          "SHA256": "a6d60d18951aaf086e017c65175eb7ce15fe8571adae503c747f4faf31049e10",
+          "bytes": 2752528
+        },
+        "frame_04320.ppm": {
+          "SHA256": "9fc2ce1fdc0a6b141e3a0cb3bde09da5a5897ac0baae6c5ea8573cfc320ab4d6",
+          "bytes": 2752528
+        }
+      },
+      "comparison": {
+        "whole_raw_state_equal": true,
+        "state_bytes": [
+          45945752,
+          45945752
+        ],
+        "stop_frames_cycles_reason_equal": true,
+        "whole_WAV_PCM_equal": true,
+        "all_sampled_images_equal": true,
+        "sampled_images": 2,
+        "copied_card_equal_unchanged": true,
+        "candidate_VU_interpreted_calls": [
+          "0"
+        ],
+        "originals_preserved": true
+      }
+    },
+    "C116-route05-archers": {
+      "loaded_snapshot_frame": 4440,
+      "saved_frame": 5160,
+      "stop": [
+        "5161",
+        "25392724563",
+        "frame limit reached"
+      ],
+      "VU_interpreted_calls_before": 160254,
+      "VU_interpreted_calls_after": 0,
+      "whole_state_bytes": 45996006,
+      "whole_state_SHA256": "31272f7cd0193f1677b719d69ae34aef4687a684d9dc62e3bc495778de1337d8",
+      "whole_PCM_SHA256": "915c1d6b08d7f107380d5ef844b660fd38edb8a014bd76c42c544d7fd5799c58",
+      "all_sampled_images": {
+        "frame_04680.ppm": {
+          "SHA256": "461b2c499ed607bbf2651cec5c81000dcee754d1d5ce48d1e9ba00fceed19613",
+          "bytes": 2752528
+        },
+        "frame_05040.ppm": {
+          "SHA256": "aadb066b59522e3590b53d16999f2b084209b7b650277223e3b85a809e25b8fa",
+          "bytes": 2752528
+        }
+      },
+      "comparison": {
+        "whole_raw_state_equal": true,
+        "state_bytes": [
+          45996006,
+          45996006
+        ],
+        "stop_frames_cycles_reason_equal": true,
+        "whole_WAV_PCM_equal": true,
+        "all_sampled_images_equal": true,
+        "sampled_images": 2,
+        "copied_card_equal_unchanged": true,
+        "candidate_VU_interpreted_calls": [
+          "0"
+        ],
+        "originals_preserved": true
+      }
+    }
+  },
+  "neutral_input_control": {
+    "whole_raw_state_equal": true,
+    "state_bytes": [
+      45738876,
+      45738876
+    ],
+    "stop_frames_cycles_reason_equal": true,
+    "whole_WAV_PCM_equal": true,
+    "all_sampled_images_equal": true,
+    "sampled_images": 2,
+    "copied_card_equal_unchanged": true,
+    "candidate_VU_interpreted_calls": [
+      "0"
+    ],
+    "originals_preserved": true,
+    "input_changes_state": true,
+    "input_changes_images": true,
+    "input_changes_PCM": true
+  },
+  "cold_original_menu": {
+    "runtime_snapshot_loaded": false,
+    "saved_frame": 5160,
+    "stop": [
+      "5161",
+      "25392724563",
+      "frame limit reached"
+    ],
+    "whole_state_bytes": 45996006,
+    "whole_state_SHA256": "31272f7cd0193f1677b719d69ae34aef4687a684d9dc62e3bc495778de1337d8",
+    "VU_interpreted_calls_before": 856780,
+    "VU_interpreted_calls_after": 0,
+    "whole_PCM_SHA256": "418895ab9a8bd3c545e505fead09e58c5fd6df86ebcff2fae9ff724c36c1d1f2",
+    "sampled_images": {
+      "frame_01720.ppm": {
+        "SHA256": "4a59345c0a02b1cad1348b90f79dd482f38f02cdde771b38c36d6c044e5f3688",
+        "bytes": 2752528
+      },
+      "frame_03440.ppm": {
+        "SHA256": "27c6557d98a2900729ab38feb6fa48341c9e1c1660e1c665fa52ba2638ce2741",
+        "bytes": 2752528
+      },
+      "frame_05160.ppm": {
+        "SHA256": "157bbb31f3b8a980b04c993f725c8a4061bbedc0c02fc80e9364df27b1892163",
+        "bytes": 2752528
+      }
+    },
+    "comparison": {
+      "whole_raw_state_equal": true,
+      "state_bytes": [
+        45996006,
+        45996006
+      ],
+      "stop_frames_cycles_reason_equal": true,
+      "whole_WAV_PCM_equal": true,
+      "all_sampled_images_equal": true,
+      "sampled_images": 3,
+      "copied_card_equal_unchanged": true,
+      "candidate_VU_interpreted_calls": [
+        "0"
+      ],
+      "originals_preserved": true,
+      "runtime_snapshot_loaded": false,
+      "baseline_cold_equals_assisted_whole_raw_state": true,
+      "candidate_cold_equals_assisted_whole_raw_state": true,
+      "cold_cycles_equal_assisted": true
+    }
+  },
+  "execution_scope": {
+    "matched_pairs": 7,
+    "native_game_processes": 14,
+    "candidate_processes_with_zero_VU_interpreted_calls": 7,
+    "compared_image_pairs": 16,
+    "whole_state_and_PCM_bytes_normalized": false,
+    "all_game_processes_reaped_without_forced_kill": true,
+    "all_protected_originals_preserved": true,
+    "wall_time_is_FPS_benchmark": false
+  },
+  "retention": {
+    "commercial_data_generated_sources_states_and_captures": "Ignored private workspace only; metadata and hashes published.",
+    "cleanup_status": "PASS; exact duplicate states/captures and retired cloned control inputs moved to recoverable Trash. Canonical data, originals and current candidate retained; no physical-space claim.",
+    "original_cards_and_current_candidate_retained": true,
+    "permanent_deletion": false,
+    "items_moved_to_Trash": 26,
+    "logical_bytes_moved": 317164705,
+    "protected_files_revalidated": 2187,
+    "current_profile_public_verify_and_cached_run_after_cleanup": true
+  },
+  "reproduction": {
+    "state": "Load the preserved isolated Palace card through the original menu, or use exact private format27 checkpoints. Inputs are normal press/axis arguments; no guest-memory or asset patch.",
+    "flow": "Record missing VU with the original runtime, generate each captured context separately, compare complete functions and secondary entries, compile the one containing the observed union, verify and replay both inputs plus the cold route.",
+    "private_reports": {
+      ".work/m5-gow2-current/2026-11-22/C116-load-02/result.json": "6f7ce96c9bafd5ef4440b10f2fc4b84654976b1788d875b2101f2cc7e25bb8d1",
+      ".work/m5-gow2-current/2026-11-22/C116-VU-contexts-01/function-comparison.json": "80a810e067070521f892c9a244c83debf15d9387678ff74f8cd253b154cd4d57",
+      ".work/m5-gow2-current/2026-11-22/C116-compile-VU-01/result.json": "bf52840a538fddc016a7b16a3d05701eb05d90da3a2c7fb13364fc069a52ac98",
+      ".work/m5-gow2-current/2026-11-22/C116-compile-VU-01/function-preservation.json": "6813bec01f0dad9c33c06226926922aa834e311131bdd189a4c0f877440151c0",
+      ".work/m5-gow2-current/2026-11-22/C116-replays-01/result.json": "7cc2ce8a2c3452b015b0f12ed6ca262d6b6f1c73806320c766bd1056c0f42647",
+      ".work/m5-gow2-current/2026-11-22/C116-checks-01/result.json": "d801b24514304c2c1a3a0f6703f40fc93ba29ce26a4b20401a4974cc5d2f7558",
+      ".work/m5-gow2-current/2026-11-22/C116-independent-review-01.json": "2b9d652890a53d504b70712db8e5ea7cb307823b4e08610ba2e20cc11b0fd6b3",
+      ".work/m5-gow2-current/2026-11-22/C116-cleanup-01/result.json": "5688d7ac6da69bd2591ffdb16561a8a6d799724ce40e182fdd7432bc1f93550d",
+      ".work/m5-gow2-current/2026-11-22/C116-cleanup-01/restoration.json": "7a6b1c37cf90bb6278b18552f8d4170c8371d103003d9eeca34f159fc488c0fb",
+      ".work/m5-gow2-current/2026-11-22/C116-cleanup-01/reviewed-manifest.json": "e83a8f60bd624397cf929bdce89f2d123fe7b97acc87b515b7095fff988496a2"
+    },
+    "normal_check_report": ".work/m5-gow2-current/2026-11-22/C116-checks-01/result.json"
+  },
+  "limits": [
+    "Same-runtime consistency and finite captured-context generation do not prove independent PS2 arithmetic, timing, physics or campaign correctness.",
+    "Palace load, hallway traversal and soldier/archer combat exercised; no third save point or full Palace-to-Eastern-Ramparts revalidation claimed.",
+    "Original-menu cold route saves frame 5160 and halts at 5161, including menus; no sustained FPS, physical audio, focus/minimize/fullscreen or 4K measurement.",
+    "Other games, scenes and platforms require their own capture and execution; normal profile and default backend are not promoted."
+  ],
+  "normal_checks": {
+    "Rust_tests": 65,
+    "Python_tests": 109,
+    "format_Clippy_build_and_repository_validation_passed": true
+  },
+  "independent_review": {
+    "reviewer": "independent project agent",
+    "verdict": "GO",
+    "P0_P1_P2_pending": false,
+    "reviewed_evidence_SHA256": "48532c5b101e29b561e2eb929d7fb6c537e314acb2b2cd27266437654da1fd1c",
+    "resolved_P2": "Documentation now distinguishes snapshot5160 from halt5161; no numeric test result changed.",
+    "private_record": ".work/m5-gow2-current/2026-11-22/C116-independent-review-01.json",
+    "private_record_SHA256": "2b9d652890a53d504b70712db8e5ea7cb307823b4e08610ba2e20cc11b0fd6b3"
+  }
+}

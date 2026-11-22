@@ -101,6 +101,14 @@ fallbacks VU1 caem a zero, preservando estado inteiro, PCM, ciclos e imagens
 amostradas. Campanhas, desempenho e adoção mantêm aceite próprio.
 [Escopo VU](evidence/vu-aot-gow1.json).
 
+O candidato GoW II revalida o load de Rhodes Palace pelo menu no EE/ACC
+atual e amplia VU AOT: 50 gravações acrescentam 58 entradas, preservando as
+615 anteriores. Nos intervalos pareados em 2× e na rota fria até o snapshot 5.160 (parada em 5.161),
+estado inteiro, PCM, ciclos e capturas permanecem iguais; chamadas VU
+interpretadas caem a zero. Foram exercitados corredor e combate com soldados
+e arqueiros, sem novo save point. Campanhas, comparação independente e
+escuta/FPS mantêm aceite próprio. [Escopo VU](evidence/vu-aot-gow2.json).
+
 C77 preserva os replays curtos 2× dos dois jogos e confere save de snapshot
 exatamente na parada, com retomada integral igual à execução contínua. É
 consistência do mesmo runtime; não acrescenta save point do jogo, campanha

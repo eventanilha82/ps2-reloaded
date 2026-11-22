@@ -100,6 +100,13 @@ zero VU1 fallbacks while retaining entire state, PCM, cycles and sampled
 images. Campaigns, performance and adoption retain their own acceptance.
 [VU scope](../evidence/vu-aot-gow1.json).
 
+The GoW II candidate rechecks Rhodes Palace load through the original menu
+on the current EE/ACC runtime and extends VU AOT: 50 recordings add 58 entries
+while preserving the prior 615. Matched 2× intervals and the cold route to snapshot 5,160 (halt 5,161) retain whole state, PCM, cycles and captures; interpreted VU calls
+reach zero. Hallway traversal and soldier/archer combat were exercised, with
+no new save point. Campaigns, independent comparison and listening/FPS retain
+their own acceptance. [VU scope](../evidence/vu-aot-gow2.json).
+
 C77 preserves both games' short 2× replays and checks snapshots saved exactly
 at halt, with whole-state continuation equal to uninterrupted execution.
 This is same-runtime consistency; it adds no game save point, campaign or
