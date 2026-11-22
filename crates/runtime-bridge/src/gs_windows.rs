@@ -235,6 +235,7 @@ pub(crate) fn prepare_sources(
     parent: &Path,
     archives: &Path,
     recipe: &Recipe,
+    compact_root: bool,
     cancel: &AtomicBool,
 ) -> Result<BTreeMap<String, PathBuf>> {
     let base = parent.join("sources");
@@ -270,7 +271,9 @@ pub(crate) fn prepare_sources(
         );
         let container = base.join(&p.archive_sha256);
         gs_source::private_directory(&container)?;
-        let source = container.join(&p.root);
+        // Keep the complete archive identity; avoid repeating its long root
+        // in compiler dependency paths. Existing GS dependency paths stay put.
+        let source = container.join(if compact_root { "src" } else { &p.root });
         if !source.try_exists()? {
             let stage = container.join(format!(
                 "unpack-{}-{}",
@@ -498,7 +501,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     let identity = identify::hex(&identify::sha256(&serde_json::to_vec(&inputs)?));
     let base = gs_source::cache_base(ctx)?.join("windows-deps");
     gs_source::private_directory(&base)?;
-    let sources = prepare_sources(ctx, &base, archives, &inputs.recipe, cancel)?;
+    let sources = prepare_sources(ctx, &base, archives, &inputs.recipe, false, cancel)?;
     let directory = base.join(&identity);
     gs_source::private_directory(&directory)?;
     gs_source::private_tree(&directory)?;

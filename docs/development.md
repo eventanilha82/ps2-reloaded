@@ -695,7 +695,9 @@ O segundo comando usa o mesmo ambiente x64 MSVC/Clang acima. A receita
 extrator, inventário, compiladores e supervisor de processos do GS Windows;
 compila `/MD` e instala somente no prefixo privado. O inventário conserva os
 bytes originais de 1.757 arquivos; dois links de projetos Android ficam
-explicitamente excluídos. Nenhum código SDL é adaptado.
+explicitamente excluídos. A fonte fica em `<SHA-256 completo>/src`, evitando
+repetir o nome longo do arquivo nos caminhos de dependências do compilador.
+Nenhum código SDL é adaptado.
 
 A CI exige build frio/aquecido, reutilização sem CMake, preservação dos
 artefatos e recusa de corrupção/aliases antes de ferramentas externas.

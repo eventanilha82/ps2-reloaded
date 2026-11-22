@@ -688,7 +688,9 @@ The second command uses the same x64 MSVC/Clang environment above. The
 It reuses the Windows GS extractor, inventory, compilers and process
 supervisor, builds `/MD` and installs only into a private prefix. The
 inventory retains the original bytes of 1,757 files; two Android project
-links are explicitly excluded. No SDL code is adapted.
+links are explicitly excluded. Sources live at `<full SHA-256>/src`, avoiding
+the repeated long archive root in compiler dependency paths. No SDL code is
+adapted.
 
 CI requires cold/warm builds, reuse without CMake, preserved artifacts
 and refusal of corruption/aliases before external tools. The own executable

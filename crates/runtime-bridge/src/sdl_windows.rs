@@ -106,7 +106,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     let identity = identify::hex(&identify::sha256(&serde_json::to_vec(&inputs)?));
     let base = gs_source::cache_base(ctx)?.join("windows-sdl");
     gs_source::private_directory(&base)?;
-    let sources = gs_windows::prepare_sources(ctx, &base, archives, &recipe, cancel)?;
+    let sources = gs_windows::prepare_sources(ctx, &base, archives, &recipe, true, cancel)?;
     let source = sources["SDL2"].clone();
     let pin = &recipe.dependency[0];
     let directory = base.join(&identity);
