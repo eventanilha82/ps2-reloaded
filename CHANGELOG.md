@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+- **Build ISO Windows:** a CLI direta reutiliza a descoberta/recompilação
+  EE/VU e o GS/D3D12 com `--dependency-archives`. O perfil e os recursos
+  registrados são verificados antes de executar; aberturas seguintes usam
+  o build existente. O host preserva o nome ELF no boot guest e grava cards
+  com temporário exclusivo, sincronização e substituição recuperável por retry.
+  Qualificação por alvo/edição e pacotes mantêm critérios próprios.
+
 - **Feedback Vulkan (C83):** configura anexos/subpass para framebuffer fetch
   mesmo sem barreiras explícitas. Corrige DATE/transparência sem desativar a
   capacidade ou alterar shaders/código dos jogos; regressão literal compartilhada.

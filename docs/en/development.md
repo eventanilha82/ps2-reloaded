@@ -712,8 +712,9 @@ Developer example for owned ISOs, used by CI. The same `gs_direct` core retains
 the original discovery of EE entries, modules, overlays and VU programs; the
 existing compiler and runtime remain responsible for execution. Git Bash is
 located in the installed Git for Windows tree; CMake/Ninja/Python come from the
-verified x64 MSVC environment. The build uses verified static GS and SDL
-libraries. Sources are private copies, with patch composition checked before
+verified x64 MSVC environment. Run preparation/build from an x64 Developer
+Command Prompt with LLVM/Windows SDK and Git, Python, CMake and Ninja available.
+The build uses verified static GS and SDL libraries. Sources are private copies, with patch composition checked before
 writes. Mac/Linux retain their staging. Public Windows mode uses
 `build-gs auto GS_ARCHIVE --iso ISO --dependency-archives ARCHIVES`, followed
 by `verify/run GAME_ID --native-gs`; the archives are the pinned GS and SDL

@@ -48,6 +48,12 @@ exit /b %errorlevel%
             $reports += $result
             Write-Host ('WINDOWS_AOT_HOST_RESULT ' + ($result | ConvertTo-Json -Depth 30 -Compress))
         } catch {
+            $nativeResult = Join-Path $state 'native-result.json'
+            if (Test-Path -LiteralPath $nativeResult -PathType Leaf) {
+                Write-Host 'OWN_NATIVE_RESULT_BEGIN'
+                Get-Content -LiteralPath $nativeResult -Raw | Write-Host
+                Write-Host 'OWN_NATIVE_RESULT_END'
+            }
             foreach ($root in @((Join-Path $Repo '.work/win-aot'), $study)) {
                 if (Test-Path -LiteralPath $root) {
                     Get-ChildItem -LiteralPath $root -File -Recurse -Filter '*.log' | Where-Object { $_.Length -gt 0 } | ForEach-Object {

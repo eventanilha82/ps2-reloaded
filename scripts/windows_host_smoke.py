@@ -69,10 +69,12 @@ def verify(directory, mode):
             progress + descriptor['log'] not in output):
             raise ValueError('Missing actual public build result: ' + name)
     frozen = proof['frozen_cache']
-    expected_frozen = {str(Path(built['runner'])), str(Path(receipt['elf'])), str(Path(built['origin'])),
-                       str(stage / 'b' / 'ps2game.lib'), str(state / 'games' / receipt['game_id'] / 'build-gs.json')}
-    if set(frozen) != expected_frozen:
-        raise ValueError('Incomplete selected artifact/AOT cache preservation inventory')
+    expected_frozen = {Path(built['runner']), Path(receipt['elf']), Path(built['origin']),
+                       stage / 'b' / 'ps2game.lib', state / 'games' / receipt['game_id'] / 'build-gs.json'}
+    actual_frozen = {Path(name) for name in frozen}
+    if len(frozen) != 5 or len(actual_frozen) != 5 or actual_frozen != expected_frozen:
+        raise ValueError('Incomplete selected artifact/AOT cache preservation inventory: '
+                         + repr({'actual': sorted(frozen), 'expected': sorted(str(p) for p in expected_frozen)}))
     for filename, (digest, modified_ns) in frozen.items():
         if sha(filename) != digest or Path(filename).stat().st_mtime_ns != modified_ns:
             raise ValueError('Cached artifact bytes or modification time changed: ' + filename)

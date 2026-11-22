@@ -720,8 +720,9 @@ Exemplo de desenvolvimento para ISOs próprias, usado pela CI. O mesmo núcleo
 `gs_direct` mantém a descoberta original de entradas EE, módulos, overlays e
 programas VU; o compilador e o runtime continuam sendo os existentes. Git Bash
 é localizado na instalação do Git para Windows; CMake/Ninja/Python vêm do
-ambiente MSVC x64 conferido. A construção usa as bibliotecas GS e SDL estáticas
-verificadas. As fontes são cópias privadas, com composição de patches validada
+ambiente MSVC x64 conferido. Execute a preparação/build em um Developer Command
+Prompt x64, com LLVM/Windows SDK e Git, Python, CMake e Ninja disponíveis.
+A construção usa as bibliotecas GS e SDL estáticas verificadas. As fontes são cópias privadas, com composição de patches validada
 antes de escrever. Mac/Linux conservam seu staging. O modo público Windows
 usa `build-gs auto GS_ARCHIVE --iso ISO --dependency-archives ARCHIVES`, seguido
 de `verify/run GAME_ID --native-gs`; os archives são as dependências fixadas

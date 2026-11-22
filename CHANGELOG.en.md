@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+- **Windows ISO builds:** the direct CLI reuses EE/VU discovery/recompilation
+  and GS/D3D12 through `--dependency-archives`. Registered profiles/resources
+  are verified before execution; later launches reuse the existing build.
+  The host preserves the ELF filename at guest boot and saves cards with an
+  exclusive temporary, synchronization and replacement that supports retry.
+  Per-target/edition acceptance and packages retain their own criteria.
+
 - **Vulkan feedback (C83):** configures attachment/subpass feedback even without
   explicit barriers. Fixes DATE/transparency while retaining framebuffer fetch
   and original shaders/game code; shared literal regression coverage.
