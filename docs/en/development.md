@@ -718,7 +718,7 @@ writes. Mac/Linux retain their staging; public Windows registration stays
 closed until the complete CLI flow is proved.
 
 Windows adaptations handle `.exe/.lib`, native paths, Python CRLF metadata
-consumed by Bash, process telemetry and HWND. A process manifest selects UTF-8;
+consumed by Bash, process telemetry and HWND. The ISO retains its Windows path for the native Python and runner calls. A process manifest selects UTF-8;
 the fixture includes spaces, apostrophes and accents in paths. Explicit
 `PS2_GS_ADAPTER=warp` selection resolves `EnumWarpAdapter`'s LUID through the
 original GS names and checks the created device. Normal selection remains in

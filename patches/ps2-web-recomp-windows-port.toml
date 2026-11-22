@@ -2,7 +2,7 @@
 [[files]]
 path = "port.sh"
 before_sha256 = "ca8d680b62838a272c01392c5a387669d15622ed6f48c52368844c3f601c77a2"
-after_sha256 = "61b4700122036f50cd4dac169d4c3edffb5ef5fa8f55286b76d870d486da23eb"
+after_sha256 = "cd75c72579f542e4101f5933d04036184f18af6422c325da2a0f4cac0e1aa645"
 
 [[files.edits]]
 before = "set -eo pipefail"
@@ -10,7 +10,7 @@ after = "set -eo pipefail\n# Native Python emits CRLF metadata; the original Bas
 
 [[files.edits]]
 before = "iso=\"$game/disc.iso\"\nif [ -e \"$iso\" ]; then\n  echo \"already in place\"\nelse\n  case \"$(printf '%s' \"$source_path\" | tr '[:upper:]' '[:lower:]')\" in\n    *.zip|*.bin|*.cue|*.img) python3 -I \"$here/disc.py\" iso \"$source_path\" \"$iso\" ;;\n    *.7z) 7z e -so -r \"$source_path\" '*.iso' > \"$iso\" ;;\n    *) ln -s \"$(realpath \"$source_path\")\" \"$iso\" ;;\n  esac\nfi\n"
-after = "iso=\"$(cygpath -u \"$source_path\")\"\n"
+after = "iso=\"$source_path\"\n"
 
 [[files.edits]]
 before = "    if [ \"$(uname -s)\" = Darwin ]; then\n      cp \"$native/ps2run\" \"$native/ps2run.signing\"\n      codesign --force --sign - \"$native/ps2run.signing\"\n      mv \"$native/ps2run.signing\" \"$native/ps2run\"\n    fi"

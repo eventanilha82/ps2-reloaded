@@ -726,7 +726,7 @@ antes de escrever. Mac/Linux conservam seu staging; o registro público Windows
 continua fechado até a prova completa pelo fluxo CLI.
 
 As adaptações Windows tratam `.exe/.lib`, caminhos nativos, metadados Python
-CRLF consumidos por Bash, telemetria de processo e HWND. Um manifesto de
+CRLF consumidos por Bash, telemetria de processo e HWND. A ISO conserva seu caminho Windows nas chamadas ao Python e ao runner nativos. Um manifesto de
 processo define UTF-8; a bancada inclui nomes com espaço, apóstrofo e acentos.
 A seleção explícita `PS2_GS_ADAPTER=warp` procura o LUID de `EnumWarpAdapter`
 por meio dos nomes originais do GS e confere o dispositivo criado. A seleção

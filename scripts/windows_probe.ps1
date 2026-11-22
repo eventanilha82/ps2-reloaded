@@ -192,6 +192,7 @@ if ($bashReport.passed -ne $true -or $bashReport.inline_and_script_stdout_stderr
     ($bashReport.production_exit_codes -join ',') -ne '0,0,23') {
     throw 'Native Bash file-handle/status contract failed.'
 }
+Write-Host ('WINDOWS_BASH_LOG_RESULT ' + (ConvertTo-Json -InputObject $bashReport -Compress))
 # Exercise the production Rust source preparer before integrating GS/D3D12.
 # This downloads source only, with the same immutable archive/tree recipe used
 # by the original Metal/Vulkan component; it does not run upstream scripts.
