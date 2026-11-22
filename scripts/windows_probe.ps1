@@ -174,6 +174,24 @@ $cliTestOutput = [IO.File]::ReadAllText((Join-Path $work 'CLI-synthetic-inputs.s
 if ($cliTestOutput -notmatch '(?m)^Ran 9 tests in .+s\r?$' -or $cliTestOutput -notmatch '(?m)^OK\r?$') {
     throw 'Missing completion of all nine shared synthetic CLI tests without skips.'
 }
+# Verify the actual installed Bash against inherited file handles before the
+# larger native dependency build. Keep the former append-only mode observable.
+$gitPath = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
+$bashPath = Join-Path (Split-Path (Split-Path $gitPath -Parent) -Parent) 'bin/bash.exe'
+if (-not (Test-Path -LiteralPath $bashPath -PathType Leaf)) { throw 'Installed Git Bash is missing.' }
+$bashOutput = Invoke-ProbeStep -Name 'Windows-installed-Bash-logging' -Executable $tools['cargo'].path -Arguments @(
+    'test', '--release', '--locked', '-p', 'runtime-bridge',
+    'tests::installed_git_bash_preserves_logged_output_and_status', '--', '--exact', '--ignored', '--nocapture') -Seconds 180 -Environment @{
+        PS2_RELOADED_TEST_GIT_BASH = $bashPath
+    }
+$bashMatches = [regex]::Matches($bashOutput, 'WINDOWS_BASH_LOG_RESULT (\{[^\r\n]+\})')
+if ($bashMatches.Count -ne 1) { throw 'Missing actual installed Bash logging result.' }
+$bashReport = $bashMatches[0].Groups[1].Value | ConvertFrom-Json
+if ($bashReport.passed -ne $true -or $bashReport.inline_and_script_stdout_stderr_preserved -ne $true -or
+    $bashReport.existing_log_preserved -ne $true -or $bashReport.same_production_Job_supervisor -ne $true -or
+    ($bashReport.production_exit_codes -join ',') -ne '0,0,23') {
+    throw 'Native Bash file-handle/status contract failed.'
+}
 # Exercise the production Rust source preparer before integrating GS/D3D12.
 # This downloads source only, with the same immutable archive/tree recipe used
 # by the original Metal/Vulkan component; it does not run upstream scripts.
@@ -378,12 +396,13 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 9; passed = $true; HEAD = $head
+    format = 10; passed = $true; HEAD = $head
     scope = 'Native Windows x86_64 CLI and EE/VU generators on own inputs and original static SDL on dummy devices; original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; own ISO guest execution through the original AOT host; no commercial game or physical AV/FPS.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
+    installed_Bash_logging = $bashReport
     EE_VU_generators = $recompilerReport; SDL_host_dependency = $sdlReport; Windows_AOT_host = $hostReport; CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; GS_component = $gsComponentReport; Windows_CLI_executable_built = $true
     Windows_GS_component_builder_implemented = $true; Windows_AOT_host_core_implemented = $true
     own_guest_executable_built = $true; own_guest_CPU_started = $true

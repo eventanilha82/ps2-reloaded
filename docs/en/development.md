@@ -734,3 +734,5 @@ commercial games, physical devices, FPS and packaging keep their own gates.
 Raw memory, states and emitted code observations are not normalized.
 
 In the owned Windows proof, `PS2_RELOADED_NATIVE_TRACE=1` enables Bash tracing in the private build log. Normal builds do not enable this diagnostic; failures retain the actual process status.
+
+On Windows, the supervisor opens logs with write access and seeks to the end before passing handles to the owned process. This preserves earlier content without an append-only handle. CI compares both modes on the same installed Bash and requires inline/script stdout/stderr and the original nonzero status.

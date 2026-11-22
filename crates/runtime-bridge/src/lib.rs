@@ -433,6 +433,21 @@ pub fn run_logged(
     if let Some(parent) = log.parent() {
         fs::create_dir_all(parent)?;
     }
+    // Give MSYS normal write access to inherited stdout/stderr. Rust append mode
+    // deliberately omits that right on Windows. These logs have one owned
+    // process tree at a time; reopen without truncation and seek to its end.
+    #[cfg(windows)]
+    let file = {
+        use std::io::{Seek, SeekFrom};
+        let mut file = OpenOptions::new()
+            .create(true)
+            .write(true)
+            .truncate(false)
+            .open(log)?;
+        file.seek(SeekFrom::End(0))?;
+        file
+    };
+    #[cfg(not(windows))]
     let file = OpenOptions::new().create(true).append(true).open(log)?;
     command
         .stdin(Stdio::null())
@@ -1221,6 +1236,101 @@ pub fn run_game(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(windows)]
+    #[test]
+    #[ignore = "Explicit installed Git Bash contract executed by native Windows CI"]
+    fn installed_git_bash_preserves_logged_output_and_status() -> Result<()> {
+        let bash = PathBuf::from(
+            std::env::var_os("PS2_RELOADED_TEST_GIT_BASH")
+                .context("Native Bash test needs an explicit installed Git Bash path")?,
+        );
+        ensure!(
+            bash.is_file() && bash.is_absolute(),
+            "Installed Bash is missing"
+        );
+        let root = std::env::temp_dir().join(format!(
+            "ps2-bash-log-{}-{}",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+        ));
+        fs::create_dir(&root)?;
+        let script = root.join("Own Script.sh");
+        fs::write(
+            &script,
+            "set -e\nprintf 'script-out\\n'\nprintf 'script-err\\n' >&2\nexit \"${1:-0}\"\n",
+        )?;
+        let command = |inline: bool, exit: u32| {
+            let mut cmd = Command::new(&bash);
+            cmd.args(["--noprofile", "--norc"]).current_dir(&root);
+            if inline {
+                cmd.args(["-c", "printf 'inline-out\\n'; printf 'inline-err\\n' >&2"]);
+            } else {
+                cmd.arg(script.to_string_lossy().replace('\\', "/"))
+                    .arg(exit.to_string());
+            }
+            cmd
+        };
+        let cancel = AtomicBool::new(false);
+        // Observe the former handle mode without requiring a platform bug to
+        // persist forever. The positive gate below is always mandatory.
+        let old_log = root.join("append-only.log");
+        fs::write(&old_log, "prior-log\n")?;
+        let file = OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(&old_log)?;
+        let mut old = command(false, 0);
+        old.stdin(Stdio::null())
+            .stdout(file.try_clone()?)
+            .stderr(file);
+        let baseline = windows_process::run(&mut old, Some(Duration::from_secs(15)), &cancel)?;
+        let baseline_text = fs::read_to_string(&old_log)?;
+        let log = root.join("production.log");
+        fs::write(&log, "prior-log\n")?;
+        let mut exits = Vec::new();
+        for (inline, exit) in [(true, 0), (false, 0), (false, 23)] {
+            let status = run_logged(
+                &mut command(inline, exit),
+                &log,
+                Some(Duration::from_secs(15)),
+                &cancel,
+            )?;
+            ensure!(
+                status.code() == Some(exit as i32),
+                "Installed Bash status differs: {status}"
+            );
+            exits.push(status.code().unwrap());
+        }
+        let text = fs::read_to_string(&log)?;
+        ensure!(
+            text.starts_with("prior-log\n"),
+            "Log reopening truncated earlier output"
+        );
+        for (marker, count) in [
+            ("prior-log", 1),
+            ("inline-out", 1),
+            ("inline-err", 1),
+            ("script-out", 2),
+            ("script-err", 2),
+        ] {
+            ensure!(
+                text.lines().filter(|line| *line == marker).count() == count,
+                "Installed Bash lost or duplicated {marker}: {text:?}"
+            );
+        }
+        println!(
+            "WINDOWS_BASH_LOG_RESULT {}",
+            serde_json::json!({
+            "passed":true,"Bash_SHA256":sha256(&bash)?,"append_only_exit_code":baseline.code(),
+            "append_only_log_bytes":baseline_text.len(),"append_only_stdout_observed":baseline_text.contains("script-out"),
+            "append_only_stderr_observed":baseline_text.contains("script-err"),"production_exit_codes":exits,
+            "inline_and_script_stdout_stderr_preserved":true,"existing_log_preserved":true,
+            "same_production_Job_supervisor":true,"guest_CPU_or_game_started":false})
+        );
+        fs::remove_dir_all(&root)?;
+        Ok(())
+    }
 
     #[test]
     fn windows_native_script_preserves_audited_discovery_without_unix_links() -> Result<()> {

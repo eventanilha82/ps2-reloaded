@@ -7,7 +7,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
     sync::atomic::AtomicBool,
-    time::Duration,
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
 pub(crate) struct Prepared {
@@ -57,7 +57,18 @@ impl Prepared {
             git_bin,
             tools,
         };
-        let mut probe = result.command(ctx, &ctx.project)?;
+        // A preparation can overlap another game's preparation. Give its
+        // mutable shell environment and log their own owned directory.
+        let probes = ctx.state.join("probes");
+        gs_source::private_directory(&probes)?;
+        let directory = probes.join(format!(
+            "windows-bash-{}-{}",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+        ));
+        std::fs::create_dir(&directory)?;
+        let mut probe = result.command(ctx, &directory)?;
+        probe.current_dir(&directory);
         probe.args([
             "--noprofile",
             "--norc",
@@ -67,7 +78,7 @@ impl Prepared {
         ensure!(
             crate::run_logged(
                 &mut probe,
-                &result.sdl.directory.join("bash.log"),
+                &directory.join("process.log"),
                 Some(Duration::from_secs(15)),
                 cancel
             )?

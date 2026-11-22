@@ -743,3 +743,5 @@ mantêm seus gates. As observações brutas de memória, estados e código emiti
 não são normalizadas.
 
 Na prova própria Windows, `PS2_RELOADED_NATIVE_TRACE=1` ativa o trace do Bash no log privado de build. O fluxo normal não ativa esse diagnóstico; falhas conservam o status real do processo.
+
+No Windows, o supervisor abre logs com permissão de escrita e posiciona no fim antes de entregar os handles ao processo supervisionado. Isso conserva o conteúdo anterior sem usar um handle restrito a append. A CI compara ambos os modos no mesmo Bash instalado e exige stdout/stderr de comandos inline/scripts e o status não zero original.
