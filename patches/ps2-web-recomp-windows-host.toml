@@ -19,3 +19,16 @@ after = "    switch (info.subsystem) {\n#if defined(SDL_VIDEO_DRIVER_WINDOWS)\n 
 [[files.edits]]
 before = "    for (int i = 0; i < SDL_NumJoysticks(); ++i)"
 after = "    std::fprintf(stderr, \"[windows-host] video=%s audio=%s device=%u frequency=%d channels=%u\\n\",\n        SDL_GetCurrentVideoDriver(), SDL_GetCurrentAudioDriver(), g_audio ? 1u : 0u, have.freq, unsigned(have.channels));\n    for (int i = 0; i < SDL_NumJoysticks(); ++i)"
+
+[[files]]
+path = "main.cpp"
+before_sha256 = "11d56b47a42cdc44552284908ddb5dfc9151122c164a6f6f22b12e29a9bc866a"
+after_sha256 = "2d51dbc4d558bf5d0170b08498bd751b697995f0f1b02c0383c5026ceb8ec8af"
+
+[[files.edits]]
+before = "#include <cstring>\n#include <string>"
+after = "#include <cstring>\n#include <filesystem>\n#include <string>"
+
+[[files.edits]]
+before = "    std::vector<std::string> args{argv[1]};"
+after = "    // A Windows drive is a host path, not a PS2 device prefix.\n    const auto boot_name = std::filesystem::u8path(argv[1]).filename().u8string();\n    std::vector<std::string> args{std::string(boot_name.begin(), boot_name.end())};"

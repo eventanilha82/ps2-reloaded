@@ -731,7 +731,10 @@ processo define UTF-8; a bancada inclui nomes com espaço, apóstrofo e acentos.
 A seleção explícita `PS2_GS_ADAPTER=warp` procura o LUID de `EnumWarpAdapter`
 por meio dos nomes originais do GS e confere o dispositivo criado. A seleção
 normal continua no backend original. Snapshots Windows usam famílias 22/23
-por mixer; estados de outras ABIs são recusados.
+por mixer; estados de outras ABIs são recusados. O host conserva o caminho
+completo para carregar o ELF e passa seu nome ao boot guest; assim, `D:\...`
+não é confundido com um dispositivo PS2. A canonicalização `cdrom0:` original
+permanece no runtime. A prova compara o `argv[0]` observado pelo MIPS.
 
 A prova exige os dois mixers, geração EE/VU observada, leitura FIFO literal,
 controle sem MSCAL, execução 1×/2× sem fallback VU, estados inteiros contínuos/

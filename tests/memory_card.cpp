@@ -8,7 +8,9 @@
 #include <fstream>
 #include <string>
 #include <vector>
-#if defined(__unix__) || defined(__APPLE__)
+#if defined(_WIN32)
+#include <windows.h>
+#elif defined(__unix__) || defined(__APPLE__)
 #include <csignal>
 #include <sys/resource.h>
 #endif
@@ -72,11 +74,13 @@ void create_card(const fs::path &path, std::size_t size = card_bytes) {
 
 void tick(unsigned count = 50) { for (unsigned i = 0; i < count; ++i) sio::flush_cards(); }
 
-void expect_written(const fs::path &card, unsigned page, unsigned char value) {
+void expect_written(const fs::path &card, unsigned page, unsigned char value, unsigned char initial) {
     auto data = read_file(card);
     require(data.size() == card_bytes, "raw 528-byte-page card size");
-    for (unsigned i = 0; i < 128; ++i) require(data[page * page_bytes + i] == value, "new data persisted");
-    require(data.front() == 0xA5 && data.back() == 0xA5, "unrelated card contents preserved");
+    for (std::size_t i = 0; i < data.size(); ++i) {
+        const bool written = i >= page * page_bytes && i < page * page_bytes + 128;
+        require(data[i] == (written ? value : initial), "whole card contents preserved outside written payload");
+    }
 }
 }
 
@@ -99,14 +103,17 @@ int main(int argc, char **argv) {
         tick();
         require(read_file(card) == original && saved == 0, "rejected card preserved");
     } else {
-        create_card(card);
+        if (mode == "new") require(!fs::exists(card), "first commit starts without a card file");
+        else create_card(card);
         if (mode == "hardlink") fs::create_hard_link(card, dir / "Original preserved.ps2");
         if (mode == "shutdown" || mode == "shutdown-failure") ps2::boot(0x100000, {"synthetic-card-test"});
         else sio::reset();
         write_page(7, 0x3C);
-        if (mode == "persist") {
+        if (mode == "new" || mode == "persist") {
             tick(49);
-            require(saved == 0 && read_file(card)[7 * page_bytes] == 0xA5, "debounce before commit");
+            require(saved == 0, "debounce before success callback");
+            if (mode == "new") require(!fs::exists(card), "debounce before first file creation");
+            else require(read_file(card)[7 * page_bytes] == 0xA5, "debounce before replacement");
             tick(1);
             require(saved == 1, "successful commit callback");
         } else if (mode == "retry") {
@@ -117,6 +124,24 @@ int main(int argc, char **argv) {
             fs::rename(hidden, dir);
             tick();
             require(saved == 1, "failed write remains pending and retries");
+        } else if (mode == "replace-failure") {
+#if defined(_WIN32)
+            const auto original = read_file(card);
+            // Keep the directory writable but deny replacement of this file.
+            const auto handle = CreateFileW(card.c_str(), GENERIC_READ,
+                FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0, nullptr);
+            require(handle != INVALID_HANDLE_VALUE, "hold old card without FILE_SHARE_DELETE");
+            tick();
+            const bool intact = read_file(card) == original && saved == 0;
+            require(CloseHandle(handle), "release replacement refusal");
+            require(intact, "failed replacement preserves entire old card and callback count");
+            for (const auto &entry : fs::directory_iterator(dir))
+                require(entry.path() == card, "failed replacement removes only its owned temporary");
+            tick();
+            require(saved == 1, "failed replacement stays dirty and retries after recovery");
+#else
+            require(false, "replacement sharing case requires Windows");
+#endif
         } else if (mode == "partial") {
 #if defined(__unix__) || defined(__APPLE__)
             const auto original = read_file(card);
@@ -157,8 +182,9 @@ int main(int argc, char **argv) {
             require(ps2::run() == 0, "normal runtime shutdown");
             require(saved == 1, "shutdown commits data inside debounce interval");
         } else require(false, "unknown scenario");
-        expect_written(card, 7, 0x3C);
+        expect_written(card, 7, 0x3C, mode == "new" ? 0xFF : 0xA5);
         read_page(7, 0x3C);
     }
     std::fprintf(stderr, "[memory-card] %s passed: original synthetic card and real SIO2/filesystem\n", mode.c_str());
+    return 0;
 }

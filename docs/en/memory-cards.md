@@ -10,8 +10,11 @@ incremental VU updates preserve these files.
 
 C12 preserves SIO2 commands and game-produced data. The host exclusively
 creates a sibling temporary file and renames only after complete writing,
-flush, POSIX synchronization and close. Failure preserves the prior file
-and retains pending dirty state for retry. Success callbacks follow commit.
+flush, synchronization and close. POSIX retains `fsync`/`rename`. Windows uses
+UTF-16 paths, `_commit` and `std::filesystem::rename`; the MSVC STL replaces
+an existing file without deleting it first. The temporary stays in the same
+directory. This does not qualify power-loss durability. Failure preserves
+the prior file and retains pending dirty state for retry. Success callbacks follow commit.
 Normal shutdown flushes pending data; failure returns nonzero with
 `memory card write failed`.
 
@@ -52,7 +55,13 @@ and a regional profile/complete modern OSD API needs its own implementation.
 
 `tests/memory_card.cpp` exercises actual SIO2/filesystem behavior: debounce,
 reopen, retry, partial writes, hard links, shutdown and truncated-file refusal.
-Fixtures/directories are synthetic; normal user cards never enter tests.
+The same fixture checks first creation and every byte outside the payload.
+The explicit `ps2_reloaded_card_checks` target reuses the selected runtime/AOT;
+it is excluded from normal builds. Windows also covers replacement refusal
+with a handle lacking `FILE_SHARE_DELETE`, complete old-data preservation,
+temporary cleanup and retry after releasing the handle. The POSIX partial-write
+limit remains separate. CI requires native execution before qualifying Windows
+storage. Fixtures/directories are synthetic; normal user cards never enter tests.
 
 GoW II has real save/close/menu-load cycles at Bathhouse/Palace. Overwrite,
 two slots and interoperability used isolated copies; coverage does not imply

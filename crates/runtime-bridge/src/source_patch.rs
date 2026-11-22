@@ -1215,7 +1215,12 @@ mod hardware_tests {
         let windows: Patches = toml::from_str(include_str!(
             "../../../patches/ps2-web-recomp-windows-host.toml"
         ))?;
-        assert_eq!(crate::sha256(&host)?, windows.files[0].after_sha256);
+        for patch in windows.files {
+            assert_eq!(
+                crate::sha256(&stage.join("host").join(&patch.path))?,
+                patch.after_sha256
+            );
+        }
         let headers: Patches = toml::from_str(include_str!(
             "../../../patches/ps2-web-recomp-windows-headers.toml"
         ))?;

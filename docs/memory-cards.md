@@ -10,8 +10,12 @@ preservam esses arquivos.
 
 A adaptação C12 conserva comandos SIO2 e os dados produzidos pelo jogo.
 O host cria exclusivamente um arquivo temporário ao lado do destino e só
-faz rename após escrita completa, flush, sincronização POSIX e fechamento.
-Uma falha preserva o arquivo anterior e mantém dirty pendente para retry.
+substitui o destino após escrita completa, flush, sincronização e fechamento.
+POSIX conserva `fsync`/`rename`. Windows usa caminhos UTF-16, `_commit` e
+`std::filesystem::rename`, que na STL MSVC substitui o arquivo existente sem
+apagá-lo antes. O temporário permanece no mesmo diretório. Isso não qualifica
+resistência a perda de energia. Uma falha preserva o arquivo anterior e mantém
+dirty pendente para retry.
 O callback de sucesso ocorre após o commit. Encerramento normal força dados
 pendentes; falha retorna código não zero e `memory card write failed`.
 
@@ -53,7 +57,14 @@ e perfil regional/API OSD moderna completa exigem implementação própria.
 
 `tests/memory_card.cpp` exercita SIO2/filesystem reais: debounce, reabertura,
 retry, escrita parcial, hard link, shutdown e recusa de arquivo truncado.
-Fixtures e diretórios são sintéticos; nenhum card normal entra nos testes.
+A mesma fixture verifica primeira gravação sem arquivo anterior e todos os
+bytes fora do payload. O alvo explícito `ps2_reloaded_card_checks` reutiliza
+o runtime/AOT selecionado; não participa do build normal. No Windows, inclui
+recusa da substituição por um handle sem `FILE_SHARE_DELETE`, preservação
+integral, remoção do temporário e retry após liberar o handle. O limite de
+escrita parcial POSIX continua separado. A CI exige execução nativa antes de
+qualificar o armazenamento Windows. Fixtures e diretórios são sintéticos;
+nenhum card normal entra nos testes.
 
 GoW II tem ciclos reais salvar/fechar/carregar pelo menu no banho e no
 Palácio. Sobrescrita/dois slots e interoperabilidade foram avaliados em

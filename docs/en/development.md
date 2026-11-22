@@ -723,7 +723,10 @@ the fixture includes spaces, apostrophes and accents in paths. Explicit
 `PS2_GS_ADAPTER=warp` selection resolves `EnumWarpAdapter`'s LUID through the
 original GS names and checks the created device. Normal selection remains in
 the original backend. Windows snapshots use mixer-specific families 22/23;
-foreign ABI states are refused.
+foreign ABI states are refused. The host retains the full ELF loading path
+and passes its filename to guest boot, preventing `D:\...` from being mistaken
+for a PS2 device. Original `cdrom0:` canonicalization remains in the runtime;
+the proof compares the `argv[0]` actually observed by MIPS.
 
 The proof requires both mixers, observed EE/VU generation, literal FIFO reads,
 a no-MSCAL control, 1×/2× execution without VU fallback, whole continuous/resumed

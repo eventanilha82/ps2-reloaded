@@ -112,6 +112,30 @@ def verify(directory, mode):
             raise ValueError('Actual Win32 window/dummy SDL output was not exercised')
     if len(adapter_luids) != 1:
         raise ValueError('Software adapter changed between own runs')
+    cards = proof['memory_card_checks']
+    modes = ['new', 'persist', 'reopen', 'retry', 'replace-failure', 'hardlink', 'shutdown', 'shutdown-failure', 'truncated']
+    if set(cards['cases']) != set(modes) or cards['POSIX_partial_write_case_qualified'] is not False:
+        raise ValueError('Incomplete real Windows SIO2/storage coverage')
+    if cards['fixture_SHA256'] != sha(ROOT / 'tests/memory_card.cpp'):
+        raise ValueError('SIO2 test source differs')
+    card_hashes = {}
+    for label in modes:
+        card_log = Path(cards['cases'][label]).read_text(encoding='utf-8')
+        if '[memory-card] ' + label + ' passed:' not in card_log:
+            raise ValueError('Missing real SIO2 result: ' + label)
+        card_dir = state / 'cards' / ('persist' if label == 'reopen' else label)
+        card = card_dir / "Card d'Ação.ps2"
+        data = card.read_bytes()
+        initial = 0xFF if label == 'new' else 0xA5
+        expected = bytearray([initial]) * (64 if label == 'truncated' else 8650752)
+        if label not in ('truncated', 'shutdown-failure'):
+            expected[7 * 528:7 * 528 + 128] = bytes([0x3C]) * 128
+        if data != expected or list(card_dir.glob('*.pending-*')):
+            raise ValueError('Whole Windows card or temporary cleanup differs: ' + label)
+        card_hashes[label] = sha(card)
+        if label == 'hardlink':
+            if (card_dir / 'Original preserved.ps2').read_bytes() != bytes([0xA5]) * 8650752:
+                raise ValueError('Windows replacement changed original hardlink')
     result = {'format': 1, 'passed': True, 'backend': 'direct3d12', 'host_arch': 'x86_64', 'SPU2': mode,
               'actual_ISO_to_original_EE_VU_AOT_to_GSDevice12': True,
               'boot': boot, 'generic_profiles_without_title_manifest': [receipt['game_id'], proof['control_receipt']['game_id']],
@@ -121,7 +145,9 @@ def verify(directory, mode):
               'whole_state_continuation_equal': True, 'whole_terminal_resume_equal': True, 'raw_state_SHA256': states,
               'native_Win32_dummy_audio_modes': proof['native_Win32_modes'], 'actual_software_adapter_LUID': next(iter(adapter_luids)),
               'native_execution_observations': execution_observations,
-              'readonly_inputs_unchanged': True, 'full_public_Windows_CLI_qualified': False,
+              'readonly_inputs_unchanged': True, 'memory_card_SIO2_cases': modes, 'whole_card_SHA256': card_hashes,
+              'Windows_card_storage_qualified': True, 'physical_or_retail_game_save_load_qualified': False,
+              'full_public_Windows_CLI_qualified': False,
               'physical_AV_input_GPU_FPS_or_game_acceptance': False, 'goal_complete': False}
     (state / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result

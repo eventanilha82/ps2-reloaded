@@ -329,7 +329,7 @@ def main():
     if sys.platform == "darwin":
         bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(card_test)],
                 cwd=work, env=environment, log=work / "card-sign.log", timeout=15)
-    for mode in ["persist", "reopen", "retry", "partial", "hardlink", "shutdown", "shutdown-failure", "truncated"]:
+    for mode in ["new", "persist", "reopen", "retry", "partial", "hardlink", "shutdown", "shutdown-failure", "truncated"]:
         directory = work / "cards" / ("persist" if mode == "reopen" else mode)
         log = work / f"card-{mode}.log"
         bounded([str(card_test), mode, str(directory)], cwd=work, env=environment, log=log, timeout=15)

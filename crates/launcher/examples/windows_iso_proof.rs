@@ -138,6 +138,82 @@ fn execute(
     runtime_bridge::verify(receipt)?;
     Ok(log)
 }
+// The same selected runtime and own generated game; no second SIO2/storage layer.
+fn memory_cards(
+    ctx: &ContextPaths,
+    built: &gs_runner::Build,
+    directory: &Path,
+    cancel: &AtomicBool,
+) -> Result<serde_json::Value> {
+    let stage = built
+        .log
+        .parent()
+        .ok_or_else(|| anyhow::anyhow!("Missing native stage"))?;
+    let native = stage
+        .join("build")
+        .join(format!("native-{}", built.game_id));
+    let mut compile = Command::new("cmake.exe");
+    compile.args(["--build"]).arg(&native).args([
+        "--target",
+        "ps2_reloaded_card_checks",
+        "--parallel",
+        "2",
+    ]);
+    ensure!(
+        runtime_bridge::run_logged(
+            &mut compile,
+            &directory.join("card-compile.log"),
+            Some(Duration::from_secs(180)),
+            cancel
+        )?
+        .success(),
+        "Own SIO2 check compilation failed"
+    );
+    let executable = native.join("ps2_reloaded_card_checks.exe");
+    let cases = [
+        "new",
+        "persist",
+        "reopen",
+        "retry",
+        "replace-failure",
+        "hardlink",
+        "shutdown",
+        "shutdown-failure",
+        "truncated",
+    ];
+    let mut logs = std::collections::BTreeMap::new();
+    for mode in cases {
+        let card_directory =
+            directory
+                .join("cards")
+                .join(if mode == "reopen" { "persist" } else { mode });
+        let log = directory.join(format!("card-{mode}.log"));
+        let mut command = Command::new(&executable);
+        command
+            .current_dir(directory)
+            .arg(mode)
+            .arg(&card_directory)
+            .env("PS2_GS", "off")
+            .env("PS2_SCALE", "1")
+            .env("PS2_GS_ADAPTER", "warp")
+            .env("SDL_AUDIODRIVER", "dummy");
+        ensure!(
+            runtime_bridge::run_logged(&mut command, &log, Some(Duration::from_secs(30)), cancel)?
+                .success(),
+            "Own SIO2 scenario failed: {mode}"
+        );
+        ensure!(
+            fs::read_to_string(&log)?.contains(&format!("[memory-card] {mode} passed:")),
+            "Missing real SIO2 result: {mode}"
+        );
+        logs.insert(mode, log);
+    }
+    Ok(
+        serde_json::json!({"cases":logs,"executable_SHA256":runtime_bridge::sha256(&executable)?,
+        "fixture_SHA256":runtime_bridge::sha256(&ctx.project.join("tests/memory_card.cpp"))?,
+        "scope":"Own SIO2/filesystem, not game save/load or power loss", "POSIX_partial_write_case_qualified":false}),
+    )
+}
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     ensure!(
@@ -241,6 +317,9 @@ fn main() -> Result<()> {
             &cancel,
         )?;
     }
+    runtime_bridge::verify(&receipt)?;
+    let card_checks = memory_cards(&ctx, &built, &directory, &cancel)?;
+    runtime_bridge::verify(&receipt)?;
     let control_options = gs_runner::IsoBuildOptions {
         iso: Path::new(&args[4]),
         ..options
@@ -270,7 +349,7 @@ fn main() -> Result<()> {
         &cancel,
     )?;
     let result = serde_json::json!({"format":1,"passed":true,"built":built,"receipt":receipt,"control":control,"control_receipt":control_receipt,
-        "states":states,"whole_state_SHA256":digest,"RAM":ram,"control_RAM":control_ram,"native_Win32_modes":["normal","warm"],
+        "states":states,"whole_state_SHA256":digest,"memory_card_checks":card_checks,"RAM":ram,"control_RAM":control_ram,"native_Win32_modes":["normal","warm"],
         "snapshot_format":audio.snapshot_format(runtime_bridge::gs_backend::Backend::Direct3d12)?,
         "full_public_Windows_CLI_qualified":false,"physical_AV_GPU_input_FPS_or_game_acceptance":false,"goal_complete":false});
     fs::write(
