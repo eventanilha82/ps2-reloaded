@@ -391,8 +391,10 @@ stretched output does not satisfy the requirement.
   Lavapipe CI: EE/VU discovery, direct origin v2, publication, execution,
   VU effect37/control0, FIFO and whole-state continuation. Linux adds 172 GS
   checks and normal/warm virtual X11 windows. Legacy-import GoWs retain 2×
-  replays; direct-mode games and Linux games still need qualification.
-  [Scope](../evidence/native-iso-build.json).
+  replays. GoW II on Mac adds direct/incremental lifecycle and strict sampled
+  continuation against the imported runner. Direct-mode GoW I, broader coverage
+  and Linux games remain open. [Own flow](../evidence/native-iso-build.json) ·
+  [GoW II scope](../evidence/gow2-native-iso-lifecycle.json).
 
 - [x] Share the Metal/Vulkan native CMake driver with generated or imported
   AOT. Own Linux ARM64 code exercises GIF/FIFO and GS5 continuation with

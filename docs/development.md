@@ -220,6 +220,12 @@ retry. Jogos, áudio/janela físicos, desempenho e repetição Linux/Windows tê
 aceite próprio. [Contrato executável](../scripts/gs_incremental_smoke.py) ·
 [Escopo](evidence/native-incremental.json).
 
+GoW II também percorre o ciclo ISO direto → VU incremental → refresh no Mac.
+Na continuação comparada em 2×, as chamadas interpretadas caem de 283 a zero,
+com estado inteiro, PCM, ciclos e duas imagens amostradas iguais ao runner
+importado. Duas aberturas pela CLI preservam o cache sem recompilar.
+[Escopo por edição e trecho](evidence/gow2-native-iso-lifecycle.json).
+
 ## Coerência numérica EE e AOT
 
 O bootstrap prepara `PS2Float.cpp/.h` fixados em `.cache/ee-fpu/<revisão>`.

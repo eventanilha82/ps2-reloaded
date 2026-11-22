@@ -48,6 +48,15 @@ não comprova GPU/áudio físicos ou desempenho. Os replays curtos 2× dos GoWs
 pela importação legada conservam imagens/PCM/ciclos; não validam os jogos
 pelo novo modo direto ou no Linux. [Escopo](evidence/native-iso-build.json).
 
+GoW II/SCUS_974.81 também passou pelo fluxo direto no Mac: descoberta de
+12.000 frames até o combate inicial de Rhodes, AOT/registro/verificação,
+VU incremental e refresh. Numa continuação de 25 frames em 2× a partir do
+mesmo checkpoint, estado inteiro, PCM, ciclos e duas imagens amostradas
+coincidem com o runner importado; VU interpretada cai de 283 para zero.
+O controle por comando altera estado, imagens e PCM. Duas aberturas pela CLI
+conservam o cache. Escuta, janela/FPS, campanhas e demais alvos mantêm aceite
+separado. [Edição, execução e limites](evidence/gow2-native-iso-lifecycle.json).
+
 O fluxo público Windows x86_64/D3D12 também passou com ISO própria e
 adaptador WARP: ambos os mixers, Win32/áudio dummy, estados e persistência
 SIO2. A prova cobre o pipeline genérico; os GoWs e outros títulos no Windows

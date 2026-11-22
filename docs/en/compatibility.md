@@ -48,6 +48,15 @@ qualify physical GPU/audio or performance. Both GoWs' short 2× legacy-import
 replays retain images/PCM/cycles; they do not qualify games through the new
 direct mode or Linux. [Scope](../evidence/native-iso-build.json).
 
+GoW II/SCUS_974.81 also passed the direct flow on Mac: 12,000-frame discovery
+to the initial Rhodes combat, AOT/registration/verification, incremental VU
+and refresh. In a 25-frame 2× continuation from the same checkpoint, whole
+state, PCM, cycles and two sampled images match the imported runner;
+interpreted VU calls fall from 283 to zero. The input control changes state,
+images and PCM. Two public CLI launches retain the cache. Listening,
+window/FPS, campaigns and other targets retain separate acceptance.
+[Edition, execution and limits](../evidence/gow2-native-iso-lifecycle.json).
+
 The public Windows x86_64/D3D12 flow also passed with an own ISO and
 WARP adapter: both mixers, Win32/dummy audio, states and SIO2 persistence.
 This qualifies the generic pipeline; GoWs and other Windows titles retain
