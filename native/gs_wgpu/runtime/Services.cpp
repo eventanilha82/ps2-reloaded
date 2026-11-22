@@ -20,6 +20,7 @@
 #include "Memory.h"
 #include "imgui.h"
 #ifdef _WIN32
+#include "common/RedtapeWindows.h"
 #include "WindowsWrappedMemory.h"
 #include "Host/AudioStream.h"
 #include "SIO/Pad/Pad.h"
