@@ -1,8 +1,9 @@
 //! ISO -> original EE/VU discovery -> native GS host; no ordinary build receipt.
 use crate::{
-    AotBinding, ContextPaths, Disc, RUNTIME_REV, Receipt, SDK_REV, StageGraphics, ee_fpu,
-    gs_backend::Backend, gs_component, gs_runner, gs_runtime, gs_source, native_inputs::collect,
-    native_tools, prepare_stage_for, run_logged, sha256, source_patch, spu2,
+    AotBinding, ContextPaths, Disc, Inspection, RUNTIME_REV, Receipt, SDK_REV, StageGraphics,
+    ee_fpu, gs_backend::Backend, gs_component, gs_incremental, gs_runner, gs_runtime, gs_source,
+    native_inputs::collect, native_tools, prepare_stage_for, run_logged, sha256, source_patch,
+    spu2,
 };
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance, paths};
@@ -23,13 +24,13 @@ pub struct IsoBuildOptions<'a> {
     pub spu2: spu2::Backend,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub(crate) enum DirectKind {
     #[serde(rename = "direct-iso")]
     Iso,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Provenance {
     pub kind: DirectKind,
@@ -121,30 +122,31 @@ fn discovery(text: &str, backend: Backend, audio: spu2::Backend) -> Result<(u64,
     Ok((frames.parse()?, cycles.parse()?, halt.into()))
 }
 
-pub(crate) fn build_and_register(
-    ctx: &ContextPaths,
-    archive: &Path,
-    id: &str,
-    options: &IsoBuildOptions<'_>,
-    cancel: &AtomicBool,
-) -> Result<gs_runtime::NativeBuild> {
+struct Input {
+    inspected: Inspection,
+    id: String,
+    frames: u32,
+    rounds: u32,
+    audio: spu2::Backend,
+}
+
+fn require_platform(dependencies: Option<&Path>) -> Result<()> {
     Backend::native_for(std::env::consts::OS)?
         .require_direct_builder(std::env::consts::OS, std::env::consts::ARCH)?;
     if cfg!(windows) {
         ensure!(
-            options.dependency_archives.is_some(),
+            dependencies.is_some(),
             "Windows direct ISO builds require --dependency-archives"
         );
     } else {
         ensure!(
-            options.dependency_archives.is_none(),
+            dependencies.is_none(),
             "--dependency-archives applies only to native Windows x86_64 direct ISO builds"
         );
     }
-    let windows_archives = options.dependency_archives;
-    let backend = Backend::native_for(std::env::consts::OS)?;
-    let audio = options.spu2;
-    let snapshot_format = audio.snapshot_format(backend)?;
+    Ok(())
+}
+fn inspect_iso(ctx: &ContextPaths, id: &str, options: &IsoBuildOptions<'_>) -> Result<Input> {
     let manifests = game_manifest::load_all(&ctx.project)?;
     let inspected = crate::inspect(ctx, options.iso, &manifests)?;
     let manifest = game_manifest::Manifest::for_disc(
@@ -170,7 +172,75 @@ pub(crate) fn build_and_register(
         "Exploration needs positive frames and 1–32 rounds"
     );
     paths::check_separate(&inspected.source, &ctx.state).map_err(anyhow::Error::msg)?;
-    let _game_guard = ctx.lock(id)?;
+    Ok(Input {
+        inspected,
+        id: id.into(),
+        frames,
+        rounds: options.rounds,
+        audio: options.spu2,
+    })
+}
+pub(crate) fn build_and_register(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    options: &IsoBuildOptions<'_>,
+    cancel: &AtomicBool,
+) -> Result<gs_runtime::NativeBuild> {
+    require_platform(options.dependency_archives)?;
+    let input = inspect_iso(ctx, id, options)?;
+    let _guard = ctx.lock(&input.id)?;
+    build_locked(
+        ctx,
+        archive,
+        input,
+        options.dependency_archives,
+        None,
+        cancel,
+    )
+}
+pub(crate) fn update_and_register(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    dependency_archives: Option<&Path>,
+    recordings: Option<&Path>,
+    cancel: &AtomicBool,
+) -> Result<gs_runtime::NativeBuild> {
+    require_platform(dependency_archives)?;
+    let _guard = ctx.lock(id)?;
+    let seed = gs_incremental::Seed::read(ctx, id, recordings)?;
+    let input = inspect_iso(
+        ctx,
+        id,
+        &IsoBuildOptions {
+            iso: &seed.build.build.source,
+            dependency_archives,
+            frames: Some(seed.initial.frames_per_round),
+            rounds: seed.initial.max_rounds,
+            spu2: seed.build.spu2.unwrap_or_default(),
+        },
+    )?;
+    build_locked(ctx, archive, input, dependency_archives, Some(seed), cancel)
+}
+fn build_locked(
+    ctx: &ContextPaths,
+    archive: &Path,
+    input: Input,
+    windows_archives: Option<&Path>,
+    previous: Option<gs_incremental::Seed>,
+    cancel: &AtomicBool,
+) -> Result<gs_runtime::NativeBuild> {
+    let Input {
+        inspected,
+        id,
+        frames,
+        rounds,
+        audio,
+    } = input;
+    let id = id.as_str();
+    let backend = Backend::native_for(std::env::consts::OS)?;
+    let snapshot_format = audio.snapshot_format(backend)?;
     crate::check_runtime_revision(ctx)?;
     let windows = windows_archives
         .map(|archives| crate::windows_host::Prepared::prepare(ctx, archives, cancel))
@@ -228,6 +298,9 @@ pub(crate) fn build_and_register(
     ))?));
     prepare_stage_for(ctx, &stage, StageGraphics::Native)?;
     source_patch::stage_gs_hardware(&stage)?;
+    if let Some(seed) = &previous {
+        seed.copy_to(&stage, id)?;
+    }
     let mut definitions = gs_runner::host_definitions(
         ctx,
         &stage,
@@ -273,7 +346,7 @@ pub(crate) fn build_and_register(
             "--frames",
             &frames.to_string(),
             "--rounds",
-            &options.rounds.to_string(),
+            &rounds.to_string(),
         ])
         .current_dir(&stage)
         .env("PS2_GS", "off")
@@ -288,6 +361,9 @@ pub(crate) fn build_and_register(
                 ctx.project.join("native/gs_wgpu/runtime").into_os_string()
             },
         );
+    if previous.is_some() {
+        command.arg("--no-explore");
+    }
     for name in [
         "VK_ICD_FILENAMES",
         "VK_DRIVER_FILES",
@@ -369,15 +445,7 @@ pub(crate) fn build_and_register(
         generated_units > 0,
         "Native ISO build produced no AOT units"
     );
-    let mut discovery_files = BTreeMap::new();
-    for name in ["entries.txt", "explore.log"] {
-        discovery_files.insert(name.into(), sha256(&game.join(name))?);
-    }
-    for name in ["modules", "overlays", "vu1"] {
-        if game.join(name).is_dir() {
-            collect(&game, &game.join(name), &mut discovery_files)?;
-        }
-    }
+    let discovery_files = discovery_inventory(&game)?;
     let binding = AotBinding::capture(
         &native.join(if cfg!(windows) {
             "ps2game.lib"
@@ -391,7 +459,7 @@ pub(crate) fn build_and_register(
         iso_size: inspected.size,
         disc: inspected.disc.clone(),
         frames_per_round: frames,
-        max_rounds: options.rounds,
+        max_rounds: rounds,
         observed_frames,
         observed_cycles,
         observed_halt: observed_halt.clone(),
@@ -434,10 +502,24 @@ pub(crate) fn build_and_register(
     }
     let library_bundle = mac_libraries.as_ref().map(|(bundle, _)| bundle);
     let origin = directory.join("origin.json");
+    let (format, provenance, state) = if let Some(seed) = &previous {
+        seed.verify(ctx)?;
+        (
+            3,
+            serde_json::to_value(seed.provenance(gs_incremental::AotRevision::from(&source)))?,
+            "incremental_build_complete; not_explored; not_gameplay_validated",
+        )
+    } else {
+        (
+            2,
+            serde_json::to_value(&source)?,
+            "build_complete; discovery_executed; not_gameplay_validated",
+        )
+    };
     fsx::write_atomic(
         &origin,
         serde_json::to_vec_pretty(&serde_json::json!({
-            "format":2,"aot_source":source,"state":"build_complete; discovery_executed; not_gameplay_validated",
+            "format":format,"aot_source":provenance,"state":state,
             "experimental":true,"game_id":id,"host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,
             "backend":backend,"spu2":audio,"runtime_rev":RUNTIME_REV,"sdk_rev":SDK_REV,
             "inputs":own_inputs,"input_revision":revision,"component_origin_sha256":identify::hex(&identify::sha256(&component_bytes)),
@@ -485,6 +567,19 @@ pub(crate) fn build_and_register(
         experimental: true,
     };
     gs_runtime::register_direct(ctx, &built, receipt, cancel)
+}
+
+pub(crate) fn discovery_inventory(game: &Path) -> Result<BTreeMap<String, String>> {
+    let mut files = BTreeMap::new();
+    for name in ["entries.txt", "explore.log"] {
+        files.insert(name.into(), sha256(&game.join(name))?);
+    }
+    for name in ["modules", "overlays", "vu1"] {
+        if game.join(name).is_dir() {
+            collect(game, &game.join(name), &mut files)?;
+        }
+    }
+    Ok(files)
 }
 
 #[cfg(test)]

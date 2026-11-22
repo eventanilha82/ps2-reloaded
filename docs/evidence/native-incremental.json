@@ -1,0 +1,304 @@
+{
+  "format": 1,
+  "scope": "Actual Mac ARM64 public owned ISO native incremental lifecycle; both SPU2 mixers. Not retail games, whole-machine/timing accuracy, physical AV or FPS acceptance.",
+  "source_parent_commit": "1a8f9392dc4add415f034baba2ec78bf431292a9",
+  "source_SHA256": {
+    "crates/launcher/src/main.rs": "031f923b90e87f9f4a740b34542d2ea61bf21599b62c12b6629e93a4428cb553",
+    "crates/runtime-bridge/src/lib.rs": "534280b0d8bdc2d632518d0685dc3626fa7d3ad1d3311336979adb5be8f45f39",
+    "crates/runtime-bridge/src/gs_direct.rs": "df729c974cdf91d9235ca9f35e23d20c80d05a51d83627aaa88cdbc37104c07d",
+    "crates/runtime-bridge/src/gs_incremental.rs": "b174e37299dceda20547e3415a7fe363e55608033945b45d924e310236858511",
+    "crates/runtime-bridge/src/gs_runner.rs": "d60318eb21a1e3156899fe5693563a7dbae71d135c77355432838eaee0d3b79b",
+    "crates/runtime-bridge/src/gs_runtime.rs": "ff1e0b19a3f91c3e5e1a16eac9622276ee3101953d96697a9d532820cb701e33",
+    "tests/test_cli.py": "8aa1d2e1b79f2f1118db18414fff535758565f3979c3985b434e835062225ba1",
+    "scripts/gs_incremental_smoke.py": "f92ec033b63ed658ae1b637aa5a0e55956ec0dc4679971f6546466ce8d8b664f",
+    "crates/launcher/tests/snapshots/help.txt": "2ae2f374598cec3a38e3c553aeb27dc52d1ecf976cb21a61c3f27c8a61124fb9",
+    "crates/launcher/tests/snapshots/compile-vu.txt": "276ee7ac4abd4eeab12beca3156ec9f31188c8978dd6897d9c0f51498d88cb45",
+    "crates/launcher/tests/snapshots/refresh-runtime.txt": "cd09619c7b801e6d3efce91c0229fbcc5cb20b4ec20abe39d0f789096cb8e2c5"
+  },
+  "native_CLI_SHA256": "933f3dbfdbbe5614c098a185678fecb7a2c09205a1e8fc1ae0eb1f419c53afa1",
+  "host_os": "darwin",
+  "host_arch": "arm64",
+  "backend": "metal",
+  "own_ISO_SHA256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+  "commands": [
+    "compile-vu GAME RECORDINGS --native-gs --source-archive ARCHIVE",
+    "refresh-runtime GAME --native-gs --source-archive ARCHIVE"
+  ],
+  "mechanism": {
+    "original_pipeline": "PS2 Web Recomp port.sh --native-only --no-explore",
+    "EE_VU_regenerated_on_native_update": true,
+    "new_stage_before_publication": true,
+    "ordinary_receipt_required_or_created": false,
+    "origin_formats_readable": [
+      1,
+      2,
+      3
+    ],
+    "incremental_origin_format": 3,
+    "initial_discovery_kept_once": true,
+    "parent_origin_and_operation_recorded": true,
+    "old_normal_paths_and_default_backend_preserved": true
+  },
+  "dump_layout_bytes": {
+    "EE_RAM": 33554432,
+    "IOP_RAM": 2097152,
+    "SPU2_RAM": 2097152
+  },
+  "mixers": {
+    "pcsx2": {
+      "passed": true,
+      "observations": [
+        {
+          "name": "before-update-record-VU",
+          "frames": 8,
+          "cycles": 40402403,
+          "RAM_SHA256": "7502e6d9ede36dad912f892ce64ad3eab8e04578bc97a5b87990aedd754cce49",
+          "RAM_bytes": 37748736,
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 1,
+          "retained_RAM": {
+            "private_file": ".work/m7-native-incremental/2026-11-22/C104-native-execution-01/study/before-update-record-VU.ram.gz",
+            "SHA256": "3b107061fa99db1e113c09f35c744a8e8cea04ff378fe64c1a87ac97bcc32262"
+          }
+        },
+        {
+          "name": "after-compile-VU",
+          "frames": 8,
+          "cycles": 40402403,
+          "RAM_SHA256": "7502e6d9ede36dad912f892ce64ad3eab8e04578bc97a5b87990aedd754cce49",
+          "RAM_bytes": 37748736,
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 0,
+          "retained_RAM": {
+            "private_file": ".work/m7-native-incremental/2026-11-22/C104-native-execution-01/study/after-compile-VU.ram.gz",
+            "SHA256": "77e9d4bc7372746da7a04c6ed3981626910a4e84489d73d556fc0864839cdb5f"
+          }
+        },
+        {
+          "name": "after-refresh-runtime",
+          "frames": 8,
+          "cycles": 40402403,
+          "RAM_SHA256": "7502e6d9ede36dad912f892ce64ad3eab8e04578bc97a5b87990aedd754cce49",
+          "RAM_bytes": 37748736,
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 0,
+          "retained_RAM": {
+            "private_file": ".work/m7-native-incremental/2026-11-22/C104-native-execution-01/study/after-refresh-runtime.ram.gz",
+            "SHA256": "d3e9b8e3682bd887c419342bdba649f96c52531000cc127eb8cf02bce4bbc297"
+          }
+        }
+      ],
+      "native_selections": [
+        {
+          "origin_SHA256": "010acc17576ff21334ada3a4a9657c63f7bba629009f8598e37d2d68899d4216",
+          "format": 2,
+          "runner_SHA256": "e721355ea9e406ce7b4ab6182d7f7b2bff6b818a1dc346b05229681e60dab9fa",
+          "generated_units": 6
+        },
+        {
+          "origin_SHA256": "25521dbc4458eb01a08974528e8cab0918eac4b5263ba06ec64deac2e68fb58c",
+          "format": 3,
+          "runner_SHA256": "7b76c183aca07a9f30a67ad356931e4f72eb13cba81cd84d3864ea5b0d46b9b9",
+          "generated_units": 8
+        },
+        {
+          "origin_SHA256": "38e2df9c9bbe8643422fa614387fc48aac1521c325a02ef3dba3f26664442d50",
+          "format": 3,
+          "runner_SHA256": "7b76c183aca07a9f30a67ad356931e4f72eb13cba81cd84d3864ea5b0d46b9b9",
+          "generated_units": 8
+        }
+      ],
+      "refused_controls": [
+        "empty-VU-refused",
+        "invalid-PC-refused",
+        "ordinary-update-remains-explicit",
+        "changed-generated-refused",
+        "conflicting-recording-refused",
+        "changed-AOT-refused"
+      ],
+      "actual_mid_build_cancellation": {
+        "phase": "original port.sh final native build",
+        "observed_child_PID_equal_to_PGID": true,
+        "SIGINT_sent_to_owned_CLI": true,
+        "SDK_closed_child_and_group_without_test_cleanup": true
+      },
+      "protected_prior_artifact_AOT_header_generated_discovery_files": 87,
+      "source_ISO_and_VU_recordings_SHA256_mtime_preserved": true,
+      "persistent_save_marker_preserved": true,
+      "ordinary_receipt_created": false,
+      "raw": {
+        "private_file": ".work/m7-native-incremental/2026-11-22/C104-native-execution-01/study/result.json",
+        "SHA256": "dfb33b7689dc742ebe0edb85617a4e1b94a18e2f1737c93278b084a5034536fb"
+      }
+    },
+    "web-recomp": {
+      "passed": true,
+      "observations": [
+        {
+          "name": "before-update-record-VU",
+          "frames": 8,
+          "cycles": 40402403,
+          "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+          "RAM_bytes": 37748736,
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 1,
+          "retained_RAM": {
+            "private_file": ".work/m7-native-incremental/2026-11-22/C104-native-execution-web-01/study/before-update-record-VU.ram.gz",
+            "SHA256": "97a51eebcf94e68b6f496513231c33e264c2938d4144179df726e0b445133e42"
+          }
+        },
+        {
+          "name": "after-compile-VU",
+          "frames": 8,
+          "cycles": 40402403,
+          "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+          "RAM_bytes": 37748736,
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 0,
+          "retained_RAM": {
+            "private_file": ".work/m7-native-incremental/2026-11-22/C104-native-execution-web-01/study/after-compile-VU.ram.gz",
+            "SHA256": "8102f29528d8e84607124481025327101dd264ea23fa29877b8755c77e44d8e5"
+          }
+        },
+        {
+          "name": "after-refresh-runtime",
+          "frames": 8,
+          "cycles": 40402403,
+          "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+          "RAM_bytes": 37748736,
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 0,
+          "retained_RAM": {
+            "private_file": ".work/m7-native-incremental/2026-11-22/C104-native-execution-web-01/study/after-refresh-runtime.ram.gz",
+            "SHA256": "63654396ec6c80644f2f6cbf524cb3f17d497a7d70ca0ccc948a80d04e097f57"
+          }
+        }
+      ],
+      "native_selections": [
+        {
+          "origin_SHA256": "93503ae73c72baf051843a0a1666063567975ea82041e5833a8c1eb38115c8b7",
+          "format": 2,
+          "runner_SHA256": "c3d22e3ccf4f9c1f85a27a059452923cbff13b46f8fc2b2b7780079c2be0c839",
+          "generated_units": 6
+        },
+        {
+          "origin_SHA256": "c72c4b0949e693d8ea750d80a43204121409b7cee5f4f830c6ba8b493179ddf0",
+          "format": 3,
+          "runner_SHA256": "719f60a0fa8277441ce22cc84aabfc72e374b23031b45a83cf76e6c2d36c9354",
+          "generated_units": 8
+        },
+        {
+          "origin_SHA256": "e5a4a283a61114fae493c73980cb858bf6f84df1bbeeac0ed6d99c4a6579be91",
+          "format": 3,
+          "runner_SHA256": "43c4c32803da182fce8ba078fa1d06d3ae9f2bad78e54afd52c5fb71dffb6a31",
+          "generated_units": 8
+        }
+      ],
+      "refused_controls": [
+        "empty-VU-refused",
+        "invalid-PC-refused",
+        "ordinary-update-remains-explicit",
+        "changed-generated-refused",
+        "conflicting-recording-refused",
+        "changed-AOT-refused"
+      ],
+      "actual_mid_build_cancellation": {
+        "phase": "original port.sh final native build",
+        "observed_child_PID_equal_to_PGID": true,
+        "SIGINT_sent_to_owned_CLI": true,
+        "SDK_closed_child_and_group_without_test_cleanup": true
+      },
+      "protected_prior_artifact_AOT_header_generated_discovery_files": 87,
+      "source_ISO_and_VU_recordings_SHA256_mtime_preserved": true,
+      "persistent_save_marker_preserved": true,
+      "ordinary_receipt_created": false,
+      "raw": {
+        "private_file": ".work/m7-native-incremental/2026-11-22/C104-native-execution-web-01/study/result.json",
+        "SHA256": "4d93a2a9b49ca91066802b4eb626df4e4eedb04a0d345a747334ca57343c4ae0"
+      }
+    }
+  },
+  "limits": [
+    "Actual incremental execution qualified on Mac ARM64 only; native Linux/Windows repetition remains open.",
+    "Own EE/IOP/SPU2 memory and cycle consistency does not certify CPU/VU registers, GS state, timing accuracy, campaigns, physics, physical controller/audio/window or FPS.",
+    "The save proof preserves an own persistent marker and the selected save directory; real game save cycles retain M5 gates.",
+    "Native refresh regenerates EE/VU with the original non-exploration pipeline; ordinary refresh retains its revision-driven behavior.",
+    "Source identity is bound by the explicit files above and private native origins; the source parent is not a clean-build qualification claim.",
+    "Global CLI option coverage and M5/M6/M7 remain open."
+  ],
+  "native_direct_incremental_implemented": true,
+  "qualified_hosts": [
+    "macOS ARM64"
+  ],
+  "physical_window_or_audio_opened": false,
+  "global_CLI_option_matrix_complete": false,
+  "M5_complete": false,
+  "M6_complete": false,
+  "M7_complete": false
+}

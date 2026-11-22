@@ -456,8 +456,9 @@ esticar a saída não atende ao critério.
   verificáveis. O template Win32/GUI do SDK não é critério deste framework.
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
-  deadline e limites de descoberta; a continuação incremental de origem
-  nativa direta e a repetição Linux/Windows permanecem abertas.
+  deadline e limites de descoberta. A continuação nativa direta tem
+  [prova Mac/ambos os mixers](evidence/native-incremental.json); repetição
+  Linux/Windows, jogos e demais combinações permanecem abertas.
 - [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.
   A identidade/conta paga não está disponível no ambiente atual.
 - [ ] Entregar pacotes Linux x86_64/Vulkan e Windows x86_64/Direct3D 12,

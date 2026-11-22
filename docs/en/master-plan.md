@@ -450,8 +450,9 @@ stretched output does not satisfy the requirement.
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
-  controls; incremental direct-native continuation and Linux/Windows repetition
-  remain open.
+  controls. Direct-native continuation has a
+  [Mac/both-mixer proof](../evidence/native-incremental.json); Linux/Windows
+  repetition, games and other combinations remain open.
 - [ ] Actual Developer ID signing, Apple submission/notarization and validation.
   The required identity/paid account is unavailable in the current environment.
 - [ ] Deliver Linux x86_64/Vulkan and Windows x86_64/Direct3D 12 packages,

@@ -165,7 +165,7 @@ repeats that check with an already built release binary.
 | `.work/ps2recomp/saves/` | Persistent saves; rebuilds/cleanup never remove or rewrite cards |
 | Other `.work/` areas | Private logs, comparisons, snapshots and evidence |
 
-`refresh-runtime` updates the runtime and regenerates EE when the generator
+Without `--native-gs`, `refresh-runtime` updates the runtime and regenerates EE when the generator
 revision changes, using the original ELF and discovered entries. VU sources
 are preserved; the generator rewrites only changed content. Preparation
 validates the checkout before configuring tools and refuses symlink cache
@@ -189,6 +189,36 @@ the updated AOT into native GS; the previous profile remains a control until
 acceptance. Recordings and game-derived code stay private. Acceptance compares
 entire state, PCM, cycles and images; FPS, progression and window transitions
 have separate measurements. [GoW I qualification](../evidence/vu-aot-gow1.json).
+
+### Continuing a direct native profile
+
+```sh
+target/release/ps2-reloaded compile-vu GAME RECORDINGS --native-gs --source-archive "$PCSX2_ARCHIVE"
+target/release/ps2-reloaded refresh-runtime GAME --native-gs --source-archive "$PCSX2_ARCHIVE"
+```
+
+These commands use the profile created by `build-gs --iso`; legacy imports
+continue through the ordinary build. On Windows, add `--dependency-archives`
+with the same pinned GS/SDL sources used for the initial build.
+
+`gs_incremental.rs` checks the previous archive/headers, generated sources,
+entries, modules, overlays and VUs. It copies discovery inputs to a new stage,
+incorporates 16 KiB recordings and invokes original `port.sh --no-explore`.
+This flow rebuilds EE/VU and links, including original special-executable
+handling; ordinary refresh retains regeneration by revision. Subsequent cached
+execution still performs no translation.
+
+Origin v3 retains initial discovery once and separately records current AOT,
+operation, recordings and the previous origin hash. Formats v1/v2 remain
+readable. Conflicting recordings, changed inputs and cancellation refuse
+publication; the prior runner, receipt and saves remain selected until the
+new verification. Initial discovery is not reported as a new execution.
+
+The Mac ARM64 proof uses both mixers: interpreted VU calls 1→0, equal complete
+36 MiB EE/IOP/SPU2 dumps and cycles; corruption refusal, actual cancellation
+and retry. Games, physical window/audio, performance and Linux/Windows
+repetition retain their own acceptance. [Executable contract](../../scripts/gs_incremental_smoke.py) ·
+[Scope](../evidence/native-incremental.json).
 
 ## EE numerical and AOT consistency
 
@@ -517,8 +547,9 @@ rounds do not demonstrate complete game coverage.
 
 Origin v2 records `direct-iso`, bounds, stops, tools, generated sources and the
 AOT/header binding. It neither creates nor requires an ordinary `build.json`.
-Origin v1 retains import by ordinary receipt SHA; mixing both models is
-refused. A game lock protects publication, selecting the new profile only
+Origin v1 retains import by ordinary receipt SHA; v3 records
+[incremental continuation](#continuing-a-direct-native-profile). Mixing origin
+contracts is refused. A game lock protects publication, selecting the new profile only
 after all artifacts verify. Failure preserves the prior profile and cards.
 
 On Linux, `bootstrap.sh` requires installed tools and prepares pinned sources,
@@ -780,8 +811,9 @@ the selected profile after interrupting a rebuild Job during native preparation,
 SHA/mtime cache checks and a default scale independent of inherited settings.
 Snapshots use the registered runner's original arguments. The public flow passed
 native Windows CI with both mixers; commercial games, physical devices, FPS
-and packaging retain separate gates. `refresh-runtime` and `compile-vu` still
-use ordinary receipts; rebuild a direct profile with `build-gs --iso`. Target-aware
+and packaging retain separate gates. [Direct incremental updates](#continuing-a-direct-native-profile)
+use `--native-gs`; current proof is Mac, with Windows execution still open.
+Target-aware
 diagnostics have a [separate contract](#tool-diagnostics); Windows/Linux
 qualification follows the native gates.
 [Evidence and limits](../evidence/windows-aot-host.json).

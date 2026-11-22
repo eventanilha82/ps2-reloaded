@@ -164,7 +164,7 @@ repete esse teste com o binário release já compilado.
 | `.work/ps2recomp/saves/` | Saves persistentes; rebuild e limpeza não removem ou reescrevem cards |
 | Demais áreas de `.work/` | Logs, comparações, snapshots e evidências privadas |
 
-`refresh-runtime` atualiza o runtime e regenera EE quando muda a revisão do
+Sem `--native-gs`, `refresh-runtime` atualiza o runtime e regenera EE quando muda a revisão do
 gerador, a partir do ELF e das entradas originais já descobertas. Fontes VU
 são preservadas; o gerador só regrava conteúdo alterado. A preparação valida
 o checkout antes de configurar ferramentas e recusa roots de cache que sejam
@@ -189,6 +189,36 @@ permanece como controle até o aceite. Gravações e código derivado do jogo
 ficam na área privada. O aceite compara estado inteiro, PCM, ciclos e imagens;
 FPS, progressão e transições de janela têm medições próprias.
 [Qualificação em GoW I](evidence/vu-aot-gow1.json).
+
+### Continuação do perfil nativo direto
+
+```sh
+target/release/ps2-reloaded compile-vu JOGO GRAVACOES --native-gs --source-archive "$PCSX2_ARCHIVE"
+target/release/ps2-reloaded refresh-runtime JOGO --native-gs --source-archive "$PCSX2_ARCHIVE"
+```
+
+Esses comandos usam o perfil criado por `build-gs --iso`; a importação legada
+continua pelo build ordinário. No Windows, acrescente `--dependency-archives`
+com as mesmas fontes GS/SDL fixadas usadas no build inicial.
+
+`gs_incremental.rs` verifica archive/headers, fontes geradas, entradas,
+módulos, overlays e VUs anteriores. Copia os inputs de descoberta para um
+stage novo, incorpora gravações de 16 KiB e executa o `port.sh --no-explore`
+original. Esse fluxo refaz EE/VU e o link, inclusive o tratamento original de
+executáveis especiais; o refresh ordinário conserva sua regeneração por
+revisão. A execução posterior pelo cache continua sem tradução.
+
+A origem v3 conserva a descoberta inicial uma vez e registra separadamente o
+AOT atual, operação, gravações e hash da origem anterior. Formatos v1/v2 seguem
+legíveis. Conflitos de gravação, inputs alterados e cancelamento recusam a
+publicação; runner, receipt e saves anteriores continuam selecionados até a
+nova verificação. A descoberta inicial não é apresentada como uma nova execução.
+
+A prova Mac ARM64 usa ambos os mixers: VU interpretada 1→0, dump completo de
+36 MiB EE/IOP/SPU2 e ciclos iguais; recusa de corrupção, cancelamento real e
+retry. Jogos, áudio/janela físicos, desempenho e repetição Linux/Windows têm
+aceite próprio. [Contrato executável](../scripts/gs_incremental_smoke.py) ·
+[Escopo](evidence/native-incremental.json).
 
 ## Coerência numérica EE e AOT
 
@@ -520,8 +550,9 @@ de miss nas rodadas observadas não demonstra cobertura completa do jogo.
 
 A origem v2 registra `direct-iso`, limites, paradas, ferramentas, fontes
 geradas e o vínculo AOT/headers. Não cria nem exige um `build.json` normal.
-A origem v1 conserva a importação pelo SHA do receipt normal; misturar ambos
-os modelos é recusado. O novo perfil só é selecionado após verificar todos
+A origem v1 conserva a importação pelo SHA do receipt normal; a v3 registra
+a [continuação incremental](#continuação-do-perfil-nativo-direto). Misturar
+os contratos de origem é recusado. O novo perfil só é selecionado após verificar todos
 os artefatos, sob lock por jogo. Falha preserva o perfil anterior e os cards.
 
 No Linux, `bootstrap.sh` exige ferramentas já instaladas e prepara as fontes,
@@ -785,8 +816,9 @@ interromper o Job de um rebuild durante o preparo nativo, cache por SHA/mtime
 e escala padrão independente do ambiente herdado. Snapshots usam os argumentos
 originais do runner registrado. O fluxo público passou na CI Windows nativa
 com os dois mixers; jogos comerciais, dispositivos físicos, FPS e pacote
-mantêm seus gates. `refresh-runtime` e `compile-vu` ainda usam receipts normais;
-para um perfil direto, reconstrua com `build-gs --iso`. O novo diagnóstico por
+mantêm seus gates. O [ciclo incremental direto](#continuação-do-perfil-nativo-direto)
+usa `--native-gs`; sua prova atual é Mac, com execução Windows ainda aberta.
+O novo diagnóstico por
 alvo tem [contrato próprio](#diagnóstico-das-ferramentas); sua qualificação
 Windows/Linux acompanha os gates nativos.
 [Evidência e limites](evidence/windows-aot-host.json).

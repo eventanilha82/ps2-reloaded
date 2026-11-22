@@ -106,15 +106,22 @@ configuração Rust mantém 1× como padrão e identifica a ampliação como exp
 
 O resultado AOT fica salvo por build/revisão. `run` verifica e carrega esse
 executável. `build` traduz/compila; `compile-vu` amplia cobertura e
-`refresh-runtime` recompila dependências invalidadas e relinka. Hashes,
+`refresh-runtime` recompila dependências invalidadas e relinka no perfil
+ordinário. Hashes,
 carregamento e criação de pipelines GPU têm custo de inicialização próprio.
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).
 
 O cache do recompilador é separado do bootstrap. Uma revisão derivada do pin
-e da adaptação de codegen acompanha os fontes gerados; refresh refaz EE
-somente quando essa revisão muda. Regeneração reutiliza ELF/entries originais,
+e da adaptação de codegen acompanha os fontes gerados; no perfil ordinário,
+refresh refaz EE somente quando essa revisão muda. Regeneração reutiliza ELF/entries originais,
 mantém fontes VU e grava apenas conteúdo alterado. Falhas preservam runner e
 receipt anteriores; o próximo link não confia no timestamp do binário restaurado.
+
+No perfil ISO nativo, `gs_incremental.rs` verifica os inputs anteriores e usa
+`port.sh --no-explore` em stage novo. EE/VU são recompilados pelo pipeline
+original; a origem v3 separa descoberta inicial, AOT atual e linhagem. O receipt
+é publicado ao fim, preservando o artefato selecionado e os saves durante
+falha/cancelamento. [Fluxo e limites](development.md#continuação-do-perfil-nativo-direto).
 
 ## Backend gráfico por hardware — em avaliação
 

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Atualização ISO nativa:** `compile-vu` e `refresh-runtime` aceitam
+  `--native-gs --source-archive`. Reutilizam os inputs de descoberta no
+  pipeline original sem nova exploração, com stage separado e origem v3.
+  Publicação ao fim conserva o perfil anterior durante falha/cancelamento.
+
 - **Candidatos por alvo:** núcleo comum de inventário/notices, target Cargo
   explícito e inspeção ELF/PE. Linux usa TAR.GZ; Windows usa ZIP. O pacote
   macOS conserva schema1. Consumo extraído tem prova própria na CI; builds

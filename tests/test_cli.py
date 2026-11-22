@@ -63,6 +63,13 @@ class CliTests(unittest.TestCase):
         self.assertIn("--dependency-archives", native_help.stdout)
         self.assertEqual(self.run_cli("build-gs", "auto", "own.tar.gz", "--dependency-archives", "own").returncode, 2)
         self.assertEqual(self.run_cli("run", "gow2", "--native-gs=true").returncode, 2)
+        for action, tail in (("refresh-runtime", []), ("compile-vu", ["own-recordings"])):
+            update_help = self.run_cli(action, "--help")
+            self.assertEqual(update_help.returncode, 0, update_help.stderr)
+            for flag in ("--native-gs", "--source-archive", "--dependency-archives"):
+                self.assertIn(flag, update_help.stdout)
+            for flags in (["--native-gs"], ["--source-archive", "own.tar.gz"], ["--dependency-archives", "own"]):
+                self.assertEqual(self.run_cli(action, "own", *tail, *flags).returncode, 2)
         for scale in ["0", "9", "-1", "2x"]:
             self.assertEqual(self.run_cli("run", "gow2", "--scale", scale).returncode, 2)
 
@@ -149,6 +156,18 @@ class CliTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("No registered native GS build", result.stderr)
             self.assertFalse((state / "logs").exists())
+        for action, tail in (("refresh-runtime", []), ("compile-vu", [self.work / "absent recordings"])):
+            flags = ["--native-gs", "--source-archive", self.work / "missing.tar.gz"]
+            if os.name == "nt":
+                flags += ["--dependency-archives", self.work / "absent dependencies"]
+            result = self.run_cli("--state-dir", state, action, "missing-fixture", *tail, *flags)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("No registered native GS build", result.stderr)
+            result = self.run_cli("--state-dir", state, action, "../escape", *tail, *flags)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Invalid game id", result.stderr)
+        self.assertFalse((state / "builds").exists())
+        self.assertFalse((self.work / "absent recordings").exists())
         result = self.run_cli("--state-dir", state, "verify", "../escape", "--native-gs")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Invalid game id", result.stderr)

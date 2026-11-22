@@ -7,6 +7,15 @@ Arguments:
   <RECORDINGS>  
 
 Options:
-      --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
-      --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
-  -h, --help                   Print help
+      --native-gs
+          Update the direct-ISO native GS profile, preserving its previous artifact
+      --project <PROJECT>
+          [env: PS2RECOMP_PROJECT=] [default: .]
+      --source-archive <SOURCE_ARCHIVE>
+          Pinned original GS source archive, as supplied to build-gs
+      --state-dir <STATE_DIR>
+          Private builds, logs and saves (default: <project>/.work/ps2recomp)
+      --dependency-archives <DEPENDENCY_ARCHIVES>
+          Verified Windows GS/SDL source archives; required on native Windows
+  -h, --help
+          Print help

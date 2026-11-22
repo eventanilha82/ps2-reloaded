@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Native ISO updates:** `compile-vu` and `refresh-runtime` accept
+  `--native-gs --source-archive`. They reuse discovery inputs in the original
+  pipeline without new exploration, with a separate stage and origin v3.
+  Publication occurs last, retaining the prior profile during failure/cancellation.
+
 - **Per-target candidates:** shared inventory/notices, explicit Cargo target
   and ELF/PE inspection. Linux uses TAR.GZ; Windows uses ZIP. macOS retains
   schema1. Extracted consumption has its own CI proof; game builds, dependency

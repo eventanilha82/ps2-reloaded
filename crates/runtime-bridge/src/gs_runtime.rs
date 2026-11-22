@@ -60,9 +60,10 @@ struct Origin {
 
 // Numeric origin versions retain strict, different source contracts. In
 // particular, format1 never accepts a missing ordinary receipt hash.
-enum AotSource {
+pub(crate) enum AotSource {
     Imported(String),
     Direct(Box<crate::gs_direct::Provenance>),
+    Incremental(Box<crate::gs_incremental::Incremental>),
 }
 
 impl<'de> Deserialize<'de> for AotSource {
@@ -87,6 +88,14 @@ impl<'de> Deserialize<'de> for AotSource {
                     .map(Self::Direct)
                     .map_err(D::Error::custom)
             }
+            Some(3) if fields.get("normal_receipt_sha256").is_none() => {
+                let source = fields.get("aot_source").ok_or_else(|| {
+                    D::Error::custom("Format3 requires incremental ISO provenance")
+                })?;
+                serde_json::from_value(source.clone())
+                    .map(Self::Incremental)
+                    .map_err(D::Error::custom)
+            }
             _ => Err(D::Error::custom(
                 "Unsupported or conflicting native AOT origin",
             )),
@@ -94,14 +103,14 @@ impl<'de> Deserialize<'de> for AotSource {
     }
 }
 
-fn valid_digest(hash: &str) -> bool {
+pub(crate) fn valid_digest(hash: &str) -> bool {
     hash.len() == 64
         && hash
             .bytes()
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
-fn valid_manifest(files: &BTreeMap<String, String>) -> bool {
+pub(crate) fn valid_manifest(files: &BTreeMap<String, String>) -> bool {
     !files.is_empty()
         && files.iter().all(|(name, hash)| {
             !name.is_empty()
@@ -121,43 +130,55 @@ impl AotSource {
                     .require_builder(std::env::consts::OS, std::env::consts::ARCH)?;
             }
             Self::Direct(source) => {
-                build
-                    .backend
-                    .require_direct_builder(std::env::consts::OS, std::env::consts::ARCH)?;
-                ensure!(
-                    source.iso_size == fs::metadata(&build.build.source)?.len()
-                        && source.disc.elf_sha256 == build.build.elf_sha256
-                        && origin.boot_elf_name.as_deref() == Some(source.disc.boot_id.as_str())
-                        && source.frames_per_round > 0
-                        && (1..=32).contains(&source.max_rounds)
-                        && build.build.exploration_halt.as_deref()
-                            == Some(source.observed_halt.as_str())
-                        && valid_digest(&source.generator_revision)
-                        && source
-                            .tools
-                            .keys()
-                            .map(String::as_str)
-                            .eq(["eerecomp", "vurecomp"])
-                        && source.tools.values().all(|s| valid_digest(s))
-                        && valid_manifest(&source.generated_files)
-                        && source
-                            .generated_files
-                            .keys()
-                            .filter(|s| s.ends_with(".cpp"))
-                            .count()
-                            == build.build.generated_units
-                        && valid_manifest(&source.discovery_files)
-                        && source.discovery_files.contains_key("entries.txt")
-                        && source.discovery_files.contains_key("explore.log")
-                        && source.aot_binding.format == 1
-                        && valid_digest(&source.aot_binding.archive_sha256)
-                        && valid_manifest(&source.aot_binding.runtime_headers),
-                    "Native direct-ISO provenance differs from its build receipt"
-                );
+                validate_direct(source, origin, build, build.build.generated_units)?
+            }
+            Self::Incremental(source) => {
+                let initial_units = source
+                    .initial_discovery
+                    .generated_files
+                    .keys()
+                    .filter(|s| s.ends_with(".cpp"))
+                    .count();
+                validate_direct(&source.initial_discovery, origin, build, initial_units)?;
+                source.validate(build.build.generated_units, &build.origin_sha256)?;
             }
         }
         Ok(())
     }
+}
+
+fn validate_direct(
+    source: &crate::gs_direct::Provenance,
+    origin: &Origin,
+    build: &NativeBuild,
+    units: usize,
+) -> Result<()> {
+    build
+        .backend
+        .require_direct_builder(std::env::consts::OS, std::env::consts::ARCH)?;
+    ensure!(
+        source.iso_size == fs::metadata(&build.build.source)?.len()
+            && source.disc.elf_sha256 == build.build.elf_sha256
+            && origin.boot_elf_name.as_deref() == Some(source.disc.boot_id.as_str())
+            && source.frames_per_round > 0
+            && (1..=32).contains(&source.max_rounds)
+            && build.build.exploration_halt.as_deref() == Some(source.observed_halt.as_str()),
+        "Native direct-ISO provenance differs from its build receipt"
+    );
+    crate::gs_incremental::AotRevision::from(source).validate(units)
+}
+pub(crate) fn aot_source(build: &NativeBuild) -> Result<AotSource> {
+    let path = build
+        .build
+        .runner
+        .parent()
+        .context("Native runner has no artifact")?
+        .join("origin.json");
+    ensure!(
+        sha256(&path)? == build.origin_sha256,
+        "Native AOT origin changed"
+    );
+    Ok(serde_json::from_slice::<Origin>(&fs::read(path)?)?.provenance)
 }
 
 pub(crate) fn runner_name() -> &'static str {
@@ -168,7 +189,7 @@ pub(crate) fn runner_name() -> &'static str {
     }
 }
 
-fn receipt_path(ctx: &ContextPaths, id: &str) -> Result<PathBuf> {
+pub(crate) fn receipt_path(ctx: &ContextPaths, id: &str) -> Result<PathBuf> {
     Ok(ctx.receipt_path(id)?.with_file_name("build-gs.json"))
 }
 
@@ -496,7 +517,7 @@ fn register_prepared(
             *expected == actual,
             "Ordinary AOT receipt changed before GS registration"
         ),
-        (AotSource::Direct(_), None) => {}
+        (AotSource::Direct(_) | AotSource::Incremental(_), None) => {}
         _ => anyhow::bail!("Native AOT registration source differs from its origin"),
     }
     ensure!(

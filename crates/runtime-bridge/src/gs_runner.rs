@@ -29,6 +29,19 @@ pub fn build_iso_and_register(
     crate::gs_direct::build_and_register(ctx, archive, id, options, cancel)
 }
 
+/// Rebuild a direct-ISO profile from recorded discovery without running it.
+/// None recordings refreshes the runtime; Some extends VU coverage.
+pub fn update_iso_and_register(
+    ctx: &ContextPaths,
+    archive: &Path,
+    id: &str,
+    dependency_archives: Option<&Path>,
+    recordings: Option<&Path>,
+    cancel: &AtomicBool,
+) -> Result<crate::gs_runtime::NativeBuild> {
+    crate::gs_direct::update_and_register(ctx, archive, id, dependency_archives, recordings, cancel)
+}
+
 #[derive(Debug, Serialize)]
 pub struct Build {
     pub backend: Backend,
@@ -87,6 +100,7 @@ pub(crate) fn inputs_with_sdl(
         "crates/runtime-bridge/src/source_patch.rs",
         "crates/runtime-bridge/src/gs_runner.rs",
         "crates/runtime-bridge/src/gs_direct.rs",
+        "crates/runtime-bridge/src/gs_incremental.rs",
         "crates/runtime-bridge/src/linux_libraries.rs",
         "crates/runtime-bridge/src/spu2.rs",
         "crates/runtime-bridge/src/gs_runtime.rs",

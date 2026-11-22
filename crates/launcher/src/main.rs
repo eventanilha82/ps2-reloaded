@@ -1,4 +1,4 @@
-use anyhow::Result;
+use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use runtime_bridge::ContextPaths;
 use std::path::PathBuf;
@@ -19,6 +19,19 @@ struct Cli {
     state_dir: Option<PathBuf>,
     #[command(subcommand)]
     command: Action,
+}
+
+#[derive(clap::Args)]
+struct NativeUpdate {
+    /// Update the direct-ISO native GS profile, preserving its previous artifact.
+    #[arg(long, requires = "source_archive")]
+    native_gs: bool,
+    /// Pinned original GS source archive, as supplied to build-gs.
+    #[arg(long, requires = "native_gs")]
+    source_archive: Option<PathBuf>,
+    /// Verified Windows GS/SDL source archives; required on native Windows.
+    #[arg(long, requires = "native_gs")]
+    dependency_archives: Option<PathBuf>,
 }
 
 #[derive(Subcommand)]
@@ -78,9 +91,18 @@ enum Action {
         native_gs: bool,
     },
     /// Compile VU programs recorded during gameplay into an existing native build.
-    CompileVu { game: String, recordings: PathBuf },
-    /// Update the runtime; regenerate EE when its generator revision changes.
-    RefreshRuntime { game: String },
+    CompileVu {
+        game: String,
+        recordings: PathBuf,
+        #[command(flatten)]
+        native: NativeUpdate,
+    },
+    /// Update the runtime; native GS rebuilds from recorded discovery inputs.
+    RefreshRuntime {
+        game: String,
+        #[command(flatten)]
+        native: NativeUpdate,
+    },
     /// Show the host, native tools and pinned runtime availability.
     Doctor,
     /// Download and verify the pinned open-source EE numeric component (bootstrap only).
@@ -168,13 +190,49 @@ fn execute(cli: Cli) -> Result<()> {
                 receipt.revision_status
             );
         }
-        Action::CompileVu { game, recordings } => {
-            let receipt = runtime_bridge::compile_vu(&ctx, &game, &recordings, &cancel)?;
-            println!("{}", serde_json::to_string_pretty(&receipt)?);
+        Action::CompileVu {
+            game,
+            recordings,
+            native,
+        } => {
+            if native.native_gs {
+                let archive = native
+                    .source_archive
+                    .as_deref()
+                    .context("Native update requires --source-archive")?;
+                let receipt = runtime_bridge::gs_runner::update_iso_and_register(
+                    &ctx,
+                    archive,
+                    &game,
+                    native.dependency_archives.as_deref(),
+                    Some(&recordings),
+                    &cancel,
+                )?;
+                println!("{}", serde_json::to_string_pretty(&receipt)?);
+            } else {
+                let receipt = runtime_bridge::compile_vu(&ctx, &game, &recordings, &cancel)?;
+                println!("{}", serde_json::to_string_pretty(&receipt)?);
+            }
         }
-        Action::RefreshRuntime { game } => {
-            let receipt = runtime_bridge::refresh_runtime(&ctx, &game, &cancel)?;
-            println!("{}", serde_json::to_string_pretty(&receipt)?);
+        Action::RefreshRuntime { game, native } => {
+            if native.native_gs {
+                let archive = native
+                    .source_archive
+                    .as_deref()
+                    .context("Native update requires --source-archive")?;
+                let receipt = runtime_bridge::gs_runner::update_iso_and_register(
+                    &ctx,
+                    archive,
+                    &game,
+                    native.dependency_archives.as_deref(),
+                    None,
+                    &cancel,
+                )?;
+                println!("{}", serde_json::to_string_pretty(&receipt)?);
+            } else {
+                let receipt = runtime_bridge::refresh_runtime(&ctx, &game, &cancel)?;
+                println!("{}", serde_json::to_string_pretty(&receipt)?);
+            }
         }
         Action::Run {
             game,

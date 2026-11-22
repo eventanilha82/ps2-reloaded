@@ -4,6 +4,7 @@ pub mod gs_backend;
 pub mod gs_component;
 mod gs_d3d12;
 mod gs_direct;
+mod gs_incremental;
 mod gs_metal;
 mod gs_resources;
 pub mod gs_runner;

@@ -91,7 +91,7 @@ not enable that executable to read new formats. Memory cards stay separate.
 
 `build` translates and compiles the game. `compile-vu` extends VU coverage;
 `refresh-runtime` rebuilds changed runtime dependencies and relinks existing
-EE/VU objects. `run` loads the ready executable. Startup still includes hashes,
+EE/VU objects for ordinary profiles. `run` loads the ready executable. Startup still includes hashes,
 loading and GPU pipeline creation; it does not translate the game every time.
 
 Rust coordinates configuration, validation and execution; the existing
@@ -107,10 +107,16 @@ and cards remain per title; general runtime fixes are shared.
 [Audio/cadence](audio-timing.md).
 
 The recompiler cache is separate from bootstrap tools. A revision derived
-from the pin and codegen adaptation accompanies generated sources; refresh
-regenerates EE only when it changes. Regeneration reuses original ELF/entries,
+from the pin and codegen adaptation accompanies generated sources; ordinary
+refresh regenerates EE only when it changes. Regeneration reuses original ELF/entries,
 keeps VU sources and writes only changed content. Failures preserve the prior
 runner/receipt; the next link does not trust the restored binary's timestamp.
+
+For native ISO profiles, `gs_incremental.rs` checks prior inputs and invokes
+`port.sh --no-explore` in a new stage. The original pipeline recompiles EE/VU;
+origin v3 separates initial discovery, current AOT and lineage. Publication
+occurs last, preserving the selected artifact and saves during failure or
+cancellation. [Flow and limits](development.md#continuing-a-direct-native-profile).
 
 ## Hardware graphics backend — under assessment
 

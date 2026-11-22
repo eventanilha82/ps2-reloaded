@@ -20,7 +20,7 @@ continua aberta.
 | `run GAME --native-gs --headless --frames N --timeout S --scale N` | No Mac, frames 1/5/8, escala padrão 1× e explícitas 1×/3×/8×, mesmo sob ambiente conflitante; FIFO/VU literais. Deadline de três segundos observa PID/PGID vivos e depois ausentes. Limites inválidos recusam antes do lançamento. | Janela/áudio/FPS reais, escalas/cenas dos jogos e novos controles Linux/Windows. |
 | `run GAME` | Caminho ordinário preservado; escala pelo manifest, integridade e staging têm provas próprias. | Aceite final após adoção do GS nativo e cobertura por plataforma. |
 | `verify GAME [--native-gs]` | Hashes, arquitetura e recursos/bibliotecas do artefato; controles de corrupção nos três hosts. | Manter a verificação alinhada às próximas origens de build. |
-| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Exigem o receipt ordinário. Compilação VU/regeneração EE e preservação têm smoke e jogos Mac. No perfil direto próprio válido, a recusa por ausência do receipt ordinário foi conferida com gravação VU real. | Implementar e qualificar o ciclo incremental dos perfis nativos diretos. |
+| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Sem seletor, mantêm o receipt ordinário. Com `--native-gs --source-archive`, atualizam o perfil ISO direto em stage separado; Mac/ambos os mixers conferem VU 1→0, dump EE/IOP/SPU2/ciclos, recusas e cancelamento/retry. | Repetição nativa Linux/Windows, jogos e distribuição. [Escopo](evidence/native-incremental.json) |
 | `doctor` | Estados reais dos mesmos caches nos três hosts; leitura sem preparo ou alteração de estado. | Readiness ampliada de distribuição e instalação limpa. |
 | `prepare-runtime-sources` (bootstrap, oculto) | Obtenção/verificação da fonte numérica fixada pelo comando público nos fluxos de preparo. | Instalação limpa e cobertura da preparação no pacote final. |
 
@@ -35,8 +35,10 @@ permanecem iguais nesse conjunto; estado/timing completos têm gates próprios.
 
 Os perfis ordinário e nativo mantêm receipts distintos. No Mac, atualizar um
 ordinário e executar `build-gs` sem `--iso` reimporta seu AOT. O perfil direto
-precisa de continuação incremental própria, preservando o artefato anterior,
-headers/AOT e saves. Esse ponto integra o trabalho aberto da M7.
+usa a continuação explícita `--native-gs --source-archive`: origem v3 com
+descoberta inicial e AOT atual separados. O pipeline original refaz EE/VU
+sem explorar novamente; os inputs, artefato anterior e saves são preservados.
+A qualificação incremental Mac não encerra a matriz M7.
 
 ## Reprodução
 
@@ -57,7 +59,7 @@ vivo. A limpeza de falha tem prazo, registra TERM/KILL e confirma a ausência
 final de PID/PGID. A repetição Linux exige o ICD Lavapipe instalado; a execução
 qualificada aqui é Mac ARM64. Jogos, FPS, AV e campanhas seguem os gates M5/M6.
 
-[Evidência e escopo](evidence/cli-options.json) ·
+[Opções de execução](evidence/cli-options.json) · [Ciclo incremental](evidence/native-incremental.json) ·
 [Testes CLI](../tests/test_cli.py) · [Staging](evidence/launch-staging.json) ·
 [Fluxo ISO nativo](evidence/native-iso-build.json) ·
 [Windows](evidence/windows-aot-host.json).
