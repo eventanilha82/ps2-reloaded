@@ -20,6 +20,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
 | `crates/runtime-bridge/src/native_tools_windows.rs` | Build nativo dos mesmos geradores EE/VU no Windows, cache próprio e verificação PE/SDK |
 | `crates/runtime-bridge/src/gs_windows.rs` | Perfil das ferramentas instaladas, opções CMake/CRT e dependências originais do GS no Windows |
+| `crates/runtime-bridge/src/sdl_windows.rs`, `native/sdl/windows/` | SDL2 original estática no Windows, prefixo privado e contratos de eventos/joystick virtual/áudio dummy |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Preparação auditada dos quatro shaders GS e header C++ embutível; [uso](../native/gs_wgpu/README.md) |
 | `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Fonte GS original verificada, extração de auxiliares e build supervisionado do componente por alvo |
 | `crates/runtime-bridge/src/macos_libraries.rs` | Fechamento transitivo, cópias e relocação de dylibs/avisos fixados no macOS |
@@ -681,3 +682,27 @@ com hashes brutos próprios, sem normalizar a saída observada. O controle de
 chave VU inválida deve emitir zero programas. Usage e ELF inválido mantêm
 seus códigos de saída. Isso valida preparação e emissão de código; o host
 AOT completo, execução do código gerado e jogos Windows mantêm aceite próprio.
+
+### SDL2 do host no Windows
+
+```sh
+prepare_gs_windows.exe --sdl-pins
+prepare_gs_windows.exe --sdl . caminho/archives
+```
+
+O segundo comando usa o mesmo ambiente x64 MSVC/Clang acima. A receita
+`sdl_windows` fixa o mesmo commit SDL2 2.32.10 do host Mac/Linux. Reutiliza o
+extrator, inventário, compiladores e supervisor de processos do GS Windows;
+compila `/MD` e instala somente no prefixo privado. O inventário conserva os
+bytes originais de 1.757 arquivos; dois links de projetos Android ficam
+explicitamente excluídos. Nenhum código SDL é adaptado.
+
+A CI exige build frio/aquecido, reutilização sem CMake, preservação dos
+artefatos e recusa de corrupção/aliases antes de ferramentas externas.
+O executável próprio vincula `SDL2::SDL2-static` desse prefixo. Confere
+eventos/janela dummy, 16 botões, seis eixos e nove posições de direcional
+virtual, além de dois ciclos reais de abertura, callbacks PCM estéreo,
+pausa/retomada e fechamento do áudio dummy. O receipt vincula fontes,
+headers, biblioteca, ferramenta e executável. Isso prepara a dependência
+do host; jogo AOT completo, janela nativa e AV/controle físicos conservam
+seus gates.

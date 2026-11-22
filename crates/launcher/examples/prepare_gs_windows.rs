@@ -1,6 +1,6 @@
 //! Original Windows GS dependencies; installs no global tools or game code.
 use anyhow::{Result, ensure};
-use runtime_bridge::{ContextPaths, gs_component, gs_windows, native_tools};
+use runtime_bridge::{ContextPaths, gs_component, gs_windows, native_tools, sdl_windows};
 use std::{
     path::PathBuf,
     sync::{
@@ -14,9 +14,15 @@ fn main() -> Result<()> {
         println!("{}", serde_json::to_string_pretty(&gs_windows::recipe()?)?);
         return Ok(());
     }
+    if args.len() == 1 && args[0] == "--sdl-pins" {
+        println!("{}", serde_json::to_string_pretty(&sdl_windows::recipe()?)?);
+        return Ok(());
+    }
     ensure!(
-        args.len() == 2 || (args.len() == 4 && args[0] == "--component"),
-        "usage: prepare_gs_windows --pins | --recompilers PROJECT | PROJECT ARCHIVE_DIRECTORY | --component PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES"
+        args.len() == 3 && args[0] == "--sdl"
+            || args.len() == 2
+            || (args.len() == 4 && args[0] == "--component"),
+        "usage: prepare_gs_windows --pins | --sdl-pins | --recompilers PROJECT | --sdl PROJECT ARCHIVE_DIRECTORY | PROJECT ARCHIVE_DIRECTORY | --component PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES"
     );
     let cancel = Arc::new(AtomicBool::new(false));
     let signal = cancel.clone();
@@ -26,6 +32,18 @@ fn main() -> Result<()> {
         println!(
             "{}",
             serde_json::to_string_pretty(&native_tools::prepare_windows(&ctx, &cancel)?)?
+        );
+        return Ok(());
+    }
+    if args.len() == 3 {
+        let ctx = ContextPaths::new(&PathBuf::from(&args[1]), None)?;
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&sdl_windows::prepare(
+                &ctx,
+                &PathBuf::from(&args[2]),
+                &cancel
+            )?)?
         );
         return Ok(());
     }

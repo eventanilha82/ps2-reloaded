@@ -19,6 +19,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/runtime-bridge/src/native_tools.rs` | Existing-recompiler cache, generator revision and EE regeneration |
 | `crates/runtime-bridge/src/native_tools_windows.rs` | Native Windows build of the same EE/VU generators, owned cache and PE/SDK verification |
 | `crates/runtime-bridge/src/gs_windows.rs` | Installed toolchain profile, CMake/CRT options and original Windows GS dependencies |
+| `crates/runtime-bridge/src/sdl_windows.rs`, `native/sdl/windows/` | Original static SDL2 on Windows, private prefix and event/virtual joystick/dummy audio contracts |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Audited preparation of four GS shaders and an embeddable C++ header; [usage](../../native/gs_wgpu/README.en.md) |
 | `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Verified original GS source, helper extraction and supervised per-target component builds |
 | `crates/runtime-bridge/src/macos_libraries.rs` | Transitive closure, copying and relocation of pinned macOS dylibs/notices |
@@ -674,3 +675,26 @@ with separate raw hashes and no normalization of observed output. A wrong
 VU key must emit zero programs. Usage and invalid ELF retain their exit
 statuses. This checks preparation and code emission; the complete AOT host,
 execution of emitted code and Windows games retain separate acceptance.
+
+### Windows host SDL2
+
+```sh
+prepare_gs_windows.exe --sdl-pins
+prepare_gs_windows.exe --sdl . path/to/archives
+```
+
+The second command uses the same x64 MSVC/Clang environment above. The
+`sdl_windows` recipe pins the same SDL2 2.32.10 commit as the Mac/Linux host.
+It reuses the Windows GS extractor, inventory, compilers and process
+supervisor, builds `/MD` and installs only into a private prefix. The
+inventory retains the original bytes of 1,757 files; two Android project
+links are explicitly excluded. No SDL code is adapted.
+
+CI requires cold/warm builds, reuse without CMake, preserved artifacts
+and refusal of corruption/aliases before external tools. The own executable
+links `SDL2::SDL2-static` from that prefix. It checks dummy window/events,
+16 buttons, six axes and nine virtual hat positions, plus two real cycles
+of dummy audio open, stereo PCM callbacks, pause/resume and close. The
+receipt binds sources, headers, library, toolchain and executable. This
+prepares the host dependency; the full AOT game host, native window and
+physical AV/controller keep their own gates.

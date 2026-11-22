@@ -485,3 +485,24 @@ source_commit = "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
 "shaders/dx11/present.fx" = "e740b08eb0f7bd074a0a7e6033f5ab9292fb601157e64aacbd9fec6174020d42"
 "shaders/dx11/shadeboost.fx" = "432c5a34e7b14e294211bf209d0cf242f4f13f51876b84a8b0a3a80b98d05fd6"
 "shaders/dx11/tfx.fx" = "1f051dfa009cf9728af7b879f8dd802f132690a52f183d04ca664a81f8b8ab8f"
+
+# Existing SDL host dependency, built privately with the Windows /MD toolchain.
+[sdl_windows]
+source_commit = "5d249570393f7a37e037abf22cd6012a4cc56a71"
+
+[[sdl_windows.dependency]]
+name = "SDL2"
+version = "2.32.10"
+url = "https://codeload.github.com/libsdl-org/SDL/tar.gz/5d249570393f7a37e037abf22cd6012a4cc56a71"
+archive = "SDL2-source.tar.gz"
+archive_sha256 = "10f1194f8d2e4a73ca1c7c553b3189d0b68ab9ef3544e8d2a268e4429456b373"
+archive_bytes = 7890728
+root = "SDL-5d249570393f7a37e037abf22cd6012a4cc56a71"
+files = 1757
+bytes = 78983936
+tree_sha256 = "2f4f6a9ce5740a3aee7dd2eb9ed7dd21adc2030cf4ac9293c2fc297401fca27c"
+license = "Zlib"
+notices = ["LICENSE.txt"]
+cmake_subdir = ""
+cmake_args = ["SDL_SHARED=OFF", "SDL_STATIC=ON", "SDL_TEST=OFF", "SDL_TESTS=OFF", "SDL_SOURCE_VERSION=2.32.10-g5d2495703-reloaded"]
+exclude = ["SDL-5d249570393f7a37e037abf22cd6012a4cc56a71/android-project-ant/AndroidManifest.xml", "SDL-5d249570393f7a37e037abf22cd6012a4cc56a71/android-project-ant/src"]

@@ -9,6 +9,7 @@ on:
       - scripts/windows_probe.ps1
       - scripts/windows_gs_component.ps1
       - scripts/windows_recompilers.ps1
+      - scripts/windows_sdl.ps1
       - scripts/recompiler_smoke.py
       - tests/ee_fixture.py
       - tests/fixtures/recompiler-contract.json
@@ -18,6 +19,7 @@ on:
       - scripts/disc_bridge.py
       - native/gs_wgpu/source.json
       - native/gs_wgpu/**
+      - native/sdl/**
       - patches/**
       - third_party/pins.toml
       - crates/**
@@ -34,7 +36,7 @@ concurrency:
 
 jobs:
   preflight:
-    name: Windows x86_64 CLI, recompilers and software D3D12
+    name: Windows x86_64 CLI, recompilers, SDL and software D3D12
     runs-on: windows-2022
     timeout-minutes: 30
     steps:

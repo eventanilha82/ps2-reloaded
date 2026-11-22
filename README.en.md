@@ -13,6 +13,12 @@ registration; compatibility is recorded per game, edition and platform.
 The final gate includes a previously untested third title, from ISO through
 gameplay, save/load and build reuse.
 
+Physics, collisions, AI and animation continue to run through the recompiled
+original game logic. The shared runtime provides CPU/devices, rendering,
+audio, input and persistence. Each new title follows this same pipeline;
+fixes address the shared mechanism and enter regression checks for the
+previously verified games.
+
 We reuse most of the required technical foundation: EE/VU recompilers, PS2
 runtime, GS, IOP, SPU2, IPU and native host from **PS2 Web Recomp, by Samir
 Nuri and contributors**. Upstream already provides native execution and

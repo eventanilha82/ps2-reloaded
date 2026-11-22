@@ -16,6 +16,7 @@ mod linux_libraries;
 mod macos_libraries;
 mod native_inputs;
 pub mod native_tools;
+pub mod sdl_windows;
 mod source_patch;
 pub mod spu2;
 #[cfg(windows)]

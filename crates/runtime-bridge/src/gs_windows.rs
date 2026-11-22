@@ -61,8 +61,13 @@ pub fn recipe() -> Result<Recipe> {
         result.dependency.len() == 7,
         "Windows GS dependency closure changed; review its sources"
     );
+    validate_dependencies(&result.dependency)?;
+    Ok(result)
+}
+
+pub(crate) fn validate_dependencies(dependencies: &[Dependency]) -> Result<()> {
     let mut names = std::collections::BTreeSet::new();
-    for p in &result.dependency {
+    for p in dependencies {
         ensure!(
             relative(&p.name)
                 && !p.name.contains('/')
@@ -89,7 +94,7 @@ pub fn recipe() -> Result<Recipe> {
             p.name
         );
     }
-    Ok(result)
+    Ok(())
 }
 pub(crate) fn cmake_path(path: &Path) -> Result<String> {
     Ok(paths::simplify_extended_length(path)
@@ -225,7 +230,7 @@ pub(crate) fn verify_toolchain(tools: &Toolchain) -> Result<()> {
     }
     Ok(())
 }
-fn prepare_sources(
+pub(crate) fn prepare_sources(
     ctx: &ContextPaths,
     parent: &Path,
     archives: &Path,

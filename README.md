@@ -13,6 +13,12 @@ cadastro manual; a compatibilidade é registrada por jogo, edição e plataforma
 O gate final inclui um terceiro título ainda não testado, desde a ISO até
 gameplay, save/load e reutilização do build.
 
+Física, colisões, IA e animações continuam sendo calculadas pela lógica
+original recompilada. O runtime compartilhado fornece CPU/dispositivos,
+renderização, áudio, input e persistência. Cada novo título percorre esse
+mesmo fluxo; ajustes corrigem o mecanismo comum e entram na regressão dos
+jogos já verificados.
+
 Reutilizamos a maior parte da base técnica necessária: recompiladores EE/VU,
 runtime PS2, GS, IOP, SPU2, IPU e host nativo do **PS2 Web Recomp, de Samir
 Nuri e contribuidores**. O upstream já oferece execução nativa e wgpu.
