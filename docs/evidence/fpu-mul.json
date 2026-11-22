@@ -1,0 +1,581 @@
+{
+  "format": 1,
+  "date": "2026-11-22",
+  "contribution": "C112",
+  "base_main": "4e105e88bf7384e31f91a66d72303abec5aecb7e",
+  "scope": "General EE multiplication product shared by all six scalar product consumers, using original pinned PS2Float Booth code. No game-specific rule or guest modification.",
+  "implementation": {
+    "component": "native/ee_fpu",
+    "source_revision": "0392a64e992ac3fa5445dbe484933616cb204674",
+    "license": "GPL-3.0-or-later",
+    "original_bodies_reused": true,
+    "product_consumers": [
+      "MUL.S",
+      "MULA.S",
+      "MADD.S",
+      "MADDA.S",
+      "MSUB.S",
+      "MSUBA.S"
+    ],
+    "Fs_Ft_order_preserved": true,
+    "host_IEEE_multiply_used": false,
+    "Add_Sub_FCR31_hidden_ACC_latch_VU_and_ABI_unchanged": true,
+    "recipe_SHA256": "213ca53463299e239e9bf1b758afa643c912ff913ba5d0ed6178a6a099e552b5",
+    "interface_SHA256": "801c54cb79d188e7f27c236675df2dbf3ff2ee06fd7e7835c853ea3de62712e5",
+    "derived_source_SHA256": "3c9ea6e90861819cdbdbd3e08e40091b0c841e0776e102e5677b03e36a3da0cd",
+    "codegen_SHA256": "7feb1c40218685bf14fe66cf5470b91ea3030aca2ed8158adb942a8c1291f410",
+    "GS_CMake_identity_reaudited_without_weakening_hash_guard": true
+  },
+  "published_numeric_oracle": {
+    "provenance": {
+      "kind": "published-third-party-console-observations",
+      "source_reference": "ps2autotests-ee-div",
+      "url": "https://github.com/unknownbrackets/ps2autotests",
+      "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+      "license": "ISC",
+      "notice": "licenses/ps2autotests-ISC.txt",
+      "sources": [
+        {
+          "path": "tests/cpu/ee_fpu/muldiv.cpp",
+          "sha256": "d5a2176e53a948f5cb94ea2f9bf8a3775fa5414113680b46dbd68b5400124689"
+        },
+        {
+          "path": "tests/cpu/ee_fpu/shared.h",
+          "sha256": "30ea059b35a90fb81db40a9b31a2f244c4e65128d7c6fa61589db0fbcdc30084"
+        },
+        {
+          "path": "tests/cpu/ee_fpu/muldiv.expected",
+          "sha256": "b6fd66aa99dff116f89968f4186180ac86ed673aa5d5a00a13841da8d9fa8da4"
+        }
+      ],
+      "method": "Literal result columns; named operands resolved from pinned shared.h. MULA is observed with the original MADD(-0,+0) ACC readout.",
+      "numeric_model_used_for_expectations": false,
+      "physical_execution_of_our_fixture": false,
+      "limits": [
+        "Finite published numeric results, not our own console captures.",
+        "No FCR31, hidden ACC overflow history, MAC/VU or timing qualification."
+      ]
+    },
+    "observations": "tests/fixtures/fpu-mul-observations.json",
+    "frozen_fixture": "tests/fixtures/fpu-mul-reference.json",
+    "fixture": "tests/fpu_mul_fixture.py",
+    "records": 72,
+    "records_by_op": {
+      "MUL.S": 36,
+      "MULA.S": 36
+    },
+    "distinct_register_alias_contexts": 144,
+    "own_normal_cancellation_controls": 4,
+    "not148_independent_hardware_measurements": true
+  },
+  "permanent_native_gate": {
+    "command": "python3 scripts/ee_reference_smoke.py --suite fpu-mul",
+    "cases": 148,
+    "whole_mailbox_bytes": 4864,
+    "whole_mailbox_equal": true,
+    "expected_mailbox_SHA256": "f3818e2bfb9426daf8200ceb1450ef994cf57948f31128c462ab7d8814c32ab1",
+    "ELF_SHA256": "4ac4f08928565d550440fd00d4a5727022e2a99679a78164ec24d94f5c154bfd",
+    "current_generated_helper_calls": 300,
+    "literal_expectations_without_numeric_model": true,
+    "register_ACC_and_canary_preservation_are_own_contracts": true,
+    "FCR31_observed": false,
+    "physical_console_execution_of_our_fixture": false,
+    "baseline_144_context_result_failures": 12,
+    "discarded_two_opcode_candidate_cancellation_failures": 4,
+    "all_child_processes_closed": true
+  },
+  "broader_arithmetic_diagnostic": {
+    "published_rows": 308,
+    "baseline_failed_by_op": {
+      "mul": 3,
+      "mula": 3,
+      "madd": 6,
+      "madda": 6,
+      "msub": 8,
+      "msuba": 8
+    },
+    "current_failed_by_op": {
+      "mul": 0,
+      "mula": 0,
+      "madd": 3,
+      "madda": 3,
+      "msub": 5,
+      "msuba": 5
+    },
+    "corrected_rows": 18,
+    "new_failed_rows": 0,
+    "changed_mailbox_words": 27,
+    "current_helper_calls": 616,
+    "all_remaining_cases": [
+      {
+        "line": 57,
+        "op": "madd",
+        "expected": 2147483647,
+        "actual": 0
+      },
+      {
+        "line": 59,
+        "op": "madd",
+        "expected": 4294967295,
+        "actual": 0
+      },
+      {
+        "line": 63,
+        "op": "madd",
+        "expected": 2147483647,
+        "actual": 0
+      },
+      {
+        "line": 118,
+        "op": "madda",
+        "expected": 2147483647,
+        "actual": 0
+      },
+      {
+        "line": 120,
+        "op": "madda",
+        "expected": 4294967295,
+        "actual": 0
+      },
+      {
+        "line": 124,
+        "op": "madda",
+        "expected": 2147483647,
+        "actual": 0
+      },
+      {
+        "line": 178,
+        "op": "msub",
+        "expected": 4294967295,
+        "actual": 0
+      },
+      {
+        "line": 182,
+        "op": "msub",
+        "expected": 2147483647,
+        "actual": 0
+      },
+      {
+        "line": 191,
+        "op": "msub",
+        "expected": 4294967295,
+        "actual": 4286578686
+      },
+      {
+        "line": 193,
+        "op": "msub",
+        "expected": 2147483647,
+        "actual": 2139095038
+      },
+      {
+        "line": 204,
+        "op": "msub",
+        "expected": 4294967295,
+        "actual": 4286578684
+      },
+      {
+        "line": 239,
+        "op": "msuba",
+        "expected": 4294967295,
+        "actual": 0
+      },
+      {
+        "line": 243,
+        "op": "msuba",
+        "expected": 2147483647,
+        "actual": 0
+      },
+      {
+        "line": 252,
+        "op": "msuba",
+        "expected": 4294967295,
+        "actual": 4286578686
+      },
+      {
+        "line": 254,
+        "op": "msuba",
+        "expected": 2147483647,
+        "actual": 2139095038
+      },
+      {
+        "line": 265,
+        "op": "msuba",
+        "expected": 4294967295,
+        "actual": 4286578684
+      }
+    ],
+    "full_MAC_gate_passed": false,
+    "FCR31_and_hidden_ACC_overflow_history_qualification": false
+  },
+  "original_software_reference": {
+    "version": "PCSX2 2.8.2",
+    "binary_SHA256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_archive_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "same_own_ELF": true,
+    "recompiler_differing_contexts": 75,
+    "interpreter_differing_contexts": 63,
+    "all_four_primary_cancellation_results_zero_in_both_modes": true,
+    "not_a_claim_of_four_complete_records_equal": true,
+    "only_one_complete_cancellation_record_equal_in_each_mode": true,
+    "no_replacement_of_published_numeric_expectations": true,
+    "surfaceless_and_Null_audio": true,
+    "no_new_BIOS_copies": true,
+    "all_processes_closed": true
+  },
+  "prior_divide_unit_regression": {
+    "cases": 359,
+    "whole_mailbox_bytes": 5808,
+    "whole_mailbox_equal": true
+  },
+  "real_games": {
+    "backend": "GS/Metal",
+    "SPU2": "pcsx2",
+    "scale": 2,
+    "new_current_production_runs": 4,
+    "controlled_counterfactual_runs": 8,
+    "retained_C111_baseline_runs": 4,
+    "seed_snapshot_frame": 3005,
+    "saved_snapshot_frame": 3030,
+    "stop_frame": 3031,
+    "not_an_assertion_of25_executed_frames": true,
+    "all_baseline_state_pairs_equal": false,
+    "all_inputs_preserved": true,
+    "cards_preserved": true,
+    "physical_window_audio_or_FPS_qualification": false,
+    "games": {
+      "gow2": {
+        "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_SHA256": "1932f81ee8fed516f930179c74ac839ea9edea640dc129fbce2b7a3e6b81c447",
+        "origin_SHA256": "afdf81d90d8c08821a78f90d206f1c3140cfe33c5485756dc79770ec24c6ecaf",
+        "generated_units": 159,
+        "shared_product_static_calls": 3986,
+        "EE_units_changed": 100,
+        "only_product_dispatch_changed_in_generated_CPP": true,
+        "VU_sources_discovery_and_Metal_resources_preserved": true,
+        "snapshot_format": 17,
+        "GS_session_format": 5,
+        "replays": {
+          "unchanged": {
+            "checks_against_C111": {
+              "whole_raw_state_equal": false,
+              "whole_WAV_and_PCM_equal": true,
+              "cycles_and_stop_equal": false,
+              "two_images_equal": false
+            },
+            "stop_before": [
+              "3031",
+              "14912868966",
+              "frame limit reached"
+            ],
+            "stop_current": [
+              "3031",
+              "14912868965",
+              "frame limit reached"
+            ],
+            "raw_diff": {
+              "whole_raw_equal": false,
+              "different_common_bytes": 6728631,
+              "length_delta": -710,
+              "first_different_offsets": [
+                52,
+                188,
+                189,
+                608,
+                612,
+                634,
+                636,
+                637,
+                708,
+                808,
+                824,
+                844,
+                856,
+                884,
+                888,
+                896
+              ]
+            },
+            "current_snapshot_SHA256": "7f109ac347cb891029adbdc482a1acf7fc81b6f0998ccb85a389fd4a4caf483f",
+            "current_PCM_SHA256": "3bd9faf2d71205535a813511c4637f29697a6dda4a916ea17f8f99f697a605d9",
+            "current_images": {
+              "frame_03030.ppm": {
+                "SHA256": "8492e6b41621bce916ee8dde19da8e67a4b2e00d695ecddf0c62015a4cee7e81",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "cc8a7b837bccb5f03c7732d30be26fe964eb8be44036053ff71bbcdca2d85b3d",
+                "bytes": 2752528
+              }
+            },
+            "VU_interpreted_calls": 0,
+            "card_preserved": true
+          },
+          "control": {
+            "checks_against_C111": {
+              "whole_raw_state_equal": false,
+              "whole_WAV_and_PCM_equal": false,
+              "cycles_and_stop_equal": false,
+              "two_images_equal": false
+            },
+            "stop_before": [
+              "3031",
+              "14912868966",
+              "frame limit reached"
+            ],
+            "stop_current": [
+              "3031",
+              "14912868962",
+              "frame limit reached"
+            ],
+            "raw_diff": {
+              "whole_raw_equal": false,
+              "different_common_bytes": 6716722,
+              "length_delta": 462,
+              "first_different_offsets": [
+                52,
+                188,
+                220,
+                236,
+                608,
+                612,
+                634,
+                635,
+                636,
+                708,
+                808,
+                916,
+                917,
+                920,
+                921,
+                922
+              ]
+            },
+            "current_snapshot_SHA256": "385841b3b82825bbb13c2d0c5e76fa2feb95a21e54289f35591310f5e41368c7",
+            "current_PCM_SHA256": "a994483e5f481bc95d58addb014be890fb72facb5f86788d07f064875704dd80",
+            "current_images": {
+              "frame_03030.ppm": {
+                "SHA256": "acffe9903456459d31e3e52414a16c7790d20088aba9bce595833d8d97a922b9",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "ecaa2aa52705bd31ea9ee9ccb2a149a27555f8d51a305bdf4cf2c94aee2741bf",
+                "bytes": 2752528
+              }
+            },
+            "VU_interpreted_calls": 0,
+            "card_preserved": true
+          }
+        },
+        "input_control": {
+          "whole_state_changes": true,
+          "PCM_changes": true,
+          "image_samples_change": true
+        },
+        "counterfactual": {
+          "private_binary_same_for_both_numeric_arms": true,
+          "all_other_runtime_objects_unchanged": 25,
+          "two_inputs_per_arm": true,
+          "old_return_reproduces_C111_all_four_fields": true,
+          "new_return_reproduces_current_all_four_fields": true,
+          "cause_isolated_to_numeric_return": true,
+          "not_independent_PS2_scene_acceptance": true
+        },
+        "cached_public_boot": {
+          "public_cached_run": true,
+          "frames": 120,
+          "scale": 2,
+          "cache_files_preserved_SHA256_mtime_mode": 1155,
+          "no_new_build_or_artifact": true,
+          "card_preserved": true,
+          "log_SHA256": "d58dafde4b59a024aee522ebf66f26707566426d55dfc7dd061ae6fd9d87d936",
+          "runner_SHA256": "1932f81ee8fed516f930179c74ac839ea9edea640dc129fbce2b7a3e6b81c447"
+        }
+      },
+      "gow1": {
+        "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_SHA256": "3cbadcca51243de681086fcc8dbd1c8813054c90f3eab86d7726e8b59219b892",
+        "origin_SHA256": "d0e82b4828d8c026fbf4705fcbab5178d369c5ee741455f67a411f24cce706a2",
+        "generated_units": 138,
+        "shared_product_static_calls": 3126,
+        "EE_units_changed": 83,
+        "only_product_dispatch_changed_in_generated_CPP": true,
+        "VU_sources_discovery_and_Metal_resources_preserved": true,
+        "snapshot_format": 17,
+        "GS_session_format": 5,
+        "replays": {
+          "unchanged": {
+            "checks_against_C111": {
+              "whole_raw_state_equal": false,
+              "whole_WAV_and_PCM_equal": true,
+              "cycles_and_stop_equal": false,
+              "two_images_equal": false
+            },
+            "stop_before": [
+              "3031",
+              "14912868967",
+              "frame limit reached"
+            ],
+            "stop_current": [
+              "3031",
+              "14912868962",
+              "frame limit reached"
+            ],
+            "raw_diff": {
+              "whole_raw_equal": false,
+              "different_common_bytes": 6668447,
+              "length_delta": 1209,
+              "first_different_offsets": [
+                52,
+                53,
+                608,
+                612,
+                616,
+                620,
+                621,
+                635,
+                636,
+                708,
+                808,
+                924,
+                925,
+                926,
+                940,
+                980
+              ]
+            },
+            "current_snapshot_SHA256": "a6d646de11aad9276ee34ceb8288fb68f5c7cbfaf8e53bfa1c04aab350ad1c8d",
+            "current_PCM_SHA256": "51f09b343d06e1fbcaae63545284f30bee6fc99f929785f98e2dea8383f24662",
+            "current_images": {
+              "frame_03030.ppm": {
+                "SHA256": "3156946b1be7505e3c2abdb22360dfeb967fca93d1d48756e8374448a4b0e84e",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "ac5c65da54b999488aa4dd4a6aacc288c7840201ba2cab0b1dde8f332a2cf09c",
+                "bytes": 2752528
+              }
+            },
+            "VU_interpreted_calls": 0,
+            "card_preserved": true
+          },
+          "control": {
+            "checks_against_C111": {
+              "whole_raw_state_equal": false,
+              "whole_WAV_and_PCM_equal": false,
+              "cycles_and_stop_equal": false,
+              "two_images_equal": false
+            },
+            "stop_before": [
+              "3031",
+              "14912868961",
+              "frame limit reached"
+            ],
+            "stop_current": [
+              "3031",
+              "14912868964",
+              "frame limit reached"
+            ],
+            "raw_diff": {
+              "whole_raw_equal": false,
+              "different_common_bytes": 7027840,
+              "length_delta": -1203,
+              "first_different_offsets": [
+                52,
+                53,
+                608,
+                612,
+                616,
+                620,
+                628,
+                633,
+                636,
+                708,
+                795,
+                808,
+                824,
+                844,
+                856,
+                924
+              ]
+            },
+            "current_snapshot_SHA256": "6d0696cf2ea2bf20fe35bdcae3d297d2a318a73da1f58def6e4ea0cdd5699dee",
+            "current_PCM_SHA256": "070bd4aff1584fda860ee44156dc39c5a82e4e3d9623a37fa4508f0fb13381c6",
+            "current_images": {
+              "frame_03030.ppm": {
+                "SHA256": "bfb2aa48ce39897a38f4968eb1e1b4543745f44be24095fae311c0cbf6a99ce2",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "6de3c9b59b564c1aeb9052ef3cbd3cc4a9cf3023ebf13610c41527ac9d9cd2d6",
+                "bytes": 2752528
+              }
+            },
+            "VU_interpreted_calls": 0,
+            "card_preserved": true
+          }
+        },
+        "input_control": {
+          "whole_state_changes": true,
+          "PCM_changes": true,
+          "image_samples_change": true
+        },
+        "counterfactual": {
+          "private_binary_same_for_both_numeric_arms": true,
+          "all_other_runtime_objects_unchanged": 25,
+          "two_inputs_per_arm": true,
+          "old_return_reproduces_C111_all_four_fields": true,
+          "new_return_reproduces_current_all_four_fields": true,
+          "cause_isolated_to_numeric_return": true,
+          "not_independent_PS2_scene_acceptance": true
+        },
+        "cached_public_boot": {
+          "public_cached_run": true,
+          "frames": 120,
+          "scale": 2,
+          "cache_files_preserved_SHA256_mtime_mode": 998,
+          "no_new_build_or_artifact": true,
+          "card_preserved": true,
+          "log_SHA256": "6a5d9312fdafbc69ce70d3c672369c794a32aca364efe48ca2cbcae446a23bf2",
+          "runner_SHA256": "3cbadcca51243de681086fcc8dbd1c8813054c90f3eab86d7726e8b59219b892"
+        }
+      }
+    }
+  },
+  "normal_checks": {
+    "command": "scripts/check.sh",
+    "Python_tests": 108,
+    "runtime_Rust_tests": 60,
+    "manifest_Rust_tests": 3,
+    "snapshot_Rust_tests": 1,
+    "fmt_clippy_build": true
+  },
+  "private_receipts_SHA256": {
+    ".work/m5-fpu-multiply/2026-11-22/C112-reference-01/result.json": "325a72ad9f44da61d8de1a748a148ff6663ea0d9b354855575d0a57c6453a123",
+    ".work/m5-fpu-multiply/2026-11-22/C112-aot-baseline-02/result.json": "c3c800f225361a29eeae8e58a8ca4e15cdc3cfb6096d389741faffbb924eeec7",
+    ".work/m5-fpu-multiply/2026-11-22/C112-aot-coherent-01/result.json": "6ecfc4a89670e1f023a7b17c78ab6698913fd0c1643cb197790568acfcd11c5a",
+    ".work/m5-fpu-multiply/2026-11-22/C112-public-coherent-01/result.json": "97da35eb4f971347429967d52e5d664177e1a7fcf5c5b50170d71a480144988a",
+    ".work/m5-fpu-multiply/2026-11-22/C112-cancellation-measure-01/result.json": "376ae42dd00ee6f39cc2f25ec3669548b698a01ce19ab007f32d50133bbb86ab",
+    ".work/m5-fpu-multiply/2026-11-22/C112-reference-coherence-02/result.json": "1c935b8b26a06aba15e07203c2199c4c81a40d24aec9fe0237305bc1a27f0f70",
+    ".work/m5-fpu-multiply/2026-11-22/C112-prior-divunit-01/result.json": "1bc18aff21145852c8a60389ab278d166af7f52bbd68784ec6e9be5bbf366312",
+    ".work/m5-fpu-multiply/2026-11-22/C112-GS-CMake-audit-01/result.json": "e70fd346a2218eca0d8b82616732b358ff42b20f42b294ce16a6513774e30aed",
+    ".work/m5-fpu-multiply/2026-11-22/C112-retail-coherent-01/result.json": "cf540f97edb65175dcd12632d66cd9fd99b404ae6e58444edeb960aed354c738",
+    ".work/m5-fpu-multiply/2026-11-22/C112-retail-coherent-replays-01/result.json": "0932d0ff1030a5e75334739c6823b46a48150a65aebe74ee162c2690576de8ed",
+    ".work/m5-fpu-multiply/2026-11-22/C112-public-cache-01/result.json": "1f3c850561d9d9ec9115d43782c0f74b111aea5ae93c9853a881556f40f8d418",
+    ".work/m5-fpu-multiply/2026-11-22/C112-checks-final-01/result.json": "6e120dbccc3254d7bcd869eb557830bbad6b824d5fc78dd3adc75f7e5b337f16",
+    ".work/m5-fpu-multiply/2026-11-22/C112-aot-coherent-01/rowwise-audit.json": "b1f4698d4aad211f0d617f9b51e4b25a9185aa342d7bc4b08403e2c7c07fe85a",
+    ".work/m5-fpu-multiply/2026-11-22/C112-coherent-counter-gow2-01/build/result.json": "314462eac99ff18a9489ea1558bf804e5b487d6040e0cb2b5a1efac3969925b1",
+    ".work/m5-fpu-multiply/2026-11-22/C112-coherent-counter-gow2-01/replay/result.json": "e46ec3c76c7d219f30a22caefb2596e32e3c6479b9a6a7d4f7aaae51db807066",
+    ".work/m5-fpu-multiply/2026-11-22/C112-coherent-counter-gow1-01/build/result.json": "40cc25ce4ef29eeb8fa48a2b7eb53dc3caef427aa9fbd8740f6ea1380a7a2499",
+    ".work/m5-fpu-multiply/2026-11-22/C112-coherent-counter-gow1-01/replay/result.json": "b59cc0c2367abf394c09a7be037e674f1c64919be44129561422939e835a0157"
+  },
+  "limits": [
+    "Finite third-party console data and own transport/coherence contracts, not exhaustive arithmetic or new physical-console observations.",
+    "Sixteen MAC numeric cases, Add/Sub composition, hidden ACC overflow history, arithmetic flags, VU and timing remain open.",
+    "Real-game states, image samples and stop cycles differ from C111; controlled arithmetic-return arms isolate the cause, but do not qualify which complete scene is PS2-faithful.",
+    "Two input sequences per game are short offscreen continuations with dummy audio. No independent campaign, input hardware, physical audio/window, AV sync or sustained FPS acceptance.",
+    "Canonical PCM/WAV hashes and sizes are retained; raw audio payload is not stored. States and images remain losslessly recoverable in private evidence.",
+    "M5, M6 and M7 remain incomplete."
+  ]
+}

@@ -46,12 +46,20 @@ antes da adoção. A matriz do caminho normal wgpu e as demais plataformas
 mantêm aceite separado. [Build](evidence/gs-metal-build.json),
 [C48](evidence/video-timing.json), [saves](evidence/gow1-save-slots.json).
 
-Os runners GS/Metal atuais dos dois jogos foram atualizados pela CLI,
-preservando código gerado e descoberta EE/VU. Em continuações pareadas 2×,
+Na atualização de superfície Metal C111, os runners dos dois jogos passaram
+pela CLI preservando código gerado e descoberta EE/VU. Em continuações pareadas 2×,
 com input igual e controle alterado, estado inteiro, PCM, ciclos e duas
 imagens coincidem com os runners anteriores. Cache e cards são preservados;
 janela/escuta/FPS e campanha mantêm aceite próprio.
 [Regressão da atualização](evidence/metal-surface-games.json).
+
+A revisão de multiplicação EE C112 regenera o EE dos dois jogos, conservando
+VU, descoberta, GS e cards. Duas sequências por jogo completam retomadas 2×
+com zero chamadas VU interpretadas e abertura pelo cache. Estado, imagens
+e ciclos diferem de C111; um controle com o mesmo AOT/GS reproduz cada versão
+ao selecionar apenas o retorno aritmético. Isso isola a causa, mantendo
+fidelidade independente, progressão e timing abertos.
+[Escopo da multiplicação](evidence/fpu-mul.json).
 
 O modo direto `build-gs --iso` tem prova com ISO própria no Mac e na CI
 Linux x86_64/Lavapipe: descoberta EE/VU, AOT, execução, FIFO e retomada

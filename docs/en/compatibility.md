@@ -46,11 +46,19 @@ acceptance before adoption. The ordinary wgpu matrix and other platforms
 retain separate acceptance gates. [Build](../evidence/gs-metal-build.json),
 [C48](../evidence/video-timing.json), [saves](../evidence/gow1-save-slots.json).
 
-Both current GS/Metal game runners were updated through the CLI, preserving
-generated code and EE/VU discovery. Paired 2× continuations with unchanged
+In the C111 Metal surface update, both game runners were updated through the
+CLI, preserving generated EE/VU code and discovery. Paired 2× continuations with unchanged
 input and a changed control match prior runners in whole state, PCM, cycles
 and two images. Cache/cards are preserved; windows/listening/FPS and campaigns
 retain separate acceptance. [Update regression](../evidence/metal-surface-games.json).
+
+The C112 EE multiplication revision regenerates EE for both games while
+retaining VU, discovery, GS and cards. Two sequences per game complete 2×
+restores with zero interpreted VU calls and cached reopening. States, images
+and cycles differ from C111; a control with the same AOT/GS reproduces each
+version by selecting only the arithmetic return. This isolates the cause;
+independent fidelity, progression and timing remain open.
+[Multiplication scope](../evidence/fpu-mul.json).
 
 Direct `build-gs --iso` has an own-ISO proof on Mac and Linux x86_64/
 Lavapipe CI: EE/VU discovery, AOT, execution, FIFO and whole-state continuation.

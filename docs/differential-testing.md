@@ -14,6 +14,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | EE contra PCSX2 | Mesmo ELF próprio, 52 casos e 896 bytes iguais nos dois modos EE da referência e no AOT nativo | Valores finitos; estados completos e timing continuam abertos |
 | Condição de desvio DMA | Seis bits de condição publicados, oito contratos BC0 de delay/annul próprios, 352 bytes; 196.914 controles MMIO/estado | ELF próprio não executado em console; timing DMA e comportamento dos jogos têm [gates próprios](evidence/dma-condition.json) |
 | Controle FPU contra observações de hardware | 77 casos próprios de CFC1/CTC1 e 1.296 bytes comparados a resultados publicados do ps2autotests | Dados de terceiros; nosso ELF não foi executado em console físico |
+| Produto multiplicativo EE | 72 linhas publicadas em 148 contextos/4.864 bytes, aliases e quatro cancelamentos próprios | Diagnóstico MAC ampliado conserva 16 divergências; flags, latch ACC, VU e timing abertos |
 | Divisão EE | 76 casos/1.280 bytes: 36 resultados DIV.S publicados, dois estados iniciais de flags e aliases de destino | Flags projetados pelo contrato; variantes próprias não executadas em console físico |
 | Raiz EE | 46 casos/800 bytes: todos os 21 resultados SQRT.S publicados, flags preenchidos e aliases de destino | Flags por contrato; ELF próprio não executado em console físico |
 | Resultado RSQRT EE | 125 slots/2.064 bytes contra 39 observações publicadas; aliases, delay e loops próprios | Cobertura finita; sem nova captura em console |
@@ -208,6 +209,39 @@ finito descrito em [replays](#replays-e-revisões-de-aritmética). [Dados, contr
 
 ```sh
 python3 scripts/ee_reference_smoke.py --suite fpu-minmax
+```
+
+## Produto multiplicativo EE
+
+Os seis opcodes EE `MUL/MULA/MADD/MADDA/MSUB/MSUBA` usam o mesmo produto
+`PS2Float::Mul`, com os corpos Booth da revisão fixada. A ordem Fs/Ft é
+significativa: `3f800000 × 3fffffff` produz `3ffffffe`; a ordem inversa
+produz `3fffffff` nas observações publicadas. A extração amplia a unidade
+numérica existente; Add/Sub, FCR31, latch ACC, VU e formato de snapshot
+conservam seus contratos anteriores.
+
+O [muldiv.expected fixado](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/muldiv.expected)
+fornece 36 resultados MUL e 36 MULA. A fixture própria verifica destinos
+separados/aliases, ACC, FPRs e canários: 144 contextos, mais quatro controles
+de cancelamento entre opcodes, totalizando 148 contextos/4.864 bytes. Os
+resultados numéricos são literais publicados; preservação e cancelamento são
+contratos próprios. O programa não observa FCR31 nem foi executado em console.
+
+O AOT atual confere o mailbox inteiro, incluindo os quatro cancelamentos.
+No diagnóstico separado de 308 linhas MUL/MULA/MADD/MADDA/MSUB/MSUBA, as
+divergências caem de 34 para 16: MUL/MULA coincidem, enquanto permanecem
+3 MADD, 3 MADDA, 5 MSUB e 5 MSUBA divergentes. MAC completo exige tratar a
+composição e o histórico de overflow de ACC; recriar esse estado somente
+pelos bits do acumulador perde o latch. Esse conjunto mantém aceite aberto.
+
+O núcleo original PCSX2 2.8.2 produz zero no resultado primário dos quatro
+cancelamentos nos dois modos EE. Seus mailboxes inteiros conservam 75 e 63
+contextos divergentes, respectivamente no recompilador e interpretador;
+essa configuração ele não substitui os valores de console publicados.
+Builds/replays dos GoWs e seus limites ficam na [evidência C112](evidence/fpu-mul.json).
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-mul
 ```
 
 ## Divisão EE

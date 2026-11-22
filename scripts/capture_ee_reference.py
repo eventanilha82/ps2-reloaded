@@ -25,6 +25,7 @@ from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_minmax_fixture import fixture as fpu_minmax_fixture
+from fpu_mul_fixture import fixture as fpu_mul_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from vif_fixture import fixture as vif_fixture
@@ -32,7 +33,7 @@ from vu_clip_fixture import fixture as vu_clip_fixture
 
 GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
-              "fpu-minmax": fpu_minmax_fixture,
+              "fpu-minmax": fpu_minmax_fixture, "fpu-mul": fpu_mul_fixture,
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
               "vif": vif_fixture, "vu-clip": vu_clip_fixture}
 

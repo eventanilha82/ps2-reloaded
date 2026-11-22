@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "elf_sha256": "4ac4f08928565d550440fd00d4a5727022e2a99679a78164ec24d94f5c154bfd",
+  "fixture_generator_sha256": "a32721c6a59588609322a9686a8047bcca7f71ee1192014a0424aaf983fae403",
+  "observations_sha256": "9a5c22dbb233b4aa98fc4896d7fcdaf6ee5e5a0059b7b91d428f649558cdb3d6",
+  "layout_canonical_sha256": "258265449e8882991b84f5ea42e4ed6dae81b35c3eb6f94c4e0cb12e21b64fab",
+  "provenance": {
+    "published_numeric_records": 72,
+    "own_transport_cases": 148,
+    "numeric_model_used_for_expectations": false,
+    "physical_execution_of_our_fixture": false,
+    "own_contracts": [
+      "Three MUL destinations including both source aliases",
+      "MUL retains seeded ACC; source and non-target registers retain their values",
+      "Full canary bytes",
+      "Normal product cancellation across MUL/MULA/MADD/MSUB variants uses the same multiplier"
+    ],
+    "FCR31_or_hidden_ACC_overflow_claim": false,
+    "own_composite_cancellation_controls": 4,
+    "not_148_independent_hardware_captures": true
+  },
+  "mailbox_sha256": "f3818e2bfb9426daf8200ceb1450ef994cf57948f31128c462ab7d8814c32ab1"
+}

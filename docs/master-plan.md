@@ -149,6 +149,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
 
 ### M5 — Validação diferencial
 
+- [x] Produto multiplicativo EE compartilhado por seis opcodes: 72 linhas
+  publicadas em 148 contextos AOT, com aliases e quatro cancelamentos próprios.
+  Diagnóstico ampliado: 34→16 divergências; MAC completo, flags, latch ACC e
+  timing continuam abertos. [Escopo](evidence/fpu-mul.json).
+
 - [x] Pedidos de snapshot C77: ponto seguro e fila fechada no encerramento,
   erros reais e callbacks conferidos em 18 casos próprios no Mac. Nos dois
   GoWs em 2×, save na parada retoma com estado inteiro/PCM/ciclos/imagens

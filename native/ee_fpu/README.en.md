@@ -2,17 +2,24 @@
 
 [Português (Brasil)](README.md) · **English**
 
-Integrates numerical `DIV.S`, `SQRT.S` and `RSQRT.S` results into the
-PS2 Web Recomp runtime
+Integrates the multiplication product of all six EE `MUL/MULA/MADD/MADDA/MSUB/MSUBA`
+opcodes and `DIV.S`, `SQRT.S` and `RSQRT.S` results into the PS2 Web Recomp runtime
 using the integer **PS2Float** model by the PCSX2 Dev Team, GitHubProUser67
 and contributors. Its source is [PR #12001](https://github.com/PCSX2/pcsx2/pull/12001),
 at the revision pinned in [`third_party/pins.toml`](../../third_party/pins.toml).
 
 Bootstrap uses the prebuilt CLI to download and verify two open-source files.
 Rust derives one C++ unit using [`source.json`](source.json): the original
-square-root/division bodies remain intact, with internal class/helper linkage.
-Three C entries take `uint32_t` operands and return raw result bits.
-FCR31 flags remain in the EE helper; VU arithmetic stays in the base runtime.
+square-root/division and Booth multiplication bodies retain internal
+class/helper linkage. Four C entries take `uint32_t` operands and return raw
+result bits. All six EE opcodes that multiply use the same product, preserving
+operand order. `MADD`/`MSUB` variants retain their existing Add/Sub stage;
+this integration does not implement the hidden ACC latch.
+
+FCR31 and the Add/Sub stage remain in existing EE helpers. The hidden ACC
+overflow latch and complete MAC arithmetic retain separate acceptance;
+reconstructing ACC from raw bits alone loses that latch. VU retains its
+previous arithmetic.
 
 CMake builds the unit into `ps2runtime`. A content revision participates in
 compilation commands; AOT inherits the same definitions from that target.
@@ -29,3 +36,8 @@ Contracts and validation: [differential testing](../../docs/en/differential-test
 The [EE unit gate](../../docs/evidence/ee-divunit-results.json) checks
 359 cases/380 values against published SCPH-90000 observations. Flags,
 VU behavior and timing remain outside this numerical claim.
+
+The [multiplication gate](../../docs/evidence/fpu-mul.json) checks 72 published
+lines in 148 AOT contexts, including four own cancellation controls. The
+broader diagnostic retains 16 MAC differences across 308 lines; flags, the
+ACC latch and timing remain open.

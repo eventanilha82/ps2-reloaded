@@ -148,6 +148,11 @@ open while independent work may continue.
 
 ### M5 — Differential validation
 
+- [x] One EE multiplication product shared by six opcodes: 72 published
+  lines in 148 AOT contexts, including aliases and four own cancellations.
+  Broader diagnostic: 34→16 differences; full MAC, flags, the ACC latch and
+  timing remain open. [Scope](../evidence/fpu-mul.json).
+
 - [x] C77 snapshot requests: safe point and shutdown queue closure, actual
   errors and callbacks checked in 18 own Mac cases. Both GoWs at 2× resume
   exact-halt saves with whole state/PCM/cycles/images equal to continuation.

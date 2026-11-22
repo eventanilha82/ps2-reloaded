@@ -27,9 +27,34 @@
       "begin": "PS2Float PS2Float::Negate(",
       "end": "s32 PS2Float::CompareTo(",
       "sha256": "e88f812ad4fdf08487f08b98693a5988d0bae013985b53580b0cb4df7cc7439b"
+    },
+    {
+      "begin": "struct BoothRecode\n",
+      "end": "PS2Float PS2Float::Add(",
+      "sha256": "50fca30366878991e32eb9a566f20487407d10cbe420d13cdd0040a2d8ad1095"
+    },
+    {
+      "begin": "PS2Float PS2Float::Mul(",
+      "end": "PS2Float PS2Float::MulAdd(",
+      "sha256": "c0e30659fbd61cc496311675f7eaa1ad24a3957d4bfff14a3124bb2802412f39"
+    },
+    {
+      "begin": "bool PS2Float::IsDenormalized(",
+      "end": "PS2Float PS2Float::Negate(",
+      "sha256": "b11f0b5e65b94c0d031aabdf667d472b0192f728cd718f2ea853bfa39be64066"
+    },
+    {
+      "begin": "PS2Float PS2Float::DoMul(",
+      "end": "u8 PS2Float::Clip(",
+      "sha256": "488a38758eeee5d5514b53bc41a9289062f6504e57986d90be1f3035c51b7b7c"
+    },
+    {
+      "begin": "bool PS2Float::DetermineMultiplicationDivisionOperationSign(",
+      "end": "bool PS2Float::DetermineAdditionOperationSign(",
+      "sha256": "6a9416b25ee7994367b6dce45a8798ec0bc39a5f72f6e68f0af2f2e79fc851ac"
     }
   ],
-  "preamble": "// PS2 Reloaded source adapter: original divide-unit functions, internal linkage.\n// Source revision 0392a64e992ac3fa5445dbe484933616cb204674, PCSX2 PR 12001.\n#include \"ps2/ee_rsqrt.hpp\"\n#include <bit>\n#include <cstdint>\n#include <string>\nnamespace {\nusing u8 = std::uint8_t;\nusing u32 = std::uint32_t;\nusing s32 = std::int32_t;\n",
-  "wrapper": "} // namespace\nextern \"C\" std::uint32_t ps2_reloaded_ee_div(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Div(PS2Float(b)).raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_sqrt(std::uint32_t b) {\n    return PS2Float(b).Sqrt().raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_rsqrt(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Rsqrt(PS2Float(b)).raw;\n}\n",
-  "output_sha256": "bb6cc5cdf01946d901620d461cc1c9146701a95a0b3f915381b9979e2f2566c4"
+  "preamble": "// PS2 Reloaded source adapter: original EE numeric functions, internal linkage.\n// Source revision 0392a64e992ac3fa5445dbe484933616cb204674, PCSX2 PR 12001.\n#include \"ps2/ee_rsqrt.hpp\"\n#include <bit>\n#include <cstdint>\n#include <string>\nnamespace {\nusing u8 = std::uint8_t;\nusing u32 = std::uint32_t;\nusing s32 = std::int32_t;\nusing u64 = std::uint64_t;\n",
+  "wrapper": "} // namespace\nextern \"C\" std::uint32_t ps2_reloaded_ee_div(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Div(PS2Float(b)).raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_sqrt(std::uint32_t b) {\n    return PS2Float(b).Sqrt().raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_rsqrt(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Rsqrt(PS2Float(b)).raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_mul(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Mul(PS2Float(b)).raw;\n}\n",
+  "output_sha256": "3c9ea6e90861819cdbdbd3e08e40091b0c841e0776e102e5677b03e36a3da0cd"
 }

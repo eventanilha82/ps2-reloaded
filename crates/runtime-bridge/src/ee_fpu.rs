@@ -1,4 +1,4 @@
-//! Pinned EE divide-unit source preparation; no game or ISA translation.
+//! Pinned EE numerical source preparation; no game or ISA translation.
 use crate::{ContextPaths, gs_source, native_tools, run_logged, sha256};
 use anyhow::{Context, Result, bail, ensure};
 use rea_launcher::{download, fsx, identify, instance};
