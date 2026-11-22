@@ -448,8 +448,10 @@ stretched output does not satisfy the requirement.
   current manual procedure does not accept atomicity or an automatic updater.
 - [ ] Extend CI to native builds and packages, retaining verifiable tests
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
-- [ ] Audit and complete coverage of every CLI option through its actual
-  effect; a Clap declaration does not replace an end-to-end test.
+- [ ] Audit and complete [every CLI option](cli-validation.md) through its
+  real effect. Mac has owned project, frames/scale, deadline and discovery-bound
+  controls; incremental direct-native continuation and Linux/Windows repetition
+  remain open.
 - [ ] Actual Developer ID signing, Apple submission/notarization and validation.
   The required identity/paid account is unavailable in the current environment.
 - [ ] Deliver Linux x86_64/Vulkan and Windows x86_64/Direct3D 12 packages,

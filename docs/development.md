@@ -70,7 +70,9 @@ Win32/GUI não define políticas deste framework nem bloqueia commits por
 heurísticas de nomes ou convenções de layout. A CLI usa terminal, documentação
 PT/EN e revisão Git exata, mantendo mensagens, conteúdo e integridade verificáveis.
 CI com builds/pacotes nativos e testes do efeito de cada opção continuam no
-checklist M7. Uma convenção alternativa não comprova esses resultados.
+checklist M7. A [matriz da CLI](cli-validation.md) associa opções ao efeito
+conferido e às lacunas, incluindo o ciclo incremental de origem direta.
+Uma convenção alternativa não comprova esses resultados.
 Exigências de terceiros sem utilidade técnica clara devem ser apresentadas
 ao proprietário antes de serem incorporadas.
 

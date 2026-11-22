@@ -1,0 +1,62 @@
+# CLI contract and coverage
+
+[Português (Brasil)](../cli-validation.md) · **English**
+
+The inventory follows [main.rs](../../crates/launcher/src/main.rs).
+Evidence distinguishes syntax, host effects, owned PS2 execution and games.
+Each result retains its revision and platform; global M7 coverage remains open.
+
+| Surface | Checked effect | Remaining coverage |
+|---|---|---|
+| `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | On Mac, environment project selection outside its directory, explicit precedence and isolated state; Unicode paths in all three host proofs. Default state also has a process fixture. | Repeat the new precedence controls natively on Linux/Windows. |
+| `-h`/`--help`, `-V`/`--version` | Aliases in the shared CLI suite; ten snapshots and actual extracted package CLI execution. | Preserve the surface when adding modes/options. |
+| `inspect ISO` | Generic/known identity, ELF, hashes, read-only input and malformed-metadata refusals. | Identity feeds the per-edition compatibility matrix. |
+| `build ISO --frames N --rounds N` | Ordinary PS2 Web flow in the Mac smoke, including AOT and incremental lifecycle; invalid bounds refused. | Broader current requalification and ordinary Linux/Windows lifecycle. |
+| `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Owned discovery/AOT/registration on all three hosts; `auto` needs no title registration. On Mac, one round is compared with convergence in two under a ceiling of three; invalid bounds create no state. | Retail titles through direct mode and new Linux/Windows controls. |
+| `build-gs GAME ARCHIVE` | Mac AOT import with header binding, preserved ordinary build and separate artifact. | Import is not implemented on other hosts. |
+| `build-gs --dependency-archives DIR` | Windows prepares GS/SDL from pinned sources; absence refuses before staging. Other hosts reject the option. | Windows native package consumption and clean installation. |
+| `build-gs --spu2 MIXER` | Both mixers in the owned Windows flow and Mac components; the new Mac proof uses `pcsx2`. The declared default is `web-recomp`. | Complete defaults/combinations in native direct flows and game audio acceptance. |
+| `run GAME --native-gs --headless --frames N --timeout S --scale N` | On Mac, frames 1/5/8, default scale 1× and explicit 1×/3×/8× despite conflicting environment; literal FIFO/VU. The three-second deadline observes live PID/PGID and then their absence. Invalid bounds refuse before launch. | Physical window/audio/FPS, game scales/scenes and new Linux/Windows controls. |
+| `run GAME` | Ordinary path retained; manifest scale, integrity and launch staging have separate proofs. | Final acceptance after native GS adoption and per-platform coverage. |
+| `verify GAME [--native-gs]` | Artifact hashes, architecture and GPU resources/libraries; corruption controls on all three hosts. | Keep verification aligned with future build origins. |
+| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Require the ordinary receipt. VU compilation/EE regeneration and preservation have Mac smoke/game proofs. Refusal on a valid own direct-only profile was checked with a real VU recording. | Implement and qualify incremental direct-native profiles. |
+| `doctor` | Real states of the same caches on all three hosts; read-only inspection without preparation. | Broader distribution readiness and clean installation. |
+| `prepare-runtime-sources` (hidden bootstrap) | Public acquisition/verification of pinned numeric sources in preparation flows. | Clean installation and final-package preparation coverage. |
+
+## Discovery and AOT coverage
+
+`--frames` and `--rounds` bound exploration. The origin records the observed
+stop; counters and subsequent execution results check coverage. In the owned
+program, one round discovers the EE jump and leaves one interpreted VU call.
+The second round records the VU and enables AOT, with zero interpreted calls.
+The four FIFO words and VU integer remain equal in this set; whole state and
+timing retain separate gates.
+
+Ordinary and native profiles keep distinct receipts. On Mac, updating an
+ordinary profile and running `build-gs` without `--iso` reimports its AOT.
+Direct profiles need their own incremental continuation, preserving the old
+artifact, headers/AOT and saves. This remains open M7 work.
+
+## Reproduction
+
+After preparing the owned program with
+[gs_iso_smoke.py](../../scripts/gs_iso_smoke.py), use its `state` and generic ID:
+
+```sh
+python3 scripts/cli_options_smoke.py --project . --cli CLI_PATH \
+  --state OWN_STATE --game OWN_ID --source-archive GS_ARCHIVE \
+  --work NEW_DIRECTORY
+```
+
+The test accepts only the pinned owned ISO, uses dummy audio and opens no
+window. It reuses existing supervision, preserves five cached files in each
+profile and removes its temporary RAM dump. PID observation covers the real
+runner; the test fails if it must clean a group left alive by the deadline.
+Failure cleanup is bounded, records TERM/KILL and confirms final PID/PGID
+absence. Linux repetition needs the installed Lavapipe ICD; qualified execution
+here is Mac ARM64. Games, FPS, AV and campaigns retain M5/M6 gates.
+
+[Evidence and scope](../evidence/cli-options.json) ·
+[CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·
+[Native ISO flow](../evidence/native-iso-build.json) ·
+[Windows](../evidence/windows-aot-host.json).

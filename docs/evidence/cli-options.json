@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "scope": "Actual Mac ARM64 public CLI option effects over the owned direct-ISO EE/VU AOT and GS/Metal program; no game, physical AV or FPS qualification.",
+  "runtime_source_commit": "073010f5b11c6bf11595c9e62acbb1eed1b22624",
+  "host_os": "darwin",
+  "host_arch": "arm64",
+  "backend": "metal",
+  "SPU2": "pcsx2",
+  "source_SHA256": {
+    "crates/launcher/src/main.rs": "498d4ae2c46fdacfbf64cbfed55803c842c11dd2736d218f34a88e3a44c65b5a",
+    "crates/runtime-bridge/src/lib.rs": "0bf2d1b24bf7da720a17a6f4b56e4fba9f5ae9902b1fe83d0a4ece51c19db6c8",
+    "scripts/cli_options_smoke.py": "a12414f57d873464cb659c5d84e534678d0983710dc38495070ef25a08902ff0",
+    "tests/test_cli.py": "3b885d01bae1326a06873e2ec015b0ce0a7ca7fe840c9e156e74f349a9e27184"
+  },
+  "native_CLI_SHA256": "745211efb6d8f70561f9ca753f9a3ea1d9564d070170f6ad6671d0ae044a14f8",
+  "native_runner_SHA256": "7b76c183aca07a9f30a67ad356931e4f72eb13cba81cd84d3864ea5b0d46b9b9",
+  "own_ISO_SHA256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+  "project_environment_and_explicit_precedence": true,
+  "inspection_did_not_create_state": true,
+  "actual_runs": [
+    {
+      "name": "default-scale",
+      "frames": 1,
+      "cycles": 5898242,
+      "scale": 1,
+      "ambient_scale": "8",
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "FIFO": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "VU": 37,
+      "VU_interpreted_calls": 0
+    },
+    {
+      "name": "explicit-1x",
+      "frames": 5,
+      "cycles": 25614905,
+      "scale": 1,
+      "ambient_scale": "3",
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "FIFO": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "VU": 37,
+      "VU_interpreted_calls": 0
+    },
+    {
+      "name": "explicit-3x",
+      "frames": 8,
+      "cycles": 40402403,
+      "scale": 3,
+      "ambient_scale": "2",
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "FIFO": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "VU": 37,
+      "VU_interpreted_calls": 0
+    },
+    {
+      "name": "explicit-8x",
+      "frames": 8,
+      "cycles": 40402403,
+      "scale": 8,
+      "ambient_scale": "1",
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "FIFO": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "VU": 37,
+      "VU_interpreted_calls": 0
+    }
+  ],
+  "discovery_round_limit": {
+    "ceiling_1_actual_rounds": 1,
+    "ceiling_3_actual_rounds": 2,
+    "limited_observed_frames": 0,
+    "limited_observed_halt": "missing code at 0x00110000 (ra 0x00100014)",
+    "complete_observed_frames": 2,
+    "complete_observed_halt": "frame limit reached",
+    "limited_final_VU_interpreted_calls": 1,
+    "complete_final_VU_interpreted_calls": 0,
+    "final_FIFO": [
+      2153067281,
+      2153067281,
+      2153067281,
+      2153067281
+    ],
+    "final_VU": 37,
+    "final_boot": {
+      "argc": 1,
+      "argv0": "cdrom0:\\SMOK_000.00;1",
+      "done": 1112493908
+    },
+    "limited_final_cycles": 40402403,
+    "both_cached_artifacts_preserved": true,
+    "whole_state_or_timing_equivalence_qualified": false
+  },
+  "invalid_discovery_bounds_refused_without_state": [
+    "zero-discovery-frames",
+    "zero-rounds",
+    "too-many-rounds"
+  ],
+  "invalid_run_bounds_refused_before_launch": [
+    "headless-without-frames",
+    "zero-frames",
+    "zero-timeout"
+  ],
+  "timeout": {
+    "requested_seconds": 3,
+    "wall_seconds": 3.7074701249948703,
+    "actual_native_PID_and_PGID_observed_alive": true,
+    "native_PID_equal_to_PGID": true,
+    "native_PID_and_PGID_absent_after_CLI_return": true,
+    "failure_cleanup": {
+      "needed": false,
+      "initial": {
+        "PID": false,
+        "PGID": false
+      },
+      "signals": [],
+      "final": {
+        "PID": false,
+        "PGID": false
+      },
+      "complete": true
+    }
+  },
+  "selected_cache_SHA256_mtime_preserved": 5,
+  "own_ISO_preserved": true,
+  "direct_only_incremental_availability": {
+    "valid_native_artifact_verified": true,
+    "valid_VU_recordings_supplied": true,
+    "ordinary_commands_require_ordinary_receipt": true,
+    "commands": [
+      "compile-vu",
+      "refresh-runtime"
+    ],
+    "native_direct_incremental_implemented": false
+  },
+  "raw": [
+    {
+      "private_file": ".work/m7-cli-options/2026-11-22/C103-run-execution-03/study/result.json",
+      "SHA256": "01629237c9ca4da3f14132c65a7044e7fc347c7a64137dac2a972791a6dd76e2"
+    },
+    {
+      "private_file": ".work/m7-cli-options/2026-11-22/C103-incremental-scope-01/result.json",
+      "SHA256": "213b176a70a0d676851d21c8311e90b8269a868c8173f023b7093d51dec683c4"
+    },
+    {
+      "private_file": ".work/m7-cli-options/2026-11-22/C103-checks-02/result.json",
+      "SHA256": "13f55b542416fbd5c3afccf5a11e02612ddbafe99a58924dd77d081bbace802a"
+    },
+    {
+      "private_file": ".work/m7-cli-options/2026-11-22/C103-run-execution-03/failure-cleanup-controls.json",
+      "SHA256": "dbbbe1a23531612d9a1699a4f8de935b98b13151366b91173145a91eb86acace"
+    }
+  ],
+  "limits": [
+    "Qualified native option-effect execution is Mac ARM64 only; Linux/Windows repetition remains open.",
+    "Own literal FIFO/VU checks do not qualify retail games, physical input/audio/window, performance, whole-state/timing equivalence or campaign.",
+    "The shared CLI aliases/refusal suite retains nine cases; native run/discovery/deadline checks are separate.",
+    "Incremental compile-vu/refresh-runtime requires an ordinary build profile; direct-native incremental lifecycle is not implemented.",
+    "Global CLI option coverage and M5/M6/M7 remain incomplete."
+  ],
+  "global_CLI_option_matrix_complete": false,
+  "M5_complete": false,
+  "M6_complete": false,
+  "M7_complete": false,
+  "bounded_failure_cleanup": {
+    "actual_TERM_and_KILL_controls_passed": true,
+    "does_not_convert_failed_SDK_timeout_to_pass": true,
+    "final_PID_and_PGID_absence_required": true
+  }
+}

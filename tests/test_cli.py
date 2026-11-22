@@ -40,6 +40,13 @@ class CliTests(unittest.TestCase):
         for command in ["inspect", "build", "build-gs", "run", "verify", "compile-vu", "refresh-runtime", "doctor"]:
             self.assertIn(command, result.stdout)
         self.assertNotIn("prepare-runtime-sources", result.stdout)
+        short_help = self.run_cli("-h")
+        self.assertEqual(short_help.returncode, 0, short_help.stderr)
+        self.assertIn("build-gs", short_help.stdout)
+        long_version, short_version = self.run_cli("--version"), self.run_cli("-V")
+        self.assertEqual((long_version.returncode, short_version.returncode), (0, 0))
+        self.assertEqual(long_version.stdout, short_version.stdout)
+        self.assertIn("ps2-reloaded", long_version.stdout)
         prepared_help = self.run_cli("prepare-runtime-sources", "--help")
         self.assertEqual(prepared_help.returncode, 0, prepared_help.stderr)
         self.assertIn("bootstrap only", prepared_help.stdout)
@@ -121,10 +128,18 @@ class CliTests(unittest.TestCase):
         self.assertEqual(list(self.work.iterdir()), [iso])
 
     def test_missing_build_and_unsafe_id(self):
-        self.assertIn("No build", self.run_cli("verify", "missing-fixture").stderr)
-        self.assertIn("Invalid game id", self.run_cli("verify", "../escape").stderr)
-        self.assertIn("No build", self.run_cli("refresh-runtime", "missing-fixture").stderr)
-        self.assertIn("Invalid game id", self.run_cli("refresh-runtime", "../escape").stderr)
+        state = self.work / "missing state"
+        for command in ("verify", "refresh-runtime", "compile-vu"):
+            tail = [self.work / "absent recordings"] if command == "compile-vu" else []
+            missing = self.run_cli("--state-dir", state, command, "missing-fixture", *tail)
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn("No build", missing.stderr)
+            unsafe = self.run_cli("--state-dir", state, command, "../escape", *tail)
+            self.assertNotEqual(unsafe.returncode, 0)
+            self.assertIn("Invalid game id", unsafe.stderr)
+        self.assertFalse((self.work / "absent recordings").exists())
+        self.assertFalse((state / "saves").exists())
+        self.assertFalse((state / "builds").exists())
 
     def test_native_gs_requires_its_own_receipt_and_valid_game_id(self):
         state = self.work / "private state"

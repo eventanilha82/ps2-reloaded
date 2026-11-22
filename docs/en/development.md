@@ -69,7 +69,9 @@ does not define this framework's policies or block commits through name
 heuristics and layout conventions. The CLI uses terminal output, PT/EN docs
 and an exact Git revision, retaining verifiable messages, content and integrity.
 Native build/package CI and tests of each option's actual effect remain on
-the M7 checklist. An alternative convention does not demonstrate those results.
+the M7 checklist. The [CLI matrix](cli-validation.md) maps options to checked
+effects and gaps, including incremental direct-native profiles.
+An alternative convention does not demonstrate those results.
 Third-party requirements without a clear technical benefit must be presented
 to the owner before adoption.
 
