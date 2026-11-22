@@ -20,6 +20,7 @@ struct Recipe {
     input_pin: String,
     header_inline_tokens: usize,
     ranges: Vec<Range>,
+    helper_ranges: Vec<Range>,
     preamble: String,
     wrapper: String,
     output_sha256: String,
@@ -27,7 +28,7 @@ struct Recipe {
 #[derive(Deserialize)]
 struct Range {
     begin: String,
-    end: String,
+    end: Option<String>,
     sha256: String,
 }
 #[derive(Deserialize)]
@@ -41,6 +42,9 @@ struct ModelPin {
     header: String,
     header_sha256: String,
     header_bytes: u64,
+    helpers: String,
+    helpers_sha256: String,
+    helpers_bytes: u64,
 }
 
 #[derive(Serialize)]
@@ -77,7 +81,7 @@ fn configuration() -> Result<(Recipe, ModelPin)> {
         .clone()
         .try_into()?;
     ensure!(
-        recipe.format == 1 && pin.license == "GPL-3.0-or-later",
+        recipe.format == 2 && pin.license == "GPL-3.0-or-later",
         "Unknown EE source recipe/licence"
     );
     ensure!(
@@ -91,7 +95,7 @@ fn configuration() -> Result<(Recipe, ModelPin)> {
     Ok((recipe, pin))
 }
 
-fn inputs(pin: &ModelPin) -> Result<[download::Pin; 2]> {
+fn inputs(pin: &ModelPin) -> Result<[download::Pin; 3]> {
     let input = |path: &str, hash: &str, size| -> Result<download::Pin> {
         ensure!(
             size > 0 && size <= MAX_SOURCE_BYTES,
@@ -116,6 +120,7 @@ fn inputs(pin: &ModelPin) -> Result<[download::Pin; 2]> {
     Ok([
         input(&pin.source, &pin.source_sha256, pin.source_bytes)?,
         input(&pin.header, &pin.header_sha256, pin.header_bytes)?,
+        input(&pin.helpers, &pin.helpers_sha256, pin.helpers_bytes)?,
     ])
 }
 
@@ -137,7 +142,36 @@ fn read_input(directory: &Path, pin: &download::Pin) -> Result<String> {
     Ok(fs::read_to_string(path)?)
 }
 
-fn derive(recipe: &Recipe, source: &str, header: &str) -> Result<String> {
+fn append_ranges(output: &mut String, source: &str, ranges: &[Range], inline: bool) -> Result<()> {
+    for range in ranges {
+        ensure!(
+            source.matches(&range.begin).count() == 1,
+            "EE source range is not unique"
+        );
+        let begin = source.find(&range.begin).unwrap();
+        let end = match &range.end {
+            Some(end) => {
+                ensure!(
+                    source.matches(end).count() == 1,
+                    "EE source range end is not unique"
+                );
+                source.find(end).unwrap()
+            }
+            None => source.len(),
+        };
+        ensure!(begin < end, "EE source range is reversed");
+        let body = &source[begin..end];
+        ensure!(digest(body) == range.sha256, "EE mathematical body changed");
+        if inline {
+            output.push_str(&body.replace("__fi ", "inline "));
+        } else {
+            output.push_str(body);
+        }
+    }
+    Ok(())
+}
+
+fn derive(recipe: &Recipe, source: &str, header: &str, helpers: &str) -> Result<String> {
     ensure!(
         header.matches("#pragma once").count() == 1
             && header.matches("__fi ").count() == recipe.header_inline_tokens,
@@ -146,26 +180,15 @@ fn derive(recipe: &Recipe, source: &str, header: &str) -> Result<String> {
     let notice_end = source
         .find("#include ")
         .context("Missing EE source notice")?;
-    let mut output = format!(
-        "{}{}{}\n",
-        &source[..notice_end],
-        recipe.preamble,
-        header
+    let mut output = format!("{}{}", &source[..notice_end], recipe.preamble);
+    append_ranges(&mut output, helpers, &recipe.helper_ranges, true)?;
+    output.push_str(
+        &header
             .replace("#pragma once", "")
-            .replace("__fi ", "inline ")
+            .replace("__fi ", "inline "),
     );
-    for range in &recipe.ranges {
-        ensure!(
-            source.matches(&range.begin).count() == 1 && source.matches(&range.end).count() == 1,
-            "EE source range is not unique"
-        );
-        let begin = source.find(&range.begin).unwrap();
-        let end = source.find(&range.end).unwrap();
-        ensure!(begin < end, "EE source range is reversed");
-        let body = &source[begin..end];
-        ensure!(digest(body) == range.sha256, "EE mathematical body changed");
-        output.push_str(body);
-    }
+    output.push('\n');
+    append_ranges(&mut output, source, &recipe.ranges, false)?;
     output.push_str(&recipe.wrapper);
     ensure!(
         digest(&output) == recipe.output_sha256,
@@ -180,7 +203,8 @@ fn derived(ctx: &ContextPaths) -> Result<(String, ModelPin)> {
     let directory = cache(ctx, &pin)?;
     let source = read_input(&directory, &inputs[0])?;
     let header = read_input(&directory, &inputs[1])?;
-    Ok((derive(&recipe, &source, &header)?, pin))
+    let helpers = read_input(&directory, &inputs[2])?;
+    Ok((derive(&recipe, &source, &header, &helpers)?, pin))
 }
 
 /// Offline staging. Only private runtime copies are written, never originals.
@@ -193,7 +217,7 @@ pub(crate) fn stage(ctx: &ContextPaths, runtime: &Path) -> Result<()> {
             runtime.join("src/ee-fpu-source.json"),
             serde_json::to_string_pretty(&serde_json::json!({
                 "commit":pin.commit, "license":pin.license,"source_sha256":pin.source_sha256,
-                "header_sha256":pin.header_sha256,"recipe_sha256":digest(RECIPE),
+                "header_sha256":pin.header_sha256,"helpers_sha256":pin.helpers_sha256,"recipe_sha256":digest(RECIPE),
                 "derived_sha256":configuration()?.0.output_sha256
             }))? + "\n",
         ),
@@ -442,6 +466,36 @@ mod tests {
         assert!(fetch_inputs(&work.0, &[pin], &fetcher, &cancel).is_err());
         assert_eq!(fs::read(path)?, edited);
         assert_eq!(fetcher.calls.get(), 1);
+        Ok(())
+    }
+
+    #[test]
+    fn complete_tail_ranges_reject_appended_or_changed_math() -> Result<()> {
+        let source = "notice\nfunction() { return 1; }\n";
+        let body = "function() { return 1; }\n";
+        let range = Range {
+            begin: "function()".into(),
+            end: None,
+            sha256: digest(body),
+        };
+        let mut output = String::new();
+        append_ranges(&mut output, source, std::slice::from_ref(&range), false)?;
+        assert_eq!(output, body);
+        for changed in [
+            source.to_owned() + "extra",
+            source.replace("return 1", "return 2"),
+            source.to_owned() + "function()",
+        ] {
+            assert!(
+                append_ranges(
+                    &mut String::new(),
+                    &changed,
+                    std::slice::from_ref(&range),
+                    false
+                )
+                .is_err()
+            );
+        }
         Ok(())
     }
 

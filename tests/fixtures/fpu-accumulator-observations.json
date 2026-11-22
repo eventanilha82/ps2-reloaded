@@ -1,0 +1,3851 @@
+{
+  "format": 1,
+  "provenance": {
+    "kind": "published-third-party-console-numeric-observations",
+    "repository": "unknownbrackets/ps2autotests",
+    "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "notice": "licenses/ps2autotests-ISC.txt",
+    "sources": {
+      "muldiv.cpp": {
+        "path": "tests/cpu/ee_fpu/muldiv.cpp",
+        "sha256": "d5a2176e53a948f5cb94ea2f9bf8a3775fa5414113680b46dbd68b5400124689",
+        "bytes": 15738
+      },
+      "shared.h": {
+        "path": "tests/cpu/ee_fpu/shared.h",
+        "sha256": "30ea059b35a90fb81db40a9b31a2f244c4e65128d7c6fa61589db0fbcdc30084",
+        "bytes": 1943
+      },
+      "muldiv.expected": {
+        "path": "tests/cpu/ee_fpu/muldiv.expected",
+        "sha256": "b6fd66aa99dff116f89968f4186180ac86ed673aa5d5a00a13841da8d9fa8da4",
+        "bytes": 21716
+      },
+      "arithmetic.cpp": {
+        "path": "tests/cpu/ee_fpu/arithmetic.cpp",
+        "sha256": "87b40710ae51d666793f87813e9db68921922450afd19eb7f9ed44d2ce5f7208",
+        "bytes": 8239
+      },
+      "arithmetic.expected": {
+        "path": "tests/cpu/ee_fpu/arithmetic.expected",
+        "sha256": "7838819381f0339d0edbf5a8796ae893ff657514c8e3a145da85c58b5ced0753",
+        "bytes": 12200
+      }
+    },
+    "numeric_model_used_for_expectations": false,
+    "physical_execution_of_our_fixture": false,
+    "method": "Literal raw result columns, named operands resolved from reviewed shared.h. MAC FPR variants retain the separately printed ACC; ACC-writing variants are read with the original MADD(-0,+0).",
+    "own_contracts": [
+      "Add/Sub initial ACC preservation at0.25",
+      "Aliases, seeded FCR preservation and canaries",
+      "Repeated readback of an ACC result is not an additional hardware observation"
+    ],
+    "limits": [
+      "380 numeric rows, including duplicates; no arithmetic FCR31 or timing observation.",
+      "History, context and snapshot controls are separate own contracts."
+    ]
+  },
+  "observations": [
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 41
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 42
+    },
+    {
+      "op": "madd",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 43
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2147483648,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 44
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 45
+    },
+    {
+      "op": "madd",
+      "acc": 2147483648,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 46
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 0,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 47
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 48
+    },
+    {
+      "op": "madd",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 49
+    },
+    {
+      "op": "madd",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 0,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 50
+    },
+    {
+      "op": "madd",
+      "acc": 1073741824,
+      "fs": 1073741824,
+      "ft": 1073741824,
+      "expected": 1086324736,
+      "observed_acc": 1073741824,
+      "source_file": "muldiv.expected",
+      "source_line": 51
+    },
+    {
+      "op": "madd",
+      "acc": 1077936128,
+      "fs": 1077936128,
+      "ft": 1065353216,
+      "expected": 1086324736,
+      "observed_acc": 1077936128,
+      "source_file": "muldiv.expected",
+      "source_line": 52
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1077936128,
+      "ft": 1077936128,
+      "expected": 1091567616,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 53
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 54
+    },
+    {
+      "op": "madd",
+      "acc": 2147483647,
+      "fs": 0,
+      "ft": 0,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 55
+    },
+    {
+      "op": "madd",
+      "acc": 2147483647,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 56
+    },
+    {
+      "op": "madd",
+      "acc": 4294967295,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 57
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 58
+    },
+    {
+      "op": "madd",
+      "acc": 2147483647,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 59
+    },
+    {
+      "op": "madd",
+      "acc": 4294967295,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 60
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 61
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 62
+    },
+    {
+      "op": "madd",
+      "acc": 4294967295,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 63
+    },
+    {
+      "op": "madd",
+      "acc": 4294967295,
+      "fs": 0,
+      "ft": 0,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 64
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 65
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 66
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2139095040,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 67
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 68
+    },
+    {
+      "op": "madd",
+      "acc": 2139095040,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 2139095040,
+      "source_file": "muldiv.expected",
+      "source_line": 69
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 70
+    },
+    {
+      "op": "madd",
+      "acc": 4286578688,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 4286578688,
+      "source_file": "muldiv.expected",
+      "source_line": 71
+    },
+    {
+      "op": "madd",
+      "acc": 4286578688,
+      "fs": 0,
+      "ft": 0,
+      "expected": 4286578688,
+      "observed_acc": 4286578688,
+      "source_file": "muldiv.expected",
+      "source_line": 72
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 73
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 74
+    },
+    {
+      "op": "madd",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 75
+    },
+    {
+      "op": "madd",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 76
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 77
+    },
+    {
+      "op": "madd",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 78
+    },
+    {
+      "op": "madd",
+      "acc": 1,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 79
+    },
+    {
+      "op": "madd",
+      "acc": 1,
+      "fs": 1,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 80
+    },
+    {
+      "op": "madd",
+      "acc": 2139095041,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 2139095041,
+      "source_file": "muldiv.expected",
+      "source_line": 81
+    },
+    {
+      "op": "madd",
+      "acc": 2139095041,
+      "fs": 2139095041,
+      "ft": 2139095041,
+      "expected": 2147483647,
+      "observed_acc": 2139095041,
+      "source_file": "muldiv.expected",
+      "source_line": 82
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 3212836864,
+      "expected": 3212836864,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 83
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1073741823,
+      "ft": 1065353216,
+      "expected": 1073741823,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 84
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2139095041,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 85
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 86
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1073741823,
+      "expected": 1073741822,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 87
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 2139095041,
+      "expected": 2139095041,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 88
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 89
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1073741823,
+      "ft": 1073741823,
+      "expected": 1082130430,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 90
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2139095041,
+      "ft": 2139095041,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 91
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 92
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 1065353216,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 93
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 1065353216,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 94
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 2147483647,
+      "expected": 2147483646,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 95
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 4294967295,
+      "expected": 4294967294,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 96
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 97
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 98
+    },
+    {
+      "op": "madd",
+      "acc": 0,
+      "fs": 4919,
+      "ft": 3735928559,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 99
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 102
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 103
+    },
+    {
+      "op": "madda",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 104
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2147483648,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 105
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 106
+    },
+    {
+      "op": "madda",
+      "acc": 2147483648,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 107
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 0,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 108
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 109
+    },
+    {
+      "op": "madda",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1073741824,
+      "source_file": "muldiv.expected",
+      "source_line": 110
+    },
+    {
+      "op": "madda",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 0,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 111
+    },
+    {
+      "op": "madda",
+      "acc": 1073741824,
+      "fs": 1073741824,
+      "ft": 1073741824,
+      "expected": 1086324736,
+      "observed_acc": 1086324736,
+      "source_file": "muldiv.expected",
+      "source_line": 112
+    },
+    {
+      "op": "madda",
+      "acc": 1077936128,
+      "fs": 1077936128,
+      "ft": 1065353216,
+      "expected": 1086324736,
+      "observed_acc": 1086324736,
+      "source_file": "muldiv.expected",
+      "source_line": 113
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1077936128,
+      "ft": 1077936128,
+      "expected": 1091567616,
+      "observed_acc": 1091567616,
+      "source_file": "muldiv.expected",
+      "source_line": 114
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 115
+    },
+    {
+      "op": "madda",
+      "acc": 2147483647,
+      "fs": 0,
+      "ft": 0,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 116
+    },
+    {
+      "op": "madda",
+      "acc": 2147483647,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 117
+    },
+    {
+      "op": "madda",
+      "acc": 4294967295,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 118
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 119
+    },
+    {
+      "op": "madda",
+      "acc": 2147483647,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 120
+    },
+    {
+      "op": "madda",
+      "acc": 4294967295,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 121
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 122
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 123
+    },
+    {
+      "op": "madda",
+      "acc": 4294967295,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 124
+    },
+    {
+      "op": "madda",
+      "acc": 4294967295,
+      "fs": 0,
+      "ft": 0,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 125
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 126
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 127
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2139095040,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 128
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 129
+    },
+    {
+      "op": "madda",
+      "acc": 2139095040,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 130
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 131
+    },
+    {
+      "op": "madda",
+      "acc": 4286578688,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 132
+    },
+    {
+      "op": "madda",
+      "acc": 4286578688,
+      "fs": 0,
+      "ft": 0,
+      "expected": 4286578688,
+      "observed_acc": 4286578688,
+      "source_file": "muldiv.expected",
+      "source_line": 133
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 134
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 135
+    },
+    {
+      "op": "madda",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 136
+    },
+    {
+      "op": "madda",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 137
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 138
+    },
+    {
+      "op": "madda",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1073741824,
+      "source_file": "muldiv.expected",
+      "source_line": 139
+    },
+    {
+      "op": "madda",
+      "acc": 1,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 140
+    },
+    {
+      "op": "madda",
+      "acc": 1,
+      "fs": 1,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 141
+    },
+    {
+      "op": "madda",
+      "acc": 2139095041,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 2139095041,
+      "source_file": "muldiv.expected",
+      "source_line": 142
+    },
+    {
+      "op": "madda",
+      "acc": 2139095041,
+      "fs": 2139095041,
+      "ft": 2139095041,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 143
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 3212836864,
+      "expected": 3212836864,
+      "observed_acc": 3212836864,
+      "source_file": "muldiv.expected",
+      "source_line": 144
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1073741823,
+      "ft": 1065353216,
+      "expected": 1073741823,
+      "observed_acc": 1073741823,
+      "source_file": "muldiv.expected",
+      "source_line": 145
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2139095041,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 2139095041,
+      "source_file": "muldiv.expected",
+      "source_line": 146
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 147
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1073741823,
+      "expected": 1073741822,
+      "observed_acc": 1073741822,
+      "source_file": "muldiv.expected",
+      "source_line": 148
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 2139095041,
+      "expected": 2139095041,
+      "observed_acc": 2139095041,
+      "source_file": "muldiv.expected",
+      "source_line": 149
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 150
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1073741823,
+      "ft": 1073741823,
+      "expected": 1082130430,
+      "observed_acc": 1082130430,
+      "source_file": "muldiv.expected",
+      "source_line": 151
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2139095041,
+      "ft": 2139095041,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 152
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 153
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 1065353216,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 154
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 1065353216,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 155
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 2147483647,
+      "expected": 2147483646,
+      "observed_acc": 2147483646,
+      "source_file": "muldiv.expected",
+      "source_line": 156
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 4294967295,
+      "expected": 4294967294,
+      "observed_acc": 4294967294,
+      "source_file": "muldiv.expected",
+      "source_line": 157
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 158
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 159
+    },
+    {
+      "op": "madda",
+      "acc": 0,
+      "fs": 4919,
+      "ft": 3735928559,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 160
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 163
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 164
+    },
+    {
+      "op": "msub",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 165
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2147483648,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 166
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 167
+    },
+    {
+      "op": "msub",
+      "acc": 2147483648,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 168
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 0,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 169
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 170
+    },
+    {
+      "op": "msub",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 171
+    },
+    {
+      "op": "msub",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 0,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 172
+    },
+    {
+      "op": "msub",
+      "acc": 1073741824,
+      "fs": 1073741824,
+      "ft": 1073741824,
+      "expected": 3221225472,
+      "observed_acc": 1073741824,
+      "source_file": "muldiv.expected",
+      "source_line": 173
+    },
+    {
+      "op": "msub",
+      "acc": 1077936128,
+      "fs": 1077936128,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 1077936128,
+      "source_file": "muldiv.expected",
+      "source_line": 174
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1077936128,
+      "ft": 1077936128,
+      "expected": 3239051264,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 175
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 176
+    },
+    {
+      "op": "msub",
+      "acc": 2147483647,
+      "fs": 0,
+      "ft": 0,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 177
+    },
+    {
+      "op": "msub",
+      "acc": 2147483647,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 178
+    },
+    {
+      "op": "msub",
+      "acc": 4294967295,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 179
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 180
+    },
+    {
+      "op": "msub",
+      "acc": 2147483647,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 181
+    },
+    {
+      "op": "msub",
+      "acc": 4294967295,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 182
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 183
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 184
+    },
+    {
+      "op": "msub",
+      "acc": 4294967295,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 185
+    },
+    {
+      "op": "msub",
+      "acc": 4294967295,
+      "fs": 0,
+      "ft": 0,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 186
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 187
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 188
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2139095040,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 189
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 190
+    },
+    {
+      "op": "msub",
+      "acc": 2139095040,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 2139095040,
+      "source_file": "muldiv.expected",
+      "source_line": 191
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 192
+    },
+    {
+      "op": "msub",
+      "acc": 4286578688,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 4286578688,
+      "source_file": "muldiv.expected",
+      "source_line": 193
+    },
+    {
+      "op": "msub",
+      "acc": 4286578688,
+      "fs": 0,
+      "ft": 0,
+      "expected": 4286578688,
+      "observed_acc": 4286578688,
+      "source_file": "muldiv.expected",
+      "source_line": 194
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 195
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 196
+    },
+    {
+      "op": "msub",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 197
+    },
+    {
+      "op": "msub",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 0,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 198
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 199
+    },
+    {
+      "op": "msub",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 200
+    },
+    {
+      "op": "msub",
+      "acc": 1,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 201
+    },
+    {
+      "op": "msub",
+      "acc": 1,
+      "fs": 1,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 202
+    },
+    {
+      "op": "msub",
+      "acc": 2139095041,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 2139095041,
+      "source_file": "muldiv.expected",
+      "source_line": 203
+    },
+    {
+      "op": "msub",
+      "acc": 2139095041,
+      "fs": 2139095041,
+      "ft": 2139095041,
+      "expected": 4294967295,
+      "observed_acc": 2139095041,
+      "source_file": "muldiv.expected",
+      "source_line": 204
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 3212836864,
+      "expected": 1065353216,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 205
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1073741823,
+      "ft": 1065353216,
+      "expected": 3221225471,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 206
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2139095041,
+      "ft": 1065353216,
+      "expected": 4286578689,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 207
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 208
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1073741823,
+      "expected": 3221225470,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 209
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 2139095041,
+      "expected": 4286578689,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 210
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 211
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1073741823,
+      "ft": 1073741823,
+      "expected": 3229614078,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 212
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2139095041,
+      "ft": 2139095041,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 213
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 214
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 1065353216,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 215
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 1065353216,
+      "expected": 2147483647,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 216
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 2147483647,
+      "expected": 4294967294,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 217
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 4294967295,
+      "expected": 2147483646,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 218
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 219
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 220
+    },
+    {
+      "op": "msub",
+      "acc": 0,
+      "fs": 4919,
+      "ft": 3735928559,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 221
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 224
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 225
+    },
+    {
+      "op": "msuba",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 226
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2147483648,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 227
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 228
+    },
+    {
+      "op": "msuba",
+      "acc": 2147483648,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 229
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 0,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 230
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 3212836864,
+      "source_file": "muldiv.expected",
+      "source_line": 231
+    },
+    {
+      "op": "msuba",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 232
+    },
+    {
+      "op": "msuba",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 0,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 233
+    },
+    {
+      "op": "msuba",
+      "acc": 1073741824,
+      "fs": 1073741824,
+      "ft": 1073741824,
+      "expected": 3221225472,
+      "observed_acc": 3221225472,
+      "source_file": "muldiv.expected",
+      "source_line": 234
+    },
+    {
+      "op": "msuba",
+      "acc": 1077936128,
+      "fs": 1077936128,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 235
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1077936128,
+      "ft": 1077936128,
+      "expected": 3239051264,
+      "observed_acc": 3239051264,
+      "source_file": "muldiv.expected",
+      "source_line": 236
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 237
+    },
+    {
+      "op": "msuba",
+      "acc": 2147483647,
+      "fs": 0,
+      "ft": 0,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 238
+    },
+    {
+      "op": "msuba",
+      "acc": 2147483647,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 239
+    },
+    {
+      "op": "msuba",
+      "acc": 4294967295,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 240
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 241
+    },
+    {
+      "op": "msuba",
+      "acc": 2147483647,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 242
+    },
+    {
+      "op": "msuba",
+      "acc": 4294967295,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 243
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 244
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 245
+    },
+    {
+      "op": "msuba",
+      "acc": 4294967295,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 246
+    },
+    {
+      "op": "msuba",
+      "acc": 4294967295,
+      "fs": 0,
+      "ft": 0,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 247
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 248
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 249
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2139095040,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 250
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 251
+    },
+    {
+      "op": "msuba",
+      "acc": 2139095040,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 252
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 253
+    },
+    {
+      "op": "msuba",
+      "acc": 4286578688,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 254
+    },
+    {
+      "op": "msuba",
+      "acc": 4286578688,
+      "fs": 0,
+      "ft": 0,
+      "expected": 4286578688,
+      "observed_acc": 4286578688,
+      "source_file": "muldiv.expected",
+      "source_line": 255
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 256
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 257
+    },
+    {
+      "op": "msuba",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 258
+    },
+    {
+      "op": "msuba",
+      "acc": 2147483648,
+      "fs": 0,
+      "ft": 0,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "muldiv.expected",
+      "source_line": 259
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 3212836864,
+      "source_file": "muldiv.expected",
+      "source_line": 260
+    },
+    {
+      "op": "msuba",
+      "acc": 1065353216,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 261
+    },
+    {
+      "op": "msuba",
+      "acc": 1,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 3212836864,
+      "source_file": "muldiv.expected",
+      "source_line": 262
+    },
+    {
+      "op": "msuba",
+      "acc": 1,
+      "fs": 1,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 263
+    },
+    {
+      "op": "msuba",
+      "acc": 2139095041,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 2139095041,
+      "source_file": "muldiv.expected",
+      "source_line": 264
+    },
+    {
+      "op": "msuba",
+      "acc": 2139095041,
+      "fs": 2139095041,
+      "ft": 2139095041,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 265
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 3212836864,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "muldiv.expected",
+      "source_line": 266
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1073741823,
+      "ft": 1065353216,
+      "expected": 3221225471,
+      "observed_acc": 3221225471,
+      "source_file": "muldiv.expected",
+      "source_line": 267
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2139095041,
+      "ft": 1065353216,
+      "expected": 4286578689,
+      "observed_acc": 4286578689,
+      "source_file": "muldiv.expected",
+      "source_line": 268
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 269
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1073741823,
+      "expected": 3221225470,
+      "observed_acc": 3221225470,
+      "source_file": "muldiv.expected",
+      "source_line": 270
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 2139095041,
+      "expected": 4286578689,
+      "observed_acc": 4286578689,
+      "source_file": "muldiv.expected",
+      "source_line": 271
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 272
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1073741823,
+      "ft": 1073741823,
+      "expected": 3229614078,
+      "observed_acc": 3229614078,
+      "source_file": "muldiv.expected",
+      "source_line": 273
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2139095041,
+      "ft": 2139095041,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 274
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1,
+      "ft": 1,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 275
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 1065353216,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 276
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 1065353216,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "muldiv.expected",
+      "source_line": 277
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 2147483647,
+      "expected": 4294967294,
+      "observed_acc": 4294967294,
+      "source_file": "muldiv.expected",
+      "source_line": 278
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 1065353216,
+      "ft": 4294967295,
+      "expected": 2147483646,
+      "observed_acc": 2147483646,
+      "source_file": "muldiv.expected",
+      "source_line": 279
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 280
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "muldiv.expected",
+      "source_line": 281
+    },
+    {
+      "op": "msuba",
+      "acc": 0,
+      "fs": 4919,
+      "ft": 3735928559,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "muldiv.expected",
+      "source_line": 282
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 24
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 25
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 2147483648,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 26
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 2147483648,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 27
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 28
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 29
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 0,
+      "expected": 1065353216,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 30
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1073741824,
+      "ft": 1073741824,
+      "expected": 1082130432,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 31
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1077936128,
+      "ft": 1065353216,
+      "expected": 1082130432,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 32
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1077936128,
+      "ft": 1077936128,
+      "expected": 1086324736,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 33
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 34
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 35
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 36
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 37
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 0,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 38
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 39
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2139095040,
+      "expected": 2139095040,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 40
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 41
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 42
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 43
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 44
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 45
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 3212836864,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 46
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1073741823,
+      "ft": 1065353216,
+      "expected": 1077936127,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 47
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 2139095041,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 48
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 49
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1073741823,
+      "expected": 1077936127,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 50
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 2139095041,
+      "expected": 2139095041,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 51
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1,
+      "expected": 1065353216,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 52
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 1065353216,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 53
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 1065353216,
+      "expected": 4294967295,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 54
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 55
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 56
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 57
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 58
+    },
+    {
+      "op": "add",
+      "acc": 1048576000,
+      "fs": 4919,
+      "ft": 3735928559,
+      "expected": 3735928559,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 59
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 62
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 63
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 2147483648,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 64
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "arithmetic.expected",
+      "source_line": 65
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "arithmetic.expected",
+      "source_line": 66
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1073741824,
+      "source_file": "arithmetic.expected",
+      "source_line": 67
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 0,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "arithmetic.expected",
+      "source_line": 68
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1073741824,
+      "ft": 1073741824,
+      "expected": 1082130432,
+      "observed_acc": 1082130432,
+      "source_file": "arithmetic.expected",
+      "source_line": 69
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1077936128,
+      "ft": 1065353216,
+      "expected": 1082130432,
+      "observed_acc": 1082130432,
+      "source_file": "arithmetic.expected",
+      "source_line": 70
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1077936128,
+      "ft": 1077936128,
+      "expected": 1086324736,
+      "observed_acc": 1086324736,
+      "source_file": "arithmetic.expected",
+      "source_line": 71
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 72
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 73
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 74
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "arithmetic.expected",
+      "source_line": 75
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 0,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 76
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 77
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2139095040,
+      "expected": 2139095040,
+      "observed_acc": 2139095040,
+      "source_file": "arithmetic.expected",
+      "source_line": 78
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 79
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 80
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 81
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 82
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1073741824,
+      "source_file": "arithmetic.expected",
+      "source_line": 83
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 3212836864,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 84
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1073741823,
+      "ft": 1065353216,
+      "expected": 1077936127,
+      "observed_acc": 1077936127,
+      "source_file": "arithmetic.expected",
+      "source_line": 85
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 2139095041,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 2139095041,
+      "source_file": "arithmetic.expected",
+      "source_line": 86
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1,
+      "ft": 1065353216,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "arithmetic.expected",
+      "source_line": 87
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1073741823,
+      "expected": 1077936127,
+      "observed_acc": 1077936127,
+      "source_file": "arithmetic.expected",
+      "source_line": 88
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 2139095041,
+      "expected": 2139095041,
+      "observed_acc": 2139095041,
+      "source_file": "arithmetic.expected",
+      "source_line": 89
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "arithmetic.expected",
+      "source_line": 90
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 1065353216,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 91
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 1065353216,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "arithmetic.expected",
+      "source_line": 92
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 93
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "arithmetic.expected",
+      "source_line": 94
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 95
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "arithmetic.expected",
+      "source_line": 96
+    },
+    {
+      "op": "adda",
+      "acc": 1048576000,
+      "fs": 4919,
+      "ft": 3735928559,
+      "expected": 3735928559,
+      "observed_acc": 3735928559,
+      "source_file": "arithmetic.expected",
+      "source_line": 97
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 218
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 219
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 2147483648,
+      "ft": 0,
+      "expected": 2147483648,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 220
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 221
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 222
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 223
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 0,
+      "expected": 1065353216,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 224
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1073741824,
+      "ft": 1073741824,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 225
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1077936128,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 226
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1077936128,
+      "ft": 1077936128,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 227
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 228
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 229
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 230
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 231
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 0,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 232
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 233
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2139095040,
+      "expected": 4286578688,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 234
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 235
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 236
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 237
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 238
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 239
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 3212836864,
+      "expected": 1073741824,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 240
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1073741823,
+      "ft": 1065353216,
+      "expected": 1065353214,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 241
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 2139095041,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 242
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 243
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1073741823,
+      "expected": 3212836862,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 244
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 2139095041,
+      "expected": 4286578689,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 245
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1,
+      "expected": 1065353216,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 246
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 1065353216,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 247
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 1065353216,
+      "expected": 4294967295,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 248
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 249
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 250
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 251
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 0,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 252
+    },
+    {
+      "op": "sub",
+      "acc": 1048576000,
+      "fs": 4919,
+      "ft": 3735928559,
+      "expected": 1588444911,
+      "observed_acc": 1048576000,
+      "source_file": "arithmetic.expected",
+      "source_line": 253
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 256
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 257
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 2147483648,
+      "ft": 0,
+      "expected": 2147483648,
+      "observed_acc": 2147483648,
+      "source_file": "arithmetic.expected",
+      "source_line": 258
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 2147483648,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 259
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 3212836864,
+      "source_file": "arithmetic.expected",
+      "source_line": 260
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 261
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 0,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "arithmetic.expected",
+      "source_line": 262
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1073741824,
+      "ft": 1073741824,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 263
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1077936128,
+      "ft": 1065353216,
+      "expected": 1073741824,
+      "observed_acc": 1073741824,
+      "source_file": "arithmetic.expected",
+      "source_line": 264
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1077936128,
+      "ft": 1077936128,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 265
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 266
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 267
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "arithmetic.expected",
+      "source_line": 268
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 269
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 0,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 270
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "arithmetic.expected",
+      "source_line": 271
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2139095040,
+      "expected": 4286578688,
+      "observed_acc": 4286578688,
+      "source_file": "arithmetic.expected",
+      "source_line": 272
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 2139095040,
+      "ft": 2139095040,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 273
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 4286578688,
+      "ft": 2139095040,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "arithmetic.expected",
+      "source_line": 274
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 0,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 275
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 0,
+      "ft": 2147483648,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 276
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1065353216,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 277
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 3212836864,
+      "expected": 1073741824,
+      "observed_acc": 1073741824,
+      "source_file": "arithmetic.expected",
+      "source_line": 278
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1073741823,
+      "ft": 1065353216,
+      "expected": 1065353214,
+      "observed_acc": 1065353214,
+      "source_file": "arithmetic.expected",
+      "source_line": 279
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 2139095041,
+      "ft": 1065353216,
+      "expected": 2139095041,
+      "observed_acc": 2139095041,
+      "source_file": "arithmetic.expected",
+      "source_line": 280
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1,
+      "ft": 1065353216,
+      "expected": 3212836864,
+      "observed_acc": 3212836864,
+      "source_file": "arithmetic.expected",
+      "source_line": 281
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1073741823,
+      "expected": 3212836862,
+      "observed_acc": 3212836862,
+      "source_file": "arithmetic.expected",
+      "source_line": 282
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 2139095041,
+      "expected": 4286578689,
+      "observed_acc": 4286578689,
+      "source_file": "arithmetic.expected",
+      "source_line": 283
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 1,
+      "expected": 1065353216,
+      "observed_acc": 1065353216,
+      "source_file": "arithmetic.expected",
+      "source_line": 284
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 1065353216,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 285
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 1065353216,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "arithmetic.expected",
+      "source_line": 286
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 2147483647,
+      "expected": 4294967295,
+      "observed_acc": 4294967295,
+      "source_file": "arithmetic.expected",
+      "source_line": 287
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 1065353216,
+      "ft": 4294967295,
+      "expected": 2147483647,
+      "observed_acc": 2147483647,
+      "source_file": "arithmetic.expected",
+      "source_line": 288
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 2147483647,
+      "ft": 2147483647,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 289
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 4294967295,
+      "ft": 4294967295,
+      "expected": 0,
+      "observed_acc": 0,
+      "source_file": "arithmetic.expected",
+      "source_line": 290
+    },
+    {
+      "op": "suba",
+      "acc": 1048576000,
+      "fs": 4919,
+      "ft": 3735928559,
+      "expected": 1588444911,
+      "observed_acc": 1588444911,
+      "source_file": "arithmetic.expected",
+      "source_line": 291
+    }
+  ]
+}

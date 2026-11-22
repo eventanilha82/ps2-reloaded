@@ -53,13 +53,15 @@ imagens coincidem com os runners anteriores. Cache e cards são preservados;
 janela/escuta/FPS e campanha mantêm aceite próprio.
 [Regressão da atualização](evidence/metal-surface-games.json).
 
-A revisão de multiplicação EE C112 regenera o EE dos dois jogos, conservando
-VU, descoberta, GS e cards. Duas sequências por jogo completam retomadas 2×
-com zero chamadas VU interpretadas e abertura pelo cache. Estado, imagens
-e ciclos diferem de C111; um controle com o mesmo AOT/GS reproduz cada versão
-ao selecionar apenas o retorno aritmético. Isso isola a causa, mantendo
-fidelidade independente, progressão e timing abertos.
-[Escopo da multiplicação](evidence/fpu-mul.json).
+A revisão EE/ACC vigente regenera o EE dos dois jogos, conservando VU,
+descoberta, recursos Metal e cards. Duas sequências por jogo em 2× preservam
+PCM, ciclos e duas imagens contra C112, com zero chamadas VU interpretadas.
+Os snapshots 27 leem o formato 17; os arquivos antigos não contêm o histórico
+oculto de ACC e o leitor o inicializa em zero. Novas continuações diretas e
+retomadas igualam o estado inteiro, ciclos e imagens em ambos os jogos.
+Não se alega igualdade bruta entre formatos 17/27 nem precisão independente
+de PS2. Janela/escuta/FPS e campanhas continuam abertos.
+[Aritmética e persistência](evidence/ee-accumulator.json).
 
 O modo direto `build-gs --iso` tem prova com ISO própria no Mac e na CI
 Linux x86_64/Lavapipe: descoberta EE/VU, AOT, execução, FIFO e retomada

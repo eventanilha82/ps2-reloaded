@@ -15,7 +15,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/launcher/` | Comandos, apresentação de resultados e contratos da CLI |
 | `crates/game-manifest/` | Manifests e validação da configuração de cada jogo |
 | `crates/runtime-bridge/` | Staging, patches auditados, build, execução supervisionada e integridade |
-| `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Preparo offline da fonte PS2Float fixada e interfaces numéricas DIV/SQRT/RSQRT EE; matemática original GPL reutilizada |
+| `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Preparo offline do PS2Float fixado, aritmética escalar EE/ACC e DIV/SQRT/RSQRT; matemática original GPL reutilizada |
 | `crates/runtime-bridge/src/native_inputs.rs` | Inventário de headers e vínculo entre AOT e runtime após build bem-sucedido |
 | `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
 | `crates/runtime-bridge/src/native_tools_status.rs` | Inspeção sem preparo dos mesmos caches; distingue bootstrap, ausência, recibo atual e revisão anterior |
@@ -231,9 +231,9 @@ cache. São continuações finitas em 2×, com aceite AV/FPS e campanhas separad
 
 ## Coerência numérica EE e AOT
 
-O bootstrap prepara `PS2Float.cpp/.h` fixados em `.cache/ee-fpu/<revisão>`.
+O bootstrap prepara `PS2Float.cpp/.h` e `common/BitUtils.h` fixados em `.cache/ee-fpu/<revisão>`.
 Build, refresh e execução não fazem download. Rust confere hashes completos
-e cinco trechos da receita; deriva uma única unidade C++ para `ps2runtime`,
+e os trechos matemáticos/auxiliares da receita; deriva uma única unidade C++ para `ps2runtime`,
 com interface numérica e linkage interno. As flags EE e a VU mantêm seus
 contratos próprios. [Fonte e licença](../native/ee_fpu/README.md).
 

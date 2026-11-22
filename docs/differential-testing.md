@@ -14,7 +14,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | EE contra PCSX2 | Mesmo ELF próprio, 52 casos e 896 bytes iguais nos dois modos EE da referência e no AOT nativo | Valores finitos; estados completos e timing continuam abertos |
 | Condição de desvio DMA | Seis bits de condição publicados, oito contratos BC0 de delay/annul próprios, 352 bytes; 196.914 controles MMIO/estado | ELF próprio não executado em console; timing DMA e comportamento dos jogos têm [gates próprios](evidence/dma-condition.json) |
 | Controle FPU contra observações de hardware | 77 casos próprios de CFC1/CTC1 e 1.296 bytes comparados a resultados publicados do ps2autotests | Dados de terceiros; nosso ELF não foi executado em console físico |
-| Produto multiplicativo EE | 72 linhas publicadas em 148 contextos/4.864 bytes, aliases e quatro cancelamentos próprios | Diagnóstico MAC ampliado conserva 16 divergências; flags, latch ACC, VU e timing abertos |
+| Aritmética EE/ACC | 380 linhas publicadas em 430 contextos/13.888 bytes; históricos e persistência separados | Conjuntos finitos e contratos próprios; flags aritméticos, VU e timing abertos |
 | Divisão EE | 76 casos/1.280 bytes: 36 resultados DIV.S publicados, dois estados iniciais de flags e aliases de destino | Flags projetados pelo contrato; variantes próprias não executadas em console físico |
 | Raiz EE | 46 casos/800 bytes: todos os 21 resultados SQRT.S publicados, flags preenchidos e aliases de destino | Flags por contrato; ELF próprio não executado em console físico |
 | Resultado RSQRT EE | 125 slots/2.064 bytes contra 39 observações publicadas; aliases, delay e loops próprios | Cobertura finita; sem nova captura em console |
@@ -213,36 +213,53 @@ python3 scripts/ee_reference_smoke.py --suite fpu-minmax
 
 ## Produto multiplicativo EE
 
-Os seis opcodes EE `MUL/MULA/MADD/MADDA/MSUB/MSUBA` usam o mesmo produto
-`PS2Float::Mul`, com os corpos Booth da revisão fixada. A ordem Fs/Ft é
-significativa: `3f800000 × 3fffffff` produz `3ffffffe`; a ordem inversa
-produz `3fffffff` nas observações publicadas. A extração amplia a unidade
-numérica existente; Add/Sub, FCR31, latch ACC, VU e formato de snapshot
-conservam seus contratos anteriores.
+Os seis opcodes EE `MUL/MULA/MADD/MADDA/MSUB/MSUBA` compartilham o produto
+`PS2Float::Mul` da revisão fixada. A ordem Fs/Ft é significativa:
+`3f800000 × 3fffffff` produz `3ffffffe`; a ordem inversa produz `3fffffff`
+nas observações publicadas. [Fonte e licença](../native/ee_fpu/README.md).
 
-O [muldiv.expected fixado](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/cpu/ee_fpu/muldiv.expected)
-fornece 36 resultados MUL e 36 MULA. A fixture própria verifica destinos
-separados/aliases, ACC, FPRs e canários: 144 contextos, mais quatro controles
-de cancelamento entre opcodes, totalizando 148 contextos/4.864 bytes. Os
-resultados numéricos são literais publicados; preservação e cancelamento são
-contratos próprios. O programa não observa FCR31 nem foi executado em console.
-
-O AOT atual confere o mailbox inteiro, incluindo os quatro cancelamentos.
-No diagnóstico separado de 308 linhas MUL/MULA/MADD/MADDA/MSUB/MSUBA, as
-divergências caem de 34 para 16: MUL/MULA coincidem, enquanto permanecem
-3 MADD, 3 MADDA, 5 MSUB e 5 MSUBA divergentes. MAC completo exige tratar a
-composição e o histórico de overflow de ACC; recriar esse estado somente
-pelos bits do acumulador perde o latch. Esse conjunto mantém aceite aberto.
-
-O núcleo original PCSX2 2.8.2 produz zero no resultado primário dos quatro
-cancelamentos nos dois modos EE. Seus mailboxes inteiros conservam 75 e 63
-contextos divergentes, respectivamente no recompilador e interpretador;
-essa configuração ele não substitui os valores de console publicados.
-Builds/replays dos GoWs e seus limites ficam na [evidência C112](evidence/fpu-mul.json).
+O gate MUL/MULA confere 72 linhas publicadas em 148 contextos/4.864 bytes,
+incluindo aliases e quatro cancelamentos próprios. Em C112, o produto
+reduziu de 34 para 16 as diferenças do diagnóstico de 308 linhas. C113
+resolve essas 16 ao reutilizar também a composição Add/Sub/MAC original.
+A [evidência C112](evidence/fpu-mul.json) conserva o diagnóstico anterior.
 
 ```sh
 python3 scripts/ee_reference_smoke.py --suite fpu-mul
 ```
+
+## Aritmética EE e histórico de ACC
+
+`ADD/ADDA/SUB/SUBA/MUL/MULA/MADD/MADDA/MSUB/MSUBA` usam a mesma unidade
+numérica fixada. A composição MAC conserva o overflow oculto de ACC;
+somente destinos ACC o atualizam. Valores iguais de ACC podem carregar
+históricos diferentes e produzir resultados posteriores diferentes.
+FCR31 e VU permanecem separados dessa integração numérica.
+
+O gate transporta 236 resultados MAC e 144 Add/Sub literais do ps2autotests
+fixado. Oito aliases e 42 contratos próprios de histórico somam **430
+contextos/13.888 bytes**, incluindo FPRs, leitura de ACC, preservação de
+FCR31 e canários. Preservação e históricos são contratos próprios, separados
+das observações de terceiros. A base C112 falha em 40 contextos; a candidata
+confere o mailbox inteiro. O diagnóstico anterior de 308 linhas também
+passa sem divergências.
+
+O mesmo gate compila os codecs reais de CPU/kernel com ASan/UBSan: 339
+controles semânticos, gravação/leitura atual e legada em processos novos e
+dois controles que apagam apenas um histórico válido. Ambos falham pelo
+resultado numérico esperado. São registros de componentes. Separadamente,
+o programa próprio `ee_accumulator_snapshot.py` confere estado de máquina
+inteiro contínuo/retomado em seis processos; apagar apenas o histórico
+muda o resultado MIPS, preservando ciclos e motivo de parada.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-accumulator
+```
+
+Expectativas numéricas vêm das colunas publicadas, sem usar o modelo sob
+teste. Nosso ELF e os contratos de histórico não foram executados em console
+físico. Não é homologação exaustiva de flags, timing, VU ou jogos.
+[Identidades, comandos e limites](evidence/ee-accumulator.json).
 
 ## Divisão EE
 
@@ -365,7 +382,7 @@ linhas Fs/Ft `3F800000/41C80000` e `3F800000/7F800001`. Esse controle negativo
 ## Resultado numérico RSQRT EE
 
 C45 integra o modelo inteiro `PS2Float` da [PR PCSX2 #12001](https://github.com/PCSX2/pcsx2/pull/12001),
-na revisão GPL fixada em `third_party/pins.toml`. Rust verifica dois arquivos
+na revisão GPL fixada em `third_party/pins.toml`. Rust verifica três arquivos
 e deriva uma unidade C++ com os corpos matemáticos originais. Uma entrada C
 numérica alimenta `fpu_rsqrt`; C25 continua responsável por FCR31 e a VU
 mantém o caminho existente. [Fonte e licença](../native/ee_fpu/README.md).

@@ -69,6 +69,9 @@ source_bytes = 16968
 header = "pcsx2/PS2Float.h"
 header_sha256 = "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b68"
 header_bytes = 2537
+helpers = "common/BitUtils.h"
+helpers_sha256 = "6b669c934089c13d7ceb8df54f12e12651dcfc5495ef0165a52215ce3d44192e"
+helpers_bytes = 3068
 license = "GPL-3.0-or-later"
 
 # Published console observations only; never fetched or linked by bootstrap.

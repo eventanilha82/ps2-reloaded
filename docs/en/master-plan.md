@@ -150,8 +150,13 @@ open while independent work may continue.
 
 - [x] One EE multiplication product shared by six opcodes: 72 published
   lines in 148 AOT contexts, including aliases and four own cancellations.
-  Broader diagnostic: 34→16 differences; full MAC, flags, the ACC latch and
-  timing remain open. [Scope](../evidence/fpu-mul.json).
+  C112 diagnostic: 34→16; current MAC composition is covered below.
+  [Product scope](../evidence/fpu-mul.json).
+- [x] EE/ACC arithmetic: 380 published rows in 430 AOT contexts; remaining
+  16→0 differences in the 308-line diagnostic. Persistent CPU/context history,
+  current/legacy component records across fresh processes and an own complete
+  snapshot checked. Full arithmetic flags, VU, timing and independent game
+  fidelity remain open. [Scope](../evidence/ee-accumulator.json).
 
 - [x] C77 snapshot requests: safe point and shutdown queue closure, actual
   errors and callbacks checked in 18 own Mac cases. Both GoWs at 2× resume
@@ -368,7 +373,7 @@ and full campaigns explicit.
   checks and two fresh-process resumptions. No game adoption.
   [Scope](../evidence/spu2-runtime-bridge.json).
 - [x] Rust/CLI/CMake SPU2 selection: opt-in candidate, cache/receipt/log
-  identity, separate v16/v17 snapshots and legacy v12/v13 reading. Own-program CLI, an older receipt
+  identity, separate v26/v27 snapshots and retained legacy readers. Own-program CLI, an older receipt
   and both-game loads checked. The C56 v13/GS3 replays retain all 61 post-load
   frames, entire final state and PCM per game. The C56 package reproduces this
   gate with fresh AOT; default adoption and listening/AV sync retain their criteria.

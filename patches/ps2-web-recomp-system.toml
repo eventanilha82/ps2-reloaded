@@ -3,7 +3,7 @@
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "e48f9b778e1d7a0d8606ce8e443772ca63edfef8a0b57a42d2ca6a0f4d18532b"
+after_sha256 = "944fd94fa5b586ecb9c80d477acece6c55d97965bdf02044086ad3fa2b2a64c7"
 
 [[files.edits]]
 before = '''
@@ -292,3 +292,38 @@ after = '''    // Generated code has unwound. Preserve this exact CPU/clock boun
 [[files.edits]]
 before = '''    return card_saved ? 0 : 1;'''
 after = '''    return card_saved && state_saved && machine_valid ? 0 : 1;'''
+
+[[files.edits]]
+before = '''    t.fcr31 = c.fcr31;'''
+after = '''    t.fcr31 = c.fcr31;
+    t.facc_overflow = c.facc_overflow;'''
+
+[[files.edits]]
+before = '''    c.fcr31 = t.fcr31;'''
+after = '''    c.fcr31 = t.fcr31;
+    c.facc_overflow = t.facc_overflow;'''
+
+[[files.edits]]
+before = '''void machine_state(state::Stream &s) {'''
+after = '''void cpu_state(state::Stream &s, Cpu &cpu) {
+    static_assert(sizeof(Cpu) == 1440 && offsetof(Cpu, vu0) == 704);
+    static_assert(offsetof(Cpu, facc_overflow) == 696 && offsetof(Cpu, cop0) == 1312);
+    if (s.loading()) {
+        Cpu next{};
+        s.pod(next);
+        if (s.version() < state::kAccumulatorHistoryFormat) next.facc_overflow = 0;
+        if (next.facc_overflow > 1) throw std::runtime_error("invalid EE ACC overflow state");
+        std::memcpy(&cpu, &next, sizeof cpu);
+    } else {
+        if (cpu.facc_overflow > 1) throw std::runtime_error("invalid EE ACC overflow state");
+        if (s.version() < state::kAccumulatorHistoryFormat && cpu.facc_overflow)
+            throw std::runtime_error("legacy snapshot cannot store EE ACC overflow history");
+        s.pod(cpu);
+    }
+}
+
+void machine_state(state::Stream &s) {'''
+
+[[files.edits]]
+before = '''    s.pod(g_cpu);'''
+after = '''    cpu_state(s, g_cpu);'''

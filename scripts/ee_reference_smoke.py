@@ -22,6 +22,7 @@ from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_minmax_fixture import fixture as fpu_minmax_fixture, expected_mailbox as minmax_expected_mailbox
 from fpu_mul_fixture import fixture as fpu_mul_fixture, expected_mailbox as mul_expected_mailbox
+from fpu_accumulator_fixture import fixture as accumulator_fixture, expected_mailbox as accumulator_expected_mailbox
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
@@ -36,6 +37,7 @@ from synthetic import make_iso
 GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_control_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
               "fpu-minmax": fpu_minmax_fixture, "fpu-mul": fpu_mul_fixture,
+              "fpu-accumulator": accumulator_fixture,
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
               "vif": vif_fixture, "vif-partial": vif_partial_fixture,
               "vif-stream": vif_stream_fixture, "vif-formats": vif_formats_fixture,
@@ -43,7 +45,7 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vu-clip": vu_clip_fixture, "fpu-divunit": fpu_divunit_fixture}
 
 
-def bounded(command, directory, env, name, timeout, *, cwd=ROOT):
+def bounded(command, directory, env, name, timeout, *, cwd=ROOT, expected_exit=0):
     with (directory / f"{name}.stdout").open("wb") as out, (directory / f"{name}.stderr").open("wb") as err:
         child = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
                                  stdout=out, stderr=err, start_new_session=True)
@@ -78,12 +80,12 @@ def bounded(command, directory, env, name, timeout, *, cwd=ROOT):
             absent = not group_exists()
             record = {"pid": child.pid, "pgid": child.pid, "command": command,
                       "exit": child.returncode, "reaped": reaped, "group_absent": absent,
-                      "forced_kill": forced}
+                      "forced_kill": forced, "expected_exit": expected_exit}
             (directory / f"{name}-process.json").write_text(json.dumps(record, indent=2) + "\n")
             if not reaped or not absent:
                 raise RuntimeError(f"Process cleanup incomplete for PID/PGID {child.pid}; logs: {directory}")
 
-    if child.returncode:
+    if child.returncode != expected_exit:
         raise RuntimeError(f"{name} exited {child.returncode}; logs: {directory}")
     return (directory / f"{name}.stdout").read_text()
 
@@ -113,13 +115,13 @@ def kernel_thread_controls(receipt, work, env):
             work, env, "kernel-thread-build", 60)
     controls = json.loads(bounded([str(helper)], work, dict(env, ASAN_OPTIONS="detect_leaks=0"),
                                   "kernel-thread-run", 15))
-    if controls["failures"] or controls["checks"] < 10000 or controls["payload_bytes"] != 756:
+    if controls["failures"] or controls["checks"] < 10000 or controls["payload_bytes"] != 760:
         raise RuntimeError("Thread wire-format controls did not complete")
     matrices = [
-        ("normal", [], 14, [2, 3, 4, 5, 6, 7, 14]),
-        ("wgpu", ["-DPS2_RELOADED_GS_HW=1"], 15, [10, 11, 15]),
-        ("metal-web", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1"], 16, [12, 16]),
-        ("metal-pcsx2", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1", "-DPS2_RELOADED_SPU2_PCSX2=1"], 17, [13, 17]),
+        ("normal", [], 24, [2, 3, 4, 5, 6, 7, 14, 24]),
+        ("wgpu", ["-DPS2_RELOADED_GS_HW=1"], 25, [10, 11, 15, 25]),
+        ("metal-web", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1"], 26, [12, 16, 26]),
+        ("metal-pcsx2", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1", "-DPS2_RELOADED_SPU2_PCSX2=1"], 27, [13, 17, 27]),
     ]
     formats = {}
     for name, flags, current, readable in matrices:
@@ -134,6 +136,80 @@ def kernel_thread_controls(receipt, work, env):
     return {**controls, "formats": formats, "source_sha256": patch["after_sha256"],
             "policy_sha256": hashlib.sha256(policy.read_bytes()).hexdigest(),
             "scope": "Own Thread schema, all-byte truncations, invalid wait, legacy POD readers and actual four-family gate. ASan/UBSan instrument this helper and included kernel; other archive objects retain their normal build. No guest, scheduler, whole-state portability or campaign acceptance."}
+
+
+def accumulator_controls(receipt, work, env):
+    """Actual CPU/thread codecs and fresh-process persistence, beyond numeric rows."""
+    native = Path(receipt["runner"]).parent
+    stage = native.parents[1]
+    for name, recipe in (("system.cpp", "system"), ("kernel.cpp", "thread-state")):
+        patch = next(p for p in tomllib.loads((ROOT / f"patches/ps2-web-recomp-{recipe}.toml").read_text())["files"] if p["path"] == name)
+        source = stage / "runtime/src" / name
+        original = ROOT / "third_party/ps2-web-recomp/runtime/src" / name
+        if (source.is_symlink() or source.stat().st_nlink != 1
+                or hashlib.sha256(source.read_bytes()).hexdigest() != patch["after_sha256"]
+                or hashlib.sha256(original.read_bytes()).hexdigest() != patch["before_sha256"]):
+            raise RuntimeError("Accumulator controls require the audited actual CPU/thread codecs")
+    libraries = shlex.split(next(line.split("=", 1)[1] for line in (native / "build.ninja").read_text().splitlines()
+                                if line.startswith("  LINK_LIBRARIES =") and "libps2game.a" in line))
+    libraries.remove("libps2game.a")
+    libraries = [str(native / name) if name.endswith(".a") and not Path(name).is_absolute() else name
+                 for name in libraries]
+    inputs = [Path(receipt["runner"]), native / "build.ninja", ROOT / "tests/ee_accumulator.cpp",
+              stage / "runtime/src/system.cpp", stage / "runtime/src/kernel.cpp",
+              stage / "runtime/src/ee_rsqrt.cpp", stage / "runtime/src/state_format.hpp",
+              *(Path(name) for name in libraries if Path(name).is_absolute() and Path(name).is_file())]
+    protected = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
+    helper = work / "accumulator-controls"
+    bounded(["clang++", "-std=c++20", "-O2", "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
+             "-I", str(stage / "runtime/include"), "-I", str(stage / "runtime/src"),
+             str(ROOT / "tests/ee_accumulator.cpp"), "-o", str(helper), *libraries],
+            work, env, "accumulator-build", 90)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(helper)], work, env, "accumulator-sign", 15)
+        bounded(["/usr/bin/codesign", "--verify", "--strict", str(helper)], work, env, "accumulator-verify", 15)
+    environment = dict(env, ASAN_OPTIONS="detect_leaks=0")
+    def run(name, *arguments, expected_exit=0):
+        return json.loads(bounded([str(helper), *map(str, arguments)], work, environment,
+                                  "accumulator-" + name, 20, expected_exit=expected_exit))
+    controls = run("semantic")
+    if controls != {"checks": 339, "failures": 0, "legacy_CPU_bytes": 1440,
+                    "legacy_Thread_bytes": 768, "new_thread_payload_bytes": 760}:
+        raise RuntimeError("Accumulator semantic controls did not complete")
+    records = {}
+    for name, option in (("current", "--write"), ("legacy", "--write-legacy")):
+        path = work / ("accumulator-" + name + ".bin")
+        write = run(name + "-write", option, path)
+        read = run(name + "-read", "--read", path)
+        values = tuple(read[k] for k in ("active_msub", "thread_A_msub", "thread_B_msub"))
+        expected_values = (0, 0, 0) if name == "legacy" else (0x7FFFFFFF, 0x7FFFFFFF, 0)
+        if read["failures"] or read["legacy"] != (name == "legacy") or values != expected_values:
+            raise RuntimeError("Fresh-process accumulator component persistence failed")
+        records[name] = {"write": write, "read": read, "bytes": path.stat().st_size,
+                         "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    if records["current"]["bytes"] != records["legacy"]["bytes"] + 8:
+        raise RuntimeError("Two explicit thread history fields must add exactly eight bytes")
+    raw = (work / "accumulator-current.bin").read_bytes()
+    negative = {}
+    for name, offset in (("CPU", 8 + 696), ("thread", 8 + 1440 + 16 + 756)):
+        if struct.unpack_from("<I", raw, offset)[0] != 1:
+            raise RuntimeError("Expected actual overflow history before the negative control")
+        changed = bytearray(raw)
+        struct.pack_into("<I", changed, offset, 0)
+        path = work / ("accumulator-dropped-" + name + ".bin")
+        path.write_bytes(changed)
+        actual = run("dropped-" + name, "--read", path, expected_exit=1)
+        values = tuple(actual[k] for k in ("active_msub", "thread_A_msub", "thread_B_msub"))
+        expected_values = (0, 0x7FFFFFFF, 0) if name == "CPU" else (0x7FFFFFFF, 0, 0)
+        if (not actual["failures"] or actual["legacy"] or values != expected_values
+                or sum(a != b for a, b in zip(raw, changed)) != 1):
+            raise RuntimeError("A lost valid history flag must fail by its numeric consequence")
+        negative[name] = actual
+    if any(hashlib.sha256(Path(p).read_bytes()).hexdigest() != h for p, h in protected.items()):
+        raise RuntimeError("Accumulator controls changed a protected link input")
+    return {"semantic": controls, "fresh_process_component_records": records,
+            "dropped_history_negative_controls": negative, "protected_inputs_unchanged": True,
+            "scope": "Own CPU/thread component records and semantic histories; ASan/UBSan cover the harness and included system/kernel sources. Other linked objects retain normal builds. Separate from full-machine snapshots, physical-console, flags, timing or game qualification."}
 
 
 def vu_clip_controls(receipt, work, env, layout, expected):
@@ -389,7 +465,7 @@ def main():
     elf, layout = GENERATORS[args.suite]()
     reference = args.suite + "-reference.json"
     frozen = json.loads((ROOT / "tests/fixtures" / reference).read_text())
-    if args.suite in ("vif", "vif-partial", "vif-stream", "vif-formats", "vif-irq", "vu-clip", "fpu-divunit", "fpu-minmax", "fpu-mul"):
+    if args.suite in ("vif", "vif-partial", "vif-stream", "vif-formats", "vif-irq", "vu-clip", "fpu-divunit", "fpu-minmax", "fpu-mul", "fpu-accumulator"):
         canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
         layout_equal = hashlib.sha256(canonical).hexdigest() == frozen["layout_canonical_sha256"]
         expand = {"vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
@@ -399,7 +475,8 @@ def main():
                   "vu-clip": vu_clip_expected_mailbox,
                   "fpu-divunit": divunit_expected_mailbox,
                   "fpu-minmax": minmax_expected_mailbox,
-                  "fpu-mul": mul_expected_mailbox}[args.suite]
+                  "fpu-mul": mul_expected_mailbox,
+                  "fpu-accumulator": accumulator_expected_mailbox}[args.suite]
         expected = expand(frozen, layout)
     else:
         layout_equal = layout == frozen["layout"]
@@ -588,7 +665,8 @@ def main():
         if actual[at:at + width] != expected[at:at + width]:
             mismatches.append({"case": case["name"], "actual": actual[at:at + width].hex(),
                                "reference": expected[at:at + width].hex()})
-    result = {"suite": args.suite, "fixture_sha256": frozen["elf_sha256"], "iso_sha256": iso_sha,
+    acc_controls = accumulator_controls(receipt, work, env) if args.suite == "fpu-accumulator" and actual == expected else None
+    result = {"accumulator_controls": acc_controls, "suite": args.suite, "fixture_sha256": frozen["elf_sha256"], "iso_sha256": iso_sha,
               "cache_story": cache_story, "vif_controls": vif_controls, "vu_controls": vu_controls,
               "cpcond_controls": cpcond_controls, "kernel_thread_controls": kernel_controls,
               "runner_sha256": receipt["executable_sha256"],

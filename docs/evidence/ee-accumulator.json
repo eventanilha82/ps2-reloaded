@@ -1,0 +1,639 @@
+{
+  "format": 1,
+  "date": "2026-11-22",
+  "contribution": "C113",
+  "base_main": "9414117b49e9b326ab0cb5bcaff64ac2d3cb4935",
+  "scope": "Reuse pinned original integer scalar EE Add/Sub/Booth/MAC composition, preserving hidden ACC history across CPU, contexts and snapshots. General runtime integration; no title-specific rule or commercial input modification.",
+  "implementation": {
+    "component": "native/ee_fpu",
+    "source_revision": "0392a64e992ac3fa5445dbe484933616cb204674",
+    "license": "GPL-3.0-or-later",
+    "input_files": [
+      "pcsx2/PS2Float.cpp",
+      "pcsx2/PS2Float.h",
+      "common/BitUtils.h"
+    ],
+    "scalar_consumers": [
+      "ADD.S",
+      "ADDA.S",
+      "SUB.S",
+      "SUBA.S",
+      "MUL.S",
+      "MULA.S",
+      "MADD.S",
+      "MADDA.S",
+      "MSUB.S",
+      "MSUBA.S"
+    ],
+    "original_math_and_bit_helpers_reused": true,
+    "original_notices_preserved": true,
+    "raw_result_low32_overflow_bit32": true,
+    "only_ACC_destinations_update_ACC_and_history": true,
+    "FCR31_arithmetic_flags_and_VU_paths_unchanged": true,
+    "CPU_bytes_ARM64": 1440,
+    "CPU_history_byte_offset": 696,
+    "Thread_context_bytes_ARM64": 704,
+    "Thread_bytes_ARM64": 784,
+    "frozen_legacy_Thread_prefix_bytes": 768,
+    "new_thread_record_bytes": 760,
+    "legacy_field_record_bytes": 756,
+    "source_SHA256": {
+      "native/ee_fpu/source.json": "5cadce9eb48e75486b65a5a6dc33228ac69b63ba7ef79ff7991c62bb498dedab",
+      "native/ee_fpu/ee_rsqrt.hpp": "694cbd3125ac0c657b73ca24fd893dda11264923bfba51740e34352d5f3262cf",
+      "crates/runtime-bridge/src/ee_fpu.rs": "9784e6a161edd6d4d9dd4ad37d623e9fc4f937699a2e0f822571b648924433cf",
+      "patches/ps2-web-recomp-fpu-arithmetic.toml": "f905befe746e30ada75f6965acdf65e79fc24a7a03a8f5d9f2568b0de960b5ae",
+      "patches/ps2-web-recomp-fpu-codegen.toml": "87cfcad84dae285db45ec415961e843306905d644dc99510bc40ab1ff870dc96",
+      "patches/ps2-web-recomp-system.toml": "cb13a470ec3030b0fab2bc121f8c1785d05cdfea70553083b41286d223e0ee80",
+      "patches/ps2-web-recomp-thread-state.toml": "17c154a51bcb7de96e4ac97555c4e9efff89a2bf43d56fa68f11c50836cfe9dd",
+      "native/state_format.hpp": "7dc70f2051460d1daef1e127d753f9bdad83b1687fe6284645b1090aac3f14f6"
+    },
+    "derived_source_SHA256": "a990082c5af4df3061ca9c8094eb01e3f5722a3619d1136903a12dfa75d72153",
+    "notice_only_difference_from_earlier_numeric_proofs": {
+      "format": 1,
+      "passed": true,
+      "recipe_before_SHA256": "bb1f2613a64de422f97fd5abe56fdf2361555e3ec228e3e80c852ca287b6a640",
+      "recipe_after_SHA256": "5cadce9eb48e75486b65a5a6dc33228ac69b63ba7ef79ff7991c62bb498dedab",
+      "derived_before_SHA256": "3d2845ec68766b4bd147cf9242070aa9f483d91c0b2e9903a7f870dbb1ad1a75",
+      "derived_after_SHA256": "a990082c5af4df3061ca9c8094eb01e3f5722a3619d1136903a12dfa75d72153",
+      "only_added_bytes": "// SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team\n// SPDX-License-Identifier: GPL-3.0+\n\n",
+      "all_math_helpers_interface_and_runtime_logic_unchanged": true,
+      "scope": "Retain the original BitUtils copyright/license notice alongside the existing original PS2Float notices. Final candidate CLI/native attestation must use this updated recipe.",
+      "goal_complete": false
+    }
+  },
+  "published_numeric_oracle": {
+    "observations": "tests/fixtures/fpu-accumulator-observations.json",
+    "fixture": "tests/fpu_accumulator_fixture.py",
+    "frozen_fixture": "tests/fixtures/fpu-accumulator-reference.json",
+    "provenance": {
+      "kind": "published-third-party-console-numeric-observations",
+      "repository": "unknownbrackets/ps2autotests",
+      "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+      "license": "ISC",
+      "notice": "licenses/ps2autotests-ISC.txt",
+      "sources": {
+        "muldiv.cpp": {
+          "path": "tests/cpu/ee_fpu/muldiv.cpp",
+          "sha256": "d5a2176e53a948f5cb94ea2f9bf8a3775fa5414113680b46dbd68b5400124689",
+          "bytes": 15738
+        },
+        "shared.h": {
+          "path": "tests/cpu/ee_fpu/shared.h",
+          "sha256": "30ea059b35a90fb81db40a9b31a2f244c4e65128d7c6fa61589db0fbcdc30084",
+          "bytes": 1943
+        },
+        "muldiv.expected": {
+          "path": "tests/cpu/ee_fpu/muldiv.expected",
+          "sha256": "b6fd66aa99dff116f89968f4186180ac86ed673aa5d5a00a13841da8d9fa8da4",
+          "bytes": 21716
+        },
+        "arithmetic.cpp": {
+          "path": "tests/cpu/ee_fpu/arithmetic.cpp",
+          "sha256": "87b40710ae51d666793f87813e9db68921922450afd19eb7f9ed44d2ce5f7208",
+          "bytes": 8239
+        },
+        "arithmetic.expected": {
+          "path": "tests/cpu/ee_fpu/arithmetic.expected",
+          "sha256": "7838819381f0339d0edbf5a8796ae893ff657514c8e3a145da85c58b5ced0753",
+          "bytes": 12200
+        }
+      },
+      "numeric_model_used_for_expectations": false,
+      "physical_execution_of_our_fixture": false,
+      "method": "Literal raw result columns, named operands resolved from reviewed shared.h. MAC FPR variants retain the separately printed ACC; ACC-writing variants are read with the original MADD(-0,+0).",
+      "own_contracts": [
+        "Add/Sub initial ACC preservation at0.25",
+        "Aliases, seeded FCR preservation and canaries",
+        "Repeated readback of an ACC result is not an additional hardware observation"
+      ],
+      "limits": [
+        "380 numeric rows, including duplicates; no arithmetic FCR31 or timing observation.",
+        "History, context and snapshot controls are separate own contracts."
+      ]
+    },
+    "published_rows": 380,
+    "MAC_rows": 236,
+    "add_sub_rows": 144,
+    "own_alias_contracts": 8,
+    "own_history_contracts": 42,
+    "not430_independent_console_measurements": true
+  },
+  "permanent_native_gate": {
+    "command": "python3 scripts/ee_reference_smoke.py --suite fpu-accumulator",
+    "included_in": "scripts/check.sh --native",
+    "cases": 430,
+    "whole_mailbox_bytes": 13888,
+    "whole_mailbox_equal": true,
+    "ELF_SHA256": "a43e74e4fbd82e712f644dcf3df81aadfa88e2ce9bf211598c6f9f77364c1004",
+    "mailbox_SHA256": "b4316a4370dbcdc3ebab49f3055cc202896fb9c05b4c14d52486010fcff193fc",
+    "observations_SHA256": "1fab4b58927512882a0d10ea33721878f63accad6d4cb86988c3702ad7c4f288",
+    "baseline_failed_contexts": 40,
+    "current_failed_contexts": 0,
+    "registers_ACC_FCR_preservation_and_canaries_are_own_contracts": true,
+    "component_controls": {
+      "semantic": {
+        "checks": 339,
+        "failures": 0,
+        "legacy_CPU_bytes": 1440,
+        "legacy_Thread_bytes": 768,
+        "new_thread_payload_bytes": 760
+      },
+      "fresh_process_component_records": {
+        "current": {
+          "write": {
+            "mode": "write",
+            "legacy": false,
+            "bytes": 3053
+          },
+          "read": {
+            "mode": "read",
+            "legacy": false,
+            "checks": 11,
+            "failures": 0,
+            "active_msub": 2147483647,
+            "thread_A_msub": 2147483647,
+            "thread_B_msub": 0
+          },
+          "bytes": 3053,
+          "sha256": "dcc082d27faa93bd464c35e3fcef0cab7c40de7439c45231cb26673216f22bef"
+        },
+        "legacy": {
+          "write": {
+            "mode": "write",
+            "legacy": true,
+            "bytes": 3045
+          },
+          "read": {
+            "mode": "read",
+            "legacy": true,
+            "checks": 6,
+            "failures": 0,
+            "active_msub": 0,
+            "thread_A_msub": 0,
+            "thread_B_msub": 0
+          },
+          "bytes": 3045,
+          "sha256": "9e1fd20ac2d93c00a528b23fa7ef4be03983a0bfe10c850191026f074a39ba94"
+        }
+      },
+      "dropped_history_negative_controls": {
+        "CPU": {
+          "mode": "read",
+          "legacy": false,
+          "checks": 11,
+          "failures": 1,
+          "active_msub": 0,
+          "thread_A_msub": 2147483647,
+          "thread_B_msub": 0
+        },
+        "thread": {
+          "mode": "read",
+          "legacy": false,
+          "checks": 10,
+          "failures": 2,
+          "active_msub": 2147483647,
+          "thread_A_msub": 0,
+          "thread_B_msub": 0
+        }
+      },
+      "protected_inputs_unchanged": true,
+      "all_MSUB_consumers_executed_unconditionally": true,
+      "scope": "Actual CPU/thread component records; numerical outcomes explicitly emitted and checked. ASan/UBSan instrument harness and included system/kernel sources, other linked objects retain their normal build. Not whole-machine or physical-console qualification."
+    }
+  },
+  "unchanged_308_row_diagnostic": {
+    "ELF_SHA256": "df490f445f453f45f861bcb3c6010608f15eb673733beff9bbb54ad5725535ba",
+    "cases": 308,
+    "before_failed_by_op": {
+      "mul": 0,
+      "mula": 0,
+      "madd": 3,
+      "madda": 3,
+      "msub": 5,
+      "msuba": 5
+    },
+    "current_failed_by_op": {
+      "mul": 0,
+      "mula": 0,
+      "madd": 0,
+      "madda": 0,
+      "msub": 0,
+      "msuba": 0
+    },
+    "current_failures": 0,
+    "source_registers_and_canaries_preserved": true,
+    "earlier_proof_differs_only_by_retained_helper_notice": true
+  },
+  "thread_and_family_controls": {
+    "checks": 23042,
+    "failures": 0,
+    "payload_bytes": 760,
+    "legacy_field_bytes": 756,
+    "legacy_bytes": 768,
+    "current_object_bytes": 784,
+    "formats": {
+      "normal": {
+        "current": 24,
+        "accepted": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          14,
+          24
+        ]
+      },
+      "wgpu": {
+        "current": 25,
+        "accepted": [
+          10,
+          11,
+          15,
+          25
+        ]
+      },
+      "metal-web": {
+        "current": 26,
+        "accepted": [
+          12,
+          16,
+          26
+        ]
+      },
+      "metal-pcsx2": {
+        "current": 27,
+        "accepted": [
+          13,
+          17,
+          27
+        ]
+      }
+    },
+    "source_sha256": "5289877cd52292f489c9d3a7f15a20b9fccb0d953e3a68cfbdfb08aca4664876",
+    "policy_sha256": "7dc70f2051460d1daef1e127d753f9bdad83b1687fe6284645b1090aac3f14f6",
+    "scope": "Own Thread schema, all-byte truncations, invalid wait, legacy POD readers and actual four-family gate. ASan/UBSan instrument this helper and included kernel; other archive objects retain their normal build. No guest, scheduler, whole-state portability or campaign acceptance."
+  },
+  "machine_snapshot": {
+    "fixture": "tests/ee_accumulator_snapshot.py",
+    "ELF_SHA256": "5e61d8770daac097c543d225f28f9c7c32bcd031fa666e57b83ce720280b52eb",
+    "runtime_processes": 6,
+    "format": 24,
+    "actual_MULA_establishes_hidden_history": true,
+    "new_process_entire_raw_state_equal": true,
+    "cycles_and_stop_equal": true,
+    "dropping_only_valid_history_changes_literal_MIPS_result": true,
+    "CPU_component_records_not_substituted_for_machine_snapshot": true
+  },
+  "snapshot_compatibility": {
+    "current_writers": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "exact_previous_family_readers_preserved": true,
+    "pre24_CPU_padding_not_interpreted_as_history": true,
+    "absent_legacy_history_initialized_to_zero": true,
+    "legacy_history_cannot_be_reconstructed": true,
+    "other_PODs_native_endianness_and_ABI_portability_open": true,
+    "whole_state_transactional_load_not_claimed": true,
+    "GS_state_format_preserved": 5
+  },
+  "prior_gates": {
+    "MUL_contexts": 148,
+    "DIV_SQRT_RSQRT_cases": 359,
+    "both_passed_with_identical_math_before_notice_only_change": true
+  },
+  "real_games": {
+    "gow2": {
+      "serial": "SCUS_974.81",
+      "backend": "GS/Metal",
+      "SPU2": "PCSX2",
+      "internal_scale": 2,
+      "runtime_processes": 4,
+      "EE_regenerated_through_public_refresh": true,
+      "changed_AOT_headers": [
+        "ps2/cpu.hpp",
+        "ps2/ee_rsqrt.hpp",
+        "ps2/generated.hpp",
+        "ps2/system.hpp"
+      ],
+      "VU_discovery_and_Metal_resources_preserved": true,
+      "interpreted_VU_calls": {
+        "unchanged": 0,
+        "control": 0,
+        "split": 0,
+        "resume": 0
+      },
+      "matched_C112_intervals": {
+        "unchanged": {
+          "whole_WAV_and_PCM_equal": true,
+          "two_images_equal": true,
+          "cycles_and_stop_equal": true,
+          "raw_unmodified_state_diff": {
+            "whole_raw_equal": false,
+            "different_common_bytes": 8995629,
+            "length_delta": 12,
+            "first_different_offsets": [
+              8,
+              33573157,
+              33573165,
+              33573169,
+              33573177,
+              33573178,
+              33573179,
+              33573181,
+              33573182,
+              33573183,
+              33573185,
+              33573186,
+              33573187,
+              33573189,
+              33573190,
+              33573191
+            ]
+          },
+          "different_snapshot_families_require_no_raw_equality_claim": true
+        },
+        "control": {
+          "whole_WAV_and_PCM_equal": true,
+          "two_images_equal": true,
+          "cycles_and_stop_equal": true,
+          "raw_unmodified_state_diff": {
+            "whole_raw_equal": false,
+            "different_common_bytes": 9011094,
+            "length_delta": 12,
+            "first_different_offsets": [
+              8,
+              33573157,
+              33573165,
+              33573169,
+              33573177,
+              33573178,
+              33573179,
+              33573181,
+              33573182,
+              33573183,
+              33573185,
+              33573186,
+              33573187,
+              33573189,
+              33573190,
+              33573191
+            ]
+          },
+          "different_snapshot_families_require_no_raw_equality_claim": true
+        }
+      },
+      "new_machine_roundtrip": {
+        "whole_raw_state_equal": true,
+        "state_SHA256": "55193f4a2fbc57018593f7bb755324ba4d30d439fb9a1640823eafbd1b6d298a",
+        "cycles_and_stop_equal": true,
+        "two_images_equal": true,
+        "same_PCM_interval_not_claimed_for_unequal_split_intervals": true
+      },
+      "input_control": {
+        "whole_state_changes": true,
+        "PCM_changes": true,
+        "images_change": true
+      },
+      "cached_boot": {
+        "public_cached_run": true,
+        "frames": 120,
+        "scale": 2,
+        "cache_files_preserved_SHA256_mtime_mode": 1155,
+        "no_new_build_or_artifact": true,
+        "card_preserved": true,
+        "log": "/Users/eventanilha/Projects/ps2-reloaded/.work/m5-fpu-mac/2026-11-22/C113-retail-01/state/logs/gow2-1795379679285945000.log",
+        "log_SHA256": "b91652be499b282a34fa38dc1f6937fbe5ea39a7699be88ce59aef2e91b74403",
+        "runner_SHA256": "dab8f0c4bfb4eeb1746ce7007ff58b0b1c71baf8554d5ef2024a52d98a6179d7"
+      },
+      "canonical_card_preserved": true
+    },
+    "gow1": {
+      "serial": "SCUS_973.99",
+      "backend": "GS/Metal",
+      "SPU2": "PCSX2",
+      "internal_scale": 2,
+      "runtime_processes": 4,
+      "EE_regenerated_through_public_refresh": true,
+      "changed_AOT_headers": [
+        "ps2/cpu.hpp",
+        "ps2/ee_rsqrt.hpp",
+        "ps2/generated.hpp",
+        "ps2/system.hpp"
+      ],
+      "VU_discovery_and_Metal_resources_preserved": true,
+      "interpreted_VU_calls": {
+        "unchanged": 0,
+        "control": 0,
+        "split": 0,
+        "resume": 0
+      },
+      "matched_C112_intervals": {
+        "unchanged": {
+          "whole_WAV_and_PCM_equal": true,
+          "two_images_equal": true,
+          "cycles_and_stop_equal": true,
+          "raw_unmodified_state_diff": {
+            "whole_raw_equal": false,
+            "different_common_bytes": 8926376,
+            "length_delta": 12,
+            "first_different_offsets": [
+              8,
+              33573157,
+              33573165,
+              33573169,
+              33573177,
+              33573178,
+              33573179,
+              33573181,
+              33573182,
+              33573183,
+              33573185,
+              33573186,
+              33573187,
+              33573189,
+              33573190,
+              33573191
+            ]
+          },
+          "different_snapshot_families_require_no_raw_equality_claim": true
+        },
+        "control": {
+          "whole_WAV_and_PCM_equal": true,
+          "two_images_equal": true,
+          "cycles_and_stop_equal": true,
+          "raw_unmodified_state_diff": {
+            "whole_raw_equal": false,
+            "different_common_bytes": 9331230,
+            "length_delta": 12,
+            "first_different_offsets": [
+              8,
+              33573157,
+              33573165,
+              33573169,
+              33573177,
+              33573178,
+              33573179,
+              33573181,
+              33573182,
+              33573183,
+              33573185,
+              33573186,
+              33573187,
+              33573189,
+              33573190,
+              33573191
+            ]
+          },
+          "different_snapshot_families_require_no_raw_equality_claim": true
+        }
+      },
+      "new_machine_roundtrip": {
+        "whole_raw_state_equal": true,
+        "state_SHA256": "34a6396c95a5013c8ad0850286f580c6f7b1325bae7b301e8f8bff785eb3ecd4",
+        "cycles_and_stop_equal": true,
+        "two_images_equal": true,
+        "same_PCM_interval_not_claimed_for_unequal_split_intervals": true
+      },
+      "input_control": {
+        "whole_state_changes": true,
+        "PCM_changes": true,
+        "images_change": true
+      },
+      "cached_boot": {
+        "public_cached_run": true,
+        "frames": 120,
+        "scale": 2,
+        "cache_files_preserved_SHA256_mtime_mode": 998,
+        "no_new_build_or_artifact": true,
+        "card_preserved": true,
+        "log": "/Users/eventanilha/Projects/ps2-reloaded/.work/m5-fpu-mac/2026-11-22/C113-retail-01/state/logs/gow1-1795379688886888000.log",
+        "log_SHA256": "5670c4185015d88865a20c676502976d77cd040f7c56b756514aabb1e5cbcc32",
+        "runner_SHA256": "c7c1f16d9a2a95032096f287493711276a072ba3d75c00fb61043058b158241b"
+      },
+      "canonical_card_preserved": true
+    }
+  },
+  "obsolete_component_retired_to_Trash": "patches/ps2-web-recomp-windows-headers.toml",
+  "retirement_reason": "The shared system.hpp patch includes the same Win32 enum, avoiding two competing header preimages.",
+  "checks": {
+    "normal_check": {
+      "command": "scripts/check.sh",
+      "passed": true,
+      "Rust_tests": 65,
+      "runtime_bridge_tests": 61,
+      "Python_tests": 109,
+      "fmt_Clippy_and_build": true
+    },
+    "independent_review": {
+      "decision": "GO C113 scoped scalar arithmetic and persistence",
+      "P0_P1_P2_pending": [],
+      "resolved_issue": "Always execute and expose CPU/thread MSUB results; require literal positive, legacy and history-drop tuples.",
+      "reviewed_evidence_before_closing_metadata_SHA256": "ff65db1cc5554728487d255f6722486f6daa1644b9247f5d280ae4a1c4727f88",
+      "reviewed_cleanup_manifest_SHA256": "522e9cd1faac8ac718671f75ea5a5efabaaa2599459219eae2949ed7ba3c65c0",
+      "runtime_source_or_oracle_changes_after_review": false
+    }
+  },
+  "private_receipts_SHA256": {
+    ".work/m5-fpu-mac/2026-11-22/C113-source-change-01/result.json": "5fd140b9ea6cb4449b5d80228d193a7c53a9c5c308ee70985163ffeb9f73eb57",
+    ".work/m5-fpu-mac/2026-11-22/C113-runtime-source-change-01/result.json": "dda8d01029f6a755346f08276859e1fdc32a27576670c8b99a3ee2b92aed211a",
+    ".work/m5-fpu-mac/2026-11-22/C113-full-model-prototype-03/result.json": "adafd707c04006c9a617921435c30785692cfc4dd8f62a96ff283e2ceb0fdce5",
+    ".work/m5-fpu-mac/2026-11-22/C113-addsub-numeric-01/result.json": "fe6a0f6981153c840bbe8207f21a05ed5aed3874c1cb1e2ae95060d3ff577daa",
+    ".work/m5-fpu-mac/2026-11-22/C113-legacy-layout-01/result.json": "b9a392f4967e30d2c3eb587e042f03427425df086d47591e4150e29b66937735",
+    ".work/m5-fpu-mac/2026-11-22/C113-rust-preflight-02/result.json": "065f3752b4be3c3df44c222c573b2961172ef9059b6f7a8ac4ab6d7e80aca01c",
+    ".work/m5-fpu-mac/2026-11-22/C113-canonical-AOT-01/result.json": "dfcebe9f127f049b3a1a8910a6fc51b459e18640555a31cb907352ceb0a857b2",
+    ".work/m5-fpu-mac/2026-11-22/C113-prior-native-gates-01/result.json": "428feef9cc94984a9eb497a127d833d01a7e6184a1d8f6e702453ecb20f79e4b",
+    ".work/m5-fpu-mac/2026-11-22/C113-accumulator-controls-02/result.json": "fdf6a9a22559d4b6a85acdcd195fe0265f74c126a55c04dace806227e94f33c9",
+    ".work/m5-fpu-mac/2026-11-22/C113-helper-notice-01/result.json": "6fa0f806f39b1cf56af3f70170948f9a421f8032c997234dd2eb870d35d5fff1",
+    ".work/m5-fpu-mac/2026-11-22/C113-current-CLI-01/result.json": "942c4a56c08f4e2ac07ef54fd96e4cd8715a871dce0e24becbba01da4a2e5697",
+    ".work/m5-fpu-mac/2026-11-22/C113-public-gates-01/result.json": "47f8144c16e8f3995ac4a23aa248f83b21ed696c6b26521613b0dee488b32677",
+    ".work/m5-fpu-mac/2026-11-22/C113-full-snapshot-01/result.json": "f1e28dc8f6152ddc6e5d614338422f4ac8d4b1ce3921ed169dd97b96bea92f84",
+    ".work/m5-fpu-mac/2026-11-22/C113-retail-01/result.json": "01abc1125f55b9412ddd529501bfd5dcb584aeb3c1fb274edcc813becf8e0cb6",
+    ".work/m5-fpu-mac/2026-11-22/C113-retail-replays-01/result.json": "daa5d55a00625def1ec448f362e28dcd36b406c67130220225eb69880667d35e",
+    ".work/m5-fpu-mac/2026-11-22/C113-public-cache-01/result.json": "64b30861f1f4aa2178694d545b55edba74911bd44265173ee1833602e70933cc",
+    ".work/m5-fpu-mac/2026-11-22/C113-retirement-01/restoration.json": "f172c917259da140e8bd4e96789e45d8097c7518cc94a94d5cda4944a032e38c",
+    ".work/m5-fpu-mac/2026-11-22/C113-reviewed-controls-01/result.json": "438f49953cc8bd1e56997dc5859e708209379c2d56a3339419bfded8d291c9ac",
+    ".work/m5-fpu-mac/2026-11-22/C113-reviewed-controls-01/observer-correction.json": "f5591ce90f2e984f2f8c2cf3af8208e54d561b4584989abc4e54be02478b1744",
+    ".work/m5-fpu-mac/2026-11-22/C113-checks-final-01/result.json": "986ce28049a875a3899d9d8285373d42d06fea2bbdc76aa4080957979faba574",
+    ".work/m5-fpu-mac/2026-11-22/C113-recoverable-cleanup-01/result.json": "7c5cb6c6e051cf9ddb5c395b3d92c99544a61404ff1d27f477fcca61729f9248",
+    ".work/m5-fpu-mac/2026-11-22/C113-recoverable-cleanup-01/restoration.json": "2ba2c537c1dbaaa8ff5fd22eb3b0ec356ca5fb420847f2b771a637c2667a388f",
+    ".work/m5-fpu-mac/2026-11-22/C113-recoverable-cleanup-01/reviewed-manifest.json": "522e9cd1faac8ac718671f75ea5a5efabaaa2599459219eae2949ed7ba3c65c0",
+    ".work/m5-fpu-mac/2026-11-22/C113-recoverable-cleanup-01/protected.json": "5e8da21aa6ea739b8078ad6dc219306ba645e314fe86cfad3f6d4fc5942f7f3e",
+    ".work/m5-fpu-mac/2026-11-22/C113-EOF-normalization-01/result.json": "6f9d61d6b7233045cf362f1115bacb498164d99a0a22fc2865ddcac1408cb824"
+  },
+  "limits": [
+    "Finite third-party published numerical values; our own fixture and history contracts have not run on a physical PS2.",
+    "Arithmetic exception FCR31 semantics, exhaustive operands, VU and physical timing retain separate acceptance.",
+    "Current real-game observations are finite same-input integration regressions, not independent PS2 behavioral equivalence or campaigns.",
+    "Old/new raw snapshot states differ in family and field lengths; their differences remain unmodified.",
+    "PCM comparison covers matched old/new intervals only; split intervals have different durations and are not presented as equal whole recordings.",
+    "No visible window, physical audio, input-controller acceptance or sustained FPS measurement in this batch.",
+    "Linux/Windows game qualification, clean installation, third retail ISO and Apple trust remain open."
+  ],
+  "M5_complete": false,
+  "M6_complete": false,
+  "M7_complete": false,
+  "goal_complete": false,
+  "component_review_refinement": {
+    "issue": "Avoid short-circuiting the CPU consumer in the valid-zero-history negative control.",
+    "resolved": "Always execute and emit active/thread A/thread B MSUB results; Python requires the literal positive, legacy and each negative tuple.",
+    "earlier_component_reports_retained_as_superseded": true,
+    "compiled_control_source_SHA256_before_EOF_normalization": {
+      "tests/ee_accumulator.cpp": "8a1f155b6c79585d407111be8e539ff0265e2ee703f7f62f61fcc8ea6cd1aa3d",
+      "scripts/ee_reference_smoke.py": "f7ee9fe4a2cac57dd8c0e761a1e1b078b22e709f9149ec378a2b9004cbef0009"
+    },
+    "final_control_source_SHA256": {
+      "tests/ee_accumulator.cpp": "f8cab3f908dcc7aee609ef1d26dfab51bb3b35fa58007439e9a48598d2f03bde",
+      "scripts/ee_reference_smoke.py": "f7ee9fe4a2cac57dd8c0e761a1e1b078b22e709f9149ec378a2b9004cbef0009"
+    }
+  },
+  "recoverable_cleanup": {
+    "obsolete_private_directories": 5,
+    "logical_file_bytes": 272029056,
+    "protected_files_preserved": 3545,
+    "selected_profiles_verified_after_move": true,
+    "destination": "Trash with exact inventories and restoration map",
+    "permanent_delete": false,
+    "space_reclaimed_not_claimed": true
+  },
+  "post_review_EOF_normalization": {
+    "files": {
+      "scripts/emit_fpu_accumulator.py": {
+        "before_SHA256": "f9b6b2748a95f9c2fa01925169244873d94c21e14b68e80efd11c9f3cc0fe39d",
+        "after_SHA256": "3b58c71842c7fd3569d8dcf17aae25f3b6658959158f4bf5c9e02f57d15c76f5",
+        "only_removed_one_empty_EOF_line": true
+      },
+      "tests/ee_accumulator.cpp": {
+        "before_SHA256": "8a1f155b6c79585d407111be8e539ff0265e2ee703f7f62f61fcc8ea6cd1aa3d",
+        "after_SHA256": "f8cab3f908dcc7aee609ef1d26dfab51bb3b35fa58007439e9a48598d2f03bde",
+        "only_removed_one_empty_EOF_line": true
+      },
+      "tests/ee_accumulator_snapshot.py": {
+        "before_SHA256": "2311755550bc9db09c3afb03aa9b10b61fd20feaf9d8ce570bd04d1174f3e000",
+        "after_SHA256": "0e07576025311d682a2b4d8f9fff001feb69b42f7171b3827aabb17cf1681d71",
+        "only_removed_one_empty_EOF_line": true
+      },
+      "tests/fpu_accumulator_fixture.py": {
+        "before_SHA256": "74d5bfea0d38531273928dffaaa1f98390d46bc47d66d37413e5118a7b410e0a",
+        "after_SHA256": "6f631891539f8edc7502093edeff783ca86984a0def665af0ad97feaa46858a0",
+        "only_removed_one_empty_EOF_line": true
+      }
+    },
+    "only_one_empty_EOF_line_removed_per_file": true,
+    "Python_ASTs_and_both_ELFs_layouts_and_every_expected_mailbox_byte_unchanged": true,
+    "only_two_frozen_generator_identity_fields_updated": true,
+    "fresh_process_fixture_tests": 27,
+    "passed": true,
+    "independent_review": "GO formatting and generator identity metadata only"
+  }
+}

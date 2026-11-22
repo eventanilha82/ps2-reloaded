@@ -14,6 +14,8 @@ from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_minmax_fixture import fixture as fpu_minmax_fixture, expected_mailbox as minmax_expected_mailbox
 from fpu_mul_fixture import fixture as fpu_mul_fixture, expected_mailbox as mul_expected_mailbox
+from fpu_accumulator_fixture import fixture as accumulator_fixture, expected_mailbox as accumulator_expected_mailbox
+from ee_accumulator_snapshot import fixture as accumulator_snapshot_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
@@ -344,6 +346,39 @@ class EeReferenceTests(unittest.TestCase):
         for case in layout["cases"]:
             at = case["offset"] + case["bytes_written"]
             self.assertEqual(raw[at:case["offset"] + 288], b"\xA5" * (288 - case["bytes_written"]))
+
+    def test_accumulator_published_values_histories_and_snapshot_identity(self):
+        elf, layout = accumulator_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/fpu-accumulator-reference.json").read_text())
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256((ROOT / "tests/fpu_accumulator_fixture.py").read_bytes()).hexdigest(),
+                         frozen["fixture_generator_sha256"])
+        self.assertEqual(hashlib.sha256(json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                         frozen["layout_canonical_sha256"])
+        raw = accumulator_expected_mailbox(frozen, layout)
+        self.assertEqual(len(raw), 13888)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(layout["cases"]), 430)
+        history = [c for c in layout["cases"] if c["kind"] == "history"]
+        self.assertEqual(len(history), 42)
+        self.assertEqual({c["seed"] for c in history}, {0, 0x0083C078})
+        for seed in (0, 0x0083C078):
+            a, b = [c for c in history if c["seed"] == seed][:2]
+            self.assertEqual(struct.unpack_from("<2I", raw, a["offset"]), (0, 0x7FFFFFFF))
+            self.assertEqual(struct.unpack_from("<2I", raw, b["offset"]), (0x7FFFFFFF, 0x7FFFFFFF))
+        for case in layout["cases"]:
+            self.assertEqual(raw[case["offset"] + 24:case["offset"] + 32], b"\xA5" * 8)
+        self.assertEqual(raw[-64:], b"\xA5" * 64)
+        self.assertFalse(frozen["provenance"]["physical_execution_of_our_fixture"])
+        self.assertFalse(frozen["provenance"]["numeric_model_used_for_expectations"])
+        with self.assertRaises(ValueError):
+            accumulator_expected_mailbox({**frozen, "observations_sha256": "0" * 64}, layout)
+        state_elf, state_layout = accumulator_snapshot_fixture()
+        state = frozen["snapshot_fixture"]
+        self.assertEqual(hashlib.sha256(state_elf).hexdigest(), state["elf_sha256"])
+        self.assertEqual(hashlib.sha256((ROOT / "tests/ee_accumulator_snapshot.py").read_bytes()).hexdigest(),
+                         state["generator_sha256"])
+        self.assertEqual(state_layout, state["layout"])
 
     def test_mul_published_numeric_transport_identity(self):
         elf, layout = fpu_mul_fixture()

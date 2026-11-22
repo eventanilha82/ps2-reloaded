@@ -28,7 +28,7 @@ runtime, GS, IOP, SPU2, IPU and native host from **PS2 Web Recomp, by Samir
 Nuri and contributors**. Upstream already provides native execution and
 wgpu. The launcher uses **REA Launcher SDK's portable core, by AkitaOnRails
 and contributors**; SDL2 supplies window/input/audio and wgpu-native accesses Metal.
-EE DIV.S/SQRT.S/RSQRT.S results reuse the **PS2Float integer model, by the
+Scalar EE arithmetic and DIV.S/SQRT.S/RSQRT.S results reuse the **PS2Float integer model, by the
 PCSX2 Dev Team, GitHubProUser67 and contributors**, under GPL-3.0-or-later.
 
 ## What we add

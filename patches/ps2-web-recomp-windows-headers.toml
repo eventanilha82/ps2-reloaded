@@ -1,9 +1,0 @@
-# Windows host portability only; applied in a private tree after shared adaptations.
-[[files]]
-path = "system.hpp"
-before_sha256 = "e7cc698c06d545ab2347cf07d4196f4d274383d4ceecaeaa3ff82d47bb9b76c8"
-after_sha256 = "b4bf573d3c506ac3a6a8c765b123865d7e17013d46fc3fa2397710262009667f"
-
-[[files.edits]]
-before = "enum Kind { X11, Wayland, Canvas, Metal }"
-after = "enum Kind { X11, Wayland, Canvas, Metal, Win32 }"

@@ -84,7 +84,7 @@ def main():
         raise RuntimeError("Native SPU2 selection missing from receipt/origin")
     if origin.get("gs_session_format") != 5:
         raise RuntimeError("Native GS build must report the GS5 snapshot envelope")
-    if origin["snapshot_format"] != (17 if args.spu2 == "pcsx2" else 16):
+    if origin["snapshot_format"] != (27 if args.spu2 == "pcsx2" else 26):
         raise RuntimeError("Native SPU2 snapshot contract differs")
     library_bundle = origin["library_bundle"]
     libraries = artifact / "libraries" / library_bundle["identity"]
@@ -142,7 +142,7 @@ def main():
     if "[state] loaded frame 2" not in (work / "state-load.stderr").read_text():
         raise RuntimeError("Same-backend snapshot did not restore its saved frame")
     wrong = bytearray(data)
-    struct.pack_into("<I", wrong, 8, 16 if args.spu2 == "pcsx2" else 17)
+    struct.pack_into("<I", wrong, 8, 26 if args.spu2 == "pcsx2" else 27)
     wrong_path = work / "own-wrong-audio-version.state"
     wrong_path.write_bytes(wrong)
     rejected = subprocess.run([*direct, "--load-state", str(wrong_path)], cwd=work, env=env,

@@ -69,31 +69,36 @@ e a proveniência por sessão. [Cópias, assinaturas e bibliotecas](development.
 
 ## Snapshots e threads EE
 
-O snapshot da máquina tem um identificador por família de renderer/mixer.
-A política em `native/state_format.hpp` é compartilhada pelo cabeçalho da
-máquina e pelo kernel; a CLI mantém os mesmos contratos para verificar
-origens antigas.
+O snapshot tem uma família por renderer, mixer e ABI. A política comum em
+`native/state_format.hpp` e na CLI conserva conjuntos explícitos de leitura:
 
 | Família | Escrita atual | Leitura legada |
 |---|---|---|
-| Runtime normal | 14 | 2–7 |
-| GS/wgpu, SPU2 Web Recomp | 15 | 10/11 |
-| GS/Metal, SPU2 Web Recomp | 16 | 12 |
-| GS/Metal, SPU2 PCSX2 | 17 | 13 |
+| Runtime normal | 24 | 2–7, 14 |
+| GS/wgpu, SPU2 Web Recomp | 25 | 10/11/15 |
+| GS/Metal, SPU2 Web Recomp | 26 | 12/16 |
+| GS/Metal, SPU2 PCSX2 | 27 | 13/17 |
+| GS/Vulkan x86_64, Web Recomp / PCSX2 | 28 / 29 | 18 / 19 |
+| GS/Vulkan ARM64, Web Recomp / PCSX2 | 30 / 31 | 20 / 21 |
+| GS/D3D12 x86_64, Web Recomp / PCSX2 | 32 / 33 | 22 / 23 |
 
-C68 grava cada campo de `Thread`, incluindo os bits de todos os registradores,
-em **756 bytes**. O POD legado usa 768 bytes no ABI ARM64 medido, incluindo
-12 bytes de padding. A leitura antiga permanece por POD; a nova lê primeiro
-uma thread temporária e só a substitui após completar os campos e validar
-`wait`. Isso protege esse registro contra truncamento, sem tornar o load
-inteiro transacional. Outros PODs e a ordem de bytes nativa continuam no
-formato; não há promessa de portabilidade integral.
+O overflow oculto de ACC acompanha CPU e contexto de thread. No ABI ARM64
+medido, ocupa padding da CPU de 1.440 bytes; a thread cresce de 768 para
+784 bytes em memória. O registro por campos ocupa **760 bytes**, contra
+756 nos formatos 14–23. O leitor POD legado consome o prefixo congelado
+de 768 bytes, com offsets/tamanhos conferidos na compilação.
 
-A preparação comum aplica a mesma receita no build, refresh e GS. Os 13
-headers ligados ao AOT permanecem iguais; a política participa da identidade
-do cache GS. Executáveis antigos mantêm seus leitores antigos: verificar um
-receipt anterior não lhes permite carregar os formatos novos. Memory cards
-continuam separados. [Regressões e limites](evidence/kernel-thread-fields.json).
+Estados anteriores a 24 inicializam o histórico ausente em zero, inclusive
+quando o padding antigo contém outros bits. Isso não reconstrói o histórico
+que o produtor antigo não salvava. Registros atuais recusam valores diferentes
+de 0/1. CPU e thread são lidas em temporários; truncamento/flag inválida
+preservam esses destinos, sem tornar o load inteiro transacional.
+
+A preparação usa os mesmos headers/codec em build, refresh e GS; archive e
+13 headers efetivos ficam vinculados no receipt. Executáveis antigos mantêm
+seus leitores antigos. Memory cards são separados dos snapshots. Outros
+PODs, ordem de bytes nativa e ABIs mantêm limites de portabilidade integral.
+[Regressões e limites](evidence/ee-accumulator.json).
 
 ## Resolução e responsabilidade de cada camada
 

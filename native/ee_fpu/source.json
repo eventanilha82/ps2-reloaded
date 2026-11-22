@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "input_pin": "pcsx2-ee-div-unit-model",
   "header_inline_tokens": 8,
   "ranges": [
@@ -52,9 +52,56 @@
       "begin": "bool PS2Float::DetermineMultiplicationDivisionOperationSign(",
       "end": "bool PS2Float::DetermineAdditionOperationSign(",
       "sha256": "6a9416b25ee7994367b6dce45a8798ec0bc39a5f72f6e68f0af2f2e79fc851ac"
+    },
+    {
+      "begin": "PS2Float PS2Float::Add(",
+      "end": "PS2Float PS2Float::Mul(",
+      "sha256": "c7b5f5f3c4af76da8057c7ce5609c647cff893e88f990bd3999521afe09dcbce"
+    },
+    {
+      "begin": "PS2Float PS2Float::MulAdd(",
+      "end": "PS2Float PS2Float::Div(",
+      "sha256": "c060b429f4bb851c5c95563b4c862c24cd463133fd0d9424053fb192d6cd893a"
+    },
+    {
+      "begin": "s32 PS2Float::CompareOperands(",
+      "end": "double PS2Float::ToDouble(",
+      "sha256": "d2878d3272dff15cdc5ed78f34db24f1912eb3b2cea417d4f059387ddbf19c39"
+    },
+    {
+      "begin": "PS2Float PS2Float::DoAdd(",
+      "end": "PS2Float PS2Float::DoMul(",
+      "sha256": "8677347973aef609ca3356d7cc9f3ca8307e05478c35150edd4e19dbb690af8e"
+    },
+    {
+      "begin": "bool PS2Float::DetermineAdditionOperationSign(",
+      "end": null,
+      "sha256": "54bd4b7890d2c3b476ee4fe6ee5d57066f1d9314ef8b1b2aafc320c8887a7d1c"
     }
   ],
-  "preamble": "// PS2 Reloaded source adapter: original EE numeric functions, internal linkage.\n// Source revision 0392a64e992ac3fa5445dbe484933616cb204674, PCSX2 PR 12001.\n#include \"ps2/ee_rsqrt.hpp\"\n#include <bit>\n#include <cstdint>\n#include <string>\nnamespace {\nusing u8 = std::uint8_t;\nusing u32 = std::uint32_t;\nusing s32 = std::int32_t;\nusing u64 = std::uint64_t;\n",
-  "wrapper": "} // namespace\nextern \"C\" std::uint32_t ps2_reloaded_ee_div(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Div(PS2Float(b)).raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_sqrt(std::uint32_t b) {\n    return PS2Float(b).Sqrt().raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_rsqrt(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Rsqrt(PS2Float(b)).raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_mul(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Mul(PS2Float(b)).raw;\n}\n",
-  "output_sha256": "3c9ea6e90861819cdbdbd3e08e40091b0c841e0776e102e5677b03e36a3da0cd"
+  "preamble": "// PS2 Reloaded source adapter: original EE numeric functions, internal linkage.\n// Source revision 0392a64e992ac3fa5445dbe484933616cb204674, PCSX2 PR 12001.\n#include \"ps2/ee_rsqrt.hpp\"\n#include <bit>\n#include <cstdint>\n#include <string>\n#include <cstdio>\n#include <cstdlib>\n#ifdef _MSC_VER\n#include <intrin.h>\n#endif\nnamespace {\nusing u8 = std::uint8_t;\nusing u32 = std::uint32_t;\nusing s32 = std::int32_t;\nusing u64 = std::uint64_t;\nstruct ConsoleAdapter {\n    void Error(const char *message) const { std::fprintf(stderr, \"[ee-fpu] %s\\n\", message); }\n};\nconst ConsoleAdapter Console;\n",
+  "wrapper": "std::uint64_t arithmetic_result(PS2Float value) {\n    return value.raw | (static_cast<std::uint64_t>(value.of) << 32);\n}\nPS2Float accumulator(std::uint64_t value) {\n    PS2Float result(static_cast<std::uint32_t>(value));\n    result.of = ((value >> 32) & 1u) != 0;\n    return result;\n}\n} // namespace\nextern \"C\" std::uint32_t ps2_reloaded_ee_div(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Div(PS2Float(b)).raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_sqrt(std::uint32_t b) {\n    return PS2Float(b).Sqrt().raw;\n}\nextern \"C\" std::uint32_t ps2_reloaded_ee_rsqrt(std::uint32_t a, std::uint32_t b) {\n    return PS2Float(a).Rsqrt(PS2Float(b)).raw;\n}\nextern \"C\" std::uint64_t ps2_reloaded_ee_mul(std::uint32_t a, std::uint32_t b) {\n    return arithmetic_result(PS2Float(a).Mul(PS2Float(b)));\n}\nextern \"C\" std::uint64_t ps2_reloaded_ee_add(std::uint32_t a, std::uint32_t b) {\n    return arithmetic_result(PS2Float(a).Add(PS2Float(b)));\n}\nextern \"C\" std::uint64_t ps2_reloaded_ee_sub(std::uint32_t a, std::uint32_t b) {\n    return arithmetic_result(PS2Float(a).Sub(PS2Float(b)));\n}\nextern \"C\" std::uint64_t ps2_reloaded_ee_madd(std::uint64_t acc, std::uint32_t a, std::uint32_t b) {\n    return arithmetic_result(accumulator(acc).MulAdd(PS2Float(a), PS2Float(b)));\n}\nextern \"C\" std::uint64_t ps2_reloaded_ee_msub(std::uint64_t acc, std::uint32_t a, std::uint32_t b) {\n    return arithmetic_result(accumulator(acc).MulSub(PS2Float(a), PS2Float(b)));\n}\n",
+  "output_sha256": "a990082c5af4df3061ca9c8094eb01e3f5722a3619d1136903a12dfa75d72153",
+  "helper_ranges": [
+    {
+      "begin": "// SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team\n",
+      "end": "#pragma once",
+      "sha256": "8a8f98ece69b4be61c7dc06f1903dfd95a5433ae2fad859044782a7e8123472a"
+    },
+    {
+      "begin": "#ifdef _MSC_VER",
+      "end": "namespace Common\n{",
+      "sha256": "167f67956a1e669fb68f0bab61c980de6a0f00215b0d83f9aa64698da3387c15"
+    },
+    {
+      "begin": "namespace Common\n{",
+      "end": "\ttemplate <typename T>\n\tstatic constexpr __fi bool IsAligned(",
+      "sha256": "c73886cf789c151afb488426ac2d46016898a0982f1c2f79e58efd864bb8e3a8"
+    },
+    {
+      "begin": "\t__fi static s32 BitScanReverse",
+      "end": "template <typename T>\n[[maybe_unused]]",
+      "sha256": "c8c50dd290cfa4b8f6815a6286cbea893c0fa734d9830a8e812f8818ccea9708"
+    }
+  ]
 }

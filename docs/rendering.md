@@ -137,9 +137,9 @@ adicionais ficam nas fronteiras de snapshot. O envelope `PS2D1201` aceita
 somente formato 5 e recusa estados de outro backend antes do restore.
 
 GS/Metal formato 5 mantém esse transporte e lê 1/2/3/4 com seus dados ausentes.
-GS/wgpu continua no formato 2. O envelope da máquina usa v16/v17 conforme
-o mixer e lê v12/v13 legados; [C68](architecture.md#snapshots-e-threads-ee)
-versiona somente os campos de threads EE. Intercâmbio com o aplicativo PCSX2 e histórico de
+GS/wgpu continua no formato 2. O envelope da máquina usa v26/v27 conforme
+o mixer e lê v12/v16 ou v13/v17 legados; o [codec EE](architecture.md#snapshots-e-threads-ee)
+conserva campos de threads e histórico ACC. Intercâmbio com o aplicativo PCSX2 e histórico de
 entrelaçamento continuam fora do aceite.
 
 O gate compara a sessão retomada com o Metal original contínuo, sem load

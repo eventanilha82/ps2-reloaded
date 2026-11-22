@@ -52,13 +52,15 @@ input and a changed control match prior runners in whole state, PCM, cycles
 and two images. Cache/cards are preserved; windows/listening/FPS and campaigns
 retain separate acceptance. [Update regression](../evidence/metal-surface-games.json).
 
-The C112 EE multiplication revision regenerates EE for both games while
-retaining VU, discovery, GS and cards. Two sequences per game complete 2×
-restores with zero interpreted VU calls and cached reopening. States, images
-and cycles differ from C111; a control with the same AOT/GS reproduces each
-version by selecting only the arithmetic return. This isolates the cause;
-independent fidelity, progression and timing remain open.
-[Multiplication scope](../evidence/fpu-mul.json).
+The current EE/ACC revision regenerates EE for both games while retaining
+VU, discovery, Metal resources and cards. Two 2× input sequences per game
+preserve PCM, cycles and two images against C112, with zero interpreted VU
+calls. Format 27 reads format 17; older files have no hidden ACC history,
+so the reader initializes it to zero. New direct/resumed continuations match
+the entire state, cycles and images in both games. No raw equality between
+formats 17/27 or independent PS2 accuracy is claimed. Window/listening/FPS
+and campaigns remain open.
+[Arithmetic and persistence](../evidence/ee-accumulator.json).
 
 Direct `build-gs --iso` has an own-ISO proof on Mac and Linux x86_64/
 Lavapipe CI: EE/VU discovery, AOT, execution, FIFO and whole-state continuation.

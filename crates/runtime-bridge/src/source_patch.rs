@@ -165,18 +165,9 @@ fn patches() -> Result<Vec<SourcePatch>> {
 }
 
 fn header_patches() -> Result<Patches> {
-    #[allow(unused_mut)]
-    let mut patches: Patches = toml::from_str(include_str!(
+    Ok(toml::from_str(include_str!(
         "../../../patches/ps2-web-recomp-fpu-arithmetic.toml"
-    ))?;
-    #[cfg(windows)]
-    patches.files.extend(
-        toml::from_str::<Patches>(include_str!(
-            "../../../patches/ps2-web-recomp-windows-headers.toml"
-        ))?
-        .files,
-    );
-    Ok(patches)
+    ))?)
 }
 
 /// Verify the effective arithmetic call sites after compilation as well as the
@@ -828,7 +819,7 @@ mod tests {
         let source = work.join("include");
         let destination = work.join("staged-include");
         fs::create_dir_all(source.join("ps2")).unwrap();
-        for file in ["fpu.hpp", "generated.hpp"] {
+        for file in ["fpu.hpp", "generated.hpp", "cpu.hpp", "system.hpp"] {
             fs::copy(
                 root.join("third_party/ps2-web-recomp/runtime/include/ps2")
                     .join(file),
@@ -836,9 +827,14 @@ mod tests {
             )
             .unwrap();
         }
-        fs::write(source.join("ps2/cpu.hpp"), "unmodified header sentinel").unwrap();
+        fs::write(
+            source.join("ps2/sentinel.hpp"),
+            "unmodified header sentinel",
+        )
+        .unwrap();
         std::os::unix::fs::symlink(&source, &destination).unwrap();
         let original = fs::read_to_string(source.join("ps2/fpu.hpp")).unwrap();
+        let original_cpu = fs::read(source.join("ps2/cpu.hpp")).unwrap();
         fs::write(source.join("ps2/fpu.hpp"), original.clone() + "\n").unwrap();
         assert!(stage_headers(&source, &destination).is_err());
         assert!(fs::symlink_metadata(&destination).unwrap().is_symlink());
@@ -846,6 +842,12 @@ mod tests {
         stage_headers(&source, &destination).unwrap();
         let staged = fs::read_to_string(destination.join("ps2/fpu.hpp")).unwrap();
         assert_ne!(staged, original);
+        assert_eq!(fs::read(source.join("ps2/cpu.hpp")).unwrap(), original_cpu);
+        assert!(
+            fs::read_to_string(destination.join("ps2/cpu.hpp"))
+                .unwrap()
+                .contains("facc_overflow")
+        );
         assert_eq!(
             fs::read_to_string(source.join("ps2/fpu.hpp")).unwrap(),
             original
@@ -858,7 +860,7 @@ mod tests {
             assert!(!fs::symlink_metadata(part).unwrap().is_symlink());
         }
         assert_eq!(
-            fs::read_to_string(destination.join("ps2/cpu.hpp")).unwrap(),
+            fs::read_to_string(destination.join("ps2/sentinel.hpp")).unwrap(),
             "unmodified header sentinel"
         );
         stage_headers(&source, &destination).unwrap();
@@ -1221,13 +1223,17 @@ mod hardware_tests {
                 patch.after_sha256
             );
         }
-        let headers: Patches = toml::from_str(include_str!(
-            "../../../patches/ps2-web-recomp-windows-headers.toml"
-        ))?;
+        let headers = header_patches()?;
+        let header = headers
+            .files
+            .iter()
+            .find(|p| p.path == "system.hpp")
+            .unwrap();
         let original = fs::read_to_string(source.join("runtime/include/ps2/system.hpp"))?;
-        let result = apply(&original, &headers.files[0])?;
+        let result = apply(&original, header)?;
         assert!(result.contains("Canvas, Metal, Win32"));
-        assert!(apply(&(original.clone() + "changed"), &headers.files[0]).is_err());
+        assert!(result.contains("std::uint32_t facc_overflow;"));
+        assert!(apply(&(original.clone() + "changed"), header).is_err());
         assert_eq!(
             fs::read_to_string(source.join("runtime/include/ps2/system.hpp"))?,
             original

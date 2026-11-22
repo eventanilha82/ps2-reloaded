@@ -2,42 +2,40 @@
 
 **Português (Brasil)** · [English](README.en.md)
 
-Integra o produto multiplicativo dos seis opcodes EE `MUL/MULA/MADD/MADDA/MSUB/MSUBA`
-e os resultados de `DIV.S`, `SQRT.S` e `RSQRT.S` ao runtime PS2 Web Recomp usando
-o modelo inteiro **PS2Float**, do PCSX2 Dev Team, GitHubProUser67 e
-contribuidores. A origem é a [PR #12001](https://github.com/PCSX2/pcsx2/pull/12001),
-na revisão fixada em [`third_party/pins.toml`](../../third_party/pins.toml).
+Integra `ADD/ADDA/SUB/SUBA/MUL/MULA/MADD/MADDA/MSUB/MSUBA` e os resultados
+de `DIV.S/SQRT.S/RSQRT.S` ao runtime PS2 Web Recomp. A matemática inteira
+**PS2Float**, do PCSX2 Dev Team, GitHubProUser67 e contribuidores, vem da
+[PR #12001](https://github.com/PCSX2/pcsx2/pull/12001), na revisão fixada em
+[`third_party/pins.toml`](../../third_party/pins.toml).
 
-O bootstrap usa a CLI pronta para baixar e verificar dois arquivos abertos.
-Rust deriva uma unidade C++ conforme [`source.json`](source.json): mantém os
-corpos originais de raiz/divisão e multiplicação Booth, com classe e auxiliares
-em um namespace interno. Quatro entradas C recebem operandos `uint32_t` e
-devolvem o resultado bruto. Os seis opcodes EE que multiplicam usam o mesmo
-produto, preservando a ordem dos operandos. `MADD`/`MSUB` e variantes
-conservam o Add/Sub existente; essa integração não implementa o latch ACC.
+O bootstrap verifica `PS2Float.cpp`, `PS2Float.h` e `common/BitUtils.h`.
+Rust deriva uma unidade C++ por [`source.json`](source.json), preservando
+os corpos e avisos originais de Add/Sub, multiplicação Booth, composição MAC,
+raiz/divisão e auxiliares de bits. Oito entradas C têm linkage explícito;
+Add/Sub/Mul/MAC retornam os bits brutos e o overflow em um `uint64_t`.
 
-FCR31 e o estágio Add/Sub continuam nos helpers EE existentes. O latch
-de overflow de ACC e a aritmética MAC completa mantêm aceite próprio;
-reconstruir ACC apenas pelos bits não preserva esse latch. A VU mantém
-sua aritmética anterior.
+O overflow oculto de ACC acompanha a CPU e seu contexto de thread. Somente
+instruções com destino ACC o atualizam; resultados em FPR preservam ACC e
+seu histórico. FCR31 e aritmética VU mantêm seus caminhos anteriores.
+Recriar o histórico apenas pelos bits de ACC seria incorreto: o mesmo valor
+saturado pode vir de uma operação com ou sem overflow.
 
-CMake compila a unidade dentro de `ps2runtime`. A revisão de conteúdo participa
-dos comandos de compilação; o AOT recebe as mesmas definições pelo target.
-Após o build, os headers e a fonte derivada são conferidos. O receipt associa
-o archive AOT ao inventário de headers somente após sucesso. A importação GS
-recusa um vínculo ausente ou divergente, inclusive depois de um refresh falho.
+CMake compila a unidade em `ps2runtime`. Sua revisão invalida os objetos
+runtime/AOT em conjunto; fonte e headers são conferidos após o build. O
+receipt associa archive e headers somente após sucesso. A importação GS
+recusa vínculo ausente/divergente. Atualize runners por `refresh-runtime`.
 
-`ee_rsqrt.hpp` e o C++ derivado usam **GPL-3.0-or-later**; os avisos originais
-acompanham a extração. [Termos completos](COPYING.GPLv3). O coordenador Rust
-segue a licença do framework. Fontes baixadas e builds ficam nas áreas
-ignoradas; nenhum código de jogo é incluído neste componente.
+Os snapshots atuais 24–33 transportam o histórico na CPU e nos campos de
+thread. Leitores legados conservam seus tamanhos anteriores e inicializam
+o histórico ausente em zero. Isso mantém leitura compatível, sem recuperar
+informação que os arquivos antigos não continham. [Formatos e limites](../../docs/architecture.md#snapshots-e-threads-ee).
 
-Contratos e validação: [testes diferenciais](../../docs/differential-testing.md).
-O [gate da unidade EE](../../docs/evidence/ee-divunit-results.json) verifica
-359 casos/380 valores contra observações publicadas de SCPH-90000. O teste
-mantém flags, comportamento VU e timing fora dessa alegação numérica.
+`ee_rsqrt.hpp` e o C++ derivado usam **GPL-3.0-or-later**, com os avisos
+originais de PS2Float e BitUtils. [Termos](COPYING.GPLv3). O coordenador Rust
+segue a licença do framework; downloads/builds ficam ignorados no Git.
 
-O [gate de multiplicação](../../docs/evidence/fpu-mul.json) verifica 72 linhas
-publicadas em 148 contextos AOT, incluindo quatro controles próprios de
-cancelamento. O diagnóstico ampliado conserva 16 divergências MAC em 308
-linhas; flags, latch ACC e timing continuam abertos.
+[Regressões e proveniência](../../docs/evidence/ee-accumulator.json): 380
+linhas numéricas publicadas em 430 contextos AOT, testes de histórico,
+contexto e persistência. O gate de divisão mantém 359 casos/380 valores.
+São conjuntos finitos: flags aritméticos completos, timing, VU e fidelidade
+dos jogos continuam com critérios próprios.

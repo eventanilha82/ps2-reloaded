@@ -2,42 +2,40 @@
 
 [Português (Brasil)](README.md) · **English**
 
-Integrates the multiplication product of all six EE `MUL/MULA/MADD/MADDA/MSUB/MSUBA`
-opcodes and `DIV.S`, `SQRT.S` and `RSQRT.S` results into the PS2 Web Recomp runtime
-using the integer **PS2Float** model by the PCSX2 Dev Team, GitHubProUser67
-and contributors. Its source is [PR #12001](https://github.com/PCSX2/pcsx2/pull/12001),
-at the revision pinned in [`third_party/pins.toml`](../../third_party/pins.toml).
+Integrates `ADD/ADDA/SUB/SUBA/MUL/MULA/MADD/MADDA/MSUB/MSUBA` and
+`DIV.S/SQRT.S/RSQRT.S` results into PS2 Web Recomp. The integer **PS2Float**
+mathematics by the PCSX2 Dev Team, GitHubProUser67 and contributors comes
+from [PR #12001](https://github.com/PCSX2/pcsx2/pull/12001), at the revision
+pinned in [`third_party/pins.toml`](../../third_party/pins.toml).
 
-Bootstrap uses the prebuilt CLI to download and verify two open-source files.
-Rust derives one C++ unit using [`source.json`](source.json): the original
-square-root/division and Booth multiplication bodies retain internal
-class/helper linkage. Four C entries take `uint32_t` operands and return raw
-result bits. All six EE opcodes that multiply use the same product, preserving
-operand order. `MADD`/`MSUB` variants retain their existing Add/Sub stage;
-this integration does not implement the hidden ACC latch.
+Bootstrap verifies `PS2Float.cpp`, `PS2Float.h` and `common/BitUtils.h`.
+Rust derives one C++ unit through [`source.json`](source.json), retaining
+original bodies and notices for Add/Sub, Booth multiplication, MAC composition,
+square-root/division and bit helpers. Eight entries have explicit C linkage;
+Add/Sub/Mul/MAC return raw bits and overflow in a `uint64_t`.
 
-FCR31 and the Add/Sub stage remain in existing EE helpers. The hidden ACC
-overflow latch and complete MAC arithmetic retain separate acceptance;
-reconstructing ACC from raw bits alone loses that latch. VU retains its
-previous arithmetic.
+Hidden ACC overflow travels with the CPU and its thread context. Only
+instructions targeting ACC update it; FPR results preserve both ACC and
+its history. FCR31 and VU arithmetic retain their previous paths.
+Reconstructing history from raw ACC bits would be incorrect: the same
+saturated value can originate with or without overflow.
 
-CMake builds the unit into `ps2runtime`. A content revision participates in
-compilation commands; AOT inherits the same definitions from that target.
-Headers and derived source are checked after building. Only a successful
-build records the archive/header binding. GS import refuses an absent or
-divergent binding, including after a failed refresh.
+CMake builds the unit into `ps2runtime`. Its revision invalidates runtime/AOT
+objects together; source and headers are checked after building. Receipts
+bind archive and headers only after success. GS import refuses absent or
+mismatched bindings. Update older runners through `refresh-runtime`.
 
-`ee_rsqrt.hpp` and derived C++ use **GPL-3.0-or-later**, preserving the original
-notices. [Full terms](COPYING.GPLv3). The Rust coordinator retains the
-framework licence. Downloads and builds stay ignored; this component includes
-no game code.
+Current snapshot formats 24–33 carry history in CPU and thread fields.
+Legacy readers retain their exact previous lengths and initialize absent
+history to zero. This preserves readable compatibility without recovering
+information old files never contained. [Formats and limits](../../docs/en/architecture.md#snapshots-and-ee-threads).
 
-Contracts and validation: [differential testing](../../docs/en/differential-testing.md).
-The [EE unit gate](../../docs/evidence/ee-divunit-results.json) checks
-359 cases/380 values against published SCPH-90000 observations. Flags,
-VU behavior and timing remain outside this numerical claim.
+`ee_rsqrt.hpp` and derived C++ use **GPL-3.0-or-later**, preserving original
+PS2Float and BitUtils notices. [Terms](COPYING.GPLv3). The Rust coordinator
+retains the framework license; downloads/builds remain ignored by Git.
 
-The [multiplication gate](../../docs/evidence/fpu-mul.json) checks 72 published
-lines in 148 AOT contexts, including four own cancellation controls. The
-broader diagnostic retains 16 MAC differences across 308 lines; flags, the
-ACC latch and timing remain open.
+[Regressions and provenance](../../docs/evidence/ee-accumulator.json): 380
+published numerical rows in 430 AOT contexts, plus history, context and
+persistence controls. The division gate retains 359 cases/380 values.
+These finite sets do not qualify full arithmetic flags, timing, VU or
+whole-game fidelity, which keep their own acceptance criteria.

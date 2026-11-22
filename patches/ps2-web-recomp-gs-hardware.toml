@@ -1261,8 +1261,8 @@ after = '''
 
 [[files]]
 path = "CMakeLists.txt"
-before_sha256 = "c8c7bc3f51b2991fe0ffaba844e7e12a18031b50ea1892090cf74c03d02ab425"
-after_sha256 = "901ec7ca5f37b6afed84345465cee5d03d2ca3dca06264e9eafd9a70d2032907"
+before_sha256 = "8f9aea17b1ad6c57ea90d8e2782989092a5c160ef268fb9aa0d0e5b355d104b8"
+after_sha256 = "a9055094257616841f62b08a9f7a9eea339db44857f44fb728811c6df23f1949"
 [[files.edits]]
 before = '''
     runtime/src/iop/io.cpp
@@ -1270,7 +1270,7 @@ before = '''
     runtime/src/iop/sif.cpp
     runtime/src/iop/cdvdfsv.cpp)
 target_sources(ps2runtime PRIVATE runtime/src/ee_rsqrt.cpp)
-target_compile_definitions(ps2runtime PUBLIC "PS2_RELOADED_EE_FPU_REVISION=\"a0fcd8e4a22f2efe792bf1251e188cb037458949e2a06ab18ad581a335826e43\"")
+target_compile_definitions(ps2runtime PUBLIC "PS2_RELOADED_EE_FPU_REVISION=\"59880f09261df81f9540e2a5279683529883c4826d5dbbdf24a58b8c6d3f7e99\"")
 target_include_directories(ps2runtime PUBLIC runtime/include)
 target_compile_options(ps2runtime PRIVATE -Wall -Wextra)
 
@@ -1291,7 +1291,7 @@ after = '''
     runtime/src/iop/sif.cpp
     runtime/src/iop/cdvdfsv.cpp)
 target_sources(ps2runtime PRIVATE runtime/src/ee_rsqrt.cpp)
-target_compile_definitions(ps2runtime PUBLIC "PS2_RELOADED_EE_FPU_REVISION=\"a0fcd8e4a22f2efe792bf1251e188cb037458949e2a06ab18ad581a335826e43\"")
+target_compile_definitions(ps2runtime PUBLIC "PS2_RELOADED_EE_FPU_REVISION=\"59880f09261df81f9540e2a5279683529883c4826d5dbbdf24a58b8c6d3f7e99\"")
 target_include_directories(ps2runtime PUBLIC runtime/include)
 target_compile_options(ps2runtime PRIVATE -Wall -Wextra)
 

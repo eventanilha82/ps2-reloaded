@@ -60,7 +60,7 @@ inline std::int32_t key(std::uint32_t x) {'''
 [[files]]
 path = "generated.hpp"
 before_sha256 = "4d458f0b6b02036f8028086307db785818cf168a6d6c7806d49e52d06874dec4"
-after_sha256 = "bddb84098398b47724f1119afeba5da110dd69c9e4d351b20df0a18105382800"
+after_sha256 = "f04dcf664c2622d82d2ea9f157bf644ff0eebe2f33b221eb51bcdb5a04c86697"
 
 [[files.edits]]
 before = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
@@ -106,3 +106,70 @@ after = '''inline void fpu_rsqrt(Cpu &c, unsigned fd, std::uint32_t a, std::uint
 before = '''#include "fpu.hpp"'''
 after = '''#include "fpu.hpp"
 #include "ee_rsqrt.hpp"'''
+
+[[files.edits]]
+before = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {'''
+after = '''// Scalar EE arithmetic preserves FCR31 here; VU keeps its shared fp helpers.
+inline std::uint64_t fpu_accumulator(const Cpu &c) {
+    return c.facc | (static_cast<std::uint64_t>(c.facc_overflow) << 32);
+}
+inline void fpu_write_accumulator(Cpu &c, std::uint64_t result) {
+    c.facc = static_cast<std::uint32_t>(result);
+    c.facc_overflow = static_cast<std::uint32_t>((result >> 32) & 1u);
+}
+inline void fpu_add(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
+    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_add(a, b));
+}
+inline void fpu_sub(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
+    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_sub(a, b));
+}
+inline void fpu_mul(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
+    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_mul(a, b));
+}
+inline void fpu_adda(Cpu &c, std::uint32_t a, std::uint32_t b) {
+    fpu_write_accumulator(c, ps2_reloaded_ee_add(a, b));
+}
+inline void fpu_suba(Cpu &c, std::uint32_t a, std::uint32_t b) {
+    fpu_write_accumulator(c, ps2_reloaded_ee_sub(a, b));
+}
+inline void fpu_mula(Cpu &c, std::uint32_t a, std::uint32_t b) {
+    fpu_write_accumulator(c, ps2_reloaded_ee_mul(a, b));
+}
+inline void fpu_madd(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
+    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_madd(fpu_accumulator(c), a, b));
+}
+inline void fpu_msub(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
+    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_msub(fpu_accumulator(c), a, b));
+}
+inline void fpu_madda(Cpu &c, std::uint32_t a, std::uint32_t b) {
+    fpu_write_accumulator(c, ps2_reloaded_ee_madd(fpu_accumulator(c), a, b));
+}
+inline void fpu_msuba(Cpu &c, std::uint32_t a, std::uint32_t b) {
+    fpu_write_accumulator(c, ps2_reloaded_ee_msub(fpu_accumulator(c), a, b));
+}
+
+inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {'''
+
+[[files]]
+path = "cpu.hpp"
+before_sha256 = "396bc1878b47e0d059ac4fb86c1f809e17d75eeee6599dbf5369ccfc6b66fe63"
+after_sha256 = "1d925036b4f32f9d33ae575dd796eaf7579fcd79be3c78cdc52631da49646859"
+
+[[files.edits]]
+before = '''    std::uint32_t fcr31{};'''
+after = '''    std::uint32_t fcr31{};
+    std::uint32_t facc_overflow{}; // Hidden ACC history, independent of FCR31.'''
+
+[[files]]
+path = "system.hpp"
+before_sha256 = "e7cc698c06d545ab2347cf07d4196f4d274383d4ceecaeaa3ff82d47bb9b76c8"
+after_sha256 = "4a168ca30ccdfd39ece6c00ca7c975641cb8f862719ebaa9a49dca494834d401"
+
+[[files.edits]]
+before = '''    std::uint32_t facc, fcr31;'''
+after = '''    std::uint32_t facc, fcr31;
+    std::uint32_t facc_overflow;'''
+
+[[files.edits]]
+before = '''enum Kind { X11, Wayland, Canvas, Metal }'''
+after = '''enum Kind { X11, Wayland, Canvas, Metal, Win32 }'''

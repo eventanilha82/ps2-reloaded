@@ -134,9 +134,9 @@ Additional waits stay at snapshot boundaries. The `PS2D1201` envelope accepts
 only format 5 and rejects another backend's state before restore.
 
 GS/Metal format 5 retains this transport and reads 1/2/3/4 with their missing
-data. GS/wgpu stays on format 2. The machine envelope uses v16/v17 according
-to the mixer and reads legacy v12/v13; [C68](architecture.md#snapshots-and-ee-threads)
-versions only the EE-thread fields. Interchange with full PCSX2 and interlace history remain unaccepted.
+data. GS/wgpu stays on format 2. The machine envelope uses v26/v27 according
+to the mixer and reads legacy v12/v16 or v13/v17; the [EE codec](architecture.md#snapshots-and-ee-threads)
+retains thread fields and ACC history. Interchange with full PCSX2 and interlace history remain unaccepted.
 
 The gate compares a restored session against continuous original Metal, with
 no oracle load. It includes 96 histories at 1×/2×/4×, physical planes at

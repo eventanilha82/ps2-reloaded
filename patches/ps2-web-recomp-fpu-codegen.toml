@@ -3,7 +3,7 @@
 [[files]]
 path = "codegen.cpp"
 before_sha256 = "cd83af9c97119371b99b50d494aeb0f621e07424bfe181ace8cee1ff34e7f4ae"
-after_sha256 = "7feb1c40218685bf14fe66cf5470b91ea3030aca2ed8158adb942a8c1291f410"
+after_sha256 = "89d066f2e4a506f88359dabe81c6097970717a192932bb2c24c5668c4626898a"
 [[files.edits]]
 before = '''case SqrtS: line(std::format("{} = fp::sqrt({});", f(i.fd()), f(i.ft()))); break;'''
 after = '''case SqrtS: line(std::format("fpu_sqrt(c, {}u, {});", i.fd(), f(i.ft()))); break;'''
@@ -18,24 +18,40 @@ after = '''case MinS: line(std::format("{} = fp::ee_min({}, {});", f(i.fd()), f(
 
 [[files.edits]]
 before = '''case MulS: line(std::format("{} = fp::mul({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
-after = '''case MulS: line(std::format("{} = ps2_reloaded_ee_mul({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+after = '''case MulS: line(std::format("fpu_mul(c, {}u, {}, {});", i.fd(), f(i.fs()), f(i.ft()))); break;'''
 
 [[files.edits]]
 before = '''case MulaS: line(std::format("c.facc = fp::mul({}, {});", f(i.fs()), f(i.ft()))); break;'''
-after = '''case MulaS: line(std::format("c.facc = ps2_reloaded_ee_mul({}, {});", f(i.fs()), f(i.ft()))); break;'''
+after = '''case MulaS: line(std::format("fpu_mula(c, {}, {});", f(i.fs()), f(i.ft()))); break;'''
 
 [[files.edits]]
 before = '''case MaddS: line(std::format("{} = fp::add(c.facc, fp::mul({}, {}));", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
-after = '''case MaddS: line(std::format("{} = fp::add(c.facc, ps2_reloaded_ee_mul({}, {}));", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+after = '''case MaddS: line(std::format("fpu_madd(c, {}u, {}, {});", i.fd(), f(i.fs()), f(i.ft()))); break;'''
 
 [[files.edits]]
 before = '''case MsubS: line(std::format("{} = fp::sub(c.facc, fp::mul({}, {}));", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
-after = '''case MsubS: line(std::format("{} = fp::sub(c.facc, ps2_reloaded_ee_mul({}, {}));", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+after = '''case MsubS: line(std::format("fpu_msub(c, {}u, {}, {});", i.fd(), f(i.fs()), f(i.ft()))); break;'''
 
 [[files.edits]]
 before = '''case MaddaS: line(std::format("c.facc = fp::add(c.facc, fp::mul({}, {}));", f(i.fs()), f(i.ft()))); break;'''
-after = '''case MaddaS: line(std::format("c.facc = fp::add(c.facc, ps2_reloaded_ee_mul({}, {}));", f(i.fs()), f(i.ft()))); break;'''
+after = '''case MaddaS: line(std::format("fpu_madda(c, {}, {});", f(i.fs()), f(i.ft()))); break;'''
 
 [[files.edits]]
 before = '''case MsubaS: line(std::format("c.facc = fp::sub(c.facc, fp::mul({}, {}));", f(i.fs()), f(i.ft()))); break;'''
-after = '''case MsubaS: line(std::format("c.facc = fp::sub(c.facc, ps2_reloaded_ee_mul({}, {}));", f(i.fs()), f(i.ft()))); break;'''
+after = '''case MsubaS: line(std::format("fpu_msuba(c, {}, {});", f(i.fs()), f(i.ft()))); break;'''
+
+[[files.edits]]
+before = '''case AddS: line(std::format("{} = fp::add({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+after = '''case AddS: line(std::format("fpu_add(c, {}u, {}, {});", i.fd(), f(i.fs()), f(i.ft()))); break;'''
+
+[[files.edits]]
+before = '''case SubS: line(std::format("{} = fp::sub({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+after = '''case SubS: line(std::format("fpu_sub(c, {}u, {}, {});", i.fd(), f(i.fs()), f(i.ft()))); break;'''
+
+[[files.edits]]
+before = '''case AddaS: line(std::format("c.facc = fp::add({}, {});", f(i.fs()), f(i.ft()))); break;'''
+after = '''case AddaS: line(std::format("fpu_adda(c, {}, {});", f(i.fs()), f(i.ft()))); break;'''
+
+[[files.edits]]
+before = '''case SubaS: line(std::format("c.facc = fp::sub({}, {});", f(i.fs()), f(i.ft()))); break;'''
+after = '''case SubaS: line(std::format("fpu_suba(c, {}, {});", f(i.fs()), f(i.ft()))); break;'''

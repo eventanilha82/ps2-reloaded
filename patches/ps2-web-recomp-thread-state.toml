@@ -4,7 +4,7 @@
 [[files]]
 path = "kernel.cpp"
 before_sha256 = "4764557939bb8a9de8251425543a801d84ce3d516f4dab8da02ddf849b79a742"
-after_sha256 = "e11d1514c3a4f4e571bf29dff95c186c2bf9f0b7eef14020e2f7c1ed66cec05b"
+after_sha256 = "5289877cd52292f489c9d3a7f15a20b9fccb0d953e3a68cfbdfb08aca4664876"
 
 [[files.edits]]
 before = '''#include "ps2/state.hpp"'''
@@ -52,9 +52,33 @@ void thread_fields(ps2::state::Stream &s, Thread &t) {
     for (auto &word : t.context.f) s.pod(word);
     s.pod(t.context.facc);
     s.pod(t.context.fcr31);
+    if (s.version() >= ps2::state::kAccumulatorHistoryFormat) {
+        s.pod(t.context.facc_overflow);
+        if (t.context.facc_overflow > 1) throw std::runtime_error("invalid EE ACC overflow state");
+    } else if (s.loading()) {
+        t.context.facc_overflow = 0;
+    } else if (t.context.facc_overflow) {
+        throw std::runtime_error("legacy snapshot cannot store EE ACC overflow history");
+    }
 }
 void thread_state(ps2::state::Stream &s, Thread &t) {
-    if (s.version() < ps2::state::kThreadFieldsFormat) { s.pod(t); return; }
+    if (s.version() < ps2::state::kThreadFieldsFormat) {
+        static_assert(std::is_standard_layout_v<Thread> && std::is_trivially_copyable_v<Thread>);
+        static_assert(offsetof(Thread, order) == 64 && offsetof(Thread, context) == 80);
+        static_assert(offsetof(ThreadContext, fcr31) == 684);
+        constexpr std::size_t legacy_bytes = offsetof(Thread, context) + offsetof(ThreadContext, facc_overflow);
+        static_assert(legacy_bytes == 768);
+        if (s.loading()) {
+            Thread next{};
+            s.bytes(&next, legacy_bytes);
+            next.context.facc_overflow = 0;
+            std::memcpy(&t, &next, sizeof t);
+        } else {
+            if (t.context.facc_overflow) throw std::runtime_error("legacy snapshot cannot store EE ACC overflow history");
+            s.bytes(&t, legacy_bytes);
+        }
+        return;
+    }
     if (s.loading()) {
         Thread next{};
         thread_fields(s, next);

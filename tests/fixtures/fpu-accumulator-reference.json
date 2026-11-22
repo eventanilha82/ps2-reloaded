@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "elf_sha256": "a43e74e4fbd82e712f644dcf3df81aadfa88e2ce9bf211598c6f9f77364c1004",
+  "fixture_generator_sha256": "6f631891539f8edc7502093edeff783ca86984a0def665af0ad97feaa46858a0",
+  "observations_sha256": "1fab4b58927512882a0d10ea33721878f63accad6d4cb86988c3702ad7c4f288",
+  "layout_canonical_sha256": "e7d7295f5b2fadbcb30cdfec29fb2b5a803def1c930eb83c32c49f6b8466d0ff",
+  "snapshot_fixture": {
+    "elf_sha256": "5e61d8770daac097c543d225f28f9c7c32bcd031fa666e57b83ce720280b52eb",
+    "generator_sha256": "0e07576025311d682a2b4d8f9fff001feb69b42f7171b3827aabb17cf1681d71",
+    "layout": {
+      "entry": 1048576,
+      "words": 50,
+      "mailbox": 1056768,
+      "bytes": 64,
+      "gate_offset": 4,
+      "result_offset": 8,
+      "done": 1380270385,
+      "snapshot_format": 24,
+      "CPU_bytes": 1440,
+      "active_ACC_offset": 708,
+      "active_ACC_history_offset": 716,
+      "RAM_state_offset": 1460,
+      "waiting_phase": 1,
+      "overflow_result": 2147483647,
+      "cleared_history_result": 0,
+      "own_FCR_preservation_value": 16777217
+    }
+  },
+  "provenance": {
+    "source_commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "published_rows": 380,
+    "published_MAC_rows": 236,
+    "published_add_sub_rows": 144,
+    "alias_contracts": 8,
+    "own_history_contracts": 42,
+    "physical_execution_of_our_fixture": false,
+    "numeric_model_used_for_expectations": false,
+    "limits": "Literal published result/ACC values; own register/alias/FCR-preservation and history contracts are labeled separately. Not new physical-console observations, arithmetic FCR31 exception qualification, timing, VU or game acceptance."
+  },
+  "mailbox_sha256": "b4316a4370dbcdc3ebab49f3055cc202896fb9c05b4c14d52486010fcff193fc"
+}

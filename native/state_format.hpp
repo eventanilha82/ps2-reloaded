@@ -1,26 +1,27 @@
-// Stable EE-thread payloads; outer snapshot families keep their legacy readers.
+// Explicit snapshot families and the introduction of persistent EE ACC history.
 #pragma once
 #include <cstdint>
 
 namespace ps2::state {
 inline constexpr std::uint32_t kThreadFieldsFormat = 14;
+inline constexpr std::uint32_t kAccumulatorHistoryFormat = 24;
 #if defined(PS2_RELOADED_GS_HW)
 #if defined(PS2_RELOADED_GS_METAL)
 #if defined(PS2_RELOADED_SPU2_PCSX2)
-inline constexpr std::uint32_t kCurrentFormat = 17, kPreviousFormat = 13;
+inline constexpr std::uint32_t kLegacyFormat = 17, kPreviousFormat = 13;
 #else
-inline constexpr std::uint32_t kCurrentFormat = 16, kPreviousFormat = 12;
+inline constexpr std::uint32_t kLegacyFormat = 16, kPreviousFormat = 12;
 #endif
 #elif defined(PS2_RELOADED_GS_D3D12)
 #if !defined(__x86_64__) && !defined(_M_X64)
 #error "unsupported D3D12 snapshot ABI"
 #endif
 #if defined(PS2_RELOADED_SPU2_PCSX2)
-inline constexpr std::uint32_t kCurrentFormat = 23;
+inline constexpr std::uint32_t kLegacyFormat = 23;
 #else
-inline constexpr std::uint32_t kCurrentFormat = 22;
+inline constexpr std::uint32_t kLegacyFormat = 22;
 #endif
-inline constexpr std::uint32_t kPreviousFormat = kCurrentFormat;
+inline constexpr std::uint32_t kPreviousFormat = kLegacyFormat;
 #elif defined(PS2_RELOADED_GS_VULKAN)
 #if defined(__x86_64__)
 inline constexpr std::uint32_t kVulkanBaseFormat = 18;
@@ -30,26 +31,26 @@ inline constexpr std::uint32_t kVulkanBaseFormat = 20;
 #error "unsupported Vulkan snapshot ABI"
 #endif
 #if defined(PS2_RELOADED_SPU2_PCSX2)
-inline constexpr std::uint32_t kCurrentFormat = kVulkanBaseFormat + 1;
+inline constexpr std::uint32_t kLegacyFormat = kVulkanBaseFormat + 1;
 #else
-inline constexpr std::uint32_t kCurrentFormat = kVulkanBaseFormat;
+inline constexpr std::uint32_t kLegacyFormat = kVulkanBaseFormat;
 #endif
-inline constexpr std::uint32_t kPreviousFormat = kCurrentFormat;
-#else
-#if defined(PS2_RELOADED_SPU2_PCSX2)
-#error "unsupported SPU2/state combination"
-#endif
-inline constexpr std::uint32_t kCurrentFormat = 15, kPreviousFormat = 11;
-#endif
+inline constexpr std::uint32_t kPreviousFormat = kLegacyFormat;
 #else
 #if defined(PS2_RELOADED_SPU2_PCSX2)
 #error "unsupported SPU2/state combination"
 #endif
-inline constexpr std::uint32_t kCurrentFormat = 14, kPreviousFormat = 7;
+inline constexpr std::uint32_t kLegacyFormat = 15, kPreviousFormat = 11;
 #endif
-
+#else
+#if defined(PS2_RELOADED_SPU2_PCSX2)
+#error "unsupported SPU2/state combination"
+#endif
+inline constexpr std::uint32_t kLegacyFormat = 14, kPreviousFormat = 7;
+#endif
+inline constexpr std::uint32_t kCurrentFormat = kLegacyFormat + 10;
 inline constexpr bool accepts_format(std::uint32_t version) {
-    if (version == kCurrentFormat) return true;
+    if (version == kCurrentFormat || version == kLegacyFormat) return true;
 #if defined(PS2_RELOADED_GS_HW)
     if (version == kPreviousFormat) return true;
 #if !defined(PS2_RELOADED_GS_METAL) && !defined(PS2_RELOADED_GS_VULKAN) && !defined(PS2_RELOADED_GS_D3D12)

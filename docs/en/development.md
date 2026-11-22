@@ -14,7 +14,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/launcher/` | Commands, result presentation and CLI contracts |
 | `crates/game-manifest/` | Game manifests and configuration validation |
 | `crates/runtime-bridge/` | Staging, audited patches, builds, supervised execution and integrity |
-| `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Offline staging of pinned PS2Float source and numerical EE DIV/SQRT/RSQRT interfaces; reused original GPL mathematics |
+| `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Offline staging of pinned PS2Float, scalar EE/ACC arithmetic and DIV/SQRT/RSQRT; reused original GPL mathematics |
 | `crates/runtime-bridge/src/native_inputs.rs` | Header inventory and successful-build AOT/runtime binding |
 | `crates/runtime-bridge/src/native_tools.rs` | Existing-recompiler cache, generator revision and EE regeneration |
 | `crates/runtime-bridge/src/native_tools_status.rs` | Read-only inspection of the same caches; distinguishes bootstrap, absent tools, current receipt and older revision |
@@ -231,9 +231,9 @@ finite 2× continuations, with separate AV/FPS and campaign acceptance.
 
 ## EE numerical and AOT consistency
 
-Bootstrap prepares pinned `PS2Float.cpp/.h` in `.cache/ee-fpu/<revision>`.
+Bootstrap prepares pinned `PS2Float.cpp/.h` and `common/BitUtils.h` in `.cache/ee-fpu/<revision>`.
 Build, refresh and execution never download them. Rust checks whole-file
-hashes and five recipe ranges, then derives one C++ unit for `ps2runtime`,
+hashes and the mathematical/helper recipe ranges, then derives one C++ unit for `ps2runtime`,
 with a numerical interface and internal linkage. EE flags and VU retain
 their own contracts. [Source and license](../../native/ee_fpu/README.en.md).
 

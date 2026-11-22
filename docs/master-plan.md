@@ -151,8 +151,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
 
 - [x] Produto multiplicativo EE compartilhado por seis opcodes: 72 linhas
   publicadas em 148 contextos AOT, com aliases e quatro cancelamentos próprios.
-  Diagnóstico ampliado: 34→16 divergências; MAC completo, flags, latch ACC e
-  timing continuam abertos. [Escopo](evidence/fpu-mul.json).
+  Diagnóstico C112: 34→16; a composição MAC vigente está no item seguinte.
+  [Escopo do produto](evidence/fpu-mul.json).
+- [x] Aritmética EE/ACC: 380 linhas publicadas em 430 contextos AOT;
+  16→0 diferenças restantes no diagnóstico de 308 linhas. Histórico
+  persistente na CPU/contexto, registros atuais/legados em processos novos
+  e snapshot inteiro próprio conferidos. Flags aritméticos completos, VU,
+  timing e fidelidade independente dos jogos continuam abertos.
+  [Escopo](evidence/ee-accumulator.json).
 
 - [x] Pedidos de snapshot C77: ponto seguro e fila fechada no encerramento,
   erros reais e callbacks conferidos em 18 casos próprios no Mac. Nos dois
@@ -370,7 +376,7 @@ a homologação parcial e a campanha completa como critérios explícitos.
   115 checks DMA/IRQ/estado e duas retomadas em processos novos.
   Sem adoção pelos jogos. [Escopo](evidence/spu2-runtime-bridge.json).
 - [x] Seleção SPU2 no Rust/CLI/CMake: candidata opt-in, identidade de cache,
-  receipt e log; formatos v16/v17 separados e leitura legada v12/v13. CLI com programa próprio,
+  receipt e log; formatos v26/v27 separados e leitores legados preservados. CLI com programa próprio,
   compatibilidade de receipt antigo e loads dos dois jogos conferidos.
   Replays v13/GS3 C56 conservam todos os 61 frames pós-load, estado final
   inteiro e PCM por jogo. O pacote C56 reproduz esse gate com AOT novo;
