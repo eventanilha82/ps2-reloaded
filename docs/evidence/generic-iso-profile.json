@@ -80,7 +80,7 @@
   },
   "limits": [
     "The third retail ISO has not been provided. Its menu/gameplay/save/load gate is pending.",
-    "The shared native ISO CI smoke now requires an empty catalog; exact-source Linux and Windows follow-up CI remains required.",
+    "The initial observations above are Mac-specific. Later cross-target own-ISO qualification is recorded separately in native-iso-build.json and windows-aot-host.json; the third retail title remains pending.",
     "Format/ELF validation, missing guest coverage, runtime/backend/platform support and original stop reasons remain enforced.",
     "Graphical ISO selection and automatic consumer dependency preparation are separate product work."
   ]

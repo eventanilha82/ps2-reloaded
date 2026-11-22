@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "scope": "Native framework candidates: release CLI, publishable sources, target-resolved notices, extracted-payload integrity and public source preparation/doctor/own-ISO inspection. No game/AOT build from the consumer package.",
+  "contract": {
+    "Mac_schema": 1,
+    "Linux_Windows_schema": 2,
+    "native_host_and_explicit_Cargo_target": true,
+    "shared_inventory_and_notices": "scripts/package_common.py",
+    "Windows_permissions": "Read-only attribute, not POSIX modes or ACL certification",
+    "POSIX_permissions": "Exact recorded modes",
+    "game_inputs_AOT_cards_and_developer_caches_bundled": false,
+    "original_dependency_checkouts_bundled": false
+  },
+  "platforms": {
+    "macos-aarch64": {
+      "source_commit": "fd48f480feeb655e067dcc4f459292f3b8b5c781",
+      "archive_SHA256": "3ac6640f22044fd3ee427befcef986567e58af035c18ecb39f1c907e0690a137",
+      "launcher_SHA256": "dd2abe62ad7a1c533df0c7be4a21e5b901063d44fc411c5f50827d273de9a9f1",
+      "package_files": 677,
+      "rust_notice_packages": 54,
+      "process_supervision": "bounded-posix-group",
+      "owned_command_count": 16,
+      "CI": null,
+      "report_SHA256": "fb67e2bf2c1fd845fafa26885b5143cee36927cac0918d38677d77bc8eeab635",
+      "signing": "ad-hoc-local",
+      "binary_dependencies": null
+    },
+    "windows-x86_64": {
+      "source_commit": "7c7672b206fda823b58d8ae8adf943e7c7c10626",
+      "archive_SHA256": "1871726a61e2b4879d7582d7876236a31b958ec1b89e53138abeeca3e058c791",
+      "launcher_SHA256": "e160bd7c38debf1a85ef3797b8b3f9c2a6c64a88f074ff7c13ce613c2aef40c0",
+      "package_files": 657,
+      "rust_notice_packages": 50,
+      "process_supervision": "native-build-job",
+      "owned_command_count": 14,
+      "CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/45004525036",
+      "report_SHA256": "3c78b0331640a6972ee3886d39a9b6ea29535a6f6123b8dd36b516b2510c9ac5",
+      "signing": "unsigned",
+      "binary_dependencies": {
+        "libraries": [
+          "KERNEL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "kernel32.dll",
+          "ntdll.dll"
+        ],
+        "inspection_tool": "llvm-readobj.exe",
+        "inspection_tool_SHA256": "9c6b8adcaf1fea2889105e1d97f5b319b7d600f053069baa817ce462b611805a",
+        "runtime_closure_qualified": false
+      }
+    },
+    "linux-x86_64": {
+      "source_commit": "7c7672b206fda823b58d8ae8adf943e7c7c10626",
+      "archive_SHA256": "903d701b8b63bb5a437d023d47a962cef3bce5ddb9f03d3429d554383b520e02",
+      "launcher_SHA256": "32dd7b682d70515c4e7dc6f1ebba93bac37d8e4a2623a55322b76f061240bb93",
+      "package_files": 657,
+      "rust_notice_packages": 50,
+      "process_supervision": "bounded-posix-group",
+      "owned_command_count": 16,
+      "CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/45004525024",
+      "report_SHA256": "79bb1e997110e245f07472903b7b17481e6799374e1aef92a851c3600a9046a2",
+      "signing": "unsigned",
+      "binary_dependencies": {
+        "libraries": [
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "versions": [
+          "GLIBC_2.14",
+          "GLIBC_2.15",
+          "GLIBC_2.16",
+          "GLIBC_2.17",
+          "GLIBC_2.18",
+          "GLIBC_2.2.5",
+          "GLIBC_2.27",
+          "GLIBC_2.28",
+          "GLIBC_2.29",
+          "GLIBC_2.3",
+          "GLIBC_2.3.4",
+          "GLIBC_2.30",
+          "GLIBC_2.32",
+          "GLIBC_2.33",
+          "GLIBC_2.34",
+          "GLIBC_2.4",
+          "GLIBC_2.5",
+          "GLIBC_2.9"
+        ],
+        "interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "inspection_tool": "readelf",
+        "inspection_tool_SHA256": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+        "runtime_closure_qualified": false
+      }
+    }
+  },
+  "validation": {
+    "source_clean": true,
+    "outside_checkout": true,
+    "Unicode_space_paths": true,
+    "actual_extracted_CLI": true,
+    "public_pinned_source_preparation": true,
+    "unprepared_and_prepared_doctor_checked": true,
+    "own_ISO_inspection": true,
+    "tamper_and_extra_files_refused": true,
+    "owned_card_marker_SHA256_mtime_preserved": true,
+    "owned_process_trees_closed": true,
+    "independent_review": true
+  },
+  "limits": [
+    "Own-ISO AOT/GS execution in development CI has separate qualification; this candidate proof stops at extracted CLI/source preparation/inspection.",
+    "No clean-install/update, physical AV/input/GPU/FPS, retail-title or campaign acceptance.",
+    "Windows CLI imports VCRUNTIME140.dll; the current runtime closure is not bundled or qualified.",
+    "Mac signing is ad hoc; Developer ID/notarization remain pending.",
+    "CI archives are generated/verified candidates, not a published downloadable release."
+  ]
+}

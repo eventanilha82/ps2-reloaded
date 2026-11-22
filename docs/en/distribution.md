@@ -57,15 +57,15 @@ On Windows use the installed Python. `--sources-only` fetches the three pinned
 open-source checkouts; it does not prepare compilers, SDL or GS dependencies.
 The initial build still needs the documented native tools and dependencies.
 The base candidate contains no GS/SDL archives, libraries or game AOT.
-The optional Metal package retains its [separate flow](#gsmetal-inputs-in-the-package).
+The optional Metal package retains its [separate flow](#packaged-gsmetal-inputs).
 
 CI generates and extracts the candidate outside the checkout under a path
 with spaces and Unicode, verifies the inventory and executes the extracted
 CLI. The proof covers help, version, inspection of an owned ISO, public source
 preparation and doctor, tamper/extra-file refusal and preservation of an owned
 card marker. Building/running a game from that package, clean installation
-and updates retain separate gates. The Linux/Windows candidates await their
-first native CI execution.
+and updates retain separate gates. Generation and basic CLI consumption passed on all three hosts.
+[Artifacts, revisions and limits](../evidence/framework-packages.json).
 
 ## Local macOS candidate
 
@@ -83,8 +83,6 @@ python3 scripts/package_macos.py --verify .
 bash scripts/bootstrap.sh --dependencies-only
 ./ps2-reloaded doctor
 ./ps2-reloaded inspect "/path/to/your-game.iso"
-./ps2-reloaded build "/path/to/your-game.iso"
-./ps2-reloaded run gow2
 ```
 
 Bootstrap obtains only pinned open-source dependencies and prepares tools in
@@ -151,11 +149,12 @@ After checking the inventory and running bootstrap, opt-in consumption uses
 the same CLI actions:
 
 ```sh
-./ps2-reloaded build "/path/to/your-game.iso"
-./ps2-reloaded build-gs gow2 share/gs-source/pcsx2-source.tar.gz
-./ps2-reloaded verify gow2 --native-gs
-./ps2-reloaded run gow2 --native-gs --scale 2
+./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso "/path/to/your-game.iso"
+./ps2-reloaded verify GAME_ID --native-gs
+./ps2-reloaded run GAME_ID --native-gs --scale 2
 ```
+
+Replace `GAME_ID` with the `game_id` reported by inspect/build.
 
 GS builds require `pkg-config` and headers/libraries at the versions pinned
 in `build_dependency` and `gs_macos_runtime`; the packager does not install
@@ -167,33 +166,28 @@ and performance acceptance.
 
 ## Current qualification
 
-The candidate from clean-`main` commit `f58a7b4` contains C60 and GS4/C57/C58,
-with pinned sources/shaders, an inventory and ad hoc signing checked outside
-the checkout. The consumer uses exact copies of installed tools and prepared
-dependencies, without invoking the Rust compiler or Cargo or installing another tool version.
+Base candidates were built on their native hosts and extracted outside the
+checkout. The extracted CLI runs version/help, prepares pinned sources,
+reports tool availability and inspects an owned ISO. The proof preserves
+inventory, permissions, a card marker and process ownership.
+[Revisions, hashes and scope](../evidence/framework-packages.json).
 
-The C59→C60 same-path update preserves cards, extra configuration, normal
-receipts, AOT and previous GS artifacts. Preflight refuses altered staged or
-installed payloads before copying. The new CLI runs both old game executables;
-explicit `build-gs` adopts C60 while reusing their AOT. Overlay alone does not
-recompile existing executables.
+| Target | Format | Current trust |
+|---|---|---|
+| macOS ARM64 | ZIP | Ad hoc signing |
+| Linux x86_64 | TAR.GZ | Unsigned; libraries and ABI versions recorded |
+| Windows x86_64 | ZIP | Unsigned; PE imports recorded |
 
-The own DMA-condition program has six published condition observations and
-eight separate branch/delay contracts: six differing words in C59 and zero
-in C60, with all 352 bytes compared. Both GoWs retain ten sampled images,
-complete WAV and cycles in 3,001-frame 2× replays. Cross-update raw states
-differ by eleven Thread-padding bytes per game; all other bytes match,
-without normalization. In the same C60 runner, restore retains 61 post-load
-images, entire final state, cycles and PCM, including the first frame.
-The PCM boundary is observed, and changed input changes images/state/audio.
-[Artifact, protocol and limits](../evidence/macos-c60-update.json).
+The Windows CLI imports `VCRUNTIME140.dll`, available in the test environment.
+Completing and shipping its runtime closure remains a clean-install gate.
+CI archives are generated/verified candidates; they are not yet a published
+downloadable release.
 
-Builds deny network/checkout reads; runs also deny Homebrew/GS-cache reads
-and use their own resources and eight dylibs. Qualification is finite on the
-same prepared Mac, without window, listening, AV-sync or focused-FPS acceptance.
-A completed manual overlay does not prove atomicity, interruption recovery
-or automatic updating. Earlier GS3/GS4 compatibility keeps its own
-[qualification](../evidence/macos-gs4-package.json).
+Native GS/Metal consumption and same-path updates retain their
+[earlier qualification](../evidence/macos-c60-update.json), using prepared
+tools, both GoW AOT programs and persistent data. The current base package has
+its own CLI acceptance; its ISO→AOT→execution flow, recoverable updates,
+games and physical devices remain open.
 
 ## GS/Metal libraries
 

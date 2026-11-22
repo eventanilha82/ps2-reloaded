@@ -53,8 +53,9 @@ de áudio/renderização continuam abertos. [Matriz de compatibilidade](docs/com
 Plataforma validada: Apple Silicon/macOS ARM64, renderização interna padrão
 1×. Escalas 2×/3× têm cobertura sintética; 4K e homologação dos jogos em
 Linux/Windows são metas. [Plano M0–M7](docs/master-plan.md).
-[Pacote CLI macOS experimental](docs/distribution.md): preparado para teste
-local; assinatura de distribuição e notarização permanecem pendentes.
+[Candidatos CLI para os três alvos](docs/distribution.md): geração, extração,
+inventário e uso da CLI conferidos em cada host. Consumo de jogos pelo pacote,
+instalação limpa e confiança de distribuição mantêm seus gates.
 
 Prioridade gráfica: GS/Metal do PCSX2 com EE/VU AOT e host SDL/áudio PS2 Web.
 A [CLI experimental](docs/development.md#build-experimental-do-runner-gs) expõe
@@ -65,13 +66,13 @@ ISO própria passou no Mac e nas CIs nativas Linux x86_64/Lavapipe e Windows
 x86_64/WARP, com descoberta EE/VU, registro, execução e retomada integral.
 Linux inclui X11 virtual; Windows inclui Win32 normal/com aquecimento e ambos
 os mixers. Áudio dummy e GPU por software na CI; jogos, dispositivos físicos,
-FPS e pacotes Linux/Windows mantêm homologação própria.
+FPS e consumo de jogos pelos pacotes mantêm homologação própria.
 [Metal/Vulkan](docs/evidence/native-iso-build.json) · [Windows](docs/evidence/windows-aot-host.json).
 O build Windows exige também `--dependency-archives`.
 [Pré-requisitos](docs/development.md#prova-do-host-aot-windows).
 A opção `--spu2 pcsx2` liga o DSP original do PCSX2; o
 mixer anterior permanece como padrão. GS/wgpu continua experimental. Adoção como padrão,
-2× com foco/áudio, fidelidade completa e outras plataformas permanecem abertos.
+2× com foco/áudio, fidelidade completa e aceite físico dos outros alvos permanecem abertos.
 
 ## Preparação
 

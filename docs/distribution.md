@@ -64,8 +64,9 @@ Unicode, verifica o inventário e executa a CLI extraída. A prova cobre help,
 versão, inspeção de ISO própria, preparo público das fontes e doctor,
 recusa de adulteração/arquivos extras e preservação de um marcador de card.
 Construir/executar um jogo a partir desse pacote, instalação limpa e
-atualização têm gates próprios. A implementação dos candidatos Linux/Windows
-aguarda sua primeira execução nativa na CI.
+atualização têm gates próprios. A geração e o consumo básico da CLI passaram
+nos três hosts.
+[Artefatos, revisões e limites](evidence/framework-packages.json).
 
 ## Candidato local macOS
 
@@ -83,8 +84,6 @@ python3 scripts/package_macos.py --verify .
 bash scripts/bootstrap.sh --dependencies-only
 ./ps2-reloaded doctor
 ./ps2-reloaded inspect "/caminho/para/seu-jogo.iso"
-./ps2-reloaded build "/caminho/para/seu-jogo.iso"
-./ps2-reloaded run gow2
 ```
 
 O bootstrap obtém somente dependências abertas fixadas e prepara ferramentas
@@ -151,11 +150,12 @@ Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:
 
 ```sh
-./ps2-reloaded build "/caminho/para/seu-jogo.iso"
-./ps2-reloaded build-gs gow2 share/gs-source/pcsx2-source.tar.gz
-./ps2-reloaded verify gow2 --native-gs
-./ps2-reloaded run gow2 --native-gs --scale 2
+./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso "/caminho/para/seu-jogo.iso"
+./ps2-reloaded verify GAME_ID --native-gs
+./ps2-reloaded run GAME_ID --native-gs --scale 2
 ```
+
+Use em `GAME_ID` o `game_id` informado por inspect/build.
 
 O build GS requer `pkg-config` e os headers/bibliotecas nas versões fixadas
 em `build_dependency` e `gs_macos_runtime`; eles não são instalados pelo
@@ -167,34 +167,28 @@ aceite de consumo, jogos, janela/áudio e desempenho separado.
 
 ## Qualificação atual
 
-O candidato do commit `f58a7b4`, de `main` limpa, contém C60 e GS4/C57/C58,
-com fontes/shaders fixados, inventário e assinatura ad hoc conferidos fora
-do checkout. O consumidor usa cópias exatas das ferramentas instaladas e
-dependências preparadas, sem executar o compilador Rust nem Cargo ou instalar outra versão.
+Os candidatos base foram construídos em seus hosts e extraídos fora do
+checkout. A CLI extraída executa versão/help, prepara as fontes fixadas,
+diagnostica o estado das ferramentas e inspeciona uma ISO própria. A prova
+preserva inventário, permissões, marcador de card e ownership dos processos.
+[Revisões, hashes e escopo](evidence/framework-packages.json).
 
-A atualização C59→C60 no mesmo caminho preserva cards, configuração
-adicional, receipts normais, AOT e artefatos GS anteriores. O preflight recusa
-payloads adulterados na extração ou instalação antes da cópia. A nova CLI
-executa os dois jogos antigos; `build-gs` explícito adota C60 reutilizando
-o AOT. Sobrepor o pacote por si só não recompila os executáveis existentes.
+| Alvo | Formato | Confiança atual |
+|---|---|---|
+| macOS ARM64 | ZIP | Assinatura ad hoc |
+| Linux x86_64 | TAR.GZ | Sem assinatura; bibliotecas e versões ABI registradas |
+| Windows x86_64 | ZIP | Sem assinatura; imports PE registrados |
 
-O programa próprio da condição DMA contém seis observações publicadas e
-oito contratos separados de desvio/delay: seis palavras divergentes no C59
-e zero no C60, com os 352 bytes comparados. Ambos os GoWs preservam dez
-imagens amostradas, WAV completo e ciclos em replays 2× de 3.001 frames.
-Os estados brutos entre versões diferem em onze bytes de padding Thread por
-jogo; os demais bytes coincidem, sem normalização. No mesmo runner C60,
-a retomada conserva as 61 imagens pós-load, estado final inteiro, ciclos
-e PCM, incluindo o primeiro frame. A fronteira PCM é observada; mudar o
-input altera imagens, estado e áudio.
-[Artefato, protocolo e limites](evidence/macos-c60-update.json).
+A CLI Windows importa `VCRUNTIME140.dll`, disponível no ambiente de teste.
+Fechar e distribuir suas dependências continua no gate de instalação limpa.
+Os archives da CI são candidatos gerados/verificados; ainda não constituem
+uma release publicada para download.
 
-Builds negam rede/leitura do checkout; runners negam também Homebrew/cache
-GS e usam recursos e oito dylibs próprios. A qualificação é finita no mesmo
-Mac preparado, sem aceite de janela, escuta, AV sync ou FPS com foco.
-Sobreposição manual concluída não comprova atomicidade, recuperação de
-interrupção ou updater automático. A compatibilidade GS3/GS4 anterior mantém
-[qualificação própria](evidence/macos-gs4-package.json).
+Consumo nativo GS/Metal e atualização no mesmo caminho conservam sua
+[qualificação anterior](evidence/macos-c60-update.json), com ferramentas
+preparadas, AOT dos dois GoWs e dados persistentes. O pacote base atual tem
+aceite próprio de CLI; seu fluxo ISO→AOT→execução, atualização recuperável,
+jogos e dispositivos físicos permanecem abertos.
 
 ## Bibliotecas do GS/Metal
 
