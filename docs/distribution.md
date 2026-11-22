@@ -68,6 +68,18 @@ atualização têm gates próprios. A geração e o consumo básico da CLI passa
 nos três hosts.
 [Artefatos, revisões e limites](evidence/framework-packages.json).
 
+O gate Linux de consumo nativo é acionado com
+`scripts/package_smoke.py --work DIRETORIO_NOVO --source-archive PCSX2_ARCHIVE`.
+O archive é fonte aberta externa, conferida pelo pin do pacote; não integra
+o candidato básico. O teste chama `bootstrap.sh --dependencies-only` no
+extraído e usa apenas sua CLI, fontes e ferramentas nativas recém-preparadas.
+A ISO própria sem perfil percorre descoberta EE/VU, AOT, registro, execução
+em 1×/2× e X11 virtual. Runner, ELF, origem, receipt e archive AOT devem manter
+SHA/mtime nas reaberturas. Snapshots usam o runner registrado e seus recursos;
+não demonstram save de progresso, campanha ou áudio/GPU físicos. O inventário
+imutável e o marcador persistente são conferidos ao final. O resultado real
+desse gate é registrado separadamente da geração básica do pacote.
+
 ## Candidato local macOS
 
 No checkout de desenvolvimento, `python3 scripts/package_macos.py` compila a

@@ -3,10 +3,12 @@
 import argparse
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import tomllib
 import zipfile
 
 sys.dont_write_bytecode = True
@@ -21,7 +23,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--supervisor', type=Path, help='Existing native Windows build-Job adapter')
     parser.add_argument('--work', type=Path, required=True, help='New owned log directory')
+    parser.add_argument('--source-archive', type=Path, help='Also prove Linux ISO/AOT execution from this pinned original GS source archive')
     args = parser.parse_args()
+    if args.source_archive and native_platform() != 'linux-x86_64':
+        parser.error('The extracted native ISO consumer proof currently requires Linux x86_64')
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1',
@@ -137,6 +142,72 @@ def main():
     inspected = json.loads(run('actual-inspect', [*cli, 'inspect', str(iso)], consumer))
     if inspected['revision_status'] != 'fingerprinted-unverified' or digest(iso) != frozen_iso:
         raise RuntimeError('Public inspection changed the owned ISO or overstated compatibility')
+    native_proof = None
+    if args.source_archive:
+        # Use only installed Linux development tools and fresh package-owned inputs.
+        # No source checkout tools, compiled prefix, AOT cache or Rust compiler is borrowed.
+        native_home, native_tmp = consumer / 'native-home', consumer / 'native-tmp'
+        native_home.mkdir()
+        native_tmp.mkdir()
+        env = dict(PATH='/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin',
+                   HOME=str(native_home), TMPDIR=str(native_tmp), LANG='C.UTF-8',
+                   PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1', REA_NO_FETCH='1',
+                   CARGO_NET_OFFLINE='true', RUSTUP_AUTO_INSTALL='0',
+                   CARGO_HOME=str(consumer / 'unused-cargo'), CARGO_TARGET_DIR=str(consumer / 'unused-target'))
+        pin = next(pin for pin in tomllib.loads((project / 'third_party/pins.toml').read_text())['reference']
+                   if pin['name'] == 'pcsx2-gs-metal-proof')
+        original_archive = args.source_archive.resolve()
+        if (not original_archive.is_file() or not 0 < original_archive.stat().st_size <= 32 * 1024 * 1024 or
+                digest(original_archive) != pin['source_sha256']):
+            raise RuntimeError('Consumer GS input differs from the packaged original source pin')
+        copied_archive = project / '.cache/package-inputs/pcsx2-source.tar.gz'
+        copied_archive.parent.mkdir(parents=True)
+        shutil.copyfile(original_archive, copied_archive)
+        copied_archive.chmod(0o444)
+        if digest(copied_archive) != pin['source_sha256']:
+            raise RuntimeError('Copy of original GS source archive changed bytes')
+        archive_frozen = digest(copied_archive), copied_archive.stat().st_mtime_ns
+        run('public-consumer-dependencies', ['bash', str(project / 'scripts/bootstrap.sh'),
+                                           '--dependencies-only'], project, seconds=600)
+        output = run('actual-consumer-native-ISO',
+                     [sys.executable, str(project / 'scripts/gs_iso_smoke.py'),
+                      '--consumer-project', str(project), '--source-archive', str(copied_archive),
+                      '--cli', str(executable), '--work', str(project / '.work/consumer-native-proof'),
+                      '--virtual-window'], project, seconds=1200)
+        decoder = json.JSONDecoder()
+        candidates, offset = [], 0
+        while (begin := output.find('{', offset)) >= 0:
+            try:
+                value, end = decoder.raw_decode(output, begin)
+            except json.JSONDecodeError:
+                offset = begin + 1
+                continue
+            if isinstance(value, dict) and value.get('actual_ISO_to_Rust_to_AOT_to_native_GS'):
+                candidates.append(value)
+            offset = end
+        if len(candidates) != 1:
+            raise RuntimeError('Expected exactly one actual extracted native ISO proof')
+        native_proof = candidates[0]
+        report_path = Path(native_proof['result'])
+        if (not report_path.resolve().is_relative_to(project / '.work/consumer-native-proof') or
+                json.loads(report_path.read_text()) != {k: v for k, v in native_proof.items() if k != 'result'} or
+                native_proof.get('passed') is not True or
+                native_proof.get('extracted_consumer_without_checkout_links') is not True or
+                native_proof['doctor']['before_build_state'] != 'pending' or
+                native_proof['doctor']['CLI_SHA256'] != digest(executable)):
+            raise RuntimeError('Extracted native proof identity, source or compiler independence differs')
+        owned_processes = [json.loads(path.read_text()) for path in report_path.parent.rglob('*-process.json')]
+        if not owned_processes or any(p.get('reaped') is not True or p.get('group_absent') is not True or
+                                      p.get('forced_kill') is not False for p in owned_processes):
+            raise RuntimeError('Extracted native proof left a process tree or required a forced kill')
+        if (archive_frozen != (digest(copied_archive), copied_archive.stat().st_mtime_ns) or
+                (consumer / 'unused-cargo').exists() or (consumer / 'unused-target').exists()):
+            raise RuntimeError('Consumer changed the original archive or invoked a Rust build')
+        native_proof = {'report': native_proof, 'report_SHA256': digest(report_path),
+                        'owned_process_trees_closed': len(owned_processes),
+                        'public_dependencies_only_bootstrap': True,
+                        'fresh_native_compilers_and_AOT': True, 'Rust_build_not_used': True,
+                        'original_GS_archive_SHA256_and_mtime_preserved': True}
     run('verify-prepared-installed', [*verifier, '--verify-installed', str(project)], consumer)
     if frozen_card != (digest(card), card.stat().st_mtime_ns):
         raise RuntimeError('Public source preparation or inspection changed the owned card')
@@ -156,7 +227,8 @@ def main():
               'installed_payload_preserves_card_SHA256_and_mtime': True,
               'tamper_and_unexpected_state_refused': True, 'restored_payload_verified': True,
               'binary_dependencies': meta.get('binary_dependencies'),
-              'build_and_run_ISO_from_package_qualified': False,
+              'build_and_run_ISO_from_package_qualified': native_proof is not None,
+              'native_ISO_consumer': native_proof,
               'clean_install_or_retail_or_physical_devices_qualified': False,
               'consumer_directory': str(consumer)}
     (work / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

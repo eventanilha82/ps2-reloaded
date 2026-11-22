@@ -67,6 +67,20 @@ card marker. Building/running a game from that package, clean installation
 and updates retain separate gates. Generation and basic CLI consumption passed on all three hosts.
 [Artifacts, revisions and limits](../evidence/framework-packages.json).
 
+The Linux native-consumer gate is enabled with
+`scripts/package_smoke.py --work NEW_DIRECTORY --source-archive PCSX2_ARCHIVE`.
+The archive is an external open-source input checked against the package pin;
+it is absent from the base candidate. The test calls
+`bootstrap.sh --dependencies-only` inside the extraction and uses only its
+CLI, sources and freshly prepared native tools. An owned ISO without a title
+profile goes through EE/VU discovery, AOT, registration, execution at 1×/2×
+and virtual X11. Runner, ELF, origin, receipt and AOT archive must retain
+SHA/mtime across cached openings. Snapshots use the registered runner and its
+resources; they do not demonstrate gameplay saves, campaigns or physical
+audio/GPU behavior. The immutable inventory and persistent marker are checked
+again at the end. Actual results of this gate are recorded separately from
+base package generation.
+
 ## Local macOS candidate
 
 In a development checkout, `python3 scripts/package_macos.py` builds the CLI,

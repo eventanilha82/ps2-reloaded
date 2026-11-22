@@ -123,6 +123,7 @@ def main():
     parser.add_argument('--cli', type=Path, default=ROOT / 'target/debug/ps2-reloaded')
     parser.add_argument('--work', type=Path, help='Reuse this own source/component study, keeping each execution separate')
     parser.add_argument('--spu2', choices=('web-recomp', 'pcsx2'), default='pcsx2')
+    parser.add_argument('--consumer-project', type=Path, help='Exercise this extracted package without checkout links or copied tools')
     parser.add_argument('--component-checks', action='store_true')
     parser.add_argument('--virtual-window', action='store_true')
     args = parser.parse_args()
@@ -130,15 +131,30 @@ def main():
         parser.error('Requires a supported native execution environment')
     work = (args.work or ROOT / '.work/gs-iso-smoke' / str(time.time_ns())).resolve()
     work.mkdir(parents=True, exist_ok=True)
-    project = work / "Project d'Ação"
-    for name in ('games', 'third_party', '.work'):
-        (project / name).mkdir(parents=True, exist_ok=True)
-    sync_project(project, work)
+    if args.consumer_project:
+        project = args.consumer_project.resolve()
+        # Run the installed test and CLI, including every helper/source import.
+        if project != ROOT or not work.is_relative_to(project / '.work'):
+            raise RuntimeError('Consumer proof must run its packaged script with an owned in-package work directory')
+        from package_framework import verify
+        verify(project, installed=True)
+        if args.cli.resolve() != project / 'bin/ps2-reloaded':
+            raise RuntimeError('Consumer proof must use its extracted native launcher')
+        shaderc = tomllib.loads((project / 'third_party/pins.toml').read_text())['gs_vulkan']['shaderc']['source_dir'] if sys.platform == 'linux' else '.tools'
+        for name in ('third_party/ps2-web-recomp', '.work/native-tools', '.tools/native', shaderc):
+            path = project / name
+            if path.is_symlink() or not path.is_dir() or not path.resolve().is_relative_to(project):
+                raise RuntimeError('Consumer dependency is missing or linked outside its package: ' + name)
+    else:
+        project = work / "Project d'Ação"
+        for name in ('games', 'third_party', '.work'):
+            (project / name).mkdir(parents=True, exist_ok=True)
+        sync_project(project, work)
     invocation = work / ('run-' + str(time.time_ns()))
     for name in ('home', 'tmp', 'cache', 'xdg'):
         (invocation / name).mkdir(parents=True, exist_ok=True)
     (invocation / 'xdg').chmod(0o700)
-    if list((project / 'games').glob('*.toml')):
+    if not args.consumer_project and list((project / 'games').glob('*.toml')):
         raise RuntimeError('Generic ISO proof requires a study with no title manifests; use a fresh --work')
     iso = make_iso(invocation / 'Own.ISO', elf=fixture())
     iso_hash = sha(iso)
@@ -166,12 +182,18 @@ def main():
             raise RuntimeError('Actual native doctor state/backend/read-only contract failed')
         return values[0], Path(directories[0])
     before_doctor, _ = doctor('doctor-before-build')
+    if args.consumer_project and before_doctor != 'pending':
+        raise RuntimeError('Fresh extracted consumer borrowed an existing native compiler')
     if before_doctor not in ('pending', 'bootstrap', 'unrecorded', 'adapted-verified', 'adapted-outdated'):
         raise RuntimeError('Unexpected pre-build tool availability')
     inspected = json.loads(bounded([*cli, 'inspect', str(iso)], invocation, env, 'inspect-generic', 30))
     game_id = inspected['game_id']
     if not game_id.startswith('ps2-smok-000-00-') or inspected['revision_status'] != 'fingerprinted-unverified':
         raise RuntimeError('Unregistered disc did not receive its generic experimental identity')
+    for manifest in (project / 'games').glob('*.toml'):
+        profile = tomllib.loads(manifest.read_text())
+        if profile['game']['id'] == game_id or 'SMOK_000.00' in profile['source'].get('boot_ids', []):
+            raise RuntimeError('Own ISO unexpectedly matches an installed title profile')
     normal = state / 'games' / game_id / 'build.json'
     if normal.exists():
         raise RuntimeError('The direct-ISO proof must not have an ordinary receipt')
@@ -210,15 +232,37 @@ def main():
         raise RuntimeError('Real VU recording/code generation was not exercised')
     if sha(recordings[0]) != source['discovery_files']['vu1/' + recordings[0].name]:
         raise RuntimeError('VU recording provenance differs')
+    native_archive = build_stage / 'build' / ('native-' + game_id) / 'libps2game.a'
+    cached = {'runner': Path(selected['build']['runner']), 'ELF': Path(selected['build']['elf']),
+              'origin': artifact / 'origin.json', 'receipt': receipt, 'AOT_archive': native_archive}
+    if len({path.resolve() for path in cached.values()}) != 5:
+        raise RuntimeError('Cached native inputs are not five distinct files')
+    frozen = {name: {'path': str(path), 'SHA256': sha(path), 'mtime_ns': path.stat().st_mtime_ns}
+              for name, path in cached.items()}
+    def assert_cached_inputs():
+        if frozen != {name: {'path': str(path), 'SHA256': sha(path), 'mtime_ns': path.stat().st_mtime_ns}
+                      for name, path in cached.items()}:
+            raise RuntimeError('Run, control build or refusal changed cached AOT inputs')
     bounded([*cli, 'verify', game_id, '--native-gs'], invocation, env, 'verify', 30)
+    final_runs = []
     ram = invocation / 'own.ram'
     for scale in (1, 2):
         run_env = dict(env, PS2_DUMP=str(ram)) if scale == 1 else env
         bounded([*cli, 'run', game_id, '--native-gs', '--headless', '--frames', '8', '--timeout', '30', '--scale', str(scale)],
                 invocation, run_env, f'run-{scale}x', 45)
         latest = max((state / 'logs').glob('*.log'), key=lambda p: p.stat().st_mtime_ns)
-        if '[aot] vu1_interpreted_calls=0' not in latest.read_text():
-            raise RuntimeError('Final own VU program did not execute with zero interpreted calls')
+        log = latest.read_text()
+        stop = re.findall(r'^\[ee\] stopped after (\d+) frames, (\d+) cycles: (.+)$', log, re.M)
+        required = (f'[gpu] internal scale: requested={scale} effective={scale} backend=GS/{selected["backend"]}',
+                    f'[spu2] backend={args.spu2}', '[aot] vu1_interpreted_calls=0',
+                    '[host-lifecycle] GS and surface destroyed on owner',
+                    f'EXPLICIT_STOP: AOT GS/{selected["backend"]} returned result=0')
+        if (len(stop) != 1 or stop[0][0] != '8' or int(stop[0][1]) <= 0 or
+                stop[0][2] != 'frame limit reached' or any(marker not in log for marker in required)):
+            raise RuntimeError('Final native run lacks its actual frame-limit stop, backend, AOT or owner teardown')
+        assert_cached_inputs()
+        final_runs.append({'scale': scale, 'frames': 8, 'cycles': int(stop[0][1]),
+                           'stop': stop[0][2], 'log_SHA256': sha(latest), 'cached_inputs_preserved': 5})
     boot = read_ram(ram, 'SMOK_000.00')
     with ram.open('rb') as data:
         data.seek(PIXEL_MAILBOX)
@@ -295,8 +339,7 @@ def main():
         if sha(sentinel) != sentinel_hash:
             raise RuntimeError('Owned prior output sentinel changed after failed save')
     stage = Path(selected['build']['build_log']).parent
-    native_archive = stage / 'build' / ('native-' + game_id) / 'libps2game.a'
-    state_checker = build_state_checks(ROOT, invocation / 'state-request-build', stage, native_archive, state_env, bounded)
+    state_checker = build_state_checks(project if args.consumer_project else ROOT, invocation / 'state-request-build', stage, native_archive, state_env, bounded)
     api_report = check_state_matrix(state_checker,
         [selected['build']['elf'], '--disc', str(iso), '--memcard', str(invocation / 'api-card.ps2'),
          '--ntsc', '--frames', '8'], invocation / 'state-request-api', state_env, run_bounded)
@@ -316,7 +359,8 @@ def main():
     refuse('wrong-ISO', [*cli, 'build-gs', game_id, str(args.source_archive), '--iso', str(other)], 'does not match')
     owned_resource = artifact / 'resources' / next(iter(origin['vulkan_resource_files'] if sys.platform == 'linux' else origin['metal_resource_files']))
     original = owned_resource.read_bytes()
-    mode = stat.S_IMODE(owned_resource.stat().st_mode)
+    resource_stat = owned_resource.stat()
+    mode = stat.S_IMODE(resource_stat.st_mode)
     try:
         owned_resource.chmod(mode | stat.S_IWUSR)
         owned_resource.write_bytes(original + b'own changed resource')
@@ -324,6 +368,7 @@ def main():
     finally:
         owned_resource.write_bytes(original)
         owned_resource.chmod(mode)
+        os.utime(owned_resource, ns=(resource_stat.st_atime_ns, resource_stat.st_mtime_ns))
     bounded([*cli, 'verify', game_id, '--native-gs'], invocation, env, 'verify-retained', 30)
     origins = [p for p in (project / '.work/gs-wgpu/component').glob('*/origin.json') if sha(p) == origin['component_origin_sha256']]
     if len(origins) != 1:
@@ -382,6 +427,7 @@ def main():
                         log_tail(invocation / (name + '.stderr'), 'X11 terminal-save log')
                         raise RuntimeError('Missing virtual X11 terminal-save proof: ' + marker)
                 retained['X11-terminal-' + mode] = compress_owned(target)
+    assert_cached_inputs()
     if sha(iso) != iso_hash or normal.exists():
         raise RuntimeError('Direct integration changed its input or ordinary build state')
     report = {'format': 1, 'passed': True, 'host_os': sys.platform, 'host_arch': platform.machine(),
@@ -389,6 +435,8 @@ def main():
         'origin_SHA256': sha(artifact / 'origin.json'), 'ISO_SHA256': iso_hash, 'boot': boot,
         'actual_ISO_to_Rust_to_AOT_to_native_GS': True, 'ordinary_receipt_absent': True,
         'doctor': doctor_report,
+        'extracted_consumer_without_checkout_links': bool(args.consumer_project),
+        'cached_native_inputs': frozen, 'final_public_runs': final_runs,
         'generic_profile_without_manifest': True, 'game_id': game_id, 'control_game_id': control_game_id,
         'indirect_entry_discovered': DISCOVERED_ENTRY, 'VU_recordings': len(recordings),
         'VU_interpreted_calls_in_final_runs': 0, 'literal_FIFO_pixels': [COLOR] * 4,
