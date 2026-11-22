@@ -201,7 +201,13 @@ mod tests {
     const ROLE_ENV: &str = "PS2_OWN_PROCESS_FIXTURE_ROLE";
 
     fn fixture_command(root: &Path, mode: &str, role: &str) -> Result<Command> {
-        let mut command = Command::new(std::env::current_exe()?);
+        let executable = std::env::current_exe().with_context(|| {
+            format!(
+                "Cannot locate own {mode}/{role} process fixture: {}",
+                root.display()
+            )
+        })?;
+        let mut command = Command::new(executable);
         command
             .args([FIXTURE, "--exact", "--ignored", "--nocapture"])
             .current_dir(root)
@@ -212,7 +218,10 @@ mod tests {
     }
     fn wait_file(path: &Path) -> Result<()> {
         let until = Instant::now() + Duration::from_secs(20);
-        while !path.try_exists()? {
+        while !path
+            .try_exists()
+            .with_context(|| format!("Cannot inspect own process handshake: {}", path.display()))?
+        {
             ensure!(
                 Instant::now() < until,
                 "Own process fixture handshake timed out"
@@ -255,7 +264,14 @@ mod tests {
         wait_file(&root.join("leaf.pid"))?;
         let mut handles = Vec::new();
         for name in ["root.pid", "leaf.pid"] {
-            let pid = fs::read_to_string(root.join(name))?.parse::<u32>()?;
+            let pid = fs::read_to_string(root.join(name))
+                .with_context(|| {
+                    format!(
+                        "Cannot read own process handshake: {}",
+                        root.join(name).display()
+                    )
+                })?
+                .parse::<u32>()?;
             // SAFETY: observation only; these PIDs came from this owned fixture.
             let raw = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
             ensure!(
@@ -266,7 +282,9 @@ mod tests {
             // SAFETY: OpenProcess returned a newly owned, non-null handle.
             handles.push(unsafe { OwnedHandle::from_raw_handle(raw) });
         }
-        fs::write(root.join("observed"), "ready")?;
+        fs::write(root.join("observed"), "ready").with_context(|| {
+            format!("Cannot publish own process observation: {}", root.display())
+        })?;
         if mode == "cancel" {
             cancel.store(true, Ordering::Relaxed);
         }
@@ -280,7 +298,8 @@ mod tests {
                 std::process::id(),
                 SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
             ));
-        fs::create_dir_all(&root)?;
+        fs::create_dir_all(&root)
+            .with_context(|| format!("Cannot create own process fixture: {}", root.display()))?;
         let cancel = Arc::new(AtomicBool::new(false));
         let observer = {
             let root = root.clone();
@@ -297,7 +316,8 @@ mod tests {
         );
         let handles = observer
             .join()
-            .map_err(|_| anyhow::anyhow!("Own process observer panicked"))??;
+            .map_err(|_| anyhow::anyhow!("Own process observer panicked"))?
+            .with_context(|| format!("Own process observer failed: {}", root.display()))?;
         for handle in &handles {
             let mut exit = 259u32; // STILL_ACTIVE
             // SAFETY: handles were acquired while both own processes were live.
@@ -318,7 +338,13 @@ mod tests {
             );
         }
         drop(handles);
-        fs::remove_dir_all(root)?; // Only this fresh own fixture, after both handles prove exit.
+        // Only this fresh own fixture, after both handles prove exit.
+        fs::remove_dir_all(&root).with_context(|| {
+            format!(
+                "Cannot remove exited own process fixture: {}",
+                root.display()
+            )
+        })?;
         Ok(())
     }
     #[test]
