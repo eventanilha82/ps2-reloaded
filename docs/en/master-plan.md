@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | EE/FPU oracles with external data and GS/input/save components; game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial preparation | CLI candidates on all three hosts and Linux owned-ISO package consumption; games, install/update and distribution trust remain open |
+| M7 — Distribution | Partial preparation | CLI candidates on all three hosts, Linux owned-ISO consumption and Mac GoW I; broader games, install/update and distribution trust remain open |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
 selected shared PS2 Web for both titles. Functional integration closure
@@ -386,6 +386,12 @@ stretched output does not satisfy the requirement.
   retain separate criteria. Mac includes retained ZIP/receipt, external copy,
   native verification and CLI execution; hosted upload/download remains open.
   [Scope](../evidence/framework-packages.json).
+- [x] Consume the macOS GS/Metal package from the GoW I ISO: fresh SDL/recompilers
+  and AOT in the external copy, without Rust and with consumer checkout access
+  denied. Two inputs preserve whole state/PCM/cycles/images; incremental VU,
+  refresh and cached 1×/2× boots preserve card/marker. Retained ZIP/receipt and
+  received copy verified. Prepared host, no physical or clean-install acceptance.
+  [Mac scope](../evidence/macos-native-consumer.json).
 - [x] Consume the Linux x86_64 package outside checkout: fresh dependencies
   through public bootstrap, unregistered owned ISO→EE/VU AOT→Vulkan at
   1×/2×, virtual X11 and whole-state continuation. Five cached files retain

@@ -1,0 +1,390 @@
+{
+  "format": 1,
+  "scope": "Actual GoW I/SCUS_973.99 native ISO lifecycle from an extracted Mac ARM64 candidate on a prepared host. Fresh consumer SDL/recompilers/AOT with installed CMake/Ninja copies; sandbox denies consumer build/runtime access to development checkout. Same-runtime finite gameplay references, incremental VU, refresh, cache and persistent-card preservation. Not clean-machine, trust/notarization, independent PS2, physical AV/FPS or campaign acceptance.",
+  "candidate": {
+    "source_commit": "53b5251e8f6e24019e310bfe94d4df6d65b6166b",
+    "source_worktree_dirty": false,
+    "platform": "macos-aarch64",
+    "archive_SHA256": "14bbaf011482b8da83376c6d025dd525cc2ce81f1c16a4dfe4c2f7483a941ef0",
+    "CLI_SHA256": "97e057c51fa6633996c0455fec04abd8d392b9dd34b630408f965ce54685503f",
+    "package_files": 695,
+    "rust_notice_packages": 54,
+    "GS_source_and_three_Metal_shaders_bundled": true,
+    "GS_source_SHA256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "CLI_system_only_imports_verified": true
+  },
+  "preparation": {
+    "public_dependencies_only_bootstrap": true,
+    "installed_tool_versions": {
+      "cmake": "cmake version 4.1.3",
+      "ninja": "1.13.0.git.kitware.jobserver-pipe-1"
+    },
+    "CMake_Ninja_copied_without_new_tool_install": true,
+    "SDL_recompilers_AOT_fresh_in_consumer": true,
+    "developer_SDL_prefix_runtime_AOT_or_generated_sources_copied": false,
+    "Rust_build_in_consumer": false,
+    "checkout_read_negative_control_refused": true,
+    "consumer_checkout_read_write_denied": true,
+    "runtime_build_network_denied": true,
+    "test_parent_supplies_retained_snapshot_and_copied_card_for_differential_replay": true,
+    "executable_name_denylist": [
+      "cargo",
+      "rustc",
+      "rustup",
+      "pip",
+      "pip3",
+      "uv"
+    ],
+    "denylist_covers_Python_module_installs": false,
+    "CMake_Ninja_installer_step_used": false
+  },
+  "retail_input": {
+    "boot_ELF": "SCUS_973.99",
+    "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c"
+  },
+  "cold_build": {
+    "frames_per_round": 12000,
+    "max_rounds": 8,
+    "observed_frames": 12000,
+    "observed_cycles": 59044374367,
+    "observed_halt": "frame limit reached",
+    "generated_units": 137,
+    "recorded_VU_files": 421,
+    "actual_rounds": [
+      {
+        "round": 1,
+        "result": "frame limit reached, 0 new entry points, 0 new window images"
+      }
+    ],
+    "compiled_VU_entries": 500,
+    "prior_AOT_or_receipt_present": false,
+    "ordinary_build_or_receipt_required": false,
+    "initial_ship_combat_seen": true,
+    "capture": {
+      "consumer_relative_file": ".work/retail-state/builds/native-gow1-0a41e19fae36ec8b-1795358754095971000/games/gow1/shots/frame_12000.ppm",
+      "SHA256": "84c7867778464bb5550ef03bd5433db6b077a252d12adfaf51244a38a06cf8ba"
+    }
+  },
+  "continuation": {
+    "loaded_snapshot_frame": 3005,
+    "seed_producer_stop_frame": 3006,
+    "final_snapshot_frame": 3030,
+    "runner_stop_frame": 3031,
+    "saved_counter_delta_not_execution_length": 25,
+    "scale": 2,
+    "input_control_arguments": [
+      "--press",
+      "3007:cross:100"
+    ],
+    "registered_runner_existing_state_and_script_interface_used": true,
+    "initial_runs": {
+      "unchanged": {
+        "checks": {
+          "whole_state_SHA256_and_length_equal_to_reference": true,
+          "whole_WAV_PCM_equal": true,
+          "cycles_equal": true,
+          "two_images_equal": true,
+          "copied_card_unchanged": true,
+          "whole_state_bytes_equal_to_retained_reference": true
+        },
+        "VU_interpreted_calls": 676,
+        "state_bytes": 45536764,
+        "state_SHA256": "948b67d847a0da5f531dbb9f310ffd0df15acf723039a25b2b3db98ab7dfbf9e",
+        "PCM_SHA256": "51f09b343d06e1fbcaae63545284f30bee6fc99f929785f98e2dea8383f24662",
+        "PCM_stereo_frames": 20824,
+        "images": {
+          "frame_03030.ppm": {
+            "SHA256": "a387fcaa0a73e37be958bd806f0fb27f0d8519ce8a3937b660ebefc2b1abc1dc",
+            "bytes": 2752528
+          },
+          "frame_03015.ppm": {
+            "SHA256": "d848906504eb682240f1f140a811fba5e73edf2d6315ef06b7beb669b0a1f250",
+            "bytes": 2752528
+          }
+        },
+        "stop": [
+          "3031",
+          "14912868967",
+          "frame limit reached"
+        ]
+      },
+      "input-control": {
+        "checks": {
+          "whole_state_SHA256_and_length_equal_to_reference": true,
+          "whole_WAV_PCM_equal": true,
+          "cycles_equal": true,
+          "two_images_equal": true,
+          "copied_card_unchanged": true
+        },
+        "VU_interpreted_calls": 1211,
+        "state_bytes": 45889273,
+        "state_SHA256": "cc99712cd6518ab0f9af855f580356dae2ab3ca5fa9dbce79561a14a9dc33aa0",
+        "PCM_SHA256": "b7de0472253d73a5731b6c0eb1ad0a1d36fd0d82219972420d0dc745b98c0cb2",
+        "PCM_stereo_frames": 20824,
+        "images": {
+          "frame_03030.ppm": {
+            "SHA256": "beb3262d0f58cd8347e631bff89329bd793231b8cd02f7cd53d732de1f69125d",
+            "bytes": 2752528
+          },
+          "frame_03015.ppm": {
+            "SHA256": "02433094df88750dd78f1e9c577ea08fafb1d8fc782a0a2d842af9d337f00d15",
+            "bytes": 2752528
+          }
+        },
+        "stop": [
+          "3031",
+          "14912868961",
+          "frame limit reached"
+        ]
+      }
+    },
+    "input_control_changed_outputs": {
+      "whole_state_changed": true,
+      "images_changed": true,
+      "PCM_changed": true
+    }
+  },
+  "incremental": {
+    "recorded_VU_inputs": 14,
+    "recordings_created_by_this_consumer": true,
+    "native_origin_versions": [
+      2,
+      3,
+      3
+    ],
+    "initial_discovery_preserved_once": true,
+    "phases": {
+      "compile-vu": {
+        "compiled_VU_entries": 514,
+        "recorded_VU_file_keys": 435,
+        "generated_units": 138,
+        "origin_SHA256": "840b98bdf02d3a9d6c081c069afcf80ae32ed431edfb93a7725495c5d3cfc475",
+        "runs": {
+          "unchanged": {
+            "checks": {
+              "entire_final_state_bytes_equal": true,
+              "whole_WAV_PCM_equal": true,
+              "cycles_equal": true,
+              "two_images_equal": true,
+              "VU_interpreted_calls_zero": true,
+              "copied_card_unchanged": true
+            },
+            "VU_interpreted_calls": 0,
+            "state_bytes": 45536764,
+            "state_SHA256": "948b67d847a0da5f531dbb9f310ffd0df15acf723039a25b2b3db98ab7dfbf9e",
+            "PCM_SHA256": "51f09b343d06e1fbcaae63545284f30bee6fc99f929785f98e2dea8383f24662",
+            "PCM_stereo_frames": 20824,
+            "images": {
+              "frame_03030.ppm": {
+                "SHA256": "a387fcaa0a73e37be958bd806f0fb27f0d8519ce8a3937b660ebefc2b1abc1dc",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "d848906504eb682240f1f140a811fba5e73edf2d6315ef06b7beb669b0a1f250",
+                "bytes": 2752528
+              }
+            },
+            "stop": [
+              "3031",
+              "14912868967",
+              "frame limit reached"
+            ]
+          },
+          "input-control": {
+            "checks": {
+              "entire_final_state_bytes_equal": true,
+              "whole_WAV_PCM_equal": true,
+              "cycles_equal": true,
+              "two_images_equal": true,
+              "VU_interpreted_calls_zero": true,
+              "copied_card_unchanged": true
+            },
+            "VU_interpreted_calls": 0,
+            "state_bytes": 45889273,
+            "state_SHA256": "cc99712cd6518ab0f9af855f580356dae2ab3ca5fa9dbce79561a14a9dc33aa0",
+            "PCM_SHA256": "b7de0472253d73a5731b6c0eb1ad0a1d36fd0d82219972420d0dc745b98c0cb2",
+            "PCM_stereo_frames": 20824,
+            "images": {
+              "frame_03030.ppm": {
+                "SHA256": "beb3262d0f58cd8347e631bff89329bd793231b8cd02f7cd53d732de1f69125d",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "02433094df88750dd78f1e9c577ea08fafb1d8fc782a0a2d842af9d337f00d15",
+                "bytes": 2752528
+              }
+            },
+            "stop": [
+              "3031",
+              "14912868961",
+              "frame limit reached"
+            ]
+          }
+        }
+      },
+      "refresh-runtime": {
+        "compiled_VU_entries": 514,
+        "recorded_VU_file_keys": 435,
+        "generated_units": 138,
+        "origin_SHA256": "ae9752a76457c00044003ca2634bfaf6c861322aadc6c69b30ebf8b024098c4e",
+        "runs": {
+          "unchanged": {
+            "checks": {
+              "entire_final_state_bytes_equal": true,
+              "whole_WAV_PCM_equal": true,
+              "cycles_equal": true,
+              "two_images_equal": true,
+              "VU_interpreted_calls_zero": true,
+              "copied_card_unchanged": true
+            },
+            "VU_interpreted_calls": 0,
+            "state_bytes": 45536764,
+            "state_SHA256": "948b67d847a0da5f531dbb9f310ffd0df15acf723039a25b2b3db98ab7dfbf9e",
+            "PCM_SHA256": "51f09b343d06e1fbcaae63545284f30bee6fc99f929785f98e2dea8383f24662",
+            "PCM_stereo_frames": 20824,
+            "images": {
+              "frame_03030.ppm": {
+                "SHA256": "a387fcaa0a73e37be958bd806f0fb27f0d8519ce8a3937b660ebefc2b1abc1dc",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "d848906504eb682240f1f140a811fba5e73edf2d6315ef06b7beb669b0a1f250",
+                "bytes": 2752528
+              }
+            },
+            "stop": [
+              "3031",
+              "14912868967",
+              "frame limit reached"
+            ]
+          },
+          "input-control": {
+            "checks": {
+              "entire_final_state_bytes_equal": true,
+              "whole_WAV_PCM_equal": true,
+              "cycles_equal": true,
+              "two_images_equal": true,
+              "VU_interpreted_calls_zero": true,
+              "copied_card_unchanged": true
+            },
+            "VU_interpreted_calls": 0,
+            "state_bytes": 45889273,
+            "state_SHA256": "cc99712cd6518ab0f9af855f580356dae2ab3ca5fa9dbce79561a14a9dc33aa0",
+            "PCM_SHA256": "b7de0472253d73a5731b6c0eb1ad0a1d36fd0d82219972420d0dc745b98c0cb2",
+            "PCM_stereo_frames": 20824,
+            "images": {
+              "frame_03030.ppm": {
+                "SHA256": "beb3262d0f58cd8347e631bff89329bd793231b8cd02f7cd53d732de1f69125d",
+                "bytes": 2752528
+              },
+              "frame_03015.ppm": {
+                "SHA256": "02433094df88750dd78f1e9c577ea08fafb1d8fc782a0a2d842af9d337f00d15",
+                "bytes": 2752528
+              }
+            },
+            "stop": [
+              "3031",
+              "14912868961",
+              "frame limit reached"
+            ]
+          }
+        }
+      }
+    },
+    "runtime_ledger_rows": 4,
+    "separate_CLI_ledger_rows": 4
+  },
+  "cache_and_persistence": {
+    "cached_runs": [
+      {
+        "scale_requested": 1,
+        "scale_effective": 1,
+        "frames": 120,
+        "cycles": 593348761,
+        "halt": "frame limit reached",
+        "cache_files_SHA256_mtime": 595,
+        "persistent_card_and_marker_SHA256_mtime_preserved": true,
+        "new_build_or_artifact_directory": false
+      },
+      {
+        "scale_requested": 2,
+        "scale_effective": 2,
+        "frames": 120,
+        "cycles": 593348761,
+        "halt": "frame limit reached",
+        "cache_files_SHA256_mtime": 595,
+        "persistent_card_and_marker_SHA256_mtime_preserved": true,
+        "new_build_or_artifact_directory": false
+      }
+    ],
+    "cached_files_SHA256_mtime_preserved": 595,
+    "recompiled_or_new_build_directory_created": false,
+    "card_and_marker_SHA256_mtime_preserved_across_updates_and_runs": true,
+    "new_in_game_save_point_or_save_load_cycle_added": false,
+    "developer_original_files_SHA256_mtime_preserved": 46
+  },
+  "retention": {
+    "directory": "dist/ci/macos-aarch64/53b5251e8f6e24019e310bfe94d4df6d65b6166b-1795359718346252000",
+    "archive": "ps2-reloaded-macos-arm64-1795358438780874000.zip",
+    "receipt_SHA256": "da501c1e45b8152561fcd39e4dd1746509f455ad67f517dbc84e64bd76934bf1",
+    "public_transport_verifier_passed_on_retained_and_external_received_copy": true,
+    "received_archive_matches_consumed_archive": true,
+    "hosted_upload_download_qualified": false
+  },
+  "raw": [
+    {
+      "private_file": ".work/m7-native-consumer/2026-11-22/C108-bootstrap-resume-01/result.json",
+      "SHA256": "223e2b7ed5983b163939b12b33132bb43458562e78ff525fa663fd8b214fd13c"
+    },
+    {
+      "private_file": ".work/m7-native-consumer/2026-11-22/C108-GoWI-build-qualification-01/result.json",
+      "SHA256": "a91223fd5cb94f30e043a3cc73f58ea6fad11bd0a5c223b883065016dc33d36e"
+    },
+    {
+      "private_file": ".work/m7-native-consumer/2026-11-22/C108-GoWI-replay-01/result.json",
+      "SHA256": "86dcaf50412faef788d65a3841ca039350563eebb16da6882cdbbe23361f04b9"
+    },
+    {
+      "private_file": ".work/m7-native-consumer/2026-11-22/C108-GoWI-updates-01/result.json",
+      "SHA256": "f05266b52a7df80edaf06646a35280febdf454d9570c8e9816a07577e08a4ef0"
+    },
+    {
+      "private_file": ".work/m7-native-consumer/2026-11-22/C108-GoWI-cache-01/result.json",
+      "SHA256": "ead64ff58993db2092f7b05cb36de3356cbebc5d6cc04423d176aaad99a2ae0b"
+    },
+    {
+      "private_file": ".work/m7-native-consumer/2026-11-22/C108-candidate-retention-01/result.json",
+      "SHA256": "f405454a19da7311d29b44f81212be826225504524854c0b517fbedb5e34526f"
+    }
+  ],
+  "setup_observations": [
+    {
+      "scope": "Test setup",
+      "private_file": ".work/m7-native-consumer/2026-11-22/C108-preparation-01/failure.json",
+      "SHA256": "1e570c91545adf2ef47baf42485a8885710c460d4c69fe73bac0249f6dae311a",
+      "resolution": "Initial bootstrap was configured offline before EE sources existed. Explicit source fetch allowed only during bootstrap; same installation resumed. Original failure retained."
+    },
+    {
+      "scope": "Private result observer",
+      "private_file": ".work/m7-native-consumer/2026-11-22/C108-GoWI-direct-01/failure.json",
+      "SHA256": "d338fcf6df85f94d63899da9a4c9d5d918b8aecc2919578aeabed6f0ce379f3f",
+      "resolution": "Observer read game_id at wrong JSON level. Original public build succeeded; NativeBuild.build.game_id, receipt, origin and hashes verified without repeating the build. Original failure retained."
+    }
+  ],
+  "limits": [
+    "Prepared Mac only. Installed CMake/Ninja bytes were copied as prerequisites; GS build still uses documented installed native libraries/headers. This is not a clean machine or complete runtime-closure qualification.",
+    "The exec policy rejects the listed executable names; it does not cover module invocations such as python -m pip. Installed CMake/Ninja were copied, and their installer branch was not used. Older raw/receipt shorthand about installer denial has this nominal scope.",
+    "The cold public build reaches ship combat during discovery. Differential gameplay uses the registered runner existing snapshot/script interface with retained test inputs, comparing the same PS2 runtime; no independent PS2 behavior/timing or campaign certification.",
+    "Two post-checkpoint images per run are sampled. Frame3005 and3030 are snapshot counters; stop3031 is the runner exit counter, not a measured frame-count delta.",
+    "Headless cached boots at1x/2x and exact offline PCM do not qualify physical listening, window/focus/minimize/fullscreen, AV sync, input devices or sustained FPS.",
+    "Persistent card/marker preservation adds no real in-game save point or save/load interface cycle.",
+    "Ad hoc signatures and local archive/receipt verification are not Developer ID/notarization, source authentication, hosted release or other-host game acceptance."
+  ],
+  "physical_window_or_audio_opened": false,
+  "M5_complete": false,
+  "M6_complete": false,
+  "M7_complete": false
+}

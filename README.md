@@ -35,7 +35,7 @@ Os resultados de DIV.S/SQRT.S/RSQRT.S EE reutilizam o modelo inteiro
 | Diferencial | Responsabilidade |
 |---|---|
 | CLI Rust + SDK | Identificação, preparação de builds, supervisão, integridade e caminhos persistentes |
-| Build incremental | Captura/compilação VU e refresh no perfil normal, com receipts e recuperação após falha |
+| Build incremental | Captura/compilação VU e refresh nos perfis normal e GS direto, com receipts e recuperação após falha |
 | Renderização | AA1 geral, composição PCRTC, precisão do sampler, recuperação de superfície e VSync |
 | Áudio/cadência | Aritmética do mixer, transporte PCM e separação GS/UI, com ciclo de vida explícito |
 | Input/cards | Prioridade do gamepad, composição de scripts e commit completo de cards com retry |
@@ -59,8 +59,10 @@ Linux/Windows são metas. [Plano M0–M7](docs/master-plan.md).
 [Candidatos CLI para os três alvos](docs/distribution.md): geração, extração,
 inventário e uso da CLI conferidos em cada host. No Linux, uma ISO própria
 também é compilada e executada pelo pacote extraído, com dependências e cache
-preparados ali. Jogos comerciais, instalação limpa e confiança de distribuição
-mantêm seus gates.
+preparados ali. No Mac, um pacote GS/Metal também completa o fluxo ISO direto,
+incremental e cache de GoW I em host preparado, preservando o card persistente.
+[Escopo do consumidor Mac](docs/evidence/macos-native-consumer.json).
+Instalação limpa, AV/FPS físicos e confiança de distribuição mantêm seus gates.
 
 Prioridade gráfica: GS/Metal do PCSX2 com EE/VU AOT e host SDL/áudio PS2 Web.
 A [CLI experimental](docs/development.md#build-experimental-do-runner-gs) expõe

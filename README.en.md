@@ -35,7 +35,7 @@ PCSX2 Dev Team, GitHubProUser67 and contributors**, under GPL-3.0-or-later.
 | Contribution | Responsibility |
 |---|---|
 | Rust CLI + SDK | Identity, build preparation, supervision, integrity and persistent paths |
-| Incremental build | VU capture/compilation and runtime refresh for ordinary profiles, with receipts/failure recovery |
+| Incremental build | VU capture/compilation and refresh for ordinary and direct GS profiles, with receipts/failure recovery |
 | Rendering | General AA1, PCRTC composition, sampler precision, surface recovery and VSync |
 | Audio/cadence | Mixer arithmetic, PCM transport and separate GS/UI with explicit lifecycle |
 | Input/cards | Gamepad priority, scripted composition and complete card commits with retry |
@@ -58,8 +58,10 @@ Scales 2×/3× have synthetic coverage; 4K and Linux/Windows game acceptance rem
 [CLI candidates for all three targets](docs/en/distribution.md): generation,
 extraction, inventory and CLI use checked on each host. On Linux, an owned ISO
 is also compiled and executed from the extracted package, with dependencies
-and cache prepared in place. Retail games, clean installation and distribution
-trust retain their gates.
+and cache prepared in place. On Mac, a GS/Metal package also completes the
+GoW I direct ISO/incremental/cache flow on a prepared host, preserving its
+persistent card. [Mac consumer scope](docs/evidence/macos-native-consumer.json).
+Clean installation, physical AV/FPS and distribution trust retain their gates.
 
 Graphics priority: PCSX2 GS/Metal with PS2 Web EE/VU AOT and SDL/audio host.
 The [experimental CLI](docs/en/development.md#experimental-gs-runner-build)

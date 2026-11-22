@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Oráculos EE/FPU com dados externos e componentes GS/input/saves; estados de jogos, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Preparação parcial | Candidatos CLI nos três hosts e consumo Linux com ISO própria; jogos, instalação/atualização e confiança de distribuição abertos |
+| M7 — Distribuição | Preparação parcial | Candidatos CLI nos três hosts, consumo Linux com ISO própria e Mac com GoW I; cobertura de jogos, instalação/atualização e confiança de distribuição abertos |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
 comum PS2 Web foi selecionada pelo proprietário para os dois títulos.
@@ -389,6 +389,12 @@ esticar a saída não atende ao critério.
   mantêm critérios próprios. Mac inclui ZIP/recibo retidos, cópia externa,
   verificação nativa e execução da CLI; upload/download hospedado continua
   aberto. [Escopo](evidence/framework-packages.json).
+- [x] Consumir o pacote GS/Metal macOS a partir da ISO de GoW I: SDL/recompiladores
+  e AOT novos na cópia externa, sem Rust e com checkout negado aos processos.
+  Duas sequências conservam estado inteiro/PCM/ciclos/imagens; VU incremental,
+  refresh e cache 1×/2× preservam card/marcador. ZIP/recibo retidos e cópia recebida
+  conferidos. Host preparado, sem aceite físico ou instalação limpa.
+  [Escopo Mac](evidence/macos-native-consumer.json).
 - [x] Consumir o pacote Linux x86_64 fora do checkout: dependências novas pelo
   bootstrap público, ISO própria sem perfil→EE/VU AOT→Vulkan em 1×/2×,
   X11 virtual e retomada integral. Cinco arquivos em cache mantêm SHA/mtime;

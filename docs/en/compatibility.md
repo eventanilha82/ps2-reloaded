@@ -64,6 +64,8 @@ VU AOT; both unchanged input and control reach zero interpreted calls while
 retaining results after refresh and cached launch. These are comparisons
 between snapshots; campaigns, listening, windows and FPS retain separate acceptance.
 [Edition, execution and limits](../evidence/gow1-native-iso-lifecycle.json).
+The same cycle also passed through an extracted GS/Metal package on a prepared
+Mac, with fresh AOT and a preserved persistent card. [Mac consumption](../evidence/macos-native-consumer.json).
 
 The public Windows x86_64/D3D12 flow also passed with an own ISO and
 WARP adapter: both mixers, Win32/dummy audio, states and SIO2 persistence.

@@ -64,6 +64,8 @@ reais ampliam VU AOT; a sequência principal e o controle chegam a zero chamadas
 interpretadas, com resultados preservados após refresh e abertura pelo cache.
 São comparações entre snapshots; campanha, escuta, janela e FPS mantêm aceite
 próprio. [Edição, execução e limites](evidence/gow1-native-iso-lifecycle.json).
+O mesmo ciclo também passou pelo pacote GS/Metal extraído em um Mac preparado,
+com AOT novo e card persistente preservado. [Consumo Mac](evidence/macos-native-consumer.json).
 
 O fluxo público Windows x86_64/D3D12 também passou com ISO própria e
 adaptador WARP: ambos os mixers, Win32/áudio dummy, estados e persistência

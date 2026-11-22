@@ -68,8 +68,16 @@ On Linux, the owned-ISO gate also passed: fresh in-package dependencies,
 preserved CLI without a Rust build, EE/VU AOT, Vulkan at 1×/2×, virtual X11 and
 whole-state continuation. Five cached files retained SHA/mtime; six GS states
 and measured guest cycles matched the source-checkout control. This profile
-uses installed development tools, Lavapipe and dummy audio. Windows native
-consumption, retail games, clean installation and updates retain separate gates.
+uses installed development tools, Lavapipe and dummy audio. On Mac, the
+GS/Metal package also completes GoW I ISO→AOT→run,
+incremental VU, refresh and cache with consumer processes denied checkout
+access. SDL/recompilers are prepared in the external installation; CMake and
+Ninja reuse copies of installed versions without a Rust build. Whole state,
+PCM, cycles and images from two input sequences match retained references.
+Card/marker persist through updates and cached 1×/2× boots; ZIP/receipt and
+received copy are verified. [Mac proof and limits](../evidence/macos-native-consumer.json).
+Native Windows consumption, other games, clean installation and update
+recovery retain their own criteria.
 [Artifacts, revisions and limits](../evidence/framework-packages.json).
 
 The Windows gate uses `--source-archive`, `--dependency-archives`,

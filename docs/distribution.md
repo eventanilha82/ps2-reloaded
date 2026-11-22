@@ -69,8 +69,15 @@ CLI preservada sem build Rust, AOT EE/VU, Vulkan em 1×/2×, X11 virtual e
 retomada integral. Cinco arquivos em cache conservaram SHA/mtime; seis
 estados GS e os ciclos medidos coincidiram com o controle do checkout.
 Esse perfil usa ferramentas de desenvolvimento instaladas, Lavapipe e áudio
-dummy. Consumo nativo Windows, jogos comerciais, instalação limpa e atualização
-mantêm seus critérios próprios.
+dummy. No Mac, o pacote GS/Metal também percorre ISO de GoW I→AOT→execução,
+VU incremental, refresh e cache, com o checkout negado aos processos do
+consumidor. SDL/recompiladores são preparados na instalação externa; CMake e
+Ninja reutilizam cópias das versões instaladas, sem build Rust. Estado inteiro,
+PCM, ciclos e imagens de duas sequências conferem com a referência retida.
+Card/marcador persistem nas atualizações e aberturas 1×/2×; ZIP/recibo e cópia
+recebida são verificados. [Prova e limites Mac](evidence/macos-native-consumer.json).
+Consumo nativo Windows, outros jogos, instalação limpa e recuperação de
+atualização mantêm seus critérios próprios.
 [Artefatos, revisões e limites](evidence/framework-packages.json).
 
 O gate Windows usa `--source-archive`, `--dependency-archives`,

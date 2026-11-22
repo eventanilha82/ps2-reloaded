@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "scope": "Native framework candidates: release CLI, publishable sources, target-resolved notices and extracted-payload integrity on all three hosts. Mac retains a native ZIP and source-bound producer receipt and verifies a local external copy, inventory/signature and actual CLI. Linux additionally prepares fresh native dependencies inside the extraction and builds/runs an owned ISO through public EE/VU AOT and GS/Vulkan; no retail or physical-device acceptance.",
+  "scope": "Native framework candidates and extracted CLI integrity on all three hosts. Linux additionally builds/runs an owned ISO through fresh package-owned EE/VU AOT and Vulkan. Mac additionally completes the declared GoW I ISO/native-GS/incremental/cache lifecycle from an extracted candidate on a prepared host. No complete game/campaign, physical-device, clean-machine or distribution-trust acceptance.",
   "contract": {
     "Mac_schema": 1,
     "Linux_Windows_schema": 2,
@@ -45,6 +45,15 @@
         "real_ZIP_tamper_refused_and_exact_bytes_restored": true,
         "retained_originals_SHA256_mtime_preserved": true,
         "hosted_upload_download_qualified": false
+      },
+      "base_candidate_scope": "Earlier base CLI/transport proof at the source commit above; current retail native-GS consumer proof is linked separately below.",
+      "retail_native_consumer": {
+        "evidence": "macos-native-consumer.json",
+        "evidence_SHA256": "b7e0eeb9feb0d957864d87b73c4aea1f410cdc6373f5d3ebbd655382137c12c3",
+        "source_commit": "53b5251e8f6e24019e310bfe94d4df6d65b6166b",
+        "archive_SHA256": "14bbaf011482b8da83376c6d025dd525cc2ce81f1c16a4dfe4c2f7483a941ef0",
+        "CLI_SHA256": "97e057c51fa6633996c0455fec04abd8d392b9dd34b630408f965ce54685503f",
+        "prepared_host_only": true
       }
     },
     "windows-x86_64": {
@@ -136,8 +145,8 @@
     "independent_review": true
   },
   "limits": [
-    "The extracted native-consumer gate is qualified only for the owned Linux ISO and installed development profile. Mac/Windows base-candidate proofs remain CLI/source preparation/inspection; earlier Mac game-package evidence has its separate scope.",
-    "No clean-install/update, physical AV/input/GPU/FPS, retail-title or campaign acceptance.",
+    "Native extracted-consumer proofs cover the declared Linux owned ISO and Mac GoW I lifecycle on prepared development hosts. Native Windows consumption and other retail editions retain their separate gates.",
+    "No clean-install/update recovery, complete game/campaign or physical AV/input/window/FPS acceptance. Mac retail consistency is limited to the finite native lifecycle and sampled continuations in its separate evidence.",
     "Windows CLI imports VCRUNTIME140.dll; the current runtime closure is not bundled or qualified.",
     "Mac signing is ad hoc; Developer ID/notarization remain pending.",
     "CI archives are generated/verified candidates, not a published downloadable release.",
