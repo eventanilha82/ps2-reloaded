@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "scope": "Native framework candidates: release CLI, publishable sources, target-resolved notices and extracted-payload integrity on all three hosts. Linux additionally prepares fresh native dependencies inside the extraction and builds/runs an owned ISO through public EE/VU AOT and GS/Vulkan; no retail or physical-device acceptance.",
+  "scope": "Native framework candidates: release CLI, publishable sources, target-resolved notices and extracted-payload integrity on all three hosts. Mac retains a native ZIP and source-bound producer receipt and verifies a local external copy, inventory/signature and actual CLI. Linux additionally prepares fresh native dependencies inside the extraction and builds/runs an owned ISO through public EE/VU AOT and GS/Vulkan; no retail or physical-device acceptance.",
   "contract": {
     "Mac_schema": 1,
     "Linux_Windows_schema": 2,
@@ -9,21 +9,43 @@
     "Windows_permissions": "Read-only attribute, not POSIX modes or ACL certification",
     "POSIX_permissions": "Exact recorded modes",
     "game_inputs_AOT_cards_and_developer_caches_bundled": false,
-    "original_dependency_checkouts_bundled": false
+    "original_dependency_checkouts_bundled": false,
+    "retained_producer_receipt_format": 1
   },
   "platforms": {
     "macos-aarch64": {
-      "source_commit": "fd48f480feeb655e067dcc4f459292f3b8b5c781",
-      "archive_SHA256": "3ac6640f22044fd3ee427befcef986567e58af035c18ecb39f1c907e0690a137",
-      "launcher_SHA256": "dd2abe62ad7a1c533df0c7be4a21e5b901063d44fc411c5f50827d273de9a9f1",
-      "package_files": 677,
+      "source_commit": "a18239a65c4169d6394520adb06741fd6d484695",
+      "archive_SHA256": "a1a513c1e270ed77b18502fd32984e6713bd93e4e40bf59db96ce40a5df09c05",
+      "launcher_SHA256": "50cb288706a7da8ff3f93ec37599277c3dd030c0b6b9c6f467adb1404055bd44",
+      "package_files": 682,
       "rust_notice_packages": 54,
       "process_supervision": "bounded-posix-group",
       "owned_command_count": 16,
       "CI": null,
-      "report_SHA256": "fb67e2bf2c1fd845fafa26885b5143cee36927cac0918d38677d77bc8eeab635",
+      "report_SHA256": "06167953c519bc3137bad59f01ada1b24fdfc1674f62a8c852865cb2e5b2305f",
       "signing": "ad-hoc-local",
-      "binary_dependencies": null
+      "binary_dependencies": {
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/usr/lib/libiconv.2.dylib"
+        ],
+        "inspection_tool": "otool",
+        "inspection_tool_SHA256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+        "system_only_CLI_imports": true,
+        "runtime_closure_qualified": false
+      },
+      "retained_candidate": {
+        "receipt_SHA256": "75e52540d7e457db3c1d6f100a510341015c61f85d7c8ea271cab374a561fa35",
+        "local_transport_report_SHA256": "e5ad40b9734e6c0a9a0ed113cfd16d91e72b21d1cf344f745e5bc513f05fac03",
+        "archive_copy_outside_checkout_qualified": true,
+        "received_native_inventory_signature_and_CLI_checked": true,
+        "received_version_help_with_system_PATH": true,
+        "real_ZIP_tamper_refused_and_exact_bytes_restored": true,
+        "retained_originals_SHA256_mtime_preserved": true,
+        "hosted_upload_download_qualified": false
+      }
     },
     "windows-x86_64": {
       "source_commit": "a0ad8a7d75bbf56681db316ea7996b38d54dd9d3",
@@ -118,7 +140,8 @@
     "No clean-install/update, physical AV/input/GPU/FPS, retail-title or campaign acceptance.",
     "Windows CLI imports VCRUNTIME140.dll; the current runtime closure is not bundled or qualified.",
     "Mac signing is ad hoc; Developer ID/notarization remain pending.",
-    "CI archives are generated/verified candidates, not a published downloadable release."
+    "CI archives are generated/verified candidates, not a published downloadable release.",
+    "Retained transport is qualified only for a local macOS ZIP copy. Hosted action execution/download and native Windows/Linux execution of the new retention path remain pending; hashes are not source authentication."
   ],
   "native_consumer": {
     "platform": "linux-x86_64",
@@ -176,5 +199,28 @@
     "owned_nested_process_trees_closed": 52,
     "installed_payload_and_owned_card_marker_preserved": true,
     "gameplay_save_campaign_or_physical_AV_input_GPU_FPS_qualified": false
+  },
+  "artifact_retention": {
+    "producer": "scripts/package_smoke.py --retain",
+    "verifier": "scripts/package_candidate.py --verify DIRECTORY",
+    "fresh_directory": "dist/ci/PLATFORM/COMMIT-UNIQUE",
+    "files": [
+      "opaque native ZIP or TAR.GZ",
+      "candidate-receipt.json"
+    ],
+    "requires_clean_source_and_completed_package_proof": true,
+    "CI_revision_bound_to_GITHUB_SHA": true,
+    "CI_platforms_configured": [
+      "linux-x86_64",
+      "windows-x86_64"
+    ],
+    "action": "actions/upload-artifact",
+    "action_commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+    "retention_days": 7,
+    "compression_level": 0,
+    "overwrite": false,
+    "missing_files": "error",
+    "cards_states_and_compiled_caches_uploaded": false,
+    "hosted_upload_download_qualified": false
   }
 }

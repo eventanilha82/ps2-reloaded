@@ -375,7 +375,9 @@ esticar a saída não atende ao critério.
 - [x] Candidatos base de CLI nos três hosts: inventário/notices por target,
   extração fora do checkout, fontes preparadas ali, doctor/inspect e controles
   de integridade/persistência. Consumo ISO→AOT pelo pacote e instalação limpa
-  mantêm critérios próprios. [Escopo](evidence/framework-packages.json).
+  mantêm critérios próprios. Mac inclui ZIP/recibo retidos, cópia externa,
+  verificação nativa e execução da CLI; upload/download hospedado continua
+  aberto. [Escopo](evidence/framework-packages.json).
 - [x] Consumir o pacote Linux x86_64 fora do checkout: dependências novas pelo
   bootstrap público, ISO própria sem perfil→EE/VU AOT→Vulkan em 1×/2×,
   X11 virtual e retomada integral. Cinco arquivos em cache mantêm SHA/mtime;

@@ -372,7 +372,9 @@ stretched output does not satisfy the requirement.
 - [x] Base CLI candidates on all three hosts: per-target inventory/notices,
   extraction outside checkout, in-place source preparation, doctor/inspect and
   integrity/persistence controls. Package ISO→AOT and clean installation
-  retain separate criteria. [Scope](../evidence/framework-packages.json).
+  retain separate criteria. Mac includes retained ZIP/receipt, external copy,
+  native verification and CLI execution; hosted upload/download remains open.
+  [Scope](../evidence/framework-packages.json).
 - [x] Consume the Linux x86_64 package outside checkout: fresh dependencies
   through public bootstrap, unregistered owned ISO→EE/VU AOT→Vulkan at
   1×/2×, virtual X11 and whole-state continuation. Five cached files retain
