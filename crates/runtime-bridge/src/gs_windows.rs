@@ -132,7 +132,7 @@ fn find_tool(ctx: &ContextPaths, name: &str) -> Result<Option<FileInput>> {
     }
     Ok(None)
 }
-fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
+pub(crate) fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
     let mut tools = BTreeMap::new();
     for name in [
         "cmake", "ninja", "clang-cl", "link", "lib", "rc", "mt", "tar", "ml64",
@@ -215,7 +215,7 @@ fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
         environment,
     })
 }
-fn verify_toolchain(tools: &Toolchain) -> Result<()> {
+pub(crate) fn verify_toolchain(tools: &Toolchain) -> Result<()> {
     for item in tools.tools.values().chain(tools.sdk_files.values()) {
         ensure!(
             sha256(&item.path)? == item.sha256,
@@ -337,7 +337,7 @@ pub struct Build {
     #[serde(skip)]
     pub(crate) toolchain: Toolchain,
 }
-fn checked_run(
+pub(crate) fn checked_run(
     ctx: &ContextPaths,
     directory: &Path,
     tc: &Toolchain,
@@ -357,12 +357,12 @@ fn checked_run(
     cmd.args(args);
     ensure!(
         run_logged(&mut cmd, log, Some(Duration::from_secs(limit)), cancel)?.success(),
-        "Windows dependency build failed; log: {}",
+        "Windows native build failed; log: {}",
         log.display()
     );
     Ok(())
 }
-fn configure_args(
+pub(crate) fn configure_args(
     source: &Path,
     build: &Path,
     prefix: &Path,

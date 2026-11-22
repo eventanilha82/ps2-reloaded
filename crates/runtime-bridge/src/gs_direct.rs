@@ -73,12 +73,7 @@ fn write_preset(path: &Path, values: &BTreeMap<String, String>) -> Result<()> {
 fn tool_hashes(ctx: &ContextPaths) -> Result<BTreeMap<String, String>> {
     ["eerecomp", "vurecomp"]
         .into_iter()
-        .map(|name| {
-            Ok((
-                name.into(),
-                sha256(&native_tools::directory(ctx).join(name))?,
-            ))
-        })
+        .map(|name| Ok((name.into(), sha256(&native_tools::executable(ctx, name))?)))
         .collect()
 }
 

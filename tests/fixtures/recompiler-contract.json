@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "scope": "Original adapted EE/VU generators on owned inputs. Expected Windows raw VU output accounts only for original std::ofstream text-mode CRLF; EE output is binary. No guest CPU, game or Windows execution proved by this reference.",
+  "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "generator_revision": "6925425782cbfa5e21ec2e1d8e5fe028891b2f6520d8cacbe271a5bdf3b33866",
+  "fixture": {
+    "EE_source": "tests/ee_fixture.py",
+    "EE_source_SHA256": "1b9265882d2c046ea98ccbe8e3ffb0d2f211bd9208f5aff4b0a599e612cec5ee",
+    "EE_ELF_SHA256": "f35701ca975a37c13492c1736774015bd523fb96cc0badf7db78a6a3f1739468",
+    "EE_ELF_bytes": 12544,
+    "VU_filename": "C664503AF6E64061_0000.bin",
+    "VU_words": [
+      269287461,
+      767,
+      200081437,
+      1073742591,
+      2147483696,
+      767
+    ],
+    "VU_recording_SHA256": "324195e64cd4c048e71e503fec1626c241e782b183aadde56c2d81898e92a3bb",
+    "VU_recording_bytes": 16384,
+    "VU_key_from_original_reachable_and_program_key": true,
+    "VU_emitted_entries": 2,
+    "VU_additional_target": 296
+  },
+  "expected_generated_files": {
+    "ee": {
+      "table.cpp": {
+        "unix_SHA256": "92c6e87cc0c32e21f089a346a820f12c6ff77e365d417609952b5a15e9aaf354",
+        "windows_SHA256": "92c6e87cc0c32e21f089a346a820f12c6ff77e365d417609952b5a15e9aaf354",
+        "unix_bytes": 205,
+        "windows_bytes": 205
+      },
+      "unit_0000.cpp": {
+        "unix_SHA256": "66897c01a33962348c713149069e915f3e79a8e7c644043368abb2408637b8f0",
+        "windows_SHA256": "66897c01a33962348c713149069e915f3e79a8e7c644043368abb2408637b8f0",
+        "unix_bytes": 26139,
+        "windows_bytes": 26139
+      },
+      "units.hpp": {
+        "unix_SHA256": "01d30a914941de1beb4ab5d5a8b3a14f1dbdacdaecf83f87a4e13d9db6e6f9db",
+        "windows_SHA256": "01d30a914941de1beb4ab5d5a8b3a14f1dbdacdaecf83f87a4e13d9db6e6f9db",
+        "unix_bytes": 176,
+        "windows_bytes": 176
+      }
+    },
+    "vu": {
+      "vu1_000.cpp": {
+        "unix_SHA256": "5bf4cf0d8772faadc58f90e520e911cb91dfe5f86ceef0abb4aa8dba255fb740",
+        "windows_SHA256": "636910b1fd625b97d1f7696ef580d78d1c6696b616f1aa256b57db474f42f8e3",
+        "unix_bytes": 140393,
+        "windows_bytes": 142456
+      },
+      "vu1_table.cpp": {
+        "unix_SHA256": "f9fa0027c68f7f4c797a6dbc2479fed4f0c3e75401789033fc46915871934953",
+        "windows_SHA256": "f6e78a5b00000fd1c5d2294fe2ec17191594a1cdfe35136013795c2f18eebd3c",
+        "unix_bytes": 403,
+        "windows_bytes": 417
+      }
+    }
+  },
+  "reference_tool_SHA256": {
+    "eerecomp": "3e46b9bc491c4d7bf18d48b3034ffd605c9e6d5eddba2cec545f44bc4ed4db5b",
+    "vurecomp": "877e6b7fd68c85a7461249301910cd11c4d467ace2ca04aa86920edc9032cf65"
+  },
+  "helper_source_SHA256": "ec7a7ba16be105cc58190662a7182be6f9e80e98a758e030b68bfaa1fa34ead3",
+  "guest_CPU_started": false
+}

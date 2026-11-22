@@ -15,7 +15,7 @@ pub mod gs_windows;
 mod linux_libraries;
 mod macos_libraries;
 mod native_inputs;
-mod native_tools;
+pub mod native_tools;
 mod source_patch;
 pub mod spu2;
 #[cfg(windows)]
@@ -321,7 +321,8 @@ pub(crate) fn prepare_stage_for(
     check_runtime_revision(ctx)?;
     let tools = native_tools::directory(ctx);
     ensure!(
-        tools.join("eerecomp").is_file() && tools.join("vurecomp").is_file(),
+        native_tools::executable(ctx, "eerecomp").is_file()
+            && native_tools::executable(ctx, "vurecomp").is_file(),
         "Native tools are not built. Run scripts/bootstrap.sh"
     );
     ensure!(
@@ -1001,8 +1002,12 @@ pub fn compile_vu(
     prepare_build_tools(ctx, &log, cancel)?;
     let backup = work.join("ps2run.previous");
     fs::copy(&receipt.runner, &backup)?;
-    let compiler = work.join("vurecomp");
-    fs::copy(native_tools::directory(ctx).join("vurecomp"), &compiler)?;
+    let compiler = work.join(if cfg!(windows) {
+        "vurecomp.exe"
+    } else {
+        "vurecomp"
+    });
+    fs::copy(native_tools::executable(ctx, "vurecomp"), &compiler)?;
     if cfg!(target_os = "macos") {
         let status = Command::new("/usr/bin/codesign")
             .args(["--force", "--sign", "-"])

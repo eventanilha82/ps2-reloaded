@@ -8,6 +8,10 @@ on:
       - .github/workflows/windows-native.yml
       - scripts/windows_probe.ps1
       - scripts/windows_gs_component.ps1
+      - scripts/windows_recompilers.ps1
+      - scripts/recompiler_smoke.py
+      - tests/ee_fixture.py
+      - tests/fixtures/recompiler-contract.json
       - tests/windows_device.cpp
       - tests/test_cli.py
       - tests/synthetic.py
@@ -30,15 +34,19 @@ concurrency:
 
 jobs:
   preflight:
-    name: Windows x86_64 CLI, GS sources and software D3D12 preflight
+    name: Windows x86_64 CLI, recompilers and software D3D12
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Pinned ISO reader
+      - name: Pinned PS2 Web source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
         with:
           repository: snuri00/ps2-web-recomp
           ref: e026b971324068773eed88bf502437de9e581b6b

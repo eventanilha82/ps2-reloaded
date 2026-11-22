@@ -18,8 +18,10 @@ antes de ampliar uma alegação de suporte.
 | `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Preparo offline da fonte PS2Float fixada e interfaces numéricas DIV/SQRT/RSQRT EE; matemática original GPL reutilizada |
 | `crates/runtime-bridge/src/native_inputs.rs` | Inventário de headers e vínculo entre AOT e runtime após build bem-sucedido |
 | `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
+| `crates/runtime-bridge/src/native_tools_windows.rs` | Build nativo dos mesmos geradores EE/VU no Windows, cache próprio e verificação PE/SDK |
+| `crates/runtime-bridge/src/gs_windows.rs` | Perfil das ferramentas instaladas, opções CMake/CRT e dependências originais do GS no Windows |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Preparação auditada dos quatro shaders GS e header C++ embutível; [uso](../native/gs_wgpu/README.md) |
-| `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Fonte GS original verificada, extração de auxiliares e build supervisionado do componente macOS |
+| `crates/runtime-bridge/src/gs_source.rs`, `gs_component.rs` | Fonte GS original verificada, extração de auxiliares e build supervisionado do componente por alvo |
 | `crates/runtime-bridge/src/macos_libraries.rs` | Fechamento transitivo, cópias e relocação de dylibs/avisos fixados no macOS |
 | `crates/runtime-bridge/src/gs_runtime.rs` | Registro atômico do GS nativo e verificação de artefatos/recursos na execução |
 | `crates/runtime-bridge/src/gs_runner.rs`, `native/gs_wgpu/runtime/` | Build experimental GS/AOT, bootstrap e propriedade do host; importa o AOT existente sem regenerar o jogo |
@@ -647,3 +649,35 @@ da CLI é o orquestrador; o builder e o executável de jogo GS/D3D12 permanecem
 pendentes. A suíte unitária Rust completa também mantém qualificação própria
 no Windows. O host AOT completo e os jogos precisam de seus próprios testes;
 este workflow ainda não produz um pacote de jogo Windows.
+
+### Geradores EE/VU no Windows
+
+No mesmo prompt x64 do MSVC, com Clang e SDK instalados:
+
+```text
+prepare_gs_windows.exe --recompilers .
+```
+
+O checkout PS2 Web preserva LF com `core.autocrlf=false` no comando Git;
+a CI limita essa opção ao step de checkout. Os hashes de preimage continuam
+exatos, sem conversão de fontes durante a adaptação.
+
+O builder compila os targets `eerecomp` e `vurecomp` originais. Fontes ficam
+em cópia própria; a adaptação EE existente conserva preimage/resultado. O
+cache fica em `.work/native-tools/windows-x86_64/<revisão-do-gerador>/`, com
+executáveis `.exe`, arquitetura AMD64 e comandos configurados com `/MD`.
+Ferramentas/SDK, receita, fontes preparadas e executáveis são vinculados no
+receipt. Uma árvore com links é recusada antes de iniciar o CMake.
+
+A reutilização confere os inputs e binários; com a mesma identidade, dispensa
+CMake/Ninja. Mudanças de mesmo tamanho nas fontes ou executáveis são
+recusadas antes de qualquer rebuild. Mac e Linux conservam seus caminhos.
+
+A CI prepara o cache frio/aquecido, testa aliases de executável/CMakeCache
+e executa os geradores com entradas próprias. Compara três arquivos EE e
+dois VU completos com a [referência](../tests/fixtures/recompiler-contract.json).
+EE escreve em modo binário; o modo texto original do VU usa CRLF no Windows,
+com hashes brutos próprios, sem normalizar a saída observada. O controle de
+chave VU inválida deve emitir zero programas. Usage e ELF inválido mantêm
+seus códigos de saída. Isso valida preparação e emissão de código; o host
+AOT completo, execução do código gerado e jogos Windows mantêm aceite próprio.

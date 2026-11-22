@@ -1,6 +1,6 @@
 //! Original Windows GS dependencies; installs no global tools or game code.
 use anyhow::{Result, ensure};
-use runtime_bridge::{ContextPaths, gs_component, gs_windows};
+use runtime_bridge::{ContextPaths, gs_component, gs_windows, native_tools};
 use std::{
     path::PathBuf,
     sync::{
@@ -16,11 +16,19 @@ fn main() -> Result<()> {
     }
     ensure!(
         args.len() == 2 || (args.len() == 4 && args[0] == "--component"),
-        "usage: prepare_gs_windows --pins | PROJECT ARCHIVE_DIRECTORY | --component PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES"
+        "usage: prepare_gs_windows --pins | --recompilers PROJECT | PROJECT ARCHIVE_DIRECTORY | --component PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES"
     );
     let cancel = Arc::new(AtomicBool::new(false));
     let signal = cancel.clone();
     ctrlc::set_handler(move || signal.store(true, Ordering::Relaxed))?;
+    if args.len() == 2 && args[0] == "--recompilers" {
+        let ctx = ContextPaths::new(&PathBuf::from(&args[1]), None)?;
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&native_tools::prepare_windows(&ctx, &cancel)?)?
+        );
+        return Ok(());
+    }
     if args.len() == 4 {
         let ctx = ContextPaths::new(&PathBuf::from(&args[1]), None)?;
         let built = gs_component::build_windows(

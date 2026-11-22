@@ -480,9 +480,76 @@ pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
     )
 }
 
-#[cfg(not(unix))]
+#[cfg(windows)]
+pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
+    use crate::gs_source;
+    use std::{collections::BTreeMap, sync::atomic::AtomicBool};
+    let mut files = BTreeMap::new();
+    files.insert(
+        "CMakeLists.txt".to_owned(),
+        fs::read(upstream.join("CMakeLists.txt"))?,
+    );
+    for part in ["cmake", "recomp", "runtime"] {
+        let root = upstream.join(part);
+        let tree = gs_source::fingerprint(&root, 2048, 64 * 1024 * 1024, &AtomicBool::new(false))?;
+        for name in tree.rows.keys() {
+            files.insert(format!("{part}/{name}"), fs::read(root.join(name))?);
+        }
+    }
+    let patches: Patches = toml::from_str(include_str!(
+        "../../../patches/ps2-web-recomp-fpu-codegen.toml"
+    ))?;
+    for patch in &patches.files {
+        ensure!(
+            patch.output.is_none(),
+            "Unexpected generator adaptation output"
+        );
+        let name = format!("recomp/{}", patch.path);
+        let source = std::str::from_utf8(
+            files
+                .get(&name)
+                .context("Missing original generator source")?,
+        )?;
+        let adapted = apply(source, patch)?;
+        files.insert(name, adapted.into_bytes());
+    }
+    gs_source::private_directory(destination)?;
+    for (name, bytes) in &files {
+        let path = destination.join(name);
+        let mut parent = destination.to_owned();
+        for component in Path::new(name).parent().unwrap().components() {
+            ensure!(
+                matches!(component, std::path::Component::Normal(_)),
+                "Invalid tool staging path"
+            );
+            parent.push(component);
+            gs_source::private_directory(&parent)?;
+        }
+        gs_source::private_mutable_file(&path)?;
+        if fs::read(&path).ok().as_deref() != Some(bytes.as_slice()) {
+            fsx::write_atomic(&path, bytes)?;
+        }
+    }
+    let actual = gs_source::fingerprint(
+        destination,
+        8192,
+        256 * 1024 * 1024,
+        &AtomicBool::new(false),
+    )?;
+    let expected: std::collections::BTreeMap<_, _> = files
+        .into_iter()
+        .map(|(name, bytes)| (name, identify::hex(&identify::sha256(&bytes))))
+        .collect();
+    ensure!(
+        actual.rows == expected,
+        "Native generator stage differs from its original/adapted sources"
+    );
+    Ok(())
+}
+
+#[cfg(not(any(unix, windows)))]
 pub(crate) fn stage_tools(_upstream: &Path, _destination: &Path) -> Result<()> {
-    anyhow::bail!("Native tool staging requires the pending Windows adapter")
+    anyhow::bail!("Native tool staging is unavailable for this host")
 }
 
 #[cfg(not(unix))]

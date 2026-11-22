@@ -1,4 +1,8 @@
 //! Build the pinned recompilers in an owned cache, preserving bootstrap tools.
+#[path = "native_tools_windows.rs"]
+mod windows;
+pub use windows::{Build as WindowsBuild, prepare as prepare_windows};
+
 use super::{
     ContextPaths, RUNTIME_REV, check_runtime_revision, native_arch, run_logged, sha256,
     source_patch, tool_path,
@@ -17,15 +21,28 @@ pub(crate) fn directory(ctx: &ContextPaths) -> PathBuf {
     host_cache(&ctx.project.join(".work/native-tools")).join("adapted")
 }
 
+pub(crate) fn executable(ctx: &ContextPaths, name: &str) -> PathBuf {
+    directory(ctx).join(if cfg!(windows) {
+        format!("{name}.exe")
+    } else {
+        name.into()
+    })
+}
+
 fn host_cache(base: &Path) -> PathBuf {
     if cfg!(target_os = "macos") {
         base.to_owned() // Preserve existing warmed Mac caches and consumers.
     } else {
-        base.join(format!(
+        let base = base.join(format!(
             "{}-{}",
             std::env::consts::OS,
             std::env::consts::ARCH
-        ))
+        ));
+        if cfg!(windows) {
+            base.join(revision())
+        } else {
+            base
+        }
     }
 }
 
@@ -52,6 +69,11 @@ pub(crate) fn revision() -> String {
 }
 
 pub(crate) fn prepare(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Result<()> {
+    if cfg!(windows) {
+        let built = prepare_windows(ctx, cancel)?;
+        eprintln!("Native generator build log: {}", built.log.display());
+        return Ok(());
+    }
     check_runtime_revision(ctx)?;
     // Synthetic projects share the existing bootstrap cache through a link.
     // Canonicalizing it keeps a single source/build/lock for those projects.
@@ -177,7 +199,7 @@ pub(crate) fn refresh_ee(
         entries.is_file(),
         "Missing original discovered EE entries; rebuild this game"
     );
-    let mut command = Command::new(directory(ctx).join("eerecomp"));
+    let mut command = Command::new(executable(ctx, "eerecomp"));
     command
         .arg(elf)
         .arg("--entries")

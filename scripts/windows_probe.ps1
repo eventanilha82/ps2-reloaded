@@ -261,6 +261,8 @@ $null = Invoke-ProbeStep -Name 'Rust-Windows-dependency-preparer-build' -Executa
     'build', '--release', '--locked', '-p', 'ps2-reloaded', '--example', 'prepare_gs_windows') -Seconds 300
 $dependencyPreparer = Join-Path $repo 'target/release/examples/prepare_gs_windows.exe'
 Assert-NativeAmd64 -Path $dependencyPreparer
+. (Join-Path $PSScriptRoot 'windows_recompilers.ps1')
+$recompilerReport = Test-WindowsRecompilers -Repo $repo -Work $work -Preparer $dependencyPreparer -VCVars $vcvars -Python $tools['python'].path
 $dependencyPins = (Invoke-ProbeStep -Name 'Windows-dependency-pins' -Executable $dependencyPreparer -Arguments @('--pins')) | ConvertFrom-Json
 if ($dependencyPins.dependency.Count -ne 7) { throw 'Unexpected Windows GS dependency closure.' }
 $dependencyArchives = Join-Path $work 'dependency-archives'
@@ -370,13 +372,13 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 6; passed = $true; HEAD = $head
-    scope = 'Native Windows x86_64 CLI and original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; no guest CPU, game or physical AV/FPS.'
+    format = 7; passed = $true; HEAD = $head
+    scope = 'Native Windows x86_64 CLI and EE/VU generators on own inputs; original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; no guest CPU, game or physical AV/FPS.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
-    CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; GS_component = $gsComponentReport; Windows_CLI_executable_built = $true
+    EE_VU_generators = $recompilerReport; CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; GS_component = $gsComponentReport; Windows_CLI_executable_built = $true
     Windows_GS_component_builder_implemented = $true; Windows_game_builder_implemented = $false; game_executable_built = $false
     physical_GPU_AV_FPS_or_game_acceptance = $false; goal_complete = $false
 }
