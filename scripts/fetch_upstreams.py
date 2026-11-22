@@ -53,7 +53,8 @@ def main():
             subprocess.run(["git", "init", str(destination)], check=True)
             subprocess.run(["git", "-C", str(destination), "remote", "add", "origin", pin["url"]], check=True)
             subprocess.run(["git", "-C", str(destination), "fetch", "--depth", "1", "origin", pin["commit"]], check=True)
-            subprocess.run(["git", "-C", str(destination), "checkout", "--detach", "FETCH_HEAD"], check=True)
+            # Hash/preimage checks use raw Git bytes, independent of host line endings.
+            subprocess.run(["git", "-C", str(destination), "-c", "core.autocrlf=false", "-c", "core.eol=lf", "checkout", "--detach", "FETCH_HEAD"], check=True)
         head = subprocess.check_output(["git", "-C", str(destination), "rev-parse", "HEAD"], text=True, timeout=15).strip()
         if head != pin["commit"]:
             raise SystemExit(f"{destination}: unexpected revision or local changes; review manually")
