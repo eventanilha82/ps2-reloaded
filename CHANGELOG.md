@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Diagnóstico por alvo:** `doctor` usa os caches reais dos geradores e
+  distingue bootstrap, preparo pendente, recibo verificado e revisão anterior.
+  Confere os bytes registrados e a arquitetura sem reconstruir o cache.
+  Código 0 indica diagnóstico concluído; dependências e prontidão permanecem explícitas.
+
 - **Build ISO Windows:** a CLI direta reutiliza a descoberta/recompilação
   EE/VU e o GS/D3D12 com `--dependency-archives`. O perfil e os recursos
   registrados são verificados antes de executar; aberturas seguintes usam

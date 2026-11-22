@@ -1,4 +1,4 @@
-use anyhow::{Result, ensure};
+use anyhow::Result;
 use clap::{Parser, Subcommand};
 use runtime_bridge::ContextPaths;
 use std::path::PathBuf;
@@ -196,7 +196,6 @@ fn execute(cli: Cli) -> Result<()> {
         }
         Action::Doctor => {
             let pinned = runtime_bridge::check_runtime_revision(&ctx);
-            let tools = ctx.project.join(".work/native-tools");
             println!("{} / {}", std::env::consts::OS, std::env::consts::ARCH);
             println!("REA SDK: {}", runtime_bridge::SDK_REV);
             println!(
@@ -207,24 +206,58 @@ fn execute(cli: Cli) -> Result<()> {
                     "missing, dirty or wrong revision"
                 }
             );
-            println!("eerecomp: {}", tools.join("eerecomp").is_file());
-            println!("vurecomp: {}", tools.join("vurecomp").is_file());
             println!(
-                "SDL2: {}",
-                ctx.project
-                    .join(".tools/native/lib/cmake/SDL2/SDL2Config.cmake")
-                    .is_file()
-            );
-            println!(
-                "wgpu-native: {}",
-                ctx.project
-                    .join(".tools/wgpu-native/lib/libwgpu_native.a")
-                    .is_file()
+                "Native GS target: {}",
+                runtime_bridge::gs_backend::Backend::native_for(std::env::consts::OS)?.name()
             );
             pinned?;
-            ensure!(
-                tools.join("eerecomp").is_file() && tools.join("vurecomp").is_file(),
-                "Run scripts/bootstrap.sh to prepare the native tools"
+            let tools = match runtime_bridge::native_tools::inspect(&ctx, &cancel) {
+                Ok(tools) => tools,
+                Err(error) => {
+                    println!("Native generators: invalid");
+                    return Err(error);
+                }
+            };
+            println!("Native generators: {}", tools.state.name());
+            println!("Generator checks: {}", tools.checks);
+            println!("Generator directory: {}", tools.directory.display());
+            for name in ["eerecomp", "vurecomp"] {
+                match tools.tools.get(name) {
+                    Some(path) => println!("{name}: {}", path.display()),
+                    None => println!("{name}: not prepared"),
+                }
+            }
+            if cfg!(windows) {
+                match runtime_bridge::gs_windows::inspect_build_environment(&ctx) {
+                    Ok(()) => println!(
+                        "Windows build environment: detected (installed paths/SDK headers)"
+                    ),
+                    Err(error) => println!("Windows build environment: not active ({error:#})"),
+                }
+                println!(
+                    "SDL2: native prefix selected and checked during build-gs --iso; not inspected here"
+                );
+            } else {
+                let sdl = ctx
+                    .project
+                    .join(".tools/native/lib/cmake/SDL2/SDL2Config.cmake");
+                println!(
+                    "SDL2 configuration: {}",
+                    if sdl.is_file() {
+                        "present"
+                    } else {
+                        "not prepared"
+                    }
+                );
+            }
+            let wgpu = ctx.project.join(".tools/wgpu-native/lib/libwgpu_native.a");
+            println!(
+                "wgpu-native (optional for native GS): {}",
+                if wgpu.is_file() {
+                    "present"
+                } else {
+                    "not prepared"
+                }
             );
         }
     }

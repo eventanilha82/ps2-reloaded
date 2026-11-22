@@ -1,7 +1,26 @@
+# Actual public command; diagnostics must not prepare a state or compiler cache.
+function Invoke-GeneratorDoctor {
+    param([string]$Repo, [string]$Work, [string]$CLI, [string]$State,
+          [string]$Name, [string]$ExpectedState, [int]$ExpectedExit = 0, [string]$ExpectedError = '')
+    $output = Invoke-ProbeStep -Name $Name -Executable $CLI -Arguments @(
+        '--project', $Repo, '--state-dir', $State, 'doctor') -Seconds 60 -ExpectedExit $ExpectedExit
+    if ($output -notmatch ('(?m)^Native generators: ' + [regex]::Escape($ExpectedState) + '\r?$') -or
+        $output -notmatch '(?m)^Native GS target: direct3d12\r?$' -or
+        (Test-Path -LiteralPath $State)) { throw 'Actual doctor state/backend/read-only contract failed.' }
+    if ($ExpectedError -ne '' -and
+        [IO.File]::ReadAllText((Join-Path $Work ($Name + '.stderr')), [Text.UTF8Encoding]::new($false)) -notmatch $ExpectedError) {
+        throw 'Doctor failed for an unexpected reason.'
+    }
+    return $output
+}
+
 # Native original EE/VU generators, own inputs and whole emitted-source checks.
 function Test-WindowsRecompilers {
-    param([string]$Repo, [string]$Work, [string]$Preparer, [string]$VCVars, [string]$Python)
+    param([string]$Repo, [string]$Work, [string]$Preparer, [string]$VCVars, [string]$Python, [string]$CLI)
     $utf8 = [Text.UTF8Encoding]::new($false)
+    $doctorState = Join-Path $Work 'doctor-state-must-remain-absent'
+    $null = Invoke-GeneratorDoctor -Repo $Repo -Work $Work -CLI $CLI -State $doctorState `
+        -Name 'EE-VU-doctor-pending' -ExpectedState 'pending'
     $batch = Join-Path $Work 'prepare-recompilers.cmd'
     $body = @"
 @echo off
@@ -32,6 +51,22 @@ exit /b %errorlevel%
             if ((Get-Item -LiteralPath $path).LastWriteTimeUtc.Ticks -ne $times[$path]) { throw 'Warm generator build rewrote an executable.' }
         }
         if ((Get-Item -LiteralPath $cold.log).Length -ne $coldLogBytes) { throw 'Warm generator cache unexpectedly started CMake.' }
+        $doctorProtected = @{}
+        foreach ($path in @($cold.eerecomp, $cold.vurecomp, $cold.origin)) {
+            $doctorProtected[$path] = @{
+                SHA256 = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+                Ticks = (Get-Item -LiteralPath $path).LastWriteTimeUtc.Ticks
+            }
+        }
+        $null = Invoke-GeneratorDoctor -Repo $Repo -Work $Work -CLI $CLI -State $doctorState `
+            -Name 'EE-VU-doctor-verified' -ExpectedState 'adapted-verified'
+        foreach ($path in $doctorProtected.Keys) {
+            if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -cne $doctorProtected[$path].SHA256 -or
+                (Get-Item -LiteralPath $path).LastWriteTimeUtc.Ticks -ne $doctorProtected[$path].Ticks) {
+                throw 'Doctor rewrote a native compiler or receipt.'
+            }
+        }
+        if ((Get-Item -LiteralPath $cold.log).Length -ne $coldLogBytes) { throw 'Doctor started CMake.' }
         foreach ($control in @(
             @{ path = (Join-Path $cold.source 'recomp/codegen.cpp'); message = 'Cached native generator sources changed' },
             @{ path = $cold.eerecomp; message = 'Cached native generator executable changed' })) {
@@ -42,6 +77,9 @@ exit /b %errorlevel%
                 [IO.File]::WriteAllBytes($control.path, $changed)
                 $null = Invoke-ProbeStep -Name ('EE-VU-corruption-' + [IO.Path]::GetExtension($control.path).TrimStart('.')) -Executable $env:ComSpec -Arguments @(
                     '/d', '/c', 'prepare-recompilers.cmd') -Seconds 120 -WorkingDirectory $Work -ExpectedExit 1
+                $null = Invoke-GeneratorDoctor -Repo $Repo -Work $Work -CLI $CLI -State $doctorState `
+                    -Name ('EE-VU-doctor-corruption-' + [IO.Path]::GetExtension($control.path).TrimStart('.')) `
+                    -ExpectedState 'invalid' -ExpectedExit 1 -ExpectedError $control.message
                 $stderr = Join-Path $work ('EE-VU-corruption-' + [IO.Path]::GetExtension($control.path).TrimStart('.') + '.stderr')
                 if ([IO.File]::ReadAllText($stderr, $utf8) -notmatch $control.message -or
                     (Get-Item -LiteralPath $cold.log).Length -ne $size) {
@@ -67,6 +105,9 @@ exit /b %errorlevel%
                 $name = 'EE-VU-alias-' + [IO.Path]::GetFileName($target)
                 $null = Invoke-ProbeStep -Name $name -Executable $env:ComSpec -Arguments @(
                     '/d', '/c', 'prepare-recompilers.cmd') -Seconds 120 -WorkingDirectory $Work -ExpectedExit 1
+                $null = Invoke-GeneratorDoctor -Repo $Repo -Work $Work -CLI $CLI -State $doctorState `
+                    -Name ('EE-VU-doctor-alias-' + [IO.Path]::GetFileName($target)) `
+                    -ExpectedState 'invalid' -ExpectedExit 1 -ExpectedError 'must not be a hardlink'
                 if ([IO.File]::ReadAllText((Join-Path $Work ($name + '.stderr')), $utf8) -notmatch 'must not be a hardlink' -or
                     (Get-Item -LiteralPath $cold.log).Length -ne $size -or
                     (Get-FileHash -LiteralPath $outside -Algorithm SHA256).Hash -cne $expected) {
@@ -77,6 +118,15 @@ exit /b %errorlevel%
                 Move-Item -LiteralPath $outside -Destination $target
             }
         }
+        $null = Invoke-GeneratorDoctor -Repo $Repo -Work $Work -CLI $CLI -State $doctorState `
+            -Name 'EE-VU-doctor-restored' -ExpectedState 'adapted-verified'
+        $doctorReport = [ordered]@{
+            actual_public_command = $true; pending_then_verified_and_restored = $true
+            source_and_executable_corruption_refused = $true; hardlink_aliases_refused = $true
+            cache_SHA256_and_mtimes_preserved = $true; requested_state_never_created = $true
+            inspection_does_not_certify_build_readiness = $true; guest_CPU_or_graphics_started = $false
+        }
+        Write-Host ('WINDOWS_DOCTOR_RESULT ' + ($doctorReport | ConvertTo-Json -Compress))
         $study = Join-Path $Work 'own-generator-fixtures'
         $fixture = Join-Path $Repo 'scripts/recompiler_smoke.py'
         $null = Invoke-ProbeStep -Name 'EE-VU-own-inputs' -Executable $Python -Arguments @($fixture, 'prepare', $study)
@@ -111,7 +161,7 @@ exit /b %errorlevel%
             cold_and_warm_passed = $true; warm_executable_mtimes_unchanged = $true; warm_cache_reused_without_CMake = $true
             same_size_source_and_executable_corruption_refused_before_CMake = $true; exact_inputs_restored = $true
             executable_and_CMakeCache_hardlinks_refused_before_CMake = $true
-            usage_statuses_and_invalid_ELF_checked = $true; literal_emission = $check
+            usage_statuses_and_invalid_ELF_checked = $true; literal_emission = $check; doctor = $doctorReport
             guest_CPU_or_game_started = $false; full_Windows_AOT_host_qualified = $false
         }
     } catch {

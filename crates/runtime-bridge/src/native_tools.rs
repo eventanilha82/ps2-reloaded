@@ -2,6 +2,9 @@
 #[path = "native_tools_windows.rs"]
 mod windows;
 pub use windows::{Build as WindowsBuild, prepare as prepare_windows};
+#[path = "native_tools_status.rs"]
+mod status;
+pub use status::{State, Status, inspect};
 
 use super::{
     ContextPaths, RUNTIME_REV, check_runtime_revision, native_arch, run_logged, sha256,

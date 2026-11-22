@@ -18,6 +18,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Preparo offline da fonte PS2Float fixada e interfaces numéricas DIV/SQRT/RSQRT EE; matemática original GPL reutilizada |
 | `crates/runtime-bridge/src/native_inputs.rs` | Inventário de headers e vínculo entre AOT e runtime após build bem-sucedido |
 | `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
+| `crates/runtime-bridge/src/native_tools_status.rs` | Inspeção sem preparo dos mesmos caches; distingue bootstrap, ausência, recibo atual e revisão anterior |
 | `crates/runtime-bridge/src/native_tools_windows.rs` | Build nativo dos mesmos geradores EE/VU no Windows, cache próprio e verificação PE/SDK |
 | `crates/runtime-bridge/src/gs_windows.rs` | Perfil das ferramentas instaladas, opções CMake/CRT e dependências originais do GS no Windows |
 | `crates/runtime-bridge/src/sdl_windows.rs`, `native/sdl/windows/` | SDL2 original estática no Windows, prefixo privado e contratos de eventos/joystick virtual/áudio dummy |
@@ -72,6 +73,32 @@ CI com builds/pacotes nativos e testes do efeito de cada opção continuam no
 checklist M7. Uma convenção alternativa não comprova esses resultados.
 Exigências de terceiros sem utilidade técnica clara devem ser apresentadas
 ao proprietário antes de serem incorporadas.
+
+## Diagnóstico das ferramentas
+
+`doctor` informa o alvo GS do host, a revisão do runtime e os geradores EE/VU.
+A inspeção reutiliza os caminhos do builder. Código de saída 0 significa que o
+diagnóstico terminou; os estados e dependências abaixo determinam o próximo passo.
+
+| Estado | Interpretação |
+|---|---|
+| `pending` | Os geradores serão preparados no primeiro build nativo; esperado no bootstrap Linux |
+| `bootstrap` | Geradores originais disponíveis no Mac, com arquitetura conferida |
+| `unrecorded` | Há binários adaptados com arquitetura conferida, mas falta seu recibo |
+| `adapted-verified` | Revisões atuais, hashes dos executáveis e arquitetura conferem com o recibo local |
+| `adapted-outdated` | No Unix, os binários conferem com um recibo de revisão anterior; o próximo build precisa atualizá-los |
+
+Recibo malformado, binário ausente/corrompido ou arquitetura errada resultam em
+erro, inclusive em caches antigos. A inspeção lê os arquivos; preserva cache,
+recibos e estado. No Windows, confere também o fingerprint gravado das fontes;
+a chave do diretório inclui a revisão, e metadados divergentes nessa chave são erro.
+O recibo Unix não registra a árvore de fontes inteira.
+
+SDL é informado por alvo; os prefixes privados Windows são selecionados pelo
+build. O ambiente MSVC inativo aparece como preparação necessária. A execução
+de um jogo já compilado usa o recibo e os recursos de seu próprio artefato.
+A presença de configurações SDL, bibliotecas wgpu ou ferramentas não homologa
+prontidão global, GPU, desempenho ou compatibilidade de jogos.
 
 ## Estado privado e cache
 
@@ -754,8 +781,9 @@ e escala padrão independente do ambiente herdado. Snapshots usam os argumentos
 originais do runner registrado. O fluxo público passou na CI Windows nativa
 com os dois mixers; jogos comerciais, dispositivos físicos, FPS e pacote
 mantêm seus gates. `refresh-runtime` e `compile-vu` ainda usam receipts normais;
-para um perfil direto, reconstrua com `build-gs --iso`. O `doctor` ainda consulta
-caminhos do bootstrap macOS; seu diagnóstico nativo Windows/Linux está pendente.
+para um perfil direto, reconstrua com `build-gs --iso`. O novo diagnóstico por
+alvo tem [contrato próprio](#diagnóstico-das-ferramentas); sua qualificação
+Windows/Linux acompanha os gates nativos.
 [Evidência e limites](evidence/windows-aot-host.json).
 As observações brutas de memória, estados e código emitido não são normalizadas.
 

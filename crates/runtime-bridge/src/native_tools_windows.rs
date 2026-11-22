@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeMap,
     fs,
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::atomic::{AtomicBool, Ordering},
 };
 
@@ -89,26 +89,7 @@ pub fn prepare(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<Build> {
     let mut reused = false;
     let mut reused_source = None;
     if origin.is_file() {
-        let old: Origin = serde_json::from_slice(&fs::read(&origin)?)?;
-        ensure!(
-            old.format == 1 && old.executable_sha256.len() == 2,
-            "Unsupported native generator receipt"
-        );
-        ensure!(
-            gs_source::fingerprint(&source, 8192, 256 * 1024 * 1024, cancel)? == old.source,
-            "Cached native generator sources changed; inspect them before reuse"
-        );
-        for name in ["eerecomp", "vurecomp"] {
-            let executable = directory.join(format!("{name}.exe"));
-            ensure!(
-                old.executable_sha256.get(name) == Some(&sha256(&executable)?),
-                "Cached native generator executable changed; inspect it before reuse"
-            );
-            ensure!(
-                native_arch(&executable)? == "x86_64",
-                "Cached generator is not native AMD64"
-            );
-        }
+        let old = read_cached(&source, &directory, &origin, cancel)?;
         reused = old.inputs == inputs;
         if reused {
             reused_source = Some(old.source);
@@ -193,4 +174,47 @@ pub fn prepare(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<Build> {
         configured_md_units,
         reused,
     })
+}
+
+// Same validation for warm preparation and read-only inspection.
+fn read_cached(
+    source: &Path,
+    directory: &Path,
+    origin: &Path,
+    cancel: &AtomicBool,
+) -> Result<Origin> {
+    let old: Origin = serde_json::from_slice(&fs::read(origin)?)?;
+    ensure!(
+        old.format == 1 && old.executable_sha256.len() == 2,
+        "Unsupported native generator receipt"
+    );
+    ensure!(
+        gs_source::fingerprint(source, 8192, 256 * 1024 * 1024, cancel)? == old.source,
+        "Cached native generator sources changed; inspect them before reuse"
+    );
+    for name in ["eerecomp", "vurecomp"] {
+        let executable = directory.join(format!("{name}.exe"));
+        ensure!(
+            old.executable_sha256.get(name) == Some(&sha256(&executable)?),
+            "Cached native generator executable changed; inspect it before reuse"
+        );
+        ensure!(
+            native_arch(&executable)? == "x86_64",
+            "Cached generator is not native AMD64"
+        );
+    }
+    Ok(old)
+}
+pub(super) fn inspect_cached(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<()> {
+    let directory = super::directory(ctx);
+    let source = directory.with_file_name("adapted-source");
+    gs_source::private_tree(&directory)?;
+    gs_source::private_tree(&source)?;
+    let old = read_cached(&source, &directory, &directory.join("origin.json"), cancel)?;
+    ensure!(
+        old.inputs["runtime_rev"] == RUNTIME_REV
+            && old.inputs["generator_revision"] == super::revision(),
+        "Native generator receipt uses another runtime/generator revision"
+    );
+    Ok(())
 }

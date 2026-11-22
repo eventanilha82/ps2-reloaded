@@ -233,6 +233,12 @@ pub(crate) fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
         environment,
     })
 }
+/// Inspect the installed build environment without preparing any dependency cache.
+pub fn inspect_build_environment(ctx: &ContextPaths) -> Result<()> {
+    toolchain(ctx)?;
+    Ok(())
+}
+
 pub(crate) fn verify_toolchain(tools: &Toolchain) -> Result<()> {
     for item in tools.tools.values().chain(tools.sdk_files.values()) {
         ensure!(

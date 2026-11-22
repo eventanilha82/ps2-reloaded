@@ -85,7 +85,9 @@ Use o Cargo wrapper para manter o cache local.
 ./script/build_and_run.sh
 ```
 
-O segundo comando compila a CLI em release e executa `doctor`.
+O segundo comando compila a CLI em release e executa `doctor`. O diagnóstico
+mostra o estado das ferramentas por alvo e distingue cache atual de preparo
+pendente; [estados e alcance](docs/development.md#diagnóstico-das-ferramentas).
 Use `./script/build_and_run.sh --debug <comando>` para uma sessão LLDB.
 Revisões e artefatos ficam fixados em [pins.toml](third_party/pins.toml) e [Cargo.lock](Cargo.lock).
 O repositório é privado; clone e acesso exigem uma conta autorizada.

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Target-aware diagnostics:** `doctor` uses actual generator caches and
+  distinguishes bootstrap, pending preparation, a verified receipt and an older
+  revision. It checks recorded bytes and architecture without rebuilding the
+  cache. Exit 0 means inspection completed; dependencies/readiness stay explicit.
+
 - **Windows ISO builds:** the direct CLI reuses EE/VU discovery/recompilation
   and GS/D3D12 through `--dependency-archives`. Registered profiles/resources
   are verified before execution; later launches reuse the existing build.

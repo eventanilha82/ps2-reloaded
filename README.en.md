@@ -84,7 +84,9 @@ wrapper to keep its cache local.
 ./script/build_and_run.sh
 ```
 
-The second command builds the release CLI and runs `doctor`.
+The second command builds the release CLI and runs `doctor`. Diagnostics show
+per-target tool availability and distinguish a current cache from pending
+preparation; [states and scope](docs/en/development.md#tool-diagnostics).
 Use `./script/build_and_run.sh --debug <command>` for an LLDB session.
 Revisions/artifacts are pinned in [pins.toml](third_party/pins.toml) and [Cargo.lock](Cargo.lock).
 The repository is private; cloning/access requires an authorized account.

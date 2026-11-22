@@ -164,6 +164,11 @@ $snapshotOutput = Invoke-ProbeStep -Name 'Rust-CLI-snapshots' -Executable $tools
 if ($snapshotOutput -notmatch '(?m)^test result: ok[.] 1 passed; 0 failed; 0 ignored;') {
     throw 'Missing completion of the shared ten-snapshot CLI contract.'
 }
+$inspectorOutput = Invoke-ProbeStep -Name 'Native-tool-inspection-tests' -Executable $tools['cargo'].path -Arguments @(
+    'test', '--release', '--locked', '-p', 'runtime-bridge', 'native_tools::status::tests', '--', '--test-threads=1') -Seconds 300
+if ($inspectorOutput -notmatch '(?m)^test result: ok[.] 11 passed; 0 failed; 0 ignored;') {
+    throw 'Missing completion of the eleven shared read-only native-tool inspector cases.'
+}
 $priorCli = [Environment]::GetEnvironmentVariable('PS2_RELOADED_TEST_CLI', 'Process')
 try {
     $env:PS2_RELOADED_TEST_CLI = $cli
@@ -282,7 +287,7 @@ $null = Invoke-ProbeStep -Name 'Rust-Windows-dependency-preparer-build' -Executa
 $dependencyPreparer = Join-Path $repo 'target/release/examples/prepare_gs_windows.exe'
 Assert-NativeAmd64 -Path $dependencyPreparer
 . (Join-Path $PSScriptRoot 'windows_recompilers.ps1')
-$recompilerReport = Test-WindowsRecompilers -Repo $repo -Work $work -Preparer $dependencyPreparer -VCVars $vcvars -Python $tools['python'].path
+$recompilerReport = Test-WindowsRecompilers -Repo $repo -Work $work -Preparer $dependencyPreparer -VCVars $vcvars -Python $tools['python'].path -CLI $cli
 . (Join-Path $PSScriptRoot 'windows_sdl.ps1')
 $sdlReport = Test-WindowsSDL -Repo $repo -Work $work -Preparer $dependencyPreparer -VCVars $vcvars -Curl $tools['curl'].path
 $dependencyPins = (Invoke-ProbeStep -Name 'Windows-dependency-pins' -Executable $dependencyPreparer -Arguments @('--pins')) | ConvertFrom-Json
@@ -393,11 +398,12 @@ $cliReport = [ordered]@{
     ISO_reader_SHA256 = (Get-FileHash -LiteralPath (Join-Path $repo 'third_party/ps2-web-recomp/scripts/disc.py') -Algorithm SHA256).Hash.ToLowerInvariant()
     shared_CLI_snapshot_cases = 10; shared_synthetic_CLI_test_cases = 9; profile = 'release'
     shared_CLI_snapshots_passed = $true; shared_synthetic_CLI_tests_passed = $true
+    shared_native_tool_inspection_cases = 11; shared_native_tool_inspection_tests_passed = $true
     full_Rust_unit_suite_qualified = $false; original_GS_or_guest_CPU_started = $false
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 11; passed = $true; HEAD = $head
+    format = 12; passed = $true; HEAD = $head
     scope = 'Native Windows x86_64 CLI and EE/VU generators on own inputs and original static SDL on dummy devices; original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; public ISO build/register/run/verify and cached execution through the original AOT host on owned inputs; no commercial game or physical AV/FPS.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device

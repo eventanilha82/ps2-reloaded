@@ -17,6 +17,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Offline staging of pinned PS2Float source and numerical EE DIV/SQRT/RSQRT interfaces; reused original GPL mathematics |
 | `crates/runtime-bridge/src/native_inputs.rs` | Header inventory and successful-build AOT/runtime binding |
 | `crates/runtime-bridge/src/native_tools.rs` | Existing-recompiler cache, generator revision and EE regeneration |
+| `crates/runtime-bridge/src/native_tools_status.rs` | Read-only inspection of the same caches; distinguishes bootstrap, absent tools, current receipt and older revision |
 | `crates/runtime-bridge/src/native_tools_windows.rs` | Native Windows build of the same EE/VU generators, owned cache and PE/SDK verification |
 | `crates/runtime-bridge/src/gs_windows.rs` | Installed toolchain profile, CMake/CRT options and original Windows GS dependencies |
 | `crates/runtime-bridge/src/sdl_windows.rs`, `native/sdl/windows/` | Original static SDL2 on Windows, private prefix and event/virtual joystick/dummy audio contracts |
@@ -71,6 +72,32 @@ Native build/package CI and tests of each option's actual effect remain on
 the M7 checklist. An alternative convention does not demonstrate those results.
 Third-party requirements without a clear technical benefit must be presented
 to the owner before adoption.
+
+## Tool diagnostics
+
+`doctor` reports the host GS target, runtime revision and EE/VU generators.
+Inspection reuses builder paths. Exit code 0 means inspection completed;
+the states and dependency information determine the next step.
+
+| State | Meaning |
+|---|---|
+| `pending` | Generators are prepared by the first native build; expected after Linux bootstrap |
+| `bootstrap` | Original Mac bootstrap generators are present with matching native architecture |
+| `unrecorded` | Adapted binaries have matching architecture but their receipt is missing |
+| `adapted-verified` | Current revisions, executable hashes and architecture match the local receipt |
+| `adapted-outdated` | On Unix, binaries match a receipt from an earlier revision; the next build must update them |
+
+Malformed receipts, missing/corrupt binaries or wrong architecture fail, including
+old caches. Inspection reads files and preserves caches, receipts and state.
+Windows also checks the recorded source fingerprint; its directory key contains
+the revision, so conflicting metadata within that key is an error. The Unix
+receipt does not record the whole source tree.
+
+SDL reporting is target-specific; Windows private prefixes are selected by the
+build. An inactive MSVC environment indicates preparation is required. Cached
+game execution uses the receipt and resources of its own artifact. Presence of
+SDL configuration, wgpu libraries or tools does not establish overall build
+readiness, GPU availability, performance or game compatibility.
 
 ## Private state and cache
 
@@ -746,8 +773,9 @@ SHA/mtime cache checks and a default scale independent of inherited settings.
 Snapshots use the registered runner's original arguments. The public flow passed
 native Windows CI with both mixers; commercial games, physical devices, FPS
 and packaging retain separate gates. `refresh-runtime` and `compile-vu` still
-use ordinary receipts; rebuild a direct profile with `build-gs --iso`. `doctor`
-still checks macOS-bootstrap paths; native Windows/Linux diagnostics are pending.
+use ordinary receipts; rebuild a direct profile with `build-gs --iso`. Target-aware
+diagnostics have a [separate contract](#tool-diagnostics); Windows/Linux
+qualification follows the native gates.
 [Evidence and limits](../evidence/windows-aot-host.json).
 Raw memory, states and emitted code observations are not normalized.
 

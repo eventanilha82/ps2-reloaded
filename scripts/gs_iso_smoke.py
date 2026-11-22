@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import signal
 import stat
@@ -153,6 +154,20 @@ def main():
         env['VK_ICD_FILENAMES'] = str(icds[0])
     cli = [str(args.cli.resolve()), '--project', str(project), '--state-dir', str(invocation / 'state')]
     state = invocation / 'state'
+    doctor_state = invocation / 'doctor-state-must-remain-absent'
+    def doctor(label):
+        output = bounded([cli[0], '--project', str(project), '--state-dir', str(doctor_state), 'doctor'],
+                         invocation, env, label, 60)
+        values = re.findall(r'^Native generators: (.+)$', output, re.M)
+        directories = re.findall(r'^Generator directory: (.+)$', output, re.M)
+        target = 'vulkan' if sys.platform == 'linux' else 'metal'
+        if (len(values) != 1 or len(directories) != 1 or doctor_state.exists() or
+            'Native GS target: ' + target not in output):
+            raise RuntimeError('Actual native doctor state/backend/read-only contract failed')
+        return values[0], Path(directories[0])
+    before_doctor, _ = doctor('doctor-before-build')
+    if before_doctor not in ('pending', 'bootstrap', 'unrecorded', 'adapted-verified', 'adapted-outdated'):
+        raise RuntimeError('Unexpected pre-build tool availability')
     inspected = json.loads(bounded([*cli, 'inspect', str(iso)], invocation, env, 'inspect-generic', 30))
     game_id = inspected['game_id']
     if not game_id.startswith('ps2-smok-000-00-') or inspected['revision_status'] != 'fingerprinted-unverified':
@@ -170,6 +185,19 @@ def main():
     artifact = Path(selected['build']['runner']).parent
     origin = json.loads((artifact / 'origin.json').read_text())
     source = origin['aot_source']
+    after_doctor, tool_directory = doctor('doctor-after-build')
+    if after_doctor != 'adapted-verified':
+        raise RuntimeError('Real generated native tools were not verified by doctor')
+    doctor_files = [tool_directory / name for name in ('eerecomp', 'vurecomp', 'origin.json')]
+    doctor_frozen = {str(path): (sha(path), path.stat().st_mtime_ns) for path in doctor_files}
+    repeated_state, repeated_directory = doctor('doctor-cached')
+    if (repeated_state != after_doctor or repeated_directory != tool_directory or
+        doctor_frozen != {str(path): (sha(path), path.stat().st_mtime_ns) for path in doctor_files}):
+        raise RuntimeError('Cached doctor changed compiler/receipt bytes or modification times')
+    doctor_report = {'actual_public_command': True, 'before_build_state': before_doctor,
+                     'after_build_state': after_doctor, 'cache_files_preserved': 3,
+                     'requested_state_never_created': True, 'CLI_SHA256': sha(args.cli.resolve()),
+                     'inspection_does_not_certify_build_readiness': True}
     if origin['format'] != 2 or source['kind'] != 'direct-iso' or 'normal_receipt_sha256' in origin:
         raise RuntimeError('Native ISO provenance is not explicit')
     build_stage = Path(selected['build']['build_log']).parent
@@ -360,6 +388,7 @@ def main():
         'backend': selected['backend'], 'spu2': args.spu2, 'origin_format': origin['format'],
         'origin_SHA256': sha(artifact / 'origin.json'), 'ISO_SHA256': iso_hash, 'boot': boot,
         'actual_ISO_to_Rust_to_AOT_to_native_GS': True, 'ordinary_receipt_absent': True,
+        'doctor': doctor_report,
         'generic_profile_without_manifest': True, 'game_id': game_id, 'control_game_id': control_game_id,
         'indirect_entry_discovered': DISCOVERED_ENTRY, 'VU_recordings': len(recordings),
         'VU_interpreted_calls_in_final_runs': 0, 'literal_FIFO_pixels': [COLOR] * 4,
