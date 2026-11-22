@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Per-target candidates:** shared inventory/notices, explicit Cargo target
+  and ELF/PE inspection. Linux uses TAR.GZ; Windows uses ZIP. macOS retains
+  schema1. Extracted consumption has its own CI proof; game builds, dependency
+  closure and clean installation retain separate acceptance.
+
 - **Target-aware diagnostics:** `doctor` uses actual generator caches and
   distinguishes bootstrap, pending preparation, a verified receipt and an older
   revision. It checks recorded bytes and architecture without rebuilding the

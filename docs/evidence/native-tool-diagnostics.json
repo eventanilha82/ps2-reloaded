@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "scope": "Read-only native EE/VU cache diagnostics through the public CLI. Completion is not global build or game readiness.",
+  "source_commit": "c774aedb5264702e60281cd8830b05ac5fcd33c4",
+  "implementation": {
+    "module": "crates/runtime-bridge/src/native_tools_status.rs",
+    "shared_builder_paths": true,
+    "Windows_existing_cache_validator_reused": true,
+    "Unix_receipt_covers_entire_source_tree": false,
+    "prepares_compilers_or_creates_requested_state": false,
+    "states": [
+      "pending",
+      "bootstrap",
+      "unrecorded",
+      "adapted-verified",
+      "adapted-outdated"
+    ]
+  },
+  "validation": {
+    "inspector_unit_cases": 11,
+    "Mac_actual_public_commands": 11,
+    "Mac_original_protected_files_preserved": 11,
+    "Windows_actual_pending_verified_restored": true,
+    "Windows_source_executable_corruption_and_aliases_refused": true,
+    "Linux_public_before_after_cached_doctor": true,
+    "Linux_compiler_and_receipt_files_preserved": 3,
+    "original_cache_SHA256_and_mtimes_preserved": true,
+    "requested_state_never_created": true,
+    "existing_native_ISO_AOT_and_GS_regressions_preserved": true,
+    "independent_review": true
+  },
+  "qualification": {
+    "Windows": {
+      "CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44997280899",
+      "log_SHA256": "eb3eb2b6f20a5f4909521f20d21fdd11c503ade371ea8a4504028c7a015becef",
+      "report_SHA256": "f6a43d1a31f0a433d74abee60e6bc91ef1790785e6e9fa91edd7ae69e7de5dd1"
+    },
+    "Linux": {
+      "CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44997280863",
+      "log_SHA256": "9eb76f480e4245daf91694fa94a9391493ff7cdcaa945bf6e5ce18315f09f0f8",
+      "report_SHA256": "727f6022593d52e214bae7339b864ad91564aaba7712fe455b02a838824e9b92"
+    }
+  },
+  "limits": [
+    "No global dependency readiness or hardware acceptance from doctor exit 0.",
+    "No game, physical audio/input/GPU, performance or package-consumer qualification."
+  ]
+}

@@ -2,7 +2,8 @@
 
 [Português (Brasil)](../distribution.md) · **English**
 
-M7 prepares a macOS ARM64 framework package. The candidate contains the
+M7 prepares native candidates for macOS ARM64, Linux x86_64 and Windows x86_64.
+Each candidate contains the
 release CLI, publishable project sources, manifests and notices for crates
 resolved for the target. It contains no ISOs, BIOS, game-generated code,
 game executables, cards or developer caches.
@@ -27,6 +28,44 @@ profiles for unregistered titles; known profiles add metadata/options.
 Release validation will include a
 previously untested third game through the [generalization gate](master-plan.md#final-generalization-gate).
 A CLI existing on a target does not qualify its game, GS or package.
+
+## Shared candidate contract
+
+`python3 scripts/package_framework.py` builds a candidate for the current host;
+it does not cross-compile. Cargo receives an explicit target and the packager
+selects the executable from that same directory. `package_common.py` shares
+publishable payload copies, target-resolved notices, SHA-256 and verification.
+`package_macos.py` retains schema1 and ad hoc signing.
+
+Linux produces TAR.GZ and a shell wrapper; Windows produces ZIP and uses
+`bin/ps2-reloaded.exe --project .` from the extracted installation. Schema2
+binds ELF64/PE32+ x86_64 to the target backend. The Linux inventory checks
+POSIX modes; Windows checks the read-only attribute without certifying ACLs.
+Linux `readelf` records libraries/interpreter/ABI versions; Windows
+`llvm-readobj` records PE imports. These reports do not certify a complete
+library closure on a clean machine.
+
+Check the extraction before preparing dependencies:
+
+```sh
+python3 scripts/package_framework.py --verify .
+python3 scripts/fetch_upstreams.py --sources-only
+python3 scripts/package_framework.py --verify-installed .
+```
+
+On Windows use the installed Python. `--sources-only` fetches the three pinned
+open-source checkouts; it does not prepare compilers, SDL or GS dependencies.
+The initial build still needs the documented native tools and dependencies.
+The base candidate contains no GS/SDL archives, libraries or game AOT.
+The optional Metal package retains its [separate flow](#gsmetal-inputs-in-the-package).
+
+CI generates and extracts the candidate outside the checkout under a path
+with spaces and Unicode, verifies the inventory and executes the extracted
+CLI. The proof covers help, version, inspection of an owned ISO, public source
+preparation and doctor, tamper/extra-file refusal and preservation of an owned
+card marker. Building/running a game from that package, clean installation
+and updates retain separate gates. The Linux/Windows candidates await their
+first native CI execution.
 
 ## Local macOS candidate
 

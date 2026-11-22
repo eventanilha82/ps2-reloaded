@@ -99,6 +99,9 @@ game execution uses the receipt and resources of its own artifact. Presence of
 SDL configuration, wgpu libraries or tools does not establish overall build
 readiness, GPU availability, performance or game compatibility.
 
+The public inspector passed on all three targets with cache/state controls.
+[Scope](../evidence/native-tool-diagnostics.json).
+
 ## Private state and cache
 
 ### Workspace transfer

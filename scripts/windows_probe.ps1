@@ -388,6 +388,23 @@ $gsComponentReport = Test-WindowsGSComponent -Repo $repo -Work $work -Preparer $
 . (Join-Path $PSScriptRoot 'windows_host.ps1')
 $hostReport = Test-WindowsAOTHost -Repo $repo -Work $work -VCVars $vcvars -Python $tools['python'].path `
     -Cargo $tools['cargo'].path -CLI $cli -GSArchive $gsArchive -DependencyArchives $dependencyArchives
+$packageUnit = Invoke-ProbeStep -Name 'Native-package-inventory-tests' -Executable $tools['python'].path -Arguments @(
+    '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_native_package.py', '-v') -Seconds 60
+$packageUnitLog = [IO.File]::ReadAllText((Join-Path $work 'Native-package-inventory-tests.stderr'), $utf8)
+if ($packageUnitLog -notmatch '(?m)^Ran 4 tests in .+s\r?$' -or $packageUnitLog -notmatch '(?m)^OK\r?$') {
+    throw 'Missing completion of all four native package inventory controls.'
+}
+$null = Invoke-ProbeStep -Name 'Package-Job-adapter-build' -Executable $tools['cargo'].path -Arguments @(
+    'build', '--release', '--locked', '--target', 'x86_64-pc-windows-msvc', '-p', 'ps2-reloaded', '--example', 'supervised_command') -Seconds 300
+$packageSupervisor = Join-Path $repo 'target/x86_64-pc-windows-msvc/release/examples/supervised_command.exe'
+Assert-NativeAmd64 -Path $packageSupervisor
+$packageReport = (Invoke-ProbeStep -Name 'Native-framework-package' -Executable $tools['python'].path -Arguments @(
+    (Join-Path $repo 'scripts/package_smoke.py'), '--work', (Join-Path $work 'framework-package'), '--supervisor', $packageSupervisor) -Seconds 1200) | ConvertFrom-Json
+if ($packageReport.passed -ne $true -or $packageReport.platform -ne 'windows-x86_64' -or
+    $packageReport.outside_checkout -ne $true -or $packageReport.actual_extracted_version_help_inspect -ne $true -or
+    $packageReport.build_and_run_ISO_from_package_qualified -ne $false) {
+    throw 'Incomplete extracted native framework package candidate proof.'
+}
 $readerRevision = (Invoke-ProbeStep -Name 'ISO-reader-commit' -Executable (Get-Command git.exe).Source -Arguments @(
     '-C', (Join-Path $repo 'third_party/ps2-web-recomp'), 'rev-parse', 'HEAD')).Trim()
 $cliReport = [ordered]@{
@@ -403,12 +420,13 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 12; passed = $true; HEAD = $head
+    format = 13; passed = $true; HEAD = $head
     scope = 'Native Windows x86_64 CLI and EE/VU generators on own inputs and original static SDL on dummy devices; original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; public ISO build/register/run/verify and cached execution through the original AOT host on owned inputs; no commercial game or physical AV/FPS.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     executable_SHA256 = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
+    framework_package_candidate = $packageReport
     installed_Bash_logging = $bashReport
     EE_VU_generators = $recompilerReport; SDL_host_dependency = $sdlReport; Windows_AOT_host = $hostReport; CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; GS_component = $gsComponentReport; Windows_CLI_executable_built = $true
     Windows_GS_component_builder_implemented = $true; Windows_AOT_host_core_implemented = $true

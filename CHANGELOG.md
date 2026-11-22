@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Candidatos por alvo:** núcleo comum de inventário/notices, target Cargo
+  explícito e inspeção ELF/PE. Linux usa TAR.GZ; Windows usa ZIP. O pacote
+  macOS conserva schema1. Consumo extraído tem prova própria na CI; builds
+  de jogos, fechamento de dependências e instalação limpa mantêm aceite separado.
+
 - **Diagnóstico por alvo:** `doctor` usa os caches reais dos geradores e
   distingue bootstrap, preparo pendente, recibo verificado e revisão anterior.
   Confere os bytes registrados e a arquitetura sem reconstruir o cache.

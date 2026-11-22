@@ -98,7 +98,8 @@ SDL é informado por alvo; os prefixes privados Windows são selecionados pelo
 build. O ambiente MSVC inativo aparece como preparação necessária. A execução
 de um jogo já compilado usa o recibo e os recursos de seu próprio artefato.
 A presença de configurações SDL, bibliotecas wgpu ou ferramentas não homologa
-prontidão global, GPU, desempenho ou compatibilidade de jogos.
+prontidão global, GPU, desempenho ou compatibilidade de jogos. A inspeção pública
+passou nos três alvos com controles de cache e estado. [Escopo](evidence/native-tool-diagnostics.json).
 
 ## Estado privado e cache
 

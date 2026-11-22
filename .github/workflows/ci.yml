@@ -131,3 +131,5 @@ jobs:
         run: ./scripts/bootstrap.sh
       - name: Rust ISO discovery, AOT, native Vulkan and virtual SDL window on own fixtures
         run: python3 scripts/gs_iso_smoke.py --source-archive .work/ci-vulkan/pcsx2-source.tar.gz --cli target/release/ps2-reloaded --component-checks --virtual-window
+      - name: Extracted native framework candidate
+        run: python3 scripts/package_smoke.py --work .work/ci-framework-package
