@@ -732,3 +732,5 @@ uses the supervisor Job Object and publishes no selected receipt. Only actual
 execution qualifies its stated scope: public register/run/verify commands,
 commercial games, physical devices, FPS and packaging keep their own gates.
 Raw memory, states and emitted code observations are not normalized.
+
+In the owned Windows proof, `PS2_RELOADED_NATIVE_TRACE=1` enables Bash tracing in the private build log. Normal builds do not enable this diagnostic; failures retain the actual process status.

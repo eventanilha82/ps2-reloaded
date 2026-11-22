@@ -271,6 +271,14 @@ fn build_with<T>(
     } else {
         gs_source::command(ctx, &stage, "bash")?
     };
+    if windows.is_some() {
+        command.args(["--noprofile", "--norc"]);
+        if std::env::var_os("PS2_RELOADED_NATIVE_TRACE").as_deref()
+            == Some(std::ffi::OsStr::new("1"))
+        {
+            command.arg("-x");
+        }
+    }
     let script: std::ffi::OsString = if windows.is_some() {
         crate::gs_windows::cmake_path(&stage.join("scripts/port.sh"))?.into()
     } else {
@@ -319,9 +327,10 @@ fn build_with<T>(
         backend.name(),
         log.display()
     );
+    let status = run_logged(&mut command, &log, None, cancel)?;
     ensure!(
-        run_logged(&mut command, &log, None, cancel)?.success(),
-        "Native ISO build failed; see {}",
+        status.success(),
+        "Native ISO build failed ({status}); see {}",
         log.display()
     );
     ensure!(

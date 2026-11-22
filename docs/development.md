@@ -741,3 +741,5 @@ qualifica somente o escopo efetivamente executado: comandos públicos de
 registro/run/verify, jogos comerciais, dispositivos físicos, FPS e pacote
 mantêm seus gates. As observações brutas de memória, estados e código emitido
 não são normalizadas.
+
+Na prova própria Windows, `PS2_RELOADED_NATIVE_TRACE=1` ativa o trace do Bash no log privado de build. O fluxo normal não ativa esse diagnóstico; falhas conservam o status real do processo.
