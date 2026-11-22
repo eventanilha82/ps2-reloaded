@@ -372,8 +372,11 @@ upscaled RTA history. [Mechanism and limits](rendering.md#rta-clear-alpha-in-the
 [Distribution](distribution.md) covers the candidate ZIP and installation
 without Rust/Cargo. `bootstrap.sh --dependencies-only` requires and retains
 `bin/ps2-reloaded`; the prebuilt CLI prepares both EE sources through an internal
-command without invoking Cargo. Full bootstrap builds the CLI first. C27 checks pinned SDL2 and adds `VERBATIM` to header-copy commands in
-`.work/sdl2-source`; the checkout stays intact. `.work/sdl2-native` is a
+command without invoking Cargo. Full bootstrap builds the CLI first.
+The `SDL2-native.toml` recipe checks preimages and adds `VERBATIM` to header
+copies and both Wayland generation commands in `.work/sdl2-source`. This
+preserves spaces, Unicode and apostrophes in arguments. Only the two adapted
+CMake files are copied; the checkout stays intact. `.work/sdl2-native` is a
 separate cache, preserving the old `.work/sdl2`. Preflight rejects links in
 known writable namespaces; the source audit is bounded to 120 s.
 

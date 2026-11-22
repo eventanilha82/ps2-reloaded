@@ -11,3 +11,19 @@ after = '''
         COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_hdr}" "${_bin_hdr}"
         DEPENDS "${_hdr}"
         VERBATIM)'''
+
+# Preserve every Wayland scanner argument under the same quoted-path contract.
+[[files]]
+path = "cmake/sdlchecks.cmake"
+before_sha256 = "491ede3ac54f1864e46eef348bb4a4833fa06b81021d19f6bb35d44d58944e34"
+after_sha256 = "a6cfec088ee6f0c88e314563b69bab35d65754973f1baeacad90e46bf13215ea"
+
+[[files.edits]]
+before = '''        ARGS client-header "${_XML}" "${_WAYLAND_PROT_H_CODE}"'''
+after = '''        ARGS client-header "${_XML}" "${_WAYLAND_PROT_H_CODE}"
+        VERBATIM'''
+
+[[files.edits]]
+before = '''        ARGS "${_CODE_MODE}" "${_XML}" "${_WAYLAND_PROT_C_CODE}"'''
+after = '''        ARGS "${_CODE_MODE}" "${_XML}" "${_WAYLAND_PROT_C_CODE}"
+        VERBATIM'''

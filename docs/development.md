@@ -374,9 +374,11 @@ no histórico RTA ampliado da referência Metal bruta. [Mecanismo e limites](ren
 [Distribuição](distribution.md) descreve o ZIP candidato e a instalação sem
 Rust/Cargo. `bootstrap.sh --dependencies-only` exige e conserva `bin/ps2-reloaded`;
 a CLI pronta prepara as duas fontes EE por um comando interno, sem chamar Cargo.
-O bootstrap completo compila a CLI antes desse preparo. C27
-confere o SDL2 fixado e aplica `VERBATIM` ao comando de cópia de headers em
-`.work/sdl2-source`; o checkout fica intacto. `.work/sdl2-native` é um cache
+O bootstrap completo compila a CLI antes desse preparo. A receita
+`SDL2-native.toml` confere os preimages e aplica `VERBATIM` à cópia de headers
+e às duas gerações Wayland em `.work/sdl2-source`. Isso conserva espaços,
+Unicode e apóstrofos nos argumentos. Somente os dois arquivos CMake adaptados
+são copiados; o checkout fica intacto. `.work/sdl2-native` é um cache
 separado, preservando o antigo `.work/sdl2`. O preflight recusa links nos
 principais destinos graváveis; a auditoria de fontes tem limite de 120 s.
 
