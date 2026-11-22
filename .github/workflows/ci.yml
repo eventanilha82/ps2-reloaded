@@ -133,3 +133,16 @@ jobs:
         run: python3 scripts/gs_iso_smoke.py --source-archive .work/ci-vulkan/pcsx2-source.tar.gz --cli target/release/ps2-reloaded --component-checks --virtual-window
       - name: Extracted native framework candidate
         run: python3 scripts/package_smoke.py --work .work/ci-framework-package
+      - name: Preserve native package failure diagnostics
+        if: failure()
+        run: |
+          python3 - <<'PYPACK'
+          from pathlib import Path
+          root = Path('.work/ci-framework-package')
+          for path in sorted(root.glob('*')):
+              if path.is_file() and path.suffix in ('.stdout', '.stderr', '.json'):
+                  print('NATIVE_PACKAGE_DIAGNOSTIC ' + path.name, flush=True)
+                  with path.open('rb') as source:
+                      source.seek(max(0, path.stat().st_size - 65536))
+                      print(source.read(65536).decode('utf-8', errors='replace'), flush=True)
+          PYPACK
