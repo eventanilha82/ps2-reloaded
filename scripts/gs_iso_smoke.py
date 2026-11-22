@@ -41,6 +41,9 @@ def bounded(command, directory, env, name, timeout, **kwargs):
     except BaseException:
         for stream in ('stdout', 'stderr'):
             log_tail(directory / (name + '.' + stream), name + ' ' + stream)
+        if name == 'native-ISO-build':
+            for log in sorted((directory / 'state/builds').glob('native-*/build.log')):
+                log_tail(log, 'native ISO build log')
         raise
 
 
@@ -65,6 +68,7 @@ def sync_project(project, work):
     (project / 'tests').mkdir(exist_ok=True)
     shutil.copy2(ROOT / 'tests/spu2_routing_inputs.hpp', project / 'tests/spu2_routing_inputs.hpp')
     shutil.copy2(ROOT / 'tests/state_requests.cpp', project / 'tests/state_requests.cpp')
+    shutil.copy2(ROOT / 'tests/memory_card.cpp', project / 'tests/memory_card.cpp')
     for name in ('Cargo.toml', 'Cargo.lock', 'third_party/pins.toml'):
         (project / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, project / name)
