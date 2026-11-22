@@ -337,7 +337,7 @@ def main():
             raise RuntimeError('Component checks require native Vulkan on Linux')
         binary = origins[0].parent / 'build/adapter/ps2_reloaded_gs_vulkan_checks'
         bounded([sys.executable, str(ROOT / 'tests/shaderc_probe.py'), str(origins[0].parent / 'build/libshaderc_shared.so.1')], invocation, env, 'shaderc-CAPI', 30)
-        component_report = bounded([str(binary), component['resource_directory']], invocation, env, 'original-GS-component', 120)
+        component_report = bounded([str(binary), component['resource_directory']], invocation, env, 'original-GS-component', 120, cwd=invocation)
         if 'failures=0 backend=GSDeviceVK original_GS=1 guest_CPU=none' not in component_report:
             raise RuntimeError('Missing native GS component completion')
         print(component_report, end='')
