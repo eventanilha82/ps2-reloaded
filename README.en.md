@@ -32,7 +32,7 @@ PCSX2 Dev Team, GitHubProUser67 and contributors**, under GPL-3.0-or-later.
 | Contribution | Responsibility |
 |---|---|
 | Rust CLI + SDK | Identity, build preparation, supervision, integrity and persistent paths |
-| Incremental build | Exposes VU capture/compilation and runtime refresh with receipts/failure recovery |
+| Incremental build | VU capture/compilation and runtime refresh for ordinary profiles, with receipts/failure recovery |
 | Rendering | General AA1, PCRTC composition, sampler precision, surface recovery and VSync |
 | Audio/cadence | Mixer arithmetic, PCM transport and separate GS/UI with explicit lifecycle |
 | Input/cards | Gamepad priority, scripted composition and complete card commits with retry |
@@ -63,6 +63,9 @@ macOS/Metal and Linux/Vulkan with independently verified provenance. The own-ISO
 flow passed on Mac and Linux x86_64 software-Vulkan CI, including normal/warm
 virtual X11 windows. Linux games, physical GPU and audio/performance still need
 acceptance. [Scope](docs/evidence/native-iso-build.json).
+On Windows x86_64, the D3D12 candidate also uses `--dependency-archives`;
+the public own-ISO proof has a separate gate from the already executed core.
+[Windows contract](docs/en/development.md#windows-aot-host-proof).
 `--spu2 pcsx2` links the original PCSX2 DSP; the previous
 mixer remains the default. GS/wgpu remains experimental. Default adoption, focused 2×
 performance/audio, full fidelity and other platforms remain open.

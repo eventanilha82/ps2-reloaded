@@ -64,7 +64,8 @@ impl Backend {
     pub(crate) fn require_direct_builder(self, os: &str, arch: &str) -> Result<()> {
         ensure!(
             (os == "linux" && matches!(arch, "aarch64" | "x86_64") && self == Self::Vulkan)
-                || (os == "macos" && arch == "aarch64" && self == Self::Metal),
+                || (os == "macos" && arch == "aarch64" && self == Self::Metal)
+                || (os == "windows" && arch == "x86_64" && self == Self::Direct3d12),
             "Direct ISO GS/{} build is not implemented for {arch}-{os}; no fallback selected",
             self.name()
         );
@@ -127,7 +128,7 @@ mod tests {
         assert!(
             Backend::Direct3d12
                 .require_direct_builder("windows", "x86_64")
-                .is_err()
+                .is_ok()
         );
         assert!(Backend::native_for("android").is_err());
         assert!(Backend::Metal.require_builder("linux", "aarch64").is_err());

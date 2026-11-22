@@ -1,5 +1,5 @@
-//! Developer-only own-ISO proof through the complete original Windows host.
-//! Uses the production builder core and process Job; publishes no game receipt.
+//! Own-ISO qualification of the public Windows CLI and registered native runner.
+//! Uses the same production builder/Job; snapshots use original runner arguments.
 use anyhow::{Result, ensure};
 use runtime_bridge::{ContextPaths, Receipt, gs_runner, spu2};
 use std::{
@@ -35,9 +35,8 @@ fn execute(
             .starts_with(ctx.project.canonicalize()?),
         "Own proof output must stay in the project"
     );
-    runtime_bridge::verify(receipt)?;
+    runtime_bridge::gs_runtime::verify_game(ctx, &receipt.game_id)?;
     let log = directory.join(format!("{label}.log"));
-    let origin: serde_json::Value = serde_json::from_slice(&fs::read(&built.origin)?)?;
     let mut cmd = Command::new(&built.runner);
     cmd.current_dir(directory)
         .arg(&receipt.elf)
@@ -56,9 +55,11 @@ fn execute(
         .env("SDL_VIDEODRIVER", "windows")
         .env(
             "PS2_GS_RESOURCES",
-            origin["resource_directory"]
-                .as_str()
-                .ok_or_else(|| anyhow::anyhow!("Missing GS resources"))?,
+            built
+                .runner
+                .parent()
+                .ok_or_else(|| anyhow::anyhow!("Missing registered runner"))?
+                .join("resources"),
         );
     if let Some((frame, path)) = save {
         cmd.arg("--save-state")
@@ -85,6 +86,18 @@ fn execute(
         log.display()
     );
     let text = fs::read_to_string(&log)?;
+    check_execution(&text, built, &log, frames, scale, window)?;
+    runtime_bridge::gs_runtime::verify_game(ctx, &receipt.game_id)?;
+    Ok(log)
+}
+fn check_execution(
+    text: &str,
+    built: &gs_runner::Build,
+    log: &Path,
+    frames: u32,
+    scale: u32,
+    window: bool,
+) -> Result<()> {
     let expected_scale =
         format!("[gpu] internal scale: requested={scale} effective={scale} backend=GS/direct3d12");
     let expected_audio = format!("[spu2] backend={}", built.spu2.name());
@@ -135,9 +148,405 @@ fn execute(
             "Native Win32 window/dummy audio was not confirmed"
         );
     }
-    runtime_bridge::verify(receipt)?;
-    Ok(log)
+    Ok(())
 }
+fn cli_command(ctx: &ContextPaths, cli: &Path) -> Command {
+    let mut command = Command::new(cli);
+    command
+        .arg("--project")
+        .arg(&ctx.project)
+        .arg("--state-dir")
+        .arg(&ctx.state)
+        .env("PS2_GS_ADAPTER", "warp")
+        .env("PS2_VU_JIT", "0")
+        .env("SDL_AUDIODRIVER", "dummy")
+        .env("SDL_VIDEODRIVER", "windows");
+    command
+}
+fn call_cli(
+    mut command: Command,
+    log: &Path,
+    success: bool,
+    seconds: u64,
+    cancel: &AtomicBool,
+) -> Result<String> {
+    let status = runtime_bridge::run_logged(
+        &mut command,
+        log,
+        Some(Duration::from_secs(seconds)),
+        cancel,
+    )?;
+    ensure!(
+        status.success() == success,
+        "Unexpected CLI status {status}: {}",
+        log.display()
+    );
+    Ok(fs::read_to_string(log)?)
+}
+fn build_command(
+    ctx: &ContextPaths,
+    cli: &Path,
+    archive: &Path,
+    dependencies: &Path,
+    iso: &Path,
+    audio: spu2::Backend,
+) -> Command {
+    let mut command = cli_command(ctx, cli);
+    command
+        .arg("build-gs")
+        .arg("auto")
+        .arg(archive)
+        .arg("--iso")
+        .arg(iso)
+        .args(["--frames", "2", "--rounds", "3", "--spu2", audio.name()])
+        .arg("--dependency-archives")
+        .arg(dependencies);
+    command
+}
+#[allow(clippy::too_many_arguments)]
+fn public_build(
+    ctx: &ContextPaths,
+    cli: &Path,
+    archive: &Path,
+    dependencies: &Path,
+    iso: &Path,
+    audio: spu2::Backend,
+    directory: &Path,
+    label: &str,
+    cancel: &AtomicBool,
+) -> Result<(gs_runner::Build, Receipt)> {
+    let output = call_cli(
+        build_command(ctx, cli, archive, dependencies, iso, audio),
+        &directory.join(format!("cli-build-{label}.log")),
+        true,
+        1200,
+        cancel,
+    )?;
+    // Own controlled CLI invocation: progress is on stderr before its one final JSON document.
+    let start = if output.starts_with('{') {
+        0
+    } else {
+        output
+            .find("\n{")
+            .map(|n| n + 1)
+            .ok_or_else(|| anyhow::anyhow!("Missing public build JSON"))?
+    };
+    let selected: runtime_bridge::gs_runtime::NativeBuild = serde_json::from_str(&output[start..])?;
+    let verified = runtime_bridge::gs_runtime::verify_game(ctx, &selected.build.game_id)?;
+    ensure!(
+        serde_json::to_value(&selected)? == serde_json::to_value(&verified)?,
+        "CLI output differs from the registered artifact"
+    );
+    ensure!(
+        selected.backend == runtime_bridge::gs_backend::Backend::Direct3d12
+            && selected.spu2 == Some(audio),
+        "Public Windows backend or mixer differs"
+    );
+    fs::write(
+        directory.join(format!("selected-{label}.json")),
+        serde_json::to_vec_pretty(&selected)?,
+    )?;
+    let receipt = selected.build;
+    let artifact = receipt
+        .runner
+        .parent()
+        .ok_or_else(|| anyhow::anyhow!("Missing registered artifact directory"))?
+        .to_path_buf();
+    // Descriptor of the real registered result, not another builder or receipt.
+    let built = gs_runner::Build {
+        backend: selected.backend,
+        spu2: audio,
+        format: 1,
+        game_id: receipt.game_id.clone(),
+        directory: artifact.clone(),
+        runner: receipt.runner.clone(),
+        origin: artifact.join("origin.json"),
+        log: receipt.build_log.clone(),
+        experimental: true,
+    };
+    Ok((built, receipt))
+}
+fn native_stage_root(ctx: &ContextPaths) -> PathBuf {
+    rea_launcher::paths::simplify_extended_length(&ctx.project).join(".work/win-aot")
+}
+fn native_stages(ctx: &ContextPaths) -> Result<std::collections::BTreeSet<PathBuf>> {
+    let root = native_stage_root(ctx);
+    if !root.try_exists()? {
+        return Ok(Default::default());
+    }
+    Ok(fs::read_dir(root)?
+        .map(|entry| entry.map(|entry| entry.path()))
+        .collect::<std::io::Result<_>>()?)
+}
+fn native_logs(ctx: &ContextPaths) -> Result<std::collections::BTreeSet<PathBuf>> {
+    let root = ctx.state.join("logs");
+    if !root.try_exists()? {
+        return Ok(Default::default());
+    }
+    let mut files = std::collections::BTreeSet::new();
+    for entry in fs::read_dir(root)? {
+        let entry = entry?;
+        if entry.file_type()?.is_file() && entry.path().extension().is_some_and(|e| e == "log") {
+            files.insert(entry.path());
+        }
+    }
+    Ok(files)
+}
+#[allow(clippy::too_many_arguments)]
+fn public_run(
+    ctx: &ContextPaths,
+    cli: &Path,
+    built: &gs_runner::Build,
+    receipt: &Receipt,
+    directory: &Path,
+    label: &str,
+    scale: Option<u32>,
+    dump: Option<&Path>,
+    window: bool,
+    warm: bool,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    let before = native_logs(ctx)?;
+    let mut command = cli_command(ctx, cli);
+    command
+        .arg("run")
+        .arg(&receipt.game_id)
+        .args(["--native-gs", "--frames", "8", "--timeout", "30"])
+        // The public launcher must override inherited backend/resource settings.
+        .env("PS2_SCALE", "8")
+        .env(
+            "PS2_GS_RESOURCES",
+            directory.join("must-not-be-used-resources"),
+        );
+    if !window {
+        command.arg("--headless");
+    }
+    if let Some(value) = scale {
+        command.arg("--scale").arg(value.to_string());
+    }
+    if let Some(path) = dump {
+        command.env("PS2_DUMP", path);
+    } else {
+        command.env_remove("PS2_DUMP");
+    }
+    if warm {
+        command.env("PS2_GS_WARM_PIPELINES", "1");
+    } else {
+        command.env_remove("PS2_GS_WARM_PIPELINES");
+    }
+    call_cli(
+        command,
+        &directory.join(format!("cli-{label}.log")),
+        true,
+        45,
+        cancel,
+    )?;
+    let after = native_logs(ctx)?;
+    let added: Vec<_> = after.difference(&before).collect();
+    ensure!(
+        added.len() == 1,
+        "Expected one actual native log from public run"
+    );
+    let log = directory.join(format!("{label}.log"));
+    fs::copy(added[0], &log)?;
+    check_execution(
+        &fs::read_to_string(&log)?,
+        built,
+        &log,
+        8,
+        scale.unwrap_or(1),
+        window,
+    )?;
+    runtime_bridge::gs_runtime::verify_game(ctx, &receipt.game_id)?;
+    Ok(())
+}
+fn public_verify(
+    ctx: &ContextPaths,
+    cli: &Path,
+    receipt: &Receipt,
+    log: &Path,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    let mut command = cli_command(ctx, cli);
+    command
+        .arg("verify")
+        .arg(&receipt.game_id)
+        .arg("--native-gs");
+    let text = call_cli(command, log, true, 30, cancel)?;
+    ensure!(
+        text.contains("hashes and native architecture verified"),
+        "Missing actual public verification"
+    );
+    Ok(())
+}
+fn cache_files(
+    ctx: &ContextPaths,
+    built: &gs_runner::Build,
+    receipt: &Receipt,
+) -> Result<std::collections::BTreeMap<PathBuf, (String, u128)>> {
+    let stage = built
+        .log
+        .parent()
+        .ok_or_else(|| anyhow::anyhow!("Missing original native stage"))?;
+    let mut files = std::collections::BTreeMap::new();
+    for path in [
+        built.runner.clone(),
+        receipt.elf.clone(),
+        built.origin.clone(),
+        stage.join("b/ps2game.lib"),
+        ctx.state
+            .join("games")
+            .join(&receipt.game_id)
+            .join("build-gs.json"),
+    ] {
+        let modified = fs::metadata(&path)?
+            .modified()?
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos();
+        files.insert(path.clone(), (runtime_bridge::sha256(&path)?, modified));
+    }
+    Ok(files)
+}
+fn corruption_checks(
+    ctx: &ContextPaths,
+    cli: &Path,
+    built: &gs_runner::Build,
+    receipt: &Receipt,
+    directory: &Path,
+    cancel: &AtomicBool,
+) -> Result<Vec<&'static str>> {
+    let origin: serde_json::Value = serde_json::from_slice(&fs::read(&built.origin)?)?;
+    let resources = origin["direct3d12_resource_files"]
+        .as_object()
+        .ok_or_else(|| anyhow::anyhow!("Missing D3D resources"))?;
+    let shader = resources
+        .keys()
+        .find(|name| name.ends_with(".hlsl"))
+        .ok_or_else(|| anyhow::anyhow!("Missing own HLSL control"))?;
+    let mut cases = Vec::new();
+    for (label, path, reason) in [
+        (
+            "runner",
+            built.runner.clone(),
+            "Runner SHA-256 differs from the build receipt",
+        ),
+        (
+            "origin",
+            built.origin.clone(),
+            "Native GS origin hash changed",
+        ),
+        (
+            "HLSL",
+            built.directory.join("resources").join(shader),
+            "Native GS resource changed:",
+        ),
+    ] {
+        let original = fs::read(&path)?;
+        ensure!(!original.is_empty(), "Empty corruption control file");
+        let metadata = fs::metadata(&path)?;
+        let permissions = metadata.permissions();
+        let modified = metadata.modified()?;
+        #[cfg(windows)]
+        if permissions.readonly() {
+            let mut writable = permissions.clone();
+            writable.set_readonly(false);
+            fs::set_permissions(&path, writable)?;
+        }
+        let tested = (|| -> Result<()> {
+            let mut changed = original.clone();
+            changed[0] ^= 1;
+            fs::write(&path, changed)?;
+            let before = native_logs(ctx)?;
+            let mut command = cli_command(ctx, cli);
+            command.arg("run").arg(&receipt.game_id).args([
+                "--native-gs",
+                "--headless",
+                "--frames",
+                "8",
+                "--timeout",
+                "30",
+            ]);
+            let output = call_cli(
+                command,
+                &directory.join(format!("refuse-{label}.log")),
+                false,
+                30,
+                cancel,
+            )?;
+            ensure!(
+                output.contains(reason),
+                "Corruption control refused for another reason: {label}"
+            );
+            ensure!(
+                before == native_logs(ctx)?,
+                "Corrupt artifact reached native execution"
+            );
+            Ok(())
+        })();
+        fs::write(&path, &original)?;
+        fs::File::options()
+            .write(true)
+            .open(&path)?
+            .set_times(fs::FileTimes::new().set_modified(modified))?;
+        fs::set_permissions(&path, permissions)?;
+        tested?;
+        runtime_bridge::gs_runtime::verify_game(ctx, &receipt.game_id)?;
+        cases.push(label);
+    }
+    Ok(cases)
+}
+#[allow(clippy::too_many_arguments)]
+fn interrupted_build(
+    ctx: &ContextPaths,
+    cli: &Path,
+    archive: &Path,
+    dependencies: &Path,
+    receipt: &Receipt,
+    audio: spu2::Backend,
+    directory: &Path,
+    parent_cancel: &AtomicBool,
+) -> Result<PathBuf> {
+    let root = native_stage_root(ctx);
+    let known = native_stages(ctx)?;
+    let stopped = AtomicBool::new(false);
+    let log = directory.join("cli-interrupted-build.log");
+    std::thread::scope(|scope| -> Result<PathBuf> {
+        let observer = scope.spawn(|| -> Result<PathBuf> {
+            let until = std::time::Instant::now() + Duration::from_secs(45);
+            while std::time::Instant::now() < until {
+                if parent_cancel.load(Ordering::Relaxed) {
+                    stopped.store(true, Ordering::Relaxed);
+                    anyhow::bail!("Own proof interrupted");
+                }
+                for entry in fs::read_dir(&root)? {
+                    let path = entry?.path();
+                    if !known.contains(&path) && path.join("native-host.cmake").is_file() {
+                        stopped.store(true, Ordering::Relaxed);
+                        return Ok(path);
+                    }
+                }
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            stopped.store(true, Ordering::Relaxed);
+            anyhow::bail!("Own cancellation did not observe actual native preparation")
+        });
+        let mut command = build_command(ctx, cli, archive, dependencies, &receipt.source, audio);
+        let outcome =
+            runtime_bridge::run_logged(&mut command, &log, Some(Duration::from_secs(60)), &stopped);
+        let stage = observer
+            .join()
+            .map_err(|_| anyhow::anyhow!("Own native-preparation observer panicked"))??;
+        let error = outcome
+            .err()
+            .ok_or_else(|| anyhow::anyhow!("Interrupted build was accepted"))?;
+        ensure!(
+            format!("{error:#}").contains("interrupted or time limit"),
+            "Unexpected interrupted build outcome: {error:#}"
+        );
+        Ok(stage)
+    })
+}
+
 // The same selected runtime and own generated game; no second SIO2/storage layer.
 fn memory_cards(
     ctx: &ContextPaths,
@@ -194,7 +603,8 @@ fn memory_cards(
             .env("PS2_GS", "off")
             .env("PS2_SCALE", "1")
             .env("PS2_GS_ADAPTER", "warp")
-            .env("SDL_AUDIODRIVER", "dummy");
+            .env("SDL_AUDIODRIVER", "dummy")
+            .env("PS2_GS_RESOURCES", built.directory.join("resources"));
         ensure!(
             runtime_bridge::run_logged(&mut command, &log, Some(Duration::from_secs(30)), cancel)?
                 .success(),
@@ -215,8 +625,8 @@ fn memory_cards(
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     ensure!(
-        (6..=7).contains(&args.len()),
-        "usage: windows_iso_proof PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES OWN_ISO NO_VU_ISO STATE_DIRECTORY [SPU2]"
+        (7..=8).contains(&args.len()),
+        "usage: windows_iso_proof PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES OWN_ISO NO_VU_ISO STATE_DIRECTORY CLI [SPU2]"
     );
     ensure!(
         cfg!(all(windows, target_arch = "x86_64")),
@@ -227,43 +637,83 @@ fn main() -> Result<()> {
     ctrlc::set_handler(move || stop.store(true, Ordering::Relaxed))?;
     let ctx = ContextPaths::new(Path::new(&args[0]), Some(Path::new(&args[5])))?;
     let audio = spu2::Backend::parse(
-        args.get(6)
+        args.get(7)
             .map_or("web-recomp", |s| s.to_str().unwrap_or("invalid")),
     )?;
-    let options = gs_runner::IsoBuildOptions {
-        iso: Path::new(&args[3]),
-        frames: Some(2),
-        rounds: 3,
-        spu2: audio,
-    };
-    let (built, receipt) = gs_runner::build_windows_iso_unregistered(
-        &ctx,
-        Path::new(&args[1]),
-        Path::new(&args[2]),
-        "auto",
-        &options,
-        &cancel,
-    )?;
+    let cli = Path::new(&args[6]);
     let directory = PathBuf::from(&args[5]);
     fs::create_dir_all(&directory)?;
-    let ram = directory.join("own.ram");
-    execute(
+    let archive = Path::new(&args[1]);
+    let dependencies = Path::new(&args[2]);
+    let before_stages = native_stages(&ctx)?;
+    let mut missing = cli_command(&ctx, cli);
+    missing
+        .arg("build-gs")
+        .arg("auto")
+        .arg(archive)
+        .arg("--iso")
+        .arg(&args[3]);
+    let text = call_cli(
+        missing,
+        &directory.join("missing-dependencies.log"),
+        false,
+        30,
+        &cancel,
+    )?;
+    ensure!(
+        text.contains("require --dependency-archives"),
+        "Missing Windows dependency option was not refused"
+    );
+    let after_stages = native_stages(&ctx)?;
+    ensure!(
+        before_stages == after_stages,
+        "Missing dependency option reached native staging"
+    );
+    let (built, receipt) = public_build(
         &ctx,
+        cli,
+        archive,
+        dependencies,
+        Path::new(&args[3]),
+        audio,
+        &directory,
+        "own",
+        &cancel,
+    )?;
+    let frozen = cache_files(&ctx, &built, &receipt)?;
+    public_verify(
+        &ctx,
+        cli,
+        &receipt,
+        &directory.join("cli-verify-before.log"),
+        &cancel,
+    )?;
+    let ram = directory.join("own.ram");
+    public_run(
+        &ctx,
+        cli,
         &built,
         &receipt,
         &directory,
         "run-1x",
-        8,
-        1,
-        None,
-        None,
+        Some(1),
         Some(&ram),
         false,
         false,
         &cancel,
     )?;
-    execute(
-        &ctx, &built, &receipt, &directory, "run-2x", 8, 2, None, None, None, false, false, &cancel,
+    public_run(
+        &ctx,
+        cli,
+        &built,
+        &receipt,
+        &directory,
+        "run-2x",
+        Some(2),
+        None,
+        false,
+        false,
+        &cancel,
     )?;
     let mut states = std::collections::BTreeMap::new();
     for (label, end, at, load) in [
@@ -299,56 +749,93 @@ fn main() -> Result<()> {
         "Whole Windows resumed machine state differs from continuous execution"
     );
     for warm in [false, true] {
-        execute(
+        public_run(
             &ctx,
+            cli,
             &built,
             &receipt,
             &directory,
             if warm { "window-warm" } else { "window" },
-            8,
-            1,
-            None,
-            None,
+            Some(1),
             None,
             true,
             warm,
             &cancel,
         )?;
     }
-    runtime_bridge::verify(&receipt)?;
     let card_checks = memory_cards(&ctx, &built, &directory, &cancel)?;
-    runtime_bridge::verify(&receipt)?;
-    let control_options = gs_runner::IsoBuildOptions {
-        iso: Path::new(&args[4]),
-        ..options
-    };
-    let (control, control_receipt) = gs_runner::build_windows_iso_unregistered(
+    let integrity_controls = corruption_checks(&ctx, cli, &built, &receipt, &directory, &cancel)?;
+    let interrupted_stage = interrupted_build(
         &ctx,
-        Path::new(&args[1]),
-        Path::new(&args[2]),
-        "auto",
-        &control_options,
+        cli,
+        archive,
+        dependencies,
+        &receipt,
+        audio,
+        &directory,
+        &cancel,
+    )?;
+    ensure!(
+        cache_files(&ctx, &built, &receipt)? == frozen,
+        "Cancelled build or controls changed the selected artifact/cache"
+    );
+    public_run(
+        &ctx,
+        cli,
+        &built,
+        &receipt,
+        &directory,
+        "cached-default",
+        None,
+        None,
+        false,
+        false,
+        &cancel,
+    )?;
+    public_verify(
+        &ctx,
+        cli,
+        &receipt,
+        &directory.join("cli-verify-after.log"),
+        &cancel,
+    )?;
+    ensure!(
+        cache_files(&ctx, &built, &receipt)? == frozen,
+        "Cached public launch or verify regenerated artifacts"
+    );
+    let (control, control_receipt) = public_build(
+        &ctx,
+        cli,
+        archive,
+        dependencies,
+        Path::new(&args[4]),
+        audio,
+        &directory,
+        "no-VU",
         &cancel,
     )?;
     let control_ram = directory.join("no-VU.ram");
-    execute(
+    public_run(
         &ctx,
+        cli,
         &control,
         &control_receipt,
         &directory,
         "no-VU",
-        8,
-        1,
-        None,
-        None,
+        Some(1),
         Some(&control_ram),
         false,
         false,
         &cancel,
     )?;
-    let result = serde_json::json!({"format":1,"passed":true,"built":built,"receipt":receipt,"control":control,"control_receipt":control_receipt,
+    let result = serde_json::json!({"format":2,"passed":true,"built":built,"receipt":receipt,"control":control,"control_receipt":control_receipt,
         "states":states,"whole_state_SHA256":digest,"memory_card_checks":card_checks,"RAM":ram,"control_RAM":control_ram,"native_Win32_modes":["normal","warm"],
         "snapshot_format":audio.snapshot_format(runtime_bridge::gs_backend::Backend::Direct3d12)?,
+        "public_direct_ISO_flow_qualified":true,"public_CLI":cli,"frozen_cache":frozen,
+        "integrity_controls":integrity_controls,"interrupted_native_preparation_observed":true,
+        "interrupted_stage":interrupted_stage,"missing_dependency_stages_before":before_stages,
+        "missing_dependency_stages_after":after_stages,
+        "cached_default_scale":1,"snapshot_interface":"Original arguments of registered runner; resources from registered artifact",
         "full_public_Windows_CLI_qualified":false,"physical_AV_GPU_input_FPS_or_game_acceptance":false,"goal_complete":false});
     fs::write(
         directory.join("native-result.json"),

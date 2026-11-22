@@ -713,7 +713,7 @@ seus gates.
 ### Prova do host AOT Windows
 
 ```sh
-windows_iso_proof.exe PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES OWN_ISO NO_VU_ISO STATE_DIRECTORY [SPU2]
+windows_iso_proof.exe PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES OWN_ISO NO_VU_ISO STATE_DIRECTORY CLI [SPU2]
 ```
 
 Exemplo de desenvolvimento para ISOs próprias, usado pela CI. O mesmo núcleo
@@ -722,8 +722,11 @@ programas VU; o compilador e o runtime continuam sendo os existentes. Git Bash
 é localizado na instalação do Git para Windows; CMake/Ninja/Python vêm do
 ambiente MSVC x64 conferido. A construção usa as bibliotecas GS e SDL estáticas
 verificadas. As fontes são cópias privadas, com composição de patches validada
-antes de escrever. Mac/Linux conservam seu staging; o registro público Windows
-continua fechado até a prova completa pelo fluxo CLI. O build Windows usa
+antes de escrever. Mac/Linux conservam seu staging. O modo público Windows
+usa `build-gs auto GS_ARCHIVE --iso ISO --dependency-archives ARCHIVES`, seguido
+de `verify/run GAME_ID --native-gs`; os archives são as dependências fixadas
+do GS e SDL. Sem a opção, o comando recusa antes de inspecionar a ISO ou criar
+staging. Importar um AOT legado continua restrito ao Mac. O build Windows usa
 `<stage SHA-256 completo>/b`, sem repetir o ID do jogo no caminho dos objetos.
 O orçamento CMake de 240 caracteres deixa espaço para o hash de nomes e
 mantém a montagem das bibliotecas dentro do limite das ferramentas nativas;
@@ -743,11 +746,16 @@ permanece no runtime. A prova compara o `argv[0]` observado pelo MIPS.
 A prova exige os dois mixers, geração EE/VU observada, leitura FIFO literal,
 controle sem MSCAL, execução 1×/2× sem fallback VU, estados inteiros contínuos/
 retomados e janela Win32 normal/com aquecimento usando áudio dummy. O exemplo
-usa o Job Object do supervisor e não publica um receipt selecionado. Isso
-qualifica somente o escopo efetivamente executado: comandos públicos de
-registro/run/verify, jogos comerciais, dispositivos físicos, FPS e pacote
-mantêm seus gates. As observações brutas de memória, estados e código emitido
-não são normalizadas.
+chama a CLI real, publica o receipt e executa o runner e os recursos registrados.
+Exige recusa de corrupção do executável/origem/HLSL, preservação do perfil após
+interromper o Job de um rebuild durante o preparo nativo, cache por SHA/mtime
+e escala padrão independente do ambiente herdado. Snapshots usam os argumentos
+originais do runner registrado. O núcleo anterior passou na CI; a candidata
+pública exige execução própria antes de ser homologada. Jogos comerciais,
+dispositivos físicos, FPS e pacote mantêm seus gates. `refresh-runtime` e
+`compile-vu` ainda usam receipts normais; para um perfil direto, reconstrua
+com `build-gs --iso`. [Evidência e limites](evidence/windows-aot-host.json).
+As observações brutas de memória, estados e código emitido não são normalizadas.
 
 Na prova própria Windows, `PS2_RELOADED_NATIVE_TRACE=1` ativa o trace do Bash no log privado de build. O fluxo normal não ativa esse diagnóstico; falhas conservam o status real do processo.
 

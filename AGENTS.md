@@ -1,7 +1,8 @@
 # PS2 Reloaded
 
 Leia `docs/research.md`, `docs/progress.md` e `docs/compatibility.md` antes de
-alterar a integração. O pedido original prioriza GoW II e macOS ARM64.
+alterar a integração. O alvo é uma plataforma genérica para ISOs de PS2;
+GoW I/II são os primeiros jogos de referência. Priorize GS/Metal no macOS ARM64.
 
 - Preserve a lógica original. Reutilize o SDK e os runtimes; não crie outro
   emulador, compilador MIPS ou renderer.

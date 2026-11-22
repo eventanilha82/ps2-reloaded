@@ -397,8 +397,8 @@ $cliReport = [ordered]@{
 }
 $head = (Invoke-ProbeStep -Name 'source-commit' -Executable (Get-Command git.exe).Source -Arguments @('rev-parse', 'HEAD')).Trim()
 $report = [ordered]@{
-    format = 10; passed = $true; HEAD = $head
-    scope = 'Native Windows x86_64 CLI and EE/VU generators on own inputs and original static SDL on dummy devices; original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; own ISO guest execution through the original AOT host; no commercial game or physical AV/FPS.'
+    format = 11; passed = $true; HEAD = $head
+    scope = 'Native Windows x86_64 CLI and EE/VU generators on own inputs and original static SDL on dummy devices; original GSDevice12 on explicit WARP with own GIF/snapshot/host-memory contracts; public ISO build/register/run/verify and cached execution through the original AOT host on owned inputs; no commercial game or physical AV/FPS.'
     image_OS = $env:ImageOS; image_version = $env:ImageVersion; PowerShell = $PSVersionTable.PSVersion.ToString()
     toolchain_profile = 'installed-VS2022-LLVM'; Visual_Studio = $visualStudio; SDK = $sdk; tools = $tools; device = $device
     source_SHA256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -407,7 +407,7 @@ $report = [ordered]@{
     EE_VU_generators = $recompilerReport; SDL_host_dependency = $sdlReport; Windows_AOT_host = $hostReport; CLI = $cliReport; GS_source = $gsSourceReport; build_process_tree = $processReport; GS_dependencies = $dependencyReport; GS_component = $gsComponentReport; Windows_CLI_executable_built = $true
     Windows_GS_component_builder_implemented = $true; Windows_AOT_host_core_implemented = $true
     own_guest_executable_built = $true; own_guest_CPU_started = $true
-    Windows_game_builder_implemented = $false; game_executable_built = $false
+    Windows_public_direct_ISO_builder_implemented = $true; game_executable_built = $false
     physical_GPU_AV_FPS_or_game_acceptance = $false; goal_complete = $false
 }
 $json = ConvertTo-Json -InputObject $report -Depth 12

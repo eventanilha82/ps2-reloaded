@@ -372,6 +372,15 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
+- [x] Executar o núcleo ISO→EE/VU AOT→GS/D3D12 no Windows x86_64 com
+  ISO própria, ambos os mixers, Win32/áudio dummy, estados integrais e nove
+  casos SIO2/card por mixer. WARP identificado; sem homologação de hardware
+  ou jogo comercial. [Escopo](evidence/windows-aot-host.json).
+- [ ] Qualificar o mesmo fluxo pelos comandos públicos Windows, incluindo
+  registro, recursos locais, controles de integridade, interrupção e cache.
+  Implementação e harness preparados; execução nativa da candidata pendente.
+
+
 - [x] Qualificar `build-gs --iso` com ISO própria no Mac e na CI Linux
   x86_64/Lavapipe: descoberta EE/VU, origem direta v2, publicação, execução,
   efeito VU37/controle0, FIFO e retomada integral. Linux acrescenta 172 checks

@@ -705,7 +705,7 @@ physical AV/controller keep their own gates.
 ### Windows AOT host proof
 
 ```sh
-windows_iso_proof.exe PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES OWN_ISO NO_VU_ISO STATE_DIRECTORY [SPU2]
+windows_iso_proof.exe PROJECT GS_ARCHIVE DEPENDENCY_ARCHIVES OWN_ISO NO_VU_ISO STATE_DIRECTORY CLI [SPU2]
 ```
 
 Developer example for owned ISOs, used by CI. The same `gs_direct` core retains
@@ -714,8 +714,11 @@ existing compiler and runtime remain responsible for execution. Git Bash is
 located in the installed Git for Windows tree; CMake/Ninja/Python come from the
 verified x64 MSVC environment. The build uses verified static GS and SDL
 libraries. Sources are private copies, with patch composition checked before
-writes. Mac/Linux retain their staging; public Windows registration stays
-closed until the complete CLI flow is proved. The Windows build uses
+writes. Mac/Linux retain their staging. Public Windows mode uses
+`build-gs auto GS_ARCHIVE --iso ISO --dependency-archives ARCHIVES`, followed
+by `verify/run GAME_ID --native-gs`; the archives are the pinned GS and SDL
+dependencies. Without the option, the command refuses before inspecting the
+ISO or creating staging. Legacy AOT import remains Mac-only. The Windows build uses
 `<full SHA-256 stage>/b`, without repeating the game ID in object paths.
 CMake's 240-character budget leaves room for hashed names and keeps library
 archiving within the native tools' limit; guest names, EE/VU sources and
@@ -735,9 +738,15 @@ the proof compares the `argv[0]` actually observed by MIPS.
 The proof requires both mixers, observed EE/VU generation, literal FIFO reads,
 a no-MSCAL control, 1×/2× execution without VU fallback, whole continuous/resumed
 states and normal/warmed native Win32 windows with dummy audio. The example
-uses the supervisor Job Object and publishes no selected receipt. Only actual
-execution qualifies its stated scope: public register/run/verify commands,
-commercial games, physical devices, FPS and packaging keep their own gates.
+calls the actual CLI, publishes the receipt and uses the registered runner and
+resources. It requires executable/origin/HLSL corruption refusal, retention of
+the selected profile after interrupting a rebuild Job during native preparation,
+SHA/mtime cache checks and a default scale independent of inherited settings.
+Snapshots use the registered runner's original arguments. The prior core passed
+CI; the public candidate requires its own execution before qualification.
+Commercial games, physical devices, FPS and packaging retain separate gates.
+`refresh-runtime` and `compile-vu` still use ordinary receipts; rebuild a direct
+profile with `build-gs --iso`. [Evidence and limits](../evidence/windows-aot-host.json).
 Raw memory, states and emitted code observations are not normalized.
 
 In the owned Windows proof, `PS2_RELOADED_NATIVE_TRACE=1` enables Bash tracing in the private build log. Normal builds do not enable this diagnostic; failures retain the actual process status.

@@ -41,6 +41,9 @@ enum Action {
         /// ISO for direct native discovery/build; does not need an ordinary build.
         #[arg(long)]
         iso: Option<PathBuf>,
+        /// Verified source archives for the Windows x86_64 native build dependencies.
+        #[arg(long, requires = "iso")]
+        dependency_archives: Option<PathBuf>,
         /// Discovery frame limit per round in direct ISO mode.
         #[arg(long, requires = "iso")]
         frames: Option<u32>,
@@ -122,6 +125,7 @@ fn execute(cli: Cli) -> Result<()> {
             source_archive,
             spu2,
             iso,
+            dependency_archives,
             frames,
             rounds,
         } => {
@@ -133,6 +137,7 @@ fn execute(cli: Cli) -> Result<()> {
                     &game,
                     &runtime_bridge::gs_runner::IsoBuildOptions {
                         iso: &iso,
+                        dependency_archives: dependency_archives.as_deref(),
                         frames,
                         rounds: rounds.unwrap_or(8),
                         spu2: audio,

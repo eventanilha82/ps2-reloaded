@@ -369,6 +369,15 @@ stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
 
+- [x] Run the ISO→EE/VU AOT→GS/D3D12 core on Windows x86_64 with an own ISO,
+  both mixers, Win32/dummy audio, whole states and nine SIO2/card cases per
+  mixer. Identified WARP; no physical hardware or commercial game acceptance.
+  [Scope](../evidence/windows-aot-host.json).
+- [ ] Qualify the same flow through public Windows commands, including
+  registration, local resources, integrity controls, interruption and cache.
+  Implementation and harness prepared; native candidate execution pending.
+
+
 - [x] Qualify `build-gs --iso` with an own ISO on Mac and Linux x86_64/
   Lavapipe CI: EE/VU discovery, direct origin v2, publication, execution,
   VU effect37/control0, FIFO and whole-state continuation. Linux adds 172 GS

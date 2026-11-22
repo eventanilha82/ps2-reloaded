@@ -29,18 +29,6 @@ pub fn build_iso_and_register(
     crate::gs_direct::build_and_register(ctx, archive, id, options, cancel)
 }
 
-#[doc(hidden)]
-pub fn build_windows_iso_unregistered(
-    ctx: &ContextPaths,
-    archive: &Path,
-    archives: &Path,
-    id: &str,
-    options: &IsoBuildOptions<'_>,
-    cancel: &AtomicBool,
-) -> Result<(Build, crate::Receipt)> {
-    crate::gs_direct::build_windows_unregistered(ctx, archive, archives, id, options, cancel)
-}
-
 #[derive(Debug, Serialize)]
 pub struct Build {
     pub backend: Backend,

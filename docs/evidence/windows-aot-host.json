@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "scope": "Native Windows x86_64 own-ISO execution through the existing EE/VU AOT and original GSDevice12 on explicit WARP; both SPU2 mixers. Public CLI integration is a separate candidate.",
+  "qualification": {
+    "source_commit": "bfaa79deeb390b610aad140cc2343a23c5cae233",
+    "Windows_CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44987198923",
+    "Windows_log_SHA256": "b739241ae64c38bd4ff1fc1d987d3d0fa21bb4e0f6319681b16f09d3dd772e24",
+    "Windows_report_SHA256": "7c4b97a120dda8c4c2c394870a46e5c857f02ca1f85232f04d8755f2787efeda",
+    "general_CI": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/44987198917",
+    "independent_review": true
+  },
+  "implementation": {
+    "original_GS_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "SDL_commit": "5d249570393f7a37e037abf22cd6012a4cc56a71",
+    "guest_boot": "Full native ELF loading path, filename passed to original guest boot canonicalization",
+    "staging": "Unique full SHA-256 stage/b; CMAKE_OBJECT_PATH_MAX=240",
+    "card_storage": "Exclusive temporary, CRT commit, Windows replacement through the standard library; previous file retained on replacement failure"
+  },
+  "validation": {
+    "SPU2_modes": [
+      "web-recomp",
+      "pcsx2"
+    ],
+    "native_executions_per_mixer": 10,
+    "generic_profiles_per_mixer": 2,
+    "boot": {
+      "argc": 1,
+      "argv0": "cdrom0:\\SMOK_000.00;1",
+      "done": 1112493908
+    },
+    "literal_FIFO_pixels": [
+      2153067281,
+      2153067281,
+      2153067281,
+      2153067281
+    ],
+    "VU_literal_effect": 37,
+    "no_MSCAL_control": 0,
+    "final_VU_interpreted_calls": 0,
+    "snapshot_formats": {
+      "web-recomp": 22,
+      "pcsx2": 23
+    },
+    "whole_fresh_process_continuation_equal": true,
+    "whole_terminal_resume_equal": true,
+    "native_Win32_modes": [
+      "normal",
+      "warm"
+    ],
+    "audio": "SDL dummy, 48000 Hz stereo",
+    "card_cases_per_mixer": [
+      "new",
+      "persist",
+      "reopen",
+      "retry",
+      "replace-failure",
+      "hardlink",
+      "shutdown",
+      "shutdown-failure",
+      "truncated"
+    ],
+    "whole_card_SHA256": {
+      "new": "92b33b4f1cfe639e8eccf8018a77d08cebff28633bc78d3748e369a8faf2e6f9",
+      "persist": "39f6ff955f4d9566b2e7e2429bfbb0fc572817721705e18a536111c609c4b65f",
+      "reopen": "39f6ff955f4d9566b2e7e2429bfbb0fc572817721705e18a536111c609c4b65f",
+      "retry": "39f6ff955f4d9566b2e7e2429bfbb0fc572817721705e18a536111c609c4b65f",
+      "replace-failure": "39f6ff955f4d9566b2e7e2429bfbb0fc572817721705e18a536111c609c4b65f",
+      "hardlink": "39f6ff955f4d9566b2e7e2429bfbb0fc572817721705e18a536111c609c4b65f",
+      "shutdown": "39f6ff955f4d9566b2e7e2429bfbb0fc572817721705e18a536111c609c4b65f",
+      "shutdown-failure": "586176cd430f04ed7ed8b823a4d628ee936622ce51500a3969f468374f3161d2",
+      "truncated": "bb626e5577021df95ea17eb6339e75904855b80087e40660931c4a89b302f74a"
+    },
+    "GS_literal_device_checks": 171,
+    "alignment_cases": 96,
+    "destination_alpha_cases": 24,
+    "all_six_previous_D3D12_state_hashes_preserved": true,
+    "Linux_generic_ISO_and_six_previous_states_preserved": true,
+    "shared_CLI_snapshots": 10,
+    "shared_synthetic_CLI_tests": 9,
+    "original_source_files_changed": 0
+  },
+  "public_direct_ISO_candidate": {
+    "implemented": true,
+    "qualified": false,
+    "commands": [
+      "build-gs auto GS_ARCHIVE --iso ISO --dependency-archives ARCHIVES",
+      "verify GAME_ID --native-gs",
+      "run GAME_ID --native-gs"
+    ],
+    "guards": [
+      "Windows x86_64 Direct3D12 only",
+      "Dependency archives required before ISO inspection/staging",
+      "Legacy AOT import remains closed on Windows"
+    ],
+    "CI_requires": [
+      "Both mixers through actual public CLI and registered resources",
+      "Integrity refusal, interrupted preparation and cached artifact SHA/mtime",
+      "Existing whole-state, FIFO/VU, cards and Win32 contracts retained"
+    ]
+  },
+  "limits": {
+    "retail_game_acceptance": false,
+    "physical_GPU_AV_input_or_FPS": false,
+    "clean_consumer_package": false,
+    "full_Windows_Rust_unit_suite": false,
+    "full_public_CLI_lifecycle": false,
+    "milestones_M5_M6_M7_complete": false,
+    "card_power_loss_recovery": false,
+    "prior_intermittent_OS32_cause_or_fix_proven": false
+  }
+}

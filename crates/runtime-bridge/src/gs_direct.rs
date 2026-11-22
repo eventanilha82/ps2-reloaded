@@ -17,6 +17,7 @@ use std::{
 
 pub struct IsoBuildOptions<'a> {
     pub iso: &'a Path,
+    pub dependency_archives: Option<&'a Path>,
     pub frames: Option<u32>,
     pub rounds: u32,
     pub spu2: spu2::Backend,
@@ -129,43 +130,18 @@ pub(crate) fn build_and_register(
 ) -> Result<gs_runtime::NativeBuild> {
     Backend::native_for(std::env::consts::OS)?
         .require_direct_builder(std::env::consts::OS, std::env::consts::ARCH)?;
-    build_with(ctx, archive, id, options, None, cancel, |built, receipt| {
-        gs_runtime::register_direct(ctx, &built, receipt, cancel)
-    })
-}
-
-pub(crate) fn build_windows_unregistered(
-    ctx: &ContextPaths,
-    archive: &Path,
-    archives: &Path,
-    id: &str,
-    options: &IsoBuildOptions<'_>,
-    cancel: &AtomicBool,
-) -> Result<(gs_runner::Build, Receipt)> {
-    ensure!(
-        cfg!(all(windows, target_arch = "x86_64")),
-        "Windows AOT host requires native Windows x86_64"
-    );
-    build_with(
-        ctx,
-        archive,
-        id,
-        options,
-        Some(archives),
-        cancel,
-        |built, receipt| Ok((built, receipt)),
-    )
-}
-
-fn build_with<T>(
-    ctx: &ContextPaths,
-    archive: &Path,
-    id: &str,
-    options: &IsoBuildOptions<'_>,
-    windows_archives: Option<&Path>,
-    cancel: &AtomicBool,
-    finish: impl FnOnce(gs_runner::Build, Receipt) -> Result<T>,
-) -> Result<T> {
+    if cfg!(windows) {
+        ensure!(
+            options.dependency_archives.is_some(),
+            "Windows direct ISO builds require --dependency-archives"
+        );
+    } else {
+        ensure!(
+            options.dependency_archives.is_none(),
+            "--dependency-archives applies only to native Windows x86_64 direct ISO builds"
+        );
+    }
+    let windows_archives = options.dependency_archives;
     let backend = Backend::native_for(std::env::consts::OS)?;
     let audio = options.spu2;
     let snapshot_format = audio.snapshot_format(backend)?;
@@ -508,7 +484,7 @@ fn build_with<T>(
         log,
         experimental: true,
     };
-    finish(built, receipt)
+    gs_runtime::register_direct(ctx, &built, receipt, cancel)
 }
 
 #[cfg(test)]

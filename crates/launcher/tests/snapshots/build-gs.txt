@@ -7,10 +7,19 @@ Arguments:
   <SOURCE_ARCHIVE>  
 
 Options:
-      --iso <ISO>              ISO for direct native discovery/build; does not need an ordinary build
-      --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
-      --frames <FRAMES>        Discovery frame limit per round in direct ISO mode
-      --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
-      --rounds <ROUNDS>        Maximum discovery rounds in direct ISO mode
-      --spu2 <SPU2>            SPU2 mixer (experimental); keeps the current backend by default [default: web-recomp] [possible values: web-recomp, pcsx2]
-  -h, --help                   Print help
+      --iso <ISO>
+          ISO for direct native discovery/build; does not need an ordinary build
+      --project <PROJECT>
+          [env: PS2RECOMP_PROJECT=] [default: .]
+      --dependency-archives <DEPENDENCY_ARCHIVES>
+          Verified source archives for the Windows x86_64 native build dependencies
+      --state-dir <STATE_DIR>
+          Private builds, logs and saves (default: <project>/.work/ps2recomp)
+      --frames <FRAMES>
+          Discovery frame limit per round in direct ISO mode
+      --rounds <ROUNDS>
+          Maximum discovery rounds in direct ISO mode
+      --spu2 <SPU2>
+          SPU2 mixer (experimental); keeps the current backend by default [default: web-recomp] [possible values: web-recomp, pcsx2]
+  -h, --help
+          Print help

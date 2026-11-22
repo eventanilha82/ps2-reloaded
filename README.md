@@ -32,7 +32,7 @@ Os resultados de DIV.S/SQRT.S/RSQRT.S EE reutilizam o modelo inteiro
 | Diferencial | Responsabilidade |
 |---|---|
 | CLI Rust + SDK | Identificação, preparação de builds, supervisão, integridade e caminhos persistentes |
-| Build incremental | Expõe captura/compilação VU e refresh do runtime com receipts e recuperação após falha |
+| Build incremental | Captura/compilação VU e refresh no perfil normal, com receipts e recuperação após falha |
 | Renderização | AA1 geral, composição PCRTC, precisão do sampler, recuperação de superfície e VSync |
 | Áudio/cadência | Aritmética do mixer, transporte PCM e separação GS/UI, com ciclo de vida explícito |
 | Input/cards | Prioridade do gamepad, composição de scripts e commit completo de cards com retry |
@@ -64,6 +64,9 @@ diretamente no macOS/Metal e Linux/Vulkan, com origem própria verificável.
 O fluxo com ISO própria passou no Mac e na CI Linux x86_64/Vulkan por software,
 incluindo janela X11 virtual normal/com aquecimento. Jogos Linux, GPU física e
 experiência de áudio/desempenho ainda exigem aceite. [Escopo](docs/evidence/native-iso-build.json).
+No Windows x86_64, a candidata D3D12 usa também `--dependency-archives`;
+a prova pública com ISO própria tem gate separado do núcleo já executado.
+[Contrato Windows](docs/development.md#prova-do-host-aot-windows).
 A opção `--spu2 pcsx2` liga o DSP original do PCSX2; o
 mixer anterior permanece como padrão. GS/wgpu continua experimental. Adoção como padrão,
 2× com foco/áudio, fidelidade completa e outras plataformas permanecem abertos.

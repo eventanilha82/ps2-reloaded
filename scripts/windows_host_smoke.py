@@ -36,7 +36,8 @@ def verify(directory, mode):
     inputs = json.loads((directory / 'inputs.json').read_text(encoding='utf-8'))
     state = directory / ("Estado d'Ação " + mode)
     proof = json.loads((state / 'native-result.json').read_text(encoding='utf-8'))
-    if proof['passed'] is not True or proof['full_public_Windows_CLI_qualified'] is not False:
+    if (proof['format'] != 2 or proof['passed'] is not True or
+        proof['public_direct_ISO_flow_qualified'] is not True or proof['full_public_Windows_CLI_qualified'] is not False):
         raise ValueError('Unexpected Windows host proof scope')
     if proof['physical_AV_GPU_input_FPS_or_game_acceptance'] is not False:
         raise ValueError('Synthetic host proof cannot qualify physical AV or games')
@@ -53,6 +54,47 @@ def verify(directory, mode):
     if receipt['runner'] != built['runner'] or sha(built['runner']) != receipt['executable_sha256']:
         raise ValueError('Final native executable differs from its receipt')
     stage = Path(built['log']).parent
+    for name, descriptor, selected_receipt in [('own', built, receipt), ('no-VU', proof['control'], proof['control_receipt'])]:
+        selected = json.loads((state / ('selected-' + name + '.json')).read_text(encoding='utf-8'))
+        registered = state / 'games' / selected_receipt['game_id'] / 'build-gs.json'
+        if (selected != json.loads(registered.read_text(encoding='utf-8')) or selected['build'] != selected_receipt or
+            selected['backend'] != 'direct3d12' or selected['spu2'] != mode):
+            raise ValueError('Public CLI result differs from the selected registered artifact: ' + name)
+        if Path(descriptor['runner']).parent.parent != state / 'native-gs' / 'artifacts':
+            raise ValueError('Own proof bypassed the registered executable: ' + name)
+        output = (state / ('cli-build-' + name + '.log')).read_text(encoding='utf-8')
+        start = 0 if output.startswith('{') else output.find('\n{') + 1
+        progress = 'Recompiling ' + selected_receipt['game_id'] + ' with native GS/direct3d12. Log: '
+        if (start < 0 or json.loads(output[start:]) != selected or
+            progress + descriptor['log'] not in output):
+            raise ValueError('Missing actual public build result: ' + name)
+    frozen = proof['frozen_cache']
+    expected_frozen = {str(Path(built['runner'])), str(Path(receipt['elf'])), str(Path(built['origin'])),
+                       str(stage / 'b' / 'ps2game.lib'), str(state / 'games' / receipt['game_id'] / 'build-gs.json')}
+    if set(frozen) != expected_frozen:
+        raise ValueError('Incomplete selected artifact/AOT cache preservation inventory')
+    for filename, (digest, modified_ns) in frozen.items():
+        if sha(filename) != digest or Path(filename).stat().st_mtime_ns != modified_ns:
+            raise ValueError('Cached artifact bytes or modification time changed: ' + filename)
+    if proof['integrity_controls'] != ['runner', 'origin', 'HLSL']:
+        raise ValueError('Incomplete actual public integrity controls')
+    for label, reason in [('runner', 'Runner SHA-256 differs from the build receipt'),
+                          ('origin', 'Native GS origin hash changed'), ('HLSL', 'Native GS resource changed:')]:
+        if reason not in (state / ('refuse-' + label + '.log')).read_text(encoding='utf-8'):
+            raise ValueError('Public integrity control refused for another reason: ' + label)
+    if ('require --dependency-archives' not in (state / 'missing-dependencies.log').read_text(encoding='utf-8') or
+        proof['missing_dependency_stages_before'] != proof['missing_dependency_stages_after']):
+        raise ValueError('Missing dependency option reached native staging')
+    interrupted_stage = Path(proof['interrupted_stage'])
+    if (proof['interrupted_native_preparation_observed'] is not True or interrupted_stage == stage or
+        not (interrupted_stage / 'native-host.cmake').is_file() or
+        interrupted_stage.parent != stage.parent or not (state / 'cli-interrupted-build.log').is_file()):
+        raise ValueError('Owned interrupted build did not reach its own actual native preparation')
+    for label in ('before', 'after'):
+        if 'hashes and native architecture verified' not in (state / ('cli-verify-' + label + '.log')).read_text(encoding='utf-8'):
+            raise ValueError('Public verification was not exercised: ' + label)
+    if proof['cached_default_scale'] != 1 or not Path(proof['public_CLI']).is_file():
+        raise ValueError('Missing actual public CLI/default-scale observation')
     game = stage / 'games' / receipt['game_id']
     if DISCOVERED_ENTRY not in {int(v, 16) for v in (game / 'entries.txt').read_text(encoding='utf-8').split()}:
         raise ValueError('Indirect function discovery was not exercised')
@@ -87,7 +129,7 @@ def verify(directory, mode):
             raise ValueError('Wrong actual Windows snapshot family')
     adapter_luids = set()
     execution_observations = {}
-    for label in ['run-1x', 'run-2x', 'continuous', 'split', 'resumed', 'terminal', 'terminal-resumed', 'window', 'window-warm', 'no-VU']:
+    for label in ['run-1x', 'run-2x', 'continuous', 'split', 'resumed', 'terminal', 'terminal-resumed', 'window', 'window-warm', 'cached-default', 'no-VU']:
         log = (state / (label + '.log')).read_text(encoding='utf-8')
         frames = 6 if label in ('split', 'terminal') else 8
         scale = 2 if label == 'run-2x' else 1
@@ -99,6 +141,11 @@ def verify(directory, mode):
             raise ValueError('Native Windows EE frame limit/stop differs: ' + label)
         if re.findall(r'^\[spu2\] backend=(.+)$', log, re.M) != [mode]:
             raise ValueError('Native Windows SPU2 differs: ' + label)
+        if label in ('run-1x', 'run-2x', 'window', 'window-warm', 'cached-default', 'no-VU'):
+            cli_log = (state / ('cli-' + label + '.log')).read_text(encoding='utf-8')
+            native_paths = re.findall(r'^Process exited\. Log: (.+)$', cli_log, re.M)
+            if len(native_paths) != 1 or Path(native_paths[0]).read_bytes() != (state / (label + '.log')).read_bytes():
+                raise ValueError('Public launch result differs from its actual native log: ' + label)
         execution_observations[label] = {'frames': frames, 'cycles': int(stops[0][1]),
                                          'reason': stops[0][2], 'requested_scale': scale, 'effective_scale': scale}
         matches = re.findall(r'\[GS/direct3d12-adapter\] flags=(\d+) adapter_luid=([0-9a-f:]+) device_luid=([0-9a-f:]+)', log)
@@ -136,7 +183,7 @@ def verify(directory, mode):
         if label == 'hardlink':
             if (card_dir / 'Original preserved.ps2').read_bytes() != bytes([0xA5]) * 8650752:
                 raise ValueError('Windows replacement changed original hardlink')
-    result = {'format': 1, 'passed': True, 'backend': 'direct3d12', 'host_arch': 'x86_64', 'SPU2': mode,
+    result = {'format': 2, 'passed': True, 'backend': 'direct3d12', 'host_arch': 'x86_64', 'SPU2': mode,
               'actual_ISO_to_original_EE_VU_AOT_to_GSDevice12': True,
               'boot': boot, 'generic_profiles_without_title_manifest': [receipt['game_id'], proof['control_receipt']['game_id']],
               'literal_FIFO_pixels': [COLOR] * 4, 'indirect_entry_discovered': DISCOVERED_ENTRY,
@@ -147,6 +194,11 @@ def verify(directory, mode):
               'native_execution_observations': execution_observations,
               'readonly_inputs_unchanged': True, 'memory_card_SIO2_cases': modes, 'whole_card_SHA256': card_hashes,
               'Windows_card_storage_qualified': True, 'physical_or_retail_game_save_load_qualified': False,
+              'public_direct_ISO_flow_qualified': True, 'public_CLI_SHA256': sha(proof['public_CLI']),
+              'public_registered_artifacts_verified': True, 'public_integrity_controls': proof['integrity_controls'],
+              'missing_dependencies_refused_before_staging': True,
+              'owned_interrupted_native_preparation_observed': True, 'selected_artifact_and_AOT_cache_files_unchanged': len(frozen),
+              'cached_default_scale': 1,
               'full_public_Windows_CLI_qualified': False,
               'physical_AV_input_GPU_FPS_or_game_acceptance': False, 'goal_complete': False}
     (state / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

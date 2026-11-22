@@ -53,6 +53,8 @@ class CliTests(unittest.TestCase):
         native_help = self.run_cli("build-gs", "--help")
         self.assertEqual(native_help.returncode, 0, native_help.stderr)
         self.assertIn("--iso", native_help.stdout)
+        self.assertIn("--dependency-archives", native_help.stdout)
+        self.assertEqual(self.run_cli("build-gs", "auto", "own.tar.gz", "--dependency-archives", "own").returncode, 2)
         self.assertEqual(self.run_cli("run", "gow2", "--native-gs=true").returncode, 2)
         for scale in ["0", "9", "-1", "2x"]:
             self.assertEqual(self.run_cli("run", "gow2", "--scale", scale).returncode, 2)
@@ -138,6 +140,16 @@ class CliTests(unittest.TestCase):
         result = self.run_cli("--state-dir", state, "build-gs", "missing-fixture", self.work / "missing.tar.gz")
         self.assertNotEqual(result.returncode, 0)
         self.assertTrue(any(reason in result.stderr for reason in ("No build", "no fallback selected")), result.stderr)
+        self.assertFalse((state / "saves").exists())
+        direct = ["--state-dir", state, "build-gs", "auto", self.work / "missing.tar.gz", "--iso", self.work / "missing.iso"]
+        if os.name == "nt":
+            result = self.run_cli(*direct)
+            self.assertIn("Windows direct ISO builds require --dependency-archives", result.stderr)
+        else:
+            result = self.run_cli(*direct, "--dependency-archives", self.work / "own-deps")
+            self.assertIn("applies only to native Windows", result.stderr)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((state / "builds").exists())
         self.assertFalse((state / "saves").exists())
 
     def test_malformed_iso_inputs_are_bounded_and_fail_with_a_reason(self):
