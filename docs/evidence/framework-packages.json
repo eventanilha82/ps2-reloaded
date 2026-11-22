@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "scope": "Native framework candidates and extracted CLI integrity on all three hosts. Linux additionally builds/runs an owned ISO through fresh package-owned EE/VU AOT and Vulkan. Mac additionally completes the declared GoW I ISO/native-GS/incremental/cache lifecycle from an extracted candidate on a prepared host. No complete game/campaign, physical-device, clean-machine or distribution-trust acceptance.",
+  "scope": "Native framework candidates and extracted CLI integrity on all three hosts. Linux additionally builds/runs an owned ISO through fresh package-owned EE/VU AOT and Vulkan. Mac additionally completes declared GoW I and GoW II ISO/native-GS/incremental/cache lifecycles from an extracted candidate on a prepared host. No complete game/campaign, physical-device, clean-machine or distribution-trust acceptance.",
   "contract": {
     "Mac_schema": 1,
     "Linux_Windows_schema": 2,
@@ -53,6 +53,14 @@
         "source_commit": "53b5251e8f6e24019e310bfe94d4df6d65b6166b",
         "archive_SHA256": "14bbaf011482b8da83376c6d025dd525cc2ce81f1c16a4dfe4c2f7483a941ef0",
         "CLI_SHA256": "97e057c51fa6633996c0455fec04abd8d392b9dd34b630408f965ce54685503f",
+        "prepared_host_only": true
+      },
+      "retail_native_consumer_gow2": {
+        "evidence": "macos-gow2-consumer.json",
+        "evidence_SHA256": "6d88e7bd78eb8651155db661d1ec331a0ddf67f4ef9970469fa6574789726a59",
+        "source_commit": "bd58778c8d36a8b5b93a5111fd1fe3ef4f71b65f",
+        "archive_SHA256": "58686b95f520e5936644924b9e6834c4f9e17fbea421b0210d092eb2f9bedbad",
+        "CLI_SHA256": "400014525ef88a0f5814c9dddf142c19022a2234d13b90a377b404c07508053d",
         "prepared_host_only": true
       }
     },

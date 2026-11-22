@@ -148,6 +148,14 @@ O macOS mantém uma cópia de execução por jogo, renovada e assinada a cada
 abertura; bibliotecas válidas são reutilizadas por identidade. Logs e origens
 continuam separados por sessão. [Contrato do staging](development.md#staging-de-execução-no-macos).
 
+
+O candidato macOS também foi consumido com GoW II numa instalação externa
+sem AOT prévio, com o checkout negado. O bootstrap preparou as três fontes
+numéricas fixadas; ISO→EE/VU AOT→GS/Metal, VU incremental, refresh, snapshots
+27 e cache 1×/2× preservam os resultados nos trechos comparáveis. A bancada
+usa ferramentas instaladas; instalação limpa, escuta/janela e FPS permanecem
+abertos. [Escopo GoW II](evidence/macos-gow2-consumer.json).
+
 ## Verificação após o bootstrap
 
 `--verify` exige a extração intacta. Depois do bootstrap, use:

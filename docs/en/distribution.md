@@ -150,6 +150,14 @@ macOS keeps one execution copy per game, renewed and signed on each launch;
 valid libraries are reused by identity. Logs/origins remain separate per
 session. [Staging contract](development.md#macos-launch-staging).
 
+
+The macOS candidate was also consumed with GoW II in an external installation
+without prior AOT and with checkout access denied. Bootstrap prepared all
+three pinned numerical sources; ISO→EE/VU AOT→GS/Metal, incremental VU, refresh,
+format 27 snapshots and cached 1×/2× launches preserve results in matched
+segments. The test uses installed tools; clean installation, listening/window
+and FPS remain open. [GoW II scope](../evidence/macos-gow2-consumer.json).
+
 ## Verification after bootstrap
 
 `--verify` requires an untouched extraction. After bootstrap, use:

@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "date": "2026-11-22",
+  "contribution": "C115",
+  "scope": "Actual clean-source Mac ARM64 package consumed from fresh external installation for GoWII. Cold ISO/EE-VU AOT/native GS, three pinned numerical inputs, exact finite continuations, incremental VU/refresh, own snapshots and cache. Prepared host, not clean-machine/trust or physical AV/FPS/campaign acceptance.",
+  "candidate": {
+    "source_commit": "bd58778c8d36a8b5b93a5111fd1fe3ef4f71b65f",
+    "source_worktree_dirty": false,
+    "platform": "macos-aarch64",
+    "archive": "dist/ps2-reloaded-macos-arm64-1795381478928659000.zip",
+    "archive_SHA256": "58686b95f520e5936644924b9e6834c4f9e17fbea421b0210d092eb2f9bedbad",
+    "archive_bytes": 32045000,
+    "CLI_SHA256": "400014525ef88a0f5814c9dddf142c19022a2234d13b90a377b404c07508053d",
+    "package_files": 712,
+    "rust_notice_packages": 54,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "source_and_three_Metal_shaders_bundled": true,
+    "system_only_CLI_imports_verified": true
+  },
+  "preparation": {
+    "public_dependencies_only_bootstrap": true,
+    "installed_CMake_Ninja_copies": {
+      "cmake": "cmake version 4.1.3",
+      "ninja": "1.13.0.git.kitware.jobserver-pipe-1"
+    },
+    "new_tool_install": false,
+    "fresh_consumer_SDL_recompilers_and_AOT": true,
+    "developer_SDL_runtime_recompiler_or_game_AOT_copied": false,
+    "Rust_build_in_consumer": false,
+    "checkout_read_negative_control_refused": true,
+    "consumer_checkout_read_write_denied": true,
+    "build_runtime_network_denied": true,
+    "source_preparation_network_enabled_only_for_pinned_public_dependencies": true,
+    "three_pinned_numeric_sources": {
+      "PS2Float.cpp": "2fa504d2ec7fbad7c3c7a40ea0e106f67e19321d46c2b6c54328327be53f5511",
+      "PS2Float.h": "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b68",
+      "BitUtils.h": "6b669c934089c13d7ceb8df54f12e12651dcfc5495ef0165a52215ce3d44192e"
+    },
+    "derived_numeric_source_SHA256": "a990082c5af4df3061ca9c8094eb01e3f5722a3619d1136903a12dfa75d72153",
+    "test_parent_supplies_snapshot_and_copied_card_only_after_cold_ISO_build": true
+  },
+  "game": {
+    "serial": "SCUS_974.81",
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "backend": "GS/Metal",
+    "SPU2": "PCSX2"
+  },
+  "cold_build": {
+    "frames_per_round": 12000,
+    "max_rounds": 8,
+    "observed_frames": 12000,
+    "observed_cycles": 59044374363,
+    "halt": "frame limit reached",
+    "actual_rounds": [
+      {
+        "round": 1,
+        "result": "frame limit reached, 0 new entry points, 0 new window images"
+      }
+    ],
+    "generated_units": 158,
+    "recorded_VU_files": 532,
+    "prior_AOT_or_receipt_present": false,
+    "snapshot_format": 27,
+    "GS_format": 5
+  },
+  "initial_continuations": {
+    "seed_saved_frame": 3005,
+    "final_saved_frame": 3030,
+    "owner_stop_frame": 3031,
+    "counter_delta_not_execution_length": 25,
+    "scale": 2,
+    "matched_current_development_reference": "C113",
+    "runs": {
+      "unchanged": {
+        "checks": {
+          "entire_raw_state_equal": true,
+          "whole_WAV_and_PCM_equal": true,
+          "cycles_and_stop_equal": true,
+          "two_images_equal": true,
+          "card_unchanged": true
+        },
+        "VU_interpreted_calls": 283
+      },
+      "control": {
+        "checks": {
+          "entire_raw_state_equal": true,
+          "whole_WAV_and_PCM_equal": true,
+          "cycles_and_stop_equal": true,
+          "two_images_equal": true,
+          "card_unchanged": true
+        },
+        "VU_interpreted_calls": 334
+      }
+    },
+    "input_control_changes_outputs": {
+      "whole_state_changes": true,
+      "PCM_changes": true,
+      "images_change": true
+    }
+  },
+  "incremental": {
+    "recorded_programs_from_this_consumer": 18,
+    "initial_discovery_preserved_once": true,
+    "phases": {
+      "compile-vu": {
+        "generated_units": 159,
+        "recorded_VU_files": 550,
+        "runs": {
+          "unchanged": {
+            "checks": {
+              "entire_final_state_bytes_equal": true,
+              "whole_WAV_PCM_equal": true,
+              "cycles_equal": true,
+              "two_images_equal": true,
+              "VU_interpreted_calls_zero": true,
+              "copied_card_unchanged": true
+            },
+            "VU_interpreted_calls": 0
+          },
+          "control": {
+            "checks": {
+              "entire_final_state_bytes_equal": true,
+              "whole_WAV_PCM_equal": true,
+              "cycles_equal": true,
+              "two_images_equal": true,
+              "VU_interpreted_calls_zero": true,
+              "copied_card_unchanged": true
+            },
+            "VU_interpreted_calls": 0
+          }
+        }
+      },
+      "refresh-runtime": {
+        "generated_units": 159,
+        "recorded_VU_files": 550,
+        "runs": {
+          "unchanged": {
+            "checks": {
+              "entire_final_state_bytes_equal": true,
+              "whole_WAV_PCM_equal": true,
+              "cycles_equal": true,
+              "two_images_equal": true,
+              "VU_interpreted_calls_zero": true,
+              "copied_card_unchanged": true
+            },
+            "VU_interpreted_calls": 0
+          },
+          "control": {
+            "checks": {
+              "entire_final_state_bytes_equal": true,
+              "whole_WAV_PCM_equal": true,
+              "cycles_equal": true,
+              "two_images_equal": true,
+              "VU_interpreted_calls_zero": true,
+              "copied_card_unchanged": true
+            },
+            "VU_interpreted_calls": 0
+          }
+        }
+      }
+    },
+    "persistent_card_and_marker_preserved": true
+  },
+  "own_snapshot_roundtrip": {
+    "runtime_processes": 2,
+    "format": 27,
+    "checks": {
+      "entire_raw_state_equal": true,
+      "cycles_and_stop_equal": true,
+      "two_images_equal": true
+    },
+    "entire_final_state_SHA256": "55193f4a2fbc57018593f7bb755324ba4d30d439fb9a1640823eafbd1b6d298a",
+    "zero_interpreted_VU_calls": true,
+    "PCM_equality_not_claimed_for_unequal_split_intervals": true
+  },
+  "cache": {
+    "scales": [
+      1,
+      2
+    ],
+    "frames_per_run": 120,
+    "halt": "frame limit reached",
+    "cache_and_persistent_files": 1156,
+    "SHA_mtime_modes_preserved": true,
+    "new_build_or_artifact": false,
+    "installed_payload_verified_after_build_and_updates": true
+  },
+  "actual_native_continuation_processes": 8,
+  "all_owned_processes_closed": true,
+  "original_primary_profiles_cards_and_logs_preserved": true,
+  "checks": {
+    "normal_checks": {
+      "command": "scripts/check.sh",
+      "passed": true,
+      "Rust_tests": 65,
+      "Python_tests": 109,
+      "source_files": 590,
+      "fmt_Clippy_build_and_publication": true
+    },
+    "independent_review": {
+      "decision": "GO C115 scoped extracted Mac package qualification",
+      "P0_P1_P2_pending": [],
+      "reviewed_evidence_SHA256_before_closing_metadata": "8c2342e9ce3a9d17a4f91c045c61c1ae5da8965cfa774a4a4c151cedacb78fa8",
+      "runtime_or_expectation_changes_after_review": false
+    }
+  },
+  "private_receipts_SHA256": {
+    ".work/m7-current-package/2026-11-22/C115-preparation-01/result.json": "96902d5dc142ca40954a819528f7b1db04e05b2a8fa617ed0c79f1b7b8c7d53d",
+    ".work/m7-current-package/2026-11-22/C115-GoWII-cold-01/result.json": "25faa89883d88f6b2c7365ad7e488452f9d1e94af7787273ed7c8163f4173a65",
+    ".work/m7-current-package/2026-11-22/C115-GoWII-replay-01/result.json": "57b5ef0335bf8b8a332bf8e72c8ee00e18b3e91703b4945f909808c9159a3446",
+    ".work/m7-current-package/2026-11-22/C115-GoWII-updates-01/result.json": "0feac681fe117a10b2ce710b5a21450c3aea3dc7f1c0da81d4e32b96bddca205",
+    ".work/m7-current-package/2026-11-22/C115-cache-01/result.json": "da49362ada9d3b06969e6665c9667394110e4ba3152b0311b855c16684d4a193",
+    ".work/m7-current-package/2026-11-22/C115-machine-roundtrip-01/result.json": "2f8f97f894d7b556f0fea1059faad7b6776b095a173f820acc058b670cd3190f",
+    ".work/m7-current-package/2026-11-22/C115-checks-final-01/result.json": "6cd06155115e2b1221aeb6889981c8accf0b62af78b3584f456cf9edeac37229",
+    ".work/m7-current-package/2026-11-22/C115-recoverable-cleanup-01/result.json": "cecb96304a660ce1828aebecf7ec030b0cc65fc7ff7bea2a76832227b8300eda",
+    ".work/m7-current-package/2026-11-22/C115-recoverable-cleanup-01/restoration.json": "8d6248ea0b746757a9e7d247fa7af964470645c2e52c950483645a4214af5311",
+    ".work/m7-current-package/2026-11-22/C115-recoverable-cleanup-01/reviewed-manifest.json": "26c7cab940720e5d83d746b3927a8046e1cdf2c1e26c0785f703f8492dbcb285",
+    ".work/m7-current-package/2026-11-22/C115-recoverable-cleanup-01/protected.json": "12bd80140531183cdccdc8643bfc743248b545004d63153c0f6640cfd5e2da7a"
+  },
+  "limits": [
+    "Installed prerequisites on the same prepared Mac; no clean-machine or complete dependency-closure acceptance.",
+    "Ad hoc local signing, no Developer ID/notarization or hosted transport claim.",
+    "Eight native continuations and two cached boots are finite integration observations, not independent PS2 fidelity, campaigns or real in-game save/load acceptance.",
+    "PCM equality applies only to matched intervals; split intervals remain separate without cropping, clock normalization or changed expectations.",
+    "No visible window, physical audio/controller or sustained FPS qualification.",
+    "Linux/Windows current qualification, third retail ISO and M5/M6/M7 closure remain open."
+  ],
+  "goal_complete": false,
+  "recoverable_cleanup": {
+    "obsolete_directories": 5,
+    "logical_file_bytes": 467062843,
+    "protected_files_preserved": 3204,
+    "cold_sources_and_screenshots_retained": true,
+    "ZIP_selected_cache_cards_and_state_proofs_retained": true,
+    "destination": "Trash with restoration map",
+    "permanent_delete": false,
+    "disk_space_reclaimed_not_claimed": true
+  }
+}

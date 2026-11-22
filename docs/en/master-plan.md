@@ -410,6 +410,12 @@ stretched output does not satisfy the requirement.
   refresh and cached 1×/2× boots preserve card/marker. Retained ZIP/receipt and
   received copy verified. Prepared host, no physical or clean-install acceptance.
   [Mac scope](../evidence/macos-native-consumer.json).
+- [x] Consume the current macOS package with GoW II: 12,000-frame discovery,
+  fresh AOT and three pinned numerical sources, without checkout access. Two
+  inputs preserve state/PCM/cycles/images; 18 recorded VUs reduce 283/334
+  interpreted calls to zero. Refresh, own v27 restore and cached 1×/2× boots
+  preserve cards/artifacts. Prepared host; AV/FPS, clean installation and
+  Apple trust remain open. [Scope](../evidence/macos-gow2-consumer.json).
 - [x] Consume the Linux x86_64 package outside checkout: fresh dependencies
   through public bootstrap, unregistered owned ISO→EE/VU AOT→Vulkan at
   1×/2×, virtual X11 and whole-state continuation. Five cached files retain

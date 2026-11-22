@@ -414,6 +414,12 @@ esticar a saída não atende ao critério.
   refresh e cache 1×/2× preservam card/marcador. ZIP/recibo retidos e cópia recebida
   conferidos. Host preparado, sem aceite físico ou instalação limpa.
   [Escopo Mac](evidence/macos-native-consumer.json).
+- [x] Consumir o pacote macOS atual com GoW II: descoberta de 12.000 frames,
+  AOT novo e três fontes numéricas fixadas, sem acesso ao checkout. Duas
+  sequências conservam estado/PCM/ciclos/imagens; 18 VUs registradas zeram
+  283/334 chamadas interpretadas. Refresh, retomada própria v27 e cache
+  1×/2× preservam cards/artefatos. Host preparado; AV/FPS, instalação limpa
+  e confiança Apple continuam abertos. [Escopo](evidence/macos-gow2-consumer.json).
 - [x] Consumir o pacote Linux x86_64 fora do checkout: dependências novas pelo
   bootstrap público, ISO própria sem perfil→EE/VU AOT→Vulkan em 1×/2×,
   X11 virtual e retomada integral. Cinco arquivos em cache mantêm SHA/mtime;
