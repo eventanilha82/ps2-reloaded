@@ -57,7 +57,10 @@ def read_bytes(path):
 
 def check(root=ROOT):
     result = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
-                            cwd=root, capture_output=True, check=True)
+                            cwd=root, capture_output=True)
+    if result.returncode:
+        raise RuntimeError(f"Cannot list publication inputs (git exit {result.returncode}): "
+                           + result.stderr.decode("utf-8", errors="replace").strip())
     names = sorted(set(result.stdout.decode().strip("\0").split("\0")) - {""})
     issues = []
     for name in names:

@@ -132,7 +132,30 @@ jobs:
       - name: Rust ISO discovery, AOT, native Vulkan and virtual SDL window on own fixtures
         run: python3 scripts/gs_iso_smoke.py --source-archive .work/ci-vulkan/pcsx2-source.tar.gz --cli target/release/ps2-reloaded --component-checks --virtual-window
       - name: Extracted native framework candidate
-        run: python3 scripts/package_smoke.py --work .work/ci-framework-package
+        run: |
+          python3 - <<'PYPACKBUILD'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          if root != Path(os.environ['GITHUB_WORKSPACE']).resolve() or not (root / '.git').is_dir():
+              raise RuntimeError('Package CI must use its assigned source checkout')
+          env = dict(os.environ, LC_ALL='C')
+          probe = subprocess.run(['git', 'status', '--porcelain'], cwd=root, env=env,
+                                 capture_output=True, text=True)
+          ownership = probe.returncode == 128 and 'detected dubious ownership' in probe.stderr
+          print('CI_PACKAGE_GIT_PROBE ' + json.dumps({'exit': probe.returncode,
+                'stderr': probe.stderr, 'scoped_checkout_ownership': ownership}), flush=True)
+          if ownership:
+              # Trust only this job's assigned mount, without changing Git's global config.
+              count = int(env.get('GIT_CONFIG_COUNT', '0'))
+              env['GIT_CONFIG_KEY_' + str(count)] = 'safe.directory'
+              env['GIT_CONFIG_VALUE_' + str(count)] = str(root)
+              env['GIT_CONFIG_COUNT'] = str(count + 1)
+          elif probe.returncode:
+              raise RuntimeError('Source checkout inspection failed: ' + probe.stderr)
+          subprocess.run([sys.executable, 'scripts/package_smoke.py', '--work',
+                          '.work/ci-framework-package'], cwd=root, env=env, check=True)
+          PYPACKBUILD
       - name: Preserve native package failure diagnostics
         if: failure()
         run: |
