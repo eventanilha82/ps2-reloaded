@@ -167,8 +167,13 @@ def main():
         if digest(copied_archive) != pin['source_sha256']:
             raise RuntimeError('Copy of original GS source archive changed bytes')
         archive_frozen = digest(copied_archive), copied_archive.stat().st_mtime_ns
-        run('public-consumer-dependencies', ['bash', str(project / 'scripts/bootstrap.sh'),
-                                           '--dependencies-only'], project, seconds=600)
+        # The public bootstrap fetches pinned open sources; runtime builds stay offline.
+        env['REA_NO_FETCH'] = '0'
+        try:
+            run('public-consumer-dependencies', ['bash', str(project / 'scripts/bootstrap.sh'),
+                                               '--dependencies-only'], project, seconds=600)
+        finally:
+            env['REA_NO_FETCH'] = '1'
         output = run('actual-consumer-native-ISO',
                      [sys.executable, str(project / 'scripts/gs_iso_smoke.py'),
                       '--consumer-project', str(project), '--source-archive', str(copied_archive),
