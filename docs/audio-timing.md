@@ -191,6 +191,23 @@ esse handoff continua separado.
 Contrato da versão fixada: [aquisição](https://github.com/gfx-rs/wgpu/blob/v29.0.3/wgpu-core/src/present.rs#L154)
 e [submissão](https://github.com/gfx-rs/wgpu/blob/v29.0.3/wgpu-core/src/device/queue.rs#L1121).
 
+### Suspensão da superfície Metal
+
+No GS/Metal nativo, a camada permanece anexada durante indisponibilidade
+temporária. O `BeginPresent` original consulta a disponibilidade do host e
+entra no mesmo ramo de apresentação pulada, antes de `nextDrawable`.
+GIF, desenho, VRAM e a submissão do GS continuam; o owner destrói a superfície
+ao parar. Isso evita o `dispatch_sync` para detach/attach no AppKit durante
+cada transição. A fila PCM, clocks, prefill e ganho não mudam.
+
+O teste explícito `ps2_reloaded_gs_surface_checks` ocupa a fila principal
+por 400 ms e usa uma `NSView` sem janela: oito desenhos e leituras de VRAM
+terminam sem aguardar essa fila, preservando a camada e o estado GS inteiro.
+A etapa após restaurar disponibilidade mede o resize, sem apresentar um
+primeiro drawable. É uma prova do mecanismo de espera. Minimizar/restaurar/fullscreen no jogo,
+escuta real e a corrida com uma aquisição já iniciada mantêm aceite próprio.
+[Evidência e controles](evidence/metal-surface-lifecycle.json).
+
 ## Estado e limites
 
 Uma sessão GoW II com captura externa registrou uma falta curta; o trace sem

@@ -200,6 +200,12 @@ if(PS2_RELOADED_GS_BACKEND STREQUAL "metal")
     target_link_libraries(ps2_reloaded_gs_runtime_checks PRIVATE ps2_reloaded_gs_host)
     target_precompile_headers(ps2_reloaded_gs_runtime_checks PRIVATE "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/PrecompiledHeader.h")
     target_link_options(ps2_reloaded_gs_runtime_checks PRIVATE -Wl,-dead_strip)
+    # Real Metal/VRAM and main-queue contention; parentless NSView, no UI/audio.
+    add_executable(ps2_reloaded_gs_surface_checks EXCLUDE_FROM_ALL ../tests/runtime_surface.mm)
+    target_link_libraries(ps2_reloaded_gs_surface_checks PRIVATE ps2_reloaded_gs_host)
+    target_precompile_headers(ps2_reloaded_gs_surface_checks PRIVATE "${PS2_RELOADED_PCSX2_SOURCE}/pcsx2/PrecompiledHeader.h")
+    target_link_options(ps2_reloaded_gs_surface_checks PRIVATE -Wl,-dead_strip)
+    set_target_properties(ps2_reloaded_gs_surface_checks PROPERTIES OBJCXX_STANDARD 20 OBJCXX_STANDARD_REQUIRED ON)
 endif()
 
 # Real SIO2/filesystem checks using own data, built only when requested explicitly.

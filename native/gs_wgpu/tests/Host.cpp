@@ -96,6 +96,7 @@ void release_gs_host_memory() {
     if(gs_code) {gs_code->Unmap(gs_code->BasePointer(),gs_code->GetSize(),false);gs_code.reset();}
 }
 namespace Host {
+bool IsPresentationAvailable() { return true; }
 std::optional<WindowInfo> AcquireRenderWindow(bool) {
     return gs_window;
 }

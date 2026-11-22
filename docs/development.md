@@ -541,6 +541,20 @@ do sistema, loader e ICD continuam pré-requisitos declarados do ambiente.
 Isso não qualifica instalação limpa ou empacotamento completo.
 [Evidência e limites](evidence/native-aot-host.json).
 
+O target macOS `ps2_reloaded_gs_surface_checks`, excluído do build normal,
+testa o ciclo de superfície com o GS real e uma `NSView` sem janela. Use o
+diretório de um build GS/Metal recente e um caminho novo para o estado próprio:
+
+```sh
+cmake --build "$BUILD_DIR" --target ps2_reloaded_gs_surface_checks
+"$BUILD_DIR/ps2_reloaded_gs_surface_checks" "$METAL_RESOURCES" "$OWN_STATE"
+```
+
+`BUILD_DIR` é a pasta que contém o `build.ninja` do runner; `METAL_RESOURCES`
+é o `resource_directory` verificado na origem do artefato. O teste não cria
+janela nem abre dispositivo de áudio. Não homologa a transição interativa
+ou FPS do jogo. [Contrato](audio-timing.md#suspensão-da-superfície-metal).
+
 ## Build nativo direto da ISO
 
 ```sh

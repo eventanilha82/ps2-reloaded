@@ -538,6 +538,20 @@ libraries, loader and ICD remain declared environment prerequisites.
 This does not qualify clean installation or complete packaging.
 [Evidence and limits](../evidence/native-aot-host.json).
 
+The macOS `ps2_reloaded_gs_surface_checks` target, excluded from normal
+builds, tests the lifecycle with the real GS and a parentless `NSView`. Use
+a recent GS/Metal build directory and a new path for the own state:
+
+```sh
+cmake --build "$BUILD_DIR" --target ps2_reloaded_gs_surface_checks
+"$BUILD_DIR/ps2_reloaded_gs_surface_checks" "$METAL_RESOURCES" "$OWN_STATE"
+```
+
+`BUILD_DIR` contains the runner's `build.ninja`; `METAL_RESOURCES` is the
+verified artifact origin's `resource_directory`. The test creates no window
+and opens no audio device. It does not qualify interactive transitions or
+game FPS. [Contract](audio-timing.md#metal-surface-suspension).
+
 ## Direct native ISO build
 
 ```sh

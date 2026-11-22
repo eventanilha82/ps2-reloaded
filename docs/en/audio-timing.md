@@ -188,6 +188,23 @@ separate.
 Pinned-version contract: [acquisition](https://github.com/gfx-rs/wgpu/blob/v29.0.3/wgpu-core/src/present.rs#L154)
 and [submission](https://github.com/gfx-rs/wgpu/blob/v29.0.3/wgpu-core/src/device/queue.rs#L1121).
 
+### Metal surface suspension
+
+In native GS/Metal, the layer stays attached during temporary unavailability.
+Original `BeginPresent` checks host availability and enters its existing
+skipped-presentation branch before `nextDrawable`. GIF, drawing, VRAM and GS
+submission continue; the owner destroys the surface when stopping. This
+avoids AppKit detach/attach `dispatch_sync` on each transition. PCM queues,
+clocks, prefill and gain are unchanged.
+
+The explicit `ps2_reloaded_gs_surface_checks` target occupies the main queue
+for 400 ms and uses a parentless `NSView`: eight draws and VRAM readbacks
+finish without waiting for that queue, retaining the layer and whole GS state.
+The restored-availability step measures resize without presenting a first
+drawable. This proves the wait mechanism. In-game minimize/restore/fullscreen, real
+listening and the race with an acquisition already in progress retain their
+own acceptance. [Evidence and controls](../evidence/metal-surface-lifecycle.json).
+
 ## Status and limits
 
 One GoW II session with external capture recorded a short shortage; the

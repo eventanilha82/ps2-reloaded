@@ -35,6 +35,7 @@
 #include <cstdlib>
 #include <cstdio>
 #include <atomic>
+#include "presentation_state.hpp"
 #include <filesystem>
 #include <vector>
 #include <fcntl.h>
@@ -130,6 +131,7 @@ void release_gs_host_memory() {
     if(gs_code) {gs_code->Unmap(gs_code->BasePointer(),gs_code->GetSize(),false);gs_code.reset();}
 }
 namespace Host {
+bool IsPresentationAvailable() { return ps2::host::presentation_available(); }
 std::optional<WindowInfo> AcquireRenderWindow(bool) {
     return gs_window;
 }

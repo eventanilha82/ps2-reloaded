@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "scope": "Native GS/Metal temporary surface availability on macOS ARM64. Real Metal/GIF/VRAM on a parentless NSView, deliberately occupied main queue and own ISO; no interactive game/audio acceptance.",
+  "implementation": {
+    "inputs": {
+      "native/gs_wgpu/runtime/RuntimeBridge.cpp": "1987a6455880512113b9494fea503138e091bb85fcce4ee717cdcd74e52c4d9e",
+      "native/gs_wgpu/runtime/Services.cpp": "5ea09867bae669f0bd9f2d808aff72c62d3219172491d5797808eb5f70418428",
+      "native/gs_wgpu/runtime/CMakeLists.txt": "e5201bf9a85c486ab34c03f4d2813991bf9d5e6afc3d4b65d7b6daa51231ecf8",
+      "native/gs_wgpu/tests/Host.cpp": "e146cea1440a9c2e09d59c3ea952b352d3d64f12b20bb4daacbe7bc29e16c8c8",
+      "native/gs_wgpu/tests/runtime_surface.mm": "002dcc0c9e17483d8403dea5152054417c41f4797abb7ac4a53fcad13f84b153",
+      "patches/pcsx2-gs-metal-init.toml": "e3bb1d0e9bc2baa8e8b11bb76c571d22f2a18b99e7750d1cbef9c67af026d966"
+    },
+    "surface_lifetime": "Metal stays attached while attached&&!stopping. Temporary host unavailability enters original Metal BeginPresent frame-skip branch before nextDrawable. Owner stop still detaches.",
+    "host_callback": "Host::IsPresentationAvailable reads shared acquire/release atomic; standalone GS fixtures default to true.",
+    "audited_Metal_output_SHA256": "60c61ca54a8dd15cb290f278a738edef74fb4cc3917d5d0af2b45ef5cb653bdd",
+    "PCM_gain_prefill_clocks_or_guest_code_changed": false,
+    "GS_snapshot_version_changed": false,
+    "upstream_checkout_or_game_files_changed": false
+  },
+  "motivation": {
+    "previous_GoWII_2x_observation": "Human heard audio fail after minimize/restore. Direct trace measured two slow DestroySurface calls; no nextDrawable/session interval over40ms was logged in that run.",
+    "DestroySurface_ms": [
+      591.773958,
+      561.834875
+    ],
+    "source_mechanism": "Original GSDeviceMTL::DestroySurface synchronously dispatches layer detach to the main queue; original UpdateWindow does the same for attach."
+  },
+  "validation": {
+    "host_os": "macos",
+    "host_arch": "aarch64",
+    "backend": "metal",
+    "paired_control": {
+      "main_queue_occupied_ms": 400,
+      "before": {
+        "unavailable_ms": 415.971375,
+        "unavailable_finished_before_ui": false,
+        "frames_before_ui": 0,
+        "frames_total": 8,
+        "pixels_per_frame": 4096,
+        "layer_retained": false,
+        "restore_ms": 405.006542,
+        "restore_finished_before_ui": false,
+        "layer_same_after_restore": false,
+        "snapshot_bytes": 4195551,
+        "owner_stop_detached": true,
+        "window_created": false,
+        "audio_device_opened": false
+      },
+      "private_candidate": {
+        "unavailable_ms": 4.826,
+        "unavailable_finished_before_ui": true,
+        "frames_before_ui": 8,
+        "frames_total": 8,
+        "pixels_per_frame": 4096,
+        "layer_retained": true,
+        "restore_ms": 0.002334,
+        "restore_finished_before_ui": true,
+        "layer_same_after_restore": true,
+        "snapshot_bytes": 4195551,
+        "owner_stop_detached": true,
+        "window_created": false,
+        "audio_device_opened": false
+      },
+      "same_probe_object_and_GS_inputs": true,
+      "full_2x_GS_snapshots_equal": true,
+      "GS_snapshot_bytes": 4195551,
+      "GS_snapshot_SHA256": "d96042d88937e89e3e249d799adbe0c0d330307365c5616235794d7a102cd73e",
+      "changed_core_nonindex_object": [
+        "GSDeviceMTL.mm.o"
+      ],
+      "scope": "Controlled dispatch wait; elapsed_ms is not game FPS. The restore step calls resize64x64 and checks layer identity without a first present."
+    },
+    "production_builder": {
+      "actual_public_build_gs_ISO_passed": true,
+      "ISO_SHA256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+      "game_id": "ps2-smok-000-00-ce15b59d55cc0a50",
+      "SPU2": "pcsx2",
+      "same8_frame_own_ISO_runs": [
+        {
+          "scale": 1,
+          "frames": 8,
+          "cycles": 40402403,
+          "halt": "frame limit reached"
+        },
+        {
+          "scale": 2,
+          "frames": 8,
+          "cycles": 40402403,
+          "halt": "frame limit reached"
+        }
+      ],
+      "native_cached_files_preserved_SHA256_and_mtime": 5,
+      "source_ISO_preserved": true
+    },
+    "final_public_fixture": [
+      {
+        "scale": 1,
+        "metrics": {
+          "unavailable_ms": 4.80225,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_ms": 0.001125,
+          "restore_resize_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": false
+        },
+        "snapshot_SHA256": "2e4d0227e2d2f87cf7f9b2a93dcecd65612dc2064a8c21d46e26b3050ff2a81e"
+      },
+      {
+        "scale": 2,
+        "metrics": {
+          "unavailable_ms": 6.929375,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_ms": 0.001334,
+          "restore_resize_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": false
+        },
+        "snapshot_SHA256": "d96042d88937e89e3e249d799adbe0c0d330307365c5616235794d7a102cd73e"
+      }
+    ],
+    "public_fixture_post_build_adjustments": [
+      "Worker autorelease pool drains before publishing done.",
+      "Metric explicitly names restored resize. Only test source changed; product host/core recipe unchanged. Final test rebuilt against those actual product libraries."
+    ],
+    "runtime_GPU_timing_checks": 21,
+    "original_GS_default_regression": {
+      "session_cases": 17413,
+      "checks": 2199398741,
+      "failures": 0,
+      "host_errors": 0
+    },
+    "original_GS_regression_scope": "Existing default suite, including negative controls. Strict upscaled-history/flush and complete game fidelity remain separate gates; check count includes per-value loop iterations.",
+    "retained_environment_failure": "First default GS checker exited SIGABRT before its first device: the caller cwd lacked its required tmp/. The same binary/thresholds passed in an owned cwd with tmp/. No surface run, public build or game replay was repeated to correct this invocation."
+  },
+  "limits": [
+    "Parentless NSView, no NSWindow and no physical audio device. Real minimize/restore/fullscreen and human audio acceptance are pending.",
+    "Restored resize and same-layer identity do not prove the first nextDrawable/presentation after restoring.",
+    "Availability check cannot cancel an acquisition already in progress; this race remains explicit.",
+    "No sustained game FPS, campaign, independent PS2-fidelity, physical controller or native Linux/Windows acceptance is claimed.",
+    "No new consumer release package was produced; previously retained packages keep their original source/binary qualification."
+  ]
+}

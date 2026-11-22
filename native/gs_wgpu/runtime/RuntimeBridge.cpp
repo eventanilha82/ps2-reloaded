@@ -58,14 +58,17 @@ struct Runtime {
     GSDeviceWGPU& device() { return *static_cast<GSDeviceWGPU*>(g_gs_device.get()); }
 #else
     void update_surface() {
+#ifdef PS2_RELOADED_GS_METAL
+        const bool available = attached && !stopping;
+#else
         const bool available = attached && !stopping && ps2::host::presentation_available();
+#endif
         if (available == surface_active) return;
         if (available) {
             if (!g_gs_device->UpdateWindow()) throw std::runtime_error("Native GS window update failed");
         } else {
-            // A detached original surface cannot enter nextDrawable. GS and
-            // PCM production continue. The main thread keeps pumping events
-            // until owner teardown completes, including OnMainThread calls.
+            // Explicit stop detaches while the main thread still pumps AppKit.
+            // Temporary Metal suspension is handled by its BeginPresent gate.
             g_gs_device->DestroySurface();
         }
         surface_active = available;

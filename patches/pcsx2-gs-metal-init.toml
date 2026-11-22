@@ -3,7 +3,7 @@
 [[files]]
 path = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
 before_sha256 = "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3"
-after_sha256 = "f8384966881d1e9e2349be7d8f7ccdf97aefe6039786e2493700e4bfed8eacbd"
+after_sha256 = "60c61ca54a8dd15cb290f278a738edef74fb4cc3917d5d0af2b45ef5cb653bdd"
 
 [[files.edits]]
 before = '''
@@ -20,4 +20,24 @@ before = '''
 '''
 after = '''
 					GSVector4 color = GSVector4::rgba32(config.rt->GetClearColor()) / GSVector4::cxpr(65535.f, 65535.f, 65535.f, 255.f);
+'''
+
+# Keep the existing surface through temporary AppKit unavailability. This host
+# callback only enters the original skipped-presentation branch; GS work remains.
+[[files.edits]]
+before = '''
+static bool s_capture_next = false;
+'''
+after = '''
+namespace Host { bool IsPresentationAvailable(); }
+
+static bool s_capture_next = false;
+'''
+
+[[files.edits]]
+before = '''
+	if (frame_skip || m_window_info.type == WindowInfo::Type::Surfaceless || !g_gs_device)
+'''
+after = '''
+	if (frame_skip || !Host::IsPresentationAvailable() || m_window_info.type == WindowInfo::Type::Surfaceless || !g_gs_device)
 '''

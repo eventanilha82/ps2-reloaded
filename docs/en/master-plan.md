@@ -288,6 +288,10 @@ and full campaigns explicit.
   audio, cycles and sampled images. [C76](../evidence/vu-aot-gow1.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
+- [x] Retain the GS/Metal surface during temporary suspension, avoiding
+  detach/attach per transition. A parentless-`NSView` test retains the layer,
+  draws/VRAM and whole GS state while the main queue waits. Interactive
+  acceptance below stays open. [Scope](../evidence/metal-surface-lifecycle.json).
 - [ ] Validate the current app at 2× in both games with focus, real audio and
   window transitions; confirm recovery from minimization/fullscreen.
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
