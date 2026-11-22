@@ -101,7 +101,7 @@ foreach ($entry in @(
 $sourcePreparationUnit = Invoke-ProbeStep -Name 'Pinned-source-materialization-tests' -Executable $tools['python'].path -Arguments @(
     '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_fetch_sources.py', '-v') -Seconds 60
 $sourcePreparationLog = [IO.File]::ReadAllText((Join-Path $work 'Pinned-source-materialization-tests.stderr'), $utf8)
-if ($sourcePreparationLog -notmatch 'Ran 2 tests' -or $sourcePreparationLog -notmatch '(?m)^OK$') {
+if ($sourcePreparationLog -notmatch 'Ran 2 tests' -or $sourcePreparationLog -notmatch '(?m)^OK\r?$') {
     throw 'Both actual Git source materialization cases must complete.'
 }
 $sourcePreparationReport = [ordered]@{

@@ -47,7 +47,7 @@ class SourceMaterializationTests(unittest.TestCase):
         self.project = self.directory / 'consumer'
         (self.project / 'third_party').mkdir(parents=True)
         (self.project / 'third_party/pins.toml').write_text(
-            '[[repository]]\nname = "own"\nurl = ' + json.dumps(self.source.as_uri()) +
+            '[[repository]]\nname = "own"\nurl = ' + json.dumps(self.source.resolve().as_posix()) +
             '\ncommit = ' + json.dumps(self.commit) + '\n', encoding='utf-8')
 
     def git(self, *args):
