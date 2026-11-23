@@ -776,6 +776,7 @@ pub(crate) fn prepare(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(unix)]
     #[test]
     fn packaged_build_prefix_is_authoritative_and_never_falls_back() -> Result<()> {
         struct Temporary(PathBuf);

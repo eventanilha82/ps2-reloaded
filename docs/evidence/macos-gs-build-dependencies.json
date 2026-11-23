@@ -122,5 +122,45 @@
     "Developer ID and notarization"
   ],
   "scope": "Finite packaged-GS dependency closure with previously discovered generated sources; EE/VU, GS and game host recompiled. Does not certify a clean machine, fresh ISO pipeline, physical AV/FPS, campaigns or complete M7.",
-  "milestones_complete": false
+  "milestones_complete": false,
+  "post_qualification_validation": {
+    "test_guard": {
+      "passed": true,
+      "only_change": "cfg(unix) on the packaged Mac-prefix filesystem unit test",
+      "production_code_changed": false,
+      "qualified_source_sha256": "79c98a89540b6882806f48149e5a8737cb13e400dea1db8ed0e10116e08e7e23",
+      "guarded_test_source_sha256": "d71b394f711f635e16b77a2888b68d0c63fc4628a4e1a05d9a50a74ddc78cac3",
+      "independent_review": "GO",
+      "goal_complete": false
+    },
+    "production_CLI_byte_identical": true,
+    "CLI_sha256": "307c40295d2829e07d2b63cae31191079782e29dbe1a8149036e353fd00abb68",
+    "scanner": {
+      "configuration": ".gitleaks.toml",
+      "sha256": "bdb9d7d31cb45b245ddf588d605396a7df81fd4557c949469e773a5661303e5f",
+      "controls": [
+        {
+          "case": "exact",
+          "findings": 0,
+          "expected": 0
+        },
+        {
+          "case": "other-path",
+          "findings": 1,
+          "expected": 1
+        },
+        {
+          "case": "other-hash",
+          "findings": 1,
+          "expected": 1
+        }
+      ],
+      "all_history_and_HEAD_passed": true
+    },
+    "checks_passed": true,
+    "Rust_tests": 66,
+    "Python_tests": 114,
+    "independent_review": "GO",
+    "review_receipt_sha256": "5f457e37b0df7362dc30e2e2276ec45ea1c275c22809c8803672723b914126d3"
+  }
 }
