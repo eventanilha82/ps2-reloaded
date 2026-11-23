@@ -65,6 +65,8 @@ pub(crate) struct ComponentOrigin {
     pub(crate) direct3d12_resource_files: BTreeMap<String, String>,
     #[serde(default)]
     pub(crate) auxiliary_library_sha256: BTreeMap<String, String>,
+    #[serde(default)]
+    pub(crate) macos_build_prefix: Option<PathBuf>,
     inputs: BTreeMap<String, String>,
     archive_sha256: BTreeMap<String, String>,
     targets_export_sha256: String,
@@ -182,6 +184,12 @@ pub(crate) fn verify_component(
     cancel: &AtomicBool,
 ) -> Result<()> {
     gs_component::verify_inputs(ctx, &origin.inputs)?;
+    if matches!(component.backend, Backend::Metal | Backend::Wgpu) {
+        ensure!(
+            crate::macos_libraries::build_prefix(&ctx.project)? == origin.macos_build_prefix,
+            "Packaged macOS GS dependencies differ from the component build"
+        );
+    }
     gs_source::verify_prepared(&component.source, cancel)?;
     verify_files(&component.directory.join("build"), &origin.archive_sha256)?;
     ensure!(
@@ -246,6 +254,9 @@ pub(crate) fn host_definitions(
         ("PS2_RELOADED_SPU2_BACKEND", audio.name().into()),
     ] {
         values.insert(name.into(), value);
+    }
+    if let Some(prefix) = &origin.macos_build_prefix {
+        values.insert("PS2_GS_MACOS_PREFIX".into(), prefix.display().to_string());
     }
     match backend {
         Backend::Metal => {

@@ -151,7 +151,8 @@ class PackageTests(unittest.TestCase):
             root = Path(scratch)
             scripts = root / 'scripts'
             scripts.mkdir()
-            for name in ['package_macos.py', 'package_common.py', 'repo_check.py', 'workspace_paths.py']:
+            for name in ['package_macos.py', 'package_common.py', 'macos_gs_dependencies.py',
+                         'repo_check.py', 'workspace_paths.py']:
                 package.copy_regular(ROOT / 'scripts' / name, scripts / name)
             files = {str(p.relative_to(root)): {'sha256': package.digest(p),
                      'mode': p.stat().st_mode & 0o777} for p in scripts.iterdir()}

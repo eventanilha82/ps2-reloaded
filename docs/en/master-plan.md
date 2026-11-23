@@ -406,6 +406,12 @@ stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
 
+- [x] Close packaged GS/Metal development inputs: 82 pinned headers, eight
+  dylibs and notices. GoW II rebuilds GS/host without Homebrew, `pkg-config`,
+  checkout or network access, recompiling EE/VU from prior discovery/generated
+  sources; 1×/2× boots preserve cards/AOT sources. Installed compiler/SDK and tools are still required; complete
+  clean installation remains open.
+  [Scope](../evidence/macos-gs-build-dependencies.json).
 - [x] Base CLI candidates on all three hosts: per-target inventory/notices,
   extraction outside checkout, in-place source preparation, doctor/inspect and
   integrity/persistence controls. Package ISO→AOT and clean installation

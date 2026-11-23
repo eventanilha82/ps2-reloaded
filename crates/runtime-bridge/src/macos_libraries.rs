@@ -1,4 +1,4 @@
-//! Copy pinned developer dylibs into a relative, signed runtime closure.
+//! Use pinned installed or packaged GS inputs and produce a signed runtime closure.
 //! Only private build/launch copies are edited; installed libraries stay read-only.
 use crate::{ContextPaths, gs_source, native_arch, run_logged, sha256};
 use anyhow::{Context, Result, ensure};
@@ -73,6 +73,148 @@ fn system(name: &str) -> bool {
             .all(|c| !matches!(c, Component::ParentDir | Component::CurDir))
 }
 
+#[derive(Deserialize)]
+struct HeaderIndex {
+    format: u32,
+    prefix: String,
+    packages: BTreeMap<String, HeaderPackage>,
+}
+#[derive(Deserialize)]
+struct HeaderPackage {
+    version: String,
+    headers: BTreeMap<String, String>,
+}
+fn header_index() -> Result<HeaderIndex> {
+    Ok(serde_json::from_str(include_str!(
+        "../../../native/gs_wgpu/dependencies/macos/headers.json"
+    ))?)
+}
+fn inventory(
+    directory: &Path,
+    root: &Path,
+    names: &mut BTreeSet<String>,
+    limit: usize,
+) -> Result<()> {
+    let meta = fs::symlink_metadata(directory)?;
+    ensure!(
+        meta.is_dir() && !meta.is_symlink(),
+        "macOS library directory is not private"
+    );
+    for entry in fs::read_dir(directory)? {
+        let path = entry?.path();
+        let meta = fs::symlink_metadata(&path)?;
+        ensure!(
+            !meta.is_symlink(),
+            "macOS library inventory contains a link"
+        );
+        if meta.is_dir() {
+            inventory(&path, root, names, limit)?;
+        } else {
+            gs_source::private_mutable_file(&path)?;
+            ensure!(
+                meta.is_file() && names.len() < limit,
+                "Unexpected macOS library member"
+            );
+            names.insert(
+                path.strip_prefix(root)?
+                    .to_str()
+                    .context("Non-UTF8 library member")?
+                    .into(),
+            );
+        }
+    }
+    Ok(())
+}
+fn build_prefix_with(project: &Path, pins: &Pins, spec: &HeaderIndex) -> Result<Option<PathBuf>> {
+    relative(&spec.prefix)?;
+    // Manifest-only checks must not inspect the current working directory.
+    if project.as_os_str().is_empty() {
+        return Ok(None);
+    }
+    let mut prefix = project.to_path_buf();
+    for component in Path::new(&spec.prefix).components() {
+        prefix.push(component);
+        match fs::symlink_metadata(&prefix) {
+            Ok(meta) => ensure!(
+                meta.is_dir() && !meta.is_symlink(),
+                "Packaged macOS GS prefix is not a private directory"
+            ),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                let metadata = project.join("package.json");
+                match fs::symlink_metadata(&metadata) {
+                    Ok(meta) => {
+                        ensure!(
+                            meta.is_file() && !meta.is_symlink() && meta.len() <= 8 * 1024 * 1024,
+                            "Invalid macOS package metadata"
+                        );
+                        let value: serde_json::Value =
+                            serde_json::from_slice(&fs::read(metadata)?)?;
+                        ensure!(
+                            value
+                                .pointer("/native_gs/build_headers_libraries_bundled")
+                                .and_then(serde_json::Value::as_bool)
+                                != Some(true),
+                            "Required packaged macOS GS dependency prefix is missing"
+                        );
+                    }
+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(e) => return Err(e.into()),
+                }
+                return Ok(None);
+            }
+            Err(e) => return Err(e.into()),
+        }
+    }
+    ensure!(
+        spec.format == 1 && spec.packages.keys().eq(pins.packages.keys()),
+        "Invalid macOS GS header inventory"
+    );
+    let mut expected = BTreeMap::new();
+    for (name, pin) in &pins.packages {
+        let package = &spec.packages[name];
+        relative(name)?;
+        ensure!(
+            package.version == pin.version && !package.headers.is_empty(),
+            "macOS GS headers and library versions differ"
+        );
+        for (base, files) in [
+            ("include".to_owned(), &package.headers),
+            ("lib".to_owned(), &pin.libraries),
+            (format!("notices/{name}"), &pin.notices),
+        ] {
+            for (name, hash) in files {
+                relative(name)?;
+                identify::parse_hex32(hash).context("Invalid macOS GS dependency digest")?;
+                ensure!(
+                    expected.insert(format!("{base}/{name}"), hash).is_none(),
+                    "Duplicate macOS GS development input"
+                );
+            }
+        }
+    }
+    ensure!(
+        !expected.is_empty() && expected.len() <= 256,
+        "Excessive macOS GS development inventory"
+    );
+    let mut actual = BTreeSet::new();
+    inventory(&prefix, &prefix, &mut actual, 256)?;
+    ensure!(
+        actual == expected.keys().cloned().collect(),
+        "Packaged macOS GS dependency inventory differs"
+    );
+    for (name, hash) in expected {
+        let file = prefix.join(&name);
+        ensure!(
+            fs::metadata(&file)?.len() <= 64 * 1024 * 1024 && sha256(&file)? == *hash,
+            "Packaged macOS GS dependency differs from its pin: {name}"
+        );
+    }
+    Ok(Some(prefix))
+}
+pub(crate) fn build_prefix(project: &Path) -> Result<Option<PathBuf>> {
+    build_prefix_with(project, &pins()?, &header_index()?)
+}
+
 struct Input {
     source: PathBuf,
     hash: String,
@@ -80,6 +222,7 @@ struct Input {
     library: bool,
 }
 fn inputs(project: &Path, pins: &Pins) -> Result<BTreeMap<String, Input>> {
+    let packaged = build_prefix_with(project, pins, &header_index()?)?;
     let mut rows = BTreeMap::new();
     for (package, pin) in &pins.packages {
         relative(package)?;
@@ -100,7 +243,11 @@ fn inputs(project: &Path, pins: &Pins) -> Result<BTreeMap<String, Input>> {
             rows.insert(
                 format!("{package}/lib/{name}"),
                 Input {
-                    source: pin.prefix.join("lib").join(name),
+                    source: packaged
+                        .as_ref()
+                        .unwrap_or(&pin.prefix)
+                        .join("lib")
+                        .join(name),
                     hash: hash.clone(),
                     target: name.clone(),
                     library: true,
@@ -112,7 +259,10 @@ fn inputs(project: &Path, pins: &Pins) -> Result<BTreeMap<String, Input>> {
             rows.insert(
                 format!("{package}/{name}"),
                 Input {
-                    source: pin.prefix.join(name),
+                    source: match &packaged {
+                        Some(prefix) => prefix.join("notices").join(package).join(name),
+                        None => pin.prefix.join(name),
+                    },
                     hash: hash.clone(),
                     target: format!("notices/{package}/{name}"),
                     library: false,
@@ -314,6 +464,17 @@ fn closure(tools: &Tools<'_>, runner: &Path, rows: &BTreeMap<String, Input>) -> 
         .filter(|i| i.library)
         .map(|i| Ok((i.source.canonicalize()?, i.target.clone())))
         .collect::<Result<_>>()?;
+    let mut aliases = BTreeMap::new();
+    for source in libraries.keys() {
+        let id = tools
+            .inspect(source)?
+            .id
+            .context("Pinned dylib has no install name")?;
+        ensure!(
+            aliases.insert(id, source.clone()).is_none(),
+            "Ambiguous pinned macOS install name"
+        );
+    }
     let executable = runner.canonicalize()?;
     let mut pending = vec![executable.clone()];
     let mut images = BTreeMap::new();
@@ -337,7 +498,10 @@ fn closure(tools: &Tools<'_>, runner: &Path, rows: &BTreeMap<String, Input>) -> 
             if system(load) {
                 continue;
             }
-            let path = resolve(load, &source, &executable, &metadata.rpaths)?;
+            let path = match aliases.get(load) {
+                Some(path) => path.clone(),
+                None => resolve(load, &source, &executable, &metadata.rpaths)?,
+            };
             let target = libraries
                 .get(&path)
                 .with_context(|| format!("Unpinned macOS library: {load}"))?;
@@ -463,36 +627,8 @@ impl Bundle {
     }
     pub(crate) fn verify(&self, directory: &Path) -> Result<()> {
         self.validate()?;
-        fn inventory(directory: &Path, root: &Path, names: &mut BTreeSet<String>) -> Result<()> {
-            let meta = fs::symlink_metadata(directory)?;
-            ensure!(
-                meta.is_dir() && !meta.is_symlink(),
-                "macOS library bundle directory is not private"
-            );
-            for entry in fs::read_dir(directory)? {
-                let path = entry?.path();
-                let meta = fs::symlink_metadata(&path)?;
-                ensure!(!meta.is_symlink(), "macOS library bundle contains a link");
-                if meta.is_dir() {
-                    inventory(&path, root, names)?;
-                } else {
-                    gs_source::private_mutable_file(&path)?;
-                    ensure!(
-                        meta.is_file() && names.len() < 64,
-                        "Unexpected macOS library member"
-                    );
-                    names.insert(
-                        path.strip_prefix(root)?
-                            .to_str()
-                            .context("Non-UTF8 bundle member")?
-                            .into(),
-                    );
-                }
-            }
-            Ok(())
-        }
         let mut names = BTreeSet::new();
-        inventory(directory, directory, &mut names)?;
+        inventory(directory, directory, &mut names, 64)?;
         ensure!(
             names == self.files.keys().cloned().collect(),
             "macOS library bundle has missing/extra files"
@@ -640,6 +776,94 @@ pub(crate) fn prepare(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn packaged_build_prefix_is_authoritative_and_never_falls_back() -> Result<()> {
+        struct Temporary(PathBuf);
+        impl Drop for Temporary {
+            fn drop(&mut self) {
+                let _ = fs::remove_dir_all(&self.0);
+            }
+        }
+        let root = Temporary(std::env::temp_dir().join(format!(
+            "ps2-gs-prefix-{}-{}",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+        )));
+        fs::create_dir(&root.0)?;
+        let installed = root.0.join("installed");
+        let package = Package {
+            version: "own-1".into(),
+            license: "MIT".into(),
+            url: "https://example.invalid/own".into(),
+            prefix: installed.clone(),
+            libraries: BTreeMap::from([("libown.1.dylib".into(), digest(&"own library")?)]),
+            notices: BTreeMap::from([("LICENSE".into(), digest(&"own notice")?)]),
+        };
+        let pins = Pins {
+            format: 1,
+            packages: BTreeMap::from([("own".into(), package)]),
+            extra_notices: BTreeMap::new(),
+        };
+        let spec = HeaderIndex {
+            format: 1,
+            prefix: "share/gs-macos".into(),
+            packages: BTreeMap::from([(
+                "own".into(),
+                HeaderPackage {
+                    version: "own-1".into(),
+                    headers: BTreeMap::from([("own.h".into(), digest(&"own header")?)]),
+                },
+            )]),
+        };
+        assert!(build_prefix_with(&root.0, &pins, &spec)?.is_none());
+        let prefix = root.0.join(&spec.prefix);
+        for (name, text) in [
+            ("include/own.h", "own header"),
+            ("lib/libown.1.dylib", "own library"),
+            ("notices/own/LICENSE", "own notice"),
+        ] {
+            let target = prefix.join(name);
+            fs::create_dir_all(target.parent().unwrap())?;
+            fs::write(target, serde_json::to_vec(&text)?)?;
+        }
+        assert_eq!(
+            build_prefix_with(&root.0, &pins, &spec)?,
+            Some(prefix.clone())
+        );
+        fs::write(
+            root.0.join("package.json"),
+            br#"{"native_gs":{"build_headers_libraries_bundled":true}}"#,
+        )?;
+        let parked = root.0.join("parked-prefix");
+        fs::rename(&prefix, &parked)?;
+        assert!(build_prefix_with(&root.0, &pins, &spec).is_err());
+        fs::rename(&parked, &prefix)?;
+
+        // A valid developer header must never conceal damaged packaged bytes.
+        fs::create_dir_all(installed.join("include"))?;
+        fs::write(
+            installed.join("include/own.h"),
+            serde_json::to_vec("own header")?,
+        )?;
+        let header = prefix.join("include/own.h");
+        fs::write(&header, "corrupt")?;
+        assert!(build_prefix_with(&root.0, &pins, &spec).is_err());
+        fs::remove_file(&header)?;
+        assert!(build_prefix_with(&root.0, &pins, &spec).is_err());
+        fs::write(&header, serde_json::to_vec("own header")?)?;
+        let extra = prefix.join("extra.h");
+        fs::write(&extra, "owned extra")?;
+        assert!(build_prefix_with(&root.0, &pins, &spec).is_err());
+        fs::remove_file(extra)?;
+        #[cfg(unix)]
+        {
+            fs::remove_file(&header)?;
+            std::os::unix::fs::symlink(installed.join("include/own.h"), &header)?;
+            assert!(build_prefix_with(&root.0, &pins, &spec).is_err());
+        }
+        Ok(())
+    }
+
     #[test]
     fn load_commands_preserve_spaces_weak_imports_and_separate_the_id() -> Result<()> {
         let text = "file:\nLoad command 0\n cmd LC_ID_DYLIB\n name /a dir/lib.dylib (offset 24)\nLoad command 1\n cmd LC_LOAD_WEAK_DYLIB\n name @rpath/other lib.dylib (offset 24)\nLoad command 2\n cmd LC_RPATH\n path @loader_path/a dir (offset 12)\n";

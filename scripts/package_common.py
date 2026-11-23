@@ -27,13 +27,13 @@ def copy_regular(source, destination):
     destination.chmod(0o755 if source.stat().st_mode & 0o111 else 0o644)
 
 
-def package_member(root, name):
+def package_member(root, name, *, directory=False):
     try:
         path = PurePosixPath(name)
         if (not isinstance(name, str) or not name or '\\' in name or ':' in name or
                 path.is_absolute() or path.as_posix() != name or '..' in path.parts):
             raise ValueError('Package paths must be canonical relative POSIX names')
-        result = private_path(root, name, directory=False)
+        result = private_path(root, name, directory=directory)
         # Windows junctions and other reparse points must not redirect inventory reads.
         current = root
         for component in ('.', *path.parts):

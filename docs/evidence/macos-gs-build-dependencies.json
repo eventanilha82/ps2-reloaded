@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "id": "macos-gs-build-dependencies",
+  "target": "macos-aarch64",
+  "backend": "metal",
+  "status": "qualified_graphics_build_inputs_on_prepared_host",
+  "source_base_commit": "a806b7bd63ef53c0fc46f41cb4bdf681cebd00f3",
+  "source_worktree_dirty": true,
+  "qualified_source_files": {
+    "crates/runtime-bridge/src/gs_component.rs": "dee204b837d32230e0fbef2103a662fc30b4abde2f50442d4d88a694437729ee",
+    "crates/runtime-bridge/src/gs_runner.rs": "59fb87485526195d8661785eb5ce4f8147c5a6461e6c6ec1b76bca3494a1fac4",
+    "crates/runtime-bridge/src/macos_libraries.rs": "79c98a89540b6882806f48149e5a8737cb13e400dea1db8ed0e10116e08e7e23",
+    "native/gs_wgpu/runtime/CMakeLists.txt": "28c334ebd35d6b09d98689f9c291223af22fa75ca943b0813595a8b1a10fcea2",
+    "native/gs_wgpu/standalone/CMakeLists.txt": "234c21333061d57e24a905969d2c18686665c5f430f9c63b8b0438aa9603025d",
+    "native/gs_wgpu/dependencies/macos/packages.cmake": "6a896d49e994c0964b9c9737f0c053f00a571d35895ed28f6ea298ac73f30bbd",
+    "native/gs_wgpu/dependencies/macos/headers.json": "43a663bda233c160cdf2dd95eb4a42ccb80434a336e604d425c5e754b8ae22d9",
+    "scripts/package_common.py": "a3aae3d584d87046568680e372d214a21e2a8b9dc705c5a4fe13563d8385e233",
+    "scripts/package_macos.py": "54da55ec34cf0c6fd666b6157cf4996a06238efbc16c7c62805ee75d3237ea93",
+    "scripts/macos_gs_dependencies.py": "f35103c5ac4a165a4231d96420cd316268a94c4576d5a1b73d553b5d49c3103a"
+  },
+  "package": {
+    "archive": "dist/ps2-reloaded-macos-arm64-1795404652229468000.zip",
+    "sha256": "bad74826098e37acad3560fbda37e56b91ac6ed332d59a41c8e5f6dc90ea5279",
+    "bytes": 33701062,
+    "managed_files": 817,
+    "CLI_sha256": "307c40295d2829e07d2b63cae31191079782e29dbe1a8149036e353fd00abb68",
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "inputs": {
+    "prefix": "share/gs-macos",
+    "packages": 6,
+    "headers": 82,
+    "original_dylibs": 8,
+    "notices": 7,
+    "files": 97,
+    "bytes": 4460593,
+    "versions_and_library_hashes": "third_party/pins.toml",
+    "header_hashes": "native/gs_wgpu/dependencies/macos/headers.json",
+    "library_implementation_changed": false,
+    "global_installation_performed": false
+  },
+  "method": {
+    "public_update_command": "./ps2-reloaded refresh-runtime gow2 --native-gs --source-archive share/gs-source/pcsx2-source.tar.gz",
+    "GS_and_game_host_rebuilt": true,
+    "read_and_write_denied": [
+      "source checkout",
+      "/opt/homebrew",
+      "/usr/local"
+    ],
+    "network_denied": true,
+    "checkout_library_and_header_read_controls_refused": true,
+    "explicit_CMake_imports_without_pkg_config": true,
+    "compile_units_without_Homebrew_paths": [
+      175,
+      224
+    ],
+    "legacy_receipt_and_library_bundle_verified_before_rebuild": true,
+    "package_verified_before_and_after": true,
+    "reused_retail_discovery_and_generated_sources": true,
+    "generated_files_byte_identical": 161,
+    "EE_VU_archive_recompiled": true,
+    "discovery_repeated": false
+  },
+  "retail": {
+    "game": "God of War II",
+    "edition": "SCUS_974.81",
+    "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "runner_sha256": "b45dc932dcebfa5730dbca7d8c98d7495c16b3b1c6ab19279b4e0959e3c27aef",
+    "component_origin_sha256": "26b1e10112e4233439ea3664daf80d1d423b80816b89f94770c728ad736080d5",
+    "mixer": "pcsx2",
+    "runs": [
+      {
+        "scale": 1,
+        "frames": 120,
+        "cycles": 593348951,
+        "stop": "frame limit reached",
+        "log_sha256": "ab3ea9b62858ce3fb65bd9e0ec1d033b6f9099b9ab6116bc05c1d9d4f8600322"
+      },
+      {
+        "scale": 2,
+        "frames": 120,
+        "cycles": 593348951,
+        "stop": "frame limit reached",
+        "log_sha256": "a85eebbe349e9dff1ef32656acb3785a8de743f3357d8df50c91ac5559e058e0"
+      }
+    ],
+    "headless": true,
+    "audio_device": "dummy"
+  },
+  "preservation": {
+    "inspected_entries": 4291,
+    "cards_AOT_sources_and_previous_runner_bytes_modes_mtimes_inodes_preserved": true,
+    "tools_bytes_modes_preserved": true,
+    "existing_signer_replaced_two_tool_inodes": true,
+    "tool_metadata_deltas": {
+      "files": 2,
+      "directories": 2,
+      "changed_file_properties": [
+        "inode",
+        "mtime"
+      ],
+      "changed_directory_properties": [
+        "mtime"
+      ]
+    },
+    "rebuild_after_observer_correction": false
+  },
+  "checks": {
+    "command": "bash scripts/check.sh",
+    "Rust_tests": 66,
+    "Python_tests": 114,
+    "passed": true,
+    "independent_static_review": "GO",
+    "independent_final_review": "GO",
+    "review_receipt_sha256": "79744e9484f6c0aa6fa5936d8f397e84320d668beaac091e981797b3002e16ba"
+  },
+  "remaining": [
+    "Apple compiler and SDK, installed Python, CMake, Ninja and SDL/recompiler preparation",
+    "Fresh installation and native consumer qualification on other hosts",
+    "Physical audio, window transitions, sustained FPS, broader games and campaigns",
+    "Developer ID and notarization"
+  ],
+  "scope": "Finite packaged-GS dependency closure with previously discovered generated sources; EE/VU, GS and game host recompiled. Does not certify a clean machine, fresh ISO pipeline, physical AV/FPS, campaigns or complete M7.",
+  "milestones_complete": false
+}

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Dependências GS/Metal no pacote:** headers, oito dylibs e avisos nas
+  versões fixadas, com importação CMake explícita e verificação Rust antes/depois
+  do build. Prefixo incompleto/adulterado é recusado sem fallback instalado;
+  ferramentas/SDK e instalação limpa completa mantêm critérios próprios.
+
 - **Atualização ISO nativa:** `compile-vu` e `refresh-runtime` aceitam
   `--native-gs --source-archive`. Reutilizam os inputs de descoberta no
   pipeline original sem nova exploração, com stage separado e origem v3.

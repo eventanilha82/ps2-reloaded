@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 22/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 23/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -12,6 +12,7 @@ já existe; os quatro candidatos seguem sem teste, aguardando a ISO adicional.
 
 | Área | Estado |
 |---|---|
+| Dependências GS no Mac | Pacote inclui 82 headers, oito dylibs e avisos fixados. GoW II reconstrói GS/host com Homebrew/checkout/rede negados, EE/VU recompilados sem nova descoberta; boots 1×/2× e integridade conferidos. Cards/fontes AOT preservados; ferramentas/SDK, instalação limpa e AV/FPS mantêm critérios próprios. [Escopo](evidence/macos-gs-build-dependencies.json) |
 | VU AOT GoW II — Palace | 627 gravações/704 entradas; todas as 700 funções anteriores preservadas. Duas grades, elevador, olho do Colosso e transição para Eastern Ramparts em 2×: quatro intervalos, controle de input e rota fria até o snapshot 25.740 (parada 25.741) conservam estado inteiro, PCM, ciclos e 45 capturas pareadas; VU1 interpretada cai de 299 para zero. Saves adicionais, campanhas e AV/FPS abertos. [Escopo](evidence/vu-aot-gow2.json) |
 | Aritmética EE/ACC C113 | 380 linhas publicadas em 430 contextos/13.888 bytes; 40 falhas da base no gate novo e 16 restantes no diagnóstico anterior passam a zero. Histórico na CPU/contexto e snapshots 24–33; registros legados e máquina inteira própria conferidos. Flags aritméticos, VU, jogos/timing e FPS mantêm aceite próprio. [Escopo](evidence/ee-accumulator.json) |
 | Superfície Metal | Suspensão usa o ramo original de apresentação pulada e conserva a camada até a parada do owner. Controle com fila AppKit ocupada e NSView sem janela confirma progresso GS/VRAM e estado inteiro igual; runners dos GoWs conservam estado inteiro/PCM/ciclos/imagens em 2× e cache/cards na regressão C111. Áudio/minimizar/fullscreen reais seguem abertos. [Mecanismo](evidence/metal-surface-lifecycle.json) · [Jogos](evidence/metal-surface-games.json) |

@@ -411,6 +411,12 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
+- [x] Fechar os inputs de desenvolvimento do GS/Metal no pacote: 82 headers,
+  oito dylibs e avisos fixados. GoW II reconstrói GS/host sem Homebrew,
+  `pkg-config`, checkout ou rede, com EE/VU recompilados a partir da
+  descoberta/fontes anteriores; boots 1×/2× preservam cards e fontes AOT. Compilador/SDK e ferramentas instaladas continuam
+  necessários; instalação limpa completa permanece aberta.
+  [Escopo](evidence/macos-gs-build-dependencies.json).
 - [x] Candidatos base de CLI nos três hosts: inventário/notices por target,
   extração fora do checkout, fontes preparadas ali, doctor/inspect e controles
   de integridade/persistência. Consumo ISO→AOT pelo pacote e instalação limpa

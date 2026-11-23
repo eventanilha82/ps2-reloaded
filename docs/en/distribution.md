@@ -217,9 +217,11 @@ python3 scripts/package_macos.py --gs-source-archive "/path/pcsx2-original-sourc
 
 The packager checks revision/SHA-256 before compiling the CLI. Open sources
 go to `share/gs-source/pcsx2-source.tar.gz`; the three `.metallib` files go to
-`share/gs-metal/v2.8.2`. `package.json.native_gs` binds all four files to their
-pinned sources/resources and the GS GPL license. The ZIP retains adapter
-sources and notices; each game's runner is built locally.
+`share/gs-metal/v2.8.2`. Headers, eight original dylibs and the six libraries'
+notices go to `share/gs-macos`. Versions come from `pins.toml`;
+`native/gs_wgpu/dependencies/macos/headers.json` pins the headers.
+`package.json.native_gs` binds these files by SHA-256. The ZIP retains
+adapter sources/licenses; each game's runner is built locally.
 
 After checking the inventory and running bootstrap, opt-in consumption uses
 the same CLI actions:
@@ -232,13 +234,18 @@ the same CLI actions:
 
 Replace `GAME_ID` with the `game_id` reported by inspect/build.
 
-GS builds require `pkg-config` and headers/libraries at the versions pinned
-in `build_dependency` and `gs_macos_runtime`; the packager does not install
-them. Rust prefers packaged shaders and refuses altered, missing or linked
-inputs without hiding an incomplete package through developer-installation
-fallback. Built artifacts receive their own resources and dylib closure.
-This path remains experimental, with separate consumer, game, window/audio
-and performance acceptance.
+In new GS/Metal packages, Rust verifies the complete prefix before/after
+building and CMake imports explicit paths without `pkg-config` or Homebrew
+searches. Original install names resolve only to pinned libraries before
+preparing the runner's relative, signed runtime copy. Library implementation
+code is unchanged. Older packages and checkouts without this prefix retain
+their installed-dependency path.
+
+A present incomplete, altered or linked prefix is refused; a valid developer
+installation cannot conceal the damage. The Apple compiler/SDK, Python,
+CMake, Ninja and SDL/recompiler preparation are still required. This closes
+the package's graphics inputs; complete clean installation, games,
+window/audio and performance retain separate acceptance. [Build proof and limits](../evidence/macos-gs-build-dependencies.json).
 
 ## Current qualification
 

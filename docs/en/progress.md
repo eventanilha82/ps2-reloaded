@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 22, 2026. Decisions/mechanisms belong to technical pages;
+Checkpoint: November 23, 2026. Decisions/mechanisms belong to technical pages;
 numbers and limits to `../evidence/`; detailed history to Git/private state.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
@@ -12,6 +12,7 @@ already exists; all four candidates remain untested, awaiting another ISO.
 
 | Area | Status |
 |---|---|
+| Mac GS dependencies | Package includes 82 pinned headers, eight dylibs and notices. GoW II rebuilds GS/host with Homebrew/checkout/network denied, EE/VU recompiled without new discovery; 1×/2× boots and integrity checked. Cards/AOT sources retained; tools/SDK, clean installation and AV/FPS keep their own criteria. [Scope](../evidence/macos-gs-build-dependencies.json) |
 | GoW II VU AOT — Palace | 627 recordings/704 entries; all 700 previous whole functions preserved. Both gates, lift, Colossus eye and Eastern Ramparts transition at 2×: four intervals, input control and a cold route to snapshot 25,740 (halt 25,741) retain whole state, PCM, cycles and 45 paired captures; interpreted VU1 calls fall from 299 to zero. Additional saves, campaigns and AV/FPS remain open. [Scope](../evidence/vu-aot-gow2.json) |
 | EE/ACC arithmetic C113 | 380 published rows in 430 contexts/13,888 bytes; 40 baseline failures in the new gate and 16 remaining in the prior diagnostic reach zero. CPU/context history and snapshots 24–33; legacy records and an own whole machine checked. Arithmetic flags, VU, games/timing and FPS retain separate acceptance. [Scope](../evidence/ee-accumulator.json) |
 | Metal surface | Suspension uses original skipped presentation and retains the layer until owner stop. Busy AppKit-queue control with a parentless NSView confirms GS/VRAM progress and equal whole state; GoW runners retain whole state/PCM/cycles/images at 2× and cache/cards in the C111 regression. Real audio/minimize/fullscreen remain open. [Mechanism](../evidence/metal-surface-lifecycle.json) · [Games](../evidence/metal-surface-games.json) |

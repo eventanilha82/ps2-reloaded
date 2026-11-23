@@ -344,8 +344,10 @@ com fontes e bytes fixados em `pins.toml`. O fechamento inclui Brotli e
 SharpYUV. Caminhos de carregamento são relativos; as cópias recebem assinatura
 ad hoc e viajam com cada launch copy. Receipts antigos conservam seu contrato
 de bibliotecas externas; `build-gs` gera a versão independente.
-Headers e pacotes de desenvolvimento continuam necessários para compilar;
-o comando não instala ferramentas. [Distribuição e escopo](distribution.md#bibliotecas-do-gsmetal).
+O pacote GS/Metal pode fornecer headers e bibliotecas fixados em
+`share/gs-macos`; Rust verifica seu inventário antes/depois do build e CMake
+importa esse prefixo sem `pkg-config`. Sem prefixo, o checkout usa os pacotes
+de desenvolvimento instalados. O comando não instala ferramentas. [Distribuição e escopo](distribution.md#bibliotecas-do-gsmetal).
 
 `python3 scripts/gs_native_smoke.py --source-archive "$PCSX2_ARCHIVE"` verifica
 o fluxo real em projeto isolado com ELF/ISO próprios, escalas 1×/2×/4×,

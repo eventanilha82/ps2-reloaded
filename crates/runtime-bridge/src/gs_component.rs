@@ -145,6 +145,11 @@ pub(crate) fn component(
             (path, BTreeMap::new(), BTreeMap::new(), files)
         }
     };
+    let macos_build_prefix = if matches!(backend, Backend::Metal | Backend::Wgpu) {
+        crate::macos_libraries::build_prefix(&ctx.project)?
+    } else {
+        None
+    };
     let pins: Pins = toml::from_str(include_str!("../../../third_party/pins.toml"))?;
     let packages: &[Package] = match backend {
         Backend::Vulkan => &pins.linux_build_dependency,
@@ -226,6 +231,14 @@ pub(crate) fn component(
         "tests/ProbeContext.h",
     ] {
         inputs.insert(name.to_owned(), sha256(&component.join(name))?);
+    }
+    if macos_build_prefix.is_some() {
+        for name in [
+            "dependencies/macos/packages.cmake",
+            "dependencies/macos/headers.json",
+        ] {
+            inputs.insert(name.to_owned(), sha256(&component.join(name))?);
+        }
     }
     if backend == Backend::Direct3d12 {
         for name in [
@@ -337,7 +350,16 @@ pub(crate) fn component(
         ))?
     } else {
         identity
-    }; // Preserve existing Metal/Vulkan cache identities.
+    }; // Preserve existing developer Metal/Vulkan cache identities.
+    let identity = if let Some(prefix) = &macos_build_prefix {
+        serde_json::to_vec(&(
+            &identity,
+            prefix,
+            inputs.get("dependencies/macos/headers.json"),
+        ))?
+    } else {
+        identity
+    };
     let input_revision = identify::hex(&identify::sha256(&serde_json::to_vec(&inputs)?));
     let revision = identify::hex(&identify::sha256(&identity));
     let parent = gs_source::cache_base(ctx)?.join("component");
@@ -441,6 +463,12 @@ pub(crate) fn component(
             package.name, package.pkg_config, package.version
         ));
     }
+    if let Some(prefix) = &macos_build_prefix {
+        configure.arg(format!(
+            "-DPS2_GS_MACOS_PREFIX={}",
+            gs_windows::cmake_path(prefix)?
+        ));
+    }
     verify_inputs(ctx, &inputs)?;
     ensure!(
         run_logged(&mut configure, &log, Some(Duration::from_secs(90)), cancel)?.success(),
@@ -458,6 +486,12 @@ pub(crate) fn component(
         "GS build failed; see {}",
         log.display()
     );
+    if macos_build_prefix.is_some() {
+        ensure!(
+            crate::macos_libraries::build_prefix(&ctx.project)? == macos_build_prefix,
+            "Packaged macOS GS dependencies changed during build"
+        );
+    }
     gs_source::verify_prepared(&prepared.source, cancel)?;
     if let Some(expected) = &shader_compiler {
         ensure!(
@@ -589,7 +623,7 @@ pub(crate) fn component(
             "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":8,
         "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"inputs":inputs,"input_revision":input_revision,
         "resource_directory":resources,"metal_resource_files":metal_files,"vulkan_resource_files":vulkan_files,"auxiliary_library_sha256":auxiliary_libraries,"shader_compiler_source":shader_compiler,
-            "developer_packages":packages,"linked_library_sha256":libraries,
+            "developer_packages":packages,"linked_library_sha256":libraries,"macos_build_prefix":macos_build_prefix,
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
             "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_frame_history_header_sha256":frame_history_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":metal_init_source_hash,"GS_vulkan_feedback_source_sha256":vulkan_feedback_source_hash,"active_tree_sha256":prepared.active_tree_sha256,

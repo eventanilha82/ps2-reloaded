@@ -215,9 +215,11 @@ python3 scripts/package_macos.py --gs-source-archive "/caminho/pcsx2-original-so
 
 O empacotador confere revisão e SHA-256 antes de compilar a CLI. As fontes
 abertas seguem em `share/gs-source/pcsx2-source.tar.gz`; os três `.metallib`,
-em `share/gs-metal/v2.8.2`. `package.json.native_gs` vincula os quatro arquivos
-às fontes/recursos fixados e à licença GPL do GS. O ZIP conserva as fontes do
-adaptador e os avisos; o runner de cada jogo é construído localmente.
+em `share/gs-metal/v2.8.2`. Headers, oito dylibs originais e avisos das seis
+bibliotecas seguem em `share/gs-macos`. As versões vêm de `pins.toml`; o
+inventário `native/gs_wgpu/dependencies/macos/headers.json` fixa os headers.
+`package.json.native_gs` vincula esses arquivos por SHA-256. O ZIP conserva
+fontes/licenças do adaptador; o runner de cada jogo é construído localmente.
 
 Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:
@@ -230,13 +232,18 @@ as mesmas ações da CLI:
 
 Use em `GAME_ID` o `game_id` informado por inspect/build.
 
-O build GS requer `pkg-config` e os headers/bibliotecas nas versões fixadas
-em `build_dependency` e `gs_macos_runtime`; eles não são instalados pelo
-empacotador. Rust prefere os shaders do pacote e recusa dados alterados,
-ausentes ou vinculados, sem recorrer à instalação de desenvolvimento para
-ocultar um pacote incompleto. Os artefatos construídos recebem recursos e
-fechamento de dylibs próprios. O caminho continua experimental e mantém
-aceite de consumo, jogos, janela/áudio e desempenho separado.
+No pacote GS/Metal novo, Rust verifica o prefixo inteiro antes/depois do
+build e CMake importa os caminhos explícitos, sem `pkg-config` ou busca no
+Homebrew. Os install names originais são resolvidos apenas para as bibliotecas
+fixadas antes de preparar a cópia relativa e assinada do runner. Nenhum código
+das bibliotecas é alterado. Pacotes anteriores e o checkout sem esse prefixo
+continuam usando as dependências instaladas.
+
+Prefixo presente incompleto, adulterado ou com links é recusado; uma instalação
+válida no desenvolvedor não encobre a falha. Compilador/SDK Apple, Python,
+CMake, Ninja e preparação de SDL/recompiladores continuam necessários. Isso
+fecha os inputs gráficos do pacote; instalação limpa completa, jogos,
+janela/áudio e desempenho conservam aceite próprio. [Prova e limites do build](evidence/macos-gs-build-dependencies.json).
 
 ## Qualificação atual
 

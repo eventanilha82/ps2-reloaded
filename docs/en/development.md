@@ -342,8 +342,11 @@ owner thread. Audio shortages and FPS have separate gates. New builds retain eig
 source identities and bytes pinned in `pins.toml`. The closure includes
 Brotli and SharpYUV. Load paths are relative; copies receive ad hoc signatures
 and travel with every launch copy. Older receipts retain their external-library
-contract; `build-gs` produces the independent version. Developer headers and
-packages remain necessary to compile; the command installs no tools.
+contract; `build-gs` produces the independent version. GS/Metal packages
+can provide pinned headers/libraries in `share/gs-macos`; Rust verifies the
+inventory before/after building and CMake imports it without `pkg-config`.
+Without the prefix, checkouts use installed development packages. The
+command installs no tools.
 [Distribution and scope](distribution.md#gsmetal-libraries).
 
 `python3 scripts/gs_native_smoke.py --source-archive "$PCSX2_ARCHIVE"` checks

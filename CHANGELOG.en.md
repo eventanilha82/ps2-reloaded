@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Packaged GS/Metal dependencies:** pinned headers, eight dylibs and
+  notices, explicit CMake imports and Rust verification before/after building.
+  Incomplete/altered prefixes are refused without installed fallback;
+  tools/SDK and complete clean installation retain separate criteria.
+
 - **Native ISO updates:** `compile-vu` and `refresh-runtime` accept
   `--native-gs --source-archive`. They reuse discovery inputs in the original
   pipeline without new exploration, with a separate stage and origin v3.

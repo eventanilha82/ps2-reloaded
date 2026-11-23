@@ -12,6 +12,7 @@ import tomllib
 
 sys.dont_write_bytecode = True
 from repo_check import check
+import macos_gs_dependencies
 from workspace_paths import private_path
 from package_common import (copy_regular, digest, file_inventory, package_member,
                             rust_notices, verify_inventory)
@@ -30,7 +31,10 @@ def verify(directory, *, installed=False):
     if 'native_gs' in metadata:
         if not {'third_party/pins.toml', 'native/gs_wgpu/source.json'} <= expected.keys():
             raise ValueError('Native GS package is missing its source inventory')
-        native = native_gs_metadata(root)
+        bundled = metadata['native_gs'].get('build_headers_libraries_bundled', False)
+        native = native_gs_metadata(root, bundled=bundled)
+        if bundled:
+            macos_gs_dependencies.inputs(root, require_packaged=True)
         if metadata['native_gs'] != native or any(
                 expected.get(name, {}).get('sha256') != checksum
                 for name, checksum in native['files'].items()):
@@ -38,7 +42,7 @@ def verify(directory, *, installed=False):
     return metadata
 
 
-def native_gs_metadata(root):
+def native_gs_metadata(root, *, bundled=False):
     """Describe only the pinned, open-source GS archive and matching shaders."""
     pins = tomllib.loads((root / 'third_party/pins.toml').read_text())
     metal = pins['gs_metal']
@@ -56,15 +60,19 @@ def native_gs_metadata(root):
     archive = 'share/gs-source/pcsx2-source.tar.gz'
     files = {archive: source['source_sha256']}
     files.update({str(directory / name): expected for name, expected in metal['files'].items()})
+    if bundled:
+        spec, _, dependencies = macos_gs_dependencies.specification(root)
+        files.update({f"{spec['prefix']}/{name}": checksum
+                      for name, (_, checksum) in dependencies.items()})
     return {'backend': 'metal', 'experimental': True, 'version': source['version'],
             'source_commit': source['commit'], 'source_url': source['source_url'],
             'license': source['license'], 'source_archive': archive,
             'metal_resource_directory': str(directory), 'files': files,
-            'build_headers_libraries_bundled': False, 'default_backend_changed': False}
+            'build_headers_libraries_bundled': bundled, 'default_backend_changed': False}
 
 
-def native_gs_inputs(root, archive):
-    metadata = native_gs_metadata(root)
+def native_gs_inputs(root, archive, *, dependencies=False):
+    metadata = native_gs_metadata(root, bundled=dependencies)
     pins = tomllib.loads((root / 'third_party/pins.toml').read_text())
     metal = pins['gs_metal']
     packaged = private_path(root, metal['package_resources_dir'])
@@ -82,6 +90,9 @@ def native_gs_inputs(root, archive):
         if (source.is_symlink() or not source.is_file() or
                 not 0 < source.stat().st_size <= 64 * 1024 * 1024 or digest(source) != expected):
             raise ValueError(f'Native GS package input differs from its pin: {name}')
+    if dependencies:
+        _, dependency_rows = macos_gs_dependencies.inputs(root)
+        rows.extend(dependency_rows)
     return metadata, rows
 
 
@@ -105,7 +116,7 @@ def build(gs_source_archive=None):
     if sys.platform != 'darwin' or platform.machine() != 'arm64':
         raise ValueError('This package requires an actual macOS ARM64 host')
     validate_output_paths(ROOT)
-    native = native_gs_inputs(ROOT, gs_source_archive) if gs_source_archive else None
+    native = native_gs_inputs(ROOT, gs_source_archive, dependencies=True) if gs_source_archive else None
     names, errors = check(ROOT)
     if errors:
         raise ValueError('\n'.join(errors))
@@ -142,7 +153,7 @@ def build(gs_source_archive=None):
     files = file_inventory(output)
     metadata = {'schema': 1, 'platform': 'macos-aarch64', 'source_commit': commit,
                 'source_worktree_dirty': dirty, 'signing': 'ad-hoc-local', 'notarized': False,
-                'scope': 'Framework candidate. Requires local pinned native dependencies and the player own inputs. No game compatibility certification.',
+                'scope': 'Framework candidate. Requires installed compiler/build tools and the player own inputs. Native GS packages include pinned development headers/libraries. No game compatibility certification.',
                 'rust_notices': notices, 'files': files}
     if native:
         metadata['native_gs'] = native[0]
@@ -171,7 +182,7 @@ def main():
     mode.add_argument('--verify-installed', type=Path,
                       help='Verify installed payload without scanning build/save data')
     mode.add_argument('--gs-source-archive', type=Path,
-                      help='Include the pinned GS source archive and matching installed Metal shaders')
+                      help='Include pinned GS sources, Metal shaders, development headers and runtime libraries')
     args = parser.parse_args()
     if args.verify or args.verify_installed:
         metadata = verify(args.verify or args.verify_installed, installed=bool(args.verify_installed))
