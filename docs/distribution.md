@@ -234,16 +234,24 @@ Use em `GAME_ID` o `game_id` informado por inspect/build.
 
 No pacote GS/Metal novo, Rust verifica o prefixo inteiro antes/depois do
 build e CMake importa os caminhos explícitos, sem `pkg-config` ou busca no
-Homebrew. Os install names originais são resolvidos apenas para as bibliotecas
-fixadas antes de preparar a cópia relativa e assinada do runner. Nenhum código
-das bibliotecas é alterado. Pacotes anteriores e o checkout sem esse prefixo
-continuam usando as dependências instaladas.
+Homebrew. Antes da ligação do componente/host, prepara cópias privadas e
+assinadas das bibliotecas com install names relativos. O CMake usa essas
+cópias também nas rodadas de descoberta; identidade e diretório ficam ligados
+ao cache do componente. A finalização audita o fechamento real e reutiliza
+o mesmo conjunto junto ao runner, com rpath relativo. O prefixo original e
+os hashes de entrada permanecem intactos. Pacotes anteriores e o checkout
+sem esse prefixo continuam usando as dependências instaladas.
 
 Prefixo presente incompleto, adulterado ou com links é recusado; uma instalação
-válida no desenvolvedor não encobre a falha. Compilador/SDK Apple, Python,
-CMake, Ninja e preparação de SDL/recompiladores continuam necessários. Isso
-fecha os inputs gráficos do pacote; instalação limpa completa, jogos,
-janela/áudio e desempenho conservam aceite próprio. [Prova e limites do build](evidence/macos-gs-build-dependencies.json).
+válida no desenvolvedor não encobre a falha. O pacote nativo também inclui
+CMake 4.1.3 e Ninja 1.13.0, copiados das distribuições instaladas e fixados
+por inventário. `bootstrap.sh --dependencies-only` verifica
+`share/macos-build-tools` e prepara cópias privadas em `.tools`, sem baixar
+CMake/Ninja. O binário CMake, seus recursos e avisos acompanham o pacote;
+Git, Python 3.11+ e compilador/SDK Apple continuam como pré-requisitos.
+SDL e recompiladores são construídos localmente. A execução pelo cache
+dispensa essas ferramentas de build. Instalação limpa completa, jogos,
+janela/áudio e desempenho conservam aceite próprio. [Primeiro build e refresh](evidence/macos-fresh-install.json) · [Inputs GS](evidence/macos-gs-build-dependencies.json).
 
 ## Qualificação atual
 
@@ -280,9 +288,10 @@ retido mantém aceite próprio.
 
 Consumo nativo GS/Metal e atualização no mesmo caminho conservam sua
 [qualificação anterior](evidence/macos-c60-update.json), com ferramentas
-preparadas, AOT dos dois GoWs e dados persistentes. O pacote base atual tem
-aceite próprio de CLI; seu fluxo ISO→AOT→execução, atualização recuperável,
-jogos e dispositivos físicos permanecem abertos.
+preparadas, AOT dos dois GoWs e dados persistentes. O pacote Mac atual também
+confere bootstrap, primeiro build desde a ISO e refresh de GoW II em estado novo.
+Instalação em outra máquina, atualização ampliada, jogos nos demais hosts e
+dispositivos físicos permanecem abertos.
 
 ## Bibliotecas do GS/Metal
 

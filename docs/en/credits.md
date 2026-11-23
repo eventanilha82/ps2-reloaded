@@ -85,6 +85,15 @@ Gitleaks 8.30.1 scans for secrets before push and in CI. Rust packages are
 identified individually in the Cargo inventory; Gitleaks and build tools
 serve development tasks.
 
+Native macOS packages redistribute CMake 4.1.3 and Ninja 1.13.0 from the
+[scikit-build distributions](https://github.com/scikit-build), retaining
+original notices. CMake retains BSD-3-Clause and component terms; its Python
+distribution adds Apache-2.0. Ninja retains Apache-2.0, with contributions
+from Ninja, Kitware and scikit-build; the installed binary reports
+`1.13.0.git.kitware.jobserver-pipe-1`. Resources/licenses are verified through
+`macos_build_tools` pins. These tools prepare builds and are not linked
+into game executables.
+
 [ps2autotests — unknownbrackets and contributors](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
 provides the hardware observations used by FPU control, MUL.S/MULA.S, DIV.S/SQRT.S/RSQRT.S
 and DMA/VIF oracles. The CLIP gate also reuses VU programs and the original

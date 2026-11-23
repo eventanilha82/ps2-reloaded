@@ -2,7 +2,7 @@
 //! Only private build/launch copies are edited; installed libraries stay read-only.
 use crate::{ContextPaths, gs_source, native_arch, run_logged, sha256};
 use anyhow::{Context, Result, ensure};
-use rea_launcher::identify;
+use rea_launcher::{fsx, identify, instance};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -37,6 +37,42 @@ pub(crate) struct Bundle {
     pub files: BTreeMap<String, String>,
     input_files: BTreeMap<String, String>,
     pins_sha256: String,
+}
+
+/// Private, relocated libraries shared by component checks and discovery.
+/// The Bundle retains the original pins separately from the relocated hashes.
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct LinkLibraries {
+    pub bundle: Bundle,
+    pub directory: PathBuf,
+}
+impl LinkLibraries {
+    pub(crate) fn verify(&self) -> Result<()> {
+        ensure!(
+            self.directory.file_name().and_then(|n| n.to_str()) == Some(&self.bundle.identity),
+            "macOS link library directory differs from its identity"
+        );
+        self.bundle.verify(&self.directory)
+    }
+    fn inputs(&self) -> BTreeMap<String, Input> {
+        self.bundle
+            .files
+            .iter()
+            .filter(|(name, _)| name.ends_with(".dylib"))
+            .map(|(name, hash)| {
+                (
+                    name.clone(),
+                    Input {
+                        source: self.directory.join(name),
+                        hash: hash.clone(),
+                        target: name.clone(),
+                        library: true,
+                    },
+                )
+            })
+            .collect()
+    }
 }
 
 fn digest(value: &impl Serialize) -> Result<String> {
@@ -412,12 +448,13 @@ impl Tools<'_> {
         Ok(())
     }
 }
-fn expand(name: &str, loader: &Path, executable: &Path) -> Result<PathBuf> {
+fn expand(name: &str, loader: &Path, executable: Option<&Path>) -> Result<PathBuf> {
     if let Some(tail) = name.strip_prefix("@loader_path/") {
         return Ok(loader.parent().context("No loader parent")?.join(tail));
     }
     if let Some(tail) = name.strip_prefix("@executable_path/") {
         return Ok(executable
+            .context("Executable-relative load without an executable")?
             .parent()
             .context("No executable parent")?
             .join(tail));
@@ -428,7 +465,12 @@ fn expand(name: &str, loader: &Path, executable: &Path) -> Result<PathBuf> {
     );
     Ok(name.into())
 }
-fn resolve(name: &str, loader: &Path, executable: &Path, rpaths: &[String]) -> Result<PathBuf> {
+fn resolve(
+    name: &str,
+    loader: &Path,
+    executable: Option<&Path>,
+    rpaths: &[String],
+) -> Result<PathBuf> {
     let paths = if let Some(tail) = name.strip_prefix("@rpath/") {
         rpaths
             .iter()
@@ -458,7 +500,11 @@ struct Image {
     metadata: MachO,
     rewrites: BTreeMap<String, String>,
 }
-fn closure(tools: &Tools<'_>, runner: &Path, rows: &BTreeMap<String, Input>) -> Result<Vec<Image>> {
+fn closure(
+    tools: &Tools<'_>,
+    runner: Option<&Path>,
+    rows: &BTreeMap<String, Input>,
+) -> Result<Vec<Image>> {
     let libraries: BTreeMap<_, _> = rows
         .values()
         .filter(|i| i.library)
@@ -475,8 +521,11 @@ fn closure(tools: &Tools<'_>, runner: &Path, rows: &BTreeMap<String, Input>) -> 
             "Ambiguous pinned macOS install name"
         );
     }
-    let executable = runner.canonicalize()?;
-    let mut pending = vec![executable.clone()];
+    let executable = runner.map(Path::canonicalize).transpose()?;
+    let mut pending = match &executable {
+        Some(path) => vec![path.clone()],
+        None => libraries.keys().cloned().collect(),
+    };
     let mut images = BTreeMap::new();
     while let Some(source) = pending.pop() {
         if images.contains_key(&source) {
@@ -489,7 +538,7 @@ fn closure(tools: &Tools<'_>, runner: &Path, rows: &BTreeMap<String, Input>) -> 
         let metadata = tools.inspect(&source)?;
         let name = libraries.get(&source).cloned();
         ensure!(
-            (source == executable && metadata.id.is_none())
+            (Some(&source) == executable.as_ref() && metadata.id.is_none())
                 || (name.is_some() && metadata.id.is_some()),
             "Unsupported Mach-O dependency type"
         );
@@ -500,7 +549,7 @@ fn closure(tools: &Tools<'_>, runner: &Path, rows: &BTreeMap<String, Input>) -> 
             }
             let path = match aliases.get(load) {
                 Some(path) => path.clone(),
-                None => resolve(load, &source, &executable, &metadata.rpaths)?,
+                None => resolve(load, &source, executable.as_deref(), &metadata.rpaths)?,
             };
             let target = libraries
                 .get(&path)
@@ -518,7 +567,7 @@ fn closure(tools: &Tools<'_>, runner: &Path, rows: &BTreeMap<String, Input>) -> 
         );
     }
     ensure!(
-        images.len() == libraries.len() + 1,
+        images.len() == libraries.len() + usize::from(runner.is_some()),
         "Pinned GS runtime libraries differ from the linked closure"
     );
     Ok(images.into_values().collect())
@@ -681,30 +730,15 @@ fn unique(parent: &Path) -> Result<PathBuf> {
     Ok(path)
 }
 
-pub(crate) fn prepare(
-    ctx: &ContextPaths,
-    runner: &Path,
-    log: &Path,
-    cancel: &AtomicBool,
+fn prepare_bundle(
+    tools: &Tools<'_>,
+    packaging: &Path,
+    pins: &Pins,
+    rows: &BTreeMap<String, Input>,
+    images: &[Image],
 ) -> Result<(Bundle, PathBuf)> {
-    ensure!(
-        std::env::consts::OS == "macos" && std::env::consts::ARCH == "aarch64",
-        "macOS runtime packaging requires ARM64 macOS"
-    );
-    let pins = pins()?;
-    let rows = inputs(&ctx.project, &pins)?;
-    verify_sources(&rows)?;
-    let parent = runner.parent().context("GS runner has no directory")?;
-    let tools = Tools {
-        ctx,
-        directory: parent,
-        log,
-        cancel,
-    };
-    let images = closure(&tools, runner, &rows)?;
-    let packaging = parent.join("runtime-packaging");
-    gs_source::private_directory(&packaging)?;
-    let pending = unique(&packaging)?;
+    gs_source::private_directory(packaging)?;
+    let pending = unique(packaging)?;
     let built = (|| -> Result<Bundle> {
         for input in rows.values() {
             let path = pending.join(&input.target);
@@ -723,10 +757,10 @@ pub(crate) fn prepare(
         fs::write(pending.join("notices/README.txt"), credits)?;
         for image in images.iter().filter(|i| i.name.is_some()) {
             let path = pending.join(image.name.as_ref().unwrap());
-            edit(&tools, &path, image, None)?;
+            edit(tools, &path, image, None)?;
             tools.sign(&path)?;
         }
-        verify_sources(&rows)?;
+        verify_sources(rows)?;
         let mut files = BTreeMap::new();
         for name in rows
             .values()
@@ -743,7 +777,7 @@ pub(crate) fn prepare(
                 .iter()
                 .map(|(key, i)| (key.clone(), i.hash.clone()))
                 .collect(),
-            pins_sha256: digest(&pins)?,
+            pins_sha256: digest(pins)?,
         };
         bundle.identity = bundle.calculated_identity()?;
         bundle.verify(&pending)?;
@@ -763,13 +797,112 @@ pub(crate) fn prepare(
     } else {
         fs::rename(&pending, &directory)?;
     }
+    Ok((bundle, directory))
+}
+
+/// Prepare once before any component or host link. The raw package prefix is
+/// immutable; only these private copies receive relative IDs and signatures.
+pub(crate) fn prepare_for_link(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<LinkLibraries> {
+    ensure!(
+        cfg!(all(target_os = "macos", target_arch = "aarch64")),
+        "macOS link library preparation requires ARM64 macOS"
+    );
+    let pins = pins()?;
+    let rows = inputs(&ctx.project, &pins)?;
+    verify_sources(&rows)?;
+    let base = gs_source::cache_base(ctx)?.join("macos-libraries");
+    gs_source::private_directory(&base)?;
+    // Bump the recipe revision if the preparation algorithm changes.
+    let recipe = digest(&(1_u32, digest(&pins)?))?;
+    let parent = base.join(recipe);
+    gs_source::private_directory(&parent)?;
+    let lock = parent.join("prepare.lock");
+    gs_source::private_mutable_file(&lock)?;
+    let guard = instance::single_at(&lock)?;
+    ensure!(
+        guard.is_held(),
+        "Another macOS library preparation is active"
+    );
+    let manifest = parent.join("link.json");
+    gs_source::private_mutable_file(&manifest)?;
+    let packaging = parent.join("runtime-packaging");
+    if manifest.try_exists()? {
+        ensure!(
+            fs::metadata(&manifest)?.len() <= 1024 * 1024,
+            "Excessive macOS link manifest"
+        );
+        let prepared: LinkLibraries = serde_json::from_slice(&fs::read(&manifest)?)?;
+        ensure!(
+            prepared.directory == packaging.join(&prepared.bundle.identity),
+            "macOS link manifest points outside its build cache"
+        );
+        prepared.verify()?;
+        verify_sources(&rows)?;
+        return Ok(prepared);
+    }
+    let log = parent.join("prepare.log");
+    gs_source::private_mutable_file(&log)?;
+    let tools = Tools {
+        ctx,
+        directory: &parent,
+        log: &log,
+        cancel,
+    };
+    let images = closure(&tools, None, &rows)?;
+    let (bundle, directory) = prepare_bundle(&tools, &packaging, &pins, &rows, &images)?;
+    let prepared = LinkLibraries { bundle, directory };
+    prepared.verify()?;
+    fsx::write_atomic(&manifest, serde_json::to_vec_pretty(&prepared)?)?;
+    Ok(prepared)
+}
+
+pub(crate) fn prepare(
+    ctx: &ContextPaths,
+    runner: &Path,
+    log: &Path,
+    cancel: &AtomicBool,
+    linked: Option<&LinkLibraries>,
+) -> Result<(Bundle, PathBuf)> {
+    ensure!(
+        std::env::consts::OS == "macos" && std::env::consts::ARCH == "aarch64",
+        "macOS runtime packaging requires ARM64 macOS"
+    );
+    let pins = pins()?;
+    let rows = inputs(&ctx.project, &pins)?;
+    verify_sources(&rows)?;
+    let parent = runner.parent().context("GS runner has no directory")?;
+    let tools = Tools {
+        ctx,
+        directory: parent,
+        log,
+        cancel,
+    };
+    let (images, bundle, directory) = if let Some(linked) = linked {
+        linked.verify()?;
+        let images = closure(&tools, Some(runner), &linked.inputs())?;
+        (images, linked.bundle.clone(), linked.directory.clone())
+    } else {
+        // Existing developer builds and legacy receipts retain their path.
+        let images = closure(&tools, Some(runner), &rows)?;
+        let (bundle, directory) = prepare_bundle(
+            &tools,
+            &parent.join("runtime-packaging"),
+            &pins,
+            &rows,
+            &images,
+        )?;
+        (images, bundle, directory)
+    };
     let executable = images
         .iter()
         .find(|i| i.name.is_none())
         .context("No executable in library closure")?;
     edit(&tools, runner, executable, Some(&bundle.identity))?;
-    // This build-local copy lets the postprocessed executable run before install.
     bundle.copy_to(&directory, &parent.join("libraries"))?;
+    verify_sources(&rows)?;
+    if let Some(linked) = linked {
+        linked.verify()?;
+    }
     Ok((bundle, directory))
 }
 
@@ -865,6 +998,150 @@ mod tests {
         Ok(())
     }
 
+    #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+    #[test]
+    fn private_libraries_can_link_and_execute_without_the_original_prefix() -> Result<()> {
+        struct Temporary(PathBuf);
+        impl Drop for Temporary {
+            fn drop(&mut self) {
+                let _ = fs::remove_dir_all(&self.0);
+            }
+        }
+        let root = Temporary(
+            Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../.work/macos-library-tests")
+                .join(format!(
+                    "link-{}-{} d'Ação",
+                    std::process::id(),
+                    SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+                )),
+        );
+        fs::create_dir_all(&root.0)?;
+        let original = root.0.join("original");
+        let relocated = root.0.join("relocated");
+        fs::create_dir(&original)?;
+        fs::create_dir(&relocated)?;
+        let ctx = ContextPaths {
+            project: root.0.clone(),
+            state: root.0.join("state"),
+        };
+        let cancel = AtomicBool::new(false);
+        let log = root.0.join("tools.log");
+        let tools = Tools {
+            ctx: &ctx,
+            directory: &root.0,
+            log: &log,
+            cancel: &cancel,
+        };
+        let a = original.join("libown_a.dylib");
+        let b = original.join("libown_b.dylib");
+        let source = root.0.join("own.c");
+        fs::write(&source, "int own_a(void) { return 17; }\n")?;
+        tools.run(
+            "/usr/bin/clang",
+            &[
+                "-dynamiclib".into(),
+                source.as_os_str().into(),
+                "-o".into(),
+                a.as_os_str().into(),
+                "-Wl,-install_name".into(),
+                format!("-Wl,{}", a.display()).into(),
+            ],
+        )?;
+        fs::write(
+            &source,
+            "extern int own_a(void); int own_b(void) { return own_a()+25; }\n",
+        )?;
+        tools.run(
+            "/usr/bin/clang",
+            &[
+                "-dynamiclib".into(),
+                source.as_os_str().into(),
+                a.as_os_str().into(),
+                "-o".into(),
+                b.as_os_str().into(),
+                "-Wl,-install_name".into(),
+                format!("-Wl,{}", b.display()).into(),
+            ],
+        )?;
+        let original_hashes = [sha256(&a)?, sha256(&b)?];
+        let rows: BTreeMap<_, _> = [&a, &b]
+            .into_iter()
+            .map(|path| {
+                let name = path.file_name().unwrap().to_str().unwrap().to_owned();
+                Ok((
+                    name.clone(),
+                    Input {
+                        source: path.clone(),
+                        hash: sha256(path)?,
+                        target: name,
+                        library: true,
+                    },
+                ))
+            })
+            .collect::<Result<_>>()?;
+        // Prepare the transitive closure before an executable exists.
+        let images = closure(&tools, None, &rows)?;
+        assert_eq!(images.len(), 2);
+        for image in &images {
+            let name = image.name.as_ref().unwrap();
+            let path = relocated.join(name);
+            fs::copy(original.join(name), &path)?;
+            edit(&tools, &path, image, None)?;
+            tools.sign(&path)?;
+        }
+        assert_eq!(original_hashes, [sha256(&a)?, sha256(&b)?]);
+        // Removing access to the old install prefix catches absolute imports.
+        fs::rename(&original, root.0.join("parked-original"))?;
+        fs::write(
+            &source,
+            "#include <stdio.h>\nextern int own_b(void); int main(void) { printf(\"%d\\n\", own_b()); return 0; }\n",
+        )?;
+        let runner = root.0.join("own-runner");
+        tools.run(
+            "/usr/bin/clang",
+            &[
+                source.as_os_str().into(),
+                relocated.join("libown_b.dylib").into_os_string(),
+                "-o".into(),
+                runner.as_os_str().into(),
+                "-Wl,-rpath".into(),
+                format!("-Wl,{}", relocated.display()).into(),
+            ],
+        )?;
+        tools.sign(&runner)?;
+        let rows: BTreeMap<_, _> = ["libown_a.dylib", "libown_b.dylib"]
+            .into_iter()
+            .map(|name| {
+                Ok((
+                    name.into(),
+                    Input {
+                        source: relocated.join(name),
+                        hash: sha256(&relocated.join(name))?,
+                        target: name.into(),
+                        library: true,
+                    },
+                ))
+            })
+            .collect::<Result<_>>()?;
+        let images = closure(&tools, Some(&runner), &rows)?;
+        assert_eq!(images.len(), 3);
+        assert!(tools.run(runner.to_str().unwrap(), &[])?.contains("42\n"));
+        // Final packaging replaces the temporary build rpath by a relative one.
+        let identity = "own-bundle";
+        let installed = root.0.join("libraries").join(identity);
+        fs::create_dir_all(&installed)?;
+        for name in rows.keys() {
+            fs::copy(relocated.join(name), installed.join(name))?;
+        }
+        let executable = images.iter().find(|i| i.name.is_none()).unwrap();
+        edit(&tools, &runner, executable, Some(identity))?;
+        tools.sign(&runner)?;
+        fs::rename(&relocated, root.0.join("parked-relocated"))?;
+        assert!(tools.run(runner.to_str().unwrap(), &[])?.contains("42\n"));
+        Ok(())
+    }
+
     #[test]
     fn load_commands_preserve_spaces_weak_imports_and_separate_the_id() -> Result<()> {
         let text = "file:\nLoad command 0\n cmd LC_ID_DYLIB\n name /a dir/lib.dylib (offset 24)\nLoad command 1\n cmd LC_LOAD_WEAK_DYLIB\n name @rpath/other lib.dylib (offset 24)\nLoad command 2\n cmd LC_RPATH\n path @loader_path/a dir (offset 12)\n";
@@ -950,11 +1227,17 @@ mod tests {
             "@loader_path/../a dir".into(),
             "@executable_path/../b dir".into(),
         ];
-        assert!(resolve("@rpath/lib fixture.dylib", &loader, &loader, &paths).is_err());
-        assert!(resolve("@rpath/missing.dylib", &loader, &loader, &paths).is_err());
-        let found = resolve("@rpath/lib fixture.dylib", &loader, &loader, &paths[..1])?;
+        assert!(resolve("@rpath/lib fixture.dylib", &loader, Some(&loader), &paths).is_err());
+        assert!(resolve("@rpath/missing.dylib", &loader, Some(&loader), &paths).is_err());
+        let found = resolve(
+            "@rpath/lib fixture.dylib",
+            &loader,
+            Some(&loader),
+            &paths[..1],
+        )?;
         assert_eq!(found, root.join("a dir/lib fixture.dylib").canonicalize()?);
-        assert!(expand("relative-unbound.dylib", &loader, &loader).is_err());
+        assert!(expand("relative-unbound.dylib", &loader, Some(&loader)).is_err());
+        assert!(expand("@executable_path/lib fixture.dylib", &loader, None).is_err());
         Ok(())
     }
 }

@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "id": "macos-fresh-install",
+  "target": "macos-aarch64",
+  "backend": "metal",
+  "status": "qualified_pristine_package_preparation_first_ISO_build_and_refresh_on_prepared_host",
+  "source_base_commit": "2b5dc987b83f4341b77b59dea60719260144db79",
+  "source_worktree_dirty": true,
+  "qualified_source_files": {
+    "scripts/stage_macos_tools.py": "f5abb0725083bad3e23a42af9a9a09778cb511d6088ff5ae7569abce74836fa9",
+    "scripts/bootstrap.sh": "187f63e85d64b21129d1268300e452abb4c39600dfcd16d350dc335e6eaca3ff",
+    "scripts/package_macos.py": "3751dd4ea7b7d751827b4aa93960facd7c456db4c70c3e87156003a106c27e74",
+    "tests/test_macos_build_tools.py": "94fa7f55ca60fae292dec40ff269ca92e802bc302f6f3e89440f1801ccdc1547",
+    "tests/test_package.py": "28134bf617683f0c08a039749f1aea83377249a28db46991a01787aef9d5b6b2",
+    "third_party/pins.toml": "310f7ebfd39b3466ccd77db81b9e723bdd8963c354bf8e48bdc3f226bcb1aeba",
+    "crates/runtime-bridge/src/macos_libraries.rs": "78087d18c94a098b42ce2483c94775795a425ea2fcc55ea8ced166aef9cb3599",
+    "crates/runtime-bridge/src/gs_component.rs": "0d7aa17c83cbc1e946e7ceeb2dd403b4da29c3d6089721b85d5b685caaf4bb1d",
+    "crates/runtime-bridge/src/gs_runner.rs": "6dd89f5000d671845b44a79bae9db9f96b90bc99e2378d360c456b1f6761c60b",
+    "crates/runtime-bridge/src/gs_direct.rs": "14e5e007478138046a409dc127ed8f8dd8134a966194aeab0fb7d4f0fc718891",
+    "native/gs_wgpu/dependencies/macos/packages.cmake": "98ca9e7b5cd7cb66a60f68ab5fd9127ede683b19b7772d3d6c36f1f3944411ea"
+  },
+  "package": {
+    "archive": "dist/ps2-reloaded-macos-arm64-1795410839734574000.zip",
+    "sha256": "47d60f46d02af7642d440d0a3814aafef59fcd4431da5065435a3a5f71bba02c",
+    "bytes": 48037309,
+    "managed_files": 4727,
+    "CLI_sha256": "c84eb8681f78b39614be813997d81954df4f2c050c8d92f46b3ee352681fade5",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "all_ZIP_member_hashes_CRC_modes_verified": true
+  },
+  "inputs": {
+    "build_tool_inventory": {
+      "format": 1,
+      "package_prefix": "share/macos-build-tools",
+      "cmake_version": "4.1.3",
+      "ninja_version": "1.13.0",
+      "cmake_url": "https://github.com/scikit-build/cmake-python-distributions",
+      "ninja_url": "https://github.com/scikit-build/ninja-python-distributions",
+      "cmake_license": "BSD-3-Clause; bundled third-party notices; Apache-2.0 wheel packaging",
+      "ninja_license": "Apache-2.0",
+      "file_count": 3907,
+      "byte_count": 33771116,
+      "tree_sha256": "35e8675d1357c7de55dcc9b54cbca5c52051a448e235ae51cd36f8aa4e8d8cd5"
+    },
+    "GS_headers": 82,
+    "GS_original_dylibs": 8,
+    "GS_prefix": "share/gs-macos",
+    "build_tools_prefix": "share/macos-build-tools",
+    "installed_tools_read_only": true,
+    "global_installation_performed": false
+  },
+  "public_commands": [
+    "bash scripts/bootstrap.sh --dependencies-only",
+    "./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso ISO --frames 12000 --rounds 2 --spu2 pcsx2",
+    "./ps2-reloaded verify gow2 --native-gs",
+    "./ps2-reloaded run gow2 --native-gs --headless --frames 120 --scale SCALE --timeout 60",
+    "./ps2-reloaded refresh-runtime gow2 --native-gs --source-archive share/gs-source/pcsx2-source.tar.gz"
+  ],
+  "preparation": {
+    "extraction_path_has_spaces_apostrophe_and_non_ASCII": true,
+    "initial_work_cache_tools_absent": true,
+    "initial_game_AOT_receipt_and_save_absent": true,
+    "tools_staged_by_public_bootstrap": true,
+    "no_manual_tool_copy": true,
+    "no_pip_uv_venv_Rust_or_Cargo_install": true,
+    "CLI_preserved": true,
+    "SDL_and_recompilers_built_from_fresh_pinned_public_sources": true,
+    "bootstrap_network": "Allowed only during public source preparation; native build and runs deny network.",
+    "installed_prerequisites": [
+      "Git",
+      "Python3.11+",
+      "Apple compiler and SDK"
+    ],
+    "installed_tool_versions": {
+      "cmake": "cmake version 4.1.3",
+      "ninja": "1.13.0.git.kitware.jobserver-pipe-1"
+    }
+  },
+  "library_lifecycle": {
+    "raw_payload_hashes_and_original_notices_preserved": true,
+    "relocation_before_component_and_host_link": true,
+    "component_cache_binds_Bundle_and_directory": true,
+    "component_and_discovery_use_private_BUILD_RPATH": true,
+    "same_Bundle_reused_at_finalization": true,
+    "Bundle_format": 1,
+    "Bundle_identity": "5686b0e0755c11da5983c22aa984045369704a604efd8c4cdfaf5b70fa1d43b0",
+    "final_runner_relative_loads": true,
+    "existing_developer_path_and_optional_legacy_field_retained": true,
+    "library_implementation_changed": false,
+    "guest_or_renderer_implementation_changed": false
+  },
+  "isolation": {
+    "checkout_Homebrew_usr_local_reads_and_writes_denied": true,
+    "native_network_denied": true,
+    "original_ISO_write_denied": true,
+    "cargo_rustc_rustup_pip_pip3_uv_execution_denied": true,
+    "explicit_checkout_and_Homebrew_negative_read_controls_passed": true,
+    "HOME_overridden_by_test": false
+  },
+  "retail": {
+    "game": "God of War II",
+    "edition": "SCUS_974.81",
+    "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "mixer": "pcsx2",
+    "frames_per_round": 12000,
+    "max_rounds": 2,
+    "observed_final_discovery_frames": 12000,
+    "observed_final_discovery_cycles": 59044374363,
+    "discovery_stop": "frame limit reached",
+    "generated_cpp_units": 158,
+    "cold_runner_sha256": "6330a4baa7f75014e1f4b833a125fba8189cf2e98d3921eb242c62c23f9b4f68",
+    "refreshed_runner_sha256": "6330a4baa7f75014e1f4b833a125fba8189cf2e98d3921eb242c62c23f9b4f68",
+    "cold_cached_runs": [
+      {
+        "scale": 1,
+        "frames": 120,
+        "cycles": 593348951,
+        "stop": "frame limit reached",
+        "log_sha256": "b0862a2c4fe5c6c89d5d86e9e49d0c38a15b9e18e3e305fcd927ed92f70e9834"
+      },
+      {
+        "scale": 2,
+        "frames": 120,
+        "cycles": 593348951,
+        "stop": "frame limit reached",
+        "log_sha256": "d5402ebe13f45dceaf51b67781d1cc023993e090b960d75243ccec8b533dfdb0"
+      }
+    ],
+    "refreshed_cached_runs": [
+      {
+        "scale": 1,
+        "frames": 120,
+        "cycles": 593348951,
+        "stop": "frame limit reached",
+        "log_sha256": "bceb1830141c083b4ddb2e6e120025cf8a991d2b68eae933c37075fcc25eae1d"
+      },
+      {
+        "scale": 2,
+        "frames": 120,
+        "cycles": 593348951,
+        "stop": "frame limit reached",
+        "log_sha256": "80085db59cdce66b8ada71df70ecb2e02573e7709550d054aafcfcc1ab4beba4"
+      }
+    ],
+    "headless": true,
+    "audio_device": "dummy",
+    "daily_profile_promoted": false
+  },
+  "refresh_and_controls": {
+    "missing_and_corrupt_link_library_rebuilds_refused": true,
+    "selected_receipt_preserved_on_both_failures": true,
+    "existing_cached_runner_executes_with_missing_build_library": true,
+    "runtime_refresh_uses_discovery_without_new_exploration": true,
+    "generated_files_byte_mode_identical": 160,
+    "prepared_Bundle_files_and_manifest_bytes_modes_mtimes_inodes_preserved": true,
+    "expected_control_root_directory_mtime_delta_recorded": true,
+    "old_runner_artifact_and_generated_sources_preserved": true,
+    "consumer_cards_and_original_cards_ISO_preserved": true,
+    "legacy_native_receipt_verified_read_only": true,
+    "legacy_runner_sha256": "b45dc932dcebfa5730dbca7d8c98d7495c16b3b1c6ab19279b4e0959e3c27aef",
+    "cold_cache_entries_preserved": 1354
+  },
+  "retained_failures": [
+    {
+      "case": "C122-native-01",
+      "failure": "dyld absolute Homebrew freetype load before any guest execution.",
+      "resolution": "Prepare pinned private relative libraries before linking; guest-execution guard unchanged."
+    },
+    {
+      "case": "C122-refresh-01",
+      "failure": "Observer compared root-directory mtime after deliberately removing and reinserting a library.",
+      "resolution": "C122-refresh-02 records the expected directory delta and preserves strict comparisons of every library/notice and the manifest. Production code and cold discovery were not repeated."
+    }
+  ],
+  "checks": {
+    "command": "bash scripts/check.sh",
+    "Rust_tests": 67,
+    "Python_tests": 119,
+    "passed": true,
+    "real_own_transitive_dylib_execution_before_and_after_final_relocation": true,
+    "independent_tool_and_library_static_reviews": "GO",
+    "supervised_processes": 25,
+    "all_expected_exits_reaped_groups_absent_no_timeouts_or_forced_kills": true
+  },
+  "remaining": [
+    "A different clean macOS machine and broader installation/update/retirement acceptance.",
+    "Physical audio, window transitions, fidelity and sustained 1x/2x/3x/4x/4K measurements.",
+    "Campaigns, independent game timing/behavior, unresolved VIF coverage and replacement physical controller.",
+    "Retail Linux/Windows consumer validation; current CI jobs did not start due account payment/spending limit.",
+    "Paid Apple Developer ID/notarization and another retail ISO for generalization."
+  ],
+  "scope": "Finite first-build/refresh proof from a pristine extracted package and absent per-game state on the existing Mac with prerequisite Apple tools/Python/Git. Not a clean-machine, physical AV/FPS, full compatibility, campaign or M5-M7 completion claim.",
+  "milestones_complete": false
+}

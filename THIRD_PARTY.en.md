@@ -14,8 +14,8 @@ and maintains audited general adaptations. [Credits and responsibilities](docs/e
 | REA Launcher SDK — AkitaOnRails and contributors | MIT OR Apache-2.0 | Portable Rust core; [pinned source and licenses](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) |
 | SDL2 2.32.10 — Sam Lantinga and contributors | zlib | Window, input and audio; [license at used revision](https://github.com/libsdl-org/SDL/blob/5d249570393f7a37e037abf22cd6012a4cc56a71/LICENSE.txt) |
 | wgpu-native v29.0.1.1 — gfx-rs and contributors | MIT OR Apache-2.0 | Native graphics API/Metal; [sources and licenses](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1) |
-| CMake 4.1.3 | BSD-3-Clause and component notices | Local build tool; [licensing](https://cmake.org/licensing/) |
-| Ninja 1.13.0 | Apache-2.0 | Local build tool; [source](https://github.com/ninja-build/ninja/tree/v1.13.0) |
+| CMake 4.1.3 | BSD-3-Clause and component notices | Included in native Mac packages with resources/notices; [licensing](https://cmake.org/licensing/) |
+| Ninja 1.13.0 | Apache-2.0 | scikit-build/Kitware distribution included in Mac packages; [source](https://github.com/scikit-build/ninja-python-distributions) |
 | Gitleaks 8.30.1 | MIT | Pre-push/CI scanner; [source](https://github.com/gitleaks/gitleaks/tree/v8.30.1) |
 | Rust crates | Per package | Direct/transitive dependencies pinned in [Cargo.lock](Cargo.lock) |
 | ps2autotests — unknownbrackets and contributors | ISC | Published FCR, DIV.S, SQRT.S, RSQRT.S and VIF0/VIF1 observations; CLIP programs/observations and assembler used only in tests; [pinned revision](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [preserved notice](licenses/ps2autotests-ISC.txt) |

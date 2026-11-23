@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+- **Mac package discovery:** portable libraries prepared before GS/host linking
+  and reused at finalization; removes absolute Homebrew imports from discovery
+  rounds while preserving pinned inputs.
+
+- **Packaged Mac build tools:** pinned CMake/Ninja with resources/licenses;
+  bootstrap stages private copies and preserves the CLI without global installation.
+
 - **Packaged GS/Metal dependencies:** pinned headers, eight dylibs and
   notices, explicit CMake imports and Rust verification before/after building.
   Incomplete/altered prefixes are refused without installed fallback;

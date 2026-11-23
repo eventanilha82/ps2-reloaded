@@ -150,6 +150,10 @@ pub(crate) fn component(
     } else {
         None
     };
+    let macos_link_libraries = macos_build_prefix
+        .as_ref()
+        .map(|_| crate::macos_libraries::prepare_for_link(ctx, cancel))
+        .transpose()?;
     let pins: Pins = toml::from_str(include_str!("../../../third_party/pins.toml"))?;
     let packages: &[Package] = match backend {
         Backend::Vulkan => &pins.linux_build_dependency,
@@ -356,6 +360,7 @@ pub(crate) fn component(
             &identity,
             prefix,
             inputs.get("dependencies/macos/headers.json"),
+            &macos_link_libraries,
         ))?
     } else {
         identity
@@ -469,6 +474,12 @@ pub(crate) fn component(
             gs_windows::cmake_path(prefix)?
         ));
     }
+    if let Some(linked) = &macos_link_libraries {
+        configure.arg(format!(
+            "-DPS2_GS_MACOS_LIBRARY_DIRECTORY={}",
+            gs_windows::cmake_path(&linked.directory)?
+        ));
+    }
     verify_inputs(ctx, &inputs)?;
     ensure!(
         run_logged(&mut configure, &log, Some(Duration::from_secs(90)), cancel)?.success(),
@@ -491,6 +502,9 @@ pub(crate) fn component(
             crate::macos_libraries::build_prefix(&ctx.project)? == macos_build_prefix,
             "Packaged macOS GS dependencies changed during build"
         );
+    }
+    if let Some(linked) = &macos_link_libraries {
+        linked.verify()?;
     }
     gs_source::verify_prepared(&prepared.source, cancel)?;
     if let Some(expected) = &shader_compiler {
@@ -623,7 +637,7 @@ pub(crate) fn component(
             "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":8,
         "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"inputs":inputs,"input_revision":input_revision,
         "resource_directory":resources,"metal_resource_files":metal_files,"vulkan_resource_files":vulkan_files,"auxiliary_library_sha256":auxiliary_libraries,"shader_compiler_source":shader_compiler,
-            "developer_packages":packages,"linked_library_sha256":libraries,"macos_build_prefix":macos_build_prefix,
+            "developer_packages":packages,"linked_library_sha256":libraries,"macos_build_prefix":macos_build_prefix,"macos_link_libraries":macos_link_libraries,
             "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
             "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
             "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_frame_history_header_sha256":frame_history_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":metal_init_source_hash,"GS_vulkan_feedback_source_sha256":vulkan_feedback_source_hash,"active_tree_sha256":prepared.active_tree_sha256,

@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+- **Descoberta no pacote Mac:** bibliotecas portáveis preparadas antes do link
+  do GS/host e reutilizadas na finalização; elimina imports absolutos do
+  Homebrew nas rodadas de descoberta, preservando os inputs fixados.
+
+- **Ferramentas no pacote Mac:** CMake/Ninja fixados com recursos e licenças;
+  o bootstrap prepara cópias privadas e preserva a CLI, sem instalá-los globalmente.
+
 - **Dependências GS/Metal no pacote:** headers, oito dylibs e avisos nas
   versões fixadas, com importação CMake explícita e verificação Rust antes/depois
   do build. Prefixo incompleto/adulterado é recusado sem fallback instalado;

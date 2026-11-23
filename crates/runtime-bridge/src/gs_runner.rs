@@ -67,6 +67,8 @@ pub(crate) struct ComponentOrigin {
     pub(crate) auxiliary_library_sha256: BTreeMap<String, String>,
     #[serde(default)]
     pub(crate) macos_build_prefix: Option<PathBuf>,
+    #[serde(default)]
+    pub(crate) macos_link_libraries: Option<crate::macos_libraries::LinkLibraries>,
     inputs: BTreeMap<String, String>,
     archive_sha256: BTreeMap<String, String>,
     targets_export_sha256: String,
@@ -190,6 +192,14 @@ pub(crate) fn verify_component(
             "Packaged macOS GS dependencies differ from the component build"
         );
     }
+    if let Some(linked) = &origin.macos_link_libraries {
+        ensure!(
+            origin.macos_build_prefix.is_some()
+                && matches!(component.backend, Backend::Metal | Backend::Wgpu),
+            "Unexpected macOS link library bundle"
+        );
+        linked.verify()?;
+    }
     gs_source::verify_prepared(&component.source, cancel)?;
     verify_files(&component.directory.join("build"), &origin.archive_sha256)?;
     ensure!(
@@ -257,6 +267,12 @@ pub(crate) fn host_definitions(
     }
     if let Some(prefix) = &origin.macos_build_prefix {
         values.insert("PS2_GS_MACOS_PREFIX".into(), prefix.display().to_string());
+    }
+    if let Some(linked) = &origin.macos_link_libraries {
+        values.insert(
+            "PS2_GS_MACOS_LIBRARY_DIRECTORY".into(),
+            linked.directory.display().to_string(),
+        );
     }
     match backend {
         Backend::Metal => {
@@ -567,7 +583,13 @@ fn build_locked(
         "GS/AOT runner architecture differs from its game build"
     );
     let libraries = if backend == Backend::Metal {
-        Some(crate::macos_libraries::prepare(ctx, &output, &log, cancel)?)
+        Some(crate::macos_libraries::prepare(
+            ctx,
+            &output,
+            &log,
+            cancel,
+            component_origin.macos_link_libraries.as_ref(),
+        )?)
     } else {
         None
     };

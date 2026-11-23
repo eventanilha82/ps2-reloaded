@@ -473,7 +473,13 @@ fn build_locked(
     let directory = stage.join("artifact");
     gs_source::private_directory(&directory)?;
     let mac_libraries = if backend == Backend::Metal {
-        Some(crate::macos_libraries::prepare(ctx, &output, &log, cancel)?)
+        Some(crate::macos_libraries::prepare(
+            ctx,
+            &output,
+            &log,
+            cancel,
+            component_origin.macos_link_libraries.as_ref(),
+        )?)
     } else {
         None
     };

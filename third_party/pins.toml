@@ -509,3 +509,17 @@ notices = ["LICENSE.txt"]
 cmake_subdir = ""
 cmake_args = ["SDL_SHARED=OFF", "SDL_STATIC=ON", "SDL_TEST=OFF", "SDL_TESTS=OFF", "SDL_SOURCE_VERSION=2.32.10-g5d2495703-reloaded"]
 exclude = ["SDL-5d249570393f7a37e037abf22cd6012a4cc56a71/android-project-ant/AndroidManifest.xml", "SDL-5d249570393f7a37e037abf22cd6012a4cc56a71/android-project-ant/src"]
+
+# Installed macOS build tools; package copies retain these exact versions.
+[macos_build_tools]
+format = 1
+package_prefix = "share/macos-build-tools"
+cmake_version = "4.1.3"
+ninja_version = "1.13.0"
+cmake_url = "https://github.com/scikit-build/cmake-python-distributions"
+ninja_url = "https://github.com/scikit-build/ninja-python-distributions"
+cmake_license = "BSD-3-Clause; bundled third-party notices; Apache-2.0 wheel packaging"
+ninja_license = "Apache-2.0"
+file_count = 3907
+byte_count = 33771116
+tree_sha256 = "35e8675d1357c7de55dcc9b54cbca5c52051a448e235ae51cd36f8aa4e8d8cd5"

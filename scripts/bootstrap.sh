@@ -57,13 +57,16 @@ if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
 fi
 python3 scripts/stage_sdl.py --check-root
 mkdir -p .cache .tools .work docs/evidence
+python3 scripts/stage_macos_tools.py
 if [ ! -x .tools/python/bin/cmake ] || [ ! -x .tools/python/bin/ninja ]; then
+  TOOL_VERSIONS="$(python3 scripts/stage_macos_tools.py --versions)"
+  read -r CMAKE_VERSION NINJA_VERSION <<< "$TOOL_VERSIONS"
   if command -v uv >/dev/null 2>&1; then
     UV_CACHE_DIR="$ROOT/.cache/uv" uv venv --allow-existing .tools/python
-    UV_CACHE_DIR="$ROOT/.cache/uv" uv pip install --python .tools/python/bin/python 'cmake==4.1.3' 'ninja==1.13.0'
+    UV_CACHE_DIR="$ROOT/.cache/uv" uv pip install --python .tools/python/bin/python "cmake==$CMAKE_VERSION" "ninja==$NINJA_VERSION"
   else
     python3 -m venv .tools/python
-    PIP_CACHE_DIR="$ROOT/.cache/pip" .tools/python/bin/python -m pip install 'cmake==4.1.3' 'ninja==1.13.0'
+    PIP_CACHE_DIR="$ROOT/.cache/pip" .tools/python/bin/python -m pip install "cmake==$CMAKE_VERSION" "ninja==$NINJA_VERSION"
   fi
 fi
 export PATH="$ROOT/.tools/python/bin:$PATH"

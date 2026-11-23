@@ -13,6 +13,7 @@ import tomllib
 sys.dont_write_bytecode = True
 from repo_check import check
 import macos_gs_dependencies
+import stage_macos_tools
 from workspace_paths import private_path
 from package_common import (copy_regular, digest, file_inventory, package_member,
                             rust_notices, verify_inventory)
@@ -39,6 +40,21 @@ def verify(directory, *, installed=False):
                 expected.get(name, {}).get('sha256') != checksum
                 for name, checksum in native['files'].items()):
             raise ValueError('Native GS package identity differs from pinned inputs')
+    if 'macos_build_tools' in metadata and 'third_party/pins.toml' not in expected:
+        raise ValueError('Packaged macOS build tools are missing their pinned inventory')
+    pins = (tomllib.loads(package_member(root, 'third_party/pins.toml').read_text())
+            if {'native_gs', 'macos_build_tools'} & metadata.keys() else {})
+    tools_required = ('macos_build_tools' in metadata or
+                      ('native_gs' in metadata and 'macos_build_tools' in pins))
+    if tools_required:
+        spec = stage_macos_tools.metadata(root)
+        if metadata.get('macos_build_tools') != spec:
+            raise ValueError('Packaged macOS build-tool metadata differs from its pin')
+        rows = stage_macos_tools.packaged_inputs(root, spec, required=True)
+        for source, relative in rows:
+            name = spec['package_prefix'] + '/' + relative
+            if expected.get(name, {}).get('sha256') != digest(source):
+                raise ValueError('Packaged macOS build tool is missing from the inventory')
     return metadata
 
 
@@ -117,6 +133,7 @@ def build(gs_source_archive=None):
         raise ValueError('This package requires an actual macOS ARM64 host')
     validate_output_paths(ROOT)
     native = native_gs_inputs(ROOT, gs_source_archive, dependencies=True) if gs_source_archive else None
+    tools = stage_macos_tools.package_inputs(ROOT) if native else None
     names, errors = check(ROOT)
     if errors:
         raise ValueError('\n'.join(errors))
@@ -139,6 +156,8 @@ def build(gs_source_archive=None):
         copy_regular(ROOT / name, output / name)
     if native:
         copy_native_gs_inputs(native[1], output)
+    if tools:
+        copy_native_gs_inputs(tools[1], output)
     copy_regular(binary, output / 'bin/ps2-reloaded')
     subprocess.run(['/usr/bin/codesign', '--force', '--sign', '-', str(output / 'bin/ps2-reloaded')],
                    check=True, timeout=30)
@@ -153,10 +172,12 @@ def build(gs_source_archive=None):
     files = file_inventory(output)
     metadata = {'schema': 1, 'platform': 'macos-aarch64', 'source_commit': commit,
                 'source_worktree_dirty': dirty, 'signing': 'ad-hoc-local', 'notarized': False,
-                'scope': 'Framework candidate. Requires installed compiler/build tools and the player own inputs. Native GS packages include pinned development headers/libraries. No game compatibility certification.',
+                'scope': 'Framework candidate. Requires installed compiler/build tools and the player own inputs. Native GS packages include pinned development headers/libraries and CMake/Ninja. No game compatibility certification.',
                 'rust_notices': notices, 'files': files}
     if native:
         metadata['native_gs'] = native[0]
+    if tools:
+        metadata['macos_build_tools'] = tools[0]
     (output / 'package.json').write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + '\n')
     verify(output)
     (ROOT / 'dist').mkdir(exist_ok=True)

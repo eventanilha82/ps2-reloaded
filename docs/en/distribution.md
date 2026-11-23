@@ -236,16 +236,24 @@ Replace `GAME_ID` with the `game_id` reported by inspect/build.
 
 In new GS/Metal packages, Rust verifies the complete prefix before/after
 building and CMake imports explicit paths without `pkg-config` or Homebrew
-searches. Original install names resolve only to pinned libraries before
-preparing the runner's relative, signed runtime copy. Library implementation
-code is unchanged. Older packages and checkouts without this prefix retain
-their installed-dependency path.
+searches. Before linking the component/host, it prepares private signed
+library copies with relative install names. CMake uses these copies during
+discovery rounds too; their identity and directory bind the component cache.
+Finalization audits the actual closure and reuses the same set beside the
+runner with a relative rpath. The original prefix and input hashes remain
+intact. Older packages and checkouts without this prefix retain their
+installed-dependency path.
 
 A present incomplete, altered or linked prefix is refused; a valid developer
-installation cannot conceal the damage. The Apple compiler/SDK, Python,
-CMake, Ninja and SDL/recompiler preparation are still required. This closes
-the package's graphics inputs; complete clean installation, games,
-window/audio and performance retain separate acceptance. [Build proof and limits](../evidence/macos-gs-build-dependencies.json).
+installation cannot conceal the damage. Native packages also include
+CMake 4.1.3 and Ninja 1.13.0, copied from installed distributions and pinned
+by inventory. `bootstrap.sh --dependencies-only` verifies
+`share/macos-build-tools` and stages private `.tools` copies without
+fetching CMake/Ninja. The CMake binary, resources and notices travel with
+the package; Git, Python 3.11+ and the Apple compiler/SDK remain prerequisites.
+SDL and recompilers are built locally. Cached execution does not need
+these build tools. Complete clean installation, games, window/audio and
+performance retain separate acceptance. [First build and refresh](../evidence/macos-fresh-install.json) · [GS inputs](../evidence/macos-gs-build-dependencies.json).
 
 ## Current qualification
 
@@ -281,9 +289,10 @@ replace signing. The first retained upload/download cycle has its own gate.
 
 Native GS/Metal consumption and same-path updates retain their
 [earlier qualification](../evidence/macos-c60-update.json), using prepared
-tools, both GoW AOT programs and persistent data. The current base package has
-its own CLI acceptance; its ISO→AOT→execution flow, recoverable updates,
-games and physical devices remain open.
+tools, both GoW AOT programs and persistent data. The current Mac package also
+checks bootstrap, first ISO build and GoW II refresh in fresh state. Installation
+on another machine, broader updates, games on other hosts and physical
+devices remain open.
 
 ## GS/Metal libraries
 

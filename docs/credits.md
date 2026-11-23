@@ -87,6 +87,15 @@ Gitleaks 8.30.1 verifica segredos antes do push e na CI. As dependências
 Rust são creditadas por pacote no inventário do Cargo; Gitleaks e as
 ferramentas de build têm papel de desenvolvimento.
 
+O pacote nativo macOS redistribui CMake 4.1.3 e Ninja 1.13.0 das distribuições
+[scikit-build](https://github.com/scikit-build), com os avisos originais.
+CMake conserva BSD-3-Clause e os termos de seus componentes; a distribuição
+Python acrescenta Apache-2.0. Ninja conserva Apache-2.0, com contribuições de
+Ninja, Kitware e scikit-build; o binário instalado identifica a variante
+`1.13.0.git.kitware.jobserver-pipe-1`. Recursos e licenças são verificados
+pelos pins de `macos_build_tools`. Essas ferramentas preparam o build e não
+são vinculadas ao executável do jogo.
+
 O [ps2autotests — unknownbrackets e contribuidores](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
 fornece as observações de hardware usadas pelos oráculos de controle FPU
 e MUL.S/MULA.S, DIV.S/SQRT.S/RSQRT.S e DMA/VIF. O gate CLIP reutiliza também programas VU

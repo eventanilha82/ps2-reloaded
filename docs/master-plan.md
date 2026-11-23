@@ -411,6 +411,15 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
+- [x] Preparar o primeiro build pelo pacote Mac: CMake/Ninja e bibliotecas
+  portáveis antes do link; bootstrap público em extração nova, sem AOT/card
+  anterior. GoW II completa descoberta de 12.000 frames, build, registro,
+  refresh e cache 1×/2× com checkout/Homebrew/rede negados no build. Ausência
+  e corrupção de biblioteca recusam rebuild sem danificar o perfil anterior;
+  cards/AOT e receipt legado preservados. Host com pré-requisitos Apple/Git/Python;
+  outra máquina, AV/FPS e confiança Apple permanecem abertos.
+  [Escopo](evidence/macos-fresh-install.json).
+
 - [x] Fechar os inputs de desenvolvimento do GS/Metal no pacote: 82 headers,
   oito dylibs e avisos fixados. GoW II reconstrói GS/host sem Homebrew,
   `pkg-config`, checkout ou rede, com EE/VU recompilados a partir da
