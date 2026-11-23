@@ -493,12 +493,19 @@ stretched output does not satisfy the requirement.
   retain 61 post-load images, entire final state, cycles and PCM in C60 at 2×.
   Cross-update raw state differences remain visible. [Scope](../evidence/macos-c60-update.json).
 
+- [x] Check manual macOS repair after interrupted copies: two observed
+  SIGKILLs and a write failure, with intact input reapplied at the same path.
+  Inventory/signature pass; cache, tools and persistence remain intact, with
+  GoW II cached 1×/2× boots and no rebuild. Prepared Mac; no atomicity or
+  clean-machine acceptance. [Scope](../evidence/macos-update-recovery.json).
+
 - [ ] Complete the [final generalization gate](#final-generalization-gate)
   with the third title, from ISO to gameplay, save/load and cached launch.
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
-- [ ] Qualify clean installation and recovery from interrupted updates. The
-  current manual procedure does not accept atomicity or an automatic updater.
+- [ ] Qualify clean installation and extend interrupted-update recovery to
+  the other hosts. Manual macOS repair above does not accept atomicity or
+  an automatic updater.
 - [ ] Extend CI to native builds and packages, retaining verifiable tests
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its

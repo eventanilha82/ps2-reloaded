@@ -188,6 +188,24 @@ The overlay uses macOS `ditto`; `.work/`, `.cache/` and `.tools/` stay at the
 same paths. The manual same-path procedure over intact payload is qualified; it is not
 an automatic updater. [Scope](../evidence/macos-gs4-update.json).
 
+An interrupted copy can leave files from two versions and fail the initial
+installed check. To repair it, retain the intact incoming package in a
+separate extraction, stop the installation's processes and reapply it at
+the same path:
+
+```sh
+python3 "$PS2_NEW_PACKAGE/scripts/package_macos.py" --verify "$PS2_NEW_PACKAGE" &&
+ditto "$PS2_NEW_PACKAGE" "$PS2_INSTALLED_PACKAGE" &&
+python3 "$PS2_NEW_PACKAGE/scripts/package_macos.py" --verify-installed "$PS2_INSTALLED_PACKAGE"
+```
+
+Repair verifies the input and restores managed payload without requiring
+the partial installation to pass its former preflight. Saves, tools and
+AOT retain their existing paths. Actual interrupted copies and a write
+failure were checked on the prepared Mac; GoW II opened from cache at
+1×/2× after repair. Atomicity, automatic rollback, clean-machine and other
+hosts retain their own acceptance. [Scope](../evidence/macos-update-recovery.json).
+
 ## Packaged GS/Metal inputs
 
 To include the pinned GS source archive and the installed version's three

@@ -187,6 +187,24 @@ e `.tools/` permanecem no mesmo local. O procedimento manual
 sobre payload íntegro foi qualificado no mesmo caminho; não é um atualizador
 automático. [Escopo](evidence/macos-gs4-update.json).
 
+Se a cópia for interrompida, a instalação pode conter arquivos de duas
+versões e recusar a conferência inicial. Para repará-la, mantenha o pacote
+de entrada íntegro e extraído separadamente, encerre os processos da
+instalação e reaplique no mesmo caminho:
+
+```sh
+python3 "$PS2_NEW_PACKAGE/scripts/package_macos.py" --verify "$PS2_NEW_PACKAGE" &&
+ditto "$PS2_NEW_PACKAGE" "$PS2_INSTALLED_PACKAGE" &&
+python3 "$PS2_NEW_PACKAGE/scripts/package_macos.py" --verify-installed "$PS2_INSTALLED_PACKAGE"
+```
+
+O reparo verifica a entrada e repõe o payload gerenciado sem exigir que a
+instalação parcial passe na conferência anterior. Saves, ferramentas e AOT
+permanecem nos caminhos existentes. Cópias reais interrompidas e falha de
+gravação foram conferidas no Mac preparado; GoW II abriu pelo cache em
+1×/2× depois do reparo. Atomicidade, rollback automático, máquina limpa e
+outros alvos mantêm aceite próprio. [Escopo](evidence/macos-update-recovery.json).
+
 ## Entradas GS/Metal no pacote
 
 Para incluir o archive GS fixado e os três shaders Metal da versão instalada:

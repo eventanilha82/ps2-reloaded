@@ -501,12 +501,19 @@ esticar a saída não atende ao critério.
   inteiro, ciclos e PCM no C60 em 2×. Diferenças brutas entre versões são
   preservadas. [Escopo](evidence/macos-c60-update.json).
 
+- [x] Conferir reparo manual macOS após cópia interrompida: dois SIGKILL
+  observados e uma falha de gravação, com entrada íntegra reaplicada no mesmo
+  caminho. Inventário/assinatura passam; cache, ferramentas e persistência
+  permanecem intactos, com GoW II em boots 1×/2× sem rebuild. Mac preparado;
+  não homologa atomicidade nem máquina limpa. [Escopo](evidence/macos-update-recovery.json).
+
 - [ ] Concluir o [gate final de generalização](#gate-final-de-generalização)
   com o terceiro título, desde a ISO até gameplay, save/load e abertura pelo cache.
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
-- [ ] Qualificar instalação limpa e recuperação de interrupção na atualização.
-  O procedimento manual atual não homologa atomicidade ou updater automático.
+- [ ] Qualificar instalação limpa e ampliar a recuperação de atualização nos
+  demais alvos. O reparo manual macOS acima não homologa atomicidade ou
+  updater automático.
 - [ ] Ampliar a CI para builds e pacotes nativos, mantendo testes e pins
   verificáveis. O template Win32/GUI do SDK não é critério deste framework.
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)

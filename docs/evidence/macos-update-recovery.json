@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "date": "2026-11-22",
+  "contribution": "C120",
+  "qualified_source_commit": "3706010985cdb7e49558f9282bda9bbdb92e57fd",
+  "scope": "Actual macOS ARM64 package overlays interrupted with observed SIGKILL or an OS file-size limit, then repaired by the same verified incoming package. Warm GoW II cache/persistence retained at original paths. Manual repair, prepared host; no product implementation change, whole-package atomicity or global M7 closure.",
+  "status": {
+    "package_integrity_and_signature": "PASS",
+    "observed_partial_overlays_and_manual_repair": "PASS",
+    "retail_cached_execution": "PASS",
+    "normal_checks": "PASS",
+    "independent_review": "PASS",
+    "cleanup": "PASS",
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  },
+  "candidate": {
+    "archive": "dist/ps2-reloaded-macos-arm64-1795400182757901000.zip",
+    "sha256": "8d65955fe8eccbf922879cc440014383d9150bf006143c704bc48cd7a3c282b1",
+    "bytes": 32062284,
+    "source_commit": "3706010985cdb7e49558f9282bda9bbdb92e57fd",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 715,
+    "native_gs_inputs": true,
+    "platform": "macos-aarch64",
+    "target": "aarch64-apple-darwin",
+    "CLI_SHA256": "400014525ef88a0f5814c9dddf142c19022a2234d13b90a377b404c07508053d",
+    "unmodified_archive_and_extracted_inventory_preserved": true,
+    "actual_ARM64_and_ad_hoc_signature_verified": true,
+    "CLI_imports_are_system_only": true
+  },
+  "recovery_contract": {
+    "ordinary_update": "verify incoming && verify-installed existing && ditto incoming existing && verify-installed updated",
+    "repair_after_observed_interruption": "verify untouched incoming && ditto incoming existing && verify-installed updated, using the incoming verifier",
+    "reason": "An interrupted overlay can leave a mixture of versions. Repeating the original installed preflight blocks repair; verify the separate incoming payload and reapply it at the unchanged installation path.",
+    "incoming_root_is_separate_from_installation": true,
+    "private_data_roots": [
+      ".work",
+      ".cache",
+      ".tools"
+    ],
+    "retired_or_unmanaged_extra_files_automatically_removed": false,
+    "rollback_or_automatic_updater": false,
+    "whole_package_atomicity_claimed": false
+  },
+  "qualified_cases": [
+    {
+      "case": "C120-binary-kill-01",
+      "context": "owned versioned transport installation",
+      "fault": "intentional_SIGKILL_during_observed_incomplete_copy",
+      "copier_exit": "-SIGKILL asserted by preserved worker",
+      "changed_managed_members_observed": 1,
+      "sample_changed_paths": [
+        "README.en.md"
+      ],
+      "stock_installed_preflight_rejected_before_repair": true,
+      "whole_incoming_inventory_verified_before_repair": true,
+      "all_incoming_managed_files_and_signature_verified_after_repair": true,
+      "private_entries_with_bytes_modes_mtimes_and_inodes_preserved": 2,
+      "CLI_SHA256_before": "84445ebabde89b2b0294d9872b40966917f15095b3af0391b8c412dfbd841ed4",
+      "CLI_SHA256_after": "400014525ef88a0f5814c9dddf142c19022a2234d13b90a377b404c07508053d",
+      "process_reaped_and_group_absent": true
+    },
+    {
+      "case": "C120-warm-kill-01",
+      "context": "existing prepared GoW II consumer, same absolute paths",
+      "fault": "intentional_SIGKILL_during_observed_incomplete_copy",
+      "copier_exit": "-SIGKILL asserted by preserved worker",
+      "changed_managed_members_observed": 1,
+      "sample_changed_paths": [
+        "docs/evidence/framework-packages.json"
+      ],
+      "stock_installed_preflight_rejected_before_repair": true,
+      "whole_incoming_inventory_verified_before_repair": true,
+      "all_incoming_managed_files_and_signature_verified_after_repair": true,
+      "private_entries_with_bytes_modes_mtimes_and_inodes_preserved": 14855,
+      "CLI_SHA256_before": "400014525ef88a0f5814c9dddf142c19022a2234d13b90a377b404c07508053d",
+      "CLI_SHA256_after": "400014525ef88a0f5814c9dddf142c19022a2234d13b90a377b404c07508053d",
+      "process_reaped_and_group_absent": true
+    },
+    {
+      "case": "C120-binary-write-failure-01",
+      "context": "owned versioned transport installation",
+      "fault": "child_RLIMIT_FSIZE_65536_write_failure",
+      "copier_exit": -25,
+      "changed_managed_members_observed": 25,
+      "sample_changed_paths": [
+        "Cargo.toml",
+        "README.en.md",
+        "crates/game-manifest/src/lib.rs",
+        "crates/launcher/src/main.rs"
+      ],
+      "stock_installed_preflight_rejected_before_repair": true,
+      "whole_incoming_inventory_verified_before_repair": true,
+      "all_incoming_managed_files_and_signature_verified_after_repair": true,
+      "private_entries_with_bytes_modes_mtimes_and_inodes_preserved": 2,
+      "CLI_SHA256_before": "84445ebabde89b2b0294d9872b40966917f15095b3af0391b8c412dfbd841ed4",
+      "CLI_SHA256_after": "400014525ef88a0f5814c9dddf142c19022a2234d13b90a377b404c07508053d",
+      "process_reaped_and_group_absent": true
+    }
+  ],
+  "unqualified_diagnostic_attempts": [
+    {
+      "case": "C120-warm-write-failure-01",
+      "qualification": "NOT_QUALIFIED",
+      "limitation": "Observer omitted package.json and stopped before checking installed verification when listed bytes did not change. Actual pre-repair manifest and exact fault exit were not retained; no cause inferred retrospectively.",
+      "safety_repair_and_private_preservation": "PASS"
+    },
+    {
+      "case": "C120-warm-write-failure-02",
+      "qualification": "NOT_QUALIFIED",
+      "limitation": "Corrected observer recorded SIGXFSZ (-25), unchanged listed payload/manifest, and a repaired valid installation. It did not establish an invalid partial overlay.",
+      "safety_repair_and_private_preservation": "PASS"
+    }
+  ],
+  "revised_write_fault_protocol": {
+    "limit_bytes": 65536,
+    "applied_inside_sandbox_immediately_before_exec_of_system_ditto": true,
+    "observed_limiter_stdout_retained": true,
+    "context": "Fresh C60-to-current versioned payload; not the same-version warm trials.",
+    "independent_variables_changed_together": [
+      "limiter placement after sandbox activation",
+      "older target package version"
+    ],
+    "unique_cause_of_earlier_no_change_trials_claimed": false,
+    "observed_result": "25 changed public members and a rejected installed inventory; partial version mixture, not an established truncated member.",
+    "observed_truncated_managed_member_claimed": false
+  },
+  "warm_cache": {
+    "game": "GoW II SCUS_974.81",
+    "existing_consumer_reused_from": "C115",
+    "installation_paths_preserved": true,
+    "private_entries_unchanged_during_failed_copy_and_repair": 14855,
+    "critical_entries_preserved_through_cached_execution": 7279,
+    "fields_checked": [
+      "path/type",
+      "file bytes/SHA256",
+      "mode",
+      "mtime_ns",
+      "device/inode",
+      "symlink target"
+    ],
+    "CLI_before_and_after_same_bytes": true,
+    "distinct_older_CLI_upgrade_checked_separately": true,
+    "native_runner_SHA256": "cb604850e0f5d0ea665f0caba4656c7562be1dd040db0852d4e27dfa30232873",
+    "new_build_or_artifact_created": false,
+    "runs": [
+      {
+        "scale": 1,
+        "stop": [
+          [
+            "120",
+            "593348951",
+            "frame limit reached"
+          ]
+        ],
+        "cache_AOT_receipt_cards_and_tooling_preserved": true
+      },
+      {
+        "scale": 2,
+        "stop": [
+          [
+            "120",
+            "593348951",
+            "frame limit reached"
+          ]
+        ],
+        "cache_AOT_receipt_cards_and_tooling_preserved": true
+      }
+    ],
+    "checkout_reads_and_network_denied": true,
+    "HOME_overridden": false,
+    "window": false,
+    "audio_driver": "dummy",
+    "physical_AV_FPS_qualified": false
+  },
+  "implementation": {
+    "runtime_compiler_renderer_or_product_source_changed": false,
+    "new_installer_or_updater_added": false,
+    "system_copy_tool": "/usr/bin/ditto",
+    "system_copy_tool_SHA256": "4fc22b12bbb7327da592886eacdee80ac70b3c02177101283a27897e29d32ddb",
+    "standard_existing_public_package_verifier_reused": true,
+    "copy_sandbox_private_write_denial_controls_passed": true
+  },
+  "retention": {
+    "status": "PASS; exact reviewed own public fixtures, duplicate producer payload, proven scratch files and obsolete index moved to recoverable Trash.",
+    "all_commercial_inputs_original_archives_and_real_consumer_data_preserved": true,
+    "items_moved": 6,
+    "logical_bytes_moved": 129429706,
+    "protected_entries_revalidated": 19180,
+    "owned_public_scratch_files_retired": 3,
+    "all_private_data_properties_exact": true,
+    "expected_public_directory_mtime_changes": [
+      "native/gs_wgpu"
+    ],
+    "post_cleanup_public_verify_installed_passed": true,
+    "permanent_deletion": false,
+    "physical_space_freed_claimed": false
+  },
+  "private_reports_SHA256": {
+    ".work/m7-update-recovery/2026-11-22/C120-package-01/result.json": "7ccecf0a0528dd3c1a6d3759ab42eadea0a02437a4ad6aaf27938a884f26015a",
+    ".work/m7-update-recovery/2026-11-22/C120-preparation-01/result.json": "7a5904dc8bedb6d1197f2d3f0eedef936f7f708db88c275aff537f55ff1ec9aa",
+    ".work/m7-update-recovery/2026-11-22/C120-write-preparation-01/result.json": "7629d9a5355424eac3c2b75c42fc780bae7ea73153dab0813089ca6abc3b7c36",
+    ".work/m7-update-recovery/2026-11-22/C120-binary-kill-01/result.json": "61933bff87f996568921ba1b8558079a900bbdd6f7c7663f1ef50154df51aaf4",
+    ".work/m7-update-recovery/2026-11-22/C120-warm-kill-01/result.json": "1699c944819442c52542384879be29b57921b4e519cad4dab594a49dc4819a7f",
+    ".work/m7-update-recovery/2026-11-22/C120-binary-write-failure-01/result.json": "28718f8c4122f0b84b838ce0625ce584f9b82a675fe36fe7c3b6b757d2286a91",
+    ".work/m7-update-recovery/2026-11-22/C120-recovered-cache-01/result.json": "69f8be7062d90f58cc7429a5d66451d1664f561e5de2c75e0d5a6b730b5f4464",
+    ".work/m7-update-recovery/2026-11-22/C120-warm-write-failure-01/failed-case-recovery.json": "0ceee0aff062bb193209e931723dc6efdefc9799247e2f21f1c348b555c19fb3",
+    ".work/m7-update-recovery/2026-11-22/C120-warm-write-failure-01/failure-analysis.json": "3d1ef1aea214b76234f3c40b86eea016a4fcf908951c613346302e5e70343c91",
+    ".work/m7-update-recovery/2026-11-22/C120-warm-write-failure-02/failed-copy-observation.json": "3bf07a07d1991a286e5792c5c6ac8a8cddded00ab0596a08992fb246cea0d267",
+    ".work/m7-update-recovery/2026-11-22/C120-warm-write-failure-02/failed-case-recovery.json": "0ceee0aff062bb193209e931723dc6efdefc9799247e2f21f1c348b555c19fb3",
+    ".work/m7-update-recovery/2026-11-22/C120-checks-01/result.json": "25f9988ba8b4084b36cc3abbd43267a2bee1a89b36091fd267c455b9e1d00487",
+    ".work/m7-update-recovery/2026-11-22/C120-copy-orphans-01/result.json": "5875d12904a9f0014b6e61bdabc74cf16467a5bab1b38c188cb1ddf16b43f19e",
+    ".work/m7-update-recovery/2026-11-22/C120-cleanup-02/result.json": "57d7bb923b50bcdae6c2dc9928a0bdd84face4bac6cccd8d4914fed25b2fbf12",
+    ".work/m7-update-recovery/2026-11-22/C120-cleanup-02/restoration.json": "0097e34cb75ee02d2d6210b41a9d562c2f8c30567d670d69ceb44f3ac22bf197",
+    ".work/m7-update-recovery/2026-11-22/C120-cleanup-02/reviewed-manifest.json": "169a666baecefb1a13486f75edd1d762b379528e31453920effe758cac289920"
+  },
+  "limits": [
+    "Same prepared Mac and these exact packages; not clean-machine installation, power-loss durability, filesystem atomicity or a complete automatic updater.",
+    "The real warm consumer migration changed documentation/metadata, with the same CLI bytes. Separate versioned transport tests changed the actual CLI binary; they did not carry retail AOT.",
+    "The warm retail post-repair check is a cached 120-frame boot per scale, not new gameplay/campaign, independent physics/timing, listening or FPS qualification.",
+    "No new title, physical controller, paid Apple identity/notarization, Linux/Windows retail or global M5/M6/M7 acceptance.",
+    "Two unqualified injection attempts and their safety recoveries remain visible. No expectation, observed bytes or failure threshold was normalized.",
+    "Overlay leaves extras outside the new inventory. The old transport retains one obsolete C60 patch; stock verification does not certify or remove extras.",
+    "A repaired valid managed inventory can coexist with copy scratch files outside it. Three observed65536-byte public-source prefixes are separately provenance-checked for recoverable cleanup; the repair command itself does not remove extras."
+  ],
+  "normal_checks": {
+    "Rust_tests": 65,
+    "Python_tests": 109,
+    "format_Clippy_build_and_repository_validation_passed": true
+  },
+  "owned_copy_scratch": {
+    "observed_count": 3,
+    "bytes_each": 65536,
+    "contents_are_exact_prefix_of_retained_public_GSDeviceWGPU_CPP": true,
+    "creation_inside_recorded_fault_windows": true,
+    "outside_managed_inventory": true,
+    "scope": "Two scratch files were found in the warm consumer after the unqualified same-version write-limit trials; one in the qualified versioned write-failure fixture. No filename-only deletion rule. Exact reviewed paths/provenance are used for cleanup.",
+    "automatic_cleanup_by_the_manual_repair_command": false
+  },
+  "independent_review": {
+    "reviewer": "independent-agent /root/m5_fcr_review",
+    "verdict": "GO_SCOPED",
+    "P0_P1_P2_pending": false,
+    "reviewed_evidence_SHA256": "26480929409cd2d42ffb1fffd04a942198a493c4ace22eaa54f97abcfd888e76",
+    "review_metadata_added_after_review": true,
+    "private_record": ".work/m7-update-recovery/2026-11-22/C120-independent-review-01.json",
+    "private_record_SHA256": "70e51b9e3a28536f3911d6cd143e8a614b27279bec8a1b8f638e96a07f0fb800"
+  }
+}
