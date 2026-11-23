@@ -100,13 +100,14 @@ zero VU1 fallbacks while retaining entire state, PCM, cycles and sampled
 images. Campaigns, performance and adoption retain their own acceptance.
 [VU scope](../evidence/vu-aot-gow1.json).
 
-The GoW II candidate rechecks Rhodes Palace load through the original menu
-on the current EE/ACC runtime, with 623 VU recordings/700 AOT entries while
-preserving all 673 prior whole functions. Magic, block manipulation and
-opening the first gate were exercised at 2×. Three intervals, an input
-control and a cold route to snapshot 12,120 (halt 12,121) retain whole state,
-PCM, cycles and images; interpreted VU calls reach zero. Second gate,
-campaigns, independent comparison and listening/FPS retain their own acceptance.
+The GoW II candidate contains 627 VU recordings/704 AOT entries through the
+existing compiler, preserving all 700 prior whole functions. Its current 2×
+route crosses both Palace gates, the lift, Colossus eye, collapse and Zeus
+cinematic to Eastern Ramparts. Four intervals, an input control and a cold
+menu route to snapshot 25,740 (halt 25,741) retain whole state, PCM, cycles
+and 45 paired captures; interpreted VU1 calls fall from 299 to zero. This adds
+no save point or progress beyond the historical frontier. Campaigns,
+independent comparison and listening/FPS retain their own acceptance.
 [VU scope](../evidence/vu-aot-gow2.json).
 
 C77 preserves both games' short 2× replays and checks snapshots saved exactly

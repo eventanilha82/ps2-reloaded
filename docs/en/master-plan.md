@@ -297,12 +297,13 @@ and full campaigns explicit.
   408 recordings/507 entries, retaining the prior 500. Short resumptions and
   601 frames at 2× remove observed VU1 fallbacks while retaining entire state,
   audio, cycles and sampled images. [C76](../evidence/vu-aot-gow1.json).
-- [x] Extend GoW II Palace VU AOT through the existing compiler: 623
-  recordings/700 entries, preserving all 673 prior whole functions. Magic,
-  block/plate and the first gate across three intervals, an input control
-  and a cold menu route to snapshot 12,120 retain whole state, PCM, cycles
-  and 16 paired captures with zero interpreted VU calls. Second gate, campaigns
-  and AV/FPS retain their own acceptance. [Scope](../evidence/vu-aot-gow2.json).
+- [x] Extend GoW II Palace VU AOT through the existing compiler: 627
+  recordings/704 entries, preserving all 700 prior whole functions. Both
+  gates, lift, Colossus eye and Eastern Ramparts transition at 2×: four
+  intervals, an input control and a cold menu route to snapshot 25,740 retain
+  whole state, PCM, cycles and 45 paired captures; interpreted VU1 calls fall
+  from 299 to zero. No new save point; campaigns, independent comparison and
+  AV/FPS retain their own acceptance. [Scope](../evidence/vu-aot-gow2.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding

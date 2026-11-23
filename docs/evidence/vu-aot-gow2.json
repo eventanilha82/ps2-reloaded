@@ -1,8 +1,8 @@
 {
   "format": 2,
   "date": "2026-11-22",
-  "scope": "Extend the existing GoWII AOT through Palace magic combat and the first pressure gate. Original game input, current EE/ACC runtime and existing public Rust CLI/vurecomp; no product-source change or title-specific rule. Same-runtime consistency only, with independent PS2 physics/timing, physical AV/FPS and campaigns open.",
-  "qualified_source_commit": "bdd086f81ca60ae249e6b85d79087fbce3ae08d8",
+  "scope": "Extend existing GoW II VU AOT through both Palace pressure gates, lift, Colossus eye, collapse and Zeus cinematic to Eastern Ramparts. Original input, current EE/ACC runtime and public CLI/vurecomp; no product-source change or title-specific rule. Same-runtime consistency; independent PS2 behavior/timing, physical AV/FPS, saves and campaigns retain their own gates.",
+  "qualified_source_commit": "4724a7c6641c19bc0c4f3a24e21757ea563c97ac",
   "status": {
     "build_and_integrity": "PASS",
     "captured_input_integrity": "PASS",
@@ -38,42 +38,43 @@
     "GS_session_format": 5,
     "public_operation": "compile-vu gow2 ORIGINAL_CAPTURE_DIRECTORY --native-gs --source-archive ORIGINAL_SOURCE_ARCHIVE",
     "generator_SHA256": "877e6b7fd68c85a7461249301910cd11c4d467ace2ca04aa86920edc9032cf65",
-    "runner_before_SHA256": "9a1d8efca8f5753862c4a5ea19090d21ca3146bad88350571fd7012d8d09ab49",
-    "runner_after_SHA256": "a708dbf9b57bbb9d4a7c8e3b9f1639e804321ea96feb2684e137e5ca59699436",
-    "origin_before_SHA256": "47f867cdf040e24ff393f5efe091d0172b2f0b8f6b89a28fa9f51bd946ed4e52",
-    "origin_after_SHA256": "8575cd05eb1cca40d4e81f89578a818ecbaa7a34d9bfb4968bab812211d91402",
+    "runner_before_SHA256": "a708dbf9b57bbb9d4a7c8e3b9f1639e804321ea96feb2684e137e5ca59699436",
+    "runner_after_SHA256": "92c8574ac232b8b221c2a41bc573f0e0c50079c28091d29ef32dbd3dce239abb",
+    "origin_before_SHA256": "8575cd05eb1cca40d4e81f89578a818ecbaa7a34d9bfb4968bab812211d91402",
+    "origin_after_SHA256": "4e28d2203377e2cf2b8eb5135a40bd6e40dac4a883169e33b385e3803e63fe83",
     "game_runtime_or_product_source_patched": false,
     "EE_and_non_VU_generated_files_byte_preserved": 121,
     "Metal_resources_and_cards_preserved": true,
-    "public_whole_16KiB_recording_collision_guard_changed": false
+    "public_whole_16KiB_recording_collision_guard_changed": false,
+    "interpreted_call_counter": "vu1_interpreted_calls"
   },
   "coverage": {
-    "recorded_programs_before": 600,
-    "recorded_programs_after": 623,
-    "original_captured_inputs_added": 23,
-    "registered_AOT_entries_before": 673,
-    "registered_AOT_entries_after": 700,
+    "recorded_programs_before": 623,
+    "recorded_programs_after": 627,
+    "original_captured_inputs_added": 4,
+    "registered_AOT_entries_before": 700,
+    "registered_AOT_entries_after": 704,
     "all_prior_complete_function_bodies_preserved": true,
-    "prior_complete_function_bodies_checked": 673,
-    "new_registered_keys": 27,
-    "generated_CPP_units_before": 163,
+    "prior_complete_function_bodies_checked": 700,
+    "new_registered_keys": 4,
+    "generated_CPP_units_before": 164,
     "generated_CPP_units_after": 164
   },
   "context_control": {
-    "new_recorded_keys": 23,
+    "new_recorded_keys": 4,
     "same_name_full_payload_conflicts_in_selected_inputs": 0,
     "whole_captured_bytes_preserved": true,
-    "earlier_673_function_bodies_byte_equal": true,
-    "prior_context_qualification": ".work/m5-gow2-progression/2026-11-22/C118-docs-01/previous-evidence.json",
-    "prior_context_qualification_SHA256": "4e117605e6f81c79cfc8b85b9f63c3e1e14daa0e2be98c22d784116fc14e9504",
-    "limits": "These 23 keys do not sample alternative full memory images for the same key. Earlier multi-context controls remain scoped to their observed inputs. No exhaustive scheduling/context acceptance and no relaxed whole-recording collision guard."
+    "earlier_700_function_bodies_byte_equal": true,
+    "prior_context_qualification": ".work/m5-gow2-gates/2026-11-22/C119-docs-01/previous-evidence.json",
+    "prior_context_qualification_SHA256": "f79e95d47f8e782f64b229d740700056623db6957701c6f9cb33637aee0ff98a",
+    "limits": "These four keys do not sample alternative full memory images for the same key. Earlier context controls keep their original scope. No exhaustive scheduling/context acceptance or relaxed whole-recording collision guard."
   },
   "matched_intervals": {
-    "magic": {
+    "second-plate": {
       "whole_raw_state_equal": true,
       "state_bytes": [
-        47110650,
-        47110650
+        46188062,
+        46188062
       ],
       "stop_frames_cycles_reason_equal": true,
       "whole_WAV_PCM_equal": true,
@@ -81,42 +82,61 @@
       "sampled_images": 3,
       "copied_card_equal_unchanged": true,
       "baseline_VU_interpreted_calls": [
-        "291"
+        "0"
       ],
       "candidate_VU_interpreted_calls": [
         "0"
       ],
       "originals_preserved": true
     },
-    "pressure": {
+    "lift": {
       "whole_raw_state_equal": true,
       "state_bytes": [
-        47026020,
-        47026020
+        45309761,
+        45309761
       ],
       "stop_frames_cycles_reason_equal": true,
       "whole_WAV_PCM_equal": true,
       "all_sampled_images_equal": true,
-      "sampled_images": 4,
+      "sampled_images": 5,
       "copied_card_equal_unchanged": true,
       "baseline_VU_interpreted_calls": [
-        "312"
+        "0"
       ],
       "candidate_VU_interpreted_calls": [
         "0"
       ],
       "originals_preserved": true
     },
-    "gate": {
+    "eye": {
       "whole_raw_state_equal": true,
       "state_bytes": [
-        46804083,
-        46804083
+        44207222,
+        44207222
       ],
       "stop_frames_cycles_reason_equal": true,
       "whole_WAV_PCM_equal": true,
       "all_sampled_images_equal": true,
-      "sampled_images": 3,
+      "sampled_images": 10,
+      "copied_card_equal_unchanged": true,
+      "baseline_VU_interpreted_calls": [
+        "299"
+      ],
+      "candidate_VU_interpreted_calls": [
+        "0"
+      ],
+      "originals_preserved": true
+    },
+    "zeus": {
+      "whole_raw_state_equal": true,
+      "state_bytes": [
+        44958292,
+        44958292
+      ],
+      "stop_frames_cycles_reason_equal": true,
+      "whole_WAV_PCM_equal": true,
+      "all_sampled_images_equal": true,
+      "sampled_images": 11,
       "copied_card_equal_unchanged": true,
       "baseline_VU_interpreted_calls": [
         "0"
@@ -130,13 +150,13 @@
   "neutral_input_control": {
     "whole_raw_state_equal": true,
     "state_bytes": [
-      47219481,
-      47219481
+      45365420,
+      45365420
     ],
     "stop_frames_cycles_reason_equal": true,
     "whole_WAV_PCM_equal": true,
     "all_sampled_images_equal": true,
-    "sampled_images": 3,
+    "sampled_images": 10,
     "copied_card_equal_unchanged": true,
     "baseline_VU_interpreted_calls": [
       "0"
@@ -151,50 +171,62 @@
   },
   "cold_original_menu": {
     "runtime_snapshot_loaded": false,
-    "saved_frame": 12120,
+    "saved_frame": 25740,
     "stop": [
       [
-        "12121",
-        "59636759767",
+        "25741",
+        "126648794162",
         "frame limit reached"
       ]
     ],
-    "whole_state_bytes": 46804083,
-    "whole_state_SHA256": "06ffd7e080b752838a5ab1a8dba08a10e6b46815a3d14f99ec14044f9da3af74",
+    "whole_state_bytes": 44958292,
+    "whole_state_SHA256": "22b4f81deca2d0b7dfa5006b7efa873aaca35f19622a4dc05878b98825aa7ba7",
     "VU_interpreted_calls_before": [
-      "603"
+      "299"
     ],
     "VU_interpreted_calls_after": [
       "0"
     ],
-    "whole_PCM_SHA256": "b49a4b1cebb0a2bf5c94e1d8b525063efacf5f6d308e96105695a1cb6fd33d72",
+    "whole_PCM_SHA256": "3063b0bba8d5eb10666e54eaac15b42b151cc1fd182fa4ed1ffec222298a5e85",
     "sampled_images": {
-      "frame_04040.ppm": {
-        "SHA256": "fccfc307aa946dc44d2c2fe0e0823f5a5893b7b2cb10fd28fa7f38ff7aba1931",
+      "frame_04290.ppm": {
+        "SHA256": "538ce478d0d8c52dd7ba87bcf276770f04b739370df413e58fd35b8308df62ac",
         "bytes": 2752528
       },
-      "frame_08080.ppm": {
-        "SHA256": "a0ecec6c7bb581c76a3213e120cce89d71293592391c6834c72e5e45859f2ea8",
+      "frame_08580.ppm": {
+        "SHA256": "fd1ef0ed2fdecb91af487f04d78a895761532abe1ced8fac347b63ca5ad14d11",
         "bytes": 2752528
       },
-      "frame_12120.ppm": {
-        "SHA256": "8e87b488f91b2ee4d9e06a05e37c4bb823954d5626cbb33b12f41cb0cae46f09",
+      "frame_12870.ppm": {
+        "SHA256": "0d510a6b32f741dd1a65264dba75fdb2649ae7ee4b82cfa4003af32aa84dae52",
+        "bytes": 2752528
+      },
+      "frame_17160.ppm": {
+        "SHA256": "d0aad0aff4c02ca37b2bfd729958b291f2fb1f02a515bb8e713227e17f1934bf",
+        "bytes": 2752528
+      },
+      "frame_21450.ppm": {
+        "SHA256": "97c946f94d9facefd800b6755f7742eab536be0608d97d169bbff8f2c1a675c3",
+        "bytes": 2752528
+      },
+      "frame_25740.ppm": {
+        "SHA256": "40b5dad418846832bd15cd7a9dd64e16b1f36735db8a5bd3cd7423e22fd6440d",
         "bytes": 2752528
       }
     },
     "comparison": {
       "whole_raw_state_equal": true,
       "state_bytes": [
-        46804083,
-        46804083
+        44958292,
+        44958292
       ],
       "stop_frames_cycles_reason_equal": true,
       "whole_WAV_PCM_equal": true,
       "all_sampled_images_equal": true,
-      "sampled_images": 3,
+      "sampled_images": 6,
       "copied_card_equal_unchanged": true,
       "baseline_VU_interpreted_calls": [
-        "603"
+        "299"
       ],
       "candidate_VU_interpreted_calls": [
         "0"
@@ -205,30 +237,39 @@
       "candidate_cold_equals_assisted_whole_raw_state": true,
       "cold_cycles_equal_assisted": true
     },
-    "input_construction": "216 original button events from 13 contiguous segments. Five R1 holds that crossed internal saved-frame boundaries are released at S+1 to match the next fresh process; the final hold is unchanged. No state, PCM, pixel or numeric expectation normalized."
+    "input_construction": "339 button events and 3 axis holds. Qualified C118 cold prefix plus 16 contiguous new segments; five additional R1 holds released at S+1 to match fresh-process boundaries. The prefix already includes its five qualified earlier clips. No state, PCM, pixel or numeric expectation normalized."
   },
   "progression": {
-    "qualified_current_route": "Original Palace load menu, hallway/archer combat, Poseidon magic, object tutorials and block movement onto the first pressure plate; first gate opens.",
+    "qualified_current_route": "Original Palace load menu, hallway/archer combat, Poseidon magic, block/plate tutorials, charged kick and roll through first gate, second pressure plate and gate, lift, Colossus eye, balcony collapse and Zeus cinematic to Eastern Ramparts ladder.",
     "first_pressure_gate_opened": true,
-    "first_gate_crossing_explored_separately": true,
-    "second_pressure_gate_completed": false,
-    "block_kick_beyond_first_gate_established": false,
+    "first_gate_crossing_completed": true,
+    "second_pressure_gate_completed": true,
+    "block_kick_beyond_first_gate_established": true,
+    "lift_activated_and_ascended": true,
+    "Colossus_eye_and_balcony_collapse_completed": true,
+    "Zeus_cinematic_completed": true,
+    "Eastern_Ramparts_entry_reached": true,
     "new_game_save_point": false,
     "complete_campaign": false,
-    "later_attempts_not_in_canonical_cold_route": [
-      "C118-route15-gate-crossing",
-      "C118-route16-block-kick",
-      "C118-route17-charged-kick"
+    "attempts_not_in_canonical_cold_route": [
+      "C119-route02-charge",
+      "C119-route03-roll",
+      "C119-route14-hall-sweep",
+      "C119-route15-lever-near-side",
+      "C119-route16-lift-disembark",
+      "C119-route22-ladder-ledge",
+      "C119-route23-ladder-alignment",
+      "C119-route24-upper-ledge"
     ]
   },
   "execution_scope": {
-    "matched_pairs": 5,
-    "matched_native_game_executions": 10,
-    "new_native_game_processes": 7,
-    "exploratory_game_processes": 17,
-    "total_distinct_native_game_processes": 24,
-    "candidate_processes_with_zero_VU_interpreted_calls": 5,
-    "compared_image_pairs": 16,
+    "matched_pairs": 6,
+    "matched_native_game_executions": 12,
+    "new_native_game_processes": 8,
+    "exploratory_game_processes": 24,
+    "total_distinct_native_game_processes": 32,
+    "candidate_processes_with_zero_VU_interpreted_calls": 6,
+    "compared_image_pairs": 45,
     "whole_state_and_PCM_bytes_normalized": false,
     "all_game_processes_reaped_without_forced_kill": true,
     "all_protected_originals_preserved": true,
@@ -236,12 +277,12 @@
   },
   "retention": {
     "commercial_data_generated_sources_states_and_captures": "Ignored private workspace only; metadata and hashes published.",
-    "cleanup_status": "PASS; exact duplicate checkpoints/PPMs and retired cloned control inputs moved to recoverable Trash. Original C116, current C118 candidate, all unique states, recordings, cards and canonical captures retained.",
+    "cleanup_status": "PASS; exact duplicate checkpoints/PPMs and retired cloned controls moved to recoverable Trash. Original C118, current C119704 candidate, all unique states, original recordings/cards and canonical captures retained.",
     "original_cards_and_current_candidate_retained": true,
     "permanent_deletion": false,
-    "items_moved_to_Trash": 24,
-    "logical_bytes_moved": 284796513,
-    "protected_files_revalidated": 2381,
+    "items_moved_to_Trash": 54,
+    "logical_bytes_moved": 386404234,
+    "protected_files_revalidated": 2580,
     "current_profile_public_verify_and_cached120_frame_2x_run_after_cleanup": true,
     "post_cleanup_CLI_smoke_reported_separately_from_matched_game_pairs": true,
     "physical_space_freed_claimed": false
@@ -250,37 +291,46 @@
     "state": "Use the preserved private Palace card and original load menu, or exact format27 checkpoints bound to their original copied card.",
     "flow": "Capture missing VU; copy only complete, nonconflicting original recording files; public compile-vu and verify; compare every prior whole function plus matched game inputs, altered-input control and cold menu route.",
     "private_reports": {
-      ".work/m5-gow2-progression/2026-11-22/C118-AOT-prepare-01/result.json": "14f9b24a3aa1048fb11a3ab3f56dedcf57338c3e0703e1ec741f1100602db60b",
-      ".work/m5-gow2-progression/2026-11-22/C118-VU-inputs-01/manifest.json": "c1f5016b7038007490d4e8b609400c09f9af74be82163980b0845100bb4e0594",
-      ".work/m5-gow2-progression/2026-11-22/C118-compile-VU-01/result.json": "72234871f6a29d10495a4a4162307404a1a3702640ce398e5ea5642d3987ef25",
-      ".work/m5-gow2-progression/2026-11-22/C118-compile-VU-01/function-preservation.json": "71ea4960db02934b7c11f4ef9aae42edd06b245a3162082383f6ced5ebcc60a9",
-      ".work/m5-gow2-progression/2026-11-22/C118-replays-01/result.json": "280f2ddb3fcc7eacd9aaaceb18ca7549debcf80d06bb571d8f83959c64f63a30",
-      ".work/m5-gow2-progression/2026-11-22/C118-replays-01/cold-input-construction.json": "542460d60dc2710a27c32d5d31b37305d885acde198f55d41827b56902a955d5",
-      ".work/m5-gow2-progression/2026-11-22/C118-checks-01/result.json": "c57beabda846c0eebace16b11598d9fa429e1130353c155c2a36b5b547c23f7f",
-      ".work/m5-gow2-progression/2026-11-22/C118-cleanup-01/result.json": "5965e3770aaa6e7ec2e33764acc7439e2220bcfd0cb70607eb9fae6bd3947515",
-      ".work/m5-gow2-progression/2026-11-22/C118-cleanup-01/restoration.json": "22a89b8cb8bf79038e3c6e4b8509f5e3d2acb008310015f73193681276c5c4e8",
-      ".work/m5-gow2-progression/2026-11-22/C118-cleanup-01/reviewed-manifest.json": "5a3d0fe10d64dd2743a97952e846bcd83cc8ee7e0ac1e4e960b81627243e3633"
+      ".work/m5-gow2-gates/2026-11-22/C119-AOT-prepare-01/result.json": "2f57164f3afd45a0c546655be9b9bd3aa32980b3fade24cd6c7c8df8d8f4efa6",
+      ".work/m5-gow2-gates/2026-11-22/C119-VU-inputs-01/manifest.json": "9bc116fa6f457480795f4c339ec37ec84b54ed01e94b7a589b38e40496c92637",
+      ".work/m5-gow2-gates/2026-11-22/C119-compile-VU-01/result.json": "a4bad6a68da147dad323044751ea8b3209978b3e601e67fcb1b70bdd4facc9b0",
+      ".work/m5-gow2-gates/2026-11-22/C119-compile-VU-01/function-preservation.json": "51c04592bd8b12d5de981fced1370ac9a1b66d44c1ba1b0ed31ac62edbf170ee",
+      ".work/m5-gow2-gates/2026-11-22/C119-replays-01/result.json": "68b48fd2838ce8ecfd9e21d21e72c824ce1c5552449f1c7e31c3779b98fccdad",
+      ".work/m5-gow2-gates/2026-11-22/C119-replays-01/cold-input-construction.json": "ce60ae4934b80acc6ce3e9feb4432d3871818782fa67413069ee1f928cf05743",
+      ".work/m5-gow2-gates/2026-11-22/C119-checks-01/result.json": "4bf9e3286183e9693c00c4c34b286d519d6842c80259d861684e3f5be019e3af",
+      ".work/m5-gow2-gates/2026-11-22/C119-cleanup-01/result.json": "641d99f24f9eb9147008dc4d75e4a97965061bc7358db72b713ab2e03a9a6c60",
+      ".work/m5-gow2-gates/2026-11-22/C119-cleanup-01/restoration.json": "d085ed56d09c0d4d3abc363164aa03b9aa93f90217434a7336868a9031fcbb6c",
+      ".work/m5-gow2-gates/2026-11-22/C119-cleanup-01/reviewed-manifest.json": "5ea9ab7683fadb2a80a2dc5d25d0de888ff51d83874a7c63182e8b9f94028689"
     },
-    "normal_check_report": ".work/m5-gow2-progression/2026-11-22/C118-checks-01/result.json"
+    "normal_check_report": ".work/m5-gow2-gates/2026-11-22/C119-checks-01/result.json"
   },
   "limits": [
-    "No independent numerical PS2 game EE/FPU/RAM, physics, collision, IA, animation, AV sync or timing equivalence.",
-    "No physical audio/window/controller/FPS, long sessions, second pressure gate, new save point or campaign acceptance.",
-    "Unresolved VIF filling and missing-lane diagnostics remain strict failures with their existing hardware/oracle limits; no VIF decoder change.",
-    "Current candidate remains opt-in. No daily-profile promotion, consumer-package update, clean-machine, Linux/Windows retail, Apple trust or third-title qualification."
+    "No independent numerical PS2 game EE/FPU/RAM, physics, collision, AI, animation, AV sync or timing equivalence.",
+    "No physical audio/window/controller/FPS, long sessions, new game save point or campaign acceptance. This revalidates part of the historical route; it does not extend beyond the historical Eastern Ramparts frontier.",
+    "Unresolved VIF filling and missing-lane diagnostics remain strict failures with existing hardware/oracle limits; no VIF decoder change.",
+    "Candidate remains opt-in. No daily-profile promotion, consumer-package update, clean-machine, Linux/Windows retail, Apple trust or third-title qualification."
   ],
+  "independent_reference": {
+    "new_original_core_processes": 5,
+    "unmodified_core_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "observed_scope": "Original-core exploration reached the Palace statue/pressure-plate atrium. No original-core completion of both gates/lift was established in this batch.",
+    "native_and_reference_initial_states_aligned": false,
+    "numerical_game_physics_or_timing_qualified": false,
+    "included_in_matched_native_execution_count": false,
+    "all_private_cards_and_sources_preserved": true
+  },
   "normal_checks": {
     "Rust_tests": 65,
     "Python_tests": 109,
     "format_Clippy_build_and_repository_validation_passed": true
   },
   "independent_review": {
-    "reviewer": "independent project agent",
-    "verdict": "GO",
+    "reviewer": "independent-agent /root/m5_fcr_review",
+    "verdict": "GO_SCOPED",
     "P0_P1_P2_pending": false,
-    "reviewed_evidence_SHA256": "e815343bbcfe9f351b120a8d71b04d0f265e8e6d84a2ba864a30132ce5f6dbe5",
+    "reviewed_evidence_SHA256": "f87048e77eeea42b374aef7e779acb5c2066b048e65ab359b0038645ac78cf07",
     "review_metadata_added_after_review": true,
-    "private_record": ".work/m5-gow2-progression/2026-11-22/C118-independent-review-01.json",
-    "private_record_SHA256": "5dde329507ff60dde9f9a43d7223cbb2444be697568709ca21bb40f0cc21f9fd"
+    "private_record": ".work/m5-gow2-gates/2026-11-22/C119-independent-review-01.json",
+    "private_record_SHA256": "150d2dde2cda4d413c327dca8eadd39a4175d17b0708c6aafb31ebaacffa24d8"
   }
 }

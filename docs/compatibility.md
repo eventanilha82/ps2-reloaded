@@ -101,13 +101,14 @@ fallbacks VU1 caem a zero, preservando estado inteiro, PCM, ciclos e imagens
 amostradas. Campanhas, desempenho e adoção mantêm aceite próprio.
 [Escopo VU](evidence/vu-aot-gow1.json).
 
-O candidato GoW II revalida o load de Rhodes Palace pelo menu no EE/ACC
-atual e reúne 623 gravações VU/700 entradas AOT, preservando todas as 673
-funções anteriores. Magia, manipulação do bloco e abertura da primeira grade
-foram exercitadas em 2×. Três intervalos, controle de input e rota fria até o
-snapshot 12.120 (parada 12.121) conservam estado inteiro, PCM, ciclos e
-imagens; VU interpretada cai a zero. Segunda grade, campanhas, comparação
-independente e escuta/FPS mantêm aceite próprio.
+O candidato GoW II reúne 627 gravações VU/704 entradas AOT pelo compilador
+existente, preservando as 700 funções anteriores. A rota atual em 2× passa
+pelas duas grades do Palace, elevador, olho do Colosso, desabamento e
+cinematic de Zeus até Eastern Ramparts. Quatro intervalos, controle de input
+e rota fria pelo menu até o snapshot 25.740 (parada 25.741) conservam estado
+inteiro, PCM, ciclos e 45 capturas pareadas; chamadas VU1 interpretadas caem
+de 299 para zero. Não acrescenta save point nem supera a fronteira histórica.
+Campanhas, comparação independente e escuta/FPS mantêm aceite próprio.
 [Escopo VU](evidence/vu-aot-gow2.json).
 
 C77 preserva os replays curtos 2× dos dois jogos e confere save de snapshot
