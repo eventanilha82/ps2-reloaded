@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "elf_sha256": "6d59072f11eeaca61150fbc1254e9e5656640556a0a80e613473e57b3fde5886",
-  "fixture_generator_sha256": "161894cf04a53076b83c676f25e48d8e6ec4f03326993bf9016c7dfd5065a167",
+  "fixture_generator_sha256": "aac23abb70f2655fa453a1db112c1b143cf5f08f4df7dd886c24ec9de3c2d9d7",
   "observations_sha256": "2c2043781960d579a20c00293a5e3abaac964a3e73e7e6407c22cf2a560b0fd4",
   "layout_canonical_sha256": "b206be0de50ae2ac4635aebe875d497c266942ed9d6956d83a7021becf634452",
-  "mailbox_sha256": "c51a9a242c3b41906660c0dbd7b566cdf11f49ee73ce52a025c8680b06fb026b",
+  "mailbox_sha256": "bcf63f0425038031b631257576a51a852eaf6de43ae08ce28e1ca994e0cf500c",
   "mailbox_bytes": 13952,
   "cases": 432,
   "provenance": {
@@ -38,10 +38,11 @@
     "numeric_model_used_for_expectations": false,
     "own_contracts": [
       "Three destination registers per published record, including source aliases",
-      "Two seeded FCR31 states retain the preexisting native behavior",
+      "Two seeded FCR31 states clear O/U and preserve sticky/I/D/C by a separate manual contract",
       "Source/non-target registers and all canary bytes"
     ],
     "not_physical_flags_observations": true,
     "not_432_independent_hardware_measurements": true
-  }
+  },
+  "prior_own_status_mailbox_sha256": "c51a9a242c3b41906660c0dbd7b566cdf11f49ee73ce52a025c8680b06fb026b"
 }

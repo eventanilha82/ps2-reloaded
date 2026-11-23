@@ -154,11 +154,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Diagnóstico C112: 34→16; a composição MAC vigente está no item seguinte.
   [Escopo do produto](evidence/fpu-mul.json).
 - [x] Aritmética EE/ACC: 380 linhas publicadas em 430 contextos AOT;
-  16→0 diferenças restantes no diagnóstico de 308 linhas. Histórico
-  persistente na CPU/contexto, registros atuais/legados em processos novos
+  Resultados numéricos preservados no gate atual. Histórico persistente
+  na CPU/contexto, registros atuais/legados em processos novos
   e snapshot inteiro próprio conferidos. Flags aritméticos completos, VU,
   timing e fidelidade independente dos jogos continuam abertos.
   [Escopo](evidence/ee-accumulator.json).
+
+- [x] Flags EE: sete valores FCR31 publicados conferidos no mesmo ELF;
+  O/U/SO/SU transportados pelo modelo existente, com 19 controles próprios
+  de aliases/sequências e persistência inteira. Status próprios de ACC/MIN/MAX
+  separados dos resultados numéricos publicados. Flags físicos completos e
+  timing continuam abertos. [Escopo](evidence/ee-arithmetic-flags.json).
 
 - [x] Pedidos de snapshot C77: ponto seguro e fila fechada no encerramento,
   erros reais e callbacks conferidos em 18 casos próprios no Mac. Nos dois
@@ -166,7 +172,8 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   iguais à continuação. Campanhas, persistência ampliada e input físico
   mantêm aceite próprio. [Escopo](evidence/state-request-lifecycle.json).
 - [x] MIN/MAX EE: seleção lógica por codificação, 72 linhas publicadas em
-  432 contextos AOT; chave relacional/VU e implementação de flags preservadas.
+  432 contextos AOT; chave relacional/VU preservada. Flags seguem o adaptador
+  EE acima; dados numéricos publicados permanecem idênticos.
   AOT/GS novos dos GoWs e retomadas curtas em 2× conferidos; dados físicos
   adicionais e progressão ampliada continuam abertos. [C67](evidence/fpu-minmax.json).
 - [x] Threads EE por campos com leitura legada: 10.784 controles próprios,

@@ -9,6 +9,7 @@ from synthetic import instruction as ins, make_elf
 
 MAILBOX = 0x120000
 OBSERVATIONS = Path(__file__).parent / "fixtures/fpu-accumulator-observations.json"
+STATUS_CONTRACT = Path(__file__).parent / "fixtures/fpu-accumulator-status.json"
 OP = {"add": 0x00, "sub": 0x01, "mul": 0x02, "adda": 0x18, "suba": 0x19,
       "mula": 0x1A, "madd": 0x1C, "msub": 0x1D, "madda": 0x1E, "msuba": 0x1F}
 ACC_WRITERS = {"adda", "suba", "mula", "madda", "msuba"}
@@ -154,7 +155,34 @@ def expected_mailbox(frozen, layout):
     observed = json.loads(data)["observations"]
     result = bytearray(b"\xA5" * layout["bytes"])
     struct.pack_into("<4I", result, 0, DONE, 1, len(layout["cases"]), layout["words"])
-    own_status = {0: 0x01000001, 0x0083C078: 0x0183C079}
+    # Numeric columns remain the published values. Status is a separately
+    # authored original-model/manual contract, never a console observation.
+    status_data = STATUS_CONTRACT.read_bytes()
+    if hashlib.sha256(status_data).hexdigest() != frozen["status_contract_sha256"]:
+        raise ValueError("Arithmetic status-contract identity differs")
+
+    def unique_pairs(pairs):
+        result = {}
+        for name, value in pairs:
+            if name in result:
+                raise ValueError("Duplicate arithmetic status context/member")
+            result[name] = value
+        return result
+
+    status = json.loads(status_data, object_pairs_hook=unique_pairs)
+    contexts = {case["name"] for case in layout["cases"]}
+    if (status["format"] != 1 or status["fixture_elf_sha256"] != frozen["elf_sha256"]
+            or status["layout_canonical_sha256"] != frozen["layout_canonical_sha256"]
+            or status["published_numeric_observations_sha256"] != frozen["observations_sha256"]
+            or len(contexts) != len(layout["cases"])
+            or set(status["statuses"]) != contexts):
+        raise ValueError("Arithmetic status-contract contexts or fixture differ")
+    own_status = {}
+    for name, value in status["statuses"].items():
+        if (not isinstance(value, str) or len(value) != 8
+                or any(c not in "0123456789abcdef" for c in value)):
+            raise ValueError("Invalid arithmetic status word")
+        own_status[name] = int(value, 16)
     for case in layout["cases"]:
         if case["kind"] == "history":
             _, _, _, value, acc = HISTORIES[case["history"]]
@@ -166,5 +194,5 @@ def expected_mailbox(frozen, layout):
             if row["op"] not in ACC_WRITERS:
                 registers[case["fd"] - 1] = value
         struct.pack_into("<6I", result, case["offset"], value, acc,
-                         own_status[case["seed"]], *registers)
+                         own_status[case["name"]], *registers)
     return bytes(result)

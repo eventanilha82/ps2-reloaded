@@ -152,11 +152,17 @@ open while independent work may continue.
   lines in 148 AOT contexts, including aliases and four own cancellations.
   C112 diagnostic: 34→16; current MAC composition is covered below.
   [Product scope](../evidence/fpu-mul.json).
-- [x] EE/ACC arithmetic: 380 published rows in 430 AOT contexts; remaining
-  16→0 differences in the 308-line diagnostic. Persistent CPU/context history,
+- [x] EE/ACC arithmetic: 380 published rows in 430 AOT contexts; numerical
+  results retained by the current gate. Persistent CPU/context history,
   current/legacy component records across fresh processes and an own complete
   snapshot checked. Full arithmetic flags, VU, timing and independent game
   fidelity remain open. [Scope](../evidence/ee-accumulator.json).
+
+- [x] EE flags: seven published FCR31 values checked with the same ELF;
+  O/U/SO/SU carried by the existing model, with 19 own alias/sequence controls
+  and whole-machine persistence. Own ACC/MIN/MAX status remains separate
+  from published numerical values. Full physical flags and timing remain
+  open. [Scope](../evidence/ee-arithmetic-flags.json).
 
 - [x] C77 snapshot requests: safe point and shutdown queue closure, actual
   errors and callbacks checked in 18 own Mac cases. Both GoWs at 2× resume
@@ -164,7 +170,8 @@ open while independent work may continue.
   Campaigns, wider persistence and physical input retain separate acceptance.
   [Scope](../evidence/state-request-lifecycle.json).
 - [x] EE MIN/MAX: logical encoding selection, 72 published lines in 432 AOT
-  contexts; relational/VU keys and flag implementation preserved. Fresh GoW
+  contexts; relational/VU keys preserved. Flags follow the EE adapter above;
+  published numerical data remain identical. Fresh GoW
   AOT/GS and short 2× restores checked; additional physical data and broader
   progression remain open. [C67](../evidence/fpu-minmax.json).
 - [x] Field-wise EE threads with legacy reading: 10,784 own controls,

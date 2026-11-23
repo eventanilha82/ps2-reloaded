@@ -3,18 +3,18 @@
 [[files]]
 path = "codegen.cpp"
 before_sha256 = "cd83af9c97119371b99b50d494aeb0f621e07424bfe181ace8cee1ff34e7f4ae"
-after_sha256 = "89d066f2e4a506f88359dabe81c6097970717a192932bb2c24c5668c4626898a"
+after_sha256 = "f6dcf7aebf7377678306883ab8bf227d32adb8f94883393ae5a932d4ec734682"
 [[files.edits]]
 before = '''case SqrtS: line(std::format("{} = fp::sqrt({});", f(i.fd()), f(i.ft()))); break;'''
 after = '''case SqrtS: line(std::format("fpu_sqrt(c, {}u, {});", i.fd(), f(i.ft()))); break;'''
 
 [[files.edits]]
 before = '''case MaxS: line(std::format("{} = fp::max({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
-after = '''case MaxS: line(std::format("{} = fp::ee_max({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+after = '''case MaxS: line(std::format("fpu_write_selection(c, {}u, fp::ee_max({}, {}));", i.fd(), f(i.fs()), f(i.ft()))); break;'''
 
 [[files.edits]]
 before = '''case MinS: line(std::format("{} = fp::min({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
-after = '''case MinS: line(std::format("{} = fp::ee_min({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
+after = '''case MinS: line(std::format("fpu_write_selection(c, {}u, fp::ee_min({}, {}));", i.fd(), f(i.fs()), f(i.ft()))); break;'''
 
 [[files.edits]]
 before = '''case MulS: line(std::format("{} = fp::mul({}, {});", f(i.fd()), f(i.fs()), f(i.ft()))); break;'''
@@ -55,3 +55,11 @@ after = '''case AddaS: line(std::format("fpu_adda(c, {}, {});", f(i.fs()), f(i.f
 [[files.edits]]
 before = '''case SubaS: line(std::format("c.facc = fp::sub({}, {});", f(i.fs()), f(i.ft()))); break;'''
 after = '''case SubaS: line(std::format("fpu_suba(c, {}, {});", f(i.fs()), f(i.ft()))); break;'''
+
+[[files.edits]]
+before = '''case AbsS: line(std::format("{} = {} & fp::kAbs;", f(i.fd()), f(i.fs()))); break;'''
+after = '''case AbsS: line(std::format("fpu_write_selection(c, {}u, {} & fp::kAbs);", i.fd(), f(i.fs()))); break;'''
+
+[[files.edits]]
+before = '''case NegS: line(std::format("{} = {} ^ fp::kSign;", f(i.fd()), f(i.fs()))); break;'''
+after = '''case NegS: line(std::format("fpu_write_selection(c, {}u, {} ^ fp::kSign);", i.fd(), f(i.fs()))); break;'''

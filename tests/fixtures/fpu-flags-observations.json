@@ -1,0 +1,91 @@
+{
+  "repository": "unknownbrackets/ps2autotests",
+  "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+  "license": "ISC",
+  "source_sha256": {
+    "fcr.cpp": "a93ed0ef22e16929c288ca6afb4d76cb157be0dd7522d716880e10693cbbd842",
+    "fcr.expected": "78e83ef58a2ddbfd107f38b54d1620a3c6e81d0a1c36d5f94815533f810db546"
+  },
+  "observations": [
+    {
+      "name": "sqrt-negative",
+      "label": "sqrt(-1)",
+      "function": 4,
+      "fs": 0,
+      "ft": 2,
+      "fd": 2,
+      "a": 0,
+      "b": 3212836864,
+      "expected_FCR31": 16908353
+    },
+    {
+      "name": "div-zero-zero",
+      "label": "Divide zero by zero",
+      "function": 3,
+      "fs": 2,
+      "ft": 2,
+      "fd": 2,
+      "a": 0,
+      "b": 0,
+      "expected_FCR31": 16908353
+    },
+    {
+      "name": "div-one-zero",
+      "label": "Divide one by zero",
+      "function": 3,
+      "fs": 1,
+      "ft": 2,
+      "fd": 2,
+      "a": 1065353216,
+      "b": 0,
+      "expected_FCR31": 16842785
+    },
+    {
+      "name": "add-exponent255",
+      "label": "NAN math",
+      "function": 0,
+      "fs": 2,
+      "ft": 2,
+      "fd": 2,
+      "a": 2139095041,
+      "b": 2139095041,
+      "expected_FCR31": 16810001
+    },
+    {
+      "name": "mul-overflow",
+      "label": "Overflow",
+      "function": 2,
+      "fs": 2,
+      "ft": 2,
+      "fd": 2,
+      "a": 2139095039,
+      "b": 2139095039,
+      "expected_FCR31": 16810001
+    },
+    {
+      "name": "div-tiny",
+      "label": "Underflow",
+      "function": 3,
+      "fs": 1,
+      "ft": 2,
+      "fd": 2,
+      "a": 8388608,
+      "b": 1077936128,
+      "expected_FCR31": 16777217
+    },
+    {
+      "name": "div-inexact",
+      "label": "Inexact",
+      "function": 3,
+      "fs": 1,
+      "ft": 2,
+      "fd": 2,
+      "a": 1065353216,
+      "b": 1078001663,
+      "expected_FCR31": 16777217
+    }
+  ],
+  "method": "Literal published FCR31 values. Own program uses the same operands/source aliasing,32NOP latency separation and observes full64-bit CFC1 before/after. No numerical model supplies expectations.",
+  "numerical_results_observed": false,
+  "physical_execution_of_own_fixture": false
+}

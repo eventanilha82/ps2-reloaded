@@ -1,12 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "elf_sha256": "a43e74e4fbd82e712f644dcf3df81aadfa88e2ce9bf211598c6f9f77364c1004",
-  "fixture_generator_sha256": "6f631891539f8edc7502093edeff783ca86984a0def665af0ad97feaa46858a0",
+  "fixture_generator_sha256": "e4481c1501880efb82248a4726969e131b0d3c10ee51d09407f7b3c02cda2962",
   "observations_sha256": "1fab4b58927512882a0d10ea33721878f63accad6d4cb86988c3702ad7c4f288",
   "layout_canonical_sha256": "e7d7295f5b2fadbcb30cdfec29fb2b5a803def1c930eb83c32c49f6b8466d0ff",
   "snapshot_fixture": {
     "elf_sha256": "5e61d8770daac097c543d225f28f9c7c32bcd031fa666e57b83ce720280b52eb",
-    "generator_sha256": "0e07576025311d682a2b4d8f9fff001feb69b42f7171b3827aabb17cf1681d71",
+    "generator_sha256": "7192ee8225acf39a729235a5a07c0db56a50bc6edd6f3525243b8f36390febb4",
     "layout": {
       "entry": 1048576,
       "words": 50,
@@ -19,11 +19,13 @@
       "CPU_bytes": 1440,
       "active_ACC_offset": 708,
       "active_ACC_history_offset": 716,
+      "active_FCR_offset": 712,
       "RAM_state_offset": 1460,
       "waiting_phase": 1,
       "overflow_result": 2147483647,
       "cleared_history_result": 0,
-      "own_FCR_preservation_value": 16777217
+      "own_FCR_after_overflow_history": 16810001,
+      "own_FCR_after_cleared_history": 16777217
     }
   },
   "provenance": {
@@ -34,8 +36,11 @@
     "alias_contracts": 8,
     "own_history_contracts": 42,
     "physical_execution_of_our_fixture": false,
-    "numeric_model_used_for_expectations": false,
-    "limits": "Literal published result/ACC values; own register/alias/FCR-preservation and history contracts are labeled separately. Not new physical-console observations, arithmetic FCR31 exception qualification, timing, VU or game acceptance."
+    "limits": "Published numerical result/ACC columns are unchanged. Literal FCR31 statuses are a separate original-model/manual contract; aliases/history and canaries are own controls. Not additional console measurements, full exception/timing/VU/game qualification.",
+    "numeric_columns_from_model": false,
+    "status_columns_from_model": true
   },
-  "mailbox_sha256": "b4316a4370dbcdc3ebab49f3055cc202896fb9c05b4c14d52486010fcff193fc"
+  "mailbox_sha256": "01f2d8cc805c9e1d5a4317d095ad0ba3edc7628172a45def5f8bb6d6083f8df0",
+  "status_contract_sha256": "3e5b495cd8b295b26b854b40c18c49e0495c0552288adb1804999f8ce752749b",
+  "prior_own_status_mailbox_sha256": "b4316a4370dbcdc3ebab49f3055cc202896fb9c05b4c14d52486010fcff193fc"
 }

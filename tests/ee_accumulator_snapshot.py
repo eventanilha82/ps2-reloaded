@@ -51,7 +51,9 @@ def fixture():
         "gate_offset": 4, "result_offset": 8, "done": DONE,
         "snapshot_format": 24, "CPU_bytes": 1440,
         "active_ACC_offset": 20 + 688, "active_ACC_history_offset": 20 + 696,
+        "active_FCR_offset": 20 + 692,
         "RAM_state_offset": 20 + 1440, "waiting_phase": 1,
         "overflow_result": 0x7FFFFFFF, "cleared_history_result": 0,
-        "own_FCR_preservation_value": 0x01000001,
+        "own_FCR_after_overflow_history": 0x01008011,
+        "own_FCR_after_cleared_history": 0x01000001,
     }

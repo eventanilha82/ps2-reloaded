@@ -176,6 +176,38 @@ disagree. This additional capture does not replace the published oracle.
 The native regression requires every byte and runs in `scripts/check.sh --native`.
 [C22 evidence](../evidence/fpu-control.json).
 
+## EE arithmetic flags
+
+The existing PS2Float integer result carries overflow and underflow separately
+from its raw numerical encoding. One EE destination adapter replaces O/U
+causes and accumulates SO/SU in FCR31, preserving I/D, SI/SD and the condition.
+ABS/NEG/MIN/MAX clear O/U while retaining numerical selection. Only ACC writes
+update its hidden overflow history; CTC1 cannot erase it. There is no new
+state or ABI/format change. VU and the division unit retain their prior paths.
+
+Seven FCR31 values come from pinned `fcr.expected`. The same own ELF with a
+176-byte mailbox exposes two baseline O/SO omissions in ADD/MUL and matches
+all seven after the correction. This set observes no numerical results and
+does not qualify arithmetic U/SU. Both original PCSX2 EE modes also diverge;
+their raw outputs remain diagnostics rather than replacements for published
+observations.
+
+The 19 additional AOT controls and status in all 430 ACC contexts are own
+model and authored literal contracts. The ACC table was authored with the original model
+before editing the adapter; the 380 published numerical columns, ELF and
+layout remain identical. No words are masked during comparison. CFC1 reads
+add fixed bits; snapshots retain raw FCR31 backing storage, including before
+the first CTC1.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-flags
+python3 scripts/ee_reference_smoke.py --suite fpu-status
+```
+
+The content revision keeps regenerated EE/AOT and runtime coherent on refresh.
+Broader physical coverage, complete flags and timing remain open.
+[Provenance, regressions and limits](../evidence/ee-arithmetic-flags.json).
+
 ## EE logical MIN/MAX selection
 
 `MIN.S`/`MAX.S` return the selected encoding without input flushing or host
@@ -192,7 +224,8 @@ retains 18 differing results associated with two operand pairs; the candidate
 matches the same literal expectation. The earlier 36 differing words include
 duplicate destination readbacks.
 
-Seeded flags, aliases and canaries are own preservation contracts, without
+Seeded flags, aliases and canaries are own contracts. C123 retains the
+pre-instruction read and clears only O/U in the subsequent read, without
 new physical MIN/MAX flag measurements. The general rule for operands outside
 the sample retains finite acceptance; this fixture was not run on console.
 VU and mixer are unchanged; no game visual effect is attributed to this fix.
@@ -232,22 +265,22 @@ python3 scripts/ee_reference_smoke.py --suite fpu-mul
 `ADD/ADDA/SUB/SUBA/MUL/MULA/MADD/MADDA/MSUB/MSUBA` use one pinned numerical
 unit. MAC composition preserves hidden ACC overflow; only ACC destinations
 update it. Identical raw ACC values may carry different histories and yield
-different later results. FCR31 and VU remain separate from this integration.
+different later results. EE flags use the adapter described above; VU stays separate.
 
 The gate transports 236 literal MAC results and 144 Add/Sub results from
 pinned ps2autotests. Eight aliases and 42 own history contracts total **430
-contexts/13,888 bytes**, including FPRs, ACC readback, FCR31 preservation and
-canaries. Preservation/history are own contracts, separate from third-party
-observations. The C112 baseline fails 40 contexts; the candidate matches
-every mailbox byte. The previous 308-line diagnostic also has no differences.
+contexts/13,888 bytes**, including FPRs, ACC readback, FCR31 status and
+canaries. Status/history are own contracts, separate from third-party
+observations. The current candidate matches every mailbox byte with C123
+status. Linked C113 evidence retains the earlier numerical-contract measurements.
 
-The same gate builds actual CPU/kernel codecs with ASan/UBSan: 339 semantic
+The same gate builds actual CPU/kernel codecs with ASan/UBSan: 356 semantic
 controls, current/legacy writes and reads in fresh processes, and two controls
 dropping just one valid history. Both fail by the expected numerical
 consequence. These are component records. Separately, own program
 `ee_accumulator_snapshot.py` checks complete continuous/resumed machine state
-across six processes; dropping only history changes the MIPS result while
-retaining cycles and stop reason.
+across seven processes, including a literal FCR31 control; dropping only
+history changes the MIPS result while retaining cycles and stop reason.
 
 ```sh
 python3 scripts/ee_reference_smoke.py --suite fpu-accumulator

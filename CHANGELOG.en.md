@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **EE arithmetic flags:** existing model overflow/underflow feed O/U and
+  sticky SO/SU; ACC retains independent history. ABS/NEG/MIN/MAX clear causes
+  without changing results. Refresh regenerates coherent EE/AOT;
+  DIV/SQRT/RSQRT, VU and snapshot formats are preserved.
+
 - **Mac package discovery:** portable libraries prepared before GS/host linking
   and reused at finalization; removes absolute Homebrew imports from discovery
   rounds while preserving pinned inputs.

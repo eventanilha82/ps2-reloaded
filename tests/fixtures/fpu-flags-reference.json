@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "elf_sha256": "3f6a897add077853bbf3c406ee4c52908e1ed505af4acca22a72020f2ade417b",
+  "fixture_generator_sha256": "1ca180dc6e1709530972001a75d06943594cd01a755787401bb9d1ccf1085d8d",
+  "observations_sha256": "74e4080a09987f8a5430f5e964db7d8f090050135d75ec283d9f8fdc817b48d5",
+  "layout": {
+    "entry": 1048576,
+    "mailbox": 1056768,
+    "bytes": 176,
+    "done": 1380270385,
+    "words": 1001,
+    "cases": [
+      {
+        "name": "sqrt-negative",
+        "offset": 64,
+        "bytes_written": 16,
+        "start_pc": 1048584,
+        "end_pc": 1049152
+      },
+      {
+        "name": "div-zero-zero",
+        "offset": 80,
+        "bytes_written": 16,
+        "start_pc": 1049152,
+        "end_pc": 1049720
+      },
+      {
+        "name": "div-one-zero",
+        "offset": 96,
+        "bytes_written": 16,
+        "start_pc": 1049720,
+        "end_pc": 1050288
+      },
+      {
+        "name": "add-exponent255",
+        "offset": 112,
+        "bytes_written": 16,
+        "start_pc": 1050288,
+        "end_pc": 1050856
+      },
+      {
+        "name": "mul-overflow",
+        "offset": 128,
+        "bytes_written": 16,
+        "start_pc": 1050856,
+        "end_pc": 1051424
+      },
+      {
+        "name": "div-tiny",
+        "offset": 144,
+        "bytes_written": 16,
+        "start_pc": 1051424,
+        "end_pc": 1051992
+      },
+      {
+        "name": "div-inexact",
+        "offset": 160,
+        "bytes_written": 16,
+        "start_pc": 1051992,
+        "end_pc": 1052560
+      }
+    ]
+  },
+  "mailbox_sha256": "9afcfd7082d651cdff161e3b9594fa7c5c5b73bf7b57d8cd715dad6d168bb669",
+  "mailbox_words": [
+    "52454131",
+    "00000001",
+    "00000007",
+    "000003e9",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "01000001",
+    "00000000",
+    "01020041",
+    "00000000",
+    "01000001",
+    "00000000",
+    "01020041",
+    "00000000",
+    "01000001",
+    "00000000",
+    "01010021",
+    "00000000",
+    "01000001",
+    "00000000",
+    "01008011",
+    "00000000",
+    "01000001",
+    "00000000",
+    "01008011",
+    "00000000",
+    "01000001",
+    "00000000",
+    "01000001",
+    "00000000",
+    "01000001",
+    "00000000",
+    "01000001",
+    "00000000"
+  ],
+  "provenance": {
+    "kind": "published-third-party-FCR31-observations",
+    "repository": "unknownbrackets/ps2autotests",
+    "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "pin": "ps2autotests-fcr",
+    "observations": 7,
+    "physical_execution_of_own_fixture": false,
+    "numeric_model_used_for_expectations": false,
+    "numerical_results_observed": false,
+    "scope": "Full64-bit CFC1 before and after each published operation; all mailbox bytes retained.32NOP separation is a fixture design, not timing validation. U/SU arithmetic, sticky sequences and broader flags require separate contracts/observations."
+  }
+}

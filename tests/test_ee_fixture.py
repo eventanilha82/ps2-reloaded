@@ -4,12 +4,16 @@ import importlib.util
 import json
 from pathlib import Path
 import struct
+import tempfile
 import unittest
+from unittest.mock import patch
 
 from ee_fixture import fixture, read_mailbox
 from cpcond_fixture import fixture as cpcond_fixture
 from osd_config_fixture import fixture as osd_config_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
+from fpu_flags_fixture import fixture as fpu_flags_fixture
+from fpu_status_fixture import fixture as fpu_status_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_minmax_fixture import fixture as fpu_minmax_fixture, expected_mailbox as minmax_expected_mailbox
@@ -347,6 +351,72 @@ class EeReferenceTests(unittest.TestCase):
             at = case["offset"] + case["bytes_written"]
             self.assertEqual(raw[at:case["offset"] + 288], b"\xA5" * (288 - case["bytes_written"]))
 
+    def test_published_fpu_exception_flags_have_complete_frozen_identity(self):
+        elf, layout = fpu_flags_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/fpu-flags-reference.json").read_text())
+        observed = ROOT / "tests/fixtures/fpu-flags-observations.json"
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256((ROOT / "tests/fpu_flags_fixture.py").read_bytes()).hexdigest(),
+                         frozen["fixture_generator_sha256"])
+        self.assertEqual(hashlib.sha256(observed.read_bytes()).hexdigest(), frozen["observations_sha256"])
+        self.assertEqual(layout, frozen["layout"])
+        raw = struct.pack(f"<{len(frozen['mailbox_words'])}I",
+                          *(int(w, 16) for w in frozen["mailbox_words"]))
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), layout["bytes"])
+        self.assertEqual(len(layout["cases"]), 7)
+        for case, row in zip(layout["cases"], json.loads(observed.read_text())["observations"]):
+            self.assertEqual(struct.unpack_from("<QQ", raw, case["offset"]),
+                             (0x01000001, row["expected_FCR31"]))
+        self.assertFalse(frozen["provenance"]["numeric_model_used_for_expectations"])
+        self.assertFalse(frozen["provenance"]["physical_execution_of_own_fixture"])
+
+    def test_own_status_alias_and_transition_contract_identity(self):
+        elf, layout = fpu_status_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/fpu-status-reference.json").read_text())
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(hashlib.sha256((ROOT / "tests/fpu_status_fixture.py").read_bytes()).hexdigest(),
+                         frozen["fixture_generator_sha256"])
+        self.assertEqual(layout, frozen["layout"])
+        raw = struct.pack(f"<{len(frozen['mailbox_words'])}I",
+                          *(int(w, 16) for w in frozen["mailbox_words"]))
+        self.assertEqual(len(layout["cases"]), 19)
+        self.assertEqual(len(raw), layout["bytes"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        for case in layout["cases"]:
+            self.assertEqual(raw[case["offset"] + 28:case["offset"] + 32], b"\xA5" * 4)
+        self.assertEqual(raw[-64:], b"\xA5" * 64)
+        self.assertEqual({(c["function"], c["fd"]) for c in layout["cases"][:12]},
+                         {(fn, fd) for fn in (5, 7, 40, 41) for fd in (1, 2, 3)})
+        self.assertFalse(frozen["provenance"]["physical_execution_of_own_fixture"])
+        self.assertFalse(frozen["provenance"]["candidate_helpers_or_outputs_used_for_expectations"])
+
+    def test_accumulator_status_contract_rejects_resealed_missing_unknown_and_duplicate_contexts(self):
+        _, layout = accumulator_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/fpu-accumulator-reference.json").read_text())
+        original = json.loads((ROOT / "tests/fixtures/fpu-accumulator-status.json").read_text())
+        missing = json.loads(json.dumps(original))
+        missing["statuses"].pop(next(iter(missing["statuses"])))
+        unknown = json.loads(json.dumps(original))
+        unknown["statuses"]["unknown-context"] = "01000001"
+        wrong_word = json.loads(json.dumps(original))
+        wrong_word["statuses"][next(iter(wrong_word["statuses"]))] = "100000000"
+        wrong_fixture = json.loads(json.dumps(original))
+        wrong_fixture["fixture_elf_sha256"] = "0" * 64
+        blobs = [json.dumps(v).encode() for v in (missing, unknown, wrong_word, wrong_fixture)]
+        name, value = next(iter(original["statuses"].items()))
+        duplicate = json.dumps(original).replace('"statuses": {',
+                    '"statuses": {' + json.dumps(name) + ': ' + json.dumps(value) + ', ', 1).encode()
+        blobs.append(duplicate)
+        with tempfile.TemporaryDirectory(prefix="ps2-fcr-contract-") as directory:
+            candidate = Path(directory) / "status.json"
+            for blob in blobs:
+                candidate.write_bytes(blob)
+                resealed = {**frozen, "status_contract_sha256": hashlib.sha256(blob).hexdigest()}
+                with patch("fpu_accumulator_fixture.STATUS_CONTRACT", candidate):
+                    with self.assertRaises(ValueError):
+                        accumulator_expected_mailbox(resealed, layout)
+
     def test_accumulator_published_values_histories_and_snapshot_identity(self):
         elf, layout = accumulator_fixture()
         frozen = json.loads((ROOT / "tests/fixtures/fpu-accumulator-reference.json").read_text())
@@ -370,7 +440,8 @@ class EeReferenceTests(unittest.TestCase):
             self.assertEqual(raw[case["offset"] + 24:case["offset"] + 32], b"\xA5" * 8)
         self.assertEqual(raw[-64:], b"\xA5" * 64)
         self.assertFalse(frozen["provenance"]["physical_execution_of_our_fixture"])
-        self.assertFalse(frozen["provenance"]["numeric_model_used_for_expectations"])
+        self.assertFalse(frozen["provenance"]["numeric_columns_from_model"])
+        self.assertTrue(frozen["provenance"]["status_columns_from_model"])
         with self.assertRaises(ValueError):
             accumulator_expected_mailbox({**frozen, "observations_sha256": "0" * 64}, layout)
         state_elf, state_layout = accumulator_snapshot_fixture()

@@ -60,7 +60,7 @@ inline std::int32_t key(std::uint32_t x) {'''
 [[files]]
 path = "generated.hpp"
 before_sha256 = "4d458f0b6b02036f8028086307db785818cf168a6d6c7806d49e52d06874dec4"
-after_sha256 = "f04dcf664c2622d82d2ea9f157bf644ff0eebe2f33b221eb51bcdb5a04c86697"
+after_sha256 = "d484794777f6cb1549124a66c39ad72c0bfec4d2aa4927005c05462883d29866"
 
 [[files.edits]]
 before = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
@@ -109,22 +109,33 @@ after = '''#include "fpu.hpp"
 
 [[files.edits]]
 before = '''inline void fpu_div(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {'''
-after = '''// Scalar EE arithmetic preserves FCR31 here; VU keeps its shared fp helpers.
+after = '''// EE arithmetic updates only O/U causes and accumulates SO/SU.
+// DIV/SQRT/RSQRT own I/D; VU keeps its shared fp helpers.
+inline std::uint32_t fpu_arithmetic_result(Cpu &c, std::uint64_t result) {
+    const std::uint32_t cause = ((result & (1ull << 32)) ? 0x8000u : 0u)
+        | ((result & (1ull << 33)) ? 0x4000u : 0u);
+    c.fcr31 = (c.fcr31 & ~0xC000u) | cause | (cause >> 11);
+    return static_cast<std::uint32_t>(result);
+}
+inline void fpu_write_selection(Cpu &c, unsigned fd, std::uint32_t value) {
+    // ABS/NEG/MIN/MAX cannot raise O/U; sticky and I/D/C are preserved.
+    c.f[fd] = fpu_arithmetic_result(c, value);
+}
 inline std::uint64_t fpu_accumulator(const Cpu &c) {
     return c.facc | (static_cast<std::uint64_t>(c.facc_overflow) << 32);
 }
 inline void fpu_write_accumulator(Cpu &c, std::uint64_t result) {
-    c.facc = static_cast<std::uint32_t>(result);
+    c.facc = fpu_arithmetic_result(c, result);
     c.facc_overflow = static_cast<std::uint32_t>((result >> 32) & 1u);
 }
 inline void fpu_add(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
-    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_add(a, b));
+    c.f[fd] = fpu_arithmetic_result(c, ps2_reloaded_ee_add(a, b));
 }
 inline void fpu_sub(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
-    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_sub(a, b));
+    c.f[fd] = fpu_arithmetic_result(c, ps2_reloaded_ee_sub(a, b));
 }
 inline void fpu_mul(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
-    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_mul(a, b));
+    c.f[fd] = fpu_arithmetic_result(c, ps2_reloaded_ee_mul(a, b));
 }
 inline void fpu_adda(Cpu &c, std::uint32_t a, std::uint32_t b) {
     fpu_write_accumulator(c, ps2_reloaded_ee_add(a, b));
@@ -136,10 +147,10 @@ inline void fpu_mula(Cpu &c, std::uint32_t a, std::uint32_t b) {
     fpu_write_accumulator(c, ps2_reloaded_ee_mul(a, b));
 }
 inline void fpu_madd(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
-    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_madd(fpu_accumulator(c), a, b));
+    c.f[fd] = fpu_arithmetic_result(c, ps2_reloaded_ee_madd(fpu_accumulator(c), a, b));
 }
 inline void fpu_msub(Cpu &c, unsigned fd, std::uint32_t a, std::uint32_t b) {
-    c.f[fd] = static_cast<std::uint32_t>(ps2_reloaded_ee_msub(fpu_accumulator(c), a, b));
+    c.f[fd] = fpu_arithmetic_result(c, ps2_reloaded_ee_msub(fpu_accumulator(c), a, b));
 }
 inline void fpu_madda(Cpu &c, std::uint32_t a, std::uint32_t b) {
     fpu_write_accumulator(c, ps2_reloaded_ee_madd(fpu_accumulator(c), a, b));

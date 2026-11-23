@@ -39,7 +39,8 @@ void distinguish(const Cpu &overflow, const Cpu &ordinary) {
     check(overflow.facc == max_value && ordinary.facc == max_value, "histories have identical raw ACC");
     check(overflow.facc_overflow == 1 && ordinary.facc_overflow == 0, "histories retain distinct overflow");
     check(consume(overflow) == max_value && consume(ordinary) == 0, "MSUB observes the distinct histories");
-    check(overflow.fcr31 == seed && ordinary.fcr31 == seed, "own FCR preservation contract remains separate");
+    check(overflow.fcr31 == 0x01838079u && ordinary.fcr31 == 0x01830079u,
+          "histories retain precise O/U causes and unrelated I/D/C/sticky bits");
 }
 template<class T> std::array<std::uint8_t, sizeof(T)> bytes_of(const T &value) {
     std::array<std::uint8_t, sizeof(T)> bytes{};
@@ -60,7 +61,9 @@ void primitive_contracts() {
             const auto acc = c.facc, history = c.facc_overflow;
             op(c, 3, one, one);
             check(c.facc == acc && c.facc_overflow == history, "FPR arithmetic never writes ACC history");
-            check(c.fcr31 == seed, "numeric integration preserves FCR31");
+            const bool inherited = overflow && (op == fpu_madd || op == fpu_msub);
+            check(c.fcr31 == (inherited ? 0x01838079u : 0x01830079u),
+                  "FPR status reflects its operation independently of the preserved ACC latch");
         }
     }
     using AccOp = void (*)(Cpu &, std::uint32_t, std::uint32_t);
@@ -68,7 +71,7 @@ void primitive_contracts() {
         Cpu c = a;
         op(c, one, one);
         check(c.facc_overflow == 0, "finite ADDA/SUBA/MULA overwrite old overflow");
-        check(c.fcr31 == seed, "ACC writers preserve the separate FCR contract");
+        check(c.fcr31 == 0x01830079u, "finite ACC writes clear O/U and preserve I/D/C/sticky");
     }
     Cpu c = b;
     fpu_adda(c, max_value, max_value);
@@ -91,6 +94,33 @@ void primitive_contracts() {
     // FCR writes cannot reconstruct or erase the independent ACC latch.
     restored_a.fcr31 = restored_b.fcr31 = 0x01000001u;
     check(consume(restored_a) == max_value && consume(restored_b) == 0, "ACC history is independent of current FCR");
+}
+// Own literal model/manual status sequences, separate from the seven
+// published console FCR31 values in the real EE fixture.
+void arithmetic_status_contracts() {
+    Cpu c{}; c.fcr31 = 0x01000001u;
+    fpu_mul(c, 3, max_value, max_value);
+    check(c.f[3] == max_value && c.fcr31 == 0x01008011u, "overflow raises O and sticky SO");
+    fpu_add(c, 3, one, one);
+    check(c.f[3] == 0x40000000u && c.fcr31 == 0x01000011u, "ordinary result clears O while SO remains");
+    fpu_mul(c, 3, 0x00800000u, 0x3F000000u);
+    check(c.f[3] == 0 && c.fcr31 == 0x01004019u, "underflow raises U/SU while retaining prior SO");
+    fpu_sub(c, 3, one, one);
+    check(c.f[3] == 0 && c.fcr31 == 0x01000019u, "exact zero clears U and retains sticky history");
+    fpu_mul(c, 3, 0x80800000u, 0x3F000000u);
+    check(c.f[3] == 0x80000000u && c.fcr31 == 0x01004019u, "negative underflow retains sign and U/SU");
+    fpu_mul(c, 3, 1u, one);
+    check(c.f[3] == 0 && c.fcr31 == 0x01000019u, "flushed denormal input is distinct from result underflow");
+    fpu_mul(c, 3, 0, one);
+    check(c.f[3] == 0 && c.fcr31 == 0x01000019u, "exact zero input does not create underflow");
+    for (std::uint32_t value : {0u, 0x80000000u, 1u, 0x7FFFFFFFu, 0xFFFFFFFFu}) {
+        c = initial(true); c.fcr31 = seed;
+        fpu_write_selection(c, 3, value);
+        check(c.f[3] == value && c.fcr31 == 0x01830079u,
+              "logical selection clears O/U without synthesizing flags from result encoding");
+        check(c.facc == max_value && c.facc_overflow == 1,
+              "logical status changes cannot erase ACC overflow history");
+    }
 }
 void cpu_codec_contracts() {
     for (unsigned version = 24; version <= 33; ++version) {
@@ -240,12 +270,13 @@ int record_mode(const std::string &mode, const char *path) {
 }
 int main(int argc, char **argv) {
     static_assert(sizeof(Cpu) == 1440 && offsetof(Cpu, vu0) == 704);
+    static_assert(offsetof(Cpu, fcr31) == 692);
     static_assert(sizeof(ThreadContext) == 704 && offsetof(ThreadContext, facc_overflow) == 688);
     static_assert(sizeof(Thread) == 784 && offsetof(Thread, context) == 80);
     static_assert(WindowTarget::X11 == 0 && WindowTarget::Wayland == 1 &&
                   WindowTarget::Canvas == 2 && WindowTarget::Metal == 3 && WindowTarget::Win32 == 4);
     if (argc == 3) return record_mode(argv[1], argv[2]);
-    primitive_contracts(); cpu_codec_contracts(); thread_codec_contracts();
+    primitive_contracts(); arithmetic_status_contracts(); cpu_codec_contracts(); thread_codec_contracts();
     std::printf("{\"checks\":%u,\"failures\":%u,\"legacy_CPU_bytes\":1440,\"legacy_Thread_bytes\":768,\"new_thread_payload_bytes\":760}\n",
                 checks, failures);
     return failures ? 1 : 0;

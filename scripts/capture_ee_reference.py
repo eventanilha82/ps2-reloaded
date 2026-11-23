@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from ee_fixture import fixture as ee_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
+from fpu_flags_fixture import fixture as fpu_flags_fixture
+from fpu_status_fixture import fixture as fpu_status_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_minmax_fixture import fixture as fpu_minmax_fixture
@@ -32,7 +34,7 @@ from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from vif_fixture import fixture as vif_fixture
 from vu_clip_fixture import fixture as vu_clip_fixture
 
-GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture,
+GENERATORS = {"ee": ee_fixture, "fpu-control": fpu_control_fixture, "fpu-flags": fpu_flags_fixture, "fpu-status": fpu_status_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
               "fpu-minmax": fpu_minmax_fixture, "fpu-mul": fpu_mul_fixture,
               "fpu-accumulator": accumulator_fixture,

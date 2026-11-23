@@ -178,6 +178,39 @@ divergem. Essa captura adicional não substitui o oráculo publicado.
 A regressão nativa exige todos os bytes e integra `scripts/check.sh --native`.
 [Evidência C22](evidence/fpu-control.json).
 
+## Flags aritméticos EE
+
+O resultado inteiro já calculado por PS2Float transporta overflow e underflow
+em bits separados da codificação numérica. O adaptador comum de destinos EE
+substitui as causas O/U e acumula SO/SU em FCR31. Preserva I/D, SI/SD e a
+condição. ABS/NEG/MIN/MAX limpam O/U, conservando a seleção numérica. Apenas
+escritas em ACC atualizam seu histórico oculto de overflow; CTC1 não o apaga.
+Não há novo estado nem mudança de ABI/formato. VU e a unidade de divisão
+conservam seus caminhos anteriores.
+
+Sete valores de FCR31 vêm do `fcr.expected` fixado. O mesmo ELF próprio de
+176 bytes de mailbox expõe duas omissões O/SO da base em ADD/MUL e confere
+os sete após a correção. Esse conjunto não observa resultados numéricos nem
+qualifica U/SU aritméticos. Os modos recompilador/interpretador do PCSX2
+original também divergem; suas saídas brutas são conservadas como diagnóstico,
+sem substituir as observações publicadas.
+
+Os 19 controles AOT adicionais e o status dos 430 contextos ACC são contratos
+próprios de modelo e expectativas literais. A tabela ACC foi calculada com o modelo original
+antes da alteração do adaptador; as 380 colunas numéricas publicadas, o ELF e
+o layout permanecem idênticos. Nenhuma palavra é mascarada na comparação.
+A leitura CFC1 acrescenta bits fixos; snapshots preservam o armazenamento
+bruto de FCR31, inclusive antes do primeiro CTC1.
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite fpu-flags
+python3 scripts/ee_reference_smoke.py --suite fpu-status
+```
+
+A revisão de conteúdo força EE/AOT e runtime coerentes no refresh. Cobertura
+física ampliada, flags completos e timing continuam abertos.
+[Proveniência, regressões e limites](evidence/ee-arithmetic-flags.json).
+
 ## Seleção lógica MIN/MAX EE
 
 `MIN.S`/`MAX.S` retornam a codificação escolhida sem flush de entrada ou
@@ -194,7 +227,8 @@ mantém 18 resultados divergentes, associados a dois pares de operandos;
 a candidata coincide com a mesma expectativa literal. As 36 palavras
 anteriores incluem releituras duplicadas do destino.
 
-Seeds de flags, aliases e canários são contratos próprios de preservação,
+Seeds de flags, aliases e canários são contratos próprios. C123 conserva
+a leitura anterior à instrução e limpa apenas O/U na leitura posterior,
 sem novas medições físicas de flags MIN/MAX. A regra geral para operandos
 não presentes na amostra mantém aceite finito; a fixture não foi executada
 em console. Não altera VU ou o mixer e não atribui efeito visual aos jogos.
@@ -234,23 +268,24 @@ python3 scripts/ee_reference_smoke.py --suite fpu-mul
 numérica fixada. A composição MAC conserva o overflow oculto de ACC;
 somente destinos ACC o atualizam. Valores iguais de ACC podem carregar
 históricos diferentes e produzir resultados posteriores diferentes.
-FCR31 e VU permanecem separados dessa integração numérica.
+Flags EE usam o adaptador descrito acima; VU permanece separado.
 
 O gate transporta 236 resultados MAC e 144 Add/Sub literais do ps2autotests
 fixado. Oito aliases e 42 contratos próprios de histórico somam **430
-contextos/13.888 bytes**, incluindo FPRs, leitura de ACC, preservação de
-FCR31 e canários. Preservação e históricos são contratos próprios, separados
-das observações de terceiros. A base C112 falha em 40 contextos; a candidata
-confere o mailbox inteiro. O diagnóstico anterior de 308 linhas também
-passa sem divergências.
+contextos/13.888 bytes**, incluindo FPRs, leitura de ACC, status FCR31 e
+canários. Status e históricos são contratos próprios, separados
+das observações de terceiros. A candidata atual confere o mailbox inteiro
+com o status C123. A evidência C113 vinculada preserva as medições do
+contrato numérico anterior.
 
-O mesmo gate compila os codecs reais de CPU/kernel com ASan/UBSan: 339
+O mesmo gate compila os codecs reais de CPU/kernel com ASan/UBSan: 356
 controles semânticos, gravação/leitura atual e legada em processos novos e
 dois controles que apagam apenas um histórico válido. Ambos falham pelo
 resultado numérico esperado. São registros de componentes. Separadamente,
 o programa próprio `ee_accumulator_snapshot.py` confere estado de máquina
-inteiro contínuo/retomado em seis processos; apagar apenas o histórico
-muda o resultado MIPS, preservando ciclos e motivo de parada.
+inteiro contínuo/retomado em sete processos, incluindo um controle literal
+de FCR31; apagar apenas o histórico muda o resultado MIPS, preservando
+ciclos e motivo de parada.
 
 ```sh
 python3 scripts/ee_reference_smoke.py --suite fpu-accumulator

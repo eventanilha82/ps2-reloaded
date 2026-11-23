@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- **Flags aritméticos EE:** overflow/underflow do modelo existente alimentam
+  O/U e sticky SO/SU; ACC mantém seu histórico independente. ABS/NEG/MIN/MAX
+  limpam as causas sem mudar resultados. Refresh regenera EE/AOT coerentes;
+  DIV/SQRT/RSQRT, VU e formatos de snapshot preservados.
+
 - **Descoberta no pacote Mac:** bibliotecas portáveis preparadas antes do link
   do GS/host e reutilizadas na finalização; elimina imports absolutos do
   Homebrew nas rodadas de descoberta, preservando os inputs fixados.

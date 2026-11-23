@@ -12,11 +12,15 @@ Bootstrap verifies `PS2Float.cpp`, `PS2Float.h` and `common/BitUtils.h`.
 Rust derives one C++ unit through [`source.json`](source.json), retaining
 original bodies and notices for Add/Sub, Booth multiplication, MAC composition,
 square-root/division and bit helpers. Eight entries have explicit C linkage;
-Add/Sub/Mul/MAC return raw bits and overflow in a `uint64_t`.
+Add/Sub/Mul/MAC return the raw encoding in bits 0–31, overflow in bit 32
+and underflow in bit 33 of a `uint64_t`. Mathematical bodies remain original.
 
 Hidden ACC overflow travels with the CPU and its thread context. Only
 instructions targeting ACC update it; FPR results preserve both ACC and
-its history. FCR31 and VU arithmetic retain their previous paths.
+its history. The EE adapter replaces O/U causes and accumulates SO/SU in
+FCR31, preserving I/D, their sticky bits and the condition. ABS/NEG/MIN/MAX
+clear O/U without changing the selected encodings. DIV/SQRT/RSQRT and VU
+retain their previous paths. ACC history is independent of FCR31.
 Reconstructing history from raw ACC bits would be incorrect: the same
 saturated value can originate with or without overflow.
 
@@ -37,5 +41,7 @@ retains the framework license; downloads/builds remain ignored by Git.
 [Regressions and provenance](../../docs/evidence/ee-accumulator.json): 380
 published numerical rows in 430 AOT contexts, plus history, context and
 persistence controls. The division gate retains 359 cases/380 values.
+[EE flags](../../docs/evidence/ee-arithmetic-flags.json): seven published FCR31
+values stay separate from own status, alias and persistence contracts.
 These finite sets do not qualify full arithmetic flags, timing, VU or
 whole-game fidelity, which keep their own acceptance criteria.

@@ -70,12 +70,14 @@ def expected_mailbox(frozen, layout):
     observed = json.loads(data)
     result = bytearray(b"\xA5" * layout["bytes"])
     struct.pack_into("<4I", result, 0, DONE, 1, len(layout["cases"]), layout["words"])
-    # Own status-preservation contract; not MIN/MAX hardware flag observations.
-    status = {0: 0x01000001, 0x0083C078: 0x0183C079}
+    # Own manual contract: clear O/U; retain sticky, I/D and condition.
+    # These are not published MIN/MAX hardware flag observations.
+    before = {0: 0x01000001, 0x0083C078: 0x0183C079}
+    after = {0: 0x01000001, 0x0083C078: 0x01830079}
     for case in layout["cases"]:
         row = observed[case["observation"]]
         fpr = [row["a"], row["b"], 0x1337]
         fpr[case["fd"] - 1] = row["expected"]
-        fcr = status[case["seed"]]
-        struct.pack_into("<6I", result, case["offset"], row["expected"], fcr, fcr, *fpr)
+        struct.pack_into("<6I", result, case["offset"], row["expected"],
+                         before[case["seed"]], after[case["seed"]], *fpr)
     return bytes(result)

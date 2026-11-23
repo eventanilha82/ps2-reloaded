@@ -18,6 +18,8 @@ sys.path.insert(0, str(ROOT / "tests"))
 from ee_fixture import fixture as ee_fixture, read_mailbox
 from cpcond_fixture import fixture as cpcond_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
+from fpu_flags_fixture import fixture as fpu_flags_fixture
+from fpu_status_fixture import fixture as fpu_status_fixture
 from fpu_div_fixture import fixture as fpu_div_fixture
 from fpu_sqrt_fixture import fixture as fpu_sqrt_fixture
 from fpu_minmax_fixture import fixture as fpu_minmax_fixture, expected_mailbox as minmax_expected_mailbox
@@ -34,7 +36,7 @@ from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from synthetic import make_iso
 
-GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_control_fixture,
+GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_control_fixture, "fpu-flags": fpu_flags_fixture, "fpu-status": fpu_status_fixture,
               "fpu-div": fpu_div_fixture, "fpu-sqrt": fpu_sqrt_fixture,
               "fpu-minmax": fpu_minmax_fixture, "fpu-mul": fpu_mul_fixture,
               "fpu-accumulator": accumulator_fixture,
@@ -173,7 +175,7 @@ def accumulator_controls(receipt, work, env):
         return json.loads(bounded([str(helper), *map(str, arguments)], work, environment,
                                   "accumulator-" + name, 20, expected_exit=expected_exit))
     controls = run("semantic")
-    if controls != {"checks": 339, "failures": 0, "legacy_CPU_bytes": 1440,
+    if controls != {"checks": 356, "failures": 0, "legacy_CPU_bytes": 1440,
                     "legacy_Thread_bytes": 768, "new_thread_payload_bytes": 760}:
         raise RuntimeError("Accumulator semantic controls did not complete")
     records = {}

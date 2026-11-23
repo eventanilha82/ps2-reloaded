@@ -1,0 +1,443 @@
+{
+  "format": 1,
+  "id": "ee-arithmetic-flags",
+  "status": "qualified_bounded_native_arithmetic_flags",
+  "source_base_commit": "991300fe6f728f504114ae9227c37b7f24a46e35",
+  "source_worktree_dirty": true,
+  "target": "macos-aarch64",
+  "source_sha256": {
+    "tests/fixtures/fpu-accumulator-status.json": "3e5b495cd8b295b26b854b40c18c49e0495c0552288adb1804999f8ce752749b",
+    "tests/fixtures/fpu-flags-observations.json": "74e4080a09987f8a5430f5e964db7d8f090050135d75ec283d9f8fdc817b48d5",
+    "tests/fixtures/fpu-flags-reference.json": "0a537d38885d071fff329d62353fa913826fc6f82d67f031a8c0f51c9a5d7b11",
+    "tests/fixtures/fpu-status-reference.json": "97e55f521ea01d082692822b87019fdfffd5cc0f423c7876062dc48ee5ff222f",
+    "tests/fpu_flags_fixture.py": "1ca180dc6e1709530972001a75d06943594cd01a755787401bb9d1ccf1085d8d",
+    "tests/fpu_status_fixture.py": "c73d4e9448f32fecb6834db0fa9f5874c283b048f12fdb0d3dd50903c175bc16",
+    "native/ee_fpu/ee_rsqrt.hpp": "d3899a674f748b32b57871faaea948e4a53d853342342e074daabb1cf37f594e",
+    "native/ee_fpu/source.json": "2d7c5dc238b03d0cf8994ccea664cbf2a12e27c0b2933164c20bac80d999179a",
+    "patches/ps2-web-recomp-fpu-arithmetic.toml": "570f9c5d869715110d41a3830e8f4196aadbb048a1cdca550b2a43a8d3b8cc1f",
+    "patches/ps2-web-recomp-fpu-codegen.toml": "b1861491ff5e9d38402b0571b651ce309d62a970731fd0df2b96781a8bd1283d",
+    "patches/ps2-web-recomp-gs-hardware.toml": "490081310a8f8821cf761e5577749257d92eecda90debfa94f087a59fc2e2b30",
+    "scripts/capture_ee_reference.py": "768e46ef94dd9f060bdec0f0726425d4e7a645a508631700b3f54028a5ab5b0e",
+    "scripts/check.sh": "563e44790a17c356ba0f726553bd9cc907dccb1e6c81e3e71cbbe6b832a97083",
+    "scripts/ee_reference_smoke.py": "d80e8a3df2cd66ef4397ee94f568b275fdef22604331bf35c50a9de94eb9ab98",
+    "tests/ee_accumulator.cpp": "5345daa5caec66e855a6ec18c06980daac257c40d7073546ef2dd8a3fad50170",
+    "tests/ee_accumulator_snapshot.py": "7192ee8225acf39a729235a5a07c0db56a50bc6edd6f3525243b8f36390febb4",
+    "tests/fixtures/fpu-accumulator-reference.json": "50585c011a683178f90e8834ac8d90933b2762b5ac23112d87271350acf446a5",
+    "tests/fixtures/fpu-minmax-reference.json": "151f35315d3af7c2548b96a162556989c3b4fdd7ce5218fa63893a7b76e65c78",
+    "tests/fpu_accumulator_fixture.py": "e4481c1501880efb82248a4726969e131b0d3c10ee51d09407f7b3c02cda2962",
+    "tests/fpu_minmax_fixture.py": "aac23abb70f2655fa453a1db112c1b143cf5f08f4df7dd886c24ec9de3c2d9d7",
+    "tests/test_ee_fixture.py": "2acfba88ee4c9acf80b01d2c3db5c8891cd2b45bca8e4919134647755922e089"
+  },
+  "implementation": {
+    "numeric_model_revision": "0392a64e992ac3fa5445dbe484933616cb204674",
+    "mathematical_bodies_and_low32_results_unchanged": true,
+    "result_ABI": "uint64_t: raw0..31, overflow32, underflow33; reserved34..63 zero",
+    "FCR31_update": "Replace O/U0xC000 and accumulate SO/SU0x18; preserve I/D,SI/SD,condition and all other backing bits",
+    "ACC_history": "Only ACC destinations write the independent overflow latch; underflow is not latched",
+    "selection": "ABS/NEG/MIN/MAX clear O/U while retaining raw results",
+    "unchanged": [
+      "DIV/SQRT/RSQRT",
+      "VU arithmetic",
+      "CPU/thread layouts",
+      "snapshot formats24..33",
+      "original SDK and numeric source pins"
+    ],
+    "coherent_AOT": "Content revision regenerates EE; archive/header binding and audited GS CMake revision retained"
+  },
+  "published_FCR31": {
+    "repository": "unknownbrackets/ps2autotests",
+    "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "source_sha256": {
+      "fcr.cpp": "a93ed0ef22e16929c288ca6afb4d76cb157be0dd7522d716880e10693cbbd842",
+      "fcr.expected": "78e83ef58a2ddbfd107f38b54d1620a3c6e81d0a1c36d5f94815533f810db546"
+    },
+    "fixture_ELF_sha256": "3f6a897add077853bbf3c406ee4c52908e1ed505af4acca22a72020f2ade417b",
+    "full_mailbox_bytes": 176,
+    "expected_mailbox_sha256": "9afcfd7082d651cdff161e3b9594fa7c5c5b73bf7b57d8cd715dad6d168bb669",
+    "baseline_mailbox_sha256": "5c513fcf28c6bc104bad17620e8eb7cf9157e65cfd9d36c899baa0aaed3c9330",
+    "candidate_mailbox_sha256": "9afcfd7082d651cdff161e3b9594fa7c5c5b73bf7b57d8cd715dad6d168bb669",
+    "baseline_mismatches": [
+      {
+        "byte_offset": 120,
+        "case": "add-exponent255",
+        "expected": "01008011",
+        "actual": "01000001"
+      },
+      {
+        "byte_offset": 136,
+        "case": "mul-overflow",
+        "expected": "01008011",
+        "actual": "01000001"
+      }
+    ],
+    "candidate_mismatches": [],
+    "same_ELF_and_expectations_before_after": true,
+    "observations": [
+      {
+        "name": "sqrt-negative",
+        "function": 4,
+        "fs": 0,
+        "ft": 2,
+        "fd": 2,
+        "a": 0,
+        "b": 3212836864,
+        "expected_FCR31": 16908353
+      },
+      {
+        "name": "div-zero-zero",
+        "function": 3,
+        "fs": 2,
+        "ft": 2,
+        "fd": 2,
+        "a": 0,
+        "b": 0,
+        "expected_FCR31": 16908353
+      },
+      {
+        "name": "div-one-zero",
+        "function": 3,
+        "fs": 1,
+        "ft": 2,
+        "fd": 2,
+        "a": 1065353216,
+        "b": 0,
+        "expected_FCR31": 16842785
+      },
+      {
+        "name": "add-exponent255",
+        "function": 0,
+        "fs": 2,
+        "ft": 2,
+        "fd": 2,
+        "a": 2139095041,
+        "b": 2139095041,
+        "expected_FCR31": 16810001
+      },
+      {
+        "name": "mul-overflow",
+        "function": 2,
+        "fs": 2,
+        "ft": 2,
+        "fd": 2,
+        "a": 2139095039,
+        "b": 2139095039,
+        "expected_FCR31": 16810001
+      },
+      {
+        "name": "div-tiny",
+        "function": 3,
+        "fs": 1,
+        "ft": 2,
+        "fd": 2,
+        "a": 8388608,
+        "b": 1077936128,
+        "expected_FCR31": 16777217
+      },
+      {
+        "name": "div-inexact",
+        "function": 3,
+        "fs": 1,
+        "ft": 2,
+        "fd": 2,
+        "a": 1065353216,
+        "b": 1078001663,
+        "expected_FCR31": 16777217
+      }
+    ],
+    "physical_execution_of_our_ELF": false,
+    "numerical_results_observed": false,
+    "arithmetic_underflow_or_sticky_sequences_physically_qualified": false,
+    "NOP_separation_is_not_timing_proof": true
+  },
+  "original_software_reference": {
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "same_ELF": true,
+    "raw_mailboxes_preserved_without_normalization": true,
+    "new_emulator_or_tools_installed": false,
+    "modes": [
+      {
+        "mode": "recompiler",
+        "captured": true,
+        "semantic_passed": false,
+        "mailbox_sha256": "5c513fcf28c6bc104bad17620e8eb7cf9157e65cfd9d36c899baa0aaed3c9330",
+        "differing_u32_words": 2
+      },
+      {
+        "mode": "interpreter",
+        "captured": true,
+        "semantic_passed": false,
+        "mailbox_sha256": "81e9bc07f85666a2a57c76aacaf1b7799f25c1b32866896b4fc0284e21c4e931",
+        "differing_u32_words": 14
+      }
+    ],
+    "software_modes_are_not_the_hardware_oracle": true
+  },
+  "own_contracts": {
+    "kind": "Original-model and authored literal expectations, separate from published console observations",
+    "original_model_status_authored_before_product_edit": true,
+    "ACC_contexts": 430,
+    "published_numeric_rows_preserved": 380,
+    "original_model_trace_operations": 1362,
+    "only_old_own_status_words_changed_in_ACC": 117,
+    "original_ELF_layout_and_all_other_expected_ACC_bytes_preserved": true,
+    "status_contract_sha256": "3e5b495cd8b295b26b854b40c18c49e0495c0552288adb1804999f8ce752749b",
+    "MINMAX_only_post_instruction_own_status_words_changed": 216,
+    "MINMAX_pre_instruction_read_preserved": true,
+    "own_direct_status_cases": 19,
+    "own_selection_alias_cases": 12,
+    "own_linked_arithmetic_transitions": 7,
+    "CPU_thread_controls": 356,
+    "fresh_process_component_records_current_legacy_and_negative_controls_passed": true,
+    "full_machine_snapshot_runs": 7,
+    "full_machine_direct_split_raw_state_equal": true,
+    "literal_FCR_backing_control_persisted": true,
+    "raw_CPU_before_CTC1_FCR31": "00008010",
+    "CFC_fixed_bits": "01000001",
+    "raw_FCR_and_CFC_read_distinguished": true,
+    "physical_console_execution": false
+  },
+  "final_release_native_gates": {
+    "fpu-flags": {
+      "cases": 7,
+      "mailbox_bytes": 176,
+      "mailbox_sha256": "9afcfd7082d651cdff161e3b9594fa7c5c5b73bf7b57d8cd715dad6d168bb669",
+      "fixture_sha256": "3f6a897add077853bbf3c406ee4c52908e1ed505af4acca22a72020f2ade417b",
+      "all_bytes_equal": true,
+      "raw_result": ".work/ee-differential/1795417297404784000/result.json"
+    },
+    "fpu-status": {
+      "cases": 19,
+      "mailbox_bytes": 736,
+      "mailbox_sha256": "fc26a55cafff6fc1faf69b237b12b6c39a15bfcd4e77842fcae0c3ab165c304b",
+      "fixture_sha256": "3f9d76c5ce0d03c51df967ba983d291cd78cd7e5750afdb15e39c0fcc1a6870a",
+      "all_bytes_equal": true,
+      "raw_result": ".work/ee-differential/1795417305991956000/result.json"
+    },
+    "fpu-accumulator": {
+      "cases": 430,
+      "mailbox_bytes": 13888,
+      "mailbox_sha256": "01f2d8cc805c9e1d5a4317d095ad0ba3edc7628172a45def5f8bb6d6083f8df0",
+      "fixture_sha256": "a43e74e4fbd82e712f644dcf3df81aadfa88e2ce9bf211598c6f9f77364c1004",
+      "all_bytes_equal": true,
+      "raw_result": ".work/ee-differential/1795417314103953000/result.json"
+    }
+  },
+  "earlier_native_suites": {
+    "fpu-accumulator": 430,
+    "fpu-minmax": 432,
+    "fpu-control": 77,
+    "fpu-mul": 148,
+    "fpu-divunit": 359,
+    "fpu-rsqrt-flags": 47,
+    "all_six_fixture_suites_passed": true,
+    "batch_collector_error_retained_and_recovered_from_raw_records": true
+  },
+  "retail_regressions": {
+    "gow1": {
+      "runtime_processes": 6,
+      "scale": 2,
+      "backend": "metal",
+      "mixer": "pcsx2",
+      "edition": "SCUS_973.99",
+      "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_sha256": "8c21badbb3f750f0a0bbf4cd3436290da8bfcfdcbd2d02b15cd4d3e512757ea2",
+      "VU_files_preserved": 34,
+      "changed_AOT_headers": [
+        "ps2/ee_rsqrt.hpp",
+        "ps2/generated.hpp"
+      ],
+      "discovery_and_Metal_resources_preserved": true,
+      "cards_preserved": true,
+      "input_paths": {
+        "normal": {
+          "cycles_and_stop_equal": true,
+          "whole_PCM_WAV_equal": true,
+          "sampled_images_equal": true,
+          "sampled_images": 2,
+          "VU_calls_equal": true,
+          "old_VU_interpreted_calls": 0,
+          "new_VU_interpreted_calls": 0,
+          "raw_states_identical": false,
+          "raw_length_delta": 0,
+          "raw_differing_bytes": 1,
+          "raw_difference_field": "Cpu.fcr31",
+          "CPU_FCR31_before_after": [
+            "01800061",
+            "01800071"
+          ],
+          "no_normalization": true
+        },
+        "control": {
+          "cycles_and_stop_equal": true,
+          "whole_PCM_WAV_equal": true,
+          "sampled_images_equal": true,
+          "sampled_images": 2,
+          "VU_calls_equal": true,
+          "old_VU_interpreted_calls": 0,
+          "new_VU_interpreted_calls": 0,
+          "raw_states_identical": false,
+          "raw_length_delta": 0,
+          "raw_differing_bytes": 1,
+          "raw_difference_field": "Cpu.fcr31",
+          "CPU_FCR31_before_after": [
+            "01800061",
+            "01800071"
+          ],
+          "no_normalization": true
+        }
+      },
+      "input_control_changes_state_PCM_and_images": true,
+      "candidate_split_resume_whole_state_equal": true,
+      "candidate_split_resume_cycles_and_overlapping_images_equal": true,
+      "cached_CLI": {
+        "stop": [
+          "120",
+          "593348765",
+          "frame limit reached"
+        ],
+        "log": ".work/m5-fpu-flags/2026-11-23/C123-retail-prepare-01/state/logs/gow1-1795417264447376000.log",
+        "log_SHA256": "c3e17e13acfd2228bb7e6ec060bd38c848c223828407167725bdc9a5e5b7097f",
+        "receipt_runner_AOT_and_card_metadata_preserved": true,
+        "generated_files": 140,
+        "headless": true,
+        "physical_audio": false,
+        "build_repeated": false
+      }
+    },
+    "gow2": {
+      "runtime_processes": 6,
+      "scale": 2,
+      "backend": "metal",
+      "mixer": "pcsx2",
+      "edition": "SCUS_974.81",
+      "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_sha256": "6fa360e54ed10260e9d107a82021a560f982ff6245346d9cdc71859230c3e6ec",
+      "VU_files_preserved": 45,
+      "changed_AOT_headers": [
+        "ps2/ee_rsqrt.hpp",
+        "ps2/generated.hpp"
+      ],
+      "discovery_and_Metal_resources_preserved": true,
+      "cards_preserved": true,
+      "input_paths": {
+        "normal": {
+          "cycles_and_stop_equal": true,
+          "whole_PCM_WAV_equal": true,
+          "sampled_images_equal": true,
+          "sampled_images": 4,
+          "VU_calls_equal": true,
+          "old_VU_interpreted_calls": 0,
+          "new_VU_interpreted_calls": 0,
+          "raw_states_identical": false,
+          "raw_length_delta": 0,
+          "raw_differing_bytes": 1,
+          "raw_difference_field": "Cpu.fcr31",
+          "CPU_FCR31_before_after": [
+            "01800061",
+            "01800079"
+          ],
+          "no_normalization": true
+        },
+        "control": {
+          "cycles_and_stop_equal": true,
+          "whole_PCM_WAV_equal": true,
+          "sampled_images_equal": true,
+          "sampled_images": 4,
+          "VU_calls_equal": true,
+          "old_VU_interpreted_calls": 0,
+          "new_VU_interpreted_calls": 0,
+          "raw_states_identical": false,
+          "raw_length_delta": 0,
+          "raw_differing_bytes": 1,
+          "raw_difference_field": "Cpu.fcr31",
+          "CPU_FCR31_before_after": [
+            "01800061",
+            "01800079"
+          ],
+          "no_normalization": true
+        }
+      },
+      "input_control_changes_state_PCM_and_images": true,
+      "candidate_split_resume_whole_state_equal": true,
+      "candidate_split_resume_cycles_and_overlapping_images_equal": true,
+      "cached_CLI": {
+        "stop": [
+          "120",
+          "593348951",
+          "frame limit reached"
+        ],
+        "log": ".work/m5-fpu-flags/2026-11-23/C123-retail-prepare-01/state/logs/gow2-1795417273185869000.log",
+        "log_SHA256": "b4baa0e5844957f7f2cefe01dd21c5ec24cca850dab63af3e7923780572f0726",
+        "receipt_runner_AOT_and_card_metadata_preserved": true,
+        "generated_files": 166,
+        "headless": true,
+        "physical_audio": false,
+        "build_repeated": false
+      }
+    }
+  },
+  "public_commands": [
+    "python3 scripts/ee_reference_smoke.py --suite fpu-flags",
+    "python3 scripts/ee_reference_smoke.py --suite fpu-status",
+    "python3 scripts/ee_reference_smoke.py --suite fpu-accumulator",
+    "ps2-reloaded refresh-runtime GAME --native-gs --source-archive ARCHIVE",
+    "ps2-reloaded verify GAME --native-gs",
+    "ps2-reloaded run GAME --native-gs --headless --frames 120 --scale 2 --timeout 60"
+  ],
+  "prior_attempts_retained": [
+    "Stale semantic count339 rejected expanded356-check helper; no semantic failures.",
+    "MINMAX pre/post own contract corrected before native execution; previous record retained.",
+    "First new full-machine assertion confused raw backing with CFC fixed bits; product code unchanged for corrected run.",
+    "Hardware CMake guard rejected previous content revision; exact input/output source transforms re-audited.",
+    "Native batch collector used nonexisting attribute after all six suites exited0; raw process and result records retained."
+  ],
+  "private_artifacts_sha256": {
+    ".work/m5-fpu-flags/2026-11-23/C123-native-after-01/result.json": "8cb000a4f68cabf037ec7f20b8c76cf1e999029c034d2a8819c3f0d315077ef1",
+    ".work/m5-fpu-flags/2026-11-23/C123-final-native-01/result.json": "1cbb91bf61e69b6faa4d3c11b45b88ac743b4b6e99046c80eb781ce3af4ce2b6",
+    ".work/m5-fpu-flags/2026-11-23/C123-full-snapshot-02/result.json": "be0b6dc07b586b8f1a7350d9ba30d5293d2bf7db09a154506f797dcbce256d1f",
+    ".work/m5-fpu-flags/2026-11-23/C123-retail-prepare-01/result.json": "b0f318a3e66ead28a5ed5c65ea9f12e5bb62855d4d7a687c57beb228650b8462",
+    ".work/m5-fpu-flags/2026-11-23/C123-release-cached-gates-01/result.json": "76a0c459d22283aee3b3af910e8d29e840d8c61ff858d27fd92059790051e83c",
+    ".work/m5-fpu-flags/2026-11-23/C123-independent-code-review-01/result.json": "3f1ea715c1995ba2f73d3330fae0bcdd978d73629b67b22feeb06f174e271fb7",
+    ".work/m5-fpu-flags/2026-11-23/C123-native-before-01/result.json": "7eb12e14eb42afc3d1537d4020ff3b6e449e5ea0d906c384fbde96125f83abe1",
+    ".work/m5-fpu-flags/2026-11-23/C123-reference-01/result.json": "dd2f8fb4f20e728510189e632e2c8a00e5378fde3d954d743080f13a68801385",
+    ".work/m5-fpu-flags/2026-11-23/C123-status-contract-01/result.json": "debe3572c6b54180a66af93bf24ca9d96123c8ee0b05a83372962a3a0fd4e240",
+    ".work/m5-fpu-flags/2026-11-23/C123-native-regressions-02/result.json": "a107385dff2bec04245ffe56218efdff23be290317c83f492430edb4b6e8d3c6",
+    ".work/m5-fpu-flags/2026-11-23/C123-controls-correction-01/result.json": "a19508ec50715abd42e2db49a70959ba5e9c3ea28bee9a99b8f794c98d432248",
+    ".work/m5-fpu-flags/2026-11-23/C123-hardware-binding-01/result.json": "a35aecf31455fefebda1e2d3ad0805c866c683f86af61e55c65570955b5297aa",
+    ".work/m5-fpu-flags/2026-11-23/C123-retail-replay-gow1-01/result.json": "b888ed7ea01e2f8f82c1679d89615fbd7a1a76cfa534efd74ed20a876869112b",
+    ".work/m5-fpu-flags/2026-11-23/C123-retail-replay-gow2-01/result.json": "f2697b956e23258066a0e16a98055e236b93cd0a93131cfa35a5d1e384a29bbe"
+  },
+  "independent_code_review": {
+    "reviewer": "m5_fcr_review",
+    "verdict": "GO for bounded code/fixture scope",
+    "P0_P1_P2_findings": 0
+  },
+  "publication_checks": {
+    "normal_check_passed": true,
+    "Rust_tests": 67,
+    "Python_tests": 122,
+    "normal_check_command": "bash scripts/check.sh",
+    "result": ".work/m5-fpu-flags/2026-11-23/C123-checks-final-01/result.json",
+    "result_sha256": "9b5c54f255e9ce1e79f4448dfd5840047a2ed7ca828b0ff4a0078da3922f48b4",
+    "final_independent_review": "GO",
+    "reviewed_evidence_before_review_metadata_sha256": "53bb20c3be00a6b88d2f0ed10b34e04362722bd56f002d0f47528a382a043acc",
+    "final_review_result": ".work/m5-fpu-flags/2026-11-23/C123-independent-final-review-01/result.json",
+    "final_review_result_sha256": "4105ccb83d881e6c506bfe39f6e65ddff22829ed5aded7008d8c19f5ea8184d8"
+  },
+  "limits": [
+    "Only seven published exception-status observations; own19/430/status sequences are not new physical measurements.",
+    "Full flags, exhaustive operands, comparison/conversion instructions, VU and physical timing remain open.",
+    "Retail comparisons cover two finite input paths and snapshots per title, not campaigns or independent PS2 behavior.",
+    "Headless/dummy audio; physical AV, window transitions and sustained FPS remain open.",
+    "No daily or attended profile promotion. No Apple trust or Linux/Windows retail qualification."
+  ],
+  "milestones_complete": {
+    "M5": false,
+    "M6": false,
+    "M7": false
+  }
+}
