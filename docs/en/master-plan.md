@@ -311,6 +311,9 @@ and full campaigns explicit.
   whole state, PCM, cycles and 45 paired captures; interpreted VU1 calls fall
   from 299 to zero. No new save point; campaigns, independent comparison and
   AV/FPS retain their own acceptance. [Scope](../evidence/vu-aot-gow2.json).
+  The current EE revision also passes boot/menu to upper-floor combat
+  (snapshot 31,620): resuming from 25,740 retains whole state, cycles and six
+  captures, with an input control. [Resume](../evidence/gow2-ramparts-traversal.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding

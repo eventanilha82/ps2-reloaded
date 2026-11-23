@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "date": "2026-11-23",
+  "scope": "Finite current-runtime GoW II GS/Metal2x traversal and whole-machine snapshot consistency from ordinary boot/menu Palace load to Eastern Ramparts upper-floor combat. No product-source change.",
+  "qualified_runtime_source_commit": "28e176fc40eb49634638134eeb221c93f3f9b3c5",
+  "status": {
+    "cold_menu_route": "PASS",
+    "current_current_whole_state": "PASS",
+    "altered_input_control": "PASS",
+    "independent_core_review": "GO_SCOPED",
+    "normal_checks": "PASS",
+    "independent_final_documentation_review": "GO",
+    "daily_profile_promoted": false,
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  },
+  "target": {
+    "host_os": "macos",
+    "host_arch": "aarch64",
+    "GPU": "Apple M4",
+    "backend": "GS/Metal",
+    "internal_scale": 2,
+    "mixer": "pcsx2",
+    "snapshot_format": 27,
+    "GS_state_format": 5,
+    "physical_audio": false,
+    "window_presentation": false,
+    "FPS_benchmark": false
+  },
+  "game": {
+    "edition": "SCUS_974.81",
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "private_card_SHA256": "3c2ca17a9c87475d4757d7c7e68a9007f928aa224716d23ee54b4825a88ceb3e",
+    "game_save_loaded": "Rhodes Palace, slot2",
+    "new_game_campaign": false,
+    "new_game_save_point": false
+  },
+  "runtime": {
+    "runner_SHA256": "6fa360e54ed10260e9d107a82021a560f982ff6245346d9cdc71859230c3e6ec",
+    "runtime_upstream_commit": "e026b971324068773eed88bf502437de9e581b6b",
+    "sdk_commit": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+    "origin_SHA256": "08d92934a961324d49fd796b35ed7937bb43b792f5e0a4f33392f4931a829014",
+    "EE_codegen_revision": "29a66e7628e6e9377ff8768e0c78a5b78c342efcd148661addc30d7f5abfbe88",
+    "prior_VU_AOT_entries": 704,
+    "VU_interpreted_calls_in_qualified_runs": 0,
+    "new_VU_recordings_in_qualified_runs": 0
+  },
+  "cold_menu_route": {
+    "start_frame": 0,
+    "saved_frame": 31620,
+    "halt_frame": 31621,
+    "cycles": 155579099765,
+    "runtime_snapshot_loaded": false,
+    "original_game_load_menu": true,
+    "starting_card_copied_not_modified": true,
+    "input_recipe": {
+      "historical_qualified_prefix_end_frame": 25740,
+      "additional_segments": 13,
+      "presses": 457,
+      "axis_events": 3,
+      "events_clipped_at_actual_snapshot_boundaries": true,
+      "guest_code_or_memory_edited": false
+    }
+  },
+  "current_current_resume": {
+    "boot_derived_cut_frame": 25740,
+    "saved_frame": 31620,
+    "halt_frame": 31621,
+    "cycles": 155579099765,
+    "whole_raw_state_bytes": 45489502,
+    "whole_raw_state_SHA256": "c09eb9a545bcd65cd211f9318addf33684331c44f55c1d3039163851fcaa6f84",
+    "whole_raw_state_equal": true,
+    "differing_bytes": 0,
+    "complete_FCR31": "01800079",
+    "normalization": false,
+    "image_pairs": [
+      {
+        "frame": 26520,
+        "cold_SHA256": "1052314b77d8e4dbd1c6db4081140ae8aeed2fd470b9c274abe05b22ddec7064",
+        "resumed_SHA256": "1052314b77d8e4dbd1c6db4081140ae8aeed2fd470b9c274abe05b22ddec7064",
+        "equal": true
+      },
+      {
+        "frame": 27540,
+        "cold_SHA256": "495f9de207f4d51333a275df2d23b8f1992ca768b1ef4dbbbf1f88c1e4886c04",
+        "resumed_SHA256": "495f9de207f4d51333a275df2d23b8f1992ca768b1ef4dbbbf1f88c1e4886c04",
+        "equal": true
+      },
+      {
+        "frame": 28560,
+        "cold_SHA256": "498722489cd150a3d1185a01d5d5d1834d71a000541a0fa27989b68edb7c591c",
+        "resumed_SHA256": "498722489cd150a3d1185a01d5d5d1834d71a000541a0fa27989b68edb7c591c",
+        "equal": true
+      },
+      {
+        "frame": 29580,
+        "cold_SHA256": "ab0cca91bbcc67e31fda152ada5a060e6106b061a2828ade4213b6269ab0905b",
+        "resumed_SHA256": "ab0cca91bbcc67e31fda152ada5a060e6106b061a2828ade4213b6269ab0905b",
+        "equal": true
+      },
+      {
+        "frame": 30600,
+        "cold_SHA256": "193e96040bfb01f7347653d0fa8d04e265cc57f66565aff11ed90a8950988501",
+        "resumed_SHA256": "193e96040bfb01f7347653d0fa8d04e265cc57f66565aff11ed90a8950988501",
+        "equal": true
+      },
+      {
+        "frame": 31620,
+        "cold_SHA256": "69da75d01b83bae51eb01804c3411742295e8821f2ed6a1400c3909a2b30dbd3",
+        "resumed_SHA256": "69da75d01b83bae51eb01804c3411742295e8821f2ed6a1400c3909a2b30dbd3",
+        "equal": true
+      }
+    ],
+    "whole_cold_audio_compared_to_tail_audio": false
+  },
+  "altered_input_control": {
+    "same_current_checkpoint_card_runner": true,
+    "removed_event": "29710:cross:6",
+    "other_input_changes": false,
+    "whole_state_changed": true,
+    "whole_tail_PCM_changed": true,
+    "normal_tail_PCM_SHA256": "8b74a8f3d23dd0875703c14e913a22cea8aa795e0aca80a65814f77ce22c3578",
+    "altered_tail_PCM_SHA256": "a718387f038f61f7db43249c4888e47fc580e9a55ac331d80c7932860a112e67",
+    "capture_equality_by_frame": {
+      "26520": true,
+      "27540": true,
+      "28560": true,
+      "29580": true,
+      "30600": false,
+      "31620": false
+    }
+  },
+  "historical_checkpoint_diagnostic": {
+    "whole_raw_state_equal": false,
+    "different_bytes": 1,
+    "raw_offset": 712,
+    "field": "Cpu.fcr31",
+    "historical_seed_FCR31": "01800071",
+    "current_boot_FCR31": "01800079",
+    "difference": "SU sticky underflow bit0x8",
+    "normalized": false,
+    "interpretation": "Restore preserves stored historical flags; it does not retroactively accumulate exceptions executed before that checkpoint under the earlier runtime. Current/current acceptance uses an actual current boot-derived checkpoint."
+  },
+  "progression": {
+    "cold_qualified": "Eastern Ramparts upper-floor combat at saved frame31620.",
+    "later_observed_continuations": "Roof combat cleared, door opened, window broken and wooden beam entrance reached at saved frame36840.",
+    "later_continuations_cold_replayed_beyond31620": false,
+    "later_continuations_independent_PS2_equivalence": false,
+    "new_game_save_written": false,
+    "all_inputs_ordinary": true
+  },
+  "independent_original_core": {
+    "binary_SHA256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "renderer": "SW1x",
+    "movie_input": true,
+    "first_gate_crossed": true,
+    "second_gate_opens_while_on_plate": true,
+    "second_gate_crossing_completed": false,
+    "statue_movement_or_lift_completed": false,
+    "initial_state_or_clock_aligned_to_native": false,
+    "independent_behavior_or_timing_accepted": false
+  },
+  "lifecycle": {
+    "qualified_processes_reaped_without_forced_kill": true,
+    "qualified_stops_are_frame_limits": true,
+    "qualified_originals_and_cards_preserved": true
+  },
+  "reproduction": {
+    "private_root": ".work/m5-gow2-traversal/2026-11-23",
+    "worker": ".work/m5-gow2-traversal/2026-11-23/native-worker.py",
+    "worker_SHA256": "8dd7eff26fdb85c179b8ee849d68aee3bb1f4dccee3650837f21515a890d5a18",
+    "flow": "Use the exact retained native receipt, copied Palace card, configs and input construction. Cold runs load the game save through its menu; current/current continuation uses the checkpoint produced by the current cold cut. Compare complete raw snapshots and actual captured RGB files.",
+    "private_artifacts_SHA256": {
+      ".work/m5-gow2-traversal/2026-11-23/C124-route-qualification-01/result.json": "3899c568710cea950a9c71d75a3026e44a8d35629727812a9045f585206a6981",
+      ".work/m5-gow2-traversal/2026-11-23/C124-independent-core-review-01/result.json": "733c659496f7024c4ffab896e6933f3fe94ad5e2257d91d9c9ca9b49c50804b5",
+      ".work/m5-gow2-traversal/2026-11-23/cold-current-roof-construction.json": "91cc0bf9e6de399ad8f7ad99776e68d9bb398177e8633aa7ea5a86d7d1c2a7e4",
+      ".work/m5-gow2-traversal/2026-11-23/cold-current-roof-01.json": "b4c9773f50f1f8968829d675408817ec2cfba84aee36b03f72bc0d2c51fda8eb",
+      ".work/m5-gow2-traversal/2026-11-23/cold-current-cut-01.json": "c0c9980abe128feb64f70b57e5942e07bb88bb859fa57feeda64d664e798e776",
+      ".work/m5-gow2-traversal/2026-11-23/current-cut-resume-01.json": "ec85ef20fb199b85278fd5717eb24ff34f2e00f312ec9c1c27688112a7451801",
+      ".work/m5-gow2-traversal/2026-11-23/current-cut-input-control-01.json": "0d4c2dd949caa94a9c3647678c15f5cf048076eebdd8394e980329832fe5dda3",
+      ".work/m5-gow2-traversal/2026-11-23/native-worker.py": "8dd7eff26fdb85c179b8ee849d68aee3bb1f4dccee3650837f21515a890d5a18",
+      ".work/m5-fpu-flags/2026-11-23/C123-retail-prepare-01/state/games/gow2/build-gs.json": "0730a99bd8476f9573963decd3bde745727b51a83749702741b936f700f2cb13",
+      ".work/m5-fpu-flags/2026-11-23/C123-retail-prepare-01/state/native-gs/artifacts/08d92934a961324d49fd796b35ed7937bb43b792f5e0a4f33392f4931a829014/origin.json": "08d92934a961324d49fd796b35ed7937bb43b792f5e0a4f33392f4931a829014",
+      ".work/m5-gow2-traversal/2026-11-23/C124-cold-current-roof-01/result.json": "c744a1234b81ca2fcdeeb4443812cc43a99a506639d7e8d66906b1340215614e",
+      ".work/m5-gow2-traversal/2026-11-23/C124-cold-current-cut-01/result.json": "549bd5b454587923dea0cf3b0f0ba90f54a404b79ddc056b288bf49f9fe8376b",
+      ".work/m5-gow2-traversal/2026-11-23/C124-current-cut-resume-01/result.json": "5484e6bc8ebc04a0bf2e3f9a698e9387f1517e8f02b045a51af3683cd87acb47",
+      ".work/m5-gow2-traversal/2026-11-23/C124-current-cut-input-control-01/result.json": "f739694bbd1dea8f2c2e21181874dc4c5718c4453cad78c9998a48a228f7f0d3",
+      ".work/m5-gow2-traversal/2026-11-23/C124-native11-roof-archers/result.json": "77cf653fbb0475ae61da19bf0d89592d45c1311190d1fdc2b748478ae43f3a10",
+      ".work/m5-gow2-traversal/2026-11-23/C124-native17-door-center/result.json": "bbf861ecb945951a28c566a7fd46d17e58087d6dd07d9cf809662a2e21961650",
+      ".work/m5-gow2-traversal/2026-11-23/C124-native18-chest-window/result.json": "164074ea83c08c968a2b0bf12b4c15a126381b637caf53810683fa62d3c429f3",
+      ".work/m5-gow2-traversal/2026-11-23/C124-native19-window-exit/result.json": "ee051b765b88d0e428a6906e2634c2b854dcb3f0959e9890a1c6f5749aed25d2",
+      ".work/m5-gow2-traversal/2026-11-23/C124-ref11-plate-hold/result.json": "527bf0dd54b906ffd705c511ccb943afc8143581eff4f0d2cea1cbbcb704a4c3",
+      ".work/m5-gow2-traversal/2026-11-23/C124-ref13-second-plate-stop/result.json": "ae6acf42f89636c23453ac43f7e022905e0b10a435f1e56d118f99266182006a",
+      ".work/m5-gow2-traversal/2026-11-23/C124-ref14-second-gate-roll/result.json": "9b930005054e20b2b2691888f9dc8bb73b2d7c6d4d7186139dd057de9a52ec66",
+      ".work/m5-gow2-traversal/2026-11-23/C124-ref15-side-corridor/result.json": "1b56522a73ab769c6227f2a8d49c272d940a21b774bd1b8ff01822cce40e5219",
+      ".work/m5-gow2-traversal/2026-11-23/C124-checks-01/result.json": "4c41b2f47c1c75a2e42d87a62dc87a1e1f9a57c0f57e30ac23c3f3ccdfa93da7",
+      ".work/m5-gow2-traversal/2026-11-23/C124-independent-final-review-01/result.json": "4859415e4365ebbdfae06ea575682100902e2e4fd4ec9c857d2325f20fdffeac",
+      ".work/m5-gow2-traversal/2026-11-23/C124-reviewed-duplicates-01/result.json": "b858081b5242ea17a4b5316ee4b4e2df5fe463ac1ea83ed2e07ba84f6c3a179e",
+      ".work/m5-gow2-traversal/2026-11-23/C124-reviewed-duplicates-01/reviewed-manifest.json": "8518ad822434c9b58e1eb955a6bdf0b0b37f418a4b7a8bd500268707f33e6d3a",
+      ".work/m5-gow2-traversal/2026-11-23/C124-reviewed-duplicates-01/restoration.json": "3e760918552af3dcdee4df94b46d4ef0b6029c2e37a55f05b744c62e9e948a08"
+    }
+  },
+  "limits": [
+    "Finite same-runtime consistency; no independent PS2 EE/FPU/RAM, physics, collision, AI, animation or timing equality.",
+    "The historical SU mismatch remains unequal and unnormalized; current/current success does not change that observation.",
+    "Only six overlapping cold/resume captures; no exhaustive scene/AA/PCRTC fidelity acceptance.",
+    "Dummy audio/headless. Tail PCM differs in the altered-input control; whole cold PCM was not compared with the shorter tail. No physical audio, AV sync, window transition or sustained FPS acceptance.",
+    "No new game save point, whole campaign, default-profile promotion, release-package refresh, Linux/Windows retail, Apple trust or third-title acceptance."
+  ],
+  "normal_checks": {
+    "command": "bash scripts/check.sh",
+    "Rust_tests": 67,
+    "Python_tests": 122,
+    "format_Clippy_build_repository_validation": true,
+    "private_result": ".work/m5-gow2-traversal/2026-11-23/C124-checks-01/result.json",
+    "private_result_SHA256": "4c41b2f47c1c75a2e42d87a62dc87a1e1f9a57c0f57e30ac23c3f3ccdfa93da7"
+  },
+  "independent_final_review": {
+    "reviewer": "independent-agent /root/m5_fcr_review",
+    "verdict": "GO",
+    "P0_P1_P2_pending": false,
+    "reviewed_evidence_before_review_metadata_SHA256": "5ec7caffe24375f702857cdf1285d90ea8ab77b9356f39d908bef000d4307bca",
+    "review_metadata_added_after_review": true,
+    "private_result": ".work/m5-gow2-traversal/2026-11-23/C124-independent-final-review-01/result.json",
+    "private_result_SHA256": "4859415e4365ebbdfae06ea575682100902e2e4fd4ec9c857d2325f20fdffeac"
+  },
+  "retention": {
+    "commercial_data_generated_code_states_and_captures": "Ignored private workspace only; publish metadata/hashes.",
+    "exact_reference_BIOS_and_snapshot_sidecar_copies_moved_to_Trash": 28,
+    "logical_bytes_moved": 278940507,
+    "same_volume_rename": true,
+    "all_cards_and_unique_end_states_preserved": true,
+    "latest_reference_case_and_later_native_cases_untouched": true,
+    "retained_original_BIOS_and_checkpoint_files_preserved": true,
+    "private_cleanup_result": ".work/m5-gow2-traversal/2026-11-23/C124-reviewed-duplicates-01/result.json",
+    "private_cleanup_result_SHA256": "b858081b5242ea17a4b5316ee4b4e2df5fe463ac1ea83ed2e07ba84f6c3a179e",
+    "private_restoration_file": ".work/m5-gow2-traversal/2026-11-23/C124-reviewed-duplicates-01/restoration.json",
+    "private_restoration_SHA256": "3e760918552af3dcdee4df94b46d4ef0b6029c2e37a55f05b744c62e9e948a08",
+    "reference_movie_replay_after_cleanup": "Restore the recorded exact sidecar to its old path if directly replaying an old movie. Fresh worker cases copy the retained original seed.",
+    "permanent_delete": false,
+    "physical_space_freed_claimed": false
+  }
+}

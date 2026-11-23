@@ -17,7 +17,7 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New/Load work | New/Load work |
-| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters and route to Eastern Ramparts entrance |
+| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters; current GS/Metal revalidated through the menu to Eastern Ramparts upper-floor combat |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
@@ -109,6 +109,14 @@ and 45 paired captures; interpreted VU1 calls fall from 299 to zero. This adds
 no save point or progress beyond the historical frontier. Campaigns,
 independent comparison and listening/FPS retain their own acceptance.
 [VU scope](../evidence/vu-aot-gow2.json).
+
+On the current EE revision, boot through the menu reaches Eastern Ramparts
+upper-floor combat at 2×. Saving snapshot 25,740 and resuming retains every
+one of the 45,489,502 final-state bytes at frame 31,620, cycles and six captures.
+Removing the pull-up input changes state/PCM and both later captures. The
+historical checkpoint retains its SU flag difference without normalization.
+No new save point; independent timing, campaigns and AV/FPS remain open.
+[Resume and limits](../evidence/gow2-ramparts-traversal.json).
 
 C77 preserves both games' short 2× replays and checks snapshots saved exactly
 at halt, with whole-state continuation equal to uninterrupted execution.

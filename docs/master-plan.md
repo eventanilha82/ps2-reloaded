@@ -314,6 +314,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   chamadas VU1 interpretadas de 299 para zero. Não acrescenta save point;
   campanhas, comparação independente e AV/FPS mantêm aceite próprio.
   [Escopo](evidence/vu-aot-gow2.json).
+  A revisão EE atual também passa por boot/menu até o combate do piso superior
+  (snapshot 31.620): retomada desde 25.740 conserva estado inteiro, ciclos e
+  seis capturas, com controle de input. [Retomada](evidence/gow2-ramparts-traversal.json).
 - [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando

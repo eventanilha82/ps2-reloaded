@@ -17,7 +17,7 @@ identificam a entrada; não certificam compatibilidade completa.
 | Executável ARM64 | Conferido | Conferido |
 | Boot nativo | Executado | Executado |
 | Menu | New/Load funcionais | New/Load funcionais |
-| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | Dois encontros do Colosso e rota até a entrada de Eastern Ramparts |
+| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | Dois encontros do Colosso; GS/Metal atual revalidado pelo menu até combate no piso superior de Eastern Ramparts |
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais; tutorial comparado em 1×; cenas/efeitos completos abertos |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
@@ -110,6 +110,14 @@ inteiro, PCM, ciclos e 45 capturas pareadas; chamadas VU1 interpretadas caem
 de 299 para zero. Não acrescenta save point nem supera a fronteira histórica.
 Campanhas, comparação independente e escuta/FPS mantêm aceite próprio.
 [Escopo VU](evidence/vu-aot-gow2.json).
+
+Na revisão EE atual, o boot pelo menu chega ao combate do piso superior de
+Eastern Ramparts em 2×. Salvar o snapshot 25.740 e retomá-lo preserva todos os
+45.489.502 bytes do estado final no frame 31.620, ciclos e seis capturas. Um
+controle sem o comando de subida altera estado/PCM e as duas capturas posteriores.
+O checkpoint histórico mantém sua diferença no flag SU, sem normalização.
+Nenhum novo save point; timing independente, campanhas e AV/FPS continuam abertos.
+[Retomada e limites](evidence/gow2-ramparts-traversal.json).
 
 C77 preserva os replays curtos 2× dos dois jogos e confere save de snapshot
 exatamente na parada, com retomada integral igual à execução contínua. É
