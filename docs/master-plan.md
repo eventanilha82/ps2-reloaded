@@ -299,12 +299,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   408 gravações/507 entradas, conservando as 500 anteriores. Retomadas curtas
   e 601 frames em 2× zeram fallbacks VU1 e preservam estado inteiro, áudio,
   ciclos e imagens amostradas. [C76](evidence/vu-aot-gow1.json).
-- [x] Ampliar VU AOT de GoW II no Palace pelo compilador existente: 50
-  gravações, 615→673 entradas e todas as funções anteriores preservadas.
-  Cinco intervalos, controle de input e rota fria pelo menu em 2× conservam
-  estado inteiro, PCM, ciclos e 16 capturas pareadas, com zero chamadas VU
-  interpretadas. Campanha, escuta e FPS mantêm aceite próprio.
-  [Escopo](evidence/vu-aot-gow2.json).
+- [x] Ampliar VU AOT de GoW II no Palace pelo compilador existente: 623
+  gravações/700 entradas, preservando todas as 673 funções anteriores. Magia,
+  bloco/placa e primeira grade em três intervalos, controle de input e rota
+  fria pelo menu até o snapshot 12.120 conservam estado inteiro, PCM, ciclos
+  e 16 capturas pareadas, com zero chamadas VU interpretadas. Segunda grade,
+  campanhas e AV/FPS mantêm aceite próprio. [Escopo](evidence/vu-aot-gow2.json).
 - [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
