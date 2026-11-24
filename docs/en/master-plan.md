@@ -216,6 +216,10 @@ open while independent work may continue.
   [C52](../evidence/iop-dma-irq.json).
 - [ ] Compare both games' EE/FPU/RAM states, physics, collisions, AI,
   animation, timing and AV sync with independent references.
+  Eastern Ramparts reproduces ladder/chain traversal and calibrates EE-visible
+  input; the five/four-Hits difference and PNG phase caveat are retained.
+  This does not close state or timing equivalence.
+  [Scope](../evidence/gow2-eastern-behavior.json).
 - [ ] Extend arithmetic flags/numerical boundaries beyond the covered finite
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
 - [x] VIF interrupts/MARK: six console observations, eight differing words

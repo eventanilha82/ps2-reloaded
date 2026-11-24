@@ -126,6 +126,13 @@ intermediate snapshots. Independent state/timing, campaigns and AV/FPS
 retain their own acceptance.
 [Save and loading](../evidence/gow2-eastern-ramparts-save.json).
 
+After this load, the same relative recipe reproduces ladder and chain
+traversal in native and reference; without movement, both remain at the altar.
+Analog calibration checks EE RAM copies while retaining clocks and differing
+bytes. First combat shows five/four Hits and 1,809 orbs in both, with enemies
+remaining; its cause and behavior equivalence remain open.
+[Method and limits](../evidence/gow2-eastern-behavior.json).
+
 C77 preserves both games' short 2× replays and checks snapshots saved exactly
 at halt, with whole-state continuation equal to uninterrupted execution.
 This is same-runtime consistency; it adds no game save point, campaign or

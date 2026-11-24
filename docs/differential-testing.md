@@ -81,6 +81,34 @@ interna preparam a comparação, mas não estabelecem alinhamento com o AOT,
 equivalência de estado ou timing PS2. O coletor público acima mantém seu
 comportamento com janela. [Qualificação e limites](evidence/pcsx2-headless-reference.json).
 
+### Fase de input e captura em replays de jogo
+
+Uma receita por frame precisa identificar a atribuição do controle, sua
+visibilidade na RAM EE e o instante da captura. O mesmo save do jogo não
+alinha a memória inteira, o histórico de animação/IA ou os clocks de dois
+boots. Contadores absolutos, paradas e diferenças permanecem registrados.
+
+A calibração usa apenas controles normais: abre o menu e mantém quatro
+valores analógicos distintos, ausentes nos snapshots iniciais. Lê os 32 MiB
+inteiros da RAM EE em três fases e troca o padrão em um controle adicional.
+Na sequência medida em Eastern Ramparts, nativo e referência contêm zero,
+uma e duas cópias nas mesmas posições; o segundo padrão substitui ambas.
+As janelas completas de 128 bytes diferem nos offsets 124/125, preservados.
+Isso localiza cópias observáveis do input; identificar a estrutura e a
+instrução de consumo pelo jogo exige outra observação.
+
+No frontend privado da referência, o nome do PNG usa um contador enviado à
+fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
+enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações
+adicionais têm condições próprias: não se aplica deslocamento universal
+nem se renomeiam capturas para obter igualdade.
+
+A mesma receita relativa reproduz escada e descida pela corrente nos dois
+executáveis; os controles sem movimento permanecem no altar. O primeiro
+combate mantém uma diferença de cinco/quatro golpes, embora ambos mostrem
+1.809 orbs e inimigos restantes. A calibração não estabelece a causa nem
+homologa física, IA, animação ou timing. [Inputs, artefatos e limites](evidence/gow2-eastern-behavior.json).
+
 ### Captura no mesmo ponto de instrução
 
 O hook `probe()` existente do recompilador AOT e os breakpoints do debugger

@@ -127,6 +127,13 @@ reproduzida sem snapshots intermediários. Estado/timing independentes,
 campanhas e AV/FPS mantêm aceite próprio.
 [Save e carregamento](evidence/gow2-eastern-ramparts-save.json).
 
+Após esse load, a mesma receita relativa reproduz escada e corrente no
+nativo e na referência; sem movimento, ambos permanecem no altar. A
+calibração de analógicos confere cópias na RAM EE, preservando clocks e
+bytes divergentes. O primeiro combate mostra cinco/quatro golpes e 1.809
+orbs em ambos, com inimigos restantes; causa e equivalência de comportamento
+continuam abertas. [Método e limites](evidence/gow2-eastern-behavior.json).
+
 C77 preserva os replays curtos 2× dos dois jogos e confere save de snapshot
 exatamente na parada, com retomada integral igual à execução contínua. É
 consistência do mesmo runtime; não acrescenta save point do jogo, campanha

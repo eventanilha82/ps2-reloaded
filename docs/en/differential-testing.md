@@ -81,6 +81,34 @@ and internal repeatability prepare comparison, but do not establish AOT
 alignment, state equivalence or PS2 timing. The public collector above retains
 its windowed behavior. [Qualification and limits](../evidence/pcsx2-headless-reference.json).
 
+### Input and capture phase in game replays
+
+A frame recipe must identify control assignment, EE RAM visibility and
+capture time. Loading the same in-game save does not align whole memory,
+animation/AI history or clocks across two boots. Absolute counters, stops
+and differences remain recorded.
+
+Calibration uses ordinary controls only: open the menu and hold four
+distinct analog values absent from the initial snapshots. Read the full
+32 MiB of EE RAM at three phases and switch the pattern in an additional
+control. In the measured Eastern Ramparts sequence, native and reference
+contain zero, one and two copies at identical addresses; the second pattern
+replaces both. Complete 128-byte windows differ at offsets 124/125, which
+are retained. This locates observable input copies; identifying the structure
+and the instruction consuming them requires another observation.
+
+In the private reference frontend, PNG names use a counter sent to the GS
+queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
+the VSync enqueued when the CPU counter was `F+1`. Startup, restore and
+additional presentations have separate conditions: no universal shift is
+applied and captures are not renamed to obtain equality.
+
+The same relative recipe reproduces ladder ascent and chain descent in
+both executables; no-move controls remain at the altar. First combat retains
+a five/four-Hits difference, although both show 1,809 orbs and remaining
+enemies. Calibration establishes neither its cause nor physics, AI,
+animation or timing equivalence. [Inputs, artifacts and limits](../evidence/gow2-eastern-behavior.json).
+
 ### Capturing at an instruction boundary
 
 The AOT compiler's existing `probe()` hook and the original debugger's

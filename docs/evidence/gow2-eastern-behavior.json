@@ -1,0 +1,924 @@
+{
+  "format": 1,
+  "date": "2026-11-24",
+  "scope": "Finite independent ladder/chain progression and sampled ordinary-input EE RAM visibility after the genuine Eastern Ramparts save. Open combat difference retained; no source/runtime/game changes.",
+  "source_head_before_documentation": "f16e1e578923c47d9398769801c7fdeb5355d34b",
+  "game": {
+    "edition": "SCUS_974.81",
+    "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "save_point": "Eastern Ramparts",
+    "difficulty": "Spartan Normal",
+    "shared_card_sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+  },
+  "targets": {
+    "native": "macOS ARM64 / Apple M4, EE/VU AOT, GS/Metal2x, dummy audio, no window",
+    "normal_runner_sha256": "6fa360e54ed10260e9d107a82021a560f982ff6245346d9cdc71859230c3e6ec",
+    "original": "Pinned original PCSX2 core, x86_64/Rosetta, Software1x, Null audio, private headless frontend",
+    "reference_executable_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "original_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "physical_AV_or_FPS_acceptance": false
+  },
+  "method": {
+    "plan": {
+      "private_file": ".work/m5-gow2-eastern/2026-11-24/plan.json",
+      "sha256": "46794e6d3c2c5dcca6bbd9550e4398daf8ed70daad1bcc2b816883e20e944618"
+    },
+    "frozen_ladder_inputs": {
+      "private_file": ".work/m5-gow2-eastern/2026-11-24/frozen-recipe-01.json",
+      "sha256": "a6720f0b21687f3cd5ecb81b9ae35f0e06ebf8f89c14a7a58561fa60211b408f"
+    },
+    "frozen_combat_inputs": {
+      "private_file": ".work/m5-gow2-eastern/2026-11-24/frozen-combat-01.json",
+      "sha256": "b270f6627d5326ab5adaf3b856c8bcc8156d4730b32db6f6add1ace849b64b78"
+    },
+    "frozen_marker_protocol": {
+      "private_file": ".work/m5-gow2-eastern/2026-11-24/pad-marker-protocol-01.json",
+      "sha256": "63467bf150fc73c858996bc8b44813791a61a258447d23bcb647395e6edb0455"
+    },
+    "ordinary_controls_only": true,
+    "guest_memory_or_code_edits": false,
+    "clock_or_label_normalization": false,
+    "initial_whole_states_equal": false,
+    "starting_points": "Separate fresh game-menu loads of the same genuine card; idle/animation phase, absolute clocks and full memory are unaligned.",
+    "all_18_processes_terminal_reaped_no_forced_kill": true,
+    "protected_inputs_and_cards_unchanged": true
+  },
+  "progression": {
+    "ladder": {
+      "observed": "Both execute the frozen relative recipe and reach the upper platform; no-move controls remain at the altar.",
+      "native": {
+        "case": "C128-native02-ladder",
+        "result": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native02-ladder/result.json",
+          "sha256": "5add6b319d25b9630dbd1dc4f4237709baa3f6abd3e6f80940b98d55fd459c94"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native02-ladder/command.json",
+          "sha256": "5be305f8180e7d39e7e388ea4a56d19f3f394b23f9174dd155a54ed6e543c057"
+        },
+        "stop": [
+          [
+            "2421",
+            "11911595764",
+            "frame limit reached"
+          ]
+        ],
+        "process_reaped": true,
+        "group_absent": true,
+        "card_unchanged": true,
+        "images": {
+          "frame_02420.ppm": {
+            "SHA256": "f4c2526a507c0d8e212904811be30f40527b97a397737ba38c9102218476c9c6",
+            "bytes": 2752528
+          }
+        },
+        "state": {
+          "raw_bytes": 45441605,
+          "raw_SHA256": "5e16a9c0ef19b3d241bc32e0f25489b6f3061907f700917c7775a6b45b0a7a85",
+          "gzip_bytes": 21675209,
+          "gzip_SHA256": "d2af0ead38cd1d25aef5420a1c751774929fd4c33ccf5635756fa9cc05d1f69a"
+        },
+        "VU_interpreted_calls": [
+          "0"
+        ]
+      },
+      "original": {
+        "case": "C128-ref01-ladder",
+        "result": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref01-ladder/result.json",
+          "sha256": "b5016768e8c04d035d9878d16c239991143b2bfbe6de4f8d6c09bfccf04d9cab"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref01-ladder/command.json",
+          "sha256": "e20cd6d6036bd4e9727fc361cb3558e875867d9f4ec6f4c03bf02c62efcae9c9"
+        },
+        "stop": [
+          [
+            "4320",
+            "21254569191",
+            "frame limit reached"
+          ]
+        ],
+        "process_reaped": true,
+        "group_absent": true,
+        "card_unchanged": true,
+        "images": {
+          "God of War II_frame04080.png": {
+            "SHA256": "93c3ff5ceb92cc04dcebe6af9983ff8d6468952ec5a3ed3a5bbdc14661225174",
+            "bytes": 378468
+          },
+          "God of War II_frame04160.png": {
+            "SHA256": "9d3ad18ee6a1f57a2fc47ea4953da8af8ceaadf0229defa278f1a9ba48f50424",
+            "bytes": 401354
+          },
+          "God of War II_frame04240.png": {
+            "SHA256": "7d77459453a8fd0e5856c5ed601196e331e7180f2694b62c6dcffaf74eb7dc40",
+            "bytes": 386566
+          }
+        },
+        "checkpoint": {
+          "SHA256": "bd0acf5be0ae5e8e92b25d5338d8ebb5ee6d9399ff39a07999fa15d27c638ba9",
+          "bytes": 17561761
+        },
+        "start": [
+          [
+            "4000",
+            "320"
+          ]
+        ]
+      },
+      "native_no_move": {
+        "case": "C128-native03-no-move",
+        "result": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native03-no-move/result.json",
+          "sha256": "e4a696ec4060faa1942dc4bbb8fdb439339706414a8513cc3b89342025a0f9de"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native03-no-move/command.json",
+          "sha256": "8fa2a7e6637b64eee1974dfae037cbdb727505645346feee60ba8c8a842ebca1"
+        },
+        "stop": [
+          [
+            "2421",
+            "11911595765",
+            "frame limit reached"
+          ]
+        ],
+        "process_reaped": true,
+        "group_absent": true,
+        "card_unchanged": true,
+        "images": {
+          "frame_02420.ppm": {
+            "SHA256": "c2454ba4b595686f10a97590c8bcb9bf4c1a3537e1c944e134eef5316a96be17",
+            "bytes": 2752528
+          }
+        },
+        "state": {
+          "raw_bytes": 45760000,
+          "raw_SHA256": "e18f013f26311a613e55b759d3c668a3625d83d5f8db6ca769e1327703441da0",
+          "gzip_bytes": 22007080,
+          "gzip_SHA256": "057268f3d2f460cad02acf62822105022db8f1bde6479aa656fba630963bf8be"
+        },
+        "VU_interpreted_calls": [
+          "0"
+        ]
+      },
+      "original_no_move": {
+        "case": "C128-ref02-no-move",
+        "result": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref02-no-move/result.json",
+          "sha256": "1ed30010c620813f60a121aa414f7469fd5c5c62a388f1e10c341cf590ea17d4"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref02-no-move/command.json",
+          "sha256": "b5898379d831f731873198ca34e89be6d1b5c40d2677cfc5f31482ada48b09a8"
+        },
+        "stop": [
+          [
+            "4320",
+            "21254569191",
+            "frame limit reached"
+          ]
+        ],
+        "process_reaped": true,
+        "group_absent": true,
+        "card_unchanged": true,
+        "images": {
+          "God of War II_frame04080.png": {
+            "SHA256": "e74b6b39cf5f27c3c3cbac41d77c36bf456cc3a33716ce5f51bd91718310ba9a",
+            "bytes": 398409
+          },
+          "God of War II_frame04160.png": {
+            "SHA256": "c7badfb6e975b8a14c16954f757bc295b036b92330635ceca67e3543712492ed",
+            "bytes": 398878
+          },
+          "God of War II_frame04240.png": {
+            "SHA256": "412ca3027f7250b667c87c053478aeb39d549fdabbba506cdbfdca8bb6a8bac4",
+            "bytes": 398448
+          }
+        },
+        "checkpoint": {
+          "SHA256": "1ba9285fb70861c11d7b464a8ae9eea73f69d317b2fa359195939e13901ca53a",
+          "bytes": 17467707
+        },
+        "start": [
+          [
+            "4000",
+            "320"
+          ]
+        ]
+      }
+    },
+    "chain": {
+      "observed": "Both reach the lower room with four guards using the frozen relative descent recipe.",
+      "native": {
+        "case": "C128-native06-descent",
+        "result": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native06-descent/result.json",
+          "sha256": "4e564e69ddd1a5c4953c5cdaa3995a5b20a362b7c7dcd0b503000db1613de103"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native06-descent/command.json",
+          "sha256": "73b0f6aa994ab3391f61fc891490f62b8c21d06961369ec25ba232361d9dcc2e"
+        },
+        "stop": [
+          [
+            "2658",
+            "13077664207",
+            "frame limit reached"
+          ]
+        ],
+        "process_reaped": true,
+        "group_absent": true,
+        "card_unchanged": true,
+        "images": {
+          "frame_02657.ppm": {
+            "SHA256": "b27833efe69d544f8185a4a8263540580f50f7ba3b05c157df0e1d7b52406f13",
+            "bytes": 2752528
+          }
+        },
+        "state": {
+          "raw_bytes": 45314252,
+          "raw_SHA256": "69863d8e9bc8c48b646c43d3b43190ec103e9ef55978d656917e24c47c1ee3c7",
+          "gzip_bytes": 21649658,
+          "gzip_SHA256": "4ca043dffd096139899b26c3a69f66889d71d0422f2b82d753b1b97157b4785c"
+        },
+        "VU_interpreted_calls": [
+          "0"
+        ]
+      },
+      "original": {
+        "case": "C128-ref03-descent",
+        "result": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref03-descent/result.json",
+          "sha256": "03548d042d9a297d43da68dafe276055c40fe8a644b9bdd33621df2f32f68eb6"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref03-descent/command.json",
+          "sha256": "3de1aa58abdc24cd852f7799f01fac3a6b8034ecf5c1a67441cce456af7c0efc"
+        },
+        "stop": [
+          [
+            "4558",
+            "22425557751",
+            "frame limit reached"
+          ]
+        ],
+        "process_reaped": true,
+        "group_absent": true,
+        "card_unchanged": true,
+        "images": {
+          "God of War II_frame04557.png": {
+            "SHA256": "5db257359f3e3871d96441360e323facb7ed82b799abc068641960a8961f7314",
+            "bytes": 379048
+          }
+        },
+        "checkpoint": {
+          "SHA256": "1ad81fa48dc77cf9ac5be0232e3c22e7174aa4f54d23c6a00bcc7f63c148eb3a",
+          "bytes": 17640305
+        },
+        "start": [
+          [
+            "4320",
+            "238"
+          ]
+        ]
+      }
+    },
+    "first_combat": {
+      "observed": "After three frozen Square/Square/Triangle cycles, both show1809red orbs; guards remain. Native shows5Hits, original4Hits.",
+      "native": {
+        "case": "C128-native07-guards-first",
+        "result": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native07-guards-first/result.json",
+          "sha256": "b5438475468b8900f20c48d21c1ef274596ec25a7048e21c21c853eda90f09bd"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native07-guards-first/command.json",
+          "sha256": "d5c19c9509989c1782fb0956bf983d54786a4f15bcfc873ec17bf91c4b686e28"
+        },
+        "stop": [
+          [
+            "3126",
+            "15380280362",
+            "frame limit reached"
+          ]
+        ],
+        "process_reaped": true,
+        "group_absent": true,
+        "card_unchanged": true,
+        "images": {
+          "frame_03125.ppm": {
+            "SHA256": "aae600dd85149540a9ed8e05f4700cd9c7d37d171a512be6e2f0def72d7d3f62",
+            "bytes": 2752528
+          }
+        },
+        "state": {
+          "raw_bytes": 45073441,
+          "raw_SHA256": "e34e9ed3ff52270b323f45a22343403d35624b7a1ff26a9b35ca0eaf7e3d90cf",
+          "gzip_bytes": 21383113,
+          "gzip_SHA256": "d8d96fc3bac9b50dbeb4672e70f7364579d44a3a97eb1f0645bd6c9abd9e55f9"
+        },
+        "VU_interpreted_calls": [
+          "0"
+        ]
+      },
+      "original": {
+        "case": "C128-ref04-guards-first",
+        "result": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref04-guards-first/result.json",
+          "sha256": "9d06d1a381e5e17933d721a26be27c8feed8a21e6862d98ce056c12c39f6ce13"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref04-guards-first/command.json",
+          "sha256": "ddeae2c22cd445076fba270cb409a5fc54c10e0b7e87045e2de836201ceafb42"
+        },
+        "stop": [
+          [
+            "5026",
+            "24728173911",
+            "frame limit reached"
+          ]
+        ],
+        "process_reaped": true,
+        "group_absent": true,
+        "card_unchanged": true,
+        "images": {
+          "God of War II_frame05025.png": {
+            "SHA256": "f292748a2060dca243d9306cf9d99393be8b455251264ae51aa6d83e73805f67",
+            "bytes": 404104
+          }
+        },
+        "checkpoint": {
+          "SHA256": "a78495b40a3e991009fc3ce63b0307056f13cf081761b628b6d77bb71f7467bd",
+          "bytes": 17575277
+        },
+        "start": [
+          [
+            "4320",
+            "706"
+          ]
+        ]
+      },
+      "difference_resolved": false,
+      "combat_completed": false,
+      "causal_explanation_established": false
+    }
+  },
+  "diagnostic_control": {
+    "private_step_probe_is_not_product": true,
+    "normal_replays_equal_whole_state_PCM_and_stop_for_ladder_and_first_combat": true,
+    "pairs": [
+      [
+        "C128-native01-ladder-live",
+        "C128-native02-ladder"
+      ],
+      [
+        "C128-native05-chain-live",
+        "C128-native07-guards-first"
+      ]
+    ],
+    "normal_runs_have_zero_interpreted_VU_calls": true
+  },
+  "EE_input_visibility": {
+    "reader": {
+      "private_file": ".work/m5-gow2-eastern/2026-11-24/read_ee_ram.py",
+      "sha256": "1549ac4d70e62f9c5645730db92f41b4caf7e7a3b28d74e9e587acf75fcf3f08"
+    },
+    "native_format": 27,
+    "native_EE_RAM_offset": 1460,
+    "complete_RAM_bytes_per_snapshot": 33554432,
+    "original_member": "eeMemory.bin",
+    "baseline_full_RAM_marker_counts": {
+      "native_A": 0,
+      "native_B": 0,
+      "original_A": 0,
+      "original_B": 0
+    },
+    "cases": [
+      {
+        "phase_after_assignment": 0,
+        "marker_rx_ry_lx_ly": [
+          17,
+          93,
+          161,
+          235
+        ],
+        "native": {
+          "case": "C128-native08-pad-marker",
+          "result": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native08-pad-marker/result.json",
+            "sha256": "e809610d07b5be9cac31976ba0606ddd14a924283fdf43579ba939dc79cd740d"
+          },
+          "command": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native08-pad-marker/command.json",
+            "sha256": "7c9e0c43c43d3820d9c97b451e59ad3528effca1758ff799f1c1a8377e28765d"
+          },
+          "stop": [
+            [
+              "2501",
+              "12305205365",
+              "frame limit reached"
+            ]
+          ],
+          "process_reaped": true,
+          "group_absent": true,
+          "card_unchanged": true,
+          "images": {
+            "frame_02500.ppm": {
+              "SHA256": "9184db14d4a8151bb61ea644339c23cc7a1cdbf56ab2f088774e7dd821c22feb",
+              "bytes": 2752528
+            }
+          },
+          "state": {
+            "raw_bytes": 44316551,
+            "raw_SHA256": "ea6d1cabe83c2eb31a2c64f621bb7b0be1d1331654c44b07916af5d7c015974e",
+            "gzip_bytes": 20269737,
+            "gzip_SHA256": "feeee2a4efd74bd923e2e2ce0ab45172770972d4c1f46478fa1e092888ce4364"
+          },
+          "VU_interpreted_calls": [
+            "0"
+          ]
+        },
+        "original": {
+          "case": "C128-ref05-pad-marker",
+          "result": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref05-pad-marker/result.json",
+            "sha256": "f357f8471a427db5e65a57a433755f4652ac531bc4689f8150086a12e7063d0d"
+          },
+          "command": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref05-pad-marker/command.json",
+            "sha256": "cf85ca57dad7e662b16297c19ea982508371e72f5bf003ec8c9febde5bf1f7e2"
+          },
+          "stop": [
+            [
+              "4400",
+              "21648178791",
+              "frame limit reached"
+            ]
+          ],
+          "process_reaped": true,
+          "group_absent": true,
+          "card_unchanged": true,
+          "images": {
+            "God of War II_frame04399.png": {
+              "SHA256": "0ebaac4787c36ae713931d7dc536d1aadd35e80572f495b49c6a1e97fb86755e",
+              "bytes": 310367
+            }
+          },
+          "checkpoint": {
+            "SHA256": "c32eb7d08f203851db6cf1be433355c5814b41148df45041e7d0324b9f0e6ca6",
+            "bytes": 16961499
+          },
+          "start": [
+            [
+              "4320",
+              "80"
+            ]
+          ]
+        },
+        "native_EE_RAM_sha256": "ed17997987d30590733a2c8a3d1c602630ae1736be340565fd8c9d2d762c03df",
+        "original_EE_RAM_sha256": "e8b5a882d4e553f5e15d09ce1b1d721c05883412bcb1ac8d8bb641ee369f1efe",
+        "native_marker_EE_addresses": [],
+        "original_marker_EE_addresses": [],
+        "native_saved_frame": 2500,
+        "original_stop_frame": 4400
+      },
+      {
+        "phase_after_assignment": 1,
+        "marker_rx_ry_lx_ly": [
+          17,
+          93,
+          161,
+          235
+        ],
+        "native": {
+          "case": "C128-native09-pad-marker",
+          "result": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native09-pad-marker/result.json",
+            "sha256": "c43eee8a0e482ee405ebbe1a88976c59714adf1114b858cd7508ef913b0e0b1e"
+          },
+          "command": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native09-pad-marker/command.json",
+            "sha256": "afd6f10608624ea82d85628fa03c72c8d7c5c42d3abc45ad0d1d2beed9f5079c"
+          },
+          "stop": [
+            [
+              "2502",
+              "12310125485",
+              "frame limit reached"
+            ]
+          ],
+          "process_reaped": true,
+          "group_absent": true,
+          "card_unchanged": true,
+          "images": {
+            "frame_02501.ppm": {
+              "SHA256": "06401a5d533697277e05154dbbf944f833f219a45f22d5960f314b8bc468eeef",
+              "bytes": 2752528
+            }
+          },
+          "state": {
+            "raw_bytes": 44315448,
+            "raw_SHA256": "a96f6230a680664a588183512188f136e3d2e4e30f664044e251bb38459d88db",
+            "gzip_bytes": 20268406,
+            "gzip_SHA256": "687898df25ba9110d1bb93d3e2371881927cd00209c0c80c98cac28339defa25"
+          },
+          "VU_interpreted_calls": [
+            "0"
+          ]
+        },
+        "original": {
+          "case": "C128-ref06-pad-marker",
+          "result": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref06-pad-marker/result.json",
+            "sha256": "5f720d177cfbd8a420ef929ebb4adaa482e217cb9ad0efe9f358b9868806bfeb"
+          },
+          "command": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref06-pad-marker/command.json",
+            "sha256": "a86ca3d8282c7a0f3d3f1a890f8d2f8b50786a9139421c93372418f947dc6a4f"
+          },
+          "stop": [
+            [
+              "4401",
+              "21653098911",
+              "frame limit reached"
+            ]
+          ],
+          "process_reaped": true,
+          "group_absent": true,
+          "card_unchanged": true,
+          "images": {
+            "God of War II_frame04399.png": {
+              "SHA256": "0ebaac4787c36ae713931d7dc536d1aadd35e80572f495b49c6a1e97fb86755e",
+              "bytes": 310367
+            }
+          },
+          "checkpoint": {
+            "SHA256": "b5d70fbebec3563ecf98e77cf87b972194acff4cd8ca2d0e54f787500cddc480",
+            "bytes": 16962155
+          },
+          "start": [
+            [
+              "4320",
+              "81"
+            ]
+          ]
+        },
+        "native_EE_RAM_sha256": "a7564018afbf2977fee35bd32a239e6fab802d268f1f9cd6552cc4fe2463693a",
+        "original_EE_RAM_sha256": "5099843845b893341aee14f8ce808d39c54289d905f557ee050ff4cb709c13b1",
+        "native_marker_EE_addresses": [
+          "0x32f45e"
+        ],
+        "original_marker_EE_addresses": [
+          "0x32f45e"
+        ],
+        "native_saved_frame": 2501,
+        "original_stop_frame": 4401
+      },
+      {
+        "phase_after_assignment": 2,
+        "marker_rx_ry_lx_ly": [
+          17,
+          93,
+          161,
+          235
+        ],
+        "native": {
+          "case": "C128-native10-pad-marker",
+          "result": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native10-pad-marker/result.json",
+            "sha256": "141b528bec866752bdfa3bb6f76894e82a644f2bf312b0a93abce14050d4ff98"
+          },
+          "command": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native10-pad-marker/command.json",
+            "sha256": "643d18b7e36580eeec7959821606e62d6e8cb88ef6e4e7add622ebe85d01cda6"
+          },
+          "stop": [
+            [
+              "2503",
+              "12315045601",
+              "frame limit reached"
+            ]
+          ],
+          "process_reaped": true,
+          "group_absent": true,
+          "card_unchanged": true,
+          "images": {
+            "frame_02502.ppm": {
+              "SHA256": "9dd6c0f9d4ea39c47868ac9237589f0003a08ce3a1c0776cdd6ff4c738aef235",
+              "bytes": 2752528
+            }
+          },
+          "state": {
+            "raw_bytes": 44317082,
+            "raw_SHA256": "29702d9e45c311235af5d5684bc3ce3edaa0e04ffadee47de6e8749372b9ba49",
+            "gzip_bytes": 20269668,
+            "gzip_SHA256": "2208a9a9464caa77e36abcc8ab72ab50615e00b8d0123eeb73af72b3db069751"
+          },
+          "VU_interpreted_calls": [
+            "0"
+          ]
+        },
+        "original": {
+          "case": "C128-ref07-pad-marker",
+          "result": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref07-pad-marker/result.json",
+            "sha256": "1f9fda5625ce963c2505a35ad43412b4e1ce53701e4d1f11a7e77b69ea1cda06"
+          },
+          "command": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref07-pad-marker/command.json",
+            "sha256": "adf38511a3d267834f0d99f530dc9305b99bdf3997f8f065c620882ecd74d325"
+          },
+          "stop": [
+            [
+              "4402",
+              "21658019031",
+              "frame limit reached"
+            ]
+          ],
+          "process_reaped": true,
+          "group_absent": true,
+          "card_unchanged": true,
+          "images": {
+            "God of War II_frame04399.png": {
+              "SHA256": "0ebaac4787c36ae713931d7dc536d1aadd35e80572f495b49c6a1e97fb86755e",
+              "bytes": 310367
+            }
+          },
+          "checkpoint": {
+            "SHA256": "8245b2d4a6aabffca5e4e2e691d0dc066be85f267f34cea11c21a455904b9b40",
+            "bytes": 16957465
+          },
+          "start": [
+            [
+              "4320",
+              "82"
+            ]
+          ]
+        },
+        "native_EE_RAM_sha256": "2cb5c9dc3252fd3ed82718b87a46220a861c0719f0e486f681a64cfd27df4bab",
+        "original_EE_RAM_sha256": "cca784b507851adb7acb6e253309187fc371fa3b59b3cbde4cc5398365031403",
+        "native_marker_EE_addresses": [
+          "0x32f45e",
+          "0x32f4de"
+        ],
+        "original_marker_EE_addresses": [
+          "0x32f45e",
+          "0x32f4de"
+        ],
+        "native_saved_frame": 2502,
+        "original_stop_frame": 4402
+      },
+      {
+        "phase_after_assignment": 2,
+        "marker_rx_ry_lx_ly": [
+          97,
+          19,
+          211,
+          53
+        ],
+        "native": {
+          "case": "C128-native11-pad-marker",
+          "result": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native11-pad-marker/result.json",
+            "sha256": "d8c78addf0dd33694022ef3f7f293c232696d69421958a9ffcc1e64fa643a0b3"
+          },
+          "command": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-native11-pad-marker/command.json",
+            "sha256": "4edaede14e125a5235b786ed72cce778b4510505a66475e855fd4896fb44ed44"
+          },
+          "stop": [
+            [
+              "2503",
+              "12315045604",
+              "frame limit reached"
+            ]
+          ],
+          "process_reaped": true,
+          "group_absent": true,
+          "card_unchanged": true,
+          "images": {
+            "frame_02502.ppm": {
+              "SHA256": "9dd6c0f9d4ea39c47868ac9237589f0003a08ce3a1c0776cdd6ff4c738aef235",
+              "bytes": 2752528
+            }
+          },
+          "state": {
+            "raw_bytes": 44317082,
+            "raw_SHA256": "31592ab852339203892555b650c0720ec3ee20752b2219933d2e15b6e4dc43f4",
+            "gzip_bytes": 20269658,
+            "gzip_SHA256": "f01359e361f6f7661be0be9e1a481495568d2693d033186a66b9efed120cda2e"
+          },
+          "VU_interpreted_calls": [
+            "0"
+          ]
+        },
+        "original": {
+          "case": "C128-ref08-pad-marker",
+          "result": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref08-pad-marker/result.json",
+            "sha256": "9eb2bc8b6c371525b1661b251ce070ba2088f560969999e709a612d657aa6b2c"
+          },
+          "command": {
+            "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-ref08-pad-marker/command.json",
+            "sha256": "1c85a6454fbcf24eed5479611f83a130d1cb7c24f15b379b9e10acf75ab7c9cc"
+          },
+          "stop": [
+            [
+              "4402",
+              "21658019031",
+              "frame limit reached"
+            ]
+          ],
+          "process_reaped": true,
+          "group_absent": true,
+          "card_unchanged": true,
+          "images": {
+            "God of War II_frame04399.png": {
+              "SHA256": "0ebaac4787c36ae713931d7dc536d1aadd35e80572f495b49c6a1e97fb86755e",
+              "bytes": 310367
+            }
+          },
+          "checkpoint": {
+            "SHA256": "746c57506b311cd5d97a36ae149e0b8fa4c979eb633b226df9693b8448e04c80",
+            "bytes": 16951654
+          },
+          "start": [
+            [
+              "4320",
+              "82"
+            ]
+          ]
+        },
+        "native_EE_RAM_sha256": "6be8adc0f93488d6833545005929e1844fb9815328cb67d570fc1a49f55d1055",
+        "original_EE_RAM_sha256": "a7a40e6820e578364951ff608f1165a3d8f27cc62b3e84638d1db89f0ad70f1b",
+        "native_marker_EE_addresses": [
+          "0x32f45e",
+          "0x32f4de"
+        ],
+        "original_marker_EE_addresses": [
+          "0x32f45e",
+          "0x32f4de"
+        ],
+        "native_saved_frame": 2502,
+        "original_stop_frame": 4402
+      }
+    ],
+    "full_128byte_comparisons": [
+      {
+        "phase": 0,
+        "EE_base_address": "0x32f440",
+        "compared_bytes": 128,
+        "native_sha256": "513a47e500565be025efbfd69ac19c4bd8eaad8554357f4f47a80dd9ad5d610e",
+        "original_sha256": "54f9eece24b74c9f5c103201ef6a7d3ef031e0484583d662d3c6e066c3d4983c",
+        "all_differing_offsets": [
+          124,
+          125
+        ],
+        "last_u32_native": 2468,
+        "last_u32_original": 4246,
+        "bytes_masked": 0
+      },
+      {
+        "phase": 0,
+        "EE_base_address": "0x32f4c0",
+        "compared_bytes": 128,
+        "native_sha256": "a0a1abfdda43fec30bfe7ac3ff60611f589fcb6e5863bd6b4cf4e08497e69ce2",
+        "original_sha256": "c19751b0c38ef80486a14ea57d4403e6ed5a0a459d0743f38160d9c9b70e14d3",
+        "all_differing_offsets": [
+          124,
+          125
+        ],
+        "last_u32_native": 2469,
+        "last_u32_original": 4247,
+        "bytes_masked": 0
+      },
+      {
+        "phase": 1,
+        "EE_base_address": "0x32f440",
+        "compared_bytes": 128,
+        "native_sha256": "85fef2719392f49545dcc9756ff631cc91890a27f4b29406e63ebd7484c1a88d",
+        "original_sha256": "d972b97ee44d97b1781f42a048d0060b8a1f2b4235dfe2a33da2719420cde1ac",
+        "all_differing_offsets": [
+          124,
+          125
+        ],
+        "last_u32_native": 2470,
+        "last_u32_original": 4248,
+        "bytes_masked": 0
+      },
+      {
+        "phase": 1,
+        "EE_base_address": "0x32f4c0",
+        "compared_bytes": 128,
+        "native_sha256": "a0a1abfdda43fec30bfe7ac3ff60611f589fcb6e5863bd6b4cf4e08497e69ce2",
+        "original_sha256": "c19751b0c38ef80486a14ea57d4403e6ed5a0a459d0743f38160d9c9b70e14d3",
+        "all_differing_offsets": [
+          124,
+          125
+        ],
+        "last_u32_native": 2469,
+        "last_u32_original": 4247,
+        "bytes_masked": 0
+      },
+      {
+        "phase": 2,
+        "EE_base_address": "0x32f440",
+        "compared_bytes": 128,
+        "native_sha256": "85fef2719392f49545dcc9756ff631cc91890a27f4b29406e63ebd7484c1a88d",
+        "original_sha256": "d972b97ee44d97b1781f42a048d0060b8a1f2b4235dfe2a33da2719420cde1ac",
+        "all_differing_offsets": [
+          124,
+          125
+        ],
+        "last_u32_native": 2470,
+        "last_u32_original": 4248,
+        "bytes_masked": 0
+      },
+      {
+        "phase": 2,
+        "EE_base_address": "0x32f4c0",
+        "compared_bytes": 128,
+        "native_sha256": "26c8120e144de24e901de2310ba406a58062808306bbf6d72ff075e71ab82690",
+        "original_sha256": "ffac69a497d846fb6b1e7cbba081c84fd4fa2c51e9529294c242835c94d9ded3",
+        "all_differing_offsets": [
+          124,
+          125
+        ],
+        "last_u32_native": 2471,
+        "last_u32_original": 4249,
+        "bytes_masked": 0
+      },
+      {
+        "phase": "B2",
+        "EE_base_address": "0x32f440",
+        "compared_bytes": 128,
+        "native_sha256": "d3d5056db5d77b5c90d3dcbf77b26d12c399c7ca542828a419c8eab76f3d8199",
+        "original_sha256": "a924b463fe1a068b55b0c2f4bdeb10c2e214f474db5e616796fa00a0d11d8fbc",
+        "all_differing_offsets": [
+          124,
+          125
+        ],
+        "last_u32_native": 2470,
+        "last_u32_original": 4248,
+        "bytes_masked": 0
+      },
+      {
+        "phase": "B2",
+        "EE_base_address": "0x32f4c0",
+        "compared_bytes": 128,
+        "native_sha256": "31b0ff7a28e259b04955717638ba31be13eef2a4e87f3ffe321d2574bcec29f1",
+        "original_sha256": "84c7da39797403ac934dc794922bb77feafab3a0f1e70384a4b0858ced65dcab",
+        "all_differing_offsets": [
+          124,
+          125
+        ],
+        "last_u32_native": 2471,
+        "last_u32_original": 4249,
+        "bytes_masked": 0
+      }
+    ],
+    "whole_RAM_equal": false,
+    "exact_input_consumption_instruction_proven": false,
+    "interpretation": "The same distinctive axes appear at the same EE addresses in sampled phases in both engines. Complete128-byte windows differ at offsets124/125; no bytes are masked. Structures/writer not identified; two copies0x80apart alone do not establish a named libpad double buffer."
+  },
+  "reference_capture_phase": {
+    "frontend": {
+      "private_file": ".work/m5-reference-checkpoints/2026-11-17/ReferenceMain.cpp",
+      "sha256": "358ed41ae642651092eea54340ae3872943a6ecf2dcb1b14e781682bc8aba3f6"
+    },
+    "upstream_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "continuous_FIFO_observation": "In ordinary continuous VSync FIFO, PNG_F uses the prior post-enqueue CPU poll label; its VSync was enqueued at CPU g_FrameCount F+1.",
+    "source_order": [
+      "pcsx2/Counters.cpp: VSyncStart posts GS before PollInputOnCPUThread; VSyncEnd increments g_FrameCount",
+      "ReferenceMain.cpp: Host::PumpMessagesOnCPUThread queues frame-label assignment after VSync",
+      "pcsx2/MTGS.cpp and GSRenderer.cpp: FIFO VSync processes queued snapshot before later label assignment"
+    ],
+    "boundary_limits": "Startup/restore, pending snapshots and PresentCurrentFrame need separate observations; no universal one-frame correction is applied.",
+    "pixels_or_labels_rewritten": false,
+    "explains_combat_difference": false
+  },
+  "status": {
+    "finite_progression": "PASS_SCOPED",
+    "sampled_EE_input_visibility": "PASS_SCOPED",
+    "combat_equivalence": "OPEN",
+    "whole_state_physics_AI_animation_timing_equivalence": "OPEN",
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false,
+    "daily_profile_promoted": false
+  },
+  "limits": [
+    "Ordinary pad assignment and EE-visible copies do not establish the first game instruction consuming input.",
+    "Separate loads have distinct full states, clocks and animation/RNG histories; landmark matches do not qualify physics/timing.",
+    "The5/4Hits difference is retained without a causal claim or an equality pass.",
+    "SW1x reference and Metal2x images are observations, not pixel-equivalence or performance benchmarks.",
+    "Campaigns, broader progression/EE/VIF/DSP/GS coverage, physical input/AV/window/FPS and multi-host distribution remain open."
+  ],
+  "private_verification": {
+    "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-finite-observation-01.json",
+    "sha256": "271d4e7e94775c81da0b1052e70f05f49a1a53c1944edbabd548a214fc30c0ed"
+  }
+}

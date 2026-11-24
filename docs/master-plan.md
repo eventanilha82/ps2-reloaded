@@ -219,6 +219,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C52](evidence/iop-dma-irq.json).
 - [ ] Comparar estados EE/FPU/RAM e comportamento de física, colisões, IA,
   animação, timing e AV sync dos dois jogos com referência independente.
+  Eastern Ramparts reproduz escada/corrente e calibra input observável na
+  RAM EE; conserva a diferença de cinco/quatro golpes e a limitação de fase
+  dos PNGs. Não encerra equivalência de estado ou timing.
+  [Escopo](evidence/gow2-eastern-behavior.json).
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
 - [x] Interrupções VIF/MARK: seis observações de console, oito palavras
