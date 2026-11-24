@@ -421,13 +421,16 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
-- [x] Preparar o primeiro build pelo pacote Mac: CMake/Ninja e bibliotecas
-  portáveis antes do link; bootstrap público em extração nova, sem AOT/card
-  anterior. GoW II completa descoberta de 12.000 frames, build, registro,
-  refresh e cache 1×/2× com checkout/Homebrew/rede negados no build. Ausência
-  e corrupção de biblioteca recusam rebuild sem danificar o perfil anterior;
-  cards/AOT e receipt legado preservados. Host com pré-requisitos Apple/Git/Python;
-  outra máquina, AV/FPS e confiança Apple permanecem abertos.
+- [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
+  público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
+  de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede
+  negados no build; GoW II reabre após o build de GoW I. As 2.879 entradas
+  verificadas ficam intactas nas aberturas. Dados existentes de GoW II e 410
+  binários compartilhados são preservados; deltas CMake ficam explícitos.
+  Nenhum `card.ps2` foi materializado no consumidor; cards originais externos
+  ficam íntegros. Controles anteriores de refresh
+  e recusa de bibliotecas conservam proveniência própria. Outra máquina,
+  AV/FPS e confiança Apple permanecem abertos.
   [Escopo](evidence/macos-fresh-install.json).
 
 - [x] Fechar os inputs de desenvolvimento do GS/Metal no pacote: 82 headers,

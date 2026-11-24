@@ -1,11 +1,13 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "macos-fresh-install",
+  "date": "2026-11-23",
   "target": "macos-aarch64",
   "backend": "metal",
-  "status": "qualified_pristine_package_preparation_first_ISO_build_and_refresh_on_prepared_host",
-  "source_base_commit": "2b5dc987b83f4341b77b59dea60719260144db79",
-  "source_worktree_dirty": true,
+  "status": "qualified_current_archive_bootstrap_cold_ISO_builds_and_cached_boots_on_prepared_host",
+  "qualified_source_commit": "28e176fc40eb49634638134eeb221c93f3f9b3c5",
+  "source_worktree_dirty": false,
+  "scope": "One pristine extraction on the existing Mac with installed Apple tools, Git and Python. Cold per-title GoW II then GoW I builds from owned ISOs through the packaged public CLI. Headless cached boots; no clean-machine, new in-game save, physical AV/FPS, campaign or M5-M7 completion claim.",
   "qualified_source_files": {
     "scripts/stage_macos_tools.py": "f5abb0725083bad3e23a42af9a9a09778cb511d6088ff5ae7569abce74836fa9",
     "scripts/bootstrap.sh": "187f63e85d64b21129d1268300e452abb4c39600dfcd16d350dc335e6eaca3ff",
@@ -20,14 +22,19 @@
     "native/gs_wgpu/dependencies/macos/packages.cmake": "98ca9e7b5cd7cb66a60f68ab5fd9127ede683b19b7772d3d6c36f1f3944411ea"
   },
   "package": {
-    "archive": "dist/ps2-reloaded-macos-arm64-1795410839734574000.zip",
-    "sha256": "47d60f46d02af7642d440d0a3814aafef59fcd4431da5065435a3a5f71bba02c",
-    "bytes": 48037309,
-    "managed_files": 4727,
-    "CLI_sha256": "c84eb8681f78b39614be813997d81954df4f2c050c8d92f46b3ee352681fade5",
+    "archive": "dist/ps2-reloaded-macos-arm64-1795418595076162000.zip",
+    "sha256": "4b8cab49e429c0bdae907d92c86eeaa2db44c655d16f2ba5f9b572f20bc22c6e",
+    "bytes": 48062852,
+    "source_commit": "28e176fc40eb49634638134eeb221c93f3f9b3c5",
+    "source_worktree_dirty": false,
     "signing": "ad-hoc-local",
     "notarized": false,
-    "all_ZIP_member_hashes_CRC_modes_verified": true
+    "files": 4735,
+    "native_gs_inputs": true,
+    "platform": "macos-aarch64",
+    "target": "aarch64-apple-darwin",
+    "CLI_sha256": "8fb954bf1051e1d9d15d8cbf6566343171c38e03d007846bb66699e5c1053116",
+    "all_managed_members_verified_before_and_after": true
   },
   "inputs": {
     "build_tool_inventory": {
@@ -48,14 +55,30 @@
     "GS_prefix": "share/gs-macos",
     "build_tools_prefix": "share/macos-build-tools",
     "installed_tools_read_only": true,
-    "global_installation_performed": false
+    "global_installation_performed": false,
+    "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+    "sdk_revision": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+    "AOT_runtime_headers": {
+      "ps2/cpu.hpp": "1d925036b4f32f9d33ae575dd796eaf7579fcd79be3c78cdc52631da49646859",
+      "ps2/disc.hpp": "754eaa0f380cf2045de024f5100a994f426a1ba00fb54311297cf2937afd15cc",
+      "ps2/ee_rsqrt.hpp": "d3899a674f748b32b57871faaea948e4a53d853342342e074daabb1cf37f594e",
+      "ps2/fpu.hpp": "e441f766c8f3f8ca242a746428c0cb662c0e20369769884c61f9ee1a814b7736",
+      "ps2/generated.hpp": "d484794777f6cb1549124a66c39ad72c0bfec4d2aa4927005c05462883d29866",
+      "ps2/memory.hpp": "35a8d810abdfc9ae65dc725707b75c9935038c58e105155068f09fcfb7358a60",
+      "ps2/mmi.hpp": "ae674004e849062334d2450786c81f59c45aa9b84faec6aff69b9127a12c67c9",
+      "ps2/state.hpp": "dedc99c192d967e0f0949b45434d6ac643060ba6b5c384019dadccd9586a65ed",
+      "ps2/state_request.hpp": "fb7c41d1c7e96bd247e679c7a27241d7ebb9294396f8134c9a7490a6fef0241c",
+      "ps2/system.hpp": "4a168ca30ccdfd39ece6c00ca7c975641cb8f862719ebaa9a49dca494834d401",
+      "ps2/video.hpp": "4262a9207291df0818bbe6176877d6edd4330e19b44c6c5fe83ca0a23109da47",
+      "ps2/vu.hpp": "920a5362456b73f4abf6e27cae68821fca2fd8527276bb34b22e1fbbda91e076",
+      "ps2/vu_ops.hpp": "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
+    }
   },
   "public_commands": [
     "bash scripts/bootstrap.sh --dependencies-only",
-    "./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso ISO --frames 12000 --rounds 2 --spu2 pcsx2",
-    "./ps2-reloaded verify gow2 --native-gs",
-    "./ps2-reloaded run gow2 --native-gs --headless --frames 120 --scale SCALE --timeout 60",
-    "./ps2-reloaded refresh-runtime gow2 --native-gs --source-archive share/gs-source/pcsx2-source.tar.gz"
+    "./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso ISO --frames 12000 --rounds ROUNDS --spu2 pcsx2",
+    "./ps2-reloaded verify GAME --native-gs",
+    "./ps2-reloaded run GAME --native-gs --headless --frames 2400 --scale SCALE --timeout 120"
   ],
   "preparation": {
     "extraction_path_has_spaces_apostrophe_and_non_ASCII": true,
@@ -75,20 +98,8 @@
     "installed_tool_versions": {
       "cmake": "cmake version 4.1.3",
       "ninja": "1.13.0.git.kitware.jobserver-pipe-1"
-    }
-  },
-  "library_lifecycle": {
-    "raw_payload_hashes_and_original_notices_preserved": true,
-    "relocation_before_component_and_host_link": true,
-    "component_cache_binds_Bundle_and_directory": true,
-    "component_and_discovery_use_private_BUILD_RPATH": true,
-    "same_Bundle_reused_at_finalization": true,
-    "Bundle_format": 1,
-    "Bundle_identity": "5686b0e0755c11da5983c22aa984045369704a604efd8c4cdfaf5b70fa1d43b0",
-    "final_runner_relative_loads": true,
-    "existing_developer_path_and_optional_legacy_field_retained": true,
-    "library_implementation_changed": false,
-    "guest_or_renderer_implementation_changed": false
+    },
+    "build_order_scope": "One fresh package bootstrap; per-title AOT/receipt/save absent before its own build. Shared compiler/SDL/GS inputs are reused for the second title."
   },
   "isolation": {
     "checkout_Homebrew_usr_local_reads_and_writes_denied": true,
@@ -98,90 +109,204 @@
     "explicit_checkout_and_Homebrew_negative_read_controls_passed": true,
     "HOME_overridden_by_test": false
   },
-  "retail": {
-    "game": "God of War II",
-    "edition": "SCUS_974.81",
-    "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
-    "mixer": "pcsx2",
-    "frames_per_round": 12000,
-    "max_rounds": 2,
-    "observed_final_discovery_frames": 12000,
-    "observed_final_discovery_cycles": 59044374363,
-    "discovery_stop": "frame limit reached",
-    "generated_cpp_units": 158,
-    "cold_runner_sha256": "6330a4baa7f75014e1f4b833a125fba8189cf2e98d3921eb242c62c23f9b4f68",
-    "refreshed_runner_sha256": "6330a4baa7f75014e1f4b833a125fba8189cf2e98d3921eb242c62c23f9b4f68",
-    "cold_cached_runs": [
-      {
-        "scale": 1,
-        "frames": 120,
-        "cycles": 593348951,
-        "stop": "frame limit reached",
-        "log_sha256": "b0862a2c4fe5c6c89d5d86e9e49d0c38a15b9e18e3e305fcd927ed92f70e9834"
-      },
-      {
-        "scale": 2,
-        "frames": 120,
-        "cycles": 593348951,
-        "stop": "frame limit reached",
-        "log_sha256": "d5402ebe13f45dceaf51b67781d1cc023993e090b960d75243ccec8b533dfdb0"
-      }
+  "library_lifecycle": {
+    "relocation_before_component_and_host_link": true,
+    "component_and_discovery_use_private_BUILD_RPATH": true,
+    "same_Bundle_reused_at_finalization": true,
+    "Bundle_format": 1,
+    "Bundle_identity": "5686b0e0755c11da5983c22aa984045369704a604efd8c4cdfaf5b70fa1d43b0",
+    "final_runner_relative_loads": true
+  },
+  "retail": [
+    {
+      "game": "gow2",
+      "edition": "SCUS_974.81",
+      "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "mixer": "pcsx2",
+      "frames_per_discovery_round": 12000,
+      "max_rounds": 2,
+      "discovery_frames": 12000,
+      "discovery_cycles": 59044374363,
+      "discovery_stop": "frame limit reached",
+      "discovery_log_sha256": "cedd8166c9ad6c0cab425ff58d8d7512e775b9e04dd0092c5aa4426e06aae79a",
+      "generated_cpp_units": 158,
+      "runner_sha256": "82076e0d6c852c0b4ed962f19d095543620ed04e585fb02129d439ef17d229a2",
+      "AOT_archive_sha256": "663d56ae3a8844fe2c61591457d3d915f942d8a2587140f27a8547c08547c5fd",
+      "cached_boots": [
+        {
+          "scale": 1,
+          "frames": 2400,
+          "cycles": 11811222362,
+          "stop": "frame limit reached",
+          "log_sha256": "dfc7110ce82e4cee787ef51f5ec0dc215ff075bc887eb3e8069ec47e39012b73",
+          "VU_interpreted_calls": [
+            0
+          ]
+        },
+        {
+          "scale": 2,
+          "frames": 2400,
+          "cycles": 11811222362,
+          "stop": "frame limit reached",
+          "log_sha256": "0c83056020670bae7b3fb0a182b037eb8fba3b3d334136cd3b662b26175eef35",
+          "VU_interpreted_calls": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "game": "gow1",
+      "edition": "SCUS_973.99",
+      "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "mixer": "pcsx2",
+      "frames_per_discovery_round": 12000,
+      "max_rounds": 8,
+      "discovery_frames": 12000,
+      "discovery_cycles": 59044374366,
+      "discovery_stop": "frame limit reached",
+      "discovery_log_sha256": "e97d3a8f0f211c8bc52b24a2515fb320e846e78e33496397a169ec787d65047e",
+      "generated_cpp_units": 137,
+      "runner_sha256": "38e411da6b527cebb627e9b827efd3380be37a329ef5dc6691d4228c7cdb52c6",
+      "AOT_archive_sha256": "2c36e3df72a5fe2aeca9cb1feb980ed209a0e92aebe86c16652fbe9ad6ebd912",
+      "cached_boots": [
+        {
+          "scale": 1,
+          "frames": 2400,
+          "cycles": 11811222364,
+          "stop": "frame limit reached",
+          "log_sha256": "1fe6588278976150202794ae07e15502e20f11b3737e9309814fdb94e1da8a22",
+          "VU_interpreted_calls": [
+            0
+          ]
+        },
+        {
+          "scale": 2,
+          "frames": 2400,
+          "cycles": 11811222364,
+          "stop": "frame limit reached",
+          "log_sha256": "bd55558bc4e445fefed501a24b6315681681966fb4944f696494995d4a40556d",
+          "VU_interpreted_calls": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "multigame_cache": {
+    "build_order": [
+      "gow2",
+      "gow1"
     ],
-    "refreshed_cached_runs": [
-      {
-        "scale": 1,
-        "frames": 120,
-        "cycles": 593348951,
-        "stop": "frame limit reached",
-        "log_sha256": "bceb1830141c083b4ddb2e6e120025cf8a991d2b68eae933c37075fcc25eae1d"
-      },
-      {
-        "scale": 2,
-        "frames": 120,
-        "cycles": 593348951,
-        "stop": "frame limit reached",
-        "log_sha256": "80085db59cdce66b8ada71df70ecb2e02573e7709550d054aafcfcc1ab4beba4"
-      }
+    "previous_game_data_receipt_AOT_and_empty_save_directory_preserved": true,
+    "same_component_origin_reused": true,
+    "shared_object_archive_dylib_metallib_entries_exact_after_second_build": 410,
+    "original_gow2_cold_cached_entries_preserved": 1330,
+    "entries_exact_across_final_cached_boots": 2879,
+    "field_checks": [
+      "bytes/SHA256",
+      "mode",
+      "mtime_ns",
+      "device/inode",
+      "directory/symlink identity"
     ],
+    "gow2_reopened_after_gow1_build": {
+      "scale": 2,
+      "frames": 2400,
+      "stop": "frame limit reached",
+      "log_sha256": "c628a94131278f20023601c4a8882ae011a256394861722b0cba6bae1234d749"
+    },
+    "persistence": "Per-title state absent before each build. Both consumer save directories remain empty: no card.ps2 materialized. Logs configure a virtual card as new, unformatted; no new in-game save qualified. Actual original external cards are protected separately.",
+    "original_external_daily_cards_and_ISO_contents_preserved": true,
     "headless": true,
     "audio_device": "dummy",
     "daily_profile_promoted": false
   },
-  "refresh_and_controls": {
-    "missing_and_corrupt_link_library_rebuilds_refused": true,
-    "selected_receipt_preserved_on_both_failures": true,
-    "existing_cached_runner_executes_with_missing_build_library": true,
-    "runtime_refresh_uses_discovery_without_new_exploration": true,
-    "generated_files_byte_mode_identical": 160,
-    "prepared_Bundle_files_and_manifest_bytes_modes_mtimes_inodes_preserved": true,
-    "expected_control_root_directory_mtime_delta_recorded": true,
-    "old_runner_artifact_and_generated_sources_preserved": true,
-    "consumer_cards_and_original_cards_ISO_preserved": true,
-    "legacy_native_receipt_verified_read_only": true,
-    "legacy_runner_sha256": "b45dc932dcebfa5730dbca7d8c98d7495c16b3b1c6ab19279b4e0959e3c27aef",
-    "cold_cache_entries_preserved": 1354
+  "explicit_shared_build_deltas": {
+    "baseline_entries": 1704,
+    "post_build_entries": 1703,
+    "added": 0,
+    "removed_empty_CMakeScratch_directory": 1,
+    "changed_entries": 33,
+    "content_changed": [
+      "build.log",
+      "build/CMakeCache.txt",
+      "build/build.ninja"
+    ],
+    "other_deltas": "inode/mtime only, within the exact reviewed literal manifest",
+    "all_previous_build_log_bytes_preserved_as_prefix": true,
+    "appended_log_contains": "configure/generate; ninja: no work to do",
+    "delta_manifest_sha256": "fd2f77f59b8e47977fe1aaa9bf0a52124976b2ab3e681021779317aca69c66d3",
+    "exact_prior_Cache_Ninja_text_or_unique_cause_claimed": false,
+    "generic_buildtree_exemption": false
   },
-  "retained_failures": [
+  "previous_refresh_controls": {
+    "qualified_in_commit": "991300fe6f728f504114ae9227c37b7f24a46e35",
+    "archive_sha256": "47d60f46d02af7642d440d0a3814aafef59fcd4431da5065435a3a5f71bba02c",
+    "source_base_commit": "2b5dc987b83f4341b77b59dea60719260144db79",
+    "source_worktree_dirty": true,
+    "repeated_in_current_archive_case": false,
+    "controls": {
+      "missing_and_corrupt_link_library_rebuilds_refused": true,
+      "selected_receipt_preserved_on_both_failures": true,
+      "existing_cached_runner_executes_with_missing_build_library": true,
+      "runtime_refresh_uses_discovery_without_new_exploration": true,
+      "generated_files_byte_mode_identical": 160,
+      "prepared_Bundle_files_and_manifest_bytes_modes_mtimes_inodes_preserved": true,
+      "expected_control_root_directory_mtime_delta_recorded": true,
+      "old_runner_artifact_and_generated_sources_preserved": true,
+      "consumer_cards_and_original_cards_ISO_preserved": true,
+      "legacy_native_receipt_verified_read_only": true,
+      "legacy_runner_sha256": "b45dc932dcebfa5730dbca7d8c98d7495c16b3b1c6ab19279b4e0959e3c27aef",
+      "cold_cache_entries_preserved": 1354
+    },
+    "retained_failures": [
+      {
+        "case": "C122-native-01",
+        "failure": "dyld absolute Homebrew freetype load before any guest execution.",
+        "resolution": "Prepare pinned private relative libraries before linking; guest-execution guard unchanged."
+      },
+      {
+        "case": "C122-refresh-01",
+        "failure": "Observer compared root-directory mtime after deliberately removing and reinserting a library.",
+        "resolution": "C122-refresh-02 records the expected directory delta and preserves strict comparisons of every library/notice and the manifest. Production code and cold discovery were not repeated."
+      }
+    ]
+  },
+  "retained_observer_failures": [
     {
-      "case": "C122-native-01",
-      "failure": "dyld absolute Homebrew freetype load before any guest execution.",
-      "resolution": "Prepare pinned private relative libraries before linking; guest-execution guard unchanged."
+      "case": "C126-native-gow1-01",
+      "public_build_exit": 0,
+      "observation": "Observer required the shared CMake worktree to remain entirely immutable. It changed33 entries and removed one empty directory; prior game data and410 native binaries stayed exact.",
+      "continuation": "Original failure retained. Exact deltas independently reviewed; verify/boots continued on the already registered runner without repeating discovery/build."
     },
     {
-      "case": "C122-refresh-01",
-      "failure": "Observer compared root-directory mtime after deliberately removing and reinserting a library.",
-      "resolution": "C122-refresh-02 records the expected directory delta and preserves strict comparisons of every library/notice and the manifest. Production code and cold discovery were not repeated."
+      "case": "C126-native-gow1-continuation-01",
+      "public_verify_and_cached_1x_exits": 0,
+      "observation": "Observer expected a card file after the initial2400-frame boot. Only an empty save directory existed; logs configure a virtual card as new, unformatted.",
+      "continuation": "Original failure and successful1x log retained. Remaining boots preserve both empty save directories and all GoW II data. No card creation forced or card-access absence/new-save acceptance claimed."
     }
   ],
-  "checks": {
-    "command": "bash scripts/check.sh",
-    "Rust_tests": 67,
-    "Python_tests": 119,
-    "passed": true,
-    "real_own_transitive_dylib_execution_before_and_after_final_relocation": true,
-    "independent_tool_and_library_static_reviews": "GO",
-    "supervised_processes": 25,
-    "all_expected_exits_reaped_groups_absent_no_timeouts_or_forced_kills": true
+  "private_reports_SHA256": {
+    ".work/m7-fresh-install/2026-11-23/C126-preparation-01/result.json": "2aa0ccd4e08ceb7f115483d743991f4ae88777f1afe26ff2eb4bc50b904bc441",
+    ".work/m7-fresh-install/2026-11-23/C126-native-01/result.json": "688b7b5dc6bb02d72a14107f6124f2e5add4a135dfa153d684c3adb980047857",
+    ".work/m7-fresh-install/2026-11-23/C126-native-gow1-01/failure.json": "05e38fdad16634b06757371c1e0e2921717427cdb26f52528050bc94805dc4b7",
+    ".work/m7-fresh-install/2026-11-23/C126-native-gow1-continuation-01/failure.json": "c1d7c27ba21a9cb5998d8c2ff1e5d7f45bd655e6eb8b065a4389f31193bb4f3d",
+    ".work/m7-fresh-install/2026-11-23/C126-native-gow1-continuation-01/explicit-cmake-deltas.json": "fd2f77f59b8e47977fe1aaa9bf0a52124976b2ab3e681021779317aca69c66d3",
+    ".work/m7-fresh-install/2026-11-23/C126-native-gow1-continuation-02/result.json": "f9e7999ad767cab85af53e64cbd0ffb203800fd413e46026f5cca0cafa85f973",
+    ".work/m7-fresh-install/2026-11-23/C126-native-gow1-continuation-02/card-observation-clarification.json": "37972bfc4ebfb75096d1ea7fdcdcd9fb6992fffdb6c008ac9f5ca420c078cf75"
+  },
+  "independent_review": {
+    "GoWII": "GO_SCOPED",
+    "GoWI_final": "GO_SCOPED",
+    "documentation": "GO_SCOPED",
+    "P0_P1_P2_pending": false,
+    "reviewed_evidence_SHA256": "ad65be8dfd569b3f658b3c1391a09e280237c9f2c65c2e2b3a663302b64cf784",
+    "review_and_check_metadata_added_after_review": true,
+    "private_record": ".work/m7-fresh-install/2026-11-23/C126-independent-final-review-01.json",
+    "private_record_SHA256": "dced8296b96ca560e897691c90ba569f6939a649104976dc828fab4b9f9242e3"
   },
   "remaining": [
     "A different clean macOS machine and broader installation/update/retirement acceptance.",
@@ -190,6 +315,20 @@
     "Retail Linux/Windows consumer validation; current CI jobs did not start due account payment/spending limit.",
     "Paid Apple Developer ID/notarization and another retail ISO for generalization."
   ],
-  "scope": "Finite first-build/refresh proof from a pristine extracted package and absent per-game state on the existing Mac with prerequisite Apple tools/Python/Git. Not a clean-machine, physical AV/FPS, full compatibility, campaign or M5-M7 completion claim.",
-  "milestones_complete": false
+  "milestones_complete": false,
+  "checks": {
+    "command": "bash scripts/check.sh",
+    "Rust_tests": 67,
+    "Python_tests": 122,
+    "passed": true,
+    "repository_check": true,
+    "pinned_prepush_scanner": true,
+    "private_result": ".work/m7-fresh-install/2026-11-23/C126-checks-01/result.json",
+    "private_result_SHA256": "e945e2398a30771ceabd986ec5fadfad892cb6f511a98e9f57c729803bdaec4e"
+  },
+  "process_supervision": {
+    "owned_groups": 24,
+    "all_expected_exits_reaped_and_absent": true,
+    "timeouts_or_forced_kills": 0
+  }
 }

@@ -250,8 +250,12 @@ por inventário. `bootstrap.sh --dependencies-only` verifica
 CMake/Ninja. O binário CMake, seus recursos e avisos acompanham o pacote;
 Git, Python 3.11+ e compilador/SDK Apple continuam como pré-requisitos.
 SDL e recompiladores são construídos localmente. A execução pelo cache
-dispensa essas ferramentas de build. Instalação limpa completa, jogos,
-janela/áudio e desempenho conservam aceite próprio. [Primeiro build e refresh](evidence/macos-fresh-install.json) · [Inputs GS](evidence/macos-gs-build-dependencies.json).
+dispensa essas ferramentas de build. O ZIP de origem limpa `28e176fc` completa
+o primeiro build dos dois GoWs na mesma extração, sem AOT anterior por jogo,
+e boots de 2.400 frames em 1×/2×. Construir GoW I preserva os dados de GoW II,
+que reabre pelo cache; arquivos de trabalho CMake têm deltas explícitos.
+Instalação em outro Mac, save/load ampliado, janela/áudio e desempenho
+conservam aceite próprio. [Build, cache e limites](evidence/macos-fresh-install.json) · [Inputs GS](evidence/macos-gs-build-dependencies.json).
 
 ## Qualificação atual
 

@@ -416,13 +416,16 @@ stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
 
-- [x] Prepare the first build through the Mac package: CMake/Ninja and portable
-  libraries before linking; public bootstrap in a fresh extraction without
-  previous AOT/card. GoW II completes 12,000-frame discovery, build, registration,
-  refresh and cached 1×/2× boots with checkout/Homebrew/network denied during build.
-  Missing/corrupt libraries refuse rebuild without damaging the previous profile;
-  cards/AOT and legacy receipt retained. Host has Apple/Git/Python prerequisites;
-  another machine, AV/FPS and Apple trust remain open.
+- [x] Prepare the first build through the Mac package: clean-source ZIP, public
+  bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
+  completes 12,000-frame discovery, registration and cached 1×/2× boots with
+  checkout/Homebrew/network denied during build; GoW II reopens after building
+  GoW I. All 2,879 checked entries stay intact across boots. Existing GoW II
+  data and 410 shared binaries are retained; CMake deltas remain explicit.
+  No consumer `card.ps2` materialized; original external cards stay intact.
+  Earlier refresh and
+  library-refusal controls retain their own provenance. Another machine,
+  AV/FPS and Apple trust remain open.
   [Scope](../evidence/macos-fresh-install.json).
 
 - [x] Close packaged GS/Metal development inputs: 82 pinned headers, eight
