@@ -49,8 +49,9 @@ original dos jogos. [Créditos e origem do código](docs/credits.md) ·
 
 ## Estado
 
-GoW I executa menu, cinematic e gameplay inicial no navio. GoW II chegou à
-entrada de Eastern Ramparts, com saves reais no banho e no Palácio.
+GoW I executa menu, cinematic e gameplay inicial no navio. GoW II atravessa
+as vigas de Eastern Ramparts e grava no altar, além dos saves no banho e no
+Palácio. O novo save carrega pelo menu no nativo e no núcleo original PCSX2.
 M4 está concluído como integração funcional inicial. A homologação completa
 é registrada por jogo; campanha, timing, controle físico e cobertura longa
 de áudio/renderização continuam abertos. [Matriz de compatibilidade](docs/compatibility.md).

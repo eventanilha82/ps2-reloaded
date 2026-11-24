@@ -47,8 +47,10 @@ Improvements target shared mechanisms while preserving original game logic.
 
 ## Status
 
-GoW I runs its menu, cinematic and initial ship gameplay. GoW II reached the
-Eastern Ramparts entrance, with real Bathhouse/Palace saves. M4 is complete
+GoW I runs its menu, cinematic and initial ship gameplay. GoW II crosses the
+Eastern Ramparts beams and saves at the altar, alongside the Bathhouse/Palace
+saves. The new save loads through menus in native AOT and the original PCSX2
+core. M4 is complete
 for initial functional integration. Full acceptance remains per game;
 campaigns, timing, physical input and extended audio/rendering coverage
 remain open. [Compatibility matrix](docs/en/compatibility.md).

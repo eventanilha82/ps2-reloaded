@@ -17,11 +17,11 @@ identificam a entrada; não certificam compatibilidade completa.
 | Executável ARM64 | Conferido | Conferido |
 | Boot nativo | Executado | Executado |
 | Menu | New/Load funcionais | New/Load funcionais |
-| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | Dois encontros do Colosso; GS/Metal atual revalidado pelo menu até combate no piso superior de Eastern Ramparts |
+| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | Dois encontros do Colosso; GS/Metal atual alcança o altar após as vigas de Eastern Ramparts e retoma pelo save do jogo |
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais; tutorial comparado em 1×; cenas/efeitos completos abertos |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
-| Saves | Shipwrecked Vessel: formatação/save/sobrescrita nativos no slot 1; troca bidirecional com PCSX2 2.8.2, que gravou o slot 2; ambos carregados nativamente pelo menu; cards normais preservados | GS/Metal: três slots entre Bathhouse/Palace; referência cria o terceiro, nativo sobrescreve e ambos leem o card final por menus em boots novos. Cards canônicos preservados. [Escopo](evidence/gow2-save-slot-interop.json) |
+| Saves | Shipwrecked Vessel: formatação/save/sobrescrita nativos no slot 1; troca bidirecional com PCSX2 2.8.2, que gravou o slot 2; ambos carregados nativamente pelo menu; cards normais preservados | GS/Metal: troca de gravações entre nativo/referência em Bathhouse/Palace. Eastern Ramparts acrescenta um slot vazio gravado no nativo e carregado por ambos em boots novos; slots antigos também carregam no nativo. Cards canônicos preservados. [Troca](evidence/gow2-save-slot-interop.json) · [Novo ponto](evidence/gow2-eastern-ramparts-save.json) |
 | Timing | Comparação independente pendente | Comparação independente pendente |
 | Campanha completa | Pendente | Pendente |
 
@@ -116,8 +116,16 @@ Eastern Ramparts em 2×. Salvar o snapshot 25.740 e retomá-lo preserva todos os
 45.489.502 bytes do estado final no frame 31.620, ciclos e seis capturas. Um
 controle sem o comando de subida altera estado/PCM e as duas capturas posteriores.
 O checkpoint histórico mantém sua diferença no flag SU, sem normalização.
-Nenhum novo save point; timing independente, campanhas e AV/FPS continuam abertos.
+Esse crivo de snapshots não homologa timing independente, campanhas ou AV/FPS.
 [Retomada e limites](evidence/gow2-ramparts-traversal.json).
+
+A continuação por checkpoints atravessa as vigas e grava o slot 3 vazio no
+altar de Eastern Ramparts. Boots novos do executável AOT e do núcleo original
+carregam o mesmo card pelo menu e voltam ao altar; Bathhouse/Palace também
+continuam carregando no nativo. A rota completa Palace→altar ainda não foi
+reproduzida sem snapshots intermediários. Estado/timing independentes,
+campanhas e AV/FPS mantêm aceite próprio.
+[Save e carregamento](evidence/gow2-eastern-ramparts-save.json).
 
 C77 preserva os replays curtos 2× dos dois jogos e confere save de snapshot
 exatamente na parada, com retomada integral igual à execução contínua. É

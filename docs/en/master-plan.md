@@ -7,7 +7,7 @@
 | M0 — Research/architecture | Complete for initial phase | Base/SDK selection, provenance and minimal contracts |
 | M1 — Native runtime | Complete on macOS ARM64 | Existing native tools/runner integrated |
 | M2 — Rust launcher | Complete for CLI scope | Inspect/build/run/verify, manifests, supervision, integrity, incremental VU and refresh |
-| M3 — GoW II | Functional integration delivered; partial acceptance | Gameplay/two save points; complete progression open |
+| M3 — GoW II | Functional integration delivered; partial acceptance | Gameplay/three save points; complete progression open |
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | EE/FPU oracles with external data and GS/input/save components; game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
@@ -203,9 +203,11 @@ open while independent work may continue.
 - [x] Real save/load in both games. GoW I qualifies three slots at
   Shipwrecked Vessel. GoW II qualifies three across Bathhouse/Palace: reference
   creates the third, native overwrites it and both read the final card through
-  fresh menu boots. Canonical cards preserved; whole filesystems, interrupted
-  writes, state/timing and campaigns retain their own acceptance.
-  [GoW I](../evidence/gow1-save-slot-interop.json) · [GoW II](../evidence/gow2-save-slot-interop.json).
+  fresh menu boots. Eastern Ramparts adds a third point: a native write to
+  an empty slot and readback of that same card in fresh boots of both runtimes;
+  old slots also load natively. Canonical cards preserved; whole filesystems,
+  interrupted writes, state/timing and campaigns retain their own acceptance.
+  [GoW I](../evidence/gow1-save-slot-interop.json) · [GoW II exchange](../evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](../evidence/gow2-eastern-ramparts-save.json).
 - [x] GoW I nine-hour difference isolated to OSD configuration with the same
   untouched card and unchanged production default. [Calendar](../evidence/osd-calendar.json).
 - [x] DICR/DICR2: 792 writes and 5,148 completion/ack/enable sequences

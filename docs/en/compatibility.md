@@ -17,11 +17,11 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New/Load work | New/Load work |
-| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters; current GS/Metal revalidated through the menu to Eastern Ramparts upper-floor combat |
+| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters; current GS/Metal reaches the altar after the Eastern Ramparts beams and resumes through its in-game save |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
-| Saves | Shipwrecked Vessel: native slot 1 format/save/overwrite; bidirectional exchange with PCSX2 2.8.2, which wrote slot 2; both loaded natively from menus; normal cards preserved | GS/Metal: three slots across Bathhouse/Palace; reference creates the third, native overwrites it and both read the final card through fresh menu boots. Canonical cards preserved. [Scope](../evidence/gow2-save-slot-interop.json) |
+| Saves | Shipwrecked Vessel: native slot 1 format/save/overwrite; bidirectional exchange with PCSX2 2.8.2, which wrote slot 2; both loaded natively from menus; normal cards preserved | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [New point](../evidence/gow2-eastern-ramparts-save.json) |
 | Timing | Independent comparison pending | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 
@@ -115,8 +115,16 @@ upper-floor combat at 2×. Saving snapshot 25,740 and resuming retains every
 one of the 45,489,502 final-state bytes at frame 31,620, cycles and six captures.
 Removing the pull-up input changes state/PCM and both later captures. The
 historical checkpoint retains its SU flag difference without normalization.
-No new save point; independent timing, campaigns and AV/FPS remain open.
+This snapshot gate does not qualify independent timing, campaigns or AV/FPS.
 [Resume and limits](../evidence/gow2-ramparts-traversal.json).
+
+Checkpoint continuation crosses the beams and writes empty slot 3 at the
+Eastern Ramparts altar. Fresh AOT and original-core boots load the same card
+through the menu and return to the altar; Bathhouse/Palace also still load
+natively. The complete Palace→altar route has not been replayed without
+intermediate snapshots. Independent state/timing, campaigns and AV/FPS
+retain their own acceptance.
+[Save and loading](../evidence/gow2-eastern-ramparts-save.json).
 
 C77 preserves both games' short 2× replays and checks snapshots saved exactly
 at halt, with whole-state continuation equal to uninterrupted execution.
