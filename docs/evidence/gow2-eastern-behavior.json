@@ -1,7 +1,7 @@
 {
   "format": 1,
   "date": "2026-11-24",
-  "scope": "Finite independent ladder/chain progression and sampled ordinary-input EE RAM visibility after the genuine Eastern Ramparts save. Open combat difference retained; no source/runtime/game changes.",
+  "scope": "Finite independent Eastern Ramparts progression through the guard room and gate to the Colossus bridge, sampled EE input visibility and actual18-byte input-copy observations. VU-only extension retains old functions and paired normal-run behavior. Guest instructions and product runtime unchanged; no guest memory patches; private diagnostic object documented. Independent state/physics/timing and campaigns remain open.",
   "source_head_before_documentation": "f16e1e578923c47d9398769801c7fdeb5355d34b",
   "game": {
     "edition": "SCUS_974.81",
@@ -908,17 +908,556 @@
     "M5_complete": false,
     "M6_complete": false,
     "M7_complete": false,
-    "daily_profile_promoted": false
+    "daily_profile_promoted": false,
+    "input_copy_at_guest_PC": "PASS_SCOPED",
+    "VU_AOT_bridge_extension": "PASS_SCOPED",
+    "independent_state_timing": "OPEN"
   },
   "limits": [
     "Ordinary pad assignment and EE-visible copies do not establish the first game instruction consuming input.",
     "Separate loads have distinct full states, clocks and animation/RNG histories; landmark matches do not qualify physics/timing.",
     "The5/4Hits difference is retained without a causal claim or an equality pass.",
     "SW1x reference and Metal2x images are observations, not pixel-equivalence or performance benchmarks.",
-    "Campaigns, broader progression/EE/VIF/DSP/GS coverage, physical input/AV/window/FPS and multi-host distribution remain open."
+    "Campaigns, broader progression/EE/VIF/DSP/GS coverage, physical input/AV/window/FPS and multi-host distribution remain open.",
+    "Post-copy observations qualify sampled analog packets at this guest interface, not the first gameplay/AI instruction or combat button/pressure timing.",
+    "The first controller value differs after restore; the original neutral127 observation is retained rather than rewritten.",
+    "Separate initial game/LCG states and the final1849/1848orb difference remain explicit; their causal relation to5/4Hits is not established.",
+    "VU59to0 is a same-runtime matched-input comparison from one initial snapshot; it does not replace a fresh boot, campaign, independent PS2 accuracy or physicalAV/FPS gate."
   ],
   "private_verification": {
     "private_file": ".work/m5-gow2-eastern/2026-11-24/C128-finite-observation-01.json",
     "sha256": "271d4e7e94775c81da0b1052e70f05f49a1a53c1944edbabd548a214fc30c0ed"
-  }
+  },
+  "input_copy_at_guest_PC": {
+    "protocol": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/input-copy-protocol-01.json",
+      "sha256": "39b02c5e991dc1cd0daa9ea3b2451cd0fea6ec94b91b842878bab9b1c377b49d"
+    },
+    "observer": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/native-probe-build-02/result.json",
+      "sha256": "7383a85d746715f474423afdc1fd6950d1f4522785ab4f55f477e8e61cfd6e12"
+    },
+    "reference_preflight_correction": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/reference-worker-preflight-fix.json",
+      "sha256": "0ee769ce1c7707c901608c1461c2caf5d84063dcd318f78ded734cd11878d1b1"
+    },
+    "reference_interval_correction": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/reference-capture-interval-fix.json",
+      "sha256": "dcae9d1d56bf3d67076b0bd80f4c5d0928f7f224fae6641baeb1e02216616f18"
+    },
+    "private_finite_observation": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-input-state-progression-observation-01.json",
+      "sha256": "9272eb414ff6c947de501309e683ca99145922e636253d5629efa32b734cba9d"
+    },
+    "site_PC": "0x002b7b68",
+    "site_role": "Return from the existing input-packet copy to the game caller, before the next guest instruction. Source is selected buffer+0x1c, destination is savedr18, count is byte[buffer+2].",
+    "selection": "Guest code selects between the two areas0x80apart using their signed32-bit counters at+0x7c; no library/structure symbol or IOP writer identity inferred.",
+    "observer_change": "One native observational call at the existing basic-block label. Removing only that call and its helper/header prefix reproduces the original generated unit byte for byte. Original MIPS instructions and normal product code are unchanged.",
+    "native_probe_normal_controls": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/game-capture-batch-01/normal-probe-comparison.json",
+      "sha256": "8b36abb44bf2d2497fa97a97d629a077ffccf04d61fa1654a7743c85a2fed039"
+    },
+    "native_complete_observations": 38,
+    "original_full_32MiB_PC_captures": 9,
+    "packet_bytes": 18,
+    "source_equals_destination_in_all47_observations": true,
+    "B_seen_at_original_occurrences": [
+      2,
+      3,
+      7
+    ],
+    "B_original_occurrences_not_sampled": [
+      4,
+      5,
+      6
+    ],
+    "neutral128_seen_at_original_occurrences": [
+      8,
+      9
+    ],
+    "A_control_original_occurrences_sampled": [
+      1,
+      2,
+      3
+    ],
+    "native_B_occurrences": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "native_neutral128_starts_at_occurrence": 8,
+    "first_native_axes": [
+      17,
+      93,
+      161,
+      235
+    ],
+    "first_original_axes": [
+      127,
+      127,
+      127,
+      127
+    ],
+    "first_observation_difference_retained": true,
+    "bootstrap_mechanism": "Native SIO2 state serializes the pad values. Original PadDualshock2 analog values default to127 and Freeze does not serialize them; recording playback overrides controller values at a later poll. play() is not claimed to assign127 explicitly.",
+    "actual_action_or_AI_consumption_instruction_proven": false,
+    "combat_buttons_or_pressure_timing_qualified": false,
+    "raw_clocks_or_bytes_normalized": false,
+    "original_cases": [
+      {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-ref05-switch-b-onset/captures-summary.json",
+        "sha256": "82842814ee940a8a8b54700d6a6d4615b34162d907a880a8a81c8bd8ce427ed2"
+      },
+      {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-ref06-keep-a-onset/captures-summary.json",
+        "sha256": "19afd518d725bb5695d4bb0e133ecfe28247705fd7b16e12bd907592837f1ee7"
+      },
+      {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-ref07-switch-b-release/captures-summary.json",
+        "sha256": "ef97f5fbaf615ba1bd990c9442e9fd65ff44d0d570798f25b98e361ca6fa80aa"
+      }
+    ]
+  },
+  "initial_state_audit": {
+    "LCG_site_PC": "0x002c8448",
+    "LCG_state_address": "0x002dbf40",
+    "code_link": "The same ELF/AOT routine follows the same pointer and updates this u32 through the standard LCG recurrence; 97direct JAL sites correspond between ELF and AOT.",
+    "state_values_differ_in_all3_pairs": true,
+    "phases": [
+      "upper platform before descent",
+      "lower room before first combat",
+      "first combat"
+    ],
+    "ELF_text_identical_between_each_pair_and_original": true,
+    "whole_RAM_different_before_combat": true,
+    "LCG_difference_causes_Hits_or_orb_difference": false,
+    "other_writers_or_reseeds_excluded": false,
+    "private_observation": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-input-state-progression-observation-01.json",
+      "sha256": "9272eb414ff6c947de501309e683ca99145922e636253d5629efa32b734cba9d"
+    }
+  },
+  "guard_room_and_gate": {
+    "fixed_extended_attacks": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/combat-extension-protocol-01.json",
+      "sha256": "d20e97680c1233c7cd504dd1c43a846e72d4179c345f382f5c8e27741ee6d0d4"
+    },
+    "fixed_neutral_followup": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/combat-settle-protocol-01.json",
+      "sha256": "ea8cbd0f88228c75dd17c2accf37755242d6f223efe5f022d49b9d012e39aef8"
+    },
+    "positive_orbs_before_neutral": {
+      "native": 1835,
+      "original": 1848
+    },
+    "positive_orbs_after_neutral": {
+      "native": 1849,
+      "original": 1848
+    },
+    "negative_without_attacks": {
+      "both_orbs": 1809,
+      "guards_still_active_visually": true
+    },
+    "native_gate_replay": {
+      "case": "C129-native09-gate-replay",
+      "result": {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native09-gate-replay/result.json",
+        "sha256": "e1aa5c28923bdb9faa1f9a1ec277fe93ee8e10b73bf102272f6c7ba2074f90ce"
+      },
+      "command": {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native09-gate-replay/command.json",
+        "sha256": "1f68f7f1485806a0bcf45dd2d855548a2e8e5d04575e89a3ee55e1088416e1fa"
+      },
+      "stop": [
+        [
+          "5070",
+          "24944993642",
+          "frame limit reached"
+        ]
+      ],
+      "card_unchanged": true,
+      "process_reaped": true,
+      "group_absent": true,
+      "images": {
+        "frame_05069.ppm": {
+          "SHA256": "777dc6baf327744088e492c73873347c7e63c6990feccd54f4e3f18bf802e2e9",
+          "bytes": 2752528
+        }
+      },
+      "state": {
+        "raw_bytes": 45202919,
+        "raw_SHA256": "4e945d3b36f04873cd3fa65d7ef8eb6a80515abba6523494d84f4eccfc3d5a6a",
+        "gzip_bytes": 21569270,
+        "gzip_SHA256": "8de90aeaf6abaa64e0f45d5dd1ec04ceb87cf890b24c4a4a371c6ea4c8922f81"
+      },
+      "audio": {
+        "WAV_bytes": 2649104,
+        "WAV_SHA256": "a4b6ebfe5148bdff665c3b49566e23820c4345ccd9e4db381e0951b49b9b6a3d",
+        "PCM_SHA256": "37f64310a19f72c69526e63677b8ca299323a572dcf281132d8e50b3b52536f7",
+        "header_hex": "52494646086c280057415645666d7420100000000100020080bb000000ee02000400100064617461e46b2800"
+      },
+      "VU_interpreted_calls": [
+        "59"
+      ],
+      "new_recordings": {
+        "A2967E6B07AC2FE4_05C0.bin": {
+          "SHA256": "9a20489d6b1cde9c1c289b953ac251aee33b4de8e6334d941c49db998877d657",
+          "bytes": 16384
+        }
+      }
+    },
+    "original_gate_approach": {
+      "case": "C129-ref11-gate-approach",
+      "result": {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-ref11-gate-approach/result.json",
+        "sha256": "b1c0c6683e226ca904a73de97799c3c64d8d1f0f936a8e14e6d57b43c627d12b"
+      },
+      "command": {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-ref11-gate-approach/command.json",
+        "sha256": "06b6f2bfa1e9490535e00af1e6c13ef0114c5a92086e0b93e6e125f25eb48cdc"
+      },
+      "stop": [
+        [
+          "6298",
+          "30986566551",
+          "frame limit reached"
+        ]
+      ],
+      "card_unchanged": true,
+      "process_reaped": true,
+      "group_absent": true,
+      "images": {
+        "God of War II_frame06297.png": {
+          "SHA256": "cfa3ed0b73df5fdb3ed635b941b1f34144b7fd480fe191f97aa6e4943369e50c",
+          "bytes": 398225
+        }
+      },
+      "checkpoint_sha256": "c581abc208936b7dd5187f740ff3194a7d372fdb66a925a8d2cac12cb1b6e33c"
+    },
+    "original_gate_passage": {
+      "case": "C129-ref12-gate-open",
+      "result": {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-ref12-gate-open/result.json",
+        "sha256": "7f223b1b367ffb6fc3925fb05b33436cec17d2f8e95556c0f235b1f5b6469065"
+      },
+      "command": {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-ref12-gate-open/command.json",
+        "sha256": "3ed91b538dedde4bc2eca8bfc1a1d51bc4342c42f1ec3b8be2d0b711df7609bb"
+      },
+      "stop": [
+        [
+          "6810",
+          "33505667991",
+          "frame limit reached"
+        ]
+      ],
+      "card_unchanged": true,
+      "process_reaped": true,
+      "group_absent": true,
+      "images": {
+        "God of War II_frame06809.png": {
+          "SHA256": "b4f79d1f6f6ab2b29ef40b0fed498e9cabfa1c3e0fbcc82665542253e182564b",
+          "bytes": 409523
+        }
+      },
+      "checkpoint_sha256": "9469652768009fd46477af2a8c76501d95e6cca7d4185c497c76e570bbfae163"
+    },
+    "gate_timing": {
+      "R1_fields": 30,
+      "Circle_pulses": 40,
+      "Circle_hold_release_fields": [
+        6,
+        6
+      ]
+    },
+    "both_observed_after_gate_on_Colossus_bridge": true,
+    "new_in_game_save_created_in_this_extension": false,
+    "same_initial_world_state_or_independent_timing_accepted": false
+  },
+  "VU_AOT_bridge_extension": {
+    "build": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-VU-prepare-01/result.json",
+      "sha256": "e9f755f362acd07c1f07c069a3654459b6d9f1f65600bee030258a3ea6c13899"
+    },
+    "selected_receipt": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-VU-prepare-01/state/games/gow2/build-gs.json",
+      "sha256": "7610a95a0b0dec18ceea38dd39ec0d043752798c62e773bc7514cc107044906f"
+    },
+    "selected_origin": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-VU-prepare-01/state/native-gs/artifacts/ecc784f7539c061730f193fc0d1c52a2dd378049f21da26a6c55db6e94c002e5/origin.json",
+      "sha256": "ecc784f7539c061730f193fc0d1c52a2dd378049f21da26a6c55db6e94c002e5"
+    },
+    "runner_sha256": "c875ca87ebaf83d793b8a9a52c42b2fe57b757509b2b8bf304a791f5cfd0cb1b",
+    "source_runner_sha256": "6fa360e54ed10260e9d107a82021a560f982ff6245346d9cdc71859230c3e6ec",
+    "public_operation": "compile-vu gow2 RECORDINGS --native-gs --source-archive PINNED_ARCHIVE, in an isolated APFS-cloned profile",
+    "old_recordings": 627,
+    "new_recordings": 628,
+    "old_registered_functions": 704,
+    "new_registered_functions": 705,
+    "all704_prior_whole_functions_and_table_entries_preserved": true,
+    "all627_prior_recordings_preserved": true,
+    "all121_nonVU_files_and13_headers_preserved": true,
+    "new_function": "vu1_A2967E6B07AC2FE4",
+    "new_function_body_sha256": "1bf5648b62ad40896278ea1b466c1740c2988293bce7045f0ed1552aadddcc32",
+    "new_16KiB_recording_sha256": "9a20489d6b1cde9c1c289b953ac251aee33b4de8e6334d941c49db998877d657",
+    "old_VU_files_reorganized": 18,
+    "preservation_method": "Compare every whole named function and a bijective registration table independently of file grouping, plus every recording/nonVU/header hash. File-level VU reorganization alone is not a semantic difference.",
+    "snapshot_format": 27,
+    "GS_format": 5,
+    "initial_discovery_generator_tools_and_Metal_resources_preserved": true,
+    "original_source_profile_and_cards_preserved": true,
+    "protected_inputs": 867,
+    "long_replay_protocol": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/VU-long-replay-protocol-01.json",
+      "sha256": "be84cc923e581c56b257920c80a1a1f4227b92944c4a3a61edb83d4d43aad8c1"
+    },
+    "long_replay_result": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/VU-long-replays-01/result.json",
+      "sha256": "0c80250e2f54c3d40bb934a1bf3672fe35d6aca603416729fdf9c18b24a2b17c"
+    },
+    "source_saved_frame": 2100,
+    "end_saved_frame": 5069,
+    "halt_frame": 5070,
+    "no_intermediate_runtime_restores_after_initial_snapshot": true,
+    "fresh_boot_in_these4_comparison_runs": false,
+    "positive": {
+      "old": {
+        "case": "C129-native10-old-positive",
+        "result": {
+          "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native10-old-positive/result.json",
+          "sha256": "e50396b68ee6b2afd500d096c51992dc922e734f2ef4f195e7a2a6a73390a5c6"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native10-old-positive/command.json",
+          "sha256": "88139e1b9256d75097a457b12740089f918d4693fce3014913d029f17c9439d1"
+        },
+        "stop": [
+          [
+            "5070",
+            "24944993642",
+            "frame limit reached"
+          ]
+        ],
+        "card_unchanged": true,
+        "process_reaped": true,
+        "group_absent": true,
+        "images": {
+          "frame_05069.ppm": {
+            "SHA256": "777dc6baf327744088e492c73873347c7e63c6990feccd54f4e3f18bf802e2e9",
+            "bytes": 2752528
+          }
+        },
+        "state": {
+          "raw_bytes": 45202919,
+          "raw_SHA256": "4e945d3b36f04873cd3fa65d7ef8eb6a80515abba6523494d84f4eccfc3d5a6a",
+          "gzip_bytes": 21569270,
+          "gzip_SHA256": "8de90aeaf6abaa64e0f45d5dd1ec04ceb87cf890b24c4a4a371c6ea4c8922f81"
+        },
+        "audio": {
+          "WAV_bytes": 9513616,
+          "WAV_SHA256": "d55481f45d7bdc605fe11f58ca7efd48b02bba43638ec89c3012834111fa3b2c",
+          "PCM_SHA256": "10619c568d9352792d7ab5afa20a707a309ca430337124f71ac51cebab09dc09",
+          "header_hex": "52494646882a910057415645666d7420100000000100020080bb000000ee02000400100064617461642a9100"
+        },
+        "VU_interpreted_calls": [
+          "59"
+        ],
+        "new_recordings": {
+          "A2967E6B07AC2FE4_05C0.bin": {
+            "SHA256": "9a20489d6b1cde9c1c289b953ac251aee33b4de8e6334d941c49db998877d657",
+            "bytes": 16384
+          }
+        }
+      },
+      "new": {
+        "case": "C129-native11-new-positive",
+        "result": {
+          "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native11-new-positive/result.json",
+          "sha256": "bbb369b2e6aeb076c9b10d6043c705233217b5a3be063c478f20b1f1fdeabe76"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native11-new-positive/command.json",
+          "sha256": "a75def83dc73f413b3c81e4e54097de849a78f0d6a40609f3615282f8dd9f7d4"
+        },
+        "stop": [
+          [
+            "5070",
+            "24944993642",
+            "frame limit reached"
+          ]
+        ],
+        "card_unchanged": true,
+        "process_reaped": true,
+        "group_absent": true,
+        "images": {
+          "frame_05069.ppm": {
+            "SHA256": "777dc6baf327744088e492c73873347c7e63c6990feccd54f4e3f18bf802e2e9",
+            "bytes": 2752528
+          }
+        },
+        "state": {
+          "raw_bytes": 45202919,
+          "raw_SHA256": "4e945d3b36f04873cd3fa65d7ef8eb6a80515abba6523494d84f4eccfc3d5a6a",
+          "gzip_bytes": 21569270,
+          "gzip_SHA256": "8de90aeaf6abaa64e0f45d5dd1ec04ceb87cf890b24c4a4a371c6ea4c8922f81"
+        },
+        "audio": {
+          "WAV_bytes": 9513616,
+          "WAV_SHA256": "d55481f45d7bdc605fe11f58ca7efd48b02bba43638ec89c3012834111fa3b2c",
+          "PCM_SHA256": "10619c568d9352792d7ab5afa20a707a309ca430337124f71ac51cebab09dc09",
+          "header_hex": "52494646882a910057415645666d7420100000000100020080bb000000ee02000400100064617461642a9100"
+        },
+        "VU_interpreted_calls": [
+          "0"
+        ],
+        "new_recordings": {}
+      }
+    },
+    "negative": {
+      "omitted_only": "4559:r1:30",
+      "old": {
+        "case": "C129-native12-old-negative",
+        "result": {
+          "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native12-old-negative/result.json",
+          "sha256": "9a7c77c87070e3c04e08a4db2cc42416cef0abd7b285db67d74f84dbb9c51141"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native12-old-negative/command.json",
+          "sha256": "450312afd98e7bf0cb886666b1d9cb0b7e31d3e76681c1c72c494634727c9aad"
+        },
+        "stop": [
+          [
+            "5070",
+            "24944993642",
+            "frame limit reached"
+          ]
+        ],
+        "card_unchanged": true,
+        "process_reaped": true,
+        "group_absent": true,
+        "images": {
+          "frame_05069.ppm": {
+            "SHA256": "5f9920ca0d4beb5a8436a1077a4b3070be6304821ade7b6d0d17013d5f18b760",
+            "bytes": 2752528
+          }
+        },
+        "state": {
+          "raw_bytes": 45809423,
+          "raw_SHA256": "dc9739e41e8d391ea4b99e6def11d6a7f677b6c9d4b1cc84ac8971a3b0731121",
+          "gzip_bytes": 22209185,
+          "gzip_SHA256": "1e895ff4c77cd3e19abcdec2e564f1740f3a6dd2d19bddbbe2604792ddeb0f5c"
+        },
+        "audio": {
+          "WAV_bytes": 9513616,
+          "WAV_SHA256": "0a548e78d5f5ece793e7864cd06346f0160652e9db73500eb9d6f46858e5a2bc",
+          "PCM_SHA256": "1582eb43d080d2f64cb4ab9dece74329421cae3b0b0cb0c242310063754b74fb",
+          "header_hex": "52494646882a910057415645666d7420100000000100020080bb000000ee02000400100064617461642a9100"
+        },
+        "VU_interpreted_calls": [
+          "0"
+        ],
+        "new_recordings": {}
+      },
+      "new": {
+        "case": "C129-native13-new-negative",
+        "result": {
+          "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native13-new-negative/result.json",
+          "sha256": "ac1a3109fb2c878252db6c546c1fe52f969efeeb3086638cc8927f853af39e4e"
+        },
+        "command": {
+          "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-native13-new-negative/command.json",
+          "sha256": "899e7603aa31727ee2dc01ada70240bd0f3db7b1c15da26776b019459ebb7eb7"
+        },
+        "stop": [
+          [
+            "5070",
+            "24944993642",
+            "frame limit reached"
+          ]
+        ],
+        "card_unchanged": true,
+        "process_reaped": true,
+        "group_absent": true,
+        "images": {
+          "frame_05069.ppm": {
+            "SHA256": "5f9920ca0d4beb5a8436a1077a4b3070be6304821ade7b6d0d17013d5f18b760",
+            "bytes": 2752528
+          }
+        },
+        "state": {
+          "raw_bytes": 45809423,
+          "raw_SHA256": "dc9739e41e8d391ea4b99e6def11d6a7f677b6c9d4b1cc84ac8971a3b0731121",
+          "gzip_bytes": 22209185,
+          "gzip_SHA256": "1e895ff4c77cd3e19abcdec2e564f1740f3a6dd2d19bddbbe2604792ddeb0f5c"
+        },
+        "audio": {
+          "WAV_bytes": 9513616,
+          "WAV_SHA256": "0a548e78d5f5ece793e7864cd06346f0160652e9db73500eb9d6f46858e5a2bc",
+          "PCM_SHA256": "1582eb43d080d2f64cb4ab9dece74329421cae3b0b0cb0c242310063754b74fb",
+          "header_hex": "52494646882a910057415645666d7420100000000100020080bb000000ee02000400100064617461642a9100"
+        },
+        "VU_interpreted_calls": [
+          "0"
+        ],
+        "new_recordings": {}
+      }
+    },
+    "both_pairs_match_entire_snapshot_PCM_WAV_cycles_PPM_and_card": true,
+    "positive_interpreted_VU_calls": {
+      "before": 59,
+      "after": 0
+    },
+    "negative_interpreted_VU_calls": {
+      "before": 0,
+      "after": 0
+    },
+    "new_runtime_recordings_in_candidate_runs": 0,
+    "negative_changes_complete_state_PCM_PPM_and_retains_closed_gate": true,
+    "prior_multi_checkpoint_final_state_stop_and_PPM_equal": true,
+    "prior_multi_checkpoint_audio": {
+      "literal_files_equal": false,
+      "equal_recording_interval": false,
+      "reason": "The long file starts at snapshot2100; prior gate-only audio starts at4243. Both original complete files remain unchanged. No trimming/normalization or checkpoint-audio equality is claimed.",
+      "long_WAV_bytes": 9513616,
+      "prior_gate_WAV_bytes": 2649104
+    },
+    "physical_AV_FPS_campaign_or_independent_PS2_accuracy_accepted": false,
+    "daily_profile_promoted": false,
+    "post_run_visual_observation": {
+      "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-final-visual-observation.json",
+      "sha256": "db586bc7ba9fbcd6bafefdf0c628dc61cc9b990933405a4300f9923e66f318a2"
+    }
+  },
+  "retained_excluded_attempts_C129": [
+    {
+      "case": "native-probe-build-01",
+      "phase": "compile",
+      "reason": "Missing explicit headers; no game launch",
+      "failure": {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/native-probe-build-01/failure.json",
+        "sha256": "56e22fcfc1ad9e08138ccd174f673651444c874977b3ebd036d9a5c5d42d0455"
+      }
+    },
+    {
+      "case": "C129-ref01-switch-b-onset",
+      "phase": "observer-worker preflight",
+      "reason": "Prepared metadata lacked expected core key; before executable launch",
+      "failure": {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/game-capture-batch-01/failure.json",
+        "sha256": "5f6f43b22bcf903b7f0f870980bac02f9c8b7a5f0d2244dbf94c041349cfbaf1"
+      }
+    },
+    {
+      "case": "C129-ref04-switch-b-onset",
+      "phase": "executable startup before VM",
+      "reason": "Capture interval exceeded qualified frontend limit; no VM/input trial",
+      "result": {
+        "private_file": ".work/m5-gow2-input-phase/2026-11-24/C129-ref04-switch-b-onset/result.json",
+        "sha256": "a820c372b219c9dc86fe9481dfef719af8c6b22858cb9d0e0182442bb093e572"
+      }
+    }
+  ]
 }

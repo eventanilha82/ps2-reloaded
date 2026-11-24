@@ -332,5 +332,20 @@
     "review_metadata_added_after_review": true,
     "private_record": ".work/m5-gow2-gates/2026-11-22/C119-independent-review-01.json",
     "private_record_SHA256": "150d2dde2cda4d413c327dca8eadd39a4175d17b0708c6aafb31ebaacffa24d8"
+  },
+  "subsequent_Eastern_bridge_qualification": {
+    "date": "2026-11-24",
+    "scope": "The existing Palace baseline above is retained. The subsequent bridge candidate extends coverage without changing product runtime or guest logic.",
+    "evidence": "gow2-eastern-behavior.json",
+    "recordings": 628,
+    "registered_functions": 705,
+    "all704_prior_whole_functions_and627_recordings_preserved": true,
+    "candidate_runner_sha256": "c875ca87ebaf83d793b8a9a52c42b2fe57b757509b2b8bf304a791f5cfd0cb1b",
+    "positive_VU_interpreted_calls": {
+      "before": 59,
+      "after": 0
+    },
+    "whole_snapshot_PCM_WAV_cycles_PPM_and_card_preserved_for2_pairs": true,
+    "independent_physics_timing_campaign_or_physical_AV_FPS_acceptance": false
   }
 }

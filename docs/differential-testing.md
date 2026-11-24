@@ -88,14 +88,26 @@ visibilidade na RAM EE e o instante da captura. O mesmo save do jogo não
 alinha a memória inteira, o histórico de animação/IA ou os clocks de dois
 boots. Contadores absolutos, paradas e diferenças permanecem registrados.
 
-A calibração usa apenas controles normais: abre o menu e mantém quatro
-valores analógicos distintos, ausentes nos snapshots iniciais. Lê os 32 MiB
-inteiros da RAM EE em três fases e troca o padrão em um controle adicional.
-Na sequência medida em Eastern Ramparts, nativo e referência contêm zero,
-uma e duas cópias nas mesmas posições; o segundo padrão substitui ambas.
-As janelas completas de 128 bytes diferem nos offsets 124/125, preservados.
-Isso localiza cópias observáveis do input; identificar a estrutura e a
-instrução de consumo pelo jogo exige outra observação.
+A primeira calibração mantém quatro valores analógicos distintos e lê os
+32 MiB inteiros de RAM EE em três fases, com troca de padrão como controle.
+As cópias aparecem nas mesmas posições; as janelas completas de 128 bytes
+conservam as diferenças dos offsets 124/125. O código guest seleciona entre
+duas áreas separadas por `0x80`, comparando os contadores em `+0x7c`.
+
+Uma segunda medição observa o retorno da cópia do pacote ao chamador do
+jogo, em `0x002B7B68`. Um objeto diagnóstico nativo usa o hook existente;
+o núcleo original usa seus breakpoints. São 38 observações nativas e nove
+capturas originais de RAM inteira: origem e destino dos 18 bytes coincidem.
+A referência observa o novo padrão nas ocorrências 2, 3 e 7 e a soltura em
+8 e 9; 4–6 não foram amostradas. Isso não identifica a primeira decisão de
+movimento/IA nem qualifica botões/pressões de combate.
+
+A primeira leitura permanece diferente: o snapshot nativo restaura os eixos;
+o controle da referência começa em 127 antes do poll do replay. O formato
+original não serializa esses valores analógicos. O estado de um gerador
+numérico do próprio jogo também já diverge antes do combate. Essas
+observações não estabelecem a causa dos cinco/quatro golpes ou dos
+1.849/1.848 orbs posteriores à passagem pela grade.
 
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
@@ -103,11 +115,11 @@ enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações
 adicionais têm condições próprias: não se aplica deslocamento universal
 nem se renomeiam capturas para obter igualdade.
 
-A mesma receita relativa reproduz escada e descida pela corrente nos dois
-executáveis; os controles sem movimento permanecem no altar. O primeiro
-combate mantém uma diferença de cinco/quatro golpes, embora ambos mostrem
-1.809 orbs e inimigos restantes. A calibração não estabelece a causa nem
-homologa física, IA, animação ou timing. [Inputs, artefatos e limites](evidence/gow2-eastern-behavior.json).
+O observador nativo é comparado ao executável normal pelo estado inteiro,
+áudio, ciclos e pixels. A extensão VU usa o mesmo crivo, partindo de um
+snapshot inicial e removendo apenas R1 no controle negativo. Mantenha os
+intervalos de áudio explícitos: um arquivo da continuação inteira não é
+comparável ao arquivo de sua última etapa. [Inputs, artefatos e limites](evidence/gow2-eastern-behavior.json).
 
 ### Captura no mesmo ponto de instrução
 

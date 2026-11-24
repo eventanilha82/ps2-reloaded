@@ -17,7 +17,7 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New/Load work | New/Load work |
-| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters; current GS/Metal reaches the altar after the Eastern Ramparts beams and resumes through its in-game save |
+| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters; the GS/Metal candidate reaches the Colossus bridge after the Eastern Ramparts save |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
@@ -100,15 +100,15 @@ zero VU1 fallbacks while retaining entire state, PCM, cycles and sampled
 images. Campaigns, performance and adoption retain their own acceptance.
 [VU scope](../evidence/vu-aot-gow1.json).
 
-The GoW II candidate contains 627 VU recordings/704 AOT entries through the
-existing compiler, preserving all 700 prior whole functions. Its current 2×
-route crosses both Palace gates, the lift, Colossus eye, collapse and Zeus
-cinematic to Eastern Ramparts. Four intervals, an input control and a cold
-menu route to snapshot 25,740 (halt 25,741) retain whole state, PCM, cycles
-and 45 paired captures; interpreted VU1 calls fall from 299 to zero. This adds
-no save point or progress beyond the historical frontier. Campaigns,
-independent comparison and listening/FPS retain their own acceptance.
-[VU scope](../evidence/vu-aot-gow2.json).
+The GoW II candidate contains 628 VU recordings/705 AOT entries through the
+existing compiler. The extension preserves all 704 previous functions,
+121 non-VU files and 13 headers. A ladder-to-Colossus-bridge continuation,
+with one initial snapshot and no intermediate restores, reduces interpreted
+VU calls from 59 to zero at 2×. Positive and no-R1 control pairs retain whole
+state, PCM/WAV, cycles, image and card against the previous candidate.
+Original discovery and Metal resources remain bound by hash. Campaigns,
+independent comparison and window/AV/FPS retain their own acceptance.
+[Palace](../evidence/vu-aot-gow2.json) · [Bridge extension](../evidence/gow2-eastern-behavior.json).
 
 On the current EE revision, boot through the menu reaches Eastern Ramparts
 upper-floor combat at 2×. Saving snapshot 25,740 and resuming retains every
@@ -128,9 +128,11 @@ retain their own acceptance.
 
 After this load, the same relative recipe reproduces ladder and chain
 traversal in native and reference; without movement, both remain at the altar.
-Analog calibration checks EE RAM copies while retaining clocks and differing
-bytes. First combat shows five/four Hits and 1,809 orbs in both, with enemies
-remaining; its cause and behavior equivalence remain open.
+Combat followed by the R1/Circle interaction passes the gate to the bridge
+in both executables. The five/four-Hits difference and later 1,849/1,848 orbs
+remain recorded. Initial memory, including the state of a numeric generator
+identified in the ELF, already differs before combat; its causality is not
+established and timing is not qualified.
 [Method and limits](../evidence/gow2-eastern-behavior.json).
 
 C77 preserves both games' short 2× replays and checks snapshots saved exactly

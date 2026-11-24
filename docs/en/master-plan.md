@@ -216,9 +216,11 @@ open while independent work may continue.
   [C52](../evidence/iop-dma-irq.json).
 - [ ] Compare both games' EE/FPU/RAM states, physics, collisions, AI,
   animation, timing and AV sync with independent references.
-  Eastern Ramparts reproduces ladder/chain traversal and calibrates EE-visible
-  input; the five/four-Hits difference and PNG phase caveat are retained.
-  This does not close state or timing equivalence.
+  Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
+  Input copy is observed at the same PC with a distinct initial transient;
+  memory and LCG state already differ before combat. Five/four Hits,
+  1,849/1,848 orbs and PNG phase remain explicit, without state or timing
+  equivalence.
   [Scope](../evidence/gow2-eastern-behavior.json).
 - [ ] Extend arithmetic flags/numerical boundaries beyond the covered finite
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
@@ -322,6 +324,10 @@ and full campaigns explicit.
   captures, with an input control. [Resume](../evidence/gow2-ramparts-traversal.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
+  The Eastern Ramparts bridge adds one program through the existing compiler:
+  628 recordings/705 functions, preserving all previous 704. Two 2× pairs
+  retain state/PCM/cycles/image/card, with VU 59→0 in the positive and a
+  no-R1 control. [Scope](../evidence/gow2-eastern-behavior.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws/VRAM and whole GS state while the main queue waits. Interactive

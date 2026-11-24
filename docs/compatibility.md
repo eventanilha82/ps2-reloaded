@@ -17,7 +17,7 @@ identificam a entrada; não certificam compatibilidade completa.
 | Executável ARM64 | Conferido | Conferido |
 | Boot nativo | Executado | Executado |
 | Menu | New/Load funcionais | New/Load funcionais |
-| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | Dois encontros do Colosso; GS/Metal atual alcança o altar após as vigas de Eastern Ramparts e retoma pelo save do jogo |
+| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | Dois encontros do Colosso; o candidato GS/Metal alcança a ponte do Colosso após o save de Eastern Ramparts |
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais; tutorial comparado em 1×; cenas/efeitos completos abertos |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
@@ -101,15 +101,15 @@ fallbacks VU1 caem a zero, preservando estado inteiro, PCM, ciclos e imagens
 amostradas. Campanhas, desempenho e adoção mantêm aceite próprio.
 [Escopo VU](evidence/vu-aot-gow1.json).
 
-O candidato GoW II reúne 627 gravações VU/704 entradas AOT pelo compilador
-existente, preservando as 700 funções anteriores. A rota atual em 2× passa
-pelas duas grades do Palace, elevador, olho do Colosso, desabamento e
-cinematic de Zeus até Eastern Ramparts. Quatro intervalos, controle de input
-e rota fria pelo menu até o snapshot 25.740 (parada 25.741) conservam estado
-inteiro, PCM, ciclos e 45 capturas pareadas; chamadas VU1 interpretadas caem
-de 299 para zero. Não acrescenta save point nem supera a fronteira histórica.
-Campanhas, comparação independente e escuta/FPS mantêm aceite próprio.
-[Escopo VU](evidence/vu-aot-gow2.json).
+O candidato GoW II reúne 628 gravações VU/705 entradas AOT pelo compilador
+existente. A extensão preserva todas as 704 funções anteriores, os 121
+arquivos não VU e 13 headers. Uma continuação da escada à ponte do Colosso,
+com um snapshot inicial e sem retomadas intermediárias, reduz VU interpretada
+de 59 para zero em 2×. Positivo e controle sem R1 conservam estado inteiro,
+PCM/WAV, ciclos, imagem e card contra o candidato anterior. A descoberta
+original e os recursos Metal permanecem vinculados por hash. Campanhas,
+comparação independente e janela/AV/FPS mantêm aceite próprio.
+[Palace](evidence/vu-aot-gow2.json) · [Extensão até a ponte](evidence/gow2-eastern-behavior.json).
 
 Na revisão EE atual, o boot pelo menu chega ao combate do piso superior de
 Eastern Ramparts em 2×. Salvar o snapshot 25.740 e retomá-lo preserva todos os
@@ -128,11 +128,13 @@ campanhas e AV/FPS mantêm aceite próprio.
 [Save e carregamento](evidence/gow2-eastern-ramparts-save.json).
 
 Após esse load, a mesma receita relativa reproduz escada e corrente no
-nativo e na referência; sem movimento, ambos permanecem no altar. A
-calibração de analógicos confere cópias na RAM EE, preservando clocks e
-bytes divergentes. O primeiro combate mostra cinco/quatro golpes e 1.809
-orbs em ambos, com inimigos restantes; causa e equivalência de comportamento
-continuam abertas. [Método e limites](evidence/gow2-eastern-behavior.json).
+nativo e na referência; sem movimento, ambos permanecem no altar. O combate
+seguido da interação R1/Círculo passa pela grade até a ponte nos dois
+executáveis. A diferença de cinco/quatro golpes e o total posterior de
+1.849/1.848 orbs permanecem registrados. A memória inicial, inclusive o
+estado de um gerador numérico identificado no ELF, já diverge antes do
+combate; não se atribui a causa a esse gerador nem se homologa timing.
+[Método e limites](evidence/gow2-eastern-behavior.json).
 
 C77 preserva os replays curtos 2× dos dois jogos e confere save de snapshot
 exatamente na parada, com retomada integral igual à execução contínua. É

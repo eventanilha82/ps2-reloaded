@@ -88,14 +88,26 @@ capture time. Loading the same in-game save does not align whole memory,
 animation/AI history or clocks across two boots. Absolute counters, stops
 and differences remain recorded.
 
-Calibration uses ordinary controls only: open the menu and hold four
-distinct analog values absent from the initial snapshots. Read the full
-32 MiB of EE RAM at three phases and switch the pattern in an additional
-control. In the measured Eastern Ramparts sequence, native and reference
-contain zero, one and two copies at identical addresses; the second pattern
-replaces both. Complete 128-byte windows differ at offsets 124/125, which
-are retained. This locates observable input copies; identifying the structure
-and the instruction consuming them requires another observation.
+The first calibration holds four distinct analog values and reads the full
+32 MiB of EE RAM at three phases, with a pattern switch as a control. Copies
+appear at identical addresses; complete 128-byte windows retain differences
+at offsets 124/125. Guest code selects between two areas separated by
+`0x80`, comparing the counters at `+0x7c`.
+
+A second measurement observes the packet-copy return to the game caller at
+`0x002B7B68`. A private native diagnostic object uses the existing hook;
+the original core uses its breakpoints. Across 38 native observations and
+nine original full-RAM captures, the 18 source/destination bytes match.
+The reference observes the new pattern at occurrences 2, 3 and 7 and release
+at 8 and 9; 4–6 were not sampled. This does not identify the first movement/AI
+decision or qualify combat buttons/pressure timing.
+
+The first read remains different: native snapshots restore the axes;
+the reference controller starts at 127 before the replay poll. The original
+format does not serialize these analog values. State in a numeric generator
+identified in the game already differs before combat too. These observations
+do not establish the cause of five/four Hits or the later 1,849/1,848 orbs
+after passing the gate.
 
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
@@ -103,11 +115,11 @@ the VSync enqueued when the CPU counter was `F+1`. Startup, restore and
 additional presentations have separate conditions: no universal shift is
 applied and captures are not renamed to obtain equality.
 
-The same relative recipe reproduces ladder ascent and chain descent in
-both executables; no-move controls remain at the altar. First combat retains
-a five/four-Hits difference, although both show 1,809 orbs and remaining
-enemies. Calibration establishes neither its cause nor physics, AI,
-animation or timing equivalence. [Inputs, artifacts and limits](../evidence/gow2-eastern-behavior.json).
+The native observer is compared with the normal executable through whole
+state, audio, cycles and pixels. The VU extension uses the same checks, from
+one initial snapshot and omitting only R1 in the negative control. Keep audio
+intervals explicit: a full-continuation file is not comparable to its final
+segment's file. [Inputs, artifacts and limits](../evidence/gow2-eastern-behavior.json).
 
 ### Capturing at an instruction boundary
 

@@ -219,9 +219,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C52](evidence/iop-dma-irq.json).
 - [ ] Comparar estados EE/FPU/RAM e comportamento de física, colisões, IA,
   animação, timing e AV sync dos dois jogos com referência independente.
-  Eastern Ramparts reproduz escada/corrente e calibra input observável na
-  RAM EE; conserva a diferença de cinco/quatro golpes e a limitação de fase
-  dos PNGs. Não encerra equivalência de estado ou timing.
+  Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
+  entrada é observada no mesmo PC, com transiente inicial distinto; memória
+  e estado LCG já divergem antes do combate. Cinco/quatro golpes,
+  1.849/1.848 orbs e a fase dos PNGs permanecem explícitos, sem equivalência
+  de estado ou timing.
   [Escopo](evidence/gow2-eastern-behavior.json).
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
@@ -326,6 +328,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   seis capturas, com controle de input. [Retomada](evidence/gow2-ramparts-traversal.json).
 - [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
+  A ponte de Eastern Ramparts acrescenta um programa pelo compilador
+  existente: 628 gravações/705 funções, preservando as 704 anteriores.
+  Dois pares em 2× conservam estado/PCM/ciclos/imagem/card, com VU 59→0 no
+  positivo e controle sem R1. [Escopo](evidence/gow2-eastern-behavior.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada, desenhos/VRAM e estado GS inteiro enquanto a fila principal espera.
