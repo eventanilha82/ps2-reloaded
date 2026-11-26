@@ -239,8 +239,10 @@ open while independent work may continue.
   formats/cycles, DMA chains/IRQs and concurrency; check CRT phases,
   hsync/blanking and timers beyond steady cadence.
 - [ ] Extend save points/progression and interoperability combinations
-  beyond the three Shipwrecked Vessel slots. A regional profile and complete
-  modern OSD API need their own implementation.
+  beyond the three Shipwrecked Vessel slots. GoW II crosses the Eastern
+  Ramparts bridge from a fresh boot and restarts on the far side after defeat
+  in the arena. The next persistent save remains open. [Route](../evidence/gow2-eastern-behavior.json).
+  Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
 - [ ] Validate a replacement physical controller when available.
@@ -327,7 +329,10 @@ and full campaigns explicit.
   The Eastern Ramparts bridge adds one program through the existing compiler:
   628 recordings/705 functions, preserving all previous 704. Two 2× pairs
   retain state/PCM/cycles/image/card, with VU 59→0 in the positive and a
-  no-R1 control. [Scope](../evidence/gow2-eastern-behavior.json).
+  no-R1 control. The arena adds three entries, reaching
+  631 recordings and 708 functions. Two routes retain whole state, PCM, cycles,
+  image and card, reducing interpreted calls from 753 and 853 to zero.
+  [Bridge](../evidence/gow2-eastern-behavior.json) · [Arena](../evidence/vu-aot-gow2.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws/VRAM and whole GS state while the main queue waits. Interactive

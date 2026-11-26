@@ -17,7 +17,7 @@ identificam a entrada; não certificam compatibilidade completa.
 | Executável ARM64 | Conferido | Conferido |
 | Boot nativo | Executado | Executado |
 | Menu | New/Load funcionais | New/Load funcionais |
-| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | Dois encontros do Colosso; o candidato GS/Metal alcança a ponte do Colosso após o save de Eastern Ramparts |
+| Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | Dois encontros do Colosso. O candidato GS/Metal cruza a ponte de Eastern Ramparts e inicia o terceiro combate |
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais; tutorial comparado em 1×; cenas/efeitos completos abertos |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
@@ -101,7 +101,8 @@ fallbacks VU1 caem a zero, preservando estado inteiro, PCM, ciclos e imagens
 amostradas. Campanhas, desempenho e adoção mantêm aceite próprio.
 [Escopo VU](evidence/vu-aot-gow1.json).
 
-O candidato GoW II reúne 628 gravações VU/705 entradas AOT pelo compilador
+A cobertura de GoW II até a entrada da ponte reuniu 628 gravações VU e
+705 entradas AOT pelo compilador
 existente. A extensão preserva todas as 704 funções anteriores, os 121
 arquivos não VU e 13 headers. Uma continuação da escada à ponte do Colosso,
 com um snapshot inicial e sem retomadas intermediárias, reduz VU interpretada
@@ -135,6 +136,16 @@ executáveis. A diferença de cinco/quatro golpes e o total posterior de
 estado de um gerador numérico identificado no ELF, já diverge antes do
 combate; não se atribui a causa a esse gerador nem se homologa timing.
 [Método e limites](evidence/gow2-eastern-behavior.json).
+
+Em um boot novo do candidato GS/Metal em 2×, o menu carrega Eastern Ramparts
+e a rota atravessa a ponte. Kratos completa a primeira carga da espada.
+Após a derrota, o checkpoint do jogo retoma na escadaria depois da ponte.
+O card permanece igual. Vitória, novo save persistente e a travessia em boot
+contínuo na referência ficam em aberto. [Rota e comparação](evidence/gow2-eastern-behavior.json).
+
+O compilador acrescenta três entradas VU usadas na arena, totalizando 631
+gravações e 708 funções. As duas rotas comparadas preservam estado inteiro,
+PCM, ciclos, imagem e card. [Cobertura VU](evidence/vu-aot-gow2.json).
 
 C77 preserva os replays curtos 2× dos dois jogos e confere save de snapshot
 exatamente na parada, com retomada integral igual à execução contínua. É

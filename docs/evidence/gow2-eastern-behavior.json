@@ -911,7 +911,10 @@
     "daily_profile_promoted": false,
     "input_copy_at_guest_PC": "PASS_SCOPED",
     "VU_AOT_bridge_extension": "PASS_SCOPED",
-    "independent_state_timing": "OPEN"
+    "independent_state_timing": "OPEN",
+    "native_fresh_boot_crossing": "PASS_SCOPED",
+    "native_arena_checkpoint_restart": "PASS_SCOPED",
+    "next_genuine_save": "OPEN"
   },
   "limits": [
     "Ordinary pad assignment and EE-visible copies do not establish the first game instruction consuming input.",
@@ -1459,5 +1462,147 @@
         "sha256": "a820c372b219c9dc86fe9481dfef719af8c6b22858cb9d0e0182442bb093e572"
       }
     }
-  ]
+  ],
+  "native_bridge_and_arena": {
+    "date": "2026-11-26",
+    "source_head": "3d9afbf390fd59c9921e07e643a1320e610ba40c",
+    "original_sources_and_cards_preserved": true,
+    "cold_bridge_crossing": {
+      "configuration": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/native08.json",
+        "sha256": "796ca9a61045479344b6e7ae0dc1a687f1494c521a0a7cb7e9de3fe86824f567"
+      },
+      "route": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/bridge-observed-route-01.json",
+        "sha256": "037a41efe2f71d04461236b135978b586e48179109c06ee07f92b92db881c935"
+      },
+      "result": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native08-cold-crossing/result.json",
+        "sha256": "84bd729b9e54374aafd2bcc0b5ce99126d52f2e39b80d2735ae736e1280598bd"
+      },
+      "independent_review": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-independent-crossing-review-01.json",
+        "sha256": "ac4b6cac671f9b57bd4fe55560b9945a20bb047802c4a21c8fcc83ba4a7f5825"
+      },
+      "last_observed_landmark": "Arena approach past the collapsed Colossus bridge",
+      "whole_state_equals_stepper": true,
+      "last_saved_frame": 5326,
+      "halt": [
+        "5327",
+        "26209464482",
+        "frame limit reached"
+      ],
+      "state": {
+        "raw_bytes": 45513213,
+        "raw_SHA256": "71c3eb9ee99facb94594498cf20248542cddf4539717fe2d90e0e5ca24d72567",
+        "gzip_bytes": 21981267,
+        "gzip_SHA256": "dab6f44be1a698278ca076a722cefa1e58c1ce6fc0680291a73a5575c66bdb04"
+      },
+      "final_PPM": {
+        "frame_05326.ppm": {
+          "SHA256": "5411ff6fb8b4b309004e77261f78a540666a695d368652470bd60d481f8fcac3",
+          "bytes": 2752528
+        }
+      },
+      "audio_intervals_distinct": true,
+      "interpreted_VU_calls": 0,
+      "runner_sha256": "c875ca87ebaf83d793b8a9a52c42b2fe57b757509b2b8bf304a791f5cfd0cb1b"
+    },
+    "cold_battle_and_checkpoint_restart": {
+      "configuration": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/native22.json",
+        "sha256": "13e6c97dbe540282cee10e6c468cd28b1c424a6c31f2db3ce94e99ee8a969ad7"
+      },
+      "result": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native22-cold-arena-restart-aot/result.json",
+        "sha256": "6a281c309cd1401f4a332fcd5381d07ec8867185818598941e70504310a75c73"
+      },
+      "initial_runtime_snapshot": false,
+      "initial_game_save": "Eastern Ramparts, Spartan Normal, slot 3",
+      "actions": "Ordinary pad input from the game's Load menu. Across the bridge, play the first Blade of Olympus charge, lose the fight, then select Restart from Last Checkpoint.",
+      "final_observation": "Kratos returns to the stairs approaching the arena, after the collapsed bridge.",
+      "raw_state_and_stop_and_final_PPM_equal_to_matched_resumed_run": true,
+      "comparison": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native19-aot-arena-restart/result.json",
+        "sha256": "67d2f5d2335f4fc1c15b1575b8663003010cafa01a2f64138a50fc325ab3bd18"
+      },
+      "state": {
+        "raw_bytes": 45500962,
+        "raw_SHA256": "ae7046667b56d3b972408335da9070fb6b9ed5078eae184a564b2a875426865b",
+        "gzip_bytes": 21970685,
+        "gzip_SHA256": "195407762baee914c967f02f5a2b1ef69931f5a94bf67d7f57865e21f9151871"
+      },
+      "saved_frame": 11613,
+      "halt": [
+        "11614",
+        "57142258921",
+        "frame limit reached"
+      ],
+      "final_PPM": {
+        "frame_11613.ppm": {
+          "SHA256": "cbd45b58a29c715cd63114f65c4c4d57a351b6358d4304a83ce5a1e6e83e3aa0",
+          "bytes": 2752528
+        }
+      },
+      "interpreted_VU_calls": 0,
+      "card_sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+      "card_unchanged": true,
+      "WAV_bytes_cold_and_resumed": [
+        37202032,
+        13671408
+      ],
+      "WAV_intervals_distinct": true,
+      "next_game_save_written": false,
+      "load_new_save_from_fresh_process": false,
+      "runner_sha256": "b4b4d83871638affc0c55d1af149d4dcfffb5408bb193fd73c834e895791146b"
+    },
+    "retained_reference_attempts": [
+      {
+        "result": {
+          "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-ref01-cold-bridge/result.json",
+          "sha256": "943f1c372f7713d413be9facc2e7288ce7c71cea0bdbab9930e5ce12abd30272"
+        },
+        "observation": "Inside with gate closed. First 4000 recorded fields used altered neutral-axis values."
+      },
+      {
+        "result": {
+          "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-ref02-cold-recorded/result.json",
+          "sha256": "b795c4bd1d6094cd0f2fb9c2c5c4da9b63af2c5e377f67038eeb34a9577a6692"
+        },
+        "observation": "Inside with gate closed after restoring the exact recorded axis bytes. 1849 orbs."
+      },
+      {
+        "result": {
+          "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-ref03-gate-reposition/result.json",
+          "sha256": "6ddf6285c1209f989caf86d5e2e5e417b6c9ebaa3d9f492e68ab24669ca4f40b"
+        },
+        "observation": "Resumed movement still ends inside near a closed gate."
+      }
+    ],
+    "retained_native_controls": {
+      "walk_roll_double_jump_from_late_bridge_entry_failed": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-crossing-observations-01.json",
+        "sha256": "2d1109396f6b4b522674b81a8dd6e989dc5f863b07636a12c3a34a9ac2ffc0b6"
+      },
+      "early_gate_exit_then_roll_right_and_hold_up_crossed": true,
+      "refilled_direct_up_fall": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native15-refill-live/result.json",
+        "sha256": "31cb629b84483745e45e74d377baa966dce33531a167b3f887dcff0afea9eb8c"
+      },
+      "refilled_bridge_crossing_route": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native16-refill-crossing/result.json",
+        "sha256": "47c9855349d6ada4a012cba5d11a36cf04ce9043d9e87f8fd80c9d001909e77a"
+      },
+      "refilled_arena_later_R1_interrupted": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native20-refilled-arena-normal/result.json",
+        "sha256": "2c28a6bee2c2c83ede3b02db0025239789c55824d9065740faeacca66225a904"
+      },
+      "idle_limit_failure_replayed_in_normal_runner": {
+        "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-blade-approach-normal-replay-01.json",
+        "sha256": "70f9db3cee7bcc432a54cd3e0af6689eeffdff9d31090c0a5eaf8a408ef80a7b"
+      }
+    },
+    "scope": "Mac ARM64, Metal 2×, headless, dummy audio. The checkpoint verifies game navigation and restart behavior. Original-core crossing, new persistent save, full combat/campaign, independent timing, and physical AV/FPS remain open.",
+    "current_normal_runner_sha256": "b4b4d83871638affc0c55d1af149d4dcfffb5408bb193fd73c834e895791146b"
+  }
 }

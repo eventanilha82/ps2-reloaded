@@ -17,7 +17,7 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New/Load work | New/Load work |
-| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters; the GS/Metal candidate reaches the Colossus bridge after the Eastern Ramparts save |
+| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters. The GS/Metal candidate crosses the Eastern Ramparts bridge and starts the third fight |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
@@ -100,7 +100,8 @@ zero VU1 fallbacks while retaining entire state, PCM, cycles and sampled
 images. Campaigns, performance and adoption retain their own acceptance.
 [VU scope](../evidence/vu-aot-gow1.json).
 
-The GoW II candidate contains 628 VU recordings/705 AOT entries through the
+GoW II coverage through the bridge entrance reached 628 VU recordings and
+705 AOT entries through the
 existing compiler. The extension preserves all 704 previous functions,
 121 non-VU files and 13 headers. A ladder-to-Colossus-bridge continuation,
 with one initial snapshot and no intermediate restores, reduces interpreted
@@ -134,6 +135,16 @@ remain recorded. Initial memory, including the state of a numeric generator
 identified in the ELF, already differs before combat; its causality is not
 established and timing is not qualified.
 [Method and limits](../evidence/gow2-eastern-behavior.json).
+
+From a fresh boot of the GS/Metal candidate at 2×, the menu loads Eastern
+Ramparts and the route crosses the bridge. Kratos completes the first Blade
+charge. After defeat, the game's checkpoint resumes at the stairs beyond
+the bridge. The memory card stays identical. Victory, a new persistent save
+and continuous original-reference crossing remain open. [Route and comparison](../evidence/gow2-eastern-behavior.json).
+
+The compiler adds three VU entries used in the arena, reaching 631
+recordings and 708 functions. Both matched routes retain whole state, PCM,
+cycles, image and card. [VU coverage](../evidence/vu-aot-gow2.json).
 
 C77 preserves both games' short 2× replays and checks snapshots saved exactly
 at halt, with whole-state continuation equal to uninterrupted execution.

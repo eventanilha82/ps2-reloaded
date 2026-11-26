@@ -121,6 +121,12 @@ snapshot inicial e removendo apenas R1 no controle negativo. Mantenha os
 intervalos de áudio explícitos: um arquivo da continuação inteira não é
 comparável ao arquivo de sua última etapa. [Inputs, artefatos e limites](evidence/gow2-eastern-behavior.json).
 
+Na arena do Colosso, duas rotas registram as mesmas três chaves VU com 567
+bytes distintos por captura de 16 KiB. O compilador emite as mesmas três
+funções a partir dos dois conjuntos separados. Os replays pareados também
+conservam estado inteiro, áudio, ciclos, imagem e card. O crivo de colisão
+do arquivo inteiro continua em vigor. [Escopo](evidence/vu-aot-gow2.json).
+
 ### Captura no mesmo ponto de instrução
 
 O hook `probe()` existente do recompilador AOT e os breakpoints do debugger

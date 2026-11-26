@@ -347,5 +347,137 @@
     },
     "whole_snapshot_PCM_WAV_cycles_PPM_and_card_preserved_for2_pairs": true,
     "independent_physics_timing_campaign_or_physical_AV_FPS_acceptance": false
+  },
+  "subsequent_Colossus_arena_qualification": {
+    "date": "2026-11-26",
+    "source_head": "3d9afbf390fd59c9921e07e643a1320e610ba40c",
+    "normal_runner_sha256_before_after": [
+      "c875ca87ebaf83d793b8a9a52c42b2fe57b757509b2b8bf304a791f5cfd0cb1b",
+      "b4b4d83871638affc0c55d1af149d4dcfffb5408bb193fd73c834e895791146b"
+    ],
+    "source_origin_sha256": "ecc784f7539c061730f193fc0d1c52a2dd378049f21da26a6c55db6e94c002e5",
+    "candidate_origin_sha256": "a8f37d979dc3f16a9ef26d892adb60e48cc0bd15e7446940ff1bc2fe61174e85",
+    "build": {
+      "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-VU-arena-01/result.json",
+      "sha256": "c2a5861227436f9464ee22266964090f7305b580a73eddda0e2f223da27c5199"
+    },
+    "preservation": {
+      "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-VU-arena-preservation-01/result.json",
+      "sha256": "db23a5b8e5811e8877f44928ea7e6d93395f97f24dcea54452c59749e790a1f7"
+    },
+    "replay_protocol": {
+      "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/arena-vu-replay-protocol-01.json",
+      "sha256": "1fb67f2d8954965c9a5be8a50d2bbb561eafd5d08be4112828e4cdf4afdd7909"
+    },
+    "replays": {
+      "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-VU-arena-replays-01/result.json",
+      "sha256": "a700598f0ea54dc3871a1edddbf5622b85b70affcedaa43eabb128364434af77"
+    },
+    "recordings_before_after": [
+      628,
+      631
+    ],
+    "registered_function_counts": [
+      705,
+      708
+    ],
+    "whole_prior_functions_and_entries_preserved": 705,
+    "prior_16KiB_recordings_preserved": 628,
+    "previous_non_VU_generated_files_and_headers_preserved": [
+      121,
+      13
+    ],
+    "new_function_body_sha256": {
+      "AF3219F20AACE62B": "88ad017962dd35f97471cbcdfb7b5ca9189b53df12a280a4399a35b15886b541",
+      "C20C5B078502EBB5": "8f1d6bfcee3e057a92c1400b7749cf49ad5555bfc3b19d67c3b7c2d6514f3f11",
+      "E7FA2C2F65AFD1C7": "4bb10996fef5f90f3595f4b888009b719f64a1263169f637a4820cf37d191cd2"
+    },
+    "alternate_captures": [
+      {
+        "name": "AF3219F20AACE62B_16D8.bin",
+        "different_bytes": 567,
+        "first_different_offset": 11624,
+        "last_different_offset": 15923,
+        "context_sha256": [
+          "e87fb3a6842ba7e3a5bc442041ae896789781699be292910313911caf61c7c6b",
+          "0408def57a4212426f19724fb9eda38785133ddb906ec538547777ac97867768"
+        ]
+      },
+      {
+        "name": "C20C5B078502EBB5_1748.bin",
+        "different_bytes": 567,
+        "first_different_offset": 11624,
+        "last_different_offset": 15923,
+        "context_sha256": [
+          "e87fb3a6842ba7e3a5bc442041ae896789781699be292910313911caf61c7c6b",
+          "0408def57a4212426f19724fb9eda38785133ddb906ec538547777ac97867768"
+        ]
+      },
+      {
+        "name": "E7FA2C2F65AFD1C7_16E8.bin",
+        "different_bytes": 567,
+        "first_different_offset": 11624,
+        "last_different_offset": 15923,
+        "context_sha256": [
+          "e87fb3a6842ba7e3a5bc442041ae896789781699be292910313911caf61c7c6b",
+          "0408def57a4212426f19724fb9eda38785133ddb906ec538547777ac97867768"
+        ]
+      }
+    ],
+    "selected_generated_function_bodies_match_in_two_observed_contexts": {
+      "AF3219F20AACE62B": true,
+      "C20C5B078502EBB5": true,
+      "E7FA2C2F65AFD1C7": true
+    },
+    "whole_recording_collision_guard_unchanged": true,
+    "matched_intervals": [
+      {
+        "route": "First charge, defeat and restarting past the bridge",
+        "baseline_result": {
+          "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native14-normal-arena-restart/result.json",
+          "sha256": "cd4c77926f0b9ee82d11234bc5420c22daa1781278ed5ea5da36d99c3ba86d74"
+        },
+        "candidate_result": {
+          "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native19-aot-arena-restart/result.json",
+          "sha256": "67d2f5d2335f4fc1c15b1575b8663003010cafa01a2f64138a50fc325ab3bd18"
+        },
+        "interpreted_before_after": [
+          753,
+          0
+        ],
+        "whole_state_audio_digests_stop_cycles_image_and_card_equal": true,
+        "new_recordings": 0
+      },
+      {
+        "route": "Refilled arena, first charge and interrupted second attempt",
+        "baseline_result": {
+          "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native20-refilled-arena-normal/result.json",
+          "sha256": "2c28a6bee2c2c83ede3b02db0025239789c55824d9065740faeacca66225a904"
+        },
+        "candidate_result": {
+          "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native21-refilled-arena-aot/result.json",
+          "sha256": "1c4d1e929a02438ad3b4a7e7133f2ba49dd18ef29baf26cb8a573fdef861e604"
+        },
+        "interpreted_before_after": [
+          853,
+          0
+        ],
+        "whole_state_audio_digests_stop_cycles_image_and_card_equal": true,
+        "new_recordings": 0
+      }
+    ],
+    "cold_menu_to_arena_restart": {
+      "private_file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native22-cold-arena-restart-aot/result.json",
+      "sha256": "6a281c309cd1401f4a332fcd5381d07ec8867185818598941e70504310a75c73"
+    },
+    "whole_state_and_image_match_after_cold_boot": true,
+    "cold_audio_interval_differs": true,
+    "physical_AV_FPS_or_campaign_accepted": false,
+    "daily_profile_promoted": false,
+    "guest_or_product_code_changed": false,
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false,
+    "scope": "Existing compiler extends a private GoW II AOT candidate. Same-runtime pairs exercise two captured VU memory contexts. This is finite coverage. Independent PS2 timing, physical output, campaigns and other hosts retain their own gates."
   }
 }

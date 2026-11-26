@@ -242,8 +242,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   formatos/ciclos, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade
-  além dos três slots de Shipwrecked Vessel. Perfil regional e API OSD
-  moderna completa exigem implementação própria.
+  além dos três slots de Shipwrecked Vessel. GoW II cruza a ponte de
+  Eastern Ramparts em boot novo e retoma do outro lado após derrota na arena.
+  O próximo save persistente permanece aberto. [Rota](evidence/gow2-eastern-behavior.json).
+  Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
 - [ ] Validar o controle físico substituto quando estiver disponível.
@@ -331,7 +333,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   A ponte de Eastern Ramparts acrescenta um programa pelo compilador
   existente: 628 gravações/705 funções, preservando as 704 anteriores.
   Dois pares em 2× conservam estado/PCM/ciclos/imagem/card, com VU 59→0 no
-  positivo e controle sem R1. [Escopo](evidence/gow2-eastern-behavior.json).
+  positivo e controle sem R1. A arena acrescenta três entradas, chegando a
+  631 gravações e 708 funções. Duas rotas conservam estado inteiro, PCM,
+  ciclos, imagem e card, com chamadas interpretadas de 753 e 853 para zero.
+  [Ponte](evidence/gow2-eastern-behavior.json) · [Arena](evidence/vu-aot-gow2.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada, desenhos/VRAM e estado GS inteiro enquanto a fila principal espera.

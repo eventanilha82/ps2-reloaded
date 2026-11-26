@@ -121,6 +121,12 @@ one initial snapshot and omitting only R1 in the negative control. Keep audio
 intervals explicit: a full-continuation file is not comparable to its final
 segment's file. [Inputs, artifacts and limits](../evidence/gow2-eastern-behavior.json).
 
+Two Colossus arena routes record the same three VU keys with 567 differing
+bytes per 16 KiB capture. The compiler emits the same three functions from
+the separate input sets. Matched replays also retain whole state, audio,
+cycles, image and card. The full-recording collision check remains in force.
+[Scope](../evidence/vu-aot-gow2.json).
+
 ### Capturing at an instruction boundary
 
 The AOT compiler's existing `probe()` hook and the original debugger's
