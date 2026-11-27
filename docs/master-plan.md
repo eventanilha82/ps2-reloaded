@@ -244,7 +244,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade
   além dos três slots de Shipwrecked Vessel. GoW II cruza a ponte de
   Eastern Ramparts em boot novo e retoma do outro lado após derrota na arena.
-  O próximo save persistente permanece aberto. [Rota](evidence/gow2-eastern-behavior.json).
+  O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
+  A leitura desse slot pelo núcleo original permanece em aberto.
+  [Ponte](evidence/gow2-eastern-behavior.json) · [Return from Hades](evidence/gow2-return-from-hades.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

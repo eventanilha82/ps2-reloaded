@@ -17,11 +17,11 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New/Load work | New/Load work |
-| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | Two Colossus encounters. The GS/Metal candidate crosses the Eastern Ramparts bridge and starts the third fight |
-| Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling; tutorial compared at 1×; complete scenes/effects open |
+| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | The GS/Metal candidate crosses the Eastern Ramparts bridge, defeats the Colossus and reaches the altar after Hades |
+| Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling. Tutorial compared at 1×. Vertical lines reproduced in Hades at 2×. [Return from Hades](../evidence/gow2-return-from-hades.json) |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
-| Saves | Shipwrecked Vessel: native slot 1 format/save/overwrite; bidirectional exchange with PCSX2 2.8.2, which wrote slot 2; both loaded natively from menus; normal cards preserved | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [New point](../evidence/gow2-eastern-ramparts-save.json) |
+| Saves | Shipwrecked Vessel: native slot 1 format/save/overwrite; bidirectional exchange with PCSX2 2.8.2, which wrote slot 2; both loaded natively from menus; normal cards preserved | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](../evidence/gow2-eastern-ramparts-save.json). Return from Hades adds a native write to empty slot 4 and native menu loads for all four slots. [Return from Hades](../evidence/gow2-return-from-hades.json) |
 | Timing | Independent comparison pending | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 
@@ -139,8 +139,14 @@ established and timing is not qualified.
 From a fresh boot of the GS/Metal candidate at 2×, the menu loads Eastern
 Ramparts and the route crosses the bridge. Kratos completes the first Blade
 charge. After defeat, the game's checkpoint resumes at the stairs beyond
-the bridge. The memory card stays identical. Victory, a new persistent save
-and continuous original-reference crossing remain open. [Route and comparison](../evidence/gow2-eastern-behavior.json).
+the bridge. Continuous original-reference crossing remains open. [Route and comparison](../evidence/gow2-eastern-behavior.json).
+
+In a continuous boot from Eastern Ramparts, the candidate defeats the
+Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
+boot loads that save from the game menu and returns to the same altar. At
+the first Hades wall, continuous replays at 1× and 2× match in cycles and
+PCM. Vertical lines appear at 2×. Interoperability for this save and 2×
+image acceptance remain open. [Return from Hades](../evidence/gow2-return-from-hades.json).
 
 The compiler adds three VU entries used in the arena, reaching 631
 recordings and 708 functions. Both matched routes retain whole state, PCM,

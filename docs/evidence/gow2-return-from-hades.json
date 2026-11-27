@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "date": "2026-11-27",
+  "scope": "God of War II native progression from Eastern Ramparts through the Colossus, Rhodes arena and Hades to a game-authored save. Comparison of the same Hades scene at 1×/2×.",
+  "game": {
+    "edition": "SCUS_974.81",
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6"
+  },
+  "target": {
+    "host": "macOS ARM64 / Apple M4",
+    "graphics": "GS/Metal",
+    "mixer": "PCSX2 SPU2",
+    "runner_SHA256": "b4b4d83871638affc0c55d1af149d4dcfffb5408bb193fd73c834e895791146b",
+    "runner_source_revision": "e026b971324068773eed88bf502437de9e581b6b",
+    "physical_audio": false,
+    "window_presentation": false,
+    "FPS_benchmark": false
+  },
+  "progression": {
+    "from": "Eastern Ramparts",
+    "to": "Return from Hades",
+    "fresh_native_boot": true,
+    "runtime_state_input": false,
+    "ordinary_game_inputs_only": true,
+    "events": [
+      "Colossus arena and Blade transfers",
+      "Colossus mechanisms and timed escape",
+      "Rhodes arena and Zeus cinematic",
+      "Hades retry, wall traversal and return",
+      "Rhodes altar"
+    ],
+    "verified_input_segments": 47,
+    "button_intervals": 1233,
+    "analog_axis_intervals": 6420,
+    "input_provenance_SHA256": "22aefba4b1f28e33838f37b70cfd0e94f5bef86dcbad59126cd5f7592f29bb58",
+    "halt": [
+      "89279",
+      "439263378724",
+      "frame limit reached"
+    ],
+    "VU_interpreted_calls": 0,
+    "new_VU_recordings": 0
+  },
+  "save": {
+    "logical_slot": 4,
+    "before": "Empty",
+    "point": "Return from Hades",
+    "difficulty": "Spartan (Normal)",
+    "game_time": "0:59:46",
+    "save_menu_before": {
+      "frame": 88916,
+      "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native103-return-from-hades-save-menu/frames/frame_88916.ppm",
+      "SHA256": "88815c6ac8e781ab860b43dbd811497dcee9b19697c4d9c64b0be01851b2f3a5",
+      "selected_slot": 3,
+      "empty_slot_visible": 4
+    },
+    "game_save_complete": {
+      "frame": 89278,
+      "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-from-hades-continuous-save/frames/frame_89278.ppm",
+      "SHA256": "7dbc90c37a6ad418733d2e37cb05cfe48891df936e6c3fc9bb47b72c9710cc9e"
+    },
+    "game_save_complete_matches_segmented_replay": true,
+    "input_card_SHA256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+    "saved_card_SHA256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+    "card_bytes": 8650752,
+    "saved_card_artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-from-hades-continuous-save/card.ps2",
+    "protected_user_cards_unchanged": true,
+    "segmented_save_card_SHA256": "0e1262d4615968046e58a4eeb23bee1ba3e290e8e090bd2723979b9a50cade06"
+  },
+  "fresh_menu_loads": [
+    {
+      "logical_slot": 1,
+      "menu_title_observed": "Rhodes Bathhouse",
+      "game_time_observed": "0:09:59",
+      "fresh_process": true,
+      "runtime_state_input": false,
+      "menu": {
+        "frame": 1200,
+        "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-hades-saved-card-slot1/frames/frame_01200.ppm",
+        "SHA256": "f50bd7edce7870020589ebeb7d3a142fe85771012ef0615e009f5fce792413ba"
+      },
+      "return_to_altar": {
+        "frame": 2400,
+        "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-hades-saved-card-slot1/frames/frame_02400.ppm",
+        "SHA256": "9bacee3c9637f3049bd4183a8fb5e5765d89909d799e0850e2666f7e45f1eb88"
+      },
+      "card_SHA256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "halt": [
+        "2401",
+        "11813193367",
+        "frame limit reached"
+      ]
+    },
+    {
+      "logical_slot": 2,
+      "menu_title_observed": "Rhodes Palace",
+      "game_time_observed": "0:23:25",
+      "fresh_process": true,
+      "runtime_state_input": false,
+      "menu": {
+        "frame": 1200,
+        "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-hades-saved-card-slot2/frames/frame_01200.ppm",
+        "SHA256": "0ba7f53ed7a9a40d40cc1fbd5c3da48151e475f9ce11a926441844d3246f3812"
+      },
+      "return_to_altar": {
+        "frame": 2400,
+        "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-hades-saved-card-slot2/frames/frame_02400.ppm",
+        "SHA256": "5c174ed1fb857a660cfe7ee1272885d1a8b320021fb0ec650ff899b7a9784f44"
+      },
+      "card_SHA256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "halt": [
+        "2401",
+        "11813193365",
+        "frame limit reached"
+      ]
+    },
+    {
+      "logical_slot": 3,
+      "menu_title_observed": "Eastern Ramparts",
+      "game_time_observed": "0:35:39",
+      "fresh_process": true,
+      "runtime_state_input": false,
+      "menu": {
+        "frame": 1200,
+        "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-hades-saved-card-slot3/frames/frame_01200.ppm",
+        "SHA256": "b2d82c42b796bd38eb18a8ec03137db52379c8959d68fc0fa7a1dab4f21ebd3a"
+      },
+      "return_to_altar": {
+        "frame": 2400,
+        "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-hades-saved-card-slot3/frames/frame_02400.ppm",
+        "SHA256": "834cf18086a61d78fa9d46144bf83349c5b026da920ebfebecc8de032101beb2"
+      },
+      "card_SHA256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "halt": [
+        "2401",
+        "11813193364",
+        "frame limit reached"
+      ]
+    },
+    {
+      "logical_slot": 4,
+      "menu_title_observed": "Return from Hades",
+      "game_time_observed": "0:59:46",
+      "fresh_process": true,
+      "runtime_state_input": false,
+      "menu": {
+        "frame": 1050,
+        "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-hades-saved-card-slot4/frames/frame_01050.ppm",
+        "SHA256": "80fd96bc0e717afbebacc86dc0932618b25b7fec38042550858d3563dc2e4384"
+      },
+      "return_to_altar": {
+        "frame": 2100,
+        "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-hades-saved-card-slot4/frames/frame_02100.ppm",
+        "SHA256": "1c3d676738f646b3999b38b747042a88382a10ab44567c0fade5e6d5c6b11d3d"
+      },
+      "card_SHA256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "halt": [
+        "2101",
+        "10337157364",
+        "frame limit reached"
+      ]
+    }
+  ],
+  "hades_scale_comparison": {
+    "fresh_startup": true,
+    "runtime_state_input": false,
+    "only_setting_varied": "internal GS scale",
+    "shared_halt": [
+      "76690",
+      "377323988044",
+      "frame limit reached"
+    ],
+    "shared_WAV_bytes": 245653680,
+    "shared_PCM_SHA256": "61f3f268e2d5e016ff114efabd4c2d5b3f8ffcd19e222c58677312423a41ff6f",
+    "guest_streamer_out_of_buffers_messages_per_run": 14,
+    "cases": [
+      {
+        "scale": 1,
+        "dimensions": [
+          512,
+          448
+        ],
+        "image": {
+          "frame": 76689,
+          "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-hades-continuous-1x/frames/frame_76689.ppm",
+          "SHA256": "58bb33f595e8860671a95134454b9d9477dfb5e671975142e9bb4f1ba4ef60b6"
+        },
+        "visible_regular_vertical_lines": false
+      },
+      {
+        "scale": 2,
+        "dimensions": [
+          1024,
+          896
+        ],
+        "image": {
+          "frame": 76689,
+          "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C130-hades-continuous-2x/frames/frame_76689.ppm",
+          "SHA256": "48a1a0975dc78a61eedd665761a3b1398ff46c9cac428f24670ac8b9d2fe333b"
+        },
+        "visible_regular_vertical_lines": true
+      }
+    ],
+    "visual_result": "At 2×, narrow dark lines recur every 32 output pixels in this capture. The paired 1× image lacks the visible pattern.",
+    "cause": "open"
+  },
+  "remaining": {
+    "slot4_original_core_readback": true,
+    "independent_continuous_progression": true,
+    "2x_scaling_defect": true,
+    "campaign": true,
+    "M5_complete": false,
+    "M6_complete": false,
+    "M7_complete": false
+  }
+}

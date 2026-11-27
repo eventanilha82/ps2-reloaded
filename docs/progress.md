@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Checkpoint: 26/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
+Checkpoint: 27/11/2026. Decisões e mecanismos ficam nas páginas técnicas;
 números e limites em `evidence/`; histórico detalhado no Git/estado privado.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -15,7 +15,8 @@ já existe; os quatro candidatos seguem sem teste, aguardando a ISO adicional.
 | Flags aritméticos EE | O/U/SO/SU usam o status já calculado pelo modelo. Sete valores publicados e 19 controles próprios conferidos; nos dois GoWs em 2×, ciclos/PCM/imagens coincidem e o estado muda apenas nos flags esperados. Retomadas inteiras e CLI release em cache conferidas. Física/timing independente, campanhas e AV/FPS abertos. [Escopo](evidence/ee-arithmetic-flags.json) |
 | Primeiro build no Mac | ZIP de origem limpa `28e176fc`: bootstrap em extração nova e builds GoW II→GoW I desde as ISOs, com checkout/Homebrew/rede negados no build. Cache 1×/2× por título e reabertura GoW II 2×; 2.879 entradas conservadas nas aberturas. Consumidor sem `card.ps2` materializado; cards originais externos preservados. Host preparado/áudio dummy; instalação em outro Mac, AV/FPS e confiança Apple abertos. [Escopo](evidence/macos-fresh-install.json) |
 | VU AOT GoW II | Candidato com 631 gravações e 708 funções. Na arena do Colosso em 2×, chamadas interpretadas de 753 e 853 para zero em duas rotas. Estado inteiro, PCM, ciclos, imagem e card coincidem em cada par. Janela, áudio físico e desempenho mantêm validação própria. [Escopo](evidence/vu-aot-gow2.json) |
-| GoW II — Eastern Ramparts | O slot 3 carrega pelo menu nos dois executáveis. Em boot novo, o nativo cruza a ponte, chega ao combate do Colosso e retoma do outro lado da ponte após derrota. A travessia contínua no núcleo original, a vitória e o próximo save persistente continuam abertos. [Save](evidence/gow2-eastern-ramparts-save.json) · [Comportamento](evidence/gow2-eastern-behavior.json) |
+| GoW II — Eastern Ramparts | O slot 3 carrega pelo menu nos dois executáveis. Em boot novo, o nativo cruza a ponte, chega ao combate do Colosso e retoma do outro lado da ponte após derrota. A travessia contínua no núcleo original continua em aberto. [Save](evidence/gow2-eastern-ramparts-save.json) · [Comportamento](evidence/gow2-eastern-behavior.json) |
+| GoW II — Return from Hades | Um boot contínuo AOT + GS/Metal a partir de Eastern Ramparts vence o Colosso, escapa da estátua e volta de Hades. O slot 4 gravado no altar e os três anteriores carregam pelo menu em processos novos. A mesma cena de Hades em boot contínuo tem linhas verticais em 2× e imagem sem essas linhas em 1×. [Return from Hades](evidence/gow2-return-from-hades.json) |
 | Aritmética EE/ACC | 380 linhas numéricas publicadas em 430 contextos/13.888 bytes, preservadas no gate atual. Histórico na CPU/contexto, registros atuais/legados e máquina inteira própria conferidos; formatos 24–33 preservados. Flags completos, VU, jogos/timing e FPS mantêm aceite próprio. [Contrato numérico](evidence/ee-accumulator.json) |
 | Superfície Metal | Suspensão usa o ramo original de apresentação pulada e conserva a camada até a parada do owner. Controle com fila AppKit ocupada e NSView sem janela confirma progresso GS/VRAM e estado inteiro igual; runners dos GoWs conservam estado inteiro/PCM/ciclos/imagens em 2× e cache/cards na regressão C111. Áudio/minimizar/fullscreen reais seguem abertos. [Mecanismo](evidence/metal-surface-lifecycle.json) · [Jogos](evidence/metal-surface-games.json) |
 | Entrada ISO | Os dois builds recebem o ELF já validado, corrigindo divergência de caixa/barras em `BOOT2`. Mesma ISO própria passou de falha de extração a execução normal; GS/Metal próprio 1×/2× preserva pixels, EE/VU e cache. Jogos/AV/FPS e outros hosts mantêm aceite próprio. [Escopo](evidence/generic-boot-binding.json) |
@@ -111,7 +112,7 @@ já existe; os quatro candidatos seguem sem teste, aguardando a ISO adicional.
 | Replay histórico GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
 | Precisão EE em GoW I | Controle atual/C45-C46: 14.100 frames, 117 capturas iguais; frame final e ciclos coincidem; 33 bytes de estado diferentes. O roteiro antigo tem outro desfecho no controle atual; primeira etapa curta divergente C23. Card novo/formatado não explica a diferença observada; referência independente pendente. [Escopo](evidence/gow1-precision-replay.json) |
 | Referência GoW I | PCSX2 2.8.2: rota até o convés, um baú e início da segunda Hydra observados; comparação qualitativa, sem equivalência de frames/estados; combate de referência não concluído |
-| GoW II | Dois encontros e saves reais em Bathhouse/Palace/Eastern Ramparts; novo altar alcançado pelas vigas e save carregado pelo menu no nativo e na referência |
+| GoW II | Bathhouse, Palace e Eastern Ramparts carregam no nativo e na referência. O nativo vence o Colosso, atravessa Hades e grava/carrega o slot 4 em Return from Hades. [Return from Hades](evidence/gow2-return-from-hades.json) |
 | Gráficos | AA1, PCRTC, sampler e VSync gerais no runtime existente |
 | Raster GPU | C28: quatro grupos 8×8 por bin 16×16; VRAM/subpixels 1–8× e replays de ambos os jogos preservados; perfil GPU medido, comparação de FPS com foco ainda aberta |
 | Descritores GPU | C29: cálculo único por setup; 13 formatos/decode e fases 1–8× conferidos no Metal; replays dos dois jogos preservados, FPS sustentado aberto |

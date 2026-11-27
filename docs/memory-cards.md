@@ -68,7 +68,9 @@ nenhum card normal entra nos testes.
 
 GoW II tem ciclos reais salvar/fechar/carregar pelo menu no banho e no
 Palácio. Sobrescrita/dois slots e interoperabilidade foram avaliados em
-cópias isoladas; a cobertura não se estende automaticamente a outros pontos.
+cópias isoladas. O candidato GS/Metal gravou Return from Hades no slot 4
+vazio e carregou esse slot e os três anteriores pelo menu em processos novos. [Return from Hades](evidence/gow2-return-from-hades.json).
+
 GoW I cobre formatação/save/sobrescrita no slot lógico 1 em Shipwrecked
 Vessel. O PCSX2 2.8.2 carregou esse save e gravou um slot lógico 2 vazio;
 processos nativos novos carregaram ambos pelo menu original, sem snapshots.

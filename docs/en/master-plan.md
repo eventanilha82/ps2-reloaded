@@ -241,7 +241,9 @@ open while independent work may continue.
 - [ ] Extend save points/progression and interoperability combinations
   beyond the three Shipwrecked Vessel slots. GoW II crosses the Eastern
   Ramparts bridge from a fresh boot and restarts on the far side after defeat
-  in the arena. The next persistent save remains open. [Route](../evidence/gow2-eastern-behavior.json).
+  in the arena. The candidate defeats the Colossus and writes/loads slot 4 at
+  Return from Hades. Original-core readback of that slot remains open.
+  [Bridge](../evidence/gow2-eastern-behavior.json) · [Return from Hades](../evidence/gow2-return-from-hades.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
