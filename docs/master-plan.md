@@ -346,7 +346,8 @@ a homologação parcial e a campanha completa como critérios explícitos.
   [Ponte](evidence/gow2-eastern-behavior.json) · [Arena](evidence/vu-aot-gow2.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
-  camada, desenhos/VRAM e estado GS inteiro enquanto a fila principal espera.
+  camada e desenhos/VRAM enquanto a fila principal espera. O teste cobre
+  resize e primeiro quadro após restaurar em 1×/2×/4×.
   Retomadas curtas 2× dos GoWs, sem janela, conservam estado completo,
   PCM, ciclos e imagens. A validação interativa abaixo permanece aberta.
   [Mecanismo](evidence/metal-surface-lifecycle.json) · [Jogos](evidence/metal-surface-games.json).

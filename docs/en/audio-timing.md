@@ -198,12 +198,13 @@ avoids AppKit detach/attach `dispatch_sync` on each transition. PCM queues,
 clocks, prefill and gain are unchanged.
 
 The explicit `ps2_reloaded_gs_surface_checks` target occupies the main queue
-for 400 ms and uses a parentless `NSView`: eight draws and VRAM readbacks
-finish without waiting for that queue, retaining the layer and whole GS state.
-The restored-availability step measures resize without presenting a first
-drawable. This proves the wait mechanism. In-game minimize/restore/fullscreen, real
-listening and the race with an acquisition already in progress retain their
-own acceptance. [Evidence and controls](../evidence/metal-surface-lifecycle.json).
+for 400 ms with a parentless `NSView`. Eight draws and VRAM readbacks
+complete while presentation is suspended. On restore, the test resizes the
+drawable from 64×64 to 80×64 and checks the first frame and its pixels at
+1×/2×/4×. A separate timing trace confirms acquisition and submission to
+Metal. In-game window transitions, audible output and the race with an
+acquisition in progress have their own validation.
+[Evidence and controls](../evidence/metal-surface-lifecycle.json).
 
 Both updated GoW runners retain whole state, PCM, cycles and two images in
 paired 2× continuations, including an input control. Public cached launch

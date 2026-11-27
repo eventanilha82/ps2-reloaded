@@ -200,13 +200,13 @@ GIF, desenho, VRAM e a submissão do GS continuam; o owner destrói a superfíci
 ao parar. Isso evita o `dispatch_sync` para detach/attach no AppKit durante
 cada transição. A fila PCM, clocks, prefill e ganho não mudam.
 
-O teste explícito `ps2_reloaded_gs_surface_checks` ocupa a fila principal
-por 400 ms e usa uma `NSView` sem janela: oito desenhos e leituras de VRAM
-terminam sem aguardar essa fila, preservando a camada e o estado GS inteiro.
-A etapa após restaurar disponibilidade mede o resize, sem apresentar um
-primeiro drawable. É uma prova do mecanismo de espera. Minimizar/restaurar/fullscreen no jogo,
-escuta real e a corrida com uma aquisição já iniciada mantêm aceite próprio.
-[Evidência e controles](evidence/metal-surface-lifecycle.json).
+O teste explícito `ps2_reloaded_gs_surface_checks` ocupa a fila principal por
+400 ms em uma `NSView` sem janela. Oito desenhos e leituras de VRAM avançam
+com a apresentação suspensa. Após restaurar, o teste redimensiona o drawable
+de 64×64 para 80×64 e verifica o primeiro quadro e seus pixels em 1×/2×/4×.
+Uma medição separada confirma a aquisição e submissão ao Metal. A janela
+do jogo, a escuta real e a corrida com uma aquisição em curso mantêm
+validação própria. [Evidência e controles](evidence/metal-surface-lifecycle.json).
 
 Nos dois GoWs, os runners atualizados conservam estado completo, PCM,
 ciclos e duas imagens em continuações pareadas 2×, incluindo controle de

@@ -343,8 +343,9 @@ and full campaigns explicit.
   [Bridge](../evidence/gow2-eastern-behavior.json) · [Arena](../evidence/vu-aot-gow2.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
-  draws/VRAM and whole GS state while the main queue waits. Interactive
-  acceptance below stays open. Short headless 2× GoW continuations retain
+  draws and VRAM while the main queue waits. The test covers resize and the
+  first restored frame at 1×/2×/4×. Interactive acceptance below stays open.
+  Short headless 2× GoW continuations retain
   whole state, PCM, cycles and images.
   [Mechanism](../evidence/metal-surface-lifecycle.json) · [Games](../evidence/metal-surface-games.json).
 - [ ] Validate the current app at 2× in both games with focus, real audio and

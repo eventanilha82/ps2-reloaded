@@ -1,6 +1,7 @@
 // Own GIF/VRAM fixture on the actual Metal runtime seam. Never creates a window.
 #import <AppKit/AppKit.h>
 #include <CoreFoundation/CoreFoundation.h>
+#import <QuartzCore/CAMetalLayer.h>
 #include "gs_wgpu/runtime/RuntimeBridge.h"
 #include "gs_wgpu/runtime/Services.h"
 #include "GS/GSRegs.h"
@@ -108,6 +109,7 @@ int main(int argc, char** argv) {
         require(g_gs_device->HasSurface(), "original Metal surface was not created");
         id initial = [[view layer] retain];
         require(initial != nil, "Metal layer was not attached");
+        require([initial isKindOfClass:[CAMetalLayer class]], "surface is not a Metal layer");
         const unsigned presents = present_callbacks;
         ps2::host::set_presentation_available(false);
         const Phase minimized = occupied_main([&](const auto& resumed, auto& completed) {
@@ -119,9 +121,17 @@ int main(int argc, char** argv) {
         require(present_callbacks - presents == 8, "original presentation path was not exercised");
         const bool retained = [view layer] == initial;
         ps2::host::set_presentation_available(true);
-        const Phase restored = occupied_main([&](const auto&, auto&) { gs::resize_window(64, 64); });
+        const Phase restored = occupied_main([&](const auto& resumed, auto& completed) {
+            gs::resize_window(80, 64);
+            draw(0x80602818, 10);
+            pixels(0x80602818);
+            if (!resumed.load(std::memory_order_acquire)) completed.fetch_add(1, std::memory_order_release);
+        });
+        require(present_callbacks - presents == 9, "restored frame did not reach presentation");
         const bool same_after_restore = [view layer] == initial;
         require(g_gs_device->HasSurface() && [view layer] != nil, "surface missing after restore");
+        const CGSize restored_size = [static_cast<CAMetalLayer*>(initial) drawableSize];
+        require(CGSizeEqualToSize(restored_size, CGSizeMake(80, 64)), "Metal drawable size did not change");
         require([view window] == nil, "probe unexpectedly has a window");
         ps2::state::Writer state; gs::state(state);
         std::ofstream saved(argv[2], std::ios::binary);
@@ -133,9 +143,15 @@ int main(int argc, char** argv) {
         [initial release]; [view release];
         require(minimized.before_ui && minimized.completed_before_ui == 8 && retained,
             "temporary unavailability stalled GS or replaced its layer");
-        require(restored.before_ui && same_after_restore,
-            "resize after availability stalled GS or replaced its layer");
-        std::printf("SURFACE_PROBE_RESULT {\"unavailable_ms\":%.6f,\"unavailable_finished_before_ui\":%s,\"frames_before_ui\":%u,\"frames_total\":8,\"pixels_per_frame\":4096,\"layer_retained\":%s,\"restore_resize_ms\":%.6f,\"restore_resize_finished_before_ui\":%s,\"layer_same_after_restore\":%s,\"snapshot_bytes\":%zu,\"owner_stop_detached\":true,\"window_created\":false,\"audio_device_opened\":false}\n",
+        require(restored.before_ui && restored.completed_before_ui == 1 && same_after_restore,
+            "resize or first frame waited for the main queue or replaced its layer");
+        std::printf("SURFACE_PROBE_RESULT {"
+            "\"unavailable_ms\":%.6f,\"unavailable_finished_before_ui\":%s,"
+            "\"frames_before_ui\":%u,\"frames_total\":8,\"pixels_per_frame\":4096,"
+            "\"layer_retained\":%s,\"restore_resize_and_frame_ms\":%.6f,"
+            "\"restore_frame_finished_before_ui\":%s,\"layer_same_after_restore\":%s,"
+            "\"restore_drawable_width\":80,\"restore_drawable_height\":64,\"snapshot_bytes\":%zu,"
+            "\"owner_stop_detached\":true,\"window_created\":false,\"audio_device_opened\":false}\n",
             minimized.elapsed_ms, minimized.before_ui ? "true" : "false", minimized.completed_before_ui,
             retained ? "true" : "false", restored.elapsed_ms, restored.before_ui ? "true" : "false",
             same_after_restore ? "true" : "false", state.out.size());

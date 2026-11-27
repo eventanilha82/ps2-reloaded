@@ -146,9 +146,53 @@
     "original_GS_regression_scope": "Existing default suite, including negative controls. Strict upscaled-history/flush and complete game fidelity remain separate gates; check count includes per-value loop iterations.",
     "retained_environment_failure": "First default GS checker exited SIGABRT before its first device: the caller cwd lacked its required tmp/. The same binary/thresholds passed in an owned cwd with tmp/. No surface run, public build or game replay was repeated to correct this invocation."
   },
+  "restored_frame_check": {
+    "base_commit": "35ba3e048be2be9f7fbe68bcd7869dd7d368bd01",
+    "fixture_SHA256": "1c1c177cabf2a301d7b8c8fe09500c7edf87ab21a553d9c0c2f23726c20fa77d",
+    "normal_test_target": "ps2_reloaded_gs_surface_checks",
+    "main_queue_held_ms": 400,
+    "drawable_size_before_and_after": [
+      [
+        64,
+        64
+      ],
+      [
+        80,
+        64
+      ]
+    ],
+    "after_restore_GS_frame": 10,
+    "VRAM_pixels_checked_after_restore": 4096,
+    "fixture_controls": "The restored draw and readback finish before the main queue resumes and retain the same layer. The separate timing-only renderer link confirms acquisition and submission; the normal and traced GS states match at each scale.",
+    "results": [
+      {
+        "internal_scale": 1,
+        "resize_first_frame_and_vram_ms": 3.802084,
+        "drawable_acquisition_ms": 2.795708,
+        "submission_observed": true,
+        "matching_whole_GS_snapshot_SHA256": "e16181a7c75a00ffff1f2fa667dc7d99a1ee698b97a20dc059e9cc1cc074b5ca"
+      },
+      {
+        "internal_scale": 2,
+        "resize_first_frame_and_vram_ms": 4.612083,
+        "drawable_acquisition_ms": 2.418167,
+        "submission_observed": true,
+        "matching_whole_GS_snapshot_SHA256": "767f47d9b1fac8f1aeec872d549151db0975e6a7cd31d29ab3793214cafc4bc8"
+      },
+      {
+        "internal_scale": 4,
+        "resize_first_frame_and_vram_ms": 8.073833,
+        "drawable_acquisition_ms": 3.561166,
+        "submission_observed": true,
+        "matching_whole_GS_snapshot_SHA256": "c76fa41ac2abd8009b3a1d05020356a5886439e5a4b81d8a793bcaf2a5d76f1f"
+      }
+    ],
+    "negative_control": "Inserting a synchronous main-queue wait in the restored worker causes the fixture to exit 2 at the restore assertion.",
+    "limits": "Parentless NSView. WindowServer display, game FPS, audible output and ordinary window transitions require an attended run."
+  },
   "limits": [
     "Parentless NSView, no NSWindow and no physical audio device. Real minimize/restore/fullscreen and human audio acceptance are pending.",
-    "Restored resize and same-layer identity do not prove the first nextDrawable/presentation after restoring.",
+    "The first restored drawable is acquired and submitted by the parentless test. Display timing comes from the interactive session.",
     "Availability check cannot cancel an acquisition already in progress; this race remains explicit.",
     "No sustained game FPS, campaign, independent PS2-fidelity, physical controller or native Linux/Windows acceptance is claimed.",
     "No new consumer release package was produced; previously retained packages keep their original source/binary qualification."
