@@ -352,6 +352,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O candidato GoW I conserva as 435 gravações e acrescenta 26. As duas rotas
   2× do convés zeram 50.894 e 75.072 chamadas interpretadas, com igualdade
   de estado, PCM, ciclos, imagens e card. [GoW I](evidence/gow1-archer-deck.json).
+  Na rota ampliada por Poseidon, o candidato com 514 gravações zera 390.743
+  chamadas interpretadas antes do save em The Hydra Attacks. Estado inteiro,
+  PCM, ciclos, dez capturas e card coincidem. [VU](evidence/gow1-vu-poseidon.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada e desenhos/VRAM enquanto a fila principal espera. O teste cobre

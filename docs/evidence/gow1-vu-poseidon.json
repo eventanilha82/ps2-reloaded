@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "date": "2026-11-27",
+  "scope": "God of War I VU AOT candidate from Shipwrecked Vessel to the menu at The Hydra Attacks, before writing a save. Full replay from new processes, ARM64 GS/Metal 2x, both with original SPU2 and dummy host audio.",
+  "progression_evidence": "gow1-the-hydra-attacks.json",
+  "build": {
+    "isolated_compiler_receipt": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C135-vu-poseidon/result.json",
+      "sha256": "b7b19bfe2c17f860b6b93f13687e888caa8145e5f4d8da1899f64fb9c0fcc77e"
+    },
+    "recording_inventory": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C135-vu-registry-check.json",
+      "sha256": "44561a3a32d37136b29b398873fa5f5c817f50d9b7f868a4779234557a3740b5"
+    },
+    "replay_that_collected_new_programs": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-continuous-save/result.json",
+      "sha256": "f056a34824fb284ffb39382d4a311033a6f9edc81193006df526775d3d54f876"
+    },
+    "recordings_before_after": [
+      435,
+      514
+    ],
+    "new_recordings_from_replay": 79,
+    "previous_archer_deck_additions_preserved": 26,
+    "compiler": "Existing compile-vu --native-gs and pinned PCSX2 source archive",
+    "runner_sha256_before_after": [
+      "4fed3943d91d027f878a7784e6708a7b2a213dd1b86594433d3ff0d145402aff",
+      "4b488dc367d9348ae5fe446a4896a20ec927cfbd200697b4251d5427f4fdf73f"
+    ]
+  },
+  "cold_replay_pair": {
+    "input_equivalent": true,
+    "runtime_state_input": false,
+    "control_command": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C135-poseidon-control/command.json",
+      "sha256": "eb653e3d37854d814448d0c0c8da8079dd3a6c69c81a2f5b8daa6f557577e896"
+    },
+    "candidate_command": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C135-poseidon-candidate/command.json",
+      "sha256": "17208cf12e9fe30b98e04bfb441523cd56bce0d29f1f72775c61379630290cbc"
+    },
+    "control_receipt": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C135-poseidon-control/result.json",
+      "sha256": "40a1630c72fe98897728ee7bbfa34ee73dd7050d0bd83061d4c0cbbdeb51b916"
+    },
+    "candidate_receipt": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C135-poseidon-candidate/result.json",
+      "sha256": "0cded4daae0eac70f7018c0c624f515184eabdd3687382016ef68d80aebaacd8"
+    },
+    "same_halt": [
+      "24001",
+      "118087785364",
+      "frame limit reached"
+    ],
+    "interpreted_calls_before_after": [
+      390743,
+      0
+    ],
+    "same_whole_state": {
+      "raw_bytes": 42859747,
+      "raw_SHA256": "1e0e253d620577ebf96324544221ba68d4d97653c029266d22736ddaaf3b6b29",
+      "gzip_bytes": 17235970,
+      "gzip_SHA256": "420aa48a31c2dc83340c4bdfad7a822fafd5a07cbc17e8480df6f16371d60be5"
+    },
+    "same_audio": {
+      "WAV_bytes": 76880112,
+      "WAV_SHA256": "2bc2076f8ec9058c95258505df38ed579fa0bfe1d76f494f3fedab74611c6cbc",
+      "PCM_SHA256": "87d69178ca073824d18cacfa61c78235e2e5409a5ddc71d51858052db92d25ab",
+      "header_hex": "52494646e818950457415645666d7420100000000100020080bb000000ee02000400100064617461c4189504"
+    },
+    "matching_captures": 10,
+    "last_capture": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C135-poseidon-candidate/frames/frame_24000.ppm",
+      "sha256": "688a0c1f3d6ad3239273f18cdbc45967f7b4709dfad06aef858071aa9d661ec8"
+    },
+    "same_input_and_output_card_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b"
+  },
+  "limits": [
+    "Private candidate evaluated through this menu on a single input route.",
+    "On-screen FPS, physical audio, sustained performance and later game paths retain their own validation."
+  ]
+}

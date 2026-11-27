@@ -349,6 +349,9 @@ and full campaigns explicit.
   The GoW I candidate retains 435 recordings and adds 26. Two 2× archer-deck
   replays remove 50,894 and 75,072 interpreted calls while retaining equal
   state, PCM, cycles, captures and card. [GoW I](../evidence/gow1-archer-deck.json).
+  Across the longer route through Poseidon, the 514-recording candidate
+  reduces interpreted calls from 390,743 to zero before saving at The Hydra
+  Attacks. Whole state, PCM, cycles, ten captures and card match. [VU](../evidence/gow1-vu-poseidon.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws and VRAM while the main queue waits. The test covers resize and the
