@@ -66,7 +66,8 @@ storage. Fixtures/directories are synthetic; normal user cards never enter tests
 GoW II has real save/close/menu-load cycles at Bathhouse/Palace. Overwrite,
 two slots and interoperability used isolated copies. The GS/Metal candidate
 wrote Return from Hades to empty slot 4 and loaded it and the prior three
-slots through the menu in fresh processes. [Return from Hades](../evidence/gow2-return-from-hades.json).
+slots through the menu in fresh native processes. The original PCSX2 2.8.2
+core loaded slot 4 and returned to the same altar. [Return from Hades](../evidence/gow2-return-from-hades.json).
 
 GoW I covers slot 1 formatting/save/overwrite at Shipwrecked
 Vessel. PCSX2 2.8.2 loaded that save and wrote an empty logical slot 2; new

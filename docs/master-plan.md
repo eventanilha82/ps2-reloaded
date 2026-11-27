@@ -245,7 +245,7 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   além dos três slots de Shipwrecked Vessel. GoW II cruza a ponte de
   Eastern Ramparts em boot novo e retoma do outro lado após derrota na arena.
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
-  A leitura desse slot pelo núcleo original permanece em aberto.
+  O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Ponte](evidence/gow2-eastern-behavior.json) · [Return from Hades](evidence/gow2-return-from-hades.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições

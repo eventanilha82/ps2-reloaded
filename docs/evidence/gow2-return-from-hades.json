@@ -205,8 +205,47 @@
     "visual_result": "At 2×, narrow dark lines recur every 32 output pixels in this capture. The paired 1× image lacks the visible pattern.",
     "cause": "open"
   },
+  "original_core_menu_load": {
+    "version": "PCSX2 2.8.2",
+    "guest_EE_mode": "recompiler",
+    "renderer": "SW1x",
+    "host": "macOS x86_64 / Rosetta",
+    "binary_SHA256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "fresh_process": true,
+    "movie_from_save_state": false,
+    "original_pad_movie_active": true,
+    "card_mount_confirmed": true,
+    "card_before_and_after_SHA256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+    "isolated_card_copy": true,
+    "source_ISO_fully_rehashed": true,
+    "protected_inputs_unchanged": true,
+    "slot": 4,
+    "title_observed": "Return from Hades",
+    "difficulty_observed": "Spartan (Normal)",
+    "game_time_observed": "0:59:46",
+    "date_displayed_reference": "2026-11-27 03:59:23",
+    "menu": {
+      "frame": 2000,
+      "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C131-reference-hades-slot4/frames/God of War II_frame02000.png",
+      "SHA256": "939867b7ba53189f2e1f73a221e86f84d2216d8b25baa5e81deac56a16b6180a"
+    },
+    "return_to_altar": {
+      "frame": 3200,
+      "artifact": ".work/m5-gow2-cold-bridge/2026-11-24/C131-reference-hades-slot4/frames/God of War II_frame03200.png",
+      "SHA256": "cc5240bbb2085cf6bb5dc955a7b4f809813a658b48bedb5087c645429ee5b12b"
+    },
+    "halt": [
+      "4000",
+      "19680130791",
+      "frame limit reached"
+    ],
+    "receipt_SHA256": "c75521319e40e1f0a165e207d6df57ca9d0f9e379fabd66f7797a263bbf33a11",
+    "command_receipt_SHA256": "5a5490ddfc60f36d7414deed2284dae38f170cb6b36880e0534a1916227fd894",
+    "scope": "Original menu readback of the native save, with visible gameplay at the altar."
+  },
   "remaining": {
-    "slot4_original_core_readback": true,
+    "slot4_original_core_readback": false,
     "independent_continuous_progression": true,
     "2x_scaling_defect": true,
     "campaign": true,

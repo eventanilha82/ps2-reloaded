@@ -21,7 +21,7 @@ input identity, not complete compatibility.
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling. Tutorial compared at 1×. Vertical lines reproduced in Hades at 2×. [Return from Hades](../evidence/gow2-return-from-hades.json) |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
-| Saves | Shipwrecked Vessel: native slot 1 format/save/overwrite; bidirectional exchange with PCSX2 2.8.2, which wrote slot 2; both loaded natively from menus; normal cards preserved | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](../evidence/gow2-eastern-ramparts-save.json). Return from Hades adds a native write to empty slot 4 and native menu loads for all four slots. [Return from Hades](../evidence/gow2-return-from-hades.json) |
+| Saves | Shipwrecked Vessel: native slot 1 format/save/overwrite; bidirectional exchange with PCSX2 2.8.2, which wrote slot 2; both loaded natively from menus; normal cards preserved | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](../evidence/gow2-eastern-ramparts-save.json). Return from Hades adds a native write to empty slot 4, native menu loads for all four slots, and original-core readback of slot 4. [Return from Hades](../evidence/gow2-return-from-hades.json) |
 | Timing | Independent comparison pending | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 
@@ -143,10 +143,10 @@ the bridge. Continuous original-reference crossing remains open. [Route and comp
 
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
-boot loads that save from the game menu and returns to the same altar. At
-the first Hades wall, continuous replays at 1× and 2× match in cycles and
-PCM. Vertical lines appear at 2×. Interoperability for this save and 2×
-image acceptance remain open. [Return from Hades](../evidence/gow2-return-from-hades.json).
+boot loads that save from the game menu and returns to the same altar in
+both native AOT and the original PCSX2 2.8.2 core. At the first Hades wall,
+continuous replays at 1× and 2× match in cycles and PCM. The initial 2×
+control shows vertical lines. [Return from Hades](../evidence/gow2-return-from-hades.json).
 
 The compiler adds three VU entries used in the arena, reaching 631
 recordings and 708 functions. Both matched routes retain whole state, PCM,
