@@ -22,7 +22,7 @@ identificam a entrada; não certificam compatibilidade completa.
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
 | Saves | Troca bidirecional em Shipwrecked Vessel. O nativo grava The Hydra Attacks no slot 4 vazio. Os quatro slots carregam no nativo e o núcleo original do PCSX2 carrega o slot 4. [Shipwrecked Vessel](evidence/gow1-save-slot-interop.json) · [The Hydra Attacks](evidence/gow1-the-hydra-attacks.json) | GS/Metal: troca de gravações entre nativo/referência em Bathhouse/Palace. Eastern Ramparts acrescenta um slot vazio gravado no nativo e carregado por ambos em boots novos; slots antigos também carregam no nativo. Cards canônicos preservados. [Troca](evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](evidence/gow2-eastern-ramparts-save.json). Return from Hades acrescenta gravação nativa no slot 4 vazio, releitura nativa dos quatro slots e leitura do slot 4 no núcleo original. [Return from Hades](evidence/gow2-return-from-hades.json) |
-| Timing | Comparação independente pendente | Comparação independente pendente |
+| Timing | Em The Hydra Attacks, dois replays independentes contam 480 vblanks e 480 entradas do último job. O intervalo EE difere em dois ciclos. A homologação geral segue aberta. [Altar](evidence/gow1-hydra-altar-timing.json) | Comparação independente pendente |
 | Campanha completa | Pendente | Pendente |
 
 A escuta limpa nos trechos acima não homologa fidelidade DSP. O diagnóstico

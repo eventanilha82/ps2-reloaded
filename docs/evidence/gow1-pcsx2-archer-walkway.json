@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "date": "2026-11-27",
+  "scope": "God of War I SCUS_973.99 Shipwrecked Vessel slot 3 to the upper archer deck, cabin and outside walkway in the original PCSX2 2.8.2 core. Original in-game input and private card.",
+  "source_card_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+  "reference_platform": "Original PCSX2 2.8.2 EE recompiler, software GS 1x, headless",
+  "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+  "baseline_failure": {
+    "command": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-push-observe/command.json",
+      "sha256": "4a645bebd61a458c1cda9b5e87a745bc177c81dd1ed084f5695bd675bde98224"
+    },
+    "receipt": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-push-observe/result.json",
+      "sha256": "45c9181bc78353512f2cfa3a848395b10e5f8f2ea9622bdce24b8116974eb49a"
+    },
+    "intact_crate": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-push-observe/frames/God of War_frame04248.png",
+      "sha256": "b95c3b1a2f9da6d6cc82fa1e69f002bcc3704659b42eacc16c3abf69a6b8aa7f"
+    },
+    "broken_crate": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-push-observe/frames/God of War_frame04320.png",
+      "sha256": "1b9ed217ba0994e777a92560b53ea0319fdb2f70b559289aa6c705a564555d51"
+    },
+    "observation": "The prior push route loses the crate before the wall. Three charged kicks and a later final alignment preserve it through the jump."
+  },
+  "cold_menu_replay": {
+    "command": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway-cold/command.json",
+      "sha256": "8aa6e22696870d3b9ae1d0970b4d6ceedd12b2d084943a93ba07a43d66bad30e"
+    },
+    "receipt": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway-cold/result.json",
+      "sha256": "049142bd3bdd67824e42d533f050f9fa12f7b7dae7d95401258a4b34a98026d4"
+    },
+    "runtime_state_input": false,
+    "input_segments": 12,
+    "button_intervals": 39,
+    "axis_intervals": 39,
+    "stop": [
+      "7909",
+      "38912904471",
+      "frame limit reached"
+    ],
+    "card_preserved": true,
+    "captures": {
+      "crate_at_wall": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway-cold/frames/God of War_frame05760.png",
+        "sha256": "0ea871645fc89ce57f1d60898016ca6c497fc049bcb0117ca15bbc286c085a55"
+      },
+      "at_ledge": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway-cold/frames/God of War_frame06504.png",
+        "sha256": "7fe3ecf8225c2d8f7f50a8c1a3551124d8dcc7b9fae30c083382fee74f5c52d3"
+      },
+      "archer_deck": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway-cold/frames/God of War_frame06648.png",
+        "sha256": "8aa4b51fe084e865513e3bf815fcd69b99e7c4eafa44c5260b19a92ac1e2aca9"
+      },
+      "cabin": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway-cold/frames/God of War_frame07056.png",
+        "sha256": "3c9ae9a28e319c14fadfa9dbf843f3438a0746ecf2a08a3f9a155f6b4b347aa9"
+      },
+      "outside_walkway": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway-cold/frames/God of War_frame07896.png",
+        "sha256": "c06585faac417b3c1b33afbaa03f5c18ce1f929db2a9d8aa3dafa4482ca3b3dc"
+      }
+    }
+  },
+  "segmented_route": {
+    "command": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway/command.json",
+      "sha256": "80b9e5c50284842c3f3e2f791946ac8ae3bbb3e5ba53d8ef6c88804b7ba9c093"
+    },
+    "receipt": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway/result.json",
+      "sha256": "c87f3bd4adc4d47781681a75ea7a193e5de76ec973dd980b940bc51888e4c0d5"
+    },
+    "stop": [
+      "7909",
+      "38912904471",
+      "frame limit reached"
+    ],
+    "captures": {
+      "three_charged_kicks_then_position_the_crate": [
+        {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-kick-charge/frames/God of War_frame04560.png",
+          "sha256": "f47d8e5a9944ef6537dc1abbd14bfe3225744a351cc6d190a8cb50f92e290d33"
+        },
+        {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-kick-second/frames/God of War_frame05040.png",
+          "sha256": "8d31303efe9abea967e81f5f2e55b47706f477f98411111dc6ade45f7b9df665"
+        },
+        {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-kick-third/frames/God of War_frame05760.png",
+          "sha256": "157cd3a23de6dcd159d06d855e0e06cbef7500ded387a8b4b15480e2949f6d64"
+        }
+      ],
+      "supported_jump": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-quick-climb/frames/God of War_frame06402.png",
+        "sha256": "a18157e793c1e16acd11dfcf6aebef35e3c06f95869e4bce7107b0b11536110e"
+      },
+      "ledge": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-quick-climb/frames/God of War_frame06498.png",
+        "sha256": "2f3d9fc4dee4431967d2051a7da10519252549ca1416e467c50956bde7fbeb39"
+      },
+      "archer_deck": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-archer-pullup/frames/God of War_frame06648.png",
+        "sha256": "cb92c23853ac0a51e5bc361e412dc480a1a795e0be35610bf607894f44c28abf"
+      },
+      "cabin": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-enter-cabin/frames/God of War_frame07056.png",
+        "sha256": "dd8d818acfb0e849de904002a4db30666cd60e72d982e3d787b5e4c221147ecb"
+      },
+      "walkway": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway/frames/God of War_frame07896.png",
+        "sha256": "6e369484da5cc6deda631e9d1e9dca3364062dd4fd63c088351a119e911cc285"
+      }
+    },
+    "cold_capture_comparison_by_segment": {
+      "C136-ref-crate-ready": {
+        "compared": 34,
+        "exact": 34
+      },
+      "C136-ref-kick-charge": {
+        "compared": 20,
+        "exact": 0
+      },
+      "C136-ref-kick-second": {
+        "compared": 20,
+        "exact": 0
+      },
+      "C136-ref-realign-crate": {
+        "compared": 10,
+        "exact": 0
+      },
+      "C136-ref-kick-third": {
+        "compared": 20,
+        "exact": 0
+      },
+      "C136-ref-pull-under-net": {
+        "compared": 12,
+        "exact": 0
+      },
+      "C136-ref-set-box": {
+        "compared": 9,
+        "exact": 0
+      },
+      "C136-ref-quick-climb": {
+        "compared": 12,
+        "exact": 0
+      },
+      "C136-ref-archer-pullup": {
+        "compared": 10,
+        "exact": 0
+      },
+      "C136-ref-enter-cabin": {
+        "compared": 13,
+        "exact": 0
+      },
+      "C136-ref-cabin-angle": {
+        "compared": 12,
+        "exact": 0
+      },
+      "C136-ref-walkway": {
+        "compared": 21,
+        "exact": 0
+      }
+    },
+    "cold_and_resumed_RAM_sha256": [
+      "7d6568be5a3a840e04b95468e26c53107ace28c34fc866373ab4dfc4da161dde",
+      "cc10a6e44175f6567b3d7356c2625555d03ab3a3604b85a94dbd3d5714258b1a"
+    ]
+  },
+  "native_waypoint": {
+    "command": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C133-continuous-exterior/command.json",
+      "sha256": "59f188a66151606b662f3d7e7e3c7da7b22e8638e318ed21b1a0ea49263e46ca"
+    },
+    "receipt": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C133-continuous-exterior/result.json",
+      "sha256": "7dcd1843a05702c7cd3c618ce73de41d27e7ba3f620d15e0abc3be5a46c083b6"
+    },
+    "stop": [
+      "7801",
+      "38381841364",
+      "frame limit reached"
+    ],
+    "outside_walkway": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C133-continuous-exterior/frames/frame_07800.ppm",
+      "sha256": "3703085daf2633334484ade254f44d882aa2f28df28f2410a3cd0aca84f4671e"
+    }
+  },
+  "replay_assembler": {
+    "file": ".work/m5-gow1-continuation/2026-11-27/C136-replay-tools/ps2-c136-compose-reference.py",
+    "sha256": "d8bad19dbd4ab6fc6bd3b9cecdf5f824470fe23b86b4bee7a85acacadb4ca993"
+  },
+  "limits": [
+    "The two engines reach the same landmarks with separately timed input routes. This is not EE state, combat, exact movement or timing equivalence.",
+    "Independent continuation after the outer walkway through Poseidon stays open.",
+    "Audio, displayed pacing, long sessions and physical input retain separate acceptance."
+  ]
+}

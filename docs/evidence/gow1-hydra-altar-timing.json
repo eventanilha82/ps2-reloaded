@@ -1,0 +1,221 @@
+{
+  "format": 1,
+  "date": "2026-11-27",
+  "scope": "SCUS_973.99 The Hydra Attacks slot 4. Independent menu load, original save confirmation cancelled, walk and jump toward the chests; final position beside the health chest.",
+  "baseline_project_commit": "fc684f1b5cbb7128b08f0b8c40df0ba5a8ac6c5d",
+  "backends": [
+    "PS2 Reloaded macOS ARM64 GS/Metal 2x",
+    "Original PCSX2 2.8.2 EE recompiler, software GS 1x"
+  ],
+  "matched_source_card_sha256": "18f3c2479bbbb786e6a4992ce94a90de24ede6b3caa52195d2fccb80223d1de9",
+  "input_offsets_in_resumptions": {
+    "presses": [
+      "60:r2:9",
+      "132:down:8",
+      "176:cross:10",
+      "342:cross:9"
+    ],
+    "axes": [
+      "262:lx:255:76",
+      "340:lx:255:53"
+    ]
+  },
+  "cold_boots": {
+    "start_end_snapshots": {
+      "start": {
+        "native": {
+          "receipt": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot4/result.json",
+            "sha256": "712f4267a05f1cb15ce96b56938a32450c90cd0a6cfdbc8b839e71accd8f1c5a"
+          },
+          "command": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot4/command.json",
+            "sha256": "fa370262eb8d960fb29c26eb346280358091e8e9c1dd027ca7e5c8569cd3ec38"
+          },
+          "stop": [
+            "3121",
+            "15355679764",
+            "frame limit reached"
+          ],
+          "RAM_sha256": "8a6241c4e33cc00c2645ecef655a2c915a3f56a3dfa833f1fc52085040f4f8d6",
+          "counters": {
+            "raw_timer0": 24706,
+            "timer0_epoch": 29032448,
+            "post_wait_timestamp": 29054524,
+            "vblank_total": 3116,
+            "last_job_entries": 3024,
+            "buffer_toggle": 1
+          }
+        },
+        "original": {
+          "receipt": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C134-ref-reload-slot4/result.json",
+            "sha256": "b88d3dacfb33134c3183d5c3e24fef79e9ca30f35ea6eca0a8505668b5558287"
+          },
+          "command": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C134-ref-reload-slot4/command.json",
+            "sha256": "31717fb6b693a234d4f9db7ac03b1ad9a20502950bee7149351b0e2e85ef64e3"
+          },
+          "stop": [
+            "3121",
+            "15355369911",
+            "frame limit reached"
+          ],
+          "RAM_sha256": "6a681c2a4a7935b67b74a84b27c48c9e6e88933d800ed0ca7500c780628c1ef8",
+          "counters": {
+            "raw_timer0": 55592,
+            "timer0_epoch": 27000832,
+            "post_wait_timestamp": 27052813,
+            "vblank_total": 3051,
+            "last_job_entries": 2814,
+            "buffer_toggle": 1
+          }
+        }
+      },
+      "end": {
+        "native": {
+          "receipt": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C136-native-hydra-altar-cold/result.json",
+            "sha256": "d4433125900ba87a206fae1def23b57b1bbdef9b0540b64e12c9e4edcb2b2797"
+          },
+          "command": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C136-native-hydra-altar-cold/command.json",
+            "sha256": "eed646ddeb55d811a640aad19e7c96ed27265d45819ec956c934e0f601417119"
+          },
+          "stop": [
+            "3601",
+            "17717337366",
+            "frame limit reached"
+          ],
+          "RAM_sha256": "0cefa73765c14e0a184ca178c5c447de1c385494e8b0ce618f55ff00586ba8ed",
+          "counters": {
+            "raw_timer0": 50581,
+            "timer0_epoch": 33619968,
+            "post_wait_timestamp": 33667157,
+            "vblank_total": 3596,
+            "last_job_entries": 3504,
+            "buffer_toggle": 1
+          }
+        },
+        "original": {
+          "receipt": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-hydra-altar-cold/result.json",
+            "sha256": "347cef0ecf630f06c9a2876469e677e21a04288a50827181597176c2a151ef59"
+          },
+          "command": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-hydra-altar-cold/command.json",
+            "sha256": "ccf1d28876608b29d34540bff0e6f4b1f701b2ba14ca2ef6a18814a390130b13"
+          },
+          "stop": [
+            "3601",
+            "17717027511",
+            "frame limit reached"
+          ],
+          "RAM_sha256": "aaea91ad3c8758b91b88c1a9b6e036c215a3b209d063ce4315dded0faf6e1d76",
+          "counters": {
+            "raw_timer0": 15844,
+            "timer0_epoch": 31653888,
+            "post_wait_timestamp": 31665411,
+            "vblank_total": 3531,
+            "last_job_entries": 3294,
+            "buffer_toggle": 1
+          }
+        }
+      }
+    },
+    "intervals": {
+      "native": {
+        "frames": 480,
+        "EE_cycles": 2361657602,
+        "vblanks": 480,
+        "last_job_entries": 480,
+        "post_wait_timer_ticks": 4612633
+      },
+      "original": {
+        "frames": 480,
+        "EE_cycles": 2361657600,
+        "vblanks": 480,
+        "last_job_entries": 480,
+        "post_wait_timer_ticks": 4612598
+      }
+    },
+    "runtime_state_inputs": false
+  },
+  "samples": {
+    "save_prompt_cold": {
+      "native": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-native-hydra-altar-cold/frames/frame_03240.ppm",
+        "sha256": "9abc7e06a1d51f51c43e1d151c22d43fd0465c20d2d65062a9678b6e2056c9a2"
+      },
+      "original": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-hydra-altar-cold/frames/God of War_frame03240.png",
+        "sha256": "83c069c813bbff7917b8ea2105eefc9abccdfa8945dd0917b92baf6e162248fb"
+      }
+    },
+    "no_selected_resumed": {
+      "native": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-native-hydra-altar/frames/frame_03288.ppm",
+        "sha256": "8b6f20f96145275d8c1536281e3b899afd95f4fa7429d9a0176c685b106405fb"
+      },
+      "original": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-hydra-altar/frames/God of War_frame03288.png",
+        "sha256": "a02b6f0d93115887f8a3452adefbe311a493eaa3e29f0ceb35f83072c271b558"
+      }
+    },
+    "returned_to_altar_cold": {
+      "native": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-native-hydra-altar-cold/frames/frame_03360.ppm",
+        "sha256": "3010d8ea1a36e134664e57a5eab51973ba4022691aed9d2197f28ee7a1176a0d"
+      },
+      "original": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-hydra-altar-cold/frames/God of War_frame03360.png",
+        "sha256": "59937bddd70a767527e2fa1b7f6483fa48e6d6ef54b47be40cc33b80d26dd796"
+      }
+    },
+    "health_chest_cold": {
+      "native": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-native-hydra-altar-cold/frames/frame_03600.ppm",
+        "sha256": "61e746ca3734ac91699ae13c179f7a0c05b72aaec2cda173518a7fcbe1c828c8"
+      },
+      "original": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-hydra-altar-cold/frames/God of War_frame03600.png",
+        "sha256": "7e34beff2212dd8497426bf097867592fa115ff46124047d72f074c4d6b2c69f"
+      }
+    }
+  },
+  "resumed_vs_cold_in_each_engine": {
+    "native": {
+      "source": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-native-hydra-altar/result.json",
+        "sha256": "cf65a4a14f9d5b1415425b8f3d03240a0d5efcecffe0340fdd5da8d9c1c31e9b"
+      },
+      "common_captures": 4,
+      "exact_matches": 4,
+      "whole_state_matches": true
+    },
+    "original": {
+      "source": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-hydra-altar/result.json",
+        "sha256": "f3b2235d4964df29653825bbc0cc0602a1dc45c67bc36c603822dab36478ca42"
+      },
+      "common_captures": 4,
+      "exact_matches": 1,
+      "RAM_bytes_different": 125892
+    }
+  },
+  "raw_RAM_byte_differences_between_engines": {
+    "bytes_compared_per_endpoint": 33554432,
+    "start": 6420820,
+    "end": 7077935
+  },
+  "prior_counter_location_evidence": "ee-pc-alignment.json",
+  "reader": {
+    "file": ".work/m5-gow1-continuation/2026-11-27/C136-replay-tools/altar-proof.py",
+    "sha256": "5746fb5e8e9aba3ad30e61ba5a3eee560b0c6adcf4ebafcaf72bb9e8a4b4988c"
+  },
+  "limits": [
+    "Raw EE totals and endpoint observations. Absolute phases and guest PCs were not aligned for these captures.",
+    "The matched increments do not qualify global timing, memory, physics, or on-screen performance.",
+    "All runs use private card copies. Physical audio, window presentation and physical pad acceptance are separate."
+  ]
+}

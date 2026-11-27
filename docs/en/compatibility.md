@@ -22,7 +22,7 @@ input identity, not complete compatibility.
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
 | Saves | Bidirectional exchange at Shipwrecked Vessel. The native build writes The Hydra Attacks to empty slot 4. All four slots load natively and the original PCSX2 core loads slot 4. [Shipwrecked Vessel](../evidence/gow1-save-slot-interop.json) · [The Hydra Attacks](../evidence/gow1-the-hydra-attacks.json) | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](../evidence/gow2-eastern-ramparts-save.json). Return from Hades adds a native write to empty slot 4, native menu loads for all four slots, and original-core readback of slot 4. [Return from Hades](../evidence/gow2-return-from-hades.json) |
-| Timing | Independent comparison pending | Independent comparison pending |
+| Timing | At The Hydra Attacks, two independent replays count 480 vblanks and 480 last-job entries. EE intervals differ by two cycles. Full timing acceptance remains open. [Altar](../evidence/gow1-hydra-altar-timing.json) | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 
 Clean listening in the segments above does not accept DSP fidelity. The

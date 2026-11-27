@@ -217,6 +217,11 @@ open while independent work may continue.
   [C52](../evidence/iop-dma-irq.json).
 - [ ] Compare both games' EE/FPU/RAM states, physics, collisions, AI,
   animation, timing and AV sync with independent references.
+  At The Hydra Attacks, both menu replays cancel the save prompt and reach
+  the same chests. Both count 480 vblanks and 480 last-job entries in 480 frames.
+  EE intervals differ by two cycles. Post-vblank timestamp increments differ
+  by 35 ticks.
+  RAM and absolute phase differ. [Altar](../evidence/gow1-hydra-altar-timing.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
@@ -241,9 +246,10 @@ open while independent work may continue.
   hsync/blanking and timers beyond steady cadence.
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the continuous native replay from slot 3 reaches The Hydra Attacks.
-  The original core reads the new save. It confirms the crate on the lower
-  deck and still needs to reproduce the upper route through Poseidon.
-  [Archer deck](../evidence/gow1-archer-deck.json) · [Save](../evidence/gow1-the-hydra-attacks.json).
+  From the same slot, a continuous original-core replay climbs the archer
+  deck, crosses the cabin and reaches the walkway. The original core reads
+  the new save. Independent progression between the walkway and Poseidon
+  remains open. [Walkway](../evidence/gow1-pcsx2-archer-walkway.json) · [Save](../evidence/gow1-the-hydra-attacks.json).
   GoW II crosses the Eastern
   Ramparts bridge from a fresh boot and restarts on the far side after defeat
   in the arena. The candidate defeats the Colossus and writes/loads slot 4 at

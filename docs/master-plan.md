@@ -220,6 +220,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C52](evidence/iop-dma-irq.json).
 - [ ] Comparar estados EE/FPU/RAM e comportamento de física, colisões, IA,
   animação, timing e AV sync dos dois jogos com referência independente.
+  Em The Hydra Attacks, os dois replays de menu cancelam o save e chegam aos
+  mesmos baús. Em 480 quadros, ambos contam 480 vblanks e 480 entradas do último
+  job. Os intervalos diferem por dois ciclos de EE e por 35 ticks do timestamp pós-vblank.
+  A RAM e a fase absoluta divergem. [Altar](evidence/gow1-hydra-altar-timing.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -244,9 +248,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
   Em GoW I, o replay contínuo nativo desde o slot 3 chega a The Hydra Attacks.
-  O núcleo original lê o novo save. Ele confirma a caixa no convés inferior
-  e ainda precisa reproduzir a rota pelo convés superior até Poseidon.
-  [Convés](evidence/gow1-archer-deck.json) · [Save](evidence/gow1-the-hydra-attacks.json).
+  Desde o mesmo slot, o replay contínuo no núcleo original sobe o convés
+  dos arqueiros, atravessa a cabine e chega à passarela. O núcleo original
+  lê o novo save. A progressão independente entre a passarela e Poseidon
+  segue aberta. [Passarela](evidence/gow1-pcsx2-archer-walkway.json) · [Save](evidence/gow1-the-hydra-attacks.json).
   GoW II cruza a ponte de
   Eastern Ramparts em boot novo e retoma do outro lado após derrota na arena.
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
