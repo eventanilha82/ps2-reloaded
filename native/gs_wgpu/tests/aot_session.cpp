@@ -178,6 +178,9 @@ template<class Backend> std::vector<u32> read(Backend& backend, unsigned path) {
         {GIF_A_D_REG_TRXREG, 64ULL | (64ULL << 32)}, {GIF_A_D_REG_TRXDIR, 1}})); return backend.fifo();
 }
 #include "rta_clear.inc"
+#ifdef PS2_RELOADED_GS_METAL
+#include "sprite_copy_coverage.inc"
+#endif
 struct Result { std::vector<u32> fifo, display; u32 width = 0, height = 0; };
 template<class Backend> Result scenario(Backend& backend, unsigned path, bool restore = true) {
     constexpr u32 seed = 0x806020a0, suffix = 0x80a040d0, mutation = 0x8040a020;
@@ -457,7 +460,9 @@ int main(int argc, char** argv) {
         { UI ui; Subject subject(context, 1); target_history_checks(subject); }
 #ifdef PS2_RELOADED_GS_METAL
         for (unsigned scale : {1u, 2u, 4u}) {
-            UI ui; Subject subject(context, scale); frame_history_fixture::checks(subject.session);
+            UI ui; Subject subject(context, scale);
+            frame_history_fixture::checks(subject.session);
+            sprite_copy_coverage(subject, scale);
         }
         target_pixels_checks();
         dirty_union_checks();

@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "date": "2026-11-27",
+  "scope": "Native GS sprite-copy coverage for equal-scale, equal-format linear FST render-target copies at one texel per pixel.",
+  "derived_frontend_SHA256": "f9dccaa33bd5370072ee531e3cf8bca2b5aca5339a4596db433ba0dfb9413850",
+  "GS_recipe_SHA256": "2d9bb6a8cd0bdf073c47cba6a65f9f5fb41b63b3dd1d70ee48d71683987e9713",
+  "component_origin_SHA256": "d3052b8c005cdd7e022c9862f3de4760bcfeb89c6fb29a89a883a8f17cc9ada4",
+  "criterion": {
+    "native_coverage": "Integer samples in [start, end) with positions relative to XYOFFSET.",
+    "operation": "Extend a fractional far edge to ceil in native pixel coordinates and increment U or V by the same amount.",
+    "eligibility": "Upscaled GS sprite, linear FST, different same-format same-scale targets, positive 1:1 XY/UV slopes, both near edges integral.",
+    "game_profile_required": false,
+    "texture_or_channel_shuffle_path": false
+  },
+  "geometry": {
+    "original_fixed_point_sample": {
+      "x_start": 256,
+      "x_end": 504,
+      "next_x_start": 512,
+      "fractional_bits": 4
+    },
+    "equivalent_pixels": [
+      16,
+      31.5,
+      32
+    ],
+    "observed_in": ".work/m5-gow2-cold-bridge/2026-11-24/C131-hades-sprite-trace/stderr.log",
+    "trace_preserved_image_audio_and_state": true,
+    "matching_PCSX2_align_sprite_experiment": true
+  },
+  "synthetic_metal": {
+    "internal_scales": [
+      1,
+      2,
+      4
+    ],
+    "checked_X_and_Y": true,
+    "gradient_source": true,
+    "native_hole_preserved": true,
+    "comparison_pixels": 258048,
+    "control_divergent_pixels": 1920,
+    "corrected_divergent_pixels": 0,
+    "normal_native_suite": "RESULT session_cases=18349 checks=2203416926 failures=0 host_errors=0",
+    "optional_strict_upscaled_RTA_history": {
+      "compared_cases": 288,
+      "unchanged_outcome_per_case": true,
+      "by_backend": [
+        {
+          "backend": "session",
+          "scale": 1,
+          "cases": 32,
+          "failed_cases": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 1,
+          "cases": 32,
+          "failed_cases": 0
+        },
+        {
+          "backend": "session",
+          "scale": 2,
+          "cases": 32,
+          "failed_cases": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 2,
+          "cases": 32,
+          "failed_cases": 32
+        },
+        {
+          "backend": "session",
+          "scale": 4,
+          "cases": 32,
+          "failed_cases": 0
+        },
+        {
+          "backend": "Metal",
+          "scale": 4,
+          "cases": 32,
+          "failed_cases": 32
+        }
+      ],
+      "remaining_failed_cases": 64,
+      "remaining_mismatched_values": 95876
+    }
+  },
+  "retail_builds": {
+    "gow2_executable_SHA256": "907a5af25b8f73c7bf6aea01c77c1f0539f5ab99570ce8a3cddea4948a3e8620",
+    "gow1_executable_SHA256": "4fed3943d91d027f878a7784e6708a7b2a213dd1b86594433d3ff0d145402aff",
+    "build_method": "release CLI refresh-runtime --native-gs on isolated existing AOT profiles",
+    "CLI_release_headless_4x": {
+      "gow1": {
+        "stop": [
+          "600",
+          "2955006364",
+          "frame limit reached"
+        ],
+        "log_SHA256": "59786099de67e20974948d07add6875c1eb19269c93085e1bab800b9af258e7a"
+      },
+      "gow2": {
+        "stop": [
+          "600",
+          "2955006364",
+          "frame limit reached"
+        ],
+        "log_SHA256": "ab040739693cf9a36ee11879617c554539dda4f8aa6af4f25e06e6d953fceaa2"
+      }
+    },
+    "GoW_I_matched_current_core_2x": {
+      "all_equal": true,
+      "comparison": {
+        "state": true,
+        "images": true,
+        "audio": true,
+        "stop": true,
+        "card_after_SHA256": true,
+        "VU_interpreted_calls": true
+      },
+      "control_runner_SHA256": "31c9077da02225a69507976bd774e79ffa63ec3e9d82e3c191f27a70ca33d0ec",
+      "candidate_runner_SHA256": "4fed3943d91d027f878a7784e6708a7b2a213dd1b86594433d3ff0d145402aff",
+      "link_and_replay_receipt_SHA256": "33b34bd9462b891699fd9800fb48d5f16c123fd62ba12170bf72dd0fbbeb3cbe"
+    },
+    "GoW_II_Return_from_Hades_slot4": {
+      "fresh_menu_boot": true,
+      "card_SHA256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "image_audio_cycles_and_whole_state_equal": true
+    }
+  },
+  "retail_Hades_1x": {
+    "resume_frame": 76689,
+    "image_PCM_cycles_whole_state_equal": true,
+    "image": {
+      "frame": 76725,
+      "dimensions": [
+        512,
+        448
+      ],
+      "path": ".work/m5-gow2-cold-bridge/2026-11-24/C131-production-hades-1x/frames/frame_76725.ppm",
+      "SHA256": "c157c241001e4443b91609ed7da84e0bb4c992715d41bece55ff475d55c058ad"
+    }
+  },
+  "retail_Hades_2x": {
+    "mode": "same_scale_state_restore",
+    "control_image": {
+      "frame": 76725,
+      "dimensions": [
+        1024,
+        896
+      ],
+      "path": ".work/m5-gow2-cold-bridge/2026-11-24/C130-hades-image-2x/frames/frame_76725.ppm",
+      "SHA256": "ee1e009961b353477fd4fe84ded5600abc3e10d604ae519ac53a31c7230e7dfa"
+    },
+    "corrected_image": {
+      "frame": 76725,
+      "dimensions": [
+        1024,
+        896
+      ],
+      "path": ".work/m5-gow2-cold-bridge/2026-11-24/C131-production-hades-2x/frames/frame_76725.ppm",
+      "SHA256": "82f0ed82544903e9130a1fc31f725b0f32877ef653f69eae1c7a8db99971da6f"
+    },
+    "median_periodic_red_channel_drop": [
+      7.077747,
+      0.034916
+    ],
+    "changed_pixels": 81672,
+    "changed_pixels_by_column_phase": {
+      "0": 6321,
+      "1": 648,
+      "27": 940,
+      "28": 8390,
+      "29": 20655,
+      "30": 25791,
+      "31": 18927
+    },
+    "stop": [
+      "76726",
+      "377501112364",
+      "frame limit reached"
+    ],
+    "PCM_SHA256_equal": "e75f32fb41d6fda0119700d424204879e90e46e4d51be5879728cb48f382666b",
+    "card_SHA256_equal": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+    "VU_interpreted_calls": 0,
+    "state_comparison": {
+      "bytes_equal_outside_GS": 37909805,
+      "GS_payload_changed": true
+    }
+  },
+  "retail_Hades_4x": {
+    "mode": "continuous_from_Eastern_Ramparts",
+    "control_image": {
+      "frame": 76689,
+      "dimensions": [
+        2048,
+        1792
+      ],
+      "path": ".work/m5-gow2-cold-bridge/2026-11-24/C131-hades-4x-control/frames/frame_76689.ppm",
+      "SHA256": "8a290c5aa3c6c6df78c7da6794ce2107ad118b46e0897e2b5937e27dc0ed1e49"
+    },
+    "corrected_image": {
+      "frame": 76689,
+      "dimensions": [
+        2048,
+        1792
+      ],
+      "path": ".work/m5-gow2-cold-bridge/2026-11-24/C131-hades-4x-production/frames/frame_76689.ppm",
+      "SHA256": "8fda6926ce46226200d9ce9b70092236ca4c981b50f68bfc5dbd946f0750db67"
+    },
+    "median_periodic_red_channel_drop": [
+      2.043256,
+      0.02
+    ],
+    "changed_pixels": 222005,
+    "changed_pixels_by_column_phase": {
+      "0": 5024,
+      "1": 632,
+      "54": 232,
+      "55": 3149,
+      "56": 10021,
+      "57": 20589,
+      "58": 31552,
+      "59": 39155,
+      "60": 40016,
+      "61": 34021,
+      "62": 23765,
+      "63": 13849
+    },
+    "stop": [
+      "76690",
+      "377323988044",
+      "frame limit reached"
+    ],
+    "PCM_SHA256_equal": "61f3f268e2d5e016ff114efabd4c2d5b3f8ffcd19e222c58677312423a41ff6f",
+    "card_SHA256_equal": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+    "VU_interpreted_calls": 0,
+    "state_comparison": {
+      "bytes_equal_outside_GS": 37909943,
+      "GS_payload_changed": true
+    }
+  },
+  "remaining_scope": [
+    "Displayed frame pacing and audio",
+    "Full fidelity in other scenes and render paths",
+    "Native Linux and Windows retail validation"
+  ]
+}

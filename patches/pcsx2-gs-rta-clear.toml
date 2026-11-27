@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Native RTA clear quantization and conservative physical work coverage.
+# Native RTA clear and physical draw coverage, including upscaled sprite copies.
 # Preserve original geometry; prepare growing targets before their consumers.
 [[files]]
 path = "pcsx2/GS/Renderers/HW/GSRendererHW.cpp"
 before_sha256 = "d897b940c87d92035b1c70dc7e2fdbde27c583d014d8f0ce265986c8f72169a6"
-after_sha256 = "ba6ae13ae858a6a0d14de6144e20e702528b60fd97a9eed729f0c6a80bfe73d2"
+after_sha256 = "f9dccaa33bd5370072ee531e3cf8bca2b5aca5339a4596db433ba0dfb9413850"
 
 [[files.edits]]
 before = '''
@@ -188,4 +188,48 @@ after = '''
 					clear_c = (clear_c & 0xFFFFFF) | (new_alpha << 24);
 					rt->m_rt_alpha_scale = true;
 				}
+'''
+
+[[files.edits]]
+before = '''
+		// Noting to do if no texture is sampled
+		if (PRIM->FST && draw_sprite_tex && m_process_texture)
+'''
+after = '''
+		else if (!skip_draw && src && src->m_from_target && src->m_from_target != rt &&
+			src->m_scale == rt->GetScale() && src->m_from_target_TEX0.PSM == m_cached_ctx.TEX0.PSM &&
+			m_cached_ctx.TEX0.PSM == rt->m_TEX0.PSM && !m_texture_shuffle && !m_channel_shuffle &&
+			draw_sprite_tex && m_process_texture && PRIM->FST && m_vt.IsLinear())
+		{
+			// GS sprites cover integer samples in [start, end). On upscaled
+			// one-to-one copies, extend a fractional end to the native pixel
+			// boundary and move UV by the same amount to keep its mapping.
+			const auto extend_edge = [](u16& end, u16& texel_end, u16 offset)
+			{
+				const int padding = (int(offset) - int(end)) & 15;
+				if (padding && int(end) + padding <= 0xffff && int(texel_end) + padding <= 0x3fff)
+				{
+					end += padding;
+					texel_end += padding;
+				}
+			};
+
+			for (u32 i = 0; i + 1 < idx_buff.tail; i += 2)
+			{
+				const auto& first = v[idx_buff.buff[i]];
+				auto& last = v[idx_buff.buff[i + 1]];
+				const int width = int(last.XYZ.X) - first.XYZ.X;
+				const int height = int(last.XYZ.Y) - first.XYZ.Y;
+				if (width <= 0 || height <= 0 || width != int(last.U) - first.U || height != int(last.V) - first.V ||
+					((int(first.XYZ.X) - int(context->XYOFFSET.OFX)) & 15) ||
+					((int(first.XYZ.Y) - int(context->XYOFFSET.OFY)) & 15))
+					continue;
+
+				extend_edge(last.XYZ.X, last.U, context->XYOFFSET.OFX);
+				extend_edge(last.XYZ.Y, last.V, context->XYOFFSET.OFY);
+			}
+		}
+
+		// Noting to do if no texture is sampled
+		if (PRIM->FST && draw_sprite_tex && m_process_texture)
 '''

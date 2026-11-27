@@ -265,6 +265,11 @@ and full campaigns explicit.
 
 ### M6 — GPU, performance and quality
 
+- [x] Metal at 1×/2×/4× preserves native coverage at fractional edges
+  and gaps in one-to-one GS copies. Hades lines disappear in
+  the 2×/4× replay. Window, AV/FPS and broader fidelity retain
+  separate acceptance. [Evidence](../evidence/gs-sprite-copy-coverage.json).
+
 - [x] C83 Vulkan feedback: retain attachment setup when the frontend removes
   barriers with fetch. Own literal DATE/transparency cases on Metal/Vulkan
   and finite GoW I menu control; wider fidelity, depth, alpha second pass

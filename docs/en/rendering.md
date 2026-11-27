@@ -555,6 +555,25 @@ During transitions/occlusion, GS work submits without presentation; recovery
 and failures preserve the SDL delegate.
 [Mechanism and concurrency limits](audio-timing.md#ui-and-gs-consumer).
 
+## GS coverage for one-to-one copies
+
+The GS covers integer samples between a sprite's inclusive start and
+exclusive end. In Hades one strip starts at x=16 and ends at x=31.5.
+The next starts at x=32. Scaling those fractional positions directly leaves
+uncovered columns.
+
+The frontend applies native coverage to linear fixed-UV copies between
+distinct render targets with the same format and scale. For an integer
+start and a one-texel-per-pixel step along both axes, it rounds the far
+edge up in `XYOFFSET`-relative coordinates and adds the same delta to U
+or V. Sampling and native gaps are preserved.
+
+The Metal fixture covers X, Y and a native gap at 1×, 2× and 4×. The
+final executable preserves the 1× replay image and state. The lines
+disappear from the Hades replay at 2× and 4×, with matching cycles and
+PCM within each pair. Windowed pacing and physical audio remain open.
+[Evidence](../evidence/gs-sprite-copy-coverage.json).
+
 ## Resolution and limits
 
 Internal scaling multiplies the GS grid; window size/HiDPI controls

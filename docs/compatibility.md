@@ -18,7 +18,7 @@ identificam a entrada; não certificam compatibilidade completa.
 | Boot nativo | Executado | Executado |
 | Menu | New/Load funcionais | New/Load funcionais |
 | Gameplay | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel verificados no executável histórico (Mortal); revalidação da progressão após revisões EE em aberto | O candidato GS/Metal cruza a ponte de Eastern Ramparts, vence o Colosso e chega ao altar após Hades |
-| Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais. Tutorial comparado em 1×. Linhas verticais reproduzidas em Hades em 2×. [Return from Hades](evidence/gow2-return-from-hades.json) |
+| Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais. Tutorial comparado em 1×. Linhas de cópia em Hades corrigidas no replay em 2× e 4×. [Evidência GS](evidence/gs-sprite-copy-coverage.json) |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
 | Saves | Shipwrecked Vessel: formatação/save/sobrescrita nativos no slot 1; troca bidirecional com PCSX2 2.8.2, que gravou o slot 2; ambos carregados nativamente pelo menu; cards normais preservados | GS/Metal: troca de gravações entre nativo/referência em Bathhouse/Palace. Eastern Ramparts acrescenta um slot vazio gravado no nativo e carregado por ambos em boots novos; slots antigos também carregam no nativo. Cards canônicos preservados. [Troca](evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](evidence/gow2-eastern-ramparts-save.json). Return from Hades acrescenta gravação nativa no slot 4 vazio, releitura nativa dos quatro slots e leitura do slot 4 no núcleo original. [Return from Hades](evidence/gow2-return-from-hades.json) |
@@ -145,8 +145,11 @@ A travessia em boot contínuo na referência segue em aberto. [Rota e comparaç�
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original
-PCSX2 2.8.2. Na primeira parede de Hades, replays contínuos em 1× e 2× têm
-os mesmos ciclos e PCM. Linhas verticais aparecem em 2× no controle inicial. [Return from Hades](evidence/gow2-return-from-hades.json).
+PCSX2 2.8.2. [Return from Hades](evidence/gow2-return-from-hades.json).
+
+Na primeira parede de Hades, a cobertura das cópias do GS elimina
+as linhas verticais em 2× e 4×. O replay contínuo em 4× preserva
+ciclos e PCM. [Evidência GS](evidence/gs-sprite-copy-coverage.json).
 
 O compilador acrescenta três entradas VU usadas na arena, totalizando 631
 gravações e 708 funções. As duas rotas comparadas preservam estado inteiro,

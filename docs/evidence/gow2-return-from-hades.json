@@ -203,7 +203,8 @@
       }
     ],
     "visual_result": "At 2×, narrow dark lines recur every 32 output pixels in this capture. The paired 1× image lacks the visible pattern.",
-    "cause": "open"
+    "cause": "Fractional far edges of one-to-one render-target sprite copies leave uncovered columns at higher scales.",
+    "followup": "gs-sprite-copy-coverage.json"
   },
   "original_core_menu_load": {
     "version": "PCSX2 2.8.2",
@@ -247,7 +248,7 @@
   "remaining": {
     "slot4_original_core_readback": false,
     "independent_continuous_progression": true,
-    "2x_scaling_defect": true,
+    "2x_scaling_defect": false,
     "campaign": true,
     "M5_complete": false,
     "M6_complete": false,

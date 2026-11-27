@@ -214,6 +214,7 @@ pub(crate) fn component(
         "tests/metal_startup.inc",
         "tests/metal_init_delay.inc",
         "tests/rta_clear.inc",
+        "tests/sprite_copy_coverage.inc",
         "tests/color_clip_clear.inc",
         "tests/partial_growth.inc",
         "tests/target_history.inc",

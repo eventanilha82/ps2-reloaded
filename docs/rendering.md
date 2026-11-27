@@ -567,6 +567,25 @@ adquirir a imagem. Durante transições/oclusão, o trabalho GS é submetido sem
 apresentação; retomada e falhas preservam o delegate SDL.
 [Mecanismo e limites de concorrência](audio-timing.md#ui-e-consumidor-gs).
 
+## Cobertura das cópias 1:1 no GS
+
+O GS cobre as amostras inteiras entre o início inclusivo e o fim exclusivo
+de um sprite. Em Hades, uma tira começa em x=16 e termina em x=31,5.
+A próxima começa em x=32. Ampliar essas posições fracionárias direto
+deixa colunas descobertas.
+
+O frontend aplica a cobertura nativa a cópias lineares com UV fixo entre
+render targets distintos de formato e escala iguais. Com início inteiro
+e passo de um texel por pixel nos dois eixos, arredonda a borda final
+para cima em coordenadas relativas ao `XYOFFSET` e soma o mesmo delta
+em U ou V. Isso conserva a amostragem e as lacunas nativas.
+
+O teste Metal cobre X, Y e uma lacuna nativa em 1×, 2× e 4×. O binário
+final preserva imagem e estado do trecho em 1×. As linhas somem no
+replay de Hades em 2× e 4×, com ciclos e PCM iguais dentro de cada par.
+O teste de janela, áudio físico e cadência permanece aberto.
+[Evidência](evidence/gs-sprite-copy-coverage.json).
+
 ## Resolução e limites
 
 A escala interna multiplica a grade do GS; tamanho de janela/HiDPI controla

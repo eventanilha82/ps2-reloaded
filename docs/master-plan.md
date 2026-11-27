@@ -267,6 +267,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
 
 ### M6 — GPU, desempenho e qualidade
 
+- [x] O Metal em 1×/2×/4× conserva a cobertura nativa das bordas fracionárias
+  e as lacunas nas cópias 1:1 do GS. As linhas de Hades
+  somem no replay em 2×/4×. Janela, AV/FPS e fidelidade ampliada
+  continuam com aceite próprio. [Evidência](evidence/gs-sprite-copy-coverage.json).
+
 - [x] Feedback Vulkan C83: conservar configuração de anexos quando o frontend
   dispensa barreiras com fetch. Casos próprios DATE/transparência literais em
   Metal/Vulkan e controle finito de menu GoW I; fidelidade, profundidade,
