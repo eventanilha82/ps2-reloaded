@@ -239,7 +239,10 @@ open while independent work may continue.
   formats/cycles, DMA chains/IRQs and concurrency; check CRT phases,
   hsync/blanking and timers beyond steady cadence.
 - [ ] Extend save points/progression and interoperability combinations
-  beyond the three Shipwrecked Vessel slots. GoW II crosses the Eastern
+  beyond the three Shipwrecked Vessel slots. GoW I climbs the archer deck
+  and reaches the walkway from slot 3. PCSX2 confirms the crate on the
+  lower deck. The next GoW I save and independent climb remain open.
+  [GoW I](../evidence/gow1-archer-deck.json). GoW II crosses the Eastern
   Ramparts bridge from a fresh boot and restarts on the far side after defeat
   in the arena. The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
@@ -341,6 +344,9 @@ and full campaigns explicit.
   631 recordings and 708 functions. Two routes retain whole state, PCM, cycles,
   image and card, reducing interpreted calls from 753 and 853 to zero.
   [Bridge](../evidence/gow2-eastern-behavior.json) · [Arena](../evidence/vu-aot-gow2.json).
+  The GoW I candidate retains 435 recordings and adds 26. Two 2× archer-deck
+  replays remove 50,894 and 75,072 interpreted calls while retaining equal
+  state, PCM, cycles, captures and card. [GoW I](../evidence/gow1-archer-deck.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws and VRAM while the main queue waits. The test covers resize and the

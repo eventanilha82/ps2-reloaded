@@ -17,7 +17,7 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New/Load work | New/Load work |
-| Gameplay | First two Hydra encounters/QTEs and route to Shipwrecked Vessel verified on the historical executable (Mortal); progression after EE revisions needs revalidation | The GS/Metal candidate crosses the Eastern Ramparts bridge, defeats the Colossus and reaches the altar after Hades |
+| Gameplay | The current build loads Shipwrecked Vessel through the menu, solves the crate puzzle and reaches the walkway past the archer deck (Mortal). Earlier progression retains its historical qualification. [Scope](../evidence/gow1-archer-deck.json) | The GS/Metal candidate crosses the Eastern Ramparts bridge, defeats the Colossus and reaches the altar after Hades |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling. Tutorial compared at 1×. Hades copy seams fixed in the 2× and 4× replays. [GS evidence](../evidence/gs-sprite-copy-coverage.json) |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |

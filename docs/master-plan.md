@@ -242,7 +242,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   formatos/ciclos, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade
-  além dos três slots de Shipwrecked Vessel. GoW II cruza a ponte de
+  além dos três slots de Shipwrecked Vessel. GoW I sobe o convés dos
+  arqueiros e chega à passarela desde o slot 3. O PCSX2 confirma a caixa no
+  convés inferior. A próxima gravação de GoW I e a subida independente seguem
+  abertas. [GoW I](evidence/gow1-archer-deck.json). GoW II cruza a ponte de
   Eastern Ramparts em boot novo e retoma do outro lado após derrota na arena.
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
@@ -344,6 +347,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   631 gravações e 708 funções. Duas rotas conservam estado inteiro, PCM,
   ciclos, imagem e card, com chamadas interpretadas de 753 e 853 para zero.
   [Ponte](evidence/gow2-eastern-behavior.json) · [Arena](evidence/vu-aot-gow2.json).
+  O candidato GoW I conserva as 435 gravações e acrescenta 26. As duas rotas
+  2× do convés zeram 50.894 e 75.072 chamadas interpretadas, com igualdade
+  de estado, PCM, ciclos, imagens e card. [GoW I](evidence/gow1-archer-deck.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada e desenhos/VRAM enquanto a fila principal espera. O teste cobre
