@@ -76,10 +76,15 @@ Experimental GS/Metal adds native slot 3 creation and reference-written
 slot 2 overwrite. The original PCSX2 core loads all three slots through menus.
 It also overwrites slot 3; fresh native and reference boots load that write
 and reach gameplay with the same saved game time. Every persistence load uses
-original menus without input snapshots; checkpoints only stage save dialogs.
-Normal cards and the interchange baseline stay intact. Coverage is limited
-to this save point. [Native writes](../evidence/gow1-save-slots.json) ·
+original menus without input snapshots. Normal cards and the interchange
+baseline stay intact.
+[Native writes](../evidence/gow1-save-slots.json) ·
 [Independent readback and roundtrip](../evidence/gow1-save-slot-interop.json).
+
+A continuous native replay from slot 3 writes The Hydra Attacks to
+empty slot 4. All four slots load in fresh native processes. The original
+PCSX2 core reads the new slot and returns to the same altar.
+[The Hydra Attacks](../evidence/gow1-the-hydra-attacks.json).
 
 Original PCSX2 input replay uses a fixed initial RTC of March 4, 2020 when
 manual RTC is disabled. This condition explains the roundtrip write's date.

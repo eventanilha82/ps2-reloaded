@@ -201,7 +201,8 @@ open while independent work may continue.
   original reference from different checkpoints. This is not whole-state or
   timing equality. [Progression](../evidence/gow1-hydra-c47.json).
 - [x] Real save/load in both games. GoW I qualifies three slots at
-  Shipwrecked Vessel. GoW II qualifies three across Bathhouse/Palace: reference
+  Shipwrecked Vessel and slot 4 at [The Hydra Attacks](../evidence/gow1-the-hydra-attacks.json).
+  GoW II qualifies three across Bathhouse/Palace: reference
   creates the third, native overwrites it and both read the final card through
   fresh menu boots. Eastern Ramparts adds a third point: a native write to
   an empty slot and readback of that same card in fresh boots of both runtimes;
@@ -238,11 +239,12 @@ open while independent work may continue.
 - [ ] Extend unmasked VIF and partial execution beyond the V4_32 subset,
   formats/cycles, DMA chains/IRQs and concurrency; check CRT phases,
   hsync/blanking and timers beyond steady cadence.
-- [ ] Extend save points/progression and interoperability combinations
-  beyond the three Shipwrecked Vessel slots. GoW I climbs the archer deck
-  and reaches the walkway from slot 3. PCSX2 confirms the crate on the
-  lower deck. The next GoW I save and independent climb remain open.
-  [GoW I](../evidence/gow1-archer-deck.json). GoW II crosses the Eastern
+- [ ] Extend save points/progression and interoperability combinations.
+  In GoW I, the continuous native replay from slot 3 reaches The Hydra Attacks.
+  The original core reads the new save. It confirms the crate on the lower
+  deck and still needs to reproduce the upper route through Poseidon.
+  [Archer deck](../evidence/gow1-archer-deck.json) · [Save](../evidence/gow1-the-hydra-attacks.json).
+  GoW II crosses the Eastern
   Ramparts bridge from a fresh boot and restarts on the far side after defeat
   in the arena. The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu

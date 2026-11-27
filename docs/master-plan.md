@@ -203,7 +203,8 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   referência original, com checkpoints distintos. Não é igualdade de estado
   ou timing. [Progressão](evidence/gow1-hydra-c47.json).
 - [x] Save/load reais dos dois jogos. GoW I qualifica três slots em
-  Shipwrecked Vessel. GoW II qualifica três entre Bathhouse/Palace: a
+  Shipwrecked Vessel e o slot 4 em [The Hydra Attacks](evidence/gow1-the-hydra-attacks.json).
+  GoW II qualifica três entre Bathhouse/Palace: a
   referência cria o terceiro, o nativo sobrescreve e ambos leem o card final
   por menus em boots novos. Eastern Ramparts acrescenta um terceiro ponto:
   gravação nativa em slot vazio e leitura do mesmo card por ambos em boots
@@ -241,11 +242,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
 - [ ] Ampliar VIF sem máscara e execução parcial além do subconjunto V4_32,
   formatos/ciclos, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
-- [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade
-  além dos três slots de Shipwrecked Vessel. GoW I sobe o convés dos
-  arqueiros e chega à passarela desde o slot 3. O PCSX2 confirma a caixa no
-  convés inferior. A próxima gravação de GoW I e a subida independente seguem
-  abertas. [GoW I](evidence/gow1-archer-deck.json). GoW II cruza a ponte de
+- [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
+  Em GoW I, o replay contínuo nativo desde o slot 3 chega a The Hydra Attacks.
+  O núcleo original lê o novo save. Ele confirma a caixa no convés inferior
+  e ainda precisa reproduzir a rota pelo convés superior até Poseidon.
+  [Convés](evidence/gow1-archer-deck.json) · [Save](evidence/gow1-the-hydra-attacks.json).
+  GoW II cruza a ponte de
   Eastern Ramparts em boot novo e retoma do outro lado após derrota na arena.
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.

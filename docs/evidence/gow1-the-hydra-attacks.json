@@ -1,0 +1,293 @@
+{
+  "format": 1,
+  "date": "2026-11-27",
+  "scope": "God of War I continuous native replay from Shipwrecked Vessel through Poseidon to The Hydra Attacks. Original game save to an empty slot and fresh menu loads.",
+  "baseline_project_commit": "446a4aee774f28ee6f1a434fd7766848ff4f7b7b",
+  "game": {
+    "serial": "SCUS_973.99",
+    "difficulty": "Mortal (Easy)",
+    "boot_ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "ISO_sha256_from_build_receipt": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "source_card": {
+      "file": ".work/m5-slot-interop/2026-11-18/native-roundtrip-slot3-01/card.ps2",
+      "sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b"
+    },
+    "source_slot": 3
+  },
+  "native": {
+    "platform": "macOS ARM64 / Apple M4",
+    "graphics": "GS/Metal 2x",
+    "EE": "AOT",
+    "SPU2": "original",
+    "runner_sha256": "4fed3943d91d027f878a7784e6708a7b2a213dd1b86594433d3ff0d145402aff",
+    "build": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C131-production-02/state/games/gow1/build-gs.json",
+      "sha256": "7e7603673923f8c19ce17303c1175e2d05510d9c57140ab0d0fc66ed6c1fd207"
+    },
+    "continuous": {
+      "command": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-continuous-save/command.json",
+        "sha256": "b721ee63efb5591d9d09853da3fc3b60645576852cfc1ac6ddb524654ff3f72f"
+      },
+      "receipt": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-continuous-save/result.json",
+        "sha256": "f056a34824fb284ffb39382d4a311033a6f9edc81193006df526775d3d54f876"
+      },
+      "runtime_state_input": false,
+      "ordinary_game_input_only": true,
+      "input_segments": 32,
+      "buttons": 164,
+      "axes": 71,
+      "stop": [
+        "24961",
+        "122811100561",
+        "frame limit reached"
+      ],
+      "VU_interpreted_calls": 391848,
+      "new_VU_recordings": 79,
+      "last_capture": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-continuous-save/frames/frame_24960.ppm",
+        "sha256": "921548e51682d58766922219472dce31ad1cd46c088be128382c1e9aa024b772"
+      },
+      "compared_with_segmented_replay": {
+        "endpoint": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C134-after-save/result.json",
+          "sha256": "15d9ed3a8ef4354dfd109026b6a60b9a518e9a07da8a32955fd1a71717a7fe72"
+        },
+        "matching_common_frames": 15,
+        "EE_cycles_equal": true,
+        "whole_state_sha256": [
+          "b59cf0cc8e031d2e22b6655df9564110c34eacdb5707db5785bd6571446a0a37",
+          "1cd47c9569273d614bb21b5946b2a82aa251d35f20186d4da1207a619bcc252a"
+        ],
+        "whole_state_bytes_differ": 32,
+        "saved_card_bytes_differ": 10,
+        "differing_card_pages": [
+          88,
+          253
+        ],
+        "differing_offsets_per_page": [
+          25,
+          26,
+          512,
+          513,
+          514
+        ],
+        "card_difference_scope": "Directory modification seconds/minutes and spare bytes. Whole snapshot differences are reported independently.",
+        "directory_layout_reference": "https://github.com/ps2dev/ps2sdk/blob/master/common/include/libmc-common.h"
+      }
+    },
+    "route_captures": {
+      "rope": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-rope-axis-up/frames/frame_13560.ppm",
+        "sha256": "6305a2d93702b380ba2c217a633cc5730284f13428298738ee6ada336117e952"
+      },
+      "landing": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-next-ship/frames/frame_14040.ppm",
+        "sha256": "3242c8077bcf9a23acb6d2dd94e97d99b528927a30e678b2f74d6ab0b4689b53"
+      },
+      "acquired_magic": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-receive-poseidons-rage/frames/frame_20520.ppm",
+        "sha256": "b46c40a14566db102abc8fcb293af9fd800629be982545923d514b2a1529ffe1"
+      },
+      "used_magic": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-poseidon-l2/frames/frame_21600.ppm",
+        "sha256": "96b86029e6dee253c8fbcf3168e012673453320fadd0ebc274a92499023dceba"
+      },
+      "altar": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-altar-approach/frames/frame_23640.ppm",
+        "sha256": "9079368f6205807536790c4f0ac8f584eb9dbff15b853b9fd8b8811903fc7fe8"
+      }
+    }
+  },
+  "save": {
+    "physical_card_slot": 1,
+    "logical_slot": 4,
+    "empty_selected": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-save-slot4/frames/frame_24360.ppm",
+      "sha256": "da4035c99b80734d1145d41cd100e6dfd83c625ad6d0b387b9fbc3a981859bdb"
+    },
+    "save_complete": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-save-slot4/frames/frame_24840.ppm",
+      "sha256": "2597652ea970069d87351565abc443367e1a1fe15e521266ff03022c972121ce"
+    },
+    "segmented_write": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-save-slot4/result.json",
+      "sha256": "e363be69ee5c76e4ee5b651865a049d8c658eac39db72b92c9b1c1d72ed7d137"
+    },
+    "continuous_card": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-continuous-save/card.ps2",
+      "sha256": "18f3c2479bbbb786e6a4992ce94a90de24ede6b3caa52195d2fccb80223d1de9"
+    },
+    "segmented_card_sha256": "b91e352bfa47179cf27140ead6692a3cfe5d2060745ec6fec2c84fc9de2ba0e3",
+    "card_bytes": 8650752,
+    "protected_inputs_preserved": true
+  },
+  "native_fresh_menu_loads": [
+    {
+      "slot": 1,
+      "title": "Shipwrecked Vessel",
+      "game_time": "0:19:58",
+      "selected_slot": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot1/frames/frame_01440.ppm",
+        "sha256": "eb8a1e470d0414fb618c86bf11c036b2fce9913889661ff27a18c43b03e1d0af"
+      },
+      "resumed_gameplay": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot1/frames/frame_02640.ppm",
+        "sha256": "049f267d2f474e20cc8a70aa47a1838d7a7f9a37bd866c1e2b235c4bc34c4fb3"
+      },
+      "card_preserved": true,
+      "stop": [
+        "2641",
+        "12994022163",
+        "frame limit reached"
+      ],
+      "command": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot1/command.json",
+        "sha256": "446052c9c1553b7026bd324f9762eb65a0ccd4e24b0935f191ac2a451d649965"
+      },
+      "receipt": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot1/result.json",
+        "sha256": "a81f2910cf8cd03b28e5db90865b8e6d5faba7ebebb3c3669608d69c55c70022"
+      }
+    },
+    {
+      "slot": 2,
+      "title": "Shipwrecked Vessel",
+      "game_time": "0:20:16",
+      "selected_slot": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot2/frames/frame_01440.ppm",
+        "sha256": "5a4f6a8c38c62e5eb40d4e50d8e36cfde840828b69a5aa085f995666bdb6acd0"
+      },
+      "resumed_gameplay": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot2/frames/frame_02640.ppm",
+        "sha256": "0b4c46ca0a9fd91c8f4113afcf11073183381c57f58ed2707bf19fa101c7ee97"
+      },
+      "card_preserved": true,
+      "stop": [
+        "2641",
+        "12994022164",
+        "frame limit reached"
+      ],
+      "command": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot2/command.json",
+        "sha256": "8e4c92706f5c0e1fba70b8a5b947c374062532f26ca872e7872d164f43648d7d"
+      },
+      "receipt": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot2/result.json",
+        "sha256": "49fff2fb634341f0e6ecf9bf9b997f6fcb8a97b5b4732cc3b5ce208d888bd11b"
+      }
+    },
+    {
+      "slot": 3,
+      "title": "Shipwrecked Vessel",
+      "game_time": "0:20:07",
+      "selected_slot": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot3/frames/frame_01440.ppm",
+        "sha256": "527cbfe5766cce9fc24a8f72728aa327abcc7d7ce14346289fe88052ae076fd7"
+      },
+      "resumed_gameplay": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot3/frames/frame_02640.ppm",
+        "sha256": "57acd2c112c5a58e55f1a74fa4f723f84965edecb1c4525d8b0a2287e702c770"
+      },
+      "card_preserved": true,
+      "stop": [
+        "2641",
+        "12994022165",
+        "frame limit reached"
+      ],
+      "command": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot3/command.json",
+        "sha256": "5db49ceaac4a76d295386d0b9984e5564eb27ec8e821b67ddc593236cbe12b7e"
+      },
+      "receipt": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot3/result.json",
+        "sha256": "7b212699c952cd04430ed1aec1d16204bf9802414a798d175f524088f2659982"
+      }
+    },
+    {
+      "slot": 4,
+      "title": "The Hydra Attacks",
+      "game_time": "0:25:28",
+      "selected_slot": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot4/frames/frame_01560.ppm",
+        "sha256": "617457b85f1f5e8d7726fb49194f5357dd7cd35310550d534cad43f52c82976e"
+      },
+      "resumed_gameplay": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot4/frames/frame_03120.ppm",
+        "sha256": "1d1322d579a87451a7efe702fa28b92f17d679c85e16ae1f6e9e69436082f443"
+      },
+      "card_preserved": true,
+      "stop": [
+        "3121",
+        "15355679764",
+        "frame limit reached"
+      ],
+      "command": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot4/command.json",
+        "sha256": "fa370262eb8d960fb29c26eb346280358091e8e9c1dd027ca7e5c8569cd3ec38"
+      },
+      "receipt": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C134-native-reload-slot4/result.json",
+        "sha256": "712f4267a05f1cb15ce96b56938a32450c90cd0a6cfdbc8b839e71accd8f1c5a"
+      }
+    }
+  ],
+  "independent_fresh_menu_load": {
+    "command": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-ref-reload-slot4/command.json",
+      "sha256": "31717fb6b693a234d4f9db7ac03b1ad9a20502950bee7149351b0e2e85ef64e3"
+    },
+    "receipt": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-ref-reload-slot4/result.json",
+      "sha256": "b88d3dacfb33134c3183d5c3e24fef79e9ca30f35ea6eca0a8505668b5558287"
+    },
+    "platform": "Original PCSX2 2.8.2 core, EE recompiler, software GS 1x",
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "runtime_state_input": false,
+    "slot": 4,
+    "title": "The Hydra Attacks",
+    "game_time": "0:25:28",
+    "selected_slot": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-ref-reload-slot4/frames/God of War_frame01560.png",
+      "sha256": "c24a54fc40e4611c88487a3f38eb1a7c12a124cd7fb17d85758791dfde0376b7"
+    },
+    "resumed_gameplay": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-ref-reload-slot4/frames/God of War_frame03120.png",
+      "sha256": "6466e1c43563292b6a50e256adfd2031f41d37d3ba58d684437fff6127df6604"
+    },
+    "stop": [
+      "3121",
+      "15355369911",
+      "frame limit reached"
+    ],
+    "card_sha256_before_and_after": "18f3c2479bbbb786e6a4992ce94a90de24ede6b3caa52195d2fccb80223d1de9",
+    "comparison": "Same native-written slot loaded through the original menu and resumed at the altar. The previously documented nine-hour OSD display difference is visible."
+  },
+  "reproduction": {
+    "assemble_original_inputs": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-replay-tools/assemble-continuous.py",
+      "sha256": "0ea9e8a84febf8e559de14a65ee6ff4a91bc49847be7d723d48789be63ff52f4"
+    },
+    "prepare_fresh_loads": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-replay-tools/prepare-menu-load.py",
+      "sha256": "7e93bfe031fe563c918c4b4ad6f89de82c861dd4ff4066c71050a5a3c56704e2"
+    },
+    "native_runner_driver": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-replay-tools/gow1.py",
+      "sha256": "f5ea6ef88ec1ddb6c17fd07f1f0186d748192947180ae433c7b88acd09528d5a"
+    },
+    "original_core_driver": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C134-replay-tools/reference.py",
+      "sha256": "c4dd0a392d03497f13176d1cb532d7b7987d39c667780833a2b69f133b45ae7c"
+    },
+    "private_artifacts": true
+  },
+  "limits": [
+    "Independent reproduction of the upper archer deck, rope, combat and saving route is still open.",
+    "The original-core test reads back the native-written slot; it does not write that save.",
+    "Headless runs do not qualify physical audio, displayed frame pacing, physical pad input, or cross-runtime state and timing.",
+    "The already existing three slots loaded natively. This is not a full memory-card filesystem qualification."
+  ]
+}

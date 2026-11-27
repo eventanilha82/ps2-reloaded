@@ -80,11 +80,15 @@ O GS/Metal experimental acrescenta criação nativa do slot 3 e sobrescrita
 do slot 2 da referência. O núcleo original PCSX2 carrega os três slots pelo
 menu. Ele também sobrescreve o slot 3; novos boots nativo e de referência
 carregam essa gravação e retornam a gameplay, com o mesmo tempo de jogo salvo.
-Todos os loads de persistência usam o menu original sem snapshots de entrada;
-checkpoints servem apenas para preparar os diálogos de gravação. Cards normais
-e o baseline de troca permanecem intactos. A cobertura se limita a esse
-save point. [Gravações nativas](evidence/gow1-save-slots.json) ·
+Todos os loads de persistência usam o menu original sem snapshots de entrada.
+Cards normais e o baseline de troca permanecem intactos.
+[Gravações nativas](evidence/gow1-save-slots.json) ·
 [Leitura independente e retorno](evidence/gow1-save-slot-interop.json).
+
+Uma execução contínua nativa desde o slot 3 grava The Hydra Attacks
+no slot 4 vazio. Os quatro slots carregam em processos nativos novos.
+O núcleo original do PCSX2 lê o novo slot e volta ao mesmo altar.
+[The Hydra Attacks](evidence/gow1-the-hydra-attacks.json).
 
 O replay de input original do PCSX2 usa RTC inicial fixo em 04/03/2020 quando
 o relógio manual está desativado. Essa condição explica a data da gravação
