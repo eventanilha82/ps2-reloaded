@@ -147,6 +147,16 @@ CLI pronta e dispensa Rust/Cargo na instalação de consumo. Git, Python 3.11+
 e Xcode Command Line Tools devem estar disponíveis no Mac. Builds locais
 continuam exigindo espaço, compilador e a cópia do jogo do usuário.
 
+Na extração nova do pacote GS/Metal, repita a prova logo após o bootstrap.
+
+```sh
+python3 scripts/gs_iso_smoke.py --consumer-project . --cli bin/ps2-reloaded \
+  --source-archive share/gs-source/pcsx2-source.tar.gz
+```
+
+O teste gera sua própria ISO e verifica os compiladores originais do
+bootstrap enquanto o build prepara o par adaptado.
+
 Verifique o inventário antes da preparação: ferramentas, builds e testes
 criam arquivos adicionais. Não mova caches/receipts já construídos para outra
 pasta; eles registram caminhos absolutos. Cards são persistentes e precisam

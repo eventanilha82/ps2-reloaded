@@ -182,9 +182,26 @@ def main():
             'Native GS target: ' + target not in output):
             raise RuntimeError('Actual native doctor state/backend/read-only contract failed')
         return values[0], Path(directories[0])
-    before_doctor, _ = doctor('doctor-before-build')
-    if args.consumer_project and before_doctor != 'pending':
-        raise RuntimeError('Fresh extracted consumer borrowed an existing native compiler')
+    before_doctor, before_directory = doctor('doctor-before-build')
+    bootstrap_frozen = {}
+    expected_adapted = None
+    if args.consumer_project:
+        expected_adapted = before_directory
+        if sys.platform == 'darwin' and before_doctor == 'bootstrap':
+            # The Mac bootstrap builds the original pair. Direct ISO build
+            # must prepare its own adapted compilers while retaining that pair.
+            if before_directory != project / '.work/native-tools' or before_directory.resolve() != before_directory:
+                raise RuntimeError('Mac bootstrap compiler directory is outside its package path')
+            expected_adapted = before_directory / 'adapted'
+            for name in ('eerecomp', 'vurecomp'):
+                compiler = before_directory / name
+                if compiler.is_symlink() or not compiler.is_file() or compiler.stat().st_nlink != 1:
+                    raise RuntimeError('Mac bootstrap compiler is not an independent package file: ' + name)
+                bootstrap_frozen[compiler] = (sha(compiler), compiler.stat().st_mtime_ns)
+        elif before_doctor != 'pending':
+            raise RuntimeError('Fresh extracted consumer borrowed an existing native compiler')
+        if expected_adapted.exists() or expected_adapted.is_symlink():
+            raise RuntimeError('Fresh extracted consumer already has an adapted compiler directory')
     if before_doctor not in ('pending', 'bootstrap', 'unrecorded', 'adapted-verified', 'adapted-outdated'):
         raise RuntimeError('Unexpected pre-build tool availability')
     inspected = json.loads(bounded([*cli, 'inspect', str(iso)], invocation, env, 'inspect-generic', 30))
@@ -211,6 +228,8 @@ def main():
     after_doctor, tool_directory = doctor('doctor-after-build')
     if after_doctor != 'adapted-verified':
         raise RuntimeError('Real generated native tools were not verified by doctor')
+    if expected_adapted is not None and tool_directory != expected_adapted:
+        raise RuntimeError('Direct ISO build did not create its adapted compilers at the expected path')
     doctor_files = [tool_directory / name for name in ('eerecomp', 'vurecomp', 'origin.json')]
     doctor_frozen = {str(path): (sha(path), path.stat().st_mtime_ns) for path in doctor_files}
     repeated_state, repeated_directory = doctor('doctor-cached')
@@ -219,6 +238,7 @@ def main():
         raise RuntimeError('Cached doctor changed compiler/receipt bytes or modification times')
     doctor_report = {'actual_public_command': True, 'before_build_state': before_doctor,
                      'after_build_state': after_doctor, 'cache_files_preserved': 3,
+                     'bootstrap_compilers_preserved': len(bootstrap_frozen),
                      'requested_state_never_created': True, 'CLI_SHA256': sha(args.cli.resolve()),
                      'inspection_does_not_certify_build_readiness': True}
     if origin['format'] != 2 or source['kind'] != 'direct-iso' or 'normal_receipt_sha256' in origin:
@@ -429,6 +449,8 @@ def main():
                         raise RuntimeError('Missing virtual X11 terminal-save proof: ' + marker)
                 retained['X11-terminal-' + mode] = compress_owned(target)
     assert_cached_inputs()
+    if bootstrap_frozen != {path: (sha(path), path.stat().st_mtime_ns) for path in bootstrap_frozen}:
+        raise RuntimeError('Mac direct ISO proof changed the original bootstrap compilers')
     if sha(iso) != iso_hash or normal.exists():
         raise RuntimeError('Direct integration changed its input or ordinary build state')
     report = {'format': 1, 'passed': True, 'host_os': sys.platform, 'host_arch': platform.machine(),
