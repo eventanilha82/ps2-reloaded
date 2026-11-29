@@ -324,7 +324,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   de estado, PCM, ciclos, imagens e card. [GoW I](evidence/gow1-archer-deck.json).
   Na rota ampliada por Poseidon, o candidato com 514 gravações zera 390.743
   chamadas interpretadas antes do save em The Hydra Attacks. Estado inteiro,
-  PCM, ciclos, dez capturas e card coincidem. [VU](evidence/gow1-vu-poseidon.json).
+  PCM, ciclos, dez capturas e card coincidem. O mesmo candidato zera 14.501
+  chamadas na carga do slot 4 pelo menu, com estado inteiro, PCM, ciclos,
+  26 capturas e card iguais. [VU](evidence/gow1-vu-poseidon.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada e desenhos/VRAM enquanto a fila principal espera. O teste cobre

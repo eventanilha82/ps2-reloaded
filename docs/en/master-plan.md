@@ -322,7 +322,9 @@ and full campaigns explicit.
   state, PCM, cycles, captures and card. [GoW I](../evidence/gow1-archer-deck.json).
   Across the longer route through Poseidon, the 514-recording candidate
   reduces interpreted calls from 390,743 to zero before saving at The Hydra
-  Attacks. Whole state, PCM, cycles, ten captures and card match. [VU](../evidence/gow1-vu-poseidon.json).
+  Attacks. Whole state, PCM, cycles, ten captures and card match. The same
+  candidate removes 14,501 interpreted calls in the slot-4 menu load with
+  equal whole state, PCM, cycles, 26 captures and card. [VU](../evidence/gow1-vu-poseidon.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws and VRAM while the main queue waits. The test covers resize and the

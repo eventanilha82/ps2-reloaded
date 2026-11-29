@@ -75,8 +75,36 @@
     },
     "same_input_and_output_card_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b"
   },
+  "hydra_slot4_reload_pair": {
+    "date": "2026-11-29",
+    "scope": "Boot and load The Hydra Attacks slot 4 through the real menu on the same two ARM64 GS/Metal runners, 2x and dummy host audio.",
+    "runtime_state_input": false,
+    "same_inputs": true,
+    "same_pinned_source_input_count": 186,
+    "changed_staged_runtime_files": ["native-host.cmake"],
+    "staged_preset_delta": "Private stage directory only.",
+    "generated_changes_confined_to_VU1": true,
+    "interpreted_calls_before_after": [14501, 0],
+    "stop": [3121, 15355679765, "frame limit reached"],
+    "whole_state_equal": true,
+    "whole_state_bytes": 44564817,
+    "whole_state_sha256": "b2caab073a068b6f1e5f7307de28fcb40a5869d2b9a84ef84b1aa55265d77b76",
+    "WAV_sha256": "aff046cec577cdd1d20d8be13c2950851cc6b5b9d729303fb262476e4e59dac8",
+    "PCM_sha256": "ff485e0dad6d1bddeff31d76342b2387aae11adbfe3de0b1f972a837c80c6768",
+    "matching_captures": 26,
+    "same_input_and_output_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "independent_review": {"verdict": "GO", "scope": "Slot-4 AOT replay pair", "open_P1_or_P2_findings": 0},
+    "private_receipts": {
+      ".work/m5-gow1-continuation/2026-11-27/C139-native-load-slot4/command.json": "52029025d5beaad9f4cea0f2fc0f92f446ff20bd2fc84fdd0ef2c3722bcf7ef2",
+      ".work/m5-gow1-continuation/2026-11-27/C139-native-load-slot4/result.json": "62aa1a648c5ee257ea8ca9c92cb6de6db4e66841b62d7eb41b04504dd0c6e500",
+      ".work/m5-gow1-continuation/2026-11-27/C139-native-load-slot4/stderr.log": "af49da9b5fca48ed912ebb6b723bd9bb1c72067674115cef93fb04e64eef2b76",
+      ".work/m5-gow1-continuation/2026-11-27/C145-gow1-slot4-candidate/command.json": "2eddc40ff9f96bb3c4c038226a511ae3602d3919d1889e3c6cfb2b4383b9e54f",
+      ".work/m5-gow1-continuation/2026-11-27/C145-gow1-slot4-candidate/result.json": "bf992b6f917fdb5394b0a92a9ee8840ae8e08f5fc5b9bc61867b557331005a3b",
+      ".work/m5-gow1-continuation/2026-11-27/C145-gow1-slot4-candidate/stderr.log": "f64150bf9938be694af064a50ef154ef2f5735836d5814a5fa0befb881b312b0"
+    }
+  },
   "limits": [
-    "Private candidate evaluated through this menu on a single input route.",
+    "The private candidate is qualified for reaching the save menu and for the separate slot-4 load sequence.",
     "On-screen FPS, physical audio, sustained performance and later game paths retain their own validation."
   ]
 }
