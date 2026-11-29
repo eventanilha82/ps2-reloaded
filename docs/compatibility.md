@@ -145,6 +145,11 @@ escadaria após a derrota, em replay contínuo do mesmo slot. Em um ensaio
 separado a partir da tela de derrota, o controle sem entrada permaneceu
 nessa tela. [Comparação](evidence/gow2-pcsx2-arena-restart.json).
 
+Ao continuar o replay desde o boot, a referência volta à arena, atordoa o
+Colosso e leva a zero o contador de orbs durante a primeira carga da espada.
+As próximas cargas e a vitória na referência mantêm validação própria.
+[Primeira carga](evidence/gow2-pcsx2-blade-transfer.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original

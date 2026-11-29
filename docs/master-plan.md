@@ -218,6 +218,8 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Em GoW II, replays contínuos do slot 3 cruzam a ponte de Eastern Ramparts
   e chegam à arena nos dois runtimes. Após uma derrota, ambos reiniciam
   na escadaria do lado da arena. [Comparação](evidence/gow2-pcsx2-arena-restart.json).
+  A referência volta à arena e drena os orbs na primeira carga da espada.
+  [Primeira carga](evidence/gow2-pcsx2-blade-transfer.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

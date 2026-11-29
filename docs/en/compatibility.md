@@ -144,6 +144,11 @@ same stairs after defeat in a continuous replay from the same slot. In a
 separate test starting at the defeat screen, the no-input control stays
 there. [Comparison](../evidence/gow2-pcsx2-arena-restart.json).
 
+The continued cold reference replay re-enters the arena, stuns the Colossus
+and takes the red orb count to zero during the first Blade charge. Later
+charges and the victory in the reference retain separate validation.
+[First charge](../evidence/gow2-pcsx2-blade-transfer.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

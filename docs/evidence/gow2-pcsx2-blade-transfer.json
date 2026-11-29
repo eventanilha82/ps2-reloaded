@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "GoW II, original PCSX2 2.8.2 core in SW1x. From a cold boot of Eastern Ramparts slot 3, lose the Colossus fight, select restart, re-enter the arena, stun the boss and drain the red orbs into the Blade of Olympus.",
+  "prior_arena_restart": {
+    "file": "docs/evidence/gow2-pcsx2-arena-restart.json",
+    "sha256": "06d22c5ce4149e800132b44fe0730d988558f5bf846a1121e0aa19e95f604483"
+  },
+  "native_first_charge_evidence": {
+    "file": "docs/evidence/gow2-eastern-behavior.json",
+    "sha256": "74784d4b55ee53449f128ec54428fc47c3f99b0c3b553532c4a4796244cd0927"
+  },
+  "reference": {
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "original_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "owned_disc_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "input_runtime_snapshot": false,
+    "menu_loaded_slot": 3,
+    "card_before_after_sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+    "actual_stop": [
+      22860,
+      112473593991,
+      "frame limit reached"
+    ],
+    "post_run_checkpoint": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/profile/reference-end.p2s",
+      "sha256": "6b4ba255a57d15fbc6f5b4b9e9b31d9954e550768efd07f1d0a29d28b4103b3a"
+    },
+    "clean_process_closure": true,
+    "captures": [
+      {
+        "frame": 18000,
+        "observed": "Far-side stairs after arena restart",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/frames/God of War II_frame18000.png",
+        "sha256": "893bc69dabc94652d0a12cbfa7bf12b0fbf5bdd14f14b78730e3683f4b6d21cb"
+      },
+      {
+        "frame": 19920,
+        "observed": "Blade of Olympus cinematic",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/frames/God of War II_frame19920.png",
+        "sha256": "c40f7a3f29b234e01e09a6e98446b39252705a60368adae0ed4874c62d145616"
+      },
+      {
+        "frame": 21840,
+        "observed": "Colossus stunned after the hand throw",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/frames/God of War II_frame21840.png",
+        "sha256": "a4d6c8c11c747f33b43261455cb79b3d1c3c8797687fac3e13cc54b81010e695"
+      },
+      {
+        "frame": 22440,
+        "observed": "Hold R1 prompt and blue transfer animation",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/frames/God of War II_frame22440.png",
+        "sha256": "e2b31ff1878729012b718b23dfe206d2ff37f72b19c065fe5ae6ad71347fab43"
+      },
+      {
+        "frame": 22680,
+        "observed": "Red orb count zero during first transfer",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/frames/God of War II_frame22680.png",
+        "sha256": "df448df8ce73e30bf80b2887e47b44be87c053b42b5ac6cfcfcfed242960935b"
+      },
+      {
+        "frame": 22800,
+        "observed": "Red orb count still zero",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/frames/God of War II_frame22800.png",
+        "sha256": "87b818b2a33bb772318e1402879146ec547572c23644bd32453762b674a8b69b"
+      }
+    ]
+  },
+  "composition": {
+    "same_stop_with_segmented_reference": true,
+    "restart_prefix_PNG_equal_at_frames": [18000, 19080],
+    "different_final_snapshot_members": [
+      "GS.bin",
+      "PCSX2 Internal Structures.dat",
+      "SPU2.bin",
+      "Screenshot.png",
+      "eeHwRegs.bin",
+      "eeMemory.bin",
+      "iopMemory.bin",
+      "vu1Memory.bin",
+      "vu1MicroMem.bin"
+    ],
+    "final_save_archive_member_count": 16,
+    "movie": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/Pad.p2m2",
+      "sha256": "4f09cc009ff645b73bbfbd882721205f3024fbc7b32069d4b36dceac35d6df1e"
+    },
+    "composer": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-compose-first-transfer.py",
+      "sha256": "2dd13fbaa1f8b5986509e614d62d57d587b9d6c8140eb1d8af755f70c641f89b"
+    },
+    "worker": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-cold-worker.py",
+      "sha256": "cd4faa82ed8f3c25e310c653e73d695bee4a3c0971f69e9d71b65e54a4a9c44f"
+    },
+    "segments": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-status.json",
+      "sha256": "3221e471b20197d334515a9d5c4536b2c36f02d6ccd3e563cc817e96c8ceabd1"
+    },
+    "continuous_command": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/command.json",
+      "sha256": "ae25cf676d8f4b6cde17fb4329015cd2871ab969dfb373435d5634a74b9ee92b"
+    },
+    "continuous_result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-cold-first-transfer/result.json",
+      "sha256": "6fe485dfb837a85b179442110493ccc9c0f6d6ba8d2bcd25ac4466e68f857408"
+    },
+    "segmented_final_result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C149-ref-blade-first-release/result.json",
+      "sha256": "d7184a37783f79f5ce73c8e4f097b8cff3c2f1af2e88064a29d992924e7669b1"
+    }
+  },
+  "independent_review": {
+    "verdict": "GO",
+    "scope": "Original-core first Blade transfer, with cold replay and saved checkpoint",
+    "verified_path_sha256_pairs": 44,
+    "open_P0_to_P2_findings": 0
+  },
+  "limits": [
+    "Gameplay milestones only. Cold and resumed reference replay stop at the same frame/cycles with different saved state; there is no cross-runtime timing, RAM or pixel equivalence.",
+    "The native runner previously qualified a first charge using a different route. Later Blade transfers, the reference victory and later progression remain open."
+  ]
+}
