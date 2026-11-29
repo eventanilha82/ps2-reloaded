@@ -25,8 +25,8 @@ seguintes reutilizam o build, com saves persistentes separados.
 A interface atual é CLI. Seleção gráfica da ISO e preparação automática das
 dependências são trabalho de produto ainda a entregar. O fluxo genérico usa
 perfis automáticos para títulos sem cadastro; os perfis conhecidos acrescentam
-metadados/opções. A release será validada
-com um terceiro jogo ainda não testado, pelo [gate de generalização](master-plan.md#gate-final-de-generalização).
+metadados/opções. A [M8](master-plan.md#m8--generalização) aplica esse
+mesmo fluxo a um terceiro jogo comercial.
 A existência da CLI em um alvo não qualifica o jogo, o GS ou seu pacote.
 
 ## Contrato comum dos candidatos
@@ -333,4 +333,4 @@ alvos mantêm homologação própria. [Linux](evidence/native-iso-build.json) ·
 [Windows](evidence/windows-aot-host.json).
 
 [Evidência do pacote](evidence/macos-package.json) ·
-[Plataformas e jogos](compatibility.md) · [Plano M0–M7](master-plan.md).
+[Plataformas e jogos](compatibility.md) · [Plano mestre](master-plan.md).

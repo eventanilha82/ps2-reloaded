@@ -2,13 +2,13 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 28/11/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 29/11/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
-GoW I/II são a base de regressão; a [próxima bancada](compatibility.md#bancada-de-generalização)
-diversifica motores e mecanismos durante M5–M7. A identificação sem catálogo
-já existe; os quatro candidatos seguem sem teste, aguardando a ISO adicional.
+GoW I/II são a base de regressão para M5–M7.
+A [bancada M8](compatibility.md#bancada-de-generalização) diversifica
+motores e mecanismos com uma terceira ISO comercial.
 
 | Área | Estado |
 |---|---|
@@ -163,7 +163,7 @@ Reutilização de recursos e prova de agrupamento Metal: [contrato e evidência]
 Cobertura VU AOT: [GoW II e custo headless](evidence/vu-aot-coverage.json) ·
 [GoW I no GS/Metal](evidence/vu-aot-gow1.json).
 
-[Matriz por jogo](compatibility.md) · [Plano M0–M7](master-plan.md) ·
+[Matriz por jogo](compatibility.md) · [Plano mestre](master-plan.md) ·
 [Renderização](rendering.md) · [Áudio/cadência](audio-timing.md).
 
 Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),

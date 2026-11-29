@@ -14,8 +14,8 @@ Cada jogo gera seu próprio AOT sobre o runtime compartilhado. GoW I/II são
 os primeiros jogos de referência; títulos novos entram sem cadastro manual.
 A meta é receber jogos de PS2 em geral pelo mesmo produto, sem um port
 dedicado por título. A compatibilidade observada é registrada por jogo,
-edição e plataforma. Um terceiro motor exercitará esse fluxo completo antes
-do fechamento M7.
+edição e plataforma. Um terceiro título comercial exercitará o fluxo
+completo na M8.
 [Bancada proposta](docs/compatibility.md#bancada-de-generalização).
 
 Física, colisões, IA e animações continuam sendo calculadas pela lógica
@@ -58,7 +58,7 @@ de áudio/renderização continuam abertos. [Matriz de compatibilidade](docs/com
 
 Plataforma validada: Apple Silicon/macOS ARM64, renderização interna padrão
 1×. Escalas 2×/3× têm cobertura sintética; 4K e homologação dos jogos em
-Linux/Windows são metas. [Plano M0–M7](docs/master-plan.md).
+Linux/Windows são metas. [Plano mestre](docs/master-plan.md).
 [Candidatos CLI para os três alvos](docs/distribution.md): geração, extração,
 inventário e uso da CLI conferidos em cada host. No Linux, uma ISO própria
 também é compilada e executada pelo pacote extraído, com dependências e cache

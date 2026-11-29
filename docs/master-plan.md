@@ -9,9 +9,10 @@
 | M2 — Launcher Rust | Concluído no escopo CLI | Inspect/build/run/verify, manifests, supervisão, integridade, VU incremental e refresh |
 | M3 — GoW II | Integração funcional entregue; homologação parcial | Gameplay e três save points; progressão completa ainda aberta |
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
-| M5 — Validação diferencial | Parcial | Oráculos EE/FPU com dados externos e componentes GS/input/saves; estados de jogos, comportamento e timing a ampliar |
+| M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
 | M7 — Distribuição | Preparação parcial | Candidatos CLI nos três hosts, consumo Linux com ISO própria e Mac com GoW I; cobertura de jogos, instalação/atualização e confiança de distribuição abertos |
+| M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
 comum PS2 Web foi selecionada pelo proprietário para os dois títulos.
@@ -54,14 +55,14 @@ permanece experimental, com condição de retirada documentada na
 A fila define a prioridade; os checklists M5–M7 abaixo preservam o escopo
 completo. Trabalho independente pode avançar em paralelo. Uma correção só
 entra no produto depois de comparar a execução anterior e a candidata.
-A generalização acompanha M5–M7: o teste de outro motor começa quando houver
-a ISO, sem esperar terminar a distribuição nos três sistemas.
+M5–M7 usam GoW I e II como referências. A homologação do terceiro jogo
+integra a M8.
 
 | Ordem | Trabalho | Evidência exigida para avançar |
 |---|---|---|
 | 1 | Coerência e cobertura do GS/Metal | Desenho físico e VRAM, campos inteiros, coordenadas subpixel, AA1, formatos e escalas; controles de regressão e de alteração de entrada |
 | 2 | Precisão EE/VU/VIF/IOP e DSP | Expectativas externas identificadas, diferenças aritméticas/transferências resolvidas e estados comparados em pontos equivalentes |
-| 3 | Homologação e generalização | Ampliar a regressão dos GoWs e exercitar um terceiro motor pelo fluxo ISO→AOT→gameplay→save/load→cache; cenas, comportamento, campanhas e AV sync |
+| 3 | Homologação dos GoWs | Ampliar a regressão de cenas, comportamento, campanhas e AV sync |
 | 4 | Desempenho e host final | Sessões comparáveis com foco/áudio, frame times e CPU/GPU/VU em 1×/2×/3×/4× e saída 4K; minimizar/restaurar/fullscreen |
 | 5 | Produto macOS | Backend aceito no fluxo padrão, pacote independente, instalação limpa e atualização recuperável; retirar componentes pelas condições da arquitetura |
 | 6 | Distribuição em todos os alvos | Builds e jogos próprios em Linux/Vulkan e Windows/D3D12; assinatura Developer ID/notarização macOS quando houver credenciais |
@@ -78,53 +79,14 @@ prioridade imediata do renderer.
 |---|---|
 | M5 | Checklist diferencial e por jogo atendido, incluindo comportamento, timing, progressão/campanhas, persistência e input físico; divergências e limites dos oráculos tratados explicitamente |
 | M6 | Fidelidade e coerência de estado aceitas, áudio/DSP e transições validados, desempenho medido no caminho final e integração padrão qualificada; preservar os critérios de retirada dos componentes |
-| M7 | Pacotes/fontes/licenças/inventários verificáveis, instalação/atualização qualificadas, execução própria nos três alvos, confiança Apple, CI nativa, cobertura das opções e gate final de generalização |
+| M7 | Pacotes, fontes, licenças e inventários verificáveis, instalação e atualização qualificadas, execução nos três alvos, confiança Apple quando aplicável, CI nativa e cobertura das opções |
+| M8 | Um terceiro jogo validado pelo mesmo fluxo de distribuição, desde a ISO até gameplay, save/load e abertura pelo cache |
 
 Programas próprios, boots, replays curtos e pacotes no mesmo Mac preparado
 comprovam apenas seu escopo. Comparações conservam campos e bytes originais;
 recortes, normalização de clocks ou alteração do oráculo não encerram falhas.
 Cada entrega registra fontes/hashes, comandos, motivo real de parada,
 processos encerrados, controles negativos, revisão independente e limites.
-
-### Gate final de generalização
-
-O alvo é um framework para jogos de PS2 em geral. GoW I/II são os primeiros
-casos de validação. Manifests devem fornecer nomes, opções e conhecimento de
-compatibilidade. O fluxo genérico identifica e tenta construir uma ISO PS2
-válida sem cadastro manual do título, com `build-gs auto` no caminho nativo.
-A prova própria em Metal confere AOT, FIFO/VU, execução e abertura pelo cache;
-o terceiro jogo real mantém seu gate abaixo. [Escopo](evidence/generic-iso-profile.json).
-
-- [x] Preparar identificação/configuração genéricas, com builds e saves
-  separados por identidade, preservando os caminhos existentes dos GoWs.
-  A escolha do ELF validado também segue para a extração nos dois adaptadores,
-  com regressão própria de variações `BOOT2`. [Escopo](evidence/generic-boot-binding.json).
-- [ ] Selecionar e registrar um terceiro jogo/edição antes de executar o
-  teste. A ISO adicional será fornecida pelo proprietário; o gate fica
-  pendente enquanto isso. Uma falha mantém o título e o critério abertos.
-- [ ] Partir de instalação sem AOT, receipt, código gerado ou save prévio
-  desse título; executar o mesmo fluxo público da release desde a ISO.
-- [ ] Alcançar menu e gameplay com progressão observável, conferir imagem,
-  áudio e comandos e fazer um ciclo real de save/load pela interface do jogo.
-- [ ] Encerrar e abrir novamente pelo cache, reutilizando EE/VU compilados e
-  recuperando o save persistente. Registrar faltas de cobertura e fallbacks.
-- [ ] Registrar edição/hashes, alvo/backend, comandos e motivos de parada,
-  com revisão independente. Validar primeiro no Mac/Metal e repetir nos
-  pacotes Linux/Vulkan e Windows/D3D12 quando esses ambientes estiverem prontos.
-
-A [bancada de generalização](compatibility.md#bancada-de-generalização)
-prioriza Jak and Daxter, seguido de Gran Turismo 4, Metal Gear Solid 3 e
-Shadow of the Colossus. São propostas por mecanismo; edição e cena ficam
-registradas antes da execução, conforme a ISO disponível.
-
-Física, IA e animações pertencem à lógica recompilada de cada jogo. A
-validação observa movimento, colisões e cadência na execução integrada;
-divergências devem ser localizadas nos mecanismos compartilhados antes de
-qualquer correção, preservando o comportamento original.
-
-Correções atuam nos mecanismos compartilhados. O resultado entra na matriz
-por jogo/edição/plataforma; um terceiro título aprovado amplia a cobertura
-observada, sem certificar automaticamente todo o catálogo.
 
 ### Decisões e dependências
 
@@ -580,8 +542,6 @@ esticar a saída não atende ao critério.
   permanecem intactos, com GoW II em boots 1×/2× sem rebuild. Mac preparado;
   não homologa atomicidade nem máquina limpa. [Escopo](evidence/macos-update-recovery.json).
 
-- [ ] Concluir o [gate final de generalização](#gate-final-de-generalização)
-  com o terceiro título, desde a ISO até gameplay, save/load e abertura pelo cache.
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
 - [ ] Qualificar instalação limpa e ampliar a recuperação de atualização nos
@@ -594,12 +554,53 @@ esticar a saída não atende ao critério.
   deadline e limites de descoberta. A continuação nativa direta tem
   [prova Mac/ambos os mixers](evidence/native-incremental.json); repetição
   Linux/Windows, jogos e demais combinações permanecem abertas.
-- [ ] Assinatura Developer ID, submissão/notarização Apple e validação efetivas.
-  A identidade/conta paga não está disponível no ambiente atual.
+- [ ] Qualificar assinatura Developer ID e notarização quando aplicáveis
+  ao canal de distribuição. O candidato local usa assinatura ad hoc.
+  A identidade Developer ID segue pendente neste ambiente.
 - [ ] Entregar pacotes Linux x86_64/Vulkan e Windows x86_64/Direct3D 12,
   com instalação/atualização, jogos e GPU/áudio físicos qualificados.
   Os builders e o fluxo público com ISOs próprias já têm qualificação em CI;
   a entrega de consumo mantém esses critérios adicionais.
+
+### M8 — Generalização
+
+O alvo é um framework para jogos de PS2 em geral. GoW I/II são os primeiros
+casos de validação. Manifests devem fornecer nomes, opções e conhecimento de
+compatibilidade. O fluxo genérico identifica e tenta construir uma ISO PS2
+válida sem cadastro manual do título, com `build-gs auto` no caminho nativo.
+A prova própria em Metal confere AOT, FIFO/VU, execução e abertura pelo cache;
+o terceiro jogo real mantém seu gate abaixo. [Escopo](evidence/generic-iso-profile.json).
+
+- [x] Preparar identificação/configuração genéricas, com builds e saves
+  separados por identidade, preservando os caminhos existentes dos GoWs.
+  A escolha do ELF validado também segue para a extração nos dois adaptadores,
+  com regressão própria de variações `BOOT2`. [Escopo](evidence/generic-boot-binding.json).
+- [ ] Selecionar e registrar um terceiro jogo/edição antes de executar o
+  teste. A ISO adicional será fornecida pelo proprietário; o gate fica
+  pendente enquanto isso. Uma falha mantém o título e o critério abertos.
+- [ ] Partir de instalação sem AOT, receipt, código gerado ou save prévio
+  desse título; executar o mesmo fluxo público da release desde a ISO.
+- [ ] Alcançar menu e gameplay com progressão observável, conferir imagem,
+  áudio e comandos e fazer um ciclo real de save/load pela interface do jogo.
+- [ ] Encerrar e abrir novamente pelo cache, reutilizando EE/VU compilados e
+  recuperando o save persistente. Registrar faltas de cobertura e fallbacks.
+- [ ] Registrar edição/hashes, alvo/backend, comandos e motivos de parada,
+  com revisão independente. Validar primeiro no Mac/Metal e repetir nos
+  pacotes Linux/Vulkan e Windows/D3D12 quando esses ambientes estiverem prontos.
+
+A [bancada de generalização](compatibility.md#bancada-de-generalização)
+prioriza Jak and Daxter, seguido de Gran Turismo 4, Metal Gear Solid 3 e
+Shadow of the Colossus. São propostas por mecanismo; edição e cena ficam
+registradas antes da execução, conforme a ISO disponível.
+
+Física, IA e animações pertencem à lógica recompilada de cada jogo. A
+validação observa movimento, colisões e cadência na execução integrada;
+divergências devem ser localizadas nos mecanismos compartilhados antes de
+qualquer correção, preservando o comportamento original.
+
+Correções atuam nos mecanismos compartilhados. O resultado entra na matriz
+por jogo/edição/plataforma; um terceiro título aprovado amplia a cobertura
+observada, sem certificar automaticamente todo o catálogo.
 
 Retomar dos saves preservados e ampliar as cenas por jogo. Não há percentual
 único de conclusão da campanha. [Decisões](research.md) ·

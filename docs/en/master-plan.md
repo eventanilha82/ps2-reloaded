@@ -9,9 +9,10 @@
 | M2 — Rust launcher | Complete for CLI scope | Inspect/build/run/verify, manifests, supervision, integrity, incremental VU and refresh |
 | M3 — GoW II | Functional integration delivered; partial acceptance | Gameplay/three save points; complete progression open |
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
-| M5 — Differential validation | Partial | EE/FPU oracles with external data and GS/input/save components; game states, behavior and timing to expand |
+| M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
 | M7 — Distribution | Partial preparation | CLI candidates on all three hosts, Linux owned-ISO consumption and Mac GoW I; broader games, install/update and distribution trust remain open |
+| M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
 selected shared PS2 Web for both titles. Functional integration closure
@@ -53,14 +54,14 @@ with its retirement condition recorded in the
 The queue sets priorities; the M5–M7 checklists below retain the full scope.
 Independent work may proceed in parallel. A fix enters the product only
 after comparing the previous execution and the candidate.
-Generalization accompanies M5–M7: testing another engine starts when its
-ISO is available, without waiting for distribution across all three systems.
+M5–M7 use GoW I and II as reference titles. Third-game acceptance belongs
+to M8.
 
 | Order | Work | Evidence required to advance |
 |---|---|---|
 | 1 | GS/Metal coherence and coverage | Physical rendering and native VRAM, whole fields, subpixel coordinates, AA1, formats and scales; regression and changed-input controls |
 | 2 | EE/VU/VIF/IOP and DSP accuracy | Identified external expectations, resolved arithmetic/transfer differences and states compared at equivalent execution points |
-| 3 | Acceptance and generalization | Expand GoW regression and exercise a third engine through ISO→AOT→gameplay→save/load→cache; scenes, behavior, campaigns and AV sync |
+| 3 | GoW acceptance | Expand regression coverage of scenes, behavior, campaigns and AV sync |
 | 4 | Final-path performance and host | Comparable focused sessions with audio, frame times and CPU/GPU/VU at 1×/2×/3×/4× and 4K output; minimize/restore/fullscreen |
 | 5 | macOS product | Accepted backend in the default flow, independent package, clean installation and recoverable updates; retire components under architecture conditions |
 | 6 | Distribution across all targets | Own builds and game runs on Linux/Vulkan and Windows/D3D12; macOS Developer ID/notarization when credentials are available |
@@ -77,53 +78,14 @@ immediate priority.
 |---|---|
 | M5 | Differential and per-game checklists satisfied, including behavior, timing, progression/campaigns, persistence and physical input; differences and oracle limits explicitly addressed |
 | M6 | Accepted fidelity/state coherence, validated audio/DSP and transitions, measured final-path performance and qualified default integration; retain component retirement conditions |
-| M7 | Verifiable packages/sources/licenses/inventories, qualified installation/updates, own execution on all three targets, Apple trust, native CI, option coverage and the final generalization gate |
+| M7 | Verifiable packages, sources, licenses and inventories, qualified installation and updates, execution on all three targets, Apple trust where applicable, native CI and option coverage |
+| M8 | A third game validated through the same distribution flow, from ISO through gameplay, save/load and cached launch |
 
 Own programs, boots, short replays and packages on the same prepared Mac
 prove only their stated scope. Comparisons retain original fields and bytes;
 crops, clock normalization or oracle changes do not close failures.
 Each delivery records sources/hashes, commands, actual stop reason, reaped
 processes, negative controls, independent review and limits.
-
-### Final generalization gate
-
-The target is a framework for PS2 games generally. GoW I/II are the first
-validation cases. Manifests should supply names, options and compatibility
-knowledge. The generic flow identifies and attempts to build a valid PS2 ISO
-without manual title registration, with `build-gs auto` on the native path.
-The own Metal proof checks AOT, FIFO/VU, execution and cached launch; the
-third retail game retains its gate below. [Scope](../evidence/generic-iso-profile.json).
-
-- [x] Prepare generic identification/configuration, with builds and saves
-  separated by identity, preserving existing GoW paths.
-  Both adapters also pass the validated ELF selection to extraction, with
-  own `BOOT2` variation regression. [Scope](../evidence/generic-boot-binding.json).
-- [ ] Select and record a third game/edition before running the test. The
-  owner will provide the additional ISO; the gate stays pending meanwhile.
-  A failure leaves that title and criterion open.
-- [ ] Start from an installation without that title's prior AOT, receipt,
-  generated code or save; run the same public release flow from the ISO.
-- [ ] Reach menu and gameplay with observable progression, check image,
-  audio and controls, and complete a real save/load through the game UI.
-- [ ] Exit and launch again from cache, reusing compiled EE/VU and restoring
-  the persistent save. Record coverage misses and fallbacks.
-- [ ] Record edition/hashes, target/backend, commands and stop reasons with
-  independent review. Validate first on Mac/Metal and repeat in Linux/Vulkan
-  and Windows/D3D12 packages when those environments are ready.
-
-The [generalization test set](compatibility.md#generalization-test-set)
-prioritizes Jak and Daxter, followed by Gran Turismo 4, Metal Gear Solid 3
-and Shadow of the Colossus. These are mechanism-based proposals; edition
-and scene are recorded before execution according to the available ISO.
-
-Physics, AI and animations belong to each game's recompiled logic.
-Validation observes movement, collisions and cadence in integrated execution;
-differences must be traced to shared mechanisms before applying a fix,
-preserving original behavior.
-
-Fixes address shared mechanisms. Results enter the per-game/edition/platform
-matrix; a successful third title expands observed coverage without
-implicitly certifying the entire catalog.
 
 ### Decisions and dependencies
 
@@ -573,8 +535,6 @@ stretched output does not satisfy the requirement.
   GoW II cached 1×/2× boots and no rebuild. Prepared Mac; no atomicity or
   clean-machine acceptance. [Scope](../evidence/macos-update-recovery.json).
 
-- [ ] Complete the [final generalization gate](#final-generalization-gate)
-  with the third title, from ISO to gameplay, save/load and cached launch.
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
 - [ ] Qualify clean installation and extend interrupted-update recovery to
@@ -587,12 +547,53 @@ stretched output does not satisfy the requirement.
   controls. Direct-native continuation has a
   [Mac/both-mixer proof](../evidence/native-incremental.json); Linux/Windows
   repetition, games and other combinations remain open.
-- [ ] Actual Developer ID signing, Apple submission/notarization and validation.
-  The required identity/paid account is unavailable in the current environment.
+- [ ] Qualify Developer ID signing and notarization when applicable to
+  the distribution channel. The local candidate uses ad hoc signing.
+  A Developer ID identity is still pending in this environment.
 - [ ] Deliver Linux x86_64/Vulkan and Windows x86_64/Direct3D 12 packages,
   with qualified install/update, games and physical GPU/audio.
   Builders and the public own-ISO flow already have CI qualification;
   consumer delivery retains these additional criteria.
+
+### M8 — Generalization
+
+The target is a framework for PS2 games generally. GoW I/II are the first
+validation cases. Manifests should supply names, options and compatibility
+knowledge. The generic flow identifies and attempts to build a valid PS2 ISO
+without manual title registration, with `build-gs auto` on the native path.
+The own Metal proof checks AOT, FIFO/VU, execution and cached launch; the
+third retail game retains its gate below. [Scope](../evidence/generic-iso-profile.json).
+
+- [x] Prepare generic identification/configuration, with builds and saves
+  separated by identity, preserving existing GoW paths.
+  Both adapters also pass the validated ELF selection to extraction, with
+  own `BOOT2` variation regression. [Scope](../evidence/generic-boot-binding.json).
+- [ ] Select and record a third game/edition before running the test. The
+  owner will provide the additional ISO; the gate stays pending meanwhile.
+  A failure leaves that title and criterion open.
+- [ ] Start from an installation without that title's prior AOT, receipt,
+  generated code or save; run the same public release flow from the ISO.
+- [ ] Reach menu and gameplay with observable progression, check image,
+  audio and controls, and complete a real save/load through the game UI.
+- [ ] Exit and launch again from cache, reusing compiled EE/VU and restoring
+  the persistent save. Record coverage misses and fallbacks.
+- [ ] Record edition/hashes, target/backend, commands and stop reasons with
+  independent review. Validate first on Mac/Metal and repeat in Linux/Vulkan
+  and Windows/D3D12 packages when those environments are ready.
+
+The [generalization test set](compatibility.md#generalization-test-set)
+prioritizes Jak and Daxter, followed by Gran Turismo 4, Metal Gear Solid 3
+and Shadow of the Colossus. These are mechanism-based proposals; edition
+and scene are recorded before execution according to the available ISO.
+
+Physics, AI and animations belong to each game's recompiled logic.
+Validation observes movement, collisions and cadence in integrated execution;
+differences must be traced to shared mechanisms before applying a fix,
+preserving original behavior.
+
+Fixes address shared mechanisms. Results enter the per-game/edition/platform
+matrix; a successful third title expands observed coverage without
+implicitly certifying the entire catalog.
 
 Resume from preserved saves and extend per-game scenes. There is no single
 campaign-completion percentage. [Decisions](research.md) ·

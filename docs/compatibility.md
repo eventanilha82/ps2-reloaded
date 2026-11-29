@@ -378,6 +378,7 @@ dos jogos e não fecha timing/AV sync ou a matriz por jogo.
 
 ## Bancada de generalização
 
+A [M8](master-plan.md#m8--generalização) usa esta bancada.
 Todos os candidatos abaixo estão **sem teste neste projeto**. A ordem é uma
 recomendação de engenharia para diversificar mecanismos; GoW I/II continuam
 na regressão. Os relatos do PCSX2 orientam cenários e investigação, sem

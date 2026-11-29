@@ -25,8 +25,8 @@ reuse the build, with persistent saves kept separately.
 The current interface is CLI. Graphical ISO selection and automatic dependency
 preparation are product work still to deliver. The generic flow uses automatic
 profiles for unregistered titles; known profiles add metadata/options.
-Release validation will include a
-previously untested third game through the [generalization gate](master-plan.md#final-generalization-gate).
+[M8](master-plan.md#m8--generalization) applies this same flow to a
+third retail game.
 A CLI existing on a target does not qualify its game, GS or package.
 
 ## Shared candidate contract
@@ -334,4 +334,4 @@ targets retain separate acceptance. [Linux](../evidence/native-iso-build.json) �
 [Windows](../evidence/windows-aot-host.json).
 
 [Package evidence](../evidence/macos-package.json) ·
-[Platforms and games](compatibility.md) · [M0–M7 plan](master-plan.md).
+[Platforms and games](compatibility.md) · [Master plan](master-plan.md).

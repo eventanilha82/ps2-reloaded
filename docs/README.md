@@ -17,7 +17,7 @@ registram o escopo; evidências numéricas ficam separadas em evidence/.
 - [Persistência de cards](memory-cards.md)
 - [Validação diferencial](differential-testing.md)
 - [Compatibilidade por jogo](compatibility.md)
-- [Plano M0–M7](master-plan.md)
+- [Plano mestre](master-plan.md)
 - [Checkpoint vigente](progress.md)
 
 [README do projeto](../README.md) · [Licenças](../THIRD_PARTY.md)

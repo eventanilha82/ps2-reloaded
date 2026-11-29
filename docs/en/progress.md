@@ -2,13 +2,13 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Updated November 28, 2026. Technical pages record decisions and mechanisms.
+Updated November 29, 2026. Technical pages record decisions and mechanisms.
 Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
-GoW I/II are the regression baseline; the [next test set](compatibility.md#generalization-test-set)
-diversifies engines and mechanisms during M5–M7. Catalog-free identification
-already exists; all four candidates remain untested, awaiting another ISO.
+GoW I/II are the regression baseline for M5–M7.
+The [M8 test set](compatibility.md#generalization-test-set) diversifies
+engines and mechanisms with a third retail ISO.
 
 | Area | Status |
 |---|---|
@@ -163,7 +163,7 @@ Resource reuse and Metal coalescing proof: [contract and evidence](../evidence/g
 VU AOT coverage: [GoW II and headless cost](../evidence/vu-aot-coverage.json) ·
 [GoW I on GS/Metal](../evidence/vu-aot-gow1.json).
 
-[Per-game matrix](compatibility.md) · [M0–M7 plan](master-plan.md) ·
+[Per-game matrix](compatibility.md) · [Master plan](master-plan.md) ·
 [Rendering](rendering.md) · [Audio/cadence](audio-timing.md).
 
 Evidence: [GoW I integration](../evidence/gow1-shared-runtime.json),

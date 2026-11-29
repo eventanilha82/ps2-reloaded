@@ -378,6 +378,7 @@ game code and does not close game timing/AV sync or the per-game matrix.
 
 ## Generalization test set
 
+[M8](master-plan.md#m8--generalization) uses this test set.
 All candidates below are **untested in this project**. The order is an
 engineering recommendation to diversify mechanisms; GoW I/II stay in
 regression. PCSX2 reports guide scenarios and investigation without

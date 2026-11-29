@@ -14,7 +14,7 @@ Each game generates its own AOT on the shared runtime. GoW I/II are the first
 reference games; new titles enter without manual registration. Observed
 compatibility is recorded per game, edition and platform. The goal is to handle
 PS2 games in general through the same product, without a dedicated port per
-title. A third engine will exercise this complete flow before M7 closes.
+title. A third retail title will exercise the complete flow in M8.
 [Proposed test set](docs/en/compatibility.md#generalization-test-set).
 
 Physics, collisions, AI and animation continue to run through the recompiled
@@ -57,7 +57,7 @@ remain open. [Compatibility matrix](docs/en/compatibility.md).
 
 Validated platform: Apple Silicon/macOS ARM64, default internal 1× rendering.
 Scales 2×/3× have synthetic coverage; 4K and Linux/Windows game acceptance remain goals.
-[M0–M7 plan](docs/en/master-plan.md).
+[Master plan](docs/en/master-plan.md).
 [CLI candidates for all three targets](docs/en/distribution.md): generation,
 extraction, inventory and CLI use checked on each host. On Linux, an owned ISO
 is also compiled and executed from the extracted package, with dependencies
