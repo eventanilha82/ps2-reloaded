@@ -1,0 +1,581 @@
+{
+  "format": 1,
+  "date": "2026-11-28",
+  "baseline_project_commit": "f5a7313a24986fe93cbe822dad18e199634bc261",
+  "scope": "God of War I SCUS_973.99. Original PCSX2 checkpoint route from the captain's door through both nets, rope and Poseidon to The Hydra Attacks, plus fresh readback. The full cold route is a recorded failure.",
+  "binary_input": {
+    "serial": "SCUS_973.99",
+    "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "input_card_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b"
+  },
+  "reference": {
+    "platform": "Original PCSX2 2.8.2 core, EE recompiler, software GS 1x, headless",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "C137_follow_up": {
+    "last_C137_attempt": {
+      "command": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-net-up/command.json",
+        "sha256": "247403746c8d9b8f2b928641aad48eba8d29d88d10135c2cd75b417c9fe3f32c"
+      },
+      "result": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-net-up/result.json",
+        "sha256": "ef5644afc954d4fea87c86b2e65c63e71f3fcf48b130bf5faf66da46558ae931"
+      }
+    },
+    "last_C137_stop": [
+      "11749",
+      "57806165271",
+      "frame limit reached"
+    ],
+    "late_platform_control": {
+      "command": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-net-side-seq/command.json",
+        "sha256": "2f70addfce018589844a19aa6d88e50daf18854b7342bec4d4f2ea7944f8f4da"
+      },
+      "result": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-net-side-seq/result.json",
+        "sha256": "2e4a2a9e65e23567ab8c8aa6e79b276552a4ee5f332636628df29c4a1f0931a5"
+      }
+    },
+    "successful_left_approach": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-early-left/frames/God of War_frame11664.png",
+      "sha256": "41a945183b9cf462dfa0d359fdf7199822dfccd2c26e79f260c911d731b6a890"
+    },
+    "observation": "The last C137 position stayed on the platform during the follow-up. Steering left just after the first net provided a climbable approach to the second net."
+  },
+  "checkpoint_route": {
+    "from": "Captain's Quarters locked door",
+    "ordinary_game_inputs": true,
+    "stop": [
+      "23605",
+      "116139108645",
+      "frame limit reached"
+    ],
+    "input_runtime_checkpoints_used": true,
+    "checkpoint_chain_origin": "Fresh original-core menu boot and slot 3 load",
+    "receipts": [
+      {
+        "stage": "C136-ref-walkway-cold",
+        "stop": [
+          "7909",
+          "38912904471",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway-cold/command.json",
+          "sha256": "8aa6e22696870d3b9ae1d0970b4d6ceedd12b2d084943a93ba07a43d66bad30e"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-walkway-cold/result.json",
+          "sha256": "049142bd3bdd67824e42d533f050f9fa12f7b7dae7d95401258a4b34a98026d4"
+        }
+      },
+      {
+        "stage": "C136-ref-captain-door",
+        "stop": [
+          "8389",
+          "41274562071",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-captain-door/command.json",
+          "sha256": "71818b5118fbd36061da5d18cf1bdb9a7f670eaa47d3f6457af3f6ac27360593"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-captain-door/result.json",
+          "sha256": "3d436b48a570cecd752f078b59710f48c7ccde4aed481c745edbd089d3066440"
+        }
+      },
+      {
+        "stage": "C137-ref-rooftop-donor",
+        "stop": [
+          "9829",
+          "48359534871",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-rooftop-donor/command.json",
+          "sha256": "8af93b53289e78cac9186e811cfa5f7bce7c507bd822b7ba82218d701321343a"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-rooftop-donor/result.json",
+          "sha256": "13b01f6cfe377c9b9a12bbf09d9e8390b18cdf5dee1c3150622a19bc4ad30c63"
+        }
+      },
+      {
+        "stage": "C138-ref-platform-lip",
+        "stop": [
+          "11185",
+          "55031217591",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-platform-lip/command.json",
+          "sha256": "9c76bb9b2bb06c58632dec00ad4698f1bd2b6f22847840edde48821be627b5d9"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-platform-lip/result.json",
+          "sha256": "74f6a48557f82510002e232f05467f3a2ac776b7e4b3b8d5fbb5bc2d0d8a33eb"
+        }
+      },
+      {
+        "stage": "C138-ref-early-left",
+        "stop": [
+          "11665",
+          "57392875191",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-early-left/command.json",
+          "sha256": "7025bb36d7cf36cc6da879c69a80359abbea941c826a1503f2dc8bf857a42ff5"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-early-left/result.json",
+          "sha256": "84399aedc8a1bbf0a53c9532c05d5b8c7ae0e866769b020e8ff523ed42a764e6"
+        }
+      },
+      {
+        "stage": "C138-ref-upper-net",
+        "stop": [
+          "12337",
+          "60699195831",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-upper-net/command.json",
+          "sha256": "3d9fa6de0b1d0429ba1794ac00eb4e47cebd9bf5aa96bd984c12dca6f717e2f9"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-upper-net/result.json",
+          "sha256": "2af0a5df259eeab4f2f3e505dee039872d1dadc691850b1ed249b924a5345f76"
+        }
+      },
+      {
+        "stage": "C138-ref-rope-landing",
+        "stop": [
+          "12817",
+          "63060853431",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-rope-landing/command.json",
+          "sha256": "cf30d60693357134ae0495a3d6851eb971b43586b55da0766d979596caf4686e"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-rope-landing/result.json",
+          "sha256": "f9fd8db5a7d67f39fedf71a51471084f8190c5e50c90dda9a22fcee49fc312b7"
+        }
+      },
+      {
+        "stage": "C138-ref-enter-shrine",
+        "stop": [
+          "14377",
+          "70736240631",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-enter-shrine/command.json",
+          "sha256": "6e4fb2b8658031f132fb40114f32b9178c927a9ad2dfe104e6fa3b7e37104083"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-enter-shrine/result.json",
+          "sha256": "61e20d1097f8e25f9318471e34232dd010130cb1ce2580465bde9d1b1afe5a12"
+        }
+      },
+      {
+        "stage": "C138-ref-aura-center",
+        "stop": [
+          "14857",
+          "73097898231",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-aura-center/command.json",
+          "sha256": "6314e58c73397764ecd8588f4443867acb003ad18e6c8758a8a2935182fad5f1"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-aura-center/result.json",
+          "sha256": "094b310300217d0d9e75adf5990f03eeb312f91b6b16ee4d2f5eb115fd460e25"
+        }
+      },
+      {
+        "stage": "C138-ref-poseidon",
+        "stop": [
+          "15217",
+          "74869142087",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-poseidon/command.json",
+          "sha256": "b942aad10c792b6d9a7702272129cc163897be6ea770c6fa56f2b79c41b201ff"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-poseidon/result.json",
+          "sha256": "ff1f9bfd5a511f5f762084ab0f5ecb41f4c8be4b87f20d35add7a685865bb0b3"
+        }
+      },
+      {
+        "stage": "C138-ref-gift",
+        "stop": [
+          "17497",
+          "86087015685",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-gift/command.json",
+          "sha256": "e65a4b6f55630d946e624176143acddf15076fc06e29b8a92a70cf9c0c781bfe"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-gift/result.json",
+          "sha256": "38f27a110cdce86d65fcf1e08f6455a6587505248aa93bcd77fa42d88d283ea0"
+        }
+      },
+      {
+        "stage": "C138-ref-shrine-combat",
+        "stop": [
+          "20017",
+          "98485718085",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-shrine-combat/command.json",
+          "sha256": "20034a7e83d5132b210ede9b5c23ec727265c03a91525fd3195efc4daf89ac8b"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-shrine-combat/result.json",
+          "sha256": "8713a7dae178198bf22474a100d360440b26e648220025ad23cafd51bcc854c6"
+        }
+      },
+      {
+        "stage": "C138-ref-shrine-clear",
+        "stop": [
+          "20797",
+          "102323411685",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-shrine-clear/command.json",
+          "sha256": "c5eeb13f196f899837fba015b817cec6758a2336ded13cb2bf2789de897d61bc"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-shrine-clear/result.json",
+          "sha256": "bbe85d1505c79e1ef677067c80adfc9177ebfce9ae32688c40bfad1f08dd6206"
+        }
+      },
+      {
+        "stage": "C138-ref-shrine-exit",
+        "stop": [
+          "21133",
+          "103976572005",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-shrine-exit/command.json",
+          "sha256": "6f71c10c4d4c82750ca3315c922df511b55610e0ba00f742b2b409b664809e72"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-shrine-exit/result.json",
+          "sha256": "bb4b91f31504003d790b8a887bd09d992b3d8a984c5c92c17ee88203fd8ea663"
+        }
+      },
+      {
+        "stage": "C138-ref-through-shrine",
+        "stop": [
+          "21493",
+          "105747815205",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-through-shrine/command.json",
+          "sha256": "266adcb39370ae2264c97c8c7ff6bf055d28bc687c1091aa734fc4cbb0b331a3"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-through-shrine/result.json",
+          "sha256": "c0eafecdce318c9305ddf8d614d67c55c370754aa4cc1f6df9db7fab3dd317c7"
+        }
+      },
+      {
+        "stage": "C138-ref-portal-center",
+        "stop": [
+          "21805",
+          "107282892645",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-portal-center/command.json",
+          "sha256": "3ff0f9a622f3efbcb89d3bbe8b5eec7cd6a45ab4cd3457dd3ae944be20d60ad2"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-portal-center/result.json",
+          "sha256": "c3e6fcc568ad63eee3370eefe6896dcabb55d08369cb8876eb4650eb6520970a"
+        }
+      },
+      {
+        "stage": "C138-ref-save-menu",
+        "stop": [
+          "22885",
+          "112596622252",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-save-menu/command.json",
+          "sha256": "f6b7a3252ecf4e2de7c531dd3f1f5c2d5d767d5642069811a94f784bd36637af"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-save-menu/result.json",
+          "sha256": "c18be91db66d831c41734ac11d5a9ff93a62dbbcebfb4fef7a9045afbf05f78c"
+        }
+      },
+      {
+        "stage": "C138-ref-save-slot4",
+        "stop": [
+          "23605",
+          "116139108645",
+          "frame limit reached"
+        ],
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-save-slot4/command.json",
+          "sha256": "0eba4802f78926f009923b5f1e7ec9363ba9200eaeece11e3ac3d4377d304739"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-save-slot4/result.json",
+          "sha256": "8dd17eb9b52d60c5441bca50491298c98b513333c49c7764274d9bdee34b23f8"
+        }
+      }
+    ],
+    "captures": {
+      "captains_door": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C136-ref-captain-door/frames/God of War_frame08376.png",
+        "sha256": "eb12c22a2dd405a0b826f67cb229e9d622af06bb47fcdbd4bc1f338de51fc138"
+      },
+      "first_net": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-platform-lip/frames/God of War_frame11160.png",
+        "sha256": "07ad072716deb3306bb8a3f339e8b4ae416df86cb4cff3d2895e39f0070db14a"
+      },
+      "second_net_near_top": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-upper-net/frames/God of War_frame11904.png",
+        "sha256": "4dfb8591e0b65408a0ac6d282856cf194b3394981648506847c1d250752eaa07"
+      },
+      "rope_to_next_ship": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-upper-net/frames/God of War_frame12192.png",
+        "sha256": "e14761227b9e18e7adf7066b1e96c5397cb6250bea602922ede7ceba58780889"
+      },
+      "next_ship": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-rope-landing/frames/God of War_frame12492.png",
+        "sha256": "50bb6c870b774a2a0d76ea224a1c9cb36cce4fafda7b565c7e5382b8d4054c7e"
+      },
+      "new_power": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-gift/frames/God of War_frame17400.png",
+        "sha256": "e332926fed5fa09085477cef17d1468548126ed40bfa8be3140d98c307338334"
+      },
+      "lightning": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-shrine-combat/frames/God of War_frame18528.png",
+        "sha256": "f7c3f717ca98464e26faec6f5f720f61f6db85d55f20fb474f017ae7834657e0"
+      },
+      "altar_prompt": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-save-menu/frames/God of War_frame22500.png",
+        "sha256": "37939590a195a204e0f8aebec01da5b7bf50872fc0642e0380a0f81e430e47d9"
+      },
+      "empty_slot_4": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-save-slot4/frames/God of War_frame23100.png",
+        "sha256": "4a43a1d06427345cd947e677ac860dd319592d5d7a1e1fe198b3c2ffafcb9b84"
+      },
+      "save_complete": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-save-slot4/frames/God of War_frame23580.png",
+        "sha256": "fce7845f6e3dbfee898abdba90955f008b67d434a8d70d254697a48410a96a36"
+      }
+    }
+  },
+  "single_process_attempts": {
+    "fresh_menu_boot": {
+      "command": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-hydra-cold/command.json",
+        "sha256": "110a2de1c5603dfd3d8a882dc1c8aac11419a56dc106fca8ce628fa4b3f4ccf7"
+      },
+      "result": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-hydra-cold/result.json",
+        "sha256": "e8e589ff8f4f8e45b85860c828fec94d889fb172893d1e720b1750c7cebb3f7a"
+      },
+      "logical_load_slot": 3,
+      "start": [
+        "0",
+        "23605"
+      ],
+      "stop": [
+        "23605",
+        "116139107991",
+        "frame limit reached"
+      ],
+      "runtime_state_input": false,
+      "button_intervals": 200,
+      "analog_axis_intervals": 79,
+      "outcome": "First-net combat diverges. The route returns to the archer deck by frame 11184 and ends with the source card bytes intact.",
+      "cold_save_produced": false,
+      "captures": {
+        "first_net_combat": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-hydra-cold/frames/God of War_frame10368.png",
+          "sha256": "cad34480ee899fde950f3b0fa62723573547a93a1e4067ec757cb982f9ba6de0"
+        },
+        "back_on_lower_roof": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-hydra-cold/frames/God of War_frame10512.png",
+          "sha256": "ea7525d1bb8d17d6a0b767b44052d86152f6c0512724ca4a768829cf274986c9"
+        },
+        "archer_deck": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-hydra-cold/frames/God of War_frame11184.png",
+          "sha256": "10bc2b1263e6863842fa3232b7f9bc87a69f491741d3facd096a71299ed7996a"
+        },
+        "last_frame": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-hydra-cold/frames/God of War_frame23568.png",
+          "sha256": "19cfbc158c37c602eca23ba2aea3a953a30013c09c475e3c4c4529e4bbb821c6"
+        }
+      },
+      "compared_PNG_files": 314,
+      "matching_PNG_SHA256": 163
+    },
+    "captain_checkpoint_to_first_platform": {
+      "command": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-door-net-direct/command.json",
+        "sha256": "812c62d30898a0188b7a4b6ef56c1523a6d70752254c3bd5b360e807a888b594"
+      },
+      "result": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-door-net-direct/result.json",
+        "sha256": "4871f46f8b13f6a7e0fba41b3755bf6928ad8830f3f9e7a171bc31b12df58ce5"
+      },
+      "start": [
+        "8389",
+        "2796"
+      ],
+      "stop": [
+        "11185",
+        "55031217591",
+        "frame limit reached"
+      ],
+      "one_input_runtime_checkpoint": true,
+      "observed_endpoint": "Below the upper platform after losing height during first-net combat",
+      "comparison_with_checkpoint_route": {
+        "rooftop_approach": {
+          "shared_frames": 40,
+          "matching_PNG_SHA256": 40,
+          "first_sampled_difference": null
+        },
+        "first_net": {
+          "shared_frames": 37,
+          "matching_PNG_SHA256": 0,
+          "first_sampled_difference": "God of War_frame09864.png"
+        }
+      },
+      "last_frame": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-door-net-direct/frames/God of War_frame11160.png",
+        "sha256": "768b6de2b6163f6dba6471563f892d41a65f731d3a8f602e99ecfdb5683b8ebb"
+      }
+    }
+  },
+  "save": {
+    "physical_card_slot": 1,
+    "logical_slot": 4,
+    "initial_slot_status": "Empty",
+    "original_core_card": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-save-slot4/profile/PCSX2/memcards/shipwreck-private.ps2",
+      "sha256": "7b4f4ae56b66a77b492d56842ff34fc1c57786ab8e13d216219d4ed8aed5cd70"
+    },
+    "card_bytes": 8650752,
+    "all_input_cards_unchanged": true,
+    "fresh_readbacks": {
+      "native": {
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-native-load-slot4/command.json",
+          "sha256": "945db90b45ae49330eb75f6d8b67927a57f662b48b2956357b339506eefd2dab"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-native-load-slot4/result.json",
+          "sha256": "49e94ce8b3c29354b5fd4cc4feb27f0af49f7b47162b9ff6706685246add7841"
+        },
+        "runtime_state_input": false,
+        "logical_slot": 4,
+        "title": "The Hydra Attacks",
+        "difficulty": "Mortal (Easy)",
+        "saved_game_time": "0:25:03",
+        "stop": [
+          "3121",
+          "15355679762",
+          "frame limit reached"
+        ],
+        "card_sha256_before_and_after": "7b4f4ae56b66a77b492d56842ff34fc1c57786ab8e13d216219d4ed8aed5cd70",
+        "selection": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-native-load-slot4/frames/frame_01560.ppm",
+          "sha256": "a5f96ad020ebe871538f50953bb84b1e9ff8c5346368f500b9a31977622d4c61"
+        },
+        "gameplay_at_altar": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-native-load-slot4/frames/frame_03120.ppm",
+          "sha256": "1e2016b6419a5f3ce83d67a9357762a56b8d6f1af02ef90fa434cff2e2ae068e"
+        }
+      },
+      "original": {
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-load-slot4/command.json",
+          "sha256": "c02456ef07b52e785f8fd290816e7957563ac62a0b4a4e1ad13dc3d342027ae8"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-load-slot4/result.json",
+          "sha256": "1ffb0ed037d5d0da2a866640f03324ef1f2b1bdfac0c44dcaec0d83c340db81b"
+        },
+        "runtime_state_input": false,
+        "logical_slot": 4,
+        "title": "The Hydra Attacks",
+        "difficulty": "Mortal (Easy)",
+        "saved_game_time": "0:25:03",
+        "stop": [
+          "3121",
+          "15355369911",
+          "frame limit reached"
+        ],
+        "card_sha256_before_and_after": "7b4f4ae56b66a77b492d56842ff34fc1c57786ab8e13d216219d4ed8aed5cd70",
+        "selection": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-load-slot4/frames/God of War_frame01560.png",
+          "sha256": "4508b4f1fed64fc7ccf7c9be9464e7231d329d646ff042c06ec014fb1b1961fd"
+        },
+        "gameplay_at_altar": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-load-slot4/frames/God of War_frame03120.png",
+          "sha256": "c3d4e5e21a1f71239e491a0a6691076a3678a28b5b71e8258a83dfa9ea4d3c08"
+        }
+      }
+    },
+    "opposite_direction_prior_native_write": {
+      "file": "docs/evidence/gow1-the-hydra-attacks.json",
+      "sha256": "2f58852cf1447f177341716bed23ba9a80b534fc7b2ea645abe335a161317d05"
+    }
+  },
+  "reproduction": {
+    "compose_input": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-replay-tools/compose.py",
+      "sha256": "31ff33bd81c55bcf9c548fbd47b5f8c41ed1e4ce767f3da81117670951e24ae5"
+    },
+    "reference_driver": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-replay-tools/reference.py",
+      "sha256": "b74c06955851da0925076355cb1f9ae96e8e3d09548c93c1c362174e1113b269"
+    },
+    "reference_segment": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-replay-tools/segment.py",
+      "sha256": "bfe6188bfd1a85018e7f9d05ed48e2c605c4dc2d5ee2600bc7a9b3bcdfae7c51"
+    },
+    "native_reopen_driver": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-replay-tools/gow1.py",
+      "sha256": "0a7cc134455a1ebcabd06792b6c55d4906e4b2edf8e2bacad13fbd47de9576c5"
+    },
+    "prepare_reopen": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-replay-tools/load-written-card.py",
+      "sha256": "3125570b7fa65fb8eae2257811ce4ceb555077c6870814d0b2cb426f0efae6d0"
+    },
+    "validate": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-replay-tools/proof.py",
+      "sha256": "b48bca772483454cefc04d13f5cd8bc6c9a0f2c2f28edcb418e9708e10c89d0b"
+    }
+  },
+  "limits": [
+    "The control from a fresh slot 3 load does not reproduce the route without runtime checkpoints. No full state, timing or pixel equivalence is inferred.",
+    "Bidirectional persistence is scoped to this title, edition and slot. Campaigns, physical input, window, physical audio and FPS remain open.",
+    "Game images, states and cards are local evidence under .work. The versioned evidence contains paths and content hashes."
+  ]
+}

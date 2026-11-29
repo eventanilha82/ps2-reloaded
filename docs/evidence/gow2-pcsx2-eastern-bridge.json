@@ -1,0 +1,478 @@
+{
+  "format": 1,
+  "date": "2026-11-28",
+  "scope": "God of War II SCUS_974.81. Continuous original-core PCSX2 replay from Eastern Ramparts slot 3 through the gate and across the bridge to the Colossus arena. The failed crossing and restart before the gate are retained.",
+  "baseline_project_commit": "f5a7313a24986fe93cbe822dad18e199634bc261",
+  "reference": {
+    "version": "PCSX2 2.8.2",
+    "mode": "headless original EE recompiler and software GS 1x",
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "source_iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+  "source_card_sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+  "fixtures": {
+    "phase_method": {
+      "file": "docs/evidence/gow1-pcsx2-continuous-hydra.json",
+      "sha256": "2812b204f585f6c56c91a38261ab6637f63d0b6517d71c2005267707e8f01eee"
+    },
+    "prior_reference_attempt": {
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-ref02-cold-recorded/command.json",
+        "sha256": "13ecbad104d4a5c29cf5ca299ec8f96b9e62db8894fae6857557bbeae655fb99"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-ref02-cold-recorded/result.json",
+        "sha256": "b795c4bd1d6094cd0f2fb9c2c5c4da9b63af2c5e377f67038eeb34a9577a6692"
+      },
+      "stop": [
+        "6810",
+        "33505667991",
+        "frame limit reached"
+      ]
+    },
+    "rebased_prefix_control": {
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-rebased/command.json",
+        "sha256": "033846b03217deeccc77ac0b859903e9c6433f3ab6c2194293a1a070951e7322"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-rebased/result.json",
+        "sha256": "2f1c847e521f7e800f8380b44403d7a72d110088c72fdcfe0a4eb2a476508113"
+      },
+      "stop": [
+        "6810",
+        "33505667991",
+        "frame limit reached"
+      ],
+      "closed_gate": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-rebased/frames/God of War II_frame06750.png",
+        "sha256": "8a2733fc8a408af69fcd9501efc0770927ccc9131df3d9ec8872b16cecd236cd"
+      },
+      "observation": "After rephasing the original seven segments, Kratos is right of the closed gate."
+    }
+  },
+  "checkpointed_probes": [
+    {
+      "case": "C140-ref-gate-center",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-gate-center/command.json",
+        "sha256": "e5dc9076c50ccec8a00dd2f7f516dbc09a6792e0f067f8b0e85a487fe70ccfbc"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-gate-center/result.json",
+        "sha256": "6612dea0c7ec7dd1b7422d11ab2ef767e10b5b42139eb1f28551140f106a47f8"
+      },
+      "stop": [
+        "6990",
+        "34391289591",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-gate-center/frames/God of War II_frame06876.png",
+        "sha256": "199e2c0dd88f44e1ebd611447e7ee411ec1f8e4c7c8eb3dcf75db42b9da6aab3"
+      },
+      "observation": "Left then toward the gate reaches the R1 interaction prompt."
+    },
+    {
+      "case": "C140-ref-gate-actuate",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-gate-actuate/command.json",
+        "sha256": "7d72453317540ac4c1f0186172b677d70e6f455a6795407f7b1359a53ebf354f"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-gate-actuate/result.json",
+        "sha256": "9e2ca2e0620fac689ad9c5f1417a00e9fb77903c2e5dab0cade25206d8904618"
+      },
+      "stop": [
+        "7530",
+        "37048154391",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-gate-actuate/frames/God of War II_frame07350.png",
+        "sha256": "a3206de1260289c432d76a9b5cca6c3e6a29f2f21f3f53e3f7149b6a94f2a18d"
+      },
+      "observation": "R1 and Circle open the gate and enter the bridge. The later collapse kills Kratos."
+    },
+    {
+      "case": "C140-ref-bridge-move",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-move/command.json",
+        "sha256": "ef86f0b6841240ddecd0ca8b2683046351f2313348c84624e0c4d7495c98575f"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-move/result.json",
+        "sha256": "125f69edb009f835d58a163ecec0a58812edc1d3253877a56ae0b83d2319eb55"
+      },
+      "stop": [
+        "7950",
+        "39114604791",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-move/frames/God of War II_frame07920.png",
+        "sha256": "57056b583a54f2621d3cb40d036a9552f3718638207b3d5db24c18e603b6dab6"
+      },
+      "observation": "Right then up ends at the death menu."
+    },
+    {
+      "case": "C140-ref-bridge-run",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-run/command.json",
+        "sha256": "7b04748605ccadcecb58ea56bb5889847a4fb85f19e786d538b3cc6869b68859"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-run/result.json",
+        "sha256": "45bba7f8c7248deb8d856acd1483d92f9f8126558006c8e841dc8dd48168c622"
+      },
+      "stop": [
+        "7950",
+        "39114604791",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-run/frames/God of War II_frame07920.png",
+        "sha256": "1cb897f1f44bde4448be509ad9669d312c58bf22e7da2ba4174ced904cfe5128"
+      },
+      "observation": "Extended right movement ends at the death menu."
+    },
+    {
+      "case": "C140-ref-bridge-jump",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-jump/command.json",
+        "sha256": "b4ee2f3e01f0fc9c55fafbe5222ffe473023ae8530e167234d0b9259d665cb49"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-jump/result.json",
+        "sha256": "4c8ccd7188ca76d943e13d1896ab135a27102a133fdce3825a96942cba91b43a"
+      },
+      "stop": [
+        "7950",
+        "39114604791",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-jump/frames/God of War II_frame07920.png",
+        "sha256": "df0466c06e433ececc107afd51db48b227d2852a375090eb1dd32542f98f63a4"
+      },
+      "observation": "Running and double jump end at the death menu."
+    },
+    {
+      "case": "C140-ref-bridge-roll",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-roll/command.json",
+        "sha256": "f6aaecef1e66b82940ce255d8e1cdba6ca307736f11d7b39e52d4dd039194ea4"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-roll/result.json",
+        "sha256": "4bfae189f76163150aa037423d3299956c3be3b330ad17fb74ee2c820cd0a247"
+      },
+      "stop": [
+        "7950",
+        "39114604791",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-roll/frames/God of War II_frame07920.png",
+        "sha256": "827cb3c222fc8872fd76ef3349e4cd1384d5802beb848ca8b761a46a0126db50"
+      },
+      "observation": "Running and a right-stick roll end at the death menu."
+    },
+    {
+      "case": "C140-ref-bridge-early",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-early/command.json",
+        "sha256": "e654125411dda494ee1c216ec7cc853bc58186b41657b98957b898dc7902dac1"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-early/result.json",
+        "sha256": "919093c91038af860b45c06ad2da2803dc5bb34a8bcb893a99eb6a495fed9989"
+      },
+      "stop": [
+        "8310",
+        "40885847991",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-early/frames/God of War II_frame08280.png",
+        "sha256": "f414ccbcef7959351f7a27d9c5c6e768cfef2e21c83358766f61c11aaf927ab0"
+      },
+      "observation": "Earlier gate approach and roll end at the death menu."
+    },
+    {
+      "case": "C140-ref-bridge-forward",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-forward/command.json",
+        "sha256": "e0997514ccbdb134e85f1ea4e03e7aca60c14a61c98d5d04e8a925be3805f27f"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-forward/result.json",
+        "sha256": "05d1ed907ae29c14c8b06ab0d5c8228f9fe8db94b539203dfe5f7713c8062b3c"
+      },
+      "stop": [
+        "8310",
+        "40885847991",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-forward/frames/God of War II_frame08280.png",
+        "sha256": "b01a29e0ca2dd2a57f328c9fa7f876e3268605e203f2994eb98886212aad60b9"
+      },
+      "observation": "Continuing straight ahead ends at the death menu."
+    },
+    {
+      "case": "C140-ref-bridge-forward-hop",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-forward-hop/command.json",
+        "sha256": "fa70df6fe1e5b42a552853b51122e6452949da02a7f69912a2bee7757a124ac2"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-forward-hop/result.json",
+        "sha256": "60bf7503e77b1fd385960189336a346ae36b7778b2769aa4a9fda54700ce7ef4"
+      },
+      "stop": [
+        "8310",
+        "40885847991",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-forward-hop/frames/God of War II_frame08280.png",
+        "sha256": "1a8144c2b0bfb135108815f5c336a8657ec67bf694765b40cc85953a2bc75a99"
+      },
+      "observation": "Continuing straight ahead and double jumping end at the death menu."
+    },
+    {
+      "case": "C140-ref-bridge-roll-jump",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-roll-jump/command.json",
+        "sha256": "1535e2273c6b405daaf753bc2e4cd0f866bf230fbc020e6c42ed34a985614263"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-roll-jump/result.json",
+        "sha256": "b42c63cd47799494ce151d165a2601af16634b79ab2b7d3bf676113a5f884aaf"
+      },
+      "stop": [
+        "8310",
+        "40885847991",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-roll-jump/frames/God of War II_frame08280.png",
+        "sha256": "9a225f39d0275f4b3499b3dde8802439aa0268f6e46308bd0ef2a4d40fcbcd9f"
+      },
+      "observation": "Roll and double jump end in defeat. Restart resumes in the guard room."
+    },
+    {
+      "case": "C140-ref-bridge-diagonal",
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-diagonal/command.json",
+        "sha256": "12d1c1a6a02f547b9d4e80d02448e01969eff4e4689dc2b0fa58f69ef719961c"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-diagonal/result.json",
+        "sha256": "a43cbdba21de507399f4efb2782072142a62cb43afa9356fe5347caaf0a6b2b1"
+      },
+      "stop": [
+        "8310",
+        "40885847991",
+        "frame limit reached"
+      ],
+      "image": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-bridge-diagonal/frames/God of War II_frame08280.png",
+        "sha256": "737d197f75932ca1b73be7317642ad2cbad7b9d6c81bb3e519449c00b38147d0"
+      },
+      "observation": "Adding lateral steering during the second jump reaches the arena."
+    }
+  ],
+  "native_comparison_scope": {
+    "file": "docs/evidence/gow2-eastern-behavior.json",
+    "sha256": "74784d4b55ee53449f128ec54428fc47c3f99b0c3b553532c4a4796244cd0927"
+  },
+  "reproduction": {
+    "assembler": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-append-cold.py",
+      "sha256": "5b938f4dd596eff8aa9a41cec763236d53fe0ff13c1c4c3df4eef84e1ee6dba6"
+    },
+    "reference_runner": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-reference-worker.py",
+      "sha256": "81dfca5946c793089ae275beb77fb80834478a4fd4cd85bf0ee1242daa5e41d6"
+    },
+    "proof_verifier": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-proof.py",
+      "sha256": "e3d82d8311e22e0a35dbcdc11e5a54fb337b89caf57de84e95f504a3814e5931"
+    },
+    "initial_entry_proof": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-bridge-entry-proof.json",
+      "sha256": "595d6d042363d95fca5e9709ab66f883735b73828b49544d508c595d537c2fdd"
+    },
+    "follow_up_verifier": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-crossing-proof.py",
+      "sha256": "59e70333489175755a12a035ec2caa4ac4e468c41fde66c35574e469932989c8"
+    }
+  },
+  "limits": [
+    "Both runtimes reach the arena in their own continuous replays. The reference crossing stops at arena arrival. A successful battle or far-side restart in the reference requires its own replay.",
+    "World state, physics and timing equivalence remain open. The headless trial does not qualify physical audio, GPU performance, or campaigns.",
+    "Game media, frame captures, raw memory, states, and memory cards remain private."
+  ],
+  "continuous_failed_crossing": {
+    "command": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/command.json",
+      "sha256": "57e40c1b6af9404e876c6eae148ad202386c86e8f0f52b25d35d6c527881472b"
+    },
+    "result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/result.json",
+      "sha256": "4780f2d7585a4160e7f6354b7951343314192de6fa30753402ee8755274c4489"
+    },
+    "start": [
+      "0",
+      "8310"
+    ],
+    "stop": [
+      "8310",
+      "40885847991",
+      "frame limit reached"
+    ],
+    "runtime_state_input": false,
+    "movie": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/Pad.p2m2",
+      "sha256": "83e2d4992032673dc5b8e55b4c182af7bca6ce7a4ead1830b1bca388f7ec0f36"
+    },
+    "original_menu_load": {
+      "slot": 3,
+      "title": "Eastern Ramparts",
+      "difficulty": "Spartan (Normal)",
+      "game_time": "0:35:39"
+    },
+    "first_tail_cold_row": 6812,
+    "prefix_frames": 6810,
+    "tail_frames": 1500,
+    "card_sha256_before_and_after": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+    "new_save_written": false,
+    "bridge_crossed": false,
+    "overlapping_end_of_route_PNGs": {
+      "compared": 49,
+      "matching_sha256": 7
+    },
+    "route": {
+      "eastern_ramparts_slot_3": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame02160.png",
+        "sha256": "7b244ca7b70a10055f27053400f0b8ac2cc79774be7227136c5d1872ad9e9dd4"
+      },
+      "load_complete": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame02340.png",
+        "sha256": "37c2550d0834b10c84803e18105e485cd9873bd55988f4aa392503e8d00d36f6"
+      },
+      "stairs": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame04320.png",
+        "sha256": "f2704ad34a24071c4c41482efef053deaea2480e03771cc9ab4d85e06d859a70"
+      },
+      "guard_combat": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame04680.png",
+        "sha256": "ccc5945e825fb88e4f34686f316c470dbe0aded9a1369b6a2ee3fa1e52345784"
+      },
+      "gate_r1": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame06870.png",
+        "sha256": "58deeee5d38855182f5bcedff6177e5043c24aa54cfa8fcb7ee48c89847e08aa"
+      },
+      "gate_lift": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame07110.png",
+        "sha256": "8fe85c2a49adad80f818ded0d3f4d8d4cbad54f1bc35d0187b265d0ab4cb3db7"
+      },
+      "gate_open": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame07260.png",
+        "sha256": "a0e009d139e4183cfed7d7e212b54a2fda18403e2575c8236608cc286ef90009"
+      },
+      "bridge_entry": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame07350.png",
+        "sha256": "36dac539e037c3522a85c60c22fa60def862aec57690d81a27692c32ebf0e015"
+      },
+      "collapse": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame07440.png",
+        "sha256": "0fd3c1902b9b2d8f685c21cbb824ad82fe5709b5b1234183d9bfbdae54cabbab"
+      },
+      "defeat": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame07560.png",
+        "sha256": "9c2625cfc93c937fbed49a535b404a67bbe1988301dc7d562994a53da82c70e6"
+      },
+      "room_after_restart": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-gate-bridge/frames/God of War II_frame08280.png",
+        "sha256": "d92c87ce309125f741156ceeca717e1d65008177a6221b3443969d6f0d9fd89b"
+      }
+    }
+  },
+  "continuous_crossing": {
+    "command": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/command.json",
+      "sha256": "07d031c15027176d7d8801072d799f8e4a2bfa65681699999a4b92a9edae8e08"
+    },
+    "result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/result.json",
+      "sha256": "2b4e3527d3ce0aa0df362c3033eea70fa578a2802f75f949d49700914f4ebc7b"
+    },
+    "start": [
+      "0",
+      "8310"
+    ],
+    "stop": [
+      "8310",
+      "40885847991",
+      "frame limit reached"
+    ],
+    "runtime_state_input": false,
+    "movie": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/Pad.p2m2",
+      "sha256": "46ee1d6d7c997e1479fffee8ea0c91fe1f96e5f7361a6f7ad223d2e6e9b23c8b"
+    },
+    "card_sha256_before_and_after": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+    "new_save_written": false,
+    "bridge_crossed": true,
+    "arena_reached": true,
+    "seeded_input_change_relation": {
+      "only_changed_field": "left-stick X",
+      "previous_raw": 128,
+      "candidate_raw": 255,
+      "seeded_movie_first_changed_row": 629,
+      "changed_rows": 103
+    },
+    "same_numbered_PNGs_vs_checkpointed_trial": {
+      "compared": 49,
+      "matching_sha256": 0
+    },
+    "route": {
+      "load_slot_3": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/frames/God of War II_frame02160.png",
+        "sha256": "7b244ca7b70a10055f27053400f0b8ac2cc79774be7227136c5d1872ad9e9dd4"
+      },
+      "guard_combat": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/frames/God of War II_frame04680.png",
+        "sha256": "ccc5945e825fb88e4f34686f316c470dbe0aded9a1369b6a2ee3fa1e52345784"
+      },
+      "gate_r1": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/frames/God of War II_frame06870.png",
+        "sha256": "58deeee5d38855182f5bcedff6177e5043c24aa54cfa8fcb7ee48c89847e08aa"
+      },
+      "gate_open": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/frames/God of War II_frame07260.png",
+        "sha256": "f0b65d1d95ca6891ae2e2d5e254947166064341249f0d12b6a963409533cb482"
+      },
+      "bridge_entrance": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/frames/God of War II_frame07350.png",
+        "sha256": "fcfef8a7e2120c3ed2286f8758af141203cd59eba1b756b8f2d37bb5df2e032f"
+      },
+      "far_ledge_during_collapse": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/frames/God of War II_frame07470.png",
+        "sha256": "2ca0045597c38388d89d3f8ccfc7eb21c0be08c30cc922bf56d3b92737d5828d"
+      },
+      "far_side_after_collapse": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/frames/God of War II_frame07650.png",
+        "sha256": "f390c1daae021c180728d585d961909ec55fb0cfa8e3a12aada6dbc2b795ec6e"
+      },
+      "colossus_arena": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C140-ref-cold-bridge-crossing/frames/God of War II_frame08280.png",
+        "sha256": "6792a04da59981c6c6de6130ccaada99adc01fb3e82f8209c9a42266b3e35bdf"
+      }
+    }
+  }
+}

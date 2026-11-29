@@ -201,7 +201,8 @@ open while independent work may continue.
   original reference from different checkpoints. This is not whole-state or
   timing equality. [Progression](../evidence/gow1-hydra-c47.json).
 - [x] Real save/load in both games. GoW I qualifies three slots at
-  Shipwrecked Vessel and slot 4 at [The Hydra Attacks](../evidence/gow1-the-hydra-attacks.json).
+  Shipwrecked Vessel and bidirectional exchange in slot 4 at
+  [The Hydra Attacks](../evidence/gow1-pcsx2-continuous-hydra.json).
   GoW II qualifies three across Bathhouse/Palace: reference
   creates the third, native overwrites it and both read the final card through
   fresh menu boots. Eastern Ramparts adds a third point: a native write to
@@ -245,17 +246,19 @@ open while independent work may continue.
   formats/cycles, DMA chains/IRQs and concurrency; check CRT phases,
   hsync/blanking and timers beyond steady cadence.
 - [ ] Extend save points/progression and interoperability combinations.
-  In GoW I, the continuous native replay from slot 3 reaches The Hydra Attacks.
-  From the same slot, a continuous original-core replay climbs the archer
-  deck, crosses the cabin and reaches the walkway. The original core reads
-  the new save. Independent progression between the walkway and Poseidon
-  remains open. [Walkway](../evidence/gow1-pcsx2-archer-walkway.json) · [Save](../evidence/gow1-the-hydra-attacks.json).
-  GoW II crosses the Eastern
-  Ramparts bridge from a fresh boot and restarts on the far side after defeat
-  in the arena. The candidate defeats the Colossus and writes/loads slot 4 at
+  In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
+  in continuous replays from slot 3. The reference replay is assembled
+  according to the frame at which each input is applied. Each runtime writes
+  slot 4 to its own card copy, and both load both saves from the game menu.
+  [Native](../evidence/gow1-the-hydra-attacks.json) · [Reference](../evidence/gow1-pcsx2-continuous-hydra.json).
+  In GoW II, continuous replays from slot 3 cross the Eastern Ramparts
+  bridge and reach the arena on both runtimes. The native runner also
+  restarts on the far side after defeat in the arena.
+  [Native](../evidence/gow2-eastern-behavior.json) · [Reference](../evidence/gow2-pcsx2-eastern-bridge.json).
+  The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.
-  [Bridge](../evidence/gow2-eastern-behavior.json) · [Return from Hades](../evidence/gow2-return-from-hades.json).
+  [Return from Hades](../evidence/gow2-return-from-hades.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

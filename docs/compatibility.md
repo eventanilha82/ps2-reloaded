@@ -17,11 +17,11 @@ identificam a entrada; não certificam compatibilidade completa.
 | Executável ARM64 | Conferido | Conferido |
 | Boot nativo | Executado | Executado |
 | Menu | New/Load funcionais | New/Load funcionais |
-| Gameplay | Desde Shipwrecked Vessel (Mortal), o replay GS/Metal 2× atravessa o convés dos arqueiros e a corda, adquire Poseidon's Rage e chega a The Hydra Attacks. [Escopo](evidence/gow1-the-hydra-attacks.json) | O candidato GS/Metal cruza a ponte de Eastern Ramparts, vence o Colosso e chega ao altar após Hades |
+| Gameplay | Desde Shipwrecked Vessel (Mortal), os replays contínuos GS/Metal 2× e PCSX2 SW 1× atravessam as redes e a corda, adquirem Poseidon's Rage e chegam a The Hydra Attacks. [Nativo](evidence/gow1-the-hydra-attacks.json) · [Referência](evidence/gow1-pcsx2-continuous-hydra.json) | Reloaded e PCSX2 cruzam a ponte de Eastern Ramparts e chegam à arena em replays contínuos. O candidato GS/Metal vence o Colosso e chega ao altar após Hades. [Retorno de Hades](evidence/gow2-return-from-hades.json) · [Referência](evidence/gow2-pcsx2-eastern-bridge.json) |
 | Renderização | Cinematic/gameplay observados; tearing corrigido; fidelidade completa aberta | AA1, PCRTC e sampler gerais. Tutorial comparado em 1×. Linhas de cópia em Hades corrigidas no replay em 2× e 4×. [Evidência GS](evidence/gs-sprite-copy-coverage.json) |
 | Áudio | Usuário não percebeu estalos na sessão interativa; C20 valida transições de janela; cobertura e AV sync prolongados abertos | Escuta limpa em cinematics/combate; falta curta com captura sem atribuição; cobertura e AV sync prolongados abertos |
 | Input | Scripts/teclado disponíveis; validação física pendente | Input observado e regressões SIO2; controle substituto pendente |
-| Saves | Troca bidirecional em Shipwrecked Vessel. O nativo grava The Hydra Attacks no slot 4 vazio. Os quatro slots carregam no nativo e o núcleo original do PCSX2 carrega o slot 4. [Shipwrecked Vessel](evidence/gow1-save-slot-interop.json) · [The Hydra Attacks](evidence/gow1-the-hydra-attacks.json) | GS/Metal: troca de gravações entre nativo/referência em Bathhouse/Palace. Eastern Ramparts acrescenta um slot vazio gravado no nativo e carregado por ambos em boots novos; slots antigos também carregam no nativo. Cards canônicos preservados. [Troca](evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](evidence/gow2-eastern-ramparts-save.json). Return from Hades acrescenta gravação nativa no slot 4 vazio, releitura nativa dos quatro slots e leitura do slot 4 no núcleo original. [Return from Hades](evidence/gow2-return-from-hades.json) |
+| Saves | Troca bidirecional em Shipwrecked Vessel e no slot 4 de The Hydra Attacks. No altar da Hydra, cada runtime grava em uma cópia própria do cartão e ambos carregam as duas gravações pelo menu em processos novos. [Shipwrecked Vessel](evidence/gow1-save-slot-interop.json) · [The Hydra Attacks](evidence/gow1-pcsx2-continuous-hydra.json) | GS/Metal: troca de gravações entre nativo/referência em Bathhouse/Palace. Eastern Ramparts acrescenta um slot vazio gravado no nativo e carregado por ambos em boots novos; slots antigos também carregam no nativo. Cards canônicos preservados. [Troca](evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](evidence/gow2-eastern-ramparts-save.json). Return from Hades acrescenta gravação nativa no slot 4 vazio, releitura nativa dos quatro slots e leitura do slot 4 no núcleo original. [Return from Hades](evidence/gow2-return-from-hades.json) |
 | Timing | Em The Hydra Attacks, dois replays independentes contam 480 vblanks e 480 entradas do último job. O intervalo EE difere em dois ciclos. A homologação geral segue aberta. [Altar](evidence/gow1-hydra-altar-timing.json) | Comparação independente pendente |
 | Campanha completa | Pendente | Pendente |
 
@@ -140,7 +140,9 @@ combate; não se atribui a causa a esse gerador nem se homologa timing.
 Em um boot novo do candidato GS/Metal em 2×, o menu carrega Eastern Ramparts
 e a rota atravessa a ponte. Kratos completa a primeira carga da espada.
 Após a derrota, o checkpoint do jogo retoma na escadaria depois da ponte.
-A travessia em boot contínuo na referência segue em aberto. [Rota e comparação](evidence/gow2-eastern-behavior.json).
+No núcleo original do PCSX2, a rota contínua do mesmo slot abre a grade,
+atravessa a ponte durante o colapso e chega à arena do Colosso.
+[Nativo](evidence/gow2-eastern-behavior.json) · [Referência](evidence/gow2-pcsx2-eastern-bridge.json).
 
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse

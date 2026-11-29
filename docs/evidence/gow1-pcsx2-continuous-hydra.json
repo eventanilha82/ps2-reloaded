@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "date": "2026-11-28",
+  "scope": "God of War I SCUS_973.99. Fresh original-core PCSX2 replay from slot 3 at Shipwrecked Vessel through both nets and Poseidon to a fresh slot 4 save at The Hydra Attacks.",
+  "baseline_project_commit": "f5a7313a24986fe93cbe822dad18e199634bc261",
+  "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+  "reference": {
+    "version": "PCSX2 2.8.2",
+    "mode": "headless original EE recompiler and software GS 1x",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "input_phase": {
+    "observer": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C139-replay-tools/phase-binary.json",
+      "sha256": "a78b5332162deb9ce73726b82235636ccc5a0b93fcfb0fb4f02a3e0e63435a22"
+    },
+    "host_source": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C139-replay-tools/ReferenceMain-phase.cpp",
+      "sha256": "27006bfd9d68391c553085a9962b35fb2e80d502481be8c7db7d77c2bf3d7d6e"
+    },
+    "input_movie_observations": {
+      "cold": {
+        "log": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-phase-cold/run.log",
+          "sha256": "dea6a69eb5eabcd8b829b21b80c5837f29c506a653b7909b2d7481144e3bad07"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-phase-cold/result.json",
+          "sha256": "31c54e7e84e1f4f691eea1cf1b16e22d23cef505bddf5955506a011859f6182d"
+        },
+        "start_EE_frame": 0,
+        "first_poll_raw_EE_frame": 0,
+        "movie_row_used": 1,
+        "raw_EE_cycle": 11
+      },
+      "door": {
+        "log": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-phase-door/run.log",
+          "sha256": "81d214019c0cb1947dd4dcf1051db4c82d313faac202d965caa7a0d5cd1eefa4"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-phase-door/result.json",
+          "sha256": "b0e62e0fbf234433f31d1e3f067c7f3d30ac51062bd332d6013ab1c6729f01da"
+        },
+        "start_EE_frame": 8389,
+        "first_poll_raw_EE_frame": 8390,
+        "movie_row_used": 1,
+        "raw_EE_cycle": 41279482191
+      },
+      "roof": {
+        "log": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-phase-roof/run.log",
+          "sha256": "08e2f3d210f931285cdf586dea625b45737a54dc7f1b088678a5aa0408d42d00"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-phase-roof/result.json",
+          "sha256": "d8f5ecde828435738135e78b4152d2262747af1f390dd412c746d77b7b6926a7"
+        },
+        "start_EE_frame": 9829,
+        "first_poll_raw_EE_frame": 9830,
+        "movie_row_used": 1,
+        "raw_EE_cycle": 48364454991
+      }
+    },
+    "translation": "The original input hook increments the reader counter before applying its row. A resumed stage uses row 1 at origin+1. The cold movie uses row 1 at frame 0, so stage row n belongs at cold row origin+n+1."
+  },
+  "phase_corrected_replay": {
+    "command": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/command.json",
+      "sha256": "ba9aa17015bff92e7f66513d980026f17b6f353197f7d940cf0e8989e4c4ba5f"
+    },
+    "result": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/result.json",
+      "sha256": "7298badbc574ab5481ef5b5f8add7db6511a1cc24862db25ac069b3f631ed9d3"
+    },
+    "movie": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/Pad.p2m2",
+      "sha256": "2232a0c61adccc722c8e324c1a2e00c93d29e0042de697dc572c82bd809e0a12"
+    },
+    "mapped_stages": 18,
+    "movie_rows_changed_from_failed_attempt": 399,
+    "first_changed_movie_row": 7919,
+    "cold_start": [
+      "0",
+      "23605"
+    ],
+    "stop": [
+      "23605",
+      "116139108645",
+      "frame limit reached"
+    ],
+    "runtime_state_input": false,
+    "captures": {
+      "captains_door": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame08340.png",
+        "sha256": "af922aff2cc30b89847858ae742cd4f6e8aae8598702fc125850cafe1fc42d3d"
+      },
+      "first_net_upper_lip": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame11160.png",
+        "sha256": "850451aad3af5dd18121f064615b71d38797f45406185b602adbc33b6ddc1023"
+      },
+      "second_net": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame11520.png",
+        "sha256": "8fa5882ee10432f0f319e8fe708f6942753033c045cbdc93791cc311f7f90889"
+      },
+      "mast": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame12000.png",
+        "sha256": "f836bf0f62cd53b6d7df3c365c2ec192b7fa71158969c21b944797165fbb3c04"
+      },
+      "rope": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame12180.png",
+        "sha256": "12744a3a06be5fd9a354202b958b2dac4e95e367a27ec2094ab224a88944b74b"
+      },
+      "next_ship": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame12480.png",
+        "sha256": "a65a9daa906f4f649e656a440c69497071d877ad87de851dac35d894d175bdfe"
+      },
+      "poseidons_rage": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame17400.png",
+        "sha256": "00e0095910595c5e8c8e6b71d3b49363287c657106bfb859fae5e5114c0665f2"
+      },
+      "lightning": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame18540.png",
+        "sha256": "7fc9b075d7764dd268189ee88f77a7b0dba6979e9a4acd2edd56d5a555cd4e90"
+      },
+      "altar": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame22500.png",
+        "sha256": "37939590a195a204e0f8aebec01da5b7bf50872fc0642e0380a0f81e430e47d9"
+      },
+      "empty_slot_4": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame23100.png",
+        "sha256": "4a43a1d06427345cd947e677ac860dd319592d5d7a1e1fe198b3c2ffafcb9b84"
+      },
+      "save_complete": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/frames/God of War_frame23580.png",
+        "sha256": "fce7845f6e3dbfee898abdba90955f008b67d434a8d70d254697a48410a96a36"
+      }
+    }
+  },
+  "prior_failing_control": {
+    "command": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-hydra-cold/command.json",
+      "sha256": "110a2de1c5603dfd3d8a882dc1c8aac11419a56dc106fca8ce628fa4b3f4ccf7"
+    },
+    "result": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-hydra-cold/result.json",
+      "sha256": "e8e589ff8f4f8e45b85860c828fec94d889fb172893d1e720b1750c7cebb3f7a"
+    },
+    "movie": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C138-ref-hydra-cold/Pad.p2m2",
+      "sha256": "709bbe22338e2d55618b95c112c7ac14f15aaf378d54f3456087cf3574a3bb90"
+    },
+    "stop": [
+      "23605",
+      "116139107991",
+      "frame limit reached"
+    ],
+    "card_sha256_before_and_after": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+    "observation": "Lost the first net and kept the input card unchanged."
+  },
+  "persistence": {
+    "write": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/profile/PCSX2/memcards/shipwreck-private.ps2",
+      "sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+    },
+    "card_bytes": 8650752,
+    "logical_slot": 4,
+    "initial_slot_empty": true,
+    "fresh_readbacks": {
+      "reference": {
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-load-slot4/command.json",
+          "sha256": "22324ce2f6c6dd3811e6c6ecdb7808164cc9d63aabfeeb759aa0007680b2df4d"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-load-slot4/result.json",
+          "sha256": "e7714c5d080b50e8241d7cda00e796bc77b62a10b3f8c228bb740f95493196e1"
+        },
+        "runtime_state_input": false,
+        "stop": [
+          "3121",
+          "15355369911",
+          "frame limit reached"
+        ],
+        "card_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "in_game_slot": 4,
+        "title": "The Hydra Attacks",
+        "game_time": "0:25:03",
+        "selection": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-load-slot4/frames/God of War_frame01560.png",
+          "sha256": "4508b4f1fed64fc7ccf7c9be9464e7231d329d646ff042c06ec014fb1b1961fd"
+        },
+        "altar": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-load-slot4/frames/God of War_frame03120.png",
+          "sha256": "b52a792bf9752262ce70090d493017237745c0a0ec81457e443b3917f7fc11cc"
+        }
+      },
+      "native": {
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-native-load-slot4/command.json",
+          "sha256": "52029025d5beaad9f4cea0f2fc0f92f446ff20bd2fc84fdd0ef2c3722bcf7ef2"
+        },
+        "result": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-native-load-slot4/result.json",
+          "sha256": "62aa1a648c5ee257ea8ca9c92cb6de6db4e66841b62d7eb41b04504dd0c6e500"
+        },
+        "runtime_state_input": false,
+        "stop": [
+          "3121",
+          "15355679765",
+          "frame limit reached"
+        ],
+        "card_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "in_game_slot": 4,
+        "title": "The Hydra Attacks",
+        "game_time": "0:25:03",
+        "selection": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-native-load-slot4/frames/frame_01560.ppm",
+          "sha256": "a5f96ad020ebe871538f50953bb84b1e9ff8c5346368f500b9a31977622d4c61"
+        },
+        "altar": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-native-load-slot4/frames/frame_03120.ppm",
+          "sha256": "e116e579a1a79a1cb44774c119fbda6c140e629e1f02fa53479db7168ea16a9e"
+        }
+      }
+    },
+    "opposite_direction_native_save": {
+      "file": "docs/evidence/gow1-the-hydra-attacks.json",
+      "sha256": "2f58852cf1447f177341716bed23ba9a80b534fc7b2ea645abe335a161317d05"
+    }
+  },
+  "reproduction": {
+    "assembler_and_verifier": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C139-replay-tools/compose.py",
+      "sha256": "c1ee005cf658ea9819ecee246c1f92e336022cd5dcd5e8db2e8ca917445d0e22"
+    },
+    "cold_replay_driver": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C139-replay-tools/rebased-reference.py",
+      "sha256": "e1585086cf7937a3ef9de5db6308a2695cee53ce85505bda64b4250ceb6e67d5"
+    },
+    "proof_verifier": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C139-replay-tools/proof.py",
+      "sha256": "c774fde114cffe65bab5cca447feeaa710548e35443df0defebea1b4460b042a"
+    }
+  },
+  "limits": [
+    "Runtime checkpoints were only used to source input stages and observe input phase. The successful reference write started fresh and never loaded them.",
+    "The same gameplay landmarks do not establish byte-identical machine states, equal timing, physical audio, FPS or full campaign compatibility.",
+    "The tracked record contains paths and hashes. Game data, images, snapshots and memory cards are private."
+  ]
+}

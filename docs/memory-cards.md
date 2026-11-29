@@ -87,8 +87,10 @@ Cards normais e o baseline de troca permanecem intactos.
 
 Uma execução contínua nativa desde o slot 3 grava The Hydra Attacks
 no slot 4 vazio. Os quatro slots carregam em processos nativos novos.
-O núcleo original do PCSX2 lê o novo slot e volta ao mesmo altar.
-[The Hydra Attacks](evidence/gow1-the-hydra-attacks.json).
+O núcleo original do PCSX2 também grava o slot 4 em outra cópia do cartão,
+em um replay contínuo desde o menu. Os dois runtimes carregam cada gravação
+do slot 4 pelo menu em boots novos e voltam ao altar.
+[Gravação nativa](evidence/gow1-the-hydra-attacks.json) · [Gravação no PCSX2](evidence/gow1-pcsx2-continuous-hydra.json).
 
 O replay de input original do PCSX2 usa RTC inicial fixo em 04/03/2020 quando
 o relógio manual está desativado. Essa condição explica a data da gravação

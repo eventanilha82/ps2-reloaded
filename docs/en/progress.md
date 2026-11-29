@@ -2,8 +2,8 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Checkpoint: November 27, 2026. Decisions/mechanisms belong to technical pages;
-numbers and limits to `../evidence/`; detailed history to Git/private state.
+Updated November 28, 2026. Technical pages record decisions and mechanisms.
+Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
 GoW I/II are the regression baseline; the [next test set](compatibility.md#generalization-test-set)
@@ -12,14 +12,14 @@ already exists; all four candidates remain untested, awaiting another ISO.
 
 | Area | Status |
 |---|---|
-| GoW I — The Hydra Attacks | A continuous GS/Metal 2× replay from slot 3 crosses to the next ship, acquires Poseidon's Rage and saves at the altar. Fresh native processes load all four slots. The original PCSX2 core loads slot 4 and returns to the same altar. [Scope](../evidence/gow1-the-hydra-attacks.json) |
+| GoW I — The Hydra Attacks | Reloaded and PCSX2 reach the altar and write slot 4 in continuous replays from slot 3. The reference replay was rebuilt so inputs are applied on their intended frames. Both runtimes load both writes from the game menu. [Native](../evidence/gow1-the-hydra-attacks.json) · [Reference](../evidence/gow1-pcsx2-continuous-hydra.json) |
 | GoW I — Hydra altar timing | Independent menu boots reach the same chests after cancelling the save prompt. Both report +480 vblanks and +480 last-job entries. EE intervals differ by two cycles. Absolute phase and RAM differ. [Scope](../evidence/gow1-hydra-altar-timing.json) |
 | GoW I — VU AOT through Poseidon | With 514 recordings, the candidate reduces interpreted calls from 390,743 to zero in the same 2× replay. The run stops at the save menu with equal whole state, PCM, cycles, ten captures and card. [Scope](../evidence/gow1-vu-poseidon.json) |
 | GoW I — Archer deck | From slot 3, the native build solves the crate puzzle, climbs and crosses the corridor to the walkway, matching the resumed run's whole state. A continuous replay in the original PCSX2 core climbs the archer deck, crosses the cabin and reaches the same walkway. [Reference](../evidence/gow1-pcsx2-archer-walkway.json) The VU candidate removes 50,894 and 75,072 interpreted calls across two 2× replays with identical state, PCM, cycles and captures. [Scope](../evidence/gow1-archer-deck.json) |
 | EE arithmetic flags | O/U/SO/SU use status already computed by the model. Seven published values and 19 own controls checked; both GoWs at 2× retain cycles/PCM/images with state changes confined to expected flags. Whole-state restores and cached release CLI checked. Independent physics/timing, campaigns and AV/FPS remain open. [Scope](../evidence/ee-arithmetic-flags.json) |
 | First Mac build | Clean-source ZIP `28e176fc`: fresh-extraction bootstrap and GoW II→GoW I ISO builds with checkout/Homebrew/network denied during build. Cached 1×/2× boots per title and GoW II 2× reopen; 2,879 entries preserved across boots. No consumer `card.ps2` materialized; original external cards preserved. Prepared host/dummy audio; another Mac, AV/FPS and Apple trust open. [Scope](../evidence/macos-fresh-install.json) |
 | GoW II VU AOT | Candidate with 631 recordings and 708 functions. At 2× in the Colossus arena, two routes reduce interpreted calls from 753 and 853 to zero. Whole state, PCM, cycles, image and card match within each pair. Window, physical audio and performance retain separate validation. [Scope](../evidence/vu-aot-gow2.json) |
-| GoW II — Eastern Ramparts | Slot 3 loads through the menu in both executables. From a fresh boot, the native runner crosses the bridge, reaches the Colossus fight and restarts beyond the bridge after defeat. Continuous original-core crossing remains open. [Save](../evidence/gow2-eastern-ramparts-save.json) · [Behavior](../evidence/gow2-eastern-behavior.json) |
+| GoW II — Eastern Ramparts | Reloaded and PCSX2 load slot 3 from the game menu, cross the bridge and reach the arena in continuous replays. The native runner also restarts beyond the bridge after defeat in the arena. [Save](../evidence/gow2-eastern-ramparts-save.json) · [Native](../evidence/gow2-eastern-behavior.json) · [Reference](../evidence/gow2-pcsx2-eastern-bridge.json) |
 | GoW II — Return from Hades | A continuous AOT + GS/Metal run from Eastern Ramparts defeats the Colossus, escapes the statue and returns from Hades. The altar writes slot 4, and all four slots load through the menu in fresh native processes. The original PCSX2 2.8.2 core also loads slot 4 and reaches the altar. [Return from Hades](../evidence/gow2-return-from-hades.json) |
 | GS copy coverage | Metal 1×/2×/4× preserves the fixture gradient and native gap. Hades at 2×/4× loses the lines and retains cycles and PCM. The matched GoW I runtime retains image and state at 2×. [Scope](../evidence/gs-sprite-copy-coverage.json) |
 | EE/ACC arithmetic | 380 published numerical rows in 430 contexts/13,888 bytes, retained by the current gate. CPU/context history, current/legacy records and an own whole machine checked; formats 24–33 preserved. Complete flags, VU, games/timing and FPS retain separate acceptance. [Numerical contract](../evidence/ee-accumulator.json) |

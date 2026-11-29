@@ -17,11 +17,11 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New/Load work | New/Load work |
-| Gameplay | From Shipwrecked Vessel (Mortal), the GS/Metal 2× replay crosses the archer deck and rope, acquires Poseidon's Rage and reaches The Hydra Attacks. [Scope](../evidence/gow1-the-hydra-attacks.json) | The GS/Metal candidate crosses the Eastern Ramparts bridge, defeats the Colossus and reaches the altar after Hades |
+| Gameplay | From Shipwrecked Vessel (Mortal), continuous GS/Metal 2× and PCSX2 SW 1× replays climb the nets, cross the rope, acquire Poseidon's Rage and reach The Hydra Attacks. [Native](../evidence/gow1-the-hydra-attacks.json) · [Reference](../evidence/gow1-pcsx2-continuous-hydra.json) | Reloaded and PCSX2 cross the Eastern Ramparts bridge and reach the arena in continuous replays. The GS/Metal candidate defeats the Colossus and reaches the altar after Hades. [Return from Hades](../evidence/gow2-return-from-hades.json) · [Reference](../evidence/gow2-pcsx2-eastern-bridge.json) |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling. Tutorial compared at 1×. Hades copy seams fixed in the 2× and 4× replays. [GS evidence](../evidence/gs-sprite-copy-coverage.json) |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
-| Saves | Bidirectional exchange at Shipwrecked Vessel. The native build writes The Hydra Attacks to empty slot 4. All four slots load natively and the original PCSX2 core loads slot 4. [Shipwrecked Vessel](../evidence/gow1-save-slot-interop.json) · [The Hydra Attacks](../evidence/gow1-the-hydra-attacks.json) | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](../evidence/gow2-eastern-ramparts-save.json). Return from Hades adds a native write to empty slot 4, native menu loads for all four slots, and original-core readback of slot 4. [Return from Hades](../evidence/gow2-return-from-hades.json) |
+| Saves | Bidirectional exchange at Shipwrecked Vessel and in slot 4 at The Hydra Attacks. At the Hydra altar, each runtime writes to its own card copy, and both load both saves from the game menu in fresh processes. [Shipwrecked Vessel](../evidence/gow1-save-slot-interop.json) · [The Hydra Attacks](../evidence/gow1-pcsx2-continuous-hydra.json) | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](../evidence/gow2-eastern-ramparts-save.json). Return from Hades adds a native write to empty slot 4, native menu loads for all four slots, and original-core readback of slot 4. [Return from Hades](../evidence/gow2-return-from-hades.json) |
 | Timing | At The Hydra Attacks, two independent replays count 480 vblanks and 480 last-job entries. EE intervals differ by two cycles. Full timing acceptance remains open. [Altar](../evidence/gow1-hydra-altar-timing.json) | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 
@@ -139,7 +139,10 @@ established and timing is not qualified.
 From a fresh boot of the GS/Metal candidate at 2×, the menu loads Eastern
 Ramparts and the route crosses the bridge. Kratos completes the first Blade
 charge. After defeat, the game's checkpoint resumes at the stairs beyond
-the bridge. Continuous original-reference crossing remains open. [Route and comparison](../evidence/gow2-eastern-behavior.json).
+the bridge. In the original PCSX2 core, a continuous route from the same
+slot opens the gate, crosses the bridge during the collapse and reaches
+the Colossus arena.
+[Native](../evidence/gow2-eastern-behavior.json) · [Reference](../evidence/gow2-pcsx2-eastern-bridge.json).
 
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh

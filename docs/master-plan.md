@@ -203,7 +203,8 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   referência original, com checkpoints distintos. Não é igualdade de estado
   ou timing. [Progressão](evidence/gow1-hydra-c47.json).
 - [x] Save/load reais dos dois jogos. GoW I qualifica três slots em
-  Shipwrecked Vessel e o slot 4 em [The Hydra Attacks](evidence/gow1-the-hydra-attacks.json).
+  Shipwrecked Vessel e a troca bidirecional no slot 4 em
+  [The Hydra Attacks](evidence/gow1-pcsx2-continuous-hydra.json).
   GoW II qualifica três entre Bathhouse/Palace: a
   referência cria o terceiro, o nativo sobrescreve e ambos leem o card final
   por menus em boots novos. Eastern Ramparts acrescenta um terceiro ponto:
@@ -247,16 +248,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   formatos/ciclos, DMA chain/IRQ e concorrência;
   conferir fases CRT, hsync/blanking e timers além da cadência estável.
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
-  Em GoW I, o replay contínuo nativo desde o slot 3 chega a The Hydra Attacks.
-  Desde o mesmo slot, o replay contínuo no núcleo original sobe o convés
-  dos arqueiros, atravessa a cabine e chega à passarela. O núcleo original
-  lê o novo save. A progressão independente entre a passarela e Poseidon
-  segue aberta. [Passarela](evidence/gow1-pcsx2-archer-walkway.json) · [Save](evidence/gow1-the-hydra-attacks.json).
-  GoW II cruza a ponte de
-  Eastern Ramparts em boot novo e retoma do outro lado após derrota na arena.
+  Em GoW I, o nativo e o núcleo original do PCSX2 chegam a The Hydra Attacks
+  em replays contínuos desde o slot 3. A composição do replay de referência
+  usa o quadro em que cada entrada é aplicada. Cada runtime grava o slot 4
+  em sua cópia do cartão e ambos carregam as duas gravações pelo menu.
+  [Nativo](evidence/gow1-the-hydra-attacks.json) · [Referência](evidence/gow1-pcsx2-continuous-hydra.json).
+  Em GoW II, replays contínuos do slot 3 cruzam a ponte de Eastern
+  Ramparts e chegam à arena nos dois runtimes. O nativo também retoma do
+  outro lado após derrota na arena.
+  [Nativo](evidence/gow2-eastern-behavior.json) · [Referência](evidence/gow2-pcsx2-eastern-bridge.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
-  [Ponte](evidence/gow2-eastern-behavior.json) · [Return from Hades](evidence/gow2-return-from-hades.json).
+  [Return from Hades](evidence/gow2-return-from-hades.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

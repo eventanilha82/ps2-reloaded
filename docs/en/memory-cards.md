@@ -83,8 +83,10 @@ baseline stay intact.
 
 A continuous native replay from slot 3 writes The Hydra Attacks to
 empty slot 4. All four slots load in fresh native processes. The original
-PCSX2 core reads the new slot and returns to the same altar.
-[The Hydra Attacks](../evidence/gow1-the-hydra-attacks.json).
+PCSX2 core also writes slot 4 on a separate card copy in a continuous
+replay from the game menu. Both runtimes load each slot 4 save from the
+game menu in fresh boots and return to the altar.
+[Native write](../evidence/gow1-the-hydra-attacks.json) · [PCSX2 write](../evidence/gow1-pcsx2-continuous-hydra.json).
 
 Original PCSX2 input replay uses a fixed initial RTC of March 4, 2020 when
 manual RTC is disabled. This condition explains the roundtrip write's date.
