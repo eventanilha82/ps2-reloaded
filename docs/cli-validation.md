@@ -51,13 +51,21 @@ python3 scripts/cli_options_smoke.py --project . --cli CAMINHO_DA_CLI \
   --work NOVO_DIRETORIO
 ```
 
-O teste usa somente a ISO própria fixada, áudio dummy e execução sem janela.
+O teste aceita as duas variantes fixadas da ISO própria, com `BOOT2` padrão
+ou de caixa mista, e confere o hash da imagem contra o receipt. A execução
+usa áudio dummy e segue sem janela.
 Ele reutiliza a supervisão existente, preserva cinco arquivos de cache de cada
 perfil e remove seu dump temporário de RAM. A observação de PID cobre o
 runner real; o teste falha se precisar limpar um grupo que o deadline deixou
 vivo. A limpeza de falha tem prazo, registra TERM/KILL e confirma a ausência
 final de PID/PGID. A repetição Linux exige o ICD Lavapipe instalado; a execução
 qualificada aqui é Mac ARM64. Jogos, FPS, AV e campanhas seguem os gates M5/M6.
+
+O binário extraído do ZIP macOS `9400a7a` também passou pelos controles de
+quadros, 1×/3×/8×, descoberta e timeout com a variante de caixa mista. O
+teste corrigido rodou fora do pacote para observar o grupo de processos. O
+binário continuou isolado e sem rede, e o inventário permaneceu íntegro.
+[Prova do pacote](evidence/cli-options.json).
 
 [Opções de execução](evidence/cli-options.json) · [Ciclo incremental](evidence/native-incremental.json) ·
 [Testes CLI](../tests/test_cli.py) · [Staging](evidence/launch-staging.json) ·

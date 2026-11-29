@@ -199,5 +199,38 @@
     "actual_TERM_and_KILL_controls_passed": true,
     "does_not_convert_failed_SDK_timeout_to_pass": true,
     "final_PID_and_PGID_absence_required": true
+  },
+  "macos_packaged_requalification": {
+    "date": "2026-11-29",
+    "package_source_commit": "9400a7aae939d56ee54d5c726bc1b51a12fad185",
+    "package_sha256": "a7d6547725a152019a9c23a5e288a00e2d4fe931b93124dfd74249139ebf2179",
+    "actual_mach_o_sha256": "4b1a94d58142de17832ac087b8e689951deb344b0df225b43988465c46b0d2ce",
+    "owned_mixed_case_boot2_iso_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "mutated_owned_iso_refused_before_creating_work": true,
+    "scope": "Same prepared ARM64 Mac, using the previous clean extraction and the corrected external test harness. An exec-only wrapper applies the offline policy to the unchanged packaged CLI. The supervisor remains outside that policy for PID and process-group observation. The harness receipt hashes the wrapper as the command.",
+    "cli_shell_wrapper_sha256": "c434c6bd4c01da3ec0776d59d82052d3de734c226ea2c68089b9d9a3f124fde0",
+    "corrected_harness_sha256": "82fe5df2c9592579d28084876ab1753cb3326844a9b20cb84369bd951e039762",
+    "source_cli_and_installed_inventory_preserved": true,
+    "installed_inventory_files_before_and_after": 4752,
+    "frames_per_trial": [1, 5, 8, 8],
+    "internal_scale_per_trial": [1, 1, 3, 8],
+    "actual_discovery_rounds": [1, 2],
+    "VU1_interpreted_calls_with_one_two_rounds": [1, 0],
+    "configured_timeout_seconds": 3,
+    "native_PID_and_PGID_observed_and_absent_after_timeout": true,
+    "failure_cleanup_needed": false,
+    "independent_review": {
+      "verdict": "GO",
+      "scope": "Packaged macOS ARM64 binary with the corrected external harness",
+      "open_P0_to_P2_findings": 0
+    },
+    "private_harness_result_sha256": "11ac471d09154880b2afa93c44252bdf1a5607a30fcd9e779d132ed1c2ed3e7d",
+    "private_receipts": {
+      ".work/m7-closeout/2026-11-29/C150-packaged-cli.py": "be49d44e89592d4e6e8881aee1491cff85eb9036460fa4e54b4744d45f5a659a",
+      ".work/m7-closeout/2026-11-29/C150-packaged-cli/cli-options.log": "9ba66a4030e5f1eb6529b50e93e6386515982520c4a4550aeb6d20393766c16e",
+      ".work/m7-closeout/2026-11-29/C150-packaged-cli-fixed/cli-options.log": "51fb9032103480713ab6627d3c7f99698ac7aa66264e3c382f6eb561e28236bc",
+      ".work/m7-closeout/2026-11-29/C150-packaged-cli-observed/result.json": "8378cc403820677c81a8e9e7f8bf35889b1f231fb8b231400cf8d0f539f68133",
+      ".work/m7-closeout/2026-11-29/C150-packaged-cli-observed/inventory-after.log": "0b03f3d848af7dc84049822822e1387344e9d8f0351fe86f5ea353620f3622a0"
+    }
   }
 }

@@ -19,7 +19,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
 from synthetic import make_iso
-from native_gs_iso_fixture import fixture, COLOR, PIXEL_MAILBOX, DISCOVERED_ENTRY, DISCOVERY_MAILBOX, DISCOVERY_VALUE, VU_MAILBOX, VU_VALUE
+from native_gs_iso_fixture import fixture, BOOT_CONFIG, COLOR, PIXEL_MAILBOX, DISCOVERED_ENTRY, DISCOVERY_MAILBOX, DISCOVERY_VALUE, VU_MAILBOX, VU_VALUE
 from boot_identity_fixture import read_ram
 from ee_reference_smoke import bounded as run_bounded
 from gs_state_smoke import check as check_native_states
@@ -156,8 +156,7 @@ def main():
     (invocation / 'xdg').chmod(0o700)
     if not args.consumer_project and list((project / 'games').glob('*.toml')):
         raise RuntimeError('Generic ISO proof requires a study with no title manifests; use a fresh --work')
-    iso = make_iso(invocation / 'Own.ISO', elf=fixture(),
-                   cnf=b'  boot2 = CDROM0:/smok_000.00;1\r\nVER = 1.00\r\nVMODE = NTSC\r\n')
+    iso = make_iso(invocation / 'Own.ISO', elf=fixture(), cnf=BOOT_CONFIG)
     iso_hash = sha(iso)
     iso.chmod(0o444)
     env = {k: v for k, v in os.environ.items() if not k.startswith(('PS2_', 'SDL_', 'DYLD_', 'LD_', 'VK_', 'MESA_'))}

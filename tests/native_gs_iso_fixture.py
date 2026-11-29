@@ -6,6 +6,7 @@ from synthetic import instruction as ins
 
 COLOR = 0x80553311
 PIXEL_MAILBOX = 0x102100
+BOOT_CONFIG = b'  boot2 = CDROM0:/smok_000.00;1\r\nVER = 1.00\r\nVMODE = NTSC\r\n'
 
 def _graphics_fixture(color=COLOR):
     data = boot_fixture()

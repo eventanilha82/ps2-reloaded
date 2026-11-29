@@ -50,13 +50,21 @@ python3 scripts/cli_options_smoke.py --project . --cli CLI_PATH \
   --work NEW_DIRECTORY
 ```
 
-The test accepts only the pinned owned ISO, uses dummy audio and opens no
-window. It reuses existing supervision, preserves five cached files in each
-profile and removes its temporary RAM dump. PID observation covers the real
-runner; the test fails if it must clean a group left alive by the deadline.
+The test accepts both pinned variants of the owned ISO, with default or
+mixed-case `BOOT2`, and checks the image hash against the receipt. It runs
+headless with dummy audio. It reuses existing supervision, preserves five
+cached files in each profile and removes its temporary RAM dump. The test
+observes the real runner PID and fails if it must clean up a group left
+alive by the deadline.
 Failure cleanup is bounded, records TERM/KILL and confirms final PID/PGID
 absence. Linux repetition needs the installed Lavapipe ICD; qualified execution
 here is Mac ARM64. Games, FPS, AV and campaigns retain M5/M6 gates.
+
+The binary extracted from the macOS `9400a7a` ZIP also passed the frame,
+1×/3×/8×, discovery and timeout controls with the mixed-case variant. The
+corrected test ran outside the package to observe the process group. The
+binary stayed isolated and offline, and the inventory remained intact.
+[Package proof](../evidence/cli-options.json).
 
 [Run options](../evidence/cli-options.json) · [Incremental lifecycle](../evidence/native-incremental.json) ·
 [CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·
