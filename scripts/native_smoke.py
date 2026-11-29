@@ -219,7 +219,9 @@ int main(int argc, char **argv) {
                 "maximum_internal_scale_tested": args.max_scale if args.gpu else 1,
                 "scale_checks": ["fixed buffer/binding/texture boundaries and parser 1x..8x", "legacy receipt refused before launch", "effective-scale confirmation required for scaled CLI runs", "injected device failure never confirms GPU scale, mirror reports CPU 1x (when --gpu)"],
                 "gameplay_validated": False}
-    (ROOT / "docs/evidence/native-smoke.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    report = work / "result.json"
+    report.write_text(json.dumps(evidence, indent=2) + "\n")
+    print(f"Native smoke evidence: {report.relative_to(ROOT)}")
     print("PASS: synthetic MIPS -> existing recompiler -> native runtime; architectural outputs match explicit expectations.")
 
 

@@ -12,6 +12,7 @@ motores e mecanismos com uma terceira ISO comercial.
 
 | Área | Estado |
 |---|---|
+| Suíte nativa | Headers alinhados ao runner, controle RSQRT vinculado à receita vigente e retomada CRT no formato 24. `check.sh --native` passou os 189 testes base, 18 suítes diferenciais e 30 execuções CRT. Revisão independente aprovada. [Escopo](evidence/native-suite-requalification.json) |
 | Candidato M7 | ZIP ARM64 `bce97a1` extraído fora do checkout. Bootstrap, ISO própria→EE/VU AOT→GS/Metal 1×/2×, retomadas integrais e inventário final conferidos. Assinatura ad hoc. Os jobs Linux/Windows atuais pararam antes dos testes por cobrança/limite do GitHub Actions. [Escopo](evidence/macos-m7-candidate.json) |
 | GoW I — The Hydra Attacks | Reloaded e PCSX2 chegam ao altar e gravam o slot 4 em replays contínuos desde o slot 3. A montagem do replay de referência foi corrigida para aplicar os comandos no quadro certo. As duas gravações carregam pelo menu nos dois runtimes. [Nativo](evidence/gow1-the-hydra-attacks.json) · [Referência](evidence/gow1-pcsx2-continuous-hydra.json) |
 | GoW I — Timing no altar da Hydra | Boots independentes cancelam o diálogo de save e chegam aos mesmos baús. Ambos registram +480 vblanks e +480 entradas do último job. Os intervalos EE diferem em dois ciclos. Fase absoluta e RAM divergem. [Escopo](evidence/gow1-hydra-altar-timing.json) |

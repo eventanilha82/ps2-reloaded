@@ -340,16 +340,21 @@ def rsqrt_cache_story(receipt, project, work, cli, env, layout, expected):
     """Legacy RSQRT numeric control, failed upgrade, retry and warm cache."""
     stage = Path(receipt["runner"]).parents[2]
     header = stage / "runtime/include/ps2/generated.hpp"
-    current = header.read_text()
-    if hashlib.sha256(current.encode()).hexdigest() != "bddb84098398b47724f1119afeba5da110dd69c9e4d351b20df0a18105382800":
-        raise RuntimeError("RSQRT cache control needs a header re-audit")
-    # Keep the declarations needed by the current DIV/SQRT callers. Only the
-    # RSQRT numeric body is reverted; this is not an entire historical header.
+    recipe = tomllib.loads((ROOT / "patches/ps2-web-recomp-fpu-arithmetic.toml").read_text())
+    header_patch = next(item for item in recipe["files"] if item["path"] == header.name)
+    if header.is_symlink() or header.stat().st_nlink != 1:
+        raise RuntimeError("RSQRT cache control requires the current private staged header")
+    current_bytes = header.read_bytes()
+    current_sha256 = hashlib.sha256(current_bytes).hexdigest()
+    if current_sha256 != header_patch["after_sha256"]:
+        raise RuntimeError("RSQRT cache control staged header differs from the current recipe")
+    current = current_bytes.decode("utf-8")
+    # Revert only the numeric result, retaining the current I/D calculation.
+    result = 'const fp::Result r{ps2_reloaded_ee_rsqrt(a, b), (fp::flush(b) & fp::kAbs) == 0};'
+    if current.count(result) != 1:
+        raise RuntimeError("RSQRT numeric control no longer matches its staged call site")
     legacy = current.replace(
-        'const fp::Result r{ps2_reloaded_ee_rsqrt(a, b), (fp::flush(b) & fp::kAbs) == 0};',
-        'const fp::Result r = fp::rsqrt(a, b);')
-    if hashlib.sha256(legacy.encode()).hexdigest() != "628d6217c0645dc15dd6ab345d1da450cfceeb52a2e54758920f6472256fbfbf":
-        raise RuntimeError("RSQRT legacy numeric control differs from its audited header")
+        result, 'const fp::Result r{fp::rsqrt(a, b).value, (fp::flush(b) & fp::kAbs) == 0};', 1)
     header.write_text(legacy)
     generated = stage / "generated/eeprobe"
     source_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in generated.glob("*.cpp")}
@@ -450,7 +455,8 @@ def rsqrt_cache_story(receipt, project, work, cli, env, layout, expected):
         raise RuntimeError("Numeric helper refresh changed EE code generation")
     if hashlib.sha256(card.read_bytes()).hexdigest() != card_sha:
         raise RuntimeError("RSQRT refresh changed persistent card data")
-    return receipt, {"legacy_header_sha256": hashlib.sha256(legacy.encode()).hexdigest(),
+    return receipt, {"current_header_sha256": current_sha256,
+                     "legacy_header_sha256": hashlib.sha256(legacy.encode()).hexdigest(),
                      "legacy_numeric_differences": len(bad), "legacy_canaries_and_loop_counters_equal": True,
                      "post_link_failure_rollback_retry_verified": True, "warm_object_size_mtime_unchanged": True,
                      "late_header_tamper_detected_and_rolled_back": True,

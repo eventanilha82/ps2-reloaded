@@ -114,12 +114,16 @@ def main():
         run(mode, 1201, mode + "-seed", ["--save-state", f"1200:{seed}"])
         loaded = run(mode, 2401, mode + "-resumed", ["--load-state", str(seed),
                                                    "--save-state", f"2400:{resumed}"])
+        resumed_log = (work / f"{mode}-resumed.stderr").read_text().splitlines()
+        if "[state] loaded frame 1200" not in resumed_log:
+            raise RuntimeError("The runner did not restore the measured CRT checkpoint")
         if straight["cycles"] != loaded["cycles"]:
             raise RuntimeError("Loading a state changed CRT cadence/deadline")
         for path in (continuous, seed, resumed):
             with path.open("rb") as source:
                 magic, version = struct.unpack("<8sI", source.read(12))
-            if magic != b"PS2STATE" or version != 14:
+            # The standard writer includes EE accumulator history in format 24.
+            if magic != b"PS2STATE" or version != 24:
                 raise RuntimeError("Unexpected normal snapshot layout")
         report["state_restoration"].append({"mode": mode, "continuous": straight,
             "resumed": loaded, "continuous_snapshot_sha256": sha(continuous),

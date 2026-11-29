@@ -476,7 +476,9 @@ in 14 values; the integration passes all, retaining the 47 flag cases.
 
 A content revision forces consistent runtime/AOT recompilation. Only successful
 builds bind the archive to 13 headers in the receipt; GS import requires that
-binding. Pre-compilation failures, post-link failures and late header edits
+binding. The cache control verifies the private header against the current
+recipe and reverts only the RSQRT value, preserving I/D calculation.
+Pre-compilation failures, post-link failures and late header edits
 are refused, with previous-runner recovery, retry and warm-cache behavior
 checked. A synthetic card containing nonempty data remains intact.
 

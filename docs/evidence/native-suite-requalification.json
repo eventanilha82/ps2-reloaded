@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "Current local validation harness on Apple M4/macOS ARM64, over owned fixtures and the existing differential oracles.",
+  "base_commit": "1fe1c3b",
+  "observed_failures_and_corrections": [
+    "The scripted-input test mixed staged system.cpp with upstream headers missing EE accumulator fields. The smoke now links and compiles from the same stage, and all 20 scripted-input cases pass.",
+    "The RSQRT cache control compared the staged header to an older release digest. It now verifies the current recipe digest and reverts only the numeric result. The degraded control retains 14 differences and equal canaries; all 125 current cases match 2064 bytes.",
+    "The CRT smoke expected legacy format 14 from the standard writer. It now expects current format 24 and requires the runner's load marker. Both actual resumes match the continuous snapshots byte-for-byte.",
+    "The native smoke writes its run report in its private work directory. Historical versioned results retain their original source revisions."
+  ],
+  "full_native_check": {
+    "command": "REA_NO_FETCH=1 CARGO_NET_OFFLINE=true scripts/check.sh --native",
+    "exit": 0,
+    "rust_tests_passed": 67,
+    "python_tests_passed": 122,
+    "differential_suites_passed": 18,
+    "differential_case_observations": 2680,
+    "native_VU_regressions_passed": 10,
+    "Wasm_VU_regressions_passed": 10,
+    "CRT_modes": 6,
+    "CRT_native_runs": 30,
+    "CRT_whole_state_resumes_equal": 2
+  },
+  "separate_GPU_smoke": {
+    "backend": "WebGPU compute on Metal",
+    "scales": [1, 2],
+    "passed": true,
+    "scope": "Owned graphics fixtures, no retail replay or displayed FPS."
+  },
+  "independent_review": {
+    "verdict": "GO",
+    "scope": "Harness source changes, documentation and targeted CPU/GPU, RSQRT and CRT proof.",
+    "open_P1_or_P2_findings": 0,
+    "source_sha256": {
+      "scripts/gs_smoke.py": "689fb4050d08dda6214cf96c3338054319bc8cd61870327c30d383fb8a15cf7a",
+      "scripts/native_smoke.py": "bd21014e621fc5d056f5eab42c560a2534fc700273337c0078b3943b94d53835",
+      "scripts/ee_reference_smoke.py": "e77483c1eccd7f4cee4823299a23edff5239bf1148824a374c52d8f0dce1a1a8",
+      "scripts/video_timing_smoke.py": "f08a60acf2218d76675da51c012eb0af0c23735de8725b3b3f68eef7ee6c6bf2",
+      "docs/development.md": "5a7a4144d9d260b9391bd0e5cac5654d937767ac341f8519c6966405886a09ad",
+      "docs/en/development.md": "df7511b0a61168d0ba056fd3edd331887dc4ded17101d042f85dddb3c4978848",
+      "docs/differential-testing.md": "13a9ae5f0577ed3b17fd4cdd6ca8642b5c2577275ba3c28f9fbbd03da67f9f2a",
+      "docs/en/differential-testing.md": "2bf55e4790089b15f40e8d6927eb99cfc75d722c925e9c329fe438bb3f0f430e"
+    }
+  },
+  "private_receipts": {
+    ".work/m7-closeout/2026-11-29/C143-check-native.log": "4fe0378d6def918e86c0b4da67bf2aaf70c581acc76b37c0e02cc138b5c4ae60",
+    ".work/m7-closeout/2026-11-29/C143-check-native-staged.log": "ef173462067c0274dcab4c1c6b72ee1d0be8d51c2beff6b2c8a9bdd458ff023b",
+    ".work/m7-closeout/2026-11-29/C143-remaining-suites.log": "15705c35fdf5eb933b6475ab30cfe5a373428b1506405f4c26e543678ff0f5bc",
+    ".work/m7-closeout/2026-11-29/C143-check-native-final.log": "fd352ac440c761b55f0bd9ea4cdacc93803a97f9bcd48e5440e6b59c6bf767d8",
+    ".work/m7-closeout/2026-11-29/C143-gs-gpu-metal.log": "24fcd343b4879ac2a4e862648fbc15a3d34dee0128264c3275b7772e96678c59",
+    ".work/ee-differential/1795991528585589000/result.json": "a45dd2beccf3d81d75b88263860c6c0a8bfc1ec92e50379527035eeb2a9a3cfe",
+    ".work/video-timing/1795991658483091000/result.json": "532aa3282b28933776192421f95a8b672876f70b7584e310b6a56bf83a7d67e3"
+  },
+  "limits": "Local harness acceptance. Full game behavior, physical input/audio/display, sustained performance and distribution on other hosts retain their own gates."
+}

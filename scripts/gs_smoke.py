@@ -68,7 +68,9 @@ def main():
     executable = work / "gs-aa1-test"
     environment = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C",
                    "TMPDIR": str(work), "PS2_GS": "off", "PS2_SCALE": "1"}
-    upstream = ROOT / "third_party/ps2-web-recomp"
+    # Match the runtime archive: staged definitions may differ from upstream.
+    runtime_flags = [f"-I{stage / 'runtime/include'}", f"-I{stage / 'runtime/src'}"]
+    wgpu_flag = f"-I{stage / 'third_party/wgpu-native/include'}"
     if sys.platform == "darwin":
         # The real host lifecycle bridge is linked by tests that include window.cpp.
         monitor = work / "macos-window.o"
@@ -77,8 +79,7 @@ def main():
                    str(stage / "host/macos_window.mm"), "-o", str(monitor)]
         bounded(command, cwd=native, env=environment, log=work / "monitor-compile.log", timeout=60)
         libraries.insert(0, str(monitor))
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-               f"-I{upstream / 'runtime/include'}", f"-I{upstream / 'runtime/src'}",
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags,
                str(ROOT / "tests/gs_aa1.cpp"), "-o", str(executable), *libraries]
     bounded(command, cwd=native, env=environment, log=work / "compile.log", timeout=60)
     if sys.platform == "darwin":
@@ -88,9 +89,7 @@ def main():
     bounded(command, cwd=work, env=environment, log=work / "run.log", timeout=40)
     print((work / "run.log").read_text(), end="")
     display_test = work / "gs-display-test"
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-               f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
-               f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/wgpu-native/include'}",
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags, wgpu_flag,
                str(ROOT / "tests/gs_display.cpp"), "-o", str(display_test), *libraries]
     bounded(command, cwd=native, env=environment, log=work / "display-compile.log", timeout=60)
     if sys.platform == "darwin":
@@ -103,9 +102,8 @@ def main():
     if hashlib.sha256(texture_fixture.read_bytes()).hexdigest() != texture_metadata["fixture_sha256"]:
         raise RuntimeError("Synthetic texture reference digest differs")
     texture_test = work / "gs-texture-test"
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-               f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
-               f"-I{upstream / 'runtime/src'}", str(ROOT / "tests/gs_texture.cpp"),
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags,
+               str(ROOT / "tests/gs_texture.cpp"),
                "-o", str(texture_test), *libraries]
     bounded(command, cwd=native, env=environment, log=work / "texture-compile.log", timeout=60)
     if sys.platform == "darwin":
@@ -117,9 +115,7 @@ def main():
                 env=environment, log=log, timeout=20)
         print(log.read_text(), end="")
     copy_order_test = work / "gs-copy-order"
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-               f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
-               f"-I{stage / 'third_party/wgpu-native/include'}",
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags, wgpu_flag,
                str(ROOT / "tests/gs_copy_order.cpp"), "-o", str(copy_order_test), *libraries]
     bounded(command, cwd=native, env=environment, log=work / "copy-order-compile.log", timeout=60)
     if sys.platform == "darwin":
@@ -131,9 +127,7 @@ def main():
         raise RuntimeError(f"Missing CPU-observed injectivity result; log: {log}")
     print(log.read_text(), end="")
     upload_order_test = work / "gs-upload-order"
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-               f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
-               f"-I{stage / 'third_party/wgpu-native/include'}",
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags, wgpu_flag,
                str(ROOT / "tests/gs_upload_order.cpp"), "-o", str(upload_order_test), *libraries]
     bounded(command, cwd=native, env=environment, log=work / "upload-order-compile.log", timeout=60)
     if sys.platform == "darwin":
@@ -147,9 +141,7 @@ def main():
     if args.gpu:
         provenance_test = work / "gs-provenance"
         target_sampling_test = work / "gs-target-sampling"
-        gpu_flags = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-                     f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
-                     f"-I{stage / 'third_party/wgpu-native/include'}"]
+        gpu_flags = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags, wgpu_flag]
         reference_view = work / "gs-reference-view.o"
         bounded([*gpu_flags, "-c", str(ROOT / "tests/gs_reference_view.cpp"),
                  "-o", str(reference_view)], cwd=native, env=environment,
@@ -165,44 +157,35 @@ def main():
                 bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(executable)],
                         cwd=work, env=environment, log=work / f"{executable.name}-sign.log", timeout=15)
         formats_test = work / "gs-formats"
-        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-                   f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
-                   f"-I{stage / 'third_party/wgpu-native/include'}",
+        command = [*gpu_flags,
                    str(ROOT / "tests/gs_formats.cpp"), "-o", str(formats_test), *libraries]
         bounded(command, cwd=native, env=environment, log=work / "formats-compile.log", timeout=60)
         if sys.platform == "darwin":
             bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(formats_test)],
                     cwd=work, env=environment, log=work / "formats-sign.log", timeout=15)
         decoded_pages_test = work / "gs-decoded-pages"
-        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-                   f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
-                   f"-I{stage / 'third_party/wgpu-native/include'}",
+        command = [*gpu_flags,
                    str(ROOT / "tests/gs_decoded_pages.cpp"), "-o", str(decoded_pages_test), *libraries]
         bounded(command, cwd=native, env=environment, log=work / "decoded-pages-compile.log", timeout=60)
         if sys.platform == "darwin":
             bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(decoded_pages_test)],
                     cwd=work, env=environment, log=work / "decoded-pages-sign.log", timeout=15)
         local_copy_test = work / "gs-local-copy"
-        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-                   f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
-                   f"-I{stage / 'third_party/wgpu-native/include'}",
+        command = [*gpu_flags,
                    str(ROOT / "tests/gs_local_copy.cpp"), "-o", str(local_copy_test), *libraries]
         bounded(command, cwd=native, env=environment, log=work / "local-copy-compile.log", timeout=60)
         if sys.platform == "darwin":
             bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(local_copy_test)],
                     cwd=work, env=environment, log=work / "local-copy-sign.log", timeout=15)
         raster_test = work / "gs-raster-workgroups"
-        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-                   f"-I{stage / 'runtime/src'}", f"-I{stage / 'runtime/include'}",
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags,
                    str(ROOT / "tests/gs_raster_workgroups.cpp"), "-o", str(raster_test), *libraries]
         bounded(command, cwd=native, env=environment, log=work / "raster-compile.log", timeout=60)
         if sys.platform == "darwin":
             bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(raster_test)],
                     cwd=work, env=environment, log=work / "raster-sign.log", timeout=15)
         failed_init = work / "gs-scale-init"
-        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-                   f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
-                   f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/wgpu-native/include'}",
+        command = [*gpu_flags,
                    str(ROOT / "tests/gs_scale_init.cpp"), "-o", str(failed_init), *libraries]
         bounded(command, cwd=native, env=environment, log=work / "scale-init-compile.log", timeout=60)
         log = work / "scale-init-run.log"
@@ -299,10 +282,7 @@ def main():
                 print(diagnostic, end="")
     if args.gpu:
         surface_test = work / "gs-surface-test"
-        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-                   f"-I{ROOT}",
-                   f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
-                   f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/wgpu-native/include'}",
+        command = [*gpu_flags, f"-I{ROOT}",
                    str(ROOT / "tests/gs_surface.cpp"), "-o", str(surface_test), *libraries]
         bounded(command, cwd=native, env=environment, log=work / "surface-compile.log", timeout=60)
         if sys.platform == "darwin":
@@ -311,8 +291,7 @@ def main():
         bounded([str(surface_test)], cwd=work, env=environment, log=work / "surface-run.log", timeout=30)
         print((work / "surface-run.log").read_text(), end="")
     queue_test = work / "gs-queue-test"
-    command = ["clang++", "-std=c++20", "-O2", f"-I{upstream / 'runtime/include'}",
-               f"-I{upstream / 'runtime/src'}", str(ROOT / "tests/gs_queue.cpp"),
+    command = ["clang++", "-std=c++20", "-O2", *runtime_flags, str(ROOT / "tests/gs_queue.cpp"),
                "-o", str(queue_test), *libraries]
     bounded(command, cwd=native, env=environment, log=work / "queue-compile.log", timeout=60)
     if sys.platform == "darwin":
@@ -321,9 +300,8 @@ def main():
     bounded([str(queue_test)], cwd=work, env=environment, log=work / "queue-run.log", timeout=10)
     print((work / "queue-run.log").read_text(), end="")
     card_test = work / "memory-card-test"
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-               f"-I{stage / 'runtime/src'}", f"-I{upstream / 'runtime/include'}",
-               f"-I{upstream / 'runtime/src'}", str(ROOT / "tests/memory_card.cpp"),
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags,
+               str(ROOT / "tests/memory_card.cpp"),
                "-o", str(card_test), *libraries]
     bounded(command, cwd=native, env=environment, log=work / "card-compile.log", timeout=60)
     if sys.platform == "darwin":
@@ -342,15 +320,12 @@ def main():
         command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
                    "-Dregister_hle=clock_test_register_hle",
                    "-Dregister_hle_server=clock_test_register_server",
-                   f"-I{stage / 'runtime/src/iop'}",
-                   f"-I{upstream / 'runtime/src/iop'}",
-                   f"-I{upstream / 'runtime/include'}", f"-I{upstream / 'runtime/src'}",
+                   f"-I{stage / 'runtime/src/iop'}", *runtime_flags,
                    "-c", str(stage / f"runtime/src/iop/{name}.cpp"), "-o", str(target)]
         bounded(command, cwd=native, env=environment, log=work / f"clock-{name}-compile.log", timeout=60)
         clock_objects.append(str(target))
     clock_test = work / "cdvd-clock-test"
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-               f"-I{upstream / 'runtime/include'}", f"-I{upstream / 'runtime/src'}",
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags,
                str(ROOT / "tests/cdvd_clock.cpp"), *clock_objects,
                "-o", str(clock_test), *libraries]
     bounded(command, cwd=native, env=environment, log=work / "clock-link.log", timeout=60)
@@ -362,9 +337,8 @@ def main():
         bounded([str(clock_test)], cwd=work, env={**environment, "TZ": timezone}, log=log, timeout=15)
         print(log.read_text(), end="")
     input_test = work / "window-input-test"
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1",
-               f"-I{stage / 'host'}", f"-I{upstream / 'runtime/include'}",
-               f"-I{upstream / 'runtime/src'}", f"-I{ROOT / '.tools/native/include/SDL2'}",
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags,
+               f"-I{stage / 'host'}", f"-I{ROOT / '.tools/native/include/SDL2'}",
                str(ROOT / "tests/window_input.cpp"), "-o", str(input_test), *libraries]
     bounded(command, cwd=native, env=environment, log=work / "input-compile.log", timeout=60)
     if sys.platform == "darwin":
@@ -377,18 +351,17 @@ def main():
     for name, source, extra, arguments in [
         ("gpu-scale", "tests/gpu_scale.cpp", [], []),
         ("vram-pages", "tests/vram_pages.cpp", [], []),
-        ("script-input", "tests/script_input.cpp", [f"-I{stage / 'runtime/src'}"], []),
+        ("script-input", "tests/script_input.cpp", [], []),
         ("gs-stats", "tests/gs_stats.cpp", ["-pthread"], []),
         ("render-handoff", "tests/render_handoff.cpp", ["-pthread"], []),
         ("aa1-reference", "tests/aa1_geometry.cpp", [], [str(ROOT / "tests/fixtures/aa1-reference.txt")]),
         ("audio-output", "tests/audio_output.cpp", ["-pthread"], []),
-        ("spu2-mix", "tests/spu2_mix.cpp", [f"-I{stage / 'runtime/src'}", "-fsanitize=signed-integer-overflow", "-fno-sanitize-recover=all"], []),
+        ("spu2-mix", "tests/spu2_mix.cpp", ["-fsanitize=signed-integer-overflow", "-fno-sanitize-recover=all"], []),
         ("audio-sdl", "tests/audio_sdl.cpp", [f"-I{stage / 'host'}", f"-I{ROOT / '.tools/native/include/SDL2'}"], []),
         ("audio-shutdown", "tests/audio_shutdown.cpp", [f"-I{stage / 'host'}", f"-I{ROOT / '.tools/native/include/SDL2'}"], []),
     ]:
         target = work / name
-        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", f"-I{ROOT}", *extra,
-                   f"-I{upstream / 'runtime/include'}", f"-I{upstream / 'runtime/src'}",
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", f"-I{ROOT}", *runtime_flags, *extra,
                    str(ROOT / source), "-o", str(target), *libraries]
         bounded(command, cwd=native, env=environment, log=work / f"{name}-compile.log", timeout=60)
         if sys.platform == "darwin":

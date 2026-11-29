@@ -481,6 +481,8 @@ calcular expectativas pelo modelo testado. O controle anterior diverge em
 
 A revisão de conteúdo força recompilação coerente de runtime/AOT. O receipt
 só associa archive e 13 headers após sucesso; importar GS exige esse vínculo.
+O controle de cache confere o header privado pela receita vigente e reverte
+somente o resultado numérico de RSQRT, preservando o cálculo de I/D.
 Falhas antes de compilar, depois do link e alteração tardia de header são
 recusadas, com runner anterior recuperável, retry e cache aquecido conferidos.
 O card sintético contém dados não vazios e permanece íntegro.

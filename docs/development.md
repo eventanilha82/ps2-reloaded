@@ -436,6 +436,7 @@ principais destinos graváveis; a auditoria de fontes tem limite de 120 s.
 4. Execute `scripts/check.sh` e `python3 scripts/repo_check.py`. Para código
    nativo, acrescente `scripts/check.sh --native`; para gráficos, execute
    `PS2_GS=off python3 scripts/native_smoke.py --gpu` em Metal real.
+   O smoke informa o caminho do relatório da execução em `.work/`.
 5. Faça revisão independente, corrija os apontamentos e execute o scanner
    fixado descrito em [CONTRIBUTING](../CONTRIBUTING.md). Crie commits focados
    Conventional Commits na `main` e confira a CI após o envio autorizado.

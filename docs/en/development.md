@@ -435,6 +435,7 @@ known writable namespaces; the source audit is bounded to 120 s.
 4. Run `scripts/check.sh` and `python3 scripts/repo_check.py`. Native changes
    also require `scripts/check.sh --native`; graphics require
    `PS2_GS=off python3 scripts/native_smoke.py --gpu` on real Metal.
+   The smoke test prints the path to its run report in `.work/`.
 5. Obtain independent review, resolve findings and run the pinned scanner
    in [CONTRIBUTING](../../CONTRIBUTING.md). Make focused Conventional
    Commits on `main` and check CI after an authorized push.
