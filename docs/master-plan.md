@@ -215,10 +215,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   usa o quadro em que cada entrada é aplicada. Cada runtime grava o slot 4
   em sua cópia do cartão e ambos carregam as duas gravações pelo menu.
   [Nativo](evidence/gow1-the-hydra-attacks.json) · [Referência](evidence/gow1-pcsx2-continuous-hydra.json).
-  Em GoW II, replays contínuos do slot 3 cruzam a ponte de Eastern
-  Ramparts e chegam à arena nos dois runtimes. O nativo também retoma do
-  outro lado após derrota na arena.
-  [Nativo](evidence/gow2-eastern-behavior.json) · [Referência](evidence/gow2-pcsx2-eastern-bridge.json).
+  Em GoW II, replays contínuos do slot 3 cruzam a ponte de Eastern Ramparts
+  e chegam à arena nos dois runtimes. Após uma derrota, ambos reiniciam
+  na escadaria do lado da arena. [Comparação](evidence/gow2-pcsx2-arena-restart.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

@@ -140,9 +140,10 @@ combate; não se atribui a causa a esse gerador nem se homologa timing.
 Em um boot novo do candidato GS/Metal em 2×, o menu carrega Eastern Ramparts
 e a rota atravessa a ponte. Kratos completa a primeira carga da espada.
 Após a derrota, o checkpoint do jogo retoma na escadaria depois da ponte.
-No núcleo original do PCSX2, a rota contínua do mesmo slot abre a grade,
-atravessa a ponte durante o colapso e chega à arena do Colosso.
-[Nativo](evidence/gow2-eastern-behavior.json) · [Referência](evidence/gow2-pcsx2-eastern-bridge.json).
+O núcleo original do PCSX2 também chega à arena e reinicia na mesma
+escadaria após a derrota, em replay contínuo do mesmo slot. Em um ensaio
+separado a partir da tela de derrota, o controle sem entrada permaneceu
+nessa tela. [Comparação](evidence/gow2-pcsx2-arena-restart.json).
 
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse

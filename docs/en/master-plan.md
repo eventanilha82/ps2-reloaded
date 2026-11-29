@@ -214,9 +214,8 @@ open while independent work may continue.
   slot 4 to its own card copy, and both load both saves from the game menu.
   [Native](../evidence/gow1-the-hydra-attacks.json) · [Reference](../evidence/gow1-pcsx2-continuous-hydra.json).
   In GoW II, continuous replays from slot 3 cross the Eastern Ramparts
-  bridge and reach the arena on both runtimes. The native runner also
-  restarts on the far side after defeat in the arena.
-  [Native](../evidence/gow2-eastern-behavior.json) · [Reference](../evidence/gow2-pcsx2-eastern-bridge.json).
+  bridge and reach the arena on both runtimes. After defeat, both restart
+  on the stairs on the arena side. [Comparison](../evidence/gow2-pcsx2-arena-restart.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

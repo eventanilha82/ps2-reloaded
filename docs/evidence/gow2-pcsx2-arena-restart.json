@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "Observed after-defeat checkpoint behavior across the same Eastern Ramparts save in Reloaded GS/Metal 2x and the original PCSX2 2.8.2 core in software at 1x.",
+  "game": {
+    "serial": "SCUS_974.81",
+    "slot": 3,
+    "difficulty": "Spartan (Normal)",
+    "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "card_sha256_before_and_after": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+  },
+  "comparison": {
+    "same_progression_landmark": "stairs approaching the arena on the far side of the collapsed bridge",
+    "same_inputs_between_runtimes": false,
+    "cross_runtime_pixel_state_or_timing_equivalence": false,
+    "native": {
+      "receipt": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C148-native-cold-arena-restart/result.json",
+        "sha256": "6feae76234094af734af7c71b4cffec6b4787ce2eabc4e15af2d101c87e1a026"
+      },
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C148-native-cold-arena-restart/command.json",
+        "sha256": "9d2e47cffbdffaa62ef59f016e6ec04868713bd21138a1b43716b8c65ae72384"
+      },
+      "runtime_state_input": false,
+      "runner_sha256": "907a5af25b8f73c7bf6aea01c77c1f0539f5ab99570ce8a3cddea4948a3e8620",
+      "stop": [
+        "11614",
+        "57142258921",
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 0,
+      "earlier_native_receipt": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native22-cold-arena-restart-aot/result.json",
+        "sha256": "6a281c309cd1401f4a332fcd5381d07ec8867185818598941e70504310a75c73"
+      },
+      "earlier_native_whole_state_PCM_cycles_image_and_card_equal": true,
+      "far_side_stairs": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C148-native-cold-arena-restart/frames/frame_11613.ppm",
+        "sha256": "cbd45b58a29c715cd63114f65c4c4d57a351b6358d4304a83ce5a1e6e83e3aa0"
+      }
+    }
+  },
+  "reference_cold": {
+    "command": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/command.json",
+      "sha256": "927824ce429555b6f32770fa71ed0665eaaf3fb43932e5aa54c230981f2c660a"
+    },
+    "result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/result.json",
+      "sha256": "a840a7708214c55b910dc27f984a756e032368c0d1be68c5079d28ae353a16f3"
+    },
+    "movie": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/Pad.p2m2",
+      "sha256": "9734707ce56b9f2a437a72284a3b436f8cdc8b04af40a59a798cb942e1d3c55d"
+    },
+    "stop": [
+      "19200",
+      "94465954791",
+      "frame limit reached"
+    ],
+    "runtime_state_input": false,
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "original_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "frames": {
+      "slot_3": 2160,
+      "arena": 8160,
+      "defeat": 17520,
+      "restart_loading": 17880,
+      "far_side_stairs": 18000,
+      "far_side_stairs_later": 19080
+    },
+    "observed_captures": {
+      "slot_3": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/frames/God of War II_frame02160.png",
+        "sha256": "7b244ca7b70a10055f27053400f0b8ac2cc79774be7227136c5d1872ad9e9dd4"
+      },
+      "arena": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/frames/God of War II_frame08160.png",
+        "sha256": "9fc91ce4414eb4269a29d20c0c0ffd83ac3afbbebb9f98ec4d4c99ccf007ef97"
+      },
+      "defeat": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/frames/God of War II_frame17520.png",
+        "sha256": "1aefe51b8bc9c8860f6e7eb54d2445268d8e7198f6312bd868abea36345a006f"
+      },
+      "restart_loading": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/frames/God of War II_frame17880.png",
+        "sha256": "d95b8527e09fd9cb7ad5b531a64b95bc1b411a4e7e1fb2722499029540d2143b"
+      },
+      "far_side_stairs": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/frames/God of War II_frame18000.png",
+        "sha256": "893bc69dabc94652d0a12cbfa7bf12b0fbf5bdd14f14b78730e3683f4b6d21cb"
+      },
+      "far_side_stairs_later": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/frames/God of War II_frame19080.png",
+        "sha256": "823439146704add99689b864b694c18b36d1b14446bb6126419079817c46d94f"
+      }
+    },
+    "private_checkpoint_sha256": "8a4e201fea104c02e5f1b3a0618e958042e17c8f34ad7f8cad5ab437dd35c3f8"
+  },
+  "reference_short_limit": {
+    "command": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-retry/command.json",
+      "sha256": "259cd038e9dda305a8b22d0f79e0332b1170d1905c973f8f27fa1e5ae63872d8"
+    },
+    "result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-retry/result.json",
+      "sha256": "9f98e86e7ef9d1bedd93d6764ea516722cfe2c869de33b00a0332e2f45fff478"
+    },
+    "movie": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-retry/Pad.p2m2",
+      "sha256": "c005cd88e7c9aa2ea31fccef4d9de75e7be9d86d58eb2d4d9da6c9db8a0b78ab"
+    },
+    "stop": [
+      "18000",
+      "88561810791",
+      "frame limit reached"
+    ],
+    "last_sample": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-retry/frames/God of War II_frame17880.png",
+      "sha256": "d95b8527e09fd9cb7ad5b531a64b95bc1b411a4e7e1fb2722499029540d2143b"
+    },
+    "scope": "Observed defeat and initiated the restart. Final captured image still showed Loading."
+  },
+  "reference_restart_control": {
+    "same_seed_frame": 17560,
+    "same_stop_frame_and_cycles": true,
+    "only_X_pressed_movie_rows": [
+      16,
+      25
+    ],
+    "restart": {
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-arena-retry/command.json",
+        "sha256": "582045eb5e68f0b3ecacf688a6db66c2e0c04f90b7b317bd3e610d9c13ba623f"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-arena-retry/result.json",
+        "sha256": "236fa8a7d0388fb45ff9c85cecbabf64323def63d673e87f7c29a376f36abe05"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-arena-retry/Pad.p2m2",
+        "sha256": "35b30c931c7cca3b00fa39ecd2f3810e3e57c1f89c1f779f77fdf9f99286937d"
+      },
+      "stop": [
+        "18000",
+        "88561810791",
+        "frame limit reached"
+      ],
+      "far_side_stairs": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-arena-retry/frames/God of War II_frame17970.png",
+        "sha256": "c911d58637e582b9f43d4a0d6a4ca7f895f1d960fc3a0e33bc6d486ac9198237"
+      }
+    },
+    "neutral": {
+      "command": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-arena-retry-neutral/command.json",
+        "sha256": "1c7d4c9b8a60cd8801898131eff31cb5ae1cb40267c98a2219c778eb53f3855a"
+      },
+      "result": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-arena-retry-neutral/result.json",
+        "sha256": "7a35806d156cdbe3036f10a9f6cdba9aefe0a030eb1a35dd767a350ecbcd5ed8"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-arena-retry-neutral/Pad.p2m2",
+        "sha256": "7e5347f8c971303f40cd27631da523afe2f19311cacc9c898a5fbef883a76ef1"
+      },
+      "stop": [
+        "18000",
+        "88561810791",
+        "frame limit reached"
+      ],
+      "remains_on_defeat_screen": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-arena-retry-neutral/frames/God of War II_frame17970.png",
+        "sha256": "402eeced1da2cba6bb74ecd855443503e232d86dd339c1e9c654ccafa7cbd10b"
+      }
+    }
+  },
+  "reproduction": {
+    "composer": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-compose-cold-retry.py",
+      "sha256": "7ce7e7e12f0eab0545cdbf5e61eff6e19b74370f57f4f4694fffb8c9785a5efb"
+    },
+    "extension": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-extend-cold.py",
+      "sha256": "d6745abceffcbeea6b612145b6f4458fc7eedec850af7d9b8dc51162a521629e"
+    },
+    "reference_worker": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-cold-arena-return/worker.py",
+      "sha256": "49447287894a1a30eb9ce414556fc0f41baf05d94c83f6be7909107645651ed1"
+    },
+    "evidence_verifier": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-arena-retry-proof.py",
+      "sha256": "79a0db42fc34f37e8c420965f4655a357ecb2661920446d6667859322a9b2893"
+    },
+    "unchanged_cold_prefix": {
+      "file": "docs/evidence/gow2-pcsx2-eastern-bridge.json",
+      "sha256": "9004afe8b17471e0e7e660e5112dd6e3032bf3db3f36393ce4bcd7172fab2a57"
+    },
+    "input_mapping": "The cold prefix retains rows through N+1. Each resumed segment supplies rows 1 through its run length, starting at cold row N+2. The longer cold run adds only neutral rows.",
+    "neutral_segment_audit": "Python 3.13 could not decode the original state archive after the original core completed its checkpoint. Python 3.14 independently passed CRC for all 16 ZIP entries and the checkpoint was loaded by the next segment.",
+    "neutral_source_log": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C144-ref-arena-neutral/run.log",
+      "sha256": "8e48c8718a4527d2cc2fa17a149cc3d183802a4e7b030db315a9b5f07b90ae46"
+    }
+  },
+  "independent_review": {
+    "verdict": "GO",
+    "scope": "Post-defeat checkpoint comparison and reproducibility evidence",
+    "verified_path_sha256_pairs": 31,
+    "open_P0_to_P2_findings": 0
+  },
+  "limits": [
+    "Landmark comparison after defeat, using the game restart option. Both card copies retain slot 3.",
+    "The reference battle victory, later campaign, cross-runtime RAM or timing, and physical AV/FPS remain open."
+  ]
+}

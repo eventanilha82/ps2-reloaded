@@ -138,11 +138,11 @@ established and timing is not qualified.
 
 From a fresh boot of the GS/Metal candidate at 2×, the menu loads Eastern
 Ramparts and the route crosses the bridge. Kratos completes the first Blade
-charge. After defeat, the game's checkpoint resumes at the stairs beyond
-the bridge. In the original PCSX2 core, a continuous route from the same
-slot opens the gate, crosses the bridge during the collapse and reaches
-the Colossus arena.
-[Native](../evidence/gow2-eastern-behavior.json) · [Reference](../evidence/gow2-pcsx2-eastern-bridge.json).
+charge. After defeat, the game checkpoint resumes on the stairs beyond the
+bridge. The original PCSX2 core also reaches the arena and restarts on the
+same stairs after defeat in a continuous replay from the same slot. In a
+separate test starting at the defeat screen, the no-input control stays
+there. [Comparison](../evidence/gow2-pcsx2-arena-restart.json).
 
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
