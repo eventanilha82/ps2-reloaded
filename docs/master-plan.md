@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Preparação parcial | Candidatos CLI nos três hosts, consumo Linux com ISO própria e Mac com GoW I; cobertura de jogos, instalação/atualização e confiança de distribuição abertos |
+| M7 — Distribuição | Preparação parcial | Candidatos CLI nos três hosts, consumo Linux com ISO própria e Mac com GoW I/II; cobertura de jogos, instalação/atualização e confiança de distribuição abertos |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
@@ -428,6 +428,10 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
+- [x] Extrair o ZIP ARM64 `bce97a1` fora do checkout, preparar dependências
+  abertas e executar ISO própria em 1×/2× com retomadas integrais. Assinatura
+  ad hoc, inventário e CLI conferidos antes/depois. Mesmo Mac preparado.
+  [Escopo e CI atual](evidence/macos-m7-candidate.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

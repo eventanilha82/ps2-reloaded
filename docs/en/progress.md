@@ -12,6 +12,7 @@ engines and mechanisms with a third retail ISO.
 
 | Area | Status |
 |---|---|
+| M7 candidate | ARM64 ZIP `bce97a1` extracted outside the checkout. Bootstrap, owned ISO→EE/VU AOT→GS/Metal at 1×/2×, whole-state resumes and final inventory verified. Ad hoc signature. The current Linux/Windows jobs stopped before testing due to a GitHub Actions payment or spending limit issue. [Scope](../evidence/macos-m7-candidate.json) |
 | GoW I — The Hydra Attacks | Reloaded and PCSX2 reach the altar and write slot 4 in continuous replays from slot 3. The reference replay was rebuilt so inputs are applied on their intended frames. Both runtimes load both writes from the game menu. [Native](../evidence/gow1-the-hydra-attacks.json) · [Reference](../evidence/gow1-pcsx2-continuous-hydra.json) |
 | GoW I — Hydra altar timing | Independent menu boots reach the same chests after cancelling the save prompt. Both report +480 vblanks and +480 last-job entries. EE intervals differ by two cycles. Absolute phase and RAM differ. [Scope](../evidence/gow1-hydra-altar-timing.json) |
 | GoW I — VU AOT through Poseidon | With 514 recordings, the candidate reduces interpreted calls from 390,743 to zero in the same 2× replay. The run stops at the save menu with equal whole state, PCM, cycles, ten captures and card. [Scope](../evidence/gow1-vu-poseidon.json) |

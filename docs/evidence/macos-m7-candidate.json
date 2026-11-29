@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "Fresh extraction of the local macOS ARM64 GS/Metal candidate and a headless build/run/resume of an owned synthetic ISO on the same prepared host.",
+  "package": {
+    "source_commit": "bce97a102c4f28e4ce157dd0a9ce9adcc0ddfc7a",
+    "source_worktree_dirty": false,
+    "archive": "dist/ps2-reloaded-macos-arm64-1795990195955083000.zip",
+    "archive_bytes": 48148831,
+    "archive_sha256": "a2fc26ba0b77b05736ba7f15ebb9f1ec51d2a48d6bef55c09e542080158a5f30",
+    "cli_sha256": "4b1a94d58142de17832ac087b8e689951deb344b0df225b43988465c46b0d2ce",
+    "inventory_files": 4749,
+    "signing": "ad-hoc-local",
+    "codesign_verify_strict_passed": true,
+    "notarized": false
+  },
+  "extracted_consumer": {
+    "native_architecture": "arm64",
+    "backend": "metal",
+    "audio_mixer": "pcsx2",
+    "isolated_path_has_spaces_and_unicode": true,
+    "started_without_installed_dependencies_or_AOT": true,
+    "public_dependencies_only_bootstrap_passed": true,
+    "checkout_and_homebrew_access_denied": true,
+    "runtime_network_denied": true,
+    "consumer_Rust_build_used": false,
+    "initial_smoke_result": "The unchanged stock test refused doctor=bootstrap because it requires pending generators. Public macOS bootstrap had already produced the two original generators inside the extraction.",
+    "retest": "Temporarily moved those two locally built generators aside. The unchanged test then ran from doctor=pending to adapted-verified. It built new adapted compilers; the original bootstrap binaries were restored byte-for-byte.",
+    "same_CLI_and_archive_after_build": true,
+    "same_original_GoW_cards_before_and_after": true,
+    "verified_after_test": true,
+    "owned_inner_process_trees_reaped": 48
+  },
+  "owned_ISO": {
+    "sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "origin_sha256": "f23825ad98a5ad677e84504cbcf30638274aa8b17038b4cfcf8947dca3e028f7",
+    "public_path": "build-gs --iso, verify --native-gs, run --native-gs",
+    "scales": [1, 2],
+    "frames_per_run": 8,
+    "cycles_per_run": 40402403,
+    "stop": "frame limit reached",
+    "cached_inputs_unchanged_per_run": 5,
+    "literal_FIFO_pixels": [2153067281, 2153067281, 2153067281, 2153067281],
+    "VU_recordings": 1,
+    "VU_interpreted_calls_in_final_runs": 0,
+    "VU_effect": 37,
+    "no_MSCAL_effect_control": 0,
+    "whole_resumed_state_equal": true,
+    "whole_terminal_resumed_state_equal": true,
+    "native_large_state_scales": [1, 4],
+    "state_request_API_cases": 18,
+    "refusals": ["wrong-ISO", "changed-resource"]
+  },
+  "current_CI": {
+    "observation": "Both jobs were stopped before any test step. GitHub reports an account payment or spending-limit issue.",
+    "linux_run": 45963965997,
+    "linux_native_check_run": 140388108620,
+    "windows_run": 45945753343,
+    "windows_native_check_run": 140329928579
+  },
+  "independent_review": {
+    "verdict": "GO",
+    "scope": "Local ad hoc macOS candidate bce97a1, owned synthetic ISO, prepared host.",
+    "archive_and_installed_entries_checked": 4749,
+    "private_receipts_checked": 10,
+    "global_M7_accepted": false
+  },
+  "limits": [
+    "Same prepared Apple M4, using installed developer tools, no separate clean Mac.",
+    "No physical audio, display, FPS, retail title, new Linux or Windows execution, hosted delivery or Apple notarization acceptance."
+  ],
+  "private_receipts": {
+    ".work/m7-package/1795990195955083000/result.json": "fadb632edde786599ec43a12dc6a63d13c4eb38a01bf9296672fd8dab2699ba6",
+    ".work/m7-closeout/2026-11-29/C141-package-build.log": "ccea0b93ac27757a7b4e1bc549cd61c6c1cacbd5c9be87ae64497cc227f8a74b",
+    ".work/m7-closeout/2026-11-29/C141-consumer/extraction.json": "8dfe0a7e67385caf4e0f42307dc48a4f7a32a851a25d82cedbe70eadaa1f55cf",
+    ".work/m7-closeout/2026-11-29/C141-consumer/public-bootstrap.log": "803b5b1106f941f25a290a5f8bea72d1e6f11d8c7d35e1b7adcb6b104add9d2b",
+    ".work/m7-closeout/2026-11-29/C141-consumer/synthetic-iso-consumer.log": "503111cfcf49f704e0fde5918c9ea5cdcbd511a9bee6a730b336f6a1dad9c581",
+    ".work/m7-closeout/2026-11-29/C141-compiler-control/result.json": "0000b320e8285e7d863328ddc035e90f56e447142accbb8668f65564950058e5",
+    ".work/m7-closeout/2026-11-29/C141-compiler-control/stock-synthetic-result.json": "681b187f8cd9c3adc8021bfe8a7f74ef6b424fb1ea46fe6bec6bb864b435ccce",
+    ".work/m7-closeout/2026-11-29/C141-compiler-control/final-installed-inventory.log": "307ba4743b2f1a2d16e162390ebc7e52cb4c328b766f763e0a2807419a349768",
+    ".work/m7-closeout/2026-11-29/C141-linux-ci.json": "7c36fe41c9247814cfdd87d23b3c04bdc21cf98c0ba5ff7182991f4270374c10",
+    ".work/m7-closeout/2026-11-29/C141-windows-ci.json": "7c36fe41c9247814cfdd87d23b3c04bdc21cf98c0ba5ff7182991f4270374c10"
+  }
+}

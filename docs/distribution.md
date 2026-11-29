@@ -124,6 +124,14 @@ permissões de cada arquivo, revisão de origem, alterações locais e licenças
 A verificação é de integridade em relação ao inventário; a autenticidade
 exige obter o SHA do ZIP por um canal confiável.
 
+O ZIP GS/Metal de `bce97a1` passou em extração nova fora do checkout. O
+bootstrap preservou a CLI ARM64. A ISO própria completou descoberta, EE/VU
+AOT, execução 1×/2× e retomadas de estado no mesmo Mac preparado, com acesso
+ao checkout, Homebrew e rede negado na execução. O inventário de 4.749
+arquivos passou após o teste. A assinatura é ad hoc. Instalação em outro Mac,
+áudio/janela físicos e distribuição hospedada seguem em validação.
+[Resultado e procedimento](evidence/macos-m7-candidate.json).
+
 Depois de extrair em uma pasta gravável:
 
 ```sh

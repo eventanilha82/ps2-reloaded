@@ -126,6 +126,15 @@ and permissions, source revision, local modifications and licenses.
 Verification checks integrity against that inventory; authenticity requires
 obtaining the ZIP digest through a trusted channel.
 
+The GS/Metal ZIP from `bce97a1` passed after a fresh extraction outside the
+checkout. Bootstrap preserved the ARM64 CLI. The owned ISO completed
+discovery, EE/VU AOT, 1×/2× execution and whole-state resumes on the same
+prepared Mac, with checkout, Homebrew and network access denied during
+execution. The 4,749-file inventory passed again afterwards. The signature
+is ad hoc. Installation on another Mac, physical audio/window behavior and
+hosted distribution still require validation.
+[Result and procedure](../evidence/macos-m7-candidate.json).
+
 After extracting into a writable folder:
 
 ```sh
