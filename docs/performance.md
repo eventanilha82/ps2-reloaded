@@ -47,6 +47,23 @@ dois jogos em 2× preservam imagens, comandos, ciclos e snapshots finais.
 Captura, readback e save/load contribuem trabalho e não homologam desempenho
 interativo. [Evidência e limites](evidence/gs-metal-timing.json).
 
+### Diagnóstico sem janela em 1×–4×
+
+Uma passagem por escala, no M4, reaplicou a sequência de carga de cada jogo
+em processos novos com áudio dummy. As oito execuções terminaram no limite
+de quadros, sem erro no GS. Ciclos EE, qwords GIF e chamadas VU1 interpretadas
+coincidiram entre escalas por título. A contagem de primitivas varia em 1×.
+
+| Tempo médio dos comandos Metal por quadro emulado | 1× | 2× | 3× | 4× |
+|---|---:|---:|---:|---:|
+| GoW I | 2,40 ms | 3,53 ms | 4,25 ms | 4,43 ms |
+| GoW II | 1,89 ms | 3,28 ms | 3,71 ms | 3,86 ms |
+
+O tempo Metal cobre o processo inteiro. O tempo de CPU e o intervalo medido
+com duas esperas do GS são registrados separadamente. FPS de apresentação,
+áudio real e saída 4K exigem sessão com janela.
+[Medição e comandos](evidence/gs-metal-headless-scales.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

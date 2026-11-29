@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "Eight serial headless replays using the same game-specific GS/Metal AOT runner at each requested scale on the Apple M4.",
+  "method": {
+    "order_scales": [1, 2, 3, 4],
+    "passes": 1,
+    "instructions": "Reuse the recorded inputs and a fresh copy of the specified in-game save card at each scale. Start a new runner process, with the original ISO read-only, SDL_AUDIODRIVER=dummy, PS2_GS=off, PS2_VU_JIT=0, and PS2_SCALE set for the tested native GS/Metal device.",
+    "interval_wall_time": "PS2_TIME inserts two GS queue waits bounding the specified frame interval.",
+    "cpu_time": "User plus system CPU seconds of the whole reaped process.",
+    "metal_ms_per_guest_frame": "Final accumulated time of completed GS/Metal command buffers divided by the number of guest frames at the stop. Asynchronous whole-run average.",
+    "proof_of_end": "Frame limit reached, expected effective scale, zero host errors and GS teardown on owner in all runs. All eight process groups reaped without forced kill.",
+    "input_preservation": "Both full ISO hashes match the build receipts before and after. Seed cards, real cards, runner/ELF/receipts and origins preserved. Runtime was denied network, writes to Downloads and writes to the checkout outside its exact case directory."
+  },
+  "games": {
+    "gow1": {
+      "route": "The Hydra Attacks slot-4 menu replay from the previously qualified save swap.",
+      "runner_sha256": "4fed3943d91d027f878a7784e6708a7b2a213dd1b86594433d3ff0d145402aff",
+      "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "interval_frames": [2000, 3000],
+      "stop_frames": 3121,
+      "EE_cycles_at_stop": 15355679765,
+      "GS_qwords": 407001646,
+      "VU1_interpreted_calls": 14501,
+      "GS_primitives_at_each_scale": [34507874, 38239110, 38239110, 38239110],
+      "interval_wall_ms_per_guest_frame": [7.52, 7.21, 7.48, 7.50],
+      "whole_process_CPU_seconds": [19.15, 18.57, 18.89, 19.07],
+      "whole_run_metal_ms_per_guest_frame": [2.40, 3.53, 4.25, 4.43]
+    },
+    "gow2": {
+      "route": "Menu input sequence for Return from Hades, using the previously authored private in-game card.",
+      "runner_sha256": "907a5af25b8f73c7bf6aea01c77c1f0539f5ab99570ce8a3cddea4948a3e8620",
+      "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "interval_frames": [1600, 2300],
+      "stop_frames": 2401,
+      "EE_cycles_at_stop": 11813193367,
+      "GS_qwords": 319873850,
+      "VU1_interpreted_calls": 0,
+      "GS_primitives_at_each_scale": [25196499, 27055110, 27055110, 27055110],
+      "interval_wall_ms_per_guest_frame": [6.24, 6.18, 6.22, 6.51],
+      "whole_process_CPU_seconds": [13.02, 12.85, 12.89, 13.18],
+      "whole_run_metal_ms_per_guest_frame": [1.89, 3.28, 3.71, 3.86]
+    }
+  },
+  "independent_review": {
+    "verdict": "GO",
+    "scope": "Headless GS/Metal diagnostic only.",
+    "run_logs_checked": 8,
+    "protected_reference_files_checked": 14,
+    "original_ISO_hashes_checked": 2,
+    "open_P1_or_P2_findings": 0
+  },
+  "limits": "Single fixed-order observation. The two CPU/wall metrics cover different intervals. VU calls are a count. The 1x primitive-count difference is retained. Image fidelity, displayed frame times/FPS, 4K output, window transitions and physical audio maintain separate acceptance.",
+  "private_receipts": {
+    ".work/m7-closeout/2026-11-29/C142-headless.py": "5b2f123cfa4123200a72acb30862ced33d2f3349bcebafc3990a8488307bebc2",
+    ".work/m7-closeout/2026-11-29/C142-headless.log": "c8071d0df83fe24f397c0fac94b26f2e7d1b1bd1a7ad0219f65cfe31dbce053a",
+    ".work/m7-closeout/2026-11-29/C142-single-pass/result.json": "6aca5fbd2dbddf7316738b80c0370087476655d2dacce2d4a8cb9a9f4b45a1e0",
+    ".work/m7-closeout/2026-11-29/C142-single-pass/gow1-1-2x/command.json": "fbda674f9192f4c05bb26625cb8f6074c4040b2788c392aa02c136b656bc3325",
+    ".work/m7-closeout/2026-11-29/C142-single-pass/gow2-1-2x/command.json": "f04ec02cfd7c264d14fc1c846beedb11feb32b796d694af7332afb2d1666998e"
+  }
+}

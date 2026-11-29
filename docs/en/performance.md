@@ -47,6 +47,23 @@ Both-game 2× replays preserve images, commands, cycles and final snapshots.
 Capture, readback and save/load add work and do not accept interactive
 performance. [Evidence and limits](../evidence/gs-metal-timing.json).
 
+### Headless diagnostic at 1×–4×
+
+One pass per scale on the M4 replayed each game's load sequence in fresh
+processes with dummy audio. All eight runs stopped at the frame limit with
+zero GS host errors. EE cycles, GIF qwords and interpreted VU1 call counts
+match across scales within each title. Primitive counts differ at 1×.
+
+| Average Metal command time per guest frame | 1× | 2× | 3× | 4× |
+|---|---:|---:|---:|---:|
+| GoW I | 2.40 ms | 3.53 ms | 4.25 ms | 4.43 ms |
+| GoW II | 1.89 ms | 3.28 ms | 3.71 ms | 3.86 ms |
+
+Metal time covers the whole process. CPU time and the interval bounded by
+two GS waits are recorded separately. Presented FPS, physical audio and
+4K output require a windowed session.
+[Measurements and commands](../evidence/gs-metal-headless-scales.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU
