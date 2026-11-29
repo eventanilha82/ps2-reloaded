@@ -103,6 +103,33 @@
       ".work/m5-gow1-continuation/2026-11-27/C145-gow1-slot4-candidate/stderr.log": "f64150bf9938be694af064a50ef154ef2f5735836d5814a5fa0befb881b312b0"
     }
   },
+  "paired_cpu_timing": {
+    "date": "2026-11-29",
+    "scope": "One sequential ABBA series on Apple M4, GS/Metal 2x, dummy host audio and no window. Both runners and the cold slot-4 route match the equivalence pair above. Each process starts with a new copy of the same card.",
+    "metric": "Whole runner process user plus system CPU seconds, measured after reaping.",
+    "frames_per_trial": 3121,
+    "EE_cycles_per_trial": 15355679765,
+    "GIF_qwords_per_trial": 407001646,
+    "GS_primitives_per_trial": 38239110,
+    "host_errors_per_trial": 0,
+    "card_unchanged_in_each_trial": true,
+    "sequence": ["A", "B", "B", "A"],
+    "CPU_seconds_by_trial": [18.457660, 17.758739, 17.736412, 18.457499],
+    "mean_CPU_seconds_A_B": [18.4575795, 17.7475755],
+    "CPU_reduction_percent": 3.84668,
+    "Metal_command_ms_per_guest_frame_by_trial": [3.72975, 3.70463, 3.71730, 3.69461],
+    "independent_review": {
+      "verdict": "GO",
+      "scope": "Finite headless ABBA CPU timing, four trials",
+      "open_P0_to_P2_findings": 0
+    },
+    "private_reproduction": {
+      ".work/m7-closeout/2026-11-29/C142-headless.py": "5b2f123cfa4123200a72acb30862ced33d2f3349bcebafc3990a8488307bebc2",
+      ".work/m7-closeout/2026-11-29/C146-vu-aot-cpu.py": "f449f9d5cb1eece44e4c6b83d7675bd299012bee5a2bf2c79d2cfa53bdead11c",
+      ".work/m7-closeout/2026-11-29/C146-vu-aot-cpu/result.json": "12a5128f13874fc240add96ec403f63e6c0b6792863a4c495d96ae23dd175466",
+      ".work/m7-closeout/2026-11-29/C146-vu-cpu.log": "a3af480d453bcb157bd7ef1317830835a40c2e9ae275f202e0e1fb5a06cdc58b"
+    }
+  },
   "limits": [
     "The private candidate is qualified for reaching the save menu and for the separate slot-4 load sequence.",
     "On-screen FPS, physical audio, sustained performance and later game paths retain their own validation."

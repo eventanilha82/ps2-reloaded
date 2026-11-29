@@ -64,6 +64,17 @@ com duas esperas do GS são registrados separadamente. FPS de apresentação,
 áudio real e saída 4K exigem sessão com janela.
 [Medição e comandos](evidence/gs-metal-headless-scales.json).
 
+### CPU no replay de The Hydra Attacks
+
+Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,
+reaplicaram a carga do slot 4 de GoW I. Com o AOT VU1 ampliado de 435 para
+514 gravações, a média de CPU do processo (usuário mais sistema) caiu de
+18,46 s para 17,75 s, redução de 3,8% nessa série. As 14.501 chamadas VU1
+interpretadas chegaram a zero. As quatro execuções completaram os mesmos
+3.121 quadros, ciclos EE, qwords GIF e primitivas. A medição cobre um trecho
+finito, com áudio dummy. FPS de apresentação e áudio real seguem com
+validação própria. [Medições e verificação de equivalência](evidence/gow1-vu-poseidon.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

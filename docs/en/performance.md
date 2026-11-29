@@ -64,6 +64,17 @@ two GS waits are recorded separately. Presented FPS, physical audio and
 4K output require a windowed session.
 [Measurements and commands](../evidence/gs-metal-headless-scales.json).
 
+### CPU time in The Hydra Attacks replay
+
+Four sequential runs in ABBA order on the M4 at 2× headless replayed the
+GoW I slot-4 load. With VU1 AOT expanded from 435 to 514 recordings, mean
+process CPU time (user plus system) fell from 18.46 s to 17.75 s, a 3.8%
+reduction in this series. The 14,501 interpreted VU1 calls fell to zero.
+All four runs completed the same 3,121 frames, EE cycles, GIF qwords and
+primitives. The measurement covers a finite route with dummy audio.
+Presented FPS and physical audio retain separate acceptance.
+[Measurements and equivalence check](../evidence/gow1-vu-poseidon.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU
