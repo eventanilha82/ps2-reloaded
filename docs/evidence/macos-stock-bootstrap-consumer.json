@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "Clean-source ARM64 GS/Metal ZIP, fresh extraction on the prepared M4, stock public bootstrap and headless owned ISO build/run/resume.",
+  "package": {
+    "source_commit": "9400a7aae939d56ee54d5c726bc1b51a12fad185",
+    "source_worktree_dirty": false,
+    "archive": "dist/ps2-reloaded-macos-arm64-1795993115368306000.zip",
+    "archive_bytes": 48159073,
+    "archive_sha256": "a7d6547725a152019a9c23a5e288a00e2d4fe931b93124dfd74249139ebf2179",
+    "cli_sha256": "4b1a94d58142de17832ac087b8e689951deb344b0df225b43988465c46b0d2ce",
+    "smoke_script_sha256": "fcd9df5cf940d394adca5f51c0c32b32bd43452c4d3f440207a74fee05a6a081",
+    "inventory_files_verified_before_and_after": 4752,
+    "local_signature": "ad-hoc-local",
+    "codesign_verify_strict_passed": true,
+    "notarized": false
+  },
+  "consumer": {
+    "fresh_extraction_outside_checkout": true,
+    "checkout_and_homebrew_denied": true,
+    "rust_build_and_runtime_network_denied": true,
+    "public_bootstrap": "bash scripts/bootstrap.sh --dependencies-only",
+    "packaged_test": "python3 scripts/gs_iso_smoke.py --consumer-project . --cli bin/ps2-reloaded --source-archive share/gs-source/pcsx2-source.tar.gz",
+    "same_packaged_CLI_before_and_after": true,
+    "initial_doctor": "bootstrap",
+    "post_build_doctor": "adapted-verified",
+    "separate_adapted_compiler_directory": ".work/native-tools/adapted",
+    "original_bootstrap_compilers_preserved_by_sha_and_mtime": ["eerecomp", "vurecomp"],
+    "rejected_before_build": ["Partial adapted cache with only CMakeCache.txt while doctor still reports bootstrap", "Complete adapted compiler cache after the successful proof"],
+    "rejected_cache_bytes_and_mtimes_unchanged": true,
+    "canonical_commercial_card_hashes_unchanged": true,
+    "owned_inner_process_groups_reaped_without_forced_kill": 48
+  },
+  "owned_ISO": {
+    "backend": "metal",
+    "mixer": "pcsx2",
+    "scales": [1, 2],
+    "frames_per_run": 8,
+    "cycles_per_run": 40402403,
+    "stop": "frame limit reached",
+    "cached_inputs_unchanged_per_run": 5,
+    "VU_interpreted_calls_in_final_runs": 0,
+    "whole_resumed_state_equal": true,
+    "whole_terminal_resumed_state_equal": true,
+    "state_request_API_cases": 18,
+    "native_large_state_scales": [1, 4],
+    "refusals": ["wrong-ISO", "changed-resource"]
+  },
+  "independent_review": {
+    "verdict": "GO",
+    "scope": "Mac ARM64 owned ISO consumer on the same prepared host.",
+    "archive_entries_checked": 4752,
+    "private_receipts_checked": 9,
+    "open_P1_or_P2_findings": 0
+  },
+  "limits": "Same prepared Apple M4 and installed developer tools. Separate clean machine, retail game acceptance, physical display/audio, Linux and Windows release, hosted delivery and notarization retain their own criteria.",
+  "private_receipts": {
+    ".work/m7-closeout/2026-11-29/C147-clean-build.log": "7a58074836897d6d20a2a778e371f51c3dc8cb61303aeb0b248cecb605f5b5ff",
+    ".work/m7-closeout/2026-11-29/C147-final-check.log": "b96698a83b506d19bfb103076ae859374b95a5f231462467052d8c962e1e2b63",
+    ".work/m7-closeout/2026-11-29/C147-package-proof.py": "e486730dea70c3091aac48670c4123d2db00e8c05aaf3736b9d269a193b70ff0",
+    ".work/m7-closeout/2026-11-29/C147-clean-consumer/result.json": "7df209516d31c1ac71a1b00225f39b7ff8c1136f9eb8154ce198f899a9fb9232",
+    ".work/m7-closeout/2026-11-29/C147-clean-consumer/stock-result.json": "696b19eac5883aaa111a0346a4e496f3b6bfe58b08e787ecf6111161093a1cfe",
+    ".work/m7-closeout/2026-11-29/C147-clean-consumer/partial-cache-refused.log": "9460efab866510e79177b3d6529fdcfb7924e3603d18db0530e5f25f7524228a",
+    ".work/m7-closeout/2026-11-29/C147-clean-consumer/preexisting-adapted-cache-refused.log": "3f47cdaac0bbe36e3966af158a1cd347859aaca8c82d187e0f00287b1752dac3",
+    ".work/m7-closeout/2026-11-29/C147-clean-consumer/final-installed-inventory.log": "0b03f3d848af7dc84049822822e1387344e9d8f0351fe86f5ea353620f3622a0",
+    ".work/m7-closeout/2026-11-29/C147-clean-consumer/public-bootstrap.log": "a8289ec94f796385a8c9da02b61f5251353f2fde791b97df369bc306457a48a2"
+  }
+}

@@ -430,10 +430,11 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
-- [x] Extrair o ZIP ARM64 `bce97a1` fora do checkout, preparar dependências
-  abertas e executar ISO própria em 1×/2× com retomadas integrais. Assinatura
-  ad hoc, inventário e CLI conferidos antes/depois. Mesmo Mac preparado.
-  [Escopo e CI atual](evidence/macos-m7-candidate.json).
+- [x] Extrair o ZIP ARM64 `9400a7a` fora do checkout, usar o bootstrap
+  público e executar ISO própria em 1×/2× com retomadas integrais. CLI e
+  compiladores originais preservados, caches adaptados preexistentes
+  recusados e inventário conferido. Mesmo Mac preparado, assinatura ad hoc.
+  [Escopo](evidence/macos-stock-bootstrap-consumer.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

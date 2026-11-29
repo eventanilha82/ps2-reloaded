@@ -426,10 +426,11 @@ stretched output does not satisfy the requirement.
 
 ### M7 — Distribution
 
-- [x] Extract ARM64 ZIP `bce97a1` outside the checkout, prepare pinned open
-  dependencies and run an owned ISO at 1×/2× with whole-state resumes. Ad hoc
-  signature, inventory and CLI verified before/after. Same prepared Mac.
-  [Scope and current CI](../evidence/macos-m7-candidate.json).
+- [x] Extract ARM64 ZIP `9400a7a` outside the checkout, use public bootstrap
+  and run an owned ISO at 1×/2× with whole-state resumes. CLI and original
+  compilers retained, preexisting adapted caches refused and inventory
+  verified. Same prepared Mac, ad hoc signature.
+  [Scope](../evidence/macos-stock-bootstrap-consumer.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
