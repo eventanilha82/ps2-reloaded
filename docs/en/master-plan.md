@@ -337,6 +337,13 @@ open while independent work may continue.
   modes, all four captures and 61,011 bytes of EE RAM differ. The source
   of the reference restore difference remains under investigation.
   [Neutral control](../evidence/gow2-zipline-neutral-restore.json).
+  A new Reloaded route opens the health chest before the zipline and
+  returns to the yard. Two slot-5 boots reproduce all 96 captures and
+  the final state. Across the boot and restored routes, 26 of 65 captures
+  match, the final state differs and the terminal EE count differs by one
+  cycle. The restored route crosses the narrow ledge and reaches the top.
+  The next altar and the recovered-health route in PCSX2 remain open.
+  [Cliff route](../evidence/gow2-healed-cliff-route.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

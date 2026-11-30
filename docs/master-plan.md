@@ -336,6 +336,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   e RAM do EE. Entre os modos, as quatro capturas e 61.011 bytes de RAM
   do EE divergem. A origem da diferença na retomada de referência segue
   em investigação. [Controle neutro](evidence/gow2-zipline-neutral-restore.json).
+  Uma nova rota abre o baú de vida antes da tirolesa e volta ao pátio no
+  Reloaded. Dois boots do slot 5 repetem as 96 capturas e o estado final.
+  Na comparação com as retomadas, 26 de 65 capturas coincidem, o estado
+  final diverge e o contador EE termina com um ciclo de diferença. A
+  versão por retomadas atravessa a faixa estreita e chega ao topo. O próximo
+  altar e a rota recuperada no PCSX2 seguem abertos.
+  [Rota do penhasco](evidence/gow2-healed-cliff-route.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

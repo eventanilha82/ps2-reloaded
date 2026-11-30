@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "id": "C202",
+  "game": "God of War II SCUS_974.81",
+  "scope": "Reloaded, macOS ARM64, GS/Metal 2x, slot 5 on a private memory card copy.",
+  "card_input": {
+    "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+    "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+  },
+  "cold_driver": {
+    "file": ".work/m5-campaign/2026-11-30/c201-healed-cold.py",
+    "sha256": "111ebbf8f56cedaea3572c6d3dfce26be49bdb9dd1b34821a14f05ede0a70cec"
+  },
+  "cold_boots": [
+    {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-cold-healed-yard/result.json",
+        "sha256": "df1688870ffaaacfca0b4a56a331b4b088595c1bbc8917dd002506fd0b69d9d2"
+      },
+      "stop": [
+        11536,
+        56758489563,
+        "frame limit reached"
+      ],
+      "captures": 96,
+      "phase": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-cold-healed-yard-phase.json",
+        "sha256": "c02675ffb95bd784570c0b0023c9b90e46e56eda90f74ac6a161f378cd3f3ffd"
+      }
+    },
+    {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-cold-healed-yard2/result.json",
+        "sha256": "88c808332c2f388eafd29c7efbff80d06a081a690cd50facba0ada50c7ad7486"
+      },
+      "stop": [
+        11536,
+        56758489563,
+        "frame limit reached"
+      ],
+      "captures": 96,
+      "phase": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-cold-healed-yard2-phase.json",
+        "sha256": "c02675ffb95bd784570c0b0023c9b90e46e56eda90f74ac6a161f378cd3f3ffd"
+      }
+    }
+  ],
+  "segmented_yard": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c201-healed-yard/result.json",
+      "sha256": "8506ad1855e525ab6752b8a416956c87335ad0180a96f8868e6f3e89f4d8c27f"
+    },
+    "stop": [
+      11536,
+      56758489562,
+      "frame limit reached"
+    ],
+    "captures": 24
+  },
+  "cold_repeat": {
+    "identical_captures": 96,
+    "whole_snapshot_equal": true,
+    "interpreted_VU_calls_per_boot": 57358
+  },
+  "cold_vs_segmented": {
+    "shared_captures": 65,
+    "identical_captures": 26,
+    "different_frames": [
+      5880,
+      6000,
+      6120,
+      6240,
+      6360,
+      6480,
+      6840,
+      7200,
+      7320,
+      7440,
+      7560,
+      7680,
+      7800,
+      7920,
+      8040,
+      8160,
+      8280,
+      8400,
+      8520,
+      8640,
+      8760,
+      8880,
+      9000,
+      9120,
+      9240,
+      9360,
+      9480,
+      9600,
+      9720,
+      9840,
+      9960,
+      10080,
+      10200,
+      10320,
+      10560,
+      10800,
+      11040,
+      11280,
+      11520
+    ],
+    "whole_snapshot_equal": false,
+    "cold_minus_segmented_EE_cycles": 1
+  },
+  "observed_gameplay": {
+    "recovered_health": {
+      "frame": 4200,
+      "capture": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-cold-healed-yard/frames/frame_04200.ppm",
+        "sha256": "bdba32ec6ed2b7e79a3dd87afd07be78556cd6a3243b02ab3d4acaf58f91a54f"
+      },
+      "note": "Health chest releases green orbs."
+    },
+    "cleared_zipline": {
+      "frame": 7128,
+      "capture": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-healed-slide/frames/frame_07128.ppm",
+        "sha256": "7f352a172f8a9a19458a29ce7f3cf15598aa3cd35d65cfd5df8ff42f1fcccd28"
+      },
+      "note": "Kratos stands beyond the zipline on the recovered-health route."
+    },
+    "yard_from_menu": {
+      "frame": 11520,
+      "capture": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-cold-healed-yard/frames/frame_11520.ppm",
+        "sha256": "3d338a0135fe200be36b67ae8775e8d76baf3bd2a9ff4c5fa2b7c5b971f7e15d"
+      },
+      "note": "Living Kratos, active Minotaur, red orbs and falling wood in the snowy yard."
+    },
+    "yard_from_restores": {
+      "frame": 11520,
+      "capture": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-healed-yard/frames/frame_11520.ppm",
+        "sha256": "892a4fdbfa46f4915ba8310532e2af3e82b6c709f7debff7208326c0981a1bf5"
+      },
+      "note": "Living Kratos, active Minotaur and red orbs in the yard."
+    },
+    "cliff_from_restores": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-yard-ledge-end/result.json",
+        "sha256": "e17c598525eeb8cccefcf5ea448bb5e9d8e279833918ca7ac4aa213195e104bb"
+      },
+      "stop": [
+        13463,
+        66239560807,
+        "frame limit reached"
+      ],
+      "captures": 9,
+      "image": {
+        "frame": 13420,
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c201-yard-ledge-end/frames/frame_13420.ppm",
+          "sha256": "bacdc9a99f4bc2ba8360df53e559807e32110667242059242f81b92f3ac46c4a"
+        },
+        "note": "Kratos moves sideways along the narrow rock ledge above the yard."
+      }
+    },
+    "cliff_top_from_restores": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-yard-upper-right-lock/result.json",
+        "sha256": "1086656cbe57588d439f5938619b8bbb7f987078b3d842257ef50664d05627f4"
+      },
+      "stop": [
+        13843,
+        68109206401,
+        "frame limit reached"
+      ],
+      "captures": 9,
+      "image": {
+        "frame": 13840,
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c201-yard-upper-right-lock/frames/frame_13840.ppm",
+          "sha256": "ab75f2fc047516b1ec3a499c21af37a0b4c89cf3683cf7f87d0a3d6b6f7523bf"
+        },
+        "note": "Kratos stands on the top platform below the green chest."
+      }
+    }
+  },
+  "limits": [
+    "The repeated continuous route confirms the yard combat. The top platform was reached by separate checkpoint restores.",
+    "The neutral C201 comparison used a distinct route. Whole-state equality fails between continuous and restored execution on this route.",
+    "The PCSX2 health chest, the next altar and disk save, timing/AV and full campaigns remain open."
+  ]
+}
