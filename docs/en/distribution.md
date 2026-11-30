@@ -312,12 +312,18 @@ after extraction, `package_framework.py --verify` checks inventory, permissions
 and the native executable. Hashes alone do not authenticate the source or
 replace signing. The first retained upload/download cycle has its own gate.
 
-Native GS/Metal consumption and same-path updates retain their
-[earlier qualification](../evidence/macos-c60-update.json), using prepared
-tools, both GoW AOT programs and persistent data. The current Mac package also
-checks bootstrap, first ISO build and GoW II refresh in fresh state. Installation
-on another machine, broader updates, games on other hosts and physical
-devices remain open.
+The ARM64 ZIP `77ce2b8` passes bootstrap and a first build from a synthetic ISO
+in a fresh extraction, with the checkout unavailable and networking disabled
+after bootstrap. Cached runs reach eight frames at 1× and 2×. Resuming at 1×
+preserves whole state. In a second extraction of the same ZIP, the CLI test
+confirms that the child process stops at its deadline, and a manual repair
+preserves the cache and test data.
+[Hashes and scope](../evidence/macos-c165-consumer.json).
+
+Same-path updates with AOT from both GoW games and persistent data have
+their own qualification. Installation on another machine, broader updates,
+games on other hosts and physical devices remain open.
+[Earlier update](../evidence/macos-c60-update.json).
 
 ## GS/Metal libraries
 

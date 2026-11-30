@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "scope": "Extracted framework candidate on a prepared Apple M4, using an owned synthetic ISO and headless GS/Metal.",
+  "package": {
+    "file": "dist/ps2-reloaded-macos-arm64-1796016003119060000.zip",
+    "sha256": "45d1475aee7bd16b641991526a31812c3bd496420b35e690242359d9167adf54",
+    "bytes": 48232476,
+    "source_commit": "77ce2b8cf0d746ef4d3b86da0a80537472beb9b0",
+    "source_worktree_dirty": false,
+    "target": "aarch64-apple-darwin",
+    "launcher_sha256": "5f658104b3d4f6cae9ad4d0a254ef2940179dcd479fbddecba5a92093291acb5",
+    "launcher_signing": "ad-hoc-local",
+    "notarized": false,
+    "package_inventory_before_and_after": 4770
+  },
+  "fresh_consumer": {
+    "checkout_denied_during_bootstrap_and_test": true,
+    "network_denied_after_bootstrap": true,
+    "native_build": "Synthetic ISO → EE/VU AOT → GS/Metal with PCSX2 SPU2",
+    "generic_profile": true,
+    "cached_run": {"scales": [1, 2], "frames_each": 8, "ee_cycles_each": 40402403, "stop": "frame limit reached"},
+    "resume_scale": 1,
+    "whole_state_equal_after_resume": true,
+    "whole_state_equal_after_terminal_resume": true,
+    "vu_interpreted_calls_at_reopen": 0,
+    "refusals": {"build": "wrong ISO", "verify": "modified GPU resource"},
+    "original_bootstrap_compilers_sha256_and_mtime_preserved": true,
+    "report": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/consumer-final-result.json",
+      "sha256": "c6dc7cd39093d642b737fade4395dbe8ee7357c19f3c41317c297c282412d5ea"
+    }
+  },
+  "separate_packaged_cli_test": {
+    "scope": "Same signed launcher in another extraction of the same ZIP, on the host with process inspection available.",
+    "project_precedence_checked": true,
+    "actual_frame_limits": [1, 5, 8],
+    "actual_scales": [1, 3, 8],
+    "discovery_ceiling_and_invalid_bounds_checked": true,
+    "deadline_seconds": 3,
+    "native_process_and_group_observed_and_absent_after_return": true,
+    "cache_entries_with_unchanged_sha256_and_mtime": 5,
+    "report": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/consumer-cli-host.log",
+      "sha256": "792c90b1e7fe467d9e35ae9dcbb2f15aaca7efb92ab2e57c6ba033b570b0d953"
+    }
+  },
+  "manual_repair": {
+    "controlled_mixed_payload_detected": true,
+    "restored_and_verified_file_count": 4770,
+    "cached_run": {"scale": 2, "frames": 8, "ee_cycles": 40402403, "stop": "frame limit reached"},
+    "preserved_sha256_and_mtime": 9,
+    "save_storage_control": "Synthetic sentinel in the save directory.",
+    "report": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/consumer-repair.json",
+      "sha256": "d45042b732720c5db8a644408725421554a19c311ba5393bcd9224061be544a8"
+    }
+  },
+  "remaining_release_gates": [
+    "Installation and update on another Mac, Developer ID and notarization for a trusted macOS distribution channel.",
+    "Consumer qualification of the current Linux x86_64 and Windows x86_64 candidates.",
+    "Retail gameplay and physical audio, display, input and performance acceptance."
+  ]
+}

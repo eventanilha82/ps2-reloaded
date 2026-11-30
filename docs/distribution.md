@@ -311,12 +311,18 @@ confere inventário, permissões e executável nativo. Hashes não autenticam po
 si a origem nem substituem assinatura. O primeiro ciclo de upload/download
 retido mantém aceite próprio.
 
-Consumo nativo GS/Metal e atualização no mesmo caminho conservam sua
-[qualificação anterior](evidence/macos-c60-update.json), com ferramentas
-preparadas, AOT dos dois GoWs e dados persistentes. O pacote Mac atual também
-confere bootstrap, primeiro build desde a ISO e refresh de GoW II em estado novo.
-Instalação em outra máquina, atualização ampliada, jogos nos demais hosts e
-dispositivos físicos permanecem abertos.
+O ZIP ARM64 `77ce2b8` passa o bootstrap e o primeiro build de uma ISO sintética
+em extração nova, com checkout indisponível e rede desativada após o
+bootstrap. O cache reabre por oito quadros em 1× e 2×. Em 1×, a retomada
+conserva o estado integral.
+Em outra extração do mesmo ZIP, o teste da CLI confirma que o processo filho
+encerra no deadline e um reparo manual preserva o cache e os dados
+preparados para o teste. [Hashes e alcance](evidence/macos-c165-consumer.json).
+
+A atualização no mesmo caminho com AOT dos dois GoWs e dados persistentes
+tem qualificação própria. Instalação em outra máquina, atualização ampliada,
+jogos nos demais hosts e dispositivos físicos permanecem abertos.
+[Atualização anterior](evidence/macos-c60-update.json).
 
 ## Bibliotecas do GS/Metal
 

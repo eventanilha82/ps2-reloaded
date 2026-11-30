@@ -454,11 +454,16 @@ stretched output does not satisfy the requirement.
 ### M7 — Distribution
 
 - [x] Extract ARM64 ZIP `1c055c0` outside the checkout, use public bootstrap
-  and run an owned ISO at 1×/2× with whole-state resumes. The included CLI
+  and run an owned ISO at 1×/2× and check whole-state resumes. The included CLI
   test passes frame, scale, discovery and timeout controls. CLI, original
   compilers and inventory preserved. The prior ZIP verifies refusal of
   preexisting adapted caches. Same prepared Mac, ad hoc signature.
-  [Scope](../evidence/macos-stock-bootstrap-consumer.json).
+  A fresh extraction of ZIP `77ce2b8` repeats the synthetic proof with
+  boots at 1×/2× and a whole-state resume at 1×.
+  Another extraction checks the live CLI deadline and manual repair preserves
+  nine cache and data entries.
+  [Earlier bootstrap](../evidence/macos-stock-bootstrap-consumer.json) ·
+  [Current candidate](../evidence/macos-c165-consumer.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

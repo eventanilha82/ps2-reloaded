@@ -459,12 +459,17 @@ esticar a saída não atende ao critério.
 ### M7 — Distribuição
 
 - [x] Extrair o ZIP ARM64 `1c055c0` fora do checkout, usar o bootstrap
-  público e executar ISO própria em 1×/2× com retomadas integrais. Teste
+  público, executar ISO própria em 1×/2× e conferir retomadas integrais. Teste
   da CLI incluído no ZIP passa quadros, escalas, descoberta e timeout.
   CLI, compiladores originais e inventário preservados. O ZIP anterior
   verifica a recusa de caches adaptados preexistentes. Mesmo Mac preparado,
   assinatura ad hoc.
-  [Escopo](evidence/macos-stock-bootstrap-consumer.json).
+  No ZIP `77ce2b8`, a extração nova repete a prova sintética com boots
+  em 1×/2× e retomada integral em 1×.
+  Outra extração verifica o deadline real da CLI e o reparo manual preserva
+  nove entradas de cache e dados.
+  [Bootstrap anterior](evidence/macos-stock-bootstrap-consumer.json) ·
+  [Candidato atual](evidence/macos-c165-consumer.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede
