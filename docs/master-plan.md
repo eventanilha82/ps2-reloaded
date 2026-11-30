@@ -207,12 +207,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
   C190 incorpora 27 sequências publicadas de latência de Q em VU0 e suas
   projeções VU1, com controle de entrada e despacho AOT/interpretado.
-  C191 a C193 validam 144 leituras de nove operações da EFU em VU1.
-  A matriz de 208 resultados publicados passa de 125 para 56 divergências.
-  `EATAN`, `EATANxy`, `EATANxz`, `EEXP`, latência de P, flags de exceção
-  e timing geral seguem abertos.
+  C191 a C206 validam 176 leituras de onze operações da EFU em VU1.
+  Na matriz de 208 resultados publicados, as duas arctangentes vetoriais
+  reduzem as divergências de 56 para 25. `EATAN` escalar, `EEXP`, latência
+  de P, flags de exceção e timing geral seguem abertos.
   [Q da VU](evidence/vu-fdiv-delay.json) · [EFU escalar](evidence/vu-efu-scalar.json) ·
-  [EFU vetorial](evidence/vu-efu-vector.json) · [ESIN](evidence/vu-efu-sine.json).
+  [EFU vetorial](evidence/vu-efu-vector.json) · [ESIN](evidence/vu-efu-sine.json) ·
+  [Arctangente vetorial](evidence/vu-efu-vector-atan.json).
 - [x] Interrupções VIF/MARK: seis observações de console, oito palavras
   divergentes corrigidas e 360 controles de estado/papéis ASan/UBSan.
   FIFO, chain e timing continuam abertos. [C59](evidence/vif-interrupts.json).

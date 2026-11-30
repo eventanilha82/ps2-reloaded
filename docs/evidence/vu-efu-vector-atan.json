@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "id": "C206",
+  "scope": "VU1 EATANxy/EATANxz result after WAITP on a macOS ARM64 runtime.",
+  "reference": [
+    {
+      "name": "ps2autotests-vu-efu",
+      "url": "https://github.com/unknownbrackets/ps2autotests",
+      "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+      "source": "tests/vu/lower/efu.cpp",
+      "source_sha256": "6173e1b5bacff8d66cf78ce8da27d75a242a009f880d689e375b92f038013edc",
+      "expected": "tests/vu/lower/efu.expected",
+      "expected_sha256": "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6",
+      "license": "ISC"
+    },
+    {
+      "name": "pcsx2-vu-esin-coefficients",
+      "url": "https://github.com/PCSX2/pcsx2",
+      "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "source": "pcsx2/x86/microVU_Misc.h",
+      "source_sha256": "baf2ae5102f1763cc365b4ed82d77d42f20d961bceb1006aed4e3a82e428bd8d",
+      "instruction_source": "pcsx2/x86/microVU_Lower.inl",
+      "instruction_source_sha256": "4140338369d1e14480e14b87382c050fa84f8e0cb5c1c1f20a082b10499bf7ce",
+      "license": "GPL-3.0+"
+    }
+  ],
+  "changes": {
+    "opcodes": [
+      "EATANxy",
+      "EATANxz"
+    ],
+    "ratio": "(coordinate - x) / (coordinate + x)",
+    "pi_over_four_word": "3f490fda",
+    "term_multiply_order": [
+      "coefficient",
+      "power"
+    ],
+    "staged_runtime_files": {
+      "runtime/include/ps2/vu_ops.hpp": "c438d40ea90ba3c28bff68cb362a71b3cc8db5d6b5583342105fda09f6fb1869",
+      "runtime/src/vu_micro.cpp": "d86b34e89045e72819e5265c3db1956a64247a715a121f79b46cfdf6e6715bd4"
+    },
+    "shared_call_site": "ps2::vuops::efu",
+    "gs_cmake": {
+      "revision": "534c7eb1e54afc67f4a5b5771414a3fb219e973054a8287dcc190371276ff490",
+      "preimage_sha256": "e874d9891c28848541e3b81a4d32a5766ebc35ae5b1353091632164f27fb22f2",
+      "result_sha256": "a34636698cbfda8dde8936a961fc55228fd8f966c58ca183c056f06e0e2d1c8c",
+      "receipt": {
+        "path": ".work/m5-vu-efu/2026-11-30/C206/gs-cmake-pins.json",
+        "sha256": "6874e79749af04f2895713f2bbc839329de7a82faa45eb9c46ea30e2d1e59b79"
+      }
+    }
+  },
+  "normal_cli": {
+    "command": "python3 scripts/ee_reference_smoke.py --suite vu-efu",
+    "result": {
+      "path": ".work/ee-differential/1796074409833360000/result.json",
+      "sha256": "9adb73fe9969bc29c26ba02614b821e9036ac661f94ff2b8a2dddc9623a62b0a"
+    },
+    "programs": {
+      "path": "tests/fixtures/vu-efu-programs.json",
+      "sha256": "f6bc7b9b015bffd03fc58f31ffa527086042f3374af8a1d76997745ab571a25b"
+    },
+    "hardware_values": {
+      "path": "tests/fixtures/vu-efu-reference.json",
+      "sha256": "85d9ed26040a4f44d2f25a674b44912e4e64385a285f7f1f1b97b7ef9ff0d4f9"
+    },
+    "hardware_reads": 176,
+    "new_vector_reads": 32,
+    "mailbox_bytes": 50752,
+    "mailbox_sha256": "0d6b8ecce0593a1b9f2bafbb541dff1cb40543311252a491e17dbcce9b322050",
+    "dispatch_modes": [
+      {
+        "mode": "aot",
+        "mailbox_equal": true,
+        "mailbox_sha256": "0d6b8ecce0593a1b9f2bafbb541dff1cb40543311252a491e17dbcce9b322050",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "bacf450b34a84e2296ed01f82bf0786482aa35037817f44976330987ae89e86d"
+      },
+      {
+        "mode": "fast",
+        "mailbox_equal": true,
+        "mailbox_sha256": "0d6b8ecce0593a1b9f2bafbb541dff1cb40543311252a491e17dbcce9b322050",
+        "fast_interpreted_calls": 176,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "336ad64c1c09c7686c8736ce0510df0113616cdd87076e788523e3f16508c035"
+      },
+      {
+        "mode": "exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "0d6b8ecce0593a1b9f2bafbb541dff1cb40543311252a491e17dbcce9b322050",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "1153ff514dd24cd360ea310d83d0cf9468e0e51081df219c6ef628c294c15cc6"
+      },
+      {
+        "mode": "no-registration",
+        "mailbox_equal": true,
+        "mailbox_sha256": "0d6b8ecce0593a1b9f2bafbb541dff1cb40543311252a491e17dbcce9b322050",
+        "fast_interpreted_calls": 176,
+        "counter_verified": true,
+        "missing_programs": 176,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "abfcca14beb4c3a7321e91e125c1a5877233c66e23faa1cc4972e080f37056a3"
+      },
+      {
+        "mode": "no-registration-exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "0d6b8ecce0593a1b9f2bafbb541dff1cb40543311252a491e17dbcce9b322050",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "94749713ba05ba3b7e65ad4ad7fcbeb8814ffb437e65e575cfa119278ba957a8"
+      }
+    ],
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+  },
+  "diagnostic": {
+    "operand_order_model": {
+      "path": ".work/m5-vu-efu/2026-11-30/C205-probe/variants.json",
+      "sha256": "67155aaf9482facf9b7e6ed97455a798a5e6ff3ece7a87d624f276e6e8ce2edd"
+    },
+    "runtime_matrix": {
+      "path": ".work/m5-vu-efu/2026-11-30/C205-probe/runtime-trial-v3/result.json",
+      "sha256": "0113bd5cabf3449ab9b3af785d907468103e8bb4795f3e3e41633a94024cb621"
+    },
+    "prior": {
+      "path": "docs/evidence/vu-efu-sine.json",
+      "sha256": "23649707078ad20a0ac6ce41bcc6ed82188e7c69d935e12dd2a0e32153802652"
+    },
+    "published_results": 208,
+    "previous_mismatches": 56,
+    "candidate_mismatches": 25,
+    "remaining": {
+      "EATAN": 15,
+      "EEXP": 10
+    },
+    "preserves_other_176_results_and_mailbox_guards": true
+  },
+  "retail_slot_4_regressions": {
+    "scope": "Two original slot-4 cold-menu replays, offscreen GS/Metal 2x and PCSX2 SPU2.",
+    "driver": {
+      "path": ".work/m5-vu-efu/2026-11-30/C206/replay-metal.py",
+      "sha256": "14c5ded2fcf38bdc5f04e04f6b5444438b13beb2b8221f8f5f3d11b8366c0f46"
+    },
+    "gow1": {
+      "result": {
+        "path": ".work/m5-vu-efu/2026-11-30/C206/gow1/result.json",
+        "sha256": "8fa89b8b992854aaa821a85f69a132c7d8cf25365d76e0005b0a2f28d62c695b"
+      },
+      "process": {
+        "path": ".work/m5-vu-efu/2026-11-30/C206/gow1/runner-process.json",
+        "sha256": "6d06e06aa118ff5b3e5715782b82f44d53a234d9fa3838d3cb876d7a2727514c"
+      },
+      "stop": [
+        3121,
+        15355679765,
+        "frame limit reached"
+      ],
+      "captures": 26,
+      "matching_with_C193": {
+        "stop": true,
+        "snapshot_sha256": true,
+        "pcm_sha256": true,
+        "captured_images": true,
+        "card_sha256": true,
+        "vu_interpreted_calls": true
+      },
+      "static_vector_atan_calls": 0
+    },
+    "gow2": {
+      "result": {
+        "path": ".work/m5-vu-efu/2026-11-30/C206/gow2/result.json",
+        "sha256": "ecb4b086f1913ab756a198a0feb8d9dba0327eb3f38f7022b0ed62ca25f39e2f"
+      },
+      "process": {
+        "path": ".work/m5-vu-efu/2026-11-30/C206/gow2/runner-process.json",
+        "sha256": "b837a663e4685332c13690cfbaea1ea47e6e25ba1430396b4a9d2bc4be8b9421"
+      },
+      "stop": [
+        2101,
+        10337157364,
+        "frame limit reached"
+      ],
+      "captures": 4,
+      "matching_with_C193": {
+        "stop": true,
+        "snapshot_sha256": true,
+        "pcm_sha256": true,
+        "captured_images": true,
+        "card_sha256": true,
+        "vu_interpreted_calls": true
+      },
+      "static_vector_atan_calls": 0
+    }
+  },
+  "limits": [
+    "The published rows exercise the vector opcodes in the three dispatch modes. The two retail replay archives contain no static vector arctangent calls.",
+    "Scalar EATAN, EEXP, P latency, exception flags and broader game timing still require evidence."
+  ]
+}

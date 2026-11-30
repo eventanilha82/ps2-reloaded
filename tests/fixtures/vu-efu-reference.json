@@ -1,7 +1,7 @@
 {
-  "elf_sha256": "06503344a1087713439975cb5d6870617727b86710851e5c6c397b0c5c1dd790",
-  "layout_canonical_sha256": "88cc85fb052e1a23d95fb3e8f61b5fc98713799ed4e6ea158d95b13aeb1e98dc",
-  "mailbox_sha256": "ced962b2e62b470b1301c2628955d8d17f0f1ee4425a87e03a603ce2eb90e191",
+  "elf_sha256": "459c531c7d6de8e512e9198f7bf452d056628683c84dee7d3e034d420e9d3f75",
+  "layout_canonical_sha256": "432a631ba0ace49d2b0517e1a892b24a47b9299ddb12a0eab745d856824d932d",
+  "mailbox_sha256": "0d6b8ecce0593a1b9f2bafbb541dff1cb40543311252a491e17dbcce9b322050",
   "format": 1,
   "source_expected_sha256": "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6",
   "observations": {
@@ -166,6 +166,42 @@
       "CVF_PI_OVER2": "3f800000",
       "CVF_PI": "3b565de0",
       "CVF_3PI_OVER2": "bf1a9934"
+    },
+    "EATANxy": {
+      "CVF_ZERO": "7fc90fd7",
+      "CVF_NEGZERO": "ffc90fd7",
+      "CVF_MAX": "3f490fda",
+      "CVF_MIN": "3f490fda",
+      "CVF_MAX_MANTISSA": "3f490fda",
+      "CVF_MAX_EXP": "3f490fda",
+      "CVF_MIN_EXP": "7fc90fd7",
+      "CVF_ONE": "3f490fda",
+      "CVF_NEGONE": "3f490fda",
+      "CVF_GARBAGE1": "7fc90fd7",
+      "CVF_GARBAGE2": "3f490fda",
+      "CVF_INCREASING": "3f8db70b",
+      "CVF_DECREASING": "3f24bc7d",
+      "CVF_PI_OVER2": "3f490fda",
+      "CVF_PI": "3f490fda",
+      "CVF_3PI_OVER2": "3f490fda"
+    },
+    "EATANxz": {
+      "CVF_ZERO": "7fc90fd7",
+      "CVF_NEGZERO": "ffc90fd7",
+      "CVF_MAX": "3f490fda",
+      "CVF_MIN": "3f490fda",
+      "CVF_MAX_MANTISSA": "3f490fda",
+      "CVF_MAX_EXP": "3f490fda",
+      "CVF_MIN_EXP": "7fc90fd7",
+      "CVF_ONE": "3f490fda",
+      "CVF_NEGONE": "3f490fda",
+      "CVF_GARBAGE1": "7fc90fd7",
+      "CVF_GARBAGE2": "3f490fda",
+      "CVF_INCREASING": "3f9fe0ba",
+      "CVF_DECREASING": "3eed6339",
+      "CVF_PI_OVER2": "3f490fda",
+      "CVF_PI": "3f490fda",
+      "CVF_3PI_OVER2": "3f490fda"
     }
   }
 }

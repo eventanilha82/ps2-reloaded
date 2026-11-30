@@ -435,10 +435,10 @@ VU1 e controles de entrada. As sequências reproduzem as leituras antes e
 depois de `WAITQ`. Flags de exceção, estado completo e timing dos jogos
 continuam abertos. [C190](evidence/vu-fdiv-delay.json).
 
-Nove operações EFU da VU1 passam 144 leituras publicadas. `ESIN` responde
-pelas dez correções do C193. Restam 56 diferenças em 208 resultados, nas
-três variantes de `EATAN` e em `EEXP`. A latência de P e a progressão dos
-jogos têm critérios próprios. [C193](evidence/vu-efu-sine.json).
+Onze operações EFU da VU1 passam 176 leituras publicadas. A arctangente
+vetorial passa nas 32 leituras adicionadas. Na matriz de 208 resultados,
+restam 25 diferenças em `EATAN` escalar e `EEXP`. A latência de P e a
+progressão dos jogos têm critérios próprios. [C206](evidence/vu-efu-vector-atan.json).
 
 Os dois replays Metal 2× do slot 4 preservam ciclos, PCM e cartões nessa
 revisão. O controle isolado de ERLENG reproduz os snapshots e as capturas

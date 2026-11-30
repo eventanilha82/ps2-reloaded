@@ -22,7 +22,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | DMA/VIF contra observações publicadas | 570 casos/164.224 bytes, formatos, modos/ROW e ciclos; 84 controles próprios de contrato/estado | DMA normal; não cobre chain, IRQ, consumo parcial, threads ou timing |
 | CLIP VU | 16 programas/28 leituras FCGET publicadas em VU0; projeções separadas em VU1 AOT/rápido/exato, 9.280 bytes | Somente 12 bits observáveis; sem nova captura física ou timing global |
 | Registrador Q da VU | 27 sequências DIV/SQRT/RSQRT/WAITQ, 321 vetores publicados em VU0, projeções VU1 e um controle próprio por unidade | Latência observada pelos vetores. Flags de exceção, cantos numéricos e temporização global seguem abertos |
-| EFU da VU1 | 144 leituras publicadas de nove operações em 16 operandos, com despacho AOT/rápido/exato | Resultado em P após WAITP. Quatro operações transcendentes e a latência de P seguem abertas |
+| EFU da VU1 | 176 leituras publicadas de onze operações em 16 operandos, com despacho AOT/rápido/exato | Resultado em P após WAITP. A arctangente escalar, `EEXP` e a latência de P seguem abertas |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -945,6 +945,20 @@ As outras 192 palavras permanecem iguais. As 56 divergências restantes
 estão em `EATAN`, `EATANxy`, `EATANxz` e `EEXP`. O resultado é lido
 após `WAITP`. A latência de P ainda precisa de validação.
 [C193](evidence/vu-efu-sine.json).
+
+## Arctangente vetorial da VU1
+
+`EATANxy` e `EATANxz` selecionam Y ou Z e usam X como a outra
+componente. PS2Float calcula a razão da diferença pela soma das duas
+componentes e avalia os oito coeficientes do microVU. A multiplicação
+recebe o coeficiente antes da potência. O termo final usa `0x3f490fda`,
+observado para componentes normais e iguais no formato PS2.
+
+O teste `vu-efu` compara 176 resultados e 50.752 bytes nos três modos
+de despacho. As duas operações vetoriais passam nas 32 leituras novas
+de P após `WAITP`. A matriz diagnóstica de 208 resultados conserva
+25 divergências de `EATAN` escalar e `EEXP`.
+[Método e limites](evidence/vu-efu-vector-atan.json).
 
 ## Replays e revisões de aritmética
 

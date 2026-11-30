@@ -31,12 +31,12 @@ recusa vínculo ausente/divergente. Atualize runners por `refresh-runtime`.
 
 Na EFU da VU1, `ERCPR`, `ESQRT` e `ERSQRT` reutilizam divisão e raiz.
 `ESADD`, `ERSADD`, `ELENG`, `ERLENG` e `ESUM` também usam a soma e, quando
-necessário, a multiplicação. `ESIN` combina soma e multiplicação com os
+necessário, a multiplicação. `ESIN`, `EATANxy` e `EATANxz` usam
 coeficientes do microVU (© 2002–2026 PCSX2 Dev Team, GPL-3.0-or-later).
 AOT e interpretador passam os operandos brutos e publicam a palavra de
 resultado em P. Latência de Q e flags de EE têm suites próprias.
 A latência de P ainda precisa de validação.
-[Resultados de EFU](../../docs/evidence/vu-efu-sine.json) · [Pins](../../third_party/pins.toml).
+[Resultados de EFU](../../docs/evidence/vu-efu-vector-atan.json) · [Pins](../../third_party/pins.toml).
 
 Os snapshots atuais 24–33 transportam o histórico na CPU e nos campos de
 thread. Leitores legados conservam seus tamanhos anteriores e inicializam

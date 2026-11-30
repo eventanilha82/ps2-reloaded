@@ -1,10 +1,10 @@
-# C191–C193: VU EFU scalar, vector and sine results share the native AOT helper.
+# VU EFU scalar and vector results share the native AOT helper.
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 
 [[files]]
 path = "vu_micro.cpp"
 before_sha256 = "ea8ccd483c0d646126387a4e499c3afbb1e4e2d5c11d05204dd35e51df673f06"
-after_sha256 = "f0963044a634bb123a12aa96c226f5792d14a5cd3a38214c7f9d752a6e4f92b3"
+after_sha256 = "d86b34e89045e72819e5265c3db1956a64247a715a121f79b46cfdf6e6715bd4"
 
 [[files.edits]]
 before = '''        case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf])))); break;
@@ -39,4 +39,11 @@ after = '''        case 0x76: vuops::efu(r, index, fs, fsf); break;
 before = '''        case 0x7C: r.p = f2u(std::sin(u2f(r.vf[fs].w[fsf]))); break;
 '''
 after = '''        case 0x7C: vuops::efu(r, index, fs, fsf); break;
+'''
+
+[[files.edits]]
+before = '''        case 0x74: r.p = f2u(std::atan2(u2f(r.vf[fs].w[1]), u2f(r.vf[fs].w[0]))); break;
+        case 0x75: r.p = f2u(std::atan2(u2f(r.vf[fs].w[2]), u2f(r.vf[fs].w[0]))); break;
+'''
+after = '''        case 0x74: case 0x75: vuops::efu(r, index, fs, fsf); break;
 '''

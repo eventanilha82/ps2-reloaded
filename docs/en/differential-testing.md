@@ -22,7 +22,7 @@ cycles do not directly measure PS2 timing.
 | DMA/VIF against published observations | 570 cases/164,224 bytes, formats, ROW/modes and cycles; 84 original contract/state controls | Normal DMA; no chain, IRQ, partial consumption, real threads or timing coverage |
 | VU CLIP | 16 programs/28 published VU0 FCGET reads; separate VU1 AOT/fast/exact projections, 9,280 bytes | Only 12 observable bits; no new physical capture or global timing |
 | VU Q register | 27 DIV/SQRT/RSQRT/WAITQ sequences, 321 published VU0 vectors, VU1 projections and one own control per unit | Latency observed through vectors. Exception flags, numerical corners and global timing remain open |
-| VU1 EFU | 144 published reads for nine operations across 16 operands, with AOT/fast/exact dispatch controls | P result after WAITP. Four transcendental operations and P latency remain open |
+| VU1 EFU | 176 published reads for eleven instructions across 16 operands, with AOT/fast/exact dispatch controls | P result after WAITP. Scalar arctangent, `EEXP`, and P latency remain open |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
 | Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
@@ -936,6 +936,20 @@ mailbox. In the larger diagnostic matrix, all ten corrections are for
 `ESIN`. The other 192 words are unchanged. The remaining 56 differences
 are in `EATAN`, `EATANxy`, `EATANxz`, and `EEXP`. Results are read
 after `WAITP`. P latency still needs validation. [C193](../evidence/vu-efu-sine.json).
+
+## VU1 vector arctangent
+
+`EATANxy` and `EATANxz` select Y or Z and use X as the second
+component. PS2Float computes the ratio of their difference to their
+sum and evaluates the eight microVU coefficients. Multiplication takes
+the coefficient before the power. The last term is `0x3f490fda`, the
+hardware result for equal normal components in the PS2 format.
+
+The `vu-efu` test compares 176 results and 50,752 bytes across the three
+dispatch modes. Both vector instructions match all 32 added P reads
+after `WAITP`. The 208-result diagnostic matrix retains 25 differences
+in scalar `EATAN` and `EEXP`.
+[Method and limits](../evidence/vu-efu-vector-atan.json).
 
 ## Replays and arithmetic revisions
 

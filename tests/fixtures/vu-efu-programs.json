@@ -77,6 +77,16 @@
       "80400ffc 000002ff",
       "800007bf 000002ff",
       "81e2067c 000002ff"
+    ],
+    "EATANxy": [
+      "81800f7c 000002ff",
+      "800007bf 000002ff",
+      "81e2067c 000002ff"
+    ],
+    "EATANxz": [
+      "81400f7d 000002ff",
+      "800007bf 000002ff",
+      "81e2067c 000002ff"
     ]
   },
   "common_register_dump_exit_pairs": [

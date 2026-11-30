@@ -9,8 +9,8 @@ adaptações gerais auditadas. [Créditos e responsabilidades](docs/credits.md).
 | Componente usado | Licença | Papel e fonte |
 |---|---|---|
 | PS2 Web Recomp — Samir Nuri | MIT | Recompiladores, runtime, host e scripts; [fonte fixada](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b), [notice preservado](licenses/ps2-web-recomp-MIT.txt) |
-| PS2Float — PCSX2 Dev Team, GitHubProUser67 e contribuidores | GPL-3.0-or-later | Aritmética EE/ACC, DIV.S/SQRT.S/RSQRT.S e nove operações EFU da VU1. O bootstrap verifica os arquivos da [fonte fixada](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674). [Adaptador e termos](native/ee_fpu/README.md) |
-| microVU — PCSX2 Dev Team | GPL-3.0-or-later | Quatro coeficientes do polinômio de `ESIN` no runtime padrão. [Fonte fixada](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/x86/microVU_Misc.h) · [Termos](native/ee_fpu/COPYING.GPLv3) |
+| PS2Float — PCSX2 Dev Team, GitHubProUser67 e contribuidores | GPL-3.0-or-later | Aritmética EE/ACC, DIV.S/SQRT.S/RSQRT.S e operações EFU da VU1. O bootstrap verifica os arquivos da [fonte fixada](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674). [Adaptador e termos](native/ee_fpu/README.md) |
+| microVU — PCSX2 Dev Team | GPL-3.0-or-later | Coeficientes de `ESIN`, `EATANxy` e `EATANxz` no runtime. [Fonte fixada](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/x86/microVU_Misc.h) · [Termos](native/ee_fpu/COPYING.GPLv3) |
 | Play! — Jean-Philip Desjardins | BSD-2-Clause | Tabelas VLC MPEG/IPU herdadas por PS2 Web; [notice preservado](licenses/ps2-web-recomp-Play-BSD-2-Clause.txt) |
 | REA Launcher SDK — AkitaOnRails e contribuidores | MIT OR Apache-2.0 | Núcleo Rust portátil; [fonte fixada e licenças](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) |
 | SDL2 2.32.10 — Sam Lantinga e contribuidores | zlib | Janela, input e áudio; [licença na revisão usada](https://github.com/libsdl-org/SDL/blob/5d249570393f7a37e037abf22cd6012a4cc56a71/LICENSE.txt) |

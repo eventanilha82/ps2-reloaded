@@ -188,7 +188,7 @@ after = '''enum Kind { X11, Wayland, Canvas, Metal, Win32 }'''
 [[files]]
 path = "vu_ops.hpp"
 before_sha256 = "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
-after_sha256 = "64fe7086d3761a42b808d59d1e1076c58cbf140f364692b97ca92876080dc835"
+after_sha256 = "c438d40ea90ba3c28bff68cb362a71b3cc8db5d6b5583342105fda09f6fb1869"
 
 [[files.edits]]
 before = '''#include "cpu.hpp"'''
@@ -290,6 +290,34 @@ after = '''    case 0x7C: {
             sine = add(sine, multiply(power, coefficient));
         }
         r.p = sine;
+        break;
+    }
+'''
+
+[[files.edits]]
+before = '''    case 0x74: r.p = f2u(std::atan2(u2f(r.vf[fs].w[1]), u2f(r.vf[fs].w[0]))); break;
+    case 0x75: r.p = f2u(std::atan2(u2f(r.vf[fs].w[2]), u2f(r.vf[fs].w[0]))); break;
+'''
+after = '''    case 0x74: case 0x75: {
+        // PCSX2 microVU coefficients (GPL-3.0-or-later).
+        constexpr unsigned terms = 8;
+        constexpr std::uint32_t coefficients[terms] = {
+            0x3f7ffff5u, 0xbeaaa61cu, 0x3e4c40a6u, 0xbe0e6c63u,
+            0x3dc577dfu, 0xbd6501c4u, 0x3cb31652u, 0xbb84d7e7u,
+        };
+        // The guest pi/4 offset is observed with equal nonzero lanes.
+        constexpr std::uint32_t pi_over_four = 0x3f490fdau;
+        const auto &v = r.vf[fs].w;
+        const auto component = v[index == 0x74 ? 1 : 2];
+        const auto difference = static_cast<std::uint32_t>(ps2_reloaded_ee_sub(component, v[0]));
+        const auto ratio = ps2_reloaded_ee_div(difference, add(component, v[0]));
+        auto power = ratio;
+        auto sum = multiply(coefficients[0], power);
+        for (unsigned i = 1; i < terms; ++i) {
+            power = multiply(multiply(power, ratio), ratio);
+            sum = add(sum, multiply(coefficients[i], power));
+        }
+        r.p = add(sum, pi_over_four);
         break;
     }
 '''

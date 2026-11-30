@@ -60,7 +60,7 @@ MAILBOX_EXPANDERS = {
 VU_DISPATCH_CASES = {
     "vu-clip": (16, {"published_vu0_values": 28, "projected_vu1_values": 28}),
     "vu-fdiv": (28, {"published_vu0_values": 1284, "projected_vu1_values": 1284}),
-    "vu-efu": (144, {"published_vu1_values": 144}),
+    "vu-efu": (176, {"published_vu1_values": 176}),
 }
 
 

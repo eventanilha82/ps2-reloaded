@@ -241,7 +241,7 @@ expected = "tests/vu/lower/efu.expected"
 expected_sha256 = "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6"
 license = "ISC"
 
-# Four VU1 ESIN coefficients and their operation order from the existing PCSX2 pin.
+# VU1 sine and vector arctangent coefficients from the existing PCSX2 pin.
 [[reference]]
 name = "pcsx2-vu-esin-coefficients"
 url = "https://github.com/PCSX2/pcsx2"
