@@ -137,6 +137,12 @@ identified in the ELF, already differs before combat; its causality is not
 established and timing is not qualified.
 [Method and limits](../evidence/gow2-eastern-behavior.json).
 
+In the guard-room comparison from boot, both engines show 5 Hits and 1,849
+orbs in baseline samples. With the same combat schedule after a 120-frame
+wait before menu commands, the last captures show 1,848 orbs in Reloaded and
+1,837 in PCSX2. Omitting the attacks leaves guards visible in both, with
+1,795 orbs. [Scope](../evidence/gow2-guard-menu-wait.json).
+
 From a fresh boot of the GS/Metal candidate at 2×, the menu loads Eastern
 Ramparts and the route crosses the bridge. Kratos completes the first Blade
 charge. After defeat, the game checkpoint resumes on the stairs beyond the

@@ -193,8 +193,14 @@ open while independent work may continue.
   At the neutral frame-320 stop, native GoW II already shows its menu
   while PCSX2 is still on the opening screen. Waiting 120 frames before the
   menu commands changes the generator state in both at the slot-3 altar.
+  In six independent boots from the same slot, both baseline guard-room
+  runs show 5 Hits mid-fight and 1,849 orbs in the late sample. With 120 extra frames
+  before the menu, the late counts are 1,848 in native and 1,837 in the
+  reference, where a guard is still visible. Both controls without attacks
+  show 1,795. Each pair uses the same relative gameplay schedule.
   [Combat](../evidence/gow2-eastern-behavior.json) ·
-  [Boot phase and generator](../evidence/gow2-boot-rng-phase.json).
+  [Boot phase and generator](../evidence/gow2-boot-rng-phase.json) ·
+  [Combat wait control](../evidence/gow2-guard-menu-wait.json).
 - [ ] Extend arithmetic flags/numerical boundaries beyond the covered finite
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
 - [x] VIF interrupts/MARK: six console observations, eight differing words

@@ -138,6 +138,12 @@ estado de um gerador numérico identificado no ELF, já diverge antes do
 combate; não se atribui a causa a esse gerador nem se homologa timing.
 [Método e limites](evidence/gow2-eastern-behavior.json).
 
+Na comparação da sala dos guardas desde o boot, ambos mostram 5 golpes e
+1.849 orbs em amostras da rodada-base. A mesma agenda de combate, após 120
+quadros extras antes do menu, resulta em 1.848 orbs no Reloaded e 1.837 no
+PCSX2 na última captura. O controle que omite os ataques deixa guardas
+visíveis nos dois, com 1.795 orbs. [Escopo](evidence/gow2-guard-menu-wait.json).
+
 Em um boot novo do candidato GS/Metal em 2×, o menu carrega Eastern Ramparts
 e a rota atravessa a ponte. Kratos completa a primeira carga da espada.
 Após a derrota, o checkpoint do jogo retoma na escadaria depois da ponte.

@@ -127,6 +127,19 @@ a posição na sequência em 18.448 passos no nativo e 18.600 na referência.
 A causa da defasagem no boot e da diferença de golpes e orbs segue aberta.
 [Evidência da fase no boot](evidence/gow2-boot-rng-phase.json).
 
+Na sala dos guardas, a rodada-base de seis boots do slot 3 mostra 5 golpes
+e 1.809 orbs no meio da luta e 1.849 na amostra tardia em ambos. A espera de
+120 quadros antes dos comandos de menu conserva a agenda relativa de
+gameplay e o primeiro placar amostrado. A última captura mostra 1.848 no
+Reloaded e 1.837 no PCSX2, com um guarda visível na referência. O controle
+que remove só os 27 comandos de Quadrado/Triângulo mantém 1.795 e guardas
+visíveis nos dois. Antes do primeiro ataque agendado, as capturas do
+controle e da base coincidem dentro de cada runtime, 43 no Reloaded e 72
+no PCSX2. A espera altera o histórico do boot. As capturas têm etiquetas
+brutas e a agenda registra os comandos enviados para replay. A fase em
+que o jogo consome a entrada e a causa da divergência continuam abertas.
+[Combate com e sem espera](evidence/gow2-guard-menu-wait.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações

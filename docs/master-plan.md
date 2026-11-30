@@ -195,8 +195,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Na amostra neutra do quadro 320, o nativo já mostra o menu de GoW II e o
   PCSX2 ainda está na abertura. Esperar 120 quadros antes dos comandos de
   menu muda o estado do gerador em ambos, ao chegar ao altar do slot 3.
+  Em seis boots independentes pelo mesmo slot, a rodada-base da sala dos
+  guardas mostra 5 golpes no combate e 1.849 orbs na amostra tardia em ambos. Com 120
+  quadros extras antes do menu, os totais tardios ficam em 1.848 no nativo
+  e 1.837 na referência, com um guarda visível na referência. Sem os ataques,
+  ambos ficam em 1.795. A agenda relativa de gameplay é a mesma em cada par.
   [Combate](evidence/gow2-eastern-behavior.json) ·
-  [Fase do boot e gerador](evidence/gow2-boot-rng-phase.json).
+  [Fase do boot e gerador](evidence/gow2-boot-rng-phase.json) ·
+  [Controle de espera no combate](evidence/gow2-guard-menu-wait.json).
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
 - [x] Interrupções VIF/MARK: seis observações de console, oito palavras

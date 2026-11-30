@@ -127,6 +127,19 @@ position by 18,448 steps in the native run and 18,600 in the reference. The
 cause of the boot phase difference and the different hit and orb counts
 remains open. [Boot phase evidence](../evidence/gow2-boot-rng-phase.json).
 
+The six slot-3 guard-room boots include a baseline showing 5 Hits and
+1,809 orbs mid-fight and 1,849 in the late sample in both engines. Adding
+120 frames before menu input preserves the relative gameplay schedule and
+the first sampled score. The last captures show 1,848 in Reloaded and
+1,837 in PCSX2, where a guard is still visible. The control that omits
+only the 27 Square and Triangle commands shows 1,795 and guards in both.
+Before the first scheduled attack, baseline and control captures match
+within each engine, 43 in Reloaded and 72 in PCSX2. The wait changes boot
+history. Captures retain their raw tags and the schedule records the inputs
+sent for replay. The phase in which the game consumes them and the cause
+of the difference remain open.
+[Combat with and without a wait](../evidence/gow2-guard-menu-wait.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

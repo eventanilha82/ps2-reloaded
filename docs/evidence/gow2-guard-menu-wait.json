@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "id": "C168",
+  "date": "2026-11-30",
+  "scope": "Eastern Ramparts guard room in GoW II SCUS_974.81. Six independent cold boots from the same card and original slot 3.",
+  "baseline_project_commit": "6f5560bad062dc8fa4ec1334a87c599ba14db472",
+  "game": {
+    "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "slot3_card_sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+  },
+  "runtime": {
+    "native": "macOS ARM64, EE AOT, compiled VU plus interpreted fallback, GS/Metal 1x, PCSX2 SPU2 on dummy audio, no window",
+    "native_binary": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow2/state/native-gs/artifacts/ee2870ee859762df14b319ed8d42217843f84033de9b04f536fa174d34c653de/ps2run",
+      "sha256": "5dd2668dfbd3086412a59696c752939195cedb4e615a9defd21acb6aac475d76"
+    },
+    "native_build_receipt": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow2/state/games/gow2/build-gs.json",
+      "sha256": "563a13a2a02941dfdc627269de37cbff0ac319af5069d8ce3a0383392ef1f9a4"
+    },
+    "reference": "PCSX2 2.8.2 original EE recompiler, x86_64/Rosetta, software 1x, no window",
+    "reference_binary": {
+      "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+      "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+    },
+    "reference_core": {
+      "file": ".work/m5-headless-reference/2026-11-17/build/pcsx2/libPCSX2.a",
+      "sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "reference_BIOS": {
+      "file": ".work/m5-headless-reference/2026-11-17/fixture-ee-recompiler-01/profile/PCSX2/bios/bios.bin",
+      "sha256": "f4c948e61a291d4b3f92a141e550cf8357204287a31ff784caccbedaef910c9d"
+    }
+  },
+  "method": {
+    "previous_boot_timing": {
+      "file": "docs/evidence/gow2-boot-rng-phase.json",
+      "sha256": "aa878a176fa63b6b6621b499039bcb7fdc7d8e6917cbb9c1c15f728bae99d17e"
+    },
+    "historical_comparison": "docs/evidence/gow2-eastern-behavior.json",
+    "replay": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C168/replay.py",
+      "sha256": "24793ab659351831c06ae3dcf3bbde03c3033ff11c248fc3d86df276ea22d97b"
+    },
+    "verification": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C168/evidence.py",
+      "sha256": "09450ecc291f4efdc7d8db23c7bfcdc27a67a476ee7c044c84c1470742a0e388"
+    },
+    "observations": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C168/visual-observations.json",
+      "sha256": "d0e875b8edcf68223d80ed9e83dfa56e1411b5126787db8932338dd0aca17872"
+    },
+    "cases": {
+      "base": "Three menu buttons reach slot 3, followed by 40 stick intervals, one Circle for descent, and nine cycles of Square, Square, Triangle.",
+      "wait": "Add 120 neutral frames before the menu commands, shifting every command and the stop by 120.",
+      "noattack": "Omit exactly the 27 Square and Triangle presses from base, retaining the stop, all 40 stick intervals, and the other buttons."
+    },
+    "scheduled_gameplay": "The menu offsets differ between engines. All scheduled gameplay inputs and the stop use identical offsets relative to the first movement. Exact guest-consumption frames were not measured.",
+    "pictures": "HUD transcribed from a 60-frame sampling cadence using each engine's raw tags. The selected cross-engine combat and late samples have a 1,920 difference in tags. The gameplay schedule's offset is 1,900. Clocks and pixels are unmodified.",
+    "generator": "The terminal distance is the unsigned position relative to the ELF seed 1 modulo the full 32-bit period. Native peek and the reference final checkpoint are read-only measurements. The distance is not a counted call total.",
+    "integrity": "Full ISO hash checked before the first run. Source pins were checked before and after each trial. Each final private card matched its canonical source. All six processes exited, were reaped and left no process group. Frame limits were confirmed in the engine logs.",
+    "guest_patches_or_snapshot_input": false,
+    "physical_AV_or_FPS_acceptance": false
+  },
+  "runs": {
+    "native": {
+      "base": {
+        "first_gameplay_move": 2101,
+        "stop_frame": 4244,
+        "EE_cycles": 20880974525,
+        "reason": "frame limit reached",
+        "terminal_generator_word": "0x22d7e209",
+        "distance_from_ELF_seed_1": 653496,
+        "total_captures": 69,
+        "result": {
+          "file": ".work/m5-gow2-guard/2026-11-30/C168/native-base-guard/result.json",
+          "sha256": "f16bf30d1fefd9f886b0ced438b234ab329793fe9a634d691c6f2757c4b938a9"
+        },
+        "visual_samples": [
+          {
+            "tag": 2640,
+            "view": "Kratos descends into the guard room.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-base-guard/frames/frame_02640.ppm",
+              "sha256": "c5492f3b8b5afec9e22efdf163bded3f801bc0bc87b3f30739d77b133c495c83"
+            }
+          },
+          {
+            "tag": 2700,
+            "red_orbs": 1795,
+            "view": "Attacks are visible with guards on screen.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-base-guard/frames/frame_02700.ppm",
+              "sha256": "dd52873dec79588cb97d86ffd1f6485412b235e6e4cd108834ce23b1aa04e3e7"
+            }
+          },
+          {
+            "tag": 3120,
+            "red_orbs": 1809,
+            "hits": 5,
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-base-guard/frames/frame_03120.ppm",
+              "sha256": "44c57297a203499b69ac5263496bb87f4e104687d973e2f40292ff5ac5bb8204"
+            }
+          },
+          {
+            "tag": 4200,
+            "red_orbs": 1849,
+            "view": "Kratos stands by the blue chest, with no standing guard visible.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-base-guard/frames/frame_04200.ppm",
+              "sha256": "d702c51351eb4f29af1a3a25961a73f8eebd640449fdada2cd9b1670b5aabcce"
+            }
+          }
+        ],
+        "VU_interpreted_calls": 64892
+      },
+      "wait": {
+        "first_gameplay_move": 2221,
+        "stop_frame": 4364,
+        "EE_cycles": 21471388924,
+        "reason": "frame limit reached",
+        "terminal_generator_word": "0xe08ec191",
+        "distance_from_ELF_seed_1": 669424,
+        "total_captures": 71,
+        "result": {
+          "file": ".work/m5-gow2-guard/2026-11-30/C168/native-wait-guard/result.json",
+          "sha256": "ef2c760959e5398fc6ecfc7429aaa3754f6a11bff6b8b1c6ec9df1374b6b450b"
+        },
+        "visual_samples": [
+          {
+            "tag": 2760,
+            "view": "Kratos descends into the guard room.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-wait-guard/frames/frame_02760.ppm",
+              "sha256": "07f09a59cfd6143b19274a3c840ca2fa69a4849b6ae95cf7dba5c23e28906a7b"
+            }
+          },
+          {
+            "tag": 2820,
+            "red_orbs": 1795,
+            "view": "Attacks are visible with guards on screen.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-wait-guard/frames/frame_02820.ppm",
+              "sha256": "1dd26f97bb3604d9eb1d51e83b5d7f187e7da7b3cd59c59f7e9a2a44e5e250df"
+            }
+          },
+          {
+            "tag": 3240,
+            "red_orbs": 1809,
+            "hits": 5,
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-wait-guard/frames/frame_03240.ppm",
+              "sha256": "6fcbba001e01595bbc1d128d7e423054cea2141f985b0f31f47aaa5e731cd879"
+            }
+          },
+          {
+            "tag": 4320,
+            "red_orbs": 1848,
+            "view": "Kratos stands by the green chest, with no standing guard visible.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-wait-guard/frames/frame_04320.ppm",
+              "sha256": "3b6748f3ec58ac74680cce1fc46d1fc86c5a7425ae942eefffbbbc037ab283d5"
+            }
+          }
+        ],
+        "VU_interpreted_calls": 35917
+      },
+      "noattack": {
+        "first_gameplay_move": 2101,
+        "stop_frame": 4244,
+        "EE_cycles": 20880974527,
+        "reason": "frame limit reached",
+        "terminal_generator_word": "0x17d638e8",
+        "distance_from_ELF_seed_1": 482559,
+        "total_captures": 69,
+        "result": {
+          "file": ".work/m5-gow2-guard/2026-11-30/C168/native-noattack-guard/result.json",
+          "sha256": "91fcc52281fc411102da7c786da2c7153618db5dfeef0050bf3ea41413c26653"
+        },
+        "visual_samples": [
+          {
+            "tag": 2640,
+            "view": "Kratos descends into the guard room.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-noattack-guard/frames/frame_02640.ppm",
+              "sha256": "c5492f3b8b5afec9e22efdf163bded3f801bc0bc87b3f30739d77b133c495c83"
+            }
+          },
+          {
+            "tag": 3120,
+            "red_orbs": 1795,
+            "view": "Guards remain around Kratos.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-noattack-guard/frames/frame_03120.ppm",
+              "sha256": "85e5240976f5cd6e46a56c9979b751f05259053d97bd30bd23241f1be61a45a1"
+            }
+          },
+          {
+            "tag": 4200,
+            "red_orbs": 1795,
+            "view": "Guards remain around Kratos.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/native-noattack-guard/frames/frame_04200.ppm",
+              "sha256": "6d4e4a0790af015c9f7b83017fa5acccc9f497d9f0dcde1c38f022de412083cf"
+            }
+          }
+        ],
+        "VU_interpreted_calls": 3136
+      }
+    },
+    "reference": {
+      "base": {
+        "first_gameplay_move": 4001,
+        "stop_frame": 6144,
+        "EE_cycles": 30228868071,
+        "reason": "frame limit reached",
+        "terminal_generator_word": "0x5697ab7f",
+        "distance_from_ELF_seed_1": 821354,
+        "total_captures": 99,
+        "result": {
+          "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-base-guard/result.json",
+          "sha256": "a50e4a1357d80f78071216db039e77e679c39b4b7cf23c20fc2e6148f6efd1d5"
+        },
+        "visual_samples": [
+          {
+            "tag": 4500,
+            "view": "Kratos descends below the circular opening.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-base-guard/frames/God of War II_frame04500.png",
+              "sha256": "c318956c4037e499c4f180083561a333163a3ae59e93ed97f87a82affaa30718"
+            }
+          },
+          {
+            "tag": 4560,
+            "view": "Guards surround Kratos in the room.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-base-guard/frames/God of War II_frame04560.png",
+              "sha256": "1c5268ed666da23baed77f08d7cdffd2b52091775688600100b5884d8a15d44d"
+            }
+          },
+          {
+            "tag": 5040,
+            "red_orbs": 1809,
+            "hits": 5,
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-base-guard/frames/God of War II_frame05040.png",
+              "sha256": "b3a87da54c9b1274725b1942d7713b124c3800b2efd2e6a07e0f2f6d67976cb1"
+            }
+          },
+          {
+            "tag": 6120,
+            "red_orbs": 1849,
+            "view": "Kratos stands by the blue chest, with no standing guard visible.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-base-guard/frames/God of War II_frame06120.png",
+              "sha256": "6dc93567aae052594bc5796f5ecbee1f992523786aa0a8ff66d400e227e8ef82"
+            }
+          }
+        ],
+        "movie_payload_sha256": "7a6c209d80831d1134a34c7ccc1d241ef2a47cfbe1773076c5e1c44f036a257a"
+      },
+      "wait": {
+        "first_gameplay_move": 4121,
+        "stop_frame": 6264,
+        "EE_cycles": 30819282471,
+        "reason": "frame limit reached",
+        "terminal_generator_word": "0x7029e18a",
+        "distance_from_ELF_seed_1": 830733,
+        "total_captures": 101,
+        "result": {
+          "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-wait-guard/result.json",
+          "sha256": "f37ee83c03006a5bf406184dd48f9c2209487b389066f557fe2718d36cc70841"
+        },
+        "visual_samples": [
+          {
+            "tag": 4620,
+            "view": "Kratos descends below the circular opening.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-wait-guard/frames/God of War II_frame04620.png",
+              "sha256": "7597935a6037e4913f4632dae688fd5f845d41566416a8d242ffb552731c1650"
+            }
+          },
+          {
+            "tag": 4680,
+            "view": "Guards surround Kratos in the room.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-wait-guard/frames/God of War II_frame04680.png",
+              "sha256": "ff31b9aad6c62268517d75978b9903775550c1ce1823dd2b2518f4994c57b160"
+            }
+          },
+          {
+            "tag": 5160,
+            "red_orbs": 1809,
+            "hits": 5,
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-wait-guard/frames/God of War II_frame05160.png",
+              "sha256": "c747419a573eaeeaadd35bc533f37a73bcbc9acda9ce46d7196effc779930877"
+            }
+          },
+          {
+            "tag": 6240,
+            "red_orbs": 1837,
+            "view": "A guard remains on screen next to Kratos and the green chest.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-wait-guard/frames/God of War II_frame06240.png",
+              "sha256": "6944bcc22549c8a5a6f0488cf2b9faeee316f319d05996ac077ccacd9477a558"
+            }
+          }
+        ],
+        "movie_payload_sha256": "93896da8e54ba0458d5450b4542b8a6762763d835856cc66207c0760570438f5"
+      },
+      "noattack": {
+        "first_gameplay_move": 4001,
+        "stop_frame": 6144,
+        "EE_cycles": 30228868071,
+        "reason": "frame limit reached",
+        "terminal_generator_word": "0x5cfff584",
+        "distance_from_ELF_seed_1": 650835,
+        "total_captures": 99,
+        "result": {
+          "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-noattack-guard/result.json",
+          "sha256": "20bab197f19b1cf96144aa329a6f03767a3a3865a9e2fd89b844c448883b291a"
+        },
+        "visual_samples": [
+          {
+            "tag": 4500,
+            "view": "Kratos descends below the circular opening.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-noattack-guard/frames/God of War II_frame04500.png",
+              "sha256": "c318956c4037e499c4f180083561a333163a3ae59e93ed97f87a82affaa30718"
+            }
+          },
+          {
+            "tag": 5040,
+            "red_orbs": 1795,
+            "view": "Guards remain around Kratos.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-noattack-guard/frames/God of War II_frame05040.png",
+              "sha256": "dda3734ddd7ba52db58b5d3cbabbb1a752fe7b0cbefa25476a90beaaad657faa"
+            }
+          },
+          {
+            "tag": 6120,
+            "red_orbs": 1795,
+            "view": "Guards remain around Kratos.",
+            "capture": {
+              "file": ".work/m5-gow2-guard/2026-11-30/C168/reference-noattack-guard/frames/God of War II_frame06120.png",
+              "sha256": "f55c9b4517387e5b26d6cbb619f194aa6aec1fa518a4c7075e6ce8defcb916ba"
+            }
+          }
+        ],
+        "movie_payload_sha256": "feeaf7ce6673ed9197b06c7975be4aa30fd0427dca02b31cbd4ae753ec33ea94"
+      }
+    }
+  },
+  "base_and_noattack_equal_pre_attack_captures_within_engine": {
+    "native": {
+      "count": 43,
+      "first_raw_tag": 120,
+      "last_raw_tag": 2640
+    },
+    "reference": {
+      "count": 72,
+      "first_raw_tag": 240,
+      "last_raw_tag": 4500
+    }
+  },
+  "findings": [
+    "Both baseline runs show 5 Hits and 1,809 red orbs mid-fight and reach 1,849 in the late sample.",
+    "With the additional wait, both still show 5 Hits and 1,809 orbs mid-fight. The native late sample shows 1,848 and the reference shows 1,837 with a guard on screen.",
+    "Both no-attack controls show 1,795 orbs and guards remain visible in the late samples.",
+    "Late orb counts change within each engine when the same relative gameplay schedule runs after a different boot wait. The baseline match applies to its tested boot history."
+  ],
+  "limits": "The wait changes boot history and cannot isolate the generator, input polling, entity state, or their timing. Matching sampled HUD outcomes are bounded behavior evidence. State, absolute timing, physical AV/input, and campaign equality remain open."
+}
