@@ -1,0 +1,454 @@
+{
+  "schema": 1,
+  "id": "C198",
+  "game": "God of War II SCUS_974.81",
+  "section": "The Hand Cavern to the far ledge of the first zipline",
+  "setup": {
+    "card_input": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+      "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+    },
+    "card_scope": "The same slot 5 write from C195 was used read-only; all runs mounted private copies.",
+    "native": "Runtime AOT on macOS ARM64 with GS/Metal 2x and PCSX2 SPU2",
+    "reference": "Original PCSX2 2.8.2 EE recompiler, x86_64, software GS at 1x",
+    "visual_scope": "Headless capture on both engines",
+    "cold_replay_driver": {
+      "file": ".work/m5-campaign/2026-11-30/c198-cold-rope.py",
+      "sha256": "6724f3b338c9dd95f052ce7e216de3e6319f63af0b2ae8a3c944cb04c99bb218"
+    },
+    "phase_assembly": {
+      "file": ".work/m5-campaign/2026-11-30/C194/continuous.py",
+      "sha256": "d45c10d60cd59778e5088881b6d384e75f589e542315a7bc1f8a6c5bf6ba1ef5"
+    }
+  },
+  "segmented": {
+    "cage": {
+      "inputs": [
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-cage-launcher/command.json",
+          "sha256": "62f87159e045a17157b44cc9103f76be5d8dd06ce147d127b8e332a6e31a7e49"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-launcher/command.json",
+          "sha256": "c7eb1593b9856f3e4858a9496ee1c91771684079aa2383decc24c06bc8c504d5"
+        }
+      ],
+      "controller_commands": {
+        "--axis": [
+          "5:lx:255:9",
+          "23:ly:0:13"
+        ],
+        "--press": [
+          "48:triangle:46",
+          "143:cross:8",
+          "165:cross:8",
+          "187:square:8",
+          "203:triangle:8",
+          "219:r1:7",
+          "285:cross:7",
+          "306:cross:7",
+          "314:r1:8"
+        ]
+      },
+      "frames": 410,
+      "EE_cycle_deltas": [
+        2017249196,
+        2017249200
+      ],
+      "native": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-cage-launcher/result.json",
+          "sha256": "2b5b580dca7bb6147bef6311d34f4310a8ebaf289eb3970cbbb0091b0be44fbd"
+        },
+        "stop": [
+          6391,
+          31444472162,
+          "frame limit reached"
+        ],
+        "images": [
+          {
+            "frame": 6240,
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c197-cage-launcher/frames/frame_06240.ppm",
+              "sha256": "fe9de012f17e8dbf99cc15a097f6f0231ca8777a19f179de75f5d8f1b03f4d91"
+            },
+            "note": "The cage shatters and releases red orbs."
+          }
+        ]
+      },
+      "reference": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-launcher/result.json",
+          "sha256": "65e8e767dec88775f015d75937d4f292dc08d29fbd08db16df0c8a8152d375b1"
+        },
+        "stop": [
+          6850,
+          33702472791,
+          "frame limit reached"
+        ],
+        "images": [
+          {
+            "frame": 6700,
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-launcher/frames/God of War II_frame06700.png",
+              "sha256": "29006eb608438827a9a9b85c7798efab50322efbd89d125432e6eda5640fb531"
+            },
+            "note": "The cage shatters and releases red orbs."
+          }
+        ]
+      }
+    },
+    "zipline": {
+      "inputs": [
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-rope-drop/command.json",
+          "sha256": "3c7ba343b230f3c969cd2d7ffbf4f30e6ae4740e3a9675cd62e74affa30118b1"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-rope-drop/command.json",
+          "sha256": "7703bd134f9c3f56c01a6b0e4127c2865838abb1e368ebfef40baf3bc0c0ec3b"
+        }
+      ],
+      "controller_commands": {
+        "--axis": [
+          "12:ly:0:115"
+        ],
+        "--press": [
+          "8:cross:7",
+          "33:cross:7",
+          "21:r1:6",
+          "44:r1:6",
+          "61:r1:6",
+          "79:r1:6",
+          "100:r1:6"
+        ]
+      },
+      "frames": 460,
+      "EE_cycle_deltas": [
+        2263255200,
+        2263255200
+      ],
+      "native": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-rope-drop/result.json",
+          "sha256": "b3a4d45d45f45d209df37fca9e9b455eeec4819fa4fefc509534937f905c10ee"
+        },
+        "stop": [
+          6851,
+          33707727362,
+          "frame limit reached"
+        ],
+        "images": [
+          {
+            "frame": 6480,
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c197-rope-drop/frames/frame_06480.ppm",
+              "sha256": "6e57410dc86d33248f6339637aa691f53a20711967fd41c7994bc103fd8d4e91"
+            },
+            "note": "Kratos hangs from the cable."
+          },
+          {
+            "frame": 6840,
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c197-rope-drop/frames/frame_06840.ppm",
+              "sha256": "be8250707f9bce9155f53ba7e9f74e5e62034c7736780000b96bd40385db9a00"
+            },
+            "note": "Far ledge and R1 prompt."
+          }
+        ]
+      },
+      "reference": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-rope-drop/result.json",
+          "sha256": "ecad9ec26762bea5e24891096674e7ec6a34d9a0d2a91f76d895019df849771a"
+        },
+        "stop": [
+          7310,
+          35965727991,
+          "frame limit reached"
+        ],
+        "images": [
+          {
+            "frame": 6940,
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c197-rope-drop/frames/God of War II_frame06940.png",
+              "sha256": "fa403478f8b0efc45cff52ba1dd705cb220747f480371478e7434e46f82c163e"
+            },
+            "note": "Kratos hangs from the cable."
+          },
+          {
+            "frame": 7300,
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c197-rope-drop/frames/God of War II_frame07300.png",
+              "sha256": "a71a7fbd80ddc4c07166c5ff7287348f03d8ae1ca492fbaeb846be0c8887c8a3"
+            },
+            "note": "Far ledge and R1 prompt."
+          }
+        ]
+      }
+    },
+    "intact_cage_control": {
+      "inputs": [
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-cage-forward/command.json",
+          "sha256": "dcccd6f649aae132ad0caaa730161b4e5a9e929aac685347357fba09ccf24181"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-forward/command.json",
+          "sha256": "64f67b14fc32f583d6c749e1bc283bc191263083d6f7bae3c7bdcca5e9e9b373"
+        }
+      ],
+      "controller_commands": {
+        "--axis": [
+          "5:lx:255:8",
+          "17:ly:0:106"
+        ],
+        "--press": [
+          "24:cross:7",
+          "47:cross:7",
+          "60:triangle:8",
+          "76:square:7",
+          "91:r1:8",
+          "106:r1:6",
+          "128:r1:6"
+        ]
+      },
+      "frames": 300,
+      "EE_cycle_deltas": [
+        1476035996,
+        1476036000
+      ],
+      "native": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-cage-forward/result.json",
+          "sha256": "cae0fa59a680e43d795bea50fccc4ccd5bc6b427a473db03db12f9650a831065"
+        },
+        "stop": [
+          6281,
+          30903258962,
+          "frame limit reached"
+        ],
+        "images": [
+          {
+            "frame": 6240,
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c197-cage-forward/frames/frame_06240.ppm",
+              "sha256": "bc54bb2b95b8cf6553728b258647e6d1a21d4f8a7b3188cb4f3e800d1ed3ccb5"
+            },
+            "note": "The jump falls into the chasm and enters the death transition."
+          }
+        ]
+      },
+      "reference": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-forward/result.json",
+          "sha256": "f8c0fb0d9449bcb487ba18ec8adc2aa9f73941ce36b779248445db879eccc48c"
+        },
+        "stop": [
+          6740,
+          33161259591,
+          "frame limit reached"
+        ],
+        "images": [
+          {
+            "frame": 6720,
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-forward/frames/God of War II_frame06720.png",
+              "sha256": "a309fcf4a7dc1c8ec0ff65874f9274f223f299d7cd841ac72f590bb6939830f8"
+            },
+            "note": "The jump falls into the chasm and enters the death transition."
+          }
+        ]
+      }
+    }
+  },
+  "cold_menu_runs": {
+    "native": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c198-cold-rope/result.json",
+        "sha256": "bd996ea3038d505cc81fc6242c0d72e9bb8bfb764ae5499af32a63d865866719"
+      },
+      "stop": [
+        6851,
+        33707727362,
+        "frame limit reached"
+      ],
+      "images": [
+        {
+          "frame": 1080,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c198-cold-rope/frames/frame_01080.ppm",
+            "sha256": "6324f794a19e248b3d6b27f761e02a7aa4e0d0176a89978402aa3b14e35950a6"
+          },
+          "note": "The load menu selects The Hand Cavern, slot 5."
+        },
+        {
+          "frame": 6240,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c198-cold-rope/frames/frame_06240.ppm",
+            "sha256": "fe9de012f17e8dbf99cc15a097f6f0231ca8777a19f179de75f5d8f1b03f4d91"
+          },
+          "note": "The cage breaks and releases red orbs."
+        },
+        {
+          "frame": 6480,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c198-cold-rope/frames/frame_06480.ppm",
+            "sha256": "6e57410dc86d33248f6339637aa691f53a20711967fd41c7994bc103fd8d4e91"
+          },
+          "note": "Kratos hangs beneath the cable on the way down."
+        },
+        {
+          "frame": 6840,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c198-cold-rope/frames/frame_06840.ppm",
+            "sha256": "be8250707f9bce9155f53ba7e9f74e5e62034c7736780000b96bd40385db9a00"
+          },
+          "note": "Kratos stands on the far ledge with the R1 prompt."
+        }
+      ],
+      "phase_manifest": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c198-cold-rope-phase.json",
+        "sha256": "5170a581e7319505e0db52f2c932d255a5859afbbb961575f38eeb64d16f23fa"
+      },
+      "route_parts": [
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-native/result.json",
+          "sha256": "879394233164a12449606aa3330662c2d79aa2e316d2771144a6d13eeee82595"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c196-first-corridor/result.json",
+          "sha256": "473099d3a1830d5a9f76d56174e70948164e486769952234bc86aec646386d5b"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-bypass/result.json",
+          "sha256": "e1b8944b2a1e4dc41c9955940f89fff85abd4456d8546775aa369dea2922a662"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-up-tunnel/result.json",
+          "sha256": "47955881edaa486618c8540395623529e6f9327fd20ac6f6b2d63dd397f5deba"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-next-turn/result.json",
+          "sha256": "32ee35cc218388859030566da43da1c739d6f34d888649bd457d1741fb2dd176"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-cage-under/result.json",
+          "sha256": "2d9a14fe01e253d134238477026a3ede987f3a41cf8bb42e59a4dd2c0959ca5b"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-cage-north/result.json",
+          "sha256": "94b08f534b696e90057a99b9d2a7c21d2efb6d7e0b9ee88e5a122bcaf8b0ec89"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-cage-launcher/result.json",
+          "sha256": "2b5b580dca7bb6147bef6311d34f4310a8ebaf289eb3970cbbb0091b0be44fbd"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c197-rope-drop/result.json",
+          "sha256": "b3a4d45d45f45d209df37fca9e9b455eeec4819fa4fefc509534937f905c10ee"
+        }
+      ],
+      "result_frame_count": 170,
+      "common_images": 99,
+      "identical_images": 99,
+      "final_snapshot_sha256_matches_segmented": true
+    },
+    "reference": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c198-cold-rope/result.json",
+        "sha256": "52711cff0555c1f03611e50bf4b0233b5e995ea523d2e2d2a182aee51770cfe6"
+      },
+      "stop": [
+        7310,
+        35965727991,
+        "frame limit reached"
+      ],
+      "images": [
+        {
+          "frame": 2160,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c198-cold-rope/frames/God of War II_frame02160.png",
+            "sha256": "9c3c6d4b02ed6ec711368489e0bf319da3849831e9f1765a8341b6e742ddfae1"
+          },
+          "note": "The load menu selects the same The Hand Cavern save."
+        },
+        {
+          "frame": 6760,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c198-cold-rope/frames/God of War II_frame06760.png",
+            "sha256": "48501f0f669b7e034196605d9759a42aed2aeb872cd23465bdc58aa1ecfae460"
+          },
+          "note": "The cage is broken and red orbs are visible."
+        },
+        {
+          "frame": 7000,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c198-cold-rope/frames/God of War II_frame07000.png",
+            "sha256": "62a47f3b3f9b5cd63171a6fa43e63cfb312e054c9b48bdbd3fae49f57e069834"
+          },
+          "note": "Kratos travels down the cable."
+        },
+        {
+          "frame": 7280,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c198-cold-rope/frames/God of War II_frame07280.png",
+            "sha256": "13010bfaf2864b386d1953b5094864c2aa5599f23feccb31baa3807f9e7a9a83"
+          },
+          "note": "Kratos stands on the far ledge with the R1 prompt."
+        }
+      ],
+      "phase_manifest": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c198-cold-rope-phase.json",
+        "sha256": "ab069652e1bd7a3e4303e793652bb7ae07bea7936f6896f8244c51eaf2217287"
+      },
+      "route_parts": [
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-native/result.json",
+          "sha256": "d32c9508cc4733b4035d08e6d99aa791f0f9d73db8b520bdc4aa373b0366f189"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c196-first-corridor/result.json",
+          "sha256": "0a6a883fe8d5bfab69d22a42ad40a0f364079ffdc50701238b4884d13cbb80dc"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-bypass/result.json",
+          "sha256": "b865098284766fced391702112b199c893e482503796a6345edad6acb4131e93"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-up-tunnel/result.json",
+          "sha256": "a54b77b3e70b98dc05230b385cc74215dad3fa8fd5ca817aa01f997cf75df7f9"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-junction/result.json",
+          "sha256": "289cd9bb03b159bd18bd015846de566b559016d20d6be205b52822586a11b5a5"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-right-bank/result.json",
+          "sha256": "ca92d2456058d54e519d61b97e6c1e7a6590457e81ff6f82d402054930fdd92a"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-north/result.json",
+          "sha256": "ba8dca786a7ad18ec278053164454e040aa80c9d992ffae46f59aedbfbefd7e7"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-cage-launcher/result.json",
+          "sha256": "65e8e767dec88775f015d75937d4f292dc08d29fbd08db16df0c8a8152d375b1"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c197-rope-drop/result.json",
+          "sha256": "ecad9ec26762bea5e24891096674e7ec6a34d9a0d2a91f76d895019df849771a"
+        }
+      ],
+      "result_frame_count": 177,
+      "common_images": 73,
+      "identical_images": 15,
+      "final_snapshot_sha256_matches_segmented": false
+    }
+  },
+  "limits": [
+    "This route goes past the Minotaur and harpies, with the encounter left active.",
+    "The captures establish cage destruction, rope traversal and a live landing. The PCSX2 raw state differs between the two execution modes.",
+    "Game-clock observations cover the bounded intervals only. Overall state and timing parity between engines, the next save, physical input and M5 acceptance remain open."
+  ]
+}

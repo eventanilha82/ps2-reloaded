@@ -316,6 +316,13 @@ open while independent work may continue.
   repeats the write from Return from Hades in 48,676 continuous frames,
   with 42 identical shared captures, and loads the new save from the menu.
   [The Hand Cavern](../evidence/gow2-hand-cavern-save.json).
+  From slot 5, both runtimes pass the Minotaur and harpies, break the cage,
+  and descend the zipline in continuous boots. During the restored
+  descent, 460 frames total 2,263,255,200 EE cycles on both runtimes.
+  Reloaded's continuous run matches its segmented run in all 99 shared
+  captures and the final state. PCSX2 matches 15 of 73 captures and its
+  final state differs. The next save remains open.
+  [Zipline](../evidence/gow2-hand-cavern-zipline.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

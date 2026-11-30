@@ -315,6 +315,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   repete a gravação desde Return from Hades em 48.676 quadros contínuos,
   com 42 capturas em comum idênticas, e carrega a nova gravação pelo menu.
   [The Hand Cavern](evidence/gow2-hand-cavern-save.json).
+  Do slot 5, os dois runtimes passam pelo minotauro e pelas harpias,
+  quebram a gaiola e descem a tirolesa em boots contínuos. Na descida
+  por retomadas, os 460 quadros somam 2.263.255.200 ciclos de EE nos dois.
+  No Reloaded, o boot contínuo coincide com o segmentado nas 99 capturas
+  comuns e no estado final. No PCSX2, 15 de 73 capturas coincidem e o
+  estado final diverge. O próximo save segue aberto.
+  [Tirolesa](evidence/gow2-hand-cavern-zipline.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
