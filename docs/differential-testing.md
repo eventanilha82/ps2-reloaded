@@ -147,8 +147,17 @@ capturas 21.360 e 21.420. Adiantar a tentativa de R1 da linha 1.981 para
 somente na janela da espada e preserva as pressões anteriores. Com R1
 mantido até a parada, a captura 21.552 mostra a interrupção na pancada.
 Outro replay supera a onda seguinte em salto duplo e volta a exibir R1 na
-captura 21.822. Os ensaios usam retomadas e a terceira carga segue aberta.
+captura 21.822. Os ensaios usam retomadas.
 [Janela de R1 e controles](evidence/gow2-pcsx2-third-charge-window.json).
+
+No C172, a mesma aproximação pelo flanco registra dois acertos e atordoa
+o Colosso quando recebe Quadrado e Triângulo. O controle com os mesmos
+eixos deixa o Colosso de pé. A partir do quadro 23.066, Kratos chega mais
+cedo à espada, transfere vida e adquire a Lâmina do Olimpo. O controle
+com a mesma retomada e deslocamento mantém a espada cravada. O par
+para no quadro 24.374, com os mesmos ciclos EE. A vitória e a rota sem
+retomadas têm aceite separado.
+[Terceira carga e controles](evidence/gow2-pcsx2-third-blade-charge.json).
 
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync

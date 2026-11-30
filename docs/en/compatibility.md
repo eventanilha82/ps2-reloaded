@@ -181,8 +181,13 @@ resumes the fight with magic depleted.
 In the reference, a replay resumed after the second charge starts
 `R1 Hold` when attempting the third charge. The slam's shockwave interrupts the
 interaction with the button held. The double jump brings Kratos back within
-reach of the Blade. Completing the third charge and winning remain open.
+reach of the Blade.
 [Input comparison](../evidence/gow2-pcsx2-third-charge-window.json).
+
+Later restores land hits on the flank, complete the third charge and show
+the Blade of Olympus acquisition confirmation in PCSX2. The continuous
+route to this point and victory in the reference remain open.
+[Third charge](../evidence/gow2-pcsx2-third-blade-charge.json).
 
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh

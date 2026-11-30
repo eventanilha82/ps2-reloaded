@@ -181,9 +181,13 @@ O estado final retoma o combate com a magia esvaziada.
 
 Na referência, um replay retomado após a segunda carga inicia `R1 Hold`
 na tentativa da terceira carga. A onda da pancada interrompe a interação com o
-botão mantido. O salto duplo permite voltar ao alcance da espada. A terceira
-carga completa e a vitória continuam pendentes.
+botão mantido. O salto duplo permite voltar ao alcance da espada.
 [Comparação de entradas](evidence/gow2-pcsx2-third-charge-window.json).
+
+As retomadas seguintes acertam o flanco, completam a terceira carga e
+exibem a confirmação de aquisição da Lâmina do Olimpo no PCSX2. A rota
+contínua até esse ponto e a vitória na referência seguem pendentes.
+[Terceira carga](evidence/gow2-pcsx2-third-blade-charge.json).
 
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse

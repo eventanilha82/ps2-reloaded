@@ -244,8 +244,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Da retomada no quadro 19.380, adiantar o R1 da espada em 21 linhas
   do filme inicia `R1 Hold`. A pancada interrompe a animação com R1
   mantido. Um salto duplo atravessa a onda seguinte e reabre o aviso
-  junto à espada. A terceira carga e a vitória na referência seguem abertas.
+  junto à espada.
   [Janela de R1](evidence/gow2-pcsx2-third-charge-window.json).
+  As retomadas seguintes acertam o flanco do Colosso e completam a
+  transferência de vida. A referência confirma a aquisição da Lâmina do
+  Olimpo. A rota contínua até a aquisição e a vitória seguem abertas.
+  [Terceira carga](evidence/gow2-pcsx2-third-blade-charge.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

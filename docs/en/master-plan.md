@@ -242,8 +242,11 @@ open while independent work may continue.
   From the frame-19,380 restore, moving the Blade's R1 input 21 movie rows
   earlier starts `R1 Hold`. The slam interrupts the animation with R1 held.
   A double jump clears the next wave and restores the prompt near the Blade.
-  The third charge and victory in the reference remain open.
   [R1 window](../evidence/gow2-pcsx2-third-charge-window.json).
+  Later restores land hits on the Colossus flank and complete the health
+  transfer. The reference confirms acquisition of the Blade of Olympus.
+  The continuous route to acquisition and victory remain open.
+  [Third charge](../evidence/gow2-pcsx2-third-blade-charge.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

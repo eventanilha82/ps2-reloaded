@@ -147,8 +147,17 @@ to 1,960 starts `R1 Hold` in capture 21,348. The control removes R1
 only during the Blade window and preserves earlier holds. With R1 held
 through the stop, capture 21,552 shows the slam interrupting the action.
 Another replay clears the next wave by double jumping and shows R1 again
-in capture 21,822. These trials use restores and the third charge remains open.
+in capture 21,822. These trials use restores.
 [R1 window and controls](../evidence/gow2-pcsx2-third-charge-window.json).
+
+In C172, adding Square and Triangle to the flank approach registers two
+hits and staggers the Colossus. The matched movement control leaves it
+standing. From frame 23,066, Kratos reaches the Blade earlier, transfers
+health and acquires the Blade of Olympus. The control with the same
+restore and movement leaves the Blade planted. Both stop at frame 24,374
+with equal EE cycle counts. Victory and the route without restores have
+separate criteria.
+[Third charge and controls](../evidence/gow2-pcsx2-third-blade-charge.json).
 
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
