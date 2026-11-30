@@ -134,6 +134,9 @@ def main():
     upstream_blit = ROOT / "third_party/ps2-web-recomp/runtime/src/gs/gpu/blit.wgsl"
     original_blit = upstream_blit.read_bytes()
     staged_blit = native.parent.parent / "runtime/src/gs/gpu/blit.wgsl"
+    staged_runtime = native.parent.parent / "runtime/src"
+    stop_sources = [staged_runtime / name for name in ("gs/gs.cpp", "gs/gs.hpp", "gs/gpu/gpu.cpp", "system.cpp")]
+    stop_before = [(hashlib.sha256(path.read_bytes()).hexdigest(), path.stat().st_mtime_ns) for path in stop_sources]
     obsolete_blit = staged_blit.with_name("blit.wgsl.obsolete")
     # Replace the staging symlink itself; never write through it into upstream.
     obsolete_blit.write_bytes(original_blit + b"\n// synthetic obsolete presentation policy\n")
@@ -146,6 +149,7 @@ def main():
     assert refreshed["generated_units"] == receipt["generated_units"]
     assert refreshed["save_dir"] == receipt["save_dir"]
     assert marker.read_text() == "preserve me"
+    assert [(hashlib.sha256(path.read_bytes()).hexdigest(), path.stat().st_mtime_ns) for path in stop_sources] == stop_before
     assert translated == {p.name: (hashlib.sha256(p.read_bytes()).hexdigest(), p.stat().st_mtime_ns)
                           for p in generated.glob("*.cpp")}
     assert objects == {str(p): p.stat().st_mtime_ns for p in (native / "CMakeFiles/ps2game.dir").rglob("*.o")}
@@ -208,7 +212,7 @@ int main(int argc, char **argv) {
                 "build_log": Path(receipt["build_log"]).relative_to(ROOT).as_posix(),
                 "run_log": logs[-1].relative_to(ROOT).as_posix(),
                 "checks": ["taken branch delay slot", "branch-likely annulment", "64-bit register/store", "FPU 1+2=3", "128-bit LQ/SQ", "persistent save directory", "tamper refusal", "hostile paths", "incremental synthetic VU build", "malformed VU recording refusal", "runtime refresh preserves EE/VU sources and objects", "15 synthetic GS AA1 cases", "15 surface acquisition cases with real GPU work when --gpu", "18 GS queue wake/timeout cases", "18 keyboard/gamepad to SIO2 cases", "1600 independent AA1 geometries", "28800 CPU reference draws", "1800 Metal reference draws when --gpu", "SPSC audio exact PCM and concurrent transport", "6 real SPU2 mixer cases with overflow sanitizer", "SDL callback drains all 4800 frames"],
-                "render_lifecycle_checks": ["stats ordered after queued render work", "200000 concurrent frame publications and coalesced resize pairs", "scoped Objective-C destruction before thread exit on macOS"],
+                "render_lifecycle_checks": ["stats ordered after queued render work", "200000 concurrent frame publications and coalesced resize pairs", "scoped Objective-C destruction before thread exit on macOS", "capacity-fault acknowledgements, guest stop, snapshot refusal and SDL/card shutdown", "warm refresh preserves current renderer-shutdown sources"],
                 "card_checks": ["SIO2 write/read and debounce", "fresh process reopening", "retry after missing directory", "partial write preserves complete old card", "hard-link original preserved", "shutdown flush", "shutdown persistence error is a failed run", "truncated card refused without changes"],
                 "presentation_checks": ["runtime refresh restores a stale staged blit without changing upstream or EE/VU objects; C13 smooth policy withdrawn", "6 driver-capability cases select only FIFO or advertised Mailbox; Immediate and FIFO Relaxed are never selected (when --gpu)"],
                 "scanout_checks": ["31 explicit CPU PCRTC cases", f"547 CPU/Metal cases at each scale from 1x to {args.max_scale}x when --gpu", "256 ALP weights and 256 pixel-alpha values against fixed-function hardware blending", "PMODE, BGCOLOR, 16/16S/24/32-bit colors, rectangles, offsets and magnification", "asynchronous capture and present use the composed scanout"],

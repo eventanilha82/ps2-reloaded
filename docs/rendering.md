@@ -619,10 +619,16 @@ feedback de textura. A fila de paletas e uploads reserva todos os seus
 registros na arena antes de emitir comandos. Uploads que colidem com desenhos
 pendentes só copiam os bytes após resolver a dependência. `g_data` cresce até
 o menor limite entre buffer e storage binding, com troca transacional da alocação.
-Uma recusa de capacidade no worker da janela ainda pode interromper o
-processo. O encerramento precisa liberar as esperas da fila e preservar a
-finalização de áudio e cartão.
 [Evidência](evidence/gs-bin-capacity.json).
+
+C166 encerra a sessão do Web Recomp quando o renderer recusa um lote.
+O consumidor registra a primeira falha e retira os pacotes restantes em
+ordem. Isso libera quem espera apresentação, leitura FIFO, estado ou
+estatísticas. Uma leitura síncrona cancelada preserva o buffer de destino.
+Uma falha na serialização do GS preserva o snapshot anterior. A thread de
+emulação observa a falha, finaliza áudio e cartão e retorna código de erro.
+A barreira final também cobre erros que chegam depois do limite de quadros.
+[Evidência](evidence/gs-capacity-stop.json).
 
 A confirmação requested/effective só aparece após inicialização completa;
 mirror apresenta CPU em 1×. O launcher recusa certificar uma execução

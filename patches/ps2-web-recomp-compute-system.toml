@@ -1,0 +1,144 @@
+# Observe renderer failure on the EE and complete ordinary runtime shutdown.
+# Preimage is the verified common system stage.
+
+[[files]]
+path = "system.cpp"
+before_sha256 = "944fd94fa5b586ecb9c80d477acece6c55d97965bdf02044086ad3fa2b2a64c7"
+after_sha256 = "d2b77a78fbb103537379c1acbe2a46bfe01c551a6ccc464549adb1adff2d5d8a"
+
+[[files.edits]]
+before = '''
+    refill(c);
+    return g_halted || g_state_request || g_state_operation.load(std::memory_order_relaxed) || kernel::must_unwind();
+}
+'''
+after = '''
+    refill(c);
+    return g_halted || gs::render_failed() || g_state_request ||
+           g_state_operation.load(std::memory_order_relaxed) || kernel::must_unwind();
+}
+'''
+
+[[files.edits]]
+before = '''
+    bool success = false;
+    if (!machine_valid) std::fprintf(stderr, "[state] operation canceled: machine invalid after failed load\n");
+    else if (loading) std::fprintf(stderr, "[state] load canceled: emulation stopped\n");
+'''
+after = '''
+    bool success = false;
+    if (!machine_valid) std::fprintf(stderr, "[state] operation canceled: %s\n",
+                                    gs::render_failed() ? gs::kRenderFailure : "machine invalid after failed load");
+    else if (loading) std::fprintf(stderr, "[state] load canceled: emulation stopped\n");
+'''
+
+[[files.edits]]
+before = '''
+        if (!machine_valid) {
+            std::fprintf(stderr, "[state] cannot save: machine invalid after failed load\n");
+            state_saved = false;
+'''
+after = '''
+        if (!machine_valid) {
+            std::fprintf(stderr, "[state] cannot save: %s\n",
+                         gs::render_failed() ? gs::kRenderFailure : "machine invalid after failed load");
+            state_saved = false;
+'''
+
+[[files.edits]]
+before = '''
+    if (!g_resumed) set_budget(c, kMaxSlice);
+    while (!g_halted) {
+        if (const int operation = g_state_operation.load(std::memory_order_acquire)) {
+            // Request fields stay immutable until completion; never serialize
+            // from the browser thread while the emulated CPUs are running.
+            const bool loading = operation == 2;
+            const bool success = loading ? load_state(g_state_path) : save_state(g_state_path);
+            const auto complete = g_state_complete;
+            if (loading && !success) {
+                machine_valid = false;
+                std::lock_guard<std::mutex> lock(g_state_mutex);
+                g_state_accepting = false;
+            }
+            g_state_operation.store(0, std::memory_order_release);
+            if (complete) complete(loading, success);
+            // A malformed state may have partially replaced machine memory.
+            if (loading && !success) halt("Quick load failed. Reload the player to continue safely.");
+            if (g_halted) break;
+        }
+        save_requested_state();
+        c.pc &= ~kUnwind;
+        run_due_events();
+        kernel::service(c);
+        if (g_halted) break;
+        if (c.pc == kIdle) {
+            idle(c);
+            continue;
+        }
+        if (c.budget <= 0) refill(c);
+        dispatch(c, 0, 0);
+    }
+    // Generated code has unwound. Preserve this exact CPU/clock boundary and
+'''
+after = '''
+    if (!g_resumed) set_budget(c, kMaxSlice);
+    try {
+        while (!g_halted && !gs::render_failed()) {
+            if (const int operation = g_state_operation.load(std::memory_order_acquire)) {
+                // Request fields stay immutable until completion; never serialize
+                // from the browser thread while the emulated CPUs are running.
+                const bool loading = operation == 2;
+                const bool success = loading ? load_state(g_state_path) : save_state(g_state_path);
+                const auto complete = g_state_complete;
+                if (loading && !success) {
+                    machine_valid = false;
+                    std::lock_guard<std::mutex> lock(g_state_mutex);
+                    g_state_accepting = false;
+                }
+                g_state_operation.store(0, std::memory_order_release);
+                if (complete) complete(loading, success);
+                // A malformed state may have partially replaced machine memory.
+                if (loading && !success) halt("Quick load failed. Reload the player to continue safely.");
+                if (g_halted) break;
+            }
+            save_requested_state();
+            c.pc &= ~kUnwind;
+            run_due_events();
+            if (gs::render_failed()) break;
+            kernel::service(c);
+            if (g_halted) break;
+            if (c.pc == kIdle) {
+                idle(c);
+                continue;
+            }
+            if (c.budget <= 0) refill(c);
+            dispatch(c, 0, 0);
+        }
+    } catch (const gs::RenderError &error) {
+        gs::fail_rendering(error);
+    }
+    machine_valid = machine_valid && !gs::render_failed();
+    // Generated code has unwound. Preserve this exact CPU/clock boundary and
+'''
+
+[[files.edits]]
+before = '''
+    }
+    gs::stats();
+    ipu::stats();
+'''
+after = '''
+    }
+    try {
+        gs::stats();
+    } catch (const gs::RenderError &error) {
+        gs::fail_rendering(error);
+    }
+    // The queued stats acknowledgement observes failures in the tail of
+    // the render FIFO, including a flush after the guest's final vblank.
+    if (gs::render_failed()) {
+        machine_valid = false;
+        halt(gs::kRenderFailure);
+    }
+    ipu::stats();
+'''

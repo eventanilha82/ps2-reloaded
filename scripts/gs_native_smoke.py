@@ -42,7 +42,8 @@ def main():
     for name in ("native", "crates", "patches", "scripts", "licenses"):
         shutil.copytree(ROOT / name, project / name)
     (project / "tests").mkdir()
-    shutil.copy2(ROOT / "tests/spu2_routing_inputs.hpp", project / "tests/spu2_routing_inputs.hpp")
+    for name in ("memory_card.cpp", "spu2_routing_inputs.hpp"):
+        shutil.copy2(ROOT / "tests" / name, project / "tests" / name)
     for name in ("Cargo.toml", "Cargo.lock", "third_party/pins.toml"):
         shutil.copy2(ROOT / name, project / name)
     for source, target in [(ROOT / ".tools", project / ".tools"),

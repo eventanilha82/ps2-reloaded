@@ -606,9 +606,17 @@ texture feedback visibility. The palette and upload queue reserves all its
 records in the arena before emitting commands. Uploads that overlap pending
 draws copy their payload after resolving the dependency. `g_data` grows to
 the lower of the buffer and storage-binding limits using transactional allocation replacement.
-A capacity error on the window render worker can still terminate the process.
-Shutdown needs to unblock the queue, drain audio and flush memory cards.
 [Evidence](../evidence/gs-bin-capacity.json).
+
+C166 ends the Web Recomp session when the renderer rejects a batch. The
+consumer records the first failure and retires the remaining packets in
+order. This releases presentation, FIFO read, state and statistics waiters.
+A canceled synchronous read preserves its destination buffer. A renderer
+failure during GS serialization preserves the previous snapshot. The emulation
+thread observes the failure, completes audio and card shutdown, and returns an
+error code. The final queue barrier also catches failures that arrive after
+the frame limit.
+[Evidence](../evidence/gs-capacity-stop.json).
 
 The requested/effective confirmation appears only after complete initialization;
 mirror presents through the CPU at 1×. The launcher refuses to certify an

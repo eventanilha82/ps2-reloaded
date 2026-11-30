@@ -348,6 +348,7 @@ fn stage_files(
     destination: &Path,
     patches: &[SourcePatch],
     gpu: bool,
+    followup: Option<&str>,
 ) -> Result<()> {
     // Validate every preimage before changing the private staging tree.
     let mut changed = Vec::new();
@@ -367,6 +368,23 @@ fn stage_files(
         }
         changed.push((destination.join(output), result));
     }
+    if let Some(recipe) = followup {
+        // Resolve both layers before writing so a warm relink preserves
+        // timestamps for already-current source files.
+        let patches: Patches = toml::from_str(recipe)?;
+        for patch in patches.files {
+            ensure!(
+                patch.output.is_none(),
+                "A follow-up may only edit a staged source"
+            );
+            let path = destination.join(&patch.path);
+            let (_, text) = changed
+                .iter_mut()
+                .rfind(|(name, _)| *name == path)
+                .with_context(|| format!("No staged preimage for {}", patch.path))?;
+            *text = apply(text, &patch)?;
+        }
+    }
     private_directory(upstream, destination)?;
     if gpu {
         private_directory(&upstream.join("gpu"), &destination.join("gpu"))?;
@@ -383,8 +401,16 @@ fn stage_files(
 }
 
 #[cfg(any(unix, windows))]
-pub(crate) fn stage(upstream: &Path, destination: &Path) -> Result<()> {
-    stage_files(upstream, destination, &patches()?, true)?;
+pub(crate) fn stage(upstream: &Path, destination: &Path, compute: bool) -> Result<()> {
+    stage_files(
+        upstream,
+        destination,
+        &patches()?,
+        true,
+        compute.then_some(include_str!(
+            "../../../patches/ps2-web-recomp-compute-stop.toml"
+        )),
+    )?;
     write_helper(
         &destination.join("aa1_geometry.hpp"),
         include_str!("../../../native/aa1_geometry.hpp"),
@@ -407,7 +433,7 @@ pub(crate) fn stage(upstream: &Path, destination: &Path) -> Result<()> {
 pub(crate) fn stage_host(upstream: &Path, destination: &Path) -> Result<()> {
     let patches: Patches =
         toml::from_str(include_str!("../../../patches/ps2-web-recomp-host.toml"))?;
-    stage_files(upstream, destination, &patches.files, false)?;
+    stage_files(upstream, destination, &patches.files, false, None)?;
     write_helper(
         &destination.join("audio_output.hpp"),
         include_str!("../../../native/audio_output.hpp"),
@@ -455,7 +481,7 @@ pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
-    stage_files(upstream, destination, &patches, false)?;
+    stage_files(upstream, destination, &patches, false, None)?;
     write_helper(
         &destination.join("card_storage.hpp"),
         include_str!("../../../native/card_storage.hpp"),
@@ -463,7 +489,7 @@ pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
 }
 
 #[cfg(any(unix, windows))]
-pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
+pub(crate) fn stage_runtime(upstream: &Path, destination: &Path, compute: bool) -> Result<()> {
     let mut patches = Vec::new();
     for text in [
         include_str!("../../../patches/ps2-web-recomp-system.toml"),
@@ -474,7 +500,15 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path) -> Result<()> {
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
-    stage_files(upstream, destination, &patches, false)?;
+    stage_files(
+        upstream,
+        destination,
+        &patches,
+        false,
+        compute.then_some(include_str!(
+            "../../../patches/ps2-web-recomp-compute-system.toml"
+        )),
+    )?;
     write_helper(
         &destination.join("state_format.hpp"),
         include_str!("../../../native/state_format.hpp"),
@@ -498,6 +532,7 @@ pub(crate) fn stage_headers(upstream: &Path, destination: &Path) -> Result<()> {
         &destination.join("ps2"),
         &patches.files,
         false,
+        None,
     )?;
     write_helper(
         &destination.join("ps2/ee_rsqrt.hpp"),
@@ -546,6 +581,7 @@ pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
         &destination.join("recomp"),
         &patches.files,
         false,
+        None,
     )
 }
 
@@ -627,7 +663,7 @@ pub(crate) fn stage_headers(_upstream: &Path, _destination: &Path) -> Result<()>
 }
 
 #[cfg(not(any(unix, windows)))]
-pub(crate) fn stage(_upstream: &Path, _destination: &Path) -> Result<()> {
+pub(crate) fn stage(_upstream: &Path, _destination: &Path, _compute: bool) -> Result<()> {
     anyhow::bail!("Native GS staging requires the pending Windows adapter")
 }
 
@@ -642,7 +678,7 @@ pub(crate) fn stage_iop(_upstream: &Path, _destination: &Path) -> Result<()> {
 }
 
 #[cfg(not(any(unix, windows)))]
-pub(crate) fn stage_runtime(_upstream: &Path, _destination: &Path) -> Result<()> {
+pub(crate) fn stage_runtime(_upstream: &Path, _destination: &Path, _compute: bool) -> Result<()> {
     anyhow::bail!("Native runtime staging requires the pending Windows adapter")
 }
 
@@ -925,7 +961,7 @@ mod tests {
         // A bad final recipe must not detach an earlier valid symlink.
         let original_kernel = fs::read_to_string(source.join("kernel.cpp")).unwrap();
         fs::write(source.join("kernel.cpp"), original_kernel.clone() + "\n").unwrap();
-        assert!(stage_runtime(&source, &destination).is_err());
+        assert!(stage_runtime(&source, &destination, false).is_err());
         assert!(
             fs::symlink_metadata(destination.join("vif.cpp"))
                 .unwrap()
@@ -933,7 +969,7 @@ mod tests {
         );
         assert!(!destination.join("state_format.hpp").exists());
         fs::write(source.join("kernel.cpp"), original_kernel).unwrap();
-        stage_runtime(&source, &destination).unwrap();
+        stage_runtime(&source, &destination, false).unwrap();
         let kernel = fs::read_to_string(destination.join("kernel.cpp")).unwrap();
         assert!(kernel.contains("thread_fields(s, next)"));
         assert!(kernel.contains("c.pc |= kUnwind"));
@@ -971,7 +1007,7 @@ mod tests {
                 .is_symlink()
         );
         stage_iop(&source.join("iop"), &destination.join("iop")).unwrap();
-        stage_runtime(&source, &destination).unwrap();
+        stage_runtime(&source, &destination, false).unwrap();
         assert_eq!(
             fs::read_to_string(destination.join("vif.cpp")).unwrap(),
             vif
@@ -992,7 +1028,7 @@ mod tests {
             fs::write(&path, original + "\n").unwrap();
         }
         assert!(stage_iop(&source.join("iop"), &destination.join("iop")).is_err());
-        assert!(stage_runtime(&source, &destination).is_err());
+        assert!(stage_runtime(&source, &destination, false).is_err());
         assert_eq!(
             fs::read_to_string(destination.join("iop/sio2.cpp")).unwrap(),
             card
@@ -1031,7 +1067,7 @@ mod tests {
         }
         fs::write(source.join("sentinel.hpp"), b"unchanged original\n").unwrap();
         std::os::unix::fs::symlink(&source, &destination).unwrap();
-        stage(&source, &destination).unwrap();
+        stage(&source, &destination, false).unwrap();
         let first_modified = fs::metadata(destination.join("raster.cpp"))
             .unwrap()
             .modified()
@@ -1043,7 +1079,7 @@ mod tests {
             "synthetic obsolete presentation policy\n",
         )
         .unwrap();
-        stage(&source, &destination).unwrap();
+        stage(&source, &destination, false).unwrap();
         assert_eq!(
             fs::read_to_string(destination.join("gpu/blit.wgsl")).unwrap(),
             fs::read_to_string(source.join("gpu/blit.wgsl")).unwrap(),
@@ -1148,7 +1184,11 @@ mod hardware_tests {
                 .as_nanos()
         ));
         fs::create_dir_all(stage.join("runtime/src"))?;
-        stage_runtime(&source.join("runtime/src"), &stage.join("runtime/src"))?;
+        stage_runtime(
+            &source.join("runtime/src"),
+            &stage.join("runtime/src"),
+            false,
+        )?;
         stage_host(&source.join("host"), &stage.join("host"))?;
         stage_gs_base(&source, &stage)?;
         let cmake = crate::portable_cmake(&fs::read_to_string(source.join("CMakeLists.txt"))?)?;
@@ -1202,7 +1242,11 @@ mod hardware_tests {
                 .as_nanos()
         ));
         fs::create_dir_all(stage.join("runtime/src"))?;
-        stage_runtime(&source.join("runtime/src"), &stage.join("runtime/src"))?;
+        stage_runtime(
+            &source.join("runtime/src"),
+            &stage.join("runtime/src"),
+            false,
+        )?;
         stage_host(&source.join("host"), &stage.join("host"))?;
         stage_gs_base(&source, &stage)?;
         let cmake = crate::portable_cmake(&fs::read_to_string(source.join("CMakeLists.txt"))?)?;
@@ -1245,6 +1289,7 @@ mod hardware_tests {
         stage(
             &source.join("runtime/src/gs"),
             &destination.join("runtime/src/gs"),
+            false,
         )
     }
 }

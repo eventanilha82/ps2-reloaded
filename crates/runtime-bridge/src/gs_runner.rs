@@ -1,8 +1,9 @@
 //! GS/AOT runner build. The normal game receipt remains read-only.
 use crate::native_inputs::collect;
 use crate::{
-    ContextPaths, RUNTIME_REV, SDK_REV, check_runtime_revision, gs_backend::Backend, gs_component,
-    gs_source, native_arch, prepare_stage, run_logged, sha256, source_patch, spu2, verify,
+    ContextPaths, RUNTIME_REV, SDK_REV, StageGraphics, check_runtime_revision, gs_backend::Backend,
+    gs_component, gs_source, native_arch, prepare_stage_for, run_logged, sha256, source_patch,
+    spu2, verify,
 };
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance};
@@ -498,7 +499,7 @@ fn build_locked(
         let pending = directory.join(format!("stage-pending-{}-{unique}", std::process::id()));
         fs::create_dir(&pending)?;
         let prepared = (|| -> Result<()> {
-            prepare_stage(ctx, &pending)?;
+            prepare_stage_for(ctx, &pending, StageGraphics::NativeImport)?;
             source_patch::stage_gs_hardware(&pending)?;
             fsx::write_atomic(
                 &pending.join("stage-files.json"),

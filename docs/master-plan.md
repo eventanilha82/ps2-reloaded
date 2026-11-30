@@ -445,8 +445,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O renderer recusa lotes acima do limite antes de empacotar e mantém a
   ordem original dos desenhos aceitos. Limites exatos, falha de alocação
   e pixels de sobreposição conferidos no M4. [Evidência](evidence/gs-bin-capacity.json).
-- [ ] Tratar a recusa de capacidade no worker da janela e conferir a liberação
-  da fila, a finalização de áudio e a gravação do cartão.
+- [x] Tratar a recusa de capacidade do Web Recomp. O worker libera pedidos
+  pendentes com MTVU ligado e desligado. O runtime recusa o snapshot
+  incompleto e retorna erro. O host SDL com drivers de teste drena o PCM
+  pendente e grava uma vez o cartão sintético. A importação legada para
+  GS/Metal roda em 1×/2×/4× e mantém o recibo e o executável AOT originais.
+  [C166](evidence/gs-capacity-stop.json).
 - [ ] Retirar componentes substituídos após aceitação, mantendo o projeto
   enxuto e as evidências/histórico recuperáveis.
 

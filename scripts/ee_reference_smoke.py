@@ -144,14 +144,20 @@ def accumulator_controls(receipt, work, env):
     """Actual CPU/thread codecs and fresh-process persistence, beyond numeric rows."""
     native = Path(receipt["runner"]).parent
     stage = native.parents[1]
-    for name, recipe in (("system.cpp", "system"), ("kernel.cpp", "thread-state")):
-        patch = next(p for p in tomllib.loads((ROOT / f"patches/ps2-web-recomp-{recipe}.toml").read_text())["files"] if p["path"] == name)
+    recipes = (("system.cpp", ("system", "compute-system")), ("kernel.cpp", ("thread-state",)))
+    for name, layers in recipes:
         source = stage / "runtime/src" / name
         original = ROOT / "third_party/ps2-web-recomp/runtime/src" / name
+        expected = hashlib.sha256(original.read_bytes()).hexdigest()
+        for layer in layers:
+            recipe = ROOT / f"patches/ps2-web-recomp-{layer}.toml"
+            patch = next(row for row in tomllib.loads(recipe.read_text())["files"] if row["path"] == name)
+            if patch["before_sha256"] != expected:
+                raise RuntimeError(f"Accumulator controls require the audited {name} recipe chain: {layer}")
+            expected = patch["after_sha256"]
         if (source.is_symlink() or source.stat().st_nlink != 1
-                or hashlib.sha256(source.read_bytes()).hexdigest() != patch["after_sha256"]
-                or hashlib.sha256(original.read_bytes()).hexdigest() != patch["before_sha256"]):
-            raise RuntimeError("Accumulator controls require the audited actual CPU/thread codecs")
+                or hashlib.sha256(source.read_bytes()).hexdigest() != expected):
+            raise RuntimeError(f"Accumulator controls require the audited staged {name}")
     libraries = shlex.split(next(line.split("=", 1)[1] for line in (native / "build.ninja").read_text().splitlines()
                                 if line.startswith("  LINK_LIBRARIES =") and "libps2game.a" in line))
     libraries.remove("libps2game.a")

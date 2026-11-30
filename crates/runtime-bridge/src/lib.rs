@@ -302,10 +302,7 @@ fn link_directory(_source: &Path, _destination: &Path) -> Result<()> {
 pub(crate) enum StageGraphics {
     Compute,
     Native,
-}
-
-fn prepare_stage(ctx: &ContextPaths, stage: &Path) -> Result<()> {
-    prepare_stage_for(ctx, stage, StageGraphics::Compute)
+    NativeImport,
 }
 
 // Only build_native changes. Disc extraction, EE discovery, overlays and VU
@@ -385,11 +382,12 @@ pub(crate) fn prepare_stage_for(
         &ctx.upstream().join("runtime/include"),
         &stage.join("runtime/include"),
     )?;
+    let compute = graphics == StageGraphics::Compute;
     for entry in fs::read_dir(ctx.upstream().join("runtime/src"))? {
         let entry = entry?;
         let destination = stage.join("runtime/src").join(entry.file_name());
         if entry.file_name() == "gs" {
-            source_patch::stage(&entry.path(), &destination)?;
+            source_patch::stage(&entry.path(), &destination, compute)?;
         } else if entry.file_name() == "iop" {
             source_patch::stage_iop(&entry.path(), &destination)?;
         } else {
@@ -399,6 +397,7 @@ pub(crate) fn prepare_stage_for(
     source_patch::stage_runtime(
         &ctx.upstream().join("runtime/src"),
         &stage.join("runtime/src"),
+        compute,
     )?;
     ee_fpu::stage(ctx, &stage.join("runtime"))?;
     fsx::write_atomic(
@@ -410,7 +409,9 @@ pub(crate) fn prepare_stage_for(
         if entry.file_name() == "port.sh" {
             let original = fs::read_to_string(entry.path())?;
             let text = match graphics {
-                StageGraphics::Compute => portable_port_script(&original)?,
+                StageGraphics::Compute | StageGraphics::NativeImport => {
+                    portable_port_script(&original)?
+                }
                 StageGraphics::Native => native_port_script(&original)?,
             };
             fsx::write_atomic(
@@ -435,7 +436,7 @@ pub(crate) fn prepare_stage_for(
     } else {
         link_directory(&tools, &stage.join("build/tools"))?;
     }
-    if graphics == StageGraphics::Compute {
+    if graphics != StageGraphics::Native {
         link_directory(
             &ctx.project.join(".tools/wgpu-native"),
             &stage.join("third_party/wgpu-native"),
@@ -618,7 +619,7 @@ pub fn build(
     fs::create_dir_all(&stage)?;
     let log = stage.join("build.log");
     prepare_build_tools(ctx, &log, cancel)?;
-    prepare_stage(ctx, &stage)?;
+    prepare_stage_for(ctx, &stage, StageGraphics::Compute)?;
     let sdk_log = Log::new(ctx.state.join("launcher.log"));
     sdk_log.info(&format!(
         "build {} ISO {} ELF {} runtime {}",
@@ -903,6 +904,7 @@ fn relink_native(
     source_patch::stage_runtime(
         &ctx.upstream().join("runtime/src"),
         &stage.join("runtime/src"),
+        true,
     )?;
     source_patch::stage_iop(
         &ctx.upstream().join("runtime/src/iop"),
@@ -911,6 +913,7 @@ fn relink_native(
     source_patch::stage(
         &ctx.upstream().join("runtime/src/gs"),
         &stage.join("runtime/src/gs"),
+        true,
     )?;
     native_tools::refresh_ee(ctx, stage, &receipt.game_id, &receipt.elf, log, cancel)?;
     fsx::write_atomic(

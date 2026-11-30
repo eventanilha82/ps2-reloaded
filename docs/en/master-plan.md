@@ -440,8 +440,12 @@ and full campaigns explicit.
   rejects over-limit batches before packing and preserves draw order for
   accepted batches. Exact limits, allocation failure and overlapping pixels
   were verified on the M4. [Evidence](../evidence/gs-bin-capacity.json).
-- [ ] Handle capacity failure in the window render worker and verify that
-  the queue unblocks, audio drains and the memory card is flushed.
+- [x] Handle Web Recomp capacity failure. The render worker releases pending
+  requests with MTVU on and off. The runtime refuses an incomplete
+  snapshot and returns an error. SDL test drivers drain pending PCM and
+  commit the synthetic card once. Legacy import into GS/Metal runs at
+  1×/2×/4× and keeps the original AOT receipt and executable.
+  [C166](../evidence/gs-capacity-stop.json).
 - [ ] Retire replaced components after acceptance, keeping the project small
   and its evidence/history recoverable.
 

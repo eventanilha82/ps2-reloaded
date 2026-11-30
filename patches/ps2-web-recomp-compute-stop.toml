@@ -1,0 +1,509 @@
+# Capacity failure and ordered shutdown in the ordinary PS2 Web Recomp renderer.
+# Preimages are the verified common GS stage.
+
+[[files]]
+path = "gs.hpp"
+before_sha256 = "21ec59f6993648ede6ab238ec87f4fa5efbb373a74a5b9aee2ed531ba8b46194"
+after_sha256 = "42036813ae6b6924a42c5e02a9900b67f3957416f886b14486ad7f0deae0f750"
+
+[[files.edits]]
+before = '''
+#include <functional>
+#include <vector>
+'''
+after = '''
+#include <functional>
+#include <stdexcept>
+#include <vector>
+'''
+
+[[files.edits]]
+before = '''
+void start_thread();
+void flush_and_wait();
+'''
+after = '''
+void start_thread();
+inline constexpr char kRenderFailure[] = "GS renderer failed";
+struct RenderError : std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
+bool render_failed() noexcept;
+void fail_rendering(const RenderError &error) noexcept;
+void flush_and_wait();
+'''
+
+[[files]]
+path = "gpu/gpu.cpp"
+before_sha256 = "b69076a492be5fda176f63c618ccc652fc33bdc467e326713d1c622e62f0b663"
+after_sha256 = "9a4d77b39293af248c01d91d6dd8d691dc1123dc083389815fc419bb3b92efa0"
+
+[[files.edits]]
+before = '''
+        if (used > limit || count > limit - used) {
+            throw std::runtime_error("GS data arena exceeds storage buffer limit");
+        }
+'''
+after = '''
+        if (used > limit || count > limit - used) {
+            throw RenderError("GS data arena exceeds storage buffer limit");
+        }
+'''
+
+[[files.edits]]
+before = '''
+    if (references > std::numeric_limits<std::uint32_t>::max()) {
+        throw std::runtime_error("GS raster bin references exceed 32-bit limit");
+    }
+'''
+after = '''
+    if (references > std::numeric_limits<std::uint32_t>::max()) {
+        throw RenderError("GS raster bin references exceed 32-bit limit");
+    }
+'''
+
+[[files.edits]]
+before = '''
+    if (prefix > limit || raster_bin_words(references, tiles) > limit - prefix) {
+        throw std::runtime_error("GS raster bins exceed storage buffer limit");
+    }
+'''
+after = '''
+    if (prefix > limit || raster_bin_words(references, tiles) > limit - prefix) {
+        throw RenderError("GS raster bins exceed storage buffer limit");
+    }
+'''
+
+[[files.edits]]
+before = '''
+    const auto prim_count = b.prims.size() / kPrimWords;
+    if (prim_count > kMaxBatchPrims) throw std::runtime_error("GS raster bin primitive indices exceed 16-bit limit");
+    const auto prims = static_cast<std::uint32_t>(prim_count);
+'''
+after = '''
+    const auto prim_count = b.prims.size() / kPrimWords;
+    if (prim_count > kMaxBatchPrims) throw RenderError("GS raster bin primitive indices exceed 16-bit limit");
+    const auto prims = static_cast<std::uint32_t>(prim_count);
+'''
+
+[[files.edits]]
+before = '''
+    if (g_pre.size() > storage_word_limit() / record_words) {
+        throw std::runtime_error("GS data arena exceeds storage buffer limit");
+    }
+'''
+after = '''
+    if (g_pre.size() > storage_word_limit() / record_words) {
+        throw RenderError("GS data arena exceeds storage buffer limit");
+    }
+'''
+
+[[files.edits]]
+before = '''
+        if (resource) release(resource);
+        throw std::runtime_error(message);
+    }
+'''
+after = '''
+        if (resource) release(resource);
+        throw RenderError(message);
+    }
+'''
+
+[[files.edits]]
+before = '''
+WGPUBindGroup command_group(Pipeline pipeline) {
+    if (g_groups_dirty || !g_group) throw std::runtime_error("GS bind groups need rebuilding");
+    const bool copy = pipeline == kCopyRead || pipeline == kCopyWrite || pipeline == kCopyWinners ||
+'''
+after = '''
+WGPUBindGroup command_group(Pipeline pipeline) {
+    if (g_groups_dirty || !g_group) throw RenderError("GS bind groups need rebuilding");
+    const bool copy = pipeline == kCopyRead || pipeline == kCopyWrite || pipeline == kCopyWinners ||
+'''
+
+[[files.edits]]
+before = '''
+    if (copy && g_copy_winners) {
+        if (!g_copy_group) throw std::runtime_error("ordered copy requires winner bind group");
+        return g_copy_group;
+'''
+after = '''
+    if (copy && g_copy_winners) {
+        if (!g_copy_group) throw RenderError("ordered copy requires winner bind group");
+        return g_copy_group;
+'''
+
+[[files.edits]]
+before = '''
+    const std::uint64_t limit = std::uint64_t(storage_word_limit()) * 4;
+    if (data_bytes > limit) throw std::runtime_error("GS data buffer exceeds storage buffer limit");
+    if (data_bytes > g_data_size) {
+'''
+after = '''
+    const std::uint64_t limit = std::uint64_t(storage_word_limit()) * 4;
+    if (data_bytes > limit) throw RenderError("GS data buffer exceeds storage buffer limit");
+    if (data_bytes > g_data_size) {
+'''
+
+[[files.edits]]
+before = '''
+    if (bytes <= g_copy_winners_bytes) return;
+    if (bytes > g_storage_buffer_limit) throw std::runtime_error("local-copy winner buffer exceeds adapter limits");
+    auto next = checked_resource([&] { return make_buffer(bytes, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc); },
+'''
+after = '''
+    if (bytes <= g_copy_winners_bytes) return;
+    if (bytes > g_storage_buffer_limit) throw RenderError("local-copy winner buffer exceeds adapter limits");
+    auto next = checked_resource([&] { return make_buffer(bytes, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc); },
+'''
+
+[[files]]
+path = "gs.cpp"
+before_sha256 = "f9f0ea92f58bc9ed6a299cfc664b2d8e51172790d9e8a93cc9bc5ecd75c7a43b"
+after_sha256 = "547318d41d13e1c35082641cace29d130ddae992ed9fe3bb331611788822bff1"
+
+[[files.edits]]
+before = '''
+namespace {
+
+alignas(64) std::uint8_t g_memory[kMemorySize];
+'''
+after = '''
+namespace {
+
+std::atomic<bool> g_render_failed{false};
+
+void require_renderer() {
+    if (render_failed()) throw RenderError(kRenderFailure);
+}
+
+alignas(64) std::uint8_t g_memory[kMemorySize];
+'''
+
+[[files.edits]]
+before = '''
+
+void read_image(std::uint8_t *data, std::uint32_t qwords) {
+    if (!queue::active()) {
+        render_read_image(data, qwords);
+'''
+after = '''
+
+void read_image(std::uint8_t *data, std::uint32_t qwords) {
+    require_renderer();
+    if (!queue::active()) {
+        render_read_image(data, qwords);
+'''
+
+[[files.edits]]
+before = '''
+    const std::size_t bytes = static_cast<std::size_t>(qwords) * 16;
+    {
+        std::lock_guard lock(g_cache_mutex);
+        const auto it = std::find_if(g_download_cache.begin(), g_download_cache.end(), [&](const CachedDownload &c) { return c.key == key; });
+        if (it != g_download_cache.end() && it->data.size() == bytes) {
+            std::memcpy(data, it->data.data(), bytes);
+            it->used = ++g_cache_clock;
+            queue::post(queue::kDownloadAsync, qwords, 0, &key, sizeof key);
+            return;
+        }
+'''
+after = '''
+    const std::size_t bytes = static_cast<std::size_t>(qwords) * 16;
+    {
+        std::unique_lock lock(g_cache_mutex);
+        const auto it = std::find_if(g_download_cache.begin(), g_download_cache.end(), [&](const CachedDownload &c) { return c.key == key; });
+        if (it != g_download_cache.end() && it->data.size() == bytes) {
+            std::memcpy(data, it->data.data(), bytes);
+            it->used = ++g_cache_clock;
+            // Posting can block while the consumer needs this cache lock.
+            lock.unlock();
+            queue::post(queue::kDownloadAsync, qwords, 0, &key, sizeof key);
+            require_renderer();
+            return;
+        }
+'''
+
+[[files.edits]]
+before = '''
+    queue::post(queue::kDownload, qwords, 0, &target, sizeof target);
+    while (g_downloads.load() == seen) queue::wait(g_downloads, seen);
+    remember(key, data, bytes);
+}
+'''
+after = '''
+    queue::post(queue::kDownload, qwords, 0, &target, sizeof target);
+    while (g_downloads.load() == seen) queue::wait(g_downloads, seen);
+    require_renderer();
+    remember(key, data, bytes);
+}
+'''
+
+[[files.edits]]
+before = '''
+std::atomic<std::uint32_t> g_presented{0};
+std::atomic<std::uint32_t> g_stats_done{0};
+std::uint32_t g_posted_presents = 0;
+
+void flush_and_wait() {
+'''
+after = '''
+std::atomic<std::uint32_t> g_presented{0};
+std::atomic<std::uint32_t> g_stats_done{0};
+std::atomic<std::uint32_t> g_state_done{0};
+std::uint32_t g_posted_presents = 0;
+
+bool render_failed() noexcept { return g_render_failed.load(std::memory_order_acquire); }
+
+void fail_rendering(const RenderError &error) noexcept {
+    if (!g_render_failed.exchange(true, std::memory_order_acq_rel))
+        std::fprintf(stderr, "[gs] renderer failed: %s\n", error.what());
+}
+
+void flush_and_wait() {
+'''
+
+[[files.edits]]
+before = '''
+
+void post_present() {
+    const DisplayRegs regs = display_regs();
+    queue::post(queue::kPresent, 0, 0, &regs, sizeof regs);
+    ++g_posted_presents;
+    for (std::uint32_t done = g_presented.load(); g_posted_presents - done > 2; done = g_presented.load()) queue::wait(g_presented, done);
+}
+
+'''
+after = '''
+
+void post_present() {
+    require_renderer();
+    const DisplayRegs regs = display_regs();
+    queue::post(queue::kPresent, 0, 0, &regs, sizeof regs);
+    ++g_posted_presents;
+    for (std::uint32_t done = g_presented.load(); g_posted_presents - done > 2; done = g_presented.load()) queue::wait(g_presented, done);
+    require_renderer();
+}
+
+namespace {
+
+bool render_command(const queue::Header &h, const std::uint8_t *payload,
+                    const std::function<void(const DisplayRegs &)> &on_present) {
+    switch (h.type) {
+    case queue::kGif: gif::render(static_cast<int>(h.arg0), payload, h.arg1); break;
+    case queue::kGifReset: gif::render_reset(); break;
+    case queue::kReset: render_reset(); break;
+    case queue::kSoftReset: soft_reset(); break;
+    case queue::kVblank:
+#ifdef PS2_GPU
+        if (gpu_on()) gpu::flush();
+#endif
+        break;
+    case queue::kPresent: {
+        DisplayRegs regs;
+        std::memcpy(&regs, payload, sizeof regs);
+        on_present(regs);
+        return true;
+    }
+    case queue::kState: serve_state(payload); break;
+    case queue::kStats:
+        stats();
+        break;
+    case queue::kDownload: {
+        std::uintptr_t target;
+        std::memcpy(&target, payload, sizeof target);
+        exact_download();
+        render_read_image(reinterpret_cast<std::uint8_t *>(target), h.arg0);
+        break;
+    }
+    case queue::kDownloadAsync: {
+        DownloadKey key;
+        std::memcpy(&key, payload, sizeof key);
+        std::vector<std::uint8_t> fresh(static_cast<std::size_t>(h.arg0) * 16);
+        render_read_image(fresh.data(), h.arg0);
+        if (key.buf == g_state.bitbltbuf && key.pos == g_state.trxpos && key.reg == g_state.trxreg) remember(key, fresh.data(), fresh.size());
+        else forget(key);
+        break;
+    }
+    default: break;
+    }
+    return false;
+}
+
+std::atomic<std::uint32_t> *render_completion(std::uint32_t type) {
+    switch (type) {
+    case queue::kPresent: return &g_presented;
+    case queue::kState: return &g_state_done;
+    case queue::kStats: return &g_stats_done;
+    case queue::kDownload: return &g_downloads;
+    default: return nullptr;
+    }
+}
+
+}
+
+'''
+
+[[files.edits]]
+before = '''
+        if (!(n & 7u) && std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count() > budget_ms) return Rendered::busy;
+        bool presented = false;
+        switch (h.type) {
+        case queue::kGif: gif::render(static_cast<int>(h.arg0), payload, h.arg1); break;
+        case queue::kGifReset: gif::render_reset(); break;
+        case queue::kReset: render_reset(); break;
+        case queue::kSoftReset: soft_reset(); break;
+        case queue::kVblank:
+#ifdef PS2_GPU
+            if (gpu_on()) gpu::flush();
+#endif
+            break;
+        case queue::kPresent: {
+            DisplayRegs regs;
+            std::memcpy(&regs, payload, sizeof regs);
+            on_present(regs);
+            presented = true;
+            break;
+        }
+        case queue::kState: serve_state(payload); break;
+        case queue::kStats:
+            stats();
+            g_stats_done.fetch_add(1, std::memory_order_release);
+            queue::notify(g_stats_done);
+            break;
+        case queue::kDownload: {
+            std::uintptr_t target;
+            std::memcpy(&target, payload, sizeof target);
+            exact_download();
+            render_read_image(reinterpret_cast<std::uint8_t *>(target), h.arg0);
+            g_downloads.fetch_add(1);
+            queue::notify(g_downloads);
+            break;
+        }
+        case queue::kDownloadAsync: {
+            DownloadKey key;
+            std::memcpy(&key, payload, sizeof key);
+            std::vector<std::uint8_t> fresh(static_cast<std::size_t>(h.arg0) * 16);
+            render_read_image(fresh.data(), h.arg0);
+            if (key.buf == g_state.bitbltbuf && key.pos == g_state.trxpos && key.reg == g_state.trxreg) remember(key, fresh.data(), fresh.size());
+            else forget(key);
+            break;
+        }
+        default: break;
+        }
+        queue::render().pop(h);
+        if (presented) {
+            g_presented.fetch_add(1);
+            queue::notify(g_presented);
+            return Rendered::presented;
+        }
+    }
+    return Rendered::idle;
+'''
+after = '''
+        if (!(n & 7u) && std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count() > budget_ms) return Rendered::busy;
+        bool presented = false;
+        if (!render_failed()) {
+            try {
+                presented = render_command(h, payload, on_present);
+            } catch (const RenderError &error) {
+                fail_rendering(error);
+            }
+        }
+        // Failed commands still retire in order. Acknowledging before the
+        // consumer drops the payload could release a caller-owned pointer.
+        queue::render().pop(h);
+        if (auto *done = render_completion(h.type)) {
+            done->fetch_add(1, std::memory_order_release);
+            queue::notify(*done);
+        }
+        if (presented) return Rendered::presented;
+    }
+    return Rendered::idle;
+'''
+
+[[files.edits]]
+before = '''
+        return;
+    }
+    if (const char *spec = std::getenv("PS2_DUMP_VRAM")) dump_region(spec);
+#ifdef PS2_GPU
+'''
+after = '''
+        return;
+    }
+    if (render_failed()) return;
+    if (const char *spec = std::getenv("PS2_DUMP_VRAM")) dump_region(spec);
+#ifdef PS2_GPU
+'''
+
+[[files.edits]]
+before = '''
+namespace {
+
+std::atomic<std::uint32_t> g_state_done{0};
+std::string g_state_error;
+
+'''
+after = '''
+namespace {
+
+std::string g_state_error;
+
+'''
+
+[[files.edits]]
+before = '''
+    try {
+        render_state(*reinterpret_cast<ps2::state::Stream *>(target));
+    } catch (const std::exception &e) {
+        g_state_error = e.what();
+    }
+    g_state_done.fetch_add(1);
+    queue::notify(g_state_done);
+}
+
+void state(ps2::state::Stream &s) {
+    s.tag("gs");
+    if (!queue::active()) {
+        render_state(s);
+        return;
+    }
+'''
+after = '''
+    try {
+        render_state(*reinterpret_cast<ps2::state::Stream *>(target));
+    } catch (const RenderError &) {
+        throw;
+    } catch (const std::exception &e) {
+        g_state_error = e.what();
+    }
+}
+
+void state(ps2::state::Stream &s) {
+    require_renderer();
+    s.tag("gs");
+    if (!queue::active()) {
+        try {
+            render_state(s);
+        } catch (const RenderError &error) {
+            fail_rendering(error);
+            throw;
+        }
+        return;
+    }
+'''
+
+[[files.edits]]
+before = '''
+    queue::post(queue::kState, 0, 0, &target, sizeof target);
+    while (g_state_done.load() == seen) queue::wait(g_state_done, seen);
+    if (!g_state_error.empty()) throw std::runtime_error(g_state_error);
+'''
+after = '''
+    queue::post(queue::kState, 0, 0, &target, sizeof target);
+    while (g_state_done.load() == seen) queue::wait(g_state_done, seen);
+    require_renderer();
+    if (!g_state_error.empty()) throw std::runtime_error(g_state_error);
+'''

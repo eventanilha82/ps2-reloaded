@@ -18,7 +18,7 @@ def interrupted(signum, _frame):
     raise SystemExit(128 + signum)
 
 
-def bounded(command, *, cwd, env, log, timeout, grace=3):
+def bounded(command, *, cwd, env, log, timeout, grace=3, expected=0):
     with log.open("wb") as output:
         child = None
         try:
@@ -44,7 +44,7 @@ def bounded(command, *, cwd, env, log, timeout, grace=3):
                 except ProcessLookupError:
                     pass
                 child.wait()
-    if code:
+    if code != expected:
         raise RuntimeError(f"Exit {code}; log: {log}\n{log.read_text()[-3000:]}")
 
 
@@ -135,6 +135,42 @@ def main():
         if marker not in diagnostic:
             raise RuntimeError(f"Missing CPU {name} result; log: {log}")
         print(diagnostic, end="")
+    capacity_stop = work / "gs-capacity-stop"
+    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags, wgpu_flag,
+               f"-I{stage / 'host'}", f"-I{ROOT / '.tools/native/include/SDL2'}",
+               str(ROOT / "tests/gs_capacity_stop.cpp"), "-o", str(capacity_stop), *libraries]
+    bounded(command, cwd=native, env=environment, log=work / "capacity-stop-compile.log", timeout=60)
+    if sys.platform == "darwin":
+        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(capacity_stop)],
+                cwd=work, env=environment, log=work / "capacity-stop-sign.log", timeout=15)
+    for mode in ("queue", "queue-vu", "state", "stats", "headless", "download", "host", "host-ok"):
+        directory = work / f"capacity-stop-{mode}"
+        log = directory.with_suffix(".log")
+        bounded([str(capacity_stop), mode, str(directory)], cwd=work,
+                env={**environment, "PS2_NO_VU_THREAD": "1"}, log=log, timeout=15, expected=1 if mode == "host" else 0)
+        diagnostic = log.read_text()
+        if mode.startswith("queue"):
+            marker = f"[gs-stop] queued checks passed: mtvu={int(mode == 'queue-vu')}"
+            if "[gs-stop] EE preempt observed renderer failure before halt" not in diagnostic:
+                raise RuntimeError(f"Missing AOT budget boundary proof; log: {log}")
+        elif mode in ("host", "host-ok"):
+            marker = "[audio-output] written=576 consumed=576"
+            card = bytearray(b"\xA5" * (528 * 0x4000))
+            card[7 * 528:7 * 528 + 128] = b"\x3C" * 128
+            stop = "GS renderer failed" if mode == "host" else "frame limit reached"
+            if ((directory / "synthetic.ps2").read_bytes() != card or
+                    diagnostic.count("[gs-stop] card committed") != 1 or
+                    "underruns=0 concealed_frames=0 refill_callbacks=0" not in diagnostic or
+                    "queued_frames=0" not in diagnostic or f": {stop}\n" not in diagnostic):
+                raise RuntimeError(f"Missing host card/audio shutdown proof; log: {log}")
+        else:
+            marker = f"[gs-stop] runtime {mode} passed"
+        reason = ("synthetic renderer failure during pending FIFO read" if mode == "download"
+                  else "GS raster bins exceed storage buffer limit")
+        if (marker not in diagnostic or
+                diagnostic.count(f"[gs] renderer failed: {reason}") != int(mode != "host-ok")):
+            raise RuntimeError(f"Missing renderer shutdown result; log: {log}")
+        print(f"[gs-stop] {mode} passed")
     if args.gpu:
         provenance_test = work / "gs-provenance"
         target_sampling_test = work / "gs-target-sampling"

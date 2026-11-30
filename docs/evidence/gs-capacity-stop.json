@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "C166",
+  "date": "2026-11-30",
+  "scope": "Apple M4 ARM64. Ordinary PS2 Web Recomp wgpu renderer. Synthetic capacity fault, queue and SDL dummy-host shutdown.",
+  "baseline": {
+    "source_commit": "2bea151",
+    "stop": "SIGABRT (-6) from an uncaught raster capacity exception in kVblank",
+    "log": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/old-worker.log",
+      "sha256": "30af43373bce5d41b56db2813f3465d1ed7fe3cd426fe09de77e78ef0fd8d515"
+    },
+    "fixture": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/old-worker.cpp",
+      "sha256": "1f89fe4b08a73a62ad1755b63c6ce0ad649a96486fecbf6fe7092d85dc671de8"
+    }
+  },
+  "source_recipes": {
+    "compute-stop": {
+      "file": "patches/ps2-web-recomp-compute-stop.toml",
+      "sha256": "e1254d409c1ce4d13cdbb9b032b8382e5f795bd1dab4748163de4a6335bfebd2"
+    },
+    "compute-system": {
+      "file": "patches/ps2-web-recomp-compute-system.toml",
+      "sha256": "dd03072978996235584b7e19d7ac3e15c2ca3fdd30510487a5d4c92bf75cf469"
+    }
+  },
+  "staged_source_sha256": {
+    "runtime/src/gs/gs.hpp": "42036813ae6b6924a42c5e02a9900b67f3957416f886b14486ad7f0deae0f750",
+    "runtime/src/gs/gpu/gpu.cpp": "9a4d77b39293af248c01d91d6dd8d691dc1123dc083389815fc419bb3b92efa0",
+    "runtime/src/gs/gs.cpp": "547318d41d13e1c35082641cace29d130ddae992ed9fe3bb331611788822bff1",
+    "runtime/src/system.cpp": "d2b77a78fbb103537379c1acbe2a46bfe01c551a6ccc464549adb1adff2d5d8a"
+  },
+  "fixtures": {
+    "file": "tests/gs_capacity_stop.cpp",
+    "sha256": "faaf5eac413a918ee250bc7c0546cd6c9d4f33944c2188f01923e8ee7b62d90f"
+  },
+  "bounded_modes": {
+    "queue": {
+      "file": ".work/gs-smoke/1796020288157974000/capacity-stop-queue.log",
+      "sha256": "336f542fd47cfe8f3270ae3f2d49951c5ca4eb142a39ccf1e4a96bc3e78c5069"
+    },
+    "queue-vu": {
+      "file": ".work/gs-smoke/1796020288157974000/capacity-stop-queue-vu.log",
+      "sha256": "1df01d549255bb39adacf1b159b0709860d0f648c27028c878c5d3be4ea60112"
+    },
+    "state": {
+      "file": ".work/gs-smoke/1796020288157974000/capacity-stop-state.log",
+      "sha256": "c7edeb6cfa080deae89b4491f9a247d83b1464210843263318de01e1caf7f61c"
+    },
+    "stats": {
+      "file": ".work/gs-smoke/1796020288157974000/capacity-stop-stats.log",
+      "sha256": "1c7f97e3928b41520f676a6fc047f06452e9401dde3b29ea216584b78a7de180"
+    },
+    "headless": {
+      "file": ".work/gs-smoke/1796020288157974000/capacity-stop-headless.log",
+      "sha256": "9c3ca9e5a2db4cde5aba46024ad51efa3cd80287ed618f1180c31ad7da65315c"
+    },
+    "download": {
+      "file": ".work/gs-smoke/1796020288157974000/capacity-stop-download.log",
+      "sha256": "51443bdefa9dba3ce99cf9a6c15447bf406542fe46cd25a1defbcda8c51da02b"
+    },
+    "host": {
+      "file": ".work/gs-smoke/1796020288157974000/capacity-stop-host.log",
+      "sha256": "66c0327bac755f3dab0fd87db786abc1a3c0c692f873a83635e777a14ad9a222"
+    },
+    "host-ok": {
+      "file": ".work/gs-smoke/1796020288157974000/capacity-stop-host-ok.log",
+      "sha256": "b36f001c079d3af20bfcbe35b6bfcd5f7428de7a16250f51d097ab85d1a4ab4f"
+    }
+  },
+  "observed_behavior": {
+    "queue_ack_count_per_run": 4,
+    "queue_with_and_without_mtvu": true,
+    "blocked_producer_released": true,
+    "canceled_fifo_and_snapshot_outputs_preserved": true,
+    "canceled_presentations_reported": 0,
+    "state_callback_on_refusal": 1,
+    "headless_fault_observed_at_frame": 1,
+    "stats_fault_overrides_frame_limit": true,
+    "dummy_host_exit_failure_and_healthy_control": [
+      1,
+      0
+    ],
+    "dummy_host_pcm_frames_queued_and_consumed_per_case": [
+      576,
+      576
+    ],
+    "dummy_host_card_commits_per_case": 1,
+    "dummy_host_card_whole_file_sha256": "39f6ff955f4d9566b2e7e2429bfbb0fc572817721705e18a536111c609c4b65f",
+    "ee_preempt_requests_unwind_before_halt": true
+  },
+  "ordinary_relink_preserved_source_sha256_and_mtime": 4,
+  "integrated_native_smoke_transcript": {
+    "file": ".work/smoke d'A\u00e7\u00e3o 1796020273440439000/gs-smoke.log",
+    "sha256": "61f2b37307f528d22a8afa8afb48fd66aacf3409a231d1d76300c6dcd6b21905"
+  },
+  "native_smoke_report": {
+    "file": ".work/smoke d'A\u00e7\u00e3o 1796020273440439000/result.json",
+    "sha256": "b193109e34864d6c64102b8827c1a56567e6b57ca99bcaa6f4a87727b9579228"
+  },
+  "metal_graphics_regression": {
+    "scope": "Same staged runtime, successful GPU work through Metal and ordered synthetic readback.",
+    "full_smoke_transcript": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/metal.log",
+      "sha256": "c336cd23fcda3f55087e771f907adb165ab2526380001896af61b218f842425d"
+    },
+    "ordered_pixels": 114444,
+    "scales": [
+      {
+        "scale": 1,
+        "compared": 561,
+        "log": {
+          "file": ".work/gs-smoke/1796019313693267000/raster-bins-gpu-1.log",
+          "sha256": "9c05bafdb9a66367d757839a0cc4ab1592e5d6b1f140ab3c042dd91ed282da76"
+        }
+      },
+      {
+        "scale": 2,
+        "compared": 2244,
+        "log": {
+          "file": ".work/gs-smoke/1796019313693267000/raster-bins-gpu-2.log",
+          "sha256": "1eec3d94a78dd162ee3f5a3a65121c4beb0805bedd80f8a4144bb1f697e413e3"
+        }
+      },
+      {
+        "scale": 3,
+        "compared": 5049,
+        "log": {
+          "file": ".work/gs-smoke/1796019313693267000/raster-bins-gpu-3.log",
+          "sha256": "fefacdd7d1a74d1d2f075d477c2cf48ae40dcb0afc988c1a6b070a296415991a"
+        }
+      },
+      {
+        "scale": 4,
+        "compared": 8976,
+        "log": {
+          "file": ".work/gs-smoke/1796019313693267000/raster-bins-gpu-4.log",
+          "sha256": "a398606cb17d9f7b2e676421662befeb0b836321e19053ab308937242f7ada94"
+        }
+      },
+      {
+        "scale": 5,
+        "compared": 14025,
+        "log": {
+          "file": ".work/gs-smoke/1796019313693267000/raster-bins-gpu-5.log",
+          "sha256": "ea4ad646895054c537cd971f5c43cfa194d3b2774631481ff33197a1a11ef6ad"
+        }
+      },
+      {
+        "scale": 6,
+        "compared": 20196,
+        "log": {
+          "file": ".work/gs-smoke/1796019313693267000/raster-bins-gpu-6.log",
+          "sha256": "89b1959801d1950fe2f8c4fddc2d823c430362a4f44972eaa1ad438ad2d31a81"
+        }
+      },
+      {
+        "scale": 7,
+        "compared": 27489,
+        "log": {
+          "file": ".work/gs-smoke/1796019313693267000/raster-bins-gpu-7.log",
+          "sha256": "8b7ceb79f8286731fa4b66a36704c51381b086c604829ced5644a2f24b7d444b"
+        }
+      },
+      {
+        "scale": 8,
+        "compared": 35904,
+        "log": {
+          "file": ".work/gs-smoke/1796019313693267000/raster-bins-gpu-8.log",
+          "sha256": "5d8f91ed22c744387432e97a343d2a14839320c8b231cb8768e67f2ae74740dc"
+        }
+      }
+    ]
+  },
+  "remaining_acceptance": "Interactive display transitions, physical audio/input, retail gameplay and sustained FPS have their own gates.",
+  "full_native_check": {
+    "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/check-native-serial.log",
+    "sha256": "eb76f81ba0e2528b327c38f99f9b68e37bbcaf9c3769f4f925cbbe1607f77c25"
+  },
+  "legacy_native_import": {
+    "scope": "Existing ordinary AOT imported into native GS/Metal at 1x/2x/4x.",
+    "ordinary_save_card_remained_absent": true,
+    "report": {
+      "file": ".work/gs-native-smoke/1796020046145207000/resume/result.json",
+      "sha256": "193e77d780b0cb523ea0ca9908811abc2a69e28603c70fe58c617fc6980262f8"
+    },
+    "staged_system": {
+      "file": ".work/gs-native-smoke/1796020046145207000/Project d'A\u00e7\u00e3o/.work/gs-wgpu/runners/gsprobe/893b31163e69f87316c0a11c5b09c9943761a079435a5fa4e1ee09f345fb0dc7/stage/runtime/src/system.cpp",
+      "sha256": "944fd94fa5b586ecb9c80d477acece6c55d97965bdf02044086ad3fa2b2a64c7"
+    }
+  }
+}
