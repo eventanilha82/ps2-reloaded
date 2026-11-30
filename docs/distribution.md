@@ -277,13 +277,13 @@ confere os 4.008 arquivos por hash no ZIP retido. Uma extração nova passa
 pelo bootstrap, build, boots a 1×/2× e retomadas integrais em 1×.
 [Prova do pacote e escopo](evidence/macos-metal-pinned-inputs.json).
 
-O ZIP ARM64 de `d9cc484` passou em extração nova no Mac preparado.
-A CLI usa os insumos fixados do C189 para gerar um runner a partir da ISO
-sintética e executá-lo em Metal 1×/2×. O teste confere as retomadas integrais
-em 1× e observa o runner e seu grupo encerrarem após o timeout. A CLI tem assinatura ad hoc e
-o mesmo SHA-256 da versão validada no C193 com 144 leituras EFU por escala.
-[Recibo do ZIP](evidence/macos-d9cc484-candidate.json) ·
-[Regressão EFU](evidence/macos-c193-consumer.json).
+O ZIP ARM64 de `da975cd` passou em extração nova no Mac preparado.
+A CLI usa os 4.008 insumos fixados para construir o runner de uma ISO
+sintética. Passam as retomadas integrais em 1× e o encerramento no
+timeout. Na mesma extração, uma segunda ISO sintética confirma as
+176 leituras de EFU em Metal 1× e 2×. A CLI usa assinatura ad hoc.
+[Recibo do ZIP](evidence/macos-da975cd-candidate.json) ·
+[Candidato anterior](evidence/macos-d9cc484-candidate.json).
 
 Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:

@@ -641,6 +641,8 @@ esticar a saída não atende ao critério.
   [Produção com insumos do pacote](evidence/macos-metal-pinned-inputs.json).
   O ZIP `5803cab` repete a prova e valida as 144 leituras da EFU pela
   CLI extraída em Metal 1×/2×. [Candidato C193](evidence/macos-c193-consumer.json).
+  O ZIP `da975cd` repete a extração e qualifica as 176 leituras do C206
+  nas mesmas escalas. [Candidato C207](evidence/macos-da975cd-candidate.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede
