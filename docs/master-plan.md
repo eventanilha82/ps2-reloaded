@@ -284,6 +284,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   estrita e compatibilidade dos checkpoints conferidos. Targets nativos
   de 16 bits/profundidade e demais aliases mantêm aceite próprio.
   [Escopo](evidence/gs-layout-fields.json).
+- [x] Targets CT16/CT16S com nearest em 1×–4×: 16 cenários de IMAGE
+  parcial/completa, crescimento de 64 para 128 linhas e cópia para CT32.
+  CPU, pixels físicos, encoding de alfa e FIFOs verificados.
+  [Escopo](evidence/gs-ct16-growth.json).
 - [x] Retomadas C66 em processos novos, nos dois GoWs em 2×: 61/61 imagens
   pós-load, estado final inteiro, ciclos e PCM iguais à continuação.
   Fronteira PCM observada e controle de input conferidos; não é um novo

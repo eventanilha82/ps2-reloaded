@@ -403,6 +403,14 @@ Entradas CT24 de 96/144 bytes e H8 de 32/48 bytes entregam exatamente 32/48
 pixels, sem pixel adicional por padding de IMAGE.
 [Cobertura e controles](evidence/gs-layout-fields.json).
 
+O crescimento de targets coloridos CT16 e CT16S tem um teste próprio com
+nearest em 1×–4×. Entregas de 32 ou 48 pixels cruzam a fronteira de duas
+páginas. O teste também desenha uma faixa de quatro pixels e confere a
+preservação fora das duas regiões escritas, inclusive na cauda ainda
+pendente da transferência. A cópia para CT32 conserva RGB e codifica
+alfa lógico 128 como 255 no target físico. O FIFO do consumidor volta a
+entregar 128 no formato lido pelo PS2. [Cobertura e controle de um bit](evidence/gs-ct16-growth.json).
+
 Os replays de boot dos GoWs em 2× preservam imagens amostradas, PCM, ciclos
 e GS4 contra C65. Uma rodada no próprio C66 carrega o estado do frame 3000,
 salva no 3060 e retoma em processo novo: os 61 frames pós-load, o estado

@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "base_main": "3819a7efaab5b37501f04130502e0ed1843320c8",
+  "scope": "Mac M4 ARM64, actual pinned PCSX2 GS/Metal, synthetic RGB5A1 target growth through AotSession without guest, window or audio.",
+  "fixture": {
+    "file": "native/gs_wgpu/tests/partial_growth.inc",
+    "sha256": "38ce35aa2301a6c227a5c8fc3c46ecf166d68831878925da9e4d698a6ad37fe6"
+  },
+  "matrix": {
+    "target_and_upload_layouts": [
+      "PSMCT16",
+      "PSMCT16S"
+    ],
+    "scales": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "filter": "ForceNearest",
+    "GS_GIF_path": 3,
+    "GS_buffer_width_field": 2,
+    "declared_rectangle": {
+      "x": 20,
+      "y": 60,
+      "width": 6,
+      "height": 8
+    },
+    "delivered_pixels": [
+      32,
+      48
+    ],
+    "delivered_bytes": [
+      64,
+      96
+    ],
+    "target_growth_rows": [
+      64,
+      128
+    ],
+    "target_width": 64,
+    "scenarios": 16,
+    "GPU_seed": "Two literal physical RGBA planes with independently authored RGB5A1 values, installed with original texture Update after prior draws and verified by capture.",
+    "CPU_view": "A 128 × 160 logical packed field through original ReadPixel16 and ReadPixel16S, with the exterior included.",
+    "CT32_consumer": "Original textured sprite and TEXA 0/128. Expected raw A8 is 0/255 and consumer FIFO returns logical 0/128."
+  },
+  "focused": {
+    "assertions": 976,
+    "value_checks": 20906352,
+    "mismatches": 0,
+    "host_errors": 0,
+    "scenarios": 96,
+    "preserved_CT32_scenarios": 80,
+    "explicit_stop": "EXPLICIT_STOP: partial-growth fixture completed; no guest/window/audio"
+  },
+  "strict_flush": {
+    "assertions": 18525,
+    "value_checks": 2207283598,
+    "mismatches": 0,
+    "host_errors": 0,
+    "explicit_stop": "EXPLICIT_STOP: GS AOT session fixture completed; no guest CPU started"
+  },
+  "negative_control": {
+    "assertions": 976,
+    "value_checks": 20906352,
+    "mismatches": 288,
+    "host_errors": 0,
+    "exit": 1,
+    "input_change": "XOR bit 0 of delivered word index 25 (x=21, y=64), with scalar expectations untouched.",
+    "mismatches_by_scale": {
+      "1": 20,
+      "2": 44,
+      "3": 84,
+      "4": 140
+    },
+    "mismatches_by_assertion": {
+      "partial_growth_16_received_CPU_pixels_and_exterior": 16,
+      "partial_growth_16_physical_source": 120,
+      "partial_growth_16_texture_consumer": 120,
+      "partial_growth_16_FIFO_and_center_phase": 16,
+      "partial_growth_16_CT32_consumer_FIFO": 16
+    }
+  },
+  "reproduction": {
+    "build": "REA_NO_FETCH=1 CARGO_NET_OFFLINE=true scripts/cargo.sh run --locked -p ps2-reloaded --example build_gs_native -- . PINNED_PCSX2_ARCHIVE",
+    "focus": "CHECKS RESOURCES --partial-growth-only",
+    "strict": "CHECKS RESOURCES --strict-flush-invariance",
+    "runner_and_resources": "Use checks and resources from builder stdout. From a private working directory with tmp/ present, run on a Mac with Metal access.",
+    "original_archive": {
+      "file": ".work/m7-package/1795996239395043000/ps2-reloaded-macos-arm64/share/gs-source/pcsx2-source.tar.gz",
+      "sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+    }
+  },
+  "local_evidence": {
+    "build": {
+      "file": ".work/m6-gs16-growth/C154/official/build.log",
+      "sha256": "88abf9a0d8ec02b9920830b02b291da52d7dc2bd8f9ca695dbe20d3fb236c50a"
+    },
+    "origin": {
+      "file": ".work/m6-gs16-growth/C154/official/origin.json",
+      "sha256": "9eb06719b1a24f8377aa95c66ea0e65e6b3e8e9281884e2ee07105ffffd0872e"
+    },
+    "official_binary": {
+      "file": ".work/m6-gs16-growth/C154/official/ps2_reloaded_gs_native_checks",
+      "sha256": "e699121b5473195d10e244ecee963a967930eae3bf864e34b0c3ca8f40bbad2b"
+    },
+    "focused_log": {
+      "file": ".work/m6-gs16-growth/C154/official/focused.log",
+      "sha256": "7c6954b7c818a0091781a0c5b3b4007ee5de09e0dbb5b355b28b2b88c4d1a670"
+    },
+    "focused_receipt": {
+      "file": ".work/m6-gs16-growth/C154/official/focused.json",
+      "sha256": "978e817017c5d2f50556653362fa1f3f44bf612291cb683aa97aded58d5fd310"
+    },
+    "strict_log": {
+      "file": ".work/m6-gs16-growth/C154/official/strict.log",
+      "sha256": "85d98fc7229778be0ce6f65fc04fc8f3777f07e009b057f8c8d78cf11703d862"
+    },
+    "strict_receipt": {
+      "file": ".work/m6-gs16-growth/C154/official/strict.json",
+      "sha256": "e6edf74b27d6f6d50b1ec4c51231bf4bec73411b4035b17e797b97cc45e600f5"
+    },
+    "negative_log": {
+      "file": ".work/m6-gs16-growth/C154/negative/negative.log",
+      "sha256": "35c4feced27a65f777a4275458a65a9a5bf1f0dee696b95bdac9bf9420bed4f1"
+    },
+    "negative_receipt": {
+      "file": ".work/m6-gs16-growth/C154/negative/negative.json",
+      "sha256": "ac75bc260d7a47f94a1e647b4ccb5e950896011e1782cdd9b4709853aa6b174d"
+    },
+    "negative_source": {
+      "file": ".work/m6-gs16-growth/C154/negative/partial_growth.inc",
+      "sha256": "2932d4b7bbae4737f3f9205da7543df33421c8deb309bcda94511999e72cce51"
+    },
+    "negative_builder": {
+      "file": ".work/m6-gs16-growth/C154/negative/build.py",
+      "sha256": "2f555ce6e9f1cc93e71a5a1c299e284138361de359bc4a0b7fa5ca8721058357"
+    },
+    "supervisor": {
+      "file": ".work/m6-gs16-growth/C154/verify.py",
+      "sha256": "5d6c6691af8ab5dde51c6baa09a559091c4da92dc63d80f21f036e00884e3ec9"
+    }
+  },
+  "open": [
+    "Bilinear CT16/CT16S, color/depth aliases and scene coverage outside this matrix.",
+    "Interactive fidelity and timing for both games remain part of M6."
+  ]
+}

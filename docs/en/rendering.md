@@ -394,6 +394,14 @@ CT24 inputs of 96/144 bytes and H8 inputs of 32/48 bytes deliver exactly
 32/48 pixels, with no additional pixel from IMAGE padding.
 [Coverage and controls](../evidence/gs-layout-fields.json).
 
+CT16 and CT16S color-target growth has a dedicated nearest test at 1×–4×.
+Transfers of 32 or 48 pixels cross a page boundary. The test also draws a
+four-pixel strip and checks preservation outside both written regions,
+including the pending tail of the transfer. A copy into CT32 preserves RGB
+and encodes logical alpha 128 as
+255 in the physical target. The consumer FIFO returns 128 in the PS2 readback format.
+[Coverage and one-bit control](../evidence/gs-ct16-growth.json).
+
 Both 2× boot replays preserve sampled images, PCM, cycles and GS4 against
 C65. A separate current-C66 round loads frame 3000, saves at 3060 and resumes
 in a new process: all 61 post-load frames, entire final state, cycles and PCM

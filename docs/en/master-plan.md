@@ -283,6 +283,10 @@ and full campaigns explicit.
   checkpoint compatibility checked. Native 16-bit/depth targets and other
   aliases retain separate acceptance.
   [Scope](../evidence/gs-layout-fields.json).
+- [x] Nearest on CT16/CT16S targets at 1×–4×: 16 partial/full IMAGE
+  scenarios, growth from 64 to 128 rows and a copy into CT32.
+  CPU memory, physical pixels, alpha encoding and FIFOs verified.
+  [Scope](../evidence/gs-ct16-growth.json).
 - [x] Current-C66 restores in fresh processes for both GoWs at 2×: all 61
   post-load images, entire final state, cycles and PCM equal continuous
   execution. Observed PCM boundary and changed-input control checked;

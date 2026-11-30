@@ -399,10 +399,12 @@ O argumento interno `--upload-spans-only` verifica a entrega parcial de
 pixels: ledger lógico de 13 formatos e imagem RGBA física CT32 em 1×–4×.
 O argumento interno `--dirty-union-only` verifica a coalescência exata
 de registros sujos contra um oracle escalar, sem CPU guest ou janela.
-O argumento `--partial-growth-only` verifica 80 cenários de uploads
-CT32/CT24/H8/H4 sobre targets CT32, com conteúdo GPU conhecido e crescimento
-em 1×–4×: CPU, fonte física, consumidor e FIFO. Emite contadores sem gravar uma matriz de capturas. As expectativas
-nearest por bit e filtradas pelo shader original são explícitas.
+O argumento `--partial-growth-only` verifica 96 cenários de crescimento
+em 1×–4×. Há 80 uploads CT32/CT24/H8/H4 sobre CT32 e 16 uploads CT16/CT16S
+sobre targets do próprio formato. O teste confere a VRAM da CPU, as
+amostras físicas, o sprite consumidor e o FIFO. Em CT16/CT16S, também
+confere o retorno do consumidor CT32 e a conversão de alfa pela GPU.
+[Cobertura CT32](evidence/gs-layout-fields.json) · [Cobertura CT16/CT16S](evidence/gs-ct16-growth.json).
 A suíte nativa acrescenta 768 recortes de readback direto em oito layouts
 CT/Z em 1×–4×: entrada GPU conferida, conversão literal e VRAM inteira.
 Não grava capturas no uso normal. [Escopo](evidence/gs-native-readback.json).

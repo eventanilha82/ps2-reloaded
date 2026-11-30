@@ -397,11 +397,12 @@ The internal `--upload-spans-only` argument checks partial pixel delivery:
 a 13-format logical ledger and physical CT32 RGBA images at 1×–4×.
 The internal `--dirty-union-only` argument checks exact dirty-record unions
 against a scalar oracle, without guest CPU or a window.
-`--partial-growth-only` checks 80 CT32/CT24/H8/H4 upload scenarios into CT32
-targets, known GPU content and growth at 1×–4×: CPU memory, physical source,
-consumer and FIFO. It emits
-counters without retaining a capture matrix. Literal nearest and original
-filtered-shader expectations are explicit.
+`--partial-growth-only` checks 96 growth scenarios at 1×–4×. It includes
+80 CT32/CT24/H8/H4 uploads into CT32 and 16 CT16/CT16S uploads into targets
+of the same format. It checks CPU VRAM, physical samples, the sprite
+consumer and FIFO. For CT16/CT16S, it also checks CT32 consumer readback
+and GPU alpha conversion.
+[CT32 coverage](../evidence/gs-layout-fields.json) · [CT16/CT16S coverage](../evidence/gs-ct16-growth.json).
 The native suite adds 768 direct-read rectangles across eight CT/Z layouts
 at 1×–4×: verified GPU input, literal conversion and whole VRAM. Normal
 execution writes no captures. [Scope](../evidence/gs-native-readback.json).
