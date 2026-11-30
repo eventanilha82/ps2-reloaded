@@ -257,9 +257,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Círculo e entra no interior do Colosso.
   [Entrada no interior](evidence/gow2-pcsx2-colossus-interior.json).
   Um ajuste no analógico durante o segundo salto permite pousar e retomar
-  o combate. Na plataforma seguinte, X tira Kratos da borda. A travessia
-  completa e a saída seguem abertas.
+  o combate. Na plataforma seguinte, X tira Kratos da borda.
   [Controles de salto e borda](evidence/gow2-pcsx2-colossus-platforms.json).
+  O salto duplo durante a aproximação supera a viga azul e o estado final
+  retoma a caminhada do outro lado. O primeiro mecanismo, a travessia
+  completa e a saída seguem abertos.
+  [Viga azul](evidence/gow2-pcsx2-colossus-blue-beam.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "id": "C175",
+  "date": "2026-11-30",
+  "scope": "Restored GoW II SCUS_974.81 on the original PCSX2 2.8.2, software GS at 1x, headless.",
+  "previous_platform_evidence": {
+    "file": "docs/evidence/gow2-pcsx2-colossus-platforms.json",
+    "sha256": "0eb9556cb4f9c36edc62715ecf424ad4666eed71d27fb5f1fec03d1f65278c6e"
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C174/resume.py",
+      "sha256": "f4b1600df3b19bb892cf0dde97800b4057a97a44070d1a610cf25ae00e7f395b"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C174/replay-native-pad.py",
+      "sha256": "39b264736e6d7e3a508b28d49f942fd9bf294505e222d4e77601528d55260e5f"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C174/beam-evidence.py",
+      "sha256": "cbbb02ad2c101dc62202b1b9e8997bda8f04bc26887f58c73a08fc9a75435fec"
+    }
+  ],
+  "continuation_recipe": {
+    "file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-native38-mesh-ledge-replay/command.json",
+    "sha256": "b666c268faa4956a806b8433b0dad11c147f86164ba2510ed4e7af1696f62011"
+  },
+  "runs": [
+    {
+      "case": "c174-blue-low",
+      "start_frame": 28932,
+      "stop": [
+        29112,
+        143234184231,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-ledge-x/profile/reference-end.p2s",
+        "sha256": "5704e6e0b0b84e4a8d8bd14a345d7a54cd8a91be99631fbdc597a22a6a4d8940"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-blue-low/profile/reference-end.p2s",
+        "sha256": "a752fc6a9e156fd9ce6d9e95a51ad58b6e7ee0c06c8cc9d827da20eeeed15fa5"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-blue-low/result.json",
+        "sha256": "bf5c6d710e022b275c38ca3d48ca5f29cdfca52dd07debff22cd7d0fab4d0639"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-blue-low/Pad.p2m2",
+        "sha256": "fb66224964bf215f1827d43d75c4091f75ba788b10383295f0d44323fe18089f"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-blue-low/inputs.json",
+        "sha256": "2ba2f6566ff3faa97378ed05701f6a7c77721a0d949415e8d521fe034e80a1ad"
+      },
+      "capture_count": 14,
+      "observations": [
+        {
+          "frame_tag": 29100,
+          "description": "Kratos stands on the wooden platform before the blue beam.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-blue-low/frames/God of War II_frame29100.png",
+            "sha256": "4c7606ab6edb1d0e092ed535d1edbe2fd432f24488b7507d0bed616f102cd392"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c174-near-y0",
+      "start_frame": 29112,
+      "stop": [
+        29364,
+        144474054471,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-blue-low/profile/reference-end.p2s",
+        "sha256": "a752fc6a9e156fd9ce6d9e95a51ad58b6e7ee0c06c8cc9d827da20eeeed15fa5"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y0/profile/reference-end.p2s",
+        "sha256": "b094548496c29b08073cfc127a9fa7d3db9990bbef9604c73ad4d79dd310661b"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y0/result.json",
+        "sha256": "d8e53b7cfe7784730bfbf4a056dc82a1ef7e6e812490120140767c4a0169e55e"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y0/Pad.p2m2",
+        "sha256": "56d8e2f6c75bf9ec85261d3cf336e7503bcc90d06b116f54825983fb363ca96c"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y0/inputs.json",
+        "sha256": "a1c1cabce6a6eb1cb950d0804549c4b3ad3f98e0c32eb0b911e05c8abb82c83e"
+      },
+      "capture_count": 20,
+      "observations": [
+        {
+          "frame_tag": 29208,
+          "description": "Kratos is airborne above the blue beam.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y0/frames/God of War II_frame29208.png",
+            "sha256": "ab9b7a9bcd5d075c55a8fa0ad90b36a5b387ec41cd866539f2c88d1e973f5e8d"
+          }
+        },
+        {
+          "frame_tag": 29244,
+          "description": "Kratos is among the planks beyond the beam in the foreground.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y0/frames/God of War II_frame29244.png",
+            "sha256": "8319f2aef80f5fd34405c2c3e46d69b74cc4b1469c95cfaa5b51ba182f94cb88"
+          }
+        },
+        {
+          "frame_tag": 29352,
+          "description": "Kratos stays on the far walkway and its torches.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y0/frames/God of War II_frame29352.png",
+            "sha256": "18d612851cc348e52033ae4f0ec8bfbe615151abb9c02573d2b758c74c2e12b9"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c174-beam-walk",
+      "start_frame": 29112,
+      "stop": [
+        29364,
+        144474054471,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-blue-low/profile/reference-end.p2s",
+        "sha256": "a752fc6a9e156fd9ce6d9e95a51ad58b6e7ee0c06c8cc9d827da20eeeed15fa5"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-beam-walk/profile/reference-end.p2s",
+        "sha256": "a2a6bcf45d135ab8675d02f05287f5cb1734c5d5bc9d31df9bf01dbddf985eef"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-beam-walk/result.json",
+        "sha256": "8bb06b5cf71bdf37def8c173e83961fd47dfee367fdf31f7b514043aee44baa3"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-beam-walk/Pad.p2m2",
+        "sha256": "3f5c4c0cf4a12db0f15d6b7b7ffb3480cc1284e3d622c2474e0bd7d246eb483a"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-beam-walk/inputs.json",
+        "sha256": "83cc02aacea7550cd0a77362fe9f359af7bdb5997a0a4320e24a181b7d32627d"
+      },
+      "capture_count": 20,
+      "observations": [
+        {
+          "frame_tag": 29352,
+          "description": "Kratos stays on the original side of the beam.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-beam-walk/frames/God of War II_frame29352.png",
+            "sha256": "42f49249c0f6d13cbf430276579c9c6c6f6bca30b968fcd4cf06189fb8818b89"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c174-near-y85",
+      "start_frame": 29112,
+      "stop": [
+        29364,
+        144474054471,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-blue-low/profile/reference-end.p2s",
+        "sha256": "a752fc6a9e156fd9ce6d9e95a51ad58b6e7ee0c06c8cc9d827da20eeeed15fa5"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y85/profile/reference-end.p2s",
+        "sha256": "8ff897667c4d5af4db3a2f1ba1e86365512c074d6e332bd546b324d316e86931"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y85/result.json",
+        "sha256": "b201507f400b2d3de4d0e8ab0592f495c55c3cdefc4ce41117ce84a688923428"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y85/Pad.p2m2",
+        "sha256": "09cd92ffc982c235784d6ff258815f44431c1d102757b02f327b2df7c17542e9"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y85/inputs.json",
+        "sha256": "3a6fa98cceb6355f33a88f77b7cf0a5f65b4499adfa3d57fe6e8eb690cb590d0"
+      },
+      "capture_count": 20,
+      "observations": [
+        {
+          "frame_tag": 29352,
+          "description": "Kratos stays on the far walkway with the crossed beam in the foreground.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y85/frames/God of War II_frame29352.png",
+            "sha256": "20148edec519c21ad0edb5d1c461e8c49728df9ba11548a7f67f1788793d479d"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c175-core-try",
+      "start_frame": 29364,
+      "stop": [
+        29964,
+        147426126471,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c174-near-y0/profile/reference-end.p2s",
+        "sha256": "b094548496c29b08073cfc127a9fa7d3db9990bbef9604c73ad4d79dd310661b"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c175-core-try/profile/reference-end.p2s",
+        "sha256": "7e2ac5d0b727b316ac9d9abec54a5699d0f11a9a1796a6ddae46865dd1b43b84"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c175-core-try/result.json",
+        "sha256": "e201ac54c0869e69ec92236cc091e3e40db02071540b0e00aab624b576c00625"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c175-core-try/Pad.p2m2",
+        "sha256": "8ec81c3a9dc576cfd1fad9e92b0e6e6b1cf2e3c0dce8f9b8d89b43c6ba899faf"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c175-core-try/inputs.json",
+        "sha256": "03c451598ad3353765f38b2ed28b8d44ee9eef5f492545a1864164652cb9d1ea"
+      },
+      "capture_count": 49,
+      "observations": [
+        {
+          "frame_tag": 29448,
+          "description": "Kratos continues along the far walkway in a fresh process.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c175-core-try/frames/God of War II_frame29448.png",
+            "sha256": "b7726b801d90c94e8e357900fe38e3717d6c5c05602295e11328e45a9569df26"
+          }
+        },
+        {
+          "frame_tag": 29952,
+          "description": "Kratos remains on the far planks with no interaction prompt in this capture.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c175-core-try/frames/God of War II_frame29952.png",
+            "sha256": "ca93b6279169c96d141647f1438423752bd75c71372e5ea253fe4adae2bcae92"
+          }
+        }
+      ]
+    }
+  ],
+  "same_approach_with_and_without_cross": {
+    "treatment": "c174-near-y0",
+    "control": "c174-beam-walk",
+    "changed_rows": 23,
+    "changed_bytes": 46,
+    "changed_offsets": [
+      1,
+      12
+    ],
+    "common_PNGs": 20,
+    "different_PNGs": 17,
+    "first_different_tag": 29160
+  },
+  "same_double_jump_with_different_stick_y": {
+    "treatment": "c174-near-y85",
+    "control": "c174-near-y0",
+    "changed_rows": 90,
+    "changed_bytes": 90,
+    "changed_offsets": [
+      5
+    ],
+    "common_PNGs": 20,
+    "different_PNGs": 17,
+    "first_different_tag": 29160
+  },
+  "limits": "The matched replays cover this beam and the landing. The continuation reaches the far walkway. Mechanism activation, full traversal, the continuous route from the menu, and native/reference equivalence retain separate criteria."
+}

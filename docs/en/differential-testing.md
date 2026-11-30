@@ -179,6 +179,13 @@ another ledge. Cross pulls Kratos up. With the same vertical axis input,
 the control remains hanging.
 [Jump and ledge controls](../evidence/gow2-pcsx2-colossus-platforms.json).
 
+In C175, the matched movement from frame 29,112 differs only in the
+Cross bit and pressure across 23 movie rows. The first three captures
+match. The double jump reaches the floor beyond the blue beam and
+the control stays on the starting side. A fresh process continues on
+the far side through 29,964. The first mechanism remains pending.
+[Blue beam control](../evidence/gow2-pcsx2-colossus-blue-beam.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

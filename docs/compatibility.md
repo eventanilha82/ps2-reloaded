@@ -195,8 +195,10 @@ do Colosso no PCSX2. No controle com os mesmos eixos, ele fica na arena.
 [Entrada no interior](evidence/gow2-pcsx2-colossus-interior.json).
 
 As retomadas do interior no PCSX2 passam pelo segundo salto e chegam ao
-topo da plataforma próxima à viga azul.
+topo da plataforma próxima à viga azul. O salto duplo leva Kratos ao piso
+do outro lado. Um novo processo retoma a caminhada nessa plataforma.
 [Salto e subida](evidence/gow2-pcsx2-colossus-platforms.json).
+[Viga azul](evidence/gow2-pcsx2-colossus-blue-beam.json).
 
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse

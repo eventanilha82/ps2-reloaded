@@ -255,8 +255,12 @@ open while independent work may continue.
   [Interior entry](../evidence/gow2-pcsx2-colossus-interior.json).
   Adjusting the stick during the second jump lands Kratos on the walkway
   and resumes combat. On the next platform, Cross pulls him up from the
-  ledge. Full traversal and escape remain open.
+  ledge.
   [Jump and ledge controls](../evidence/gow2-pcsx2-colossus-platforms.json).
+  A double jump during the approach clears the blue beam and the final
+  state resumes walking on the far side. The first mechanism, full
+  traversal, and escape remain open.
+  [Blue beam](../evidence/gow2-pcsx2-colossus-blue-beam.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

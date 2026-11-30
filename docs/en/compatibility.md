@@ -195,8 +195,10 @@ the Colossus in PCSX2. The matched movement control stays in the arena.
 [Interior entry](../evidence/gow2-pcsx2-colossus-interior.json).
 
 The interior restores in PCSX2 clear the second jump and reach the top
-of the platform near the blue beam.
+of the platform near the blue beam. A double jump lands Kratos on the
+far walkway. A fresh process resumes walking on that platform.
 [Jump and climb](../evidence/gow2-pcsx2-colossus-platforms.json).
+[Blue beam](../evidence/gow2-pcsx2-colossus-blue-beam.json).
 
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh

@@ -180,6 +180,13 @@ Uma retomada posterior alcança a borda de outra plataforma. No novo par,
 X faz Kratos subir. Com o mesmo eixo vertical, o controle segue pendurado.
 [Controles de salto e borda](evidence/gow2-pcsx2-colossus-platforms.json).
 
+No C175, o mesmo deslocamento a partir do quadro 29.112 difere apenas
+pelo bit e pela pressão de X em 23 linhas do filme. As três primeiras
+capturas coincidem. O salto duplo chega ao piso além da viga azul e o
+controle fica no lado inicial. Um novo processo continua do lado oposto
+até 29.964. O primeiro mecanismo permanece pendente.
+[Controle da viga azul](evidence/gow2-pcsx2-colossus-blue-beam.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações
