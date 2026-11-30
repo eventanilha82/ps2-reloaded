@@ -214,6 +214,13 @@ conserva os eixos e o R1 anterior usado no baú. O positivo usa R1 em mais
 Ambos param no quadro 38.692 e no mesmo ciclo de EE.
 [Controles do segundo mecanismo](evidence/gow2-pcsx2-colossus-second-mechanism.json).
 
+No C181, R1 em nove linhas coloca Kratos abaixo da viga energizada. Com
+os mesmos eixos, o controle continua em contato com a viga e recebe dano.
+Após a travessia e o salto à plataforma superior, dois acionamentos de R1
+em 852 linhas drenam a terceira estrutura. As vigas seguem ativas no
+controle. Os pares param em 43.003 e 46.467, com os ciclos iguais em cada par.
+[Controles do terceiro mecanismo](evidence/gow2-pcsx2-colossus-third-mechanism.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações

@@ -214,6 +214,14 @@ stay energized in the control. Both stop at frame 38,692 and the same
 EE cycle.
 [Second mechanism controls](../evidence/gow2-pcsx2-colossus-second-mechanism.json).
 
+In C181, R1 in nine rows puts Kratos below the energized beam. With the
+same axes, the control stays in contact with the beam and takes damage.
+After the crossing and a jump to the upper platform, two R1 intervals
+across 852 rows drain the third structure. The beams stay energized in
+the control. The pairs stop at 43,003 and 46,467, with matching cycles
+within each pair.
+[Third mechanism controls](../evidence/gow2-pcsx2-colossus-third-mechanism.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

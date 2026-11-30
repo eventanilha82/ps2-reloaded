@@ -271,8 +271,12 @@ open while independent work may continue.
   opposite scaffold.
   [Rope crossing](../evidence/gow2-pcsx2-colossus-rope.json).
   The route gets past the guards, crosses the beam junction, and uses R1
-  to drain the second mechanism. The route to the exit remains open.
+  to drain the second mechanism.
   [Second mechanism](../evidence/gow2-pcsx2-colossus-second-mechanism.json).
+  The return beam leads to the upper mesh. Kratos hangs below the energized
+  beam to pass it, climbs back up, and drains the third mechanism. The
+  vertical rope is visible. The path from the rope to the exit remains open.
+  [Third mechanism](../evidence/gow2-pcsx2-colossus-third-mechanism.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

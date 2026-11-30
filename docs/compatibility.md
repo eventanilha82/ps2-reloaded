@@ -216,6 +216,11 @@ Do andaime oposto, as retomadas passam pelos guardas, cruzam a bifurcação
 na viga e drenam o segundo mecanismo com R1.
 [Segundo mecanismo](evidence/gow2-pcsx2-colossus-second-mechanism.json).
 
+Na volta, Kratos sobe a grade superior e contorna a estrutura pendurado
+abaixo da viga energizada. R1 drena o terceiro mecanismo. A sequência termina
+ao lado da corda vertical.
+[Terceiro mecanismo](evidence/gow2-pcsx2-colossus-third-mechanism.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original
