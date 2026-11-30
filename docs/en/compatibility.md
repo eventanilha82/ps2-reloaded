@@ -164,6 +164,11 @@ The adjusted replay from boot reduces the orb count to zero with magic
 left on the original core. The run stops at frame 15,040. Its final state
 resumes the fight after the transfer. [Continuous route](../evidence/gow2-pcsx2-cold-first-charge.json).
 
+Restores from that state reach the second charge. At frame 17,250, the
+adjusted approach shows `R1 Hold` and starts the blue transfer. At frame
+17,580, the magic gauge is depleted. Continuous execution through the
+second charge retains separate validation. [Second charge](../evidence/gow2-pcsx2-second-blade-charge.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

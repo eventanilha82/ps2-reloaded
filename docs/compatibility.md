@@ -165,6 +165,11 @@ O replay ajustado desde o boot leva o contador de orbs a zero com magia
 restante, no núcleo original. A execução para no quadro 15.040. O estado
 final permite retomar o combate após a carga. [Rota contínua](evidence/gow2-pcsx2-cold-first-charge.json).
 
+As retomadas desse estado chegam à segunda carga. No quadro 17.250,
+o ajuste de aproximação exibe `R1 Hold` e inicia a transferência azul.
+No quadro 17.580, a barra de magia aparece vazia. A execução contínua
+até a segunda carga mantém validação própria. [Segunda carga](evidence/gow2-pcsx2-second-blade-charge.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original
