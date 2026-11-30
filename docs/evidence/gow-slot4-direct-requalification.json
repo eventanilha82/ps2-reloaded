@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "scope": "Fresh direct ISO builds and bounded slot-4 menu loads on Apple M4, GS/Metal at 2x with PCSX2 SPU2 and dummy host audio.",
+  "runtime_source_commit": "77ce2b8cf0d746ef4d3b86da0a80537472beb9b0",
+  "native_baseline_comparisons": true,
+  "runtime_snapshot_input": false,
+  "gow1": {
+    "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "runner_sha256": "ede6c194e9c7e0d7c2e4643da902f1eef5dc9aa62e826209fa063430e9b79309",
+    "discovery_stop": [
+      12000,
+      59044374366,
+      "frame limit reached"
+    ],
+    "VU_recordings_after_discovery": 421,
+    "build": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow1/build.json",
+      "sha256": "428630b1bf6168e73cc36c50a044623c9be6f4ee0728116a77f3305c9b0d68cd"
+    },
+    "exploration": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow1/state/builds/native-gow1-0a41e19fae36ec8b-1796015799754157000/games/gow1/explore.log",
+      "sha256": "7487d27665b7fbf09658bb7c507ed87a6d0dc4e4a5c044cf55a96d6dd0446965"
+    },
+    "the_hydra_attacks_from_slot4": {
+      "reference_native_replay": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C145-gow1-slot4-candidate/result.json",
+        "sha256": "bf992b6f917fdb5394b0a92a9ee8840ae8e08f5fc5b9bc61867b557331005a3b"
+      },
+      "new_native_replay": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C145-requalify-slot4-new-build/result.json",
+        "sha256": "ecefe0feceaa9edd3029bf1187e519acdfc98593047152dae194022630ed67e6"
+      },
+      "input_script": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C145-requalify-slot4-new-build/command.json",
+        "sha256": "22f87b2e02cc094dd71fc6d361afafaf0f3a5c620ed5ddfeec01a202173ff117"
+      },
+      "matching_stop": [
+        3121,
+        15355679765,
+        "frame limit reached"
+      ],
+      "matching_whole_state_sha256": "b2caab073a068b6f1e5f7307de28fcb40a5869d2b9a84ef84b1aa55265d77b76",
+      "matching_pcm_sha256": "ff485e0dad6d1bddeff31d76342b2387aae11adbfe3de0b1f972a837c80c6768",
+      "matching_captures": 26,
+      "reference_compared_by_recorded_hashes": true,
+      "source_and_replay_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "protected_inputs_preserved": true,
+      "vu_interpreted_calls_reference_and_current": [
+        0,
+        16915
+      ]
+    },
+    "incremental_vu_slot4": {
+      "reference_native_replay": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C145-requalify-slot4-vu-record/result.json",
+        "sha256": "32db15b5a3a505c53ac2d654fee45590ec83fd114b16bc7c6e34cdedab4f8b58"
+      },
+      "new_native_replay": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C145-requalify-slot4-vu-compiled/result.json",
+        "sha256": "ed102ee50a2d589a983202ae1c5a2c851ea4bd21a07b3376bce0d0736b2aaac6"
+      },
+      "input_script": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C145-requalify-slot4-vu-compiled/command.json",
+        "sha256": "4f91e2b5b64664910f655cbffd07978322280369eb9a9a8bc8a730c21fb2f8c4"
+      },
+      "matching_stop": [
+        3121,
+        15355679765,
+        "frame limit reached"
+      ],
+      "matching_whole_state_sha256": "b2caab073a068b6f1e5f7307de28fcb40a5869d2b9a84ef84b1aa55265d77b76",
+      "matching_pcm_sha256": "ff485e0dad6d1bddeff31d76342b2387aae11adbfe3de0b1f972a837c80c6768",
+      "matching_captures": 26,
+      "reference_compared_by_recorded_hashes": true,
+      "source_and_replay_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "protected_inputs_preserved": true,
+      "vu_interpreted_calls_reference_and_current": [
+        16915,
+        0
+      ],
+      "recordings_collected": 14,
+      "registered_vu_recording_count": 435,
+      "compiled_runner_sha256": "1eec8db87a6412f36e2d9c24cf66430a3b3c87e1c83893a11f61f5ec4a6ccaa2",
+      "compile_receipt": {
+        "file": ".work/m7-closeout/requalify-20261130.mcW8nS/gow1-slot4-compile-vu-serial.json",
+        "sha256": "081c053d093bebf0aae3500ff71bb22223bba2f7718bdc066a8e964c05b43b5f"
+      },
+      "previous_runner_preserved": true
+    },
+    "cached_run_with_signed_package_cli": {
+      "scale": 2,
+      "stop": [
+        180,
+        888555967,
+        "frame limit reached"
+      ],
+      "report": {
+        "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow1/state/logs/gow1-1796017817720055000.log",
+        "sha256": "40587348676ec743d2d3bd1a552a498eba713e39a47767fb41182e532bebeb09"
+      }
+    }
+  },
+  "gow2": {
+    "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "runner_sha256": "5dd2668dfbd3086412a59696c752939195cedb4e615a9defd21acb6aac475d76",
+    "discovery_stop": [
+      12000,
+      59044374363,
+      "frame limit reached"
+    ],
+    "VU_recordings_after_discovery": 532,
+    "build": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow2/build.json",
+      "sha256": "58b862705b3f21bc7c9a784f7c932e727df3394f7e5802573fa138d2f3b07fe7"
+    },
+    "exploration": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow2/state/builds/native-gow2-266b08b7823c569b-1796016767714832000/games/gow2/explore.log",
+      "sha256": "fefbbf3695366538e930e4593c05ca841831005f476a3590759a9fc6fc9c64dc"
+    },
+    "return_from_hades_from_slot4": {
+      "reference_native_replay": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C131-production-slot4-verified/result.json",
+        "sha256": "dec195d13ec5c6c5abcb8215b9614877554315a2dd55e87463d286c522672632"
+      },
+      "new_native_replay": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-requalify-slot4-direct-build/result.json",
+        "sha256": "05ee749b1b21675bc213b38c881021fec583cdf64702305c3eb27f54ad124b16"
+      },
+      "input_script": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-requalify-slot4-direct-build/command.json",
+        "sha256": "984cd5a67109da8055882fd8e5eb9f101e31f46f3248bf6023d50feeaa29adf4"
+      },
+      "matching_stop": [
+        2101,
+        10337157364,
+        "frame limit reached"
+      ],
+      "matching_whole_state_sha256": "23bab3947fe11e13b4b4f728d263318e312a3c06013b8cbed2c4f51d2aa8e928",
+      "matching_pcm_sha256": "987d68effe4da872a64691fbb25ba235bb49070b65c46c81603dc28e64a1484e",
+      "matching_captures": 4,
+      "reference_compared_by_recorded_hashes": true,
+      "source_and_replay_card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "protected_inputs_preserved": true,
+      "vu_interpreted_calls_reference_and_current": [
+        0,
+        0
+      ]
+    },
+    "public_cached_run": {
+      "scale": 2,
+      "stop": [
+        600,
+        2955006364,
+        "frame limit reached"
+      ],
+      "report": {
+        "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow2/state/logs/gow2-1796017447210417000.log",
+        "sha256": "bc1f5e7332cde6f1304ffbb4baf45b186a6a5878902c1aad196d80b96500875a"
+      }
+    },
+    "cached_run_with_signed_package_cli": {
+      "scale": 2,
+      "stop": [
+        180,
+        888555965,
+        "frame limit reached"
+      ],
+      "report": {
+        "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow2/state/logs/gow2-1796017824014343000.log",
+        "sha256": "324246d27eff4632221833b58c73ec8c7e28b5bebb4418db161a94001a4f7138"
+      }
+    }
+  },
+  "remaining_acceptance": [
+    "Independent PS2 gameplay and timing equivalence.",
+    "Campaign-length coverage and physical input, audio, window transitions and FPS."
+  ],
+  "cached_launch_scope": "CLI from ZIP 77ce2b8, using the isolated existing retail receipts and the workspace project.",
+  "signed_cli_sha256": "5f658104b3d4f6cae9ad4d0a254ef2940179dcd479fbddecba5a92093291acb5"
+}
