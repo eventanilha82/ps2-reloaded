@@ -364,6 +364,13 @@ open while independent work may continue.
   altar prompt after loading. With neutral input, the sentries defeat
   Kratos. The uninterrupted PCSX2 route remains open.
   [Reference save](../evidence/gow2-pcsx2-fire-of-olympus-save.json).
+  From slot 6, both runtimes climb the wall, swing across the first gap
+  in Typhon's Cavern, and escape the first petrification using checkpoint
+  restores. Both continuous boots also reach the tutorial. Reloaded matches
+  all 53 shared captures, the whole state, and cycles against its resumed
+  route. The reference matches all 31 initial captures and the final cycle
+  count. All 57 captures after the first restore and the final state differ.
+  The next save remains open. [C208](../evidence/gow2-typhon-gorgon-entry.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

@@ -361,6 +361,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   menu em processos novos. R1 reabre o diálogo do altar após a carga.
   Com entrada neutra, os guardas derrotam Kratos. A rota contínua do
   PCSX2 segue aberta. [Save da referência](evidence/gow2-pcsx2-fire-of-olympus-save.json).
+  Do slot 6, ambos escalam a parede, passam pelo primeiro balanço de
+  Typhon e saem da primeira petrificação em rotas com retomadas. Os boots
+  contínuos também chegam ao tutorial. No Reloaded, coincidem as 53
+  capturas em comum, o estado inteiro e os ciclos com a rota retomada.
+  Na referência, coincidem as 31 capturas iniciais e os ciclos até a parada.
+  As 57 capturas após a primeira retomada e o estado final divergem.
+  A gravação seguinte segue aberta. [C208](evidence/gow2-typhon-gorgon-entry.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

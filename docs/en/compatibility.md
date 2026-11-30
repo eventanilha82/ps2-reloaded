@@ -25,6 +25,11 @@ input identity, not complete compatibility.
 | Timing | At The Hydra Attacks, two independent replays count 480 vblanks and 480 last-job entries. EE intervals differ by two cycles. Full timing acceptance remains open. [Altar](../evidence/gow1-hydra-altar-timing.json) | The boots reach different phases at the same raw frame. Generator state differs before menu commands and remains distinct at the slot-3 altar. Timing and AV sync remain open. [Boot phase](../evidence/gow2-boot-rng-phase.json) |
 | Complete campaign | Pending | Pending |
 
+In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
+Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
+ends petrification in the resumed tests. The next campaign save remains
+open. [C208](../evidence/gow2-typhon-gorgon-entry.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

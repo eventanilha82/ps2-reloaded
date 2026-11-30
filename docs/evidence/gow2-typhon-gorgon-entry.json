@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "id": "C208-M5",
+  "date": "2026-11-30",
+  "scope": "Headless game progression from the Fire of Olympus in-game save into the first Gorgon encounter using ordinary input and its petrification escape.",
+  "game": "God of War II SCUS_974.81",
+  "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+  "slot": 6,
+  "source_card": {
+    "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/card.ps2",
+    "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+  },
+  "native_package": {
+    "file": "docs/evidence/macos-da975cd-retail.json",
+    "sha256": "9b42b0177d290efe9d90a83c61856bb2c684f6f022cdf5128a129ba9105a51d8"
+  },
+  "native_runner": {
+    "file": ".work/m5-campaign/2026-11-30/C208-package/state/native-gs/artifacts/a0b46e06bafb224a895032a364d7c7cf79fde8050d511ff14b2ade999f304f7c/ps2run",
+    "sha256": "2e9b31d86d9c6368db518a5ad3caa2ce12c485d507340964702407a245284932"
+  },
+  "reference_runner": {
+    "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+    "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "reference_core": {
+    "file": ".work/m5-headless-reference/2026-11-17/build/pcsx2/libPCSX2.a",
+    "sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "rendering": {
+    "native": "GS/Metal 2x with PCSX2 SPU2",
+    "reference": "PCSX2 2.8.2 x86_64 software GS 1x"
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-campaign/2026-11-30/C194/native-c208.py",
+      "sha256": "2b3aa220777c52026894d321e82807b910678a0b60e2522da53efb4e30f49366"
+    },
+    {
+      "file": ".work/m5-campaign/2026-11-30/C194/reference.py",
+      "sha256": "08dbb7ce0b34aadedc6f148e97d73bdbc042ce1b24498a179931d6fcd0582c2d"
+    },
+    {
+      "file": ".work/m5-campaign/2026-11-30/c208-prefix.py",
+      "sha256": "4c76017a82a01396f7b5fb14b4ee06f124133772eae2ac2e14ba3bab4faae562"
+    },
+    {
+      "file": ".work/m5-campaign/2026-11-30/c208-continue.py",
+      "sha256": "05199f6250768247690dd2b0b54216ff14529fcf4ae763a293eaa7c824d2c69e"
+    }
+  ],
+  "checkpoint_chains": {
+    "file": ".work/m5-campaign/2026-11-30/C208-checkpoint-chains.json",
+    "sha256": "d1918dad39b4a1e89c3eff2f4a6773bdc25afbca27c3543259e82d74fdeac860"
+  },
+  "native_segments": 16,
+  "reference_segments": 17,
+  "last_segment_stops": {
+    "native": [
+      9454,
+      46514799725,
+      "frame limit reached"
+    ],
+    "reference": [
+      10400,
+      51168898791,
+      "frame limit reached"
+    ]
+  },
+  "scene_captures": {
+    "native": {
+      "loaded_slot_6": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-fire-to-wall/frames/frame_01170.ppm",
+        "sha256": "64afe7d4d56a81dc431daf9590ad50ed132901943c2f1cc4ffd3bf2164ed88cd"
+      },
+      "climb": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-wall-climb/frames/frame_02790.ppm",
+        "sha256": "bb1aefed042a562df63cdd401a3880a36677d04293a607a9e8f137d237b0db7f"
+      },
+      "cave_entry": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-wall-top/frames/frame_03450.ppm",
+        "sha256": "c26778d10007bddbbf088f562c3b9c0b18b3c039d6f1fe6b4e3cd4d566d6fb6c"
+      },
+      "swing": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-gap-align/frames/frame_05040.ppm",
+        "sha256": "89e44c0869b1b71738a667b56d33483982241f2fe469458931ab3a2f5ad3abb3"
+      },
+      "opposite_bank": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-gap-align/frames/frame_05100.ppm",
+        "sha256": "7247197fce7681b21c302e2d205142e3fedc2b516d8e449295ebaa93c0abe92b"
+      },
+      "gorgon_introduction": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-arena-step/frames/frame_07620.ppm",
+        "sha256": "5d19c6480e958e0d5fb1e59605b68638bdbac0bb83df5cd339225761898d36a1"
+      },
+      "tutorial": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-gaze-tutorial/frames/frame_08940.ppm",
+        "sha256": "498852616a81cb977526027e1ef6d422550e27de7da0774a084d9cf323915a07"
+      },
+      "stone_input": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-break-gaze/frames/frame_09000.ppm",
+        "sha256": "806e0bf6028168b3948e45780f9e8a0b51d9e10eadd797f6052b6ad01ff76033"
+      },
+      "recovered": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-break-gaze/frames/frame_09080.ppm",
+        "sha256": "cbe294d980f8648b9a8e374590224a05efe284fcc70e69fa373f27bb15892e08"
+      },
+      "combat_resumed": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-break-gaze/frames/frame_09160.ppm",
+        "sha256": "b37e7673ddedee902766a5785058731fa393bcd72872afbc03021fa09226a5d7"
+      }
+    },
+    "reference": {
+      "loaded_slot_6": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c204-fire-cold-load/frames/God of War II_frame02100.png",
+        "sha256": "1dfce348bc42ec62656e4a813f8ccc27e8f562b17fe571db0c4b7b8441d8c2cc"
+      },
+      "climb": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-wall-climb/frames/God of War II_frame04080.png",
+        "sha256": "51cc02d7b2e39a8106d96ae6063280c7f7d1faa52abd20be2ab9e5e71d54a9e6"
+      },
+      "cave_entry": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-wall-top/frames/God of War II_frame04650.png",
+        "sha256": "5454560b2bc61ab5c8bfd6b1a06acf339d87667d304171bb5cc0860429ba7281"
+      },
+      "swing": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-gap-align/frames/God of War II_frame06300.png",
+        "sha256": "fb5e12f74effb7020b963f63decab33007d875eb82390ee932501cd060ffd66d"
+      },
+      "opposite_bank": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-gap-align/frames/God of War II_frame06360.png",
+        "sha256": "9e6e54e665d9b1ced9c1044def2bfd1b4d0c96c651c003a2ab105eaeea117cf4"
+      },
+      "gorgon_introduction": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-arena-step/frames/God of War II_frame09000.png",
+        "sha256": "fb18d5b60abb32be93e50211065a300cfa718b0c7827d0aafb0c872785d4f144"
+      },
+      "tutorial": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-gorgon-duel/frames/God of War II_frame09875.png",
+        "sha256": "fb491fb831854a9e519d3a45cd38ac93702998272173cc22a099ca0ddda5ca60"
+      },
+      "stone_input": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-break-gaze/frames/God of War II_frame09920.png",
+        "sha256": "a23134a4b9ebe3c63dc1c9e87631b3737267e812cfeb102421354d164bb26e38"
+      },
+      "recovered": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-break-gaze/frames/God of War II_frame10040.png",
+        "sha256": "480fc041de619c622cfdfc7eb10c567a4160a36ecea7fb1113fe9a38dbf41020"
+      },
+      "combat_resumed": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-break-gaze/frames/God of War II_frame10180.png",
+        "sha256": "9b69bd58ed4cdadcd6b03c19dba10ed74402f6327c1f2218ba4432c5e60cd098"
+      }
+    }
+  },
+  "reference_later_death_control": {
+    "case": {
+      "case": "r-c208-gorgon-combos",
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-gorgon-combos/result.json",
+        "sha256": "49be7ae3c072b0a1d6880d1541df5138ca6536a83bb912e1eb48f970d8222988"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-gorgon-combos/command.json",
+        "sha256": "bb320ebf0db0b4fd4bcef73b049137c4d24d13e1794079f57c8c2e508541f47e"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-gorgon-combos/run-process.json",
+        "sha256": "be8a6f83e0ff209b146e0c26e16e272b1ea27e6026b61e2759d99300252a144b"
+      },
+      "start_frame": 10400,
+      "stop": [
+        11295,
+        55572406191,
+        "frame limit reached"
+      ],
+      "card_unchanged": true,
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-gorgon-combos/profile/reference-end.p2s",
+        "sha256": "b3f3cb6d53388ca1c2cb6019a0be3cff26951d2e2bbbbcc4609d8452e958d36f"
+      },
+      "seed": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-break-gaze/profile/reference-end.p2s",
+        "sha256": "403e180d5f5ca8cd187e96234b46b9bacf680723c8f13cad5c434169c3337875"
+      },
+      "captured_frames": 35,
+      "input_movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-gorgon-combos/Pad.p2m2",
+        "sha256": "9aca6eb9f43ab323f7f622a69e4ccd42371c5357013b80dba69cbf066213f8cd"
+      }
+    },
+    "death_menu": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c208-gorgon-combos/frames/God of War II_frame11000.png",
+      "sha256": "2ec18f991d62b772b1902a353026d2950bbe223a10aaca0081193fee5b337a7d"
+    }
+  },
+  "limits": [
+    "Checkpoint chains use independent input routes, phases, health and renderers. They demonstrate progression and input response with no cross-runtime comparison of absolute timing, whole state, pixels, or audio.",
+    "The next in-game save and the full Gorgon encounter remain open. No new card write is part of this evidence.",
+    "No sustained FPS, physical controller, physical audio, or window acceptance."
+  ],
+  "continuous_controls": {
+    "native": {
+      "case": "n-c208-cold-gaze",
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze/result.json",
+        "sha256": "323c46273c0abae6637051dc5749328556b5f168dbe4c01591248fd51e50efff"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze/command.json",
+        "sha256": "2fcc28761e0648eb7955096f29f395f8617bd6514417de04af57bc68697945d2"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze/runner-process.json",
+        "sha256": "8431c1ed2619bab814b768039640a6954daa6a3af8c8ff38585ec624e1610d14"
+      },
+      "start_frame": 0,
+      "stop": [
+        8944,
+        44005538525,
+        "frame limit reached"
+      ],
+      "card_unchanged": true,
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze/end.state",
+        "sha256": "1a58a16756ff691edae19331252085a49151e7427a448e0a06c33ac41547438d"
+      },
+      "seed": null,
+      "captured_frames": 89,
+      "interpreted_VU1_calls": [
+        8249318
+      ],
+      "assembled_input": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze-phase.json",
+        "sha256": "bec0f12e76f18332e2bbf3584351d62b705b5cec4487f53422b69acabf5f985b"
+      },
+      "shared_captures": 53,
+      "identical_shared_captures": 53,
+      "cold_prefix_captures": {
+        "shared": 2,
+        "identical": 2
+      },
+      "post_first_restore_captures": {
+        "shared": 51,
+        "identical": 51
+      },
+      "cycles_match_segmented": true,
+      "whole_snapshot_matches_segmented": true,
+      "observed_last_scene": "Petrification tutorial",
+      "captures": {
+        "tutorial": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze/frames/frame_08900.ppm",
+          "sha256": "78539fc93862a0b0ad2a78d1178e717c15062f8e0d868a33e14b65e7f75aaa2c"
+        }
+      }
+    },
+    "reference": {
+      "case": "r-c208-cold-gaze",
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-cold-gaze/result.json",
+        "sha256": "266789d3cc2f7deb09be5bfcf91fa9569fdccb3bfabd82a7d228ee6ae99dc439"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-cold-gaze/command.json",
+        "sha256": "4fc1754aa306710dcd01a047a4bde67387e6f05d8ea775007bfdfccc3eec1c06"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-cold-gaze/run-process.json",
+        "sha256": "d71c38206688f30dd1bb1f1c6e7184a5821b9f9ab6cfcb25ac36ae0a8354a91a"
+      },
+      "start_frame": 0,
+      "stop": [
+        10400,
+        51168898791,
+        "frame limit reached"
+      ],
+      "card_unchanged": true,
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-cold-gaze/profile/reference-end.p2s",
+        "sha256": "29dcf286e85b0b6830c1cd9ff9b8fd2732cb31784f5e37472f84b7a66b87e4c7"
+      },
+      "seed": null,
+      "captured_frames": 101,
+      "input_movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-cold-gaze/Pad.p2m2",
+        "sha256": "f15c2af02adea9fa0bca18c77ad0d9162387ccf55d01065fa2a31a883d6d81e2"
+      },
+      "assembled_input": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c208-cold-gaze-phase.json",
+        "sha256": "ff2d47fb73b589b8e832ac8017fe4394bce6e97789058f02f0a4c1a05db2701e"
+      },
+      "shared_captures": 88,
+      "identical_shared_captures": 31,
+      "cold_prefix_captures": {
+        "shared": 31,
+        "identical": 31
+      },
+      "post_first_restore_captures": {
+        "shared": 57,
+        "identical": 0
+      },
+      "cycles_match_segmented": true,
+      "whole_snapshot_matches_segmented": false,
+      "observed_last_scene": "Petrification tutorial is still active",
+      "captures": {
+        "tutorial": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c208-cold-gaze/frames/God of War II_frame10300.png",
+          "sha256": "6f671583b62f500130a9d22a2cd08945cacdf20254a4a01370e345e39f89809f"
+        }
+      }
+    }
+  }
+}
