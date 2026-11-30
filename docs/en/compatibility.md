@@ -244,6 +244,13 @@ boot loads that save from the game menu and returns to the same altar in
 both native AOT and the original PCSX2 2.8.2 core.
 [Return from Hades](../evidence/gow2-return-from-hades.json).
 
+From slot 4, Reloaded defeats the large bird and lands in the Titan's
+cavern in one continuous run. PCSX2 reaches the first aerial encounter in
+a continuous boot and lands through checkpoint restores. Its continuous
+cavern attempt ends on the death menu with the same final frame and EE cycle
+as the segmented landing. State equivalence and the next save remain
+open. [Flight from Rhodes](../evidence/gow2-rhodes-flight.json).
+
 At the first Hades wall, GS copy coverage removes the vertical lines
 at 2× and 4×. The continuous 4× replay preserves cycles and PCM.
 [GS evidence](../evidence/gs-sprite-copy-coverage.json).

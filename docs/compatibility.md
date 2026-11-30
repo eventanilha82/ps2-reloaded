@@ -241,6 +241,13 @@ volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original
 PCSX2 2.8.2. [Return from Hades](evidence/gow2-return-from-hades.json).
 
+Do slot 4, o Reloaded vence a ave maior e pousa na caverna do Titã em uma
+execução contínua. O PCSX2 chega ao primeiro combate aéreo em boot
+contínuo e pousa por retomadas. A tentativa contínua pelo PCSX2 termina
+no menu de derrota com a mesma contagem final de quadros e ciclos EE da
+rota em trechos. A equivalência de estado e o próximo save continuam abertos.
+[Voo de Rhodes](evidence/gow2-rhodes-flight.json).
+
 Na primeira parede de Hades, a cobertura das cópias do GS elimina
 as linhas verticais em 2× e 4×. O replay contínuo em 4× preserva
 ciclos e PCM. [Evidência GS](evidence/gs-sprite-copy-coverage.json).

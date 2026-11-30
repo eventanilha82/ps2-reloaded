@@ -301,6 +301,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).
+  Do slot 4, o Reloaded pousa na caverna do Titã em 26.481 quadros contínuos.
+  Os dois runtimes alcançam a primeira parede por retomadas. A recompilação de 58
+  programas VU elimina as chamadas interpretadas até o pouso e preserva
+  estado, PCM, cartão e capturas. O PCSX2 chega ao início do primeiro combate
+  em boot contínuo e ao pouso por retomadas. A tentativa contínua até o pouso
+  termina em derrota. O próximo save segue aberto.
+  [Voo de Rhodes](evidence/gow2-rhodes-flight.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

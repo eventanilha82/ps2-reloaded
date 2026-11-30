@@ -302,6 +302,13 @@ open while independent work may continue.
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.
   [Return from Hades](../evidence/gow2-return-from-hades.json).
+  From slot 4, Reloaded lands in the Titan's cavern in 26,481 continuous
+  frames. Both runtimes reach the first climbable wall through restores. Recompiling
+  58 VU programs eliminates interpreter calls through landing and preserves
+  state, PCM, card and captures. PCSX2 reaches the first aerial encounter
+  in a continuous boot and lands through restores. Its continuous landing
+  attempt ends in defeat. The next save remains open.
+  [Flight from Rhodes](../evidence/gow2-rhodes-flight.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
