@@ -254,8 +254,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   quadro e ciclo do positivo por retomadas, com a espada ainda cravada.
   [Comparação](evidence/gow2-pcsx2-cold-third-charge.json).
   A partir da aquisição por retomadas, a referência registra o aviso de
-  Círculo e entra no interior do Colosso. A travessia e a saída seguem abertas.
+  Círculo e entra no interior do Colosso.
   [Entrada no interior](evidence/gow2-pcsx2-colossus-interior.json).
+  Um ajuste no analógico durante o segundo salto permite pousar e retomar
+  o combate. Na plataforma seguinte, X tira Kratos da borda. A travessia
+  completa e a saída seguem abertas.
+  [Controles de salto e borda](evidence/gow2-pcsx2-colossus-platforms.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

@@ -251,8 +251,12 @@ open while independent work may continue.
   the same frame and cycle as the restored positive, with the Blade still
   planted. [Comparison](../evidence/gow2-pcsx2-cold-third-charge.json).
   After acquisition by restores, the reference reaches the Circle prompt
-  and enters the Colossus. Traversal and escape remain open.
+  and enters the Colossus.
   [Interior entry](../evidence/gow2-pcsx2-colossus-interior.json).
+  Adjusting the stick during the second jump lands Kratos on the walkway
+  and resumes combat. On the next platform, Cross pulls him up from the
+  ledge. Full traversal and escape remain open.
+  [Jump and ledge controls](../evidence/gow2-pcsx2-colossus-platforms.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

@@ -194,6 +194,10 @@ After acquisition by restores, Kratos uses Circle and reaches the inside of
 the Colossus in PCSX2. The matched movement control stays in the arena.
 [Interior entry](../evidence/gow2-pcsx2-colossus-interior.json).
 
+The interior restores in PCSX2 clear the second jump and reach the top
+of the platform near the blue beam.
+[Jump and climb](../evidence/gow2-pcsx2-colossus-platforms.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

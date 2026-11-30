@@ -172,6 +172,13 @@ The positive enters the Colossus and the control stays in the arena
 through frame 27,006. Escape and victory have separate criteria.
 [Interior entry control](../evidence/gow2-pcsx2-colossus-interior.json).
 
+In C174, the main second-jump pair restores frame 28,032. Changing the
+horizontal left-stick axis from 0 to 127 in 37 movie rows reaches the
+landing and resumes combat. The control falls. A later restore reaches
+another ledge. Cross pulls Kratos up. With the same vertical axis input,
+the control remains hanging.
+[Jump and ledge controls](../evidence/gow2-pcsx2-colossus-platforms.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

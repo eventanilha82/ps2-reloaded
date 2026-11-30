@@ -173,6 +173,13 @@ coincidem. O positivo entra no interior e o controle fica na arena,
 ambos até o quadro 27.006. A saída e a vitória mantêm aceite próprio.
 [Controle de entrada](evidence/gow2-pcsx2-colossus-interior.json).
 
+No C174, o par principal do segundo salto restaura o quadro 28.032.
+Mudar o eixo horizontal do analógico esquerdo de 0 para 127 em 37 linhas
+do filme permite a aterrissagem e retoma o combate. O controle cai.
+Uma retomada posterior alcança a borda de outra plataforma. No novo par,
+X faz Kratos subir. Com o mesmo eixo vertical, o controle segue pendurado.
+[Controles de salto e borda](evidence/gow2-pcsx2-colossus-platforms.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações
