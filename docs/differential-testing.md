@@ -167,6 +167,12 @@ contínua para no mesmo quadro e ciclo do positivo, com a espada cravada
 e dez dos 16 membros do estado final diferentes.
 [Teste contínuo](evidence/gow2-pcsx2-cold-third-charge.json).
 
+No C173, a retomada no quadro 26.526 preserva a aproximação pelo flanco
+e varia apenas o bit e a pressão de Círculo. As nove capturas iniciais
+coincidem. O positivo entra no interior e o controle fica na arena,
+ambos até o quadro 27.006. A saída e a vitória mantêm aceite próprio.
+[Controle de entrada](evidence/gow2-pcsx2-colossus-interior.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações

@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "id": "C173",
+  "date": "2026-11-30",
+  "scope": "GoW II SCUS_974.81 on the original PCSX2 2.8.2 core, SW 1x and headless.",
+  "previous_charge_receipt": {
+    "file": "docs/evidence/gow2-pcsx2-third-blade-charge.json",
+    "sha256": "d202a5dff0deabf08009ba71c86397481111599ea7183032c9816ada9dac8096"
+  },
+  "reference_cold_attempt": {
+    "file": "docs/evidence/gow2-pcsx2-cold-third-charge.json",
+    "sha256": "c7c3cce785b254f88219d866207475d02a05535c27ad0af6d0c7aae9603e40b2"
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/flank.py",
+      "sha256": "ca51413c5ef69e8a8eec48a35559fb3e9c82bbd06520527a70afb135dc1e220c"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/interior-evidence.py",
+      "sha256": "19f27eda9b313f3298904cf37ae8153fb837b7a7e6bc03c90ff62f7443dd8be0"
+    }
+  ],
+  "runs": [
+    {
+      "case": "blade-combat-first",
+      "start_frame": 24374,
+      "stop": [
+        25526,
+        125590633911,
+        "frame limit reached"
+      ],
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/blade-combat-first/inputs.json",
+        "sha256": "d2cdfb10efc154d0232698a893765f619dd9b3ae33229f4e72b4b30ac07fc1df"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/blade-combat-first/result.json",
+        "sha256": "4356cbbf781b9add0aea1c169ed8792ef44e879818a6a20a068aed5d219488a3"
+      },
+      "initial_snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/blade-acquired/profile/reference-end.p2s",
+        "sha256": "c2231d5d906aca814ffcd9ea4dfa6fd380068491277aab68d0821cf065f2907b"
+      },
+      "end_snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/blade-combat-first/profile/reference-end.p2s",
+        "sha256": "6583bc03cd0a05adedcbbca1124ef19590655e0591a4c6d035686e2c28453cfa"
+      },
+      "capture_count": 48,
+      "visual_observations": [
+        {
+          "frame_tag": 24384,
+          "description": "The acquisition screen asks for Cross to continue.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/blade-combat-first/frames/God of War II_frame24384.png",
+            "sha256": "d7b98f9c1e0c2404141fe07df9ef122f1fdf7c415d315790083324a6a38bb487"
+          }
+        },
+        {
+          "frame_tag": 24576,
+          "description": "Combat resumes in the arena with the Blade of Olympus.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/blade-combat-first/frames/God of War II_frame24576.png",
+            "sha256": "f9b157b7cce78fc889ecf331806c7bbc38c99a26043763d11679c196e42eb02e"
+          }
+        }
+      ]
+    },
+    {
+      "case": "circle-signal",
+      "start_frame": 25526,
+      "stop": [
+        26526,
+        130510753911,
+        "frame limit reached"
+      ],
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-signal/inputs.json",
+        "sha256": "f7f359ece1cef7fb4c7309d1e23623aa451a72917229ef8e4d7a52c699de83c4"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-signal/result.json",
+        "sha256": "9294cdc3eddcba26e30041230e5bbee1f8df671ec70b886f9993ac81ada42a01"
+      },
+      "initial_snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/blade-combat-first/profile/reference-end.p2s",
+        "sha256": "6583bc03cd0a05adedcbbca1124ef19590655e0591a4c6d035686e2c28453cfa"
+      },
+      "end_snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-signal/profile/reference-end.p2s",
+        "sha256": "72f21e2757777a45ac84cfdca3f38d2def3555cfa2045952697d64af9d27faf1"
+      },
+      "capture_count": 42,
+      "visual_observations": [
+        {
+          "frame_tag": 26520,
+          "description": "The orange Circle prompt appears over the Colossus.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-signal/frames/God of War II_frame26520.png",
+            "sha256": "56cea2fb20be42b79334c59bcb85cb3ab73209b6e605d28845fc0a4a0af268d2"
+          }
+        }
+      ]
+    },
+    {
+      "case": "circle-left-fast",
+      "start_frame": 26526,
+      "stop": [
+        27006,
+        132872411511,
+        "frame limit reached"
+      ],
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-fast/inputs.json",
+        "sha256": "afd5ecad30e52172c414a3af0978a0bda5bb5d02b089a3990764c0b3d7554325"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-fast/result.json",
+        "sha256": "4e5ed15bc615ca74040e518fd96a05694bb63ee01798847d8ac60c0876d33872"
+      },
+      "initial_snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-signal/profile/reference-end.p2s",
+        "sha256": "72f21e2757777a45ac84cfdca3f38d2def3555cfa2045952697d64af9d27faf1"
+      },
+      "end_snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-fast/profile/reference-end.p2s",
+        "sha256": "4a5b0604bff67c40c13fe14b80be091547c69061847f39e26cee1d998c8b0170"
+      },
+      "capture_count": 40,
+      "visual_observations": [
+        {
+          "frame_tag": 26628,
+          "description": "The prompt and the approach to the lowered hand are visible.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-fast/frames/God of War II_frame26628.png",
+            "sha256": "6c040580a24a302c9febee961245d0b4894e6e3515b8542d6526eed8d81944f5"
+          }
+        },
+        {
+          "frame_tag": 26772,
+          "description": "Kratos rises against the torso with the Blade.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-fast/frames/God of War II_frame26772.png",
+            "sha256": "0d1ea649227e01a2e96ae13e826893cc65d94438548168c8eb9cd8297b8b4a34"
+          }
+        },
+        {
+          "frame_tag": 26868,
+          "description": "The transition reaches the wooden interior.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-fast/frames/God of War II_frame26868.png",
+            "sha256": "8b56ed159390d94d4631830fbf1aa490a628e1270a9e547053419751b2dc3464"
+          }
+        },
+        {
+          "frame_tag": 26940,
+          "description": "Kratos and the HUD are visible in the interior.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-fast/frames/God of War II_frame26940.png",
+            "sha256": "c7e7eda6b61fe310d9e4e8efbac07860fbbf1e879ca2d8201bbadaf78218abdc"
+          }
+        },
+        {
+          "frame_tag": 27000,
+          "description": "Kratos remains in the interior in the last capture.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-fast/frames/God of War II_frame27000.png",
+            "sha256": "4fddfaa60447003bfd4ca179fc5eb5bba39c0ee751da5d5f5259ad716d839f6a"
+          }
+        }
+      ]
+    },
+    {
+      "case": "circle-left-control",
+      "start_frame": 26526,
+      "stop": [
+        27006,
+        132872411511,
+        "frame limit reached"
+      ],
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-control/inputs.json",
+        "sha256": "41b2873052080585de32f87f0aec861b912a4691ac656f00ddf6f568143faedc"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-control/result.json",
+        "sha256": "d4d2e9f6613cfe567fe84b081e4e9eb1e658e62adf20468162384aabfc39029d"
+      },
+      "initial_snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-signal/profile/reference-end.p2s",
+        "sha256": "72f21e2757777a45ac84cfdca3f38d2def3555cfa2045952697d64af9d27faf1"
+      },
+      "end_snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-control/profile/reference-end.p2s",
+        "sha256": "e03a006d90a204daf87277b84ccc3d54f92d4493c7e634ac0207b6a335960c5d"
+      },
+      "capture_count": 40,
+      "visual_observations": [
+        {
+          "frame_tag": 26628,
+          "description": "The same exterior approach and prompt are visible.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-control/frames/God of War II_frame26628.png",
+            "sha256": "6c040580a24a302c9febee961245d0b4894e6e3515b8542d6526eed8d81944f5"
+          }
+        },
+        {
+          "frame_tag": 27000,
+          "description": "Kratos remains at the hand outside the Colossus.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C172/circle-left-control/frames/God of War II_frame27000.png",
+            "sha256": "62a901839acfbd2bd0ef135f729c1a103db262bf99a37aedfee2ee1608c3f08d"
+          }
+        }
+      ]
+    }
+  ],
+  "same_movement_with_and_without_circle": {
+    "changed_rows": 117,
+    "changed_bytes": 234,
+    "changed_byte_offsets_in_row": [
+      1,
+      11
+    ],
+    "circle_ranges_zero_based_start_length": [
+      [
+        112,
+        9
+      ],
+      [
+        136,
+        9
+      ],
+      [
+        160,
+        9
+      ],
+      [
+        184,
+        9
+      ],
+      [
+        208,
+        9
+      ],
+      [
+        232,
+        9
+      ],
+      [
+        256,
+        9
+      ],
+      [
+        280,
+        9
+      ],
+      [
+        304,
+        9
+      ],
+      [
+        328,
+        9
+      ],
+      [
+        352,
+        9
+      ],
+      [
+        376,
+        9
+      ],
+      [
+        400,
+        9
+      ]
+    ],
+    "common_capture_tags": 40,
+    "equal_prefix_captures": 9,
+    "different_PNGs": 31,
+    "first_different_tag": 26640
+  },
+  "interior_reached_in_restored_reference": true,
+  "limits": "The chain starts from the previous acquisition checkpoint. Interior traversal, victory, a continuous run from the menu, and physical AV/FPS retain separate acceptance criteria."
+}

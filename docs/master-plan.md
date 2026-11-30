@@ -253,6 +253,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O filme contínuo composto repete a segunda carga e chega ao mesmo
   quadro e ciclo do positivo por retomadas, com a espada ainda cravada.
   [Comparação](evidence/gow2-pcsx2-cold-third-charge.json).
+  A partir da aquisição por retomadas, a referência registra o aviso de
+  Círculo e entra no interior do Colosso. A travessia e a saída seguem abertas.
+  [Entrada no interior](evidence/gow2-pcsx2-colossus-interior.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

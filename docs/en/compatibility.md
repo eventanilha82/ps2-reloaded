@@ -190,6 +190,10 @@ planted at the frame limit in the continuous replay. Continuous acquisition
 and victory in the reference remain open.
 [Third charge](../evidence/gow2-pcsx2-third-blade-charge.json) · [Continuous route](../evidence/gow2-pcsx2-cold-third-charge.json).
 
+After acquisition by restores, Kratos uses Circle and reaches the inside of
+the Colossus in PCSX2. The matched movement control stays in the arena.
+[Interior entry](../evidence/gow2-pcsx2-colossus-interior.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

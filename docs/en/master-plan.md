@@ -250,6 +250,9 @@ open while independent work may continue.
   The composed continuous replay repeats the second charge and reaches
   the same frame and cycle as the restored positive, with the Blade still
   planted. [Comparison](../evidence/gow2-pcsx2-cold-third-charge.json).
+  After acquisition by restores, the reference reaches the Circle prompt
+  and enters the Colossus. Traversal and escape remain open.
+  [Interior entry](../evidence/gow2-pcsx2-colossus-interior.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

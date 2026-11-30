@@ -166,6 +166,12 @@ restored runs. The continuous run stops at the same frame and cycle as the
 positive, with the Blade planted and ten of 16 final state members different.
 [Continuous test](../evidence/gow2-pcsx2-cold-third-charge.json).
 
+In C173, the frame-26,526 restore preserves the flank approach and varies
+only the Circle bit and pressure. The nine initial captures match.
+The positive enters the Colossus and the control stays in the arena
+through frame 27,006. Escape and victory have separate criteria.
+[Interior entry control](../evidence/gow2-pcsx2-colossus-interior.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

@@ -190,6 +190,10 @@ contínua, a espada permanece cravada ao atingir o limite de quadros.
 A aquisição contínua e a vitória na referência seguem pendentes.
 [Terceira carga](evidence/gow2-pcsx2-third-blade-charge.json) · [Rota contínua](evidence/gow2-pcsx2-cold-third-charge.json).
 
+Após a aquisição por retomadas, Kratos aciona Círculo e chega ao interior
+do Colosso no PCSX2. No controle com os mesmos eixos, ele fica na arena.
+[Entrada no interior](evidence/gow2-pcsx2-colossus-interior.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original
