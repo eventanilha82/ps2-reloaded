@@ -414,9 +414,9 @@ and full campaigns explicit.
   strict routing/envelope differences retained, without changing the mixer.
   [Method and failures](../evidence/spu2-routing.json).
 - [x] Qualify the original ARM64 DSP candidate on the real IOP: explicit
-  Rust/CMake targets, 20 inputs/120 reference-equal files, 115 DMA/IRQ/state
-  checks and two fresh-process resumptions. No game adoption.
-  [Scope](../evidence/spu2-runtime-bridge.json).
+  Rust/CMake targets, 24 inputs/144 reference-equal files, 136 DMA/IRQ/state
+  checks and three fresh-process resumptions. [Routing](../evidence/spu2-core1-routing.json) ·
+  [Resumption](../evidence/spu2-core1-restore.json).
 - [x] Rust/CLI/CMake SPU2 selection: opt-in candidate, cache/receipt/log
   identity, separate v26/v27 snapshots and retained legacy readers. Own-program CLI, an older receipt
   and both-game loads checked. The C56 v13/GS3 replays retain all 61 post-load
@@ -428,9 +428,10 @@ and full campaigns explicit.
   No new cycles; not listening/AV sync acceptance. [C53](../evidence/spu2-producer-eof.json).
 - [ ] Fix and validate SPU2 dry/wet routing, inter-core mixing and reverb,
   reusing original DSP. The ARM64 check covers four core 1 cases varying
-  external input, local voice and reverb. Broader game coverage,
+  external input, local voice and reverb. Resumption preserves state and the
+  IOP clock and checks PCM against the PCSX2 capture. Broader game coverage,
   interpolation and envelopes, listening, AV sync and clocks still need
-  validation. [Component proof](../evidence/spu2-core1-routing.json).
+  validation. [Component proof](../evidence/spu2-core1-restore.json).
 - [ ] For the current renderer, resolve the POINT/STQ control at 3× and
   validate bin-list capacity/allocation; extreme loads need splitting or
   explicit refusal while retaining order.

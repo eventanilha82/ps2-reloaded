@@ -762,5 +762,14 @@
   "core1_input_headers_sha256": {
     "Core1Inputs.hpp": "c332670f32ea2da91266fc4ba9481ec4bc80901311d5f9adfadc2a6162b17ff4",
     "Inputs.hpp": "2a76277d192a84f50e33b5be1eb90d3e2fc103af074e0ec297da9d611a20fbf4"
+  },
+  "core1_restore": {
+    "reference_stream": "core1-both-dry-wet-final.pcm",
+    "checkpoint_frame": 95,
+    "output_frame_range": [
+      64,
+      1120
+    ],
+    "pcm_sha256": "158184a30928e7b7ef1362ba9eabdfceff6d6b7d7b56168a8f59b4ea92886f9d"
   }
 }

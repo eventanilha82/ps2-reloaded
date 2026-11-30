@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "contribution": "C163",
+  "base_commit": "4929aa4400fd007607eab9fa40a405bda3333a1b",
+  "scope": "macOS ARM64 original-DSP SPU2 bridge and real IOP scheduler. Owned test inputs, a development GS/Metal build from a synthetic AOT receipt and the complete SPU2 smoke.",
+  "sources": [
+    {
+      "file": "native/spu2/tests/state.cpp",
+      "sha256": "cef683fd2bd3f6d6f9caf107ec54b08fee67f5408b3394a13257d34875884418"
+    },
+    {
+      "file": "scripts/spu2_native_smoke.py",
+      "sha256": "2404a106eef901943c55afc46fadc4f6c53e6aea1e5643c00f9893ae32f066c7"
+    },
+    {
+      "file": "tests/fixtures/spu2-dsp-reference.json",
+      "sha256": "1921346b2f5d53aea777b880c6f38fdddd5bc3385355ccdba8cbd150f8f7561e"
+    }
+  ],
+  "independent_PCM": {
+    "pcsx2_reference": "Pinned original PCSX2 SPU2 with pre-transport sample tap (C162)",
+    "full_recording": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C162-reference/tapped/core1-both-dry-wet-final.pcm",
+      "sha256": "dbb101d60c91ec674699983eea135fcf41811345e52ebf95c799ef6377a6f9ee"
+    },
+    "frame_range_half_open": [
+      64,
+      1120
+    ],
+    "frame_count": 1056,
+    "expected_PCM_SHA256": "158184a30928e7b7ef1362ba9eabdfceff6d6b7d7b56168a8f59b4ea92886f9d"
+  },
+  "retained_PCM_state": {
+    "checkpoint_frame": 95,
+    "delivered_before_checkpoint": 64,
+    "pending_frames_at_checkpoint": 31,
+    "checkpoint_IOP_cycles": 72960,
+    "resume_IOP_cycles": 787200,
+    "final_IOP_cycles": 860160,
+    "continuous_and_both_restores_match_whole_IOP": true,
+    "all_1056_stereo_frames_equal_to_reference_range": true
+  },
+  "normal_build": {
+    "command": "build_gs_runner PROJECT PCSX2_ARCHIVE smoke STATE pcsx2",
+    "gate": "python3 scripts/spu2_native_smoke.py --build-dir DIRECTORY/build",
+    "producer_receipt": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C163-official-reviewed/result.json",
+      "sha256": "3abb69b87cd44d882b9c46e9aa05eb9c6c8ece1d06ec151f041049a9301486d9"
+    },
+    "origin": {
+      "file": ".work/gs-wgpu/runners/smoke/aa790104f35eb41623e30d30afe39776d8cb9e8202bef5013c8ca3b5f15946a3/origin.json",
+      "sha256": "7d3512e1e1e77e6a953d3cec7b53cf4def1140394ddca3d08a7028f3e8755a3b"
+    },
+    "standard_SMOKE_result": {
+      "file": ".work/spu2-native/1796005498185094000/result.json",
+      "sha256": "9bc0aa82c53f1a26fe244803b4f367a5402a7d2279d326e73c2f6cf2be705f31"
+    },
+    "producer_recipe": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C163-official-reviewed/run.py",
+      "sha256": "402294427d3dea09b67bf476f662e195f0438bb97859c9d95a61bd88e5cd1e9a"
+    },
+    "verified_component_inputs": 187,
+    "verified_runtime_stage_files": 88,
+    "verified_original_DSP_sources": 21,
+    "owned_gate_process_groups_closed": 18
+  },
+  "regression": {
+    "DMA_state_checks": 136,
+    "fresh_processes": {
+      "dma-fresh": {
+        "complete_IOP_state_equal": true,
+        "state_sha256": "1ade400ca25e344644203c3e6a55749f0d76fb2ce0cd5c4d64c6588ce8789907"
+      },
+      "reverb-fresh": {
+        "complete_IOP_state_equal": true,
+        "state_sha256": "bae60007a07bfbd6ff7418bd38ed40ab80d2aa0e238ee6857a4d3fac9b539042",
+        "PCM_equal": true,
+        "PCM_sha256": "1578d3141379803cef950183d57781ad222fbf6a553beccde809d80ee9cd8cd5"
+      },
+      "core1-reverb-fresh": {
+        "complete_IOP_state_equal": true,
+        "state_sha256": "bdbd1807c76ebac1501f42f2944524eaf218e30c24fc23891d99a871f64b44d3",
+        "PCM_equal": true,
+        "PCM_sha256": "158184a30928e7b7ef1362ba9eabdfceff6d6b7d7b56168a8f59b4ea92886f9d",
+        "reference_PCM_equal": true,
+        "reference_PCM_frame_range": [
+          64,
+          1120
+        ]
+      }
+    },
+    "routing_cases": 24,
+    "routing_byte_comparisons": 160,
+    "IOP_IRQ_cases": 792,
+    "IOP_IRQ_completion_cases": 5148,
+    "EOF_cases": 64
+  },
+  "negative_controls": {
+    "shifted_reference_range_rejected_before_replay": true,
+    "wrong_reference_track_rejected_before_replay": true,
+    "one_sample_early": {
+      "PCM_frames": 1024,
+      "expected_PCM_frames": 1056,
+      "whole_IOP_state_differs": true,
+      "same_PCM_prefix": true,
+      "resume_cycles": 786432
+    },
+    "receipt": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C163-controls/result.json",
+      "sha256": "9db9c65db809a8a11b98c6ffece166ad686b6e9608dfbd1f0f17c6aacc114918"
+    },
+    "recipe": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C163-controls/run.py",
+      "sha256": "e10b7e53d10f5b5d8a17a7d53930ae7b59a2deb791529aefedbf56a5d206dd1f"
+    }
+  },
+  "physical_audio_or_game_played": false,
+  "whole_milestone_qualified": false
+}

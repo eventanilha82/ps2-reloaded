@@ -6,13 +6,15 @@
 #include "iop/iop.hpp"
 #include "iop/kernel.hpp"
 #include "ps2/state.hpp"
-#include "Inputs.hpp"
+#include "Core1Inputs.hpp"
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <span>
 #include <stdexcept>
+#include <string_view>
 #include <vector>
 namespace io = ps2::iop;
 namespace hw = ps2::iop::hw;
@@ -74,6 +76,62 @@ template<class T> void store(const std::filesystem::path& path, const T& data) {
     std::ofstream file(path, std::ios::binary);
     file.write(reinterpret_cast<const char*>(data.data()), data.size() * sizeof(data[0]));
     require(bool(file), "own evidence write failed");
+}
+void check_reverb_restore(const std::filesystem::path& output, bool core1) {
+    constexpr unsigned checkpoint_frames = 95;
+    constexpr unsigned continuation_frames = 1025;
+    constexpr unsigned sample_cycles = 768;
+    constexpr unsigned final_cycles = (checkpoint_frames + continuation_frames) * sample_cycles;
+
+    io::reset();
+    auto* memory = spu::ram();
+    memory[0x3000] = 0x0700;
+    for (unsigned n = 1; n < 8; ++n) memory[0x3000 + n] = 0x1111;
+    const auto cases = core1 ? std::span<const MixInput>(dsp::fixture::kCore1Cases)
+                             : std::span<const MixInput>(dsp::fixture::kCases);
+    const std::string_view name = core1 ? "core1-both-dry-wet" : "reverb-wet-only";
+    const auto input = std::find_if(cases.begin(), cases.end(), [name](const auto& entry) { return name == entry.name; });
+    require(input != cases.end(), "missing reverb input");
+    const auto write = [](unsigned off, unsigned value) { hw::write(0x1f900000 + off, value, 2); };
+    if (core1) {
+        dsp::fixture::seed_core1_voice(memory);
+        dsp::fixture::configure_core1(*input, write);
+    } else {
+        dsp::fixture::configure(*input, write);
+    }
+
+    std::vector<std::int16_t> pcm;
+    spu::set_sink([&](const auto* samples, std::size_t frames) { pcm.insert(pcm.end(), samples, samples + frames * 2); });
+    step(checkpoint_frames * sample_cycles);
+    require(io::cycles() == checkpoint_frames * sample_cycles, "reverb checkpoint scheduler clock differs");
+    require(pcm.size() == 64 * 2, "expected 31 PCM frames pending before checkpoint");
+    const auto first_output_frame = pcm.size() / 2;
+    const auto checkpoint = state();
+    store(output / "reverb-checkpoint.state", checkpoint);
+
+    pcm.clear();
+    step(continuation_frames * sample_cycles);
+    require(io::cycles() == final_cycles, "continuous reverb scheduler clock differs");
+    const auto continuous = state();
+    const auto pcm_continuous = pcm;
+    io::reset();
+    restore(checkpoint);
+    pcm.clear();
+    step(continuation_frames * sample_cycles);
+    require(io::cycles() == final_cycles, "restored reverb scheduler clock differs");
+    const auto resumed = state();
+    spu::set_sink({});
+
+    store(output / "reverb-continuous.state", continuous);
+    store(output / "reverb-resumed.state", resumed);
+    store(output / "pcm-continuous.pcm", pcm_continuous);
+    store(output / "pcm-resumed.pcm", pcm);
+    require(pcm_continuous.size() == 1056 * 2, "pending PCM was not flushed exactly");
+    require(pcm_continuous == pcm, "post-restore reverb/PCM differs");
+    require(continuous == resumed, "complete reverb IOP state differs after restore");
+    std::printf("CASE reverb-partial-PCM-state core=%u input=%s checkpoint=%u pcm_range=[%zu,%zu) complete_IOP_and_PCM_equal=yes\n",
+                unsigned(core1), input->name, checkpoint_frames, first_output_frame,
+                first_output_frame + pcm_continuous.size() / 2);
 }
 }
 int main(int argc, char** argv) {
@@ -179,37 +237,7 @@ int main(int argc, char** argv) {
     require(dma_continuous == dma_resumed, "pending DMA/IRQ complete IOP state differs after restore");
     std::puts("CASE pending-DMA-state complete_IOP_bytes_equal=yes");
 
-    io::reset();
-    auto* memory = spu::ram();
-    memory[0x3000] = 0x0700;
-    for (unsigned n = 1; n < 8; ++n) memory[0x3000 + n] = 0x1111;
-    const auto& input = *std::find_if(dsp::fixture::kCases.begin(), dsp::fixture::kCases.end(),
-        [](const auto& value) { return std::string_view(value.name) == "reverb-wet-only"; });
-    dsp::fixture::configure(input, [](unsigned off, unsigned value) {hw::write(0x1f900000 + off, value, 2);});
-    std::vector<std::int16_t> pcm;
-    spu::set_sink([&](const auto* samples, std::size_t frames) {pcm.insert(pcm.end(), samples, samples + frames * 2);});
-    step(95 * 768);
-    require(pcm.size() == 64 * 2, "expected 31 PCM frames pending before checkpoint");
-    const auto reverb_checkpoint = state();
-    store(output / "reverb-checkpoint.state", reverb_checkpoint);
-    pcm.clear();
-    step(1025 * 768);
-    const auto reverb_continuous = state();
-    const auto pcm_continuous = pcm;
-    io::reset();
-    restore(reverb_checkpoint);
-    pcm.clear();
-    step(1025 * 768);
-    const auto reverb_resumed = state();
-    spu::set_sink({});
-    store(output / "reverb-continuous.state", reverb_continuous);
-    store(output / "reverb-resumed.state", reverb_resumed);
-    store(output / "pcm-continuous.pcm", pcm_continuous);
-    store(output / "pcm-resumed.pcm", pcm);
-    require(pcm_continuous.size() == 1056 * 2, "pending PCM was not flushed exactly");
-    require(pcm_continuous == pcm, "post-restore reverb/PCM differs");
-    require(reverb_continuous == reverb_resumed, "complete reverb IOP state differs after restore");
-    std::puts("CASE reverb-partial-PCM-state complete_IOP_and_PCM_equal=yes");
+    check_reverb_restore(output, false);
 
     const auto intact = dsp::save();
     for (unsigned mode = 0; mode < 3; ++mode) {
@@ -228,6 +256,8 @@ int main(int argc, char** argv) {
     try {start(0, 0x1ffff0, 8, true);} catch (const std::runtime_error&) {refused = true;}
     require(refused, "unqualified wrapped IOP span was not refused");
     std::puts("CASE unqualified-IOP-wrap refused_not_accepted=yes");
+    std::filesystem::create_directory(output / "core1");
+    check_reverb_restore(output / "core1", true);
     require(!io::kernel::current() && io::g_cpu.pc == 0, "guest CPU executed");
     std::printf("EXPLICIT_STOP: own live-runtime DMA/state checks complete checks=%u\n", checks);
 }

@@ -417,9 +417,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   diferenças estritas de roteamento/envelope preservadas, sem alterar o mixer.
   [Método e falhas](evidence/spu2-routing.json).
 - [x] Qualificar a candidata DSP original em ARM64 no IOP real: targets
-  Rust/CMake explícitos, 20 entradas/120 arquivos iguais à referência,
-  115 checks DMA/IRQ/estado e duas retomadas em processos novos.
-  Sem adoção pelos jogos. [Escopo](evidence/spu2-runtime-bridge.json).
+  Rust/CMake explícitos, 24 entradas/144 arquivos iguais à referência,
+  136 checks DMA/IRQ/estado e três retomadas em processos novos.
+  [Roteamento](evidence/spu2-core1-routing.json) ·
+  [Retomada](evidence/spu2-core1-restore.json).
 - [x] Seleção SPU2 no Rust/CLI/CMake: candidata opt-in, identidade de cache,
   receipt e log; formatos v26/v27 separados e leitores legados preservados. CLI com programa próprio,
   compatibilidade de receipt antigo e loads dos dois jogos conferidos.
@@ -432,9 +433,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Sem novos ciclos; não constitui escuta/AV sync. [C53](evidence/spu2-producer-eof.json).
 - [ ] Corrigir e validar roteamento seco/molhado, passagem entre núcleos e
   reverb SPU2, reutilizando DSP original. O teste ARM64 cobre quatro casos
-  do núcleo 1 com variações de entrada externa, voz local e reverb. Faltam
-  ampliar a cobertura nos jogos, avaliar interpolação/envelope e conferir
-  escuta, AV sync e clocks. [Prova do componente](evidence/spu2-core1-routing.json).
+  do núcleo 1 com variações de entrada externa, voz local e reverb. A
+  retomada preserva estado e clock IOP e confere o PCM com a captura do PCSX2.
+  Faltam ampliar a cobertura nos jogos, avaliar interpolação/envelope e
+  conferir escuta, AV sync e clocks. [Prova do componente](evidence/spu2-core1-restore.json).
 - [ ] No renderer vigente, resolver o controle POINT/STQ em 3× e validar
   capacidade/alocação das listas de bins; cargas extremas precisam de divisão
   ou recusa explícita, mantendo a ordem.

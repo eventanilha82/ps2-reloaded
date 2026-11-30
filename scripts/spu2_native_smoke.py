@@ -47,6 +47,50 @@ def check_routing(binary, work, env, suite, spec):
     return rows
 
 
+def check_state_replays(binary, work, env, core1_reference):
+    state = work / "state"
+    state.mkdir()
+    text = bounded([str(binary), str(state)], work, env, "state", 30)
+    stop = re.findall(r"^EXPLICIT_STOP: own live-runtime DMA/state checks complete checks=(\d+)$", text, re.M)
+    reverb_cases = re.findall(r"^CASE reverb-partial-PCM-state core=([01]) input=(\S+) checkpoint=(\d+) "
+                              r"pcm_range=\[(\d+),(\d+)\) complete_IOP_and_PCM_equal=yes$", text, re.M)
+    if stop != ["136"] or [case[0] for case in reverb_cases] != ["0", "1"]:
+        raise RuntimeError("DMA/state checks did not finish their intended scope")
+
+    _, stimulus, *frames = reverb_cases[1]
+    checkpoint, first, last = map(int, frames)
+    if (not 0 <= first <= checkpoint < last or
+            core1_reference["checkpoint_frame"] != checkpoint or
+            core1_reference["output_frame_range"] != [first, last] or
+            core1_reference["reference_stream"] != stimulus + "-final.pcm"):
+        raise RuntimeError("Core 1 reference PCM identity or range differs from the state check")
+    cases = (("dma-fresh", state, "dma", 1000),
+             ("reverb-fresh", state, "reverb", 1025 * 768),
+             ("core1-reverb-fresh", state / "core1", "reverb", (last - checkpoint) * 768))
+    fresh = {}
+    for label, previous, stem, cycles in cases:
+        directory = work / label
+        directory.mkdir()
+        output = bounded([str(binary), str(directory), str(previous / (stem + "-checkpoint.state")), str(cycles)],
+                         work, env, label, 30)
+        if "EXPLICIT_STOP: own fresh-process SPU2 state replay complete" not in output:
+            raise RuntimeError("Fresh-process SPU2 replay did not complete: " + label)
+        actual = (directory / "replayed.state").read_bytes()
+        expected = (previous / (stem + "-continuous.state")).read_bytes()
+        row = {"complete_IOP_state_equal": actual == expected, "state_sha256": hashlib.sha256(actual).hexdigest()}
+        if stem == "reverb":
+            pcm = (directory / "replayed.pcm").read_bytes()
+            pcm_sha256 = hashlib.sha256(pcm).hexdigest()
+            row["PCM_equal"] = pcm == (previous / "pcm-continuous.pcm").read_bytes()
+            row["PCM_sha256"] = pcm_sha256
+            if label == "core1-reverb-fresh":
+                row["reference_PCM_equal"] = (len(pcm) == (last - first) * 4 and
+                                              pcm_sha256 == core1_reference["pcm_sha256"])
+                row["reference_PCM_frame_range"] = [first, last]
+        fresh[label] = row
+    return int(stop[0]), fresh
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", type=Path, required=True,
@@ -102,9 +146,7 @@ def main():
     binding = {str(origin_path): sha(origin_path), str(reference_path): sha(reference_path),
                str(irq_reference_path): sha(irq_reference_path)}
     work = ROOT / ".work/spu2-native" / str(time.time_ns())
-    for directory in (work, work / "home", work / "tmp", work / "cache",
-                      work / "state", work / "dma-fresh",
-                      work / "reverb-fresh", work / "irq", work / "eof"):
+    for directory in (work, work / "home", work / "tmp", work / "cache", work / "irq", work / "eof"):
         directory.mkdir(parents=True)
     env = {"PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
            "HOME": str(work / "home"), "TMPDIR": str(work / "tmp"),
@@ -134,27 +176,12 @@ def main():
         bounded(["/usr/bin/codesign", "--verify", "--strict", str(binary)], work, env, name + "-verify", 15)
     results = {suite: check_routing(routing, work, env, suite, spec) for suite, spec in reference["suites"].items()}
     accepted = all(item["equal"] for rows in results.values() for case in rows for item in case["streams"].values())
-    text = bounded([str(state), str(work / "state")], work, env, "state", 30)
-    stop = re.findall(r"EXPLICIT_STOP: own live-runtime DMA/state checks complete checks=(\d+)", text)
-    if len(stop) != 1 or int(stop[0]) != 115:
-        raise RuntimeError("DMA/state checks did not finish their intended scope")
-    fresh = {}
-    for label, stem, cycles in (("dma-fresh", "dma", 1000), ("reverb-fresh", "reverb", 787200)):
-        output = bounded([str(state), str(work / label),
-                          str(work / "state" / (stem + "-checkpoint.state")), str(cycles)],
-                         work, env, label, 30)
-        if "EXPLICIT_STOP: own fresh-process SPU2 state replay complete" not in output:
-            raise RuntimeError("Fresh-process SPU2 replay did not complete")
-        actual = work / label / "replayed.state"
-        expected = work / "state" / (stem + "-continuous.state")
-        row = {"complete_IOP_state_equal": actual.read_bytes() == expected.read_bytes(),
-               "state_sha256": sha(actual)}
-        if stem == "reverb":
-            pcm = work / label / "replayed.pcm"
-            row["PCM_equal"] = pcm.read_bytes() == (work / "state/pcm-continuous.pcm").read_bytes()
-            row["PCM_sha256"] = sha(pcm)
-        accepted &= row["complete_IOP_state_equal"] and row.get("PCM_equal", True)
-        fresh[label] = row
+    stream = reference["core1_restore"]["reference_stream"]
+    if not any(stream in case["streams"] for case in results["core1"]):
+        raise RuntimeError("Missing frozen core 1 routing stream for state comparison")
+    state_checks, fresh = check_state_replays(state, work, env, reference["core1_restore"])
+    accepted &= all(row["complete_IOP_state_equal"] and row.get("PCM_equal", True) and
+                    row.get("reference_PCM_equal", True) for row in fresh.values())
     output = bounded([str(irq), str(work / "irq")], work, env, "irq", 30)
     marker = ("EXPLICIT_STOP: own live IOP IRQ-register capture complete "
               f"cases={irq_reference['cases']} completions={irq_reference['completion_cases']}")
@@ -189,7 +216,7 @@ def main():
     report = {"format": 1, "strict_equal": accepted, "reference_sha256": sha(reference_path),
               "component_inputs": inputs, "staged_runtime_files": origin["stage_files"],
               "original_DSP_files_verified": source_pin["files"],
-              "routing": results, "DMA_state_checks": int(stop[0]),
+              "routing": results, "DMA_state_checks": state_checks,
               "fresh_processes": fresh, "test_binary_sha256": {"routing": sha(routing), "state": sha(state), "irq": sha(irq), "eof": sha(eof)},
               "EOF_cases": eof_cases, "EOF_reference": "extended/reverb-wet-only-final.pcm",
               "IOP_IRQ_cases": irq_reference["cases"],
@@ -203,7 +230,7 @@ def main():
     (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({"result": str((work / "result.json").relative_to(ROOT)),
                       "strict_equal": accepted, "own_routing_cases": sum(len(rows) for rows in results.values()),
-                      "DMA_state_checks": int(stop[0]), "fresh_processes": 2,
+                      "DMA_state_checks": state_checks, "fresh_processes": len(fresh),
                       "IOP_IRQ_cases": irq_reference["cases"],
                       "IOP_IRQ_completion_cases": irq_reference["completion_cases"],
                       "EOF_cases": len(eof_cases)}, indent=2))

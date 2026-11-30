@@ -85,9 +85,12 @@ Twenty-four own inputs match 144 reference files and 16 MMIO transcripts
 byte for byte, including whole RAM, buses, ENVX and pre-transport PCM. The
 four added cases exercise core 1 reverb with input from core 0 and a local
 voice on dry and wet routes. The external-wet-only control goes silent when
-the effect is disabled. The 115 DMA/IRQ/state checks use the actual IOP
-scheduler and hardware. Two fresh-process resumptions retain complete IOP
-state, with identical PCM in the reverb resumption. [Evidence](../evidence/spu2-core1-routing.json).
+the effect is disabled. The 136 DMA/IRQ/state checks use the actual IOP
+scheduler and hardware. DMA and reverb on both cores retain whole state
+in fresh processes. In the core 1 case, saving after 95 frames retains
+31 pending frames. Resuming delivers the 1,056 stereo frames in the
+original recording's `[64, 1120)` range. [Routing](../evidence/spu2-core1-routing.json) ·
+[Resumption and control](../evidence/spu2-core1-restore.json).
 
 The default path retains the previous SPU2, which still fails the diagnostic above.
 The candidate refuses DMA crossing the contiguous IOP backing end; mirrored

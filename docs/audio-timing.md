@@ -88,9 +88,12 @@ transcrições MMIO por byte, incluindo RAM inteira, barramentos, ENVX e PCM
 pré-transporte. Os quatro casos adicionais exercitam o reverb do núcleo 1
 com entrada do núcleo 0 e voz local em rotas seca e molhada. O controle com
 apenas a entrada externa molhada fica silencioso ao desligar o efeito.
-Os 115 checks de DMA/IRQ/estado usam o scheduler e o hardware IOP reais.
-Duas retomadas em processos novos preservam o estado IOP inteiro, com PCM
-idêntico na retomada de reverb. [Evidência](evidence/spu2-core1-routing.json).
+Os 136 checks de DMA/IRQ/estado usam o scheduler e o hardware IOP reais.
+As retomadas de DMA e de reverb dos dois núcleos preservam o estado inteiro
+em processos novos. No caso do núcleo 1, o save após 95 quadros conserva
+31 quadros pendentes. A retomada entrega os 1.056 quadros estéreo do
+intervalo `[64, 1120)` da captura original. [Roteamento](evidence/spu2-core1-routing.json) ·
+[Retomada e controle](evidence/spu2-core1-restore.json).
 
 O fluxo padrão continua com o SPU2 anterior e o diagnóstico acima continua
 reprovado. A candidata recusa DMA que cruza o fim do backing contíguo IOP;
