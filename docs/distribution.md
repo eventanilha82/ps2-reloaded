@@ -271,7 +271,11 @@ PCSX2 e do ambiente Python usado para preparar CMake/Ninja. O produtor ainda
 usa Rust, Python e as ferramentas de desenvolvimento do macOS instalados.
 
 Cinco dylibs do conjunto atual declaram macOS 27.0 como versão mínima no
-Mach-O. Esse é o piso dos insumos GS/Metal aceitos pelo produtor.
+Mach-O. Esse é o piso dos insumos GS/Metal aceitos pelo produtor. No C189,
+o teste bloqueia os caminhos locais desses insumos durante a produção e
+confere os 4.008 arquivos por hash no ZIP retido. Uma extração nova passa
+pelo bootstrap, build, boots a 1×/2× e retomadas integrais em 1×.
+[Prova do pacote e escopo](evidence/macos-metal-pinned-inputs.json).
 
 Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:

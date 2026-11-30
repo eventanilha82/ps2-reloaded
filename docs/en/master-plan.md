@@ -550,6 +550,11 @@ stretched output does not satisfy the requirement.
   retains it after qualifying a fresh extraction. The extracted CLI passes
   1×/2× boots, 1× whole-state resumes, and deadline cleanup.
   [ARM64 candidate](../evidence/macos-metal-producer.json).
+  In C189, the producer uses `--gs-input-package` to repeat the proof with
+  4,008 verified inputs from an earlier extraction. The producer runs with
+  local input paths blocked. The extracted CLI confirms execution and
+  process shutdown on the host. Ad hoc signing on the same prepared Mac.
+  [Production from package inputs](../evidence/macos-metal-pinned-inputs.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

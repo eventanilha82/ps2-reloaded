@@ -554,6 +554,11 @@ esticar a saída não atende ao critério.
   qualificar uma extração nova. A CLI extraída passa os boots em 1×/2×, as
   retomadas integrais em 1× e o deadline com o grupo encerrado.
   [Candidato ARM64](evidence/macos-metal-producer.json).
+  No C189, o produtor usa `--gs-input-package` para repetir a prova com
+  4.008 insumos verificados de uma extração anterior. O isolamento bloqueia
+  os caminhos locais no produtor, e a CLI extraída confirma a execução e
+  o encerramento no host. Assinatura ad hoc no mesmo Mac preparado.
+  [Produção com insumos do pacote](evidence/macos-metal-pinned-inputs.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

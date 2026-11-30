@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "C189",
+  "date": "2026-11-30",
+  "scope": "Clean macOS ARM64 Metal candidate produced from the verified inputs of an earlier extracted ZIP; exact retained archive exercised with own synthetic ISO.",
+  "source_commit": "390285a1d89eef43b8a9202afd4151a82e86633a",
+  "host_os": "27.2.1",
+  "donor_archive": {
+    "file": "dist/ci/macos-aarch64/eea833aeca5d5a71fe534855a44b8638d914d652-1796035802887563000/ps2-reloaded-macos-arm64-1796035555405298000.zip",
+    "sha256": "3b1077c390478689c5505d1dfff8251fd82c893795488c5c80fbf27a875772a7"
+  },
+  "packaged_inputs_byte_identical": {
+    "GS_and_dependencies": 101,
+    "CMake_Ninja": 3907
+  },
+  "archive": {
+    "file": "dist/ci/macos-aarch64/390285a1d89eef43b8a9202afd4151a82e86633a-1796042933404743000/ps2-reloaded-macos-arm64-1796042698615049000.zip",
+    "sha256": "d87c5e592b0b9eb57a7cb5bb8e211f979f5b49ab6504c3ffa6e58634c36ec38c"
+  },
+  "receipt": {
+    "file": "dist/ci/macos-aarch64/390285a1d89eef43b8a9202afd4151a82e86633a-1796042933404743000/candidate-receipt.json",
+    "sha256": "fcc0e2a84408f29f0a045d196cd89b451cc533feb1b7805e4a3ab2d10388546b"
+  },
+  "package_files": 4800,
+  "signing": "ad-hoc-local",
+  "notarized": false,
+  "producer_report": {
+    "file": ".work/m7-closeout/2026-11-30/C189-producer/smoke-clean/result.json",
+    "sha256": "0ac96efcb813c40c59e0a8ab9cdd063c12931d2add1e9904f6be06ca636ec514"
+  },
+  "processes": {
+    "file": ".work/m7-closeout/2026-11-30/C189-producer/smoke-clean/processes.json",
+    "sha256": "d4684c40837e841264a78c03d670eed50c16ead53931fd505e45f112db487744"
+  },
+  "isolation": {
+    "policy": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/without-local-gs.sb",
+      "sha256": "6a229b5c6c572907da2002d98e76ac0ef268e48a943163e9ab974054e9dcd9ad"
+    },
+    "setup": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/input.json",
+      "sha256": "16f6da41c1ef10baf98cac4a86b7b6f98360dee83be0e3b30c3af7f0d2a1080e"
+    },
+    "proof_driver": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/isolate-producer.py",
+      "sha256": "565f504b79987c53c68b42effe3a2463aeee2439aa465130a7b3d9d408c26aeb"
+    },
+    "input_control": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/full-denial-inputs.json",
+      "sha256": "69f01c847ee8942bd9bf89ebae2b723cdc2e8599b6412dd8218cc4fe91814e92"
+    },
+    "legacy_failure": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/legacy-denied.log",
+      "sha256": "b06cbd715fb46cc6b54c821b6f16b615a620725212e85b3ddc137ea3ea014f88"
+    },
+    "proof_Rust_zstd_from_verified_donor": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/rustc-with-package-zstd",
+      "sha256": "e65cd7b5dda379b027abcf55c47941253024bcccad7fe19a987a6bcc43e33a7c"
+    },
+    "sandboxed_consumer_observer_failure": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/smoke-isolated/actual-consumer-native-ISO.stderr",
+      "sha256": "49dfe934b4a44351deec86bc484894a62d5caf52bcba41a08b62dc0dac101736"
+    },
+    "same_extracted_CLI_host_retry": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/timeout-retry-host/result/result.json",
+      "sha256": "8f5fe31deba90f4093e8ff027df12338e54f7ba1d94d858d20744fd68dedd189"
+    },
+    "limits": "The proof applies input denial only to the producer. The installed Rust compiler reads the verified donor Zstd through the proof harness. The consumer runs on the host so its supervisor can observe the native child."
+  },
+  "min_macos_inputs": {
+    "minimum": "27.0",
+    "dylibs": {
+      "share/gs-macos/lib/libbrotlicommon.1.dylib": {
+        "minimum": "27.0",
+        "sha256": "1422180cea6ccf23875d18b0b043d49d43566c750af0b123c21c8eb97cf0c7c9"
+      },
+      "share/gs-macos/lib/libbrotlidec.1.dylib": {
+        "minimum": "27.0",
+        "sha256": "9552b5224a03b01c179e72f810b2859bf49d36cd32ad3af7880618edfa13b5bf"
+      },
+      "share/gs-macos/lib/libfreetype.6.dylib": {
+        "minimum": "27.0",
+        "sha256": "1bf70387c4ef59accba8116c847cb87d2018ded2672db551686b95dce4c5d931"
+      },
+      "share/gs-macos/lib/libjpeg.8.dylib": {
+        "minimum": "27.0",
+        "sha256": "14f622f5c236df60a7f97b3146785497f990a39f0481d4a53ccc0e5cb8a0df3d"
+      },
+      "share/gs-macos/lib/libpng16.16.dylib": {
+        "minimum": "27.0",
+        "sha256": "90d0355e32b2a6bda0d9556b7f93b7c0cadc99815944ba83145c901b4787ae73"
+      },
+      "share/gs-macos/lib/libsharpyuv.0.dylib": {
+        "minimum": "26.0",
+        "sha256": "0de28035c9e770feee00c84fbb023b96c572ef06e86b52aa4a009a9c87462c1f"
+      },
+      "share/gs-macos/lib/libwebp.7.dylib": {
+        "minimum": "26.0",
+        "sha256": "d052b4517bb0183a40165f41d9b0d29a90cea9709bd586d477ca1f35fa557a9e"
+      },
+      "share/gs-macos/lib/libzstd.1.dylib": {
+        "minimum": "26.0",
+        "sha256": "e2847c4613b386683c234913ae3b7b04299254096caf7616e3b3cd9bb97a39ab"
+      }
+    }
+  },
+  "consumer": {
+    "ISO_SHA256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "report_SHA256": "9b66d7ccc31cdd09460a452ba0c23fb83b507096125b849d13567c247b10e73a",
+    "launcher_SHA256": "997db783c09f30f2fea4962d3f9480d4653a3f8f2004bd427663ae90a5f70aff",
+    "boots": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "5d48b208ebb993f10fcbfbe7150d9ec979d14e34fde9575c785a25f7b07ee34d",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "b5e3433c09bebc8349f08e947dd9c4b70e9e08e2bcb5fd2fc4fbf3cd27ae7ca4",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "whole_state_resumed": true,
+    "terminal_state_resumed": true,
+    "no_GPU_refused": true,
+    "extracted_CLI_options_passed": true,
+    "Rust_build_not_used": true,
+    "closed_producer_processes": 18,
+    "closed_native_processes": 66
+  },
+  "local_suite": {
+    "command": "scripts/check.sh --native",
+    "exit": 0,
+    "python_tests": 124,
+    "differential_suites": 18,
+    "CRT_runs": 30,
+    "log": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/check-native.log",
+      "sha256": "45e9bc3f5999d1424e39b22361cef672cbb167a2cb2266b5fd4738c2cde1df0b"
+    }
+  },
+  "limits": "One prepared Apple Silicon host, ad hoc signing, and an existing verified input package. Separate-host installation, retail sessions, physical AV/FPS, notarization and Linux/Windows remain separate."
+}

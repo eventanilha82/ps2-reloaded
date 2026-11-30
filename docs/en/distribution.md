@@ -274,6 +274,10 @@ The producer still uses installed Rust, Python, and macOS development tools.
 
 Five dylibs in the current set declare a macOS 27.0 minimum in their Mach-O
 headers. That is the deployment floor of the producer's current GS/Metal inputs.
+C189 blocks local input paths during production and checks all 4,008 files
+by hash in the retained ZIP. A fresh extraction passes bootstrap, build,
+1×/2× boots, and 1× whole-state resumes.
+[Package proof and scope](../evidence/macos-metal-pinned-inputs.json).
 
 After checking the inventory and running bootstrap, opt-in consumption uses
 the same CLI actions:
