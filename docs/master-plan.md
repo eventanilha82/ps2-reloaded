@@ -320,14 +320,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   por retomadas, os 460 quadros somam 2.263.255.200 ciclos de EE nos dois.
   No Reloaded, o boot contínuo coincide com o segmentado nas 99 capturas
   comuns e no estado final. No PCSX2, 15 de 73 capturas coincidem e o
-  estado final diverge. O próximo save segue aberto.
+  estado final diverge. Esse replay termina antes do próximo save.
   [Tirolesa](evidence/gow2-hand-cavern-zipline.json).
   Do mesmo slot, ambos atravessam a porta em forma de capacete e chegam ao
   combate no pátio nevado em boots contínuos. Depois da tirolesa, o
   Reloaded conserva o estado final e 25/25 capturas em comum com as
   retomadas. No PCSX2, nenhuma das 25 capturas coincide e o estado final
   diverge. Ambos voltam ao pátio pelo menu de derrota e preservam o cartão.
-  O próximo altar segue aberto.
   [Pátio nevado](evidence/gow2-snow-yard.json).
   Em 240 quadros com controle neutro após a tirolesa, o Reloaded
   conserva as quatro capturas amostradas e o estado integral ao retomar.
@@ -340,9 +339,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Reloaded. Dois boots do slot 5 repetem as 96 capturas e o estado final.
   Na comparação com as retomadas, 26 de 65 capturas coincidem, o estado
   final diverge e o contador EE termina com um ciclo de diferença. A
-  versão por retomadas atravessa a faixa estreita e chega ao topo. O próximo
-  altar e a rota recuperada no PCSX2 seguem abertos.
+  versão por retomadas atravessa a faixa estreita e chega ao topo. A rota
+  recuperada no PCSX2 segue aberta.
   [Rota do penhasco](evidence/gow2-healed-cliff-route.json).
+  Depois do topo, o Reloaded passa por Prometeu e pelo paredão por retomadas.
+  Em Fire of Olympus, o menu original grava no slot vazio 6 de uma cópia
+  do cartão. Ambos os runtimes carregam esse save em processos novos e
+  voltam ao altar. O slot 5 permanece utilizável no Reloaded. A travessia
+  contínua e a gravação própria do PCSX2 nesse altar seguem abertas.
+  [Fire of Olympus](evidence/gow2-fire-of-olympus-save.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

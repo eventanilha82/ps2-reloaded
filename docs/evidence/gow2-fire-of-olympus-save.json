@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "id": "C203",
+  "game": "God of War II SCUS_974.81",
+  "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+  "checkpoint": "Fire of Olympus",
+  "configuration": {
+    "reloaded": "macOS ARM64 AOT, GS/Metal 2x, PCSX2 SPU2, VU JIT disabled",
+    "pcsx2": "PCSX2 2.8.2 x86_64, software GS at 1x, original EE recompiler",
+    "session": "Offscreen. Ordinary pad inputs and isolated copies of one memory card.",
+    "reloaded_build": {
+      "file": ".work/m5-campaign/2026-11-30/C194/current-build.json",
+      "sha256": "781c3eea4ce37b05f2a78ad167711e33e000830d0e7e069d27a347140542f9e9"
+    },
+    "reloaded_driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/native.py",
+      "sha256": "7bb984c7f4441bf61489686a2ff73393e23302dc2a2e5ee81eef6e60bac47c0b"
+    },
+    "pcsx2_driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/reference.py",
+      "sha256": "08dbb7ce0b34aadedc6f148e97d73bdbc042ce1b24498a179931d6fcd0582c2d"
+    }
+  },
+  "route_from_restores": {
+    "origin": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c201-yard-upper-right-lock/result.json",
+      "sha256": "1086656cbe57588d439f5938619b8bbb7f987078b3d842257ef50664d05627f4"
+    },
+    "continuation": {
+      "file": ".work/m5-campaign/2026-11-30/C203-fire-save-continuation.json",
+      "sha256": "8e822e8481afd4390d2b449f3ea6fd719f5f0828d75faf5d48f2defa75f549ea"
+    },
+    "prometheus_hangs": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c201-prometheus-drop2/frames/frame_23760.ppm",
+      "sha256": "3520d0e1e5b08ed130cb3e47b259ee81204bbdc0b9dbec9606441bc9ced067f9"
+    },
+    "chain_descent": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c201-prometheus-chain-depth/frames/frame_25020.ppm",
+      "sha256": "64c44005068bb06e7107e119c6307b49e77e4f08987e8b5aab09029ddffca6b3"
+    },
+    "wall_combat": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c201-wall-descent/frames/frame_30000.ppm",
+      "sha256": "cbd333607e4c0cfd19700903aa64c4c63154a746f9cfb4fe57dc574630aeb1be"
+    },
+    "next_altar": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c201-wall-seam-jump/frames/frame_32520.ppm",
+      "sha256": "3b677df42a7ee51be76ecf9586d2ab5fc1e3edfd807313366102951cdc7d9442"
+    }
+  },
+  "disk_save": {
+    "slot": 6,
+    "write": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-write/result.json",
+        "sha256": "eacc3785ff3ba9862d7a681e76dc97b79b3973b2c5fe9292980460c64c7251e5"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-write/command.json",
+        "sha256": "dfafadcb44e18181ea4f3d2c8958d1fd56350373df75a47439b4c0a2816ab9dc"
+      },
+      "stop": [
+        33713,
+        165871990804,
+        "frame limit reached"
+      ]
+    },
+    "empty_slot_before_write": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot-select/frames/frame_33150.ppm",
+      "sha256": "1154524d5c0d5f655a3ba419291d60d9468e16093c594645f9cae33132948598"
+    },
+    "write_confirmed": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-write/frames/frame_33425.ppm",
+      "sha256": "90838724e0492a79d51d02e4be816e193877f82b297b8db2cfcec82bd92929a6"
+    },
+    "input_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+      "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+    },
+    "written_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-write/card.ps2",
+      "sha256": "a2125b9c0ad031b35b966be0d08346010c2373c1d8df9709a89e2845109d7fff"
+    },
+    "size_bytes": 8650752,
+    "changed_bytes": 11013,
+    "changed_raw_pages_528_bytes": 45
+  },
+  "cold_loads": {
+    "reloaded_slot_6": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-read/result.json",
+        "sha256": "c5c5615cd1fb130903d2c4f845f53e2db7609c48325dc30be6eb96f2a0159f48"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-read/command.json",
+        "sha256": "c3b0a02eff1acde67840edb7b2e8ddc8f5381c9958f306a6008e3b9404b3e24b"
+      },
+      "stop": [
+        2601,
+        12797217363,
+        "frame limit reached"
+      ],
+      "selected": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-read/frames/frame_01050.ppm",
+        "sha256": "148c91ad9f734da6245d4ab6be49bc309480306ee7b80b1566db76541a804611"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-read/frames/frame_02550.ppm",
+        "sha256": "05a77510b083ac5e416c61fc02da3b5a4b5cb439b200ef3f7f8267d4e2da6704"
+      }
+    },
+    "pcsx2_slot_6": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c203-slot6-read/result.json",
+        "sha256": "2e3617be1da3d3a742d2fc40f8b9d2a90913d18fc86ad7bda1985e63e8fd81bc"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c203-slot6-read/command.json",
+        "sha256": "a9aac36edc139542e2850eec1ff969f9e97c51393f465f398093d66a91cbc9f5"
+      },
+      "stop": [
+        3400,
+        16728058791,
+        "frame limit reached"
+      ],
+      "selected": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c203-slot6-read/frames/God of War II_frame02000.png",
+        "sha256": "201bfac212398b51277b3e0650214558fe0aef04abdba9554559fa93fd5a9736"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c203-slot6-read/frames/God of War II_frame03300.png",
+        "sha256": "06dd8b923c453a51c9cbcbc7f337042ebeb949275e370bae3a8b1c73abfbd202"
+      }
+    },
+    "reloaded_previous_slot_5": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-preserved-slot5/result.json",
+        "sha256": "44a42762fd8c92c6bb1e10f8f59018b784879f9c3cf2a77791d8dd1a008552e7"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-preserved-slot5/command.json",
+        "sha256": "9abfee5721e119e066babef7336ac19372db41dd08f4d9164ade01d92c14fc29"
+      },
+      "stop": [
+        2601,
+        12797217364,
+        "frame limit reached"
+      ],
+      "selected": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-preserved-slot5/frames/frame_01100.ppm",
+        "sha256": "ba49d9d1325778d9e6fa43d3bb2b3dcf1d579456bcd2eb11f831f01f1e5e27ef"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-preserved-slot5/frames/frame_02600.ppm",
+        "sha256": "ca67339937a96449f6334d03b3a90827ed8fa57e67ca82883f57d37cfe02fbf9"
+      }
+    }
+  },
+  "navigation_control": {
+    "run": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c203-native-slot6-read/result.json",
+        "sha256": "a12bbe3c7d39a49f961d15f97a9b8501a10010bc20a50c22ee3ca3fa822f6058"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c203-native-slot6-read/command.json",
+        "sha256": "066884467a6109b7f138a877aa41f5425517ecdfb002308310002b76367dc083"
+      },
+      "stop": [
+        3400,
+        16728058791,
+        "frame limit reached"
+      ]
+    },
+    "selection_after_two_extra_right_inputs": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c203-native-slot6-read/frames/God of War II_frame02200.png",
+      "sha256": "81dfad30cf37ae59998158d47bc495baf0228cecd490b99ba80ef66c2c7222ad"
+    },
+    "note": "The two extra inputs select the empty slot 8; the control did not load slot 6."
+  },
+  "limits": [
+    "The route from the top of the cliff uses Reloaded snapshot restores. Three fresh menu loads use only disk cards.",
+    "PCSX2 reads Reloaded's slot 6. The PCSX2 route to this altar and an independent PCSX2 save remain open.",
+    "Same-checkpoint observations do not establish image, timing, audio or whole-state equality across runtimes."
+  ]
+}

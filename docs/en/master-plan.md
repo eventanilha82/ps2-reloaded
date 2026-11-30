@@ -321,14 +321,13 @@ open while independent work may continue.
   descent, 460 frames total 2,263,255,200 EE cycles on both runtimes.
   Reloaded's continuous run matches its segmented run in all 99 shared
   captures and the final state. PCSX2 matches 15 of 73 captures and its
-  final state differs. The next save remains open.
+  final state differs. This replay stops before the next save.
   [Zipline](../evidence/gow2-hand-cavern-zipline.json).
   From the same slot, both runtimes pass the helmet door and reach the
   snowy yard fight in continuous boots. After the zipline, Reloaded
   retains the final state and 25/25 captures shared with its restored
   route. PCSX2 matches zero of 25 and its final state differs. Both
   return to the yard from the death menu and preserve the card.
-  The next altar remains open.
   [Snowy yard](../evidence/gow2-snow-yard.json).
   Over 240 neutral-input frames after the zipline, Reloaded retains all
   four sampled captures and the whole state when restored. Two continuous
@@ -342,8 +341,14 @@ open while independent work may continue.
   the final state. Across the boot and restored routes, 26 of 65 captures
   match, the final state differs and the terminal EE count differs by one
   cycle. The restored route crosses the narrow ledge and reaches the top.
-  The next altar and the recovered-health route in PCSX2 remain open.
+  The recovered-health route in PCSX2 remains open.
   [Cliff route](../evidence/gow2-healed-cliff-route.json).
+  After the cliff top, Reloaded passes Prometheus and climbs down the wall
+  using checkpoint restores. At Fire of Olympus, the original menu writes
+  to empty slot 6 on a card copy. Both runtimes load that save in fresh
+  processes and return to the altar. Slot 5 remains usable in Reloaded.
+  The continuous route and a save made by PCSX2 at this altar remain open.
+  [Fire of Olympus](../evidence/gow2-fire-of-olympus-save.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
