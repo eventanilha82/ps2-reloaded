@@ -194,7 +194,7 @@ def main():
                      [sys.executable, str(project / 'scripts/gs_iso_smoke.py'),
                       '--consumer-project', str(project), '--source-archive', str(copied_archive),
                       '--cli', str(executable), '--work', str(project / '.work/consumer-native-proof'),
-                      '--virtual-window'], project, seconds=1200)
+                      '--virtual-window', '--cli-options'], project, seconds=1200)
         decoder = json.JSONDecoder()
         candidates, offset = [], 0
         while (begin := output.find('{', offset)) >= 0:
@@ -217,6 +217,13 @@ def main():
                 native_proof['doctor']['before_build_state'] != 'pending' or
                 native_proof['doctor']['CLI_SHA256'] != digest(executable)):
             raise RuntimeError('Extracted native proof identity, source or compiler independence differs')
+        option_effects = native_proof.get('extracted_CLI_option_effects')
+        if (not isinstance(option_effects, dict) or option_effects.get('passed') is not True or
+                option_effects.get('CLI_SHA256') != digest(executable) or option_effects.get('host_os') != 'linux' or
+                option_effects.get('host_arch') != 'x86_64' or
+                option_effects.get('script_SHA256') != digest(project / 'scripts/cli_options_smoke.py') or
+                option_effects.get('result_SHA256') != digest(report_path.parent / 'cli-options/result.json')):
+            raise RuntimeError('Extracted Linux CLI option proof differs from the package or report')
         owned_processes = [json.loads(path.read_text()) for path in report_path.parent.rglob('*-process.json')]
         if not owned_processes or any(p.get('reaped') is not True or p.get('group_absent') is not True or
                                       p.get('forced_kill') is not False for p in owned_processes):

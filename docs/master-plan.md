@@ -578,6 +578,8 @@ esticar a saída não atende ao critério.
   deadline e limites de descoberta. A continuação nativa direta tem
   [prova Mac/ambos os mixers](evidence/native-incremental.json); repetição
   Linux/Windows, jogos e demais combinações permanecem abertas.
+  O gate de opções faz parte da prova do candidato Linux extraído.
+  [Controle Mac e execução Linux pendente](evidence/linux-package-cli-options-gate.json).
 - [ ] Qualificar assinatura Developer ID e notarização quando aplicáveis
   ao canal de distribuição. O candidato local usa assinatura ad hoc.
   A identidade Developer ID segue pendente neste ambiente.

@@ -65,6 +65,12 @@ controls with the mixed-case variant and the test included in the ZIP. The
 supervisor observed the process group while the binary ran isolated and
 offline. The inventory remained intact. [Package proof](../evidence/macos-stock-bootstrap-consumer.json).
 
+The Linux package gate runs this test from the extracted installation,
+using its CLI and owned state. Candidate retention requires the x86_64
+host report and hashes for the script, CLI and result. The call passed
+against the previously prepared ARM64 ZIP. Execution on the Linux host
+remains pending. [Integration and scope](../evidence/linux-package-cli-options-gate.json).
+
 [Run options](../evidence/cli-options.json) · [Incremental lifecycle](../evidence/native-incremental.json) ·
 [CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·
 [Native ISO flow](../evidence/native-iso-build.json) ·

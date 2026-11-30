@@ -66,6 +66,12 @@ e timeout com a variante de caixa mista e o teste incluído no próprio ZIP.
 O supervisor observou o grupo de processos enquanto o binário rodava isolado
 e sem rede. O inventário permaneceu íntegro. [Prova do pacote](evidence/macos-stock-bootstrap-consumer.json).
 
+O gate do pacote Linux executa esse teste pelo script da instalação
+extraída, com a CLI e o estado próprios. A retenção do candidato exige
+o relatório do host x86_64 e os hashes do script, da CLI e do resultado.
+A chamada passou no controle com o ZIP ARM64 já preparado. A execução no
+host Linux segue pendente. [Integração e escopo](evidence/linux-package-cli-options-gate.json).
+
 [Opções de execução](evidence/cli-options.json) · [Ciclo incremental](evidence/native-incremental.json) ·
 [Testes CLI](../tests/test_cli.py) · [Staging](evidence/launch-staging.json) ·
 [Fluxo ISO nativo](evidence/native-iso-build.json) ·

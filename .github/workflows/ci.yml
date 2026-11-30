@@ -95,7 +95,7 @@ jobs:
       - name: Component development dependencies (isolated CI container)
         run: |
           apt-get update
-          apt-get install --no-install-recommends -y ca-certificates curl git python3 clang clang-19 libc++-19-dev libc++abi-19-dev cmake ninja-build pkg-config libfreetype6-dev libpng-dev libjpeg62-turbo-dev libzstd-dev libwebp-dev zlib1g-dev libshaderc-dev libvulkan1 mesa-vulkan-drivers libdbus-1-dev libx11-dev libxrandr-dev libxi-dev libwayland-dev libxkbcommon-dev libasound2-dev libpulse-dev libegl-dev xvfb xauth
+          apt-get install --no-install-recommends -y ca-certificates curl git python3 clang clang-19 libc++-19-dev libc++abi-19-dev cmake ninja-build pkg-config libfreetype6-dev libpng-dev libjpeg62-turbo-dev libzstd-dev libwebp-dev zlib1g-dev libshaderc-dev libvulkan1 mesa-vulkan-drivers libdbus-1-dev libx11-dev libxrandr-dev libxi-dev libwayland-dev libxkbcommon-dev libasound2-dev libpulse-dev libegl-dev xvfb xauth procps
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false

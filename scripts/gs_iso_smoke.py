@@ -56,6 +56,26 @@ def sha(path):
     return h.hexdigest()
 
 
+def check_consumer_cli_options(project, invocation, env, executable, archive, game_id):
+    state = invocation / 'state'
+    build = json.loads((state / 'games' / game_id / 'build-gs.json').read_text())['build']
+    work = invocation / 'cli-options'
+    script = project / 'scripts/cli_options_smoke.py'
+    bounded([sys.executable, str(script), '--project', str(project), '--cli', str(executable),
+             '--state', str(state), '--game', game_id, '--source-archive', str(archive),
+             '--work', str(work)], invocation, env, 'consumer-cli-options', 1000, cwd=invocation)
+    result = work / 'result.json'
+    report = json.loads(result.read_text())
+    if (report.get('passed') is not True or report.get('host_os') != sys.platform or
+            report.get('host_arch') != platform.machine() or report.get('CLI_SHA256') != sha(executable) or
+            report.get('native_runner_SHA256') != build['executable_sha256'] or
+            report.get('own_ISO_SHA256') != build['iso_sha256'] or
+            report.get('timeout', {}).get('native_PID_and_PGID_absent_after_CLI_return') is not True):
+        raise RuntimeError('Extracted CLI option proof differs from the selected package, profile or host')
+    return {'passed': True, 'host_os': report['host_os'], 'host_arch': report['host_arch'],
+            'CLI_SHA256': report['CLI_SHA256'], 'script_SHA256': sha(script), 'result_SHA256': sha(result)}
+
+
 def sync_project(project, work):
     """One reusable study project; verify its old source copies before updates."""
     inventory = work / 'project-inputs.json'
@@ -124,11 +144,14 @@ def main():
     parser.add_argument('--work', type=Path, help='Reuse this own source/component study, keeping each execution separate')
     parser.add_argument('--spu2', choices=('web-recomp', 'pcsx2'), default='pcsx2')
     parser.add_argument('--consumer-project', type=Path, help='Exercise this extracted package without checkout links or copied tools')
+    parser.add_argument('--cli-options', action='store_true', help='Check public CLI options using the extracted test and its own ISO state')
     parser.add_argument('--component-checks', action='store_true')
     parser.add_argument('--virtual-window', action='store_true')
     args = parser.parse_args()
     if sys.platform not in ('darwin', 'linux') or platform.machine() not in ('arm64', 'aarch64', 'x86_64'):
         parser.error('Requires a supported native execution environment')
+    if args.cli_options and not args.consumer_project:
+        parser.error('--cli-options requires --consumer-project')
     work = (args.work or ROOT / '.work/gs-iso-smoke' / str(time.time_ns())).resolve()
     work.mkdir(parents=True, exist_ok=True)
     if args.consumer_project:
@@ -447,6 +470,10 @@ def main():
                         log_tail(invocation / (name + '.stderr'), 'X11 terminal-save log')
                         raise RuntimeError('Missing virtual X11 terminal-save proof: ' + marker)
                 retained['X11-terminal-' + mode] = compress_owned(target)
+    cli_option_effects = None
+    if args.cli_options:
+        cli_option_effects = check_consumer_cli_options(project, invocation, env, args.cli.resolve(),
+                                                        args.source_archive.resolve(), game_id)
     assert_cached_inputs()
     if bootstrap_frozen != {path: (sha(path), path.stat().st_mtime_ns) for path in bootstrap_frozen}:
         raise RuntimeError('Mac direct ISO proof changed the original bootstrap compilers')
@@ -458,6 +485,7 @@ def main():
         'actual_ISO_to_Rust_to_AOT_to_native_GS': True, 'ordinary_receipt_absent': True,
         'doctor': doctor_report,
         'extracted_consumer_without_checkout_links': bool(args.consumer_project),
+        'extracted_CLI_option_effects': cli_option_effects,
         'cached_native_inputs': frozen, 'final_public_runs': final_runs,
         'generic_profile_without_manifest': True, 'game_id': game_id, 'control_game_id': control_game_id,
         'indirect_entry_discovered': DISCOVERED_ENTRY, 'VU_recordings': len(recordings),

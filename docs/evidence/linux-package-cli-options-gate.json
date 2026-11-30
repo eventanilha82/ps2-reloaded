@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "Bind the packaged Linux x86_64 CLI option matrix to the extracted candidate before retention in native CI.",
+  "inputs": {
+    ".github/workflows/ci.yml": {
+      "file": ".github/workflows/ci.yml",
+      "sha256": "0d3a440ce2bd11f9cd94ef00b55889255d7c367c7f17b5aa06218aab7fefb791"
+    },
+    "scripts/gs_iso_smoke.py": {
+      "file": "scripts/gs_iso_smoke.py",
+      "sha256": "034c460132aa00c43f9116ee7ee7355f649e862b2d41619eacc953db9420233c"
+    },
+    "scripts/package_smoke.py": {
+      "file": "scripts/package_smoke.py",
+      "sha256": "6fcafb1c1b2a46d6fdf8250d55c25c77b2e8e3cf2694394a34920c1829202f0b"
+    },
+    "scripts/cli_options_smoke.py": {
+      "file": "scripts/cli_options_smoke.py",
+      "sha256": "82fe5df2c9592579d28084876ab1753cb3326844a9b20cb84369bd951e039762"
+    }
+  },
+  "native_gate": {
+    "target": "Linux x86_64 / Vulkan software ICD",
+    "uses_extracted_script_cli_and_own_state": true,
+    "required_before_candidate_retention": true,
+    "scope": "Project precedence, frame and scale bounds, actual discovery rounds and native SDK timeout. Checks Linux/architecture and hashes of script, launcher and report.",
+    "hosted_run_observed_for_this_change": false
+  },
+  "macos_control": {
+    "installation_basis": {
+      "file": "docs/evidence/macos-stock-bootstrap-consumer.json",
+      "sha256": "bddfc8d08a9240980b01c6476d4dca807271f7687348212f75b8247c23f6908b"
+    },
+    "model": "ARM64 rerun on the existing extracted C152 ZIP and the same synthetic ISO state. New helper invokes the original script inside the ZIP. Actual CLI executes through the retained offline wrapper.",
+    "CLI_scope": {
+      "real_extracted_binary_sha256": "4b1a94d58142de17832ac087b8e689951deb344b0df225b43988465c46b0d2ce",
+      "exec_wrapper_sha256": "6181a2b814933522512c8a0db35175f66f6663bfb09d5b7af2a97793a08acabd",
+      "packaged_option_script_sha256": "82fe5df2c9592579d28084876ab1753cb3326844a9b20cb84369bd951e039762"
+    },
+    "frame_limits": [
+      1,
+      5,
+      8,
+      8
+    ],
+    "scales": [
+      1,
+      1,
+      3,
+      8
+    ],
+    "observed_discovery_rounds": [
+      1,
+      2
+    ],
+    "isolated_command_groups_reaped": 15,
+    "outer_group_reaped": true,
+    "configured_timeout_seconds": 3,
+    "actual_timeout_seconds": 3.664450832991861,
+    "native_PID_and_PGID_absent": true,
+    "external_failure_cleanup_needed": false,
+    "existing_inventory_members": 4756,
+    "same_original_input_bytes_and_mtimes": true,
+    "driver": {
+      "file": ".work/m7-closeout/2026-11-29/C159-linux-cli/macos-control.py",
+      "sha256": "2d765adffe6986048dcda34dd35b944f2a12fcc4937480d56b022fd45cc5a0d6"
+    },
+    "control": {
+      "file": ".work/m7-closeout/2026-11-29/C159-linux-cli/macos-control.json",
+      "sha256": "e5b155d6c138cdaaa50d975d8cba60b198474a89583cc0a67b8d16bb7e24b4ff"
+    },
+    "output": {
+      "file": ".work/m7-closeout/2026-11-29/C159-linux-cli/macos-options-result.json",
+      "sha256": "04422b9a1cc2ff87d5e77c122e9bd4b8d9c06544069e8edb224f57b630c62614"
+    }
+  },
+  "limits": [
+    "The new host workflow has not run in this turn. Windows validation and native Linux execution of the revised gate remain pending.",
+    "The Mac control exercised the helper against an already prepared extracted installation. It does not qualify a new package, a clean machine, commercial games or physical presentation and audio."
+  ]
+}
