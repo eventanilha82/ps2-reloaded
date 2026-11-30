@@ -567,6 +567,8 @@ esticar a saída não atende ao critério.
   os caminhos locais no produtor, e a CLI extraída confirma a execução e
   o encerramento no host. Assinatura ad hoc no mesmo Mac preparado.
   [Produção com insumos do pacote](evidence/macos-metal-pinned-inputs.json).
+  O ZIP `5803cab` repete a prova e valida as 144 leituras da EFU pela
+  CLI extraída em Metal 1×/2×. [Candidato C193](evidence/macos-c193-consumer.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

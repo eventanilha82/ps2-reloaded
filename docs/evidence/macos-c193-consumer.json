@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "C193-M7",
+  "date": "2026-11-30",
+  "scope": "Candidate produced from a clean checkout and exercised headless on one prepared macOS ARM64 Apple M4.",
+  "source_commit": "5803cab5d584839ecf5b262b65d839c137330f2c",
+  "source_worktree_dirty": false,
+  "platform": "macos-aarch64",
+  "donor_archive": {
+    "file": "dist/ci/macos-aarch64/390285a1d89eef43b8a9202afd4151a82e86633a-1796042933404743000/ps2-reloaded-macos-arm64-1796042698615049000.zip",
+    "sha256": "d87c5e592b0b9eb57a7cb5bb8e211f979f5b49ab6504c3ffa6e58634c36ec38c"
+  },
+  "archive": {
+    "file": "dist/ci/macos-aarch64/5803cab5d584839ecf5b262b65d839c137330f2c-1796048748826888000/ps2-reloaded-macos-arm64-1796048497259221000.zip",
+    "sha256": "17f2dadf2f7879b93ead84cbaef4711e0e53a1858bb8a3644a98c42985d29928",
+    "bytes": 48405779
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/5803cab5d584839ecf5b262b65d839c137330f2c-1796048748826888000/candidate-receipt.json",
+    "sha256": "a5688dbe121cd6435d498abda502f838f99a0849fe39a5ac1d40cd79077b0782"
+  },
+  "manifest_sha256": "66d91d7d73bdb4e0216e3a965a669b7987fa0a72ac119ce9b299375077ea0726",
+  "launcher_sha256": "1b661830a901f43aec921d1a4e09a0f16af9b821085fd03084bc9a0779bbe5f8",
+  "signing": "ad-hoc-local",
+  "notarized": false,
+  "archive_inventory_files": 4812,
+  "Rust_notice_packages": 54,
+  "producer": {
+    "result": {
+      "file": ".work/m7-closeout/2026-11-30/C193-producer/smoke-clean/result.json",
+      "sha256": "408cdc5a310b3aa4f60b357cb01c8abbab06199cb60f3ab2d24456bd91c41ce6"
+    },
+    "processes": {
+      "file": ".work/m7-closeout/2026-11-30/C193-producer/smoke-clean/processes.json",
+      "sha256": "b27d0db6f2d8836a7e301e9837bfd3f578bb6f6fce7f2ac44ada9ee19f5f3097"
+    },
+    "entrypoint": "scripts/package_smoke.py --retain --gs-input-package",
+    "input_isolation_policy": {
+      "file": ".work/m7-closeout/2026-11-30/C189-producer/without-local-gs.sb",
+      "sha256": "6a229b5c6c572907da2002d98e76ac0ef268e48a943163e9ab974054e9dcd9ad"
+    },
+    "verified_files_reused": 4008,
+    "all_18_supervised_process_groups_closed": true,
+    "tampered_payload_refused": true,
+    "owned_card_sha256_and_mtime_preserved": true
+  },
+  "consumer": {
+    "result": {
+      "file": ".work/m7-closeout/2026-11-30/C193-producer/retained-receipts/synthetic-ISO.json",
+      "sha256": "207d40ebd76c8da92ed0b063294a249196874988be7ca57ed4e983cdc0bcc74f"
+    },
+    "CLI_options": {
+      "file": ".work/m7-closeout/2026-11-30/C193-producer/retained-receipts/cli-options.json",
+      "sha256": "03f7c6ba49a7c49ab55f62858728af901723dc2c5f7ba444b583405888e23a7d"
+    },
+    "consumer_outside_checkout": true,
+    "bootstrap_pinned_dependencies_and_new_AOT": true,
+    "Rust_build_not_used": true,
+    "supervised_groups_closed": 66,
+    "own_ISO_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "boots": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "32795914169186ad478a2f90ebd4ca34a0c7e0723b4c4669f2fa020e066cca60",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "e5d555346af8d58e84deae80c4f35d32842075a58d809fda49953b9b30813611",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "whole_1x_state_resumes": [
+      true,
+      true
+    ],
+    "no_GPU_refusal": true,
+    "deadline": {
+      "requested_seconds": 3,
+      "observed_wall_seconds": 3.6742866249987856,
+      "native_runner_observed_then_absent": true
+    }
+  },
+  "packaged_EFU": {
+    "result": {
+      "file": ".work/m7-closeout/2026-11-30/C193-producer/packaged-efu/result.json",
+      "sha256": "b06a8eddde947076a87eb4899ddb014220cb937565ee6106b48d784f05cddb6e"
+    },
+    "source_commit": "5803cab5d584839ecf5b262b65d839c137330f2c",
+    "archive_SHA256": "17f2dadf2f7879b93ead84cbaef4711e0e53a1858bb8a3644a98c42985d29928",
+    "launcher_SHA256": "1b661830a901f43aec921d1a4e09a0f16af9b821085fd03084bc9a0779bbe5f8",
+    "own_ISO_SHA256": "5a52d79392b3bedeb7df5d34a9524984c6f2a3a472eeae1b8383b39cfd5fb19d",
+    "GS_archive_SHA256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "runner_SHA256": "1debfa9dbc7733db4510dd752640be375fd36fdfa9c83c844ba08fad57c078d0",
+    "origin_SHA256": "6574fda6b41a4083499b3ea2fa069148f61363b4c4b817c6ef77885e6d7ab66f",
+    "runs": {
+      "1": {
+        "cases": 144,
+        "mailbox_bytes": 41536,
+        "mailbox_SHA256": "ced962b2e62b470b1301c2628955d8d17f0f1ee4425a87e03a603ce2eb90e191",
+        "log_SHA256": "f89674e57a6968944eb0c68b1f01d2b328bf82bd8271fbb7b08efbad23cb79a9",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "2": {
+        "cases": 144,
+        "mailbox_bytes": 41536,
+        "mailbox_SHA256": "ced962b2e62b470b1301c2628955d8d17f0f1ee4425a87e03a603ce2eb90e191",
+        "log_SHA256": "bec849b1a2e0cb8bf3d5a8377f8673468f12b1776835bcef0873e4d1e16048a6",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      }
+    },
+    "groups_closed": 5
+  },
+  "limits": [
+    "Retained ad hoc candidate for the prepared Apple M4. Clean-host installation and Developer ID/notarization remain open.",
+    "Synthetic ISO execution. Retail campaign, physical audio, window transitions and sustained FPS require their own sessions.",
+    "This revision was not exercised on native Linux x86_64 or Windows x86_64."
+  ],
+  "independent_review": "GO for the exact ARM64 archive, inventory, prepared-host synthetic consumer gates and packaged EFU regression. No P0\u2013P2 findings in this scope."
+}

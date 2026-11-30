@@ -279,6 +279,13 @@ by hash in the retained ZIP. A fresh extraction passes bootstrap, build,
 1×/2× boots, and 1× whole-state resumes.
 [Package proof and scope](../evidence/macos-metal-pinned-inputs.json).
 
+The ARM64 candidate from commit `5803cab` repeats the proof using the
+C189 inputs. The extracted CLI also builds a runner from the ISO made
+with the included EFU fixture. Execution matches all 144 reference
+reads in Metal at 1×/2×. The CLI has an ad hoc signature. Execution was
+qualified on one prepared Mac.
+[Receipt and limits](../evidence/macos-c193-consumer.json).
+
 After checking the inventory and running bootstrap, opt-in consumption uses
 the same CLI actions:
 

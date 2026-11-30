@@ -277,6 +277,13 @@ confere os 4.008 arquivos por hash no ZIP retido. Uma extração nova passa
 pelo bootstrap, build, boots a 1×/2× e retomadas integrais em 1×.
 [Prova do pacote e escopo](evidence/macos-metal-pinned-inputs.json).
 
+O candidato ARM64 do commit `5803cab` repete a prova a partir dos
+insumos do C189. A CLI extraída também compila um runner a partir da ISO
+preparada com a fixture EFU incluída. A execução confere 144 leituras
+iguais à referência em Metal 1×/2×. A CLI tem assinatura ad hoc. A
+execução foi qualificada em um Mac preparado.
+[Recibo e limites](evidence/macos-c193-consumer.json).
+
 Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:
 

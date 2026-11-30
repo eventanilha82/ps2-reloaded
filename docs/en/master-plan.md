@@ -563,6 +563,8 @@ stretched output does not satisfy the requirement.
   local input paths blocked. The extracted CLI confirms execution and
   process shutdown on the host. Ad hoc signing on the same prepared Mac.
   [Production from package inputs](../evidence/macos-metal-pinned-inputs.json).
+  ZIP `5803cab` repeats the proof and checks all 144 EFU reads through
+  the extracted CLI in Metal at 1×/2×. [C193 candidate](../evidence/macos-c193-consumer.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
