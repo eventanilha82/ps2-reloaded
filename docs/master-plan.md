@@ -207,9 +207,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
   C190 incorpora 27 sequências publicadas de latência de Q em VU0 e suas
   projeções VU1, com controle de entrada e despacho AOT/interpretado.
-  O diagnóstico de EFU em VU1 mede 125 divergências em 208 resultados
-  publicados. EFU, flags de exceção e timing geral seguem abertos.
-  [C190](evidence/vu-fdiv-delay.json).
+  C191 valida 48 resultados de ERCPR/ESQRT/ERSQRT em VU1 e reduz de 125
+  a 103 as divergências EFU entre 208 resultados publicados. Outras
+  operações EFU, flags de exceção e timing geral seguem abertos.
+  [Q da VU](evidence/vu-fdiv-delay.json) · [EFU escalar](evidence/vu-efu-scalar.json).
 - [x] Interrupções VIF/MARK: seis observações de console, oito palavras
   divergentes corrigidas e 360 controles de estado/papéis ASan/UBSan.
   FIFO, chain e timing continuam abertos. [C59](evidence/vif-interrupts.json).

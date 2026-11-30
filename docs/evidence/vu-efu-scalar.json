@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "kind": "VU1-scalar-EFU-results-and-reference-regression",
+  "date": "2026-11-30",
+  "host": "macOS ARM64, Apple M4",
+  "previous_project_commit": "05906cb5eb94355ed807f5b6e436d1dd44726eb0",
+  "reference": {
+    "repository": "https://github.com/unknownbrackets/ps2autotests",
+    "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "notice": "licenses/ps2autotests-ISC.txt",
+    "source": "tests/vu/lower/efu.cpp",
+    "source_sha256": "6173e1b5bacff8d66cf78ce8da27d75a242a009f880d689e375b92f038013edc",
+    "expected": "tests/vu/lower/efu.expected",
+    "expected_sha256": "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6",
+    "published_VU1_reads_in_diagnostic": 208,
+    "published_VU1_reads_in_regression": 48,
+    "read": "VF02.X after WAITP and MFP"
+  },
+  "implementation": {
+    "source_model": "Existing PS2Float entries for divide, sqrt and rsqrt. Only raw P results are copied.",
+    "source_model_pinned_commit": "0392a64e992ac3fa5445dbe484933616cb204674",
+    "shared_native_call_site": "ps2::vuops::efu",
+    "opcodes": [
+      "ERCPR",
+      "ESQRT",
+      "ERSQRT"
+    ],
+    "arithmetic_compile_revision": "9a111695cf5c1de8f3d258cae991bba6383f02e733f104c21c017770386f4f89",
+    "effective_runtime_file_SHA256": {
+      "vu_ops.hpp": "8444195764ab02ff131db4cf8a8a519200fb5ae228b7e7e3699d869fb002d317",
+      "vu_micro.cpp": "533f848d7a18a8d9027899672652eea54d6d90b1be93104e5a2a8da14ba1ac12"
+    },
+    "gs_cmake_before_sha256": "bbcf54d9ffae16b16094ac0f13869e603ea05351185d89d4e483bd6a471e6824",
+    "gs_cmake_after_sha256": "7c03d6221b976585dcb12af5c537e3ecf267eca155063845bc89defb70eecfe1",
+    "gs_cmake_repin": "Portable and GS CMake source differ from their previous inputs only in the new arithmetic compile revision."
+  },
+  "diagnostic_208": {
+    "baseline": {
+      "path": ".work/m5-vu-fdiv/2026-11-30/C190/efu-diagnostic/result.json",
+      "sha256": "a1925bc7272241fe67fa401b72905dbf2ed58683e305319d54c4518943ca049e"
+    },
+    "isolated_trial": {
+      "path": ".work/m5-vu-efu/2026-11-30/C191/trial-result.json",
+      "sha256": "8422bfd0899dedb7e7f717aca6994cbface5d7f064cc53b54abe26f0eb7610aa"
+    },
+    "dispatch": {
+      "path": ".work/m5-vu-efu/2026-11-30/C191/vu-controls.json",
+      "sha256": "a2f20fab8427f8411614da75be0d8acb9f6c0ba6f715d4b1ad64ef93ee4ff5f9"
+    },
+    "mismatches": {
+      "previous": 125,
+      "trial": 103
+    },
+    "corrected": {
+      "ERCPR": 9,
+      "ESQRT": 4,
+      "ERSQRT": 9
+    },
+    "all_other_result_words_unchanged": 160,
+    "remaining_by_opcode": {
+      "EATAN": 15,
+      "EATANxy": 15,
+      "EATANxz": 16,
+      "EEXP": 10,
+      "ELENG": 6,
+      "ERLENG": 12,
+      "ERSADD": 5,
+      "ESADD": 7,
+      "ESIN": 10,
+      "ESUM": 7
+    },
+    "trial_runner_sha256": "a2908b2b44dda144043b477cc6793fbb83212a0c004ab3235c7a0ac64e26e69f",
+    "trial_mailbox_sha256": "ade77185badbd717f194a792de513b57344bc8b6d6a1b24e680906b2abf42374",
+    "baseline_and_upstream_unchanged": true,
+    "scope": "The private A/B trial uses temporary staged native sources and the full published suite. Permanent build/runtime proof is below."
+  },
+  "permanent_fixture": {
+    "programs": {
+      "path": "tests/fixtures/vu-efu-programs.json",
+      "sha256": "15ad310043916c0ecdb7907f566542c008467e0fa51722120118838c099d51c1"
+    },
+    "frozen_reference": {
+      "path": "tests/fixtures/vu-efu-reference.json",
+      "sha256": "78598433e688c5012f637d3bbd6168544bdbcb77a64fe9b1554ec4f5dc5695cc"
+    },
+    "fixture_elf_sha256": "5239371279b40f9ea84fd0ac4b295663bda59e5d3a17b4c9ebe23c2a33f173c3",
+    "layout_canonical_sha256": "dba64c1d623803f52eeb299621ed0e38f5cea0c3830cae8c89ba572ab242f4c8",
+    "mailbox_sha256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+    "mailbox_bytes": 13888
+  },
+  "targeted_native": {
+    "command": "python3 scripts/ee_reference_smoke.py --suite vu-efu",
+    "result": {
+      "path": ".work/ee-differential/1796044692522998000/result.json",
+      "sha256": "212826eb2b8519d63b69f55da90130913d8cd7317bcb05a746590e9698ae4e2a"
+    },
+    "runner_sha256": "ffaa4ea34c3c54bd1f26e0fb14d94ec86f26d9749cc03beb150f1b9cc61a7ae4",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "source_iso_unchanged": true,
+    "dispatch_controls": [
+      {
+        "mode": "aot",
+        "mailbox_equal": true,
+        "mailbox_sha256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "bbf8507d5c00e17dcfa117f8ae708fbf86da6984ac059b68f8cc4ae601ce2630"
+      },
+      {
+        "mode": "fast",
+        "mailbox_equal": true,
+        "mailbox_sha256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+        "fast_interpreted_calls": 48,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "7b60511a85eb0ea39b7ca9f45b47467d41b68ea57500c6028335c563903581cd"
+      },
+      {
+        "mode": "exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "d4726f8e80eb0e60c8967782490920a023a492f44fae109663842e3099080770"
+      },
+      {
+        "mode": "no-registration",
+        "mailbox_equal": true,
+        "mailbox_sha256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+        "fast_interpreted_calls": 48,
+        "counter_verified": true,
+        "missing_programs": 48,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "84f4e4c3b73071e2963b67bb3bd031e1da60b982c529157a8420b1a417d3f6f6"
+      },
+      {
+        "mode": "no-registration-exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "e923f107915df3fe1646850619c32f2a69874d705a8a9f407268582e3901ace2"
+      }
+    ],
+    "external_groups_reaped_and_absent": 15
+  },
+  "local_refresh": {
+    "result": {
+      "path": ".work/m5-vu-efu/2026-11-30/C191/refresh/result.json",
+      "sha256": "c834e86f667431a6955aba513e20c3f6d78ffdf90167140803d2d76a3b3e577a"
+    },
+    "old_runner_sha256": "cc24565753db4174f33b5ccfec62ea5d144009de83b9fb81ecbc8a9309384afe",
+    "refreshed_runner_sha256": "3e760937ebed6adef5e16a371aecfc60e4e6d5f7fd71d819d5a4da1c55460fb1",
+    "old_log_sha256": "708cbf9dbc6302fbf9e3a72f7e6a7c8a62fb2fd8ca88f2b36d919a8d74324486",
+    "refreshed_log_sha256": "6dd356cfff013d4b3374857e93c83fc9d4b7e3f119ff711c9237808777b7bd71",
+    "previous_legacy_different_words": 22,
+    "refreshed_different_words": 0,
+    "whole_refreshed_mailbox_sha256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+    "generated_source_files_preserved": 9,
+    "warm_refresh_preserved_objects": 44,
+    "card_sha256_unchanged": "f0184617dcf545c05cde6c4643ae610276c2f616ab5aa0549087114babc20492",
+    "iso_sha256_unchanged": "16f13a2d9565c5fd0cd7637f32947028e0174c27a84a0afa122f108b3a9c1793"
+  },
+  "remaining_scope": [
+    "Remaining EFU operations and P availability before WAITP",
+    "Game behavior, performance and interactive audio/window acceptance",
+    "Execution on Linux and Windows"
+  ],
+  "integration": {
+    "command": "scripts/check.sh --native",
+    "exit_status": 0,
+    "log": {
+      "path": ".work/m5-vu-efu/2026-11-30/C191/check-native.log",
+      "sha256": "82d402a3a0f1d633f247713bce51a11c7e822a09f68112bc749d7d8f4579cba4"
+    },
+    "rust_tests": 67,
+    "python_tests": 124,
+    "differential_suites": 20,
+    "earlier_differential_mailboxes_unchanged": 19,
+    "crt_native_runs": 30,
+    "crt_failures": 0,
+    "efu_result": {
+      "path": ".work/ee-differential/1796045244548646000/result.json",
+      "sha256": "6459e287aeb2b9fadc1a9859f13ce688ba480ca580c1b398a40f9a87e8066694"
+    },
+    "gs_repin_control": {
+      "path": ".work/m5-vu-efu/2026-11-30/C191/check-native-cmake-preimage-failure.log",
+      "sha256": "aa6b0135a4461f08890ff9b8b7613d8d90c72f8b5b913eb7d8e2fd5ee1972ca9"
+    },
+    "independent_review": "GO for scalar EFU, the published oracle, native suite, ordinary refresh and headless direct GS/Metal. No P0\u2013P2 findings remain."
+  },
+  "direct_gs_metal": {
+    "result": {
+      "path": ".work/m5-vu-efu/2026-11-30/C191/metal/result.json",
+      "sha256": "24f9f569ecf389e3d2c20bb36ad375f7a4cef2f1da72b71a079e557840aaaba8"
+    },
+    "runner_sha256": "937bdddd605d48121ebb9bc692f3cc7d22f9ad37695a98f9ce639ca0c3dd4a23",
+    "origin_sha256": "039a3686847115081ff0d512d75f052f303b81a0d74ed65f08e90374af32f880",
+    "backend": "metal",
+    "source_iso_unchanged": true,
+    "aot_source_kind": "direct-iso",
+    "runs": {
+      "1": {
+        "mailbox_SHA256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+        "exact_mailbox_bytes": 13888,
+        "log_sha256": "d72d29b807d7d9727ec443fd32f5cd3a8e4db34d5989968613721b68929fb13b",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "2": {
+        "mailbox_SHA256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+        "exact_mailbox_bytes": 13888,
+        "log_sha256": "684b6f1807b4faa8d17effe85912c70c2ecb99de6db6d6d334f31e190ef12ee4",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      }
+    },
+    "external_groups_reaped_and_absent": 4,
+    "unavailable_device_control": {
+      "path": ".work/m5-vu-efu/2026-11-30/C191/metal/state/builds/native-ps2-smok-000-00-5239371279b40f9e-16f13a2d9565c5fd-1796045295350598000/games/ps2-smok-000-00-5239371279b40f9e/explore.log",
+      "sha256": "d09fbe3cb83344a0d2d1ee0793011c4ed04d299e0b154022ce031b303af997e1"
+    },
+    "scope": "Direct synthetic ISO / Mac headless. The default execution environment refused Metal at frame zero. The host retry received GPU access and verified both scales without a window."
+  }
+}

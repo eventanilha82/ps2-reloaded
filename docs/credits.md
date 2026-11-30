@@ -12,7 +12,7 @@ o núcleo portátil do REA Launcher SDK, de AkitaOnRails e contribuidores.
 | Projeto e autoria | Responsabilidade neste projeto | Versão/revisão usada | Licença |
 |---|---|---|---|
 | [PS2 Web Recomp — Samir Nuri / snuri00](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b) | `eerecomp`, `vurecomp`, pipeline de descoberta e build; runtime EE/VU, DMA, IOP, GS, SPU2 e IPU; host nativo existente | `e026b971324068773eed88bf502437de9e581b6b` | MIT, com o notice BSD das tabelas IPU abaixo |
-| [PS2Float — PCSX2 Dev Team, GitHubProUser67 e contribuidores](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674) | Aritmética escalar EE/ACC e DIV.S/SQRT.S/RSQRT.S; Add/Sub, Booth, composição MAC, raiz/divisão e BitUtils originais, com flags e VU separadas | `0392a64e992ac3fa5445dbe484933616cb204674` | GPL-3.0-or-later |
+| [PS2Float — PCSX2 Dev Team, GitHubProUser67 e contribuidores](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674) | Aritmética escalar EE/ACC, DIV.S/SQRT.S/RSQRT.S e resultados ERCPR/ESQRT/ERSQRT da VU1. Add/Sub, Booth, composição MAC, raiz/divisão e BitUtils originais | `0392a64e992ac3fa5445dbe484933616cb204674` | GPL-3.0-or-later |
 | [REA Launcher SDK — AkitaOnRails e contribuidores](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) | Hashes, operações de arquivo, caminhos, locks, logs e helpers de testes Rust | `ff00ab96b04789c6b92a2a54c75ad58315da1f2c` | MIT OR Apache-2.0 |
 | [SDL2 — Sam Lantinga e contribuidores](https://github.com/libsdl-org/SDL/tree/5d249570393f7a37e037abf22cd6012a4cc56a71) | Janela, eventos, teclado/gamepad e saída de áudio; build estático local | 2.32.10, commit `5d249570393f7a37e037abf22cd6012a4cc56a71` | zlib |
 | [wgpu-native — gfx-rs e contribuidores](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1) | API gráfica nativa usada pelo GS; acesso ao Metal no macOS | v29.0.1.1, artefato ARM64 verificado por SHA-256 | MIT OR Apache-2.0 |
@@ -98,8 +98,8 @@ são vinculadas ao executável do jogo.
 
 O [ps2autotests — unknownbrackets e contribuidores](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
 fornece as observações de hardware usadas pelos oráculos de controle FPU
-e MUL.S/MULA.S, DIV.S/SQRT.S/RSQRT.S e DMA/VIF. Os testes de CLIP e latência
-de Q reutilizam programas VU e o assembler original para emitir os inputs no
+e MUL.S/MULA.S, DIV.S/SQRT.S/RSQRT.S e DMA/VIF. Os testes de CLIP, latência
+de Q e EFU reutilizam programas VU e o assembler original para emitir os inputs no
 host. Revisões e hashes
 estão fixados em `pins.toml` e nos oráculos; programas/expectativas derivados
 conservam o [notice ISC](../licenses/ps2autotests-ISC.txt). Esse código participa

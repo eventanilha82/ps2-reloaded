@@ -35,6 +35,7 @@ from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox
 from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from vu_fdiv_fixture import fixture as vu_fdiv_fixture, expected_mailbox as vu_fdiv_expected_mailbox
+from vu_efu_fixture import fixture as vu_efu_fixture, expected_mailbox as vu_efu_expected_mailbox
 from synthetic import make_iso
 
 GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_control_fixture, "fpu-flags": fpu_flags_fixture, "fpu-status": fpu_status_fixture,
@@ -45,16 +46,22 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vif": vif_fixture, "vif-partial": vif_partial_fixture,
               "vif-stream": vif_stream_fixture, "vif-formats": vif_formats_fixture,
               "vif-irq": vif_irq_fixture,
-              "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "fpu-divunit": fpu_divunit_fixture}
+              "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "vu-efu": vu_efu_fixture,
+              "fpu-divunit": fpu_divunit_fixture}
 MAILBOX_EXPANDERS = {
     "vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
     "vif-stream": vif_stream_expected_mailbox, "vif-formats": vif_formats_expected_mailbox,
     "vif-irq": vif_irq_expected_mailbox,
     "vu-clip": vu_clip_expected_mailbox, "vu-fdiv": vu_fdiv_expected_mailbox,
+    "vu-efu": vu_efu_expected_mailbox,
     "fpu-divunit": divunit_expected_mailbox, "fpu-minmax": minmax_expected_mailbox,
     "fpu-mul": mul_expected_mailbox, "fpu-accumulator": accumulator_expected_mailbox,
 }
-VU_DISPATCH_CASES = {"vu-clip": (16, 28), "vu-fdiv": (28, 1284)}
+VU_DISPATCH_CASES = {
+    "vu-clip": (16, {"published_vu0_values": 28, "projected_vu1_values": 28}),
+    "vu-fdiv": (28, {"published_vu0_values": 1284, "projected_vu1_values": 1284}),
+    "vu-efu": (48, {"published_vu1_values": 48}),
+}
 
 
 def bounded(command, directory, env, name, timeout, *, cwd=ROOT, expected_exit=0):
@@ -230,7 +237,7 @@ def accumulator_controls(receipt, work, env):
             "scope": "Own CPU/thread component records and semantic histories; ASan/UBSan cover the harness and included system/kernel sources. Other linked objects retain normal builds. Separate from full-machine snapshots, physical-console, flags, timing or game qualification."}
 
 
-def vu_execution_controls(receipt, work, env, layout, expected, program_count, observed_words):
+def vu_execution_controls(receipt, work, env, layout, expected, program_count):
     """Prove native VU1 dispatch over unchanged AOT/host inputs, without a window."""
     native = Path(receipt["runner"]).parent
     stage = native.parents[1]
@@ -305,9 +312,7 @@ def vu_execution_controls(receipt, work, env, layout, expected, program_count, o
             raise RuntimeError(f"VU {name} path/output control failed; preserved evidence: {work}")
     if any(hashlib.sha256(Path(path).read_bytes()).hexdigest() != digest for path, digest in hashes.items()):
         raise RuntimeError("VU controls changed an original link input")
-    return {"modes": results, "original_link_inputs_unchanged": True,
-            "cold_programs": len(cold), "published_vu0_values": observed_words,
-            "projected_vu1_values": observed_words}
+    return {"modes": results, "original_link_inputs_unchanged": True, "cold_programs": len(cold)}
 
 
 def inject_link_failure(project, work, target, header_tamper=None, before_compile=False):
@@ -533,7 +538,9 @@ def main():
     kernel_controls = kernel_thread_controls(receipt, work, env) if args.suite == "ee" else None
     vu_controls = None
     if args.suite in VU_DISPATCH_CASES:
-        vu_controls = vu_execution_controls(receipt, work, env, layout, expected, *VU_DISPATCH_CASES[args.suite])
+        program_count, observations = VU_DISPATCH_CASES[args.suite]
+        vu_controls = vu_execution_controls(receipt, work, env, layout, expected, program_count)
+        vu_controls.update(observations)
     if args.suite == "fpu-div":
         include = Path(receipt["runner"]).parents[2] / "runtime/include"
         converter = work / "fpu-rounding"

@@ -837,3 +837,13 @@ uma fixture própria compartilhada verifica cor/transparência/DATE em todos os
 pixels. [Implementação](../patches/pcsx2-gs-vulkan-feedback.toml) ·
 [Contrato](rendering.md#feedback-do-destino-no-vulkan) ·
 [Escopo](evidence/gs-vulkan-feedback.json).
+
+## C191 — EFU escalar na VU1
+
+`ERCPR`, `ESQRT` e `ERSQRT` usam as entradas PS2Float já vinculadas em
+`ps2runtime`. O intérprete e o código AOT compartilham o helper existente.
+O staging verifica o header e o código do interpretador e inclui ambos na
+revisão do build. A regressão cobre 48 resultados de P após `WAITP` e `MFP`.
+[Aritmética](../patches/ps2-web-recomp-fpu-arithmetic.toml) ·
+[Interpretador](../patches/ps2-web-recomp-vu-efu.toml) ·
+[Evidência](evidence/vu-efu-scalar.json).

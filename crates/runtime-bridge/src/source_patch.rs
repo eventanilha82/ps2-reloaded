@@ -25,6 +25,9 @@ struct Edit {
     after: String,
 }
 
+pub(crate) const VU_EFU_RUNTIME_PATCH: &str =
+    include_str!("../../../patches/ps2-web-recomp-vu-efu.toml");
+
 pub(crate) const GS_FRONTEND_PATCH: &str = include_str!("../../../patches/pcsx2-gs-rta-clear.toml");
 pub(crate) const GS_FRONTEND_PATH: &str = "pcsx2/GS/Renderers/HW/GSRendererHW.cpp";
 pub(crate) const GS_CACHE_PATCH: &str =
@@ -194,6 +197,17 @@ pub(crate) fn verify_headers(upstream: &Path, include: &Path) -> Result<()> {
         actual == expected,
         "Staged runtime header inventory differs from its pinned sources"
     );
+    Ok(())
+}
+
+pub(crate) fn verify_vu_efu(source: &Path) -> Result<()> {
+    for patch in toml::from_str::<Patches>(VU_EFU_RUNTIME_PATCH)?.files {
+        ensure!(
+            crate::sha256(&source.join(&patch.path))? == patch.after_sha256,
+            "Staged VU interpreter changed during build: {}",
+            patch.path
+        );
+    }
     Ok(())
 }
 
@@ -497,6 +511,7 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path, compute: bool) 
         include_str!("../../../patches/ps2-web-recomp-vif.toml"),
         include_str!("../../../patches/ps2-web-recomp-video-timing.toml"),
         include_str!("../../../patches/ps2-web-recomp-thread-state.toml"),
+        VU_EFU_RUNTIME_PATCH,
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
@@ -721,6 +736,7 @@ mod tests {
                 "",
                 include_str!("../../../patches/ps2-web-recomp-video-timing.toml"),
             ),
+            ("", VU_EFU_RUNTIME_PATCH),
             (
                 "../include/ps2",
                 include_str!("../../../patches/ps2-web-recomp-fpu-arithmetic.toml"),
@@ -855,7 +871,13 @@ mod tests {
         let source = work.join("include");
         let destination = work.join("staged-include");
         fs::create_dir_all(source.join("ps2")).unwrap();
-        for file in ["fpu.hpp", "generated.hpp", "cpu.hpp", "system.hpp"] {
+        for file in [
+            "fpu.hpp",
+            "generated.hpp",
+            "cpu.hpp",
+            "system.hpp",
+            "vu_ops.hpp",
+        ] {
             fs::copy(
                 root.join("third_party/ps2-web-recomp/runtime/include/ps2")
                     .join(file),
@@ -931,6 +953,7 @@ mod tests {
             "kernel.cpp",
             "cop.cpp",
             "vif.cpp",
+            "vu_micro.cpp",
             "hw.cpp",
             "hw.hpp",
             "iop/spu2.cpp",

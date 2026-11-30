@@ -22,6 +22,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | DMA/VIF contra observações publicadas | 570 casos/164.224 bytes, formatos, modos/ROW e ciclos; 84 controles próprios de contrato/estado | DMA normal; não cobre chain, IRQ, consumo parcial, threads ou timing |
 | CLIP VU | 16 programas/28 leituras FCGET publicadas em VU0; projeções separadas em VU1 AOT/rápido/exato, 9.280 bytes | Somente 12 bits observáveis; sem nova captura física ou timing global |
 | Registrador Q da VU | 27 sequências DIV/SQRT/RSQRT/WAITQ, 321 vetores publicados em VU0, projeções VU1 e um controle próprio por unidade | Latência observada pelos vetores. Flags de exceção, cantos numéricos e temporização global seguem abertos |
+| EFU escalar da VU1 | 48 leituras publicadas de ERCPR/ESQRT/ERSQRT em 16 operandos, com despacho AOT/rápido/exato | Cálculo observado em P após WAITP. Outras operações EFU e latência de P têm cobertura própria |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -878,6 +879,34 @@ O runtime existente passou. Os resultados cobrem o atraso de Q observado
 nessas sequências. Flags de exceção, outros limites numéricos, execução
 física da fixture em VU1, sincronização do programa inteiro e gameplay
 mantêm validação própria. [Recibo C190](evidence/vu-fdiv-delay.json).
+
+## EFU escalar da VU1
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite vu-efu
+```
+
+A EFU calcula funções auxiliares da VU1 e publica o resultado em P.
+`ERCPR`, `ESQRT` e `ERSQRT` agora compartilham a unidade PS2Float já
+vinculada ao runtime. O código AOT e os interpretadores chamam a mesma
+função e entregam P ao fluxo existente de `WAITP` e `MFP`.
+
+O teste envia as sequências do ps2autotests para a VU1 e compara `VF02.X`
+após `WAITP` e `MFP`. Inclui 16 operandos por operação, entre eles zeros
+com sinal, expoentes extremos e valores fracionários. No diagnóstico
+de 208 casos, as divergências caíram de 125 para 103. Os 48 valores das
+três instruções agora coincidem com o hardware e os outros 160 resultados
+conservam os mesmos bytes da base. A regressão permanente compara os
+48 resultados de hardware e todos os bytes de guarda em cada modo.
+O build direto da ISO sintética com GS/Metal também passou em 1× e 2×,
+sem janela.
+[Fonte dos testes](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/efu.cpp) ·
+[Valores publicados](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/efu.expected) ·
+[Recibo C191](evidence/vu-efu-scalar.json).
+
+O build vincula o archive AOT ao novo header da VU. Atualize runners normais
+com `refresh-runtime` ou um novo build. A importação GS usa o archive
+normal atualizado. Para o fluxo GS direto, repita `build-gs --iso`.
 
 ## Replays e revisões de aritmética
 

@@ -1,0 +1,63 @@
+{
+  "elf_sha256": "5239371279b40f9ea84fd0ac4b295663bda59e5d3a17b4c9ebe23c2a33f173c3",
+  "layout_canonical_sha256": "dba64c1d623803f52eeb299621ed0e38f5cea0c3830cae8c89ba572ab242f4c8",
+  "mailbox_sha256": "d0ddadd9c3c79556df250ccbe587a321759ae817cd24a929c724998af528e07f",
+  "format": 1,
+  "source_expected_sha256": "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6",
+  "observations": {
+    "ERCPR": {
+      "CVF_ZERO": "7fffffff",
+      "CVF_NEGZERO": "ffffffff",
+      "CVF_MAX": "00000000",
+      "CVF_MIN": "80000000",
+      "CVF_MAX_MANTISSA": "3f000001",
+      "CVF_MAX_EXP": "00000000",
+      "CVF_MIN_EXP": "7fffffff",
+      "CVF_ONE": "3f800000",
+      "CVF_NEGONE": "bf800000",
+      "CVF_GARBAGE1": "7fffffff",
+      "CVF_GARBAGE2": "a03c98eb",
+      "CVF_INCREASING": "3eaaaaab",
+      "CVF_DECREASING": "3f000000",
+      "CVF_PI_OVER2": "3f22f983",
+      "CVF_PI": "3ea2f983",
+      "CVF_3PI_OVER2": "3e594cb0"
+    },
+    "ERSQRT": {
+      "CVF_ZERO": "7fffffff",
+      "CVF_NEGZERO": "7fffffff",
+      "CVF_MAX": "1f3504f3",
+      "CVF_MIN": "1f3504f3",
+      "CVF_MAX_MANTISSA": "3f3504f3",
+      "CVF_MAX_EXP": "1f800000",
+      "CVF_MIN_EXP": "7fffffff",
+      "CVF_ONE": "3f800000",
+      "CVF_NEGONE": "3f800000",
+      "CVF_GARBAGE1": "7fffffff",
+      "CVF_GARBAGE2": "2fdbbaac",
+      "CVF_INCREASING": "3f13cd3a",
+      "CVF_DECREASING": "3f3504f3",
+      "CVF_PI_OVER2": "3f4c4229",
+      "CVF_PI": "3f106ebb",
+      "CVF_3PI_OVER2": "3eebdb7a"
+    },
+    "ESQRT": {
+      "CVF_ZERO": "00000000",
+      "CVF_NEGZERO": "00000000",
+      "CVF_MAX": "5fb504f3",
+      "CVF_MIN": "5fb504f3",
+      "CVF_MAX_MANTISSA": "3fb504f3",
+      "CVF_MAX_EXP": "5f800000",
+      "CVF_MIN_EXP": "00000000",
+      "CVF_ONE": "3f800000",
+      "CVF_NEGONE": "3f800000",
+      "CVF_GARBAGE1": "00000000",
+      "CVF_GARBAGE2": "4f152108",
+      "CVF_INCREASING": "3fddb3d7",
+      "CVF_DECREASING": "3fb504f3",
+      "CVF_PI_OVER2": "3fa06c99",
+      "CVF_PI": "3fe2dfc4",
+      "CVF_3PI_OVER2": "400aee73"
+    }
+  }
+}

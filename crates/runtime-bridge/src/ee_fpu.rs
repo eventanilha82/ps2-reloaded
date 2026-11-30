@@ -61,11 +61,12 @@ fn digest(bytes: impl AsRef<[u8]>) -> String {
 /// arithmetic upgrade, even when a restored cache has newer timestamps.
 pub(crate) fn revision() -> String {
     digest(format!(
-        "{}\n{}\n{}\n{}",
+        "{}\n{}\n{}\n{}\n{}",
         crate::RUNTIME_REV,
         RECIPE,
         INTERFACE,
-        include_str!("../../../patches/ps2-web-recomp-fpu-arithmetic.toml")
+        include_str!("../../../patches/ps2-web-recomp-fpu-arithmetic.toml"),
+        crate::source_patch::VU_EFU_RUNTIME_PATCH
     ))
 }
 
@@ -235,6 +236,7 @@ pub(crate) fn verify_stage(ctx: &ContextPaths, runtime: &Path) -> Result<()> {
         &ctx.upstream().join("runtime/include"),
         &runtime.join("include"),
     )?;
+    crate::source_patch::verify_vu_efu(&runtime.join("src"))?;
     ensure!(
         sha256(&runtime.join("src/ee_rsqrt.cpp"))? == configuration()?.0.output_sha256
             && sha256(&runtime.join("include/ps2/ee_rsqrt.hpp"))? == digest(INTERFACE),

@@ -1,0 +1,15 @@
+# VU ERCPR/ESQRT/ERSQRT share the native AOT helper for these P results.
+# PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+
+[[files]]
+path = "vu_micro.cpp"
+before_sha256 = "ea8ccd483c0d646126387a4e499c3afbb1e4e2d5c11d05204dd35e51df673f06"
+after_sha256 = "533f848d7a18a8d9027899672652eea54d6d90b1be93104e5a2a8da14ba1ac12"
+
+[[files.edits]]
+before = '''        case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf])))); break;
+        case 0x79: { const float v = std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf]))); r.p = f2u(v != 0.0f ? 1.0f / v : 3.4e38f); break; }
+        case 0x7A: { const float v = u2f(r.vf[fs].w[fsf]); r.p = f2u(v != 0.0f ? 1.0f / v : 3.4e38f); break; }
+'''
+after = '''        case 0x78: case 0x79: case 0x7A: vuops::efu(r, index, fs, fsf); break;
+'''

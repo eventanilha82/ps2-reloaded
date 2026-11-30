@@ -12,7 +12,7 @@ REA Launcher SDK core, by AkitaOnRails and contributors.
 | Project and authorship | Responsibility here | Used version/revision | License |
 |---|---|---|---|
 | [PS2 Web Recomp — Samir Nuri / snuri00](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b) | `eerecomp`, `vurecomp`, discovery/build pipeline; EE/VU, DMA, IOP, GS, SPU2 and IPU runtime; existing native host | `e026b971324068773eed88bf502437de9e581b6b` | MIT, with the IPU table BSD notice below |
-| [PS2Float — PCSX2 Dev Team, GitHubProUser67 and contributors](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674) | Scalar EE/ACC and DIV.S/SQRT.S/RSQRT.S results; original Add/Sub, Booth, MAC composition, square-root/division and BitUtils, with separate flags and VU paths | `0392a64e992ac3fa5445dbe484933616cb204674` | GPL-3.0-or-later |
+| [PS2Float — PCSX2 Dev Team, GitHubProUser67 and contributors](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674) | Scalar EE/ACC, DIV.S/SQRT.S/RSQRT.S and VU1 ERCPR/ESQRT/ERSQRT results. Original Add/Sub, Booth, MAC composition, square-root/division and BitUtils | `0392a64e992ac3fa5445dbe484933616cb204674` | GPL-3.0-or-later |
 | [REA Launcher SDK — AkitaOnRails and contributors](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) | Hashing, filesystem operations, paths, locks, logs and Rust test helpers | `ff00ab96b04789c6b92a2a54c75ad58315da1f2c` | MIT OR Apache-2.0 |
 | [SDL2 — Sam Lantinga and contributors](https://github.com/libsdl-org/SDL/tree/5d249570393f7a37e037abf22cd6012a4cc56a71) | Window, events, keyboard/gamepad and audio output; local static build | 2.32.10, commit `5d249570393f7a37e037abf22cd6012a4cc56a71` | zlib |
 | [wgpu-native — gfx-rs and contributors](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1) | GS native graphics API, using Metal on macOS | v29.0.1.1, SHA-256-verified ARM64 artifact | MIT OR Apache-2.0 |
@@ -96,7 +96,7 @@ into game executables.
 
 [ps2autotests — unknownbrackets and contributors](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
 provides the hardware observations used by FPU control, MUL.S/MULA.S, DIV.S/SQRT.S/RSQRT.S
-and DMA/VIF oracles. The CLIP and Q-latency tests reuse VU programs and the
+and DMA/VIF oracles. The CLIP, Q-latency and EFU tests reuse VU programs and the
 original assembler to emit inputs on the host. Revisions/hashes are pinned in `pins.toml`
 and oracle metadata; derived programs/expectations retain the
 [ISC notice](../../licenses/ps2autotests-ISC.txt). This code is used only by

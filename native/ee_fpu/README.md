@@ -19,8 +19,8 @@ O overflow oculto de ACC acompanha a CPU e seu contexto de thread. Somente
 instruções com destino ACC o atualizam; resultados em FPR preservam ACC e
 seu histórico. O adaptador EE substitui causas O/U e acumula SO/SU em
 FCR31; I/D, seus sticky bits e a condição são preservados. ABS/NEG/MIN/MAX
-limpam O/U sem alterar os resultados selecionados. DIV/SQRT/RSQRT e VU
-conservam os caminhos anteriores. O histórico de ACC independe de FCR31.
+limpam O/U sem alterar os resultados selecionados. O histórico de ACC
+independe de FCR31.
 Recriar o histórico apenas pelos bits de ACC seria incorreto: o mesmo valor
 saturado pode vir de uma operação com ou sem overflow.
 
@@ -28,6 +28,12 @@ CMake compila a unidade em `ps2runtime`. Sua revisão invalida os objetos
 runtime/AOT em conjunto; fonte e headers são conferidos após o build. O
 receipt associa archive e headers somente após sucesso. A importação GS
 recusa vínculo ausente/divergente. Atualize runners por `refresh-runtime`.
+
+Na EFU da VU1, `ERCPR`, `ESQRT` e `ERSQRT` reutilizam as entradas já
+exportadas de divisão e raiz. AOT e interpretador passam a palavra bruta
+do operando, e o helper armazena somente o resultado em P. A latência de Q
+e as flags de EE têm testes próprios.
+[Resultados de EFU](../../docs/evidence/vu-efu-scalar.json).
 
 Os snapshots atuais 24–33 transportam o histórico na CPU e nos campos de
 thread. Leitores legados conservam seus tamanhos anteriores e inicializam

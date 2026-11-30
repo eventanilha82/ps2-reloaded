@@ -22,6 +22,7 @@ cycles do not directly measure PS2 timing.
 | DMA/VIF against published observations | 570 cases/164,224 bytes, formats, ROW/modes and cycles; 84 original contract/state controls | Normal DMA; no chain, IRQ, partial consumption, real threads or timing coverage |
 | VU CLIP | 16 programs/28 published VU0 FCGET reads; separate VU1 AOT/fast/exact projections, 9,280 bytes | Only 12 observable bits; no new physical capture or global timing |
 | VU Q register | 27 DIV/SQRT/RSQRT/WAITQ sequences, 321 published VU0 vectors, VU1 projections and one own control per unit | Latency observed through vectors. Exception flags, numerical corners and global timing remain open |
+| VU1 scalar EFU | 48 published ERCPR/ESQRT/ERSQRT reads across 16 operands, with AOT/fast/exact dispatch controls | P result after WAITP. Other EFU operations and P latency have separate coverage |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
 | Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
@@ -871,6 +872,34 @@ The existing runtime passes. These results cover the Q latency observed
 in the sequences. Exception flags, other numerical limits, physical VU1
 execution of the fixture, whole-program synchronization and gameplay
 retain their own validation. [C190 receipt](../evidence/vu-fdiv-delay.json).
+
+## VU1 scalar EFU
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite vu-efu
+```
+
+The EFU computes VU1 elementary functions and publishes results in P.
+`ERCPR`, `ESQRT` and `ERSQRT` now share the PS2Float unit already linked
+into the runtime. AOT code and interpreters call the same function
+and pass P to the existing `WAITP` and `MFP` flow.
+
+The test sends the ps2autotests sequences to VU1 and compares `VF02.X`
+after `WAITP` and `MFP`. It includes 16 operands per operation, including
+signed zeros, extreme exponents and fractional values. In the 208-case
+diagnostic, mismatches fell from 125 to 103. All 48 values for the three
+instructions now match hardware and the other 160 results retain their
+baseline bytes. The permanent test compares the 48 hardware values and
+all guard bytes in every mode.
+The direct GS/Metal build from the synthetic ISO also passed in 1× and 2×
+headless.
+[Test source](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/efu.cpp) ·
+[Published values](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/efu.expected) ·
+[C191 receipt](../evidence/vu-efu-scalar.json).
+
+Builds bind the AOT archive to the new VU header. Update ordinary runners
+with `refresh-runtime` or a new build. GS import uses the updated ordinary
+archive. For the direct GS flow, repeat `build-gs --iso`.
 
 ## Replays and arithmetic revisions
 

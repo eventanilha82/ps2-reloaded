@@ -230,6 +230,17 @@ expected = "tests/vu/lower/fdivdelay.expected"
 expected_sha256 = "02997f2947cfbcfc6837b629b2b545568d04a3c31c8d10501717b98913b91974"
 license = "ISC"
 
+# Published VU1 EFU values and the corresponding test-only programs.
+[[reference]]
+name = "ps2autotests-vu-efu"
+url = "https://github.com/unknownbrackets/ps2autotests"
+commit = "97469ffbed8631277b94e28d01dabd702aa97ef3"
+source = "tests/vu/lower/efu.cpp"
+source_sha256 = "6173e1b5bacff8d66cf78ce8da27d75a242a009f880d689e375b92f038013edc"
+expected = "tests/vu/lower/efu.expected"
+expected_sha256 = "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6"
+license = "ISC"
+
 # Existing macOS ARM64 runtime libraries. Copy verified files only; never install.
 [gs_macos_runtime]
 format = 1

@@ -1,7 +1,7 @@
 # EE divide-unit results/status (C23/C24/C25/C45/C47), logical MIN/MAX (C67).
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 # Published observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
-# Existing VU callers retain their original defaults.
+# VU Q arithmetic retains its defaults. C191 shares three PS2Float scalar results with the VU EFU.
 
 [[files]]
 path = "fpu.hpp"
@@ -184,3 +184,23 @@ after = '''    std::uint32_t facc, fcr31;
 [[files.edits]]
 before = '''enum Kind { X11, Wayland, Canvas, Metal }'''
 after = '''enum Kind { X11, Wayland, Canvas, Metal, Win32 }'''
+
+[[files]]
+path = "vu_ops.hpp"
+before_sha256 = "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
+after_sha256 = "8444195764ab02ff131db4cf8a8a519200fb5ae228b7e7e3699d869fb002d317"
+
+[[files.edits]]
+before = '''#include "cpu.hpp"'''
+after = '''#include "cpu.hpp"
+#include "ee_rsqrt.hpp"'''
+
+[[files.edits]]
+before = '''    case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf])))); break;
+    case 0x79: { const float v = std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf]))); r.p = f2u(v != 0.0f ? 1.0f / v : 3.4e38f); break; }
+    case 0x7A: { const float v = u2f(r.vf[fs].w[fsf]); r.p = f2u(v != 0.0f ? 1.0f / v : 3.4e38f); break; }
+'''
+after = '''    case 0x78: r.p = ps2_reloaded_ee_sqrt(r.vf[fs].w[fsf]); break;
+    case 0x79: r.p = ps2_reloaded_ee_rsqrt(0x3f800000u, r.vf[fs].w[fsf]); break;
+    case 0x7A: r.p = ps2_reloaded_ee_div(0x3f800000u, r.vf[fs].w[fsf]); break;
+'''

@@ -428,6 +428,10 @@ VU1 e controles de entrada. As sequências reproduzem as leituras antes e
 depois de `WAITQ`. Flags de exceção, estado completo e timing dos jogos
 continuam abertos. [C190](evidence/vu-fdiv-delay.json).
 
+Três operações escalares EFU da VU1 passam 48 leituras publicadas. O
+diagnóstico maior ainda tem 103 diferenças, e timing de P e efeitos nos
+GoWs mantêm validação própria. [C191](evidence/vu-efu-scalar.json).
+
 No replay GoW I 1× de 14.100 frames, o controle atual e C45/C46 mantêm as
 117 capturas iguais; frame final e ciclos coincidem. Diferem 33 bytes: um em FPR7 e
 32 em RAM EE. O executável histórico reproduz a vitória na Hydra; o controle
