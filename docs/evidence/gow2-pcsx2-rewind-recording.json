@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "id": "C187",
+  "date": "2026-11-30",
+  "scope": "Exploratory same-process rewind in GoW II on the PCSX2 build of C186.",
+  "prior_control": {
+    "file": "docs/evidence/gow2-pcsx2-splice-neutral.json",
+    "sha256": "0068c91d86052f657d128c1fb930d3f7bc040a48dcc0ba3d0b2f0845a1d2a259"
+  },
+  "verification": {
+    "file": ".work/m5-gow2-third-charge/2026-11-30/C187/process-verified.json",
+    "sha256": "1fb649ff1a676046cb39d4344f61a9431c1c00876aeb1389a621f9fc8636c2da"
+  },
+  "run": {
+    "case": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/result.json",
+      "sha256": "06f6afe23d031445a0f8846d67fa83ff719a4d4e3fd2ded01b87808db9fc8d60"
+    },
+    "command": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/command.json",
+      "sha256": "322cca64d1994688a36eaf131b4b761b6a7f90194ea4334941340ff61954d2d1"
+    },
+    "source_log": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/run.log",
+      "sha256": "27f94290c074e0100e61f79a30583a1c3d41562a39b65c9a2deb27bc42ffe236"
+    },
+    "seed": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/profile/seed-for-midpoint.p2s",
+      "sha256": "8d669634aa31d2eaeef9f070411ebd9638362104085c833312b0208f15e1ca94"
+    },
+    "events": [
+      "[reference] midpoint checkpoint completed=true frame=17850 EE_cycle=87823792791",
+      "[reference] midpoint load completed=true frame=17610 EE_cycle=86642963991",
+      "[reference] continuation frame=17610 remaining=240"
+    ],
+    "stops": [
+      [
+        "17850",
+        "87823792791",
+        "frame limit reached"
+      ],
+      [
+        "17850",
+        "87823792791",
+        "frame limit reached"
+      ]
+    ],
+    "before_load": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/profile/reference-mid.p2s",
+      "sha256": "b8dc47ddc844815d2e5de84809f3ace15b18d27a949afdae6b7044447c6ace64"
+    },
+    "after_load": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/profile/reference-end.p2s",
+      "sha256": "cd578ba38a024e607de6e40a505670f84636405d8e98370dab97352f89288b33"
+    }
+  },
+  "recording": {
+    "movie_input": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C187/continuous-neutral.p2m2",
+      "sha256": "edc50bb16ed945fd68d2b33869b9cdc57fddd8cc3fb2ba885cb8f0cb6a6f2224"
+    },
+    "movie_after_rewind": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/Pad.p2m2",
+      "sha256": "c89d3ab9c9001aed956c6ea9813c9856a3bf05ca8cdbf589cef90ef63b16d229"
+    },
+    "movie_changes": {
+      "port_1_rows_changed": 0,
+      "port_2_rows_zeroed": 240,
+      "port_2_first_and_last_rows_zero_based": [
+        17611,
+        17850
+      ],
+      "header_total_frames": [
+        18210,
+        17850
+      ],
+      "header_undo_count": [
+        0,
+        1
+      ]
+    }
+  },
+  "captures_after_load": [
+    {
+      "frame_tag": 17640,
+      "after": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/frames/God of War II_frame17640.png",
+        "sha256": "40d7befed9ab92a8ed81b5a3e964971c3b2bb7897f169516902b6cc437b2f4b9"
+      },
+      "matches_continuous": false,
+      "matches_direct_restore": true
+    },
+    {
+      "frame_tag": 17700,
+      "after": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/frames/God of War II_frame17700.png",
+        "sha256": "4b3494ac16e14094ffbedf717355f82d2bf95d7f6c72febf7792b0c45bc59992"
+      },
+      "matches_continuous": false,
+      "matches_direct_restore": true
+    },
+    {
+      "frame_tag": 17760,
+      "after": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/frames/God of War II_frame17760.png",
+        "sha256": "d923b07e6864f75c9478daf677628b11fb4e0d342d649373f5688756466b507a"
+      },
+      "matches_continuous": false,
+      "matches_direct_restore": true
+    },
+    {
+      "frame_tag": 17820,
+      "after": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C187/C187-ref-in-process-load/frames/God of War II_frame17820.png",
+        "sha256": "7eda5c4900888a6b869ccab31bcc9bbcedbcb4e1781acfcb9a8ee32057479969"
+      },
+      "matches_continuous": false,
+      "matches_direct_restore": true
+    }
+  ],
+  "state_comparisons": {
+    "midpoint_vs_historical_continuous": {
+      "members_compared": 16,
+      "members_different": 2
+    },
+    "same_process_before_vs_after": {
+      "members_compared": 16,
+      "members_different": 9
+    },
+    "after_vs_fresh_direct_restore": {
+      "members_compared": 16,
+      "members_different": 2
+    }
+  },
+  "harness": {
+    "reference_exit": 0,
+    "initial_wrapper_exit": 1,
+    "initial_wrapper_failure": "The post-run check compared regex tuples with lists and stopped after writing the receipts.",
+    "verification_method": "Offline comparison of the process log, screenshots, snapshots, and both movie files."
+  },
+  "limits": "Exploratory only: the original recorder switches to Record and changes the private movie after rewind. It is not an input-identical neutral control."
+}

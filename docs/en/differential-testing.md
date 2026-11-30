@@ -176,6 +176,13 @@ movie. Comparisons with C153 use its retained SHA-256 catalogs. The state
 fields responsible for the difference remain open.
 [Neutral control and replay phase](../evidence/gow2-pcsx2-splice-neutral.json).
 
+In C187, PCSX2 rewinds to frame 17,610 within the same process. All four
+captures after the load match the C186 direct restore. The recorder
+switches from playback to recording and zeros 240 rows for the second
+controller in the private movie copy. That change limits the test to a
+diagnostic observation.
+[Same-process rewind](../evidence/gow2-pcsx2-rewind-recording.json).
+
 In C173, the frame-26,526 restore preserves the flank approach and varies
 only the Circle bit and pressure. The nine initial captures match.
 The positive enters the Colossus and the control stays in the arena

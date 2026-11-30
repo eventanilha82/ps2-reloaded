@@ -177,6 +177,13 @@ comparações com o C153 usam os catálogos SHA-256 preservados. Os campos de
 estado responsáveis pela diferença seguem em aberto.
 [Controle neutro e fase do replay](evidence/gow2-pcsx2-splice-neutral.json).
 
+No C187, o PCSX2 volta ao quadro 17.610 dentro do mesmo processo. As
+quatro capturas após a recarga coincidem com o carregamento direto do
+C186. O gravador alterna de replay para gravação e zera 240 linhas do
+segundo controle na cópia do filme. Essa mudança limita o ensaio a uma
+observação diagnóstica.
+[Recarga no mesmo processo](evidence/gow2-pcsx2-rewind-recording.json).
+
 No C173, a retomada no quadro 26.526 preserva a aproximação pelo flanco
 e varia apenas o bit e a pressão de Círculo. As nove capturas iniciais
 coincidem. O positivo entra no interior e o controle fica na arena,
