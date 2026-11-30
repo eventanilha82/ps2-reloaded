@@ -185,9 +185,10 @@ botão mantido. O salto duplo permite voltar ao alcance da espada.
 [Comparação de entradas](evidence/gow2-pcsx2-third-charge-window.json).
 
 As retomadas seguintes acertam o flanco, completam a terceira carga e
-exibem a confirmação de aquisição da Lâmina do Olimpo no PCSX2. A rota
-contínua até esse ponto e a vitória na referência seguem pendentes.
-[Terceira carga](evidence/gow2-pcsx2-third-blade-charge.json).
+exibem a confirmação de aquisição da Lâmina do Olimpo no PCSX2. Na rota
+contínua, a espada permanece cravada ao atingir o limite de quadros.
+A aquisição contínua e a vitória na referência seguem pendentes.
+[Terceira carga](evidence/gow2-pcsx2-third-blade-charge.json) · [Rota contínua](evidence/gow2-pcsx2-cold-third-charge.json).
 
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse

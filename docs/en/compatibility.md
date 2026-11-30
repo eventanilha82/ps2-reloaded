@@ -185,9 +185,10 @@ reach of the Blade.
 [Input comparison](../evidence/gow2-pcsx2-third-charge-window.json).
 
 Later restores land hits on the flank, complete the third charge and show
-the Blade of Olympus acquisition confirmation in PCSX2. The continuous
-route to this point and victory in the reference remain open.
-[Third charge](../evidence/gow2-pcsx2-third-blade-charge.json).
+the Blade of Olympus acquisition confirmation in PCSX2. The Blade remains
+planted at the frame limit in the continuous replay. Continuous acquisition
+and victory in the reference remain open.
+[Third charge](../evidence/gow2-pcsx2-third-blade-charge.json) · [Continuous route](../evidence/gow2-pcsx2-cold-third-charge.json).
 
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh

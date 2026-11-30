@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "id": "C172-cold",
+  "date": "2026-11-30",
+  "scope": "One continuous God of War II SCUS_974.81 run from Eastern Ramparts slot 3 on original PCSX2 2.8.2 SW 1x.",
+  "prior_second_charge": {
+    "file": "docs/evidence/gow2-pcsx2-cold-second-charge.json",
+    "sha256": "f7b85e959276e204ff11a31af6a9c2f3343fbc7e2fc5950a0bdaf3ff9c8f0c1d"
+  },
+  "positive_with_restores": {
+    "file": "docs/evidence/gow2-pcsx2-third-blade-charge.json",
+    "sha256": "d202a5dff0deabf08009ba71c86397481111599ea7183032c9816ada9dac8096"
+  },
+  "run": {
+    "start": [
+      "0",
+      "24374"
+    ],
+    "stop": [
+      "24374",
+      "119922655671",
+      "frame limit reached"
+    ],
+    "same_card": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+    "physical_window_audio": false,
+    "actual_captures": 403,
+    "composition": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/composition.json",
+      "sha256": "99804a3bf95d99fd6bc2a1b0249956107e9541a4fcaa2f29c7ac705afde1ae36"
+    },
+    "configuration": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/command.json",
+      "sha256": "98ac2b7037ac3efeeb87b7a11c3625d2894111317efcca4fdcc96a4ebdfe9df7"
+    },
+    "run": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/result.json",
+      "sha256": "eed8009c5eea4c5e325dc79a47850f1ffb08d90abbdeab3cca7b19f7278fbd98"
+    },
+    "log": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/run.log",
+      "sha256": "30004babd34613bd6ea19899e6fc127827b370ebbe0b59f3ebc5551c7744e22b"
+    },
+    "checkpoint": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/profile/reference-end.p2s",
+      "sha256": "94cd54d373c0286d94b9886607543bba876a2a28c92c4a002f4f0150bb124a46"
+    },
+    "versus_historical_cold_second_charge": {
+      "common_raw_tags": 290,
+      "identical_raw_PNGs": 290,
+      "first_different_tag": null
+    },
+    "versus_restored_segments": [
+      {
+        "case": "C153-ref-resume-cold-second",
+        "common_raw_tags": 9,
+        "identical_raw_PNGs": 0,
+        "first_different_tag": "God of War II_frame17640.png"
+      },
+      {
+        "case": "C153-ref-cold-third-melee",
+        "common_raw_tags": 7,
+        "identical_raw_PNGs": 0,
+        "first_different_tag": "God of War II_frame18180.png"
+      },
+      {
+        "case": "cue-r1-earlier",
+        "common_raw_tags": 36,
+        "identical_raw_PNGs": 0,
+        "first_different_tag": "God of War II_frame19440.png"
+      },
+      {
+        "case": "fist-jump-and-close",
+        "common_raw_tags": 7,
+        "identical_raw_PNGs": 0,
+        "first_different_tag": "God of War II_frame21600.png"
+      },
+      {
+        "case": "fist-inside",
+        "common_raw_tags": 9,
+        "identical_raw_PNGs": 0,
+        "first_different_tag": "God of War II_frame22020.png"
+      },
+      {
+        "case": "flank-approach",
+        "common_raw_tags": 5,
+        "identical_raw_PNGs": 0,
+        "first_different_tag": "God of War II_frame22560.png"
+      },
+      {
+        "case": "stagger-start",
+        "common_raw_tags": 4,
+        "identical_raw_PNGs": 0,
+        "first_different_tag": "God of War II_frame22860.png"
+      },
+      {
+        "case": "blade-acquired",
+        "common_raw_tags": 22,
+        "identical_raw_PNGs": 0,
+        "first_different_tag": "God of War II_frame23100.png"
+      }
+    ],
+    "versus_restored_end_state": {
+      "both_stop_at_same_frame_and_cycle": true,
+      "compared_members": 16,
+      "different_members": [
+        "GS.bin",
+        "PCSX2 Internal Structures.dat",
+        "SPU2.bin",
+        "Screenshot.png",
+        "eeHwRegs.bin",
+        "eeMemory.bin",
+        "iopHwRegs.bin",
+        "iopMemory.bin",
+        "vu1Memory.bin",
+        "vu1MicroMem.bin"
+      ]
+    }
+  },
+  "input": {
+    "logical_game_save_slot": 3,
+    "continuous_process_from_frame_zero": true,
+    "input_savestates": false,
+    "whole_disc_hash_checked": true,
+    "movie": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/Pad.p2m2",
+      "sha256": "d58188435967e645e970acc876575d3de05c9b341060f558b9c6f8d15ef0c7ba"
+    },
+    "composition_worker": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/compose-cold.py",
+      "sha256": "a47bf79ef233cf54e5deb65fe2fd222ce86aa9f0f3c90bd21b46640e57fc2006"
+    },
+    "verification_worker": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/check-cold.py",
+      "sha256": "db864543d5d2af40b673698149fd4a2d5184f20a74b341162164ab2a672b70f9"
+    },
+    "reference_worker": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/reference-cold-worker.py",
+      "sha256": "6691f99074e37aadf9abd8487b4b51d5c7d605ae033f1ec6771e773d66139ed5"
+    }
+  },
+  "visual_observations": [
+    {
+      "frame_tag": 2100,
+      "observation": "The third save entry, Eastern Ramparts, is selected in the memory card menu.",
+      "PNG": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/frames/God of War II_frame02100.png",
+        "sha256": "0d369ad0716ac1eab05087ef05373f3eab2019d43e73a4998e34f933795de76b"
+      }
+    },
+    {
+      "frame_tag": 2340,
+      "observation": "The game reports Load Complete.",
+      "PNG": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/frames/God of War II_frame02340.png",
+        "sha256": "37c2550d0834b10c84803e18105e485cd9873bd55988f4aa392503e8d00d36f6"
+      }
+    },
+    {
+      "frame_tag": 15000,
+      "observation": "The first red transfer is visible, with the red orb counter at zero in this capture.",
+      "PNG": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/frames/God of War II_frame15000.png",
+        "sha256": "bbf4513a4b208e49856951db3f0dd82d50bfcd689d3dd9cd4f1d61de07164cdd"
+      }
+    },
+    {
+      "frame_tag": 17400,
+      "observation": "The second transfer, using magic, is visible.",
+      "PNG": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/frames/God of War II_frame17400.png",
+        "sha256": "552364e45628866c346b5289cbc36061bc39908cb0696cf7bcead8615659998f"
+      }
+    },
+    {
+      "frame_tag": 21360,
+      "observation": "R1 Hold is visible in the third interaction.",
+      "PNG": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/frames/God of War II_frame21360.png",
+        "sha256": "eaf28cc89c2748ff576c44ad53298529a49c6b0a305c7e8db6adbb20e0e4b3c5"
+      }
+    },
+    {
+      "frame_tag": 23040,
+      "observation": "The Colossus is swinging and Kratos has no displayed hit count during the flank attempt.",
+      "PNG": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/frames/God of War II_frame23040.png",
+        "sha256": "364a3972005535acc9ab2d0574b39b837fd564b365e01cc78567516a9cc147c4"
+      }
+    },
+    {
+      "frame_tag": 23340,
+      "observation": "Kratos is away from the planted Blade. The Colossus is upright.",
+      "PNG": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/frames/God of War II_frame23340.png",
+        "sha256": "d12502712d871ec35cae8873e8bcb864592d671e2dfe60372165c11d00df3adb"
+      }
+    },
+    {
+      "frame_tag": 24360,
+      "observation": "The fight continues. Kratos is away from the planted Blade as blue waves cross the arena.",
+      "PNG": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/frames/God of War II_frame24360.png",
+        "sha256": "35542e45de69c9ee7f6185cf65e34b153b0660de89c8c365499995d1cf2428ea"
+      }
+    }
+  ],
+  "final_embedded_screenshot_sha256": "43d7391d4e570956c6a18b96c696be94e651a98c76d8ad47789cf78c23504e39",
+  "third_charge_completed": false,
+  "limits": [
+    "Identical prefix captures prove replay repeatability through the previous second charge. From the first tag after the splice the continued run diverges from the checkpoint route.",
+    "This continuous run did not acquire the Blade. The source of the post-splice divergence, victory, campaigns and native/reference equivalence remain open.",
+    "The software renderer ran headlessly. Presentation FPS and physical AV have separate acceptance criteria."
+  ]
+}

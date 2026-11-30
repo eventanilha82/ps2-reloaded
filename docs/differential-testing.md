@@ -159,6 +159,14 @@ para no quadro 24.374, com os mesmos ciclos EE. A vitória e a rota sem
 retomadas têm aceite separado.
 [Terceira carga e controles](evidence/gow2-pcsx2-third-blade-charge.json).
 
+O filme recomposto desde o quadro zero usa o slot 3 de Eastern Ramparts.
+As 290 capturas em comum com o filme da segunda carga são idênticas.
+A partir da primeira amostra após a emenda, no quadro 17.640,
+as 99 capturas pareadas divergem dos trechos retomados. A execução
+contínua para no mesmo quadro e ciclo do positivo, com a espada cravada
+e dez dos 16 membros do estado final diferentes.
+[Teste contínuo](evidence/gow2-pcsx2-cold-third-charge.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações

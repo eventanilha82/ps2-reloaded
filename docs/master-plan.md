@@ -250,6 +250,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   transferência de vida. A referência confirma a aquisição da Lâmina do
   Olimpo. A rota contínua até a aquisição e a vitória seguem abertas.
   [Terceira carga](evidence/gow2-pcsx2-third-blade-charge.json).
+  O filme contínuo composto repete a segunda carga e chega ao mesmo
+  quadro e ciclo do positivo por retomadas, com a espada ainda cravada.
+  [Comparação](evidence/gow2-pcsx2-cold-third-charge.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

@@ -159,6 +159,13 @@ with equal EE cycle counts. Victory and the route without restores have
 separate criteria.
 [Third charge and controls](../evidence/gow2-pcsx2-third-blade-charge.json).
 
+The frame-zero composition uses Eastern Ramparts slot 3. All 290 captures
+in common with the second-charge movie match. Starting at the first sample
+after the splice, frame 17,640, all 99 paired captures differ from the
+restored runs. The continuous run stops at the same frame and cycle as the
+positive, with the Blade planted and ten of 16 final state members different.
+[Continuous test](../evidence/gow2-pcsx2-cold-third-charge.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

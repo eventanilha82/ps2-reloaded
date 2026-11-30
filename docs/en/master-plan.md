@@ -247,6 +247,9 @@ open while independent work may continue.
   transfer. The reference confirms acquisition of the Blade of Olympus.
   The continuous route to acquisition and victory remain open.
   [Third charge](../evidence/gow2-pcsx2-third-blade-charge.json).
+  The composed continuous replay repeats the second charge and reaches
+  the same frame and cycle as the restored positive, with the Blade still
+  planted. [Comparison](../evidence/gow2-pcsx2-cold-third-charge.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.
