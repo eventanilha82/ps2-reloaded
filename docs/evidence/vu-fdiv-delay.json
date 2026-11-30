@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "bounded-VU-Q-latency-and-native-dispatch",
+  "date": "2026-11-30",
+  "candidate": {
+    "runtime_unchanged_from": "f464fd14866c165618395307ed0fd6df822c768f",
+    "os": "Darwin",
+    "arch": "arm64",
+    "hardware": "Apple M4"
+  },
+  "reference": {
+    "repository": "https://github.com/unknownbrackets/ps2autotests",
+    "commit": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "license": "ISC",
+    "notice": "licenses/ps2autotests-ISC.txt",
+    "program_source": "tests/vu/lower/fdivdelay.cpp",
+    "program_source_sha256": "9cb15c26f240375f3e02585d84d98fd5c9bc43b3d2a0bf5a8996c18e3cca95a7",
+    "published_output": "tests/vu/lower/fdivdelay.expected",
+    "published_output_sha256": "02997f2947cfbcfc6837b629b2b545568d04a3c31c8d10501717b98913b91974",
+    "published_VU0_sequences": 27,
+    "published_VU0_vectors": 321,
+    "published_VU0_words": 1284,
+    "VU1_projected_words": 1284,
+    "input_assembler_log_sha256": "a72872cc9a7b4ad41a875d185f2ee96029f9e4dc89f6725215e289f3a0e8ebb8",
+    "input_extraction": "Original assembler, FDIV test bodies and RunnerExit emitted on host with an MMIO-free shim. The assembler input is independent of the published outputs."
+  },
+  "fixture": {
+    "programs": "tests/fixtures/vu-fdiv-programs.json",
+    "programs_sha256": "21f1ee4e2b2bb46f5708ab363d08b2201c41a92ab33ae7d94bc868c08b0ce026",
+    "frozen_reference": "tests/fixtures/vu-fdiv-reference.json",
+    "frozen_reference_sha256": "a3685de3f01ff7d39b9decf24ac85f296a072ca8f093c3b71f625fcca8628a2a",
+    "elf_sha256": "c94bfc123f8adaa9556d7390b8f9db007de14042d20ba3f5b89fc8ea531c1e3a",
+    "iso_sha256": "f78d44b6aab912311972d43a99c3f46bd5f41c38c2edebb55620f1326c7ffb1b",
+    "layout_canonical_sha256": "083c436f3891cd357090def32198e67c700e5d72debf2cd9fefabd46f2b74ed9",
+    "mailbox_sha256": "6a92dd03c7187002d04bddf8c296c7f41f1614c21a16c6174569fb0ab2876efb",
+    "mailbox_bytes": 16192,
+    "cases": 56,
+    "transport": "Owned EE bounded normal DMA using MPG, MSCAL and FLUSHE; compare published VF lanes plus own completion, VPS and untouched-byte guards.",
+    "changed_input": {
+      "published_case": "DIV single waitq",
+      "one_LOI_original": "40800000",
+      "one_LOI_control": "41800000",
+      "unit_copies": 2,
+      "VF02_W_and_VF03_W_original": "3e800000",
+      "VF02_W_and_VF03_W_control": "3d800000",
+      "timing_control_values_from_hardware_capture": false
+    }
+  },
+  "targeted_native": {
+    "command": "python3 scripts/ee_reference_smoke.py --suite vu-fdiv",
+    "result_path": ".work/ee-differential/1796043922433007000/result.json",
+    "result_sha256": "825c917a420d21b4f54448c492cc57dd23cd206fd30918b735852f4404164b9f",
+    "runner_sha256": "b2ac63bc2f106b08f969589b1d2f2c373a0d774963ade3ceecea2349ecab8fba",
+    "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+    "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+    "revision_status": "fingerprinted-unverified",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "default_CLI_mailbox_equal": true,
+    "source_iso_unchanged": true,
+    "all_external_test_groups_reaped_and_absent": 15,
+    "forced_kill_groups": 0,
+    "cold_VU1_programs": 28,
+    "original_link_inputs_unchanged": true,
+    "modes": [
+      {
+        "mode": "aot",
+        "mailbox_equal": true,
+        "mailbox_sha256": "6a92dd03c7187002d04bddf8c296c7f41f1614c21a16c6174569fb0ab2876efb",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "fcd1c9119576962ae08e6f3bcdbebb517980b73272438e637c2d49b3c4c31bac"
+      },
+      {
+        "mode": "fast",
+        "mailbox_equal": true,
+        "mailbox_sha256": "6a92dd03c7187002d04bddf8c296c7f41f1614c21a16c6174569fb0ab2876efb",
+        "fast_interpreted_calls": 28,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "620efd801cbe3c190c9258b58950a6d20023c806da73623ee14806db0f70431a"
+      },
+      {
+        "mode": "exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "6a92dd03c7187002d04bddf8c296c7f41f1614c21a16c6174569fb0ab2876efb",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "54e055ff4cda55a4be0b0971cd82c00ab36e2f0560064999787ef85c0e321f96"
+      },
+      {
+        "mode": "no-registration",
+        "mailbox_equal": true,
+        "mailbox_sha256": "6a92dd03c7187002d04bddf8c296c7f41f1614c21a16c6174569fb0ab2876efb",
+        "fast_interpreted_calls": 28,
+        "counter_verified": true,
+        "missing_programs": 28,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "c9a428e767d6f909cb8b37b975418b44095f27b3d97a31ac8071cba7c967e6f1"
+      },
+      {
+        "mode": "no-registration-exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "6a92dd03c7187002d04bddf8c296c7f41f1614c21a16c6174569fb0ab2876efb",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "e63219472862fb6143d18f24a0facd73ad0736c32801880439c35d0a999d61a0"
+      }
+    ],
+    "scope": "Headless with VU JIT disabled for dispatch controls. VU0 uses the existing interpreter. The fast fallback counter applies to VU1 and does not count the exact interpreter."
+  },
+  "remaining_scope": [
+    "Physical VU1 observations or hardware execution of the Reloaded fixture",
+    "Q arithmetic rounding and exceptional value/flag coverage beyond the published corpus",
+    "Whole VU state, concurrency, system timing, window/audio and gameplay"
+  ],
+  "integration": {
+    "command": "scripts/check.sh --native",
+    "exit_status": 0,
+    "log_path": ".work/m5-vu-fdiv/2026-11-30/C190/check-native.log",
+    "log_sha256": "9228bacf69c9e54069b05e4660f1ed2898d59680aa6b2be4b266db9847d61eee",
+    "rust_tests": 67,
+    "python_tests": 124,
+    "differential_suites": 19,
+    "crt_native_runs": 30,
+    "crt_failures": 0,
+    "CLIP_existing_mailbox_sha256": "0f909ad472186777f7d3d08cbe15a78bbeacb4a1511500f95e2bd3ae0230844b",
+    "CLIP_result_sha256": "4f4afb17f6833f72de65ed4c2e2e852bce74c48147da4c69791e3069b73f7cee",
+    "FDIV_result_sha256": "aa45a0e1f23aec70f8b922e1f073758c00f97b2df25d468b43247d722cc4800e",
+    "independent_review": "GO for the C190 fixture, published vectors, ISC provenance, native controls, CLIP regression and PT/EN scope. No P0–P2 findings remain."
+  },
+  "open_efu_VU1_diagnostic": {
+    "published_output": "https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/efu.expected",
+    "program_source_sha256": "6173e1b5bacff8d66cf78ce8da27d75a242a009f880d689e375b92f038013edc",
+    "published_output_sha256": "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6",
+    "result_path": ".work/m5-vu-fdiv/2026-11-30/C190/efu-diagnostic/result.json",
+    "result_sha256": "a1925bc7272241fe67fa401b72905dbf2ed58683e305319d54c4518943ca049e",
+    "dispatch_check_sha256": "6f78e067395b1b9dd195da077135dcd77c2b9ac767893d9391e928757145d679",
+    "observed_P_values": 208,
+    "differing_from_hardware": 125,
+    "differing_by_opcode": {
+      "EATAN": 15,
+      "EATANxy": 15,
+      "EATANxz": 16,
+      "EEXP": 10,
+      "ELENG": 6,
+      "ERCPR": 9,
+      "ERLENG": 12,
+      "ERSADD": 5,
+      "ERSQRT": 9,
+      "ESADD": 7,
+      "ESIN": 10,
+      "ESQRT": 4,
+      "ESUM": 7
+    },
+    "all_three_modes_mailbox_sha256": "1094a568dce3e91cbc7464eecb69d01500fa4c429b68f1766fda8fabafeec397",
+    "scope": "Raw VF02.X after WAITP and MFP, using published VU1 inputs. Diagnostic only. No correction, P-latency finding, or gameplay impact established."
+  }
+}

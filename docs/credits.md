@@ -98,8 +98,9 @@ são vinculadas ao executável do jogo.
 
 O [ps2autotests — unknownbrackets e contribuidores](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
 fornece as observações de hardware usadas pelos oráculos de controle FPU
-e MUL.S/MULA.S, DIV.S/SQRT.S/RSQRT.S e DMA/VIF. O gate CLIP reutiliza também programas VU
-e o assembler original como emissor de inputs no host. Revisões e hashes
+e MUL.S/MULA.S, DIV.S/SQRT.S/RSQRT.S e DMA/VIF. Os testes de CLIP e latência
+de Q reutilizam programas VU e o assembler original para emitir os inputs no
+host. Revisões e hashes
 estão fixados em `pins.toml` e nos oráculos; programas/expectativas derivados
 conservam o [notice ISC](../licenses/ps2autotests-ISC.txt). Esse código participa
 somente dos testes; não é vinculado aos runners dos jogos.

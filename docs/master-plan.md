@@ -205,6 +205,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [Controle de espera no combate](evidence/gow2-guard-menu-wait.json).
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
+  C190 incorpora 27 sequências publicadas de latência de Q em VU0 e suas
+  projeções VU1, com controle de entrada e despacho AOT/interpretado.
+  O diagnóstico de EFU em VU1 mede 125 divergências em 208 resultados
+  publicados. EFU, flags de exceção e timing geral seguem abertos.
+  [C190](evidence/vu-fdiv-delay.json).
 - [x] Interrupções VIF/MARK: seis observações de console, oito palavras
   divergentes corrigidas e 360 controles de estado/papéis ASan/UBSan.
   FIFO, chain e timing continuam abertos. [C59](evidence/vif-interrupts.json).

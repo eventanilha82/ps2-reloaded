@@ -34,6 +34,7 @@ from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox a
 from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox as vif_formats_expected_mailbox
 from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
+from vu_fdiv_fixture import fixture as vu_fdiv_fixture, expected_mailbox as vu_fdiv_expected_mailbox
 from synthetic import make_iso
 
 GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_control_fixture, "fpu-flags": fpu_flags_fixture, "fpu-status": fpu_status_fixture,
@@ -44,7 +45,16 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vif": vif_fixture, "vif-partial": vif_partial_fixture,
               "vif-stream": vif_stream_fixture, "vif-formats": vif_formats_fixture,
               "vif-irq": vif_irq_fixture,
-              "vu-clip": vu_clip_fixture, "fpu-divunit": fpu_divunit_fixture}
+              "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "fpu-divunit": fpu_divunit_fixture}
+MAILBOX_EXPANDERS = {
+    "vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
+    "vif-stream": vif_stream_expected_mailbox, "vif-formats": vif_formats_expected_mailbox,
+    "vif-irq": vif_irq_expected_mailbox,
+    "vu-clip": vu_clip_expected_mailbox, "vu-fdiv": vu_fdiv_expected_mailbox,
+    "fpu-divunit": divunit_expected_mailbox, "fpu-minmax": minmax_expected_mailbox,
+    "fpu-mul": mul_expected_mailbox, "fpu-accumulator": accumulator_expected_mailbox,
+}
+VU_DISPATCH_CASES = {"vu-clip": (16, 28), "vu-fdiv": (28, 1284)}
 
 
 def bounded(command, directory, env, name, timeout, *, cwd=ROOT, expected_exit=0):
@@ -220,7 +230,7 @@ def accumulator_controls(receipt, work, env):
             "scope": "Own CPU/thread component records and semantic histories; ASan/UBSan cover the harness and included system/kernel sources. Other linked objects retain normal builds. Separate from full-machine snapshots, physical-console, flags, timing or game qualification."}
 
 
-def vu_clip_controls(receipt, work, env, layout, expected):
+def vu_execution_controls(receipt, work, env, layout, expected, program_count, observed_words):
     """Prove native VU1 dispatch over unchanged AOT/host inputs, without a window."""
     native = Path(receipt["runner"]).parent
     stage = native.parents[1]
@@ -260,14 +270,14 @@ def vu_clip_controls(receipt, work, env, layout, expected):
         runners[name] = runner
     cold = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
             for path in (stage / "games/eeprobe/vu1").glob("*.bin")}
-    if len(cold) != 16:
-        raise RuntimeError("Expected 16 original CLIP programs in cold VU1 discovery")
+    if len(cold) != program_count:
+        raise RuntimeError(f"Expected {program_count} programs in cold VU1 discovery")
     results = []
     for name, binary, extra, count, recorded in [
         ("aot", "registered", {}, 0, 0),
-        ("fast", "registered", {"PS2_VU_INTERPRET": "1"}, 16, 0),
+        ("fast", "registered", {"PS2_VU_INTERPRET": "1"}, program_count, 0),
         ("exact", "registered", {"PS2_VU_EXACT": "1"}, 0, 0),
-        ("no-registration", "empty", {}, 16, 16),
+        ("no-registration", "empty", {}, program_count, program_count),
         ("no-registration-exact", "empty", {"PS2_VU_EXACT": "1"}, 0, 0),
     ]:
         records = work / f"vu-{name}-records"
@@ -296,7 +306,8 @@ def vu_clip_controls(receipt, work, env, layout, expected):
     if any(hashlib.sha256(Path(path).read_bytes()).hexdigest() != digest for path, digest in hashes.items()):
         raise RuntimeError("VU controls changed an original link input")
     return {"modes": results, "original_link_inputs_unchanged": True,
-            "cold_programs": len(cold), "published_vu0_values": 28, "projected_vu1_values": 28}
+            "cold_programs": len(cold), "published_vu0_values": observed_words,
+            "projected_vu1_values": observed_words}
 
 
 def inject_link_failure(project, work, target, header_tamper=None, before_compile=False):
@@ -479,19 +490,10 @@ def main():
     elf, layout = GENERATORS[args.suite]()
     reference = args.suite + "-reference.json"
     frozen = json.loads((ROOT / "tests/fixtures" / reference).read_text())
-    if args.suite in ("vif", "vif-partial", "vif-stream", "vif-formats", "vif-irq", "vu-clip", "fpu-divunit", "fpu-minmax", "fpu-mul", "fpu-accumulator"):
+    if args.suite in MAILBOX_EXPANDERS:
         canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
         layout_equal = hashlib.sha256(canonical).hexdigest() == frozen["layout_canonical_sha256"]
-        expand = {"vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
-                  "vif-stream": vif_stream_expected_mailbox,
-                  "vif-formats": vif_formats_expected_mailbox,
-                  "vif-irq": vif_irq_expected_mailbox,
-                  "vu-clip": vu_clip_expected_mailbox,
-                  "fpu-divunit": divunit_expected_mailbox,
-                  "fpu-minmax": minmax_expected_mailbox,
-                  "fpu-mul": mul_expected_mailbox,
-                  "fpu-accumulator": accumulator_expected_mailbox}[args.suite]
-        expected = expand(frozen, layout)
+        expected = MAILBOX_EXPANDERS[args.suite](frozen, layout)
     else:
         layout_equal = layout == frozen["layout"]
         expected = struct.pack(f"<{len(frozen['mailbox_words'])}I", *(int(w, 16) for w in frozen["mailbox_words"]))
@@ -529,7 +531,9 @@ def main():
     if receipt["elf_sha256"] != frozen["elf_sha256"] or receipt["iso_sha256"] != iso_sha:
         raise RuntimeError("Build receipt input identity differs")
     kernel_controls = kernel_thread_controls(receipt, work, env) if args.suite == "ee" else None
-    vu_controls = vu_clip_controls(receipt, work, env, layout, expected) if args.suite == "vu-clip" else None
+    vu_controls = None
+    if args.suite in VU_DISPATCH_CASES:
+        vu_controls = vu_execution_controls(receipt, work, env, layout, expected, *VU_DISPATCH_CASES[args.suite])
     if args.suite == "fpu-div":
         include = Path(receipt["runner"]).parents[2] / "runtime/include"
         converter = work / "fpu-rounding"

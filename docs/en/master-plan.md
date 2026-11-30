@@ -203,6 +203,11 @@ open while independent work may continue.
   [Combat wait control](../evidence/gow2-guard-menu-wait.json).
 - [ ] Extend arithmetic flags/numerical boundaries beyond the covered finite
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
+  C190 adds 27 published Q-latency sequences on VU0 and their VU1
+  projections, with an input control and AOT/interpreter dispatch.
+  A VU1 EFU diagnostic finds 125 mismatches among 208 published results.
+  EFU, exception flags and global timing remain open.
+  [C190](../evidence/vu-fdiv-delay.json).
 - [x] VIF interrupts/MARK: six console observations, eight differing words
   corrected and 360 ASan/UBSan state/role checks. FIFO, chains and timing
   remain open. [C59](../evidence/vif-interrupts.json).

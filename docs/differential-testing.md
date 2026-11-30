@@ -21,6 +21,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | Flags RSQRT EE | 47 casos/816 bytes de FCR31 e canários; dois seeds, aliases e sequência I→D→normal | Projeções do contrato; não verifica o resultado numérico |
 | DMA/VIF contra observações publicadas | 570 casos/164.224 bytes, formatos, modos/ROW e ciclos; 84 controles próprios de contrato/estado | DMA normal; não cobre chain, IRQ, consumo parcial, threads ou timing |
 | CLIP VU | 16 programas/28 leituras FCGET publicadas em VU0; projeções separadas em VU1 AOT/rápido/exato, 9.280 bytes | Somente 12 bits observáveis; sem nova captura física ou timing global |
+| Registrador Q da VU | 27 sequências DIV/SQRT/RSQRT/WAITQ, 321 vetores publicados em VU0, projeções VU1 e um controle próprio por unidade | Latência observada pelos vetores. Flags de exceção, cantos numéricos e temporização global seguem abertos |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -847,6 +848,36 @@ FCGET expõe somente os 12 bits inferiores. O conjunto não certifica todos
 os 24 bits de histórico, outras flags/instruções, estados completos, timing
 global, fidelidade ou desempenho dos jogos. Não houve correção de runtime:
 a base já passa nesse domínio. [Identidades, resultados e limites](evidence/vu-clip.json).
+
+## Registrador Q da VU
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite vu-fdiv
+```
+
+As 27 sequências do ps2autotests observam quando `DIV`, `SQRT` e `RSQRT`
+tornam o resultado visível em Q. `MULq` copia esse valor para um vetor antes
+e depois de `WAITQ`, incluindo operações sobrepostas, dependências entre
+instruções e um desvio. O assembler original emite os pares de instruções.
+A fixture usa o driver EE/DMA próprio para enviar dois `MPG`, `MSCAL` e
+`FLUSHE`. Neste ensaio, `MSCAL` executa em linha e o driver verifica o término
+do DMA antes das leituras. A referência vem da execução do programa original
+em VU0. [Fonte](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/fdivdelay.cpp) ·
+[Vetores publicados](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/fdivdelay.expected).
+
+A VU0 usa o interpretador da base. Na VU1, os mesmos 321 vetores são
+projeções de ISA. O teste compara AOT e interpretadores rápido e exato com
+os mesmos vetores. Cada unidade tem ainda um controle próprio, que troca o
+divisor de 4 por 16 em uma instrução e confere `0,25 → 0,0625` nas duas
+leituras seguintes. Os 56 casos e todos os 16.192 bytes do bloco
+coincidiram. Sem registro AOT, 28 chamadas ao interpretador rápido gravam
+os mesmos 28 programas da descoberta inicial. O seletor exato passa no
+controle sem registros pelo seu próprio caminho.
+
+O runtime existente passou. Os resultados cobrem o atraso de Q observado
+nessas sequências. Flags de exceção, outros limites numéricos, execução
+física da fixture em VU1, sincronização do programa inteiro e gameplay
+mantêm validação própria. [Recibo C190](evidence/vu-fdiv-delay.json).
 
 ## Replays e revisões de aritmética
 

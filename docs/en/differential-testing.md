@@ -21,6 +21,7 @@ cycles do not directly measure PS2 timing.
 | EE RSQRT flags | 47 cases/816 bytes of FCR31 and canaries; two seeds, aliases and I→D→normal sequence | Contract projections; numeric result is not checked |
 | DMA/VIF against published observations | 570 cases/164,224 bytes, formats, ROW/modes and cycles; 84 original contract/state controls | Normal DMA; no chain, IRQ, partial consumption, real threads or timing coverage |
 | VU CLIP | 16 programs/28 published VU0 FCGET reads; separate VU1 AOT/fast/exact projections, 9,280 bytes | Only 12 observable bits; no new physical capture or global timing |
+| VU Q register | 27 DIV/SQRT/RSQRT/WAITQ sequences, 321 published VU0 vectors, VU1 projections and one own control per unit | Latency observed through vectors. Exception flags, numerical corners and global timing remain open |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
 | Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
@@ -840,6 +841,36 @@ FCGET exposes only the lower 12 bits. This set does not certify the entire
 24-bit history, other flags/instructions, complete states, global timing,
 or game fidelity/performance. No runtime fix was needed: the base already
 passes this domain. [Identities, results and limits](../evidence/vu-clip.json).
+
+## VU Q register
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite vu-fdiv
+```
+
+The 27 ps2autotests sequences observe when `DIV`, `SQRT` and `RSQRT`
+make their result visible in Q. `MULq` copies it into a vector before and
+after `WAITQ`, including overlapping operations, instruction dependencies
+and a branch. The original assembler emits the instruction pairs. The
+fixture uses our EE/DMA driver to send two `MPG` commands, `MSCAL` and
+`FLUSHE`. In this test, `MSCAL` runs inline and the driver checks DMA
+completion before reading. The reference comes from running the original
+program on VU0. [Source](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/fdivdelay.cpp) ·
+[Published vectors](https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/fdivdelay.expected).
+
+VU0 uses the base interpreter. On VU1, the same 321 vectors are ISA
+projections. The test compares AOT and both the fast and exact interpreters
+with those vectors. Each unit also gets an own input control that changes
+the divisor from 4 to 16 in one instruction and checks `0.25 → 0.0625` in
+the next two reads. All 56 cases and 16,192 mailbox bytes matched.
+Without AOT registration, 28 fast-interpreter calls record the same 28
+programs as cold discovery. The exact override passes the unregistered
+control through its own path.
+
+The existing runtime passes. These results cover the Q latency observed
+in the sequences. Exception flags, other numerical limits, physical VU1
+execution of the fixture, whole-program synchronization and gameplay
+retain their own validation. [C190 receipt](../evidence/vu-fdiv-delay.json).
 
 ## Replays and arithmetic revisions
 

@@ -12,7 +12,7 @@ motores e mecanismos com uma terceira ISO comercial.
 
 | Área | Estado |
 |---|---|
-| Suíte nativa | No C189, `check.sh --native` passou as suítes Rust, 124 testes Python, 18 suítes diferenciais e 30 execuções CRT. [Execução](evidence/macos-metal-pinned-inputs.json) |
+| Suíte nativa | No C190, `check.sh --native` passou as suítes Rust, 124 testes Python, 19 suítes diferenciais e 30 execuções CRT. [Execução](evidence/vu-fdiv-delay.json) |
 | Candidato M7 | O ZIP ARM64 `390285a` reutiliza 4.008 insumos verificados do C180 sob isolamento dos caminhos locais. Em extração nova, a CLI faz bootstrap, executa ISO sintética em GS/Metal a 1×/2× e passa retomadas integrais em 1×, recusa sem GPU e deadline. Assinatura ad hoc. [Mac atual](evidence/macos-metal-pinned-inputs.json) · [Pacote de origem](evidence/macos-metal-producer.json) · [Linux/Windows](evidence/macos-m7-candidate.json) |
 | Opções da CLI no pacote Linux | A prova de consumo exige o teste incluído no pacote extraído. A chamada foi conferida no controle ARM64 com o ZIP preparado. Execução Linux x86_64 pendente. [Escopo](evidence/linux-package-cli-options-gate.json) |
 | Opções da CLI no pacote Windows | O driver do consumidor exige precedência do projeto, limites de quadros medidos, recusas sem lançamento e deadline com inicialização D3D12 e Job drenado. Execução do gate atualizado em Windows x86_64 pendente. [Escopo](cli-validation.md#reprodução) |
@@ -132,6 +132,8 @@ motores e mecanismos com uma terceira ISO comercial.
 | Resultado DIV/SQRT EE C47 | Corpos PS2Float já reutilizados expostos por entradas C; flags/VU preservadas. Gate de 359 casos/380 valores: 77→0 casos e 81→0 valores divergentes, 5.808 bytes conferidos. Inclui 21 sequências SQRT→DIV com leitura intermediária; observações de terceiros. GoW I conclui replay privado e GoW II carrega pelo menu; equivalência de cenas/estado e timing abertas. [Escopo](evidence/ee-divunit-results.json) |
 | Transferências VIF C46 | 58→0 casos divergentes em 570 observações publicadas/164.224 bytes. Mais 84 controles próprios de V4_5, estado pendente e papéis EE/VU; controles negativos detectam 4/22 falhas. Staging privado e fonte original conferidos; replays 2× preservam 57 imagens/comandos GS e regiões EE dos snapshots C45. Demais seções diferem em 11/14 bytes. Replays não exercitam preenchimento; valores sem máscara, consumo parcial, concorrência e timing abertos. [Escopo](evidence/vif-differential.json) |
 | CLIP VU | 16 programas/28 leituras FCGET publicadas em VU0 e projeções VU1 separadas. AOT/rápido/exato: 9.280 bytes iguais; controles confirmam registro e seletores. Sem mudança de runtime ou homologação de 24 bits/timing. [Escopo](evidence/vu-clip.json) |
+| Q da VU C190 | 27 sequências, 321 vetores publicados em VU0 e projeções VU1 em AOT/rápido/exato. Com um divisor alterado por unidade, 56 casos e 16.192 bytes iguais. Flags e timing global abertos. [Escopo](evidence/vu-fdiv-delay.json) |
+| EFU VU1 | Diagnóstico: os três caminhos produzem os mesmos 208 resultados, com 125 divergências em relação ao hardware. Correção e teste permanente pendentes. [Escopo](evidence/vu-fdiv-delay.json) |
 | Snapshots normais C47 | GoW I/II: contínuo/retomado em trechos de 1.200 frames, snapshot final inteiro, ciclos e dez imagens pós-corte iguais por jogo. Controle de liberação de input detecta mudança de estado/imagens. Consistência finita v7; precisão PS2 e GS experimental permanecem separados. [Escopo](evidence/game-state-roundtrip.json) |
 | Progressão histórica GoW I | Dois primeiros encontros da Hydra/QTE e rota até Shipwrecked Vessel, desde checkpoints; nado, rede, vigas e cinematic dos arqueiros concluídos |
 | Replay histórico GoW I | Convés até a vitória na segunda Hydra: 14.100 frames sem loads intermediários; snapshot final inteiro e 117 capturas iguais aos nove segmentos |
@@ -199,6 +201,7 @@ Evidências: [integração GoW I](evidence/gow1-shared-runtime.json),
 [resultado RSQRT/cache C45](evidence/fpu-rsqrt-runtime.json),
 [transferências VIF C46](evidence/vif-differential.json),
 [CLIP e caminhos VU](evidence/vu-clip.json),
+[latência de Q na VU](evidence/vu-fdiv-delay.json),
 [precisão EE no replay GoW I](evidence/gow1-precision-replay.json),
 [resolução interna C26](evidence/internal-resolution.json),
 [agendamento do raster C28](evidence/gpu-raster-scheduling.json),

@@ -219,6 +219,17 @@ expected = "tests/vu/upper/clip.expected"
 expected_sha256 = "1384c76051ee8b107574eba0e2f6006c9b2d878d166117824972e1695d3d1d6e"
 license = "ISC"
 
+# Published VU0 Q observations and the corresponding FDIV timing programs.
+[[reference]]
+name = "ps2autotests-vu-fdiv-delay"
+url = "https://github.com/unknownbrackets/ps2autotests"
+commit = "97469ffbed8631277b94e28d01dabd702aa97ef3"
+source = "tests/vu/lower/fdivdelay.cpp"
+source_sha256 = "9cb15c26f240375f3e02585d84d98fd5c9bc43b3d2a0bf5a8996c18e3cca95a7"
+expected = "tests/vu/lower/fdivdelay.expected"
+expected_sha256 = "02997f2947cfbcfc6837b629b2b545568d04a3c31c8d10501717b98913b91974"
+license = "ISC"
+
 # Existing macOS ARM64 runtime libraries. Copy verified files only; never install.
 [gs_macos_runtime]
 format = 1

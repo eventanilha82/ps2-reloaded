@@ -424,6 +424,11 @@ All 9,280 bytes match, with registration/selection controls. FCGET observes
 12 bits; this does not accept complete states, timing or games.
 [VU scope](../evidence/vu-clip.json).
 
+The Q-latency test checks 321 published VU0 vectors, VU1 projections and
+input controls. The sequences reproduce reads before and after `WAITQ`.
+Exception flags, complete state, and game timing remain open.
+[C190](../evidence/vu-fdiv-delay.json).
+
 In the 14,100-frame GoW I 1× replay, the current control and C45/C46 retain
 117 equal captures, with matching final frame and cycle count. They differ in 33 bytes: one in FPR7
 and 32 in EE RAM. The historical executable reproduces Hydra victory; the

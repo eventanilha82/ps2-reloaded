@@ -423,6 +423,11 @@ AOT/rápido/exato. Os 9.280 bytes coincidem, com controles de registro e
 seleção. FCGET observa 12 bits; esse resultado não homologa estados, timing
 ou jogos completos. [Escopo VU](evidence/vu-clip.json).
 
+O teste de latência de Q confere 321 vetores de VU0 publicados, projeções
+VU1 e controles de entrada. As sequências reproduzem as leituras antes e
+depois de `WAITQ`. Flags de exceção, estado completo e timing dos jogos
+continuam abertos. [C190](evidence/vu-fdiv-delay.json).
+
 No replay GoW I 1× de 14.100 frames, o controle atual e C45/C46 mantêm as
 117 capturas iguais; frame final e ciclos coincidem. Diferem 33 bytes: um em FPR7 e
 32 em RAM EE. O executável histórico reproduz a vitória na Hydra; o controle

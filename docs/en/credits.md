@@ -96,8 +96,8 @@ into game executables.
 
 [ps2autotests — unknownbrackets and contributors](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3)
 provides the hardware observations used by FPU control, MUL.S/MULA.S, DIV.S/SQRT.S/RSQRT.S
-and DMA/VIF oracles. The CLIP gate also reuses VU programs and the original
-assembler as a host input emitter. Revisions/hashes are pinned in `pins.toml`
+and DMA/VIF oracles. The CLIP and Q-latency tests reuse VU programs and the
+original assembler to emit inputs on the host. Revisions/hashes are pinned in `pins.toml`
 and oracle metadata; derived programs/expectations retain the
 [ISC notice](../../licenses/ps2autotests-ISC.txt). This code is used only by
 tests; it is not linked into game runners.
