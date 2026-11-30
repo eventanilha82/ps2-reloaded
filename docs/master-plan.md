@@ -241,6 +241,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O replay contínuo também chega à segunda carga. PNGs e estados brutos
   divergem após a fronteira das retomadas.
   [Retomadas](evidence/gow2-pcsx2-second-blade-charge.json) · [Execução contínua](evidence/gow2-pcsx2-cold-second-charge.json).
+  Da retomada no quadro 19.380, adiantar o R1 da espada em 21 linhas
+  do filme inicia `R1 Hold`. A pancada interrompe a animação com R1
+  mantido. Um salto duplo atravessa a onda seguinte e reabre o aviso
+  junto à espada. A terceira carga e a vitória na referência seguem abertas.
+  [Janela de R1](evidence/gow2-pcsx2-third-charge-window.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

@@ -1,0 +1,838 @@
+{
+  "schema": 1,
+  "id": "C171",
+  "date": "2026-11-30",
+  "scope": "Existing GoW II SCUS_974.81 Colossus checkpoints on the original PCSX2 2.8.2 recompiler with SW GS 1x, headless.",
+  "baseline_project_commit": "215191734c2481ab2b6e283c0b4e1c1680a7031a",
+  "edition_inputs": {
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "source_ISO_rehashed_on_baseline": true,
+    "reference_pins": [
+      {
+        "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+        "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      },
+      {
+        "file": ".work/m5-headless-reference/2026-11-17/build/pcsx2/libPCSX2.a",
+        "sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+      },
+      {
+        "file": ".work/m5-headless-reference/2026-11-17/fixture-ee-recompiler-01/profile/PCSX2/bios/bios.bin",
+        "sha256": "f4c948e61a291d4b3f92a141e550cf8357204287a31ff784caccbedaef910c9d"
+      },
+      {
+        "file": ".work/m5-gow2-traversal/2026-11-23/C124-native58-eastern-save/card.ps2",
+        "sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+      }
+    ]
+  },
+  "replay": {
+    "driver": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C171/replay.py",
+      "sha256": "9b9ecaac17e4a2bc50afa5a8935c0fbee01ff3d1caeffee1148e3b5b8597d951"
+    },
+    "followup_driver": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C171/play-from.py",
+      "sha256": "97dd7d7743598bd208b88338277b7cad3730aee5e59668359d1ad229401b5b02"
+    },
+    "evidence_driver": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C171/evidence.py",
+      "sha256": "b80b7b897ebb6560ba6e25d025b87eb0fd485015c33d1eb9c2236306dda3ec76"
+    },
+    "prior_receipt": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C163-status.json",
+      "sha256": "523dbf3adcc047b1352edbb8affe3ed877cf59c2a8038242bb21003ed867f459"
+    },
+    "matching_historical_PNG_hashes": {
+      "21360": "7ca080ecd9fcb61f18e3064c602253621464a13c41361dc41055386da67d1468",
+      "21420": "caf2369727675a23522771957533a426920fca86c798f77e1ee27b109c75a460"
+    },
+    "primary_start_frame": 19380,
+    "notes": "Original ISA, disc, card and BIOS; only private P2M2 pad controls changed. Earlier holds in the base clip are preserved. Movie rows index the scheduled input and PNG names retain the raw GS capture tags."
+  },
+  "runs": [
+    {
+      "start": [
+        19380,
+        2180
+      ],
+      "stop": [
+        21560,
+        106077437991,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-original/inputs.json",
+        "sha256": "a8f1ad1c6f6fe961f512db90706c160eee4052e51ea9a9bf90fcfe7fbe5becb9"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-original/result.json",
+        "sha256": "3a21e0b356a03bae27a41a907294f35903f5088a3b214f2299d637e19b5b2f51"
+      },
+      "changed_input_rows": 0,
+      "changed_input_fields": [],
+      "captures": 181,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21324,
+          "note": "The character approaches. The interaction label is absent.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-original/frames/God of War II_frame21324.png",
+            "sha256": "d15662707d34cd08ef24ee141870e4124e688f87f60d6a010f47648f77a472cb"
+          }
+        },
+        {
+          "raw_capture_tag": 21336,
+          "note": "R1 is visible beside the planted Blade.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-original/frames/God of War II_frame21336.png",
+            "sha256": "887b22637d69d3def58c31105c3590fac76ad074454b16e5469ad2ec3edd126e"
+          }
+        },
+        {
+          "raw_capture_tag": 21360,
+          "note": "The R1 label is still visible.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-original/frames/God of War II_frame21360.png",
+            "sha256": "7ca080ecd9fcb61f18e3064c602253621464a13c41361dc41055386da67d1468"
+          }
+        },
+        {
+          "raw_capture_tag": 21372,
+          "note": "The label disappears as the character moves away from the Blade.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-original/frames/God of War II_frame21372.png",
+            "sha256": "cbc769954dbdd54ebd096fc7a812adb2534adb267cdceac803c1d1711695a933"
+          }
+        },
+        {
+          "raw_capture_tag": 21420,
+          "note": "The Blade is still planted. Combat is active.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-original/frames/God of War II_frame21420.png",
+            "sha256": "caf2369727675a23522771957533a426920fca86c798f77e1ee27b109c75a460"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        19380,
+        2180
+      ],
+      "stop": [
+        21560,
+        106077437991,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-earlier/inputs.json",
+        "sha256": "17cfff8adbccd086f04ab935c8eb096fb989c23a51689366211b6a587a37a925"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-earlier/result.json",
+        "sha256": "13e584455943cf7d53ef99024272962c2400c64d722b7b1015f2971829fb98a9"
+      },
+      "changed_input_rows": 21,
+      "changed_input_fields": [
+        1,
+        15
+      ],
+      "captures": 181,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21336,
+          "note": "The initial R1 label is still visible.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-earlier/frames/God of War II_frame21336.png",
+            "sha256": "887b22637d69d3def58c31105c3590fac76ad074454b16e5469ad2ec3edd126e"
+          }
+        },
+        {
+          "raw_capture_tag": 21348,
+          "note": "The label now says R1 Hold.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-earlier/frames/God of War II_frame21348.png",
+            "sha256": "22b981198e1e63a2235c7bf3ddfdc31f22fcfbc4167b9863b01e49b2ed341957"
+          }
+        },
+        {
+          "raw_capture_tag": 21420,
+          "note": "R1 Hold remains visible and the Blade emits blue light.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-earlier/frames/God of War II_frame21420.png",
+            "sha256": "3365c13cb93ceb773bd2d50060ab31ebb2c4039bd57d85fa91565f30bb5dda61"
+          }
+        },
+        {
+          "raw_capture_tag": 21552,
+          "note": "The shockwave reaches Kratos and interrupts the interaction.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-earlier/frames/God of War II_frame21552.png",
+            "sha256": "0707c8cb99ba55a90a0739c429a5a192747da61c6f59c5ac54c2dd73e16636f3"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        19380,
+        2180
+      ],
+      "stop": [
+        21560,
+        106077437991,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-no-r1/inputs.json",
+        "sha256": "987232e0ff2c616eb971207d80d087bb19fc4d91420386b5bd16c3316d60435c"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-no-r1/result.json",
+        "sha256": "59cff67ecde65968c5c1060906e59e26e47870599ec693c9fb4dcd2164f0a6fa"
+      },
+      "changed_input_rows": 189,
+      "changed_input_fields": [
+        1,
+        15
+      ],
+      "captures": 181,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21360,
+          "note": "The R1 label remains visible before the matched release control differs.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-no-r1/frames/God of War II_frame21360.png",
+            "sha256": "7ca080ecd9fcb61f18e3064c602253621464a13c41361dc41055386da67d1468"
+          }
+        },
+        {
+          "raw_capture_tag": 21420,
+          "note": "The Blade is still planted and combat continues.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-no-r1/frames/God of War II_frame21420.png",
+            "sha256": "48c79329fc886404ba6cd7f8c1fb1efb7e38ee760d54e88d7606bf9b7426dccf"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        19380,
+        2180
+      ],
+      "stop": [
+        21560,
+        106077437991,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-stop-and-r1/inputs.json",
+        "sha256": "2425bdf71c32f4d0cc03bda6a037289b9205f83c96581b3a6c9556de38326696"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-stop-and-r1/result.json",
+        "sha256": "13100bf84a33939ced9445b64db28187509a7b0a2626f8c0b0beefacbb9b7c4a"
+      },
+      "changed_input_rows": 21,
+      "changed_input_fields": [
+        1,
+        3,
+        4,
+        5,
+        15
+      ],
+      "captures": 181,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21348,
+          "note": "The earlier R1 still starts the Hold animation with the three movement axes centered.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-stop-and-r1/frames/God of War II_frame21348.png",
+            "sha256": "48ffcb756fe853c5cef7da7eb577d5ef1f5078bafdce8d2def7a03c1316c686a"
+          }
+        },
+        {
+          "raw_capture_tag": 21408,
+          "note": "The Blade emits blue light.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-stop-and-r1/frames/God of War II_frame21408.png",
+            "sha256": "40f365ae3d233e331b1ceb369d405f9567031eafc9511d76f12a185f65cd472b"
+          }
+        },
+        {
+          "raw_capture_tag": 21552,
+          "note": "The interaction is interrupted as the shockwave appears.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-stop-and-r1/frames/God of War II_frame21552.png",
+            "sha256": "539dcc1ce8fa357d4e830043879cac110dca440bb0086a0b779cedf31998e7ef"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        19380,
+        2600
+      ],
+      "stop": [
+        21980,
+        108143888391,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-held/inputs.json",
+        "sha256": "55a529505ac4d5a9f567459811860cb44c8b14a085997acefbc9e46bfa894c2b"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-held/result.json",
+        "sha256": "fd90db004d824ffe6d4c4bd18ec0f5670da77bfefc422c9ff8a27652f3066113"
+      },
+      "changed_input_rows": 130,
+      "changed_input_fields": [
+        1,
+        15
+      ],
+      "captures": 216,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21540,
+          "note": "The R1 Hold label and light are visible while the fist descends.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-held/frames/God of War II_frame21540.png",
+            "sha256": "e8b3986b0fc049cc949673f768de25558a9bc1b1c4e6f93a1b5687ad7f6b3064"
+          }
+        },
+        {
+          "raw_capture_tag": 21552,
+          "note": "The impact interrupts the action with the replay still holding R1.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-held/frames/God of War II_frame21552.png",
+            "sha256": "365c4d67a6819269752925aba2d95a6e7c60128875fa2e1635d4dc223b3eba07"
+          }
+        },
+        {
+          "raw_capture_tag": 21624,
+          "note": "The Blade is again visible in the floor.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-held/frames/God of War II_frame21624.png",
+            "sha256": "18f2b4728c84b37185dec0d082f23f34422f56966cd9b566a403a9106c590fda"
+          }
+        },
+        {
+          "raw_capture_tag": 21792,
+          "note": "Another shockwave and the planted Blade are visible.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/cue-r1-held/frames/God of War II_frame21792.png",
+            "sha256": "2f40c5ffff6d3b01bf6ce115788a40960af6ae01c1fb9199579ea842c0b9df70"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        21560,
+        480
+      ],
+      "stop": [
+        22040,
+        108439095591,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-control/inputs.json",
+        "sha256": "8692fd7e1207111181243e77d6831bd83f54d4df10b6f9f75a841e851bbd584f"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-control/result.json",
+        "sha256": "914a9b96058a3a63b016031003890100b3d68b83cf62dc05de1e4d075393a657"
+      },
+      "changed_input_rows": 65,
+      "changed_input_fields": [
+        1,
+        3,
+        4,
+        5,
+        12
+      ],
+      "captures": 40,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21612,
+          "note": "The character is still recovering at the lower edge.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-control/frames/God of War II_frame21612.png",
+            "sha256": "0c6f1c9face8c9de71a5c9cd517f2e89ec7aecaf03f07b775e09b7ce587e8f2a"
+          }
+        },
+        {
+          "raw_capture_tag": 22032,
+          "note": "A new ground shockwave is visible.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-control/frames/God of War II_frame22032.png",
+            "sha256": "1fa14a38249faf89fbf18883d74e08bb661e71c0dce774394914453bcfb0d47f"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        21560,
+        480
+      ],
+      "stop": [
+        22040,
+        108439095591,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-strike/inputs.json",
+        "sha256": "b18042312323384c5ff24c0e001f8fb18bbaff05277e72a73bf993711ff12761"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-strike/result.json",
+        "sha256": "8543fda493426972b510cf877151c5bae6628e2b08f37eddd31d01b7a5f0b0dd"
+      },
+      "changed_input_rows": 165,
+      "changed_input_fields": [
+        1,
+        3,
+        4,
+        5,
+        10,
+        12,
+        13,
+        14
+      ],
+      "captures": 40,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21612,
+          "note": "The character is still recovering.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-strike/frames/God of War II_frame21612.png",
+            "sha256": "b21bd95dc2c1085952f0b1c8d68694a26800832956dd72c1317d08564a984552"
+          }
+        },
+        {
+          "raw_capture_tag": 21780,
+          "note": "An attack effect is visible while Kratos remains below the fist.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-strike/frames/God of War II_frame21780.png",
+            "sha256": "0cdcd2277b922826c69bb2fb73222a9997391ac592c3c1f4981f10345410bdbf"
+          }
+        },
+        {
+          "raw_capture_tag": 22032,
+          "note": "A new ground shockwave is visible. No stun was confirmed in the samples.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-strike/frames/God of War II_frame22032.png",
+            "sha256": "6cd6d7188d0e42a04407e285379ceaa4bdf4cb52260e4e835c203b904d5f37a5"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        21560,
+        480
+      ],
+      "stop": [
+        22040,
+        108439095591,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-after-ready/inputs.json",
+        "sha256": "13ff5fd4eb4a9c50730fbffc3e0d0fe5e0efe22725f547f173dd7ae330933e9d"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-after-ready/result.json",
+        "sha256": "b688830d3a2aab785f57c6951a40393eca953e8dbea758e336cca90d55d4d909"
+      },
+      "changed_input_rows": 203,
+      "changed_input_fields": [
+        1,
+        3,
+        4,
+        5,
+        10,
+        12,
+        13,
+        14
+      ],
+      "captures": 40,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21684,
+          "note": "Kratos begins to move after getting back up.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-after-ready/frames/God of War II_frame21684.png",
+            "sha256": "f947a22c76cf2bc328bbfc9dcefd43c5bd5e224b2764f3bf9a64b4ab83e73246"
+          }
+        },
+        {
+          "raw_capture_tag": 21780,
+          "note": "Kratos is near the Blade as the shockwave begins.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-after-ready/frames/God of War II_frame21780.png",
+            "sha256": "295e6ea445b0f14eaf83d7991f9496ea6f88109b1278040dcc1881ca9a006ca2"
+          }
+        },
+        {
+          "raw_capture_tag": 21816,
+          "note": "The character is visibly knocked back.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-after-ready/frames/God of War II_frame21816.png",
+            "sha256": "4cd572b039de9679c770e58e52fa2367307e0d088e1302925b905c2343033537"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        21560,
+        360
+      ],
+      "stop": [
+        21920,
+        107848681191,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-double-jump/inputs.json",
+        "sha256": "3c3c5242c705ad3dc94095c089a687f577024c48799a9cd0856128ce4820d348"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-double-jump/result.json",
+        "sha256": "e65308b92c12ec08887597b6b801b7bb4530f5d23f70a2d31eacef6e3dc7cc1b"
+      },
+      "changed_input_rows": 170,
+      "changed_input_fields": [
+        1,
+        4,
+        5,
+        10,
+        12,
+        13,
+        14
+      ],
+      "captures": 60,
+      "capture_interval": 6,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21780,
+          "note": "Kratos is airborne when the second slam lands.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-double-jump/frames/God of War II_frame21780.png",
+            "sha256": "489de5ab00bc3a1f8260f19537d61386a5e250f1cfb356c84ced942e0dc34997"
+          }
+        },
+        {
+          "raw_capture_tag": 21822,
+          "note": "Kratos is near the Blade after the wave. The ordinary R1 label is visible.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-double-jump/frames/God of War II_frame21822.png",
+            "sha256": "50491a67e1b09f2060661cafef8e592dca07bbe816bcc1b2a18aee2d785e2658"
+          }
+        },
+        {
+          "raw_capture_tag": 21852,
+          "note": "The R1 label remains visible beside the Blade.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-double-jump/frames/God of War II_frame21852.png",
+            "sha256": "9faf8dff965d8d7baff8e809f28d08d7e2cdc5fec3edc8fe7fa9ac99dc7470a2"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        21560,
+        456
+      ],
+      "stop": [
+        22016,
+        108321012711,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-jump-and-close/inputs.json",
+        "sha256": "5942e42f44f3f000276fe3a3d4214a4d61d7c7327e8bd21617702a8e5716d363"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-jump-and-close/result.json",
+        "sha256": "6285edbaeb74d2ca1891272eca01f032e55c15a35aa04c16d369606f47dcd1c4"
+      },
+      "changed_input_rows": 266,
+      "changed_input_fields": [
+        1,
+        4,
+        5,
+        10,
+        12,
+        13,
+        14
+      ],
+      "captures": 76,
+      "capture_interval": 6,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 21780,
+          "note": "The double jump clears the wave.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-jump-and-close/frames/God of War II_frame21780.png",
+            "sha256": "489de5ab00bc3a1f8260f19537d61386a5e250f1cfb356c84ced942e0dc34997"
+          }
+        },
+        {
+          "raw_capture_tag": 21846,
+          "note": "Kratos is on the ground close to the fist and above the Blade.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-jump-and-close/frames/God of War II_frame21846.png",
+            "sha256": "52644aa97a855d87337eca769b65a53b8d03f4e2319ceb0f5c63819c03772227"
+          }
+        },
+        {
+          "raw_capture_tag": 22014,
+          "note": "Combat remains active and the boss is still moving.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-jump-and-close/frames/God of War II_frame22014.png",
+            "sha256": "ef7d09becb5755211e66d51666e2fe28156dd31cf3ee1a8d1fa169f1c23efd41"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        22016,
+        528
+      ],
+      "stop": [
+        22544,
+        110918836071,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-inside/inputs.json",
+        "sha256": "154e971d9546d256d1ebef9f4c0e0c314d5e8a492f9dcedd82d7e0b861d5f320"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-inside/result.json",
+        "sha256": "8d5946e026213e0ea2df6b7177c5e25473f647cecd30919142cb42d7a267de73"
+      },
+      "changed_input_rows": 207,
+      "changed_input_fields": [
+        1,
+        4,
+        5,
+        10,
+        12,
+        13,
+        14
+      ],
+      "captures": 44,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 22068,
+          "note": "An attack effect is visible after the checkpoint resume.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-inside/frames/God of War II_frame22068.png",
+            "sha256": "a1e48225ddad79cba8470e890e582acbbd1b19fcccb47d99105c709f11b46226"
+          }
+        },
+        {
+          "raw_capture_tag": 22212,
+          "note": "Energy follows the grooves across the arena.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-inside/frames/God of War II_frame22212.png",
+            "sha256": "a9423b9082ca1fc900a38baebada1bbeceeeb0f3a52abfd9113594f8db21b771"
+          }
+        },
+        {
+          "raw_capture_tag": 22536,
+          "note": "The Colossus remains active and the character is still alive.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/fist-inside/frames/God of War II_frame22536.png",
+            "sha256": "4c708872374e36fbb33784ff9af2952c490e0a380ea9e25216d7a7df15f5ad21"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        13255,
+        720
+      ],
+      "stop": [
+        13975,
+        68758327791,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/hand-reserve-magic/inputs.json",
+        "sha256": "ca64cec992f3e4bd32b6b2b3509b42fa20aae87fc41e35e565ec83156ecfc9d2"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/hand-reserve-magic/result.json",
+        "sha256": "a54cd448c18ae19686d50ec7e7a72b18e01df71829ca53e5c101d873cd9cc152"
+      },
+      "changed_input_rows": 252,
+      "changed_input_fields": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        11,
+        14,
+        16
+      ],
+      "captures": 30,
+      "capture_interval": 24,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 13560,
+          "note": "The spell effect is visible and the detached hand stays at the right of the arena.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/hand-reserve-magic/frames/God of War II_frame13560.png",
+            "sha256": "2489df6916eaf0c948faa18cbc9a7d82a6ebab3f9c7019a8800771af540033b8"
+          }
+        },
+        {
+          "raw_capture_tag": 13800,
+          "note": "Another sampled spell appears with the hand still available.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/hand-reserve-magic/frames/God of War II_frame13800.png",
+            "sha256": "a995cd43f7ee054319ae8975a2e7668d85297e231f3a611490d6391711f93263"
+          }
+        },
+        {
+          "raw_capture_tag": 13968,
+          "note": "The hand and planted Blade remain. The red orb counter reads 1847.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/hand-reserve-magic/frames/God of War II_frame13968.png",
+            "sha256": "4b68f646646e1d7005f50efab7019e4e2df3ae56e89651153c9710baca496192"
+          }
+        }
+      ]
+    },
+    {
+      "start": [
+        13975,
+        312
+      ],
+      "stop": [
+        14287,
+        70293405231,
+        "frame limit reached"
+      ],
+      "input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/hand-magic-follow/inputs.json",
+        "sha256": "cf721ffc624973c9654b31fc0da56e719a9f61aed0373b3ea0437ec12d056c6f"
+      },
+      "result": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C171/hand-magic-follow/result.json",
+        "sha256": "7b5a08f2b1d37c22d545c146cd50a2a7b8f04cd1225413ab63ae6091a1ecc236"
+      },
+      "changed_input_rows": 54,
+      "changed_input_fields": [
+        1,
+        11,
+        16
+      ],
+      "captures": 26,
+      "capture_interval": 12,
+      "observed_samples": [
+        {
+          "raw_capture_tag": 14136,
+          "note": "A further spell is visible and the hand remains in the arena.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/hand-magic-follow/frames/God of War II_frame14136.png",
+            "sha256": "738104311866fe7b2aab5eb9427fb6d43e91a024cbfc216f24d36c8ca8641684"
+          }
+        },
+        {
+          "raw_capture_tag": 14280,
+          "note": "The counter remains 1847. The Colossus uses another ground attack.",
+          "artifact": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C171/hand-magic-follow/frames/God of War II_frame14280.png",
+            "sha256": "f71506f1a105e4ecb13ec3370648ae7e83c502858755dad7d8bc18be1b8885d1"
+          }
+        }
+      ]
+    }
+  ],
+  "raw_comparisons": {
+    "baseline_vs_earlier_R1": {
+      "common_capture_tags": 181,
+      "different_raw_PNGs": 18,
+      "first_different_tag": 21348,
+      "different_terminal_member_hashes": [
+        "PCSX2 Internal Structures.dat",
+        "eeMemory.bin",
+        "iopMemory.bin",
+        "eeHwRegs.bin",
+        "iopHwRegs.bin",
+        "vu1Memory.bin",
+        "SPU2.bin",
+        "GS.bin",
+        "Screenshot.png"
+      ]
+    },
+    "baseline_vs_no_R1_during_Blade_window": {
+      "common_capture_tags": 181,
+      "different_raw_PNGs": 16,
+      "first_different_tag": 21372,
+      "different_terminal_member_hashes": [
+        "PCSX2 Internal Structures.dat",
+        "eeMemory.bin",
+        "iopMemory.bin",
+        "eeHwRegs.bin",
+        "vu1Memory.bin",
+        "SPU2.bin",
+        "GS.bin",
+        "Screenshot.png"
+      ]
+    },
+    "earlier_vs_continuous_R1": {
+      "common_capture_tags": 181,
+      "different_raw_PNGs": 2,
+      "first_different_tag": 21540
+    },
+    "same_movement_with_and_without_combat_commands": {
+      "common_capture_tags": 40,
+      "different_raw_PNGs": 36,
+      "first_different_tag": 21612,
+      "different_terminal_member_hashes": [
+        "PCSX2 Internal Structures.dat",
+        "eeMemory.bin",
+        "iopMemory.bin",
+        "eeHwRegs.bin",
+        "vu1Memory.bin",
+        "vu1MicroMem.bin",
+        "SPU2.bin",
+        "GS.bin",
+        "Screenshot.png"
+      ]
+    }
+  },
+  "findings": [
+    "Advancing the local R1 attempt from relative row 1981 to row 1960 starts the Hold interaction.",
+    "Maintaining R1 through row 2599 leaves no release gap. The slam interrupts the charge in this run.",
+    "The calibrated double jump leaves Kratos near the Blade after the next shockwave. Sampled attack effects did not qualify a stun.",
+    "An earlier branch retains the detached hand through two spell replays. The first transfer in that branch is open."
+  ],
+  "limits": "Private restores, not a new continuous boot. The third charge and victory are open. The comparisons do not qualify full-state equivalence, campaign, physical input, AV or FPS."
+}

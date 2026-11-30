@@ -178,6 +178,12 @@ reaches the same transfer and stops at frame 17,610. Its final state
 resumes the fight with magic depleted.
 [Checkpoint restores](../evidence/gow2-pcsx2-second-blade-charge.json) · [Continuous run](../evidence/gow2-pcsx2-cold-second-charge.json).
 
+In the reference, a replay resumed after the second charge starts
+`R1 Hold` when attempting the third charge. The slam's shockwave interrupts the
+interaction with the button held. The double jump brings Kratos back within
+reach of the Blade. Completing the third charge and winning remain open.
+[Input comparison](../evidence/gow2-pcsx2-third-charge-window.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

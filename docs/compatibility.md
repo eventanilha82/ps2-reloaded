@@ -179,6 +179,12 @@ desde o slot 3 chega à mesma transferência e para no quadro 17.610.
 O estado final retoma o combate com a magia esvaziada.
 [Retomadas](evidence/gow2-pcsx2-second-blade-charge.json) · [Execução contínua](evidence/gow2-pcsx2-cold-second-charge.json).
 
+Na referência, um replay retomado após a segunda carga inicia `R1 Hold`
+na tentativa da terceira carga. A onda da pancada interrompe a interação com o
+botão mantido. O salto duplo permite voltar ao alcance da espada. A terceira
+carga completa e a vitória continuam pendentes.
+[Comparação de entradas](evidence/gow2-pcsx2-third-charge-window.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original

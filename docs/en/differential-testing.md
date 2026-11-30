@@ -140,6 +140,16 @@ sent for replay. The phase in which the game consumes them and the cause
 of the difference remain open.
 [Combat with and without a wait](../evidence/gow2-guard-menu-wait.json).
 
+For the third Blade interaction, five PCSX2 replays restore the same
+frame-19,380 state. The baseline reproduces the historical hashes for
+captures 21,360 and 21,420. Moving the R1 attempt from movie row 1,981
+to 1,960 starts `R1 Hold` in capture 21,348. The control removes R1
+only during the Blade window and preserves earlier holds. With R1 held
+through the stop, capture 21,552 shows the slam interrupting the action.
+Another replay clears the next wave by double jumping and shows R1 again
+in capture 21,822. These trials use restores and the third charge remains open.
+[R1 window and controls](../evidence/gow2-pcsx2-third-charge-window.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

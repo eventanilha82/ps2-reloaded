@@ -140,6 +140,16 @@ brutas e a agenda registra os comandos enviados para replay. A fase em
 que o jogo consome a entrada e a causa da divergência continuam abertas.
 [Combate com e sem espera](evidence/gow2-guard-menu-wait.json).
 
+Na terceira interação com a espada, cinco replays do PCSX2 retomam o mesmo
+estado do quadro 19.380. A rodada-base reproduz os hashes históricos das
+capturas 21.360 e 21.420. Adiantar a tentativa de R1 da linha 1.981 para
+1.960 do filme inicia `R1 Hold` na captura 21.348. O controle suprime R1
+somente na janela da espada e preserva as pressões anteriores. Com R1
+mantido até a parada, a captura 21.552 mostra a interrupção na pancada.
+Outro replay supera a onda seguinte em salto duplo e volta a exibir R1 na
+captura 21.822. Os ensaios usam retomadas e a terceira carga segue aberta.
+[Janela de R1 e controles](evidence/gow2-pcsx2-third-charge-window.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações
