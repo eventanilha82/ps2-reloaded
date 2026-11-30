@@ -107,6 +107,20 @@
     "file": ".work/m7-closeout/requalify-20261130.mcW8nS/gow1-c137-repeatability.json",
     "sha256": "202d2702319cc34ca7d66b1fda311e7fcef6a803f227f5101442e348b81cc843"
   },
-  "limits": "Byte comparisons include each original snapshot member without normalization. Reference-to-reference variability is observed in three members. Guest RAM and captures match. Identifying the changed fields and comparing equivalent native and reference state are still open.",
+  "changed_fields": {
+    "layout": "x86_64 macOS, compiled offsets from the pinned PCSX2 source.",
+    "internal_structures": "All differing bytes fall within three Gif_Path::buffer pointers. Load retains the live host buffer.",
+    "spu2": "All differing bytes fall within 14 V_Voice::SBuffer pointers. Load recomputes those pointers from NextA.",
+    "gs": "All differing bytes are inside the 4 MiB raw GS VRAM region.",
+    "report": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/c137-layout-result.json",
+      "sha256": "a05c76e3a80fecee944c5f3b35c4a7793bb95756c44288db3a26ace9c8c1555f"
+    },
+    "verifier": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/c137-layout-check.py",
+      "sha256": "9ab6a4dd9ea74d319ff43d5c7e108559e502a7d92bce313fc4227711117d79c9"
+    }
+  },
+  "limits": "Byte comparisons include each original snapshot member without normalization. Guest RAM and sampled captures match. The origin of the VRAM differences, captures outside the sample and state equivalence between Reloaded and PCSX2 remain open.",
   "image_comparison": "The baseline uses the 20 recorded capture digests. The 40 captures from the two fresh processes were rehashed and compared with that baseline and each other."
 }
