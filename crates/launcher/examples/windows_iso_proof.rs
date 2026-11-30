@@ -300,6 +300,7 @@ fn public_run(
     receipt: &Receipt,
     directory: &Path,
     label: &str,
+    frames: u32,
     scale: Option<u32>,
     dump: Option<&Path>,
     window: bool,
@@ -311,7 +312,8 @@ fn public_run(
     command
         .arg("run")
         .arg(&receipt.game_id)
-        .args(["--native-gs", "--frames", "8", "--timeout", "30"])
+        .args(["--native-gs", "--timeout", "30", "--frames"])
+        .arg(frames.to_string())
         // The public launcher must override inherited backend/resource settings.
         .env("PS2_SCALE", "8")
         .env(
@@ -353,11 +355,133 @@ fn public_run(
         &fs::read_to_string(&log)?,
         built,
         &log,
-        8,
+        frames,
         scale.unwrap_or(1),
         window,
     )?;
     runtime_bridge::gs_runtime::verify_game(ctx, &receipt.game_id)?;
+    Ok(())
+}
+fn public_option_controls(
+    ctx: &ContextPaths,
+    cli: &Path,
+    receipt: &Receipt,
+    archive: &Path,
+    dependencies: &Path,
+    directory: &Path,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    let rejected = directory.join("option-state-must-remain-absent");
+    let missing = directory.join("project-must-remain-absent");
+    for (label, explicit) in [("project-environment", false), ("project-explicit", true)] {
+        let mut command = Command::new(cli);
+        command
+            .current_dir(directory)
+            .arg("--state-dir")
+            .arg(&rejected)
+            .env(
+                "PS2RECOMP_PROJECT",
+                if explicit { &missing } else { &ctx.project },
+            );
+        if explicit {
+            command.arg("--project").arg(&ctx.project);
+        }
+        command.arg("inspect").arg(&receipt.source);
+        let output = call_cli(
+            command,
+            &directory.join(format!("option-{label}.log")),
+            true,
+            30,
+            cancel,
+        )?;
+        let observed: runtime_bridge::Inspection = serde_json::from_str(&output)?;
+        ensure!(
+            observed.game_id.as_deref() == Some(receipt.game_id.as_str())
+                && observed.sha256 == receipt.iso_sha256
+                && !rejected.try_exists()?
+                && !missing.try_exists()?,
+            "Project option did not inspect the registered ISO read-only: {label}"
+        );
+    }
+    let before_logs = native_logs(ctx)?;
+    for (label, flags, reason) in [
+        (
+            "unbounded",
+            ["--headless"].as_slice(),
+            "Headless runs need --frames",
+        ),
+        (
+            "zero-frames",
+            &["--headless", "--frames", "0"],
+            "Frame and time limits must be positive",
+        ),
+        (
+            "zero-timeout",
+            &["--headless", "--frames", "1", "--timeout", "0"],
+            "Frame and time limits must be positive",
+        ),
+        (
+            "zero-scale",
+            &["--headless", "--frames", "1", "--scale", "0"],
+            "for '--scale <SCALE>'",
+        ),
+        (
+            "nine-scale",
+            &["--headless", "--frames", "1", "--scale", "9"],
+            "for '--scale <SCALE>'",
+        ),
+    ] {
+        let mut command = cli_command(ctx, cli);
+        command
+            .arg("run")
+            .arg(&receipt.game_id)
+            .arg("--native-gs")
+            .args(flags);
+        let output = call_cli(
+            command,
+            &directory.join(format!("option-{label}.log")),
+            false,
+            30,
+            cancel,
+        )?;
+        ensure!(
+            output.contains(reason) && native_logs(ctx)? == before_logs,
+            "Invalid public run limits wrote native logs or were refused for another reason: {label}"
+        );
+    }
+    let before_stages = native_stages(ctx)?;
+    for (label, frames, rounds) in [
+        ("zero-discovery-frames", "0", "3"),
+        ("zero-rounds", "2", "0"),
+        ("too-many-rounds", "2", "33"),
+    ] {
+        let mut command = Command::new(cli);
+        command
+            .arg("--project")
+            .arg(&ctx.project)
+            .arg("--state-dir")
+            .arg(&rejected)
+            .args(["build-gs", "auto"])
+            .arg(archive)
+            .arg("--iso")
+            .arg(&receipt.source)
+            .arg("--dependency-archives")
+            .arg(dependencies)
+            .args(["--frames", frames, "--rounds", rounds]);
+        let output = call_cli(
+            command,
+            &directory.join(format!("option-{label}.log")),
+            false,
+            30,
+            cancel,
+        )?;
+        ensure!(
+            output.contains("Exploration needs positive frames and 1–32 rounds")
+                && !rejected.try_exists()?
+                && native_stages(ctx)? == before_stages,
+            "Invalid discovery limits reached staging or were refused for another reason: {label}"
+        );
+    }
     Ok(())
 }
 fn public_verify(
@@ -681,6 +805,15 @@ fn main() -> Result<()> {
         &cancel,
     )?;
     let frozen = cache_files(&ctx, &built, &receipt)?;
+    public_option_controls(
+        &ctx,
+        cli,
+        &receipt,
+        archive,
+        dependencies,
+        &directory,
+        &cancel,
+    )?;
     public_verify(
         &ctx,
         cli,
@@ -696,6 +829,7 @@ fn main() -> Result<()> {
         &receipt,
         &directory,
         "run-1x",
+        8,
         Some(1),
         Some(&ram),
         false,
@@ -709,6 +843,7 @@ fn main() -> Result<()> {
         &receipt,
         &directory,
         "run-2x",
+        5,
         Some(2),
         None,
         false,
@@ -756,6 +891,7 @@ fn main() -> Result<()> {
             &receipt,
             &directory,
             if warm { "window-warm" } else { "window" },
+            8,
             Some(1),
             None,
             true,
@@ -786,6 +922,7 @@ fn main() -> Result<()> {
         &receipt,
         &directory,
         "cached-default",
+        1,
         None,
         None,
         false,
@@ -822,6 +959,7 @@ fn main() -> Result<()> {
         &control_receipt,
         &directory,
         "no-VU",
+        8,
         Some(1),
         Some(&control_ram),
         false,

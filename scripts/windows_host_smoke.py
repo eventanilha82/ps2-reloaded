@@ -97,6 +97,24 @@ def verify(directory, mode):
             raise ValueError('Public verification was not exercised: ' + label)
     if proof['cached_default_scale'] != 1 or not Path(proof['public_CLI']).is_file():
         raise ValueError('Missing actual public CLI/default-scale observation')
+    option_explicit = json.loads((state / 'option-project-explicit.log').read_text(encoding='utf-8'))
+    option_environment = json.loads((state / 'option-project-environment.log').read_text(encoding='utf-8'))
+    if (option_explicit != option_environment or option_explicit['game_id'] != receipt['game_id'] or
+            option_explicit['sha256'] != inputs['ISO_SHA256'] or
+            any((state / name).exists() for name in ('option-state-must-remain-absent', 'project-must-remain-absent'))):
+        raise ValueError('Public project controls disagree or created state')
+    rejected_options = {
+        'unbounded': 'Headless runs need --frames',
+        'zero-frames': 'Frame and time limits must be positive',
+        'zero-timeout': 'Frame and time limits must be positive',
+        'zero-scale': "for '--scale <SCALE>'",
+        'nine-scale': "for '--scale <SCALE>'",
+        **dict.fromkeys(('zero-discovery-frames', 'zero-rounds', 'too-many-rounds'),
+                        'Exploration needs positive frames and 1–32 rounds'),
+    }
+    for label, reason in rejected_options.items():
+        if reason not in (state / ('option-' + label + '.log')).read_text(encoding='utf-8'):
+            raise ValueError('Public CLI refused the Windows option for another reason: ' + label)
     game = stage / 'games' / receipt['game_id']
     if DISCOVERED_ENTRY not in {int(v, 16) for v in (game / 'entries.txt').read_text(encoding='utf-8').split()}:
         raise ValueError('Indirect function discovery was not exercised')
@@ -133,7 +151,7 @@ def verify(directory, mode):
     execution_observations = {}
     for label in ['run-1x', 'run-2x', 'continuous', 'split', 'resumed', 'terminal', 'terminal-resumed', 'window', 'window-warm', 'cached-default', 'no-VU']:
         log = (state / (label + '.log')).read_text(encoding='utf-8')
-        frames = 6 if label in ('split', 'terminal') else 8
+        frames = {'cached-default': 1, 'run-2x': 5, 'split': 6, 'terminal': 6}.get(label, 8)
         scale = 2 if label == 'run-2x' else 1
         scales = re.findall(r'^\[gpu\] internal scale: requested=(\d+) effective=(\d+) backend=(.+)$', log, re.M)
         stops = re.findall(r'^\[ee\] stopped after (\d+) frames, (\d+) cycles: (.+)$', log, re.M)
@@ -194,6 +212,9 @@ def verify(directory, mode):
               'whole_state_continuation_equal': True, 'whole_terminal_resume_equal': True, 'raw_state_SHA256': states,
               'native_Win32_dummy_audio_modes': proof['native_Win32_modes'], 'actual_software_adapter_LUID': next(iter(adapter_luids)),
               'native_execution_observations': execution_observations,
+              'public_CLI_options': {'project_choices': ['environment', 'explicit-precedence'],
+                                     'rejected_bounds': sorted(rejected_options),
+                                     'cached_frame_limits': [1, 5, 8]},
               'readonly_inputs_unchanged': True, 'memory_card_SIO2_cases': modes, 'whole_card_SHA256': card_hashes,
               'Windows_card_storage_qualified': True, 'physical_or_retail_game_save_load_qualified': False,
               'public_direct_ISO_flow_qualified': True, 'public_CLI_SHA256': sha(proof['public_CLI']),

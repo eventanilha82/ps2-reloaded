@@ -572,8 +572,11 @@ stretched output does not satisfy the requirement.
   controls. Direct-native continuation has a
   [Mac/both-mixer proof](../evidence/native-incremental.json); Linux/Windows
   repetition, games and other combinations remain open.
-  The option gate is part of the extracted Linux candidate proof.
-  [Mac control and pending Linux run](../evidence/linux-package-cli-options-gate.json).
+  The Linux package requires the full option gate. The Windows package driver
+  requires project precedence, stops at 1/5/8 frames and refusal of invalid
+  bounds. The updated gates await runs on their respective x86_64 hosts.
+  [Linux integration](../evidence/linux-package-cli-options-gate.json) ·
+  [Windows matrix](cli-validation.md#reproduction).
 - [ ] Qualify Developer ID signing and notarization when applicable to
   the distribution channel. The local candidate uses ad hoc signing.
   A Developer ID identity is still pending in this environment.

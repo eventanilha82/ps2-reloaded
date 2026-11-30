@@ -71,6 +71,15 @@ host report and hashes for the script, CLI and result. The call passed
 against the previously prepared ARM64 ZIP. Execution on the Linux host
 remains pending. [Integration and scope](../evidence/linux-package-cli-options-gate.json).
 
+The Windows consumer proof uses the same native CI driver with the extracted
+CLI. For both mixers it requires identical inspection through the environment
+and explicit `--project`, actual stops at 1/5/8 frames, and default 1× and
+explicit 1×/2× scales with `PS2_SCALE=8` in the environment. Invalid bounds
+must be refused before writing a runner log or starting discovery. The driver
+also checks registered-cache integrity. The updated gate still needs a run on
+Windows x86_64 and a deadline measurement with the actual runner observed
+alive. [CI driver](../../crates/launcher/examples/windows_iso_proof.rs).
+
 [Run options](../evidence/cli-options.json) · [Incremental lifecycle](../evidence/native-incremental.json) ·
 [CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·
 [Native ISO flow](../evidence/native-iso-build.json) ·
