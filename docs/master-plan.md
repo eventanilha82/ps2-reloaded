@@ -228,7 +228,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Com a aproximação ajustada, um único processo desde o boot chega à
   primeira carga com zero orbs e magia restante. [Rota contínua](evidence/gow2-pcsx2-cold-first-charge.json).
   Retomadas desse estado acionam a segunda carga e esvaziam a magia.
-  O replay contínuo desse trecho mantém validação própria. [Segunda carga](evidence/gow2-pcsx2-second-blade-charge.json).
+  O replay contínuo também chega à segunda carga. PNGs e estados brutos
+  divergem após a fronteira das retomadas.
+  [Retomadas](evidence/gow2-pcsx2-second-blade-charge.json) · [Execução contínua](evidence/gow2-pcsx2-cold-second-charge.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

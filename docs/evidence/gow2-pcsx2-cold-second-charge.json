@@ -1,0 +1,178 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "GoW II original PCSX2 2.8.2 SW 1x; second Blade transfer from a cold boot and a checkpoint continuation.",
+  "prior_segmented_proof": {
+    "file": "docs/evidence/gow2-pcsx2-second-blade-charge.json",
+    "sha256": "b88d40f581c94a45b19c317e68647410a43519da5c26db0e87e88d2514482ef2"
+  },
+  "original_reference": {
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "original_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "owned_disc_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "original_and_run_card_sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+  },
+  "cold_boot": {
+    "save_slot": 3,
+    "initial_runtime_snapshot": false,
+    "start_frame": 0,
+    "actual_stop": [
+      17610,
+      86642963991,
+      "frame limit reached"
+    ],
+    "movie": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-cold-second-direct/Pad.p2m2",
+      "sha256": "a8f6350aa8620c80352966b5c62ab307514fe9d51c436f7041a11a50271336bb"
+    },
+    "worker": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-cold-second-direct/worker.py",
+      "sha256": "382b3673de412818b6ca5f24242c68c790838d51b51d1630495b0d6fad564b7f"
+    },
+    "command": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-cold-second-direct/command.json",
+      "sha256": "e777cb98dcfb254c4a4a8cff7899491da93e8151b2fc4059b527ab6ff76b73cb"
+    },
+    "result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-cold-second-direct/result.json",
+      "sha256": "6232fbdd80e07e2d28df3cad90e1e900b922b17d4142458f7c0321bcd4d8da08"
+    },
+    "composition": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C157-second-composition.json",
+      "sha256": "17c5c313a3cc99cdc02b993ca1ca78d862f21506e8690e7714e3c2e67e1c673a"
+    },
+    "composer": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C157-compose-second.py",
+      "sha256": "7dcf0797e8378314ce943f44da364aa1faf37e603e242605e0d213368de5a58b"
+    },
+    "final_checkpoint": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-cold-second-direct/profile/reference-end.p2s",
+      "sha256": "8d669634aa31d2eaeef9f070411ebd9638362104085c833312b0208f15e1ca94"
+    },
+    "samples": [
+      {
+        "frame": 17280,
+        "observed": "Blue beam around Kratos while the Blade is charging; magic gauge still present.",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-cold-second-direct/frames/God of War II_frame17280.png",
+        "sha256": "81267916958571ab7b076e18d44c802a2040992d404daa1cb740668589901a16"
+      },
+      {
+        "frame": 17580,
+        "observed": "Blue transfer continues, with the magic gauge depleted and health still present.",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-cold-second-direct/frames/God of War II_frame17580.png",
+        "sha256": "c384b2d9ae94d48f8c2a0311e41b9dc08191e24fea7b2b25096b75b12af1886f"
+      }
+    ]
+  },
+  "compared_with_continuations": {
+    "common_frames_by_source": [
+      {
+        "case": "C153-ref-cold-recovered-direct",
+        "common_images": 82,
+        "identical_PNGs": 82,
+        "different_PNGs": 0,
+        "last_common_PNG": "God of War II_frame14940.png"
+      },
+      {
+        "case": "C153-ref-after-cold-charge",
+        "common_images": 24,
+        "identical_PNGs": 0,
+        "different_PNGs": 24,
+        "last_common_PNG": "God of War II_frame16440.png"
+      },
+      {
+        "case": "C153-ref-second-blade-center",
+        "common_images": 7,
+        "identical_PNGs": 0,
+        "different_PNGs": 7,
+        "last_common_PNG": "God of War II_frame16860.png"
+      },
+      {
+        "case": "C153-ref-second-blade-close",
+        "common_images": 7,
+        "identical_PNGs": 0,
+        "different_PNGs": 7,
+        "last_common_PNG": "God of War II_frame17280.png"
+      },
+      {
+        "case": "C153-ref-second-blade-finish",
+        "common_images": 4,
+        "identical_PNGs": 0,
+        "different_PNGs": 4,
+        "last_common_PNG": "God of War II_frame17580.png"
+      }
+    ],
+    "same_final_frame_and_EE_cycles": true,
+    "final_snapshot_members": 16,
+    "changed_members": [
+      "PCSX2 Internal Structures.dat",
+      "eeMemory.bin",
+      "iopMemory.bin",
+      "eeHwRegs.bin",
+      "vu1Memory.bin",
+      "SPU2.bin",
+      "GS.bin",
+      "Screenshot.png"
+    ],
+    "segmented_checkpoint": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-second-blade-finish/profile/reference-end.p2s",
+      "sha256": "a1f1900f86f165536c262eb3b7d3d2edb59f1a62ca69000da8c70bb51cef7c44"
+    }
+  },
+  "post_transfer": {
+    "used_exact_cold_checkpoint": true,
+    "same_input_movie_rows_as_segmented_resume": true,
+    "actual_stop": [
+      18140,
+      89250627591,
+      "frame limit reached"
+    ],
+    "command": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-resume-cold-second/command.json",
+      "sha256": "85ecb17b500920eab3addfb502fdcf34094b2eb1b17af02d7814dc44c0516fa8"
+    },
+    "result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-resume-cold-second/result.json",
+      "sha256": "39dadfc73103fa35a5fb18ee9451da4c6541cf8d3bff332327bd9788864673ee"
+    },
+    "final_checkpoint": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-resume-cold-second/profile/reference-end.p2s",
+      "sha256": "ec8b2b2b69ea2eee7bbb7400ea96163c7c8eab0f090e7ff19f89f51ca56292a6"
+    },
+    "segmented_input_result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-after-second-charge/result.json",
+      "sha256": "cf3c83d615fe8ab53ce50f070eaa0501ef52d486d78772998aa509e1f363626b"
+    },
+    "segmented_end_checkpoint": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-after-second-charge/profile/reference-end.p2s",
+      "sha256": "b372dd96de06a3018fdf91cfae723f9de12bf3c6c677989747fa18a11d087080"
+    },
+    "sample": {
+      "frame": 18120,
+      "observed": "Combat has resumed with the Colossus attacking; magic remains depleted.",
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-resume-cold-second/frames/God of War II_frame18120.png",
+      "sha256": "f7ee82f2aa4fafdf2536a2708ea91ad0bd5b53d99b3f419ad94c485dcd58b3a6"
+    },
+    "same_frame_and_cycle_at_resume_limit": true,
+    "compared_PNGs": {
+      "common_images": 9,
+      "identical_PNGs": 0,
+      "different_PNGs": 9,
+      "last_common_PNG": "God of War II_frame18120.png"
+    },
+    "changed_snapshot_members": [
+      "PCSX2 Internal Structures.dat",
+      "eeMemory.bin",
+      "iopMemory.bin",
+      "eeHwRegs.bin",
+      "vu1Memory.bin",
+      "SPU2.bin",
+      "GS.bin",
+      "Screenshot.png"
+    ]
+  },
+  "limits": [
+    "Progression through this charge reproduces in one original-core process. Recorded inputs were composed in advance, without loading the intermediate runtime snapshots in the cold run.",
+    "Images and snapshots differ across restore boundaries despite the same observed progression. Later charges, reference victory, cross-engine timing/state, and campaign or physical acceptance remain open."
+  ]
+}

@@ -166,8 +166,10 @@ resumes the fight after the transfer. [Continuous route](../evidence/gow2-pcsx2-
 
 Restores from that state reach the second charge. At frame 17,250, the
 adjusted approach shows `R1 Hold` and starts the blue transfer. At frame
-17,580, the magic gauge is depleted. Continuous execution through the
-second charge retains separate validation. [Second charge](../evidence/gow2-pcsx2-second-blade-charge.json).
+17,580, the magic gauge is depleted. Continuous execution from slot 3
+reaches the same transfer and stops at frame 17,610. Its final state
+resumes the fight with magic depleted.
+[Checkpoint restores](../evidence/gow2-pcsx2-second-blade-charge.json) · [Continuous run](../evidence/gow2-pcsx2-cold-second-charge.json).
 
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh

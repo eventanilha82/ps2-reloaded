@@ -226,7 +226,9 @@ open while independent work may continue.
   With the adjusted approach, one process from boot reaches the first
   charge with zero orbs and magic left. [Continuous route](../evidence/gow2-pcsx2-cold-first-charge.json).
   Restores from that state trigger the second charge and deplete magic.
-  This second transfer retains a separate continuous replay check. [Second charge](../evidence/gow2-pcsx2-second-blade-charge.json).
+  The continuous replay also reaches the second charge. PNGs and raw
+  states diverge after the restore boundary.
+  [Checkpoint restores](../evidence/gow2-pcsx2-second-blade-charge.json) · [Continuous run](../evidence/gow2-pcsx2-cold-second-charge.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.
