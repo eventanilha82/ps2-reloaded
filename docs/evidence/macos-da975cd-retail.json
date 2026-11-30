@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "C209-M7",
+  "date": "2026-11-30",
+  "scope": "Prepared Apple M4; reuse the extracted C207 release CLI for separate retail builds and public cached boots.",
+  "candidate": {
+    "file": "docs/evidence/macos-da975cd-candidate.json",
+    "sha256": "3c959a2bf4f256c2b9f09bfb661bb636c4ef4bff2e9431ca6fc130192229af32"
+  },
+  "archive": {
+    "file": "dist/ci/macos-aarch64/da975cde4c87202937ab40c182729c43832f88d9-1796075728900280000/ps2-reloaded-macos-arm64-1796075488116072000.zip",
+    "sha256": "90ee5eb2c8dd53004a1113efc37be8634ae38a3ed6958bf0e069d46507ee541f",
+    "bytes": 48464077
+  },
+  "source_commit": "da975cde4c87202937ab40c182729c43832f88d9",
+  "launcher_SHA256": "9c08b650692534ced445cd1b3f40c933d952a31bfc50a67cfd4c576a8e7cd843",
+  "pinned_GS_archive_SHA256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "package_extracted_outside_checkout": true,
+  "new_state_per_title_inside_checkout": true,
+  "driver": {
+    "file": ".work/m5-campaign/2026-11-30/c208-package-public.py",
+    "sha256": "ef20dfe08c1c38b1c5ebfc7f6ef664e108a3de0f61936eb6674dbaa3c786fb09"
+  },
+  "backend": "GS/metal",
+  "SPU2": "pcsx2",
+  "build_discovery_frames_requested": 1800,
+  "build_discovery_rounds_requested": 3,
+  "games": {
+    "gow1": {
+      "boot_id": "SCUS_973.99",
+      "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_SHA256": "be3f422976d5ab73d13a0b863bf12f8405fe0c99200ba84d76ec6b29ce2e5397",
+      "origin_SHA256": "8b0e8c76485c49d4746efbb9b3af3b35fde782ab21f27956cc1777af684bf93b",
+      "direct_ISO_discovery_stop": "frame limit reached",
+      "generated_units": 125,
+      "build_receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/build-gs.stdout",
+        "sha256": "08702c015af0d577e630386a9ac13730770edf9a74e763a431fca6e3331fc91d"
+      },
+      "build_log": {
+        "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/state/builds/native-gow1-0a41e19fae36ec8b-1796076851710428000/build.log",
+        "sha256": "18274690d9714f995351c420be6b377894a1672f07cca67eb46121373d87f541"
+      },
+      "build_stderr": {
+        "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/build-gs.stderr",
+        "sha256": "042995ab169b46c03b7faac308dbe1a6f29e01da09105f193c632e2fc6271e4f"
+      },
+      "public_cli_proof": {
+        "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/result.json",
+        "sha256": "5a7adaeb9f252d3a57fac31a1f6299dfaba0956b41d019c1bf91c204f26d19ea"
+      },
+      "verify_process": {
+        "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/verify-gs-process.json",
+        "sha256": "02aca0353a3917b4b8fae05d2007ed283dc5c1cba056beb3b56ab87c7f4f8c1f"
+      },
+      "checked_file_hashes_and_mtimes": 7,
+      "boots": [
+        {
+          "scale": 1,
+          "frames": 1500,
+          "EE_cycles": 7383114367,
+          "stop": "frame limit reached",
+          "interpreted_VU1_calls": 0,
+          "log": {
+            "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/state/logs/gow1-1796076947042971000.log",
+            "sha256": "8dddedcf466fef8e8d82a4d4bcad98bc95648190c25cb00bcb77925b8cfd974c"
+          },
+          "process": {
+            "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/run-1x-process.json",
+            "sha256": "49ca83905564b09c5509807fddbe606f5f4f1cb68da8e03b2b5b30e195d31df1"
+          }
+        },
+        {
+          "scale": 2,
+          "frames": 1500,
+          "EE_cycles": 7383114367,
+          "stop": "frame limit reached",
+          "interpreted_VU1_calls": 0,
+          "log": {
+            "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/state/logs/gow1-1796076959593410000.log",
+            "sha256": "0a0714cea305ebd0fcb6ca08045b1dd443063722ff58f0e44bb722081fa6efe2"
+          },
+          "process": {
+            "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/run-2x-process.json",
+            "sha256": "4f5a054aab3cc2c879ed1ba691de7f8734878e1eecf13422e46bcd302b10892c"
+          }
+        }
+      ],
+      "build_process": {
+        "file": ".work/m5-campaign/2026-11-30/C209-package-gow1/public-boot/build-gs-process.json",
+        "sha256": "829590faabf36c26bf08ecd3688fb251d831465a71cd3cbd479f42596da7bfe3"
+      },
+      "card_materialized": false
+    },
+    "gow2": {
+      "boot_id": "SCUS_974.81",
+      "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_SHA256": "2e9b31d86d9c6368db518a5ad3caa2ce12c485d507340964702407a245284932",
+      "origin_SHA256": "a0b46e06bafb224a895032a364d7c7cf79fde8050d511ff14b2ade999f304f7c",
+      "direct_ISO_discovery_stop": "frame limit reached",
+      "generated_units": 128,
+      "build_receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C208-package/receipt.json",
+        "sha256": "db5ea64eadc56fae85172a2acb04524115efd886c096df0993ca9f100e7c0860"
+      },
+      "build_log": {
+        "file": ".work/m5-campaign/2026-11-30/C208-package/state/builds/native-gow2-266b08b7823c569b-1796076298803726000/build.log",
+        "sha256": "1d948e47e02ecbd6655d5d1dd8ab71675fc03ba94d3639ee62ffcf20415ce7bc"
+      },
+      "build_stderr": {
+        "file": ".work/m5-campaign/2026-11-30/C208-package/build.stderr",
+        "sha256": "accea94a5870aa220cb8997d2e845aff0c030f4e9fde2ec73a9989c9a8ebfdb7"
+      },
+      "public_cli_proof": {
+        "file": ".work/m5-campaign/2026-11-30/C208-package/public-boot/result.json",
+        "sha256": "c4dcc067162424648cf9524d33ae37ae86f770c8250269d4f3c23295f76ec662"
+      },
+      "verify_process": {
+        "file": ".work/m5-campaign/2026-11-30/C208-package/public-boot/verify-gs-process.json",
+        "sha256": "0db962e0e64ac53dd8d02d60dce9727fa0d930e3e5c2eb65ca371a545d49d419"
+      },
+      "checked_file_hashes_and_mtimes": 9,
+      "boots": [
+        {
+          "scale": 1,
+          "frames": 1500,
+          "EE_cycles": 7383114362,
+          "stop": "frame limit reached",
+          "interpreted_VU1_calls": 0,
+          "log": {
+            "file": ".work/m5-campaign/2026-11-30/C208-package/state/logs/gow2-1796076841357498000.log",
+            "sha256": "22baa275c5f18894e1ecabc495b125fcc3b2d55af5cf386f79c2981762656f30"
+          },
+          "process": {
+            "file": ".work/m5-campaign/2026-11-30/C208-package/public-boot/run-1x-process.json",
+            "sha256": "af4d3bf12aaf3514311c2972e1ad507412ad6b4ac49fec435fcf5589d2fc677c"
+          }
+        },
+        {
+          "scale": 2,
+          "frames": 1500,
+          "EE_cycles": 7383114362,
+          "stop": "frame limit reached",
+          "interpreted_VU1_calls": 0,
+          "log": {
+            "file": ".work/m5-campaign/2026-11-30/C208-package/state/logs/gow2-1796076855939490000.log",
+            "sha256": "f242862bc277ab7751118acaddfef54c3819879c7461057fec956d0e486cf35b"
+          },
+          "process": {
+            "file": ".work/m5-campaign/2026-11-30/C208-package/public-boot/run-2x-process.json",
+            "sha256": "783de2e1528f771a818d26c25bb88e5be65208ba14dea96fc4a2dfcfa2074683"
+          }
+        }
+      ],
+      "build_command": {
+        "file": ".work/m5-campaign/2026-11-30/C208-package/command.json",
+        "sha256": "ab168555ce76d9c543e79feb857d7f868fdef0e581e065b788c897b2a430229c"
+      },
+      "copied_source_card_preserved_SHA256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+    }
+  },
+  "limits": [
+    "Headless boots; window transitions, physical audio, FPS, campaign progression and clean-host installation are separate gates.",
+    "The already prepared C207 extraction provides shared development tools. The build state is inside the checkout and read access to the checkout was not denied.",
+    "Ad hoc local package. No Developer ID, notarization, Linux or Windows execution in this evidence."
+  ]
+}

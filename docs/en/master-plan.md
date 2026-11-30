@@ -641,6 +641,11 @@ stretched output does not satisfy the requirement.
   the extracted CLI in Metal at 1×/2×. [C193 candidate](../evidence/macos-c193-consumer.json).
   ZIP `da975cd` repeats the extraction and checks all 176 C206 reads at
   the same scales. [C207 candidate](../evidence/macos-da975cd-candidate.json).
+  The extracted CLI also builds GoW I and II from their ISOs in new state
+  directories. `verify` passes and headless Metal 1×/2× runs complete 1,500
+  frames per scale. The EE cycle count matches across scales for each title.
+  The GoW II card copy retains its hash and modification time.
+  [C209 boots](../evidence/macos-da975cd-retail.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

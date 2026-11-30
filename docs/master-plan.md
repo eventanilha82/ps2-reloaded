@@ -643,6 +643,12 @@ esticar a saída não atende ao critério.
   CLI extraída em Metal 1×/2×. [Candidato C193](evidence/macos-c193-consumer.json).
   O ZIP `da975cd` repete a extração e qualifica as 176 leituras do C206
   nas mesmas escalas. [Candidato C207](evidence/macos-da975cd-candidate.json).
+  A CLI extraída desse ZIP também constrói GoW I e II a partir das ISOs
+  em diretórios de estado novos. `verify` passa e as aberturas em Metal
+  1×/2×, sem janela, completam 1.500 quadros por escala. Para cada título,
+  a contagem EE coincide entre escalas. O cartão copiado de GoW II conserva
+  hash e mtime.
+  [Boots C209](evidence/macos-da975cd-retail.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

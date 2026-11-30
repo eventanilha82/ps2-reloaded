@@ -287,6 +287,12 @@ same extraction. The CLI is signed ad hoc.
 [ZIP receipt](../evidence/macos-da975cd-candidate.json) ·
 [Previous candidate](../evidence/macos-d9cc484-candidate.json).
 
+In separate state directories, the same CLI recompiles the GoW I and II
+ISOs and runs each title headless for 1,500 frames at Metal 1×/2×. The proof
+reuses tools from the prepared extraction. Installation on another Mac,
+physical audio, and sustained performance have their own gates.
+[C209 runs](../evidence/macos-da975cd-retail.json).
+
 After checking the inventory and running bootstrap, opt-in consumption uses
 the same CLI actions:
 

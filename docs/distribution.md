@@ -285,6 +285,12 @@ timeout. Na mesma extração, uma segunda ISO sintética confirma as
 [Recibo do ZIP](evidence/macos-da975cd-candidate.json) ·
 [Candidato anterior](evidence/macos-d9cc484-candidate.json).
 
+Em estados separados, a mesma CLI recompila as ISOs de GoW I e II e roda
+cada título sem janela em Metal 1×/2× por 1.500 quadros. A prova reutiliza
+as ferramentas da extração preparada. Instalação em outro Mac, áudio
+físico e desempenho sustentado mantêm testes próprios.
+[Execuções C209](evidence/macos-da975cd-retail.json).
+
 Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:
 
