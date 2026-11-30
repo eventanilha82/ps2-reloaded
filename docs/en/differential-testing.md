@@ -200,6 +200,13 @@ From frame 33,204, R1 in 12 movie rows releases Kratos. The neutral
 control remains attached. Both stop at frame 33,420.
 [Mesh controls](../evidence/gow2-pcsx2-colossus-mesh.json).
 
+In C178, two Cross pulses across 56 movie rows distinguish the jump that
+reaches the rope from the control that stays on the departure scaffold.
+After the crossing, R1 in 18 rows drops Kratos onto the opposite scaffold.
+The control stays attached. The pairs stop at frames 33,864 and 34,836,
+respectively, with equal cycle counts within each pair.
+[Rope controls](../evidence/gow2-pcsx2-colossus-rope.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

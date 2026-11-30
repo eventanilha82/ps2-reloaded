@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "id": "C178",
+  "date": "2026-11-30",
+  "scope": "Restored GoW II SCUS_974.81 on original PCSX2 2.8.2, software GS at 1x and no interactive window.",
+  "previous_mesh_evidence": {
+    "file": "docs/evidence/gow2-pcsx2-colossus-mesh.json",
+    "sha256": "cc155ff03e327f9ffd744041764af550e1bfb4ba2b6932c82f79cee59f06e8ee"
+  },
+  "origin_after_mesh": {
+    "receipt": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-drop/result.json",
+      "sha256": "45aa5923cbe633b8b74f7cf9968587d44691977e8652aafb866608b87ba2d2d5"
+    },
+    "checkpoint": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-drop/profile/reference-end.p2s",
+      "sha256": "10c104a0b70f2bc188d6c60a3e62babe81bb7e9b8ffbc35ea0ae426e226f12e4"
+    }
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/run.py",
+      "sha256": "892f4959fd12b3c3a2a82d7d339e6e264100941611bb4ff65de8f1a2b1123e03"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/rope-evidence.py",
+      "sha256": "2730b7cc73470fd23bfc004f2221dc003c189f538c82d1dccdb20cd059450e47"
+    }
+  ],
+  "runs": [
+    {
+      "case": "c177-rope-approach",
+      "start_frame": 33420,
+      "stop": [
+        33648,
+        165551848551,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-drop/profile/reference-end.p2s",
+        "sha256": "10c104a0b70f2bc188d6c60a3e62babe81bb7e9b8ffbc35ea0ae426e226f12e4"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-rope-approach/profile/reference-end.p2s",
+        "sha256": "7ee21f0c46b1f4f42bd20eced50e452b3e1fa4808889d2bdf0935c6ed17eb1b6"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-rope-approach/result.json",
+        "sha256": "ff5a3848bfd42052defe5cb73047f6887985fd945efeea33e78383954a17ca89"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-rope-approach/Pad.p2m2",
+        "sha256": "3c4b5c6254adedc7f49217964d2b6f92429fafb2aaaaa4d7bfb5c9daf2af9cac"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-rope-approach/inputs.json",
+        "sha256": "8c654e0297306155910dfb4f2e4d6e480af6c2c41b0bb7fa27a1ceac529d0678"
+      },
+      "capture_count": 18,
+      "observations": [
+        {
+          "frame_tag": 33636,
+          "description": "Kratos stands on the departure scaffold.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-rope-approach/frames/God of War II_frame33636.png",
+            "sha256": "f248a0252329eeeea56956bcd26d426107b4e2b2a67bdbed056927ad06170811"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c178-rope-old",
+      "start_frame": 33648,
+      "stop": [
+        33864,
+        166614594471,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-rope-approach/profile/reference-end.p2s",
+        "sha256": "7ee21f0c46b1f4f42bd20eced50e452b3e1fa4808889d2bdf0935c6ed17eb1b6"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-old/profile/reference-end.p2s",
+        "sha256": "58e0aa1f3a79d2a5b128857ec943cf91d68e0af9256e354513a3a06187ee5c18"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-old/result.json",
+        "sha256": "db84d6b706e617d65027fb28207990fda29f1d4e3af1900d31e958d5f420f127"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-old/Pad.p2m2",
+        "sha256": "c39a5cf2042c263f3bb9ae6f5a78ce92c36fa701ba59d453e0dfc7fa07b229ca"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-old/inputs.json",
+        "sha256": "c4368b9c96d76d4c0fc598963467fed1a5fd4cbcd647dbc68cac608540a56773"
+      },
+      "capture_count": 17,
+      "observations": [
+        {
+          "frame_tag": 33732,
+          "description": "Kratos grips the rope and the traversal tutorial is visible.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-old/frames/God of War II_frame33732.png",
+            "sha256": "a7cf05b781a2012fe1b6eab8e57153a3d8a96992de3444ddd0d442042a2e9a5d"
+          }
+        },
+        {
+          "frame_tag": 33852,
+          "description": "Kratos remains attached to the rope.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-old/frames/God of War II_frame33852.png",
+            "sha256": "2e958be13d42e97e0e86a8c57021088ab8becba83a873877051952f4b136830d"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c178-rope-no-x",
+      "start_frame": 33648,
+      "stop": [
+        33864,
+        166614594471,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-rope-approach/profile/reference-end.p2s",
+        "sha256": "7ee21f0c46b1f4f42bd20eced50e452b3e1fa4808889d2bdf0935c6ed17eb1b6"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-no-x/profile/reference-end.p2s",
+        "sha256": "d052b7493955a8277a16fa4c953ef71b32e82db669f100eb8e370f434f7bc161"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-no-x/result.json",
+        "sha256": "0b99602fd086391b7ae0d62249fc1daa1796d1f05a7f35191474475a0376a1e9"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-no-x/Pad.p2m2",
+        "sha256": "297dbca47cf1627457d8429224891464e3909a6e6f961b9cd79bde63006f9562"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-no-x/inputs.json",
+        "sha256": "942cb02aeb25a28ec17cefed1126cca301d1fef965cb274129bdf3fdd48ce106"
+      },
+      "capture_count": 17,
+      "observations": [
+        {
+          "frame_tag": 33852,
+          "description": "Kratos remains on the departure scaffold in the no-jump control.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-no-x/frames/God of War II_frame33852.png",
+            "sha256": "6ea18befb238767cc425ace3b015bd8f5227fd041c01ee66876d00cbb5dd7c29"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c178-rope-ready",
+      "start_frame": 33864,
+      "stop": [
+        34116,
+        167854464711,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-old/profile/reference-end.p2s",
+        "sha256": "58e0aa1f3a79d2a5b128857ec943cf91d68e0af9256e354513a3a06187ee5c18"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-ready/profile/reference-end.p2s",
+        "sha256": "889bc8cc21eea7f43061d2a04d09e024f2b37d5ad58784f6057361f561d52e73"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-ready/result.json",
+        "sha256": "958d05ed6b27863487f828d157daa7a02352fadf9193d17619a9cfe65c1aa262"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-ready/Pad.p2m2",
+        "sha256": "05936b5653b1c256094c8fb73b8e0242ec9a5c2375f97918814f07a56f9d5db3"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-ready/inputs.json",
+        "sha256": "b1ff8e9f5fa4c278546684afcf3de28428ff0f0303ae9265f57b965eb5b4216e"
+      },
+      "capture_count": 20,
+      "observations": [
+        {
+          "frame_tag": 34104,
+          "description": "The traversal tutorial has cleared and Kratos stays attached.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-ready/frames/God of War II_frame34104.png",
+            "sha256": "c4f7d1eb85870dbf0778ed961fec473b597af16697fa62f972f7bb8847d919cd"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c178-rope-cross",
+      "start_frame": 34116,
+      "stop": [
+        34596,
+        170216122311,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-ready/profile/reference-end.p2s",
+        "sha256": "889bc8cc21eea7f43061d2a04d09e024f2b37d5ad58784f6057361f561d52e73"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-cross/profile/reference-end.p2s",
+        "sha256": "e750dad02b8b34bb12dbfe95affd819a15231d5c7ff4a895150130f43d2f6fa1"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-cross/result.json",
+        "sha256": "f779279954d7415f9a2bb76f9196f2b438dd8dd638977e803fbb8eb6416bc4f0"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-cross/Pad.p2m2",
+        "sha256": "68a32882bc8c4b560e9ffb07812339df21b5cd30e5d9673f2e4e7099ae4fed3e"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-cross/inputs.json",
+        "sha256": "ede1d079c7b3ef103853644d20e1a87bc2d3750dfdd1e6d3680782b08df0eaf8"
+      },
+      "capture_count": 39,
+      "observations": [
+        {
+          "frame_tag": 34320,
+          "description": "Kratos traverses the rope above the shaft.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-cross/frames/God of War II_frame34320.png",
+            "sha256": "31fe0d9993317c2c0c035880085b33a6aaf78617f3d75f1a596f7dfbbf398ba1"
+          }
+        },
+        {
+          "frame_tag": 34584,
+          "description": "Kratos reaches the opposite support and the R1 release prompt is visible.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-cross/frames/God of War II_frame34584.png",
+            "sha256": "7af968bc1cfb31e181a7c55f865327509c1f8e44bac5648814c84463f08eeec3"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c178-rope-drop",
+      "start_frame": 34596,
+      "stop": [
+        34836,
+        171396951111,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-cross/profile/reference-end.p2s",
+        "sha256": "e750dad02b8b34bb12dbfe95affd819a15231d5c7ff4a895150130f43d2f6fa1"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-drop/profile/reference-end.p2s",
+        "sha256": "b7e8bb5645e1432cba2a4b931ecd6e6fe1b362468acc798ea42f2ca34d5ed7a1"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-drop/result.json",
+        "sha256": "b3c7a5ff415d0d16692d95f156f126fe26bb3079d1964e23e808c442cf99251d"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-drop/Pad.p2m2",
+        "sha256": "0bded4698734ae2a43b5da592b913329053ba4657600c6f31213e1d99ee47d98"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-drop/inputs.json",
+        "sha256": "71874b953bb6fdc13c51b5a14836f472dc795aa2e2790326fe09bb21766d039b"
+      },
+      "capture_count": 19,
+      "observations": [
+        {
+          "frame_tag": 34632,
+          "description": "After R1, Kratos descends from the rope above the destination scaffold.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-drop/frames/God of War II_frame34632.png",
+            "sha256": "1ccaaf420bd4deed705a7f165c1c003921ff28a1fc816e3a5605971fab133be8"
+          }
+        },
+        {
+          "frame_tag": 34824,
+          "description": "Kratos stands on the destination scaffold.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-drop/frames/God of War II_frame34824.png",
+            "sha256": "eaf0d4a3418ee36dc9985c25de0c1dc467e45baf6b3b2923886fa789730048e4"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c178-rope-hold",
+      "start_frame": 34596,
+      "stop": [
+        34836,
+        171396951111,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-cross/profile/reference-end.p2s",
+        "sha256": "e750dad02b8b34bb12dbfe95affd819a15231d5c7ff4a895150130f43d2f6fa1"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-hold/profile/reference-end.p2s",
+        "sha256": "da3a8e1959766230fb4fda1619a2a7f0e4b1fd603512fb408cb9f6c9d1090279"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-hold/result.json",
+        "sha256": "fb8af7393df519d41620b9a19bf7df47d5a1e5e0f27a3115d92dc20993d922e1"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-hold/Pad.p2m2",
+        "sha256": "e154f250a20a840521ec5443f1f18a66db33c42d704f2a60bf42648f51a3292f"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-hold/inputs.json",
+        "sha256": "4c3df1cc09fe21a575b1ae9aea5f171d9629c6acfb2994edce130b42671f3dd4"
+      },
+      "capture_count": 19,
+      "observations": [
+        {
+          "frame_tag": 34824,
+          "description": "Kratos remains on the rope in the neutral control.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-hold/frames/God of War II_frame34824.png",
+            "sha256": "15c93462bfe429b92f1151e52f3074757fb4f560c35a44588a3b13c2586d746e"
+          }
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "rope_attachment": {
+      "treatment": "c178-rope-old",
+      "control": "c178-rope-no-x",
+      "changed_rows": 56,
+      "changed_bytes": 112,
+      "row_ranges_and_byte_values": [
+        {
+          "start": 35,
+          "end_exclusive": 59,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 191
+        },
+        {
+          "start": 35,
+          "end_exclusive": 59,
+          "byte_offset": 12,
+          "control": 0,
+          "treatment": 255
+        },
+        {
+          "start": 65,
+          "end_exclusive": 97,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 191
+        },
+        {
+          "start": 65,
+          "end_exclusive": 97,
+          "byte_offset": 12,
+          "control": 0,
+          "treatment": 255
+        }
+      ],
+      "common_PNGs": 17,
+      "different_PNGs": 14,
+      "first_different_tag": 33696
+    },
+    "rope_release": {
+      "treatment": "c178-rope-drop",
+      "control": "c178-rope-hold",
+      "changed_rows": 18,
+      "changed_bytes": 36,
+      "row_ranges_and_byte_values": [
+        {
+          "start": 8,
+          "end_exclusive": 26,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 247
+        },
+        {
+          "start": 8,
+          "end_exclusive": 26,
+          "byte_offset": 15,
+          "control": 0,
+          "treatment": 255
+        }
+      ],
+      "common_PNGs": 19,
+      "different_PNGs": 19,
+      "first_different_tag": 34608
+    }
+  },
+  "limits": "The restores verify the rope approach, attachment, traversal and release onto the far scaffold. The later mechanisms, escape, continuous play from the menu and native/reference equivalence remain open."
+}

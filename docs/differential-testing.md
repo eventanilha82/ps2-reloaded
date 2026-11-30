@@ -201,6 +201,13 @@ Do quadro 33.204, R1 em 12 linhas solta Kratos. O controle neutro
 continua agarrado. Ambos param em 33.420.
 [Controles da grade](evidence/gow2-pcsx2-colossus-mesh.json).
 
+No C178, dois pulsos de X em 56 linhas do filme separam o salto que
+alcança a corda do controle que fica no andaime inicial. Após a travessia,
+R1 em 18 linhas solta Kratos no andaime oposto. O controle fica agarrado.
+Os pares param nos quadros 33.864 e 34.836, respectivamente, com a mesma
+contagem de ciclos dentro de cada par.
+[Controles da corda](evidence/gow2-pcsx2-colossus-rope.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações

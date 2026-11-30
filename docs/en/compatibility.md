@@ -209,6 +209,10 @@ The restores reach the mesh platform, climb to the left edge, and use R1
 to reach the upper walkway.
 [Mesh and walkway](../evidence/gow2-pcsx2-colossus-mesh.json).
 
+From the upper walkway, the replay jumps to grab the rope, crosses the
+shaft, and uses R1 to land on the opposite scaffold.
+[Rope crossing](../evidence/gow2-pcsx2-colossus-rope.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

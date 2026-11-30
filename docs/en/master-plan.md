@@ -265,8 +265,11 @@ open while independent work may continue.
   [First mechanism](../evidence/gow2-pcsx2-colossus-first-mechanism.json).
   A double jump reaches the mesh platform. The ascent and lateral
   traversal reach the edge above the upper walkway. R1 completes the
-  release. The rope, later mechanisms, and escape remain open.
+  release.
   [Mesh and walkway](../evidence/gow2-pcsx2-colossus-mesh.json).
+  The restores reach the rope, cross the shaft, and use R1 to land on the
+  opposite scaffold. Later mechanisms and escape remain open.
+  [Rope crossing](../evidence/gow2-pcsx2-colossus-rope.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

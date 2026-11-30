@@ -208,6 +208,10 @@ As retomadas chegam à plataforma da grade, sobem até a borda esquerda
 e usam R1 para desembarcar na passarela superior.
 [Grade e passarela](evidence/gow2-pcsx2-colossus-mesh.json).
 
+Da passarela superior, o replay salta para se agarrar à corda, cruza o vão
+e usa R1 para pousar no andaime oposto.
+[Travessia da corda](evidence/gow2-pcsx2-colossus-rope.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original
