@@ -1,0 +1,49 @@
+name: macos-native
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  framework:
+    name: Native macOS ARM64 framework package
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable action revision
+        with:
+          toolchain: 1.100.0
+      - name: Build and verify the extracted framework package
+        id: framework_candidate
+        run: |
+          test "$(uname -m)" = arm64
+          python3 scripts/package_smoke.py --retain --work .work/ci-macos-framework
+      - name: Retain verified macOS candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2; MIT, reviewed source
+        with:
+          name: ps2-reloaded-macos-aarch64-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ steps.framework_candidate.outputs.candidate_directory }}
+          archive: true
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: false
+      - name: Show native package failure diagnostics
+        if: failure()
+        run: |
+          for log in .work/ci-macos-framework/*.stderr; do
+            [ -s "$log" ] || continue
+            printf '\n%s\n' "${log##*/}"
+            tail -c 6000 "$log"
+          done

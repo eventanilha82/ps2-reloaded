@@ -703,6 +703,11 @@ stretched output does not satisfy the requirement.
   an automatic updater.
 - [ ] Extend CI to native builds and packages, retaining verifiable tests
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
+  The macOS ARM64 configuration runs on `main` or via manual dispatch.
+  It verifies the extracted baseline ZIP and retains the package and receipt.
+  Inspection, pinned source preparation, inventory, and card preservation
+  passed on a prepared Mac. The first hosted run is pending.
+  [Workflow](../../.github/workflows/macos-native.yml) · [Local proof](../evidence/macos-framework-ci.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

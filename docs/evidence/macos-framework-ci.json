@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "C197",
+  "workflow": {
+    "file": ".github/workflows/macos-native.yml",
+    "sha256": "9991f4cacb92de8123a4829e32f782f23b197ee818886b6a14ccadfccb89b237"
+  },
+  "workflow_scope": "Native macOS ARM64 baseline framework archive on main or manual dispatch. A verified ZIP and producer receipt form the retained artifact.",
+  "workflow_runner": "GitHub-hosted macos-15 ARM64",
+  "workflow_run": "Pending GitHub execution",
+  "local_gate": {
+    "command": "python3 scripts/package_smoke.py --retain --work .work/m7-closeout/2026-11-30/C197-macos-ci-consumer",
+    "host": "Prepared macOS 27.2.1 ARM64",
+    "rust": "1.100.0",
+    "python": "3.14.10",
+    "checkout": "90e4d755bdfbf6f69ee08ee3bda45894a31e303e",
+    "clean_checkout": true,
+    "report": {
+      "file": ".work/m7-closeout/2026-11-30/C197-macos-ci-consumer/result.json",
+      "sha256": "aa1384c1285c564b47fea4611a56e9927d0fa54c1f259833fb91ef0822d9e550"
+    },
+    "processes": {
+      "file": ".work/m7-closeout/2026-11-30/C197-macos-ci-consumer/processes.json",
+      "sha256": "9d9a6caf4a76bb91bda4e1efdfb636a63c7e4b1029f08d2ba35a2713d26b20de"
+    },
+    "github_output": {
+      "file": ".work/m7-closeout/2026-11-30/C197-macos-local-github-output.txt",
+      "sha256": "c4a7798af06a0ec9b1a92758a28e1c0ac53d5d6a56688ca615a867d66beda761"
+    },
+    "zip": {
+      "file": "dist/ci/macos-aarch64/90e4d755bdfbf6f69ee08ee3bda45894a31e303e-1796057304424254000/ps2-reloaded-macos-arm64-1796057288722562000.zip",
+      "sha256": "922fe48974d3b668627b53cb6b670424347b73fcf19febd876dd34800fc1484d"
+    },
+    "candidate_receipt": {
+      "file": "dist/ci/macos-aarch64/90e4d755bdfbf6f69ee08ee3bda45894a31e303e-1796057304424254000/candidate-receipt.json",
+      "sha256": "2e8bd1897cc46a8855801f4b468d09aa40393661321e95fa5ba550b5ff482b52"
+    },
+    "verified_package_files": 808,
+    "dependency_notices": 54,
+    "closed_process_groups": 16
+  },
+  "acceptance": [
+    "The arm64 CLI runs version, help and inspection in an extracted ZIP outside the source checkout.",
+    "Source-only bootstrap uses the pinned upstream sources. Doctor checks the before and after states.",
+    "Installation inventory checks preserve the own card; mutation controls reject unexpected state and changed payload.",
+    "The source-bound ZIP and receipt verify through the same candidate tool used by the distributed artifacts."
+  ],
+  "limits": "Local prepared host and baseline framework ZIP with ad hoc signing. Hosted CI execution, standard-runner Metal gameplay, clean OS installation and Developer ID acceptance remain separate."
+}

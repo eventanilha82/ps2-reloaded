@@ -710,6 +710,11 @@ esticar a saída não atende ao critério.
   updater automático.
 - [ ] Ampliar a CI para builds e pacotes nativos, mantendo testes e pins
   verificáveis. O template Win32/GUI do SDK não é critério deste framework.
+  A configuração macOS ARM64 roda em `main` ou por disparo manual. Ela
+  verifica o ZIP básico extraído e retém o pacote e seu recibo. No Mac
+  preparado, passam inspeção, preparo das fontes fixadas, inventário e
+  preservação do cartão. A primeira execução hospedada segue pendente.
+  [Workflow](../.github/workflows/macos-native.yml) · [Prova local](evidence/macos-framework-ci.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem
