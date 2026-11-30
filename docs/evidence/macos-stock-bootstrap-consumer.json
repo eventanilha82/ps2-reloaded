@@ -64,5 +64,46 @@
     ".work/m7-closeout/2026-11-29/C147-clean-consumer/preexisting-adapted-cache-refused.log": "3f47cdaac0bbe36e3966af158a1cd347859aaca8c82d187e0f00287b1752dac3",
     ".work/m7-closeout/2026-11-29/C147-clean-consumer/final-installed-inventory.log": "0b03f3d848af7dc84049822822e1387344e9d8f0351fe86f5ea353620f3622a0",
     ".work/m7-closeout/2026-11-29/C147-clean-consumer/public-bootstrap.log": "a8289ec94f796385a8c9da02b61f5251353f2fde791b97df369bc306457a48a2"
+  },
+  "stock_CLI_tests_package": {
+    "source_commit": "1c055c0f56bfac9f11d049c3ebd27fbe712f47f8",
+    "source_worktree_dirty": false,
+    "archive": "dist/ps2-reloaded-macos-arm64-1795996239395043000.zip",
+    "archive_bytes": 48171341,
+    "archive_sha256": "407f17a30fdf4f12492f7ee3e5c2e553339be18d03de17a95909780c09b33a4e",
+    "cli_sha256": "4b1a94d58142de17832ac087b8e689951deb344b0df225b43988465c46b0d2ce",
+    "packaged_native_smoke_sha256": "19f77140c8239628e9cdfe7277c75c6ee1e6802ef815080b1bbaf33a85ca7706",
+    "packaged_cli_options_smoke_sha256": "82fe5df2c9592579d28084876ab1753cb3326844a9b20cb84369bd951e039762",
+    "exec_wrapper_sha256": "6181a2b814933522512c8a0db35175f66f6663bfb09d5b7af2a97793a08acabd",
+    "inventory_files_before_after": 4756,
+    "local_signature": "ad-hoc-local",
+    "notarized": false,
+    "scope": "New extraction outside the checkout on the same prepared ARM64 Mac. Public bootstrap, both test scripts from the ZIP, original compilers and commercial cards preserved. The CLI and descendants are offline; the test supervisor observes process groups outside their sandbox. Its command hash identifies the exec wrapper, not the packaged Mach-O.",
+    "native_doctor_before_after": ["bootstrap", "adapted-verified"],
+    "owned_ISO_boot": {"scales": [1, 2], "whole_resumed_state_equal": true, "whole_terminal_resumed_state_equal": true, "state_request_API_cases": 18},
+    "stock_CLI_frames": [1, 5, 8, 8],
+    "stock_CLI_internal_scales": [1, 1, 3, 8],
+    "stock_CLI_discovery_rounds": [1, 2],
+    "stock_CLI_final_interpreted_VU1_calls": [1, 0],
+    "configured_timeout_seconds": 3,
+    "owned_runner_PID_and_PGID_absent_after_timeout": true,
+    "external_timeout_cleanup_needed": false,
+    "reaped_inner_process_groups_native_and_CLI": [48, 15],
+    "independent_review": {
+      "verdict": "GO",
+      "scope": "C152 stock consumer on the same prepared ARM64 Mac",
+      "archive_entries_checked": 4756,
+      "private_receipts_checked": 7,
+      "open_P0_to_P2_findings": 0
+    },
+    "private_receipts": {
+      ".work/m7-closeout/2026-11-29/C152-clean-build.log": "73acba8d61bf5455c14c13f60016e0f32b7393d832c0038fe93220e0346a4436",
+      ".work/m7-closeout/2026-11-29/C152-stock-cli-consumer.py": "445f84df440550c15db5dde2cfed4771e8355aa2270e92229d71ce2811f79c66",
+      ".work/m7-closeout/2026-11-29/C152-new-extraction/result.json": "b53e37a989ce6d241c40da9db63fb062ee1ce582144f93e4f82495248fdd339b",
+      ".work/m7-closeout/2026-11-29/C152-new-extraction/stock-native-result.json": "8e4f37de751bce13b1b2bd15fe1c70b03e7246d0e11ffd837192640b1eeaffce",
+      ".work/m7-closeout/2026-11-29/C152-new-extraction/stock-cli-result.json": "d854b42b9e3b063286bd9aca724d8578661292314d00e0cc5faace42338592e9",
+      ".work/m7-closeout/2026-11-29/C152-new-extraction/inventory-after.log": "6c20f43c130ff4e7a034e4e4ab1734d9fb0c0ef7800e0f3ff560f4bdfffbbce1",
+      ".work/m7-closeout/2026-11-29/C152-new-extraction/bootstrap.log": "181da4fee211f5e609d2faddbd054c983369bad64f6e63fef79381b2ba843044"
+    }
   }
 }

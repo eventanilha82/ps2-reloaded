@@ -431,10 +431,12 @@ esticar a saída não atende ao critério.
 
 ### M7 — Distribuição
 
-- [x] Extrair o ZIP ARM64 `9400a7a` fora do checkout, usar o bootstrap
-  público e executar ISO própria em 1×/2× com retomadas integrais. CLI e
-  compiladores originais preservados, caches adaptados preexistentes
-  recusados e inventário conferido. Mesmo Mac preparado, assinatura ad hoc.
+- [x] Extrair o ZIP ARM64 `1c055c0` fora do checkout, usar o bootstrap
+  público e executar ISO própria em 1×/2× com retomadas integrais. Teste
+  da CLI incluído no ZIP passa quadros, escalas, descoberta e timeout.
+  CLI, compiladores originais e inventário preservados. O ZIP anterior
+  verifica a recusa de caches adaptados preexistentes. Mesmo Mac preparado,
+  assinatura ad hoc.
   [Escopo](evidence/macos-stock-bootstrap-consumer.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta

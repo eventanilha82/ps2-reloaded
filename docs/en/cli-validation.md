@@ -60,11 +60,10 @@ Failure cleanup is bounded, records TERM/KILL and confirms final PID/PGID
 absence. Linux repetition needs the installed Lavapipe ICD; qualified execution
 here is Mac ARM64. Games, FPS, AV and campaigns retain M5/M6 gates.
 
-The binary extracted from the macOS `9400a7a` ZIP also passed the frame,
-1×/3×/8×, discovery and timeout controls with the mixed-case variant. The
-corrected test ran outside the package to observe the process group. The
-binary stayed isolated and offline, and the inventory remained intact.
-[Package proof](../evidence/cli-options.json).
+The macOS `1c055c0` ZIP passed the frame, 1×/3×/8×, discovery and timeout
+controls with the mixed-case variant and the test included in the ZIP. The
+supervisor observed the process group while the binary ran isolated and
+offline. The inventory remained intact. [Package proof](../evidence/macos-stock-bootstrap-consumer.json).
 
 [Run options](../evidence/cli-options.json) · [Incremental lifecycle](../evidence/native-incremental.json) ·
 [CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·

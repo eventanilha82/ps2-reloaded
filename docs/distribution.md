@@ -124,13 +124,15 @@ permissões de cada arquivo, revisão de origem, alterações locais e licenças
 A verificação é de integridade em relação ao inventário; a autenticidade
 exige obter o SHA do ZIP por um canal confiável.
 
-O ZIP GS/Metal de `9400a7a` passou em extração nova fora do checkout. A ISO
+O ZIP GS/Metal de `1c055c0` passou em extração nova fora do checkout. A ISO
 própria completou descoberta, EE/VU AOT, execução 1×/2× e retomadas integrais
 no mesmo Mac preparado. A prova preservou a CLI ARM64 e os dois compiladores
-originais gerados pelo bootstrap. Caches adaptados parciais e completos foram
-recusados. O inventário de 4.752 arquivos passou após a execução isolada.
-A assinatura é ad hoc. Instalação em outro Mac, áudio/janela físicos e
-distribuição hospedada seguem em validação.
+originais gerados pelo bootstrap. O próprio teste de CLI do ZIP verificou
+quadros, escalas, descoberta e timeout. As 4.756 entradas passaram no
+inventário após a execução isolada. O ZIP anterior `9400a7a` também verificou
+a recusa de caches adaptados parciais e completos. A assinatura é ad hoc.
+Instalação em outro Mac, áudio/janela físicos e distribuição hospedada seguem
+em validação.
 [Resultado e procedimento](evidence/macos-stock-bootstrap-consumer.json).
 
 Depois de extrair em uma pasta gravável:

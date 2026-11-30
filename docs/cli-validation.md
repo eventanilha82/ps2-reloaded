@@ -61,11 +61,10 @@ vivo. A limpeza de falha tem prazo, registra TERM/KILL e confirma a ausência
 final de PID/PGID. A repetição Linux exige o ICD Lavapipe instalado; a execução
 qualificada aqui é Mac ARM64. Jogos, FPS, AV e campanhas seguem os gates M5/M6.
 
-O binário extraído do ZIP macOS `9400a7a` também passou pelos controles de
-quadros, 1×/3×/8×, descoberta e timeout com a variante de caixa mista. O
-teste corrigido rodou fora do pacote para observar o grupo de processos. O
-binário continuou isolado e sem rede, e o inventário permaneceu íntegro.
-[Prova do pacote](evidence/cli-options.json).
+O ZIP macOS `1c055c0` passou pelos controles de quadros, 1×/3×/8×, descoberta
+e timeout com a variante de caixa mista e o teste incluído no próprio ZIP.
+O supervisor observou o grupo de processos enquanto o binário rodava isolado
+e sem rede. O inventário permaneceu íntegro. [Prova do pacote](evidence/macos-stock-bootstrap-consumer.json).
 
 [Opções de execução](evidence/cli-options.json) · [Ciclo incremental](evidence/native-incremental.json) ·
 [Testes CLI](../tests/test_cli.py) · [Staging](evidence/launch-staging.json) ·
