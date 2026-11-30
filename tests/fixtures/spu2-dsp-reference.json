@@ -8,7 +8,8 @@
     "final_PCM": "Same original Mixer.cpp body with only its function/output callee renamed, before DC filter and host transport; not an unmodified-core final-output recording.",
     "original_and_tap_comparable_files_equal": 100,
     "physical_console": false,
-    "expected_DSP_model": false
+    "expected_DSP_model": false,
+    "core1_original_and_tap_comparable_files_equal": 24
   },
   "base_input_header_sha256": "97d334e733d5d2367a1fd2fd0a2cf935a47c0013355ad4f5d6da111a020595f7",
   "extended_input_encoding": "Captured original-reference stimulus audit, u32le pairs (offset,value), all configuration writes at cycle zero; exact order retained.",
@@ -627,6 +628,139 @@
           "input_sha256": "2488ea900aa2ecacd3ccd22e2809ebdcb14b57e1552ccd11a502b81be41fc0db"
         }
       ]
+    },
+    "core1": {
+      "frames": 4096,
+      "cases": [
+        {
+          "name": "core1-ext-wet",
+          "streams": {
+            "core1-ext-wet-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "core1-ext-wet-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "core1-ext-wet-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "core1-ext-wet-final.pcm": {
+              "bytes": 16384,
+              "sha256": "6f34675a74b0b93b62e9866d60044cea7655b68294ad625ba0e61593b68b3710"
+            },
+            "core1-ext-wet-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "core1-ext-wet-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "c8aa6288f13bceae47b1d6a00cb41e4b680edf1bc4ce527fdd1b52bc01c5224c"
+            }
+          },
+          "input_bytes": 728,
+          "input_sha256": "3a66ad40dc9bb4cc9cfad9e8402eb70914333de87ee33890bdaef2f6cdef5b13"
+        },
+        {
+          "name": "core1-ext-wet-fx-off",
+          "streams": {
+            "core1-ext-wet-fx-off-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "core1-ext-wet-fx-off-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "core1-ext-wet-fx-off-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "core1-ext-wet-fx-off-final.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "core1-ext-wet-fx-off-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "core1-ext-wet-fx-off-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "4c28f180bf108c15c9054aad327bb37c36e83f174296e3b8b2d2d97f0842465b"
+            }
+          },
+          "input_bytes": 728,
+          "input_sha256": "57cf715a813f24e6b9efa1e39f6610f0524c0973215f94684b4a9ad2d77e5611"
+        },
+        {
+          "name": "core1-both-dry-wet",
+          "streams": {
+            "core1-both-dry-wet-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "core1-both-dry-wet-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "core1-both-dry-wet-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "core1-both-dry-wet-final.pcm": {
+              "bytes": 16384,
+              "sha256": "dbb101d60c91ec674699983eea135fcf41811345e52ebf95c799ef6377a6f9ee"
+            },
+            "core1-both-dry-wet-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "core1-both-dry-wet-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "1c02b01b061f47263d18c052c01b27f81ad10327ba2aab5fb9f8ffc6b6531d28"
+            }
+          },
+          "input_bytes": 872,
+          "input_sha256": "90cba7ba764e9de2506484f1b61c4f257e5e9bf53f7c7d185f9143b87e8c2ada"
+        },
+        {
+          "name": "core1-local-dry-wet",
+          "streams": {
+            "core1-local-dry-wet-core0.pcm": {
+              "bytes": 16384,
+              "sha256": "184c258c2b12ed41af8ec4921d15d64d6555bb6d7996259f996b6452b6b1027f"
+            },
+            "core1-local-dry-wet-dry.pcm": {
+              "bytes": 16384,
+              "sha256": "395764f342b5bd207aaa02765ca084b3ae759d2247d6d4f8a9b7aec581ffc682"
+            },
+            "core1-local-dry-wet-wet.pcm": {
+              "bytes": 16384,
+              "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+            },
+            "core1-local-dry-wet-final.pcm": {
+              "bytes": 16384,
+              "sha256": "7442a4ae7eb4eb16a9f0d38fbeba44c759e2f48ebff1508e06af9b4c26a65525"
+            },
+            "core1-local-dry-wet-env.u32": {
+              "bytes": 512,
+              "sha256": "08b217d4417350e47e1d827e34fcd557ae2c8b8ac416f489ba624299b8274a9f"
+            },
+            "core1-local-dry-wet-ram.raw": {
+              "bytes": 2097152,
+              "sha256": "e87b0cc21f5033c71e39a08e3c299c1028651ac00fae800a8220019978c15788"
+            }
+          },
+          "input_bytes": 872,
+          "input_sha256": "0a9b75dd8cd6df07376d921c4a3c4ddf6cf2b22ee293e08a6285ffb33d3a2d5f"
+        }
+      ]
     }
+  },
+  "core1_input_headers_sha256": {
+    "Core1Inputs.hpp": "c332670f32ea2da91266fc4ba9481ec4bc80901311d5f9adfadc2a6162b17ff4",
+    "Inputs.hpp": "2a76277d192a84f50e33b5be1eb90d3e2fc103af074e0ec297da9d611a20fbf4"
   }
 }

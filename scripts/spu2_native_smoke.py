@@ -27,6 +27,26 @@ def observe(path, expected):
             "equal": size == expected["bytes"] and digest == expected["sha256"]}
 
 
+def check_routing(binary, work, env, suite, spec):
+    directory = work / suite
+    directory.mkdir()
+    output = bounded([str(binary), str(directory), suite], work, env, suite, 30)
+    observed = re.findall(r"^CASE (\S+) samples=(\d+) actual_IOP_scheduler=yes guest_CPU=off$", output, re.M)
+    expected = [(case["name"], str(spec["frames"])) for case in spec["cases"]]
+    if (sorted(observed) != sorted(expected) or
+            "EXPLICIT_STOP: own live-runtime SPU2 routing observation complete" not in output):
+        raise RuntimeError("SPU2 observer did not finish every own input: " + suite)
+    rows = []
+    for case in spec["cases"]:
+        streams = {name: observe(directory / name, expected) for name, expected in case["streams"].items()}
+        if "input_sha256" in case:
+            name = case["name"] + "-inputs.u32"
+            streams[name] = observe(directory / name,
+                {"bytes": case["input_bytes"], "sha256": case["input_sha256"]})
+        rows.append({"name": case["name"], "streams": streams})
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", type=Path, required=True,
@@ -64,8 +84,10 @@ def main():
     verify_inputs()
     reference_path = ROOT / "tests/fixtures/spu2-dsp-reference.json"
     reference = json.loads(reference_path.read_text())
+    headers = {name: sha(ROOT / "native/spu2/tests" / name) for name in ("Core1Inputs.hpp", "Inputs.hpp")}
     if (reference["pcsx2_commit"] != source_pin["pcsx2_commit"] or
-            sha(ROOT / "tests/spu2_routing_inputs.hpp") != reference["base_input_header_sha256"]):
+            sha(ROOT / "tests/spu2_routing_inputs.hpp") != reference["base_input_header_sha256"] or
+            headers != reference["core1_input_headers_sha256"]):
         raise RuntimeError("SPU2 reference/input identity changed; independent recapture required")
     irq_reference_path = ROOT / "tests/fixtures/iop-dma-irq-reference.json"
     irq_reference = json.loads(irq_reference_path.read_text())
@@ -81,7 +103,7 @@ def main():
                str(irq_reference_path): sha(irq_reference_path)}
     work = ROOT / ".work/spu2-native" / str(time.time_ns())
     for directory in (work, work / "home", work / "tmp", work / "cache",
-                      work / "base", work / "extended", work / "state", work / "dma-fresh",
+                      work / "state", work / "dma-fresh",
                       work / "reverb-fresh", work / "irq", work / "eof"):
         directory.mkdir(parents=True)
     env = {"PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
@@ -110,23 +132,8 @@ def main():
         bounded(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", str(binary)],
                 work, env, name + "-sign", 15)
         bounded(["/usr/bin/codesign", "--verify", "--strict", str(binary)], work, env, name + "-verify", 15)
-    results, accepted = {}, True
-    for suite, spec in reference["suites"].items():
-        output = bounded([str(routing), str(work / suite), suite], work, env, suite, 30)
-        if (output.count("CASE ") != len(spec["cases"]) or
-                "EXPLICIT_STOP: own live-runtime SPU2 routing observation complete" not in output):
-            raise RuntimeError("SPU2 observer did not finish every own input")
-        rows = []
-        for case in spec["cases"]:
-            streams = {name: observe(work / suite / name, expected)
-                       for name, expected in case["streams"].items()}
-            if "input_sha256" in case:
-                name = case["name"] + "-inputs.u32"
-                streams[name] = observe(work / suite / name,
-                    {"bytes": case["input_bytes"], "sha256": case["input_sha256"]})
-            accepted &= all(item["equal"] for item in streams.values())
-            rows.append({"name": case["name"], "streams": streams})
-        results[suite] = rows
+    results = {suite: check_routing(routing, work, env, suite, spec) for suite, spec in reference["suites"].items()}
+    accepted = all(item["equal"] for rows in results.values() for case in rows for item in case["streams"].values())
     text = bounded([str(state), str(work / "state")], work, env, "state", 30)
     stop = re.findall(r"EXPLICIT_STOP: own live-runtime DMA/state checks complete checks=(\d+)", text)
     if len(stop) != 1 or int(stop[0]) != 115:
@@ -195,7 +202,7 @@ def main():
               "game_runner_adoption": False, "scope": reference["scope"]}
     (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({"result": str((work / "result.json").relative_to(ROOT)),
-                      "strict_equal": accepted, "own_routing_cases": 20,
+                      "strict_equal": accepted, "own_routing_cases": sum(len(rows) for rows in results.values()),
                       "DMA_state_checks": int(stop[0]), "fresh_processes": 2,
                       "IOP_IRQ_cases": irq_reference["cases"],
                       "IOP_IRQ_completion_cases": irq_reference["completion_cases"],

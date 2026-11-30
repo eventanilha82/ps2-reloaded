@@ -19,6 +19,21 @@ inline constexpr std::array<MixInput,12> kCases{{
  {"reverb-right-only",0x300,1,1,0x3fff,0x3fff,false},
  {"reverb-fractional-pitch",0x300,1,1,0x3fff,0x3fff,false},
 }};
+template<class Write> void configure_short_delay_reverb(unsigned core, Write write) {
+ const unsigned register_offset = core * 0x400;
+ const unsigned coefficient_offset = core * 0x28;
+ const auto put32 = [&](unsigned off, unsigned value) {
+  write(register_offset + off, value >> 16);
+  write(register_offset + off + 2, value & 0xffff);
+ };
+ put32(0x2e0, 0x20000);
+ write(register_offset + 0x33c, 2);
+ // Own short-delay preset supplied to the original DSP through MMIO.
+ const std::array<unsigned,22> offsets{8,12,16,20,0,4,32,36,0,4,24,28,48,52,64,68,8,12,80,84,112,116};
+ for (unsigned i = 0; i < offsets.size(); ++i) put32(0x2e4 + 4 * i, offsets[i]);
+ const std::array<unsigned,10> coefficients{0x6000,0x4000,0,0,0,0x2000,0x4000,0x2000,0x7fff,0x7fff};
+ for (unsigned i = 0; i < coefficients.size(); ++i) write(coefficient_offset + 0x774 + 2 * i, coefficients[i]);
+}
 template<class Write> void configure(const MixInput& input,Write write) {
  ::configure(input,write);
  const std::string_view name(input.name);
@@ -39,13 +54,7 @@ template<class Write> void configure(const MixInput& input,Write write) {
  write(0x19a,name=="reverb-off"?0x8000:0x8080);
  write(0x764,name=="reverb-zero-volume"||name=="reverb-right-only"?0:0x7fff);
  write(0x766,name=="reverb-zero-volume"?0:0x7fff);
- const auto put32=[&](unsigned off,unsigned value){write(off,value>>16);write(off+2,value&0xffff);};
- put32(0x2e0,0x20000);write(0x33c,2);
- // Own short-delay preset; all values are inputs to the unchanged original DSP.
- const std::array<unsigned,22> offsets{8,12,16,20,0,4,32,36,0,4,24,28,48,52,64,68,8,12,80,84,112,116};
- for(unsigned i=0;i<offsets.size();++i)put32(0x2e4+4*i,offsets[i]);
- write(0x774,0x6000);write(0x776,0x4000);write(0x778,0);write(0x77a,0);write(0x77c,0);
- write(0x77e,0x2000);write(0x780,0x4000);write(0x782,0x2000);write(0x784,0x7fff);write(0x786,0x7fff);
+ configure_short_delay_reverb(0, write);
  if(name=="reverb-fractional-pitch")write(0x004,0x0900);
 }
 

@@ -25,10 +25,11 @@ input identity, not complete compatibility.
 | Timing | At The Hydra Attacks, two independent replays count 480 vblanks and 480 last-job entries. EE intervals differ by two cycles. Full timing acceptance remains open. [Altar](../evidence/gow1-hydra-altar-timing.json) | Independent comparison pending |
 | Complete campaign | Pending | Pending |
 
-Clean listening in the segments above does not accept DSP fidelity. The
-SPU2 diagnostic retains routing/envelope differences; reverb is not implemented.
-These are general gaps without a proven link to previously heard crackles.
-[Diagnostic and limits](../evidence/spu2-routing.json).
+The default mixer retains the routing and envelope differences measured in
+the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
+synthetic inter-core and reverb cases. Listening and DSP fidelity still need
+per-game validation. [Diagnostic](../evidence/spu2-routing.json) ·
+[Routing and reverb](../evidence/spu2-core1-routing.json).
 
 **M4 completes initial functional GoW I integration.** The matrix retains
 full per-game acceptance. Synthetic fixtures and frame-limit stops do not

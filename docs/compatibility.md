@@ -25,10 +25,11 @@ identificam a entrada; não certificam compatibilidade completa.
 | Timing | Em The Hydra Attacks, dois replays independentes contam 480 vblanks e 480 entradas do último job. O intervalo EE difere em dois ciclos. A homologação geral segue aberta. [Altar](evidence/gow1-hydra-altar-timing.json) | Comparação independente pendente |
 | Campanha completa | Pendente | Pendente |
 
-A escuta limpa nos trechos acima não homologa fidelidade DSP. O diagnóstico
-SPU2 mantém diferenças de roteamento/envelope; reverb não está implementado.
-São lacunas gerais, sem atribuição comprovada aos estalos anteriores.
-[Diagnóstico e limites](evidence/spu2-routing.json).
+O mixer padrão mantém as diferenças de roteamento e envelope medidas no
+diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
+sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP
+de cada jogo ainda precisam de validação. [Diagnóstico](evidence/spu2-routing.json) ·
+[Roteamento e reverb](evidence/spu2-core1-routing.json).
 
 **M4 conclui integração funcional inicial de GoW I.** O checklist acima
 continua sendo o critério de homologação por jogo. Fixtures sintéticas e

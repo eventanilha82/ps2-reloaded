@@ -76,18 +76,21 @@ o bloco em consumo. O controle original independente reproduz a divergência;
 conservar os dados reais remove o transiente sem mudar o DSP. O formato 2
 do componente não é o formato de estado dos jogos.
 
-O build Rust/CMake oferece targets explícitos de validação, fora do build padrão.
-Com um build GS/Metal recente, o gate reproduzível é:
+O build Rust/CMake oferece targets explícitos de validação. Use o diretório
+`build/` da saída de `build_gs_runner` no Mac. [Build de desenvolvimento](development.md#build-experimental-do-runner-gs).
 
 ~~~sh
 python3 scripts/spu2_native_smoke.py --build-dir <diretorio-cmake-gs-native>
 ~~~
 
-Vinte entradas próprias preservam 120 arquivos da referência original,
-incluindo RAM inteira, buses, ENVX e PCM pré-transporte. Os 115 checks de
-DMA/IRQ/estado usam o scheduler e o hardware IOP reais; duas retomadas em
-processos novos preservam o estado IOP inteiro e o PCM. As expectativas são
-capturas independentes congeladas, sem normalização ou tolerância.
+Vinte e quatro entradas próprias conferem 144 arquivos da referência e 16
+transcrições MMIO por byte, incluindo RAM inteira, barramentos, ENVX e PCM
+pré-transporte. Os quatro casos adicionais exercitam o reverb do núcleo 1
+com entrada do núcleo 0 e voz local em rotas seca e molhada. O controle com
+apenas a entrada externa molhada fica silencioso ao desligar o efeito.
+Os 115 checks de DMA/IRQ/estado usam o scheduler e o hardware IOP reais.
+Duas retomadas em processos novos preservam o estado IOP inteiro, com PCM
+idêntico na retomada de reverb. [Evidência](evidence/spu2-core1-routing.json).
 
 O fluxo padrão continua com o SPU2 anterior e o diagnóstico acima continua
 reprovado. A candidata recusa DMA que cruza o fim do backing contíguo IOP;

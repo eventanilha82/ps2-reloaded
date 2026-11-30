@@ -74,18 +74,20 @@ loses the block being consumed. An independent original-source control reproduce
 the divergence; retaining actual data removes the transient without changing
 DSP. Component format 2 is separate from game snapshot formats.
 
-Rust/CMake exposes explicit check targets excluded from the default build.
-With a recent GS/Metal build, run the reproducible gate:
+Rust/CMake exposes explicit check targets. On Mac, use the `build/`
+directory produced by `build_gs_runner`. [Development build](development.md#experimental-gs-runner-build).
 
 ~~~sh
 python3 scripts/spu2_native_smoke.py --build-dir <native-gs-cmake-directory>
 ~~~
 
-Twenty own inputs preserve 120 original-reference files, including entire RAM,
-buses, ENVX and pre-transport PCM. The 115 DMA/IRQ/state checks use the actual
-IOP scheduler and hardware; two fresh-process resumptions preserve complete
-IOP state and PCM. Expectations are independently captured frozen observations,
-without normalization or tolerance.
+Twenty-four own inputs match 144 reference files and 16 MMIO transcripts
+byte for byte, including whole RAM, buses, ENVX and pre-transport PCM. The
+four added cases exercise core 1 reverb with input from core 0 and a local
+voice on dry and wet routes. The external-wet-only control goes silent when
+the effect is disabled. The 115 DMA/IRQ/state checks use the actual IOP
+scheduler and hardware. Two fresh-process resumptions retain complete IOP
+state, with identical PCM in the reverb resumption. [Evidence](../evidence/spu2-core1-routing.json).
 
 The default path retains the previous SPU2, which still fails the diagnostic above.
 The candidate refuses DMA crossing the contiguous IOP backing end; mirrored

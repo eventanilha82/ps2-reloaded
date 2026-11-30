@@ -427,8 +427,10 @@ and full campaigns explicit.
   residue modulo 32, WAV and the existing transport against original PCM.
   No new cycles; not listening/AV sync acceptance. [C53](../evidence/spu2-producer-eof.json).
 - [ ] Fix and validate SPU2 dry/wet routing, inter-core mixing and reverb,
-  reusing original DSP. Interpolation/envelopes, listening and AV sync retain
-  separate acceptance; preserve game clocks and behaviour.
+  reusing original DSP. The ARM64 check covers four core 1 cases varying
+  external input, local voice and reverb. Broader game coverage,
+  interpolation and envelopes, listening, AV sync and clocks still need
+  validation. [Component proof](../evidence/spu2-core1-routing.json).
 - [ ] For the current renderer, resolve the POINT/STQ control at 3× and
   validate bin-list capacity/allocation; extreme loads need splitting or
   explicit refusal while retaining order.

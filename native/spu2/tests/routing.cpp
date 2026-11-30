@@ -3,7 +3,7 @@
 #include "iop/hw.hpp"
 #include "iop/iop.hpp"
 #include "iop/kernel.hpp"
-#include "Inputs.hpp"
+#include "Core1Inputs.hpp"
 #include <span>
 #include <string_view>
 #include <cstdio>
@@ -18,24 +18,33 @@ template<class T> void store(const std::filesystem::path& path, const T& values)
 }
 int main(int argc, char** argv) {
     if (argc != 3) return 2;
-    const bool extended = std::string_view(argv[2]) == "extended";
-    if (!extended && std::string_view(argv[2]) != "base") return 2;
-    const auto cases = extended
-        ? std::span<const MixInput>(ps2_reloaded::spu2::fixture::kCases)
-        : std::span<const MixInput>(::inputs);
-    const unsigned frames = extended ? ps2_reloaded::spu2::fixture::kFrames : ::samples;
+    namespace fixture = ps2_reloaded::spu2::fixture;
+    const std::string_view suite(argv[2]);
+    auto cases = std::span<const MixInput>(::inputs);
+    unsigned frames = ::samples;
+    if (suite == "extended") {
+        cases = fixture::kCases;
+        frames = fixture::kFrames;
+    } else if (suite == "core1") {
+        cases = fixture::kCore1Cases;
+        frames = fixture::kFrames;
+    } else if (suite != "base") {
+        return 2;
+    }
     const std::filesystem::path directory(argv[1]);
     for (const auto& input : cases) {
         ps2::iop::reset();
         auto* memory = ps2::iop::spu2::ram();
         memory[0x3000] = 0x0700;
         for (unsigned i = 1; i < 8; ++i) memory[0x3000 + i] = 0x1111;
+        if (suite == "core1") fixture::seed_core1_voice(memory);
         std::vector<std::uint32_t> writes;
         const auto put = [&](std::uint32_t off, std::uint16_t value) {
             writes.push_back(off); writes.push_back(value);
             ps2::iop::hw::write(0x1f900000u + off, value, 2);
         };
-        if (extended) ps2_reloaded::spu2::fixture::configure(input, put);
+        if (suite == "extended") fixture::configure(input, put);
+        else if (suite == "core1") fixture::configure_core1(input, put);
         else ::configure(input, put);
         std::vector<std::int16_t> core0, dry, wet, final;
         std::vector<std::uint32_t> envelope;

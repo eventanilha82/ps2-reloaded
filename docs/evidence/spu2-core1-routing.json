@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "contribution": "C162",
+  "base_commit": "091f69bac6cbe0ae5debdbb64ce9e1bc4ac024b5",
+  "scope": "ARM64 original-DSP bridge and existing IOP scheduler with owned inputs; real component checks, no commercial/game AOT, guest CPU, window or physical audio.",
+  "sources": [
+    {
+      "file": "native/spu2/tests/Inputs.hpp",
+      "sha256": "2a76277d192a84f50e33b5be1eb90d3e2fc103af074e0ec297da9d611a20fbf4"
+    },
+    {
+      "file": "native/spu2/tests/Core1Inputs.hpp",
+      "sha256": "c332670f32ea2da91266fc4ba9481ec4bc80901311d5f9adfadc2a6162b17ff4"
+    },
+    {
+      "file": "native/spu2/tests/routing.cpp",
+      "sha256": "d05e69994572ac6a1c294c03ebce789dc6e61ce4c65d6983ce4234234dc701ef"
+    },
+    {
+      "file": "scripts/spu2_native_smoke.py",
+      "sha256": "6848b83490f7d75a1e4b4a92efe5132a530e88c24a96022a3693ce7342a9dc76"
+    },
+    {
+      "file": "tests/fixtures/spu2-dsp-reference.json",
+      "sha256": "e1f4ba63bd9c4c871739d892070cd86d09f12d1ec8369b4ddd2a64145f5418c9"
+    }
+  ],
+  "reference": {
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "oracle_software": "Stock PCSX2 core x86_64 and the same pinned mixer with a pre-transport PCM tap.",
+    "original_core_and_tap_SHA256": {
+      "libPCSX2.a": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "MixerTap.o": "a8330af37ed564ba0f8034a2c7c117d08021628716d12ff60ec6b713e9b29819"
+    },
+    "full_PCM_capture_is_a_tap": true,
+    "common_original_vs_tapped_outputs_and_transcripts_equal": 24,
+    "frames_per_core1_case": 4096,
+    "capture_receipt": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C162-reference/capture.json",
+      "sha256": "832cee57f00e0dcf92af1cc945028ba1071524b9f0a896e7a2bdbea1fbf69574"
+    },
+    "capture_recipe": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C162-reference/capture.py",
+      "sha256": "ef2296df59e98428a9ae34a626b98c45c9b4bc8919cb7b1b04ede463a243c874"
+    }
+  },
+  "native_arm64": {
+    "recompiled_current_production_SPU2_sources": true,
+    "recompiled_four_check_targets": true,
+    "C131_runtime_and_GS_link_inputs_reused_read_only": true,
+    "C131_runtime_identity": {
+      "origin.json": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C131-production-02/state/native-gs/artifacts/745deaeeea6948cab1b1a4b51890e540a7a5dab8dd2f7c6660eb950deacfbbfc/origin.json",
+        "sha256": "745deaeeea6948cab1b1a4b51890e540a7a5dab8dd2f7c6660eb950deacfbbfc"
+      },
+      "libps2runtime.a": {
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C131-production-02/state/builds/native-gow2-266b08b7823c569b-1795754696513914000/build/native-gow2/web_runtime/libps2runtime.a",
+        "sha256": "594f2bc1cf750d189d5c78348df468cdda641855279339e82a88eab277eea6ea"
+      }
+    },
+    "staged_runtime_files_sha256_verified": 89,
+    "original_DSP_source_files_sha256_verified": 21,
+    "build_receipt": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C162-native/build.json",
+      "sha256": "0fccb80ad7daa5f8de28b529de7848c25747cfa034c960b0cdfc9e0eed2004e0"
+    },
+    "build_recipe": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C162-native/build-current.py",
+      "sha256": "0eec335721edef426dac8bed1793a99dff886f1321a3a63a8292120298a55f34"
+    },
+    "test_receipt": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C162-native/result.json",
+      "sha256": "acda09b464f8540b77f5f9da659225e6565e4bada7c9f174ef0df67d5884ce93"
+    },
+    "test_recipe": {
+      "file": ".work/m6-spu2-core1/2026-11-29/C162-native/check-current.py",
+      "sha256": "29773b4219a7b676f82cfadb2b00a07a7008352b88ca2ae61dbc738aebe8bd12"
+    },
+    "runtime_process_groups_closed": 8
+  },
+  "core1_cases": [
+    {
+      "name": "core1-ext-wet",
+      "output_files_equal": 6,
+      "MMIO_transcript_equal": true,
+      "reference_PCM_matches_entire_stream": true,
+      "absolute_PCM_peak": 1275,
+      "nonzero_PCM_values": 8075
+    },
+    {
+      "name": "core1-ext-wet-fx-off",
+      "output_files_equal": 6,
+      "MMIO_transcript_equal": true,
+      "reference_PCM_matches_entire_stream": true,
+      "absolute_PCM_peak": 0,
+      "nonzero_PCM_values": 0
+    },
+    {
+      "name": "core1-both-dry-wet",
+      "output_files_equal": 6,
+      "MMIO_transcript_equal": true,
+      "reference_PCM_matches_entire_stream": true,
+      "absolute_PCM_peak": 9681,
+      "nonzero_PCM_values": 8192
+    },
+    {
+      "name": "core1-local-dry-wet",
+      "output_files_equal": 6,
+      "MMIO_transcript_equal": true,
+      "reference_PCM_matches_entire_stream": true,
+      "absolute_PCM_peak": 6117,
+      "nonzero_PCM_values": 8192
+    }
+  ],
+  "regression": {
+    "routing_cases": {
+      "base": {
+        "cases": 8,
+        "comparisons": 48,
+        "mismatches": []
+      },
+      "extended": {
+        "cases": 12,
+        "comparisons": 84,
+        "mismatches": []
+      },
+      "core1": {
+        "cases": 4,
+        "comparisons": 28,
+        "mismatches": []
+      }
+    },
+    "total_byte_exact_reference_files": 144,
+    "total_byte_exact_MMIO_transcripts": 16,
+    "DMA_state_checks": 115,
+    "fresh_processes": {
+      "dma-fresh": {
+        "state_SHA256": "1ade400ca25e344644203c3e6a55749f0d76fb2ce0cd5c4d64c6588ce8789907",
+        "match": true
+      },
+      "reverb-fresh": {
+        "state_SHA256": "bae60007a07bfbd6ff7418bd38ed40ab80d2aa0e238ee6857a4d3fac9b539042",
+        "match": true,
+        "PCM_SHA256": "1578d3141379803cef950183d57781ad222fbf6a553beccde809d80ee9cd8cd5"
+      }
+    },
+    "IRQ_register_cases": 792,
+    "IRQ_completion_cases": 5148,
+    "EOF_cases": 64
+  },
+  "coverage_pending": [
+    "Full DSP domain, including interpolation/envelope and inputs beyond this matrix",
+    "Per-game PCM and timing against reference, physical audio and AV sync",
+    "Full clean build and acceptance of the default mixer"
+  ],
+  "whole_milestone_qualified": false
+}

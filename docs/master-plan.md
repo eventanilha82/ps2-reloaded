@@ -431,8 +431,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   todos os resíduos de 32, WAV e transporte existente contra PCM original.
   Sem novos ciclos; não constitui escuta/AV sync. [C53](evidence/spu2-producer-eof.json).
 - [ ] Corrigir e validar roteamento seco/molhado, passagem entre núcleos e
-  reverb SPU2, reutilizando DSP original. Interpolação/envelope, escuta e
-  AV sync mantêm aceite próprio; preservar clocks e comportamento dos jogos.
+  reverb SPU2, reutilizando DSP original. O teste ARM64 cobre quatro casos
+  do núcleo 1 com variações de entrada externa, voz local e reverb. Faltam
+  ampliar a cobertura nos jogos, avaliar interpolação/envelope e conferir
+  escuta, AV sync e clocks. [Prova do componente](evidence/spu2-core1-routing.json).
 - [ ] No renderer vigente, resolver o controle POINT/STQ em 3× e validar
   capacidade/alocação das listas de bins; cargas extremas precisam de divisão
   ou recusa explícita, mantendo a ordem.
