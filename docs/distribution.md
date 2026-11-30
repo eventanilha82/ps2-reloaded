@@ -132,7 +132,7 @@ timeout observou os processos no host usando a mesma CLI e o mesmo runner
 da extração. Os 4.783 arquivos foram verificados antes e depois do uso.
 O pacote tem assinatura ad hoc. Instalação em outro Mac, janela e áudio
 físicos e distribuição hospedada mantêm aceite separado.
-[Evidência atual](evidence/macos-c170-consumer.json) ·
+[Isolamento no C170](evidence/macos-c170-consumer.json) ·
 [Controles de cache adaptado](evidence/macos-stock-bootstrap-consumer.json).
 
 Depois de extrair em uma pasta gravável:
@@ -251,8 +251,9 @@ python3 scripts/package_smoke.py --retain --work .work/m7-metal-proof \
 
 O produtor extrai o ZIP fora do checkout, prepara as dependências abertas
 com o bootstrap e executa a ISO sintética com a CLI e o archive GS extraídos.
-O teste confere retomadas integrais, as opções reais da CLI e o encerramento
+O teste confere retomadas integrais em 1×, as opções reais da CLI e o encerramento
 dos processos. O recibo local de `--retain` vincula esses resultados ao ZIP.
+[Pacote e consumo no Mac ARM64](evidence/macos-metal-producer.json).
 
 Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:

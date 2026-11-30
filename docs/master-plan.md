@@ -533,7 +533,11 @@ esticar a saída não atende ao critério.
   [Bootstrap anterior](evidence/macos-stock-bootstrap-consumer.json) ·
   [Reparo no C165](evidence/macos-c165-consumer.json) ·
   [C166](evidence/macos-c166-consumer.json) ·
-  [Candidato atual](evidence/macos-c170-consumer.json).
+  [C170](evidence/macos-c170-consumer.json).
+  No C180, o produtor comum gera o ZIP GS/Metal de `eea833a` e o retém após
+  qualificar uma extração nova. A CLI extraída passa os boots em 1×/2×, as
+  retomadas integrais em 1× e o deadline com o grupo encerrado.
+  [Candidato ARM64](evidence/macos-metal-producer.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

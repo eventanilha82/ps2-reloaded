@@ -528,7 +528,11 @@ stretched output does not satisfy the requirement.
   [Earlier bootstrap](../evidence/macos-stock-bootstrap-consumer.json) ·
   [C165 repair](../evidence/macos-c165-consumer.json) ·
   [C166](../evidence/macos-c166-consumer.json) ·
-  [Current candidate](../evidence/macos-c170-consumer.json).
+  [C170](../evidence/macos-c170-consumer.json).
+  In C180, the shared producer builds the GS/Metal ZIP from `eea833a` and
+  retains it after qualifying a fresh extraction. The extracted CLI passes
+  1×/2× boots, 1× whole-state resumes, and deadline cleanup.
+  [ARM64 candidate](../evidence/macos-metal-producer.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

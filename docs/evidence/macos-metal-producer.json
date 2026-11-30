@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "C180-macos-metal-producer",
+  "date": "2026-11-30",
+  "scope": "Clean ARM64 source, retained archive, fresh extraction and headless synthetic ISO on a prepared Apple M4.",
+  "source_commit": "eea833aeca5d5a71fe534855a44b8638d914d652",
+  "source_worktree_dirty": false,
+  "driver": {
+    "file": "scripts/package_smoke.py",
+    "sha256": "9263b10bae1993deb9660df9ff4e181ab4d0bb5d00062b31fa85ff75afeaa2c2"
+  },
+  "reproduction": "python3 scripts/package_smoke.py --retain --source-archive PCSX2_ARCHIVE --work NEW_WORK_DIRECTORY",
+  "producer_report": {
+    "file": ".work/m7-closeout/2026-11-30/C180-metal-clean/result.json",
+    "sha256": "cba065bfead218c856b5f06b3e0d3a335bae9463e4e76b8ef02f4ac69234996a"
+  },
+  "package": {
+    "archive": {
+      "file": "dist/ci/macos-aarch64/eea833aeca5d5a71fe534855a44b8638d914d652-1796035802887563000/ps2-reloaded-macos-arm64-1796035555405298000.zip",
+      "sha256": "3b1077c390478689c5505d1dfff8251fd82c893795488c5c80fbf27a875772a7"
+    },
+    "receipt": {
+      "file": "dist/ci/macos-aarch64/eea833aeca5d5a71fe534855a44b8638d914d652-1796035802887563000/candidate-receipt.json",
+      "sha256": "396a52f92a6f4b5f124d351bff8c572aa6d0c4462b7d60c8e712733a53d7f023"
+    },
+    "bytes": 48336743,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "platform": "macos-aarch64",
+    "files": 4794,
+    "launcher_SHA256": "997db783c09f30f2fea4962d3f9480d4653a3f8f2004bd427663ae90a5f70aff"
+  },
+  "consumer": {
+    "native_report_SHA256": "effea35fd7ddaa7832dfc953bf0ae98c3b97ee4e81df0b3f14377d7725d26ea3",
+    "backend": "metal",
+    "spu2": "pcsx2",
+    "bootstrap_mode": "dependencies-only",
+    "checkout_links_absent": true,
+    "Rust_build_not_used": true,
+    "original_GS_archive_SHA256_and_mtime_preserved": true,
+    "bootstrapped_generators_preserved": 2,
+    "after_build_generators": "adapted-verified",
+    "own_ISO_SHA256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "cached_boots": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "f58bcc3551feb269ad4177da417d5a82bb0b1bc46232b12a604f2fd1821095d8",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "7186a90a954f75b76898aafd8f4264567e5a9fa2ba3d4c2a27e5aa500bb7dd83",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "ordinary_and_terminal_whole_state_resumed": true,
+    "resume_scale": 1,
+    "Metal_unavailable_checked_at_frame_zero": true,
+    "VU_literal_effect": 37,
+    "no_MSCAL_control": 0,
+    "CLI_option_effects": {
+      "passed": true,
+      "host_os": "darwin",
+      "host_arch": "arm64",
+      "CLI_SHA256": "997db783c09f30f2fea4962d3f9480d4653a3f8f2004bd427663ae90a5f70aff",
+      "script_SHA256": "82fe5df2c9592579d28084876ab1753cb3326844a9b20cb84369bd951e039762",
+      "result_SHA256": "3a96b76224c0ef0a0a0218040f230d80182e8bb3e9935fb74212e09d43fa1b37"
+    },
+    "deadline_runner_PID_and_PGID_absent": true,
+    "producer_groups_closed": 18,
+    "native_groups_closed": 66,
+    "owned_card_SHA256_and_mtime_preserved": true
+  },
+  "local_suite": {
+    "command": "scripts/check.sh --native",
+    "exit": 0,
+    "Python_tests": 123,
+    "differential_suites": 18,
+    "CRT_runs": 30,
+    "log": {
+      "file": ".work/m7-closeout/2026-11-30/check-c180-native.log",
+      "sha256": "481ba424502031e4a450da46d68fe19f3e50ed5c8112d2c8bda7276b84779e4b"
+    }
+  },
+  "limits": "Prepared M4, synthetic input and ad hoc trust. Commercial sessions, physical AV and performance, clean install on another host, platform-specific Linux/Windows runs and notarization have separate acceptance."
+}

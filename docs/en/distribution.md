@@ -134,7 +134,7 @@ processes on the host using the same extracted CLI and runner. All 4,783
 files passed verification before and after use. The package is ad hoc signed.
 Installation on another Mac, physical window and audio behavior and hosted
 distribution retain separate acceptance.
-[Current evidence](../evidence/macos-c170-consumer.json) ·
+[C170 isolation](../evidence/macos-c170-consumer.json) ·
 [Adapted cache controls](../evidence/macos-stock-bootstrap-consumer.json).
 
 After extracting into a writable folder:
@@ -253,8 +253,9 @@ python3 scripts/package_smoke.py --retain --work .work/m7-metal-proof \
 
 The producer extracts the ZIP outside the checkout, bootstraps the open-source
 dependencies, and runs a synthetic ISO with the extracted CLI and GS archive.
-The test checks whole-state resumes, actual CLI options, and process shutdown.
+The test checks whole-state resumes at 1×, actual CLI options, and process shutdown.
 The local `--retain` receipt binds these results to the ZIP.
+[ARM64 Mac package and consumption](../evidence/macos-metal-producer.json).
 
 After checking the inventory and running bootstrap, opt-in consumption uses
 the same CLI actions:
