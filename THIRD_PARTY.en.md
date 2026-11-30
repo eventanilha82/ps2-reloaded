@@ -9,7 +9,8 @@ and maintains audited general adaptations. [Credits and responsibilities](docs/e
 | Used component | License | Role and source |
 |---|---|---|
 | PS2 Web Recomp — Samir Nuri | MIT | Recompilers, runtime, host and scripts; [pinned source](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b), [preserved notice](licenses/ps2-web-recomp-MIT.txt) |
-| PS2Float — PCSX2 Dev Team, GitHubProUser67 and contributors | GPL-3.0-or-later | EE DIV.S/SQRT.S/RSQRT.S numerical results in new builds/refreshes; [pinned source](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674), [adapter and terms](native/ee_fpu/README.en.md). Bootstrap verifies two files; original mathematical bodies are reused. |
+| PS2Float — PCSX2 Dev Team, GitHubProUser67 and contributors | GPL-3.0-or-later | EE/ACC arithmetic, DIV.S/SQRT.S/RSQRT.S, and nine VU1 EFU operations. Bootstrap verifies the [pinned source](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674) files. [Adapter and terms](native/ee_fpu/README.en.md) |
+| microVU — PCSX2 Dev Team | GPL-3.0-or-later | Four coefficients for the `ESIN` polynomial in the default runtime. [Pinned source](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/x86/microVU_Misc.h) · [Terms](native/ee_fpu/COPYING.GPLv3) |
 | Play! — Jean-Philip Desjardins | BSD-2-Clause | MPEG/IPU VLC tables inherited through PS2 Web; [preserved notice](licenses/ps2-web-recomp-Play-BSD-2-Clause.txt) |
 | REA Launcher SDK — AkitaOnRails and contributors | MIT OR Apache-2.0 | Portable Rust core; [pinned source and licenses](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) |
 | SDL2 2.32.10 — Sam Lantinga and contributors | zlib | Window, input and audio; [license at used revision](https://github.com/libsdl-org/SDL/blob/5d249570393f7a37e037abf22cd6012a4cc56a71/LICENSE.txt) |

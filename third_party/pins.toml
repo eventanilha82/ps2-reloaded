@@ -241,6 +241,17 @@ expected = "tests/vu/lower/efu.expected"
 expected_sha256 = "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6"
 license = "ISC"
 
+# Four VU1 ESIN coefficients and their operation order from the existing PCSX2 pin.
+[[reference]]
+name = "pcsx2-vu-esin-coefficients"
+url = "https://github.com/PCSX2/pcsx2"
+commit = "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
+source = "pcsx2/x86/microVU_Misc.h"
+source_sha256 = "baf2ae5102f1763cc365b4ed82d77d42f20d961bceb1006aed4e3a82e428bd8d"
+instruction_source = "pcsx2/x86/microVU_Lower.inl"
+instruction_source_sha256 = "4140338369d1e14480e14b87382c050fa84f8e0cb5c1c1f20a082b10499bf7ce"
+license = "GPL-3.0+"
+
 # Existing macOS ARM64 runtime libraries. Copy verified files only; never install.
 [gs_macos_runtime]
 format = 1

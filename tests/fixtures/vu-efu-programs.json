@@ -72,6 +72,11 @@
       "81e00f7e 000002ff",
       "800007bf 000002ff",
       "81e2067c 000002ff"
+    ],
+    "ESIN": [
+      "80400ffc 000002ff",
+      "800007bf 000002ff",
+      "81e2067c 000002ff"
     ]
   },
   "common_register_dump_exit_pairs": [

@@ -1,7 +1,7 @@
 # EE divide-unit results/status (C23/C24/C25/C45/C47), logical MIN/MAX (C67).
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 # Published observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
-# VU Q arithmetic retains its defaults. C191/C192 share PS2Float results with the VU EFU.
+# VU Q arithmetic retains its defaults. C191–C193 share PS2Float results with the VU EFU.
 
 [[files]]
 path = "fpu.hpp"
@@ -188,7 +188,7 @@ after = '''enum Kind { X11, Wayland, Canvas, Metal, Win32 }'''
 [[files]]
 path = "vu_ops.hpp"
 before_sha256 = "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
-after_sha256 = "90e11e897e1e9602899b4105a1144e8b40c22fb5e6f2bd9eb380dd4cea368ceb"
+after_sha256 = "64fe7086d3761a42b808d59d1e1076c58cbf140f364692b97ca92876080dc835"
 
 [[files.edits]]
 before = '''#include "cpu.hpp"'''
@@ -250,6 +250,46 @@ after = '''    case 0x76: {
         const auto &v = r.vf[fs].w;
         // Keep intermediate PS2 rounding between consecutive lanes.
         r.p = add(add(add(v[0], v[1]), v[2]), v[3]);
+        break;
+    }
+'''
+
+[[files.edits]]
+before = '''inline void efu(Vu0Regs &r, unsigned index, unsigned fs, unsigned fsf) {
+'''
+after = '''inline void efu(Vu0Regs &r, unsigned index, unsigned fs, unsigned fsf) {
+    const auto multiply = [](std::uint32_t a, std::uint32_t b) {
+        return static_cast<std::uint32_t>(ps2_reloaded_ee_mul(a, b));
+    };
+'''
+
+[[files.edits]]
+before = '''        const auto square = [](std::uint32_t v) {
+            return static_cast<std::uint32_t>(ps2_reloaded_ee_mul(v, v));
+        };
+        const auto &v = r.vf[fs].w;
+        const auto sum = add(add(square(v[0]), square(v[1])), square(v[2]));
+'''
+after = '''        const auto &v = r.vf[fs].w;
+        const auto sum = add(add(multiply(v[0], v[0]), multiply(v[1], v[1])),
+                             multiply(v[2], v[2]));
+'''
+
+[[files.edits]]
+before = '''    case 0x7C: r.p = f2u(std::sin(u2f(r.vf[fs].w[fsf]))); break;
+'''
+after = '''    case 0x7C: {
+        // PCSX2 microVU coefficients (GPL-3.0-or-later); see third_party/pins.toml.
+        constexpr std::uint32_t coefficients[] = {0xbe2aaaa4u, 0x3c08873eu, 0xb94fb21fu, 0x362e9c14u};
+        const auto angle = r.vf[fs].w[fsf];
+        const auto squared = multiply(angle, angle);
+        auto power = angle;
+        auto sine = angle;
+        for (const auto coefficient : coefficients) {
+            power = multiply(power, squared);
+            sine = add(sine, multiply(power, coefficient));
+        }
+        r.p = sine;
         break;
     }
 '''

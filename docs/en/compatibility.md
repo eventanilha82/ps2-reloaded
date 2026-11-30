@@ -429,9 +429,10 @@ input controls. The sequences reproduce reads before and after `WAITQ`.
 Exception flags, complete state, and game timing remain open.
 [C190](../evidence/vu-fdiv-delay.json).
 
-Eight VU1 EFU operations pass 128 published reads. The larger diagnostic
-still has 66 differences. P latency and game progression retain their
-own validation. [C192](../evidence/vu-efu-vector.json).
+Nine VU1 EFU operations pass 144 published reads. `ESIN` accounts for all
+ten C193 corrections. Of 208 results, 56 differences remain in the three
+`EATAN` variants and `EEXP`. P latency and game progression have their
+own acceptance criteria. [C193](../evidence/vu-efu-sine.json).
 
 Both Metal 2× slot-4 replays retain cycles, PCM and memory cards in this
 revision. The isolated ERLENG control reproduces the C191 snapshots and

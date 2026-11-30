@@ -22,7 +22,7 @@ cycles do not directly measure PS2 timing.
 | DMA/VIF against published observations | 570 cases/164,224 bytes, formats, ROW/modes and cycles; 84 original contract/state controls | Normal DMA; no chain, IRQ, partial consumption, real threads or timing coverage |
 | VU CLIP | 16 programs/28 published VU0 FCGET reads; separate VU1 AOT/fast/exact projections, 9,280 bytes | Only 12 observable bits; no new physical capture or global timing |
 | VU Q register | 27 DIV/SQRT/RSQRT/WAITQ sequences, 321 published VU0 vectors, VU1 projections and one own control per unit | Latency observed through vectors. Exception flags, numerical corners and global timing remain open |
-| VU1 EFU | 128 published reads for eight operations across 16 operands, with AOT/fast/exact dispatch controls | P result after WAITP. Five transcendental operations and P latency remain open |
+| VU1 EFU | 144 published reads for nine operations across 16 operands, with AOT/fast/exact dispatch controls | P result after WAITP. Four transcendental operations and P latency remain open |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
 | Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
@@ -909,7 +909,7 @@ root, reciprocal, or both in instruction order. `ESUM` accumulates X, Y,
 Z and W sequentially. A paired-sum control matches 12 of the 16 published
 vectors, and sequential addition matches 16.
 
-The same `vu-efu` test now compares 128 results and 36,928 bytes,
+In C192, the `vu-efu` test compares 128 results and 36,928 bytes,
 including the 48 scalar cases. The 208-read matrix passes all 80 cases
 for the five instructions and corrects 37 results. The remaining 66
 differences occur in the three `EATAN` variants, `EEXP` and `ESIN`.
@@ -921,6 +921,21 @@ In GoW I, seven of 26 captures change by one level per affected channel
 and at most 464 pixels per capture. All four GoW II captures match.
 Complete snapshots differ in both games. Reverting only `ERLENG`
 reproduces the C191 snapshots and captures. [Replay comparison](../evidence/vu-efu-vector.json).
+
+## VU1 ESIN
+
+`ESIN` starts from the selected scalar component, Z in the fixture.
+It accumulates that value and four microVU polynomial terms and writes
+the result to P. The multiplications and additions use PS2Float.
+Operation order affects rounding. In an isolated test, multiplying each
+power by its coefficient passes all 16 published vectors. Swapping the
+operands of that multiplication produces 13 matches.
+
+The `vu-efu` test covers 144 results and compares the full 41,536-byte
+mailbox. In the larger diagnostic matrix, all ten corrections are for
+`ESIN`. The other 192 words are unchanged. The remaining 56 differences
+are in `EATAN`, `EATANxy`, `EATANxz`, and `EEXP`. Results are read
+after `WAITP`. P latency still needs validation. [C193](../evidence/vu-efu-sine.json).
 
 ## Replays and arithmetic revisions
 
