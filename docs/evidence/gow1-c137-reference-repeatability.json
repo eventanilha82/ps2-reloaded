@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scope": "Repeatability of the unmodified PCSX2 2.8.2 core in its same GoW I replay, software GS at 1x with a private card and no window.",
+  "inputs": {
+    "pcsx2_reference_binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "seed": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-net-entry/profile/reference-end.p2s",
+      "sha256": "ea9337d78c0b9f0cc2277ef01a2e4e81c1709e4396cfc3c598450bc67cf28932"
+    },
+    "input_movie_sha256": "1f2d13cb3110ac40b787bba215116fef2239237cf6f93ff377e3d01ac5342e0c",
+    "checkout_commit_for_repeats": "77ce2b8cf0d746ef4d3b86da0a80537472beb9b0"
+  },
+  "stop": {
+    "start_frame": 11269,
+    "frames_executed": 480,
+    "frame": 11749,
+    "ee_cycle": 57806165271,
+    "reason": "frame limit reached"
+  },
+  "runs": [
+    {
+      "result": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-net-up/result.json",
+        "sha256": "ef5644afc954d4fea87c86b2e65c63e71f3fcf48b130bf5faf66da46558ae931"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-net-up/profile/reference-end.p2s",
+        "sha256": "0ac8efffa46bd7f84dc4aa18a5dbf430fa38d929529e6edc444abf134733fffe"
+      },
+      "private_card_preserved": true,
+      "reaped": true,
+      "full_iso_sha256_checked": false
+    },
+    {
+      "result": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-requalify-net-up-c/result.json",
+        "sha256": "b0255838e0bc9a09d03e78b8b6bb4e75092e92e0f31885f4c6c8a6db99c50852"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-requalify-net-up-c/profile/reference-end.p2s",
+        "sha256": "2d60c3c911c03c9cc830f8dbce4a0eb875156e9ea41db47f5fafa424f7b448c3"
+      },
+      "private_card_preserved": true,
+      "reaped": true,
+      "full_iso_sha256_checked": true
+    },
+    {
+      "result": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-requalify-net-up-d/result.json",
+        "sha256": "b2ac5a4eb686f9d3b74346074204bc36169619c90ab65c58ce4572893be3936b"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow1-continuation/2026-11-27/C137-ref-requalify-net-up-d/profile/reference-end.p2s",
+        "sha256": "913e1593242644fc8bb49b2cb7a1680d0c58ee7d859cc5deb09f063380cef46d"
+      },
+      "private_card_preserved": true,
+      "reaped": true,
+      "full_iso_sha256_checked": true
+    }
+  ],
+  "comparison": [
+    {
+      "left": "C137-ref-net-up",
+      "right": "C137-ref-requalify-net-up-c",
+      "same_input_record": true,
+      "identical_captures": 20,
+      "identical_members": 13,
+      "ee_ram_equal": true,
+      "iop_ram_equal": true,
+      "different_member_byte_counts": {
+        "GS.bin": 439,
+        "PCSX2 Internal Structures.dat": 7,
+        "SPU2.bin": 36
+      }
+    },
+    {
+      "left": "C137-ref-net-up",
+      "right": "C137-ref-requalify-net-up-d",
+      "same_input_record": true,
+      "identical_captures": 20,
+      "identical_members": 13,
+      "ee_ram_equal": true,
+      "iop_ram_equal": true,
+      "different_member_byte_counts": {
+        "GS.bin": 144,
+        "PCSX2 Internal Structures.dat": 11,
+        "SPU2.bin": 28
+      }
+    },
+    {
+      "left": "C137-ref-requalify-net-up-c",
+      "right": "C137-ref-requalify-net-up-d",
+      "same_input_record": true,
+      "identical_captures": 20,
+      "identical_members": 13,
+      "ee_ram_equal": true,
+      "iop_ram_equal": true,
+      "different_member_byte_counts": {
+        "GS.bin": 295,
+        "PCSX2 Internal Structures.dat": 11,
+        "SPU2.bin": 42
+      }
+    }
+  ],
+  "raw_comparison": {
+    "file": ".work/m7-closeout/requalify-20261130.mcW8nS/gow1-c137-repeatability.json",
+    "sha256": "202d2702319cc34ca7d66b1fda311e7fcef6a803f227f5101442e348b81cc843"
+  },
+  "limits": "Byte comparisons include each original snapshot member without normalization. Reference-to-reference variability is observed in three members. Guest RAM and captures match. Identifying the changed fields and comparing equivalent native and reference state are still open.",
+  "image_comparison": "The baseline uses the 20 recorded capture digests. The 40 captures from the two fresh processes were rehashed and compared with that baseline and each other."
+}
