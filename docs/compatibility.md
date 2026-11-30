@@ -161,6 +161,10 @@ A primeira captura comum após a retomada já diverge no trecho de entrada
 neutra.
 [Comparação](evidence/gow2-pcsx2-refilled-first-charge.json).
 
+O replay ajustado desde o boot leva o contador de orbs a zero com magia
+restante, no núcleo original. A execução para no quadro 15.040. O estado
+final permite retomar o combate após a carga. [Rota contínua](evidence/gow2-pcsx2-cold-first-charge.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original

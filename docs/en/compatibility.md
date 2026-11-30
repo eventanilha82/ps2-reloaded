@@ -160,6 +160,10 @@ The first common capture after the restore differs during the neutral-input
 interval.
 [Comparison](../evidence/gow2-pcsx2-refilled-first-charge.json).
 
+The adjusted replay from boot reduces the orb count to zero with magic
+left on the original core. The run stops at frame 15,040. Its final state
+resumes the fight after the transfer. [Continuous route](../evidence/gow2-pcsx2-cold-first-charge.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

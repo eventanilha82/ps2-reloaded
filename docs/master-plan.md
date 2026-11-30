@@ -225,6 +225,8 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Nessa rota, as retomadas no PCSX2 drenam os orbs com magia disponível.
   O filme recomposto desde o boot conserva a mão na arena no mesmo
   quadro e ciclo. [Comparação](evidence/gow2-pcsx2-refilled-first-charge.json).
+  Com a aproximação ajustada, um único processo desde o boot chega à
+  primeira carga com zero orbs e magia restante. [Rota contínua](evidence/gow2-pcsx2-cold-first-charge.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

@@ -223,6 +223,8 @@ open while independent work may continue.
   Restores along this route drain the orbs in PCSX2 with magic left.
   The recomposed boot movie still has the hand in the arena at the same
   frame and cycle. [Comparison](../evidence/gow2-pcsx2-refilled-first-charge.json).
+  With the adjusted approach, one process from boot reaches the first
+  charge with zero orbs and magic left. [Continuous route](../evidence/gow2-pcsx2-cold-first-charge.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.
