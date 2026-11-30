@@ -166,6 +166,16 @@ restored runs. The continuous run stops at the same frame and cycle as the
 positive, with the Blade planted and ten of 16 final state members different.
 [Continuous test](../evidence/gow2-pcsx2-cold-third-charge.json).
 
+C186 holds both controllers neutral around frame 17,610. The continuous
+boot and restore stop at frame 17,850 on the same EE cycle. The four
+captures after the splice differ in pixels, and nine of 16 final state
+members differ. Loading the checkpoint during boot without a movie
+reproduces all four restored captures. Across five offsets from −2 to +2
+movie rows, each restored run matches 0/4 captures from the active continuous
+movie. Comparisons with C153 use its retained SHA-256 catalogs. The state
+fields responsible for the difference remain open.
+[Neutral control and replay phase](../evidence/gow2-pcsx2-splice-neutral.json).
+
 In C173, the frame-26,526 restore preserves the flank approach and varies
 only the Circle bit and pressure. The nine initial captures match.
 The positive enters the Colossus and the control stays in the arena

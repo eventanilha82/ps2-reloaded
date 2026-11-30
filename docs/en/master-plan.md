@@ -250,6 +250,10 @@ open while independent work may continue.
   The composed continuous replay repeats the second charge and reaches
   the same frame and cycle as the restored positive, with the Blade still
   planted. [Comparison](../evidence/gow2-pcsx2-cold-third-charge.json).
+  In C186, the pixel and state differences persist with both controllers
+  neutral at the initial splice. A direct checkpoint load reproduces all
+  four captures from the movie restore.
+  [Neutral control](../evidence/gow2-pcsx2-splice-neutral.json).
   After acquisition by restores, the reference reaches the Circle prompt
   and enters the Colossus.
   [Interior entry](../evidence/gow2-pcsx2-colossus-interior.json).

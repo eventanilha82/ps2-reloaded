@@ -253,6 +253,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O filme contínuo composto repete a segunda carga e chega ao mesmo
   quadro e ciclo do positivo por retomadas, com a espada ainda cravada.
   [Comparação](evidence/gow2-pcsx2-cold-third-charge.json).
+  No C186, a comparação diverge em pixels e estado com os controles
+  neutros na primeira emenda. O carregamento direto do checkpoint
+  reproduz as quatro capturas da retomada por filme.
+  [Controle neutro](evidence/gow2-pcsx2-splice-neutral.json).
   A partir da aquisição por retomadas, a referência registra o aviso de
   Círculo e entra no interior do Colosso.
   [Entrada no interior](evidence/gow2-pcsx2-colossus-interior.json).

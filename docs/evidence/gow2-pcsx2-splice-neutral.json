@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "id": "C186",
+  "date": "2026-11-30",
+  "scope": "GoW II SCUS_974.81, Eastern Ramparts slot 3. PCSX2 2.8.2 x86_64, headless software GS at 1x. Neutral control for the initial splice in the third Blade charge movie.",
+  "reference": {
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "private_card_sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98"
+  },
+  "prior_evidence": [
+    {
+      "file": "docs/evidence/gow2-pcsx2-cold-second-charge.json",
+      "sha256": "f7b85e959276e204ff11a31af6a9c2f3343fbc7e2fc5950a0bdaf3ff9c8f0c1d"
+    },
+    {
+      "file": "docs/evidence/gow2-pcsx2-cold-third-charge.json",
+      "sha256": "c7c3cce785b254f88219d866207475d02a05535c27ad0af6d0c7aae9603e40b2"
+    }
+  ],
+  "reproduction": {
+    "verified_receipt": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C186/boundary-verified.json",
+      "sha256": "cde2de2d1504b5cf7ea5599f30d6566b65e2634f9f65f0543b502dc3e5d413a3"
+    },
+    "plan": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C186/boundary-plan.json",
+      "sha256": "5d2426d3f23e78868971a71162d4f995d267e23a730ef5c1f8ea6b58c7342703"
+    },
+    "drivers": [
+      {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/boundary.py",
+        "sha256": "1947eff20ba53ef361826484773661b43e6535a64070fca34f980ad85091f540"
+      },
+      {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/worker.py",
+        "sha256": "e6a8025e463b5753ace469dd3599af74760c288a795aaa55cb9205469d3246a6"
+      },
+      {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/verify-boundary.py",
+        "sha256": "b7ed010d527d0bb2b591e91eebce3201baa52faf2eae9c4241c38b11dc45ad2c"
+      },
+      {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/direct-control.py",
+        "sha256": "1a4a31993f449c31cb7043efd498dda0c2759c4f51eb4bb47a4f586713af004b"
+      },
+      {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/direct-worker.py",
+        "sha256": "b042b090f65ca56828a26219ebee9f470a0ac5f97e89679f445ea4959f3a53f5"
+      }
+    ],
+    "loaded_checkpoint": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-cold-second-direct/profile/reference-end.p2s",
+      "sha256": "8d669634aa31d2eaeef9f070411ebd9638362104085c833312b0208f15e1ca94"
+    },
+    "checkpoint_frame": 17610,
+    "checkpoint_EE_cycle": 86642963991,
+    "neutral_both_pads_in_movies": true
+  },
+  "runs": {
+    "continuous_neutral_movie": {
+      "start": [
+        0,
+        17850
+      ],
+      "stop": [
+        17850,
+        87823792791,
+        "frame limit reached"
+      ],
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-neutral-cold/result.json",
+        "sha256": "dfc743dab0b89925ac7346ac5aa5f21f7bb9f1ee1aaaaa4f352cc1bc2dcfe6c8"
+      },
+      "command": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-neutral-cold/command.json",
+        "sha256": "6fdaf90774055f9ecbbdbd43b609be64d4f93a2f59fa89ef912d2df4ec56df6f"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-neutral-cold/Pad.p2m2",
+        "sha256": "42152375e71e7eafa403b2b8ecefa7fc8deaa9482ef5ca5658f3c9930c32f677"
+      },
+      "state": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-neutral-cold/profile/reference-end.p2s",
+        "sha256": "ae2e48cb8ce36de2dfd4e22c12a98c32153ec9c7d4ce6e0560b1f64a1140a1a9"
+      }
+    },
+    "neutral_movie_restore": {
+      "start": [
+        17610,
+        240
+      ],
+      "stop": [
+        17850,
+        87823792791,
+        "frame limit reached"
+      ],
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-neutral-restore/result.json",
+        "sha256": "5271e63b5daf03a6e1a53711069a6488081a53f7576b5ce456c428d856720fa1"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-neutral-restore/inputs.json",
+        "sha256": "370a511234215f19dacdd960bb650d2aabb828cdc0940e05afad85b647c41b87"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-neutral-restore/Pad.p2m2",
+        "sha256": "e154f250a20a840521ec5443f1f18a66db33c42d704f2a60bf42648f51a3292f"
+      },
+      "state": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-neutral-restore/profile/reference-end.p2s",
+        "sha256": "eae1a2ac1411e12ea28e239c6184c3e5c15a3402250f78b54a6a4bacc6340ebe"
+      }
+    },
+    "direct_restore_without_movie": {
+      "start": [
+        17610,
+        240
+      ],
+      "stop": [
+        17850,
+        87823792791,
+        "frame limit reached"
+      ],
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-direct-restore/result.json",
+        "sha256": "31b4aa12e36f27a2fbf511b15632a49e91a9669e11b8704bb240be6d60a653b1"
+      },
+      "command": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-direct-restore/command.json",
+        "sha256": "b53791193ba96317e302dd516c7eda7eecebd8211dd4cc46669ef6d06d07753f"
+      },
+      "seed_copy": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-direct-restore/Pad.p2m2_SaveState.p2s",
+        "sha256": "8d669634aa31d2eaeef9f070411ebd9638362104085c833312b0208f15e1ca94"
+      },
+      "state": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-direct-restore/profile/reference-end.p2s",
+        "sha256": "f7087629869a7fb39da2c701b44ba23978fe07dd175fc10b4fbcde057cf9a6f1"
+      }
+    }
+  },
+  "capture_comparison": {
+    "historic_common_prefix_count": 290,
+    "historic_prefix_identical": 290,
+    "historic_prefix_basis": "Current raw PNGs compared with the SHA-256 catalog in the historical C153 receipt.",
+    "at_shared_raw_frame_tags": [
+      {
+        "frame_tag": 17640,
+        "cold": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-neutral-cold/frames/God of War II_frame17640.png",
+          "sha256": "ab44055deb033b831a08f31980de9daaf7d3275a6b49826a54f2304a6e1727f6"
+        },
+        "movie_restore": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-neutral-restore/frames/God of War II_frame17640.png",
+          "sha256": "40d7befed9ab92a8ed81b5a3e964971c3b2bb7897f169516902b6cc437b2f4b9"
+        },
+        "direct_restore": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-direct-restore/frames/God of War II_frame17640.png",
+          "sha256": "40d7befed9ab92a8ed81b5a3e964971c3b2bb7897f169516902b6cc437b2f4b9"
+        },
+        "cold_vs_restore_identical": false,
+        "both_restores_identical": true,
+        "cold_vs_movie_restore_RGBA8": {
+          "width": 597,
+          "height": 448,
+          "pixels_different": 27865
+        }
+      },
+      {
+        "frame_tag": 17700,
+        "cold": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-neutral-cold/frames/God of War II_frame17700.png",
+          "sha256": "887eb7e70f0c595baf8a5c1d8cd3770d80202b4bdce574bf81c23f824a752901"
+        },
+        "movie_restore": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-neutral-restore/frames/God of War II_frame17700.png",
+          "sha256": "4b3494ac16e14094ffbedf717355f82d2bf95d7f6c72febf7792b0c45bc59992"
+        },
+        "direct_restore": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-direct-restore/frames/God of War II_frame17700.png",
+          "sha256": "4b3494ac16e14094ffbedf717355f82d2bf95d7f6c72febf7792b0c45bc59992"
+        },
+        "cold_vs_restore_identical": false,
+        "both_restores_identical": true,
+        "cold_vs_movie_restore_RGBA8": {
+          "width": 597,
+          "height": 448,
+          "pixels_different": 34040
+        }
+      },
+      {
+        "frame_tag": 17760,
+        "cold": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-neutral-cold/frames/God of War II_frame17760.png",
+          "sha256": "6bc4be1d7c0125917297dfa6f5aeb76173b8951ec039316731026abe5b3c195e"
+        },
+        "movie_restore": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-neutral-restore/frames/God of War II_frame17760.png",
+          "sha256": "d923b07e6864f75c9478daf677628b11fb4e0d342d649373f5688756466b507a"
+        },
+        "direct_restore": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-direct-restore/frames/God of War II_frame17760.png",
+          "sha256": "d923b07e6864f75c9478daf677628b11fb4e0d342d649373f5688756466b507a"
+        },
+        "cold_vs_restore_identical": false,
+        "both_restores_identical": true,
+        "cold_vs_movie_restore_RGBA8": {
+          "width": 597,
+          "height": 448,
+          "pixels_different": 93541
+        }
+      },
+      {
+        "frame_tag": 17820,
+        "cold": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-neutral-cold/frames/God of War II_frame17820.png",
+          "sha256": "9f596aaec3d745e13087d831e3f1afb9e35f714622f1ba94159ed69381e6df3e"
+        },
+        "movie_restore": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-neutral-restore/frames/God of War II_frame17820.png",
+          "sha256": "7eda5c4900888a6b869ccab31bcc9bbcedbcb4e1781acfcb9a8ee32057479969"
+        },
+        "direct_restore": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/C186-ref-direct-restore/frames/God of War II_frame17820.png",
+          "sha256": "7eda5c4900888a6b869ccab31bcc9bbcedbcb4e1781acfcb9a8ee32057479969"
+        },
+        "cold_vs_restore_identical": false,
+        "both_restores_identical": true,
+        "cold_vs_movie_restore_RGBA8": {
+          "width": 597,
+          "height": 448,
+          "pixels_different": 152842
+        }
+      }
+    ]
+  },
+  "snapshot_comparison": {
+    "cold_vs_movie_restore": {
+      "members": 16,
+      "equal": 7,
+      "different_files": [
+        "GS.bin",
+        "PCSX2 Internal Structures.dat",
+        "SPU2.bin",
+        "Screenshot.png",
+        "eeHwRegs.bin",
+        "eeMemory.bin",
+        "iopHwRegs.bin",
+        "iopMemory.bin",
+        "vu1Memory.bin"
+      ]
+    },
+    "cold_vs_direct_restore": {
+      "members": 16,
+      "equal": 7,
+      "different_files": [
+        "GS.bin",
+        "PCSX2 Internal Structures.dat",
+        "SPU2.bin",
+        "Screenshot.png",
+        "eeHwRegs.bin",
+        "eeMemory.bin",
+        "iopHwRegs.bin",
+        "iopMemory.bin",
+        "vu1Memory.bin"
+      ]
+    },
+    "movie_restore_vs_direct_restore": {
+      "members": 16,
+      "equal": 14,
+      "different_files": [
+        "PCSX2 Internal Structures.dat",
+        "SPU2.bin"
+      ]
+    }
+  },
+  "active_movie_phase": {
+    "historical_restore_basis": "Current raw PNGs compared with the SHA-256 catalog in the historical C153 restore receipt.",
+    "source_movie": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-resume-cold-second/Pad.p2m2",
+      "sha256": "04c3dd228b749ece56efd85f01d1c0d7cedde6c8350f20f12ee04190f734c112"
+    },
+    "cold_historical_receipt": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C172/C172-ref-cold-third-retry/result.json",
+      "sha256": "eed8009c5eea4c5e325dc79a47850f1ffb08d90abbdeab3cca7b19f7278fbd98"
+    },
+    "restored_historical_receipt": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C153-ref-resume-cold-second/result.json",
+      "sha256": "39dadfc73103fa35a5fb18ee9451da4c6541cf8d3bff332327bd9788864673ee"
+    },
+    "shared_raw_tags": [
+      17640,
+      17700,
+      17760,
+      17820
+    ],
+    "probes": [
+      {
+        "phase_shift_rows": -2,
+        "receipt": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-active-m2/result.json",
+          "sha256": "4de752a62376968b8b6afcdf082fc41caa3db1387877b01e21d183f90cee658c"
+        },
+        "identical_to_previous_cold_active": [],
+        "identical_to_previous_restored_active": []
+      },
+      {
+        "phase_shift_rows": -1,
+        "receipt": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-active-m1/result.json",
+          "sha256": "71536e760175e7b7f29643ce8d0a6b406590b5612ad55ac1ed9fa528dee5ba96"
+        },
+        "identical_to_previous_cold_active": [],
+        "identical_to_previous_restored_active": []
+      },
+      {
+        "phase_shift_rows": 0,
+        "receipt": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-active-p0/result.json",
+          "sha256": "e889821d39f16922addde8999f076e662b10137327b965deb6aed14e55676717"
+        },
+        "identical_to_previous_cold_active": [],
+        "identical_to_previous_restored_active": [
+          17640,
+          17700,
+          17760,
+          17820
+        ]
+      },
+      {
+        "phase_shift_rows": 1,
+        "receipt": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-active-p1/result.json",
+          "sha256": "2c34ffe6966ad4768cf82d32a4389475b7965970e3a8dc8c820f1ccbc4f752f2"
+        },
+        "identical_to_previous_cold_active": [],
+        "identical_to_previous_restored_active": []
+      },
+      {
+        "phase_shift_rows": 2,
+        "receipt": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C186/c186-active-p2/result.json",
+          "sha256": "9021bf389b5805938c1659df102e26a823faf384cd85dee81c525d6e34d24c3c"
+        },
+        "identical_to_previous_cold_active": [],
+        "identical_to_previous_restored_active": []
+      }
+    ]
+  },
+  "limits": "Comparison covers this build and start frame. The causal state field, acquisition in a continuous run, campaigns, physical AV/FPS and cross-runtime timing remain open."
+}

@@ -190,6 +190,11 @@ planted at the frame limit in the continuous replay. Continuous acquisition
 and victory in the reference remain open.
 [Third charge](../evidence/gow2-pcsx2-third-blade-charge.json) · [Continuous route](../evidence/gow2-pcsx2-cold-third-charge.json).
 
+In PCSX2, the four samples after the first splice differ between the
+continuous boot and restore with neutral controllers. Loading the checkpoint
+during boot without a movie reproduces the restored images.
+[Neutral control](../evidence/gow2-pcsx2-splice-neutral.json).
+
 After acquisition by restores, Kratos uses Circle and reaches the inside of
 the Colossus in PCSX2. The matched movement control stays in the arena.
 [Interior entry](../evidence/gow2-pcsx2-colossus-interior.json).

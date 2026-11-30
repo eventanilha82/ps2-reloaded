@@ -167,6 +167,16 @@ contínua para no mesmo quadro e ciclo do positivo, com a espada cravada
 e dez dos 16 membros do estado final diferentes.
 [Teste contínuo](evidence/gow2-pcsx2-cold-third-charge.json).
 
+No C186, os dois controles ficam neutros em torno do quadro 17.610.
+O boot contínuo e a retomada param em 17.850 no mesmo ciclo EE. As quatro
+capturas posteriores à emenda diferem em pixels e nove dos 16 membros do
+estado final divergem. Carregar o checkpoint no boot sem filme reproduz
+as quatro capturas da retomada. Nos cinco deslocamentos de −2 a +2 linhas,
+0/4 capturas de cada retomada coincidem com o filme contínuo ativo. As
+comparações com o C153 usam os catálogos SHA-256 preservados. Os campos de
+estado responsáveis pela diferença seguem em aberto.
+[Controle neutro e fase do replay](evidence/gow2-pcsx2-splice-neutral.json).
+
 No C173, a retomada no quadro 26.526 preserva a aproximação pelo flanco
 e varia apenas o bit e a pressão de Círculo. As nove capturas iniciais
 coincidem. O positivo entra no interior e o controle fica na arena,
