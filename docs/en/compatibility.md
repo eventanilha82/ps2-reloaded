@@ -149,6 +149,10 @@ and takes the red orb count to zero during the first Blade charge. Later
 charges and the victory in the reference retain separate validation.
 [First charge](../evidence/gow2-pcsx2-blade-transfer.json).
 
+In another continuous slot-3 replay, PCSX2 opens the chests by the gate,
+fills the health and magic meters, and crosses the bridge during the
+collapse to reach the arena. [Refill route](../evidence/gow2-pcsx2-refilled-arena.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

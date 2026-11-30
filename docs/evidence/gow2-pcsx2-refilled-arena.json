@@ -1,0 +1,167 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "God of War II, original PCSX2 2.8.2 core, SW1x. Boot Eastern Ramparts slot 3, replenish both resources with ordinary pad input, raise the gate and cross the collapsing bridge to the arena approach.",
+  "previous_bridge_route": {
+    "file": "docs/evidence/gow2-pcsx2-eastern-bridge.json",
+    "sha256": "9004afe8b17471e0e7e660e5112dd6e3032bf3db3f36393ce4bcd7172fab2a57"
+  },
+  "related_native_route": {
+    "file": "docs/evidence/gow2-return-from-hades.json",
+    "sha256": "11b17b7ec1cddb0f23838ee8f1d5eb5f841e2c77861392a6e8728f6e389eab21"
+  },
+  "cold_reference": {
+    "original_core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "owned_disc_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "starts_from_menu_and_uses_no_runtime_snapshot": true,
+    "source_card_sha256_before_after": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727",
+    "actual_stop": [
+      10545,
+      51882316191,
+      "frame limit reached"
+    ],
+    "clean_process_closure": true,
+    "captures": [
+      {
+        "frame": 7280,
+        "observed": "Blue chest open and magic meter filled",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/frames/God of War II_frame07280.png",
+        "sha256": "21c3aa88cf8c52bc40ecc13ee8af54664a53fd6dd00d246295fd648d95c2d190"
+      },
+      {
+        "frame": 8320,
+        "observed": "Green chest effect with both health and magic meters filled",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/frames/God of War II_frame08320.png",
+        "sha256": "ec2a489fb363ffa0e57b612a72eb60bd87e5c7872f77dafa395430d405da4da4"
+      },
+      {
+        "frame": 9840,
+        "observed": "Gate raised and both chests open",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/frames/God of War II_frame09840.png",
+        "sha256": "cf3db1c667564fa14445db57d137498cc6fd0d8efb2571397458b309df1a1691"
+      },
+      {
+        "frame": 10160,
+        "observed": "Player above the collapsing bridge",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/frames/God of War II_frame10160.png",
+        "sha256": "fbe92273875ef495aa3e4a18aeeac311baa5873ed34fac92c2b7f361ce5b05b4"
+      },
+      {
+        "frame": 10240,
+        "observed": "Player across the bridge on the arena-side stairs",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/frames/God of War II_frame10240.png",
+        "sha256": "d6472627c22e12398282468de0cb53c7fb0bd19b3f922595815d7530f8ba8509"
+      },
+      {
+        "frame": 10480,
+        "observed": "Player at the arena entrance",
+        "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/frames/God of War II_frame10480.png",
+        "sha256": "ecc80c7ba3581b10ddecd8a8857b02c3fab43643d5d0bf03bf52358678e93fac"
+      }
+    ],
+    "checkpoint": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/profile/reference-end.p2s",
+      "sha256": "1e081773d80d60d8636692dcaf9d55fd693a7166b1b9978965a2c895ecedf663"
+    }
+  },
+  "cold_checkpoint_resume": {
+    "actual_stop": [
+      11315,
+      55670808591,
+      "frame limit reached"
+    ],
+    "capture": {
+      "frame": 11280,
+      "observed": "Magic meter remains filled in the arena fight",
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-seed-combat/frames/God of War II_frame11280.png",
+      "sha256": "1aca4c94b0dbe778ab629ba0054ced4ba240d790dc94fb818b7ff274ca0fee2f"
+    },
+    "result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-seed-combat/result.json",
+      "sha256": "8b0d3b284b8e7083b424a06454d49cfd425a760cc7ca1d5a8a82fd6ca0e02756"
+    },
+    "checkpoint": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-seed-combat/profile/reference-end.p2s",
+      "sha256": "687020eb696a73d79ee3f3c2f290ffb6d98016ff5d509a279a9f56614f2dfd88"
+    }
+  },
+  "segmented_crossing_tests": {
+    "same_seed_for_the_two_timings": "0b44773777dadcc183bab7090fdc76a2392a4770ecb78eb984cc8da0eaa826dd",
+    "early_cross_buttons_relative_frames": [
+      163,
+      191
+    ],
+    "later_cross_buttons_relative_frames": [
+      185,
+      213
+    ],
+    "early_and_later_diagonal_start_relative_frame": [
+      180,
+      202
+    ],
+    "earlier_sequence_result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-refilled-crossing-early/result.json",
+      "sha256": "474d5baa3e85c4c291b6176565f65e62da85cfefda89f6ce6bb5eb37fb1c772b"
+    },
+    "later_sequence_result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-refilled-crossing/result.json",
+      "sha256": "ff0b350e6783a2867bec8736d99cd406c00553b7ca1e2ebc9dd33c1613046777"
+    },
+    "later_sequence_capture": {
+      "frame": 10620,
+      "observed": "Death menu after failing to cross",
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-refilled-crossing/frames/God of War II_frame10620.png",
+      "sha256": "ffb2d24a7fccf83785ab846272be470d2cdb51f967262140afec17fab384e13f"
+    },
+    "cold_and_successful_segmented_stop_equal": true,
+    "different_members_in_final_reference_snapshots": [
+      "GS.bin",
+      "PCSX2 Internal Structures.dat",
+      "SPU2.bin",
+      "Screenshot.png",
+      "eeHwRegs.bin",
+      "eeMemory.bin",
+      "iopHwRegs.bin",
+      "iopMemory.bin",
+      "vu1Memory.bin"
+    ]
+  },
+  "reproduction": {
+    "composer": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-compose-refilled.py",
+      "sha256": "6251c86afeb5ce335cfd3c70affa0ca0eaa3ea4d126c6283437e02dcaedb9314"
+    },
+    "worker": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-reference-worker.py",
+      "sha256": "21af49adb3afe02e7c7c32a6969f22deca766a8b1fa44e615fca6b9f1785e47b"
+    },
+    "composition": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-refilled-composition.json",
+      "sha256": "63f67c98de8a9972e35d5dd193cfa051312002a55d8acd210ad7e53d1578f2fb"
+    },
+    "movie": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/Pad.p2m2",
+      "sha256": "75a19eaa4c31a61b18b744ded069ab9bc5a059fb43c9f231b57e510db30cc51a"
+    },
+    "cold_command": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/command.json",
+      "sha256": "32d742a4dd69974e502cc66ce823c34f8de46fcf4426fa3081e40b26d876b739"
+    },
+    "cold_result": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C151-ref-cold-refilled-arena/result.json",
+      "sha256": "2fb5fc684b2fa0be2bf8856974bad6ad956e984ea78618f02429fe169cd3db6a"
+    }
+  },
+  "independent_review": {
+    "verdict": "GO",
+    "scope": "Refilled cold arena route and checkpoint resume",
+    "verified_path_sha256_pairs": 66,
+    "open_P0_to_P2_findings": 0
+  },
+  "limits": [
+    "Evidence covers the two chest effects, the bridge traversal and the initial arena combat. It does not qualify a successful transfer in this branch or the reference victory.",
+    "The earlier and later crossing tests shift the jumps and analog diagonal together. The cold and segmented runs reach the same progression landmark with different saved state.",
+    "Native and reference paths are independently controlled. Cross-runtime state, timing, FPS and physical AV are separate gates."
+  ]
+}

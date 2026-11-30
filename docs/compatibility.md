@@ -150,6 +150,10 @@ Colosso e leva a zero o contador de orbs durante a primeira carga da espada.
 As próximas cargas e a vitória na referência mantêm validação própria.
 [Primeira carga](evidence/gow2-pcsx2-blade-transfer.json).
 
+Em outra execução contínua desde o slot 3, o PCSX2 abre os baús junto à
+grade, enche as barras de vida e magia e atravessa a ponte durante o
+colapso até a arena. [Rota com reabastecimento](evidence/gow2-pcsx2-refilled-arena.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original

@@ -220,6 +220,8 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   na escadaria do lado da arena. [Comparação](evidence/gow2-pcsx2-arena-restart.json).
   A referência volta à arena e drena os orbs na primeira carga da espada.
   [Primeira carga](evidence/gow2-pcsx2-blade-transfer.json).
+  Um replay contínuo separado abre os baús da grade e chega à arena com
+  vida e magia recuperadas. [Rota](evidence/gow2-pcsx2-refilled-arena.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).
