@@ -190,7 +190,11 @@ open while independent work may continue.
   memory and LCG state already differ before combat. Five/four Hits,
   1,849/1,848 orbs and PNG phase remain explicit, without state or timing
   equivalence.
-  [Scope](../evidence/gow2-eastern-behavior.json).
+  At the neutral frame-320 stop, native GoW II already shows its menu
+  while PCSX2 is still on the opening screen. Waiting 120 frames before the
+  menu commands changes the generator state in both at the slot-3 altar.
+  [Combat](../evidence/gow2-eastern-behavior.json) ·
+  [Boot phase and generator](../evidence/gow2-boot-rng-phase.json).
 - [ ] Extend arithmetic flags/numerical boundaries beyond the covered finite
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
 - [x] VIF interrupts/MARK: six console observations, eight differing words

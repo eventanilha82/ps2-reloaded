@@ -109,6 +109,24 @@ numérico do próprio jogo também já diverge antes do combate. Essas
 observações não estabelecem a causa dos cinco/quatro golpes ou dos
 1.849/1.848 orbs posteriores à passagem pela grade.
 
+Em GoW II, o valor inicial do gerador é `1` no ELF e ambos os runtimes
+alcançam a mesma palavra na parada de 120 quadros sem comandos de menu.
+Na parada de 320, o Reloaded está no menu e o PCSX2 ainda exibe a abertura.
+O avanço de 4 para 82 passos aparece entre as paradas 136 e 137 no Reloaded
+e entre 337 e 338 no PCSX2. Quatro pares posteriores com a mesma diferença
+de 201 quadros ainda têm três palavras divergentes.
+No nativo, o observador contou 7.715 chamadas até a parada de 320 e 207.297
+até o altar do slot 3. Os dois pares com e sem observador mantiveram ciclos
+e 36 MiB de RAM EE, IOP e SPU2 idênticos. No PCSX2, as distâncias na
+sequência são derivadas das palavras lidas em RAM.
+
+O controle de espera desloca a sequência do menu e a parada em 120 quadros
+em cada runtime. As quatro execuções chegam ao mesmo altar, com igual
+número de quadros após o último comando dentro de cada par. O atraso muda
+a posição na sequência em 18.448 passos no nativo e 18.600 na referência.
+A causa da defasagem no boot e da diferença de golpes e orbs segue aberta.
+[Evidência da fase no boot](evidence/gow2-boot-rng-phase.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações

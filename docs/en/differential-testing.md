@@ -109,6 +109,24 @@ identified in the game already differs before combat too. These observations
 do not establish the cause of five/four Hits or the later 1,849/1,848 orbs
 after passing the gate.
 
+In GoW II, the generator starts at `1` in the ELF. Both runtimes reach the
+same word at the 120-frame stop with no menu commands. At the 320-frame stop,
+Reloaded is at the title menu while PCSX2 still shows the opening screen.
+The move from 4 to 82 steps falls between stops 136 and 137 in Reloaded and
+between 337 and 338 in PCSX2. Three of four later pairs with the same
+201-frame difference still have different words.
+The native observer counted 7,715 calls at the 320-frame stop and 207,297 at
+the slot-3 altar. Both observer/control pairs retain identical cycles and
+36 MiB of EE, IOP and SPU2 RAM. PCSX2 sequence distances are derived from
+the words sampled in RAM.
+
+The wait control shifts the menu sequence and the stop by 120 frames in each
+runtime. All four runs reach the same altar, with the same number of frames
+after the last command within each pair. The delay moves the sequence
+position by 18,448 steps in the native run and 18,600 in the reference. The
+cause of the boot phase difference and the different hit and orb counts
+remains open. [Boot phase evidence](../evidence/gow2-boot-rng-phase.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

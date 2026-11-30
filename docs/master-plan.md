@@ -192,7 +192,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
   1.849/1.848 orbs e a fase dos PNGs permanecem explícitos, sem equivalência
   de estado ou timing.
-  [Escopo](evidence/gow2-eastern-behavior.json).
+  Na amostra neutra do quadro 320, o nativo já mostra o menu de GoW II e o
+  PCSX2 ainda está na abertura. Esperar 120 quadros antes dos comandos de
+  menu muda o estado do gerador em ambos, ao chegar ao altar do slot 3.
+  [Combate](evidence/gow2-eastern-behavior.json) ·
+  [Fase do boot e gerador](evidence/gow2-boot-rng-phase.json).
 - [ ] Ampliar flags aritméticos e limites numéricos além dos conjuntos
   cobertos; ampliar instruções/flags VU, preservando o vínculo AOT/runtime.
 - [x] Interrupções VIF/MARK: seis observações de console, oito palavras
