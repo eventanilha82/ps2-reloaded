@@ -175,17 +175,17 @@ void allocation_controls(unsigned scale) {
     const auto buffer = gpu::g_copy_winners;
     const auto group = gpu::g_copy_group;
     const auto bytes = gpu::g_copy_winners_bytes;
-    const auto limit = gpu::g_copy_buffer_limit;
+    const auto limit = gpu::g_storage_buffer_limit;
     if (bytes != 4ull * words) throw std::runtime_error("allocation control requires one-lane buffer");
     std::vector<std::uint32_t> before(words), after(words), data, clut, next, next_clut;
     unsigned effective = 0, next_scale = 0;
     gpu::read_back(buffer, bytes, before.data());
     gpu::read_state(data, effective, clut);
     bool rejected = false;
-    gpu::g_copy_buffer_limit = bytes;
+    gpu::g_storage_buffer_limit = bytes;
     try { gpu::reserve_copy_winners(words * 2); }
     catch (const std::runtime_error &e) { rejected = std::string(e.what()).find("adapter limits") != std::string::npos; }
-    gpu::g_copy_buffer_limit = limit;
+    gpu::g_storage_buffer_limit = limit;
     if (!rejected) throw std::runtime_error("over-limit copy allocation was not refused");
     rejected = false;
     copy_driver::reject_buffer = true;

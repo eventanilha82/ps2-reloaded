@@ -441,8 +441,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Identidade UV/STQ e perspectiva STQ com e sem AA1 passam em 2–8× no M4.
   O controle original e a perspectiva também passam em 1×.
   [Evidência](evidence/gs-point-triangle.json).
-- [ ] Validar a capacidade e a alocação das listas de bins no PS2 Web Recomp.
-  Cargas extremas precisam de divisão ou recusa explícita, mantendo a ordem.
+- [x] Limitar contagem e alocação das listas de bins no PS2 Web Recomp.
+  O renderer recusa lotes acima do limite antes de empacotar e mantém a
+  ordem original dos desenhos aceitos. Limites exatos, falha de alocação
+  e pixels de sobreposição conferidos no M4. [Evidência](evidence/gs-bin-capacity.json).
+- [ ] Tratar a recusa de capacidade no worker da janela e conferir a liberação
+  da fila, a finalização de áudio e a gravação do cartão.
 - [ ] Retirar componentes substituídos após aceitação, mantendo o projeto
   enxuto e as evidências/histórico recuperáveis.
 

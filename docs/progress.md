@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 29/11/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 30/11/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -111,7 +111,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | Cenas GS/wgpu | 30 amostras GoW I e 27 GoW II em 2×, com comandos GS coincidentes. C40 reduz o delta máximo de GoW I de 35 para 2; GoW II mantém as 27 capturas e delta máximo 3. Diferenças residuais, FPS/áudio e cobertura ampliada permanecem abertos |
 | Recursos GS + wgpu | Quatro shaders preparados em Rust com hashes de cada etapa; header embutido e checado pelo CMake. Gate repetido sem arquivos GLSL externos |
 | Build GS + wgpu | Rust verifica 2.934 originais intactos e uma árvore ativa coerente com quatro adaptações. Fontes/includes/PCH conferidos antes/depois do build; exporta targets para o runner C42 |
-| Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas. C34 trata o bilinear de targets elegíveis. C164 fecha a identidade pontual UV/STQ e a perspectiva STQ sintéticas em 2–8× no PS2 Web Recomp. Efeitos, capacidade dos bins e FPS sustentado seguem abertos. [Amostragem](evidence/gs-point-triangle.json) |
+| Resolução interna | Seleção 1–8× e capturas 4096×3584 conferidas. C34 trata o bilinear de targets elegíveis. C164 verifica identidade pontual UV/STQ e perspectiva STQ sintéticas em 2–8×. C165 limita os bins e verifica a ordem no M4. Efeitos e FPS sustentado seguem abertos. [Amostragem](evidence/gs-point-triangle.json) · [Bins](evidence/gs-bin-capacity.json) |
 | Oráculo EE | Fixture própria com 52 casos; 896 bytes iguais no AOT nativo e nos dois modos EE do PCSX2 2.8.2; gate reproduzível, timing e estados de jogos abertos |
 | Referência sem janela | Core original PCSX2 2.8.2, frontend privado e 1.338 fontes/headers usados conferidos. Ambos os modos EE reproduzem os 896 bytes congelados; replay GoW I de 300 frames repete dez capturas, com oito diferenças no controle de input neutro. Referência x86_64/Rosetta; sem equivalência AOT, aceite de timing ou desempenho. [Escopo](evidence/pcsx2-headless-reference.json) |
 | Controle FPU | C22: 77 casos e 1.296 bytes iguais às observações de PS2 publicadas pelo ps2autotests; recompilador PCSX2 concorda, interpretador diverge; aritmética/exceções abertas |

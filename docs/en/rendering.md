@@ -597,9 +597,19 @@ The calculation covers fixed cache/decode buffers (16 MiB) and scaled scratch
 (8 MiB × N², plus 8 MiB of provenance when N > 1); it is not a total memory
 budget or a guarantee for a scene's
 dynamic buffers. Configuration also requests the advertised texture limit.
-The bin-reference accumulator uses 32 bits; extreme high-scale workloads can
-exceed it. Count/capacity guards and splitting or refusing large batches remain
-pending before accepting those workloads.
+
+C165 counts references in 64 bits before walking the bins. Validation
+checks the shader index limit and includes queued data, primitive and setup
+records, the bin table, sentinel and packed indices. Over-limit batches
+are rejected before packing. Refusal keeps the batch boundaries that govern
+texture feedback visibility. The palette and upload queue reserves all its
+records in the arena before emitting commands. Uploads that overlap pending
+draws copy their payload after resolving the dependency. `g_data` grows to
+the lower of the buffer and storage-binding limits using transactional allocation replacement.
+A capacity error on the window render worker can still terminate the process.
+Shutdown needs to unblock the queue, drain audio and flush memory cards.
+[Evidence](../evidence/gs-bin-capacity.json).
+
 The requested/effective confirmation appears only after complete initialization;
 mirror presents through the CPU at 1×. The launcher refuses to certify an
 upscaled run with fallback, GPU errors or a different effective scale.

@@ -436,8 +436,12 @@ and full campaigns explicit.
   perspective STQ with and without AA1 pass at 2–8× on the M4. The original
   identity control and the perspective test also pass at 1×.
   [Evidence](../evidence/gs-point-triangle.json).
-- [ ] Validate bin-list capacity and allocation in PS2 Web Recomp. Extreme
-  loads need splitting or explicit refusal while preserving order.
+- [x] Bound bin-list counts and allocation in PS2 Web Recomp. The renderer
+  rejects over-limit batches before packing and preserves draw order for
+  accepted batches. Exact limits, allocation failure and overlapping pixels
+  were verified on the M4. [Evidence](../evidence/gs-bin-capacity.json).
+- [ ] Handle capacity failure in the window render worker and verify that
+  the queue unblocks, audio drains and the memory card is flushed.
 - [ ] Retire replaced components after acceptance, keeping the project small
   and its evidence/history recoverable.
 

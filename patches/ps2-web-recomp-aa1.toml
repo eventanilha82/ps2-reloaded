@@ -309,7 +309,7 @@ after = '''
 [[files]]
 path = "gpu/gpu.cpp"
 before_sha256 = "d4ba72ac02fbc9f99ffef7ebc1dd18da9eadc73717ca6304890a686a36540836"
-after_sha256 = "ccb93c658ad99629497d969efe4615d7528777c06a1b5366c6bd89b01ee7bad4"
+after_sha256 = "b69076a492be5fda176f63c618ccc652fc33bdc467e326713d1c622e62f0b663"
 
 [[files.edits]]
 before = '''
@@ -1623,6 +1623,414 @@ void write_state(const std::vector<std::uint32_t> &vram, std::uint32_t scale, co
 
 void stats() {
 '''
+
+[[files.edits]]
+before = '''
+#include <deque>
+#include <memory>
+'''
+after = '''
+#include <deque>
+#include <limits>
+#include <memory>
+'''
+
+[[files.edits]]
+before = '''
+constexpr std::uint32_t kSetupWords = 40;
+constexpr std::uint32_t kDecodedWords = 4u << 20;
+'''
+after = '''
+constexpr std::uint32_t kSetupWords = 40;
+constexpr std::uint32_t kMaxBatchPrims = 1u << 16;
+constexpr std::uint64_t kMaxShaderWords = std::numeric_limits<std::uint32_t>::max();
+constexpr std::uint32_t kDecodedWords = 4u << 20;
+'''
+
+[[files.edits]]
+before = '''
+WGPUBuffer g_copy_winners = nullptr;
+std::uint64_t g_copy_winners_bytes = 0, g_copy_buffer_limit = 0;
+WGPUComputePipeline g_pipelines[kPipelines] = {};
+
+'''
+after = '''
+WGPUBuffer g_copy_winners = nullptr;
+std::uint64_t g_copy_winners_bytes = 0, g_storage_buffer_limit = kMaxShaderWords * 4;
+WGPUComputePipeline g_pipelines[kPipelines] = {};
+
+std::size_t storage_word_limit() {
+    return static_cast<std::size_t>(std::min({
+        g_storage_buffer_limit / 4, kMaxShaderWords,
+        std::uint64_t(std::numeric_limits<std::size_t>::max() / 4),
+    }));
+}
+
+'''
+
+[[files.edits]]
+before = '''
+
+    std::uint32_t *grow(std::size_t count) {
+        if (used + count > capacity) {
+            std::size_t next = std::max<std::size_t>(capacity * 2, 1u << 20);
+            while (next < used + count) next *= 2;
+            auto bigger = std::make_unique_for_overwrite<std::uint32_t[]>(next);
+            if (used) std::memcpy(bigger.get(), words.get(), used * 4);
+            words = std::move(bigger);
+            capacity = next;
+        }
+        std::uint32_t *at = words.get() + used;
+'''
+after = '''
+
+    void reserve_more(std::size_t count) {
+        const std::size_t limit = storage_word_limit();
+        if (used > limit || count > limit - used) {
+            throw std::runtime_error("GS data arena exceeds storage buffer limit");
+        }
+        const std::size_t needed = used + count;
+        if (needed <= capacity) return;
+        const std::size_t next = std::min(limit, std::max({needed, capacity * 2, std::size_t(1u << 20)}));
+        auto bigger = std::make_unique_for_overwrite<std::uint32_t[]>(next);
+        if (used) std::memcpy(bigger.get(), words.get(), used * 4);
+        words = std::move(bigger);
+        capacity = next;
+    }
+
+    std::uint32_t *grow(std::size_t count) {
+        reserve_more(count);
+        std::uint32_t *at = words.get() + used;
+'''
+
+[[files.edits]]
+before = '''
+
+void flush_batch() {
+'''
+after = '''
+
+constexpr std::uint64_t raster_bin_words(std::uint64_t references, std::size_t tiles) {
+    // Two words per bin plus the end sentinel, then packed 16-bit indices.
+    return std::uint64_t(tiles) * 2 + 2 + (references / 2 + references % 2);
+}
+
+void require_raster_bin_capacity(std::uint64_t prefix, std::uint64_t references, std::size_t tiles) {
+    if (references > std::numeric_limits<std::uint32_t>::max()) {
+        throw std::runtime_error("GS raster bin references exceed 32-bit limit");
+    }
+    const auto limit = storage_word_limit();
+    if (prefix > limit || raster_bin_words(references, tiles) > limit - prefix) {
+        throw std::runtime_error("GS raster bins exceed storage buffer limit");
+    }
+}
+
+void flush_batch() {
+'''
+
+[[files.edits]]
+before = '''
+    }
+    const std::uint32_t prims = static_cast<std::uint32_t>(b.prims.size() / kPrimWords);
+    g_touched.clear();
+    g_spans.clear();
+    g_span_start.resize(prims + 1);
+    for (std::uint32_t i = 0; i < prims; ++i) {
+'''
+after = '''
+    }
+    const auto prim_count = b.prims.size() / kPrimWords;
+    if (prim_count > kMaxBatchPrims) throw std::runtime_error("GS raster bin primitive indices exceed 16-bit limit");
+    const auto prims = static_cast<std::uint32_t>(prim_count);
+    // The primitive and setup records each append one padding word.
+    const std::size_t metadata = b.prims.size() + b.setups.size() + 2;
+    const std::uint64_t prefix = std::uint64_t(g_arena.size()) + metadata;
+    std::uint64_t references = 0;
+    require_raster_bin_capacity(prefix, references, 0);
+    g_spans.clear();
+    g_span_start.resize(prims + 1);
+    // Count whole spans before walking their cells. An oversized list never
+    // constructs the per-bin table or appends any commands.
+    for (std::uint32_t i = 0; i < prims; ++i) {
+'''
+
+[[files.edits]]
+before = '''
+            const Span &sp = g_spans[k];
+            std::uint32_t t = static_cast<std::uint32_t>(sp.ty * g_tiles_per_row + sp.tx0);
+            for (int tx = sp.tx0; tx <= sp.tx1; ++tx, ++t)
+                if (!g_tile_count[t]++) g_touched.push_back(t);
+        }
+    }
+    g_span_start[prims] = static_cast<std::uint32_t>(g_spans.size());
+    native_samples();
+'''
+after = '''
+            const Span &sp = g_spans[k];
+            references += static_cast<std::uint32_t>(sp.tx1 - sp.tx0 + 1);
+        }
+        require_raster_bin_capacity(prefix, references, 0);
+    }
+    g_span_start[prims] = static_cast<std::uint32_t>(g_spans.size());
+    struct ClearTileCounts {
+        ~ClearTileCounts() {
+            for (const auto tile : g_touched) g_tile_count[tile] = 0;
+            g_touched.clear();
+        }
+    } clear_tile_counts;
+    for (const Span &sp : g_spans) {
+        auto tile = static_cast<std::uint32_t>(sp.ty * g_tiles_per_row + sp.tx0);
+        for (int tx = sp.tx0; tx <= sp.tx1; ++tx, ++tile) {
+            if (!g_tile_count[tile]) g_touched.push_back(tile);
+            ++g_tile_count[tile];
+        }
+    }
+    require_raster_bin_capacity(prefix, references, g_touched.size());
+    const auto bin_words = static_cast<std::size_t>(raster_bin_words(references, g_touched.size()));
+    g_arena.reserve_more(metadata + bin_words);
+    native_samples();
+'''
+
+[[files.edits]]
+before = '''
+    for (const Decode &d : g_decodes) dispatch_linear(kDecode, d.words, push_params({setup_offset + d.setup * kSetupWords, d.offset, d.words}));
+    std::uint32_t total = 0;
+    for (std::uint32_t t : g_touched) total += g_tile_count[t];
+    const std::uint32_t tiles = static_cast<std::uint32_t>(g_touched.size());
+'''
+after = '''
+    for (const Decode &d : g_decodes) dispatch_linear(kDecode, d.words, push_params({setup_offset + d.setup * kSetupWords, d.offset, d.words}));
+    const auto total = static_cast<std::uint32_t>(references);
+    const std::uint32_t tiles = static_cast<std::uint32_t>(g_touched.size());
+'''
+
+[[files.edits]]
+before = '''
+    const std::uint32_t list_offset = tile_offset + tiles * 2 + 2;
+    const std::uint32_t list_words = (total + 1) / 2;
+    std::uint32_t *grown = g_arena.grow(tiles * 2 + 2 + list_words);
+    if (list_words) grown[tiles * 2 + 2 + list_words - 1] = 0;
+    std::uint32_t cursor = 0;
+'''
+after = '''
+    const std::uint32_t list_offset = tile_offset + tiles * 2 + 2;
+    std::uint32_t *grown = g_arena.grow(bin_words);
+    grown[bin_words - 1] = 0;
+    std::uint32_t cursor = 0;
+'''
+
+[[files.edits]]
+before = '''
+            std::uint32_t t = static_cast<std::uint32_t>(sp.ty * g_tiles_per_row + sp.tx0);
+            for (int tx = sp.tx0; tx <= sp.tx1; ++tx, ++t) std::memcpy(halves + 2u * g_tile_fill[t]++, &index, 2);
+        }
+    }
+    for (std::uint32_t t : g_touched) g_tile_count[t] = 0;
+    std::uint32_t snapshot_lo, snapshot_hi, snapshot_stride, snapshot_run;
+'''
+after = '''
+            std::uint32_t t = static_cast<std::uint32_t>(sp.ty * g_tiles_per_row + sp.tx0);
+            for (int tx = sp.tx0; tx <= sp.tx1; ++tx, ++t) {
+                std::memcpy(halves + sizeof(index) * g_tile_fill[t]++, &index, sizeof(index));
+            }
+        }
+    }
+    std::uint32_t snapshot_lo, snapshot_hi, snapshot_stride, snapshot_run;
+'''
+
+[[files.edits]]
+before = '''
+void emit_pre() {
+    std::size_t i = 0;
+'''
+after = '''
+void emit_pre() {
+    if (g_pre.empty()) return;
+    constexpr std::size_t record_words = 12;
+    // A rejected arena reservation must leave the entire queue pending.
+    if (g_pre.size() > storage_word_limit() / record_words) {
+        throw std::runtime_error("GS data arena exceeds storage buffer limit");
+    }
+    g_arena.reserve_more(g_pre.size() * record_words);
+    std::size_t i = 0;
+'''
+
+[[files.edits]]
+before = '''
+        const std::uint32_t count = static_cast<std::uint32_t>(j - i);
+        std::uint32_t *records = g_arena.grow(count * 12u);
+        const std::uint32_t offset = static_cast<std::uint32_t>(records - g_arena.data());
+'''
+after = '''
+        const std::uint32_t count = static_cast<std::uint32_t>(j - i);
+        std::uint32_t *records = g_arena.grow(count * record_words);
+        const std::uint32_t offset = static_cast<std::uint32_t>(records - g_arena.data());
+'''
+
+[[files.edits]]
+before = '''
+        for (std::size_t k = i; k < j; ++k) {
+            std::memcpy(records + (k - i) * 12, g_pre[k].rec, sizeof g_pre[k].rec);
+            if (!clut) {
+                records[(k - i) * 12 + 11] = total;
+                total += g_pre[k].rec[7];
+'''
+after = '''
+        for (std::size_t k = i; k < j; ++k) {
+            std::memcpy(records + (k - i) * record_words, g_pre[k].rec, sizeof g_pre[k].rec);
+            if (!clut) {
+                records[(k - i) * record_words + 11] = total;
+                total += g_pre[k].rec[7];
+'''
+
+[[files.edits]]
+before = '''
+
+void queue_pre(const PreOp &op) {
+    if (batch_conflict(op.range, op.clut)) emit_all();
+    g_pre.push_back(op);
+}
+'''
+after = '''
+
+void flush_pre_conflict(const PreOp &op) {
+    if (batch_conflict(op.range, op.clut)) emit_all();
+}
+'''
+
+[[files.edits]]
+before = '''
+    PreOp op;
+    const auto n = static_cast<std::size_t>((used + 7) / 8);
+'''
+after = '''
+    PreOp op;
+    const std::uint32_t first = im.done / im.rrw, last = (im.done + pixels - 1) / im.rrw;
+    op.x0 = im.dsax;
+    op.x1 = im.dsax + im.rrw - 1;
+    op.y0 = im.dsay + first;
+    op.y1 = im.dsay + last;
+    op.image = im.id;
+    op.range = region(im.dbp, im.dbw, im.dpsm, static_cast<int>(op.x0), static_cast<int>(op.y0),
+                      static_cast<int>(op.x1), static_cast<int>(op.y1));
+    // Resolve earlier draws before the new payload occupies arena space.
+    flush_pre_conflict(op);
+    const auto n = static_cast<std::size_t>((used + 7) / 8);
+'''
+
+[[files.edits]]
+before = '''
+    std::memcpy(op.rec, rec, sizeof rec);
+    const std::uint32_t first = im.done / im.rrw, last = (im.done + pixels - 1) / im.rrw;
+    op.range = region(im.dbp, im.dbw, im.dpsm, static_cast<int>(im.dsax), static_cast<int>(im.dsay + first), static_cast<int>(im.dsax + im.rrw - 1),
+                      static_cast<int>(im.dsay + last));
+    op.x0 = im.dsax;
+    op.x1 = im.dsax + im.rrw - 1;
+    op.y0 = im.dsay + first;
+    op.y1 = im.dsay + last;
+    op.image = im.id;
+    queue_pre(op);
+    im.done += pixels;
+'''
+after = '''
+    std::memcpy(op.rec, rec, sizeof rec);
+    g_pre.push_back(op);
+    im.done += pixels;
+'''
+
+[[files.edits]]
+before = '''
+void ensure_capacity() {
+    bool changed = false;
+    const std::uint64_t data_bytes = std::max<std::uint64_t>(g_arena.size() * 4, 16);
+    if (data_bytes > g_data_size) {
+        if (g_data) wgpuBufferRelease(g_data);
+        g_data_size = std::max<std::uint64_t>(g_data_size * 2, (data_bytes + (4u << 20) - 1) & ~((4ull << 20) - 1));
+        g_data = make_buffer(g_data_size, WGPUBufferUsage_Storage | WGPUBufferUsage_CopyDst);
+        changed = true;
+    }
+'''
+after = '''
+void ensure_capacity() {
+    const std::uint64_t data_bytes = std::max<std::uint64_t>(g_arena.size() * 4, 16);
+    const std::uint64_t limit = std::uint64_t(storage_word_limit()) * 4;
+    if (data_bytes > limit) throw std::runtime_error("GS data buffer exceeds storage buffer limit");
+    if (data_bytes > g_data_size) {
+        const auto rounded = (data_bytes + (4u << 20) - 1) & ~((4ull << 20) - 1);
+        const auto bytes = std::min(limit, std::max<std::uint64_t>(g_data_size * 2, rounded));
+        auto next = checked_resource([&] { return make_buffer(bytes, WGPUBufferUsage_Storage | WGPUBufferUsage_CopyDst); },
+                                     wgpuBufferRelease, "GS data buffer creation failed");
+        if (g_data) wgpuBufferRelease(g_data);
+        g_data = next;
+        g_data_size = bytes;
+        g_groups_dirty = true;
+    }
+'''
+
+[[files.edits]]
+before = '''
+        g_params = make_buffer(g_params_size, WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst);
+        changed = true;
+    }
+    g_groups_dirty = g_groups_dirty || changed;
+    if (g_groups_dirty || !g_group) rebuild_group();
+'''
+after = '''
+        g_params = make_buffer(g_params_size, WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst);
+        g_groups_dirty = true;
+    }
+    if (g_groups_dirty || !g_group) rebuild_group();
+'''
+
+[[files.edits]]
+before = '''
+    const bool have_limits = wgpuAdapterGetLimits(adapter, &supported) == WGPUStatus_Success;
+    g_copy_buffer_limit = have_limits ? std::min(supported.maxBufferSize, supported.maxStorageBufferBindingSize) : 0;
+    g_scale = have_limits ? ps2::host::scale::fit(requested_scale, supported.maxBufferSize,
+'''
+after = '''
+    const bool have_limits = wgpuAdapterGetLimits(adapter, &supported) == WGPUStatus_Success;
+    g_storage_buffer_limit = have_limits ? std::min(supported.maxBufferSize, supported.maxStorageBufferBindingSize) : 0;
+    g_scale = have_limits ? ps2::host::scale::fit(requested_scale, supported.maxBufferSize,
+'''
+
+[[files.edits]]
+before = '''
+    b.maxy = std::max(b.maxy, maxy);
+    if (b.prims.size() >= kPrimWords * 65536) emit_all();
+}
+'''
+after = '''
+    b.maxy = std::max(b.maxy, maxy);
+    if (b.prims.size() >= kPrimWords * kMaxBatchPrims) emit_all();
+}
+'''
+
+[[files.edits]]
+before = '''
+    if (bytes <= g_copy_winners_bytes) return;
+    if (bytes > g_copy_buffer_limit) throw std::runtime_error("local-copy winner buffer exceeds adapter limits");
+    auto next = checked_resource([&] { return make_buffer(bytes, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc); },
+'''
+after = '''
+    if (bytes <= g_copy_winners_bytes) return;
+    if (bytes > g_storage_buffer_limit) throw std::runtime_error("local-copy winner buffer exceeds adapter limits");
+    auto next = checked_resource([&] { return make_buffer(bytes, WGPUBufferUsage_Storage | WGPUBufferUsage_CopySrc); },
+'''
+
+[[files.edits]]
+before = '''
+                   : region(cbp, 1, cpsm, 0, 0, 15, 15);
+    queue_pre(op);
+    g_clut_slot = next;
+'''
+after = '''
+                   : region(cbp, 1, cpsm, 0, 0, 15, 15);
+    flush_pre_conflict(op);
+    g_pre.push_back(op);
+    g_clut_slot = next;
+'''
+
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"

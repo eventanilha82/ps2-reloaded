@@ -609,9 +609,21 @@ adapter. O cálculo cobre os buffers fixos de cache/decode (16 MiB) e o scratch
 escalado (8 MiB × N², mais 8 MiB de proveniência quando N > 1); não
 representa orçamento total ou buffers dinâmicos
 de uma cena. A configuração solicita também o limite de textura anunciado.
-O acumulador de referências de bins usa 32 bits; cargas extremas em escala
-alta podem excedê-lo. Guardas de contagem/capacidade e divisão ou recusa de
-lotes grandes continuam pendentes antes da aceitação dessas cargas.
+
+C165 conta referências em 64 bits antes de percorrer os bins. A validação
+confere o limite dos índices do shader e inclui os dados já enfileirados,
+registros de primitivas e configurações, tabela de bins, sentinela e índices
+empacotados. Lotes acima do limite são recusados antes do empacotamento.
+A recusa conserva os limites dos lotes que governam a visibilidade do
+feedback de textura. A fila de paletas e uploads reserva todos os seus
+registros na arena antes de emitir comandos. Uploads que colidem com desenhos
+pendentes só copiam os bytes após resolver a dependência. `g_data` cresce até
+o menor limite entre buffer e storage binding, com troca transacional da alocação.
+Uma recusa de capacidade no worker da janela ainda pode interromper o
+processo. O encerramento precisa liberar as esperas da fila e preservar a
+finalização de áudio e cartão.
+[Evidência](evidence/gs-bin-capacity.json).
+
 A confirmação requested/effective só aparece após inicialização completa;
 mirror apresenta CPU em 1×. O launcher recusa certificar uma execução
 ampliada com fallback, erro GPU ou escala efetiva diferente da pedida.

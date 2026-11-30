@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "contribution": "C165",
+  "base_commit": "dbcda1b008a38d758fddfc89ee7faf38cfc47e2a",
+  "scope": "PS2 Web Recomp raster bin lists on Apple M4 via wgpu/Metal. Original synthetic geometry, VRAM comparisons and buffer allocation controls.",
+  "source": {
+    "patch_recipe": {
+      "file": "patches/ps2-web-recomp-aa1.toml",
+      "sha256": "2abcfc1bef237056a3284bfb10f0e218bca25c91f90e0cb456d3d942aa7a5252"
+    },
+    "staged_gpu": {
+      "file": ".work/m6-bin-capacity/2026-11-30/C165/candidate/gpu.cpp",
+      "sha256": "b69076a492be5fda176f63c618ccc652fc33bdc467e326713d1c622e62f0b663"
+    },
+    "fixture": {
+      "file": "tests/gs_raster_bins.cpp",
+      "sha256": "69425a3025e6b678a6354591955961c50f3dcf8aabe412b23fb7c13a65af9e2d"
+    },
+    "smoke": {
+      "file": "scripts/gs_smoke.py",
+      "sha256": "25e45fb6700f50d41649ac2ce2fc1007f32dc8cf2de67948c6721df78d66c904"
+    }
+  },
+  "capacity": {
+    "reference_count_bits": 64,
+    "shader_cursor_bits": 32,
+    "primitive_index_bits": 16,
+    "budget": "The smaller of the adapter's buffer and storage-binding limits, in whole uint32 words. Includes existing contents, primitive/setup records and padding, bin table, sentinel and packed indices.",
+    "overflow_control": {
+      "scale": 8,
+      "sprites": 4096,
+      "references": 4294967296,
+      "result": "Rejected before per-bin traversal, packing and command emission."
+    },
+    "layout_control": {
+      "prefix_words": 7,
+      "exact_words": 170,
+      "bins": 2,
+      "references": 5,
+      "ordered_indices": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "result": "169 words rejected before emission. Retry at 170 words preserves prefix, order, sentinel and odd padding."
+    },
+    "primitive_boundary": "The first command packs indices 0 through 65535. The next command starts at 0 and leaves the preceding indices intact.",
+    "data_buffer_growth_bytes": [
+      4194304,
+      4718592
+    ],
+    "growth_control": "Synthetic storage ceiling includes three trailing bytes. The resulting allocation is rounded down to whole words; a rejected WGPU allocation preserves the prior buffer and binding."
+  },
+  "retry_controls": {
+    "palette": "CLUT/upload/CLUT does not emit a partial prefix on an over-budget reservation. A retry emits each command once before the palette-dependent draw.",
+    "conflicting_upload": "A refused preceding draw leaves no orphaned upload data. Retry emits the original draw then the upload once.",
+    "final_CPU_proof": {
+      "file": ".work/m6-bin-capacity/2026-11-30/C165/final-proof.log",
+      "sha256": "c2d613274a1ac4c23b9f3251eac1d77197853c185b768121acb7dc11fae56f11"
+    },
+    "legacy_capacity_failure": {
+      "file": ".work/m6-bin-capacity/2026-11-30/C165/baseline-proof.log",
+      "sha256": "0180b98a90bf369edbd31ede2e4e663b3a83ce4058cb152c7d9f45e5ad1ac32d"
+    },
+    "pre_review_partial_palette_emission": {
+      "file": ".work/m6-bin-capacity/2026-11-30/C165/pre-review-proof.log",
+      "sha256": "e62bd8792fd2b3f6870299ff0867d944e5ac3cbe0c657a965e070e2b954042f4"
+    },
+    "pre_review_orphaned_upload_data": {
+      "file": ".work/m6-bin-capacity/2026-11-30/C165/negative-upload-proof.log",
+      "sha256": "985f9c00a1107e1026613b2c16993c559d507b69c3a47d2e79adb05383380393"
+    }
+  },
+  "metal": {
+    "scales_by_test": {
+      "gs_raster_bins": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "gs_raster_workgroups": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "gs_copy_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "gs_upload_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "gs_target_sampling": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ]
+    },
+    "ordered_overlap_and_guard_samples": 114444,
+    "focused_runs": 26,
+    "receipt": {
+      "file": ".work/m6-bin-capacity/2026-11-30/C165/accepted-results.json",
+      "sha256": "014e525a58ee1f0f3576f54ac46acad7009ea06ac7bf8f10545e116db11ac759"
+    },
+    "release_archive_overlay": {
+      "file": ".work/m6-bin-capacity/2026-11-30/C165/smoke-stage.json",
+      "sha256": "71f6ce4fa4ad08eeca3a88ae8255671db7cc384e922123546f3f1a7be9a45cd7"
+    },
+    "complete_smoke_pre_review": {
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "log": {
+        "file": ".work/m6-bin-capacity/2026-11-30/C165/gs-smoke.log",
+        "sha256": "8f4f91519e53ee9dec52ecdec354db20214c972c6f26d0db432ab87c45d551be"
+      },
+      "archive_overlay": {
+        "file": ".work/m6-bin-capacity/2026-11-30/C165/pre-review-smoke-stage.json",
+        "sha256": "15abfca9e88161a07840501af8ae9e17612d83ab3c4ca913aa13b780d67c136f"
+      },
+      "scope": "Complete synthetic GS/host smoke on the version before the two retry fixes. The final source has its own CPU and focused GPU evidence above."
+    }
+  },
+  "reproduce": "Run python3 scripts/gs_smoke.py --build-dir STAGED_RUNNER_DIRECTORY --gpu --max-scale 8. The gs-raster-bins binary can run --proof without a GPU, or --gpu with PS2_SCALE and optional --allocation.",
+  "acceptance": "Capacity refusal and drawing order for the PS2 Web Recomp renderer. Interactive GoW acceptance and FPS on the reused GS/Metal path have separate gates.",
+  "fresh_validation": {
+    "native": {
+      "command": "REA_NO_FETCH=1 CARGO_NET_OFFLINE=true scripts/check.sh --native",
+      "python_tests": 123,
+      "differential_suites": 18,
+      "own_crt_runs": 30,
+      "log": {
+        "file": ".work/m7-closeout/requalify-20261130.mcW8nS/check-native.log",
+        "sha256": "2697f564162b49d5168bfd45208cee1b02e18a709e6faf16e30090165d13bd5d"
+      }
+    },
+    "metal": {
+      "adapter": "Apple M4",
+      "command": "python3 scripts/gs_smoke.py --build-dir STAGED_RUNNER_DIRECTORY --gpu --max-scale 8",
+      "stage": "Fresh own-ISO stage built by native_smoke.py during the recheck",
+      "log": {
+        "file": ".work/m7-closeout/requalify-20261130.mcW8nS/gs-smoke-metal-host.log",
+        "sha256": "bd5c2a527090967dddf74d76c639f72fa205e161201cc00b0325261f920dcc9b"
+      },
+      "raster_bin_runs": [
+        {
+          "scale": 1,
+          "file": ".work/gs-smoke/1796015406399454000/raster-bins-gpu-1.log",
+          "sha256": "9c05bafdb9a66367d757839a0cc4ab1592e5d6b1f140ab3c042dd91ed282da76"
+        },
+        {
+          "scale": 2,
+          "file": ".work/gs-smoke/1796015406399454000/raster-bins-gpu-2.log",
+          "sha256": "1eec3d94a78dd162ee3f5a3a65121c4beb0805bedd80f8a4144bb1f697e413e3"
+        },
+        {
+          "scale": 3,
+          "file": ".work/gs-smoke/1796015406399454000/raster-bins-gpu-3.log",
+          "sha256": "fefacdd7d1a74d1d2f075d477c2cf48ae40dcb0afc988c1a6b070a296415991a"
+        },
+        {
+          "scale": 4,
+          "file": ".work/gs-smoke/1796015406399454000/raster-bins-gpu-4.log",
+          "sha256": "a398606cb17d9f7b2e676421662befeb0b836321e19053ab308937242f7ada94"
+        },
+        {
+          "scale": 5,
+          "file": ".work/gs-smoke/1796015406399454000/raster-bins-gpu-5.log",
+          "sha256": "ea4ad646895054c537cd971f5c43cfa194d3b2774631481ff33197a1a11ef6ad"
+        },
+        {
+          "scale": 6,
+          "file": ".work/gs-smoke/1796015406399454000/raster-bins-gpu-6.log",
+          "sha256": "89b1959801d1950fe2f8c4fddc2d823c430362a4f44972eaa1ad438ad2d31a81"
+        },
+        {
+          "scale": 7,
+          "file": ".work/gs-smoke/1796015406399454000/raster-bins-gpu-7.log",
+          "sha256": "8b7ceb79f8286731fa4b66a36704c51381b086c604829ced5644a2f24b7d444b"
+        },
+        {
+          "scale": 8,
+          "file": ".work/gs-smoke/1796015406399454000/raster-bins-gpu-8.log",
+          "sha256": "5d8f91ed22c744387432e97a343d2a14839320c8b231cb8768e67f2ae74740dc"
+        }
+      ]
+    }
+  },
+  "window_failure_limit": "A capacity exception can terminate the threaded window process. Queue unblocking, audio drain and memory-card flush on this error remain open."
+}

@@ -115,29 +115,26 @@ def main():
                 env=environment, log=log, timeout=20)
         print(log.read_text(), end="")
     copy_order_test = work / "gs-copy-order"
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags, wgpu_flag,
-               str(ROOT / "tests/gs_copy_order.cpp"), "-o", str(copy_order_test), *libraries]
-    bounded(command, cwd=native, env=environment, log=work / "copy-order-compile.log", timeout=60)
-    if sys.platform == "darwin":
-        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(copy_order_test)],
-                cwd=work, env=environment, log=work / "copy-order-sign.log", timeout=15)
-    log = work / "copy-order-proof.log"
-    bounded([str(copy_order_test), "--proof"], cwd=work, env=environment, log=log, timeout=60)
-    if "[copy-order-proof] passed:" not in log.read_text():
-        raise RuntimeError(f"Missing CPU-observed injectivity result; log: {log}")
-    print(log.read_text(), end="")
     upload_order_test = work / "gs-upload-order"
-    command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags, wgpu_flag,
-               str(ROOT / "tests/gs_upload_order.cpp"), "-o", str(upload_order_test), *libraries]
-    bounded(command, cwd=native, env=environment, log=work / "upload-order-compile.log", timeout=60)
-    if sys.platform == "darwin":
-        bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(upload_order_test)],
-                cwd=work, env=environment, log=work / "upload-order-sign.log", timeout=15)
-    log = work / "upload-order-proof.log"
-    bounded([str(upload_order_test), "--proof"], cwd=work, env=environment, log=log, timeout=60)
-    if "[upload-order-proof] passed:" not in log.read_text():
-        raise RuntimeError(f"Missing CPU-observed upload planner result; log: {log}")
-    print(log.read_text(), end="")
+    raster_bin_test = work / "gs-raster-bins"
+    for name, target, marker in [
+        ("copy-order", copy_order_test, "[copy-order-proof] passed:"),
+        ("upload-order", upload_order_test, "[upload-order-proof] passed:"),
+        ("raster-bins", raster_bin_test, "[gs-bins] passed"),
+    ]:
+        source = ROOT / "tests" / f"gs_{name.replace('-', '_')}.cpp"
+        command = ["clang++", "-std=c++20", "-O2", "-DPS2_GPU=1", *runtime_flags, wgpu_flag,
+                   str(source), "-o", str(target), *libraries]
+        bounded(command, cwd=native, env=environment, log=work / f"{name}-compile.log", timeout=60)
+        if sys.platform == "darwin":
+            bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(target)],
+                    cwd=work, env=environment, log=work / f"{name}-sign.log", timeout=15)
+        log = work / f"{name}-proof.log"
+        bounded([str(target), "--proof"], cwd=work, env=environment, log=log, timeout=60)
+        diagnostic = log.read_text()
+        if marker not in diagnostic:
+            raise RuntimeError(f"Missing CPU {name} result; log: {log}")
+        print(diagnostic, end="")
     if args.gpu:
         provenance_test = work / "gs-provenance"
         target_sampling_test = work / "gs-target-sampling"
@@ -203,6 +200,16 @@ def main():
             raise RuntimeError(f"Mirror mode did not report native CPU presentation; log: {log}")
         print(text, end="")
         for scale in range(1, args.max_scale + 1):
+            log = work / f"raster-bins-gpu-{scale}.log"
+            allocation = ["--allocation"] if scale == 1 else []
+            bounded([str(raster_bin_test), "--gpu", *allocation], cwd=work,
+                    env={**environment, "PS2_SCALE": str(scale)}, log=log, timeout=30)
+            diagnostic = log.read_text()
+            expected = f"[gs-bins] ordered GPU readback: {33 * 17 * scale * scale} pixels at {scale}x"
+            if (expected not in diagnostic or "[gs-bins] passed" not in diagnostic
+                    or (allocation and "[gs-bins] GPU allocation:" not in diagnostic)):
+                raise RuntimeError(f"Missing ordered-bin or allocation result; log: {log}")
+            print(diagnostic, end="")
             for executable, marker, options in [
                 (provenance_test, "[provenance] checks=", ["--cartesian"] if scale == 2 else []),
                 (target_sampling_test, "[sampling] passed", []),
