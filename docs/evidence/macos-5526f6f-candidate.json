@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "id": "C214-M7",
+  "date": "2026-11-30",
+  "scope": "Candidate produced from a clean checkout and exercised headless on one prepared macOS ARM64 Apple M4.",
+  "source_commit": "5526f6f092548820a813f4fdea2ff8f482909655",
+  "source_worktree_dirty": false,
+  "platform": "macos-aarch64",
+  "donor_archive": {
+    "file": "dist/ci/macos-aarch64/da975cde4c87202937ab40c182729c43832f88d9-1796075728900280000/ps2-reloaded-macos-arm64-1796075488116072000.zip",
+    "sha256": "90ee5eb2c8dd53004a1113efc37be8634ae38a3ed6958bf0e069d46507ee541f",
+    "bytes": 48464077
+  },
+  "runtime_correction": {
+    "file": "docs/evidence/vu-efu-scalar-atan.json",
+    "sha256": "43f2ea1d4d88e34fb6c0c15fcc2a60e168ac08b2bcf744aa5179ca5dab94fdf7"
+  },
+  "source_native_suite": {
+    "command": "scripts/check.sh --native",
+    "log": {
+      "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/check-native.log",
+      "sha256": "e12b742164121d945e76a7a9fed35b87c28ddf2fb15f52e2c8bf808b509d2a2b"
+    },
+    "Rust_tests_passed": 67,
+    "Python_tests_passed": 124,
+    "differential_suites_passed": 20,
+    "CRT_runs_passed": 30
+  },
+  "archive": {
+    "file": "dist/ci/macos-aarch64/5526f6f092548820a813f4fdea2ff8f482909655-1796080615269144000/ps2-reloaded-macos-arm64-1796080346157391000.zip",
+    "sha256": "59282d0402d53a82ad08c8fa5aec7ee0c142b531720073929f884522f4bfa1d4",
+    "bytes": 48483281
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/5526f6f092548820a813f4fdea2ff8f482909655-1796080615269144000/candidate-receipt.json",
+    "sha256": "52ab677a8052b4434c5a70d16c7c3cac9a54f4612e7012d016e868e019049b4b"
+  },
+  "manifest_sha256": "48ef5e7ed8decb120cf60b1dc7f48c230b82367a61460d53e56af6177db8fb39",
+  "launcher_sha256": "63380d2aa8351f95c6a76a2eb083153e5362fd8c62091d27e08d5f87413807e2",
+  "signing": "ad-hoc-local",
+  "notarized": false,
+  "archive_inventory_files": 4832,
+  "Rust_notice_packages": 54,
+  "launcher_checkout_path_occurrences": 69,
+  "producer": {
+    "result": {
+      "file": ".work/m7-closeout/2026-11-30/C214-macos/smoke/result.json",
+      "sha256": "ee21e7035a38ae5c421a4dd820dedb86f06d6c724d94e7257b51b1c38b332b22"
+    },
+    "processes": {
+      "file": ".work/m7-closeout/2026-11-30/C214-macos/smoke/processes.json",
+      "sha256": "811066f48def77cc475a47976431060302c7a53775f16af9b5e401bad615af4f"
+    },
+    "entrypoint": "scripts/package_smoke.py --retain --gs-input-package",
+    "transport_verification": {
+      "file": ".work/m7-closeout/2026-11-30/C214-macos/transport-check.log",
+      "sha256": "91cc738509acb66665b5abbac1da0d9b9dcb6a6eb7d03bff0296ff77198737c9"
+    },
+    "verified_files_reused": 4008,
+    "all_18_supervised_process_groups_closed": true,
+    "tampered_payload_refused": true,
+    "owned_card_sha256_and_mtime_preserved": true
+  },
+  "consumer": {
+    "result": {
+      "file": ".work/m7-closeout/2026-11-30/C214-macos/retained-receipts/synthetic-ISO.json",
+      "sha256": "414e20a24f0b06e0df3057e615c53a377b6eada5c19b598e4e83ead0d19afdc3"
+    },
+    "CLI_options": {
+      "file": ".work/m7-closeout/2026-11-30/C214-macos/retained-receipts/cli-options.json",
+      "sha256": "d9067daf21acbc2f6c29429e9733a801861ae59a2efd2e1aac8f4ffb89ed5fa4"
+    },
+    "consumer_outside_checkout": true,
+    "bootstrap_pinned_dependencies_and_new_AOT": true,
+    "Rust_build_not_used": true,
+    "supervised_groups_closed": 66,
+    "own_ISO_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "boots": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "58a547de27f899836a80c07a6d675b44566d16ab43532fc50911928d474727f5",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "1c421f5fefcbb5b178065a3cef517498d04062631b78407266ed0abd77b6e777",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "whole_1x_state_resumes": [
+      true,
+      true
+    ],
+    "no_GPU_refusal": true,
+    "deadline": {
+      "requested_seconds": 3,
+      "observed_wall_seconds": 3.6310725000221282,
+      "native_runner_observed_then_absent": true
+    }
+  },
+  "packaged_EFU": {
+    "result": {
+      "file": ".work/m7-closeout/2026-11-30/C214-macos/packaged-efu/result.json",
+      "sha256": "5e873edfb91536e0ed712772626483e536f3aafda0bd06c894384a74a4e09b30"
+    },
+    "source_commit": "5526f6f092548820a813f4fdea2ff8f482909655",
+    "archive_SHA256": "59282d0402d53a82ad08c8fa5aec7ee0c142b531720073929f884522f4bfa1d4",
+    "launcher_SHA256": "63380d2aa8351f95c6a76a2eb083153e5362fd8c62091d27e08d5f87413807e2",
+    "own_ISO_SHA256": "ffa70923e9d43f4e745046eb9050c88be74f43e74320239f9eb77d75fbe32c4d",
+    "GS_archive_SHA256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "runner_SHA256": "bf0f6cffba9d488de9ac0d18f35c71a4c7713e65738e1d01fa2060a005abc485",
+    "origin_SHA256": "6111759a53bd426a489b1ed046aa365b02568e40a582e1b36d14f2f157c72832",
+    "runs": {
+      "1": {
+        "cases": 192,
+        "mailbox_bytes": 55360,
+        "mailbox_SHA256": "5f4fd15157699574a685daf56985833a59f86e804f557557478f5da50923eb5b",
+        "log_SHA256": "e6ce81db1a2329160e5a3c94a1bd63d7723d8f8d8057014c20e6c07437b3d4ac",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "2": {
+        "cases": 192,
+        "mailbox_bytes": 55360,
+        "mailbox_SHA256": "5f4fd15157699574a685daf56985833a59f86e804f557557478f5da50923eb5b",
+        "log_SHA256": "e9c11de98bbd2f9a1540a2593f679539e72c6afd3dbb05107725e41795d1f8d4",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      }
+    },
+    "groups_closed": 5
+  },
+  "retail_consumer": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-11-30/C214-macos/check-retail.py",
+      "sha256": "a9d6174a82d13ef78b324d6dc5cbb42c8a993c70e2d69ad5b34869b01435570d"
+    },
+    "checkout_and_network_denied": true,
+    "private_states_outside_checkout": true,
+    "sequential_retail_launches_required_by_project_lock": true,
+    "games": {
+      "gow1": {
+        "result": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1-run2/result.json",
+          "sha256": "0409875b4c378aed13b4acfcddf47ca0b705990a734baaa06ca743152cc9fa61"
+        },
+        "serial": "SCUS_973.99",
+        "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "runner_SHA256": "8e000348b25d4cdbea7b62f92d513decc5085c5b46e12b8b6575651cc529e1a5",
+        "origin_SHA256": "f7c60df96f8f14a2003ce643a1cc3cd77beafaa474633d179c22988292843949",
+        "build_receipt": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1-run2/build-gs.stdout",
+          "sha256": "3d304c34c9a732e18d1082572a95ed369c814560c9bb9b033cd320b77a261ef4"
+        },
+        "checkout_denial": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1-run2/checkout-denied.stderr",
+          "sha256": "db1bb53f1d8a35f8dc449bb15738f4de183833d911ba90d5ba8964725b10075a"
+        },
+        "isolation_policy": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1-run2/isolation.sb",
+          "sha256": "c9ffb408262334b31af5ec60927bbd591633b33328f35ba9ebad47cb3e444669"
+        },
+        "test_processes": {
+          "checkout-denied": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1-run2/checkout-denied-process.json",
+            "sha256": "932f64572b7db7c02ca2e8ecdce99d400f91bc45af22b600fa31499f87b0a268"
+          },
+          "build-gs": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1-run2/build-gs-process.json",
+            "sha256": "e3658f1ae4949cba0372d1432c5f391cffe6ae91e5ad09bc8da72bc6b8bfea79"
+          },
+          "verify-gs": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1-run2/verify-gs-process.json",
+            "sha256": "a00d6e75ebf2b2504919c1b21528ebb18a41ab258921918f087b3b1355bb2da9"
+          },
+          "run-1x": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1-run2/run-1x-process.json",
+            "sha256": "ba16a98ea46e55ab5936f214ba37ab6e46548da38f2648b95b039a8e241b092a"
+          },
+          "run-2x": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1-run2/run-2x-process.json",
+            "sha256": "b4a21c7d01145dee8e931cb3a3ddb9ed5b41666efb53865c8d524fcc35defa85"
+          }
+        },
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 1500,
+            "EE_cycles": 7383114367,
+            "log": {
+              "file": ".work/m7-closeout/2026-11-30/C214-macos/retained-receipts/gow1-1x.log",
+              "sha256": "d96e09e0a369157df0bc226e23979fc8f7ed9eb9a6e75c96c0c741e0d44b3f02"
+            },
+            "actual_stop": "frame limit reached",
+            "interpreted_VU1": 0
+          },
+          {
+            "scale": 2,
+            "frames": 1500,
+            "EE_cycles": 7383114367,
+            "log": {
+              "file": ".work/m7-closeout/2026-11-30/C214-macos/retained-receipts/gow1-2x.log",
+              "sha256": "033bb6b025b62562b6d31b739ac7948e6c61b2c45b4b2d82c9ebc7c0bd39cfe7"
+            },
+            "actual_stop": "frame limit reached",
+            "interpreted_VU1": 0
+          }
+        ],
+        "copied_card": null,
+        "parallel_invocation_refused": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow1/build-gs.stderr",
+          "sha256": "3c04c8068b95ed4595153dafb9bc034a653399913c533dac57638e68cf116ef3"
+        }
+      },
+      "gow2": {
+        "result": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2-run2/result.json",
+          "sha256": "dc92c83089ca1775243b0542aff4433e7d54f048e7c547f0dc3170191c753656"
+        },
+        "serial": "SCUS_974.81",
+        "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "runner_SHA256": "4b60c1a704b5e05c57d6e4ab90090d2fd74cd8d630afc0af9ded80cc5f9d4e23",
+        "origin_SHA256": "8c7bc12c16648e704d51179804a435acd4ffba1eebf4f4e9040d80deb6c2a68a",
+        "build_receipt": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2-run2/build-gs.stdout",
+          "sha256": "d1e07f34d4fabfe9f513cd935690c715a539bf510eb174acde9f4ceda6bd3711"
+        },
+        "checkout_denial": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2-run2/checkout-denied.stderr",
+          "sha256": "db1bb53f1d8a35f8dc449bb15738f4de183833d911ba90d5ba8964725b10075a"
+        },
+        "isolation_policy": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2-run2/isolation.sb",
+          "sha256": "c9ffb408262334b31af5ec60927bbd591633b33328f35ba9ebad47cb3e444669"
+        },
+        "test_processes": {
+          "checkout-denied": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2-run2/checkout-denied-process.json",
+            "sha256": "df873e4ac44c53a3b26968f0150780b630145d6f28fd87f278282071285649e6"
+          },
+          "build-gs": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2-run2/build-gs-process.json",
+            "sha256": "4149053c11306ba27531df2d571598479ceb215b4112d1ab6eef1ae2f5f03a4c"
+          },
+          "verify-gs": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2-run2/verify-gs-process.json",
+            "sha256": "bb417f9785e09c20c54317297bb895cbd9295bf6474184ba3889d34fb6ece3fa"
+          },
+          "run-1x": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2-run2/run-1x-process.json",
+            "sha256": "4c4a8ac40e51777071283fbfe0ecd5e8dcea7ca54865ba4934ee60d2fab549ee"
+          },
+          "run-2x": {
+            "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2-run2/run-2x-process.json",
+            "sha256": "b2570e80eefa6407a4dd9382b99044ed3635737b9c0aa4c2a80949c73aa6d99b"
+          }
+        },
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 1500,
+            "EE_cycles": 7383114362,
+            "log": {
+              "file": ".work/m7-closeout/2026-11-30/C214-macos/retained-receipts/gow2-1x.log",
+              "sha256": "154489374c54ced78bc4aa453121f294840c29d0d1a777f1aaf8a38c065550ea"
+            },
+            "actual_stop": "frame limit reached",
+            "interpreted_VU1": 0
+          },
+          {
+            "scale": 2,
+            "frames": 1500,
+            "EE_cycles": 7383114362,
+            "log": {
+              "file": ".work/m7-closeout/2026-11-30/C214-macos/retained-receipts/gow2-2x.log",
+              "sha256": "12b963fea8a14779f468fafc27158dbd393e30855ae9b01fd7c959dc02ac0ee2"
+            },
+            "actual_stop": "frame limit reached",
+            "interpreted_VU1": 0
+          }
+        ],
+        "copied_card": {
+          "sha256_unchanged": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210",
+          "mtime_ns_unchanged": 1796081042274204108
+        },
+        "parallel_invocation_refused": {
+          "file": ".work/m7-closeout/2026-11-30/C214-macos/gow2/build-gs.stderr",
+          "sha256": "3c04c8068b95ed4595153dafb9bc034a653399913c533dac57638e68cf116ef3"
+        }
+      }
+    }
+  },
+  "limits": [
+    "Retained ad hoc candidate for the prepared Apple M4. Clean-host installation and Developer ID/notarization remain open.",
+    "The launcher contains 69 checkout path occurrences in Rust diagnostics. Local functional evidence only.",
+    "Synthetic ISO checks and 1,500-frame retail boots. Campaign, physical audio, window transitions and sustained FPS have separate gates.",
+    "This revision was not exercised on native Linux x86_64 or Windows x86_64."
+  ]
+}

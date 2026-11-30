@@ -279,19 +279,20 @@ by hash in the retained ZIP. A fresh extraction passes bootstrap, build,
 1×/2× boots, and 1× whole-state resumes.
 [Package proof and scope](../evidence/macos-metal-pinned-inputs.json).
 
-The `da975cd` ARM64 ZIP passed in a fresh extraction on the prepared Mac.
+The `5526f6f` ARM64 ZIP passed in a fresh extraction on the prepared Mac.
 The CLI uses the 4,008 pinned inputs to build a runner from a synthetic
 ISO. The package passes full 1× restores and timeout cleanup. A second
-synthetic ISO verifies all 176 EFU reads at Metal 1× and 2× in the
+synthetic ISO verifies all 192 EFU reads at Metal 1× and 2× in the
 same extraction. The CLI is signed ad hoc.
-[ZIP receipt](../evidence/macos-da975cd-candidate.json) ·
-[Previous candidate](../evidence/macos-d9cc484-candidate.json).
+The ZIP stays local because Rust diagnostics embed the checkout path.
+[ZIP receipt](../evidence/macos-5526f6f-candidate.json) ·
+[Previous candidate](../evidence/macos-da975cd-candidate.json).
 
-In separate state directories, the same CLI recompiles the GoW I and II
-ISOs and runs each title headless for 1,500 frames at Metal 1×/2×. The proof
-reuses tools from the prepared extraction. Installation on another Mac,
-physical audio, and sustained performance have their own gates.
-[C209 runs](../evidence/macos-da975cd-retail.json).
+In new state directories outside the checkout, the same CLI recompiles the
+GoW I and II ISOs and runs each title headless for 1,500 frames at Metal
+1×/2×. The retail processes use the tools from the prepared extraction, with
+the checkout and network denied. Installation on another Mac, physical audio,
+and sustained performance have their own gates. [C214 runs](../evidence/macos-5526f6f-candidate.json).
 
 After checking the inventory and running bootstrap, opt-in consumption uses
 the same CLI actions:

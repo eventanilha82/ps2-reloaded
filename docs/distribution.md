@@ -277,19 +277,20 @@ confere os 4.008 arquivos por hash no ZIP retido. Uma extração nova passa
 pelo bootstrap, build, boots a 1×/2× e retomadas integrais em 1×.
 [Prova do pacote e escopo](evidence/macos-metal-pinned-inputs.json).
 
-O ZIP ARM64 de `da975cd` passou em extração nova no Mac preparado.
+O ZIP ARM64 de `5526f6f` passou em extração nova no Mac preparado.
 A CLI usa os 4.008 insumos fixados para construir o runner de uma ISO
 sintética. Passam as retomadas integrais em 1× e o encerramento no
 timeout. Na mesma extração, uma segunda ISO sintética confirma as
-176 leituras de EFU em Metal 1× e 2×. A CLI usa assinatura ad hoc.
-[Recibo do ZIP](evidence/macos-da975cd-candidate.json) ·
-[Candidato anterior](evidence/macos-d9cc484-candidate.json).
+192 leituras de EFU em Metal 1× e 2×. A CLI usa assinatura ad hoc.
+O ZIP fica local porque os diagnósticos Rust incorporam o caminho do checkout.
+[Recibo do ZIP](evidence/macos-5526f6f-candidate.json) ·
+[Candidato anterior](evidence/macos-da975cd-candidate.json).
 
-Em estados separados, a mesma CLI recompila as ISOs de GoW I e II e roda
-cada título sem janela em Metal 1×/2× por 1.500 quadros. A prova reutiliza
-as ferramentas da extração preparada. Instalação em outro Mac, áudio
-físico e desempenho sustentado mantêm testes próprios.
-[Execuções C209](evidence/macos-da975cd-retail.json).
+Em estados novos fora do checkout, a mesma CLI recompila as ISOs de GoW I
+e II e roda cada título sem janela em Metal 1×/2× por 1.500 quadros. Os
+processos comerciais usam as ferramentas da extração preparada, com checkout
+e rede bloqueados. Instalação em outro Mac, áudio físico e desempenho
+sustentado mantêm testes próprios. [Execuções C214](evidence/macos-5526f6f-candidate.json).
 
 Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:

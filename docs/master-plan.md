@@ -661,6 +661,10 @@ esticar a saída não atende ao critério.
   a contagem EE coincide entre escalas. O cartão copiado de GoW II conserva
   hash e mtime.
   [Boots C209](evidence/macos-da975cd-retail.json).
+  O ZIP `5526f6f` confirma as 192 leituras da EFU e repete os quatro boots
+  comerciais em estados novos fora do checkout, com checkout e rede bloqueados.
+  Mesmo Mac preparado, com assinatura ad hoc. A revisão encontrou o caminho
+  do checkout no binário, então a prova fica local. [Candidato C214](evidence/macos-5526f6f-candidate.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

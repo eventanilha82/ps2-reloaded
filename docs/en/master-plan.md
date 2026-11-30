@@ -658,6 +658,10 @@ stretched output does not satisfy the requirement.
   frames per scale. The EE cycle count matches across scales for each title.
   The GoW II card copy retains its hash and modification time.
   [C209 boots](../evidence/macos-da975cd-retail.json).
+  ZIP `5526f6f` confirms all 192 EFU reads and repeats the four retail boots in
+  new state directories outside the checkout, with the checkout and network
+  denied. Same prepared Mac, ad hoc signing. Review found the checkout path
+  in the binary, so the artifact stays local. [C214 candidate](../evidence/macos-5526f6f-candidate.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
