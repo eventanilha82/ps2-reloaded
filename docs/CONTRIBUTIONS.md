@@ -183,9 +183,11 @@ desenhos marcam escritas efetivas e cópias transportam a classificação junto
 à origem congelada. O bilinear de fontes renderizadas elegíveis consulta
 texel e fase da origem em vez de reutilizar a fase do destino. A seleção
 considera dependências por canal, AEM, paleta e taps com peso não nulo.
-Conservar POINT e feedback existentes; serializar mapas em v7 e carregar
+O C34 conserva POINT e feedback, serializa mapas em v7 e carrega
 v6 ampliado como desconhecido. O controle legado reproduz o desvio bilinear
-em 2×; um diagnóstico POINT/STQ em 3× permanece aberto nos dois caminhos.
+em 2×. O C164 resolve as divergências de identidade pontual registradas
+no C34 ao avaliar o plano UV/STQ na grade inteira de subpixels.
+[Amostragem pontual](evidence/gs-point-triangle.json).
 [Evidência e limites](evidence/gpu-source-provenance.json).
 Estado: regressões, revisão independente, integração e replays verificados.
 Comparar cenas com referência e resolver o custo antes do envio upstream:

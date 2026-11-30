@@ -437,9 +437,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   retomada preserva estado e clock IOP e confere o PCM com a captura do PCSX2.
   Faltam ampliar a cobertura nos jogos, avaliar interpolação/envelope e
   conferir escuta, AV sync e clocks. [Prova do componente](evidence/spu2-core1-restore.json).
-- [ ] No renderer vigente, resolver o controle POINT/STQ em 3× e validar
-  capacidade/alocação das listas de bins; cargas extremas precisam de divisão
-  ou recusa explícita, mantendo a ordem.
+- [x] Corrigir a amostragem pontual de triângulos em 3× no PS2 Web Recomp.
+  Identidade UV/STQ e perspectiva STQ com e sem AA1 passam em 2–8× no M4.
+  O controle original e a perspectiva também passam em 1×.
+  [Evidência](evidence/gs-point-triangle.json).
+- [ ] Validar a capacidade e a alocação das listas de bins no PS2 Web Recomp.
+  Cargas extremas precisam de divisão ou recusa explícita, mantendo a ordem.
 - [ ] Retirar componentes substituídos após aceitação, mantendo o projeto
   enxuto e as evidências/histórico recuperáveis.
 

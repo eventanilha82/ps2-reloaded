@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "contribution": "C164",
+  "base_commit": "e8261f1ed25ee0095669f61e32c6ba144b7611d7",
+  "scope": "PS2 Web Recomp point-filtered triangles on Apple M4 via wgpu/Metal. Owned synthetic inputs and GPU VRAM readback.",
+  "pins": {
+    "ps2_web_recomp": "e026b971324068773eed88bf502437de9e581b6b",
+    "wgpu_native": "v29.0.1.1",
+    "reference_pcsx2": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3"
+  },
+  "inputs": [
+    {
+      "file": "patches/ps2-web-recomp-aa1.toml",
+      "sha256": "548002cac9b563c8c3b6146ff65c230a7158cbba7b9043bf85a4915d8c7e595c"
+    },
+    {
+      "file": "tests/gs_target_sampling.cpp",
+      "sha256": "62a04756f101bf58edb802f90b9bff00308eedfff15f97984e5e835c30e5840b"
+    },
+    {
+      "file": "tests/fixtures/texture-filter-reference.txt",
+      "sha256": "27ef3612e04eaa3bd35aca7e4825141e22a4cab2cf07af50c89c9ccfe0bf3aec"
+    },
+    {
+      "file": ".work/m6-point-stq/2026-11-29/C164/area/gs.wgsl",
+      "sha256": "d3cb89ad827eebf2ab2f4177b90922957098ab1974407d5da0f466e8d9ebd5b3"
+    },
+    {
+      "file": ".work/m6-point-stq/2026-11-29/C164/area/gs_aa1.wgsl",
+      "sha256": "411bc1be9f4c7338bf59e80d9f4dc1f8c3db85dba93d7849ea42924acee550cb"
+    }
+  ],
+  "comparison": {
+    "scales": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "identity_32x32_before": [
+      0,
+      0,
+      48,
+      0,
+      116,
+      96,
+      108,
+      0
+    ],
+    "identity_32x32_after": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "identity_41x32_before": [
+      196,
+      392,
+      584,
+      784,
+      1052,
+      1176,
+      1532,
+      1568
+    ],
+    "identity_41x32_after_at_2x_through_8x": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "perspective_before": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      8,
+      0,
+      0
+    ],
+    "perspective_after": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "point_comparisons": 337016,
+    "matrix_comparisons_including_point": 11612096,
+    "independent_bilinear_fixture_rgba_comparisons": 65536,
+    "matrix": "Sampling by point and bilinear, all phases, source classifications and feedback. Existing PCSX2 bilinear texture fixture replayed for points and AA1 triangles.",
+    "point_oracles": "Raw identity copy and integer-ratio STQ for sheared triangles in two windings, signed REPEAT, varying Q and Q=0.",
+    "baseline_receipt": {
+      "file": ".work/m6-point-stq/2026-11-29/C164/final-control-results.json",
+      "sha256": "fc924ce78175987adc454f4c0297ba945a72f13e1d6b3ce538587c79791d1b1f"
+    },
+    "candidate_receipt": {
+      "file": ".work/m6-point-stq/2026-11-29/C164/accepted-results.json",
+      "sha256": "2ef0f38e7e3aa5bd5ddb39772f55d5f02c784807ea89bc0957e155402454962d"
+    }
+  },
+  "negative_controls": [
+    {
+      "change": "Use the pre-rounded inverse area",
+      "scale": 2,
+      "identity_41x32_mismatches": 692,
+      "log": {
+        "file": ".work/m6-point-stq/2026-11-29/C164/reciprocal-area-points-2x.log",
+        "sha256": "cd98e64051c2c83d69940e972359eb6cd3ebabbc9ec00b2462c0c05a312a1058"
+      }
+    },
+    {
+      "change": "Use floating sample position in the texture plane",
+      "scale": 5,
+      "perspective_mismatches": 4,
+      "exact_boundary": "T/Q times 64 = 12987/1443 = 9",
+      "log": {
+        "file": ".work/m6-point-stq/2026-11-29/C164/texture-plane-points-5x.log",
+        "sha256": "6b4dccfcc5f0510ae82bcfa476687345246c6fe90f2e4648004f8a885e6896b9"
+      }
+    },
+    {
+      "change": "Keep S/T scaled when Q=0",
+      "scale": 2,
+      "perspective_mismatches": 1536,
+      "log": {
+        "file": ".work/m6-point-stq/2026-11-29/C164/negative-zero-q-points-2x.log",
+        "sha256": "758ad257a73244cd63ce8a9a61f3c591034fbb3c27b2ae889d1a824499129d6c"
+      }
+    }
+  ],
+  "native_1x_reference": {
+    "runner": "PCSX2 v2.8.2 stock GS runner, SW renderer at 1x",
+    "runner_sha256": "84aa22a8c3d7e2a83f17166f2ffd6e9d1a2e9f328b1d9692f2ec2b11de4839c7",
+    "draw": "41x32 triangle. STQ and FST vary with and without AA1. Compare the 10x10 interior of each tile.",
+    "exit": 0,
+    "render_target": {
+      "file": ".work/m6-point-stq/2026-11-29/C164/reference-triangles/raw-rt/00004_f00000_rt1_00000_C_32.png",
+      "sha256": "4ad5d30dfa2653d79e39f13122d0673445f05864421eadfd9f5736cf59b87d9b"
+    },
+    "rt_receipt": {
+      "file": ".work/m6-point-stq/2026-11-29/C164/reference-triangles/pixels-rt-result.json",
+      "sha256": "84038e26b3d9df05b4156311048b54005cfffc1f9c5f909283a192da928df98e"
+    },
+    "whole_frame_anchor_receipt": {
+      "file": ".work/m6-point-stq/2026-11-29/C164/reference-triangles/pixels-result.json",
+      "sha256": "13cae6138ca9fca5d4d6029748480af9fcd7be7778840e433eb68e0e3e28b194"
+    },
+    "whole_frame_anchor_pixels": 100,
+    "previous_x_texel_at_exact_boundary": 400,
+    "identity_at_positive_1_over_16_bias": 400,
+    "synthetic_dump": {
+      "file": ".work/m6-point-stq/2026-11-29/C164/reference-triangles/triangle.gs",
+      "sha256": "83d67cb63b3bed3cf4565ba8ae07c75cf8f29b93cdc0054aa90674c0b9014b5d"
+    },
+    "generator": {
+      "file": ".work/m6-point-stq/2026-11-29/C164/reference-triangles.py",
+      "sha256": "8b1cc252711021c653075360d59e996aa137f84c9b0e027788d66faab073e2a8"
+    },
+    "capture_command": "pcsx2-gsrunner-stock -surfaceless -renderer sw -loop 1 -dump rt -dumprange 4,1 -dumprangef 0,1 -dumpdir OUTPUT triangle.gs"
+  },
+  "reproduce": "Run python3 scripts/gs_smoke.py --build-dir STAGED_RUNNER_DIRECTORY --gpu --max-scale 8. The focused target-sampling binary supports --point-identity with PS2_SCALE=1 through 8 and PS2_DECODE=0.",
+  "acceptance": "Synthetic sampling in the PS2 Web Recomp path. Interactive GoW scene fidelity, sustained performance and extreme bin capacity have separate gates."
+}

@@ -608,10 +608,15 @@ An older cache needs `refresh-runtime` before requesting scale >1×; refusal occ
 before opening the game. Changing N on an updated runner does not recompile
 EE/VU. [Measured scope and actual pixels](performance.md#resolution).
 Scales above 1× are experimental. C34 fixes the phase of eligible rendered
-sources in bilinear copies, including triangles. A synthetic POINT/STQ
-identity control at 3× still has 48 mismatches, identical to the previous
-path. POINT and feedback retain their filters; complete upscaled fidelity
-and sustained FPS remain open.
+sources in bilinear copies, including triangles. For point-sampled
+triangles above 1×, C164 divides by the triangle area directly to calculate
+UV/STQ gradients and evaluates the plane on the integer subpixel grid.
+S, T and Q keep a common scale until division. Identity and perspective
+match the oracle at 2–8× on the Apple M4, with and without AA1. At 1×, PCSX2
+software selects the previous X texel at the exact boundary of the 41×32
+control. The original 32×32 identity and perspective tests also pass at
+1× in PS2 Web Recomp.
+[Evidence](../evidence/gs-point-triangle.json).
 
 Mipmaps, feedback alpha, full interlacing/timing, scene coverage and sustained
 performance remain under validation.

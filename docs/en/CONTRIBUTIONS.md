@@ -177,9 +177,11 @@ actual writes and copies carry classification with their frozen source.
 Eligible rendered-source bilinear filtering uses source texel and phase
 instead of reusing the destination phase. Eligibility covers per-channel
 dependencies, AEM, palette indices and taps with nonzero weights.
-Retain existing POINT and feedback paths; serialize masks in v7 and treat
-upscaled v6 states as unknown. The legacy control reproduces bilinear
-errors at 2×; a POINT/STQ identity diagnostic at 3× remains open in both paths.
+C34 retains POINT and feedback, serializes masks in v7 and treats upscaled
+v6 states as unknown. The legacy control reproduces bilinear errors at 2×.
+C164 resolves the point-identity mismatches recorded in C34 by evaluating
+the UV/STQ plane on the integer subpixel grid.
+[Point sampling](../evidence/gs-point-triangle.json).
 [Evidence and limits](../evidence/gpu-source-provenance.json).
 Status: regressions, independent review, integration and replays verified.
 Compare reference scenes and resolve cost before upstream submission:

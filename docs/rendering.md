@@ -620,10 +620,15 @@ Um cache anterior precisa de `refresh-runtime` antes de pedir escala >1×;
 essa recusa ocorre antes de abrir o jogo. Mudar apenas N num runner atualizado
 não recompila EE/VU. [Escopo medido e pixels efetivos](performance.md#resolução).
 Escalas acima de 1× são experimentais. C34 corrige a fase de cópias
-bilineares de fontes renderizadas elegíveis, incluindo triângulos. O
-controle sintético de identidade POINT/STQ em 3× ainda apresenta 48
-divergências, iguais às do caminho anterior. POINT e feedback conservam
-seu filtro; fidelidade ampliada completa e FPS sustentado continuam abertos.
+bilineares de fontes renderizadas elegíveis, incluindo triângulos. Na
+amostragem pontual de triângulos acima de 1×, C164 calcula as derivadas
+UV/STQ por divisão direta pela área e avalia o plano na grade inteira de
+subpixels. S, T e Q mantêm a mesma escala até a divisão. No Apple M4,
+identidade e perspectiva coincidem com o oráculo em 2–8×, com e sem AA1.
+Em 1×, o PCSX2 em software escolhe o texel anterior em X na fronteira
+exata do controle de 41×32. O controle original de 32×32 e a perspectiva
+também passam em 1× no PS2 Web Recomp.
+[Evidência](evidence/gs-point-triangle.json).
 
 Mipmaps, alpha de feedback, entrelaçamento/timing completos, cobertura de
 cenas e desempenho sustentado continuam em validação.

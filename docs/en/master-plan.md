@@ -432,9 +432,12 @@ and full campaigns explicit.
   IOP clock and checks PCM against the PCSX2 capture. Broader game coverage,
   interpolation and envelopes, listening, AV sync and clocks still need
   validation. [Component proof](../evidence/spu2-core1-restore.json).
-- [ ] For the current renderer, resolve the POINT/STQ control at 3× and
-  validate bin-list capacity/allocation; extreme loads need splitting or
-  explicit refusal while retaining order.
+- [x] Fix 3× triangle point sampling in PS2 Web Recomp. UV/STQ identity and
+  perspective STQ with and without AA1 pass at 2–8× on the M4. The original
+  identity control and the perspective test also pass at 1×.
+  [Evidence](../evidence/gs-point-triangle.json).
+- [ ] Validate bin-list capacity and allocation in PS2 Web Recomp. Extreme
+  loads need splitting or explicit refusal while preserving order.
 - [ ] Retire replaced components after acceptance, keeping the project small
   and its evidence/history recoverable.
 

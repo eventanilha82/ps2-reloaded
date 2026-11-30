@@ -1626,7 +1626,7 @@ void stats() {
 [[files]]
 path = "gpu/gs.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "b511680666ca8b008d05e99eab3f41a4cf4d4dc32b76a526b81a071ed182198e"
+after_sha256 = "d3cb89ad827eebf2ab2f4177b90922957098ab1974407d5da0f466e8d9ebd5b3"
 
 [[files.edits]]
 before = '''
@@ -2653,11 +2653,59 @@ after = '''
 
 @compute @workgroup_size(64)
 '''
+
+[[files.edits]]
+before = '''
+fn z_at(p: u32, d: f32) -> u32 {
+'''
+after = '''
+fn point_grid(x: i32, y: i32, k: u32) -> vec2<f32> {
+    return vec2<f32>(vec2<i32>(x, y) * i32(SCALE) + vec2<i32>(i32(k % SCALE), i32(k / SCALE)));
+}
+
+fn triangle_point_texture(p: u32, s: Setup, a: vec2<f32>, ab: vec2<f32>, ac: vec2<f32>,
+                          grid: vec2<f32>, fallback: vec4<f32>) -> vec4<f32> {
+    let origin = vertex_tex(p, 0u).xyz;
+    let d1 = vertex_tex(p, 1u).xyz - origin;
+    let d2 = vertex_tex(p, 2u).xyz - origin;
+    let area = ab.x * ac.y - ab.y * ac.x;
+    let dx = (d1 * ac.y - d2 * ab.y) / area;
+    let dy = (d2 * ab.x - d1 * ac.x) / area;
+    let scale = f32(SCALE);
+    // Evaluate directly on the integer sample grid. Keep S, T and Q in
+    // the same units until division so a non-power-of-two scale cancels.
+    let delta = grid - a * scale;
+    let tex = origin * scale + dx * delta.x + dy * delta.y;
+    if (!all(abs(tex) <= vec3<f32>(0x1.fffffep+127f))) {
+        return fallback;
+    }
+    // UV and the existing Q=0 fallback require native units.
+    if (has(s, F_FST) || tex.z == 0.0) {
+        return vec4<f32>(tex / scale, fallback.w);
+    }
+    return vec4<f32>(tex, fallback.w);
+}
+
+fn z_at(p: u32, d: f32) -> u32 {
+'''
+
+[[files.edits]]
+before = '''
+            let t = vertex_tex(p, 0u) + (vertex_tex(p, 1u) - vertex_tex(p, 0u)) * w1 + (vertex_tex(p, 2u) - vertex_tex(p, 0u)) * w2;
+'''
+after = '''
+            var t = vertex_tex(p, 0u) + (vertex_tex(p, 1u) - vertex_tex(p, 0u)) * w1 + (vertex_tex(p, 2u) - vertex_tex(p, 0u)) * w2;
+            if (SCALE > 1u && has(s, F_TME) && !has(s, F_BILINEAR)) {
+                t = triangle_point_texture(p, s, vec2<f32>(x0, y0), vec2<f32>(x1 - x0, y1 - y0), vec2<f32>(x2 - x0, y2 - y0),
+                                             point_grid(x, y, k), t);
+            }
+'''
+
 [[files]]
 path = "gpu/gs.wgsl"
 output = "gpu/gs_aa1.wgsl"
 before_sha256 = "c62c18e181f3ee9c7a97c5a30f86fb8fc71eec603807af95a4d7bbd46b4d03ee"
-after_sha256 = "b0d8e6867b0ca8fb27ed070e340972aee8b972b9f9de8285ac3d83138967eaea"
+after_sha256 = "411bc1be9f4c7338bf59e80d9f4dc1f8c3db85dba93d7849ea42924acee550cb"
 
 [[files.edits]]
 before = '''
@@ -3960,4 +4008,63 @@ after = '''
 }
 
 @compute @workgroup_size(64)
+'''
+
+[[files.edits]]
+before = '''
+fn z_at(p: u32, d: f32) -> u32 {
+'''
+after = '''
+fn point_grid(x: i32, y: i32, k: u32) -> vec2<f32> {
+    return vec2<f32>(vec2<i32>(x, y) * i32(SCALE) + vec2<i32>(i32(k % SCALE), i32(k / SCALE)));
+}
+
+fn triangle_point_texture(p: u32, s: Setup, a: vec2<f32>, ab: vec2<f32>, ac: vec2<f32>,
+                          grid: vec2<f32>, fallback: vec4<f32>) -> vec4<f32> {
+    let origin = vertex_tex(p, 0u).xyz;
+    let d1 = vertex_tex(p, 1u).xyz - origin;
+    let d2 = vertex_tex(p, 2u).xyz - origin;
+    let area = ab.x * ac.y - ab.y * ac.x;
+    let dx = (d1 * ac.y - d2 * ab.y) / area;
+    let dy = (d2 * ab.x - d1 * ac.x) / area;
+    let scale = f32(SCALE);
+    // Evaluate directly on the integer sample grid. Keep S, T and Q in
+    // the same units until division so a non-power-of-two scale cancels.
+    let delta = grid - a * scale;
+    let tex = origin * scale + dx * delta.x + dy * delta.y;
+    if (!all(abs(tex) <= vec3<f32>(0x1.fffffep+127f))) {
+        return fallback;
+    }
+    // UV and the existing Q=0 fallback require native units.
+    if (has(s, F_FST) || tex.z == 0.0) {
+        return vec4<f32>(tex / scale, fallback.w);
+    }
+    return vec4<f32>(tex, fallback.w);
+}
+
+fn z_at(p: u32, d: f32) -> u32 {
+'''
+
+[[files.edits]]
+before = '''
+            let t = vertex_tex(p, 0u) + (vertex_tex(p, 1u) - vertex_tex(p, 0u)) * w1 + (vertex_tex(p, 2u) - vertex_tex(p, 0u)) * w2;
+'''
+after = '''
+            var t = vertex_tex(p, 0u) + (vertex_tex(p, 1u) - vertex_tex(p, 0u)) * w1 + (vertex_tex(p, 2u) - vertex_tex(p, 0u)) * w2;
+            if (SCALE > 1u && has(s, F_TME) && !has(s, F_BILINEAR)) {
+                t = triangle_point_texture(p, s, vec2<f32>(x0, y0), vec2<f32>(x1 - x0, y1 - y0), vec2<f32>(x2 - x0, y2 - y0),
+                                             point_grid(x, y, k), t);
+            }
+'''
+
+[[files.edits]]
+before = '''
+        let tex = vertex_tex(p, 0u) + (vertex_tex(p, 1u) - vertex_tex(p, 0u)) * w1 + (vertex_tex(p, 2u) - vertex_tex(p, 0u)) * w2;
+'''
+after = '''
+        var tex = vertex_tex(p, 0u) + (vertex_tex(p, 1u) - vertex_tex(p, 0u)) * w1 + (vertex_tex(p, 2u) - vertex_tex(p, 0u)) * w2;
+        if (SCALE > 1u && has(s, F_TME) && !has(s, F_BILINEAR)) {
+            tex = triangle_point_texture(p, s, a, b - a, c - a,
+                                         point_grid(x, y, k), tex);
+        }
 '''

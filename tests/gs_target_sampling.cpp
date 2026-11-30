@@ -204,23 +204,28 @@ gs::State image_state(bool sprite,bool aa1,bool fst,bool feedback,bool linear=tr
     if(aa1)c.alpha=(2ull<<2)|(2ull<<4)|(2ull<<6)|(128ull<<32);
     return s;
 }
-void image_draw(const gs::State &s,bool sprite,bool fst,unsigned offset,unsigned color=128) {
+void image_draw(const gs::State &s,bool sprite,bool fst,unsigned offset,unsigned color=128,
+                unsigned triangle_width=32) {
     std::array<gs::Vertex,3> v{};
     for(auto &p:v){p.r=p.g=p.b=color;p.a=128;p.q=1;p.z=100;}
     if(sprite){v[1].x=v[1].y=512;}
-    else{v[1].x=512;v[2].y=512;}
+    else{v[1].x=16*triangle_width;v[2].y=512;}
     const unsigned half=s.ctx[0].tex1?8:0;
     for(auto &p:v){p.u=p.x+half+16*offset;p.v=p.y+half;p.s=(float(p.x)/16+float(half)/16+offset)/64;p.t=(float(p.y)/16+float(half)/16)/64;}
     ++gs::g_setup_generation;gpu::draw(s,v.data(),sprite?2:3);
 }
-void identity(bool point=false){
+void identity(bool point=false,unsigned triangle_width=32){
     const auto before=wrong;
-    for(unsigned primitive=0;primitive<3;++primitive)for(bool fst:{false,true}){
+    const unsigned first_primitive=triangle_width==32?0:1;
+    const unsigned first_pixel=triangle_width==32?2:1;
+    for(unsigned primitive=first_primitive;primitive<3;++primitive)for(bool fst:{false,true}){
         const bool linear=!point;
         initialize(1);const bool sprite=primitive==0,aa1=primitive==2;
-        auto s=image_state(sprite,aa1,fst,false,linear);image_draw(s,sprite,fst,0);
+        auto s=image_state(sprite,aa1,fst,false,linear);image_draw(s,sprite,fst,0,128,triangle_width);
+        require(!gpu::g_batch.prims.empty() && gpu::g_batch.aa1 == aa1, "identity raster path");
         std::vector<unsigned> result,clut;unsigned effective;gpu::read_state(result,effective,clut);
-        for(unsigned y=2;y<11;++y)for(unsigned x=2;x<11;++x)for(unsigned k=0;k<phases;++k){
+        require(effective == scale, "identity readback scale");
+        for(unsigned y=first_pixel;y<11;++y)for(unsigned x=first_pixel;x<11;++x)for(unsigned k=0;k<phases;++k){
             const auto src=std::size_t(gs::address32(0x100,1,x,y)/4)*phases+k;
             const auto dst=std::size_t(gs::address32(0x3000,1,x,y)/4)*phases+k;
             if(result[dst]!=pixels[src]&&wrong++<8)
@@ -228,7 +233,60 @@ void identity(bool point=false){
             ++samples;
         }
     }
-    std::printf("[sampling] %s identity sprite/triangle/AA1 STQ/FST mismatches=%llu\n",point?"point diagnostic":"bilinear",wrong-before);
+    std::printf("[sampling] %s identity STQ/FST width=%u mismatches=%llu\n",
+                point?"point":"bilinear",triangle_width,wrong-before);
+}
+void point_perspective() {
+    const auto before = wrong;
+    constexpr std::array<std::array<int, 2>, 3> xy{{{4, 4}, {36, 4}, {12, 36}}};
+    for (bool aa1 : {false, true}) for (bool reverse : {false, true})
+    for (bool zero_q : {false, true}) for (int bias : {-1, 1}) {
+        initialize(1);
+        auto state = image_state(false, aa1, false, false, false);
+        state.ctx[0].clamp = 0; // REPEAT, including negative S.
+        std::array<gs::Vertex, 3> vertices{};
+        for (unsigned i = 0; i < xy.size(); ++i) {
+            auto &vertex = vertices[i];
+            const auto [x, y] = xy[i];
+            vertex.x = 16 * x;
+            vertex.y = 16 * y;
+            vertex.q = zero_q ? 0.0f : float(256 + 2 * x + y) / 256;
+            vertex.s = float(256 * (x - 15) + 64 * y + bias) / (256 * 64);
+            vertex.t = float(256 * (y + 5) - 64 * x - bias) / (256 * 64);
+            vertex.z = 100;
+            vertex.r = vertex.g = vertex.b = vertex.a = 128;
+        }
+        if (reverse) std::swap(vertices[1], vertices[2]);
+        ++gs::g_setup_generation;
+        gpu::draw(state, vertices.data(), static_cast<int>(vertices.size()));
+        require(!gpu::g_batch.prims.empty() && gpu::g_batch.aa1 == aa1, "perspective raster path");
+        std::vector<unsigned> result, clut;
+        unsigned effective;
+        gpu::read_state(result, effective, clut);
+        require(effective == scale, "perspective readback scale");
+        const int n = static_cast<int>(scale);
+        auto floor_ratio = [](int numerator, int denominator) {
+            const int quotient = numerator / denominator;
+            return quotient - (numerator % denominator < 0);
+        };
+        for (unsigned y = 7; y < 13; ++y) for (unsigned x = 9; x < 17; ++x)
+        for (unsigned k = 0; k < phases; ++k) {
+            // Evaluate the vertex planes in integer phase units before S/Q and T/Q.
+            const int sx = int(x) * n + int(k % scale);
+            const int sy = int(y) * n + int(k / scale);
+            const int q = zero_q ? 256 * n : 256 * n + 2 * sx + sy;
+            const int u = floor_ratio(256 * (sx - 15 * n) + 64 * sy + bias * n, q);
+            const int v = floor_ratio(256 * (sy + 5 * n) - 64 * sx - bias * n, q);
+            const auto src = std::size_t(gs::address32(0x100, 1, u & 63, v & 63) / 4) * phases + k;
+            const auto dst = std::size_t(gs::address32(0x3000, 1, x, y) / 4) * phases + k;
+            if (result[dst] != pixels[src] && wrong++ < 8) {
+                std::fprintf(stderr, "[sampling] perspective AA1=%u reverse=%u Q0=%u bias=%d x=%u y=%u k=%u got=%08X expected=%08X\n",
+                             aa1, reverse, zero_q, bias, x, y, k, result[dst], pixels[src]);
+            }
+            ++samples;
+        }
+    }
+    std::printf("[sampling] point perspective triangle/AA1 mismatches=%llu\n", wrong - before);
 }
 void feedback(){
     const auto before=wrong;
@@ -279,8 +337,11 @@ int main(int argc,char **argv){
         scale=gpu::g_scale;phases=scale*scale;palette.resize(512);
         for(unsigned i=0;i<palette.size();++i)palette[i]=hash(i+55);
         const bool point=argc==2&&std::string(argv[1])=="--point-identity";
-        if(point)identity(true);
-        else {matrix();identity();feedback();own_word();}
+        if(!point){matrix();identity();feedback();own_word();}
+        identity(true);
+        // The 41×32 control exercises enhanced sampling at exact texel ties.
+        if (scale > 1) identity(true,41);
+        point_perspective();
         require(!wrong,"source sampling differs");
         if(scale>1&&!point)require(physical_channels&&native_channels,"both source classifications must execute");
         std::printf("[sampling] passed scale=%u samples=%llu physical_channels=%llu native_channels=%llu\n",scale,samples,physical_channels,native_channels);
