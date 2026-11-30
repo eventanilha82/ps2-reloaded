@@ -1,7 +1,10 @@
 """Container/identity and inventory controls; headers are owned data, never code."""
 import json
-from pathlib import Path
+import os
+from pathlib import Path, PureWindowsPath
+import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -29,6 +32,47 @@ def own_header(target):
 
 
 class NativePackageTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('cargo'), 'requires Cargo')
+    def test_packaged_rust_flags_preserve_effective_cargo_config(self):
+        cargo = [shutil.which('cargo')]
+        version = subprocess.check_output([*cargo, '--version', '--verbose'], text=True, timeout=30)
+        target, = [line.removeprefix('host: ') for line in version.splitlines() if line.startswith('host: ')]
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch) / 'checkout with spaces'
+            config = root / '.cargo/config.toml'
+            config.parent.mkdir(parents=True)
+            environment = {key: value for key, value in os.environ.items() if not key.endswith('RUSTFLAGS')}
+            environment['CARGO_HOME'] = str(Path(scratch) / 'cargo-home')
+            caller_build = Path(scratch) / 'caller-build'
+            environment['CARGO_BUILD_BUILD_DIR'] = str(caller_build)
+            build = '[build]\nrustflags = ["--cfg", "build_setting"]\n'
+            targets = (f'[target.{target}]\nrustflags = ["--cfg", "target_setting"]\n'
+                       '[target."cfg(all())"]\nrustflags = ["--cfg", "cfg_setting"]\n')
+            remaps = [f'--remap-path-prefix={prefix}=.' for prefix in dict.fromkeys((str(root), root.as_posix()))]
+            for settings, expected in ((build, ['--cfg', 'build_setting']),
+                                       (build + targets, ['--cfg', 'target_setting', '--cfg', 'cfg_setting'])):
+                with self.subTest(expected=expected):
+                    config.write_text(settings, encoding='utf-8')
+                    output = common.release_cargo_environment(root, target, cargo, env=environment)
+                    flags = output['CARGO_ENCODED_RUSTFLAGS'].split('\x1f')
+                    self.assertCountEqual(flags[:-len(remaps)], expected)
+                    self.assertEqual(flags[-len(remaps):], remaps)
+                    self.assertEqual(output['CARGO_BUILD_BUILD_DIR'], str(caller_build))
+                    self.assertFalse(caller_build.exists())
+
+    def test_launcher_checkout_path_guard_checks_bytes_in_both_path_encodings(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / 'owned-launcher'
+            root = PureWindowsPath('C:/build area/checkout')
+            path.write_bytes(f'{root}-tools\\src\\util.rs\0./.cache/cargo/registry/source.rs'.encode())
+            common.verify_launcher_checkout_path(path, root)
+            for prefix in (f'{root}\\src\\lib.rs', f'{root.as_posix()}/src/lib.rs', f'{root}\0', str(root)):
+                for encoding in ('utf-8', 'utf-16-le'):
+                    with self.subTest(prefix=prefix, encoding=encoding):
+                        path.write_bytes(b'OWNED' + prefix.encode(encoding))
+                        with self.assertRaisesRegex(ValueError, 'embeds its checkout path'):
+                            common.verify_launcher_checkout_path(path, root)
+
     def test_header_identity_refuses_other_architecture_DLL_and_truncation(self):
         with tempfile.TemporaryDirectory() as scratch:
             path = Path(scratch) / 'own-container'

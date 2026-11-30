@@ -42,6 +42,8 @@ it does not cross-compile. Cargo receives an explicit target and the packager
 selects the executable from that same directory. `package_common.py` shares
 publishable payload copies, target-resolved notices, SHA-256 and verification.
 `package_macos.py` retains schema1 and ad hoc signing.
+The CLI build remaps the checkout path in Rust diagnostics. The packager
+checks the newly built executable bytes before archiving it.
 
 Linux produces TAR.GZ and a shell wrapper; Windows produces ZIP and uses
 `bin/ps2-reloaded.exe --project .` from the extracted installation. Schema2

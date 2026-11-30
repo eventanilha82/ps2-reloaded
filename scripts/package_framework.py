@@ -16,7 +16,8 @@ import zipfile
 
 sys.dont_write_bytecode = True
 from package_common import (copy_regular, digest, file_inventory, package_member,
-                            rust_notices, verify_inventory)
+                            release_cargo_environment, rust_notices, verify_inventory,
+                            verify_launcher_checkout_path)
 from repo_check import check
 from workspace_paths import private_path
 
@@ -141,12 +142,14 @@ def build():
     environment = dict(os.environ, CARGO_HOME=str(ROOT / '.cache/cargo'),
                        CARGO_TARGET_DIR=str(ROOT / 'target'), RUSTUP_AUTO_INSTALL='0')
     cargo = ['cargo.exe'] if windows else [str(ROOT / 'scripts/cargo.sh')]
+    environment = release_cargo_environment(ROOT, target, cargo, env=environment)
     subprocess.run([*cargo, 'build', '--release', '--locked', '--target', target, '-p', 'ps2-reloaded'],
                    cwd=ROOT, env=environment, check=True, timeout=600)
     binary = ROOT / 'target' / target / 'release' / Path(member).name
     if binary.is_symlink() or not binary.is_file():
         raise ValueError('Native release launcher is absent or linked')
     verify_binary(binary, name)
+    verify_launcher_checkout_path(binary, ROOT)
     dependencies = inspect_dependencies(binary, name)
     work = ROOT / '.work/m7-package' / str(time.time_ns())
     output = work / ('ps2-reloaded-' + name)

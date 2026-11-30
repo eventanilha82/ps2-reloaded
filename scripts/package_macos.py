@@ -16,7 +16,8 @@ import macos_gs_dependencies
 import stage_macos_tools
 from workspace_paths import private_path
 from package_common import (copy_regular, digest, file_inventory, package_member,
-                            rust_notices, verify_inventory)
+                            release_cargo_environment, rust_notices, verify_inventory,
+                            verify_launcher_checkout_path)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -158,11 +159,15 @@ def build(gs_source_archive=None, *, gs_input_package=None):
     names, errors = check(ROOT)
     if errors:
         raise ValueError('\n'.join(errors))
-    subprocess.run([str(ROOT / 'scripts/cargo.sh'), 'build', '--release', '--locked', '--target', 'aarch64-apple-darwin',
-                    '-p', 'ps2-reloaded'], cwd=ROOT, check=True, timeout=600)
-    binary = ROOT / 'target/aarch64-apple-darwin/release/ps2-reloaded'
+    target = 'aarch64-apple-darwin'
+    cargo = [str(ROOT / 'scripts/cargo.sh')]
+    environment = release_cargo_environment(ROOT, target, cargo)
+    subprocess.run([*cargo, 'build', '--release', '--locked', '--target', target, '-p', 'ps2-reloaded'],
+                   cwd=ROOT, env=environment, check=True, timeout=600)
+    binary = ROOT / 'target' / target / 'release/ps2-reloaded'
     if subprocess.check_output(['/usr/bin/lipo', '-archs', str(binary)], text=True, encoding='utf-8').strip() != 'arm64':
         raise ValueError('Build the ARM64 release launcher first')
+    verify_launcher_checkout_path(binary, ROOT)
     dependencies = subprocess.check_output(['/usr/bin/otool', '-L', str(binary)], text=True).splitlines()[1:]
     if any(not line.strip().startswith(('/usr/lib/', '/System/Library/')) for line in dependencies):
         raise ValueError('Launcher links an unbundled non-system library')
@@ -187,7 +192,7 @@ def build(gs_source_archive=None, *, gs_input_package=None):
     wrapper = output / 'ps2-reloaded'
     wrapper.write_text('#!/bin/sh\nset -eu\nROOT="$(cd "$(dirname "$0")" && pwd)"\nexec "$ROOT/bin/ps2-reloaded" --project "$ROOT" "$@"\n')
     wrapper.chmod(0o755)
-    notices = rust_notices(ROOT, output, 'aarch64-apple-darwin', [str(ROOT / 'scripts/cargo.sh')])
+    notices = rust_notices(ROOT, output, target, cargo, env=environment)
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True, encoding='utf-8').strip()
     dirty = bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT))
     files = file_inventory(output)
@@ -212,7 +217,7 @@ def build(gs_source_archive=None, *, gs_input_package=None):
                'source_commit': commit, 'source_worktree_dirty': dirty,
                'signing': 'ad-hoc-local', 'notarized': False, 'files': len(files),
                'native_gs_inputs': native is not None, 'platform': 'macos-aarch64',
-               'target': 'aarch64-apple-darwin'}
+               'target': target}
     (work / 'result.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
 

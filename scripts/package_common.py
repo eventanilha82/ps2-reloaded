@@ -1,11 +1,13 @@
 """Shared source payload, license notices and package-integrity contract."""
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 
 sys.dont_write_bytecode = True
 from workspace_paths import private_path
@@ -76,6 +78,45 @@ def verify_inventory(root, expected, *, installed=False, windows=False):
             permissions_equal = stat.S_IMODE(path.stat().st_mode) == details['mode']
         if not permissions_equal:
             raise ValueError(f'Package integrity differs: {name}')
+
+
+def release_cargo_environment(root, target, cargo, *, env=None):
+    """Use stable Rust diagnostic paths for packaged launchers."""
+    environment = dict(os.environ if env is None else env)
+    # Let Cargo compose environment, target/cfg and build flags from the
+    # producer's cwd before appending the remap in its encoded flag format.
+    with tempfile.TemporaryDirectory(prefix='ps2-reloaded flags ') as temporary:
+        probe = Path(temporary)
+        manifest = probe / 'Cargo.toml'
+        manifest.write_text('[package]\nname = "package-flags"\nversion = "0.0.0"\n'
+                            'edition = "2024"\n[lib]\npath = "lib.rs"\n[workspace]\n', encoding='utf-8')
+        (probe / 'lib.rs').touch()
+        (probe / 'build.rs').write_text(
+            'fn main() {\n'
+            '    let flags = std::env::var("CARGO_ENCODED_RUSTFLAGS").unwrap_or_default();\n'
+            '    std::fs::write("effective-flags", flags).unwrap();\n'
+            '}\n', encoding='utf-8')
+        probe_environment = dict(environment, CARGO_BUILD_BUILD_DIR=str(probe / 'build'))
+        subprocess.run([*cargo, 'check', '--offline', '--release', '--quiet', '--target', target,
+                        '--manifest-path', str(manifest), '--target-dir', str(probe / 'target')],
+                       cwd=root, env=probe_environment, check=True, timeout=60)
+        flags = (probe / 'effective-flags').read_bytes().decode('utf-8')
+
+    remaps = [f'--remap-path-prefix={prefix}=.' for prefix in dict.fromkeys((str(root), root.as_posix()))]
+    environment['CARGO_ENCODED_RUSTFLAGS'] = '\x1f'.join([flags, *remaps] if flags else remaps)
+    return environment
+
+
+def verify_launcher_checkout_path(binary, root):
+    image = binary.read_bytes()
+    checkout = {str(root), root.as_posix()}
+    prefixes = {f'{path}\0' for path in checkout} | {f'{root.as_posix()}/'}
+    if str(root) != root.as_posix():
+        prefixes.add(f'{root}\\')
+    for encoding in ('utf-8', 'utf-16-le'):
+        if (any(prefix.encode(encoding) in image for prefix in prefixes) or
+                any(image.endswith(path.encode(encoding)) for path in checkout)):
+            raise ValueError('Release launcher embeds its checkout path')
 
 
 def rust_notices(root, destination, target, cargo, *, env=None):

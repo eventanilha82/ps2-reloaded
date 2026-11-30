@@ -42,6 +42,8 @@ não faz cross-compilation. Cargo recebe o target explícito e o empacotador
 seleciona o executável desse mesmo diretório. O núcleo `package_common.py`
 compartilha cópia do payload publicável, notices resolvidos para o target,
 SHA-256 e verificação. `package_macos.py` preserva schema1 e assinatura ad hoc.
+O build da CLI remapeia o caminho do checkout nos diagnósticos Rust. O
+empacotador confere os bytes do executável recém-produzido antes de arquivar.
 
 Linux gera TAR.GZ e wrapper shell; Windows gera ZIP e usa
 `bin/ps2-reloaded.exe --project .` a partir da instalação extraída. Schema2
