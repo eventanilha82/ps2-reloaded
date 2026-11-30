@@ -242,6 +242,18 @@ inventário `native/gs_wgpu/dependencies/macos/headers.json` fixa os headers.
 `package.json.native_gs` vincula esses arquivos por SHA-256. O ZIP conserva
 fontes/licenças do adaptador; o runner de cada jogo é construído localmente.
 
+A chamada abaixo produz e qualifica o candidato em um checkout limpo no Mac ARM64.
+
+```sh
+python3 scripts/package_smoke.py --retain --work .work/m7-metal-proof \
+  --source-archive "/caminho/pcsx2-original-source.tar.gz"
+```
+
+O produtor extrai o ZIP fora do checkout, prepara as dependências abertas
+com o bootstrap e executa a ISO sintética com a CLI e o archive GS extraídos.
+O teste confere retomadas integrais, as opções reais da CLI e o encerramento
+dos processos. O recibo local de `--retain` vincula esses resultados ao ZIP.
+
 Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:
 

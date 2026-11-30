@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import shlex
 import shutil
 from pathlib import Path
 import subprocess
@@ -15,7 +16,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
 from synthetic import make_iso
-from package_common import digest
+from package_common import digest, package_member
 from package_framework import native_platform
 
 
@@ -24,14 +25,13 @@ def main():
     parser.add_argument('--supervisor', type=Path, help='Existing native Windows build-Job adapter')
     parser.add_argument('--work', type=Path, required=True, help='New owned log directory')
     parser.add_argument('--retain', action='store_true', help='Retain the native archive and producer receipt under dist/ci; requires clean source')
-    parser.add_argument('--source-archive', type=Path, help='Also prove native Linux/Windows ISO/AOT consumption using this original pinned GS archive')
+    parser.add_argument('--source-archive', type=Path, help='Also prove native ISO/AOT consumption using this original pinned GS archive')
     parser.add_argument('--dependency-archives', type=Path, help='Original pinned Windows GS/SDL source archives')
     parser.add_argument('--windows-proof-driver', type=Path, help='Existing native Windows own-ISO CI driver')
     parser.add_argument('--vcvars', type=Path, help='Installed x64 vcvars64.bat for the Windows consumer proof')
     args = parser.parse_args()
     platform = native_platform()
-    if args.source_archive and platform not in ('linux-x86_64', 'windows-x86_64'):
-        parser.error('The extracted native ISO consumer proof requires Linux or Windows x86_64')
+    mac_gs = platform == 'macos-aarch64' and args.source_archive is not None
     windows_inputs = (args.dependency_archives, args.windows_proof_driver, args.vcvars)
     if any(windows_inputs) and (not args.source_archive or platform != 'windows-x86_64'):
         parser.error('Windows proof inputs require --source-archive on native Windows x86_64')
@@ -81,13 +81,16 @@ def main():
             raise RuntimeError(f'{label}: expected exit {expected}, observed {record.get("exit")}: {output[-2000:]}')
         return output
 
-    built = json.loads(run('build-candidate', [sys.executable, str(ROOT / 'scripts/package_framework.py')], ROOT,
-                           seconds=900).splitlines()[-1])
+    builder = [sys.executable, str(ROOT / 'scripts/package_framework.py')]
+    if mac_gs:
+        builder = [sys.executable, str(ROOT / 'scripts/package_macos.py'),
+                   '--gs-source-archive', str(args.source_archive.absolute())]
+    built = json.loads(run('build-candidate', builder, ROOT, seconds=900).splitlines()[-1])
     archive = ROOT / built['archive']
     if digest(archive) != built['sha256'] or built['platform'] != native_platform():
         raise RuntimeError('Native candidate archive/target identity differs')
     # Preserve the evidence and extracted bytes. The CI machine owns this temporary path.
-    consumer = Path(tempfile.mkdtemp(prefix="ps2-reloaded consumer d'Ação "))
+    consumer = Path(tempfile.mkdtemp(prefix="ps2-reloaded consumer d'Ação ")).resolve()
     if consumer.is_relative_to(ROOT):
         raise RuntimeError('Consumer must be outside the source checkout')
     if built['platform'] == 'macos-aarch64':
@@ -108,6 +111,9 @@ def main():
     if (meta.get('source_commit') != built['source_commit'] or
             meta.get('source_worktree_dirty') is not built['source_worktree_dirty']):
         raise RuntimeError('Extracted inventory and producer source identity differ')
+    if mac_gs and (built.get('native_gs_inputs') is not True or
+                   meta.get('native_gs', {}).get('backend') != 'metal'):
+        raise RuntimeError('The macOS consumer must receive the Metal package')
     member = meta.get('launcher', 'bin/ps2-reloaded')
     executable = project / member
     if digest(executable) != meta['files'][member]['sha256']:
@@ -160,7 +166,7 @@ def main():
         from windows_package_consumer import check as check_windows_consumer
         native_proof = check_windows_consumer(project, executable, args, env, run)
     elif args.source_archive:
-        # Use only installed Linux development tools and fresh package-owned inputs.
+        # Use only native development tools and fresh package-owned inputs.
         # No source checkout tools, compiled prefix, AOT cache or Rust compiler is borrowed.
         native_home, native_tmp = consumer / 'native-home', consumer / 'native-tmp'
         native_home.mkdir()
@@ -172,17 +178,28 @@ def main():
                    CARGO_HOME=str(consumer / 'unused-cargo'), CARGO_TARGET_DIR=str(consumer / 'unused-target'))
         pin = next(pin for pin in tomllib.loads((project / 'third_party/pins.toml').read_text())['reference']
                    if pin['name'] == 'pcsx2-gs-metal-proof')
-        original_archive = args.source_archive.resolve()
-        if (not original_archive.is_file() or not 0 < original_archive.stat().st_size <= 32 * 1024 * 1024 or
-                digest(original_archive) != pin['source_sha256']):
-            raise RuntimeError('Consumer GS input differs from the packaged original source pin')
-        copied_archive = project / '.cache/package-inputs/pcsx2-source.tar.gz'
-        copied_archive.parent.mkdir(parents=True)
-        shutil.copyfile(original_archive, copied_archive)
-        copied_archive.chmod(0o444)
-        if digest(copied_archive) != pin['source_sha256']:
-            raise RuntimeError('Copy of original GS source archive changed bytes')
-        archive_frozen = digest(copied_archive), copied_archive.stat().st_mtime_ns
+        if mac_gs:
+            # Bootstrap invokes python3 by name. Keep the caller's interpreter
+            # without exposing the rest of the producer's tool directory.
+            host_bin = consumer / 'host-bin'
+            host_bin.mkdir()
+            python = host_bin / 'python3'
+            python.write_text('#!/bin/sh\nexec ' + shlex.quote(sys.executable) + ' "$@"\n', encoding='utf-8')
+            python.chmod(0o755)
+            env['PATH'] = str(host_bin) + os.pathsep + env['PATH']
+            consumer_archive = package_member(project, meta['native_gs']['source_archive'])
+        else:
+            original_archive = args.source_archive.resolve()
+            if (not original_archive.is_file() or not 0 < original_archive.stat().st_size <= 32 * 1024 * 1024 or
+                    digest(original_archive) != pin['source_sha256']):
+                raise RuntimeError('Consumer GS input differs from the packaged original source pin')
+            consumer_archive = project / '.cache/package-inputs/pcsx2-source.tar.gz'
+            consumer_archive.parent.mkdir(parents=True)
+            shutil.copyfile(original_archive, consumer_archive)
+            consumer_archive.chmod(0o444)
+        if digest(consumer_archive) != pin['source_sha256']:
+            raise RuntimeError('Extracted consumer GS archive differs from its source pin')
+        archive_frozen = digest(consumer_archive), consumer_archive.stat().st_mtime_ns
         # The public bootstrap fetches pinned open sources; runtime builds stay offline.
         env['REA_NO_FETCH'] = '0'
         try:
@@ -190,11 +207,14 @@ def main():
                                                '--dependencies-only'], project, seconds=600)
         finally:
             env['REA_NO_FETCH'] = '1'
+        if mac_gs:
+            env['PATH'] = str(project / '.tools/python/bin') + os.pathsep + env['PATH']
+        window_flags = [] if mac_gs else ['--virtual-window']
         output = run('actual-consumer-native-ISO',
                      [sys.executable, str(project / 'scripts/gs_iso_smoke.py'),
-                      '--consumer-project', str(project), '--source-archive', str(copied_archive),
+                      '--consumer-project', str(project), '--source-archive', str(consumer_archive),
                       '--cli', str(executable), '--work', str(project / '.work/consumer-native-proof'),
-                      '--virtual-window', '--cli-options'], project, seconds=1200)
+                      '--cli-options', *window_flags], project, seconds=1200)
         decoder = json.JSONDecoder()
         candidates, offset = [], 0
         while (begin := output.find('{', offset)) >= 0:
@@ -210,25 +230,29 @@ def main():
             raise RuntimeError('Expected exactly one actual extracted native ISO proof')
         native_proof = candidates[0]
         report_path = Path(native_proof['result'])
+        expected_generators = 'bootstrap' if mac_gs else 'pending'
+        expected_os, expected_arch = ('darwin', 'arm64') if mac_gs else ('linux', 'x86_64')
+        expected_backend = 'metal' if mac_gs else 'vulkan'
         if (not report_path.resolve().is_relative_to(project / '.work/consumer-native-proof') or
                 json.loads(report_path.read_text()) != {k: v for k, v in native_proof.items() if k != 'result'} or
                 native_proof.get('passed') is not True or
                 native_proof.get('extracted_consumer_without_checkout_links') is not True or
-                native_proof['doctor']['before_build_state'] != 'pending' or
+                native_proof.get('backend') != expected_backend or
+                native_proof['doctor']['before_build_state'] != expected_generators or
                 native_proof['doctor']['CLI_SHA256'] != digest(executable)):
             raise RuntimeError('Extracted native proof identity, source or compiler independence differs')
         option_effects = native_proof.get('extracted_CLI_option_effects')
         if (not isinstance(option_effects, dict) or option_effects.get('passed') is not True or
-                option_effects.get('CLI_SHA256') != digest(executable) or option_effects.get('host_os') != 'linux' or
-                option_effects.get('host_arch') != 'x86_64' or
+                option_effects.get('CLI_SHA256') != digest(executable) or option_effects.get('host_os') != expected_os or
+                option_effects.get('host_arch') != expected_arch or
                 option_effects.get('script_SHA256') != digest(project / 'scripts/cli_options_smoke.py') or
                 option_effects.get('result_SHA256') != digest(report_path.parent / 'cli-options/result.json')):
-            raise RuntimeError('Extracted Linux CLI option proof differs from the package or report')
+            raise RuntimeError('Extracted CLI option proof differs from the package or report')
         owned_processes = [json.loads(path.read_text()) for path in report_path.parent.rglob('*-process.json')]
         if not owned_processes or any(p.get('reaped') is not True or p.get('group_absent') is not True or
                                       p.get('forced_kill') is not False for p in owned_processes):
             raise RuntimeError('Extracted native proof left a process tree or required a forced kill')
-        if (archive_frozen != (digest(copied_archive), copied_archive.stat().st_mtime_ns) or
+        if (archive_frozen != (digest(consumer_archive), consumer_archive.stat().st_mtime_ns) or
                 (consumer / 'unused-cargo').exists() or (consumer / 'unused-target').exists()):
             raise RuntimeError('Consumer changed the original archive or invoked a Rust build')
         native_proof = {'report': native_proof, 'report_SHA256': digest(report_path),

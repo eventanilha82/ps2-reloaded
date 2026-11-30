@@ -244,6 +244,18 @@ notices go to `share/gs-macos`. Versions come from `pins.toml`;
 `package.json.native_gs` binds these files by SHA-256. The ZIP retains
 adapter sources/licenses; each game's runner is built locally.
 
+Use this command on an ARM64 Mac to build and qualify a candidate from a clean checkout.
+
+```sh
+python3 scripts/package_smoke.py --retain --work .work/m7-metal-proof \
+  --source-archive "/path/pcsx2-original-source.tar.gz"
+```
+
+The producer extracts the ZIP outside the checkout, bootstraps the open-source
+dependencies, and runs a synthetic ISO with the extracted CLI and GS archive.
+The test checks whole-state resumes, actual CLI options, and process shutdown.
+The local `--retain` receipt binds these results to the ZIP.
+
 After checking the inventory and running bootstrap, opt-in consumption uses
 the same CLI actions:
 
