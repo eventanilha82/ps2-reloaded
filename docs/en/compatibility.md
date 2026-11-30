@@ -441,10 +441,10 @@ input controls. The sequences reproduce reads before and after `WAITQ`.
 Exception flags, complete state, and game timing remain open.
 [C190](../evidence/vu-fdiv-delay.json).
 
-Eleven VU1 EFU instructions pass 176 published reads. The vector
-arctangents match all 32 added reads. Of 208 results, 25 differences
-remain in scalar `EATAN` and `EEXP`. P latency and game progression have
-their own acceptance criteria. [C206](../evidence/vu-efu-vector-atan.json).
+Twelve VU1 EFU instructions pass 192 published reads, including all 48
+reads for the three arctangents. Ten `EEXP` differences remain in the
+208-result matrix. P latency and game progression have their own criteria.
+[C213](../evidence/vu-efu-scalar-atan.json).
 
 Both Metal 2× slot-4 replays retain cycles, PCM and memory cards in this
 revision. The isolated ERLENG control reproduces the C191 snapshots and

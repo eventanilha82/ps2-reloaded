@@ -22,7 +22,7 @@ cycles do not directly measure PS2 timing.
 | DMA/VIF against published observations | 570 cases/164,224 bytes, formats, ROW/modes and cycles; 84 original contract/state controls | Normal DMA; no chain, IRQ, partial consumption, real threads or timing coverage |
 | VU CLIP | 16 programs/28 published VU0 FCGET reads; separate VU1 AOT/fast/exact projections, 9,280 bytes | Only 12 observable bits; no new physical capture or global timing |
 | VU Q register | 27 DIV/SQRT/RSQRT/WAITQ sequences, 321 published VU0 vectors, VU1 projections and one own control per unit | Latency observed through vectors. Exception flags, numerical corners and global timing remain open |
-| VU1 EFU | 176 published reads for eleven instructions across 16 operands, with AOT/fast/exact dispatch controls | P result after WAITP. Scalar arctangent, `EEXP`, and P latency remain open |
+| VU1 EFU | 192 published reads for twelve instructions across 16 operands, with AOT/fast/exact dispatch controls | P result after WAITP. `EEXP` and P latency remain open |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
 | Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
@@ -950,6 +950,19 @@ dispatch modes. Both vector instructions match all 32 added P reads
 after `WAITP`. The 208-result diagnostic matrix retains 25 differences
 in scalar `EATAN` and `EEXP`.
 [Method and limits](../evidence/vu-efu-vector-atan.json).
+
+## VU1 scalar arctangent
+
+`EATAN` shares the eight-term evaluation of `EATANxy` and `EATANxz`.
+It selects the `fsf` component and uses 1 as the base in `(x − 1)/(x + 1)`.
+[VU user manual, p. 130](https://docs.alexrp.com/mips/ee_vu.pdf#page=130).
+
+Signed zeros and flushed subnormals return the observed console residual
+`0x33e60000` on the scalar path. The `vu-efu` suite compares 16 additional
+P reads after `WAITP` and 55,360 bytes in total. The 208-result diagnostic
+retains ten `EEXP` differences. The dispatch, cards, and GoW I/II slot-4
+Metal 2× replays were checked within the test scope.
+[C213 receipt](../evidence/vu-efu-scalar-atan.json).
 
 ## Replays and arithmetic revisions
 

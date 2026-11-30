@@ -87,6 +87,11 @@
       "81400f7d 000002ff",
       "800007bf 000002ff",
       "81e2067c 000002ff"
+    ],
+    "EATAN": [
+      "80400ffd 000002ff",
+      "800007bf 000002ff",
+      "81e2067c 000002ff"
     ]
   },
   "common_register_dump_exit_pairs": [

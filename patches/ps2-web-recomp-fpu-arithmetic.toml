@@ -188,7 +188,7 @@ after = '''enum Kind { X11, Wayland, Canvas, Metal, Win32 }'''
 [[files]]
 path = "vu_ops.hpp"
 before_sha256 = "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
-after_sha256 = "c438d40ea90ba3c28bff68cb362a71b3cc8db5d6b5583342105fda09f6fb1869"
+after_sha256 = "1beaab842c2e9bbf7647935edc2f0a9c5285394ca566be381de877d2f5857ed4"
 
 [[files.edits]]
 before = '''#include "cpu.hpp"'''
@@ -298,7 +298,7 @@ after = '''    case 0x7C: {
 before = '''    case 0x74: r.p = f2u(std::atan2(u2f(r.vf[fs].w[1]), u2f(r.vf[fs].w[0]))); break;
     case 0x75: r.p = f2u(std::atan2(u2f(r.vf[fs].w[2]), u2f(r.vf[fs].w[0]))); break;
 '''
-after = '''    case 0x74: case 0x75: {
+after = '''    case 0x74: case 0x75: case 0x7D: {
         // PCSX2 microVU coefficients (GPL-3.0-or-later).
         constexpr unsigned terms = 8;
         constexpr std::uint32_t coefficients[terms] = {
@@ -308,9 +308,16 @@ after = '''    case 0x74: case 0x75: {
         // The guest pi/4 offset is observed with equal nonzero lanes.
         constexpr std::uint32_t pi_over_four = 0x3f490fdau;
         const auto &v = r.vf[fs].w;
-        const auto component = v[index == 0x74 ? 1 : 2];
-        const auto difference = static_cast<std::uint32_t>(ps2_reloaded_ee_sub(component, v[0]));
-        const auto ratio = ps2_reloaded_ee_div(difference, add(component, v[0]));
+        const bool scalar = index == 0x7D;
+        const auto component = v[scalar ? fsf : (index == 0x74 ? 1u : 2u)];
+        // The scalar EFU returns the same residual for both zeros and flushed subnormals.
+        if (scalar && fp::exponent(component) == 0) {
+            r.p = 0x33e60000u;
+            break;
+        }
+        const auto base = scalar ? 0x3f800000u : v[0];
+        const auto difference = static_cast<std::uint32_t>(ps2_reloaded_ee_sub(component, base));
+        const auto ratio = ps2_reloaded_ee_div(difference, add(component, base));
         auto power = ratio;
         auto sum = multiply(coefficients[0], power);
         for (unsigned i = 1; i < terms; ++i) {
@@ -321,3 +328,8 @@ after = '''    case 0x74: case 0x75: {
         break;
     }
 '''
+
+[[files.edits]]
+before = '''    case 0x7D: r.p = f2u(std::atan(u2f(r.vf[fs].w[fsf]))); break;
+'''
+after = ''

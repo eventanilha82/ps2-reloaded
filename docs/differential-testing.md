@@ -22,7 +22,7 @@ FPS da janela e ciclos do host não medem diretamente timing PS2.
 | DMA/VIF contra observações publicadas | 570 casos/164.224 bytes, formatos, modos/ROW e ciclos; 84 controles próprios de contrato/estado | DMA normal; não cobre chain, IRQ, consumo parcial, threads ou timing |
 | CLIP VU | 16 programas/28 leituras FCGET publicadas em VU0; projeções separadas em VU1 AOT/rápido/exato, 9.280 bytes | Somente 12 bits observáveis; sem nova captura física ou timing global |
 | Registrador Q da VU | 27 sequências DIV/SQRT/RSQRT/WAITQ, 321 vetores publicados em VU0, projeções VU1 e um controle próprio por unidade | Latência observada pelos vetores. Flags de exceção, cantos numéricos e temporização global seguem abertos |
-| EFU da VU1 | 176 leituras publicadas de onze operações em 16 operandos, com despacho AOT/rápido/exato | Resultado em P após WAITP. A arctangente escalar, `EEXP` e a latência de P seguem abertas |
+| EFU da VU1 | 192 leituras publicadas de doze operações em 16 operandos, com despacho AOT/rápido/exato | Resultado em P após WAITP. `EEXP` e a latência de P seguem abertos |
 | AOT versus interpretador VU | Mesmo estado/entrada no runtime reutilizado | Pode compartilhar erros da base |
 | GS independente | Geometria, alpha/Z, sampler e composição de entradas sintéticas | Não certifica o pipeline inteiro |
 | Replay nativo contínuo versus retomado | Consistência do checkpoint com os mesmos inputs | Não é uma referência independente de PS2 |
@@ -959,6 +959,21 @@ de despacho. As duas operações vetoriais passam nas 32 leituras novas
 de P após `WAITP`. A matriz diagnóstica de 208 resultados conserva
 25 divergências de `EATAN` escalar e `EEXP`.
 [Método e limites](evidence/vu-efu-vector-atan.json).
+
+## Arctangente escalar da VU1
+
+`EATAN` reutiliza a avaliação de oito termos de `EATANxy` e `EATANxz`.
+A instrução seleciona a componente `fsf` e usa 1 como base da razão
+`(x − 1)/(x + 1)`.
+[Manual da VU, p. 130](https://docs.alexrp.com/mips/ee_vu.pdf#page=130).
+
+No caminho escalar, zeros com sinal e subnormais reduzidos a zero
+retornam o resíduo `0x33e60000` observado no console.
+A suíte `vu-efu` compara as 16 leituras adicionais de P após `WAITP` e
+55.360 bytes no total. O diagnóstico de 208 resultados mantém dez
+divergências de `EEXP`. O despacho, o cartão e os replays Metal 2× dos
+slots 4 de GoW I e II foram conferidos no escopo do teste.
+[Recibo C213](evidence/vu-efu-scalar-atan.json).
 
 ## Replays e revisões de aritmética
 

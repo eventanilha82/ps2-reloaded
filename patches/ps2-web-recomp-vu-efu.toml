@@ -4,7 +4,7 @@
 [[files]]
 path = "vu_micro.cpp"
 before_sha256 = "ea8ccd483c0d646126387a4e499c3afbb1e4e2d5c11d05204dd35e51df673f06"
-after_sha256 = "d86b34e89045e72819e5265c3db1956a64247a715a121f79b46cfdf6e6715bd4"
+after_sha256 = "82854f80a1d21f9a8353b166fe5803f19273b51fec40bc1923f31d48a787f394"
 
 [[files.edits]]
 before = '''        case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf])))); break;
@@ -46,4 +46,10 @@ before = '''        case 0x74: r.p = f2u(std::atan2(u2f(r.vf[fs].w[1]), u2f(r.vf
         case 0x75: r.p = f2u(std::atan2(u2f(r.vf[fs].w[2]), u2f(r.vf[fs].w[0]))); break;
 '''
 after = '''        case 0x74: case 0x75: vuops::efu(r, index, fs, fsf); break;
+'''
+
+[[files.edits]]
+before = '''        case 0x7D: r.p = f2u(std::atan(u2f(r.vf[fs].w[fsf]))); break;
+'''
+after = '''        case 0x7D: vuops::efu(r, index, fs, fsf); break;
 '''

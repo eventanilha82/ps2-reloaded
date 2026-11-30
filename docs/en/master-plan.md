@@ -205,13 +205,14 @@ open while independent work may continue.
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
   C190 adds 27 published Q-latency sequences on VU0 and their VU1
   projections, with an input control and AOT/interpreter dispatch.
-  C191 through C206 validate 176 reads from eleven VU1 EFU instructions.
-  Across 208 published results, the two vector arctangents reduce the
-  mismatches from 56 to 25. Scalar `EATAN`, `EEXP`, P latency, exception
-  flags and global timing remain open.
+  C191 through C213 validate 192 reads from twelve VU1 EFU instructions.
+  Across 208 published results, the vector arctangents reduced mismatches
+  from 56 to 25. The scalar form brings the count to 10. `EEXP`, P latency,
+  exception flags, and global timing remain open.
   [VU Q](../evidence/vu-fdiv-delay.json) · [Scalar EFU](../evidence/vu-efu-scalar.json) ·
   [Vector EFU](../evidence/vu-efu-vector.json) · [ESIN](../evidence/vu-efu-sine.json) ·
-  [Vector arctangent](../evidence/vu-efu-vector-atan.json).
+  [Vector arctangent](../evidence/vu-efu-vector-atan.json) ·
+  [Scalar arctangent](../evidence/vu-efu-scalar-atan.json).
 - [x] VIF interrupts/MARK: six console observations, eight differing words
   corrected and 360 ASan/UBSan state/role checks. FIFO, chains and timing
   remain open. [C59](../evidence/vif-interrupts.json).

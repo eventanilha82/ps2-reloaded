@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "id": "C213-M5",
+  "date": "2026-11-30",
+  "scope": "VU1 scalar EATAN result read from P after WAITP using published PS2 observations and two retail regressions.",
+  "source_expected_SHA256": "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6",
+  "changes": {
+    "opcode": "EATAN",
+    "encoded_lower_word": "80400ffd",
+    "operand": "VF[fs].fsf",
+    "ratio": "(x - 1)/(x + 1)",
+    "polynomial": "Shares the existing eight terms with EATANxy/EATANxz",
+    "scalar_zero_class_result": "0x33e60000",
+    "staged_sources": {
+      "vu_ops.hpp": {
+        "sha256": "1beaab842c2e9bbf7647935edc2f0a9c5285394ca566be381de877d2f5857ed4",
+        "recipe": {
+          "file": "patches/ps2-web-recomp-fpu-arithmetic.toml",
+          "sha256": "aa7b32c45e036a240211cb733d52810057d25138eb4624d019752005a9d04214"
+        }
+      },
+      "vu_micro.cpp": {
+        "sha256": "82854f80a1d21f9a8353b166fe5803f19273b51fec40bc1923f31d48a787f394",
+        "recipe": {
+          "file": "patches/ps2-web-recomp-vu-efu.toml",
+          "sha256": "9377cfe70a4103047d245f8ee62e50c076768c71f425f254b4adbd8eb79bc9a1"
+        }
+      }
+    },
+    "arithmetic_revision": "fdebdb4a0cbf65dcf1298f3d03102d85d4e7262857a4c28838fbb00245b2b3f2",
+    "GS_CMake": {
+      "file": "patches/ps2-web-recomp-gs-hardware.toml",
+      "sha256": "54e5bde5efbe60cf1e2de5b44cc4815bbf7ebd8972cf7a6b50feec5e8920020e"
+    },
+    "GS_CMake_before_SHA256": "3c83b0a49034c450bf9a877a5b9bf045ab83e7f2035f6c745c6420a28b05636a",
+    "GS_CMake_after_SHA256": "2b96dfeba7338dfe3c8001e7ec1f978b6a464158274ead9ca5d0c57770b72272"
+  },
+  "normal_release_CLI": {
+    "command": "python3 scripts/ee_reference_smoke.py --cli target/release/ps2-reloaded --suite vu-efu",
+    "result": {
+      "file": ".work/ee-differential/1796079683323459000/result.json",
+      "sha256": "bc2ac30cefc4e7a44226fa07fe26494fe6eb8c5f84efb6363bc8d21c6c6803c6"
+    },
+    "fixture": {
+      "file": "tests/fixtures/vu-efu-reference.json",
+      "sha256": "e7ce9af04a9caf9eca978c8f2df71365438fb6cd790effdbe6a1e551cfb1de49"
+    },
+    "programs": {
+      "file": "tests/fixtures/vu-efu-programs.json",
+      "sha256": "65725748fa0df1ce91c3ceefb3757ad623f97d675f499cbe64cba15e15f6260e"
+    },
+    "results": 192,
+    "scalar_reads_added": 16,
+    "zero_class_reads": 4,
+    "mailbox_bytes": 55360,
+    "mailbox_SHA256": "5f4fd15157699574a685daf56985833a59f86e804f557557478f5da50923eb5b",
+    "modes": [
+      {
+        "mode": "aot",
+        "mailbox_equal": true,
+        "mailbox_sha256": "5f4fd15157699574a685daf56985833a59f86e804f557557478f5da50923eb5b",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "26d53c20dd4db2555681492f4406450e6e65890b1b8c52adc6e65bf1b2e350dc"
+      },
+      {
+        "mode": "fast",
+        "mailbox_equal": true,
+        "mailbox_sha256": "5f4fd15157699574a685daf56985833a59f86e804f557557478f5da50923eb5b",
+        "fast_interpreted_calls": 192,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "e63a426a0ce8ee1c894006cfbeb039a4e047860aa1e9cd09b5519eed70e9d41c"
+      },
+      {
+        "mode": "exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "5f4fd15157699574a685daf56985833a59f86e804f557557478f5da50923eb5b",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "24790d4567955a9801de49118793a5207ffa4b3b13931c5013ddde38788aeba3"
+      },
+      {
+        "mode": "no-registration",
+        "mailbox_equal": true,
+        "mailbox_sha256": "5f4fd15157699574a685daf56985833a59f86e804f557557478f5da50923eb5b",
+        "fast_interpreted_calls": 192,
+        "counter_verified": true,
+        "missing_programs": 192,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "dc2854bfa96fc9e8387cbdbcd622b5c6083a4af53b7b86cc6a8ce7a0b3e25090"
+      },
+      {
+        "mode": "no-registration-exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "5f4fd15157699574a685daf56985833a59f86e804f557557478f5da50923eb5b",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "ebc2d4ba45a5df29d65a0a86a05082d642f739402834a56b4091dd3c18c481ef"
+      }
+    ]
+  },
+  "diagnostic": {
+    "previous": {
+      "file": ".work/m5-vu-efu/2026-11-30/C205-probe/runtime-trial-v3/result.json",
+      "sha256": "0113bd5cabf3449ab9b3af785d907468103e8bb4795f3e3e41633a94024cb621"
+    },
+    "new": {
+      "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/runtime-trial/result.json",
+      "sha256": "ab8ccfbb1b997efe851de7fe8c4b28f24849b42eb1d5bf418d93b435611d9097"
+    },
+    "trial_driver": {
+      "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/whole-runtime.py",
+      "sha256": "952d121a07e26d68c256b50b29d18a0813d565d7988a85bd317ad831ce448f6c"
+    },
+    "ordered_arithmetic_probe": {
+      "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/variants.json",
+      "sha256": "cf1b0fd0931f983bc1dbc10032edd6a070bf44fc6e5b00e2dd7836f2ba8f9ff2"
+    },
+    "tested_words": 208,
+    "mismatches_before_after": [
+      25,
+      10
+    ],
+    "remaining": {
+      "EEXP": 10
+    },
+    "all_other_mailbox_bytes_equal": true
+  },
+  "retail_slot_4_regressions": {
+    "scope": "AOT Metal 2x, offscreen, copied card, stereo internal PCM",
+    "driver": {
+      "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/replay-metal.py",
+      "sha256": "4870b0865473406740680d9fbae0f3a514f131f5521921203687420eebb08f14"
+    },
+    "gow1": {
+      "C206_control": {
+        "file": ".work/m5-vu-efu/2026-11-30/C206/gow1/result.json",
+        "sha256": "8fa89b8b992854aaa821a85f69a132c7d8cf25365d76e0005b0a2f28d62c695b"
+      },
+      "result": {
+        "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/gow1/result.json",
+        "sha256": "b5e9346f233ec002e92eccc9851f1c645444b3248d640f17daa33f096b6db447"
+      },
+      "process": {
+        "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/gow1/runner-process.json",
+        "sha256": "f9ba387f0e8ec9e8da53d4a8569836143cb38553c10ca588c9514d8c1b3fac07"
+      },
+      "stop": [
+        3121,
+        15355679765,
+        "frame limit reached"
+      ],
+      "captures": 26,
+      "equal_to_C206": {
+        "stop": true,
+        "snapshot_sha256": true,
+        "pcm_sha256": true,
+        "captured_images": true,
+        "card_sha256": true,
+        "vu_interpreted_calls": true
+      },
+      "static_scalar_atan_calls_in_registered_VU": 0
+    },
+    "gow2": {
+      "C206_control": {
+        "file": ".work/m5-vu-efu/2026-11-30/C206/gow2/result.json",
+        "sha256": "ecb4b086f1913ab756a198a0feb8d9dba0327eb3f38f7022b0ed62ca25f39e2f"
+      },
+      "result": {
+        "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/gow2/result.json",
+        "sha256": "0f5dfa1eef4e82ce8710d5b6e49548e5186abc6294c65d12878681f1252aaae3"
+      },
+      "process": {
+        "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/gow2/runner-process.json",
+        "sha256": "03e0cc674c6dcb2eb01c98af7de94113cd92e7671a4be35234853c7e3265fbdf"
+      },
+      "stop": [
+        2101,
+        10337157364,
+        "frame limit reached"
+      ],
+      "captures": 4,
+      "equal_to_C206": {
+        "stop": true,
+        "snapshot_sha256": true,
+        "pcm_sha256": true,
+        "captured_images": true,
+        "card_sha256": true,
+        "vu_interpreted_calls": true
+      },
+      "static_scalar_atan_calls_in_registered_VU": 0
+    }
+  },
+  "limits": [
+    "The published observations cover 16 input vectors and reads after WAITP. P latency, broader operand coverage and EEXP remain open.",
+    "The retail regression checks only its two existing slot-4 paths. Campaign, physical audio, display timing and performance retain their own gates."
+  ]
+}
