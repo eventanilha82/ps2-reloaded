@@ -330,6 +330,13 @@ open while independent work may continue.
   return to the yard from the death menu and preserve the card.
   The next altar remains open.
   [Snowy yard](../evidence/gow2-snow-yard.json).
+  Over 240 neutral-input frames after the zipline, Reloaded retains all
+  four sampled captures and the whole state when restored. Two continuous
+  boots and two restored PCSX2 runs stop at the same frame and cycle.
+  Repeating each mode preserves its captures and EE RAM. Across the two
+  modes, all four captures and 61,011 bytes of EE RAM differ. The source
+  of the reference restore difference remains under investigation.
+  [Neutral control](../evidence/gow2-zipline-neutral-restore.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

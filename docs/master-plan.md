@@ -329,6 +329,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   diverge. Ambos voltam ao pátio pelo menu de derrota e preservam o cartão.
   O próximo altar segue aberto.
   [Pátio nevado](evidence/gow2-snow-yard.json).
+  Em 240 quadros com controle neutro após a tirolesa, o Reloaded
+  conserva as quatro capturas amostradas e o estado integral ao retomar.
+  No PCSX2, duas execuções contínuas e duas retomadas terminam no
+  mesmo quadro e ciclo. As repetições do mesmo modo conservam capturas
+  e RAM do EE. Entre os modos, as quatro capturas e 61.011 bytes de RAM
+  do EE divergem. A origem da diferença na retomada de referência segue
+  em investigação. [Controle neutro](evidence/gow2-zipline-neutral-restore.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

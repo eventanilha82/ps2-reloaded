@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "id": "C201",
+  "game": "God of War II SCUS_974.81",
+  "scope": "240 frames of neutral controller input on the far ledge after the first Hand Cavern zipline",
+  "card_input": {
+    "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+    "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+  },
+  "control_driver": {
+    "file": ".work/m5-campaign/2026-11-30/c201-neutral.py",
+    "sha256": "9f5cebb954a39b03244f2e3303e06daaed5adab85d96ab9044904a14d2d49d72"
+  },
+  "reference_repeat_recipe": [
+    {
+      "mode": "restore",
+      "frames": 240,
+      "capture_every": 60
+    },
+    {
+      "mode": "cold",
+      "frames": 7550,
+      "capture_every": 60
+    },
+    {
+      "mode": "boundary",
+      "frames": 7310,
+      "capture_every": 120
+    }
+  ],
+  "phase_maps": [
+    {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c201-rope-neutral-cold-phase.json",
+      "sha256": "77f911427b35aa2e1a157f6035f0aa8961e4077a44151ce4ea8b4522860dce26"
+    },
+    {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c201-rope-neutral-cold-phase.json",
+      "sha256": "59fe3c3c8739e4bcddd7f7125cfa786da004d675034caffa11b67661d269e74a"
+    }
+  ],
+  "runs": {
+    "n-c198-cold-rope": {
+      "receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c198-cold-rope/result.json",
+        "sha256": "bd996ea3038d505cc81fc6242c0d72e9bb8bfb764ae5499af32a63d865866719"
+      },
+      "stop": [
+        6851,
+        33707727362,
+        "frame limit reached"
+      ],
+      "start_frame": 0,
+      "captures": 170
+    },
+    "n-c201-rope-neutral-cold": {
+      "receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-rope-neutral-cold/result.json",
+        "sha256": "37b6ce1d0949230a32de8952b1dd02e4cb4ef13289d2905f6ab5a0284f9f104e"
+      },
+      "stop": [
+        7091,
+        34888556167,
+        "frame limit reached"
+      ],
+      "start_frame": 0,
+      "captures": 117
+    },
+    "n-c201-rope-neutral-resume": {
+      "receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-rope-neutral-resume/result.json",
+        "sha256": "9574f285cf38b315ad78c85ef82535d5f5e0bae963edc83114c0b9aaebbed687"
+      },
+      "stop": [
+        7091,
+        34888556167,
+        "frame limit reached"
+      ],
+      "start_frame": 6850,
+      "captures": 4
+    },
+    "r-c198-cold-rope": {
+      "receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c198-cold-rope/result.json",
+        "sha256": "52711cff0555c1f03611e50bf4b0233b5e995ea523d2e2d2a182aee51770cfe6"
+      },
+      "stop": [
+        7310,
+        35965727991,
+        "frame limit reached"
+      ],
+      "start_frame": 0,
+      "captures": 177
+    },
+    "r-c201-rope-boundary-repeat": {
+      "receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c201-rope-boundary-repeat/result.json",
+        "sha256": "89a64c3262eba943a7d635bb1b86a682d11e2bd8d6b19148f8accea30b7d35ce"
+      },
+      "stop": [
+        7310,
+        35965727991,
+        "frame limit reached"
+      ],
+      "start_frame": 0,
+      "captures": 59
+    },
+    "r-c201-rope-neutral-cold": {
+      "receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c201-rope-neutral-cold/result.json",
+        "sha256": "07f5e16b3e78a9eda5452889ac4b2831ae50bbde09f276f7dc59665945d4294a"
+      },
+      "stop": [
+        7550,
+        37146556791,
+        "frame limit reached"
+      ],
+      "start_frame": 0,
+      "captures": 122
+    },
+    "r-c201-rope-neutral-cold2": {
+      "receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c201-rope-neutral-cold2/result.json",
+        "sha256": "f1581bdd38a10cb863a08ddf679f0a73a976b3a95e0f6e512e0ff0a5b4fcdc69"
+      },
+      "stop": [
+        7550,
+        37146556791,
+        "frame limit reached"
+      ],
+      "start_frame": 0,
+      "captures": 122
+    },
+    "r-c201-rope-neutral-resume": {
+      "receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c201-rope-neutral-resume/result.json",
+        "sha256": "b46a68a56b6464eacc9f6a8b45ff1f64c210c1e160a72b2feffc2dea333015b7"
+      },
+      "stop": [
+        7550,
+        37146556791,
+        "frame limit reached"
+      ],
+      "start_frame": 7310,
+      "captures": 4
+    },
+    "r-c201-rope-neutral-resume2": {
+      "receipt": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c201-rope-neutral-resume2/result.json",
+        "sha256": "66b9606a8ea4d6737e33ca34aa878c5c0394c3052181229915e09a666ad414f2"
+      },
+      "stop": [
+        7550,
+        37146556791,
+        "frame limit reached"
+      ],
+      "start_frame": 7310,
+      "captures": 4
+    }
+  },
+  "within_Reloaded": {
+    "identical_captures": 4,
+    "shared_captures": 4,
+    "whole_snapshot_equal": true,
+    "different_frames": []
+  },
+  "within_reference_repeat_controls": [
+    {
+      "left": "r-c198-cold-rope",
+      "right": "r-c201-rope-boundary-repeat",
+      "identical_captures": 59,
+      "shared_captures": 59,
+      "whole_snapshot_equal": false,
+      "different_frames": [],
+      "different_snapshot_members": {
+        "PCSX2 Internal Structures.dat": {
+          "left_size": 129962,
+          "right_size": 129962,
+          "changed_bytes": 11
+        },
+        "SPU2.bin": {
+          "left_size": 2178992,
+          "right_size": 2178992,
+          "changed_bytes": 12
+        }
+      }
+    },
+    {
+      "left": "r-c201-rope-neutral-cold",
+      "right": "r-c201-rope-neutral-cold2",
+      "identical_captures": 122,
+      "shared_captures": 122,
+      "whole_snapshot_equal": false,
+      "different_frames": [],
+      "different_snapshot_members": {
+        "PCSX2 Internal Structures.dat": {
+          "left_size": 129962,
+          "right_size": 129962,
+          "changed_bytes": 11
+        },
+        "SPU2.bin": {
+          "left_size": 2178992,
+          "right_size": 2178992,
+          "changed_bytes": 30
+        }
+      }
+    },
+    {
+      "left": "r-c201-rope-neutral-resume",
+      "right": "r-c201-rope-neutral-resume2",
+      "identical_captures": 4,
+      "shared_captures": 4,
+      "whole_snapshot_equal": false,
+      "different_frames": [],
+      "different_snapshot_members": {
+        "PCSX2 Internal Structures.dat": {
+          "left_size": 129962,
+          "right_size": 129962,
+          "changed_bytes": 9
+        },
+        "SPU2.bin": {
+          "left_size": 2178992,
+          "right_size": 2178992,
+          "changed_bytes": 30
+        }
+      }
+    }
+  ],
+  "PCSX2_cold_vs_restore": {
+    "comparison_pairs": [
+      {
+        "restored": "r-c201-rope-neutral-resume",
+        "cold": "r-c201-rope-neutral-cold",
+        "identical_captures": 0,
+        "shared_captures": 4,
+        "whole_snapshot_equal": false,
+        "different_frames": [
+          7320,
+          7380,
+          7440,
+          7500
+        ],
+        "EE_RAM_changed_bytes": 61011
+      },
+      {
+        "restored": "r-c201-rope-neutral-resume",
+        "cold": "r-c201-rope-neutral-cold2",
+        "identical_captures": 0,
+        "shared_captures": 4,
+        "whole_snapshot_equal": false,
+        "different_frames": [
+          7320,
+          7380,
+          7440,
+          7500
+        ],
+        "EE_RAM_changed_bytes": 61011
+      },
+      {
+        "restored": "r-c201-rope-neutral-resume2",
+        "cold": "r-c201-rope-neutral-cold",
+        "identical_captures": 0,
+        "shared_captures": 4,
+        "whole_snapshot_equal": false,
+        "different_frames": [
+          7320,
+          7380,
+          7440,
+          7500
+        ],
+        "EE_RAM_changed_bytes": 61011
+      },
+      {
+        "restored": "r-c201-rope-neutral-resume2",
+        "cold": "r-c201-rope-neutral-cold2",
+        "identical_captures": 0,
+        "shared_captures": 4,
+        "whole_snapshot_equal": false,
+        "different_frames": [
+          7320,
+          7380,
+          7440,
+          7500
+        ],
+        "EE_RAM_changed_bytes": 61011
+      }
+    ],
+    "raw_image_comparison": [
+      {
+        "frame": 7320,
+        "different_RGB_pixels": 142,
+        "pixels": 267456
+      },
+      {
+        "frame": 7380,
+        "different_RGB_pixels": 2106,
+        "pixels": 267456
+      },
+      {
+        "frame": 7440,
+        "different_RGB_pixels": 2382,
+        "pixels": 267456
+      },
+      {
+        "frame": 7500,
+        "different_RGB_pixels": 2096,
+        "pixels": 267456
+      }
+    ],
+    "sample_pair_different_snapshot_members": {
+      "PCSX2 Internal Structures.dat": {
+        "left_size": 129962,
+        "right_size": 129962,
+        "changed_bytes": 582
+      },
+      "eeMemory.bin": {
+        "left_size": 33554432,
+        "right_size": 33554432,
+        "changed_bytes": 61011
+      },
+      "iopMemory.bin": {
+        "left_size": 2097152,
+        "right_size": 2097152,
+        "changed_bytes": 620
+      },
+      "eeHwRegs.bin": {
+        "left_size": 65536,
+        "right_size": 65536,
+        "changed_bytes": 3
+      },
+      "iopHwRegs.bin": {
+        "left_size": 65536,
+        "right_size": 65536,
+        "changed_bytes": 1
+      },
+      "vu1Memory.bin": {
+        "left_size": 16384,
+        "right_size": 16384,
+        "changed_bytes": 118
+      },
+      "SPU2.bin": {
+        "left_size": 2178992,
+        "right_size": 2178992,
+        "changed_bytes": 13747
+      },
+      "GS.bin": {
+        "left_size": 4194813,
+        "right_size": 4194813,
+        "changed_bytes": 8112
+      },
+      "Screenshot.png": {
+        "left_size": 310661,
+        "right_size": 310640,
+        "changed_bytes": null
+      }
+    }
+  },
+  "EE_cycle_deltas_for_240_frames": {
+    "Reloaded": 1180828805,
+    "PCSX2": 1180828800,
+    "difference": 5
+  },
+  "limits": [
+    "The first shared sampled reference frame diverges ten frames after the saved boundary; no intermediate image was sampled.",
+    "This measures the effect of the reference restart and playback path with neutral input. It does not localize the cause to the PCSX2 VM or to the host recording glue.",
+    "State equivalence across engines, absolute phase, physical audiovisual timing, the next save and full campaigns remain open."
+  ]
+}
