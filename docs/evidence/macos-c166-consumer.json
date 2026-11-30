@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "id": "C166-macos",
+  "date": "2026-11-30",
+  "scope": "Local Mac ARM64 consumer. Fresh extraction on a prepared Apple M4.",
+  "package": {
+    "archive": "dist/ps2-reloaded-macos-arm64-1796020795668222000.zip",
+    "sha256": "8caf13da4ef361e1abc9539bc6d73e83b736011bded0555fa1b879607045d03c",
+    "bytes": 48257763,
+    "source_commit": "82fa7a2cd3e470c87ad2312e91f0939e4f80fa6b",
+    "source_worktree_dirty": false,
+    "target": "aarch64-apple-darwin",
+    "native_gs_inputs": true,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 4777
+  },
+  "signed_launcher_sha256": "a2e28a12334da9139851d6167799963f7ca588f9e743ece453d5afdcd72b434d",
+  "integrity": {
+    "before_bootstrap": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-verify.log",
+      "sha256": "56ac9051fcf40cfb6e1966e2946e6aba7b02842399810914ad977001c30b9656"
+    },
+    "after_validation": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-verify-installed.log",
+      "sha256": "f59ef15f190fa6e2b379e7a13f3a334663df075e166e450484bc53b809ad573a"
+    }
+  },
+  "fresh_bootstrap": {
+    "checkout_denied": true,
+    "prebuilt_cli_preserved": true,
+    "evidence": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-bootstrap.log",
+      "sha256": "b32e643cde3800e40a44851b57d67a05e318468471b3912adf182a5cff037816"
+    }
+  },
+  "direct_metal": {
+    "checkout_and_network_denied": true,
+    "own_generic_iso": true,
+    "boot": {
+      "argc": 1,
+      "argv0": "cdrom0:\\SMOK_000.00;1",
+      "done": 1112493908
+    },
+    "VU_literal_effect": 37,
+    "whole_states_equal_after_resume": true,
+    "resume_scale": 1,
+    "resume_logs": {
+      "resumed": {
+        "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-metal-resumed.log",
+        "sha256": "7bdcc43e4fabe22cd6df0f4e08e14f2fb46ce658ea4e26058253923109ae3f66"
+      },
+      "terminal-resumed": {
+        "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-metal-terminal-resumed.log",
+        "sha256": "6eaeeddb0a63c420aeb9e52851399556f49e62851b44230ddc705cd12362d3fd"
+      }
+    },
+    "cached_runs": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "e19411516b9c64021a59e4a9ac118971459480aec5324594099f32756c67b098",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "26769f4262ec4d4d367c4098085d533d8a020d1c3f8aa1189463e9d80b54dd51",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "receipt": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-metal-receipt.json",
+      "sha256": "1f76e781e04aac053d7a6303a9b4f970a3a98ec248e9c5ff4ee0f7cf6d74a977"
+    }
+  },
+  "ordinary_web_recomp": {
+    "checkout_and_network_denied": true,
+    "own_iso": true,
+    "capacity_shutdown_controls": [
+      "queue",
+      "queue-vu",
+      "state",
+      "stats",
+      "headless",
+      "download",
+      "host",
+      "host-ok"
+    ],
+    "warm_refresh_preserved_four_source_hashes_and_timestamps": true,
+    "sandbox_log_output": "Allowed consumer-local descriptor; identical packaged CLI and test.",
+    "sandbox_fd_control": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-clang-fd-control.log",
+      "sha256": "8c48c51d9b5051c5e72bc96d6193cd23641f587cfe353efb82a8df25a0b4d95b"
+    },
+    "receipt": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-ordinary-receipt.json",
+      "sha256": "0fd07f01255887dd3a101fc6f3212872eff5cce2bf14aff2c26039695b69a050"
+    },
+    "transcript": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-web-recomp.log",
+      "sha256": "f7153b6321ff15ec80f20325f86a13bda84379f4ca87df7fe1227fa7ec14df77"
+    }
+  },
+  "cli_options": {
+    "process_inspection_on_host": true,
+    "actual_runs": [
+      {
+        "name": "default-scale",
+        "frames": 1,
+        "cycles": 5898242,
+        "scale": 1,
+        "ambient_scale": "8",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-1x",
+        "frames": 5,
+        "cycles": 25614905,
+        "scale": 1,
+        "ambient_scale": "3",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-3x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 3,
+        "ambient_scale": "2",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-8x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 8,
+        "ambient_scale": "1",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "deadline_seconds": 3,
+    "process_and_group_reaped": true,
+    "receipt": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-cli-receipt.json",
+      "sha256": "87e9d430cb69b3cd36052f5cbd226a6db2286997e125829d0267f3e55f4ece06"
+    }
+  },
+  "remaining_scope": "Physical AV, campaigns, sustained FPS, trusted macOS signing and current Linux/Windows consumer qualifications retain their own gates.",
+  "existing_retail_cache": {
+    "scope": "Original prepared project, isolated empty save directories, bounded headless boots.",
+    "runs": [
+      {
+        "game": "gow1",
+        "frames": 180,
+        "scale": 2,
+        "cycles": 888555967,
+        "stop": "frame limit reached",
+        "runner_sha256": "1eec8db87a6412f36e2d9c24cf66430a3b3c87e1c83893a11f61f5ec4a6ccaa2",
+        "receipt_and_runtime_inputs_preserved": 4,
+        "private_save_directory_still_empty": true,
+        "log": {
+          "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow1/state/logs/gow1-1796021319224976000.log",
+          "sha256": "88266e6111ee22d60a934b7c3d48b84d9a0c65ebb70659448fe7419fb9afdd6b"
+        }
+      },
+      {
+        "game": "gow2",
+        "frames": 180,
+        "scale": 2,
+        "cycles": 888555965,
+        "stop": "frame limit reached",
+        "runner_sha256": "5dd2668dfbd3086412a59696c752939195cedb4e615a9defd21acb6aac475d76",
+        "receipt_and_runtime_inputs_preserved": 4,
+        "private_save_directory_still_empty": true,
+        "log": {
+          "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow2/state/logs/gow2-1796021324302877000.log",
+          "sha256": "9f8d19cd0e217f3dc5b5c76fadc85fb62fa56411a219c41eed33965ea7b873ab"
+        }
+      }
+    ],
+    "receipt": {
+      "file": ".work/m6-gs-capacity-stop/2026-11-30/C166/package-existing-games.json",
+      "sha256": "1ca307a77d73999a322c453d5c277ebca76ef5aed850e32a3fdef3916b234bf0"
+    }
+  }
+}

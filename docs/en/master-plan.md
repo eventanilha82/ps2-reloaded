@@ -466,8 +466,12 @@ stretched output does not satisfy the requirement.
   boots at 1×/2× and a whole-state resume at 1×.
   Another extraction checks the live CLI deadline and manual repair preserves
   nine cache and data entries.
+  ZIP `82fa7a2` repeats bootstrap and the Metal proof in a fresh extraction,
+  runs all eight Web Recomp shutdown controls and confirms the CLI timeout.
+  The same CLI reopens both cached GoW builds headlessly at 2×.
   [Earlier bootstrap](../evidence/macos-stock-bootstrap-consumer.json) ·
-  [Current candidate](../evidence/macos-c165-consumer.json).
+  [C165 repair](../evidence/macos-c165-consumer.json) ·
+  [Current candidate](../evidence/macos-c166-consumer.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
