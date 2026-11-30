@@ -462,6 +462,10 @@ and full campaigns explicit.
   The current EE revision also passes boot/menu to upper-floor combat
   (snapshot 31,620): resuming from 25,740 retains whole state, cycles and six
   captures, with an input control. [Resume](../evidence/gow2-ramparts-traversal.json).
+- [x] Extend GoW II VU AOT from Fire of Olympus to the Gorgon tutorial.
+  `compile-vu` adds 293 recordings in isolated state. This headless Metal
+  2× replay reduces 8,249,318 interpreted calls to zero and preserves whole
+  state, PCM, cycles, card, and 89 captures. [C210](../evidence/gow2-typhon-vu-aot.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
   The Eastern Ramparts bridge adds one program through the existing compiler:

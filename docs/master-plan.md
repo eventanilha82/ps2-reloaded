@@ -460,6 +460,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   A revisão EE atual também passa por boot/menu até o combate do piso superior
   (snapshot 31.620): retomada desde 25.740 conserva estado inteiro, ciclos e
   seis capturas, com controle de input. [Retomada](evidence/gow2-ramparts-traversal.json).
+- [x] Ampliar VU AOT em GoW II de Fire of Olympus ao tutorial da Górgona.
+  `compile-vu` incorpora 293 gravações em estado isolado. No replay frio
+  em Metal 2×, 8.249.318 chamadas interpretadas chegam a zero, preservando
+  o estado inteiro, PCM, ciclos, cartão e 89 capturas. [C210](evidence/gow2-typhon-vu-aot.json).
 - [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
   A ponte de Eastern Ramparts acrescenta um programa pelo compilador

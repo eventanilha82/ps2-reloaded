@@ -85,6 +85,15 @@ primitives. The measurement covers a finite route with dummy audio.
 Presented FPS and physical audio retain separate acceptance.
 [Measurements and equivalence check](../evidence/gow1-vu-poseidon.json).
 
+### VU1 from Fire of Olympus to the Gorgon
+
+The packaged CLI's `compile-vu` uses 293 recordings from the route in
+isolated state. In headless Metal 2×, interpreted VU1 calls fall from
+8,249,318 to zero over the 8,944-frame replay. The candidate preserves whole
+state, EE cycles, 48 kHz stereo PCM, the card, and 89 captures. This test
+counts interpreter calls. Sustained FPS and audio output require separate
+sessions. [C210](../evidence/gow2-typhon-vu-aot.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

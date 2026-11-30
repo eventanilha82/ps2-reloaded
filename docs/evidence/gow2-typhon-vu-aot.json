@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "C210-M6",
+  "date": "2026-11-30",
+  "scope": "Prepared Apple M4, headless GS/Metal 2x; Fire of Olympus slot 6 through the petrification tutorial.",
+  "game": "God of War II SCUS_974.81",
+  "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+  "package": {
+    "file": "docs/evidence/macos-da975cd-retail.json",
+    "sha256": "9b42b0177d290efe9d90a83c61856bb2c684f6f022cdf5128a129ba9105a51d8"
+  },
+  "route": {
+    "file": "docs/evidence/gow2-typhon-gorgon-entry.json",
+    "sha256": "4b3c5eaa3e140d786598618bb29f5014127babbf8b4fd4be9cbd5da5b0416f0c"
+  },
+  "input_movie": {
+    "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze-phase.json",
+    "sha256": "bec0f12e76f18332e2bbf3584351d62b705b5cec4487f53422b69acabf5f985b"
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-campaign/2026-11-30/c210-package-vu.py",
+      "sha256": "1c31b29b8c112df000403dfc290909ed6e6710c1d5be0185d9dae06a06964009"
+    },
+    {
+      "file": ".work/m5-campaign/2026-11-30/C194/native-c210.py",
+      "sha256": "b19b76f2fd0d1f51431d7047f97bbfa8a65ee85d792624ef13a0dd98edb2f406"
+    }
+  ],
+  "pipeline": {
+    "operation": "compile-vu --native-gs",
+    "isolated_state": true,
+    "initial_build_receipt": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/initial.stdout",
+      "sha256": "c6e5221a9c26469b110363cbb25c8908be322ff8908e5f43b32bdbce87741daa"
+    },
+    "incremental_receipt": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/compile-vu.stdout",
+      "sha256": "390c8b98d7f287080d9abd850b68ba936408ec4eff147557e20a1756ac903aa6"
+    },
+    "incremental_origin": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/state/native-gs/artifacts/25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3/origin.json",
+      "sha256": "25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3"
+    },
+    "build_summary": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/build-result.json",
+      "sha256": "c107913070c7293b20619f31201fc590c37e1b297def4d16b61980e24260f0ab"
+    },
+    "initial_build_process": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/initial-process.json",
+      "sha256": "872b725e5e937d9bbb9f6fccf8080fd76a2b678d3e866eb975ddaa19cf1c318d"
+    },
+    "compile_process": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/compile-vu-process.json",
+      "sha256": "fee6d2c2f22057470681db69e91844a575c297169b9a5ddcb6dac987b01d33e5"
+    },
+    "verify_process": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/verify-process.json",
+      "sha256": "1d55cb32feb45b66144fccbab029689c3d5150cbb55f4c182965d9abfa17351f"
+    },
+    "pinned_recording_inventory": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/recordings.json",
+      "sha256": "65ba995db838ceec08cc65f53eb22423f57303237f32ffbde3e547e34d934a75"
+    },
+    "VU_recordings_added": 293,
+    "generated_units": [
+      128,
+      149
+    ]
+  },
+  "replay": {
+    "baseline": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze/result.json",
+        "sha256": "323c46273c0abae6637051dc5749328556b5f168dbe4c01591248fd51e50efff"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze/command.json",
+        "sha256": "2fcc28761e0648eb7955096f29f395f8617bd6514417de04af57bc68697945d2"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c208-cold-gaze/runner-process.json",
+        "sha256": "8431c1ed2619bab814b768039640a6954daa6a3af8c8ff38585ec624e1610d14"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C208-package/state/native-gs/artifacts/a0b46e06bafb224a895032a364d7c7cf79fde8050d511ff14b2ade999f304f7c/ps2run",
+        "sha256": "2e9b31d86d9c6368db518a5ad3caa2ce12c485d507340964702407a245284932"
+      },
+      "VU1_fallback": 8249318
+    },
+    "candidate": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c210-cold-gaze/result.json",
+        "sha256": "7b08d952bb6aa14ddd04b119feba11e6c2350e2e9306a529095012df1f188928"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c210-cold-gaze/command.json",
+        "sha256": "e8e31ed16e70b9f9407b0c1717a3a40db8c52f91ac27377c7dbe3dca94f4a82d"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c210-cold-gaze/runner-process.json",
+        "sha256": "476440d5cd044e7e5c86a6ae92b49fbb098a72b0df1e2b88ec712b2aa42fd550"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/state/native-gs/artifacts/25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3/ps2run",
+        "sha256": "7ab9b32b1b109e858eed50698a2ae6c4c816cbbe5d8ce9501a172ce34f16461e"
+      },
+      "VU1_fallback": 0
+    },
+    "baseline_PCM": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c210-baseline-pcm/result.json",
+        "sha256": "a43480660ff17326e70643ca852cddd9a4be9c5c2bf60698ba9e2129045915d5"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c210-baseline-pcm/command.json",
+        "sha256": "23cee55775f8f179858310fb6c6d185bc3ec663a26ab9a2c24b9897d6bb7dd4d"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c210-baseline-pcm/runner-process.json",
+        "sha256": "190efbb23b67fb70b126e29695ab053c972abed6ca2589783b60d0abb4bc7ded"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C208-package/state/native-gs/artifacts/a0b46e06bafb224a895032a364d7c7cf79fde8050d511ff14b2ade999f304f7c/ps2run",
+        "sha256": "2e9b31d86d9c6368db518a5ad3caa2ce12c485d507340964702407a245284932"
+      },
+      "VU1_fallback": 8249318
+    },
+    "candidate_PCM": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c210-candidate-pcm/result.json",
+        "sha256": "cb270becae89f9a468f8a10b51ca54871adefe4aae03164cff2fde53a373724a"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c210-candidate-pcm/command.json",
+        "sha256": "b0c61bfb7e15dcc50cf89711e93e23b34b1e3bf198885054f110f88ff3b52c7d"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c210-candidate-pcm/runner-process.json",
+        "sha256": "949ee08cb6df4a4806c15cb93bdec5a124df50de96bc13c5a311c1c963f2c8d1"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/state/native-gs/artifacts/25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3/ps2run",
+        "sha256": "7ab9b32b1b109e858eed50698a2ae6c4c816cbbe5d8ce9501a172ce34f16461e"
+      },
+      "VU1_fallback": 0
+    }
+  },
+  "result": {
+    "frames": 8944,
+    "EE_cycles": 44005538525,
+    "stop": "frame limit reached",
+    "VU1_fallback_before_after": [
+      8249318,
+      0
+    ],
+    "sampled_identical_frames": 89,
+    "whole_state_SHA256": "1a58a16756ff691edae19331252085a49151e7427a448e0a06c33ac41547438d",
+    "source_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/card.ps2",
+      "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+    },
+    "PCM": {
+      "channels": 2,
+      "sample_rate": 48000,
+      "bytes_per_channel_sample": 2,
+      "bytes": 28649436,
+      "sha256": "75ac9a35209a6d4d05b95a4843cf27a5997670a2a57204e13e6fbf9894467e74"
+    },
+    "candidate_new_VU_recordings": 0
+  },
+  "limits": [
+    "One headless route; no wall-clock FPS, physical audio, window transitions, or whole-campaign claim.",
+    "The candidate lives in its own local build state. Original archive, ISO and source card are preserved.",
+    "Coverage applies to the captured programs and this route. Later gameplay can require additional VU discovery."
+  ]
+}

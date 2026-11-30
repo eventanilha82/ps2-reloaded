@@ -85,6 +85,15 @@ interpretadas chegaram a zero. As quatro execuções completaram os mesmos
 finito, com áudio dummy. FPS de apresentação e áudio real seguem com
 validação própria. [Medições e verificação de equivalência](evidence/gow1-vu-poseidon.json).
 
+### VU1 de Fire of Olympus até a Górgona
+
+O `compile-vu` da CLI empacotada usa 293 gravações do trecho num estado
+isolado. Em Metal 2× sem janela, as chamadas VU1 interpretadas passam de
+8.249.318 a zero nos 8.944 quadros do replay. O candidato preserva estado
+inteiro, ciclos EE, PCM estéreo de 48 kHz, cartão e 89 capturas. A medição
+cobre chamadas ao interpretador. FPS sustentado e áudio de saída exigem
+sessões próprias. [C210](evidence/gow2-typhon-vu-aot.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da
