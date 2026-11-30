@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "C200-M7",
+  "date": "2026-11-30",
+  "source_commit": "d9cc484dad0e335f6aeeab003b1e697666775bff",
+  "source_worktree_dirty": false,
+  "platform": "macos-aarch64",
+  "scope": "Fresh extraction and repository consumer suite on a prepared Apple Silicon Mac.",
+  "archive": {
+    "file": "dist/ci/macos-aarch64/d9cc484dad0e335f6aeeab003b1e697666775bff-1796064629757986000/ps2-reloaded-macos-arm64-1796064392668702000.zip",
+    "sha256": "0b6ae22b6c4803499978672cc90a28ab3609e9ec79fd4db6f21307a77bb5756d",
+    "bytes": 48439309,
+    "files": 4820
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/d9cc484dad0e335f6aeeab003b1e697666775bff-1796064629757986000/candidate-receipt.json",
+    "sha256": "af831d6dfe903fce8078946fa39107859f45da859d25e867d9979b8229aad866"
+  },
+  "launcher_SHA256": "1b661830a901f43aec921d1a4e09a0f16af9b821085fd03084bc9a0779bbe5f8",
+  "launcher_matches_C193": true,
+  "signing": "ad-hoc-local",
+  "notarized": false,
+  "rust_notice_packages": 54,
+  "producer": {
+    "result": {
+      "file": ".work/m7-closeout/2026-11-30/C200-macos-d9cc484/smoke-public-path/result.json",
+      "sha256": "e6b6166e3e2baacec832bae00b03d358cd9bd5f50ef0dcc3e3137f714c142409"
+    },
+    "processes": {
+      "file": ".work/m7-closeout/2026-11-30/C200-macos-d9cc484/smoke-public-path/processes.json",
+      "sha256": "84ccc97dcfb1aaf62d03aeb803d76599d35c70b33e6b6c8623c78ff8b36d60bc"
+    },
+    "supervised_groups_closed": 18,
+    "entrypoint": "scripts/package_smoke.py --retain --gs-input-package",
+    "installed_Rust": "1.100.0",
+    "pinned_inputs_from_C189": 4008,
+    "tamper_and_unexpected_state_refused": true,
+    "owned_card_sha256_and_mtime_preserved": true
+  },
+  "consumer": {
+    "result": {
+      "file": ".work/m7-closeout/2026-11-30/C200-macos-d9cc484/retained-receipts/synthetic-ISO.json",
+      "sha256": "69a0ea8d9a6702ffb8965bbdbade7c3a4863c94c08f77e6243f221c5d6c785ec"
+    },
+    "CLI_options": {
+      "file": ".work/m7-closeout/2026-11-30/C200-macos-d9cc484/retained-receipts/cli-options.json",
+      "sha256": "13488c8c0947ec4bad954b428675c376304d5046b8649a2d29f4c9d0f1dfe58b"
+    },
+    "fresh_package_outside_checkout": true,
+    "public_dependencies_only_bootstrap": true,
+    "no_Rust_build": true,
+    "supervised_groups_closed": 66,
+    "own_ISO_SHA256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "boots": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "42fa72171fd47ae2dc7ba67ca59cf8ec90a7ac019d0654d076577f97f9d0828a",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "109511f3a68dce3ba50fb181eb1282a5ba3bc4f088b682a504366473e37b807c",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "whole_1x_state_restores": [
+      true,
+      true
+    ],
+    "no_GPU_refusal": true,
+    "timeout": {
+      "requested_seconds": 3,
+      "wall_seconds": 3.665,
+      "observed_native_then_reaped": true
+    }
+  },
+  "limits": [
+    "Synthetic ISO on a prepared Mac. Retail and physical window, audio, input, and FPS acceptance remain separate.",
+    "Clean-host installation, Developer ID and notarization remain open.",
+    "Native Linux x86_64 and Windows x86_64 execution remain open for this revision."
+  ]
+}
