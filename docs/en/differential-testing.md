@@ -183,8 +183,14 @@ In C175, the matched movement from frame 29,112 differs only in the
 Cross bit and pressure across 23 movie rows. The first three captures
 match. The double jump reaches the floor beyond the blue beam and
 the control stays on the starting side. A fresh process continues on
-the far side through 29,964. The first mechanism remains pending.
+the far side through 29,964.
 [Blue beam control](../evidence/gow2-pcsx2-colossus-blue-beam.json).
+
+In C176, R1 follows the first mechanism's prompt. The axes match and
+the control keeps the beams active. The positive disables the structure
+and subsequent restores show the drain confirmation. Changing only
+42 horizontal-axis rows confirms the return of movement through 31,260.
+[Mechanism controls](../evidence/gow2-pcsx2-colossus-first-mechanism.json).
 
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to

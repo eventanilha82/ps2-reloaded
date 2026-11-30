@@ -184,8 +184,14 @@ No C175, o mesmo deslocamento a partir do quadro 29.112 difere apenas
 pelo bit e pela pressão de X em 23 linhas do filme. As três primeiras
 capturas coincidem. O salto duplo chega ao piso além da viga azul e o
 controle fica no lado inicial. Um novo processo continua do lado oposto
-até 29.964. O primeiro mecanismo permanece pendente.
+até 29.964.
 [Controle da viga azul](evidence/gow2-pcsx2-colossus-blue-beam.json).
+
+No C176, R1 é acionado após o aviso do primeiro mecanismo. Os eixos
+coincidem e o controle mantém as vigas ativas. O positivo desativa a
+estrutura e, em retomadas, mostra a confirmação de drenagem. Alterar só
+42 linhas do eixo horizontal confirma a volta do movimento até 31.260.
+[Controles do mecanismo](evidence/gow2-pcsx2-colossus-first-mechanism.json).
 
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync

@@ -200,6 +200,11 @@ far walkway. A fresh process resumes walking on that platform.
 [Jump and climb](../evidence/gow2-pcsx2-colossus-platforms.json).
 [Blue beam](../evidence/gow2-pcsx2-colossus-blue-beam.json).
 
+At the first central structure, R1 drains the energy and disables the
+beams. The restored replay shows the game's confirmation and responds
+to stick input.
+[First mechanism](../evidence/gow2-pcsx2-colossus-first-mechanism.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

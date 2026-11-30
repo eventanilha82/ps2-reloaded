@@ -258,9 +258,12 @@ open while independent work may continue.
   ledge.
   [Jump and ledge controls](../evidence/gow2-pcsx2-colossus-platforms.json).
   A double jump during the approach clears the blue beam and the final
-  state resumes walking on the far side. The first mechanism, full
-  traversal, and escape remain open.
+  state resumes walking on the far side.
   [Blue beam](../evidence/gow2-pcsx2-colossus-blue-beam.json).
+  R1 disables the first mechanism. A restore shows the drain message
+  and confirms stick response. The mesh, later mechanisms, and escape
+  remain open.
+  [First mechanism](../evidence/gow2-pcsx2-colossus-first-mechanism.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

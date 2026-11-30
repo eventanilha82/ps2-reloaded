@@ -200,6 +200,10 @@ do outro lado. Um novo processo retoma a caminhada nessa plataforma.
 [Salto e subida](evidence/gow2-pcsx2-colossus-platforms.json).
 [Viga azul](evidence/gow2-pcsx2-colossus-blue-beam.json).
 
+Na primeira estrutura central, R1 drena a energia e desativa as vigas.
+O replay retomado exibe a confirmação do jogo e responde ao analógico.
+[Primeiro mecanismo](evidence/gow2-pcsx2-colossus-first-mechanism.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original

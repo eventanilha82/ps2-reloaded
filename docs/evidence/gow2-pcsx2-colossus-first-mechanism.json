@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "id": "C176",
+  "date": "2026-11-30",
+  "scope": "Restored GoW II SCUS_974.81 on original PCSX2 2.8.2, software GS 1x, headless.",
+  "prior_beam_evidence": {
+    "file": "docs/evidence/gow2-pcsx2-colossus-blue-beam.json",
+    "sha256": "86b1a6b43d1b6805c0ceacc2cc4dec5ba491c5fdeddd21cc5b111b7363da4433"
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C174/resume.py",
+      "sha256": "f4b1600df3b19bb892cf0dde97800b4057a97a44070d1a610cf25ae00e7f395b"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C174/mechanism-evidence.py",
+      "sha256": "5d86aec20d4a7c16df56d8dd0b64a8a3f7e9bcd8c20d49caa76bb3b311e53ff0"
+    }
+  ],
+  "runs": [
+    {
+      "case": "c176-first-r1",
+      "start_frame": 29964,
+      "stop": [
+        30504,
+        150082991271,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c175-core-try/profile/reference-end.p2s",
+        "sha256": "7e2ac5d0b727b316ac9d9abec54a5699d0f11a9a1796a6ddae46865dd1b43b84"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-r1/profile/reference-end.p2s",
+        "sha256": "604316b9f65f93d6d604ab36a2be6b309260a3aa0216325b0c8437c959a7aa18"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-r1/result.json",
+        "sha256": "659f6cc6b275b6405acec926ad01b151772a42d6fce3f569de52f252aef01473"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-r1/Pad.p2m2",
+        "sha256": "461e41c5b542b433d1225b60b3d20f6a920f46773e5c9621afbaf34f3c198a8b"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-r1/inputs.json",
+        "sha256": "4272904031842af324de3ccb72c886ad328e2d12333a2057cfa3c712b38cd012"
+      },
+      "capture_count": 44,
+      "observations": [
+        {
+          "frame_tag": 30084,
+          "description": "R1 is visible at the first blue mechanism.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-r1/frames/God of War II_frame30084.png",
+            "sha256": "b40fa1be13c824d2daee807a44effcd22bbcd52df59efc9b29291a881e27b0b2"
+          }
+        },
+        {
+          "frame_tag": 30096,
+          "description": "The prompt has gone as the interaction begins.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-r1/frames/God of War II_frame30096.png",
+            "sha256": "270935317890ee48dd8c4487cc6a4b951d3b61769031a6e8442a62163f748bd1"
+          }
+        },
+        {
+          "frame_tag": 30264,
+          "description": "Kratos holds the Blade against the mechanism during the sequence.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-r1/frames/God of War II_frame30264.png",
+            "sha256": "551d316e54426d1deb618a2b2b937ba008d31e72c8fa74f78e4664b986ed807c"
+          }
+        },
+        {
+          "frame_tag": 30492,
+          "description": "The overview shows the central structure after the blue effect has cleared.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-r1/frames/God of War II_frame30492.png",
+            "sha256": "6bc4ecc967a0d166d0f1228a7ead03d688109f8b6deef260a48a21835b2e7c50"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c176-first-no-r1",
+      "start_frame": 29964,
+      "stop": [
+        30504,
+        150082991271,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c175-core-try/profile/reference-end.p2s",
+        "sha256": "7e2ac5d0b727b316ac9d9abec54a5699d0f11a9a1796a6ddae46865dd1b43b84"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-no-r1/profile/reference-end.p2s",
+        "sha256": "d299298e3707f8cf93b903740ec2611ae04f33a12ba97d77781159496e56dd90"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-no-r1/result.json",
+        "sha256": "144f29166c17558b1e8c27998f418010e49d9445a5c324c75bdc97505c296fe6"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-no-r1/Pad.p2m2",
+        "sha256": "ae94f2cd7a0ca55a17bca9e90bed029065ae4464042dac20b446dc370c80e05e"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-no-r1/inputs.json",
+        "sha256": "2b747eeb5d778071c61c36fe76e8e06ef54ccdb4071f099f90fcb041388e43e0"
+      },
+      "capture_count": 44,
+      "observations": [
+        {
+          "frame_tag": 30084,
+          "description": "The same approach shows the R1 prompt.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-no-r1/frames/God of War II_frame30084.png",
+            "sha256": "b40fa1be13c824d2daee807a44effcd22bbcd52df59efc9b29291a881e27b0b2"
+          }
+        },
+        {
+          "frame_tag": 30096,
+          "description": "The R1 prompt remains as Kratos approaches.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-no-r1/frames/God of War II_frame30096.png",
+            "sha256": "6a1e68a2f0f066856088d306b561627280f7f59a404ddc4afa726b6c92d01c88"
+          }
+        },
+        {
+          "frame_tag": 30492,
+          "description": "Kratos is next to the mechanism, with the blue structure still active.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-no-r1/frames/God of War II_frame30492.png",
+            "sha256": "8d1d0adbd956dfbfdeb0c7d6b85a80b31889ad2753c4a535793a54b6b9cb4712"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c176-after-first",
+      "start_frame": 30504,
+      "stop": [
+        30864,
+        151854234471,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-first-r1/profile/reference-end.p2s",
+        "sha256": "604316b9f65f93d6d604ab36a2be6b309260a3aa0216325b0c8437c959a7aa18"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-after-first/profile/reference-end.p2s",
+        "sha256": "b1533ac4e3f44bae507d284e5f47dc0f8a4e95bc33cb9083b5a15ebec7d835c5"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-after-first/result.json",
+        "sha256": "8c1346a0a5b6db9c4697c4be0bf4ceb4229d272a01802a059cc7c27b23731ddc"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-after-first/Pad.p2m2",
+        "sha256": "9180df9e06d6bd72a587045859ef5f11ad5b61fd2ef532a92ca0edbe0fad3219"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-after-first/inputs.json",
+        "sha256": "914f22a0ad9c449dd1acd74a009fd5a9e2130a8bf411306b43599e31a893e310"
+      },
+      "capture_count": 14,
+      "observations": [
+        {
+          "frame_tag": 30672,
+          "description": "The neutral restore continues the camera sequence toward an upper landing.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-after-first/frames/God of War II_frame30672.png",
+            "sha256": "234b8cef730e7b2b42649f5121a86acf5603a26dd2dd2479372b761b42b37556"
+          }
+        },
+        {
+          "frame_tag": 30720,
+          "description": "The camera shows the mesh from the scaffold.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-after-first/frames/God of War II_frame30720.png",
+            "sha256": "04c706e993d1ca131a6fd2e16a733ac23bc5e89313deeee8e11598a7f04eda92"
+          }
+        },
+        {
+          "frame_tag": 30840,
+          "description": "The camera continues past the scaffold after showing the mesh.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-after-first/frames/God of War II_frame30840.png",
+            "sha256": "863ca55f9dd3c2257daf10a8c664a5cb222674de4034ac4d5ebac603c15aba4f"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c176-post-walk",
+      "start_frame": 30864,
+      "stop": [
+        31260,
+        153802601991,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-after-first/profile/reference-end.p2s",
+        "sha256": "b1533ac4e3f44bae507d284e5f47dc0f8a4e95bc33cb9083b5a15ebec7d835c5"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-walk/profile/reference-end.p2s",
+        "sha256": "2f19c1918f05923c56b8c243a6eb113017cf45881c9301bdf29ee1740d94efc9"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-walk/result.json",
+        "sha256": "864e1d3583fae969f2ba9baf21747ac6fbcafec2647ce9fa5bbd3499ce4058ce"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-walk/Pad.p2m2",
+        "sha256": "4e9d3afb3eb83a1c7bd11361b009a2858112ebb88ef1d15641b63fbd7ef6030d"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-walk/inputs.json",
+        "sha256": "8fbb1f8ef65febd5fd9d2165d7a894a14acd09c8d61df6040a62d1fb99fca670"
+      },
+      "capture_count": 16,
+      "observations": [
+        {
+          "frame_tag": 31080,
+          "description": "The drain message is visible before the movement input.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-walk/frames/God of War II_frame31080.png",
+            "sha256": "9b0785ef2ab1011e279f9c2490f659eb357e7e3d5dc3e1514af555604c228b54"
+          }
+        },
+        {
+          "frame_tag": 31104,
+          "description": "The game confirms the drain and Kratos responds to rightward input on the left stick.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-walk/frames/God of War II_frame31104.png",
+            "sha256": "6c7eff20b042838879146edb87e1a8f4610cdb1b6f948eca5e07845936dc4d94"
+          }
+        },
+        {
+          "frame_tag": 31248,
+          "description": "Kratos and the camera have moved toward the scaffolding.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-walk/frames/God of War II_frame31248.png",
+            "sha256": "0cd21f0f8f9136fc977939f053106a8549a3709a223fd79a8ca77b20743215b0"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c176-post-idle",
+      "start_frame": 30864,
+      "stop": [
+        31260,
+        153802601991,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-after-first/profile/reference-end.p2s",
+        "sha256": "b1533ac4e3f44bae507d284e5f47dc0f8a4e95bc33cb9083b5a15ebec7d835c5"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-idle/profile/reference-end.p2s",
+        "sha256": "4ac490b0fe413649cfe97e1bf2b808953377e46b5dc2b45074c9913719812fae"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-idle/result.json",
+        "sha256": "f6ab2367326ada8e419aa5b412685083773b055f9069407594223b449b90cd2b"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-idle/Pad.p2m2",
+        "sha256": "c983573c8e097b31569f5d0e1b6b54f0db4684273e9c7efe1c5808a57cf3710d"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-idle/inputs.json",
+        "sha256": "bdf909f1070cc35d3319419873e02c40a306ed3d6ee76f68c46d72f78751931e"
+      },
+      "capture_count": 16,
+      "observations": [
+        {
+          "frame_tag": 31104,
+          "description": "The same drain confirmation is visible with the neutral input.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-idle/frames/God of War II_frame31104.png",
+            "sha256": "bfa0fc2cfd51fbae28a4dd1f2cf8b75fb5ebbea9b96fe979aa5c16a437778c60"
+          }
+        },
+        {
+          "frame_tag": 31248,
+          "description": "The neutral control remains at the mechanism.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-post-idle/frames/God of War II_frame31248.png",
+            "sha256": "cc75fac8c839cd55dce0bc00f07b7308a887ad4cc9e735c0c3d7997692b1a1aa"
+          }
+        }
+      ]
+    }
+  ],
+  "same_approach_with_and_without_R1": {
+    "treatment": "c176-first-r1",
+    "control": "c176-first-no-r1",
+    "changed_rows": 418,
+    "first_and_last_changed_rows": [
+      122,
+      539
+    ],
+    "changed_bytes": 836,
+    "changed_offsets": [
+      1,
+      15
+    ],
+    "common_PNGs": 44,
+    "different_PNGs": 34,
+    "first_different_tag": 30096
+  },
+  "post_sequence_movement_control": {
+    "treatment": "c176-post-walk",
+    "control": "c176-post-idle",
+    "changed_rows": 42,
+    "first_and_last_changed_rows": [
+      230,
+      271
+    ],
+    "changed_bytes": 42,
+    "changed_offsets": [
+      4
+    ],
+    "common_PNGs": 16,
+    "different_PNGs": 7,
+    "first_different_tag": 31104
+  },
+  "limits": "The paired runs verify the visual shutdown of the first mechanism. Further restores continue the camera sequence and confirm the return of movement. Mesh traversal, subsequent mechanisms, escape, the full route from the menu and equivalence have separate criteria."
+}
