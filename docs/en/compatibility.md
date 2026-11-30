@@ -153,6 +153,13 @@ In another continuous slot-3 replay, PCSX2 opens the chests by the gate,
 fills the health and magic meters, and crosses the bridge during the
 collapse to reach the arena. [Refill route](../evidence/gow2-pcsx2-refilled-arena.json).
 
+With restores along this route, PCSX2 stuns the Colossus and drains the orbs
+in the first Blade charge with magic left. The recomposed movie from boot
+stops at the same frame and cycle with the Colossus hand still in the arena.
+The first common capture after the restore differs during the neutral-input
+interval.
+[Comparison](../evidence/gow2-pcsx2-refilled-first-charge.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in

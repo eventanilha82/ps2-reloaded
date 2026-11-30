@@ -220,6 +220,9 @@ open while independent work may continue.
   Blade charge. [First charge](../evidence/gow2-pcsx2-blade-transfer.json).
   A separate continuous replay opens the gate-side chests and reaches the
   arena with health and magic replenished. [Route](../evidence/gow2-pcsx2-refilled-arena.json).
+  Restores along this route drain the orbs in PCSX2 with magic left.
+  The recomposed boot movie still has the hand in the arena at the same
+  frame and cycle. [Comparison](../evidence/gow2-pcsx2-refilled-first-charge.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

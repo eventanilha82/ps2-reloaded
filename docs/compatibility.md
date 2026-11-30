@@ -154,6 +154,13 @@ Em outra execução contínua desde o slot 3, o PCSX2 abre os baús junto à
 grade, enche as barras de vida e magia e atravessa a ponte durante o
 colapso até a arena. [Rota com reabastecimento](evidence/gow2-pcsx2-refilled-arena.json).
 
+Com retomadas a partir dessa rota, o PCSX2 atordoa o Colosso e drena os orbs
+na primeira carga da espada, com magia disponível. O filme recomposto desde
+o boot para no mesmo quadro e ciclo com a mão do Colosso ainda na arena.
+A primeira captura comum após a retomada já diverge no trecho de entrada
+neutra.
+[Comparação](evidence/gow2-pcsx2-refilled-first-charge.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original
