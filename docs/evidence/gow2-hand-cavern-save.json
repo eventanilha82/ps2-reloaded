@@ -1,0 +1,902 @@
+{
+  "schema": 1,
+  "id": "C195",
+  "checkpoint": "The Hand Cavern",
+  "title": {
+    "name": "God of War II",
+    "serial": "SCUS_974.81",
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98"
+  },
+  "native_build_commit": "a7f43595fa8279379369264d3d7457ec5969296b",
+  "configuration": {
+    "native": "macOS ARM64 AOT, GS/Metal 2x, PCSX2 SPU2, VU JIT disabled",
+    "reference": "PCSX2 2.8.2 x86_64, software GS 1x, original EE recompiler",
+    "session": "headless; ordinary replayed pad input; isolated card copies",
+    "native_driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/native.py",
+      "sha256": "7bb984c7f4441bf61489686a2ff73393e23302dc2a2e5ee81eef6e60bac47c0b"
+    },
+    "reference_driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/reference.py",
+      "sha256": "08dbb7ce0b34aadedc6f148e97d73bdbc042ce1b24498a179931d6fcd0582c2d"
+    },
+    "native_build_receipt": {
+      "file": ".work/m5-campaign/2026-11-30/C194/current-build.json",
+      "sha256": "781c3eea4ce37b05f2a78ad167711e33e000830d0e7e069d27a347140542f9e9"
+    },
+    "candidate_source_tree": "Unchanged between the native build and the start of C195 (27052d8).",
+    "original_card": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-from-hades-continuous-save/card.ps2",
+      "sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+    }
+  },
+  "through_the_cavern": {
+    "native_checkpoint_chain": [
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-main-wall-bottom/result.json",
+        "sha256": "0f37935b5c727f55f36628f86c19e65d5b1c077f3c0bbe1805896ae77a2818fa"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-wall-traverse/result.json",
+        "sha256": "4f29e037270e9a101b78f75b0b2618d33c0c50db4161bb0b6f1817d844f555ec"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-seam-combat/result.json",
+        "sha256": "2db08c46950a94b27388c3883a8a59b31b27ed8653e022c7e57aa8ab1cb335b7"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-seam-clear/result.json",
+        "sha256": "63b6f0c6e80daaecb65e8a28fd1f34d98d9a4d1bb4327782011542b42ecc19a0"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-gap/result.json",
+        "sha256": "55baf157c5e7b73a7e34b11195196df1097314e38f743fc0201e060fba402715"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-ceiling/result.json",
+        "sha256": "2e8dfe1b76afeffd23dd5e9c40aa95f5d3eec8299868c96abaf4d8a972d2b826"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-ceiling-combat/result.json",
+        "sha256": "865eaa665af02e1f20f8dbb4b3e486edabdcb2795cb49734b37eab17d195ef87"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-ceiling-right/result.json",
+        "sha256": "43060a242c586e60db781fcfd2c42035877f9151a85bd8387757f2b4d153c0d1"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-roof-wave/result.json",
+        "sha256": "7a573cb04b8a5f60a57ccc900ff0b0da74e89d5545fe1e33545cfd89329b7bc9"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-vertical/result.json",
+        "sha256": "a6a9ba0fba5171aeea9e130b6af7e9f958749dd74c52bd42a27eeb180f92ac74"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-mid-descent/result.json",
+        "sha256": "11302829718506f2fd7f4e0f9cd3f1e23fb2363aad718f9149ef629673a1ba7c"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-altar-wave/result.json",
+        "sha256": "8a4d1b9e8c2579a73e9f9d854aad556b06d66401d0bc811a5e8223fd55afb308"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-altar-edge/result.json",
+        "sha256": "17f5574bf841cc87d4a163beb5c3290cb7010670aff8c84c6c509e00aa11df4e"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-away/result.json",
+        "sha256": "719707749b1221dc1bd3bf3b8e8163339de5ac48795b8edddded700b58ad9aba"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-approach/result.json",
+        "sha256": "519ef6cc0ff3ab0739921c2f88c5884964bcbb0d88bbb4ddb5a9c26d00ce1ddc"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-altar-prompt/result.json",
+        "sha256": "17c366edf76f6befbae74c75ac0899bec4b1a7819a8830328525f6d1ec020200"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-empty/result.json",
+        "sha256": "811a734cd0eba455d674e426ec34d37cf9a257efed894ba2cec3533b3fd2f72d"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/result.json",
+        "sha256": "b1c63eddc200e7237dd7a79550b4d62140569a39bff8b399b10c5ba66d27913a"
+      }
+    ],
+    "reference_checkpoint_chain": [
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-wall-rescue/result.json",
+        "sha256": "1cc91a98a3e1ff5fe348d53cc0d948506a484bc9fc2d99bf182bae837190def8"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-wall-finish/result.json",
+        "sha256": "fc0d1901e42ea9f4396347b8be9fdc0c1530d3cd61ca5c8dfa94dabb4f50d23e"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-right-edge/result.json",
+        "sha256": "53f82e9b66122a90c71035a19f90fd39e45775c1efd081a535e3c38712d3d9f2"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-seam-clear/result.json",
+        "sha256": "32b03e3ff7ad22fdec4cd6e9e75ed244b3af2c6c1a965230162be20d822d7102"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-gap/result.json",
+        "sha256": "dffd6f350969390c7c9b6214ffa3956fd77823a75feedd984f3d18f08169d3cf"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-ceiling/result.json",
+        "sha256": "cff66b78230584855449aaf5cb0bf368a5feb29e1043385f98196401622059cb"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-ceiling-combat/result.json",
+        "sha256": "10f24f7657428d8eecd4b05d126bca0a01ef7c1286ceb4b6e750a72b0a50b26c"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-ceiling-right/result.json",
+        "sha256": "83ddf5b8112f4d7be31114f3f32860f6d11185eeac1d1dae9215aa52147c0ec5"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-roof-wave/result.json",
+        "sha256": "7f71056f3fc60506c90f0b22602ad04f352510f7652df969e35fc3ce855baf4b"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-mid-descent/result.json",
+        "sha256": "0b1a9a40e3837023e5f9bb9783186475df8294ef50a72e9deb28e637989b03a0"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-altar-wave/result.json",
+        "sha256": "08e12ccc140036bf8614509e5c314782face371f0de60cb2f16286e0818a09e4"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-altar-edge/result.json",
+        "sha256": "a6e490fe0585870a6469f62ea3e0dfd44938dc40efaf932378553bbb44766a13"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-away/result.json",
+        "sha256": "af848e9a8d7acccab9f608acc8a33e9e024ba99a4a2f0047390a69f18502e36d"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-approach/result.json",
+        "sha256": "be722de6660a7af48305d45807cd3c85b42a10941b25ab9fa1ff20dfec114af2"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-empty/result.json",
+        "sha256": "f9e5fb8789f4d1c0f47f2f90d6a7ab8a0f0ebd7a660da2172c20aa7990df8492"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-write/result.json",
+        "sha256": "2585609c85234b07e59fddf51a753133f67b3858b5a8e23c4fe689aae7de57b6"
+      }
+    ],
+    "native_observations": [
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-gap/result.json",
+          "sha256": "55baf157c5e7b73a7e34b11195196df1097314e38f743fc0201e060fba402715"
+        },
+        "stop": [
+          39176,
+          192750606361,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 38825,
+            "observation": "Kratos jumps across the wall gap to the right.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-gap/frames/frame_38825.ppm",
+              "sha256": "0d18fb13742110d9cd521a3c2bb8eb0ddd9ff1b875c55dd3215a73e81e1c68a6"
+            }
+          }
+        ]
+      },
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-ceiling/result.json",
+          "sha256": "2e8dfe1b76afeffd23dd5e9c40aa95f5d3eec8299868c96abaf4d8a972d2b826"
+        },
+        "stop": [
+          39816,
+          195899483162,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 39720,
+            "observation": "Kratos hangs from the ceiling with sentries nearby.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-ceiling/frames/frame_39720.ppm",
+              "sha256": "ae0728cde72bda639a991da2a6b11e1662bf02f7a76f33ce5fd56067458c4524"
+            }
+          }
+        ]
+      },
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-away/result.json",
+          "sha256": "719707749b1221dc1bd3bf3b8e8163339de5ac48795b8edddded700b58ad9aba"
+        },
+        "stop": [
+          47186,
+          232160767562,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 47160,
+            "observation": "Kratos stands on the walkway after the final descent.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-away/frames/frame_47160.ppm",
+              "sha256": "7ebd8c12b7019f9d08393c04f81e3e5441b0106cb56e36d1fb62faef83b9152d"
+            }
+          }
+        ]
+      },
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-altar-prompt/result.json",
+          "sha256": "17c366edf76f6befbae74c75ac0899bec4b1a7819a8830328525f6d1ec020200"
+        },
+        "stop": [
+          47756,
+          234965235966,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 47580,
+            "observation": "The altar interaction shows the R1 prompt.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-altar-prompt/frames/frame_47580.ppm",
+              "sha256": "fbbfbd55f8a03ad145f4e76e0ed18f50fcc565dfc0bed40c474b077bc45b43d7"
+            }
+          }
+        ]
+      }
+    ],
+    "reference_observations": [
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-gap/result.json",
+          "sha256": "dffd6f350969390c7c9b6214ffa3956fd77823a75feedd984f3d18f08169d3cf"
+        },
+        "stop": [
+          36080,
+          177517581045,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 35725,
+            "observation": "Kratos jumps across the wall gap to the right.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-gap/frames/God of War II_frame35725.png",
+              "sha256": "c56157914143961b1068371dfb57957830c71adf26bdaf23b97be2ff20e463bc"
+            }
+          }
+        ]
+      },
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-ceiling/result.json",
+          "sha256": "cff66b78230584855449aaf5cb0bf368a5feb29e1043385f98196401622059cb"
+        },
+        "stop": [
+          36720,
+          180666457845,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 36650,
+            "observation": "Kratos hangs from the ceiling with sentries nearby.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-ceiling/frames/God of War II_frame36650.png",
+              "sha256": "a194dc00983629093074c3d240684570057ae80e0636b7793e098ec5ae928a3d"
+            }
+          }
+        ]
+      },
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-away/result.json",
+          "sha256": "af848e9a8d7acccab9f608acc8a33e9e024ba99a4a2f0047390a69f18502e36d"
+        },
+        "stop": [
+          44650,
+          219683009445,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 44640,
+            "observation": "Kratos stands on the walkway after the final descent.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-away/frames/God of War II_frame44640.png",
+              "sha256": "2fd2f052718de61fb5ab5f162bff9546bd7f840b4fdd3f594604e4aa7bdad209"
+            }
+          }
+        ]
+      },
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-approach/result.json",
+          "sha256": "be722de6660a7af48305d45807cd3c85b42a10941b25ab9fa1ff20dfec114af2"
+        },
+        "stop": [
+          45070,
+          221749459845,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 44875,
+            "observation": "The altar interaction shows the R1 prompt.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-approach/frames/God of War II_frame44875.png",
+              "sha256": "1427608df3d4bc0deea60b2b6953310b6f131a34af8dcebfd552b956cbbba67d"
+            }
+          }
+        ]
+      }
+    ],
+    "observation_boundary": "The route follows the same traversal stages. Initial state, attack timings and wall-clock timestamps differ.",
+    "controls_without_progress": [
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-release/result.json",
+          "sha256": "939ed1eecc8640e9c7259761af6807b84064e38731837348d8c8d040070ad01d"
+        },
+        "stop": [
+          46656,
+          229553103966,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 46640,
+            "observation": "R1 alone at the ceiling edge leaves Kratos hanging above the walkway.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-release/frames/frame_46640.ppm",
+              "sha256": "d90b174345e9068cbd5c4e255f8cfaa18c717b5c21e0298ab5b2b1fc9bc5d31d"
+            }
+          }
+        ]
+      },
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-ledge-vault/result.json",
+          "sha256": "5aa04f3e1973cb7af245953b3805b3ed8af4f69f3fa88e30b8e6a5f3cd27d624"
+        },
+        "stop": [
+          44360,
+          218256174645,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 44352,
+            "observation": "Right with Cross at the edge leaves Kratos on the ceiling.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-ledge-vault/frames/God of War II_frame44352.png",
+              "sha256": "0ef2638899b0a9c90398d8931c4da1d33094a400046861fe6b43cc3a0db2b306"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "writes": {
+    "slot": 5,
+    "difficulty": "Spartan (Normal)",
+    "native": {
+      "empty_slot": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-empty/result.json",
+          "sha256": "811a734cd0eba455d674e426ec34d37cf9a257efed894ba2cec3533b3fd2f72d"
+        },
+        "stop": [
+          48116,
+          236736479161,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 48100,
+            "observation": "Save 5/10 is selected and Empty.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-empty/frames/frame_48100.ppm",
+              "sha256": "42cde3a7c520f8f1783287b2f33298c5e7e461f76a3b09b07f9dde830d0845f5"
+            }
+          }
+        ]
+      },
+      "without_cross_confirmation": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-unconfirmed/result.json",
+          "sha256": "2c31e26758fd33c01de281da4b811cc3deeb78f181484e3ce8939f6934e2da8a"
+        },
+        "stop": [
+          48676,
+          239491746364,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 48600,
+            "observation": "Slot 5 stays selected and Empty.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-unconfirmed/frames/frame_48600.ppm",
+              "sha256": "18669b3af32e019a06d28e912764ab04694b66a1e2ddeacca162c93855485795"
+            }
+          }
+        ]
+      },
+      "confirmed": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/result.json",
+          "sha256": "b1c63eddc200e7237dd7a79550b4d62140569a39bff8b399b10c5ba66d27913a"
+        },
+        "stop": [
+          48676,
+          239491746365,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 48225,
+            "observation": "The game displays the memory-card write.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/frames/frame_48225.ppm",
+              "sha256": "ec40a064e7d5260f7a5865cc22e20ac8007d22bdedc5491707765c3dd43be5b4"
+            }
+          },
+          {
+            "frame_tag": 48675,
+            "observation": "Save Complete, Cross to continue.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/frames/frame_48675.ppm",
+              "sha256": "fa58369bf01ec1c7873cd0fb683c05bff366eb0dc9fe6965da8879ca8a73ac3b"
+            }
+          }
+        ]
+      },
+      "produced_card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+        "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+      },
+      "game_time": "1:12:31"
+    },
+    "reference": {
+      "empty_slot": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-empty/result.json",
+          "sha256": "f9e5fb8789f4d1c0f47f2f90d6a7ab8a0f0ebd7a660da2172c20aa7990df8492"
+        },
+        "stop": [
+          45430,
+          223520703045,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 45425,
+            "observation": "Save 5/10 is selected and Empty.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-empty/frames/God of War II_frame45425.png",
+              "sha256": "fe23391acd70e1e7147f6e537af19fca0de00012fbb5a438483b62d2dc4b8b05"
+            }
+          }
+        ]
+      },
+      "without_cross_confirmation": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-unconfirmed/result.json",
+          "sha256": "995a4328e28e7c69ab9272696fb81141885b2bad00236c35d159b591121399b8"
+        },
+        "stop": [
+          45990,
+          226275970252,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 45900,
+            "observation": "Slot 5 stays selected and Empty.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-unconfirmed/frames/God of War II_frame45900.png",
+              "sha256": "547b3feb620b5dc630acc895e1763c12dcf4ac9e8c70182b71a3f6f3290afaf6"
+            }
+          }
+        ]
+      },
+      "confirmed": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-write/result.json",
+          "sha256": "2585609c85234b07e59fddf51a753133f67b3858b5a8e23c4fe689aae7de57b6"
+        },
+        "stop": [
+          45990,
+          226275970245,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 45550,
+            "observation": "The game displays the memory-card write.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-write/frames/God of War II_frame45550.png",
+              "sha256": "082ce62f379ad15b2bdf555e54e54be8c8388d585809969b51b9edb4651fb603"
+            }
+          },
+          {
+            "frame_tag": 45975,
+            "observation": "Save Complete, Cross to continue.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-write/frames/God of War II_frame45975.png",
+              "sha256": "b389a1576988242c653387b8bc6fd8071daff8601770273a63eaa835d8ab64d2"
+            }
+          }
+        ]
+      },
+      "produced_card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-write/profile/PCSX2/memcards/private.ps2",
+        "sha256": "8aa12e3880b512f97cf34503f01903180cdca456a3d255c3b87910a09a4760e8"
+      },
+      "game_time": "1:11:25"
+    },
+    "bytes_different_between_writes": 1203
+  },
+  "cold_reads": {
+    "native_reads_native": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-native/result.json",
+        "sha256": "879394233164a12449606aa3330662c2d79aa2e316d2771144a6d13eeee82595"
+      },
+      "stop": [
+        2601,
+        12797217363,
+        "frame limit reached"
+      ],
+      "observations": [
+        {
+          "frame_tag": 1100,
+          "observation": "The Load menu shows The Hand Cavern, slot 5 selected.",
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-native/frames/frame_01100.ppm",
+            "sha256": "c2a0fcb0619bbb1ac0f1163ca8d2ce06e450c73d4f970d32b8d4576a498984b5"
+          }
+        },
+        {
+          "frame_tag": 2600,
+          "observation": "Kratos is back at the The Hand Cavern altar with the R1 prompt.",
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-native/frames/frame_02600.ppm",
+            "sha256": "cf7301a6d5b362e540d778e1dfd8c6772a8f75a9973f15f721e4de8cc04076aa"
+          }
+        }
+      ],
+      "input_card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+        "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+      },
+      "input": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-native/command.json",
+        "sha256": "c71ba0a748ae4242657b30b0e101018b396320a654cbdafb1a003c217d6b1f56"
+      }
+    },
+    "native_reads_reference": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-ref-slot5/result.json",
+        "sha256": "2f67d79af7a59c5c25a1119e77a562f0281087dbc39042bd7674ff2f2202ebe0"
+      },
+      "stop": [
+        2601,
+        12797217363,
+        "frame limit reached"
+      ],
+      "observations": [
+        {
+          "frame_tag": 1100,
+          "observation": "The Load menu shows The Hand Cavern, slot 5 selected.",
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-ref-slot5/frames/frame_01100.ppm",
+            "sha256": "0571544c7604ba55e252e323f4c6f643f5d533c45e84527d4847292d61d7f612"
+          }
+        },
+        {
+          "frame_tag": 2600,
+          "observation": "Kratos is back at the The Hand Cavern altar with the R1 prompt.",
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-ref-slot5/frames/frame_02600.ppm",
+            "sha256": "59ce9936efb835b9061f862cb7a7a139ab892d26917970a0aa83db8dfac15721"
+          }
+        }
+      ],
+      "input_card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-write/profile/PCSX2/memcards/private.ps2",
+        "sha256": "8aa12e3880b512f97cf34503f01903180cdca456a3d255c3b87910a09a4760e8"
+      },
+      "input": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-ref-slot5/command.json",
+        "sha256": "2384df4ac2703221b14c73f61666880806835a7d739460fb46cc19a9a9d7ea76"
+      }
+    },
+    "reference_reads_native": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-native/result.json",
+        "sha256": "d32c9508cc4733b4035d08e6d99aa791f0f9d73db8b520bdc4aa373b0366f189"
+      },
+      "stop": [
+        3400,
+        16728058791,
+        "frame limit reached"
+      ],
+      "observations": [
+        {
+          "frame_tag": 2100,
+          "observation": "The Load menu shows The Hand Cavern, slot 5 selected.",
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-native/frames/God of War II_frame02100.png",
+            "sha256": "6303cd063759451a078e76d37d0fd639aadb218a5cae488804aab7f98f9c4822"
+          }
+        },
+        {
+          "frame_tag": 3200,
+          "observation": "Kratos is back at the The Hand Cavern altar with the R1 prompt.",
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-native/frames/God of War II_frame03200.png",
+            "sha256": "1eff90c88178ff60df6fa5df0cd8c0ede81b954242e4ef1c06164a9573fa7274"
+          }
+        }
+      ],
+      "input_card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+        "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+      },
+      "input": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-native/Pad.p2m2",
+        "sha256": "990247a456338f9c9101810359153119391ba791f7458e9bc1e90685e0fa2de6"
+      }
+    },
+    "reference_reads_reference": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-ref-slot5/result.json",
+        "sha256": "37f3c8f5fdb92e737b282fd8fe552d9dad25c5915c088054e8cdda80ee555e53"
+      },
+      "stop": [
+        3400,
+        16728058791,
+        "frame limit reached"
+      ],
+      "observations": [
+        {
+          "frame_tag": 2100,
+          "observation": "The Load menu shows The Hand Cavern, slot 5 selected.",
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-ref-slot5/frames/God of War II_frame02100.png",
+            "sha256": "694e1777d504e7376669cddcdcc632aa4a367523688a74289bebeb40b1fc31ff"
+          }
+        },
+        {
+          "frame_tag": 3200,
+          "observation": "Kratos is back at the The Hand Cavern altar with the R1 prompt.",
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-ref-slot5/frames/God of War II_frame03200.png",
+            "sha256": "a878d6a45c69ecaf40011b66c3163ff62bd4cb01e2e2a9f3ea14da17c5554325"
+          }
+        }
+      ],
+      "input_card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-write/profile/PCSX2/memcards/private.ps2",
+        "sha256": "8aa12e3880b512f97cf34503f01903180cdca456a3d255c3b87910a09a4760e8"
+      },
+      "input": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-ref-slot5/Pad.p2m2",
+        "sha256": "5b65e3cc2673e62fd27f7874134a75af778a9df08d7892008cad148e311262aa"
+      }
+    },
+    "default_on_reference_card": {
+      "native": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-reference/result.json",
+          "sha256": "0180d7a0b0b59f680ef4ad061a8b0943e426dde988d803e3f5359c4316dc0ddb"
+        },
+        "stop": [
+          2601,
+          12797217365,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 1100,
+            "observation": "The Load menu shows Return from Hades, slot 4 selected.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-reference/frames/frame_01100.ppm",
+              "sha256": "ab13f004eb05b81d3bc6605fd26be7c1230a3522fa68f214ec39d141551fa682"
+            }
+          },
+          {
+            "frame_tag": 2600,
+            "observation": "Kratos is back at the Return from Hades altar with the R1 prompt.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-reference/frames/frame_02600.ppm",
+              "sha256": "a1bee37bc255fc116fed874afdfdbb169cf315c728c91e0003aa6079769e5654"
+            }
+          }
+        ],
+        "input_card": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-write/profile/PCSX2/memcards/private.ps2",
+          "sha256": "8aa12e3880b512f97cf34503f01903180cdca456a3d255c3b87910a09a4760e8"
+        },
+        "input": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-reference/command.json",
+          "sha256": "901d46152995e2d0cafd656983f3a8cd56ce64166a9f6263b891a876d6b8dc05"
+        }
+      },
+      "reference": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-reference/result.json",
+          "sha256": "4da2c80eca663e536a443da2274438260eee065b123d41d791ec4397cd9fd617"
+        },
+        "stop": [
+          3400,
+          16728058791,
+          "frame limit reached"
+        ],
+        "observations": [
+          {
+            "frame_tag": 2100,
+            "observation": "The Load menu shows Return from Hades, slot 4 selected.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-reference/frames/God of War II_frame02100.png",
+              "sha256": "0b4fbf4aad6c257a85123ec6dc260ff45f65182a92c97ea7f31fc1a89a75eb1a"
+            }
+          },
+          {
+            "frame_tag": 3200,
+            "observation": "Kratos is back at the Return from Hades altar with the R1 prompt.",
+            "capture": {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-reference/frames/God of War II_frame03200.png",
+              "sha256": "4e5a2d20bbaf78abeea5706be6aea45842f32dce5c7f357a7c617d61e6957ece"
+            }
+          }
+        ],
+        "input_card": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-write/profile/PCSX2/memcards/private.ps2",
+          "sha256": "8aa12e3880b512f97cf34503f01903180cdca456a3d255c3b87910a09a4760e8"
+        },
+        "input": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c195-load-reference/Pad.p2m2",
+          "sha256": "990247a456338f9c9101810359153119391ba791f7458e9bc1e90685e0fa2de6"
+        }
+      },
+      "observation": "The input card already has a newer-dated save in slot 4. One Right input before Cross selects slot 5 in both runtimes."
+    }
+  },
+  "scope": [
+    "Accept traversal to the cave altar, both game writes and all four menu readbacks in fresh processes.",
+    "The tests cover one campaign segment. State and timing equivalence, physical controller, physical audio and frame pacing remain open.",
+    "Retail inputs are local and read-only. The Git record contains metadata only.",
+    "The reference reaches this altar through checkpoint restores. Continuous reference confirmation remains open."
+  ],
+  "continuous_native_write": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar/result.json",
+      "sha256": "ebc48ef298b63e915c2f4f35260d4e7009f0560e5d560f9abb1a0519da7e2ce7"
+    },
+    "stop": [
+      48676,
+      239491746365,
+      "frame limit reached"
+    ],
+    "observations": [
+      {
+        "frame_tag": 47520,
+        "observation": "Kratos is on the walkway beside the save altar.",
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar/frames/frame_47520.ppm",
+          "sha256": "3ff06c0ec0d6485fda3984f129f248f51c310f412b52fb24e2d931ea9655b867"
+        }
+      },
+      {
+        "frame_tag": 48000,
+        "observation": "The save selector still highlights slot 4 immediately before the Right input.",
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar/frames/frame_48000.ppm",
+          "sha256": "85a9c955b73e5ff0b6ec0e2b0c53c6e6502a01c643e09af39189ad8ddd4d3fdb"
+        }
+      },
+      {
+        "frame_tag": 48240,
+        "observation": "The game displays the memory-card write.",
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar/frames/frame_48240.ppm",
+          "sha256": "7f6b4e10aa3932abf5e67cb685c58c79aa1b8a8e5299a30d92c4c9a8a09864bd"
+        }
+      },
+      {
+        "frame_tag": 48480,
+        "observation": "The game shows Save Complete.",
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar/frames/frame_48480.ppm",
+          "sha256": "d942bf4cfc1112a9a6e2ebbf800279d2a939a024527a2d12d58fac7c3a6563dd"
+        }
+      }
+    ],
+    "phase_manifest": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar-phase.json",
+      "sha256": "482d3fcc241c82b81670983cbaa5d6bc24de4dccff5b5409d194f5f349853a2c"
+    },
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar/command.json",
+      "sha256": "785505f4dd18a608c8f96d03789e698b5e9eaaebc86dfab782fc52ffce6129fd"
+    },
+    "input_events": 2558,
+    "capture_count": 202,
+    "matched_captures": 42,
+    "common_captures": 42,
+    "segmented_snapshot_bytes_different": 26,
+    "segmented_card_page_offsets_different": {
+      "88": [
+        25,
+        26,
+        512,
+        513,
+        514
+      ],
+      "335": [
+        25,
+        26,
+        512,
+        513,
+        514
+      ]
+    },
+    "card_difference": "Two file-modification timestamp bytes and the three associated ECC bytes on each of two pages.",
+    "produced_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar/card.ps2",
+      "sha256": "99c6ae0f0466a043015c6402ad8b7b6bbdfc21cfe45b4b454e0b8022b2bce47d"
+    }
+  },
+  "continuous_native_read": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-cold-write/result.json",
+      "sha256": "07566a3a40fd5d59d7b869ae311f79cb1970959d88aac7906f973f17400d0974"
+    },
+    "stop": [
+      2601,
+      12797217367,
+      "frame limit reached"
+    ],
+    "observations": [
+      {
+        "frame_tag": 1100,
+        "observation": "The Load menu shows The Hand Cavern, slot 5 selected.",
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-cold-write/frames/frame_01100.ppm",
+          "sha256": "8bf68c66a985439633f2a4d8728421e5b95866c0f26b73d76f3d14113860aedb"
+        }
+      },
+      {
+        "frame_tag": 2600,
+        "observation": "Kratos is back at the The Hand Cavern altar with the R1 prompt.",
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-cold-write/frames/frame_02600.ppm",
+          "sha256": "383f18f2ed5d999cc51d3a43442e179a8d65e7fb26267f2ce4dc7d9fa751fd69"
+        }
+      }
+    ],
+    "input_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar/card.ps2",
+      "sha256": "99c6ae0f0466a043015c6402ad8b7b6bbdfc21cfe45b4b454e0b8022b2bce47d"
+    },
+    "input": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-load-cold-write/command.json",
+      "sha256": "0894d6e4921dae394223f7f22312dc409451fed0fda86a7bb41de5c834f35909"
+    }
+  }
+}

@@ -306,8 +306,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   programas VU elimina as chamadas interpretadas até o pouso e preserva
   estado, PCM, cartão e capturas. O PCSX2 chega ao início do primeiro combate
   em boot contínuo e ao pouso por retomadas. A tentativa contínua até o pouso
-  termina em derrota. O próximo save segue aberto.
+  termina em derrota.
   [Voo de Rhodes](evidence/gow2-rhodes-flight.json).
+  Reloaded e PCSX2 atravessam as paredes e os tetos até The Hand Cavern por
+  retomadas. Cada runtime grava o slot 5 em sua cópia do cartão. Os dois
+  carregam ambas as gravações pelo menu em processos novos e voltam ao
+  altar. Sem confirmação, as cópias mantêm o hash original. O Reloaded
+  repete a gravação desde Return from Hades em 48.676 quadros contínuos,
+  com 42 capturas em comum idênticas, e carrega a nova gravação pelo menu.
+  [The Hand Cavern](evidence/gow2-hand-cavern-save.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

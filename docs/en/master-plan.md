@@ -307,8 +307,15 @@ open while independent work may continue.
   58 VU programs eliminates interpreter calls through landing and preserves
   state, PCM, card and captures. PCSX2 reaches the first aerial encounter
   in a continuous boot and lands through restores. Its continuous landing
-  attempt ends in defeat. The next save remains open.
+  attempt ends in defeat.
   [Flight from Rhodes](../evidence/gow2-rhodes-flight.json).
+  Reloaded and PCSX2 traverse the walls and ceilings to The Hand Cavern
+  through checkpoint restores. Each runtime writes slot 5 to its card copy.
+  Both load both saves from the menu in fresh processes and return to the
+  altar. Without confirmation, the copies retain the original hash. Reloaded
+  repeats the write from Return from Hades in 48,676 continuous frames,
+  with 42 identical shared captures, and loads the new save from the menu.
+  [The Hand Cavern](../evidence/gow2-hand-cavern-save.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
