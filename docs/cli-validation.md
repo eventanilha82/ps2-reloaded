@@ -76,10 +76,12 @@ A prova de consumo Windows usa o mesmo driver nativo da CI com a CLI extraída.
 Para os dois mixers, ela exige inspeções idênticas pelo ambiente e por
 `--project` explícito, paradas reais em 1/5/8 quadros e escala padrão 1× e
 explícitas 1×/2× com `PS2_SCALE=8` no ambiente. Os controles recusam limites
-inválidos antes de criar logs do runner ou iniciar a descoberta. O driver
-também confere que o cache registrado permaneceu íntegro. Falta executar o
-gate atualizado em Windows x86_64 e medir o encerramento por deadline com um
-runner observado em execução. [Driver da CI](../crates/launcher/examples/windows_iso_proof.rs).
+inválidos antes de criar logs do runner ou iniciar a descoberta. Para
+`--timeout 5`, o driver exige o registro de inicialização D3D12 enquanto a
+CLI está em execução, erro de prazo antes do limite de quadros e Job Windows
+sem processos ativos no retorno. O verificador liga esses resultados à CLI
+extraída, ao mesmo adaptador WARP e ao cache registrado. A execução do gate
+atualizado em Windows x86_64 segue pendente. [Driver da CI](../crates/launcher/examples/windows_iso_proof.rs).
 
 [Opções de execução](evidence/cli-options.json) · [Ciclo incremental](evidence/native-incremental.json) ·
 [Testes CLI](../tests/test_cli.py) · [Staging](evidence/launch-staging.json) ·

@@ -10,7 +10,7 @@ use std::{
         Arc,
         atomic::{AtomicBool, Ordering},
     },
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 #[allow(clippy::too_many_arguments)]
@@ -484,6 +484,87 @@ fn public_option_controls(
     }
     Ok(())
 }
+fn public_deadline(
+    ctx: &ContextPaths,
+    cli: &Path,
+    receipt: &Receipt,
+    directory: &Path,
+    cancel: &AtomicBool,
+) -> Result<serde_json::Value> {
+    const DEADLINE: Duration = Duration::from_secs(5);
+    const FRAME_CAP: u32 = 1_000_000;
+    const READY: &str = "[GS/direct3d12] experimental AOT host ready;";
+    let log = directory.join("option-deadline.log");
+    let before = native_logs(ctx)?;
+    let mut command = cli_command(ctx, cli);
+    command
+        .arg("run")
+        .arg(&receipt.game_id)
+        .args(["--native-gs", "--headless", "--scale", "1", "--frames"])
+        .arg(FRAME_CAP.to_string())
+        .arg("--timeout")
+        .arg(DEADLINE.as_secs().to_string());
+
+    // The runner writes READY to stderr after creating the real GS device.
+    // Observe its own new log during the call. run_logged then checks the outer
+    // Job is empty, and the inner timeout error requires the same cleanup.
+    let started = Instant::now();
+    let returned = AtomicBool::new(false);
+    let (status, observation, elapsed) = std::thread::scope(|scope| {
+        let observer = scope.spawn(|| -> Result<Option<(PathBuf, Duration)>> {
+            while !returned.load(Ordering::Acquire) {
+                for candidate in native_logs(ctx)?.difference(&before) {
+                    let bytes = fs::read(candidate)?;
+                    if String::from_utf8_lossy(&bytes)
+                        .lines()
+                        .any(|line| line.starts_with(READY))
+                        && !returned.load(Ordering::Acquire)
+                    {
+                        return Ok(Some((candidate.clone(), started.elapsed())));
+                    }
+                }
+                std::thread::sleep(Duration::from_millis(25));
+            }
+            Ok(None)
+        });
+        let status =
+            runtime_bridge::run_logged(&mut command, &log, Some(Duration::from_secs(25)), cancel);
+        let elapsed = started.elapsed();
+        returned.store(true, Ordering::Release);
+        (status, observer.join(), elapsed)
+    });
+    let status = status?;
+    let (runner_log, seen) = observation
+        .map_err(|_| anyhow::anyhow!("Windows deadline observer panicked"))??
+        .ok_or_else(|| anyhow::anyhow!("Deadline did not observe the runner starting D3D12"))?;
+    let after = native_logs(ctx)?;
+    let output = fs::read_to_string(log)?;
+    let runner_output = fs::read(&runner_log)?;
+    let runner_output = String::from_utf8_lossy(&runner_output);
+    ensure!(
+        status.code() == Some(1)
+            && !cancel.load(Ordering::Relaxed)
+            && (DEADLINE..Duration::from_secs(17)).contains(&elapsed)
+            && seen < elapsed
+            && after.difference(&before).eq([&runner_log])
+            && output.contains(&format!(
+                "Running {}. Log: {}",
+                receipt.game_id,
+                runner_log.display()
+            ))
+            && output.contains("Windows process failed; log:")
+            && output.contains("Process stopped (interrupted or time limit reached)")
+            && !output.contains("Process exited. Log:")
+            && !runner_output.contains("[ee] stopped after ")
+            && !runner_output.contains("EXPLICIT_STOP:"),
+        "Windows --timeout did not stop an active runner through its own Job: exit {status}, elapsed {elapsed:?}"
+    );
+    Ok(serde_json::json!({
+        "frame_cap": FRAME_CAP, "seconds": DEADLINE.as_secs(), "cli_exit": status.code(),
+        "elapsed_millis": elapsed.as_millis(), "runner_ready_millis": seen.as_millis(),
+        "runner_log": runner_log, "owned_job_closed": true
+    }))
+}
 fn public_verify(
     ctx: &ContextPaths,
     cli: &Path,
@@ -929,6 +1010,7 @@ fn main() -> Result<()> {
         false,
         &cancel,
     )?;
+    let deadline = public_deadline(&ctx, cli, &receipt, &directory, &cancel)?;
     public_verify(
         &ctx,
         cli,
@@ -973,7 +1055,7 @@ fn main() -> Result<()> {
         "integrity_controls":integrity_controls,"interrupted_native_preparation_observed":true,
         "interrupted_stage":interrupted_stage,"missing_dependency_stages_before":before_stages,
         "missing_dependency_stages_after":after_stages,
-        "cached_default_scale":1,"snapshot_interface":"Original arguments of registered runner; resources from registered artifact",
+        "cached_default_scale":1,"native_deadline":deadline,"snapshot_interface":"Original arguments of registered runner; resources from registered artifact",
         "full_public_Windows_CLI_qualified":false,"physical_AV_GPU_input_FPS_or_game_acceptance":false,"goal_complete":false});
     fs::write(
         directory.join("native-result.json"),

@@ -581,7 +581,8 @@ esticar a saída não atende ao critério.
   [prova Mac/ambos os mixers](evidence/native-incremental.json); repetição
   Linux/Windows, jogos e demais combinações permanecem abertas.
   O pacote Linux exige o gate completo. O driver do pacote Windows exige
-  precedência, paradas em 1/5/8 quadros e recusa de limites inválidos.
+  precedência, paradas em 1/5/8 quadros, recusa de limites inválidos e
+  timeout com inicialização D3D12 observada e Job drenado.
   Os gates atualizados aguardam execução em seus hosts x86_64.
   [Integração Linux](evidence/linux-package-cli-options-gate.json) ·
   [Matriz Windows](cli-validation.md#reprodução).

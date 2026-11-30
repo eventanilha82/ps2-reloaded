@@ -75,10 +75,12 @@ The Windows consumer proof uses the same native CI driver with the extracted
 CLI. For both mixers it requires identical inspection through the environment
 and explicit `--project`, actual stops at 1/5/8 frames, and default 1× and
 explicit 1×/2× scales with `PS2_SCALE=8` in the environment. Invalid bounds
-must be refused before writing a runner log or starting discovery. The driver
-also checks registered-cache integrity. The updated gate still needs a run on
-Windows x86_64 and a deadline measurement with the actual runner observed
-alive. [CI driver](../../crates/launcher/examples/windows_iso_proof.rs).
+must be refused before writing a runner log or starting discovery. For
+`--timeout 5`, the driver requires a D3D12 startup log while the CLI is
+running, a deadline error before the frame cap, and no active processes in
+the Windows Job on return. The verifier binds these results to the extracted
+CLI, the same WARP adapter and the registered cache. The updated gate still
+needs a Windows x86_64 run. [CI driver](../../crates/launcher/examples/windows_iso_proof.rs).
 
 [Run options](../evidence/cli-options.json) · [Incremental lifecycle](../evidence/native-incremental.json) ·
 [CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·

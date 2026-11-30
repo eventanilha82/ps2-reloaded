@@ -147,6 +147,7 @@ def verify(directory, mode):
             header = stream.read(12)
         if header[:8] != b'PS2STATE' or struct.unpack_from('<I', header, 8)[0] != expected_format:
             raise ValueError('Wrong actual Windows snapshot family')
+    adapter_pattern = r'\[GS/direct3d12-adapter\] flags=(\d+) adapter_luid=([0-9a-f:]+) device_luid=([0-9a-f:]+)'
     adapter_luids = set()
     execution_observations = {}
     for label in ['run-1x', 'run-2x', 'continuous', 'split', 'resumed', 'terminal', 'terminal-resumed', 'window', 'window-warm', 'cached-default', 'no-VU']:
@@ -168,7 +169,7 @@ def verify(directory, mode):
                 raise ValueError('Public launch result differs from its actual native log: ' + label)
         execution_observations[label] = {'frames': frames, 'cycles': int(stops[0][1]),
                                          'reason': stops[0][2], 'requested_scale': scale, 'effective_scale': scale}
-        matches = re.findall(r'\[GS/direct3d12-adapter\] flags=(\d+) adapter_luid=([0-9a-f:]+) device_luid=([0-9a-f:]+)', log)
+        matches = re.findall(adapter_pattern, log)
         if len(matches) != 1 or not int(matches[0][0]) & 2 or matches[0][1] != matches[0][2]:
             raise ValueError('Original GS did not report the actual software adapter/device LUID')
         adapter_luids.add(matches[0][1])
@@ -179,6 +180,26 @@ def verify(directory, mode):
             raise ValueError('Actual Win32 window/dummy SDL output was not exercised')
     if len(adapter_luids) != 1:
         raise ValueError('Software adapter changed between own runs')
+    deadline = proof['native_deadline']
+    deadline_log = Path(deadline['runner_log'])
+    if (deadline['seconds'] != 5 or deadline['frame_cap'] != 1_000_000 or deadline['cli_exit'] != 1 or
+            deadline['owned_job_closed'] is not True or
+            not 0 < deadline['runner_ready_millis'] < deadline['elapsed_millis'] or
+            not 5000 <= deadline['elapsed_millis'] < 17000 or
+            deadline_log.resolve().parent != (state / 'logs').resolve()):
+        raise ValueError('Missing bounded live Windows deadline observation or Job completion')
+    deadline_cli = (state / 'option-deadline.log').read_text(encoding='utf-8')
+    deadline_runner = deadline_log.read_text(encoding='utf-8', errors='replace')
+    adapters = re.findall(adapter_pattern, deadline_runner)
+    if (f'Running {receipt["game_id"]}. Log: {deadline_log}' not in deadline_cli or
+            'Windows process failed; log:' not in deadline_cli or
+            'Process stopped (interrupted or time limit reached)' not in deadline_cli or
+            'Process exited. Log:' in deadline_cli or '[ee] stopped after ' in deadline_runner or
+            'EXPLICIT_STOP:' in deadline_runner or
+            '[GS/direct3d12] experimental AOT host ready;' not in deadline_runner or
+            len(adapters) != 1 or not int(adapters[0][0]) & 2 or
+            adapters[0][1] != adapters[0][2] or adapters[0][1] not in adapter_luids):
+        raise ValueError('Deadline used the wrong runner/adapter or its natural stop was reached')
     cards = proof['memory_card_checks']
     modes = ['new', 'persist', 'reopen', 'retry', 'replace-failure', 'hardlink', 'shutdown', 'shutdown-failure', 'truncated']
     if set(cards['cases']) != set(modes) or cards['POSIX_partial_write_case_qualified'] is not False:
@@ -214,7 +235,7 @@ def verify(directory, mode):
               'native_execution_observations': execution_observations,
               'public_CLI_options': {'project_choices': ['environment', 'explicit-precedence'],
                                      'rejected_bounds': sorted(rejected_options),
-                                     'cached_frame_limits': [1, 5, 8]},
+                                     'cached_frame_limits': [1, 5, 8], 'deadline': deadline},
               'readonly_inputs_unchanged': True, 'memory_card_SIO2_cases': modes, 'whole_card_SHA256': card_hashes,
               'Windows_card_storage_qualified': True, 'physical_or_retail_game_save_load_qualified': False,
               'public_direct_ISO_flow_qualified': True, 'public_CLI_SHA256': sha(proof['public_CLI']),
