@@ -1,0 +1,609 @@
+{
+  "schema": 1,
+  "id": "C177",
+  "date": "2026-11-30",
+  "scope": "Restored GoW II SCUS_974.81 on original PCSX2 2.8.2, software GS at 1x and no interactive window.",
+  "previous_mechanism_evidence": {
+    "file": "docs/evidence/gow2-pcsx2-colossus-first-mechanism.json",
+    "sha256": "f8ca84dccaea2cb3c4d07053128dc6428cd5e7147d06f455855bd78a40c18807"
+  },
+  "origin_after_clearing_hint": {
+    "receipt": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-clear-hint/result.json",
+      "sha256": "bd21567a74bbb419a895c37c84e4e6152d9614a6eb77e483b025e27699aff68f"
+    },
+    "stop": [
+      31884,
+      156872756871,
+      "frame limit reached"
+    ],
+    "checkpoint": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-clear-hint/profile/reference-end.p2s",
+      "sha256": "f2b0b617145d3d308ebe6a511b5dfbf218d7798923774a171c416ee31db703d9"
+    },
+    "capture": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-clear-hint/frames/God of War II_frame31872.png",
+      "sha256": "ffd7895e493ae410df64b4d3504b2f4685eb63c46041b47cd365e1c081f5bd68"
+    },
+    "observation": "The hint is closed. Kratos stands at the walkway junction below the mesh platform after the first mechanism."
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/run.py",
+      "sha256": "892f4959fd12b3c3a2a82d7d339e6e264100941611bb4ff65de8f1a2b1123e03"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/evidence.py",
+      "sha256": "2400040f108fe40daa477fa91ba9aee6c973804b6b6849ff5adf1409074d8fae"
+    }
+  ],
+  "runs": [
+    {
+      "case": "c177-ramp-72",
+      "start_frame": 31884,
+      "stop": [
+        32052,
+        157699337031,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C174/c176-clear-hint/profile/reference-end.p2s",
+        "sha256": "f2b0b617145d3d308ebe6a511b5dfbf218d7798923774a171c416ee31db703d9"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-ramp-72/profile/reference-end.p2s",
+        "sha256": "0e464f48538d2806cf515c936c5bb5497900148a173fd8a24a368b61a00ea54d"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-ramp-72/result.json",
+        "sha256": "9b22a225e7a1756c891fb60e112101ffffe2eeed0c731022850b065b9c38ba4a"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-ramp-72/Pad.p2m2",
+        "sha256": "d8873fc078592ba92ec99a39c09ec581f037057038e1076e6654e742e0e343b3"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-ramp-72/inputs.json",
+        "sha256": "85002558ead999e34c6b547075a15d246e2cbded3dacf8d63e7de394908bed1e"
+      },
+      "capture_count": 13,
+      "observations": [
+        {
+          "frame_tag": 32040,
+          "description": "Kratos stands on the walkway leading to the gap below the mesh.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-ramp-72/frames/God of War II_frame32040.png",
+            "sha256": "4fd89791da8d0f128d9e08ee217835c8f48310d382c2fa1b64c296e29791485a"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c177-jump-78",
+      "start_frame": 32052,
+      "stop": [
+        32280,
+        158821124391,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-ramp-72/profile/reference-end.p2s",
+        "sha256": "0e464f48538d2806cf515c936c5bb5497900148a173fd8a24a368b61a00ea54d"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-jump-78/profile/reference-end.p2s",
+        "sha256": "c002c55aba3e0782ee6df9b7a10f38133f42dbdad8b5a557e92b208f8fbadbab"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-jump-78/result.json",
+        "sha256": "13f3509c95e17e1000b765de1358d9c130ac0c7e38c734197604f35b180c9588"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-jump-78/Pad.p2m2",
+        "sha256": "3e43b39b740d9a0c41f3c2b0a8961e8e26faab0589f58d5298f0d5a5ce9ae77e"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-jump-78/inputs.json",
+        "sha256": "e6183b7512d0f6b83ea6df4d035c576c690ccb359c4818305d2eed3ee0ce280f"
+      },
+      "capture_count": 18,
+      "observations": [
+        {
+          "frame_tag": 32160,
+          "description": "Kratos is airborne above the gap.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-jump-78/frames/God of War II_frame32160.png",
+            "sha256": "8f7e3ce7250251bd787f9c9d4c4419e6ba0d667809fb03a362e78f850cdf4ad4"
+          }
+        },
+        {
+          "frame_tag": 32184,
+          "description": "Kratos is on the platform by the mesh.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-jump-78/frames/God of War II_frame32184.png",
+            "sha256": "8c55a6ab86e12238a18c7b545e9546c42ed23dbb584b24ef14e26b30fb0dad81"
+          }
+        },
+        {
+          "frame_tag": 32268,
+          "description": "Kratos stays on the destination platform.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-jump-78/frames/God of War II_frame32268.png",
+            "sha256": "f96b2e43985712abd79ddbbbf6ef05af3647c188f53d73b2380acd7471c85f48"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c177-gap-walk",
+      "start_frame": 32052,
+      "stop": [
+        32280,
+        158821124391,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-ramp-72/profile/reference-end.p2s",
+        "sha256": "0e464f48538d2806cf515c936c5bb5497900148a173fd8a24a368b61a00ea54d"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-gap-walk/profile/reference-end.p2s",
+        "sha256": "d8ad9cb7e9f0a6966a58a0d8f4e20b8aff057874516cad0ebff0caab945fc25b"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-gap-walk/result.json",
+        "sha256": "42753d2d432832cd4ec0f1e38d6a25a428260a7d21adb1d4370ecd0e9396cd1a"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-gap-walk/Pad.p2m2",
+        "sha256": "fa10dabbb67cfcca3bf1810fff683a513ce936c4fe4019f535a8870fc791bf70"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-gap-walk/inputs.json",
+        "sha256": "5dfb750a1142284398107a087932b0d43adc89c2c9f73084136a40a899f31038"
+      },
+      "capture_count": 18,
+      "observations": [
+        {
+          "frame_tag": 32268,
+          "description": "Kratos is on the lower walkway in the no-jump control.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-gap-walk/frames/God of War II_frame32268.png",
+            "sha256": "d7132c969d1fb9b6fc61ceefb20c26cc362e1ddb5a41b0f76c9333bd11ace8c5"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c177-mesh-attach",
+      "start_frame": 32280,
+      "stop": [
+        32520,
+        160001953191,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-jump-78/profile/reference-end.p2s",
+        "sha256": "c002c55aba3e0782ee6df9b7a10f38133f42dbdad8b5a557e92b208f8fbadbab"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-attach/profile/reference-end.p2s",
+        "sha256": "0194f08211056bb74d377577efae07afd30ab0a9ce0389a665acabd6f4deb9cc"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-attach/result.json",
+        "sha256": "2d3fe22881a3b20b37aad49b8efc4ce529fb520666359c832ff8ce50ff26ab0f"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-attach/Pad.p2m2",
+        "sha256": "6f1bd4be28cb10132844a9fa15701b3a6d39afe2fd2a1011575aba616a8761b9"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-attach/inputs.json",
+        "sha256": "0a5f64b28fe8e11348feb70abaf2b6a4cf339c58e81430b34f0e7efbcb88fc32"
+      },
+      "capture_count": 19,
+      "observations": [
+        {
+          "frame_tag": 32328,
+          "description": "Kratos grips the mesh.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-attach/frames/God of War II_frame32328.png",
+            "sha256": "9230901e336ef501469c84245535033f2278298ec140bde3ba0dcef569542db8"
+          }
+        },
+        {
+          "frame_tag": 32508,
+          "description": "Kratos has climbed the right section of the mesh.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-attach/frames/God of War II_frame32508.png",
+            "sha256": "b80360ba217f49f97a2cbf4868f3a20e2935abfa1468c2316b009b30a1c7c006"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c177-mesh-left",
+      "start_frame": 32520,
+      "stop": [
+        32760,
+        161182781991,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-attach/profile/reference-end.p2s",
+        "sha256": "0194f08211056bb74d377577efae07afd30ab0a9ce0389a665acabd6f4deb9cc"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-left/profile/reference-end.p2s",
+        "sha256": "e56705e6a8df297b7f1232ff2375c3a90d38532f29db14e6c80607e6065579a0"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-left/result.json",
+        "sha256": "7c611c745e36fe0ce30e0aad69f760a2f64231326b56a2638c6d610f2df88702"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-left/Pad.p2m2",
+        "sha256": "dc80eb0e7247cd8329577c456614a81a860a17edad8f6125eccf779119160a78"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-left/inputs.json",
+        "sha256": "24ff85bde5be3f88f2789c80134bb917029a3948cbf3a507a515c0ea66c6f4bf"
+      },
+      "capture_count": 19,
+      "observations": [
+        {
+          "frame_tag": 32604,
+          "description": "Kratos crosses the mesh to the left.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-left/frames/God of War II_frame32604.png",
+            "sha256": "922a6b8a19763e2ab8fe787ff79d5dd091312c2c16741fafbd54c30384054c36"
+          }
+        },
+        {
+          "frame_tag": 32748,
+          "description": "Kratos reaches the wall section below the upper walkway.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-left/frames/God of War II_frame32748.png",
+            "sha256": "206715272ab849209aded25b2cb241a6566eaaa355795091bb3bae1a276e7215"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c177-mesh-idle",
+      "start_frame": 32520,
+      "stop": [
+        32760,
+        161182781991,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-attach/profile/reference-end.p2s",
+        "sha256": "0194f08211056bb74d377577efae07afd30ab0a9ce0389a665acabd6f4deb9cc"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-idle/profile/reference-end.p2s",
+        "sha256": "6d70b5bfd9a8a9ff5762cde52866b166d62fca3dd59d5a68c3c54d44db8b3e0a"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-idle/result.json",
+        "sha256": "397c092416df73fc780b2cb59aa4fd12a247b8dbf4d6666d17bbae0f0bfd944f"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-idle/Pad.p2m2",
+        "sha256": "e154f250a20a840521ec5443f1f18a66db33c42d704f2a60bf42648f51a3292f"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-idle/inputs.json",
+        "sha256": "e6df9bac28753babdf325623d3cff31b5cf3a338e80735a3faa2c6e05b85d183"
+      },
+      "capture_count": 19,
+      "observations": [
+        {
+          "frame_tag": 32748,
+          "description": "Kratos stays attached on the initial side of the mesh.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-idle/frames/God of War II_frame32748.png",
+            "sha256": "3616b4ed65674fd6070dcd18dcade813a925d394ece324accc726bc110e4f58b"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c177-mesh-ascent",
+      "start_frame": 32760,
+      "stop": [
+        33012,
+        162422652231,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-left/profile/reference-end.p2s",
+        "sha256": "e56705e6a8df297b7f1232ff2375c3a90d38532f29db14e6c80607e6065579a0"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-ascent/profile/reference-end.p2s",
+        "sha256": "4bafe4918fa858c8ba8fc00d0d8d897c51308edd5561ef81ffb379db62e5cab0"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-ascent/result.json",
+        "sha256": "49d18dc2fac45d2f8e0395547786995c8a36003677f30ac137c3283e0056fdfe"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-ascent/Pad.p2m2",
+        "sha256": "194f1ac672e3f31c9e82816b2f7d500e4ec6f9a10cda6e1d064996dd514b5ffd"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-ascent/inputs.json",
+        "sha256": "5b8f126d85bd0810dccebc3e447dd9e738aed62629d4e11b79868e6dcc854cd8"
+      },
+      "capture_count": 20,
+      "observations": [
+        {
+          "frame_tag": 33000,
+          "description": "Kratos climbs to a higher section of the mesh above the walkway.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-ascent/frames/God of War II_frame33000.png",
+            "sha256": "b23b40c90763b1e87af7e4f6cf55b2b1fd2de1a8c8fd23e6c5b659fdc3d9f3cd"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c177-top-left",
+      "start_frame": 33012,
+      "stop": [
+        33204,
+        163367315271,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-ascent/profile/reference-end.p2s",
+        "sha256": "4bafe4918fa858c8ba8fc00d0d8d897c51308edd5561ef81ffb379db62e5cab0"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-top-left/profile/reference-end.p2s",
+        "sha256": "be6852b2a5b7e9ba0fa5a14d134dd3a0a20b3fd713f6378bf26a6e38b2ac5cae"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-top-left/result.json",
+        "sha256": "71a22b944dbf22daadbda931acd131f292bcb3e15b895d71cbeeb084d35e4496"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-top-left/Pad.p2m2",
+        "sha256": "8ea0ee5d506f03ab0789710e88773dce0a6ebc447fa1f97594faa14b90d247d7"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-top-left/inputs.json",
+        "sha256": "a7a1c534d9cf8171941a1a1c61aa347432a514cf41be070b1412f8dd9588e168"
+      },
+      "capture_count": 15,
+      "observations": [
+        {
+          "frame_tag": 33192,
+          "description": "Kratos hangs from the left edge of the mesh over the upper walkway.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-top-left/frames/God of War II_frame33192.png",
+            "sha256": "43556e3897c6e911ffaa5af44172577937e8b29d17cae41194fa42dbf33fc66d"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c177-mesh-drop",
+      "start_frame": 33204,
+      "stop": [
+        33420,
+        164430061191,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-top-left/profile/reference-end.p2s",
+        "sha256": "be6852b2a5b7e9ba0fa5a14d134dd3a0a20b3fd713f6378bf26a6e38b2ac5cae"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-drop/profile/reference-end.p2s",
+        "sha256": "10c104a0b70f2bc188d6c60a3e62babe81bb7e9b8ffbc35ea0ae426e226f12e4"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-drop/result.json",
+        "sha256": "45aa5923cbe633b8b74f7cf9968587d44691977e8652aafb866608b87ba2d2d5"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-drop/Pad.p2m2",
+        "sha256": "93e77c025b169d2785081ec3a621c3f6bde0d553a8eb769f20be658d2e683b85"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-drop/inputs.json",
+        "sha256": "2f1dc90423e9d2d257f51db1bb4f0d6197426786fa76dab74495ed65b6b54c51"
+      },
+      "capture_count": 17,
+      "observations": [
+        {
+          "frame_tag": 33240,
+          "description": "Kratos comes down from the mesh.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-drop/frames/God of War II_frame33240.png",
+            "sha256": "0f0f4fccbb4ba87ff1d2990b5126d886c177f9a0683b1023ae45f003f98ea05f"
+          }
+        },
+        {
+          "frame_tag": 33408,
+          "description": "Kratos stands on the upper wooden walkway.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-drop/frames/God of War II_frame33408.png",
+            "sha256": "243ce60991ed8a95704d0d73813364006acebdefcd99316f39ec6c05e725222c"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c177-mesh-hold",
+      "start_frame": 33204,
+      "stop": [
+        33420,
+        164430061191,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-top-left/profile/reference-end.p2s",
+        "sha256": "be6852b2a5b7e9ba0fa5a14d134dd3a0a20b3fd713f6378bf26a6e38b2ac5cae"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-hold/profile/reference-end.p2s",
+        "sha256": "ff2b661d061693b62df20ac3b6a2d870e6abd02ca0d0604a41b2f151eb8a054e"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-hold/result.json",
+        "sha256": "034ff9fb4f14881db762bc485ca331bc97821b3059923f5d94f38a99a577f5ab"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-hold/Pad.p2m2",
+        "sha256": "5a28579a8888423e19f9b8a83725502afdc79ef3ca1986bbcedb9870e62a09d6"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-hold/inputs.json",
+        "sha256": "97d9288b31fab0eca4f2b9471960d7b899bf6cc0eee5326ca3fbfee362a02e62"
+      },
+      "capture_count": 17,
+      "observations": [
+        {
+          "frame_tag": 33408,
+          "description": "Kratos remains attached to the mesh.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c177-mesh-hold/frames/God of War II_frame33408.png",
+            "sha256": "c87c002ed5c9403c80c460491ac2180825f8899d55605a68ca740a19c1c37d26"
+          }
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "gap": {
+      "treatment": "c177-jump-78",
+      "control": "c177-gap-walk",
+      "changed_rows": 23,
+      "changed_bytes": 46,
+      "row_ranges_and_byte_values": [
+        {
+          "start": 59,
+          "end_exclusive": 70,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 191
+        },
+        {
+          "start": 59,
+          "end_exclusive": 70,
+          "byte_offset": 12,
+          "control": 0,
+          "treatment": 255
+        },
+        {
+          "start": 88,
+          "end_exclusive": 100,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 191
+        },
+        {
+          "start": 88,
+          "end_exclusive": 100,
+          "byte_offset": 12,
+          "control": 0,
+          "treatment": 255
+        }
+      ],
+      "common_PNGs": 18,
+      "different_PNGs": 13,
+      "first_different_tag": 32124
+    },
+    "mesh_traversal": {
+      "treatment": "c177-mesh-left",
+      "control": "c177-mesh-idle",
+      "changed_rows": 172,
+      "changed_bytes": 232,
+      "row_ranges_and_byte_values": [
+        {
+          "start": 4,
+          "end_exclusive": 176,
+          "byte_offset": 4,
+          "control": 127,
+          "treatment": 0
+        },
+        {
+          "start": 14,
+          "end_exclusive": 24,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 191
+        },
+        {
+          "start": 14,
+          "end_exclusive": 24,
+          "byte_offset": 12,
+          "control": 0,
+          "treatment": 255
+        },
+        {
+          "start": 63,
+          "end_exclusive": 73,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 191
+        },
+        {
+          "start": 63,
+          "end_exclusive": 73,
+          "byte_offset": 12,
+          "control": 0,
+          "treatment": 255
+        },
+        {
+          "start": 112,
+          "end_exclusive": 122,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 191
+        },
+        {
+          "start": 112,
+          "end_exclusive": 122,
+          "byte_offset": 12,
+          "control": 0,
+          "treatment": 255
+        }
+      ],
+      "common_PNGs": 19,
+      "different_PNGs": 19,
+      "first_different_tag": 32532
+    },
+    "mesh_release": {
+      "treatment": "c177-mesh-drop",
+      "control": "c177-mesh-hold",
+      "changed_rows": 12,
+      "changed_bytes": 24,
+      "row_ranges_and_byte_values": [
+        {
+          "start": 8,
+          "end_exclusive": 20,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 247
+        },
+        {
+          "start": 8,
+          "end_exclusive": 20,
+          "byte_offset": 15,
+          "control": 0,
+          "treatment": 255
+        }
+      ],
+      "common_PNGs": 17,
+      "different_PNGs": 17,
+      "first_different_tag": 33216
+    }
+  },
+  "limits": "The sequence verifies the scaffold, mesh and upper walkway with restored states. The rope, later mechanisms, escape, continuous play from the menu and native/reference equivalence have separate criteria."
+}

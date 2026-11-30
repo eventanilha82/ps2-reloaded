@@ -193,6 +193,14 @@ estrutura e, em retomadas, mostra a confirmação de drenagem. Alterar só
 42 linhas do eixo horizontal confirma a volta do movimento até 31.260.
 [Controles do mecanismo](evidence/gow2-pcsx2-colossus-first-mechanism.json).
 
+No C177, o salto até a grade parte do quadro 32.052. Apenas o bit e a
+pressão de X mudam em 23 linhas, e as cinco primeiras capturas coincidem.
+O replay com X alcança a plataforma da grade. O controle fica abaixo.
+A subida e a travessia lateral chegam à borda sobre a passarela.
+Do quadro 33.204, R1 em 12 linhas solta Kratos. O controle neutro
+continua agarrado. Ambos param em 33.420.
+[Controles da grade](evidence/gow2-pcsx2-colossus-mesh.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações

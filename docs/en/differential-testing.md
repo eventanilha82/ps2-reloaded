@@ -192,6 +192,14 @@ and subsequent restores show the drain confirmation. Changing only
 42 horizontal-axis rows confirms the return of movement through 31,260.
 [Mechanism controls](../evidence/gow2-pcsx2-colossus-first-mechanism.json).
 
+In C177, the jump to the mesh starts from frame 32,052. Only the Cross bit
+and pressure change across 23 movie rows, and the first five captures
+match. The replay with Cross reaches the mesh platform. The control stays below.
+Climbing and lateral traversal reach the edge above the walkway.
+From frame 33,204, R1 in 12 movie rows releases Kratos. The neutral
+control remains attached. Both stop at frame 33,420.
+[Mesh controls](../evidence/gow2-pcsx2-colossus-mesh.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

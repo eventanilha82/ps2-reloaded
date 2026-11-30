@@ -263,9 +263,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   retoma a caminhada do outro lado.
   [Viga azul](evidence/gow2-pcsx2-colossus-blue-beam.json).
   R1 desativa o primeiro mecanismo. Uma retomada exibe a mensagem de
-  drenagem e confirma a resposta ao analógico. A travessia da grade,
-  os mecanismos seguintes e a saída seguem abertos.
+  drenagem e confirma a resposta ao analógico.
   [Primeiro mecanismo](evidence/gow2-pcsx2-colossus-first-mechanism.json).
+  Um salto duplo alcança a plataforma da grade. A subida e a travessia
+  lateral chegam à borda sobre a passarela superior. R1 completa a soltura.
+  A corda, os mecanismos seguintes e a saída seguem abertos.
+  [Grade e passarela](evidence/gow2-pcsx2-colossus-mesh.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

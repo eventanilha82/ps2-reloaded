@@ -205,6 +205,10 @@ beams. The restored replay shows the game's confirmation and responds
 to stick input.
 [First mechanism](../evidence/gow2-pcsx2-colossus-first-mechanism.json).
 
+The restores reach the mesh platform, climb to the left edge, and use R1
+to reach the upper walkway.
+[Mesh and walkway](../evidence/gow2-pcsx2-colossus-mesh.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in
