@@ -348,6 +348,7 @@ a homologação parcial e a campanha completa como critérios explícitos.
   [Mecanismo](evidence/metal-surface-lifecycle.json) · [Jogos](evidence/metal-surface-games.json).
 - [ ] Validar o aplicativo atual em 2× nos dois títulos com foco, áudio real
   e transições de janela; confirmar recuperação de minimização/fullscreen.
+  As medições dos dois títulos estão preparadas. [Controles](evidence/metal-attended-preparation.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

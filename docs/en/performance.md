@@ -64,6 +64,16 @@ two GS waits are recorded separately. Presented FPS, physical audio and
 4K output require a windowed session.
 [Measurements and commands](../evidence/gs-metal-headless-scales.json).
 
+### Measuring window transitions
+
+The 2× sessions are prepared for The Hydra Attacks in GoW I and the Rhodes
+bathhouse in GoW II. Headless controls retain final state, PCM and cycles
+with instrumentation. During the session, correlate AppKit transitions
+with PCM gaps and measure the first displayed frame submitted after
+restore. The report records p95, p99 and pending presentation records at
+shutdown. The visible run and listening assessment remain pending.
+[Preparation and controls](../evidence/metal-attended-preparation.json).
+
 ### CPU time in The Hydra Attacks replay
 
 Four sequential runs in ABBA order on the M4 at 2× headless replayed the

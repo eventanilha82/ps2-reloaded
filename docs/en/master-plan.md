@@ -346,6 +346,7 @@ and full campaigns explicit.
   [Mechanism](../evidence/metal-surface-lifecycle.json) · [Games](../evidence/metal-surface-games.json).
 - [ ] Validate the current app at 2× in both games with focus, real audio and
   window transitions; confirm recovery from minimization/fullscreen.
+  Measurements for both titles are staged. [Controls](../evidence/metal-attended-preparation.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

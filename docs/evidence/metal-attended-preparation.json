@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "date": "2026-11-29",
+  "scope": "Prepare bounded 2x macOS ARM64 GS/Metal measurements of presentation and audio transitions for GoW I and GoW II.",
+  "gow1_hydra": {
+    "starting_snapshot_frame": 3120,
+    "frames_per_headless_arm": 120,
+    "controls": [
+      "previously qualified native runner",
+      "unmodified relink using the same generated archive",
+      "relink with the existing C132 timing probes"
+    ],
+    "headless_reference": {
+      "loaded": [
+        "3120"
+      ],
+      "stops": [
+        [
+          "3240",
+          "15941174046",
+          "frame limit reached"
+        ]
+      ],
+      "state_bytes": 44583095,
+      "state_sha256": "d57592373b9227d51030d5ceb6656618ad665ba1e337532597630e1bbb06c5a9",
+      "WAV_sha256": "418dbfb8e119e8d9496f3807cc3b4fbac9a82dbb5ed03fd493d5ba163caca4b9",
+      "PCM_sha256": "f3ccc56b5ecdbb44c72a29361b1fc4e3a0aad45f80cb2a7921bf2b8145b43a09",
+      "PCM_frames": 96096,
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+    },
+    "armed_runner_sha256": "894788c0f15c2bb42c5682ab953a8bb583bf0644989e102f31e59cac71dd76bb",
+    "same_snapshot_PCM_cycles_and_card_for_all_arms": true,
+    "all_process_groups_closed": true,
+    "input_ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "prepared": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/prepared.json",
+      "sha256": "46f059bb2478273a5692cecbed5cdfe9e09e3f7a5296c38ef9ca7a4c21734bc2"
+    },
+    "build_inputs": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/inputs.json",
+      "sha256": "b0accf59c00f9d69d73716918cafbd06fe456b6806de0a21b49a341e55fa45eb"
+    },
+    "stage_builder": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/prepare.py",
+      "sha256": "5dab805173c23ac6aa5356f20667a59c028548e5f597ba73a234dc5189ec217e"
+    },
+    "headless_driver": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/qualify.py",
+      "sha256": "ccfc91a5adc8feccaa664c7387241b766ef59153e0867409ea64e3d7cf82b664"
+    },
+    "runner": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/traced/ps2run",
+      "sha256": "894788c0f15c2bb42c5682ab953a8bb583bf0644989e102f31e59cac71dd76bb"
+    },
+    "native_starting_state": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/hydra.state",
+      "sha256": "b2caab073a068b6f1e5f7307de28fcb40a5869d2b9a84ef84b1aa55265d77b76"
+    },
+    "logs": {
+      "baseline": {
+        "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/baseline/runner.log",
+        "sha256": "2f7c9afb169dbac892bf2f1d954936860e3c188937da51e110e6e0020076c4df"
+      },
+      "relink": {
+        "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/relink/runner.log",
+        "sha256": "1c1a0bdf58bf459395932ad8d4dea330d2c0be154e1d2b589d15b9d76db6ad1f"
+      },
+      "traced": {
+        "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/traced/runner.log",
+        "sha256": "e5e0d964440b59d2ba912a8c67ce2adc78eb07f98a530d94d7ae26c8de1e4e65"
+      }
+    }
+  },
+  "gow2_bathhouse": {
+    "starting_snapshot_frame": 2400,
+    "frames_per_headless_arm": 120,
+    "controls": [
+      "previously qualified native runner",
+      "relink with C132 timing probes"
+    ],
+    "headless_reference": {
+      "stop": [
+        "2520",
+        "12398687642",
+        "frame limit reached"
+      ],
+      "state_bytes": 45952698,
+      "state_sha256": "acce3f7eeba510e635ed66bed9dbcc375520a2e464844cfa221e14758ae5fbcf",
+      "wav_sha256": "d52462e56aec214812e091d4017721eee5ba8faad173050cd3abf431386a3ec4",
+      "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+    },
+    "armed_runner_sha256": "2a92de8218a51e5240329865eb9fcf5ec26409ff072be19d9902b2241d2592e4",
+    "same_snapshot_PCM_cycles_and_card_for_both_arms": true,
+    "prepared": {
+      "file": ".work/m6-native-window/2026-11-22/C132-attended-01/prepared.json",
+      "sha256": "a7b2e06039ae52e3908bc9461ffcce8422c38263c3bfdb352580b59be763577f"
+    },
+    "runner": {
+      "file": ".work/m6-native-window/2026-11-22/C132-attended-01/ps2run",
+      "sha256": "2a92de8218a51e5240329865eb9fcf5ec26409ff072be19d9902b2241d2592e4"
+    },
+    "native_starting_state": {
+      "file": ".work/m6-native-window/2026-11-22/C132-attended-01/bathhouse.state",
+      "sha256": "ca810e065482840d6f80703af326c7739163349555ad0e236acbec91ee7eb883"
+    },
+    "logs": {
+      "control": {
+        "file": ".work/m6-native-window/2026-11-22/C132-attended-01/control/runner.log",
+        "sha256": "a0bb6938efe1941f6099ef58a47547c2a2a83e1e25edf47c5f155d5136d83709"
+      },
+      "trace": {
+        "file": ".work/m6-native-window/2026-11-22/C132-attended-01/trace/runner.log",
+        "sha256": "db589fdf29dc0e0e5d2603bb2e0dff3e54ab46b2cecfdb364aa777a47d8d1b75"
+      }
+    }
+  },
+  "ready_recorder": {
+    "driver": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/record-session.py",
+      "sha256": "3d7ad9229c9d7e108591c0de40e2088ea0aaf8f3464434ead4ede88d81946e3e"
+    },
+    "prior_parser": {
+      "file": ".work/m6-native-window/2026-11-22/C132-attended-01/physical/record-session.py",
+      "sha256": "7314b1798481ae611a15e6064a35bc09041ff6c28bae58c714854fa760f6e824"
+    },
+    "synthetic_assertions": 9,
+    "test": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/check-recorder.py",
+      "sha256": "695fb9b9a54446d00ac0f1db90fe0e6d86f1bfebd69fe49a7572cfccfc8dbc63"
+    },
+    "test_result": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/recorder-validation.json",
+      "sha256": "6cf6be65ffea469308b1ec0631e5bfefa33fa4d4558e2e3ec8f55349f608b1d3"
+    },
+    "setup_helper_archive": {
+      "file": ".work/m6-native-window/2026-11-22/C155-gow1-attended/c132-link-helper.py",
+      "sha256": "533174771ed53cc584c929984ca8464dab4385dd7f17669424d51060ab29c5d6"
+    },
+    "setup_source": {
+      "file": ".work/m6-native-window/2026-11-22/C132-attended-01/worker.py",
+      "sha256": "89f829e804af976216cfb6dfb2edb5ced751f53dfb7317824ba61227c8376bb6"
+    },
+    "scope": "Pins are verified per title. The analyzer distinguishes a stale already-submitted display from the first newly submitted restored frame, uses nearest rank for both p95 and p99, and marks truncated traces or pending display callbacks."
+  },
+  "window_or_physical_audio_opened": false,
+  "scope_limits": [
+    "Both launchable recipes remain staged at 2x pending the attended run.",
+    "Finite controls establish continuation equality before testing. Presented FPS, real listening and window recovery retain their acceptance criteria."
+  ]
+}

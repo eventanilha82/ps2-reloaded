@@ -64,6 +64,16 @@ com duas esperas do GS são registrados separadamente. FPS de apresentação,
 áudio real e saída 4K exigem sessão com janela.
 [Medição e comandos](evidence/gs-metal-headless-scales.json).
 
+### Medição das transições de janela
+
+As sessões em 2× estão preparadas para The Hydra Attacks em GoW I e o
+banho de Rhodes em GoW II. Os controles sem janela preservam estado final,
+PCM e ciclos com a instrumentação. Durante a sessão, correlacione as
+transições do AppKit com as faltas de PCM e meça o primeiro quadro exibido
+cuja submissão ocorreu após restaurar. O relatório registra p95, p99 e
+registros de apresentação pendentes no encerramento. A rodada visível e a
+escuta permanecem pendentes. [Preparação e controles](evidence/metal-attended-preparation.json).
+
 ### CPU no replay de The Hydra Attacks
 
 Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,
