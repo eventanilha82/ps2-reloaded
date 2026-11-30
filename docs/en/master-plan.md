@@ -323,6 +323,13 @@ open while independent work may continue.
   captures and the final state. PCSX2 matches 15 of 73 captures and its
   final state differs. The next save remains open.
   [Zipline](../evidence/gow2-hand-cavern-zipline.json).
+  From the same slot, both runtimes pass the helmet door and reach the
+  snowy yard fight in continuous boots. After the zipline, Reloaded
+  retains the final state and 25/25 captures shared with its restored
+  route. PCSX2 matches zero of 25 and its final state differs. Both
+  return to the yard from the death menu and preserve the card.
+  The next altar remains open.
+  [Snowy yard](../evidence/gow2-snow-yard.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
@@ -434,6 +441,12 @@ and full campaigns explicit.
   Ten timestamp and ECC bytes differ in the card. The same 26 snapshot
   offsets vary in the control using the base build.
   [The Hand Cavern](../evidence/gow2-hand-cavern-vu.json).
+  The continuous slot-5 route to the snowy yard adds 24 VU recordings
+  to the 590 already captured. The freshly built CLI verifies zero
+  interpreted calls over 10,951 frames, down from 53,299. Cycles, final
+  state, PCM, card and all 181 captures match. The earlier CLI predating
+  the EFU fixes produces differences and is excluded from qualification.
+  [Snowy yard](../evidence/gow2-snow-yard.json).
   The GoW I candidate retains 435 recordings and adds 26. Two 2× archer-deck
   replays remove 50,894 and 75,072 interpreted calls while retaining equal
   state, PCM, cycles, captures and card. [GoW I](../evidence/gow1-archer-deck.json).

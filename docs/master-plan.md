@@ -322,6 +322,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   comuns e no estado final. No PCSX2, 15 de 73 capturas coincidem e o
   estado final diverge. O próximo save segue aberto.
   [Tirolesa](evidence/gow2-hand-cavern-zipline.json).
+  Do mesmo slot, ambos atravessam a porta em forma de capacete e chegam ao
+  combate no pátio nevado em boots contínuos. Depois da tirolesa, o
+  Reloaded conserva o estado final e 25/25 capturas em comum com as
+  retomadas. No PCSX2, nenhuma das 25 capturas coincide e o estado final
+  diverge. Ambos voltam ao pátio pelo menu de derrota e preservam o cartão.
+  O próximo altar segue aberto.
+  [Pátio nevado](evidence/gow2-snow-yard.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
@@ -434,6 +441,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   carrega pelo menu. O cartão difere em dez bytes de horário e ECC. Os
   mesmos 26 offsets do snapshot variam no controle com o build base.
   [The Hand Cavern](evidence/gow2-hand-cavern-vu.json).
+  A rota contínua do slot 5 até o pátio nevado acrescenta 24 gravações VU
+  ao arquivo de 590. A CLI recém-compilada confirma zero chamadas
+  interpretadas em 10.951 quadros, antes 53.299. Ciclos, estado final, PCM,
+  cartão e as 181 capturas coincidem. A CLI anterior às correções EFU
+  produz diferenças e fica excluída da qualificação.
+  [Pátio nevado](evidence/gow2-snow-yard.json).
   O candidato GoW I conserva as 435 gravações e acrescenta 26. As duas rotas
   2× do convés zeram 50.894 e 75.072 chamadas interpretadas, com igualdade
   de estado, PCM, ciclos, imagens e card. [GoW I](evidence/gow1-archer-deck.json).

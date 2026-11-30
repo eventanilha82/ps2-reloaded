@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "id": "C199",
+  "game": "God of War II SCUS_974.81",
+  "section": "Helmet door to the snowy yard in The Hand Cavern",
+  "setup": {
+    "source_slot": 5,
+    "card_input": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+      "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+    },
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "native": "macOS ARM64, GS/Metal 2x and PCSX2 SPU2, VU JIT disabled",
+    "reference": "PCSX2 2.8.2 EE recompiler, x86_64, software GS at 1x",
+    "driver": {
+      "file": ".work/m5-campaign/2026-11-30/c199-current-cold.py",
+      "sha256": "fa1f9a30835663af6883f5210453fdafcdfff8dd9cf078d35873a008f590fdd7"
+    },
+    "phase_assembly": {
+      "file": ".work/m5-campaign/2026-11-30/C194/continuous.py",
+      "sha256": "d45c10d60cd59778e5088881b6d384e75f589e542315a7bc1f8a6c5bf6ba1ef5"
+    }
+  },
+  "cold_from_menu": {
+    "native": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c199-cold-yard/result.json",
+        "sha256": "dccc7f3416fae3799e41c2abbc30e094cb7dbd45eb6c5d571e904393184a4afe"
+      },
+      "stop": [
+        10951,
+        53880219366,
+        "frame limit reached"
+      ],
+      "captures": 181,
+      "images": [
+        {
+          "frame": 8520,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c199-cold-yard/frames/frame_08520.ppm",
+            "sha256": "282951cb5526b7ae42d43753c2f5d5581974d1775c94f89fdf032865c36d3f2a"
+          },
+          "note": "Approach to the helmet door"
+        },
+        {
+          "frame": 9720,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c199-cold-yard/frames/frame_09720.ppm",
+            "sha256": "d119a5a0bb20c844636023acd14a2dde2c894d2e1836215bedc36fe9e24b1eea"
+          },
+          "note": "Snowy yard cinematic"
+        },
+        {
+          "frame": 10800,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c199-cold-yard/frames/frame_10800.ppm",
+            "sha256": "173e73e618f62531697ecc3f2180861812a2c61e11cd74067a5e4e111a5e276f"
+          },
+          "note": "Scaffolding debris and red orbs"
+        },
+        {
+          "frame": 10920,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c199-cold-yard/frames/frame_10920.ppm",
+            "sha256": "495b117cd3d0d02707ba20f1b03035f218dd39b12c8d2d02235b1ddb9ef88e36"
+          },
+          "note": "Fight continues"
+        }
+      ],
+      "phase_map": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c199-cold-yard-phase.json",
+        "sha256": "8e22e84ad2e58c5f1a79baf455e67fff18ca9b04e369cd9b1bd36f2380ffecd9"
+      },
+      "phase_results": [
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c198-cold-rope/result.json",
+          "sha256": "bd996ea3038d505cc81fc6242c0d72e9bb8bfb764ae5499af32a63d865866719"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c198-road-ahead/result.json",
+          "sha256": "035f055eb3c4ac603327866d02b0f92443eef47f6a9b8d01fad82e7d59f4a7c0"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-helm-approach/result.json",
+          "sha256": "20172c80b85bb8f335982f04d8fbec184d9fb0b18eb8f7656b43cbe65a6bb187"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-helm-right/result.json",
+          "sha256": "a8fc7663539d17d0a6c7afb246303c69eb027af47710ceeaa1a8b31749196bbe"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-snow-entry/result.json",
+          "sha256": "286baaa6dc94d52928dc1c44aee949a04d50765565d9b7a2c8b29d99be2f7f3d"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-snow-center/result.json",
+          "sha256": "3e6438e890df19040308147b07b9a9374aa4c4ae99e8c353c61ef7f7656023f7"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-scaff-first-down/result.json",
+          "sha256": "47fd98bc027b14e0ea7aa5515a3618c0b4e38eea1dce3a6de4b9908f6e98325d"
+        }
+      ],
+      "capture_comparison": {
+        "entire_route_including_continuous_prefix": {
+          "matching": 82,
+          "shared": 82
+        },
+        "continuous_zipline_prefix": {
+          "matching": 57,
+          "shared": 57
+        },
+        "six_restored_segments_after_zipline": {
+          "matching": 25,
+          "shared": 25
+        },
+        "final_snapshot_equal": true
+      }
+    },
+    "reference": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c199-cold-yard/result.json",
+        "sha256": "3663e7735672c715e53830d7b63042298395404faac6b26b238d4a9188717043"
+      },
+      "stop": [
+        11410,
+        56138219991,
+        "frame limit reached"
+      ],
+      "captures": 187,
+      "images": [
+        {
+          "frame": 9840,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c199-cold-yard/frames/God of War II_frame09840.png",
+            "sha256": "b0d1bab40c89f4841b976690875c8a9119d80f117def38e05f94bcaf3bf29ef3"
+          },
+          "note": "Emergence through the helmet door"
+        },
+        {
+          "frame": 11280,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c199-cold-yard/frames/God of War II_frame11280.png",
+            "sha256": "f8b63f20243dfc6bd98f40f2ed7a546fc069a418a7d9f70633312d40732fef0c"
+          },
+          "note": "Scaffolding debris and red orbs"
+        },
+        {
+          "frame": 11400,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c199-cold-yard/frames/God of War II_frame11400.png",
+            "sha256": "ba847bead21f27a62ff3c30ebfb2be37eb4c38b637fbda08ae7bd9da5fb59964"
+          },
+          "note": "Fight continues"
+        }
+      ],
+      "phase_map": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c199-cold-yard-phase.json",
+        "sha256": "5d27e4ab9a7efa4ce098a6afabbc9e11d996aea40af414b0b686d3eadef8802d"
+      },
+      "phase_results": [
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c198-cold-rope/result.json",
+          "sha256": "52711cff0555c1f03611e50bf4b0233b5e995ea523d2e2d2a182aee51770cfe6"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c198-road-ahead/result.json",
+          "sha256": "780972419bbfcd17bfbd9328952a671c0751fc2869571f15e053ae703320592f"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c199-helm-approach/result.json",
+          "sha256": "b261865862896aadef06099d55cfcf11375753c785fe642fc290c5e57ba0078a"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c199-helm-right/result.json",
+          "sha256": "c28c9a18884cde39c31b688cf9f33b1ddda0b9ee0fa6a0e2c20a316e25078e8e"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c199-snow-entry/result.json",
+          "sha256": "325fc25990da3cf149c3ca01a6205e6ebbd1c549ffe50e7f7b71bd29b22362c2"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c199-snow-center/result.json",
+          "sha256": "92ad228213cfa1c6e8dd30e7a0af0aef105229693d13b64a9c5ee3e81729ab62"
+        },
+        {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c199-scaff-first-down/result.json",
+          "sha256": "ec21260d0e89d216583118e93d247b951696d2804708056d49a238f5298dc883"
+        }
+      ],
+      "capture_comparison": {
+        "entire_route_including_continuous_prefix": {
+          "matching": 59,
+          "shared": 84
+        },
+        "continuous_zipline_prefix": {
+          "matching": 59,
+          "shared": 59
+        },
+        "six_restored_segments_after_zipline": {
+          "matching": 0,
+          "shared": 25
+        },
+        "final_snapshot_equal": false
+      }
+    }
+  },
+  "normal_retry": {
+    "native": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c199-death-retry/result.json",
+        "sha256": "e22ecb0b08cf8d67da4ffa54469ba1a57815b2851d802d9ba72036264d4705f4"
+      },
+      "stop": [
+        12436,
+        61186597561,
+        "frame limit reached"
+      ],
+      "captures": 14,
+      "images": [
+        {
+          "frame": 11820,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c199-death-retry/frames/frame_11820.ppm",
+            "sha256": "39b363da6b9e090d7c4372206a47a0b46a9a6022ab1c2db42a4c8006eaf35e74"
+          },
+          "note": "Death menu offers checkpoint retry"
+        },
+        {
+          "frame": 12060,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c199-death-retry/frames/frame_12060.ppm",
+            "sha256": "176c29bc37472e5c244bc10a3ba0ec6a3927589124f264d364a92d20427c2844"
+          },
+          "note": "Play resumes in the snowy yard"
+        }
+      ]
+    },
+    "reference": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c199-death-retry/result.json",
+        "sha256": "3b01249720ba0e56b82412b1d0a9568b9d956de2113882078e2a2894a2ef3a9e"
+      },
+      "stop": [
+        13030,
+        64108814391,
+        "frame limit reached"
+      ],
+      "captures": 14,
+      "images": [
+        {
+          "frame": 12420,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c199-death-retry/frames/God of War II_frame12420.png",
+            "sha256": "502865c9aaf7339ab6b7afadb01e69b39481ac5c4c0b99351b8664a44b71a4cc"
+          },
+          "note": "Death menu offers checkpoint retry"
+        },
+        {
+          "frame": 12660,
+          "capture": {
+            "file": ".work/m5-campaign/2026-11-30/C194/r-c199-death-retry/frames/God of War II_frame12660.png",
+            "sha256": "22765b525f64d5e7ed139749192f78bff0d04f86dd1a54d8da2f8303300f5340"
+          },
+          "note": "Play resumes in the snowy yard"
+        }
+      ]
+    },
+    "scope": "Resumed checkpoints and ordinary Cross input. Cards retained. This is an in-game restart, without a new disk save."
+  },
+  "native_VU_AOT": {
+    "source_commit": "4343bba5ffcf6d73bfecbb13af3e74d6d11cfbd8",
+    "recordings": {
+      "file": ".work/m5-campaign/2026-11-30/C199-recordings.json",
+      "sha256": "e78bf77d22011cfa2b888117d8bfcff12016ffa3b60459b2e2abdf292e5c8b29"
+    },
+    "base_interpreted_VU_calls": 53299,
+    "incumbent": {
+      "build": {
+        "manifest": {
+          "file": ".work/m5-campaign/2026-11-30/C194/incremental-build.json",
+          "sha256": "a2a404424596617cbb787c44b4f101b30d4a830c98b9ab46b9aa145a4bf279cf"
+        },
+        "origin": {
+          "file": ".work/m5-campaign/2026-11-30/C194/current/native-gs/artifacts/cb5324d4ac6c9fce291d2b1152a732ee112ca79cb831108253e22197de153068/origin.json",
+          "sha256": "cb5324d4ac6c9fce291d2b1152a732ee112ca79cb831108253e22197de153068"
+        },
+        "runner": {
+          "file": ".work/m5-campaign/2026-11-30/C194/current/native-gs/artifacts/cb5324d4ac6c9fce291d2b1152a732ee112ca79cb831108253e22197de153068/ps2run",
+          "sha256": "991b3afec0361e6c32fff09df7d936241642e6cdf93649f63f4f05d026a161f6"
+        },
+        "runtime": {
+          "EE_VU_FPU_revision": "6280c140dbf144834f39e5c7e69d2b56138e5fb9b60b0d53c4a8c318e7eeb46b",
+          "VU_runtime": {
+            "file": ".work/m5-campaign/2026-11-30/C194/current/builds/native-gow2-266b08b7823c569b-1796053004638878000/runtime/src/vu_micro.cpp",
+            "sha256": "f0963044a634bb123a12aa96c226f5792d14a5cd3a38214c7f9d752a6e4f92b3"
+          },
+          "VU_operations": {
+            "file": ".work/m5-campaign/2026-11-30/C194/current/builds/native-gow2-266b08b7823c569b-1796053004638878000/runtime/include/ps2/vu_ops.hpp",
+            "sha256": "64fe7086d3761a42b808d59d1e1076c58cbf140f364692b97ca92876080dc835"
+          }
+        },
+        "VU_captures_in_build": 590,
+        "generated_units": 162
+      },
+      "cold_comparison": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-incumbent-yard/result.json",
+          "sha256": "c1f97cfd56117df3228347a2441c0c9eb4c9e208a10fc4c747f61c2b7e09f248"
+        },
+        "stop": [
+          10951,
+          53880219366,
+          "frame limit reached"
+        ],
+        "captures": 181,
+        "interpreted_VU_calls": 45672,
+        "captures_compared": 181,
+        "different_capture_frames": [],
+        "state_equal": true,
+        "PCM": {
+          "bytes": 35078264,
+          "sha256": "13642ed5cc51458f3d81b1d22ef5ed6d1e4a9545fb225d1d403e915ddb15ba2d"
+        }
+      }
+    },
+    "discarded_stale_launcher": {
+      "build": {
+        "manifest": {
+          "file": ".work/m5-campaign/2026-11-30/C194/C199-incremental-build.json",
+          "sha256": "f1ae10b8469caecb755e2639bc891849257cc3bf1c63ab0d60c79dbfe7de1e79"
+        },
+        "origin": {
+          "file": ".work/m5-campaign/2026-11-30/C194/current/native-gs/artifacts/b3a1f5b843e8e1f0d9e284c52a8cdd049106a799390457a7e7fded35369a23c7/origin.json",
+          "sha256": "b3a1f5b843e8e1f0d9e284c52a8cdd049106a799390457a7e7fded35369a23c7"
+        },
+        "runner": {
+          "file": ".work/m5-campaign/2026-11-30/C194/current/native-gs/artifacts/b3a1f5b843e8e1f0d9e284c52a8cdd049106a799390457a7e7fded35369a23c7/ps2run",
+          "sha256": "e7ad4f876a112e742763665e465207717c837d2d8dc4c7f9d2dc13167ab63dc4"
+        },
+        "runtime": {
+          "EE_VU_FPU_revision": "29a66e7628e6e9377ff8768e0c78a5b78c342efcd148661addc30d7f5abfbe88",
+          "VU_runtime": {
+            "file": ".work/m5-campaign/2026-11-30/C194/current/builds/native-gow2-266b08b7823c569b-1796062167379303000/runtime/src/vu_micro.cpp",
+            "sha256": "ea8ccd483c0d646126387a4e499c3afbb1e4e2d5c11d05204dd35e51df673f06"
+          },
+          "VU_operations": {
+            "file": ".work/m5-campaign/2026-11-30/C194/current/builds/native-gow2-266b08b7823c569b-1796062167379303000/runtime/include/ps2/vu_ops.hpp",
+            "sha256": "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
+          }
+        },
+        "VU_captures_in_build": 614,
+        "generated_units": 163,
+        "launcher": {
+          "file": ".work/m5-campaign/2026-11-30/C194/C199-stale-launcher",
+          "sha256": "57f11eaead369d50eb873a62342f4501226e12dbc1916abf72104160c674b992"
+        }
+      },
+      "cold_comparison": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-new-aot-yard/result.json",
+          "sha256": "428ec7387ce91ac326b96a8c13d00d8fa09189d317ea33ea2b184f2e93b82eab"
+        },
+        "stop": [
+          10951,
+          53880219366,
+          "frame limit reached"
+        ],
+        "captures": 181,
+        "interpreted_VU_calls": 0,
+        "captures_compared": 181,
+        "different_capture_frames": [
+          300,
+          360,
+          420,
+          480,
+          540,
+          600,
+          660,
+          720,
+          6240,
+          10080
+        ],
+        "state_equal": false,
+        "PCM": {
+          "bytes": 35078264,
+          "sha256": "13642ed5cc51458f3d81b1d22ef5ed6d1e4a9545fb225d1d403e915ddb15ba2d"
+        }
+      },
+      "short_control": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-boot-control/result.json",
+          "sha256": "d8401e55e18c567ad22b41fb6edb06b06a7cc518b7f334f6a6d8b30296d78a29"
+        },
+        "stop": [
+          761,
+          3744196563,
+          "frame limit reached"
+        ],
+        "captures": 35
+      },
+      "short_comparison": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-boot-regression/result.json",
+          "sha256": "53e5b3c5a6dabdbd831f0acb1afb7d1cefe0ee4622a3d900ee50043b43861674"
+        },
+        "stop": [
+          761,
+          3744196563,
+          "frame limit reached"
+        ],
+        "captures": 35,
+        "interpreted_VU_calls": 0,
+        "captures_compared": 35,
+        "different_capture_frames": [
+          280,
+          300,
+          360,
+          380,
+          400,
+          420,
+          480,
+          500,
+          540,
+          560,
+          600,
+          620,
+          640,
+          660,
+          680,
+          700,
+          720,
+          740,
+          760
+        ],
+        "state_equal": false
+      },
+      "short_VU_checks": [
+        {
+          "log": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c199-vu-check-old2/runner.stderr",
+            "sha256": "2a84b68f3e41ae1c4eec19399ee29b4ae6a20467aab730857278f87ab71ba0b1"
+          },
+          "last_reported_checked_calls": 104400,
+          "mismatches": 0
+        },
+        {
+          "log": {
+            "file": ".work/m5-campaign/2026-11-30/C194/n-c199-vu-check-new2/runner.stderr",
+            "sha256": "8fd803db2aa13391fddcec358397662b6a3de4e963b858e1c4b54289b409a549"
+          },
+          "last_reported_checked_calls": 104400,
+          "mismatches": 0
+        }
+      ],
+      "classification": "The launcher predated the EFU corrections and staged a different runtime. The comparison mixed runtime and recording changes."
+    },
+    "current_launcher": {
+      "build": {
+        "manifest": {
+          "file": ".work/m5-campaign/2026-11-30/C194/C199-current-aot-build.json",
+          "sha256": "6e0485189ab0cd255a84da791cfd79efa2747ab5da083ed218b9a16984df18bf"
+        },
+        "origin": {
+          "file": ".work/m5-campaign/2026-11-30/C194/current/native-gs/artifacts/c44a4d9753723c3292bad9742f4e151cea031fbc317d3d1fb3ad346735b62ae0/origin.json",
+          "sha256": "c44a4d9753723c3292bad9742f4e151cea031fbc317d3d1fb3ad346735b62ae0"
+        },
+        "runner": {
+          "file": ".work/m5-campaign/2026-11-30/C194/current/native-gs/artifacts/c44a4d9753723c3292bad9742f4e151cea031fbc317d3d1fb3ad346735b62ae0/ps2run",
+          "sha256": "558d9b6ce0c14d7dd6f5f7a25026bff5bedae9e2418308ac8a3192f954241e17"
+        },
+        "runtime": {
+          "EE_VU_FPU_revision": "6280c140dbf144834f39e5c7e69d2b56138e5fb9b60b0d53c4a8c318e7eeb46b",
+          "VU_runtime": {
+            "file": ".work/m5-campaign/2026-11-30/C194/current/builds/native-gow2-266b08b7823c569b-1796063210488322000/runtime/src/vu_micro.cpp",
+            "sha256": "f0963044a634bb123a12aa96c226f5792d14a5cd3a38214c7f9d752a6e4f92b3"
+          },
+          "VU_operations": {
+            "file": ".work/m5-campaign/2026-11-30/C194/current/builds/native-gow2-266b08b7823c569b-1796063210488322000/runtime/include/ps2/vu_ops.hpp",
+            "sha256": "64fe7086d3761a42b808d59d1e1076c58cbf140f364692b97ca92876080dc835"
+          }
+        },
+        "VU_captures_in_build": 614,
+        "generated_units": 163,
+        "launcher": {
+          "file": ".work/m5-campaign/2026-11-30/C194/C199-current-launcher",
+          "sha256": "093ff6080257a1541fc54e6d0d464311fc4a1aa47c74cf099427cd3e26f65853"
+        }
+      },
+      "cold_comparison": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-current-aot-yard/result.json",
+          "sha256": "a2842070e043fc1d9067d59c334a746a2d5299655b7760ed0244ad2bb6f1b569"
+        },
+        "stop": [
+          10951,
+          53880219366,
+          "frame limit reached"
+        ],
+        "captures": 181,
+        "interpreted_VU_calls": 0,
+        "captures_compared": 181,
+        "different_capture_frames": [],
+        "state_equal": true,
+        "PCM": {
+          "bytes": 35078264,
+          "sha256": "13642ed5cc51458f3d81b1d22ef5ed6d1e4a9545fb225d1d403e915ddb15ba2d"
+        }
+      },
+      "short_comparison": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c199-current-boot/result.json",
+          "sha256": "d8052064f504b8f7c489cfe46ccaa8bc5eaa97bf6a402c45b7fdb96ce7d80e5a"
+        },
+        "stop": [
+          761,
+          3744196563,
+          "frame limit reached"
+        ],
+        "captures": 35,
+        "interpreted_VU_calls": 0,
+        "captures_compared": 35,
+        "different_capture_frames": [],
+        "state_equal": true
+      },
+      "build_command": "scripts/cargo.sh build --locked --release -p ps2-reloaded",
+      "update_command": "ps2-reloaded compile-vu gow2 <24-recording-dir> --native-gs --source-archive <pinned-PCSX2-archive>",
+      "private_verification": {
+        "file": ".work/m5-campaign/2026-11-30/C194/C199-promoted-verify.log",
+        "sha256": "481fb3c72e0fea15e44238188f19915492c2671aeb35285c3fdffd64f27b1419"
+      }
+    }
+  },
+  "open": [
+    "Clear the snowy yard and reach, write and reload the next save.",
+    "Establish timing and state across engines and qualify the complete campaigns.",
+    "Qualify windowed FPS and audible audio, and independently exercise the physical controller."
+  ]
+}
