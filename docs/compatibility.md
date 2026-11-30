@@ -428,9 +428,14 @@ VU1 e controles de entrada. As sequências reproduzem as leituras antes e
 depois de `WAITQ`. Flags de exceção, estado completo e timing dos jogos
 continuam abertos. [C190](evidence/vu-fdiv-delay.json).
 
-Três operações escalares EFU da VU1 passam 48 leituras publicadas. O
-diagnóstico maior ainda tem 103 diferenças, e timing de P e efeitos nos
-GoWs mantêm validação própria. [C191](evidence/vu-efu-scalar.json).
+Oito operações EFU da VU1 passam 128 leituras publicadas. O diagnóstico
+maior ainda tem 66 diferenças. A latência de P e o efeito sobre a
+progressão dos jogos mantêm validação própria. [C192](evidence/vu-efu-vector.json).
+
+Os dois replays Metal 2× do slot 4 preservam ciclos, PCM e cartões nessa
+revisão. O controle isolado de ERLENG reproduz os snapshots e as capturas
+do C191. A comparação dos jogos permanece limitada a esses replays.
+[C192](evidence/vu-efu-vector.json).
 
 No replay GoW I 1× de 14.100 frames, o controle atual e C45/C46 mantêm as
 117 capturas iguais; frame final e ciclos coincidem. Diferem 33 bytes: um em FPR7 e

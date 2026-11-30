@@ -29,11 +29,11 @@ runtime/AOT em conjunto; fonte e headers são conferidos após o build. O
 receipt associa archive e headers somente após sucesso. A importação GS
 recusa vínculo ausente/divergente. Atualize runners por `refresh-runtime`.
 
-Na EFU da VU1, `ERCPR`, `ESQRT` e `ERSQRT` reutilizam as entradas já
-exportadas de divisão e raiz. AOT e interpretador passam a palavra bruta
-do operando, e o helper armazena somente o resultado em P. A latência de Q
-e as flags de EE têm testes próprios.
-[Resultados de EFU](../../docs/evidence/vu-efu-scalar.json).
+Na EFU da VU1, `ERCPR`, `ESQRT` e `ERSQRT` reutilizam divisão e raiz.
+`ESADD`, `ERSADD`, `ELENG`, `ERLENG` e `ESUM` também usam a soma e, quando
+necessário, a multiplicação. AOT e interpretador passam os operandos brutos
+e publicam a palavra de resultado em P. A latência de Q e as flags de EE
+têm testes próprios. [Resultados de EFU](../../docs/evidence/vu-efu-vector.json).
 
 Os snapshots atuais 24–33 transportam o histórico na CPU e nos campos de
 thread. Leitores legados conservam seus tamanhos anteriores e inicializam

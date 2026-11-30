@@ -205,10 +205,12 @@ open while independent work may continue.
   sets, plus VU instructions/flags, retaining the AOT/runtime binding.
   C190 adds 27 published Q-latency sequences on VU0 and their VU1
   projections, with an input control and AOT/interpreter dispatch.
-  C191 validates 48 ERCPR/ESQRT/ERSQRT results on VU1 and drops EFU
-  mismatches from 125 to 103 across 208 published results. Other EFU
-  operations, exception flags and global timing remain open.
-  [VU Q](../evidence/vu-fdiv-delay.json) · [Scalar EFU](../evidence/vu-efu-scalar.json).
+  C191 and C192 validate 128 reads from eight VU1 EFU instructions.
+  Across 208 published results, mismatches fall from 125 to 103 and
+  then to 66. EFU transcendental functions, P latency, exception flags
+  and global timing remain open.
+  [VU Q](../evidence/vu-fdiv-delay.json) · [Scalar EFU](../evidence/vu-efu-scalar.json) ·
+  [Vector EFU](../evidence/vu-efu-vector.json).
 - [x] VIF interrupts/MARK: six console observations, eight differing words
   corrected and 360 ASan/UBSan state/role checks. FIFO, chains and timing
   remain open. [C59](../evidence/vif-interrupts.json).

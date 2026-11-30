@@ -847,3 +847,12 @@ revisão do build. A regressão cobre 48 resultados de P após `WAITP` e `MFP`.
 [Aritmética](../patches/ps2-web-recomp-fpu-arithmetic.toml) ·
 [Interpretador](../patches/ps2-web-recomp-vu-efu.toml) ·
 [Evidência](evidence/vu-efu-scalar.json).
+
+## C192 — EFU vetorial na VU1
+
+`ESADD`, `ERSADD`, `ELENG` e `ERLENG` usam as entradas de multiplicação,
+soma, divisão e raiz já vinculadas. `ESUM` preserva o resultado de cada
+soma intermediária no formato PS2. O cálculo compartilhado publica a
+palavra bruta em P. A regressão do C191 passa a cobrir 128 resultados.
+[Aritmética](../patches/ps2-web-recomp-fpu-arithmetic.toml) ·
+[Evidência](evidence/vu-efu-vector.json).

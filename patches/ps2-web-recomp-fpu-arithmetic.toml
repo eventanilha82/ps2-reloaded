@@ -1,7 +1,7 @@
 # EE divide-unit results/status (C23/C24/C25/C45/C47), logical MIN/MAX (C67).
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 # Published observations: ps2autotests 97469ffbed8631277b94e28d01dabd702aa97ef3 (ISC).
-# VU Q arithmetic retains its defaults. C191 shares three PS2Float scalar results with the VU EFU.
+# VU Q arithmetic retains its defaults. C191/C192 share PS2Float results with the VU EFU.
 
 [[files]]
 path = "fpu.hpp"
@@ -188,7 +188,7 @@ after = '''enum Kind { X11, Wayland, Canvas, Metal, Win32 }'''
 [[files]]
 path = "vu_ops.hpp"
 before_sha256 = "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
-after_sha256 = "8444195764ab02ff131db4cf8a8a519200fb5ae228b7e7e3699d869fb002d317"
+after_sha256 = "90e11e897e1e9602899b4105a1144e8b40c22fb5e6f2bd9eb380dd4cea368ceb"
 
 [[files.edits]]
 before = '''#include "cpu.hpp"'''
@@ -203,4 +203,53 @@ before = '''    case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf]))))
 after = '''    case 0x78: r.p = ps2_reloaded_ee_sqrt(r.vf[fs].w[fsf]); break;
     case 0x79: r.p = ps2_reloaded_ee_rsqrt(0x3f800000u, r.vf[fs].w[fsf]); break;
     case 0x7A: r.p = ps2_reloaded_ee_div(0x3f800000u, r.vf[fs].w[fsf]); break;
+'''
+
+[[files.edits]]
+before = '''inline void efu(Vu0Regs &r, unsigned index, unsigned fs, unsigned fsf) {
+    switch (index) {
+'''
+after = '''inline void efu(Vu0Regs &r, unsigned index, unsigned fs, unsigned fsf) {
+    const auto add = [](std::uint32_t a, std::uint32_t b) {
+        // The low word is the guest result; EE status belongs to the caller.
+        return static_cast<std::uint32_t>(ps2_reloaded_ee_add(a, b));
+    };
+    switch (index) {
+'''
+
+[[files.edits]]
+before = '''    case 0x70: case 0x71: case 0x72: case 0x73: {
+        const float x = u2f(r.vf[fs].w[0]), y = u2f(r.vf[fs].w[1]), z = u2f(r.vf[fs].w[2]);
+        const float sum = x * x + y * y + z * z;
+        float p = sum;
+        if (index == 0x71) p = sum != 0.0f ? 1.0f / sum : 3.4e38f;
+        if (index == 0x72) p = std::sqrt(sum);
+        if (index == 0x73) p = sum != 0.0f ? 1.0f / std::sqrt(sum) : 3.4e38f;
+        r.p = f2u(p);
+        break;
+    }
+'''
+after = '''    case 0x70: case 0x71: case 0x72: case 0x73: {
+        const auto square = [](std::uint32_t v) {
+            return static_cast<std::uint32_t>(ps2_reloaded_ee_mul(v, v));
+        };
+        const auto &v = r.vf[fs].w;
+        const auto sum = add(add(square(v[0]), square(v[1])), square(v[2]));
+        r.p = sum;
+        if (index == 0x71) r.p = ps2_reloaded_ee_div(0x3f800000u, sum);
+        if (index == 0x72) r.p = ps2_reloaded_ee_sqrt(sum);
+        if (index == 0x73) r.p = ps2_reloaded_ee_rsqrt(0x3f800000u, sum);
+        break;
+    }
+'''
+
+[[files.edits]]
+before = '''    case 0x76: r.p = f2u(u2f(r.vf[fs].w[0]) + u2f(r.vf[fs].w[1]) + u2f(r.vf[fs].w[2]) + u2f(r.vf[fs].w[3])); break;
+'''
+after = '''    case 0x76: {
+        const auto &v = r.vf[fs].w;
+        // Keep intermediate PS2 rounding between consecutive lanes.
+        r.p = add(add(add(v[0], v[1]), v[2]), v[3]);
+        break;
+    }
 '''

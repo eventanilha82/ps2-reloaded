@@ -841,3 +841,12 @@ build revision. The regression covers 48 P results after `WAITP` and `MFP`.
 [Arithmetic](../../patches/ps2-web-recomp-fpu-arithmetic.toml) ·
 [Interpreter](../../patches/ps2-web-recomp-vu-efu.toml) ·
 [Evidence](../evidence/vu-efu-scalar.json).
+
+## C192 — VU1 vector EFU
+
+`ESADD`, `ERSADD`, `ELENG` and `ERLENG` use the already linked multiply,
+add, divide and square-root entries. `ESUM` retains the intermediate
+result of each addition in PS2 format. The shared calculation publishes
+the raw word in P. The C191 regression grows to 128 results.
+[Arithmetic](../../patches/ps2-web-recomp-fpu-arithmetic.toml) ·
+[Evidence](../evidence/vu-efu-vector.json).

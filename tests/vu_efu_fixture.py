@@ -1,4 +1,4 @@
-"""Published VU1 scalar EFU programs in the shared EE/VIF transport."""
+"""Published VU1 EFU programs in the shared EE/VIF transport."""
 import json
 from pathlib import Path
 import struct
@@ -12,7 +12,7 @@ PROGRAMS = Path(__file__).parent / "fixtures/vu-efu-programs.json"
 def fixture():
     frozen = json.loads(PROGRAMS.read_text())
     constants = frozen["operand_vectors"]
-    assert len(constants) == 16 and len(frozen["programs"]) == 3
+    assert len(constants) == 16 and len(frozen["programs"]) == 8
     data = [int(word, 16) for vector in constants.values() for word in vector.split()]
     assert len(data) == 64
     load_lower, load_upper = (int(word, 16) for word in frozen["load_vf01_at_zero"].split())
@@ -39,7 +39,7 @@ def fixture():
 
 def expected_mailbox(frozen, layout):
     observations = frozen["observations"]
-    assert len(observations) == 3 and all(len(values) == 16 for values in observations.values())
+    assert len(observations) == 8 and all(len(values) == 16 for values in observations.values())
     result = bytearray(b"\xA5" * layout["bytes"])
     struct.pack_into("<5I", result, 0, DONE, 1, len(layout["cases"]), layout["words"], 0)
     for case in layout["cases"]:

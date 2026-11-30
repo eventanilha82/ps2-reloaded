@@ -1,10 +1,10 @@
-# VU ERCPR/ESQRT/ERSQRT share the native AOT helper for these P results.
+# C191/C192: VU EFU scalar and vector results share the native AOT helper.
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 
 [[files]]
 path = "vu_micro.cpp"
 before_sha256 = "ea8ccd483c0d646126387a4e499c3afbb1e4e2d5c11d05204dd35e51df673f06"
-after_sha256 = "533f848d7a18a8d9027899672652eea54d6d90b1be93104e5a2a8da14ba1ac12"
+after_sha256 = "d2014aba0bd35978847137835d707cd292a7df080841d7735ecc80aebc7f7cbe"
 
 [[files.edits]]
 before = '''        case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf])))); break;
@@ -12,4 +12,25 @@ before = '''        case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf]
         case 0x7A: { const float v = u2f(r.vf[fs].w[fsf]); r.p = f2u(v != 0.0f ? 1.0f / v : 3.4e38f); break; }
 '''
 after = '''        case 0x78: case 0x79: case 0x7A: vuops::efu(r, index, fs, fsf); break;
+'''
+
+[[files.edits]]
+before = '''        case 0x70: case 0x71: case 0x72: case 0x73: {
+            const float x = u2f(r.vf[fs].w[0]), y = u2f(r.vf[fs].w[1]), z = u2f(r.vf[fs].w[2]);
+            const float sum = x * x + y * y + z * z;
+            float p = sum;
+            if (index == 0x71) p = sum != 0.0f ? 1.0f / sum : 3.4e38f;
+            if (index == 0x72) p = std::sqrt(sum);
+            if (index == 0x73) p = sum != 0.0f ? 1.0f / std::sqrt(sum) : 3.4e38f;
+            r.p = f2u(p);
+            break;
+        }
+'''
+after = '''        case 0x70: case 0x71: case 0x72: case 0x73: vuops::efu(r, index, fs, fsf); break;
+'''
+
+[[files.edits]]
+before = '''        case 0x76: r.p = f2u(u2f(r.vf[fs].w[0]) + u2f(r.vf[fs].w[1]) + u2f(r.vf[fs].w[2]) + u2f(r.vf[fs].w[3])); break;
+'''
+after = '''        case 0x76: vuops::efu(r, index, fs, fsf); break;
 '''

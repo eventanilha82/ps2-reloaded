@@ -29,10 +29,11 @@ objects together; source and headers are checked after building. Receipts
 bind archive and headers only after success. GS import refuses absent or
 mismatched bindings. Update older runners through `refresh-runtime`.
 
-In the VU1 EFU, `ERCPR`, `ESQRT` and `ERSQRT` reuse the exported divide
-and square-root entries. AOT and the interpreter pass the raw operand
-word, and the helper writes just the result to P. Q latency and EE flags
-have their own tests. [EFU results](../../docs/evidence/vu-efu-scalar.json).
+In the VU1 EFU, `ERCPR`, `ESQRT` and `ERSQRT` reuse divide and square
+root. `ESADD`, `ERSADD`, `ELENG`, `ERLENG` and `ESUM` also use addition
+and, where needed, multiplication. AOT and the interpreter pass raw
+operands and publish the result word in P. Q latency and EE flags have
+their own tests. [EFU results](../../docs/evidence/vu-efu-vector.json).
 
 Current snapshot formats 24–33 carry history in CPU and thread fields.
 Legacy readers retain their exact previous lengths and initialize absent

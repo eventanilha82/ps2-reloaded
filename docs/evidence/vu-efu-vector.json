@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "id": "C192",
+  "kind": "VU1-vector-EFU-results-and-shared-dispatch",
+  "date": "2026-11-30",
+  "host": "macOS ARM64, Apple M4",
+  "previous_project_commit": "d99aefdeb52e3bc2c6f189db911f43a333acc9e4",
+  "reference": {
+    "previous_evidence": {
+      "path": "docs/evidence/vu-efu-scalar.json",
+      "sha256": "31dd542cfedb973f1a3ccecb784f75a200d3c610b7d1c48c8d33f6e0f921c06c"
+    },
+    "source_revision": "97469ffbed8631277b94e28d01dabd702aa97ef3",
+    "source_path": "tests/vu/lower/efu.cpp",
+    "source_sha256": "6173e1b5bacff8d66cf78ce8da27d75a242a009f880d689e375b92f038013edc",
+    "published_output_path": "tests/vu/lower/efu.expected",
+    "published_output_sha256": "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6",
+    "license_notice": "licenses/ps2autotests-ISC.txt",
+    "physical_values": 208,
+    "observed_lane": "VF02.X after WAITP and MFP"
+  },
+  "implementation": {
+    "operation_names": [
+      "ELENG",
+      "ERLENG",
+      "ERSADD",
+      "ESADD",
+      "ESUM"
+    ],
+    "model": "PS2Float arithmetic already linked in ps2runtime",
+    "shared_call_site": "ps2::vuops::efu",
+    "PS2Float_revision": "0392a64e992ac3fa5445dbe484933616cb204674",
+    "effective_runtime_file_sha256": {
+      "vu_ops.hpp": "90e11e897e1e9602899b4105a1144e8b40c22fb5e6f2bd9eb380dd4cea368ceb",
+      "vu_micro.cpp": "d2014aba0bd35978847137835d707cd292a7df080841d7735ecc80aebc7f7cbe"
+    },
+    "arithmetic_compile_revision": "afa9a6f4c6bae39fd7bae90c433be77559bb4baae2075b05f35254c25f789596",
+    "gs_cmake_before_sha256": "32a21563626a0985a66a3c493ac780f0bc483ca46b4c16177af9dc3283938869",
+    "gs_cmake_after_sha256": "5be1883c0c2b01f47fd457ceb73f999f5f21fcf840768dc3c8b5c0f38abb7c07",
+    "ESUM_order_control": {
+      "result": {
+        "path": ".work/m5-vu-efu/2026-11-30/C191/next-vector/result.json",
+        "sha256": "f70e6d968cd33ed47e7e52def9f5833bd60842d9bc156a3c79dc8c3003652908"
+      },
+      "paired_vector_matches": 12,
+      "sequential_vector_matches": 16,
+      "published_operands": 16
+    }
+  },
+  "diagnostic": {
+    "private_before": {
+      "path": ".work/m5-vu-efu/2026-11-30/C191/candidate.bin",
+      "sha256": "ade77185badbd717f194a792de513b57344bc8b6d6a1b24e680906b2abf42374"
+    },
+    "private_after": {
+      "path": ".work/m5-vu-efu/2026-11-30/C192/candidate.bin",
+      "sha256": "c06b498e8efe010592f93c0950c4c491b5815c2105f9d0dbb8ecaab45015bcae"
+    },
+    "private_trial": {
+      "path": ".work/m5-vu-efu/2026-11-30/C192/trial-result.json",
+      "sha256": "980ba2e5b105c5be84ae718b63bd0177a11f8fe4d4306795b1fe77f83d81ed99"
+    },
+    "dispatch_record": {
+      "path": ".work/m5-vu-efu/2026-11-30/C192/vu-controls.json",
+      "sha256": "1864004e218d733102ae2e112094170f7a7538fa1463ce41cc31df450466e22c"
+    },
+    "programs": 208,
+    "mismatches_before": 103,
+    "mismatches_after": 66,
+    "changed_word_counts": {
+      "ELENG": 6,
+      "ERLENG": 12,
+      "ERSADD": 5,
+      "ESADD": 7,
+      "ESUM": 7
+    },
+    "remaining_by_opcode": {
+      "EATAN": 15,
+      "EATANxy": 15,
+      "EATANxz": 16,
+      "EEXP": 10,
+      "ESIN": 10
+    },
+    "new_hardware_values_passed": 80,
+    "other_observations_and_guards_preserved": true,
+    "external_process_groups_reaped_and_absent": 18
+  },
+  "normal_cli": {
+    "test_command": "python3 scripts/ee_reference_smoke.py --suite vu-efu",
+    "result": {
+      "path": ".work/ee-differential/1796045882442186000/result.json",
+      "sha256": "554c14e7575df055a4e40b08c8e6755379dfc68d33c479744e53243a126beb5c"
+    },
+    "inputs": {
+      "path": "tests/fixtures/vu-efu-programs.json",
+      "sha256": "9974ae822d16decfab565c11b81c35bae76c1a09476462745279ab8d2d11e368"
+    },
+    "reference_data": {
+      "path": "tests/fixtures/vu-efu-reference.json",
+      "sha256": "b0471c919d637c24c3a732a1067745da8fef8a2667e7bdd058d25cb35671864f"
+    },
+    "references_for_original_48_are_at_previous_project_commit": true,
+    "elf_sha256": "277f2246b08ba1351c40c4b8203c6f421c49f8b7db343132127a5bef9540d10b",
+    "ISO_sha256": "a5c8ea2bcccaf8197eac7d03f0ef0592524fa6052268e19ffb04730eb31da847",
+    "layout_sha256": "cafceed2c5a609472a9ab6d20284e3107639d918915026241b8eb90609653022",
+    "mailbox_bytes": 36928,
+    "mailbox_sha256": "027dc54ec6f1d225155064a552f1738d00a24f5e546f6d409011e1b8ec642d69",
+    "cases": 128,
+    "C191_48_case_slots_byte_identical": true,
+    "runner_sha256": "6cbafae8895bf6a8a23822230b5ae73feb83ff11961023317a41d34cbda05022",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "dispatch_controls": {
+      "modes": [
+        {
+          "mode": "aot",
+          "mailbox_equal": true,
+          "mailbox_sha256": "027dc54ec6f1d225155064a552f1738d00a24f5e546f6d409011e1b8ec642d69",
+          "fast_interpreted_calls": 0,
+          "counter_verified": true,
+          "missing_programs": 0,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+          "stderr_sha256": "3e94e146ab9d3a38a7be67a442317ae481823f6d8908f9a2e91544f9348ecf4a"
+        },
+        {
+          "mode": "fast",
+          "mailbox_equal": true,
+          "mailbox_sha256": "027dc54ec6f1d225155064a552f1738d00a24f5e546f6d409011e1b8ec642d69",
+          "fast_interpreted_calls": 128,
+          "counter_verified": true,
+          "missing_programs": 0,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+          "stderr_sha256": "7717bb5e5efc5049c2d24a16fa9f8924c8fafca429cdb8a0eff323b8f5f37b04"
+        },
+        {
+          "mode": "exact",
+          "mailbox_equal": true,
+          "mailbox_sha256": "027dc54ec6f1d225155064a552f1738d00a24f5e546f6d409011e1b8ec642d69",
+          "fast_interpreted_calls": 0,
+          "counter_verified": true,
+          "missing_programs": 0,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+          "stderr_sha256": "9f852e36b2e035d06c62da7f50729d6bcdbeb38132d3560ef7746c61715bc296"
+        },
+        {
+          "mode": "no-registration",
+          "mailbox_equal": true,
+          "mailbox_sha256": "027dc54ec6f1d225155064a552f1738d00a24f5e546f6d409011e1b8ec642d69",
+          "fast_interpreted_calls": 128,
+          "counter_verified": true,
+          "missing_programs": 128,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+          "stderr_sha256": "00cea0b0a6c2ac7e96e570fb5c341ef205c0797268d199daac61c2f72a0e3d0e"
+        },
+        {
+          "mode": "no-registration-exact",
+          "mailbox_equal": true,
+          "mailbox_sha256": "027dc54ec6f1d225155064a552f1738d00a24f5e546f6d409011e1b8ec642d69",
+          "fast_interpreted_calls": 0,
+          "counter_verified": true,
+          "missing_programs": 0,
+          "recordings_match_cold_discovery": true,
+          "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+          "stderr_sha256": "7d09a4b33dab46a185e425efac22555f64e2929c680eb985e15205c167c5a0d6"
+        }
+      ],
+      "original_link_inputs_unchanged": true,
+      "cold_programs": 128,
+      "published_vu1_values": 128
+    },
+    "external_process_groups_reaped_and_absent": 15
+  },
+  "integration": {
+    "command": "scripts/check.sh --native",
+    "exit_status": 0,
+    "log": {
+      "path": ".work/m5-vu-efu/2026-11-30/C192/check-native.log",
+      "sha256": "8b5ab0d467070a9e6631ffbef1661eec3ac87a0e5092ecb871fb763f02edcccc"
+    },
+    "rust_tests": 67,
+    "python_tests": 124,
+    "differential_suites": 20,
+    "unchanged_differential_mailboxes": 19,
+    "EFU_result": {
+      "path": ".work/ee-differential/1796046272793230000/result.json",
+      "sha256": "18a711f6c42a86038a6a1ed3c842c6c65d2722d0ba67b9c779f727a375b6b977"
+    },
+    "CRT_native_runs": 30,
+    "CRT_failures": 0,
+    "independent_review": "GO for the vector EFU correction, published oracle, CLI, Metal and bounded ERLENG-controlled replays, with the retail differences recorded. No P0\u2013P2 findings remain in this scope."
+  },
+  "direct_gs_metal": {
+    "result": {
+      "path": ".work/m5-vu-efu/2026-11-30/C192/metal/result.json",
+      "sha256": "40e775ea6ef6e77e44cca62564fe70dbb4065f2e952842daaefaec078d85b631"
+    },
+    "runner_sha256": "28d282cb7e96e68061bfe0b7d1e9657922de2e7f6b8dc7b8eb9dcd6aebf564a5",
+    "origin_sha256": "5be59bdde3d8a56794e76fde4a9e8c1e082f76d00379ed639deed67649bd29d5",
+    "backend": "metal",
+    "source_iso_unchanged": true,
+    "aot_source_kind": "direct-iso",
+    "runs": {
+      "1": {
+        "mailbox_SHA256": "027dc54ec6f1d225155064a552f1738d00a24f5e546f6d409011e1b8ec642d69",
+        "exact_mailbox_bytes": 36928,
+        "log_sha256": "13789baae561599d49db1aa25392b22ecf74fb5dfe3e1d2644e3b11144bd250b",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "2": {
+        "mailbox_SHA256": "027dc54ec6f1d225155064a552f1738d00a24f5e546f6d409011e1b8ec642d69",
+        "exact_mailbox_bytes": 36928,
+        "log_sha256": "c3a2cfaba2bce8cf68f75d608d343dc8dca8270d6c69df6a3a173d8dd9eea9ac",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      }
+    },
+    "external_process_groups_reaped_and_absent": 4,
+    "scope": "Own ISO, Mac ARM64 headless, ordinary direct build/verify/run; each scale reads the same 128 inputs."
+  },
+  "retail_AB": {
+    "scope": "Headless 2x, retained generated game sources, identical native build and Metal/PCSX2 SPU2 profile, real disc inputs, isolated cards, previous and candidate EFU sources only. Same cold slot-4 menus and frame schedules for each pair. Archive recompiled through the existing CMake target for each variant.",
+    "historical_replay_evidence": {
+      "path": "docs/evidence/gow-slot4-direct-requalification.json",
+      "sha256": "329298d087e9d2b390a1e92e8dd166c262e718cd8625e4d97336427f061d6840"
+    },
+    "ERLENG_only_control": "Retained the C192 interpreter and the other new EFU operations. The private AOT header restores only the previous ERLENG arithmetic. Both controls restore the entire C191 snapshot and all sampled images. Retail correctness against a console and full campaigns retain separate acceptance.",
+    "games": {
+      "gow1": {
+        "main_replay": {
+          "path": ".work/m5-vu-efu/2026-11-30/C192/retail/gow1/result.json",
+          "sha256": "5a28028ae26bba4586b4e7d737562547ae086ea391609c2b192d065c1169f5a9"
+        },
+        "ERLENG_only_reversion": {
+          "path": ".work/m5-vu-efu/2026-11-30/C192/retail/gow1/erleng-control/result.json",
+          "sha256": "93514cfaed9646950f87e50adadb2624cf87a82ddb14045671ff6b2ad648dfa3"
+        },
+        "real_stop": [
+          3121,
+          15355679765,
+          "frame limit reached"
+        ],
+        "played_from_frame_zero_through_menu_slot4": true,
+        "captured_images": 26,
+        "images_with_differences": 7,
+        "changed_images": {
+          "frame_02160.ppm": {
+            "pixels": 108,
+            "total_pixels": 917504,
+            "max_channel_delta": 1
+          },
+          "frame_02280.ppm": {
+            "pixels": 49,
+            "total_pixels": 917504,
+            "max_channel_delta": 1
+          },
+          "frame_02640.ppm": {
+            "pixels": 121,
+            "total_pixels": 917504,
+            "max_channel_delta": 1
+          },
+          "frame_02760.ppm": {
+            "pixels": 144,
+            "total_pixels": 917504,
+            "max_channel_delta": 1
+          },
+          "frame_02880.ppm": {
+            "pixels": 2,
+            "total_pixels": 917504,
+            "max_channel_delta": 1
+          },
+          "frame_03000.ppm": {
+            "pixels": 464,
+            "total_pixels": 917504,
+            "max_channel_delta": 1
+          },
+          "frame_03120.ppm": {
+            "pixels": 101,
+            "total_pixels": 917504,
+            "max_channel_delta": 1
+          }
+        },
+        "PCM_unchanged": true,
+        "isolated_card_unchanged": true,
+        "C191_C192_complete_snapshots_equal": false,
+        "snapshot_byte_lengths_C191_C192": [
+          44564817,
+          44564839
+        ],
+        "control_reproduces_C191_snapshot_and_all_images": true,
+        "AOT_fallback_calls": 0,
+        "external_process_groups_reaped_and_absent": 15,
+        "protected_input_files": 151,
+        "ISO_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "whole_snapshot_length_increase_bytes": 22
+      },
+      "gow2": {
+        "main_replay": {
+          "path": ".work/m5-vu-efu/2026-11-30/C192/retail/gow2/result.json",
+          "sha256": "fac1a146a2408f8c6f625f473d077c528b056c042b95c16a182aaf983d19801b"
+        },
+        "ERLENG_only_reversion": {
+          "path": ".work/m5-vu-efu/2026-11-30/C192/retail/gow2/erleng-control/result.json",
+          "sha256": "81b67a79036acdd98f8151dd9a2e12bd77551ecbb58251ac3f22251dc9617d3f"
+        },
+        "real_stop": [
+          2101,
+          10337157364,
+          "frame limit reached"
+        ],
+        "played_from_frame_zero_through_menu_slot4": true,
+        "captured_images": 4,
+        "images_with_differences": 0,
+        "changed_images": {},
+        "PCM_unchanged": true,
+        "isolated_card_unchanged": true,
+        "C191_C192_complete_snapshots_equal": false,
+        "snapshot_byte_lengths_C191_C192": [
+          45716427,
+          45716427
+        ],
+        "control_reproduces_C191_snapshot_and_all_images": true,
+        "AOT_fallback_calls": 0,
+        "external_process_groups_reaped_and_absent": 15,
+        "protected_input_files": 171,
+        "ISO_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "differing_snapshot_bytes": 23
+      }
+    }
+  },
+  "remaining_scope": [
+    "EATAN/EATANxy/EATANxz/EEXP/ESIN numeric differences",
+    "P result-availability latency and all asynchronous VU behaviors",
+    "Independent retail visual/state correctness, campaigns, physical input/AV and performance",
+    "Distribution qualification on other hosts"
+  ]
+}

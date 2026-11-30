@@ -429,9 +429,14 @@ input controls. The sequences reproduce reads before and after `WAITQ`.
 Exception flags, complete state, and game timing remain open.
 [C190](../evidence/vu-fdiv-delay.json).
 
-Three VU1 scalar EFU operations pass 48 published reads. The larger
-diagnostic still has 103 differences. P timing and effects in the GoW
-games retain their own validation. [C191](../evidence/vu-efu-scalar.json).
+Eight VU1 EFU operations pass 128 published reads. The larger diagnostic
+still has 66 differences. P latency and game progression retain their
+own validation. [C192](../evidence/vu-efu-vector.json).
+
+Both Metal 2× slot-4 replays retain cycles, PCM and memory cards in this
+revision. The isolated ERLENG control reproduces the C191 snapshots and
+captures. Game comparison remains scoped to these replays.
+[C192](../evidence/vu-efu-vector.json).
 
 In the 14,100-frame GoW I 1× replay, the current control and C45/C46 retain
 117 equal captures, with matching final frame and cycle count. They differ in 33 bytes: one in FPR7

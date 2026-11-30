@@ -22,7 +22,7 @@ cycles do not directly measure PS2 timing.
 | DMA/VIF against published observations | 570 cases/164,224 bytes, formats, ROW/modes and cycles; 84 original contract/state controls | Normal DMA; no chain, IRQ, partial consumption, real threads or timing coverage |
 | VU CLIP | 16 programs/28 published VU0 FCGET reads; separate VU1 AOT/fast/exact projections, 9,280 bytes | Only 12 observable bits; no new physical capture or global timing |
 | VU Q register | 27 DIV/SQRT/RSQRT/WAITQ sequences, 321 published VU0 vectors, VU1 projections and one own control per unit | Latency observed through vectors. Exception flags, numerical corners and global timing remain open |
-| VU1 scalar EFU | 48 published ERCPR/ESQRT/ERSQRT reads across 16 operands, with AOT/fast/exact dispatch controls | P result after WAITP. Other EFU operations and P latency have separate coverage |
+| VU1 EFU | 128 published reads for eight operations across 16 operands, with AOT/fast/exact dispatch controls | P result after WAITP. Five transcendental operations and P latency remain open |
 | AOT versus VU interpreter | Same state/input within reused runtime | May share base errors |
 | Independent GS | Geometry, alpha/Z, sampling and synthetic composition | Does not certify the full pipeline |
 | Continuous versus resumed native replay | Checkpoint consistency with identical input | Not an independent PS2 reference |
@@ -889,7 +889,7 @@ after `WAITP` and `MFP`. It includes 16 operands per operation, including
 signed zeros, extreme exponents and fractional values. In the 208-case
 diagnostic, mismatches fell from 125 to 103. All 48 values for the three
 instructions now match hardware and the other 160 results retain their
-baseline bytes. The permanent test compares the 48 hardware values and
+baseline bytes. The original regression compared the 48 hardware values and
 all guard bytes in every mode.
 The direct GS/Metal build from the synthetic ISO also passed in 1× and 2×
 headless.
@@ -900,6 +900,27 @@ headless.
 Builds bind the AOT archive to the new VU header. Update ordinary runners
 with `refresh-runtime` or a new build. GS import uses the updated ordinary
 archive. For the direct GS flow, repeat `build-gs --iso`.
+
+## VU1 vector EFU
+
+`ESADD`, `ERSADD`, `ELENG` and `ERLENG` reuse PS2Float multiplication
+and addition for the XYZ sum of squares. The derived forms apply a square
+root, reciprocal, or both in instruction order. `ESUM` accumulates X, Y,
+Z and W sequentially. A paired-sum control matches 12 of the 16 published
+vectors, and sequential addition matches 16.
+
+The same `vu-efu` test now compares 128 results and 36,928 bytes,
+including the 48 scalar cases. The 208-read matrix passes all 80 cases
+for the five instructions and corrects 37 results. The remaining 66
+differences occur in the three `EATAN` variants, `EEXP` and `ESIN`.
+The test reads P after `WAITP`. Result availability latency has its own
+validation. [C192 receipt](../evidence/vu-efu-vector.json).
+
+Both GoW slot-4 replays at Metal 2× retain cycles, PCM and memory cards.
+In GoW I, seven of 26 captures change by one level per affected channel
+and at most 464 pixels per capture. All four GoW II captures match.
+Complete snapshots differ in both games. Reverting only `ERLENG`
+reproduces the C191 snapshots and captures. [Replay comparison](../evidence/vu-efu-vector.json).
 
 ## Replays and arithmetic revisions
 
