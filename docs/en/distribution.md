@@ -257,6 +257,24 @@ The test checks whole-state resumes at 1×, actual CLI options, and process shut
 The local `--retain` receipt binds these results to the ZIP.
 [ARM64 Mac package and consumption](../evidence/macos-metal-producer.json).
 
+An extracted Metal package can also supply the producer's inputs:
+
+```sh
+python3 scripts/package_smoke.py --retain --work .work/m7-metal-repack \
+  --gs-input-package "/path/to/ps2-reloaded-macos-arm64"
+```
+
+The producer checks the supplied installation's inventory and the current
+checkout's pins. It reuses that package's GS archive, shaders, headers,
+dylibs, notices, and CMake/Ninja. The CLI and source files come from the
+current checkout. The same option works in `scripts/package_macos.py` to
+build the ZIP. The inputs are available independently of Homebrew, a local
+PCSX2 installation, and the Python environment used to prepare CMake/Ninja.
+The producer still uses installed Rust, Python, and macOS development tools.
+
+Five dylibs in the current set declare a macOS 27.0 minimum in their Mach-O
+headers. That is the deployment floor of the producer's current GS/Metal inputs.
+
 After checking the inventory and running bootstrap, opt-in consumption uses
 the same CLI actions:
 

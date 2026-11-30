@@ -109,9 +109,9 @@ def metadata(root):
     return specification(root)
 
 
-def package_inputs(root):
+def package_inputs(root, *, require_packaged=False):
     spec = specification(root)
-    rows = packaged_inputs(root, spec)
+    rows = packaged_inputs(root, spec, required=require_packaged)
     if rows is None:
         rows = installed_inputs(root, spec)
         verify_rows(rows, spec)

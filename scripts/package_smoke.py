@@ -25,13 +25,17 @@ def main():
     parser.add_argument('--supervisor', type=Path, help='Existing native Windows build-Job adapter')
     parser.add_argument('--work', type=Path, required=True, help='New owned log directory')
     parser.add_argument('--retain', action='store_true', help='Retain the native archive and producer receipt under dist/ci; requires clean source')
-    parser.add_argument('--source-archive', type=Path, help='Also prove native ISO/AOT consumption using this original pinned GS archive')
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--source-archive', type=Path, help='Also prove native ISO/AOT consumption using this original pinned GS archive')
+    source.add_argument('--gs-input-package', type=Path, help='Prove native Metal consumption using pinned inputs from an extracted package')
     parser.add_argument('--dependency-archives', type=Path, help='Original pinned Windows GS/SDL source archives')
     parser.add_argument('--windows-proof-driver', type=Path, help='Existing native Windows own-ISO CI driver')
     parser.add_argument('--vcvars', type=Path, help='Installed x64 vcvars64.bat for the Windows consumer proof')
     args = parser.parse_args()
     platform = native_platform()
-    mac_gs = platform == 'macos-aarch64' and args.source_archive is not None
+    if args.gs_input_package and platform != 'macos-aarch64':
+        parser.error('--gs-input-package requires native macOS ARM64')
+    mac_gs = platform == 'macos-aarch64' and bool(args.source_archive or args.gs_input_package)
     windows_inputs = (args.dependency_archives, args.windows_proof_driver, args.vcvars)
     if any(windows_inputs) and (not args.source_archive or platform != 'windows-x86_64'):
         parser.error('Windows proof inputs require --source-archive on native Windows x86_64')
@@ -83,8 +87,11 @@ def main():
 
     builder = [sys.executable, str(ROOT / 'scripts/package_framework.py')]
     if mac_gs:
-        builder = [sys.executable, str(ROOT / 'scripts/package_macos.py'),
-                   '--gs-source-archive', str(args.source_archive.absolute())]
+        builder = [sys.executable, str(ROOT / 'scripts/package_macos.py')]
+        if args.gs_input_package:
+            builder.extend(['--gs-input-package', str(args.gs_input_package.absolute())])
+        else:
+            builder.extend(['--gs-source-archive', str(args.source_archive.absolute())])
     built = json.loads(run('build-candidate', builder, ROOT, seconds=900).splitlines()[-1])
     archive = ROOT / built['archive']
     if digest(archive) != built['sha256'] or built['platform'] != native_platform():
@@ -165,7 +172,7 @@ def main():
     if args.source_archive and platform == 'windows-x86_64':
         from windows_package_consumer import check as check_windows_consumer
         native_proof = check_windows_consumer(project, executable, args, env, run)
-    elif args.source_archive:
+    elif mac_gs or args.source_archive:
         # Use only native development tools and fresh package-owned inputs.
         # No source checkout tools, compiled prefix, AOT cache or Rust compiler is borrowed.
         native_home, native_tmp = consumer / 'native-home', consumer / 'native-tmp'

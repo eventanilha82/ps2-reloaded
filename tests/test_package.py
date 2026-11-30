@@ -295,6 +295,81 @@ package_resources_dir = "share/gs-metal/own-v1"
                 package.copy_native_gs_inputs(rows, output)
             self.assertEqual(package.digest(output / rows[0][1]), preserved)
 
+    def test_repackage_uses_only_verified_inputs_matching_the_producer_pins(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            current = Path(scratch) / 'current'
+            source = Path(scratch) / "extracted d'Ação"
+            archive = self.inputs(current)
+            native, rows = package.native_gs_inputs(current, archive)
+            package.copy_native_gs_inputs(rows, source)
+            prefix = 'share/gs-deps'
+            libraries = {f'{prefix}/include/owned.h': b'own header',
+                         f'{prefix}/lib/libown.1.dylib': b'own binary fixture',
+                         f'{prefix}/notices/own/LICENSE': b'own notice'}
+            tools_prefix = 'share/macos-tools'
+            tools = {'cmake/bin/cmake': b'own cmake', 'ninja/bin/ninja': b'own ninja'}
+            for name, value in libraries.items():
+                path = source / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(value)
+            tool_rows = []
+            for name, value in tools.items():
+                path = source / tools_prefix / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(value)
+                path.chmod(0o755)
+                tool_rows.append((path, name))
+            pinned = current / 'third_party/pins.toml'
+            with pinned.open('a') as stream:
+                stream.write(f'''
+[gs_macos_runtime]
+format = 1
+[gs_macos_runtime.packages.own]
+version = "1"
+[gs_macos_runtime.packages.own.libraries]
+"libown.1.dylib" = "{package.digest(source / prefix / 'lib/libown.1.dylib')}"
+[gs_macos_runtime.packages.own.notices]
+LICENSE = "{package.digest(source / prefix / 'notices/own/LICENSE')}"
+[macos_build_tools]
+format = 1
+package_prefix = "{tools_prefix}"
+cmake_version = "1.2.3"
+ninja_version = "1.2.3"
+file_count = {len(tool_rows)}
+byte_count = {sum(len(v) for v in tools.values())}
+tree_sha256 = "{package.stage_macos_tools.identity(tool_rows)}"
+''')
+            index = package.macos_gs_dependencies.HEADER_INDEX
+            header = package.digest(source / prefix / 'include/owned.h')
+            (current / index).parent.mkdir(parents=True)
+            (current / index).write_text(json.dumps({'format': 1, 'prefix': prefix, 'packages': {
+                'own': {'version': '1', 'headers': {'owned.h': header}}}}))
+            for name in ('third_party/pins.toml', 'native/gs_wgpu/source.json', index):
+                package.copy_regular(current / name, source / name)
+            metadata = {'schema': 1, 'platform': 'macos-aarch64', 'signing': 'ad-hoc-local',
+                        'notarized': False, 'native_gs': package.native_gs_metadata(current, bundled=True),
+                        'macos_build_tools': package.stage_macos_tools.metadata(current),
+                        'files': package.file_inventory(source)}
+            (source / 'package.json').write_text(json.dumps(metadata))
+            state = source / '.work/own-card.ps2'
+            state.parent.mkdir()
+            state.write_bytes(b'own card')
+            (actual_native, native_rows), (_, actual_tools) = package.inputs_from_package(current, source)
+            self.assertEqual(actual_native, metadata['native_gs'])
+            self.assertEqual({name for _, name, _ in (*native_rows, *actual_tools)},
+                             set(actual_native['files']) | {tools_prefix + '/' + name for name in tools})
+            self.assertTrue(all(path.is_relative_to(source.resolve()) for path, _, _ in (*native_rows, *actual_tools)))
+            self.assertEqual(state.read_bytes(), b'own card')
+            original = pinned.read_text()
+            pinned.write_text(original.replace('cmake_version = "1.2.3"', 'cmake_version = "1.2.4"'))
+            with self.assertRaisesRegex(ValueError, 'build tools differ from current pins'):
+                package.inputs_from_package(current, source)
+            pinned.write_text(original)
+            (source / prefix / 'lib/libown.1.dylib').unlink()
+            with self.assertRaisesRegex(ValueError, 'Package integrity differs'):
+                package.inputs_from_package(current, source)
+            self.assertTrue((current / '.tools/installed/default.metallib').is_file())
+
     def test_source_recipe_and_shader_revisions_cannot_be_mixed(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)

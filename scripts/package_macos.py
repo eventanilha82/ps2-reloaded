@@ -122,18 +122,39 @@ def copy_native_gs_inputs(rows, output):
             raise ValueError(f'Native GS input changed during packaging: {name}')
 
 
+def inputs_from_package(root, source):
+    """Reuse verified payloads under the producer's current pins."""
+    source = source.resolve()
+    metadata = verify(source, installed=True)
+    native = native_gs_metadata(root, bundled=True)
+    if metadata.get('native_gs') != native:
+        raise ValueError('Input package GS sources and dependencies differ from current pins')
+    if metadata.get('macos_build_tools') != stage_macos_tools.metadata(root):
+        raise ValueError('Input package build tools differ from current pins')
+    tools = stage_macos_tools.package_inputs(source, require_packaged=True)
+    rows = [(package_member(source, name), name, checksum) for name, checksum in native['files'].items()]
+    return (native, rows), tools
+
+
 def validate_output_paths(root):
     for relative in ['.work/m7-package', 'dist', '.cache/cargo', 'target']:
         private_path(root, relative)
     private_path(root, '.work/.task-created', directory=False)
 
 
-def build(gs_source_archive=None):
+def build(gs_source_archive=None, *, gs_input_package=None):
     if sys.platform != 'darwin' or platform.machine() != 'arm64':
         raise ValueError('This package requires an actual macOS ARM64 host')
     validate_output_paths(ROOT)
-    native = native_gs_inputs(ROOT, gs_source_archive, dependencies=True) if gs_source_archive else None
-    tools = stage_macos_tools.package_inputs(ROOT) if native else None
+    if gs_input_package:
+        if gs_source_archive:
+            raise ValueError('Choose one source of macOS GS inputs')
+        native, tools = inputs_from_package(ROOT, gs_input_package)
+    elif gs_source_archive:
+        native = native_gs_inputs(ROOT, gs_source_archive, dependencies=True)
+        tools = stage_macos_tools.package_inputs(ROOT)
+    else:
+        native, tools = None, None
     names, errors = check(ROOT)
     if errors:
         raise ValueError('\n'.join(errors))
@@ -204,13 +225,15 @@ def main():
                       help='Verify installed payload without scanning build/save data')
     mode.add_argument('--gs-source-archive', type=Path,
                       help='Include pinned GS sources, Metal shaders, development headers and runtime libraries')
+    mode.add_argument('--gs-input-package', type=Path,
+                      help='Use pinned GS and build tool inputs from an extracted Metal package')
     args = parser.parse_args()
     if args.verify or args.verify_installed:
         metadata = verify(args.verify or args.verify_installed, installed=bool(args.verify_installed))
         scope = 'Installed payload' if args.verify_installed else 'Package'
         print(f'{scope} integrity passed: {len(metadata["files"])} files; {metadata["signing"]}; notarized=false')
     else:
-        build(args.gs_source_archive)
+        build(args.gs_source_archive, gs_input_package=args.gs_input_package)
 
 
 if __name__ == '__main__':
