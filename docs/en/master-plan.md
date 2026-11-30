@@ -279,9 +279,13 @@ open while independent work may continue.
   [Third mechanism](../evidence/gow2-pcsx2-colossus-third-mechanism.json).
   The restores climb the rope, pass the pendulum, disable the core, and
   exit through the Colossus's mouth. The reference returns to the Rhodes
-  arena and responds to stick input. Continued play to Hades and the
-  continuous route from the menu remain open in the reference.
+  arena and responds to stick input.
   [Escape and return to Rhodes](../evidence/gow2-pcsx2-colossus-escape.json).
+  From Rhodes, restores in PCSX2 traverse Hades and write slot 4 at the
+  altar. PCSX2 and Reloaded read that card in fresh boots and return to the
+  altar. The continuous route from the menu to the altar remains open in
+  the reference.
+  [Save written by the reference](../evidence/gow2-pcsx2-return-from-hades.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

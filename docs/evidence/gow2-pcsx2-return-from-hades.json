@@ -1,0 +1,770 @@
+{
+  "schema": 1,
+  "id": "C184",
+  "date": "2026-11-30",
+  "scope": "GoW II SCUS_974.81 from Rhodes to Return from Hades by restores on PCSX2 2.8.2 SW 1x; game-authored card write and cold menu loads on PCSX2 and Reloaded GS/Metal 2x.",
+  "Rhodes_origin": {
+    "evidence": {
+      "file": "docs/evidence/gow2-pcsx2-colossus-escape.json",
+      "sha256": "83596838fcc115c6168488b42fe5750ab35f0eb01fc313194a0ae7c3ea965922"
+    },
+    "checkpoint": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/profile/reference-end.p2s",
+      "sha256": "6c939cdde22665d05dfd909f7c0efdcd98ed5f9d1e5a4d5eeac4f5f61dad5761"
+    },
+    "stop": [
+      61909,
+      304599360525,
+      "frame limit reached"
+    ]
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/run.py",
+      "sha256": "892f4959fd12b3c3a2a82d7d339e6e264100941611bb4ff65de8f1a2b1123e03"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/native-trace-forward.py",
+      "sha256": "c030fa41eb6a431f40a45ff998050603d4012723c23858fe90b20aab5def9a6f"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/hades-card.py",
+      "sha256": "6d6c4d01fb4c4129d9b61d3860e634a8f16485e286a75efb5627a92d4bb08cbd"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/hades-native-load.py",
+      "sha256": "3d3b9476d2ead8bb33aad2cc2441405a149885a3244bb7ab173a6ee762ed8000"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/hades-evidence.py",
+      "sha256": "d9a099be5b347f05cbbe318260ef5990be1bb97d141dd95d148ee79805172284"
+    }
+  ],
+  "restored_runs": [
+    {
+      "case": "c183-zeus",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-zeus/result.json",
+        "sha256": "36d362384f7e12dac2bdb1ccfcf18a0933fb56a46cc0ba8e0a1b8a5745dcefe0"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-zeus/inputs.json",
+        "sha256": "d5ad982aa6d280f0be72ab54ed47f4083a26cb78118eae76ec6c0cae68f1ba5b"
+      },
+      "start": [
+        61909,
+        7561
+      ],
+      "stop": [
+        69470,
+        341800389162,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 304599360525,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/profile/reference-end.p2s",
+        "sha256": "6c939cdde22665d05dfd909f7c0efdcd98ed5f9d1e5a4d5eeac4f5f61dad5761"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-zeus/profile/reference-end.p2s",
+        "sha256": "6132dd28c9a77d36b443e9ee08b40e32723e26d8e570ab07f033c7f083e0b8c1"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-zeus/Pad.p2m2",
+        "sha256": "920b54ffde7fefefebd439bebbfbb4d9c701777d5b4d91aa306acce963a49062"
+      },
+      "capture_count": 105,
+      "observations": [
+        {
+          "frame_tag": 64800,
+          "description": "Zeus cinematic in Rhodes.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-zeus/frames/God of War II_frame64800.png",
+            "sha256": "ba3fe47460b7e0bb2b87a9bb0c753697cef3d636b54f7af565d6cd9d487e7e09"
+          }
+        },
+        {
+          "frame_tag": 69408,
+          "description": "Scripted defeat cutscene.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-zeus/frames/God of War II_frame69408.png",
+            "sha256": "3da8c6527c20e8ed8219b922d2a493118e49eecefef5f85b8d36631836117c63"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c183-hades-entry",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-hades-entry/result.json",
+        "sha256": "e2e07f6d31720f9de8c4392c125094f598945a87ca7c4772b5f7950bc87eea09"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-hades-entry/inputs.json",
+        "sha256": "0bad2a80584b68a8b3fc24d12c515b154f021324c91aea1f6bc4da52d1c4d59c"
+      },
+      "start": [
+        69470,
+        14595
+      ],
+      "stop": [
+        84065,
+        413609540553,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 341800389162,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-zeus/profile/reference-end.p2s",
+        "sha256": "6132dd28c9a77d36b443e9ee08b40e32723e26d8e570ab07f033c7f083e0b8c1"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-hades-entry/profile/reference-end.p2s",
+        "sha256": "fb471a9a62b04e69a3ec4ff3fa66f88bc9d0c6ecf42015dc9bf04769c27a15d3"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-hades-entry/Pad.p2m2",
+        "sha256": "acce6ffac28f021e2d036ccadaa7919ad15e5984e30c085b9eda300aa6b6f629"
+      },
+      "capture_count": 122,
+      "observations": [
+        {
+          "frame_tag": 84000,
+          "description": "Hades gameplay HUD and Red Orbs tutorial.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-hades-entry/frames/God of War II_frame84000.png",
+            "sha256": "70d0c05b291713b9381ed9408edc3561e7a979d60e8d6dc5699556a8b40d5be9"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c184-first-climb",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-first-climb/result.json",
+        "sha256": "763635e0edd78d053da630cfebd5bf65db2cc6dada0458176f3fab28e45cb863"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-first-climb/inputs.json",
+        "sha256": "333c577a208a84d19a14a19396d2b1e1b68c53ab638d32dae54485f5b562111e"
+      },
+      "start": [
+        84065,
+        2514
+      ],
+      "stop": [
+        86579,
+        425978722233,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 413609540553,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c183-hades-entry/profile/reference-end.p2s",
+        "sha256": "fb471a9a62b04e69a3ec4ff3fa66f88bc9d0c6ecf42015dc9bf04769c27a15d3"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-first-climb/profile/reference-end.p2s",
+        "sha256": "755fb015a1a5d46fa4c6684379675912bd31f10e9614490c5e8c6d36e96bc9de"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-first-climb/Pad.p2m2",
+        "sha256": "dd203624c36b69a1cb84d508c7c0d06a16073f9d9ff87846dcfccc293b0c79d3"
+      },
+      "capture_count": 41,
+      "observations": [
+        {
+          "frame_tag": 86520,
+          "description": "Kratos is climbing the first wall.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-first-climb/frames/God of War II_frame86520.png",
+            "sha256": "b19d13619edffa25930cac249ce576de75ee2bd988bd592095d1cd6a2d6e0e7b"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c184-long-right",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-long-right/result.json",
+        "sha256": "03958d1bb84d8e467acc2cadf684c1813357bd0d240ababfde4c500d8f9364ff"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-long-right/inputs.json",
+        "sha256": "30ab821a971c7877c7e9c95ba15a9910768db69632e0a0f674595a3005ac7a4f"
+      },
+      "start": [
+        86579,
+        1441
+      ],
+      "stop": [
+        88020,
+        433068615153,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 425978722233,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-first-climb/profile/reference-end.p2s",
+        "sha256": "755fb015a1a5d46fa4c6684379675912bd31f10e9614490c5e8c6d36e96bc9de"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-long-right/profile/reference-end.p2s",
+        "sha256": "a67f45e4620c7ab207af357ccf3ab642f3e975c71946e2e252da29031c4c0154"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-long-right/Pad.p2m2",
+        "sha256": "2b89caa2c7637b77d04528fc2b8dc05934ee45267822a4a95a9fb8e917be8e19"
+      },
+      "capture_count": 24,
+      "observations": [
+        {
+          "frame_tag": 87960,
+          "description": "Wall combat releases a green orb.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-long-right/frames/God of War II_frame87960.png",
+            "sha256": "d672c6f7ae8ae913ca7195579210813ce33bac17f9729deb0eb2bd82d6a6166f"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c184-offset-right",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-offset-right/result.json",
+        "sha256": "8a1679d1c2b7591e99011b73af7c08ff5aa1a28f7faa2d88fd31ac8be0bd421d"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-offset-right/inputs.json",
+        "sha256": "90d6c46fa91835419375f6ea27571da1212a77ad0dcec98f75e00ff0fe0065cd"
+      },
+      "start": [
+        88020,
+        1241
+      ],
+      "stop": [
+        89261,
+        439174484073,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 433068615153,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-long-right/profile/reference-end.p2s",
+        "sha256": "a67f45e4620c7ab207af357ccf3ab642f3e975c71946e2e252da29031c4c0154"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-offset-right/profile/reference-end.p2s",
+        "sha256": "5be5be7f610295f8759a800b51b377cdbd1995edb958a95960b4dd0bac8e14a1"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-offset-right/Pad.p2m2",
+        "sha256": "27af2f1f3d47c559273f981d98263749eda9a2009e1b5a1cddf8605251ed39db"
+      },
+      "capture_count": 20,
+      "observations": [
+        {
+          "frame_tag": 89220,
+          "description": "The wall gap displays the Wall Climb Leap tutorial.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-offset-right/frames/God of War II_frame89220.png",
+            "sha256": "6aba5b121ee68e29bc4eb47db2f65e7f006fe22de65107f53c65b8672efb6d50"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c184-second-wall",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-second-wall/result.json",
+        "sha256": "0eeee540158d6ffe8b7f3b7efc84bac5d65b0298adb178ad1c64810592e7db1f"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-second-wall/inputs.json",
+        "sha256": "c76dc9438f38debc2bb242b44682456aee7f0b1f651bbb8475c2ee18d6f578c5"
+      },
+      "start": [
+        89261,
+        1758
+      ],
+      "stop": [
+        91019,
+        447824055033,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 439174484073,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-offset-right/profile/reference-end.p2s",
+        "sha256": "5be5be7f610295f8759a800b51b377cdbd1995edb958a95960b4dd0bac8e14a1"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-second-wall/profile/reference-end.p2s",
+        "sha256": "04fc856760f01c33d2a94140594975f6452cc24aefb87cbb86d20508b7713b01"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-second-wall/Pad.p2m2",
+        "sha256": "8a8bb6a0706a8b36cfa0b38cdcc939eec204ec8f1fadefdd3956d6aa72a862bc"
+      },
+      "capture_count": 29,
+      "observations": [
+        {
+          "frame_tag": 90960,
+          "description": "Kratos is on the wall on the other side of the gap.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-second-wall/frames/God of War II_frame90960.png",
+            "sha256": "3e3694aaaf7ddeb8116046a1e3c4bf331a14b3fc797c1bce2c31fb6791e21672"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c184-third-wall",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-third-wall/result.json",
+        "sha256": "f469af75114af9bb3f6cb347c3a69bee64d53685e61497f12a60b1f8f949c99f"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-third-wall/inputs.json",
+        "sha256": "6dbae14189b2d7725db87504387bcb7472711dba282603ec818d9a6aa0745d7c"
+      },
+      "start": [
+        91019,
+        4035
+      ],
+      "stop": [
+        95054,
+        467676739233,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 447824055033,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-second-wall/profile/reference-end.p2s",
+        "sha256": "04fc856760f01c33d2a94140594975f6452cc24aefb87cbb86d20508b7713b01"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-third-wall/profile/reference-end.p2s",
+        "sha256": "9aa3433412a51e54b0b9141a1635c0e6b6806fd60d95a98abde00472406e743c"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-third-wall/Pad.p2m2",
+        "sha256": "2b13ce551b5eb83c0b3e67dacdf5b144c64ea2186f8a8f2691ca64acad0c59fc"
+      },
+      "capture_count": 68,
+      "observations": [
+        {
+          "frame_tag": 95040,
+          "description": "Kratos climbs the next wall above the second opening.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-third-wall/frames/God of War II_frame95040.png",
+            "sha256": "de99b80c921616019a8351319da86d3ded93948c93ceef892dbe2e45f8426538"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c184-altar-menu",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-menu/result.json",
+        "sha256": "d72e9a6025fb9440eb4fed71d80ac39957af1ea79ce3dccc4529b32f497d0ed5"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-menu/inputs.json",
+        "sha256": "13a58f1722d9616e7579782446e0ece504c9299e21a02da7105b47daa25ea8d1"
+      },
+      "start": [
+        95054,
+        3752
+      ],
+      "stop": [
+        98806,
+        486137029473,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 467676739233,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-third-wall/profile/reference-end.p2s",
+        "sha256": "9aa3433412a51e54b0b9141a1635c0e6b6806fd60d95a98abde00472406e743c"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-menu/profile/reference-end.p2s",
+        "sha256": "02eaa7ce94b6dff9ea8444f9072173d2b324aafd5d1e560aef9d45ad91b7f71d"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-menu/Pad.p2m2",
+        "sha256": "0b89814449da4822f12cab738567eec526fb0400621d3ac8673720941e0efdd3"
+      },
+      "capture_count": 125,
+      "observations": [
+        {
+          "frame_tag": 97500,
+          "description": "Kratos is back in Rhodes, with the glowing altar on the left.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-menu/frames/God of War II_frame97500.png",
+            "sha256": "dd09ba453bbe3a17f83053682aa6476226c7077c20efc87f096cdbe91a262fbe"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c184-altar-approach",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-approach/result.json",
+        "sha256": "b389f0c19fa1af952f2c539b49ce0e69b0138760aae456c0057d7af1aaf55387"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-approach/inputs.json",
+        "sha256": "8c2544562c8657acd84004510e23f7a2fad78e65f2325c2081a9410613289084"
+      },
+      "start": [
+        98806,
+        228
+      ],
+      "stop": [
+        99034,
+        487258816833,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 486137029473,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-menu/profile/reference-end.p2s",
+        "sha256": "02eaa7ce94b6dff9ea8444f9072173d2b324aafd5d1e560aef9d45ad91b7f71d"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-approach/profile/reference-end.p2s",
+        "sha256": "c87996ac33a7a1b8fff5f95b324d2ef23daf3fe1585a0f3d181313af270b1e5d"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-approach/Pad.p2m2",
+        "sha256": "c7d4d6d074aefafebe4ad19803db35c16e7930fdc7fdab10431494c6e8282064"
+      },
+      "capture_count": 19,
+      "observations": [
+        {
+          "frame_tag": 99024,
+          "description": "The altar asks whether to save, with Yes selected.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-approach/frames/God of War II_frame99024.png",
+            "sha256": "c2eb351bcde05caac816cce3d048027bfdacf1c11666acd8110a648d10bfa227"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c184-slot-menu",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-slot-menu/result.json",
+        "sha256": "106c8d3b3c41ac975f5cdae560f56e792934496a395701a217e8149b38729a03"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-slot-menu/inputs.json",
+        "sha256": "0c1110516a8537a87e015a5e2be561dd813c8f435cdccc8f3700b224c0542104"
+      },
+      "start": [
+        99034,
+        216
+      ],
+      "stop": [
+        99250,
+        488321562755,
+        "frame limit reached"
+      ],
+      "origin_EE_cycle": 487258816833,
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-altar-approach/profile/reference-end.p2s",
+        "sha256": "c87996ac33a7a1b8fff5f95b324d2ef23daf3fe1585a0f3d181313af270b1e5d"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-slot-menu/profile/reference-end.p2s",
+        "sha256": "a7c1cca5cdeef087bd5db38bf25ab2d568a7fdd7d5ebeb20aff7bd07dad253dd"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-slot-menu/Pad.p2m2",
+        "sha256": "355dda11f452f03ed5cac08c8c37d2a99f4341a5e759cd2dcd819a79afea01f8"
+      },
+      "capture_count": 18,
+      "observations": [
+        {
+          "frame_tag": 99240,
+          "description": "Eastern Ramparts occupies slot 3; the fourth thumbnail is unpopulated.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-slot-menu/frames/God of War II_frame99240.png",
+            "sha256": "8181b1f4b6c6f2cd8e5726d948eaa19e01d4e02e60169dfaaf314ee95e27a73f"
+          }
+        }
+      ]
+    }
+  ],
+  "card_write": {
+    "slot": 4,
+    "title": "Return from Hades",
+    "difficulty": "Spartan (Normal)",
+    "game_time": "1:02:17",
+    "writer": {
+      "case": "c184-save-slot4",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-save-slot4/card-result.json",
+        "sha256": "40c53e15b9086ef9afaf610c01057269c3332b9a50939fd719716c67b5fdd9b2"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-save-slot4/card-inputs.json",
+        "sha256": "e704bd35ce07baf405b5168297ffb1551ccfa0b86b0c8f279e9054734741e7bf"
+      },
+      "start": [
+        99250,
+        480
+      ],
+      "stop": [
+        99730,
+        490683220353,
+        "frame limit reached"
+      ],
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-save-slot4/Pad.p2m2",
+        "sha256": "809fed546bb91b36393ccc91ecc4ab6b904d261782cbd656b74be81483db68e1"
+      },
+      "card_input": {
+        "file": ".work/m5-gow2-traversal/2026-11-23/C124-native58-eastern-save/card.ps2",
+        "sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+      },
+      "card_after": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-save-slot4/profile/PCSX2/memcards/private.ps2",
+        "sha256": "cb4e714a3467c8a866d244402391d6a6c9758659e61d612aa897103671d2b053"
+      },
+      "input_savestate": true,
+      "capture_count": 40,
+      "observations": [
+        {
+          "frame_tag": 99300,
+          "description": "Slot 4 is selected and Empty.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-save-slot4/frames/God of War II_frame99300.png",
+            "sha256": "a0226a60787ebe11daa604f2f33acd68f223cc8166cb9cd5986ca64836ec8e5c"
+          }
+        },
+        {
+          "frame_tag": 99324,
+          "description": "The game displays the memory-card write in progress.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-save-slot4/frames/God of War II_frame99324.png",
+            "sha256": "1e78af1ed58a5145819dda2e7e581fabd9f788f1555ad71afe512a4059b5c252"
+          }
+        },
+        {
+          "frame_tag": 99720,
+          "description": "Save Complete, with Cross offered to continue.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-save-slot4/frames/God of War II_frame99720.png",
+            "sha256": "d3ae88ede87ed5f13f29a0e41892e4cda676da0e34aac666585584f46910b1eb"
+          }
+        }
+      ]
+    },
+    "without_confirmation": {
+      "case": "c184-no-save",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-no-save/card-result.json",
+        "sha256": "0d53e1570f52f106de6bc57cea7d85c9e6f84def8983aeed9674f04048ff02ff"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-no-save/card-inputs.json",
+        "sha256": "d9bbda02f11036bd9e1636c0f76a16f947b756453b481ec37cd0d69958e19daf"
+      },
+      "start": [
+        99250,
+        480
+      ],
+      "stop": [
+        99730,
+        490683220371,
+        "frame limit reached"
+      ],
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-no-save/Pad.p2m2",
+        "sha256": "91929d81c10d62ee2c5895b941ad815320079d389ecc97a5e9927635e52f483b"
+      },
+      "card_input": {
+        "file": ".work/m5-gow2-traversal/2026-11-23/C124-native58-eastern-save/card.ps2",
+        "sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+      },
+      "card_after": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-no-save/profile/PCSX2/memcards/private.ps2",
+        "sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+      },
+      "input_savestate": true,
+      "capture_count": 40,
+      "observations": [
+        {
+          "frame_tag": 99720,
+          "description": "Slot 4 remains Empty.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-no-save/frames/God of War II_frame99720.png",
+            "sha256": "c3003b5c2cd0e459159751cd4cc54a182cfe89d9774369f6406b74cb070caa27"
+          }
+        }
+      ]
+    },
+    "cross_rows": [
+      53,
+      63
+    ],
+    "movie_bytes_changed": 20,
+    "card_bytes": 8650752,
+    "card_bytes_changed": 10575,
+    "first_different_PNG": 99324,
+    "different_PNGs": 34,
+    "control_cycles_minus_writer": 18
+  },
+  "cold_reference_load": {
+    "saved_card": {
+      "case": "c184-ref-slot4",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-slot4/card-result.json",
+        "sha256": "6cda50ceea9420ef1110415ddb083ce4a6b4a9ae5a50eb9eb6a669e04d10938f"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-slot4/card-inputs.json",
+        "sha256": "0d7a4272ead9b9fec891dfb7d6aa64221ff9e7a47464e5888bdd00e8902b9f8b"
+      },
+      "start": [
+        0,
+        4000
+      ],
+      "stop": [
+        4000,
+        19680130791,
+        "frame limit reached"
+      ],
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-slot4/Pad.p2m2",
+        "sha256": "3a1ab17a3c416cbd20f7c18863185668cca5bf92f122b4d2ee5fb0f7104b63ec"
+      },
+      "card_input": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-save-slot4/profile/PCSX2/memcards/private.ps2",
+        "sha256": "cb4e714a3467c8a866d244402391d6a6c9758659e61d612aa897103671d2b053"
+      },
+      "card_after": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-slot4/profile/PCSX2/memcards/private.ps2",
+        "sha256": "cb4e714a3467c8a866d244402391d6a6c9758659e61d612aa897103671d2b053"
+      },
+      "input_savestate": false,
+      "capture_count": 37,
+      "observations": [
+        {
+          "frame_tag": 2100,
+          "description": "Slot 4 shows Return from Hades, Spartan (Normal), 1:02:17.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-slot4/frames/God of War II_frame02100.png",
+            "sha256": "34faaf64ae9ff9e348faaeaddef9ab195403b34a5ec12c26f382faeef042b01a"
+          }
+        },
+        {
+          "frame_tag": 3200,
+          "description": "Gameplay is back beside the Rhodes altar with an R1 prompt.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-slot4/frames/God of War II_frame03200.png",
+            "sha256": "265ef08d4e152568b03f52abc1d2231b62a71d6931991246112e6e9d5b08fd47"
+          }
+        }
+      ]
+    },
+    "baseline_card": {
+      "case": "c184-ref-empty",
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-empty/card-result.json",
+        "sha256": "a7c9b090db612a262d3bd9cae0f2eafbb90074cc78cd7dc3995eb504f137adf4"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-empty/card-inputs.json",
+        "sha256": "02843668729d85cf2639d45a819b6cd8fd5adaf9aaf816b924a789e34c431f81"
+      },
+      "start": [
+        0,
+        4000
+      ],
+      "stop": [
+        4000,
+        19680130791,
+        "frame limit reached"
+      ],
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-empty/Pad.p2m2",
+        "sha256": "3a1ab17a3c416cbd20f7c18863185668cca5bf92f122b4d2ee5fb0f7104b63ec"
+      },
+      "card_input": {
+        "file": ".work/m5-gow2-traversal/2026-11-23/C124-native58-eastern-save/card.ps2",
+        "sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+      },
+      "card_after": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-empty/profile/PCSX2/memcards/private.ps2",
+        "sha256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+      },
+      "input_savestate": false,
+      "capture_count": 37,
+      "observations": [
+        {
+          "frame_tag": 2100,
+          "description": "Slot 4 is highlighted and reads Empty on the baseline card.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-empty/frames/God of War II_frame02100.png",
+            "sha256": "f59d79bdfb645dfa90ea23f0b400f57949b3caff6d25941bda3ac1e99cc8ee1c"
+          }
+        },
+        {
+          "frame_tag": 3200,
+          "description": "The menu still shows Empty after applying the same confirm input.",
+          "capture": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-ref-empty/frames/God of War II_frame03200.png",
+            "sha256": "7b6284de9f5336021f92ad38a582d87728c68b276c83a0348f1ef9f255f9b4c2"
+          }
+        }
+      ]
+    },
+    "same_movie": true,
+    "explicit_slot4_right_rows": [
+      2050,
+      2060
+    ],
+    "movie_bytes_added_to_selector": 20
+  },
+  "cold_native_load": {
+    "receipt": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-native-slot4/result.json",
+      "sha256": "2a8071ea8413b5125930e65e1f440d3641a443fc098302a5a111b9ff83639ce7"
+    },
+    "inputs": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-native-slot4/inputs.json",
+      "sha256": "9808fda022a267bf11d871a6846a86048d5561171e7d308c9c8cf19206e31624"
+    },
+    "stop": [
+      2401,
+      11813193361,
+      "frame limit reached"
+    ],
+    "card_after": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-native-slot4/private.ps2",
+      "sha256": "cb4e714a3467c8a866d244402391d6a6c9758659e61d612aa897103671d2b053"
+    },
+    "VU_interpreted_calls": 0,
+    "capture_count": 20,
+    "observations": [
+      {
+        "frame_tag": 1080,
+        "description": "Slot 4 shows Return from Hades, Spartan (Normal), 1:02:17.",
+        "capture": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-native-slot4/frames/frame_01080.ppm",
+          "sha256": "f349f2b872a674ced561bc5702ea7e0ce7d4d983da4c26b23510c3eec89fe956"
+        }
+      },
+      {
+        "frame_tag": 2400,
+        "description": "Gameplay is back beside the Rhodes altar with an R1 prompt.",
+        "capture": {
+          "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c184-native-slot4/frames/frame_02400.ppm",
+          "sha256": "bfa7d4e7a987878565d3e9171680ef1391b5f194a3f4b66a76f02352a6534ac3"
+        }
+      }
+    ]
+  },
+  "save_timestamp_as_displayed": {
+    "reference": "2020-03-03 15:27:37",
+    "native": "2020-03-04 00:27:37",
+    "native_minus_reference_hours": 9
+  },
+  "limits": "The path to the save uses reference checkpoints and the menu loads start from frame zero. Menu save timestamps differ. An uninterrupted PCSX2 run from the original menu, full campaigns, physical controls, comparative whole state and timing, and physical AV/FPS retain separate criteria."
+}

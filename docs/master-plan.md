@@ -280,9 +280,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [Terceiro mecanismo](evidence/gow2-pcsx2-colossus-third-mechanism.json).
   As retomadas sobem pela corda, cruzam o pêndulo, desativam o núcleo e
   passam pela boca do Colosso. A referência volta à arena de Rhodes e
-  responde ao analógico. A continuação até Hades e a rota contínua desde
-  o menu seguem abertas na referência.
+  responde ao analógico.
   [Fuga e retorno a Rhodes](evidence/gow2-pcsx2-colossus-escape.json).
+  A partir de Rhodes, retomadas no PCSX2 atravessam Hades e gravam o slot 4
+  no altar. PCSX2 e Reloaded leem esse card em boots novos e retornam ao
+  altar. A rota contínua do menu até o altar segue aberta na referência.
+  [Save da referência](evidence/gow2-pcsx2-return-from-hades.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

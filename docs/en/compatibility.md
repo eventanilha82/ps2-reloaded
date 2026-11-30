@@ -17,11 +17,11 @@ input identity, not complete compatibility.
 | ARM64 executable | Verified | Verified |
 | Native boot | Executed | Executed |
 | Menu | New/Load work | New/Load work |
-| Gameplay | From Shipwrecked Vessel (Mortal), continuous GS/Metal 2× and PCSX2 SW 1× replays climb the nets, cross the rope, acquire Poseidon's Rage and reach The Hydra Attacks. [Native](../evidence/gow1-the-hydra-attacks.json) · [Reference](../evidence/gow1-pcsx2-continuous-hydra.json) | Reloaded and PCSX2 cross the Eastern Ramparts bridge and reach the arena in continuous replays. The GS/Metal candidate defeats the Colossus and reaches the altar after Hades. [Return from Hades](../evidence/gow2-return-from-hades.json) · [Reference](../evidence/gow2-pcsx2-eastern-bridge.json) |
+| Gameplay | From Shipwrecked Vessel (Mortal), continuous GS/Metal 2× and PCSX2 SW 1× replays climb the nets, cross the rope, acquire Poseidon's Rage and reach The Hydra Attacks. [Native](../evidence/gow1-the-hydra-attacks.json) · [Reference](../evidence/gow1-pcsx2-continuous-hydra.json) | Reloaded and PCSX2 cross the Eastern Ramparts bridge and reach the arena in continuous replays. GS/Metal defeats the Colossus and reaches the altar after Hades in a continuous run. PCSX2 reaches the altar by restores. [Bridge](../evidence/gow2-pcsx2-eastern-bridge.json) · [Native altar](../evidence/gow2-return-from-hades.json) · [Reference altar](../evidence/gow2-pcsx2-return-from-hades.json) |
 | Rendering | Cinematic/gameplay observed; tearing fixed; full fidelity open | General AA1/PCRTC/sampling. Tutorial compared at 1×. Hades copy seams fixed in the 2× and 4× replays. [GS evidence](../evidence/gs-sprite-copy-coverage.json) |
 | Audio | User heard no clicks in the interactive session; C20 validates window transitions; extended coverage and AV sync remain open | Clean listening in cinematics/combat; short capture-session shortage unattributed; extended coverage/AV sync open |
 | Input | Scripts/keyboard available; physical validation pending | Observed input and SIO2 regressions; replacement controller pending |
-| Saves | Bidirectional exchange at Shipwrecked Vessel and in slot 4 at The Hydra Attacks. At the Hydra altar, each runtime writes to its own card copy, and both load both saves from the game menu in fresh processes. [Shipwrecked Vessel](../evidence/gow1-save-slot-interop.json) · [The Hydra Attacks](../evidence/gow1-pcsx2-continuous-hydra.json) | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](../evidence/gow2-eastern-ramparts-save.json). Return from Hades adds a native write to empty slot 4, native menu loads for all four slots, and original-core readback of slot 4. [Return from Hades](../evidence/gow2-return-from-hades.json) |
+| Saves | Bidirectional exchange at Shipwrecked Vessel and in slot 4 at The Hydra Attacks. At the Hydra altar, each runtime writes to its own card copy, and both load both saves from the game menu in fresh processes. [Shipwrecked Vessel](../evidence/gow1-save-slot-interop.json) · [The Hydra Attacks](../evidence/gow1-pcsx2-continuous-hydra.json) | GS/Metal: native/reference write exchange at Bathhouse/Palace. Eastern Ramparts adds a native write to an empty slot, loaded by both in fresh boots; old slots also load natively. Canonical cards preserved. [Exchange](../evidence/gow2-save-slot-interop.json) · [Eastern Ramparts](../evidence/gow2-eastern-ramparts-save.json). At Return from Hades, each runtime writes slot 4 to its card copy and both load both saves. Native AOT also loads the three earlier slots. [Native save](../evidence/gow2-return-from-hades.json) · [Reference save](../evidence/gow2-pcsx2-return-from-hades.json) |
 | Timing | At The Hydra Attacks, two independent replays count 480 vblanks and 480 last-job entries. EE intervals differ by two cycles. Full timing acceptance remains open. [Altar](../evidence/gow1-hydra-altar-timing.json) | The boots reach different phases at the same raw frame. Generator state differs before menu commands and remains distinct at the slot-3 altar. Timing and AV sync remain open. [Boot phase](../evidence/gow2-boot-rng-phase.json) |
 | Complete campaign | Pending | Pending |
 
@@ -226,6 +226,12 @@ In PCSX2, the restores climb the vertical rope, pass the pendulum, disable
 the core, and leave through the Colossus's mouth. The reference returns to
 the Rhodes arena and responds to stick input after a fresh resume.
 [Escape and return to Rhodes](../evidence/gow2-pcsx2-colossus-escape.json).
+
+In PCSX2, further restored runs pass Zeus, traverse Hades, and return to the
+Rhodes altar. The game writes `Return from Hades` to empty slot 4. PCSX2
+and Reloaded GS/Metal at 2× load that save from the game menu in fresh
+processes and return to the altar.
+[Save written by the reference](../evidence/gow2-pcsx2-return-from-hades.json).
 
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh

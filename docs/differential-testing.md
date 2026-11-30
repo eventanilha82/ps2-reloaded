@@ -229,6 +229,15 @@ Em Rhodes, um novo par varia apenas 145 linhas do eixo vertical. O positivo
 avança e o controle fica na área inicial, até o mesmo quadro 62.125.
 [Controles da fuga e de Rhodes](evidence/gow2-pcsx2-colossus-escape.json).
 
+No C184, os replays escolhem o slot 4 vazio no altar. X em dez linhas é
+a única mudança de input no par de gravação. O jogo confirma `Save Complete`
+e grava na cópia do card. O controle conserva o hash inicial. Em dois boots
+do PCSX2 com o mesmo filme, o card gravado carrega `Return from Hades` e
+o inicial fica no menu com `Empty`. O nativo carrega o mesmo arquivo. Os
+dois menus mostram `1:02:17` de tempo de jogo. A data da gravação aparece
+com nove horas de diferença entre os runtimes.
+[Gravação e leituras em processos novos](evidence/gow2-pcsx2-return-from-hades.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações

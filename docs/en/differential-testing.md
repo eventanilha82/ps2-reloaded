@@ -230,6 +230,15 @@ a new pair varies only 145 vertical-axis rows. The positive moves forward
 and the control stays in the starting area through the same frame, 62,125.
 [Escape and Rhodes controls](../evidence/gow2-pcsx2-colossus-escape.json).
 
+In C184, the replays select empty slot 4 at the altar. Cross in ten rows
+is the only input change in the write pair. The game confirms `Save Complete`
+and writes to the card copy. The control retains its initial digest. In two
+PCSX2 boots with the same movie, the written card loads `Return from Hades`
+and the baseline stays in the menu with `Empty`. The native runtime loads
+the same file. Both menus display `1:02:17` of play time, while the displayed
+save timestamp differs by nine hours.
+[Writing and loading in fresh processes](../evidence/gow2-pcsx2-return-from-hades.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and
