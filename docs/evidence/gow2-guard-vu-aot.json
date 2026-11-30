@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "id": "C169",
+  "date": "2026-11-30",
+  "scope": "GoW II slot-3 guard-room replays on macOS ARM64 using GS/Metal 2x and the PCSX2 SPU2 component. Native-only incremental build comparison.",
+  "baseline_project_commit": "750eb8136e3700cdd5a17843b14ecf7c14f33ae2",
+  "previous_behavior_receipt": {
+    "file": "docs/evidence/gow2-guard-menu-wait.json",
+    "sha256": "33484fa454f25e2935d836ac8c4746af0a75fbac89014389a3aa4a16e7cd36b7"
+  },
+  "pinned_inputs": {
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "slot3_card_SHA256": "31dd415271c22d96a5ecef65aced1dcdf765eff94c627ac71cf9f70836b8d727"
+  },
+  "build": {
+    "cli": {
+      "file": ".work/m7-package/1796020795668222000/ps2-reloaded-macos-arm64/bin/ps2-reloaded",
+      "sha256": "a2e28a12334da9139851d6167799963f7ca588f9e743ece453d5afdcd72b434d"
+    },
+    "preparation": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/preparation.json",
+      "sha256": "49ba3b5c56a7cbc1c5d3124a65f1fc20dea4ef8e6ddd741dd51474e56403760c"
+    },
+    "command": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/compile-command.json",
+      "sha256": "6a0cb41b3d5365e938d3114214d671ff0056124826566ee4ee4ed11d5eaa7e06"
+    },
+    "source_archive": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/pcsx2-source.tar.gz",
+      "sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+    },
+    "compile_stderr": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/compile.log",
+      "sha256": "799ff913bdeda915b74d294c287cdf4cd100b011975fb9dd2d750a6d5962cd58"
+    },
+    "original_receipt": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow2/state/games/gow2/build-gs.json",
+      "sha256": "563a13a2a02941dfdc627269de37cbff0ac319af5069d8ce3a0383392ef1f9a4"
+    },
+    "original_origin": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow2/state/native-gs/artifacts/ee2870ee859762df14b319ed8d42217843f84033de9b04f536fa174d34c653de/origin.json",
+      "sha256": "ee2870ee859762df14b319ed8d42217843f84033de9b04f536fa174d34c653de"
+    },
+    "receipt": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/state/games/gow2/build-gs.json",
+      "sha256": "ae5c058952c60e216adb24528516248ef2bee565e060ad528fcd09ae59defab2"
+    },
+    "origin": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/state/native-gs/artifacts/56cdb532f74bba50133adfb05a3e1de1e55b520d5a2b3ee789fa1e56f5ebd073/origin.json",
+      "sha256": "56cdb532f74bba50133adfb05a3e1de1e55b520d5a2b3ee789fa1e56f5ebd073"
+    },
+    "build_log": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/state/builds/native-gow2-266b08b7823c569b-1796023696087086000/build.log",
+      "sha256": "bc93525c26c446be1afdc754b41e5293dba08b259bb0812ec10202abc81462b4"
+    },
+    "lineage": {
+      "operation": "compile-vu",
+      "initial_discovery_entries_retained": 534,
+      "previous_and_new_VU_recording_counts": [
+        532,
+        556
+      ],
+      "added_recordings": 24,
+      "compiled_functions_before_and_after": [
+        597,
+        623
+      ],
+      "generated_files_changed": 39,
+      "generated_EE_outputs_equal": true,
+      "host_build_provenance_equal": false,
+      "component_origin_sha256_before_and_after": [
+        "c552d3df79610a5cc004d76c10d975ac7e0b67ba6a9c766ee4f890343df0f29f",
+        "6d1e81fbe93a98d5a40aa8ccb48d1faf6dc9cdb3b8fd6fa9eb3fe07d8352d295"
+      ],
+      "host_stage_files_with_changed_hashes": [
+        "native-host.cmake"
+      ],
+      "baseline_and_candidate_use_same_backend_spu2_runtime_and_sdk_revisions": true
+    },
+    "recordings_with_multiple_byte_forms_and_identical_single_record_codegen": 14,
+    "recording_selection": "The baseline route recorded all 24 keys, so its raw bytes were used. Other observed variants were compiled independently with the pinned tool and produced identical output for each matching key.",
+    "producer_scope": "The C165 parent and C166 package CLI carry different component receipts. Equality is scoped to the generated EE files, verified inputs and measured replay outputs."
+  },
+  "replays": [
+    {
+      "case": "base",
+      "stop": [
+        4244,
+        20880974525,
+        "frame limit reached"
+      ],
+      "saved_at_frame": 4243,
+      "identical_full_snapshot": {
+        "SHA256": "a6c77a94416a040fe68ddd345bcbe99ab53840708e9aceec2b66c1443d5c8bb5",
+        "bytes": 44961751
+      },
+      "identical_PCM": {
+        "SHA256": "26a25be58eb93cbb0c792ab5aba8b21aa9a04747b10d80083b7a4242f903b70c",
+        "bytes": 13594428
+      },
+      "identical_sampled_frames": 35,
+      "interpreted_VU_calls_before_and_after": [
+        64892,
+        0
+      ],
+      "receipts": [
+        {
+          "file": ".work/m5-gow2-guard/2026-11-30/C169/baseline-base-2x/result.json",
+          "sha256": "0f756be6f9dd27a0c199d548b5a70c1f00f8151ec6a76485b689f9676e6613ab"
+        },
+        {
+          "file": ".work/m5-gow2-guard/2026-11-30/C169/candidate-base-2x/result.json",
+          "sha256": "9d1337fd37e99430535cd7e746af75174599ddb9cf0fb701ac66371c27aa82b8"
+        }
+      ]
+    },
+    {
+      "case": "wait",
+      "stop": [
+        4364,
+        21471388924,
+        "frame limit reached"
+      ],
+      "saved_at_frame": 4363,
+      "identical_full_snapshot": {
+        "SHA256": "412157562a16a0c04100c229ad00e3bef1acebb1dc1ed8aa8a32c46630680c21",
+        "bytes": 45845642
+      },
+      "identical_PCM": {
+        "SHA256": "d8778c8652582e0f14aa8c3a3ef9524f1ef41d0ae56fb4e6dd480b843ebe1ec9",
+        "bytes": 13978812
+      },
+      "identical_sampled_frames": 36,
+      "interpreted_VU_calls_before_and_after": [
+        35917,
+        0
+      ],
+      "receipts": [
+        {
+          "file": ".work/m5-gow2-guard/2026-11-30/C169/baseline-wait-2x/result.json",
+          "sha256": "cd6742084bf5c3f0627dd7002b50ea19fc40316c05c0d52eb012c495786c4feb"
+        },
+        {
+          "file": ".work/m5-gow2-guard/2026-11-30/C169/candidate-wait-2x/result.json",
+          "sha256": "7a36c87de5ec59eb263e73f03e7caa5015c60809ba730ced2a95b25eacc87b1f"
+        }
+      ]
+    },
+    {
+      "case": "noattack",
+      "stop": [
+        4244,
+        20880974527,
+        "frame limit reached"
+      ],
+      "saved_at_frame": 4243,
+      "identical_full_snapshot": {
+        "SHA256": "293993dab56d13ac5d7bd7fee912dab2376f26606cad2b6aa535df554fe79197",
+        "bytes": 46081415
+      },
+      "identical_PCM": {
+        "SHA256": "d0b0e04a04d2206d7e2c0520a6c0fdd8b854834ce65f6da6a03e4c39f2d0b654",
+        "bytes": 13594428
+      },
+      "identical_sampled_frames": 35,
+      "interpreted_VU_calls_before_and_after": [
+        3136,
+        0
+      ],
+      "receipts": [
+        {
+          "file": ".work/m5-gow2-guard/2026-11-30/C169/baseline-noattack-2x/result.json",
+          "sha256": "c9246e00f013b55b4529f4936cefd12768fb6d7270fed4ef8addec3b58d7a20f"
+        },
+        {
+          "file": ".work/m5-gow2-guard/2026-11-30/C169/candidate-noattack-2x/result.json",
+          "sha256": "776ef62e899148ac9d990532765aad4a8380204c0390fd08af95eed2104c6fe9"
+        }
+      ]
+    }
+  ],
+  "normal_cached_open": {
+    "stop": [
+      600,
+      2955006364,
+      "frame limit reached"
+    ],
+    "log": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/state/logs/gow2-1796024002068581000.log",
+      "sha256": "00b48016a68febd03ae96624eac9951f8898229dd38959cd6d10e93fb415e1f3"
+    },
+    "launch_origin": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/state/logs/gow2-1796024002068581000.origin.json",
+      "sha256": "3b1e97cd1acc512904ef2c9890615e6d8bb45b99f6dc50778199cd5a159342a1"
+    },
+    "selection_sha256_unchanged": true,
+    "prior_attempt_with_Metal_unavailable_under_default_sandbox": {
+      "result": "HOST_ERROR: No Metal Devices Available, followed by SIGSEGV",
+      "log": {
+        "file": ".work/m5-gow2-guard/2026-11-30/C169/state/logs/gow2-1796023952517881000.log",
+        "sha256": "eca19c82d4026e41ff62ca1bace2665070cf8d7eefdb86c4faa348d86e08cfd1"
+      },
+      "CLI_error": {
+        "file": ".work/m5-gow2-guard/2026-11-30/C169/cache-run/stderr",
+        "sha256": "3bca0318df4543c2e18df9ca7f28e1e06f827bb3ca62c654810b00fe40f4affd"
+      }
+    }
+  },
+  "verification": {
+    "run_script": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/guard.py",
+      "sha256": "676db0688110caa9f8923bb85b19fb2389fa8fea038fd53a8bd455a1f07109d1"
+    },
+    "prepare_script": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/prepare.py",
+      "sha256": "83f8935150b70e2647fcc199d55506ab7a89fe1f83fae6cbc8a47c70f93f2ab4"
+    },
+    "receipt_verifier": {
+      "file": ".work/m5-gow2-guard/2026-11-30/C169/evidence.py",
+      "sha256": "dd74de9c5426a25dbf9c072e387bf4f93d74e7bac0db105cf969010421072d4c"
+    }
+  },
+  "limits": "No change to tracked runtime code or game inputs. Window, physical AV/input, performance and cross-runtime gameplay parity remain separate. The compiled game artifact stays private."
+}

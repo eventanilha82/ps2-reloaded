@@ -343,6 +343,11 @@ and full campaigns explicit.
   631 recordings and 708 functions. Two routes retain whole state, PCM, cycles,
   image and card, reducing interpreted calls from 753 and 853 to zero.
   [Bridge](../evidence/gow2-eastern-behavior.json) · [Arena](../evidence/vu-aot-gow2.json).
+  The direct incremental guard-room build adds 24 recordings and grows
+  from 597 to 623 VU functions. Three 2× pairs remove 64,892, 35,917 and
+  3,136 interpreted VU1 calls while preserving whole state, PCM, cycles,
+  captures and cards within each pair. The packaged CLI reopens the cached
+  build. [Guard room](../evidence/gow2-guard-vu-aot.json).
   The GoW I candidate retains 435 recordings and adds 26. Two 2× archer-deck
   replays remove 50,894 and 75,072 interpreted calls while retaining equal
   state, PCM, cycles, captures and card. [GoW I](../evidence/gow1-archer-deck.json).

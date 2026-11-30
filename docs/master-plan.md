@@ -345,6 +345,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   631 gravações e 708 funções. Duas rotas conservam estado inteiro, PCM,
   ciclos, imagem e card, com chamadas interpretadas de 753 e 853 para zero.
   [Ponte](evidence/gow2-eastern-behavior.json) · [Arena](evidence/vu-aot-gow2.json).
+  Na sala dos guardas, o fluxo incremental direto acrescenta 24 gravações
+  e passa de 597 a 623 funções VU. Os três pares em 2× zeram 64.892, 35.917
+  e 3.136 chamadas interpretadas de VU1, com estado inteiro, PCM, ciclos, capturas
+  e cards iguais em cada par. A CLI do ZIP reabre o build pelo cache.
+  [Sala dos guardas](evidence/gow2-guard-vu-aot.json).
   O candidato GoW I conserva as 435 gravações e acrescenta 26. As duas rotas
   2× do convés zeram 50.894 e 75.072 chamadas interpretadas, com igualdade
   de estado, PCM, ciclos, imagens e card. [GoW I](evidence/gow1-archer-deck.json).
