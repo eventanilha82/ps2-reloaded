@@ -269,8 +269,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   lateral chegam à borda sobre a passarela superior. R1 completa a soltura.
   [Grade e passarela](evidence/gow2-pcsx2-colossus-mesh.json).
   As retomadas alcançam a corda, cruzam o vão e usam R1 para pousar no
-  andaime oposto. Os mecanismos seguintes e a saída seguem abertos.
+  andaime oposto.
   [Travessia da corda](evidence/gow2-pcsx2-colossus-rope.json).
+  A rota passa pelos guardas, cruza a bifurcação na viga e usa R1 para drenar
+  o segundo mecanismo. O caminho até a saída segue aberto.
+  [Segundo mecanismo](evidence/gow2-pcsx2-colossus-second-mechanism.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

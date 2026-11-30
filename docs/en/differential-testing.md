@@ -207,6 +207,13 @@ The control stays attached. The pairs stop at frames 33,864 and 34,836,
 respectively, with equal cycle counts within each pair.
 [Rope controls](../evidence/gow2-pcsx2-colossus-rope.json).
 
+In C179, the same route brings both replays to the second mechanism. The
+pair retains the axes and the earlier R1 press used at the chest. The
+positive uses R1 in 378 more rows and drains the structure. The beams
+stay energized in the control. Both stop at frame 38,692 and the same
+EE cycle.
+[Second mechanism controls](../evidence/gow2-pcsx2-colossus-second-mechanism.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

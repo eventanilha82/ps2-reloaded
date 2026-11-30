@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "id": "C179",
+  "date": "2026-11-30",
+  "scope": "Restored GoW II SCUS_974.81 on original PCSX2 2.8.2, software GS at 1x and no interactive window.",
+  "previous_rope_evidence": {
+    "file": "docs/evidence/gow2-pcsx2-colossus-rope.json",
+    "sha256": "4f633c2003c8853f459f5304a441844715633b6e0ae4e9ad6639b81e30c1c031"
+  },
+  "origin_after_rope": {
+    "receipt": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-drop/result.json",
+      "sha256": "b3c7a5ff415d0d16692d95f156f126fe26bb3079d1964e23e808c442cf99251d"
+    },
+    "checkpoint": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-drop/profile/reference-end.p2s",
+      "sha256": "b7e8bb5645e1432cba2a4b931ecd6e6fe1b362468acc798ea42f2ca34d5ed7a1"
+    }
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/run.py",
+      "sha256": "892f4959fd12b3c3a2a82d7d339e6e264100941611bb4ff65de8f1a2b1123e03"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/second-mechanism-evidence.py",
+      "sha256": "d25dc278d2a7bcc13e0cf3f13de2b036a2bbcda8486cd302c3beb76c6e15aba4"
+    }
+  ],
+  "runs": [
+    {
+      "case": "c179-recipe-full",
+      "start_frame": 34836,
+      "stop": [
+        36077,
+        177502820031,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c178-rope-drop/profile/reference-end.p2s",
+        "sha256": "b7e8bb5645e1432cba2a4b931ecd6e6fe1b362468acc798ea42f2ca34d5ed7a1"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-recipe-full/profile/reference-end.p2s",
+        "sha256": "255aa041eb54db9845dd4cbb8b6a94cea10e70d7f35679528733a8c372d95504"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-recipe-full/result.json",
+        "sha256": "4d6a510ec7c26a949beafcdf3049f1eefdb622a58c41eaaa18f025127adaf4dc"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-recipe-full/Pad.p2m2",
+        "sha256": "aad352cab0da1401f128a182e262e5642f3a627e08865543a5ca8b0f9d152826"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-recipe-full/inputs.json",
+        "sha256": "b4897020bc4e738cb699ad4b3ed4754188a7ff7ecb2fee195eb249a8ef7fac8c"
+      },
+      "capture_count": 52,
+      "observations": [
+        {
+          "frame_tag": 34968,
+          "description": "Kratos lands above the destination scaffold.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-recipe-full/frames/God of War II_frame34968.png",
+            "sha256": "18a53ef4f9b80c28a530e8ef79bf956f2824f400c40c966d19bb093f7e0a8c71"
+          }
+        },
+        {
+          "frame_tag": 35088,
+          "description": "The HUD counts four hits during combat with the guards.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-recipe-full/frames/God of War II_frame35088.png",
+            "sha256": "3c83c530d2d082241fc12f3d7f1475d32d3700dd63579f2b458ca4bff4f8e0f9"
+          }
+        },
+        {
+          "frame_tag": 36072,
+          "description": "Kratos reaches the start of the balance beam.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-recipe-full/frames/God of War II_frame36072.png",
+            "sha256": "6922bace2ed8eec622cd0b882f8e34c118943ea1a1d9c4b87cb14caf45360296"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c179-balance",
+      "start_frame": 36077,
+      "stop": [
+        36279,
+        178496684271,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-recipe-full/profile/reference-end.p2s",
+        "sha256": "255aa041eb54db9845dd4cbb8b6a94cea10e70d7f35679528733a8c372d95504"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance/profile/reference-end.p2s",
+        "sha256": "4c15264822cc317d2f7654e2899bf6d1f96f0bdf72295a77540445ad006a457a"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance/result.json",
+        "sha256": "ec51d1f2c69ac65e3bcb306ccbc3e7be056868f7c9b2e361756b6e894b3586ca"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance/Pad.p2m2",
+        "sha256": "063a0f82d7d10f28b5034c93ff89bb3312a2ba77839b270b141d5e39b8ce5540"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance/inputs.json",
+        "sha256": "a6a6df0cd5a64d4407326774f98c7844f057bc344aaebbb7eaf9e3f900834e0a"
+      },
+      "capture_count": 17,
+      "observations": [
+        {
+          "frame_tag": 36228,
+          "description": "Kratos progresses along the balance beam.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance/frames/God of War II_frame36228.png",
+            "sha256": "4ea1ccebf337a3ad88ac0a11fe4f7d19404762b8535eeb17f637217a4be618fc"
+          }
+        },
+        {
+          "frame_tag": 36264,
+          "description": "Kratos hangs from the beam below the junction.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance/frames/God of War II_frame36264.png",
+            "sha256": "e79981af1390a0389925d62ece8b5633a5f56eac4181e05a1a8636c5fdd0a953"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c179-balance-top",
+      "start_frame": 36279,
+      "stop": [
+        36603,
+        180090803151,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance/profile/reference-end.p2s",
+        "sha256": "4c15264822cc317d2f7654e2899bf6d1f96f0bdf72295a77540445ad006a457a"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance-top/profile/reference-end.p2s",
+        "sha256": "e56a8827c7653c8aff2190691a6d47e409b3dbddd14eec6268c01e2ec74c9861"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance-top/result.json",
+        "sha256": "997f15f3dc6190841800ff0fb294ecdac6af78a8ff3aa6713c2a9c059936051a"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance-top/Pad.p2m2",
+        "sha256": "f5483e165e83730912bfc691368df2cf2ab551311403ff588ec231115886e1b9"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance-top/inputs.json",
+        "sha256": "f71d4d5d2c61fddfecea18e5b8a4158598c4e1adf96a5a19ad03b519af2ecd9e"
+      },
+      "capture_count": 27,
+      "observations": [
+        {
+          "frame_tag": 36600,
+          "description": "Kratos is back on top of the beam beside the junction.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance-top/frames/God of War II_frame36600.png",
+            "sha256": "ecc53320c707cdd9ca43d14d4718f90c792e826de851a1e2ad45923729afea3a"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c179-beam-branch",
+      "start_frame": 36603,
+      "stop": [
+        36770,
+        180912463191,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-balance-top/profile/reference-end.p2s",
+        "sha256": "e56a8827c7653c8aff2190691a6d47e409b3dbddd14eec6268c01e2ec74c9861"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-beam-branch/profile/reference-end.p2s",
+        "sha256": "32594e97f38f13e2fd368ac6cf70357a153eaa8805e49afecf3f047f8990408d"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-beam-branch/result.json",
+        "sha256": "d615d2f7915361a0c2208c275e2413aa836cd7429800f8761e419d90a9472a1b"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-beam-branch/Pad.p2m2",
+        "sha256": "2bd8e4746517a55a4d0e7f5e2df509e364f3a961015c582528aca25387e0b24a"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-beam-branch/inputs.json",
+        "sha256": "2790cd38fd831a292c17478c93b8cd8487ba7673b1ea9e02787761261625403f"
+      },
+      "capture_count": 14,
+      "observations": [
+        {
+          "frame_tag": 36768,
+          "description": "Kratos moves along the branch toward the energized structure.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-beam-branch/frames/God of War II_frame36768.png",
+            "sha256": "69dc2e9fa2eba841d6f04c5c69a30d9ca7cd662101fbc7f56e3146b23ef0301c"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c179-node-approach",
+      "start_frame": 36770,
+      "stop": [
+        36954,
+        181817765271,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-beam-branch/profile/reference-end.p2s",
+        "sha256": "32594e97f38f13e2fd368ac6cf70357a153eaa8805e49afecf3f047f8990408d"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-approach/profile/reference-end.p2s",
+        "sha256": "1765bb52e413daf2ee5dec6b2999bbe42831bb96fd75ec48aa4c167ca05bfc44"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-approach/result.json",
+        "sha256": "c0f30c8d27d0b4eca9d42dd74a3cc61e34923d6e6414a23b8ab40f65620a5af1"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-approach/Pad.p2m2",
+        "sha256": "0a923fafe3e6f9356263095fb51f082da0ccdee810198b5501633aed64f78015"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-approach/inputs.json",
+        "sha256": "1aab298aee5547ace38a90cfdfb391044136487fac2ce7d11cfd8f60556e3925"
+      },
+      "capture_count": 15,
+      "observations": [
+        {
+          "frame_tag": 36948,
+          "description": "Kratos reaches the wider boards next to the second structure.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-approach/frames/God of War II_frame36948.png",
+            "sha256": "ba3b1fd2792a548ab0a74123d63ba7777e7ed5d13e9d3215b831ffd7c0de3906"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c179-node-full",
+      "start_frame": 36954,
+      "stop": [
+        38692,
+        190368933831,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-approach/profile/reference-end.p2s",
+        "sha256": "1765bb52e413daf2ee5dec6b2999bbe42831bb96fd75ec48aa4c167ca05bfc44"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-full/profile/reference-end.p2s",
+        "sha256": "355dd51ae25617fb4405b4bd1f8ec06214b93b7aef258f11657273ff8d7890d9"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-full/result.json",
+        "sha256": "03b1fc31b8b5e4ff6f6a6c21773b144875725845d484b265ab9590f8039b0e11"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-full/Pad.p2m2",
+        "sha256": "dc832e413c2d2b66d0d34eb496795bd9866aa32ad1142c7eea345fbdecb4f57f"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-full/inputs.json",
+        "sha256": "c7432f6ffbb5535f931eb2e6f60cd9555509141f13a0ecea280357613f0465e0"
+      },
+      "capture_count": 73,
+      "observations": [
+        {
+          "frame_tag": 37056,
+          "description": "Kratos has reached the chest prompt before the mechanism.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-full/frames/God of War II_frame37056.png",
+            "sha256": "b3bdda38283cf99280b222d28087097a154b1706b77a25676abf6782938f1798"
+          }
+        },
+        {
+          "frame_tag": 37968,
+          "description": "Kratos engages the energized mechanism with the Blade of Olympus.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-full/frames/God of War II_frame37968.png",
+            "sha256": "dc807362ac781ab2b134d5410a5da276356673e40cd493322f6dfb2d0628acf2"
+          }
+        },
+        {
+          "frame_tag": 38208,
+          "description": "The blue beams have gone dark after the drain.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-full/frames/God of War II_frame38208.png",
+            "sha256": "b9a80f902d91d2d3c0266b548b27501971d915f37f9f221acf35ddc572e90a60"
+          }
+        },
+        {
+          "frame_tag": 38688,
+          "description": "Kratos stands beside the deactivated structure.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-full/frames/God of War II_frame38688.png",
+            "sha256": "41df09b13c10a7e9e94a00fb4ac7442611e31c0003e0d140733026722b2b0f81"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c179-node-no-r1",
+      "start_frame": 36954,
+      "stop": [
+        38692,
+        190368933831,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-approach/profile/reference-end.p2s",
+        "sha256": "1765bb52e413daf2ee5dec6b2999bbe42831bb96fd75ec48aa4c167ca05bfc44"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-no-r1/profile/reference-end.p2s",
+        "sha256": "5726b11403064b179e9f5d353996c66e4287fe5c2b198763ef7204b23f9b30b3"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-no-r1/result.json",
+        "sha256": "d9553ba244698f13d361972de4fffbbae5f35e6625951d8c617dbda0e765b9a1"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-no-r1/Pad.p2m2",
+        "sha256": "b4598002842e37a5993efd5ad8f5535bb915bfabdc357c0b4dd163b4e322f319"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-no-r1/inputs.json",
+        "sha256": "1ce162cefa54574daab2e9fa83c10a7ff1cb9ff4f5348651df275924290a07d4"
+      },
+      "capture_count": 73,
+      "observations": [
+        {
+          "frame_tag": 37056,
+          "description": "The control reaches the same chest prompt.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-no-r1/frames/God of War II_frame37056.png",
+            "sha256": "b3bdda38283cf99280b222d28087097a154b1706b77a25676abf6782938f1798"
+          }
+        },
+        {
+          "frame_tag": 38688,
+          "description": "The structure is still energized and prompts for R1.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c179-node-no-r1/frames/God of War II_frame38688.png",
+            "sha256": "10e6157fd4f29681fc5312a0062997ff72ed778c2e0e9df4bb167c787ccde72e"
+          }
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "second_mechanism": {
+      "treatment": "c179-node-full",
+      "control": "c179-node-no-r1",
+      "changed_rows": 378,
+      "changed_bytes": 756,
+      "row_ranges_and_byte_values": [
+        {
+          "start": 827,
+          "end_exclusive": 849,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 247
+        },
+        {
+          "start": 827,
+          "end_exclusive": 849,
+          "byte_offset": 15,
+          "control": 0,
+          "treatment": 255
+        },
+        {
+          "start": 868,
+          "end_exclusive": 1224,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 247
+        },
+        {
+          "start": 868,
+          "end_exclusive": 1224,
+          "byte_offset": 15,
+          "control": 0,
+          "treatment": 255
+        }
+      ],
+      "common_PNGs": 73,
+      "different_PNGs": 38,
+      "first_different_tag": 37800
+    }
+  },
+  "limits": "The restores cover the guards, balance beam and second mechanism. Only the two late R1 intervals differ in the controlled pair; this does not test them individually. The remaining escape route, continuous play from the menu and native/reference equivalence retain separate criteria."
+}

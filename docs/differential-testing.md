@@ -208,6 +208,12 @@ Os pares param nos quadros 33.864 e 34.836, respectivamente, com a mesma
 contagem de ciclos dentro de cada par.
 [Controles da corda](evidence/gow2-pcsx2-colossus-rope.json).
 
+No C179, o mesmo trajeto leva os dois replays ao segundo mecanismo. O par
+conserva os eixos e o R1 anterior usado no baú. O positivo usa R1 em mais
+378 linhas e drena a estrutura. As vigas continuam ativas no controle.
+Ambos param no quadro 38.692 e no mesmo ciclo de EE.
+[Controles do segundo mecanismo](evidence/gow2-pcsx2-colossus-second-mechanism.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações
