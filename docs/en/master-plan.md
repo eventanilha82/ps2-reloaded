@@ -354,9 +354,15 @@ open while independent work may continue.
   matches all 65 shared captures, the whole state, and cycles in the yard.
   Through the Fire of Olympus write, all 215 shared captures and cycles
   match. The writes differ by six card bytes and 26 final-state bytes.
-  Both runtimes read the continuous save in fresh processes. The PCSX2
-  route and its own write at this altar remain open.
+  Both runtimes read the continuous save in fresh processes.
   [Continuous replay](../evidence/gow2-fire-of-olympus-continuous.json).
+  PCSX2 also reaches Fire of Olympus using checkpoint restores from slot 5,
+  including a restart in the yard through the death menu. After passing
+  Prometheus, it writes to empty slot 6. Both runtimes load that save and
+  the previous slot 5 from the menu in fresh processes. R1 reopens the
+  altar prompt after loading. With neutral input, the sentries defeat
+  Kratos. The uninterrupted PCSX2 route remains open.
+  [Reference save](../evidence/gow2-pcsx2-fire-of-olympus-save.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

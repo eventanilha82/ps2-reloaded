@@ -353,8 +353,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ciclos no pátio. Até gravar Fire of Olympus, coincidem 215 capturas
   em comum e os ciclos. As gravações diferem em seis bytes do cartão e
   26 bytes dos estados finais. Ambos leem o save contínuo em processos
-  novos. O percurso e a gravação própria do PCSX2 nesse altar seguem
-  abertos. [Replay contínuo](evidence/gow2-fire-of-olympus-continuous.json).
+  novos. [Replay contínuo](evidence/gow2-fire-of-olympus-continuous.json).
+  O PCSX2 também chega a Fire of Olympus por retomadas do slot 5, com
+  retorno ao pátio pelo menu de derrota. Após passar por Prometeu, grava no
+  slot vazio 6. Ambos carregam essa gravação e o slot 5 anterior pelo
+  menu em processos novos. R1 reabre o diálogo do altar após a carga.
+  Com entrada neutra, os guardas derrotam Kratos. A rota contínua do
+  PCSX2 segue aberta. [Save da referência](evidence/gow2-pcsx2-fire-of-olympus-save.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

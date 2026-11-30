@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "id": "C205",
+  "game": "God of War II SCUS_974.81",
+  "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+  "checkpoint": "Fire of Olympus",
+  "reference": {
+    "provenance": "PCSX2 2.8.2 x86_64, software GS at 1x, original EE recompiler",
+    "runner": {
+      "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+      "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+    },
+    "core": {
+      "file": ".work/m5-headless-reference/2026-11-17/build/pcsx2/libPCSX2.a",
+      "sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/reference.py",
+      "sha256": "08dbb7ce0b34aadedc6f148e97d73bdbc042ce1b24498a179931d6fcd0582c2d"
+    },
+    "native_pad_composition": {
+      "file": ".work/m5-campaign/2026-11-30/c205-replay-native-route.py",
+      "sha256": "635a115a7f7bc085b7283bc2e139946042c12008838852837f82abfadcf3ed21"
+    }
+  },
+  "reference_route_from_slot_5": {
+    "route": {
+      "file": ".work/m5-campaign/2026-11-30/C205-fire-reference-route.json",
+      "sha256": "942f7d2afe3651333e8232b2695e925690c91ef0ce6dd784065cce1bb8ed67c5"
+    },
+    "runs": 31,
+    "starts_with_fresh_menu_load": true,
+    "checkpoint_restores": 30,
+    "yard_restart": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c199-retry-fresh/frames/God of War II_frame12648.png",
+      "sha256": "2e78c7cf8fd659ee54d8b67d476f273168dc9c5c84d1f0ee8f3087e20084ab48"
+    },
+    "scaffold_down": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-yard-break/frames/God of War II_frame13824.png",
+      "sha256": "dc52f6c06bda121f72526549c917e135ea4c9c40ffb2707ecb03093237d79454"
+    },
+    "cliff_top": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-cliff-top/frames/God of War II_frame16225.png",
+      "sha256": "6d1e37d1fe9530b578b9129870d4a0c8b0c786a6ade94db8f5e7569f04cee1c9"
+    },
+    "first_chain": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-first-chain/frames/God of War II_frame17442.png",
+      "sha256": "b274b6e39c6af496f984b245b132f164c66e4afc7f38a0ec71f2e870cc9cd528"
+    },
+    "prometheus_cinematic": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-prometheus-scenes/frames/God of War II_frame23400.png",
+      "sha256": "e965181782db2b839830cb9a1730175762ab83b38add1f4c003a61e61ced9676"
+    },
+    "second_chain": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-prometheus-second-chain/frames/God of War II_frame28110.png",
+      "sha256": "f94c16eb6ddff51938e23171dc3a1040c2fbab525e2d23e0ce0e02f010240de3"
+    },
+    "altar_wall": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-wall-grab/frames/God of War II_frame32670.png",
+      "sha256": "2509fc2d67dab3f945e6345ad106245da3307c990df495b72d954eaa2536e886"
+    },
+    "save_prompt": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-down-right/frames/God of War II_frame35544.png",
+      "sha256": "e13f0a0c5b59d59cdf653dea164bda2b7fdbaf341b39da3e2dc4e671aa58a36b"
+    }
+  },
+  "controls": {
+    "first_altar_attempt": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-wall-base/result.json",
+        "sha256": "b804121c5f39571f7a5c8a91a2a5bfd7d6b1eb766720be2a2d2c1395e1145d74"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-wall-base/command.json",
+        "sha256": "e9165415f506327412340f8d6943401d574b3f29c22b0d878beb084797d7f665"
+      },
+      "stop": [
+        35647,
+        175387169085,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "game_over": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-wall-base/frames/God of War II_frame35616.png",
+        "sha256": "0a5e20bb531a57a85e32c86a59272183d7668a5a251ae520e3512306ddf11974"
+      }
+    },
+    "select_without_write": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-slot6-select/result.json",
+        "sha256": "7f70344360d2d8da50624ef9db1595091570297d5c35acd519b8091c6e28df35"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-slot6-select/command.json",
+        "sha256": "8fd16e4db8b318040a30b166bb485aa5d98b7baf9b5183760d7894a4f6d26a03"
+      },
+      "stop": [
+        36021,
+        177227293965,
+        "frame limit reached"
+      ],
+      "card_changed": false
+    }
+  },
+  "write": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-slot6-write/result.json",
+      "sha256": "48878cb8d7493a2b067da0e6d01c0308590cf54a8f1295ed76f44eb76ad65cf3"
+    },
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-slot6-write/command.json",
+      "sha256": "9669f6336330b210ac760f3ebac776496beef855f0f6f51207889746a4c88239"
+    },
+    "stop": [
+      36581,
+      179982561165,
+      "frame limit reached"
+    ],
+    "card_changed": true,
+    "slot": 6,
+    "empty_slot_before_write": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-slot6-select/frames/God of War II_frame36000.png",
+      "sha256": "dd4d464bb5b9a718a2c175306b3dbc07b7b8b3884c00d405a8c496426bae972e"
+    },
+    "save_complete": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-slot6-write/frames/God of War II_frame36550.png",
+      "sha256": "bfe792045ff2c6d46edf95f07e90f0bc17e18054c08187874ba2f7954f99fd34"
+    },
+    "source_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+      "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+    },
+    "written_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c205-altar-slot6-write/profile/PCSX2/memcards/private.ps2",
+      "sha256": "1967e480fd08efde1084e086bb57d163874ed82a4e9b12fd617937cd909e0f86"
+    },
+    "size_bytes": 8650752,
+    "different_bytes": 11023,
+    "changed_raw_pages_528_bytes": 46
+  },
+  "fresh_loads_of_reference_write": {
+    "pcsx2": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-ref-slot6-selected/result.json",
+        "sha256": "ccf39f80169290ed0d9691a6bc917256249763cc0b64f0a54b868981e57af3e2"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-ref-slot6-selected/command.json",
+        "sha256": "1823d0f389deb52264305ee6561a982c56f30350291e90a6e7a0cc30265215e2"
+      },
+      "stop": [
+        3400,
+        16728058791,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "selection": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-ref-slot6-selected/frames/God of War II_frame02100.png",
+        "sha256": "3d83bd9d803a307c1193137759cabcc389dc82b04b93d880a869f1938662e502"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-ref-slot6-selected/frames/God of War II_frame03200.png",
+        "sha256": "e75e965c4cc6a54a4b8c98b5125edd4dfbdc7b484a5890cef5fe13869feb5dc2"
+      },
+      "later_game_over": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-ref-slot6-selected/frames/God of War II_frame03300.png",
+        "sha256": "b0020ad15dca4639db4728346b3bc95d35365fe7afe0ece2e56d6585442dfce1"
+      }
+    },
+    "reloaded": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-selected/result.json",
+        "sha256": "b692ae1c3fae664d4100ab22a3abb2bed04424634ba1a7493d4977d9f032162b"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-selected/command.json",
+        "sha256": "2d922c8fdc4f441ced0ae9fba8761afd9465d510e7172f1788077b1674584177"
+      },
+      "stop": [
+        2601,
+        12797217361,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "selection": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-selected/frames/frame_01125.ppm",
+        "sha256": "04987095168bf4c7d6136b2de17f0832502cc56b5af98d3a289274ea63970904"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-selected/frames/frame_01875.ppm",
+        "sha256": "3d26f5864f54d32f8d86aaa2b3b4df66612e58a3b1fd6461dacf36d0dd41baf6"
+      },
+      "later_game_over": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-selected/frames/frame_01950.ppm",
+        "sha256": "a8ea290933467bad6510f6d0d416dbef24d0aeca779c919cc6115e384622cbc1"
+      }
+    }
+  },
+  "earlier_slot_5_on_written_card": {
+    "pcsx2": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-self-slot6-cold-read/result.json",
+        "sha256": "02a408298151b2194d9fa35902edda7f2b8c89cf19b27c961061767ac42542de"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-self-slot6-cold-read/command.json",
+        "sha256": "0ea03cdb2bc28831ba56963c76f77884eee7ca8a5abcb82f5ba18036161e12bf"
+      },
+      "stop": [
+        3400,
+        16728058791,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "selection": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-self-slot6-cold-read/frames/God of War II_frame02000.png",
+        "sha256": "741d53ba69043c54fdef934dfb9a0286104516b06c33e569540db9ac8a88c020"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-self-slot6-cold-read/frames/God of War II_frame03300.png",
+        "sha256": "55670c41e5ecbb2269b396ecc17c28e5ec2b1cb862246bfcd784648fd8251caa"
+      }
+    },
+    "reloaded": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-cold-read/result.json",
+        "sha256": "c9ca7b20a2292af7d81c8a1ab27812d603ae7ad861f087ea61daff66cb1dcacd"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-cold-read/command.json",
+        "sha256": "8443c3a44a3d357b98edfd4932334ede8672288baa0fc523dc6d2fbc993df648"
+      },
+      "stop": [
+        2601,
+        12797217365,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "selection": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-cold-read/frames/frame_01050.ppm",
+        "sha256": "96f52b7d88c82a8b4cf316ea992c1dbde01b90c9a30d3f74ae502efbe33546b2"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-cold-read/frames/frame_02550.ppm",
+        "sha256": "807d7f4e712a1435167390ed52cc3f24345e1a64c842326c1bfd2aeb2594cdd6"
+      }
+    }
+  },
+  "altar_interaction_after_loading_slot_6": {
+    "pcsx2": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-ref-slot6-interact/result.json",
+        "sha256": "9f0f323f4b7afb6dd7f50670ad66f4a1050d862b3b79a31dcbd1194089991ad0"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-ref-slot6-interact/command.json",
+        "sha256": "85d57c7481cd30175d72fbd110f5f17bfc140128cc5a80137420fac66d04a3e6"
+      },
+      "stop": [
+        3400,
+        16728058791,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "selection": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-ref-slot6-interact/frames/God of War II_frame02120.png",
+        "sha256": "5183a605119d3bc5ab3469c256f045d4de30ffda32c53106971549afc5ab1076"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c205-ref-slot6-interact/frames/God of War II_frame03280.png",
+        "sha256": "a8e993bbf36bbcfdb73019ad16046093941cf4fd46a53305730f73f5e09a52f5"
+      }
+    },
+    "reloaded": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-interact/result.json",
+        "sha256": "2a9a0c0837bb490a33c8b44e676cda5d7cdad5a86e840fb584d158335ada4b14"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-interact/command.json",
+        "sha256": "8e649c940c93ee1d5cdbaa62a072e9b4026c3745021b494de7f040cfaae6b313"
+      },
+      "stop": [
+        2381,
+        11714790962,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "selection": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-interact/frames/frame_01120.ppm",
+        "sha256": "72bac8740ac757a14d714353d9c30a6e7a9716fa93ccbb274585fe5d41ecb222"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c205-ref-slot6-interact/frames/frame_01960.ppm",
+        "sha256": "ee3f2f6e3ad1244fc2e500026129f88b0170d55ff11bb970c318f521f6ebe18c"
+      }
+    }
+  },
+  "paired_reloaded_write": {
+    "file": "docs/evidence/gow2-fire-of-olympus-continuous.json",
+    "sha256": "cf068b05a5508865069fc2a833bdbbaa67bae92343162cf88d5307b7f6d3205e"
+  },
+  "limits": [
+    "The reference progression uses its own restored checkpoints and includes a restart from the original game's death menu in the yard.",
+    "Fresh menu loads use only the written memory card. Reloaded and PCSX2 each have their own Fire of Olympus write and each reads both writes.",
+    "The reference slot 6 loads with very low health at the altar. With neutral gameplay input, the sentries defeat Kratos after he spawns in both runtimes.",
+    "Separate boots open the altar prompt again using R1. Those reads and interactions preserve the written card.",
+    "The uninterrupted PCSX2 route, full campaigns, and cross-engine state, graphics, timing and audio equivalence remain open."
+  ]
+}
