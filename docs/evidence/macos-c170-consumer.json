@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "id": "C170-macos-consumer",
+  "date": "2026-11-30",
+  "scope": "Fresh extraction and bootstrap on the prepared Apple M4. Consumer-local compilation and headless execution.",
+  "package": {
+    "archive": "dist/ps2-reloaded-macos-arm64-1796025285848267000.zip",
+    "sha256": "e6f95b1664df554cb9b2ea73d2229ecb2544f6258f87b5146dfeeaf9213ce303",
+    "bytes": 48285506,
+    "source_commit": "aeb643680712f421ec44b2642a4a6e7033812ac1",
+    "source_worktree_dirty": false,
+    "target": "aarch64-apple-darwin",
+    "native_gs_inputs": true,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 4783
+  },
+  "extracted_CLI_SHA256": "997db783c09f30f2fea4962d3f9480d4653a3f8f2004bd427663ae90a5f70aff",
+  "integrity_before_bootstrap": {
+    "file": ".work/m6-metal-device-init/2026-11-30/C170/package-check/verify-before.stdout",
+    "sha256": "29cd0936b23b30d13f6c01787be7833d3a6cfbb858c11c06406fa6da17c3a376"
+  },
+  "integrity_after_consumer": {
+    "file": ".work/m6-metal-device-init/2026-11-30/C170/consumer-installed-verify.stdout",
+    "sha256": "113f06cc9f78c8f51144ec93fb42c2aa76506afb56525fa06d1010004f3cac36"
+  },
+  "bootstrap": {
+    "checkout_access_denied": true,
+    "CLI_preserved": true,
+    "log": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/consumer-bootstrap.log",
+      "sha256": "65d84b68d49bbce022474498ae02568ab18503b0ba0a5423bc2390b86f8aac1f"
+    },
+    "wrapper_ISO_inspection_after_bootstrap": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/package-inspect-after.json",
+      "sha256": "29e2fd8d916c66fd524d082c6d58c00c3aaae2a4a9553fe3325195076f300e84"
+    }
+  },
+  "consumer": {
+    "checkout_and_network_access_denied": true,
+    "same_own_ISO_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "package_bootstrap_compilers_preserved": 2,
+    "public_cached_runs": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "76e21f134adce2df6a200e6a418c3d8bf332f3e8d431d2caf15295e2c49ed77d",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "b73be7be188081e70a5c25654829e15fce5a13ebd6f0e4f6ea9d491bff679810",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "whole_ordinary_and_terminal_state_resumes_equal": true,
+    "resume_scale": 1,
+    "literal_FIFO_pixels": [
+      2153067281,
+      2153067281,
+      2153067281,
+      2153067281
+    ],
+    "VU_effect": 37,
+    "missing_Metal_error_at_frame_0_exit": 2,
+    "CLI_checks": {
+      "process_observation_on_host": true,
+      "scenarios": [
+        {
+          "name": "default-scale",
+          "frames": 1,
+          "cycles": 5898242,
+          "scale": 1,
+          "ambient_scale": "8",
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 0
+        },
+        {
+          "name": "explicit-1x",
+          "frames": 5,
+          "cycles": 25614905,
+          "scale": 1,
+          "ambient_scale": "3",
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 0
+        },
+        {
+          "name": "explicit-3x",
+          "frames": 8,
+          "cycles": 40402403,
+          "scale": 3,
+          "ambient_scale": "2",
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 0
+        },
+        {
+          "name": "explicit-8x",
+          "frames": 8,
+          "cycles": 40402403,
+          "scale": 8,
+          "ambient_scale": "1",
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "FIFO": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "VU": 37,
+          "VU_interpreted_calls": 0
+        }
+      ],
+      "timeout_seconds": 3,
+      "process_and_group_reaped": true,
+      "process": {
+        "file": ".work/m6-metal-device-init/2026-11-30/C170/consumer-cli-options-process.json",
+        "sha256": "6bfe3bd34ce2696aa6bac8425db9772e2c014796726d1fd6c7d9c52c83ef12e6"
+      }
+    },
+    "receipts": {
+      "ISO_build_run": {
+        "file": ".work/m6-metal-device-init/2026-11-30/C170/package-ISO_build_run-result.json",
+        "sha256": "ab4cf70fe443e8e36a60f3df4d7b2c1add9a84f26997aba0e5390deb7239e1cc"
+      },
+      "CLI_options": {
+        "file": ".work/m6-metal-device-init/2026-11-30/C170/package-CLI_options-result.json",
+        "sha256": "ae01163a8d1d6d4388759b13b761910470482231d6fd1716431006fa95d3e6a1"
+      },
+      "metal_unavailable": {
+        "file": ".work/m6-metal-device-init/2026-11-30/C170/package-metal_unavailable-metal-unavailable.stderr",
+        "sha256": "9717017810ccbe1dd88454cc90abcd884d496364615c1f4e63646c41c90bd330"
+      },
+      "metal_unavailable_process": {
+        "file": ".work/m6-metal-device-init/2026-11-30/C170/package-metal_unavailable_process-metal-unavailable-process.json",
+        "sha256": "44a7c01e55a3211da32206de5312e7551bd81cd3bd11ece6e552fb4c63e5ff86"
+      }
+    }
+  },
+  "limits": "Same prepared Mac; ad hoc signature. Consumer boots use own input and dummy audio. Games, physical AV and FPS, another Mac, trusted signing and notarization retain separate acceptance."
+}

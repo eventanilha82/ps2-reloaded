@@ -494,9 +494,13 @@ esticar a saída não atende ao critério.
   O ZIP `82fa7a2` repete o bootstrap e a prova Metal em extração nova,
   executa os oito controles de encerramento do Web Recomp e confirma o
   timeout da CLI. A mesma CLI reabre os caches dos dois GoWs em 2× sem janela.
+  O ZIP `aeb6436` passa bootstrap em extração nova, build da ISO própria,
+  boots em 1×/2×, retomadas em 1× e a recusa limpa quando o Metal está indisponível.
+  O observador de timeout usa o host com a mesma CLI e o mesmo runner extraídos.
   [Bootstrap anterior](evidence/macos-stock-bootstrap-consumer.json) ·
   [Reparo no C165](evidence/macos-c165-consumer.json) ·
-  [Candidato atual](evidence/macos-c166-consumer.json).
+  [C166](evidence/macos-c166-consumer.json) ·
+  [Candidato atual](evidence/macos-c170-consumer.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

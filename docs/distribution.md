@@ -124,16 +124,16 @@ permissões de cada arquivo, revisão de origem, alterações locais e licenças
 A verificação é de integridade em relação ao inventário; a autenticidade
 exige obter o SHA do ZIP por um canal confiável.
 
-O ZIP GS/Metal de `1c055c0` passou em extração nova fora do checkout. A ISO
-própria completou descoberta, EE/VU AOT, execução 1×/2× e retomadas integrais
-no mesmo Mac preparado. A prova preservou a CLI ARM64 e os dois compiladores
-originais gerados pelo bootstrap. O próprio teste de CLI do ZIP verificou
-quadros, escalas, descoberta e timeout. As 4.756 entradas passaram no
-inventário após a execução isolada. O ZIP anterior `9400a7a` também verificou
-a recusa de caches adaptados parciais e completos. A assinatura é ad hoc.
-Instalação em outro Mac, áudio/janela físicos e distribuição hospedada seguem
-em validação.
-[Resultado e procedimento](evidence/macos-stock-bootstrap-consumer.json).
+O ZIP GS/Metal de `aeb6436` passou em extração nova no Mac ARM64. A ISO
+própria completou descoberta, EE/VU AOT, boots em 1×/2×, retomadas integrais
+em 1× e a recusa com diagnóstico se o Metal está indisponível. O build e
+os boots correram com rede e leitura do checkout bloqueadas. O teste de
+timeout observou os processos no host usando a mesma CLI e o mesmo runner
+da extração. Os 4.783 arquivos foram verificados antes e depois do uso.
+O pacote tem assinatura ad hoc. Instalação em outro Mac, janela e áudio
+físicos e distribuição hospedada mantêm aceite separado.
+[Evidência atual](evidence/macos-c170-consumer.json) ·
+[Controles de cache adaptado](evidence/macos-stock-bootstrap-consumer.json).
 
 Depois de extrair em uma pasta gravável:
 
