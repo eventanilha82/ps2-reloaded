@@ -1,0 +1,498 @@
+{
+  "schema": 1,
+  "id": "C182",
+  "date": "2026-11-30",
+  "scope": "Restored GoW II SCUS_974.81 on original PCSX2 2.8.2, software GS at 1x and no interactive window.",
+  "previous_mechanism_evidence": {
+    "file": "docs/evidence/gow2-pcsx2-colossus-third-mechanism.json",
+    "sha256": "08fcf8b9b7fd660a9d447b9e653a9ef5e65a1f685d6c665015e66ec27d864578"
+  },
+  "third_mechanism_shared_prefix": {
+    "same_seed": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c181-real-third-jump/profile/reference-end.p2s",
+      "sha256": "4cbf6656bf974032e38b38d6dea1b5fab08153ed701e30c5beaec78e803f38cf"
+    },
+    "previous_receipt": {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c181-real-third-node/result.json",
+      "sha256": "5315b215b5d9566fcc5b2dedcd7a633b2a30e5419469cf95d24623b0c6084c69"
+    },
+    "equal_movie_rows": 1342,
+    "equal_common_PNGs": 19
+  },
+  "drivers": [
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/run.py",
+      "sha256": "892f4959fd12b3c3a2a82d7d339e6e264100941611bb4ff65de8f1a2b1123e03"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/native-trace-forward.py",
+      "sha256": "c030fa41eb6a431f40a45ff998050603d4012723c23858fe90b20aab5def9a6f"
+    },
+    {
+      "file": ".work/m5-gow2-third-charge/2026-11-30/C177/escape-evidence.py",
+      "sha256": "cec05354a9814403bd5549db5b57ffc0c7438f57e9304d06ded3635e9fc6d319"
+    }
+  ],
+  "runs": [
+    {
+      "case": "c182-rope-top",
+      "start_frame": 45125,
+      "stop": [
+        48226,
+        237277357911,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c181-real-third-jump/profile/reference-end.p2s",
+        "sha256": "4cbf6656bf974032e38b38d6dea1b5fab08153ed701e30c5beaec78e803f38cf"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rope-top/profile/reference-end.p2s",
+        "sha256": "97b9679734d2ffa9a34cb75c5c86d03cffee2523b6fe51475aa0589452553748"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rope-top/result.json",
+        "sha256": "99d6768e66f0b81ffc93ea03a7a71bf4fef894457bdf5d266ef34ee9f0a5ba05"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rope-top/Pad.p2m2",
+        "sha256": "0f6cf58fa19a65b994260abcce41dcc695c89d68aa2b2570a34b550a6dfd178d"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rope-top/inputs.json",
+        "sha256": "192984c91f664c2bb4378f1c13f219377d68c49885349e842855b8a534e9edbf"
+      },
+      "capture_count": 86,
+      "observations": [
+        {
+          "frame_tag": 46944,
+          "description": "Kratos climbs the vertical rope.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rope-top/frames/God of War II_frame46944.png",
+            "sha256": "dc39ed5aa60a0d7e84c8e5cb5ce142f75f89b853550c253efa6b550c3ac80f26"
+          }
+        },
+        {
+          "frame_tag": 48204,
+          "description": "Kratos reaches the rope section below the upper scaffold.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rope-top/frames/God of War II_frame48204.png",
+            "sha256": "6fc771ca321eded07036dfe1a290a4384bf8a780ff083eec44c7f3be94df1a15"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c182-upper-gap",
+      "start_frame": 48226,
+      "stop": [
+        48991,
+        241041249711,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rope-top/profile/reference-end.p2s",
+        "sha256": "97b9679734d2ffa9a34cb75c5c86d03cffee2523b6fe51475aa0589452553748"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-upper-gap/profile/reference-end.p2s",
+        "sha256": "13f62f297d9201d82d6262b0080a9cc5c800a7b7d175261eaf384fe31bd36043"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-upper-gap/result.json",
+        "sha256": "feb464ef290d9d18db5905fdc8b9dc8d6e54349d7eb6b229b14d48293ed23bd8"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-upper-gap/Pad.p2m2",
+        "sha256": "736e0f854ae88de26e3385481eee106a8ecea64a38dd7d57f9fd297c2d1fa2dc"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-upper-gap/inputs.json",
+        "sha256": "f182c5cf8fb456abf5febc5984d5b76ca4d9bca7e33bee075af8ac8c642593d8"
+      },
+      "capture_count": 32,
+      "observations": [
+        {
+          "frame_tag": 48984,
+          "description": "Kratos is standing on the scaffold after the first upper gap.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-upper-gap/frames/God of War II_frame48984.png",
+            "sha256": "9c4f83aa4091fb037aaf7aef118f36b22526da03f17e8463c5103a15522bf790"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c182-pendulum-base",
+      "start_frame": 48991,
+      "stop": [
+        50629,
+        249100406271,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-upper-gap/profile/reference-end.p2s",
+        "sha256": "13f62f297d9201d82d6262b0080a9cc5c800a7b7d175261eaf384fe31bd36043"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-base/profile/reference-end.p2s",
+        "sha256": "1af8f1121f7fac2d97264a78076bd5247e897512ac9a1205fc6fbd5e81192fc2"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-base/result.json",
+        "sha256": "3678884bf6e1ca1abbf72beeb03371b4667ba95959dc955b7b2ddf27e4c76145"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-base/Pad.p2m2",
+        "sha256": "d052dd361581256e111eab054bf538b7342e1c90c55543c447d553bc55d71040"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-base/inputs.json",
+        "sha256": "b144d53c9e6b12977f7eed1ade8661d1f7288d4540f5030057bd0d1222441e5b"
+      },
+      "capture_count": 46,
+      "observations": [
+        {
+          "frame_tag": 50616,
+          "description": "Kratos reaches the base of the pendulum next to the ladder.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-base/frames/God of War II_frame50616.png",
+            "sha256": "57bffe0e95154cfd4664069df6604b0e17886ea0d0054e46542c914b75c63ce3"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c182-pendulum-cross",
+      "start_frame": 50629,
+      "stop": [
+        53228,
+        261887798151,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-base/profile/reference-end.p2s",
+        "sha256": "1af8f1121f7fac2d97264a78076bd5247e897512ac9a1205fc6fbd5e81192fc2"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-cross/profile/reference-end.p2s",
+        "sha256": "a1586ac49b587ee31de8bcaf75a9270e321d32bc9d45eb15ea1e9db572d4d641"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-cross/result.json",
+        "sha256": "8876c3a76e1c2b10dbf801d6608dadb85b658b7805f510766c6b33b65dc90d0e"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-cross/Pad.p2m2",
+        "sha256": "d9cede42dafb2325062f65a192c4445f78cf35b0b114df0e555f3805075b73a7"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-cross/inputs.json",
+        "sha256": "d94fa4fe695a58dd8bec6692e06f051be1c54d75dca058e30fe97945f072f284"
+      },
+      "capture_count": 72,
+      "observations": [
+        {
+          "frame_tag": 52848,
+          "description": "Kratos uses the rope crossing beside the energized eyes.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-cross/frames/God of War II_frame52848.png",
+            "sha256": "c57332d69c672ea82519f80feb1942ebf24d4af968952c54c4455249db37d699"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c182-core",
+      "start_frame": 53228,
+      "stop": [
+        55640,
+        273755127591,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-cross/profile/reference-end.p2s",
+        "sha256": "a1586ac49b587ee31de8bcaf75a9270e321d32bc9d45eb15ea1e9db572d4d641"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core/profile/reference-end.p2s",
+        "sha256": "b70f51d3dde3f65d2c5f31d17d1c6444c89d17bb04600817fe8002c48865689a"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core/result.json",
+        "sha256": "7c0872db83dd71df17201823468ce8c3e3bd799ecb7a2ececb48c334fac889bb"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core/Pad.p2m2",
+        "sha256": "c844e4127e3a4b9932bf1298e93acd8c7d05dcf6302d85385f6a2b6f326ebf7e"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core/inputs.json",
+        "sha256": "f0d23a5719ded2dfe25b32afa0230e35221fc5a50e6613ab34f32f8b8ccbe5e7"
+      },
+      "capture_count": 67,
+      "observations": [
+        {
+          "frame_tag": 53244,
+          "description": "Kratos stands on the opposite deck beyond the eyes.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core/frames/God of War II_frame53244.png",
+            "sha256": "ef894cd350ea5c796e6b6a930ead7e70f96745bb8a0cca645702a911cd291ef0"
+          }
+        },
+        {
+          "frame_tag": 54828,
+          "description": "The energized core prompts for R1.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core/frames/God of War II_frame54828.png",
+            "sha256": "bd1d04403bea9f2807899adc35ad5d65f3bf0b49e0aadc8e29a4c883a9b50e10"
+          }
+        },
+        {
+          "frame_tag": 55620,
+          "description": "The core has gone dark and Kratos stands near the path to the mouth.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core/frames/God of War II_frame55620.png",
+            "sha256": "234e0abcdaefc1e8cf49baf0431bb531f180f62e07c0888d3fe3a900fdbb7a9e"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c182-rhodes-escape",
+      "start_frame": 55640,
+      "stop": [
+        61909,
+        304599360525,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core/profile/reference-end.p2s",
+        "sha256": "b70f51d3dde3f65d2c5f31d17d1c6444c89d17bb04600817fe8002c48865689a"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/profile/reference-end.p2s",
+        "sha256": "6c939cdde22665d05dfd909f7c0efdcd98ed5f9d1e5a4d5eeac4f5f61dad5761"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/result.json",
+        "sha256": "6bea0c3ab2a846c4c0dc0fa22ccb43a42d26db5777e9803af3b2232db076cbef"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/Pad.p2m2",
+        "sha256": "53c0872950cecf3b25781d0b451f094e5216094618dccf14253ac8c0470592ec"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/inputs.json",
+        "sha256": "77b6410b27362f5fd04f3476f1bd656498e92314b73e473d1992086dfa90cbf2"
+      },
+      "capture_count": 130,
+      "observations": [
+        {
+          "frame_tag": 56256,
+          "description": "Kratos reaches the mouth opening after the collapse begins.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/frames/God of War II_frame56256.png",
+            "sha256": "b4e0ded4244f84102808cbfb7409a3fe5fd0ec52d36c0d5a9c377aff7207f445"
+          }
+        },
+        {
+          "frame_tag": 61296,
+          "description": "The scene is outside the Colossus in Rhodes.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/frames/God of War II_frame61296.png",
+            "sha256": "72600473b45bfe814fe71d379d2875df2e6aa8be0fac2cb04541ce79b8f325ee"
+          }
+        },
+        {
+          "frame_tag": 61872,
+          "description": "Kratos is back in the Rhodes arena with the gameplay HUD.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/frames/God of War II_frame61872.png",
+            "sha256": "86a855961ea08d7ad4bf489cd4ad9060469de01021b34ef27269544e0e7d064e"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c182-rhodes-walk",
+      "start_frame": 61909,
+      "stop": [
+        62125,
+        305662106445,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/profile/reference-end.p2s",
+        "sha256": "6c939cdde22665d05dfd909f7c0efdcd98ed5f9d1e5a4d5eeac4f5f61dad5761"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-walk/profile/reference-end.p2s",
+        "sha256": "5068fa7d6b21750a50a9c8b7fbd8874b4d2a0f66988bad52bec357d778790341"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-walk/result.json",
+        "sha256": "af9fd9e138a3ca1a07300ccacde903f41f7c3e16f3d93496704f37253828cdd2"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-walk/Pad.p2m2",
+        "sha256": "240844f84fd93b86cd5ff97b53efb535ec22e9e49c99aea758b2442f5b398373"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-walk/inputs.json",
+        "sha256": "086bb457150a9131616f534346267fd7b2865348c6bb23c01ca79bdcd158e15b"
+      },
+      "capture_count": 18,
+      "observations": [
+        {
+          "frame_tag": 62124,
+          "description": "Kratos progresses toward the Blade of Olympus after a fresh resume.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-walk/frames/God of War II_frame62124.png",
+            "sha256": "8799acb72b6a8b25ebf084b2c948a1d11c435268ae2e7cda280be31959e1dfcc"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c182-core-no-r1",
+      "start_frame": 53228,
+      "stop": [
+        55640,
+        273755127591,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-pendulum-cross/profile/reference-end.p2s",
+        "sha256": "a1586ac49b587ee31de8bcaf75a9270e321d32bc9d45eb15ea1e9db572d4d641"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core-no-r1/profile/reference-end.p2s",
+        "sha256": "5cc3c621a23faeec792d3108f522dd14c5e02bb401cf720393251f78dffebd90"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core-no-r1/result.json",
+        "sha256": "1d89fe37486da2f33e46e6866d08642a4c18f7fac9b16b266be7ccf2ecb220ef"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core-no-r1/Pad.p2m2",
+        "sha256": "3b84daceea6ee5473db9aa3c37ec701908ff376f9932a93ac18749fc7a21c633"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core-no-r1/inputs.json",
+        "sha256": "ee8b59f680c24f8d59c0a3906ad242096098968dbca5d35e398208c69b97742b"
+      },
+      "capture_count": 67,
+      "observations": [
+        {
+          "frame_tag": 55620,
+          "description": "The core remains energized in the control.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-core-no-r1/frames/God of War II_frame55620.png",
+            "sha256": "b328dbc0fd6dcff5d49f3ea414db529e78e658ca8c069ccbd80a54ffb6e0a3bd"
+          }
+        }
+      ]
+    },
+    {
+      "case": "c182-rhodes-idle",
+      "start_frame": 61909,
+      "stop": [
+        62125,
+        305662106445,
+        "frame limit reached"
+      ],
+      "seed": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-escape/profile/reference-end.p2s",
+        "sha256": "6c939cdde22665d05dfd909f7c0efdcd98ed5f9d1e5a4d5eeac4f5f61dad5761"
+      },
+      "snapshot": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-idle/profile/reference-end.p2s",
+        "sha256": "99c718028e776ae87baa8379e4f2c6d892a3ea594d0e1734bea8a9f8421ebeda"
+      },
+      "receipt": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-idle/result.json",
+        "sha256": "5675b74f3e2f52606f102e2358a8e2438ffa755205c64bc332357442b0305940"
+      },
+      "movie": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-idle/Pad.p2m2",
+        "sha256": "5a28579a8888423e19f9b8a83725502afdc79ef3ca1986bbcedb9870e62a09d6"
+      },
+      "inputs": {
+        "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-idle/inputs.json",
+        "sha256": "c4c35c2443a5b06ea2c95ac06b1fe0be42430549d1ae0b6e006c920b9e44cf49"
+      },
+      "capture_count": 18,
+      "observations": [
+        {
+          "frame_tag": 62124,
+          "description": "Kratos stays on the starting side of the arena in the neutral control.",
+          "PNG": {
+            "file": ".work/m5-gow2-third-charge/2026-11-30/C177/c182-rhodes-idle/frames/God of War II_frame62124.png",
+            "sha256": "f3827b54b10526d272e6e2bd3a7d9e0709c2966e4a20cd33bcddf5ce168565fc"
+          }
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "core": {
+      "treatment": "c182-core",
+      "control": "c182-core-no-r1",
+      "changed_rows": 275,
+      "changed_bytes": 550,
+      "row_ranges_and_byte_values": [
+        {
+          "start": 1492,
+          "end_exclusive": 1527,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 247
+        },
+        {
+          "start": 1492,
+          "end_exclusive": 1527,
+          "byte_offset": 15,
+          "control": 0,
+          "treatment": 255
+        },
+        {
+          "start": 1757,
+          "end_exclusive": 1997,
+          "byte_offset": 1,
+          "control": 255,
+          "treatment": 247
+        },
+        {
+          "start": 1757,
+          "end_exclusive": 1997,
+          "byte_offset": 15,
+          "control": 0,
+          "treatment": 255
+        }
+      ],
+      "common_PNGs": 67,
+      "different_PNGs": 25,
+      "first_different_tag": 54756
+    },
+    "Rhodes_movement_after_resume": {
+      "treatment": "c182-rhodes-walk",
+      "control": "c182-rhodes-idle",
+      "changed_rows": 145,
+      "changed_bytes": 145,
+      "row_ranges_and_byte_values": [
+        {
+          "start": 4,
+          "end_exclusive": 149,
+          "byte_offset": 5,
+          "control": 127,
+          "treatment": 0
+        }
+      ],
+      "common_PNGs": 18,
+      "different_PNGs": 18,
+      "first_different_tag": 61920
+    }
+  },
+  "limits": "The restored route covers the vertical rope, pendulum, core and escape to Rhodes. The third mechanism shares an exact input/capture prefix from the same restore. Continuous play from cold boot, continuation to Hades in the reference route, full campaigns and native/reference state equivalence retain separate criteria."
+}

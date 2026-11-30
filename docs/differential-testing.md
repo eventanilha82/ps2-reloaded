@@ -221,6 +221,14 @@ em 852 linhas drenam a terceira estrutura. As vigas seguem ativas no
 controle. Os pares param em 43.003 e 46.467, com os ciclos iguais em cada par.
 [Controles do terceiro mecanismo](evidence/gow2-pcsx2-colossus-third-mechanism.json).
 
+No C182, o replay até a corda vertical começa do mesmo estado que o do
+terceiro mecanismo e coincide nas primeiras 1.342 linhas de entrada e em
+19 capturas comuns. No núcleo, R1 em 275 linhas separa a desativação do
+controle que mantém a estrutura ativa. Os dois param no quadro 55.640.
+Em Rhodes, um novo par varia apenas 145 linhas do eixo vertical. O positivo
+avança e o controle fica na área inicial, até o mesmo quadro 62.125.
+[Controles da fuga e de Rhodes](evidence/gow2-pcsx2-colossus-escape.json).
+
 No frontend privado da referência, o nome do PNG usa um contador enviado à
 fila GS após o VSync. No fluxo contínuo normal, `PNG_F` corresponde ao VSync
 enfileirado quando o contador CPU era `F+1`. Startup, restore e apresentações

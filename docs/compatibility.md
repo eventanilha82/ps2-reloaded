@@ -221,6 +221,11 @@ abaixo da viga energizada. R1 drena o terceiro mecanismo. A sequência termina
 ao lado da corda vertical.
 [Terceiro mecanismo](evidence/gow2-pcsx2-colossus-third-mechanism.json).
 
+No PCSX2, as retomadas sobem pela corda vertical, passam pelo pêndulo,
+desativam o núcleo e saem pela boca do Colosso. A referência volta à arena
+de Rhodes e responde ao analógico após nova retomada.
+[Fuga e retorno a Rhodes](evidence/gow2-pcsx2-colossus-escape.json).
+
 Em boot contínuo desde Eastern Ramparts, o candidato derrota o Colosso,
 volta de Hades e grava o slot 4 vazio no altar. Um novo boot carrega esse
 save pelo menu e retorna ao mesmo altar, no nativo e no núcleo original

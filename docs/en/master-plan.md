@@ -275,8 +275,13 @@ open while independent work may continue.
   [Second mechanism](../evidence/gow2-pcsx2-colossus-second-mechanism.json).
   The return beam leads to the upper mesh. Kratos hangs below the energized
   beam to pass it, climbs back up, and drains the third mechanism. The
-  vertical rope is visible. The path from the rope to the exit remains open.
+  vertical rope is visible at the end.
   [Third mechanism](../evidence/gow2-pcsx2-colossus-third-mechanism.json).
+  The restores climb the rope, pass the pendulum, disable the core, and
+  exit through the Colossus's mouth. The reference returns to the Rhodes
+  arena and responds to stick input. Continued play to Hades and the
+  continuous route from the menu remain open in the reference.
+  [Escape and return to Rhodes](../evidence/gow2-pcsx2-colossus-escape.json).
   The candidate defeats the Colossus and writes/loads slot 4 at
   Return from Hades. The original core also loads slot 4 from the menu
   and reaches the altar.

@@ -222,6 +222,14 @@ the control. The pairs stop at 43,003 and 46,467, with matching cycles
 within each pair.
 [Third mechanism controls](../evidence/gow2-pcsx2-colossus-third-mechanism.json).
 
+In C182, the replay to the vertical rope starts from the same state as the
+third mechanism replay and matches the first 1,342 input rows and 19 common
+captures. At the core, R1 in 275 rows separates the drain from the control
+that keeps the structure energized. Both stop at frame 55,640. In Rhodes,
+a new pair varies only 145 vertical-axis rows. The positive moves forward
+and the control stays in the starting area through the same frame, 62,125.
+[Escape and Rhodes controls](../evidence/gow2-pcsx2-colossus-escape.json).
+
 In the private reference frontend, PNG names use a counter sent to the GS
 queue after VSync. In ordinary continuous execution, `PNG_F` corresponds to
 the VSync enqueued when the CPU counter was `F+1`. Startup, restore and

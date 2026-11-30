@@ -276,8 +276,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [Segundo mecanismo](evidence/gow2-pcsx2-colossus-second-mechanism.json).
   O retorno pela viga leva à grade superior. Kratos contorna a viga
   energizada pendurado, sobe e drena o terceiro mecanismo. A corda vertical
-  fica visível. O caminho pela corda até a saída segue aberto.
+  está visível no fim.
   [Terceiro mecanismo](evidence/gow2-pcsx2-colossus-third-mechanism.json).
+  As retomadas sobem pela corda, cruzam o pêndulo, desativam o núcleo e
+  passam pela boca do Colosso. A referência volta à arena de Rhodes e
+  responde ao analógico. A continuação até Hades e a rota contínua desde
+  o menu seguem abertas na referência.
+  [Fuga e retorno a Rhodes](evidence/gow2-pcsx2-colossus-escape.json).
   O candidato vence o Colosso e grava/carrega o slot 4 em Return from Hades.
   O núcleo original também carrega o slot 4 pelo menu e chega ao altar.
   [Return from Hades](evidence/gow2-return-from-hades.json).

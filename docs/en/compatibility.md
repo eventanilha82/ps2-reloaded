@@ -222,6 +222,11 @@ energized beam to get around the structure. R1 drains the third mechanism.
 The sequence ends beside the vertical rope.
 [Third mechanism](../evidence/gow2-pcsx2-colossus-third-mechanism.json).
 
+In PCSX2, the restores climb the vertical rope, pass the pendulum, disable
+the core, and leave through the Colossus's mouth. The reference returns to
+the Rhodes arena and responds to stick input after a fresh resume.
+[Escape and return to Rhodes](../evidence/gow2-pcsx2-colossus-escape.json).
+
 In a continuous boot from Eastern Ramparts, the candidate defeats the
 Colossus, returns from Hades and writes empty slot 4 at the altar. A fresh
 boot loads that save from the game menu and returns to the same altar in
