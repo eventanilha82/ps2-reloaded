@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "C196",
+  "game": "God of War II SCUS_974.81",
+  "candidate": "macOS ARM64, GS/Metal 2x, PCSX2 SPU2, VU JIT disabled",
+  "prior_save_evidence": {
+    "file": "docs/evidence/gow2-hand-cavern-save.json",
+    "sha256": "fac2b80501c39b72ac7c55b97065f81c8f89acda3dad5d7a7ddc358958a5ed9f"
+  },
+  "same_source_builds": [
+    {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-cold-to-altar/result.json",
+      "sha256": "ebc48ef298b63e915c2f4f35260d4e7009f0560e5d560f9abb1a0519da7e2ce7"
+    },
+    {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c196-incremental-cold/result.json",
+      "sha256": "d0fcb7fc0cc10990021125daf63900511ca95057ee0622367be20f8d27c89d82"
+    }
+  ],
+  "incremental_build_receipt": {
+    "file": ".work/m5-campaign/2026-11-30/C194/incremental-build.json",
+    "sha256": "a2a404424596617cbb787c44b4f101b30d4a830c98b9ab46b9aa145a4bf279cf"
+  },
+  "read_only_comparison": {
+    "file": ".work/m5-campaign/2026-11-30/C196-comparison.json",
+    "sha256": "b538b0d617c3f09ff6cb35b35d87cfe92cfce9e9896ebbae04afaba42cd94249"
+  },
+  "programs": {
+    "reused_from_flight": 58,
+    "base_interpreted_calls": 2259945,
+    "incremental_interpreted_calls": 0,
+    "incremental_new_dumps": 0
+  },
+  "same": {
+    "stop": [
+      48676,
+      239491746365,
+      "frame limit reached"
+    ],
+    "input_events": 2558,
+    "sampled_captures": 202,
+    "PCM": {
+      "bytes": 155919104,
+      "sha256": "6bb61e3b707c9b5506e7e62b28e5f64697a01aa92e40c18a25e33ffaf25be88d"
+    }
+  },
+  "retained_differences": {
+    "card_bytes": 10,
+    "card_changed_page_offsets": {
+      "88": [
+        25,
+        26,
+        512,
+        513,
+        514
+      ],
+      "335": [
+        25,
+        26,
+        512,
+        513,
+        514
+      ]
+    },
+    "card_fields": "File modification minutes and seconds and associated ECC bytes.",
+    "snapshot_bytes": 26,
+    "same_snapshot_offsets_also_change_in_base_control": true,
+    "base_control": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/result.json",
+      "sha256": "b1c63eddc200e7237dd7a79550b4d62140569a39bff8b399b10c5ba66d27913a"
+    },
+    "method": "Raw bytes compared without masking. Final snapshots have equal lengths."
+  },
+  "cold_load": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c196-load-incremental/result.json",
+      "sha256": "29f6e76205b767ea33683689d9cc4065831bf4b2b4e1feb70420bd772141cc31"
+    },
+    "card_input": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c196-incremental-cold/card.ps2",
+      "sha256": "56246fd5eb792039a65aa1f6ce726aa21caecfc7dde24ebd721e6885078930ab"
+    },
+    "stop": [
+      2601,
+      12797217367,
+      "frame limit reached"
+    ],
+    "observations": [
+      {
+        "frame_tag": 1100,
+        "observation": "Slot 5 The Hand Cavern is selected in the Load menu.",
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c196-load-incremental/frames/frame_01100.ppm",
+          "sha256": "ffd10ef40a6b398702e3b85ae4d3c4c248d77b260886a06ad030d60a9a0bd703"
+        }
+      },
+      {
+        "frame_tag": 2600,
+        "observation": "Kratos is back at the altar with the R1 prompt.",
+        "capture": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c196-load-incremental/frames/frame_02600.ppm",
+          "sha256": "383f18f2ed5d999cc51d3a43442e179a8d65e7fb26267f2ce4dc7d9fa751fd69"
+        }
+      }
+    ]
+  },
+  "scope": "Same route and game inputs as C195, through a save at The Hand Cavern and a fresh boot loading it. Headless verification covers digital PCM and sampled captures. Physical audio, window transitions, and sustained FPS require their own tests."
+}

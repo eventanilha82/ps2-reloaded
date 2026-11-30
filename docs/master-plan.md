@@ -421,6 +421,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   e 3.136 chamadas interpretadas de VU1, com estado inteiro, PCM, ciclos, capturas
   e cards iguais em cada par. A CLI do ZIP reabre o build pelo cache.
   [Sala dos guardas](evidence/gow2-guard-vu-aot.json).
+  A compilação dos 58 programas do voo de Rhodes também cobre os 48.676
+  quadros até The Hand Cavern em 2×. As chamadas interpretadas passam de
+  2.259.945 a zero. Ciclos, PCM e 202 capturas coincidem. O novo save
+  carrega pelo menu. O cartão difere em dez bytes de horário e ECC. Os
+  mesmos 26 offsets do snapshot variam no controle com o build base.
+  [The Hand Cavern](evidence/gow2-hand-cavern-vu.json).
   O candidato GoW I conserva as 435 gravações e acrescenta 26. As duas rotas
   2× do convés zeram 50.894 e 75.072 chamadas interpretadas, com igualdade
   de estado, PCM, ciclos, imagens e card. [GoW I](evidence/gow1-archer-deck.json).

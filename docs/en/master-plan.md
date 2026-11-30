@@ -421,6 +421,12 @@ and full campaigns explicit.
   3,136 interpreted VU1 calls while preserving whole state, PCM, cycles,
   captures and cards within each pair. The packaged CLI reopens the cached
   build. [Guard room](../evidence/gow2-guard-vu-aot.json).
+  Compiling the 58 Rhodes flight programs also covers the 48,676 frames
+  to The Hand Cavern at 2×. Interpreted calls fall from 2,259,945 to zero.
+  Cycles, PCM and 202 captures match. The new save loads from the menu.
+  Ten timestamp and ECC bytes differ in the card. The same 26 snapshot
+  offsets vary in the control using the base build.
+  [The Hand Cavern](../evidence/gow2-hand-cavern-vu.json).
   The GoW I candidate retains 435 recordings and adds 26. Two 2× archer-deck
   replays remove 50,894 and 75,072 interpreted calls while retaining equal
   state, PCM, cycles, captures and card. [GoW I](../evidence/gow1-archer-deck.json).
