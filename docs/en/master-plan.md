@@ -338,17 +338,25 @@ open while independent work may continue.
   [Neutral control](../evidence/gow2-zipline-neutral-restore.json).
   A new Reloaded route opens the health chest before the zipline and
   returns to the yard. Two slot-5 boots reproduce all 96 captures and
-  the final state. Across the boot and restored routes, 26 of 65 captures
-  match, the final state differs and the terminal EE count differs by one
-  cycle. The restored route crosses the narrow ledge and reaches the top.
+  the final state. The first continuous composition matches 26 of 65
+  captures from the restored route. The final state differs and the
+  terminal EE count differs by one cycle. The restored route crosses the
+  narrow ledge and reaches the top.
   The recovered-health route in PCSX2 remains open.
   [Cliff route](../evidence/gow2-healed-cliff-route.json).
   After the cliff top, Reloaded passes Prometheus and climbs down the wall
   using checkpoint restores. At Fire of Olympus, the original menu writes
   to empty slot 6 on a card copy. Both runtimes load that save in fresh
   processes and return to the altar. Slot 5 remains usable in Reloaded.
-  The continuous route and a save made by PCSX2 at this altar remain open.
   [Fire of Olympus](../evidence/gow2-fire-of-olympus-save.json).
+  In the combined replay, Cross starts at the first vblank after the
+  restore, 5,561, and retains its release on 5,568. The corrected replay
+  matches all 65 shared captures, the whole state, and cycles in the yard.
+  Through the Fire of Olympus write, all 215 shared captures and cycles
+  match. The writes differ by six card bytes and 26 final-state bytes.
+  Both runtimes read the continuous save in fresh processes. The PCSX2
+  route and its own write at this altar remain open.
+  [Continuous replay](../evidence/gow2-fire-of-olympus-continuous.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

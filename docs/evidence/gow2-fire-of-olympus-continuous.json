@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "id": "C204",
+  "game": "God of War II SCUS_974.81",
+  "scope": "Reloaded macOS ARM64, GS/Metal 2x, PCSX2 SPU2, VU JIT disabled, offscreen.",
+  "first_different_input": {
+    "snapshot_frame": 5560,
+    "first_vblank_after_restore": 5561,
+    "raw_rule": "5560:cross:8",
+    "effective_rule": "5561:cross:7",
+    "exclusive_release_frame": 5568,
+    "note": "Reloaded samples the scripted pad after incrementing its frame counter at vblank. A continuation does not reapply the script at its loaded frame.",
+    "short_comparison": {
+      "segmented": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c201-healed-before-turn/result.json",
+          "sha256": "b5788bf4b401adbbf833af69677e3774fb49702e7b5decd00a0d1fe23de505f0"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c201-healed-before-turn/command.json",
+          "sha256": "529ceb121eba4089b91a9dea2706514da090f40de069b4d52c70714c9bce4c29"
+        },
+        "stop": [
+          5936,
+          29205817567,
+          "frame limit reached"
+        ],
+        "card_changed": false
+      },
+      "n-c203-splice-raw": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c203-splice-raw/result.json",
+          "sha256": "77117acbe95262d7330050269337b445cc39a4c8b93b0ba2c5c33c1816b5f365"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c203-splice-raw/command.json",
+          "sha256": "9b97fe906727046aad47d5d1064a94e6480635d2f05a98c3162757d07bdd292b"
+        },
+        "stop": [
+          5936,
+          29205817564,
+          "frame limit reached"
+        ],
+        "card_changed": false,
+        "shared_captures": 3,
+        "identical_captures": 2,
+        "different_captures": [
+          "frame_05880.ppm"
+        ],
+        "same_whole_state": false,
+        "EE_cycles_delta": -3
+      },
+      "n-c203-splice-apply-phase": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c203-splice-apply-phase/result.json",
+          "sha256": "1d474b130e7ee5dc7b3d6c1a2227dc2e42816eafde37e57312427eb2d9684bb4"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c203-splice-apply-phase/command.json",
+          "sha256": "506c8e3406cef88f09f03718f1589447d4f57eb594bcb5787a4c855e80fc9236"
+        },
+        "stop": [
+          5936,
+          29205817567,
+          "frame limit reached"
+        ],
+        "card_changed": false,
+        "shared_captures": 3,
+        "identical_captures": 3,
+        "different_captures": [],
+        "same_whole_state": true,
+        "EE_cycles_delta": 0
+      }
+    }
+  },
+  "yard_comparison": {
+    "segmented": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-healed-yard/result.json",
+        "sha256": "8506ad1855e525ab6752b8a416956c87335ad0180a96f8868e6f3e89f4d8c27f"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-healed-yard/command.json",
+        "sha256": "215b2628f98ed314ff542c8d1ad20e40e799ffccdda2b5c90d07fe1c84b82251"
+      },
+      "stop": [
+        11536,
+        56758489562,
+        "frame limit reached"
+      ],
+      "card_changed": false
+    },
+    "segmented_inputs": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c204-yard-phase-phase.json",
+      "sha256": "7e71d7aed86c365482a1d5c3089b392fd96e44d54ac8a145fd67cc0a3fab84a8"
+    },
+    "n-c201-cold-healed-yard": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-cold-healed-yard/result.json",
+        "sha256": "df1688870ffaaacfca0b4a56a331b4b088595c1bbc8917dd002506fd0b69d9d2"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c201-cold-healed-yard/command.json",
+        "sha256": "6b19542f1a0bcbf9866b505cc3f7520c01b6858c5e418a745077ab6e034b9519"
+      },
+      "stop": [
+        11536,
+        56758489563,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "shared_captures": 65,
+      "identical_captures": 26,
+      "different_captures": [
+        "frame_05880.ppm",
+        "frame_06000.ppm",
+        "frame_06120.ppm",
+        "frame_06240.ppm",
+        "frame_06360.ppm",
+        "frame_06480.ppm",
+        "frame_06840.ppm",
+        "frame_07200.ppm",
+        "frame_07320.ppm",
+        "frame_07440.ppm",
+        "frame_07560.ppm",
+        "frame_07680.ppm",
+        "frame_07800.ppm",
+        "frame_07920.ppm",
+        "frame_08040.ppm",
+        "frame_08160.ppm",
+        "frame_08280.ppm",
+        "frame_08400.ppm",
+        "frame_08520.ppm",
+        "frame_08640.ppm",
+        "frame_08760.ppm",
+        "frame_08880.ppm",
+        "frame_09000.ppm",
+        "frame_09120.ppm",
+        "frame_09240.ppm",
+        "frame_09360.ppm",
+        "frame_09480.ppm",
+        "frame_09600.ppm",
+        "frame_09720.ppm",
+        "frame_09840.ppm",
+        "frame_09960.ppm",
+        "frame_10080.ppm",
+        "frame_10200.ppm",
+        "frame_10320.ppm",
+        "frame_10560.ppm",
+        "frame_10800.ppm",
+        "frame_11040.ppm",
+        "frame_11280.ppm",
+        "frame_11520.ppm"
+      ],
+      "same_whole_state": false,
+      "EE_cycles_delta": 1
+    },
+    "n-c204-yard-phase": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c204-yard-phase/result.json",
+        "sha256": "8d21a2f5af0a6ed30b48f82ebed9e7f023b9cc0d87633037c9c79e4e7e338179"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c204-yard-phase/command.json",
+        "sha256": "4e5df77f36c7293bbe8f0ee6f8f75b82f7a023be5bb5c578dcd51c3eaafd7719"
+      },
+      "stop": [
+        11536,
+        56758489562,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "shared_captures": 65,
+      "identical_captures": 65,
+      "different_captures": [],
+      "same_whole_state": true,
+      "EE_cycles_delta": 0
+    }
+  },
+  "uncorrected_route": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c203-cold-fire-altar/result.json",
+      "sha256": "7e4ed524a3a3ad92c51e529f98ba6bd03bc34d1869ce12f5095cb6c9d2493fff"
+    },
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c203-cold-fire-altar/command.json",
+      "sha256": "ff476ce7ff9fb8d8e4660b4f4d5661bc39812f73524bbbabc4711a37c8fd7053"
+    },
+    "stop": [
+      32543,
+      160115450407,
+      "frame limit reached"
+    ],
+    "card_changed": false,
+    "late_capture": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c203-cold-fire-altar/frames/frame_32520.ppm",
+      "sha256": "b6e343adb7c2758af9d2c383d9983f9744e2e0a00ae6cb4cfdee6729a2464917"
+    },
+    "expected_altar_capture": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c201-wall-seam-jump/frames/frame_32520.ppm",
+      "sha256": "3b677df42a7ee51be76ecf9586d2ab5fc1e3edfd807313366102951cdc7d9442"
+    }
+  },
+  "fire_write_comparison": {
+    "segmented": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-write/result.json",
+        "sha256": "eacc3785ff3ba9862d7a681e76dc97b79b3973b2c5fe9292980460c64c7251e5"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-write/command.json",
+        "sha256": "dfafadcb44e18181ea4f3d2c8958d1fd56350373df75a47439b4c0a2816ab9dc"
+      },
+      "stop": [
+        33713,
+        165871990804,
+        "frame limit reached"
+      ],
+      "card_changed": true
+    },
+    "segmented_inputs": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous-phase.json",
+      "sha256": "52080fa5b4d829302a603f4e3354f1007a142458cc770c002fd0afcd6ceb6ce2"
+    },
+    "n-c204-fire-continuous": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/result.json",
+        "sha256": "47baf014eaa8183cc9e37158a442b05ca4b494a0968eab77a1a414eb89442f78"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/command.json",
+        "sha256": "c5c349a91960ad087e43ec65979a468a7541c3432015f226eafdf83d6c568dea"
+      },
+      "stop": [
+        33713,
+        165871990804,
+        "frame limit reached"
+      ],
+      "card_changed": true,
+      "shared_captures": 215,
+      "identical_captures": 215,
+      "different_captures": [],
+      "same_whole_state": false,
+      "EE_cycles_delta": 0
+    }
+  },
+  "continuous_save": {
+    "slot": 6,
+    "altar": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/frames/frame_32520.ppm",
+      "sha256": "3b677df42a7ee51be76ecf9586d2ab5fc1e3edfd807313366102951cdc7d9442"
+    },
+    "empty_slot": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/frames/frame_33120.ppm",
+      "sha256": "e9b0621d9cbbf20ed328877498ab69a300983b08ccc93fbd883a56a98b4a0c35"
+    },
+    "save_complete": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/frames/frame_33600.ppm",
+      "sha256": "57485f225a80a8db664d1da3ba49e9d8e83051ada72fdeadfe5fca9bba257265"
+    },
+    "source_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c195-write/card.ps2",
+      "sha256": "4a6ce213eded45b70dec1fc00844ab79254f97c75ab83a59857b052327411073"
+    },
+    "written_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/card.ps2",
+      "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+    },
+    "restored_route_card": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c203-slot6-write/card.ps2",
+      "sha256": "a2125b9c0ad031b35b966be0d08346010c2373c1d8df9709a89e2845109d7fff"
+    },
+    "written_cards_delta": {
+      "size_bytes": 8650752,
+      "different_bytes": 6,
+      "zero_based_offsets": [
+        46489,
+        46490,
+        46976,
+        261913,
+        261914,
+        262400
+      ]
+    },
+    "post_write_snapshots_delta": {
+      "size_bytes": 42378904,
+      "different_bytes": 26,
+      "zero_based_offsets": [
+        3405569,
+        3405570,
+        3476029,
+        3476030,
+        3476645,
+        3476646,
+        3482829,
+        3482830,
+        3483869,
+        3483870,
+        3502517,
+        3502518,
+        33574221,
+        33620836,
+        38089750,
+        38089751,
+        38089752,
+        38089753,
+        38089754,
+        38089755,
+        38089756,
+        38089757,
+        38238067,
+        38238068,
+        40150399,
+        40150400
+      ]
+    }
+  },
+  "cold_loads_of_continuous_save": {
+    "reloaded": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-cold-load/result.json",
+        "sha256": "28dd54be17586a756ab049ebc18a0618dbd63a3ca764b89fa6c1b54b4981fabf"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-cold-load/command.json",
+        "sha256": "50af7dee1343f47bf9b38bc8788b2785bece2310ab751fdd4c8f86783ae96b07"
+      },
+      "stop": [
+        2601,
+        12797217363,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "slot_6": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-cold-load/frames/frame_01050.ppm",
+        "sha256": "19f694222bd814aa00f05d443380a39f870a7c8e898ed3f17872cc6ccc51c701"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-cold-load/frames/frame_02550.ppm",
+        "sha256": "05a77510b083ac5e416c61fc02da3b5a4b5cb439b200ef3f7f8267d4e2da6704"
+      }
+    },
+    "pcsx2": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c204-fire-cold-load/result.json",
+        "sha256": "ebaa7e3c676058c67b799cf3edabe29cba9a0381264b7665e50e32941eefb9ee"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c204-fire-cold-load/command.json",
+        "sha256": "d3c8e38cab31035c5615a45261c05abfc86126cba6da912ddd9a1e72e4732047"
+      },
+      "stop": [
+        3400,
+        16728058791,
+        "frame limit reached"
+      ],
+      "card_changed": false,
+      "slot_6": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c204-fire-cold-load/frames/God of War II_frame02000.png",
+        "sha256": "dad09027d79e8a9eab99e18d4e89b00622047e0acb2e8d4868f0013a978f30ed"
+      },
+      "altar": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c204-fire-cold-load/frames/God of War II_frame03300.png",
+        "sha256": "06dd8b923c453a51c9cbcbc7f337042ebeb949275e370bae3a8b1c73abfbd202"
+      }
+    }
+  },
+  "driver": {
+    "file": ".work/m5-campaign/2026-11-30/c204-fire-phase.py",
+    "sha256": "d3b2a7bfca7fc0ea818466a7bdd700842fc7a9977b4ec762b2688a55310cf71a"
+  },
+  "limits": [
+    "The correction is in the replay composition and preserves the sampled pad input.",
+    "The save write differs in raw card and final state bytes between the two routes.",
+    "PCSX2 loads the resulting disk save. Completing the original PCSX2 route and writing its own save remain open."
+  ]
+}

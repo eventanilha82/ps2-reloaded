@@ -337,17 +337,24 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   em investigação. [Controle neutro](evidence/gow2-zipline-neutral-restore.json).
   Uma nova rota abre o baú de vida antes da tirolesa e volta ao pátio no
   Reloaded. Dois boots do slot 5 repetem as 96 capturas e o estado final.
-  Na comparação com as retomadas, 26 de 65 capturas coincidem, o estado
-  final diverge e o contador EE termina com um ciclo de diferença. A
-  versão por retomadas atravessa a faixa estreita e chega ao topo. A rota
-  recuperada no PCSX2 segue aberta.
+  Na primeira montagem contínua, 26 de 65 capturas coincidem com as
+  retomadas. O estado final diverge e o contador EE difere em um ciclo.
+  A versão por retomadas atravessa a faixa estreita e chega ao topo. A
+  rota recuperada no PCSX2 segue aberta.
   [Rota do penhasco](evidence/gow2-healed-cliff-route.json).
   Depois do topo, o Reloaded passa por Prometeu e pelo paredão por retomadas.
   Em Fire of Olympus, o menu original grava no slot vazio 6 de uma cópia
   do cartão. Ambos os runtimes carregam esse save em processos novos e
-  voltam ao altar. O slot 5 permanece utilizável no Reloaded. A travessia
-  contínua e a gravação própria do PCSX2 nesse altar seguem abertas.
+  voltam ao altar. O slot 5 permanece utilizável no Reloaded.
   [Fire of Olympus](evidence/gow2-fire-of-olympus-save.json).
+  Ao montar a execução contínua, o botão X começa no primeiro vblank
+  após a retomada, 5.561, e conserva a soltura em 5.568. O replay
+  corrigido coincide com o segmentado nas 65 capturas, estado inteiro e
+  ciclos no pátio. Até gravar Fire of Olympus, coincidem 215 capturas
+  em comum e os ciclos. As gravações diferem em seis bytes do cartão e
+  26 bytes dos estados finais. Ambos leem o save contínuo em processos
+  novos. O percurso e a gravação própria do PCSX2 nesse altar seguem
+  abertos. [Replay contínuo](evidence/gow2-fire-of-olympus-continuous.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
