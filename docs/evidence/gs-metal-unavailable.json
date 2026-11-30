@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "id": "C170",
+  "date": "2026-11-30",
+  "scope": "GS/Metal device acquisition and early startup teardown on macOS ARM64.",
+  "issue": "When the original Metal device enumeration and fallback returned nil, startup reported the missing device and then used a null device name as a C string.",
+  "change": "Value-initialize the device wrapper for teardown, and return failure before constructing a wrapper or querying its name if the fallback is unavailable.",
+  "baseline_project_commit": "74baf9f399a643226b92f0845aa740616f210f07",
+  "patch": {
+    "manifest": {
+      "file": "patches/pcsx2-gs-metal-init.toml",
+      "sha256": "b74cf0d925ec6b4d5bb08abd87d730258771f85b39b4bf3017318b966bdbe49e"
+    },
+    "after_sha256": "3afac82b39e7d3bfc9d9656ed7f5fbb8933cb585461902f0e67a78224ad0b100",
+    "input_source_sha256": "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3"
+  },
+  "paired_controls": {
+    "same_own_ISO_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "baseline_package": {
+      "file": "docs/evidence/macos-c166-consumer.json",
+      "sha256": "8e91d65f34a9ccb8049c59d692bf91bb0109e6b8a2daf4db639a3e192b44b044"
+    },
+    "private_before_after_harness": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/run-works.py",
+      "sha256": "ecc3af46cfc4653a249de815a93825404a146a68d8c9350c4b33d24c218bc8b8"
+    },
+    "integrated_device_probe": {
+      "file": "tests/gs_metal_unavailable.mm",
+      "sha256": "37a698a2f5190941732c900f607e5865d5928009509117bd009eade5cbef553b"
+    },
+    "paired_probe_source": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/no-metal.mm",
+      "sha256": "30e143b03229d6c38f3db062c80498380186453d782698c5a2d096cca1e02009"
+    },
+    "paired_probe_library": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/no-metal.dylib",
+      "sha256": "8f2ad660d0e9c813597388bda4a94291a853b051594da49f9ffb35f0e57f6c8c"
+    },
+    "candidate": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/build-gs.json",
+      "sha256": "2293e8b0102e5713b3dcf3c13e738a19497f7d1417a23bc9d7cb6e2fe3f5aa14"
+    },
+    "candidate_runner": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/state/native-gs/artifacts/2cdc1b8ec7711abc1b508d0a3eefe573126099c292cae578f2b0faaf80fe8e8d/ps2run",
+      "sha256": "55e3d0d43fd9799f8ced0f003c9e4af56a7098be7c3b05250c4fd0cda27a04f1"
+    },
+    "unavailable_device_old_and_new": [
+      {
+        "exit": -11,
+        "process": {
+          "file": ".work/m6-metal-device-init/2026-11-30/C170/original-missing/runner-process.json",
+          "sha256": "14730c33978d9e7f4974e504f1b46bb028e561d4d681ecdee4140c478aa34756"
+        },
+        "log": {
+          "file": ".work/m6-metal-device-init/2026-11-30/C170/original-missing/runner.stderr",
+          "sha256": "14adebf1afe654596341de28d12d729e6d22b91d1ce9697facc3f0afa640874b"
+        }
+      },
+      {
+        "exit": 2,
+        "process": {
+          "file": ".work/m6-metal-device-init/2026-11-30/C170/candidate-missing/runner-process.json",
+          "sha256": "de1373a761bce8d9fa65358af616d1a74e298e3e41f9a778c02bb619cae76276"
+        },
+        "log": {
+          "file": ".work/m6-metal-device-init/2026-11-30/C170/candidate-missing/runner.stderr",
+          "sha256": "9717017810ccbe1dd88454cc90abcd884d496364615c1f4e63646c41c90bd330"
+        }
+      }
+    ],
+    "available_device": [
+      {
+        "scale": 1,
+        "stop": [
+          8,
+          39419363,
+          "frame limit reached"
+        ],
+        "stable_snapshot_frame": 7,
+        "same_whole_snapshot_sha256": "e5d68b0138daa29ca61fb61a8cd9062db94f9076a845cbe030e12f17719a689d",
+        "identical_sampled_frames": 8,
+        "same_FIFO_pixels": [
+          "80553311",
+          "80553311",
+          "80553311",
+          "80553311"
+        ],
+        "processes": [
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/original-1x/runner-process.json",
+            "sha256": "539cfafe8ddc2dea9f798095222e6de0ccb6297d12cde1fa80cbb8f2482af9bd"
+          },
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/candidate-1x/runner-process.json",
+            "sha256": "eeeb7e341e0a400e5a74078dea8fd09cdf0d2668409da233cd272dac92f1e897"
+          }
+        ],
+        "results": [
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/original-1x/result.json",
+            "sha256": "9dd42a52a87f82bde1acd23408e736682f2ebd2886646663f368476c6cb3f9d4"
+          },
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/candidate-1x/result.json",
+            "sha256": "f28a7225d04ffe0bb56001d8a89f22b5cb5370949f13b39f8be2a113886d4fd0"
+          }
+        ]
+      },
+      {
+        "scale": 2,
+        "stop": [
+          8,
+          39419363,
+          "frame limit reached"
+        ],
+        "stable_snapshot_frame": 7,
+        "same_whole_snapshot_sha256": "2b06d50f38dfc6c650e1a204f95a0df254466c30c7493185e5d2d63428c352a7",
+        "identical_sampled_frames": 8,
+        "same_FIFO_pixels": [
+          "80553311",
+          "80553311",
+          "80553311",
+          "80553311"
+        ],
+        "processes": [
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/original-2x/runner-process.json",
+            "sha256": "aeb8648f0ed7d815b2c614565527f80c84d6b38c8cb43fae505a319ef4ea773e"
+          },
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/candidate-2x/runner-process.json",
+            "sha256": "b557b9e2e679c72bf0d8e985e292c10ce9ea949d9ac694edb7a6137c60e4d6ff"
+          }
+        ],
+        "results": [
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/original-2x/result.json",
+            "sha256": "1f4a03b86a6706cc86064f881e574db85e0b0c1a390b6c39d5cc16c2afd6341d"
+          },
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/candidate-2x/result.json",
+            "sha256": "62de2f16d2261e0d44f13a721196ffe015fa05e07f1b3c3e1cce91c7781461d6"
+          }
+        ]
+      },
+      {
+        "scale": 4,
+        "stop": [
+          8,
+          39419363,
+          "frame limit reached"
+        ],
+        "stable_snapshot_frame": 7,
+        "same_whole_snapshot_sha256": "fc5adb83320125b45d5ca78a211bf5036206a5b0e83058652e7a29861beff2e3",
+        "identical_sampled_frames": 8,
+        "same_FIFO_pixels": [
+          "80553311",
+          "80553311",
+          "80553311",
+          "80553311"
+        ],
+        "processes": [
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/original-4x/runner-process.json",
+            "sha256": "4b1dfeac247a879c88b95abf6e5ff5caa17c719a2536fac33f0c84c741231664"
+          },
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/candidate-4x/runner-process.json",
+            "sha256": "a7c8ef8853da2f6c0f55f51fc171302978e313cbb8e2687255fbbc076d8d643c"
+          }
+        ],
+        "results": [
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/original-4x/result.json",
+            "sha256": "86584872c7e4f3b00815ef960111ab1d03321994a9132489b8248f8343f4431b"
+          },
+          {
+            "file": ".work/m6-metal-device-init/2026-11-30/C170/candidate-4x/result.json",
+            "sha256": "e7aeeece40ae957a5ee69c75321721ae93d18bc0638d4827e04cc969411cf76f"
+          }
+        ]
+      }
+    ]
+  },
+  "cli_when_Metal_is_unavailable_under_default_sandbox": {
+    "cli_exit": 1,
+    "runner_exit": 2,
+    "reported_frame": 0,
+    "process": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/default-sandbox-cli/cli-process.json",
+      "sha256": "85f3970583638714b68e64f7468e4e5e2c18da411918a3885d8d7c819168bf8c"
+    },
+    "log": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/state/logs/ps2-smok-000-00-ce15b59d55cc0a50-1796024630425794000.log",
+      "sha256": "d09fbe3cb83344a0d2d1ee0793011c4ed04d299e0b154022ce031b303af997e1"
+    },
+    "CLI_stderr": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/default-sandbox-cli/cli.stderr",
+      "sha256": "94be4fb006d98386569cfcdb66f133bb44368ae797a9395095bf39999eacc6d1"
+    }
+  },
+  "tests": {
+    "integrated_Metal_fixture": {
+      "result": {
+        "file": ".work/m6-metal-device-init/2026-11-30/C170/integration/run-1796024819674084000/result.json",
+        "sha256": "db3205e4f215b0b6b5411920546857450c2fea7599244d45f8f08314772e338e"
+      },
+      "missing_device": {
+        "file": ".work/m6-metal-device-init/2026-11-30/C170/integration/run-1796024819674084000/metal-unavailable-process.json",
+        "sha256": "46fef807f857e0bfa1df4b2a2eb09c4067272057fd26d283c8934fcbb3571f31"
+      },
+      "missing_device_log": {
+        "file": ".work/m6-metal-device-init/2026-11-30/C170/integration/run-1796024819674084000/metal-unavailable.stderr",
+        "sha256": "9717017810ccbe1dd88454cc90abcd884d496364615c1f4e63646c41c90bd330"
+      }
+    },
+    "native_suite": {
+      "file": ".work/m6-metal-device-init/2026-11-30/C170/check-native.log",
+      "sha256": "70ea8531316df8062d66d1c122880497e45ff44d2aadf8bd471c393990052c34"
+    }
+  },
+  "limits": "Own ISO and headless process only. Physical window, audio, game performance and other operating systems retain their own acceptance."
+}

@@ -3,7 +3,7 @@
 [[files]]
 path = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
 before_sha256 = "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3"
-after_sha256 = "60c61ca54a8dd15cb290f278a738edef74fb4cc3917d5d0af2b45ef5cb653bdd"
+after_sha256 = "3afac82b39e7d3bfc9d9656ed7f5fbb8933cb585461902f0e67a78224ad0b100"
 
 [[files.edits]]
 before = '''
@@ -40,4 +40,29 @@ before = '''
 '''
 after = '''
 	if (frame_skip || !Host::IsPresentationAvailable() || m_window_info.type == WindowInfo::Type::Surfaceless || !g_gs_device)
+'''
+
+# Early teardown reads the device feature flags even when Create fails.
+[[files.edits]]
+before = '''
+	, m_dev(nil)
+'''
+after = '''
+	, m_dev{}
+'''
+
+[[files.edits]]
+before = '''
+		m_dev = GSMTLDevice(MRCTransfer(MTLCreateSystemDefaultDevice()));
+		if (!m_dev.dev)
+			Host::ReportErrorAsync(TRANSLATE_SV("GSDeviceMTL", "No Metal Devices Available"), TRANSLATE_SV("GSDeviceMTL", "No Metal-supporting GPUs were found.  PCSX2 requires a Metal GPU (available on all Macs from 2012 onwards)."));
+'''
+after = '''
+		auto default_device = MRCTransfer(MTLCreateSystemDefaultDevice());
+		if (!default_device)
+		{
+			Host::ReportErrorAsync(TRANSLATE_SV("GSDeviceMTL", "No Metal Devices Available"), TRANSLATE_SV("GSDeviceMTL", "No Metal-supporting GPUs were found.  PCSX2 requires a Metal GPU (available on all Macs from 2012 onwards)."));
+			return false;
+		}
+		m_dev = GSMTLDevice(std::move(default_device));
 '''

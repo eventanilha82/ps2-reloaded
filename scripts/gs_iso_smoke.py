@@ -344,6 +344,23 @@ def main():
     direct = [str(artifact / 'ps2run'), selected['build']['elf'], '--disc', str(iso),
               '--memcard', str(invocation / 'own-card.ps2'), '--ntsc', '--frames', '8']
     state_env = dict(env, PS2_GS_RESOURCES=str(artifact / 'resources'), PS2_SCALE='1')
+    if sys.platform == 'darwin':
+        probe = invocation / 'gs-metal-unavailable.dylib'
+        bounded(['clang++', '-std=c++20', '-dynamiclib', '-framework', 'Metal',
+                 str(ROOT / 'tests/gs_metal_unavailable.mm'), '-o', str(probe)],
+                invocation, env, 'metal-unavailable-build', 45)
+        unavailable = direct.copy()
+        unavailable[unavailable.index('--memcard') + 1] = str(invocation / 'no-metal-card.ps2')
+        bounded(unavailable, invocation, dict(state_env, DYLD_INSERT_LIBRARIES=str(probe)),
+                'metal-unavailable', 45, expected_exit=2)
+        log = (invocation / 'metal-unavailable.stderr').read_text()
+        for marker in ('[metal-probe] No enumerated devices.', '[metal-probe] No default device.',
+                       'HOST_ERROR: No Metal Devices Available',
+                       'EXPLICIT_STOP: AOT GS/metal exception at frame=0: GS session device creation failed'):
+            if marker not in log:
+                raise RuntimeError('Missing Metal initialization failure outcome: ' + marker)
+        if '[ee] stopped after' in log:
+            raise RuntimeError('Guest execution continued without a Metal device')
     paths = {}
     for name, stop, save, load in [('continuous', 8, 7, None), ('split', 6, 5, None), ('resumed', 8, 7, 'split'),
                                    ('terminal', 6, 6, None), ('terminal-resumed', 8, 7, 'terminal')]:
@@ -493,6 +510,7 @@ def main():
         'VU_literal_effect': VU_VALUE, 'no_MSCAL_effect_control': 0,
         'whole_resumed_state_equal': True, 'whole_terminal_resumed_state_equal': True,
         'CLI_save_failure_result_checked': True, 'state_request_API': api_report,
+        'metal_unavailable_checked': sys.platform == 'darwin',
         'native_large_state': native_states,
         'X11_terminal_save_modes': ['normal', 'warm'] if args.virtual_window else [],
         'retained': retained, 'refusals': refusals,

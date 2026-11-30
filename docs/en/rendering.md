@@ -324,6 +324,12 @@ without proving its unique past cause. General fidelity, focus, physical
 audio and sustained FPS retain separate criteria.
 [C62 contract, data and limits](../evidence/gs-metal-initialization.json).
 
+When Metal enumeration and default lookup return no device, the runner
+stops initialization at frame zero. Device flags are initialized for
+teardown. The own-ISO suite simulates both missing-device results and checks
+the diagnostic and exit status.
+[C170 startup control](../evidence/gs-metal-unavailable.json).
+
 ## Upload destination-layout history
 
 The GS groups EE→GS upload history to decide which VRAM regions to preload.

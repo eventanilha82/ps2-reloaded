@@ -332,6 +332,12 @@ uma falha histórica, sem provar sua causa única. Fidelidade geral, foco,
 áudio físico e FPS sustentado mantêm critérios próprios.
 [Contrato, dados e limites C62](evidence/gs-metal-initialization.json).
 
+Se a enumeração e a busca padrão do Metal não retornam um dispositivo, o
+runner encerra a inicialização no quadro zero. As flags do dispositivo já
+estão inicializadas para o encerramento. A suíte de ISO própria simula os dois
+retornos vazios e verifica o diagnóstico e o código de saída.
+[Controle de inicialização C170](evidence/gs-metal-unavailable.json).
+
 ## Histórico de layouts nos uploads
 
 O GS agrupa o histórico EE→GS para decidir quais regiões carregar da VRAM.

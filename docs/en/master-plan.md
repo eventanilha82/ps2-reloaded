@@ -380,6 +380,10 @@ and full campaigns explicit.
   Indexed-copy regression with reversion, three production controls and both
   GoW 2× replays checked; general fidelity and interactive acceptance remain
   open. [C62](../evidence/gs-metal-initialization.json).
+- [x] Stop at frame zero when Metal is unavailable. The runner returns
+  status 2 and the CLI propagates the failure. The own ISO retains state,
+  cycles, FIFO pixels and 24 captures at 1×/2×/4× with a GPU available.
+  [C170](../evidence/gs-metal-unavailable.json).
 - [x] Normalize Metal ColorClip clears with float divisors. Frontend
   regression with modulo256 RGB/masked alpha at 1×–4× and both-game replays;
   other equations, formats and general acceptance remain open.

@@ -382,6 +382,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Regressão de cópia indexada com reversão, três controles de produção e
   replays 2× dos dois jogos conferidos; fidelidade geral e aceite interativo
   permanecem abertos. [C62](evidence/gs-metal-initialization.json).
+- [x] Encerrar no quadro zero quando o Metal está indisponível. O runner
+  devolve código 2 e a CLI propaga a falha. A ISO própria conserva estado,
+  ciclos, pixels de FIFO e 24 capturas em 1×/2×/4× com GPU disponível.
+  [C170](evidence/gs-metal-unavailable.json).
 - [x] Normalizar o clear ColorClip do Metal por divisores float. Regressão
   pelo frontend com RGB módulo256/alfa mascarado em 1×–4× e replays dos
   dois jogos; demais equações, formatos e aceite geral permanecem abertos.
