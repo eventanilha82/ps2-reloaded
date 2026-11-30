@@ -279,20 +279,21 @@ confere os 4.008 arquivos por hash no ZIP retido. Uma extração nova passa
 pelo bootstrap, build, boots a 1×/2× e retomadas integrais em 1×.
 [Prova do pacote e escopo](evidence/macos-metal-pinned-inputs.json).
 
-O ZIP ARM64 de `5526f6f` passou em extração nova no Mac preparado.
+O ZIP ARM64 de `e198d62` passou em extração nova no Mac preparado.
 A CLI usa os 4.008 insumos fixados para construir o runner de uma ISO
 sintética. Passam as retomadas integrais em 1× e o encerramento no
 timeout. Na mesma extração, uma segunda ISO sintética confirma as
 192 leituras de EFU em Metal 1× e 2×. A CLI usa assinatura ad hoc.
-O ZIP fica local porque os diagnósticos Rust incorporam o caminho do checkout.
-[Recibo do ZIP](evidence/macos-5526f6f-candidate.json) ·
-[Candidato anterior](evidence/macos-da975cd-candidate.json).
+A revisão do ZIP e do archive GS incluído confirma zero ocorrências dos
+caminhos privados do checkout e da conta local.
+[Recibo do ZIP](evidence/macos-e198d62-candidate.json) ·
+[Candidato anterior, evidência local](evidence/macos-5526f6f-candidate.json).
 
 Em estados novos fora do checkout, a mesma CLI recompila as ISOs de GoW I
 e II e roda cada título sem janela em Metal 1×/2× por 1.500 quadros. Os
 processos comerciais usam as ferramentas da extração preparada, com checkout
 e rede bloqueados. Instalação em outro Mac, áudio físico e desempenho
-sustentado mantêm testes próprios. [Execuções C214](evidence/macos-5526f6f-candidate.json).
+sustentado mantêm testes próprios. [Execuções C215](evidence/macos-e198d62-candidate.json).
 
 Depois de conferir o inventário e executar o bootstrap, o fluxo opt-in usa
 as mesmas ações da CLI:

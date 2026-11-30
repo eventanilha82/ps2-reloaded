@@ -665,6 +665,10 @@ esticar a saída não atende ao critério.
   comerciais em estados novos fora do checkout, com checkout e rede bloqueados.
   Mesmo Mac preparado, com assinatura ad hoc. A revisão encontrou o caminho
   do checkout no binário, então a prova fica local. [Candidato C214](evidence/macos-5526f6f-candidate.json).
+  O ZIP `e198d62` repete as provas com o caminho remapeado. A auditoria
+  confirma zero ocorrências dos prefixos privados em todo o ZIP e no archive
+  GS incluído. Mesmo escopo de execução em Mac preparado.
+  [Candidato C215](evidence/macos-e198d62-candidate.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

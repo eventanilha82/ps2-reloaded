@@ -662,6 +662,10 @@ stretched output does not satisfy the requirement.
   new state directories outside the checkout, with the checkout and network
   denied. Same prepared Mac, ad hoc signing. Review found the checkout path
   in the binary, so the artifact stays local. [C214 candidate](../evidence/macos-5526f6f-candidate.json).
+  ZIP `e198d62` repeats the checks with the remapped path. The audit finds
+  zero occurrences of the private prefixes in the full ZIP and its bundled
+  GS archive. Same prepared-Mac execution scope.
+  [C215 candidate](../evidence/macos-e198d62-candidate.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
