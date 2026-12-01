@@ -385,6 +385,14 @@ open while independent work may continue.
   3,800 repeats images and RAM within each mode. Between continuous and
   restored runs, all nine shared captures and 156,087 bytes of EE RAM differ.
   [Replay and control](../evidence/gow2-typhon-cold-replay-phase.json).
+  After loading that slot 7 from boot, both runtimes open the green chest
+  and recover health with the same relative input sequence. Reloaded matches
+  the final chest-opening restore across all 20 shared captures and the
+  final state.
+  Both PCSX2 modes open the chest. All 41 shared captures and 82,431 bytes
+  of EE RAM differ. Both runtimes resume after the chest and reach the
+  Typhon's Cavern caption.
+  [C220](../evidence/gow2-typhon-slot7-health-chest.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

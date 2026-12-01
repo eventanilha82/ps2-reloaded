@@ -381,6 +381,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   repetem imagens e RAM dentro de cada modo. Entre boot contínuo e retomada,
   divergem as nove capturas comuns e 156.087 bytes da RAM do EE.
   [Replay e controle](evidence/gow2-typhon-cold-replay-phase.json).
+  Após carregar esse slot 7 desde o boot, os dois runtimes abrem o baú verde
+  e recuperam vida com a mesma sequência relativa de comandos. No Reloaded,
+  as 20 capturas em comum e o estado final coincidem com a retomada final
+  que abre o baú.
+  No PCSX2, os dois modos abrem o baú e divergem nas 41 capturas comuns e em
+  82.431 bytes da RAM do EE. As retomadas após o baú chegam à legenda
+  Typhon's Cavern nos dois runtimes.
+  [C220](evidence/gow2-typhon-slot7-health-chest.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "id": "C220-M5",
+  "date": "2026-11-30",
+  "game": "God of War II SCUS_974.81",
+  "scope": "Health chest interaction following the validated slot-7 save in Typhon\u2019s Cavernous Prison.",
+  "slot7": {
+    "file": "docs/evidence/gow2-typhon-slot7-reference-save.json",
+    "sha256": "7ff72e40567661961b5a41dd11b8899db0784a2fe67d1c70d50567ed84d40387"
+  },
+  "relative_controller_input": {
+    "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-replay-chest-inputs.json",
+    "sha256": "24b65d80a241e4b802ff7576977bb82058bf20d162b6a986b8fa9bc241ea2ce8"
+  },
+  "Reloaded_continuous_phase": {
+    "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous-phase.json",
+    "sha256": "bdb7c4d45251f824a5af40340be2dcc676ed608aa70dfe3b9848ff25639f469e"
+  },
+  "PCSX2_continuous_phase": {
+    "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous-phase.json",
+    "sha256": "24cee0423844b0107a6aeeab72db9d4abc47b8539cc4f5410ae81e66d15a7e53"
+  },
+  "Reloaded_Metal_2x": {
+    "continuous": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/result.json",
+        "sha256": "9eec656bb8e6530dfa606a73dfe0b99b9f55d5f0d0d1d45d33b51af54b4b8dc5"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/command.json",
+        "sha256": "60a2674f011579376c01360cf7dd939f63ccab9d98b142c7c9d9e371a30c134e"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/runner-process.json",
+        "sha256": "8400b0339ab41d146169d902f7014e08d2449720b0c28ed9b3b2803270f61609"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/state/native-gs/artifacts/25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3/ps2run",
+        "sha256": "7ab9b32b1b109e858eed50698a2ae6c4c816cbbe5d8ce9501a172ce34f16461e"
+      },
+      "initial_snapshot": null,
+      "terminal_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/end.state",
+        "sha256": "7022defc7b1bd28bf4b59ecbe7b7ce0ae7936bff54cb9b6a6dee4a4eedc64c4c"
+      },
+      "stop": [
+        3727,
+        18337272487,
+        "frame limit reached"
+      ],
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "captures": {
+        "hold_R1": {
+          "frame": 3520,
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/frames/frame_03520.ppm",
+          "sha256": "c7000640713993bf784c6664019815d6bf3c7e75ad95ccaf2e5c0f8e1fead41b"
+        },
+        "health_orbs": {
+          "frame": 3640,
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/frames/frame_03640.ppm",
+          "sha256": "417d6616742fd73f33a0828626671719edb7298767b84f4e6d2d57b94e76bc34"
+        },
+        "health_bar_after": {
+          "frame": 3720,
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/frames/frame_03720.ppm",
+          "sha256": "f361c06c33ad220777031a7b144ca5d2dde22000fec380fb55d6f749c2a17c85"
+        }
+      },
+      "VU1_fallback_calls": 0
+    },
+    "resumed": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-confirm-red-chest/result.json",
+        "sha256": "249178a9543230bb9626aebb078355b78cb397cff74a401fd93819f9b91ce4e1"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-confirm-red-chest/command.json",
+        "sha256": "924e1b2481c25fecb30d03aa4efc5e6562feae1667ac61e9a1dfecb61c996085"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-confirm-red-chest/runner-process.json",
+        "sha256": "5872937e669152d725702aa0d622750601326d7bcdaa68a9d4afb046cee14c63"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/state/native-gs/artifacts/25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3/ps2run",
+        "sha256": "7ab9b32b1b109e858eed50698a2ae6c4c816cbbe5d8ce9501a172ce34f16461e"
+      },
+      "initial_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-line-up-green-chest/end.state",
+        "sha256": "2310863ba6cb7bfc0696f68c0765f38e94e57a3c1fee9c2b202cbd7365b71de7"
+      },
+      "terminal_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-confirm-red-chest/end.state",
+        "sha256": "7022defc7b1bd28bf4b59ecbe7b7ce0ae7936bff54cb9b6a6dee4a4eedc64c4c"
+      },
+      "stop": [
+        3727,
+        18337272487,
+        "frame limit reached"
+      ],
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-confirm-red-chest/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "captures": {
+        "health_orbs": {
+          "frame": 3640,
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c220-confirm-red-chest/frames/frame_03640.ppm",
+          "sha256": "417d6616742fd73f33a0828626671719edb7298767b84f4e6d2d57b94e76bc34"
+        }
+      },
+      "VU1_fallback_calls": 0
+    },
+    "comparison": {
+      "matching_shared_captures": 20,
+      "shared_captures": 20,
+      "same_frame_and_cycle_stop": true,
+      "whole_snapshot_equal": true
+    }
+  },
+  "PCSX2_software_1x": {
+    "continuous": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous/result.json",
+        "sha256": "bf4e10f752d4a5646043e963034fc392b893db5d2d3cf76c7f2cb4e22c15dce5"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous/command.json",
+        "sha256": "de96cc8cbb82d7e31bb8ed9af359fa686394444ef65697837c0f04669ad66dff"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous/run-process.json",
+        "sha256": "24e83891e13d44ce723ed871930df60c9512b9d726e1580bb0d10307c1e048bd"
+      },
+      "runner": {
+        "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+        "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      },
+      "initial_snapshot": null,
+      "terminal_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous/profile/reference-end.p2s",
+        "sha256": "fab271d30e5d0261aca092793392d0e8b0d44809a09dc580ac7392e629b78e42"
+      },
+      "stop": [
+        4578,
+        22523960151,
+        "frame limit reached"
+      ],
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous/profile/PCSX2/memcards/private.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "captures": {
+        "hold_R1": {
+          "frame": 4400,
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous/frames/God of War II_frame04400.png",
+          "sha256": "eccc15a03e33d2f372a2ee603061d195d79d5599d206ebe66b09e3738e4ff732"
+        },
+        "health_orbs": {
+          "frame": 4475,
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous/frames/God of War II_frame04475.png",
+          "sha256": "ee422042a65151541a09d19e0a62429708ff6770a3313c8e9786042cb28649b1"
+        },
+        "health_bar_after": {
+          "frame": 4575,
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous/frames/God of War II_frame04575.png",
+          "sha256": "76373986f7d039137135cc6fba26bc36dd648ed91bb19826db8d983af0ce9292"
+        }
+      }
+    },
+    "resumed": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-same-chest-input/result.json",
+        "sha256": "8e0b75fd8186a5f2debd7ca420e3448697c50ff5a81f453b3e17e33e7eb6e92e"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-same-chest-input/command.json",
+        "sha256": "456c7b9730e2221c01db5fdc5b688097eadf7d137188493ff47a945e7dc8565a"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-same-chest-input/run-process.json",
+        "sha256": "4998cd31c7c4aa7ab6960f63af074a8fffba01f4f9ca26f50fbdda2279b0f52e"
+      },
+      "runner": {
+        "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+        "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      },
+      "initial_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c212-slot7-cold-correct/profile/reference-end.p2s",
+        "sha256": "54c0bceb439ce95b4c43ec91768dc6a71a4180c1c14ed13acbf9e39d796ce51c"
+      },
+      "terminal_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-same-chest-input/profile/reference-end.p2s",
+        "sha256": "a412b2f33e425b3cc603223752f9c19b38615bd9fecec95abb7569e75d853a7e"
+      },
+      "stop": [
+        4578,
+        22523960151,
+        "frame limit reached"
+      ],
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-same-chest-input/profile/PCSX2/memcards/private.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "captures": {
+        "health_orbs": {
+          "frame": 4475,
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-same-chest-input/frames/God of War II_frame04475.png",
+          "sha256": "c76d163932661bf209b934df2b3521748b5b3dfccd91f3f7ebc660365c740ad5"
+        }
+      }
+    },
+    "comparison": {
+      "matching_shared_captures": 0,
+      "shared_captures": 41,
+      "same_frame_and_cycle_stop": true,
+      "whole_snapshot_equal": false,
+      "EE_RAM_different_bytes": 82431
+    }
+  },
+  "later_resumed_checkpoint": {
+    "relative_axes": [
+      "75:lx:0:110",
+      "200:ly:0:145",
+      "224:lx:80:40",
+      "366:ly:0:111"
+    ],
+    "Reloaded": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-scout-typhon-exit/result.json",
+        "sha256": "dca19743d31dcd3ece9a528a1758cb3aa071b686afa47e52913ac61d2a96d4ae"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-scout-typhon-exit/command.json",
+        "sha256": "2b8652bae0eb758b941cf63344dc02b3a1682d2b7a46f18f8569ffc17ab2eb16"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-scout-typhon-exit/runner-process.json",
+        "sha256": "9586aba84ae2c004426ed56fdad6419141e0251f9a952df220c068b101afb050"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/state/native-gs/artifacts/25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3/ps2run",
+        "sha256": "7ab9b32b1b109e858eed50698a2ae6c4c816cbbe5d8ce9501a172ce34f16461e"
+      },
+      "initial_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/end.state",
+        "sha256": "7022defc7b1bd28bf4b59ecbe7b7ce0ae7936bff54cb9b6a6dee4a4eedc64c4c"
+      },
+      "terminal_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-scout-typhon-exit/end.state",
+        "sha256": "468883535af9c065c7793786da4771acab2161995dfb1357e1ce10aab255fa71"
+      },
+      "stop": [
+        4246,
+        20890814762,
+        "frame limit reached"
+      ],
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c220-scout-typhon-exit/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "captures": {
+        "Typhons_Cavern_caption": {
+          "frame": 4140,
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c220-scout-typhon-exit/frames/frame_04140.ppm",
+          "sha256": "a11631d2131a9fa7926a02c883d30a955bf9a0f0e530b4c39736563e98e3da12"
+        }
+      },
+      "VU1_fallback_calls": 107
+    },
+    "PCSX2": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-scout-typhon-exit/result.json",
+        "sha256": "9557c14baccc6f08390acf53915b590c5292e6a4e5c474b70dd0e7c131f0bcea"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-scout-typhon-exit/command.json",
+        "sha256": "cff3a71a06582337e4fb81e92bfc4afdf1300bd8fbd168ed549e438f6329698d"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-scout-typhon-exit/run-process.json",
+        "sha256": "8e7d968dd4f1da75c895341d9b1fee9fc7f904798679c3b36f22bf44be732729"
+      },
+      "runner": {
+        "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+        "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      },
+      "initial_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-slot7-chest-continuous/profile/reference-end.p2s",
+        "sha256": "fab271d30e5d0261aca092793392d0e8b0d44809a09dc580ac7392e629b78e42"
+      },
+      "terminal_snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-scout-typhon-exit/profile/reference-end.p2s",
+        "sha256": "ab48d8ff6a29d3beaf54c66645be6873f9dc28dfc7f56e34c04eac1dc5401a66"
+      },
+      "stop": [
+        5098,
+        25082422551,
+        "frame limit reached"
+      ],
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c220-scout-typhon-exit/profile/PCSX2/memcards/private.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "captures": {
+        "Typhons_Cavern_caption": {
+          "frame": 5025,
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c220-scout-typhon-exit/frames/God of War II_frame05025.png",
+          "sha256": "3665a7019c64c55ae210cf41757bc40fb15d59de8e6b6b68d6375be52442c72c"
+        }
+      }
+    }
+  },
+  "limits": [
+    "Both continuous runs load the PCSX2-written slot 7 through the original game menu. This does not advance Reloaded\u2019s independent write route.",
+    "Visual chest interaction and recovery match between runtimes under the same relative input sequence. No cross-runtime state or timing equivalence is asserted.",
+    "GS/Metal was headless. Sustained FPS, physical AV/input and complete campaign checks remain open."
+  ]
+}
