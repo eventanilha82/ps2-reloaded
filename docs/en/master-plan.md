@@ -793,6 +793,10 @@ stretched output does not satisfy the requirement.
   and after a 2× refresh. The extracted candidate repeats the four retail
   boots under the same local acceptance scope and ad hoc signature.
   [C240 candidate](../evidence/macos-3d972fa-candidate.json).
+  ARM64 ZIP `433b238` includes the IPU DMA fix. In a new extraction,
+  the CLI passes Metal build and run of an original ISO and matches all
+  208 DMA bytes at 1×/2× with checkout and network access denied. Inventory
+  and ad hoc signature are verified on a prepared Mac. [C295 candidate](../evidence/macos-433b238-candidate.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

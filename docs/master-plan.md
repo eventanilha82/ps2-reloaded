@@ -800,6 +800,10 @@ esticar a saída não atende ao critério.
   em 1×/2× e após refresh em 2×. A extração repete os quatro boots
   comerciais, com a mesma aceitação local e assinatura ad hoc.
   [Candidato C240](evidence/macos-3d972fa-candidate.json).
+  O ZIP ARM64 `433b238` inclui a correção DMA do IPU. Em extração nova,
+  a CLI passa o build e a execução de ISO própria em Metal e confere os
+  208 bytes do DMA em 1×/2× com checkout e rede bloqueados. Inventário e
+  assinatura ad hoc verificados no Mac preparado. [Candidato C295](evidence/macos-433b238-candidate.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

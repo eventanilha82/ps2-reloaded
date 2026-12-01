@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "C295-M7",
+  "date": "2026-12-01",
+  "scope": "Prepared macOS ARM64 host, extracted CLI and original synthetic ISO, native GS/Metal.",
+  "source_commit": "433b23827053177f0944c1f765935f330397ae4c",
+  "source_worktree_clean": true,
+  "archive": {
+    "file": "dist/ci/macos-aarch64/433b23827053177f0944c1f765935f330397ae4c-1796115665768607000/ps2-reloaded-macos-arm64-1796115421368889000.zip",
+    "sha256": "6f5bff8f59a8ff0eefb7c238e09fca99192c43fbc16f0650342322fb0c7106a8",
+    "bytes": 48620198
+  },
+  "producer_receipt": {
+    "file": "dist/ci/macos-aarch64/433b23827053177f0944c1f765935f330397ae4c-1796115665768607000/candidate-receipt.json",
+    "sha256": "0840441ae5849b0eb07020171fcb19333289cb007238422e1ec35d532d63eba4"
+  },
+  "payload_audit": {
+    "file": ".work/m7-closeout/2026-12-01/C295-macos/archive-audit.json",
+    "sha256": "692e33aa995ee80c8e360e5cb4c9f8e27d65d2d4252db840cb9662a81bf42a9a"
+  },
+  "signature": {
+    "file": ".work/m7-closeout/2026-12-01/C295-macos/arm64-signing.json",
+    "sha256": "dc34a0a3cc255f12136b50ff472f650ccd9e963c54fe3d618ebe4a8d6db2c688"
+  },
+  "extracted_cli": {
+    "report": {
+      "file": ".work/m7-closeout/2026-12-01/C295-macos/smoke/result.json",
+      "sha256": "6dbf42888bc58535f4b0e4f2acf1afbd66209caa94a55f6b1d4664f4f10f5c0b"
+    },
+    "launcher_sha256": "d5ef5c3e044d8d5a0e1e5cdd91c3273037e207c56af728d0a58a966eb119e625",
+    "verified_payload_files": 4864,
+    "closed_command_trees": 18,
+    "inner_native_process_trees_closed": 66
+  },
+  "packaged_ipu_dma": {
+    "report": {
+      "file": ".work/m7-closeout/2026-12-01/C295-macos/packaged-ipu-dma/result.json",
+      "sha256": "0b47f917262c910038b74db40c128308dc5713abe58dd08916edb537e241f350"
+    },
+    "scales": [
+      1,
+      2
+    ],
+    "cases_per_scale": 3,
+    "mailbox_bytes_per_scale": 208,
+    "checkout_and_network_denied": true
+  },
+  "previous_retail_build": {
+    "file": "docs/evidence/macos-3d972fa-candidate.json",
+    "sha256": "b2a008e28e8c05bdbe9b8992eed0e2edc0e5d8fe081f832d003b262ef027836f"
+  },
+  "limits": [
+    "C295 uses only original synthetic ISOs. Retail acceptance belongs to a separate candidate run.",
+    "Prepared Mac only. Clean-machine installation, Developer ID and notarization, physical AV, and Linux/Windows qualification have separate gates."
+  ]
+}
