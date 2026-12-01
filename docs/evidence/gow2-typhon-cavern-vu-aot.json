@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "id": "C221-M6",
+  "date": "2026-11-30",
+  "game": "God of War II SCUS_974.81",
+  "scope": "Incremental VU1 coverage after the health chest on macOS ARM64, GS/Metal 2\u00d7 headless.",
+  "chest": {
+    "file": "docs/evidence/gow2-typhon-slot7-health-chest.json",
+    "sha256": "44d6ea78d5d08591f10f24bb1a50945b578fb3e84c9247eb394b43840d7f807b"
+  },
+  "prior_vu": {
+    "file": "docs/evidence/gow2-typhon-slot7-vu-aot.json",
+    "sha256": "55446fc94a3a3a36ad4e6755b4b8cca02d767d7adcc9e93cd4b4ac945b832ed4"
+  },
+  "producer_package": {
+    "file": "docs/evidence/macos-da975cd-candidate.json",
+    "sha256": "3c959a2bf4f256c2b9f09bfb661bb636c4ef4bff2e9431ca6fc130192229af32"
+  },
+  "recordings": {
+    "previous": 293,
+    "additional_entries": 14,
+    "distinct_additional_payloads": 7,
+    "total": 307,
+    "previous_inventory": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/recordings.json",
+      "sha256": "65ba995db838ceec08cc65f53eb22423f57303237f32ffbde3e547e34d934a75"
+    },
+    "input_additions": [
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/096DEB5510E9EF62_2C30.bin",
+        "sha256": "ff2f1db7f582b996dba52106a98e82742274ae82ff107401073230705ac0c78a"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/344E484B375F01F8_3620.bin",
+        "sha256": "2aac7d7e70b575ead8ce47fba66701b347de1cf82aa60732db65e593c325a777"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/3633816AED4D28CD_3CC0.bin",
+        "sha256": "87504470123384d44f4f369664ab105033fe840167a4800a92ed1b50c9a89908"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/3825D15555816A47_3220.bin",
+        "sha256": "8ddfcc20d121de775304090563176c2b56a2a4df471feecb54cd4d9a42e98f59"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/6EAF6754F2DF1CCB_38C0.bin",
+        "sha256": "344df324c8ad491420a4232819e508b620b9ab2ce0f793e1f3814d2f304ad173"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/842BE2BC6CEAA897_3570.bin",
+        "sha256": "2aac7d7e70b575ead8ce47fba66701b347de1cf82aa60732db65e593c325a777"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/9439029EDC473733_2830.bin",
+        "sha256": "64cf7f25beae72c74d4bc05c1be73405d9f44e9f5e390b695c9eea033994bf06"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/94B4FEE1983C5EB1_28E0.bin",
+        "sha256": "64cf7f25beae72c74d4bc05c1be73405d9f44e9f5e390b695c9eea033994bf06"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/98DFA2524849DAB9_3970.bin",
+        "sha256": "344df324c8ad491420a4232819e508b620b9ab2ce0f793e1f3814d2f304ad173"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/9F9462F7D0CAC3CF_32D0.bin",
+        "sha256": "8ddfcc20d121de775304090563176c2b56a2a4df471feecb54cd4d9a42e98f59"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/AF79E0F12877BC5B_3C10.bin",
+        "sha256": "87504470123384d44f4f369664ab105033fe840167a4800a92ed1b50c9a89908"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/D43192DFC40819EF_2ED0.bin",
+        "sha256": "5a7caf950f746e4f8c34196cd38538e6bc9927132c9e1bcc8f6c1ebc6ff41fc9"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/DE650D7209125A2B_2F80.bin",
+        "sha256": "5a7caf950f746e4f8c34196cd38538e6bc9927132c9e1bcc8f6c1ebc6ff41fc9"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/vu-records/F538FF07A35D39F3_2B80.bin",
+        "sha256": "ff2f1db7f582b996dba52106a98e82742274ae82ff107401073230705ac0c78a"
+      }
+    ]
+  },
+  "build": {
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/command.json",
+      "sha256": "3f6758282d18c46ec0ade5a2a80900cb95d9d1069ae6f3bc05b495b31a5214b9"
+    },
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/build-result.json",
+      "sha256": "67178e8d324d368b965d93a002f0ff94b413a76131cbad146fd0b606a85b4ba8"
+    },
+    "receipt": {
+      "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/compile-vu.stdout",
+      "sha256": "b3392d0cca3f39197698342e8297297ddc865461668dae2ec97f45aa68364b89"
+    },
+    "verify": {
+      "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/verify.stdout",
+      "sha256": "481fb3c72e0fea15e44238188f19915492c2671aeb35285c3fdffd64f27b1419"
+    },
+    "processes": {
+      "initial": {
+        "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/initial-process.json",
+        "sha256": "c6b7f8126d99a6d335860ea3f5ad6cf0711a612b8b17b50325ce4b200c21622e"
+      },
+      "incremental": {
+        "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/compile-vu-process.json",
+        "sha256": "bd840fd3857d5fd901db1e4d91d5a98ecc6332686b45e96e0399c59d94a74fc7"
+      },
+      "verify": {
+        "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/verify-process.json",
+        "sha256": "c039db73f33f49d6338693b60f80168546a4a310b81e3d13a33450709332bfc2"
+      }
+    }
+  },
+  "cavern_replay": {
+    "baseline": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/result.json",
+        "sha256": "1a073010e085c0d5d9d81b655c8a94d3c7e219e27fae1f0640567fc2dd04af72"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/command.json",
+        "sha256": "01e5aa53492652d51045975fd7d89b671ebe4ced7f5cac6bfa2d3327ef4197d2"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-record/runner-process.json",
+        "sha256": "2c85541af71b629fd09cf362a5a187b3a26b0b90f4c68165ad1f09b79b9ea4e1"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/state/native-gs/artifacts/25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3/ps2run",
+        "sha256": "7ab9b32b1b109e858eed50698a2ae6c4c816cbbe5d8ce9501a172ce34f16461e"
+      },
+      "stop": [
+        4246,
+        20890814762,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 107,
+      "controller_schedule": [
+        [
+          "--axis",
+          "3801:lx:0:110"
+        ],
+        [
+          "--axis",
+          "3926:ly:0:145"
+        ],
+        [
+          "--axis",
+          "3950:lx:80:40"
+        ],
+        [
+          "--axis",
+          "4092:ly:0:111"
+        ]
+      ]
+    },
+    "incremental": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-aot/result.json",
+        "sha256": "bc2e2a5c60fbfdf05c6be57e8d841dd7a635f0b756d753470e762760fdfa10ca"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-aot/command.json",
+        "sha256": "7bec77ae8f204c5140bc589b07fd81c08e943613640af8174f5b9ac1d81e5823"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-cavern-aot/runner-process.json",
+        "sha256": "5efb7c249c713833eb2fa69101e75a65a207aab85aea4a5535c49a3f58efd877"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/state/native-gs/artifacts/b8a6ede45787c0eab9d498bd6df802185e61f2d8ae4904c134326944dd584054/ps2run",
+        "sha256": "85b6202fdbd29ea2716f269acb2910b4948aa43a7f205f4baf55c582fb644210"
+      },
+      "stop": [
+        4246,
+        20890814762,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 0,
+      "controller_schedule": [
+        [
+          "--axis",
+          "3801:lx:0:110"
+        ],
+        [
+          "--axis",
+          "3926:ly:0:145"
+        ],
+        [
+          "--axis",
+          "3950:lx:80:40"
+        ],
+        [
+          "--axis",
+          "4092:ly:0:111"
+        ]
+      ]
+    },
+    "shared_initial_snapshot": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c220-slot7-chest-continuous/end.state",
+      "sha256": "7022defc7b1bd28bf4b59ecbe7b7ce0ae7936bff54cb9b6a6dee4a4eedc64c4c"
+    },
+    "matching_frame_count": 26,
+    "matching_final_state_SHA256": "468883535af9c065c7793786da4771acab2161995dfb1357e1ce10aab255fa71",
+    "matching_PCM": {
+      "bytes": 1665684,
+      "sha256": "7b4f750e843dd4091591808c36f586e4dac1d266474ca6e25f149903ea4ca563"
+    },
+    "matching_card_SHA256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f",
+    "start_frame": 3726,
+    "identical_final_frame_cycle_reason_and_input": true
+  },
+  "cold_slot7_regression": {
+    "baseline": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c217-slot7-c210-record/result.json",
+        "sha256": "a80a939035b778cd7049392df16b6a4e2936cd15ca9fa29ff191972ea82f56a0"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c217-slot7-c210-record/command.json",
+        "sha256": "66d88a51f8845033aa2a4bf7787cabc8c6ae35393e4853228ab36e197b0453a8"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c217-slot7-c210-record/runner-process.json",
+        "sha256": "b5da0a56b152b73455cd4ebcde10093b06c8ddb7d3b46c97c949d8235a04a1c9"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/state/native-gs/artifacts/25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3/ps2run",
+        "sha256": "7ab9b32b1b109e858eed50698a2ae6c4c816cbbe5d8ce9501a172ce34f16461e"
+      },
+      "stop": [
+        2700,
+        13284309242,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 0,
+      "controller_schedule": [
+        [
+          "--press",
+          "650:down:6"
+        ],
+        [
+          "--press",
+          "740:cross:6"
+        ],
+        [
+          "--press",
+          "1050:right:8"
+        ],
+        [
+          "--press",
+          "1200:cross:6"
+        ]
+      ]
+    },
+    "incremental": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-slot7-aot-control/result.json",
+        "sha256": "6fc2ce128a2d617c4c7ce51d08fa16c4865d8cc500d2ce85d71e3eff1f7ad646"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-slot7-aot-control/command.json",
+        "sha256": "0b2fe55cece3302dd4255c608aaf8b5ecc2e5aabf28fd05659687f91056374ff"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/n-c221-slot7-aot-control/runner-process.json",
+        "sha256": "969dfddb2ae08ca21262b57d60a102907e76c5aa457260c2eb5b1b071d917900"
+      },
+      "runner": {
+        "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/state/native-gs/artifacts/b8a6ede45787c0eab9d498bd6df802185e61f2d8ae4904c134326944dd584054/ps2run",
+        "sha256": "85b6202fdbd29ea2716f269acb2910b4948aa43a7f205f4baf55c582fb644210"
+      },
+      "stop": [
+        2700,
+        13284309242,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 0,
+      "controller_schedule": [
+        [
+          "--press",
+          "650:down:6"
+        ],
+        [
+          "--press",
+          "740:cross:6"
+        ],
+        [
+          "--press",
+          "1050:right:8"
+        ],
+        [
+          "--press",
+          "1200:cross:6"
+        ]
+      ]
+    },
+    "shared_initial_snapshot": null,
+    "matching_frame_count": 36,
+    "matching_final_state_SHA256": "c51d1faccd9959349490c523886217e01d7e609259da27b0879e877f385f686d",
+    "matching_PCM": {
+      "bytes": 8648636,
+      "sha256": "152ac9bd36f3fe5c5c64f0ec9af1305afdc377c0b7feaa68b7e93e7146757b20"
+    },
+    "matching_card_SHA256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f",
+    "start_frame": 0,
+    "identical_final_frame_cycle_reason_and_input": true
+  },
+  "limits": [
+    "The 520-frame cavern replay starts at the Reloaded checkpoint after the green chest.",
+    "Both controls use the PCSX2-written slot-7 card. Each runner uses its own isolated copy.",
+    "This pair extends the C210 build with the same da975cd package and GS source archive.",
+    "PCM equality is offline. Physical AV, window transitions, FPS and campaign acceptance remain open."
+  ]
+}

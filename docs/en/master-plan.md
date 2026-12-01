@@ -493,6 +493,11 @@ and full campaigns explicit.
   The C210 runner also loads slot 7 in headless Metal 2×. Over the same
   2,700 frames, interpreted calls fall from 1,608,578 to zero and outputs
   match. [C217](../evidence/gow2-typhon-slot7-vu-aot.json).
+  At the entrance to Typhon's Cavern after the chest, 14 new recordings
+  bring the C210 set to 307 and eliminate 107 interpreted calls. The 520-frame
+  replay and a regression from slot-7 boot preserve whole state, PCM,
+  cycles, card, and 62 captures with headless Metal 2×.
+  [C221](../evidence/gow2-typhon-cavern-vu-aot.json).
   The Eastern Ramparts bridge adds one program through the existing compiler:
   628 recordings/705 functions, preserving all previous 704. Two 2× pairs
   retain state/PCM/cycles/image/card, with VU 59→0 in the positive and a

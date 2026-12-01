@@ -490,6 +490,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O runner do C210 também carrega o slot 7 em Metal 2× sem janela. Na mesma
   sequência de 2.700 quadros, as chamadas interpretadas passam de 1.608.578
   a zero e as saídas coincidem. [C217](evidence/gow2-typhon-slot7-vu-aot.json).
+  Na entrada de Typhon's Cavern após o baú, 14 novas gravações ampliam o
+  conjunto do C210 para 307 e zeram 107 chamadas interpretadas. O replay de 520
+  quadros e o controle desde o boot do slot 7 preservam estado inteiro,
+  PCM, ciclos, cartão e 62 capturas em Metal 2× sem janela.
+  [C221](evidence/gow2-typhon-cavern-vu-aot.json).
   A ponte de Eastern Ramparts acrescenta um programa pelo compilador
   existente: 628 gravações/705 funções, preservando as 704 anteriores.
   Dois pares em 2× conservam estado/PCM/ciclos/imagem/card, com VU 59→0 no
