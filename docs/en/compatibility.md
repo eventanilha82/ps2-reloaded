@@ -58,6 +58,9 @@ Both runtimes open the red chest, return to the snow, and reach Prometheus's
 cutscene. The IPU input DMA fix lets Reloaded finish the cutscene and receive
 Rage of the Titans, as in PCSX2. The 2× replay runs from the pulley to the
 award in one process. [C286–C294](../evidence/ipu-dma-normal-zero.json).
+After the award, the same relative inputs in each segment progress through
+the Rage of the Titans tutorial, activate the ability, and produce attacks
+with visible hit counts in both runtimes. [C296–C300](../evidence/gow2-post-prometheus-rage.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

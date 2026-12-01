@@ -471,6 +471,13 @@ open while independent work may continue.
   gameplay and receives Rage of the Titans, as in PCSX2. Three synthetic
   cases cover channel 4 counter semantics.
   [Stall](../evidence/gow2-prometheus-cutscene-ipu.json) · [Fix](../evidence/ipu-dma-normal-zero.json).
+  After the award, Cross opens the tutorial, L3 + R3 activates Rage of
+  the Titans, and 18 Square, Square, Triangle trios reach active combat in
+  both runtimes. The single-process Reloaded replay matches all nine shared
+  captures, the full snapshot, and cycles from the restored chain. In
+  PCSX2, both recordings contain the same 1,710 pad rows and cycles match.
+  Two of nine captures repeat and 792,218 bytes of EE RAM differ in the
+  final snapshot. [C296–C300](../evidence/gow2-post-prometheus-rage.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
@@ -589,6 +596,12 @@ and full campaigns explicit.
   410 recordings. The 9,528- and 420-frame Metal 2× replays reduce 7,562 and
   786 interpreted VU1 calls to zero. Whole state, PCM, card, cycles, and all
   33 captures match within the pairs. [C272](../evidence/gow2-typhon-post-bane-vu-aot.json).
+  After Prometheus, the extracted C295 CLI uses `compile-vu` to combine
+  the same 23 recordings with the DMA-corrected runtime. The recordings
+  cover all 19 observed programs by each entry's reachable instructions.
+  The 1,708-frame Metal 2× replay reduces 10,808 interpreted calls to zero
+  and matches all nine captures, full snapshot, cycles, and card.
+  [C300](../evidence/gow2-post-prometheus-rage.json).
   The Eastern Ramparts bridge adds one program through the existing compiler:
   628 recordings/705 functions, preserving all previous 704. Two 2× pairs
   retain state/PCM/cycles/image/card, with VU 59→0 in the positive and a

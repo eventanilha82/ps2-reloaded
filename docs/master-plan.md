@@ -471,6 +471,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   roldana volta ao gameplay e recebe Rage of the Titans, como no PCSX2.
   Três casos sintéticos conferem a semântica do canal 4.
   [Parada](evidence/gow2-prometheus-cutscene-ipu.json) · [Correção](evidence/ipu-dma-normal-zero.json).
+  Após a concessão, ✕ abre o tutorial, L3 + R3 ativa Rage of the Titans e
+  18 trios de Quadrado, Quadrado e Triângulo levam ao combate nos dois
+  runtimes. Comparando um processo com a cadeia de retomadas, o Reloaded
+  repete as nove capturas em comum, o snapshot inteiro e os ciclos. No
+  PCSX2, os dois roteiros gravam as mesmas 1.710 linhas de controle e os
+  ciclos coincidem. Duas das nove capturas se repetem e 792.218 bytes de
+  RAM do EE divergem no estado final. [C296–C300](evidence/gow2-post-prometheus-rage.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
@@ -591,6 +598,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   passam de 7.562 e 786 chamadas interpretadas de VU1 a zero. Estado
   inteiro, PCM, cartão, ciclos e as 33 capturas coincidem nos pares.
   [C272](evidence/gow2-typhon-post-bane-vu-aot.json).
+  Após Prometeu, as mesmas 23 gravações entram no runtime com a correção
+  DMA pelo `compile-vu` da CLI extraída do ZIP C295. Elas cobrem os 19
+  programas observados segundo as instruções alcançáveis de cada entrada.
+  O replay de 1.708 quadros em Metal 2× passa de 10.808 chamadas
+  interpretadas a zero e repete as nove capturas, o snapshot inteiro, os
+  ciclos e o cartão. [C300](evidence/gow2-post-prometheus-rage.json).
   A ponte de Eastern Ramparts acrescenta um programa pelo compilador
   existente: 628 gravações/705 funções, preservando as 704 anteriores.
   Dois pares em 2× conservam estado/PCM/ciclos/imagem/card, com VU 59→0 no

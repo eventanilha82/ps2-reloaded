@@ -58,6 +58,9 @@ Os dois runtimes abrem o baú vermelho, voltam à neve e chegam à cena de
 Prometeu. A correção do DMA de entrada do IPU permite ao Reloaded terminar
 a cinemática e receber Rage of the Titans, como no PCSX2. O replay 2× vai da
 roldana à habilidade em um processo. [C286–C294](evidence/ipu-dma-normal-zero.json).
+Depois da concessão, os mesmos comandos relativos por trecho passam pelo
+tutorial de Rage of the Titans, ativam a habilidade e produzem golpes
+com contagem de acertos nos dois runtimes. [C296–C300](evidence/gow2-post-prometheus-rage.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

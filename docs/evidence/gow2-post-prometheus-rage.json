@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "id": "C296-C300-M5",
+  "date": "2026-12-01",
+  "serial": "SCUS_974.81",
+  "scope": "GoW II after Prometheus, headless GS/Metal 2x and PCSX2 software GS. Same relative pad controls per paired segment.",
+  "ipu_fix": {
+    "file": "docs/evidence/ipu-dma-normal-zero.json",
+    "sha256": "36874105a7e2246237020ee53f2f6d73a111f7f877f60c2ae4b2cc9ef8bb3d37"
+  },
+  "recordings_origin": {
+    "file": "docs/evidence/gow2-typhon-post-bane-vu-aot.json",
+    "sha256": "56133f89921cf9f700505709ec1d13ad1c806d5454a1dccc023c6929335a361b"
+  },
+  "launcher_package": {
+    "file": "docs/evidence/macos-433b238-candidate.json",
+    "sha256": "5eca55a8a22330d7a78009d4f47ffeda1de4e0ee14a4f3d0a20c064a7a3f394c"
+  },
+  "sequence": {
+    "dismiss": {
+      "native": {
+        "report": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c296-rage-dismiss/result.json",
+          "sha256": "c4ce897115adf11e0079685da48c6ad22ac7bf0cf732a777e542ff61a343d85d"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c296-rage-dismiss/command.json",
+          "sha256": "64bc25f7129e094eebf5b952b621fe2a2f057e70ef62d2aa5f353f825b3c42e7"
+        },
+        "frames": [
+          14669,
+          14999
+        ],
+        "stop": [
+          14999,
+          73796865123,
+          "frame limit reached"
+        ],
+        "witness": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c296-rage-dismiss/frames/frame_14820.ppm",
+          "sha256": "952ebee022ab3282a56d0ce48bc55946b173f323248cf42c4552206601939961"
+        }
+      },
+      "pcsx2": {
+        "report": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c296-rage-dismiss/result.json",
+          "sha256": "5f3eb89a1ce891a51d6020bbd588b58673113a5fe213852eb500748e054703af"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c296-rage-dismiss/command.json",
+          "sha256": "2b1f7ea64b07840bb00c430cffe645aacd78af14f356c4b2768149e8c0c30241"
+        },
+        "frames": [
+          15430,
+          15760
+        ],
+        "stop": [
+          15760,
+          77540742645,
+          "frame limit reached"
+        ],
+        "witness": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c296-rage-dismiss/frames/God of War II_frame15600.png",
+          "sha256": "c17a58f96852eb5e0214b2d3bfddff514183e0f95314fb04887e3e2aecc92313"
+        }
+      },
+      "relative_button_pulses": [
+        "10:cross:12"
+      ]
+    },
+    "activate": {
+      "native": {
+        "report": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c297-rage-activate/result.json",
+          "sha256": "da3dbf282991729c5aa26054a2f4c6237d5a758dc66a1fb75b99d267d0a9a049"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c297-rage-activate/command.json",
+          "sha256": "1403d02d6f7eea42b3269218dadb40a0ec91b5f514aec257cd2b375edcc0e744"
+        },
+        "frames": [
+          14998,
+          15298
+        ],
+        "stop": [
+          15298,
+          75267981002,
+          "frame limit reached"
+        ],
+        "witness": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c297-rage-activate/frames/frame_15040.ppm",
+          "sha256": "b6f9781eed0b1f8bd9ec4d678cdeb643349a1199b9d15a47a1928c4e83d998c2"
+        }
+      },
+      "pcsx2": {
+        "report": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c297-rage-activate/result.json",
+          "sha256": "c6ed40d2cd912ea05a2e301f63d394bbe21f371c4adc9b1fdc6e5116f2ff7670"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c297-rage-activate/command.json",
+          "sha256": "3adc097eff9d09f53111fd14af585c1d02f61b71d37a82b1947080210000be5e"
+        },
+        "frames": [
+          15760,
+          16060
+        ],
+        "stop": [
+          16060,
+          79016778645,
+          "frame limit reached"
+        ],
+        "witness": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c297-rage-activate/frames/God of War II_frame15800.png",
+          "sha256": "d77631ec44fecf2c385ab71c44ffac30ab496c8546af96313b17c5080b7a8332"
+        }
+      },
+      "relative_button_pulses": [
+        "15:l3:12",
+        "15:r3:12"
+      ]
+    },
+    "combat": {
+      "native": {
+        "report": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c298-rage-combat/result.json",
+          "sha256": "5c23d13ba556e75516affa9096b0143b0e9448dd7aa1e0e4a17543f35886e521"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c298-rage-combat/command.json",
+          "sha256": "68061f28373b146b4994a34559376a1f728f413774d19ccaba61c8c19cbd3fdd"
+        },
+        "frames": [
+          15297,
+          16377
+        ],
+        "stop": [
+          16377,
+          80576790486,
+          "frame limit reached"
+        ],
+        "witness": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c298-rage-combat/frames/frame_16020.ppm",
+          "sha256": "e577d4e4e51ce009c7cca9ee5c9a6cbf9100443fd9c56dcb3fa10fa08ddc9bd6"
+        }
+      },
+      "pcsx2": {
+        "report": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c298-rage-combat/result.json",
+          "sha256": "51f80f440b2ef432ed30e62b90fffdaee92c26b74a198cb8f2df151589dba3fa"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c298-rage-combat/command.json",
+          "sha256": "5d24ea014c306e13356087fa6fe83610392f95c4231000dc98a6003372481d01"
+        },
+        "frames": [
+          16060,
+          17140
+        ],
+        "stop": [
+          17140,
+          84330508245,
+          "frame limit reached"
+        ],
+        "witness": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c298-rage-combat/frames/God of War II_frame17100.png",
+          "sha256": "cc1a820301cfb28d9650331a906e9409088d90aed20301ef3f7b393ce07a4e29"
+        }
+      },
+      "relative_button_pulses": {
+        "first_frame": 5,
+        "interval_frames": 20,
+        "duration_frames": 6,
+        "count": 54,
+        "repeat": [
+          "square",
+          "square",
+          "triangle"
+        ]
+      }
+    }
+  },
+  "continuous_vs_chain": {
+    "n": {
+      "report": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c299-rage-continuous/result.json",
+        "sha256": "e3abe6bd850722f2fdf41d4bbb58c8badcd35748c5e934462b72be568fd7966e"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c299-rage-continuous/command.json",
+        "sha256": "c07a9087f795a9de6e8fbd8a745264fb95238e7d8d0634474bef0db73fa64405"
+      },
+      "frames": [
+        14669,
+        16377
+      ],
+      "stop": [
+        16377,
+        80576790486,
+        "frame limit reached"
+      ],
+      "common_final_segment_captures": 6,
+      "equal_final_segment_captures": 6,
+      "common_chain_captures": 9,
+      "equal_chain_captures": 9,
+      "whole_snapshot_equal": true,
+      "same_stop_as_chain": true
+    },
+    "r": {
+      "report": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c299-rage-continuous/result.json",
+        "sha256": "bdfe7aedfde174b5e9bdc5ee36b0a63f78f7b9730ba7e9aa3909fe6c590c5d96"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c299-rage-continuous/command.json",
+        "sha256": "569e73bdcac04485aa80a00dfca6abbc70ab0ab37e9de6f9a64cab7d5b98ef61"
+      },
+      "frames": [
+        15430,
+        17140
+      ],
+      "stop": [
+        17140,
+        84330508245,
+        "frame limit reached"
+      ],
+      "common_final_segment_captures": 6,
+      "equal_final_segment_captures": 0,
+      "common_chain_captures": 9,
+      "equal_chain_captures": 2,
+      "whole_snapshot_equal": false,
+      "same_stop_as_chain": true,
+      "identical_recorded_pad_rows": {
+        "frames": 1710,
+        "bytes": 61560,
+        "sha256": "8e63b4998b793f80f3e73dad92bca13c83edb7530775da0af10cd5e0a5e410ff"
+      },
+      "changed_terminal_snapshot_bytes": {
+        "eeMemory.bin": 792218,
+        "iopMemory.bin": 24409,
+        "vu1Memory.bin": 9244,
+        "SPU2.bin": 67756,
+        "GS.bin": 1383914
+      },
+      "first_shared_capture_that_differs": 15840
+    }
+  },
+  "vu1_coverage": {
+    "build_and_replay": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/C300-rage-vu-final/result.json",
+      "sha256": "7250146653b34102a10d5da857c235e49f59166a6b010b4178f4dcbcc789c81f"
+    },
+    "reachable_code_proof": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/C300-rage-vu-final/reachable-recordings.json",
+      "sha256": "7d6b793c63bc2ac25be21a47834c24a43af72870f3dc78c328fbd0e6f77bbfc9"
+    },
+    "observed_recordings_matched": 19,
+    "merged_recordings": 23,
+    "retained_total": 410,
+    "interpreted_before": 10808,
+    "interpreted_after": 0,
+    "equal_captures": 9,
+    "equal_full_snapshot_cycles_and_card": true
+  },
+  "limits": [
+    "The controls reach active combat in both engines. Exact cross-engine state and campaign progression beyond the fight remain open.",
+    "The VU1 comparison is within Reloaded. Physical audio, window transitions and sustained FPS have separate gates."
+  ]
+}
