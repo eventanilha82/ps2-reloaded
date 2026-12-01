@@ -211,9 +211,15 @@ open while independent work may continue.
   differ at +401/+405/+425 (2/91 in Reloaded, 0/100 in PCSX2). Removing Square
   and Triangle yields 0/100 in Reloaded at +425. The native probe records the
   0→2 and 100→91 writes. Final state, PCM, cycles and card match the untraced
-  C320 replay with the same attacks. The equivalent PCSX2 trace and cause
-  remain open.
-  [C317–C321](../evidence/gow1-hydra-cadence-renderers.json).
+  C320 replay with the same attacks. The broad PCSX2 memcheck changed RAM.
+  The probe at three selected `SW` instructions preserves 13 of the 16 C320
+  state members, including EE/IOP RAM and PAD. PCSX2 writes zero to the
+  counter at +204. The two Reloaded writes, 0 and 2, share the reference
+  return address. In the stock replays, meters 2 and 3 reach 100 at
+  +204 in PCSX2 and +207 in Reloaded. The controls without Square and Triangle
+  also read 100 at those samples. Between +396 and +397, the counter and
+  meter 2 change from 0/100 to 2/91 in Reloaded. Both PCSX2 readbacks show
+  0/100. The cause remains open. [C317–C325](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

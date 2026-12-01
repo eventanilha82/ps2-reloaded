@@ -214,8 +214,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   (2/91 no Reloaded, 0/100 no PCSX2). Sem Quadrado e Triângulo, o Reloaded
   lê 0/100 em +425. A sonda nativa registra as escritas 0→2 e 100→91 com
   estado final, PCM, ciclos e cartão iguais aos do replay C320 com os mesmos
-  ataques e sem a sonda. O rastreio equivalente no PCSX2 e a causa seguem abertos.
-  [C317–C321](evidence/gow1-hydra-cadence-renderers.json).
+  ataques e sem a sonda. No PCSX2, o memcheck geral alterou a RAM. A sonda
+  de três instruções `SW` preserva 13 dos 16 membros do estado C320, incluindo
+  RAM EE/IOP e PAD. Em +204, o PCSX2 regrava zero no contador. As duas
+  escritas do Reloaded, 0 e 2, compartilham o endereço de retorno da referência.
+  Nos replays sem sonda, os medidores 2 e 3 chegam a 100 em +204 no PCSX2
+  e +207 no Reloaded. Os controles sem Quadrado e Triângulo também leem 100
+  nesses pontos. Entre +396 e +397, contador e medidor 2 mudam de 0/100 para
+  2/91 no Reloaded. O PCSX2 lê 0/100 nos dois. A causa segue aberta.
+  [C317–C325](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

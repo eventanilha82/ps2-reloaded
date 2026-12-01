@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "id": "C317-C321-M5",
+  "id": "C317-C325-M5",
   "date": "2026-12-01",
-  "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, a renderer-only control, full-frame comparisons, guest HUD readbacks and native write tracing.",
+  "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
     "input_and_C307_seed_bundle": "docs/evidence/gow1-hydra-input-controls.json",
     "slot4_C303_C304_checkpoints": "docs/evidence/gow1-hydra-upper-deck.json",
@@ -179,6 +179,7 @@
       [1618, "HitCounter_Value", 0, 2, "0x001daa5c", "0x001daba8"],
       [1619, "EnemyMeter_Value2", 100, 91, "0x001d04e8", "0x001d04e8"]
     ],
+    "counter_write_records_in_shared_PC_context_and_RA": [[1237, 0, 0], [1618, 0, 2]],
     "hit_counter_static_candidate": {
       "callsite": "0x001daba0",
       "callee": "0x001b9828",
@@ -189,11 +190,105 @@
     "full_state_PCM_cycles_card_HUD_and_pad_equal_to_untraced_C320_native": true,
     "closed_process_groups": 1
   },
+  "c322": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C322-reference-writer.py",
+      "sha256": "5dcef17c306bccd4f4d128af3c8f3cecd4cd6a66e6218e4924a0f87ebfd346d6"
+    },
+    "rejected_run_receipts": {
+      "file": ".work/m7-closeout/2026-12-01/C322-reference-writer-failure-31984.zip",
+      "sha256": "9443b84e0a17eeea5d677aa3af66fcd14722e075dcaf3218a1776d578cbf6fdb"
+    },
+    "scope": "PCSX2 SW private relink. A broad diagnostic memcheck preserved the stop and card but changed the guest state. Logs from the traced arm were used only to select the three C323 probe sites.",
+    "stop_both_arms": [8108, 39892009005, "frame limit reached"],
+    "unchanged_members_vs_stock_C320": {"control": 13, "with_memcheck": 8, "checked": 16},
+    "guest_memory_changes_with_memcheck": ["eeMemory.bin", "iopMemory.bin", "eeHwRegs.bin", "vu1Memory.bin"],
+    "closed_process_groups": 2
+  },
+  "c323": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C323-reference-selected-writes.py",
+      "sha256": "7573505359ea7ea937ba67959ff76e5cece37b2b77950f641f80110023d67b2d"
+    },
+    "receipts_and_trace": {
+      "file": ".work/m7-closeout/2026-12-01/C323-reference-selected-writes.zip",
+      "sha256": "d7e85592fd48f0918a8c6e06c0dceb1795af7cccbb42395b0ebd8422b62dd282",
+      "summary_member": "summary.json",
+      "summary_sha256": "81c33250ba0a15e5913799dc0a49775389a8d79e338c6abe7421c31e2ee40eea",
+      "trace_member": "C309-ref-c323-trace/run.log"
+    },
+    "original_core_archive_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "diagnostic_runner_SHA256_both_arms": "2210708c98d965c4d45573ed8a87ec9ff9c68527db313e67091b7e9ea240e0e8",
+    "private_host_and_recompiler_probe_diff_SHA256": "a14e18d5be8edcbc05b955967ccc323c6062469b8b344185307a26f10aaa758c",
+    "replay_movie_SHA256": "ad8d84a92bc07353aca20e690420fd103547736d87497b6ae739ab4805467a7e",
+    "replay_movie_rows": 545,
+    "stop_both_arms": [8108, 39892009005, "frame limit reached"],
+    "unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "differing_members_vs_stock_C320_in_each_arm": ["PCSX2 Internal Structures.dat", "SPU2.bin", "GS.bin"],
+    "clock_HUD_and_pad_readbacks_match_stock_C320_in_each_arm": true,
+    "observed_SW_columns": ["PC", "guest_ELF_word", "field", "count"],
+    "observed_SWs": [
+      ["0x001b98b4", "0xae060048", "HitCounter_Value", 1],
+      ["0x001b9a4c", "0xae120020", "EnemyMeter_Value2", 203],
+      ["0x001d052c", "0xae130020", "EnemyMeter_Value2", 222]
+    ],
+    "reference_HitCounter_Value_SW": {
+      "PC": "0x001b98b4",
+      "RA": "0x001daba8",
+      "frame": 7887,
+      "relative_frame": 204,
+      "old_new_values": [0, 0]
+    },
+    "reference_EnemyMeter_Value2_change": {"PC": "0x001d052c", "frame": 7887, "old_new_values": [0, 100]},
+    "closed_process_groups": 2
+  },
+  "c324": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C324-hydra-hit-transition.py",
+      "sha256": "d710300da02b4ae405b5ffcff5d0afdf7754095b5bb94cab056002040a2c9fc6"
+    },
+    "receipts_and_readbacks": {
+      "file": ".work/m7-closeout/2026-12-01/C324-hydra-hit-transition.zip",
+      "sha256": "a9f47de4ddf5a3ce1d63579cbaaae0d833d15b1abc254e82cf623baa22d114d1",
+      "summary_member": "summary.json",
+      "summary_sha256": "8e1eefa08b34a5b5c566220a315024c8942bfe09507771ebdf2f3d256b51dc48"
+    },
+    "scope": "Uninstrumented runners, independently restored from C307. Adjacent saved frames bracket a native transition. C323 supplies the reference event's relative sample range.",
+    "readback_columns": ["HitCounter_Value", "EnemyMeter_Value2", "EnemyMeter_Value3", "HealthMeter_Value"],
+    "saved_frame_bracket_relative_to_C307": [396, 397],
+    "selected_readbacks": {
+      "204": {"reloaded": [0, 0, 0, 53], "pcsx2": [0, 100, 100, 53]},
+      "396": {"reloaded": [0, 100, 100, 53], "pcsx2": [0, 100, 100, 53]},
+      "397": {"reloaded": [2, 91, 100, 53], "pcsx2": [0, 100, 100, 53]}
+    },
+    "closed_process_groups": 14
+  },
+  "c325": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C325-hydra-entry-phase.py",
+      "sha256": "947cf60fb7add7afcc42cd32fb82a2f7dd1a8b23ada033068940c120d75cfc08"
+    },
+    "receipts_and_readbacks": {
+      "file": ".work/m7-closeout/2026-12-01/C325-hydra-entry-phase.zip",
+      "sha256": "3be3e63be7d3f91af04a984e0fa86d6a6ac9537c7f51cb99e6d16a9a8982c56b",
+      "summary_member": "summary.json",
+      "summary_sha256": "3513db563b9ca4946726389362fde9f0ac771775bdecc228a7efa5d50c7937b6"
+    },
+    "scope": "Stock runners from their own C307 snapshots. Values sampled around initialization with and without the scheduled Square and Triangle presses.",
+    "readback_columns": ["relative_saved_frame", "HitCounter_Value", "EnemyMeter_Value2", "EnemyMeter_Value3", "HealthMeter_Value"],
+    "stock_reloaded_with_attacks": [[206, 0, 0, 0, 53], [207, 0, 100, 100, 53]],
+    "stock_pcsx2_with_attacks": [[203, 0, 0, 0, 53], [204, 0, 100, 100, 53]],
+    "stock_pcsx2_with_attacks_plus_204_source": "C324 reference snapshot",
+    "stock_without_square_and_triangle": {"reloaded": [207, 0, 100, 100, 53], "pcsx2": [204, 0, 100, 100, 53]},
+    "closed_new_process_groups": 5
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
     "Equal counter increments sample scheduler cadence. Absolute phase, job contents, guest state and collision outcomes remain open.",
-    "The HUD divergence reaches guest data. PS2_WATCH records native writes with the runtime's PC context. The precise dynamic store and equivalent PCSX2 writer trace remain open, as do entity health, world positions and root cause.",
+    "C323 observes three selected ordinary PCSX2 stores. The two replays preserve the compared guest members and endpoint. Other write sites and the complete state history remain outside that comparison.",
+    "The native PS2_WATCH records the runtime's PC context. One native 0-to-0 write and a later 0-to-2 write use the same return address. The exact dynamic native store, entity health, world positions and root cause remain open.",
+    "Each run uses its own C307 origin. The controls without attack buttons check the initialized values at their sampled frames. The exact initialization transition in those controls remains unsampled.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
