@@ -41,6 +41,11 @@ contínuo desde o menu do slot 7. O PCSX2 chega à mesma plataforma por
 retomadas. Os dois runtimes baixam a ponte de pedra e confirmam Typhon's Bane
 com os mesmos comandos relativos de subida. No ensaio com disparos do
 Reloaded, a descida chega à base da rampa. [C247](evidence/gow2-typhon-platform.json) · [C250–C251](evidence/gow2-typhon-platform-bridge.json) · [C253–C256](evidence/gow2-typhon-bane.json).
+Depois dos disparos e da descida no PCSX2, os mesmos comandos relativos
+levam os dois runtimes ao encontro com os guardas. Os desfechos do primeiro
+ensaio de combate diferem. A partir das respectivas derrotas, ambos voltam
+ao tutorial do arco. Uma rota do Reloaded chega ao primeiro balanço sobre
+o vão. [C258–C262](evidence/gow2-typhon-guard-encounter.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

@@ -1,0 +1,479 @@
+{
+  "schema": 1,
+  "id": "C258-C262-M5",
+  "date": "2026-12-01",
+  "scope": "GoW II SCUS_974.81, Reloaded Metal 2x and PCSX2 1x software GS without windows, copied slot 7.",
+  "previous_bane_evidence": {
+    "file": "docs/evidence/gow2-typhon-bane.json",
+    "sha256": "64779856d4e16c4f3a89daaab0a389f3b34e8d6a7a526b2fdd381aae421f7aee"
+  },
+  "drivers": {
+    "compose_reference_descent": {
+      "file": ".work/m5-campaign/2026-11-30/C194/c258-bane-reference.py",
+      "sha256": "a23b80be4c430c35fe7f76d8b0458740b7fe7228ff47c70bb660212f3fc6d00b"
+    },
+    "verify": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/c260-evidence.py",
+      "sha256": "27ff04812a8f13529483a949ac23d9b141f92b13cda662de19ce958964391ea3"
+    }
+  },
+  "pcsx2_bow_and_descent": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c258-bane-descent/result.json",
+      "sha256": "929372078b71631fdb05093950baf476643d0fa6ccbc2dbd9c8ea9ab4d06ec62"
+    },
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c258-bane-descent/command.json",
+      "sha256": "23fd760732e6f0aa5ef623d77169a8b94d24a662fb79b0a1ef7c6257dbeddf3d"
+    },
+    "process": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c258-bane-descent/run-process.json",
+      "sha256": "d3eb8650cb5ea8494a9f4b2c9e53ea989d6e0db0300eceb5c0d8749dfd0c0c87"
+    },
+    "stop": [
+      18986,
+      93413049111,
+      "frame limit reached"
+    ],
+    "images": {
+      "bow_projectile": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c258-bane-descent/frames/God of War II_frame17940.png",
+        "sha256": "024fa91ffc61eb3fd29f5f584389b7a5924ef84fba1780dcd2bcec5923aa5b88"
+      },
+      "ramp": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c258-bane-descent/frames/God of War II_frame18630.png",
+        "sha256": "fdb16145f79f4d79767b40338fa786bf09f8f2b1cf15abd05e21c8219abc16f8"
+      },
+      "at_base": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c258-bane-descent/frames/God of War II_frame18975.png",
+        "sha256": "3d27b2571cd33d1cab585361a578ac73c6685babe8396a0c28db9ab71e8dd42f"
+      }
+    },
+    "input_movie": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c258-bane-descent/Pad.p2m2",
+      "sha256": "8bf27983c5d853ac03162f316ce2929099337c5b022736516043ff9adce7c6f3"
+    },
+    "composition_plan": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c258-bane-descent-plan.json",
+      "sha256": "13522960d99afb5d37f6352476cc0b57075148140ecf11098ec8d7a029796c57"
+    },
+    "frames": 4415
+  },
+  "entry": {
+    "reloaded": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c256-enter-floor/result.json",
+        "sha256": "d5af6a3892ac2aa720846e1a2fc41a5a7f305b8018e5b11d9c8b7ade773cf793"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c256-enter-floor/command.json",
+        "sha256": "538212af149bc0d2ceb85b8c1a1017589f3e594d5ed8964f83265149c4905140"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c256-enter-floor/runner-process.json",
+        "sha256": "d2ed9fb37db0c8f93588f244ad2cd2b461c0ba1c5fc02e497b38dc3584a4d99f"
+      },
+      "stop": [
+        18658,
+        91799584203,
+        "frame limit reached"
+      ],
+      "images": {
+        "guards_in_arena": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c256-enter-floor/frames/frame_18645.ppm",
+          "sha256": "4409852bbaa1eb54547c28767f6e467b3637887c37e7e34386491d4bc7224465"
+        }
+      },
+      "VU1_interpreted_calls": 413
+    },
+    "pcsx2": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c259-enter-floor/result.json",
+        "sha256": "7d11a7b93c45559ba4e34cfee9b684055be5d7f2ec7a631cd10f92443e9b16ba"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c259-enter-floor/command.json",
+        "sha256": "6830065297919d0b9aea44158bdb116f6df608f4ef719d8ddce117c7e9e851a9"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c259-enter-floor/run-process.json",
+        "sha256": "089aecfaa2e7be9b95c3fb756d03c1de7e70662e0505fc5c4673880260212b37"
+      },
+      "stop": [
+        19456,
+        95725505511,
+        "frame limit reached"
+      ],
+      "images": {
+        "guards_in_arena": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c259-enter-floor/frames/God of War II_frame19435.png",
+          "sha256": "b54265111a1618523651f82668f34d54ba6b07bf7f4a11b8dc8f52438203fd95"
+        }
+      },
+      "input_movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c259-enter-floor/Pad.p2m2",
+        "sha256": "d38fa37a4626183289fc963465b26a068bf6cffa58112f16b725a9ee8b595ca5"
+      }
+    },
+    "shared_relative_controls": {
+      "axis": [
+        "0:lx:0:100",
+        "0:ly:149:100"
+      ],
+      "buttons": []
+    }
+  },
+  "combat_control": {
+    "reloaded_defeat": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c257-guard-center/result.json",
+        "sha256": "19313d37b2dab85c2a4e7c359c0485871ca01e56e2e57c0325034945e0c4dc71"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c257-guard-center/command.json",
+        "sha256": "e31102b0f9ff5ca05d745a13b1880e693965549bafe3003ffc45ea198d002a9e"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c257-guard-center/runner-process.json",
+        "sha256": "f4542977a9cbd3943b68bed92e7e0ee3101cfb163295b72dc010271bd341d6fb"
+      },
+      "stop": [
+        19732,
+        97083793086,
+        "frame limit reached"
+      ],
+      "images": {
+        "defeat": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c257-guard-center/frames/frame_19665.ppm",
+          "sha256": "caba1996c368e1fc568b0f3465b85e8f6e14e3744017f297bef1d9f1b3f478a1"
+        }
+      },
+      "VU1_interpreted_calls": 4887
+    },
+    "pcsx2_survives_window": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c259-guard-center/result.json",
+        "sha256": "4979363b84b11ea589c1ba98111e62bd30246c1eacc2312914c7e3882252322b"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c259-guard-center/command.json",
+        "sha256": "ca00c311fa66ee39ab04005a8a9a9342bb4949a436eaa958f6319bef8c2b0912"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c259-guard-center/run-process.json",
+        "sha256": "920b3547acc3146ab546beee21d36b7d9f4550177c426c4347c6f3f74ab66613"
+      },
+      "stop": [
+        20531,
+        101014634511,
+        "frame limit reached"
+      ],
+      "images": {
+        "alive": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c259-guard-center/frames/God of War II_frame20520.png",
+          "sha256": "d9b928a986b152727c07025a2d380a9fe0076c9a0a51f8c31faeb61fbb7a4048"
+        }
+      },
+      "input_movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c259-guard-center/Pad.p2m2",
+        "sha256": "1044d73ed503ad1b380ff2b550ed75016ff178c0b5b6c0f17bbc4ac7ee81385f"
+      }
+    },
+    "shared_relative_controls": {
+      "axis": [
+        "0:lx:0:65",
+        "0:ly:108:65",
+        "2:rx:0:9"
+      ],
+      "buttons": [
+        "100:l2:840",
+        "125:square:9",
+        "157:square:9",
+        "189:square:9",
+        "221:square:9",
+        "253:square:9",
+        "285:square:9",
+        "317:square:9",
+        "349:square:9",
+        "381:square:9",
+        "413:square:9",
+        "445:square:9",
+        "477:square:9",
+        "509:square:9",
+        "541:square:9",
+        "573:square:9",
+        "605:square:9",
+        "637:square:9",
+        "669:square:9",
+        "701:square:9",
+        "733:square:9",
+        "765:square:9",
+        "797:square:9",
+        "829:square:9",
+        "861:square:9",
+        "893:square:9"
+      ]
+    },
+    "frames": 1075
+  },
+  "game_checkpoint_restart": {
+    "reloaded": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c257-guard-restart/result.json",
+        "sha256": "ee4b195565ed33d27c7b678e678003b9985846021d2472158e5c17cb4e73ed92"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c257-guard-restart/command.json",
+        "sha256": "323dfd299f179b2b3cf93fcf48991d4b7f451f7f587b83239f1e0607276e597e"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c257-guard-restart/runner-process.json",
+        "sha256": "90dfcd918fcbea3aacda7725ff581b28f876051ea2d71d8e78599961c5dfaf94"
+      },
+      "stop": [
+        20701,
+        101851389362,
+        "frame limit reached"
+      ],
+      "images": {
+        "bane_tutorial": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c257-guard-restart/frames/frame_20655.ppm",
+          "sha256": "dfdd9e7df1c90c025a083993d82f2623331e25c4cf3cd3bbe0a45525ae04ad28"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    },
+    "pcsx2_defeat": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c260-arena-bow/result.json",
+        "sha256": "f3ce97ac3c27a18680b4f0607b969139d24aee6038baf0dbc78d16145c285294"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c260-arena-bow/command.json",
+        "sha256": "b4c6f15af0538ab5fef64fe5a6f40d10696b75f485cf350da8b11080ddd4d587"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c260-arena-bow/run-process.json",
+        "sha256": "ab324441f9380e9302ee5821007604d7f1e643f98e3dbd40bbb1af21ce178d64"
+      },
+      "stop": [
+        21961,
+        108050406111,
+        "frame limit reached"
+      ],
+      "images": {
+        "defeat": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c260-arena-bow/frames/God of War II_frame21840.png",
+          "sha256": "7d05e5547c2d778f537e0a436a75381bd023f80327d381a87602c19db507ca2f"
+        }
+      },
+      "input_movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c260-arena-bow/Pad.p2m2",
+        "sha256": "bbfb33f02a6a3dc5a6b2c4f82308ee39ab0125b73b2a0ef9af2a546cf225f627"
+      }
+    },
+    "pcsx2": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c260-guard-restart/result.json",
+        "sha256": "2b3640c6087e80aeccad109cdf4eceb146ae3cd7a1ca68eecdf8c21c6080d35f"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c260-guard-restart/command.json",
+        "sha256": "2529f40a9e6a60874f97edce43327309d58cce5b8950293831d7b6238e9e672a"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c260-guard-restart/run-process.json",
+        "sha256": "940379dec6f6a51f08c60841e67e6841204898479eb775886cd7ed6b3c672bde"
+      },
+      "stop": [
+        22931,
+        112822922511,
+        "frame limit reached"
+      ],
+      "images": {
+        "bane_tutorial": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c260-guard-restart/frames/God of War II_frame22895.png",
+          "sha256": "ad1d9902aafc79e0e28a9f1803800c21ec9a7b86c2b5b751c2962471092b8417"
+        }
+      },
+      "input_movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c260-guard-restart/Pad.p2m2",
+        "sha256": "cedd2d808f97ee910bef6e622aa0cc5c4b90784a11bb323073c5f54384021de6"
+      }
+    },
+    "shared_relative_controls": {
+      "axis": [],
+      "buttons": [
+        "1:cross:8"
+      ]
+    }
+  },
+  "reloaded_alternative_route": {
+    "arena_bow": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c258-wall-bow/result.json",
+        "sha256": "9ec807f0dbb270716ba7d27780645ce1a1203726ec8e64fb41ad3175513b0eca"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c258-wall-bow/command.json",
+        "sha256": "f66a23f162b45e324478571461a65f04b95135666fe215a8da93ef9121d73e33"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c258-wall-bow/runner-process.json",
+        "sha256": "81b92d92645beadc420b9d8359acb32d821db33605c287cb032904c80bcbca70"
+      },
+      "stop": [
+        20537,
+        101044489685,
+        "frame limit reached"
+      ],
+      "images": {
+        "hud_19_hits": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c258-wall-bow/frames/frame_20470.ppm",
+          "sha256": "e08f15850d6d156519100be5b35576382c812320bcbacf6eaf719c1d478776dd"
+        }
+      },
+      "VU1_interpreted_calls": 3864
+    },
+    "archer": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c259-archer-left/result.json",
+        "sha256": "ded5c87b305bed3709cf618525d634592a367c47c1117feef1f1b7553fe743d7"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c259-archer-left/command.json",
+        "sha256": "cd614c02a135376a5cf070ebb578fe44d7aaafb16babd80e5d33b482e80cf55b"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c259-archer-left/runner-process.json",
+        "sha256": "e9998ac4e760eb951611c3a60c74ce423042b7e3677696405fca52cc3c0b4d9e"
+      },
+      "stop": [
+        22016,
+        108321347162,
+        "frame limit reached"
+      ],
+      "images": {
+        "hud_13_hits": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c259-archer-left/frames/frame_21970.ppm",
+          "sha256": "5ac0b1d4cf61699081509f611778980dc794c23c6c89e84aa9d0f30a7729219f"
+        }
+      },
+      "VU1_interpreted_calls": 3668
+    },
+    "boardwalk": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c259-boardwalk/result.json",
+        "sha256": "96333b0cd28ac64a95ba962acbea98683731384c3ee5a35ef5bb1b01f0acee4f"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c259-boardwalk/command.json",
+        "sha256": "14adacd943f98af4ad9b94149c5c8d372494a24f493b11dd21b0a92a6ca166f4"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c259-boardwalk/runner-process.json",
+        "sha256": "912c338e0aee81cf3b4fe1ee06efd1ff85d88d1e0b4250ab2c3e5518c96f7f01"
+      },
+      "stop": [
+        22475,
+        110579682247,
+        "frame limit reached"
+      ],
+      "images": {
+        "by_the_boardwalk": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c259-boardwalk/frames/frame_22425.ppm",
+          "sha256": "514d634b9e2b537122030f1daff38045fcbc52bc8e68a7b5742744966b1d399b"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    },
+    "gap_preview": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c260-gap-cage/result.json",
+        "sha256": "045cd5e2a8875fb415d626590520f756246f9bdedb4d25e0921eb331f8cc9552"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c260-gap-cage/command.json",
+        "sha256": "1726be924916d00e3cb73acfd2c30c04236b041243d24df58ee8a6a718055454"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c260-gap-cage/runner-process.json",
+        "sha256": "51ea3a32101649cb7239cd331f9e93f21ebad3524f5f3703804e7847586081c1"
+      },
+      "stop": [
+        24033,
+        118245229205,
+        "frame limit reached"
+      ],
+      "images": {
+        "gap_preview": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c260-gap-cage/frames/frame_23985.ppm",
+          "sha256": "e11169bb0686f116eca99baa31304d4c25aab21fb829d5a947656430d5e42411"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    },
+    "grapple_prompt": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c261-board-shot/result.json",
+        "sha256": "464dcc38c74ef79a4b9d4934b746be648ebcce56a074316bfa33adef2237040d"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c261-board-shot/command.json",
+        "sha256": "759baef137ccc641f0eedd9c376db902d84a29d0893b5268638b3bf56cf2c06a"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c261-board-shot/runner-process.json",
+        "sha256": "f64e099d800b05eb1e58543ff551535cd2c2b77935cfee424deefdfdffa8a8ba"
+      },
+      "stop": [
+        25415,
+        125044835045,
+        "frame limit reached"
+      ],
+      "images": {
+        "r1_prompt": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c261-board-shot/frames/frame_25380.ppm",
+          "sha256": "0ab78f02de783b84e5afdd6ff8cb23de38b6e3e9dcab3fc89f432de00a8701cf"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    },
+    "first_grapple": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c262-first-grapple/result.json",
+        "sha256": "3502adb905ffe1d778b68bea2292d462df7ade3e3add77506ba117b17015f894"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c262-first-grapple/command.json",
+        "sha256": "132214ddb292840e70f48fd50161eb035f485b145456f87b5c22588e6300ef58"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c262-first-grapple/runner-process.json",
+        "sha256": "f16262d8bc7deafd3fc5d7ca03732ec5798d8bf890fed6bd37adfcc63fa820a9"
+      },
+      "stop": [
+        25749,
+        126688155125,
+        "frame limit reached"
+      ],
+      "images": {
+        "hanging_from_first_point": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c262-first-grapple/frames/frame_25440.ppm",
+          "sha256": "5586e276f26eb3a93980ccb63a95a846cef0a01e4fbb16db296542c0f3a75c9b"
+        },
+        "swing": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c262-first-grapple/frames/frame_25500.ppm",
+          "sha256": "2d96e5d75d1a978cabba29116d17bfac03b3a475faee1839ad5995dd67b2eb00"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    }
+  },
+  "limits": [
+    "The firing and arrival in PCSX2 use a process resumed from its bow acquisition screen.",
+    "The shared combat controls begin from separate runtime states. The result does not isolate the cause of divergence.",
+    "The checkpoint restart uses the game's defeat menu in both runtimes. A memory-card save has not been written in this route.",
+    "The alternate Reloaded route reaches the first grapple. A full crossing remains open."
+  ]
+}

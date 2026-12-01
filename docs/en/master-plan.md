@@ -428,9 +428,16 @@ open while independent work may continue.
   the same relative controls. Reloaded matches all 24 shared captures, the
   whole snapshot, cycles, and card from the restored route. With the same
   return controls, the firing run reaches the base of the ramp and the
-  aiming control stays at the top during the gust. The next save remains
-  open.
+  aiming control stays at the top during the gust.
   [C253–C256](../evidence/gow2-typhon-bane.json).
+  PCSX2 also fires the bow and descends the ramp with the composed sequence.
+  The same relative inputs trigger the guards in both runtimes. With 1,075
+  frames of identical combat controls from their own saved states, Reloaded
+  ends in defeat and PCSX2 survives. After their respective defeats, the game
+  restarts at the bow tutorial in both runtimes. A separate Reloaded route
+  reaches the wooden platform and performs the first swing. The crossing
+  and the next save remain open.
+  [C258–C262](../evidence/gow2-typhon-guard-encounter.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

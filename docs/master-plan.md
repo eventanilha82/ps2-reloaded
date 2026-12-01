@@ -424,9 +424,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   com os mesmos comandos relativos. No Reloaded, a execução conserva 24/24
   capturas, snapshot inteiro, ciclos e cartão da cadeia por retomadas. Com
   os mesmos comandos de retorno, o ensaio com disparos chega à base da
-  rampa e o controle com mira permanece no topo sob a rajada. O novo save
-  segue aberto.
+  rampa e o controle com mira permanece no topo sob a rajada.
   [C253–C256](evidence/gow2-typhon-bane.json).
+  O PCSX2 também dispara o arco e desce a rampa com a sequência recomposta.
+  Os mesmos comandos relativos fazem surgir os guardas nos dois runtimes.
+  Em 1.075 quadros com os mesmos comandos de combate a partir dos estados
+  próprios, o Reloaded termina em derrota e o PCSX2 permanece vivo. Após
+  as respectivas derrotas, o reinício do jogo retorna ao tutorial do arco
+  nos dois. Uma rota separada do Reloaded chega à plataforma de madeira
+  e executa o primeiro balanço. A travessia e o próximo save seguem abertos.
+  [C258–C262](evidence/gow2-typhon-guard-encounter.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

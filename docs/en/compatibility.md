@@ -41,6 +41,11 @@ continuous replay from the slot-7 menu. PCSX2 reaches the same platform using
 checkpoint restores. Both runtimes lower the stone bridge and acquire
 Typhon's Bane with the same relative controls on the ascent. The Reloaded
 firing run reaches the base of the ramp on the way back. [C247](../evidence/gow2-typhon-platform.json) · [C250–C251](../evidence/gow2-typhon-platform-bridge.json) · [C253–C256](../evidence/gow2-typhon-bane.json).
+After firing and descending in PCSX2, the same relative inputs bring both
+runtimes to the guard encounter. The first combat trial has different
+outcomes. Both return to the bow tutorial from their respective defeats.
+A Reloaded route reaches the first swing over the gap.
+[C258–C262](../evidence/gow2-typhon-guard-encounter.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
