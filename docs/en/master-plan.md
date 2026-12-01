@@ -922,6 +922,11 @@ stretched output does not satisfy the requirement.
   The original IPU DMA fixture matches 208 bytes per scale. This run uses
   the same prepared Mac and ad hoc signing.
   [C311](../evidence/macos-338dd28-candidate.json).
+  The exact CLI from that ZIP also verifies and opens the cache created
+  by package `433b238` for the owned test ISO at Metal 3×. Both versions
+  run eight frames with matching cycles, four FIFO pixels and the
+  expected EE/VU results. The cache preserves 287 file and link entries.
+  [C356](../evidence/macos-338dd28-candidate.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

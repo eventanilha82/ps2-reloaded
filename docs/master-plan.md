@@ -932,6 +932,11 @@ esticar a saída não atende ao critério.
   janela. A fixture própria do DMA do IPU confere 208 bytes por escala.
   A prova usa o mesmo Mac preparado e assinatura ad hoc.
   [C311](evidence/macos-338dd28-candidate.json).
+  A CLI exata do ZIP também verifica e abre em Metal 3× o cache criado
+  pelo pacote `433b238` para a ISO própria. Nas duas versões, oito
+  quadros atingem os mesmos ciclos, quatro pixels FIFO e os resultados
+  EE/VU esperados. O cache conserva 287 entradas entre arquivos e
+  links. [C356](evidence/macos-338dd28-candidate.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

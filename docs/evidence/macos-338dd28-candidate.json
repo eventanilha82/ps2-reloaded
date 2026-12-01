@@ -78,6 +78,33 @@
     "cases_per_scale": 3,
     "matched_mailbox_bytes_per_scale": 208
   },
+  "c356_cross_version_cache": {
+    "scope": "The exact CLI extracted from this ZIP verifies and runs the registered C295 synthetic ISO cache in place. Compare against the C295 CLI on the same cache, with checkout and network denied to both launchers.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C356-macos-cache-compat.py",
+      "sha256": "6b1e767ae2eb8e614fb3c220a700c47d67d87a761aa45c47070da0f8ee113f07"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C356-macos-cache-compat/summary.json",
+      "sha256": "abeba58dfffaf02e7fbe42a508eaadaaa81ce0369f60a136ff7c786523e6901e"
+    },
+    "prior_package_source_commit": "433b23827053177f0944c1f765935f330397ae4c",
+    "prior_cli_sha256": "d5ef5c3e044d8d5a0e1e5cdd91c3273037e207c56af728d0a58a966eb119e625",
+    "cached_runner_sha256": "f62fffb800fcc4d889bd2779df5087cd593b4e82bd3391407c64738d02285963",
+    "synthetic_iso_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "scale": 3,
+    "headless_frames": 8,
+    "ee_cycles": 40402403,
+    "stop": "frame limit reached",
+    "four_fifo_words_each": "0x80553311",
+    "discovered_ee_mailbox": "0x000051a7",
+    "vu1_integer_mailbox": 37,
+    "interpreted_vu1_calls": 0,
+    "preserved_cache_entries": {"games": 1, "native-gs": 24, "builds": 262},
+    "save_directory_stayed_empty": true,
+    "supervised_command_groups_reaped": 5,
+    "host_and_update_scope": "Existing C295 cache and its absolute receipt paths on the same prepared Mac. The launcher writes its temporary launch copy and per-run logs. Package trust and clean installation have separate gates."
+  },
   "independent_review": "GO for the exact ZIP and prepared-Mac tests. Archive, payload, signing, isolation, process records, headless runs and fixture results verified.",
   "limits": [
     "The producer reuses pinned development inputs from the C295 package. The consumer ran on the same prepared Mac with fresh extraction and per-title state.",
