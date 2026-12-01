@@ -297,8 +297,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   do boot, antes do primeiro input agendado, o intervalo entre timestamps
   pós-espera é 5.247/6.709 ticks. A fase da leitura seguinte leva a
   4.673/6.512 ticks. No job 2.876, os dois fatores finais são iguais e os
-  alvos diferem. A duração da espera e o estado que determina a escolha
-  ainda precisam de evidência. [C317–C363](evidence/gow1-hydra-cadence-renderers.json).
+  alvos diferem. A flag de FINISH já está em 2 nos dois pontos amostrados
+  da espera dos 3.408 pares. No job 1.988,
+  o intervalo de dois handlers de VBlank difere em 2.825 ciclos, e o de
+  duas leituras pós-espera em 1.216.385. A variação de fase após o
+  handler explica a maior parcela nesse par. O trabalho anterior à
+  espera e a escolha do alvo seguem abertos. [C317–C364](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

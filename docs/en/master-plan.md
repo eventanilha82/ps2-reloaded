@@ -292,8 +292,13 @@ open while independent work may continue.
   At boot job 2, before the first scheduled input, the interval between
   post-wait timestamps is 5,247/6,709 ticks. The phase of the next read
   yields 4,673/6,512 ticks. At job 2,876, the two final time scales are
-  identical and the targets differ. Wait duration and the state behind
-  target selection still require evidence. [C317–C363](../evidence/gow1-hydra-cadence-renderers.json).
+  identical and the targets differ. The FINISH flag is already 2 at both
+  sampled polling points in all 3,408 pairs. At job 1,988, the interval
+  between VBlank handlers differs by 2,825 cycles and the interval between
+  post-wait reads by 1,216,385.
+  The changing phase after the handler accounts for most of the gap in
+  this pair. Work before the wait and the target selection remain open.
+  [C317–C364](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

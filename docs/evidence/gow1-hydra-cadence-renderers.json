@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C363-M5",
+  "id": "C317-C364-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight and slot 4 loading route. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE instructions.",
   "preceding_evidence": {
@@ -1346,6 +1346,53 @@
     },
     "independent_review": "GO for the sampled replay timing evidence. The reviewer independently verified the timestamp instruction, qualified interval counts, offsets using extended timer words and equality of the control projection. All comparisons of elapsed time use deltas within each replay."
   },
+  "c364": {
+    "scope": "Measure the guest's FINISH and VBlank polling stages and the post-wait TIMER0 read on the C363 boot replays. Pair each read with the most recent original guest VBlank handler observation carrying the same counter value.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C364-hydra-wait-stages.py",
+      "sha256": "a5229af3404c62fecfc86e221389d28bf7f1aea5c4694b864e9c83cac55ed7b3",
+      "offline_reproduction_argument": "--retained"
+    },
+    "capture": {
+      "file": ".work/m7-closeout/2026-12-01/C364-hydra-wait-stages-failure-21535.zip",
+      "sha256": "d4d297cb5a05dfc890020ff4699bd903ac0c0be7b807d941b5f74d2fab87fd06",
+      "bytes": 1253186
+    },
+    "control_projection": {
+      "file": ".work/m7-closeout/2026-12-01/C364-control-projections.json",
+      "sha256": "e889b50cdbb3960a46195d6447dc9033f358e79f0ba31eb0bee26cf9f932bed8"
+    },
+    "offline_analysis": {
+      "file": ".work/m7-closeout/2026-12-01/C364-hydra-wait-stages.json",
+      "sha256": "497e69f37037bc5590aec8c9d6796d77f286f38052bd7ebcf5f5be5ac2836f53"
+    },
+    "guest_FINISH_CSR_read_and_flag_store_PCs": ["0x00182de0", "0x00182dfc"],
+    "guest_VBlank_count_store_PC": "0x00182f54",
+    "post_wait_TIMER0_read_PC": "0x0017a168",
+    "dispatch_return_PC_for_selected_jobs": "0x0023d8ec",
+    "consecutive_intervals": {"reloaded": 3623, "pcsx2": 3408},
+    "paired_jobs": 3408,
+    "FINISH_already_released_at_both_poll_probes": {"reloaded": 3623, "pcsx2": 3408},
+    "new_FINISH_flag_writes_between_poll_probes": {"reloaded": 0, "pcsx2": 0},
+    "median_absolute_paired_VBlank_handler_interval_difference_cycles": 1196,
+    "job_2": {
+      "VBlank_handler_interval_cycles": {"reloaded": 4919921, "pcsx2": 4920114},
+      "post_wait_read_interval_cycles": {"reloaded": 2686182, "pcsx2": 3434935},
+      "native_minus_reference_handler_to_read_phase_change_cycles": -748560
+    },
+    "job_1988": {
+      "VBlank_handler_interval_cycles": {"reloaded": 4920118, "pcsx2": 4917293},
+      "post_wait_read_interval_cycles": {"reloaded": 4916751, "pcsx2": 6133136},
+      "current_VBlank_handler_to_post_wait_read_cycles": {"reloaded": 144151, "pcsx2": 1384818},
+      "native_minus_reference_handler_to_read_phase_change_cycles": -1219210
+    },
+    "reaped_process_groups": 2,
+    "C363_timing_and_phase_rows_byte_identical_at_collection": true,
+    "reloaded_state_PCM_VU_count_and_stop_match_C363": true,
+    "pcsx2_checkpoint_members_equal_and_examined": [14, 16],
+    "initial_decoder_failure": "Both runtime processes completed. The first decoder expected the same return register value before and after the original stack reload. The corrected decoder verifies the existing wait capture and the projection receipt.",
+    "independent_review": "GO for the wait and phase measurements. The reviewer reproduced both interval decompositions from the retained wait rows and checked the handler instructions and run receipts."
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -1376,6 +1423,7 @@
     "C357–C359 place the first subtraction difference and the later table selection at distinct points. The first two source vectors are bit-identical. Both first calls return before the counter test. A causal link to the later choice or gameplay is unverified. The table result applies to observed rows and reads for one actor. The newly retained log permits direct verification of the projection common to C354. Full prior traces were compared at collection.",
     "C361–C362 link the actor's scale to the elapsed TIMER0 interval. Each runtime stores the second read for the next call. The separate previous-raw timer scratch word can change between calls. At job 2876 the scale is identical while the selected targets differ. The paired rows do not establish equivalent game state or the cause of the later target selection.",
     "C363 measures differences between the game's post-wait timestamps and the changing phase of its later TIMER0 read. Individual wait durations remain outside the measurement. The first comparable pair is job 2. Absolute vblank counts and frame labels already differ, so the paired job identifies overlap in the selected counters.",
+    "C364 samples the guest handler's counter store. The observed interval includes each runtime's event delivery latency. Jobs are paired by counter and phase changes are calculated inside each replay. The archive has the wait rows and run receipts. The offline verifier checks those rows, the archived C363 control, the projection receipt and the calculated output. Equality of the live C363 projections comes from the collection receipt. The cause of the different work and timing before the wait and their relation to the selected actor remain open.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
