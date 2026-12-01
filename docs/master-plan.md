@@ -258,10 +258,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   `0x004af874` é lida na fila de ações e despachada no mesmo quadro
   de cada replay. No PCSX2, a fila também despacha `0x004af82c` em +204,
   que pede o clipe 31. Os três despachos observados passam pelo mesmo
-  comparativo com fase e limite iguais a 1. Na primeira amostra comum,
-  em +1, a fila está vazia e `f2`, `f3` e `f12` já diferem. As escritas que
-  alimentam a fila seguem em investigação.
-  [C317–C346](evidence/gow1-hydra-cadence-renderers.json).
+  comparativo com fase e limite iguais a 1. A rotina que alimenta a fila
+  já recebe chaves distintas na primeira ação. Nos três sorteios, as
+  opções elegíveis são 6, 9 e 4, com pesos 45, 20 e 35. O primeiro valor
+  sorteado leva à chave 6 no Reloaded e à chave 4 no PCSX2. Os estados
+  iniciais do gerador já diferem nos checkpoints C307. Após 148 passos
+  simulados a partir do checkpoint do PCSX2, os 412 bytes do gerador
+  coincidem com os do checkpoint do Reloaded. O modelo reproduz os três
+  sorteios observados. A diferença já corresponde a 96 passos no primeiro
+  par de checkpoints preservados após carregar o slot 4. A origem do
+  avanço da sequência segue aberta.
+  [C317–C351](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -254,10 +254,16 @@ open while independent work may continue.
   the action queue and dispatched in the same frame of each replay.
   In PCSX2, the queue also dispatches `0x004af82c` at +204, which requests
   clip 31. All three observed dispatches pass the same comparison with
-  both phase and threshold equal to 1. In the first common sample at +1,
-  the queue is empty and `f2`, `f3` and `f12` already differ. The writes
-  feeding the queue remain under investigation.
-  [C317–C346](../evidence/gow1-hydra-cadence-renderers.json).
+  both phase and threshold equal to 1. The queue producer already
+  receives distinct keys for the first action. In all three draws, the
+  eligible choices are 6, 9 and 4 with weights 45, 20 and 35. The first
+  draw selects key 6 in Reloaded and key 4 in PCSX2. The initial generator
+  states already differ at the C307 checkpoints. After 148 simulated
+  steps from the PCSX2 checkpoint, all 412 generator bytes match the
+  Reloaded checkpoint. The model reproduces the three observed draws.
+  The first retained checkpoint pair after loading slot 4 already shows
+  a 96-step difference. The origin of the earlier sequence advancement
+  remains open. [C317–C351](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

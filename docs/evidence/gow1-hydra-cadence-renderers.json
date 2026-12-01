@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C346-M5",
+  "id": "C317-C351-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
@@ -908,6 +908,125 @@
     "active_transition_pointer_at_selected_dispatches": "0x00000000",
     "closed_process_groups": 4
   },
+  "c347": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C347-hydra-queue-write-watch.py",
+      "sha256": "277873bd960d8c428c4ec54aed0eeca6084f1d66929fee43a0111c54402f8d58"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C347-hydra-queue-write-watch.zip",
+      "sha256": "d04f0b9980b53d62a0d760f9709e1876db0d487080a853b95d9aefe0a7b498c6",
+      "summary_member": "summary.json",
+      "summary_sha256": "ed9c38b57a4106d047bf29f25d0e71b92dd5626257356065d21d35c3b94390b1"
+    },
+    "scope": "Watch the Reloaded action queue before each observed memory write, with the runtime PC context and guest return address.",
+    "reloaded_diagnostic_runner_SHA256": "44a404ecb3d1aa923c955778ab7b1c7a528e485630def85d3ff393c9a75503f7",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "watch_range_half_open": ["0x0079ff10", "0x0079ff28"],
+    "relative_frame_and_observed_write_counts": [[206, 9], [395, 4]],
+    "slot_zero_word_values_in_store_order_at_206": ["0x004afa48", "0x004af874", "0x004af874"],
+    "slot_zero_write_context_PC_and_RA_at_206": ["0x002087f0", "0x0020881c"],
+    "closed_process_groups": 2
+  },
+  "c348": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C348-hydra-queue-writer.py",
+      "sha256": "3871067f4b7b153868bf9e19ef8ddd016e072c0d6cd33620b19826bf08225416"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C348-hydra-queue-writer.zip",
+      "sha256": "948788dc5a40a784beb4e1c53ed08aba5d8aa5920d1a0934956e6e38c82fbe41",
+      "summary_member": "summary.json",
+      "summary_sha256": "c52741d9b52d5fd838cf5414e3a1042724c24d3cb2e8244556855f63b78944a0"
+    },
+    "scope": "Link the three observed C346 queue entries to the action code passed to the lookup and the two exact guest stores.",
+    "reloaded_diagnostic_runner_SHA256": "b6c1b3fe7bfee34c84c7472f98205a2026924829f65e3a7db7b166fdb75e3e19",
+    "pcsx2_diagnostic_runner_SHA256": "b3348a74a1366e0db0d0027af6b5a8aa9ac0157899caaf27e37623e1fa5ef156",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "all_trace_records": {"reloaded": 17, "pcsx2": 26},
+    "request_call_PC_target_and_return": ["0x001cc0fc", "0x002087d8", "0x001cc104"],
+    "queue_writer_PC_and_effective_address": [["0x002088a4", "0x0079ff1f"], ["0x002088a8", "0x0079ff18"]],
+    "lookup_tree_bank_index_bank_and_resource_addresses": ["0x004f6f10", 0, "0x00527ed8", "0x004ae6b0"],
+    "relative_frame_incoming_key_and_resolved_descriptor": {
+      "reloaded": [[206, 6, "0x004af874"]],
+      "pcsx2": [[204, 4, "0x004af82c"], [319, 6, "0x004af874"]]
+    },
+    "slot_zero_high_word_for_all_three_writes": "0x3f800000",
+    "closed_process_groups": 4
+  },
+  "c349": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C349-hydra-action-selector.py",
+      "sha256": "60dab1d578ccc33d976facd69bb447de39342f153d7ea1d0f212a2a18b878e13"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C349-hydra-action-selector.zip",
+      "sha256": "35a9689f19501c8c8d4747fd2a8ae8e265b1452ef804d09875f1cef4a8dfd8f1",
+      "summary_member": "summary.json",
+      "summary_sha256": "74099cad0c8910074537ed65973ff63c56bc9efe8157b9a3d9be85d554af12e5"
+    },
+    "scope": "Measure the action selection call leading to each C348 request, including eligibility, weights, generator inputs and return, and the chosen action record.",
+    "reloaded_diagnostic_runner_SHA256": "ddd22e644f343d4d700a0e75ad99d44961c93286f194f8b6fa9fac63ec2216b4",
+    "pcsx2_diagnostic_runner_SHA256": "30b30b505e51b0b939979f5fd716c4e81f20baae276eba9f0f96d52794bf9269",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "all_trace_records": {"reloaded": 22, "pcsx2": 50},
+    "selector_call_PC_and_target": ["0x001cc0a0", "0x00228690"],
+    "generator_call_PC_target_and_return": ["0x002287fc", "0x0013e5c0", "0x00228804"],
+    "first_pass_eligible_keys_and_weights": [[6, 45], [9, 20], [4, 35]],
+    "relative_frame_draw_bits_scaled_draw_bits_and_key": {
+      "reloaded": [[206, "0x3e94a970", "0x41e848bf", 6]],
+      "pcsx2": [[204, "0x3f7cb4c9", "0x42c56d3d", 4], [319, "0x3e101a8c", "0x4161297a", 6]]
+    },
+    "closed_process_groups": 4
+  },
+  "c350": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C350-hydra-random-replay.py",
+      "sha256": "e97d3b51042013fb5920ab642157f3424ad1b8cfd35996fdfbeba178fc997579"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C350-hydra-random-replay.json",
+      "sha256": "3ace2d0f859c68421c570698cc90fc88ff62baa439472fa293ffb5a95ab0e5ef"
+    },
+    "scope": "Read the generator state from the preserved C307 snapshots and simulate the generator offline. Check the reported draw and measured choice against C349. The model does not observe the earlier callers of the generator.",
+    "c314_seed_bundle_SHA256": "b5261b74010b587330ec52d1d06fa6dda9b4ef8c47d18dd133f532f7d2f19bbb",
+    "guest_state_address_and_bytes": ["0x002cb950", 412],
+    "initial_generator_state_SHA256": {
+      "reloaded": "011af5c9ef0d53802e0985d590d4e60f89fd67461230e6fb3cbe58ae51f03ba7",
+      "pcsx2": "ef55e442fd4d82dd28f6d208a3f8c8d525b7933808c993e1ec52883a7a81846e"
+    },
+    "full_state_search_limit": 20000,
+    "full_state_matches_pcsx2_to_reloaded_steps": [148],
+    "full_state_matches_reloaded_to_pcsx2_steps": [],
+    "modeled_steps_before_draw_from_own_seed": {"reloaded": [263], "pcsx2": [257, 1171]},
+    "modeled_steps_before_draw_from_pcsx2_seed": {"reloaded": [411], "pcsx2": [257, 1171]},
+    "matched_observed_pre_and_post_draw_signatures_and_draws": 3,
+    "pcsx2_319_measured_scaled_draw_minus_binary32_nearest_ULPs": -1,
+    "measured_and_binary32_nearest_scaled_draws_select_same_key_in_three_cases": true
+  },
+  "c351": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C351-hydra-random-checkpoints.py",
+      "sha256": "1cdd35e7a998d530a9909b4bef1a4335f70628e4df2cf73ca596384fcec5a6a1"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C351-hydra-random-checkpoints.json",
+      "sha256": "595df61b9a65105ddd245a7860931cd1ae32e9b5bd88c93a0752c6eec3613e3d"
+    },
+    "scope": "Match all 412 generator bytes across the earlier slot 4, C303 and C304 snapshots and the C307 combat seeds. Check the step counts in each runtime against the change in cross-runtime offset.",
+    "upper_deck_manifest_SHA256": "1cda9b0c9548f916e253037964fbd6d42f76eb85d87ca6981e42be81ab099750",
+    "modeled_pcsx2_to_reloaded_full_state_advance": {"slot4": 96, "C303": 130, "C304": 154, "C307": 148},
+    "modeled_steps_by_interval": {
+      "slot4_to_C303": {"reloaded": 142, "pcsx2": 108},
+      "C303_to_C304": {"reloaded": 522, "pcsx2": 498},
+      "C304_to_C307": {"reloaded": 313, "pcsx2": 319}
+    },
+    "first_retained_slot4_snapshot_frame_and_ee_cycle": {"reloaded": [3120, 15350759641], "pcsx2": [3121, 15355369911]}
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -929,7 +1048,10 @@
     "C343 observes creation through the point before the list stores. PCSX2 reuses a context address previously observed with another descriptor and owner. The 113-frame-label difference refers to the selected pair. The trigger before the shared call remains open. Two initial runs were rejected by the trace analysis: it first conflated the list and owning actor, then used the wrong key for the return address. The accepted archive is a full repeat after decoding the preserved logs.",
     "C344 traces a selected group, actor or descriptor in each replay. The request timeline is specific to the selected group. The initial trace rejected the proposed individual lookup at 0x001066d8 by showing 0x001008e4 as the actual apply return. The repeat instruments the group path and uses a3 for the creation owner.",
     "C345 matches the selected script transition by address, return and words. Other state fields and handler-entry f12 differ. The +293 request is observed at its alternate JAL and is outside the selected handler chain.",
-    "C346 observes the queue at its readers. In all three matched dispatches, the slot is first observed populated and the handler is called in the same frame label. The queue writers and the cause of their differing inputs or timing remain open.",
+    "C346 observes the queue at its readers. In all three matched dispatches, the slot is first observed populated and the handler is called in the same frame label. C347 and C348 trace the writes in separate replays.",
+    "C347 observes a changed low word and a repeat within the same frame. Its first probe failed to compile and its first parser assumed one write. C348 observes the exact guest PCs, including the same low word after the first store and before the second, and locates the difference at the lookup's incoming key. Equal addresses do not establish full bank or game state equality.",
+    "C349 and C350 reproduce the measured weighted choices and locate the generator state difference in the preserved start snapshots. C350 finds the 148-step full-state equality in the offline recurrence. Prior generator call sites, the origin of the different consumption and campaign equivalence remain open.",
+    "C351 locates an offset of 96 modeled steps in the earlier retained slot 4 checkpoints. The four pairs are independent game snapshots. The modeled generator positions do not count actual callers or establish when the two runs first consumed different numbers of draws.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
