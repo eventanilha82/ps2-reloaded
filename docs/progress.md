@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 30/11/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 01/12/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -13,7 +13,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | Área | Estado |
 |---|---|
 | Suítes | O C239 passou 67 testes Rust, 126 Python e as suítes direcionadas de EFU e timing de P. A execução completa anterior de `check.sh --native` cobre também as suítes diferenciais anteriores e 30 casos CRT. [C239](evidence/vu-efu-exp.json) · [Execução completa anterior](evidence/macos-5526f6f-candidate.json) |
-| Candidato M7 | O ZIP ARM64 `433b238` passa extração e build/execução com ISO própria em Metal no Mac preparado. A CLI extraída passa os três casos de DMA do IPU em 1×/2× com checkout e rede bloqueados. A auditoria confere o conteúdo e a assinatura ad hoc. [Mac C295](evidence/macos-433b238-candidate.json) · [Linux/Windows](evidence/macos-m7-candidate.json) |
+| Candidato M7 | O ZIP ARM64 `338dd28` recompila GoW I e II após extração e bootstrap offline em Mac preparado. `verify` passa e cada título completa 1.500 quadros em Metal 1× e 2× sem janela. A CLI também confere três casos de DMA do IPU por escala. Assinatura ad hoc. [Mac C311](evidence/macos-338dd28-candidate.json) · [Linux/Windows](evidence/macos-m7-candidate.json) |
 | GoW I no ZIP ARM64 C295 | A CLI extraída recompila a ISO em estado novo, verifica os artefatos e completa 1.500 quadros por escala em Metal 1×/2× sem janela. Os ciclos EE coincidem entre as escalas. Checkout e rede bloqueados. [C301](evidence/macos-433b238-gow1-retail.json) |
 | GoW II no ZIP ARM64 C295 | Extração e preparo offline em RAM passam. Bash 3.2 retorna `ENOSPC` na mesclagem de entradas após a primeira exploração. A chamada Python sem here-document passa no ensaio próprio. [C306](evidence/macos-bash-discovery-enospc.json) |
 | GoW II na CLI ARM64 recompilada | A descoberta usa o mesmo programa Python pela opção `-c`. Build, `verify`, boots Metal 1×/2× e a suíte padrão passam. Cada boot executa 1.500 quadros com os mesmos ciclos EE e zero chamadas VU1 interpretadas. [C310](evidence/macos-discovery-portability.json) |

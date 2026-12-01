@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "id": "C311-M7",
+  "date": "2026-12-01",
+  "scope": "Prepared macOS ARM64 host. Clean-source ZIP, fresh offline extraction, headless native GS/Metal runs of both original ISOs, and original IPU DMA fixture.",
+  "source_commit": "338dd28983e5672ed1f3d00388f91ddbf497e0ee",
+  "source_worktree_clean": true,
+  "archive": {
+    "file": "dist/ci/macos-aarch64/338dd28983e5672ed1f3d00388f91ddbf497e0ee-1796123327607741000/ps2-reloaded-macos-arm64-1796122914906251000.zip",
+    "sha256": "1bb57fb7fb96a25f45eff759c5141a18a0d130482d5b88f80af7b634f5f8c67e",
+    "bytes": 48640094
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/338dd28983e5672ed1f3d00388f91ddbf497e0ee-1796123327607741000/candidate-receipt.json",
+    "sha256": "3f417fd5a293de233244da9de295149890cbe75b8e16ba082fea5cca06ec6229"
+  },
+  "qualification": {
+    "file": ".work/m7-closeout/2026-12-01/C311-macos/qualification.zip",
+    "sha256": "c4f3ccb9bb1d58fa927a1c212ee16bbdb762552b35a559713b82b167c19e2b17",
+    "private_driver": {
+      "file": ".work/m7-closeout/2026-12-01/C311-macos/qualify.py",
+      "sha256": "f07865e98caa4f6450bcb7e343c39f0344888c12fdbe894149e678b2192e5d2a"
+    },
+    "aggregate_process_records": 27,
+    "expected_checkout_denials": 3
+  },
+  "prepared_inputs": {
+    "source_commit": "433b23827053177f0944c1f765935f330397ae4c",
+    "archive_sha256": "6f5bff8f59a8ff0eefb7c238e09fca99192c43fbc16f0650342322fb0c7106a8"
+  },
+  "extracted_cli": {
+    "launcher_sha256": "b3a4485092755ba74619543a8aa5a4456daeca1666d6d824979c5c0be131aac8",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "audited_payload_files": 4871,
+    "audited_nested_gs_members": 2934,
+    "private_prefix_occurrences": 0,
+    "offline_bootstrap": true,
+    "main_checkout_and_network_denied": true
+  },
+  "retail": {
+    "build_args": "build-gs auto <packaged GS source archive> --iso <title ISO> --frames 1800 --rounds 3 --spu2 pcsx2",
+    "verify_args": "verify <title> --native-gs",
+    "scales": [
+      1,
+      2
+    ],
+    "fresh_per_title_state": true,
+    "headless_frames_per_scale": 1500,
+    "interpreted_vu1_calls_per_boot": 0,
+    "stop_per_boot": "frame limit reached",
+    "ordered_teardown": true,
+    "gow1": {
+      "serial": "SCUS_973.99",
+      "report_member": "gow1/result.json",
+      "report_sha256": "4c1f52015b44cf59b76f9e75c20820a3c9285621e7fe84f00d36df7f52bbd5b5",
+      "runner_sha256": "84a2c74e2819d0f5927ca91b4872714fa7d36b97c59fe6f08751f32ba99c23cc",
+      "ee_cycles_per_scale": 7383114367,
+      "card_created": false
+    },
+    "gow2": {
+      "serial": "SCUS_974.81",
+      "report_member": "gow2/result.json",
+      "report_sha256": "ff9335763b9b784bf92f44554b12619ef298ed8ed27cbe9d0426e4a592b59223",
+      "runner_sha256": "7ddb9901208c82ad955bf6cd7348e8a50ba1b4917f53e374069fcd712a781012",
+      "ee_cycles_per_scale": 7383114362,
+      "copied_card_sha256_before_and_after": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210",
+      "copied_card_mtime_unchanged": true
+    }
+  },
+  "packaged_ipu_dma": {
+    "report_member": "packaged-ipu-dma/result.json",
+    "report_sha256": "e52c3b17b7dfdf1fe10fdaef97ac0a5704d0f5220318b419a5fc12e03a41b37c",
+    "scales": [
+      1,
+      2
+    ],
+    "cases_per_scale": 3,
+    "matched_mailbox_bytes_per_scale": 208
+  },
+  "independent_review": "GO for the exact ZIP and prepared-Mac tests. Archive, payload, signing, isolation, process records, headless runs and fixture results verified.",
+  "limits": [
+    "The producer reuses pinned development inputs from the C295 package. The consumer ran on the same prepared Mac with fresh extraction and per-title state.",
+    "Clean-machine installation, Developer ID and notarization, physical audio and input, graphical performance, and Linux/Windows qualification have separate gates."
+  ]
+}

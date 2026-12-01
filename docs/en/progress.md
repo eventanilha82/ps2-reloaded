@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Updated November 30, 2026. Technical pages record decisions and mechanisms.
+Updated December 1, 2026. Technical pages record decisions and mechanisms.
 Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
@@ -13,7 +13,7 @@ engines and mechanisms with a third retail ISO.
 | Area | Status |
 |---|---|
 | Test suites | C239 passed 67 Rust tests, 126 Python tests, and targeted EFU and P timing suites. The previous complete `check.sh --native` run also covers the earlier differential suites and 30 CRT cases. [C239](../evidence/vu-efu-exp.json) · [Previous full run](../evidence/macos-5526f6f-candidate.json) |
-| M7 candidate | ARM64 ZIP `433b238` passes extraction and Metal build/run with an original ISO on a prepared Mac. Its extracted CLI passes the three IPU DMA cases at 1×/2× with checkout and network access denied. The audit verifies payload and ad hoc signature. [Mac C295](../evidence/macos-433b238-candidate.json) · [Linux/Windows](../evidence/macos-m7-candidate.json) |
+| M7 candidate | ARM64 ZIP `338dd28` recompiles GoW I and II after extraction and offline bootstrap on a prepared Mac. `verify` passes and each title completes 1,500 headless frames at Metal 1× and 2×. The CLI also verifies three IPU DMA cases per scale. Ad hoc signing. [Mac C311](../evidence/macos-338dd28-candidate.json) · [Linux/Windows](../evidence/macos-m7-candidate.json) |
 | GoW I in the C295 ARM64 ZIP | The extracted CLI recompiles the ISO in a fresh state directory, verifies its artifacts, and reaches 1,500 headless frames per scale at Metal 1×/2×. EE cycles match across scales. Checkout and network access are denied. [C301](../evidence/macos-433b238-gow1-retail.json) |
 | GoW II in the C295 ARM64 ZIP | Extraction and offline preparation in RAM pass. Bash 3.2 returns `ENOSPC` while merging entries after the first exploration. The Python call without a here-document passes the synthetic run. [C306](../evidence/macos-bash-discovery-enospc.json) |
 | GoW II on the rebuilt ARM64 CLI | Discovery uses the same Python program via `-c`. Build, `verify`, Metal 1×/2× boots, and the standard suite pass. Each boot runs 1,500 frames with matching EE cycles and zero interpreted VU1 calls. [C310](../evidence/macos-discovery-portability.json) |

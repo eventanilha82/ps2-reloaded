@@ -827,8 +827,13 @@ stretched output does not satisfy the requirement.
   The C295 ZIP GoW II build stops at this point. [C306](../evidence/macos-bash-discovery-enospc.json).
   The C310 CLI rebuilt from source completes GoW II build and verification,
   then runs 1,500 frames at Metal 1× and 2× with matching EE cycles.
-  The standard suite passes. Qualification of a new ZIP with the fix remains
-  open. [C310](../evidence/macos-discovery-portability.json).
+  The standard suite passes. [C310](../evidence/macos-discovery-portability.json).
+  ARM64 ZIP `338dd28` passes extraction, payload audit, and offline bootstrap.
+  Its packaged CLI recompiles GoW I and II in fresh state directories, passes
+  `verify`, and runs 1,500 headless frames per title and scale at Metal 1×/2×.
+  The original IPU DMA fixture matches 208 bytes per scale. This run uses
+  the same prepared Mac and ad hoc signing.
+  [C311](../evidence/macos-338dd28-candidate.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
