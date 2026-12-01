@@ -211,6 +211,13 @@ Metal. In-game window transitions, audible output and the race with an
 acquisition in progress have their own validation.
 [Evidence and controls](../evidence/metal-surface-lifecycle.json).
 
+At 1×, 2×, and 4×, the combined Metal and SDL dummy callback test preserved
+the test PCM during suspension and the first draw after restore. An injected
+synchronous wait in the producer caused a shortage. An injected SDL pause
+left more than 400 ms between callbacks while recording complete consumption
+and zero underruns. Record callback intervals when diagnosing audio across
+window transitions. [C224](../evidence/metal-surface-audio-callback.json).
+
 Both updated GoW runners retain whole state, PCM, cycles and two images in
 paired 2× continuations, including an input control. Public cached launch
 preserves AOT/cards. This is a finite regression within the same runtime;

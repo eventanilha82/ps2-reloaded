@@ -214,6 +214,14 @@ Uma medição separada confirma a aquisição e submissão ao Metal. A janela
 do jogo, a escuta real e a corrida com uma aquisição em curso mantêm
 validação própria. [Evidência e controles](evidence/metal-surface-lifecycle.json).
 
+Em 1×, 2× e 4×, o ensaio conjunto do Metal e do callback SDL dummy
+conservou o PCM do teste durante a suspensão e o primeiro desenho após
+restaurar. A espera síncrona injetada no produtor provocou falta de
+amostras. A pausa injetada no SDL deixou o callback mais de 400 ms sem
+executar, com consumo final completo e zero underruns. Para diagnosticar
+o áudio entre transições, registre também o intervalo entre callbacks.
+[C224](evidence/metal-surface-audio-callback.json).
+
 Nos dois GoWs, os runners atualizados conservam estado completo, PCM,
 ciclos e duas imagens em continuações pareadas 2×, incluindo controle de
 input. A abertura pública em cache preserva AOT/cards. É uma regressão finita

@@ -537,6 +537,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
 - [ ] Validar o aplicativo atual em 2× nos dois títulos com foco, áudio real
   e transições de janela; confirmar recuperação de minimização/fullscreen.
   As medições dos dois títulos estão preparadas. [Controles](evidence/metal-attended-preparation.json).
+  O ensaio conjunto Metal/SDL dummy conserva PCM sob suspensão em 1×/2×/4×.
+  O controle de pausa exige medir a cadência do callback, além de underruns.
+  [C224](evidence/metal-surface-audio-callback.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

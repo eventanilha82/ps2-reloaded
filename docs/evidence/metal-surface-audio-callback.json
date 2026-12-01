@@ -1,0 +1,643 @@
+{
+  "schema": 1,
+  "id": "C224-M6",
+  "date": "2026-11-30",
+  "scope": "Real GS/Metal with a parentless NSView and the host AudioOutput ring on a real SDL dummy callback.",
+  "earlier_surface": {
+    "file": "docs/evidence/metal-surface-lifecycle.json",
+    "sha256": "85bdc751cc57c792db63ba66761040c3dc8cd8c4451ac75b5ad02f9de4fec7b4"
+  },
+  "retained_host": {
+    "file": "docs/evidence/gow2-typhon-cavern-vu-aot.json",
+    "sha256": "8cf67b615bda08af0e868d7887ef7f4f71f747635f3f20d7b6a40e86c4f21b69"
+  },
+  "test": {
+    "source_fixture": {
+      "file": "native/gs_wgpu/tests/runtime_surface.mm",
+      "sha256": "1c1c177cabf2a301d7b8c8fe09500c7edf87ab21a553d9c0c2f23726c20fa77d"
+    },
+    "ring": {
+      "file": "native/audio_output.hpp",
+      "sha256": "fa6bcbc59bab0de9408976b726d69e479cdf39a64307d3559b75bc14bac364ed"
+    },
+    "own_audio_driver": {
+      "file": ".work/m6-native-window/2026-11-30/C224Audio.hpp",
+      "sha256": "7e73adea151f1908de3d7ca45a333b2a92c95a8de235c60f004609e9319a9242"
+    },
+    "own_driver": {
+      "file": ".work/m6-native-window/2026-11-30/c224-surface-audio.py",
+      "sha256": "d34074fa364983c817600f8dcb9bf222bb75c54301fad3144ca0f1d24bac4292"
+    },
+    "translation_unit": {
+      "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/RuntimeSurface.mm",
+      "sha256": "9cccc8c7769e64615ed0583448fd78a7b6fa578d93f26cd0f36d951c811968de"
+    },
+    "executable": {
+      "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/surface-audio",
+      "sha256": "b08b60b8c59d7bc62fa4b789533f40473ae5771aa502b456afba99f0e206e6c1"
+    },
+    "compile_and_link": {
+      "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/commands.json",
+      "sha256": "bf95ede42383fe4f3b946365de73fb573cf8ce75d31cdd56dc10edfcddce283c"
+    },
+    "compile_process": {
+      "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/compile-process.json",
+      "sha256": "e59b7ce4d15c018881043ec231212c0b811add01170d217c7dd144d6379d999e"
+    },
+    "link_process": {
+      "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/link-process.json",
+      "sha256": "a9dcbeea4010b478169206d37c23b01df74d687bbae2e0dc5d259ea29a5d162b"
+    }
+  },
+  "parameters": {
+    "SDL_driver": "dummy",
+    "rate_hz": 48000,
+    "channels": 2,
+    "callback_frames": 256,
+    "default_AudioOutput_prefill_frames": 3072,
+    "fixture_pcm_top_up_threshold_frames": 4352,
+    "main_queue_occupied_ms": 400,
+    "window_created": false,
+    "physical_playback": false
+  },
+  "initial_2x": {
+    "positive": {
+      "callback": {
+        "written": 43008,
+        "consumed": 43008,
+        "callbacks": 169,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_queued": 4352,
+        "exact_pcm_frames": 43008,
+        "max_callback_gap_ms": 6.287
+      },
+      "surface": {
+        "unavailable_ms": 345.139667,
+        "unavailable_finished_before_ui": true,
+        "frames_before_ui": 8,
+        "frames_total": 8,
+        "pixels_per_frame": 4096,
+        "layer_retained": true,
+        "restore_resize_and_frame_ms": 345.141208,
+        "restore_frame_finished_before_ui": true,
+        "layer_same_after_restore": true,
+        "restore_drawable_width": 80,
+        "restore_drawable_height": 64,
+        "snapshot_bytes": 4195551,
+        "owner_stop_detached": true,
+        "window_created": false,
+        "audio_device_opened": true
+      },
+      "log": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/positive.stdout",
+        "sha256": "f85cd9f7e719a8592d1c6ef6238e95a58a76d89ac23e49ac745c8e6c99450658"
+      },
+      "stderr": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/positive.stderr",
+        "sha256": "7f69ae45bb6f1d0ba4894367f561bf9361512862719d9ef5fbad86ab167fa287"
+      },
+      "snapshot": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/positive.state",
+        "sha256": "767f47d9b1fac8f1aeec872d549151db0975e6a7cd31d29ab3793214cafc4bc8"
+      },
+      "process": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/positive-process.json",
+        "sha256": "2cfd6517ba2ab4ac1f8ad6a6e0c3d51917cc40c72daf947762c4980b17918f4e"
+      }
+    },
+    "blocked-producer": {
+      "callback": {
+        "written": 29952,
+        "consumed": 29952,
+        "callbacks": 170,
+        "underruns": 1,
+        "concealed_frames": 13312,
+        "refill_callbacks": 51,
+        "write_stalls": 0,
+        "peak_queued": 4352,
+        "exact_pcm_frames": 7424,
+        "max_callback_gap_ms": 6.284
+      },
+      "surface": {
+        "unavailable_ms": 418.818459,
+        "unavailable_finished_before_ui": false,
+        "frames_before_ui": 0,
+        "frames_total": 8,
+        "pixels_per_frame": 4096,
+        "layer_retained": true,
+        "restore_resize_and_frame_ms": 345.894833,
+        "restore_frame_finished_before_ui": true,
+        "layer_same_after_restore": true,
+        "restore_drawable_width": 80,
+        "restore_drawable_height": 64,
+        "snapshot_bytes": 4195551,
+        "owner_stop_detached": true,
+        "window_created": false,
+        "audio_device_opened": true
+      },
+      "log": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/blocked-producer.stdout",
+        "sha256": "c43a8d6407e80d8dd6b50e3a421516388bc4e930c81d1c380d7fd6f1346f8e4f"
+      },
+      "stderr": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/blocked-producer.stderr",
+        "sha256": "4b5dc729949a9d85b1d5da102c80f46d05f65165591b304f986d9c84a8bfc3c2"
+      },
+      "snapshot": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/blocked-producer.state",
+        "sha256": "767f47d9b1fac8f1aeec872d549151db0975e6a7cd31d29ab3793214cafc4bc8"
+      },
+      "process": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/blocked-producer-process.json",
+        "sha256": "9eb5b24fa15f8a56275dce8affcb3244feeb09e2a1b4e9a9557104fe5f6c75b4"
+      }
+    },
+    "paused-device": {
+      "callback": {
+        "written": 25344,
+        "consumed": 25344,
+        "callbacks": 100,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_queued": 4352,
+        "exact_pcm_frames": 25344,
+        "max_callback_gap_ms": 421.577
+      },
+      "surface": {
+        "unavailable_ms": 345.7895,
+        "unavailable_finished_before_ui": true,
+        "frames_before_ui": 8,
+        "frames_total": 8,
+        "pixels_per_frame": 4096,
+        "layer_retained": true,
+        "restore_resize_and_frame_ms": 345.933167,
+        "restore_frame_finished_before_ui": true,
+        "layer_same_after_restore": true,
+        "restore_drawable_width": 80,
+        "restore_drawable_height": 64,
+        "snapshot_bytes": 4195551,
+        "owner_stop_detached": true,
+        "window_created": false,
+        "audio_device_opened": true
+      },
+      "log": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/paused-device.stdout",
+        "sha256": "841576e2360131a4205d59b6f2f55920204eb54577eaff5fb0f469ea0a67fb08"
+      },
+      "stderr": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/paused-device.stderr",
+        "sha256": "6bc3b417dc6b7bf058eadb21c333acada33a44f435858fff8f6c0d562940dd52"
+      },
+      "snapshot": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/paused-device.state",
+        "sha256": "767f47d9b1fac8f1aeec872d549151db0975e6a7cd31d29ab3793214cafc4bc8"
+      },
+      "process": {
+        "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/paused-device-process.json",
+        "sha256": "d36b7513cafbd3a54e64fa186b2bd402af9729d414a1c77fde882a13b6c9cf2b"
+      }
+    }
+  },
+  "scale_matrix": {
+    "1x": {
+      "positive": {
+        "callback": {
+          "written": 42752,
+          "consumed": 42752,
+          "callbacks": 168,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_queued": 4352,
+          "exact_pcm_frames": 42752,
+          "max_callback_gap_ms": 6.282
+        },
+        "surface": {
+          "unavailable_ms": 346.263,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 345.667042,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": true
+        },
+        "log": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/positive.stdout",
+          "sha256": "3335ab469b291f1900fe97869ef8ed86a24026afc30748b406f152ae0ad1e1aa"
+        },
+        "stderr": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/positive.stderr",
+          "sha256": "79b659e1b631981caf23015fc96449205e3f32dc8c7be994e72aba2a79649f03"
+        },
+        "snapshot": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/positive.state",
+          "sha256": "e16181a7c75a00ffff1f2fa667dc7d99a1ee698b97a20dc059e9cc1cc074b5ca"
+        },
+        "process": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/positive-process.json",
+          "sha256": "3b6bbcd18626e5d229cd95b5a8a46a1b685a2f5f459b4d00a405bbdfe37f7e12"
+        }
+      },
+      "blocked-producer": {
+        "callback": {
+          "written": 30208,
+          "consumed": 30208,
+          "callbacks": 170,
+          "underruns": 1,
+          "concealed_frames": 13056,
+          "refill_callbacks": 50,
+          "write_stalls": 0,
+          "peak_queued": 4352,
+          "exact_pcm_frames": 7424,
+          "max_callback_gap_ms": 6.294
+        },
+        "surface": {
+          "unavailable_ms": 418.05475,
+          "unavailable_finished_before_ui": false,
+          "frames_before_ui": 0,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 345.23775,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": true
+        },
+        "log": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/blocked-producer.stdout",
+          "sha256": "294d22c63dbdf661cc129728770d32d583920a074c678a297e1fa71b5c2219e9"
+        },
+        "stderr": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/blocked-producer.stderr",
+          "sha256": "4efcd6a68b46c6d610dbfac8d4f9e23456dea316b885cfaa488548d3909de2f6"
+        },
+        "snapshot": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/blocked-producer.state",
+          "sha256": "e16181a7c75a00ffff1f2fa667dc7d99a1ee698b97a20dc059e9cc1cc074b5ca"
+        },
+        "process": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/blocked-producer-process.json",
+          "sha256": "caf28bedd1003125554b725c4969a5b29e97e3c9847cd3d2fabf765b32950961"
+        }
+      },
+      "paused-device": {
+        "callback": {
+          "written": 25856,
+          "consumed": 25856,
+          "callbacks": 102,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_queued": 4352,
+          "exact_pcm_frames": 25856,
+          "max_callback_gap_ms": 411.766
+        },
+        "surface": {
+          "unavailable_ms": 345.87125,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 345.367584,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": true
+        },
+        "log": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/paused-device.stdout",
+          "sha256": "e7076d86127a65f817925e5ecf7ff15ac0fefd08c592f4cde076c77c04ea9e69"
+        },
+        "stderr": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/paused-device.stderr",
+          "sha256": "2dbe295079583f402d8bc42c5cdca86e1d70ef4e6ee61d7a8f77c6664e54e378"
+        },
+        "snapshot": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/paused-device.state",
+          "sha256": "e16181a7c75a00ffff1f2fa667dc7d99a1ee698b97a20dc059e9cc1cc074b5ca"
+        },
+        "process": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-1x/paused-device-process.json",
+          "sha256": "5f2a8ef6e7a0cba93ff2188625b478f65e8040411afa9123206bd612118abced"
+        }
+      }
+    },
+    "2x": {
+      "positive": {
+        "callback": {
+          "written": 43264,
+          "consumed": 43264,
+          "callbacks": 170,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_queued": 4352,
+          "exact_pcm_frames": 43264,
+          "max_callback_gap_ms": 6.287
+        },
+        "surface": {
+          "unavailable_ms": 345.481542,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 345.631,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": true
+        },
+        "log": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/positive.stdout",
+          "sha256": "3f78d64ba7a60d7ae1e820676a24fd5801738dd9d4d5a949406248620d60be40"
+        },
+        "stderr": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/positive.stderr",
+          "sha256": "a1b026c4f535fd8d603db9f09fcc888e62c72dd56c9f4ea2a919046937323dd5"
+        },
+        "snapshot": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/positive.state",
+          "sha256": "767f47d9b1fac8f1aeec872d549151db0975e6a7cd31d29ab3793214cafc4bc8"
+        },
+        "process": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/positive-process.json",
+          "sha256": "46c321f0623a34b4b5d5ea70a3e8562b3a38bdcf78f59c3fbda81582817785d5"
+        }
+      },
+      "blocked-producer": {
+        "callback": {
+          "written": 29952,
+          "consumed": 29952,
+          "callbacks": 170,
+          "underruns": 1,
+          "concealed_frames": 13312,
+          "refill_callbacks": 51,
+          "write_stalls": 0,
+          "peak_queued": 4352,
+          "exact_pcm_frames": 7424,
+          "max_callback_gap_ms": 6.29
+        },
+        "surface": {
+          "unavailable_ms": 416.882375,
+          "unavailable_finished_before_ui": false,
+          "frames_before_ui": 0,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 345.900958,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": true
+        },
+        "log": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/blocked-producer.stdout",
+          "sha256": "40f281d909a9fef6411b2146c068cc7d88eaeb757327e91cf73974ef7f5433d7"
+        },
+        "stderr": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/blocked-producer.stderr",
+          "sha256": "a6c25f8a881df5c62c2b4b152abfec2172eb4d2b5c964196c06315a8fa9c0e01"
+        },
+        "snapshot": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/blocked-producer.state",
+          "sha256": "767f47d9b1fac8f1aeec872d549151db0975e6a7cd31d29ab3793214cafc4bc8"
+        },
+        "process": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/blocked-producer-process.json",
+          "sha256": "a30078720d58499e22f8a836c1278fb3a37983f1f6ca5d2b7d1899455a3909bf"
+        }
+      },
+      "paused-device": {
+        "callback": {
+          "written": 25600,
+          "consumed": 25600,
+          "callbacks": 101,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_queued": 4352,
+          "exact_pcm_frames": 25600,
+          "max_callback_gap_ms": 413.586
+        },
+        "surface": {
+          "unavailable_ms": 345.460542,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 345.032917,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": true
+        },
+        "log": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/paused-device.stdout",
+          "sha256": "899c1e8c9e4f0955c5d8c1b47ce152bf5c070bd0394a38ca4664b71cb6c9dc8f"
+        },
+        "stderr": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/paused-device.stderr",
+          "sha256": "4b7ed3e67b84688b8fda6d6df8492de92218f90f4c32c38c4a818b247165f852"
+        },
+        "snapshot": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/paused-device.state",
+          "sha256": "767f47d9b1fac8f1aeec872d549151db0975e6a7cd31d29ab3793214cafc4bc8"
+        },
+        "process": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-2x/paused-device-process.json",
+          "sha256": "96aee92a3a5d5f2b429a787bc65a5f731875a5d28935cd7313ce170492a724fb"
+        }
+      }
+    },
+    "4x": {
+      "positive": {
+        "callback": {
+          "written": 43264,
+          "consumed": 43264,
+          "callbacks": 170,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_queued": 4352,
+          "exact_pcm_frames": 43264,
+          "max_callback_gap_ms": 6.286
+        },
+        "surface": {
+          "unavailable_ms": 346.323458,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 346.179583,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195565,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": true
+        },
+        "log": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/positive.stdout",
+          "sha256": "43cfdb57ec2f7fe0a0206558cbd7f7adae4689cc0472f7817379a9c6d796118a"
+        },
+        "stderr": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/positive.stderr",
+          "sha256": "51e5df8bad86b7bf590a120b07d52e63c9d3a64fb92fff26effff3ab87823447"
+        },
+        "snapshot": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/positive.state",
+          "sha256": "c76fa41ac2abd8009b3a1d05020356a5886439e5a4b81d8a793bcaf2a5d76f1f"
+        },
+        "process": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/positive-process.json",
+          "sha256": "82b53ed679b5aa65e80603db6726c8a35b144c03ed30a84bc0ad8e57b455d1ce"
+        }
+      },
+      "blocked-producer": {
+        "callback": {
+          "written": 30208,
+          "consumed": 30208,
+          "callbacks": 170,
+          "underruns": 1,
+          "concealed_frames": 13056,
+          "refill_callbacks": 50,
+          "write_stalls": 0,
+          "peak_queued": 4352,
+          "exact_pcm_frames": 7424,
+          "max_callback_gap_ms": 6.284
+        },
+        "surface": {
+          "unavailable_ms": 412.191708,
+          "unavailable_finished_before_ui": false,
+          "frames_before_ui": 0,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 345.081084,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195565,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": true
+        },
+        "log": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/blocked-producer.stdout",
+          "sha256": "8044c4fe32dd60a2f3a91b4066b5bf24c919e4452ec8482b6ba989e7f34f3592"
+        },
+        "stderr": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/blocked-producer.stderr",
+          "sha256": "7571b6abe630c73103d37bca811f61e1244dac686cd456310b997c7e548fbcac"
+        },
+        "snapshot": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/blocked-producer.state",
+          "sha256": "c76fa41ac2abd8009b3a1d05020356a5886439e5a4b81d8a793bcaf2a5d76f1f"
+        },
+        "process": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/blocked-producer-process.json",
+          "sha256": "bb1ef25379a3d95df774b4e51e7974094f56baf162f4016d17c5d088cc045ecd"
+        }
+      },
+      "paused-device": {
+        "callback": {
+          "written": 25856,
+          "consumed": 25856,
+          "callbacks": 102,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_queued": 4352,
+          "exact_pcm_frames": 25856,
+          "max_callback_gap_ms": 414.912
+        },
+        "surface": {
+          "unavailable_ms": 345.866042,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 345.301875,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195565,
+          "owner_stop_detached": true,
+          "window_created": false,
+          "audio_device_opened": true
+        },
+        "log": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/paused-device.stdout",
+          "sha256": "21b17e32a4d8ef5b69a9b412b747ac64dac6dab0cf99c7ec978683885f0eada4"
+        },
+        "stderr": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/paused-device.stderr",
+          "sha256": "50a27f9b5000a4d8eff96ae82654b713a7d9416821a753e081a26ae5a2990e31"
+        },
+        "snapshot": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/paused-device.state",
+          "sha256": "c76fa41ac2abd8009b3a1d05020356a5886439e5a4b81d8a793bcaf2a5d76f1f"
+        },
+        "process": {
+          "file": ".work/m6-native-window/2026-11-30/C224-surface-audio-02/repeat-4x/paused-device-process.json",
+          "sha256": "23c993ca0a61d53856118bc954e063fb3be19610c751a1fa4355bbeee37c8b7d"
+        }
+      }
+    }
+  },
+  "limits": [
+    "Fixture generates its own sample stream and pace; it exercises the production audio ring and GS, not the full SDL window host or game scheduler.",
+    "Injected controls are a main-queue producer wait and an explicit SDL pause. Neither is evidence of a failure on the current production window path.",
+    "The test covers suspension before drawable acquisition and the first post-restore draw. In-flight acquisition, CoreAudio, WindowServer presentation and commercial game listening remain open.",
+    "Measured durations include deliberate pacing and are not game FPS or wall-clock GS benchmarks."
+  ]
+}
