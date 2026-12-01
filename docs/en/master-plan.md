@@ -188,6 +188,10 @@ open while independent work may continue.
   From the slot-4 snapshots, both runtimes pass the chests, climb the net,
   and trigger the upper-deck cutscene using the same relative inputs.
   The card copies remain intact. [Upper deck](../evidence/gow1-hydra-upper-deck.json).
+  Both runtimes return to player control and enter the Hydra fight. Five
+  Reloaded samples show the `2 Hits` counter. The 31 inspected PCSX2 samples
+  show no counter. The cause of the difference and state equivalence remain
+  open. [Fight](../evidence/gow1-hydra-combat.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

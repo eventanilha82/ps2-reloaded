@@ -190,6 +190,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   A partir dos snapshots do slot 4, os dois runtimes passam pelos baús,
   sobem a rede e iniciam a cena do convés com os mesmos comandos relativos.
   As cópias do cartão permanecem intactas. [Convés](evidence/gow1-hydra-upper-deck.json).
+  Na continuação, os dois runtimes voltam ao controle e entram em combate
+  contra a Hydra. O contador `2 Hits` aparece em cinco amostras do Reloaded.
+  Nas 31 amostras inspecionadas no PCSX2, o contador não aparece. A causa
+  da diferença e a equivalência do estado seguem abertas. [Combate](evidence/gow1-hydra-combat.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

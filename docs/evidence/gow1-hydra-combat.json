@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "GoW I SCUS_973.99, The Hydra Attacks. Separate snapshots, ensuing cutscene, and first stage of combat in Reloaded and PCSX2.",
+  "base_replay": {
+    "file": "docs/evidence/gow1-hydra-upper-deck.json",
+    "sha256": "1cda9b0c9548f916e253037964fbd6d42f76eb85d87ca6981e42be81ab099750"
+  },
+  "raw_receipts_and_selected_captures": {
+    "file": ".work/m7-closeout/2026-12-01/C306-C309-evidence.zip",
+    "sha256": "be2435e2c88b80548a57f3acf8577961fec55755f2b122c045cfde958af39728"
+  },
+  "native": "C145 macOS ARM64 AOT, GS/Metal 2x, zero interpreted VU1 calls in the three native runs",
+  "reference": "Original PCSX2 2.8.2 EE recompiler and software GS 1x",
+  "segments": [
+    {
+      "case": "C307",
+      "frames_per_runtime": 3120,
+      "relative_presses": [
+        "2050:l1:1040"
+      ],
+      "relative_axes": [],
+      "native": {
+        "start": 4560,
+        "stop": [
+          "7680",
+          "37786506845",
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "34232c5efe0137e7307380cf1ab1d83d121f1d567f4a1bf2b2636058736f44d0",
+        "captures": 13,
+        "receipt_sha256": "782ea2394a9359f874cb00b2620a07f9deba3a63f5309fa3be01395b649b30f5",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+      },
+      "reference": {
+        "start": 4563,
+        "stop": [
+          "7683",
+          "37800958005",
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "0edd97c996f4c86d72f79596b4cbcde37e7cf966e64441c6ba32b1206b500e02",
+        "captures": 13,
+        "receipt_sha256": "3c3450f3c17393634cf8df4f01b32fa4f1d0ee916fde928a2307fde2b0628982",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+      }
+    },
+    {
+      "case": "C308",
+      "frames_per_runtime": 900,
+      "relative_presses": [
+        "0:l1:24",
+        "110:l1:35",
+        "150:square:4",
+        "160:square:4",
+        "171:triangle:4",
+        "192:square:4",
+        "202:square:4",
+        "213:triangle:4",
+        "234:square:4",
+        "244:square:4",
+        "255:triangle:4",
+        "276:square:4",
+        "286:square:4",
+        "297:triangle:4",
+        "318:square:4",
+        "328:square:4",
+        "339:triangle:4",
+        "360:square:4",
+        "370:square:4",
+        "381:triangle:4",
+        "402:square:4",
+        "412:square:4",
+        "423:triangle:4",
+        "444:square:4",
+        "454:square:4",
+        "465:triangle:4",
+        "486:square:4",
+        "496:square:4",
+        "507:triangle:4",
+        "528:square:4",
+        "538:square:4",
+        "549:triangle:4",
+        "570:square:4",
+        "580:square:4",
+        "591:triangle:4",
+        "612:square:4",
+        "622:square:4",
+        "633:triangle:4",
+        "654:square:4",
+        "664:square:4",
+        "675:triangle:4",
+        "696:square:4",
+        "706:square:4",
+        "717:triangle:4",
+        "738:square:4",
+        "748:square:4",
+        "759:triangle:4",
+        "780:square:4",
+        "790:square:4",
+        "801:triangle:4",
+        "822:square:4",
+        "832:square:4",
+        "843:triangle:4"
+      ],
+      "relative_axes": [
+        "0:ly:48:74",
+        "18:lx:0:112",
+        "350:lx:24:34"
+      ],
+      "native": {
+        "start": 7679,
+        "stop": [
+          "8579",
+          "42209694723",
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "1cd05d5b7304f2e3e9f488faf34cda2d10f472f5a7c5584a13e79663f4026e5b",
+        "captures": 6,
+        "receipt_sha256": "29ce51a1edd13d86b714bafd47c545d89011f68d53387e0bff9c4d25e675cef2",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+      },
+      "reference": {
+        "start": 7683,
+        "stop": [
+          "8583",
+          "42229066005",
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "b57a26b123d43a2d0ecc9eed38a48bc11362ce2b361d4924b81e8ce6633985be",
+        "captures": 6,
+        "receipt_sha256": "14179050c09b1052d6a96b6fc7e15d5a0db8784706ad34ee579a53fd58b5954a",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+      }
+    },
+    {
+      "case": "C309",
+      "frames_per_runtime": 540,
+      "relative_presses": [
+        "0:l1:24",
+        "110:l1:35",
+        "150:square:4",
+        "160:square:4",
+        "171:triangle:4",
+        "192:square:4",
+        "202:square:4",
+        "213:triangle:4",
+        "234:square:4",
+        "244:square:4",
+        "255:triangle:4",
+        "276:square:4",
+        "286:square:4",
+        "297:triangle:4",
+        "318:square:4",
+        "328:square:4",
+        "339:triangle:4",
+        "360:square:4",
+        "370:square:4",
+        "381:triangle:4",
+        "402:square:4",
+        "412:square:4",
+        "423:triangle:4",
+        "444:square:4",
+        "454:square:4",
+        "465:triangle:4",
+        "486:square:4",
+        "496:square:4",
+        "507:triangle:4",
+        "528:square:4",
+        "538:square:2"
+      ],
+      "relative_axes": [
+        "0:ly:48:74",
+        "18:lx:0:112",
+        "350:lx:24:34"
+      ],
+      "native": {
+        "start": 7679,
+        "stop": [
+          "8219",
+          "40438451526",
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "72c5f89ac8c75258a991352652f553f138f3fe6ec0dd505f3b4d43cfa0eba5e1",
+        "captures": 45,
+        "receipt_sha256": "1daaa7fd9fefb6c6b843aca4e7bb3b1d8fdc2ee59f6b61a5dfb229b7c5f0f4c4",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+      },
+      "reference": {
+        "start": 7683,
+        "stop": [
+          "8223",
+          "40457822805",
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "5f395d83a31ac22335e94046cdaae6fc1e81faa32e36cd59daa12ca584ec463f",
+        "captures": 45,
+        "receipt_sha256": "31d61144ade4fbb6453bc77be4834a0f530b85b6aa99c907ffc63887ed67c047",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+      }
+    }
+  ],
+  "observations": {
+    "C307": "Continuous from each C304 snapshot, the upper-deck cutscene gives way to the Hydra arena.",
+    "C308": "Both runtimes display the boss HUD at frame 7950 and attack effects at frame 8100. The Reloaded capture at 8100 includes a 2 Hits counter. Position and bar values differ.",
+    "C309": {
+      "independent_repeat_of_first_frames_of_C308": 540,
+      "recorded_12_frame_samples_per_runtime": 45,
+      "inspected_HUD_samples_per_runtime": 31,
+      "inspected_frames_inclusive": [
+        7848,
+        8208
+      ],
+      "native_frames_with_counter": [
+        8088,
+        8100,
+        8112,
+        8124,
+        8136
+      ],
+      "reference_frames_with_counter_observed": [],
+      "common_capture_frames_reproduced_per_runtime": [
+        7800,
+        8100
+      ],
+      "comparison_scope": "HUD region in the recorded samples"
+    }
+  },
+  "independent_review": "GO for C307–C308 continued gameplay. Verified inputs, 38 original captures, four process closures, unchanged card copies and the reference and native checkpoint chains.",
+  "limits": [
+    "Each runtime resumes its own snapshot. Equal relative command schedules use different absolute phases, and neutral is 0x80 (Reloaded) versus 0x7f (PCSX2).",
+    "Samples show a HUD difference, with cause, timing and whole-state equivalence open.",
+    "Checkpoint files from these sessions were temporary. Replay from the retained C304 snapshots using the recorded schedules. Boss victory, campaign and physical AV remain open."
+  ]
+}
