@@ -403,6 +403,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   com os mesmos ciclos e divergem nas 13 capturas e na RAM do EE. Um replay
   separado do Reloaded alcança o segundo abrigo e sobrevive à rajada.
   [C244](evidence/gow2-typhon-ledges.json).
+  O Reloaded cruza a última passarela e chega à plataforma ampla desde o
+  menu do slot 7. A montagem de 11 trechos ajusta oito comandos para o
+  primeiro vblank após cada corte, mantendo o quadro de soltura. O replay
+  contínuo conserva 38/38 capturas em comum, snapshot inteiro e ciclos.
+  O controle sem ajuste conserva 27/38 capturas e termina em derrota. O
+  PCSX2 chega à terceira rocha e agarra uma harpia por retomadas. No Reloaded,
+  outra retomada abre as rachaduras e mostra R1 na rocha. A aquisição de
+  Typhon's Bane e o novo save seguem abertos.
+  [C247](evidence/gow2-typhon-platform.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

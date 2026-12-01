@@ -36,6 +36,9 @@ voltam ao altar. A gravação própria do Reloaded segue aberta.
 Do menu do slot 7, ambos reproduzem a queda na primeira rajada e a volta à
 passagem com a sequência de recuperação. Um replay separado do Reloaded
 chega ao segundo abrigo e sobrevive à rajada. [C244](evidence/gow2-typhon-ledges.json).
+O Reloaded cruza a última passarela e chega à plataforma ampla em um replay
+contínuo desde o menu do slot 7. O PCSX2 alcança a terceira rocha por
+retomadas. [C247](evidence/gow2-typhon-platform.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

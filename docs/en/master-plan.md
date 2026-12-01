@@ -407,6 +407,15 @@ open while independent work may continue.
   outcome and cycle count, with differences in all 13 captures and EE RAM.
   A separate Reloaded replay reaches the second shelter and survives the gust.
   [C244](../evidence/gow2-typhon-ledges.json).
+  Reloaded crosses the last walkway and reaches the wide platform from the
+  slot-7 menu. The 11-segment composition moves eight inputs to the first
+  vblank after each cut and preserves their release frames. The continuous
+  replay matches 38/38 shared captures, the whole snapshot, and the cycle
+  count. The unadjusted control matches 27/38 captures and ends in defeat.
+  PCSX2 reaches the third rock and grabs a harpy using checkpoint restores.
+  A later Reloaded restore cracks the rock and shows the R1 prompt. Typhon's
+  Bane and the next save remain open.
+  [C247](../evidence/gow2-typhon-platform.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
