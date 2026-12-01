@@ -165,6 +165,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Os intervalos ficam a até um tick de Timer0 dos dois modos EE do PCSX2.
   Um snapshot com VSINT pendente retoma com os mesmos ciclos e mailbox.
   [C365](evidence/video-phase.json).
+- [x] Repetir os mesmos recortes da Hydra e de Prometheus em GS/Metal 2×
+  antes e depois da correção. Os dois GoWs carregam checkpoints v27 e chegam
+  ao limite programado. A candidata grava v37 e retoma em processo novo.
+  Diferenças em PCM e capturas mantêm a fidelidade das cenas em aberto.
+  [C366](evidence/video-phase-metal-gow.json).
 - [x] Segunda Hydra de GoW I e transição submersa revalidadas no C47 e na
   referência original, com checkpoints distintos. Não é igualdade de estado
   ou timing. [Progressão](evidence/gow1-hydra-c47.json).

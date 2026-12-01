@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "date": "2026-12-01",
+  "id": "C366",
+  "commits": {
+    "control": "3cc574192acd6294dd3d196cc011d966f5a498b8",
+    "candidate": "b3c5053e1840a8b8d58be07c2b29f61e1ef51346"
+  },
+  "scope": "macOS ARM64, PCSX2 GS/Metal at 2x internal scale, existing direct-ISO profiles refreshed with Web Recomp AOT, headless dummy audio.",
+  "method": {
+    "checkpoint_family": 27,
+    "candidate_writer_family": 37,
+    "standard_cli_commands": [
+      "refresh-runtime --native-gs --source-archive",
+      "verify --native-gs"
+    ],
+    "pcsx2_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "same_per_title_inputs": [
+      "source ISO",
+      "legacy runtime checkpoint",
+      "discovery inventory",
+      "AOT-generated file inventory and tools",
+      "controller replay",
+      "memory card copy",
+      "GS component origin"
+    ],
+    "runs_used_1_GiB_disposable_RAM": true,
+    "separate_process_on_reload": true
+  },
+  "games": {
+    "gow1": {
+      "segment": "Hydra deck combat (C307/C317 replay)",
+      "loaded_frame": 7679,
+      "stop_frame": 8220,
+      "stop_reason": "frame limit reached",
+      "frame_count": 541,
+      "ee_cycles": [
+        40443371643,
+        40443371643
+      ],
+      "sample_frames_stereo_s16_48000": 433236,
+      "pcm_sha256": [
+        "f6fa57cd3a4777f71e63bf58638ad4668abce7be9f2cbaa1bfd9c87853338c91",
+        "02f541a10bfed72ca8fbe4e52a363f18236f46460c9c42b39ed57088425b479f"
+      ],
+      "capture_frames": [
+        7740,
+        7920,
+        8100
+      ],
+      "capture_dimensions": [
+        1024,
+        896
+      ],
+      "identical_captures": 0,
+      "same_card_bytes_in_all_runs": true,
+      "vu1_interpreted_calls_and_host_errors": 0,
+      "candidate_reloaded_from_frame": 8219,
+      "candidate_resume_stop_frame": 8279,
+      "candidate_resume_stop_reason": "frame limit reached",
+      "candidate_reload_executed_frames": 60
+    },
+    "gow2": {
+      "segment": "After freeing Prometheus, Rage of the Titans to the east (C300/C302 replay)",
+      "loaded_frame": 16376,
+      "stop_frame": 17276,
+      "stop_reason": "frame limit reached",
+      "frame_count": 900,
+      "ee_cycles": [
+        84999978364,
+        84999978361
+      ],
+      "sample_frames_stereo_s16_48000": 720743,
+      "pcm_sha256": [
+        "3f85d13aee1a27c97f1f6e3a8c488ff7f75cd3a30bdf24d5b718fd683b1acc6b",
+        "81bccc8d989c40fe4e2eeea1826625aaeecedbc280029ee03aa103ead7a5dbf5"
+      ],
+      "capture_frames": [
+        16560,
+        16800,
+        17040
+      ],
+      "capture_dimensions": [
+        1024,
+        896
+      ],
+      "identical_captures": 0,
+      "same_card_bytes_in_all_runs": true,
+      "vu1_interpreted_calls_and_host_errors": 0,
+      "candidate_reloaded_from_frame": 17275,
+      "candidate_resume_stop_frame": 17335,
+      "candidate_resume_stop_reason": "frame limit reached",
+      "candidate_reload_executed_frames": 60
+    }
+  },
+  "array_order": "Control then candidate.",
+  "limits": [
+    "PCM and sampled image bytes diverge in both titles. These replays measure completion and snapshot loading. Scene fidelity requires comparison with the independent PS2 reference.",
+    "The candidate resume was tested in a fresh process at a short additional cutoff. Continuous versus split-run equivalence and in-game save UI were outside this trial.",
+    "Window, physical input and audio, AV sync, sustained FPS, and other platforms remain separately gated."
+  ],
+  "private_receipts": {
+    ".work/m7-closeout/2026-12-01/C366-retail-vblank.json": "e983cbcbcddcf4ca5c4229cc5f962eb58dcd4d0712067b501af43b4da38c6de1",
+    ".work/m7-closeout/2026-12-01/C366-retail-vblank.py": "5755625c0268d38621d9412eaecbce6da9accdb5c80f17320d008d23296cf728",
+    ".work/m7-closeout/2026-12-01/C366-build-candidate.json": "d352fc61b912116f5d22fc3b54822a619c64179d1cb95cd81c55b227b1bbb8b2"
+  }
+}

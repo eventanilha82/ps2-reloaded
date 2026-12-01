@@ -163,6 +163,11 @@ open while independent work may continue.
   Intervals match within one Timer0 tick against both PCSX2 EE modes.
   A snapshot with VSINT pending resumes with matching cycles and mailbox.
   [C365](../evidence/video-phase.json).
+- [x] Replay the same Hydra and Prometheus segments in GS/Metal at 2× before
+  and after the fix. Both GoWs load v27 checkpoints and reach the configured
+  cutoff. The candidate writes v37 and resumes in a new process. PCM and
+  capture differences leave scene fidelity open.
+  [C366](../evidence/video-phase-metal-gow.json).
 - [x] GoW I second Hydra and submerged transition revalidated in C47 and the
   original reference from different checkpoints. This is not whole-state or
   timing equality. [Progression](../evidence/gow1-hydra-c47.json).
