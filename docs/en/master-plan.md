@@ -278,8 +278,16 @@ open while independent work may continue.
   configuration, and outer return address. Their auxiliary pointers
   differ. For the first pair, the operands already differ before the
   floating-point comparison at both the same invocation ordinal and
-  the same last-job count. The source of the operands remains open.
-  [C317–C355](../evidence/gow1-hydra-cadence-renderers.json).
+  the same last-job count. The original reads show that the actor
+  position first differs on the second paired call and the target on
+  the 61st. At Reloaded's first acceptance, the same path selects
+  index 5 in Reloaded and 4 in the reference. All seven observed indices
+  retain the same table contents across runtimes. In the first call of
+  the series, both input vectors are identical, subtraction differs by
+  1 ULP on Z, and the independent threshold already differs. Both return
+  before the counter test. The one-guard-bit control explains Reloaded's
+  result. The link to the later choice requires separate evidence.
+  [C317–C359](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

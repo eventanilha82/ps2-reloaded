@@ -283,8 +283,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   classe, configuração e retorno externo. Os ponteiros auxiliares
   diferem. No primeiro par, tanto na mesma invocação ordinal como
   no mesmo valor do contador do último job, os operandos antes da
-  comparação flutuante já diferem. A origem dos operandos segue aberta.
-  [C317–C355](evidence/gow1-hydra-cadence-renderers.json).
+  comparação flutuante já diferem. A leitura original mostra a posição
+  do ator divergindo na segunda chamada pareada e o alvo na 61ª.
+  Na primeira aceitação do Reloaded, a mesma rota seleciona 5 no nativo
+  e 4 na referência. Os sete índices observados conservam o conteúdo
+  da tabela nos dois runtimes. Na primeira chamada da série, os dois
+  vetores são idênticos, a subtração em Z difere em 1 ULP e o
+  limiar independente já difere. Ambos retornam antes do teste do
+  contador. O controle com um bit de guarda explica o resultado do
+  Reloaded. O vínculo com a escolha posterior requer evidência própria.
+  [C317–C359](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

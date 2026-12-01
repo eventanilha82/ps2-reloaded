@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C355-M5",
+  "id": "C317-C359-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight and slot 4 loading route. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE instructions.",
   "preceding_evidence": {
@@ -1172,6 +1172,76 @@
       "pcsx2_at_same_last_job_count": [3184, 889, 2876, "0x3f4d1540", "0x3e4ccccd", false, 0]
     }
   },
+  "c357": {
+    "scope": "Repeat both C354 diagnostic cold boots for one actor. Observe the position read from RAM, the target lookup and the complete VU0 subtraction inputs and result.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C357-hydra-vector-inputs.py",
+      "sha256": "4237775a656462a9040b38b96f2c38d6ed1462be1bdbe135c5f8f94f53a0a0f5"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C357-hydra-vector-inputs.zip",
+      "sha256": "144fa51032a25744999d1c3d1882b83e7bfa47887df82eaf06cccbfd408f74c0",
+      "summary_sha256": "ce0459bc3f08e3b2f504eea8a7fca317155fcc2b768c6cc1e8ece7048be94c91"
+    },
+    "source_probe_pcs": {
+      "original_position_quadword": "0x001ce708",
+      "position_after_possible_y_adjustment": "0x001ce770",
+      "lookup_row": "0x00187bd8",
+      "lookup_return_quadword": "0x00187cd8",
+      "vu0_subtraction_inputs": "0x001cb2e0",
+      "saved_subtraction_result_and_raw_threshold_operands": "0x001cb314"
+    },
+    "diagnostic_executable_sha256": {
+      "reloaded": "2d1ca59b29c7dea2d11fcf5835cf826737d1e4a04c2335d4dc2ecbaf0d6d0159",
+      "pcsx2": "55ec459c0e785c18def420f855f1d868f11740d1238fa3a0e6c9209202010129"
+    },
+    "replays_and_reaped_process_groups": 2,
+    "stop_frame_and_ee_cycles": {"reloaded": [3721, 18307751766], "pcsx2": [3721, 18307441911]},
+    "exact_C354_generator_and_branch_rows_at_collection": {"reloaded": 20884, "pcsx2": 18365},
+    "same_runtime_capture_counts_matching_C354": {"reloaded": 1, "pcsx2": 31},
+    "reloaded_stop_full_state_PCM_and_VU_count_match_C354": true,
+    "pcsx2_checkpoint_members_equal_and_examined": [14, 16],
+    "selected_actor_invocations": {"reloaded": 1605, "pcsx2": 1426},
+    "new_trace_events": {"reloaded": 16050, "pcsx2": 14260},
+    "retained_archive_bytes": 426002,
+    "scratch": "1 GiB RAM disk detached after both supervised processes exited."
+  },
+  "c358": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C358-hydra-vector-comparison.py",
+      "sha256": "23c38a9724f55b7fa304fe4e6ff2a3b10d207291457ef12484de2cda05da0983"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C358-hydra-vector-comparison.json",
+      "sha256": "d9dc75c1b82afc7c301bc25fc7608f64d3e450931d1241bd7b9b0809be2abfec"
+    },
+    "first_invocation": {
+      "frame_labels_reloaded_pcsx2": [2116, 2296],
+      "both_input_quadwords_equal": true,
+      "z_subtraction_words_reloaded_pcsx2": ["0x42e59174", "0x42e59173"],
+      "independent_threshold_already_differs": true
+    },
+    "same_ordinal_first_position_difference": 2,
+    "same_ordinal_first_target_difference": 61,
+    "secondary_lookup_indices_at_first_reloaded_acceptance_and_pcsx2_ordinal_and_last_job_pairs": [5, 4, 4],
+    "all_24_bytes_equal_per_shared_index": [0, 1, 2, 3, 4, 5, 6],
+    "observed_lookup_matrix_steps": {"reloaded": 0, "pcsx2": 0},
+    "independent_review": "GO for the limited M5 evidence. The reviewer verified both first inputs, the Z difference, the lookup indices and rows, stops, and the retained projection common to C354."
+  },
+  "c359": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C359-vu0-guard-bit.py",
+      "sha256": "c575106b4a78774322ac67ba737c9df001c98b7f128f77b1c9240c36dd045c57"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C359-vu0-guard-bit.json",
+      "sha256": "db793617627f8603bd9b23d35060dfdad0d6a4cbfd4ecb76119d33e19e0b8acf"
+    },
+    "z_lane_with_guarded_alignment_and_unguarded_chop": ["0x42e59174", "0x42e59173"],
+    "first_gate_returns_zero_before_the_byte_test_in_both_replays": true,
+    "reference": "https://pcsx2.net/blog/2009/ps2-vu-vector-unit-documentation-part-1/",
+    "decision": "Retain the runtime's existing one-guard-bit subtraction. The numerical control explains the sampled difference. Physical hardware has not been tested with the exact operands."
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -1198,7 +1268,8 @@
     "C349 and C350 reproduce the measured weighted choices and locate the generator state difference in the preserved start snapshots. C350 finds the 148-step full-state equality in the offline recurrence. C351 locates an offset of 96 modeled steps in the earlier retained slot 4 checkpoints across independently acquired states.",
     "C352's first PCSX2 trace reached the frame limit marker, timed out and was killed before recording the checkpoint. The qualified repeat uses the historical PCSX2 capture interval of 120 and host phase logs. The cause of the first timeout is unconfirmed.",
     "C352–C353 preserve the control's stop, images and generator region for each arm. Reloaded also preserves its control's full state and PCM. PCSX2 preserves EE/IOP RAM, scratchpad and PAD with 14 of 16 checkpoint members matching. Image equality applies to each runtime's own control. The shared input is nominal, since raw frame labels and pad application phases differ. The game transition behind the cadence difference and campaign equivalence remain open.",
-    "C354 extends the observed PCSX2 route past the native triple's last-job count. All sampled decisions skip the triple in that runtime. This covers the extended replay window. C355 pairs observed addresses, class, configuration and caller across different auxiliary objects. The comparison captures different floating-point operands before the branch. Equal-input arithmetic and the origin of those operands require separate evidence.",
+    "C354 extends the observed PCSX2 route past the native triple's last-job count. All sampled decisions skip the triple in that runtime. C355 pairs observed addresses, class, configuration and caller across different auxiliary objects.",
+    "C357–C359 place the first subtraction difference and the later table selection at distinct points. The first two source vectors are bit-identical. Both first calls return before the counter test. A causal link to the later choice or gameplay is unverified. The table result applies to observed rows and reads for one actor. The newly retained log permits direct verification of the projection common to C354. Full prior traces were compared at collection.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
