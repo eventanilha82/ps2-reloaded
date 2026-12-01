@@ -168,6 +168,10 @@ open while independent work may continue.
   cutoff. The candidate writes v37 and resumes in a new process. PCM and
   capture differences leave scene fidelity open.
   [C366](../evidence/video-phase-metal-gow.json).
+- [x] Check interlaced NTSC in the Hydra deck segment. The candidate
+  schedules VSINT and VBlank end at the same offsets as PCSX2, using
+  independent checkpoints. A v37 restore with VSINT pending preserves the
+  terminal snapshot, one capture and the PCM suffix. [C367](../evidence/gow1-hydra-vblank-continuation.json).
 - [x] GoW I second Hydra and submerged transition revalidated in C47 and the
   original reference from different checkpoints. This is not whole-state or
   timing equality. [Progression](../evidence/gow1-hydra-c47.json).

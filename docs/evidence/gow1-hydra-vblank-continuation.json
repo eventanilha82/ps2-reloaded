@@ -1,0 +1,172 @@
+{
+  "format": 1,
+  "date": "2026-12-01",
+  "id": "C367",
+  "commits": {
+    "control": "3cc574192acd6294dd3d196cc011d966f5a498b8",
+    "candidate": "b3c5053e1840a8b8d58be07c2b29f61e1ef51346"
+  },
+  "scope": "GoW I Hydra deck, macOS ARM64 Metal at 2x with injected controller replay and dummy audio. PCSX2 uses an independent interlaced NTSC checkpoint with the same relative movie controls.",
+  "inputs": {
+    "Reloaded_checkpoint": [
+      7679,
+      27,
+      "054660671df1365f63160a66a3952275429d112fe5f392877476a1f09e0d1866"
+    ],
+    "PCSX2_checkpoint": [
+      7683,
+      "ae4b9b1c46656e0de6e1ab11a8122b03a6e571efb02a3b783f8887343d75d23a"
+    ],
+    "PCSX2_binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "PCSX2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "native_pad_schedule_sha256": "34cd6fdf8bdb953cf3d0deb4623465cad8c29d0aad81b3a15a850fc20f811830",
+    "same_GS_component_origin_for_both_native_arms": "b0bec48937dbb3c4637ae2a1e84bb599d9903db027fe2cf50be06ba30de61941"
+  },
+  "timing": {
+    "native_next_VBlank_period_in_EE_cycles": 4920120,
+    "cuts_relative_to_each_checkpoint": {
+      "1": {
+        "control_GS_inline_and_EE_IOP_end_offsets": [
+          null,
+          412351,
+          412351
+        ],
+        "candidate_GS_and_EE_IOP_end_offsets": [
+          65601,
+          421724,
+          421724
+        ],
+        "PCSX2_GSBlank_and_Blank": [
+          65601,
+          421724
+        ],
+        "same_guest_VBlank_and_job_increments": 1,
+        "timer0_post_wait_tick_increments": {
+          "control": 9611,
+          "candidate": 9611,
+          "PCSX2": 9620
+        },
+        "EE_RAM_matches_between_native_arms": true
+      },
+      "8": {
+        "control_GS_inline_and_EE_IOP_end_offsets": [
+          null,
+          412349,
+          412349
+        ],
+        "candidate_GS_and_EE_IOP_end_offsets": [
+          65601,
+          421724,
+          421724
+        ],
+        "PCSX2_GSBlank_and_Blank": [
+          65601,
+          421724
+        ],
+        "same_guest_VBlank_and_job_increments": 8,
+        "timer0_post_wait_tick_increments": {
+          "control": 76873,
+          "candidate": 76873,
+          "PCSX2": 76881
+        },
+        "EE_RAM_matches_between_native_arms": false
+      },
+      "65": {
+        "control_GS_inline_and_EE_IOP_end_offsets": [
+          null,
+          412351,
+          412351
+        ],
+        "candidate_GS_and_EE_IOP_end_offsets": [
+          65601,
+          421724,
+          421724
+        ],
+        "PCSX2_GSBlank_and_Blank": [
+          65601,
+          421724
+        ],
+        "same_guest_VBlank_and_job_increments": 65,
+        "timer0_post_wait_tick_increments": {
+          "control": 624609,
+          "candidate": 624617,
+          "PCSX2": 624640
+        },
+        "EE_RAM_matches_between_native_arms": false
+      }
+    }
+  },
+  "native_capture_pair": {
+    "frames": 66,
+    "first_equal_frames": 21,
+    "first_different_frame": 7701,
+    "sample_metrics": {
+      "frame_07701.ppm": {
+        "dimensions": [
+          1024,
+          896
+        ],
+        "pixels_different": 17577,
+        "channels_different": 23853,
+        "abs_difference_sum": 26629,
+        "largest_channel_delta": 11
+      },
+      "frame_07740.ppm": {
+        "dimensions": [
+          1024,
+          896
+        ],
+        "pixels_different": 243929,
+        "channels_different": 313768,
+        "abs_difference_sum": 335820,
+        "largest_channel_delta": 11
+      }
+    },
+    "stereo_frames_each": 52855,
+    "first_stereo_difference": {
+      "first_frame_zero_based": 926,
+      "equal_frames_before": 926,
+      "before_s16": [
+        -4993,
+        -9281
+      ],
+      "after_s16": [
+        -5013,
+        -9287
+      ],
+      "count_equal": true
+    },
+    "PCM_differs_in_short_run_ending_at": 7681,
+    "dense_and_single_capture_match_in_each_revision": true,
+    "frame_7740_matches_its_C366_capture_in_each_revision": true
+  },
+  "native_restore": {
+    "family": 37,
+    "cut_frame": 7687,
+    "terminal_frame": 7745,
+    "stop_reason": "frame limit reached",
+    "pending_GS_event_cycle_at_cut": 37821013281,
+    "identical_terminal_snapshot_bytes": true,
+    "equal_EE_cycles": 38106314646,
+    "frame_7740_matches": true,
+    "identical_stereo_frames_at_end_of_continuous_WAV": 46455
+  },
+  "runner_checks": {
+    "native": 9,
+    "PCSX2": 3,
+    "processes_reaped": true,
+    "native_VU1_fallbacks_and_host_errors": 0,
+    "cards_unchanged": true
+  },
+  "limits": [
+    "Native offsets come from saved scheduler deadlines. The PCSX2 columns come from its timing fields. Actual delivery times and absolute game-state equivalence remain open.",
+    "Capture F precedes the guest VBlank actions of F. The PCM offset is a zero-based WAV sample frame. Its exact guest-cycle alignment remains open.",
+    "The current-format restore covers one captured image, the terminal snapshot and the literal PCM suffix at the common cutoff.",
+    "Both native arms use the same regenerated GS component. Its origin SHA changed since C366. Each arm repeats its C366 CLI, AOT tools, generated files and frame 7740.",
+    "Scene fidelity versus PCSX2, physical audio and input, AV sync and sustained FPS keep their own acceptance criteria."
+  ],
+  "private_receipts": {
+    ".work/m7-closeout/2026-12-01/C367-hydra-vblank-onset.py": "c260336c66d0c20f83f010f06e5eab37e1caeb73618adcfdb849cc1d9f8954e7",
+    ".work/m7-closeout/2026-12-01/C367-hydra-vblank-onset.json": "6d8928db68fa36d5b819eb50cd6a396003c90c4bed495b22b7eafdaff7d36e16"
+  }
+}

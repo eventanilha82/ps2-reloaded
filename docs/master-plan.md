@@ -170,6 +170,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ao limite programado. A candidata grava v37 e retoma em processo novo.
   Diferenças em PCM e capturas mantêm a fidelidade das cenas em aberto.
   [C366](evidence/video-phase-metal-gow.json).
+- [x] Conferir o NTSC entrelaçado no trecho real da Hydra. A candidata
+  agenda VSINT e fim do VBlank nos mesmos intervalos do PCSX2, com
+  checkpoints independentes. A retomada v37 com VSINT pendente mantém o
+  estado terminal, uma captura e o sufixo PCM. [C367](evidence/gow1-hydra-vblank-continuation.json).
 - [x] Segunda Hydra de GoW I e transição submersa revalidadas no C47 e na
   referência original, com checkpoints distintos. Não é igualdade de estado
   ou timing. [Progressão](evidence/gow1-hydra-c47.json).
