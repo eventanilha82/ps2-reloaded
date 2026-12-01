@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "scope": "GoW I SCUS_973.99, The Hydra Attacks slot 4. Separate restored runs pass the chests, climb the net and trigger the upper-deck cutscene.",
+  "game": {
+    "serial": "SCUS_973.99",
+    "slot": 4,
+    "ISO_SHA256_from_build_receipt": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "card_SHA256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+  },
+  "native": {
+    "backend": "PS2 Reloaded macOS ARM64 AOT GS/Metal 2x, headless",
+    "build_receipt": {
+      "file": ".work/m7-closeout/requalify-20261130.mcW8nS/retail-retry/gow1/state/games/gow1/build-gs.json",
+      "sha256": "b81559a178a2d12447bb4c0bcefbff8498e1fe50d9cf3c8fb8e0e607a5dd85f7"
+    },
+    "runner_SHA256": "1eec8db87a6412f36e2d9c24cf66430a3b3c87e1c83893a11f61f5ec4a6ccaa2",
+    "slot4_resume_provenance": {
+      "file": "docs/evidence/gow-slot4-direct-requalification.json",
+      "sha256": "329298d087e9d2b390a1e92e8dd166c262e718cd8625e4d97336427f061d6840"
+    }
+  },
+  "reference": {
+    "backend": "Original PCSX2 2.8.2 core, EE recompiler and GS software 1x, surfaceless",
+    "runner_SHA256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "slot4_resume_provenance": {
+      "file": "docs/evidence/gow1-pcsx2-continuous-hydra.json",
+      "sha256": "2812b204f585f6c56c91a38261ab6637f63d0b6517d71c2005267707e8f01eee"
+    }
+  },
+  "segments": [
+    {
+      "id": "C303",
+      "frames_per_runtime": 960,
+      "relative_stick_axes": [
+        "262:lx:255:76",
+        "340:lx:255:53",
+        "492:lx:255:14",
+        "670:lx:255:75",
+        "746:lx:255:100"
+      ],
+      "relative_button_presses": [
+        "60:r2:9",
+        "132:down:8",
+        "176:cross:10",
+        "342:cross:9",
+        "525:r2:105",
+        "748:cross:9",
+        "795:cross:9"
+      ],
+      "native": {
+        "start_frame": 3120,
+        "stop": [
+          4080,
+          20074074843,
+          "frame limit reached"
+        ],
+        "seed": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C145-requalify-slot4-vu-compiled/end.state.gz",
+          "sha256": "5489e01fab53d0c89ec0c04c8023e9aa8a446e77ba1eb495cee59e38f8a6fb59"
+        },
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-native-chest-retry/command.json",
+          "sha256": "62fe9f9c58d822714b1f5e613f97f0aad51ee72d973af65885e892a8107344bd"
+        },
+        "worker": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-native-chest-retry/worker.py",
+          "sha256": "b9be8229dec3aee8b4340ca74af3f902f14f184fda3d03bcb2e1e946c8ed9317"
+        },
+        "receipt": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-native-chest-retry/result.json",
+          "sha256": "bbc8f4ffd6db6eeae8677d116a3219bdf5b334c3e68984334d1300d45bf9ede1"
+        },
+        "snapshot": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-native-chest-retry/end.state.gz",
+          "sha256": "8a3360f4244fd9c1c85403f357f5fa8d5924cca8d101a993ce94cae7227a6310"
+        },
+        "captures": {
+          "by_chests": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C303-native-chest-retry/frames/frame_03600.ppm",
+            "sha256": "506df45143cc272f5f306851ac27ef69e0a753f0ed9b18712da887b3801169be"
+          },
+          "base_of_net": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C303-native-chest-retry/frames/frame_04080.ppm",
+            "sha256": "baec583af0059467067a50061a82b0f91adce9d3f7fb163330d95b47b5532bfa"
+          }
+        },
+        "interpreted_VU1_calls": 0
+      },
+      "reference": {
+        "start_frame": 3121,
+        "stop": [
+          4081,
+          20078685111,
+          "frame limit reached"
+        ],
+        "seed": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-load-slot4/profile/reference-end.p2s",
+          "sha256": "eb5e9b890511d6b4336cf77a0da2a9784b38cd598cf93e1a0d4352698496c7d9"
+        },
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-ref-beyond-chests/command.json",
+          "sha256": "67bbaadd8c88f596b69d61f6db4481019f6c95ab4fda92113235e20894aca4f3"
+        },
+        "worker": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-ref-beyond-chests/worker.py",
+          "sha256": "e4fe8dc938b55c5b39b3ffd6b49b10f8e85804c7618c47d98e8f59740702ead1"
+        },
+        "receipt": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-ref-beyond-chests/result.json",
+          "sha256": "3dd38ec273eae5ebb978a200161f0be607e5851e97d5725eb4e147ea7c78cf33"
+        },
+        "snapshot": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-ref-beyond-chests/profile/reference-end.p2s",
+          "sha256": "17926f7e70e73a97c3c1aff459eeb219a2f03b0c51f9cd872df4ef30b18e9381"
+        },
+        "captures": {
+          "by_chests": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C303-ref-beyond-chests/frames/God of War_frame03600.png",
+            "sha256": "2c8f4c1d1ab304999e80fdace6f8498bc8ec96758d06fad29f1a0bdf9948432a"
+          },
+          "base_of_net": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C303-ref-beyond-chests/frames/God of War_frame04080.png",
+            "sha256": "db9bc2eaf4b8090b064d10b54225ff19a660c9d0d1956fdad950bab8cda4f210"
+          }
+        }
+      }
+    },
+    {
+      "id": "C304",
+      "frames_per_runtime": 482,
+      "relative_stick_axes": [
+        "8:ly:0:462"
+      ],
+      "relative_button_presses": [
+        "25:cross:8",
+        "92:cross:8",
+        "150:square:8",
+        "222:circle:8",
+        "296:square:8",
+        "369:circle:8",
+        "432:cross:8"
+      ],
+      "native": {
+        "start_frame": 4079,
+        "stop": [
+          4561,
+          22440652571,
+          "frame limit reached"
+        ],
+        "seed": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-native-chest-retry/end.state.gz",
+          "sha256": "8a3360f4244fd9c1c85403f357f5fa8d5924cca8d101a993ce94cae7227a6310"
+        },
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C304-native-hydra-net/command.json",
+          "sha256": "494e38cef5cf1d4870a46169da9049c831aa636a685fabcc48063225340e852f"
+        },
+        "worker": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C304-native-hydra-net/worker.py",
+          "sha256": "928652e33623fb60ab776933fd23e7391fe5b29cf2cd744313729303417f5e72"
+        },
+        "receipt": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C304-native-hydra-net/result.json",
+          "sha256": "6b746bfd3137a469f25523bca5255e562d37e227352501bad4c612c59444d8b0"
+        },
+        "snapshot": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C304-native-hydra-net/end.state.gz",
+          "sha256": "404b6d828886f6b84187fcbad94b77ffd1cf8e8ac31c5ccf9908ca6f287a7313"
+        },
+        "captures": {
+          "climbing_net": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C304-native-hydra-net/frames/frame_04332.ppm",
+            "sha256": "c19e1e84de25b1cbc4ec910ea3686701c7764dc4cde8aaa9db38bbfbb0367c18"
+          },
+          "upper_deck_cutscene": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C304-native-hydra-net/frames/frame_04560.ppm",
+            "sha256": "40babe7d4df1d7cf3a4ba9dddc357a6aae2b3d1508034ee1f8eeb0cdf51e3a6e"
+          }
+        },
+        "interpreted_VU1_calls": 0
+      },
+      "reference": {
+        "start_frame": 4081,
+        "stop": [
+          4563,
+          22450183606,
+          "frame limit reached"
+        ],
+        "seed": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C303-ref-beyond-chests/profile/reference-end.p2s",
+          "sha256": "17926f7e70e73a97c3c1aff459eeb219a2f03b0c51f9cd872df4ef30b18e9381"
+        },
+        "command": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C304-ref-hydra-net/command.json",
+          "sha256": "4515829835b1dab4f707da25aa48a71c77b4c259be3766effd2f0715d98a627f"
+        },
+        "worker": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C304-ref-hydra-net/worker.py",
+          "sha256": "8a0cf1b2e3c0e3d70eb9fc61edbb611f5344961e74e6a51637df69c8428d63ed"
+        },
+        "receipt": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C304-ref-hydra-net/result.json",
+          "sha256": "96bd991ca94bcf9dcb1cd9bb8baeddcae73f12c1f37f56fe4a84cfccfcccb949"
+        },
+        "snapshot": {
+          "file": ".work/m5-gow1-continuation/2026-11-27/C304-ref-hydra-net/profile/reference-end.p2s",
+          "sha256": "70d182f096594ad0d13d48405441406db201c3c7ad20f8bbbf3e286686b5bcf1"
+        },
+        "captures": {
+          "climbing_net": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C304-ref-hydra-net/frames/God of War_frame04332.png",
+            "sha256": "e6b79a270292c172c66ff12d45d06c5a5d0dc18fe822c9355d4ab0a78ab3be1c"
+          },
+          "upper_deck_cutscene": {
+            "file": ".work/m5-gow1-continuation/2026-11-27/C304-ref-hydra-net/frames/God of War_frame04560.png",
+            "sha256": "0418ee1275c17f4c051a12f0760722fed51a549428cf77020c93790f40b9dc70"
+          }
+        }
+      }
+    }
+  ],
+  "process_groups_reaped_without_forced_kill": 4,
+  "limits": [
+    "Relative button and stick commands match. Neutral axes use 0x80 in Reloaded and 0x7f in the PCSX2 movie. Each runtime resumes its own snapshot. Frame phase, absolute cycles, whole state, AV sync and FPS are outside this comparison.",
+    "Both captures show the opening shot on the upper deck. No new in-game save or boss result is established by these runs.",
+    "The native build predates the C295 product ZIP. A failed C303 setup attempt stopped before gameplay because of insufficient disk space. The retained runs use isolated copy-on-write clones."
+  ]
+}

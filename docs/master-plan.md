@@ -187,6 +187,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   mesmos baús. Em 480 quadros, ambos contam 480 vblanks e 480 entradas do último
   job. Os intervalos diferem por dois ciclos de EE e por 35 ticks do timestamp pós-vblank.
   A RAM e a fase absoluta divergem. [Altar](evidence/gow1-hydra-altar-timing.json).
+  A partir dos snapshots do slot 4, os dois runtimes passam pelos baús,
+  sobem a rede e iniciam a cena do convés com os mesmos comandos relativos.
+  As cópias do cartão permanecem intactas. [Convés](evidence/gow1-hydra-upper-deck.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

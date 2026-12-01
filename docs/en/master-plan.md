@@ -185,6 +185,9 @@ open while independent work may continue.
   EE intervals differ by two cycles. Post-vblank timestamp increments differ
   by 35 ticks.
   RAM and absolute phase differ. [Altar](../evidence/gow1-hydra-altar-timing.json).
+  From the slot-4 snapshots, both runtimes pass the chests, climb the net,
+  and trigger the upper-deck cutscene using the same relative inputs.
+  The card copies remain intact. [Upper deck](../evidence/gow1-hydra-upper-deck.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
