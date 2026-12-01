@@ -253,13 +253,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   dessa sequência chega com fase zero em +207 no Reloaded e +320 no
   PCSX2, 35 rótulos antes da primeira atualização em ambos. Os bits do
   tempo permanecem iguais desde a entrada da rotina chamadora em todos
-  os casos pareados. As primeiras escritas de inicialização observadas no
-  Reloaded ocorrem em +206. A criação para o par selecionado entra em
-  `0x00117918` em +206 no Reloaded e +319 no PCSX2. O retorno identifica
-  a chamada em `0x00107608` no ELF. A cadeia chega ao ponto anterior à
-  ligação na lista no mesmo quadro de cada replay. O evento anterior à
-  chamada segue em investigação.
-  [C317–C343](evidence/gow1-hydra-cadence-renderers.json).
+  os casos pareados. Os dois replays usam a mesma cadeia de criação e
+  solicitam o clipe 7 em +206 no Reloaded e +319 no PCSX2. A transição
+  `0x004af874` é lida na fila de ações e despachada no mesmo quadro
+  de cada replay. No PCSX2, a fila também despacha `0x004af82c` em +204,
+  que pede o clipe 31. Os três despachos observados passam pelo mesmo
+  comparativo com fase e limite iguais a 1. Na primeira amostra comum,
+  em +1, a fila está vazia e `f2`, `f3` e `f12` já diferem. As escritas que
+  alimentam a fila seguem em investigação.
+  [C317–C346](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

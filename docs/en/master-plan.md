@@ -249,13 +249,15 @@ open while independent work may continue.
   context/descriptor pair enters at phase zero at +207 in Reloaded and
   +320 in PCSX2, 35 frame labels before the first update in each. The
   time bits stay equal from the caller entry in all paired
-  cases. The first observed initialization writes to the Reloaded context
-  occur at +206. Creation for the selected pair enters `0x00117918` at
-  +206 in Reloaded and +319 in PCSX2. The return address identifies the
-  call at `0x00107608` in the ELF. The chain reaches the point before list
-  linking in the same frame of each replay. The event before the call
-  remains under investigation.
-  [C317–C343](../evidence/gow1-hydra-cadence-renderers.json).
+  cases. Both replays use the same creation chain and request clip 7 at
+  +206 in Reloaded and +319 in PCSX2. Transition `0x004af874` is read from
+  the action queue and dispatched in the same frame of each replay.
+  In PCSX2, the queue also dispatches `0x004af82c` at +204, which requests
+  clip 31. All three observed dispatches pass the same comparison with
+  both phase and threshold equal to 1. In the first common sample at +1,
+  the queue is empty and `f2`, `f3` and `f12` already differ. The writes
+  feeding the queue remain under investigation.
+  [C317–C346](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

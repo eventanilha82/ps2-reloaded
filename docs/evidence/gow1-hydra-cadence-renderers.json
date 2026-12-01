@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C343-M5",
+  "id": "C317-C346-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
@@ -813,6 +813,101 @@
     "prior_PCSX2_descriptor_for_same_context": {"frame": 204, "context": "0x01ab39b0", "descriptor": "0x0189bbc0", "owner": "0x018f9810"},
     "closed_process_groups": 4
   },
+  "c344": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C344-hydra-animation-dispatch.py",
+      "sha256": "dfc87311238aab72f65b5832c8fc4f08336244be79b828e2e9cabe6aff63f9fc"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C344-hydra-animation-dispatch.zip",
+      "sha256": "1be34a16f3e805215f9d723e71d8d65b94c9629534603431f62523c00bb14a02",
+      "summary_member": "summary.json",
+      "summary_sha256": "444e05e3cd69b06c36bc72bf0a4b15ad401463ac117e9f06c5f4bfca36ba3456"
+    },
+    "scope": "Pair each selected C343 creation with its group request by the guest stack and return addresses. Observe the index lookup, virtual dispatch and creation branch for that request.",
+    "reloaded_diagnostic_runner_SHA256": "c47a6cf26adb961c88486ae21a46ba66ca92ffbf785987b3fd21ecfcfa67b5c3",
+    "pcsx2_diagnostic_runner_SHA256": "44695b5af45282de364b95d186bec752781ce6df64e0334e3c160db24afa8a5a",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "all_trace_records": {"reloaded": 13, "pcsx2": 44},
+    "primary_request_JAL_PC_target_and_return": ["0x001f645c", "0x001007c8", "0x001f6464"],
+    "ordered_primary_chain_PCs": ["0x001007c8", "0x001008dc", "0x001067a8", "0x00106994", "0x00107928", "0x00107b30", "0x00107598", "0x00107608", "0x00117918"],
+    "primary_request_index": 7,
+    "lookup_table_offset_in_subgroup": 48,
+    "primary_index_byte_offset_in_table": 28,
+    "primary_request_and_creation_relative_frame": {"reloaded": 206, "pcsx2": 319},
+    "selected_group_requests_frame_index_and_return": {
+      "reloaded": [[206, 7, "0x001f6464"]],
+      "pcsx2": [[204, 31, "0x001f6464"], [293, 1, "0x001f6aec"], [319, 7, "0x001f6464"]]
+    },
+    "closed_process_groups": 4
+  },
+  "c345": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C345-hydra-script-action.py",
+      "sha256": "c4840913a712fdd6813bf40bc19d7d5988457930d51d30242221e84fdb4d5049"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C345-hydra-script-action.zip",
+      "sha256": "3a0937748be417450e9a8a231e0564c95341f9b20213809ca1e4701481344f0e",
+      "summary_member": "summary.json",
+      "summary_sha256": "418ef4449390b4e99fbe36d9c97ee4c777a554d8ede720b1ca107ad7fdcf47ec"
+    },
+    "scope": "Match the primary C344 group request to the script transition handler. Compare the preceding PCSX2 requests of the selected group from the same replay.",
+    "reloaded_diagnostic_runner_SHA256": "d1ba82775cb6ba8a43aced7d68620c8181c91702bb8e2474822f3511ce6cd6c8",
+    "pcsx2_diagnostic_runner_SHA256": "88e89a1e2f70343f2f5fa98b39f43f04f988f6388cdd76368553b2f31bc922fd",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "all_trace_records": {"reloaded": 49, "pcsx2": 64},
+    "script_handler_call_PC_target_and_return": ["0x00205300", "0x002088e8", "0x00205308"],
+    "observed_object_address": "0x0079fd50",
+    "primary_transition_address_halfword_at_6_key_and_index": ["0x004af874", 6, "0x6bf4957b", 7],
+    "primary_handler_relative_frame": {"reloaded": 206, "pcsx2": 319},
+    "preceding_pcsx2_transition_frame_address_halfword_at_6_key_and_index": [204, "0x004af82c", 4, "0x1cff5149", 31],
+    "pcsx2_alternate_group_JAL_frame_and_index": ["0x001f6ae4", 293, 1],
+    "closed_process_groups": 4
+  },
+  "c346": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C346-hydra-action-queue.py",
+      "sha256": "31145740b1ff8d8ac2667bc33470cc59ffab4ee5ee39f911e4c8ebe89b7a9e24"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C346-hydra-action-queue.zip",
+      "sha256": "b0fd4e9afb4fd657efb5980f2186c90eb38d7e00ab5811bb22e4a3e69d86faba",
+      "summary_member": "summary.json",
+      "summary_sha256": "109430759f40bd72de4ee41aab09a2fd1f08d683bff82f051538b6ee7b197ffa"
+    },
+    "scope": "Read the action queue, active transition and phase for object 0x0079fd50 at nine guest PCs. Match the queue dispatch at 0x00205300 against C345 by frame, stack and transition pointer.",
+    "reloaded_diagnostic_runner_SHA256": "d554b7745ad6f51da834e0627a4e5b7138d663bcc869f2153b5f98a8de8e6174",
+    "pcsx2_diagnostic_runner_SHA256": "6a719b802ec92d75bf56efa9001d9d07656418375a60de6b7d4dea3a700888ee",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "all_trace_records": {"reloaded": 2559, "pcsx2": 2556},
+    "phase_probe_PC": "0x00205030",
+    "phase_probe_relative_frame_ranges": {"reloaded": [0, 425], "pcsx2": [1, 425]},
+    "first_common_phase_sample": {
+      "relative_frame": 1,
+      "queue_header": "0x0000ff08",
+      "f2_f3_f12_bits": {
+        "reloaded": ["0x3c888889", "0x3c888889", "0x3f7f1c55"],
+        "pcsx2": ["0x3c88ace7", "0x3c88ace7", "0x3f7f3293"]
+      }
+    },
+    "empty_cursor_through_relative_frame": {"reloaded": 205, "pcsx2": 203},
+    "observed_queue_slot": "0x0079ff18",
+    "slot_zero_read_and_dispatch_frame_transition_and_clip_index": {
+      "reloaded": [[206, "0x004af874", 7]],
+      "pcsx2": [[204, "0x004af82c", 31], [319, "0x004af874", 7]]
+    },
+    "phase_compare_PC_and_f0_f20_bits_for_all_three_dispatches": ["0x00205168", "0x3f800000", "0x3f800000"],
+    "queue_cursor_before_and_at_call": [0, 255],
+    "active_transition_pointer_at_selected_dispatches": "0x00000000",
+    "closed_process_groups": 4
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -832,6 +927,9 @@
     "C338–C339 trace the selected channel update and its input times. C340 compares the prefix in emission order. Its frame-label offset and numerical differences characterize this observed sequence. The trigger and source of the shift, general EE timing and campaign equivalence remain open.",
     "C341 observes the first evaluation of the selected context and descriptor. An earlier Reloaded context shares the same output buffer. C342 observes initialization writes in Reloaded and reports the runtime PC context and return address for each write. The replay is separate from C341.",
     "C343 observes creation through the point before the list stores. PCSX2 reuses a context address previously observed with another descriptor and owner. The 113-frame-label difference refers to the selected pair. The trigger before the shared call remains open. Two initial runs were rejected by the trace analysis: it first conflated the list and owning actor, then used the wrong key for the return address. The accepted archive is a full repeat after decoding the preserved logs.",
+    "C344 traces a selected group, actor or descriptor in each replay. The request timeline is specific to the selected group. The initial trace rejected the proposed individual lookup at 0x001066d8 by showing 0x001008e4 as the actual apply return. The repeat instruments the group path and uses a3 for the creation owner.",
+    "C345 matches the selected script transition by address, return and words. Other state fields and handler-entry f12 differ. The +293 request is observed at its alternate JAL and is outside the selected handler chain.",
+    "C346 observes the queue at its readers. In all three matched dispatches, the slot is first observed populated and the handler is called in the same frame label. The queue writers and the cause of their differing inputs or timing remain open.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
