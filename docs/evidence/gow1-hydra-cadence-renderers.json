@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C351-M5",
+  "id": "C317-C353-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
@@ -1027,6 +1027,78 @@
     },
     "first_retained_slot4_snapshot_frame_and_ee_cycle": {"reloaded": [3120, 15350759641], "pcsx2": [3121, 15355369911]}
   },
+  "c352": {
+    "scope": "Cold boots from the original disc replay the slot 4 menu load. Five instrumented runs have a matching uninstrumented control with the same input for that runtime. The probes record the seed, the first 412-byte generator state and each draw at its guest entry and exit.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C352-hydra-cold-rng.py",
+      "sha256": "a8044f15f147414d0f75cec327806e7dd38a29d2aa5e276db03b5e57d701e448"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C352-hydra-cold-rng.zip",
+      "sha256": "852976dc926f11d2579c2ca9f38a70f7b2c7c54d7f4f38035ec9b0f3cdb5dca6",
+      "summary_sha256": "0a3079fc19ff9fdf49e8879ce3f8e67ce412e488f508b61516b962f49e3a9044"
+    },
+    "guest_probe_pcs": ["0x0013e420", "0x0013e460", "0x0013e5c0", "0x0013e65c"],
+    "seed_input_and_initializer_arguments": ["0x02c0b4dc", "0x125a", "0x05c2"],
+    "initial_generator_state_sha256_all_five_traces": "9aa0ac1f7200df41359ae603590679dd546814437c1344b6eb5355c95fe221c9",
+    "seed_raw_frame_labels": {"reloaded": 0, "pcsx2": 67},
+    "control_trace_pairs": 5,
+    "completed_checkpoints_and_process_groups": 10,
+    "control_trace_capture_counts_per_arm": {"reloaded": 1, "pcsx2": 26},
+    "pcsx2_checkpoint_members_equal_per_pair": 14,
+    "pcsx2_checkpoint_members_examined_per_pair": 16,
+    "pcsx2_checkpoint_members_that_differ": ["PCSX2 Internal Structures.dat", "SPU2.bin"],
+    "historical_412_byte_endpoint_hashes_match_C351": true,
+    "endpoint_frame_labels": {"last_capture": 3120, "reloaded_save": 3120, "pcsx2_save": 3121, "stop": 3121},
+    "draws_through_respective_checkpoint": {
+      "reloaded_center_128_with_start": 223,
+      "reloaded_center_128_without_start": 223,
+      "pcsx2_center_127_without_start": 127,
+      "pcsx2_center_128_without_start": 124,
+      "pcsx2_center_128_with_start": 124
+    },
+    "checkpoint_full_state_recurrence_matches_at_last_draw_in_each_trace": true,
+    "first_pcsx2_probe_attempt": {
+      "driver": {
+        "file": ".work/m7-closeout/2026-12-01/C352-hydra-cold-rng-first.py",
+        "sha256": "765add1f1bd2394ad6be1f7b03edb0390817e39d20b26d74d6aecaf7205eaa1a"
+      },
+      "result": {
+        "file": ".work/m7-closeout/2026-12-01/C352-hydra-cold-rng-failure-79115.zip",
+        "sha256": "6c49d268605a9c38463eba3bce99b7d20804e976f9b598f2fcdc581a458ec557"
+      },
+      "stop_marker_frame_and_ee_cycle": [3121, 15355369911],
+      "checkpoint_completed": false,
+      "timed_out_and_forced_kill": true
+    }
+  },
+  "c353": {
+    "scope": "Compare the draw traces in order, verify eight caller JAL instructions against the original ELF, and compare counts through the same elapsed raw frame label after the first draw.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C353-hydra-cold-rng-callers.py",
+      "sha256": "fd20e428bc9ecb76e94fa7174c561b4eff2aa9b81f49966d39363d080c56e685"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C353-hydra-cold-rng-callers-qualified.json",
+      "sha256": "cd477d36bbd20b68e23d096136acd9a653acd3891b5cf4a6a6209879d20477dc"
+    },
+    "all_pairs_first_draw_bits": "0x3f1a3d48",
+    "common_caller_and_draw_prefix": {"historical_pair": 127, "center_128_without_start": 124, "center_128_with_start": 124},
+    "first_draw_raw_frame_labels": {"historical_pair": [2115, 2294], "center_128_both_schedules": [2115, 2295]},
+    "first_paired_lag_change_center_128": {"draw": 17, "reloaded_frame": 2174, "pcsx2_frame": 2356},
+    "center_128_both_schedules_through_elapsed_825_labels": {"reloaded": 134, "pcsx2": 124},
+    "historical_unpaired_reloaded_draws_by_caller_return": {
+      "0x001d0be4": 33,
+      "0x001cc50c": 21,
+      "0x001cc518": 21,
+      "0x001cc524": 21
+    },
+    "center_128_with_without_start_within_runtime": {
+      "reloaded_equal_callers_and_values": 223,
+      "reloaded_equal_frame_labels": 221,
+      "pcsx2_equal_callers_values_and_frame_labels": 124
+    }
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -1050,8 +1122,9 @@
     "C345 matches the selected script transition by address, return and words. Other state fields and handler-entry f12 differ. The +293 request is observed at its alternate JAL and is outside the selected handler chain.",
     "C346 observes the queue at its readers. In all three matched dispatches, the slot is first observed populated and the handler is called in the same frame label. C347 and C348 trace the writes in separate replays.",
     "C347 observes a changed low word and a repeat within the same frame. Its first probe failed to compile and its first parser assumed one write. C348 observes the exact guest PCs, including the same low word after the first store and before the second, and locates the difference at the lookup's incoming key. Equal addresses do not establish full bank or game state equality.",
-    "C349 and C350 reproduce the measured weighted choices and locate the generator state difference in the preserved start snapshots. C350 finds the 148-step full-state equality in the offline recurrence. Prior generator call sites, the origin of the different consumption and campaign equivalence remain open.",
-    "C351 locates an offset of 96 modeled steps in the earlier retained slot 4 checkpoints. The four pairs are independent game snapshots. The modeled generator positions do not count actual callers or establish when the two runs first consumed different numbers of draws.",
+    "C349 and C350 reproduce the measured weighted choices and locate the generator state difference in the preserved start snapshots. C350 finds the 148-step full-state equality in the offline recurrence. C351 locates an offset of 96 modeled steps in the earlier retained slot 4 checkpoints across independently acquired states.",
+    "C352's first PCSX2 trace reached the frame limit marker, timed out and was killed before recording the checkpoint. The qualified repeat uses the historical PCSX2 capture interval of 120 and host phase logs. The cause of the first timeout is unconfirmed.",
+    "C352–C353 preserve the control's stop, images and generator region for each arm. Reloaded also preserves its control's full state and PCM. PCSX2 preserves EE/IOP RAM, scratchpad and PAD with 14 of 16 checkpoint members matching. Image equality applies to each runtime's own control. The shared input is nominal, since raw frame labels and pad application phases differ. The game transition behind the cadence difference and campaign equivalence remain open.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]

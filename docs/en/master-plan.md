@@ -262,8 +262,16 @@ open while independent work may continue.
   steps from the PCSX2 checkpoint, all 412 generator bytes match the
   Reloaded checkpoint. The model reproduces the three observed draws.
   The first retained checkpoint pair after loading slot 4 already shows
-  a 96-step difference. The origin of the earlier sequence advancement
-  remains open. [C317–C351](../evidence/gow1-hydra-cadence-renderers.json).
+  a 96-step difference. Cold-boot replays observe the same seed and initial
+  412 bytes before the first draw. The pair using the historical inputs
+  records 223 draws in Reloaded and 127 in PCSX2. With both stick centers
+  set to 128, the schedules with and without Start record 223 and 124.
+  The first 124 pairs match in value and caller. The first draw has raw
+  frame labels 2,115 and 2,295. The interval through 825 labels after
+  that event contains 134 and 124 draws, and the offset changes at the
+  17th pair. The game transition that changes this cadence remains
+  under investigation.
+  [C317–C353](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

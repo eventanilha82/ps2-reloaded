@@ -266,9 +266,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   simulados a partir do checkpoint do PCSX2, os 412 bytes do gerador
   coincidem com os do checkpoint do Reloaded. O modelo reproduz os três
   sorteios observados. A diferença já corresponde a 96 passos no primeiro
-  par de checkpoints preservados após carregar o slot 4. A origem do
-  avanço da sequência segue aberta.
-  [C317–C351](evidence/gow1-hydra-cadence-renderers.json).
+  par de checkpoints preservados após carregar o slot 4. Os replays
+  desde o boot observam a mesma semente e os mesmos 412 bytes antes do
+  primeiro sorteio. O par com as entradas históricas registra 223
+  sorteios no Reloaded e 127 no PCSX2. Com o centro do analógico em 128
+  nos dois runtimes, as agendas com e sem Start registram 223 e 124.
+  Os 124 pares iniciais coincidem em valor e chamador. O primeiro
+  sorteio tem rótulos brutos de quadro 2.115 e 2.295. Até 825 rótulos
+  após esse evento há 134 e 124 sorteios, e a defasagem muda no 17º par.
+  A transição de jogo que altera essa cadência segue em investigação.
+  [C317–C353](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
