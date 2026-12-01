@@ -27,8 +27,12 @@ input identity, not complete compatibility.
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
-ends petrification in the resumed tests. The next campaign save remains
-open. [C208](../evidence/gow2-typhon-gorgon-entry.json).
+ends petrification in the resumed tests.
+[C208](../evidence/gow2-typhon-gorgon-entry.json). PCSX2 clears the room
+using checkpoint restores, opens the passage, and writes slot 7 at Typhon's
+Cavernous Prison. Both runtimes load that save from the menu in fresh
+processes and return to the altar. A Reloaded write at this altar remains open.
+[C216](../evidence/gow2-typhon-slot7-reference-save.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

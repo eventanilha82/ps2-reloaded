@@ -27,8 +27,12 @@ identificam a entrada; não certificam compatibilidade completa.
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
-de analógico encerra a petrificação em testes com retomadas. O próximo save
-da campanha permanece aberto. [C208](evidence/gow2-typhon-gorgon-entry.json).
+de analógico encerra a petrificação em testes com retomadas.
+[C208](evidence/gow2-typhon-gorgon-entry.json). O PCSX2 limpa a sala por
+retomadas, abre a passagem e grava em Typhon's Cavernous Prison, slot 7.
+Os dois runtimes carregam essa gravação pelo menu em processos novos e
+voltam ao altar. A gravação própria do Reloaded segue aberta.
+[C216](evidence/gow2-typhon-slot7-reference-save.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

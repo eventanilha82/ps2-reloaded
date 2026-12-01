@@ -371,7 +371,12 @@ open while independent work may continue.
   all 53 shared captures, the whole state, and cycles against its resumed
   route. The reference matches all 31 initial captures and the final cycle
   count. All 57 captures after the first restore and the final state differ.
-  The next save remains open. [C208](../evidence/gow2-typhon-gorgon-entry.json).
+  [C208](../evidence/gow2-typhon-gorgon-entry.json). The reference clears the
+  room using checkpoint restores, breaks the rock, and writes empty slot 7
+  through the game menu. PCSX2 and Reloaded load that card from boot and
+  reach the Typhon's Cavernous Prison altar. A Reloaded write and a
+  continuous route to the altar remain open.
+  [C216](../evidence/gow2-typhon-slot7-reference-save.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

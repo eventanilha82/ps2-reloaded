@@ -368,7 +368,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   capturas em comum, o estado inteiro e os ciclos com a rota retomada.
   Na referência, coincidem as 31 capturas iniciais e os ciclos até a parada.
   As 57 capturas após a primeira retomada e o estado final divergem.
-  A gravação seguinte segue aberta. [C208](evidence/gow2-typhon-gorgon-entry.json).
+  [C208](evidence/gow2-typhon-gorgon-entry.json). A referência limpa a sala
+  por retomadas, quebra a rocha e grava no slot vazio 7 pelo menu original.
+  PCSX2 e Reloaded recarregam esse cartão desde o boot e chegam ao altar de
+  Typhon's Cavernous Prison. A gravação própria do Reloaded e a rota contínua
+  até o altar seguem abertas. [C216](evidence/gow2-typhon-slot7-reference-save.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
