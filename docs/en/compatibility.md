@@ -51,6 +51,9 @@ on the return to the altar. Both runtimes load the save from the menu in
 fresh processes. [C265–C268](../evidence/gow2-typhon-slot8-reloaded-save.json).
 Reloaded also writes slot 8 in one process from the ramp after aligning
 the phase of 15 axis inputs. [C269](../evidence/gow2-typhon-slot8-continuous.json).
+From the slot-8 menu, both runtimes cross the chain on the way back and
+reach the two chests. In restored trials, extending the diagonal approach
+to the jump ends in defeat in both. [C270–C275](../evidence/gow2-typhon-slot8-return-chain.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

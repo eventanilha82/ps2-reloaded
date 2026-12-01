@@ -440,8 +440,8 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   seguintes quebram os rochedos, chegam ao altar e gravam no slot vazio 8.
   Reloaded e PCSX2 leem a gravação desde o boot e voltam ao altar com o
   cartão intacto. Os menus exibem o mesmo tempo de jogo e uma diferença de
-  nove horas no horário da gravação. A travessia no núcleo de referência
-  segue aberta.
+  nove horas no horário da gravação. A travessia do vão após o arco no
+  núcleo de referência segue aberta.
   [C265–C268](evidence/gow2-typhon-slot8-reloaded-save.json).
   Um replay do Reloaded grava no slot 8 em um processo de 10.107 quadros
   desde o snapshot da rampa. O ajuste de 15 comandos de eixo preserva as
@@ -450,6 +450,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   de madeira com o cartão intacto. O estado final e o cartão da nova
   gravação diferem dos da execução por retomadas.
   [C269](evidence/gow2-typhon-slot8-continuous.json).
+  No retorno após o slot 8, cada runtime atravessa pela corrente com uma
+  aproximação diagonal de 42 quadros e os mesmos comandos de ✕ e R1. Com
+  65 quadros na mesma direção, ambos mostram a derrota. Os replays desde
+  o menu do slot 8 chegam aos dois baús com o cartão intacto. Contra as
+  retomadas, o Reloaded mantém as dez capturas em comum, o estado inteiro
+  e os ciclos. No PCSX2, os ciclos coincidem e divergem 10/10 capturas em
+  comum e 133.892 bytes de RAM do EE. [C270–C275](evidence/gow2-typhon-slot8-return-chain.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

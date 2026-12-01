@@ -442,7 +442,8 @@ open while independent work may continue.
   rocks, reach the altar, and write to empty slot 8. Reloaded and PCSX2 load
   the save from boot and return to the altar with the card intact. The menus
   show the same playtime and a nine-hour difference in the displayed save
-  clock. Crossing with the reference core remains open.
+  clock. Crossing the gap after acquiring the bow in the reference core
+  remains open.
   [C265–C268](../evidence/gow2-typhon-slot8-reloaded-save.json).
   A Reloaded replay writes slot 8 in one 10,107-frame process from the ramp
   snapshot. Aligning 15 axis inputs preserves their releases and matches all
@@ -450,6 +451,13 @@ open while independent work may continue.
   matches 2/10 captures and ends on the wooden platform with an unchanged
   card. The final state and card from the new write differ from the restored
   run's results. [C269](../evidence/gow2-typhon-slot8-continuous.json).
+  On the return from slot 8, each runtime crosses on the chain with a
+  42-frame diagonal approach and the same Cross and R1 presses. With 65
+  frames in the same direction, both show defeat. Replays from the slot-8
+  menu reach the two chests with the card intact. Against the restored
+  runs, Reloaded matches all 10 shared captures, the whole snapshot, and
+  the cycle count. PCSX2 matches cycles and differs in 10/10 shared
+  captures and 133,892 bytes of EE RAM. [C270–C275](../evidence/gow2-typhon-slot8-return-chain.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
