@@ -396,6 +396,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   82.431 bytes da RAM do EE. As retomadas após o baú chegam à legenda
   Typhon's Cavern nos dois runtimes.
   [C220](evidence/gow2-typhon-slot7-health-chest.json).
+  Do menu do slot 7, replays contínuos reproduzem a queda na primeira rajada
+  de Typhon e a recuperação com analógico para cima e pulsos de ✕. Para cada
+  desfecho, o Reloaded conserva as 13 capturas em comum, todo o snapshot e
+  os ciclos da retomada. No PCSX2, os dois modos chegam ao mesmo desfecho
+  com os mesmos ciclos e divergem nas 13 capturas e na RAM do EE. Um replay
+  separado do Reloaded alcança o segundo abrigo e sobrevive à rajada.
+  [C244](evidence/gow2-typhon-ledges.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

@@ -400,6 +400,13 @@ open while independent work may continue.
   of EE RAM differ. Both runtimes resume after the chest and reach the
   Typhon's Cavern caption.
   [C220](../evidence/gow2-typhon-slot7-health-chest.json).
+  Continuous replays from the slot-7 menu reproduce the fall in Typhon's
+  first gust and the recovery with the left stick up and taps of ✕. For
+  each outcome, Reloaded matches all 13 shared captures, the whole snapshot,
+  and the cycle count of the restored run. Both PCSX2 modes reach the same
+  outcome and cycle count, with differences in all 13 captures and EE RAM.
+  A separate Reloaded replay reaches the second shelter and survives the gust.
+  [C244](../evidence/gow2-typhon-ledges.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

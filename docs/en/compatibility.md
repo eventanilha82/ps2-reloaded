@@ -33,6 +33,9 @@ using checkpoint restores, opens the passage, and writes slot 7 at Typhon's
 Cavernous Prison. Both runtimes load that save from the menu in fresh
 processes and return to the altar. A Reloaded write at this altar remains open.
 [C216](../evidence/gow2-typhon-slot7-reference-save.json).
+From the slot-7 menu, both runtimes reproduce the fall in the first gust and
+the return to the passage with the recovery sequence. A separate Reloaded
+replay reaches the second shelter and survives the gust. [C244](../evidence/gow2-typhon-ledges.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

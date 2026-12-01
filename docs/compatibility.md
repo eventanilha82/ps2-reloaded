@@ -33,6 +33,9 @@ retomadas, abre a passagem e grava em Typhon's Cavernous Prison, slot 7.
 Os dois runtimes carregam essa gravação pelo menu em processos novos e
 voltam ao altar. A gravação própria do Reloaded segue aberta.
 [C216](evidence/gow2-typhon-slot7-reference-save.json).
+Do menu do slot 7, ambos reproduzem a queda na primeira rajada e a volta à
+passagem com a sequência de recuperação. Um replay separado do Reloaded
+chega ao segundo abrigo e sobrevive à rajada. [C244](evidence/gow2-typhon-ledges.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
