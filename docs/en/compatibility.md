@@ -49,6 +49,8 @@ A Reloaded route reaches the first swing over the gap.
 Reloaded crosses the gap and writes to slot 8 at Typhon's Cavernous Prison
 on the return to the altar. Both runtimes load the save from the menu in
 fresh processes. [C265–C268](../evidence/gow2-typhon-slot8-reloaded-save.json).
+Reloaded also writes slot 8 in one process from the ramp after aligning
+the phase of 15 axis inputs. [C269](../evidence/gow2-typhon-slot8-continuous.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

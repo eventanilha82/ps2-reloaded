@@ -444,6 +444,12 @@ open while independent work may continue.
   show the same playtime and a nine-hour difference in the displayed save
   clock. Crossing with the reference core remains open.
   [C265–C268](../evidence/gow2-typhon-slot8-reloaded-save.json).
+  A Reloaded replay writes slot 8 in one 10,107-frame process from the ramp
+  snapshot. Aligning 15 axis inputs preserves their releases and matches all
+  10 shared captures and cycles from the restored run. Direct composition
+  matches 2/10 captures and ends on the wooden platform with an unchanged
+  card. The final state and card from the new write differ from the restored
+  run's results. [C269](../evidence/gow2-typhon-slot8-continuous.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

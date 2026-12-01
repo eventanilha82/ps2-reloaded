@@ -49,6 +49,8 @@ o vão. [C258–C262](evidence/gow2-typhon-guard-encounter.json).
 O Reloaded cruza o vão e grava no slot 8 de Typhon's Cavernous Prison
 ao voltar ao altar. Os dois runtimes carregam a gravação pelo menu em
 processos novos. [C265–C268](evidence/gow2-typhon-slot8-reloaded-save.json).
+O Reloaded também chega ao slot 8 em um processo desde a rampa, após
+alinhar a fase de 15 comandos de eixo. [C269](evidence/gow2-typhon-slot8-continuous.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "C269-M5",
+  "date": "2026-12-01",
+  "scope": "GoW II SCUS_974.81, Reloaded Metal 2x headless from frame 18188.",
+  "prior_slot8_evidence": {
+    "file": "docs/evidence/gow2-typhon-slot8-reloaded-save.json",
+    "sha256": "1cbfe8d1f614dadf0d8e6984d43e795d00b0a70f1cbe25706e0c51d1c74deaf7"
+  },
+  "verification": {
+    "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/C269-diagnostic.json",
+    "sha256": "6d752b703e430d1cb118aa31b4f0ea2bcf60192697e50729479e0473f62ed102"
+  },
+  "composition_driver": {
+    "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/c269-compose.py",
+    "sha256": "8c0a1c558cb3dcdaa9181d85fdcfa6fc5806f99ce08148226527c72adb29cfa6"
+  },
+  "comparison_driver": {
+    "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/c269-compare.py",
+    "sha256": "95f4489ec16780fb18e528a635ed205153c84b832e2b0751de70f716144a4bff"
+  },
+  "frames_per_run": 10107,
+  "adjusted_axis_events": 15,
+  "unaligned_control": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c269-ramp-to-slot8/result.json",
+      "sha256": "1caf237dd548b92793d1664977e2ec56f096cbc7020afd48430b94ae5e1bda39"
+    },
+    "card_changed": false,
+    "matches_of_10": 2,
+    "first_sampled_difference": 20125,
+    "ending_by_the_boardwalk": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c269-ramp-to-slot8/frames/frame_28175.ppm",
+      "sha256": "cde707d870bc1b404ca4854b0fce330d59f26d7e3ca0c32c8abeae992754fc94"
+    }
+  },
+  "aligned": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c269-phase-to-slot8/result.json",
+      "sha256": "d2e24a4304ca4bd316375481064bd697ee9d59c6a57067125623ef4e668eebd2"
+    },
+    "card_changed": true,
+    "matches_of_10": 10,
+    "EE_cycles": 139214780641,
+    "empty_slot_8": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c269-phase-to-slot8/frames/frame_27650.ppm",
+      "sha256": "ab4a4f368d16b957bff25be9fafbcf22539e3649eb1300e63b0a3b71fa616a61"
+    },
+    "save_complete": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c269-phase-to-slot8/frames/frame_28175.ppm",
+      "sha256": "d942bf4cfc1112a9a6e2ebbf800279d2a939a024527a2d12d58fac7c3a6563dd"
+    }
+  },
+  "compared_with_restored_save": {
+    "card_bytes_different": 10,
+    "whole_terminal_snapshot_equal": false
+  },
+  "limits": [
+    "Both replay trials start from the same ramp snapshot and have no intermediate restores.",
+    "Adjustments preserve the release frames of all 15 axis events and all button events.",
+    "The raw terminal snapshots and cards differ from the restored write. Fresh cross-loads use the separate C268 card.",
+    "Reference crossing and campaign coverage remain open."
+  ]
+}

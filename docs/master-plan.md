@@ -443,6 +443,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   nove horas no horário da gravação. A travessia no núcleo de referência
   segue aberta.
   [C265–C268](evidence/gow2-typhon-slot8-reloaded-save.json).
+  Um replay do Reloaded grava no slot 8 em um processo de 10.107 quadros
+  desde o snapshot da rampa. O ajuste de 15 comandos de eixo preserva as
+  solturas e reproduz as 10 capturas em comum e os ciclos das retomadas.
+  A composição direta coincide em 2/10 capturas e termina na plataforma
+  de madeira com o cartão intacto. O estado final e o cartão da nova
+  gravação diferem dos da execução por retomadas.
+  [C269](evidence/gow2-typhon-slot8-continuous.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
