@@ -201,8 +201,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   PCSX2 (127 e 128) e nos 73 do Reloaded sem Quadrado e Triângulo.
   Com centro 128, sete pares de snapshots conferem os 18 bytes nas duas
   áreas EE, as palavras digitais atual e anterior e os quatro eixos
-  salvos pelo jogo. A causa da diferença de combate segue aberta.
+  salvos pelo jogo.
   [C314–C316](evidence/gow1-hydra-input-controls.json).
+  Em seis pontos até +540 quadros de combate, ambos avançam o mesmo número
+  de vblanks e entradas da última tarefa. As contagens absolutas já diferem no
+  primeiro checkpoint preservado após a carga do slot 4. No PCSX2, o mesmo
+  estado e os mesmos comandos produzem zero contadores de golpes em 75
+  recortes de HUD por renderer, software e Metal. A causa da diferença de
+  combate segue aberta. [C317–C318](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "C317-C318-M5",
+  "date": "2026-12-01",
+  "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Sampled guest scheduling counters across runtimes and a renderer-only control inside the original PCSX2 core.",
+  "preceding_evidence": {
+    "input_and_C307_seed_bundle": "docs/evidence/gow1-hydra-input-controls.json",
+    "slot4_C303_C304_checkpoints": "docs/evidence/gow1-hydra-upper-deck.json",
+    "counter_layout": "docs/evidence/gow1-hydra-altar-timing.json"
+  },
+  "c317": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C317-hydra-combat-cadence.py",
+      "sha256": "edad14b9a50692ac00f507b37bff0eb8ebed84f3c598b6e9039d15368d31c310"
+    },
+    "receipts_and_readbacks": {
+      "file": ".work/m7-closeout/2026-12-01/C317-hydra-combat-cadence.zip",
+      "sha256": "744b3f6f0d4d3f3a11f488143be671919db602c5be7804b40c8f5995cdd36c68",
+      "summary_member": "summary.json",
+      "summary_sha256": "8bd755c3affd0fcc36094637748e484b4b1d9b010e17a30e0e85cee150b09f5d"
+    },
+    "seed_bundle_sha256": "b5261b74010b587330ec52d1d06fa6dda9b4ef8c47d18dd133f532f7d2f19bbb",
+    "counter_offsets_in_EE_RAM": {
+      "vblank_total": "0x00334f58",
+      "last_job_entries": "0x0032ed58",
+      "post_wait_timestamp": "0x00334f54"
+    },
+    "checkpoint_counter_columns": ["saved_frame", "vblank_total", "last_job_entries"],
+    "checkpoint_counters": {
+      "after_slot4_load": {"reloaded": [3120, 3116, 3024], "pcsx2": [3121, 3051, 2814]},
+      "C303": {"reloaded": [4079, 4075, 3983], "pcsx2": [4081, 4011, 3774]},
+      "C304": {"reloaded": [4560, 4556, 4279], "pcsx2": [4563, 4493, 4069]},
+      "C307": {"reloaded": [7679, 7675, 4506], "pcsx2": [7683, 7613, 4299]}
+    },
+    "C307_seed_EE_cycles": {"reloaded": 37781586721, "pcsx2": 37800958005},
+    "sample_columns": [
+      "relative_saved_frame",
+      "vblank_increment_each_runtime",
+      "last_job_increment_each_runtime",
+      "elapsed_EE_cycle_increment_difference_reloaded_minus_pcsx2",
+      "post_wait_timestamp_increment_difference_reloaded_minus_pcsx2"
+    ],
+    "samples_since_C307": [
+      [128, 128, 128, 1, -12],
+      [256, 256, 256, 4, -21],
+      [384, 384, 384, 5, -20],
+      [401, 401, 401, 2, -9],
+      [424, 424, 424, 4, -38],
+      [540, 540, 540, 5, -42]
+    ],
+    "absolute_reloaded_minus_pcsx2_at_every_sample": {"vblank_total": 62, "last_job_entries": 207},
+    "C316_exact_clock_and_two_pad_buffer_repeats": [401, 424],
+    "latest_saved_frame_and_EE_cycle": {"reloaded": [8219, 40438451526], "pcsx2": [8223, 40457822805]},
+    "latest_process_stops": {
+      "reloaded": [8220, 40443371643, "frame limit reached"],
+      "pcsx2": [8223, 40457822805, "frame limit reached"]
+    },
+    "closed_process_groups": 12
+  },
+  "c318": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C318-pcsx2-hydra-renderers.py",
+      "sha256": "a9887a6bd63f11169a4b7fc0cc6ba846e96557b4230c855c5c26a1a267cd89c2"
+    },
+    "receipts_and_crops": {
+      "file": ".work/m7-closeout/2026-12-01/C318-pcsx2-hydra-renderers.zip",
+      "sha256": "37d23e5748efc27bb5cff93e7f76f15f652cdd662632f194d2ba38dbf3ec06c1",
+      "summary_member": "summary.json",
+      "summary_sha256": "cf0151e176d3cd8b96c8147b5e74920652b4a8a896f6fede820eefbfad18c5f9"
+    },
+    "shared_PCSX2_inputs": {
+      "version": "2.8.2",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "C307_reference_seed_sha256": "ae4b9b1c46656e0de6e1ab11a8122b03a6e571efb02a3b783f8887343d75d23a",
+      "center_128_movie_sha256": "e62a56de6eca05b112eb0c9255947d3d4e75132a0c230c6c1b004e02b337c33f"
+    },
+    "renderer_selection": {
+      "software": "-renderer sw",
+      "hardware": "-renderer metal",
+      "both_log_Metal_device_initialization": true,
+      "hardware_stats_only_in_hardware_run": {"draw_calls": 80283, "render_passes": 30186}
+    },
+    "start_frame_both_runs": 7683,
+    "stop_both_runs": [8223, 40457822805, "frame limit reached"],
+    "closed_process_groups": 2,
+    "checkpoint_members_matching_by_sha256": {"matching": 12, "checked": 16},
+    "differing_checkpoint_members": ["PCSX2 Internal Structures.dat", "SPU2.bin", "GS.bin", "Screenshot.png"],
+    "whole_PNG_hash_matches": {"software_vs_metal": [0, 539], "software_vs_C314_software": [482, 539]},
+    "hud_visual_inspection": {
+      "relative_capture_labels_inclusive": [396, 470],
+      "crops_per_renderer": 75,
+      "hit_crops": {"software": 0, "metal": 0},
+      "retained_full_frame_labels": [402, 409, 425, 460]
+    }
+  },
+  "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+  "limits": [
+    "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
+    "Equal counter increments sample scheduler cadence. Absolute phase, job contents, guest state and collision outcomes remain open.",
+    "Both PCSX2 renderers show zero hit counters in the inspected HUD window. The cause of the visible Hits counter in Reloaded remains open.",
+    "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
+  ]
+}

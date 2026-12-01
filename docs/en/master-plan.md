@@ -199,8 +199,14 @@ open while independent work may continue.
   and in the 73 Reloaded HUD crops without Square and Triangle.
   At center 128, seven snapshot pairs match all 18 bytes in both EE
   buffers and the game's stored current and previous digital words
-  and four axes. The cause of the combat difference remains open.
+  and four axes.
   [C314–C316](../evidence/gow1-hydra-input-controls.json).
+  At six samples through 540 combat frames, both runtimes add the same number
+  of vblanks and last-job entries. The absolute counts already differ at the
+  first retained checkpoint after loading slot 4. In PCSX2, the same starting
+  state and inputs yield zero hit counters in 75 HUD crops per renderer,
+  software and Metal. The cause of the combat difference remains open.
+  [C317–C318](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
