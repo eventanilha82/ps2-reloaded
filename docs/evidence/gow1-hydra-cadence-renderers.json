@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C325-M5",
+  "id": "C317-C326-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
@@ -282,6 +282,30 @@
     "stock_without_square_and_triangle": {"reloaded": [207, 0, 100, 100, 53], "pcsx2": [204, 0, 100, 100, 53]},
     "closed_new_process_groups": 5
   },
+  "c326": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C326-hydra-phase-alignment.py",
+      "sha256": "cad25b39d5afb0d25c92601640910cbfc3c241421290964e24422484a978e456"
+    },
+    "receipts_and_readbacks": {
+      "file": ".work/m7-closeout/2026-12-01/C326-hydra-phase-alignment.zip",
+      "sha256": "98d04bb1e7878d57c2fe9761b2a2b15e1abebe236107dee087cc24144d9801d1",
+      "summary_member": "summary.json",
+      "summary_sha256": "c20335838fc03de912c23cc89597e37d77fbcc308eff3dd1a75acb78d28cb805"
+    },
+    "scope": "Stock PCSX2 software. Align the tested attack sequence and the later stick hold to the measured enemy-meter initialization.",
+    "frames_advanced_in_pcsx2": 3,
+    "shifted_square_triangle_pulses": 29,
+    "shifted_stick_hold": {"original": "350:lx:24:34", "aligned": "347:lx:24:34"},
+    "unchanged_early_inputs": ["both L1 holds", "first two analog holds"],
+    "shifted_PCSX2_meter_2_3_values_at_entry": {"203": [0, 0], "204": [100, 100]},
+    "readback_columns": ["elapsed_since_activation", "pcsx2_relative_saved_frame", "pcsx2_hit_counter", "pcsx2_enemy_meter_2", "reloaded_relative_saved_frame", "reloaded_hit_counter", "reloaded_enemy_meter_2"],
+    "equal_elapsed_game_frames_after_entry": [[190, 394, 0, 100, 397, 2, 91], [218, 422, 0, 100, 425, 2, 91]],
+    "unshifted_PCSX2_control_at_422": [0, 100],
+    "stop_both_PCSX2_422_runs": [8105, 39877248645, "frame limit reached"],
+    "unchanged_members_in_422_PCSX2_pair": [6, 16],
+    "closed_process_groups": 5
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -289,6 +313,7 @@
     "C323 observes three selected ordinary PCSX2 stores. The two replays preserve the compared guest members and endpoint. Other write sites and the complete state history remain outside that comparison.",
     "The native PS2_WATCH records the runtime's PC context. One native 0-to-0 write and a later 0-to-2 write use the same return address. The exact dynamic native store, entity health, world positions and root cause remain open.",
     "Each run uses its own C307 origin. The controls without attack buttons check the initialized values at their sampled frames. The exact initialization transition in those controls remains unsampled.",
+    "The three-frame alignment targets this input sequence and two post-activation samples. Combat behavior and differences in the game states remain open.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]

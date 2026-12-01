@@ -221,8 +221,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Nos replays sem sonda, os medidores 2 e 3 chegam a 100 em +204 no PCSX2
   e +207 no Reloaded. Os controles sem Quadrado e Triângulo também leem 100
   nesses pontos. Entre +396 e +397, contador e medidor 2 mudam de 0/100 para
-  2/91 no Reloaded. O PCSX2 lê 0/100 nos dois. A causa segue aberta.
-  [C317–C325](evidence/gow1-hydra-cadence-renderers.json).
+  2/91 no Reloaded. O PCSX2 lê 0/100 nos dois. Adiantar os ataques e o último
+  analógico em três quadros mantém 0/100 no PCSX2 nas duas amostras alinhadas
+  à ativação dos medidores. A causa segue aberta.
+  [C317–C326](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
