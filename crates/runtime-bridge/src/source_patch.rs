@@ -515,6 +515,7 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path, compute: bool) 
         include_str!("../../../patches/ps2-web-recomp-vif.toml"),
         include_str!("../../../patches/ps2-web-recomp-video-timing.toml"),
         include_str!("../../../patches/ps2-web-recomp-thread-state.toml"),
+        include_str!("../../../patches/ps2-web-recomp-ipu-dma.toml"),
         VU_EFU_RUNTIME_PATCH,
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
@@ -742,6 +743,10 @@ mod tests {
                 "",
                 include_str!("../../../patches/ps2-web-recomp-video-timing.toml"),
             ),
+            (
+                "",
+                include_str!("../../../patches/ps2-web-recomp-ipu-dma.toml"),
+            ),
             ("", VU_EFU_RUNTIME_PATCH),
             (
                 "../include/ps2",
@@ -965,6 +970,7 @@ mod tests {
             "kernel.cpp",
             "cop.cpp",
             "vif.cpp",
+            "dmac.cpp",
             "vu_micro.cpp",
             "hw.cpp",
             "hw.hpp",

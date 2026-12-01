@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **DMA de entrada do IPU** agora percorre o contador de 16 bits ao iniciar
+  uma transferência normal com `QWC=0`. GoW II volta ao gameplay após a
+  cinemática de Prometeu. [Evidência](docs/evidence/ipu-dma-normal-zero.json).
+
 - **Flags aritméticos EE:** overflow/underflow do modelo existente alimentam
   O/U e sticky SO/SU; ACC mantém seu histórico independente. ABS/NEG/MIN/MAX
   limpam as causas sem mudar resultados. Refresh regenera EE/AOT coerentes;

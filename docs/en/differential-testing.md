@@ -711,6 +711,21 @@ certify gameplay or AV sync.
 [Oracle](../../tests/fixtures/vif-partial-reference.json) ·
 [Results and limits](../evidence/vif-partial-num.json).
 
+## IPU input DMA
+
+Normal IPU input DMA with `QWC=0` traverses the 16-bit counter's 65,536
+qwords, progressing as FIFO space becomes available. The EE fixture
+compares normal zero, normal one, and a chain with an empty `END` tag. It
+checks the FDEC value and busy state, `QWC`, `MADR`, `STR`, and IRQ.
+
+    python3 scripts/ee_reference_smoke.py --suite ipu-dma
+
+All 208 mailbox bytes match PCSX2, including the canaries. The previous
+baseline differs in six words of the normal-zero case. The GoW II replay
+passes the Prometheus cutscene at Metal 2×. Fine timing, FIFO registers, and
+other DMA channels have separate coverage.
+[Fixture](../../tests/fixtures/ipu-dma-reference.json) · [Evidence](../evidence/ipu-dma-normal-zero.json).
+
 ## IOP DICR/DICR2
 
 Word reads derive bit 31 from force, master and enabled pending requests;

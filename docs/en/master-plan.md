@@ -465,17 +465,17 @@ open while independent work may continue.
   RAM repeat, with some SPU2 bytes varying. [C278](../evidence/gow2-slot8-reference-neutral-restore.json).
   After the red chest, both runtimes reach the snow, use the bow and
   grapple, and reach Prometheus's cutscene with the same relative inputs.
-  PCSX2 reaches the Rage of the Titans award. In Reloaded, a 3,266-frame
-  replay from the pulley with no restores within the cutscene stays on
-  Kratos's close-up. IPU command `0x40000020` waits with 32 bits remaining,
-  the sequence-end marker `0x000001b7`, and stopped input DMA with QWC zero.
-  The cause of the IPU wait remains under investigation.
-  [C276–C284](../evidence/gow2-prometheus-cutscene-ipu.json) · [H.262 §6.3.2](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-H.262-199507-S%21%21PDF-E&lang=e&type=items#page=50).
+  Baseline Reloaded stayed on Kratos's close-up with FDEC busy while the
+  game restarted normal DMA with `QWC=0`. The input DMA now wraps its
+  16-bit counter from zero. The Reloaded replay from the pulley returns to
+  gameplay and receives Rage of the Titans, as in PCSX2. Three synthetic
+  cases cover channel 4 counter semantics.
+  [Stall](../evidence/gow2-prometheus-cutscene-ipu.json) · [Fix](../evidence/ipu-dma-normal-zero.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
   `IFC=0` in both reads. After DMA, `BP` reports `IFC=1/FP=0` in Reloaded
-  and `IFC=0/FP=1` in PCSX2. The link to the Prometheus stall remains open.
+  and `IFC=0/FP=1` in PCSX2. These register differences remain open.
   [C285](../evidence/ipu-fdec-fifo-registers.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified

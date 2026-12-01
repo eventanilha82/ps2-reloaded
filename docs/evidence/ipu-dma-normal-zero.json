@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "id": "C286-C294-M5",
+  "date": "2026-12-01",
+  "serial": "SCUS_974.81",
+  "scope": "Normal EE channel 4 input DMA with QWC zero, an original synthetic oracle, and a headless GoW II cutscene replay on GS/Metal 2x.",
+  "prior_scene": {
+    "file": "docs/evidence/gow2-prometheus-cutscene-ipu.json",
+    "sha256": "177e0f48fc6dbb6176837d075f21a73eda61bba18d9146e3c69646dd5a8e9f38"
+  },
+  "separate_fifo_registers": {
+    "file": "docs/evidence/ipu-fdec-fifo-registers.json",
+    "sha256": "efbb648c40218ab7440f6c14f938bb9271eddb144decef2f8bfd5977ffdb7c52"
+  },
+  "patch": {
+    "file": "patches/ps2-web-recomp-ipu-dma.toml",
+    "sha256": "339751f79c25b1c52ae66e39fa7d5a5e4362dde2bf4c98742109b62f4d6bcecc"
+  },
+  "pcsx2_source": {
+    "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "dma": {
+      "file": ".work/gs-wgpu/source/05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307/pcsx2-fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Dmac.cpp",
+      "sha256": "93761abcb9179758a920fc27b562f90c8b27fc58469284f3f2745ca1145d4d43"
+    },
+    "logic": "The normal start represents QWC=0 with a 65,536-qword count before any data is accepted."
+  },
+  "capture_control": {
+    "off": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c286-without-capture/result.json",
+      "sha256": "941397d47b24b7d93d7ab4c6490b4aa5a6a43b904e2f8f6de2c4eef133788eb8"
+    },
+    "on": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c286-with-capture/result.json",
+      "sha256": "799dcf1b57364a2d84d17efe587bb4ac0aebb4979b40bec1d4cdb0e879c105ff"
+    },
+    "same_snapshot_cycles_and_counters": true,
+    "start": 13329,
+    "stop": [
+      13449,
+      66170679148,
+      "frame limit reached"
+    ],
+    "starts": 1326725,
+    "ipu_output_qwords": 0
+  },
+  "one_frame_dma_trace": {
+    "stderr": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c288-dma-trace/runner.stderr",
+      "sha256": "31758d24aa2d62f084cb5ebae9b9c64bd1c218f7762ce2ae34ffb57506ce60b8"
+    },
+    "process": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c288-dma-trace/runner-process.json",
+      "sha256": "7d0b746248329d46a70e1536f368214974db10001bcdb32ec21db8bb6a5922fa"
+    },
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c288-dma-trace/command.json",
+      "sha256": "f939081cf8cdadeba2f51bcb52f3ad3bc398459ac711e561014fe4af966091aa"
+    },
+    "zero_count_starts_and_completions": 11056,
+    "save_requested_at_loaded_frame": true,
+    "snapshot_written": false
+  },
+  "bounded_mmio_trace": {
+    "baseline": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c289-mmio-control/result.json",
+      "sha256": "c4ab658721fa0b8d28df46e773ed7f0820a7ff5fed71f98751a7dce1806d7115"
+    },
+    "instrumented": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c289-mmio-observed/result.json",
+      "sha256": "a133ac146a4d5854c24666f78b86354c4d7b3003ff19c4260fac5f44f3a54357"
+    },
+    "link": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/C289-instrumentation/build.json",
+      "sha256": "e3f8660a873ded17f53c27c1c73b37de4a46f205725cc5342f90c20a3d3b9133"
+    },
+    "events": 1024,
+    "zero_QWC_writes": 102,
+    "normal_CH4_starts": 102,
+    "busy_reads": 102
+  },
+  "matched_120_frame_counterfactual": {
+    "control": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c286-with-capture/result.json",
+      "sha256": "799dcf1b57364a2d84d17efe587bb4ac0aebb4979b40bec1d4cdb0e879c105ff"
+    },
+    "candidate": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c290-dma-zero-wrap/result.json",
+      "sha256": "f59d5e6183d1b7800b4e9f2534b09928ffc61c45ddc9695a8a510e4eceff2d1a"
+    },
+    "link": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/C290-to-ipu-zero-qwc/build.json",
+      "sha256": "cf583dc5b0632b6a61e0a0be17cbcf4d72ba25dfaac087100dadf974483116dd"
+    },
+    "candidate_starts": 3,
+    "candidate_stalls": 0,
+    "candidate_IPU_output_qwords": 71680,
+    "cycle_delta": -22
+  },
+  "continuous_counterfactual": {
+    "control": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c283-continuous-scene/result.json",
+      "sha256": "ebbf582600832df2ea4407d88285b7804810b5a7eda2b09bd06b3f55923eaaee"
+    },
+    "candidate": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c291-dma-continuous/result.json",
+      "sha256": "40a90e1c2433a1eb5b910b6b23f9fcfe998872fd8c00cb619b744cd223edbfbc"
+    },
+    "start": 10723,
+    "control_stop": [
+      13989,
+      68827543973,
+      "frame limit reached"
+    ],
+    "candidate_stop": [
+      14670,
+      72178145644,
+      "frame limit reached"
+    ],
+    "same_relative_input_with_same_seed": true,
+    "shared_captures": 17,
+    "equal_captures": 13,
+    "witnesses": {
+      "first_changed_sample": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c291-dma-continuous/frames/frame_13317.ppm",
+        "sha256": "146b9fac6b86700f73c0e25d7952d9f92f380acff34b951aeccb54dd64afd667"
+      },
+      "post_cutscene_gameplay": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c291-dma-continuous/frames/frame_13896.ppm",
+        "sha256": "892b0fb7940cb74b9fb34eb14786b68c06e824da9f0d113ee8e410af446c57d6"
+      },
+      "rage_of_the_titans_award": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c291-dma-continuous/frames/frame_14089.ppm",
+        "sha256": "d92798af8a0aa88dc3b90b1c94ec0d9e0fecd370f42fe98f5c2d676a366b29fe"
+      }
+    }
+  },
+  "synthetic": {
+    "fixture": {
+      "file": "tests/fixtures/ipu-dma-reference.json",
+      "sha256": "b1e6bf1d07675dfbc6d803dd6a68fff868c030c20aa43330f3320a817f0a887c"
+    },
+    "reference": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/C292-ipu-dma-reference/result.json",
+      "sha256": "064f57207a5b5060f0eecd5d54255f8ef7e23477d56027e6fbf8b36a8211c8a9"
+    },
+    "baseline": {
+      "file": ".work/ee-differential/1796114548421040000/result.json",
+      "sha256": "5745c0050d96f68691e95de4d17132fd103009b18d533cd9c16c3f0e50e85096"
+    },
+    "candidate": {
+      "file": ".work/ee-differential/1796114596749518000/result.json",
+      "sha256": "77b27b71c701aeb7419b96fc2213f243be3f24ccdc5ea207f735c213fcc4c1ea"
+    },
+    "rows": {
+      "normal-zero": {
+        "initial_data": 439,
+        "pending_busy": 2147483648,
+        "data": 305419896,
+        "busy": 0,
+        "qwc": 65528,
+        "madr": 1056912,
+        "str": 256,
+        "irq": 0
+      },
+      "normal-one": {
+        "initial_data": 439,
+        "pending_busy": 2147483648,
+        "data": 305419896,
+        "busy": 0,
+        "qwc": 0,
+        "madr": 1056800,
+        "str": 0,
+        "irq": 16
+      },
+      "chain-empty-end": {
+        "initial_data": 439,
+        "pending_busy": 2147483648,
+        "data": 439,
+        "busy": 2147483648,
+        "qwc": 0,
+        "madr": 1057040,
+        "str": 0,
+        "irq": 16
+      }
+    },
+    "identical_mailbox_bytes": 208,
+    "baseline_mismatched_words": 6
+  },
+  "normal_refresh_and_replay": {
+    "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/C293-ipu-dma-product/result.json",
+    "sha256": "629fb1e768911ce5a8efe4b393d3ab511c99431bf76e1d94b3dcecb4cdd8deb6"
+  },
+  "normal_continuous_replay": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c294-ipu-dma-product-continuous/result.json",
+      "sha256": "bdf79cffedc751555c0c07164547987b3e2ca7524c96c75ebd0b161b5a212e25"
+    },
+    "captures_equal_to_counterfactual": 21,
+    "full_snapshot_equal_to_counterfactual": true,
+    "rage_of_the_titans_award": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c294-ipu-dma-product-continuous/frames/frame_14089.ppm",
+      "sha256": "d92798af8a0aa88dc3b90b1c94ec0d9e0fecd370f42fe98f5c2d676a366b29fe"
+    }
+  },
+  "limits": [
+    "The retail run delivers a partial burst as required by the FIFO. It does not establish a 65,536-qword retail transfer.",
+    "The independent core and Reloaded return to gameplay at separate frame numbers. Full state and timing equivalence remain outside this evidence.",
+    "Other DMA channels, FIFO register fidelity, physical AV, other platforms, packaging, and campaign completion have separate gates."
+  ]
+}

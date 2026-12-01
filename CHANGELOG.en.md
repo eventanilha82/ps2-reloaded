@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **IPU input DMA** now wraps the 16-bit counter when a normal transfer
+  starts with `QWC=0`. GoW II returns to gameplay after the Prometheus
+  cutscene. [Evidence](docs/evidence/ipu-dma-normal-zero.json).
+
 - **EE arithmetic flags:** existing model overflow/underflow feed O/U and
   sticky SO/SU; ACC retains independent history. ABS/NEG/MIN/MAX clear causes
   without changing results. Refresh regenerates coherent EE/AOT;

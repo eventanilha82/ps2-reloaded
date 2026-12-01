@@ -16,6 +16,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from ee_fixture import fixture as ee_fixture, read_mailbox
+from ipu_dma_fixture import fixture as ipu_dma_fixture
 from cpcond_fixture import fixture as cpcond_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_flags_fixture import fixture as fpu_flags_fixture
@@ -51,6 +52,7 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vif-irq": vif_irq_fixture,
               "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "vu-efu": vu_efu_fixture,
               "vu-p-timing": vu_p_fixture,
+              "ipu-dma": ipu_dma_fixture,
               "fpu-divunit": fpu_divunit_fixture}
 MAILBOX_EXPANDERS = {
     "vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,

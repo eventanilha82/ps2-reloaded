@@ -1,0 +1,19 @@
+# Normal to-IPU DMA with a zero count traverses the full 16-bit range.
+
+[[files]]
+path = "dmac.cpp"
+before_sha256 = "449e4fc066e9660da6043ac3f2130b2f0980dd3695aebf56bdacd3c498088c43"
+after_sha256 = "73cc156f7b27cd8e93c38dfc287116863be2b971facade0e0c37c4217adf231e"
+
+[[files.edits]]
+before = '''
+    if (ch == 3 || ch == 4) {
+        if (ch == 3 && !c.qwc) finish(ch);
+'''
+after = '''
+    if (ch == 3 || ch == 4) {
+        // The normal to-IPU DMA decrements the 16-bit count after the first qword.
+        if (ch == 4 && ((c.chcr >> 2) & 3u) == 0 && c.qwc == 0)
+            c.qwc = 0x10000u;
+        if (ch == 3 && !c.qwc) finish(ch);
+'''

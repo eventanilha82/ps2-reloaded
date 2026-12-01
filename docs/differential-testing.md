@@ -715,6 +715,21 @@ abertos. Boots finitos dos dois jogos não certificam gameplay ou AV sync.
 [Oráculo](../tests/fixtures/vif-partial-reference.json) ·
 [Resultados e limites](evidence/vif-partial-num.json).
 
+## DMA de entrada do IPU
+
+O DMA normal de entrada do IPU com `QWC=0` percorre os 65.536 qwords do
+contador de 16 bits. A transferência progride conforme o FIFO aceita dados.
+A fixture EE compara normal zero, normal um e uma cadeia com tag `END`
+vazia. Verifica resultado e busy do FDEC, `QWC`, `MADR`, `STR` e IRQ.
+
+    python3 scripts/ee_reference_smoke.py --suite ipu-dma
+
+Os 208 bytes do mailbox coincidem com o PCSX2, incluindo os canários. A
+base anterior diverge em seis palavras do caso normal zero. O replay de
+GoW II passa pela cena de Prometeu em Metal 2×. Timing fino, registradores
+do FIFO e outros canais DMA têm cobertura própria.
+[Fixture](../tests/fixtures/ipu-dma-reference.json) · [Evidência](evidence/ipu-dma-normal-zero.json).
+
 ## DICR/DICR2 do IOP
 
 A leitura de palavra calcula o bit 31 a partir de força, master e pedidos

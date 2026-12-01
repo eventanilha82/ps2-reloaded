@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "provenance": {
+    "kind": "unmodified-reference-core-run",
+    "core": "PCSX2",
+    "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "mode": "EE recompiler, software GS",
+    "frames": 90
+  },
+  "elf_sha256": "3a547d7548c0320c7b2f12256453ded94416518a35d5d433c217f3ab966b97d4",
+  "mailbox_sha256": "749f12ba823cca31dc4bd4786624276b4d4553d4968cb2f996b2c4ffab02e5bc",
+  "layout": {
+    "entry": 1048576,
+    "mailbox": 1060864,
+    "bytes": 208,
+    "done": 1380270385,
+    "words": 218,
+    "cases": [
+      {
+        "name": "normal-zero",
+        "offset": 64,
+        "bytes_written": 32
+      },
+      {
+        "name": "normal-one",
+        "offset": 112,
+        "bytes_written": 32
+      },
+      {
+        "name": "chain-empty-end",
+        "offset": 160,
+        "bytes_written": 32
+      }
+    ]
+  },
+  "mailbox_words": [
+    "52454131",
+    "00000001",
+    "00000003",
+    "000000da",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "000001b7",
+    "80000000",
+    "12345678",
+    "00000000",
+    "0000fff8",
+    "00102090",
+    "00000100",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "000001b7",
+    "80000000",
+    "12345678",
+    "00000000",
+    "00000000",
+    "00102020",
+    "00000000",
+    "00000010",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "000001b7",
+    "80000000",
+    "000001b7",
+    "80000000",
+    "00000000",
+    "00102110",
+    "00000000",
+    "00000010",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5"
+  ]
+}
