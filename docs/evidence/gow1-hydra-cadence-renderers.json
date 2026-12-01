@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "id": "C317-C353-M5",
+  "id": "C317-C355-M5",
   "date": "2026-12-01",
-  "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
+  "scope": "GoW I SCUS_973.99, upper-deck Hydra fight and slot 4 loading route. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE instructions.",
   "preceding_evidence": {
     "input_and_C307_seed_bundle": "docs/evidence/gow1-hydra-input-controls.json",
     "slot4_C303_C304_checkpoints": "docs/evidence/gow1-hydra-upper-deck.json",
@@ -1099,6 +1099,79 @@
       "pcsx2_equal_callers_values_and_frame_labels": 124
     }
   },
+  "c354": {
+    "scope": "Extend the no-Start, center-128 cold boots through frame limit 3721. Observe the return and operands of the routine that controls the three consecutive draws. Pair each probe with an uninstrumented control for the same runtime.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C354-hydra-altar-branch.py",
+      "sha256": "bf471da466796fd9ea4295111550485e37f1afe3457afa4ee8fbee4a9fc055f0"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C354-hydra-altar-branch.zip",
+      "sha256": "d9db859c00cafeb3f820d91e7afffa7694c6bb68da2ff9438ae27a60330f20e5",
+      "summary_sha256": "17832a32197566205d11e2bbf08f386f1d2eabf42258254602706fcf25f97dc6"
+    },
+    "guest_control_flow": {
+      "function": "0x001cc198",
+      "callee_jal": "0x001cc4e4",
+      "callee_target": "0x001cb2e0",
+      "probe_pcs": ["0x001cb2e0", "0x001cb370", "0x001cb3e0", "0x001cb41c", "0x001cc4ec"],
+      "return_zero_skips_to": "0x001cc5c8",
+      "draw_jals_in_order": ["0x001cc504", "0x001cc510", "0x001cc51c"],
+      "observed_outer_return_address": "0x001ce3c8"
+    },
+    "closed_process_groups": 4,
+    "control_trace_stop_frame_and_ee_cycle": {"reloaded": [3721, 18307751766], "pcsx2": [3721, 18307441911]},
+    "control_trace_capture_counts_per_arm": {"reloaded": 1, "pcsx2": 31},
+    "pcsx2_checkpoint_members_equal_and_examined": [14, 16],
+    "exact_C352_raw_generator_log_prefix_rows": {"reloaded": 449, "pcsx2": 251},
+    "exact_C352_capture_prefix_frames_per_arm": {"reloaded": 1, "pcsx2": 26},
+    "gate_invocations": {"reloaded": 4815, "pcsx2": 4278},
+    "accepted_triples": {"reloaded": 21, "pcsx2": 0},
+    "last_job_count_at_last_gate": {"reloaded": 3624, "pcsx2": 3413},
+    "generator_draws_through_respective_checkpoint": {"reloaded": 307, "pcsx2": 222},
+    "paired_draw_values_equal": 222,
+    "initial_caller_prefix": 134,
+    "first_different_caller_at_draw_135": {
+      "frame_labels": [2972, 3234],
+      "reloaded_return": "0x001cc50c",
+      "pcsx2_wrapper_parent_return": "0x001d0be4",
+      "paired_draw_value_equal": true
+    },
+    "first_collection_failure": {
+      "file": ".work/m7-closeout/2026-12-01/C354-hydra-altar-branch-failure-84574.zip",
+      "sha256": "6ff281190e21919dbc1764bad39331f38388b6824abd73cf9f160d69be99627b",
+      "driver": {
+        "file": ".work/m7-closeout/2026-12-01/C354-hydra-altar-branch-first.py",
+        "sha256": "cc984f4d10c8ebcf8edd6c48b38edc1085db279be4a71a2f7cefd617063b062b"
+      },
+      "observed": "The native control reached its frame limit and exited cleanly. The Python collector expected PNG and rejected the existing PPM frame. Both formats are handled by the qualified repeat."
+    }
+  },
+  "c355": {
+    "scope": "Recount completed draws and gate decisions in order. Pair observed actor address, class, configuration and outer return address, retaining distinct auxiliary object pointers.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C355-hydra-altar-gate-timing.py",
+      "sha256": "64e506c763da46ce4e1906bcfd4dda180c3f91c6342a6706db1a4c1d52bca3fe"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C355-hydra-altar-gate-timing.json",
+      "sha256": "1fce1f1bc8d28489adbaee2ff827bf81338045de067132801360f569ee3cb67d"
+    },
+    "counter_limit": 30,
+    "accepted_counter_value": 31,
+    "accepted_triples_by_actor_reloaded_and_pcsx2": {"0x00795ec0": [17, 0], "0x00796220": [4, 0]},
+    "max_counter_at_byte_test_by_actor_reloaded_and_pcsx2": {
+      "0x00795b60": [23, 23],
+      "0x00795ec0": [31, 9],
+      "0x00796220": [31, 12]
+    },
+    "first_acceptance_actor_00795ec0": {
+      "columns": ["frame", "invocation_ordinal", "last_job_count", "float_f1_bits", "float_f2_bits", "reaches_counter_test", "gate_return"],
+      "reloaded": [2972, 857, 2876, "0x3c044000", "0x3e4ccccd", true, 1],
+      "pcsx2_at_same_invocation_ordinal": [3152, 857, 2844, "0x3f8839c0", "0x3e4d1ea2", false, 0],
+      "pcsx2_at_same_last_job_count": [3184, 889, 2876, "0x3f4d1540", "0x3e4ccccd", false, 0]
+    }
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -1125,6 +1198,7 @@
     "C349 and C350 reproduce the measured weighted choices and locate the generator state difference in the preserved start snapshots. C350 finds the 148-step full-state equality in the offline recurrence. C351 locates an offset of 96 modeled steps in the earlier retained slot 4 checkpoints across independently acquired states.",
     "C352's first PCSX2 trace reached the frame limit marker, timed out and was killed before recording the checkpoint. The qualified repeat uses the historical PCSX2 capture interval of 120 and host phase logs. The cause of the first timeout is unconfirmed.",
     "C352–C353 preserve the control's stop, images and generator region for each arm. Reloaded also preserves its control's full state and PCM. PCSX2 preserves EE/IOP RAM, scratchpad and PAD with 14 of 16 checkpoint members matching. Image equality applies to each runtime's own control. The shared input is nominal, since raw frame labels and pad application phases differ. The game transition behind the cadence difference and campaign equivalence remain open.",
+    "C354 extends the observed PCSX2 route past the native triple's last-job count. All sampled decisions skip the triple in that runtime. This covers the extended replay window. C355 pairs observed addresses, class, configuration and caller across different auxiliary objects. The comparison captures different floating-point operands before the branch. Equal-input arithmetic and the origin of those operands require separate evidence.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]

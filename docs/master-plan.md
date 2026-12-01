@@ -274,8 +274,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Os 124 pares iniciais coincidem em valor e chamador. O primeiro
   sorteio tem rótulos brutos de quadro 2.115 e 2.295. Até 825 rótulos
   após esse evento há 134 e 124 sorteios, e a defasagem muda no 17º par.
-  A transição de jogo que altera essa cadência segue em investigação.
-  [C317–C353](evidence/gow1-hydra-cadence-renderers.json).
+  Ao estender o replay até o limite de 3.721, os 222 valores pareados
+  do gerador coincidem em ordem. Os chamadores passam a diferir no
+  sorteio 135. A rotina que libera os três sorteios retorna 1 em
+  21 chamadas no Reloaded, sempre com contador 31 e limite 30.
+  No PCSX2, as 4.278 chamadas observadas retornam zero. Os dois
+  atores que liberam a trinca têm pares com o mesmo endereço do ator,
+  classe, configuração e retorno externo. Os ponteiros auxiliares
+  diferem. No primeiro par, tanto na mesma invocação ordinal como
+  no mesmo valor do contador do último job, os operandos antes da
+  comparação flutuante já diferem. A origem dos operandos segue aberta.
+  [C317–C355](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

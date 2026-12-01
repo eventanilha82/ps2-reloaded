@@ -269,9 +269,17 @@ open while independent work may continue.
   The first 124 pairs match in value and caller. The first draw has raw
   frame labels 2,115 and 2,295. The interval through 825 labels after
   that event contains 134 and 124 draws, and the offset changes at the
-  17th pair. The game transition that changes this cadence remains
-  under investigation.
-  [C317–C353](../evidence/gow1-hydra-cadence-renderers.json).
+  17th pair. Extending the replay to the 3,721-frame limit preserves
+  equality of all 222 paired draw values by ordinal. Callers first
+  differ at draw 135. The routine that permits the three draws returns
+  one in 21 Reloaded calls, each with counter 31 and limit 30. All
+  4,278 observed PCSX2 calls return zero. The two actors that permit the
+  triple have counterparts with the same actor address, class,
+  configuration, and outer return address. Their auxiliary pointers
+  differ. For the first pair, the operands already differ before the
+  floating-point comparison at both the same invocation ordinal and
+  the same last-job count. The source of the operands remains open.
+  [C317–C355](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
