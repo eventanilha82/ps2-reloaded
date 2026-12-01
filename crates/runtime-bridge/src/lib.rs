@@ -228,6 +228,28 @@ pub fn portable_port_script(original: &str) -> Result<String> {
     Ok(patched.replace(before, &format!("{before}\n    if [ \"$(uname -s)\" = Darwin ]; then\n      cp \"$native/ps2run\" \"$native/ps2run.signing\"\n      codesign --force --sign - \"$native/ps2run.signing\"\n      mv \"$native/ps2run.signing\" \"$native/ps2run\"\n    fi")))
 }
 
+// Bash 3.2 can use the system temp volume for this here-document.
+// Pass the original merge program as an argument and preserve its two input paths.
+fn macos_discovery_script(script: &str) -> Result<String> {
+    const BEFORE: &str =
+        "    added=$(python3 -I - \"$game/entries.txt\" \"$game/misses.txt\" <<'EOF'\n";
+    const AFTER: &str = "\nEOF\n)";
+    let (head, remainder) = script
+        .split_once(BEFORE)
+        .context("Discovery entry merge changed; re-audit upstream")?;
+    ensure!(
+        !remainder.contains(BEFORE),
+        "Expected one discovery entry merge"
+    );
+    let (python, tail) = remainder
+        .split_once(AFTER)
+        .context("Discovery entry merge is missing its end marker")?;
+    let argument = python.replace('\'', "'\"'\"'");
+    Ok(format!(
+        "{head}    added=$(python3 -I -c '{argument}' \"$game/entries.txt\" \"$game/misses.txt\"){tail}"
+    ))
+}
+
 pub fn portable_cmake(original: &str) -> Result<String> {
     let mut patched = original.to_owned();
     let before = "target_include_directories(ps2runtime PUBLIC runtime/include)";
@@ -414,10 +436,13 @@ pub(crate) fn prepare_stage_for(
                 }
                 StageGraphics::Native => native_port_script(&original)?,
             };
-            fsx::write_atomic(
-                &stage.join("scripts/port.sh"),
-                inspected_boot_script(&text)?,
-            )?;
+            let text = inspected_boot_script(&text)?;
+            let text = if cfg!(target_os = "macos") {
+                macos_discovery_script(&text)?
+            } else {
+                text
+            };
+            fsx::write_atomic(&stage.join("scripts/port.sh"), text)?;
         } else if entry.file_type()?.is_file() {
             link_directory(
                 &entry.path(),
@@ -1498,6 +1523,9 @@ mod tests {
         let patched = portable_port_script(&original).unwrap();
         assert!(!patched.contains("${source_path,,}"));
         assert!(portable_port_script(&patched).is_err());
+        let macos = macos_discovery_script(&patched).unwrap();
+        assert!(macos.contains("added=$(python3 -I -c '"));
+        assert!(macos_discovery_script(&macos).is_err());
         // Bind after the Windows adaptation, whose audited preimage stays intact.
         for text in [patched, native_port_script_for(&original, true).unwrap()] {
             let bound = inspected_boot_script(&text).unwrap();

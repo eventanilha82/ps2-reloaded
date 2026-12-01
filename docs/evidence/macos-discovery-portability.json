@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "C310-M7",
+  "date": "2026-12-01",
+  "scope": "macOS ARM64. Fix discovery portability with the original Python merge body. Compile and test the changed CLI, then recompile and boot GoW II using pinned inputs from the extracted C295 release.",
+  "diagnosis": {
+    "file": "docs/evidence/macos-bash-discovery-enospc.json",
+    "sha256": "27631d822f8c4552c2b97ecd5c424be4492c2ac16be3447807f220869b59eec0"
+  },
+  "source": {
+    "base_commit": "2434ab814c8713d432016b3ad6269ceeadf2ad16",
+    "patch": {
+      "file": ".work/m7-closeout/2026-12-01/C310-bash-discovery.patch",
+      "sha256": "f9cac5da9719cf7ecfbb88f738441dbdb0c75e047ca5c5fd789ed4dd481d7138"
+    },
+    "launcher_SHA256": "b92e96933430e66a532b3f7d8e67b9fd94439d359c82f3a7f09872450ab1117d",
+    "target": "macos-arm64",
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)"
+  },
+  "suite": {
+    "command": "scripts/check.sh",
+    "environment": "APFS backed by RAM, offline",
+    "Rust_tests": 67,
+    "Python_tests": 126,
+    "log": {
+      "file": ".work/m7-closeout/2026-12-01/C310-apfs-check.log",
+      "sha256": "9174d890cd3d4d2d22630c3f0b430a19979501ce9a3d602afe56522bcc4f788e"
+    }
+  },
+  "prepared_inputs": {
+    "candidate": {
+      "file": "docs/evidence/macos-433b238-candidate.json",
+      "sha256": "5eca55a8a22330d7a78009d4f47ffeda1de4e0ee14a4f3d0a20c064a7a3f394c"
+    },
+    "ZIP_SHA256": "6f5bff8f59a8ff0eefb7c238e09fca99192c43fbc16f0650342322fb0c7106a8",
+    "payload_files_verified": 4864,
+    "pinned_source_trees": 3,
+    "offline_bootstrap": true,
+    "original_packaged_launcher_SHA256": "d5ef5c3e044d8d5a0e1e5cdd91c3273037e207c56af728d0a58a966eb119e625"
+  },
+  "build": {
+    "args": "build-gs auto <packaged GS source archive> --iso <GoW II ISO> --frames 1800 --rounds 3 --spu2 pcsx2",
+    "serial": "SCUS_974.81",
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "runner_SHA256": "749460d36c8fce6081f6b0a9a4a842e2e2988e506ccac4726b360e64c859b717",
+    "origin_SHA256": "a92bb3fa3d9f39422c17edd02132ee25f9770115c77c6fabff0cd113fd0a9019",
+    "staged_dmac_cpp_SHA256": "73cc156f7b27cd8e93c38dfc287116863be2b971facade0e0c37c4217adf231e",
+    "generated_cpp_files": 128,
+    "discovery_rounds_completed": 1,
+    "EE_translation_units": 118,
+    "VU1_programs_translated": 114,
+    "discovery_stop": "frame limit reached",
+    "verified_args": "verify gow2 --native-gs",
+    "ordered_teardown": true,
+    "isolated_boots": [
+      {
+        "scale": 1,
+        "frames": 1500,
+        "EE_cycles": 7383114362,
+        "interpreted_VU1_calls": 0,
+        "stop": "frame limit reached",
+        "log": {
+          "member": "retail/scale-1.log",
+          "sha256": "6d598271a3df94d6609f31d0b17baee2d1d581bc8e26c42d171b8bd4f81b2dc9"
+        }
+      },
+      {
+        "scale": 2,
+        "frames": 1500,
+        "EE_cycles": 7383114362,
+        "interpreted_VU1_calls": 0,
+        "stop": "frame limit reached",
+        "log": {
+          "member": "retail/scale-2.log",
+          "sha256": "2d30566c5cda0aaf2e8ef831b19b10176b497abd047e868ba4343150934a7aae"
+        }
+      }
+    ],
+    "copied_card_SHA256_before_and_after": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210",
+    "protected_artifact_checks": 10,
+    "closed_cli_process_groups_including_negative_control": 5
+  },
+  "evidence_archive": {
+    "file": ".work/m7-closeout/2026-12-01/C310-qualification.zip",
+    "sha256": "54015ebc204f701a74973922c7a558cf8b45d71e7ef2cb5ef7efb3b583b2aeb9"
+  },
+  "independent_review": "GO for the macOS fix. The source patch, APFS test suite, ISO build and two headless boots were verified. The input ZIP predates the rebuilt launcher.",
+  "limits": [
+    "The source-built launcher is distinct from the launcher in C295. Product ZIP creation and acceptance are separate gates.",
+    "The headless boots use a copied card and verify its hash and mtime. Physical audio and graphics performance require separate runs.",
+    "Build work, binaries and game data were temporary. Receipts and logs remain local."
+  ]
+}

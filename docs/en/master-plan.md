@@ -824,7 +824,11 @@ stretched output does not satisfy the requirement.
   The GoW II run passes extraction and offline preparation in RAM. After
   its first exploration, Bash 3.2 fails to create the entry merge temporary
   file. The Python call without a here-document passes the synthetic control.
-  A full candidate build and boots remain pending. [C306](../evidence/macos-bash-discovery-enospc.json).
+  The C295 ZIP GoW II build stops at this point. [C306](../evidence/macos-bash-discovery-enospc.json).
+  The C310 CLI rebuilt from source completes GoW II build and verification,
+  then runs 1,500 frames at Metal 1× and 2× with matching EE cycles.
+  The standard suite passes. Qualification of a new ZIP with the fix remains
+  open. [C310](../evidence/macos-discovery-portability.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
