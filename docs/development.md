@@ -459,6 +459,11 @@ de cada jogo têm evidências próprias. Nenhum desses checks certifica campanha
 
 ## Limpeza recuperável
 
+Use o build verificado nas repetições e limite capturas e estados ao trecho
+em análise. Encerre o teste com os comandos, hashes, resultados e pontos de
+retomada necessários. Faça a triagem de `.work` e do TMPDIR antes do próximo
+lote. A meta local de 13 GB cobre o workspace inteiro.
+
 Confira receipts ativos, processos, worktrees e alterações locais antes de
 retirar algo. Preserve saves, ferramentas instaladas, builds aquecidos e
 originais de evidências. Builds sintéticos antigos e cópias descartadas só

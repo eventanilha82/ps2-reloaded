@@ -47,6 +47,10 @@ GoW I/II são os primeiros jogos de referência. Priorize GS/Metal no macOS ARM6
 - Mantenha o projeto enxuto: registre componentes substituídos e a condição
   de retirada na arquitetura; remova após validar o substituto. Não mantenha
   implementações concorrentes sem finalidade. Preserve saves e evidências.
+- Mire 13 GB para o workspace. Antes de repetir um teste pesado, reutilize
+  o build verificado e limite suas capturas. Feche cada teste preservando
+  comandos, hashes, resultados e só os checkpoints representativos; leve
+  saídas recriáveis à Lixeira antes do próximo lote. Confira também o TMPDIR.
 - Git: trabalhe somente em `main`, com commits focados no formato
   Conventional Commits e revisão independente dos lotes. Não reescreva
   histórico publicado. Atualize as páginas PT/EN relacionadas e execute

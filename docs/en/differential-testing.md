@@ -52,6 +52,9 @@ words. `scripts/ee_reference_smoke.py` builds/runs through the native launcher,
 checks the stop reason, requires a complete block and compares every byte,
 including control fields and canaries. Mismatches fail with private details.
 This gate is part of `scripts/check.sh --native`.
+After a pass, it keeps `result.json`, native logs and origin receipts
+under `.work/ee-differential/` and cleans the generated synthetic project.
+Use `--keep-project` to inspect the build.
 
 ```sh
 python3 scripts/ee_reference_smoke.py

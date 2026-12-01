@@ -52,6 +52,9 @@ capturadas. `scripts/ee_reference_smoke.py` faz build/run nativos pelo launcher,
 confere o motivo de parada, exige o bloco completo e compara todos os bytes,
 incluindo controle e canários. Divergência retorna erro com detalhes privados.
 Esse gate integra `scripts/check.sh --native`.
+Após passar, o teste conserva `result.json`, logs nativos e recibos de
+origem em `.work/ee-differential/` e limpa o projeto sintético gerado.
+Use `--keep-project` para inspecionar a compilação.
 
 ```sh
 python3 scripts/ee_reference_smoke.py

@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import signal
 import shlex
+import shutil
 import struct
 import subprocess
 import sys
@@ -534,6 +535,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", type=Path, default=ROOT / "target/debug/ps2-reloaded")
     parser.add_argument("--suite", choices=tuple(GENERATORS), default="ee")
+    parser.add_argument("--keep-project", action="store_true",
+                        help="Keep the generated synthetic project after a successful run")
     args = parser.parse_args()
     elf, layout = GENERATORS[args.suite]()
     reference = args.suite + "-reference.json"
@@ -551,9 +554,11 @@ def main():
         raise RuntimeError("Frozen mailbox identity differs")
 
     work = ROOT / ".work/ee-differential" / str(time.time_ns())
+    work.mkdir(parents=True)
     project = work / "project"
+    project.mkdir()
     for name in ("games", "third_party", ".work"):
-        (project / name).mkdir(parents=True, exist_ok=True)
+        (project / name).mkdir()
     for source, target in [(ROOT / "scripts", project / "scripts"),
                            (ROOT / ".tools", project / ".tools"),
                            (ROOT / "third_party/ps2-web-recomp", project / "third_party/ps2-web-recomp"),
@@ -736,6 +741,9 @@ def main():
             mismatches.append({"case": case["name"], "actual": actual[at:at + width].hex(),
                                "reference": expected[at:at + width].hex()})
     acc_controls = accumulator_controls(receipt, work, env) if args.suite == "fpu-accumulator" and actual == expected else None
+    native_logs = work / "native-logs"
+    # Keep the launcher logs and their origin receipts for every control.
+    shutil.copytree(logs[0].parent, native_logs, symlinks=True)
     result = {"accumulator_controls": acc_controls, "suite": args.suite, "fixture_sha256": frozen["elf_sha256"], "iso_sha256": iso_sha,
               "cache_story": cache_story, "vif_controls": vif_controls, "vu_controls": vu_controls,
               "cpcond_controls": cpcond_controls, "kernel_thread_controls": kernel_controls,
@@ -743,13 +751,15 @@ def main():
               "cases": len(layout["cases"]), "mailbox_bytes": len(actual),
               "mailbox_equal": actual == expected, "mismatches": mismatches,
               "native_mailbox": actual.hex(), "mailbox_sha256": hashlib.sha256(actual).hexdigest(),
-              "native_log": str(logs[0].relative_to(ROOT)),
+              "native_log": str((native_logs / logs[0].name).relative_to(ROOT)),
               "stop": next(line for line in text.splitlines() if "[ee] stopped after" in line),
               "runtime_rev": receipt["runtime_rev"], "sdk_rev": receipt["sdk_rev"],
               "source_iso_unchanged": hashlib.sha256(iso.read_bytes()).hexdigest() == iso_sha}
     (work / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     if actual != expected or not result["source_iso_unchanged"]:
         raise RuntimeError(f"EE reference mismatch; details: {work / 'result.json'}")
+    if not args.keep_project:
+        shutil.rmtree(project)
     print(f"[ee-reference:{args.suite}] {result['cases']} cases passed; all {len(actual)} mailbox bytes equal")
     print(json.dumps({"work": str(work.relative_to(ROOT)), "result": "passed"}))
 

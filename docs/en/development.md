@@ -456,6 +456,11 @@ acceptance have separate evidence. None of these checks certify a campaign.
 
 ## Recoverable cleanup
 
+Reuse the verified build on repeated runs and limit captures and snapshots
+to the segment under test. Finish the run with its commands, hashes, results
+and required resume points. Triage `.work` and TMPDIR before the next batch.
+The local 13 GB target covers the entire workspace.
+
 Check active receipts, processes, worktrees and local changes before retiring
 anything. Preserve saves, installed tools, warm builds and original evidence.
 Inventory old synthetic builds/discarded copies before moving them to Trash;
