@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "id": "C272-M6",
+  "date": "2026-12-01",
+  "serial": "SCUS_974.81",
+  "scope": "GoW II on ARM64 GS/Metal 2x without a window or physical audio.",
+  "older_runner": {
+    "file": "docs/evidence/gow2-typhon-cavern-refresh.json",
+    "sha256": "4f3df800238b007500858b733550b669a53ce705d834f727d50a96a2bc1af924"
+  },
+  "replay_driver": {
+    "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/c272-vu.py",
+    "sha256": "4c57980bc6fc7ffed6bb50d558f41a21bbbc3ae5f2de17d74b389186e544a133"
+  },
+  "verifier": {
+    "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/c272-vu-proof.py",
+    "sha256": "9841635d1cc2e574ec94610999fcba1a27e467e1c65b3d4a57b7bd613d83857d"
+  },
+  "build": {
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/build-command.json",
+      "sha256": "cef09d58666cf0400a18f8382fa3106750f340502f5fc263a29a85c65b03abec"
+    },
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/build-result.json",
+      "sha256": "d99db58617a1bf8b539f32b8040a08b6ac377d6f52516bae13a6c8c5ece60bd8"
+    },
+    "original_recordings": 387,
+    "distinct_added_recordings": 23,
+    "candidate_recordings": 410,
+    "processes": [
+      {
+        "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/verify-before-process.json",
+        "sha256": "14eed3efce4ebefa2d57bcda167306085798e09256847080cd96939e74598707"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/compile-vu-process.json",
+        "sha256": "f7dfadcfb9255da4e15785e91ca8ab8a2ccf37ef7eb7e1886104177ac70792fd"
+      },
+      {
+        "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/verify-after-process.json",
+        "sha256": "90916c41a6c68c7b25f50b9c85491a29db3446a898be7bd4d1e65532f3e4104d"
+      }
+    ]
+  },
+  "replays": {
+    "before_slot8": {
+      "start_frame": 18188,
+      "stop": [
+        27716,
+        136366031162,
+        "frame limit reached"
+      ],
+      "frames": 9528,
+      "shared_captures": 28,
+      "PCM_frames": 7630032,
+      "PCM_WAV": "607ebd4765d31b4da9f8d4b814db165014bbbff92d06f67597e79a11bac860f3",
+      "snapshot_sha256": "ff52721ea3cac0f33e324b521a2debe3df487e5624fd6c8114958b4a40d8d452",
+      "card_sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f",
+      "recording_keys_observed": 19,
+      "control": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/before-slot8-record/result.json",
+          "sha256": "7108b7a8037250b64b61c32838df935d3e9343f6edd782b7ed4f96d393ca0125"
+        },
+        "runner": {
+          "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/state/native-gs/artifacts/eb6c84f7a74ba4b60b0f34b3765ae0e71208d6b9b20b215a4f537f2fb25f5344/ps2run",
+          "sha256": "9677d2d1fbb27dc15752f21af21b046cc6d97b7dd25303cc8752fd574565d0b5"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/before-slot8-record/command.json",
+          "sha256": "89dd50904a033112e057f369509d988ca60069e5998e457df34ab96ab3803589"
+        },
+        "fallback": 7562,
+        "process": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/before-slot8-record/runner-process.json",
+          "sha256": "a7aea028d51a62f1a106802cae39c8a15bd16a0749c193363934edca037c9142"
+        },
+        "sample_image": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/before-slot8-record/frames/frame_25550.ppm",
+          "sha256": "b43e7f1b8b491618b53d2c7f4a30710393788f84f80beeef297ecc22e7e780dd"
+        }
+      },
+      "candidate": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/before-slot8-replay/result.json",
+          "sha256": "16c2f643527fd90b4c4856e55e196ae60a3f59b169ec56a809ffca1044daf303"
+        },
+        "runner": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/state/native-gs/artifacts/186df3833c5ad9dfd104724c3c808edcbe743290214757914c3ccab39ed7d2b0/ps2run",
+          "sha256": "2383512c270c830d9d62648157504c22759dc28450486c1919b9a171861c26cc"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/before-slot8-replay/command.json",
+          "sha256": "dd3b817df44133688f82636378d19142a084fb033b2cb74d7f01b6643af0bf0e"
+        },
+        "fallback": 0,
+        "process": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/before-slot8-replay/runner-process.json",
+          "sha256": "a1eda910401efd5d75a08861f15923dd1be159f61dc3fee252051ed57dadd97e"
+        },
+        "sample_image": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/before-slot8-replay/frames/frame_25550.ppm",
+          "sha256": "b43e7f1b8b491618b53d2c7f4a30710393788f84f80beeef297ecc22e7e780dd"
+        }
+      }
+    },
+    "after_slot8": {
+      "start_frame": 3347,
+      "stop": [
+        3767,
+        18534077287,
+        "frame limit reached"
+      ],
+      "frames": 420,
+      "shared_captures": 5,
+      "PCM_frames": 336358,
+      "PCM_WAV": "34c96c18321d04193fc16b51c3fdf6f396b1944036bd4a0021469cbb49ec1288",
+      "snapshot_sha256": "1e3e91396c0f6732722c2642360a029449c513ea755e768c7bb7a7d3a2577077",
+      "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "recording_keys_observed": 4,
+      "control": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/after-slot8-record/result.json",
+          "sha256": "970563809a15ebd846b8bac722646b701cdeeb0a83f8caf36a2f7d1a9ec1a436"
+        },
+        "runner": {
+          "file": ".work/m5-campaign/2026-11-30/C221-package-cavern-vu/state/native-gs/artifacts/eb6c84f7a74ba4b60b0f34b3765ae0e71208d6b9b20b215a4f537f2fb25f5344/ps2run",
+          "sha256": "9677d2d1fbb27dc15752f21af21b046cc6d97b7dd25303cc8752fd574565d0b5"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/after-slot8-record/command.json",
+          "sha256": "62e990625ae2cd1f467988cd5f120b82ed7ae453595bbf14b1728c70c4947ccf"
+        },
+        "fallback": 786,
+        "process": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/after-slot8-record/runner-process.json",
+          "sha256": "a66d0092e96a7b702042f7094d86e6d81b849ff8f9176418a6682ec1639ef58d"
+        },
+        "sample_image": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/after-slot8-record/frames/frame_03696.ppm",
+          "sha256": "02456502b2c402e99e7940565c2ae2ab9f79abe0b5aa6709bd406a0acf7d64ea"
+        }
+      },
+      "candidate": {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/after-slot8-replay/result.json",
+          "sha256": "9f2790ab09809eb05f4d7adf0f0b3543d35013eb0e2f4ebc61d4366f7af38244"
+        },
+        "runner": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/state/native-gs/artifacts/186df3833c5ad9dfd104724c3c808edcbe743290214757914c3ccab39ed7d2b0/ps2run",
+          "sha256": "2383512c270c830d9d62648157504c22759dc28450486c1919b9a171861c26cc"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/after-slot8-replay/command.json",
+          "sha256": "6b0a14715ca314259a4d7026c2ae35d4731ff7d4985153682b4c739cbbfe41be"
+        },
+        "fallback": 0,
+        "process": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/after-slot8-replay/runner-process.json",
+          "sha256": "703da631f630d0a29cc0a9976bda29f98c1c52e5f5c5c7ae0f96c3bf856dc1e1"
+        },
+        "sample_image": {
+          "file": ".work/m5-campaign/2026-11-30/C272-typhon-vu/after-slot8-replay/frames/frame_03696.ppm",
+          "sha256": "02456502b2c402e99e7940565c2ae2ab9f79abe0b5aa6709bd406a0acf7d64ea"
+        }
+      }
+    }
+  },
+  "limits": [
+    "The replays resume isolated snapshots and compare complete output files.",
+    "The test compares VU coverage and fidelity. It uses PCM dumps, sampled images and snapshots.",
+    "Interactive frame pacing, SDL physical output and campaign acceptance remain open."
+  ]
+}

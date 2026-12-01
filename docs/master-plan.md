@@ -559,6 +559,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   A revisão `3d972fa` carrega o snapshot antigo após o refresh e repete
   os 520 quadros com estado, PCM, ciclos, cartão e 26 capturas idênticos.
   [C242](evidence/gow2-typhon-cavern-refresh.json).
+  Antes e depois da gravação do slot 8, `compile-vu` amplia o conjunto de
+  387 para 410 gravações. Os replays de 9.528 e 420 quadros em Metal 2×
+  passam de 7.562 e 786 chamadas interpretadas de VU1 a zero. Estado
+  inteiro, PCM, cartão, ciclos e as 33 capturas coincidem nos pares.
+  [C272](evidence/gow2-typhon-post-bane-vu-aot.json).
   A ponte de Eastern Ramparts acrescenta um programa pelo compilador
   existente: 628 gravações/705 funções, preservando as 704 anteriores.
   Dois pares em 2× conservam estado/PCM/ciclos/imagem/card, com VU 59→0 no

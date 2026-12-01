@@ -558,6 +558,10 @@ and full campaigns explicit.
   Revision `3d972fa` reloads the older snapshot after refresh and repeats
   the 520 frames with identical state, PCM, cycles, card, and 26 captures.
   [C242](../evidence/gow2-typhon-cavern-refresh.json).
+  Before and after the slot 8 write, `compile-vu` grows the set from 387 to
+  410 recordings. The 9,528- and 420-frame Metal 2× replays reduce 7,562 and
+  786 interpreted VU1 calls to zero. Whole state, PCM, card, cycles, and all
+  33 captures match within the pairs. [C272](../evidence/gow2-typhon-post-bane-vu-aot.json).
   The Eastern Ramparts bridge adds one program through the existing compiler:
   628 recordings/705 functions, preserving all previous 704. Two 2× pairs
   retain state/PCM/cycles/image/card, with VU 59→0 in the positive and a

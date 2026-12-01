@@ -99,6 +99,15 @@ O mesmo conjunto AOT carrega o slot 7 de Typhon's Cavernous Prison. Nos
 chegam a zero. O estado inteiro, o PCM, os ciclos EE, o cartão e as 36
 capturas coincidem. [C217](evidence/gow2-typhon-slot7-vu-aot.json).
 
+### VU1 no trecho do arco e do retorno de Typhon
+
+O `compile-vu --native-gs` conserva as 387 gravações da origem e acrescenta
+23. Em Metal 2× sem janela, o replay da rampa até a seleção do slot 8
+zera 7.562 chamadas interpretadas em 9.528 quadros. Outra retomada após
+o altar do slot 8 zera 786 em 420 quadros. As 33 capturas, o estado
+inteiro, o PCM, os ciclos e o cartão coincidem nos pares. A medição cobre
+despacho da VU1 e fidelidade do replay. [C272](evidence/gow2-typhon-post-bane-vu-aot.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

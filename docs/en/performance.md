@@ -99,6 +99,15 @@ headless Metal 2× frames, 1,608,578 interpreted calls fall to zero. Whole
 state, PCM, EE cycles, the card, and all 36 captures match.
 [C217](../evidence/gow2-typhon-slot7-vu-aot.json).
 
+### VU1 through Typhon's bow route and return
+
+`compile-vu --native-gs` preserves the original 387 recordings and adds 23.
+With headless Metal 2×, the replay from the ramp to the slot 8 selection
+eliminates 7,562 interpreted calls over 9,528 frames. Another replay after
+the slot 8 altar eliminates 786 over 420 frames. The 33 shared captures,
+whole state, PCM, cycles, and card match within the pairs. The measurement
+covers VU1 dispatch and replay fidelity. [C272](../evidence/gow2-typhon-post-bane-vu-aot.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU
