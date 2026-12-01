@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "id": "C312-C313-M5",
+  "date": "2026-12-01",
+  "scope": "GoW I SCUS_973.99, Hydra fight. Terminal capture-label calibration and dense HUD observation across independent snapshots.",
+  "previous_replay": "docs/evidence/gow1-hydra-combat.json",
+  "working_checkpoints": {
+    "native": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C304-native-hydra-net/end.state.gz",
+      "sha256": "404b6d828886f6b84187fcbad94b77ffd1cf8e8ac31c5ccf9908ca6f287a7313",
+      "frame": 4560,
+      "ee_cycle": 22435732498,
+      "crt": [
+        1,
+        2,
+        0
+      ],
+      "cycles_after_scheduled_vblank_start": 58
+    },
+    "reference": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C304-ref-hydra-net/profile/reference-end.p2s",
+      "sha256": "70d182f096594ad0d13d48405441406db201c3c7ad20f8bbbf3e286686b5bcf1",
+      "frame": 4563,
+      "ee_cycle": 22450183606,
+      "cycles_after_scheduled_vblank_start": 1
+    }
+  },
+  "calibration": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C312-hydra-capture-phase.py",
+      "sha256": "a535225780b580cf9f4c994e0cb16c26488f0e77085dd2d3d04ac4965bbc91fc"
+    },
+    "receipts": {
+      "file": ".work/m7-closeout/2026-12-01/C312-hydra-capture-phase.zip",
+      "sha256": "e8084ebe7455522ba303b18b7843d58287183e3f98d47ab72175385b2ad0becd"
+    },
+    "first_worker_receipts": {
+      "file": ".work/m7-closeout/2026-12-01/C312-hydra-capture-phase-failure.zip",
+      "sha256": "7e9dd13ee17fb3ed2c777d7084e2485e68eb84bf406400a9b127119600b57e25"
+    },
+    "native": {
+      "saved_origin": 4560,
+      "stopped_frame": 4564,
+      "stop_EE_cycles": 22455412932,
+      "capture_label_range": [
+        4561,
+        4564
+      ]
+    },
+    "reference_scheduled_ee_cycles_per_vblank": 4920120,
+    "reference_stops": [
+      {
+        "limit": 3,
+        "stop_frame": 4566,
+        "stop_EE_cycles": 22464943968,
+        "last_png_label": 4565,
+        "scheduled_vsync_start_EE_cycles": 22464943965,
+        "cycles_after_vsync_start": 3
+      },
+      {
+        "limit": 4,
+        "stop_frame": 4567,
+        "stop_EE_cycles": 22469864085,
+        "last_png_label": 4566,
+        "scheduled_vsync_start_EE_cycles": 22469864085,
+        "cycles_after_vsync_start": 0
+      },
+      {
+        "limit": 5,
+        "stop_frame": 4568,
+        "stop_EE_cycles": 22474784215,
+        "last_png_label": 4567,
+        "scheduled_vsync_start_EE_cycles": 22474784205,
+        "cycles_after_vsync_start": 10
+      }
+    ],
+    "consecutive_reference_png_prefix_checks": [
+      {
+        "matched": 2,
+        "checked": 2
+      },
+      {
+        "matched": 3,
+        "checked": 3
+      }
+    ],
+    "previous_C309_common_capture_labels_at_the_same_relative_offset": 0
+  },
+  "dense_replay": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C313-hydra-dense.py",
+      "sha256": "cd888df6be90fad6191d00599c5baad96168e17287f7877c099b30ecde206fc2"
+    },
+    "receipts_and_crops": {
+      "file": ".work/m7-closeout/2026-12-01/C313-hydra-dense.zip",
+      "sha256": "89e0f02963bba2ccd7c7d23820f34035bb793e4ef4ee11660ca30ddaaef185a1"
+    },
+    "summary": {
+      "member": "summary.json",
+      "sha256": "973ff7bd81dcf958f8aada91ebc94006a3e73185c2b510599d2ef32c26405f99"
+    },
+    "capture_interval": 1,
+    "native": {
+      "start": 7679,
+      "stop": [
+        "8219",
+        "40438451526",
+        "frame limit reached"
+      ],
+      "captures": 540,
+      "older_c309_capture_matches": 45,
+      "older_c309_captures_compared": 45,
+      "end_state_matches_older_c309": true,
+      "interpreted_vu1_calls": 0,
+      "inspected_relative_crop_labels": [
+        397,
+        469
+      ],
+      "inspected_crops": 73,
+      "two_hit_labels": [
+        404,
+        463
+      ],
+      "two_hit_crops": 60,
+      "translucent_entry_labels": [
+        404,
+        405
+      ],
+      "other_hit_crops": 0,
+      "end_pcm_matches_older_c309": true
+    },
+    "reference": {
+      "start": 7683,
+      "stop": [
+        "8223",
+        "40457822805",
+        "frame limit reached"
+      ],
+      "captures": 539,
+      "older_c309_capture_matches": 43,
+      "older_c309_captures_compared": 45,
+      "mismatched_capture_labels": [
+        7764,
+        7824
+      ],
+      "end_state_member_matches_older_c309": {
+        "eeMemory.bin": true,
+        "iopMemory.bin": true,
+        "Scratchpad.bin": true,
+        "PAD.bin": true
+      },
+      "inspected_relative_crop_labels": [
+        396,
+        470
+      ],
+      "inspected_crops": 75,
+      "any_hit_crops": 0,
+      "earlier_hud_window_capture_matches": {
+        "matched": 31,
+        "checked": 31
+      },
+      "different_end_state_members": [
+        "GS.bin",
+        "PCSX2 Internal Structures.dat",
+        "SPU2.bin"
+      ]
+    },
+    "c307_seed_repeats": {
+      "native_matches": 13,
+      "reference_matches": 13,
+      "captures_per_side": 13
+    },
+    "protected_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "closed_group_count": 4
+  },
+  "independent_review": "GO for the three terminal-label measurements, the scheduled clock readbacks, and HUD visibility in the retained crops.",
+  "limits": [
+    "Capture offsets use filenames relative to each saved start. The terminal-label measurement does not tag every intermediate presentation.",
+    "The dense result covers the retained HUD region and interval. The games resume separate states. In-game controller reads, the gameplay cause, and whole-state equivalence remain open."
+  ]
+}
