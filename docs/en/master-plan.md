@@ -236,8 +236,13 @@ open while independent work may continue.
   preserves the 16 bytes read from the cached matrix at index 8. The vectors
   already differ at that read. A separate Reloaded replay records two
   writes with the first word received by the test at the same frame label.
-  The source of the matrix difference remains open.
-  [C317–C333](../evidence/gow1-hydra-cadence-renderers.json).
+  The index-8 store confirms the same positions. Its local translation
+  matches and the parent at index 7 already differs. At index 1 both
+  runtimes preserve all 16 local translation bytes through the copy, with
+  Y of −54.092514 and 0.840202 at the observed frames. The difference is
+  already present in the source memory for that copy. The pose generation
+  that filled that memory remains open.
+  [C317–C336](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

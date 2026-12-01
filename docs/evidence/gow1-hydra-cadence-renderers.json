@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C333-M5",
+  "id": "C317-C336-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
@@ -548,6 +548,89 @@
     "stop_both_arms": [8105, 39877557843, "frame limit reached"],
     "closed_process_groups": 2
   },
+  "c334": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C334-hydra-matrix-composition.py",
+      "sha256": "5ef4255193637e23596fc67bd682890ca93e712f97e5d727dc80f50b75f9bb5c"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C334-hydra-matrix-composition.zip",
+      "sha256": "d7cfee52cf7316179c907cdf01a7360943bad24518632400b75c3dcb9f05ffd8",
+      "summary_member": "summary.json",
+      "summary_sha256": "1001c143be1609337bd758afbd1f2a6624ea8e7826b417b4aa8d5a687ffe023f"
+    },
+    "scope": "Private Reloaded GS/Metal 2x headless and PCSX2 software relinks. Frame-stamped operands and result of the selected actor matrix composition in each C320 replay.",
+    "reloaded_diagnostic_runner_SHA256": "d86bc3cc5063e4bd64f7cc581685fc4db811d83f27066966099bc11d077d5210",
+    "pcsx2_diagnostic_runner_SHA256": "3d607e3c07d0580237e7cc859755b4f47a4d71d83d7715360049170fa67c7d4a",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "entry_before_composition_and_after_composition_PCs": ["0x00138108", "0x001381e4", "0x00138244"],
+    "observed_store_PC_opcode_and_following_PC": ["0x001382a4", "0x7e420030", "0x001382a8"],
+    "complete_compositions": {"reloaded": 666, "pcsx2": 669},
+    "complete_compositions_at_index8": {"reloaded": 568, "pcsx2": 571},
+    "C332_getter_records_matching_a_store_at_the_same_frame_label": {"reloaded": 2, "pcsx2": 14},
+    "first_selected_comparison_frames": {"reloaded": 395, "pcsx2": 396},
+    "index8_parent_index": 7,
+    "index8_local_translation_column_matched_words": [4, 4],
+    "index8_parent_matrix_differing_words": [12, 16],
+    "index1_local_translation_y": {"reloaded": -54.09251403808594, "pcsx2": 0.8402016162872314},
+    "index8_observed_vs_double_precision_recomposition_max_abs_first_match_approx": {
+      "reloaded": 0.000029671,
+      "pcsx2": 0.000124381
+    },
+    "closed_process_groups": 4
+  },
+  "c335": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C335-hydra-local-pose-writes.py",
+      "sha256": "dad25f025544221db8a9000d162a4644af22c780e3f35ad83db9f1dc7300bad5"
+    },
+    "receipts_and_trace": {
+      "file": ".work/m7-closeout/2026-12-01/C335-hydra-local-pose-writes.zip",
+      "sha256": "43161e6033d6c74a522c86644cab57423fb69095e592a29ad42bc3560740d04b",
+      "summary_member": "summary.json",
+      "summary_sha256": "05ef23048daca51635c3030d0ffc53fbce18294e90f1130477b51b9396fb5ee5",
+      "trace_member": "native/C309-native-c330-trace/stderr.log"
+    },
+    "scope": "Private Reloaded relink. The frame-stamped runtime watch records the first word of each observed store in the 64-byte local matrix at index 1.",
+    "diagnostic_runner_SHA256": "051ed3e36f590b87bcb66515dc9481f6d25c6c7f5adf43967a1ef4a294691bfe",
+    "state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "half_open_watch_range": ["0x01950d80", "0x01950dc0"],
+    "stores_by_offset": {"0": 426, "16": 426, "32": 426, "48": 426},
+    "translation_store_runtime_context_and_return_address": ["0x0010caac", "0x0010caac"],
+    "stop_both_arms": [8105, 39877557843, "frame limit reached"],
+    "closed_process_groups": 2
+  },
+  "c336": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C336-hydra-local-translation-source.py",
+      "sha256": "e839feb06e5f90ca143d915b17fa8ab852180eea9feaf6f2266c973612fd6c96"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C336-hydra-local-translation-source.zip",
+      "sha256": "ac5e38ba97c6b454a8c0fb003d582abbd9b4723b1c6eb3e8c7ee4c2acb7214e7",
+      "summary_member": "summary.json",
+      "summary_sha256": "bc51a8c7cccfa5a20e8cb5fbbb558732ff54a82919d797cc2332dd244e1fa122",
+      "reloaded_trace_member": "native/C309-native-c330-trace/stderr.log",
+      "reference_trace_member": "reference/C309-ref-c329-trace/run.log"
+    },
+    "scope": "Private Reloaded GS/Metal 2x headless and PCSX2 software relinks. Observe the local index-1 translation bytes before the load, before the store and after the store.",
+    "reloaded_diagnostic_runner_SHA256": "94bc1efd577cc80e9e57bb6cf9e08f5691f82d1aed5ce911747743074896fa53",
+    "pcsx2_diagnostic_runner_SHA256": "9f7643a465cc7d76e0e662f03092e1c25917c3d2ee7351fab938238972e988b4",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "load_store_and_next_PCs": ["0x0010cdc0", "0x0010cdc4", "0x0010cdc8"],
+    "load_and_store_opcodes": ["0x7ae20000", "0x7e220030"],
+    "observed_16_byte_copy_chains": {"reloaded": 426, "pcsx2": 425},
+    "C334_index1_column_records_matching_bytes_and_frame_label": {"reloaded": 14, "pcsx2": 14},
+    "observable_source_address_and_y_bits_at_first_selected_comparison": {
+      "reloaded_at_395": ["0x019522a0", "0xc2585ebc"],
+      "pcsx2_at_396": ["0x01ab3670", "0x3f571774"]
+    },
+    "closed_process_groups": 4
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -560,7 +643,9 @@
     "C329 samples three selected PCs in the PCSX2 software replay. It records one read of the HUD input and no events at the two increment-related sites in that run.",
     "C330 observes the preceding branch and the increment call in the native replay. The routes start from different C307 states, and their first sampled events are one relative frame apart. The observations do not establish equal geometry inputs or a numerical implementation error.",
     "C331–C332 confirm the first collision comparison with different vectors already in memory. For the instrumented PCSX2 arms, the worker inherits stock-core wording. The build receipts identify the actual relinked runners and the state comparison is against stock C320.",
-    "C333 observes the low word, the runtime PC context and its frame label. C332 reads the four words in a separate replay. Their order within the shared frame, the exact guest stores and the source of the different matrices across runtimes remain open.",
+    "C333 observes the low word, the runtime PC context and its frame label. C332 reads the four words in a separate replay. The order of the two observations within the shared frame remains open.",
+    "C334 observes the matrix store at the exact guest PC. It matches the separate C332 reads by four words and frame label. The double-precision calculation checks the composition using each replay's operands. Equal-input bitwise VU equivalence remains outside this check.",
+    "C336 traces the copy that feeds the index-1 local translation. The source memory already differs. The motion selection and the calculation that filled that memory remain open.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
