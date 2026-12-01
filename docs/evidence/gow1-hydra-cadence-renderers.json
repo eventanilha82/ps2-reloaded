@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "id": "C317-C318-M5",
+  "id": "C317-C319-M5",
   "date": "2026-12-01",
-  "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Sampled guest scheduling counters across runtimes and a renderer-only control inside the original PCSX2 core.",
+  "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, a renderer-only control inside the original PCSX2 core, and full-frame observations before and during combat.",
   "preceding_evidence": {
     "input_and_C307_seed_bundle": "docs/evidence/gow1-hydra-input-controls.json",
     "slot4_C303_C304_checkpoints": "docs/evidence/gow1-hydra-upper-deck.json",
@@ -94,11 +94,44 @@
       "retained_full_frame_labels": [402, 409, 425, 460]
     }
   },
+  "c319": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C319-hydra-fight-positions.py",
+      "sha256": "d1838b15e5a187a886a3aa952f438b8b0e52f60625c22630ee5717da48a77caf"
+    },
+    "receipts_and_full_frames": {
+      "file": ".work/m7-closeout/2026-12-01/C319-hydra-fight-positions.zip",
+      "sha256": "e116187058d988d253311592ae557aa36b3aa525b2c1e8085562ace4289e36e9",
+      "summary_member": "summary.json",
+      "summary_sha256": "bfd845a2f4fc504ffe293ef3887c29ec0f1cf57cf6156c9cad09d69825e8e967"
+    },
+    "first_scheduled_square_relative_frame": 150,
+    "relative_capture_labels_before_square": [1, 32, 74, 128, 149],
+    "relative_combat_capture_labels": [409, 425],
+    "source_image_sizes": {"reloaded": [1024, 896], "pcsx2_software": [597, 448]},
+    "capture_provenance": {
+      "reloaded_raw_digest_matches_vs_C313": [1, 32, 74, 128, 149, 409, 425],
+      "pcsx2_early_PNG_digest_matches_vs_C318_software": [1, 32],
+      "pcsx2_early_PNG_digest_differences_vs_C318_software": [74, 128, 149],
+      "pcsx2_combat_PNGs_copied_from_C318_software": [409, 425]
+    },
+    "early_process_stops": {
+      "reloaded": [7829, 38519604726, "frame limit reached"],
+      "pcsx2": [7833, 38538976006, "frame limit reached"]
+    },
+    "reloaded_combat_process_stops": [[8089, 39798835924, "frame limit reached"], [8105, 39877557843, "frame limit reached"]],
+    "closed_new_process_groups": 4,
+    "visual_observations": {
+      "149": "Kratos stands near the net on both screens. This is the last sampled frame before the first scheduled Square input.",
+      "409": "Reloaded shows 2 Hits and a blue-white effect next to the left Hydra head with its mouth open. In the PCSX2 software image, the neck curves toward the left edge and the orange effect is prominent at center.",
+      "425": "Reloaded still shows 2 Hits and a red section at the inner end of the lower left meter. In the PCSX2 software image, the meter is green throughout its fill."
+    }
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
     "Equal counter increments sample scheduler cadence. Absolute phase, job contents, guest state and collision outcomes remain open.",
-    "Both PCSX2 renderers show zero hit counters in the inspected HUD window. The cause of the visible Hits counter in Reloaded remains open.",
+    "Both PCSX2 renderers show zero hit counters in the inspected HUD window. Full frames also show differences in the Hydra pose and lower meter. The underlying health, world positions and cause remain open.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
 }

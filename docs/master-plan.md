@@ -207,8 +207,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   de vblanks e entradas da última tarefa. As contagens absolutas já diferem no
   primeiro checkpoint preservado após a carga do slot 4. No PCSX2, o mesmo
   estado e os mesmos comandos produzem zero contadores de golpes em 75
-  recortes de HUD por renderer, software e Metal. A causa da diferença de
-  combate segue aberta. [C317–C318](evidence/gow1-hydra-cadence-renderers.json).
+  recortes de HUD por renderer, software e Metal. No quadro relativo +425,
+  o Reloaded mostra `2 Hits` e um trecho vermelho na barra inferior esquerda.
+  Na captura do PCSX2 em software, o preenchimento dessa barra é verde. A
+  vida da Hydra em RAM e a causa da divergência seguem abertas.
+  [C317–C319](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

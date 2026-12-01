@@ -205,8 +205,10 @@ open while independent work may continue.
   of vblanks and last-job entries. The absolute counts already differ at the
   first retained checkpoint after loading slot 4. In PCSX2, the same starting
   state and inputs yield zero hit counters in 75 HUD crops per renderer,
-  software and Metal. The cause of the combat difference remains open.
-  [C317–C318](../evidence/gow1-hydra-cadence-renderers.json).
+  software and Metal. At relative frame +425, Reloaded shows `2 Hits` and
+  a red section in the lower left meter. The meter's fill is green in the
+  PCSX2 software capture. Hydra health in RAM and the cause remain open.
+  [C317–C319](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
