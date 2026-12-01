@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "C301-M7",
+  "date": "2026-12-01",
+  "scope": "GoW I SCUS_973.99. Build from ISO in a fresh state directory and two headless boots from the extracted ARM64 ZIP on a prepared Mac.",
+  "candidate": {
+    "file": "docs/evidence/macos-433b238-candidate.json",
+    "sha256": "5eca55a8a22330d7a78009d4f47ffeda1de4e0ee14a4f3d0a20c064a7a3f394c"
+  },
+  "source_commit": "433b23827053177f0944c1f765935f330397ae4c",
+  "archive_SHA256": "6f5bff8f59a8ff0eefb7c238e09fca99192c43fbc16f0650342322fb0c7106a8",
+  "launcher_SHA256": "d5ef5c3e044d8d5a0e1e5cdd91c3273037e207c56af728d0a58a966eb119e625",
+  "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "runner_SHA256": "1d1e15db77b2513e7408e85eede98dd5ed2a550498adad4ba617c44943b6fb17",
+  "origin_SHA256": "e7f56159650a6219fdea54c4b5111301aa507da329c2bc0d8d132b1b30637920",
+  "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "driver": {
+    "file": ".work/m7-closeout/2026-12-01/C295-macos/check-retail-433.py",
+    "sha256": "f1d6aa90fddaf495cdb3db4893d56ea8a57da04e107c8f15c334142f17c430e4"
+  },
+  "receipt": {
+    "file": ".work/m7-closeout/2026-12-01/C295-macos/gow1/result.json",
+    "sha256": "8f1454e45341945f46e4e22a69ed530efc6771d7856516e5b603b2bc3d900916"
+  },
+  "build": {
+    "args": "build-gs auto <packaged GS source archive> --iso <GoW I ISO> --frames 1800 --rounds 3 --spu2 pcsx2",
+    "source": "direct-iso",
+    "discovery_stop": "frame limit reached",
+    "generated_cpp_files": 125,
+    "staged_dmac_cpp_SHA256": "73cc156f7b27cd8e93c38dfc287116863be2b971facade0e0c37c4217adf231e",
+    "verify_args": "verify gow1 --native-gs"
+  },
+  "boots": {
+    "args": "run gow1 --native-gs --headless --frames 1500 --timeout 90 --scale <1 or 2>",
+    "backend": "GS/metal",
+    "scales": [
+      1,
+      2
+    ],
+    "frames_per_boot": 1500,
+    "EE_cycles_per_boot": 7383114367,
+    "stop": "frame limit reached",
+    "interpreted_VU1_calls_per_boot": 0,
+    "ordered_teardown": true,
+    "card_materialized": false
+  },
+  "isolation": {
+    "state_outside_checkout": true,
+    "network_denied_by_policy": true,
+    "checkout_denied_by_policy_and_negative_control": true,
+    "downloads_read_only_by_policy": true,
+    "ISO_size_and_mtime_preserved": true,
+    "checked_artifact_hashes_and_mtimes": 8,
+    "closed_process_trees_including_negative_control": 5
+  },
+  "independent_review": "GO for the local GoW I build and headless boots. All 18 file pins verified. The object built from the staged IPU DMA source matches the runtime archive member linked into the runner.",
+  "limits": [
+    "The consumer reused the shared tools prepared during C295 extraction on the same Mac.",
+    "The ISO fingerprint comes from the build receipt. The before/after immutability check used size and mtime under read-only isolation.",
+    "GoW II on this ZIP, campaign, physical audio and window behavior, FPS, clean-host installation and Apple distribution trust have separate acceptance criteria."
+  ]
+}

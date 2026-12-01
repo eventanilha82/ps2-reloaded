@@ -817,6 +817,10 @@ esticar a saída não atende ao critério.
   a CLI passa o build e a execução de ISO própria em Metal e confere os
   208 bytes do DMA em 1×/2× com checkout e rede bloqueados. Inventário e
   assinatura ad hoc verificados no Mac preparado. [Candidato C295](evidence/macos-433b238-candidate.json).
+  A mesma CLI gera um runner novo para GoW I fora do checkout e o verifica
+  antes de dois boots sem janela em Metal 1×/2×. Cada escala completa 1.500
+  quadros com 7.383.114.367 ciclos EE e zero chamadas VU1 interpretadas.
+  [Boots C301](evidence/macos-433b238-gow1-retail.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

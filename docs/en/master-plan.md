@@ -810,6 +810,10 @@ stretched output does not satisfy the requirement.
   the CLI passes Metal build and run of an original ISO and matches all
   208 DMA bytes at 1×/2× with checkout and network access denied. Inventory
   and ad hoc signature are verified on a prepared Mac. [C295 candidate](../evidence/macos-433b238-candidate.json).
+  The same CLI builds a new GoW I runner outside the checkout and verifies
+  it before two headless Metal boots at 1×/2×. Each scale reaches 1,500
+  frames with 7,383,114,367 EE cycles and zero interpreted VU1 calls.
+  [C301 boots](../evidence/macos-433b238-gow1-retail.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
