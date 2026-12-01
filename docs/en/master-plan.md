@@ -245,8 +245,17 @@ open while independent work may continue.
   first instruction. The first observed update is at +242 in Reloaded
   and +355 in PCSX2. In emission order, all 88 PCSX2 updates use the same
   samples and channel as the first 88 in Reloaded, with frame labels 112
-  or 113 later. The event behind the shift remains open.
-  [C317–C340](../evidence/gow1-hydra-cadence-renderers.json).
+  or 113 later. The first observed evaluation for that sequence's
+  context/descriptor pair enters at phase zero at +207 in Reloaded and
+  +320 in PCSX2, 35 frame labels before the first update in each. The
+  time bits stay equal from the caller entry in all paired
+  cases. The first observed initialization writes to the Reloaded context
+  occur at +206. Creation for the selected pair enters `0x00117918` at
+  +206 in Reloaded and +319 in PCSX2. The return address identifies the
+  call at `0x00107608` in the ELF. The chain reaches the point before list
+  linking in the same frame of each replay. The event before the call
+  remains under investigation.
+  [C317–C343](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

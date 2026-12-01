@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C340-M5",
+  "id": "C317-C343-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
@@ -733,6 +733,86 @@
     "max_absolute_input_end_time_difference": 0.00020360946655273438,
     "max_absolute_accumulated_y_difference": 0.0005668401718139648
   },
+  "c341": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C341-hydra-animation-clock-caller.py",
+      "sha256": "b25e019544ed642fbfaab78c1d3aa8a10b64ea7f396ca937e49cd88fbb883d71"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C341-hydra-animation-clock-caller.zip",
+      "sha256": "04e9d1303c21e07a3f7efc81db711c689405d628d8519dcabeffa887f992ece8",
+      "summary_member": "summary.json",
+      "summary_sha256": "25fd7e85755da453cdbe48d90f69e25c7a51e7e516106b548650014535a49259"
+    },
+    "scope": "Match f13 from 0x00111760 through 0x001117f0 to the 0x001144f4 call to 0x002311d8. Use the context and descriptor of the C339 calls to find the first observed evaluation.",
+    "reloaded_diagnostic_runner_SHA256": "38e7d3b18537f90dc8aa63f2e8c1ec5478cb20ba43407d379fb5ff7818a6bbdf",
+    "pcsx2_diagnostic_runner_SHA256": "1dab8686e2cbbed1772e4ba5c447385b21ff8c22c4db917ba63eb4f3bf348fac",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "entry_records": {"reloaded": 743, "pcsx2": 700},
+    "calls_matching_C339_arguments_and_preserving_entry_f13": {"reloaded": 229, "pcsx2": 88},
+    "first_observed_evaluation_of_selected_context_descriptor": {
+      "reloaded": {"frame": 207, "context": "0x01ab4038", "descriptor": "0x018a7ac0", "owner": "0x019142c4"},
+      "pcsx2": {"frame": 320, "context": "0x01ab39b0", "descriptor": "0x0188d240", "owner": "0x018f9a44"},
+      "caller_RA": "0x00117370",
+      "f13_and_f20_bits": "0x00000000",
+      "frame_labels_before_first_C339_call_in_each_replay": 35
+    },
+    "prior_Reloaded_pair_sharing_output_buffer": {"context": "0x01ab3e40", "descriptor": "0x0185bbc0", "output_buffer": "0x01952290", "entries": 198, "frames": [0, 160]},
+    "pcsx2_calls_after_a_frame_label_change_since_entry": 3,
+    "closed_process_groups": 4
+  },
+  "c342": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C342-hydra-animation-context-writes.py",
+      "sha256": "12fc7fbf15ffac24d03727594f5394549d30018bec2108004a83da47480be89a"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C342-hydra-animation-context-writes.zip",
+      "sha256": "9c895ee07ea16b5e29e9cc5304fc9e7782f68e8d37135148caa5e801434c716a",
+      "summary_member": "summary.json",
+      "summary_sha256": "bd681de6f2105276ebe6cc0977dbe68add684b925dfa4b173a02665d94b9bb77"
+    },
+    "scope": "Trace stores to the selected Reloaded context before and after its first C341 evaluation. The watch reports the runtime PC context and guest return address.",
+    "reloaded_diagnostic_runner_SHA256": "0f1ac541ccbb2a0c5e3f9290d39dc31b0675191b807a331d3f707a543964eae1",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "watched_range_half_open": ["0x01ab4038", "0x01ab40a0"],
+    "observed_writes": 1371,
+    "writes_through_frame_label_of_first_C341_evaluation": 49,
+    "first_observed_descriptor_owner_and_output_buffer_initialization": {
+      "frame": 206,
+      "owner_at_offset_76": ["0x00000000", "0x019142c4"],
+      "descriptor_at_offset_56": ["0x00000000", "0x018a7ac0"],
+      "output_buffer_at_offset_96": ["0x00000000", "0x01952290"]
+    },
+    "closed_process_groups": 2
+  },
+  "c343": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C343-hydra-animation-context-creation.py",
+      "sha256": "7adf124d37a6e7c952cde968f0cd82852d6a0c72303f5511ab204bbc4072dcf7"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C343-hydra-animation-context-creation.zip",
+      "sha256": "29157957bd92d28fdf4a1f5614270462155515ff466f933d9a60c315bab6498f",
+      "summary_member": "summary.json",
+      "summary_sha256": "4d5cf1953c2340a01b947212206a464c3904e5d87d9280be76cd7045668b4c80"
+    },
+    "scope": "Identify the creation chain for the C341 context/descriptor pair at six guest instructions in both replays. Use the actor stored at context+76 and match the list pointer separately between entry and the point before linking.",
+    "reloaded_diagnostic_runner_SHA256": "63a78c49fd116be35776470e3686d1dd585942e5212b26fb12ab24d8a518fd3a",
+    "pcsx2_diagnostic_runner_SHA256": "e68b67062689afa2b0a08a43008a823f9e9c13b6609cf5e2c4646ac64926108d",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "initiating_JAL_PC_target_and_return": ["0x00107608", "0x00117918", "0x00107610"],
+    "ordered_creation_chain_PCs": ["0x00117918", "0x00111440", "0x00116d08", "0x00116d44", "0x00111470", "0x00117944"],
+    "all_trace_records": {"reloaded": 6, "pcsx2": 15},
+    "creation_relative_frame_for_selected_pair": {"reloaded": 206, "pcsx2": 319},
+    "asset_words_match_at_offsets_0_12_28_112": ["0x00003042", "0x3f800000", "0x408aaaab", "0x3d888889"],
+    "prior_PCSX2_descriptor_for_same_context": {"frame": 204, "context": "0x01ab39b0", "descriptor": "0x0189bbc0", "owner": "0x018f9810"},
+    "closed_process_groups": 4
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -750,6 +830,8 @@
     "C336 traces the copy that feeds the index-1 local translation. The source memory already differs. The motion selection and the calculation that filled that memory remain open.",
     "C337 traces the source writes the watch observed. A zero count in one buffer is limited to those write paths and that replay.",
     "C338–C339 trace the selected channel update and its input times. C340 compares the prefix in emission order. Its frame-label offset and numerical differences characterize this observed sequence. The trigger and source of the shift, general EE timing and campaign equivalence remain open.",
+    "C341 observes the first evaluation of the selected context and descriptor. An earlier Reloaded context shares the same output buffer. C342 observes initialization writes in Reloaded and reports the runtime PC context and return address for each write. The replay is separate from C341.",
+    "C343 observes creation through the point before the list stores. PCSX2 reuses a context address previously observed with another descriptor and owner. The 113-frame-label difference refers to the selected pair. The trigger before the shared call remains open. Two initial runs were rejected by the trace analysis: it first conflated the list and owning actor, then used the wrong key for the return address. The accepted archive is a full repeat after decoding the preserved logs.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
