@@ -945,6 +945,11 @@ esticar a saída não atende ao critério.
   quadros atingem os mesmos ciclos, quatro pixels FIFO e os resultados
   EE/VU esperados. O cache conserva 287 entradas entre arquivos e
   links. [C356](evidence/macos-338dd28-candidate.json).
+  O formato padrão do recibo passa com o mesmo ZIP. Uma nova extração
+  repete o bootstrap offline e o build da ISO própria com os insumos
+  fixados, com o acesso à instalação C295 bloqueado. O IPU DMA passa
+  em Metal 1×/2× com 208 bytes conferidos por escala.
+  [C360](evidence/macos-338dd28-candidate.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

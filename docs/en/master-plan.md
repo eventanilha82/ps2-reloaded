@@ -935,6 +935,11 @@ stretched output does not satisfy the requirement.
   run eight frames with matching cycles, four FIFO pixels and the
   expected EE/VU results. The cache preserves 287 file and link entries.
   [C356](../evidence/macos-338dd28-candidate.json).
+  The standard delivery receipt verifies with the exact same ZIP. A
+  fresh extraction repeats offline bootstrap and the owned ISO build
+  from the pinned inputs with access to installation C295 blocked.
+  IPU DMA passes at Metal 1×/2× with 208 bytes checked per scale.
+  [C360](../evidence/macos-338dd28-candidate.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

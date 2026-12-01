@@ -105,6 +105,44 @@
     "supervised_command_groups_reaped": 5,
     "host_and_update_scope": "Existing C295 cache and its absolute receipt paths on the same prepared Mac. The launcher writes its temporary launch copy and per-run logs. Package trust and clean installation have separate gates."
   },
+  "c360_retained_delivery": {
+    "version": "0.1.0",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C360-macos-retained-set.py",
+      "sha256": "d123f0f6d4a36455e64c91e223fd026683da1237181aeb119fd36405e93d9220"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C360-macos-retained-set.zip",
+      "sha256": "1f017c4ba7dfd18ec2a6d814d951e52becd11c8f71d2755da581416adefeb498",
+      "summary_sha256": "de1214a12077b8199e16d6264f4d10ee1bfb320cb99fae16c5f7cb6d8c8193c8"
+    },
+    "legacy_receipt_verifier_result": "Candidate receipt has an invalid shape",
+    "verified_transport_directory": "dist/ci/macos-aarch64/338dd28983e5672ed1f3d00388f91ddbf497e0ee-1796146971434008000",
+    "verified_transport_archive_is_byte_identical": true,
+    "verified_transport_standard_receipt_sha256": "693b2608f1ce23576a1f0da65e41102003231001816973f0c2e4b6d39364a7f9",
+    "qualification": {
+      "scratch": "1 GiB RAM disk, detached after the process groups closed.",
+      "extraction_inventory_files": 4871,
+      "same_inventory_after_runs": true,
+      "ARM64_ad_hoc_codesign_strict": true,
+      "network_and_C295_consumer_denied": true,
+      "checkout_denied_after_copying_pinned_sources": true,
+      "offline_dependencies_only_bootstrap": true,
+      "fixture": "Owned IPU DMA ISO, fresh state through the package CLI",
+      "Metal_scales": [1, 2],
+      "cases_and_matched_mailbox_bytes_per_scale": [3, 208],
+      "stop_frame_count_and_ee_cycles_per_scale": [2, 11796482],
+      "stop_reason_per_scale": "frame limit reached",
+      "interpreted_VU1_calls_per_scale": 0,
+      "supervised_process_groups_reaped": 17
+    },
+    "independent_review": "GO for the exact delivery pair and prepared Mac. The review rechecked both archives, the receipt format, all payload entries, the ARM64 signature, bootstrap, process groups and both fixture stops.",
+    "collection_failure_before_qualified_repeat": {
+      "file": ".work/m7-closeout/2026-12-01/C360-macos-retained-set-failure-92806.zip",
+      "sha256": "f4c3fd04239d324d111726958629511c95cd80dba5698a957214b2ef292bdc31",
+      "observed": "The fresh build completed. The collector compared the composed consumer path with the decomposed HFS basename. The repeat uses the filesystem's actual spelling."
+    }
+  },
   "independent_review": "GO for the exact ZIP and prepared-Mac tests. Archive, payload, signing, isolation, process records, headless runs and fixture results verified.",
   "limits": [
     "The producer reuses pinned development inputs from the C295 package. The consumer ran on the same prepared Mac with fresh extraction and per-title state.",

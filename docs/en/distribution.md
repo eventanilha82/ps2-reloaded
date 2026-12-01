@@ -139,6 +139,16 @@ distribution retain separate acceptance.
 [C170 isolation](../evidence/macos-c170-consumer.json) ·
 [Adapted cache controls](../evidence/macos-stock-bootstrap-consumer.json).
 
+The current local candidate is PS2 Reloaded 0.1.0, code revision
+`338dd28`, for macOS ARM64. The ZIP and standard receipt that pass
+`scripts/package_candidate.py --verify` are under `dist/ci/macos-aarch64/`.
+The manifest identifies the exact directory and qualification archive
+to retain. Headless runs recompiled the GoW I and II ISOs and checked
+1,500 frames per scale at Metal 1×/2×. A fresh extraction also checks the
+owned ISO with the pinned dependencies and network disabled. Ad hoc signing
+and a prepared Mac define the scope of local acceptance.
+[Version, digests and receipts](../evidence/macos-338dd28-candidate.json).
+
 After extracting into a writable folder:
 
 ```sh
