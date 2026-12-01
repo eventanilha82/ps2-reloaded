@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "C239-M5",
+  "date": "2026-11-30",
+  "scope": "Native VU1 EEXP numeric result across the sixteen published PS2 observations.",
+  "manual": {
+    "coefficients": "https://docs.alexrp.com/mips/ee_vu.pdf#page=136",
+    "operation_order": "https://docs.alexrp.com/mips/ee_vu.pdf#page=357"
+  },
+  "published_hardware": {
+    "source": "https://github.com/unknownbrackets/ps2autotests/blob/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/efu.expected",
+    "sha256": "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6"
+  },
+  "model": {
+    "add_one_before_term": 6,
+    "power_by_consecutive_guest_multiply": true,
+    "divide_after_two_guest_squares": true,
+    "source": {
+      "file": "patches/ps2-web-recomp-fpu-arithmetic.toml",
+      "sha256": "a1316d326e136a2b8b0318c33fd9c92aeef612f4856d877486d716bb38375267"
+    },
+    "comparison": {
+      "file": ".work/m5-vu-efu/2026-11-30/C238-eexp-nanocode/result.json",
+      "sha256": "0a3bed2b53927469ed2f2cafd8423061d16546a8347684eff2057088eed85193"
+    },
+    "program": {
+      "file": ".work/m5-vu-efu/2026-11-30/C238-eexp-nanocode/check.cpp",
+      "sha256": "2fd5697dc230c7c7148421dc48778d9251ad1a029b0d640f3a2a71e2e8dbf37b"
+    },
+    "prior_EEXP_mismatches": 10,
+    "current_EEXP_mismatches": 0
+  },
+  "validation": {
+    "command": "python3 scripts/ee_reference_smoke.py --suite vu-efu",
+    "expected": {
+      "file": "tests/fixtures/vu-efu-reference.json",
+      "sha256": "9e1b501bcbceb3263619c9058d7bf68d2e7709099b00795576e911b657db5c37"
+    },
+    "result": {
+      "file": ".work/ee-differential/1796090868828350000/result.json",
+      "sha256": "0ce7de16b70d5f155e7b67147e6670e38cd3e3ced0771215b618ee2d22818671"
+    },
+    "cases": 208,
+    "EEXP_cases": 16,
+    "mailbox_bytes": 59968,
+    "mailbox_sha256": "1dea6169b7ee0bd57ce3c0cf29612eafb0cc5907b9d35d27913743bf39355542",
+    "dispatch": {
+      "aot": 0,
+      "fast": 208,
+      "exact": 0,
+      "no-registration": 208,
+      "no-registration-exact": 0
+    },
+    "P_timing_regression": {
+      "file": ".work/ee-differential/1796090882366710000/result.json",
+      "sha256": "d9d5bb129d768d2646250228fa8baff7e838c85d377cabf3d421a26cb800bedd"
+    }
+  },
+  "retail_2x": {
+    "gow1": {
+      "result": {
+        "file": ".work/m5-vu-efu/2026-11-30/C239-retail/gow1/result.json",
+        "sha256": "882911a6dbad81e26926b8b70b952f9e3502dc0f9b602dd53aae44350c30832d"
+      },
+      "stop": [
+        3121,
+        15355679765,
+        "frame limit reached"
+      ],
+      "images": 26,
+      "static_EEXP_sites": 27,
+      "equal_C235": true,
+      "fast_VU1_calls": 0
+    },
+    "gow2": {
+      "result": {
+        "file": ".work/m5-vu-efu/2026-11-30/C239-retail/gow2/result.json",
+        "sha256": "b3e87268f978c9c64373b7b890b00b779a1055dae320e249428e38f30ca18d84"
+      },
+      "stop": [
+        2101,
+        10337157364,
+        "frame limit reached"
+      ],
+      "images": 4,
+      "static_EEXP_sites": 24,
+      "equal_C235": true,
+      "fast_VU1_calls": 0
+    }
+  },
+  "limits": [
+    "The published hardware observations cover sixteen operand vectors per operation, sampled after WAITP.",
+    "The manual specifies nonnegative inputs. The observed negative vectors match, with no claim for arbitrary negative operands.",
+    "The GoW regressions are offscreen slot-4 replays with internal PCM. They establish neither full campaigns nor physical AV and performance.",
+    "Only native macOS ARM64 was executed."
+  ]
+}

@@ -444,9 +444,10 @@ VU1 e controles de entrada. As sequências reproduzem as leituras antes e
 depois de `WAITQ`. Flags de exceção, estado completo e timing dos jogos
 continuam abertos. [C190](evidence/vu-fdiv-delay.json).
 
-Doze operações EFU da VU1 passam 192 leituras publicadas, incluindo as
-48 leituras das três arctangentes. Na matriz de 208 resultados, restam
-dez diferenças em `EEXP`. [C213](evidence/vu-efu-scalar-atan.json).
+Treze operações EFU da VU1 passam 208 leituras publicadas em AOT e nos
+dois intérpretes, incluindo 48 leituras de arctangente e 16 de `EEXP`.
+Os operandos e a leitura após `WAITP` são fixados pela referência.
+[C239](evidence/vu-efu-exp.json).
 
 Sete sequências próprias verificam a visibilidade de P diante de
 `WAITP`, do limite de `ESQRT`, de um salto e de `MSCNT`.

@@ -207,8 +207,10 @@ open while independent work may continue.
   projections, with an input control and AOT/interpreter dispatch.
   C191 through C213 validate 192 reads from twelve VU1 EFU instructions.
   Across 208 published results, the vector arctangents reduced mismatches
-  from 56 to 25. The scalar form brings the count to 10. `EEXP`,
-  exception flags, and global timing remain open.
+  from 56 to 25. The scalar form brings the count to 10. The documented
+  `EEXP` operation order resolves those ten and brings all 208 results
+  into the native suite. Exception flags, broader operands, and global
+  timing remain open. [EEXP](../evidence/vu-efu-exp.json).
   [VU Q](../evidence/vu-fdiv-delay.json) · [Scalar EFU](../evidence/vu-efu-scalar.json) ·
   [Vector EFU](../evidence/vu-efu-vector.json) · [ESIN](../evidence/vu-efu-sine.json) ·
   [Vector arctangent](../evidence/vu-efu-vector-atan.json) ·

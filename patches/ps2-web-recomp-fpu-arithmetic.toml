@@ -188,7 +188,7 @@ after = '''enum Kind { X11, Wayland, Canvas, Metal, Win32 }'''
 [[files]]
 path = "vu_ops.hpp"
 before_sha256 = "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
-after_sha256 = "968e64c05b4eb81765147c8ddea9d030570c423b0d7f4c264eb9c3e0302bdc61"
+after_sha256 = "c1ab3450679b1c6a903cdd7271a83c09cfff8ed1942f890d0d3b0b0ab6d3b124"
 
 [[files.edits]]
 before = '''#include "cpu.hpp"'''
@@ -438,4 +438,28 @@ struct PendingP {
 };
 PendingP take_pending_p();
 void interpret_with_p(PendingP pending, std::uint32_t pc, bool fallback = false);
+'''
+
+[[files.edits]]
+before = '''    case 0x7E: r.p = f2u(std::exp(-u2f(r.vf[fs].w[fsf]))); break;
+'''
+after = '''    case 0x7E: {
+        // VU User's Manual, EFU processing: add one before the sixth term.
+        constexpr std::uint32_t coefficients[] = {
+            0x3e7fffa8u, 0x3d0007f4u, 0x3b29d3ffu, 0x3933e553u, 0x36b63510u, 0x353961acu,
+        };
+        constexpr std::uint32_t one = 0x3f800000u;
+        const auto x = r.vf[fs].w[fsf];
+        auto power = x;
+        auto polynomial = multiply(power, coefficients[0]);
+        for (unsigned i = 1; i < 5; ++i) {
+            power = multiply(power, x);
+            polynomial = add(polynomial, multiply(power, coefficients[i]));
+        }
+        power = multiply(power, x);
+        polynomial = add(add(polynomial, one), multiply(power, coefficients[5]));
+        const auto square = multiply(polynomial, polynomial);
+        r.p = ps2_reloaded_ee_div(one, multiply(square, square));
+        break;
+    }
 '''

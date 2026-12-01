@@ -1,7 +1,7 @@
 {
-  "elf_sha256": "15da2f7171dd9fa388c3b0d9d8edf9de02af1943af2f7b447560ca4ecd4e1357",
-  "layout_canonical_sha256": "15654ba262d12e5b61cddd4b6dbbf1d0392555332b51322685ad3395bccf030d",
-  "mailbox_sha256": "5f4fd15157699574a685daf56985833a59f86e804f557557478f5da50923eb5b",
+  "elf_sha256": "0ced8b4a3846f983766a6ada838f0319033f146197ad3f310137fbf59102936a",
+  "layout_canonical_sha256": "61b47e8f7ed91a7a781f1a14fad75c7d774336cb4b2c8a5f166b50d55b91beeb",
+  "mailbox_sha256": "1dea6169b7ee0bd57ce3c0cf29612eafb0cc5907b9d35d27913743bf39355542",
   "format": 1,
   "source_expected_sha256": "f367a82885ccc26bb3217663315afa69678a99bd8bd1eab71a819a41560bc3f6",
   "observations": {
@@ -220,6 +220,24 @@
       "CVF_PI_OVER2": "3f807f4c",
       "CVF_PI": "3fa19dc4",
       "CVF_3PI_OVER2": "3fae4be7"
+    },
+    "EEXP": {
+      "CVF_ZERO": "3f800000",
+      "CVF_NEGZERO": "3f800000",
+      "CVF_MAX": "00000000",
+      "CVF_MIN": "00000000",
+      "CVF_MAX_MANTISSA": "3e0a9554",
+      "CVF_MAX_EXP": "00000000",
+      "CVF_MIN_EXP": "3f800000",
+      "CVF_ONE": "3ebc5abf",
+      "CVF_NEGONE": "402df0aa",
+      "CVF_GARBAGE1": "3f800000",
+      "CVF_GARBAGE2": "00000000",
+      "CVF_INCREASING": "3d4bed7f",
+      "CVF_DECREASING": "3e0a9554",
+      "CVF_PI_OVER2": "3e54de73",
+      "CVF_PI": "3d310121",
+      "CVF_3PI_OVER2": "3c132f25"
     }
   }
 }

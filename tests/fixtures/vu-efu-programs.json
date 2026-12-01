@@ -92,6 +92,11 @@
       "80400ffd 000002ff",
       "800007bf 000002ff",
       "81e2067c 000002ff"
+    ],
+    "EEXP": [
+      "80400ffe 000002ff",
+      "800007bf 000002ff",
+      "81e2067c 000002ff"
     ]
   },
   "common_register_dump_exit_pairs": [

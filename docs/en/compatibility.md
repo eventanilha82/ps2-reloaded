@@ -445,10 +445,10 @@ input controls. The sequences reproduce reads before and after `WAITQ`.
 Exception flags, complete state, and game timing remain open.
 [C190](../evidence/vu-fdiv-delay.json).
 
-Twelve VU1 EFU instructions pass 192 published reads, including all 48
-reads for the three arctangents. Ten `EEXP` differences remain in the
-208-result matrix.
-[C213](../evidence/vu-efu-scalar-atan.json).
+Thirteen VU1 EFU instructions pass 208 published reads in AOT and both
+interpreters, including 48 arctangent reads and 16 for `EEXP`. The
+reference fixes the operands and observes the result after `WAITP`.
+[C239](../evidence/vu-efu-exp.json).
 
 Seven original sequences check P visibility across `WAITP`, the
 `ESQRT` boundary, a dynamic jump, and `MSCNT`. The timing reference is

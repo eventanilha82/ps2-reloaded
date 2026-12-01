@@ -210,7 +210,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   C191 a C213 validam 192 leituras de doze operações da EFU em VU1.
   Na matriz de 208 resultados, as arctangentes vetoriais reduziram as
   divergências de 56 para 25. A forma escalar reduz de 25 para 10.
-  `EEXP`, flags de exceção e timing geral seguem abertos.
+  A sequência documentada de `EEXP` resolve as dez restantes e integra
+  os 208 resultados à suíte nativa. Flags de exceção, mais operandos e
+  timing geral seguem abertos. [EEXP](evidence/vu-efu-exp.json).
   [Q da VU](evidence/vu-fdiv-delay.json) · [EFU escalar](evidence/vu-efu-scalar.json) ·
   [EFU vetorial](evidence/vu-efu-vector.json) · [ESIN](evidence/vu-efu-sine.json) ·
   [Arctangente vetorial](evidence/vu-efu-vector-atan.json) ·
