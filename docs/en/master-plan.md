@@ -381,8 +381,8 @@ open while independent work may continue.
   [C208](../evidence/gow2-typhon-gorgon-entry.json). The reference clears the
   room using checkpoint restores, breaks the rock, and writes empty slot 7
   through the game menu. PCSX2 and Reloaded load that card from boot and
-  reach the Typhon's Cavernous Prison altar. A Reloaded write and a
-  continuous route to the altar remain open.
+  reach the Typhon's Cavernous Prison altar. A Reloaded write on that first
+  arrival and a continuous route to the altar remain open.
   [C216](../evidence/gow2-typhon-slot7-reference-save.json).
   The cold composition of all 41 segments reaches the same 25,877 frames
   and cycles as the checkpointed write. It shows the death screen at frame
@@ -435,9 +435,15 @@ open while independent work may continue.
   frames of identical combat controls from their own saved states, Reloaded
   ends in defeat and PCSX2 survives. After their respective defeats, the game
   restarts at the bow tutorial in both runtimes. A separate Reloaded route
-  reaches the wooden platform and performs the first swing. The crossing
-  and the next save remain open.
+  reaches the wooden platform and performs the first swing.
   [C258–C262](../evidence/gow2-typhon-guard-encounter.json).
+  From the platform, Reloaded passes all three grapple points in one
+  315-frame segment and lands on the far side. Later restores break the
+  rocks, reach the altar, and write to empty slot 8. Reloaded and PCSX2 load
+  the save from boot and return to the altar with the card intact. The menus
+  show the same playtime and a nine-hour difference in the displayed save
+  clock. Crossing with the reference core remains open.
+  [C265–C268](../evidence/gow2-typhon-slot8-reloaded-save.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

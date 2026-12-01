@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "id": "C265-C268-M5",
+  "date": "2026-12-01",
+  "serial": "SCUS_974.81",
+  "scope": "GoW II, Reloaded Metal 2x and PCSX2 software GS 1x, headless.",
+  "parent_encounter": {
+    "file": "docs/evidence/gow2-typhon-guard-encounter.json",
+    "sha256": "838ab6946e6a8fd560da8b4a94847331e7bd0bb1a556eb938a74befafca77b43"
+  },
+  "drivers": {
+    "native": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/trial.py",
+      "sha256": "66214ff2f1c83851116454d7f664b665d7860a97c45f6c7c4a6ffe9a024747f5"
+    },
+    "reference": {
+      "file": ".work/m5-campaign/2026-11-30/C194/reference.py",
+      "sha256": "08dbb7ce0b34aadedc6f148e97d73bdbc042ce1b24498a179931d6fcd0582c2d"
+    },
+    "verify": {
+      "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/c268-evidence.py",
+      "sha256": "9ed233db9ddee742088026921a753786b5e265d3c14c6aedb85ac5ad93b76fb1"
+    }
+  },
+  "save": {
+    "slot": 8,
+    "name": "Typhon's Cavernous Prison",
+    "game_time": "1:34:08"
+  },
+  "displayed_save_clock": {
+    "reloaded": "Dec 1, 2026 16:09:43",
+    "pcsx2": "Dec 1, 2026 07:09:43",
+    "related_osd_evidence": {
+      "file": "docs/evidence/osd-calendar.json",
+      "sha256": "5ac7573c9af398bfd85d8b5e45ffd438d7055533fde0e51c46469c7c9c356e47"
+    }
+  },
+  "reloaded_crossing_and_game_save": {
+    "crossing": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/result.json",
+        "sha256": "b2ee754b04d02e10f799e50b61268a87e148247929c27ff53cc812fb4a76a849"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/command.json",
+        "sha256": "c9832bb9941a3d6b5a7386cd8d35ece3d12b3bd529d39068ed9d37fe85fc910b"
+      },
+      "stop": [
+        25729,
+        126589752723,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/runner-process.json",
+        "sha256": "cd2bd599992974c15e178efd03b9a0d26d3e1c522eb7c470b128d8202ec53fa1"
+      },
+      "start": 25414,
+      "seed": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c261-board-shot/end.state",
+        "sha256": "6f92cc650a28084ae1dff6e0c26a1c5481e3c34b5d237fbb034fe2e180e47957"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/end.state",
+        "sha256": "e9772403d5a6baf56b35942808d65cb3ed4b7f1c807fa70324454e7171b3a4dc"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c261-board-shot/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card_changed": false,
+      "frames": {
+        "first_anchor": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/frames/frame_25450.ppm",
+          "sha256": "5316994800ffff1550b7ad851d05fd0c6bfb9d48e50138a6d3c2e8ffd0c2db29"
+        },
+        "second_anchor": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/frames/frame_25500.ppm",
+          "sha256": "862d12954ea1d4d72fc7e7d4e3de083df39f2a6c9e9d51f076a0b4bbfc00c3c8"
+        },
+        "third_anchor": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/frames/frame_25600.ppm",
+          "sha256": "df9e66b29e7b14f6c8424aa245926452a17d5d83f391d7adc5a493bd47b3f94c"
+        },
+        "landed": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/frames/frame_25725.ppm",
+          "sha256": "b64043a1964acb56f48a6d9b9299dccf626b95e454eeef9a7b7b43b07e4b3754"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    },
+    "approach_rocks": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-altar-up/result.json",
+        "sha256": "5081976344219741f969baea0a06b35e2b985f662a91c61063478affb9fa9aeb"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-altar-up/command.json",
+        "sha256": "9592fdd3e8ef2542c8e66eba85c590ddf4439d554f32d797e9ee28e1507189a3"
+      },
+      "stop": [
+        25978,
+        127814862605,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-altar-up/runner-process.json",
+        "sha256": "9528df79462d2ae71dc3e907d99c40a0c3b6c8be293446189221ad972560c681"
+      },
+      "start": 25728,
+      "seed": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/end.state",
+        "sha256": "e9772403d5a6baf56b35942808d65cb3ed4b7f1c807fa70324454e7171b3a4dc"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-altar-up/end.state",
+        "sha256": "d3b3676a303ea6007c1b63170849ca2528a70007c7fd468396eb1bfba5632dba"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-landing-198/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-altar-up/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card_changed": false,
+      "frames": {
+        "blocked_by_rocks": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-altar-up/frames/frame_25950.ppm",
+          "sha256": "32997c34c62b199aae373fac5810423c2f8590a1fca454bfc0537e9aede00a6c"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    },
+    "clear_rocks": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-clear-rocks/result.json",
+        "sha256": "0748cb30ee8d9f16d272209b873d1d47b1a8df885439328092beaf2112aaab18"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-clear-rocks/command.json",
+        "sha256": "aa98c5de5b92c68a485d3061496b4c6fb399427b33396dff91b6eed9b77dca7d"
+      },
+      "stop": [
+        26422,
+        129999395887,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-clear-rocks/runner-process.json",
+        "sha256": "4ec2f2275bbb898f1e4f8b5c17622010d0dfd7cd8da860b4ae1debb508f7f594"
+      },
+      "start": 25977,
+      "seed": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-altar-up/end.state",
+        "sha256": "d3b3676a303ea6007c1b63170849ca2528a70007c7fd468396eb1bfba5632dba"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-clear-rocks/end.state",
+        "sha256": "a1c53da1fe605e4e43ec8d4c47db350320c50e408a8d92aaa1554c271fc36129"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c265-altar-up/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-clear-rocks/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card_changed": false,
+      "frames": {
+        "red_orbs": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-clear-rocks/frames/frame_26110.ppm",
+          "sha256": "ed80fb8d49f3c24f64d15211bb7e0d86b34dd5a4fd05dd1cbd7d84e12aa7a5bc"
+        },
+        "walkway": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-clear-rocks/frames/frame_26390.ppm",
+          "sha256": "cc22daaff287d82d4db718a90a1ab212d915f250216ba55bd9c5eaa0189bb3d3"
+        }
+      },
+      "VU1_interpreted_calls": 37
+    },
+    "approach_altar": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-reach-altar/result.json",
+        "sha256": "cb5b0ec6419160a3c924bc04269bfb2a7b6cf3595f32ee2ae83a4b8af64d2c16"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-reach-altar/command.json",
+        "sha256": "4a3b5397f2642fd48c0f68e91627fd32612d4f80c404c3fe7e3576b75ab0313e"
+      },
+      "stop": [
+        26615,
+        130948979042,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-reach-altar/runner-process.json",
+        "sha256": "11a240109a0b441d4c5d3b5d14595a6c03919449ee1e873c3fdc5b3671b28cf2"
+      },
+      "start": 26421,
+      "seed": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-clear-rocks/end.state",
+        "sha256": "a1c53da1fe605e4e43ec8d4c47db350320c50e408a8d92aaa1554c271fc36129"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-reach-altar/end.state",
+        "sha256": "c5c79ad307073e8ea164233591b6cbfd1e2a4de755ea5ca39fe00e79a095fa32"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-clear-rocks/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-reach-altar/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card_changed": false,
+      "frames": {},
+      "VU1_interpreted_calls": 0
+    },
+    "walk_beside_altar": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-open-altar/result.json",
+        "sha256": "0da9e08230c3593dba4606ced04784440e94892f4af9ca7ce96d6daa2d4895c7"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-open-altar/command.json",
+        "sha256": "8d877a76e989574534df1f487ec52e1804834faa43951efe06686be45bce302c"
+      },
+      "stop": [
+        26954,
+        132616899726,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-open-altar/runner-process.json",
+        "sha256": "ec37cb32aef51324e900af3643e4b7505a43350dc6507f7ff9683a13d9a4ddc4"
+      },
+      "start": 26614,
+      "seed": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-reach-altar/end.state",
+        "sha256": "c5c79ad307073e8ea164233591b6cbfd1e2a4de755ea5ca39fe00e79a095fa32"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-open-altar/end.state",
+        "sha256": "60dac76484058ae170c4a03c6c15562e179d457ec04c5feea30f8e5a405c2ae7"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-reach-altar/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-open-altar/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card_changed": false,
+      "frames": {},
+      "VU1_interpreted_calls": 0
+    },
+    "altar_menu": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-altar-interact/result.json",
+        "sha256": "3db1ead887888196792b03c9e25136a31f14fa29ff074052ea8bc80450f3a70c"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-altar-interact/command.json",
+        "sha256": "0cdf4a7a50741aa1c815a44a95d07ded107316e518e1fa3fce6382bc9696d5df"
+      },
+      "stop": [
+        27353,
+        134580027601,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-altar-interact/runner-process.json",
+        "sha256": "076073f96090a32049253756332fbf9779cd5ce797f66b79c303e76f3ec108b4"
+      },
+      "start": 26953,
+      "seed": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-open-altar/end.state",
+        "sha256": "60dac76484058ae170c4a03c6c15562e179d457ec04c5feea30f8e5a405c2ae7"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-altar-interact/end.state",
+        "sha256": "0e767a15d75265ab538871ad5d08b2e212fe7b8eeae1872bea5855997885b853"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c266-open-altar/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-altar-interact/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card_changed": false,
+      "frames": {
+        "r1_prompt": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-altar-interact/frames/frame_27027.ppm",
+          "sha256": "1ade45d29ba0deeea29076614510c85335b6e887105f87e473b91552c1c686a7"
+        },
+        "confirm_save": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-altar-interact/frames/frame_27126.ppm",
+          "sha256": "91118b98fab24e22e15c4f36093ac82ee0e457a8b21ef609d974440945764a46"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    },
+    "select_empty": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-select-slot8/result.json",
+        "sha256": "a7385fdcb55df595c91263b154fc43c870470af83a8abb6ca3aae0d878d61b68"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-select-slot8/command.json",
+        "sha256": "2e96d0395bf208d2fdbc7eac3e8631fe852ca1a3854ef4815ab529973a9828fd"
+      },
+      "stop": [
+        27716,
+        136366031162,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-select-slot8/runner-process.json",
+        "sha256": "df00c2c1334d57fda0edab88f0961be4650c6b37413c30be3b7388d199846ea9"
+      },
+      "start": 27352,
+      "seed": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-altar-interact/end.state",
+        "sha256": "0e767a15d75265ab538871ad5d08b2e212fe7b8eeae1872bea5855997885b853"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-select-slot8/end.state",
+        "sha256": "ff52721ea3cac0f33e324b521a2debe3df487e5624fd6c8114958b4a40d8d452"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-altar-interact/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-select-slot8/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card_changed": false,
+      "frames": {
+        "empty_slot_8": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-select-slot8/frames/frame_27680.ppm",
+          "sha256": "aeac087134de4d12fb947fb7d2b7d8912f354cd049e73df1e5a41550f45ab09c"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    },
+    "write_save": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-write-slot8/result.json",
+        "sha256": "d774843d87d1d967cbea62459798f864b6519de8e91f89c022448ba73a2f20d0"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-write-slot8/command.json",
+        "sha256": "27edb093a40f2624a153faaf9c9c7b90ba8083cde5cc0408b7ab3074afd99b50"
+      },
+      "stop": [
+        28295,
+        139214780641,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-write-slot8/runner-process.json",
+        "sha256": "604216db37e27fecd7a6591c283bbf72f716d99a44b3d7fc3663343518290f58"
+      },
+      "start": 27715,
+      "seed": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-select-slot8/end.state",
+        "sha256": "ff52721ea3cac0f33e324b521a2debe3df487e5624fd6c8114958b4a40d8d452"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-write-slot8/end.state",
+        "sha256": "5f1da3bfab150f80d89d4028c6db84109411ad13fc3f6c72eb3e74e3b75a9260"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-select-slot8/card.ps2",
+        "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-write-slot8/card.ps2",
+        "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "card_changed": true,
+      "frames": {
+        "save_complete": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-write-slot8/frames/frame_27940.ppm",
+          "sha256": "d942bf4cfc1112a9a6e2ebbf800279d2a939a024527a2d12d58fac7c3a6563dd"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    }
+  },
+  "fresh_loads_of_the_reloaded_save": {
+    "reloaded": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c268-cold-load-slot8/result.json",
+        "sha256": "335c4c389a7bce2dc5455eae73916710115901bd8aa3da3039a837cefe7d1d7f"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c268-cold-load-slot8/command.json",
+        "sha256": "bc7c342400eb53d62a60aa0e08e46ea90f7f885acf4273d82ce013fc26bcb79b"
+      },
+      "stop": [
+        2530,
+        12447888845,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c268-cold-load-slot8/runner-process.json",
+        "sha256": "707d96e652242ec2fde5abf163d2e9267c45def5190d6f23653a5f9937b3be48"
+      },
+      "start": 0,
+      "seed": null,
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c268-cold-load-slot8/end.state",
+        "sha256": "9efa2028a4e87ff10ee65219fa0fd42de6a4de797bf6710a9078fffc71ce72f5"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-write-slot8/card.ps2",
+        "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c268-cold-load-slot8/card.ps2",
+        "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "card_changed": false,
+      "frames": {
+        "slot_8": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c268-cold-load-slot8/frames/frame_01100.ppm",
+          "sha256": "9a398c0db629d3d3d822af47f79fc7250adaba0e3f05ee2a19ca9fd2f370206c"
+        },
+        "loading": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c268-cold-load-slot8/frames/frame_01320.ppm",
+          "sha256": "8730e57f5bffb5877dc726874b082486a3937736e380c873769e1a034b34811e"
+        },
+        "at_altar": {
+          "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c268-cold-load-slot8/frames/frame_02420.ppm",
+          "sha256": "2049bcf9935da8a94280abf9f23454749e805c0e269543f50a083c00a8d96ff0"
+        }
+      },
+      "VU1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/result.json",
+        "sha256": "5abd6b9456187f68929ab44f6d92a72788e5f8373462b59ae04ffb07b11045ab"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/command.json",
+        "sha256": "6c7fe6ccc9ddd9adde09eabf8fc29de04fef32d2783ea387ae6f754b147eaa3e"
+      },
+      "stop": [
+        3400,
+        16728058791,
+        "frame limit reached"
+      ],
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/run-process.json",
+        "sha256": "a403f83cd9dcafb0dd8a9749d74ae543f159325412aaa9fe897ba3ce9114515b"
+      },
+      "start": 0,
+      "seed": null,
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/profile/reference-end.p2s",
+        "sha256": "14fa5c8cd7bedfc20092b765e57572ae520029922ee7e6d279efa90366bada49"
+      },
+      "card_input": {
+        "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/n-c267-write-slot8/card.ps2",
+        "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/profile/PCSX2/memcards/private.ps2",
+        "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "card_changed": false,
+      "frames": {
+        "slot_8": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/frames/God of War II_frame02000.png",
+          "sha256": "5a92fff027994de5755fd177a4ee6a1a7d0ee9f645eae74bd465ed0d28d095cb"
+        },
+        "loading": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/frames/God of War II_frame02300.png",
+          "sha256": "bc20c1fd1cbf56bb5bb08000830fdd62ddaa85e334ea2c39a91f5c3eadc77a18"
+        },
+        "at_altar": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/frames/God of War II_frame03300.png",
+          "sha256": "eb66cabf61b59d02e4c1aa9959c97fd01b3d024d18e077cf94600d9cc4b200a9"
+        }
+      },
+      "input_movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/Pad.p2m2",
+        "sha256": "990247a456338f9c9101810359153119391ba791f7458e9bc1e90685e0fa2de6"
+      }
+    }
+  },
+  "limits": [
+    "The crossing is one process resumed from the wooden platform; the trip to the altar uses further resumes.",
+    "PCSX2 loads the memory-card save; the same crossing under its reference core remains open.",
+    "Headless runs provide no physical input, window, audio, sustained performance or campaign acceptance."
+  ]
+}

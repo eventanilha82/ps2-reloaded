@@ -31,7 +31,7 @@ ends petrification in the resumed tests.
 [C208](../evidence/gow2-typhon-gorgon-entry.json). PCSX2 clears the room
 using checkpoint restores, opens the passage, and writes slot 7 at Typhon's
 Cavernous Prison. Both runtimes load that save from the menu in fresh
-processes and return to the altar. A Reloaded write at this altar remains open.
+processes and return to the altar. A Reloaded write on that first arrival remains open.
 [C216](../evidence/gow2-typhon-slot7-reference-save.json).
 From the slot-7 menu, both runtimes reproduce the fall in the first gust and
 the return to the passage with the recovery sequence. A separate Reloaded
@@ -46,6 +46,9 @@ runtimes to the guard encounter. The first combat trial has different
 outcomes. Both return to the bow tutorial from their respective defeats.
 A Reloaded route reaches the first swing over the gap.
 [C258–C262](../evidence/gow2-typhon-guard-encounter.json).
+Reloaded crosses the gap and writes to slot 8 at Typhon's Cavernous Prison
+on the return to the altar. Both runtimes load the save from the menu in
+fresh processes. [C265–C268](../evidence/gow2-typhon-slot8-reloaded-save.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

@@ -378,8 +378,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C208](evidence/gow2-typhon-gorgon-entry.json). A referência limpa a sala
   por retomadas, quebra a rocha e grava no slot vazio 7 pelo menu original.
   PCSX2 e Reloaded recarregam esse cartão desde o boot e chegam ao altar de
-  Typhon's Cavernous Prison. A gravação própria do Reloaded e a rota contínua
-  até o altar seguem abertas. [C216](evidence/gow2-typhon-slot7-reference-save.json).
+  Typhon's Cavernous Prison. A gravação própria do Reloaded nessa primeira
+  chegada e a rota contínua até o altar seguem abertas.
+  [C216](evidence/gow2-typhon-slot7-reference-save.json).
   A montagem fria dos 41 trechos chega aos mesmos 25.877 quadros e ciclos da
   gravação retomada. Passa pela tela de derrota no quadro 24.800 e atinge o
   limite com o cartão intacto. O replay ajustado ao aviso de petrificação
@@ -432,8 +433,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   próprios, o Reloaded termina em derrota e o PCSX2 permanece vivo. Após
   as respectivas derrotas, o reinício do jogo retorna ao tutorial do arco
   nos dois. Uma rota separada do Reloaded chega à plataforma de madeira
-  e executa o primeiro balanço. A travessia e o próximo save seguem abertos.
+  e executa o primeiro balanço.
   [C258–C262](evidence/gow2-typhon-guard-encounter.json).
+  A partir da plataforma, o Reloaded passa pelos três pontos de balanço
+  em um único trecho de 315 quadros e pousa do outro lado. As retomadas
+  seguintes quebram os rochedos, chegam ao altar e gravam no slot vazio 8.
+  Reloaded e PCSX2 leem a gravação desde o boot e voltam ao altar com o
+  cartão intacto. Os menus exibem o mesmo tempo de jogo e uma diferença de
+  nove horas no horário da gravação. A travessia no núcleo de referência
+  segue aberta.
+  [C265–C268](evidence/gow2-typhon-slot8-reloaded-save.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
