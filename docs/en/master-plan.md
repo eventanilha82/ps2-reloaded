@@ -505,6 +505,9 @@ and full campaigns explicit.
   replay and a regression from slot-7 boot preserve whole state, PCM,
   cycles, card, and 62 captures with headless Metal 2×.
   [C221](../evidence/gow2-typhon-cavern-vu-aot.json).
+  Revision `3d972fa` reloads the older snapshot after refresh and repeats
+  the 520 frames with identical state, PCM, cycles, card, and 26 captures.
+  [C242](../evidence/gow2-typhon-cavern-refresh.json).
   The Eastern Ramparts bridge adds one program through the existing compiler:
   628 recordings/705 functions, preserving all previous 704. Two 2× pairs
   retain state/PCM/cycles/image/card, with VU 59→0 in the positive and a
@@ -705,6 +708,10 @@ stretched output does not satisfy the requirement.
   zero occurrences of the private prefixes in the full ZIP and its bundled
   GS archive. Same prepared-Mac execution scope.
   [C215 candidate](../evidence/macos-e198d62-candidate.json).
+  ZIP `3d972fa` passes 208 EFU reads and seven P sequences at 1×/2×
+  and after a 2× refresh. The extracted candidate repeats the four retail
+  boots under the same local acceptance scope and ad hoc signature.
+  [C240 candidate](../evidence/macos-3d972fa-candidate.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

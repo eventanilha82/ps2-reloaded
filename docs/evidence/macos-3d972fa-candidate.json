@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "id": "C240-M7",
+  "date": "2026-11-30",
+  "scope": "Local clean-source macOS ARM64 CLI ZIP, extraction and native GS/Metal.",
+  "source_commit": "3d972faf72218cfd15e8868ca87455c65a543037",
+  "archive": {
+    "file": "dist/ci/macos-aarch64/3d972faf72218cfd15e8868ca87455c65a543037-1796091387895424000/ps2-reloaded-macos-arm64-1796091146829549000.zip",
+    "sha256": "f6be3ee9cf848d67ae6677a8fce18244d7cebb1d3c17532522344fc7848b9fcf",
+    "bytes": 48547015
+  },
+  "producer_receipt": {
+    "file": "dist/ci/macos-aarch64/3d972faf72218cfd15e8868ca87455c65a543037-1796091387895424000/candidate-receipt.json",
+    "sha256": "3a0f802cbbbe3774f95901f232cd2f5fb349a81ae0fb3a5c4c503de6b29ee13c"
+  },
+  "signature": {
+    "file": ".work/m7-closeout/2026-11-30/C240-macos/arm64-signing.json",
+    "sha256": "08c2806557322c074991ab4afe8d1788b887a3dc4c70d850994f837632f13ec2"
+  },
+  "launcher_sha256": "d8b0f123d7126d57dc179341e543fe04d6c00d7b238bee943c19a7a506093960",
+  "archive_audit": {
+    "file": ".work/m7-closeout/2026-11-30/C240-macos/archive-audit.json",
+    "sha256": "dcd01b012fcd4c7a8113a2fa6305e4e0c6952851bd80baaad08fc5d6f731a6f4"
+  },
+  "extracted_consumer": {
+    "result": {
+      "file": ".work/m7-closeout/2026-11-30/C240-macos/smoke/result.json",
+      "sha256": "bb66da29d4952637633d78b294a43ca4abda7ad0df88fb1870b461ce053fe2f0"
+    },
+    "fixture_ISO_GS_Metal": true,
+    "command_count": 18,
+    "native_child_trees_closed": 66,
+    "absolute_producer_prefix_occurrences": 0,
+    "regular_ZIP_entries": 4847,
+    "regular_GS_source_entries": 2934
+  },
+  "packaged_VU": {
+    "vu-efu": {
+      "result": {
+        "file": ".work/m7-closeout/2026-11-30/C240-macos/packaged-vu-efu/result.json",
+        "sha256": "f2136dc39c48bf1cabe18995acdc42ac1c25656b1d870fd2367f03d630b47955"
+      },
+      "cases": 208,
+      "mailbox_bytes": 59968,
+      "mailbox_sha256": "1dea6169b7ee0bd57ce3c0cf29612eafb0cc5907b9d35d27913743bf39355542",
+      "scales": [
+        1,
+        2
+      ],
+      "refresh_reopening_scale": 2
+    },
+    "vu-p-timing": {
+      "result": {
+        "file": ".work/m7-closeout/2026-11-30/C240-macos/packaged-vu-p-timing/result.json",
+        "sha256": "86bf6ffc3313d13d6d94e93cc48928b6109f2bac7725642f1a8b5ef6e24c9f82"
+      },
+      "cases": 7,
+      "mailbox_bytes": 2080,
+      "mailbox_sha256": "4075f5bd55998e2adee9e1a235a172157694b6983ff467e8f4f3e399a657c234",
+      "scales": [
+        1,
+        2
+      ],
+      "refresh_reopening_scale": 2
+    }
+  },
+  "retail_boots": {
+    "gow1": {
+      "result": {
+        "file": ".work/m7-closeout/2026-11-30/C240-macos/gow1/result.json",
+        "sha256": "df1eb7be982e17331b7d240d9f4b76fa8a5bca7c355697c0b28405b4952c197c"
+      },
+      "serial": "SCUS_973.99",
+      "frames_per_scale": 1500,
+      "scales": [
+        1,
+        2
+      ],
+      "EE_cycles": 7383114367,
+      "fallbacks": 0,
+      "source_ISO_size_mtime_preserved": true
+    },
+    "gow2": {
+      "result": {
+        "file": ".work/m7-closeout/2026-11-30/C240-macos/gow2/result.json",
+        "sha256": "b9c48f8576b4fc248943b6b3fb06cf6a8a748900b549dc0242dd3b97625d25c8"
+      },
+      "serial": "SCUS_974.81",
+      "frames_per_scale": 1500,
+      "scales": [
+        1,
+        2
+      ],
+      "EE_cycles": 7383114362,
+      "fallbacks": 0,
+      "source_ISO_size_mtime_preserved": true
+    }
+  },
+  "limits": [
+    "The ZIP and four retail boots were exercised on the prepared Apple Silicon Mac.",
+    "Retail boots use GS/Metal offscreen with dummy audio. Campaigns, physical input/audio, focused performance and window transitions retain their own acceptance.",
+    "The Apple signature is ad hoc. Developer ID signing and notarization require a distribution identity.",
+    "The exact revision was not run in this study on Linux x86_64 or Windows x86_64."
+  ]
+}

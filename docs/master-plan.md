@@ -502,6 +502,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   quadros e o controle desde o boot do slot 7 preservam estado inteiro,
   PCM, ciclos, cartão e 62 capturas em Metal 2× sem janela.
   [C221](evidence/gow2-typhon-cavern-vu-aot.json).
+  A revisão `3d972fa` carrega o snapshot antigo após o refresh e repete
+  os 520 quadros com estado, PCM, ciclos, cartão e 26 capturas idênticos.
+  [C242](evidence/gow2-typhon-cavern-refresh.json).
   A ponte de Eastern Ramparts acrescenta um programa pelo compilador
   existente: 628 gravações/705 funções, preservando as 704 anteriores.
   Dois pares em 2× conservam estado/PCM/ciclos/imagem/card, com VU 59→0 no
@@ -707,6 +710,10 @@ esticar a saída não atende ao critério.
   confirma zero ocorrências dos prefixos privados em todo o ZIP e no archive
   GS incluído. Mesmo escopo de execução em Mac preparado.
   [Candidato C215](evidence/macos-e198d62-candidate.json).
+  O ZIP `3d972fa` passa nas 208 leituras de EFU e sete sequências de P,
+  em 1×/2× e após refresh em 2×. A extração repete os quatro boots
+  comerciais, com a mesma aceitação local e assinatura ad hoc.
+  [Candidato C240](evidence/macos-3d972fa-candidate.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede
