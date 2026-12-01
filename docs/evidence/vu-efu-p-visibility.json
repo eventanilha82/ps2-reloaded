@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "id": "C227-M5",
+  "date": "2026-11-30",
+  "scope": "Synthetic VU1 P visibility, with an isolated within-dispatch and one dynamic-handoff trial.",
+  "source": {
+    "VU_users_manual_pipeline": "https://docs.alexrp.com/mips/ee_vu.pdf#page=48",
+    "VU_users_manual_EEXP": "https://docs.alexrp.com/mips/ee_vu.pdf#page=136",
+    "ps2autotests_numeric_results": "https://raw.githubusercontent.com/unknownbrackets/ps2autotests/97469ffbed8631277b94e28d01dabd702aa97ef3/tests/vu/lower/efu.expected"
+  },
+  "fixture": {
+    "elf_SHA256": "b7e74fe9f4e864bd9fec042673f3146b0f6e6e1853c12ab869821054162107e9",
+    "iso_SHA256": "5987d0db0bf94455d7ac226cc45de902a29a95791903e213927858193873fb6a",
+    "layout": {
+      "file": ".work/m5-vu-efu/2026-11-30/C223-p-current/layout.json",
+      "sha256": "1fb950d4a9b362b73accbef46da7c355daccb02c0a82cde48b9e7535278f18eb"
+    },
+    "generator": {
+      "file": ".work/m5-vu-efu/2026-11-30/c223-p-visibility.py",
+      "sha256": "6bf66f532f4a173d155bbc7162548186c92d129acbe91319f537f588d43f950a"
+    },
+    "reference_driver": {
+      "file": ".work/m5-vu-efu/2026-11-30/c223-p-reference.py",
+      "sha256": "af5d5eb89b47a0711267068301dce3683b51bbcfd6a352a802e191127d327816"
+    }
+  },
+  "reported_before": {
+    "observed_words": 16,
+    "early_reads": 3,
+    "differing_dword_byte_offsets": [
+      360,
+      648,
+      936
+    ],
+    "mailbox_bytes": 1216,
+    "result": {
+      "file": ".work/m5-vu-efu/2026-11-30/C223-p-current/result.json",
+      "sha256": "e721493e4907493ced41cbc46cb66344c4b1d41630ae9820d428d49449582dfc"
+    },
+    "mailboxes": {
+      "normal": {
+        "file": ".work/m5-vu-efu/2026-11-30/C223-p-current/normal.bin",
+        "sha256": "3990e53114120264ad51133d02de02746c1c730ca1f92f633859b54dece81f76"
+      },
+      "fast": {
+        "file": ".work/m5-vu-efu/2026-11-30/C223-p-current/fast.bin",
+        "sha256": "3990e53114120264ad51133d02de02746c1c730ca1f92f633859b54dece81f76"
+      },
+      "exact": {
+        "file": ".work/m5-vu-efu/2026-11-30/C223-p-current/exact.bin",
+        "sha256": "3990e53114120264ad51133d02de02746c1c730ca1f92f633859b54dece81f76"
+      }
+    }
+  },
+  "PCSX2_reference": {
+    "EE_modes_share_microVU1": true,
+    "MTVU": false,
+    "captures": {
+      "recompiler": {
+        "result": {
+          "file": ".work/m5-vu-efu/2026-11-30/C223-p-elf-recompiler/result.json",
+          "sha256": "8dddbadab685cef889accc4bd10bf20117cc9ab67367c78ec2608947599b7e8e"
+        },
+        "command": {
+          "file": ".work/m5-vu-efu/2026-11-30/C223-p-elf-recompiler/command.json",
+          "sha256": "e3cd826ec0852051e5a45f4d93e366a5a62a193710bb581b981d238b43c74299"
+        },
+        "mailbox": {
+          "file": ".work/m5-vu-efu/2026-11-30/C223-p-elf-recompiler/mailbox.bin",
+          "sha256": "ba2e7138e91f5023a676546d0acc19ee090ef026d141e5df5270e15c43347903"
+        },
+        "process": {
+          "file": ".work/m5-vu-efu/2026-11-30/C223-p-elf-recompiler/cleanup.json",
+          "sha256": "dae97ce32ba4d1ca4d13fd34f49bdaed9647bf47d817943ad0e813ff2bbbd694"
+        }
+      },
+      "interpreter": {
+        "result": {
+          "file": ".work/m5-vu-efu/2026-11-30/C223-p-elf-interpreter/result.json",
+          "sha256": "a9d91670c4e232895c2656c7cc1c442873efae22ad36b434c0115730921f2748"
+        },
+        "command": {
+          "file": ".work/m5-vu-efu/2026-11-30/C223-p-elf-interpreter/command.json",
+          "sha256": "08302430fe1159769bb384f0155ee960b024cd29f79617007bf4c26998129ad9"
+        },
+        "mailbox": {
+          "file": ".work/m5-vu-efu/2026-11-30/C223-p-elf-interpreter/mailbox.bin",
+          "sha256": "ba2e7138e91f5023a676546d0acc19ee090ef026d141e5df5270e15c43347903"
+        },
+        "process": {
+          "file": ".work/m5-vu-efu/2026-11-30/C223-p-elf-interpreter/cleanup.json",
+          "sha256": "ad934993c03f6be2de383dbae307183f4956782fba3aa65aace3f9a6036dee3f"
+        }
+      }
+    }
+  },
+  "private_candidate": {
+    "driver": {
+      "file": ".work/m5-vu-efu/2026-11-30/c225-p-trial.py",
+      "sha256": "1760a6d152be2c320b71b42bbdbaeb047a948fa2596f3875e8e97af388d7840b"
+    },
+    "result": {
+      "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/result.json",
+      "sha256": "6e2e45ebff615a7a9e205f1ec53f2a3f613cf10bc57ab81e67b1564a5707a4e2"
+    },
+    "mailboxes": {
+      "aot": {
+        "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/aot.bin",
+        "sha256": "ba2e7138e91f5023a676546d0acc19ee090ef026d141e5df5270e15c43347903"
+      },
+      "fast": {
+        "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/fast.bin",
+        "sha256": "ba2e7138e91f5023a676546d0acc19ee090ef026d141e5df5270e15c43347903"
+      },
+      "exact": {
+        "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/exact.bin",
+        "sha256": "ba2e7138e91f5023a676546d0acc19ee090ef026d141e5df5270e15c43347903"
+      }
+    },
+    "processes": {
+      "aot": {
+        "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/aot-process.json",
+        "sha256": "466a6850a71071b5ee302b77b6821983b34cbcf29f0d087989b92b110d5b3e8f"
+      },
+      "fast": {
+        "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/fast-process.json",
+        "sha256": "38ee2eff5785c73c31a96f89c1ec30db0013ada49c1d94aceef4db20939e1c9f"
+      },
+      "exact": {
+        "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/exact-process.json",
+        "sha256": "3f7fb987fe38338019238340b44766761d8d23f6c91105a3da9b6ea5f95d66e8"
+      }
+    },
+    "retains_P_until_EFU_completion": true,
+    "whole_mailbox_matches_both_reference_modes": true
+  },
+  "dynamic_handoff": {
+    "fixture": {
+      "file": ".work/m5-vu-efu/2026-11-30/C226-chain-current/layout.json",
+      "sha256": "c74b0903b9dad70742e8ab4977df7e0c14867f59eeb8a139efbfd9352028296c"
+    },
+    "mailbox_bytes": 352,
+    "reference_captures": {
+      "recompiler": {
+        "result": {
+          "file": ".work/m5-vu-efu/2026-11-30/C226-p-elf-recompiler/result.json",
+          "sha256": "629b91b51fbba14eec942357a8f64c1352c22e1d9d130ff8be58fe12cf646ecf"
+        },
+        "command": {
+          "file": ".work/m5-vu-efu/2026-11-30/C226-p-elf-recompiler/command.json",
+          "sha256": "8827ae09c1aca3568725f462e16eca9fcf17780b9fc542b694e6e3d3a397ca10"
+        },
+        "mailbox": {
+          "file": ".work/m5-vu-efu/2026-11-30/C226-p-elf-recompiler/mailbox.bin",
+          "sha256": "99047273a7d5b25c7085a6f9a3505106f0f1fee49b437fe209e0076008c4f418"
+        },
+        "process": {
+          "file": ".work/m5-vu-efu/2026-11-30/C226-p-elf-recompiler/cleanup.json",
+          "sha256": "5c0f250d567c39a35c4d41f0e24fb83b2539a1e28f653ae69c79df8b2b10e29f"
+        }
+      },
+      "interpreter": {
+        "result": {
+          "file": ".work/m5-vu-efu/2026-11-30/C226-p-elf-interpreter/result.json",
+          "sha256": "d319988a0d4e94a7ce135b2ae27e7dc8a71a69e36a01234a3ad56468c022689e"
+        },
+        "command": {
+          "file": ".work/m5-vu-efu/2026-11-30/C226-p-elf-interpreter/command.json",
+          "sha256": "0b40f374e6d3bef7900bb9bd74161b4bf883f6880969d1f6da40a5531f735755"
+        },
+        "mailbox": {
+          "file": ".work/m5-vu-efu/2026-11-30/C226-p-elf-interpreter/mailbox.bin",
+          "sha256": "99047273a7d5b25c7085a6f9a3505106f0f1fee49b437fe209e0076008c4f418"
+        },
+        "process": {
+          "file": ".work/m5-vu-efu/2026-11-30/C226-p-elf-interpreter/cleanup.json",
+          "sha256": "58fdf972e95fd6fd67d0e99fc3e9ec5ec3d31248202e2139542f190a00be5ee9"
+        }
+      }
+    },
+    "unmodified_runtime": {
+      "file": ".work/m5-vu-efu/2026-11-30/C226-chain-current/result.json",
+      "sha256": "1b66f05fe0ecd10b530485b56d02f42f822276c3bc5abc56ee07382b700c6345"
+    },
+    "without_pending_transfer": {
+      "file": ".work/m5-vu-efu/2026-11-30/C226-chain-candidate/result.json",
+      "sha256": "9c37640e3ce932fe9a1ab17b8c120dba46be45eb7957ea750399d95258be4bdf"
+    },
+    "with_pending_transfer": {
+      "file": ".work/m5-vu-efu/2026-11-30/C227-chain-carry/result.json",
+      "sha256": "d0e28eb59fd8b622928cb5ff453a0a966516b07eeb36632e3efa11e64457ecab"
+    },
+    "native_mailboxes": {
+      "aot": {
+        "file": ".work/m5-vu-efu/2026-11-30/C227-chain-carry/aot.bin",
+        "sha256": "99047273a7d5b25c7085a6f9a3505106f0f1fee49b437fe209e0076008c4f418"
+      },
+      "fast": {
+        "file": ".work/m5-vu-efu/2026-11-30/C227-chain-carry/fast.bin",
+        "sha256": "99047273a7d5b25c7085a6f9a3505106f0f1fee49b437fe209e0076008c4f418"
+      },
+      "exact": {
+        "file": ".work/m5-vu-efu/2026-11-30/C227-chain-carry/exact.bin",
+        "sha256": "99047273a7d5b25c7085a6f9a3505106f0f1fee49b437fe209e0076008c4f418"
+      }
+    },
+    "with_pending_transfer_original_four_cases": {
+      "file": ".work/m5-vu-efu/2026-11-30/C227-single-carry/result.json",
+      "sha256": "76df4dcf4d5ad39a4b7ccb6c7d5578d51410b5bbf601a7b609924f61aa0a8035"
+    },
+    "unmodified_AOT_observations": [
+      "2",
+      "3",
+      "3",
+      "3"
+    ],
+    "without_pending_transfer_AOT_observations": [
+      "2",
+      "2",
+      "2",
+      "2"
+    ],
+    "reference_and_carry_AOT_observations": [
+      "2",
+      "2",
+      "3",
+      "3"
+    ],
+    "new_runtime_old_AOT_result": {
+      "file": ".work/m5-vu-efu/2026-11-30/C227-chain-carry/old-generated-control/result.json",
+      "sha256": "8c7bc2b29735558384c0fae6f4aa85d8d4d380294458ff7ae1bf531293622103"
+    },
+    "new_runtime_old_AOT_mailbox": {
+      "file": ".work/m5-vu-efu/2026-11-30/C227-chain-carry/old-generated-control/run.bin",
+      "sha256": "03712fda566af4ac133400acce3c45666343ee5a57dd9f9e770ff8aa32773f2b"
+    },
+    "new_runtime_old_AOT_reproduces_baseline": true
+  },
+  "numerical_regression": {
+    "test": {
+      "file": "docs/evidence/vu-efu-scalar-atan.json",
+      "sha256": "43f2ea1d4d88e34fb6c0c15fcc2a60e168ac08b2bcf744aa5179ca5dab94fdf7"
+    },
+    "fixtures": 208,
+    "bytes": 59968,
+    "result": {
+      "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/regression-208/result.json",
+      "sha256": "9e62379ed017c7c95c0869c7a7e072de29618f96d456ca9a443c50714a7eaced"
+    },
+    "control": {
+      "file": ".work/m5-vu-efu/2026-11-30/C213-scalar-probe/runtime-trial/normal.bin",
+      "sha256": "359411cc8409435c79490b3a1eaa32e2fbd06adc5c551447cc4ea5668f45932d"
+    },
+    "carry_candidate_result": {
+      "file": ".work/m5-vu-efu/2026-11-30/C227-single-carry/regression-208/result.json",
+      "sha256": "02f4d85820ffd136a9e0ab6995707e07b3f562369260683164245ac53b2a3141"
+    },
+    "mailboxes": {
+      "aot": {
+        "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/regression-208/aot.bin",
+        "sha256": "359411cc8409435c79490b3a1eaa32e2fbd06adc5c551447cc4ea5668f45932d"
+      },
+      "fast": {
+        "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/regression-208/fast.bin",
+        "sha256": "359411cc8409435c79490b3a1eaa32e2fbd06adc5c551447cc4ea5668f45932d"
+      },
+      "exact": {
+        "file": ".work/m5-vu-efu/2026-11-30/C225-single-dispatch/regression-208/exact.bin",
+        "sha256": "359411cc8409435c79490b3a1eaa32e2fbd06adc5c551447cc4ea5668f45932d"
+      }
+    }
+  },
+  "EEXP_diagnostic": {
+    "result": {
+      "file": ".work/m5-vu-efu/2026-11-30/c222-verified-exp.json",
+      "sha256": "92f1763ef236dcca140b0d1af3a9bc544656ee36452cd5fc7764a69be0e0dd4d"
+    },
+    "program": {
+      "file": ".work/m5-vu-efu/2026-11-30/c222-verified-exp.cpp",
+      "sha256": "081c476670dae3daaeca7e537880ddc9c341549f61d68bbf312a39288c5cd98e"
+    },
+    "exact_counts_out_of_16": {
+      "current": 6,
+      "ps2float_one_first": 10,
+      "ps2float_one_last": 10,
+      "ps2float_horner": 9,
+      "host_truncate_one_first": 9,
+      "host_truncate_one_last": 10,
+      "host_truncate_horner": 8
+    },
+    "deployed_change": false
+  },
+  "limits": [
+    "The visibility cases use ESQRT, four single-dispatch cases and one JR transfer. EEXP is a separate numeric diagnostic.",
+    "Both PCSX2 runs use the same microVU1 reference. The hardware manual describes the pipeline; no physical console was run for the timing cases.",
+    "The candidate remains private. Other dispatch boundaries, MSCNT, trace/checker paths, generated AOT cache refresh and game regressions keep their own checks."
+  ]
+}

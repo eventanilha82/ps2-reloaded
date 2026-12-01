@@ -215,6 +215,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [EFU vetorial](evidence/vu-efu-vector.json) · [ESIN](evidence/vu-efu-sine.json) ·
   [Arctangente vetorial](evidence/vu-efu-vector-atan.json) ·
   [Arctangente escalar](evidence/vu-efu-scalar-atan.json).
+  C227 reproduz a leitura antecipada de P e valida uma candidata privada
+  em quatro casos de despacho único e um salto AOT. Relincar com VU
+  antigo reproduz a falha. Regeneração em cache, MSCNT e regressões dos
+  jogos mantêm aceite próprio. [C227](evidence/vu-efu-p-visibility.json).
 - [x] Interrupções VIF/MARK: seis observações de console, oito palavras
   divergentes corrigidas e 360 controles de estado/papéis ASan/UBSan.
   FIFO, chain e timing continuam abertos. [C59](evidence/vif-interrupts.json).

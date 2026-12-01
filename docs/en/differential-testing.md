@@ -964,6 +964,22 @@ retains ten `EEXP` differences. The dispatch, cards, and GoW I/II slot-4
 Metal 2× replays were checked within the test scope.
 [C213 receipt](../evidence/vu-efu-scalar-atan.json).
 
+## VU1 P register visibility
+
+`MFP` reads the previous value while the EFU calculates the next one.
+`WAITP` synchronizes the read. A second EFU instruction waits for the
+resource, leaving the first result available before the second.
+[VU user manual, pp. 48–49](https://docs.alexrp.com/mips/ee_vu.pdf#page=48).
+
+With `ESQRT`, the current runtime reads three of 16 words early across
+four own programs. PCSX2 produces the same output in two EE modes that
+share microVU1. A private candidate carries the pending value and its
+remaining cycles through a dynamic jump between AOT blocks. All five
+cases match the reference mailbox, and a 208-case numerical matrix
+preserves all 59,968 C213 bytes. Linking the new runtime to the old AOT
+reproduces the early read. The cache update must regenerate VU before
+the fix can ship. [Diagnosis and control](../evidence/vu-efu-p-visibility.json).
+
 ## Replays and arithmetic revisions
 
 Pin the executable, ELF, checkpoint, per-frame controls and external media.

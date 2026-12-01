@@ -975,6 +975,23 @@ divergências de `EEXP`. O despacho, o cartão e os replays Metal 2× dos
 slots 4 de GoW I e II foram conferidos no escopo do teste.
 [Recibo C213](evidence/vu-efu-scalar-atan.json).
 
+## Visibilidade do registrador P na VU1
+
+`MFP` lê o valor anterior enquanto a EFU calcula o próximo. `WAITP`
+sincroniza a leitura. Uma segunda instrução da EFU espera pelo recurso,
+deixando o primeiro resultado disponível antes do segundo.
+[Manual da VU, pp. 48–49](https://docs.alexrp.com/mips/ee_vu.pdf#page=48).
+
+Com `ESQRT`, o runtime vigente antecipa três das 16 leituras em quatro
+programas próprios. O PCSX2 fornece a mesma saída em dois modos do EE
+com microVU1 comum. Uma candidata privada conserva o valor pendente
+e os ciclos restantes no salto dinâmico entre blocos AOT. Nos cinco
+casos, o mailbox coincide com a referência e a matriz numérica de 208
+casos conserva os 59.968 bytes do C213. Relincar o runtime novo com
+o AOT antigo reproduz a leitura antecipada. A atualização do cache
+precisa regenerar o VU antes de promover a correção.
+[Diagnóstico e controle](evidence/vu-efu-p-visibility.json).
+
 ## Replays e revisões de aritmética
 
 Fixe executável, ELF, checkpoint, comandos por frame e mídia externa. O codec

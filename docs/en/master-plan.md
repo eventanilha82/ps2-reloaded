@@ -213,6 +213,10 @@ open while independent work may continue.
   [Vector EFU](../evidence/vu-efu-vector.json) · [ESIN](../evidence/vu-efu-sine.json) ·
   [Vector arctangent](../evidence/vu-efu-vector-atan.json) ·
   [Scalar arctangent](../evidence/vu-efu-scalar-atan.json).
+  C227 reproduces the early P read and validates a private candidate in
+  four single-dispatch cases and one AOT jump. Linking to old VU code
+  reproduces the failure. Cache regeneration, MSCNT and game regressions
+  retain separate acceptance. [C227](../evidence/vu-efu-p-visibility.json).
 - [x] VIF interrupts/MARK: six console observations, eight differing words
   corrected and 360 ASan/UBSan state/role checks. FIFO, chains and timing
   remain open. [C59](../evidence/vif-interrupts.json).
