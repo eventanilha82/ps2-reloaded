@@ -38,7 +38,7 @@ P. Q latency and EE flags have their own suites. P latency still needs
 validation.
 [EFU results](../../docs/evidence/vu-efu-scalar-atan.json) · [Pins](../../third_party/pins.toml).
 
-Current snapshot formats 24–33 carry history in CPU and thread fields.
+Snapshot formats 24–43 carry history in CPU and thread fields.
 Legacy readers retain their exact previous lengths and initialize absent
 history to zero. This preserves readable compatibility without recovering
 information old files never contained. [Formats and limits](../../docs/en/architecture.md#snapshots-and-ee-threads).

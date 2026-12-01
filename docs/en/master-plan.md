@@ -159,6 +159,10 @@ open while independent work may continue.
   diagnostic; physical visibility/timing open. [Scope](../evidence/vif-stream.json).
 - [x] Steady cadence in six CRT modes and deadlines without accumulated
   overshoot; 30 AOT runs and two state cycles. [C48](../evidence/video-timing.json).
+- [x] EE VBlank, GS VSINT/FIELD, and EE end order in five CRT modes.
+  Intervals match within one Timer0 tick against both PCSX2 EE modes.
+  A snapshot with VSINT pending resumes with matching cycles and mailbox.
+  [C365](../evidence/video-phase.json).
 - [x] GoW I second Hydra and submerged transition revalidated in C47 and the
   original reference from different checkpoints. This is not whole-state or
   timing equality. [Progression](../evidence/gow1-hydra-c47.json).

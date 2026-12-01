@@ -1,0 +1,713 @@
+{
+  "format": 1,
+  "kind": "unmodified-reference-core-run",
+  "core_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+  "host_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "bios_sha256": "f4c948e61a291d4b3f92a141e550cf8357204287a31ff784caccbedaef910c9d",
+  "configuration": "PCSX2 2.8.2, software surfaceless, MTVU off, x86_64 on macOS",
+  "timer0_ee_cycles_per_tick": 512,
+  "warmup_rows": 1,
+  "cases": {
+    "ntsc-i": {
+      "elf_sha256": "1bbe940b0b414ea022bbb1900a949828c14a1161bb4b754efd896bae28af9618",
+      "code_sha256": "088cabf9cd3d2a1f0d819f481aa7c36dd39b8dc6142077cea6cefc576a2b0fd5",
+      "recompiler": {
+        "frames": 120,
+        "cycles": 590379061,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "25c229cb1f069a93689cc33d636aa30a5d04980dab26830278ca8b54d70edeab",
+        "rows": [
+          {
+            "timer_start": 9009,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 9137,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 9832,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 823
+          },
+          {
+            "timer_start": 18618,
+            "csr_at_start": 1427849220,
+            "intc_at_start": 4,
+            "timer_gs": 18746,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 19442,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 824
+          },
+          {
+            "timer_start": 28228,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 28356,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 29051,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 823
+          },
+          {
+            "timer_start": 37837,
+            "csr_at_start": 1427849220,
+            "intc_at_start": 4,
+            "timer_gs": 37966,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 38661,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 129,
+            "start_to_end_ticks": 824
+          },
+          {
+            "timer_start": 47447,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 47575,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 48271,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 824
+          }
+        ]
+      },
+      "interpreter": {
+        "frames": 120,
+        "cycles": 590379062,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "5ec9055d29aaa8b7c554d1bf2459ac3726042baaea0ef8a4f49e81e8d4993dbf",
+        "rows": [
+          {
+            "timer_start": 9024,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 9152,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 9847,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 823
+          },
+          {
+            "timer_start": 18633,
+            "csr_at_start": 1427849220,
+            "intc_at_start": 4,
+            "timer_gs": 18761,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 19457,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 824
+          },
+          {
+            "timer_start": 28243,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 28371,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 29066,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 823
+          },
+          {
+            "timer_start": 37852,
+            "csr_at_start": 1427849220,
+            "intc_at_start": 4,
+            "timer_gs": 37981,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 38676,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 129,
+            "start_to_end_ticks": 824
+          },
+          {
+            "timer_start": 47462,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 47590,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 48286,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 824
+          }
+        ]
+      }
+    },
+    "ntsc-p": {
+      "elf_sha256": "e8f1e6b0aff3dae9d109c4d6bf1b30c9456d47fea27b00f7c8c65c692349bf3d",
+      "code_sha256": "088cabf9cd3d2a1f0d819f481aa7c36dd39b8dc6142077cea6cefc576a2b0fd5",
+      "recompiler": {
+        "frames": 120,
+        "cycles": 591373824,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "561757b8584db92633b74594c687bd821fb41bf62764964b05f480168ed461bf",
+        "rows": [
+          {
+            "timer_start": 9008,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 9154,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 9850,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 146,
+            "start_to_end_ticks": 842
+          },
+          {
+            "timer_start": 18635,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 18782,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 19477,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 147,
+            "start_to_end_ticks": 842
+          },
+          {
+            "timer_start": 28263,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 28409,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 29104,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 146,
+            "start_to_end_ticks": 841
+          },
+          {
+            "timer_start": 37890,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 38036,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 38732,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 146,
+            "start_to_end_ticks": 842
+          },
+          {
+            "timer_start": 47517,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 47664,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 48359,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 147,
+            "start_to_end_ticks": 842
+          }
+        ]
+      },
+      "interpreter": {
+        "frames": 120,
+        "cycles": 591373827,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "3376db882d724a53e3c7044879acfacb4de23b64f57af662d37497197a85646e",
+        "rows": [
+          {
+            "timer_start": 9023,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 9169,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 9865,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 146,
+            "start_to_end_ticks": 842
+          },
+          {
+            "timer_start": 18650,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 18797,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 19492,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 147,
+            "start_to_end_ticks": 842
+          },
+          {
+            "timer_start": 28278,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 28424,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 29119,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 146,
+            "start_to_end_ticks": 841
+          },
+          {
+            "timer_start": 37905,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 38051,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 38747,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 146,
+            "start_to_end_ticks": 842
+          },
+          {
+            "timer_start": 47532,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 47679,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 48374,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 147,
+            "start_to_end_ticks": 842
+          }
+        ]
+      }
+    },
+    "pal-i": {
+      "elf_sha256": "641bb6b2dc95d5e1de2d027732318ebc005e4dd4f617717b5754f461cf4c5476",
+      "code_sha256": "088cabf9cd3d2a1f0d819f481aa7c36dd39b8dc6142077cea6cefc576a2b0fd5",
+      "recompiler": {
+        "frames": 120,
+        "cycles": 698909683,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "5523a2309baac71adf1b00a07f0e5cbbedd1d4306743e326d6e328850a6d0823",
+        "rows": [
+          {
+            "timer_start": 10839,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 10950,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 11743,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          },
+          {
+            "timer_start": 22359,
+            "csr_at_start": 1427849220,
+            "intc_at_start": 4,
+            "timer_gs": 22470,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 23263,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          },
+          {
+            "timer_start": 33879,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 33990,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 34783,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          },
+          {
+            "timer_start": 45399,
+            "csr_at_start": 1427849220,
+            "intc_at_start": 4,
+            "timer_gs": 45510,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 46303,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          },
+          {
+            "timer_start": 56919,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 57030,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 57823,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          }
+        ]
+      },
+      "interpreter": {
+        "frames": 120,
+        "cycles": 698909684,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "a3876f34516a6be2cc6a96af577f8031d31978af869aa4cce2f39ea750aa1edc",
+        "rows": [
+          {
+            "timer_start": 10854,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 10965,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 11758,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          },
+          {
+            "timer_start": 22374,
+            "csr_at_start": 1427849220,
+            "intc_at_start": 4,
+            "timer_gs": 22485,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 23278,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          },
+          {
+            "timer_start": 33894,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 34005,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 34798,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          },
+          {
+            "timer_start": 45414,
+            "csr_at_start": 1427849220,
+            "intc_at_start": 4,
+            "timer_gs": 45525,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 46318,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          },
+          {
+            "timer_start": 56934,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 57045,
+            "csr_at_gs": 1427849228,
+            "intc_at_gs": 5,
+            "timer_end": 57838,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 111,
+            "start_to_end_ticks": 904
+          }
+        ]
+      }
+    },
+    "pal-p": {
+      "elf_sha256": "bb07d364b0bfe82e3da4cc29d97b7198822da2398561b7f111da2ab9382c3553",
+      "code_sha256": "088cabf9cd3d2a1f0d819f481aa7c36dd39b8dc6142077cea6cefc576a2b0fd5",
+      "recompiler": {
+        "frames": 120,
+        "cycles": 702039089,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "c24defc4f09597c62b5fab0df20a45b5da7afec5adcca5591ba4d2a58dd4db36",
+        "rows": [
+          {
+            "timer_start": 10840,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 11006,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 11798,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 958
+          },
+          {
+            "timer_start": 22415,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 22581,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 23374,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 959
+          },
+          {
+            "timer_start": 33991,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 34157,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 34949,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 958
+          },
+          {
+            "timer_start": 45566,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 45732,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 46525,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 959
+          },
+          {
+            "timer_start": 57142,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 57308,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 58100,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 958
+          }
+        ]
+      },
+      "interpreter": {
+        "frames": 120,
+        "cycles": 702039090,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "fae9e707f88dc8c2905dde1150bdcd66f9e1ec7062fba6fadd7167701d8a86eb",
+        "rows": [
+          {
+            "timer_start": 10855,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 11021,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 11813,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 958
+          },
+          {
+            "timer_start": 22430,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 22596,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 23389,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 959
+          },
+          {
+            "timer_start": 34006,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 34172,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 34964,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 958
+          },
+          {
+            "timer_start": 45581,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 45747,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 46540,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 959
+          },
+          {
+            "timer_start": 57157,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 57323,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 58115,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 166,
+            "start_to_end_ticks": 958
+          }
+        ]
+      }
+    },
+    "480p": {
+      "elf_sha256": "a1d4cad4282565d6bcc65f3d131b386dda7de34ce364204fa2ff761f9577e4eb",
+      "code_sha256": "088cabf9cd3d2a1f0d819f481aa7c36dd39b8dc6142077cea6cefc576a2b0fd5",
+      "recompiler": {
+        "frames": 120,
+        "cycles": 590379061,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "ae665e13daf24eb10cf499fb3842c2138d8af12571772881e4958f8bbbf31d17",
+        "rows": [
+          {
+            "timer_start": 9039,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 9167,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 9862,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 823
+          },
+          {
+            "timer_start": 18648,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 18776,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 19472,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 824
+          },
+          {
+            "timer_start": 28258,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 28386,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 29081,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 823
+          },
+          {
+            "timer_start": 37867,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 37996,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 38691,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 129,
+            "start_to_end_ticks": 824
+          },
+          {
+            "timer_start": 47477,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 47605,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 48301,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 824
+          }
+        ]
+      },
+      "interpreter": {
+        "frames": 120,
+        "cycles": 590379061,
+        "stop": "frame limit reached",
+        "mailbox_sha256": "033e890fe25c450731f932b4399b794b40d465f443165636d3fdfbc6c7998585",
+        "rows": [
+          {
+            "timer_start": 9024,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 12,
+            "timer_gs": 9152,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 9847,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 823
+          },
+          {
+            "timer_start": 18633,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 18761,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 19457,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 824
+          },
+          {
+            "timer_start": 28243,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 28371,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 29066,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 823
+          },
+          {
+            "timer_start": 37852,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 37981,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 38676,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 129,
+            "start_to_end_ticks": 824
+          },
+          {
+            "timer_start": 47462,
+            "csr_at_start": 1427857412,
+            "intc_at_start": 4,
+            "timer_gs": 47590,
+            "csr_at_gs": 1427857420,
+            "intc_at_gs": 5,
+            "timer_end": 48286,
+            "intc_at_end": 8,
+            "start_to_gs_ticks": 128,
+            "start_to_end_ticks": 824
+          }
+        ]
+      }
+    }
+  }
+}

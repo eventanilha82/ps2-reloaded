@@ -3,7 +3,7 @@
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "944fd94fa5b586ecb9c80d477acece6c55d97965bdf02044086ad3fa2b2a64c7"
+after_sha256 = "d95cf2cc8e98c21c72a3ff12afb72e1c5ace248a0a41da7b5bf6f2647c353d14"
 
 [[files.edits]]
 before = '''
@@ -327,3 +327,15 @@ void machine_state(state::Stream &s) {'''
 [[files.edits]]
 before = '''    s.pod(g_cpu);'''
 after = '''    cpu_state(s, g_cpu);'''
+
+[[files.edits]]
+before = '''
+    hw::vblank_start();
+    iop::vblank(true);
+    schedule(hw::kEventVblankEnd + 100, now() + hblank_cycles() * 22u, [] { iop::vblank(false); });
+'''
+after = '''
+    const auto blank_end = hw::vblank_start(at);
+    iop::vblank(true);
+    schedule(hw::kEventVblankEnd + 100, blank_end, [] { iop::vblank(false); });
+'''

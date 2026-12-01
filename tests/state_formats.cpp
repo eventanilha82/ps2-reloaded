@@ -4,7 +4,7 @@
 int main() {
     std::printf("{\"current\":%u,\"accepted\":[", ps2::state::kCurrentFormat);
     bool comma = false;
-    for (unsigned v = 0; v < 40; ++v) if (ps2::state::accepts_format(v)) {
+    for (unsigned v = 0; v < 64; ++v) if (ps2::state::accepts_format(v)) {
         std::printf("%s%u", comma ? "," : "", v);
         comma = true;
     }

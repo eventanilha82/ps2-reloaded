@@ -4,7 +4,7 @@
 [[files]]
 path = "gs.cpp"
 before_sha256 = "6c6a657899284c8d6f131137b954e6d960805920299e90f6bc1ca65c1e7e8f7a"
-after_sha256 = "f9f0ea92f58bc9ed6a299cfc664b2d8e51172790d9e8a93cc9bc5ecd75c7a43b"
+after_sha256 = "092f03223672d6f61700e5b5dc14164e0322f40accc6a9b19cadfded5ffa043c"
 
 [[files.edits]]
 before = '''
@@ -482,6 +482,30 @@ after = '''
 #endif
 }
 '''
+
+[[files.edits]]
+before = '''
+        capture::vblank();
+        g_odd_field = !g_odd_field;
+        raise(8);
+'''
+after = '''
+        capture::vblank();
+'''
+
+[[files.edits]]
+before = '''
+bool interlaced_odd_field() { return g_odd_field; }
+'''
+after = '''
+void vsync(bool progressive) {
+    g_odd_field = progressive || !g_odd_field;
+    if (!(g_csr & 8u)) raise(8);
+}
+
+bool interlaced_odd_field() { return g_odd_field; }
+'''
+
 [[files]]
 path = "queue.hpp"
 before_sha256 = "04cb009d963d2328d2b3519658975a3acdabd6f1dc5825cca9741880b3502a2d"

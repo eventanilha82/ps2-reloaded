@@ -1080,14 +1080,45 @@ Isso detecta tanto a cadência incorreta quanto atraso acumulado por evento.
 Amostras parciais, fallback ou motivo de parada divergente são recusados.
 
 Dois ciclos adicionais salvam no frame 1.200, retomam e comparam o frame 2.400
-com a execução contínua. Frames, ciclos e mailbox devem coincidir. Os arquivos
-inteiros são preservados e comparados sem normalização; diferenças de padding
-no layout nativo são registradas separadamente, sem alegar igualdade binária.
-Clocks, ABI AOT e formato normal v7 permanecem inalterados. Fase inicial,
-hsync/blanking completos, mudanças diretas de registradores GS, AV sync e
-estados/timing dos jogos exigem outros gates.
+com a execução contínua. Frames, ciclos e mailbox devem coincidir. A suíte
+compara os bytes integrais em scratch e registra hashes e igualdade no recibo.
+O C48 mediu o período estável. Fase inicial, hsync/blanking completos, mudanças
+diretas de registradores GS, AV sync e estados/timing dos jogos exigem outros
+gates.
 [Oráculo fixado](../tests/fixtures/video-timing-reference.json) ·
 [Resultados e limites](evidence/video-timing.json).
+
+## Fases do VBlank visíveis ao jogo
+
+C365 mede INTC VBlank start, GS CSR.VSINT/FIELD e INTC VBlank end
+com um ELF próprio. A fixture chama `SetGsCrt`, desativa as interrupções
+mascaráveis do EE e mede os intervalos com Timer0 em ticks de 512 ciclos.
+Após um campo de aquecimento, quatro campos por modo entram na comparação.
+Os dois modos EE do PCSX2 produziram os mesmos intervalos em cada modo.
+
+| Modo | Início até VSINT (ticks) | Início até fim (ticks) |
+|---|---:|---:|
+| NTSC entrelaçado | 128–129 | 823–824 |
+| NTSC não entrelaçado | 146–147 | 841–842 |
+| PAL entrelaçado | 111 | 904 |
+| PAL não entrelaçado | 166 | 958–959 |
+| 480p | 128–129 | 823–824 |
+
+O transporte do quadro ocorre no início. O scheduler calcula os prazos
+do VSINT e do fim de blanking a partir do prazo nominal de início e dos
+deslocamentos em meias linhas. O evento GS alterna FIELD no entrelaçado,
+fixa FIELD nos modos progressivos medidos e sinaliza a interrupção quando
+VSINT está limpo. EE e IOP usam o mesmo prazo de fim de blanking.
+
+`python3 scripts/video_phase_smoke.py` confere a ordem, os bits observados
+e os intervalos com tolerância de um tick. Um processo novo restaura o
+estado salvo no quadro 3 com VSINT ainda agendado. Build e estado usam
+diretório temporário. Os recibos ficam em `--work`. O gate cobre modos
+estáveis no runtime headless. Paridade absoluta de FIELD entrelaçado,
+trocas de modo, escritas diretas de registradores, console físico e timing
+dos jogos mantêm aceite próprio.
+[Oráculo](../tests/fixtures/video-phase-reference.json) ·
+[Evidência](evidence/video-phase.json).
 
 ## Continuação de UNPACK por DMA
 

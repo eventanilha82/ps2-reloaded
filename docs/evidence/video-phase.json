@@ -1,0 +1,425 @@
+{
+  "format": 1,
+  "scope": "Steady guest-visible VBlank phases in five own SetGsCrt configurations. ARM64 PS2 Web Recomp AOT, headless with PS2_GS=off. Original PCSX2 EE interpreter/recompiler, SW surfaceless.",
+  "timer0_ee_cycles_per_tick": 512,
+  "warmup_rows_excluded": 1,
+  "baseline_main": "3cc574192acd6294dd3d196cc011d966f5a498b8",
+  "baseline": {
+    "file": ".work/m7-closeout/2026-12-01/C365-vblank-baseline.json",
+    "sha256": "cf4314d8af8f7e05408a67fad3924c86b3134fe6dbc2fed12db5dea9b130b4b5"
+  },
+  "frozen_reference": {
+    "file": "tests/fixtures/video-phase-reference.json",
+    "sha256": "a7726fda30715f1af1b4608048ee20ce2d22d33938110eac3627fc4de4466221"
+  },
+  "staged_runtime_proof": {
+    "file": ".work/m7-closeout/2026-12-01/C365-checks-fy00azar/phase/result.json",
+    "sha256": "94a70221dc28418e1b66306d496c010f1644b466ec7e9c95aad61c40c060f1a8"
+  },
+  "cadence_regression": {
+    "file": ".work/m7-closeout/2026-12-01/C365-checks-fy00azar/cadence/result.json",
+    "sha256": "ab19bd49463fbd86cec6bfbd640f9d81b686c09cfc94f49d8ea8cc694f9a154b"
+  },
+  "candidate_runner_sha256": "089a925c7f6b1d12ce943e715b86ab5d136e9c8b8a918587351de78749b551cf",
+  "observations": {
+    "ntsc-i": {
+      "elf_sha256": "1bbe940b0b414ea022bbb1900a949828c14a1161bb4b754efd896bae28af9618",
+      "reference_both_EE_modes": [
+        [
+          128,
+          824
+        ],
+        [
+          128,
+          823
+        ],
+        [
+          129,
+          824
+        ],
+        [
+          128,
+          824
+        ]
+      ],
+      "native_before": [
+        [
+          0,
+          805
+        ],
+        [
+          0,
+          805
+        ],
+        [
+          0,
+          805
+        ],
+        [
+          0,
+          806
+        ]
+      ],
+      "native_after": [
+        [
+          128,
+          823
+        ],
+        [
+          128,
+          824
+        ],
+        [
+          128,
+          823
+        ],
+        [
+          128,
+          824
+        ]
+      ],
+      "observed_masked_intc_sequence": [
+        4,
+        5,
+        8
+      ],
+      "FIELD_pattern": "alternates"
+    },
+    "ntsc-p": {
+      "elf_sha256": "e8f1e6b0aff3dae9d109c4d6bf1b30c9456d47fea27b00f7c8c65c692349bf3d",
+      "reference_both_EE_modes": [
+        [
+          147,
+          842
+        ],
+        [
+          146,
+          841
+        ],
+        [
+          146,
+          842
+        ],
+        [
+          147,
+          842
+        ]
+      ],
+      "native_before": [
+        [
+          0,
+          807
+        ],
+        [
+          0,
+          807
+        ],
+        [
+          0,
+          807
+        ],
+        [
+          0,
+          807
+        ]
+      ],
+      "native_after": [
+        [
+          147,
+          842
+        ],
+        [
+          147,
+          842
+        ],
+        [
+          146,
+          842
+        ],
+        [
+          146,
+          842
+        ]
+      ],
+      "observed_masked_intc_sequence": [
+        4,
+        5,
+        8
+      ],
+      "FIELD_pattern": "set"
+    },
+    "pal-i": {
+      "elf_sha256": "641bb6b2dc95d5e1de2d027732318ebc005e4dd4f617717b5754f461cf4c5476",
+      "reference_both_EE_modes": [
+        [
+          111,
+          904
+        ],
+        [
+          111,
+          904
+        ],
+        [
+          111,
+          904
+        ],
+        [
+          111,
+          904
+        ]
+      ],
+      "native_before": [
+        [
+          0,
+          811
+        ],
+        [
+          0,
+          811
+        ],
+        [
+          0,
+          811
+        ],
+        [
+          0,
+          811
+        ]
+      ],
+      "native_after": [
+        [
+          111,
+          903
+        ],
+        [
+          111,
+          903
+        ],
+        [
+          111,
+          903
+        ],
+        [
+          111,
+          903
+        ]
+      ],
+      "observed_masked_intc_sequence": [
+        4,
+        5,
+        8
+      ],
+      "FIELD_pattern": "alternates"
+    },
+    "pal-p": {
+      "elf_sha256": "bb07d364b0bfe82e3da4cc29d97b7198822da2398561b7f111da2ab9382c3553",
+      "reference_both_EE_modes": [
+        [
+          166,
+          959
+        ],
+        [
+          166,
+          958
+        ],
+        [
+          166,
+          959
+        ],
+        [
+          166,
+          958
+        ]
+      ],
+      "native_before": [
+        [
+          0,
+          815
+        ],
+        [
+          0,
+          815
+        ],
+        [
+          0,
+          815
+        ],
+        [
+          0,
+          815
+        ]
+      ],
+      "native_after": [
+        [
+          166,
+          959
+        ],
+        [
+          166,
+          959
+        ],
+        [
+          165,
+          958
+        ],
+        [
+          166,
+          959
+        ]
+      ],
+      "observed_masked_intc_sequence": [
+        4,
+        5,
+        8
+      ],
+      "FIELD_pattern": "set"
+    },
+    "480p": {
+      "elf_sha256": "a1d4cad4282565d6bcc65f3d131b386dda7de34ce364204fa2ff761f9577e4eb",
+      "reference_both_EE_modes": [
+        [
+          128,
+          824
+        ],
+        [
+          128,
+          823
+        ],
+        [
+          129,
+          824
+        ],
+        [
+          128,
+          824
+        ]
+      ],
+      "native_before": [
+        [
+          0,
+          805
+        ],
+        [
+          0,
+          805
+        ],
+        [
+          0,
+          805
+        ],
+        [
+          0,
+          806
+        ]
+      ],
+      "native_after": [
+        [
+          128,
+          823
+        ],
+        [
+          128,
+          824
+        ],
+        [
+          128,
+          823
+        ],
+        [
+          128,
+          824
+        ]
+      ],
+      "observed_masked_intc_sequence": [
+        4,
+        5,
+        8
+      ],
+      "FIELD_pattern": "set"
+    }
+  },
+  "own_snapshots": {
+    "family": 34,
+    "saved_and_restored_at_frame": 3,
+    "gs_deadline": 15804081,
+    "end_deadline": 16160204,
+    "seed_sha256": "c4105399116fce55c021772e58ab4cd0e06ddb2a1e43d456a055026cf0fb1a40",
+    "matching_completion": {
+      "frames": 12,
+      "cycles": 60019562,
+      "mailbox_sha256": "9958441fd7447cf2697f155051e3bb61cb887f016a21015f5300daafbc6910ad"
+    },
+    "older_reader_refusal": "[state] cannot load: state from another graphics/SPU2 backend or version",
+    "cross_version_execution_receipts": {
+      "file": ".work/m7-closeout/2026-12-01/C365-candidate-failure.zip",
+      "sha256": "0b029c860d0ce594e654b843ee71e14224af28c302b8d99573a07241dd88bc06"
+    },
+    "legacy_format_24_after_saved_frame": [
+      {
+        "timer_start": 30738,
+        "csr_at_start": 1427857416,
+        "intc_at_start": 5,
+        "timer_gs": 30738,
+        "csr_at_gs": 1427857416,
+        "intc_at_gs": 5,
+        "timer_end": 31543,
+        "intc_at_end": 8,
+        "start_to_gs_ticks": 0,
+        "start_to_end_ticks": 805
+      },
+      {
+        "timer_start": 40348,
+        "csr_at_start": 1427857408,
+        "intc_at_start": 4,
+        "timer_gs": 40476,
+        "csr_at_gs": 1427849224,
+        "intc_at_gs": 5,
+        "timer_end": 41171,
+        "intc_at_end": 8,
+        "start_to_gs_ticks": 128,
+        "start_to_end_ticks": 823
+      },
+      {
+        "timer_start": 49957,
+        "csr_at_start": 1427849216,
+        "intc_at_start": 4,
+        "timer_gs": 50085,
+        "csr_at_gs": 1427857416,
+        "intc_at_gs": 5,
+        "timer_end": 50781,
+        "intc_at_end": 8,
+        "start_to_gs_ticks": 128,
+        "start_to_end_ticks": 824
+      }
+    ]
+  },
+  "separate_acceptance": [
+    "Absolute interlaced FIELD parity",
+    "First phase and dynamic CRT or GS register writes",
+    "HSYNC and other EE timer gates",
+    "Physical console and actual Metal render/audio behavior",
+    "Retail timing, progression, and Hydra root cause",
+    "Full M5\u2013M7 acceptance"
+  ],
+  "maximum_absolute_error_ticks": 1,
+  "standard_checks": {
+    "command": "scripts/check.sh",
+    "rust_passed": 67,
+    "python_passed": 127,
+    "stdout": {
+      "file": ".work/m7-closeout/2026-12-01/C365-checks-vo5_1b75/normal.stdout",
+      "sha256": "710a4bc48a31429b58c6020ec96a3f4d6e67e168a0279614ce0206c4e5e11926"
+    },
+    "stderr": {
+      "file": ".work/m7-closeout/2026-12-01/C365-checks-vo5_1b75/normal.stderr",
+      "sha256": "ec5ca812b59df81e939dcc4de415b22eaa6bded9b4951ccdc1e98a29116bd496"
+    },
+    "RAM_scratch": true
+  },
+  "snapshot_family_controls": {
+    "scope": "C++ policy in ARM64 and x86_64 builds on macOS",
+    "families": 10,
+    "file": ".work/m7-closeout/2026-12-01/C365-state-families.json",
+    "sha256": "b62f5394f97459e29df664991ffee94c3102925e84da1d007feec2c1789d860b"
+  }
+}

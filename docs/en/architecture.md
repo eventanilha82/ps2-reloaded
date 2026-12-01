@@ -67,13 +67,18 @@ in `native/state_format.hpp` and the CLI retains explicit reader sets:
 
 | Family | Current writer | Legacy reader |
 |---|---|---|
-| Normal runtime | 24 | 2–7, 14 |
-| GS/wgpu, Web Recomp SPU2 | 25 | 10/11/15 |
-| GS/Metal, Web Recomp SPU2 | 26 | 12/16 |
-| GS/Metal, PCSX2 SPU2 | 27 | 13/17 |
-| GS/Vulkan x86_64, Web Recomp / PCSX2 | 28 / 29 | 18 / 19 |
-| GS/Vulkan ARM64, Web Recomp / PCSX2 | 30 / 31 | 20 / 21 |
-| GS/D3D12 x86_64, Web Recomp / PCSX2 | 32 / 33 | 22 / 23 |
+| Normal runtime | 34 | 2–7, 14, 24 |
+| GS/wgpu, Web Recomp SPU2 | 35 | 10/11/15/25 |
+| GS/Metal, Web Recomp SPU2 | 36 | 12/16/26 |
+| GS/Metal, PCSX2 SPU2 | 37 | 13/17/27 |
+| GS/Vulkan x86_64, Web Recomp / PCSX2 | 38 / 39 | 18/28 · 19/29 |
+| GS/Vulkan ARM64, Web Recomp / PCSX2 | 40 / 41 | 20/30 · 21/31 |
+| GS/D3D12 x86_64, Web Recomp / PCSX2 | 42 / 43 | 22/32 · 23/33 |
+
+Formats 34–43 record the pending VSINT deadline in the EE event vector.
+An earlier state already contains the CSR and FIELD produced by that
+runtime. The reader restores those values and the recorded events, and
+the next VBlank applies the current phase. [C365 regression](../evidence/video-phase.json).
 
 Hidden ACC overflow travels with CPU and thread contexts. In the measured
 ARM64 ABI it occupies padding in the 1,440-byte CPU; the in-memory thread

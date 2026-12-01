@@ -123,7 +123,7 @@ void arithmetic_status_contracts() {
     }
 }
 void cpu_codec_contracts() {
-    for (unsigned version = 24; version <= 33; ++version) {
+    for (unsigned version = 24; version <= 43; ++version) {
         for (bool overflow : {false, true}) {
             Cpu source = initial(overflow);
             state::Writer writer; writer.set_version(version);
@@ -167,7 +167,7 @@ void cpu_codec_contracts() {
     }
 }
 void thread_codec_contracts() {
-    for (unsigned version = 24; version <= 33; ++version) {
+    for (unsigned version = 24; version <= 43; ++version) {
         Thread a{}, b{};
         Cpu ca = initial(true), cb = initial(false);
         save_context(ca, a.context); save_context(cb, b.context);

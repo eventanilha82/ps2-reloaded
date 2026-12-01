@@ -74,13 +74,18 @@ O snapshot tem uma família por renderer, mixer e ABI. A política comum em
 
 | Família | Escrita atual | Leitura legada |
 |---|---|---|
-| Runtime normal | 24 | 2–7, 14 |
-| GS/wgpu, SPU2 Web Recomp | 25 | 10/11/15 |
-| GS/Metal, SPU2 Web Recomp | 26 | 12/16 |
-| GS/Metal, SPU2 PCSX2 | 27 | 13/17 |
-| GS/Vulkan x86_64, Web Recomp / PCSX2 | 28 / 29 | 18 / 19 |
-| GS/Vulkan ARM64, Web Recomp / PCSX2 | 30 / 31 | 20 / 21 |
-| GS/D3D12 x86_64, Web Recomp / PCSX2 | 32 / 33 | 22 / 23 |
+| Runtime normal | 34 | 2–7, 14, 24 |
+| GS/wgpu, SPU2 Web Recomp | 35 | 10/11/15/25 |
+| GS/Metal, SPU2 Web Recomp | 36 | 12/16/26 |
+| GS/Metal, SPU2 PCSX2 | 37 | 13/17/27 |
+| GS/Vulkan x86_64, Web Recomp / PCSX2 | 38 / 39 | 18/28 · 19/29 |
+| GS/Vulkan ARM64, Web Recomp / PCSX2 | 40 / 41 | 20/30 · 21/31 |
+| GS/D3D12 x86_64, Web Recomp / PCSX2 | 42 / 43 | 22/32 · 23/33 |
+
+As famílias 34–43 registram o prazo do VSINT pendente no vetor de eventos
+do EE. Um estado anterior já contém o CSR e o FIELD produzidos pelo
+runtime da época. A leitura conserva esses valores e os eventos gravados,
+e o próximo VBlank aplica a fase atual. [Regressão C365](evidence/video-phase.json).
 
 O overflow oculto de ACC acompanha CPU e contexto de thread. No ABI ARM64
 medido, ocupa padding da CPU de 1.440 bytes; a thread cresce de 768 para
@@ -303,7 +308,8 @@ duas unidades IOP substituídas e liga a ponte/DSP originais. O backend é
 registrado no receipt e confirmado pelo executável; o padrão continua
 web-recomp. Os targets de validação permanecem separados. O SPU2 vigente será retirado após aceitar o substituto
 nos dois jogos, estado, MMIO/DMA, pacote, EOF, AV sync, áudio e desempenho.
-A candidata permanece opt-in até esse aceite. Snapshots GS/Metal usam v16
-com web-recomp e v17 com pcsx2, lendo respectivamente v12 e v13 legados;
-o cabeçalho recusa combinações incompatíveis antes de ler CPU/RAM. Receipts antigos sem campo SPU2 conservam o contrato
-anterior; memory cards não mudam. [Contrato e limites](audio-timing.md#componente-dsp-original-em-arm64).
+A candidata permanece opt-in até esse aceite. As famílias por mixer ficam
+na [tabela de snapshots](#snapshots-e-threads-ee). O cabeçalho recusa
+combinações incompatíveis antes de ler CPU/RAM. Receipts antigos sem campo
+SPU2 conservam o contrato original.
+[Contrato e limites](audio-timing.md#componente-dsp-original-em-arm64).

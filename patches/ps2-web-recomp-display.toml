@@ -2,7 +2,7 @@
 [[files]]
 path = "gs.hpp"
 before_sha256 = "c77f74f7aa5baa88586cee29533f35b42c9cef4074ee7c88fd7d065d291581e2"
-after_sha256 = "21ec59f6993648ede6ab238ec87f4fa5efbb373a74a5b9aee2ed531ba8b46194"
+after_sha256 = "1895942bfb9b41de01396081521470e354b89c2433addb5e85d3f0a7debdf9a8"
 
 # C15: compose PCRTC read circuits in the existing scanout pass.
 [[files.edits]]
@@ -12,6 +12,15 @@ before = '''
 after = '''
     std::uint64_t pmode, smode2, dispfb[2], display[2];
     std::uint64_t bgcolor = 0;
+'''
+
+[[files.edits]]
+before = '''
+void vblank(bool start);
+'''
+after = '''
+void vblank(bool start);
+void vsync(bool progressive);
 '''
 
 [[files]]

@@ -1069,14 +1069,44 @@ wrong cadence and accumulated event overshoot. Partial samples, fallback or
 an unexpected stop reason are rejected.
 
 Two additional cycles save at frame 1,200, resume, and compare frame 2,400
-against continuous execution. Frames, cycles and mailbox must match. Whole
-files are preserved and compared without normalization; native-layout padding
-differences are recorded separately without claiming binary equality.
-Clocks, AOT ABI and normal v7 layout stay unchanged. Initial phase, complete
-hsync/blanking, direct GS register changes, AV sync and game states/timing
-require separate gates.
+against continuous execution. Frames, cycles and mailbox must match. The suite
+compares whole files in scratch and records their hashes and equality. C48
+measured the steady period. Initial phase, complete hsync/blanking, direct GS
+register changes, AV sync and game states/timing require separate gates.
 [Frozen oracle](../../tests/fixtures/video-timing-reference.json) ·
 [Results and limits](../evidence/video-timing.json).
+
+## Guest-visible VBlank phases
+
+C365 measures INTC VBlank start, GS CSR.VSINT/FIELD, and INTC VBlank end
+with an own ELF. The fixture calls `SetGsCrt`, disables maskable EE
+interrupts, and measures intervals with Timer0 at 512 EE cycles per tick.
+After a warm-up field, the comparison uses four fields per mode. Both
+PCSX2 EE engines measured the same intervals in each mode.
+
+| Mode | Start to VSINT (ticks) | Start to end (ticks) |
+|---|---:|---:|
+| Interlaced NTSC | 128–129 | 823–824 |
+| Non-interlaced NTSC | 146–147 | 841–842 |
+| Interlaced PAL | 111 | 904 |
+| Non-interlaced PAL | 166 | 958–959 |
+| 480p | 128–129 | 823–824 |
+
+Frame transport occurs at start. The scheduler computes VSINT and blank end
+from the nominal start deadline and half-scanline offsets. The GS event
+toggles FIELD in interlaced modes, sets FIELD in the measured progressive
+modes, and signals the IRQ when VSINT is clear. EE and IOP share the blank
+end deadline.
+
+`python3 scripts/video_phase_smoke.py` checks the order, relevant bits, and
+both intervals within one tick. A fresh process restores the frame-3 state
+with VSINT still pending. Build and state files use disposable scratch.
+Receipts stay in `--work`. The gate covers steady modes in the headless
+runtime. Absolute interlaced FIELD parity, mode changes, direct register
+writes, physical-console behavior, and game timing have separate acceptance
+criteria.
+[Oracle](../../tests/fixtures/video-phase-reference.json) ·
+[Evidence](../evidence/video-phase.json).
 
 ## UNPACK continuation over DMA
 

@@ -4,7 +4,7 @@
 [[files]]
 path = "hw.cpp"
 before_sha256 = "80155804984aea81ac1658349f320b113715d5e66b59f7d34c6e20c5c58f4589"
-after_sha256 = "6b4cd9e148a7e99867f5d023eb10eafa8eb1d73e3e7b69621d459193b90bc63f"
+after_sha256 = "9215d05b3bc4a805546171b570c6059ed72ccbb9b8ba378710ea66c39146a3dc"
 
 [[files.edits]]
 before = '''
@@ -38,10 +38,61 @@ std::uint64_t gs_frame_cycles() {
 void gs_set_crt(std::uint32_t interlace, std::uint32_t mode, std::uint32_t field) {
 '''
 
+[[files.edits]]
+before = '''
+void vblank_start() {
+    intc_raise(2);
+    gs::vblank(true);
+    schedule(kEventVblankEnd, now() + hblank_cycles() * 22u, [] { intc_raise(3); });
+}
+'''
+after = '''
+std::uint64_t vblank_start(std::uint64_t at) {
+    intc_raise(2);
+    gs::vblank(true);
+
+    const bool analog = g_crt[1] == 2u || g_crt[1] == 3u;
+    const bool analog_progressive = analog && g_crt[0] == 0u;
+    const std::uint64_t period = gs_frame_cycles();
+    std::uint64_t end;
+    if (analog || g_crt[1] == 0x50u) {
+        // Offsets in half scanlines. One field lasts half the raster height.
+        const bool pal = g_options.pal;
+        const unsigned lines = pal ? (analog_progressive ? 628u : 625u)
+                                   : (analog_progressive ? 526u : 525u);
+        const unsigned gs_offset = pal ? (analog_progressive ? 9u : 6u)
+                                       : (analog_progressive ? 8u : 7u);
+        const unsigned end_offset = pal ? (analog_progressive ? 52u : 49u)
+                                        : (analog_progressive ? 46u : 45u);
+        const auto gs_at = at + period * gs_offset / lines;
+        schedule(kEventGsVsync, gs_at, event_action(kEventGsVsync, gs_at));
+        end = at + period * end_offset / lines;
+    } else {
+        // The boot interval and unmodeled CRT modes keep the legacy timing.
+        gs::vsync(false);
+        end = now() + hblank_cycles() * 22u;
+    }
+    schedule(kEventVblankEnd, end, event_action(kEventVblankEnd, end));
+    return end;
+}
+'''
+
+[[files.edits]]
+before = '''
+    if (id == kEventVblankEnd) return [] { intc_raise(3); };
+'''
+after = '''
+    if (id == kEventVblankEnd) return [] { intc_raise(3); };
+    if (id == kEventGsVsync) return [] {
+        const bool analog = g_crt[1] == 2u || g_crt[1] == 3u;
+        gs::vsync(g_crt[1] == 0x50u || (analog && g_crt[0] == 0u));
+    };
+'''
+
 [[files]]
 path = "hw.hpp"
 before_sha256 = "ac59186ec60b84f1f66002b444092b37c5e1d6bd473366b4173e7a1e2c8a8368"
-after_sha256 = "8487062e750b6f60740bd5e39b5d6c64593b2392f63a858bd1918ef2ce22669e"
+after_sha256 = "412e3f0fd6316dfe96c9a150ae0b9dee5a83a097521f579f8204f4bc94946670"
 
 [[files.edits]]
 before = '''
@@ -50,4 +101,22 @@ void gs_set_crt(std::uint32_t interlace, std::uint32_t mode, std::uint32_t field
 after = '''
 std::uint64_t gs_frame_cycles();
 void gs_set_crt(std::uint32_t interlace, std::uint32_t mode, std::uint32_t field);
+'''
+
+[[files.edits]]
+before = '''
+    kEventVblank,
+'''
+after = '''
+    // Keep the other serialized event IDs, including the alarm base.
+    kEventGsVsync = -1,
+    kEventVblank = 0,
+'''
+
+[[files.edits]]
+before = '''
+void vblank_start();
+'''
+after = '''
+std::uint64_t vblank_start(std::uint64_t at);
 '''

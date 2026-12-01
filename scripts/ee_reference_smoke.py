@@ -145,10 +145,10 @@ def kernel_thread_controls(receipt, work, env):
     if controls["failures"] or controls["checks"] < 10000 or controls["payload_bytes"] != 760:
         raise RuntimeError("Thread wire-format controls did not complete")
     matrices = [
-        ("normal", [], 24, [2, 3, 4, 5, 6, 7, 14, 24]),
-        ("wgpu", ["-DPS2_RELOADED_GS_HW=1"], 25, [10, 11, 15, 25]),
-        ("metal-web", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1"], 26, [12, 16, 26]),
-        ("metal-pcsx2", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1", "-DPS2_RELOADED_SPU2_PCSX2=1"], 27, [13, 17, 27]),
+        ("normal", [], 34, [2, 3, 4, 5, 6, 7, 14, 24, 34]),
+        ("wgpu", ["-DPS2_RELOADED_GS_HW=1"], 35, [10, 11, 15, 25, 35]),
+        ("metal-web", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1"], 36, [12, 16, 26, 36]),
+        ("metal-pcsx2", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1", "-DPS2_RELOADED_SPU2_PCSX2=1"], 37, [13, 17, 27, 37]),
     ]
     formats = {}
     for name, flags, current, readable in matrices:

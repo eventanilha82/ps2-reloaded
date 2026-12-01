@@ -161,6 +161,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   diagnóstico separado; visibilidade física/timing abertos. [Escopo](evidence/vif-stream.json).
 - [x] Cadência estável de seis modos CRT e prazos sem atraso acumulado;
   30 execuções AOT e dois ciclos de estado. [C48](evidence/video-timing.json).
+- [x] Ordem de VBlank EE, GS VSINT/FIELD e fim EE em cinco modos CRT.
+  Os intervalos ficam a até um tick de Timer0 dos dois modos EE do PCSX2.
+  Um snapshot com VSINT pendente retoma com os mesmos ciclos e mailbox.
+  [C365](evidence/video-phase.json).
 - [x] Segunda Hydra de GoW I e transição submersa revalidadas no C47 e na
   referência original, com checkpoints distintos. Não é igualdade de estado
   ou timing. [Progressão](evidence/gow1-hydra-c47.json).

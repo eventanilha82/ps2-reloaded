@@ -45,4 +45,5 @@ if [ "${1:-}" = --native ]; then
   python3 scripts/ee_reference_smoke.py --suite vu-efu
   python3 scripts/ee_reference_smoke.py --suite vu-p-timing
   python3 scripts/video_timing_smoke.py
+  python3 scripts/video_phase_smoke.py
 fi
