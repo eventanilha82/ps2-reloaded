@@ -413,9 +413,17 @@ open while independent work may continue.
   replay matches 38/38 shared captures, the whole snapshot, and the cycle
   count. The unadjusted control matches 27/38 captures and ends in defeat.
   PCSX2 reaches the third rock and grabs a harpy using checkpoint restores.
-  A later Reloaded restore cracks the rock and shows the R1 prompt. Typhon's
-  Bane and the next save remain open.
+  A later Reloaded restore cracks the rock and shows the R1 prompt.
   [C247](../evidence/gow2-typhon-platform.json).
+  PCSX2 also reaches the platform using restores, with the same relative
+  commands as Reloaded around the corner and on the last walkway. Two
+  continuous replays end in defeat and match 10/24 captures from the
+  restored route. The first sampled difference precedes the four edited
+  movie cuts. In Reloaded, 121 Circle pulses lower the bridge in two runs
+  with all 16 shared captures, the whole snapshot, and cycles identical.
+  With 31 pulses, the rock stays upright. The crossing, Typhon's Bane, and
+  the next save remain open.
+  [C250–C251](../evidence/gow2-typhon-platform-bridge.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

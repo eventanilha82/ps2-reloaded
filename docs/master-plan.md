@@ -409,9 +409,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   contínuo conserva 38/38 capturas em comum, snapshot inteiro e ciclos.
   O controle sem ajuste conserva 27/38 capturas e termina em derrota. O
   PCSX2 chega à terceira rocha e agarra uma harpia por retomadas. No Reloaded,
-  outra retomada abre as rachaduras e mostra R1 na rocha. A aquisição de
-  Typhon's Bane e o novo save seguem abertos.
+  outra retomada abre as rachaduras e mostra R1 na rocha.
   [C247](evidence/gow2-typhon-platform.json).
+  O PCSX2 também chega à plataforma por retomadas, com os mesmos comandos
+  relativos do Reloaded na curva e na última passarela. Duas montagens
+  contínuas terminam em derrota e coincidem com 10/24 capturas da cadeia de
+  retomadas. A primeira divergência amostrada precede os quatro cortes
+  alterados no filme. No Reloaded, 121 pulsos de Círculo baixam a ponte em
+  duas execuções com 16/16 capturas em comum, snapshot inteiro e ciclos
+  idênticos. Com 31 pulsos, a rocha continua de pé. A travessia, Typhon's
+  Bane e o novo save seguem abertos.
+  [C250–C251](evidence/gow2-typhon-platform-bridge.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
