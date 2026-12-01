@@ -457,6 +457,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   retomadas, o Reloaded mantém as dez capturas em comum, o estado inteiro
   e os ciclos. No PCSX2, os ciclos coincidem e divergem 10/10 capturas em
   comum e 133.892 bytes de RAM do EE. [C270–C275](evidence/gow2-typhon-slot8-return-chain.json).
+  No PCSX2, duas repetições em cada modo usam controle neutro após o
+  quadro 3.400. Os pixels do boot contínuo e da retomada já divergem na
+  primeira amostra, no quadro 3.420. Ao final de 120 quadros, diferem
+  29.950 bytes de RAM do EE e os ciclos coincidem. Dentro de cada modo,
+  as capturas e a RAM do EE se repetem, com variação de bytes no SPU2.
+  [C278](evidence/gow2-slot8-reference-neutral-restore.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

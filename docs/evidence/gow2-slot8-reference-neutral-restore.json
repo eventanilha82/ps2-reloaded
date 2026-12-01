@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "id": "C278-M5",
+  "date": "2026-12-01",
+  "serial": "SCUS_974.81",
+  "scope": "GoW II slot 8 in the pinned PCSX2 reference, using its own checkpoint.",
+  "prior_chain_comparison": {
+    "file": "docs/evidence/gow2-typhon-slot8-return-chain.json",
+    "sha256": "7a19926edafb5dffeb86c320889e3b1e4c982d650745fa9aa6b4f3d22002c6ed"
+  },
+  "original_cold_anchor": {
+    "file": ".work/m5-campaign/2026-11-30/C194/r-c268-cold-load-slot8/result.json",
+    "sha256": "5abd6b9456187f68929ab44f6d92a72788e5f8373462b59ae04ffb07b11045ab"
+  },
+  "anchor_frame": 3400,
+  "neutral_frames": 120,
+  "verifier": {
+    "file": ".work/m5-campaign/2026-11-30/C243-cavern-path/c278-neutral-proof.py",
+    "sha256": "bf5e0dd9d860f85897e2207daa6bf997cb50431ef6596534e242b3712e122fa9"
+  },
+  "runs": {
+    "cold_a": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-a/result.json",
+        "sha256": "a4c9ea5ba44f6db1a3317b7df06fbac997389c54d089d050f24b694f80545ba2"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-a/command.json",
+        "sha256": "44a3f0bff8ce4c3d6b1864ff8101c784a603cd640cc0f88bf5e2504d96db58ae"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-a/profile/reference-end.p2s",
+        "sha256": "99cdf918403ad5e8752447d8198f53fdf55b393e3641d01b1fd409002754cc2a"
+      },
+      "movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-a/Pad.p2m2",
+        "sha256": "ae7918624743acadd4a9079cbe13dd3a20a26d71ab2dae06af3306b0dba9ff39"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-a/run-process.json",
+        "sha256": "bc6bbbd151ef33c0ca56f216979c091db7536b724d2d566432b4ec2b267b4cc7"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-a/profile/PCSX2/memcards/private.ps2",
+        "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "start": 0,
+      "stop": [
+        3520,
+        17318473191,
+        "frame limit reached"
+      ]
+    },
+    "cold_b": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-b/result.json",
+        "sha256": "99499e2c86ce99c5650f29fbed3e727df76b4fd4115aaa614664207f5904b404"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-b/command.json",
+        "sha256": "f2e50a6475f9618410a65ba5d439b1c45aaa738b0d2f5d6502b1cd8d6d40feb7"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-b/profile/reference-end.p2s",
+        "sha256": "8ca58d2c25e006ddab5c80a6aa9c4b487280ce41674d56222867be624a5b336f"
+      },
+      "movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-b/Pad.p2m2",
+        "sha256": "ae7918624743acadd4a9079cbe13dd3a20a26d71ab2dae06af3306b0dba9ff39"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-b/run-process.json",
+        "sha256": "00250fbc197b886b0084e270672e7248054a712c4c4f65f91d833efe9a29762d"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-b/profile/PCSX2/memcards/private.ps2",
+        "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "start": 0,
+      "stop": [
+        3520,
+        17318473191,
+        "frame limit reached"
+      ]
+    },
+    "restore_a": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-a/result.json",
+        "sha256": "7a7739bac3e47bfe2e3c4988112113c58afb713dfa16d196301bbc7817563abd"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-a/command.json",
+        "sha256": "4d9d6363ad4a668cc4c2ca6adf297c16a63a754776a83a30f49801eed7911b58"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-a/profile/reference-end.p2s",
+        "sha256": "90b406991c874ddac0c1dd96b1fb73519e6b803a10f3d8f2a05148213bfa5b33"
+      },
+      "movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-a/Pad.p2m2",
+        "sha256": "7ade3282a02e63211b5b9fdc1269a0c41fabf3226d61daa605b7529ab0bef888"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-a/run-process.json",
+        "sha256": "f29d625b9fd83dc5684a6207435cda8dbb7043971e146491433892836b5a8a50"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-a/profile/PCSX2/memcards/private.ps2",
+        "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "start": 3400,
+      "stop": [
+        3520,
+        17318473191,
+        "frame limit reached"
+      ]
+    },
+    "restore_b": {
+      "result": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-b/result.json",
+        "sha256": "dc8067cd26e40411fd12d10ec29014a1551986c41a458144675e06886fbf61ba"
+      },
+      "command": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-b/command.json",
+        "sha256": "d5abdfd0006345f1563abdf4d1b743bb126de73467a2318e96af4e9bba1b8d7b"
+      },
+      "snapshot": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-b/profile/reference-end.p2s",
+        "sha256": "40c091ae01bd84814f9e9ce46a46fd051039dd5349ad9d0f8b6f808e72c57e9e"
+      },
+      "movie": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-b/Pad.p2m2",
+        "sha256": "7ade3282a02e63211b5b9fdc1269a0c41fabf3226d61daa605b7529ab0bef888"
+      },
+      "process": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-b/run-process.json",
+        "sha256": "668fd9e88e69559803cf2af0be81a24c3971b67eb88c34c9e7f37c916c57d4c9"
+      },
+      "card": {
+        "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-b/profile/PCSX2/memcards/private.ps2",
+        "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "start": 3400,
+      "stop": [
+        3520,
+        17318473191,
+        "frame limit reached"
+      ]
+    }
+  },
+  "comparisons": {
+    "cold_repeat": {
+      "shared_pngs": 55,
+      "identical_pngs": 55,
+      "snapshot_archive_equal": false,
+      "terminal_state_member_bytes_different": {
+        "eeMemory.bin": 0,
+        "iopMemory.bin": 0,
+        "vu1Memory.bin": 0,
+        "SPU2.bin": 41,
+        "GS.bin": 0
+      }
+    },
+    "restore_repeat": {
+      "shared_pngs": 2,
+      "identical_pngs": 2,
+      "snapshot_archive_equal": false,
+      "terminal_state_member_bytes_different": {
+        "eeMemory.bin": 0,
+        "iopMemory.bin": 0,
+        "vu1Memory.bin": 0,
+        "SPU2.bin": 51,
+        "GS.bin": 0
+      }
+    },
+    "cold_vs_restore_a": {
+      "shared_pngs": 2,
+      "identical_pngs": 0,
+      "snapshot_archive_equal": false,
+      "terminal_state_member_bytes_different": {
+        "eeMemory.bin": 29950,
+        "iopMemory.bin": 247,
+        "vu1Memory.bin": 397,
+        "SPU2.bin": 20447,
+        "GS.bin": 19290
+      },
+      "neutral_samples": [
+        {
+          "frame": 3420,
+          "dimensions": "597x448",
+          "files": [
+            {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-a/frames/God of War II_frame03420.png",
+              "sha256": "e8196d97e5f67daf317aa55538b6a3b1d45481b70f314406cefd8b534d864870"
+            },
+            {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-a/frames/God of War II_frame03420.png",
+              "sha256": "561299ecc8102fb71779c1fdc382d2e859a04fe4deb6cb72c590b0ca2b41177c"
+            }
+          ],
+          "decoded_RGBA_equal": false
+        },
+        {
+          "frame": 3480,
+          "dimensions": "597x448",
+          "files": [
+            {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-a/frames/God of War II_frame03480.png",
+              "sha256": "956ca121dbf6696b140e1d552fafe9da401f7af542da64cb48f97464685c1b5a"
+            },
+            {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-a/frames/God of War II_frame03480.png",
+              "sha256": "af589c64df52a117f2558276887fca52f73dd4c7cd31170eba92271dd32fc15d"
+            }
+          ],
+          "decoded_RGBA_equal": false
+        }
+      ]
+    },
+    "cold_vs_restore_b": {
+      "shared_pngs": 2,
+      "identical_pngs": 0,
+      "snapshot_archive_equal": false,
+      "terminal_state_member_bytes_different": {
+        "eeMemory.bin": 29950,
+        "iopMemory.bin": 247,
+        "vu1Memory.bin": 397,
+        "SPU2.bin": 20430,
+        "GS.bin": 19290
+      },
+      "neutral_samples": [
+        {
+          "frame": 3420,
+          "dimensions": "597x448",
+          "files": [
+            {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-b/frames/God of War II_frame03420.png",
+              "sha256": "e8196d97e5f67daf317aa55538b6a3b1d45481b70f314406cefd8b534d864870"
+            },
+            {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-b/frames/God of War II_frame03420.png",
+              "sha256": "561299ecc8102fb71779c1fdc382d2e859a04fe4deb6cb72c590b0ca2b41177c"
+            }
+          ],
+          "decoded_RGBA_equal": false
+        },
+        {
+          "frame": 3480,
+          "dimensions": "597x448",
+          "files": [
+            {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c278-cold-b/frames/God of War II_frame03480.png",
+              "sha256": "956ca121dbf6696b140e1d552fafe9da401f7af542da64cb48f97464685c1b5a"
+            },
+            {
+              "file": ".work/m5-campaign/2026-11-30/C194/r-c278-restore-b/frames/God of War II_frame03480.png",
+              "sha256": "af589c64df52a117f2558276887fca52f73dd4c7cd31170eba92271dd32fc15d"
+            }
+          ],
+          "decoded_RGBA_equal": false
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Post-cut input is neutral in both modes. Captures show a difference at the first sampled frame.",
+    "The experiment uses a single independent reference core and does not isolate the reset or restore implementation responsible.",
+    "No offsets or bytes were normalized in the state comparisons."
+  ]
+}

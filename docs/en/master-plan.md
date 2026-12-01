@@ -458,6 +458,11 @@ open while independent work may continue.
   runs, Reloaded matches all 10 shared captures, the whole snapshot, and
   the cycle count. PCSX2 matches cycles and differs in 10/10 shared
   captures and 133,892 bytes of EE RAM. [C270–C275](../evidence/gow2-typhon-slot8-return-chain.json).
+  In PCSX2, two repetitions in each mode use neutral controls after frame
+  3,400. The pixels from the continuous boot and the restored run differ
+  at the first sample, frame 3,420. After 120 frames, 29,950 bytes of EE RAM
+  differ, with identical cycle counts. Within each mode, captures and EE
+  RAM repeat, with some SPU2 bytes varying. [C278](../evidence/gow2-slot8-reference-neutral-restore.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
