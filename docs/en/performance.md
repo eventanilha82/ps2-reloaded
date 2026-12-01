@@ -85,7 +85,7 @@ primitives. The measurement covers a finite route with dummy audio.
 Presented FPS and physical audio retain separate acceptance.
 [Measurements and equivalence check](../evidence/gow1-vu-poseidon.json).
 
-### VU1 from Fire of Olympus to the Gorgon
+### VU1 at Typhon's entrance and altar
 
 The packaged CLI's `compile-vu` uses 293 recordings from the route in
 isolated state. In headless Metal 2×, interpreted VU1 calls fall from
@@ -93,6 +93,11 @@ isolated state. In headless Metal 2×, interpreted VU1 calls fall from
 state, EE cycles, 48 kHz stereo PCM, the card, and 89 captures. This test
 counts interpreter calls. Sustained FPS and audio output require separate
 sessions. [C210](../evidence/gow2-typhon-vu-aot.json).
+
+The same AOT set loads slot 7 at Typhon's Cavernous Prison. Over 2,700
+headless Metal 2× frames, 1,608,578 interpreted calls fall to zero. Whole
+state, PCM, EE cycles, the card, and all 36 captures match.
+[C217](../evidence/gow2-typhon-slot7-vu-aot.json).
 
 ## GPU raster
 

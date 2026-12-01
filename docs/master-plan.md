@@ -471,6 +471,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   o estado inteiro, PCM, ciclos, cartão e 89 capturas. [C210](evidence/gow2-typhon-vu-aot.json).
 - [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
+  O runner do C210 também carrega o slot 7 em Metal 2× sem janela. Na mesma
+  sequência de 2.700 quadros, as chamadas interpretadas passam de 1.608.578
+  a zero e as saídas coincidem. [C217](evidence/gow2-typhon-slot7-vu-aot.json).
   A ponte de Eastern Ramparts acrescenta um programa pelo compilador
   existente: 628 gravações/705 funções, preservando as 704 anteriores.
   Dois pares em 2× conservam estado/PCM/ciclos/imagem/card, com VU 59→0 no

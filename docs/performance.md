@@ -85,7 +85,7 @@ interpretadas chegaram a zero. As quatro execuções completaram os mesmos
 finito, com áudio dummy. FPS de apresentação e áudio real seguem com
 validação própria. [Medições e verificação de equivalência](evidence/gow1-vu-poseidon.json).
 
-### VU1 de Fire of Olympus até a Górgona
+### VU1 na entrada e no altar de Typhon
 
 O `compile-vu` da CLI empacotada usa 293 gravações do trecho num estado
 isolado. Em Metal 2× sem janela, as chamadas VU1 interpretadas passam de
@@ -93,6 +93,11 @@ isolado. Em Metal 2× sem janela, as chamadas VU1 interpretadas passam de
 inteiro, ciclos EE, PCM estéreo de 48 kHz, cartão e 89 capturas. A medição
 cobre chamadas ao interpretador. FPS sustentado e áudio de saída exigem
 sessões próprias. [C210](evidence/gow2-typhon-vu-aot.json).
+
+O mesmo conjunto AOT carrega o slot 7 de Typhon's Cavernous Prison. Nos
+2.700 quadros em Metal 2× sem janela, as 1.608.578 chamadas interpretadas
+chegam a zero. O estado inteiro, o PCM, os ciclos EE, o cartão e as 36
+capturas coincidem. [C217](evidence/gow2-typhon-slot7-vu-aot.json).
 
 ## Raster GPU
 

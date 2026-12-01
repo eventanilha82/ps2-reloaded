@@ -474,6 +474,9 @@ and full campaigns explicit.
   state, PCM, cycles, card, and 89 captures. [C210](../evidence/gow2-typhon-vu-aot.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
+  The C210 runner also loads slot 7 in headless Metal 2×. Over the same
+  2,700 frames, interpreted calls fall from 1,608,578 to zero and outputs
+  match. [C217](../evidence/gow2-typhon-slot7-vu-aot.json).
   The Eastern Ramparts bridge adds one program through the existing compiler:
   628 recordings/705 functions, preserving all previous 704. Two 2× pairs
   retain state/PCM/cycles/image/card, with VU 59→0 in the positive and a

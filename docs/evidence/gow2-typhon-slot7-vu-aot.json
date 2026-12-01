@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "id": "C217-M6",
+  "date": "2026-11-30",
+  "scope": "GoW II SCUS_974.81, PCSX2 slot-7 card, from the menu to Typhon's Cavernous Prison in a 2700-frame headless GS/Metal 2x run.",
+  "source_save": {
+    "file": "docs/evidence/gow2-typhon-slot7-reference-save.json",
+    "sha256": "7ff72e40567661961b5a41dd11b8899db0784a2fe67d1c70d50567ed84d40387"
+  },
+  "reused_AOT": {
+    "file": "docs/evidence/gow2-typhon-vu-aot.json",
+    "sha256": "652a4d9d9100e856e6a6792f71bad099677dfbccdf229892f75421bb0a44b4a1"
+  },
+  "reused_VU_recordings": 293,
+  "input_card": {
+    "file": ".work/m5-campaign/2026-11-30/C194/r-c212-typhon-slot7-write/profile/PCSX2/memcards/private.ps2",
+    "sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f"
+  },
+  "common_pad_input": [
+    "650:down:6",
+    "740:cross:6",
+    "1050:right:8",
+    "1200:cross:6"
+  ],
+  "stop": [
+    2700,
+    13284309242,
+    "frame limit reached"
+  ],
+  "baseline": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c217-slot7-baseline-pcm/result.json",
+      "sha256": "83a7aafb5e5e01fd922b451674ce399eb61e60f153d46f166d28888e1833fe0a"
+    },
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c217-slot7-baseline-pcm/command.json",
+      "sha256": "9f7a46cf9b2c7ca1231e5f5eb17979f4bb9c9566aa29235ad484983c545d8391"
+    },
+    "process": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c217-slot7-baseline-pcm/runner-process.json",
+      "sha256": "b1e58e4c7af0a2cabc5335026ced2ea4777f9b1ce45c18879bc8ca7496dbc73a"
+    },
+    "runner": {
+      "file": ".work/m5-campaign/2026-11-30/C208-package/state/native-gs/artifacts/a0b46e06bafb224a895032a364d7c7cf79fde8050d511ff14b2ade999f304f7c/ps2run",
+      "sha256": "2e9b31d86d9c6368db518a5ad3caa2ce12c485d507340964702407a245284932"
+    },
+    "interpreted_VU1": 1608578
+  },
+  "candidate": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c217-slot7-c210-record/result.json",
+      "sha256": "a80a939035b778cd7049392df16b6a4e2936cd15ca9fa29ff191972ea82f56a0"
+    },
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c217-slot7-c210-record/command.json",
+      "sha256": "66d88a51f8845033aa2a4bf7787cabc8c6ae35393e4853228ab36e197b0453a8"
+    },
+    "process": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c217-slot7-c210-record/runner-process.json",
+      "sha256": "b5da0a56b152b73455cd4ebcde10093b06c8ddb7d3b46c97c949d8235a04a1c9"
+    },
+    "runner": {
+      "file": ".work/m5-campaign/2026-11-30/C210-package-gow2-vu/state/native-gs/artifacts/25ed863ba27e84055e2ef9ada3406f87e3b31394951bf654670652f25d2eebf3/ps2run",
+      "sha256": "7ab9b32b1b109e858eed50698a2ae6c4c816cbbe5d8ce9501a172ce34f16461e"
+    },
+    "interpreted_VU1": 0
+  },
+  "equal": {
+    "whole_snapshot_sha256": "c51d1faccd9959349490c523886217e01d7e609259da27b0879e877f385f686d",
+    "PCM": {
+      "bytes": 8648636,
+      "sha256": "152ac9bd36f3fe5c5c64f0ec9af1305afdc377c0b7feaa68b7e93e7146757b20"
+    },
+    "captures_compared": 36,
+    "card_sha256": "47f8605456a05b11b3c8ba3bf50c74137288702af4dc304793e4db295c58aa6f",
+    "EE_cycles": 13284309242
+  },
+  "additional_recordings_emitted_by_candidate": 0,
+  "limits": [
+    "Reuses the earlier C210 runner and verifies this cold-load segment. No new AOT build was performed.",
+    "The comparison is between two Reloaded runners. Campaign progression, wall-clock FPS, physical audio and window transitions retain their own gates."
+  ]
+}
