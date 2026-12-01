@@ -1,0 +1,90 @@
+# Schedule EFU results and preserve pending P across native VU1 dispatch.
+# PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
+[[files]]
+path = "vurecomp.cpp"
+before_sha256 = "36da662d9bd830c520058471fc5e6fa38efbb3b0820f135d9c1381b44f267533"
+after_sha256 = "5ae173b6a66610526c70090bac2de3d74b473649b1ce7eef47e2ff0ac2481e74"
+
+[[files.edits]]
+before = '''    return local_vi(o);
+'''
+after = '''    // Commit locally allocated VI registers before changing the call spelling.
+    o = local_vi(std::move(o));
+    replace_all(o, "vu::interpret(1, ", "vu::interpret_with_p(fl.transfer_p(r), ");
+    replace_all(o, "r.tpc = ", "fl.flush_p(r); r.tpc = ");
+    return o;
+'''
+
+[[files.edits]]
+before = '''        // waits count toward the clip flags only
+        if (any_clip)
+            if (const std::uint32_t wait = ps2::vu::stall(p.code.data(), kMask, pc)) o += std::format("fl.stalls += {}u; ", wait);
+'''
+after = '''        if (const std::uint32_t wait = ps2::vu::stall(p.code.data(), kMask, pc)) {
+            if (!any_clip) o += "if (fl.p_pending) ";
+            o += std::format("fl.stalls += {}u; ", wait);
+        }
+        if (ps2::vuops::p_interlock(lo, hi)) o += "fl.wait_p(r); ";
+'''
+
+[[files.edits]]
+before = '''        else if (!l.supported) body += std::format("vu::interpret(1, {}u); return; ", pc);
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''    name = std::format("vu1_{:016X}", p.key);
+    std::string o = std::format("void {}(Vu0Regs &r, std::uint8_t *mem) {{\n    FlagPipe fl;\n    fl.start(r);\n    bool pend = false, pendj = false, ending = false;\n    std::uint32_t jpc = 0;\n    (void)pend;\n    (void)pendj;\n    (void)ending;\n    (void)jpc;\n",
+'''
+after = '''    std::string o = std::format("void {}(Vu0Regs &r, std::uint8_t *mem) {{\n    FlagPipe fl;\n    fl.start(r);\n    fl.start_p(vu::take_pending_p());\n    bool pend = false, pendj = false, ending = false;\n    std::uint32_t jpc = 0;\n    (void)pend;\n    (void)pendj;\n    (void)ending;\n    (void)jpc;\n",
+'''
+
+[[files.edits]]
+before = '''        if (ps2::vu::branch_in_delay_slot(p.code.data(), kMask, pc)) l.supported = false;
+'''
+after = '''        if (!l.supported || ps2::vu::branch_in_delay_slot(p.code.data(), kMask, pc)) {
+            // Do not split an entry where a pair may be a branch or E-bit
+            // delay slot. The interpreter owns the original entry and its timing.
+            return std::format("void {}(Vu0Regs &, std::uint8_t *) {{ vu::interpret_with_p(vu::take_pending_p(), {}u, true); }}\n\n",
+                               name, p.entry & kMask);
+        }
+'''
+
+[[files.edits]]
+before = '''std::string generate(const Program &p, std::string &name) {
+'''
+after = '''std::string generate(const Program &p, std::string &name) {
+    name = std::format("vu1_{:016X}", p.key);
+'''
+
+[[files.edits]]
+before = '''            c = std::format("efu(r, {}u, {}u, {}u); ", index, fs, fsf);
+'''
+after = '''            c = std::format("issue_efu(r, fl, {}u, {}u, {}u); ", index, fs, fsf);
+'''
+
+[[files.edits]]
+before = '''        case 0x64:
+'''
+after = '''        case 0x64:
+            c = "fl.sync_p(r); ";
+'''
+
+[[files.edits]]
+before = '''    bool supported = true;
+'''
+after = '''    bool supported = true, waits_p = false;
+'''
+
+[[files.edits]]
+before = '''        case 0x7B: break;'''
+after = '''        case 0x7B: l.waits_p = true; break;'''
+
+[[files.edits]]
+before = '''            c = std::format("issue_efu(r, fl, {}u, {}u, {}u); ", index, fs, fsf);'''
+after = '''            l.waits_p = true;
+            c = std::format("issue_efu(r, fl, {}u, {}u, {}u); ", index, fs, fsf);'''
+
+[[files.edits]]
+before = '''        if (ps2::vuops::p_interlock(lo, hi)) o += "fl.wait_p(r); ";'''
+after = '''        if (l.waits_p) o += "fl.wait_p(r); ";'''

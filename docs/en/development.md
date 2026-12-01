@@ -16,7 +16,7 @@ and [compatibility matrix](compatibility.md) before extending support claims.
 | `crates/runtime-bridge/` | Staging, audited patches, builds, supervised execution and integrity |
 | `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Offline staging of pinned PS2Float, scalar EE/ACC arithmetic and DIV/SQRT/RSQRT; reused original GPL mathematics |
 | `crates/runtime-bridge/src/native_inputs.rs` | Header inventory and successful-build AOT/runtime binding |
-| `crates/runtime-bridge/src/native_tools.rs` | Existing-recompiler cache, generator revision and EE regeneration |
+| `crates/runtime-bridge/src/native_tools.rs` | Recompiler cache and regeneration by EE/VU revision |
 | `crates/runtime-bridge/src/native_tools_status.rs` | Read-only inspection of the same caches; distinguishes bootstrap, absent tools, current receipt and older revision |
 | `crates/runtime-bridge/src/native_tools_windows.rs` | Native Windows build of the same EE/VU generators, owned cache and PE/SDK verification |
 | `crates/runtime-bridge/src/gs_windows.rs` | Installed toolchain profile, CMake/CRT options and original Windows GS dependencies |
@@ -244,6 +244,12 @@ missing or mismatched bindings before compilation. Older runners remain runnable
 use explicit `refresh-runtime` to update arithmetic or prepare AOT for GS import.
 Failures retain the previous runner and require a valid retry.
 [C45 gate](../evidence/fpu-rsqrt-runtime.json).
+
+EE and VU have individual cache revisions. After a VU generator update,
+`refresh-runtime` rebuilds the microprogram recordings and checks that
+the registry still contains every previous program. Build the CLI and run
+`scripts/ee_reference_smoke.py --suite vu-p-timing` to check AOT dispatch
+and P visibility in both interpreters. [C234 test](../evidence/vu-p-timing.json).
 
 ## CRT cadence
 

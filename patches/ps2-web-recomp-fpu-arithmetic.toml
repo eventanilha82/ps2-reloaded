@@ -188,7 +188,7 @@ after = '''enum Kind { X11, Wayland, Canvas, Metal, Win32 }'''
 [[files]]
 path = "vu_ops.hpp"
 before_sha256 = "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
-after_sha256 = "1beaab842c2e9bbf7647935edc2f0a9c5285394ca566be381de877d2f5857ed4"
+after_sha256 = "968e64c05b4eb81765147c8ddea9d030570c423b0d7f4c264eb9c3e0302bdc61"
 
 [[files.edits]]
 before = '''#include "cpu.hpp"'''
@@ -333,3 +333,109 @@ after = '''    case 0x74: case 0x75: case 0x7D: {
 before = '''    case 0x7D: r.p = f2u(std::atan(u2f(r.vf[fs].w[fsf]))); break;
 '''
 after = ''
+
+[[files.edits]]
+before = '''    }
+}
+
+}
+'''
+after = '''    }
+}
+
+}
+
+inline bool p_interlock(std::uint32_t lo, std::uint32_t hi) {
+    if ((hi & 0x80000000u) || (lo >> 25) != 0x40u || (lo & 0x3Cu) != 0x3Cu)
+        return false;
+    const unsigned index = ((lo >> 6) & 31u) * 4u + (lo & 3u);
+    return index == 0x7B || efu_latency(index) != 0;
+}
+
+inline void issue_efu(Vu0Regs &r, FlagPipe &pipe, unsigned index, unsigned fs, unsigned fsf) {
+    const auto previous = r.p;
+    efu(r, index, fs, fsf);
+    pipe.end_p(r, previous, efu_latency(index));
+}
+
+}
+'''
+
+[[files.edits]]
+before = '''    }
+}
+
+'''
+after = '''    }
+}
+
+inline unsigned efu_latency(unsigned index) {
+    switch (index) {
+    case 0x70: return 11;
+    case 0x71: case 0x72: case 0x79: return 18;
+    case 0x73: return 24;
+    case 0x74: case 0x75: case 0x7D: return 54;
+    case 0x76: case 0x78: case 0x7A: return 12;
+    case 0x7C: return 29;
+    case 0x7E: return 44;
+    default: return 0;
+    }
+'''
+
+[[files.edits]]
+before = '''    PS2_VU_INLINE std::uint32_t now() const { return t + stalls; }
+'''
+after = '''    PS2_VU_INLINE std::uint32_t now() const { return t + stalls; }
+    PS2_VU_INLINE void start_p(vu::PendingP pending) {
+        if (!pending.cycles) return;
+        p_value = pending.value;
+        p_ready = now() + pending.cycles;
+        p_pending = true;
+    }
+    PS2_VU_INLINE void flush_p(Vu0Regs &r) {
+        if (!p_pending) return;
+        r.p = p_value;
+        p_pending = false;
+    }
+    PS2_VU_INLINE void sync_p(Vu0Regs &r) {
+        if (p_pending && now() >= p_ready) flush_p(r);
+    }
+    PS2_VU_INLINE void wait_p(Vu0Regs &r) {
+        if (!p_pending) return;
+        // EFU resource is available on the last execution stage. A later
+        // MFP can read the old operation's result on the following pair.
+        if (now() + 1u < p_ready) stalls += p_ready - 1u - now();
+        flush_p(r);
+    }
+    PS2_VU_INLINE void end_p(Vu0Regs &r, std::uint32_t previous, unsigned latency) {
+        p_value = r.p;
+        r.p = previous;
+        p_ready = now() + latency;
+        p_pending = true;
+    }
+    PS2_VU_INLINE vu::PendingP transfer_p(Vu0Regs &r) {
+        sync_p(r);
+        return p_pending ? vu::PendingP{p_value, p_ready - now()} : vu::PendingP{};
+    }
+'''
+
+[[files.edits]]
+before = '''    bool q_pending = false;
+'''
+after = '''    bool q_pending = false;
+    std::uint32_t p_value = 0, p_ready = 0;
+    bool p_pending = false;
+'''
+
+[[files.edits]]
+before = '''void interpret(int unit, std::uint32_t pc);
+'''
+after = '''void interpret(int unit, std::uint32_t pc);
+
+struct PendingP {
+    std::uint32_t value = 0;
+    std::uint32_t cycles = 0;
+};
+PendingP take_pending_p();
+void interpret_with_p(PendingP pending, std::uint32_t pc, bool fallback = false);
+'''

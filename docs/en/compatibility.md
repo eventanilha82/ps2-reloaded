@@ -447,8 +447,13 @@ Exception flags, complete state, and game timing remain open.
 
 Twelve VU1 EFU instructions pass 192 published reads, including all 48
 reads for the three arctangents. Ten `EEXP` differences remain in the
-208-result matrix. P latency and game progression have their own criteria.
+208-result matrix.
 [C213](../evidence/vu-efu-scalar-atan.json).
+
+Seven original sequences check P visibility across `WAITP`, the
+`ESQRT` boundary, a dynamic jump, and `MSCNT`. The timing reference is
+PCSX2 with microVU1. Physical-console latency and game progression
+retain separate criteria. [C234](../evidence/vu-p-timing.json).
 
 Both Metal 2× slot-4 replays retain cycles, PCM and memory cards in this
 revision. The isolated ERLENG control reproduces the C191 snapshots and

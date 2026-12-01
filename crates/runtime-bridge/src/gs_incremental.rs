@@ -124,7 +124,7 @@ fn discovery_member(name: &str) -> bool {
                 .iter()
                 .any(|prefix| name.starts_with(prefix)))
 }
-fn recording_name(name: &str) -> bool {
+pub(crate) fn recording_name(name: &str) -> bool {
     let Some(stem) = name.strip_suffix(".bin") else {
         return false;
     };

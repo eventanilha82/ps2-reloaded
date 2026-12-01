@@ -1,0 +1,50 @@
+{
+  "elf_sha256": "913b74c3483c0d66cde5da920ea7d0de18b4da2081a8592c50b7295bffdb9af1",
+  "layout_canonical_sha256": "ca5086f46a5c70c19d18494f1f950e7a6ac0cb774edbb4ce1c9ee97b5dcc9610",
+  "mailbox_sha256": "4075f5bd55998e2adee9e1a235a172157694b6983ff467e8f4f3e399a657c234",
+  "reference": "PCSX2 2.8.2, EE interpreter/recompiler, microVU1, MTVU off",
+  "observations": {
+    "waitp": [
+      "40000000",
+      "40400000",
+      "40400000",
+      "40400000"
+    ],
+    "early-read": [
+      "40000000",
+      "40000000",
+      "40400000",
+      "40400000"
+    ],
+    "successive-producers": [
+      "40000000",
+      "40400000",
+      "40800000",
+      "40800000"
+    ],
+    "natural-completion": [
+      "40000000",
+      "40000000",
+      "40400000",
+      "40400000"
+    ],
+    "latency-boundary": [
+      "40000000",
+      "40000000",
+      "40400000",
+      "40400000"
+    ],
+    "dynamic-handoff": [
+      "40000000",
+      "40000000",
+      "40400000",
+      "00000010"
+    ],
+    "end-and-mscnt": [
+      "40000000",
+      "40400000",
+      "40400000",
+      "40400000"
+    ]
+  }
+}

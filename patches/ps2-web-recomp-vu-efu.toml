@@ -4,7 +4,7 @@
 [[files]]
 path = "vu_micro.cpp"
 before_sha256 = "ea8ccd483c0d646126387a4e499c3afbb1e4e2d5c11d05204dd35e51df673f06"
-after_sha256 = "82854f80a1d21f9a8353b166fe5803f19273b51fec40bc1923f31d48a787f394"
+after_sha256 = "78fc54873e59f7badd5b81dff7cdbe4289b21444f534531d654d6d2340890026"
 
 [[files.edits]]
 before = '''        case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf])))); break;
@@ -52,4 +52,242 @@ after = '''        case 0x74: case 0x75: vuops::efu(r, index, fs, fsf); break;
 before = '''        case 0x7D: r.p = f2u(std::atan(u2f(r.vf[fs].w[fsf]))); break;
 '''
 after = '''        case 0x7D: vuops::efu(r, index, fs, fsf); break;
+'''
+
+[[files.edits]]
+before = '''            r.tpc = pc;
+            return;
+        }
+        if (hi & 0x40000000u) ending = true;
+    }
+    std::fprintf(stderr, "[vu%d] program at 0x%04X did not end\n", n, address);
+}
+
+}
+'''
+after = '''            pipe.flush_p(r);
+            r.tpc = pc;
+            return;
+        }
+        if (hi & 0x40000000u) ending = true;
+    }
+    std::fprintf(stderr, "[vu%d] program at 0x%04X did not end\n", n, address);
+}
+
+}
+'''
+
+[[files.edits]]
+before = '''        read_q(u, pipe, r, current, hi);
+        UpperOut out = upper(r, hi);
+'''
+after = '''        if (n == 1 && pipe.p_pending && vuops::p_interlock(lo, hi)) pipe.wait_p(r);
+        read_q(u, pipe, r, current, hi);
+        UpperOut out = upper(r, hi);
+'''
+
+[[files.edits]]
+before = '''    Vu0Regs &r = *u.regs;
+    vuops::FlagPipe pipe;
+    pipe.start(r);
+'''
+after = '''    Vu0Regs &r = *u.regs;
+    vuops::FlagPipe pipe;
+    pipe.start(r);
+    if (n == 1) pipe.start_p(take_pending_p());
+'''
+
+[[files.edits]]
+before = '''            pipe.flush_q(r);
+            r.tpc = pc;
+'''
+after = '''            pipe.flush_q(r);
+            pipe.flush_p(r);
+            r.tpc = pc;
+'''
+
+[[files.edits]]
+before = '''        read_q(u, pipe, r, current, hi);
+        fast_upper(r, d, out);
+'''
+after = '''        if (n == 1 && pipe.p_pending && vuops::p_interlock(lo, hi)) pipe.wait_p(r);
+        read_q(u, pipe, r, current, hi);
+        fast_upper(r, d, out);
+'''
+
+[[files.edits]]
+before = '''    pipe.start(r);
+    u.pipe = &pipe;
+'''
+after = '''    pipe.start(r);
+    if (n == 1) pipe.start_p(take_pending_p());
+    u.pipe = &pipe;
+'''
+
+[[files.edits]]
+before = '''                if (escape >= 0) interpret(1, static_cast<std::uint32_t>(escape));
+'''
+after = '''                if (escape.pc >= 0) interpret_with_p(escape.pending_p, static_cast<std::uint32_t>(escape.pc), escape.fallback);
+'''
+
+[[files.edits]]
+before = '''                if (escape < 0 && (std::memcmp(&after, &g_vu1, sizeof after) != 0 || std::memcmp(run_mem, g_vu1_mem, sizeof run_mem) != 0)) {
+'''
+after = '''                if (escape.pc < 0 && (std::memcmp(&after, &g_vu1, sizeof after) != 0 || std::memcmp(run_mem, g_vu1_mem, sizeof run_mem) != 0)) {
+'''
+
+[[files.edits]]
+before = '''                std::memcpy(g_vu1_mem, before_mem, sizeof g_vu1_mem);
+'''
+after = '''                std::memcpy(g_vu1_mem, before_mem, sizeof g_vu1_mem);
+                g_pending_p = pending_at_entry;
+'''
+
+[[files.edits]]
+before = '''                std::int64_t escape = -1;
+'''
+after = '''                Continuation escape;
+                const auto pending_at_entry = g_pending_p;
+'''
+
+[[files.edits]]
+before = '''    g_chaining = false;
+'''
+after = '''    g_chaining = false;
+}
+
+void interpret(int unit, std::uint32_t pc) {
+    if (unit == 1) interpret_with_p({}, pc);
+    else run_entry(unit, pc);
+'''
+
+[[files.edits]]
+before = '''    g_chaining = false;
+'''
+after = '''    g_pending_p = {};
+    g_chaining = false;
+'''
+
+[[files.edits]]
+before = '''        run_entry(1, pc);
+        if (g_chained < 0) break;
+        pc = static_cast<std::uint32_t>(g_chained);
+        g_chained = -1;
+'''
+after = '''        if (fallback) {
+            g_interpreted_calls.fetch_add(1, std::memory_order_relaxed);
+            run_fast(1, pc);
+        } else {
+            run_entry(1, pc);
+        }
+        if (g_chained.pc < 0) break;
+        pc = static_cast<std::uint32_t>(g_chained.pc);
+        g_pending_p = g_chained.pending_p;
+        fallback = g_chained.fallback;
+        g_chained = {};
+'''
+
+[[files.edits]]
+before = '''    g_chaining = true;
+'''
+after = '''    g_pending_p = pending_p;
+    g_chaining = true;
+'''
+
+[[files.edits]]
+before = '''        g_chained = pc;
+'''
+after = '''        g_chained = {pc, pending_p, fallback};
+'''
+
+[[files.edits]]
+before = '''void interpret(int unit, std::uint32_t pc) {
+    if (unit == 1 && g_capture) {
+        *g_capture = pc;
+        return;
+    }
+    if (unit != 1) {
+        run_entry(unit, pc);
+'''
+after = '''void interpret_with_p(PendingP pending_p, std::uint32_t pc, bool fallback) {
+    if (g_capture) {
+        *g_capture = {pc, pending_p, fallback};
+'''
+
+[[files.edits]]
+before = '''std::int64_t g_chained = -1;
+'''
+after = '''Continuation g_chained;
+'''
+
+[[files.edits]]
+before = '''    if (escape >= 0) interpret(1, static_cast<std::uint32_t>(escape));
+'''
+after = '''    if (escape.pc >= 0) interpret_with_p(escape.pending_p, static_cast<std::uint32_t>(escape.pc), escape.fallback);
+'''
+
+[[files.edits]]
+before = '''            std::fprintf(stderr, "[jit] mismatch at tpc 0x%X escape %lld/%lld: vf%d acc %d vi %d q/p/i/r %d flags %d mem %d kicks %zu/%zu\n", before.tpc, static_cast<long long>(jit_escape), static_cast<long long>(escape), vf,
+'''
+after = '''            std::fprintf(stderr, "[jit] mismatch at tpc 0x%X escape %lld/%lld: vf%d acc %d vi %d q/p/i/r %d flags %d mem %d kicks %zu/%zu\n", before.tpc, static_cast<long long>(jit_escape), static_cast<long long>(escape.pc), vf,
+'''
+
+[[files.edits]]
+before = '''    if (escape >= 0) ++escapes;
+    if (escape != jit_escape || std::memcmp(&after, &g_vu1, sizeof after) != 0 || std::memcmp(jit_mem, g_vu1_mem, sizeof jit_mem) != 0 || kicks != jit_kicks) {
+'''
+after = '''    if (escape.pc >= 0) ++escapes;
+    if (escape.pc != jit_escape || std::memcmp(&after, &g_vu1, sizeof after) != 0 || std::memcmp(jit_mem, g_vu1_mem, sizeof jit_mem) != 0 || kicks != jit_kicks) {
+'''
+
+[[files.edits]]
+before = '''    std::int64_t escape = -1;
+'''
+after = '''    Continuation escape;
+'''
+
+[[files.edits]]
+before = '''std::int64_t *g_capture = nullptr;
+'''
+after = '''struct Continuation {
+    std::int64_t pc = -1;
+    PendingP pending_p;
+    bool fallback = false;
+};
+Continuation *g_capture = nullptr;
+// VU1 runs the entire chain on its current owner before publishing state.
+PendingP g_pending_p;
+
+PendingP take_pending_p() {
+    const auto pending = g_pending_p;
+    g_pending_p = {};
+    return pending;
+}
+'''
+
+[[files.edits]]
+before = '''        case 0x70: case 0x71: case 0x72: case 0x73: vuops::efu(r, index, fs, fsf); break;
+        case 0x74: case 0x75: vuops::efu(r, index, fs, fsf); break;
+        case 0x76: vuops::efu(r, index, fs, fsf); break;
+        case 0x78: case 0x79: case 0x7A: vuops::efu(r, index, fs, fsf); break;
+        case 0x7B: break;
+        case 0x7C: vuops::efu(r, index, fs, fsf); break;
+        case 0x7D: vuops::efu(r, index, fs, fsf); break;
+        case 0x7E: r.p = f2u(std::exp(-u2f(r.vf[fs].w[fsf]))); break;
+'''
+after = '''        case 0x70: case 0x71: case 0x72: case 0x73: case 0x74: case 0x75: case 0x76:
+        case 0x78: case 0x79: case 0x7A: case 0x7C: case 0x7D: case 0x7E:
+            if (u.n == 1 && u.pipe) vuops::issue_efu(r, *u.pipe, index, fs, fsf);
+            else vuops::efu(r, index, fs, fsf);
+            break;
+        case 0x7B: break; // WAITP was handled before the pair issued.
+'''
+
+[[files.edits]]
+before = '''        case 0x64: if (ft) for (int i = 0; i < 4; ++i) if (dest & (8u >> i)) r.vf[ft].w[i] = r.p; break;
+'''
+after = '''        case 0x64:
+            if (u.n == 1 && u.pipe) u.pipe->sync_p(r);
+            if (ft) for (int i = 0; i < 4; ++i) if (dest & (8u >> i)) r.vf[ft].w[i] = r.p;
+            break;
 '''

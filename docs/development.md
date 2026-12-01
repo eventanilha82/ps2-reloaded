@@ -17,7 +17,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/runtime-bridge/` | Staging, patches auditados, build, execução supervisionada e integridade |
 | `crates/runtime-bridge/src/ee_fpu.rs`, `native/ee_fpu/` | Preparo offline do PS2Float fixado, aritmética escalar EE/ACC e DIV/SQRT/RSQRT; matemática original GPL reutilizada |
 | `crates/runtime-bridge/src/native_inputs.rs` | Inventário de headers e vínculo entre AOT e runtime após build bem-sucedido |
-| `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores existentes, revisão do gerador e regeneração EE |
+| `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores e regeneração por revisão EE/VU |
 | `crates/runtime-bridge/src/native_tools_status.rs` | Inspeção sem preparo dos mesmos caches; distingue bootstrap, ausência, recibo atual e revisão anterior |
 | `crates/runtime-bridge/src/native_tools_windows.rs` | Build nativo dos mesmos geradores EE/VU no Windows, cache próprio e verificação PE/SDK |
 | `crates/runtime-bridge/src/gs_windows.rs` | Perfil das ferramentas instaladas, opções CMake/CRT e dependências originais do GS no Windows |
@@ -244,6 +244,13 @@ A importação GS recusa vínculo ausente ou divergente antes de compilar.
 Um runner antigo continua executável; use `refresh-runtime` explícito para
 atualizar a aritmética ou preparar seu AOT para importação GS. Falhas mantêm
 o runner anterior e exigem retry íntegro. [Gate C45](evidence/fpu-rsqrt-runtime.json).
+
+EE e VU têm revisões próprias no cache. Ao atualizar o gerador VU,
+`refresh-runtime` recompila as gravações de microprogramas e verifica
+se o registro ainda contém todos os programas anteriores. Use
+`scripts/ee_reference_smoke.py --suite vu-p-timing` após compilar a CLI
+para conferir o despacho AOT e a visibilidade de P nos intérpretes.
+[Teste C234](evidence/vu-p-timing.json).
 
 ## Cadência CRT
 

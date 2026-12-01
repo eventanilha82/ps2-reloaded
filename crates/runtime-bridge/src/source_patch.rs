@@ -27,6 +27,10 @@ struct Edit {
 
 pub(crate) const VU_EFU_RUNTIME_PATCH: &str =
     include_str!("../../../patches/ps2-web-recomp-vu-efu.toml");
+pub(crate) const EE_CODEGEN_PATCH: &str =
+    include_str!("../../../patches/ps2-web-recomp-fpu-codegen.toml");
+pub(crate) const VU_CODEGEN_PATCH: &str =
+    include_str!("../../../patches/ps2-web-recomp-vu-codegen.toml");
 
 pub(crate) const GS_FRONTEND_PATCH: &str = include_str!("../../../patches/pcsx2-gs-rta-clear.toml");
 pub(crate) const GS_FRONTEND_PATH: &str = "pcsx2/GS/Renderers/HW/GSRendererHW.cpp";
@@ -555,6 +559,13 @@ pub(crate) fn stage_headers(upstream: &Path, destination: &Path) -> Result<()> {
     )
 }
 
+#[cfg(any(unix, windows))]
+fn tool_patches() -> Result<Vec<SourcePatch>> {
+    let mut files = toml::from_str::<Patches>(EE_CODEGEN_PATCH)?.files;
+    files.extend(toml::from_str::<Patches>(VU_CODEGEN_PATCH)?.files);
+    Ok(files)
+}
+
 #[cfg(unix)]
 pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
     if let Ok(meta) = fs::symlink_metadata(destination) {
@@ -565,10 +576,8 @@ pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
     }
     let source_root = upstream.canonicalize()?;
     let upstream = source_root.as_path();
-    let patches: Patches = toml::from_str(include_str!(
-        "../../../patches/ps2-web-recomp-fpu-codegen.toml"
-    ))?;
-    for patch in &patches.files {
+    let patches = tool_patches()?;
+    for patch in &patches {
         apply(
             &fs::read_to_string(upstream.join("recomp").join(&patch.path))?,
             patch,
@@ -594,7 +603,7 @@ pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
     stage_files(
         &upstream.join("recomp"),
         &destination.join("recomp"),
-        &patches.files,
+        &patches,
         false,
         None,
     )
@@ -616,10 +625,7 @@ pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
             files.insert(format!("{part}/{name}"), fs::read(root.join(name))?);
         }
     }
-    let patches: Patches = toml::from_str(include_str!(
-        "../../../patches/ps2-web-recomp-fpu-codegen.toml"
-    ))?;
-    for patch in &patches.files {
+    for patch in &tool_patches()? {
         ensure!(
             patch.output.is_none(),
             "Unexpected generator adaptation output"
@@ -741,10 +747,8 @@ mod tests {
                 "../include/ps2",
                 include_str!("../../../patches/ps2-web-recomp-fpu-arithmetic.toml"),
             ),
-            (
-                "../../recomp",
-                include_str!("../../../patches/ps2-web-recomp-fpu-codegen.toml"),
-            ),
+            ("../../recomp", EE_CODEGEN_PATCH),
+            ("../../recomp", VU_CODEGEN_PATCH),
         ] {
             sources.push((directory, toml::from_str::<Patches>(spec).unwrap().files));
         }
@@ -788,7 +792,11 @@ mod tests {
         for part in ["runtime", "cmake", "recomp"] {
             fs::create_dir_all(source.join(part)).unwrap();
         }
-        for file in ["CMakeLists.txt", "recomp/codegen.cpp"] {
+        for file in [
+            "CMakeLists.txt",
+            "recomp/codegen.cpp",
+            "recomp/vurecomp.cpp",
+        ] {
             fs::copy(
                 root.join("third_party/ps2-web-recomp").join(file),
                 source.join(file),
@@ -840,7 +848,11 @@ mod tests {
         for part in ["runtime", "cmake", "recomp"] {
             fs::create_dir_all(source.join(part)).unwrap();
         }
-        for file in ["CMakeLists.txt", "recomp/codegen.cpp"] {
+        for file in [
+            "CMakeLists.txt",
+            "recomp/codegen.cpp",
+            "recomp/vurecomp.cpp",
+        ] {
             fs::copy(
                 root.join("third_party/ps2-web-recomp").join(file),
                 source.join(file),

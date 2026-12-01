@@ -210,15 +210,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   C191 a C213 validam 192 leituras de doze operações da EFU em VU1.
   Na matriz de 208 resultados, as arctangentes vetoriais reduziram as
   divergências de 56 para 25. A forma escalar reduz de 25 para 10.
-  `EEXP`, latência de P, flags de exceção e timing geral seguem abertos.
+  `EEXP`, flags de exceção e timing geral seguem abertos.
   [Q da VU](evidence/vu-fdiv-delay.json) · [EFU escalar](evidence/vu-efu-scalar.json) ·
   [EFU vetorial](evidence/vu-efu-vector.json) · [ESIN](evidence/vu-efu-sine.json) ·
   [Arctangente vetorial](evidence/vu-efu-vector-atan.json) ·
   [Arctangente escalar](evidence/vu-efu-scalar-atan.json).
-  C227 reproduz a leitura antecipada de P e valida uma candidata privada
-  em quatro casos de despacho único e um salto AOT. Relincar com VU
-  antigo reproduz a falha. Regeneração em cache, MSCNT e regressões dos
-  jogos mantêm aceite próprio. [C227](evidence/vu-efu-p-visibility.json).
+  C234 integra a visibilidade de P na VU1 em AOT e nos intérpretes.
+  Sete sequências conferem latência de `ESQRT`, `WAITP`, salto dinâmico
+  e `MSCNT` com PCSX2. O cache recompila VU pela própria revisão do
+  gerador. A confirmação em console físico da latência e o timing
+  global do jogo continuam abertos. [C234](evidence/vu-p-timing.json).
 - [x] Interrupções VIF/MARK: seis observações de console, oito palavras
   divergentes corrigidas e 360 controles de estado/papéis ASan/UBSan.
   FIFO, chain e timing continuam abertos. [C59](evidence/vif-interrupts.json).

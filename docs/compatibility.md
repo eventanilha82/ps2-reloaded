@@ -446,8 +446,13 @@ continuam abertos. [C190](evidence/vu-fdiv-delay.json).
 
 Doze operações EFU da VU1 passam 192 leituras publicadas, incluindo as
 48 leituras das três arctangentes. Na matriz de 208 resultados, restam
-dez diferenças em `EEXP`. A latência de P e a progressão dos jogos têm
-critérios próprios. [C213](evidence/vu-efu-scalar-atan.json).
+dez diferenças em `EEXP`. [C213](evidence/vu-efu-scalar-atan.json).
+
+Sete sequências próprias verificam a visibilidade de P diante de
+`WAITP`, do limite de `ESQRT`, de um salto e de `MSCNT`.
+A referência de timing é PCSX2 com microVU1. A latência em console
+físico e a progressão dos jogos têm critérios próprios.
+[C234](evidence/vu-p-timing.json).
 
 Os dois replays Metal 2× do slot 4 preservam ciclos, PCM e cartões nessa
 revisão. O controle isolado de ERLENG reproduz os snapshots e as capturas

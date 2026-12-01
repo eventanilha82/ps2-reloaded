@@ -876,8 +876,9 @@ fn relink_native(
     receipt: &Receipt,
     work: &Path,
     log: &Path,
+    compile_vu: bool,
     cancel: &AtomicBool,
-) -> Result<(String, AotBinding)> {
+) -> Result<Receipt> {
     let native = receipt
         .runner
         .parent()
@@ -890,10 +891,10 @@ fn relink_native(
         stage.starts_with(ctx.state.join("builds")),
         "Build is outside the private staging directory"
     );
+    let receipt_path = ctx.receipt_path(&receipt.game_id)?;
+    native_tools::refresh_vu(ctx, stage, &receipt.game_id, log, compile_vu, cancel)?;
     let backup = work.join("ps2run.previous");
-    if !backup.exists() {
-        fs::copy(&receipt.runner, &backup)?;
-    }
+    fs::copy(&receipt.runner, &backup)?;
     let mut command = Command::new("cmake");
     ee_fpu::stage(ctx, &stage.join("runtime"))?;
     source_patch::stage_headers(
@@ -916,6 +917,10 @@ fn relink_native(
         true,
     )?;
     native_tools::refresh_ee(ctx, stage, &receipt.game_id, &receipt.elf, log, cancel)?;
+    let generated_units = fs::read_dir(stage.join("generated").join(&receipt.game_id))?
+        .filter_map(Result::ok)
+        .filter(|entry| entry.path().extension().is_some_and(|ext| ext == "cpp"))
+        .count();
     fsx::write_atomic(
         &stage.join("CMakeLists.txt"),
         portable_cmake(&fs::read_to_string(ctx.upstream().join("CMakeLists.txt"))?)?,
@@ -926,7 +931,7 @@ fn relink_native(
         .args(["--target", "ps2run", "--parallel", "4"])
         .env("PATH", tool_path(ctx)?)
         .env("CMAKE_PREFIX_PATH", ctx.project.join(".tools/native"));
-    let result = (|| -> Result<(String, AotBinding)> {
+    let result = (|| -> Result<Receipt> {
         // A rollback can restore an old binary with a fresh timestamp. Force
         // the link output while retaining all reusable compilation objects.
         // The verified backup above restores this owned output on failure.
@@ -955,11 +960,18 @@ fn relink_native(
             native_arch(&receipt.runner)? == receipt.host_arch,
             "Updated runner has the wrong architecture"
         );
+        let mut updated = receipt.clone();
+        updated.executable_sha256 = sha256(&receipt.runner)?;
+        updated.aot_binding = Some(AotBinding::capture(
+            &native.join("libps2game.a"),
+            &stage.join("runtime/include"),
+        )?);
+        updated.generated_units = generated_units;
+        updated.scale_report_version = 1;
+        updated.build_log = log.to_owned();
         native_tools::mark_generated(stage, &receipt.game_id)?;
-        Ok((
-            sha256(&receipt.runner)?,
-            AotBinding::capture(&native.join("libps2game.a"), &stage.join("runtime/include"))?,
-        ))
+        fsx::write_atomic(&receipt_path, serde_json::to_vec_pretty(&updated)?)?;
+        Ok(updated)
     })();
     match result {
         Ok(updated) => Ok(updated),
@@ -973,10 +985,10 @@ fn relink_native(
     }
 }
 
-/// Refresh the runtime, regenerating EE only when its generator revision changed.
+/// Refresh the runtime, regenerating EE and VU for their own generator revisions.
 pub fn refresh_runtime(ctx: &ContextPaths, id: &str, cancel: &AtomicBool) -> Result<Receipt> {
     let _guard = ctx.lock(id)?;
-    let mut receipt = ctx.read_receipt(id)?;
+    let receipt = ctx.read_receipt(id)?;
     verify(&receipt)?;
     check_runtime_revision(ctx)?;
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
@@ -988,16 +1000,10 @@ pub fn refresh_runtime(ctx: &ContextPaths, id: &str, cancel: &AtomicBool) -> Res
     let log = work.join("refresh.log");
     prepare_build_tools(ctx, &log, cancel)?;
     eprintln!(
-        "Refreshing native runtime for {id}; checking the EE generator revision. Log: {}",
+        "Refreshing native runtime for {id}; checking the EE and VU generator revisions. Log: {}",
         log.display()
     );
-    let (executable, binding) = relink_native(ctx, &receipt, &work, &log, cancel)?;
-    receipt.executable_sha256 = executable;
-    receipt.aot_binding = Some(binding);
-    receipt.scale_report_version = 1;
-    receipt.build_log = log;
-    fsx::write_atomic(&ctx.receipt_path(id)?, serde_json::to_vec_pretty(&receipt)?)?;
-    Ok(receipt)
+    relink_native(ctx, &receipt, &work, &log, false, cancel)
 }
 
 pub fn compile_vu(
@@ -1007,7 +1013,7 @@ pub fn compile_vu(
     cancel: &AtomicBool,
 ) -> Result<Receipt> {
     let _guard = ctx.lock(id)?;
-    let mut receipt = ctx.read_receipt(id)?;
+    let receipt = ctx.read_receipt(id)?;
     verify(&receipt)?;
     check_runtime_revision(ctx)?;
     let native = receipt
@@ -1035,19 +1041,8 @@ pub fn compile_vu(
             .file_name()
             .into_string()
             .map_err(|_| anyhow::anyhow!("Invalid VU filename"))?;
-        let stem = name.strip_suffix(".bin").context("Invalid VU extension")?;
-        let (key, pc) = stem
-            .split_once('_')
-            .context("Expected HASH_PC.bin VU recording")?;
         ensure!(
-            key.len() == 16
-                && pc.len() == 4
-                && key.bytes().chain(pc.bytes()).all(|b| b.is_ascii_hexdigit()),
-            "Invalid VU recording name {name}"
-        );
-        let pc = u32::from_str_radix(pc, 16)?;
-        ensure!(
-            pc < 16384 && pc % 8 == 0 && entry.metadata()?.len() == 16384,
+            gs_incremental::recording_name(&name) && entry.metadata()?.len() == 16384,
             "Invalid VU recording {name}"
         );
         inputs.push((name, entry.path()));
@@ -1066,45 +1061,7 @@ pub fn compile_vu(
     fs::create_dir_all(&work)?;
     let log = work.join("compile.log");
     prepare_build_tools(ctx, &log, cancel)?;
-    let backup = work.join("ps2run.previous");
-    fs::copy(&receipt.runner, &backup)?;
-    let compiler = work.join(if cfg!(windows) {
-        "vurecomp.exe"
-    } else {
-        "vurecomp"
-    });
-    fs::copy(native_tools::executable(ctx, "vurecomp"), &compiler)?;
-    if cfg!(target_os = "macos") {
-        let status = Command::new("/usr/bin/codesign")
-            .args(["--force", "--sign", "-"])
-            .arg(&compiler)
-            .status()?;
-        ensure!(status.success(), "Cannot sign the local VU compiler copy");
-    }
-    eprintln!(
-        "Compiling {} recorded VU programs. Log: {}",
-        inputs.len(),
-        log.display()
-    );
-    let generated = stage.join("generated").join(id);
-    let mut translate = Command::new(&compiler);
-    translate.arg(&vu).arg(&generated);
-    ensure!(
-        run_logged(&mut translate, &log, None, cancel)?.success(),
-        "VU compilation failed; see {}",
-        log.display()
-    );
-    let (executable, binding) = relink_native(ctx, &receipt, &work, &log, cancel)?;
-    receipt.executable_sha256 = executable;
-    receipt.aot_binding = Some(binding);
-    receipt.scale_report_version = 1;
-    receipt.generated_units = fs::read_dir(&generated)?
-        .filter_map(Result::ok)
-        .filter(|e| e.path().extension().is_some_and(|x| x == "cpp"))
-        .count();
-    receipt.build_log = log;
-    fsx::write_atomic(&ctx.receipt_path(id)?, serde_json::to_vec_pretty(&receipt)?)?;
-    Ok(receipt)
+    relink_native(ctx, &receipt, &work, &log, true, cancel)
 }
 
 fn check_scale_log(text: &str, scale: u32) -> Result<()> {

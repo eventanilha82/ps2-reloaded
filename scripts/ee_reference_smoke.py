@@ -36,6 +36,9 @@ from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from vu_fdiv_fixture import fixture as vu_fdiv_fixture, expected_mailbox as vu_fdiv_expected_mailbox
 from vu_efu_fixture import fixture as vu_efu_fixture, expected_mailbox as vu_efu_expected_mailbox
+from vu_p_timing_fixture import (
+    DYNAMIC_LAUNCHES, fixture as vu_p_fixture, expected_mailbox as vu_p_expected_mailbox,
+)
 from synthetic import make_iso
 
 GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_control_fixture, "fpu-flags": fpu_flags_fixture, "fpu-status": fpu_status_fixture,
@@ -47,13 +50,14 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vif-stream": vif_stream_fixture, "vif-formats": vif_formats_fixture,
               "vif-irq": vif_irq_fixture,
               "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "vu-efu": vu_efu_fixture,
+              "vu-p-timing": vu_p_fixture,
               "fpu-divunit": fpu_divunit_fixture}
 MAILBOX_EXPANDERS = {
     "vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
     "vif-stream": vif_stream_expected_mailbox, "vif-formats": vif_formats_expected_mailbox,
     "vif-irq": vif_irq_expected_mailbox,
     "vu-clip": vu_clip_expected_mailbox, "vu-fdiv": vu_fdiv_expected_mailbox,
-    "vu-efu": vu_efu_expected_mailbox,
+    "vu-efu": vu_efu_expected_mailbox, "vu-p-timing": vu_p_expected_mailbox,
     "fpu-divunit": divunit_expected_mailbox, "fpu-minmax": minmax_expected_mailbox,
     "fpu-mul": mul_expected_mailbox, "fpu-accumulator": accumulator_expected_mailbox,
 }
@@ -61,6 +65,7 @@ VU_DISPATCH_CASES = {
     "vu-clip": (16, {"published_vu0_values": 28, "projected_vu1_values": 28}),
     "vu-fdiv": (28, {"published_vu0_values": 1284, "projected_vu1_values": 1284}),
     "vu-efu": (192, {"published_vu1_values": 192}),
+    "vu-p-timing": (9, {"timing_sequences": 7}),
 }
 
 
@@ -237,7 +242,7 @@ def accumulator_controls(receipt, work, env):
             "scope": "Own CPU/thread component records and semantic histories; ASan/UBSan cover the harness and included system/kernel sources. Other linked objects retain normal builds. Separate from full-machine snapshots, physical-console, flags, timing or game qualification."}
 
 
-def vu_execution_controls(receipt, work, env, layout, expected, program_count):
+def vu_execution_controls(receipt, work, env, layout, expected, program_count, *, p_timing=False):
     """Prove native VU1 dispatch over unchanged AOT/host inputs, without a window."""
     native = Path(receipt["runner"]).parent
     stage = native.parents[1]
@@ -262,31 +267,62 @@ def vu_execution_controls(receipt, work, env, layout, expected, program_count):
                     if line.startswith("CMAKE_CXX_COMPILER:"))
     inputs = [Path(receipt["runner"]), native / "build.ninja", *map(Path, objects),
               *(Path(name) for name in libraries if name.endswith((".a", ".dylib", ".tbd")))]
+    cold = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in (stage / "games/eeprobe/vu1").glob("*.bin")}
+    if len(cold) != program_count:
+        raise RuntimeError(f"Expected {program_count} programs in cold VU1 discovery")
+    variants = [
+        ("registered", [], []),
+        ("empty", ["-DPS2_TEST_EMPTY_VU_REGISTRY"], []),
+    ]
+    missing_target = {}
+    if p_timing:
+        target, = (name for name in cold if name.endswith("_0080.bin"))
+        missing_target = {target: cold[target]}
+        key = target.split("_", 1)[0]
+        original = stage / "generated/eeprobe/vu1_table.cpp"
+        inputs.append(original)
+        table = original.read_text()
+        entry = f"    {{0x{key}ull, vu1_{key}}},\n"
+        count = f"register_programs(gen::kVuPrograms, {program_count}u)"
+        if table.count(entry) != 1 or table.count(count) != 1:
+            raise RuntimeError("VU timing control requires a unique generated JR target")
+        filtered = work / "vu-table-without-target.cpp"
+        filtered.write_text(table.replace(entry, "").replace(count, count.replace(
+            f"{program_count}u", f"{program_count - 1}u",
+        )))
+        table_object = work / "vu-table-without-target.o"
+        bounded([compiler, "-std=c++20", "-O2", "-I", str(stage / "runtime/include"),
+                 "-c", str(filtered), "-o", str(table_object)],
+                work, env, "vu-registry-without-target-compile", 30)
+        variants.append(("without-target", [], [str(table_object)]))
     hashes = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}
     runners = {}
-    for name, definitions in [("registered", []), ("empty", ["-DPS2_TEST_EMPTY_VU_REGISTRY"])]:
+    for name, definitions, extra_objects in variants:
         obj, runner = work / f"vu-{name}.o", work / f"vu-{name}"
         bounded([compiler, "-std=c++20", "-O2", *definitions, "-I", str(stage / "runtime/include"),
                  "-c", str(ROOT / "tests/vu_execution.cpp"), "-o", str(obj)],
                 work, env, f"vu-{name}-compile", 30)
         bounded([compiler, *shlex.split(fields["FLAGS"]), *shlex.split(fields.get("LINK_FLAGS", "")),
-                 *objects, str(obj), "-o", str(runner), *libraries], work, env, f"vu-{name}-link", 60)
+                 *objects, str(obj), *extra_objects, "-o", str(runner), *libraries],
+                work, env, f"vu-{name}-link", 60)
         if sys.platform == "darwin":
             bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(runner)], work, env, f"vu-{name}-sign", 15)
             bounded(["/usr/bin/codesign", "--verify", "--strict", str(runner)], work, env, f"vu-{name}-verify", 15)
         runners[name] = runner
-    cold = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (stage / "games/eeprobe/vu1").glob("*.bin")}
-    if len(cold) != program_count:
-        raise RuntimeError(f"Expected {program_count} programs in cold VU1 discovery")
+    fast_calls = DYNAMIC_LAUNCHES + 7 if p_timing else program_count
+    modes = [
+        ("aot", "registered", {}, 0, {}),
+        ("fast", "registered", {"PS2_VU_INTERPRET": "1"}, fast_calls, {}),
+        ("exact", "registered", {"PS2_VU_EXACT": "1"}, 0, {}),
+        ("no-registration", "empty", {}, fast_calls, cold),
+        ("no-registration-exact", "empty", {"PS2_VU_EXACT": "1"}, 0, {}),
+    ]
+    if p_timing:
+        modes.append(("sample", "registered", {"PS2_VU_CHECK": "1"}, 0, {}))
+        modes.append(("missing-target", "without-target", {}, DYNAMIC_LAUNCHES, missing_target))
     results = []
-    for name, binary, extra, count, recorded in [
-        ("aot", "registered", {}, 0, 0),
-        ("fast", "registered", {"PS2_VU_INTERPRET": "1"}, program_count, 0),
-        ("exact", "registered", {"PS2_VU_EXACT": "1"}, 0, 0),
-        ("no-registration", "empty", {}, program_count, program_count),
-        ("no-registration-exact", "empty", {"PS2_VU_EXACT": "1"}, 0, 0),
-    ]:
+    for name, binary, extra, count, recorded in modes:
         records = work / f"vu-{name}-records"
         records.mkdir()
         # The direct host entry point is headless unless --window is supplied.
@@ -302,14 +338,19 @@ def vu_execution_controls(receipt, work, env, layout, expected, program_count):
         result = {"mode": name, "mailbox_equal": actual == expected,
                   "mailbox_sha256": hashlib.sha256(actual).hexdigest(), "fast_interpreted_calls": count,
                   "counter_verified": reports == [f"[vu-oracle] fast_interpreted_calls={count}"],
-                  "missing_programs": len(captured), "recordings_match_cold_discovery": captured == cold if recorded else not captured,
+                  "missing_programs": len(captured), "recordings_match_cold_discovery": captured == recorded,
                   "stop": next(line for line in text.splitlines() if "[ee] stopped after" in line),
                   "stderr_sha256": hashlib.sha256(log.read_bytes()).hexdigest()}
         results.append(result)
         (work / "vu-controls.json").write_text(json.dumps(results, indent=2) + "\n")
         if (not result["mailbox_equal"] or not result["counter_verified"]
-                or len(captured) != recorded or not result["recordings_match_cold_discovery"]):
+                or not result["recordings_match_cold_discovery"]):
             raise RuntimeError(f"VU {name} path/output control failed; preserved evidence: {work}")
+        if name == "sample":
+            summaries = [line for line in text.splitlines() if line.startswith("[vu-check-summary]")]
+            if summaries != ["[vu-check-summary] sampled 1 calls, 0 mismatches"]:
+                raise RuntimeError(f"VU diagnostic path was not sampled cleanly: {work}")
+            result["sample_verified"] = True
     if any(hashlib.sha256(Path(path).read_bytes()).hexdigest() != digest for path, digest in hashes.items()):
         raise RuntimeError("VU controls changed an original link input")
     return {"modes": results, "original_link_inputs_unchanged": True, "cold_programs": len(cold)}
@@ -539,7 +580,9 @@ def main():
     vu_controls = None
     if args.suite in VU_DISPATCH_CASES:
         program_count, observations = VU_DISPATCH_CASES[args.suite]
-        vu_controls = vu_execution_controls(receipt, work, env, layout, expected, program_count)
+        vu_controls = vu_execution_controls(
+            receipt, work, env, layout, expected, program_count, p_timing=args.suite == "vu-p-timing",
+        )
         vu_controls.update(observations)
     if args.suite == "fpu-div":
         include = Path(receipt["runner"]).parents[2] / "runtime/include"

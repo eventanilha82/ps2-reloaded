@@ -207,16 +207,17 @@ open while independent work may continue.
   projections, with an input control and AOT/interpreter dispatch.
   C191 through C213 validate 192 reads from twelve VU1 EFU instructions.
   Across 208 published results, the vector arctangents reduced mismatches
-  from 56 to 25. The scalar form brings the count to 10. `EEXP`, P latency,
+  from 56 to 25. The scalar form brings the count to 10. `EEXP`,
   exception flags, and global timing remain open.
   [VU Q](../evidence/vu-fdiv-delay.json) · [Scalar EFU](../evidence/vu-efu-scalar.json) ·
   [Vector EFU](../evidence/vu-efu-vector.json) · [ESIN](../evidence/vu-efu-sine.json) ·
   [Vector arctangent](../evidence/vu-efu-vector-atan.json) ·
   [Scalar arctangent](../evidence/vu-efu-scalar-atan.json).
-  C227 reproduces the early P read and validates a private candidate in
-  four single-dispatch cases and one AOT jump. Linking to old VU code
-  reproduces the failure. Cache regeneration, MSCNT and game regressions
-  retain separate acceptance. [C227](../evidence/vu-efu-p-visibility.json).
+  C234 implements VU1 P visibility in AOT and both interpreters. Seven
+  sequences check `ESQRT` latency, `WAITP`, a dynamic jump and `MSCNT`
+  against PCSX2. The cache regenerates VU for its own generator revision.
+  Physical-console latency and global game timing remain open.
+  [C234](../evidence/vu-p-timing.json).
 - [x] VIF interrupts/MARK: six console observations, eight differing words
   corrected and 360 ASan/UBSan state/role checks. FIFO, chains and timing
   remain open. [C59](../evidence/vif-interrupts.json).

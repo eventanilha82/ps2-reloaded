@@ -13,6 +13,7 @@ use super::{
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance};
 use std::{
+    collections::BTreeSet,
     fs,
     path::{Path, PathBuf},
     process::Command,
@@ -64,10 +65,17 @@ pub(crate) fn workspace(ctx: &ContextPaths) -> Result<PathBuf> {
 }
 
 pub(crate) fn revision() -> String {
-    let source = format!(
-        "{RUNTIME_REV}\n{}",
-        include_str!("../../../patches/ps2-web-recomp-fpu-codegen.toml")
-    );
+    let source = format!("{}\n{}", ee_revision(), vu_revision());
+    identify::hex(&identify::sha256(source.as_bytes()))
+}
+
+fn ee_revision() -> String {
+    let source = format!("{RUNTIME_REV}\n{}", source_patch::EE_CODEGEN_PATCH);
+    identify::hex(&identify::sha256(source.as_bytes()))
+}
+
+fn vu_revision() -> String {
+    let source = format!("{RUNTIME_REV}\n{}", source_patch::VU_CODEGEN_PATCH);
     identify::hex(&identify::sha256(source.as_bytes()))
 }
 
@@ -188,7 +196,7 @@ pub(crate) fn refresh_ee(
     cancel: &AtomicBool,
 ) -> Result<()> {
     let generated = stage.join("generated").join(id);
-    let revision = revision();
+    let revision = ee_revision();
     if fs::read_to_string(generated.join("ee-generator.sha256"))
         .ok()
         .as_deref()
@@ -221,11 +229,133 @@ pub(crate) fn refresh_ee(
     Ok(())
 }
 
+pub(crate) fn refresh_vu(
+    ctx: &ContextPaths,
+    stage: &Path,
+    id: &str,
+    log: &Path,
+    force: bool,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    let generated = stage.join("generated").join(id);
+    let mut previous = vu_units(&generated)?;
+    let table = "vu1_table.cpp";
+    ensure!(
+        previous.is_empty() || previous.contains(table),
+        "Missing existing VU registry; rebuild this game from its ISO"
+    );
+    if !force
+        && fs::read_to_string(generated.join("vu-generator.sha256")).ok() == Some(vu_revision())
+    {
+        return Ok(());
+    }
+    let recordings = stage.join("games").join(id).join("vu1");
+    let count = if recordings.try_exists()? {
+        let mut count = 0;
+        for entry in fs::read_dir(&recordings)? {
+            let entry = entry?;
+            if entry
+                .path()
+                .extension()
+                .is_none_or(|extension| extension != "bin")
+            {
+                continue;
+            }
+            ensure!(
+                entry.file_type()?.is_file()
+                    && entry
+                        .file_name()
+                        .to_str()
+                        .is_some_and(crate::gs_incremental::recording_name)
+                    && entry.metadata()?.len() == 16384,
+                "Invalid cached VU recording: {}",
+                entry.path().display()
+            );
+            count += 1;
+        }
+        count
+    } else {
+        0
+    };
+    if count == 0 {
+        ensure!(
+            previous.iter().all(|name| name == "vu1_table.cpp"),
+            "Missing original VU recordings; rebuild this game from its ISO"
+        );
+        return Ok(());
+    }
+    let work = log
+        .parent()
+        .context("VU generator log has no work directory")?;
+    let compiler = work.join(if cfg!(windows) {
+        "vurecomp.exe"
+    } else {
+        "vurecomp"
+    });
+    fs::copy(executable(ctx, "vurecomp"), &compiler)?;
+    if cfg!(target_os = "macos") {
+        let status = Command::new("/usr/bin/codesign")
+            .args(["--force", "--sign", "-"])
+            .arg(&compiler)
+            .status()?;
+        ensure!(status.success(), "Cannot sign the local VU compiler copy");
+    }
+    let next = work.join("generated-vu");
+    let mut translate = Command::new(&compiler);
+    translate.arg(&recordings).arg(&next);
+    eprintln!(
+        "Compiling VU from {count} recordings. Log: {}",
+        log.display()
+    );
+    ensure!(
+        run_logged(&mut translate, log, None, cancel)?.success(),
+        "VU compilation failed; see {}",
+        log.display()
+    );
+    let registry = fs::read_to_string(next.join(table))?;
+    if previous.contains(table) {
+        let entries: BTreeSet<_> = registry.lines().collect();
+        let original = fs::read_to_string(generated.join(table))?;
+        ensure!(
+            original
+                .lines()
+                .filter(|line| line.trim_start().starts_with("{0x"))
+                .all(|line| entries.contains(line)),
+            "VU recordings do not reproduce the existing registry; rebuild this game from its ISO"
+        );
+    }
+    for name in vu_units(&next)? {
+        let target = generated.join(&name);
+        crate::gs_source::private_mutable_file(&target)?;
+        let bytes = fs::read(next.join(&name))?;
+        if fs::read(&target).ok().as_deref() != Some(bytes.as_slice()) {
+            fsx::write_atomic(&target, bytes)?;
+        }
+        previous.remove(&name);
+    }
+    for name in previous {
+        fs::remove_file(generated.join(name))?;
+    }
+    Ok(())
+}
+
+fn vu_units(generated: &Path) -> Result<BTreeSet<String>> {
+    let mut units = BTreeSet::new();
+    for entry in fs::read_dir(generated)? {
+        let entry = entry?;
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name.starts_with("vu1_") && name.ends_with(".cpp") {
+            crate::gs_source::private_mutable_file(&entry.path())?;
+            units.insert(name);
+        }
+    }
+    Ok(units)
+}
+
 pub(crate) fn mark_generated(stage: &Path, id: &str) -> Result<()> {
-    fsx::write_atomic(
-        &stage.join("generated").join(id).join("ee-generator.sha256"),
-        revision(),
-    )?;
+    let generated = stage.join("generated").join(id);
+    fsx::write_atomic(&generated.join("ee-generator.sha256"), ee_revision())?;
+    fsx::write_atomic(&generated.join("vu-generator.sha256"), vu_revision())?;
     Ok(())
 }
 

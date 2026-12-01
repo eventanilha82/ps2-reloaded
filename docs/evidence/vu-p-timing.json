@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "C234-M5",
+  "date": "2026-11-30",
+  "scope": "Native VU1 P scheduling and VU cache regeneration on macOS ARM64.",
+  "reference": {
+    "build": "PCSX2 2.8.2",
+    "EE_modes_share_microVU1": true,
+    "MTVU": false,
+    "fixture": {
+      "file": "tests/vu_p_timing_fixture.py",
+      "sha256": "db722c22ad6979dbd1d2022473e856de6ebf4cd605d540ef0eb027fb057c4e6d"
+    },
+    "expected_result": {
+      "file": "tests/fixtures/vu-p-timing-reference.json",
+      "sha256": "f4047730c41f49bd2cc0fc5186e1bf73c73d905b8d8d4b99e5439aad1e14af4b"
+    },
+    "ELF_sha256": "913b74c3483c0d66cde5da920ea7d0de18b4da2081a8592c50b7295bffdb9af1",
+    "mailbox_sha256": "4075f5bd55998e2adee9e1a235a172157694b6983ff467e8f4f3e399a657c234",
+    "captures": {
+      "interpreter": {
+        "file": ".work/m5-vu-efu/2026-11-30/C234-p-elf-interpreter/result.json",
+        "sha256": "d66ff0834cd82bc5dd617291ffb2019b83493b43443975e9c74656c2f52ee75d"
+      },
+      "recompiler": {
+        "file": ".work/m5-vu-efu/2026-11-30/C234-p-elf-recompiler/result.json",
+        "sha256": "dcb01c678a0cd0a2f5767ef6e8444884e668d2a054282e8cf7b12d4358fda36f"
+      }
+    },
+    "driver": {
+      "file": ".work/m5-vu-efu/2026-11-30/c234-p-reference.py",
+      "sha256": "20a3e0091f76038cf06f667906a8ad50b68676fab09e22e787f0743450d7b80e"
+    },
+    "VU_User_Manual": "https://docs.alexrp.com/mips/ee_vu.pdf#page=48"
+  },
+  "runtime": {
+    "elapsed_cycles_ESQRT_visibility": {
+      "11": "old",
+      "12": "new",
+      "13": "new"
+    },
+    "synthetic_sequences": 7,
+    "mailbox_bytes": 2080,
+    "command": "python3 scripts/ee_reference_smoke.py --suite vu-p-timing",
+    "result": {
+      "file": ".work/ee-differential/1796090293554944000/result.json",
+      "sha256": "59d5e2a6956f6895d65ce6b5ef40a0bffea71e16006bf88958e5bd2f98325878"
+    },
+    "modes": {
+      "aot": {
+        "fast_interpreted_calls": 0,
+        "missing_programs": 0
+      },
+      "fast": {
+        "fast_interpreted_calls": 37,
+        "missing_programs": 0
+      },
+      "exact": {
+        "fast_interpreted_calls": 0,
+        "missing_programs": 0
+      },
+      "no-registration": {
+        "fast_interpreted_calls": 37,
+        "missing_programs": 9
+      },
+      "no-registration-exact": {
+        "fast_interpreted_calls": 0,
+        "missing_programs": 0
+      },
+      "sample": {
+        "fast_interpreted_calls": 0,
+        "missing_programs": 0
+      },
+      "missing-target": {
+        "fast_interpreted_calls": 30,
+        "missing_programs": 1
+      }
+    },
+    "last_JR_origin_is_sample_64": true,
+    "sampled_runs": 1,
+    "staged_postimages": {
+      "vu_ops.hpp": "968e64c05b4eb81765147c8ddea9d030570c423b0d7f4c264eb9c3e0302bdc61",
+      "vu_micro.cpp": "78fc54873e59f7badd5b81dff7cdbe4289b21444f534531d654d6d2340890026",
+      "vurecomp.cpp": "5ae173b6a66610526c70090bac2de3d74b473649b1ce7eef47e2ff0ac2481e74",
+      "GS_CMakeLists.txt": "10ad9c858440c6ef1fb6ed1fbbeaedac2fa8dbfbede11df60bf55ac485ba8114"
+    },
+    "EFU": {
+      "file": ".work/ee-differential/1796090063592249000/result.json",
+      "sha256": "63e142121aa694a6963d662f4028be3228e5610102d2a71aa79752dfb4216620"
+    },
+    "FDIV": {
+      "file": ".work/ee-differential/1796090075898336000/result.json",
+      "sha256": "bb410c9f3e07b4a5ee338b4e8182d3f7ec4c0ec8c25de78019ebbb958a95647f"
+    }
+  },
+  "cache": {
+    "previous_release_diff_word_offsets": [
+      360,
+      648,
+      936,
+      1224,
+      1512
+    ],
+    "legacy_refresh": {
+      "file": ".work/m5-vu-efu/2026-11-30/C232-cache/result.json",
+      "sha256": "600c6c09ee0c166e98ec157c704e07e19ebd793e5c169270c2276d5e2cc6d68c"
+    },
+    "legacy_driver": {
+      "file": ".work/m5-vu-efu/2026-11-30/c232-cache-migration.py",
+      "sha256": "fd02a483c2be35659f1b59b836dce81d1fd278378dbc96a47fd71f2081e411ea"
+    },
+    "faults": {
+      "file": ".work/m5-vu-efu/2026-11-30/C236-cache-faults/result.json",
+      "sha256": "e8e4de7622b806b1c0a82f4baee1987faf86714e6f07a81c46d204c0d0f39094"
+    },
+    "fault_driver": {
+      "file": ".work/m5-vu-efu/2026-11-30/c236-cache-faults.py",
+      "sha256": "774e6ec6573d7d66bc93ff3233bd390d0c819809682234806e30c1f7118443f7"
+    },
+    "warm_objects_preserved": 101
+  },
+  "direct_GS": {
+    "result": {
+      "file": ".work/m5-vu-efu/2026-11-30/C233-gs-metal/run-1796090087247357000/result.json",
+      "sha256": "3fea482b609b9f64486348dc457dc1cb4972dc82efda6b4bc9d0b9b3944b801e"
+    },
+    "runs": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "926e6600b9322598bb8b1a09153e8c46689239fcc75d2b442782223540b15821",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "65da58ee91857a1e34bee71c99ebf948e4bf7db23df80c606fc5b1c4ac1cf78b",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "whole_resumed_state_equal": true,
+    "whole_terminal_resumed_state_equal": true
+  },
+  "retail_2x_replays": {
+    "gow1": {
+      "private_result": {
+        "file": ".work/m5-vu-efu/2026-11-30/C235-retail/gow1/result.json",
+        "sha256": "d60da7b4e44fad1ba49ebc824d56ceb2731a5e3a9c6d222cb67adc51425d0585"
+      },
+      "process": {
+        "file": ".work/m5-vu-efu/2026-11-30/C235-retail/gow1/runner-process.json",
+        "sha256": "8b9f19a7be67d643a5242250ef2bcdd6207ce595043c3fc4d70a9aecfab15e24"
+      },
+      "stop": [
+        3121,
+        15355679765,
+        "frame limit reached"
+      ],
+      "images": 26,
+      "snapshot_pcm_images_cycles_card_equal_to_C213": true,
+      "vu1_fast_calls": 0
+    },
+    "gow2": {
+      "private_result": {
+        "file": ".work/m5-vu-efu/2026-11-30/C235-retail/gow2/result.json",
+        "sha256": "03244910a95498e235427a23f9b2e0074f82e1a8822c07d2dca44f18f4c05039"
+      },
+      "process": {
+        "file": ".work/m5-vu-efu/2026-11-30/C235-retail/gow2/runner-process.json",
+        "sha256": "ccd8a03fddab7005dbb2f069801601e2f99b2d36acb58a32b988dfd1edcaed85"
+      },
+      "stop": [
+        2101,
+        10337157364,
+        "frame limit reached"
+      ],
+      "images": 4,
+      "snapshot_pcm_images_cycles_card_equal_to_C213": true,
+      "vu1_fast_calls": 0
+    }
+  },
+  "limits": [
+    "The seven P timing sequences use PCSX2 rather than independent physical-console execution.",
+    "EEXP arithmetic remains outside this change. Ten values still differ from published observations in the larger matrix.",
+    "Rollback restores the selected executable and receipt. A failed first migration can leave regenerated staging files that a retry must relink. Recovery from loss of the entire generated tree requires rebuilding from the original ISO.",
+    "Retail coverage is limited to two recorded slot-4 replays with dummy audio and no window. Full campaigns, physical input/audio, window transitions, AV sync and sustained FPS retain separate acceptance.",
+    "Linux and Windows execution of these adaptations was not measured."
+  ]
+}
