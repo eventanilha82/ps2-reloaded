@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C329-M5",
+  "id": "C317-C330-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
@@ -392,6 +392,45 @@
     "final_caller_word_at_plus_0x64_both_arms": 0,
     "closed_process_groups": 2
   },
+  "c330": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C330-hydra-counter-path.py",
+      "sha256": "83874cd9218e60161182771560420689113fb1aebd50bbe8a3b5eade71d45dce"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C330-hydra-counter-path.zip",
+      "sha256": "480358143a9cb4f4fd1725a7216bc7052e951f8f521365a85dd2caec97f3bd7a",
+      "summary_member": "summary.json",
+      "summary_sha256": "531f28c5df8e77e0265032eba7fbaaa18aa782be1d1db6ad5b2564d27e582c49",
+      "reloaded_trace_member": "native/C309-native-c330-trace/stderr.log",
+      "reference_trace_member": "reference/C309-ref-c329-trace/run.log"
+    },
+    "scope": "Private relinks of Reloaded GS/Metal 2x headless and PCSX2 software. The probes sample before the instructions at nine guest locations from +140 through +425 in each C320 replay.",
+    "relative_frame_range": [140, 425],
+    "reloaded_diagnostic_runner_SHA256": "4ed388b618f7e9465837930e36e8bb0123e97fcfee286f01609766a7879a2b8d",
+    "pcsx2_diagnostic_runner_SHA256": "e14ca3dbaa28e4b1f11cc11c66c913d1a0f53f8aba7adcfbb434ca859e4dd1f6",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "caller_return_address_in_all_records": "0x0011ea44",
+    "trace_site_count_columns": ["PC", "guest_ELF_word", "reloaded", "pcsx2"],
+    "trace_site_counts": [
+      ["0x001902c8", "0x27bdfec0", 42, 28],
+      ["0x00190354", "0x8ca40068", 30, 28],
+      ["0x001903a8", "0x8e8200f4", 30, 28],
+      ["0x00190470", "0x3c014180", 30, 28],
+      ["0x00190770", "0x10800064", 30, 28],
+      ["0x00190810", "0x12c00006", 2, 0],
+      ["0x0019082c", "0x7ba70080", 2, 0],
+      ["0x00190840", "0x9622005c", 2, 0],
+      ["0x0019087c", "0x0c076a7e", 2, 0]
+    ],
+    "first_observation_relative_frame": {"reloaded": 395, "pcsx2": 396},
+    "branch_low_a0_counts_at_0x00190770": {"reloaded": {"0": 28, "1": 2}, "pcsx2": {"0": 28}},
+    "reloaded_relative_frames_at_the_increment_call": [395, 395],
+    "reloaded_pre_increment_gate_f0_raw_bits": ["0x41400000", "0x41400000"],
+    "closed_process_groups": 4
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -401,7 +440,8 @@
     "Each run uses its own C307 origin. The controls without attack buttons check the initialized values at their sampled frames. The exact initialization transition in those controls remains unsampled.",
     "The three-frame alignment targets this input sequence and two post-activation samples. Combat behavior and differences in the game states remain open.",
     "C327 observes the incoming HUD value and the caller's RAM word at two writes. C328 records the changes to that word using the native runtime PC context. The instruction locations for the native call and increment come from the ELF.",
-    "C329 samples three selected PCs in the PCSX2 software replay. It records one HUD source read and no events at the two increment-related sites in that run. The path selection and cause of the divergence remain open.",
+    "C329 samples three selected PCs in the PCSX2 software replay. It records one read of the HUD input and no events at the two increment-related sites in that run.",
+    "C330 observes the preceding branch and the increment call in the native replay. The routes start from different C307 states, and their first sampled events are one relative frame apart. The observations do not establish equal geometry inputs or a numerical implementation error.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]

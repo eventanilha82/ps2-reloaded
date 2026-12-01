@@ -228,9 +228,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   a palavra tem o mesmo valor. No replay PCSX2, o HUD recebe zero e a
   palavra também está em zero. A sonda registra um evento na instrução
   que grava o contador e zero nos dois pontos ligados ao incremento.
-  RAM EE/IOP, PAD, cartão e parada coincidem com o
-  respectivo replay de controle. A causa da divergência segue aberta.
-  [C317–C329](evidence/gow1-hydra-cadence-renderers.json).
+  RAM EE/IOP, PAD, cartão e parada coincidem com o respectivo controle.
+  Na rotina anterior, o mesmo endereço de retorno aparece nos dois replays.
+  Na decisão em `0x00190770`, a palavra baixa de `a0` vale 1 em duas das
+  30 observações do Reloaded e zero nas 28 do PCSX2. O Reloaded chega duas
+  vezes à chamada de incremento em +395. O PCSX2 tem o primeiro registro
+  da rotina em +396 e nenhum na chamada de incremento. Os estados iniciais
+  diferem e a causa segue aberta.
+  [C317–C330](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
