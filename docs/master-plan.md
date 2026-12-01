@@ -195,9 +195,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Em três ensaios curtos no PCSX2, o último rótulo ficou um quadro antes
   da parada. Na coleta quadro a quadro, o Reloaded mostra `2 Hits` em
   60 recortes consecutivos. O PCSX2 apresenta zero contadores nos 75
-  recortes inspecionados. A causa e a leitura efetiva dos comandos no
-  jogo seguem abertas. [Combate](evidence/gow1-hydra-combat.json) ·
+  recortes inspecionados. [Combate](evidence/gow1-hydra-combat.json) ·
   [C312–C313](evidence/gow1-hydra-capture-phase.json).
+  No C314, há zero contadores nos 75 recortes de HUD por centro do
+  PCSX2 (127 e 128) e nos 73 do Reloaded sem Quadrado e Triângulo.
+  Com centro 128, sete pares de snapshots conferem os 18 bytes nas duas
+  áreas EE, as palavras digitais atual e anterior e os quatro eixos
+  salvos pelo jogo. A causa da diferença de combate segue aberta.
+  [C314–C316](evidence/gow1-hydra-input-controls.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

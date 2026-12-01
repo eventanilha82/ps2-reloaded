@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "id": "C314-C316-M5",
+  "date": "2026-12-01",
+  "scope": "GoW I SCUS_973.99, Hydra fight. Controller-center and scheduled attack controls, followed by sampled guest input buffers and game controller state.",
+  "preceding_capture_evidence": "docs/evidence/gow1-hydra-capture-phase.json",
+  "saved_start_scheduler_counters": {
+    "layout": "docs/evidence/gow1-hydra-altar-timing.json",
+    "EE_offsets": {
+      "vblank_total": "0x00334f58",
+      "last_job_entries": "0x0032ed58"
+    },
+    "native": {
+      "vblank_total": 7675,
+      "last_job_entries": 4506
+    },
+    "reference": {
+      "vblank_total": 7613,
+      "last_job_entries": 4299
+    }
+  },
+  "private_checkpoints": {
+    "file": ".work/m7-closeout/2026-12-01/C314-hydra-control-seeds.zip",
+    "sha256": "b5261b74010b587330ec52d1d06fa6dda9b4ef8c47d18dd133f532f7d2f19bbb",
+    "bytes": 36187349,
+    "members": {
+      "native-C307.state.gz": "34232c5efe0137e7307380cf1ab1d83d121f1d567f4a1bf2b2636058736f44d0",
+      "reference-C307.p2s": "ae4b9b1c46656e0de6e1ab11a8122b03a6e571efb02a3b783f8887343d75d23a"
+    }
+  },
+  "c314": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C314-hydra-input-controls.py",
+      "sha256": "3bc5f9ef18e04c912a31b1a79d6631054a46356924b845e39ad0a7a100faba4d"
+    },
+    "receipts_and_crops": {
+      "file": ".work/m7-closeout/2026-12-01/C314-hydra-input-controls.zip",
+      "sha256": "e569722aa2dcb373a90fa726081a538c0ea61e7e7f77251a082b617d0e042810"
+    },
+    "summary": {
+      "member": "summary.json",
+      "sha256": "74f6c865408e47cf048b1df9f9a44f8b657c3f8e88cf4e64a7164b24db1ed193"
+    },
+    "reference": {
+      "changed_movie_bytes": {
+        "old_center": 127,
+        "new_center": 128,
+        "count": 5060,
+        "other_fields_identical": true
+      },
+      "raw_stop": [
+        8223,
+        40457822805,
+        "frame limit reached"
+      ],
+      "image_hash_matches": {
+        "matched": 18,
+        "checked": 539
+      },
+      "changed_end_state_members": [
+        "PCSX2 Internal Structures.dat",
+        "eeMemory.bin",
+        "iopMemory.bin",
+        "eeHwRegs.bin",
+        "vu1Memory.bin",
+        "SPU2.bin",
+        "GS.bin",
+        "Screenshot.png"
+      ],
+      "hud_crops_per_center": 75,
+      "hit_crops_per_center": 0,
+      "center_127_vs_c313": {
+        "full_frame_matches": 494,
+        "full_frames": 539,
+        "hud_crop_matches": 75,
+        "hud_crops": 75
+      }
+    },
+    "native": {
+      "removed_scheduled_attacks": {
+        "square": 20,
+        "triangle": 9
+      },
+      "other_scheduled_controls": "two L1 holds and three analog holds",
+      "with_attacks_hud_crops": 60,
+      "without_attacks_hud_crops": 0,
+      "inspected_hud_crops_per_run": 73,
+      "with_attacks_stop": [
+        8219,
+        40438451526,
+        "frame limit reached"
+      ],
+      "without_attacks_stop": [
+        8219,
+        40438451523,
+        "frame limit reached"
+      ],
+      "image_hash_matches": {
+        "matched": 173,
+        "checked": 540
+      }
+    },
+    "closed_groups": 5
+  },
+  "c315": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C315-hydra-pad-buffers.py",
+      "sha256": "9105a337d33fb29c0b90491835f3a7bb538e6cdca876ff181d0c35d3d69b6312"
+    },
+    "receipts_and_readbacks": {
+      "file": ".work/m7-closeout/2026-12-01/C315-hydra-pad-buffers.zip",
+      "sha256": "0b78c4b505170f37fed828da69c68e67d5e18b20ca45d83b24612d3d8e227709"
+    },
+    "summary": {
+      "member": "summary.json",
+      "sha256": "032f9c0bf6c9cb94e7d1cdabf0338b0aab77ab9bde1dd95287cdd0f03914e500"
+    },
+    "source_elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "selection": {
+      "port0_pointer_location": "0x0030d018",
+      "observed_area_base": "0x002fda80",
+      "offsets": [
+        0,
+        128
+      ],
+      "newest_sequence_rule": "Signed 32-bit at +0x7c, first buffer on tie",
+      "data_offset": 28
+    },
+    "matching_packet_bytes_per_pair": 18,
+    "relative_save_labels": [
+      401,
+      402,
+      403,
+      405,
+      406,
+      408,
+      424
+    ],
+    "selected_sample_groups": {
+      "neutral": [
+        401,
+        402,
+        408
+      ],
+      "square": [
+        403,
+        405,
+        406
+      ],
+      "triangle": [
+        424
+      ]
+    },
+    "selected_sequence_counter_delta_native_minus_reference": 106,
+    "closed_groups": 14,
+    "matching_input_areas": {
+      "matched": 14,
+      "checked": 14
+    }
+  },
+  "c316": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C316-hydra-game-pad-state.py",
+      "sha256": "1cf9ff7dd8271dbe62bb038f8061ae5b9c4e7da7d5f5596589e58ac726a1daef"
+    },
+    "receipts_and_readbacks": {
+      "file": ".work/m7-closeout/2026-12-01/C316-hydra-game-pad-state.zip",
+      "sha256": "15b03eec9edc8dc8a42b59e24f6309c84a3d3d3af21d4a9c216314cc69783933"
+    },
+    "first_worker_receipts": {
+      "file": ".work/m7-closeout/2026-12-01/C316-hydra-game-pad-state-failure.zip",
+      "sha256": "9f8e7fe3dfe476049f006ad04905954d025db4d6e837fbf7834b8216f59832b0"
+    },
+    "summary": {
+      "member": "summary.json",
+      "sha256": "787008998c770683317c707731ea82b3fd0c3581998713fff096a60e6693386a"
+    },
+    "game_input_layout": {
+      "port_0_object": "0x002fd9c0",
+      "consumer_call": "0x0017be90",
+      "consumer_function": "0x0017c130",
+      "digital_store": "0x0017c210",
+      "offsets": {
+        "digital_current": 40,
+        "digital_previous": 44,
+        "analog": 32
+      },
+      "analog_order": [
+        "lx",
+        "ly",
+        "rx",
+        "ry"
+      ]
+    },
+    "checkpoints_repeat_c315_clock_and_buffers_in_all_pairs": true,
+    "full_digital_words_axes_and_port_match": {
+      "matched": 7,
+      "checked": 7
+    },
+    "fields_per_saved_label": [
+      "relative_offset",
+      "digital_word_hex",
+      "previous_digital_word_hex"
+    ],
+    "digital_words": [
+      [
+        401,
+        "0x00100000",
+        "0x00100000"
+      ],
+      [
+        402,
+        "0x00100000",
+        "0x00100000"
+      ],
+      [
+        403,
+        "0x00100080",
+        "0x00100000"
+      ],
+      [
+        405,
+        "0x00100080",
+        "0x00100080"
+      ],
+      [
+        406,
+        "0x00100080",
+        "0x00100080"
+      ],
+      [
+        408,
+        "0x00100000",
+        "0x00100000"
+      ],
+      [
+        424,
+        "0x00000010",
+        "0x00100000"
+      ]
+    ],
+    "common_axes": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "closed_groups": 14
+  },
+  "independent_review": "GO for the controlled HUD samples, source buffers and saved game controller fields, subject to the evidence scopes below.",
+  "limits": [
+    "Inputs are compared from two independent game states at saved relative labels. Absolute raw clocks and DMA sequence counters remain separate.",
+    "The seven samples cover controller storage fields. The timing of each game read, positions, collision, damage, and the cause of the counter difference remain open.",
+    "The controller data is reproduced from the pinned runners, movies and seeds. Temporary endpoint machine images were discarded after recording the readbacks."
+  ]
+}

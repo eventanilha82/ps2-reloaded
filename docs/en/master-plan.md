@@ -193,9 +193,14 @@ open while independent work may continue.
   In three short PCSX2 runs, the last label was one frame before the stop.
   With capture enabled for every frame, Reloaded shows `2 Hits` in 60
   consecutive crops. PCSX2 shows zero counters in the 75 inspected crops.
-  The cause and the inputs read by the game remain open.
   [Fight](../evidence/gow1-hydra-combat.json) ·
   [C312–C313](../evidence/gow1-hydra-capture-phase.json).
+  C314 shows zero counters in 75 PCSX2 HUD crops per center (127 and 128)
+  and in the 73 Reloaded HUD crops without Square and Triangle.
+  At center 128, seven snapshot pairs match all 18 bytes in both EE
+  buffers and the game's stored current and previous digital words
+  and four axes. The cause of the combat difference remains open.
+  [C314–C316](../evidence/gow1-hydra-input-controls.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
