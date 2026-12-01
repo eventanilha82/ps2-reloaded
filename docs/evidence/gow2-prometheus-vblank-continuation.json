@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "date": "2026-12-01",
+  "id": "C368",
+  "commits": {
+    "control": "3cc574192acd6294dd3d196cc011d966f5a498b8",
+    "candidate": "b3c5053e1840a8b8d58be07c2b29f61e1ef51346"
+  },
+  "scope": "GoW II after Prometheus, headless Metal at 2x and independent PCSX2 2.8.2 software GS checkpoint, with the C302 scheduled input movie.",
+  "inputs": {
+    "native_checkpoint": [
+      16376,
+      27,
+      "0c1c4a083355c60efc85427dedec9da776377edec92c7cfdd5b2fa53f1243189"
+    ],
+    "reference_checkpoint": [
+      17140,
+      "bf924defa0e1fdfe8d504d8b410b56528ee2ed9dd0520f084d28f36f0ef7a6ae"
+    ],
+    "shared_GS_component_origin_sha256": "b0bec48937dbb3c4637ae2a1e84bb599d9903db027fe2cf50be06ba30de61941",
+    "relative_button_and_analog_commands": [
+      39,
+      4
+    ],
+    "verified_original_PCSX2_movie_rows": 1020,
+    "reference_movie_sha256": "1c1b91b9fe1d8b3906b0ba69c29e67a65fecbde5bc6a251ef1c981939456ffda"
+  },
+  "timing": {
+    "period_in_EE_cycles": 4920120,
+    "cuts_relative_to_each_checkpoint": {
+      "1": {
+        "control_GS_inline_and_EE_IOP_end_offsets": [
+          null,
+          412352,
+          412352
+        ],
+        "candidate_GS_and_EE_IOP_end_offsets": [
+          65601,
+          421724,
+          421724
+        ],
+        "PCSX2_GSBlank_and_Blank": [
+          65601,
+          421724
+        ],
+        "native_EE_RAM_hashes_equal": true
+      },
+      "8": {
+        "control_GS_inline_and_EE_IOP_end_offsets": [
+          null,
+          412350,
+          412350
+        ],
+        "candidate_GS_and_EE_IOP_end_offsets": [
+          65601,
+          421724,
+          421724
+        ],
+        "PCSX2_GSBlank_and_Blank": [
+          65601,
+          421724
+        ],
+        "native_EE_RAM_hashes_equal": false
+      },
+      "184": {
+        "control_GS_inline_and_EE_IOP_end_offsets": [
+          null,
+          412351,
+          412351
+        ],
+        "candidate_GS_and_EE_IOP_end_offsets": [
+          65601,
+          421724,
+          421724
+        ],
+        "PCSX2_GSBlank_and_Blank": [
+          65601,
+          421724
+        ],
+        "native_EE_RAM_hashes_equal": false
+      }
+    }
+  },
+  "outputs": {
+    "capture_count": 185,
+    "equal_capture_prefix": 147,
+    "first_different_frame": 16524,
+    "first_image_metrics": {
+      "dimensions": [
+        1024,
+        896
+      ],
+      "pixels_different": 80613,
+      "channels_different": 102107,
+      "abs_difference_sum": 114424,
+      "largest_channel_delta": 41
+    },
+    "stereo_sample_frames_each": 148171,
+    "stereo_delta": {
+      "first_frame_zero_based": 1053,
+      "equal_frames_before": 1053,
+      "before_s16": [
+        233,
+        1251
+      ],
+      "after_s16": [
+        233,
+        1257
+      ],
+      "count_equal": true
+    },
+    "dense_and_single_capture_controls_match_in_each_version": true,
+    "f16560_matches_C366_in_each_version": true
+  },
+  "v37_resume": {
+    "cut_frame": 16384,
+    "pending_GS_event_cycle": 80611296921,
+    "identical_saved_frame": 16560,
+    "stop_frame": 16561,
+    "stop_reason": "frame limit reached",
+    "identical_snapshot_sha256": "6700aef145f3bd5a927dec2556498f2fb0561949c5ef4391aebed7492731423e",
+    "identical_stop_EE_cycle": 81482092566,
+    "identical_capture_frame": 16560,
+    "identical_PCM_suffix_stereo_frames": 141771
+  },
+  "verification": {
+    "native_processes": 10,
+    "PCSX2_processes": 3,
+    "all_reaped": true,
+    "closed_native_VU1_fallbacks_and_host_errors": 0,
+    "cards_unchanged": true
+  },
+  "scratch": {
+    "RAM_capacity_bytes": 1073741824,
+    "reused_entries": 95,
+    "reused_disk_bytes": 336433152,
+    "returned_to_same_paths": true,
+    "entry_metadata_unchanged_after_return": 95
+  },
+  "limits": [
+    "Both checkpoints preserve their own absolute clocks and guest state. The comparison uses stored scheduler deadlines and nominal PCSX2 timing values. Actual IRQ delivery and scene fidelity against PCSX2 keep their own validation.",
+    "Capture labels refer to output read before the guest VBlank actions of the labeled frame. The PCM onset is a zero-based sample ordinal in the WAV.",
+    "The restore comparison covers saved state, one captured image, cutoff cycle and the literal PCM suffix ending at that cutoff.",
+    "Both native arms use the same GS component borrowed from C367. The component receipt differs from C366. The native runners, generated units, tools and selected f16560 capture match C366."
+  ],
+  "private_receipts": {
+    ".work/m7-closeout/2026-12-01/C368-prometheus-vblank.json": "3b1eb62ebc0c8b2c38d1b8cf546b2855b02b194751b550e277137ddeb77e34ff",
+    ".work/m7-closeout/2026-12-01/C368-prometheus-vblank.py": "007d955e1dc3dedeb58c1077b14fd69b7aa5478030462cde78388025c35c0c17",
+    ".work/disk-cleanup/20261201-184835-emprestimo-c368.jsonl": "ae05aa99905dd615e168120e17fd8e0934da9ed9fe60f9ea661d359bfb72a58b",
+    ".work/disk-cleanup/20261201-183658-intermediarios-c367-movimentos.jsonl": "a4b40cb9927720d971b3e11fda0a4bcf1cdd120f17b90daacae8a9ae2e2ea765"
+  }
+}

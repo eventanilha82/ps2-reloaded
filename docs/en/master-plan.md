@@ -172,6 +172,10 @@ open while independent work may continue.
   schedules VSINT and VBlank end at the same offsets as PCSX2, using
   independent checkpoints. A v37 restore with VSINT pending preserves the
   terminal snapshot, one capture and the PCM suffix. [C367](../evidence/gow1-hydra-vblank-continuation.json).
+- [x] Check interlaced NTSC in the GoW II segment after Prometheus.
+  Scheduled VSINT and VBlank end offsets match the PCSX2 timing intervals.
+  A v37 restore preserves the state, cycle, one capture and the PCM suffix.
+  [C368](../evidence/gow2-prometheus-vblank-continuation.json).
 - [x] GoW I second Hydra and submerged transition revalidated in C47 and the
   original reference from different checkpoints. This is not whole-state or
   timing equality. [Progression](../evidence/gow1-hydra-c47.json).

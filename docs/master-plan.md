@@ -174,6 +174,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   agenda VSINT e fim do VBlank nos mesmos intervalos do PCSX2, com
   checkpoints independentes. A retomada v37 com VSINT pendente mantém o
   estado terminal, uma captura e o sufixo PCM. [C367](evidence/gow1-hydra-vblank-continuation.json).
+- [x] Conferir o NTSC entrelaçado no trecho após Prometheus em GoW II.
+  Os prazos agendados de VSINT e fim do VBlank coincidem com os intervalos
+  do PCSX2. A retomada v37 mantém estado, ciclo, uma captura e o sufixo PCM.
+  [C368](evidence/gow2-prometheus-vblank-continuation.json).
 - [x] Segunda Hydra de GoW I e transição submersa revalidadas no C47 e na
   referência original, com checkpoints distintos. Não é igualdade de estado
   ou timing. [Progressão](evidence/gow1-hydra-c47.json).
