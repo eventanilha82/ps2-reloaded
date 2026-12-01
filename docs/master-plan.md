@@ -234,8 +234,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   30 observações do Reloaded e zero nas 28 do PCSX2. O Reloaded chega duas
   vezes à chamada de incremento em +395. O PCSX2 tem o primeiro registro
   da rotina em +396 e nenhum na chamada de incremento. Os estados iniciais
-  diferem e a causa segue aberta.
-  [C317–C330](evidence/gow1-hydra-cadence-renderers.json).
+  diferem. No primeiro teste de colisão, os dois valores do Reloaded ficam
+  abaixo dos limites 40/56. No PCSX2, ficam acima. Em cada runtime, o vetor
+  que chega ao teste preserva os 16 bytes lidos do índice 8 da matriz
+  em cache. Os vetores já diferem nessa leitura. Em um replay separado
+  do Reloaded, duas escritas registram no mesmo quadro a primeira palavra
+  que o teste recebeu. A origem da diferença entre as matrizes segue aberta.
+  [C317–C333](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

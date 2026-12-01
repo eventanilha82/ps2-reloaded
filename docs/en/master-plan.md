@@ -230,8 +230,14 @@ open while independent work may continue.
   the low word of `a0` is 1 in two of 30 Reloaded observations and zero
   in all 28 PCSX2 observations. Reloaded reaches the increment call
   twice at +395. PCSX2 first records the routine at +396 and records no
-  increment calls. The starting states differ and the cause remains open.
-  [C317–C330](../evidence/gow1-hydra-cadence-renderers.json).
+  increment calls. The starting states differ. In the first collision
+  comparison, both Reloaded values are below their 40/56 thresholds.
+  The PCSX2 values are above them. In each runtime the collision input
+  preserves the 16 bytes read from the cached matrix at index 8. The vectors
+  already differ at that read. A separate Reloaded replay records two
+  writes with the first word received by the test at the same frame label.
+  The source of the matrix difference remains open.
+  [C317–C333](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
