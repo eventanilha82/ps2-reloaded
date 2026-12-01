@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "C306-M7",
+  "date": "2026-12-01",
+  "scope": "Prepared macOS ARM64 host. Exact C295 ZIP extracted and verified in an HFS+ RAM volume, then used for an offline direct GoW II build attempt.",
+  "source_commit": "433b23827053177f0944c1f765935f330397ae4c",
+  "archive_SHA256": "6f5bff8f59a8ff0eefb7c238e09fca99192c43fbc16f0650342322fb0c7106a8",
+  "launcher_SHA256": "d5ef5c3e044d8d5a0e1e5cdd91c3273037e207c56af728d0a58a966eb119e625",
+  "prepared_payload_files_verified": 4864,
+  "raw_receipts": {
+    "file": ".work/m7-closeout/2026-12-01/C306-C309-evidence.zip",
+    "sha256": "be2435e2c88b80548a57f3acf8577961fec55755f2b122c045cfde958af39728"
+  },
+  "installation": "Fresh extraction. Offline bootstrap verified three pinned source trees and local tool signatures. Source checkout and network denied to the package processes.",
+  "build": "GoW II SCUS_974.81. Build reached EE translation and discovery. The Bash 3.2 here-document in port.sh failed with ENOSPC after the exploration process; the CLI exited 1 and the process group closed.",
+  "failure_log": {
+    "member": "m7/build/stage.log",
+    "sha256": "64925b57d6df5bd7e68053adca4d410668ea79d41bca8734e61e8c92e68c9c6a"
+  },
+  "isolated_fixture": {
+    "file": ".work/m7-closeout/2026-12-01/C306-bash-fixture.json",
+    "sha256": "01a03876cae63d38364c359a5bd916c68eae41a795ebfa211edc00e0187c3878"
+  },
+  "candidate_source_diff": {
+    "file": ".work/m7-closeout/2026-12-01/C306-bash-discovery.patch",
+    "sha256": "a1a733b691291e074d7bf716dc32a4b17d3e05b6225f88df4079cfb3264789f2"
+  },
+  "mechanism": "The failure reproduces in the installed Bash 3.2 while TMPDIR points at the RAM volume. Passing the same Python body with -I -c preserves the merge and succeeds in the synthetic fixture.",
+  "independent_review": "GO for the diagnosis and static scope of the prototype. Exact ZIP build and runner acceptance remain open.",
+  "limits": [
+    "Candidate diff remains unapplied in main. The standalone fixture does not qualify the complete CLI or a rebuilt package."
+  ]
+}

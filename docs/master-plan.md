@@ -828,6 +828,10 @@ esticar a saída não atende ao critério.
   antes de dois boots sem janela em Metal 1×/2×. Cada escala completa 1.500
   quadros com 7.383.114.367 ciclos EE e zero chamadas VU1 interpretadas.
   [Boots C301](evidence/macos-433b238-gow1-retail.json).
+  No ensaio de GoW II, a extração e o preparo offline em RAM passam. Após
+  a primeira exploração, o Bash 3.2 falha ao criar o temporário da mesclagem
+  de entradas. A chamada Python sem here-document passa no controle próprio.
+  O build e os boots do candidato completo continuam pendentes. [C306](evidence/macos-bash-discovery-enospc.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

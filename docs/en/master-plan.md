@@ -821,6 +821,10 @@ stretched output does not satisfy the requirement.
   it before two headless Metal boots at 1×/2×. Each scale reaches 1,500
   frames with 7,383,114,367 EE cycles and zero interpreted VU1 calls.
   [C301 boots](../evidence/macos-433b238-gow1-retail.json).
+  The GoW II run passes extraction and offline preparation in RAM. After
+  its first exploration, Bash 3.2 fails to create the entry merge temporary
+  file. The Python call without a here-document passes the synthetic control.
+  A full candidate build and boots remain pending. [C306](../evidence/macos-bash-discovery-enospc.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
