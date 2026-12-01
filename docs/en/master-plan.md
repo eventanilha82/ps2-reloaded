@@ -471,6 +471,12 @@ open while independent work may continue.
   the sequence-end marker `0x000001b7`, and stopped input DMA with QWC zero.
   The cause of the IPU wait remains under investigation.
   [C276–C284](../evidence/gow2-prometheus-cutscene-ipu.json) · [H.262 §6.3.2](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-H.262-199507-S%21%21PDF-E&lang=e&type=items#page=50).
+  In an original fixture, FDEC stays busy in both cores until the next
+  qword arrives and then returns the same value. Reloaded reports
+  `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
+  `IFC=0` in both reads. After DMA, `BP` reports `IFC=1/FP=0` in Reloaded
+  and `IFC=0/FP=1` in PCSX2. The link to the Prometheus stall remains open.
+  [C285](../evidence/ipu-fdec-fifo-registers.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
