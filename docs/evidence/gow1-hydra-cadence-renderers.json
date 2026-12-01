@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C326-M5",
+  "id": "C317-C329-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
@@ -306,6 +306,92 @@
     "unchanged_members_in_422_PCSX2_pair": [6, 16],
     "closed_process_groups": 5
   },
+  "c327": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C327-native-counter-source.py",
+      "sha256": "52c6c76bdc379d926069d8f5227ff31ba5b6e139b226bfe3a301efab1e73a5e1"
+    },
+    "receipts_and_trace": {
+      "file": ".work/m7-closeout/2026-12-01/C327-native-counter-source.zip",
+      "sha256": "4c2215e4e778bad132ba7f6c7da89a660e071f4f00c880c92e475b5dfc8d12da",
+      "summary_member": "summary.json",
+      "summary_sha256": "037f7207307677ab21a1b3a50008c2d6b69c1a016284321201610f7ad29400f3"
+    },
+    "scope": "Private Reloaded relink with one instrumented memory object at the existing HUD watchpoint. Both arms match the C320 snapshot, PCM, stop, card, HUD, PAD, clock and interpreted VU call count.",
+    "diagnostic_runner_SHA256": "f7d1f84251f01eed51e681d19205d28d134e3e41b9ca885424224312242858f1",
+    "diagnostic_object_SHA256": "6a599ea455944ee4e17cecb22193dbed93956a2acb6a8ba7ad23bd233273e351",
+    "private_probe_diff_SHA256": "48e53c83110e6ca66fce41ea010a77c4b3ed847abf0fc6c209d97e3e95f0ea86",
+    "guest_ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "HUD_base": "0x0076d608",
+    "HUD_counter_address": "0x0076d650",
+    "context_pc_and_return_address": ["0x001daa5c", "0x001daba8"],
+    "caller_pointer_stack_slot": "0x01fff970",
+    "caller_base_and_source_address": ["0x00d534c0", "0x00d53524"],
+    "observed_columns": ["frame", "caller_word_at_plus_0x64", "a2", "HUD_before", "HUD_after"],
+    "observations": [[7885, 0, 0, 0, 0], [8075, 2, 2, 0, 2]],
+    "guest_ELF_read_call_and_store_sites": ["0x001dab98", "0x001daba0", "0x001b98b4"],
+    "closed_process_groups": 2
+  },
+  "c328": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C328-native-counter-field-writes.py",
+      "sha256": "338f0a30566f3efd0909078128ee3a6b1cdb8ea1fdfc162cda30557b06f8f7fa"
+    },
+    "receipts_and_trace": {
+      "file": ".work/m7-closeout/2026-12-01/C328-native-counter-field-writes.zip",
+      "sha256": "48d41a9654600e088b1ed4591c8969beb322a1115e56b6b4c8fc63e61aece9ba",
+      "summary_member": "summary.json",
+      "summary_sha256": "60e8a2c820dac5b75fa6a00b272c60cd55591cb3cad0550071e5f774ae0ede9f"
+    },
+    "scope": "Stock Reloaded with PS2_WATCH at the caller word from C327. Snapshot, PCM, stop, card and interpreted VU call count match C320.",
+    "global_pointer_address_and_value_in_both_C307_seeds": ["0x0029cd58", "0x00d534c0"],
+    "watched_address": "0x00d53524",
+    "writes_logged": 192,
+    "zero_to_zero_writes": 190,
+    "value_change_columns": ["before", "after", "runtime_context_pc", "return_address"],
+    "value_changes": [[0, 1, "0x00190840", "0x00190884"], [1, 2, "0x00190840", "0x00190884"]],
+    "guest_ELF_call_increment_entry_and_store_sites": ["0x0019087c", "0x001da9f8", "0x001daa08"],
+    "stop": [8105, 39877557843, "frame limit reached"],
+    "closed_process_groups": 1
+  },
+  "c329": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C329-reference-counter-source.py",
+      "sha256": "0225cbb333517b66de91a1b5adb23c3227ad721245d2c28941396c3c84f27d1c"
+    },
+    "receipts_and_trace": {
+      "file": ".work/m7-closeout/2026-12-01/C329-reference-counter-source.zip",
+      "sha256": "9a3d6229cefcd3ec16ac12cd63fcd319b4d3224c8ce5e469b53dc50d72f24111",
+      "summary_member": "summary.json",
+      "summary_sha256": "c5f5d482b6338fc4b2c5e4a534f963448953136f88b4f1c64e94f3b0fc31c045",
+      "trace_member": "C309-ref-c329-trace/run.log"
+    },
+    "scope": "PCSX2 software private relink. The probe samples registers and RAM before three selected ordinary instructions during the C320 +425 replay.",
+    "original_core_archive_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "diagnostic_runner_SHA256_both_arms": "3b3ea0713de159798483badcb15cc1866d2a641e5e07d34a275c454ca9815196",
+    "private_probe_diff_SHA256": "19b2a72cde06dcafec256380fcfd4de93afa0c07bef3d8b6821e5ca274aa18c1",
+    "replay_movie_SHA256": "ad8d84a92bc07353aca20e690420fd103547736d87497b6ae739ab4805467a7e",
+    "stop_both_arms": [8108, 39892009005, "frame limit reached"],
+    "unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "differing_members_vs_stock_C320_in_each_arm": ["PCSX2 Internal Structures.dat", "SPU2.bin", "GS.bin"],
+    "clock_HUD_and_pad_readbacks_match_stock_C320_in_each_arm": true,
+    "observed_site_columns": ["PC", "guest_ELF_word", "observation", "trace_events"],
+    "observed_sites": [
+      ["0x001b98b4", "0xae060048", "HUD counter with selected base and return address", 1],
+      ["0x00190840", "0x9622005c", "before the increment decision", 0],
+      ["0x001da9f8", "0x8c820064", "increment routine entry", 0]
+    ],
+    "HUD_observation": {
+      "frame": 7887,
+      "return_address": "0x001daba8",
+      "caller_pointer_and_global_value": ["0x00d534c0", "0x00d534c0"],
+      "caller_word_at_plus_0x64": 0,
+      "a2": 0,
+      "HUD_before_store": 0
+    },
+    "final_caller_word_at_plus_0x64_both_arms": 0,
+    "closed_process_groups": 2
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -314,6 +400,8 @@
     "The native PS2_WATCH records the runtime's PC context. One native 0-to-0 write and a later 0-to-2 write use the same return address. The exact dynamic native store, entity health, world positions and root cause remain open.",
     "Each run uses its own C307 origin. The controls without attack buttons check the initialized values at their sampled frames. The exact initialization transition in those controls remains unsampled.",
     "The three-frame alignment targets this input sequence and two post-activation samples. Combat behavior and differences in the game states remain open.",
+    "C327 observes the incoming HUD value and the caller's RAM word at two writes. C328 records the changes to that word using the native runtime PC context. The instruction locations for the native call and increment come from the ELF.",
+    "C329 samples three selected PCs in the PCSX2 software replay. It records one HUD source read and no events at the two increment-related sites in that run. The path selection and cause of the divergence remain open.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]

@@ -220,8 +220,13 @@ open while independent work may continue.
   also read 100 at those samples. Between +396 and +397, the counter and
   meter 2 change from 0/100 to 2/91 in Reloaded. Both PCSX2 readbacks show
   0/100. Advancing attacks and the later stick hold by three frames leaves
-  PCSX2 at 0/100 in both samples aligned to meter activation. The cause
-  remains open. [C317–C326](../evidence/gow1-hydra-cadence-renderers.json).
+  PCSX2 at 0/100 in both samples aligned to meter activation. In Reloaded,
+  the object word that feeds the counter changes from 0 to 1 and then to 2.
+  The word holds 2 when the HUD receives 2. In the PCSX2 replay, both
+  values are zero. The probe records one event at the HUD counter store
+  and zero at the two increment-related sites. EE/IOP RAM, PAD, card and stop
+  match each runtime's control replay. The cause remains open.
+  [C317–C329](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -223,8 +223,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   nesses pontos. Entre +396 e +397, contador e medidor 2 mudam de 0/100 para
   2/91 no Reloaded. O PCSX2 lê 0/100 nos dois. Adiantar os ataques e o último
   analógico em três quadros mantém 0/100 no PCSX2 nas duas amostras alinhadas
-  à ativação dos medidores. A causa segue aberta.
-  [C317–C326](evidence/gow1-hydra-cadence-renderers.json).
+  à ativação dos medidores. No Reloaded, a palavra do objeto que alimenta
+  o contador muda de 0 para 1 e depois para 2. Quando o HUD recebe 2,
+  a palavra tem o mesmo valor. No replay PCSX2, o HUD recebe zero e a
+  palavra também está em zero. A sonda registra um evento na instrução
+  que grava o contador e zero nos dois pontos ligados ao incremento.
+  RAM EE/IOP, PAD, cartão e parada coincidem com o
+  respectivo replay de controle. A causa da divergência segue aberta.
+  [C317–C329](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
