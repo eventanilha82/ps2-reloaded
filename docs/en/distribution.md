@@ -362,6 +362,11 @@ Completing and shipping its runtime closure remains a clean-install gate.
 CI archives are generated/verified candidates; they are not yet a published
 downloadable release.
 
+The package smoke test removes its temporary installation on exit and keeps
+validation logs and reports under `--work`. Use `--keep-consumer` when a
+follow-up needs the same installation or cache. The result records its path
+in `consumer_directory`.
+
 `package_smoke.py --retain` keeps the archive and its producer receipt in a
 fresh `dist/ci/` directory after the checks, requiring clean source. The
 receipt binds revision, target, size, SHA-256 and proof scope. The Linux/Windows

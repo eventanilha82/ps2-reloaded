@@ -1,5 +1,7 @@
 """Candidate integrity tests: accidental leaks, mode changes and tampering."""
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
+from io import StringIO
 import json
 import os
 import subprocess
@@ -7,15 +9,64 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+import package_smoke
+
 SPEC = importlib.util.spec_from_file_location('package_macos', ROOT / 'scripts/package_macos.py')
 package = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(package)
 
 
 class PackageTests(unittest.TestCase):
+    def test_package_smoke_discards_consumer_and_retains_logs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            for keep, fail in ((False, False), (False, True), (True, False)):
+                with self.subTest(keep=keep, fail=fail):
+                    work = Path(temporary) / f'logs-{keep}-{fail}'
+                    scratch = []
+                    receipts = {
+                        'run-1/result.json': '{"passed":true}',
+                        'run-1/run-process.json': '{"reaped":true}',
+                        'run-1/cli-options/native-timeout-cleanup.json': '{"group_absent":true}',
+                        'Estado de teste/native-result.json': '{"SPU2":"pcsx2"}',
+                    }
+
+                    def exercise(args, work, consumer, platform, mac_gs):
+                        scratch.append(consumer)
+                        (consumer / 'temporary-build').write_text('owned')
+                        (work / 'proof.log').write_text('retained')
+                        study = consumer / 'installed/.work/consumer-native-proof'
+                        for path, data in receipts.items():
+                            report = study / path
+                            report.parent.mkdir(parents=True, exist_ok=True)
+                            report.write_text(data, encoding='utf-8')
+                        if fail:
+                            raise RuntimeError('simulated proof failure')
+                        return {}, {'consumer_directory': str(consumer) if args.keep_consumer else None}
+
+                    argv = ['package_smoke.py', '--work', str(work)]
+                    if keep:
+                        argv.append('--keep-consumer')
+                    with (patch.object(sys, 'argv', argv), patch.object(tempfile, 'tempdir', temporary),
+                          patch.object(package_smoke, 'native_platform', return_value='macos-aarch64'),
+                          patch.object(package_smoke, 'exercise', side_effect=exercise),
+                          redirect_stdout(StringIO()), redirect_stderr(StringIO())):
+                        if fail:
+                            with self.assertRaisesRegex(RuntimeError, 'simulated proof failure'):
+                                package_smoke.main()
+                        else:
+                            package_smoke.main()
+                    self.assertEqual(scratch[0].exists(), keep)
+                    self.assertEqual((work / 'proof.log').read_text(), 'retained')
+                    self.assertEqual({p.relative_to(work / 'native-reports').as_posix(): p.read_text()
+                                      for p in (work / 'native-reports').rglob('*.json')}, receipts)
+                    if not fail:
+                        result = json.loads((work / 'result.json').read_text())
+                        self.assertEqual(result['consumer_directory'], str(scratch[0]) if keep else None)
+
     def test_inventory_detects_changed_content_mode_and_unexpected_state(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)

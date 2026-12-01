@@ -360,6 +360,11 @@ Fechar e distribuir suas dependências continua no gate de instalação limpa.
 Os archives da CI são candidatos gerados/verificados; ainda não constituem
 uma release publicada para download.
 
+O teste de pacote remove a instalação temporária ao encerrar e guarda em
+`--work` os logs e relatórios de validação. Use `--keep-consumer` se o próximo
+ensaio precisar do mesmo cache ou instalação. O caminho preservado aparece
+em `consumer_directory` no resultado.
+
 `package_smoke.py --retain` conserva o archive e seu recibo de produção em
 uma pasta nova de `dist/ci/`, depois dos checks, exigindo fonte limpa. O
 recibo vincula revisão, alvo, tamanho, SHA-256 e o escopo da prova. Os workflows

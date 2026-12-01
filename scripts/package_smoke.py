@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build/extract a native framework candidate and exercise only its own CLI payload."""
 import argparse
+from contextlib import ExitStack
 import json
 import os
 import shlex
@@ -20,11 +21,27 @@ from package_common import digest, package_member
 from package_framework import native_platform
 
 
+def retain_native_reports(consumer, work):
+    for study in consumer.glob('*/.work/consumer-native-proof'):
+        if study.resolve() != study:
+            continue
+        for pattern in ('run-*/result.json', 'run-*/**/*-process.json',
+                        'run-*/cli-options/result.json', 'run-*/cli-options/*-cleanup.json',
+                        'Estado */result.json', 'Estado */native-result.json'):
+            for source in study.glob(pattern):
+                if source.is_file() and source.resolve() == source:
+                    dest = work / 'native-reports' / source.relative_to(study)
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(source, dest)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--supervisor', type=Path, help='Existing native Windows build-Job adapter')
     parser.add_argument('--work', type=Path, required=True, help='New owned log directory')
     parser.add_argument('--retain', action='store_true', help='Retain the native archive and producer receipt under dist/ci; requires clean source')
+    parser.add_argument('--keep-consumer', action='store_true',
+                        help='Keep the temporary consumer installation for follow-up tests')
     source = parser.add_mutually_exclusive_group()
     source.add_argument('--source-archive', type=Path, help='Also prove native ISO/AOT consumption using this original pinned GS archive')
     source.add_argument('--gs-input-package', type=Path, help='Prove native Metal consumption using pinned inputs from an extracted package')
@@ -43,6 +60,34 @@ def main():
         parser.error('Windows native consumer requires dependency archives, original CI driver, x64 vcvars and Job supervisor')
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
+    prefix = "ps2-reloaded consumer d'Ação "
+    with ExitStack() as scratch:
+        if args.keep_consumer:
+            consumer = Path(tempfile.mkdtemp(prefix=prefix)).resolve()
+            print(f'Retaining consumer installation at {consumer}', file=sys.stderr)
+        else:
+            consumer = Path(scratch.enter_context(tempfile.TemporaryDirectory(prefix=prefix))).resolve()
+        if consumer.is_relative_to(ROOT):
+            raise RuntimeError('Consumer must be outside the source checkout')
+        try:
+            built, result = exercise(args, work, consumer, platform, mac_gs)
+        finally:
+            retain_native_reports(consumer, work)
+    if args.retain:
+        from package_candidate import retain
+        if (os.environ.get('GITHUB_ACTIONS') == 'true' and
+                built['source_commit'] != os.environ.get('GITHUB_SHA')):
+            raise RuntimeError('Candidate source differs from the assigned CI revision')
+        retained = retain(ROOT, built, result)
+        if output := os.environ.get('GITHUB_OUTPUT'):
+            with open(output, 'a', encoding='utf-8') as stream:
+                stream.write('candidate_directory=' + retained['directory'] + '\n')
+        result['retained_candidate'] = retained
+    (work / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(result))
+
+
+def exercise(args, work, consumer, platform, mac_gs):
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1',
                REA_NO_FETCH='1', RUSTUP_AUTO_INSTALL='0')
     # A conflicting ambient target must not select a stale target/release executable.
@@ -96,10 +141,6 @@ def main():
     archive = ROOT / built['archive']
     if digest(archive) != built['sha256'] or built['platform'] != native_platform():
         raise RuntimeError('Native candidate archive/target identity differs')
-    # Preserve the evidence and extracted bytes. The CI machine owns this temporary path.
-    consumer = Path(tempfile.mkdtemp(prefix="ps2-reloaded consumer d'Ação ")).resolve()
-    if consumer.is_relative_to(ROOT):
-        raise RuntimeError('Consumer must be outside the source checkout')
     if built['platform'] == 'macos-aarch64':
         run('extract-Mac-ZIP', ['/usr/bin/ditto', '-xk', str(archive), str(consumer)], ROOT)
     elif archive.suffix == '.zip':
@@ -249,11 +290,12 @@ def main():
                 native_proof['doctor']['CLI_SHA256'] != digest(executable)):
             raise RuntimeError('Extracted native proof identity, source or compiler independence differs')
         option_effects = native_proof.get('extracted_CLI_option_effects')
+        options_report = report_path.parent / 'cli-options/result.json'
         if (not isinstance(option_effects, dict) or option_effects.get('passed') is not True or
                 option_effects.get('CLI_SHA256') != digest(executable) or option_effects.get('host_os') != expected_os or
                 option_effects.get('host_arch') != expected_arch or
                 option_effects.get('script_SHA256') != digest(project / 'scripts/cli_options_smoke.py') or
-                option_effects.get('result_SHA256') != digest(report_path.parent / 'cli-options/result.json')):
+                option_effects.get('result_SHA256') != digest(options_report)):
             raise RuntimeError('Extracted CLI option proof differs from the package or report')
         owned_processes = [json.loads(path.read_text()) for path in report_path.parent.rglob('*-process.json')]
         if not owned_processes or any(p.get('reaped') is not True or p.get('group_absent') is not True or
@@ -262,7 +304,11 @@ def main():
         if (archive_frozen != (digest(consumer_archive), consumer_archive.stat().st_mtime_ns) or
                 (consumer / 'unused-cargo').exists() or (consumer / 'unused-target').exists()):
             raise RuntimeError('Consumer changed the original archive or invoked a Rust build')
+        study = project / '.work/consumer-native-proof'
         native_proof = {'report': native_proof, 'report_SHA256': digest(report_path),
+                        'retained_report': (Path('native-reports') / report_path.relative_to(study)).as_posix(),
+                        'retained_options_report': (Path('native-reports') /
+                                                    options_report.relative_to(study)).as_posix(),
                         'owned_process_trees_closed': len(owned_processes),
                         'public_dependencies_only_bootstrap': True,
                         'fresh_native_compilers_and_AOT': True, 'Rust_build_not_used': True,
@@ -289,19 +335,8 @@ def main():
               'build_and_run_ISO_from_package_qualified': native_proof is not None,
               'native_ISO_consumer': native_proof,
               'clean_install_or_retail_or_physical_devices_qualified': False,
-              'consumer_directory': str(consumer)}
-    if args.retain:
-        from package_candidate import retain
-        if (os.environ.get('GITHUB_ACTIONS') == 'true' and
-                built['source_commit'] != os.environ.get('GITHUB_SHA')):
-            raise RuntimeError('Candidate source differs from the assigned CI revision')
-        retained = retain(ROOT, built, result)
-        if output := os.environ.get('GITHUB_OUTPUT'):
-            with open(output, 'a', encoding='utf-8') as stream:
-                stream.write('candidate_directory=' + retained['directory'] + '\n')
-        result['retained_candidate'] = retained
-    (work / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps(result))
+              'consumer_directory': str(consumer) if args.keep_consumer else None}
+    return built, result
 
 
 if __name__ == '__main__':
