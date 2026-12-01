@@ -54,6 +54,10 @@ alinhar a fase de 15 comandos de eixo. [C269](evidence/gow2-typhon-slot8-continu
 Do menu do slot 8, os dois runtimes atravessam a corrente do retorno e
 chegam aos dois baús. Nos ensaios por retomadas, prolongar a aproximação
 diagonal do salto produz derrota nos dois. [C270–C275](evidence/gow2-typhon-slot8-return-chain.json).
+Os dois runtimes abrem o baú vermelho, voltam à neve e chegam à cena de
+Prometeu. O PCSX2 concede Rage of the Titans. O Reloaded fica no close de
+Kratos com um comando do IPU pendente, também em execução contínua da
+roldana até o limite do teste. [C276–C284](evidence/gow2-prometheus-cutscene-ipu.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

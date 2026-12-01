@@ -463,6 +463,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   29.950 bytes de RAM do EE e os ciclos coincidem. Dentro de cada modo,
   as capturas e a RAM do EE se repetem, com variação de bytes no SPU2.
   [C278](evidence/gow2-slot8-reference-neutral-restore.json).
+  Depois do baú vermelho, ambos saem na neve, usam o arco e o balanço e
+  chegam à cena de Prometeu com a mesma sequência relativa. O PCSX2 chega à
+  concessão de Rage of the Titans. No Reloaded, um replay de 3.266 quadros
+  desde a roldana, sem retomadas dentro da cena, permanece no close de
+  Kratos. O comando `0x40000020` do IPU permanece ocupado. Restam 32 bits, o marcador
+  de fim de sequência `0x000001b7`, e o DMA de entrada está parado com QWC
+  zero. A origem da espera do IPU segue em investigação.
+  [C276–C284](evidence/gow2-prometheus-cutscene-ipu.json) · [H.262 §6.3.2](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-H.262-199507-S%21%21PDF-E&lang=e&type=items#page=50).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

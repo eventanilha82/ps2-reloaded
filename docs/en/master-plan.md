@@ -463,6 +463,14 @@ open while independent work may continue.
   at the first sample, frame 3,420. After 120 frames, 29,950 bytes of EE RAM
   differ, with identical cycle counts. Within each mode, captures and EE
   RAM repeat, with some SPU2 bytes varying. [C278](../evidence/gow2-slot8-reference-neutral-restore.json).
+  After the red chest, both runtimes reach the snow, use the bow and
+  grapple, and reach Prometheus's cutscene with the same relative inputs.
+  PCSX2 reaches the Rage of the Titans award. In Reloaded, a 3,266-frame
+  replay from the pulley with no restores within the cutscene stays on
+  Kratos's close-up. IPU command `0x40000020` waits with 32 bits remaining,
+  the sequence-end marker `0x000001b7`, and stopped input DMA with QWC zero.
+  The cause of the IPU wait remains under investigation.
+  [C276–C284](../evidence/gow2-prometheus-cutscene-ipu.json) · [H.262 §6.3.2](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-H.262-199507-S%21%21PDF-E&lang=e&type=items#page=50).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

@@ -54,6 +54,10 @@ the phase of 15 axis inputs. [C269](../evidence/gow2-typhon-slot8-continuous.jso
 From the slot-8 menu, both runtimes cross the chain on the way back and
 reach the two chests. In restored trials, extending the diagonal approach
 to the jump ends in defeat in both. [C270–C275](../evidence/gow2-typhon-slot8-return-chain.json).
+Both runtimes open the red chest, return to the snow, and reach Prometheus's
+cutscene. PCSX2 awards Rage of the Titans. Reloaded stays on Kratos's
+close-up with an IPU command pending, including in a continuous run from
+the pulley to the test limit. [C276–C284](../evidence/gow2-prometheus-cutscene-ipu.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
