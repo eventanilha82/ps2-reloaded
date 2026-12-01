@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "id": "C317-C319-M5",
+  "id": "C317-C321-M5",
   "date": "2026-12-01",
-  "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, a renderer-only control inside the original PCSX2 core, and full-frame observations before and during combat.",
+  "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, a renderer-only control, full-frame comparisons, guest HUD readbacks and native write tracing.",
   "preceding_evidence": {
     "input_and_C307_seed_bundle": "docs/evidence/gow1-hydra-input-controls.json",
     "slot4_C303_C304_checkpoints": "docs/evidence/gow1-hydra-upper-deck.json",
@@ -127,11 +127,74 @@
       "425": "Reloaded still shows 2 Hits and a red section at the inner end of the lower left meter. In the PCSX2 software image, the meter is green throughout its fill."
     }
   },
+  "c320": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C320-hydra-guest-hud.py",
+      "sha256": "e3d1ead5f240b257dfdf9e02df32b08bd3150d07bea496f50a7f9d31b6028e92"
+    },
+    "receipts_and_readbacks": {
+      "file": ".work/m7-closeout/2026-12-01/C320-hydra-guest-hud.zip",
+      "sha256": "d6a36cc7c64dbace19ea24d96eedca8fac76592220e7f935b496caee353b2168",
+      "summary_member": "summary.json",
+      "summary_sha256": "fe927a38bf14a86888a7a72cb810d47e96f5f2f67898b09e34c969182bdccdbe"
+    },
+    "source_ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "fields_verified_via_ELF_registration": {
+      "register_function": "0x001b5ce0",
+      "field_columns": ["label_address", "registration_call", "descriptor_address", "field_address"],
+      "HitCounter_Value": ["0x002b4978", "0x001b6000", "0x0076e5cc", "0x0076d650"],
+      "EnemyMeter_Value2": ["0x002b48a8", "0x001b5e94", "0x0076e674", "0x0076d628"],
+      "EnemyMeter_Value3": ["0x002b48c0", "0x001b5ebc", "0x0076e68c", "0x0076d62c"],
+      "HealthMeter_Value": ["0x002b4858", "0x001b5e1c", "0x0076e0bc", "0x0076d61c"]
+    },
+    "readback_columns": ["HitCounter_Value", "EnemyMeter_Value2", "EnemyMeter_Value3", "HealthMeter_Value"],
+    "C307_seed_values_in_both_runtimes": [0, 0, 0, 53],
+    "scheduled_attack_values_by_relative_saved_frame": {
+      "401": {"reloaded": [2, 91, 100, 53], "pcsx2": [0, 100, 100, 53]},
+      "405": {"reloaded": [2, 91, 100, 53], "pcsx2": [0, 100, 100, 53]},
+      "425": {"reloaded": [2, 91, 100, 53], "pcsx2": [0, 100, 100, 53]}
+    },
+    "reloaded_without_square_and_triangle": {"relative_saved_frame": 425, "values": [0, 100, 100, 51]},
+    "first_visible_hit_label_in_C313_inspected_HUD_crops": 404,
+    "closed_process_groups": 7
+  },
+  "c321": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C321-hydra-hud-writes.py",
+      "sha256": "64e650bfbbbf5913af28298ceb6bdcf092577c4175ec6efd9f1a49e8c24a107b"
+    },
+    "receipt_and_trace": {
+      "file": ".work/m7-closeout/2026-12-01/C321-hydra-hud-writes.zip",
+      "sha256": "83e21d685f7b4c411606ab375d27c58f3e6664af53f6e3c63c3caf949039f50f",
+      "summary_member": "summary.json",
+      "summary_sha256": "6f3c11a176c6159e63ed084c4387fffa833628a580598216dd3fb4df6c24b90d",
+      "trace_member": "roi/watch/matches.log"
+    },
+    "scope": "Reloaded stock PS2_WATCH, same C307 seed and attack schedule as the untraced C320 native +425 run.",
+    "write_records": 1678,
+    "observed_field_changes_columns": ["watch_record_index", "field", "old_value", "new_value", "logged_PC", "logged_RA"],
+    "observed_field_changes": [
+      [1238, "EnemyMeter_Value2", 0, 100, "0x001d0490", "0x001d0490"],
+      [1239, "EnemyMeter_Value3", 0, 100, "0x001d0490", "0x001d0490"],
+      [1618, "HitCounter_Value", 0, 2, "0x001daa5c", "0x001daba8"],
+      [1619, "EnemyMeter_Value2", 100, 91, "0x001d04e8", "0x001d04e8"]
+    ],
+    "hit_counter_static_candidate": {
+      "callsite": "0x001daba0",
+      "callee": "0x001b9828",
+      "return_address_from_trace": "0x001daba8",
+      "store_to_object_offset_0x48": "0x001b98b4"
+    },
+    "stop": [8105, 39877557843, "frame limit reached"],
+    "full_state_PCM_cycles_card_HUD_and_pad_equal_to_untraced_C320_native": true,
+    "closed_process_groups": 1
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
     "Equal counter increments sample scheduler cadence. Absolute phase, job contents, guest state and collision outcomes remain open.",
-    "Both PCSX2 renderers show zero hit counters in the inspected HUD window. Full frames also show differences in the Hydra pose and lower meter. The underlying health, world positions and cause remain open.",
+    "The HUD divergence reaches guest data. PS2_WATCH records native writes with the runtime's PC context. The precise dynamic store and equivalent PCSX2 writer trace remain open, as do entity health, world positions and root cause.",
+    "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
 }

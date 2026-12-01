@@ -209,9 +209,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   estado e os mesmos comandos produzem zero contadores de golpes em 75
   recortes de HUD por renderer, software e Metal. No quadro relativo +425,
   o Reloaded mostra `2 Hits` e um trecho vermelho na barra inferior esquerda.
-  Na captura do PCSX2 em software, o preenchimento dessa barra é verde. A
-  vida da Hydra em RAM e a causa da divergência seguem abertas.
-  [C317–C319](evidence/gow1-hydra-cadence-renderers.json).
+  Na captura do PCSX2 em software, o preenchimento dessa barra é verde.
+  Na RAM do jogo, contador e medidor 2 já diferem nos estados +401/+405/+425
+  (2/91 no Reloaded, 0/100 no PCSX2). Sem Quadrado e Triângulo, o Reloaded
+  lê 0/100 em +425. A sonda nativa registra as escritas 0→2 e 100→91 com
+  estado final, PCM, ciclos e cartão iguais aos do replay C320 com os mesmos
+  ataques e sem a sonda. O rastreio equivalente no PCSX2 e a causa seguem abertos.
+  [C317–C321](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

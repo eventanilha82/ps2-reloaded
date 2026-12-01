@@ -207,8 +207,13 @@ open while independent work may continue.
   state and inputs yield zero hit counters in 75 HUD crops per renderer,
   software and Metal. At relative frame +425, Reloaded shows `2 Hits` and
   a red section in the lower left meter. The meter's fill is green in the
-  PCSX2 software capture. Hydra health in RAM and the cause remain open.
-  [C317–C319](../evidence/gow1-hydra-cadence-renderers.json).
+  PCSX2 software capture. In guest RAM, hit counter and enemy meter 2
+  differ at +401/+405/+425 (2/91 in Reloaded, 0/100 in PCSX2). Removing Square
+  and Triangle yields 0/100 in Reloaded at +425. The native probe records the
+  0→2 and 100→91 writes. Final state, PCM, cycles and card match the untraced
+  C320 replay with the same attacks. The equivalent PCSX2 trace and cause
+  remain open.
+  [C317–C321](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
