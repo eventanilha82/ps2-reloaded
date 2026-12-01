@@ -417,9 +417,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   retomadas. A primeira divergência amostrada precede os quatro cortes
   alterados no filme. No Reloaded, 121 pulsos de Círculo baixam a ponte em
   duas execuções com 16/16 capturas em comum, snapshot inteiro e ciclos
-  idênticos. Com 31 pulsos, a rocha continua de pé. A travessia, Typhon's
-  Bane e o novo save seguem abertos.
+  idênticos. Com 31 pulsos, a rocha continua de pé.
   [C250–C251](evidence/gow2-typhon-platform-bridge.json).
+  O PCSX2 também baixa a ponte com 121 pulsos. Cada runtime confirma
+  Typhon's Bane em um processo de 2.560 quadros desde seu snapshot da ponte,
+  com os mesmos comandos relativos. No Reloaded, a execução conserva 24/24
+  capturas, snapshot inteiro, ciclos e cartão da cadeia por retomadas. Com
+  os mesmos comandos de retorno, o ensaio com disparos chega à base da
+  rampa e o controle com mira permanece no topo sob a rajada. O novo save
+  segue aberto.
+  [C253–C256](evidence/gow2-typhon-bane.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

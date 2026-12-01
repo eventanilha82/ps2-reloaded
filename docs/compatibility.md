@@ -38,7 +38,9 @@ passagem com a sequência de recuperação. Um replay separado do Reloaded
 chega ao segundo abrigo e sobrevive à rajada. [C244](evidence/gow2-typhon-ledges.json).
 O Reloaded cruza a última passarela e chega à plataforma ampla em um replay
 contínuo desde o menu do slot 7. O PCSX2 chega à mesma plataforma por
-retomadas. Dois replays do Reloaded baixam a ponte de pedra. [C247](evidence/gow2-typhon-platform.json) · [C250–C251](evidence/gow2-typhon-platform-bridge.json).
+retomadas. Os dois runtimes baixam a ponte de pedra e confirmam Typhon's Bane
+com os mesmos comandos relativos de subida. No ensaio com disparos do
+Reloaded, a descida chega à base da rampa. [C247](evidence/gow2-typhon-platform.json) · [C250–C251](evidence/gow2-typhon-platform-bridge.json) · [C253–C256](evidence/gow2-typhon-bane.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

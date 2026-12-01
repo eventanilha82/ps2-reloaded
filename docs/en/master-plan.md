@@ -421,9 +421,16 @@ open while independent work may continue.
   restored route. The first sampled difference precedes the four edited
   movie cuts. In Reloaded, 121 Circle pulses lower the bridge in two runs
   with all 16 shared captures, the whole snapshot, and cycles identical.
-  With 31 pulses, the rock stays upright. The crossing, Typhon's Bane, and
-  the next save remain open.
+  With 31 pulses, the rock stays upright.
   [C250–C251](../evidence/gow2-typhon-platform-bridge.json).
+  PCSX2 also lowers the bridge with 121 pulses. Each runtime confirms
+  Typhon's Bane in one 2,560-frame process from its bridge snapshot, with
+  the same relative controls. Reloaded matches all 24 shared captures, the
+  whole snapshot, cycles, and card from the restored route. With the same
+  return controls, the firing run reaches the base of the ramp and the
+  aiming control stays at the top during the gust. The next save remains
+  open.
+  [C253–C256](../evidence/gow2-typhon-bane.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

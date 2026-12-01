@@ -38,7 +38,9 @@ the return to the passage with the recovery sequence. A separate Reloaded
 replay reaches the second shelter and survives the gust. [C244](../evidence/gow2-typhon-ledges.json).
 Reloaded crosses the last walkway and reaches the wide platform in a
 continuous replay from the slot-7 menu. PCSX2 reaches the same platform using
-checkpoint restores. Two Reloaded replays lower the stone bridge. [C247](../evidence/gow2-typhon-platform.json) · [C250–C251](../evidence/gow2-typhon-platform-bridge.json).
+checkpoint restores. Both runtimes lower the stone bridge and acquire
+Typhon's Bane with the same relative controls on the ascent. The Reloaded
+firing run reaches the base of the ramp on the way back. [C247](../evidence/gow2-typhon-platform.json) · [C250–C251](../evidence/gow2-typhon-platform-bridge.json) · [C253–C256](../evidence/gow2-typhon-bane.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
