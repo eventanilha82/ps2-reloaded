@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C359-M5",
+  "id": "C317-C363-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight and slot 4 loading route. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE instructions.",
   "preceding_evidence": {
@@ -1242,6 +1242,110 @@
     "reference": "https://pcsx2.net/blog/2009/ps2-vu-vector-unit-documentation-part-1/",
     "decision": "Retain the runtime's existing one-guard-bit subtraction. The numerical control explains the sampled difference. Physical hardware has not been tested with the exact operands."
   },
+  "c361": {
+    "scope": "Repeat the two cold replays through frame 3721. Read the operands after the original TIMER0 loads and the RAM word at the writer's return. The probe performs no additional MMIO reads.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C361-hydra-alter-timing.py",
+      "sha256": "0f2c1418c549a5e93c54264d705a9eb4e9db3f6771b28ab08a7f2e5d53d7b159"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C361-hydra-alter-timing.zip",
+      "sha256": "2ef6da2a0d45b3c741eb3fd20f47ecf92f0692660d5af636ac00ff44208ef902",
+      "summary_sha256": "ec42c7eb5c1dca30a7bd77518f68a8c8a30ff973dde864239ef8eaa838c9333d",
+      "bytes": 584551
+    },
+    "producer_pc": "0x0017d778",
+    "original_TIMER0_load_PCs": ["0x0017d780", "0x0017d7bc"],
+    "scale_RAM_word": "0x0029c658",
+    "preceding_completed_call_timer_stamp_RAM_word": "0x0029c674",
+    "reaped_process_groups": 2,
+    "stop_frame_and_ee_cycles_by_runtime": {"reloaded": [3721, 18307751766], "pcsx2": [3721, 18307441911]},
+    "writer_calls": {"reloaded": 1671, "pcsx2": 1670},
+    "verified_previous_second_read_timestamp_uses": {"reloaded": [1670, 1670], "pcsx2": [1669, 1669]},
+    "actor_scale_reads_matching_last_write": {"reloaded": [1605, 1605], "pcsx2": [1426, 1426]},
+    "exact_C357_vector_rows": {"reloaded": 16050, "pcsx2": 14260},
+    "reloaded_state_PCM_VU_count_and_stop_match_C354": true,
+    "pcsx2_checkpoint_members_equal_and_examined": [14, 16]
+  },
+  "c362": {
+    "scope": "Offline comparison of the archived timing and threshold reads. Cross-runtime pairs use the actor invocation ordinal or the game's last-job count. Scheduler clock deltas use only adjacent readings within each runtime.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C362-hydra-timer-comparison.py",
+      "sha256": "033b0ee268e860e120f12a692fb36eab4e66fc68e33b65a1572cf0eff3a4559e"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C362-hydra-timer-comparison.json",
+      "sha256": "9d39e391dd0ef0f13da4b9417d1984a76dfa70180d63d664237a74000afa8133"
+    },
+    "first_actor_invocation": {
+      "frames_and_last_job_counts": {"reloaded": [2116, 2020], "pcsx2": [2296, 1988]},
+      "elapsed_TIMER0_ticks_reloaded_pcsx2": [9443, 11973],
+      "frame_step_bits_reloaded_pcsx2": ["0x3f800000", "0x3f9f7951"],
+      "scale_seconds_bits_reloaded_pcsx2": ["0x3c888889", "0x3caa1b01"]
+    },
+    "first_shared_actor_job": {
+      "last_job_count": 2020,
+      "elapsed_TIMER0_ticks_reloaded_pcsx2": [9443, 9580],
+      "scale_seconds_bits_both": "0x3c888889"
+    },
+    "first_native_triple_at_same_job": {
+      "last_job_count": 2876,
+      "elapsed_TIMER0_ticks_reloaded_pcsx2": [9592, 9601],
+      "scale_seconds_bits_both": "0x3c888889",
+      "target_lookup_indices_reloaded_pcsx2": [5, 4]
+    },
+    "actor_pairs_by_same_last_job_count": 1394,
+    "pairs_with_equal_elapsed_TIMER0_ticks": 30,
+    "pairs_with_equal_scale_words": 391,
+    "pairs_with_equal_final_step_and_factors_and_different_scale_words": 3,
+    "independent_review": "The reviewer reproduced the last-write and timestamp links, selected samples and bounded within-runtime clock deltas."
+  },
+  "c363": {
+    "scope": "Observe the same producer from boot. At the first TIMER0 load, also read the count and timestamp already stored by the game's post-wait helper. Use consecutive jobs with one guest vblank increment and verify the preceding timer stamp before decomposing each elapsed interval.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C363-hydra-boot-clock.py",
+      "sha256": "8f3705eab1019a42954467f5b611f944801365bc8493372d41bf760a4fec23c7",
+      "offline_reproduction_argument": "--offline"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C363-hydra-boot-clock.zip",
+      "sha256": "b0632162906d92d7202c0601fdb81f7ee4475a9f088bd6900ec8b2078d5be9bb",
+      "summary_sha256": "bd26399e19bdb378afad3698e86888df31843362425e1f01f6feae626ef8cca2",
+      "bytes": 1183230
+    },
+    "guest_post_wait_TIMER0_read_PC": "0x0017a168",
+    "guest_post_wait_timestamp_store_PC": "0x0017a1c0",
+    "guest_post_wait_timestamp_and_vblank_count_RAM_words": ["0x00334f54", "0x00334f58"],
+    "writer_calls": {"reloaded": 3625, "pcsx2": 3414},
+    "first_writer_frame_and_guest_vblank_count": {"reloaded": [97, 94], "pcsx2": [307, 237]},
+    "qualified_consecutive_intervals": {"reloaded": 3623, "pcsx2": 3408},
+    "paired_by_same_last_job_count": 3408,
+    "paired_post_wait_intervals_equal": 53,
+    "paired_TIMER0_elapsed_ticks_equal": 56,
+    "unequal_TIMER0_elapsed_with_equal_post_wait_interval": 32,
+    "exact_C361_rows_at_and_after_frame_2050": {"reloaded": 14973, "pcsx2": 14786},
+    "first_comparable_interval": {
+      "last_job_count": 2,
+      "frame_labels_per_runtime": {"reloaded": [97, 98], "pcsx2": [307, 308]},
+      "before_first_scheduled_controller_event_at_frame": 600,
+      "post_wait_timestamp_delta_ticks": {"reloaded": 5247, "pcsx2": 6709},
+      "change_of_first_read_offset_ticks": {"reloaded": -574, "pcsx2": -197},
+      "preceding_writer_first_to_second_read_ticks": {"reloaded": 0, "pcsx2": 0},
+      "elapsed_TIMER0_ticks": {"reloaded": 4673, "pcsx2": 6512},
+      "scale_seconds_bits_both": "0x3c888889"
+    },
+    "first_reference_actor_read_job_1988": {
+      "post_wait_timestamp_delta_ticks": {"reloaded": 9603, "pcsx2": 11979},
+      "change_of_first_read_offset_ticks": {"reloaded": 0, "pcsx2": -6},
+      "elapsed_TIMER0_ticks": {"reloaded": 9603, "pcsx2": 11973}
+    },
+    "first_native_triple_job_2876": {
+      "post_wait_timestamp_delta_ticks": {"reloaded": 9592, "pcsx2": 9601},
+      "change_of_first_read_offset_ticks": {"reloaded": 0, "pcsx2": 0},
+      "scale_seconds_bits_both": "0x3c888889"
+    },
+    "independent_review": "GO for the sampled replay timing evidence. The reviewer independently verified the timestamp instruction, qualified interval counts, offsets using extended timer words and equality of the control projection. All comparisons of elapsed time use deltas within each replay."
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -1270,6 +1374,8 @@
     "C352–C353 preserve the control's stop, images and generator region for each arm. Reloaded also preserves its control's full state and PCM. PCSX2 preserves EE/IOP RAM, scratchpad and PAD with 14 of 16 checkpoint members matching. Image equality applies to each runtime's own control. The shared input is nominal, since raw frame labels and pad application phases differ. The game transition behind the cadence difference and campaign equivalence remain open.",
     "C354 extends the observed PCSX2 route past the native triple's last-job count. All sampled decisions skip the triple in that runtime. C355 pairs observed addresses, class, configuration and caller across different auxiliary objects.",
     "C357–C359 place the first subtraction difference and the later table selection at distinct points. The first two source vectors are bit-identical. Both first calls return before the counter test. A causal link to the later choice or gameplay is unverified. The table result applies to observed rows and reads for one actor. The newly retained log permits direct verification of the projection common to C354. Full prior traces were compared at collection.",
+    "C361–C362 link the actor's scale to the elapsed TIMER0 interval. Each runtime stores the second read for the next call. The separate previous-raw timer scratch word can change between calls. At job 2876 the scale is identical while the selected targets differ. The paired rows do not establish equivalent game state or the cause of the later target selection.",
+    "C363 measures differences between the game's post-wait timestamps and the changing phase of its later TIMER0 read. Individual wait durations remain outside the measurement. The first comparable pair is job 2. Absolute vblank counts and frame labels already differ, so the paired job identifies overlap in the selected counters.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]

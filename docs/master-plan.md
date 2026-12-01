@@ -292,7 +292,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   limiar independente já difere. Ambos retornam antes do teste do
   contador. O controle com um bit de guarda explica o resultado do
   Reloaded. O vínculo com a escolha posterior requer evidência própria.
-  [C317–C359](evidence/gow1-hydra-cadence-renderers.json).
+  O jogo deriva o fator de tempo do ator do intervalo entre a segunda
+  leitura de TIMER0 da chamada anterior e a primeira da atual. No job 2
+  do boot, antes do primeiro input agendado, o intervalo entre timestamps
+  pós-espera é 5.247/6.709 ticks. A fase da leitura seguinte leva a
+  4.673/6.512 ticks. No job 2.876, os dois fatores finais são iguais e os
+  alvos diferem. A duração da espera e o estado que determina a escolha
+  ainda precisam de evidência. [C317–C363](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
