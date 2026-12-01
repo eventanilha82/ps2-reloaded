@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "id": "C218-M5",
+  "date": "2026-11-30",
+  "game": "God of War II SCUS_974.81",
+  "reference": {
+    "runner": {
+      "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+      "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+    },
+    "core": {
+      "file": ".work/m5-headless-reference/2026-11-17/build/pcsx2/libPCSX2.a",
+      "sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "provenance": "PCSX2 2.8.2 x86_64, software GS at 1x, original EE recompiler"
+  },
+  "checkpointed_slot7_write": {
+    "file": "docs/evidence/gow2-typhon-slot7-reference-save.json",
+    "sha256": "7ff72e40567661961b5a41dd11b8899db0784a2fe67d1c70d50567ed84d40387"
+  },
+  "composed_cold_route": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-slot7-cold-composed/result.json",
+      "sha256": "fca616498e962dc9d7a4d5b0caf1fc6d2ed157a70ebad7d771293741664e9a86"
+    },
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-slot7-cold-composed/command.json",
+      "sha256": "3899efc335a0c0ea411d12b071f5cf84c3847b8e9230500e3e9b7550079a5e09"
+    },
+    "movie": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-slot7-cold-composed/Pad.p2m2",
+      "sha256": "606f8b6d2b3d510185d778d21333c719678f4a5828800975ae54ad54e3762c70"
+    },
+    "stop": [
+      25877,
+      127317596031,
+      "frame limit reached"
+    ],
+    "initial_snapshot": null,
+    "card_input": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/card.ps2",
+      "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+    },
+    "card_output": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-slot7-cold-composed/profile/PCSX2/memcards/private.ps2",
+      "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+    },
+    "process": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-slot7-cold-composed/run-process.json",
+      "sha256": "79a4493999ca4f3d6df39a9c66fd074cce9d60a1157bb2ae8bbbaff8875c3d79"
+    },
+    "phase_map": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-slot7-cold-composed-phase.json",
+      "sha256": "f80ba185e70d1a816fb49cc756ad419dc0cc2888a9b61272e2c1efbc75deb46f"
+    },
+    "source_segments": 41,
+    "shared_capture_matches_before_boundary": [
+      15,
+      15
+    ],
+    "shared_capture_matches_after_boundary": [
+      0,
+      90
+    ],
+    "first_different_common_capture_frame": 3600,
+    "terminal_EE_RAM_different_bytes_vs_checkpointed_write": 2681615,
+    "tutorial_open": {
+      "frame": 12600,
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-slot7-cold-composed/frames/God of War II_frame12600.png",
+      "sha256": "52937e69864866cdd1c48dda944cca0072803e4e5af58eee1bc970507eb88161"
+    },
+    "later_death_menu": {
+      "frame": 24800,
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-slot7-cold-composed/frames/God of War II_frame24800.png",
+      "sha256": "5e340d0d7a518ee339ac8e2c03cc31631c3d703bc14a44b3aae82489e4b529ff"
+    }
+  },
+  "reanchored_cold_route": {
+    "result": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-cold-resync-gaze/result.json",
+      "sha256": "3c90d91234e6f490d7b6ac8ce28edcc12a984665b8d7fceef769115ee4bf2ba4"
+    },
+    "command": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-cold-resync-gaze/command.json",
+      "sha256": "27b51ce9718768bbfbdf218437425134ea14b5e74fbf0464d8f319c6e43b8e23"
+    },
+    "movie": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-cold-resync-gaze/Pad.p2m2",
+      "sha256": "2f87d8183ffcc7cc43c124b0c81bfe2b8d656a8db9ce46d13baec40c73026c41"
+    },
+    "stop": [
+      16142,
+      79420227831,
+      "frame limit reached"
+    ],
+    "initial_snapshot": null,
+    "card_input": {
+      "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/card.ps2",
+      "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+    },
+    "card_output": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-cold-resync-gaze/profile/PCSX2/memcards/private.ps2",
+      "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+    },
+    "process": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-cold-resync-gaze/run-process.json",
+      "sha256": "6d8afb9150116f2a88357ed9c15cb4708587e54f9e65ea858bf6e51ef3b3af01"
+    },
+    "phase_map": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-cold-resync-gaze-phase.json",
+      "sha256": "683c15519e05cd5c71357529e6cdb084a463af45c585c20ec5d1aef6011c44b5"
+    },
+    "unchanged_movie_through_row": 12621,
+    "shared_capture_matches_through_frame_12600": [
+      62,
+      62
+    ],
+    "later_shared_capture_matches": [
+      0,
+      17
+    ],
+    "first_later_shared_difference_frame": 12800,
+    "petrification_exit": {
+      "frame": 12800,
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-cold-resync-gaze/frames/God of War II_frame12800.png",
+      "sha256": "b4669601094aa6098c29e5f4c4820695447f95221ad8f7b6a6998879c55637a5"
+    },
+    "finisher_prompt": {
+      "frame": 16100,
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c218-cold-resync-gaze/frames/God of War II_frame16100.png",
+      "sha256": "4376046ffb629d6b1e3d3614551a3ca4b8025e96f43a22bec2520fcd7871df24"
+    }
+  },
+  "first_boundary_neutral_control": {
+    "driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/c219-neutral-boundary.py",
+      "sha256": "fd3b0283d89f2841a1ee079fdeaded5a01ba7ce166edd3f9aad79b23eaa418d8"
+    },
+    "input_row_and_boundary": {
+      "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-phase.json",
+      "sha256": "d0431d499d9d7ab06160fc91d188a4adb2314a04bdd528d6661f87d9b9a74f87"
+    },
+    "cold": [
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-a/result.json",
+          "sha256": "3d4396128c30d181c7c9e24d07e86104c00fdca022501672c0d76e29fbba5683"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-a/command.json",
+          "sha256": "6e9dd6b3e7fda7665df5b9af1f3d221cf1e38ac225477ef5320b3eb8847bb124"
+        },
+        "movie": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-a/Pad.p2m2",
+          "sha256": "753d180512071f81128973912a4477e62e942d1056dee8037d9992c92572b82f"
+        },
+        "stop": [
+          3800,
+          18696106791,
+          "frame limit reached"
+        ],
+        "initial_snapshot": null,
+        "card_input": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/card.ps2",
+          "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+        },
+        "card_output": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-a/profile/PCSX2/memcards/private.ps2",
+          "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+        },
+        "process": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-a/run-process.json",
+          "sha256": "74fd0e0195b18e695d8263476a652f821c3a6e54609c2f2c0036bf2e1f1f0f40"
+        }
+      },
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-b/result.json",
+          "sha256": "a9d4963f23c1b44fbe4d0e07db080e9e19bfc13b38df413bf1fe591e01823f2a"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-b/command.json",
+          "sha256": "c5351e30094a3fb6fa9d6951f81c9b4d22cece69830e04470fd898fa9f75fd9c"
+        },
+        "movie": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-b/Pad.p2m2",
+          "sha256": "753d180512071f81128973912a4477e62e942d1056dee8037d9992c92572b82f"
+        },
+        "stop": [
+          3800,
+          18696106791,
+          "frame limit reached"
+        ],
+        "initial_snapshot": null,
+        "card_input": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/card.ps2",
+          "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+        },
+        "card_output": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-b/profile/PCSX2/memcards/private.ps2",
+          "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+        },
+        "process": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-cold-b/run-process.json",
+          "sha256": "8d780a224858f0c5e2505010d2034201afe34b867288ac729ec1209d1d8cebbe"
+        }
+      }
+    ],
+    "restored": [
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-a/result.json",
+          "sha256": "4b6a14fe98ebf03b0dfba768582f57991c0261afd8912ff8df2f42c7590dd675"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-a/command.json",
+          "sha256": "2cbf6d2ac50b4660794bc318deed50e612abec4ce43ec4b112fe2bbf7a459f2b"
+        },
+        "movie": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-a/Pad.p2m2",
+          "sha256": "78946060849877a5f549b0d0e55d18183c4466d5f28e59716aad9820c62bfbaf"
+        },
+        "stop": [
+          3800,
+          18696106791,
+          "frame limit reached"
+        ],
+        "initial_snapshot": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c204-fire-cold-load/profile/reference-end.p2s",
+          "sha256": "b5add3cbaba155996a937492619048fcb76fb487a62f4eac2cad2e4e28f1fdd5"
+        },
+        "card_input": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/card.ps2",
+          "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+        },
+        "card_output": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-a/profile/PCSX2/memcards/private.ps2",
+          "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+        },
+        "process": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-a/run-process.json",
+          "sha256": "f8cf98840cca7319dd8a5092edc4dfa156d251d6b1bc715bcb6297ea686904c7"
+        }
+      },
+      {
+        "result": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-b/result.json",
+          "sha256": "001cec6622bc2e7abcd91c108157ba6937e59958f1570d480c0f7505fce36317"
+        },
+        "command": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-b/command.json",
+          "sha256": "32b4943095d771c5377016718e56617094b1cf9b6016d91cc1e0ea749f22d23f"
+        },
+        "movie": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-b/Pad.p2m2",
+          "sha256": "78946060849877a5f549b0d0e55d18183c4466d5f28e59716aad9820c62bfbaf"
+        },
+        "stop": [
+          3800,
+          18696106791,
+          "frame limit reached"
+        ],
+        "initial_snapshot": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c204-fire-cold-load/profile/reference-end.p2s",
+          "sha256": "b5add3cbaba155996a937492619048fcb76fb487a62f4eac2cad2e4e28f1fdd5"
+        },
+        "card_input": {
+          "file": ".work/m5-campaign/2026-11-30/C194/n-c204-fire-continuous/card.ps2",
+          "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+        },
+        "card_output": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-b/profile/PCSX2/memcards/private.ps2",
+          "sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+        },
+        "process": {
+          "file": ".work/m5-campaign/2026-11-30/C194/r-c219-neutral-restore-b/run-process.json",
+          "sha256": "deb2dcd6aa9850e95ff48da6897ad456e475c9487099bd87d7082d8cdd7cafac"
+        }
+      }
+    ],
+    "statistics": {
+      "cold_repeat_matches": [
+        89,
+        89
+      ],
+      "restored_repeat_matches": [
+        9,
+        9
+      ],
+      "cold_vs_restored_matches": [
+        0,
+        9
+      ],
+      "first_shared_frame": 3440,
+      "cold_repeat_EE_RAM_different_bytes": 0,
+      "restored_repeat_EE_RAM_different_bytes": 0,
+      "cold_vs_restored_EE_RAM_different_bytes": 156087
+    }
+  },
+  "limits": [
+    "The first cold assembly reached the frame and cycle budget of the checkpointed write but did not write the card.",
+    "The reanchored sequence changes several controls together and reaches a finisher cue. It does not test isolated Cross causality or reach slot 7.",
+    "The exact-neutral comparison localizes a repeatable difference to continuation versus restoration in this interval. It does not identify the internal mechanism or establish cross-runtime timing parity."
+  ]
+}

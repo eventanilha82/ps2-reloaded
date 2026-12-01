@@ -377,6 +377,14 @@ open while independent work may continue.
   reach the Typhon's Cavernous Prison altar. A Reloaded write and a
   continuous route to the altar remain open.
   [C216](../evidence/gow2-typhon-slot7-reference-save.json).
+  The cold composition of all 41 segments reaches the same 25,877 frames
+  and cycles as the checkpointed write. It shows the death screen at frame
+  24,800 and reaches the limit with an unchanged card. Realigning the replay
+  to the cold-run petrification prompt reaches the first Gorgon's finisher cue.
+  A control with identical neutral controller bytes from frames 3,400 to
+  3,800 repeats images and RAM within each mode. Between continuous and
+  restored runs, all nine shared captures and 156,087 bytes of EE RAM differ.
+  [Replay and control](../evidence/gow2-typhon-cold-replay-phase.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

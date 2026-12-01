@@ -373,6 +373,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   PCSX2 e Reloaded recarregam esse cartão desde o boot e chegam ao altar de
   Typhon's Cavernous Prison. A gravação própria do Reloaded e a rota contínua
   até o altar seguem abertas. [C216](evidence/gow2-typhon-slot7-reference-save.json).
+  A montagem fria dos 41 trechos chega aos mesmos 25.877 quadros e ciclos da
+  gravação retomada. Passa pela tela de derrota no quadro 24.800 e atinge o
+  limite com o cartão intacto. O replay ajustado ao aviso de petrificação
+  da execução fria chega ao aviso de finalização da primeira Górgona.
+  Com os mesmos bytes de controle neutro entre os quadros 3.400 e 3.800, os pares
+  repetem imagens e RAM dentro de cada modo. Entre boot contínuo e retomada,
+  divergem as nove capturas comuns e 156.087 bytes da RAM do EE.
+  [Replay e controle](evidence/gow2-typhon-cold-replay-phase.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
