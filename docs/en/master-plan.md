@@ -240,9 +240,13 @@ open while independent work may continue.
   matches and the parent at index 7 already differs. At index 1 both
   runtimes preserve all 16 local translation bytes through the copy, with
   Y of −54.092514 and 0.840202 at the observed frames. The difference is
-  already present in the source memory for that copy. The pose generation
-  that filled that memory remains open.
-  [C317–C336](../evidence/gow1-hydra-cadence-renderers.json).
+  already present in the source memory for that copy. Both replays use
+  the same channel update routine and receive different times before its
+  first instruction. The first observed update is at +242 in Reloaded
+  and +355 in PCSX2. In emission order, all 88 PCSX2 updates use the same
+  samples and channel as the first 88 in Reloaded, with frame labels 112
+  or 113 later. The event behind the shift remains open.
+  [C317–C340](../evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -243,9 +243,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   A translação local desse índice coincide e a matriz do pai, índice 7,
   já difere. No índice 1, os dois runtimes copiam intactos os 16 bytes da
   translação local, com Y de −54,092514 e 0,840202 nos quadros observados.
-  A divergência já existe na memória de origem dessa cópia. A geração
-  da pose que preenche esses dados segue em investigação.
-  [C317–C336](evidence/gow1-hydra-cadence-renderers.json).
+  A divergência já existe na memória de origem dessa cópia. Os dois
+  replays usam a mesma rotina de atualização do canal e recebem tempos
+  diferentes antes da primeira instrução. A primeira atualização
+  observada ocorre em +242 no Reloaded e +355 no PCSX2. No comparativo
+  em ordem de emissão, as 88 atualizações do PCSX2 usam as mesmas amostras
+  e canal que as 88 primeiras do Reloaded, com rótulos 112 ou 113 quadros
+  depois. O evento que desloca a sequência segue em investigação.
+  [C317–C340](evidence/gow1-hydra-cadence-renderers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

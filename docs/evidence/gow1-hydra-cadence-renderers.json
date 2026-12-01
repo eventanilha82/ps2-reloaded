@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "C317-C336-M5",
+  "id": "C317-C340-M5",
   "date": "2026-12-01",
   "scope": "GoW I SCUS_973.99, upper-deck Hydra fight. Scheduling counters, renderer controls, full frames, guest HUD readbacks and selected EE writes.",
   "preceding_evidence": {
@@ -631,6 +631,108 @@
     },
     "closed_process_groups": 4
   },
+  "c337": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C337-hydra-translation-buffer-writes.py",
+      "sha256": "3bf64e1493917d6017c515ba59c6eff742b67b5b8b5dc6af8294c3fc68775ac8"
+    },
+    "receipts_and_trace": {
+      "file": ".work/m7-closeout/2026-12-01/C337-hydra-translation-buffer-writes.zip",
+      "sha256": "c0539e057ade2ddf3b0e9d3f433755293f95729a26dceddb2ddc75db07d7611a",
+      "summary_member": "summary.json",
+      "summary_sha256": "a7f16f9a7c0f21e89080ad0b3f10a175ee71e58c2e05b0ac02fec96303dc138f",
+      "trace_member": "native/C309-native-c330-trace/stderr.log"
+    },
+    "scope": "Private Reloaded watch of the three observed source vectors from C336.",
+    "diagnostic_runner_SHA256": "dffbff8fcbbef0ebebe728a575abd05e550c9f1edcf8885859c5b41136a89f8e",
+    "state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "half_open_watch_envelope": ["0x01951b20", "0x019522b0"],
+    "stores_in_envelope": 35338,
+    "source_columns": ["address", "first_consumer_relative_frame", "last_consumer_relative_frame", "stores_observed"],
+    "sources_in_consumption_order": [
+      ["0x01951da0", 0, 206, 0],
+      ["0x01951b20", 207, 218, 23],
+      ["0x019522a0", 219, 425, 257]
+    ],
+    "last_buffer_y_stores_with_RA_0x001144fc": 229,
+    "relative_frame_395_y_store": {
+      "address": "0x019522a4",
+      "runtime_context_PC": "0x00111760",
+      "return_address": "0x001144fc",
+      "before_after_words": ["0xc258f4cc", "0xc2585ebc"]
+    },
+    "static_call_matching_return_address": ["0x001144f4", "0x002311d8"],
+    "closed_process_groups": 2
+  },
+  "c338": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C338-hydra-translation-channel-update.py",
+      "sha256": "5b9673045c7a7bcff129a72ab133819d4bfd7dafa40326394e8f0a8abe45f83d"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C338-hydra-translation-channel-update.zip",
+      "sha256": "c020cb080b0ea891b73d4936bde856f388a9b6df9160871798e965741dc5e700",
+      "summary_member": "summary.json",
+      "summary_sha256": "b0b5434b191d4c6bf171170eea428b0c480fe97716e7d205c31d420351634b04"
+    },
+    "scope": "Private Reloaded GS/Metal 2x headless and PCSX2 software relinks. Record RAM and register values before addition and before the ordinary branches with SWC1 in their delay slots.",
+    "reloaded_diagnostic_runner_SHA256": "93542cec9f7a5fdef46c74974286b19ce7d2b72cdd30250c37a226f850c83578",
+    "pcsx2_diagnostic_runner_SHA256": "4f469f9746f91ae4df3c8392d9ec96adb42e7ffdc32510a963e3116664f3b773",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "delayslot_store_PCs_and_opcodes": [["0x00231404", "0xe4800000"], ["0x00231588", "0xe4600000"]],
+    "one_sample_and_two_sample_updates": {"reloaded": [184, 45], "pcsx2": [71, 17]},
+    "C337_exact_ordered_frame_address_old_and_new_matches": 229,
+    "selected_one_sample_update_columns": ["relative_frame", "signed_sample", "old_y_bits", "new_y_bits", "observed_f13_bits"],
+    "selected_one_sample_updates": {
+      "reloaded": [395, 150, "0xc258f4cc", "0xc2585ebc", "0x4049b01b"],
+      "pcsx2": [396, 63, "0x3f475776", "0x3f571774", "0x3fa45a35"]
+    },
+    "closed_process_groups": 4
+  },
+  "c339": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C339-hydra-animation-update-inputs.py",
+      "sha256": "b82d8d7969259a858b361304574ce835468e6d4d8149404cd7b16194b987e569"
+    },
+    "receipts_and_traces": {
+      "file": ".work/m7-closeout/2026-12-01/C339-hydra-animation-update-inputs.zip",
+      "sha256": "c49a2946820482492b182e0f9a3d2eb616074da5bfbb14eb9ae79524bb5b4592",
+      "summary_member": "summary.json",
+      "summary_sha256": "a398325bded523d6fa79c81a371787953bbf30b84bfa9620a85a5b2dd866a6fb"
+    },
+    "scope": "Add a probe before the first instruction of the routine while repeating the C338 probes and matching each observed update to its entry.",
+    "reloaded_diagnostic_runner_SHA256": "e540dab6cd0392e3564acfec2502287393b2273b46a626fcbdc955f227e880de",
+    "pcsx2_diagnostic_runner_SHA256": "4f05263f761f245a52bc5d97eafd0a016b3843da159d8b9d4369253c50bda92c",
+    "reloaded_state_PCM_stop_card_VU_and_guest_readbacks_match_C320_in_both_arms": true,
+    "pcsx2_unchanged_members_vs_stock_C320_in_each_arm": [13, 16],
+    "pcsx2_clock_HUD_PAD_stop_and_card_match_C320_in_both_arms": true,
+    "entry_PC_and_word": ["0x002311d8", "0x3c013f80"],
+    "C338_unchanged_before_and_after_records": {"reloaded": 458, "pcsx2": 176},
+    "matched_entries": {"reloaded": 229, "pcsx2": 88},
+    "one_sample_updates_preserving_entry_f13": {"reloaded": 184, "pcsx2": 71},
+    "entry_f13_bits_in_selected_cases": {"reloaded_at_395": "0x4049b01b", "pcsx2_at_396": "0x3fa45a35"},
+    "closed_process_groups": 4
+  },
+  "c340": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C340-hydra-animation-phase.py",
+      "sha256": "fa55a8088feeecd70c7b29e97e6a992e25c2632780047b8e90b9e72aea4b4fb4"
+    },
+    "result": {
+      "file": ".work/m7-closeout/2026-12-01/C340-hydra-animation-phase.json",
+      "sha256": "1972afb94b45d67151ecae2f45891cfbeb423bf62c248998395ea7776cbf5a39"
+    },
+    "scope": "Offline comparison in emission order. Pair the first 88 of 229 Reloaded updates with all 88 PCSX2 updates using their recorded frame labels.",
+    "first_observed_relative_frames": {"reloaded": 242, "pcsx2": 355},
+    "pairs_matching_PC_signed_samples_and_channel": 88,
+    "selected_input_words_match_in_all_pairs": 10,
+    "selected_input_words": ["a0+0..15", "a2+0..15", "a3+0..7"],
+    "pairs_by_relative_frame_label_offset_PCSX2_minus_Reloaded": {"112": 7, "113": 81},
+    "max_absolute_input_end_time_difference": 0.00020360946655273438,
+    "max_absolute_accumulated_y_difference": 0.0005668401718139648
+  },
   "card_copy_sha256_before_and_after": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
   "limits": [
     "The absolute counter differences are present at the earliest retained post-load snapshots. Their origin remains open.",
@@ -646,6 +748,8 @@
     "C333 observes the low word, the runtime PC context and its frame label. C332 reads the four words in a separate replay. The order of the two observations within the shared frame remains open.",
     "C334 observes the matrix store at the exact guest PC. It matches the separate C332 reads by four words and frame label. The double-precision calculation checks the composition using each replay's operands. Equal-input bitwise VU equivalence remains outside this check.",
     "C336 traces the copy that feeds the index-1 local translation. The source memory already differs. The motion selection and the calculation that filled that memory remain open.",
+    "C337 traces the source writes the watch observed. A zero count in one buffer is limited to those write paths and that replay.",
+    "C338–C339 trace the selected channel update and its input times. C340 compares the prefix in emission order. Its frame-label offset and numerical differences characterize this observed sequence. The trigger and source of the shift, general EE timing and campaign equivalence remain open.",
     "Saved-frame and capture labels refer to different observation points.",
     "Window transitions, physical audio, timing beyond the sampled counters and sustained performance require separate qualification."
   ]
