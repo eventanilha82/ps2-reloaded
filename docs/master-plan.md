@@ -334,9 +334,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   legado repete 223 com e sem Start. No combate, a leitura em f8104 dá
   2 golpes e medidor 91 no pacote atual, e a de f8108 dá 0 e 96 no PCSX2.
   Ao omitir Quadrado e Triângulo na arena, ambos registram 0 e 100 com a
-  mesma cadência de captura. O primeiro desvio nas chamadas do gerador
-  no pacote atual segue aberto.
+  mesma cadência de captura.
   [C374](evidence/gow1-hydra-cold-combat.json).
+  O rastreio confirma 223 chamadas ao gerador com as duas entradas no
+  pacote anterior. No atual, confirma 223 com Start e 157 sem Start, com
+  o primeiro chamador diferente na 135ª. As 157 chamadas sem Start
+  coincidem em ordem e valor com o início da referência longa do PCSX2,
+  com rótulos de quadro diferentes. A condição do primeiro desvio e o
+  resultado do combate sem Start seguem abertos.
+  [C375](evidence/gow1-hydra-cold-rng-trace.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

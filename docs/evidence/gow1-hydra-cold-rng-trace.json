@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "C375-M5",
+  "date": "2026-12-02",
+  "workspace_commit_during_test": "d5c5388879762e9c7ff60b0582857dcdd73ee674",
+  "scope": "GoW I SCUS_973.99, cold menu-to-altar replays in Metal 2× without a window, comparing calls to the original game's generator in two macOS ARM64 packages with and without the same Start pulse.",
+  "evidence": {
+    "file": ".work/m7-closeout/2026-12-01/C375-hydra-cold-rng-trace.zip",
+    "sha256": "d77ede74934c1eb0ca78745196b647ef0d86a0790ed194ecb3031c6e641a781f",
+    "bytes": 2721884,
+    "members": 131,
+    "report": "result.json",
+    "report_sha256": "3136117e77a82286ae0e6a96df9b6444dc44021c57e412040a510955ae56112c",
+    "driver": ".work/m7-closeout/2026-12-01/C375-hydra-cold-rng-trace.py",
+    "driver_sha256": "9454c4e4e5fd99dc109a71b2bb5976a62dc4049ff95614870dab7f7514ba1b8d",
+    "extended_reference_driver": ".work/m7-closeout/2026-12-01/C375-extended-reference.py",
+    "extended_reference_driver_sha256": "d45ac2ae045180786ea73c8f93d9f9e33aa7b86facc6529b17e011a791e109f5"
+  },
+  "packages": {
+    "before_vblank_fix": {
+      "source_commit": "338dd28983e5672ed1f3d00388f91ddbf497e0ee",
+      "archive_sha256": "1bb57fb7fb96a25f45eff759c5141a18a0d130482d5b88f80af7b634f5f8c67e",
+      "stock_runner_sha256": "8aaae6fad51ba416a43168116f23a52cd9c1011abc92c18806ddf84e13e4a58a",
+      "snapshot_version": 27,
+      "start_draws": 223,
+      "no_start_draws": 223,
+      "shared_ordered_calls_between_inputs": 223
+    },
+    "current": {
+      "source_commit": "311863c9569f29d49a6498176972e49a367eb683",
+      "archive_sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+      "stock_runner_sha256": "ffb0c79b45d75cf5da143a0b5f9ece2fa857ad03690b2527a68d12b66ae2e84c",
+      "snapshot_version": 37,
+      "start_draws": 223,
+      "no_start_draws": 157,
+      "shared_ordered_calls_between_inputs": 134
+    },
+    "equal_build_inputs": [
+      "discovery_sha256", "tools", "generated_sha256", "ELF_sha256",
+      "GS_source_archive_sha256", "GS_resources", "GS_libraries"
+    ],
+    "shared_ordered_calls_between_packages": {"start": 223, "no_start": 134}
+  },
+  "controls": {
+    "schedule_delta": "300:start:6",
+    "replays_from_frame_zero": 8,
+    "stock_probe_pairs": 4,
+    "closed_process_groups": 40,
+    "probe": "Same C352 read-only probe at four checked guest instructions. Each build relinks one diagnostic AOT object with the other link inputs preserved and the matched Mach-O load commands and rpaths of its stock runner.",
+    "retail_iso_read_only": true,
+    "initial_runtime_snapshot": false,
+    "altar_capture_frame": 3120,
+    "reload_stop_frame": 3121,
+    "reload_stop_reason": "frame limit reached",
+    "identical_within_each_stock_probe_pair": [
+      "stop, frame and EE cycles", "full snapshot SHA-256", "guest memory reads",
+      "unchanged test memory card SHA-256", "capture and preview SHA-256",
+      "PCM SHA-256 and 2499296 stereo sample frames at 48 kHz"
+    ],
+    "VU1_interpreted_calls_per_replay": 0,
+    "scratch_RAM_bytes": 2147483648
+  },
+  "first_changed_caller_in_current_package": {
+    "ordinal_one_based": 135,
+    "start": {"frame": 2972, "return_address": "0x001cc50c", "caller": "0x001cc50c"},
+    "no_start": {"frame": 2976, "return_address": "0x0013e684", "caller": "0x001d0be4"},
+    "value_bits_in_both": "0x3ebc89e4",
+    "counts_by_resolved_caller": {
+      "column_order": ["before with Start", "before without Start", "current with Start", "current without Start"],
+      "0x001cc50c": [21, 21, 21, 0],
+      "0x001cc518": [21, 21, 21, 0],
+      "0x001cc524": [21, 21, 21, 0],
+      "0x001d0be4": [151, 151, 151, 148],
+      "other_callers": [9, 9, 9, 9]
+    }
+  },
+  "pcsx2": {
+    "comparison_fields": ["return address", "resolved caller", "value bits"],
+    "analogue_center": 128,
+    "short_reference_C352": {
+      "file": ".work/m7-closeout/2026-12-01/C352-hydra-cold-rng.zip",
+      "sha256": "852976dc926f11d2579c2ca9f38a70f7b2c7c54d7f4f38035ec9b0f3cdb5dca6",
+      "stop_frame": 3121,
+      "calls_in_each_reference_schedule": 124,
+      "matching_current_prefix_with_each_same_schedule": 124
+    },
+    "extended_no_start_reference_C354": {
+      "file": ".work/m7-closeout/2026-12-01/C354-hydra-altar-branch.zip",
+      "sha256": "d9db859c00cafeb3f820d91e7afffa7694c6bb68da2ff9438ae27a60330f20e5",
+      "trace_member": "reference/C139-ref-c354-altar-trace/run.log",
+      "stop_frame": 3721,
+      "stop_EE_cycle": 18307441911,
+      "stop_reason": "frame limit reached",
+      "reference_calls": 222,
+      "matching_current_no_start_prefix": 157,
+      "matching_frame_labels_in_prefix": 0,
+      "reference_frame_at_ordinal_135": 3234,
+      "reference_frame_at_ordinal_157": 3354,
+      "current_frame_at_ordinal_157": 3075
+    }
+  },
+  "limits": "These prefixes qualify call order and returned bits over the measured route. Frame timing, the condition that selects the first changed caller, causation by a single runtime change, and combat behavior under the no-Start schedule remain open."
+}

@@ -330,9 +330,15 @@ open while independent work may continue.
   repeats 223 with and without Start. In combat, the current package shows
   2 hits and a meter value of 91 at f8104. PCSX2 shows 0 and 96 at f8108.
   Omitting Square and Triangle in the arena leaves 0 and 100 in both
-  runtimes at the same capture cadence. The first divergence in calls to
-  the generator in the current package remains open.
+  runtimes at the same capture cadence.
   [C374](../evidence/gow1-hydra-cold-combat.json).
+  The trace confirms 223 calls to the generator with either input schedule
+  in the earlier package. In the current package it confirms 223 with
+  Start and 157 without, with the first caller change at call 135. All 157
+  no-Start calls match the longer PCSX2 reference prefix in order and value,
+  with different frame labels. The condition behind the first caller
+  change and combat with the no-Start schedule remain open.
+  [C375](../evidence/gow1-hydra-cold-rng-trace.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
