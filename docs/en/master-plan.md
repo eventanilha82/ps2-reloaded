@@ -968,6 +968,16 @@ stretched output does not satisfy the requirement.
   from the pinned inputs with access to installation C295 blocked.
   IPU DMA passes at Metal 1×/2× with 208 bytes checked per scale.
   [C360](../evidence/macos-338dd28-candidate.json).
+  The ARM64 ZIP built from `main` at `311863c` passes a fresh installation
+  with pinned inputs on a prepared Mac. GoW I and II rebuild from ISO and
+  complete 1,500 headless frames at Metal 1×/2×. Runner origins report
+  snapshot v37. All 4,882 files remain intact after the tests, and the
+  verifier rejects a payload change. All eleven binaries support ARM64
+  and pass strict signature verification. The original IPU DMA fixture
+  matches three cases and 208 bytes at each scale. The package uses local
+  ad hoc signing. Interactive acceptance, installation on another Mac and
+  notarization remain open.
+  [C369](../evidence/macos-311863c-candidate.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

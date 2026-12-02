@@ -977,6 +977,16 @@ esticar a saída não atende ao critério.
   fixados, com o acesso à instalação C295 bloqueado. O IPU DMA passa
   em Metal 1×/2× com 208 bytes conferidos por escala.
   [C360](evidence/macos-338dd28-candidate.json).
+  O ZIP ARM64 da `main` em `311863c` passa na instalação nova com os insumos
+  fixados em um Mac preparado. GoW I e II recompilam das ISOs e completam
+  1.500 quadros em Metal 1×/2× sem janela. Os recibos de origem indicam
+  snapshot v37. Os 4.882 arquivos permanecem íntegros após os testes, e
+  o verificador rejeita uma alteração de conteúdo. Os onze binários
+  têm ARM64 e passam pela verificação estrita de assinatura. A fixture
+  própria do IPU DMA confere três casos e 208 bytes em cada escala.
+  O pacote tem assinatura local ad hoc. Homologação interativa,
+  instalação em outro Mac e notarização seguem abertas.
+  [C369](evidence/macos-311863c-candidate.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

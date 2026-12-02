@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "id": "C369-M7",
+  "date": "2026-12-01",
+  "scope": "Prepared macOS ARM64 host, fresh offline extraction, direct-ISO AOT and headless GS/Metal boots.",
+  "source_commit": "311863c9569f29d49a6498176972e49a367eb683",
+  "source_worktree_clean": true,
+  "version": "0.1.0",
+  "archive": {
+    "file": "dist/ci/macos-aarch64/311863c9569f29d49a6498176972e49a367eb683-1796169960465925000/ps2-reloaded-macos-arm64-1796169545391521000.zip",
+    "sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+    "bytes": 48710105
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/311863c9569f29d49a6498176972e49a367eb683-1796169960465925000/candidate-receipt.json",
+    "sha256": "7f8737f3591370a305ee09c832a20c0f65ed6fc143e3bf65fc3ce5b9bd1ff5d2",
+    "bytes": 1182
+  },
+  "qualification": {
+    "file": ".work/m7-closeout/2026-12-01/C369-macos/qualification.zip",
+    "sha256": "1af5a0eaee431144775a339d4d9df15d62e683b54f3b2770d9091cefe6ea9fcf",
+    "bytes": 143538
+  },
+  "drivers": {
+    "as_run": {
+      "file": ".work/m7-closeout/2026-12-01/C369-macos/qualify-executed.py",
+      "sha256": "23f965a196c146252780f226ca1cd0777f1b19adbaa26efd86ea2cf6d4ebb7e9",
+      "bytes": 20408
+    },
+    "reproduction": {
+      "file": ".work/m7-closeout/2026-12-01/C369-macos/qualify.py",
+      "sha256": "aacc176c68c38c50964f303974b6e67718aa7c9649d75f326519de9086085f78",
+      "bytes": 19902
+    },
+    "retention": {
+      "file": ".work/m7-closeout/2026-12-01/C369-macos/retain_verified.py",
+      "sha256": "6e9c85e27d8f4b9eb0ba6448624ccd8ad17fc99986066d37f9454012ee73c86d",
+      "bytes": 2019
+    },
+    "retention_control": {
+      "file": ".work/m7-closeout/2026-12-01/C369-macos/check-retention.py",
+      "sha256": "f72f286bd2f271b3eca328537e6daf9605fb39dd5093a75a5fe24c1fbb9d16e0",
+      "bytes": 2494
+    },
+    "retention_result": {
+      "file": ".work/m7-closeout/2026-12-01/C369-macos/retention-controls.json",
+      "sha256": "bd7e032f874de7a65b875f0b182e2c7b57b444ee96bca5ff24072e7db5133003",
+      "bytes": 140
+    }
+  },
+  "prepared_inputs": {
+    "archive_sha256": "1bb57fb7fb96a25f45eff759c5141a18a0d130482d5b88f80af7b634f5f8c67e",
+    "source_commit": "338dd28983e5672ed1f3d00388f91ddbf497e0ee"
+  },
+  "installation": {
+    "new_extraction": true,
+    "offline_bootstrap": true,
+    "producer_and_checkout_denied": true,
+    "pinned_source_checkouts_seeded": 3,
+    "pinned_cache_inputs_seeded": 2,
+    "package_files_before_and_after": 4882,
+    "zip_members_checked": 4883,
+    "nested_gs_source_members_checked": 2934,
+    "private_prefix_occurrences": 0,
+    "tampered_payload_rejected": true,
+    "process_records": 31,
+    "expected_checkout_denials": 3,
+    "scratch_capacity_bytes": 2147483648,
+    "scratch_detached": true
+  },
+  "code": {
+    "launcher_sha256": "6620d7113214b9c981725203978c3026de11088c49d9f8d3155cf99d3989d5cc",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "all_mach_o_members_arm64_capable": true,
+    "strictly_verified_mach_o_members": 11,
+    "nested_inventory": {
+      "file": ".work/m7-closeout/2026-12-01/C369-macos/nested-code.json",
+      "sha256": "c7bd0154606935a6f6c9c656c9bb78c074b3e199149c115ccc36d7a0587a0b70",
+      "bytes": 1971
+    }
+  },
+  "retail_metal": {
+    "scales": [
+      1,
+      2
+    ],
+    "spu2": "pcsx2",
+    "titles": {
+      "gow1": {
+        "serial": "SCUS_973.99",
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "runner_sha256": "086ceec7429dabaa1b704b2cac13f059a7ed91e1289a4acf4809caaf650363f7",
+        "origin_sha256": "dbe8a809bee27dc45a3c9287b40852e50ab39699b575b03440bdd97e49abfae8",
+        "origin_snapshot_format": 37,
+        "discovery_stop": "frame limit reached",
+        "frames_per_scale": 1500,
+        "ee_cycles_per_scale": 7383114367,
+        "stop": "frame limit reached",
+        "interpreted_vu1_calls_per_scale": 0,
+        "source_iso_size_mtime_preserved": true,
+        "copied_card_sha256": null
+      },
+      "gow2": {
+        "serial": "SCUS_974.81",
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "runner_sha256": "7f282f5156a603fb015e0f8ba3b8cfc7ad7ac9fca9855e38c036d0b79980975e",
+        "origin_sha256": "445c4c2cfd0385a43de2a3736c9a3bb9327d53cfedd14a02e599505ad1727a3e",
+        "origin_snapshot_format": 37,
+        "discovery_stop": "frame limit reached",
+        "frames_per_scale": 1500,
+        "ee_cycles_per_scale": 7383114361,
+        "stop": "frame limit reached",
+        "interpreted_vu1_calls_per_scale": 0,
+        "source_iso_size_mtime_preserved": true,
+        "copied_card_sha256": "510a553e980a18231451872691e4ede94338e7e005bbe1c886e2265e37f41210"
+      }
+    }
+  },
+  "synthetic_ipu_dma": {
+    "scales": [
+      1,
+      2
+    ],
+    "cases_per_scale": 3,
+    "mailbox_bytes_per_scale": 208,
+    "mailbox_sha256": "749f12ba823cca31dc4bd4786624276b4d4553d4968cb2f996b2c4ffab02e5bc"
+  },
+  "remaining_acceptance": [
+    "retail progression and save/load from this package",
+    "physical controller and audio",
+    "window lifecycle and sustained FPS",
+    "unprepared macOS host and install/update gate",
+    "Apple Developer ID/notarization",
+    "current Linux and Windows package runs"
+  ]
+}
