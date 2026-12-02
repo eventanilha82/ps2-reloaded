@@ -978,6 +978,14 @@ stretched output does not satisfy the requirement.
   ad hoc signing. Interactive acceptance, installation on another Mac and
   notarization remain open.
   [C369](../evidence/macos-311863c-candidate.json).
+  A manual same-path update from `338dd28` to `311863c` preserves 16,248
+  private entries and the cached runners for both GoWs. After overlay,
+  both reopen their v27 caches at Metal 1×/2× without rebuilding. Each
+  1,500-frame headless run matches the EE cycles and preserves its card.
+  Preflight rejects a payload change on either side before copying.
+  In-game save loading, interrupted-copy recovery for this pair, and
+  installation on another machine retain separate acceptance criteria.
+  [C370](../evidence/macos-311863c-update.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

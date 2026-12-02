@@ -220,6 +220,12 @@ e `.tools/` permanecem no mesmo local. O procedimento manual
 sobre payload íntegro foi qualificado no mesmo caminho; não é um atualizador
 automático. [Escopo](evidence/macos-gs4-update.json).
 
+O par `338dd28` → `311863c` segue esse procedimento no Mac ARM64 preparado.
+A sobreposição preserva 16.248 entradas privadas, incluindo os caches AOT
+v27 e os cartões dos dois GoWs. As duas CLIs executam os mesmos runners em
+Metal 1×/2×. Os ciclos EE por título coincidem nas oito aberturas headless
+com limite de 1.500 quadros. [C370](evidence/macos-311863c-update.json).
+
 Se a cópia for interrompida, a instalação pode conter arquivos de duas
 versões e recusar a conferência inicial. Para repará-la, mantenha o pacote
 de entrada íntegro e extraído separadamente, encerre os processos da

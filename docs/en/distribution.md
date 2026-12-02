@@ -221,6 +221,12 @@ The overlay uses macOS `ditto`; `.work/`, `.cache/` and `.tools/` stay at the
 same paths. The manual same-path procedure over intact payload is qualified; it is not
 an automatic updater. [Scope](../evidence/macos-gs4-update.json).
 
+The `338dd28` → `311863c` pair follows this procedure on the prepared
+ARM64 Mac. The overlay preserves 16,248 private entries, including the
+v27 AOT caches and both GoWs’ memory cards. Both CLIs use the same runners
+at Metal 1×/2×. EE cycles match by title across eight headless boots with
+1,500-frame limits. [C370](../evidence/macos-311863c-update.json).
+
 An interrupted copy can leave files from two versions and fail the initial
 installed check. To repair it, retain the intact incoming package in a
 separate extraction, stop the installation's processes and reapply it at

@@ -987,6 +987,14 @@ esticar a saída não atende ao critério.
   O pacote tem assinatura local ad hoc. Homologação interativa,
   instalação em outro Mac e notarização seguem abertas.
   [C369](evidence/macos-311863c-candidate.json).
+  A atualização manual de `338dd28` para `311863c` no mesmo caminho
+  preserva 16.248 entradas privadas e os runners dos dois GoWs. Após a
+  sobreposição, ambos reabrem os caches v27 em Metal 1×/2× sem recompilar:
+  mesmos ciclos EE em 1.500 quadros sem janela, com cartões intactos.
+  A verificação anterior à cópia recusa alteração em cada lado.
+  Carregamento de save pelo jogo, recuperação de cópia interrompida nesse
+  par e instalação em outra máquina seguem com aceite próprio.
+  [C370](evidence/macos-311863c-update.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

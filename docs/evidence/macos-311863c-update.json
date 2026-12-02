@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "id": "C370-M7",
+  "date": "2026-12-01",
+  "scope": "Manual same-path update between exact ARM64 ZIPs on a prepared Mac. Direct retail ISO cache reopening.",
+  "packages": {
+    "previous": {
+      "source_commit": "338dd28983e5672ed1f3d00388f91ddbf497e0ee",
+      "archive_sha256": "1bb57fb7fb96a25f45eff759c5141a18a0d130482d5b88f80af7b634f5f8c67e",
+      "launcher_sha256": "b3a4485092755ba74619543a8aa5a4456daeca1666d6d824979c5c0be131aac8",
+      "package_files": 4871,
+      "archive": {
+        "file": "dist/ci/macos-aarch64/338dd28983e5672ed1f3d00388f91ddbf497e0ee-1796146971434008000/ps2-reloaded-macos-arm64-1796122914906251000.zip",
+        "sha256": "1bb57fb7fb96a25f45eff759c5141a18a0d130482d5b88f80af7b634f5f8c67e",
+        "bytes": 48640094
+      },
+      "candidate_receipt": {
+        "file": "dist/ci/macos-aarch64/338dd28983e5672ed1f3d00388f91ddbf497e0ee-1796146971434008000/candidate-receipt.json",
+        "sha256": "693b2608f1ce23576a1f0da65e41102003231001816973f0c2e4b6d39364a7f9",
+        "bytes": 1041
+      }
+    },
+    "updated": {
+      "source_commit": "311863c9569f29d49a6498176972e49a367eb683",
+      "archive_sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+      "launcher_sha256": "6620d7113214b9c981725203978c3026de11088c49d9f8d3155cf99d3989d5cc",
+      "package_files": 4882,
+      "archive": {
+        "file": "dist/ci/macos-aarch64/311863c9569f29d49a6498176972e49a367eb683-1796169960465925000/ps2-reloaded-macos-arm64-1796169545391521000.zip",
+        "sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+        "bytes": 48710105
+      },
+      "candidate_receipt": {
+        "file": "dist/ci/macos-aarch64/311863c9569f29d49a6498176972e49a367eb683-1796169960465925000/candidate-receipt.json",
+        "sha256": "7f8737f3591370a305ee09c832a20c0f65ed6fc143e3bf65fc3ce5b9bd1ff5d2",
+        "bytes": 1182
+      }
+    }
+  },
+  "qualification": {
+    "file": ".work/m7-closeout/2026-12-01/C370-macos-update/qualification.zip",
+    "sha256": "370b42797109c3bba19fb5f923c6dbd4e0c57a9ceca1f15f17ae9b686e14a92f",
+    "bytes": 142439
+  },
+  "drivers": {
+    "as_run": {
+      "file": ".work/m7-closeout/2026-12-01/C370-macos-update/qualify-executed.py",
+      "sha256": "3280770167b4f50ea12df2efdaeb93cd701129c67a66e1d58b7ed437920c46b7",
+      "bytes": 18278
+    },
+    "reproduction": {
+      "file": ".work/m7-closeout/2026-12-01/C370-macos-update/qualify.py",
+      "sha256": "f48d092f91f2d09d208ba9eedc2c24868e4f7e012e3c49251b3fa0674e36bcf2",
+      "bytes": 18261
+    },
+    "proof_commit": {
+      "file": ".work/m7-closeout/2026-12-01/C370-macos-update/proof_zip.py",
+      "sha256": "886680885ded7bab9d0a0cc87161feebade3b1822fc3b3fbfb5d9d48575c0ab0",
+      "bytes": 775
+    },
+    "proof_control": {
+      "file": ".work/m7-closeout/2026-12-01/C370-macos-update/check-proof.py",
+      "sha256": "d366bb25cb38f9dfdddd6e332e418fcbaa7ec50e77a5ca9ccab6c2fd46f867cf",
+      "bytes": 1287
+    },
+    "proof_control_result": {
+      "file": ".work/m7-closeout/2026-12-01/C370-macos-update/proof-controls.json",
+      "sha256": "2896b79e465522b057e2734e2a1cb39907d63f54162d704143d78e175cc26b86",
+      "bytes": 105
+    }
+  },
+  "procedure": {
+    "pinned_source_checkouts_seeded": 3,
+    "bootstrap_offline": true,
+    "same_install_path": true,
+    "incoming_and_installed_payload_controls_rejected": true,
+    "checkout_read_denied": true,
+    "retired_managed_entries_in_pair": 0,
+    "process_groups_closed": 32,
+    "expected_nonzero_groups": 3,
+    "scratch_detached": true
+  },
+  "preservation": {
+    "private_during_overlay": {
+      "entries": 16248,
+      "sha256": "9fa7effc992ec9fda10f6ac1fc6cf520dc237bfd9c419b842b337b8783a8439b"
+    },
+    "registered_and_persistent_during_boots": {
+      "entries": 1735,
+      "sha256": "96ca2f7bcdc2cbcf62808bb78cdf334fd7420a53e9e635834415c63979958ef0"
+    },
+    "original_iso_size_mtime_unchanged": true,
+    "original_cards_unchanged": true
+  },
+  "runs": {
+    "native_backend": "Metal",
+    "spu2_mixer": "PCSX2",
+    "mode": "headless",
+    "frames_per_boot": 1500,
+    "scales": [
+      1,
+      2
+    ],
+    "total_boots": 8,
+    "rebuilds_during_update": 0,
+    "origin_snapshot_format": 27,
+    "stop": "frame limit reached",
+    "interpreted_vu1_calls_per_boot": 0,
+    "host_errors_per_boot": 0,
+    "games": {
+      "gow1": {
+        "pre_and_post_runner_sha256": "c3cc710a4bb42ed6ac17fb3dd3bde8de5cc4500727ff58e8b2c9079ab2efbe22",
+        "ee_cycles_in_each_boot": 7383114367,
+        "gs_qwords_by_scale": {
+          "1": 188170876,
+          "2": 188170876
+        },
+        "copied_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "card_bytes": 8650752
+      },
+      "gow2": {
+        "pre_and_post_runner_sha256": "0d99c7051ad45da97a8f1242afd72f27443899abdfcde3b04f5b6920a48075b3",
+        "ee_cycles_in_each_boot": 7383114367,
+        "gs_qwords_by_scale": {
+          "1": 284551396,
+          "2": 284551396
+        },
+        "copied_card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "card_bytes": 8650752
+      }
+    }
+  },
+  "remaining_acceptance": [
+    "retail in-game save/load and campaign",
+    "interrupted update at these revisions",
+    "clean and unattended installation on another macOS host",
+    "signed distribution and notarization",
+    "current Linux and Windows package execution",
+    "physical input, audio, window and performance"
+  ]
+}
