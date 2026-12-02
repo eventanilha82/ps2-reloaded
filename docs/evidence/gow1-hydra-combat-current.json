@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "id": "C373-M5",
+  "date": "2026-12-02",
+  "scope": "GoW I upper-deck Hydra from a fixed C307 v27 checkpoint in two extracted macOS ARM64 packages at headless Metal 2x with dummy audio. A fresh PCSX2 2.8.2 software GS replay uses its independent C307 checkpoint and the same relative C309 controls.",
+  "vblank_source_commit": "b3c5053",
+  "inputs": {
+    "native_origin_frame": 7679,
+    "reference_origin_frame": 7683,
+    "native_seed_v27_sha256": "054660671df1365f63160a66a3952275429d112fe5f392877476a1f09e0d1866",
+    "reference_seed_sha256": "ae4b9b1c46656e0de6e1ab11a8122b03a6e571efb02a3b783f8887343d75d23a",
+    "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "retained_seed_pair": {
+      "file": ".work/m7-closeout/2026-12-01/C314-hydra-control-seeds.zip",
+      "sha256": "b5261b74010b587330ec52d1d06fa6dda9b4ef8c47d18dd133f532f7d2f19bbb",
+      "bytes": 36187349
+    },
+    "reference_movie_source": {
+      "file": ".work/m7-closeout/2026-12-01/C306-C309-evidence.zip",
+      "sha256": "be2435e2c88b80548a57f3acf8577961fec55755f2b122c045cfde958af39728",
+      "bytes": 601047
+    },
+    "native_movie_source": {
+      "file": ".work/m7-closeout/2026-12-01/C317-hydra-combat-cadence.zip",
+      "sha256": "744b3f6f0d4d3f3a11f488143be671919db602c5be7804b40c8f5995cdd36c68",
+      "bytes": 106764
+    },
+    "history": {
+      "file": ".work/m7-closeout/2026-12-01/C320-hydra-guest-hud.zip",
+      "sha256": "d6a36cc7c64dbace19ea24d96eedca8fac76592220e7f935b496caee353b2168",
+      "bytes": 67888
+    },
+    "negative_control": "Omit only the Square and Triangle pulses, preserving both L1 pulses and all three axis segments."
+  },
+  "common_native_build": {
+    "equal": {
+      "reused_discovery_sha256": true,
+      "tools": true,
+      "generated_sha256": true,
+      "GS_resources": true,
+      "GS_libraries": true,
+      "source_archive_sha256": true,
+      "elf_sha256": true
+    },
+    "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "generated_inputs_sha256": "72b5e09bfbadf372ff51a358825444e1fdb13299704841a95feb8f158aa6d1b8",
+    "discovery_sha256": "36fc15da81993a41856be3e3dec90d7d730254baddc5a612617dd0d1f4d4a22f",
+    "GS_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+  },
+  "HUD_columns": [
+    "relative_frame",
+    "HitCounter_Value",
+    "EnemyMeter_Value2"
+  ],
+  "native": {
+    "before": {
+      "source_commit": "338dd28983e5672ed1f3d00388f91ddbf497e0ee",
+      "archive": {
+        "file": "dist/ci/macos-aarch64/338dd28983e5672ed1f3d00388f91ddbf497e0ee-1796146971434008000/ps2-reloaded-macos-arm64-1796122914906251000.zip",
+        "sha256": "1bb57fb7fb96a25f45eff759c5141a18a0d130482d5b88f80af7b634f5f8c67e",
+        "bytes": 48640094
+      },
+      "launcher_sha256": "b3a4485092755ba74619543a8aa5a4456daeca1666d6d824979c5c0be131aac8",
+      "runner_sha256": "68f4a0c370a048a8d4cf69309e3f048be4101167ddb4f80fad3bb7eab5d45164",
+      "runner_origin_sha256": "7d3ea661966039e67a7b616dbc966b420f041eff2b067e790f5eb7eb1bf457d8",
+      "GS_component_origin_sha256": "e934d2914b667e8ba2c0cef4603f69b3427c926f14b857aab2f8e0e26ced6c84",
+      "output_snapshot_version": 27,
+      "HUD_by_cut": [
+        [
+          396,
+          0,
+          100
+        ],
+        [
+          397,
+          2,
+          91
+        ],
+        [
+          401,
+          2,
+          91
+        ],
+        [
+          425,
+          2,
+          91
+        ],
+        [
+          469,
+          0,
+          91
+        ]
+      ],
+      "HUD_without_attacks_at_425": [
+        0,
+        100
+      ],
+      "attack_at_425": {
+        "snapshot_frame": 8104,
+        "snapshot_ee_cycle": 39872637725,
+        "stop_frame": 8105,
+        "stop_ee_cycle": 39877557843,
+        "EE_RAM_sha256": "d691032bfe6252b0afaa12def82dfa083828cb51b90c6eb3bab1f1e7ba342cce",
+        "selected_pad_packet": "ffef8080808000000000ff00000000000000",
+        "scheduled_offsets_cycles_from_vblank_start": {
+          "GS_VSINT": null,
+          "EE_end": 412351,
+          "IOP_end": 412351
+        }
+      }
+    },
+    "current": {
+      "source_commit": "311863c9569f29d49a6498176972e49a367eb683",
+      "archive": {
+        "file": "dist/ci/macos-aarch64/311863c9569f29d49a6498176972e49a367eb683-1796169960465925000/ps2-reloaded-macos-arm64-1796169545391521000.zip",
+        "sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+        "bytes": 48710105
+      },
+      "launcher_sha256": "6620d7113214b9c981725203978c3026de11088c49d9f8d3155cf99d3989d5cc",
+      "runner_sha256": "737b47ea604f539cb553bcbad32bfe83559cbffd3e5e52e2ade1c9bce54db103",
+      "runner_origin_sha256": "1d6ec3da159385c496c98ece4255d655e1162a0d309c1d69dd82602c7e5e5266",
+      "GS_component_origin_sha256": "27902347d07bcafc1c2fe476201e2ca1db66e291c33abf44f3103195d92602e0",
+      "output_snapshot_version": 37,
+      "HUD_by_cut": [
+        [
+          396,
+          0,
+          100
+        ],
+        [
+          397,
+          2,
+          91
+        ],
+        [
+          401,
+          2,
+          91
+        ],
+        [
+          425,
+          2,
+          91
+        ],
+        [
+          469,
+          0,
+          91
+        ]
+      ],
+      "HUD_without_attacks_at_425": [
+        0,
+        100
+      ],
+      "attack_at_425": {
+        "snapshot_frame": 8104,
+        "snapshot_ee_cycle": 39872637725,
+        "stop_frame": 8105,
+        "stop_ee_cycle": 39877557845,
+        "EE_RAM_sha256": "e2e75d3b368d502c8ab43638d8a4a9cb244fa3eb800aeb5c33a99934b0d9c281",
+        "selected_pad_packet": "ffef8080808000000000ff00000000000000",
+        "scheduled_offsets_cycles_from_vblank_start": {
+          "GS_VSINT": 65601,
+          "EE_end": 421724,
+          "IOP_end": 421724
+        }
+      }
+    }
+  },
+  "reference_at_425": {
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "with_attacks": [
+      425,
+      0,
+      100
+    ],
+    "without_attacks": [
+      425,
+      0,
+      100
+    ],
+    "snapshot_and_stop_frame": 8108,
+    "stop_ee_cycle": 39892009005,
+    "C320_repeat_with_attacks": {
+      "matching_members": 13,
+      "total_members": 16,
+      "different_members": [
+        "GS.bin",
+        "PCSX2 Internal Structures.dat",
+        "SPU2.bin"
+      ]
+    }
+  },
+  "verification": {
+    "native_replays": 12,
+    "reference_replays": 2,
+    "process_groups_closed": 32,
+    "original_card_and_ISO_preserved": true,
+    "native_vu1_interpreted_calls": 0,
+    "native_GS_host_errors": 0,
+    "RAM_scratch_detached": true,
+    "previews_at_relative_425": {
+      "before_with_attacks": {
+        "member": "logs/before-425.png",
+        "sha256": "d94e2421e36a3881161c9db89492d8a960ef9729f23834c0f393b4e33a98d009"
+      },
+      "before_without_attacks": {
+        "member": "logs/before-no-attacks-425.png",
+        "sha256": "7aef945085a97ca3c97c214470cebb4b0e57903d671c23e31dfb022acbcb12c8"
+      },
+      "current_with_attacks": {
+        "member": "logs/current-425.png",
+        "sha256": "700ff520ef748d61c585e81cebaac236e847db263224ff87ac4d824a661dae92"
+      },
+      "current_without_attacks": {
+        "member": "logs/current-no-attacks-425.png",
+        "sha256": "dd7371ce4386d707a216678db3d6b7436a98a4c3805f243b30853adce1097a50"
+      }
+    }
+  },
+  "reproduction": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C373-hydra-current-combat.py",
+      "sha256": "3a3178d5e3f510ab2f2aec9753d22a904292922b97e4569b84fa3b5859ee4248",
+      "bytes": 16833
+    },
+    "private_zip": {
+      "file": ".work/m7-closeout/2026-12-01/C373-hydra-current-combat.zip",
+      "sha256": "9375dff3b21ccbae0a2cf659450b631929e7e2afaada2bb2fb71589a04d3dd12",
+      "bytes": 1908093
+    },
+    "result_member": "result.json",
+    "result_sha256": "4b36d3545774d108c6fa657fbe057c94908ecf4e3b1de4b51ca0eee78f017a6b",
+    "commands_and_logs": "logs/",
+    "disk_policy": "Serial execution on a single disposable two-GiB RAM volume."
+  },
+  "limits": [
+    "EnemyMeter_Value2 monitors the HUD. The entity's internal health requires separate sampling.",
+    "The event columns contain scheduled deadlines in the saved state. Actual interrupt delivery can differ.",
+    "The two native arms import the same older checkpoint. A cold boot with the current runtime could produce a different starting state.",
+    "The PCSX2 checkpoint has its own guest state and frame origin. Physical audio, input and performance are outside the test."
+  ]
+}

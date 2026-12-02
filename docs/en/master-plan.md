@@ -316,6 +316,13 @@ open while independent work may continue.
   The changing phase after the handler accounts for most of the gap in
   this pair. Work before the wait and the target selection remain open.
   [C317–C364](../evidence/gow1-hydra-cadence-renderers.json).
+  From the same v27 checkpoint, the ARM64 packages before and after the
+  VBlank fix repeat the HUD transition from 0 hits and a meter value of 100
+  at +396 to 2 hits and 91 at +397. At +425, PCSX2 and the controls without
+  attacks report 0 and 100. The saved state from the current package records
+  VSINT and VBlank end deadlines at +65,601/+421,724 cycles from VBlank
+  start. The effect on the checkpoint's formation from cold boot remains
+  open. [C373](../evidence/gow1-hydra-combat-current.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

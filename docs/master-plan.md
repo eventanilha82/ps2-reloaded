@@ -320,6 +320,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   duas leituras pós-espera em 1.216.385. A variação de fase após o
   handler explica a maior parcela nesse par. O trabalho anterior à
   espera e a escolha do alvo seguem abertos. [C317–C364](evidence/gow1-hydra-cadence-renderers.json).
+  Com o mesmo checkpoint v27, os pacotes ARM64 antes e depois da correção
+  do VBlank repetem a transição do HUD de 0 golpes e medidor 100 em +396
+  para 2 golpes e 91 em +397. Em +425, o PCSX2 e os controles sem ataques
+  registram 0 e 100. No estado salvo pelo pacote atual, os prazos ficam
+  a +65.601 ciclos para VSINT e +421.724 para o fim, a partir do início do
+  VBlank. O efeito sobre a formação do checkpoint desde o boot a frio segue aberto.
+  [C373](evidence/gow1-hydra-combat-current.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
