@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "id": "C372-M5-M7",
+  "date": "2026-12-02",
+  "scope": "Cold in-game writing and reading of copied retail cards on prepared macOS at Metal 2x.",
+  "archive": {
+    "file": "dist/ci/macos-aarch64/311863c9569f29d49a6498176972e49a367eb683-1796169960465925000/ps2-reloaded-macos-arm64-1796169545391521000.zip",
+    "sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+    "bytes": 48710105
+  },
+  "launcher_sha256": "6620d7113214b9c981725203978c3026de11088c49d9f8d3155cf99d3989d5cc",
+  "package_source_commit": "311863c9569f29d49a6498176972e49a367eb683",
+  "workspace_commit_during_test": "76feecca50dd0caf0f08fc5fc46285e65e1dd845",
+  "private_proof": {
+    "file": ".work/m7-closeout/2026-12-01/C372-macos-card-roundtrip/qualification.zip",
+    "sha256": "eaa270d36df9d4be5bd832900acb78317edd36ea0ee3a3a94a1078365397e1ba",
+    "bytes": 3857698
+  },
+  "driver": {
+    "file": ".work/m7-closeout/2026-12-01/C372-macos-card-roundtrip/session.py",
+    "sha256": "5652ade8d2770c10bb4f67007274515d8fa261fda894b2b7234ae5f3c888fc95",
+    "bytes": 14075
+  },
+  "setup": {
+    "pinned_sources_prepared_offline": true,
+    "runtime_subprocess_network_and_checkout_denied": true,
+    "managed_payload_verified_before_and_after": true,
+    "profiles_refreshed_through_packaged_cli": true,
+    "discovery_reuse_verified": true,
+    "ram_scratch_bytes": 2147483648,
+    "scratch_detached": true,
+    "closed_process_groups": 21,
+    "cold_aot_cases": 8
+  },
+  "reproduction": {
+    "recorded_inputs_and_stops": "result.json",
+    "command_receipts": "logs/*-process.json",
+    "gow1_card_override": {
+      "file": ".work/m5-slot-interop/2026-11-18/native-roundtrip-slot3-01/card.ps2",
+      "sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+      "bytes": 8650752
+    },
+    "when": "Mount a byte-identical RAM copy of the historical three-save card before gow1-slot4-empty. The initial four-save card is used for the two navigation probes."
+  },
+  "games": {
+    "gow1": {
+      "save_name": "Shipwrecked Vessel",
+      "starting_save_index": 3,
+      "new_save_index": 4,
+      "new_save_play_time": "0:20:23",
+      "physical_card_slot": 1,
+      "runner_sha256": "2e42bd2e67dd423c07a4b5b0820a68b3f028dca767649389d945d75bacc8fde2",
+      "runner_origin_sha256": "6e56c9a516349b2e552fa5383b1e198bf30c5b17af60923ee19c9bad3b993578",
+      "card_input_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+      "written_card_sha256": "4f4daefe294bb48837c42e626402d7f5b0d0d861f240b0a62b880adbbd61c885",
+      "cold_reloaded_card_sha256": "4f4daefe294bb48837c42e626402d7f5b0d0d861f240b0a62b880adbbd61c885",
+      "written_card_private_archive_member": "logs/gow1-new-save-private.ps2",
+      "bytes_changed": 1006,
+      "page_spans_528_changed": 16,
+      "write_control": {
+        "confirmation_added": "4200:cross:10",
+        "both_stop_frame": 4801,
+        "control_bytes_changed": 0,
+        "preconfirmation_capture_sha256": "8e3f7f6c21ec732d79ece7bd892ff692161a05f63658c7374de0af2b6bd85c33"
+      },
+      "vu1_interpreted_calls": {
+        "control": 44252,
+        "write": 44252,
+        "reload": 41507
+      },
+      "witnesses": {
+        "empty_before_confirmation": {
+          "frame": 4000,
+          "member": "logs/gow1-slot4-empty-04000.png",
+          "sha256": "3b34db940eb1ca16dfec1729a782c9af95dac6a1d0ab305ffef5be903fae9bc2",
+          "shows": "Empty save entry selected"
+        },
+        "written": {
+          "frame": 4400,
+          "member": "logs/gow1-write-new-04400.png",
+          "sha256": "2b32ae7cd642c50ef33c0a9b9b4eb5eddd6b7812e2af32460a49e0bf5e7ea27b",
+          "shows": "Save Complete"
+        },
+        "same_new_entry_selected": {
+          "frame": 1560,
+          "member": "logs/gow1-reload-new-01560.png",
+          "sha256": "da5ec34fcb880887854bdca03a29512106177b692e5cfa44a47e65c127bffe18",
+          "shows": "Shipwrecked Vessel, slot 4, 0:20:23"
+        },
+        "loaded": {
+          "frame": 1800,
+          "member": "logs/gow1-reload-new-01800.png",
+          "sha256": "2c0feae685abe2687053ceed8e2e9a7b1774f199b141b0d6f5accc6545068c18",
+          "shows": "Load Complete"
+        },
+        "gameplay_at_altar": {
+          "frame": 3120,
+          "member": "logs/gow1-reload-new-03120.png",
+          "sha256": "1187fdbc8b4e9a90a146236832f550d04d284d3a7c0104368b42b0b09776c155",
+          "shows": "Playable character at the save altar"
+        }
+      }
+    },
+    "gow2": {
+      "save_name": "Return from Hades",
+      "starting_save_index": 4,
+      "new_save_index": 5,
+      "new_save_play_time": "0:59:53",
+      "physical_card_slot": 1,
+      "runner_sha256": "4daadc3f7cc7dcabb426bd414f60c8c3f30a80cd83541371890982bda9e1d018",
+      "runner_origin_sha256": "a758d08646349f179a98e1e0105495b39fefb77a93f8a3376b18ef37adf744c7",
+      "card_input_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "written_card_sha256": "ca830668d0e83919986c2fdf16d6f11b002cfbed4623df37c5efba7602ebf114",
+      "cold_reloaded_card_sha256": "ca830668d0e83919986c2fdf16d6f11b002cfbed4623df37c5efba7602ebf114",
+      "written_card_private_archive_member": "logs/gow2-new-save-private.ps2",
+      "bytes_changed": 10710,
+      "page_spans_528_changed": 46,
+      "write_control": {
+        "confirmation_added": "3050:cross:8",
+        "both_stop_frame": 3601,
+        "control_bytes_changed": 0,
+        "preconfirmation_capture_sha256": "2cc7d274be575b08623d68780cf739e52b12e0b318ff3e6d1c4c39e4a982b3ea"
+      },
+      "vu1_interpreted_calls": {
+        "control": 0,
+        "write": 0,
+        "reload": 0
+      },
+      "witnesses": {
+        "empty_before_confirmation": {
+          "frame": 3000,
+          "member": "logs/gow2-save-selector-03000.png",
+          "sha256": "a4049fa8d82124f40a9d6f848f27d98e321873b98facd1f797c6be5721ac7efe",
+          "shows": "Empty save entry selected"
+        },
+        "written": {
+          "frame": 3200,
+          "member": "logs/gow2-write-new-03200.png",
+          "sha256": "d9f43c3fab2e65b7cb2199d0a472d76cb81b7fb06c204cb93c695b5767936b07",
+          "shows": "Save Complete"
+        },
+        "same_new_entry_selected": {
+          "frame": 1050,
+          "member": "logs/gow2-reload-new-01050.png",
+          "sha256": "36d6ad4d73956a8b88faac7a60a5ee4a31871d4291bb73689304fc936bdfe846",
+          "shows": "Return from Hades, slot 5, 0:59:53"
+        },
+        "loaded": {
+          "frame": 1400,
+          "member": "logs/gow2-reload-new-01400.png",
+          "sha256": "8a1f136547bdefd14e2a1c15408e4c70f9aee84accc1e4b527fabcb8b265c44a",
+          "shows": "Load Complete"
+        },
+        "gameplay_at_altar": {
+          "frame": 2100,
+          "member": "logs/gow2-reload-new-02100.png",
+          "sha256": "870444e36405c67f06a669999c61011849dfc0537a5eea320599dae485ce7789",
+          "shows": "Playable character at the save altar"
+        }
+      }
+    }
+  },
+  "remaining_acceptance": [
+    "interactive input, physical audio, frame pacing and window transitions",
+    "campaign coverage, independent reference or previous runner validation for these new card files",
+    "separate clean-host and cross-platform release qualification"
+  ]
+}

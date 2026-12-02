@@ -993,8 +993,15 @@ stretched output does not satisfy the requirement.
   remain intact and the runners write v37 snapshots. Compared with the v27
   runners, cycles match for GoW I and differ by two for GoW II. Captures and
   PCM differ in both titles. The launcher also makes separate boots of the
-  refreshed artifacts. Writing a new save with this package and interactive
-  acceptance remain open. [C371](../evidence/macos-311863c-slot4-menu-load.json).
+  refreshed artifacts. [C371](../evidence/macos-311863c-slot4-menu-load.json).
+  The launcher in a fresh extraction of the same ZIP refreshes both profiles.
+  The runners write to empty slots on test cards, slot four in Shipwrecked
+  Vessel (GoW I) and slot five in Return from Hades (GoW II). Each game
+  reports `Save Complete`, loads the new file in a fresh process and returns
+  to its altar. Controls without confirmation and the reloads preserve every
+  card byte. The tests use headless Metal 2× and dummy audio. GoW I uses the
+  VU1 interpreter on this route. Interactive acceptance remains open.
+  [C372](../evidence/macos-311863c-card-roundtrip.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with

@@ -1002,9 +1002,16 @@ esticar a saída não atende ao critério.
   As cópias dos cartões ficam intactas e os runners escrevem snapshots v37.
   Nas comparações com os runners v27, os ciclos coincidem no GoW I e diferem
   em dois no GoW II. As capturas e o PCM divergem nos dois jogos. A CLI faz
-  boots separados nos mesmos artefatos após a renovação. Gravar um novo save
-  com este pacote e homologar a operação interativa continuam no plano.
+  boots separados nos mesmos artefatos após a renovação.
   [C371](evidence/macos-311863c-slot4-menu-load.json).
+  A CLI extraída do mesmo ZIP renova os dois perfis. Os runners gravam em
+  slots vazios de cartões de teste, o quarto em Shipwrecked Vessel (GoW I) e
+  o quinto em Return from Hades (GoW II). Cada jogo mostra `Save Complete`,
+  carrega o novo arquivo em um processo independente e volta ao altar. Os
+  controles sem a confirmação e as recargas mantêm os cartões byte a byte.
+  A prova usa Metal 2× sem janela e áudio dummy. GoW I aciona o intérprete
+  VU1 nesse trecho. O aceite interativo segue aberto.
+  [C372](evidence/macos-311863c-card-roundtrip.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede
