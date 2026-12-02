@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "id": "C371-M5-M7",
+  "date": "2026-12-02",
+  "scope": "Retail fourth saves loaded from their menus on a prepared macOS ARM64 host, at GS/Metal 2x with dummy audio.",
+  "archive": {
+    "file": "dist/ci/macos-aarch64/311863c9569f29d49a6498176972e49a367eb683-1796169960465925000/ps2-reloaded-macos-arm64-1796169545391521000.zip",
+    "sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+    "bytes": 48710105
+  },
+  "launcher_sha256": "6620d7113214b9c981725203978c3026de11088c49d9f8d3155cf99d3989d5cc",
+  "package_source_commit": "311863c9569f29d49a6498176972e49a367eb683",
+  "workspace_commit_during_test": "11a4aabe83dfca5e9e7fe348cf44109ae5a68433",
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-01/C371-macos-slot4/qualification.zip",
+    "sha256": "273c2571ff818d4c07e4db86fb6034c84593ef363668433a1c73803046cfa812",
+    "bytes": 2342747
+  },
+  "drivers": {
+    "executed": {
+      "file": ".work/m7-closeout/2026-12-01/C371-macos-slot4/qualify-executed.py",
+      "sha256": "5fcd064dc505f271e4fda5da892204d1c2023da3e8e66d9f4bf834ec4152ffab",
+      "bytes": 14816
+    },
+    "reproduction": {
+      "file": ".work/m7-closeout/2026-12-01/C371-macos-slot4/qualify.py",
+      "sha256": "92650ce8e2507449d8540ad07d1a62e8575e0c84caa01f20eb244a0094a9c974",
+      "bytes": 15058
+    }
+  },
+  "installation": {
+    "pinned_sources_prepared_offline": true,
+    "network_and_checkout_denied": true,
+    "managed_payload_verified_before_and_after": true,
+    "archive_and_launcher_sha256_unchanged": true,
+    "refreshed_historical_profiles_by_packaged_cli": true,
+    "reused_discovery_verified": true,
+    "scratch_detached": true,
+    "closed_groups": 21
+  },
+  "execution": {
+    "direct_runner_cold_replays": 6,
+    "original_capture_dimensions": [
+      1024,
+      896
+    ],
+    "historical_profiles_distinct_from_C370_overlay": true,
+    "separate_public_launcher_boots": {
+      "frames_per_title": 120,
+      "same_refreshed_runners": true,
+      "cards": "new, unformatted"
+    },
+    "actual_new_snapshot_family": 37,
+    "actual_retained_snapshot_family": 27,
+    "interpreted_vu1_calls": 0,
+    "host_errors": 0,
+    "cards_unchanged": true,
+    "games": {
+      "gow1": {
+        "save_name": "The Hydra Attacks",
+        "save_index": 4,
+        "physical_card_slot": 1,
+        "capture_frame": 3120,
+        "retail_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "retained_discovery_entries": 437,
+        "cycles": {
+          "retained_v27": 15355679765,
+          "refreshed_v37": 15355679765,
+          "without_confirmation": 15355679761
+        },
+        "runner_sha256": {
+          "retained_v27": "1eec8db87a6412f36e2d9c24cf66430a3b3c87e1c83893a11f61f5ec4a6ccaa2",
+          "refreshed_v37": "de461059d62e9918273bace2a8dffcbe6d2229c6551e5c775eeea239147ab3b9"
+        },
+        "historical_route_sha256": "4f91e2b5b64664910f655cbffd07978322280369eb9a9a8bc8a730c21fb2f8c4",
+        "historical_replay_sha256": "ed102ee50a2d589a983202ae1c5a2c851ea4bd21a07b3376bce0d0736b2aaac6",
+        "confirmation_pulses_omitted": 2,
+        "historical_capture_exact": {
+          "retained_v27": true,
+          "refreshed_v37": false
+        },
+        "output_pcm": {
+          "matching_sample_frame_count": 2499296,
+          "identical_pcm_sha256": false
+        },
+        "visual": {
+          "confirmed_scene_in_both_runs": "Kratos at the Hydra altar, with the R2 prompt",
+          "negative_scene": "The same fourth save selected on the load-file menu",
+          "retained_vs_refreshed_preview": {
+            "preview_dimensions": [
+              512,
+              448
+            ],
+            "changed_pixels": 56713,
+            "total_pixels": 229376,
+            "mean_abs_rgb_channel_error_0_255": 0.796863,
+            "max_rgb_channel_error": 48
+          },
+          "refreshed_vs_no_confirmation_preview": {
+            "preview_dimensions": [
+              512,
+              448
+            ],
+            "changed_pixels": 228864,
+            "total_pixels": 229376,
+            "mean_abs_rgb_channel_error_0_255": 66.728017,
+            "max_rgb_channel_error": 255
+          },
+          "pictures_sha256": {
+            "retained-v27": "e64b4e84ad9603a19085c13268a62c24ecbf034535494254139b3dd26e691637",
+            "packaged-v37": "7b70be3c92e66730e517308e75c4a95c26c00a00119080914ca7d2a44847bb1d",
+            "no-confirm": "bb5a6dd5c3eab56058325c092e91026047b7dadcca9893cea480aacecc4a4663"
+          }
+        }
+      },
+      "gow2": {
+        "save_name": "Return from Hades",
+        "save_index": 4,
+        "physical_card_slot": 1,
+        "capture_frame": 2100,
+        "retail_card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "retained_discovery_entries": 412,
+        "cycles": {
+          "retained_v27": 10337157364,
+          "refreshed_v37": 10337157362,
+          "without_confirmation": 10337157363
+        },
+        "runner_sha256": {
+          "retained_v27": "e5a197075a17016d4047e6f9ea6d042a3dd9d0e984bd418b9a9f2ecc5c5fd784",
+          "refreshed_v37": "84c244583e8236af72a5ad6cff063b1fb53a0dfffbcd7f6e60359734eb44fb5c"
+        },
+        "historical_route_sha256": "984cd5a67109da8055882fd8e5eb9f101e31f46f3248bf6023d50feeaa29adf4",
+        "historical_replay_sha256": "05ee749b1b21675bc213b38c881021fec583cdf64702305c3eb27f54ad124b16",
+        "confirmation_pulses_omitted": 1,
+        "historical_capture_exact": {
+          "retained_v27": true,
+          "refreshed_v37": false
+        },
+        "output_pcm": {
+          "matching_sample_frame_count": 1682480,
+          "identical_pcm_sha256": false
+        },
+        "visual": {
+          "confirmed_scene_in_both_runs": "Kratos at the terrace altar, with the R1 prompt",
+          "negative_scene": "The same fourth save selected on the load-file menu",
+          "retained_vs_refreshed_preview": {
+            "preview_dimensions": [
+              512,
+              448
+            ],
+            "changed_pixels": 189760,
+            "total_pixels": 229376,
+            "mean_abs_rgb_channel_error_0_255": 1.983162,
+            "max_rgb_channel_error": 169
+          },
+          "refreshed_vs_no_confirmation_preview": {
+            "preview_dimensions": [
+              512,
+              448
+            ],
+            "changed_pixels": 229375,
+            "total_pixels": 229376,
+            "mean_abs_rgb_channel_error_0_255": 50.177778,
+            "max_rgb_channel_error": 251
+          },
+          "pictures_sha256": {
+            "retained-v27": "14e7562b3dffdcfb5adfb31cc7df7b3258a0b0fe21d22ce819301449348d014e",
+            "packaged-v37": "d557340a1c29191914301accb45b04aa681bf95a2127954e5ac074ce6f0e8629",
+            "no-confirm": "7d8756c1a64d7576f54416101a23856ec7fc4d70cb5d5a5589685bead033048b"
+          }
+        }
+      }
+    }
+  },
+  "remaining_acceptance": [
+    "write and reload a new in-game save through this packaged runtime",
+    "broader campaign and independent timing/pixel equivalence",
+    "physical input, audio, window and sustained performance",
+    "installation on another Mac, notarization, current Linux/Windows packages"
+  ]
+}

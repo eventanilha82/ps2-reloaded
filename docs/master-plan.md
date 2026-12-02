@@ -995,6 +995,16 @@ esticar a saída não atende ao critério.
   Carregamento de save pelo jogo, recuperação de cópia interrompida nesse
   par e instalação em outra máquina seguem com aceite próprio.
   [C370](evidence/macos-311863c-update.json).
+  A CLI do ZIP `311863c` preserva a descoberta ao renovar dois perfis
+  históricos com `refresh-runtime`. Em Metal 2×, os runners renovados
+  carregam pelo menu o quarto save de The Hydra Attacks e Return from Hades.
+  Ao omitir a confirmação, cada jogo mantém o mesmo save destacado no menu.
+  As cópias dos cartões ficam intactas e os runners escrevem snapshots v37.
+  Nas comparações com os runners v27, os ciclos coincidem no GoW I e diferem
+  em dois no GoW II. As capturas e o PCM divergem nos dois jogos. A CLI faz
+  boots separados nos mesmos artefatos após a renovação. Gravar um novo save
+  com este pacote e homologar a operação interativa continuam no plano.
+  [C371](evidence/macos-311863c-slot4-menu-load.json).
 - [x] Preparar o primeiro build pelo pacote Mac: ZIP de origem limpa, bootstrap
   público e builds GoW II→GoW I sem AOT anterior de cada título. Descoberta
   de 12.000 frames por jogo, registro e cache 1×/2× com checkout/Homebrew/rede

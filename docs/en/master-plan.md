@@ -986,6 +986,15 @@ stretched output does not satisfy the requirement.
   In-game save loading, interrupted-copy recovery for this pair, and
   installation on another machine retain separate acceptance criteria.
   [C370](../evidence/macos-311863c-update.json).
+  The launcher from ZIP `311863c` preserves discovery when refreshing two
+  historical profiles with `refresh-runtime`. At Metal 2×, refreshed runners
+  load the fourth save for The Hydra Attacks and Return from Hades from their
+  menus. Omitting confirmation keeps the same saves highlighted. Card copies
+  remain intact and the runners write v37 snapshots. Compared with the v27
+  runners, cycles match for GoW I and differ by two for GoW II. Captures and
+  PCM differ in both titles. The launcher also makes separate boots of the
+  refreshed artifacts. Writing a new save with this package and interactive
+  acceptance remain open. [C371](../evidence/macos-311863c-slot4-menu-load.json).
 - [x] Prepare the first build through the Mac package: clean-source ZIP, public
   bootstrap and GoW II→GoW I builds without previous per-title AOT. Each game
   completes 12,000-frame discovery, registration and cached 1×/2× boots with
