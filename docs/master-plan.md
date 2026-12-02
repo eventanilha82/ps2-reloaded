@@ -325,8 +325,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   para 2 golpes e 91 em +397. Em +425, o PCSX2 e os controles sem ataques
   registram 0 e 100. No estado salvo pelo pacote atual, os prazos ficam
   a +65.601 ciclos para VSINT e +421.724 para o fim, a partir do início do
-  VBlank. O efeito sobre a formação do checkpoint desde o boot a frio segue aberto.
+  VBlank. Esse ensaio usa o estado anterior como ponto de partida.
   [C373](evidence/gow1-hydra-combat-current.json).
+  As rotas contínuas desde o menu chegam ao combate nos dois runtimes.
+  No altar, os estados do gerador correspondem a 223 passos do modelo no
+  pacote ARM64 atual e a 127 no PCSX2. Ao retirar Start da abertura, duas
+  execuções do pacote atual chegam ao mesmo altar com 157 passos. O runner
+  legado repete 223 com e sem Start. No combate, a leitura em f8104 dá
+  2 golpes e medidor 91 no pacote atual, e a de f8108 dá 0 e 96 no PCSX2.
+  Ao omitir Quadrado e Triângulo na arena, ambos registram 0 e 100 com a
+  mesma cadência de captura. O primeiro desvio nas chamadas do gerador
+  no pacote atual segue aberto.
+  [C374](evidence/gow1-hydra-cold-combat.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -321,8 +321,18 @@ open while independent work may continue.
   at +396 to 2 hits and 91 at +397. At +425, PCSX2 and the controls without
   attacks report 0 and 100. The saved state from the current package records
   VSINT and VBlank end deadlines at +65,601/+421,724 cycles from VBlank
-  start. The effect on the checkpoint's formation from cold boot remains
-  open. [C373](../evidence/gow1-hydra-combat-current.json).
+  start. This experiment starts from the earlier state.
+  [C373](../evidence/gow1-hydra-combat-current.json).
+  Continuous replays from the menu reach combat in both runtimes. At the
+  altar, the generator state matches 223 model steps for the current ARM64
+  package and 127 for PCSX2. With the opening Start press omitted, two runs
+  of the current package reach that altar with 157 steps. The legacy runner
+  repeats 223 with and without Start. In combat, the current package shows
+  2 hits and a meter value of 91 at f8104. PCSX2 shows 0 and 96 at f8108.
+  Omitting Square and Triangle in the arena leaves 0 and 100 in both
+  runtimes at the same capture cadence. The first divergence in calls to
+  the generator in the current package remains open.
+  [C374](../evidence/gow1-hydra-cold-combat.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

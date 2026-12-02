@@ -1,0 +1,413 @@
+{
+  "schema": 1,
+  "id": "C374-M5",
+  "date": "2026-12-02",
+  "scope": "GoW I SCUS_973.99. Cold boots from frame zero load The Hydra Attacks from an in-game memory card and follow the altar, chests, net and deck into Hydra combat. The retail inputs were read only.",
+  "workspace_commit_during_test": "a1c07a3",
+  "native_package": {
+    "archive": {
+      "file": "dist/ci/macos-aarch64/311863c9569f29d49a6498176972e49a367eb683-1796169960465925000/ps2-reloaded-macos-arm64-1796169545391521000.zip",
+      "sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+      "bytes": 48710105
+    },
+    "source_commit": "311863c9569f29d49a6498176972e49a367eb683",
+    "launcher_sha256": "6620d7113214b9c981725203978c3026de11088c49d9f8d3155cf99d3989d5cc",
+    "runners": {
+      "legacy": {
+        "snapshot_version": 27,
+        "runner_sha256": "1eec8db87a6412f36e2d9c24cf66430a3b3c87e1c83893a11f61f5ec4a6ccaa2",
+        "origin_sha256": "0362250e23a2c79e835ef49e099dec51ef0b11473a25a0b24ccd46fe08bcf937",
+        "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c"
+      },
+      "current": {
+        "snapshot_version": 37,
+        "runner_sha256": "27f15b692d377fef1b7dc4fa49fad31a60dadf2edd769ccfd31b1ad723f51c4b",
+        "origin_sha256": "633b577c87593e98fc706ed879c36734165f06d20cdd715cc69e3c1aad0f79bf",
+        "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c"
+      }
+    }
+  },
+  "reference": {
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "movie_rows_sha256": "98a85c9d6b2268fb48c127ba9dc1eca0c18d0197a2fbb6936ca93499f0312a95"
+  },
+  "inputs": {
+    "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "history": {
+      "file": ".work/m7-closeout/2026-12-01/C306-C309-evidence.zip",
+      "sha256": "be2435e2c88b80548a57f3acf8577961fec55755f2b122c045cfde958af39728",
+      "bytes": 601047
+    },
+    "reference_assembler_phases": [
+      {
+        "source": "C139-ref-load-slot4",
+        "start": 0,
+        "end": 3121,
+        "input_sha256": "8bb548b41655c873decd7e145f315e021211c7e55c483ebb914218734dce7ffe",
+        "digest_kind": "retained complete movie",
+        "source_rows": [
+          0,
+          3122
+        ],
+        "destination_rows": [
+          0,
+          3122
+        ]
+      },
+      {
+        "source": "C303-ref-beyond-chests",
+        "start": 3121,
+        "end": 4081,
+        "input_sha256": "1275573ea9add75e30e13861128f892f8fdd67433a50026bc9475e641cc408bf",
+        "digest_kind": "retained complete movie",
+        "source_rows": [
+          1,
+          960
+        ],
+        "destination_rows": [
+          3123,
+          4082
+        ]
+      },
+      {
+        "source": "C304-ref-hydra-net",
+        "start": 4081,
+        "end": 4563,
+        "input_sha256": "791964dad8b6842eeb5fb736a878098d2b4e906a75227ceb95611bca7cf0d24a",
+        "digest_kind": "retained complete movie",
+        "source_rows": [
+          1,
+          482
+        ],
+        "destination_rows": [
+          4083,
+          4564
+        ]
+      },
+      {
+        "source": "C307-ref",
+        "start": 4563,
+        "end": 7683,
+        "input_sha256": "f7186bb65c5451beebe15a7f7f611ddecde015c234de13cd8d410baaee903dc4",
+        "digest_kind": "regenerated payload",
+        "source_rows": [
+          1,
+          3120
+        ],
+        "destination_rows": [
+          4565,
+          7684
+        ]
+      },
+      {
+        "source": "C309-ref",
+        "start": 7683,
+        "end": 8223,
+        "input_sha256": "6023bdf8bc0d7b9eac8ac154911e56c917d4ce037658c79583b8ab7d0aef9a83",
+        "digest_kind": "regenerated payload",
+        "source_rows": [
+          1,
+          540
+        ],
+        "destination_rows": [
+          7685,
+          8224
+        ]
+      }
+    ],
+    "reference_center": "The retained prefix and regenerated C307 use center 127. The regenerated C309 and the final neutral rows use center 128.",
+    "native_boundary_trims": [
+      [
+        "7679:l1:24",
+        "7680:l1:23"
+      ],
+      [
+        "7679:ly:48:74",
+        "7680:ly:48:73"
+      ]
+    ],
+    "first_late_attack_row_reference": 7834,
+    "native_menu_start_pulse": "300:start:6",
+    "matching_combat_observation_every_frames": 900
+  },
+  "rng": {
+    "model_guest_address": "0x002cb950",
+    "state_bytes": 412,
+    "modeled_from_C352_initial_sha256": "9aa0ac1f7200df41359ae603590679dd546814437c1344b6eb5355c95fe221c9",
+    "history": {
+      "file": ".work/m7-closeout/2026-12-01/C352-hydra-cold-rng.zip",
+      "sha256": "852976dc926f11d2579c2ca9f38a70f7b2c7c54d7f4f38035ec9b0f3cdb5dca6",
+      "bytes": 1524948
+    },
+    "altar_RNG_state_hashes": {
+      "current-altar": "e3ab5f975378694adf8d1750668763441897f87912021178f7eabcb2f8204c7d",
+      "current-altar-no-start": "30c94c482035a231eae386e01d9cb678bd6f3b3fce7517aef8e034fb8141b4dd",
+      "current-altar-repeat-no-start": "30c94c482035a231eae386e01d9cb678bd6f3b3fce7517aef8e034fb8141b4dd",
+      "reference-altar": "71368b05db5255dd123795d207084e4ce0af48c4179a43c115bbf9641b483f34",
+      "legacy-altar": "e3ab5f975378694adf8d1750668763441897f87912021178f7eabcb2f8204c7d",
+      "legacy-altar-no-start": "e3ab5f975378694adf8d1750668763441897f87912021178f7eabcb2f8204c7d"
+    },
+    "current_no_start_repeat_same_complete_snapshot": true
+  },
+  "matched_combat_pair_preview_frames_with_equal_hashes": {
+    "current": [
+      900,
+      1800,
+      2700,
+      3600,
+      4500,
+      5400,
+      6300,
+      7200
+    ],
+    "reference": [
+      900,
+      1800,
+      2700,
+      3600,
+      4500,
+      5400,
+      6300,
+      7200
+    ]
+  },
+  "comparison_columns": [
+    "case",
+    "saved_frame",
+    "stop_frame",
+    "stop_EE_cycle",
+    "HitCounter_Value",
+    "EnemyMeter_Value2",
+    "model_steps_from_C352"
+  ],
+  "runs": [
+    [
+      "reference-combat",
+      8108,
+      8108,
+      39892009005,
+      0,
+      96,
+      3272
+    ],
+    [
+      "current-combat",
+      8104,
+      8105,
+      39877557847,
+      2,
+      91,
+      3098
+    ],
+    [
+      "current-altar",
+      3120,
+      3121,
+      15355679765,
+      0,
+      0,
+      223
+    ],
+    [
+      "reference-altar",
+      3121,
+      3121,
+      15355369911,
+      0,
+      0,
+      127
+    ],
+    [
+      "legacy-combat",
+      8104,
+      8105,
+      39877557843,
+      2,
+      91,
+      3103
+    ],
+    [
+      "current-altar-no-start",
+      3120,
+      3121,
+      15355679763,
+      0,
+      0,
+      157
+    ],
+    [
+      "current-combat-no-attack",
+      8104,
+      8105,
+      39877557846,
+      0,
+      100,
+      2410
+    ],
+    [
+      "reference-combat-no-attack",
+      8108,
+      8108,
+      39892009005,
+      0,
+      100,
+      2094
+    ],
+    [
+      "legacy-altar",
+      3120,
+      3121,
+      15355679765,
+      0,
+      0,
+      223
+    ],
+    [
+      "legacy-altar-no-start",
+      3120,
+      3121,
+      15355679761,
+      0,
+      0,
+      223
+    ],
+    [
+      "current-altar-repeat-no-start",
+      3120,
+      3121,
+      15355679763,
+      0,
+      0,
+      157
+    ],
+    [
+      "current-combat-control-same",
+      8104,
+      8105,
+      39877557846,
+      0,
+      100,
+      2410
+    ],
+    [
+      "reference-combat-control-same",
+      8108,
+      8108,
+      39892009005,
+      0,
+      100,
+      2094
+    ]
+  ],
+  "selected_visual_witnesses": {
+    "current-combat": [
+      {
+        "index": 3600,
+        "member": "logs/current-combat-03600.png",
+        "preview_sha256": "63367180d70371471f17a7f997c2e5b23be02b451091d529d0b0207195eee4b9"
+      },
+      {
+        "index": 4500,
+        "member": "logs/current-combat-04500.png",
+        "preview_sha256": "f601eac726540264b55cc026f2bd956c9e575686960aee81c927cac0959dbda5"
+      },
+      {
+        "index": 8100,
+        "member": "logs/current-combat-08100.png",
+        "preview_sha256": "3020fb939cb15d9cee913cf93cb9a3e8cb464bd6370117765473b5cd366963fd"
+      }
+    ],
+    "reference-combat": [
+      {
+        "index": 3600,
+        "member": "logs/C309-ref-c374-combat-frame03600.png",
+        "preview_sha256": "007211fe1af1cfb22f26e96cbf9d75683a330d05fb4d4496cf9b54df6bbc3901"
+      },
+      {
+        "index": 4500,
+        "member": "logs/C309-ref-c374-combat-frame04500.png",
+        "preview_sha256": "342fbb64b4c525251277f7bc7a658f90583ec04becb2be140d8ee4e4fa190b5d"
+      },
+      {
+        "index": 8100,
+        "member": "logs/C309-ref-c374-combat-frame08100.png",
+        "preview_sha256": "c16f1a076609a165500e7c508efce32e2f89610452b8bfdf41201e57508fe5af"
+      }
+    ],
+    "current-combat-control-same": [
+      {
+        "index": 8100,
+        "member": "logs/current-combat-control-same-08100.png",
+        "preview_sha256": "1531f1ae0af3c37a19112312b2d4107fcf82468ca14f4bead3f4dc80fb437f38"
+      }
+    ],
+    "reference-combat-control-same": [
+      {
+        "index": 8100,
+        "member": "logs/C309-ref-c374-combat-control-same-frame08100.png",
+        "preview_sha256": "e4c13b9029dad28688bdbad009a372a5f6c31a20a9b22b9632f0efe93b46ad4d"
+      }
+    ],
+    "current-altar": [
+      {
+        "index": 3120,
+        "member": "logs/current-altar-03120.png",
+        "preview_sha256": "7b70be3c92e66730e517308e75c4a95c26c00a00119080914ca7d2a44847bb1d"
+      }
+    ],
+    "reference-altar": [
+      {
+        "index": 3120,
+        "member": "logs/C309-ref-c374-altar-frame03120.png",
+        "preview_sha256": "b52a792bf9752262ce70090d493017237745c0a0ec81457e443b3917f7fc11cc"
+      }
+    ],
+    "current-altar-no-start": [
+      {
+        "index": 3120,
+        "member": "logs/current-altar-no-start-03120.png",
+        "preview_sha256": "6ee590bb9981e360d3460977a3e72d5c7991b51eea70e36efbceff75a294066c"
+      }
+    ]
+  },
+  "verification": {
+    "cold_runs": 13,
+    "groups_closed": 22,
+    "all_native_and_reference_booted_without_runtime_snapshots": true,
+    "source_card_and_ISO_preserved": true,
+    "scratch_detached": true,
+    "native_vu1_interpreted_calls": {
+      "current-combat": 0,
+      "current-altar": 0,
+      "legacy-combat": 0,
+      "current-altar-no-start": 0,
+      "current-combat-no-attack": 0,
+      "legacy-altar": 0,
+      "legacy-altar-no-start": 0,
+      "current-altar-repeat-no-start": 0,
+      "current-combat-control-same": 0
+    }
+  },
+  "reproduction": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C374-hydra-cold-combat.py",
+      "sha256": "721d9a6f74b7501deb55a8321f4cbc5db0785aa02540ad9d94fcb7c09d43f159",
+      "bytes": 23790
+    },
+    "private_proof": {
+      "file": ".work/m7-closeout/2026-12-01/C374-hydra-cold-combat.zip",
+      "sha256": "258281319c10cbd10db3bce647a9637311c54fc286469258e64b30420ab29c35",
+      "bytes": 15015645
+    },
+    "result_member": "result.json",
+    "result_sha256": "cc61e98b7c645c21e8ae27036d814f376c1ec3f62db6df6386f1c3ed4d7008d4",
+    "process_receipts_prefix": "logs/"
+  },
+  "limits": [
+    "Each runtime preserves its own original menu input schedule and absolute clock.",
+    "Model steps match the entire 412-byte state relative to the historical seed. This experiment samples states, and direct call counts need separate tracing.",
+    "The retained v27 runner and package v37 represent complete builds. They differ in additional runtime inputs, so the Start result does not isolate one change.",
+    "The values come from guest HUD fields. Window, physical audio, input and performance retain separate acceptance."
+  ]
+}
