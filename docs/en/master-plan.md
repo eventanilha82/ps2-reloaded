@@ -648,6 +648,11 @@ open while independent work may continue.
   IPU section round-trips and a read from the previous format pass. Retail
   validation, other commands and physical timing retain their own gates.
   [C377](../evidence/ipu-fifo-window.json).
+  In GoW II, C378 replays the route from the pulley through the Rage of the
+  Titans award at Metal 2×. The IPU counters and card match across builds.
+  The first 14 of 21 captures match and PCM differs. The v47 restore with
+  the IPU idle preserves the final snapshot, cycles, seven shared captures
+  and PCM suffix. [C378](../evidence/gow2-prometheus-ipu-fifo.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

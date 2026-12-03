@@ -649,6 +649,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   da seção IPU durante espera e a leitura do formato anterior. A validação
   comercial, os outros comandos e o timing físico conservam aceite próprio.
   [C377](evidence/ipu-fifo-window.json).
+  Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
+  Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
+  builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.
+  A retomada v47 com o IPU ocioso preserva o snapshot final, os ciclos,
+  as sete capturas em comum e o sufixo PCM. [C378](evidence/gow2-prometheus-ipu-fifo.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

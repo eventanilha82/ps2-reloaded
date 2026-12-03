@@ -1,0 +1,457 @@
+{
+  "schema": 1,
+  "id": "C378-M5",
+  "date": "2026-12-03",
+  "scope": "GoW II NTSC SCUS_974.81. Headless macOS ARM64 GS/Metal at internal 2x with the PCSX2 SPU2 mixer and dummy SDL audio. Pulley checkpoint through the Rage of the Titans award.",
+  "reference": {
+    "game_route": {
+      "file": "docs/evidence/ipu-dma-normal-zero.json",
+      "bytes": 8324,
+      "sha256": "36874105a7e2246237020ee53f2f6d73a111f7f877f60c2ae4b2cc9ef8bb3d37"
+    },
+    "fifo_fixture": {
+      "file": "docs/evidence/ipu-fifo-window.json",
+      "bytes": 3133,
+      "sha256": "5350561c4137590f451dc19af00891e5a6e50774995537a0b60cdcd89d5d3e8f"
+    }
+  },
+  "inputs": {
+    "serial": "SCUS_974.81",
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "family": 27,
+    "seed": {
+      "sha256": "9e954e2b651ae0e7d3a67fd315431a24daa2b69cca819cfb3c22bebb68b52d18",
+      "bytes": 46361190
+    },
+    "card": {
+      "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "bytes": 8650752
+    },
+    "pad": [
+      "--axis",
+      "10724:lx:111:92",
+      "--axis",
+      "10724:ly:0:92",
+      "--axis",
+      "10833:ly:0:280",
+      "--press",
+      "10823:cross:9",
+      "--press",
+      "10835:r1:32"
+    ],
+    "start": 10723,
+    "end": 14670,
+    "resume_frame": 13329,
+    "sampling_stride": 193
+  },
+  "commercial_inputs_unchanged": true,
+  "builds": {
+    "source_revisions": {
+      "control": "311863c9569f29d49a6498176972e49a367eb683",
+      "candidate": "3828bb35969f7d8583dc4d2d61c37a39c4f26ab3"
+    },
+    "source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "previous": {
+      "cli_sha256": "6620d7113214b9c981725203978c3026de11088c49d9f8d3155cf99d3989d5cc",
+      "runner_sha256": "2610c33f4b3a82b93a02d4e286179cabe5a75a1d6e95b66661b747753654096c",
+      "ipu_source_sha256": "32af318db87002e60c8c2ff14fd2dae90e00b7770c993dc027fa4622ab717746",
+      "origin_sha256": "3678eba46ea8b1b706aedc27258572c4d50be2f3eb121a8260a66a874b05790d",
+      "family": 37,
+      "verified": true,
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "tool_hashes": {
+        "eerecomp": "f3937d4d930e314db875a8504cba46d50c6cf8a006805d48e7ac1cd5a7c7bc5c",
+        "vurecomp": "6d50bf3da12b9986b90f8aa6073544b81a7068b2c7985a1808da144342da03a2"
+      },
+      "generated_sha256": "19848cb9bf06ef062c2679d57506b34a7bb31891761c4716a66f495d7c239c22",
+      "aot_archive_sha256": "25c52c4cfcbbd704dd5a7f483cc68bf2599ff88e9b34669fa641352c0909a274",
+      "GS_files": {
+        "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+        "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+        "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+      },
+      "GS_component_origin_sha256": "6bfcb944ccf07d8605509141c21a4a6206965fd559d61819e1e2f61adb9e66d6",
+      "GS_libraries": {
+        "libbrotlicommon.1.dylib": "96ebce99c0c51aac6beaab5366c74454e17e04500eaef5548d9e761515ead8f8",
+        "libbrotlidec.1.dylib": "8ce8d21f8af817c8aec78db674dac454b08af5eb73301fa5d182b6e6e2dc1b2c",
+        "libfreetype.6.dylib": "eab85831c03523fa9f7d831aa1343e9f92255cf1facddba3aacfc5b33db0557f",
+        "libjpeg.8.dylib": "46bb770712a5c75f4a6c36d6313025e929010e67dbdc415206e02140598de5d3",
+        "libpng16.16.dylib": "435d8a5e3e312353e374f3096f54e94659f629136bc3f1c9b6268cc24934ac24",
+        "libsharpyuv.0.dylib": "099b4a26c790e59b1253dc5b076b7fef6d255434a369d1e6445e772a9d5d91ff",
+        "libwebp.7.dylib": "41e51a61e7c027a7fa2cc7216674ef4e2ae7f77269d9dbfe3570325fa30d314f",
+        "libzstd.1.dylib": "2436b4f523699171a7d1d4de96c74adde852de66629fd3ad2ea994f716fc6c69",
+        "notices/README.txt": "1414efabcbcba2fa0b8d04129b04bffba8c1f00a70fc4abfde17664f650f5bc4",
+        "notices/brotli/LICENSE": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+        "notices/freetype/LICENSE.TXT": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b",
+        "notices/jpeg-turbo/LICENSE.md": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+        "notices/jpeg-turbo/share/doc/libjpeg-turbo/README.ijg": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+        "notices/libpng/LICENSE": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+        "notices/project/licenses/freetype-2.15.0-FTL.txt": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+        "notices/project/licenses/freetype-2.15.0-additional-NOTICES.txt": "690acf799695ca56f261376dba668e93328c94697f8200b57fe5f54222b40368",
+        "notices/webp/COPYING": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+        "notices/zstd/LICENSE": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+      }
+    },
+    "first_candidate": {
+      "cli_sha256": "d70062bf68ca2fd718f36fcb3d185d99cad41b0e788006c7d9850be0590b3e63",
+      "runner_sha256": "099f4c54a3a6b6aebe3cca5ca6225cb222033fd00018bf5043d3f72e0b225b4a",
+      "ipu_source_sha256": "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a",
+      "origin_sha256": "60c066991ae932fcb963d7c81000bf108993c8b8252a7b94aed748539846778c",
+      "family": 47,
+      "verified": true,
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "tool_hashes": {
+        "eerecomp": "f3937d4d930e314db875a8504cba46d50c6cf8a006805d48e7ac1cd5a7c7bc5c",
+        "vurecomp": "6d50bf3da12b9986b90f8aa6073544b81a7068b2c7985a1808da144342da03a2"
+      },
+      "generated_sha256": "19848cb9bf06ef062c2679d57506b34a7bb31891761c4716a66f495d7c239c22",
+      "aot_archive_sha256": "9388312c988b049aef5ee07f869e2412338e808178d9e0141a105cb58e091946",
+      "GS_files": {
+        "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+        "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+        "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+      },
+      "GS_component_origin_sha256": "6bfcb944ccf07d8605509141c21a4a6206965fd559d61819e1e2f61adb9e66d6",
+      "GS_libraries": {
+        "libbrotlicommon.1.dylib": "96ebce99c0c51aac6beaab5366c74454e17e04500eaef5548d9e761515ead8f8",
+        "libbrotlidec.1.dylib": "8ce8d21f8af817c8aec78db674dac454b08af5eb73301fa5d182b6e6e2dc1b2c",
+        "libfreetype.6.dylib": "eab85831c03523fa9f7d831aa1343e9f92255cf1facddba3aacfc5b33db0557f",
+        "libjpeg.8.dylib": "46bb770712a5c75f4a6c36d6313025e929010e67dbdc415206e02140598de5d3",
+        "libpng16.16.dylib": "435d8a5e3e312353e374f3096f54e94659f629136bc3f1c9b6268cc24934ac24",
+        "libsharpyuv.0.dylib": "099b4a26c790e59b1253dc5b076b7fef6d255434a369d1e6445e772a9d5d91ff",
+        "libwebp.7.dylib": "41e51a61e7c027a7fa2cc7216674ef4e2ae7f77269d9dbfe3570325fa30d314f",
+        "libzstd.1.dylib": "2436b4f523699171a7d1d4de96c74adde852de66629fd3ad2ea994f716fc6c69",
+        "notices/README.txt": "1414efabcbcba2fa0b8d04129b04bffba8c1f00a70fc4abfde17664f650f5bc4",
+        "notices/brotli/LICENSE": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+        "notices/freetype/LICENSE.TXT": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b",
+        "notices/jpeg-turbo/LICENSE.md": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+        "notices/jpeg-turbo/share/doc/libjpeg-turbo/README.ijg": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+        "notices/libpng/LICENSE": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+        "notices/project/licenses/freetype-2.15.0-FTL.txt": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+        "notices/project/licenses/freetype-2.15.0-additional-NOTICES.txt": "690acf799695ca56f261376dba668e93328c94697f8200b57fe5f54222b40368",
+        "notices/webp/COPYING": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+        "notices/zstd/LICENSE": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+      }
+    },
+    "repeated_candidate": {
+      "cli_sha256": "11748c61c98f143dc9502d9f295ab0cfc4e49b21c6cf170d5d45d90efe470306",
+      "runner_sha256": "65bbb3395e06351ea8c79ceae5564de32b803153a38a666335d6a5444cd50242",
+      "ipu_source_sha256": "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a",
+      "origin_sha256": "8d002172de49f9f518829a544d68ba940fd18998cc33a06d1e2cc6eb487222f7",
+      "family": 47,
+      "verified": true,
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "tool_hashes": {
+        "eerecomp": "f3937d4d930e314db875a8504cba46d50c6cf8a006805d48e7ac1cd5a7c7bc5c",
+        "vurecomp": "6d50bf3da12b9986b90f8aa6073544b81a7068b2c7985a1808da144342da03a2"
+      },
+      "generated_sha256": "19848cb9bf06ef062c2679d57506b34a7bb31891761c4716a66f495d7c239c22",
+      "aot_archive_sha256": "3e89174d4de7a3c474ba0f3e18d0527ee5b3d7379a8f8073880603a2b832e77f",
+      "GS_files": {
+        "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+        "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+        "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+      },
+      "GS_component_origin_sha256": "581747b1ed4e23e13cfdfdd4057d2edb5b9269b030361da279830a5445204ad8",
+      "GS_libraries": {
+        "libbrotlicommon.1.dylib": "96ebce99c0c51aac6beaab5366c74454e17e04500eaef5548d9e761515ead8f8",
+        "libbrotlidec.1.dylib": "8ce8d21f8af817c8aec78db674dac454b08af5eb73301fa5d182b6e6e2dc1b2c",
+        "libfreetype.6.dylib": "eab85831c03523fa9f7d831aa1343e9f92255cf1facddba3aacfc5b33db0557f",
+        "libjpeg.8.dylib": "46bb770712a5c75f4a6c36d6313025e929010e67dbdc415206e02140598de5d3",
+        "libpng16.16.dylib": "435d8a5e3e312353e374f3096f54e94659f629136bc3f1c9b6268cc24934ac24",
+        "libsharpyuv.0.dylib": "099b4a26c790e59b1253dc5b076b7fef6d255434a369d1e6445e772a9d5d91ff",
+        "libwebp.7.dylib": "41e51a61e7c027a7fa2cc7216674ef4e2ae7f77269d9dbfe3570325fa30d314f",
+        "libzstd.1.dylib": "2436b4f523699171a7d1d4de96c74adde852de66629fd3ad2ea994f716fc6c69",
+        "notices/README.txt": "1414efabcbcba2fa0b8d04129b04bffba8c1f00a70fc4abfde17664f650f5bc4",
+        "notices/brotli/LICENSE": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+        "notices/freetype/LICENSE.TXT": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b",
+        "notices/jpeg-turbo/LICENSE.md": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+        "notices/jpeg-turbo/share/doc/libjpeg-turbo/README.ijg": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+        "notices/libpng/LICENSE": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+        "notices/project/licenses/freetype-2.15.0-FTL.txt": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+        "notices/project/licenses/freetype-2.15.0-additional-NOTICES.txt": "690acf799695ca56f261376dba668e93328c94697f8200b57fe5f54222b40368",
+        "notices/webp/COPYING": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+        "notices/zstd/LICENSE": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+      }
+    },
+    "control_and_first_candidate_equal_inputs": {
+      "elf_sha256": true,
+      "tool_hashes": true,
+      "generated_sha256": true,
+      "GS_files": true,
+      "GS_component_origin_sha256": true,
+      "GS_libraries": true
+    },
+    "candidate_repeat_equal_build_inputs": {
+      "elf_sha256": true,
+      "tool_hashes": true,
+      "generated_sha256": true,
+      "GS_files": true,
+      "GS_component_origin_sha256": false,
+      "GS_libraries": true,
+      "aot_archive_sha256": false,
+      "runner_sha256": false
+    }
+  },
+  "continuous": {
+    "frames": 3947,
+    "control": {
+      "stop": [
+        14670,
+        72178145641,
+        "frame limit reached"
+      ],
+      "state": {
+        "bytes": 44676173,
+        "sha256": "196d0f01d8e34a06848e039bf35ab121787ed2cff6e5776a5eee7f53e382aae2",
+        "family": 37,
+        "ipu": {
+          "input_bytes": 128,
+          "bit_cursor": 0,
+          "prefetch_quadwords_at": null,
+          "output_bytes_pending": 0,
+          "control": "0x01610000",
+          "command": "0x00000000",
+          "last_command": 0,
+          "busy": false,
+          "decoding": false,
+          "starved": false,
+          "phase": 0
+        }
+      },
+      "audio": {
+        "sample_frames": 3160769,
+        "peak_s16": 32766,
+        "pcm_sha256": "b0577ba4931240652b8efcdf7fa6824e9157261ab207fef005d5278f1db2f650"
+      },
+      "card": {
+        "input_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "output_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "ipu": {
+        "command_counts": {
+          "0": 3248,
+          "2": 1042861,
+          "3": 3775266,
+          "4": 2754599,
+          "5": 134,
+          "7": 2076
+        },
+        "stalls": 3229,
+        "output_quadwords": 124461168,
+        "busy": 0,
+        "decoding": 0,
+        "command": "0x00000000",
+        "input_bytes": 128,
+        "bit_cursor": 0,
+        "output_bytes_pending": 0,
+        "dma_input_starts": 6477
+      },
+      "vu1_interpreted_calls": 0,
+      "gpu_host_errors": 0,
+      "process_closed": true,
+      "runner_stderr_sha256": "ac66eec2a7340eb99fccd90af00221926d307bf2174d4f29f223faec5a92e9e5"
+    },
+    "candidate": {
+      "stop": [
+        14670,
+        72178145643,
+        "frame limit reached"
+      ],
+      "state": {
+        "bytes": 44674878,
+        "sha256": "c3b90b20011553ce2edc3e407e97493ae3bfbf77b58fd4f7c4117d5d7060d50e",
+        "family": 47,
+        "ipu": {
+          "input_bytes": 128,
+          "bit_cursor": 0,
+          "prefetch_quadwords_at": 0,
+          "output_bytes_pending": 0,
+          "control": "0x01610000",
+          "command": "0x00000000",
+          "last_command": 0,
+          "busy": false,
+          "decoding": false,
+          "starved": false,
+          "phase": 0
+        }
+      },
+      "audio": {
+        "sample_frames": 3160769,
+        "peak_s16": 32766,
+        "pcm_sha256": "227144459a6d4446bc2f1ff323a587efd992d5e74eeef5fe79e3169ae037abe1"
+      },
+      "card": {
+        "input_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "output_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+      },
+      "ipu": {
+        "command_counts": {
+          "0": 3248,
+          "2": 1042861,
+          "3": 3775266,
+          "4": 2754599,
+          "5": 134,
+          "7": 2076
+        },
+        "stalls": 3229,
+        "output_quadwords": 124461168,
+        "busy": 0,
+        "decoding": 0,
+        "command": "0x00000000",
+        "input_bytes": 128,
+        "bit_cursor": 0,
+        "output_bytes_pending": 0,
+        "dma_input_starts": 6477
+      },
+      "vu1_interpreted_calls": 0,
+      "gpu_host_errors": 0,
+      "process_closed": true,
+      "runner_stderr_sha256": "c6c33b42533381b2e7db666886ca9b5ba6aff8349d3b3e69b6fc28e70d32d6db"
+    },
+    "candidate_repeat_equal": {
+      "ee_cycles": true,
+      "audio": true,
+      "images": true,
+      "card": true,
+      "ipu": true,
+      "state": true
+    },
+    "matching_capture_frames": [
+      10808,
+      11001,
+      11194,
+      11387,
+      11580,
+      11773,
+      11966,
+      12159,
+      12352,
+      12545,
+      12738,
+      12931,
+      13124,
+      13317
+    ],
+    "different_capture_frames": [
+      13510,
+      13703,
+      13896,
+      14089,
+      14282,
+      14475,
+      14668
+    ],
+    "same_IPU_counters_and_card": true,
+    "ee_stop_cycle_delta": 2,
+    "audio_sample_frame_delta": 0,
+    "literal_pcm_bytes_equal": false,
+    "first_different_stereo_frame_zero_based": 319805,
+    "landmarks": [
+      {
+        "frame": 13896,
+        "observation": "Gameplay displayed again",
+        "capture_sha256": "079cded875543ba161d8eed3a1e99bc5a95cd8d679085329a4faff43144c03dc"
+      },
+      {
+        "frame": 14089,
+        "observation": "Rage of the Titans award displayed",
+        "capture_sha256": "b30755eaadd92f6a94e51bf3663b90fab7c0172c11d1d769f09dd9f866755a3b"
+      }
+    ]
+  },
+  "candidate_restart": {
+    "saved_frame": 13329,
+    "snapshot_family": 47,
+    "saved_ipu_state": {
+      "input_bytes": 128,
+      "bit_cursor": 0,
+      "prefetch_quadwords_at": 0,
+      "output_bytes_pending": 0,
+      "control": "0x01610000",
+      "command": "0x00000000",
+      "last_command": 0,
+      "busy": false,
+      "decoding": false,
+      "starved": false,
+      "phase": 0
+    },
+    "resume_stop": [
+      14670,
+      72178145643,
+      "frame limit reached"
+    ],
+    "final_snapshot_sha256": "c3b90b20011553ce2edc3e407e97493ae3bfbf77b58fd4f7c4117d5d7060d50e",
+    "suffix_pcm_sha256": "8001f5c6281fd9193642972621dc25adf9fc0bd54760cfaa5f5da803f7bbaa69",
+    "ipu_commands_after_resume": {},
+    "literal_comparison": {
+      "shared_captures": 7,
+      "shared_equal": 7,
+      "state_equal": true,
+      "cycles_equal": true,
+      "card_equal": true,
+      "pcm_full_equal": false,
+      "pcm_suffix_equal": true,
+      "pcm_split_frames": 3161585,
+      "pcm_whole_frames": 3160769,
+      "prefix_pcm_frames": 2087696,
+      "suffix_pcm_frames": 1073889
+    },
+    "full_audio_extra_frames": 816
+  },
+  "reproduction": {
+    "driver": ".work/m7-closeout/2026-12-01/C378-prometheus-ipu-fifo.py",
+    "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m7-closeout/2026-12-01/C378-prometheus-ipu-fifo.py --recover-control .work/m7-closeout/2026-12-01/C378-prometheus-ipu-fifo.zip",
+    "RAM_limit_bytes": 2147483648,
+    "original_parent_restoration": {
+      "origin_sha256": "a2b47fd4f67f37d2fe22a0e40b3ed21b1bbce86297a9ccb0be500943461212d0",
+      "discovery": 389,
+      "discovery_sha256": "d554ff2e88b7a68df91604508786b2c99bc34e3b23eed546780796197cfc7da6",
+      "generated": 153,
+      "inputs_read_from_trash": 154,
+      "missing_duplicate_libraries_restored_by_hash": 8
+    },
+    "attempts": [
+      {
+        "interruption": "Collector rejected the zero-command IPU diagnostic after a successful runtime stop.",
+        "bundle_member": {
+          "name": "attempts/first-attempt.json",
+          "bytes": 343976,
+          "sha256": "66c8bd28346061a3b33fad1268f7847b9d6cf3eac8c749d07d9a3f52a350d2c4"
+        }
+      },
+      {
+        "interruption": "Replay and restore verified. The relocated repository suite stopped during runtime-bridge tests.",
+        "bundle_member": {
+          "name": "attempts/recovery.json",
+          "bytes": 345550,
+          "sha256": "9d53f9440831ef677186914990df88ab78e8a72a3e3726c348bdfac1e9939eb5"
+        }
+      }
+    ],
+    "suite": {
+      "bundle_member": "checks/result.json",
+      "sha256": "18b311ab5dd15bd329488e9061c37797a46581cb55adbb80d5b9807ef54c1602",
+      "rust": 67,
+      "python": 127,
+      "checked_paths": 769,
+      "command": "scripts/check.sh",
+      "prepared_checkout": true,
+      "target_and_temp_in_RAM": true,
+      "process_closed": true
+    },
+    "bundle": {
+      "file": ".work/m7-closeout/2026-12-01/C378-prometheus-ipu-fifo.zip",
+      "sha256": "069cdb0ffb4f0778d5345fdf0f3b7c3663fab9d0d9e010e6bd26583218f659b5",
+      "bytes": 81008,
+      "members": 7
+    },
+    "driver_sha256": "d37e436e940e4584dafc09acfd72806d1413264a8a0d965d84da44290b3d81fb"
+  },
+  "limits": [
+    "Independent PCSX2 and hardware timing retain their own comparisons. The paired replay starts from the same checkpoint, and the repeat rebuilds the current revision in a fresh RAM volume.",
+    "IPU equality covers measured counters. The linked AOT archives differ despite identical generated sources, tools, ELF and Metal resources in the paired run. The attribution of the image and PCM differences remains open.",
+    "The v47 checkpoint is after the IPU became idle. The C377 fixture covers restoration of a pending FDEC. Raw prefix-plus-suffix sample counts preserve the extra interval from the prefix process.",
+    "Full campaign, physical audio, frame pacing, and remaining platforms retain their own acceptance criteria."
+  ]
+}
