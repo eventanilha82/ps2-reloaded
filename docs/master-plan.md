@@ -340,9 +340,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   pacote anterior. No atual, confirma 223 com Start e 157 sem Start, com
   o primeiro chamador diferente na 135ª. As 157 chamadas sem Start
   coincidem em ordem e valor com o início da referência longa do PCSX2,
-  com rótulos de quadro diferentes. A condição do primeiro desvio e o
-  resultado do combate sem Start seguem abertos.
+  com rótulos de quadro diferentes. A condição do primeiro desvio segue aberta.
   [C375](evidence/gow1-hydra-cold-rng-trace.json).
+  Na amostra do combate, alternar Start preserva o HUD em cada runtime. O Reloaded
+  registra 2 golpes e medidor 91 com 3.098/2.891 passos do modelo do gerador.
+  O PCSX2 registra 0 e 96 com 3.272 passos nas duas variantes. O controle
+  sem ataques e sem Start no Reloaded registra 0 e 100. A divergência de
+  colisão e timing segue aberta. [C376](evidence/gow1-hydra-start-combat.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

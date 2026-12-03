@@ -337,8 +337,13 @@ open while independent work may continue.
   Start and 157 without, with the first caller change at call 135. All 157
   no-Start calls match the longer PCSX2 reference prefix in order and value,
   with different frame labels. The condition behind the first caller
-  change and combat with the no-Start schedule remain open.
+  change remains open.
   [C375](../evidence/gow1-hydra-cold-rng-trace.json).
+  In the combat sample, toggling Start preserves the HUD within each runtime.
+  Reloaded reports 2 hits and a meter value of 91 with 3,098/2,891 generator
+  model steps. PCSX2 reports 0 and 96 with 3,272 steps in both variants.
+  The Reloaded control with neither attacks nor Start reports 0 and 100.
+  The collision and timing divergence remains open. [C376](../evidence/gow1-hydra-start-combat.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
