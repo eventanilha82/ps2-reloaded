@@ -1030,9 +1030,15 @@ esticar a saída não atende ao critério.
   As fixtures próprias conferem 208 bytes de DMA e 608 de FIFO por escala.
   Os 4.896 arquivos permanecem íntegros e os onze binários passam na
   verificação estrita. Os testes Rust e a suíte Python com a CLI do ZIP
-  passam. Atualização para este candidato, instalação em outro Mac e
-  notarização conservam critérios próprios.
+  passam. Instalação em outro Mac e notarização conservam critérios próprios.
   [C379](evidence/macos-1f90a74-candidate.json).
+  A atualização manual de `311863c` para `1f90a74` no mesmo caminho
+  preserva 16.251 entradas privadas e reabre os caches v37 de GoW I e II.
+  Os oito boots em Metal 1×/2× conservam os runners, ciclos e cartões.
+  O reparo de um payload misto simulado mantém os dados da instalação.
+  O refresh explícito dos dois runners carrega v37 e grava v47 após
+  300 quadros em Metal 2×, com ciclos iguais aos do controle de cada
+  título. [C380](evidence/macos-1f90a74-update.json).
   A atualização manual de `338dd28` para `311863c` no mesmo caminho
   preserva 16.248 entradas privadas e os runners dos dois GoWs. Após a
   sobreposição, ambos reabrem os caches v27 em Metal 1×/2× sem recompilar:

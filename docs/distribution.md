@@ -226,6 +226,15 @@ v27 e os cartões dos dois GoWs. As duas CLIs executam os mesmos runners em
 Metal 1×/2×. Os ciclos EE por título coincidem nas oito aberturas headless
 com limite de 1.500 quadros. [C370](evidence/macos-311863c-update.json).
 
+A atualização de `311863c` para `1f90a74` no mesmo caminho preserva
+16.251 entradas privadas, os caches v37 e as cópias dos cartões dos
+dois GoWs. As oito aberturas repetem os mesmos runners e ciclos por
+título e escala. Em um passo separado, `refresh-runtime` gera runners
+que leem os checkpoints v37, completam os 300 quadros testados em Metal
+2× e gravam em v47. O reparo também reinstala o payload íntegro ao
+simular uma mistura de versões em um arquivo gerenciado.
+[C380](evidence/macos-1f90a74-update.json).
+
 Se a cópia for interrompida, a instalação pode conter arquivos de duas
 versões e recusar a conferência inicial. Para repará-la, mantenha o pacote
 de entrada íntegro e extraído separadamente, encerre os processos da

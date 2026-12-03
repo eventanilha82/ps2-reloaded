@@ -227,6 +227,15 @@ v27 AOT caches and both GoWs’ memory cards. Both CLIs use the same runners
 at Metal 1×/2×. EE cycles match by title across eight headless boots with
 1,500-frame limits. [C370](../evidence/macos-311863c-update.json).
 
+The same-path update from `311863c` to `1f90a74` preserves 16,251
+private entries, the v37 caches and memory card copies for both GoWs.
+The eight boots use the same runners and match cycles by title and scale.
+In a separate step, `refresh-runtime` builds runners that load the v37
+checkpoints, complete the 300-frame test at Metal 2× and save in v47.
+Repair also restores the intact payload after a test substitutes one
+managed file from the previous version.
+[C380](../evidence/macos-1f90a74-update.json).
+
 An interrupted copy can leave files from two versions and fail the initial
 installed check. To repair it, retain the intact incoming package in a
 separate extraction, stop the installation's processes and reapply it at

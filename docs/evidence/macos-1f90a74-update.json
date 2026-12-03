@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "id": "C380-M7",
+  "date": "2026-12-03",
+  "scope": "Manual same-path overlay and a constructed mixed-payload repair on prepared macOS ARM64, using the actual two distribution candidates. Headless Metal and dummy SDL audio.",
+  "candidates": [
+    {
+      "source_commit": "311863c9569f29d49a6498176972e49a367eb683",
+      "archive_sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+      "launcher_sha256": "6620d7113214b9c981725203978c3026de11088c49d9f8d3155cf99d3989d5cc",
+      "package_files": 4882
+    },
+    {
+      "source_commit": "1f90a744f306528569039097c4b55052d8bc423c",
+      "archive_sha256": "2b25d38d0cf9d83cf228540dac7e19c7748593f8186e347a9b0e744ee2b567ae",
+      "launcher_sha256": "08f8b5c5f293d6b1d1a9d43bba4d73aea9b1162fda69af87146c734f1ee824fd",
+      "package_files": 4896
+    }
+  ],
+  "initial_same_path_overlay": {
+    "private_entries": 16251,
+    "headless_boot_count": 8,
+    "runtime_rebuilds_before_cache_reopen": 0,
+    "registered_caches": {
+      "gow1": {
+        "snapshot_family": 37,
+        "runner_sha256": "1bb02133c40f7cbc5b05c2fa7d57eb5423db8888f399c1f1f76fd6e7adb14878",
+        "compiled_before_overlay": true,
+        "scales": {
+          "1": {
+            "stop": [
+              1500,
+              7383114364,
+              "frame limit reached"
+            ],
+            "qwords": 188028370,
+            "host_errors": 0,
+            "same_registered_runner_and_card": true
+          },
+          "2": {
+            "stop": [
+              1500,
+              7383114364,
+              "frame limit reached"
+            ],
+            "qwords": 188028370,
+            "host_errors": 0,
+            "same_registered_runner_and_card": true
+          }
+        }
+      },
+      "gow2": {
+        "snapshot_family": 37,
+        "runner_sha256": "ca3c3e14e50b6f766fbb98fcb8abb7599858e1137ba906d6f94dd2208e850d7d",
+        "compiled_before_overlay": true,
+        "scales": {
+          "1": {
+            "stop": [
+              1500,
+              7383114366,
+              "frame limit reached"
+            ],
+            "qwords": 285480592,
+            "host_errors": 0,
+            "same_registered_runner_and_card": true
+          },
+          "2": {
+            "stop": [
+              1500,
+              7383114366,
+              "frame limit reached"
+            ],
+            "qwords": 285480592,
+            "host_errors": 0,
+            "same_registered_runner_and_card": true
+          }
+        }
+      }
+    },
+    "both_old_and_new_launchers_run_same_cached_runners": true
+  },
+  "manual_repair": {
+    "mixed_managed_file": "native/state_format.hpp",
+    "verifier_exit": 1,
+    "candidate_reapplied_at_same_path": true,
+    "recovery_inventory": {
+      "entries": 15277,
+      "sha256": "293e5182ffcdfd20d923ae007e0d94375249e21ba44412ba6e4db2c083e434a5"
+    },
+    "scope": "One managed file from the old package was substituted to simulate a mixed payload."
+  },
+  "snapshot_transition": {
+    "gow1": {
+      "evidence": "initial_attempt.zip and initial-terminal.stdout",
+      "loaded_frame": 1200,
+      "saved_frame": 1499,
+      "from_family": 37,
+      "to_family": 47,
+      "headless_Metal_scale": 2,
+      "same_capture_reported_by_driver": true,
+      "same_PCM_reported_by_driver": true,
+      "comparison": {
+        "v37": {
+          "stop": [
+            1500,
+            7380165245,
+            "frame limit reached"
+          ],
+          "header_hex": "505332535441544525000000",
+          "log_sha256": "b770d54e58781dad750ef939c7aa33dc01d14b4053e7ec302e4618f2cdf6474a"
+        },
+        "v47": {
+          "stop": [
+            1500,
+            7380165245,
+            "frame limit reached"
+          ],
+          "header_hex": "50533253544154452f000000",
+          "log_sha256": "2a776603e5b71c5c28d6c5837c266174d9883f4bafcf841e2d65c13d328ee30f"
+        }
+      }
+    },
+    "gow2": {
+      "evidence": "gow2-recovery.zip:logs/gow2-snapshot-measurements.json",
+      "loaded_frame": 1200,
+      "saved_frame": 1499,
+      "from_family": 37,
+      "to_family": 47,
+      "headless_Metal_scale": 2,
+      "measurements": {
+        "saved": {
+          "stop": [
+            1201,
+            5909049364,
+            "frame limit reached"
+          ],
+          "family": 37,
+          "saved_frame": 1200,
+          "snapshot_sha256": "a64a0afae4cba8507a5e8367d3eabf552c654e294ca392551d7b92d6ca1fe4e5",
+          "snapshot_bytes": 45072039,
+          "runner_sha256": "33e27a5ad3e61561bedbd90a65578cb90c336e0e7544eee34aa7bd7693b7dd6d",
+          "snapshot_header_hex": "505332535441544525000000",
+          "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+          "vu1_interpreted_calls": 0,
+          "host_errors": 0
+        },
+        "continuation": {
+          "before": {
+            "stop": [
+              1500,
+              7380165247,
+              "frame limit reached"
+            ],
+            "family": 37,
+            "saved_frame": 1499,
+            "snapshot_sha256": "5ed234fcec422392bfabf45c03bb23da40fab056d862bbdb405bd07ee52b4355",
+            "snapshot_bytes": 45032606,
+            "runner_sha256": "33e27a5ad3e61561bedbd90a65578cb90c336e0e7544eee34aa7bd7693b7dd6d",
+            "snapshot_header_hex": "505332535441544525000000",
+            "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0,
+            "loaded_frame": 1200,
+            "legacy_input_sha256": "a64a0afae4cba8507a5e8367d3eabf552c654e294ca392551d7b92d6ca1fe4e5",
+            "capture_sha256": "b95bb9695ea4a2aa47c4a0bb0108ca5ac08432e9f84e769bc5dbc286a44ceb49",
+            "pcm": {
+              "stereo_frames": 240270,
+              "sha256": "45f698e248be730727cd6600a8e004d29ada183134726f687a69b40c50e0a2df"
+            }
+          },
+          "current": {
+            "stop": [
+              1500,
+              7380165247,
+              "frame limit reached"
+            ],
+            "family": 47,
+            "saved_frame": 1499,
+            "snapshot_sha256": "19236fbd42be5ffd5d11ed3d25e6c185a37f38a3c72b44b3d270cdafa0b43b48",
+            "snapshot_bytes": 45032614,
+            "runner_sha256": "7f87f78dbbcf36bce61594b67df02113e1b99107a158200dcf0f357fd17b6649",
+            "snapshot_header_hex": "50533253544154452f000000",
+            "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0,
+            "loaded_frame": 1200,
+            "legacy_input_sha256": "a64a0afae4cba8507a5e8367d3eabf552c654e294ca392551d7b92d6ca1fe4e5",
+            "capture_sha256": "b95bb9695ea4a2aa47c4a0bb0108ca5ac08432e9f84e769bc5dbc286a44ceb49",
+            "pcm": {
+              "stereo_frames": 240270,
+              "sha256": "45f698e248be730727cd6600a8e004d29ada183134726f687a69b40c50e0a2df"
+            }
+          },
+          "same_build_inputs": {
+            "discovery_files": true,
+            "generated_files": true,
+            "tools": true
+          },
+          "same_AOT_archive": false,
+          "same_capture": true,
+          "same_PCM": true,
+          "cycle_delta": 0,
+          "origin_sha256": "f12aadc88cb354cb51456cc8671ca16d2eefcbc9964284ae045ec0de0e32485f"
+        }
+      },
+      "rebuild_scope": {
+        "discovery_files": true,
+        "generated_files": true,
+        "tools": true
+      }
+    }
+  },
+  "commercial_inputs": {
+    "gow1": {
+      "sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "bytes": 8650752
+    },
+    "gow2": {
+      "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "bytes": 8650752
+    }
+  },
+  "suite": {
+    "rust": 67,
+    "python_with_updated_package_cli": 127,
+    "checked_paths": 770,
+    "launcher_sha256": "08f8b5c5f293d6b1d1a9d43bba4d73aea9b1162fda69af87146c734f1ee824fd",
+    "process_closed": true
+  },
+  "attempts": {
+    "initial": {
+      "member": "initial_attempt.zip",
+      "sha256": "d0133529d487ea145fcf0e0d9a44e6ccabdcda5e0af9f26949cec408d2aa0b1c",
+      "bytes": 210642,
+      "members": 153,
+      "process_groups_closed": 43,
+      "expected_refusals": [
+        "bad-destination-rejected",
+        "bad-incoming-rejected",
+        "checkout-denied",
+        "mixed-versions-rejected"
+      ],
+      "unexpected_failure": "GoW II refresh exited 1. The compiler log was inside the detached RAM disk, so the original cause remains undetermined."
+    },
+    "recovery": {
+      "member": "gow2-recovery.zip",
+      "sha256": "a6dccec7ebd6e5ddbfc4fb3f9a4d46a30086777a4333e9fd8c5006084b698cca",
+      "bytes": 143629,
+      "members": 122,
+      "process_groups_closed": 35,
+      "scope": "GoW II only. The unpacked input was removed after repair and completed build directories were cleared before the test suite."
+    }
+  },
+  "reproduction": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C380-macos-update/qualify.py",
+      "bytes": 29000,
+      "sha256": "44d27210b7b5a8e1edf58183540c02aa909a787d3a3e09c953db6e218b100331"
+    },
+    "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m7-closeout/2026-12-01/C380-macos-update/qualify.py --output .work/m7-closeout/2026-12-01/C380-macos-update/reproduction.zip",
+    "RAM_bytes": 2147483648
+  },
+  "remaining_acceptance": [
+    "The repair simulation proves replacement of a single mixed managed file. Atomic update, automatic rollback and interruption of the new pair retain separate criteria.",
+    "The GoW I media equality is the driver output. The GoW II capture and PCM hashes are retained in the recovery. The clips cover one sampled image per title and the measured PCM suffix.",
+    "A clean Mac, Developer ID/notarization and the other platform packages retain separate acceptance criteria.",
+    "Physical window, audio, controller, FPS and full campaigns retain separate criteria."
+  ],
+  "qualification": {
+    "file": ".work/m7-closeout/2026-12-01/C380-macos-update/qualification.zip",
+    "bytes": 314575,
+    "sha256": "a1aea3f8a54bbdc76500b6cff2df9a93f26c51cea4ef64176ca7faa1f6662f1e",
+    "members": 4
+  }
+}

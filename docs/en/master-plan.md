@@ -1022,9 +1022,15 @@ stretched output does not satisfy the requirement.
   fixtures match 208 DMA bytes and 608 FIFO bytes per scale. All 4,896
   files stay intact and all eleven binaries pass strict signature
   verification. The Rust tests and the Python suite with the ZIP's launcher
-  pass. Updating to this candidate, installation on another Mac, and
-  notarization retain separate criteria.
+  pass. Installation on another Mac and notarization retain separate criteria.
   [C379](../evidence/macos-1f90a74-candidate.json).
+  A manual same-path update from `311863c` to `1f90a74` preserves
+  16,251 private entries and reopens the GoW I and II v37 caches. The
+  eight Metal 1×/2× boots preserve runners, cycles and memory cards.
+  Repair of a simulated mixed payload preserves the installation data.
+  The explicit refresh of both runners loads v37 and saves v47 after
+  300 frames at Metal 2×, with matching cycles against each title's
+  control. [C380](../evidence/macos-1f90a74-update.json).
   A manual same-path update from `338dd28` to `311863c` preserves 16,248
   private entries and the cached runners for both GoWs. After overlay,
   both reopen their v27 caches at Metal 1×/2× without rebuilding. Each
