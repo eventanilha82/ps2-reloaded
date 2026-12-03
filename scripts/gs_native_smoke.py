@@ -85,7 +85,7 @@ def main():
         raise RuntimeError("Native SPU2 selection missing from receipt/origin")
     if origin.get("gs_session_format") != 5:
         raise RuntimeError("Native GS build must report the GS5 snapshot envelope")
-    if origin["snapshot_format"] != (37 if args.spu2 == "pcsx2" else 36):
+    if origin["snapshot_format"] != (47 if args.spu2 == "pcsx2" else 46):
         raise RuntimeError("Native SPU2 snapshot contract differs")
     library_bundle = origin["library_bundle"]
     libraries = artifact / "libraries" / library_bundle["identity"]

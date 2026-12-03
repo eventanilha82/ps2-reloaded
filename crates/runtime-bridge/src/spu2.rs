@@ -37,9 +37,9 @@ impl Backend {
     }
     fn formats_for_arch(self, graphics: Graphics, arch: &str) -> Result<(u32, &'static [u32])> {
         match (graphics, self) {
-            (Graphics::Metal, Self::WebRecomp) => Ok((36, &[12, 16, 26])),
-            (Graphics::Metal, Self::Pcsx2) => Ok((37, &[13, 17, 27])),
-            (Graphics::Wgpu, Self::WebRecomp) => Ok((35, &[10, 11, 15, 25])),
+            (Graphics::Metal, Self::WebRecomp) => Ok((46, &[12, 16, 26, 36])),
+            (Graphics::Metal, Self::Pcsx2) => Ok((47, &[13, 17, 27, 37])),
+            (Graphics::Wgpu, Self::WebRecomp) => Ok((45, &[10, 11, 15, 25, 35])),
             (Graphics::Vulkan, audio) => {
                 let base = match arch {
                     "x86_64" => 18,
@@ -48,17 +48,17 @@ impl Backend {
                 };
                 let old = base + u32::from(audio == Self::Pcsx2);
                 let previous: &'static [u32] = match old {
-                    18 => &[18, 28],
-                    19 => &[19, 29],
-                    20 => &[20, 30],
-                    21 => &[21, 31],
+                    18 => &[18, 28, 38],
+                    19 => &[19, 29, 39],
+                    20 => &[20, 30, 40],
+                    21 => &[21, 31, 41],
                     _ => unreachable!(),
                 };
-                Ok((old + 20, previous))
+                Ok((old + 30, previous))
             }
             (Graphics::Direct3d12, audio) if arch == "x86_64" => Ok(match audio {
-                Self::WebRecomp => (42, &[22, 32][..]),
-                Self::Pcsx2 => (43, &[23, 33][..]),
+                Self::WebRecomp => (52, &[22, 32, 42][..]),
+                Self::Pcsx2 => (53, &[23, 33, 43][..]),
             }),
             _ => bail!(
                 "SPU2/{} is not qualified with GS/{}; no fallback selected",
@@ -80,7 +80,7 @@ mod tests {
             assert_eq!(serde_json::from_str::<Backend>(&json)?, audio);
             assert_eq!(
                 audio.formats_for_arch(Graphics::Direct3d12, "x86_64")?.0,
-                42 + u32::from(audio == Backend::Pcsx2)
+                52 + u32::from(audio == Backend::Pcsx2)
             );
             assert!(
                 audio
@@ -92,19 +92,24 @@ mod tests {
             (
                 Graphics::Metal,
                 Backend::WebRecomp,
-                36,
-                vec![12, 16, 26, 36],
+                46,
+                vec![12, 16, 26, 36, 46],
             ),
-            (Graphics::Metal, Backend::Pcsx2, 37, vec![13, 17, 27, 37]),
+            (
+                Graphics::Metal,
+                Backend::Pcsx2,
+                47,
+                vec![13, 17, 27, 37, 47],
+            ),
             (
                 Graphics::Wgpu,
                 Backend::WebRecomp,
-                35,
-                vec![10, 11, 15, 25, 35],
+                45,
+                vec![10, 11, 15, 25, 35, 45],
             ),
         ] {
             assert_eq!(audio.snapshot_format(graphics)?, current);
-            for format in 0..=43 {
+            for format in 0..=53 {
                 assert_eq!(
                     audio.supports_snapshot_format(graphics, format)?,
                     readable.contains(&format)
@@ -116,7 +121,10 @@ mod tests {
             for (audio, offset) in [(Backend::WebRecomp, 0), (Backend::Pcsx2, 1)] {
                 assert_eq!(
                     audio.formats_for_arch(Graphics::Vulkan, arch)?,
-                    (base + offset + 20, &[base + offset, base + offset + 10][..])
+                    (
+                        base + offset + 30,
+                        &[base + offset, base + offset + 10, base + offset + 20][..]
+                    )
                 );
             }
         }

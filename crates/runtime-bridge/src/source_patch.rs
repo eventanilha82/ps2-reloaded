@@ -365,7 +365,7 @@ fn stage_files(
     upstream: &Path,
     destination: &Path,
     patches: &[SourcePatch],
-    gpu: bool,
+    private_subdirs: &[&str],
     followup: Option<&str>,
 ) -> Result<()> {
     // Validate every preimage before changing the private staging tree.
@@ -404,8 +404,8 @@ fn stage_files(
         }
     }
     private_directory(upstream, destination)?;
-    if gpu {
-        private_directory(&upstream.join("gpu"), &destination.join("gpu"))?;
+    for subdir in private_subdirs {
+        private_directory(&upstream.join(subdir), &destination.join(subdir))?;
     }
     for (path, text) in changed {
         #[cfg(windows)]
@@ -424,7 +424,7 @@ pub(crate) fn stage(upstream: &Path, destination: &Path, compute: bool) -> Resul
         upstream,
         destination,
         &patches()?,
-        true,
+        &["gpu"],
         compute.then_some(include_str!(
             "../../../patches/ps2-web-recomp-compute-stop.toml"
         )),
@@ -451,7 +451,7 @@ pub(crate) fn stage(upstream: &Path, destination: &Path, compute: bool) -> Resul
 pub(crate) fn stage_host(upstream: &Path, destination: &Path) -> Result<()> {
     let patches: Patches =
         toml::from_str(include_str!("../../../patches/ps2-web-recomp-host.toml"))?;
-    stage_files(upstream, destination, &patches.files, false, None)?;
+    stage_files(upstream, destination, &patches.files, &[], None)?;
     write_helper(
         &destination.join("audio_output.hpp"),
         include_str!("../../../native/audio_output.hpp"),
@@ -499,7 +499,7 @@ pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
-    stage_files(upstream, destination, &patches, false, None)?;
+    stage_files(upstream, destination, &patches, &[], None)?;
     write_helper(
         &destination.join("card_storage.hpp"),
         include_str!("../../../native/card_storage.hpp"),
@@ -516,6 +516,7 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path, compute: bool) 
         include_str!("../../../patches/ps2-web-recomp-video-timing.toml"),
         include_str!("../../../patches/ps2-web-recomp-thread-state.toml"),
         include_str!("../../../patches/ps2-web-recomp-ipu-dma.toml"),
+        include_str!("../../../patches/ps2-web-recomp-ipu-fifo.toml"),
         VU_EFU_RUNTIME_PATCH,
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
@@ -524,7 +525,7 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path, compute: bool) 
         upstream,
         destination,
         &patches,
-        false,
+        &["ipu"],
         compute.then_some(include_str!(
             "../../../patches/ps2-web-recomp-compute-system.toml"
         )),
@@ -551,7 +552,7 @@ pub(crate) fn stage_headers(upstream: &Path, destination: &Path) -> Result<()> {
         &upstream.join("ps2"),
         &destination.join("ps2"),
         &patches.files,
-        false,
+        &[],
         None,
     )?;
     write_helper(
@@ -605,7 +606,7 @@ pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
         &upstream.join("recomp"),
         &destination.join("recomp"),
         &patches,
-        false,
+        &[],
         None,
     )
 }
@@ -746,6 +747,10 @@ mod tests {
             (
                 "",
                 include_str!("../../../patches/ps2-web-recomp-ipu-dma.toml"),
+            ),
+            (
+                "",
+                include_str!("../../../patches/ps2-web-recomp-ipu-fifo.toml"),
             ),
             ("", VU_EFU_RUNTIME_PATCH),
             (
@@ -964,6 +969,7 @@ mod tests {
         let source = work.join("source");
         let destination = work.join("staged");
         fs::create_dir_all(source.join("iop")).unwrap();
+        fs::create_dir_all(source.join("ipu")).unwrap();
         fs::create_dir_all(&destination).unwrap();
         for file in [
             "system.cpp",
@@ -971,6 +977,7 @@ mod tests {
             "cop.cpp",
             "vif.cpp",
             "dmac.cpp",
+            "ipu/ipu.cpp",
             "vu_micro.cpp",
             "hw.cpp",
             "hw.hpp",
@@ -998,7 +1005,9 @@ mod tests {
         stage_iop(&source.join("iop"), &destination.join("iop")).unwrap();
         let card = fs::read_to_string(destination.join("iop/sio2.cpp")).unwrap();
         let original_vif = fs::read_to_string(source.join("vif.cpp")).unwrap();
+        let original_ipu = fs::read_to_string(source.join("ipu/ipu.cpp")).unwrap();
         std::os::unix::fs::symlink(source.join("vif.cpp"), destination.join("vif.cpp")).unwrap();
+        std::os::unix::fs::symlink(source.join("ipu"), destination.join("ipu")).unwrap();
         // A bad final recipe must not detach an earlier valid symlink.
         let original_kernel = fs::read_to_string(source.join("kernel.cpp")).unwrap();
         fs::write(source.join("kernel.cpp"), original_kernel.clone() + "\n").unwrap();
@@ -1009,6 +1018,11 @@ mod tests {
                 .is_symlink()
         );
         assert!(!destination.join("state_format.hpp").exists());
+        assert!(
+            fs::symlink_metadata(destination.join("ipu"))
+                .unwrap()
+                .is_symlink()
+        );
         fs::write(source.join("kernel.cpp"), original_kernel).unwrap();
         stage_runtime(&source, &destination, false).unwrap();
         let kernel = fs::read_to_string(destination.join("kernel.cpp")).unwrap();
@@ -1020,6 +1034,22 @@ mod tests {
         );
         let system = fs::read_to_string(destination.join("system.cpp")).unwrap();
         let vif = fs::read_to_string(destination.join("vif.cpp")).unwrap();
+        let ipu = fs::read_to_string(destination.join("ipu/ipu.cpp")).unwrap();
+        assert_ne!(ipu, original_ipu);
+        assert_eq!(
+            fs::read_to_string(source.join("ipu/ipu.cpp")).unwrap(),
+            original_ipu
+        );
+        assert!(
+            !fs::symlink_metadata(destination.join("ipu"))
+                .unwrap()
+                .is_symlink()
+        );
+        assert!(
+            !fs::symlink_metadata(destination.join("ipu/ipu.cpp"))
+                .unwrap()
+                .is_symlink()
+        );
         assert_ne!(vif, original_vif);
         assert_eq!(
             fs::read_to_string(source.join("vif.cpp")).unwrap(),
@@ -1057,11 +1087,16 @@ mod tests {
             fs::read_to_string(destination.join("kernel.cpp")).unwrap(),
             kernel
         );
+        assert_eq!(
+            fs::read_to_string(destination.join("ipu/ipu.cpp")).unwrap(),
+            ipu
+        );
         for file in [
             "system.cpp",
             "kernel.cpp",
             "cop.cpp",
             "vif.cpp",
+            "ipu/ipu.cpp",
             "iop/sio2.cpp",
         ] {
             let path = source.join(file);

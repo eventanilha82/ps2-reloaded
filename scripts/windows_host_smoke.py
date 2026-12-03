@@ -138,7 +138,7 @@ def verify(directory, mode):
         ram.seek(VU_MAILBOX)
         if struct.unpack('<I', ram.read(4))[0] != 0:
             raise ValueError('No-MSCAL control did not remove the VU effect')
-    expected_format = 43 if mode == 'pcsx2' else 42
+    expected_format = 53 if mode == 'pcsx2' else 52
     states = {name: sha(path) for name, path in proof['states'].items()}
     if not states['continuous'] == states['resumed'] == states['terminal-resumed'] == proof['whole_state_SHA256']:
         raise ValueError('Whole fresh-process snapshot does not match continuous execution')

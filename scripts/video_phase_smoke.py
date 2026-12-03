@@ -39,7 +39,7 @@ def verify_phases(mode, rows, reference):
 
 def pending_phase(path):
     with path.open('rb') as stream:
-        if stream.read(20) != struct.pack('<8sI8s', b'PS2STATE', 34, b'ee'):
+        if stream.read(20) != struct.pack('<8sI8s', b'PS2STATE', 44, b'ee'):
             raise ValueError('Wrong ordinary phase snapshot family')
         # After the 1440-byte EE CPU record, RAM, scratchpad, and four clocks,
         # the bool PAL setting is followed by the serialized event vector.

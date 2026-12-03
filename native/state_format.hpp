@@ -5,6 +5,7 @@
 namespace ps2::state {
 inline constexpr std::uint32_t kThreadFieldsFormat = 14;
 inline constexpr std::uint32_t kAccumulatorHistoryFormat = 24;
+inline constexpr std::uint32_t kIpuFifoFormat = 44;
 #if defined(PS2_RELOADED_GS_HW)
 #if defined(PS2_RELOADED_GS_METAL)
 #if defined(PS2_RELOADED_SPU2_PCSX2)
@@ -49,9 +50,11 @@ inline constexpr std::uint32_t kLegacyFormat = 15, kPreviousFormat = 11;
 inline constexpr std::uint32_t kLegacyFormat = 14, kPreviousFormat = 7;
 #endif
 inline constexpr std::uint32_t kPreVblankPhaseFormat = kLegacyFormat + 10;
-inline constexpr std::uint32_t kCurrentFormat = kLegacyFormat + 20;
+inline constexpr std::uint32_t kVblankPhaseFormat = kLegacyFormat + 20;
+inline constexpr std::uint32_t kCurrentFormat = kLegacyFormat + 30;
 inline constexpr bool accepts_format(std::uint32_t version) {
-    if (version == kCurrentFormat || version == kPreVblankPhaseFormat || version == kLegacyFormat) return true;
+    if (version == kCurrentFormat || version == kVblankPhaseFormat || version == kPreVblankPhaseFormat ||
+        version == kLegacyFormat) return true;
 #if defined(PS2_RELOADED_GS_HW)
     if (version == kPreviousFormat) return true;
 #if !defined(PS2_RELOADED_GS_METAL) && !defined(PS2_RELOADED_GS_VULKAN) && !defined(PS2_RELOADED_GS_D3D12)

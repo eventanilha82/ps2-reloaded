@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "C377-M5",
+  "date": "2026-12-02",
+  "scope": "Original synthetic EE program for IPU input FIFO, decoder prefetch and FDEC waiting. Match the complete mailbox from the original PCSX2 core against native EE AOT on macOS ARM64.",
+  "reference": {
+    "fixture": "tests/fixtures/ipu-fifo-reference.json",
+    "elf_sha256": "cb53fdcb0958152b622b0055958dbf0625d743e3d572db7ce5cf73ace01a415a",
+    "mailbox_sha256": "02923d723581cda6929c0106d7539a5d151fabf8ec9217bc4d5086bdfff76bfe",
+    "core_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "reference_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "stop": [90, 442368000, "frame limit reached"],
+    "oracle": ".work/m7-closeout/2026-12-01/C377-ipu-fifo-oracle.json",
+    "oracle_sha256": "4e72d329ed3541c97564e449117e906600e2cd9220a0e5bfa9c4137c8aeb0712"
+  },
+  "previous_candidate_package_sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+  "runtime_change": {
+    "recipe": "patches/ps2-web-recomp-ipu-fifo.toml",
+    "recipe_sha256": "90bf7f6203d984aecf6d2464e3daf2be62da66000f885c1d273b79c19d3a7575",
+    "original_source_sha256": "32af318db87002e60c8c2ff14fd2dae90e00b7770c993dc027fa4622ab717746",
+    "staged_source_sha256": "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a",
+    "original_source_unchanged": true
+  },
+  "aot_matrix": {
+    "column_order": ["cases", "mailbox_bytes", "divergent_cases"],
+    "previous_fifo": [17, 608, 13],
+    "candidate_fifo": [17, 608, 0],
+    "candidate_dma": [3, 208, 0],
+    "each_stop": [2, 11796482, "frame limit reached"],
+    "dma_mailbox_sha256": "749f12ba823cca31dc4bd4786624276b4d4553d4968cb2f996b2c4ffab02e5bc"
+  },
+  "snapshot_controls": {
+    "new_family_range": [44, 53],
+    "test_writer": 44,
+    "previous_writer": 34,
+    "previous_ipu_section_sha256": "21266079dbd21243bd2c28c9e23ae814c20229202a64061bad6c89e2ca336f51",
+    "ASan_UBSan": true,
+    "pending_boundary_roundtrip": true,
+    "partial_roundtrip": true,
+    "legacy_pending_restore": true,
+    "invalid_prefetch_rejected": true
+  },
+  "cache_control": {
+    "previous_cached_ninja_disappears_after_fixture_cleanup": true,
+    "candidate_cached_ninja_survives_both_fixture_cleanups": true,
+    "candidate_ninja_relative_to_workspace": ".tools/python/bin/ninja"
+  },
+  "integrated_evidence": {
+    "archive": ".work/m7-closeout/2026-12-01/C377-ipu-fifo-final.zip",
+    "archive_sha256": "6296a8531c7e9d9387009480575337d79c29c0a9188010f12ffdec9462eb63bd",
+    "archive_bytes": 30243,
+    "members": 55,
+    "result_sha256": "b65d57034dd2544fa4d44b30f69c790b3ce6544206c4fdc236c2c45a756a5446",
+    "closed_process_groups": 17,
+    "standard_tests": {"rust": 67, "python": 127},
+    "scratch_ram_bytes": 2147483648
+  },
+  "limits": "The checks cover the observed register, FDEC and DMA controls and the isolated IPU snapshot section. Legacy snapshots cannot recover every old FIFO partition. Full retail MPEG decoding and save/load, physical IPU timing and capacity, IDEC/BDEC starvation, and other target executions require separate validation."
+}

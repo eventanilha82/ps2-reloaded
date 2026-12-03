@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from ee_fixture import fixture as ee_fixture, read_mailbox
 from ipu_dma_fixture import fixture as ipu_dma_fixture
+from ipu_fifo_fixture import fixture as ipu_fifo_fixture
 from cpcond_fixture import fixture as cpcond_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
 from fpu_flags_fixture import fixture as fpu_flags_fixture
@@ -54,6 +55,7 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "vu-efu": vu_efu_fixture,
               "vu-p-timing": vu_p_fixture,
               "ipu-dma": ipu_dma_fixture,
+              "ipu-fifo": ipu_fifo_fixture,
               "fpu-divunit": fpu_divunit_fixture}
 MAILBOX_EXPANDERS = {
     "vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
@@ -145,10 +147,10 @@ def kernel_thread_controls(receipt, work, env):
     if controls["failures"] or controls["checks"] < 10000 or controls["payload_bytes"] != 760:
         raise RuntimeError("Thread wire-format controls did not complete")
     matrices = [
-        ("normal", [], 34, [2, 3, 4, 5, 6, 7, 14, 24, 34]),
-        ("wgpu", ["-DPS2_RELOADED_GS_HW=1"], 35, [10, 11, 15, 25, 35]),
-        ("metal-web", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1"], 36, [12, 16, 26, 36]),
-        ("metal-pcsx2", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1", "-DPS2_RELOADED_SPU2_PCSX2=1"], 37, [13, 17, 27, 37]),
+        ("normal", [], 44, [2, 3, 4, 5, 6, 7, 14, 24, 34, 44]),
+        ("wgpu", ["-DPS2_RELOADED_GS_HW=1"], 45, [10, 11, 15, 25, 35, 45]),
+        ("metal-web", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1"], 46, [12, 16, 26, 36, 46]),
+        ("metal-pcsx2", ["-DPS2_RELOADED_GS_HW=1", "-DPS2_RELOADED_GS_METAL=1", "-DPS2_RELOADED_SPU2_PCSX2=1"], 47, [13, 17, 27, 37, 47]),
     ]
     formats = {}
     for name, flags, current, readable in matrices:
@@ -163,6 +165,34 @@ def kernel_thread_controls(receipt, work, env):
     return {**controls, "formats": formats, "source_sha256": patch["after_sha256"],
             "policy_sha256": hashlib.sha256(policy.read_bytes()).hexdigest(),
             "scope": "Own Thread schema, all-byte truncations, invalid wait, legacy POD readers and actual four-family gate. ASan/UBSan instrument this helper and included kernel; other archive objects retain their normal build. No guest, scheduler, whole-state portability or campaign acceptance."}
+
+
+def ipu_fifo_controls(receipt, work, env):
+    stage = Path(receipt["runner"]).parent.parents[1] / "runtime"
+    upstream = ROOT / "third_party/ps2-web-recomp/runtime/src/ipu/ipu.cpp"
+    staged = stage / "src/ipu/ipu.cpp"
+    recipe = ROOT / "patches/ps2-web-recomp-ipu-fifo.toml"
+    patch, = tomllib.loads(recipe.read_text())["files"]
+    for source, key in ((upstream, "before_sha256"), (staged, "after_sha256")):
+        if hashlib.sha256(source.read_bytes()).hexdigest() != patch[key]:
+            raise RuntimeError("IPU FIFO control source differs from its audited preimage or staged result")
+    toolchain = ["clang++", "-std=c++20", "-O1", "-g", "-fsanitize=address,undefined",
+                 "-fno-sanitize-recover=all", "-I", str(stage / "src"), "-I", str(stage / "include"),
+                 str(ROOT / "tests/ipu_fifo_state.cpp")]
+    legacy = work / "ipu-vblank-phase.state"
+    controls_env = dict(env, ASAN_OPTIONS="detect_leaks=0")
+    for label, source, options in (("ipu-legacy", upstream, ["--write-legacy", str(legacy)]),
+                                   ("ipu-current", staged, [str(legacy)])):
+        binary = work / label
+        bounded([*toolchain, str(source), "-o", str(binary)], work, env, label + "-build", 60)
+        output = bounded([str(binary), *options], work, controls_env, label + "-run", 10)
+    controls = json.loads(output)
+    expected = {name: True for name in ("pending_boundary_roundtrip", "partial_roundtrip",
+                                        "legacy_pending_restore", "invalid_prefetch_rejected")}
+    if controls != expected:
+        raise RuntimeError("IPU snapshot controls did not complete")
+    return {**controls, "legacy_sha256": hashlib.sha256(legacy.read_bytes()).hexdigest(),
+            "runtime_source_sha256": patch["after_sha256"]}
 
 
 def accumulator_controls(receipt, work, env):
@@ -755,6 +785,8 @@ def main():
               "stop": next(line for line in text.splitlines() if "[ee] stopped after" in line),
               "runtime_rev": receipt["runtime_rev"], "sdk_rev": receipt["sdk_rev"],
               "source_iso_unchanged": hashlib.sha256(iso.read_bytes()).hexdigest() == iso_sha}
+    if args.suite == "ipu-fifo" and actual == expected:
+        result["ipu_fifo_controls"] = ipu_fifo_controls(receipt, work, env)
     (work / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     if actual != expected or not result["source_iso_unchanged"]:
         raise RuntimeError(f"EE reference mismatch; details: {work / 'result.json'}")

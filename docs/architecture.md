@@ -74,18 +74,26 @@ O snapshot tem uma família por renderer, mixer e ABI. A política comum em
 
 | Família | Escrita atual | Leitura legada |
 |---|---|---|
-| Runtime normal | 34 | 2–7, 14, 24 |
-| GS/wgpu, SPU2 Web Recomp | 35 | 10/11/15/25 |
-| GS/Metal, SPU2 Web Recomp | 36 | 12/16/26 |
-| GS/Metal, SPU2 PCSX2 | 37 | 13/17/27 |
-| GS/Vulkan x86_64, Web Recomp / PCSX2 | 38 / 39 | 18/28 · 19/29 |
-| GS/Vulkan ARM64, Web Recomp / PCSX2 | 40 / 41 | 20/30 · 21/31 |
-| GS/D3D12 x86_64, Web Recomp / PCSX2 | 42 / 43 | 22/32 · 23/33 |
+| Runtime normal | 44 | 2–7, 14, 24, 34 |
+| GS/wgpu, SPU2 Web Recomp | 45 | 10/11/15/25/35 |
+| GS/Metal, SPU2 Web Recomp | 46 | 12/16/26/36 |
+| GS/Metal, SPU2 PCSX2 | 47 | 13/17/27/37 |
+| GS/Vulkan x86_64, Web Recomp / PCSX2 | 48 / 49 | 18/28/38 · 19/29/39 |
+| GS/Vulkan ARM64, Web Recomp / PCSX2 | 50 / 51 | 20/30/40 · 21/31/41 |
+| GS/D3D12 x86_64, Web Recomp / PCSX2 | 52 / 53 | 22/32/42 · 23/33/43 |
 
-As famílias 34–43 registram o prazo do VSINT pendente no vetor de eventos
-do EE. Um estado anterior já contém o CSR e o FIELD produzidos pelo
+Desde as famílias 34–43, o snapshot registra o prazo do VSINT pendente no
+vetor de eventos do EE. Um estado anterior já contém o CSR e o FIELD produzidos pelo
 runtime da época. A leitura conserva esses valores e os eventos gravados,
 e o próximo VBlank aplica a fase atual. [Regressão C365](evidence/video-phase.json).
+
+As famílias 44–53 gravam a divisão entre a fila de entrada e o buffer
+interno do IPU. `CTRL.IFC` e `BP.IFC` leem a mesma contagem da fila. O FDEC
+aplica o avanço ao iniciar o comando e conserva a fase durante
+a espera pela leitura. Ao carregar um estado legado, o runtime preserva
+bytes e cursor e recupera o prefetch quando um FDEC concluído comprova a
+leitura. Nos demais casos, os dados restantes começam na fila.
+[Manual do Emotion Engine, §8.3](https://studylib.net/doc/25813272/emotion-engine-user-s-manual).
 
 O overflow oculto de ACC acompanha CPU e contexto de thread. No ABI ARM64
 medido, ocupa padding da CPU de 1.440 bytes; a thread cresce de 768 para

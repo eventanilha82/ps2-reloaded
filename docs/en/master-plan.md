@@ -641,8 +641,13 @@ open while independent work may continue.
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
   `IFC=0` in both reads. After DMA, `BP` reports `IFC=1/FP=0` in Reloaded
-  and `IFC=0/FP=1` in PCSX2. These register differences remain open.
-  [C285](../evidence/ipu-fdec-fifo-registers.json).
+  and `IFC=0/FP=1` in PCSX2. [C285](../evidence/ipu-fdec-fifo-registers.json).
+  C377 separates the FIFO and internal buffer and preserves the FDEC skip
+  phase while waiting. The public build reduces divergent cases from 13 to
+  zero in the 17-case fixture and preserves the DMA regression. Two pending
+  IPU section round-trips and a read from the previous format pass. Retail
+  validation, other commands and physical timing retain their own gates.
+  [C377](../evidence/ipu-fifo-window.json).
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.

@@ -147,7 +147,7 @@ def prove(cli, work, scratch, frozen_path, frozen, inputs):
         for path in (continuous, seed, resumed):
             with path.open("rb") as source:
                 magic, version = struct.unpack("<8sI", source.read(12))
-            if magic != b"PS2STATE" or version != 34:
+            if magic != b"PS2STATE" or version != 44:
                 raise RuntimeError("Unexpected normal snapshot layout")
         report["state_restoration"].append({"mode": mode, "continuous": straight,
             "resumed": loaded, "continuous_snapshot_sha256": sha(continuous),

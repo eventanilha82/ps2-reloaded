@@ -67,18 +67,26 @@ in `native/state_format.hpp` and the CLI retains explicit reader sets:
 
 | Family | Current writer | Legacy reader |
 |---|---|---|
-| Normal runtime | 34 | 2–7, 14, 24 |
-| GS/wgpu, Web Recomp SPU2 | 35 | 10/11/15/25 |
-| GS/Metal, Web Recomp SPU2 | 36 | 12/16/26 |
-| GS/Metal, PCSX2 SPU2 | 37 | 13/17/27 |
-| GS/Vulkan x86_64, Web Recomp / PCSX2 | 38 / 39 | 18/28 · 19/29 |
-| GS/Vulkan ARM64, Web Recomp / PCSX2 | 40 / 41 | 20/30 · 21/31 |
-| GS/D3D12 x86_64, Web Recomp / PCSX2 | 42 / 43 | 22/32 · 23/33 |
+| Normal runtime | 44 | 2–7, 14, 24, 34 |
+| GS/wgpu, Web Recomp SPU2 | 45 | 10/11/15/25/35 |
+| GS/Metal, Web Recomp SPU2 | 46 | 12/16/26/36 |
+| GS/Metal, PCSX2 SPU2 | 47 | 13/17/27/37 |
+| GS/Vulkan x86_64, Web Recomp / PCSX2 | 48 / 49 | 18/28/38 · 19/29/39 |
+| GS/Vulkan ARM64, Web Recomp / PCSX2 | 50 / 51 | 20/30/40 · 21/31/41 |
+| GS/D3D12 x86_64, Web Recomp / PCSX2 | 52 / 53 | 22/32/42 · 23/33/43 |
 
-Formats 34–43 record the pending VSINT deadline in the EE event vector.
-An earlier state already contains the CSR and FIELD produced by that
+Starting with formats 34–43, snapshots record the pending VSINT deadline in
+the EE event vector. An earlier state already contains the CSR and FIELD produced by that
 runtime. The reader restores those values and the recorded events, and
 the next VBlank applies the current phase. [C365 regression](../evidence/video-phase.json).
+
+Formats 44–53 save the partition between the input FIFO and the IPU's
+internal buffer. `CTRL.IFC` and `BP.IFC` report the same queue count. FDEC
+advances at command start and preserves its phase while
+waiting for the read. When loading a legacy state, the runtime preserves
+bytes and cursor. It reconstructs prefetch for a completed FDEC and
+otherwise starts with the remaining data in the FIFO.
+[Emotion Engine User's Manual, §8.3](https://studylib.net/doc/25813272/emotion-engine-user-s-manual).
 
 Hidden ACC overflow travels with CPU and thread contexts. In the measured
 ARM64 ABI it occupies padding in the 1,440-byte CPU; the in-memory thread
@@ -302,7 +310,7 @@ and link the original bridge/DSP. The receipt records the backend and the
 executable confirms it; web-recomp remains the default. Check targets stay
 separate. The current SPU2 will be retired after substitute acceptance
 in both games, state, MMIO/DMA, packaging, EOF, AV sync, audio and performance.
-The candidate stays opt-in until that acceptance. GS/Metal snapshots use v16
-with web-recomp and v17 with pcsx2, reading legacy v12 and v13 respectively;
-the header rejects incompatible combinations before reading CPU/RAM. Older receipts without an SPU2 field retain their
-previous contract; memory cards are unchanged. [Contract and limits](audio-timing.md#original-dsp-component-on-arm64).
+The candidate stays opt-in until that acceptance. Each GS/Metal mixer uses
+its own snapshot family. The header rejects incompatible combinations before
+reading CPU/RAM. Older receipts without an SPU2 field retain their original
+contract. [Snapshot families](#snapshots-and-ee-threads) · [DSP contract](audio-timing.md#original-dsp-component-on-arm64).

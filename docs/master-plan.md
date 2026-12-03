@@ -642,8 +642,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
   PCSX2. Após o DMA, `BP` mostra `IFC=1/FP=0` no Reloaded e `IFC=0/FP=1`
-  no PCSX2. As diferenças nesses registradores seguem abertas.
-  [C285](evidence/ipu-fdec-fifo-registers.json).
+  no PCSX2. [C285](evidence/ipu-fdec-fifo-registers.json).
+  O C377 separa a fila e o buffer interno e mantém a fase do avanço do
+  FDEC durante a espera. O build público passa de 13 a zero casos divergentes
+  na fixture de 17 casos e preserva a regressão de DMA. Passam duas retomadas
+  da seção IPU durante espera e a leitura do formato anterior. A validação
+  comercial, os outros comandos e o timing físico conservam aceite próprio.
+  [C377](evidence/ipu-fifo-window.json).
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.

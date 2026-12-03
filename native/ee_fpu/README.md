@@ -38,7 +38,7 @@ resultado em P. Latência de Q e flags de EE têm suites próprias.
 A latência de P ainda precisa de validação.
 [Resultados de EFU](../../docs/evidence/vu-efu-scalar-atan.json) · [Pins](../../third_party/pins.toml).
 
-Os snapshots 24–43 transportam o histórico na CPU e nos campos de
+Os snapshots 24–53 transportam o histórico na CPU e nos campos de
 thread. Leitores legados conservam seus tamanhos anteriores e inicializam
 o histórico ausente em zero. Isso mantém leitura compatível, sem recuperar
 informação que os arquivos antigos não continham. [Formatos e limites](../../docs/architecture.md#snapshots-e-threads-ee).

@@ -90,7 +90,7 @@ int main() {
     check(std::memcmp(&left, &right, sizeof left) != 0, "control varies actual ABI padding");
     const auto wire = expected();
     check(wire.size() == 756, "field schema is 756 bytes");
-    for (unsigned version = 14; version <= 43; ++version) {
+    for (unsigned version = 14; version <= 53; ++version) {
         auto wanted = wire;
         if (version >= 24) wanted.insert(wanted.end(), 4, 0);
         check(encode(left, version) == wanted && encode(right, version) == wanted,

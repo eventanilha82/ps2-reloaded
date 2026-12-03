@@ -1,0 +1,181 @@
+# Keep the external input FIFO and the decoder's internal qword window distinct.
+
+[[files]]
+path = "ipu/ipu.cpp"
+before_sha256 = "32af318db87002e60c8c2ff14fd2dae90e00b7770c993dc027fa4622ab717746"
+after_sha256 = "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a"
+
+[[files.edits]]
+before = '''#include "../hw.hpp"
+'''
+after = '''#include "../hw.hpp"
+#include "../state_format.hpp"
+'''
+
+[[files.edits]]
+before = '''std::vector<std::uint8_t> g_in;
+std::size_t g_bit = 0;'''
+after = '''std::vector<std::uint8_t> g_in;
+std::size_t g_bit = 0;
+// Full qwords before this index have reached the decoder's internal window.
+// A decode that can roll back may retain previously consumed bytes in g_in.
+std::size_t g_prefetch_end = 0;'''
+
+[[files.edits]]
+before = '''bool have(std::size_t bits) {
+    while (g_in.size() * 8 < g_bit + bits)
+        if (!pull()) return false;
+    return true;
+}'''
+after = '''std::size_t stored_qwords() { return g_in.size() / 16; }
+
+std::size_t consumed_qwords() { return std::min(g_bit / 128, stored_qwords()); }
+
+void prefetch_through(std::size_t end_bit) {
+    const std::size_t end_qword = end_bit / 128 + (end_bit % 128 != 0);
+    g_prefetch_end = std::max(g_prefetch_end, std::min(end_qword, stored_qwords()));
+}
+
+std::uint32_t input_fifo_qwords() {
+    const auto head = std::max(consumed_qwords(), g_prefetch_end);
+    return static_cast<std::uint32_t>(std::min<std::size_t>(8, stored_qwords() - head));
+}
+
+std::uint32_t internal_qwords() {
+    const auto consumed = std::min(consumed_qwords(), g_prefetch_end);
+    return static_cast<std::uint32_t>(g_prefetch_end - consumed);
+}
+
+bool have(std::size_t bits) {
+    const std::size_t end_bit = g_bit + bits;
+    while (g_in.size() * 8 < end_bit && pull()) {}
+    prefetch_through(end_bit);
+    return g_in.size() * 8 >= end_bit;
+}'''
+
+[[files.edits]]
+before = '''void commit() {
+    const std::size_t drop = std::min(g_bit / 128 * 16, g_in.size() / 16 * 16);
+    g_in.erase(g_in.begin(), g_in.begin() + static_cast<std::ptrdiff_t>(drop));
+    g_bit -= drop * 8;
+}'''
+after = '''void commit() {
+    const std::size_t drop = consumed_qwords();
+    g_in.erase(g_in.begin(), g_in.begin() + static_cast<std::ptrdiff_t>(drop * 16));
+    g_bit -= drop * 128;
+    g_prefetch_end -= std::min(drop, g_prefetch_end);
+}'''
+
+[[files.edits]]
+before = '''        g_bit = bit;
+        std::memcpy(g_dc, dc, sizeof dc);'''
+after = '''        g_bit = bit;
+        g_prefetch_end = std::min(g_prefetch_end, consumed_qwords() + 2);
+        std::memcpy(g_dc, dc, sizeof dc);'''
+
+[[files.edits]]
+before = '''    case kBclr:
+        g_in.clear();
+        g_bit = cmd & 0x7Fu;'''
+after = '''    case kBclr:
+        g_in.clear();
+        g_prefetch_end = 0;
+        g_bit = cmd & 0x7Fu;'''
+
+[[files.edits]]
+before = '''    case kFdec: {
+        const bool ok = atomic([&] {
+            skip(cmd & 0x3Fu);
+            g_result = peek(32);
+        });
+        if (ok) commit();
+        return ok;
+    }'''
+after = '''    case kFdec: {
+        // Apply FB once. A missing qword during the peek leaves the new cursor
+        // visible, and a DMA wakeup resumes the peek at that cursor.
+        if (g_phase == 0) {
+            const std::uint32_t skip_bits = cmd & 0x3Fu;
+            have(skip_bits);
+            g_bit += skip_bits;
+            commit();
+            // The hardware cursor advances even when there was no qword to retire.
+            g_bit &= 127u;
+            g_phase = 1;
+        }
+        if (!have(32)) {
+            ++g_stalls;
+            return false;
+        }
+        g_result = bits_at(g_bit, 32);
+        return true;
+    }'''
+
+[[files.edits]]
+before = '''    g_bit = g_out_pos = 0;
+    g_ctrl = g_result = g_command = 0;
+    g_last = -1;
+    g_busy = g_decoding = false;'''
+after = '''    g_bit = g_out_pos = g_prefetch_end = 0;
+    g_ctrl = g_result = g_command = 0;
+    g_last = -1;
+    g_busy = g_decoding = g_starved = false;'''
+
+[[files.edits]]
+before = '''        const std::uint32_t ifc = g_starved ? 0u : static_cast<std::uint32_t>(std::min<std::size_t>(8, g_in.size() / 16));'''
+after = '''        const std::uint32_t ifc = input_fifo_qwords();'''
+
+[[files.edits]]
+before = '''    case 0x10002020u: {
+        if (g_starved) return 0;
+        const std::uint32_t bp = static_cast<std::uint32_t>(g_bit & 127u);
+        std::uint32_t ifc = static_cast<std::uint32_t>(g_in.size() / 16 - std::min(g_in.size() / 16, g_bit / 128));
+        std::uint32_t fp = 0;
+        if (bp && ifc) {
+            fp = 1;
+            --ifc;
+        }
+        return (fp << 16) | (std::min<std::uint32_t>(ifc, 8) << 8) | bp;
+    }'''
+after = '''    case 0x10002020u:
+        return (internal_qwords() << 16) | (input_fifo_qwords() << 8) | static_cast<std::uint32_t>(g_bit & 127u);'''
+
+[[files.edits]]
+before = '''            g_bit = g_out_pos = 0;
+            g_busy = g_decoding = false;
+            g_th0 = g_th1 = 0;'''
+after = '''            g_bit = g_out_pos = g_prefetch_end = 0;
+            g_result = g_command = 0;
+            g_last = -1;
+            g_busy = g_decoding = false;
+            g_th0 = g_th1 = 0;'''
+
+[[files.edits]]
+before = '''    s.vec(g_in);
+    s.size(g_bit);
+    s.vec(g_out);'''
+after = '''    s.vec(g_in);
+    s.size(g_bit);
+    if (s.version() >= ps2::state::kIpuFifoFormat) s.size(g_prefetch_end);
+    s.vec(g_out);'''
+
+[[files.edits]]
+before = '''    s.pod(g_th1);
+    s.pod(g_dc);
+}'''
+after = '''    s.pod(g_th1);
+    s.pod(g_dc);
+    if (!s.loading()) return;
+    if (s.version() < ps2::state::kIpuFifoFormat) {
+        // Old states kept only the combined byte vector and bit cursor.
+        // A completed FDEC proves its 32-bit peek. Otherwise the queue is
+        // the conservative default because the old partition is ambiguous.
+        g_prefetch_end = consumed_qwords();
+        if (g_last == kFdec && !g_decoding && !g_starved && available() >= 32)
+            prefetch_through(g_bit + 32);
+    } else if (g_prefetch_end > stored_qwords() || internal_qwords() > 2) {
+        throw std::runtime_error("invalid IPU prefetch window in snapshot");
+    }
+    if (g_last == kFdec && (g_phase < 0 || g_phase > 1))
+        throw std::runtime_error("invalid IPU FDEC phase in snapshot");
+}'''
