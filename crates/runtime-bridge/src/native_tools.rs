@@ -154,8 +154,18 @@ pub(crate) fn prepare(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Re
         ),
     ] {
         let mut command = Command::new("cmake");
-        if cfg!(target_os = "linux") && arguments.first().is_some_and(|arg| arg == "-S") {
-            command.arg("-DCMAKE_CXX_FLAGS=-stdlib=libc++");
+        if arguments.first().is_some_and(|arg| arg == "-S") {
+            if cfg!(target_os = "linux") {
+                command.arg("-DCMAKE_CXX_FLAGS=-stdlib=libc++");
+            }
+            if cfg!(target_os = "macos") {
+                // CMake caches Ninja's absolute path. The shared generator
+                // build outlives the synthetic projects that borrow it.
+                command.arg(format!(
+                    "-DCMAKE_MAKE_PROGRAM:FILEPATH={}",
+                    owner.join(".tools/python/bin/ninja").display()
+                ));
+            }
         }
         command.args(arguments).env("PATH", tool_path(ctx)?);
         ensure!(
