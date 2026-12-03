@@ -137,15 +137,15 @@ físicos e distribuição hospedada mantêm aceite separado.
 [Isolamento no C170](evidence/macos-c170-consumer.json) ·
 [Controles de cache adaptado](evidence/macos-stock-bootstrap-consumer.json).
 
-O candidato local atual é o PS2 Reloaded 0.1.0, código `338dd28`, para
-macOS ARM64. O ZIP e o recibo padrão que passam em
-`scripts/package_candidate.py --verify` ficam em `dist/ci/macos-aarch64/`.
-O manifesto aponta o diretório exato e o arquivo de qualificação a
-conservar. A execução sem janela recompilou GoW I e II a partir das ISOs
-e conferiu 1.500 quadros por escala em Metal 1×/2×. A extração nova
-também confere a ISO própria com as dependências fixadas e sem rede.
-Assinatura ad hoc e Mac já preparado delimitam o aceite local.
-[Versão, hashes e recibos](evidence/macos-338dd28-candidate.json).
+O candidato local atual é o PS2 Reloaded 0.1.0, código `1f90a74`, para
+macOS ARM64. O ZIP e o recibo passam em `scripts/package_candidate.py
+--verify` e ficam em `dist/ci/macos-aarch64/`. A extração nova recompila
+GoW I e II das ISOs e completa 1.500 quadros por escala em Metal 1×/2×,
+sem janela. Os recibos dos runners indicam snapshot v47. As duas ISOs
+próprias conferem o DMA e o FIFO do IPU nas mesmas escalas. Os 127 testes
+Python também passam com a CLI extraída. O pacote usa assinatura ad hoc
+e o teste de instalação usa um Mac preparado.
+[Versão, hashes e recibos](evidence/macos-1f90a74-candidate.json).
 
 Depois de extrair em uma pasta gravável:
 

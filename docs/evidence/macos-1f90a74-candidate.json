@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "id": "C379-M7",
+  "date": "2026-12-03",
+  "source_commit": "1f90a744f306528569039097c4b55052d8bc423c",
+  "version": "0.1.0",
+  "source_worktree_clean": true,
+  "scope": "Fresh macOS ARM64 framework extraction on the prepared Apple Silicon host. The retained ZIP bundles pinned native GS inputs and carries an ad hoc signature.",
+  "artifact": {
+    "file": "dist/ci/macos-aarch64/1f90a744f306528569039097c4b55052d8bc423c-1796320275665994000/ps2-reloaded-macos-arm64-1796319803904677000.zip",
+    "sha256": "2b25d38d0cf9d83cf228540dac7e19c7748593f8186e347a9b0e744ee2b567ae",
+    "bytes": 48765340
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/1f90a744f306528569039097c4b55052d8bc423c-1796320275665994000/candidate-receipt.json",
+    "sha256": "73e27ab5fdd51170e9fdad4cf379ed7a423b9d6d2876fd8badc3526b89547e35",
+    "bytes": 1453
+  },
+  "qualification": {
+    "file": ".work/m7-closeout/2026-12-01/C379-macos/qualification.zip",
+    "sha256": "320efca0a08daf183e13c04e5196b26b18ce32a9cd48bdea540ae1144f11e8bc",
+    "bytes": 200319,
+    "members": 140
+  },
+  "python_release_proof": {
+    "file": ".work/m7-closeout/2026-12-01/C379-macos/python-release.zip",
+    "sha256": "7b116d722769d09f8db9ae15d13201eb980442f0e4b517004323aaec6d5bc353",
+    "bytes": 13503,
+    "members": 5
+  },
+  "build": {
+    "donor": {
+      "archive_sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+      "source_commit": "311863c9569f29d49a6498176972e49a367eb683"
+    },
+    "producer_command": "python3 scripts/package_macos.py --gs-input-package <previous-extraction>",
+    "native_target": "aarch64-apple-darwin",
+    "launcher_sha256": "08f8b5c5f293d6b1d1a9d43bba4d73aea9b1162fda69af87146c734f1ee824fd",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "inventory_files": 4896,
+    "code": {
+      "bin/ps2-reloaded": {
+        "architectures": [
+          "arm64"
+        ],
+        "sha256": "08f8b5c5f293d6b1d1a9d43bba4d73aea9b1162fda69af87146c734f1ee824fd",
+        "strict_signature_verified": true
+      },
+      "share/gs-macos/lib/libbrotlicommon.1.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "sha256": "1422180cea6ccf23875d18b0b043d49d43566c750af0b123c21c8eb97cf0c7c9",
+        "strict_signature_verified": true
+      },
+      "share/gs-macos/lib/libbrotlidec.1.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "sha256": "9552b5224a03b01c179e72f810b2859bf49d36cd32ad3af7880618edfa13b5bf",
+        "strict_signature_verified": true
+      },
+      "share/gs-macos/lib/libfreetype.6.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "sha256": "1bf70387c4ef59accba8116c847cb87d2018ded2672db551686b95dce4c5d931",
+        "strict_signature_verified": true
+      },
+      "share/gs-macos/lib/libjpeg.8.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "sha256": "14f622f5c236df60a7f97b3146785497f990a39f0481d4a53ccc0e5cb8a0df3d",
+        "strict_signature_verified": true
+      },
+      "share/gs-macos/lib/libpng16.16.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "sha256": "90d0355e32b2a6bda0d9556b7f93b7c0cadc99815944ba83145c901b4787ae73",
+        "strict_signature_verified": true
+      },
+      "share/gs-macos/lib/libsharpyuv.0.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "sha256": "0de28035c9e770feee00c84fbb023b96c572ef06e86b52aa4a009a9c87462c1f",
+        "strict_signature_verified": true
+      },
+      "share/gs-macos/lib/libwebp.7.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "sha256": "d052b4517bb0183a40165f41d9b0d29a90cea9709bd586d477ca1f35fa557a9e",
+        "strict_signature_verified": true
+      },
+      "share/gs-macos/lib/libzstd.1.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "sha256": "e2847c4613b386683c234913ae3b7b04299254096caf7616e3b3cd9bb97a39ab",
+        "strict_signature_verified": true
+      },
+      "share/macos-build-tools/cmake/bin/cmake": {
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ],
+        "sha256": "8d3300a1116ef2d6f29c48d8dcb309eb44ef4dc034b13c97f983e5a51bba6f00",
+        "strict_signature_verified": true
+      },
+      "share/macos-build-tools/ninja/bin/ninja": {
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ],
+        "sha256": "037167562f254a82367a484586263f49cb603272f0f255e935145788aa945f6f",
+        "strict_signature_verified": true
+      }
+    }
+  },
+  "installation": {
+    "new_extraction": true,
+    "prepared_host": true,
+    "offline_bootstrap": true,
+    "checkout_read_denied_during_consumer": true,
+    "network_denied_during_consumer": true,
+    "source_control_negative": "A modified README is rejected. Restoring its bytes restores verification.",
+    "payload_verified_after_runs": true,
+    "archive_members_checked": 4897,
+    "nested_GS_source_members_checked": 2934,
+    "checked_private_prefix_occurrences": 0
+  },
+  "retail_metal": {
+    "gow1": {
+      "serial": "SCUS_973.99",
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "discovery_stop": "frame limit reached",
+      "runner_sha256": "1a597fe6baa552172af2aaf65e7bbc0f3e736064f0bc8bfb7670d207a362e36e",
+      "origin_sha256": "b5c14900fc6334ddabf7bf8cf25c795242a436557ea2939ba362397707f65649",
+      "origin_snapshot_family": 47,
+      "staged_IPU_source_sha256": "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a",
+      "relative_process_record_count": 5,
+      "source_iso_size_and_mtime_preserved": true,
+      "original_card_copy_tested": false,
+      "prior_candidate_cycles_equal_by_scale": true,
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 1500,
+          "EE_cycles": 7383114367,
+          "actual_stop": "frame limit reached",
+          "interpreted_VU1": 0,
+          "gpu_host_errors": 0,
+          "log_member": "gow1/metal-1x.log",
+          "log_sha256": "d5ec2df0476ede556d9378426201100e6f509b59be511ea7dd98a45d23f9ad68"
+        },
+        {
+          "scale": 2,
+          "frames": 1500,
+          "EE_cycles": 7383114367,
+          "actual_stop": "frame limit reached",
+          "interpreted_VU1": 0,
+          "gpu_host_errors": 0,
+          "log_member": "gow1/metal-2x.log",
+          "log_sha256": "cd713aad2eafd1338ae5001c30b88ad24e0fee2ec888919b5d582d8be1364bfa"
+        }
+      ]
+    },
+    "gow2": {
+      "serial": "SCUS_974.81",
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "discovery_stop": "frame limit reached",
+      "runner_sha256": "7104a42447b52eaa9b4070f99997fff69188c6994cc2623324a9f592aee1d2df",
+      "origin_sha256": "5516103f5d3f1590e880f07672d775610dd259903260da1a703fab6d7ee95f8e",
+      "origin_snapshot_family": 47,
+      "staged_IPU_source_sha256": "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a",
+      "relative_process_record_count": 5,
+      "source_iso_size_and_mtime_preserved": true,
+      "original_card_copy_tested": true,
+      "prior_candidate_cycles_equal_by_scale": true,
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 1500,
+          "EE_cycles": 7383114361,
+          "actual_stop": "frame limit reached",
+          "interpreted_VU1": 0,
+          "gpu_host_errors": 0,
+          "log_member": "gow2/metal-1x.log",
+          "log_sha256": "3d456a47fdcb1007b5b37247a63f6b9f29ea7521bbb8869fcc591b8d7790861f"
+        },
+        {
+          "scale": 2,
+          "frames": 1500,
+          "EE_cycles": 7383114361,
+          "actual_stop": "frame limit reached",
+          "interpreted_VU1": 0,
+          "gpu_host_errors": 0,
+          "log_member": "gow2/metal-2x.log",
+          "log_sha256": "78db3e6d444739d6bbe3ff343b4510791e5c521878e6400f7af338dad1bbf87b"
+        }
+      ]
+    }
+  },
+  "own_IPU_fixtures": {
+    "dma": {
+      "reference": {
+        "file": "tests/fixtures/ipu-dma-reference.json",
+        "sha256": "b1e6bf1d07675dfbc6d803dd6a68fff868c030c20aa43330f3320a817f0a887c",
+        "bytes": 1699
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "cases_per_scale": 3,
+      "matching_mailbox_bytes_per_scale": 208,
+      "mailbox_sha256": "749f12ba823cca31dc4bd4786624276b4d4553d4968cb2f996b2c4ffab02e5bc",
+      "origin_sha256": "765b457b68e984afe89cd63e29a56f67e983fe68810e705bab965d0cebf99851",
+      "origin_snapshot_family": 46
+    },
+    "fifo": {
+      "reference": {
+        "file": "tests/fixtures/ipu-fifo-reference.json",
+        "sha256": "0f2011ee05e4278512f304ffad2dfd2cce9e865362c0a55477fc3d21272b3e70",
+        "bytes": 6461
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "cases_per_scale": 17,
+      "matching_mailbox_bytes_per_scale": 608,
+      "mailbox_sha256": "02923d723581cda6929c0106d7539a5d151fabf8ec9217bc4d5086bdfff76bfe",
+      "origin_sha256": "93b2be114378030ced5df84e261a0dcce7b7e794b5271afdb95faec6d43237d5",
+      "origin_snapshot_family": 46
+    }
+  },
+  "checks": {
+    "standard_compiled_Rust": 67,
+    "canonical_paths_checked": 769,
+    "python_tests_against_exact_release": 127,
+    "PS2_RELOADED_TEST_CLI_sha256": "08f8b5c5f293d6b1d1a9d43bba4d73aea9b1162fda69af87146c734f1ee824fd",
+    "failed_verification_notes": [
+      "The initial suite used the checkout's normal executable lookup. The supplemental run pins PS2_RELOADED_TEST_CLI to the exact ZIP member and records its hash."
+    ],
+    "supplement_process_closed": true
+  },
+  "reproduction": {
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-01/C379-macos/qualify.py",
+      "sha256": "e665f740e9ab22efacf065e85910a8de0b35d2e1c24fd0d7ad757573c9b31477",
+      "bytes": 25455
+    },
+    "qualification_driver_as_run_sha256": "f2814b8664e3b9b0201d30829adb217fa7236213e46e01c867fd27b50fb956ac",
+    "exact_release_python_driver": {
+      "file": ".work/m7-closeout/2026-12-01/C379-macos/check-release-python.py",
+      "sha256": "419c4a3e2d743a4be893a3ea807147d34d68d6676f64ed7bdbd8c5973c3ae2ac",
+      "bytes": 6341
+    },
+    "build_command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m7-closeout/2026-12-01/C379-macos/qualify.py --evidence-dir .work/m7-closeout/2026-12-01/C379-macos-reproduction",
+    "python_command": "python3 -B .work/m7-closeout/2026-12-01/C379-macos/check-release-python.py --output .work/m7-closeout/2026-12-01/C379-macos/python-release-reproduction.zip",
+    "ram_limits_bytes": [
+      2147483648,
+      268435456
+    ]
+  },
+  "remaining_acceptance": [
+    "Installation on another Mac, upgrading existing installations to this candidate with their caches, and standard backend promotion.",
+    "Physical window, audio, sustained FPS and campaign acceptance.",
+    "Developer ID and notarization for external macOS distribution.",
+    "Current Linux x86_64 and Windows x86_64 package gates and physical acceptance."
+  ]
+}

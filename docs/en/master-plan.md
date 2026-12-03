@@ -1016,6 +1016,15 @@ stretched output does not satisfy the requirement.
   ad hoc signing. Interactive acceptance, installation on another Mac and
   notarization remain open.
   [C369](../evidence/macos-311863c-candidate.json).
+  ARM64 ZIP `1f90a74` includes the IPU FIFO fix. A fresh extraction builds
+  both GoWs from ISO and completes 1,500 headless frames at Metal 1×/2×
+  with the same EE cycles as C369. Runner origins report v47. The owned
+  fixtures match 208 DMA bytes and 608 FIFO bytes per scale. All 4,896
+  files stay intact and all eleven binaries pass strict signature
+  verification. The Rust tests and the Python suite with the ZIP's launcher
+  pass. Updating to this candidate, installation on another Mac, and
+  notarization retain separate criteria.
+  [C379](../evidence/macos-1f90a74-candidate.json).
   A manual same-path update from `338dd28` to `311863c` preserves 16,248
   private entries and the cached runners for both GoWs. After overlay,
   both reopen their v27 caches at Metal 1×/2× without rebuilding. Each

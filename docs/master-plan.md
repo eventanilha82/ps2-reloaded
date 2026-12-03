@@ -1024,6 +1024,15 @@ esticar a saída não atende ao critério.
   O pacote tem assinatura local ad hoc. Homologação interativa,
   instalação em outro Mac e notarização seguem abertas.
   [C369](evidence/macos-311863c-candidate.json).
+  O ZIP ARM64 `1f90a74` inclui a correção do FIFO do IPU. A extração nova
+  recompila os dois GoWs das ISOs e completa 1.500 quadros em Metal 1×/2×,
+  com os mesmos ciclos EE do C369. A origem dos runners indica v47.
+  As fixtures próprias conferem 208 bytes de DMA e 608 de FIFO por escala.
+  Os 4.896 arquivos permanecem íntegros e os onze binários passam na
+  verificação estrita. Os testes Rust e a suíte Python com a CLI do ZIP
+  passam. Atualização para este candidato, instalação em outro Mac e
+  notarização conservam critérios próprios.
+  [C379](evidence/macos-1f90a74-candidate.json).
   A atualização manual de `338dd28` para `311863c` no mesmo caminho
   preserva 16.248 entradas privadas e os runners dos dois GoWs. Após a
   sobreposição, ambos reabrem os caches v27 em Metal 1×/2× sem recompilar:
