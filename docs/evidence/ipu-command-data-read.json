@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "C386-M5",
+  "date": "2026-12-04",
+  "scope": "Original synthetic EE program for IPU CMD data reads, input FIFO, internal prefetch and DMA. The native arms use Metal 2×, PCSX2 SPU2 and dummy SDL audio on macOS ARM64.",
+  "fixture": {
+    "ELF_sha256": "c76ddea105ee7bb6129b7ad473c3b95e5bb94abbe6dd2ea908a26de8476f4009",
+    "cases": 39,
+    "bytes": 1312,
+    "previous_FIFO_cases_preserved": 17,
+    "real_64_bit_read_cases": [
+      "cmd64-repeat-after-cross",
+      "cmd64-incomplete",
+      "cmd64-crossed"
+    ]
+  },
+  "reference": {
+    "core": "PCSX2",
+    "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "recompiler_stop": [
+      90,
+      442368000,
+      "frame limit reached"
+    ],
+    "interpreter_stop": [
+      90,
+      442368001,
+      "frame limit reached"
+    ],
+    "equal_mailbox_bytes": 1312,
+    "mailbox_sha256": "13a149cd71d190e129bbf957c5d698f1a65e2056f79914be5f74ca348535c074"
+  },
+  "native": {
+    "stock_package": "docs/evidence/macos-a39a28c-candidate.json",
+    "AOT_archive_sha256": "14fe274ba1f13a58bc31a96b94d7d8a3f11ce938827a0965124157bfc5118a81",
+    "current_relink_matches_stock": true,
+    "stop_both_arms": [
+      2,
+      9830402,
+      "frame limit reached"
+    ],
+    "stock_divergent_cases": 13,
+    "stock_mailbox_sha256": "8ebcf0137ffc7c25b48f581cc3e2a2154d2e02b41dcf9db713b92a45526fa7ce",
+    "candidate_divergent_cases": 3,
+    "candidate_mailbox_sha256": "cf306095474f401a32bba08ea8793c8aada2d5323b05f249b61a59b70db35c37",
+    "candidate_IPU_source_sha256": "e35a142e7aba42b5d5951a6f09082d99db4cdd941bcd4c3af3ef2bc73ae52156",
+    "candidate_mechanism": "For CMD reads outside VDEC and FDEC, prefetch 32 bits without advancing the cursor. Update the existing result latch only after a complete read.",
+    "corrected_cases": [
+      "cmd32-aligned",
+      "cmd32-repeat",
+      "cmd32-aligned-with-next-queued",
+      "cmd32-incomplete",
+      "cmd32-crossed",
+      "cmd64-repeat-after-cross",
+      "cmd64-incomplete",
+      "cmd64-crossed",
+      "cmd32-latch-before-clear",
+      "cmd32-latch-after-bclr"
+    ],
+    "remaining_fields_expected_then_observed_hex": {
+      "dma10-before-prefetch": {
+        "top": [
+          "00000000",
+          "10203040"
+        ]
+      },
+      "dma10-after-first-retire": {
+        "ctrl": [
+          "00000006",
+          "00000007"
+        ],
+        "bp": [
+          "00010600",
+          "00010700"
+        ],
+        "qwc": [
+          "00000002",
+          "00000001"
+        ]
+      },
+      "dma10-offset-before-prefetch": {
+        "top": [
+          "00000000",
+          "01b71234"
+        ]
+      }
+    }
+  },
+  "related_evidence": {
+    "earlier_fifo": "docs/evidence/ipu-fifo-window.json",
+    "hydra_cause": "docs/evidence/gow1-hydra-ipu-registers.json"
+  },
+  "reproduction": {
+    "driver": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C386-fifo/qualify.py",
+      "sha256": "17bb6e25ef558df1b076e97bce095966dc8a4e26d2cc2f9521f0e30daf62591a",
+      "bytes": 14419
+    },
+    "qualification": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C386-fifo/qualification.zip",
+      "sha256": "a9f545eded13d2c1da28e476eceeb321945ab673536c5f2c4ed830e2aa1a402a",
+      "bytes": 73439
+    },
+    "raw_oracle_driver": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C386-fifo/verify_oracle.py",
+      "sha256": "7d52fb0046c94bc85bfc5c010e1a0de3310f34a32f3f3e3fcb2cd33fccdafd17",
+      "bytes": 1763
+    },
+    "raw_oracle": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C386-fifo/oracle-raw.zip",
+      "sha256": "9f242a580c47e6f62a5af39b39920a3ad9d430bced22c4d8a96274f10531aef6",
+      "bytes": 4410
+    },
+    "commands": [
+      "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C386-fifo/qualify.py",
+      "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C386-fifo/verify_oracle.py"
+    ],
+    "fresh_output": "Run the main driver from a fresh sibling directory. For a repeat of the byte verification, copy both drivers and the retained qualification ZIP to a fresh sibling directory. The verifier binds to that exact qualification ZIP.",
+    "closed_process_groups": 29
+  },
+  "limits": [
+    "This is a diagnostic relink with an owned program. Integration of the candidate and regression of both retail games retain separate acceptance.",
+    "Two TOP reads before FDEC and the DMA refill after retiring a qword still differ. Absolute timing, DMA scheduling beyond these cases, and physical hardware require separate evidence."
+  ]
+}

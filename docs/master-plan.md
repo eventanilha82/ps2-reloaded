@@ -669,6 +669,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   da seção IPU durante espera e a leitura do formato anterior. A validação
   comercial, os outros comandos e o timing físico conservam aceite próprio.
   [C377](evidence/ipu-fifo-window.json).
+  O C386 amplia o ensaio para 39 casos. Os dois modos EE do PCSX2 produzem
+  os mesmos 1.312 bytes. A candidata de `IPU_CMD` preserva o valor até ter
+  32 bits completos e atualiza o prefetch nas leituras de 32 e 64 bits.
+  A troca do objeto reduz as divergências de 13 para três. Os casos de
+  `IPU_TOP`, recarga DMA e replays comerciais mantêm validação própria.
+  [C386](evidence/ipu-command-data-read.json).
   Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
   Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
   builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.

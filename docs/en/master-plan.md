@@ -668,6 +668,12 @@ open while independent work may continue.
   IPU section round-trips and a read from the previous format pass. Retail
   validation, other commands and physical timing retain their own gates.
   [C377](../evidence/ipu-fifo-window.json).
+  C386 extends the probe to 39 cases. The two PCSX2 EE modes produce
+  identical 1,312-byte mailboxes. The `IPU_CMD` candidate retains the
+  previous value until 32 bits are ready and updates prefetch on 32-bit
+  and 64-bit loads. Replacing the object reduces 13 divergent cases to
+  three. `IPU_TOP`, DMA refill and retail replays retain their own checks.
+  [C386](../evidence/ipu-command-data-read.json).
   In GoW II, C378 replays the route from the pulley through the Rage of the
   Titans award at Metal 2×. The IPU counters and card match across builds.
   The first 14 of 21 captures match and PCM differs. The v47 restore with
