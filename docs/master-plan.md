@@ -397,6 +397,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   C381 passa de 18 palavras divergentes em seis casos para zero. A fixture
   cobre END sem qwords de payload e a parada por IRQ de tag com TIE.
   [C381](evidence/vif-dma-tag.json).
+  C382 compara o caminho anterior e a correção em Metal 2×, na Hydra e em
+  Prometeu. Coincidem 30 capturas, PCM, snapshots v47, ciclos e cartões.
+  Com a agenda do C374, os dois builds v47 registram 0 golpes e medidor
+  100 na Hydra. O histórico v37 registra 2 e 91. A causa dessa
+  diferença ainda precisa de validação. [C382](evidence/vif-dma-tag-retail.json).
 - [ ] Ampliar VIF sem máscara, execução parcial além do subconjunto V4_32,
   formatos e ciclos. Conferir as demais cadeias DMA, IRQ, MFIFO, stalls e
   concorrência, além de fases CRT, hsync/blanking e timers.

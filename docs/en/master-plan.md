@@ -394,6 +394,11 @@ open while independent work may continue.
   C381 reduces 18 differing words across six cases to zero. The fixture
   covers END with zero payload qwords and tag IRQ termination with TIE.
   [C381](../evidence/vif-dma-tag.json).
+  C382 compares the previous path and the correction in Metal 2× at the
+  Hydra and Prometheus. All 30 samples, PCM, v47 snapshots, cycles and
+  cards match. The two v47 builds replay the C374 schedule and register
+  zero hits and a meter of 100 at the Hydra. The historical v37 run
+  records two and 91. The cause remains open. [C382](../evidence/vif-dma-tag-retail.json).
 - [ ] Extend unmasked VIF, partial execution beyond the V4_32 subset,
   formats and cycles. Check the remaining DMA chains, IRQ, MFIFO, stalls
   and concurrency, as well as CRT phases, hsync/blanking and timers.

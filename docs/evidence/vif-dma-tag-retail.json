@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "id": "C382",
+  "date": "2026-12-04",
+  "phase": "M5",
+  "source_commits": {
+    "control": "1f90a744f306528569039097c4b55052d8bc423c",
+    "candidate": "0c8563ec4848f836acc2aadc0df11735f50de77b"
+  },
+  "scope": "Cold GoW I route to the Hydra and checkpointed GoW II route through the Prometheus sequence. Headless macOS ARM64 GS/Metal, scale 2, PCSX2 SPU2 and dummy SDL.",
+  "games": {
+    "gow1": {
+      "serial": "SCUS_973.99",
+      "boundaries": {
+        "loaded_frame": null,
+        "stop": [
+          8105,
+          39877557842,
+          "frame limit reached"
+        ],
+        "saved_frame": 8104,
+        "snapshot_family": 47
+      },
+      "capture_stride": 900,
+      "capture_pairs_equal": 9,
+      "output_pixel_dimensions": [
+        [
+          1024,
+          896
+        ],
+        [
+          1280,
+          960
+        ]
+      ],
+      "unchanged_originals": true,
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "seed": null,
+      "parent_receipt": {
+        "sha256": "b81559a178a2d12447bb4c0bcefbff8498e1fe50d9cf3c8fb8e0e607a5dd85f7",
+        "bytes": 1701
+      },
+      "route": {
+        "sha256": "258281319c10cbd10db3bce647a9637311c54fc286469258e64b30420ab29c35",
+        "bytes": 15015645
+      },
+      "snapshot_sha256": "f1d4664b8526b6cc8d668b55b8e23a70315309130bfc2b8b66bf81f30ab16b62",
+      "EE_RAM_sha256": "1029ff02576d0dc64d8a5df0dadf5c54566284cd09f40e28f74c87b8bb6389d5",
+      "audio": {
+        "sample_frames": 6490487,
+        "peak_s16": 32766,
+        "pcm_sha256": "d1fcd770da3b086e708fef9f2bb0ccf7691c7e75b92d67c350b921ab0687fd6e"
+      },
+      "metal": {
+        "frames": 8105,
+        "qwords": 937099894,
+        "primitives": 95751343,
+        "host_errors": 0
+      },
+      "vu1_fallbacks": 0,
+      "same_build_inputs": {
+        "ELF_sha256": true,
+        "tools": true,
+        "generated_sha256": true,
+        "aot_archive_sha256": false,
+        "gs_resources": true,
+        "gs_component_origin": true,
+        "gs_libraries": true
+      },
+      "staged_candidate_sources": {
+        "vif.cpp": "cee6386c05e9a6b677bf707b52615c944f056c6ed8a5ad7643e1f16b81a01d6f",
+        "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+        "dmac.cpp": "77a512b5b2290cf967726220452001f264e32146a15b1cd56c82cf534aa5301a",
+        "system.cpp": "dc843febe54a3103f13bad33d95a7e8dc323cf9f4ee520c5a4f569f9222fa221",
+        "ipu/ipu.cpp": "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a"
+      },
+      "runners": {
+        "control": {
+          "runner_sha256": "cc7a1a02d987669bdcb1a3af9214261d5cd59a2f507ac04a8cdc0e74c5ed4f67",
+          "launcher_sha256": "08f8b5c5f293d6b1d1a9d43bba4d73aea9b1162fda69af87146c734f1ee824fd",
+          "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+          "aot_archive_sha256": "fca2354364988ffb81fceccb535248ad358fd4d8d43283cc778d919e11a99a4e",
+          "origin_sha256": "06d9232973156481f20d6bb6d688499f8ee485e35c517726e4bee43d7854b0c3"
+        },
+        "candidate": {
+          "runner_sha256": "76c02540a920f3f45b670e034d1df7ff07e1aeacb61bccc64a43ee92c530710d",
+          "launcher_sha256": "a6882f53d7161fe3847898a0fbcd2057d335748c287ec5d87dc6e18df45d534c",
+          "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+          "aot_archive_sha256": "5da9ed52024c58bc5cc07edf8ec9c53565c14c4e7493f40e893dc16fed88167e",
+          "origin_sha256": "03c61618f5f6d23040fec6ef25a9fa7b1fc3d6b01a33eccbebf1b12871e1d6e4"
+        }
+      },
+      "HUD_at_8104": {
+        "fields": [
+          "HitCounter_Value",
+          "EnemyMeter_Value2"
+        ],
+        "base_and_candidate": [
+          0,
+          100
+        ],
+        "historical_C374_v37": [
+          2,
+          91
+        ],
+        "same_pad_events_as_C374": true,
+        "historical_EE_cycles": 39877557847,
+        "relationship": "C382 isolates the C381 comparison. It retains the historical difference without attributing it to one implementation change."
+      }
+    },
+    "gow2": {
+      "serial": "SCUS_974.81",
+      "boundaries": {
+        "loaded_frame": 10723,
+        "stop": [
+          14670,
+          72178145643,
+          "frame limit reached"
+        ],
+        "saved_frame": 14669,
+        "snapshot_family": 47
+      },
+      "capture_stride": 193,
+      "capture_pairs_equal": 21,
+      "output_pixel_dimensions": [
+        [
+          1024,
+          896
+        ],
+        [
+          1280,
+          896
+        ]
+      ],
+      "unchanged_originals": true,
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "seed": {
+        "sha256": "9e954e2b651ae0e7d3a67fd315431a24daa2b69cca819cfb3c22bebb68b52d18",
+        "bytes": 46361190
+      },
+      "parent_receipt": {
+        "sha256": "b698b3f29bed10c64768b718dd7544fa9f10aac2c14b0c2678290dfc8f3a26eb",
+        "bytes": 1665
+      },
+      "route": {
+        "sha256": "069cdb0ffb4f0778d5345fdf0f3b7c3663fab9d0d9e010e6bd26583218f659b5",
+        "bytes": 81008
+      },
+      "snapshot_sha256": "c3b90b20011553ce2edc3e407e97493ae3bfbf77b58fd4f7c4117d5d7060d50e",
+      "EE_RAM_sha256": "c7d15e0478f293e765c051fdaf158cb268d367ba02c18a9ac4c40660f278e31a",
+      "audio": {
+        "sample_frames": 3160769,
+        "peak_s16": 32766,
+        "pcm_sha256": "227144459a6d4446bc2f1ff323a587efd992d5e74eeef5fe79e3169ae037abe1"
+      },
+      "metal": {
+        "frames": 14670,
+        "qwords": 3460103310,
+        "primitives": 482807884,
+        "host_errors": 0
+      },
+      "vu1_fallbacks": 0,
+      "same_build_inputs": {
+        "ELF_sha256": true,
+        "tools": true,
+        "generated_sha256": true,
+        "aot_archive_sha256": false,
+        "gs_resources": true,
+        "gs_component_origin": true,
+        "gs_libraries": true
+      },
+      "staged_candidate_sources": {
+        "vif.cpp": "cee6386c05e9a6b677bf707b52615c944f056c6ed8a5ad7643e1f16b81a01d6f",
+        "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+        "dmac.cpp": "77a512b5b2290cf967726220452001f264e32146a15b1cd56c82cf534aa5301a",
+        "system.cpp": "dc843febe54a3103f13bad33d95a7e8dc323cf9f4ee520c5a4f569f9222fa221",
+        "ipu/ipu.cpp": "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a"
+      },
+      "runners": {
+        "control": {
+          "runner_sha256": "2ac45fb628f2bc878811d755fa6df883682d8f626d1749f0ff005ebc79c07173",
+          "launcher_sha256": "08f8b5c5f293d6b1d1a9d43bba4d73aea9b1162fda69af87146c734f1ee824fd",
+          "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+          "aot_archive_sha256": "4412aeba7dfca087d6f790157c05ada764de8f9c36d92af2be1c69b6ea55eb64",
+          "origin_sha256": "82dbab445dbede6dbae132ff6281d513d66cb4b21a80e874d81d96af5c12bf39"
+        },
+        "candidate": {
+          "runner_sha256": "6d8c39bf82f9d32276635229299dfb920134d6bacfe9117459a2219ec15cbb66",
+          "launcher_sha256": "a6882f53d7161fe3847898a0fbcd2057d335748c287ec5d87dc6e18df45d534c",
+          "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+          "aot_archive_sha256": "f872586825b3215152d316c1a50bf774b98787ec51c3c4d4a29e0bc84d0d29fa",
+          "origin_sha256": "e05008ba59eb0999580bc5fc92243bb988f1655e7e5bcf0f4d1825bb30de27d3"
+        }
+      },
+      "C378_candidate_repeat": {
+        "equal_capture_pairs": 21,
+        "PCM_equal": true,
+        "snapshot_equal": true,
+        "EE_cycles_equal": true,
+        "ipu_output_qwords": 124461168
+      }
+    }
+  },
+  "previous_attempts": {
+    "first_transport_sha256": "eebf1bff49dbaa686f5024c23b63fe1d9efa127e0c96f06317dab27b16f22aa4",
+    "diagnostic": {
+      "file": ".work/m5-vif-tag/2026-12-03/retail-recovery.zip",
+      "bytes": 26959,
+      "sha256": "66f264b5a94a2bdf6cd5663a66b2a6546acfb428d40cbdc6c0b7c78e9875910f"
+    },
+    "diagnostic_cause": "Clang could not write the PCH because the 1 GiB scratch volume ran out of space. The completed retry used 2 GiB and a shared GS component cache for the two games."
+  },
+  "proof": {
+    "archive": {
+      "file": ".work/m5-vif-tag/2026-12-03/retail-final.zip",
+      "bytes": 1281570,
+      "sha256": "d95ca1978e200c3859fb3ba3eb312aef28a57b89feb8dada8d286cac0dab5c16"
+    },
+    "result_member": "result.json",
+    "result_sha256": "c94ad38dc62fb15d8a7a96808abc39c01aa88e79d09dd78925244912da6a93a3",
+    "process_groups_reaped": 23,
+    "ram_limit_bytes": 2147483648,
+    "driver": {
+      "file": ".work/m5-vif-tag/2026-12-03/retail.py",
+      "bytes": 19264,
+      "sha256": "94d763af549c3d72fadc194d1b6f61ccf758d937240ffeab68a4454b7a9fc321"
+    },
+    "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-vif-tag/2026-12-03/retail.py --output .work/m5-vif-tag/2026-12-03/retail-repeat.zip",
+    "witness_members": {
+      "logs/gow2-candidate-witnesses/frame_13896.png": {
+        "sha256": "cfbdffb32cac36f209106da749cbe7ba2f90cdbbb1464558c66fb9f89554466f",
+        "bytes": 481933
+      },
+      "logs/gow2-candidate-witnesses/frame_14089.png": {
+        "sha256": "331a2a493c713778ec626867ace92b7f8856dca57fdc62d360f7c2ee73596bc7",
+        "bytes": 282011
+      },
+      "logs/gow2-candidate-witnesses/frame_14282.png": {
+        "sha256": "15e88813bf63f2e694e40329202993b38b62ba535ef67dfe1c5fbda20835eb90",
+        "bytes": 280857
+      }
+    },
+    "driver_as_run_sha256": "f3afb806f0d87362525e25c7a857bd9c58ec93972ca106370e59e9530390dcec",
+    "driver_revision_note": "The retained driver accepts descendants of the tested commit so that its evidence commit can reproduce the run. It still compiles the exact pinned commit from git archive."
+  },
+  "synthetic_gate": "docs/evidence/vif-dma-tag.json",
+  "remaining": [
+    "Commercial frequency of split TTE input, independent collision/timing differential and complete campaigns.",
+    "Physical input, real window/audio, final 1x\u20134x and 4K presentation measurements, and current Windows/Linux distribution acceptance."
+  ]
+}
