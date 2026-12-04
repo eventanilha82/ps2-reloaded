@@ -1,0 +1,25 @@
+# VIF tag data continues the existing decoder stream.
+# Preimage includes the independent to-IPU DMA correction.
+
+[[files]]
+path = "dmac.cpp"
+before_sha256 = "73cc156f7b27cd8e93c38dfc287116863be2b971facade0e0c37c4217adf231e"
+after_sha256 = "77a512b5b2290cf967726220452001f264e32146a15b1cd56c82cf534aa5301a"
+
+[[files.edits]]
+before = '''
+        if (tte && (ch == 0 || ch == 1)) {
+            std::uint8_t q[16];
+            std::memcpy(q, tagp, 16);
+            std::memset(q, 0, 8);
+            vif::transfer(ch, q, 1);
+        }
+'''
+after = '''
+        if (tte && (ch == 0 || ch == 1)) {
+            // The two DMA header words are not part of the VIF stream.
+            std::uint32_t tag_words[2];
+            std::memcpy(tag_words, tagp + 8, sizeof(tag_words));
+            vif::transfer_words(ch, reinterpret_cast<const std::uint8_t *>(tag_words), 2);
+        }
+'''

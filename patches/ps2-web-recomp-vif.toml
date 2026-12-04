@@ -1,9 +1,9 @@
-# C46/C49/C59: VIF transfers, partial NUM and MARK/IRQ, PS2 Web Recomp e026b971 (MIT).
+# VIF transfers, partial NUM, MARK/IRQ and source-tag transport.
 # Published ISC ps2autotests data; shared decoder retained, no per-game rule.
 [[files]]
 path = "vif.cpp"
 before_sha256 = "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6"
-after_sha256 = "c1ffbcd6510a94cb677b654368243850dbb7de8b03f3b2d959f9aa9744503859"
+after_sha256 = "cee6386c05e9a6b677bf707b52615c944f056c6ed8a5ad7643e1f16b81a01d6f"
 [[files.edits]]
 before = '''std::uint32_t unpack_words(std::uint32_t cmd, const Unit &u, std::uint32_t num) {'''
 after = '''std::uint32_t cycle_width(const Unit &u) {
@@ -101,3 +101,57 @@ after = '''    while (pos < count) {
 [[files.edits]]
 before = '''case 0x30: u.mark = value; break;'''
 after = '''case 0x30: u.mark = value; u.stat &= ~0x40u; break;'''
+
+[[files.edits]]
+before = '''
+void transfer(int unit, const std::uint8_t *data, std::uint32_t qwc) {
+    if (shadow(unit)) gs::queue::vu().post(gs::queue::kVif1, qwc, 0, data, qwc * 16);
+    Unit &u = state(unit);
+    if (u.pending.empty() && !u.stalled) {
+        const auto *words = reinterpret_cast<const std::uint32_t *>(data);
+        const std::size_t count = static_cast<std::size_t>(qwc) * 4;
+        const std::size_t pos = run(unit, words, count);
+        if (pos < count) u.pending.assign(words + pos, words + count);
+        return;
+    }
+    const std::size_t old = u.pending.size();
+    u.pending.resize(old + static_cast<std::size_t>(qwc) * 4);
+    std::memcpy(u.pending.data() + old, data, static_cast<std::size_t>(qwc) * 16);
+    process(unit);
+}
+'''
+after = '''
+void transfer_words(int unit, const std::uint8_t *data, std::uint32_t count) {
+    const std::uint32_t bytes = count * sizeof(std::uint32_t);
+    if (shadow(unit)) gs::queue::vu().post(gs::queue::kVif1, count, 0, data, bytes);
+    Unit &u = state(unit);
+    if (u.pending.empty() && !u.stalled) {
+        const auto *words = reinterpret_cast<const std::uint32_t *>(data);
+        const std::size_t pos = run(unit, words, count);
+        if (pos < count) u.pending.assign(words + pos, words + count);
+        return;
+    }
+    const std::size_t old = u.pending.size();
+    u.pending.resize(old + count);
+    std::memcpy(u.pending.data() + old, data, bytes);
+    process(unit);
+}
+
+void transfer(int unit, const std::uint8_t *data, std::uint32_t qwc) {
+    transfer_words(unit, data, qwc * 4);
+}
+'''
+
+[[files]]
+path = "vif.hpp"
+before_sha256 = "819e4fd8ee81a8d6b9816548b1c1ae7e3de89dda94540439f2cec5e7385acc0f"
+after_sha256 = "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613"
+
+[[files.edits]]
+before = '''
+void transfer(int unit, const std::uint8_t *data, std::uint32_t qwc);
+'''
+after = '''
+void transfer(int unit, const std::uint8_t *data, std::uint32_t qwc);
+void transfer_words(int unit, const std::uint8_t *data, std::uint32_t count);
+'''

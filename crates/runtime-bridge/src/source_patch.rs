@@ -366,7 +366,7 @@ fn stage_files(
     destination: &Path,
     patches: &[SourcePatch],
     private_subdirs: &[&str],
-    followup: Option<&str>,
+    followups: &[&str],
 ) -> Result<()> {
     // Validate every preimage before changing the private staging tree.
     let mut changed = Vec::new();
@@ -386,8 +386,8 @@ fn stage_files(
         }
         changed.push((destination.join(output), result));
     }
-    if let Some(recipe) = followup {
-        // Resolve both layers before writing so a warm relink preserves
+    for recipe in followups {
+        // Resolve every layer before writing so a warm relink preserves
         // timestamps for already-current source files.
         let patches: Patches = toml::from_str(recipe)?;
         for patch in patches.files {
@@ -420,14 +420,15 @@ fn stage_files(
 
 #[cfg(any(unix, windows))]
 pub(crate) fn stage(upstream: &Path, destination: &Path, compute: bool) -> Result<()> {
+    let compute_patch = compute.then_some(include_str!(
+        "../../../patches/ps2-web-recomp-compute-stop.toml"
+    ));
     stage_files(
         upstream,
         destination,
         &patches()?,
         &["gpu"],
-        compute.then_some(include_str!(
-            "../../../patches/ps2-web-recomp-compute-stop.toml"
-        )),
+        compute_patch.as_slice(),
     )?;
     write_helper(
         &destination.join("aa1_geometry.hpp"),
@@ -451,7 +452,7 @@ pub(crate) fn stage(upstream: &Path, destination: &Path, compute: bool) -> Resul
 pub(crate) fn stage_host(upstream: &Path, destination: &Path) -> Result<()> {
     let patches: Patches =
         toml::from_str(include_str!("../../../patches/ps2-web-recomp-host.toml"))?;
-    stage_files(upstream, destination, &patches.files, &[], None)?;
+    stage_files(upstream, destination, &patches.files, &[], &[])?;
     write_helper(
         &destination.join("audio_output.hpp"),
         include_str!("../../../native/audio_output.hpp"),
@@ -499,7 +500,7 @@ pub(crate) fn stage_iop(upstream: &Path, destination: &Path) -> Result<()> {
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
-    stage_files(upstream, destination, &patches, &[], None)?;
+    stage_files(upstream, destination, &patches, &[], &[])?;
     write_helper(
         &destination.join("card_storage.hpp"),
         include_str!("../../../native/card_storage.hpp"),
@@ -521,15 +522,13 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path, compute: bool) 
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
-    stage_files(
-        upstream,
-        destination,
-        &patches,
-        &["ipu"],
-        compute.then_some(include_str!(
+    let mut followups = vec![include_str!("../../../patches/ps2-web-recomp-vif-tag.toml")];
+    if compute {
+        followups.push(include_str!(
             "../../../patches/ps2-web-recomp-compute-system.toml"
-        )),
-    )?;
+        ));
+    }
+    stage_files(upstream, destination, &patches, &["ipu"], &followups)?;
     write_helper(
         &destination.join("state_format.hpp"),
         include_str!("../../../native/state_format.hpp"),
@@ -553,7 +552,7 @@ pub(crate) fn stage_headers(upstream: &Path, destination: &Path) -> Result<()> {
         &destination.join("ps2"),
         &patches.files,
         &[],
-        None,
+        &[],
     )?;
     write_helper(
         &destination.join("ps2/ee_rsqrt.hpp"),
@@ -607,7 +606,7 @@ pub(crate) fn stage_tools(upstream: &Path, destination: &Path) -> Result<()> {
         &destination.join("recomp"),
         &patches,
         &[],
-        None,
+        &[],
     )
 }
 
@@ -976,6 +975,7 @@ mod tests {
             "kernel.cpp",
             "cop.cpp",
             "vif.cpp",
+            "vif.hpp",
             "dmac.cpp",
             "ipu/ipu.cpp",
             "vu_micro.cpp",

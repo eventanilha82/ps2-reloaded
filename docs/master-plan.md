@@ -393,9 +393,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   em bytes do comando seguinte; latch físico e correção permanecem abertos.
   [Limite do oráculo](evidence/vif-fill-selection.json).
 
-- [ ] Ampliar VIF sem máscara e execução parcial além do subconjunto V4_32,
-  formatos/ciclos, DMA chain/IRQ e concorrência;
-  conferir fases CRT, hsync/blanking e timers além da cadência estável.
+- [x] Continuar UNPACK V4_32 entre tags de DMA com TTE nos dois VIFs.
+  C381 passa de 18 palavras divergentes em seis casos para zero. A fixture
+  cobre END sem qwords de payload e a parada por IRQ de tag com TIE.
+  [C381](evidence/vif-dma-tag.json).
+- [ ] Ampliar VIF sem máscara, execução parcial além do subconjunto V4_32,
+  formatos e ciclos. Conferir as demais cadeias DMA, IRQ, MFIFO, stalls e
+  concorrência, além de fases CRT, hsync/blanking e timers.
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
   Em GoW I, o nativo e o núcleo original do PCSX2 chegam a The Hydra Attacks
   em replays contínuos desde o slot 3. A composição do replay de referência

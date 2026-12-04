@@ -28,6 +28,7 @@ from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox
 from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox as vif_stream_expected_mailbox
 from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox as vif_formats_expected_mailbox
 from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
+from vif_tag_fixture import fixture as vif_tag_fixture
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -234,6 +235,18 @@ class EeReferenceTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["diagnostic_history_elf_sha256"])
         with self.assertRaises(ValueError):
             vif_stream_expected_mailbox(frozen, history)
+
+    def test_vif_tag_reference_identity_and_tail_guard(self):
+        elf, layout = vif_tag_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-tag-reference.json").read_text())
+        words = [int(word, 16) for word in frozen["mailbox_words"]]
+        raw = struct.pack(f"<{len(words)}I", *words)
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(layout, frozen["layout"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), 704)
+        self.assertEqual(raw[-64:], b"\xA5" * 64)
+        self.assertEqual(len(layout["cases"]), 12)
 
     def test_vif_formats_original_core_identity_and_tail_guard(self):
         elf, layout = vif_formats_fixture()

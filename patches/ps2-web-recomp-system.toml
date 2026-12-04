@@ -3,7 +3,7 @@
 [[files]]
 path = "system.cpp"
 before_sha256 = "f85d888ce6ef135c844b253ff515438c07887257f277780929f5d941f3b9ab92"
-after_sha256 = "d95cf2cc8e98c21c72a3ff12afb72e1c5ace248a0a41da7b5bf6f2647c353d14"
+after_sha256 = "dc843febe54a3103f13bad33d95a7e8dc323cf9f4ee520c5a4f569f9222fa221"
 
 [[files.edits]]
 before = '''
@@ -339,3 +339,7 @@ after = '''
     iop::vblank(true);
     schedule(hw::kEventVblankEnd + 100, blank_end, [] { iop::vblank(false); });
 '''
+
+[[files.edits]]
+before = '''case gs::queue::kVif1: vif::transfer(1, payload, h.arg0); break;'''
+after = '''case gs::queue::kVif1: vif::transfer_words(1, payload, h.arg0); break;'''

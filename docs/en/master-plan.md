@@ -390,9 +390,13 @@ open while independent work may continue.
   on following-command bytes; physical latch/correction remain open.
   [Oracle boundary](../evidence/vif-fill-selection.json).
 
-- [ ] Extend unmasked VIF and partial execution beyond the V4_32 subset,
-  formats/cycles, DMA chains/IRQs and concurrency; check CRT phases,
-  hsync/blanking and timers beyond steady cadence.
+- [x] Continue V4_32 UNPACK across TTE-enabled DMA tags on both VIFs.
+  C381 reduces 18 differing words across six cases to zero. The fixture
+  covers END with zero payload qwords and tag IRQ termination with TIE.
+  [C381](../evidence/vif-dma-tag.json).
+- [ ] Extend unmasked VIF, partial execution beyond the V4_32 subset,
+  formats and cycles. Check the remaining DMA chains, IRQ, MFIFO, stalls
+  and concurrency, as well as CRT phases, hsync/blanking and timers.
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
   in continuous replays from slot 3. The reference replay is assembled

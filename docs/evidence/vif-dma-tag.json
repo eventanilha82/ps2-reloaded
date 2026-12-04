@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "id": "C381",
+  "date": "2026-12-04",
+  "phase": "M5",
+  "base_main": "f55186e78858d9cdda64932fbd5219ceae1d31df",
+  "mechanism": "A TTE-enabled source tag appends its two data words to the VIF parser. The zero-filled control half previously consumed positions in a pending UNPACK. The EE/VU boundary carries a word count for tags and ordinary DMA payloads.",
+  "fixture": {
+    "elf_sha256": "0deb367295c0aa4ce3506fcd33f82c248f23c07ea4c5f081584cb19223063443",
+    "cases": 12,
+    "mailbox_bytes": 704,
+    "units": [
+      0,
+      1
+    ],
+    "controls": [
+      "three V4_32 split positions",
+      "zero-payload END",
+      "TTE disabled",
+      "tag IRQ with TIE enabled and disabled"
+    ],
+    "frozen": "tests/fixtures/vif-tag-reference.json",
+    "reproduction": "python3 scripts/ee_reference_smoke.py --suite vif-tag",
+    "iso_sha256": "e4042a59dd1899d1b7086bb2d74c80ac4c804d8b4c77f9c5056248228b15c446"
+  },
+  "reference": {
+    "core": "PCSX2",
+    "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "modes": [
+      "EE recompiler",
+      "EE interpreter"
+    ],
+    "same_vif_engine": true,
+    "frames": 90,
+    "stop": "frame limit reached",
+    "mailbox_sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688",
+    "physical_console_run": false
+  },
+  "before": {
+    "launcher_package_source": "1f90a744f306528569039097c4b55052d8bc423c",
+    "launcher_sha256": "08f8b5c5f293d6b1d1a9d43bba4d73aea9b1162fda69af87146c734f1ee824fd",
+    "runner_sha256": "32d39335bfab176338eaacf8d9922eb0d15e1b96f410acdfe2b510dc4bf313df",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "mailbox_sha256": "3318aad4a96efa75c94fe37d63083c09bab205da584e7bffc97e3ed110ffeac5",
+    "different_words": 18,
+    "different_cases": 6,
+    "fields_by_case": {
+      "vif0-split-before-x": [
+        "vu_x",
+        "vu_y",
+        "vu_z",
+        "vu_w"
+      ],
+      "vif0-split-after-x": [
+        "vu_y",
+        "vu_z",
+        "vu_w"
+      ],
+      "vif0-empty-end": [
+        "vu_z",
+        "vu_w"
+      ],
+      "vif1-split-before-x": [
+        "vu_x",
+        "vu_y",
+        "vu_z",
+        "vu_w"
+      ],
+      "vif1-split-after-x": [
+        "vu_y",
+        "vu_z",
+        "vu_w"
+      ],
+      "vif1-empty-end": [
+        "vu_z",
+        "vu_w"
+      ]
+    },
+    "staged_sources": {
+      "vif.cpp": "c1ffbcd6510a94cb677b654368243850dbb7de8b03f3b2d959f9aa9744503859",
+      "dmac.cpp": "73cc156f7b27cd8e93c38dfc287116863be2b971facade0e0c37c4217adf231e",
+      "system.cpp": "ea9a84cd3aaf6f6171de37cc1ce2525e5a0192b560a4e924b113bb0fe684c4f6",
+      "vif.hpp": "819e4fd8ee81a8d6b9816548b1c1ae7e3de89dda94540439f2cec5e7385acc0f"
+    }
+  },
+  "after": {
+    "launcher_sha256": "b290b8d6b065e3fc0b4a13d7349fef5ce5078f6fcdef3b013f9329f17f50fa5f",
+    "runner_sha256": "81815f44c20d6a42e7fc16b1554d439d272eb6aa667273b562c7dfea8271ef62",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "mailbox_sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688",
+    "different_words": 0,
+    "different_cases": 0,
+    "staged_sources": {
+      "vif.cpp": "cee6386c05e9a6b677bf707b52615c944f056c6ed8a5ad7643e1f16b81a01d6f",
+      "dmac.cpp": "77a512b5b2290cf967726220452001f264e32146a15b1cd56c82cf534aa5301a",
+      "system.cpp": "5a2e0ba713ae69586176aed964ec0a6f89d9c32afa128d1f14c6fef44550fc81",
+      "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613"
+    }
+  },
+  "regressions": {
+    "vif-tag": {
+      "cases": 12,
+      "mailbox_bytes": 704,
+      "mailbox_sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vif": {
+      "cases": 570,
+      "mailbox_bytes": 164224,
+      "mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vif-partial": {
+      "cases": 80,
+      "mailbox_bytes": 23104,
+      "mailbox_sha256": "dbf93e9dca0edd3ee217a4700393ad37c2938ce5e39d198a38430ee475fd20a9",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vif-stream": {
+      "cases": 160,
+      "mailbox_bytes": 46144,
+      "mailbox_sha256": "d0364820c82685f030fea06e118a24e88f8b598c6abd8a8563ef85841090b2e4",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vif-irq": {
+      "cases": 6,
+      "mailbox_bytes": 1792,
+      "mailbox_sha256": "52deca1db6de6c0b2474da8f2f1a6a69e582aefacb3be7a3ef109e23e42b5b4a",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "ipu-dma": {
+      "cases": 3,
+      "mailbox_bytes": 208,
+      "mailbox_sha256": "749f12ba823cca31dc4bd4786624276b4d4553d4968cb2f996b2c4ffab02e5bc",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    }
+  },
+  "roles_asan_ubsan": {
+    "checks": 366,
+    "failures": 0,
+    "private_staged_source_verified": true,
+    "source_sha256": "cee6386c05e9a6b677bf707b52615c944f056c6ed8a5ad7643e1f16b81a01d6f",
+    "log_sha256": "4dfeb74ab1b4814cfcaa4c609a2fbc5489d89283e6230145f7f5d752b0e20e32",
+    "scope": "Packed modes, pending UNPACK/IRQ and split-tag state roundtrips, MRK/ERR.MII and deterministic roles; no real threads or additional console execution."
+  },
+  "normal_checks": {
+    "command": "scripts/check.sh",
+    "rust": 67,
+    "python": 128,
+    "python_launcher_sha256": "b290b8d6b065e3fc0b4a13d7349fef5ce5078f6fcdef3b013f9329f17f50fa5f"
+  },
+  "proof": {
+    "baseline": {
+      "file": ".work/m5-vif-tag/2026-12-03/native-baseline.json",
+      "bytes": 32395,
+      "sha256": "395546ef3bd1919e235c455a0fc8e60ab2872f755771f9d667bc6a6b48647946"
+    },
+    "qualification": {
+      "file": ".work/m5-vif-tag/2026-12-03/qualification-final.zip",
+      "bytes": 31116,
+      "sha256": "487dcc5234760f9a05e8d0c5434e46ec507761b9d18ed0eb4db15fcf67c84b46"
+    },
+    "driver": {
+      "file": ".work/m5-vif-tag/2026-12-03/qualify.py",
+      "bytes": 14619,
+      "sha256": "078e0c5184fe2b4151c403b2affd7853f4a083e2a70101c208b660782aed8902"
+    },
+    "owned_process_groups_checked": 17,
+    "all_reaped": true,
+    "ram_volumes_detached": true
+  },
+  "setup_recoveries": [
+    "The first scratch project failed the canonical source ownership check. A second lacked the bootstrap state directory. The hand-seeded tools then failed local signing. The successful baseline and candidate used the already qualified package bootstrap offline.",
+    "The preflight rejected a renamed historical recipe. The final staging composes the tag change over the original to-IPU recipe."
+  ],
+  "source_sha256": {
+    "crates/runtime-bridge/src/source_patch.rs": "bd7caac606bf2d0e64c11e868d6409163d66563a4331b1a2faf3f69856b113d7",
+    "patches/ps2-web-recomp-ipu-dma.toml": "339751f79c25b1c52ae66e39fa7d5a5e4362dde2bf4c98742109b62f4d6bcecc",
+    "patches/ps2-web-recomp-vif-tag.toml": "6c5896953e3f490515ebc45177ad793fd24aeaae9ef868ff0d1256b8ceb685a4",
+    "patches/ps2-web-recomp-vif.toml": "ddea0003579ad90324fd409a9d8a9a4edd9fa5c7963ebe0429f4f1a2ba476211",
+    "patches/ps2-web-recomp-system.toml": "bda73d2defb37d21b346e0f5f917b5862b89d6bc02909f4b0e5335a0cb799090",
+    "patches/ps2-web-recomp-compute-system.toml": "bee1f9cbbc0ba43210dc8d78503e63e4e763ee8fa2d8c48c00508d5f1a5b7689",
+    "tests/vif_tag_fixture.py": "5422c8bd0267b01f0420c49249422400a86e7ce117022ab1eaff51772d3f301f",
+    "tests/fixtures/vif-tag-reference.json": "511824c44d7dcb935d3a1dd9ba959b1875fbf67fa44d08eebc9e02c84523f3c3",
+    "tests/vif_state.cpp": "06554b21dc7deb3d258f603137d595902ff4c79ea65123deef51bc96c257691d",
+    "tests/test_ee_fixture.py": "93a884d456eba24b4ef27f60acfd87d5343bc83b422a31ff20cd086f4c8249c7",
+    "scripts/ee_reference_smoke.py": "43185c9b87576ac0bfa8372e56aefaf6f4464893defbf32c9fe6126435c5c95b",
+    "scripts/check.sh": "a13d32eea9ca9ee4795a6dd72065990677465e2438b10fad01758a6e48e4e540"
+  },
+  "upstream_sources": {
+    "ee_manual_section_5_9": "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf",
+    "reference_tag_transfer": "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif1_Dma.cpp#L154-L178"
+  },
+  "open_criteria": [
+    "VIF formats and filling, MFIFO, stalls, other chain/IRQ cases, physical timing and concurrent scheduling.",
+    "Commercial game regression with the corrected build, GS/Metal acceptance and the distribution gates of M7."
+  ]
+}

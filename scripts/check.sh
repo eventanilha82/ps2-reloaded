@@ -39,6 +39,7 @@ if [ "${1:-}" = --native ]; then
   python3 scripts/ee_reference_smoke.py --suite vif-partial
   python3 scripts/ee_reference_smoke.py --suite vif-stream
   python3 scripts/ee_reference_smoke.py --suite vif-irq
+  python3 scripts/ee_reference_smoke.py --suite vif-tag
   python3 scripts/ee_reference_smoke.py --suite ipu-dma
   python3 scripts/ee_reference_smoke.py --suite ipu-fifo
   python3 scripts/ee_reference_smoke.py --suite vu-clip

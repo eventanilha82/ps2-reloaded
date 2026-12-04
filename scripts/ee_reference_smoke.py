@@ -36,6 +36,7 @@ from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox
 from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox as vif_stream_expected_mailbox
 from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox as vif_formats_expected_mailbox
 from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
+from vif_tag_fixture import fixture as vif_tag_fixture
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from vu_fdiv_fixture import fixture as vu_fdiv_fixture, expected_mailbox as vu_fdiv_expected_mailbox
 from vu_efu_fixture import fixture as vu_efu_fixture, expected_mailbox as vu_efu_expected_mailbox
@@ -51,7 +52,7 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
               "vif": vif_fixture, "vif-partial": vif_partial_fixture,
               "vif-stream": vif_stream_fixture, "vif-formats": vif_formats_fixture,
-              "vif-irq": vif_irq_fixture,
+              "vif-irq": vif_irq_fixture, "vif-tag": vif_tag_fixture,
               "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "vu-efu": vu_efu_fixture,
               "vu-p-timing": vu_p_fixture,
               "ipu-dma": ipu_dma_fixture,
@@ -651,11 +652,11 @@ def main():
                  *libraries], work, env, "vif-state-build", 60)
         bounded([str(helper)], work, dict(env, ASAN_OPTIONS="detect_leaks=0"), "vif-state-run", 10)
         control_log = work / "vif-state-run.stderr"
-        if "[vif-state] checks=360 failures=0;" not in control_log.read_text():
+        if "[vif-state] checks=366 failures=0;" not in control_log.read_text():
             raise RuntimeError("VIF state/role controls did not complete")
-        vif_controls = {"checks": 360, "failures": 0, "private_staged_source_verified": True,
+        vif_controls = {"checks": 366, "failures": 0, "private_staged_source_verified": True,
                         "source_sha256": vif_patch["after_sha256"], "log_sha256": hashlib.sha256(control_log.read_bytes()).hexdigest(),
-                        "scope": "Packed mode invariance, pending UNPACK/IRQ state roundtrips, MRK/ERR.MII and deterministic role dispatch; no real threads/timing or additional console execution."}
+                        "scope": "Packed modes, pending UNPACK/IRQ and split-tag state roundtrips, MRK/ERR.MII and deterministic roles; no real threads or additional console execution."}
     cpcond_controls = None
     if args.suite == "cpcond":
         native = Path(receipt["runner"]).parent

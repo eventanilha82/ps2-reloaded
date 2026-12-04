@@ -115,9 +115,11 @@ void drain_role_queue() {
     unsigned events = 0;
     while (queue.peek(header, payload)) {
         if (++events > 64) throw std::runtime_error("unexpected role queue length");
-        if (header.type == ps2::gs::queue::kVif1)
-            ps2::vif::transfer(1, payload, header.arg0);
-        else if (header.type == ps2::gs::queue::kVif1Write)
+        if (header.type == ps2::gs::queue::kVif1) {
+            if (header.bytes != header.arg0 * sizeof(std::uint32_t))
+                throw std::runtime_error("VIF queue byte count disagrees with word count");
+            ps2::vif::transfer_words(1, payload, header.arg0);
+        } else if (header.type == ps2::gs::queue::kVif1Write)
             ps2::vif::write(1, header.arg0, header.arg1);
         else throw std::runtime_error("unexpected role event");
         queue.pop(header);
@@ -153,6 +155,40 @@ void shadow_row() {
         check(row(1) == std::array<std::uint32_t, 4>{4096,4096,4096,4096}, "packed consumer ROW");
         ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
     }
+}
+void shadow_tag() {
+    clear(1);
+    send(1, {0x01000101, 0, 0, 0x6C010000});
+    const std::array tag_words{0x00112233u, 0x00445566u};
+    ps2::vif::transfer_words(1, reinterpret_cast<const std::uint8_t *>(tag_words.data()), tag_words.size());
+    check((ps2::vif::read(1, 0) & 3) == 1 && ps2::vif::read(1, 0x60) == 1,
+          "EE shadow must wait for the remaining UNPACK words");
+    drain_role_queue();
+    ps2::gs::queue::role() = ps2::gs::queue::Role::Vu;
+    check((ps2::vif::read(1, 0) & 3) == 1 && ps2::vif::read(1, 0x60) == 1,
+          "VU consumer must see the same partial tag payload");
+    ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
+
+    const auto before = snapshot();
+    const Words suffix{0x00778899, 0x00AABBCC, 0x07005678, 0};
+    send(1, suffix);
+    drain_role_queue();
+    const auto observed = memory(1);
+    const auto after = snapshot();
+    check(std::array{observed[0], observed[1], observed[2], observed[3]} ==
+          std::array{tag_words[0], tag_words[1], suffix[0], suffix[1]}, "UNPACK must consume two tag words");
+    ps2::gs::queue::role() = ps2::gs::queue::Role::Vu;
+    check(ps2::vif::read(1, 0x30) == 0x5678 && ps2::vif::read(1, 0x60) == 0,
+          "VU consumer must reach the command after UNPACK");
+    ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
+
+    clear(1);
+    drain_role_queue();
+    restore(before);
+    check(snapshot() == before, "partial tag payload must survive a snapshot");
+    send(1, suffix);
+    drain_role_queue();
+    check(snapshot() == after && memory(1) == observed, "restored tag payload must reproduce VIF and VU output");
 }
 void irq_state(bool shadow) {
     for (int unit = shadow ? 1 : 0; unit < 2; ++unit)
@@ -221,6 +257,7 @@ int main() {
         pending_state();
         irq_state(false);
         shadow_row();
+        shadow_tag();
         irq_state(true);
         std::fprintf(stderr, "[vif-state] checks=%u failures=%u; contract and role controls, no real threads\n", checks, failures);
         return failures ? 1 : 0;

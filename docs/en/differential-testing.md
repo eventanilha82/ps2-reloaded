@@ -1219,6 +1219,24 @@ suspended. This retains separate physical acceptance, distinct from the
 explicitly indeterminate V2/V3 components. The decoder and earlier strict
 diagnostic remain unchanged. [Proof and limits](../evidence/vif-fill-selection.json).
 
+## DMA tags in the VIF queue
+
+With `CHCR.TTE` enabled in source-chain mode, the DMAC gives VIF the tag's
+two data words. The previous zero padding could fill slots in an open
+UNPACK. The EE/VU queue now carries the word count to the same decoder.
+An ordinary DMA qword contributes four words.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-tag
+
+The original fixture covers VIF0 and VIF1, three V4_32 split positions,
+END with zero qwords, and TTE and TIE controls. The prior AOT differs in
+18 VU memory words across six of the twelve cases. The corrected AOT
+matches all 704 bytes captured with the PCSX2 EE recompiler and
+interpreter. ASan/UBSan role checks exercise delivery of a two-word tag
+and restore from a serialized partial payload. MFIFO, stalls, physical
+timing and campaign regression have their own acceptance criteria.
+[Evidence](../evidence/vif-dma-tag.json).
+
 ## VIF interrupts and MARK
 
 C59 keeps the shared decoder and separates interrupt detection from stalling.

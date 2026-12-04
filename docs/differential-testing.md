@@ -1232,6 +1232,24 @@ Esse caso mantém uma pendência física própria, distinta das componentes
 V2/V3 explicitamente indeterminadas. O decoder e o diagnóstico estrito
 anterior permanecem inalterados. [Prova e limites](evidence/vif-fill-selection.json).
 
+## Tags DMA na fila VIF
+
+Com `CHCR.TTE` no modo source chain, o DMAC entrega ao VIF as duas
+palavras de dados da tag. O preenchimento anterior com dois zeros podia
+consumir posições de um UNPACK já aberto. A fila EE/VU agora transporta a
+contagem de palavras até o mesmo decoder. Cada qword de uma transferência
+normal equivale a quatro palavras.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-tag
+
+A fixture própria cobre VIF0 e VIF1, três posições do corte de um
+V4_32, END sem qwords e os controles de TTE e TIE. O AOT anterior diverge
+em 18 palavras de memória VU em seis dos 12 casos. A correção coincide
+nos 704 bytes capturados nos modos EE recompilador e interpretador do
+PCSX2. Os controles ASan/UBSan exercitam a entrega de duas palavras ao papel
+VU e a retomada com o payload parcial serializado. MFIFO, stalls, timing
+físico e regressão de campanha têm critérios próprios. [Prova](evidence/vif-dma-tag.json).
+
 ## Interrupções VIF e MARK
 
 C59 mantém o decoder compartilhado e separa detecção de interrupção de parada.
