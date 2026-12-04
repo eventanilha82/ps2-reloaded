@@ -347,6 +347,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O PCSX2 registra 0 e 96 com 3.272 passos nas duas variantes. O controle
   sem ataques e sem Start no Reloaded registra 0 e 100. A divergência de
   colisão e timing segue aberta. [C376](evidence/gow1-hydra-start-combat.json).
+  Da abertura da Hydra, os runners v37 e v47 têm 24 imagens iguais até a
+  amostra do quadro 2.160 e divergem a partir da amostra 2.250. No quadro
+  2.700, a RAM EE é distinta e os clocks EE/IOP diferem por um ciclo.
+  Os totais do IPU e os ciclos na parada em 2.701 coincidem. A causa segue
+  aberta. [C384](evidence/gow1-hydra-cold-sample-window.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -1055,6 +1060,10 @@ esticar a saída não atende ao critério.
   Os 4.903 arquivos continuam íntegros. Aceite interativo, instalação em
   outro host e notarização seguem com critérios próprios.
   [C383](evidence/macos-a39a28c-candidate.json).
+  A atualização manual `311863c` → `a39a28c` preserva as 1.163 entradas
+  inventariadas do perfil de GoW I, incluindo seu cartão. A CLI atual
+  verifica o cache v37 e faz o refresh explícito para v47. A prova cobre
+  um título no Mac preparado. [C384](evidence/gow1-hydra-cold-sample-window.json).
   A atualização manual de `338dd28` para `311863c` no mesmo caminho
   preserva 16.248 entradas privadas e os runners dos dois GoWs. Após a
   sobreposição, ambos reabrem os caches v27 em Metal 1×/2× sem recompilar:

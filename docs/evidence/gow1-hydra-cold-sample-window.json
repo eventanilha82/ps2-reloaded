@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "id": "C384-M5-M7",
+  "date": "2026-12-04",
+  "scope": "Cold GoW I SCUS-97399 at Metal 2× with PCSX2 SPU2 and dummy SDL audio. Both runs use the same original ISO, copied test card and eight button events up to frame 2,700.",
+  "packages": {
+    "v37": {
+      "source_commit": "311863c9569f29d49a6498176972e49a367eb683",
+      "archive_sha256": "91634eebc299923f8a057347ce1f78e055501f03d8aed104f2afc4f52f6a53fa",
+      "launcher_sha256": "6620d7113214b9c981725203978c3026de11088c49d9f8d3155cf99d3989d5cc"
+    },
+    "v47": {
+      "source_commit": "a39a28ca55d3d97bc84d66451f769503aabce80c",
+      "archive_sha256": "29592fc7578bff5202bdfe93e9f34fad980cc0669b2ffe8428a82881bb2951f6",
+      "launcher_sha256": "d6aa7e5158627b666ce6e423837a799078503744450c517a543a34dbdf2175dd"
+    }
+  },
+  "same_path_update": {
+    "prepared_host": true,
+    "title": "gow1",
+    "preserved_profile": {
+      "entries": 1163,
+      "sha256": "e862a13c186b0dd5732960dc3ae4a49bbb3eee8a99a1115b5b2786b5008fbd41"
+    },
+    "previous_cache_verified_after_overlay": true,
+    "card_preserved": true,
+    "explicit_runner_refresh": [
+      37,
+      47
+    ]
+  },
+  "frame_stride": 90,
+  "last_matching_sample": 2160,
+  "first_different_sample": 2250,
+  "matching_samples": 24,
+  "differing_samples": 6,
+  "all_samples": {
+    "90": true,
+    "180": true,
+    "270": true,
+    "360": true,
+    "450": true,
+    "540": true,
+    "630": true,
+    "720": true,
+    "810": true,
+    "900": true,
+    "990": true,
+    "1080": true,
+    "1170": true,
+    "1260": true,
+    "1350": true,
+    "1440": true,
+    "1530": true,
+    "1620": true,
+    "1710": true,
+    "1800": true,
+    "1890": true,
+    "1980": true,
+    "2070": true,
+    "2160": true,
+    "2250": false,
+    "2340": false,
+    "2430": false,
+    "2520": false,
+    "2610": false,
+    "2700": false
+  },
+  "historical_samples_repeated": {
+    "v37": {
+      "900": true,
+      "1800": true,
+      "2700": true
+    },
+    "v47": {
+      "900": true,
+      "1800": true,
+      "2700": true
+    }
+  },
+  "build_inputs_match": {
+    "discovery_files": true,
+    "generated_files": true,
+    "tools": true,
+    "aot_archive": false
+  },
+  "end_state": {
+    "v37": {
+      "runner_sha256": "92373eb865642310f9994b122acccd6a7f4363915215c901db38fa766deda66b",
+      "source_ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "frame_limit": 2701,
+      "EE_cycles": 13289229364,
+      "stop": "frame limit reached",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "clock": {
+        "format": 37,
+        "frame": 2700,
+        "ee_cycle": 13284309244,
+        "iop_cycle": 13284309244,
+        "snapshot_sha256": "1f9fd815d7c8ad553fde53218b1aaed90efd06b3183a8cfa615b76acee7ecbf1",
+        "ram_sha256": "d63ea8a092c19bbce9f4510b7d3a0239812884924832123918a59275f4b2506e",
+        "event_deadline": {
+          "-1": 13284374841,
+          "0": 13289229360,
+          "1": 13284730964,
+          "101": 13284730964
+        }
+      },
+      "vu1_interpreted_calls": 0,
+      "IPU": "commands: 0:12 2:3077 3:9520 4:1997 5:6 6:2 7:4 9:2 stalls 9 out 301296 qwords, busy 0 decoding 0 cmd 0x00000073 in 128 bytes bit 115 out 0",
+      "GS_final": {
+        "frames": 2701,
+        "qwords": 337132428,
+        "primitives": 28219320,
+        "host_errors": 0
+      }
+    },
+    "v47": {
+      "runner_sha256": "5abfc89c8e51219429c1b35c64b9fb607861e50bbd86d2451f0c0bc1681b7dc3",
+      "source_ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "frame_limit": 2701,
+      "EE_cycles": 13289229364,
+      "stop": "frame limit reached",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "clock": {
+        "format": 47,
+        "frame": 2700,
+        "ee_cycle": 13284309243,
+        "iop_cycle": 13284309243,
+        "snapshot_sha256": "719690c3159612f67b0e0145ceadcfd58e4644f8ddb9ef9c23767d7ff5f96840",
+        "ram_sha256": "0b234772579da8188040dcd47fe5f7912db638b9077f39969031720046d56e2d",
+        "event_deadline": {
+          "-1": 13284374841,
+          "0": 13289229360,
+          "1": 13284730964,
+          "101": 13284730964
+        }
+      },
+      "vu1_interpreted_calls": 0,
+      "IPU": "commands: 0:12 2:3077 3:9520 4:1997 5:6 6:2 7:4 9:2 stalls 9 out 301296 qwords, busy 0 decoding 0 cmd 0x00000073 in 128 bytes bit 115 out 0",
+      "GS_final": {
+        "frames": 2701,
+        "qwords": 337131609,
+        "primitives": 28219522,
+        "host_errors": 0
+      }
+    }
+  },
+  "inputs": {
+    "earlier_v37": "docs/evidence/gow1-hydra-cold-combat.json",
+    "earlier_v47": "docs/evidence/vif-dma-tag-retail.json"
+  },
+  "reproduction": {
+    "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/qualify.py",
+    "fresh_output": "Run a copy of the driver from a fresh sibling directory under the same parent to preserve the retained proof.",
+    "driver": {
+      "file": ".work/m5-hydra-phase/2026-12-04/qualify.py",
+      "sha256": "f4eeca35757f872284751bb58765b6b94a7b65d48dc85a4da289e70aa2627599",
+      "bytes": 14035
+    },
+    "proof": {
+      "file": ".work/m5-hydra-phase/2026-12-04/qualification.zip",
+      "sha256": "fd8d4eef330bf7293eed65647c79d2f6659ebe5e99bd573439f59f2ba31c8055",
+      "bytes": 202493
+    },
+    "closed_process_groups": 18,
+    "RAM_scratch_bytes": 2147483648
+  },
+  "limits": [
+    "Images are sampled every 90 frames. The first differing image gives an upper bound for the observed image change. The first guest state or command divergence is open.",
+    "Discoveries, generated files and tool hashes match. AOT archive bytes differ. The paired release comparison leaves causality open.",
+    "The overlay check covers verification of the old cache and refresh under the current CLI for GoW I in the prepared Mac. Same-path GoW II with this archive, interrupted update, second host and physical devices retain their own acceptance."
+  ]
+}
