@@ -347,8 +347,14 @@ open while independent work may continue.
   In the cold Hydra route, the v37 and v47 runners match all 24 images
   through sample frame 2,160 and differ from sample 2,250 onward. At frame
   2,700, EE RAM differs and the EE/IOP clocks are one cycle apart. IPU
-  totals and cycles at the frame-2,701 stop match. The cause remains open.
+  totals and cycles at the frame-2,701 stop match.
   [C384](../evidence/gow1-hydra-cold-sample-window.json).
+  With the same AOT archive, C385 replaces only the IPU object. Relinking
+  the current object repeats the original runner. Restoring the previous
+  `IPU_CTRL`/`IPU_BP` reads together repeats all 30 v37 images and the PCM
+  of the previous IPU. Restoring FDEC alone preserves the current images and
+  PCM. Conformance and the effect of each register retain separate checks.
+  [C385](../evidence/gow1-hydra-ipu-registers.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

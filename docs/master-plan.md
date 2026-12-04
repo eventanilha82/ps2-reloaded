@@ -350,8 +350,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Da abertura da Hydra, os runners v37 e v47 têm 24 imagens iguais até a
   amostra do quadro 2.160 e divergem a partir da amostra 2.250. No quadro
   2.700, a RAM EE é distinta e os clocks EE/IOP diferem por um ciclo.
-  Os totais do IPU e os ciclos na parada em 2.701 coincidem. A causa segue
-  aberta. [C384](evidence/gow1-hydra-cold-sample-window.json).
+  Os totais do IPU e os ciclos na parada em 2.701 coincidem.
+  [C384](evidence/gow1-hydra-cold-sample-window.json).
+  Com o mesmo AOT, o C385 troca apenas o objeto do IPU. O relink com o objeto
+  atual repete o runner original. Restaurar em conjunto as leituras antigas
+  de `IPU_CTRL`/`IPU_BP` repete as 30 imagens v37 e o PCM do IPU antigo.
+  Restaurar só o FDEC preserva as imagens e o PCM atuais. A conformidade
+  dessas leituras e o efeito de cada registrador conservam aceite próprio.
+  [C385](evidence/gow1-hydra-ipu-registers.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

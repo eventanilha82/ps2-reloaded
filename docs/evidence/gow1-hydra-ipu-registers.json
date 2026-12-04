@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "id": "C385-M5",
+  "date": "2026-12-04",
+  "scope": "Cold GoW I SCUS-97399 with the same ISO, ELF and copied card, eight button events, Metal 2×, PCSX2 SPU2 and dummy SDL audio. The measured output consists of 30 PPMs, captured PCM and logs through the frame-2,701 stop.",
+  "build": {
+    "package": "docs/evidence/macos-a39a28c-candidate.json",
+    "package_sha256": "29592fc7578bff5202bdfe93e9f34fad980cc0669b2ffe8428a82881bb2951f6",
+    "launcher_sha256": "d6aa7e5158627b666ce6e423837a799078503744450c517a543a34dbdf2175dd",
+    "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "aot_archive_sha256": "bf8ea249156586684761edf34679e0e8a310da8088fed68eec0cd44a13f67f60",
+    "retained_other_link_inputs": 24,
+    "matching_link_map_entries_per_alternative": 480,
+    "same_dyld_load_commands": true,
+    "stock_and_unchanged_object_control_exact": true,
+    "original_commercial_inputs_preserved": true
+  },
+  "comparisons": {
+    "control": {
+      "different_frames": [],
+      "same_PCM": true,
+      "same_stop": true,
+      "matching_IPU_totals": true,
+      "matching_final_GS": true,
+      "first_IPU_write_trace_mismatch": null
+    },
+    "only_IPU_object": {
+      "different_frames": [
+        2250,
+        2340,
+        2430,
+        2520,
+        2610,
+        2700
+      ],
+      "same_PCM": false,
+      "same_stop": true,
+      "matching_IPU_totals": true,
+      "matching_final_GS": false,
+      "first_IPU_write_trace_mismatch": {
+        "ordinal": 8088,
+        "fields": [
+          "cursor",
+          "next"
+        ]
+      }
+    },
+    "old-register-reports": {
+      "different_frames": [
+        2250,
+        2340,
+        2430,
+        2520,
+        2610,
+        2700
+      ],
+      "same_PCM": false,
+      "same_stop": true,
+      "matching_IPU_totals": true,
+      "matching_final_GS": false,
+      "first_IPU_write_trace_mismatch": null
+    },
+    "old-fdec": {
+      "different_frames": [],
+      "same_PCM": true,
+      "same_stop": true,
+      "matching_IPU_totals": true,
+      "matching_final_GS": true,
+      "first_IPU_write_trace_mismatch": {
+        "ordinal": 8088,
+        "fields": [
+          "cursor",
+          "next"
+        ]
+      }
+    }
+  },
+  "arms": {
+    "stock": {
+      "stop": [
+        2701,
+        13289229364,
+        "frame limit reached"
+      ],
+      "PCM": {
+        "sample_frames": 2162960,
+        "peak_s16": 32766,
+        "pcm_sha256": "3ac0ceb98bbe284161385438278ab924824e1075c9a5e1928558892ffdfdce71"
+      },
+      "metal": [
+        2701,
+        337131609,
+        28219522,
+        0
+      ],
+      "IPU": "commands: 0:12 2:3077 3:9520 4:1997 5:6 6:2 7:4 9:2 stalls 9 out 301296 qwords, busy 0 decoding 0 cmd 0x00000073 in 128 bytes bit 115 out 0",
+      "IPU_write_trace": {
+        "rows": 14620,
+        "rows_sha256": "d8de4eadf9e8d69a236ba30970ff57fa98f807727f624ce260d04cff45130369"
+      },
+      "retained_C384_sample_matches": {
+        "v37": 24,
+        "v47": 30
+      }
+    },
+    "current-relink": {
+      "stop": [
+        2701,
+        13289229364,
+        "frame limit reached"
+      ],
+      "PCM": {
+        "sample_frames": 2162960,
+        "peak_s16": 32766,
+        "pcm_sha256": "3ac0ceb98bbe284161385438278ab924824e1075c9a5e1928558892ffdfdce71"
+      },
+      "metal": [
+        2701,
+        337131609,
+        28219522,
+        0
+      ],
+      "IPU": "commands: 0:12 2:3077 3:9520 4:1997 5:6 6:2 7:4 9:2 stalls 9 out 301296 qwords, busy 0 decoding 0 cmd 0x00000073 in 128 bytes bit 115 out 0",
+      "IPU_write_trace": {
+        "rows": 14620,
+        "rows_sha256": "d8de4eadf9e8d69a236ba30970ff57fa98f807727f624ce260d04cff45130369"
+      },
+      "retained_C384_sample_matches": {
+        "v37": 24,
+        "v47": 30
+      },
+      "object": {
+        "description": "Current IPU object relinked",
+        "source_sha256": "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a",
+        "object_sha256": "0ba3f6d2dfdb55feb00fef068246e34a21a375c1fa9f36229db00413fb8cde9e",
+        "runner_sha256": "ae0d7c0a54b2145cedef635e480ca75568c757213f2fb0aa479ce9953c3b0cc6",
+        "link_map_SHA256": "e57b5c7b8b97360044595efca9f4810a5af227eeb84c85a5cc5208d9d903b16c"
+      }
+    },
+    "old-ipu": {
+      "stop": [
+        2701,
+        13289229364,
+        "frame limit reached"
+      ],
+      "PCM": {
+        "sample_frames": 2162960,
+        "peak_s16": 32766,
+        "pcm_sha256": "4d49e44be0d5e00312755a7e6da1b93ccc56193a9d489d5f86e87ae79f2f427d"
+      },
+      "metal": [
+        2701,
+        337132428,
+        28219320,
+        0
+      ],
+      "IPU": "commands: 0:12 2:3077 3:9520 4:1997 5:6 6:2 7:4 9:2 stalls 9 out 301296 qwords, busy 0 decoding 0 cmd 0x00000073 in 128 bytes bit 115 out 0",
+      "IPU_write_trace": {
+        "rows": 14620,
+        "rows_sha256": "945b58d33cbba7766c93f6b17de74154c428b64318e80d0992f9fd81f090a8cd"
+      },
+      "retained_C384_sample_matches": {
+        "v37": 30,
+        "v47": 24
+      },
+      "object": {
+        "description": "Original IPU source for the v37 stage",
+        "source_sha256": "32af318db87002e60c8c2ff14fd2dae90e00b7770c993dc027fa4622ab717746",
+        "object_sha256": "9a74deab8defbf23a8ff6c2fe9340efdcf93567269f30db091b028f974cc799a",
+        "runner_sha256": "cd9c9ff4bb72267eef70617a0af78d9d3cfa9e5c6d96b6ee8f024738a8e3edeb",
+        "link_map_SHA256": "5d2c18e27d831219a3ae6ffcff5eccb11d89507c2530ccc0b6b5574cffe2f5e8"
+      }
+    },
+    "old-register-reports": {
+      "stop": [
+        2701,
+        13289229364,
+        "frame limit reached"
+      ],
+      "PCM": {
+        "sample_frames": 2162960,
+        "peak_s16": 32766,
+        "pcm_sha256": "4d49e44be0d5e00312755a7e6da1b93ccc56193a9d489d5f86e87ae79f2f427d"
+      },
+      "metal": [
+        2701,
+        337132428,
+        28219320,
+        0
+      ],
+      "IPU": "commands: 0:12 2:3077 3:9520 4:1997 5:6 6:2 7:4 9:2 stalls 9 out 301296 qwords, busy 0 decoding 0 cmd 0x00000073 in 128 bytes bit 115 out 0",
+      "IPU_write_trace": {
+        "rows": 14620,
+        "rows_sha256": "d8de4eadf9e8d69a236ba30970ff57fa98f807727f624ce260d04cff45130369"
+      },
+      "retained_C384_sample_matches": {
+        "v37": 30,
+        "v47": 24
+      },
+      "object": {
+        "description": "Previous IPU_CTRL and IPU_BP read expressions over the current IPU",
+        "source_sha256": "c18ba46d3efbf936d058d68c5ec42062562d1b9f461a270c6df12645bec87cc3",
+        "object_sha256": "c972ab28fa200b5cee5b7739a1ab874f1cf17b884987739a1cae119395a8d598",
+        "runner_sha256": "b3fbe44bad525e753a0e3408d51067b6d9a8268fdc947b3b5495c5f540308312",
+        "link_map_SHA256": "3cf2ad38c8eda3d14ebb2c16245cf7f1598add2cf09ecab9bbadf8dbe9bfeb00"
+      }
+    },
+    "old-fdec": {
+      "stop": [
+        2701,
+        13289229364,
+        "frame limit reached"
+      ],
+      "PCM": {
+        "sample_frames": 2162960,
+        "peak_s16": 32766,
+        "pcm_sha256": "3ac0ceb98bbe284161385438278ab924824e1075c9a5e1928558892ffdfdce71"
+      },
+      "metal": [
+        2701,
+        337131609,
+        28219522,
+        0
+      ],
+      "IPU": "commands: 0:12 2:3077 3:9520 4:1997 5:6 6:2 7:4 9:2 stalls 9 out 301296 qwords, busy 0 decoding 0 cmd 0x00000073 in 128 bytes bit 115 out 0",
+      "IPU_write_trace": {
+        "rows": 14620,
+        "rows_sha256": "945b58d33cbba7766c93f6b17de74154c428b64318e80d0992f9fd81f090a8cd"
+      },
+      "retained_C384_sample_matches": {
+        "v37": 24,
+        "v47": 30
+      },
+      "object": {
+        "description": "Previous FDEC body over the current IPU",
+        "source_sha256": "e9b3d0cdac5aa921989cda4de694a44d67e1cbbc51dc6fa33a28223dafdf8b1e",
+        "object_sha256": "58021be41ea32d64f410e1c29e69bada881c1e8b5797641708a32a510b06f725",
+        "runner_sha256": "14720d5029e7666c450cacf8bba8715412a3c5a7c8138102e0ac6e386c28a284",
+        "link_map_SHA256": "16762290bbba7473e63b05936cdf3c1c97e574fe764407f4556c3259d33d7bf9"
+      }
+    }
+  },
+  "related_evidence": {
+    "sample_window": "docs/evidence/gow1-hydra-cold-sample-window.json",
+    "synthetic_FIFO_reference": "docs/evidence/ipu-fifo-window.json"
+  },
+  "reproduction": {
+    "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C385-ipu/qualify.py",
+    "fresh_output": "Use an unused sibling directory for a repeat. The driver protects the existing proof ZIP.",
+    "driver": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C385-ipu/qualify.py",
+      "sha256": "d57342f89633f81a676118fa6a0ce40302293379daeaaa0d9e09b13d2de5846d",
+      "bytes": 20291
+    },
+    "proof": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C385-ipu/qualification.zip",
+      "sha256": "44a7831a601d7f5981dc25fbd4e1f1c77d34dbbdb780300c23c7f9a1098f5958",
+      "bytes": 122430
+    },
+    "closed_process_groups": 41,
+    "RAM_scratch_bytes": 2147483648
+  },
+  "limits": [
+    "The two register expressions change together. The individual register and the first divergent register read remain unobserved.",
+    "The v37 reference here is the native capture history in C384. PCM equality for the previous reports is measured against the full previous IPU object in C385. PCSX2 and hardware correctness require their own expectations.",
+    "The IPU trace captures writes and has no frame or cycle tags. The EE RAM and in-snapshot clocks from C384, campaign behavior, physical audio and performance remain outside this measurement."
+  ]
+}
