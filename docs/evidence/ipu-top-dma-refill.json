@@ -1,0 +1,355 @@
+{
+  "schema": 1,
+  "id": "C388-M5",
+  "date": "2026-12-04",
+  "scope": "Owned EE program separating held TOP data, input DMA refill and CHCR after a stop. Native arms run headless on macOS ARM64 with Metal 2\u00d7, PCSX2 SPU2 and the same direct-ISO AOT archive.",
+  "fixture": {
+    "source_revision": "bb615e6ff957eab3fa33c9e8ffbb3a818b92cc13",
+    "elf_sha256": "b8ca50cd80cdfb9f703fa9305fca7e992a4a2960bfbc7888b7537ca4b7a60b72",
+    "cases": 72,
+    "mailbox_bytes": 2368,
+    "cases_preserved_from_C386": 39
+  },
+  "reference": {
+    "core": "PCSX2",
+    "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "mailbox_sha256": "a2ce240553e41efa15ab1443f9cb96edfa4a59b6b9892a0cf04bcc0ec5c3bbd7",
+    "recompiler_stop": [
+      90,
+      442368000,
+      "frame limit reached"
+    ],
+    "interpreter_stop": [
+      90,
+      442368002,
+      "frame limit reached"
+    ],
+    "raw_mailboxes_equal_at_collection": true,
+    "retained_reference": "The initial collector checked equality between the two EE modes. The archive retains one canonical mailbox and the two run receipts.",
+    "selected_raw_rows": {
+      "dma10-offset-after-two-prefetches": {
+        "ctrl": 6,
+        "bp": 132720,
+        "top": 28774964,
+        "chcr": 257,
+        "qwc": 2
+      },
+      "top-queued-before-read": {
+        "ctrl": 1,
+        "bp": 256,
+        "top": 0,
+        "chcr": 1,
+        "qwc": 2
+      },
+      "top-after-command-read": {
+        "ctrl": 0,
+        "bp": 65536,
+        "top": 0,
+        "chcr": 1,
+        "qwc": 2
+      },
+      "top-later-fdec": {
+        "ctrl": 0,
+        "bp": 65607,
+        "top": 1347969024,
+        "chcr": 1,
+        "qwc": 2
+      },
+      "top-while-fdec-waits": {
+        "ctrl": 2147483648,
+        "bp": 6,
+        "top": 1347969024,
+        "chcr": 1,
+        "qwc": 2
+      },
+      "top-when-fdec-resumes": {
+        "ctrl": 0,
+        "bp": 65542,
+        "top": 2367004198,
+        "chcr": 1,
+        "qwc": 2
+      },
+      "top-after-bclr": {
+        "ctrl": 0,
+        "bp": 0,
+        "top": 2367004198,
+        "chcr": 1,
+        "qwc": 2
+      },
+      "top-after-setth": {
+        "ctrl": 0,
+        "bp": 65536,
+        "top": 2367004198,
+        "chcr": 1,
+        "qwc": 2
+      },
+      "top-after-reset": {
+        "ctrl": 0,
+        "bp": 0,
+        "top": 0,
+        "chcr": 1,
+        "qwc": 2
+      },
+      "dma12-full": {
+        "ctrl": 8,
+        "bp": 2048,
+        "top": 0,
+        "chcr": 257,
+        "qwc": 4
+      },
+      "dma12-6-retire": {
+        "ctrl": 1,
+        "bp": 65792,
+        "top": 1616994915,
+        "chcr": 257,
+        "qwc": 4
+      },
+      "dma12-7-peek": {
+        "ctrl": 4,
+        "bp": 132222,
+        "top": 3692846236,
+        "chcr": 1,
+        "qwc": 0
+      },
+      "dma-short-four": {
+        "ctrl": 4,
+        "bp": 1024,
+        "top": 0,
+        "chcr": 1,
+        "qwc": 0
+      },
+      "dma-short-second-four": {
+        "ctrl": 8,
+        "bp": 2048,
+        "top": 0,
+        "chcr": 1,
+        "qwc": 0
+      }
+    }
+  },
+  "native": {
+    "launcher_sha256": "9d54a5162108aa4e4536db1d08fee3a9a7a972812a2a6ad136a1adb7f002a411",
+    "stock_ipu_source_sha256": "e35a142e7aba42b5d5951a6f09082d99db4cdd941bcd4c3af3ef2bc73ae52156",
+    "AOT_archive_sha256": "ffc5041967f5070da71a88833b0faffc11331d64b7f90d58a116dc8203433fc3",
+    "common_link_inputs": 343,
+    "relink_objects": {
+      "stock-relink": {
+        "source_sha256": "e35a142e7aba42b5d5951a6f09082d99db4cdd941bcd4c3af3ef2bc73ae52156",
+        "object_sha256": "749d712c02e47cab36f70d8024a64bf865e36972eacf87315677bfdb2ac8c010",
+        "runner_sha256": "12136889a37b9981b9e965d7babfc20e3df2dd4ed7a94ecc3241e16e37729642"
+      },
+      "top": {
+        "source_sha256": "8a4af18eade7a0220116710fe6d664fd62edf95161f0285461e3dd8b42ba3029",
+        "object_sha256": "6a3d0024d20c39556ae74283e8cfc0d93beb7e2362c4d0e59fd0e3be43e6956f",
+        "runner_sha256": "edaecc4abed546c439d06ef0ba7d7855a41f1ed4a77eb578173ed0e9ef8feb61"
+      },
+      "request": {
+        "source_sha256": "0f5f90371c9e565fc2b24c1843b67d444d967d7d856358a79bd6cb45777a3bb5",
+        "object_sha256": "d49f452567f9e8b05b3c210cb36f2d009569582afe5c4b028735131f0fbb3866",
+        "runner_sha256": "32ed4d29680960a30aa0737389ec8122e1cba7a7c6bf464349a07f5671d61e01"
+      },
+      "top-request": {
+        "source_sha256": "675e9c91e76efc1def3567d7b3dd771cdf79dda1535d1ec89abd3f6069815900",
+        "object_sha256": "c9bceba5871dad010d5d24b2fff5449103b1e8378a9b5025efd476da8922e196",
+        "runner_sha256": "8c963b7e2ceaac4c34965f61ce36ea0d0ccd580b62a8348ef4e7bc889c94f5fc"
+      }
+    },
+    "arms": {
+      "stock": {
+        "stop": [
+          2,
+          9830402,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "ff35c16bf7bdcbb20a3c603d2bc07993094ab19fda0e768d4b2e7acb8fca75f3",
+        "different_cases": 28,
+        "different_original_cases": [
+          "dma10-after-first-retire",
+          "dma10-before-prefetch",
+          "dma10-offset-before-prefetch"
+        ],
+        "different_fields": {
+          "top": 11,
+          "ctrl": 12,
+          "bp": 12,
+          "qwc": 12,
+          "chcr": 16
+        }
+      },
+      "stock-relink": {
+        "stop": [
+          2,
+          9830402,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "ff35c16bf7bdcbb20a3c603d2bc07993094ab19fda0e768d4b2e7acb8fca75f3",
+        "different_cases": 28,
+        "different_original_cases": [
+          "dma10-after-first-retire",
+          "dma10-before-prefetch",
+          "dma10-offset-before-prefetch"
+        ],
+        "different_fields": {
+          "top": 11,
+          "ctrl": 12,
+          "bp": 12,
+          "qwc": 12,
+          "chcr": 16
+        }
+      },
+      "top": {
+        "stop": [
+          2,
+          9830402,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "f5ce8af04dbc4a2749cb1d638abd6db02095831081cc92f5abf5318be112e1a3",
+        "different_cases": 23,
+        "different_original_cases": [
+          "dma10-after-first-retire"
+        ],
+        "different_fields": {
+          "ctrl": 12,
+          "bp": 12,
+          "qwc": 12,
+          "chcr": 16
+        }
+      },
+      "request": {
+        "stop": [
+          2,
+          9830402,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "188400ad92ced7388aa2ddd051436688bac6ee5a2dd9c13141272474289eb9a7",
+        "different_cases": 16,
+        "different_original_cases": [
+          "dma10-before-prefetch",
+          "dma10-offset-before-prefetch"
+        ],
+        "different_fields": {
+          "top": 11,
+          "chcr": 11
+        }
+      },
+      "top-request": {
+        "stop": [
+          2,
+          9830402,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "b8c55c6df0b096c152f666c07caa91321c91f71c1d1da5553712de4ac1484bd0",
+        "different_cases": 11,
+        "different_original_cases": [],
+        "different_fields": {
+          "chcr": 11
+        }
+      }
+    },
+    "remaining_mailbox_byte_offsets": [1324, 1388, 1428, 1460, 1492, 1524, 1556, 1588, 1644, 1684, 1716],
+    "remaining_chcr_expected_then_observed": {
+      "top-queued-before-read": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-after-command-read": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-after-fdec": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-after-advance": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-later-fdec": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-while-fdec-waits": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-when-fdec-resumes": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-after-bclr": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-after-new-command-data": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-after-setth": {
+        "chcr": [
+          1,
+          0
+        ]
+      },
+      "top-after-reset": {
+        "chcr": [
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "observations": [
+    "The reference retains TOP while FDEC waits. It also keeps TOP through a buffer clear, IPU_CMD data reads and SETTH. A soft reset clears TOP.",
+    "In the 12-qword sequence, the reference still has four qwords left on DMA at input FIFO count one. The next prefetch consumes the last queued qword and the DMA moves all four remaining qwords.",
+    "The two diagnostic IPU changes resolve every difference in the earlier 39 cases. The expanded run retains CHCR 0x1 versus 0x0 in 11 reads after one software stop of an active channel.",
+    "In the pinned PCSX2 source, DmaExec lowers STR and retains other fields when stopping an active channel. The pinned Web Recomp write assigns the whole CHCR. This accounts for the observed DIR bit difference and leaves broader CHCR handling to separate tests."
+  ],
+  "reproduction": {
+    "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C388-top-dma/qualify.py",
+    "input_revision": "bb615e6ff957eab3fa33c9e8ffbb3a818b92cc13",
+    "repeat_setup": "Use a separate clean checkout at the input revision with the local package, dependency caches, retained reference and helper files available at their recorded relative paths. The driver requires a fresh output location in that checkout and creates qualification.zip exclusively.",
+    "driver": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C388-top-dma/qualify.py",
+      "sha256": "a2b724177b9102b6f7094aa881cb6bc7134f3a40d9257c049bb675f95e9eba06",
+      "bytes": 13127
+    },
+    "proof": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C388-top-dma/qualification.zip",
+      "sha256": "4e130919964e1aaad6e74f1f07a7af4431436bf02d6974bfd4b388ad7f5fe188",
+      "bytes": 88393
+    },
+    "reference_capture": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C388-top-dma/failure-ps2rl-c388-gaqbombf.zip",
+      "sha256": "02d684471ae0fe4dd030986a689db289c326d48ef66668154781ab0dabbb8c6f",
+      "bytes": 45621
+    },
+    "reference_capture_note": "The two reference runs completed before the initial native arm stopped at its source hash check. The as-run driver recompiles the source revision and reuses only the pinned reference bytes and receipts.",
+    "macos_donor_sha256": "29592fc7578bff5202bdfe93e9f34fad980cc0669b2ffe8428a82881bb2951f6",
+    "closed_native_and_setup_process_groups": 42,
+    "closed_reference_process_groups": 2,
+    "RAM_scratch_bytes": 2147483648
+  },
+  "limits": [
+    "The relink candidates exercise the FDEC TOP update and the tested DMA demand boundary. VDEC, IDEC, BDEC, TOP busy signaling, legacy state restoration and commercial regressions need separate validation before integration.",
+    "The CHCR result covers one stopped IPU input channel. Other channels, CHCR fields, EE/DMA timing and physical console behavior retain their own gates."
+  ]
+}

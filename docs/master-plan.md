@@ -683,6 +683,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   capturas da Hydra em GoW I e as 21 de Prometeu em GoW II, além do PCM,
   dos ciclos, da RAM do EE, do snapshot v47 e do cartão de cada jogo.
   [C387](evidence/ipu-command-data-integrated.json).
+  No C388, as candidatas de retenção de TOP e recarga sob demanda
+  eliminam os três desvios nos 39 casos anteriores. Nos 72 casos
+  ampliados, restam 11 leituras em que o bit de direção de CHCR
+  difere após interromper uma transferência ativa. Os outros comandos
+  do IPU, os estados e as regressões dos jogos mantêm aceite próprio.
+  [C388](evidence/ipu-top-dma-refill.json).
   Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
   Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
   builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.

@@ -682,6 +682,12 @@ open while independent work may continue.
   captures and all 21 GoW II Prometheus captures, plus PCM, cycles,
   EE RAM, the final v47 snapshot and the card for each game.
   [C387](../evidence/ipu-command-data-integrated.json).
+  The C388 held TOP and demand-driven refill candidates resolve all
+  three differences in the earlier 39 cases. In the expanded 72 cases,
+  11 reads retain a CHCR direction-bit difference after stopping an
+  active transfer. Other IPU commands, state and game regressions retain
+  separate acceptance.
+  [C388](../evidence/ipu-top-dma-refill.json).
   In GoW II, C378 replays the route from the pulley through the Rage of the
   Titans award at Metal 2×. The IPU counters and card match across builds.
   The first 14 of 21 captures match and PCM differs. The v47 restore with
