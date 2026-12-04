@@ -675,6 +675,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   A troca do objeto reduz as divergências de 13 para três. Os casos de
   `IPU_TOP`, recarga DMA e replays comerciais mantêm validação própria.
   [C386](evidence/ipu-command-data-read.json).
+  O C387 integra a leitura de `IPU_CMD`. O build nativo confere 1.024
+  bytes em 30 casos do registrador e 208 bytes em três casos de DMA. Um
+  teste de snapshot confirma a restauração do valor retido. O ensaio de
+  39 casos mantém três desvios em `IPU_TOP` e recarga DMA. Em Metal 2×
+  sem janela e com o mesmo AOT por jogo, os replays preservam as nove
+  capturas da Hydra em GoW I e as 21 de Prometeu em GoW II, além do PCM,
+  dos ciclos, da RAM do EE, do snapshot v47 e do cartão de cada jogo.
+  [C387](evidence/ipu-command-data-integrated.json).
   Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
   Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
   builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.

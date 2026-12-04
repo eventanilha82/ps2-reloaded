@@ -247,6 +247,13 @@
   "reproduction": {
     "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C385-ipu/qualify.py",
     "fresh_output": "Use an unused sibling directory for a repeat. The driver protects the existing proof ZIP.",
+    "repeat": {
+      "file": ".work/m5-hydra-phase/2026-12-04/reproduce_ipu.py",
+      "sha256": "42389c6360436eddbd70a165c8c1b8280eafaf1e013e61f2079a20f671ac37a1",
+      "bytes": 3786,
+      "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/reproduce_ipu.py C385",
+      "input_revision": "a39a28ca55d3d97bc84d66451f769503aabce80c"
+    },
     "driver": {
       "file": ".work/m5-hydra-phase/2026-12-04/C385-ipu/qualify.py",
       "sha256": "d57342f89633f81a676118fa6a0ce40302293379daeaaa0d9e09b13d2de5846d",

@@ -674,6 +674,14 @@ open while independent work may continue.
   and 64-bit loads. Replacing the object reduces 13 divergent cases to
   three. `IPU_TOP`, DMA refill and retail replays retain their own checks.
   [C386](../evidence/ipu-command-data-read.json).
+  C387 integrates the `IPU_CMD` read. The native build matches 1,024
+  bytes across 30 register cases and 208 bytes across three DMA cases.
+  A snapshot test restores the held value. The 39-case probe retains
+  three differences in `IPU_TOP` and DMA refill. With headless Metal 2×
+  and the same AOT per game, the replays preserve all nine GoW I Hydra
+  captures and all 21 GoW II Prometheus captures, plus PCM, cycles,
+  EE RAM, the final v47 snapshot and the card for each game.
+  [C387](../evidence/ipu-command-data-integrated.json).
   In GoW II, C378 replays the route from the pulley through the Rage of the
   Titans award at Metal 2×. The IPU counters and card match across builds.
   The first 14 of 21 captures match and PCM differs. The v47 restore with

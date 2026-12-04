@@ -117,6 +117,13 @@
       "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C386-fifo/verify_oracle.py"
     ],
     "fresh_output": "Run the main driver from a fresh sibling directory. For a repeat of the byte verification, copy both drivers and the retained qualification ZIP to a fresh sibling directory. The verifier binds to that exact qualification ZIP.",
+    "repeat": {
+      "file": ".work/m5-hydra-phase/2026-12-04/reproduce_ipu.py",
+      "sha256": "42389c6360436eddbd70a165c8c1b8280eafaf1e013e61f2079a20f671ac37a1",
+      "bytes": 3786,
+      "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/reproduce_ipu.py C386",
+      "input_revision": "a39a28ca55d3d97bc84d66451f769503aabce80c"
+    },
     "closed_process_groups": 29
   },
   "limits": [

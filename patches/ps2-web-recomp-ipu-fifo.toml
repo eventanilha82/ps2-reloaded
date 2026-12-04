@@ -3,7 +3,7 @@
 [[files]]
 path = "ipu/ipu.cpp"
 before_sha256 = "32af318db87002e60c8c2ff14fd2dae90e00b7770c993dc027fa4622ab717746"
-after_sha256 = "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a"
+after_sha256 = "e35a142e7aba42b5d5951a6f09082d99db4cdd941bcd4c3af3ef2bc73ae52156"
 
 [[files.edits]]
 before = '''#include "../hw.hpp"
@@ -179,3 +179,9 @@ after = '''    s.pod(g_th1);
     if (g_last == kFdec && (g_phase < 0 || g_phase > 1))
         throw std::runtime_error("invalid IPU FDEC phase in snapshot");
 }'''
+
+[[files.edits]]
+before = '''        return g_last == kVdec || g_last == kFdec ? g_result : peek_now();'''
+after = '''        if (g_last != kVdec && g_last != kFdec && have(32))
+            g_result = bits_at(g_bit, 32);
+        return g_result;'''

@@ -1,0 +1,605 @@
+{
+  "format": 1,
+  "provenance": {
+    "kind": "unmodified-reference-core-run",
+    "core": "PCSX2",
+    "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "mode": "EE recompiler and interpreter, software GS",
+    "EE_modes_equal": true,
+    "frames": 90,
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "elf_sha256": "b098e0a53c07491cdf3afde80c5f6201b736e2b4cdd80017c30d7ee22d752c65",
+  "mailbox_sha256": "9d9845b5ed185bf40f53f9621ab83e3bb9116b3865114e9b79bfd96dfe5a1596",
+  "layout": {
+    "entry": 1048576,
+    "mailbox": 1060864,
+    "bytes": 1024,
+    "done": 1380270385,
+    "words": 538,
+    "cases": [
+      {
+        "name": "queued-aligned",
+        "offset": 64,
+        "bytes_written": 8,
+        "fields": [
+          "ctrl",
+          "bp"
+        ]
+      },
+      {
+        "name": "prefetched-aligned",
+        "offset": 96,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "empty-with-bit-offset",
+        "offset": 128,
+        "bytes_written": 8,
+        "fields": [
+          "ctrl",
+          "bp"
+        ]
+      },
+      {
+        "name": "queued-with-bit-offset",
+        "offset": 160,
+        "bytes_written": 8,
+        "fields": [
+          "ctrl",
+          "bp"
+        ]
+      },
+      {
+        "name": "prefetched-at-96",
+        "offset": 192,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "crossed-and-waiting",
+        "offset": 224,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "dma-resumes-at-zero",
+        "offset": 256,
+        "bytes_written": 28,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data",
+          "top",
+          "chcr",
+          "qwc"
+        ]
+      },
+      {
+        "name": "waiting-with-partial-qword",
+        "offset": 288,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "cpu-resumes-cross-qword",
+        "offset": 320,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "two-prefetched-one-queued",
+        "offset": 352,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "advance-retains-the-second",
+        "offset": 384,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "peek-within-current-qword",
+        "offset": 416,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "clear-discards-queue-and-prefetch",
+        "offset": 448,
+        "bytes_written": 8,
+        "fields": [
+          "ctrl",
+          "bp"
+        ]
+      },
+      {
+        "name": "empty-skip-waiting",
+        "offset": 480,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "empty-skip-resumed",
+        "offset": 512,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "empty-cross-waiting",
+        "offset": 544,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "empty-cross-one-qword",
+        "offset": 576,
+        "bytes_written": 16,
+        "fields": [
+          "ctrl",
+          "bp",
+          "busy",
+          "data"
+        ]
+      },
+      {
+        "name": "cmd-aligned-before-read",
+        "offset": 608,
+        "bytes_written": 8,
+        "fields": [
+          "ctrl",
+          "bp"
+        ]
+      },
+      {
+        "name": "cmd32-aligned",
+        "offset": 640,
+        "bytes_written": 16,
+        "fields": [
+          "data",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd32-repeat",
+        "offset": 672,
+        "bytes_written": 16,
+        "fields": [
+          "data",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd32-aligned-with-next-queued",
+        "offset": 704,
+        "bytes_written": 16,
+        "fields": [
+          "data",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd-cross-before-read",
+        "offset": 736,
+        "bytes_written": 8,
+        "fields": [
+          "ctrl",
+          "bp"
+        ]
+      },
+      {
+        "name": "cmd32-incomplete",
+        "offset": 768,
+        "bytes_written": 16,
+        "fields": [
+          "data",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd32-crossed",
+        "offset": 800,
+        "bytes_written": 16,
+        "fields": [
+          "data",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd64-repeat-after-cross",
+        "offset": 832,
+        "bytes_written": 20,
+        "fields": [
+          "data",
+          "data_high",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd64-incomplete",
+        "offset": 864,
+        "bytes_written": 20,
+        "fields": [
+          "data",
+          "data_high",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd64-crossed",
+        "offset": 896,
+        "bytes_written": 20,
+        "fields": [
+          "data",
+          "data_high",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd32-latch-before-clear",
+        "offset": 928,
+        "bytes_written": 16,
+        "fields": [
+          "data",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd32-latch-after-bclr",
+        "offset": 960,
+        "bytes_written": 16,
+        "fields": [
+          "data",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      },
+      {
+        "name": "cmd32-latch-after-reset",
+        "offset": 992,
+        "bytes_written": 16,
+        "fields": [
+          "data",
+          "ctrl",
+          "bp",
+          "busy"
+        ]
+      }
+    ]
+  },
+  "mailbox_words": [
+    "52454131",
+    "00000001",
+    "0000001e",
+    "0000021a",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000001",
+    "00000100",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00010000",
+    "00000000",
+    "10203040",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00000060",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000001",
+    "00000160",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00010060",
+    "00000000",
+    "000001b7",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "80000000",
+    "00000000",
+    "80000000",
+    "000001b7",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00010000",
+    "00000000",
+    "12345678",
+    "12345678",
+    "00000001",
+    "00000000",
+    "a5a5a5a5",
+    "80000000",
+    "00010071",
+    "80000000",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00020071",
+    "00000000",
+    "036e2468",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000001",
+    "00020171",
+    "00000000",
+    "036e2468",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000001",
+    "00010100",
+    "00000000",
+    "12345678",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000001",
+    "0001013f",
+    "00000000",
+    "52d2ad2d",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00000008",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "80000000",
+    "00000008",
+    "80000000",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00010008",
+    "00000000",
+    "20304050",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "80000000",
+    "00000000",
+    "80000000",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00010000",
+    "00000000",
+    "12345678",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000001",
+    "00000100",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "10203040",
+    "00000000",
+    "00010000",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "10203040",
+    "00000000",
+    "00010000",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "10203040",
+    "00000001",
+    "00010100",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000001",
+    "00000170",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00000000",
+    "00010070",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "01b71234",
+    "00000000",
+    "00020070",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "01b71234",
+    "00000000",
+    "00000000",
+    "00020070",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00010070",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "01b71234",
+    "00000000",
+    "00000000",
+    "00020070",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "10203040",
+    "00000000",
+    "00010000",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "10203040",
+    "00000000",
+    "00000000",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5"
+  ]
+}

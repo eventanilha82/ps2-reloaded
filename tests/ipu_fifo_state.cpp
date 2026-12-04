@@ -151,5 +151,17 @@ int main(int argc, char **argv) {
     } catch (const std::runtime_error &error) {
         assert(std::string_view(error.what()) == "invalid IPU prefetch window in snapshot");
     }
-    std::puts(R"({"pending_boundary_roundtrip":true,"partial_roundtrip":true,"legacy_pending_restore":true,"invalid_prefetch_rejected":true})");
+
+    reset();
+    write32(cmd, 0);
+    write_fifo(next.data());
+    assert(read32(cmd) == 0x12345678 && read32(bp) == 0x10000);
+    write32(cmd, 0);
+    assert(read32(bp) == 0);
+    auto latched = snapshot(current);
+    reset();
+    assert(read32(cmd) == 0);
+    restore(latched, current);
+    assert(read32(cmd) == 0x12345678 && read32(ctrl) == 0 && read32(bp) == 0);
+    std::puts(R"({"pending_boundary_roundtrip":true,"partial_roundtrip":true,"legacy_pending_restore":true,"invalid_prefetch_rejected":true,"command_latch_roundtrip":true})");
 }

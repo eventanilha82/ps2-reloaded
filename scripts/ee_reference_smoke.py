@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from ee_fixture import fixture as ee_fixture, read_mailbox
 from ipu_dma_fixture import fixture as ipu_dma_fixture
+from ipu_fifo_fixture import command_data_fixture as ipu_command_data_fixture
 from ipu_fifo_fixture import fixture as ipu_fifo_fixture
 from cpcond_fixture import fixture as cpcond_fixture
 from fpu_control_fixture import fixture as fpu_control_fixture
@@ -57,6 +58,7 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vu-p-timing": vu_p_fixture,
               "ipu-dma": ipu_dma_fixture,
               "ipu-fifo": ipu_fifo_fixture,
+              "ipu-command-data": ipu_command_data_fixture,
               "fpu-divunit": fpu_divunit_fixture}
 MAILBOX_EXPANDERS = {
     "vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
@@ -189,7 +191,8 @@ def ipu_fifo_controls(receipt, work, env):
         output = bounded([str(binary), *options], work, controls_env, label + "-run", 10)
     controls = json.loads(output)
     expected = {name: True for name in ("pending_boundary_roundtrip", "partial_roundtrip",
-                                        "legacy_pending_restore", "invalid_prefetch_rejected")}
+                                        "legacy_pending_restore", "invalid_prefetch_rejected",
+                                        "command_latch_roundtrip")}
     if controls != expected:
         raise RuntimeError("IPU snapshot controls did not complete")
     return {**controls, "legacy_sha256": hashlib.sha256(legacy.read_bytes()).hexdigest(),
@@ -786,7 +789,7 @@ def main():
               "stop": next(line for line in text.splitlines() if "[ee] stopped after" in line),
               "runtime_rev": receipt["runtime_rev"], "sdk_rev": receipt["sdk_rev"],
               "source_iso_unchanged": hashlib.sha256(iso.read_bytes()).hexdigest() == iso_sha}
-    if args.suite == "ipu-fifo" and actual == expected:
+    if args.suite in {"ipu-fifo", "ipu-command-data"} and actual == expected:
         result["ipu_fifo_controls"] = ipu_fifo_controls(receipt, work, env)
     (work / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     if actual != expected or not result["source_iso_unchanged"]:

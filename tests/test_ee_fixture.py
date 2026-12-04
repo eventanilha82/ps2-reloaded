@@ -23,6 +23,7 @@ from ee_accumulator_snapshot import fixture as accumulator_snapshot_fixture
 from fpu_rsqrt_flags_fixture import fixture as fpu_rsqrt_flags_fixture
 from fpu_rsqrt_fixture import fixture as fpu_rsqrt_fixture
 from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox as divunit_expected_mailbox
+from ipu_fifo_fixture import command_data_fixture as ipu_command_data_fixture
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
 from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox as vif_partial_expected_mailbox
 from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox as vif_stream_expected_mailbox
@@ -247,6 +248,19 @@ class EeReferenceTests(unittest.TestCase):
         self.assertEqual(len(raw), 704)
         self.assertEqual(raw[-64:], b"\xA5" * 64)
         self.assertEqual(len(layout["cases"]), 12)
+
+    def test_ipu_command_data_reference_identity_and_64_bit_loads(self):
+        elf, layout = ipu_command_data_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/ipu-command-data-reference.json").read_text())
+        words = [int(word, 16) for word in frozen["mailbox_words"]]
+        raw = struct.pack(f"<{len(words)}I", *words)
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(layout, frozen["layout"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), layout["bytes"])
+        code = struct.unpack_from(f"<{layout['words']}I", elf, 0x100)
+        self.assertEqual(sum(word >> 26 == 0x37 for word in code), 3)
+        self.assertEqual(sum(word >> 26 == 0x3F for word in code), 3)
 
     def test_vif_formats_original_core_identity_and_tail_guard(self):
         elf, layout = vif_formats_fixture()

@@ -95,6 +95,11 @@ bytes e cursor e recupera o prefetch quando um FDEC concluído comprova a
 leitura. Nos demais casos, os dados restantes começam na fila.
 [Manual do Emotion Engine, §8.3](https://studylib.net/doc/25813272/emotion-engine-user-s-manual).
 
+Fora de FDEC e VDEC, a leitura de `IPU_CMD` solicita 32 bits sem mover o
+cursor e só atualiza o valor retido quando os dados estão completos.
+FDEC e VDEC expõem o resultado do comando. O snapshot conserva o valor
+retido no campo existente `g_result`. [Regressão C387](evidence/ipu-command-data-integrated.json).
+
 O overflow oculto de ACC acompanha CPU e contexto de thread. No ABI ARM64
 medido, ocupa padding da CPU de 1.440 bytes; a thread cresce de 768 para
 784 bytes em memória. O registro por campos ocupa **760 bytes**, contra
