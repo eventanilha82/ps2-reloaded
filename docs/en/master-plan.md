@@ -1040,6 +1040,13 @@ stretched output does not satisfy the requirement.
   The explicit refresh of both runners loads v37 and saves v47 after
   300 frames at Metal 2×, with matching cycles against each title's
   control. [C380](../evidence/macos-1f90a74-update.json).
+  ARM64 ZIP `a39a28c` includes the DMA/VIF tag fix. A fresh extraction
+  completes offline bootstrap, matches the fixture's 704 bytes at Metal
+  1×/2×, and rebuilds both GoWs from ISO. The four 1,500-frame boots
+  preserve the cards with zero interpreted VU1 calls. All 4,903 files stay
+  intact. Interactive acceptance, installation on another host, and
+  notarization retain separate criteria.
+  [C383](../evidence/macos-a39a28c-candidate.json).
   A manual same-path update from `338dd28` to `311863c` preserves 16,248
   private entries and the cached runners for both GoWs. After overlay,
   both reopen their v27 caches at Metal 1×/2× without rebuilding. Each

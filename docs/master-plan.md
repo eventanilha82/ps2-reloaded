@@ -1048,6 +1048,13 @@ esticar a saída não atende ao critério.
   O refresh explícito dos dois runners carrega v37 e grava v47 após
   300 quadros em Metal 2×, com ciclos iguais aos do controle de cada
   título. [C380](evidence/macos-1f90a74-update.json).
+  O ZIP ARM64 `a39a28c` inclui a correção das tags DMA/VIF. A extração nova
+  passa no bootstrap offline, confere os 704 bytes da fixture em Metal
+  1×/2× e recompila os dois GoWs a partir das ISOs. Os quatro boots de
+  1.500 quadros mantêm os cartões e não acionam o intérprete VU1.
+  Os 4.903 arquivos continuam íntegros. Aceite interativo, instalação em
+  outro host e notarização seguem com critérios próprios.
+  [C383](evidence/macos-a39a28c-candidate.json).
   A atualização manual de `338dd28` para `311863c` no mesmo caminho
   preserva 16.248 entradas privadas e os runners dos dois GoWs. Após a
   sobreposição, ambos reabrem os caches v27 em Metal 1×/2× sem recompilar:

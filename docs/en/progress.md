@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Updated December 2, 2026. Technical pages record decisions and mechanisms.
+Updated December 4, 2026. Technical pages record decisions and mechanisms.
 Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
@@ -12,8 +12,8 @@ engines and mechanisms with a third retail ISO.
 
 | Area | Status |
 |---|---|
-| Test suites | C379 passed 67 Rust tests and confirmed 127 Python tests with the extracted ZIP launcher. The previous full native suite covers the differential regressions and 30 CRT cases. [C379](../evidence/macos-1f90a74-candidate.json) · [Previous full native suite](../evidence/macos-5526f6f-candidate.json) |
-| M7 candidate | ARM64 ZIP `1f90a74` builds GoW I and II from ISO after fresh extraction and offline bootstrap. Both complete 1,500 headless frames at Metal 1×/2× with v47 origins. The fixtures match 208 DMA bytes and 608 FIFO bytes per scale. [Mac C379](../evidence/macos-1f90a74-candidate.json) · [Linux/Windows](../evidence/macos-m7-candidate.json) |
+| Test suites | C383 passed 67 Rust tests and 128 Python tests, with the extracted ZIP launcher used by the Python execution tests. The previous full native suite covers the differential regressions and 30 CRT cases. [C383](../evidence/macos-a39a28c-candidate.json) · [Previous full native suite](../evidence/macos-5526f6f-candidate.json) |
+| M7 candidate | ARM64 ZIP `a39a28c` builds GoW I and II from ISO after fresh extraction and offline bootstrap on the prepared Mac. Both complete 1,500 headless frames at Metal 1×/2× with v47 origins. The DMA/VIF tag fixture matches 704 bytes per scale. [Mac C383](../evidence/macos-a39a28c-candidate.json) · [Linux/Windows](../evidence/macos-m7-candidate.json) |
 | macOS update | A same-path update from `311863c` to `1f90a74` preserves 16,251 private entries. Eight Metal 1×/2× boots match v37 runners, cycles and memory cards. After explicit refresh, both GoWs load v37 and save v47. Repair of a simulated mixed payload preserves private data. [C380](../evidence/macos-1f90a74-update.json) · [Earlier v27 update](../evidence/macos-311863c-update.json) |
 | In-game save loads with the ARM64 package | The `311863c` ZIP launcher refreshes both runners from retained discovery. At Metal 2×, cold-boot replays load the fourth save for each GoW and reach its altar. Omitting confirmation leaves the same saves highlighted on the menu. Cards remain intact and VU1 fallback stays at zero. Captured pixels and PCM differ between runners. [C371](../evidence/macos-311863c-slot4-menu-load.json) |
 | New saves with the ARM64 package | At headless Metal 2×, GoW I writes to empty slot four in Shipwrecked Vessel and GoW II to empty slot five in Return from Hades. Each title confirms the write and reloads its new save in a fresh process. Controls without confirmation and reloads preserve the card hash. [C372](../evidence/macos-311863c-card-roundtrip.json) |

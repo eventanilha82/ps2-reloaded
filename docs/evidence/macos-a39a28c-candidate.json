@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "id": "C383-M7",
+  "date": "2026-12-04",
+  "scope": "Fresh macOS ARM64 installation on the prepared host, with pinned source inputs and offline bootstrap. All runs use GS/Metal, PCSX2 SPU2, headless mode and dummy SDL audio.",
+  "version": "0.1.0",
+  "source_commit": "a39a28ca55d3d97bc84d66451f769503aabce80c",
+  "source_worktree_clean": true,
+  "artifact": {
+    "file": "dist/ci/macos-aarch64/a39a28ca55d3d97bc84d66451f769503aabce80c-1796422374050519000/ps2-reloaded-macos-arm64-1796421840763653000.zip",
+    "sha256": "29592fc7578bff5202bdfe93e9f34fad980cc0669b2ffe8428a82881bb2951f6",
+    "bytes": 48779272
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/a39a28ca55d3d97bc84d66451f769503aabce80c-1796422374050519000/candidate-receipt.json",
+    "sha256": "fbb7aa652e9da0620414c1329d47776fc48a1b2c6d55b22ec982d0a2c41f677b",
+    "bytes": 1334
+  },
+  "producer": {
+    "command": "python3 scripts/package_macos.py --gs-input-package EXTRACTED_DONOR",
+    "pinned_GS_and_build_tool_inputs_from": "1f90a744f306528569039097c4b55052d8bc423c",
+    "donor_SHA256": "2b25d38d0cf9d83cf228540dac7e19c7748593f8186e347a9b0e744ee2b567ae",
+    "target": "aarch64-apple-darwin",
+    "launcher_SHA256": "d6aa7e5158627b666ce6e423837a799078503744450c517a543a34dbdf2175dd"
+  },
+  "installation": {
+    "offline_bootstrap": true,
+    "checkout_and_producer_denied": true,
+    "inventory_intact_after_tests": true,
+    "tampered_readme_rejected": true,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "strict_signature_mach_o_members": 11,
+    "inventoried_files": 4903,
+    "ZIP_regular_members": 4904,
+    "nested_GS_regular_members": 2934,
+    "private_prefixes_observed": 0
+  },
+  "runtime": {
+    "shared_GS_component_origin_sha256": "9a1569c28c5fbeaec8af5bc31b62a8b0c4d62a6c73444e43d9c96da6b0ec1d85",
+    "staged_runtime_sources": {
+      "vif.cpp": "cee6386c05e9a6b677bf707b52615c944f056c6ed8a5ad7643e1f16b81a01d6f",
+      "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+      "dmac.cpp": "77a512b5b2290cf967726220452001f264e32146a15b1cd56c82cf534aa5301a",
+      "system.cpp": "dc843febe54a3103f13bad33d95a7e8dc323cf9f4ee520c5a4f569f9222fa221",
+      "ipu/ipu.cpp": "9ca354a5bcf826bce0b27cca773d9ab950839359d62bd96bb13f46ca9f2bc44a"
+    },
+    "own_VIF_fixture": {
+      "disc_sha256": "e4042a59dd1899d1b7086bb2d74c80ac4c804d8b4c77f9c5056248228b15c446",
+      "ELF_sha256": "0deb367295c0aa4ce3506fcd33f82c248f23c07ea4c5f081584cb19223063443",
+      "runner_sha256": "b94b373b3d124db42cf60e4d021babe6fc272c68bc94619b9c8ab107a24b72f8",
+      "origin_sha256": "3aac469b6ab3829c50c3d3dceb0cc1f02001373a93ea493ac9beefd9048693e7",
+      "snapshot_family": 47,
+      "card_sha256": null,
+      "source_inputs_unchanged": true,
+      "runs": {
+        "1": {
+          "frames": 2,
+          "EE_cycles": 11796482,
+          "stop": "frame limit reached",
+          "backend": "metal",
+          "vu1_interpreted_calls": 0,
+          "host_errors": 0,
+          "mailbox": {
+            "cases": 12,
+            "bytes": 704,
+            "sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688"
+          }
+        },
+        "2": {
+          "frames": 2,
+          "EE_cycles": 11796482,
+          "stop": "frame limit reached",
+          "backend": "metal",
+          "vu1_interpreted_calls": 0,
+          "host_errors": 0,
+          "mailbox": {
+            "cases": 12,
+            "bytes": 704,
+            "sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688"
+          }
+        }
+      },
+      "generated_units": 3,
+      "discovery_stop": "frame limit reached",
+      "reference": "tests/fixtures/vif-tag-reference.json"
+    },
+    "retail_metal": {
+      "gow1": {
+        "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "ELF_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_sha256": "32717ad53c56cad06780c5237d268bee3fc8064a9e49255e429d762379e722f5",
+        "origin_sha256": "f57a6a270baf6cb119736678ee4f5db63f583349c93183bc7b00e8818e954857",
+        "snapshot_family": 47,
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "source_inputs_unchanged": true,
+        "runs": {
+          "1": {
+            "frames": 1500,
+            "EE_cycles": 7383114364,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0
+          },
+          "2": {
+            "frames": 1500,
+            "EE_cycles": 7383114364,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0
+          }
+        },
+        "generated_units": 125,
+        "discovery_stop": "frame limit reached"
+      },
+      "gow2": {
+        "disc_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "ELF_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_sha256": "083f741304bbda5a7aaf4a5dccabe0dd62016b37021f93a4d732ecffd03f2573",
+        "origin_sha256": "25c3e2f1ad7e5e885be4bcb7c324a44cea060c940f41e7cb1b3b3e69c97ca07b",
+        "snapshot_family": 47,
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "source_inputs_unchanged": true,
+        "runs": {
+          "1": {
+            "frames": 1500,
+            "EE_cycles": 7383114366,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0
+          },
+          "2": {
+            "frames": 1500,
+            "EE_cycles": 7383114366,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0
+          }
+        },
+        "generated_units": 128,
+        "discovery_stop": "frame limit reached"
+      }
+    }
+  },
+  "checks": {
+    "rust": 67,
+    "python": 128,
+    "test_launcher_sha256": "d6aa7e5158627b666ce6e423837a799078503744450c517a543a34dbdf2175dd",
+    "command": "scripts/check.sh",
+    "closed_process_groups": 26
+  },
+  "reproduction": {
+    "command": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m7-closeout/2026-12-04/C383-macos/qualify.py",
+    "fresh_output": "For a repeat, run a copy of the driver from a fresh sibling directory under the same parent. The driver protects the existing qualification ZIP from overwrite.",
+    "driver": {
+      "file": ".work/m7-closeout/2026-12-04/C383-macos/qualify.py",
+      "sha256": "b7b01b83a0139466c4443e3c2934da58dc91e37a4be928f0f88b30c97a836676",
+      "bytes": 22414
+    },
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-04/C383-macos/qualification.zip",
+      "sha256": "61e21ba3714b784f44de2759d24d6abc891e4933cacc3add4c75c284ebda21fc",
+      "bytes": 127755
+    },
+    "RAM_scratch_bytes": 2147483648,
+    "workspace_allocated_before_bytes": 12657131520,
+    "workspace_allocated_after_validation_bytes": 12706750464
+  },
+  "remaining_acceptance": [
+    "The four retail runs cover boot. They use copied cards, with cycle comparison within each title across 1× and 2×.",
+    "The v47 family is identified by runner origin. Same-path update and snapshot round-trip for this exact archive retain their own tests.",
+    "A second Mac, physical window, audio and controller behavior, and measured frame pacing retain separate acceptance.",
+    "Developer ID and notarization apply to the appropriate distribution channel. Linux x86_64 and Windows x86_64 retail and distribution acceptance remain open."
+  ]
+}
