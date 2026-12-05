@@ -92,7 +92,8 @@ jobs:
       image: debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
       # Reap orphaned compiler processes when the native build is interrupted.
       options: --init
-    timeout-minutes: 25
+    # An uncached run also compiles and refreshes a runner from the extracted package.
+    timeout-minutes: 40
     steps:
       - name: Component development dependencies (isolated CI container)
         run: |
