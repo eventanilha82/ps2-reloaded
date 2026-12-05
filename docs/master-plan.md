@@ -406,6 +406,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   principal de 100 a 88 no Reloaded e de 100 a 97 no PCSX2. A partir dos
   checkpoints próprios, o combate principal e a campanha seguem abertos.
   [C407](evidence/gow1-hydra-main-fight-entry.json).
+  No C408, pulsos de Círculo acionam o primeiro golpe contra o mastro no
+  PCSX2. A rodada neutra a partir do mesmo estado deixa passar o aviso.
+  A abertura até o golpe termina nos mesmos ciclos por retomadas e em um
+  processo, com divergências nas cinco capturas comuns após o corte e na
+  RAM final do EE. No Reloaded, a barra principal chega a 65. Dois runners
+  ARM64 repetem um trecho de 1.152 quadros com estado, ciclo e 16 capturas
+  iguais. O primeiro golpe no Reloaded e a vitória seguem abertos.
+  [C408](evidence/gow1-hydra-mast-circle.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

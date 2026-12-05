@@ -26,10 +26,12 @@ input identity, not complete compatibility.
 | Complete campaign | Pending | Pending |
 
 In GoW I, resumed replays pin both side heads in Reloaded and PCSX2. The
-two runtimes reach the mast and damage the main Hydra. With the same
-scheduled inputs, the main meter falls from 100 to 88 in Reloaded and from
-100 to 97 in PCSX2. Defeating the main Hydra remains open.
-[C406](../evidence/gow1-hydra-platform-progression.json) · [C407](../evidence/gow1-hydra-main-fight-entry.json).
+two runtimes reach the mast and damage the main Hydra. The same scheduled
+opening inputs take the meter from 100 to 88 in Reloaded and from 100 to 97
+in PCSX2. Circle pulses trigger the first strike against the mast in PCSX2.
+The meter reaches 65 in subsequent Reloaded trials. The interaction in
+Reloaded and victory in both runtimes remain open.
+[C406](../evidence/gow1-hydra-platform-progression.json) · [C407](../evidence/gow1-hydra-main-fight-entry.json) · [C408](../evidence/gow1-hydra-mast-circle.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

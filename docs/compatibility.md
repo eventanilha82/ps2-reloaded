@@ -27,9 +27,12 @@ identificam a entrada; não certificam compatibilidade completa.
 
 Em GoW I, replays retomados prendem as duas cabeças laterais da Hydra no
 Reloaded e no PCSX2. Os dois chegam ao mastro e causam dano à cabeça
-principal. Com os mesmos comandos programados, a barra principal cai de
-100 a 88 no Reloaded e de 100 a 97 no PCSX2. A vitória segue aberta.
-[C406](evidence/gow1-hydra-platform-progression.json) · [C407](evidence/gow1-hydra-main-fight-entry.json).
+principal. Com os mesmos comandos programados na abertura, a barra cai de
+100 a 88 no Reloaded e de 100 a 97 no PCSX2. No PCSX2, pulsos de Círculo
+acionam o primeiro golpe contra o mastro. No Reloaded, a barra chega a 65
+nos ensaios seguintes. A interação no Reloaded e a vitória nos dois runtimes
+seguem abertas.
+[C406](evidence/gow1-hydra-platform-progression.json) · [C407](evidence/gow1-hydra-main-fight-entry.json) · [C408](evidence/gow1-hydra-mast-circle.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

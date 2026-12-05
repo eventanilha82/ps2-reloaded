@@ -1,0 +1,500 @@
+{
+  "schema": 1,
+  "id": "C408-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99, The Hydra Attacks. Headless resumed replays with ARM64 GS/Metal 2\u00d7 and installed PCSX2 2.8.2 software rendering.",
+  "result": "Two Circle cadences trigger the first mast strike in PCSX2. The same-seed neutral control lets the prompt expire. The Reloaded mast route takes the main meter from 88 to 65. The first Reloaded mast strike and victory in both runtimes remain open.",
+  "inputs": {
+    "C407_archive_sha256": "c4b2828ef8286171955acc65e8a917ba6e1be82da0739055664c7ad9669e69fb",
+    "C405_archive_sha256": "87b40dbc3faa69c3644cf969899169f5581dd371e629e0762029d9cd9087b8d1",
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "canonical_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "original_arm64_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+    "candidate_arm64_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "isolated_runs": {
+      "native": 8,
+      "pcsx2": 7
+    },
+    "source_disc_and_card_unchanged": true
+  },
+  "pcsx2": {
+    "first_prompt": {
+      "run": "ref-first-prompt",
+      "anchor": "pinned",
+      "start_frame": 17859,
+      "saved_frame": 19356,
+      "seed_sha256": "e5bdbfff5f9b4beaa010765ec613ad070ea341b08bead9cf71206add7d31f672",
+      "state_sha256": "8f541359f61e5e25f47b9c1c7341478c75ab8ced2803c765ebc419cab4eae9a8",
+      "stop": [
+        19356,
+        95233518765,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "main_meter": 81,
+      "player_health": 100,
+      "side_meters": [
+        0,
+        0
+      ],
+      "captures": 20,
+      "observation": "Circle icon above the main head at 19356."
+    },
+    "single_process": {
+      "run": "ref-mast-single",
+      "anchor": "ref-first-prompt",
+      "start_frame": 19356,
+      "saved_frame": 19956,
+      "seed_sha256": "8f541359f61e5e25f47b9c1c7341478c75ab8ced2803c765ebc419cab4eae9a8",
+      "state_sha256": "8136a021bd632f0f747080c82390740dbf7b68ba863b8c9cd85e98cf8259e250",
+      "stop": [
+        19956,
+        98185590765,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "main_meter": 81,
+      "player_health": 100,
+      "side_meters": [
+        0,
+        0
+      ],
+      "captures": 12,
+      "pulses": 90,
+      "on_frames": 2,
+      "period_frames": 4,
+      "observation": "Lower-left Circle prompt at 19536 and first mast strike at 19776."
+    },
+    "alternate_cadence": {
+      "run": "ref-mast-three-taps",
+      "anchor": "ref-first-prompt",
+      "start_frame": 19356,
+      "saved_frame": 19896,
+      "seed_sha256": "8f541359f61e5e25f47b9c1c7341478c75ab8ced2803c765ebc419cab4eae9a8",
+      "state_sha256": "70fe57b4a51db1c8e78cefea9f86737336a8ea1afe0e26317f18c785165937f3",
+      "stop": [
+        19896,
+        97890383565,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "main_meter": 81,
+      "player_health": 100,
+      "side_meters": [
+        0,
+        0
+      ],
+      "captures": 22,
+      "pulses": 90,
+      "on_frames": 3,
+      "period_frames": 6,
+      "observation": "First mast strike at 19752."
+    },
+    "neutral_control": {
+      "run": "ref-prompt-no-circle",
+      "anchor": "ref-first-prompt",
+      "start_frame": 19356,
+      "saved_frame": 19836,
+      "seed_sha256": "8f541359f61e5e25f47b9c1c7341478c75ab8ced2803c765ebc419cab4eae9a8",
+      "state_sha256": "9f8f8f5378dc13c7ed16d7025909a9e5ddc4f291a7d22005c1ba570d14bc81f8",
+      "stop": [
+        19836,
+        97595176365,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "main_meter": 81,
+      "player_health": 100,
+      "side_meters": [
+        0,
+        0
+      ],
+      "captures": 20,
+      "observation": "The overhead prompt expires and ordinary combat resumes."
+    },
+    "resumed_route": {
+      "first_segment": {
+        "run": "ref-first-qte",
+        "anchor": "ref-first-prompt",
+        "start_frame": 19356,
+        "saved_frame": 19716,
+        "seed_sha256": "8f541359f61e5e25f47b9c1c7341478c75ab8ced2803c765ebc419cab4eae9a8",
+        "state_sha256": "a9e5c7bc4cc8bb1e24d7e1ce5350fc578c6da85014dd7ee8b20f1510b350e075",
+        "stop": [
+          19716,
+          97004761965,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "main_meter": 81,
+        "player_health": 100,
+        "side_meters": [
+          0,
+          0
+        ],
+        "captures": 15
+      },
+      "tail": {
+        "run": "ref-mast-after-two",
+        "anchor": "ref-first-qte",
+        "start_frame": 19716,
+        "saved_frame": 19956,
+        "seed_sha256": "a9e5c7bc4cc8bb1e24d7e1ce5350fc578c6da85014dd7ee8b20f1510b350e075",
+        "state_sha256": "45cebc91ae7ded193288d1014cc6dd481a26768b597005de37d79c3de7ca2ac8",
+        "stop": [
+          19956,
+          98185590765,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "main_meter": 81,
+        "player_health": 100,
+        "side_meters": [
+          0,
+          0
+        ],
+        "captures": 10
+      },
+      "observation": "The pull is visible at 19752 and impact at 19776.",
+      "common_captures_before_restore": {
+        "matched": [
+          19392,
+          19440,
+          19488,
+          19536,
+          19584,
+          19632,
+          19680
+        ],
+        "different": []
+      },
+      "common_captures_after_restore": {
+        "matched": [],
+        "different": [
+          19728,
+          19776,
+          19824,
+          19872,
+          19920
+        ]
+      },
+      "same_final_cycle": true,
+      "same_final_state": false,
+      "raw_different_bytes": {
+        "eeMemory.bin": 129505,
+        "iopMemory.bin": 600,
+        "vu1Memory.bin": 4216,
+        "vu1MicroMem.bin": 0
+      }
+    }
+  },
+  "native": {
+    "short_guard_and_attacks": {
+      "run": "first-exchange",
+      "anchor": "mast",
+      "start_frame": 17257,
+      "saved_frame": 19717,
+      "seed_sha256": "9926f7fe5ff9089aa12bd464904d257e84ba5a7b881a40c964c8db6e1796d519",
+      "state_sha256": "bf2ece3b155ffaaf8215ff648dadac2cdd5409893da840d60464b8c458e8ba02",
+      "stop": [
+        19718,
+        97014911407,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "main_meter": 88,
+      "player_health": 92,
+      "side_meters": [
+        0,
+        0
+      ],
+      "captures": 28,
+      "interpreted_vu1_calls": 0,
+      "initial_guard_frames": 39,
+      "observation": "Kratos hangs from the net at 17460 after the first gust."
+    },
+    "sustained_guard": {
+      "run": "hold-first-gust",
+      "anchor": "mast",
+      "start_frame": 17257,
+      "saved_frame": 17503,
+      "seed_sha256": "9926f7fe5ff9089aa12bd464904d257e84ba5a7b881a40c964c8db6e1796d519",
+      "state_sha256": "e5679a64098cf54b64c35279d76a74754ac1a87ac2e6d5fd2ecce802ddf507d9",
+      "stop": [
+        17504,
+        86121765726,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "main_meter": 88,
+      "player_health": 92,
+      "side_meters": [
+        0,
+        0
+      ],
+      "captures": 8,
+      "interpreted_vu1_calls": 0,
+      "initial_guard_frames": 227,
+      "observation": "Kratos is on the mast at 17460 and 17490."
+    },
+    "guard_comparison_scope": "The initial state is shared. The later inputs and stopping points differ.",
+    "mast_checkpoint": {
+      "run": "native-center-pressure",
+      "anchor": "native-left-guarded",
+      "start_frame": 20287,
+      "saved_frame": 21631,
+      "seed_sha256": "9dc8d3ced23d409666b8c72e3bc1e2339ba204cd787c9865695f1dee111575b9",
+      "state_sha256": "d59225a61994fc495c50b2313150503ebaf7c89956ba0072058573cecd0da6b5",
+      "stop": [
+        21632,
+        106432021084,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "main_meter": 65,
+      "player_health": 37,
+      "side_meters": [
+        0,
+        0
+      ],
+      "captures": 28,
+      "interpreted_vu1_calls": 0,
+      "observation": "Kratos is on the mast at 21600, the last capture before the checkpoint."
+    },
+    "roll_alternative": {
+      "run": "native-roll-left",
+      "anchor": "native-center-pressure",
+      "start_frame": 21631,
+      "saved_frame": 22591,
+      "seed_sha256": "d59225a61994fc495c50b2313150503ebaf7c89956ba0072058573cecd0da6b5",
+      "state_sha256": "8ea3d400fa29bdd3c4c46627c3bf9aadc5778addcb6e0e41e2e2550e40f6fc4e",
+      "stop": [
+        22592,
+        111155336287,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "main_meter": 64,
+      "player_health": 37,
+      "side_meters": [
+        0,
+        0
+      ],
+      "captures": 27,
+      "interpreted_vu1_calls": 0,
+      "observation": "A later gust sends Kratos to the lower deck, visible at 22176."
+    },
+    "runner_comparison": {
+      "original": {
+        "run": "stock-mast-cycle",
+        "anchor": "native-center-pressure",
+        "start_frame": 21631,
+        "saved_frame": 22783,
+        "seed_sha256": "d59225a61994fc495c50b2313150503ebaf7c89956ba0072058573cecd0da6b5",
+        "state_sha256": "363103e6322daf1c0482cb240cd151de6403df2bac0c44dc8c3eb5fdc87fe54a",
+        "stop": [
+          22784,
+          112099999324,
+          "frame limit reached"
+        ],
+        "runner_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+        "main_meter": 65,
+        "player_health": 12,
+        "side_meters": [
+          0,
+          0
+        ],
+        "captures": 16,
+        "interpreted_vu1_calls": 165
+      },
+      "candidate": {
+        "run": "native-mast-cycle",
+        "anchor": "native-center-pressure",
+        "start_frame": 21631,
+        "saved_frame": 22783,
+        "seed_sha256": "d59225a61994fc495c50b2313150503ebaf7c89956ba0072058573cecd0da6b5",
+        "state_sha256": "363103e6322daf1c0482cb240cd151de6403df2bac0c44dc8c3eb5fdc87fe54a",
+        "stop": [
+          22784,
+          112099999324,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "main_meter": 65,
+        "player_health": 12,
+        "side_meters": [
+          0,
+          0
+        ],
+        "captures": 32,
+        "interpreted_vu1_calls": 115
+      },
+      "equal_fields": {
+        "start_frame": true,
+        "saved_frame": true,
+        "seed_sha256": true,
+        "presses": true,
+        "axes": true,
+        "stop": true,
+        "clock": true,
+        "state_sha256": true,
+        "hud": true,
+        "card_sha256": true
+      },
+      "common_captures": {
+        "matched": [
+          21672,
+          21744,
+          21816,
+          21888,
+          21960,
+          22032,
+          22104,
+          22176,
+          22248,
+          22320,
+          22392,
+          22464,
+          22536,
+          22608,
+          22680,
+          22752
+        ],
+        "different": []
+      },
+      "candidate_remaining_vu_entries": 15,
+      "candidate_distinct_vu_images": 8,
+      "observation": "The main meter stays at 65. The sampled images contain ordinary combat."
+    }
+  },
+  "reproduction": {
+    "setup": "Run replay.py init from its original C408 workspace directory beside the archive. Keep the C407, C406 and C405 work directories as siblings, along with their pinned ancestor inputs and the installed PCSX2. The script checks identities and stages both source states.",
+    "batches": "Run the same replay.py with batch in anchor order and serialize each runtime. Transcribe each survey anchor, start and saved frames, capture stride, presses and axes. Use original=true for stock-mast-cycle and record_vu=true for candidate VU coverage.",
+    "terminal_check": "Every case reaches its frame limit, exits with its process group absent, and uses an isolated copy of the canonical card."
+  },
+  "retained_private_evidence": {
+    "path": ".work/m5-hydra-phase/2026-12-04/C408-hydra-mast/C408-hydra-mast.zip",
+    "bytes": 62756657,
+    "sha256": "bd97cb9aeb5e0948e9a54d7ccf08af5d58be4607995198dce51f5ebefd944495",
+    "resume": {
+      "native": {
+        "run": "native-center-pressure",
+        "frame": 21631,
+        "member": "resume/native/native-center-pressure.state",
+        "sha256": "d59225a61994fc495c50b2313150503ebaf7c89956ba0072058573cecd0da6b5"
+      },
+      "pcsx2": {
+        "run": "ref-mast-single",
+        "frame": 19956,
+        "member": "resume/pcsx2/ref-mast-single.p2s",
+        "sha256": "8136a021bd632f0f747080c82390740dbf7b68ba863b8c9cd85e98cf8259e250"
+      }
+    },
+    "reference_resumed_comparison": {
+      "run": "ref-mast-after-two",
+      "frame": 19956,
+      "member": "comparison/pcsx2/ref-mast-after-two.p2s",
+      "sha256": "45cebc91ae7ded193288d1014cc6dd481a26768b597005de37d79c3de7ca2ac8"
+    },
+    "witnesses": [
+      {
+        "runtime": "native",
+        "run": "first-exchange",
+        "frame": 17460,
+        "member": "witnesses/native/first-exchange/frame_17460.ppm",
+        "sha256": "c8c1025d2129ebdbcc5bd315cdef85dbf61edf5df5d8dc4295bfbec20596e0b8"
+      },
+      {
+        "runtime": "native",
+        "run": "hold-first-gust",
+        "frame": 17460,
+        "member": "witnesses/native/hold-first-gust/frame_17460.ppm",
+        "sha256": "e0b44017915a59d7deb034a126b1058d36488e5775a054fb00f62cb18c802f57"
+      },
+      {
+        "runtime": "native",
+        "run": "hold-first-gust",
+        "frame": 17490,
+        "member": "witnesses/native/hold-first-gust/frame_17490.ppm",
+        "sha256": "ef54d6452c3e2f91960b04bfab8ce3080f08570f8e47fdf4907dbde552f6adbf"
+      },
+      {
+        "runtime": "native",
+        "run": "native-center-pressure",
+        "frame": 21600,
+        "member": "witnesses/native/native-center-pressure/frame_21600.ppm",
+        "sha256": "01bc87ca4bf8e9a59d01817173c3b7cc8becb5edbf14a527ba9a660cc73bb189"
+      },
+      {
+        "runtime": "native",
+        "run": "native-mast-cycle",
+        "frame": 22140,
+        "member": "witnesses/native/native-mast-cycle/frame_22140.ppm",
+        "sha256": "516f4023bc5ed8f4c6f020e15f0093c87b0e2cf460eee86b6c87f5b6cc1348d6"
+      },
+      {
+        "runtime": "native",
+        "run": "native-roll-left",
+        "frame": 22176,
+        "member": "witnesses/native/native-roll-left/frame_22176.ppm",
+        "sha256": "434259dae69f18ceab30dd01ac6a53be75c4dc84abe0f0e19ca2b77e36da14ef"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-first-prompt",
+        "frame": 19356,
+        "member": "witnesses/pcsx2/ref-first-prompt/Screenshot.png",
+        "sha256": "284507be7b09b111b156a9fd5eff29f03fa4f08eefa92c78d9b9efded3813785"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-mast-single",
+        "frame": 19536,
+        "member": "witnesses/pcsx2/ref-mast-single/God of War_frame19536.png",
+        "sha256": "4a0b659c693d5ceb1345802cccf3124957fc148c48f1960573c26f42d19f5e10"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-mast-single",
+        "frame": 19776,
+        "member": "witnesses/pcsx2/ref-mast-single/God of War_frame19776.png",
+        "sha256": "5cdb4aaffd2f3095293f490cdcd9fc158b5ce0946b592bd2e04b88ba9306507a"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-mast-after-two",
+        "frame": 19752,
+        "member": "witnesses/pcsx2/ref-mast-after-two/God of War_frame19752.png",
+        "sha256": "be11dd591cdcd6179497a6ad9f51a9b98c6f5d15773340fe4ab69d52949c9eb2"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-mast-after-two",
+        "frame": 19776,
+        "member": "witnesses/pcsx2/ref-mast-after-two/God of War_frame19776.png",
+        "sha256": "293d9981e235899f071ea345bcd6703099e5bff5400b84cdf0bde8bc1687ae9e"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-prompt-no-circle",
+        "frame": 19776,
+        "member": "witnesses/pcsx2/ref-prompt-no-circle/God of War_frame19776.png",
+        "sha256": "baaca7f2fda3cd0d1e2490b4b2f75f040ad9e7359fa05e3d4b967123d053cf3d"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-mast-three-taps",
+        "frame": 19752,
+        "member": "witnesses/pcsx2/ref-mast-three-taps/God of War_frame19752.png",
+        "sha256": "c09e817d0ec6c38eb7197deda7fbe65eb34db438fa71e012f5c35255fa8af137"
+      }
+    ]
+  },
+  "open_acceptance": [
+    "Reloaded Circle interaction and main Hydra victory on both runtimes.",
+    "Campaign completion, timing equivalence and physical input.",
+    "Window/audio, AV sync, performance and distribution on the final paths."
+  ]
+}

@@ -403,6 +403,13 @@ open while independent work may continue.
   100 to 88 in Reloaded and from 100 to 97 in PCSX2. The rest of the main
   fight and continuous campaign remain open from the separate checkpoints.
   [C407](../evidence/gow1-hydra-main-fight-entry.json).
+  In C408, Circle pulses trigger the first strike against the mast in
+  PCSX2. A neutral replay from the same state lets the prompt expire. The
+  resumed and single-process routes stop at the same cycle, with differences
+  in all five shared captures after the cut and in final EE RAM. In Reloaded,
+  the main meter reaches 65. Two ARM64 runners repeat a 1,152-frame segment
+  with matching snapshots, stop cycles and 16 captures. The first strike
+  in Reloaded and victory remain open. [C408](../evidence/gow1-hydra-mast-circle.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
