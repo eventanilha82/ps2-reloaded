@@ -490,6 +490,18 @@ open while independent work may continue.
   load both saves from the main menu and return to the altar. Source cards
   and read copies remain intact.
   [C417](../evidence/gow1-docks-of-athens-save.json).
+  In C418, both Reloaded and PCSX2 load Docks of Athens from the same card.
+  R2 opens the magic chest below deck and starts the dialogue with Athena
+  on deck. The controls without R2 keep the chest closed and leave the
+  interaction prompt by the statue. Both climb the ladder and cross the
+  gangplank to the first encounter. Health starts at 58 in both. Holding
+  L1 ends at 58 on Reloaded and 46 on PCSX2. With neutral input, it ends at
+  54 and 44. The first group yields different outcomes with the same attacks.
+  One continuous run per runtime from the main menu reaches the dock
+  barrier at the frame-8,256 checkpoint. Reloaded matches the final resumed
+  snapshot, EE RAM and all 30 shared captures. PCSX2 matches its stop cycle,
+  with differences in the snapshot, EE RAM and all 26 shared captures.
+  [C418](../evidence/gow1-gates-of-athens-dock.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

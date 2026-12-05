@@ -61,6 +61,12 @@ At that altar, both save Docks of Athens in the fourth slot of their
 copies. Canceling preserves the card byte for byte. Each runtime loads
 both saves from the main menu and returns to the altar with the card intact.
 [Docks of Athens save](../evidence/gow1-docks-of-athens-save.json).
+In continuous menu replays from the same save, both runtimes refill magic,
+climb to the deck, speak to Athena and cross the gangplank to the dock.
+Blocking helps on both, with different health readings. With the same
+combat inputs, an enemy is still visible on PCSX2 after Kratos reaches
+the barrier.
+[The Gates of Athens](../evidence/gow1-gates-of-athens-dock.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

@@ -62,6 +62,12 @@ Nesse altar, os dois gravam Docks of Athens no quarto espaço de suas
 cópias. Cancelar conserva o cartão byte a byte. Cada runtime carrega as
 duas gravações pelo menu inicial e volta ao altar, com o cartão intacto.
 [Save em Docks of Athens](evidence/gow1-docks-of-athens-save.json).
+Em replays contínuos do menu com a mesma gravação, os dois runtimes
+recarregam magia, sobem ao convés, falam com Atena e atravessam a prancha
+ao cais. A defesa ajuda nos dois, com medidores distintos. A mesma
+sequência de combate deixa um inimigo ainda visível no PCSX2 depois de
+Kratos seguir até a barreira.
+[The Gates of Athens](evidence/gow1-gates-of-athens-dock.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

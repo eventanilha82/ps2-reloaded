@@ -85,6 +85,14 @@ interpretadas chegaram a zero. As quatro execuções completaram os mesmos
 finito, com áudio dummy. FPS de apresentação e áudio real seguem com
 validação própria. [Medições e verificação de equivalência](evidence/gow1-vu-poseidon.json).
 
+Em The Gates of Athens, o candidato AOT da rota pós-Hydra registra 66.218
+chamadas VU1 interpretadas entre o menu e a saída do primeiro combate no
+cais, em Metal 2× sem janela. As 32 chaves VU1 gravadas correspondem a 18
+imagens distintas da micromemória. O gerador emite as 32 chaves e amplia
+a tabela de 522 para 554 entradas, preservando os vínculos anteriores.
+A vinculação e o replay da candidata seguem abertos. A prova registra o
+resumo do PCM com áudio dummy. [C418](evidence/gow1-gates-of-athens-dock.json).
+
 ### VU1 na entrada e no altar de Typhon
 
 O `compile-vu` da CLI empacotada usa 293 gravações do trecho num estado

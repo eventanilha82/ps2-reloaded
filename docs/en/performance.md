@@ -85,6 +85,14 @@ primitives. The measurement covers a finite route with dummy audio.
 Presented FPS and physical audio retain separate acceptance.
 [Measurements and equivalence check](../evidence/gow1-vu-poseidon.json).
 
+In The Gates of Athens, the post-Hydra AOT candidate records 66,218
+interpreted VU1 calls from the menu through the first dock encounter in
+headless Metal 2×. The 32 recorded VU1 dispatch keys correspond to 18
+distinct micro-memory images. The generator emits all 32 keys and extends
+the table from 522 to 554 entries, retaining the previous bindings.
+Linking and replaying the candidate remain open. The test records a
+PCM summary with dummy audio. [C418](../evidence/gow1-gates-of-athens-dock.json).
+
 ### VU1 at Typhon's entrance and altar
 
 The packaged CLI's `compile-vu` uses 293 recordings from the route in

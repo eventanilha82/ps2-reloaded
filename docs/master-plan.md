@@ -495,6 +495,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   os dois runtimes carregam as duas gravações pelo menu e voltam ao altar.
   Os cartões de origem e as cópias usadas para leitura ficam intactos.
   [C417](evidence/gow1-docks-of-athens-save.json).
+  No C418, o mesmo cartão abre Docks of Athens no Reloaded e no PCSX2.
+  R2 abre o baú de magia no porão e, no convés, o diálogo com Atena. Os
+  controles sem R2 preservam o baú fechado e o aviso diante da estátua.
+  Ambos sobem a escada e atravessam a prancha até o primeiro combate.
+  A vida começa em 58 nos dois. Com L1 mantido, termina em 58 no Reloaded
+  e 46 no PCSX2. Sem comandos, termina em 54 e 44. O primeiro grupo deixa
+  resultados distintos com os mesmos ataques. Um replay por runtime, em
+  processo único desde o menu, chega à barreira no cais no quadro 8.256.
+  O Reloaded repete o snapshot, a RAM do EE e as 30 capturas comuns das
+  retomadas. O PCSX2 conserva o ciclo de parada e diverge no snapshot,
+  na RAM do EE e nas 26 capturas comuns.
+  [C418](evidence/gow1-gates-of-athens-dock.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
