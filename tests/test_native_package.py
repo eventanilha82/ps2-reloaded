@@ -292,6 +292,134 @@ archive_sha256 = "{common.digest(sdl)}"
                 self.assertEqual(proof['preserved_cached_and_persistent_files'], 7)
                 self.assertEqual((project / launcher).read_bytes(), owned_launcher.read_bytes())
 
+    def test_upgrade_replaces_only_the_managed_delta_from_a_different_revision(self):
+        targets = ['windows-x86_64'] if os.name == 'nt' else list(package.TARGETS)
+        for target in targets:
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                triple, backend, launcher = package.TARGETS[target]
+                project = root / 'consumer' / ('ps2-reloaded-' + target)
+                member = root / 'producer' / project.name
+                windows = target == 'windows-x86_64'
+                old_revision, next_revision = '1' * 40, '2' * 40
+
+                def make_payload(directory, revision, extra_member):
+                    (directory / 'scripts').mkdir(parents=True)
+                    (directory / 'scripts/package_framework.py').write_text('# Owned fixture\n', encoding='utf-8')
+                    (directory / launcher).parent.mkdir(parents=True)
+                    # A release can change the packaged files without relinking the CLI.
+                    (directory / launcher).write_bytes(own_header(target) + (old_revision if windows else revision).encode())
+                    (directory / extra_member).write_bytes(extra_member.encode())
+                    metadata = {'schema': 2, 'platform': target, 'target': triple, 'native_gs_target': backend,
+                                'launcher': launcher, 'signing': 'unsigned', 'notarized': False,
+                                'source_commit': revision, 'source_worktree_dirty': False,
+                                'files': common.file_inventory(directory, windows=windows)}
+                    (directory / 'package.json').write_text(json.dumps(metadata), encoding='utf-8')
+                    return metadata
+
+                previous = make_payload(project, old_revision, 'retired-managed.txt')
+                replacement = make_payload(member, next_revision, 'new-managed.txt')
+                archive = root / ('update.zip' if windows else 'update.tar.gz')
+                if windows:
+                    with zipfile.ZipFile(archive, 'w') as bundle:
+                        for path in member.rglob('*'):
+                            if path.is_file():
+                                bundle.write(path, path.relative_to(member.parent).as_posix())
+                else:
+                    with tarfile.open(archive, 'w:gz') as bundle:
+                        bundle.add(member, arcname=member.name)
+                self.assertEqual(recovery.read_archive_catalog(archive, project.name, target), replacement)
+                state = project / '.work/native'
+                receipt = state / 'games/owned/build-gs.json'
+                receipt.parent.mkdir(parents=True)
+                card = state / 'saves/owned/elf/card.ps2'
+                card.parent.mkdir(parents=True)
+                card.write_bytes(b'Owned card to preserve')
+                receipt.write_text(json.dumps({'build': {'game_id': 'owned', 'elf_sha256': 'elf',
+                                                         'save_dir': str(card.parent)}}), encoding='utf-8')
+                cache = [receipt, *(state / name for name in ('runner', 'elf', 'origin', 'aot'))]
+                for item in cache[1:]:
+                    item.write_bytes(item.name.encode())
+                marker = project / '.work/marker'
+                marker.write_bytes(b'Owned marker')
+                unknown = project / 'new-managed.txt'
+                unknown.write_bytes(b'Private file at a newly managed name')
+
+                def run(label, command, cwd, expected=0, seconds=60):
+                    if command[0] == 'tar':
+                        subprocess.run(command, cwd=cwd, check=True, timeout=seconds)
+                        return ''
+                    operation, path = command[-2:]
+                    if expected == 1:
+                        with self.assertRaises(ValueError) as failure:
+                            package.verify(Path(path), installed=operation == '--verify-installed')
+                        return str(failure.exception)
+                    package.verify(Path(path), installed=operation == '--verify-installed')
+                    return ''
+
+                def upgrade(profile=(receipt, cache), marker_path=marker):
+                    return recovery.check_upgrade(archive, common.digest(archive), project, previous,
+                                                  next_revision, [profile], marker_path, root, run,
+                                                  owned_root=project.parent)
+
+                boot = {'backend': backend, 'spu2': 'pcsx2', 'cycles': 100, 'log_SHA256': 'owned'}
+                with mock.patch.object(recovery, 'cached_boot', return_value=boot) as boots:
+                    with self.assertRaisesRegex(RuntimeError, 'collide with existing installation content'):
+                        upgrade()
+                    self.assertEqual(package.verify(project, installed=True), previous)
+                    self.assertEqual(unknown.read_bytes(), b'Private file at a newly managed name')
+                    unknown.rename(state / 'collision-preserved')
+                    sibling = project.parent / 'sibling-installation.json'
+                    sibling.write_bytes(receipt.read_bytes())
+                    with self.assertRaises(ValueError):
+                        upgrade(profile=(sibling, cache))
+                    with self.assertRaisesRegex(RuntimeError, 'overlap a protected cache, card or marker'):
+                        upgrade(marker_path=project / 'package.json')
+                    boot_output = state / 'launcher.log'
+                    boot_output.write_bytes(b'Owned boot log')
+                    with self.assertRaisesRegex(RuntimeError, 'marker must be independent'):
+                        upgrade(marker_path=boot_output)
+                    linked_card = state / 'card-alias.ps2'
+                    os.link(card, linked_card)
+                    try:
+                        with self.assertRaisesRegex(RuntimeError, 'memory card must not be hardlinked'):
+                            upgrade()
+                    finally:
+                        linked_card.unlink()
+                    boots.assert_not_called()
+                    self.assertEqual(package.verify(project, installed=True), previous)
+                    result = upgrade()
+                self.assertEqual(boots.call_count, 2)
+                self.assertEqual(result['from_source'], old_revision)
+                self.assertEqual(result['to_source'], next_revision)
+                self.assertTrue(result['mixed_manifest_rejected'])
+                self.assertEqual(result['preserved_cached_and_persistent_files'], 7)
+                self.assertEqual([result[key] for key in ('changed_managed_files', 'added_managed_files',
+                                                          'retired_managed_files')], [0 if windows else 1, 1, 1])
+                self.assertEqual(package.verify(project, installed=True), replacement)
+                self.assertEqual((project / 'new-managed.txt').read_bytes(), b'new-managed.txt')
+                self.assertFalse((project / 'retired-managed.txt').exists())
+                self.assertEqual(card.read_bytes(), b'Owned card to preserve')
+
+    def test_upgrade_logs_cannot_mutate_either_candidate_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            previous, candidate = root / 'previous', root / 'candidate'
+            previous.mkdir()
+            candidate.mkdir()
+            args = [sys.executable, '-B', str(ROOT / 'scripts/package_recovery_smoke.py'),
+                    '--previous', str(previous), '--candidate', str(candidate), '--project', str(root / 'test-install'),
+                    '--receipt', str(root / 'build-gs.json'), '--marker', str(root / 'marker')]
+            rejected = [previous / 'logs', candidate / 'logs']
+            case_alias = root / 'PREVIOUS'
+            if case_alias.is_dir() and case_alias.samefile(previous):
+                rejected.append(case_alias / 'logs')
+            for work in rejected:
+                checked = subprocess.run([*args, '--work', str(work)], capture_output=True, text=True, timeout=20)
+                self.assertEqual(checked.returncode, 2)
+                self.assertIn('--work must be outside both candidate directories', checked.stderr)
+                self.assertFalse(work.exists())
+
     def test_cached_recovery_requires_the_card_that_was_frozen(self):
         with tempfile.TemporaryDirectory() as temporary:
             state = Path(temporary).resolve()
@@ -322,6 +450,28 @@ archive_sha256 = "{common.digest(sdl)}"
                     recovery.cached_boot(state, state / 'launcher', context, state, run, label)
             result = recovery.cached_boot(state, state / 'launcher', context, state, run, 'expected')
             self.assertEqual(result['cycles'], 100)
+
+            if os.name != 'nt':
+                destination = state / 'other-logs'
+                logs.rename(destination)
+                logs.symlink_to(destination, target_is_directory=True)
+                run_with_link = mock.Mock(side_effect=run)
+                with self.assertRaisesRegex(ValueError, 'Unsafe package member'):
+                    recovery.cached_boot(state, state / 'launcher', context, state, run_with_link, 'linked')
+                run_with_link.assert_not_called()
+                self.assertFalse((destination / 'linked.log').exists())
+                logs.unlink()
+                destination.rename(logs)
+                locks = state / 'locks'
+                locks.mkdir()
+                (locks / 'owned.lock').symlink_to(other)
+                with self.assertRaisesRegex(ValueError, 'Unsafe package member'):
+                    recovery.cached_boot(state, state / 'launcher', context, state, run_with_link, 'linked-lock')
+                (locks / 'owned.lock').unlink()
+                os.link(other, state / 'launcher.log')
+                with self.assertRaisesRegex(RuntimeError, 'Cached boot output must not be hardlinked'):
+                    recovery.cached_boot(state, state / 'launcher', context, state, run_with_link, 'linked-SDK-log')
+                run_with_link.assert_not_called()
 
     def test_native_job_keeps_cancellation_distinct_from_a_cli_exit(self):
         with tempfile.TemporaryDirectory() as temporary:

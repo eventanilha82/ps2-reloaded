@@ -1448,9 +1448,12 @@ stretched output does not satisfy the requirement.
   an automatic updater.
   C422 adds short-copy refusal, reapplication of the same archive and a
   cached restart to the consumer tests. The prepared Mac retains the card
-  and cache. Linux TAR.GZ and Windows ZIP have portable controls. Native
-  runs and cross-revision migration on those targets await validation.
-  [C422](../evidence/native-installation-recovery.json).
+  and cache. Linux TAR.GZ and Windows ZIP have portable controls. C424
+  verifies two real archives from different revisions on the prepared Mac
+  and exercises file collision and retirement in both portable formats.
+  Native execution and migration on those targets await candidate pairs.
+  [C422](../evidence/native-installation-recovery.json) ·
+  [C424](../evidence/native-package-upgrade.json).
 - [ ] Extend CI to native builds and packages, retaining verifiable tests
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
   The macOS ARM64 configuration runs on `main` or via manual dispatch.

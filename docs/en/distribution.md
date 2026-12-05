@@ -157,6 +157,32 @@ TAR.GZ and Windows ZIP controls use fixture payloads. The updated native
 matrix and cross-revision migration are pending.
 [C422 recovery](../evidence/native-installation-recovery.json).
 
+To qualify a cross-revision migration, prepare a disposable installation
+of the old revision with an owned ISO, an existing memory card and a
+registered native profile. Use both delivery pairs, archive and receipt,
+on the same platform:
+
+```sh
+python3 scripts/package_recovery_smoke.py --previous OLD_PAIR --candidate NEW_PAIR \
+  --project TEST_INSTALLATION --receipt BUILD_GS_JSON --marker MARKER \
+  --work NEW_DIRECTORY
+```
+
+On Windows, also pass `--supervisor` with the x86_64 build of the
+`supervised_command.exe` example. The test confirms the revisions of both
+pairs, refuses a new managed file that collides with existing content and
+checks refusal of a mixed manifest. It applies the inventory changes,
+reopens the previous runner and compares cycles, card, marker and AOT cache.
+Keep the profile and marker inside the disposable installation. Place the
+marker outside the game's state directory and the logs outside both
+delivery pairs.
+On ARM64, `a39a28c` → `7746dc8` added 13 managed files and replaced 16.
+The same Metal runner stopped at eight frames with identical cycles
+before and after. Portable controls exercise file collisions and retirement
+with Linux TAR.GZ and Windows ZIP. Migrations using the Linux and Windows
+native executables await their candidate pairs.
+[C424 migration](../evidence/native-package-upgrade.json).
+
 ## Local macOS candidate
 
 In a development checkout, `python3 scripts/package_macos.py` builds the CLI,

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "C424-M7",
+  "date": "2026-12-05",
+  "base_commit": "76d1809fa7e787b480faae9672aa12721efb4ee1",
+  "scope": "Upgrade a disposable, prepared installation between two native package revisions and reopen an owned ISO's registered runner.",
+  "native_mac": {
+    "host": "Prepared Apple M4 macOS ARM64. Headless GS/Metal, PCSX2 mixer, SDL dummy audio and offline source preparation.",
+    "previous": {
+      "evidence": "macos-a39a28c-candidate.json",
+      "source_commit": "a39a28ca55d3d97bc84d66451f769503aabce80c",
+      "archive_sha256": "29592fc7578bff5202bdfe93e9f34fad980cc0669b2ffe8428a82881bb2951f6",
+      "launcher_sha256": "d6aa7e5158627b666ce6e423837a799078503744450c517a543a34dbdf2175dd"
+    },
+    "replacement": {
+      "evidence": "macos-7746dc8-candidate.json",
+      "source_commit": "7746dc8eff55d4aecd75d1cfd46805d4d112c1a6",
+      "archive_sha256": "8b5fe43f4a38f1ea5ed32da8b11a0a519bc1665c7f1a08aefb87cde2c6da86d1",
+      "launcher_sha256": "d5cd5d36df5359deca7b7a1dc20adfb01d908fa7efa5259ca914e607d2635324"
+    },
+    "owned_iso_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "cached_runner_sha256": "8c2ca63fe8e4578af89504a7b542264f14e1b5825c3198080a53a1b0fb90eea3",
+    "mounted_card_sha256": "47ebe237a3987f843fc19b0f801ce1edc1690768ef6b18e4b03a12ca6b298358",
+    "mixed_manifest_refusal": "Package integrity differs: bin/ps2-reloaded",
+    "inventory_delta": {
+      "replaced": 16,
+      "added": 13,
+      "retired": 0
+    },
+    "stop_before_and_after": [
+      8,
+      40402403,
+      "frame limit reached"
+    ],
+    "interpreted_vu1_calls_before_and_after": 0,
+    "preserved_SHA256_and_mtime": [
+      "runner",
+      "ELF",
+      "origin",
+      "build receipt",
+      "AOT archive",
+      "mounted card",
+      "persistent marker"
+    ],
+    "strict_ad_hoc_signature_after": true,
+    "migration_process_groups_closed": 9,
+    "migration_harness_sha256": "66a92b2363c9f350c85fb250a8375aec9b94caa4e91fa36483bb727b0dfa8884",
+    "result_sha256": "f3844d676871a81bc98bf5a54f92d201ac795cc2c8c8f306adec480abb9d39d5",
+    "rerun_using_tmp_alias_without_recompilation": true
+  },
+  "portable_controls": {
+    "command": "python3 -B -m unittest discover -s tests -p test_native_package.py -v",
+    "formats_exercised": [
+      "Linux TAR.GZ",
+      "Windows ZIP"
+    ],
+    "checks": "Refuses collisions with private files, sibling installations and markers reused from the package or runtime state. It refuses linked boot outputs, hardlinked cards, and work directories inside either delivery pair, including filesystem aliases. Checks mixed-inventory refusal, replacement, retirement and card/cache preservation with an injected boot result. The ZIP test uses the same launcher bytes in both revisions."
+  },
+  "private_evidence": {
+    "file": ".work/m7-closeout/2026-12-05/C424-cross-revision-upgrade/C424-local-upgrade.zip",
+    "sha256": "467f8d74376bd6ad87c1995e0e20fa467ce1455f6d9346bde3aca0b3dc550936",
+    "bytes": 27672,
+    "members": 44,
+    "reproduction": "In a fresh /private/tmp directory with an empty tmp subdirectory, extract prepare.py and migrate.py. From the project root invoke python3 -B WORK/prepare.py --wgpu-cache PINNED_INSTALLER, then python3 -B WORK/migrate.py. Use the two archived ARM64 delivery pairs, C383's offline preparation helper and the exact installer from the pin. The archive retains the original preparation command driver and the reset driver used to reuse its cache in the final run.",
+    "offline_installer_pin": {
+      "id": "wgpu-native-macos-aarch64",
+      "version": "v29.0.1.1",
+      "sha256": "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e",
+      "pin_file": "third_party/pins.toml"
+    }
+  },
+  "remaining_acceptance": [
+    "Run the migration on Linux x86_64 and Windows x86_64 using two real native delivery candidates for each platform.",
+    "Qualification of a clean host, interruption during arbitrary writes, automatic recovery and physical audio or gameplay retain their own criteria."
+  ]
+}

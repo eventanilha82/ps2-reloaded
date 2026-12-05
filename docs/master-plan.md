@@ -1465,8 +1465,12 @@ esticar a saída não atende ao critério.
   O C422 acrescenta aos testes de consumo a recusa de uma cópia curta, a
   reaplicação do mesmo archive e a reabertura do runner registrado. O Mac
   preparado conserva o cartão e o cache. Linux TAR.GZ e Windows ZIP têm
-  controles portáveis. A execução nativa e a migração entre revisões nesses
-  alvos aguardam validação. [C422](evidence/native-installation-recovery.json).
+  controles portáveis. O C424 verifica dois archives reais de revisões
+  distintas no Mac preparado e exercita colisão e retirada de arquivos nos
+  dois formatos portáveis. A execução e a migração nativas nesses alvos
+  aguardam os pares de candidatos.
+  [C422](evidence/native-installation-recovery.json) ·
+  [C424](evidence/native-package-upgrade.json).
 - [ ] Ampliar a CI para builds e pacotes nativos, mantendo testes e pins
   verificáveis. O template Win32/GUI do SDK não é critério deste framework.
   A configuração macOS ARM64 roda em `main` ou por disparo manual. Ela

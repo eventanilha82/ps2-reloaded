@@ -157,6 +157,32 @@ preparado. Os controles Linux TAR.GZ e Windows ZIP usam payloads de teste;
 a matriz nativa atualizada e a migração entre revisões seguem pendentes.
 [Recuperação no C422](evidence/native-installation-recovery.json).
 
+Para qualificar a migração entre revisões, prepare uma instalação
+descartável da revisão antiga com uma ISO própria, um cartão existente e
+um perfil nativo já registrado. Use os dois pares de entrega, com archive
+e recibo, na mesma plataforma:
+
+```sh
+python3 scripts/package_recovery_smoke.py --previous PAR_ANTIGO --candidate PAR_NOVO \
+  --project INSTALACAO_DE_TESTE --receipt BUILD_GS_JSON --marker MARCADOR \
+  --work DIRETORIO_NOVO
+```
+
+No Windows, forneça também `--supervisor` com o exemplo
+`supervised_command.exe` construído para x86_64. O teste confirma as
+revisões dos pares, recusa colisão de um novo arquivo gerenciado com
+conteúdo existente e verifica que um manifesto misto é recusado.
+Ele aplica as mudanças de inventário, reabre o runner anterior e compara
+ciclos, cartão, marcador e cache AOT. Mantenha o perfil e o marcador dentro
+da instalação descartável, o marcador fora do diretório de estado do jogo
+e os logs fora dos pares de entrega.
+Em ARM64, `a39a28c` → `7746dc8` acrescentou 13 arquivos gerenciados e
+trocou 16. Antes e depois, o mesmo runner Metal parou em oito quadros com
+os mesmos ciclos. Os controles portáveis exercitam colisão e retirada de
+arquivos em Linux TAR.GZ e Windows ZIP. As migrações com os executáveis
+nativos Linux e Windows aguardam seus pares de candidatos.
+[Migração C424](evidence/native-package-upgrade.json).
+
 ## Candidato local macOS
 
 No checkout de desenvolvimento, `python3 scripts/package_macos.py` compila a
