@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "id": "C406-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99, The Hydra Attacks. Resumed headless runs with the current ARM64 original, the isolated C405 GS/Metal 2\u00d7 candidate and installed PCSX2 2.8.2 software rendering.",
+  "result": "Both ARM64 runners pin the left head from the same top-crate checkpoint. Over the 270-frame neutral tail, the left meter falls from 52 to zero and player health rises from 98 to 100. The right meter is 100 at the end. On PCSX2 the left head stays pinned while the right falls, and Kratos reaches the first red crate.",
+  "inputs": {
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "canonical_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "original_arm64_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+    "candidate_arm64_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "starter_archive_c404_sha256": "584a06633740333389e0866a36098f83a74681066ba0ada210087133dccadc03",
+    "candidate_archive_c405_sha256": "87b40dbc3faa69c3644cf969899169f5581dd371e629e0762029d9cd9087b8d1",
+    "completed_isolated_replays": {
+      "native": 36,
+      "pcsx2": 12
+    },
+    "source_disc_and_card_unchanged": true
+  },
+  "native": {
+    "later_placement": {
+      "drop": {
+        "run": "native-pin",
+        "start_frame": 11270,
+        "saved_frame": 11381,
+        "seed_sha256": "8e6759f42e8f6d70eb52078b2d74e31fd29ff3b84e18506e779d12cb077df956",
+        "state_sha256": "4a5874e055c4f12c380b0d64b196d940cdbb28eda4794598c69dc44c5e7a1685",
+        "stop": [
+          11382,
+          56000791084,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 18,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 76,
+            "EnemyMeter_Value3": 100,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            76,
+            100,
+            18
+          ]
+        },
+        "samples": 5,
+        "vu1_interpreted_calls": 0
+      },
+      "neutral_tail": {
+        "run": "native-tail",
+        "start_frame": 11381,
+        "saved_frame": 11651,
+        "seed_sha256": "4a5874e055c4f12c380b0d64b196d940cdbb28eda4794598c69dc44c5e7a1685",
+        "state_sha256": "90b1740f762735481366380543fac1efa78e5bd982abbf23039d9b48356f89a8",
+        "stop": [
+          11652,
+          57329223483,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 16,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 76,
+            "EnemyMeter_Value3": 100,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            76,
+            100,
+            16
+          ]
+        },
+        "samples": 5,
+        "vu1_interpreted_calls": 0
+      },
+      "stock_candidate_drop_equal": {
+        "start_frame": true,
+        "seed_sha256": true,
+        "state_sha256": true,
+        "stop": true,
+        "hud": true,
+        "captures": true,
+        "card_sha256": true,
+        "presses": true,
+        "axes": true,
+        "vu_fallbacks": true
+      },
+      "result": "The platform descends and the head remains active. The left meter stays at 76."
+    },
+    "earlier_top_crate": {
+      "frame": 11140,
+      "previous_frame": 11270,
+      "frames_earlier": 130,
+      "confirming_capture_frame": 11129
+    },
+    "aligned_platform": {
+      "original_drop": {
+        "run": "stock-center-a",
+        "start_frame": 11140,
+        "saved_frame": 11272,
+        "seed_sha256": "f1a51307eaa6dd9dadc4d4f3ee455f3f7371dd6542fa69bcab1de08425246036",
+        "state_sha256": "8ff2935250de5636aa0795e1217bb198a4999f51e23f0d46e285f56ddc64ec2b",
+        "stop": [
+          11273,
+          55464498006,
+          "frame limit reached"
+        ],
+        "runner_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 98,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 52,
+            "EnemyMeter_Value3": 100,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            52,
+            100,
+            98
+          ]
+        },
+        "samples": 5,
+        "vu1_interpreted_calls": 392
+      },
+      "candidate_drop": {
+        "run": "quick-center-a",
+        "start_frame": 11140,
+        "saved_frame": 11272,
+        "seed_sha256": "f1a51307eaa6dd9dadc4d4f3ee455f3f7371dd6542fa69bcab1de08425246036",
+        "state_sha256": "8ff2935250de5636aa0795e1217bb198a4999f51e23f0d46e285f56ddc64ec2b",
+        "stop": [
+          11273,
+          55464498006,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 98,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 52,
+            "EnemyMeter_Value3": 100,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            52,
+            100,
+            98
+          ]
+        },
+        "samples": 5,
+        "vu1_interpreted_calls": 0
+      },
+      "original_neutral_tail": {
+        "run": "stock-pinned",
+        "start_frame": 11272,
+        "saved_frame": 11542,
+        "seed_sha256": "8ff2935250de5636aa0795e1217bb198a4999f51e23f0d46e285f56ddc64ec2b",
+        "state_sha256": "84b40b70e538a88ed02cf8ad54a18c89137cebc0864f97b4ae68c067d09da598",
+        "stop": [
+          11543,
+          56792930405,
+          "frame limit reached"
+        ],
+        "runner_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 100,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 100,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            100,
+            100
+          ]
+        },
+        "samples": 5,
+        "vu1_interpreted_calls": 1172
+      },
+      "candidate_neutral_tail": {
+        "run": "quick-pinned",
+        "start_frame": 11272,
+        "saved_frame": 11542,
+        "seed_sha256": "8ff2935250de5636aa0795e1217bb198a4999f51e23f0d46e285f56ddc64ec2b",
+        "state_sha256": "84b40b70e538a88ed02cf8ad54a18c89137cebc0864f97b4ae68c067d09da598",
+        "stop": [
+          11543,
+          56792930405,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 100,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 100,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            100,
+            100
+          ]
+        },
+        "samples": 5,
+        "vu1_interpreted_calls": 0
+      },
+      "pair_results": {
+        "drop": {
+          "equal": {
+            "start_frame": true,
+            "seed_sha256": true,
+            "state_sha256": true,
+            "stop": true,
+            "hud": true,
+            "captures": true,
+            "card_sha256": true,
+            "presses": true,
+            "axes": true
+          },
+          "stock_interpreted_vu1": 392,
+          "candidate_interpreted_vu1": 0
+        },
+        "neutral_tail": {
+          "equal": {
+            "start_frame": true,
+            "seed_sha256": true,
+            "state_sha256": true,
+            "stop": true,
+            "hud": true,
+            "captures": true,
+            "card_sha256": true,
+            "presses": true,
+            "axes": true
+          },
+          "stock_interpreted_vu1": 1172,
+          "candidate_interpreted_vu1": 0
+        }
+      },
+      "combined_interpreted_vu1_calls": {
+        "original": 1564,
+        "candidate": 0
+      }
+    }
+  },
+  "reference": {
+    "right_head_knockdown": {
+      "run": "right-down",
+      "start_frame": 13812,
+      "saved_frame": 14622,
+      "seed_sha256": "65c8eb92249773bea707f56516f82ce44382d1b6d612522984c4e9e2cd4d3087",
+      "state_sha256": "83ce1a4bd7ef13eda4f8ea852b359a5584b59caf0589f76553018bdac80dd06a",
+      "stop": [
+        14622,
+        71941670685,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "hud": {
+        "values": {
+          "HealthMeter_Value": 65,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 33,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 2,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "ordered": [
+          0,
+          0,
+          33,
+          65
+        ]
+      },
+      "samples": 9
+    },
+    "right_first_red_crate": {
+      "run": "right-red2",
+      "start_frame": 15108,
+      "saved_frame": 15175,
+      "seed_sha256": "65d5634d3d4709839c101ee737d7f5b5dad0e288ce6a143e75bbd0d8f0d2c118",
+      "state_sha256": "beb7ee4393415a71d0b0b87d01770530f2663939d5616c4dd4caec829b06ac0b",
+      "stop": [
+        15175,
+        74662497045,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "hud": {
+        "values": {
+          "HealthMeter_Value": 65,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 33,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 2,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "ordered": [
+          0,
+          0,
+          33,
+          65
+        ]
+      },
+      "samples": 3
+    }
+  },
+  "retained_private_evidence": {
+    "path": ".work/m5-hydra-phase/2026-12-04/C406-hydra-platform/C406-hydra-platform.zip",
+    "sha256": "28a7a04e2c2bbe41095f5f6576a73129160364cee9eef14e855c6e69740bbc80",
+    "bytes": 45606643,
+    "resume": {
+      "native": {
+        "run": "quick-pinned",
+        "frame": 11542,
+        "member": "resume/native/quick-pinned.state",
+        "sha256": "84b40b70e538a88ed02cf8ad54a18c89137cebc0864f97b4ae68c067d09da598"
+      },
+      "pcsx2": {
+        "run": "right-red2",
+        "frame": 15175,
+        "member": "resume/pcsx2/right-red2.p2s",
+        "sha256": "beb7ee4393415a71d0b0b87d01770530f2663939d5616c4dd4caec829b06ac0b"
+      }
+    },
+    "witnesses": [
+      {
+        "runtime": "native",
+        "run": "native-pin",
+        "frame": 11376,
+        "member": "witnesses/native/native-pin/frame_11376.ppm",
+        "sha256": "02c70170bd1ea43ca3153511325ac735da9ee64d2bc9bb54ea00a06959225726"
+      },
+      {
+        "runtime": "native",
+        "run": "native-tail",
+        "frame": 11640,
+        "member": "witnesses/native/native-tail/frame_11640.ppm",
+        "sha256": "ccb736d2f2d9d5f17731ac35be60394d77720462c472c0b8467f10169281a58a"
+      },
+      {
+        "runtime": "native",
+        "run": "quick-top",
+        "frame": 11129,
+        "member": "witnesses/native/quick-top/frame_11129.ppm",
+        "sha256": "cede6399515e179fc275476400470545cb23a7c8794bd98c62aa09df225ee60a"
+      },
+      {
+        "runtime": "native",
+        "run": "quick-center-a",
+        "frame": 11232,
+        "member": "witnesses/native/quick-center-a/frame_11232.ppm",
+        "sha256": "f31cd8ef9718021940a3d16c1d5e37638540158305351cf190132acfd1c62864"
+      },
+      {
+        "runtime": "native",
+        "run": "quick-center-a",
+        "frame": 11256,
+        "member": "witnesses/native/quick-center-a/frame_11256.ppm",
+        "sha256": "db53dd584ada9c7abe1fcdc87eedf8bcc0c767f1552b9e6197694a8b810a9e05"
+      },
+      {
+        "runtime": "native",
+        "run": "quick-pinned",
+        "frame": 11520,
+        "member": "witnesses/native/quick-pinned/frame_11520.ppm",
+        "sha256": "17c1bb57cafe70a21279153dc95a2baf9c1bc637121e38f1d4f43038d52c6794"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "right-fall",
+        "frame": 14520,
+        "member": "witnesses/pcsx2/right-fall/God of War_frame14520.png",
+        "sha256": "647ca3eca27a9636e8fd6dc123adefc2a9a4ffc9fc362f77a10ec2565e4cf988"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "right-down",
+        "frame": 14622,
+        "member": "witnesses/pcsx2/right-down/Screenshot.png",
+        "sha256": "1fe088aa66bfe2a174be0886e6a5f82f1671740be25afc6ee46ec926241ad506"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "right-red2",
+        "frame": 15175,
+        "member": "witnesses/pcsx2/right-red2/Screenshot.png",
+        "sha256": "006291cb34728476d15990d2fdbff351dcf53c17c03bf4fd1aceb2c671810071"
+      }
+    ]
+  },
+  "reproduction": {
+    "setup": "Extract route.py into an empty sibling directory beside C406 with the C404 and C405 paths retained. Run route.py init, stage-reference WORKBENCH and stage-cut WORKBENCH C405_SNAPSHOT for the exact C405 frame-10305 state. The C405 qualification recipe regenerates that state.",
+    "playback": "Run route.py batch WORKBENCH TRIAL_JSON. Per-run survey.json stores each label, parent, input offsets, sampling interval and stop. Use mode=pcsx2 for reference replays and original=true for the stock ARM64 comparison. Sizes and file digests are recorded in the ZIP.",
+    "native_chain": [
+      "c405-cut",
+      "timing-10440",
+      "early-detour",
+      "rapid-floor",
+      "quick-step2",
+      "quick-grip",
+      "quick-red",
+      "quick-top",
+      "quick-center-a",
+      "quick-pinned"
+    ],
+    "pcsx2_chain": [
+      "pinned",
+      "right-cross",
+      "right-combat",
+      "right-down",
+      "right-base",
+      "right-climb",
+      "right-hop",
+      "right-red2"
+    ]
+  },
+  "limits": [
+    "C406 validates resumed scene landmarks with separately timed inputs. Campaign and cross-runtime state or timing equivalence remain open.",
+    "The pinned ARM64 comparison uses the same candidate-created checkpoint for the stock arm. C405 remains an isolated candidate.",
+    "The reference checkpoint preserves the right head down near its crate. Remaining combat and the right platform stay open.",
+    "Physical controller, displayed FPS, audio playback and window transitions retain their own acceptance runs."
+  ]
+}

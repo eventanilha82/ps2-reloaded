@@ -388,6 +388,14 @@ open while independent work may continue.
   1,021 interpreted calls to zero. Final state, PCM, five captures, stop
   cycle and card match. The candidate remains isolated for validation.
   [C405](../evidence/gow1-hydra-vu-incremental.json).
+  In C406, the shorter route saves the top-crate checkpoint 130 frames earlier.
+  With the aligned jump, both ARM64 runners pin the left head and its meter
+  falls from 52 to zero during 270 frames without input. Snapshots, ten captures,
+  stop cycles and card match. The C405 candidate reduces 1,564 interpreted
+  VU1 calls to zero across those two segments. In PCSX2, the right head falls
+  with the left still pinned, and Kratos reaches the first red crate. The
+  right head and main fight in Reloaded and continuous campaign remain open.
+  [C406](../evidence/gow1-hydra-platform-progression.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -391,6 +391,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   chamadas interpretadas a zero. Estado final, PCM, cinco capturas, ciclo
   de parada e cartão coincidem. O candidato está isolado para validação.
   [C405](evidence/gow1-hydra-vu-incremental.json).
+  No C406, a rota mais curta salva o ponto na caixa alta 130 quadros antes.
+  Com o salto alinhado, os dois runners ARM64 prendem a cabeça esquerda e
+  a barra cai de 52 a zero durante 270 quadros sem comandos. Os snapshots,
+  dez capturas, ciclos de parada e cartão coincidem. O candidato C405
+  reduz 1.564 chamadas VU1 interpretadas a zero nos dois trechos. No PCSX2,
+  a cabeça direita cai com a esquerda ainda presa, e Kratos alcança a
+  primeira caixa vermelha. Permanecem abertas a cabeça direita e a batalha
+  principal no Reloaded, além da campanha contínua.
+  [C406](evidence/gow1-hydra-platform-progression.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
