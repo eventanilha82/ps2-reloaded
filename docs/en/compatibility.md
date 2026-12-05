@@ -38,8 +38,14 @@ mast and exposes the spike in both runtimes. In Reloaded, 30 captures, the
 snapshot and the stop match between single-process and resumed runs.
 Reloaded defeats the Hydra by answering both Circle prompts in the
 finisher and accepts new input after the scene. Kratos enters the Hydra's
-mouth in the movement replay. Victory in PCSX2 remains open.
+mouth in the movement replay.
 [Platforms](../evidence/gow1-hydra-platform-progression.json) · [Mast entry](../evidence/gow1-hydra-main-fight-entry.json) · [First impact on PCSX2](../evidence/gow1-hydra-mast-circle.json) · [First impact on Reloaded](../evidence/gow1-hydra-mast-recovery.json) · [Second impact](../evidence/gow1-hydra-second-strike.json) · [Mast break](../evidence/gow1-hydra-mast-break.json).
+
+In Reloaded, R2 starts the captain scene. The game confirms the key on
+screen, and Cross and the following jumps return Kratos to the deck.
+Neutral input leaves the R2 prompt active. In PCSX2, the counterattack
+lowers the Hydra's meter from 41 to 37. Victory in the reference and the
+next Reloaded save remain open. [Captain's key](../evidence/gow1-hydra-captain-key.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

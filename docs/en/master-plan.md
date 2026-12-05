@@ -438,6 +438,16 @@ open while independent work may continue.
   leaves him on the deck. The PCSX2 descent and return preserve the final
   phase meters. Victory there remains open.
   [C411](../evidence/gow1-hydra-mast-break.json).
+  In C412, single-process continuations from victory into the mouth and
+  from the mouth to the key reveal reproduce their resumed
+  counterparts. Each pair matches final state, stop cycle and 20 and 22
+  shared captures, respectively. From the same R2-prompt checkpoint, one
+  press triggers the scene and neutral input keeps the prompt active. The
+  game confirms the key and Kratos returns to the deck. In PCSX2, the
+  counterattack lowers the Hydra's meter from 41 to 37 and the player's
+  health rises from 40 to 55 in that segment. Reference victory and the
+  next Reloaded save remain open.
+  [C412](../evidence/gow1-hydra-captain-key.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

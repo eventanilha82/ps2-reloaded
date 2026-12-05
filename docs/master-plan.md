@@ -443,6 +443,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No controle neutro ele permanece no convés. No PCSX2, a descida e a
   subida mantêm os medidores da fase final. A vitória segue aberta.
   [C411](evidence/gow1-hydra-mast-break.json).
+  No C412, a continuação em processo único desde a vitória até a boca e a
+  aproximação até a revelação da chave repetem os respectivos replays
+  retomados. Os pares igualam o estado final, o ciclo de parada e 20 e 22
+  capturas comuns. No mesmo checkpoint do aviso R2, um toque aciona a cena
+  e a entrada neutra mantém o aviso. O jogo confirma a chave, e Kratos
+  volta ao convés. No PCSX2, o contra-ataque baixa a barra da Hydra de 41
+  para 37 e a vida do jogador sobe de 40 a 55 nesse trecho. A vitória de
+  referência e o próximo save no Reloaded seguem abertos.
+  [C412](evidence/gow1-hydra-captain-key.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

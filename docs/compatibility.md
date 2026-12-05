@@ -39,9 +39,14 @@ O terceiro impacto quebra o mastro e expõe a ponta nos dois runtimes.
 No Reloaded, 30 capturas, snapshot e parada coincidem entre processo único
 e retomada nessa interação. O Reloaded derrota a Hydra ao responder aos
 dois avisos de Círculo da finalização e aceita novos comandos após a cena.
-Kratos entra na boca da Hydra no replay com movimento. A vitória no PCSX2
-segue aberta.
+Kratos entra na boca da Hydra no replay com movimento.
 [Plataformas](evidence/gow1-hydra-platform-progression.json) · [Entrada no mastro](evidence/gow1-hydra-main-fight-entry.json) · [Primeiro impacto no PCSX2](evidence/gow1-hydra-mast-circle.json) · [Primeiro impacto no Reloaded](evidence/gow1-hydra-mast-recovery.json) · [Segundo impacto](evidence/gow1-hydra-second-strike.json) · [Quebra do mastro](evidence/gow1-hydra-mast-break.json).
+
+No Reloaded, R2 aciona a cena do capitão. A confirmação da chave aparece
+na tela, e X e os saltos seguintes levam Kratos de volta ao convés. A
+entrada neutra deixa o aviso R2 ativo. No PCSX2, o contra-ataque reduz a
+barra da Hydra de 41 a 37. A vitória na referência e o próximo save no
+Reloaded seguem abertos. [Chave do capitão](evidence/gow1-hydra-captain-key.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
