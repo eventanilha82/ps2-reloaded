@@ -1,0 +1,1001 @@
+{
+  "schema": 1,
+  "id": "C392-C396-C398-M5",
+  "date": "2026-12-04",
+  "tested_main_commit": "7746dc8eff55d4aecd75d1cfd46805d4d112c1a6",
+  "integrated_runtime_commit": "7aae638685902d061252dd855ab28ef404558fb2",
+  "decision": "Hold the C391 runtime candidate. The media divergence remains in the cold Hydra replay and the local event prototype has no snapshot contract.",
+  "proofs": {
+    "C392": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C392-hydra-ipu-split/qualification.zip",
+      "bytes": 124868,
+      "sha256": "df19dc7b84ff087d16debcae109aea5ae1779b5c649e707ce2ecdaa078eaf5f5",
+      "result_sha256": "bad6bdb917fcedae0549c0944592c27de3145f23378739c52297fa966a6e10a9",
+      "driver": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C392-hydra-ipu-split/measure.py",
+        "bytes": 11739,
+        "sha256": "603427ffadf91bc96842a9bad2d047af05b332f37f11986abadfaef52a90c6ba"
+      },
+      "closed_process_groups": 44
+    },
+    "C393": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C393-bdec-visibility/qualification.zip",
+      "bytes": 44465,
+      "sha256": "dd0d82db65f6e0bae69066ab9a6a9f2e28375dbe204fdf1d015fe28b34fd899e",
+      "result_sha256": "ecbf54726c4093be724207b795e90fee70c066727ca29f3f78df5b0621075fac",
+      "driver": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C393-bdec-visibility/measure.py",
+        "bytes": 10321,
+        "sha256": "faa455c07bcf57de0258bee8eb1543e199b849716f2f04421283baa5bce90ccf"
+      },
+      "closed_process_groups": 29
+    },
+    "C394_reference": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C394-reference-bdec-delay/oracle.zip",
+      "bytes": 9311,
+      "sha256": "2e5fe347fc84e06cac163ab566fea169ab87e04635128703cb193a11e8f331b5",
+      "result_sha256": "ff6c60c17f979e4ec8ea3a53e8696fe9cbce27a5b224c1bbb918fae733636268",
+      "driver": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C394-reference-bdec-delay/record.py",
+        "bytes": 5605,
+        "sha256": "ce12fc2ba217df573f2a771fcf2a6a65d415db866d5402856da87aa857082ad8"
+      },
+      "closed_process_groups": 2
+    },
+    "C394_native": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C394-reference-bdec-delay/native.zip",
+      "bytes": 75719,
+      "sha256": "df31fd974bd24bcd62266ba5940fb2caa133345ece656651019702361ea4e837",
+      "result_sha256": "56b5716742a35128c8d8b151396927b35ed986d52b9a9b87a12bc85d42ef17ee",
+      "driver": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C394-reference-bdec-delay/native.py",
+        "bytes": 6541,
+        "sha256": "1d0c379bea06bba0ec19aa06340b26892d45500fb58d3c71528f9b2c01cbf62d"
+      },
+      "closed_process_groups": 36
+    },
+    "C395": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C395-hydra-bdec-flow/qualification.zip",
+      "bytes": 55933,
+      "sha256": "475782554d86d1a7b71a25e8c3095ca1e5d82408bd26fdc7cb4fd233ad2878da",
+      "result_sha256": "5d4e89a234da408572885324344fbfd4235d614082b07e80c5a191f8249dab5b",
+      "driver": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C395-hydra-bdec-flow/measure.py",
+        "bytes": 8072,
+        "sha256": "fddc1348f8dfc953d661b0a4402f026d6aca4459eeac653b994c27da83a405ef"
+      },
+      "closed_process_groups": 36,
+      "additional_staged_header": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C395-hydra-bdec-flow/system.hpp",
+        "bytes": 4537,
+        "sha256": "4a168ca30ccdfd39ece6c00ca7c975641cb8f862719ebaa9a49dca494834d401"
+      }
+    },
+    "C396": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C396-bdec-deadline/native.zip",
+      "bytes": 75694,
+      "sha256": "6ea4ea99542b6d4fe3eeb3370360ff63648199a2fc262dc63183af98bb54a88e",
+      "result_sha256": "4fb3147eb85d80343fcf98791393ad9b56b200da93f18fc6f10a480d89b32517",
+      "driver": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C396-bdec-deadline/measure.py",
+        "bytes": 1477,
+        "sha256": "0ecc67c17d804fc9742fb4b36b271893daa1cde8269d0a61255ee7f01fbbff23"
+      },
+      "closed_process_groups": 36
+    },
+    "C398": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C398-idec-cbp/native.zip",
+      "bytes": 75608,
+      "sha256": "7648fe9c924a445d9995bd4f4540be20ab135195537391afa268da1b27f978b2",
+      "result_sha256": "2a8172950f44f4835dd8329b23a5cc10d71e14c5ecaf93c288da23ee9bf6e5b5",
+      "driver": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C398-idec-cbp/measure.py",
+        "bytes": 2369,
+        "sha256": "f02a93188b3b097b14ef4589cf87aeb5025d9038f59b37cfb7be3dd2c228a9f0"
+      },
+      "closed_process_groups": 36,
+      "teardown": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C398-idec-cbp/teardown.json",
+        "bytes": 338,
+        "sha256": "049f2b00c847be229ffb22e75abc5b8320178aea9ee4088f59dff12d8f36e551"
+      },
+      "teardown_result": "The wrapper sealed the result before macOS delayed automatic ejection. A subsequent normal ejection succeeded."
+    }
+  },
+  "reproduction": {
+    "cold_hydra": "Run the C392 driver with --repeat from the project root with the pinned C389 donor, C384 inputs and archived C391 recipe.",
+    "warm_hydra": "Run C393 and C395 serially with --repeat, with the original scratch pathname free and the pinned SDK and reusable link inputs present.",
+    "owned_probe": "For a fresh oracle, copy record.py into a new sibling of C394 and run it. Run C394 native.py and both C396 and C398 measure.py with --repeat for the native comparison.",
+    "process_scope": "macOS ARM64. Native consumer processes run under the local checkout and network denial. Retail discs and original cards are read-only inputs.",
+    "C392_reusable_inputs": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C392-hydra-ipu-split/reusable-relink-inputs.zip",
+      "bytes": 26753281,
+      "sha256": "5a2b13d6ee67fcaa62391103e054eb30cdbb8c0e137b4a571fa6b391cbe36141",
+      "collector": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C392-hydra-ipu-split/save_relink_inputs.py",
+        "bytes": 5286,
+        "sha256": "78dd23672020fcae25506d7d167cf180d656e2d51afceec0d9046ef925b94d3e"
+      },
+      "entries": 60,
+      "uncompressed_payload_bytes": 74047074,
+      "consumers": [
+        "C393",
+        "C395"
+      ]
+    }
+  },
+  "hydra": {
+    "mode": "Cold GoW I boot with Metal 2×, PCSX2 SPU2 and SDL dummy. Same ordered input, AOT, link inputs and resources. Only the IPU object changes after the positive relinks.",
+    "same_AOT_archive_sha256": "261f951f1a50e6a319be7f89bd066a6f3a884b6c0a0b9e8126edf2c73e585828",
+    "capture_every_frames": 90,
+    "capture_count_per_trial": 30,
+    "frame_range_sampled": [
+      90,
+      2700
+    ],
+    "same_original_disc_and_card": true,
+    "trace_scope": "The trace comparison uses command order, counters and digests. The compact receipts retain the first differing row in private and omit the full stream.",
+    "CBP_control_field_mask": "0x3f00",
+    "variants": {
+      "stock": {
+        "trial": "C392",
+        "stop": [
+          2701,
+          13289229364,
+          "frame limit reached"
+        ],
+        "commands_traced": 14620,
+        "command_trace_sha256": "d8de4eadf9e8d69a236ba30970ff57fa98f807727f624ce260d04cff45130369",
+        "against_stock": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": true
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        }
+      },
+      "stock-relink": {
+        "trial": "C392",
+        "stop": [
+          2701,
+          13289229364,
+          "frame limit reached"
+        ],
+        "commands_traced": 14620,
+        "command_trace_sha256": "d8de4eadf9e8d69a236ba30970ff57fa98f807727f624ce260d04cff45130369",
+        "against_stock": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": true
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        }
+      },
+      "full": {
+        "trial": "C392",
+        "stop": [
+          2701,
+          13289229362,
+          "frame limit reached"
+        ],
+        "commands_traced": 14557,
+        "command_trace_sha256": "22471a1f5c7d7d27c056aa5c507d5ba93adbf59c9afcb8c3bd8777ef47ea1835",
+        "against_stock": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": true
+        },
+        "first_command_trace_change_from_stock": {
+          "command_ordinal": 131,
+          "changed_fields": [
+            "control"
+          ]
+        }
+      },
+      "input-refill": {
+        "trial": "C392",
+        "stop": [
+          2701,
+          13289229364,
+          "frame limit reached"
+        ],
+        "commands_traced": 14620,
+        "command_trace_sha256": "d8de4eadf9e8d69a236ba30970ff57fa98f807727f624ce260d04cff45130369",
+        "against_stock": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": true
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        }
+      },
+      "command-phases": {
+        "trial": "C392",
+        "stop": [
+          2701,
+          13289229362,
+          "frame limit reached"
+        ],
+        "commands_traced": 14557,
+        "command_trace_sha256": "22471a1f5c7d7d27c056aa5c507d5ba93adbf59c9afcb8c3bd8777ef47ea1835",
+        "against_stock": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": true
+        }
+      },
+      "warm-control": {
+        "trial": "C393",
+        "stop": [
+          2701,
+          13289229364,
+          "frame limit reached"
+        ],
+        "commands_traced": 14620,
+        "command_trace_sha256": "d8de4eadf9e8d69a236ba30970ff57fa98f807727f624ce260d04cff45130369",
+        "against_stock": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": true
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        }
+      },
+      "cbp-only": {
+        "trial": "C393",
+        "stop": [
+          2701,
+          13289229364,
+          "frame limit reached"
+        ],
+        "commands_traced": 14620,
+        "command_trace_sha256": "4b88ec43243641d3af6a4b250e02b2a05766cf87f9f8452029b3d0a96cf5465e",
+        "against_stock": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": false
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        }
+      },
+      "phases-without-cbp": {
+        "trial": "C393",
+        "stop": [
+          2701,
+          13289229362,
+          "frame limit reached"
+        ],
+        "commands_traced": 14557,
+        "command_trace_sha256": "6ed1024807ef0c6057d28e9fbf4851e52d3951c6d36a093321c28c160024e3f6",
+        "against_stock": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": false
+        }
+      },
+      "phases-legacy-bdec-marker": {
+        "trial": "C393",
+        "stop": [
+          2701,
+          13289229367,
+          "frame limit reached"
+        ],
+        "commands_traced": 14620,
+        "command_trace_sha256": "5418fe4d1a3606bbcfcf933389a911dd474cd8ac448a4d417e2c8c43749d8a60",
+        "against_stock": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        }
+      },
+      "C395/warm-control": {
+        "trial": "C395",
+        "stop": [
+          2701,
+          13289229364,
+          "frame limit reached"
+        ],
+        "commands_traced": 14620,
+        "command_trace_sha256": "d8de4eadf9e8d69a236ba30970ff57fa98f807727f624ce260d04cff45130369",
+        "against_stock": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": true
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        }
+      },
+      "phases-with-deferred-start": {
+        "trial": "C395",
+        "stop": [
+          2701,
+          13289229365,
+          "frame limit reached"
+        ],
+        "commands_traced": 14557,
+        "command_trace_sha256": "b208e98a2d06201d59b93d887940798c6b86339342857a827bedaf97b42f08c5",
+        "against_stock": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": true,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "first_command_trace_change_from_stock": {
+          "command_ordinal": 131,
+          "changed_fields": [
+            "cursor",
+            "next"
+          ]
+        }
+      },
+      "phases-with-bounded-deferred-start": {
+        "trial": "C395",
+        "stop": [
+          2701,
+          13289229362,
+          "frame limit reached"
+        ],
+        "commands_traced": 14557,
+        "command_trace_sha256": "b208e98a2d06201d59b93d887940798c6b86339342857a827bedaf97b42f08c5",
+        "against_stock": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [],
+          "same_PCM": true,
+          "same_stop": true,
+          "same_IPU_counts": true,
+          "same_final_GS": true,
+          "same_command_trace_sha256": false
+        },
+        "first_command_trace_change_from_stock": {
+          "command_ordinal": 131,
+          "changed_fields": [
+            "cursor",
+            "next"
+          ]
+        }
+      },
+      "phases-with-legacy-bdec": {
+        "trial": "C395",
+        "stop": [
+          2701,
+          13289229361,
+          "frame limit reached"
+        ],
+        "commands_traced": 14620,
+        "command_trace_sha256": "de76bc6003e3e529e7435fb73e6d552ada9cdb5339da98e26e0fe5f6d9b4a9c2",
+        "against_stock": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "first_command_trace_change_from_stock": {
+          "command_ordinal": 1607,
+          "changed_fields": [
+            "cursor",
+            "next"
+          ]
+        }
+      },
+      "bdec-flow-only": {
+        "trial": "C395",
+        "stop": [
+          2701,
+          13289229366,
+          "frame limit reached"
+        ],
+        "commands_traced": 14557,
+        "command_trace_sha256": "8d1a8ed4a66d30e0b0d031ac022b1edb27d4ebb5789911780c8eb28dedb31c57",
+        "against_stock": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": false,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "against_full_C391_source": {
+          "different_capture_frames": [
+            2250,
+            2340,
+            2430,
+            2520,
+            2610,
+            2700
+          ],
+          "same_PCM": false,
+          "same_stop": false,
+          "same_IPU_counts": true,
+          "same_final_GS": false,
+          "same_command_trace_sha256": false
+        },
+        "first_command_trace_change_from_stock": {
+          "command_ordinal": 131,
+          "changed_fields": [
+            "control"
+          ]
+        }
+      }
+    }
+  },
+  "owned_DMA_destination_probe": {
+    "setup": "Runs four BDEC/IDEC cases where active D3 is programmed for A, then reprogrammed to B on the next guest instruction or after a settle loop.",
+    "reference_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "reference_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "fixture_sha256": "dbb96ee00793c978dcdc22122b287b7ad36b763162cb082103f35c2537967854",
+    "mailbox_bytes": 384,
+    "both_original_EE_modes_match_all_raw_mailbox_bytes": true,
+    "AOT_archive_sha256_by_trial": {
+      "C394": "7120a210f0d1ebb260a32f4d9197faec3eb2f0935cb96688a1650ab1af34a564",
+      "C396": "b35e80f53d60f716c269c77861bd77e97014b7f8544340cf39da02d917859122",
+      "C398": "f6e2a43373eba59f79b41e68029637ae900417261cc17f40f2c5d6aead814a7b"
+    },
+    "fixed_AOT_within_trial": true,
+    "three_native_controls_repeat_across_trials": true,
+    "original_PCSX2": {
+      "recompiler": {
+        "stop": [
+          90,
+          442368000,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "151de9898d8fa50074ea7133793913fd6572695b865028a8c9029d18030c83d4",
+        "first_output_by_case": {
+          "bdec-immediate": "B",
+          "bdec-settled": "A",
+          "idec-immediate": "B",
+          "idec-settled": "A"
+        },
+        "settled_QWC_by_case": {
+          "bdec-immediate": 0,
+          "bdec-settled": 0,
+          "idec-immediate": 0,
+          "idec-settled": 0
+        },
+        "different_fields_from_reference": {}
+      },
+      "interpreter": {
+        "stop": [
+          90,
+          442368003,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "151de9898d8fa50074ea7133793913fd6572695b865028a8c9029d18030c83d4",
+        "first_output_by_case": {
+          "bdec-immediate": "B",
+          "bdec-settled": "A",
+          "idec-immediate": "B",
+          "idec-settled": "A"
+        },
+        "settled_QWC_by_case": {
+          "bdec-immediate": 0,
+          "bdec-settled": 0,
+          "idec-immediate": 0,
+          "idec-settled": 0
+        },
+        "different_fields_from_reference": {}
+      }
+    },
+    "native_stock": {
+      "stop": [
+        2,
+        9830402,
+        "frame limit reached"
+      ],
+      "mailbox_sha256": "0b8e41907df17231c823a9033ba7afad70aec2c7f003f0dc82d397547407d78a",
+      "first_output_by_case": {
+        "bdec-immediate": "A",
+        "bdec-settled": "A",
+        "idec-immediate": "A",
+        "idec-settled": "A"
+      },
+      "settled_QWC_by_case": {
+        "bdec-immediate": 0,
+        "bdec-settled": 0,
+        "idec-immediate": 0,
+        "idec-settled": 0
+      },
+      "different_fields_from_reference": {
+        "bdec-immediate": [
+          "top",
+          "ctrl",
+          "bp",
+          "d3_madr",
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "bdec-settled": [
+          "top",
+          "ctrl",
+          "bp"
+        ],
+        "idec-immediate": [
+          "ctrl",
+          "d3_madr",
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "idec-settled": [
+          "ctrl"
+        ]
+      }
+    },
+    "native_relink_control": {
+      "stop": [
+        2,
+        9830402,
+        "frame limit reached"
+      ],
+      "mailbox_sha256": "0b8e41907df17231c823a9033ba7afad70aec2c7f003f0dc82d397547407d78a",
+      "first_output_by_case": {
+        "bdec-immediate": "A",
+        "bdec-settled": "A",
+        "idec-immediate": "A",
+        "idec-settled": "A"
+      },
+      "settled_QWC_by_case": {
+        "bdec-immediate": 0,
+        "bdec-settled": 0,
+        "idec-immediate": 0,
+        "idec-settled": 0
+      },
+      "different_fields_from_reference": {
+        "bdec-immediate": [
+          "top",
+          "ctrl",
+          "bp",
+          "d3_madr",
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "bdec-settled": [
+          "top",
+          "ctrl",
+          "bp"
+        ],
+        "idec-immediate": [
+          "ctrl",
+          "d3_madr",
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "idec-settled": [
+          "ctrl"
+        ]
+      }
+    },
+    "C391_synchronous": {
+      "stop": [
+        2,
+        9830402,
+        "frame limit reached"
+      ],
+      "mailbox_sha256": "845d337ce96623959179e11264b31b117e6ecd42b40a2b4fb9054f13849bf82a",
+      "first_output_by_case": {
+        "bdec-immediate": "A",
+        "bdec-settled": "A",
+        "idec-immediate": "A",
+        "idec-settled": "A"
+      },
+      "settled_QWC_by_case": {
+        "bdec-immediate": 0,
+        "bdec-settled": 0,
+        "idec-immediate": 0,
+        "idec-settled": 0
+      },
+      "different_fields_from_reference": {
+        "bdec-immediate": [
+          "d3_madr",
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "idec-immediate": [
+          "ctrl",
+          "d3_madr",
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "idec-settled": [
+          "ctrl"
+        ]
+      }
+    },
+    "C394_deferred_start": {
+      "stop": [
+        2,
+        9830402,
+        "frame limit reached"
+      ],
+      "mailbox_sha256": "b8d95c3af9b48c82ef7effb5a203559cd7f1244b39bef60d36918ac3c4e1c12a",
+      "first_output_by_case": {
+        "bdec-immediate": "pending",
+        "bdec-settled": "pending",
+        "idec-immediate": "B",
+        "idec-settled": "pending"
+      },
+      "settled_QWC_by_case": {
+        "bdec-immediate": 48,
+        "bdec-settled": 48,
+        "idec-immediate": 0,
+        "idec-settled": 64
+      },
+      "different_fields_from_reference": {
+        "bdec-immediate": [
+          "top",
+          "top_busy",
+          "ctrl",
+          "bp",
+          "d3_qwc",
+          "d3_madr",
+          "d3_chcr",
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "bdec-settled": [
+          "top",
+          "top_busy",
+          "ctrl",
+          "bp",
+          "d3_qwc",
+          "d3_chcr",
+          "a0",
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "idec-immediate": [
+          "ctrl"
+        ],
+        "idec-settled": [
+          "top",
+          "top_busy",
+          "ctrl",
+          "bp",
+          "d3_qwc",
+          "d3_chcr",
+          "a0",
+          "a1",
+          "a2",
+          "a3"
+        ]
+      }
+    },
+    "C396_deferred_start_with_EE_budget_limit": {
+      "stop": [
+        2,
+        9830402,
+        "frame limit reached"
+      ],
+      "mailbox_sha256": "76bd5611c146817bd5bcb87854e50d99c26cf9e12d19e89e285cc0032d01eba9",
+      "first_output_by_case": {
+        "bdec-immediate": "B",
+        "bdec-settled": "A",
+        "idec-immediate": "B",
+        "idec-settled": "A"
+      },
+      "settled_QWC_by_case": {
+        "bdec-immediate": 0,
+        "bdec-settled": 0,
+        "idec-immediate": 0,
+        "idec-settled": 0
+      },
+      "different_fields_from_reference": {
+        "idec-immediate": [
+          "ctrl"
+        ],
+        "idec-settled": [
+          "ctrl"
+        ]
+      }
+    },
+    "C396_requested_EE_cycles": 64,
+    "C396_clamped_remaining_EE_budget": true,
+    "C398_publish_IDEC_CBP_at_slice_end": {
+      "stop": [
+        2,
+        9830402,
+        "frame limit reached"
+      ],
+      "mailbox_sha256": "151de9898d8fa50074ea7133793913fd6572695b865028a8c9029d18030c83d4",
+      "first_output_by_case": {
+        "bdec-immediate": "B",
+        "bdec-settled": "A",
+        "idec-immediate": "B",
+        "idec-settled": "A"
+      },
+      "settled_QWC_by_case": {
+        "bdec-immediate": 0,
+        "bdec-settled": 0,
+        "idec-immediate": 0,
+        "idec-settled": 0
+      },
+      "different_fields_from_reference": {},
+      "same_raw_mailbox_as_both_reference_modes": true,
+      "same_native_stop_as_C396": true,
+      "changed_CBP_mask": "0x3f00"
+    },
+    "scope": "The two instruction placements show ordering. Exact hardware deadlines, all command phases, IRQ delivery and pending-event snapshot restore need additional checks."
+  }
+}

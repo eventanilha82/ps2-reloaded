@@ -711,6 +711,21 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   conserva a contagem de quadwords de saída do IPU. O aceite da candidata
   depende de atribuir as diferenças e confrontá-las com a referência.
   [C391](evidence/ipu-pipeline-retail-comparison.json).
+  C392, C393 e C395 mantêm AOT, GS e entradas fixos desde o boot da Hydra.
+  A recarga isolada do DMA preserva as 30 capturas, o PCM e o traço.
+  As fases de comando reproduzem as seis diferenças de imagem e o PCM
+  do relink que aplica a candidata inteira, nesse mesmo replay. Voltar
+  a busca antiga do marcador ou o corpo antigo do BDEC
+  preserva a divergência de imagem e áudio. Limitar a execução do EE no
+  início do IPU repete a mídia da candidata e muda o traço.
+  Na fixture própria C394/C396, os dois modos EE do PCSX2 escrevem no
+  novo endereço após a troca imediata do destino DMA e no antigo após a
+  espera. O nativo atual usa o endereço antigo nos quatro casos.
+  Limitar o orçamento do EE ao prazo do IPU reproduz os destinos e zera
+  as quatro contagens DMA. Publicar o CBP do IDEC ao passar para a busca do marcador
+  faz os 384 bytes coincidirem com a referência no C398. Restam o
+  restauro de eventos pendentes e o confronto das cenas com a referência.
+  [C392–C396/C398](evidence/ipu-bdec-deadline.json).
   Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
   Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
   builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.
